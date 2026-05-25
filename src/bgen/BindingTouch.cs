@@ -126,7 +126,12 @@ public class BindingTouch : IDisposable, IToolLog {
 	static int Main2 (string [] args)
 	{
 		using var touch = new BindingTouch ();
-		return touch.Main3 (args);
+		var result = touch.Main3 (args);
+		if (Environment.GetEnvironmentVariable ("BGEN_REPORT_ALLOCATIONS") == "1") {
+			var allocated = GC.GetTotalAllocatedBytes (precise: true);
+			Console.Error.WriteLine ($"BGEN_ALLOCATIONS: {allocated} bytes ({allocated / (1024 * 1024)} MB)");
+		}
+		return result;
 	}
 
 	public bool TryCreateOptionSet (BindingTouchConfig config, string [] args)

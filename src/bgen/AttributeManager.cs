@@ -30,7 +30,6 @@ public class AttributeManager {
 
 	// Cache ConstructorInfo lookups per (attribute type, constructor arg types) to avoid repeated reflection.
 	internal readonly Dictionary<(Type, Type []), ConstructorInfo> constructorCache = new ();
-
 	TypeCache TypeCache { get; }
 
 	public AttributeManager (TypeCache typeCache)

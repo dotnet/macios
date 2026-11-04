@@ -1240,6 +1240,11 @@ namespace Foundation {
 		[TV (26, 0), Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 		[Field ("NSListItemDelimiterAttributeName")]
 		ListItemDelimiter,
+
+		/// <summary>Identifies an attribute specifying the grammatical possessor's morphology.</summary>
+		[TV (27, 3), Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		[Field ("NSPossessorMorphologyAttributeName")]
+		PossessorMorphology,
 	}
 
 	/// <summary>Enumerates grammatical cases.</summary>
@@ -1276,6 +1281,9 @@ namespace Foundation {
 		Locative,
 		/// <summary>Translative.</summary>
 		Translative,
+		/// <summary>The instrumental grammatical case.</summary>
+		[TV (27, 3), Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		Instrumental = 15,
 	}
 
 	/// <summary>Enumerates grammatical pronoun types.</summary>

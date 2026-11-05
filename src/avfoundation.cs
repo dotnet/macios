@@ -20361,6 +20361,7 @@ namespace AVFoundation {
 
 		[return: NullAllowed]
 		[Export ("copyFormatDescription")]
+		[return: Release]
 		CMFormatDescription CopyFormatDescription ();
 
 		[Export ("initWithSampleBuffer:")]

@@ -62,3 +62,95 @@ The registration map, command-line arguments, environment snapshots, assembly
 locations, and host runtime contract are also used before the managed runtime
 is initialized. Their fatal validation and allocation failures cannot rely on
 managed exceptions.
+
+One-shot debugger configuration
+==============================
+
+Debug builds on iOS and tvOS can read `MonoTouchDebugConfiguration.txt` from
+the root of the running process's data container (`NSHomeDirectory ()`).
+This also applies to app extensions: use the extension's own data container,
+not the containing application's container.
+
+A valid override replaces the bundled `MonoTouchDebugConfiguration.txt`.
+Explicit debugger settings supplied through command-line arguments or
+environment variables still take precedence. Without an override, the bundled
+configuration is used as before. This does not enable debugging in Release
+builds, launch an extension, or establish debugger port forwarding.
+
+The file uses the same format as the bundled configuration, for example:
+
+```text
+IP: 192.0.2.1
+Port: 10000
+USB Debugging: 0
+Connect Timeout: 30
+```
+
+Replace the example IP address and port with the debugger listener's address
+and port. For USB debugging, set `USB Debugging: 1` and arrange port forwarding
+before the extension starts. `Connect Timeout` is the existing debugger
+connection setting, not the override file's lifetime.
+
+The runtime accepts only regular files modified within the last five minutes.
+It deletes the file immediately after opening it, before parsing or connecting,
+so a crash or automatic extension restart does not reuse the configuration.
+Expired files and files dated in the future are also deleted and ignored.
+Consumption, expiry, and file-access errors are printed to stdout and flushed.
+If the file cannot be deleted, it is ignored. A launch with debugger connection
+mode explicitly set to `none` does not consume the file.
+
+Refresh the local file's modification time immediately before copying it,
+because file transfer tools can preserve timestamps. The Mac and device clocks
+must agree. To write the file on a physical device:
+
+```sh
+touch MonoTouchDebugConfiguration.txt
+xcrun devicectl device copy to \
+  --device "$DEVICE" \
+  --domain-type appDataContainer \
+  --domain-identifier "$BUNDLE_ID" \
+  --source MonoTouchDebugConfiguration.txt \
+  --destination MonoTouchDebugConfiguration.txt
+```
+
+`BUNDLE_ID` must identify the process being debugged. Extension-container access
+depends on the device's developer file service; if it rejects an extension's
+identifier, copying to the containing app's container does not work around that
+restriction. The `temporary` domain is a tool-owned directory, not the process's
+`NSTemporaryDirectory ()`, and is not searched by the runtime.
+
+On a simulator, use `simctl get_app_container` for an application:
+
+```sh
+container=$(xcrun simctl get_app_container "$SIMULATOR" "$BUNDLE_ID" data)
+```
+
+`simctl get_app_container` does not resolve an extension's data container.
+For an installed extension, find its container by the bundle identifier in the
+simulator's container metadata:
+
+```sh
+data_root=$(xcrun simctl getenv "$SIMULATOR" HOME)
+container=""
+for metadata in "$data_root"/Containers/Data/PluginKitPlugin/*/.com.apple.mobile_container_manager.metadata.plist; do
+  identifier=$(/usr/libexec/PlistBuddy -c 'Print MCMMetadataIdentifier' "$metadata" 2>/dev/null) || continue
+  if [ "$identifier" = "$BUNDLE_ID" ]; then
+    container=$(dirname "$metadata")
+    break
+  fi
+done
+```
+
+After resolving the application's or extension's container, copy the file:
+
+```sh
+test -n "$container" && test -d "$container" &&
+cp MonoTouchDebugConfiguration.txt "$container/MonoTouchDebugConfiguration.txt"
+```
+
+The simulator's `cp` command gives the destination a fresh modification time;
+do not use `cp -p`. The extension-container lookup relies on the simulator's
+current on-disk layout and may need updating for future Xcode versions.
+
+Finish writing the file before triggering the extension. Write a new file for
+each debugging session or relaunch that needs the override.

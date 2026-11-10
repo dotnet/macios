@@ -30,6 +30,7 @@
 #include <string.h>
 #include <arpa/inet.h>
 #include <sys/types.h>
+#include <sys/file.h>
 #include <sys/stat.h>
 #include <sys/socket.h>
 #include <sys/select.h>
@@ -279,6 +280,17 @@ read_debug_configuration_override (const char *path)
 		return nil;
 	}
 
+	if (flock (fd, LOCK_EX | LOCK_NB) == -1) {
+		xamarin_write_formatted (STDOUT_FILENO, PRODUCT ": Could not claim one-shot debugger configuration override '%s': %s. Using bundled configuration.\n", path, xamarin_error_description (errno).text);
+		close (fd);
+		return nil;
+	}
+	if (fstat (fd, &info) == -1 || info.st_nlink == 0) {
+		xamarin_write_formatted (STDOUT_FILENO, PRODUCT ": Could not inspect claimed debugger configuration override '%s', or it was already deleted by another process. Using bundled configuration.\n", path);
+		close (fd);
+		return nil;
+	}
+
 	// Unlink before reading so a crash or another process cannot reuse this configuration.
 	if (unlink (path) == -1) {
 		xamarin_write_formatted (STDOUT_FILENO, PRODUCT ": Could not delete one-shot debugger configuration override '%s': %s. Ignoring it and using bundled configuration.\n", path, xamarin_error_description (errno).text);
@@ -473,7 +485,7 @@ void monotouch_configure_debugging ()
 	NSString *debug_conf = nil;
 	NSError *read_error = nil;
 #if !(TARGET_OS_MACCATALYST || TARGET_OS_OSX)
-	conf_path = [NSHomeDirectory () stringByAppendingPathComponent:@"MonoTouchDebugConfiguration.txt"];
+	conf_path = [NSHomeDirectory () stringByAppendingPathComponent:@"Documents/MonoTouchDebugConfiguration.txt"];
 	debug_conf = read_debug_configuration_override ([conf_path UTF8String]);
 #endif
 	if (debug_conf == nil) {

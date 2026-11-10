@@ -67,7 +67,8 @@ One-shot debugger configuration
 ==============================
 
 Debug builds on iOS and tvOS can read `MonoTouchDebugConfiguration.txt` from
-the root of the running process's data container (`NSHomeDirectory ()`).
+the `Documents` directory in the running process's data container
+(`NSHomeDirectory ()`).
 This also applies to app extensions: use the extension's own data container,
 not the containing application's container.
 
@@ -110,14 +111,14 @@ xcrun devicectl device copy to \
   --domain-type appDataContainer \
   --domain-identifier "$BUNDLE_ID" \
   --source MonoTouchDebugConfiguration.txt \
-  --destination MonoTouchDebugConfiguration.txt
+  --destination Documents/MonoTouchDebugConfiguration.txt
 ```
 
-`BUNDLE_ID` must identify the process being debugged. Extension-container access
-depends on the device's developer file service; if it rejects an extension's
-identifier, copying to the containing app's container does not work around that
-restriction. The `temporary` domain is a tool-owned directory, not the process's
-`NSTemporaryDirectory ()`, and is not searched by the runtime.
+`BUNDLE_ID` must identify the process being debugged. The extension's own bundle
+identifier can be used to access its container. The file goes in `Documents`
+because the developer file service does not support creating files directly in
+the container root. The `temporary` domain is a tool-owned directory, not the
+process's `NSTemporaryDirectory ()`, and is not searched by the runtime.
 
 On a simulator, use `simctl get_app_container` for an application:
 
@@ -145,7 +146,7 @@ After resolving the application's or extension's container, copy the file:
 
 ```sh
 test -n "$container" && test -d "$container" &&
-cp MonoTouchDebugConfiguration.txt "$container/MonoTouchDebugConfiguration.txt"
+cp MonoTouchDebugConfiguration.txt "$container/Documents/MonoTouchDebugConfiguration.txt"
 ```
 
 The simulator's `cp` command gives the destination a fresh modification time;

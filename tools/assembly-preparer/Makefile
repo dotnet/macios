@@ -9,7 +9,7 @@ include ../common/Make.common
 # for multiple target frameworks, and the script that creates the .inc file
 # doesn't handle concurrent invocations (it uses shared intermediate files).
 ifneq ($(MAKECMDGOALS),generated-files)
-assembly-preparer.csproj.inc: export BUILD_VERBOSITY=$(MSBUILD_VERBOSITY)
+assembly-preparer.csproj.inc: export BUILD_VERBOSITY=$(DOTNET_BUILD_VERBOSITY)
 -include assembly-preparer.csproj.inc
 endif
 

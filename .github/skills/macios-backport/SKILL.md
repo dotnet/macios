@@ -229,7 +229,9 @@ user choose:
 - **Follow-up PR for main:** fix it on `main` in a separate session, not in the
   backport child. Give that PR the same `backport-to-*` labels as the source PR
   so it is backported later too. Continue the backport without the fix and
-  link the follow-up work in the backport PR description.
+  link the follow-up work in the backport PR description. If the problem is in
+  a submodule or external dependency, fix it in that repository, then create
+  the labeled macios PR that updates `main` to use the fix.
 - **Fix only in the backport:** apply a scoped fix in this backport PR and
   explain in its description why it differs from the source. This may be right
   when the problem only matters on the release branch.

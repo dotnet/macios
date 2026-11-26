@@ -348,6 +348,10 @@ check_backports ()
 	printf '%s%s -> %s%s\n' "$cyan" "$label" "$target_branch" "$reset"
 	if [[ $(jq length "$results_file") -eq 0 ]]; then
 		printf '  %sNo merged pull requests have this label.%s\n' "$yellow" "$reset"
+		if [[ $verbose -eq 0 ]]; then
+			printf '  %s[OK]%s Merged backport PRs: 0\n' "$green" "$reset"
+		fi
+		echo
 		return
 	fi
 

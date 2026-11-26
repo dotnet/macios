@@ -48,8 +48,9 @@ recreate or reopen closed PRs without asking.
 ## 2. Create one child session per backport PR
 
 Use the app's `create_session` tool, with an isolated worktree based on the
-intended release branch. For a dependent backport, base it on the prerequisite
-backport branch instead. Never switch the coordinator's checkout to a release
+intended release branch: always pass `base_branch` explicitly (for example
+`release/11.0.1xx`), because the default is the project's default branch. For a
+dependent backport, pass the prerequisite backport branch instead. Never switch the coordinator's checkout to a release
 branch or do multiple backport PRs in one child. Follow the repository's feature
 branch naming rules.
 

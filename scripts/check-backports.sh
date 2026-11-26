@@ -35,8 +35,8 @@ targeting the corresponding release branch (directly or through a stack), or a
 matching backport commit in that branch's history. Open, closed, and merged
 backport pull requests all count.
 
-Also report labeled issues whose linked closing pull requests lack the same
-backport label. Extra labels on pull requests are allowed.
+Also report labeled issues whose linked closing pull requests in the same
+repository lack the same backport label. Extra labels on pull requests are allowed.
 
 Environment variables:
   REPOSITORY    GitHub repository (default: $repository)
@@ -233,7 +233,10 @@ check_issue_labels ()
 				label_mismatch=1
 			fi
 		done < <(
-			jq -r '.[] | [.number, .url, .repository.nameWithOwner, .labels.pageInfo.hasNextPage] | @tsv' "$pull_requests_file"
+			jq -r --arg repository "$repository" '
+				.[] | select(.repository.nameWithOwner == $repository) |
+				[.number, .url, .repository.nameWithOwner, .labels.pageInfo.hasNextPage] | @tsv
+			' "$pull_requests_file"
 		)
 	done < <(jq -r '.[] | [.number, .url, .closedByPullRequestsReferences.pageInfo.hasNextPage] | @tsv' "$issues_file")
 	echo

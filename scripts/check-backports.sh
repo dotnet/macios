@@ -9,6 +9,7 @@ repository=${REPOSITORY:-dotnet/macios}
 remote=${REMOTE:-origin}
 net10_branch=${NET10_BRANCH:-release/10.0.1xx}
 net11_branch=${NET11_BRANCH:-release/11.0.1xx}
+verbose=0
 
 red=""
 green=""
@@ -28,7 +29,7 @@ fi
 usage ()
 {
 	cat <<EOF
-Usage: $(basename "$0")
+Usage: $(basename "$0") [-v|--verbose] [-h|--help]
 
 Verify that every merged pull request with a backport label has a pull request
 targeting the corresponding release branch (directly or through a stack), or a
@@ -37,6 +38,10 @@ backport pull requests all count.
 
 Also report labeled issues whose linked closing pull requests in the same
 repository lack the same backport label. Extra labels on pull requests are allowed.
+
+Options:
+  -v, --verbose  List merged backport pull requests instead of showing a count
+  -h, --help     Show this help
 
 Environment variables:
   REPOSITORY    GitHub repository (default: $repository)
@@ -47,15 +52,22 @@ Environment variables:
 EOF
 }
 
-if [[ $# -eq 1 && (${1:-} == "--help" || ${1:-} == "-h") ]]; then
-	usage
-	exit 0
-fi
-
-if [[ $# -ne 0 ]]; then
-	usage >&2
-	exit 2
-fi
+while [[ $# -gt 0 ]]; do
+	case "$1" in
+	-v|--verbose)
+		verbose=1
+		;;
+	-h|--help)
+		usage
+		exit 0
+		;;
+	*)
+		usage >&2
+		exit 2
+		;;
+	esac
+	shift
+done
 
 for command in gh git jq; do
 	if ! command -v "$command" > /dev/null; then
@@ -258,6 +270,7 @@ check_backports ()
 	local results_file="$temporary_directory/results.json"
 	local message prefix source_title index remaining
 	local message_width=0
+	local merged_count=0
 	local messages=() prefixes=() titles=()
 
 	git fetch "$remote" "$target_branch" --quiet
@@ -345,6 +358,10 @@ check_backports ()
 			printf -v message '#%s already targets %s' "$source_number" "$target_branch"
 			;;
 		found)
+			if [[ $backport_state == "MERGED" && $verbose -eq 0 ]]; then
+				merged_count=$((merged_count + 1))
+				continue
+			fi
 			printf -v message '#%s -> #%s (%s)' "$source_number" "$backport_number" "$backport_state"
 			;;
 		found-in-history)
@@ -391,6 +408,9 @@ check_backports ()
 		remaining=${remaining//"(OPEN)"/"(${blue}OPEN${reset})"}
 		printf '%s%*s  %s\n' "$remaining" "$((message_width - ${#message}))" "" "${titles[$index]}"
 	done
+	if [[ $verbose -eq 0 ]]; then
+		printf '  %s[OK]%s Merged backport PRs: %s\n' "$green" "$reset" "$merged_count"
+	fi
 	echo
 }
 

@@ -70,29 +70,74 @@ trap 'rm -rf "$temporary_directory"' EXIT
 missing=0
 label_mismatch=0
 
-fetch_backport_prs ()
+fetch_sources ()
 {
+	local label=$1
+
 	# shellcheck disable=SC2016 # GraphQL variables are not shell variables.
 	gh api graphql \
 		--paginate \
+		--slurp \
 		-F owner="${repository%/*}" \
 		-F name="${repository#*/}" \
+		-f label="$label" \
 		-f query='
-			query($owner: String!, $name: String!, $endCursor: String) {
+			query($owner: String!, $name: String!, $label: String!, $endCursor: String) {
 				repository(owner: $owner, name: $name) {
-					defaultBranchRef { name }
-					pullRequests(first: 100, after: $endCursor, orderBy: {field: CREATED_AT, direction: DESC}) {
-						nodes { number title url state body baseRefName headRefName headRepository { nameWithOwner } }
+					pullRequests(first: 100, after: $endCursor, labels: [$label], states: MERGED, orderBy: {field: CREATED_AT, direction: DESC}) {
+						nodes { number title url baseRefName createdAt }
 						pageInfo { hasNextPage endCursor }
 					}
 				}
 			}
 		' |
-		jq -c --arg net10 "$net10_branch" --arg net11 "$net11_branch" '
+		jq '[.[].data.repository.pullRequests.nodes[]]' > "$temporary_directory/sources-$label.json"
+}
+
+fetch_backport_prs ()
+{
+	# A backport is always created after its source pull request, so stop
+	# paging once we're past the oldest labeled source pull request.
+	local cutoff
+	local cursor=""
+	local page_file="$temporary_directory/page.json"
+
+	cutoff=$(jq -rs '[.[][].createdAt] | min // ""' "$temporary_directory"/sources-*.json)
+	: > "$temporary_directory/backports.jsonl"
+
+	while [[ -n $cutoff ]]; do
+		# shellcheck disable=SC2016 # GraphQL variables are not shell variables.
+		gh api graphql \
+			-F owner="${repository%/*}" \
+			-F name="${repository#*/}" \
+			${cursor:+-f endCursor="$cursor"} \
+			-f query='
+				query($owner: String!, $name: String!, $endCursor: String) {
+					repository(owner: $owner, name: $name) {
+						defaultBranchRef { name }
+						pullRequests(first: 100, after: $endCursor, orderBy: {field: CREATED_AT, direction: DESC}) {
+							nodes { number title url state body createdAt baseRefName headRefName headRepository { nameWithOwner } }
+							pageInfo { hasNextPage endCursor }
+						}
+					}
+				}
+			' > "$page_file"
+
+		jq -c --arg net10 "$net10_branch" --arg net11 "$net11_branch" --arg cutoff "$cutoff" '
 			.data.repository as $repo |
 			$repo.pullRequests.nodes[] |
+			select(.createdAt >= $cutoff) |
 			select(.baseRefName != $repo.defaultBranchRef.name or .baseRefName == $net10 or .baseRefName == $net11)
-		' > "$temporary_directory/backports.jsonl"
+		' "$page_file" >> "$temporary_directory/backports.jsonl"
+
+		if ! jq -e --arg cutoff "$cutoff" '
+			.data.repository.pullRequests |
+			.pageInfo.hasNextPage and (.nodes[-1].createdAt >= $cutoff)
+		' "$page_file" > /dev/null; then
+			break
+		fi
+		cursor=$(jq -r '.data.repository.pullRequests.pageInfo.endCursor' "$page_file")
+	done
 
 	jq -s '.' "$temporary_directory/backports.jsonl" > "$temporary_directory/backports.json"
 }
@@ -103,7 +148,7 @@ check_issue_labels ()
 	local issues_file="$temporary_directory/issues.json"
 	local pull_requests_file="$temporary_directory/issue-pull-requests.json"
 	local labels_file="$temporary_directory/labels.json"
-	local issue_number issue_url pr_number pr_url pr_repository truncated
+	local issue_number issue_url more_pull_requests pr_number pr_url pr_repository truncated
 
 	# shellcheck disable=SC2016 # GraphQL variables are not shell variables.
 	gh api graphql \
@@ -116,28 +161,9 @@ check_issue_labels ()
 			query($owner: String!, $name: String!, $label: String!, $endCursor: String) {
 				repository(owner: $owner, name: $name) {
 					issues(first: 100, after: $endCursor, labels: [$label], states: [OPEN, CLOSED]) {
-						nodes { number url }
-						pageInfo { hasNextPage endCursor }
-					}
-				}
-			}
-		' |
-		jq '[.[].data.repository.issues.nodes[]]' > "$issues_file"
-
-	printf '%s%s: issue labels%s\n' "$cyan" "$label" "$reset"
-	while IFS=$'\t' read -r issue_number issue_url; do
-		# shellcheck disable=SC2016 # GraphQL variables are not shell variables.
-		gh api graphql \
-			--paginate \
-			--slurp \
-			-F owner="${repository%/*}" \
-			-F name="${repository#*/}" \
-			-F number="$issue_number" \
-			-f query='
-				query($owner: String!, $name: String!, $number: Int!, $endCursor: String) {
-					repository(owner: $owner, name: $name) {
-						issue(number: $number) {
-							closedByPullRequestsReferences(first: 100, after: $endCursor, includeClosedPrs: true) {
+						nodes {
+							number url
+							closedByPullRequestsReferences(first: 25, includeClosedPrs: true) {
 								nodes {
 									number url
 									repository { nameWithOwner }
@@ -146,13 +172,51 @@ check_issue_labels ()
 										pageInfo { hasNextPage }
 									}
 								}
-								pageInfo { hasNextPage endCursor }
+								pageInfo { hasNextPage }
+							}
+						}
+						pageInfo { hasNextPage endCursor }
+					}
+				}
+			}
+		' |
+		jq '[.[].data.repository.issues.nodes[]]' > "$issues_file"
+
+	printf '%s%s: issue labels%s\n' "$cyan" "$label" "$reset"
+	while IFS=$'\t' read -r issue_number issue_url more_pull_requests; do
+		if [[ $more_pull_requests == "true" ]]; then
+			# shellcheck disable=SC2016 # GraphQL variables are not shell variables.
+			gh api graphql \
+				--paginate \
+				--slurp \
+				-F owner="${repository%/*}" \
+				-F name="${repository#*/}" \
+				-F number="$issue_number" \
+				-f query='
+					query($owner: String!, $name: String!, $number: Int!, $endCursor: String) {
+						repository(owner: $owner, name: $name) {
+							issue(number: $number) {
+								closedByPullRequestsReferences(first: 100, after: $endCursor, includeClosedPrs: true) {
+									nodes {
+										number url
+										repository { nameWithOwner }
+										labels(first: 100) {
+											nodes { name }
+											pageInfo { hasNextPage }
+										}
+									}
+									pageInfo { hasNextPage endCursor }
+								}
 							}
 						}
 					}
-				}
-			' |
-			jq '[.[].data.repository.issue.closedByPullRequestsReferences.nodes[]]' > "$pull_requests_file"
+				' |
+				jq '[.[].data.repository.issue.closedByPullRequestsReferences.nodes[]]' > "$pull_requests_file"
+		else
+			jq --argjson number "$issue_number" '
+				.[] | select(.number == $number) | .closedByPullRequestsReferences.nodes
+			' "$issues_file" > "$pull_requests_file"
+		fi
 
 		while IFS=$'\t' read -r pr_number pr_url pr_repository truncated; do
 			if [[ $truncated == "true" ]]; then
@@ -171,7 +235,7 @@ check_issue_labels ()
 		done < <(
 			jq -r '.[] | [.number, .url, .repository.nameWithOwner, .labels.pageInfo.hasNextPage] | @tsv' "$pull_requests_file"
 		)
-	done < <(jq -r '.[] | [.number, .url] | @tsv' "$issues_file")
+	done < <(jq -r '.[] | [.number, .url, .closedByPullRequestsReferences.pageInfo.hasNextPage] | @tsv' "$issues_file")
 	echo
 }
 
@@ -180,7 +244,7 @@ check_backports ()
 	local label=$1
 	local target_branch=$2
 	local target_ref
-	local sources_file="$temporary_directory/sources.json"
+	local sources_file="$temporary_directory/sources-$label.json"
 	local history_file="$temporary_directory/history.json"
 	local results_file="$temporary_directory/results.json"
 	local message prefix source_title index remaining
@@ -189,25 +253,6 @@ check_backports ()
 
 	git fetch "$remote" "$target_branch" --quiet
 	target_ref=FETCH_HEAD
-
-	# shellcheck disable=SC2016 # GraphQL variables are not shell variables.
-	gh api graphql \
-		--paginate \
-		--slurp \
-		-F owner="${repository%/*}" \
-		-F name="${repository#*/}" \
-		-f label="$label" \
-		-f query='
-			query($owner: String!, $name: String!, $label: String!, $endCursor: String) {
-				repository(owner: $owner, name: $name) {
-					pullRequests(first: 100, after: $endCursor, labels: [$label], states: MERGED, orderBy: {field: CREATED_AT, direction: DESC}) {
-						nodes { number title url baseRefName }
-						pageInfo { hasNextPage endCursor }
-					}
-				}
-			}
-		' |
-		jq '[.[].data.repository.pullRequests.nodes[]]' > "$sources_file"
 
 	git log --format='%H%x1f%B%x1e' "$target_ref" |
 		jq -Rs '
@@ -342,6 +387,8 @@ check_backports ()
 
 check_issue_labels "backport-to-net11.0"
 check_issue_labels "backport-to-net10.0"
+fetch_sources "backport-to-net11.0"
+fetch_sources "backport-to-net10.0"
 fetch_backport_prs
 check_backports "backport-to-net11.0" "$net11_branch"
 check_backports "backport-to-net10.0" "$net10_branch"

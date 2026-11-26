@@ -214,6 +214,30 @@ Run the smallest relevant tests for the actual source changes and adaptations.
 Compare the final diff with the source and verify prerequisite order, no
 unresolved conflicts, and no unrelated changes.
 
+### Review findings that also affect main
+
+Reviews of a backport sometimes find problems that came from the source PR.
+For each error or warning, check whether the backport introduced it (through a
+conflict resolution or adaptation) or whether it also exists on current `main`.
+Fetch `main` and inspect the same code, pinned submodule, or dependency; do not
+assume from the source diff alone. Record the evidence.
+
+Fix problems introduced by the backport in the backport PR. If the problem also
+exists on `main`, the source PR is already merged, so use `ask_user` to let the
+user choose:
+
+- **Follow-up PR for main:** fix it on `main` in a separate session, not in the
+  backport child. Give that PR the same `backport-to-*` labels as the source PR
+  so it is backported later too. Continue the backport without the fix and
+  link the follow-up work in the backport PR description.
+- **Fix only in the backport:** apply a scoped fix in this backport PR and
+  explain in its description why it differs from the source. This may be right
+  when the problem only matters on the release branch.
+- **Do not fix:** proceed with the backport and describe the known problem in
+  the PR description and assessment.
+
+Do not choose on the user's behalf.
+
 ## 6. Publish only when requested, then report
 
 A request to implement backports does not by itself authorize a push or PR

@@ -38,11 +38,12 @@ behalf. After applying an approved label change, rerun discovery. Extra labels o
 a PR are allowed. Issues without linked closing PRs do not imply a backport job.
 
 Read each missing source PR and its merged commit, linked issues, and relevant
-discussion. Ignore comments by `vs-mobiletools-engineering-service2`. Verify the
-target branch and whether the change is already present before cherry-picking.
-The checker counts closed backport PRs as found: do not recreate or reopen them
-without asking. It only finds PRs that directly target the release branch, so
-also search for existing stacked backports before creating a duplicate.
+discussion. Verify the target branch and whether the change is already present
+before cherry-picking. If an existing backport PR is missing its
+`Backport of #NUMBER.` marker, offer to add it to the PR description so future
+checks can find it. Update the description only with the user's approval.
+The checker counts closed backport PRs and stacked backports as found: do not
+recreate or reopen closed PRs without asking.
 
 ## 2. Create one child session per backport PR
 
@@ -150,10 +151,10 @@ base is another backport branch. Do not add a backport suffix, source PR number,
 or issue-closing suffix to this generated title.
 
 Use the source commit body as the starting description. Remove stale backport
-markers, old Agent assessment blocks, and inherited issue-closing directives
-that would close an issue prematurely. Preserve relevant explanation, then add
-dependency links and all non-trivial conflict/adaptation notes. Towards the end,
-include this exact standalone line for the primary source:
+markers and old Agent assessment blocks, but preserve issue-closing directives.
+Preserve relevant explanation, then add dependency links and all non-trivial
+conflict/adaptation notes. Towards the end, include this exact standalone line
+for the primary source:
 
 ```text
 Backport of #NUMBER.
@@ -176,14 +177,17 @@ If expected files were discarded, regenerate the full app-size expectations,
 including preserved APIs and native dependencies:
 
 ```bash
-WRITE_KNOWN_FAILURES=1 FORCE_UPDATE_KNOWN_FAILURES=1 tests-dotnet AppSizeTest
+(
+    cd tests/dotnet/UnitTests
+    WRITE_KNOWN_FAILURES=1 FORCE_UPDATE_KNOWN_FAILURES=1 dotnet test DotNetUnitTests.csproj \
+        -tl:off --filter '(FullyQualifiedName~AppSizeTest)'
+)
 ```
 
 The force setting makes this a full refresh, including sizes within tolerance.
 Run all applicable platforms and variants, not just the first failing case.
-If `tests-dotnet` is unavailable, use the equivalent NUnit invocation documented
-by the target branch. A failed or incomplete run is a blocker: do not silently
-keep source-branch expectations or claim regeneration succeeded.
+A failed or incomplete run is a blocker: do not silently keep source-branch
+expectations or claim regeneration succeeded.
 
 Inspect the regenerated diff, then commit only the expected files with
 `[tests] Update expected sizes.` and the required co-author trailer. Do not create
@@ -215,5 +219,4 @@ Do not merge PRs or enable auto-merge.
 Report each source, release target, child session, and PR URL (or committed branch
 if not published). Describe every non-trivial resolution and included dependency
 to the user as well as in the PR description. Mention expected-file regeneration
-and any blockers. Rerun discovery after publication, remembering that stacked
-PRs remain reported as missing until they target the release branch or land.
+and any blockers. Rerun discovery after publication.

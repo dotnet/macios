@@ -31,9 +31,9 @@ usage ()
 Usage: $(basename "$0")
 
 Verify that every merged pull request with a backport label has a pull request
-targeting the corresponding release branch, or a matching backport commit in
-that branch's history. Open, closed, and merged backport pull requests all
-count.
+targeting the corresponding release branch (directly or through a stack), or a
+matching backport commit in that branch's history. Open, closed, and merged
+backport pull requests all count.
 
 Also report labeled issues whose linked closing pull requests lack the same
 backport label. Extra labels on pull requests are allowed.
@@ -69,6 +69,33 @@ trap 'rm -rf "$temporary_directory"' EXIT
 
 missing=0
 label_mismatch=0
+
+fetch_backport_prs ()
+{
+	# shellcheck disable=SC2016 # GraphQL variables are not shell variables.
+	gh api graphql \
+		--paginate \
+		-F owner="${repository%/*}" \
+		-F name="${repository#*/}" \
+		-f query='
+			query($owner: String!, $name: String!, $endCursor: String) {
+				repository(owner: $owner, name: $name) {
+					defaultBranchRef { name }
+					pullRequests(first: 100, after: $endCursor, orderBy: {field: CREATED_AT, direction: DESC}) {
+						nodes { number title url state body baseRefName headRefName headRepository { nameWithOwner } }
+						pageInfo { hasNextPage endCursor }
+					}
+				}
+			}
+		' |
+		jq -c --arg net10 "$net10_branch" --arg net11 "$net11_branch" '
+			.data.repository as $repo |
+			$repo.pullRequests.nodes[] |
+			select(.baseRefName != $repo.defaultBranchRef.name or .baseRefName == $net10 or .baseRefName == $net11)
+		' > "$temporary_directory/backports.jsonl"
+
+	jq -s '.' "$temporary_directory/backports.jsonl" > "$temporary_directory/backports.json"
+}
 
 check_issue_labels ()
 {
@@ -154,7 +181,6 @@ check_backports ()
 	local target_branch=$2
 	local target_ref
 	local sources_file="$temporary_directory/sources.json"
-	local backports_file="$temporary_directory/backports.json"
 	local history_file="$temporary_directory/history.json"
 	local results_file="$temporary_directory/results.json"
 	local message prefix source_title index remaining
@@ -183,25 +209,6 @@ check_backports ()
 		' |
 		jq '[.[].data.repository.pullRequests.nodes[]]' > "$sources_file"
 
-	# shellcheck disable=SC2016 # GraphQL variables are not shell variables.
-	gh api graphql \
-		--paginate \
-		--slurp \
-		-F owner="${repository%/*}" \
-		-F name="${repository#*/}" \
-		-f branch="$target_branch" \
-		-f query='
-			query($owner: String!, $name: String!, $branch: String!, $endCursor: String) {
-				repository(owner: $owner, name: $name) {
-					pullRequests(first: 100, after: $endCursor, baseRefName: $branch, orderBy: {field: CREATED_AT, direction: DESC}) {
-						nodes { number title url state body }
-						pageInfo { hasNextPage endCursor }
-					}
-				}
-			}
-		' |
-		jq '[.[].data.repository.pullRequests.nodes[]]' > "$backports_file"
-
 	git log --format='%H%x1f%B%x1e' "$target_ref" |
 		jq -Rs '
 			split("\u001e") |
@@ -218,9 +225,16 @@ check_backports ()
 
 	jq \
 		--arg branch "$target_branch" \
-		--slurpfile backports "$backports_file" \
+		--arg repository "$repository" \
+		--slurpfile backports "$temporary_directory/backports.json" \
 		--slurpfile history "$history_file" \
 		'
+			def reaches_target($branch; $target; $heads; $visited):
+				if $branch == $target then true
+				elif $visited[$branch] then false
+				else any($heads[$branch][]?; reaches_target(.; $target; $heads; $visited + {($branch): true}))
+				end;
+
 			def index_backports($items; $field):
 				reduce $items[] as $item (
 					{};
@@ -234,7 +248,14 @@ check_backports ()
 					)
 				);
 
-			index_backports($backports[0]; "body") as $backports_by_source |
+			(reduce $backports[0][] as $pr (
+				{};
+				if $pr.headRepository.nameWithOwner == $repository then
+					.[$pr.headRefName] += [$pr.baseRefName]
+				else . end
+			)) as $heads |
+			[$backports[0][] | select(reaches_target(.baseRefName; $branch; $heads; {}))] as $target_backports |
+			index_backports($target_backports; "body") as $backports_by_source |
 			index_backports($history[0]; "message") as $commits_by_source |
 			map(
 				. as $source
@@ -321,6 +342,7 @@ check_backports ()
 
 check_issue_labels "backport-to-net11.0"
 check_issue_labels "backport-to-net10.0"
+fetch_backport_prs
 check_backports "backport-to-net11.0" "$net11_branch"
 check_backports "backport-to-net10.0" "$net10_branch"
 

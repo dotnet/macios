@@ -40,7 +40,7 @@ Also report labeled issues whose linked closing pull requests in the same
 repository lack the same backport label. Extra labels on pull requests are allowed.
 
 Options:
-  -v, --verbose  List merged backport pull requests instead of showing a count
+  -v, --verbose  List merged backports instead of showing a count
   -h, --help     Show this help
 
 Environment variables:
@@ -349,7 +349,7 @@ check_backports ()
 	if [[ $(jq length "$results_file") -eq 0 ]]; then
 		printf '  %sNo merged pull requests have this label.%s\n' "$yellow" "$reset"
 		if [[ $verbose -eq 0 ]]; then
-			printf '  %s[OK]%s Merged backport PRs: 0\n' "$green" "$reset"
+			printf '  %s[OK]%s Backports found: 0\n' "$green" "$reset"
 		fi
 		echo
 		return
@@ -369,6 +369,10 @@ check_backports ()
 			printf -v message '#%s -> #%s (%s)' "$source_number" "$backport_number" "$backport_state"
 			;;
 		found-in-history)
+			if [[ $verbose -eq 0 ]]; then
+				merged_count=$((merged_count + 1))
+				continue
+			fi
 			printf -v message '#%s -> commit %.12s (in %s history)' "$source_number" "$history_commit" "$target_branch"
 			;;
 		missing)
@@ -413,7 +417,7 @@ check_backports ()
 		printf '%s%*s  %s\n' "$remaining" "$((message_width - ${#message}))" "" "${titles[$index]}"
 	done
 	if [[ $verbose -eq 0 ]]; then
-		printf '  %s[OK]%s Merged backport PRs: %s\n' "$green" "$reset" "$merged_count"
+		printf '  %s[OK]%s Backports found: %s\n' "$green" "$reset" "$merged_count"
 	fi
 	echo
 }

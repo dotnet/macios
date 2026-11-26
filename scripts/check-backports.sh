@@ -149,6 +149,7 @@ check_issue_labels ()
 	local pull_requests_file="$temporary_directory/issue-pull-requests.json"
 	local labels_file="$temporary_directory/labels.json"
 	local issue_number issue_url more_pull_requests pr_number pr_url pr_repository truncated
+	local found_mismatch=0
 
 	# shellcheck disable=SC2016 # GraphQL variables are not shell variables.
 	gh api graphql \
@@ -182,7 +183,6 @@ check_issue_labels ()
 		' |
 		jq '[.[].data.repository.issues.nodes[]]' > "$issues_file"
 
-	printf '%s%s: issue labels%s\n' "$cyan" "$label" "$reset"
 	while IFS=$'\t' read -r issue_number issue_url more_pull_requests; do
 		if [[ $more_pull_requests == "true" ]]; then
 			# shellcheck disable=SC2016 # GraphQL variables are not shell variables.
@@ -229,6 +229,10 @@ check_issue_labels ()
 				' "$pull_requests_file" > "$labels_file"
 			fi
 			if ! jq -e --arg label "$label" 'index($label) != null' "$labels_file" > /dev/null; then
+				if [[ $found_mismatch -eq 0 ]]; then
+					printf '%s%s: issue labels%s\n' "$cyan" "$label" "$reset"
+					found_mismatch=1
+				fi
 				printf '  %s[LABEL MISMATCH]%s Issue %s -> PR %s lacks %s\n' "$red" "$reset" "$issue_url" "$pr_url" "$label"
 				label_mismatch=1
 			fi
@@ -239,7 +243,9 @@ check_issue_labels ()
 			' "$pull_requests_file"
 		)
 	done < <(jq -r '.[] | [.number, .url, .closedByPullRequestsReferences.pageInfo.hasNextPage] | @tsv' "$issues_file")
-	echo
+	if [[ $found_mismatch -ne 0 ]]; then
+		echo
+	fi
 }
 
 check_backports ()

@@ -349,7 +349,7 @@ check_backports ()
 	if [[ $(jq length "$results_file") -eq 0 ]]; then
 		printf '  %sNo merged pull requests have this label.%s\n' "$yellow" "$reset"
 		if [[ $verbose -eq 0 ]]; then
-			printf '  %s[OK]%s Backports found: 0\n' "$green" "$reset"
+			printf '  %s[OK]%s Merged backports found: 0\n' "$green" "$reset"
 		fi
 		echo
 		return
@@ -417,7 +417,7 @@ check_backports ()
 		printf '%s%*s  %s\n' "$remaining" "$((message_width - ${#message}))" "" "${titles[$index]}"
 	done
 	if [[ $verbose -eq 0 ]]; then
-		printf '  %s[OK]%s Backports found: %s\n' "$green" "$reset" "$merged_count"
+		printf '  %s[OK]%s Merged backports: %s\n' "$green" "$reset" "$merged_count"
 	fi
 	echo
 }

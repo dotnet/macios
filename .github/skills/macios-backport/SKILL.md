@@ -245,7 +245,9 @@ Do not choose on the user's behalf.
 A request to implement backports does not by itself authorize a push or PR
 creation. Without that authorization, leave committed branches ready and report
 them. If PR creation was requested, follow the repository's review and editor
-approval requirements; prefill the exact title and description above. If the
+approval requirements; prefill the exact title and description above. Tell
+reviewers not to build, run tests, or change files; builds belong to the
+child, under the shared build lock. If the
 user changes the title, confirm the deviation from the exact-title requirement.
 Before publishing, fetch the actual PR base and verify it is an ancestor of
 HEAD. If it moved ahead, stop and request a rebase; do not merge or rebase without

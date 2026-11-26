@@ -90,19 +90,33 @@ Record the starting child HEAD as `BACKPORT_BASE` before applying any source
 changes. Preserve source authorship and commit messages, and add the required
 Copilot co-author trailer to new commits. Do not amend existing commits.
 
-### Expected-file conflicts
+### Expected files
 
-If **any** conflict occurs under `tests/dotnet/UnitTests/expected/`, discard
-**all incoming changes in that directory**, not just conflicted files or hunks.
-Restore the whole directory in the index and worktree from `BACKPORT_BASE`.
+Before cherry-picking, check `tests/dotnet/UnitTests/AppSizeTest.cs` on the freshly
+fetched final release target to see whether the `AppSizeTest` fixture is ignored.
+Check each target on every run; do not assume a branch is still ignored.
+
+If the fixture is ignored, exclude **all incoming changes** under
+`tests/dotnet/UnitTests/expected/`, even if they apply cleanly. Use `--no-commit`
+when cherry-picking so the directory can be restored from `BACKPORT_BASE` before
+committing each source change.
+
+If the fixture is not ignored and **any** conflict occurs under
+`tests/dotnet/UnitTests/expected/`, discard **all incoming changes in that
+directory**, not just conflicted files or hunks.
+
+In either case, restore the whole directory in the index and worktree from
+`BACKPORT_BASE`.
 This must also remove files introduced by the backport. Drop earlier incoming
 expected-file changes in a multi-commit backport and exclude later ones too.
 Do not discard changes outside that directory.
 
 Resolve any remaining conflicts, then finish the cherry-pick. If nothing remains
 because the commit only changed expected files, skip that cherry-pick and record
-why. Regenerate the expectations in step 5; do not treat discarded files as a
-completed backport.
+why. If the fixture is ignored, do not regenerate expectations or temporarily
+enable the tests; record the intentional omission in the report and PR
+description. Otherwise, regenerate the full expectations in step 5; do not
+treat discarded files as a completed backport.
 
 ### Other conflicts and dependencies
 
@@ -174,8 +188,9 @@ instructions, not binaries from main or another worktree. Both `make all` and
 `make install` are required for an incremental build. Use a clean build when
 switching release toolchains or when required by the build instructions.
 
-If expected files were discarded, regenerate the full app-size expectations,
-including preserved APIs and native dependencies:
+If expected files were discarded because of conflicts and the target fixture is
+not ignored, regenerate the full app-size expectations, including preserved
+APIs and native dependencies:
 
 ```bash
 (

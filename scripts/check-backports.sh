@@ -35,6 +35,9 @@ targeting the corresponding release branch, or a matching backport commit in
 that branch's history. Open, closed, and merged backport pull requests all
 count.
 
+Also report labeled issues whose linked closing pull requests lack the same
+backport label. Extra labels on pull requests are allowed.
+
 Environment variables:
   REPOSITORY    GitHub repository (default: $repository)
   REMOTE        Git remote to fetch release branches from (default: $remote)
@@ -65,6 +68,85 @@ temporary_directory=$(mktemp -d)
 trap 'rm -rf "$temporary_directory"' EXIT
 
 missing=0
+label_mismatch=0
+
+check_issue_labels ()
+{
+	local label=$1
+	local issues_file="$temporary_directory/issues.json"
+	local pull_requests_file="$temporary_directory/issue-pull-requests.json"
+	local labels_file="$temporary_directory/labels.json"
+	local issue_number issue_url pr_number pr_url pr_repository truncated
+
+	# shellcheck disable=SC2016 # GraphQL variables are not shell variables.
+	gh api graphql \
+		--paginate \
+		--slurp \
+		-F owner="${repository%/*}" \
+		-F name="${repository#*/}" \
+		-f label="$label" \
+		-f query='
+			query($owner: String!, $name: String!, $label: String!, $endCursor: String) {
+				repository(owner: $owner, name: $name) {
+					issues(first: 100, after: $endCursor, labels: [$label], states: [OPEN, CLOSED]) {
+						nodes { number url }
+						pageInfo { hasNextPage endCursor }
+					}
+				}
+			}
+		' |
+		jq '[.[].data.repository.issues.nodes[]]' > "$issues_file"
+
+	printf '%s%s: issue labels%s\n' "$cyan" "$label" "$reset"
+	while IFS=$'\t' read -r issue_number issue_url; do
+		# shellcheck disable=SC2016 # GraphQL variables are not shell variables.
+		gh api graphql \
+			--paginate \
+			--slurp \
+			-F owner="${repository%/*}" \
+			-F name="${repository#*/}" \
+			-F number="$issue_number" \
+			-f query='
+				query($owner: String!, $name: String!, $number: Int!, $endCursor: String) {
+					repository(owner: $owner, name: $name) {
+						issue(number: $number) {
+							closedByPullRequestsReferences(first: 100, after: $endCursor, includeClosedPrs: true) {
+								nodes {
+									number url
+									repository { nameWithOwner }
+									labels(first: 100) {
+										nodes { name }
+										pageInfo { hasNextPage }
+									}
+								}
+								pageInfo { hasNextPage endCursor }
+							}
+						}
+					}
+				}
+			' |
+			jq '[.[].data.repository.issue.closedByPullRequestsReferences.nodes[]]' > "$pull_requests_file"
+
+		while IFS=$'\t' read -r pr_number pr_url pr_repository truncated; do
+			if [[ $truncated == "true" ]]; then
+				gh api --paginate --slurp "repos/$pr_repository/issues/$pr_number/labels" |
+					jq '[.[][] | .name]' > "$labels_file"
+			else
+				jq --argjson number "$pr_number" --arg repository "$pr_repository" '
+					.[] | select(.number == $number and .repository.nameWithOwner == $repository) |
+					[.labels.nodes[].name]
+				' "$pull_requests_file" > "$labels_file"
+			fi
+			if ! jq -e --arg label "$label" 'index($label) != null' "$labels_file" > /dev/null; then
+				printf '  %s[LABEL MISMATCH]%s Issue %s -> PR %s lacks %s\n' "$red" "$reset" "$issue_url" "$pr_url" "$label"
+				label_mismatch=1
+			fi
+		done < <(
+			jq -r '.[] | [.number, .url, .repository.nameWithOwner, .labels.pageInfo.hasNextPage] | @tsv' "$pull_requests_file"
+		)
+	done < <(jq -r '.[] | [.number, .url] | @tsv' "$issues_file")
+	echo
+}
 
 check_backports ()
 {
@@ -237,12 +319,22 @@ check_backports ()
 	echo
 }
 
+check_issue_labels "backport-to-net11.0"
+check_issue_labels "backport-to-net10.0"
 check_backports "backport-to-net11.0" "$net11_branch"
 check_backports "backport-to-net10.0" "$net10_branch"
 
 if [[ $missing -ne 0 ]]; then
 	printf '%sOne or more backports are missing.%s\n' "$red" "$reset" >&2
+fi
+
+if [[ $label_mismatch -ne 0 ]]; then
+	printf '%sOne or more issue backport labels are missing from linked pull requests.%s\n' "$red" "$reset" >&2
 	exit 1
 fi
 
-printf '%sAll labeled pull requests have a backport.%s\n' "$green" "$reset"
+if [[ $missing -ne 0 ]]; then
+	exit 1
+fi
+
+printf '%sAll labeled pull requests have a backport, and issue labels match.%s\n' "$green" "$reset"

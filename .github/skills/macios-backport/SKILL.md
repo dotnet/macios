@@ -1,0 +1,219 @@
+---
+name: macios-backport
+description: >-
+  Find and implement missing dotnet/macios backports with scripts/check-backports.sh.
+  Use when asked to backport PRs, find missing backports, or process backport labels.
+  Check issue/PR label mismatches with the user, resolve conflicts and dependencies,
+  regenerate conflicting app-size expectations, and use one child session per backport PR.
+---
+
+# Backport macios PRs
+
+Find missing backports and prepare them against the appropriate release branch.
+Run discovery in the coordinating session; do each backport PR's code work in its
+own child session.
+
+## 1. Find the work and resolve label mismatches
+
+Run from the repository root:
+
+```bash
+./scripts/check-backports.sh
+```
+
+The defaults are `backport-to-net10.0` -> `release/10.0.1xx` and
+`backport-to-net11.0` -> `release/11.0.1xx`. Honor any `REPOSITORY`, `REMOTE`,
+`NET10_BRANCH`, or `NET11_BRANCH` overrides. A source PR and target release branch
+form one backport job; the same source may need two jobs.
+
+Exit 1 can mean missing backports or issue/PR label mismatches; read the output to
+distinguish them from command failures. Authentication, API, and fetch errors are
+blockers, not an empty work list.
+
+**Before starting backports, pause for every `[LABEL MISMATCH]`.** Show the issue,
+linked closing PR, and missing label. Use `ask_user` to let the user choose whether
+to add the label to the PR, remove it from the issue, or leave it unchanged and
+skip that issue/PR/target combination. Do not decide or edit labels on the user's
+behalf. After applying an approved label change, rerun discovery. Extra labels on
+a PR are allowed. Issues without linked closing PRs do not imply a backport job.
+
+Read each missing source PR and its merged commit, linked issues, and relevant
+discussion. Ignore comments by `vs-mobiletools-engineering-service2`. Verify the
+target branch and whether the change is already present before cherry-picking.
+The checker counts closed backport PRs as found: do not recreate or reopen them
+without asking. It only finds PRs that directly target the release branch, so
+also search for existing stacked backports before creating a duplicate.
+
+## 2. Create one child session per backport PR
+
+Use the app's `create_session` tool, with an isolated worktree based on the
+intended release branch. For a dependent backport, base it on the prerequisite
+backport branch instead. Never switch the coordinator's checkout to a release
+branch or do multiple backport PRs in one child. Follow the repository's feature
+branch naming rules.
+
+Give each child the source PR number, final release target, actual PR base,
+dependency decisions, and this workflow. Relay the user's request using the
+app's user-message relay facility rather than inventing a quotation. If that
+facility is unavailable, report the blocker instead of treating coordinator
+guidance as user permission.
+
+Track source PR, release target, session, branch, dependencies, expected-file
+regeneration, conflict notes, and resulting PR URL. Reuse an existing job/session
+for the same source and target. Independent code work may run in parallel, but
+serialize builds and app-size regeneration on a shared machine.
+
+## 3. Apply the source changes
+
+Start with a clean child worktree and fetch the target branch and source PR
+from the upstream repository. Use authenticated `gh` commands; do not read token
+files or cache PR metadata across runs.
+
+For a merged source PR, use its current REST `merge_commit_sha`:
+
+```bash
+gh api "repos/dotnet/macios/pulls/$PR"
+```
+
+Fetch that commit if it is not available locally. Cherry-pick the merged commit
+with `--allow-empty`, adding `-m 1` only if the commit has multiple parents.
+This preserves changes made while merging the original PR. Do not cherry-pick
+both the merge commit and its constituent commits.
+
+If explicitly asked to backport an unmerged PR, warn that merge-time changes
+are unavailable. Fetch its head and base SHAs and apply the commits from
+`git rev-list --reverse --no-merges "$HEAD_SHA" "^$BASE_SHA"` in order.
+
+Record the starting child HEAD as `BACKPORT_BASE` before applying any source
+changes. Preserve source authorship and commit messages, and add the required
+Copilot co-author trailer to new commits. Do not amend existing commits.
+
+### Expected-file conflicts
+
+If **any** conflict occurs under `tests/dotnet/UnitTests/expected/`, discard
+**all incoming changes in that directory**, not just conflicted files or hunks.
+Restore the whole directory in the index and worktree from `BACKPORT_BASE`.
+This must also remove files introduced by the backport. Drop earlier incoming
+expected-file changes in a multi-commit backport and exclude later ones too.
+Do not discard changes outside that directory.
+
+Resolve any remaining conflicts, then finish the cherry-pick. If nothing remains
+because the commit only changed expected files, skip that cherry-pick and record
+why. Regenerate the expectations in step 5; do not treat discarded files as a
+completed backport.
+
+### Other conflicts and dependencies
+
+Resolve conflicts by understanding the source change and the target's code.
+Preserve the intended behavior; do not blindly choose either side. Read history
+to identify missing prerequisites, and check whether they are already backported
+or have an open backport.
+
+Choose the dependency layout without asking the user to make routine technical
+decisions:
+
+- Include a prerequisite, or its necessary subset, in this PR when it does not
+  make sense by itself. Explain its source and why it belongs here.
+- Backport a self-contained, independently useful prerequisite in a separate
+  child session and PR. Target the dependent PR at that prerequisite's branch,
+  keeping the final release branch explicit. Finish the lower layer first.
+
+Apply the same workflow to prerequisite PRs. Record every fully included source
+with its own `Backport of #NUMBER.` line so discovery can recognize combined backports.
+For a partial prerequisite, explain exactly what was included and what remains;
+do not imply that the whole prerequisite was backported. The checker recognizes
+the marker as completion, so use a normal source link, not a `Backport of` marker,
+for a partial prerequisite.
+
+Treat expected-file conflicts as trivial. For other resolutions, err on the
+side of reporting them as non-trivial. Record affected files, what changed from
+the original patch, why it was needed, and any remaining uncertainty. Include
+dependency additions and target-specific adaptations, even without textual
+conflicts. If intent cannot be established, ask rather than guess.
+
+## 4. Derive the exact title and description
+
+For a merged PR, derive the subject and body from the merged commit, not the
+current PR title. For an explicitly requested unmerged PR, use its title and body.
+Strip a trailing ` (#NUMBER)` from a merged commit's subject, then apply this
+bracket-prefix cleanup exactly:
+
+```bash
+SUBJECT=$(git log -1 --pretty=%s "$MERGED_SHA" | sed -e 's/ [\(]#[0-9]*[\)]$//')
+SUBJECT=$(printf '%s\n' "$SUBJECT" | sed 's/[[].*[]].*\([[].*[]]\)/\1/')
+printf '[%s] %s\n' "$TARGET_BRANCH" "$SUBJECT"
+```
+
+For an unmerged PR, apply the second command to its title before formatting.
+`TARGET_BRANCH` is the final release branch, even for a stacked PR whose actual
+base is another backport branch. Do not add a backport suffix, source PR number,
+or issue-closing suffix to this generated title.
+
+Use the source commit body as the starting description. Remove stale backport
+markers, old Agent assessment blocks, and inherited issue-closing directives
+that would close an issue prematurely. Preserve relevant explanation, then add
+dependency links and all non-trivial conflict/adaptation notes. Towards the end,
+include this exact standalone line for the primary source:
+
+```text
+Backport of #NUMBER.
+```
+
+Add the same standalone line for each fully included prerequisite. For a stack,
+link the lower PR and name the final release destination. Put a fresh Agent
+assessment at the top when required, assessing this backport against its actual
+base and final commit. Include the required visible Copilot disclosure at the
+bottom.
+
+## 5. Build, regenerate, and check the result
+
+Build and install the SDK for the target branch using that branch's repository
+instructions, not binaries from main or another worktree. Both `make all` and
+`make install` are required for an incremental build. Use a clean build when
+switching release toolchains or when required by the build instructions.
+
+If expected files were discarded, regenerate the full app-size expectations,
+including preserved APIs and native dependencies:
+
+```bash
+WRITE_KNOWN_FAILURES=1 FORCE_UPDATE_KNOWN_FAILURES=1 tests-dotnet AppSizeTest
+```
+
+The force setting makes this a full refresh, including sizes within tolerance.
+Run all applicable platforms and variants, not just the first failing case.
+If `tests-dotnet` is unavailable, use the equivalent NUnit invocation documented
+by the target branch. A failed or incomplete run is a blocker: do not silently
+keep source-branch expectations or claim regeneration succeeded.
+
+Inspect the regenerated diff, then commit only the expected files with
+`[tests] Update expected sizes.` and the required co-author trailer. Do not create
+an empty update commit. Check for unexpected worktree changes and investigate
+them instead of staging everything.
+
+Run the smallest relevant tests for the actual source changes and adaptations.
+Compare the final diff with the source and verify prerequisite order, no
+unresolved conflicts, and no unrelated changes.
+
+## 6. Publish only when requested, then report
+
+A request to implement backports does not by itself authorize a push or PR
+creation. Without that authorization, leave committed branches ready and report
+them. If PR creation was requested, follow the repository's review and editor
+approval requirements; prefill the exact title and description above. If the
+user changes the title, confirm the deviation from the exact-title requirement.
+Before publishing, fetch the actual PR base and verify it is an ancestor of
+HEAD. If it moved ahead, stop and request a rebase; do not merge or rebase without
+permission.
+
+Never force-push. Push explicitly to the matching feature branch in the upstream
+repository, not a fork, and set its upstream tracking branch. Create ready PRs
+unless told otherwise. Apply the existing `backported`, `ready-to-review`, and
+`copilot` labels; never create missing labels. Do not add `backport-to-*` labels to
+the backport PR or change source/issue labels unless the user approved it.
+Do not merge PRs or enable auto-merge.
+
+Report each source, release target, child session, and PR URL (or committed branch
+if not published). Describe every non-trivial resolution and included dependency
+to the user as well as in the PR description. Mention expected-file regeneration
+and any blockers. Rerun discovery after publication, remembering that stacked
+PRs remain reported as missing until they target the release branch or land.

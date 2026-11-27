@@ -68,7 +68,6 @@ namespace Xamarin.Bundler {
 		public string AppDirectory = ".";
 		public bool DeadStrip = true;
 		public bool EnableDebug;
-		public bool UseInterpreter; // Only applicable to mobile platforms.
 		public Optimizations Optimizations = new Optimizations ();
 #if LEGACY_TOOLS
 		public readonly RegistrarMode Registrar = RegistrarMode.Static;
@@ -154,7 +153,6 @@ namespace Xamarin.Bundler {
 
 		public List<string> DylibsToConvertToFrameworks = new List<string> ();
 		public List<string> MonoLibraries = new List<string> ();
-		public List<string> InterpretedAssemblies = new List<string> ();
 
 		public string TypeMapAssemblyName = "";
 		public string TypeMapOutputDirectory = "";
@@ -179,7 +177,6 @@ namespace Xamarin.Bundler {
 				are_any_assemblies_trimmed = value;
 			}
 		}
-		public bool EnableSGenConc;
 
 		public bool IsAnyStaticRegistrar {
 			get => Registrar == RegistrarMode.Static || Registrar == RegistrarMode.ManagedStatic || Registrar == RegistrarMode.TrimmableStatic;
@@ -371,18 +368,6 @@ namespace Xamarin.Bundler {
 			CustomLinkFlags.AddRange (lf);
 		}
 
-		public void ParseInterpreter (string value)
-		{
-			UseInterpreter = true;
-			if (!string.IsNullOrEmpty (value))
-				InterpretedAssemblies.AddRange (value.Split (new char [] { ',' }, StringSplitOptions.RemoveEmptyEntries));
-		}
-
-		public void UnsetInterpreter ()
-		{
-			UseInterpreter = false;
-			InterpretedAssemblies.Clear ();
-		}
 #endif // !LEGACY_TOOLS
 
 #if !LEGACY_TOOLS
@@ -815,35 +800,6 @@ namespace Xamarin.Bundler {
 		}
 #endif // !LEGACY_TOOLS
 
-#if !LEGACY_TOOLS
-		public string MonoGCParams {
-			get {
-				switch (Platform) {
-				case ApplePlatform.iOS:
-				case ApplePlatform.TVOS:
-					// Configure sgen to use a small nursery
-					string ret = "nursery-size=512k";
-					if (IsTodayExtension) {
-						// A bit test shows different behavior
-						// Sometimes apps are killed with ~100mb allocated,
-						// but I've seen apps allocate up to 240+mb as well
-						ret += ",soft-heap-limit=8m";
-					}
-					if (EnableSGenConc)
-						ret += ",major=marksweep-conc";
-					else
-						ret += ",major=marksweep";
-					return ret;
-				case ApplePlatform.MacCatalyst:
-				case ApplePlatform.MacOSX:
-					return EnableSGenConc ? "major=marksweep-conc" : "major=marksweep";
-				default:
-					throw ErrorHelper.CreateError (71, Errors.MX0071, Platform, ProductName);
-				}
-			}
-		}
-#endif // !LEGACY_TOOLS
-
 		public bool IsFrameworkUnavailable (string @namespace)
 		{
 			if (!Driver.GetFrameworks (this).TryGetValue (@namespace, out var fw))
@@ -939,65 +895,12 @@ namespace Xamarin.Bundler {
 			}
 		}
 
-		// For mobile device builds: returns whether an assembly is interpreted.
-		// For macOS: N/A
-		public bool IsInterpreted (string assembly)
-		{
-			if (Platform == ApplePlatform.MacOSX)
-				throw ErrorHelper.CreateError (99, Errors.MX0099, "IsInterpreted isn't a valid operation for macOS apps.");
-
-#if LEGACY_TOOLS
-			if (IsSimulatorBuild)
-				return false;
-#endif
-
-			// IsAOTCompiled and IsInterpreted are not opposites: mscorlib.dll can be both.
-			if (!UseInterpreter)
-				return false;
-
-			// Go through the list of assemblies to interpret in reverse order,
-			// so that the last option passed to mtouch takes precedence.
-			for (int i = InterpretedAssemblies.Count - 1; i >= 0; i--) {
-				var opt = InterpretedAssemblies [i];
-				if (opt == "all")
-					return true;
-				else if (opt == "-all")
-					return false;
-				else if (opt == assembly)
-					return true;
-				else if (opt [0] == '-' && opt.Substring (1) == assembly)
-					return false;
-			}
-
-			// There's an implicit 'all' at the start of the list.
-			return true;
-		}
-
-		// Returns whether an assembly is Mono AOT-compiled.
-		public bool IsAOTCompiled (string assembly)
-		{
-			// We're never AOT compiled if we're using CoreCLR
-			if (XamarinRuntime == XamarinRuntime.CoreCLR)
-				return false;
-
-			if (!UseInterpreter) {
-				if (Platform == ApplePlatform.MacCatalyst)
-					return IsArchEnabled (Abi.ARM64);
-
-				if (IsSimulatorBuild && IsArchEnabled (Abi.ARM64))
-					return true;
-
-				return IsDeviceBuild;
-			}
-
-			// IsAOTCompiled and IsInterpreted are not opposites: mscorlib.dll can be both:
-			// - mscorlib will always be processed by the AOT compiler to generate required wrapper functions for the interpreter to work
-			// - mscorlib might also be fully AOT-compiled (both when the interpreter is enabled and when it's not)
-			if (assembly == Driver.CorlibName)
-				return true;
-
-			return !IsInterpreted (assembly);
-		}
+		// Keep the existing registrar call strategy for NativeAOT on each architecture.
+		// CoreCLR and the remaining NativeAOT configurations use managed lookup.
+		public bool UseDirectUnmanagedCallersOnlyCalls =>
+			XamarinRuntime == XamarinRuntime.NativeAOT &&
+			(Platform == ApplePlatform.MacCatalyst ? IsArchEnabled (Abi.ARM64) :
+				(IsSimulatorBuild && IsArchEnabled (Abi.ARM64)) || IsDeviceBuild);
 
 		public string AssemblyName {
 			get {
@@ -1079,14 +982,6 @@ namespace Xamarin.Bundler {
 			case DlsymOptions.None:
 				return false;
 			}
-
-			// Even if this assembly is aot'ed, if we are using the interpreter we can't yet
-			// guarantee that code in this assembly won't be executed in interpreted mode,
-			// which can happen for virtual calls between assemblies, during exception handling
-			// etc. We make sure we don't strip away symbols needed for pinvoke calls.
-			// https://github.com/mono/mono/issues/14206
-			if (UseInterpreter)
-				return true;
 
 			// There are native frameworks which aren't available in the simulator, and we have
 			// bound P/Invokes to those native frameworks. This means that AOT-compiling for

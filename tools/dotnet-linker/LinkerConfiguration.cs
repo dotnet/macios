@@ -293,10 +293,6 @@ namespace Xamarin.Linker {
 					}),
 					new SaveValue ((key, storage) => saveNullableBool (key, DynamicRegistrationSupported, storage))
 				)},
-				{ "EnableSGenConc", (
-					new LoadValue ((key, value) => Application.EnableSGenConc = string.Equals ("true", value, StringComparison.OrdinalIgnoreCase)),
-					new SaveValue ((key, storage) => storage.Add ($"{key}={(Application.EnableSGenConc ? "true" : "false")}"))
-				)},
 				{ "EnvironmentVariable", (
 					// Format is either of:
 					//     NAME=VALUE
@@ -359,17 +355,6 @@ namespace Xamarin.Linker {
 							throw new InvalidOperationException ($"Unknown InlineClassGetHandle value: {value}");
 					}),
 					new SaveValue ((key, storage) => storage.Add ($"{key}={InlineClassGetHandle}"))
-				)},
-				{ "Interpreter", (
-					new LoadValue ((key, value) => {
-						if (!string.IsNullOrEmpty (value))
-							Application.ParseInterpreter (value);
-					}),
-					new SaveValue ((key, storage) => {
-						if (!Application.UseInterpreter)
-							return;
-						storage.Add ($"{key}={string.Join (",", Application.InterpretedAssemblies)}");
-					})
 				)},
 				{ "IntermediateLinkDir", (
 					new LoadValue ((key, value) => IntermediateLinkDir = value),
@@ -775,11 +760,6 @@ namespace Xamarin.Linker {
 			if (Application.TargetFramework.Platform != Platform)
 				throw ErrorHelper.CreateError (99, "Inconsistent platforms. TargetFramework={0}, Platform={1}", Application.TargetFramework.Platform, Platform);
 
-			if (Application.XamarinRuntime != XamarinRuntime.MonoVM && Application.UseInterpreter) {
-				Application.Log (4, "The interpreter is enabled, but the current runtime isn't MonoVM. The interpreter settings will be ignored.");
-				Application.UnsetInterpreter ();
-			}
-
 			if (RuntimeInformation.IsOSPlatform (OSPlatform.OSX)) {
 				Driver.ValidateXcode (Application, false, false);
 			} else if (XcodeVersion is not null) {
@@ -873,11 +853,9 @@ namespace Xamarin.Linker {
 				Application.Log ($"    Debug: {Application.EnableDebug}");
 				Application.Log ($"    Dlsym: {Application.DlsymOptions} {(Application.DlsymAssemblies is not null ? string.Join (" ", Application.DlsymAssemblies.Select (v => (v.Item2 ? "+" : "-") + v.Item1)) : string.Empty)}");
 				Application.Log ($"    DeploymentTarget: {DeploymentTarget}");
-				Application.Log ($"    EnableSGenConc {Application.EnableSGenConc}");
 				Application.Log ($"    InlineDlfcnMethods: {InlineDlfcnMethods}");
 				Application.Log ($"    IntermediateLinkDir: {IntermediateLinkDir}");
 				Application.Log ($"    IntermediateOutputPath: {IntermediateOutputPath}");
-				Application.Log ($"    InterpretedAssemblies: {string.Join (", ", Application.InterpretedAssemblies)}");
 				Application.Log ($"    ItemsDirectory: {ItemsDirectory}");
 				Application.Log ($"    {FrameworkAssemblies.Count} framework assemblies:");
 				foreach (var fw in FrameworkAssemblies.OrderBy (v => v))
@@ -903,7 +881,6 @@ namespace Xamarin.Linker {
 				Application.Log ($"    TypeMapFilePath: {TypeMapFilePath}");
 				Application.Log ($"    TypeMapOutputDirectory: {Application.TypeMapOutputDirectory}");
 				Application.Log ($"    UnmanagedCallersOnlyMapPath: {UnmanagedCallersOnlyMapPath}");
-				Application.Log ($"    UseInterpreter: {Application.UseInterpreter}");
 				Application.Log ($"    Verbosity: {Verbosity}");
 				Application.Log ($"    XamarinNativeLibraryDirectory: {XamarinNativeLibraryDirectory}");
 				Application.Log ($"    XamarinRuntime: {Application.XamarinRuntime}");

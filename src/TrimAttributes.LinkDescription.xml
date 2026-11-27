@@ -15,20 +15,6 @@
     * https://github.com/dotnet/runtime/blob/d22c74dc974a757b48380a01dd0450efba31db64/src/libraries/System.Private.CoreLib/src/ILLink/ILLink.LinkAttributes.Shared.xml#L93-L350
   -->
 
-  <!-- The attributes listed here are only removed on mono. Removing them on coreclr would change runtime behavior. -->
-  <!-- https://github.com/dotnet/runtime/blob/d22c74dc974a757b48380a01dd0450efba31db64/src/mono/System.Private.CoreLib/src/ILLink/ILLink.LinkAttributes.xml#L4-L16 -->
-  <assembly fullname="System.Private.CoreLib" feature="ObjCRuntime.AggressiveAttributeTrimmingMono" featurevalue="true">
-    <type fullname="System.Runtime.CompilerServices.IntrinsicAttribute">
-      <attribute internal="RemoveAttributeInstances" />
-    </type>
-  </assembly>
-  <assembly fullname="*" feature="ObjCRuntime.AggressiveAttributeTrimmingMono" featurevalue="true">
-    <!-- Internal attributes shared as implementation, so they could be in any assembly -->
-    <type fullname="System.Runtime.Versioning.NonVersionableAttribute">
-      <attribute internal="RemoveAttributeInstances" />
-    </type>
-  </assembly>
-
   <assembly fullname="System.Private.CoreLib" feature="ObjCRuntime.AggressiveAttributeTrimmingOnlyWithStaticRegistrar" featurevalue="true">
     <type fullname="System.Runtime.CompilerServices.ExtensionAttribute">
       <attribute internal="RemoveAttributeInstances" />

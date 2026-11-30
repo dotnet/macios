@@ -3649,10 +3649,13 @@ namespace VideoToolbox {
 		Ready = 2,
 	}
 
+	/// <summary>Enumerates the order in which frames are submitted to the super resolution scaler.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum VTSuperResolutionScalerParametersSubmissionMode : long {
+		/// <summary>Frames are submitted in any order.</summary>
 		Random = 1,
+		/// <summary>Frames are submitted in sequential order.</summary>
 		Sequential = 2,
 	}
 }

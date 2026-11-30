@@ -2480,14 +2480,20 @@ namespace MetalPerformanceShadersGraph {
 		RoundToOdd = 5,
 	}
 
+	/// <summary>Enumerates the activation functions of a recurrent neural network (RNN).</summary>
 	[iOS (15, 4), TV (15, 4), MacCatalyst (15, 4)]
 	[Native]
 	[NativeName ("MPSGraphRNNActivation")]
 	public enum MPSGraphRnnActivation : ulong {
+		/// <summary>No activation function.</summary>
 		None = 0,
+		/// <summary>The rectified linear unit (ReLU) function.</summary>
 		Relu,
+		/// <summary>The hyperbolic tangent function.</summary>
 		Tanh,
+		/// <summary>The sigmoid function.</summary>
 		Sigmoid,
+		/// <summary>The hard sigmoid function.</summary>
 		HardSigmoid,
 	}
 

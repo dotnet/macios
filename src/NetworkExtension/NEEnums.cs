@@ -503,12 +503,16 @@ namespace NetworkExtension {
 		InactiveSession = 4,
 	}
 
+	/// <summary>Enumerates the protocols used to send DNS queries.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native ("NEDNSProtocol")]
 	public enum NEDnsProtocol : long {
+		/// <summary>Unencrypted DNS.</summary>
 		Cleartext = 1,
+		/// <summary>DNS over TLS.</summary>
 		Tls = 2,
+		/// <summary>DNS over HTTPS.</summary>
 		Https = 3,
 	}
 

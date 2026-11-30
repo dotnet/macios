@@ -5011,9 +5011,6 @@ F:Network.NWPathUnsatisfiedReason.CellularDenied
 F:Network.NWPathUnsatisfiedReason.LocalNetworkDenied
 F:Network.NWPathUnsatisfiedReason.NotAvailable
 F:Network.NWPathUnsatisfiedReason.WifiDenied
-F:NetworkExtension.NEDnsProtocol.Cleartext
-F:NetworkExtension.NEDnsProtocol.Https
-F:NetworkExtension.NEDnsProtocol.Tls
 F:NetworkExtension.NEDnsSettingsManagerError.CannotBeRemoved
 F:NetworkExtension.NEDnsSettingsManagerError.Disabled
 F:NetworkExtension.NEDnsSettingsManagerError.Invalid
@@ -56779,7 +56776,6 @@ T:NetworkExtension.NEDatagramRead
 T:NetworkExtension.NEDatagramWriteResult
 T:NetworkExtension.NEDnsOverHttpsSettings
 T:NetworkExtension.NEDnsOverTlsSettings
-T:NetworkExtension.NEDnsProtocol
 T:NetworkExtension.NEDnsSettingsManager
 T:NetworkExtension.NEDnsSettingsManagerError
 T:NetworkExtension.NEEthernetTunnelNetworkSettings

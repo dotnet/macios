@@ -6035,9 +6035,6 @@ F:UIKit.UIActivityIndicatorViewStyle.Large
 F:UIKit.UIActivityIndicatorViewStyle.Medium
 F:UIKit.UIBarButtonSystemItem.Close
 F:UIKit.UIBarButtonSystemItem.WritingTools
-F:UIKit.UIBarMinimizationSafeAreaAdjustment.Automatic
-F:UIKit.UIBarMinimizationSafeAreaAdjustment.Disabled
-F:UIKit.UIBarMinimizationSafeAreaAdjustment.Enabled
 F:UIKit.UIBehavioralStyle.Automatic
 F:UIKit.UIBehavioralStyle.Mac
 F:UIKit.UIBehavioralStyle.Pad
@@ -58480,7 +58477,6 @@ T:UIKit.UIBarButtonItemStateAppearance
 T:UIKit.UIBarButtonItemVisibilityPriority
 T:UIKit.UIBarItem
 T:UIKit.UIBarMinimization
-T:UIKit.UIBarMinimizationSafeAreaAdjustment
 T:UIKit.UIBehavioralStyle
 T:UIKit.UIBezierPath
 T:UIKit.UIBlurEffect

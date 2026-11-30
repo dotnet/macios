@@ -4940,12 +4940,16 @@ namespace UIKit {
 	}
 
 	// NSInteger -> UIBarMinimization.h
+	/// <summary>Enumerates how the safe area is adjusted when a bar minimizes.</summary>
 	[TV (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum UIBarMinimizationSafeAreaAdjustment : long {
+		/// <summary>The system picks the behavior.</summary>
 		Automatic = 0,
+		/// <summary>The safe area is adjusted when the bar minimizes.</summary>
 		[NoTV]
 		Enabled,
+		/// <summary>The safe area isn't adjusted when the bar minimizes.</summary>
 		[NoTV]
 		Disabled,
 	}

@@ -87,12 +87,6 @@ F:AppKit.NSCursorFrameResizePosition.Right
 F:AppKit.NSCursorFrameResizePosition.Top
 F:AppKit.NSCursorFrameResizePosition.TopLeft
 F:AppKit.NSCursorFrameResizePosition.TopRight
-F:AppKit.NSDirectionalRectEdge.All
-F:AppKit.NSDirectionalRectEdge.Bottom
-F:AppKit.NSDirectionalRectEdge.Leading
-F:AppKit.NSDirectionalRectEdge.None
-F:AppKit.NSDirectionalRectEdge.Top
-F:AppKit.NSDirectionalRectEdge.Trailing
 F:AppKit.NSEventModifierFlags.CapsLock
 F:AppKit.NSEventModifierFlags.Command
 F:AppKit.NSEventModifierFlags.Control
@@ -52229,7 +52223,6 @@ T:AppKit.NSDatePickerCell
 T:AppKit.NSDictionaryController
 T:AppKit.NSDictionaryControllerKeyValuePair
 T:AppKit.NSDiffableDataSourceSnapshot`2
-T:AppKit.NSDirectionalRectEdge
 T:AppKit.NSDockTile
 T:AppKit.NSDocument
 T:AppKit.NSDocumentController

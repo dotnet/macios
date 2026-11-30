@@ -6084,8 +6084,6 @@ F:UIKit.UISplitViewControllerDisplayMode.TwoDisplaceSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoOverSecondary
 F:UIKit.UIStatusBarStyle.DarkContent
 F:UIKit.UITableViewStyle.InsetGrouped
-F:UIKit.UITextInteractionMode.Editable
-F:UIKit.UITextInteractionMode.NonEditable
 F:UIKit.UITextItemContentType.Link
 F:UIKit.UITextItemContentType.Tag
 F:UIKit.UITextItemContentType.TextAttachment
@@ -58188,7 +58186,6 @@ T:UIKit.UITextInputPasswordRules
 T:UIKit.UITextInputReturnHandler
 T:UIKit.UITextInputStringTokenizer
 T:UIKit.UITextInteraction
-T:UIKit.UITextInteractionMode
 T:UIKit.UITextItem
 T:UIKit.UITextItemContentType
 T:UIKit.UITextItemMenuConfiguration

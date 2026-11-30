@@ -4179,10 +4179,13 @@ namespace UIKit {
 		LowConfidence,
 	}
 
+	/// <summary>Enumerates the interaction modes of a text interaction.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UITextInteractionMode : long {
+		/// <summary>The text can be edited.</summary>
 		Editable,
+		/// <summary>The text can't be edited.</summary>
 		NonEditable,
 	}
 

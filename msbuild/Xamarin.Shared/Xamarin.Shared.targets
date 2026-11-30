@@ -185,10 +185,25 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<BindingResourcePath>$(OutputPath)$(AssemblyName).resources</BindingResourcePath>
 	</PropertyGroup>
 
+	<Target Name="_ComputeBindingResourcePackageInputs" DependsOnTargets="_ExpandNativeReferences">
+		<PropertyGroup>
+			<_BindingResourcePackageInputCache>$(DeviceSpecificIntermediateOutputPath)binding-resource-package.inputs</_BindingResourcePackageInputCache>
+		</PropertyGroup>
+		<WriteLinesToFile
+			File="$(_BindingResourcePackageInputCache)"
+			Lines="@(NativeReference)"
+			Overwrite="true"
+			WriteOnlyWhenDifferent="true"
+		/>
+		<ItemGroup>
+			<FileWrites Include="$(_BindingResourcePackageInputCache)" />
+		</ItemGroup>
+	</Target>
+
 	<Target Name="_CreateBindingResourcePackage"
 		Condition="'$(_DisableBindingProjectBuild)' != 'true' And '$(NoBindingEmbedding)' == 'true'"
-		DependsOnTargets="_ExpandNativeReferences"
-		Inputs="$(MSBuildAllProjects);$(MSBuildProjectFullPath);@(ObjcBindingApiDefinition);@(ObjcBindingCoreSource);@(ReferencePath);@(ObjcBindingNativeLibrary);@(_FrameworkNativeReference);@(_FileNativeReference)"
+		DependsOnTargets="_ComputeBindingResourcePackageInputs"
+		Inputs="$(MSBuildAllProjects);$(MSBuildProjectFullPath);$(_BindingResourcePackageInputCache);@(ObjcBindingApiDefinition);@(ObjcBindingCoreSource);@(ReferencePath);@(ObjcBindingNativeLibrary);@(_FrameworkNativeReference);@(_FileNativeReference)"
 		Outputs="$(BindingResourcePath).stamp">
 
 		<!-- CompressBindingResourcePackage specifies whether the package should be compressed (zipped) or not

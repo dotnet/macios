@@ -1469,8 +1469,10 @@ namespace CoreMedia {
 		OverUnder = ('o' << 24) + ('v' << 16) + ('e' << 8) + 'r', // 'over',
 	}
 
+	/// <summary>Enumerates the format types of tagged buffer groups.</summary>
 	[MacCatalyst (17, 0), TV (17, 0), iOS (17, 0)]
 	public enum CMTaggedBufferGroupFormatType {
+		/// <summary>A tagged buffer group.</summary>
 		TaggedBufferGroup = ('t' << 24) + ('b' << 16) + ('g' << 8) + 'r', // 'tbgr',
 	}
 

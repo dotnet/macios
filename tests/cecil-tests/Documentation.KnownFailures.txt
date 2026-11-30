@@ -3189,9 +3189,6 @@ F:HealthKit.HKCategoryValueSleepAnalysis.AsleepREM
 F:HealthKit.HKCharacteristicTypeIdentifier.ActivityMoveMode
 F:HealthKit.HKClinicalTypeIdentifier.ClinicalNoteRecord
 F:HealthKit.HKClinicalTypeIdentifier.CoverageRecord
-F:HealthKit.HKElectrocardiogramSymptomsStatus.None
-F:HealthKit.HKElectrocardiogramSymptomsStatus.NotSet
-F:HealthKit.HKElectrocardiogramSymptomsStatus.Present
 F:HealthKit.HKErrorCode.BackgroundWorkoutSessionNotAllowed
 F:HealthKit.HKErrorCode.DataSizeExceeded
 F:HealthKit.HKErrorCode.NoData
@@ -55879,7 +55876,6 @@ T:HealthKit.HKDiscreteQuantitySample
 T:HealthKit.HKElectrocardiogram
 T:HealthKit.HKElectrocardiogramQuery
 T:HealthKit.HKElectrocardiogramQueryDataHandler
-T:HealthKit.HKElectrocardiogramSymptomsStatus
 T:HealthKit.HKElectrocardiogramType
 T:HealthKit.HKElectrocardiogramVoltageMeasurement
 T:HealthKit.HKFhirRelease

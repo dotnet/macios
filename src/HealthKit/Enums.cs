@@ -934,12 +934,16 @@ namespace HealthKit {
 		AppleWatchSimilarToLeadI = 1,
 	}
 
+	/// <summary>Enumerates whether the user reported symptoms during an electrocardiogram.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HKElectrocardiogramSymptomsStatus : long {
+		/// <summary>The symptom status wasn't set.</summary>
 		NotSet = 0,
+		/// <summary>The user reported no symptoms.</summary>
 		None = 1,
+		/// <summary>The user reported symptoms.</summary>
 		Present = 2,
 	}
 

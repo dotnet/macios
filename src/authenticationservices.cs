@@ -153,19 +153,28 @@ namespace AuthenticationServices {
 		FailedNoRetry = 3,
 	}
 
+	/// <summary>Enumerates the options for a Platform SSO request.</summary>
 	[NoTV, NoiOS, NoMacCatalyst]
 	[Flags]
 	[Native]
 	public enum ASAuthorizationProviderExtensionRequestOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>The extension can show user interface.</summary>
 		UserInteractionEnabled = 1uL << 0,
+		/// <summary>The request repairs the registration.</summary>
 		RegistrationRepair = 1uL << 1,
+		/// <summary>The request registers the shared device keys.</summary>
 		RegistrationSharedDeviceKeys = 1uL << 2,
+		/// <summary>The request migrates the device keys.</summary>
 		RegistrationDeviceKeyMigration = 1uL << 3,
+		/// <summary>A stronger key is available.</summary>
 		[Mac (15, 0)]
 		StrongerKeyAvailable = 1uL << 4,
+		/// <summary>The user's key is no longer valid.</summary>
 		[Mac (14, 4)]
 		UserKeyInvalid = 1uL << 5,
+		/// <summary>The request happens during Setup Assistant.</summary>
 		[Mac (26, 0)]
 		SetupAssistant = 1 << 6,
 	}

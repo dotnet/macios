@@ -271,40 +271,43 @@ namespace AudioUnit {
 		System = 0,
 	}
 
+	/// <summary>Enumerates the properties of the audio hardware system object.</summary>
 	[MacCatalyst (13, 1)]
 	[NoTV]
 	[NoiOS]
 	public enum AudioObjectPropertySelector : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The list of audio devices. This is the same as <see cref="AudioObjectPropertySelector.Devices" />.</summary>
 		PropertyDevices = 1684370979, // 'dev#'
-		/// <summary>To be added.</summary>
+		/// <summary>The list of audio devices.</summary>
 		Devices = 1684370979, // 'dev#'
-		/// <summary>To be added.</summary>
+		/// <summary>The default input device.</summary>
 		DefaultInputDevice = 1682533920, // 'dIn '
-		/// <summary>To be added.</summary>
+		/// <summary>The default output device.</summary>
 		DefaultOutputDevice = 1682929012, // 'dOut'
-		/// <summary>To be added.</summary>
+		/// <summary>The device used for system sounds, such as alerts.</summary>
 		DefaultSystemOutputDevice = 1934587252, // 'sOut'
-		/// <summary>To be added.</summary>
+		/// <summary>Translates a device UID to the ID of the device.</summary>
 		TranslateUIDToDevice = 1969841252, // 'uidd'
-		/// <summary>To be added.</summary>
+		/// <summary>Whether stereo is mixed down to mono.</summary>
 		MixStereoToMono = 1937010031, // 'stmo'
-		/// <summary>To be added.</summary>
+		/// <summary>The list of audio plug-ins.</summary>
 		PlugInList = 1886152483, // 'plg#'
-		/// <summary>To be added.</summary>
+		/// <summary>Translates a bundle ID to the ID of the plug-in.</summary>
 		TranslateBundleIDToPlugIn = 1651074160, // 'bidp'
-		/// <summary>To be added.</summary>
+		/// <summary>The list of transport managers.</summary>
 		TransportManagerList = 1953326883, // 'tmg#'
-		/// <summary>To be added.</summary>
+		/// <summary>Translates a bundle ID to the ID of the transport manager.</summary>
 		TranslateBundleIDToTransportManager = 1953325673, // 'tmbi'
-		/// <summary>To be added.</summary>
+		/// <summary>The list of audio boxes.</summary>
 		BoxList = 1651472419, // 'box#'
-		/// <summary>To be added.</summary>
+		/// <summary>Translates a box UID to the ID of the box.</summary>
 		TranslateUIDToBox = 1969841250, // 'uidb'
+		/// <summary>The list of clock devices.</summary>
 		ClockDeviceList = 1668049699, //'clk#'
+		/// <summary>Translates a clock device UID to the ID of the clock device.</summary>
 		TranslateUidToClockDevice = 1969841251, // 'uidc',
 #if !XAMCORE_5_0
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the current process contains the main instance of the audio hardware system. Deprecated; use <see cref="AudioObjectPropertySelector.ProcessIsMain" /> instead.</summary>
 		[MacCatalyst (13, 1)] // This is required for .NET, because otherwise the generator thinks it's not available because it's not available on iOS.
 		[Deprecated (PlatformName.iOS, 15, 0, message: "Use the 'ProcessIsMain' element instead.")]
 		[Deprecated (PlatformName.TvOS, 15, 0, message: "Use the 'ProcessIsMain' element instead.")]
@@ -313,33 +316,39 @@ namespace AudioUnit {
 		[Obsolete ("Use the 'ProcessIsMain' element instead.")]
 		ProcessIsMaster = 1835103092, // 'mast'
 #endif // !XAMCORE_5_0
+		/// <summary>Whether the current process contains the main instance of the audio hardware system.</summary>
 		[NoiOS]
 		[MacCatalyst (15, 0), NoTV]
 		ProcessIsMain = 1835100526, // 'main'
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the audio hardware system is initializing or exiting.</summary>
 		IsInitingOrExiting = 1768845172, // 'inot'
-		/// <summary>To be added.</summary>
+		/// <summary>Used to tell the audio hardware system that the effective user ID of the process changed.</summary>
 		UserIDChanged = 1702193508, // 'euid'
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the audio of the process is audible.</summary>
 		ProcessIsAudible = 1886221684, // 'pmut'
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the CPU is allowed to idle sleep while audio is playing.</summary>
 		SleepingIsAllowed = 1936483696, // 'slep'
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the audio hardware system may unload itself after a period of inactivity.</summary>
 		UnloadingIsAllowed = 1970170980, // 'unld'
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the audio hardware system may automatically take hog mode for the process.</summary>
 		HogModeIsAllowed = 1752131442, // 'hogr'
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the user's login session is an active console session or a headless session.</summary>
 		UserSessionIsActiveOrHeadless = 1970496882, // 'user'
-		/// <summary>To be added.</summary>
+		/// <summary>Notifies that the audio service was restarted.</summary>
 		ServiceRestarted = 1936880500, // 'srst'
-		/// <summary>To be added.</summary>
+		/// <summary>How aggressively the system may optimize to save power.</summary>
 		PowerHint = 1886353256, // 'powh'
+		/// <summary>The actual sample rate of a device.</summary>
 		ActualSampleRate = 1634955892,// 'asrt',
+		/// <summary>The clock device of a device.</summary>
 		ClockDevice = 1634755428, // 'apcd',
+		/// <summary>The OS workgroup of the I/O thread of a device.</summary>
 		IOThreadOSWorkgroup = 1869838183, // 'oswg'
+		/// <summary>Whether the audio of the process is muted.</summary>
 		[NoiOS]
 		[MacCatalyst (15, 0), NoTV]
 		ProcessMute = 1634758765, // 'appm'
+		/// <summary>Whether the input of the process is muted.</summary>
 		[MacCatalyst (17, 0), NoTV]
 		InputMute = 1852403056, //pmin
 	}

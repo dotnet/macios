@@ -596,14 +596,6 @@ F:AudioUnit.AudioComponentInstantiationOptions.LoadedRemotely
 F:AudioUnit.AudioComponentStatus.InstanceTimedOut
 F:AudioUnit.AudioComponentType.SpeechSynthesize
 F:AudioUnit.AudioComponentValidationParameter.LoadOutOfProcess
-F:AudioUnit.AudioObjectPropertySelector.ActualSampleRate
-F:AudioUnit.AudioObjectPropertySelector.ClockDevice
-F:AudioUnit.AudioObjectPropertySelector.ClockDeviceList
-F:AudioUnit.AudioObjectPropertySelector.InputMute
-F:AudioUnit.AudioObjectPropertySelector.IOThreadOSWorkgroup
-F:AudioUnit.AudioObjectPropertySelector.ProcessIsMain
-F:AudioUnit.AudioObjectPropertySelector.ProcessMute
-F:AudioUnit.AudioObjectPropertySelector.TranslateUidToClockDevice
 F:AudioUnit.AudioUnitEventType.BeginParameterChangeGesture
 F:AudioUnit.AudioUnitEventType.EndParameterChangeGesture
 F:AudioUnit.AudioUnitEventType.ParameterValueChange
@@ -52741,7 +52733,6 @@ T:AudioToolbox.AUVoiceIOOtherAudioDuckingLevel
 T:AudioUnit.AU3DMixerRenderingFlags
 T:AudioUnit.AudioComponentValidationResult
 T:AudioUnit.AudioObjectPropertyScope
-T:AudioUnit.AudioObjectPropertySelector
 T:AudioUnit.AudioUnitBusType
 T:AudioUnit.AudioUnitEventType
 T:AudioUnit.AudioUnitParameterOptions

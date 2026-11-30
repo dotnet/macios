@@ -20107,12 +20107,17 @@ namespace AVFoundation {
 		float DefaultLensAperture { get; }
 	}
 
+	/// <summary>Enumerates the results of camera lens smudge detection.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum AVCaptureCameraLensSmudgeDetectionStatus : long {
+		/// <summary>Smudge detection is disabled.</summary>
 		Disabled = 0,
+		/// <summary>The lens isn't smudged.</summary>
 		SmudgeNotDetected = 1,
+		/// <summary>The lens is smudged.</summary>
 		Smudged = 2,
+		/// <summary>The status couldn't be determined.</summary>
 		Unknown = 3,
 	}
 

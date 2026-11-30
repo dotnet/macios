@@ -807,10 +807,6 @@ F:AVFoundation.AVCaptionPoint.X
 F:AVFoundation.AVCaptionPoint.Y
 F:AVFoundation.AVCaptionSize.Height
 F:AVFoundation.AVCaptionSize.Width
-F:AVFoundation.AVCaptureCameraLensSmudgeDetectionStatus.Disabled
-F:AVFoundation.AVCaptureCameraLensSmudgeDetectionStatus.Smudged
-F:AVFoundation.AVCaptureCameraLensSmudgeDetectionStatus.SmudgeNotDetected
-F:AVFoundation.AVCaptureCameraLensSmudgeDetectionStatus.Unknown
 F:AVFoundation.AVCaptureCenterStageControlMode.App
 F:AVFoundation.AVCaptureCenterStageControlMode.Cooperative
 F:AVFoundation.AVCaptureCenterStageControlMode.User
@@ -54044,7 +54040,6 @@ T:AVFoundation.AVCaptionSize
 T:AVFoundation.AVCaptureAudioFileOutput
 T:AVFoundation.AVCaptureAudioPreviewOutput
 T:AVFoundation.AVCaptureBroadcastVideoOutput
-T:AVFoundation.AVCaptureCameraLensSmudgeDetectionStatus
 T:AVFoundation.AVCaptureCenterStageControlMode
 T:AVFoundation.AVCaptureCinematicVideoFocusMode
 T:AVFoundation.AVCaptureControl

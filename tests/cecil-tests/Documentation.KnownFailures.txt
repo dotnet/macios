@@ -2357,9 +2357,6 @@ F:CoreServices.FSEventStreamCreateFlags.WithDocId
 F:CoreServices.FSEventStreamEventFlags.ItemCloned
 F:CoreServices.LSResult.MalformedLocErr
 F:CoreSpotlight.CSIndexErrorCode.MismatchedClientState
-F:CoreSpotlight.CSSearchableItemUpdateListenerOptions.Default
-F:CoreSpotlight.CSSearchableItemUpdateListenerOptions.Priority
-F:CoreSpotlight.CSSearchableItemUpdateListenerOptions.Summarization
 F:CoreSpotlight.CSSearchQuerySourceOptions.AllowMail
 F:CoreSpotlight.CSSearchQuerySourceOptions.Default
 F:CoreText.CTFontManagerError.AssetNotFound
@@ -55418,7 +55415,6 @@ T:CoreSpotlight.CoreSpotlightConstants
 T:CoreSpotlight.CSImportExtension
 T:CoreSpotlight.CSSearchableIndexDelegateGetSearchableItemsHandler
 T:CoreSpotlight.CSSearchableIndexEndIndexHandler
-T:CoreSpotlight.CSSearchableItemUpdateListenerOptions
 T:CoreSpotlight.CSSearchQueryContext
 T:CoreSpotlight.CSSuggestion
 T:CoreSpotlight.CSUserQuery

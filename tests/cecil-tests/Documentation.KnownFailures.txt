@@ -52,9 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSTextInputTraitType.Default
-F:AppKit.NSTextInputTraitType.No
-F:AppKit.NSTextInputTraitType.Yes
 F:AppKit.NSTextLayoutFragmentEnumerationOptions.EnsuresExtraLineFragment
 F:AppKit.NSTextLayoutFragmentEnumerationOptions.EnsuresLayout
 F:AppKit.NSTextLayoutFragmentEnumerationOptions.EstimatesSize
@@ -53515,7 +53512,6 @@ T:AppKit.NSTextFinder
 T:AppKit.NSTextFinderMatchingType
 T:AppKit.NSTextFinderSupport
 T:AppKit.NSTextInputContext
-T:AppKit.NSTextInputTraitType
 T:AppKit.NSTextInsertionIndicator
 T:AppKit.NSTextLayoutFragment
 T:AppKit.NSTextLayoutFragmentEnumerationOptions

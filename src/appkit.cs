@@ -34191,11 +34191,15 @@ namespace AppKit {
 		Momentary = 2,
 	}
 
+	/// <summary>Enumerates the possible values of a text input trait, such as spell checking or autocorrection.</summary>
 	[NoMacCatalyst]
 	[Native]
 	public enum NSTextInputTraitType : long {
+		/// <summary>The system default behavior is used.</summary>
 		Default,
+		/// <summary>The trait is turned off.</summary>
 		No,
+		/// <summary>The trait is turned on.</summary>
 		Yes,
 	}
 

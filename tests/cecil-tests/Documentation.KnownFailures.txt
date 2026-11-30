@@ -6874,9 +6874,6 @@ F:Vision.VNErrorCode.TuriCore
 F:Vision.VNErrorCode.UnsupportedComputeDevice
 F:Vision.VNErrorCode.UnsupportedComputeStage
 F:Vision.VNErrorCode.UnsupportedRequest
-F:Vision.VNGenerateObjectnessBasedSaliencyImageRequestRevision.One
-F:Vision.VNGenerateObjectnessBasedSaliencyImageRequestRevision.Two
-F:Vision.VNGenerateObjectnessBasedSaliencyImageRequestRevision.Unspecified
 F:Vision.VNGenerateOpticalFlowRequestComputationAccuracy.High
 F:Vision.VNGenerateOpticalFlowRequestComputationAccuracy.Low
 F:Vision.VNGenerateOpticalFlowRequestComputationAccuracy.Medium
@@ -59032,7 +59029,6 @@ T:Vision.VNGenerateAttentionBasedSaliencyImageRequest
 T:Vision.VNGenerateForegroundInstanceMaskRequest
 T:Vision.VNGenerateImageFeaturePrintRequest
 T:Vision.VNGenerateObjectnessBasedSaliencyImageRequest
-T:Vision.VNGenerateObjectnessBasedSaliencyImageRequestRevision
 T:Vision.VNGenerateOpticalFlowRequest
 T:Vision.VNGenerateOpticalFlowRequestComputationAccuracy
 T:Vision.VNGenerateOpticalFlowRequestRevision

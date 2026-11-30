@@ -5124,10 +5124,6 @@ F:TouchController.TCControlLayoutAnchorCoordinateSystem.Absolute
 F:TouchController.TCControlLayoutAnchorCoordinateSystem.Relative
 F:TouchController.TCThrottleOrientation.Horizontal
 F:TouchController.TCThrottleOrientation.Vertical
-F:TVMLKit.TVColorType.LinearGradientLeftToRight
-F:TVMLKit.TVColorType.LinearGradientTopToBottom
-F:TVMLKit.TVColorType.None
-F:TVMLKit.TVColorType.Plain
 F:TVMLKit.TVDocumentError.Cancelled
 F:TVMLKit.TVDocumentError.Failed
 F:TVMLKit.TVDocumentEvent.Appear
@@ -57578,7 +57574,6 @@ T:TVMLKit.TVApplicationControllerContext
 T:TVMLKit.TVBrowserTransitionAnimator
 T:TVMLKit.TVBrowserViewController
 T:TVMLKit.TVColor
-T:TVMLKit.TVColorType
 T:TVMLKit.TVDocumentError
 T:TVMLKit.TVDocumentEvent
 T:TVMLKit.TVDocumentViewController

@@ -8,12 +8,17 @@ using UIKit;
 
 namespace TVMLKit {
 
+	/// <summary>Enumerates the types of colors in a TVML element.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVColorType : long {
+		/// <summary>No color.</summary>
 		None,
+		/// <summary>A single plain color.</summary>
 		Plain,
+		/// <summary>A linear gradient from top to bottom.</summary>
 		LinearGradientTopToBottom,
+		/// <summary>A linear gradient from left to right.</summary>
 		LinearGradientLeftToRight,
 	}
 

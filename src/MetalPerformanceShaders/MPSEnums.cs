@@ -139,16 +139,24 @@ namespace MetalPerformanceShaders {
 		Unorm8 = NormalizedBit | 8,
 	}
 
+	/// <summary>Enumerates whether a view of a data object should alias the original or be a copy, and what kind of memory it should use. Values can be combined.</summary>
 	[Flags]
 	[Native]
 	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	public enum MPSAliasingStrategy : ulong {
+		/// <summary>The view aliases the original if possible, otherwise it's a copy.</summary>
 		Default = 0x0,
+		/// <summary>Doesn't matter whether the view aliases the original. This is the same as <see cref="F:MetalPerformanceShaders.MPSAliasingStrategy.Default" />.</summary>
 		DontCare = Default,
+		/// <summary>The view must alias the original. If it can't, no view is created.</summary>
 		ShallAlias = 1uL << 0,
+		/// <summary>The view must be a copy of the original.</summary>
 		ShallNotAlias = 1uL << 1,
+		/// <summary>Both <see cref="F:MetalPerformanceShaders.MPSAliasingStrategy.ShallAlias" /> and <see cref="F:MetalPerformanceShaders.MPSAliasingStrategy.ShallNotAlias" />. This combination is reserved.</summary>
 		AliasingReserved = ShallAlias | ShallNotAlias,
+		/// <summary>If the view isn't an alias, prefer temporary memory for it.</summary>
 		PreferTemporaryMemory = 1uL << 2,
+		/// <summary>If the view isn't an alias, prefer non-temporary memory for it.</summary>
 		PreferNonTemporaryMemory = 1uL << 3,
 	}
 

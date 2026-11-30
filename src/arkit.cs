@@ -381,9 +381,9 @@ namespace ARKit {
 		NeedLocationPermissions,
 		/// <summary>World tracking isn't stable enough.</summary>
 		WorldTrackingUnstable,
-		/// <summary>Waiting for the device's location.</summary>
+		/// <summary>Waiting for a location that is accurate enough to start geographic tracking.</summary>
 		WaitingForLocation,
-		/// <summary>Waiting for the check of whether geographic tracking is available at the location.</summary>
+		/// <summary>Waiting for the availability check of the first location to finish.</summary>
 		WaitingForAvailabilityCheck,
 		/// <summary>The geographic data for the area isn't loaded yet.</summary>
 		GeoDataNotLoaded,

@@ -22922,14 +22922,20 @@ namespace Foundation {
 		bool ShouldDefer { get; }
 	}
 
+	/// <summary>Enumerates the protocols used to resolve a domain name.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum NSUrlSessionTaskMetricsDomainResolutionProtocol : long {
+		/// <summary>The protocol is unknown.</summary>
 		Unknown,
+		/// <summary>DNS over UDP.</summary>
 		Udp,
+		/// <summary>DNS over TCP.</summary>
 		Tcp,
+		/// <summary>DNS over TLS.</summary>
 		Tls,
+		/// <summary>DNS over HTTPS.</summary>
 		Https,
 	}
 

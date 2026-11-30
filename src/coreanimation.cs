@@ -1313,11 +1313,14 @@ namespace CoreAnimation {
 		CALayer GetLayerWithRemoteClientId (uint client_id);
 	}
 
+	/// <summary>Enumerates the curves that a layer can use for its rounded corners.</summary>
 	[MacCatalyst (13, 1)]
 	enum CACornerCurve {
+		/// <summary>The corners follow a circular arc. This is the default.</summary>
 		[DefaultEnumValue]
 		[Field ("kCACornerCurveCircular")]
 		Circular,
+		/// <summary>The corners follow a continuous curve, which blends smoothly into the sides.</summary>
 		[Field ("kCACornerCurveContinuous")]
 		Continuous,
 	}

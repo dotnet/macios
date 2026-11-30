@@ -1632,8 +1632,6 @@ F:Contacts.CNErrorCode.FeatureNotAvailable
 F:Contacts.CNErrorCode.ParentContainerNotWritable
 F:Contacts.CNErrorCode.RecordNotWritable
 F:Contacts.CNErrorCode.UnauthorizedKeys
-F:CoreAnimation.CACornerCurve.Circular
-F:CoreAnimation.CACornerCurve.Continuous
 F:CoreAnimation.CADynamicRange.Automatic
 F:CoreAnimation.CADynamicRange.ConstrainedHigh
 F:CoreAnimation.CADynamicRange.High
@@ -54948,7 +54946,6 @@ T:Contacts.CNFetchResult`1
 T:ContactsUI.CNContactPicker
 T:CoreAnimation.CAConstraint
 T:CoreAnimation.CAConstraintLayoutManager
-T:CoreAnimation.CACornerCurve
 T:CoreAnimation.CADynamicRange
 T:CoreAnimation.CAEdrMetadata
 T:CoreAnimation.CAFrameRateRange

@@ -63,48 +63,79 @@ namespace MLCompute {
 		// Count, // must be last, not available in swift
 	}
 
+	/// <summary>Enumerates the arithmetic operations of a layer.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum MLCArithmeticOperation {
+		/// <summary>Addition.</summary>
 		Add = 0,
+		/// <summary>Subtraction.</summary>
 		Subtract = 1,
+		/// <summary>Multiplication.</summary>
 		Multiply = 2,
+		/// <summary>Division.</summary>
 		Divide = 3,
+		/// <summary>Rounds down to the nearest integer.</summary>
 		Floor = 4,
+		/// <summary>Rounds to the nearest integer.</summary>
 		Round = 5,
+		/// <summary>Rounds up to the nearest integer.</summary>
 		Ceil = 6,
+		/// <summary>Square root.</summary>
 		Sqrt = 7,
+		/// <summary>Reciprocal of the square root.</summary>
 		Rsqrt = 8,
+		/// <summary>Sine.</summary>
 		Sin = 9,
+		/// <summary>Cosine.</summary>
 		Cos = 10,
+		/// <summary>Tangent.</summary>
 		Tan = 11,
+		/// <summary>Inverse sine.</summary>
 		Asin = 12,
+		/// <summary>Inverse cosine.</summary>
 		Acos = 13,
+		/// <summary>Inverse tangent.</summary>
 		Atan = 14,
+		/// <summary>Hyperbolic sine.</summary>
 		Sinh = 15,
+		/// <summary>Hyperbolic cosine.</summary>
 		Cosh = 16,
+		/// <summary>Hyperbolic tangent.</summary>
 		Tanh = 17,
+		/// <summary>Inverse hyperbolic sine.</summary>
 		Asinh = 18,
+		/// <summary>Inverse hyperbolic cosine.</summary>
 		Acosh = 19,
+		/// <summary>Inverse hyperbolic tangent.</summary>
 		Atanh = 20,
+		/// <summary>Raises a value to a power.</summary>
 		Pow = 21,
+		/// <summary>Exponential (e raised to a power).</summary>
 		Exp = 22,
+		/// <summary>Base-2 exponential.</summary>
 		Exp2 = 23,
+		/// <summary>Natural logarithm.</summary>
 		Log = 24,
+		/// <summary>Base-2 logarithm.</summary>
 		Log2 = 25,
+		/// <summary>Multiplication that returns zero instead of NaN when the second operand is zero.</summary>
 		[TV (14, 5)]
 		[iOS (14, 5)]
 		[MacCatalyst (14, 5)]
 		MultiplyNoNaN = 26,
+		/// <summary>Division that returns zero instead of NaN when the divisor is zero.</summary>
 		[TV (14, 5)]
 		[iOS (14, 5)]
 		[MacCatalyst (14, 5)]
 		DivideNoNaN = 27,
+		/// <summary>The smaller of two values.</summary>
 		[TV (14, 5)]
 		[iOS (14, 5)]
 		[MacCatalyst (14, 5)]
 		Min = 28,
+		/// <summary>The larger of two values.</summary>
 		[TV (14, 5)]
 		[iOS (14, 5)]
 		[MacCatalyst (14, 5)]

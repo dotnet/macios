@@ -149,12 +149,17 @@ namespace AppKit {
 		Collaborate,
 	}
 
+	/// <summary>Enumerates how much of the Writing Tools experience is available for a text view.</summary>
 	[Native]
 	[Mac (15, 0), NoMacCatalyst]
 	enum NSWritingToolsBehavior : long {
+		/// <summary>Writing Tools isn't available.</summary>
 		None = -1,
+		/// <summary>The system picks the Writing Tools experience.</summary>
 		Default = 0,
+		/// <summary>The full Writing Tools experience is available, including in-place changes.</summary>
 		Complete,
+		/// <summary>A limited Writing Tools experience is available, which shows its results in a panel.</summary>
 		Limited,
 	}
 

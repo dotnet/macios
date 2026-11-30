@@ -52,10 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSWritingToolsBehavior.Complete
-F:AppKit.NSWritingToolsBehavior.Default
-F:AppKit.NSWritingToolsBehavior.Limited
-F:AppKit.NSWritingToolsBehavior.None
 F:AppKit.NSWritingToolsCoordinatorContextScope.FullDocument
 F:AppKit.NSWritingToolsCoordinatorContextScope.UserSelection
 F:AppKit.NSWritingToolsCoordinatorContextScope.VisibleArea
@@ -53537,7 +53533,6 @@ T:AppKit.NSWindowWindows
 T:AppKit.NSWorkspace
 T:AppKit.NSWorkspaceAuthorization
 T:AppKit.NSWorkspaceOpenConfiguration
-T:AppKit.NSWritingToolsBehavior
 T:AppKit.NSWritingToolsCoordinator
 T:AppKit.NSWritingToolsCoordinatorAnimationParameters
 T:AppKit.NSWritingToolsCoordinatorContext

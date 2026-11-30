@@ -5124,9 +5124,6 @@ F:TouchController.TCControlLayoutAnchorCoordinateSystem.Absolute
 F:TouchController.TCControlLayoutAnchorCoordinateSystem.Relative
 F:TouchController.TCThrottleOrientation.Horizontal
 F:TouchController.TCThrottleOrientation.Vertical
-F:TVMLKit.TVPlaylistRepeatMode.All
-F:TVMLKit.TVPlaylistRepeatMode.None
-F:TVMLKit.TVPlaylistRepeatMode.One
 F:TVMLKit.TVTextElementStyle.Decoration
 F:TVMLKit.TVTextElementStyle.Description
 F:TVMLKit.TVTextElementStyle.None
@@ -57505,7 +57502,6 @@ T:TVMLKit.TVMediaItem
 T:TVMLKit.TVPlaybackCustomEventUserInfo
 T:TVMLKit.TVPlayer
 T:TVMLKit.TVPlaylist
-T:TVMLKit.TVPlaylistRepeatMode
 T:TVMLKit.TVStyleFactory
 T:TVMLKit.TVTextElement
 T:TVMLKit.TVTextElementStyle

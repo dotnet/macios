@@ -214,11 +214,15 @@ namespace TVMLKit {
 		End,
 	}
 
+	/// <summary>Enumerates the repeat modes of a playlist.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVPlaylistRepeatMode : long {
+		/// <summary>The playlist doesn't repeat.</summary>
 		None = 0,
+		/// <summary>The whole playlist repeats.</summary>
 		All,
+		/// <summary>The current item repeats.</summary>
 		One,
 	}
 

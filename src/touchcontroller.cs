@@ -79,17 +79,27 @@ namespace TouchController {
 		DirectionPad,
 	}
 
+	/// <summary>Enumerates the anchor points used to lay out a control.</summary>
 	[NoMacCatalyst, iOS (26, 0)]
 	[Native]
 	public enum TCControlLayoutAnchor : long {
+		/// <summary>The top left corner.</summary>
 		TopLeft,
+		/// <summary>The center of the top edge.</summary>
 		TopCenter,
+		/// <summary>The top right corner.</summary>
 		TopRight,
+		/// <summary>The center of the left edge.</summary>
 		CenterLeft,
+		/// <summary>The center.</summary>
 		Center,
+		/// <summary>The center of the right edge.</summary>
 		CenterRight,
+		/// <summary>The bottom left corner.</summary>
 		BottomLeft,
+		/// <summary>The center of the bottom edge.</summary>
 		BottomCenter,
+		/// <summary>The bottom right corner.</summary>
 		BottomRight,
 	}
 

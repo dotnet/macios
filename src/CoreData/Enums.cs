@@ -368,12 +368,16 @@ namespace CoreData {
 		CountEvents,
 	}
 
+	/// <summary>Enumerates the kinds of event that a persistent CloudKit container reports.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum NSPersistentCloudKitContainerEventType : long {
+		/// <summary>The container is setting up.</summary>
 		Setup,
+		/// <summary>The container is importing data from CloudKit.</summary>
 		Import,
+		/// <summary>The container is exporting data to CloudKit.</summary>
 		Export,
 	}
 

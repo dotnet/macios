@@ -4756,12 +4756,17 @@ namespace UIKit {
 		Capsule,
 	}
 
+	/// <summary>Enumerates the styles of a button configuration when the app runs with the Mac idiom.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum UIButtonConfigurationMacIdiomStyle : long {
+		/// <summary>The system picks the style.</summary>
 		Automatic,
+		/// <summary>A bordered button.</summary>
 		Bordered,
+		/// <summary>A button without a border.</summary>
 		Borderless,
+		/// <summary>A button without a border, using the tint color.</summary>
 		BorderlessTinted,
 	}
 

@@ -67,15 +67,22 @@ namespace PushToTalk {
 		ListenOnly,
 	}
 
+	/// <summary>Enumerates the errors that can occur when creating a push-to-talk channel manager.</summary>
 	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	[ErrorDomain ("PTInstantiationErrorDomain")]
 	public enum PTInstantiationError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 0,
+		/// <summary>The platform isn't supported.</summary>
 		InvalidPlatform = 1,
+		/// <summary>The app is missing the required background mode.</summary>
 		MissingBackgroundMode = 2,
+		/// <summary>The app is missing the push server environment.</summary>
 		MissingPushServerEnvironment = 3,
+		/// <summary>The app is missing a required entitlement.</summary>
 		MissingEntitlement = 4,
+		/// <summary>The creation is already in progress.</summary>
 		InstantiationAlreadyInProgress = 5,
 	}
 

@@ -514,8 +514,6 @@ F:AudioToolbox.AudioChannelLayoutTag.Wave_5_1_A
 F:AudioToolbox.AudioChannelLayoutTag.Wave_5_1_B
 F:AudioToolbox.AudioChannelLayoutTag.Wave_6_1
 F:AudioToolbox.AudioChannelLayoutTag.Wave_7_1
-F:AudioToolbox.AudioConverterOptions.None
-F:AudioToolbox.AudioConverterOptions.Unbuffered
 F:AudioToolbox.AudioFileType.LatmInLoas
 F:AudioToolbox.AudioFormatType.LatmInLoas
 F:AudioToolbox.AudioFormatType.MpegD_Usac
@@ -52892,7 +52890,6 @@ T:ARKit.ARSkeletonJointName
 T:ARKit.ARTrackedRaycast
 T:ARKit.GetGeolocationCallback
 T:AudioToolbox.AudioConverter.PrepareCompletionCallback
-T:AudioToolbox.AudioConverterOptions
 T:AudioToolbox.AudioIndependentPacketTranslation
 T:AudioToolbox.AudioPacketDependencyInfoTranslation
 T:AudioToolbox.AudioPacketRangeByteCountTranslation

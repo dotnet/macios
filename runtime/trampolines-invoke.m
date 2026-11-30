@@ -240,7 +240,9 @@ xamarin_invoke_trampoline (enum TrampolineType trampoline_type, id self, SEL sel
 	for (unsigned long i = 0, ofs = 0; i < num_arg; i++) {
 		const char *argType = [sig getArgumentTypeAtIndex: (i+2)];
 		const char *type = xamarin_skip_encoding_flags (argType);
-		unsigned long size = xamarin_objc_type_size (type);
+		unsigned long size = xamarin_objc_type_size (type, &exception_gchandle);
+		if (exception_gchandle != INVALID_GCHANDLE)
+			goto exception_handling;
 		unsigned long frameofs = ofs;
 		p = mono_signature_get_params (msig, &iter);
 		ADD_TO_MONOOBJECT_RELEASE_LIST (p);
@@ -668,7 +670,9 @@ xamarin_invoke_trampoline (enum TrampolineType trampoline_type, id self, SEL sel
 
 			type = xamarin_skip_encoding_flags (type);
 
-			unsigned long size = xamarin_objc_type_size (type);
+			unsigned long size = xamarin_objc_type_size (type, &exception_gchandle);
+			if (exception_gchandle != INVALID_GCHANDLE)
+				goto exception_handling;
 
 			p = mono_signature_get_params (msig, &iter);
 			ADD_TO_MONOOBJECT_RELEASE_LIST (p);

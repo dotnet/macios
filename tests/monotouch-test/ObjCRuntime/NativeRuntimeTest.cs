@@ -96,7 +96,7 @@ namespace MonoTouchFixtures.ObjCRuntime {
 		}
 
 		[DllImport ("__Internal")]
-		static extern nuint xamarin_objc_type_size (string type);
+		static extern nuint xamarin_objc_type_size (string type, ref IntPtr exception_gchandle);
 
 		[TestCase ("[0i]", 0)]
 		[TestCase ("[1i]", 1)]
@@ -104,7 +104,9 @@ namespace MonoTouchFixtures.ObjCRuntime {
 		[TestCase ("[2[3i]]", 6)]
 		public void ArrayTypeSize (string encoding, int pointerCount)
 		{
-			Assert.That (xamarin_objc_type_size (encoding), Is.EqualTo ((nuint) (pointerCount * IntPtr.Size)), encoding);
+			var exception_gchandle = IntPtr.Zero;
+			Assert.That (xamarin_objc_type_size (encoding, ref exception_gchandle), Is.EqualTo ((nuint) (pointerCount * IntPtr.Size)), encoding);
+			Assert.That (exception_gchandle, Is.EqualTo (IntPtr.Zero), "Exception");
 		}
 
 		// bool xamarin_collapse_struct_name (const char *type, char struct_name[], int max_char, GCHandle *exception_gchandle)

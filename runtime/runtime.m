@@ -1212,7 +1212,7 @@ objc_skip_type (const char *type)
 }
 
 unsigned long
-xamarin_objc_type_size (const char *type)
+xamarin_objc_type_size (const char *type, GCHandle *exception_gchandle)
 {
 	const char *original_type = type;
 	const char *error_message = NULL;
@@ -1265,7 +1265,9 @@ xamarin_objc_type_size (const char *type)
 				goto invalid_type;
 			type = element_type;
 
-			unsigned long size = xamarin_objc_type_size (type);
+			unsigned long size = xamarin_objc_type_size (type, exception_gchandle);
+			if (*exception_gchandle != INVALID_GCHANDLE)
+				return 0;
 			error_message = "Array element size overflow in type encoding";
 			if (size > ULONG_MAX - (sizeof (void *) - 1))
 				goto invalid_type;
@@ -1293,7 +1295,9 @@ xamarin_objc_type_size (const char *type)
 				if (*type == 0)
 					xamarin_assertion_message ("Unsupported union type: %s", original_type);
 
-				unsigned long tsize = xamarin_objc_type_size (type);
+				unsigned long tsize = xamarin_objc_type_size (type, exception_gchandle);
+				if (*exception_gchandle != INVALID_GCHANDLE)
+					return 0;
 				type = objc_skip_type (type);
 
 				tsize = (tsize + (sizeof (void *) - 1)) & ~((sizeof (void *) - 1));
@@ -1317,7 +1321,9 @@ xamarin_objc_type_size (const char *type)
 			while (*type != _C_STRUCT_E) {
 				if (*type == 0)
 					xamarin_assertion_message ("Unsupported struct type: %s", original_type);
-				unsigned long item_size = xamarin_objc_type_size (type);
+				unsigned long item_size = xamarin_objc_type_size (type, exception_gchandle);
+				if (*exception_gchandle != INVALID_GCHANDLE)
+					return 0;
 				
 				// first align the accumulated size to the current item's size (this would be any padding between struct elements)
 				size = align_ulong (size, item_size);
@@ -1337,7 +1343,7 @@ xamarin_objc_type_size (const char *type)
 		case 'O':
 		case 'R':
 		case 'V':
-			return xamarin_objc_type_size (type + 1);
+			return xamarin_objc_type_size (type + 1, exception_gchandle);
 	}
 	
 	xamarin_assertion_message ("Unsupported type encoding: %s", original_type);
@@ -1345,9 +1351,8 @@ xamarin_objc_type_size (const char *type)
 invalid_type:
 	;
 	char *message = xamarin_strdup_printf ("%s: %s", error_message, original_type);
-	GCHandle exception_gchandle = xamarin_create_product_exception (8040, message);
+	*exception_gchandle = xamarin_create_product_exception (8040, message);
 	xamarin_free (message);
-	xamarin_process_managed_exception_gchandle (exception_gchandle);
 	return 0;
 }
 
@@ -2670,9 +2675,15 @@ xamarin_copy_path (NSString *candidate, char *path, size_t capacity)
 static bool
 xamarin_locate_assembly_resource_for_root (const char *root, const char *culture, const char *resource, char *path, size_t pathlen)
 {
+	NSString *root_path = [NSString stringWithUTF8String: root];
+	NSString *resource_name = [NSString stringWithUTF8String: resource];
+	NSString *culture_name = culture != NULL ? [NSString stringWithUTF8String: culture] : nil;
+	if (root_path == nil || resource_name == nil || (culture != NULL && culture_name == nil))
+		return xamarin_copy_path (nil, path, pathlen);
+
 	if (culture != NULL && *culture != 0) {
 		// culture-specific directory
-		if (!xamarin_copy_path ([NSString stringWithFormat: @"%s/%s/%s", root, culture, resource], path, pathlen)) {
+		if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/%@/%@", root_path, culture_name, resource_name], path, pathlen)) {
 			LOG (PRODUCT ": Failed to construct path for assembly resource (root directory: '%s', culture: '%s', resource: '%s'): %s", root, culture, resource, xamarin_error_description (errno).text);
 			return false;
 		} else if (xamarin_file_exists (path)) {
@@ -2681,7 +2692,7 @@ xamarin_locate_assembly_resource_for_root (const char *root, const char *culture
 	}
 
 	// arch-specific extension
-	if (!xamarin_copy_path ([NSString stringWithFormat: @"%s/%s.%s", root, resource, xamarin_arch_name], path, pathlen)) {
+	if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/%@.%s", root_path, resource_name, xamarin_arch_name], path, pathlen)) {
 		LOG (PRODUCT ": Failed to construct path for resource: %s (4): %s", resource, xamarin_error_description (errno).text);
 		return false;
 	} else if (xamarin_file_exists (path)) {
@@ -2690,7 +2701,7 @@ xamarin_locate_assembly_resource_for_root (const char *root, const char *culture
 
 #if !MONOMAC
 	// pointer-size subdirectory with arch-specific extension
-	if (!xamarin_copy_path ([NSString stringWithFormat: @"%s/%s/%s.%s", root, ARCH_SUBDIR, resource, xamarin_arch_name], path, pathlen)) {
+	if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/%@/%@.%s", root_path, @ARCH_SUBDIR, resource_name, xamarin_arch_name], path, pathlen)) {
 		LOG (PRODUCT ": Failed to construct path for resource: %s (5): %s", resource, xamarin_error_description (errno).text);
 		return false;
 	} else if (xamarin_file_exists (path)) {
@@ -2698,7 +2709,7 @@ xamarin_locate_assembly_resource_for_root (const char *root, const char *culture
 	}
 
 	// pointer-size subdirectory
-	if (!xamarin_copy_path ([NSString stringWithFormat: @"%s/%s/%s", root, ARCH_SUBDIR, resource], path, pathlen)) {
+	if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/%@/%@", root_path, @ARCH_SUBDIR, resource_name], path, pathlen)) {
 		LOG (PRODUCT ": Failed to construct path for resource: %s (5): %s", resource, xamarin_error_description (errno).text);
 		return false;
 	} else if (xamarin_file_exists (path)) {
@@ -2707,7 +2718,7 @@ xamarin_locate_assembly_resource_for_root (const char *root, const char *culture
 #endif // !MONOMAC
 
 	// RID-specific subdirectory
-	if (!xamarin_copy_path ([NSString stringWithFormat: @"%s/.xamarin/%s/%s", root, RUNTIMEIDENTIFIER, resource], path, pathlen)) {
+	if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/.xamarin/%@/%@", root_path, @RUNTIMEIDENTIFIER, resource_name], path, pathlen)) {
 		LOG (PRODUCT ": Failed to construct path for resource: %s (5): %s", resource, xamarin_error_description (errno).text);
 		return false;
 	} else if (xamarin_file_exists (path)) {
@@ -2716,7 +2727,7 @@ xamarin_locate_assembly_resource_for_root (const char *root, const char *culture
 
 	if (culture != NULL && *culture != 0) {
 		// culture-specific directory
-		if (!xamarin_copy_path ([NSString stringWithFormat: @"%s/%s/.xamarin/%s/%s", root, culture, RUNTIMEIDENTIFIER, resource], path, pathlen)) {
+		if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/%@/.xamarin/%@/%@", root_path, culture_name, @RUNTIMEIDENTIFIER, resource_name], path, pathlen)) {
 			LOG (PRODUCT ": Failed to construct path for assembly resource (root directory: '%s', culture: '%s', resource: '%s', runtimeidentifier: %s): %s", root, culture, resource, RUNTIMEIDENTIFIER, xamarin_error_description (errno).text);
 			return false;
 		} else if (xamarin_file_exists (path)) {
@@ -2725,7 +2736,7 @@ xamarin_locate_assembly_resource_for_root (const char *root, const char *culture
 	}
 
 	// just the file, no extensions, etc.
-	if (!xamarin_copy_path ([NSString stringWithFormat: @"%s/%s", root, resource], path, pathlen)) {
+	if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/%@", root_path, resource_name], path, pathlen)) {
 		LOG (PRODUCT ": Failed to construct path for resource: %s (6): %s", resource, xamarin_error_description (errno).text);
 		return false;
 	} else if (xamarin_file_exists (path)) {
@@ -2749,6 +2760,9 @@ xamarin_locate_assembly_resource (const char *assembly_name, const char *culture
 	LOG_RESOURCELOOKUP (PRODUCT ": Locating the resource '%s' for the assembly '%s' (culture: '%s').", resource, assembly_name, culture);
 
 	app_path = xamarin_get_bundle_path ();
+	NSString *app_directory = [NSString stringWithUTF8String: app_path];
+	if (app_directory == nil)
+		return xamarin_copy_path (nil, path, pathlen);
 
 	xamarin_get_assembly_name_without_extension (assembly_name, aname, sizeof (aname));
 
@@ -2756,7 +2770,10 @@ xamarin_locate_assembly_resource (const char *assembly_name, const char *culture
 	// For extensions this might be a relative path that points to container app (../../Frameworks/...).
 	const char *explicit_location = xamarin_find_assembly_directory (aname);
 	if (explicit_location) {
-		if (!xamarin_copy_path ([NSString stringWithFormat: @"%s/%s", app_path, explicit_location], root, sizeof (root)))
+		NSString *location = [NSString stringWithUTF8String: explicit_location];
+		if (location == nil)
+			return xamarin_copy_path (nil, path, pathlen);
+		if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/%@", app_directory, location], root, sizeof (root)))
 			return false;
 		if (xamarin_locate_assembly_resource_for_root (root, culture, resource, path, pathlen)) {
 			LOG_RESOURCELOOKUP (PRODUCT ": Located resource '%s' from explicit path '%s': %s\n", resource, explicit_location, path);
@@ -2773,12 +2790,16 @@ xamarin_locate_assembly_resource (const char *assembly_name, const char *culture
 		return true;
 	}
 
+	NSString *assembly = [NSString stringWithUTF8String: aname];
+	if (assembly == nil)
+		return xamarin_copy_path (nil, path, pathlen);
+
 #if !MONOMAC && defined (__x86_64__)
 	// In the simulator we also check in a 'simulator' subdirectory. This is
 	// so that we can create a framework that works for both simulator and
 	// device, without affecting device builds in any way (device-specific
 	// files just go in the MonoBundle directory)
-	if (!xamarin_copy_path ([NSString stringWithFormat: @"%s/Frameworks/%s.framework/MonoBundle/simulator", app_path, aname], root, sizeof (root)))
+	if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/Frameworks/%@.framework/MonoBundle/simulator", app_directory, assembly], root, sizeof (root)))
 		return false;
 	if (xamarin_locate_assembly_resource_for_root (root, culture, resource, path, pathlen)) {
 		LOG_RESOURCELOOKUP (PRODUCT ": Located resource '%s' from framework '%s': %s\n", resource, aname, path);
@@ -2787,7 +2808,7 @@ xamarin_locate_assembly_resource (const char *assembly_name, const char *culture
 #endif // !MONOMAC
 
 	// Then in a framework named as the assembly
-	if (!xamarin_copy_path ([NSString stringWithFormat: @"%s/Frameworks/%s.framework/MonoBundle", app_path, aname], root, sizeof (root)))
+	if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/Frameworks/%@.framework/MonoBundle", app_directory, assembly], root, sizeof (root)))
 		return false;
 	if (xamarin_locate_assembly_resource_for_root (root, culture, resource, path, pathlen)) {
 		LOG_RESOURCELOOKUP (PRODUCT ": Located resource '%s' from framework '%s': %s\n", resource, aname, path);
@@ -2805,7 +2826,7 @@ xamarin_locate_assembly_resource (const char *assembly_name, const char *culture
 	}
 
 #if TARGET_OS_MACCATALYST
-	if (!xamarin_copy_path ([NSString stringWithFormat: @"%s/Contents/%s", app_path, [xamarin_custom_bundle_name UTF8String]], root, sizeof (root)))
+	if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/Contents/%@", app_directory, xamarin_custom_bundle_name], root, sizeof (root)))
 		return false;
 	if (xamarin_locate_assembly_resource_for_root (root, culture, resource, path, pathlen)) {
 		LOG_RESOURCELOOKUP (PRODUCT ": Located resource '%s' from macOS content bundle '%s': %s\n", resource, aname, path);

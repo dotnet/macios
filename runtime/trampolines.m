@@ -627,7 +627,12 @@ xamarin_get_frame_length (id self, SEL sel)
 		// skip the return value.
 		desc += rvlength;
 		while (*desc) {
-			unsigned long tl = xamarin_objc_type_size (desc);
+			GCHandle exception_gchandle = INVALID_GCHANDLE;
+			unsigned long tl = xamarin_objc_type_size (desc, &exception_gchandle);
+			if (exception_gchandle != INVALID_GCHANDLE) {
+				xamarin_process_managed_exception_gchandle (exception_gchandle);
+				return 0;
+			}
 			// round up to pointer size
 			if (tl % sizeof (void *) != 0)
 				tl += sizeof (void *) - (tl % sizeof (void *));

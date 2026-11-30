@@ -168,7 +168,7 @@ void			xamarin_set_bundle_path (const char *path); /* Public API */
 const char *	xamarin_get_app_bundle_path ();
 MonoObject *	xamarin_get_managed_object_for_ptr_fast (id self, GCHandle *exception_gchandle);
 void			xamarin_check_for_gced_object (MonoObject *obj, SEL sel, id self, MonoMethod *method, GCHandle *exception_gchandle);
-unsigned long 	xamarin_objc_type_size (const char *type);
+unsigned long 	xamarin_objc_type_size (const char *type, GCHandle *exception_gchandle);
 bool			xamarin_is_class_nsobject (MonoClass *cls);
 bool			xamarin_is_class_inativeobject (MonoClass *cls);
 bool			xamarin_is_class_nativehandle (MonoClass *cls);

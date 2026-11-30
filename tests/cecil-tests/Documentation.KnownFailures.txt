@@ -208,8 +208,6 @@ F:AppKit.NSTextContentType.Username
 F:AppKit.NSTextInputTraitType.Default
 F:AppKit.NSTextInputTraitType.No
 F:AppKit.NSTextInputTraitType.Yes
-F:AppKit.NSTextScalingType.iOS
-F:AppKit.NSTextScalingType.Standard
 F:AppKit.NSTextSelectionAffinity.Downstream
 F:AppKit.NSTextSelectionAffinity.Upstream
 F:AppKit.NSTextSelectionGranularity.Character
@@ -52459,7 +52457,6 @@ T:AppKit.NSTextParagraph
 T:AppKit.NSTextPredicate
 T:AppKit.NSTextPreview
 T:AppKit.NSTextRange
-T:AppKit.NSTextScalingType
 T:AppKit.NSTextSelection
 T:AppKit.NSTextSelectionAffinity
 T:AppKit.NSTextSelectionDataSourceEnumerateCaretOffsetsDelegate

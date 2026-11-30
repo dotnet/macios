@@ -128,7 +128,12 @@ namespace Xamarin.MacDev.Tasks {
 
 				var logicalName = asset.GetMetadata ("LogicalName");
 				var bundleName = logicalName;
-				var output = new TaskItem (Path.Combine (intermediate, logicalName));
+				var outputPath = Path.GetFullPath (Path.Combine (intermediate, logicalName.Replace ('\\', Path.DirectorySeparatorChar)));
+				if (!PathUtils.IsPathContained (intermediate, outputPath)) {
+					Log.LogError (MSBStrings.E7197 /* The SceneKit asset '{0}' would be written to '{1}', which is outside the intermediate output directory '{2}'. */, asset.ItemSpec, outputPath, intermediate);
+					continue;
+				}
+				var output = new TaskItem (outputPath);
 
 				if (!modified.Contains (scnassets) && (!File.Exists (output.ItemSpec) || File.GetLastWriteTimeUtc (asset.ItemSpec) > File.GetLastWriteTimeUtc (output.ItemSpec))) {
 					// Base the new item on @asset, to get the `DefiningProject*` metadata too
@@ -203,11 +208,7 @@ namespace Xamarin.MacDev.Tasks {
 					Directory.CreateDirectory (Path.GetDirectoryName (temporaryOutput)!);
 					var result = CopySceneKitAssets (item.Source, temporaryOutput, intermediate, cancellationToken).GetAwaiter ().GetResult ();
 					if (result.ExitCode == 0 && !cancellationToken.IsCancellationRequested) {
-						if (Directory.Exists (item.Output))
-							Directory.Delete (item.Output, recursive: true);
-						else if (File.Exists (item.Output))
-							File.Delete (item.Output);
-						Directory.Move (temporaryOutput, item.Output);
+						PublishSceneKitAssets (item.Source, temporaryOutput, item.Output);
 					}
 				} catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) {
 					// Cancellation is requested by MSBuild; don't report it as a tool failure.
@@ -224,6 +225,37 @@ namespace Xamarin.MacDev.Tasks {
 			BundleResources = bundleResources.ToArray ();
 
 			return !cancellationToken.IsCancellationRequested && !Log.HasLoggedErrors;
+		}
+
+		void PublishSceneKitAssets (string source, string temporaryOutput, string output)
+		{
+			Directory.CreateDirectory (output);
+			foreach (var temporaryFile in Directory.EnumerateFiles (temporaryOutput, "*", SearchOption.AllDirectories)) {
+				if (!PathUtils.IsPathContained (temporaryOutput, temporaryFile)) {
+					Log.LogError (MSBStrings.E7197 /* The SceneKit asset '{0}' would be written to '{1}', which is outside the intermediate output directory '{2}'. */, source, temporaryFile, temporaryOutput);
+					continue;
+				}
+
+				var relativePath = temporaryFile.Substring (temporaryOutput.Length + 1);
+				var outputFile = Path.GetFullPath (Path.Combine (output, relativePath));
+				if (!PathUtils.IsPathContained (output, outputFile)) {
+					Log.LogError (MSBStrings.E7197 /* The SceneKit asset '{0}' would be written to '{1}', which is outside the intermediate output directory '{2}'. */, source, outputFile, output);
+					continue;
+				}
+
+				Directory.CreateDirectory (Path.GetDirectoryName (outputFile)!);
+				var temporaryFileCopy = outputFile + "." + Guid.NewGuid ().ToString ("N") + ".tmp";
+				try {
+					File.Copy (temporaryFile, temporaryFileCopy);
+					if (File.Exists (outputFile))
+						File.Replace (temporaryFileCopy, outputFile, null);
+					else
+						File.Move (temporaryFileCopy, outputFile);
+				} finally {
+					if (File.Exists (temporaryFileCopy))
+						File.Delete (temporaryFileCopy);
+				}
+			}
 		}
 
 		public void Cancel ()

@@ -154,8 +154,9 @@ namespace Xamarin.MacDev.Tasks {
 					var result = ExecuteAsync (item.Executable, item.Arguments, cancellationToken: cancellationToken, suppressErrorIfCancelled: true).GetAwaiter ().GetResult ();
 					if (result.ExitCode == 0 && !cancellationToken.IsCancellationRequested) {
 						if (File.Exists (item.Output))
-							File.Delete (item.Output);
-						File.Move (item.TemporaryOutput, item.Output);
+							File.Replace (item.TemporaryOutput, item.Output, null);
+						else
+							File.Move (item.TemporaryOutput, item.Output);
 					}
 				} catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) {
 					// Cancellation is requested by MSBuild; don't report it as a tool failure.

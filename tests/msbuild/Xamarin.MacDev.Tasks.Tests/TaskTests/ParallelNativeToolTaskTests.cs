@@ -90,6 +90,33 @@ namespace Xamarin.MacDev.Tasks {
 			return tool;
 		}
 
+		static string CreateSceneKitCopyTool (string directory, string events)
+		{
+			var tool = Path.Combine (directory, "copy SceneKit assets");
+			var quotedEvents = "'" + events.Replace ("'", "'\\''") + "'";
+			File.WriteAllText (tool, $"""
+				#!/bin/sh
+				source="$1"
+				shift
+				while [ "$#" -gt 0 ]; do
+					if [ "$1" = "-o" ]; then
+						output="$2"
+						shift 2
+					else
+						shift
+					fi
+				done
+				mkdir -p "$output"
+				cp -R "$source"/. "$output"/
+				printf 'start\n' >> {quotedEvents}
+				printf 'end\n' >> {quotedEvents}
+				""");
+			if (OperatingSystem.IsWindows ())
+				return tool;
+			File.SetUnixFileMode (tool, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+			return tool;
+		}
+
 		static void AssertConcurrencyLimit (string events, bool allProcessesCompleted = true)
 		{
 			var active = 0;
@@ -341,11 +368,85 @@ namespace Xamarin.MacDev.Tasks {
 			File.WriteAllText (scene, "");
 			var item = new TaskItem (scene);
 			item.SetMetadata ("LogicalName", "../../../../outside.scnassets/scene.scn");
-			task.SceneKitAssets = [item];
+			var secondScnassets = Path.Combine (directory, "second.scnassets");
+			Directory.CreateDirectory (secondScnassets);
+			var secondScene = Path.Combine (secondScnassets, "scene.scn");
+			File.WriteAllText (secondScene, "");
+			var secondItem = new TaskItem (secondScene);
+			secondItem.SetMetadata ("LogicalName", "safe.scnassets/../../../../outside.scn");
+			task.SceneKitAssets = [item, secondItem];
 
 			Assert.That (task.Execute (), Is.False, "invalid logical name result");
-			Assert.That (Engine.Logger.ErrorEvents.Single ().Message, Does.Contain ("outside the intermediate output directory"), "error explains invalid output path");
+			Assert.That (Engine.Logger.ErrorEvents, Has.Count.EqualTo (2), "both catalog and resource paths are validated");
+			Assert.That (Engine.Logger.ErrorEvents.All (error => error.Message?.Contains ("outside the intermediate output directory", StringComparison.Ordinal) == true), Is.True, "errors explain invalid output paths");
 			Assert.That (File.Exists (events), Is.False, "invalid output was rejected before launching the tool");
+		}
+
+		[Test]
+		[NonParallelizable]
+		public void CompileSceneKitAssetsPreservesOtherCatalogsWhenRebuildingOne ()
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires a Unix shell.");
+				return;
+			}
+
+			var directory = Cache.CreateTemporaryDirectory ();
+			var events = Path.Combine (directory, "events");
+			var task = CreateTask<CompileSceneKitAssets> ();
+			task.CopySceneKitAssetsPath = CreateSceneKitCopyTool (directory, events);
+			task.AppBundleName = "Test.app";
+			task.IntermediateOutputPath = Path.Combine (directory, "obj");
+			task.ProjectDir = directory;
+			task.ResourcePrefix = "";
+			task.SdkPlatform = "iPhoneSimulator";
+			task.SdkRoot = directory;
+			task.SdkVersion = "18.0";
+			task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
+
+			TaskItem CreateAsset (string catalogName, string fileName)
+			{
+				var catalog = Path.Combine (directory, catalogName + ".scnassets");
+				Directory.CreateDirectory (catalog);
+				var source = Path.Combine (catalog, fileName);
+				File.WriteAllText (source, catalogName);
+				var item = new TaskItem (source);
+				item.SetMetadata ("LogicalName", $"shared.scnassets/{fileName}");
+				return item;
+			}
+
+			var firstSource = Path.Combine (directory, "first.scnassets", "first.scn");
+			task.SceneKitAssets = [CreateAsset ("first", "first.scn"), CreateAsset ("second", "second.scn")];
+			Assert.That (task.Execute (), Is.True, "initial build");
+
+			var output = Path.Combine (task.IntermediateOutputPath, "copySceneKitAssets", task.AppBundleName, "shared.scnassets");
+			Assert.That (File.Exists (Path.Combine (output, "first.scn")), Is.True, "first catalog output");
+			Assert.That (File.Exists (Path.Combine (output, "second.scn")), Is.True, "second catalog output");
+
+			File.SetLastWriteTimeUtc (firstSource, DateTime.UtcNow.AddMinutes (2));
+			var incrementalTask = CreateTask<CompileSceneKitAssets> ();
+			incrementalTask.CopySceneKitAssetsPath = CreateSceneKitCopyTool (directory, events);
+			incrementalTask.AppBundleName = task.AppBundleName;
+			incrementalTask.IntermediateOutputPath = task.IntermediateOutputPath;
+			incrementalTask.ProjectDir = task.ProjectDir;
+			incrementalTask.ResourcePrefix = task.ResourcePrefix;
+			incrementalTask.SdkPlatform = task.SdkPlatform;
+			incrementalTask.SdkRoot = task.SdkRoot;
+			incrementalTask.SdkVersion = task.SdkVersion;
+			incrementalTask.TargetFrameworkMoniker = task.TargetFrameworkMoniker;
+			incrementalTask.SceneKitAssets = [CreateExistingAsset (firstSource, "shared.scnassets/first.scn"), CreateExistingAsset (Path.Combine (directory, "second.scnassets", "second.scn"), "shared.scnassets/second.scn")];
+
+			Assert.That (incrementalTask.Execute (), Is.True, "incremental rebuild");
+			Assert.That (File.ReadAllLines (events).Count (line => line == "start"), Is.EqualTo (3), "only one catalog rebuilt");
+			Assert.That (File.Exists (Path.Combine (output, "first.scn")), Is.True, "rebuilt catalog output");
+			Assert.That (File.Exists (Path.Combine (output, "second.scn")), Is.True, "other catalog output preserved");
+
+			TaskItem CreateExistingAsset (string source, string logicalName)
+			{
+				var item = new TaskItem (source);
+				item.SetMetadata ("LogicalName", logicalName);
+				return item;
+			}
 		}
 
 		[Test]

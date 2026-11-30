@@ -1,0 +1,123 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
+using System;
+using System.IO;
+using System.Linq;
+
+using Microsoft.Build.Utilities;
+
+using NUnit.Framework;
+
+using Xamarin.Tests;
+using Xamarin.Utils;
+
+namespace Xamarin.MacDev.Tasks {
+	[TestFixture]
+	public class ParallelNativeToolTaskTests : TestBase {
+		const int MaxDegreeOfParallelism = 2;
+		const int WorkItemCount = 8;
+
+		static string CreateSlowTool (string directory, string events)
+		{
+			var tool = Path.Combine (directory, "custom native tool");
+			var quotedEvents = "'" + events.Replace ("'", "'\\''") + "'";
+			File.WriteAllText (tool, $"""
+				#!/bin/sh
+				printf 'start\n' >> {quotedEvents}
+				/bin/sleep 0.1
+				printf 'end\n' >> {quotedEvents}
+				""");
+			if (OperatingSystem.IsWindows ())
+				return tool;
+			File.SetUnixFileMode (tool, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+			return tool;
+		}
+
+		static void AssertConcurrencyLimit (string events)
+		{
+			var active = 0;
+			var peak = 0;
+			foreach (var line in File.ReadAllLines (events)) {
+				if (line == "start")
+					peak = Math.Max (peak, ++active);
+				else if (line == "end")
+					active--;
+			}
+			Assert.That (active, Is.Zero, "all processes completed");
+			Assert.That (peak, Is.LessThanOrEqualTo (MaxDegreeOfParallelism), "concurrent processes");
+		}
+
+		[Test]
+		[NonParallelizable]
+		public void CompileNativeCodeLimitsConcurrentProcesses ()
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires a Unix shell.");
+				return;
+			}
+
+			var directory = Cache.CreateTemporaryDirectory ();
+			var events = Path.Combine (directory, "events");
+			var task = CreateTask<CompileNativeCode> ();
+			task.ClangPath = CreateSlowTool (directory, events);
+			task.MaxDegreeOfParallelism = MaxDegreeOfParallelism.ToString ();
+			task.MinimumOSVersion = "15.0";
+			task.SdkIsSimulator = true;
+			task.SdkRoot = directory;
+			task.TargetFrameworkMoniker = TargetFramework.GetTargetFramework (ApplePlatform.iOS).ToString ();
+			task.CompileInfo = Enumerable.Range (0, WorkItemCount).Select (i => {
+				var source = Path.Combine (directory, $"source{i}.mm");
+				File.WriteAllText (source, "");
+				var item = new TaskItem (source);
+				item.SetMetadata ("Arch", "arm64");
+				return (Microsoft.Build.Framework.ITaskItem) item;
+			}).ToArray ();
+
+			ExecuteTask (task);
+
+			Assert.That (File.ReadAllLines (events).Count (line => line == "start"), Is.EqualTo (WorkItemCount), "process count");
+			AssertConcurrencyLimit (events);
+			Assert.That (task.CompiledOutputFiles, Has.Length.EqualTo (WorkItemCount), "compiled output count");
+		}
+
+		[Test]
+		[NonParallelizable]
+		public void CompileSceneKitAssetsLimitsConcurrentProcesses ()
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires a Unix shell.");
+				return;
+			}
+
+			var directory = Cache.CreateTemporaryDirectory ();
+			var events = Path.Combine (directory, "events");
+			var task = CreateTask<CompileSceneKitAssets> ();
+			task.CopySceneKitAssetsPath = CreateSlowTool (directory, events);
+			task.MaxDegreeOfParallelism = MaxDegreeOfParallelism.ToString ();
+			task.AppBundleName = "Test.app";
+			task.IntermediateOutputPath = Path.Combine (directory, "obj");
+			task.ProjectDir = directory;
+			task.ResourcePrefix = "";
+			task.SdkPlatform = "iPhoneSimulator";
+			task.SdkRoot = directory;
+			task.SdkVersion = "18.0";
+			task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
+			task.SceneKitAssets = Enumerable.Range (0, WorkItemCount).Select (i => {
+				var scnassets = Path.Combine (directory, $"scene{i}.scnassets");
+				Directory.CreateDirectory (scnassets);
+				var scene = Path.Combine (scnassets, "scene.scn");
+				File.WriteAllText (scene, "");
+				var item = new TaskItem (scene);
+				item.SetMetadata ("LogicalName", $"scene{i}.scnassets/scene.scn");
+				return (Microsoft.Build.Framework.ITaskItem) item;
+			}).ToArray ();
+
+			ExecuteTask (task);
+
+			Assert.That (File.ReadAllLines (events).Count (line => line == "start"), Is.EqualTo (WorkItemCount), "process count");
+			AssertConcurrencyLimit (events);
+			Assert.That (task.BundleResources, Has.Length.EqualTo (WorkItemCount), "bundle resource count");
+		}
+	}
+}

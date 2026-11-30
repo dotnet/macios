@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Threading.Tasks;
 
 using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
@@ -14,9 +13,11 @@ using Xamarin.Utils;
 #nullable enable
 
 namespace Xamarin.MacDev.Tasks {
-	public class CompileNativeCode : XamarinTask, ICancelableTask, ITaskCallback {
+	public class CompileNativeCode : XamarinParallelTask, ICancelableTask, ITaskCallback {
 
 		#region Inputs
+		public string ClangPath { get; set; } = "";
+
 		[Required]
 		public ITaskItem [] CompileInfo { get; set; } = [];
 
@@ -63,14 +64,12 @@ namespace Xamarin.MacDev.Tasks {
 
 			var compileInfo = sortedCompileInfo.Select (v => v.Item).ToArray ();
 
-			var processes = new Task<Execution> [compileInfo.Length];
-			var outputFiles = new string [compileInfo.Length];
+			var work = new List<(string Executable, List<string> Arguments)> ();
+			var outputFiles = new List<string> ();
 
-			for (var i = 0; i < compileInfo.Length; i++) {
-				var info = compileInfo [i];
+			foreach (var info in compileInfo) {
 				var arguments = new List<string> ();
 
-				arguments.Add ("clang");
 				arguments.Add ("-g");
 
 				var arch = info.GetMetadata ("Arch");
@@ -122,7 +121,7 @@ namespace Xamarin.MacDev.Tasks {
 				var outputFile = info.GetMetadata ("OutputFile");
 				if (string.IsNullOrEmpty (outputFile))
 					outputFile = Path.ChangeExtension (src, ".o");
-				outputFiles [i] = outputFile; // We keep the relative path for remote builds
+				outputFiles.Add (outputFile); // We keep the relative path for remote builds
 				src = Path.GetFullPath (src);
 				outputFile = Path.GetFullPath (outputFile);
 				arguments.Add ("-o");
@@ -135,10 +134,11 @@ namespace Xamarin.MacDev.Tasks {
 				arguments.Add ("-c");
 				arguments.Add (src);
 
-				processes [i] = ExecuteAsync ("xcrun", arguments);
+				var executable = GetExecutable (arguments, "clang", ClangPath);
+				work.Add ((executable, arguments));
 			}
 
-			System.Threading.Tasks.Task.WaitAll (processes);
+			ForEach (work, (item) => ExecuteAsync (item.Executable, item.Arguments).Wait ());
 
 			// Collect all output files (regardless of compilation success)
 			CompiledOutputFiles = outputFiles

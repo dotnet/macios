@@ -1226,6 +1226,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			AppBundleName="$(_AppBundleName)$(AppBundleExtension)"
 			Condition="'$(IsMacEnabled)' == 'true'"
 			CopySceneKitAssetsPath="$(CopySceneKitAssetsPath)"
+			MaxDegreeOfParallelism="$(CompileSceneKitAssetsMaxDegreeOfParallelism)"
 			SceneKitAssets="@(SceneKitAsset)"
 			IntermediateOutputPath="$(DeviceSpecificIntermediateOutputPath)"
 			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"

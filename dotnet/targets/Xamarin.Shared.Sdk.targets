@@ -1849,8 +1849,10 @@
 		<CompileNativeCode
 			SessionId="$(BuildSessionId)"
 			Condition="'$(IsMacEnabled)' == 'true'"
+			ClangPath="$(ClangPath)"
 			CompileInfo="@(_PostTrimmingSourceFiles)"
 			DotNetRoot="$(_DotNetRoot)"
+			MaxDegreeOfParallelism="$(CompileNativeCodeMaxDegreeOfParallelism)"
 			MinimumOSVersion="$(_MinimumOSVersion)"
 			IncludeDirectories="@(_XamarinMainIncludeDirectory)"
 			SdkDevPath="$(_SdkDevPath)"
@@ -1894,8 +1896,10 @@
 
 		<CompileNativeCode
 			SessionId="$(BuildSessionId)"
+			ClangPath="$(ClangPath)"
 			CompileInfo="@(_CompileNativeExecutableFile)"
 			MinimumOSVersion="$(_MinimumOSVersion)"
+			MaxDegreeOfParallelism="$(CompileNativeCodeMaxDegreeOfParallelism)"
 			IncludeDirectories="@(_XamarinMainIncludeDirectory)"
 			SdkDevPath="$(_SdkDevPath)"
 			SdkIsSimulator="$(_SdkIsSimulator)"

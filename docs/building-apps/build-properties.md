@@ -379,6 +379,21 @@ The full path to the `copySceneKitAssets` tool.
 
 The default behavior is to use `xcrun copySceneKitAssets`.
 
+## ClangPath
+
+The full path to the `clang` tool used to compile native code. The default
+behavior is to use `xcrun clang`.
+
+## CompileNativeCodeMaxDegreeOfParallelism
+
+The maximum number of `clang` processes to run in parallel per task. The default
+is half the number of processors, with a minimum of one.
+
+## CompileSceneKitAssetsMaxDegreeOfParallelism
+
+The maximum number of `copySceneKitAssets` processes to run in parallel per task.
+The default is half the number of processors, with a minimum of one.
+
 ## CoreMLCompilerPath
 
 The full path to the `coremlc` tool.

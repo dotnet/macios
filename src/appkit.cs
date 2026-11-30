@@ -35406,11 +35406,16 @@ namespace AppKit {
 		CGRect /* NSRect */ SelectionAnchorRect { get; }
 	}
 
+	/// <summary>Enumerates the priorities that decide which toolbar items stay visible when the toolbar runs out of space.</summary>
 	[Native]
 	enum NSToolbarItemVisibilityPriority : long {
+		/// <summary>The default priority.</summary>
 		Standard = 0,
+		/// <summary>A low priority; these items are moved into the overflow menu first.</summary>
 		Low = -1000,
+		/// <summary>A high priority; these items are moved into the overflow menu last.</summary>
 		High = 1000,
+		/// <summary>The highest priority, used for items the user has chosen to keep visible.</summary>
 		User = 2000,
 	}
 

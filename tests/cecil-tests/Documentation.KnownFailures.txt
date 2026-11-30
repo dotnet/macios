@@ -3199,9 +3199,6 @@ F:HealthKit.HKFhirResourceType.Coverage
 F:HealthKit.HKFhirResourceType.DiagnosticReport
 F:HealthKit.HKFhirResourceType.DocumentReference
 F:HealthKit.HKFhirResourceType.MedicationRequest
-F:HealthKit.HKHeartRateRecoveryTestType.MaxExercise
-F:HealthKit.HKHeartRateRecoveryTestType.PredictionNonExercise
-F:HealthKit.HKHeartRateRecoveryTestType.PredictionSubMaxExercise
 F:HealthKit.HKMedicationDoseEventLogStatus.NotificationNotSent
 F:HealthKit.HKMedicationDoseEventLogStatus.NotInteracted
 F:HealthKit.HKMedicationDoseEventLogStatus.NotLogged
@@ -55879,7 +55876,6 @@ T:HealthKit.HKHeartbeatSeriesBuilderCompletionHandler
 T:HealthKit.HKHeartbeatSeriesQuery
 T:HealthKit.HKHeartbeatSeriesQueryDataHandler
 T:HealthKit.HKHeartbeatSeriesSample
-T:HealthKit.HKHeartRateRecoveryTestType
 T:HealthKit.HKLensSpecification
 T:HealthKit.HKLiveWorkoutBuilder
 T:HealthKit.HKLiveWorkoutDataSource

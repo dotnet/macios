@@ -962,11 +962,15 @@ namespace HealthKit {
 		Unknown,
 	}
 
+	/// <summary>Enumerates the types of tests used to measure heart rate recovery.</summary>
 	[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 	[Native]
 	public enum HKHeartRateRecoveryTestType : long {
+		/// <summary>A maximum-effort exercise.</summary>
 		MaxExercise = 1,
+		/// <summary>A prediction based on a sub-maximal exercise.</summary>
 		PredictionSubMaxExercise,
+		/// <summary>A prediction that doesn't involve exercise.</summary>
 		PredictionNonExercise,
 		/// <summary>Identifies a step-test protocol used to predict heart rate recovery.</summary>
 		[iOS (27, 2), Mac (27, 2), MacCatalyst (27, 2)]

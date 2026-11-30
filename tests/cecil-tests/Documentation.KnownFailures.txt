@@ -5013,10 +5013,6 @@ F:Network.NWPathUnsatisfiedReason.NotAvailable
 F:Network.NWPathUnsatisfiedReason.WifiDenied
 F:NetworkExtension.NEFilterManagerError.ConfigurationInternalError
 F:NetworkExtension.NEFilterManagerError.ConfigurationPermissionDenied
-F:NetworkExtension.NEFilterReportFrequency.High
-F:NetworkExtension.NEFilterReportFrequency.Low
-F:NetworkExtension.NEFilterReportFrequency.Medium
-F:NetworkExtension.NEFilterReportFrequency.None
 F:NetworkExtension.NEHotspotConfigurationError.InvalidSsidPrefix
 F:NetworkExtension.NEHotspotConfigurationError.SystemDenied
 F:NetworkExtension.NEHotspotConfigurationError.UserUnauthorized
@@ -56768,7 +56764,6 @@ T:NetworkExtension.NEEthernetTunnelProvider
 T:NetworkExtension.NEFilterPacketContext
 T:NetworkExtension.NEFilterPacketHandler
 T:NetworkExtension.NEFilterPacketProvider
-T:NetworkExtension.NEFilterReportFrequency
 T:NetworkExtension.NEFilterRule
 T:NetworkExtension.NEFilterSettings
 T:NetworkExtension.NEHotspotConfigurationEapTlsVersion

@@ -221,12 +221,17 @@ namespace NetworkExtension {
 		Statistics = 4,
 	}
 
+	/// <summary>Enumerates how often a content filter gets flow reports.</summary>
 	[NoTV, NoiOS, NoMacCatalyst]
 	[Native]
 	enum NEFilterReportFrequency : long {
+		/// <summary>No reports.</summary>
 		None,
+		/// <summary>Low frequency, about every 5 seconds.</summary>
 		Low,
+		/// <summary>Medium frequency, about every second.</summary>
 		Medium,
+		/// <summary>High frequency, about every half second.</summary>
 		High,
 	}
 

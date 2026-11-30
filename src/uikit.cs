@@ -4191,12 +4191,17 @@ namespace UIKit {
 		Automatic = -1,
 	}
 
+	/// <summary>Enumerates the toolbar sections a navigation bar can be shown in.</summary>
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UINavigationBarNSToolbarSection : long {
+		/// <summary>No section.</summary>
 		None,
+		/// <summary>The sidebar section.</summary>
 		Sidebar,
+		/// <summary>The supplementary section.</summary>
 		Supplementary,
+		/// <summary>The content section.</summary>
 		Content,
 	}
 

@@ -6069,10 +6069,6 @@ F:UIKit.UILayoutPriority.DragThatCannotResizeScene
 F:UIKit.UILayoutPriority.DragThatCanResizeScene
 F:UIKit.UILayoutPriority.SceneSizeStayPut
 F:UIKit.UIModalPresentationStyle.Automatic
-F:UIKit.UINavigationBarNSToolbarSection.Content
-F:UIKit.UINavigationBarNSToolbarSection.None
-F:UIKit.UINavigationBarNSToolbarSection.Sidebar
-F:UIKit.UINavigationBarNSToolbarSection.Supplementary
 F:UIKit.UINavigationItemBackButtonDisplayMode.Default
 F:UIKit.UINavigationItemBackButtonDisplayMode.Generic
 F:UIKit.UINavigationItemBackButtonDisplayMode.Minimal
@@ -58222,7 +58218,6 @@ T:UIKit.UIMotionEffect
 T:UIKit.UIMotionEffectGroup
 T:UIKit.UINavigationBar
 T:UIKit.UINavigationBarAppearance
-T:UIKit.UINavigationBarNSToolbarSection
 T:UIKit.UINavigationController
 T:UIKit.UINavigationItem
 T:UIKit.UINavigationItemBackButtonDisplayMode

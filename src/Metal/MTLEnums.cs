@@ -1997,11 +1997,14 @@ namespace Metal {
 		Inward = 0x1,
 	}
 
+	/// <summary>Enumerates whether a sparse texture region is mapped or unmapped.</summary>
 	[Flags, TV (17, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum MTLSparseTextureMappingMode : ulong {
+		/// <summary>Maps the region to memory.</summary>
 		Map = 0x0,
+		/// <summary>Unmaps the region from memory.</summary>
 		Unmap = 0x1,
 	}
 

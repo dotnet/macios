@@ -4314,8 +4314,6 @@ F:Metal.MTLResourceOptions.HazardTrackingModeTracked
 F:Metal.MTLShaderValidation.Default
 F:Metal.MTLShaderValidation.Disabled
 F:Metal.MTLShaderValidation.Enabled
-F:Metal.MTLSparseTextureMappingMode.Map
-F:Metal.MTLSparseTextureMappingMode.Unmap
 F:Metal.MTLSparseTextureRegionAlignmentMode.Inward
 F:Metal.MTLSparseTextureRegionAlignmentMode.Outward
 F:Metal.MTLStages.AccelerationStructure
@@ -56803,7 +56801,6 @@ T:Metal.MTLSharedEventHandle
 T:Metal.MTLSharedEventListener
 T:Metal.MTLSharedEventNotificationBlock
 T:Metal.MTLSharedTextureHandle
-T:Metal.MTLSparseTextureMappingMode
 T:Metal.MTLSparseTextureRegionAlignmentMode
 T:Metal.MTLStageInputOutputDescriptor
 T:Metal.MTLStages

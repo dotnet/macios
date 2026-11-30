@@ -172,11 +172,15 @@ namespace CarPlay {
 		TwoColumn,
 	}
 
+	/// <summary>Enumerates the accessories a list item can show.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	[Native]
 	public enum CPListItemAccessoryType : long {
+		/// <summary>No accessory.</summary>
 		None = 0,
+		/// <summary>A disclosure indicator, which shows that selecting the item shows more content.</summary>
 		DisclosureIndicator,
+		/// <summary>A cloud icon, which shows that the item is available for download.</summary>
 		Cloud,
 	}
 

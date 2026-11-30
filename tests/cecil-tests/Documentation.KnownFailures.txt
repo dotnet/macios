@@ -1511,10 +1511,6 @@ F:CoreLocationUI.CLLocationButtonLabel.ShareCurrentLocation
 F:CoreLocationUI.CLLocationButtonLabel.ShareMyCurrentLocation
 F:CoreMedia.CMMediaType.TaggedBufferGroup
 F:CoreMedia.CMMuxedStreamType.EmbeddedDeviceScreenRecording
-F:CoreMedia.CMTaggedBufferGroupError.AllocationFailed
-F:CoreMedia.CMTaggedBufferGroupError.InternalError
-F:CoreMedia.CMTaggedBufferGroupError.ParamErr
-F:CoreMedia.CMTaggedBufferGroupError.Success
 F:CoreMedia.CMTaggedBufferGroupFormatType.TaggedBufferGroup
 F:CoreMedia.CMTextFormatType.QTText
 F:CoreMedia.CMTextFormatType.Text3G
@@ -54571,7 +54567,6 @@ T:CoreMedia.CMFormatDescriptionPixelAspectRatio
 T:CoreMedia.CMFormatDescriptionPixelAspectRatioKeys
 T:CoreMedia.CMHevcTemporalLevelInfoSettings
 T:CoreMedia.CMMetadataFormatDescription
-T:CoreMedia.CMTaggedBufferGroupError
 T:CoreMedia.CMTaggedBufferGroupFormatType
 T:CoreMedia.CMTextFormatType
 T:CoreMedia.LensStabilizationStatus

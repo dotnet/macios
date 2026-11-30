@@ -1299,11 +1299,16 @@ namespace CoreMedia {
 		NotYetImplemented = -15749,
 	}
 
+	/// <summary>Enumerates the errors of tagged buffer group operations.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	public enum CMTaggedBufferGroupError {
+		/// <summary>The operation succeeded.</summary>
 		Success = 0,
+		/// <summary>A parameter is invalid.</summary>
 		ParamErr = -15780,
+		/// <summary>Memory allocation failed.</summary>
 		AllocationFailed = -15781,
+		/// <summary>An internal error occurred.</summary>
 		InternalError = -15782,
 	}
 

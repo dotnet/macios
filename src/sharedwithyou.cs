@@ -90,10 +90,13 @@ namespace SharedWithYou {
 		Comment = 2,
 	}
 
+	/// <summary>Enumerates what triggered a highlight membership event.</summary>
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum SWHighlightMembershipEventTrigger : long {
+		/// <summary>A collaborator was added.</summary>
 		AddedCollaborator = 1,
+		/// <summary>A collaborator was removed.</summary>
 		RemovedCollaborator = 2,
 	}
 

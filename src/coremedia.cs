@@ -173,16 +173,21 @@ namespace CoreMedia {
 		SRGB,
 	}
 
+	/// <summary>Enumerates the YCbCr matrices used to convert between YCbCr and RGB.</summary>
 	enum CMFormatDescriptionYCbCrMatrix {
+		/// <summary>The ITU-R BT.709-2 matrix.</summary>
 		[Field ("kCMFormatDescriptionYCbCrMatrix_ITU_R_709_2")]
 		ITU_R_709_2,
 
+		/// <summary>The ITU-R BT.601-4 matrix.</summary>
 		[Field ("kCMFormatDescriptionYCbCrMatrix_ITU_R_601_4")]
 		ITU_R_601_4,
 
+		/// <summary>The SMPTE 240M-1995 matrix.</summary>
 		[Field ("kCMFormatDescriptionYCbCrMatrix_SMPTE_240M_1995")]
 		SMPTE_240M_1995,
 
+		/// <summary>The ITU-R BT.2020 matrix.</summary>
 		[Field ("kCMFormatDescriptionYCbCrMatrix_ITU_R_2020")]
 		ITU_R_2020,
 	}

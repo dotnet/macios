@@ -1509,10 +1509,6 @@ F:CoreLocationUI.CLLocationButtonLabel.SendCurrentLocation
 F:CoreLocationUI.CLLocationButtonLabel.SendMyCurrentLocation
 F:CoreLocationUI.CLLocationButtonLabel.ShareCurrentLocation
 F:CoreLocationUI.CLLocationButtonLabel.ShareMyCurrentLocation
-F:CoreMedia.CMFormatDescriptionYCbCrMatrix.ITU_R_2020
-F:CoreMedia.CMFormatDescriptionYCbCrMatrix.ITU_R_601_4
-F:CoreMedia.CMFormatDescriptionYCbCrMatrix.ITU_R_709_2
-F:CoreMedia.CMFormatDescriptionYCbCrMatrix.SMPTE_240M_1995
 F:CoreMedia.CMMediaType.TaggedBufferGroup
 F:CoreMedia.CMMetadataBaseDataType.AffineTransformF64
 F:CoreMedia.CMMetadataBaseDataType.Bmp
@@ -54699,7 +54695,6 @@ T:CoreMedia.CMFormatDescriptionExtensionKeys
 T:CoreMedia.CMFormatDescriptionExtensions
 T:CoreMedia.CMFormatDescriptionPixelAspectRatio
 T:CoreMedia.CMFormatDescriptionPixelAspectRatioKeys
-T:CoreMedia.CMFormatDescriptionYCbCrMatrix
 T:CoreMedia.CMHevcTemporalLevelInfoSettings
 T:CoreMedia.CMMetadataBaseDataType
 T:CoreMedia.CMMetadataFormatDescription

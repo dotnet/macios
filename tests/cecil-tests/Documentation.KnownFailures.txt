@@ -5013,9 +5013,6 @@ F:Network.NWPathUnsatisfiedReason.NotAvailable
 F:Network.NWPathUnsatisfiedReason.WifiDenied
 F:NetworkExtension.NEFilterManagerError.ConfigurationInternalError
 F:NetworkExtension.NEFilterManagerError.ConfigurationPermissionDenied
-F:NetworkExtension.NEFilterPacketProviderVerdict.Allow
-F:NetworkExtension.NEFilterPacketProviderVerdict.Delay
-F:NetworkExtension.NEFilterPacketProviderVerdict.Drop
 F:NetworkExtension.NEFilterReportEvent.DataDecision
 F:NetworkExtension.NEFilterReportEvent.FlowClosed
 F:NetworkExtension.NEFilterReportEvent.NewFlow
@@ -56775,7 +56772,6 @@ T:NetworkExtension.NEEthernetTunnelProvider
 T:NetworkExtension.NEFilterPacketContext
 T:NetworkExtension.NEFilterPacketHandler
 T:NetworkExtension.NEFilterPacketProvider
-T:NetworkExtension.NEFilterPacketProviderVerdict
 T:NetworkExtension.NEFilterReportEvent
 T:NetworkExtension.NEFilterReportFrequency
 T:NetworkExtension.NEFilterRule

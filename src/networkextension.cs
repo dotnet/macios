@@ -190,13 +190,17 @@ namespace NetworkExtension {
 		Udp = 2,
 	}
 
+	/// <summary>Enumerates the verdicts a packet filter can give for a packet.</summary>
 	[NoTV]
 	[NoiOS]
 	[NoMacCatalyst]
 	[Native]
 	enum NEFilterPacketProviderVerdict : long {
+		/// <summary>Allows the packet.</summary>
 		Allow = 0,
+		/// <summary>Drops the packet.</summary>
 		Drop = 1,
+		/// <summary>Delays the packet until a later verdict.</summary>
 		Delay = 2,
 	}
 

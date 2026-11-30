@@ -6599,13 +6599,13 @@ namespace HealthKit {
 		NotLogged,
 	}
 
-	/// <summary>Enumerates how a medication dose is scheduled.</summary>
+	/// <summary>Enumerates whether a logged dose was scheduled or logged as needed.</summary>
 	[MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum HKMedicationDoseEventScheduleType : long {
-		/// <summary>The medication is taken as needed.</summary>
+		/// <summary>The dose was logged outside a scheduled reminder.</summary>
 		AsNeeded = 1,
-		/// <summary>The medication is taken on a schedule.</summary>
+		/// <summary>The dose was logged from a scheduled reminder.</summary>
 		Schedule,
 	}
 

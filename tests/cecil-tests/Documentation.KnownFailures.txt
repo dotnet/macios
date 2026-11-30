@@ -4299,8 +4299,6 @@ F:Metal.MTLTextureSwizzleChannels.Blue
 F:Metal.MTLTextureSwizzleChannels.Green
 F:Metal.MTLTextureSwizzleChannels.Red
 F:Metal.MTLTextureUsage.ShaderAtomic
-F:Metal.MTLTransformType.Component
-F:Metal.MTLTransformType.PackedFloat4x3
 F:Metal.MTLVertexAmplificationViewMapping.RenderTargetArrayIndexOffset
 F:Metal.MTLVertexAmplificationViewMapping.ViewportArrayIndexOffset
 F:Metal.MTLVertexFormat.FloatRG11B10
@@ -56739,7 +56737,6 @@ T:Metal.MTLTextureViewDescriptor
 T:Metal.MTLTileRenderPipelineColorAttachmentDescriptor
 T:Metal.MTLTileRenderPipelineColorAttachmentDescriptorArray
 T:Metal.MTLTileRenderPipelineDescriptor
-T:Metal.MTLTransformType
 T:Metal.MTLType
 T:Metal.MTLVertexAmplificationViewMapping
 T:Metal.MTLVisibleFunctionTableDescriptor

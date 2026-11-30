@@ -7672,10 +7672,13 @@ namespace Metal {
 		RowMajor = 1,
 	}
 
+	/// <summary>Enumerates how instance transforms are specified.</summary>
 	[Native]
 	[Mac (15, 0), TV (18, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum MTLTransformType : long {
+		/// <summary>The transform is a packed 4x3 float matrix.</summary>
 		PackedFloat4x3 = 0,
+		/// <summary>The transform is specified as separate components (scale, rotation and translation).</summary>
 		Component = 1,
 	}
 

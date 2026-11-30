@@ -4530,10 +4530,6 @@ F:OSLog.OSLogMessageComponentArgumentCategory.UInt64
 F:OSLog.OSLogMessageComponentArgumentCategory.Undefined
 F:OSLog.OSLogStoreScope.CurrentProcessIdentifier
 F:PassKit.PKMerchantCapability.InstantFundsOut
-F:PassKit.PKPassLibraryAuthorizationStatus.Authorized
-F:PassKit.PKPassLibraryAuthorizationStatus.Denied
-F:PassKit.PKPassLibraryAuthorizationStatus.NotDetermined
-F:PassKit.PKPassLibraryAuthorizationStatus.Restricted
 F:PassKit.PKPassLibraryCapability.BackgroundAddPasses
 F:PassKit.PKPassType.Any
 F:PassKit.PKPassType.SecureElement
@@ -56813,7 +56809,6 @@ T:PassKit.PKIssuerProvisioningExtensionPassEntry
 T:PassKit.PKIssuerProvisioningExtensionPaymentPassEntry
 T:PassKit.PKIssuerProvisioningExtensionStatus
 T:PassKit.PKJapanIndividualNumberCardMetadata
-T:PassKit.PKPassLibraryAuthorizationStatus
 T:PassKit.PKPassLibraryCapability
 T:PassKit.PKPassLibrarySignDataCompletionHandler
 T:PassKit.PKPassRelevantDate

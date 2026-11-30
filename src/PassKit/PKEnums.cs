@@ -506,12 +506,17 @@ namespace PassKit {
 		PhotoId,
 	}
 
+	/// <summary>Enumerates the authorization states of the pass library.</summary>
 	[iOS (26, 0), Mac (26, 0), MacCatalyst (26, 0), NoTV]
 	[Native]
 	public enum PKPassLibraryAuthorizationStatus : long {
+		/// <summary>The user hasn't yet decided whether to allow access.</summary>
 		NotDetermined = -1,
+		/// <summary>The user denied access.</summary>
 		Denied = 0,
+		/// <summary>The user granted access.</summary>
 		Authorized = 1,
+		/// <summary>Access is restricted, and the user can't change it.</summary>
 		Restricted = 2,
 	}
 

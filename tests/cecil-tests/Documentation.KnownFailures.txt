@@ -1649,11 +1649,6 @@ F:CoreFoundation.CGAffineTransformComponents.HorizontalShear
 F:CoreFoundation.CGAffineTransformComponents.Rotation
 F:CoreFoundation.CGAffineTransformComponents.Scale
 F:CoreFoundation.CGAffineTransformComponents.Translation
-F:CoreFoundation.OSLogLevel.Debug
-F:CoreFoundation.OSLogLevel.Default
-F:CoreFoundation.OSLogLevel.Error
-F:CoreFoundation.OSLogLevel.Fault
-F:CoreFoundation.OSLogLevel.Info
 F:CoreGraphics.CGAffineTransform.A
 F:CoreGraphics.CGAffineTransform.B
 F:CoreGraphics.CGAffineTransform.C
@@ -53835,7 +53830,6 @@ T:CoreFoundation.CFArray
 T:CoreFoundation.CFStringTransform
 T:CoreFoundation.CGAffineTransformComponents
 T:CoreFoundation.OSLog
-T:CoreFoundation.OSLogLevel
 T:CoreGraphics.CGAdaptiveKeys
 T:CoreGraphics.CGAdaptiveOptions
 T:CoreGraphics.CGBitmapContext.OnAllocateCallback

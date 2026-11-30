@@ -200,11 +200,14 @@ namespace ScreenCaptureKit {
 		Microphone,
 	}
 
+	/// <summary>Enumerates the kinds of content a stream captures.</summary>
 	[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'SCShareableContentStyle' instead.")]
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Native]
 	public enum SCStreamType : long {
+		/// <summary>A stream that captures a window.</summary>
 		Window,
+		/// <summary>A stream that captures a display.</summary>
 		Display,
 	}
 

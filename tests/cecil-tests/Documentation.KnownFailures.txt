@@ -52,15 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSRectAlignment.Bottom
-F:AppKit.NSRectAlignment.BottomLeading
-F:AppKit.NSRectAlignment.BottomTrailing
-F:AppKit.NSRectAlignment.Leading
-F:AppKit.NSRectAlignment.None
-F:AppKit.NSRectAlignment.Top
-F:AppKit.NSRectAlignment.TopLeading
-F:AppKit.NSRectAlignment.TopTrailing
-F:AppKit.NSRectAlignment.Trailing
 F:AppKit.NSScreenTouchCapabilities.MultiTouch
 F:AppKit.NSScreenTouchCapabilities.None
 F:AppKit.NSSegmentedControlRole.Automatic
@@ -53451,7 +53442,6 @@ T:AppKit.NSPrintOperation
 T:AppKit.NSPrintPanel
 T:AppKit.NSPrintRenderingQuality
 T:AppKit.NSProgressIndicator
-T:AppKit.NSRectAlignment
 T:AppKit.NSRefreshController
 T:AppKit.NSResponder
 T:AppKit.NSResponder_NSTouchBarProvider

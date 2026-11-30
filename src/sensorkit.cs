@@ -315,10 +315,13 @@ namespace SensorKit {
 		CrownTouched = 1uL << 1,
 	}
 
+	/// <summary>Enumerates the leads of an electrocardiogram.</summary>
 	[NoTV, NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum SRElectrocardiogramLead : long {
+		/// <summary>The right arm minus the left arm.</summary>
 		RightArmMinusLeftArm = 1,
+		/// <summary>The left arm minus the right arm.</summary>
 		LeftArmMinusRightArm,
 	}
 

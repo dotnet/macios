@@ -4548,8 +4548,6 @@ F:PassKit.PKPaymentButtonType.TopUp
 F:PassKit.PKPaymentErrorCode.CouponCodeExpired
 F:PassKit.PKPaymentErrorCode.CouponCodeInvalid
 F:PassKit.PKPaymentMethodType.EMoney
-F:PassKit.PKStoredValuePassBalanceType.Cash
-F:PassKit.PKStoredValuePassBalanceType.LoyaltyPoints
 F:PassKit.PKVehicleConnectionErrorCode.SessionNotActive
 F:PassKit.PKVehicleConnectionErrorCode.SessionUnableToStart
 F:PassKit.PKVehicleConnectionErrorCode.Unknown
@@ -56809,7 +56807,6 @@ T:PassKit.PKShareablePassMetadataPreview
 T:PassKit.PKShareSecureElementPassViewController
 T:PassKit.PKSignatureRequestCompletionBlock
 T:PassKit.PKStoredValuePassBalance
-T:PassKit.PKStoredValuePassBalanceType
 T:PassKit.PKStoredValuePassProperties
 T:PassKit.PKTransitPassProperties
 T:PassKit.PKVehicleConnectionErrorCode

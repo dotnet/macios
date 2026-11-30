@@ -3470,10 +3470,13 @@ namespace PassKit {
 		NSDate EndDate { get; set; }
 	}
 
+	/// <summary>Enumerates the balance types of a stored value pass.</summary>
 	[iOS (15, 0), MacCatalyst (15, 0)]
 	public enum PKStoredValuePassBalanceType {
+		/// <summary>A cash balance.</summary>
 		[Field ("PKStoredValuePassBalanceTypeCash")]
 		Cash,
+		/// <summary>A loyalty points balance.</summary>
 		[Field ("PKStoredValuePassBalanceTypeLoyaltyPoints")]
 		LoyaltyPoints,
 	}

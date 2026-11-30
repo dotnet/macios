@@ -5020,10 +5020,13 @@ namespace UIKit {
 	}
 
 	// NSInteger -> NSTextTable.h
+	/// <summary>Enumerates how a text block value is interpreted.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSTextBlockValueType : long {
+		/// <summary>The value is an absolute number of points.</summary>
 		Absolute = 0,
+		/// <summary>The value is a percentage of the containing text block.</summary>
 		Percentage = 1,
 	}
 

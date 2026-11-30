@@ -542,11 +542,14 @@ namespace Vision {
 		Double = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to detect contours.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	enum VNDetectContourRequestRevision : ulong {
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 

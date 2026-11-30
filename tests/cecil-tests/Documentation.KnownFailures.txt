@@ -205,12 +205,6 @@ F:AppKit.NSTextContentType.Sublocality
 F:AppKit.NSTextContentType.TelephoneNumber
 F:AppKit.NSTextContentType.Url
 F:AppKit.NSTextContentType.Username
-F:AppKit.NSTextHighlightColorScheme.Blue
-F:AppKit.NSTextHighlightColorScheme.Default
-F:AppKit.NSTextHighlightColorScheme.Mint
-F:AppKit.NSTextHighlightColorScheme.Orange
-F:AppKit.NSTextHighlightColorScheme.Pink
-F:AppKit.NSTextHighlightColorScheme.Purple
 F:AppKit.NSTextHighlightStyle.Default
 F:AppKit.NSTextInputTraitType.Default
 F:AppKit.NSTextInputTraitType.No
@@ -52472,7 +52466,6 @@ T:AppKit.NSTextFieldTextCheckingResults
 T:AppKit.NSTextFinder
 T:AppKit.NSTextFinderMatchingType
 T:AppKit.NSTextFinderSupport
-T:AppKit.NSTextHighlightColorScheme
 T:AppKit.NSTextHighlightStyle
 T:AppKit.NSTextInputContext
 T:AppKit.NSTextInputTraitType

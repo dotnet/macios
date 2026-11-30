@@ -2515,10 +2515,6 @@ F:CryptoTokenKit.TKTokenOperation.None
 F:CryptoTokenKit.TKTokenOperation.PerformKeyExchange
 F:CryptoTokenKit.TKTokenOperation.ReadData
 F:CryptoTokenKit.TKTokenOperation.SignData
-F:DeviceDiscoveryExtension.DDEventType.DeviceChanged
-F:DeviceDiscoveryExtension.DDEventType.DeviceFound
-F:DeviceDiscoveryExtension.DDEventType.DeviceLost
-F:DeviceDiscoveryExtension.DDEventType.Unknown
 F:EventKit.EKAuthorizationStatus.WriteOnly
 F:EventKit.EKErrorCode.InvalidInviteReplyCalendar
 F:EventKit.EKErrorCode.NotificationCollectionMismatch
@@ -54458,7 +54454,6 @@ T:DeviceDiscoveryExtension.DDDevice
 T:DeviceDiscoveryExtension.DDDeviceEvent
 T:DeviceDiscoveryExtension.DDDeviceProtocolStrings
 T:DeviceDiscoveryExtension.DDDiscoverySession
-T:DeviceDiscoveryExtension.DDEventType
 T:DeviceDiscoveryUI.DDDevicePickerViewController
 T:EventKit.EKAlarmType
 T:EventKit.EKEventStoreRequestAccessCompletionHandler

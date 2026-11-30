@@ -93,12 +93,17 @@ namespace DeviceDiscoveryExtension {
 		// Next, // don't bind 'Next', it's not static and we'd have to break compat if it were ever to change
 	}
 
+	/// <summary>Enumerates the types of device discovery events.</summary>
 	[Mac (15, 0), iOS (16, 0), MacCatalyst (18, 0), NoTV]
 	[Native]
 	public enum DDEventType : long {
+		/// <summary>An unknown event.</summary>
 		Unknown = 0,
+		/// <summary>A device was found.</summary>
 		DeviceFound = 40,
+		/// <summary>A device was lost.</summary>
 		DeviceLost = 41,
+		/// <summary>A device changed.</summary>
 		DeviceChanged = 42,
 	}
 

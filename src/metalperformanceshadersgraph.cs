@@ -2436,17 +2436,27 @@ namespace MetalPerformanceShadersGraph {
 		CentersWidthFirst = 3,
 	}
 
+	/// <summary>Enumerates how the indices returned by a pooling operation are computed.</summary>
 	[iOS (15, 3), TV (15, 3), MacCatalyst (15, 3)]
 	[Native]
 	public enum MPSGraphPoolingReturnIndicesMode : ulong {
+		/// <summary>No indices are returned.</summary>
 		None,
+		/// <summary>Returns indices flattened in the innermost dimension.</summary>
 		GlobalFlatten1d,
+		/// <summary>Returns indices flattened in the two innermost dimensions, for example HW in NCHW.</summary>
 		GlobalFlatten2d,
+		/// <summary>Returns indices flattened in the three innermost dimensions, for example HWC in NHWC.</summary>
 		GlobalFlatten3d,
+		/// <summary>Returns indices flattened in the four innermost dimensions.</summary>
 		GlobalFlatten4d,
+		/// <summary>Returns indices within the pooling window, flattened in the innermost dimension.</summary>
 		LocalFlatten1d,
+		/// <summary>Returns indices within the pooling window, flattened in the two innermost dimensions.</summary>
 		LocalFlatten2d,
+		/// <summary>Returns indices within the pooling window, flattened in the three innermost dimensions.</summary>
 		LocalFlatten3d,
+		/// <summary>Returns indices within the pooling window, flattened in the four innermost dimensions.</summary>
 		LocalFlatten4d,
 	}
 

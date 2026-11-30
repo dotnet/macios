@@ -4216,11 +4216,15 @@ namespace UIKit {
 		Separator,
 	}
 
+	/// <summary>Enumerates the animations used when a window scene is dismissed.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIWindowSceneDismissalAnimation : long {
+		/// <summary>The standard animation.</summary>
 		Standard = 1,
+		/// <summary>The animation for committing a change.</summary>
 		Commit = 2,
+		/// <summary>The animation for declining a change.</summary>
 		Decline = 3,
 	}
 

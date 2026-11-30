@@ -6091,9 +6091,6 @@ F:UIKit.UITouchProperties.Roll
 F:UIKit.UITouchType.IndirectPointer
 F:UIKit.UIUserInterfaceIdiom.Mac
 F:UIKit.UIUserInterfaceIdiom.Vision
-F:UIKit.UIWindowSceneDismissalAnimation.Commit
-F:UIKit.UIWindowSceneDismissalAnimation.Decline
-F:UIKit.UIWindowSceneDismissalAnimation.Standard
 F:UIKit.UIWindowScenePresentationStyle.Automatic
 F:UIKit.UIWindowScenePresentationStyle.Prominent
 F:UIKit.UIWindowScenePresentationStyle.Standard
@@ -58210,7 +58207,6 @@ T:UIKit.UIWindowSceneActivationInteraction
 T:UIKit.UIWindowSceneActivationInteractionConfigurationProvider
 T:UIKit.UIWindowSceneActivationRequestOptions
 T:UIKit.UIWindowSceneDestructionRequestOptions
-T:UIKit.UIWindowSceneDismissalAnimation
 T:UIKit.UIWindowSceneDragInteraction
 T:UIKit.UIWindowSceneGeometry
 T:UIKit.UIWindowSceneGeometryPreferences

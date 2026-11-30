@@ -4862,11 +4862,15 @@ namespace UIKit {
 		CurrentlyFocused = Int64.MaxValue,
 	}
 
+	/// <summary>Enumerates the positions of a focus halo effect.</summary>
 	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum UIFocusHaloEffectPosition : long {
+		/// <summary>The system picks the position.</summary>
 		Automatic = 0,
+		/// <summary>The halo is drawn outside the view.</summary>
 		Outside,
+		/// <summary>The halo is drawn inside the view.</summary>
 		Inside,
 	}
 

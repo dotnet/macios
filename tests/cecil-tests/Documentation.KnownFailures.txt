@@ -6059,9 +6059,6 @@ F:UIKit.UIDocumentBrowserErrorCode.NoLocationAvailable
 F:UIKit.UIEventType.Hover
 F:UIKit.UIEventType.Scroll
 F:UIKit.UIEventType.Transform
-F:UIKit.UIFocusHaloEffectPosition.Automatic
-F:UIKit.UIFocusHaloEffectPosition.Inside
-F:UIKit.UIFocusHaloEffectPosition.Outside
 F:UIKit.UIFocusHeading.First
 F:UIKit.UIFocusHeading.Last
 F:UIKit.UIFocusItemDeferralMode.Always
@@ -58485,7 +58482,6 @@ T:UIKit.UIFocusDebugger
 T:UIKit.UIFocusEffect
 T:UIKit.UIFocusGuide
 T:UIKit.UIFocusHaloEffect
-T:UIKit.UIFocusHaloEffectPosition
 T:UIKit.UIFocusItemDeferralMode
 T:UIKit.UIFocusMovementHint
 T:UIKit.UIFocusSoundIdentifier

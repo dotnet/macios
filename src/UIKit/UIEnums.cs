@@ -5028,14 +5028,21 @@ namespace UIKit {
 	}
 
 	// NSInteger -> NSTextTable.h
+	/// <summary>Enumerates the dimensions of a text block.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSTextBlockDimension : long {
+		/// <summary>The width of the text block.</summary>
 		Width = 0,
+		/// <summary>The minimum width of the text block.</summary>
 		MinimumWidth = 1,
+		/// <summary>The maximum width of the text block.</summary>
 		MaximumWidth = 2,
+		/// <summary>The height of the text block.</summary>
 		Height = 4,
+		/// <summary>The minimum height of the text block.</summary>
 		MinimumHeight = 5,
+		/// <summary>The maximum height of the text block.</summary>
 		MaximumHeight = 6,
 	}
 

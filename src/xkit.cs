@@ -4403,13 +4403,19 @@ namespace UIKit {
 		void AdjustViewport (nfloat verticalOffset);
 	}
 
+	/// <summary>Enumerates the granularities of a text selection.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSTextSelectionGranularity : long {
+		/// <summary>Selects by character.</summary>
 		Character,
+		/// <summary>Selects by word.</summary>
 		Word,
+		/// <summary>Selects by paragraph.</summary>
 		Paragraph,
+		/// <summary>Selects by line.</summary>
 		Line,
+		/// <summary>Selects by sentence.</summary>
 		Sentence,
 	}
 

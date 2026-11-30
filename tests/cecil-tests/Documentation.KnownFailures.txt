@@ -6030,11 +6030,6 @@ F:TVServices.TVTopShelfItemImageTraits.Scale2x
 F:TVServices.TVTopShelfSectionedItemImageShape.Hdtv
 F:TVServices.TVTopShelfSectionedItemImageShape.Poster
 F:TVServices.TVTopShelfSectionedItemImageShape.Square
-F:UIKit.NSTextSelectionGranularity.Character
-F:UIKit.NSTextSelectionGranularity.Line
-F:UIKit.NSTextSelectionGranularity.Paragraph
-F:UIKit.NSTextSelectionGranularity.Sentence
-F:UIKit.NSTextSelectionGranularity.Word
 F:UIKit.NSTextSelectionNavigationDestination.Character
 F:UIKit.NSTextSelectionNavigationDestination.Container
 F:UIKit.NSTextSelectionNavigationDestination.Document
@@ -58543,7 +58538,6 @@ T:UIKit.NSTextSelection
 T:UIKit.NSTextSelectionDataSourceEnumerateCaretOffsetsDelegate
 T:UIKit.NSTextSelectionDataSourceEnumerateContainerBoundariesDelegate
 T:UIKit.NSTextSelectionDataSourceEnumerateSubstringsDelegate
-T:UIKit.NSTextSelectionGranularity
 T:UIKit.NSTextSelectionNavigation
 T:UIKit.NSTextSelectionNavigationDestination
 T:UIKit.NSTextSelectionNavigationDirection

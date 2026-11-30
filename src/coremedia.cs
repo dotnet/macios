@@ -228,10 +228,13 @@ namespace CoreMedia {
 		XF = 0x78667a31, // 'xfz1'
 	}
 
+	/// <summary>Enumerates how the alpha channel is stored in a video format description.</summary>
 	enum CMFormatDescriptionAlphaChannelMode {
+		/// <summary>The color values aren't premultiplied by the alpha value.</summary>
 		[Field ("kCMFormatDescriptionAlphaChannelMode_StraightAlpha")]
 		StraightAlpha,
 
+		/// <summary>The color values are premultiplied by the alpha value.</summary>
 		[Field ("kCMFormatDescriptionAlphaChannelMode_PremultipliedAlpha")]
 		PremultipliedAlpha,
 	}

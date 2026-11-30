@@ -2517,12 +2517,17 @@ namespace Metal {
 		Flat = 1,
 	}
 
+	/// <summary>Enumerates the basis functions used to define curves in ray tracing.</summary>
 	[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
 	[Native]
 	public enum MTLCurveBasis : long {
+		/// <summary>A B-spline curve.</summary>
 		BSpline = 0,
+		/// <summary>A Catmull-Rom spline curve.</summary>
 		CatmullRom = 1,
+		/// <summary>A linear curve.</summary>
 		Linear = 2,
+		/// <summary>A Bezier curve.</summary>
 		Bezier = 3,
 	}
 

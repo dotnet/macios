@@ -4233,10 +4233,6 @@ F:Metal.MTLColorWriteMask.Unspecialized
 F:Metal.MTLCommandBufferError.StackOverflow
 F:Metal.MTLCoordinate2D.X
 F:Metal.MTLCoordinate2D.Y
-F:Metal.MTLCurveBasis.Bezier
-F:Metal.MTLCurveBasis.BSpline
-F:Metal.MTLCurveBasis.CatmullRom
-F:Metal.MTLCurveBasis.Linear
 F:Metal.MTLCurveEndCaps.Disk
 F:Metal.MTLCurveEndCaps.None
 F:Metal.MTLCurveEndCaps.Sphere
@@ -56847,7 +56843,6 @@ T:Metal.MTLCreateComputePipelineStateCompletionHandler
 T:Metal.MTLCreateDynamicLibraryCompletionHandler
 T:Metal.MTLCreateLibraryCompletionHandler
 T:Metal.MTLCreateRenderPipelineStateCompletionHandler
-T:Metal.MTLCurveBasis
 T:Metal.MTLCurveEndCaps
 T:Metal.MTLCurveType
 T:Metal.MTLDeviceError

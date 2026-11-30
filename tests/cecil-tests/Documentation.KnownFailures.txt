@@ -795,7 +795,6 @@ F:AVFoundation.AVAssetExportSessionPreset.MvHevc1440x1440
 F:AVFoundation.AVAssetExportSessionPreset.MvHevc4320x4320
 F:AVFoundation.AVAssetExportSessionPreset.MvHevc7680x7680
 F:AVFoundation.AVAssetExportSessionPreset.MvHevc960x960
-F:AVFoundation.AVAssetWriterInputMediaDataLocation.SparselyInterleavedWithMainMediaData
 F:AVFoundation.AVAudio3DMixingPointSourceInHeadMode.Bypass
 F:AVFoundation.AVAudio3DMixingPointSourceInHeadMode.Mono
 F:AVFoundation.AVAudio3DMixingRenderingAlgorithm.Auto
@@ -54125,7 +54124,6 @@ T:AVFoundation.AVAssetWriter
 T:AVFoundation.AVAssetWriterInput
 T:AVFoundation.AVAssetWriterInputCaptionAdaptor
 T:AVFoundation.AVAssetWriterInputGroup
-T:AVFoundation.AVAssetWriterInputMediaDataLocation
 T:AVFoundation.AVAssetWriterInputMetadataAdaptor
 T:AVFoundation.AVAssetWriterInputPassDescription
 T:AVFoundation.AVAssetWriterInputPixelBufferAdaptor

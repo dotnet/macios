@@ -1597,16 +1597,18 @@ namespace AVFoundation {
 		Important = 1,
 	}
 
+	/// <summary>Enumerates where an asset writer input places its media data in the output file.</summary>
 	[MacCatalyst (13, 1)]
 	public enum AVAssetWriterInputMediaDataLocation {
-		/// <summary>To be added.</summary>
+		/// <summary>The media data is interleaved with the main media data.</summary>
 		[Field ("AVAssetWriterInputMediaDataLocationInterleavedWithMainMediaData")]
 		InterleavedWithMainMediaData = 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The media data is written before the main media data and isn't interleaved.</summary>
 		[Field ("AVAssetWriterInputMediaDataLocationBeforeMainMediaDataNotInterleaved")]
 		BeforeMainMediaDataNotInterleaved = 1,
 
+		/// <summary>The media data is sparsely interleaved with the main media data.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("AVAssetWriterInputMediaDataLocationSparselyInterleavedWithMainMediaData")]
 		SparselyInterleavedWithMainMediaData = 2,

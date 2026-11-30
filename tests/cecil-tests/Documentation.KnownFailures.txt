@@ -5133,10 +5133,6 @@ F:TVMLKit.TVMediaItemType.Audio
 F:TVMLKit.TVMediaItemType.None
 F:TVMLKit.TVMediaItemType.UnknownCustomExtension
 F:TVMLKit.TVMediaItemType.Video
-F:TVMLKit.TVMLKitError.FailedToLaunch
-F:TVMLKit.TVMLKitError.InternetUnavailable
-F:TVMLKit.TVMLKitError.Last
-F:TVMLKit.TVMLKitError.Unknown
 F:TVMLKit.TVPlaybackState.Begin
 F:TVMLKit.TVPlaybackState.End
 F:TVMLKit.TVPlaybackState.FastForwarding
@@ -57529,7 +57525,6 @@ T:TVMLKit.TVInterfaceFactory
 T:TVMLKit.TVMediaItem
 T:TVMLKit.TVMediaItemContentRatingDomain
 T:TVMLKit.TVMediaItemType
-T:TVMLKit.TVMLKitError
 T:TVMLKit.TVPlaybackCustomEventUserInfo
 T:TVMLKit.TVPlaybackState
 T:TVMLKit.TVPlayer

@@ -152,13 +152,18 @@ namespace TVMLKit {
 		Hero,
 	}
 
+	/// <summary>Enumerates the errors reported by TVMLKit.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	[ErrorDomain ("TVMLKitErrorDomain")]
 	public enum TVMLKitError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
+		/// <summary>The Internet isn't available.</summary>
 		InternetUnavailable,
+		/// <summary>The app failed to launch.</summary>
 		FailedToLaunch,
+		/// <summary>The last error code. This is a marker value and isn't returned as an error.</summary>
 		Last,
 	}
 

@@ -3590,9 +3590,6 @@ F:MailKit.MEMessageSecurityErrorCode.EncodingError
 F:MailKit.MEMessageState.Draft
 F:MailKit.MEMessageState.Received
 F:MailKit.MEMessageState.Sending
-F:MapKit.MKAddressRepresentationsContextStyle.Automatic
-F:MapKit.MKAddressRepresentationsContextStyle.Full
-F:MapKit.MKAddressRepresentationsContextStyle.Short
 F:MapKit.MKAnnotationViewCollisionMode.None
 F:MapKit.MKDirectionsRoutePreference.Any
 F:MapKit.MKDirectionsRoutePreference.Avoid
@@ -55863,7 +55860,6 @@ T:MailKit.MEOutgoingMessageEncodingStatus
 T:MapKit.MKAddress
 T:MapKit.MKAddressFilter
 T:MapKit.MKAddressRepresentations
-T:MapKit.MKAddressRepresentationsContextStyle
 T:MapKit.MKAnnotationView
 T:MapKit.MKCircle
 T:MapKit.MKCircleRenderer

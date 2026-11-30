@@ -3438,11 +3438,15 @@ namespace MapKit {
 		string ShortAddress { get; }
 	}
 
+	/// <summary>Enumerates the styles used when formatting an address for a context.</summary>
 	[TV (26, 0), Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum MKAddressRepresentationsContextStyle : long {
+		/// <summary>The style is chosen automatically.</summary>
 		Automatic,
+		/// <summary>A short address.</summary>
 		Short,
+		/// <summary>A full address.</summary>
 		Full,
 	}
 

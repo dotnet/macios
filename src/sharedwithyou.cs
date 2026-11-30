@@ -80,10 +80,13 @@ namespace SharedWithYou {
 		AccessDenied,
 	}
 
+	/// <summary>Enumerates what triggered a highlight change event.</summary>
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum SWHighlightChangeEventTrigger : long {
+		/// <summary>The content was edited.</summary>
 		Edit = 1,
+		/// <summary>A comment was added.</summary>
 		Comment = 2,
 	}
 

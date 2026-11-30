@@ -4757,8 +4757,6 @@ F:Security.TlsProtocolVersion.Tls12
 F:Security.TlsProtocolVersion.Tls13
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:SharedWithYou.SWHighlightChangeEventTrigger.Comment
-F:SharedWithYou.SWHighlightChangeEventTrigger.Edit
 F:SharedWithYou.SWHighlightMembershipEventTrigger.AddedCollaborator
 F:SharedWithYou.SWHighlightMembershipEventTrigger.RemovedCollaborator
 F:SharedWithYou.SWHighlightPersistenceEventTrigger.Created
@@ -56975,7 +56973,6 @@ T:SharedWithYou.SWCollaborationView
 T:SharedWithYou.SWHighlight
 T:SharedWithYou.SWHighlightCenter
 T:SharedWithYou.SWHighlightChangeEvent
-T:SharedWithYou.SWHighlightChangeEventTrigger
 T:SharedWithYou.SWHighlightMembershipEvent
 T:SharedWithYou.SWHighlightMembershipEventTrigger
 T:SharedWithYou.SWHighlightMentionEvent

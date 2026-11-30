@@ -2259,14 +2259,20 @@ namespace Metal {
 		Faulted = 4,
 	}
 
+	/// <summary>Enumerates the points in a command encoder where counters can be sampled.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum MTLCounterSamplingPoint : ulong {
+		/// <summary>Counters can be sampled at the start and end of a pass stage.</summary>
 		StageBoundary,
+		/// <summary>Counters can be sampled around draw commands.</summary>
 		DrawBoundary,
+		/// <summary>Counters can be sampled around compute dispatch commands.</summary>
 		DispatchBoundary,
+		/// <summary>Counters can be sampled around tile shader dispatch commands.</summary>
 		TileDispatchBoundary,
+		/// <summary>Counters can be sampled around blit commands.</summary>
 		BlitBoundary,
 	}
 

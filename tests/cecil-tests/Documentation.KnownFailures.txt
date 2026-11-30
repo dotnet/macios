@@ -4233,11 +4233,6 @@ F:Metal.MTLColorWriteMask.Unspecialized
 F:Metal.MTLCommandBufferError.StackOverflow
 F:Metal.MTLCoordinate2D.X
 F:Metal.MTLCoordinate2D.Y
-F:Metal.MTLCounterSamplingPoint.BlitBoundary
-F:Metal.MTLCounterSamplingPoint.DispatchBoundary
-F:Metal.MTLCounterSamplingPoint.DrawBoundary
-F:Metal.MTLCounterSamplingPoint.StageBoundary
-F:Metal.MTLCounterSamplingPoint.TileDispatchBoundary
 F:Metal.MTLCurveBasis.Bezier
 F:Metal.MTLCurveBasis.BSpline
 F:Metal.MTLCurveBasis.CatmullRom
@@ -56848,7 +56843,6 @@ T:Metal.MTLComputePassSampleBufferAttachmentDescriptor
 T:Metal.MTLComputePassSampleBufferAttachmentDescriptorArray
 T:Metal.MTLCoordinate2D
 T:Metal.MTLCounterSampleBufferDescriptor
-T:Metal.MTLCounterSamplingPoint
 T:Metal.MTLCreateComputePipelineStateCompletionHandler
 T:Metal.MTLCreateDynamicLibraryCompletionHandler
 T:Metal.MTLCreateLibraryCompletionHandler

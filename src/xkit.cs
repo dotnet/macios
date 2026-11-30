@@ -5497,7 +5497,6 @@ namespace UIKit {
 	[Native]
 #if MONOMAC
 	public enum NSWritingToolsCoordinatorTextAnimation : long
-	/// <summary>Enumerates the animations Writing Tools applies to text.</summary>
 #else
 	public enum UIWritingToolsCoordinatorTextAnimation : long
 #endif

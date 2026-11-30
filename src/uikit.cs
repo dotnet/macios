@@ -35852,11 +35852,15 @@ namespace UIKit {
 		RequiresActivation = 1uL << 1,
 	}
 
+	/// <summary>Enumerates the curve styles of a rounded corner.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum UICornerCurve : long {
+		/// <summary>The system picks the curve.</summary>
 		Automatic,
+		/// <summary>The corner follows a circular arc.</summary>
 		Circular,
+		/// <summary>The corner follows a continuous curve that blends smoothly into the edges.</summary>
 		Continuous,
 	}
 

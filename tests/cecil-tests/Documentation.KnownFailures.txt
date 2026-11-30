@@ -6052,9 +6052,6 @@ F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialDark
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialLight
 F:UIKit.UIButtonType.Close
 F:UIKit.UIControlEvent.MenuActionTriggered
-F:UIKit.UICornerCurve.Automatic
-F:UIKit.UICornerCurve.Circular
-F:UIKit.UICornerCurve.Continuous
 F:UIKit.UIDataDetectorType.Money
 F:UIKit.UIDataDetectorType.PhysicalValue
 F:UIKit.UIDatePickerMode.YearAndMonth
@@ -58477,7 +58474,6 @@ T:UIKit.UIControlEnumerateEventsIteratorHandler
 T:UIKit.UIConversationContext
 T:UIKit.UIConversationEntry
 T:UIKit.UICornerConfiguration
-T:UIKit.UICornerCurve
 T:UIKit.UICornerRadius
 T:UIKit.UICubicTimingParameters
 T:UIKit.UIDatePickerStyle

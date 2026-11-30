@@ -383,10 +383,13 @@ namespace UIKit {
 		TopTrailing,
 	}
 
+	/// <summary>Enumerates the ways text can be scaled.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSTextScalingType : long {
+		/// <summary>Standard text scaling.</summary>
 		Standard = 0,
+		/// <summary>Text scaling that matches the way text is scaled on iOS.</summary>
 		iOS,
 	}
 

@@ -4614,9 +4614,6 @@ F:Photos.PHAssetResourceType.FullSizePairedVideo
 F:Photos.PHAssetResourceType.PhotoProxy
 F:Photos.PHAuthorizationStatus.Limited
 F:Photos.PHCollectionListSubtype.RootFolder
-F:Photos.PHObjectType.Asset
-F:Photos.PHObjectType.AssetCollection
-F:Photos.PHObjectType.CollectionList
 F:Photos.PHOriginalResourceChoice.Compressed
 F:Photos.PHOriginalResourceChoice.Raw
 F:Photos.PHPhotosError.AccessRestricted
@@ -56863,7 +56860,6 @@ T:Photos.PHCloudIdentifierMapping
 T:Photos.PHImageManagerRequestImageDataHandler
 T:Photos.PHLivePhotoEditingError
 T:Photos.PHLocalIdentifierMapping
-T:Photos.PHObjectType
 T:Photos.PHOriginalResourceChoice
 T:Photos.PHPersistentChange
 T:Photos.PHPersistentChangeFetchResult

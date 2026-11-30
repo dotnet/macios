@@ -601,12 +601,16 @@ namespace Photos {
 		ReadWrite = 2,
 	}
 
+	/// <summary>Enumerates the types of objects in the photo library.</summary>
 	[TV (16, 0), iOS (16, 0)]
 	[MacCatalyst (16, 0)]
 	[Native]
 	public enum PHObjectType : long {
+		/// <summary>An asset, such as a photo or video.</summary>
 		Asset = 1,
+		/// <summary>A collection of assets, such as an album or moment.</summary>
 		AssetCollection = 2,
+		/// <summary>A list of collections.</summary>
 		CollectionList = 3,
 	}
 }

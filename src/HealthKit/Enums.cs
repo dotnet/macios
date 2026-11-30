@@ -1061,10 +1061,13 @@ namespace HealthKit {
 		SaltWater,
 	}
 
+	/// <summary>Enumerates the types of workout sessions.</summary>
 	[iOS (17, 0)]
 	[Native]
 	public enum HKWorkoutSessionType : long {
+		/// <summary>The primary session, which runs on the device that started it.</summary>
 		Primary = 0,
+		/// <summary>A mirrored session, which reflects a primary session running on another device.</summary>
 		Mirrored,
 	}
 }

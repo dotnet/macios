@@ -35,10 +35,13 @@ namespace TouchController {
 		RightSide,
 	}
 
+	/// <summary>Enumerates the shapes of a button.</summary>
 	[NoMacCatalyst, iOS (26, 0)]
 	[Native]
 	public enum TCControlContentsButtonShape : long {
+		/// <summary>A circle.</summary>
 		Circle,
+		/// <summary>A rectangle.</summary>
 		Rect,
 	}
 

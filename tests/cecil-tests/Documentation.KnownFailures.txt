@@ -4901,8 +4901,6 @@ F:StoreKit.SKError.OverlayTimeout
 F:StoreKit.SKError.UnsupportedPlatform
 F:StoreKit.SKOverlayPosition.Raised
 F:StoreKit.SKOverlayPosition.SKOverlayPositionBottom
-F:TouchController.TCControlContentsButtonShape.Circle
-F:TouchController.TCControlContentsButtonShape.Rect
 F:TouchController.TCControlContentsDpadDirection.Down
 F:TouchController.TCControlContentsDpadDirection.Left
 F:TouchController.TCControlContentsDpadDirection.Right
@@ -57119,7 +57117,6 @@ T:ThreadNetwork.THCredentials
 T:TouchController.TCButton
 T:TouchController.TCButtonDescriptor
 T:TouchController.TCControlContents
-T:TouchController.TCControlContentsButtonShape
 T:TouchController.TCControlContentsDpadDirection
 T:TouchController.TCControlContentsDpadElementStyle
 T:TouchController.TCControlImage

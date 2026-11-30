@@ -5509,6 +5509,7 @@ namespace UIKit {
 		IndicateGrammar = 10,
 	}
 
+	/// <summary>Enumerates the decorations a Writing Tools coordinator can apply to text.</summary>
 	[TV (27, 0), MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 	[Native]
 #if MONOMAC
@@ -5517,7 +5518,9 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorTextDecoration : long
 #endif
 	{
+		/// <summary>No decoration.</summary>
 		None,
+		/// <summary>An underline that marks a grammar issue.</summary>
 		GrammarUnderline,
 	}
 

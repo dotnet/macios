@@ -4644,12 +4644,16 @@ namespace UIKit {
 		Continuous,
 	}
 
+	/// <summary>Enumerates the types of scrolling input to respond to.</summary>
 	[Flags, NoTV, iOS (13, 4)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIScrollTypeMask : ulong {
+		/// <summary>Responds to discrete scrolling input.</summary>
 		Discrete = 1L << 0,
+		/// <summary>Responds to continuous scrolling input.</summary>
 		Continuous = 1L << 1,
+		/// <summary>Responds to all types of scrolling input.</summary>
 		All = Discrete | Continuous,
 	}
 

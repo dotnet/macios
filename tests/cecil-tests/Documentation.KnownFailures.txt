@@ -6074,9 +6074,6 @@ F:UIKit.UIPressType.PageDown
 F:UIKit.UIPressType.PageUp
 F:UIKit.UIPressType.TVRemoteFourColors
 F:UIKit.UIPressType.TVRemoteOneTwoThree
-F:UIKit.UIScrollTypeMask.All
-F:UIKit.UIScrollTypeMask.Continuous
-F:UIKit.UIScrollTypeMask.Discrete
 F:UIKit.UIScrollViewKeyboardDismissMode.InteractiveWithAccessory
 F:UIKit.UIScrollViewKeyboardDismissMode.OnDragWithAccessory
 F:UIKit.UISearchControllerScopeBarActivation.Automatic
@@ -58228,7 +58225,6 @@ T:UIKit.UIScribbleInteraction
 T:UIKit.UIScrollEdgeEffect
 T:UIKit.UIScrollEdgeEffectStyle
 T:UIKit.UIScrollEdgeElementContainerInteraction
-T:UIKit.UIScrollTypeMask
 T:UIKit.UIScrollView
 T:UIKit.UIScrollViewCondition
 T:UIKit.UIScrollViewGetZoomView

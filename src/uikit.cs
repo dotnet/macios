@@ -38526,9 +38526,11 @@ namespace UIKit {
 		void SetAccessibilityTextInputResponderHandler ([NullAllowed] UITextInputReturnHandler handler);
 	}
 
+	/// <summary>Enumerates the app categories the user can set a default app for.</summary>
 	[NoTV, NoMacCatalyst, iOS (18, 2)]
 	[Native]
 	public enum UIApplicationCategory : long {
+		/// <summary>The web browser category.</summary>
 		UIApplicationCategoryWebBrowser = 1,
 	}
 

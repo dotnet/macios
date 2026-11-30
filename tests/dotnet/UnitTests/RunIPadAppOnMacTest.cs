@@ -3,6 +3,7 @@
 
 using System.Diagnostics;
 using System.Runtime.InteropServices;
+using System.Xml.Linq;
 
 using Xamarin.Utils;
 
@@ -23,74 +24,19 @@ public class RunIPadAppOnMacTest {
 	string CreateProject (out string directory, string deviceFamilies = "<integer>2</integer>", string runtimeIdentifier = "ios-arm64", string intermediateOutputPath = "")
 	{
 		directory = Cache.CreateTemporaryDirectory ();
-		var project = Path.Combine (directory, "Test.csproj");
-		File.WriteAllText (Path.Combine (directory, "Info.plist"), $"""
-			<?xml version="1.0" encoding="UTF-8"?>
-			<plist version="1.0">
-			<dict>
-				<key>CFBundleIdentifier</key><string>com.xamarin.ipadonmac</string>
-				<key>CFBundleExecutable</key><string>Test App</string>
-				<key>MinimumOSVersion</key><string>15.0</string>
-				<key>UIDeviceFamily</key><array>{deviceFamilies}</array>
-			</dict>
-			</plist>
-			""");
-		File.WriteAllText (project, $$"""
-			<Project>
-				<Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
-				<PropertyGroup>
-					<TargetFramework>{{Configuration.DotNetTfm}}-ios</TargetFramework>
-					<UseFloatingTargetPlatformVersion>true</UseFloatingTargetPlatformVersion>
-					<SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
-					<OutputType>Exe</OutputType>
-					<ValidateSceneManifest>false</ValidateSceneManifest>
-					<RuntimeIdentifier>{{runtimeIdentifier}}</RuntimeIdentifier>
-					<StandardOutputPath>$(MSBuildProjectDirectory)/{{System.Security.SecurityElement.Escape (standardOutputFileName.Replace ("$", "%24"))}}</StandardOutputPath>
-					<StandardErrorPath>$(MSBuildProjectDirectory)/stderr.txt</StandardErrorPath>
-				</PropertyGroup>
-				<ItemGroup>
-					<RuntimeEnvironmentVariable Include="IPAD_TEST_VARIABLE" Value="value with spaces" />
-					<RuntimeEnvironmentVariable Include="IPAD_SPECIAL_VARIABLE" Value="{{System.Security.SecurityElement.Escape (specialEnvironmentValue.Replace (";", "%3B").Replace ("$", "%24"))}}" />
-				</ItemGroup>
-				<Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
-				<PropertyGroup>
-					<IntermediateOutputPath Condition="{{(intermediateOutputPath.Length > 0 ? "true" : "false")}}">{{System.Security.SecurityElement.Escape (intermediateOutputPath.Replace ("$", "%24"))}}</IntermediateOutputPath>
-				</PropertyGroup>
-				<Target Name="SetFixtureBundlePaths" AfterTargets="_GenerateBundleName">
-					<PropertyGroup>
-						<_AppBundleName>Test App</_AppBundleName>
-						<_AppBundlePath>$(MSBuildProjectDirectory)/input/Test App.app/</_AppBundlePath>
-						<_AppBundleManifestPath>$(_AppBundlePath)Info.plist</_AppBundleManifestPath>
-					</PropertyGroup>
-				</Target>
-				<!-- Create an unsigned fixture bundle instead of compiling an app or requiring signing credentials. -->
-				<Target Name="Build" DependsOnTargets="_ComputeTargetFrameworkMoniker;_GenerateBundleName">
-					<Error Condition="'$(FailBuild)' == 'true'" Text="Intentional build failure." />
-					<MakeDir Directories="$(_AppBundlePath)" />
-					<Copy SourceFiles="Info.plist" DestinationFiles="$(_AppBundleManifestPath)" />
-					<WriteLinesToFile File="$(_AppBundlePath)Test App" Lines="fixture executable" Overwrite="true" />
-					<WriteLinesToFile File="build-ran.txt" Lines="Build" />
-				</Target>
-				<Target Name="RecordWrapper" AfterTargets="_PrepareIPadAppOnMac;_PrepareRunIPadAppOnMac">
-					<WriteLinesToFile File="wrapper-path.txt" Lines="$(_IPadAppOnMacBundle)" Overwrite="true" />
-					<WriteLinesToFile File="wrapper-files.txt" Lines="@(FileWrites->'%(FullPath)')" Overwrite="true" />
-					<WriteLinesToFile File="run-command.txt" Lines="$(RunCommand)" Overwrite="true" />
-					<WriteLinesToFile File="run-arguments.txt" Lines="$(RunArguments)" Overwrite="true" />
-					<WriteLinesToFile File="run-directory.txt" Lines="$(RunWorkingDirectory)" Overwrite="true" />
-				</Target>
-				<Target Name="KeepOnlyMacDestination">
-					<ItemGroup>
-						<Devices Remove="@(Devices)" Condition="'%(Identity)' != '$(_IPadAppOnMacDeviceName)'" />
-					</ItemGroup>
-				</Target>
-				<Target Name="ReplaceLauncher" BeforeTargets="Run;RunIPadAppOnMac" Condition="'$(ReplaceLauncher)' == 'true'">
-					<WriteLinesToFile File="$(_IPadAppOnMacLaunchDirectory)launch.sh" Lines="echo launched &gt; launch-ran.txt" Overwrite="true" />
-				</Target>
-				<Target Name="RecordDevices" AfterTargets="ComputeAvailableDevices;KeepOnlyMacDestination">
-					<WriteLinesToFile File="devices.txt" Lines="@(Devices->'%(Identity)|%(Description)|%(Type)|%(UDID)|%(RuntimeIdentifier)')" Overwrite="true" />
-				</Target>
-			</Project>
-			""");
+		FileHelpers.CopyDirectory (Path.Combine (Configuration.SourceRoot, "tests", "dotnet", "RunIPadAppOnMac"), directory);
+		var manifest = Path.Combine (directory, "Info.plist");
+		var plist = XDocument.Load (manifest);
+		plist.Descendants ("array").Single ().ReplaceNodes (XElement.Parse ($"<array>{deviceFamilies}</array>").Nodes ());
+		plist.Save (manifest);
+
+		var project = Path.Combine (directory, "RunIPadAppOnMac.csproj");
+		var document = XDocument.Load (project);
+		document.Descendants ("TargetFramework").Single ().Value = $"{Configuration.DotNetTfm}-ios";
+		document.Descendants ("RuntimeIdentifier").Single ().Value = runtimeIdentifier;
+		if (intermediateOutputPath.Length > 0)
+			document.Root?.Add (new XElement ("PropertyGroup", new XElement ("IntermediateOutputPath", intermediateOutputPath.Replace ("$", "%24"))));
+		document.Save (project);
 		return project;
 	}
 
@@ -167,9 +113,12 @@ public class RunIPadAppOnMacTest {
 	public void DirectRunPreservesLiteralIntermediatePath (string target)
 	{
 		var project = CreateProject (out var directory, intermediateOutputPath: "obj/literal $HOME `printf expanded`/");
+		var executable = Path.Combine (directory, "shell $HOME `printf expanded` \"quotes\" 'apostrophes'");
+		File.CreateSymbolicLink (executable, "/bin/sh");
 		var properties = new Dictionary<string, string> {
 			{ "Device", "My Mac (Designed for iPad)" },
 			{ "ReplaceLauncher", "true" },
+			{ "TestRunCommand", executable.Replace ("\"", "%22") },
 		};
 		DotNet.AssertBuild (project, properties, target: target == "Run" ? "Build;Run" : target);
 		Assert.That (Path.Combine (directory, "launch-ran.txt"), Does.Exist, "direct target must execute the literal launcher path");
@@ -255,7 +204,6 @@ public class RunIPadAppOnMacTest {
 
 	[TestCase ("OutputType", "Library")]
 	[TestCase ("IsAppExtension", "true")]
-	[TestCase ("IsWatchApp", "true")]
 	public void DoesNotDiscoverMacForUnsupportedProjects (string property, string value)
 	{
 		var project = CreateProject (out var directory);
@@ -284,7 +232,6 @@ public class RunIPadAppOnMacTest {
 	[TestCase ("RuntimeIdentifier", "iossimulator-arm64", false)]
 	[TestCase ("OutputType", "Library", false)]
 	[TestCase ("IsAppExtension", "true", false)]
-	[TestCase ("IsWatchApp", "true", false)]
 	[TestCase ("FailBuild", "true", false)]
 	[TestCase ("", "", true)]
 	public void RejectsInvalidApp (string property, string value, bool iPhoneOnly)

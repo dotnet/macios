@@ -160,15 +160,25 @@
 
 	<!-- The .NET SDK invokes DeployToDevice and ComputeRunArguments separately, but direct Run target invocations need both. -->
 	<Target Name="Run" DependsOnTargets="DeployToDevice;ComputeRunArguments">
-		<Exec Command="$(RunCommand) $(RunArguments)" WorkingDirectory="$(RunWorkingDirectory)" Condition="'$(Device)' != '$(_IPadAppOnMacDeviceName)'" />
-		<Exec Command="$(RunCommand) $(_IPadAppOnMacShellRunArguments)" WorkingDirectory="$(RunWorkingDirectory)" Condition="'$(Device)' == '$(_IPadAppOnMacDeviceName)'" />
+		<RunProcess
+			Condition="'$(Device)' != '$(_IPadAppOnMacDeviceName)'"
+			Arguments="$(RunArguments)"
+			Executable="$(RunCommand)"
+			WorkingDirectory="$(RunWorkingDirectory)"
+		/>
+		<RunProcess
+			Condition="'$(Device)' == '$(_IPadAppOnMacDeviceName)'"
+			ArgumentList="@(_IPadAppOnMacRunArgument)"
+			Executable="$(RunCommand)"
+			WorkingDirectory="$(RunWorkingDirectory)"
+		/>
 	</Target>
 
 	<Target Name="_ValidateRunIPadAppOnMac">
-		<Error Condition="!$([MSBuild]::IsOSPlatform('OSX'))" Text="RunIPadAppOnMac requires macOS on an Apple silicon Mac." />
-		<Error Condition="'$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' != 'Arm64'" Text="RunIPadAppOnMac requires an Apple silicon Mac." />
-		<Error Condition="'$(_PlatformName)' != 'iOS' Or '$(RuntimeIdentifier)' != 'ios-arm64'" Text="RunIPadAppOnMac requires an iOS device build. Set RuntimeIdentifier to ios-arm64." />
-		<Error Condition="'$(OutputType)' != 'Exe' Or '$(IsAppExtension)' == 'true' Or '$(IsWatchApp)' == 'true'" Text="RunIPadAppOnMac requires an iOS application project." />
+		<MacDevMessage Condition="!$([MSBuild]::IsOSPlatform('OSX'))" Error="true" ResourceName="RunIPadAppOnMacRequiresMacOS" />
+		<MacDevMessage Condition="'$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' != 'Arm64'" Error="true" ResourceName="RunIPadAppOnMacRequiresAppleSilicon" />
+		<MacDevMessage Condition="'$(_PlatformName)' != 'iOS' Or '$(RuntimeIdentifier)' != 'ios-arm64'" Error="true" ResourceName="RunIPadAppOnMacRequiresDeviceBuild" />
+		<MacDevMessage Condition="'$(OutputType)' != 'Exe' Or '$(IsAppExtension)' == 'true'" Error="true" ResourceName="RunIPadAppOnMacRequiresApplication" />
 	</Target>
 
 	<Target Name="_PrepareIPadAppOnMac" DependsOnTargets="_ValidateRunIPadAppOnMac;Build;_ComputeIPadAppOnMacRunArguments" />
@@ -180,7 +190,7 @@
 			>
 			<Output TaskParameter="UIDeviceFamily" PropertyName="_IPadAppOnMacDeviceFamily" />
 		</ReadAppManifest>
-		<Error Condition="'$(_IPadAppOnMacDeviceFamily)' != 'IPad' And '$(_IPadAppOnMacDeviceFamily)' != 'IPhoneAndIPad'" Text="RunIPadAppOnMac requires an app that supports iPad. Include 2 in the UIDeviceFamily array in Info.plist." />
+		<MacDevMessage Condition="'$(_IPadAppOnMacDeviceFamily)' != 'IPad' And '$(_IPadAppOnMacDeviceFamily)' != 'IPhoneAndIPad'" Error="true" ResourceName="RunIPadAppOnMacRequiresIPad" />
 
 		<PropertyGroup>
 			<!-- macOS protects launched iOS app bundles against in-place updates, so use a fresh wrapper for each launch. -->
@@ -207,10 +217,10 @@
 			<_IPadAppOnMacOpenArgument Include="stdin" Argument="$(StandardInputPath)" Condition="'$(StandardInputPath)' != ''" />
 			<_IPadAppOnMacOpenArgument Include="@(RuntimeEnvironmentVariable)" Argument="--env=%(RuntimeEnvironmentVariable.Identity)=%(RuntimeEnvironmentVariable.Value)" />
 			<_IPadAppOnMacOpenArgument Include="bundle" Argument="$(_IPadAppOnMacBundle)" />
+			<_IPadAppOnMacRunArgument Include="$(_IPadAppOnMacLaunchDirectory)launch.sh" />
 		</ItemGroup>
 		<PropertyGroup>
 			<RunCommand>/bin/sh</RunCommand>
-			<_IPadAppOnMacShellRunArguments>'$(_IPadAppOnMacLaunchDirectory.Replace(`'`, `'\''`))launch.sh'</_IPadAppOnMacShellRunArguments>
 			<RunWorkingDirectory>$(MSBuildProjectDirectory)</RunWorkingDirectory>
 		</PropertyGroup>
 		<WriteIPadAppOnMacLauncher
@@ -227,7 +237,11 @@
 	</Target>
 
 	<Target Name="RunIPadAppOnMac" DependsOnTargets="_PrepareIPadAppOnMac">
-		<Exec Command="$(RunCommand) $(_IPadAppOnMacShellRunArguments)" WorkingDirectory="$(RunWorkingDirectory)" />
+		<RunProcess
+			ArgumentList="@(_IPadAppOnMacRunArgument)"
+			Executable="$(RunCommand)"
+			WorkingDirectory="$(RunWorkingDirectory)"
+		/>
 	</Target>
 
 	<Target Name="_PrepareRunIPadAppOnMac"
@@ -369,7 +383,7 @@
 
 	<Target Name="_ComputeIPadAppOnMacDevice"
 		DependsOnTargets="_ReadAppManifest"
-		Condition="'$(_PlatformName)' == 'iOS' And '$(OutputType)' == 'Exe' And '$(IsAppExtension)' != 'true' And '$(IsWatchApp)' != 'true' And $([MSBuild]::IsOSPlatform('OSX')) And '$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' == 'Arm64' And ('$(RuntimeIdentifier)' == 'ios-arm64' Or '$(_XamarinUsingDefaultRuntimeIdentifier)' == 'true')">
+		Condition="'$(_PlatformName)' == 'iOS' And '$(OutputType)' == 'Exe' And '$(IsAppExtension)' != 'true' And $([MSBuild]::IsOSPlatform('OSX')) And '$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' == 'Arm64' And ('$(RuntimeIdentifier)' == 'ios-arm64' Or '$(_XamarinUsingDefaultRuntimeIdentifier)' == 'true')">
 		<PropertyGroup>
 			<_CanRunIPadAppOnMac Condition="'$(_UIDeviceFamily)' == 'IPad' Or '$(_UIDeviceFamily)' == 'IPhoneAndIPad'">true</_CanRunIPadAppOnMac>
 		</PropertyGroup>

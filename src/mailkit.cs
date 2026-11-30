@@ -46,11 +46,15 @@ namespace MailKit {
 		Sending = 2,
 	}
 
+	/// <summary>Enumerates the encryption states of a message.</summary>
 	[NoTV, NoMacCatalyst, NoiOS]
 	[Native]
 	public enum MEMessageEncryptionState : long {
+		/// <summary>The encryption state isn't known.</summary>
 		Unknown = 0,
+		/// <summary>The message isn't encrypted.</summary>
 		NotEncrypted = 1,
+		/// <summary>The message is encrypted.</summary>
 		Encrypted = 2,
 	}
 

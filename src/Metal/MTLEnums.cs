@@ -2976,11 +2976,15 @@ namespace Metal {
 		Scales = 1,
 	}
 
+	/// <summary>Enumerates the levels of sparse texture support.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTLTextureSparseTier : long {
+		/// <summary>Sparse textures aren't supported.</summary>
 		None = 0,
+		/// <summary>Sparse textures are supported at tier 1.</summary>
 		Tier1 = 1,
+		/// <summary>Sparse textures are supported at tier 2.</summary>
 		Tier2 = 2,
 	}
 

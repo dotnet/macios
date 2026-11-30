@@ -7741,10 +7741,13 @@ namespace Metal {
 		Fast = 2,
 	}
 
+	/// <summary>Enumerates the precision of the math functions the compiler uses.</summary>
 	[Native]
 	[Mac (15, 0), TV (18, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum MTLMathFloatingPointFunctions : long {
+		/// <summary>Uses fast, less precise math functions.</summary>
 		Fast = 0,
+		/// <summary>Uses more precise math functions.</summary>
 		Precise = 1,
 	}
 

@@ -194,11 +194,15 @@ namespace CarPlay {
 		Trailing,
 	}
 
+	/// <summary>Enumerates the items shown at the leading edge of a message list item.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	[Native]
 	public enum CPMessageLeadingItem : long {
+		/// <summary>No item.</summary>
 		None = 0,
+		/// <summary>A pin icon.</summary>
 		Pin,
+		/// <summary>A star icon.</summary>
 		Star,
 	}
 

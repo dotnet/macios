@@ -1144,9 +1144,6 @@ F:CallKit.CXErrorCodeIncomingCallError.CallIsProtected
 F:CallKit.CXErrorCodeIncomingCallError.FilteredBySensitiveParticipants
 F:CallKit.CXErrorCodeIncomingCallError.FilteredDuringRestrictedSharingMode
 F:CallKit.CXErrorCodeRequestTransactionError.CallIsProtected
-F:CarPlay.CPMessageLeadingItem.None
-F:CarPlay.CPMessageLeadingItem.Pin
-F:CarPlay.CPMessageLeadingItem.Star
 F:CarPlay.CPMessageListItemType.FullName
 F:CarPlay.CPMessageListItemType.Identifier
 F:CarPlay.CPMessageTrailingItem.Mute
@@ -53971,7 +53968,6 @@ T:CarPlay.CPMapTemplateDidRequestToInsertWaypointHandler
 T:CarPlay.CPMapTemplateWaypoint
 T:CarPlay.CPMessageComposeBarButton
 T:CarPlay.CPMessageGridItemConfiguration
-T:CarPlay.CPMessageLeadingItem
 T:CarPlay.CPMessageListItem
 T:CarPlay.CPMessageListItemLeadingConfiguration
 T:CarPlay.CPMessageListItemTrailingConfiguration

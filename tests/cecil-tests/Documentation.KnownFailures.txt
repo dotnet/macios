@@ -1652,13 +1652,6 @@ F:CoreMotion.CMWaterSubmersionDepthState.Unknown
 F:CoreMotion.CMWaterSubmersionState.NotSubmerged
 F:CoreMotion.CMWaterSubmersionState.Submerged
 F:CoreMotion.CMWaterSubmersionState.Unknown
-F:CoreNFC.NFCIso15693RequestFlag.Address
-F:CoreNFC.NFCIso15693RequestFlag.CommandSpecificBit8
-F:CoreNFC.NFCIso15693RequestFlag.DualSubCarriers
-F:CoreNFC.NFCIso15693RequestFlag.HighDataRate
-F:CoreNFC.NFCIso15693RequestFlag.Option
-F:CoreNFC.NFCIso15693RequestFlag.ProtocolExtension
-F:CoreNFC.NFCIso15693RequestFlag.Select
 F:CoreNFC.NFCIso15693ResponseFlag.BlockSecurityStatusBit5
 F:CoreNFC.NFCIso15693ResponseFlag.BlockSecurityStatusBit6
 F:CoreNFC.NFCIso15693ResponseFlag.Error
@@ -54211,7 +54204,6 @@ T:CoreNFC.NFCFeliCaRequestSpecificationVersionCompletionHandler
 T:CoreNFC.NFCFeliCaStatus1Status2CompletionHandler
 T:CoreNFC.NFCGetSystemInfoCompletionHandler
 T:CoreNFC.NFCIso15693ReadMultipleBlocksConfiguration
-T:CoreNFC.NFCIso15693RequestFlag
 T:CoreNFC.NFCIso15693ResponseFlag
 T:CoreNFC.NFCIso15693TagGetMultipleBlockSecurityStatusCallback
 T:CoreNFC.NFCIso15693TagGetSystemInfoAndUidCallback

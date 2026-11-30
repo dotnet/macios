@@ -854,17 +854,25 @@ namespace CoreNFC {
 		Max16 = 15,
 	}
 
+	/// <summary>Enumerates the request flags of an ISO 15693 command.</summary>
 	[MacCatalyst (13, 1)]
 	[Flags]
 	[NativeName ("NFCISO15693RequestFlag")]
 	enum NFCIso15693RequestFlag
 		: byte {
+		/// <summary>Use two sub-carriers instead of one.</summary>
 		DualSubCarriers = (1 << 0),
+		/// <summary>Use the high data rate.</summary>
 		HighDataRate = (1 << 1),
+		/// <summary>The protocol extension flag.</summary>
 		ProtocolExtension = (1 << 3),
+		/// <summary>The command is addressed to the selected tag.</summary>
 		Select = (1 << 4),
+		/// <summary>The command is addressed to a specific tag.</summary>
 		Address = (1 << 5),
+		/// <summary>The option flag, whose meaning depends on the command.</summary>
 		Option = (1 << 6),
+		/// <summary>The eighth bit, whose meaning depends on the command.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		CommandSpecificBit8 = (1 << 7),

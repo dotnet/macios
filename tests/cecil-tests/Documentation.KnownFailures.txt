@@ -6061,8 +6061,6 @@ F:UIKit.UIEventType.Scroll
 F:UIKit.UIEventType.Transform
 F:UIKit.UIFocusHeading.First
 F:UIKit.UIFocusHeading.Last
-F:UIKit.UIFocusSoundIdentifier.Default
-F:UIKit.UIFocusSoundIdentifier.None
 F:UIKit.UIFontDescriptorSystemDesign.Default
 F:UIKit.UIFontDescriptorSystemDesign.Monospaced
 F:UIKit.UIFontDescriptorSystemDesign.Rounded
@@ -58480,7 +58478,6 @@ T:UIKit.UIFocusEffect
 T:UIKit.UIFocusGuide
 T:UIKit.UIFocusHaloEffect
 T:UIKit.UIFocusMovementHint
-T:UIKit.UIFocusSoundIdentifier
 T:UIKit.UIFocusSystem
 T:UIKit.UIFocusUpdateContext
 T:UIKit.UIFontDescriptor

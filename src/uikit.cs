@@ -28441,13 +28441,16 @@ namespace UIKit {
 		NSIndexPath NextFocusedIndexPath { get; }
 	}
 
+	/// <summary>Enumerates the sounds played when focus changes.</summary>
 	[NoiOS]
 	[NoMacCatalyst]
 	public enum UIFocusSoundIdentifier {
 
+		/// <summary>No sound.</summary>
 		[Field ("UIFocusSoundIdentifierNone")]
 		None,
 
+		/// <summary>The default focus sound.</summary>
 		[Field ("UIFocusSoundIdentifierDefault")]
 		Default,
 	}

@@ -4403,13 +4403,19 @@ namespace UIKit {
 		void AdjustViewport (nfloat verticalOffset);
 	}
 
+	/// <summary>Enumerates the units by which a text selection can be extended.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSTextSelectionGranularity : long {
+		/// <summary>A character.</summary>
 		Character,
+		/// <summary>A word.</summary>
 		Word,
+		/// <summary>A paragraph.</summary>
 		Paragraph,
+		/// <summary>A line.</summary>
 		Line,
+		/// <summary>A sentence.</summary>
 		Sentence,
 	}
 

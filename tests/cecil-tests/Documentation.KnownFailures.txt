@@ -6865,9 +6865,6 @@ F:Vision.VNBarcodeSymbology.GS1DataBarLimited
 F:Vision.VNBarcodeSymbology.MicroPdf417
 F:Vision.VNBarcodeSymbology.MicroQR
 F:Vision.VNBarcodeSymbology.MsiPlessey
-F:Vision.VNClassifyImageRequestRevision.One
-F:Vision.VNClassifyImageRequestRevision.Two
-F:Vision.VNClassifyImageRequestRevision.Unspecified
 F:Vision.VNComputeStage.Main
 F:Vision.VNComputeStage.None
 F:Vision.VNComputeStage.PostProcessing
@@ -59046,7 +59043,6 @@ T:Vision.VNBarcodeObservationRequestRevision
 T:Vision.VNCalculateImageAestheticsScoresRequest
 T:Vision.VNCircle
 T:Vision.VNClassifyImageRequest
-T:Vision.VNClassifyImageRequestRevision
 T:Vision.VNComputeStage
 T:Vision.VNContour
 T:Vision.VNContoursObservation

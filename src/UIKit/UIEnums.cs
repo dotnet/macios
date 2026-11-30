@@ -5427,11 +5427,15 @@ namespace UIKit {
 		OnScrollUp,
 	}
 
+	/// <summary>Enumerates the axes along which a layout region adapts.</summary>
 	[TV (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum UIViewLayoutRegionAdaptivityAxis : long {
+		/// <summary>The region doesn't adapt.</summary>
 		None,
+		/// <summary>The region adapts horizontally.</summary>
 		Horizontal,
+		/// <summary>The region adapts vertically.</summary>
 		Vertical,
 	}
 

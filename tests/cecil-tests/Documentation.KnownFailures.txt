@@ -6091,9 +6091,6 @@ F:UIKit.UITouchProperties.Roll
 F:UIKit.UITouchType.IndirectPointer
 F:UIKit.UIUserInterfaceIdiom.Mac
 F:UIKit.UIUserInterfaceIdiom.Vision
-F:UIKit.UIViewLayoutRegionAdaptivityAxis.Horizontal
-F:UIKit.UIViewLayoutRegionAdaptivityAxis.None
-F:UIKit.UIViewLayoutRegionAdaptivityAxis.Vertical
 F:UIKit.UIViewReservedRegionQueryOptions.IncludeInactive
 F:UIKit.UIViewReservedRegionQueryOptions.None
 F:UIKit.UIWindowSceneDismissalAnimation.Commit
@@ -58199,7 +58196,6 @@ T:UIKit.UIViewControllerTransition
 T:UIKit.UIViewControllerTransitionCoordinatorContext_Extensions
 T:UIKit.UIViewControllerTransitionZoomBarButtonHandler
 T:UIKit.UIViewLayoutRegion
-T:UIKit.UIViewLayoutRegionAdaptivityAxis
 T:UIKit.UIViewPropertyAnimator
 T:UIKit.UIViewReservedRegion
 T:UIKit.UIViewReservedRegionIdentifier

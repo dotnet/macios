@@ -103,11 +103,14 @@ namespace BackgroundAssets {
 		Downloaded = 1uL << 6,
 	}
 
+	/// <summary>Enumerates the error codes reported for managed asset packs.</summary>
 	[TV (26, 0), iOS (26, 0), MacCatalyst (26, 0), Mac (26, 0)]
 	[ErrorDomain ("BAManagedErrorDomain")]
 	[Native]
 	public enum BAManagedErrorCode : long {
+		/// <summary>The asset pack wasn't found.</summary>
 		AssetPackNotFound,
+		/// <summary>The file wasn't found.</summary>
 		FileNotFound,
 		/// <summary>The system couldn't ensure local availability for some or all of the requested asset packs.</summary>
 		LocalAvailabilityFailure = 2,

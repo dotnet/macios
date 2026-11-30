@@ -64,12 +64,17 @@ namespace Cinematic {
 		UnsupportedAsset,
 	}
 
+	/// <summary>Enumerates the quality levels of rendering.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum CNRenderingQuality : long {
+		/// <summary>Quality suited for thumbnails.</summary>
 		Thumbnail,
+		/// <summary>Quality suited for previews.</summary>
 		Preview,
+		/// <summary>Quality suited for exporting.</summary>
 		Export,
+		/// <summary>High quality suited for exporting.</summary>
 		ExportHigh,
 	}
 

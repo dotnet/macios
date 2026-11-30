@@ -243,15 +243,22 @@ namespace ARKit {
 		GeoTracking,
 	}
 
+	/// <summary>Enumerates the kinds of semantic information that can be provided with each frame.</summary>
 	[Flags]
 	[Native]
 	public enum ARFrameSemantics : long {
+		/// <summary>No semantic information.</summary>
 		None = 0x0,
+		/// <summary>Segments people in the camera image.</summary>
 		PersonSegmentation = 1 << 0,
+		/// <summary>Segments people in the camera image, and estimates their depth.</summary>
 		PersonSegmentationWithDepth = (1 << 1) | (1 << 0),
+		/// <summary>Detects a person's body, and provides a skeleton for it.</summary>
 		BodyDetection = 1 << 2,
+		/// <summary>Provides depth information for the scene.</summary>
 		[iOS (14, 0)]
 		SceneDepth = (1 << 3),
+		/// <summary>Provides depth information for the scene, smoothed over time.</summary>
 		[iOS (14, 0)]
 		SmoothedSceneDepth = (1 << 4),
 	}

@@ -60,12 +60,6 @@ F:ARKit.ARErrorCode.InvalidCollaborationData
 F:ARKit.ARErrorCode.LocationUnauthorized
 F:ARKit.ARErrorCode.MicrophoneUnauthorized
 F:ARKit.ARErrorCode.RequestFailed
-F:ARKit.ARFrameSemantics.BodyDetection
-F:ARKit.ARFrameSemantics.None
-F:ARKit.ARFrameSemantics.PersonSegmentation
-F:ARKit.ARFrameSemantics.PersonSegmentationWithDepth
-F:ARKit.ARFrameSemantics.SceneDepth
-F:ARKit.ARFrameSemantics.SmoothedSceneDepth
 F:ARKit.ARGeometryPrimitiveType.Line
 F:ARKit.ARGeometryPrimitiveType.Triangle
 F:ARKit.ARGeoTrackingAccuracy.High
@@ -52927,7 +52921,6 @@ T:ARKit.ARBodyTrackingConfiguration
 T:ARKit.ARCoachingOverlayView
 T:ARKit.ARCollaborationData
 T:ARKit.ARDepthData
-T:ARKit.ARFrameSemantics
 T:ARKit.ARGeoAnchor
 T:ARKit.ARGeometryElement
 T:ARKit.ARGeometryPrimitiveType

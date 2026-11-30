@@ -1652,10 +1652,6 @@ F:CoreMotion.CMWaterSubmersionDepthState.Unknown
 F:CoreMotion.CMWaterSubmersionState.NotSubmerged
 F:CoreMotion.CMWaterSubmersionState.Submerged
 F:CoreMotion.CMWaterSubmersionState.Unknown
-F:CoreNFC.NFCMiFareFamily.DesFire
-F:CoreNFC.NFCMiFareFamily.Plus
-F:CoreNFC.NFCMiFareFamily.Ultralight
-F:CoreNFC.NFCMiFareFamily.Unknown
 F:CoreNFC.NFCNdefStatus.NotSupported
 F:CoreNFC.NFCNdefStatus.ReadOnly
 F:CoreNFC.NFCNdefStatus.ReadWrite
@@ -54203,7 +54199,6 @@ T:CoreNFC.NFCIso15693TagReadMultipleBlocksCallback
 T:CoreNFC.NFCIso15693TagResponseCallback
 T:CoreNFC.NFCIso7816Apdu
 T:CoreNFC.NFCIso7816SendCompletionHandler
-T:CoreNFC.NFCMiFareFamily
 T:CoreNFC.NFCNdefStatus
 T:CoreNFC.NFCPaymentTagReaderSession
 T:CoreNFC.NFCPollingOption

@@ -797,12 +797,17 @@ namespace CoreNFC {
 		Des = 65,
 	}
 
+	/// <summary>Enumerates the families of MIFARE tags.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NFCMiFareFamily : long {
+		/// <summary>The family isn't known.</summary>
 		Unknown = 1,
+		/// <summary>MIFARE Ultralight.</summary>
 		Ultralight = 2,
+		/// <summary>MIFARE Plus.</summary>
 		Plus = 3,
+		/// <summary>MIFARE DESFire.</summary>
 		DesFire = 4,
 	}
 

@@ -4215,10 +4215,6 @@ F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Ndhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Nhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oidhw
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oihw
-F:MLCompute.MLCPaddingType.Constant
-F:MLCompute.MLCPaddingType.Reflect
-F:MLCompute.MLCPaddingType.Symmetric
-F:MLCompute.MLCPaddingType.Zero
 F:MLCompute.MLCPoolingType.Average
 F:MLCompute.MLCPoolingType.L2Norm
 F:MLCompute.MLCPoolingType.Max
@@ -56781,7 +56777,6 @@ T:MLCompute.MLCOptimizer
 T:MLCompute.MLCOptimizerDescriptor
 T:MLCompute.MLCPaddingLayer
 T:MLCompute.MLCPaddingPolicyExtensions
-T:MLCompute.MLCPaddingType
 T:MLCompute.MLCPaddingTypeExtensions
 T:MLCompute.MLCPlatform
 T:MLCompute.MLCPoolingDescriptor

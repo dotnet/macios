@@ -295,13 +295,18 @@ namespace MLCompute {
 		UsePaddingSize = 2,
 	}
 
+	/// <summary>Enumerates the types of padding.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum MLCPaddingType {
+		/// <summary>Pad with zeros.</summary>
 		Zero = 0,
+		/// <summary>Pad by reflecting the values at the edge, without repeating the edge value.</summary>
 		Reflect = 1,
+		/// <summary>Pad by reflecting the values at the edge, including the edge value.</summary>
 		Symmetric = 2,
+		/// <summary>Pad with a constant value.</summary>
 		Constant = 3,
 	}
 

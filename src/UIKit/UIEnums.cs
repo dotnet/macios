@@ -3730,13 +3730,18 @@ namespace UIKit {
 		JobFailedError,
 	}
 
+	/// <summary>Enumerates the error codes for scene operations.</summary>
 	[MacCatalyst (13, 1)]
 	[ErrorDomain ("UISceneErrorDomain")]
 	[Native]
 	public enum UISceneErrorCode : long {
+		/// <summary>The app doesn't support multiple scenes.</summary>
 		MultipleScenesNotSupported,
+		/// <summary>The system denied the request.</summary>
 		RequestDenied,
+		/// <summary>The geometry request isn't supported.</summary>
 		GeometryRequestUnsupported = 100,
+		/// <summary>The system denied the geometry request.</summary>
 		GeometryRequestDenied,
 	}
 

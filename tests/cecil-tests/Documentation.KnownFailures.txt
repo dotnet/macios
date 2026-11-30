@@ -6074,10 +6074,6 @@ F:UIKit.UIPressType.PageDown
 F:UIKit.UIPressType.PageUp
 F:UIKit.UIPressType.TVRemoteFourColors
 F:UIKit.UIPressType.TVRemoteOneTwoThree
-F:UIKit.UISceneErrorCode.GeometryRequestDenied
-F:UIKit.UISceneErrorCode.GeometryRequestUnsupported
-F:UIKit.UISceneErrorCode.MultipleScenesNotSupported
-F:UIKit.UISceneErrorCode.RequestDenied
 F:UIKit.UIScreenReferenceDisplayModeStatus.Enabled
 F:UIKit.UIScreenReferenceDisplayModeStatus.Limited
 F:UIKit.UIScreenReferenceDisplayModeStatus.NotEnabled
@@ -58222,7 +58218,6 @@ T:UIKit.UISceneConfiguration
 T:UIKit.UISceneConnectionOptions
 T:UIKit.UISceneDestructionCondition
 T:UIKit.UISceneDestructionRequestOptions
-T:UIKit.UISceneErrorCode
 T:UIKit.UISceneOpenExternalUrlOptions
 T:UIKit.UISceneOpenUrlOptions
 T:UIKit.UISceneSession

@@ -882,9 +882,6 @@ F:AVFoundation.AVMetadataObjectType.HumanFullBody
 F:AVFoundation.AVMetadataObjectType.MicroPdf417Code
 F:AVFoundation.AVMetadataObjectType.MicroQRCode
 F:AVFoundation.AVMetadataObjectType.SalientObject
-F:AVFoundation.AVPlayerInterstitialEventAssetListResponseStatus.Available
-F:AVFoundation.AVPlayerInterstitialEventAssetListResponseStatus.Cleared
-F:AVFoundation.AVPlayerInterstitialEventAssetListResponseStatus.Unavailable
 F:AVFoundation.AVPlayerInterstitialEventCue.JoinCue
 F:AVFoundation.AVPlayerInterstitialEventCue.LeaveCue
 F:AVFoundation.AVPlayerInterstitialEventCue.NoCue
@@ -54073,7 +54070,6 @@ T:AVFoundation.AVPlaybackCoordinator
 T:AVFoundation.AVPlayer
 T:AVFoundation.AVPlayerHdrMode
 T:AVFoundation.AVPlayerInterstitialEvent
-T:AVFoundation.AVPlayerInterstitialEventAssetListResponseStatus
 T:AVFoundation.AVPlayerInterstitialEventController
 T:AVFoundation.AVPlayerInterstitialEventCue
 T:AVFoundation.AVPlayerInterstitialEventMonitor

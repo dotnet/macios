@@ -2546,11 +2546,15 @@ namespace AVFoundation {
 		Insufficient = 2,
 	}
 
+	/// <summary>Enumerates the statuses of an asset list response for an interstitial event.</summary>
 	[TV (16, 4), iOS (16, 4), MacCatalyst (16, 4)]
 	[Native]
 	public enum AVPlayerInterstitialEventAssetListResponseStatus : long {
+		/// <summary>The asset list is available.</summary>
 		Available = 0,
+		/// <summary>The asset list was cleared.</summary>
 		Cleared = 1,
+		/// <summary>The asset list isn't available.</summary>
 		Unavailable = 2,
 	}
 

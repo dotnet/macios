@@ -2715,7 +2715,6 @@ F:Foundation.NSUrlRequestNetworkServiceType.ResponsiveAV
 F:Foundation.NSUrlSessionConfiguration.SessionConfigurationType.Background
 F:Foundation.NSUrlSessionConfiguration.SessionConfigurationType.Default
 F:Foundation.NSUrlSessionConfiguration.SessionConfigurationType.Ephemeral
-F:Foundation.NSXpcConnectionOptions.Privileged
 F:FSKit.FSAccessMask.AddFile
 F:FSKit.FSAccessMask.AddSubdirectory
 F:FSKit.FSAccessMask.AppendData
@@ -55194,7 +55193,6 @@ T:Foundation.NSUuid
 T:Foundation.NSValue
 T:Foundation.NSValueTransformer
 T:Foundation.NSXpcConnection
-T:Foundation.NSXpcConnectionOptions
 T:Foundation.NSXpcInterface
 T:Foundation.NSXpcListener
 T:Foundation.NSXpcListenerEndpoint

@@ -2294,8 +2294,10 @@ namespace Foundation {
 		Cancel = 2,
 	}
 
+	/// <summary>Enumerates the options for an XPC connection.</summary>
 	[Native]
 	public enum NSXpcConnectionOptions : ulong {
+		/// <summary>The connection is to a privileged helper tool.</summary>
 		Privileged = (1 << 12),
 	}
 

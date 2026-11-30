@@ -414,10 +414,13 @@ namespace SensorKit {
 		MessagingAppUsage = 1uL << 1,
 	}
 
+	/// <summary>Enumerates flags that describe a speech metrics session. Values can be combined.</summary>
 	[Flags, NoTV, NoMac, iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum SRSpeechMetricsSessionFlags : ulong {
+		/// <summary>No flags are set.</summary>
 		Default = 0x0,
+		/// <summary>Voice processing was bypassed.</summary>
 		BypassVoiceProcessing = (1uL << 0),
 	}
 

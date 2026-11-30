@@ -5146,8 +5146,6 @@ F:Security.TlsProtocolVersion.Tls12
 F:Security.TlsProtocolVersion.Tls13
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:SensorKit.SRSpeechMetricsSessionFlags.BypassVoiceProcessing
-F:SensorKit.SRSpeechMetricsSessionFlags.Default
 F:SensorKit.SRTextInputSessionType.Dictation
 F:SensorKit.SRTextInputSessionType.Keyboard
 F:SensorKit.SRTextInputSessionType.Pencil
@@ -57575,7 +57573,6 @@ T:SensorKit.SRSleepSession
 T:SensorKit.SRSourceDevice
 T:SensorKit.SRSpeechExpression
 T:SensorKit.SRSpeechMetrics
-T:SensorKit.SRSpeechMetricsSessionFlags
 T:SensorKit.SRSupplementalCategory
 T:SensorKit.SRTextInputSession
 T:SensorKit.SRTextInputSessionType

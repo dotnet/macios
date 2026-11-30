@@ -180,13 +180,17 @@ namespace NetworkExtension {
 		Outbound = 2,
 	}
 
+	/// <summary>Enumerates the protocols a network rule matches.</summary>
 	[NoTV]
 	[NoiOS]
 	[NoMacCatalyst]
 	[Native]
 	enum NENetworkRuleProtocol : long {
+		/// <summary>Any protocol.</summary>
 		Any = 0,
+		/// <summary>TCP.</summary>
 		Tcp = 1,
+		/// <summary>UDP.</summary>
 		Udp = 2,
 	}
 

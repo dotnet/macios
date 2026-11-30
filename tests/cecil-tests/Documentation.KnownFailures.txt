@@ -5016,9 +5016,6 @@ F:NetworkExtension.NEFilterManagerError.ConfigurationPermissionDenied
 F:NetworkExtension.NEHotspotConfigurationError.InvalidSsidPrefix
 F:NetworkExtension.NEHotspotConfigurationError.SystemDenied
 F:NetworkExtension.NEHotspotConfigurationError.UserUnauthorized
-F:NetworkExtension.NENetworkRuleProtocol.Any
-F:NetworkExtension.NENetworkRuleProtocol.Tcp
-F:NetworkExtension.NENetworkRuleProtocol.Udp
 F:NetworkExtension.NEProviderStopReason.AppUpdate
 F:NetworkExtension.NEProviderStopReason.InternalError
 F:NetworkExtension.NEProviderStopReason.Sleep
@@ -56767,7 +56764,6 @@ T:NetworkExtension.NEHotspotConfigurationManagerJoinHotspotCallback
 T:NetworkExtension.NEHotspotConfigurationTtlsInnerAuthenticationType
 T:NetworkExtension.NEHotspotHS20Settings
 T:NetworkExtension.NENetworkRule
-T:NetworkExtension.NENetworkRuleProtocol
 T:NetworkExtension.NEPrivateLteNetwork
 T:NetworkExtension.NERelay
 T:NetworkExtension.NERelayManager

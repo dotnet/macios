@@ -1398,62 +1398,78 @@ namespace AVFoundation {
 
 	}
 
+	/// <summary>Enumerates the presets for output settings.</summary>
 	[MacCatalyst (13, 1)]
 	public enum AVOutputSettingsPreset {
+		/// <summary>Video with a size of 640x480.</summary>
 		[Field ("AVOutputSettingsPreset640x480")]
 		Preset640x480 = 0,
 
+		/// <summary>Video with a size of 960x540.</summary>
 		[Field ("AVOutputSettingsPreset960x540")]
 		Preset960x540 = 1,
 
+		/// <summary>Video with a size of 1280x720.</summary>
 		[Field ("AVOutputSettingsPreset1280x720")]
 		Preset1280x720 = 2,
 
+		/// <summary>Video with a size of 1920x1080.</summary>
 		[Field ("AVOutputSettingsPreset1920x1080")]
 		Preset1920x1080 = 3,
 
+		/// <summary>Video with a size of 3840x2160.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVOutputSettingsPreset3840x2160")]
 		Preset3840x2160 = 4,
 
+		/// <summary>HEVC video with a size of 1920x1080.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVOutputSettingsPresetHEVC1920x1080")]
 		PresetHevc1920x1080 = 11, // we added the wrong value in the export enum, we use the same so that they can be swap
 
+		/// <summary>HEVC video with a size of 3840x2160.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVOutputSettingsPresetHEVC3840x2160")]
 		PresetHevc3840x2160 = 12, // we added the wrong value in the export enum, we use the same so that they can be swap
 
+		/// <summary>HEVC video with an alpha channel and a size of 1920x1080.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVOutputSettingsPresetHEVC1920x1080WithAlpha")]
 		PresetHevc1920x1080WithAlpha = 13,
 
+		/// <summary>HEVC video with an alpha channel and a size of 3840x2160.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVOutputSettingsPresetHEVC3840x2160WithAlpha")]
 		PresetHevc3840x2160WithAlpha = 14,
 
+		/// <summary>HEVC video with a size of 7680x4320.</summary>
 		[NoTV]
 		[iOS (26, 0)]
 		[MacCatalyst (26, 0)]
 		[Field ("AVOutputSettingsPresetHEVC7680x4320")]
 		PresetHevc7680x4320 = 15,
 
+		/// <summary>MV-HEVC (multiview) video with a size of 960x960 for each view.</summary>
 		[TV (17, 0), MacCatalyst (17, 0), iOS (17, 0)]
 		[Field ("AVOutputSettingsPresetMVHEVC960x960")]
 		PresetMvHevc960x960 = 16,
 
+		/// <summary>MV-HEVC (multiview) video with a size of 1440x1440 for each view.</summary>
 		[TV (17, 0), MacCatalyst (17, 0), iOS (17, 0)]
 		[Field ("AVOutputSettingsPresetMVHEVC1440x1440")]
 		PresetMvHevc1440x1440 = 17,
 
+		/// <summary>HEVC video with a size of 4320x2160.</summary>
 		[MacCatalyst (26, 0), NoTV, Mac (26, 0), iOS (26, 0)]
 		[Field ("AVOutputSettingsPresetHEVC4320x2160")]
 		Hevc4320x2160 = 18,
 
+		/// <summary>MV-HEVC (multiview) video with a size of 4320x4320 for each view.</summary>
 		[MacCatalyst (26, 0), NoTV, Mac (26, 0), iOS (26, 0)]
 		[Field ("AVOutputSettingsPresetMVHEVC4320x4320")]
 		MvHevc4320x4320 = 19,
 
+		/// <summary>MV-HEVC (multiview) video with a size of 7680x7680 for each view.</summary>
 		[MacCatalyst (26, 0), NoTV, Mac (26, 0), iOS (26, 0)]
 		[Field ("AVOutputSettingsPresetMVHEVC7680x7680")]
 		MvHevc7680x7680 = 20,

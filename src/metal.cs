@@ -7711,12 +7711,15 @@ namespace Metal {
 		iPhonePerformanceGaming,
 	}
 
+	/// <summary>Enumerates the performance profiles a process can request.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[BackingFieldType (typeof (nint))]
 	enum NSProcessPerformanceProfile {
+		/// <summary>The default performance profile.</summary>
 		[Field ("NSProcessPerformanceProfileDefault")]
 		Default,
 
+		/// <summary>A profile that favors sustained performance over peak performance.</summary>
 		[Field ("NSProcessPerformanceProfileSustained")]
 		Sustained,
 	}

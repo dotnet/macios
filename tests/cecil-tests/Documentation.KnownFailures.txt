@@ -3592,9 +3592,6 @@ F:MailKit.MEMessageState.Received
 F:MailKit.MEMessageState.Sending
 F:MapKit.MKAnnotationViewCollisionMode.None
 F:MapKit.MKErrorCode.DecodingFailed
-F:MapKit.MKMapItemDetailSelectionAccessoryCalloutStyle.Automatic
-F:MapKit.MKMapItemDetailSelectionAccessoryCalloutStyle.Compact
-F:MapKit.MKMapItemDetailSelectionAccessoryCalloutStyle.Full
 F:MapKit.MKScaleViewAlignment.Center
 F:MapKit.MKStandardMapEmphasisStyle.Default
 F:MapKit.MKStandardMapEmphasisStyle.Muted
@@ -55877,7 +55874,6 @@ T:MapKit.MKMapConfiguration
 T:MapKit.MKMapFeatureAnnotation
 T:MapKit.MKMapItem
 T:MapKit.MKMapItemAnnotation
-T:MapKit.MKMapItemDetailSelectionAccessoryCalloutStyle
 T:MapKit.MKMapItemDetailSelectionAccessoryPresentationStyle
 T:MapKit.MKMapItemDetailViewController
 T:MapKit.MKMapItemIdentifier

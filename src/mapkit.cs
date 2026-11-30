@@ -3384,11 +3384,15 @@ namespace MapKit {
 		MKSelectionAccessory Create (MKMapItemDetailSelectionAccessoryPresentationStyle presentationStyle);
 	}
 
+	/// <summary>Enumerates the callout styles of a map item detail selection accessory.</summary>
 	[Native]
 	[NoTV, Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum MKMapItemDetailSelectionAccessoryCalloutStyle : long {
+		/// <summary>The style is chosen automatically.</summary>
 		Automatic,
+		/// <summary>A full callout.</summary>
 		Full,
+		/// <summary>A compact callout.</summary>
 		Compact,
 	}
 

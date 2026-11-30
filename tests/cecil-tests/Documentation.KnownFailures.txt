@@ -6686,10 +6686,6 @@ F:WebKit.WKErrorCode.MalformedCredential
 F:WebKit.WKErrorCode.NavigationAppBoundDomain
 F:WebKit.WKNavigationActionPolicy.Download
 F:WebKit.WKNavigationResponsePolicy.Download
-F:WebKit.WKWebpagePreferencesUpgradeToHttpsPolicy.AutomaticFallbackToHttp
-F:WebKit.WKWebpagePreferencesUpgradeToHttpsPolicy.ErrorOnFailure
-F:WebKit.WKWebpagePreferencesUpgradeToHttpsPolicy.KeepAsRequested
-F:WebKit.WKWebpagePreferencesUpgradeToHttpsPolicy.UserMediatedFallbackToHttp
 M:Accelerate.vImage.BoxConvolveARGB8888(Accelerate.vImageBuffer@,Accelerate.vImageBuffer@,System.IntPtr,System.IntPtr,System.IntPtr,System.UInt32,System.UInt32,Accelerate.Pixel8888,Accelerate.vImageFlags)
 M:Accelerate.vImage.BoxConvolveARGB8888(Accelerate.vImageBuffer@,Accelerate.vImageBuffer@,System.IntPtr,System.IntPtr,System.IntPtr,System.UInt32,System.UInt32,Accelerate.Pixel8888*,Accelerate.vImageFlags)
 M:Accelerate.vImage.BoxConvolvePlanar8(Accelerate.vImageBuffer@,Accelerate.vImageBuffer@,System.IntPtr,System.IntPtr,System.IntPtr,System.UInt32,System.UInt32,System.Byte,Accelerate.vImageFlags)
@@ -58800,7 +58796,6 @@ T:WebKit.WKWebExtensionTabTakeSnapshotCallback
 T:WebKit.WKWebExtensionWindowCallback
 T:WebKit.WKWebExtensionWindowConfiguration
 T:WebKit.WKWebpagePreferences
-T:WebKit.WKWebpagePreferencesUpgradeToHttpsPolicy
 T:WebKit.WKWebsiteDataStoreFetchDataHandler
 T:WebKit.WKWebsiteDataStoreRestoreDataHandler
 T:WebKit.WKWebViewFetchDataHandler

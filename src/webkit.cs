@@ -7302,12 +7302,17 @@ namespace WebKit {
 		Enable,
 	}
 
+	/// <summary>Enumerates how HTTP navigations are upgraded to HTTPS.</summary>
 	[Mac (15, 2), iOS (18, 2), MacCatalyst (18, 2)]
 	[Native ("WKWebpagePreferencesUpgradeToHTTPSPolicy")]
 	public enum WKWebpagePreferencesUpgradeToHttpsPolicy : long {
+		/// <summary>Don't upgrade; load the URL as requested.</summary>
 		KeepAsRequested,
+		/// <summary>Upgrade to HTTPS, and fall back to HTTP automatically if the upgrade fails.</summary>
 		AutomaticFallbackToHttp,
+		/// <summary>Upgrade to HTTPS, and ask the user whether to fall back to HTTP if the upgrade fails.</summary>
 		UserMediatedFallbackToHttp,
+		/// <summary>Upgrade to HTTPS, and fail with an error if the upgrade fails.</summary>
 		ErrorOnFailure,
 	}
 

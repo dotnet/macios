@@ -425,12 +425,17 @@ namespace CoreMidi {
 		Multichannel = 4,
 	}
 
+	/// <summary>Enumerates what backs a MIDI-CI object.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDIUMPCIObjectBackingType")]
 	public enum MidiUmpCIObjectBackingType : byte /* UInt8  */ {
+		/// <summary>The backing is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The object is backed by a virtual device.</summary>
 		Virtual,
+		/// <summary>The object is backed by a driver device.</summary>
 		DriverDevice,
+		/// <summary>The object is backed by a USB MIDI device.</summary>
 		UsbMidi,
 	}
 

@@ -1803,10 +1803,6 @@ F:CoreMidi.MidiCIProfileIdStandard.ProfileIdByte1
 F:CoreMidi.MidiCIProfileIdStandard.ProfileLevel
 F:CoreMidi.MidiCIProfileIdStandard.ProfileNumber
 F:CoreMidi.MidiCIProfileIdStandard.ProfileVersion
-F:CoreMidi.MidiUmpCIObjectBackingType.DriverDevice
-F:CoreMidi.MidiUmpCIObjectBackingType.Unknown
-F:CoreMidi.MidiUmpCIObjectBackingType.UsbMidi
-F:CoreMidi.MidiUmpCIObjectBackingType.Virtual
 F:CoreMidi.MidiUmpFunctionBlockDirection.Bidirectional
 F:CoreMidi.MidiUmpFunctionBlockDirection.Input
 F:CoreMidi.MidiUmpFunctionBlockDirection.Output
@@ -54620,7 +54616,6 @@ T:CoreMidi.MidiCIResponder
 T:CoreMidi.MidiCISession
 T:CoreMidi.MidiCISessionDisconnectHandler
 T:CoreMidi.MidiReceiveBlock
-T:CoreMidi.MidiUmpCIObjectBackingType
 T:CoreMidi.MidiUmpCIProfile
 T:CoreMidi.MidiUmpEndpoint
 T:CoreMidi.MidiUmpEndpointManager

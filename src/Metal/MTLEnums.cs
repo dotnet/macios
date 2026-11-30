@@ -2595,10 +2595,13 @@ namespace Metal {
 		BufferTypeInfo = 1uL << 1,
 	}
 
+	/// <summary>Enumerates the accuracy of GPU timestamps.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTL4TimestampGranularity : long {
+		/// <summary>Timestamps are less precise, but cheaper to collect.</summary>
 		Relaxed = 0,
+		/// <summary>Timestamps are as precise as possible, which might cost more performance.</summary>
 		Precise = 1,
 	}
 

@@ -14,6 +14,14 @@ namespace MonoTouchFixtures.AudioToolbox {
 	[TestFixture]
 	[Preserve (AllMembers = true)]
 	public class AudioFormatTest {
+		[TestCase (0)]
+		[TestCase (1)]
+		public void GetFirstPlayableFormatTooShort (int length)
+		{
+			var exception = Assert.Throws<ArgumentOutOfRangeException> (() => AudioFormat.GetFirstPlayableFormat (new AudioFormat [length]));
+			Assert.That (exception.ParamName, Is.EqualTo ("formatList"), "ParamName");
+		}
+
 		[Test]
 		public void GetFirstPlayableFormat ()
 		{

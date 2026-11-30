@@ -44,7 +44,7 @@ namespace MultipeerConnectivity {
 				if (certificates is null)
 					InitializeHandle (_Init (myPeerID, null, encryptionPreference));
 				else
-					throw new ArgumentNullException (nameof (identity));
+					ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (identity));
 			} else {
 				var array = new INativeObject [certificates.Length + 1];
 				array [0] = identity;

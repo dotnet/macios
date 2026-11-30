@@ -64,7 +64,7 @@ namespace AudioToolbox {
 		{
 			ArgumentNullException.ThrowIfNull (formatList);
 			if (formatList.Length < 2)
-				throw new ArgumentNullException (nameof (formatList));
+				throw new ArgumentOutOfRangeException (nameof (formatList));
 
 			fixed (AudioFormat* item = formatList) {
 				uint index;

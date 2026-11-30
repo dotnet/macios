@@ -645,7 +645,7 @@ namespace AudioToolbox {
 			// Invoke event handler with an argument
 			// since callback is not provided, must come from the old FillComplexBuffer call
 			if (callback is null && inst.InputData is null)
-				throw new ArgumentNullException ("InputData");
+				ObjCRuntime.ThrowHelper.ThrowArgumentNullException ("InputData");
 			// Check if subscribed to event and provided a callback, error out if true
 			else if (callback is not null && inst.InputData is not null)
 				throw new InvalidOperationException ("Please either only subscribe to InputData event or provide newInputDataHandler in FillComplexBuffer, using both is unsuported.");

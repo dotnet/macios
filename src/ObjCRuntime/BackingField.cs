@@ -52,7 +52,7 @@ namespace ObjCRuntime {
 		public static T? Get<T> (ref T? value, IntPtr handle, Converter<IntPtr, T?> c)
 			where T : class, INativeObject, IDisposable
 		{
-			ArgumentNullException.ThrowIfNull (c);
+			c = ThrowHelper.ThrowIfNull (c);
 
 			if (handle == IntPtr.Zero) {
 				if (value is not null)

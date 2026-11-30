@@ -52,8 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSTextScalingType.iOS
-F:AppKit.NSTextScalingType.Standard
 F:AppKit.NSTextSelectionAffinity.Downstream
 F:AppKit.NSTextSelectionAffinity.Upstream
 F:AppKit.NSTextSelectionGranularity.Character
@@ -53504,7 +53502,6 @@ T:AppKit.NSTextParagraph
 T:AppKit.NSTextPredicate
 T:AppKit.NSTextPreview
 T:AppKit.NSTextRange
-T:AppKit.NSTextScalingType
 T:AppKit.NSTextSelection
 T:AppKit.NSTextSelectionAffinity
 T:AppKit.NSTextSelectionDataSourceEnumerateCaretOffsetsDelegate

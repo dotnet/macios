@@ -383,10 +383,13 @@ namespace UIKit {
 		TopTrailing,
 	}
 
+	/// <summary>Enumerates how font sizes are scaled when a document is rendered.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSTextScalingType : long {
+		/// <summary>Font sizes look similar to how they render on macOS and non-Apple platforms.</summary>
 		Standard = 0,
+		/// <summary>Font sizes look similar to how they render on iOS.</summary>
 		iOS,
 	}
 

@@ -49,11 +49,14 @@ namespace NearbyInteraction {
 		ActiveExtendedDistanceSessionsLimitExceeded = -5880,
 	}
 
+	/// <summary>Enumerates the reasons why a nearby object was removed.</summary>
 	[NoTV, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum NINearbyObjectRemovalReason : long {
+		/// <summary>The object timed out.</summary>
 		Timeout,
+		/// <summary>The peer ended the session.</summary>
 		PeerEnded,
 	}
 

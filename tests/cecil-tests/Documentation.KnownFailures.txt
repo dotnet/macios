@@ -6865,8 +6865,6 @@ F:Vision.VNBarcodeSymbology.GS1DataBarLimited
 F:Vision.VNBarcodeSymbology.MicroPdf417
 F:Vision.VNBarcodeSymbology.MicroQR
 F:Vision.VNBarcodeSymbology.MsiPlessey
-F:Vision.VNDetectTrajectoriesRequestRevision.One
-F:Vision.VNDetectTrajectoriesRequestRevision.Unspecified
 F:Vision.VNElementType.Double
 F:Vision.VNElementType.Float
 F:Vision.VNElementType.Unknown
@@ -59037,7 +59035,6 @@ T:Vision.VNDetectHumanRectanglesRequest
 T:Vision.VNDetectRectanglesRequestRevision
 T:Vision.VNDetectTextRectanglesRequestRevision
 T:Vision.VNDetectTrajectoriesRequest
-T:Vision.VNDetectTrajectoriesRequestRevision
 T:Vision.VNElementType
 T:Vision.VNFaceObservationRequestRevision
 T:Vision.VNFeaturePrintObservation

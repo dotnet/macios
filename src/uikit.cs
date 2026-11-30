@@ -4326,11 +4326,15 @@ namespace UIKit {
 		EnabledIncludingConstraints,
 	}
 
+	/// <summary>Enumerates the styles of text found by a text search.</summary>
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UITextSearchFoundTextStyle : long {
+		/// <summary>The text isn't a search result.</summary>
 		Normal,
+		/// <summary>The text is a search result.</summary>
 		Found,
+		/// <summary>The text is the currently highlighted search result.</summary>
 		Highlighted,
 	}
 

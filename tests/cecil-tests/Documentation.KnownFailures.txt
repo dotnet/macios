@@ -6084,9 +6084,6 @@ F:UIKit.UISplitViewControllerDisplayMode.TwoDisplaceSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoOverSecondary
 F:UIKit.UIStatusBarStyle.DarkContent
 F:UIKit.UITableViewStyle.InsetGrouped
-F:UIKit.UITextSearchFoundTextStyle.Found
-F:UIKit.UITextSearchFoundTextStyle.Highlighted
-F:UIKit.UITextSearchFoundTextStyle.Normal
 F:UIKit.UITextSearchMatchMethod.Contains
 F:UIKit.UITextSearchMatchMethod.FullWord
 F:UIKit.UITextSearchMatchMethod.StartsWith
@@ -58187,7 +58184,6 @@ T:UIKit.UITextLoupeSession
 T:UIKit.UITextPlaceholder
 T:UIKit.UITextPosition
 T:UIKit.UITextRange
-T:UIKit.UITextSearchFoundTextStyle
 T:UIKit.UITextSearchingFindSession
 T:UIKit.UITextSearchMatchMethod
 T:UIKit.UITextSearchOptions

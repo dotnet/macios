@@ -80,15 +80,22 @@ namespace Phase {
 		InvalidObject = 1346913634,
 	}
 
+	/// <summary>Enumerates the errors of sound events.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	[ErrorDomain ("PHASESoundEventErrorDomain")]
 	public enum PhaseSoundEventError : long {
+		/// <summary>The sound event wasn't found.</summary>
 		NotFound = 1346925665,
+		/// <summary>The sound event data is invalid.</summary>
 		BadData = 1346925666,
+		/// <summary>The sound event instance is invalid.</summary>
 		InvalidInstance = 1346925667,
+		/// <summary>The API was used incorrectly.</summary>
 		ApiMisuse = 1346925668,
+		/// <summary>The system isn't initialized.</summary>
 		SystemNotInitialized = 1346925669,
+		/// <summary>There's not enough memory.</summary>
 		OutOfMemory = 1346925670,
 	}
 

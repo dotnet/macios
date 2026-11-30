@@ -4550,12 +4550,6 @@ F:PencilKit.PKToolPickerVisibility.Hidden
 F:PencilKit.PKToolPickerVisibility.Inactive
 F:PencilKit.PKToolPickerVisibility.Inherited
 F:PencilKit.PKToolPickerVisibility.Visible
-F:Phase.PhaseSoundEventError.ApiMisuse
-F:Phase.PhaseSoundEventError.BadData
-F:Phase.PhaseSoundEventError.InvalidInstance
-F:Phase.PhaseSoundEventError.NotFound
-F:Phase.PhaseSoundEventError.OutOfMemory
-F:Phase.PhaseSoundEventError.SystemNotInitialized
 F:Phase.PhaseSoundEventPrepareHandlerReason.Error
 F:Phase.PhaseSoundEventPrepareHandlerReason.Prepared
 F:Phase.PhaseSoundEventPrepareHandlerReason.Terminated
@@ -56981,7 +56975,6 @@ T:Phase.PhaseShape
 T:Phase.PhaseShapeElement
 T:Phase.PhaseSoundAsset
 T:Phase.PhaseSoundEvent
-T:Phase.PhaseSoundEventError
 T:Phase.PhaseSoundEventNodeAsset
 T:Phase.PhaseSoundEventNodeDefinition
 T:Phase.PhaseSoundEventPrepareHandlerReason

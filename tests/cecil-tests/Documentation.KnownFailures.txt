@@ -4550,9 +4550,6 @@ F:PencilKit.PKToolPickerVisibility.Hidden
 F:PencilKit.PKToolPickerVisibility.Inactive
 F:PencilKit.PKToolPickerVisibility.Inherited
 F:PencilKit.PKToolPickerVisibility.Visible
-F:Phase.PhaseCalibrationMode.AbsoluteSpl
-F:Phase.PhaseCalibrationMode.None
-F:Phase.PhaseCalibrationMode.RelativeSpl
 F:Phase.PhaseCullOption.DoNotCull
 F:Phase.PhaseCullOption.SleepWakeAtRandomOffset
 F:Phase.PhaseCullOption.SleepWakeAtRealtimeOffset
@@ -56989,7 +56986,6 @@ T:Phase.PhaseAmbientMixerDefinition
 T:Phase.PhaseAsset
 T:Phase.PhaseAssetRegistry
 T:Phase.PhaseBlendNodeDefinition
-T:Phase.PhaseCalibrationMode
 T:Phase.PhaseCardioidDirectivityModelParameters
 T:Phase.PhaseCardioidDirectivityModelSubbandParameters
 T:Phase.PhaseChannelMixerDefinition

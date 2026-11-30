@@ -174,11 +174,15 @@ namespace Phase {
 		Dynamic = 1,
 	}
 
+	/// <summary>Enumerates the calibration modes of a generator.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseCalibrationMode : long {
+		/// <summary>No calibration.</summary>
 		None = 0,
+		/// <summary>Calibrate to a sound pressure level (SPL) relative to a reference level.</summary>
 		RelativeSpl = 1,
+		/// <summary>Calibrate to an absolute sound pressure level (SPL).</summary>
 		AbsoluteSpl = 2,
 	}
 

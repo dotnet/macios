@@ -830,10 +830,10 @@ namespace PhotosUI {
 		Default = 0,
 		/// <summary>Selected items are numbered in the order they were selected.</summary>
 		Ordered = 1,
-		/// <summary>The user can keep selecting items while the picker is visible.</summary>
+		/// <summary>Selections are delivered as the user makes them.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0)]
 		Continuous = 2,
-		/// <summary>A combination of continuous and ordered selection.</summary>
+		/// <summary>Selections are delivered as the user makes them, and selected items are numbered in order.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0)]
 		ContinuousAndOrdered = 3,
 	}

@@ -4925,9 +4925,6 @@ F:MLCompute.MLCSoftmaxOperation.LogSoftmax
 F:MLCompute.MLCSoftmaxOperation.Softmax
 F:ModelIO.MDLMaterialPropertyType.Buffer
 F:ModelIO.MDLMeshBufferType.Custom
-F:NaturalLanguage.NLContextualEmbeddingAssetsResult.Available
-F:NaturalLanguage.NLContextualEmbeddingAssetsResult.Error
-F:NaturalLanguage.NLContextualEmbeddingAssetsResult.NotAvailable
 F:NaturalLanguage.NLContextualEmebeddingKey.Languages
 F:NaturalLanguage.NLContextualEmebeddingKey.Revision
 F:NaturalLanguage.NLContextualEmebeddingKey.Scripts
@@ -56621,7 +56618,6 @@ T:ModelIO.MDLTransformStack
 T:ModelIO.MDLTransformTranslateOp
 T:ModelIO.MDLUtility
 T:NaturalLanguage.NLContextualEmbedding
-T:NaturalLanguage.NLContextualEmbeddingAssetsResult
 T:NaturalLanguage.NLContextualEmbeddingResult
 T:NaturalLanguage.NLContextualEmebeddingKey
 T:NaturalLanguage.NLDistanceType

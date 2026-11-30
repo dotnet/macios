@@ -359,11 +359,15 @@ namespace NaturalLanguage {
 		TraditionalChinese,
 	}
 
+	/// <summary>Enumerates the results of a request for the assets of a contextual embedding.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum NLContextualEmbeddingAssetsResult : long {
+		/// <summary>The assets are available.</summary>
 		Available,
+		/// <summary>The assets aren't available.</summary>
 		NotAvailable,
+		/// <summary>An error occurred.</summary>
 		Error,
 	}
 

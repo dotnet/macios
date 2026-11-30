@@ -823,13 +823,18 @@ namespace CoreNFC {
 		ReadOnly = 3,
 	}
 
+	/// <summary>Enumerates the types of tag to poll for.</summary>
 	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	enum NFCPollingOption : ulong {
+		/// <summary>Tags that use ISO 14443.</summary>
 		Iso14443 = 0x1,
+		/// <summary>Tags that use ISO 15693.</summary>
 		Iso15693 = 0x2,
+		/// <summary>Tags that use ISO 18092 (such as FeliCa).</summary>
 		Iso18092 = 0x4,
+		/// <summary>Passive Authentication with Contactless Extended Access Control (PACE) tags.</summary>
 		Pace = 0x8,
 	}
 

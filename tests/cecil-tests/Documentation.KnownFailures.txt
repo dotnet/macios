@@ -1652,10 +1652,6 @@ F:CoreMotion.CMWaterSubmersionDepthState.Unknown
 F:CoreMotion.CMWaterSubmersionState.NotSubmerged
 F:CoreMotion.CMWaterSubmersionState.Submerged
 F:CoreMotion.CMWaterSubmersionState.Unknown
-F:CoreNFC.NFCPollingOption.Iso14443
-F:CoreNFC.NFCPollingOption.Iso15693
-F:CoreNFC.NFCPollingOption.Iso18092
-F:CoreNFC.NFCPollingOption.Pace
 F:CoreNFC.NFCReaderError.AccessNotAccepted
 F:CoreNFC.NFCReaderError.Ineligible
 F:CoreNFC.NFCReaderError.InvalidParameter
@@ -54197,7 +54193,6 @@ T:CoreNFC.NFCIso15693TagResponseCallback
 T:CoreNFC.NFCIso7816Apdu
 T:CoreNFC.NFCIso7816SendCompletionHandler
 T:CoreNFC.NFCPaymentTagReaderSession
-T:CoreNFC.NFCPollingOption
 T:CoreNFC.NFCQueryNdefStatusCompletionHandler
 T:CoreNFC.NFCTagReaderSession
 T:CoreNFC.NFCVasCommandConfiguration

@@ -121,7 +121,7 @@ namespace CoreHaptics {
 		[Field ("CHHapticEventTypeHapticContinuous")]
 		HapticContinuous,
 
-		/// <summary>An audio event that lasts for a period of time, using a built-in waveform.</summary>
+		/// <summary>An audio event. It can be short or sustained, depending on the sustained parameter.</summary>
 		[Field ("CHHapticEventTypeAudioContinuous")]
 		AudioContinuous,
 

@@ -1,7 +1,7 @@
 {
   "author": "Microsoft",
-  "name": "Biblioteca de Classes do Mac Catalyst",
-  "description": "Um projeto para criar uma biblioteca de classes do Mac Catalyst para .NET",
+  "name": "Mac Catalyst Class Library",
+  "description": "A project for creating a .NET Mac Catalyst class library",
   "symbols/Framework/description": "The target framework for the project.",
   "symbols/Framework/choices/net12.0-maccatalyst/description": "Target net12.0-maccatalyst",
   "symbols/Framework/choices/net11.0-maccatalyst/description": "Target net11.0-maccatalyst"

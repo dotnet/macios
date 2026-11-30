@@ -1,7 +1,7 @@
 {
   "author": "Microsoft",
-  "name": "Knihovna vazeb Mac Catalyst",
-  "description": "Projekt pro vytvoření knihovny vazeb .NET Mac Catalyst",
+  "name": "Mac Catalyst Binding Library",
+  "description": "A project for creating a .NET Mac Catalyst binding library",
   "symbols/Framework/description": "The target framework for the project.",
   "symbols/Framework/choices/net12.0-maccatalyst/description": "Target net12.0-maccatalyst",
   "symbols/Framework/choices/net11.0-maccatalyst/description": "Target net11.0-maccatalyst"

@@ -4223,9 +4223,6 @@ F:Metal.MTLArgumentType.PrimitiveAccelerationStructure
 F:Metal.MTLArgumentType.VisibleFunctionTable
 F:Metal.MTLAttributeFormat.FloatRG11B10
 F:Metal.MTLAttributeFormat.FloatRGB9E5
-F:Metal.MTLBindingAccess.ReadOnly
-F:Metal.MTLBindingAccess.ReadWrite
-F:Metal.MTLBindingAccess.WriteOnly
 F:Metal.MTLBindingType.Buffer
 F:Metal.MTLBindingType.Imageblock
 F:Metal.MTLBindingType.ImageblockData
@@ -56887,7 +56884,6 @@ T:Metal.MTLAttributeDescriptor
 T:Metal.MTLAttributeDescriptorArray
 T:Metal.MTLBarrierScope
 T:Metal.MTLBinaryArchiveDescriptor
-T:Metal.MTLBindingAccess
 T:Metal.MTLBindingType
 T:Metal.MTLBlitPassDescriptor
 T:Metal.MTLBlitPassSampleBufferAttachmentDescriptor

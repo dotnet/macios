@@ -2440,11 +2440,15 @@ namespace Metal {
 		Size256 = 103,
 	}
 
+	/// <summary>Enumerates how a shader accesses a bound resource.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLBindingAccess : long {
+		/// <summary>The shader can only read the resource.</summary>
 		ReadOnly = 0,
+		/// <summary>The shader can read and write the resource.</summary>
 		ReadWrite = 1,
+		/// <summary>The shader can only write the resource.</summary>
 		WriteOnly = 2,
 	}
 

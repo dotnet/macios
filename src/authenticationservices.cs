@@ -209,14 +209,20 @@ namespace AuthenticationServices {
 		OneTimeCode = 1uL << 2,
 	}
 
+	/// <summary>Enumerates the biometric policies of a user's Secure Enclave key.</summary>
 	[NoTV, Mac (14, 4), NoiOS, NoMacCatalyst]
 	[Flags]
 	[Native]
 	public enum ASAuthorizationProviderExtensionUserSecureEnclaveKeyBiometricPolicy : ulong {
+		/// <summary>No biometric policy.</summary>
 		None = 0x0,
+		/// <summary>The key requires Touch ID or Apple Watch, and is invalidated if the set of enrolled fingerprints changes.</summary>
 		TouchIdOrWatchCurrentSet = 1uL << 0,
+		/// <summary>The key requires Touch ID or Apple Watch, and stays valid if the set of enrolled fingerprints changes.</summary>
 		TouchIdOrWatchAny = 1uL << 1,
+		/// <summary>The biometric authentication used to unlock the device can be reused.</summary>
 		ReuseDuringUnlock = 1uL << 2,
+		/// <summary>The user can fall back to a password.</summary>
 		PasswordFallback = 1uL << 3,
 	}
 

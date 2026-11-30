@@ -1,7 +1,7 @@
 {
   "author": "Microsoft",
-  "name": "iOS バインド ライブラリ",
-  "description": ".NET iOS バインド ライブラリを作成するためのプロジェクト",
+  "name": "iOS Binding Library",
+  "description": "A project for creating a .NET iOS binding library",
   "symbols/Framework/description": "The target framework for the project.",
   "symbols/Framework/choices/net12.0-ios/description": "Target net12.0-ios",
   "symbols/Framework/choices/net11.0-ios/description": "Target net11.0-ios"

@@ -2022,12 +2022,15 @@ namespace AVFoundation {
 		VoiceIsolation = 2,
 	}
 
+	/// <summary>Enumerates the system user interfaces for controlling capture.</summary>
 	[TV (17, 0)]
 	[iOS (15, 0)]
 	[MacCatalyst (15, 0)]
 	[Native]
 	public enum AVCaptureSystemUserInterface : long {
+		/// <summary>The system user interface for video effects.</summary>
 		VideoEffects = 1,
+		/// <summary>The system user interface for microphone modes.</summary>
 		MicrophoneModes = 2,
 	}
 

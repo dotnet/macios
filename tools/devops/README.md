@@ -159,6 +159,8 @@ findings, severity/category filters, source links at the scanned revision, and
 rule guidance. Banned API names from SARIF excerpts are shown directly in the
 finding message, without expanding the guidance. Missing or invalid SARIF reports
 are shown as incomplete coverage, not as a passing scan.
+Scanner exit failures are recorded separately in `scanner-errors.json` and remain
+visible when CI regenerates reports, even if the same scan also found banned APIs.
 
 A separate Windows publishing job downloads the scan attempt's artifact and uploads
 it using the existing Artifact Services Drop task. The report is available at
@@ -198,7 +200,8 @@ open tests/.devskim/reports/index.html # macOS default browser
 The target needs Python 3.9+ and the repository's .NET SDK. It does not need a
 product build. It installs the pinned DevSkim version from a temporary directory,
 using the root `NuGet.config`, so the repository's `global.json` does not affect
-installation. DevSkim can run on .NET 10 or a newer runtime.
+installation. DevSkim can run on .NET 10 or a newer runtime, including prerelease
+runtimes. Roll-forward settings apply only to the DevSkim process.
 The tool and reports are stored in `tests/.devskim/`, which Git ignores and which
 is outside the scanned source directories. CI runs the same
 `scripts/devskim/run_devskim.py` script, with the same source directories, options, and

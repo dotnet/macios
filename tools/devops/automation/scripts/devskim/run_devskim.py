@@ -2,6 +2,7 @@
 # Licensed under the MIT License.
 
 import argparse
+import json
 import os
 import subprocess
 import tempfile
@@ -14,6 +15,10 @@ import report_devskim
 VERSION = "1.0.100"
 SOURCES = ("runtime", "src", "tools", "msbuild", "external", "dotnet", "scripts", "builds", "eng")
 REPOSITORY = Path(__file__).resolve().parents[5]
+
+
+def devskim_environment():
+    return {**os.environ, "DOTNET_ROLL_FORWARD": "Major", "DOTNET_ROLL_FORWARD_TO_PRERELEASE": "1"}
 
 
 def install(dotnet, tool_directory, output_directory):
@@ -30,7 +35,7 @@ def install(dotnet, tool_directory, output_directory):
             print((output_directory / "install.log").read_text(encoding="utf-8"))
             result.check_returncode()
     result = subprocess.run([str(executable), "--version"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                            text=True, env={**os.environ, "DOTNET_ROLL_FORWARD": "Major"})
+                            text=True, env=devskim_environment())
     if result.returncode:
         print(result.stdout)
         result.check_returncode()
@@ -57,10 +62,11 @@ def main(argv=None):
     if not args.install_only:
         for report in reports:
             report.unlink(missing_ok=True)
+        (output / "scanner-errors.json").write_text("[]\n", encoding="utf-8")
     executable = install(args.dotnet, args.tool_directory.resolve(), output)
     if args.install_only:
         return 0
-    scanner_failed = False
+    scanner_errors = []
     for source, report in zip(SOURCES, reports):
         print(f"Scanning {source}", flush=True)
         with (output / f"{source}.log").open("w", encoding="utf-8") as log:
@@ -71,16 +77,17 @@ def main(argv=None):
                  "--confidence", "High,Medium,Low", "--disable-supression", "--disable-parallel",
                  "--options-json", str(REPOSITORY / "tools/devops/governance/devskim-options.json")],
                 cwd=REPOSITORY, stdout=log, stderr=subprocess.STDOUT,
-                env={**os.environ, "DOTNET_ROLL_FORWARD": "Major"},
+                env=devskim_environment(),
             )
         if result.returncode:
-            scanner_failed = True
+            scanner_errors.append(f"DevSkim failed for {source} (exit {result.returncode}). Inspect {source}.log.")
+            (output / "scanner-errors.json").write_text(json.dumps(scanner_errors, indent=2) + "\n", encoding="utf-8")
             print(f"DevSkim failed for {source} (exit {result.returncode}):\n"
                   + (output / f"{source}.log").read_text(encoding="utf-8"))
-    status = "Failed" if scanner_failed else "Succeeded"
+    status = "Failed" if scanner_errors else "Succeeded"
     report_devskim.main(["--output-directory", str(output), "--scan-status", status, *map(str, reports)])
     gate = check_devskim.main(list(map(str, reports)))
-    return 2 if scanner_failed else gate
+    return 2 if scanner_errors else gate
 
 
 if __name__ == "__main__":

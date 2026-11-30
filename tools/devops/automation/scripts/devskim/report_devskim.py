@@ -73,9 +73,9 @@ def read_report(path):
     return findings
 
 
-def collect_reports(paths, scan_status):
+def collect_reports(paths, scan_status, scanner_errors):
     findings = []
-    errors = []
+    errors = list(scanner_errors)
     sources = []
     for path in paths:
         try:
@@ -292,7 +292,16 @@ def main(argv=None):
     parser.add_argument("--scan-status", default="Succeeded")
     parser.add_argument("reports", type=Path, nargs="+")
     args = parser.parse_args(argv)
-    findings, summary = collect_reports(args.reports, args.scan_status)
+    scanner_errors = []
+    error_file = args.output_directory / "scanner-errors.json"
+    if error_file.exists():
+        try:
+            scanner_errors = json.loads(error_file.read_text(encoding="utf-8"))
+            if not isinstance(scanner_errors, list) or not all(isinstance(error, str) for error in scanner_errors):
+                raise ValueError("Expected an array of scanner error messages")
+        except (OSError, ValueError) as error:
+            scanner_errors = [f"{error_file.name}: {error}"]
+    findings, summary = collect_reports(args.reports, args.scan_status, scanner_errors)
     args.output_directory.mkdir(parents=True, exist_ok=True)
     logs = sorted(path.name for path in args.output_directory.glob("*.log"))
     (args.output_directory / "index.html").write_text(render_html(findings, summary, logs), encoding="utf-8")

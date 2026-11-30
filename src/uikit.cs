@@ -4164,11 +4164,15 @@ namespace UIKit {
 		Right = 4,
 	}
 
+	/// <summary>Enumerates how the search results of a find session are displayed.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UIFindSessionSearchResultDisplayStyle : long {
+		/// <summary>Shows the current result and the total number of results.</summary>
 		CurrentAndTotal,
+		/// <summary>Shows only the total number of results.</summary>
 		Total,
+		/// <summary>Shows no result count.</summary>
 		None,
 	}
 

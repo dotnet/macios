@@ -6059,9 +6059,6 @@ F:UIKit.UIDocumentBrowserErrorCode.NoLocationAvailable
 F:UIKit.UIEventType.Hover
 F:UIKit.UIEventType.Scroll
 F:UIKit.UIEventType.Transform
-F:UIKit.UIFindSessionSearchResultDisplayStyle.CurrentAndTotal
-F:UIKit.UIFindSessionSearchResultDisplayStyle.None
-F:UIKit.UIFindSessionSearchResultDisplayStyle.Total
 F:UIKit.UIFocusGroupPriority.CurrentlyFocused
 F:UIKit.UIFocusGroupPriority.Ignored
 F:UIKit.UIFocusGroupPriority.PreviouslyFocused
@@ -58487,7 +58484,6 @@ T:UIKit.UIFieldBehavior
 T:UIKit.UIFieldCustomEvaluator
 T:UIKit.UIFindInteraction
 T:UIKit.UIFindSession
-T:UIKit.UIFindSessionSearchResultDisplayStyle
 T:UIKit.UIFocusAnimationCoordinator
 T:UIKit.UIFocusDebugger
 T:UIKit.UIFocusEffect

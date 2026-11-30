@@ -144,19 +144,29 @@ namespace SensorKit {
 	interface NSUnitAcceleration : NSUnit { }
 	interface NSUnitTemperature : NSUnit { }
 
+	/// <summary>Enumerates the placements of the ambient light sensor on the device.</summary>
 	[NoTV, NoMac]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	enum SRAmbientLightSensorPlacement : long {
+		/// <summary>The placement is unknown.</summary>
 		Unknown,
+		/// <summary>At the top of the front.</summary>
 		FrontTop,
+		/// <summary>At the bottom of the front.</summary>
 		FrontBottom,
+		/// <summary>At the right of the front.</summary>
 		FrontRight,
+		/// <summary>At the left of the front.</summary>
 		FrontLeft,
+		/// <summary>At the top right of the front.</summary>
 		FrontTopRight,
+		/// <summary>At the top left of the front.</summary>
 		FrontTopLeft,
+		/// <summary>At the bottom right of the front.</summary>
 		FrontBottomRight,
+		/// <summary>At the bottom left of the front.</summary>
 		FrontBottomLeft,
 	}
 

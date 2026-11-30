@@ -5146,15 +5146,6 @@ F:Security.TlsProtocolVersion.Tls12
 F:Security.TlsProtocolVersion.Tls13
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:SensorKit.SRAmbientLightSensorPlacement.FrontBottom
-F:SensorKit.SRAmbientLightSensorPlacement.FrontBottomLeft
-F:SensorKit.SRAmbientLightSensorPlacement.FrontBottomRight
-F:SensorKit.SRAmbientLightSensorPlacement.FrontLeft
-F:SensorKit.SRAmbientLightSensorPlacement.FrontRight
-F:SensorKit.SRAmbientLightSensorPlacement.FrontTop
-F:SensorKit.SRAmbientLightSensorPlacement.FrontTopLeft
-F:SensorKit.SRAmbientLightSensorPlacement.FrontTopRight
-F:SensorKit.SRAmbientLightSensorPlacement.Unknown
 F:SensorKit.SRAuthorizationStatus.Authorized
 F:SensorKit.SRAuthorizationStatus.Denied
 F:SensorKit.SRAuthorizationStatus.NotDetermined
@@ -57687,7 +57678,6 @@ T:SensorKit.SRAcousticSettingsAccessibilityHeadphoneAccommodations
 T:SensorKit.SRAcousticSettingsMusicEQ
 T:SensorKit.SRAmbientLightChromaticity
 T:SensorKit.SRAmbientLightSample
-T:SensorKit.SRAmbientLightSensorPlacement
 T:SensorKit.SRApplicationUsage
 T:SensorKit.SRAudioLevel
 T:SensorKit.SRAuthorizationStatus

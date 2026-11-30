@@ -6083,10 +6083,6 @@ F:UIKit.UISplitViewControllerDisplayMode.TwoBesideSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoDisplaceSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoOverSecondary
 F:UIKit.UIStatusBarStyle.DarkContent
-F:UIKit.UITabAccessoryEnvironment.Inline
-F:UIKit.UITabAccessoryEnvironment.None
-F:UIKit.UITabAccessoryEnvironment.Regular
-F:UIKit.UITabAccessoryEnvironment.Unspecified
 F:UIKit.UITabBarControllerMode.Automatic
 F:UIKit.UITabBarControllerMode.TabBar
 F:UIKit.UITabBarControllerMode.TabSidebar
@@ -58241,7 +58237,6 @@ T:UIKit.UISymbolContentTransition
 T:UIKit.UISymbolEffectCompletionContext
 T:UIKit.UITab
 T:UIKit.UITabAccessory
-T:UIKit.UITabAccessoryEnvironment
 T:UIKit.UITabBar
 T:UIKit.UITabBarAppearance
 T:UIKit.UITabBarController

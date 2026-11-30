@@ -5364,12 +5364,17 @@ namespace UIKit {
 		Collapsed,
 	}
 
+	/// <summary>Enumerates the environments a tab bar accessory is shown in.</summary>
 	[NoTV, iOS (26, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum UITabAccessoryEnvironment : long {
+		/// <summary>The environment isn't specified.</summary>
 		Unspecified,
+		/// <summary>The accessory isn't shown.</summary>
 		None,
+		/// <summary>The accessory is shown in its regular form.</summary>
 		Regular,
+		/// <summary>The accessory is shown inline in the tab bar.</summary>
 		Inline,
 	}
 

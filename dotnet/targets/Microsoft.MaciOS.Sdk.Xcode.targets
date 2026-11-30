@@ -65,7 +65,7 @@ This file contains MSBuild targets that support building Xcode framework project
       Condition=" '@(XcodeProject->Count())' != '0' and $([MSBuild]::IsOSPlatform('osx')) "
       DependsOnTargets="_GetBuildXcodeProjectsInputs;_CalculateXcodeProjectOutputPaths;_DetectSdkLocations"
       Inputs="@(_XcbInputs)"
-      Outputs="$(_BuildXcodeProjectsStamp)" >
+      Outputs="$(_BuildXcodeProjectsStamp);@(XcodeProject->'%(OutputPath)xcframeworks/%(SchemeName)$(TargetPlatformIdentifier).xcframework/Info.plist')" >
     <RemoveDir Directories="@(XcodeProject->'%(OutputPath)archives')" />
     <RemoveDir Directories="@(XcodeProject->'%(OutputPath)xcframeworks')" />
 

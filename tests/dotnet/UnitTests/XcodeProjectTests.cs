@@ -291,6 +291,16 @@ public class Binding
 			Assert.That (expectedXcodeFxOutput, Does.Exist, $"Expected xcframework output '{expectedXcodeFxOutput}' did not exist.");
 			var outputFxThirdWriteTime = File.GetLastWriteTime (expectedXcodeFxOutput);
 			Assert.That (outputFxThirdWriteTime, Is.GreaterThan (outputFxFirstWriteTime), $"Expected '{expectedXcodeFxOutput}' third write time '{outputFxThirdWriteTime}' to be greater than first write '{outputFxFirstWriteTime}'");
+
+			Directory.Delete (Path.Combine (xcodeOutputPath, "xcframeworks"), true);
+			rv = DotNet.AssertBuild (proj, properties);
+			allTargets = BinLog.GetAllTargets (rv.BinLogPath);
+			AssertTargetExecuted (allTargets, "_BuildXcodeProjects", "Missing XCFrameworks _BuildXcodeProjects");
+			foreach (var framework in new [] { xcodeProjName, "DynamicDependency" })
+				Assert.That (Path.Combine (xcodeOutputPath, "xcframeworks", $"{framework}{platform.AsString ()}.xcframework", "Info.plist"), Does.Exist, $"Regenerated {framework}");
+
+			rv = DotNet.AssertBuild (proj, properties);
+			AssertTargetNotExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_BuildXcodeProjects", "After regeneration _BuildXcodeProjects");
 		}
 
 		[Test]

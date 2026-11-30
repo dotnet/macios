@@ -6051,9 +6051,6 @@ F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterial
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialDark
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialLight
 F:UIKit.UIButtonType.Close
-F:UIKit.UICalendarViewDecorationSize.Large
-F:UIKit.UICalendarViewDecorationSize.Medium
-F:UIKit.UICalendarViewDecorationSize.Small
 F:UIKit.UICellAccessoryDisplayedState.Always
 F:UIKit.UICellAccessoryDisplayedState.WhenEditing
 F:UIKit.UICellAccessoryDisplayedState.WhenNotEditing
@@ -58461,7 +58458,6 @@ T:UIKit.UICalendarSelectionSingleDate
 T:UIKit.UICalendarSelectionWeekOfYear
 T:UIKit.UICalendarView
 T:UIKit.UICalendarViewDecoration
-T:UIKit.UICalendarViewDecorationSize
 T:UIKit.UICanvasFeedbackGenerator
 T:UIKit.UICellAccessory
 T:UIKit.UICellAccessoryCheckmark

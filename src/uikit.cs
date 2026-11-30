@@ -4112,11 +4112,15 @@ namespace UIKit {
 		Critical,
 	}
 
+	/// <summary>Enumerates the sizes of a decoration in a calendar view.</summary>
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UICalendarViewDecorationSize : long {
+		/// <summary>A small decoration.</summary>
 		Small = 0,
+		/// <summary>A medium decoration.</summary>
 		Medium = 1,
+		/// <summary>A large decoration.</summary>
 		Large = 2,
 	}
 

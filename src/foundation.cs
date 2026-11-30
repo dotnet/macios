@@ -22591,11 +22591,15 @@ namespace Foundation {
 		Remove,
 	}
 
+	/// <summary>Enumerates the options for calculating the difference between two ordered collections.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NSOrderedCollectionDifferenceCalculationOptions : ulong {
+		/// <summary>The difference doesn't include the inserted objects.</summary>
 		OmitInsertedObjects = (1uL << 0),
+		/// <summary>The difference doesn't include the removed objects.</summary>
 		OmitRemovedObjects = (1uL << 1),
+		/// <summary>Detects objects that were moved and reports them as moves, instead of as separate removals and insertions.</summary>
 		InferMoves = (1uL << 2),
 	}
 

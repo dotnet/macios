@@ -2706,9 +2706,6 @@ F:Foundation.NSNumberFormatterStyle.CurrencyAccountingStyle
 F:Foundation.NSNumberFormatterStyle.CurrencyIsoCodeStyle
 F:Foundation.NSNumberFormatterStyle.CurrencyPluralStyle
 F:Foundation.NSNumberFormatterStyle.OrdinalStyle
-F:Foundation.NSOrderedCollectionDifferenceCalculationOptions.InferMoves
-F:Foundation.NSOrderedCollectionDifferenceCalculationOptions.OmitInsertedObjects
-F:Foundation.NSOrderedCollectionDifferenceCalculationOptions.OmitRemovedObjects
 F:Foundation.NSRegularExpressionOptions.UseUnixLineSeparators
 F:Foundation.NSRelativeDateTimeFormatterStyle.Named
 F:Foundation.NSRelativeDateTimeFormatterStyle.Numeric
@@ -55122,7 +55119,6 @@ T:Foundation.NSNumber
 T:Foundation.NSNumberFormatter
 T:Foundation.NSOperation
 T:Foundation.NSOperationQueue
-T:Foundation.NSOrderedCollectionDifferenceCalculationOptions
 T:Foundation.NSOrderedSet
 T:Foundation.NSOrderedSet`1
 T:Foundation.NSOrthography

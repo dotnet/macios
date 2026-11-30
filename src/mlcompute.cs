@@ -271,11 +271,14 @@ namespace MLCompute {
 		// Count, // must be last, not available in swift
 	}
 
+	/// <summary>Enumerates what an LSTM layer returns.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum MLCLstmResultMode : ulong /* uint64_t */ {
+		/// <summary>Only the output.</summary>
 		Output = 0,
+		/// <summary>The output and the states.</summary>
 		OutputAndStates = 1,
 	}
 

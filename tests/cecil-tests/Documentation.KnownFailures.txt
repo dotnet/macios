@@ -4215,8 +4215,6 @@ F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Ndhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Nhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oidhw
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oihw
-F:MLCompute.MLCLstmResultMode.Output
-F:MLCompute.MLCLstmResultMode.OutputAndStates
 F:MLCompute.MLCPaddingPolicy.Same
 F:MLCompute.MLCPaddingPolicy.UsePaddingSize
 F:MLCompute.MLCPaddingPolicy.Valid
@@ -56777,7 +56775,6 @@ T:MLCompute.MLCLossLayer
 T:MLCompute.MLCLossTypeExtensions
 T:MLCompute.MLCLstmDescriptor
 T:MLCompute.MLCLstmLayer
-T:MLCompute.MLCLstmResultMode
 T:MLCompute.MLCLstmResultModeExtensions
 T:MLCompute.MLCMatMulDescriptor
 T:MLCompute.MLCMatMulLayer

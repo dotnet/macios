@@ -1037,6 +1037,7 @@ namespace FSKit {
 		void ListXattrs (FSItem item, FSVolumeXattrOperationsListHandler reply);
 	}
 
+	/// <summary>Enumerates the modes in which an item can be open.</summary>
 #if !STABLE_FSKIT
 	[Experimental ("APL0002")]
 #endif
@@ -1044,7 +1045,9 @@ namespace FSKit {
 	[Native]
 	[Flags]
 	enum FSVolumeOpenModes : ulong {
+		/// <summary>Open for reading.</summary>
 		Read = 0x1,/* FREAD */
+		/// <summary>Open for writing.</summary>
 		Write = 0x2,
 	}
 

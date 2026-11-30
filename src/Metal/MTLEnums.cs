@@ -2663,10 +2663,13 @@ namespace Metal {
 		ResourceAlias = 1 << 1,
 	}
 
+	/// <summary>Enumerates the levels of sparse buffer support.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTLBufferSparseTier : long {
+		/// <summary>Sparse buffers aren't supported.</summary>
 		None = 0,
+		/// <summary>Sparse buffers are supported at tier 1.</summary>
 		MTLBufferSparseTier1 = 1,
 	}
 

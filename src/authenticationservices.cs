@@ -202,13 +202,18 @@ namespace AuthenticationServices {
 		OneTimeCode,
 	}
 
+	/// <summary>Enumerates the types of credential identities.</summary>
 	[NoTV, Mac (14, 4), iOS (17, 4), MacCatalyst (17, 4)]
 	[Flags]
 	[Native]
 	public enum ASCredentialIdentityTypes : ulong {
+		/// <summary>All types of credential identities.</summary>
 		All = 0,
+		/// <summary>Password credential identities.</summary>
 		Password = 1,
+		/// <summary>Passkey credential identities.</summary>
 		Passkey = 1uL << 1,
+		/// <summary>One-time code credential identities.</summary>
 		[NoTV, Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		OneTimeCode = 1uL << 2,
 	}

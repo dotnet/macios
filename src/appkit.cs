@@ -34863,134 +34863,178 @@ namespace AppKit {
 		void SetContentType (NSString contentType);
 	}
 
+	/// <summary>Enumerates the kinds of content a text input field expects, which helps the system offer suggestions and autofill.</summary>
 	[NoMacCatalyst]
 	enum NSTextContentType {
+		/// <summary>A username.</summary>
 		[Field ("NSTextContentTypeUsername")]
 		Username,
 
+		/// <summary>A password.</summary>
 		[Field ("NSTextContentTypePassword")]
 		Password,
 
+		/// <summary>A one-time verification code.</summary>
 		[Field ("NSTextContentTypeOneTimeCode")]
 		OneTimeCode,
 
+		/// <summary>The city part of an address.</summary>
 		[Field ("NSTextContentTypeAddressCity")]
 		AddressCity,
 
+		/// <summary>The city and state part of an address.</summary>
 		[Field ("NSTextContentTypeAddressCityAndState")]
 		AddressCityAndState,
 
+		/// <summary>The state or province part of an address.</summary>
 		[Field ("NSTextContentTypeAddressState")]
 		AddressState,
 
+		/// <summary>A full birthdate.</summary>
 		[Field ("NSTextContentTypeBirthdate")]
 		Birthdate,
 
+		/// <summary>The day of a birthdate.</summary>
 		[Field ("NSTextContentTypeBirthdateDay")]
 		BirthdateDay,
 
+		/// <summary>The month of a birthdate.</summary>
 		[Field ("NSTextContentTypeBirthdateMonth")]
 		BirthdateMonth,
 
+		/// <summary>The year of a birthdate.</summary>
 		[Field ("NSTextContentTypeBirthdateYear")]
 		BirthdateYear,
 
+		/// <summary>A country or region name.</summary>
 		[Field ("NSTextContentTypeCountryName")]
 		CountryName,
 
+		/// <summary>A credit card expiration date.</summary>
 		[Field ("NSTextContentTypeCreditCardExpiration")]
 		CreditCardExpiration,
 
+		/// <summary>The month of a credit card expiration date.</summary>
 		[Field ("NSTextContentTypeCreditCardExpirationMonth")]
 		CreditCardExpirationMonth,
 
+		/// <summary>The year of a credit card expiration date.</summary>
 		[Field ("NSTextContentTypeCreditCardExpirationYear")]
 		CreditCardExpirationYear,
 
+		/// <summary>The family name on a credit card.</summary>
 		[Field ("NSTextContentTypeCreditCardFamilyName")]
 		CreditCardFamilyName,
 
+		/// <summary>The given name on a credit card.</summary>
 		[Field ("NSTextContentTypeCreditCardGivenName")]
 		CreditCardGivenName,
 
+		/// <summary>The middle name on a credit card.</summary>
 		[Field ("NSTextContentTypeCreditCardMiddleName")]
 		CreditCardMiddleName,
 
+		/// <summary>The full name on a credit card.</summary>
 		[Field ("NSTextContentTypeCreditCardName")]
 		CreditCardName,
 
+		/// <summary>A credit card number.</summary>
 		[Field ("NSTextContentTypeCreditCardNumber")]
 		CreditCardNumber,
 
+		/// <summary>A credit card security code.</summary>
 		[Field ("NSTextContentTypeCreditCardSecurityCode")]
 		CreditCardSecurityCode,
 
+		/// <summary>A credit card type, such as Visa or Mastercard.</summary>
 		[Field ("NSTextContentTypeCreditCardType")]
 		CreditCardType,
 
+		/// <summary>A date, a time, or both.</summary>
 		[Field ("NSTextContentTypeDateTime")]
 		DateTime,
 
+		/// <summary>An email address.</summary>
 		[Field ("NSTextContentTypeEmailAddress")]
 		EmailAddress,
 
+		/// <summary>A family name (surname).</summary>
 		[Field ("NSTextContentTypeFamilyName")]
 		FamilyName,
 
+		/// <summary>A flight number.</summary>
 		[Field ("NSTextContentTypeFlightNumber")]
 		FlightNumber,
 
+		/// <summary>A full street address.</summary>
 		[Field ("NSTextContentTypeFullStreetAddress")]
 		FullStreetAddress,
 
+		/// <summary>A given name (first name).</summary>
 		[Field ("NSTextContentTypeGivenName")]
 		GivenName,
 
+		/// <summary>A job title.</summary>
 		[Field ("NSTextContentTypeJobTitle")]
 		JobTitle,
 
+		/// <summary>A location, such as a point of interest.</summary>
 		[Field ("NSTextContentTypeLocation")]
 		Location,
 
+		/// <summary>A middle name.</summary>
 		[Field ("NSTextContentTypeMiddleName")]
 		MiddleName,
 
+		/// <summary>A full name.</summary>
 		[Field ("NSTextContentTypeName")]
 		Name,
 
+		/// <summary>A name prefix or title, such as "Dr.".</summary>
 		[Field ("NSTextContentTypeNamePrefix")]
 		NamePrefix,
 
+		/// <summary>A name suffix, such as "Jr.".</summary>
 		[Field ("NSTextContentTypeNameSuffix")]
 		NameSuffix,
 
+		/// <summary>A new password that the user is creating.</summary>
 		[Field ("NSTextContentTypeNewPassword")]
 		NewPassword,
 
+		/// <summary>A nickname.</summary>
 		[Field ("NSTextContentTypeNickname")]
 		Nickname,
 
+		/// <summary>The name of an organization.</summary>
 		[Field ("NSTextContentTypeOrganizationName")]
 		OrganizationName,
 
+		/// <summary>A postal code.</summary>
 		[Field ("NSTextContentTypePostalCode")]
 		PostalCode,
 
+		/// <summary>A shipment tracking number.</summary>
 		[Field ("NSTextContentTypeShipmentTrackingNumber")]
 		ShipmentTrackingNumber,
 
+		/// <summary>The first line of a street address.</summary>
 		[Field ("NSTextContentTypeStreetAddressLine1")]
 		StreetAddressLine1,
 
+		/// <summary>The second line of a street address.</summary>
 		[Field ("NSTextContentTypeStreetAddressLine2")]
 		AddressLine2,
 
+		/// <summary>A sublocality, such as a neighborhood or district.</summary>
 		[Field ("NSTextContentTypeSublocality")]
 		Sublocality,
 
+		/// <summary>A telephone number.</summary>
 		[Field ("NSTextContentTypeTelephoneNumber")]
 		TelephoneNumber,
 
+		/// <summary>A URL.</summary>
 		[Field ("NSTextContentTypeURL")]
 		Url,
 	}

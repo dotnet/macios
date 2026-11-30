@@ -191,13 +191,18 @@ namespace AuthenticationServices {
 		NotDetermined,
 	}
 
+	/// <summary>Enumerates the types of credential requests.</summary>
 	[NoTV, iOS (17, 0), MacCatalyst (14, 0)]
 	[Native]
 	public enum ASCredentialRequestType : long {
+		/// <summary>A request for a password.</summary>
 		Password = 0,
+		/// <summary>A request for a passkey assertion (sign-in).</summary>
 		PasskeyAssertion,
+		/// <summary>A request to register a passkey.</summary>
 		[NoTV, Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		PasskeyRegistration,
+		/// <summary>A request for a one-time code.</summary>
 		[NoTV, Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		OneTimeCode,
 	}

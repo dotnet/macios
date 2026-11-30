@@ -1299,11 +1299,15 @@ namespace Foundation {
 		Definite,
 	}
 
+	/// <summary>Enumerates grammatical determination.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum NSGrammaticalDetermination : long {
+		/// <summary>The determination isn't set.</summary>
 		NotSet = 0,
+		/// <summary>The word doesn't depend on another word for its form.</summary>
 		Independent,
+		/// <summary>The word depends on another word for its form.</summary>
 		Dependent,
 	}
 

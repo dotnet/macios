@@ -995,11 +995,15 @@ namespace HealthKit {
 		Out,
 	}
 
+	/// <summary>Enumerates the motion contexts of the user.</summary>
 	[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 	[Native]
 	public enum HKUserMotionContext : long {
+		/// <summary>No motion context was set.</summary>
 		NotSet = 0,
+		/// <summary>The user is stationary.</summary>
 		Stationary,
+		/// <summary>The user is active.</summary>
 		Active,
 	}
 

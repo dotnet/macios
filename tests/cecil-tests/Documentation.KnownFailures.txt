@@ -3245,9 +3245,6 @@ F:HealthKit.HKQuantityTypeIdentifier.WaterTemperature
 F:HealthKit.HKQuantityTypeIdentifier.WorkoutEffortScore
 F:HealthKit.HKStatisticsOptions.Duration
 F:HealthKit.HKStatisticsOptions.MostRecent
-F:HealthKit.HKUserMotionContext.Active
-F:HealthKit.HKUserMotionContext.NotSet
-F:HealthKit.HKUserMotionContext.Stationary
 F:HealthKit.HKVerifiableClinicalRecordCredentialType.Covid19
 F:HealthKit.HKVerifiableClinicalRecordCredentialType.Immunization
 F:HealthKit.HKVerifiableClinicalRecordCredentialType.Laboratory
@@ -55786,7 +55783,6 @@ T:HealthKit.HKUserAnnotatedMedication
 T:HealthKit.HKUserAnnotatedMedicationQuery
 T:HealthKit.HKUserAnnotatedMedicationQueryCallback
 T:HealthKit.HKUserAnnotatedMedicationType
-T:HealthKit.HKUserMotionContext
 T:HealthKit.HKVerifiableClinicalRecord
 T:HealthKit.HKVerifiableClinicalRecordCredentialType
 T:HealthKit.HKVerifiableClinicalRecordQuery

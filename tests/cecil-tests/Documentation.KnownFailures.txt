@@ -6033,9 +6033,6 @@ F:TVServices.TVTopShelfSectionedItemImageShape.Square
 F:UIKit.UIAccessibilityContainerType.SemanticGroup
 F:UIKit.UIActivityIndicatorViewStyle.Large
 F:UIKit.UIActivityIndicatorViewStyle.Medium
-F:UIKit.UIArrangementViewControllerViewPlacement.None
-F:UIKit.UIArrangementViewControllerViewPlacement.Primary
-F:UIKit.UIArrangementViewControllerViewPlacement.Secondary
 F:UIKit.UIAxis.Both
 F:UIKit.UIAxis.Horizontal
 F:UIKit.UIAxis.Neither
@@ -58485,7 +58482,6 @@ T:UIKit.UIApplication
 T:UIKit.UIApplication_DefaultApplication
 T:UIKit.UIArrangement
 T:UIKit.UIArrangementViewController
-T:UIKit.UIArrangementViewControllerViewPlacement
 T:UIKit.UIArrangementViewState
 T:UIKit.UIAttachmentBehavior
 T:UIKit.UIAxis

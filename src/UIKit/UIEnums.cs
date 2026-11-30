@@ -4970,11 +4970,15 @@ namespace UIKit {
 		EditingInlineParagraphs = 1uL << 1,
 	}
 
+	/// <summary>Enumerates the placements of a view in an arrangement view controller.</summary>
 	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 	[Native]
 	public enum UIArrangementViewControllerViewPlacement : long {
+		/// <summary>The view isn't placed.</summary>
 		None = 0,
+		/// <summary>The view is placed in the primary position.</summary>
 		Primary = 1,
+		/// <summary>The view is placed in the secondary position.</summary>
 		Secondary = 2,
 	}
 

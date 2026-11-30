@@ -263,9 +263,12 @@ namespace ARKit {
 		SmoothedSceneDepth = (1 << 4),
 	}
 
+	/// <summary>Enumerates the resolutions of a matte.</summary>
 	[Native]
 	public enum ARMatteResolution : long {
+		/// <summary>The matte has the full resolution of the camera image.</summary>
 		Full = 0,
+		/// <summary>The matte has half the resolution of the camera image.</summary>
 		Half = 1,
 	}
 

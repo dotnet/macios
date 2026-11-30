@@ -4316,10 +4316,6 @@ F:PhotosUI.PHPickerMode.Compact
 F:PhotosUI.PHPickerMode.Default
 F:PhotosUI.PHSharedAlbumCreationSharingPolicy.Private
 F:PhotosUI.PHSharedAlbumCreationSharingPolicy.Public
-F:PushToTalk.PTChannelTransmitRequestSource.DeveloperRequest
-F:PushToTalk.PTChannelTransmitRequestSource.HandsfreeButton
-F:PushToTalk.PTChannelTransmitRequestSource.Unknown
-F:PushToTalk.PTChannelTransmitRequestSource.UserRequest
 F:PushToTalk.PTInstantiationError.InstantiationAlreadyInProgress
 F:PushToTalk.PTInstantiationError.InvalidPlatform
 F:PushToTalk.PTInstantiationError.MissingBackgroundMode
@@ -56742,7 +56738,6 @@ T:PhotosUI.PHSharedAlbumCustomizationViewController
 T:PhotosUI.PHSharedAlbumPostingViewController
 T:PushToTalk.PTChannelDescriptor
 T:PushToTalk.PTChannelManager
-T:PushToTalk.PTChannelTransmitRequestSource
 T:PushToTalk.PTInstantiationError
 T:PushToTalk.PTParticipant
 T:PushToTalk.PTPushResult

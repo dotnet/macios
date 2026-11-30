@@ -37,12 +37,17 @@ namespace PushToTalk {
 		SystemPolicy = 3,
 	}
 
+	/// <summary>Enumerates what requested a transmission on a channel.</summary>
 	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum PTChannelTransmitRequestSource : long {
+		/// <summary>The source is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The user requested the transmission.</summary>
 		UserRequest = 1,
+		/// <summary>The app requested the transmission.</summary>
 		DeveloperRequest = 2,
+		/// <summary>The transmission was requested with a hands-free button.</summary>
 		HandsfreeButton = 3,
 	}
 

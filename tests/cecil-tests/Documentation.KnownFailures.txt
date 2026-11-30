@@ -1144,10 +1144,6 @@ F:CallKit.CXErrorCodeIncomingCallError.CallIsProtected
 F:CallKit.CXErrorCodeIncomingCallError.FilteredBySensitiveParticipants
 F:CallKit.CXErrorCodeIncomingCallError.FilteredDuringRestrictedSharingMode
 F:CallKit.CXErrorCodeRequestTransactionError.CallIsProtected
-F:CarPlay.CPManeuverState.Continue
-F:CarPlay.CPManeuverState.Execute
-F:CarPlay.CPManeuverState.Initial
-F:CarPlay.CPManeuverState.Prepare
 F:CarPlay.CPManeuverType.ArriveAtDestination
 F:CarPlay.CPManeuverType.ArriveAtDestinationLeft
 F:CarPlay.CPManeuverType.ArriveAtDestinationRight
@@ -54019,7 +54015,6 @@ T:CarPlay.CPListImageRowItemRowElement
 T:CarPlay.CPListTemplateDetailsHeader
 T:CarPlay.CPLocationCoordinate3D
 T:CarPlay.CPManeuverDisplayStyle
-T:CarPlay.CPManeuverState
 T:CarPlay.CPManeuverType
 T:CarPlay.CPMapPanel
 T:CarPlay.CPMapPanelButtonConfiguration

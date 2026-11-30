@@ -351,12 +351,17 @@ namespace CarPlay {
 		Left = 1,
 	}
 
+	/// <summary>Enumerates the states of a navigation maneuver.</summary>
 	[NoTV, NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum CPManeuverState : long {
+		/// <summary>The driver should continue on the current road.</summary>
 		Continue = 0,
+		/// <summary>The maneuver is far away, and the driver doesn't need to act yet.</summary>
 		Initial,
+		/// <summary>The maneuver is getting close, and the driver should get ready.</summary>
 		Prepare,
+		/// <summary>The driver should perform the maneuver now.</summary>
 		Execute,
 	}
 

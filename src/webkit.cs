@@ -7182,11 +7182,14 @@ namespace WebKit {
 		void DidReceiveScriptMessage (WKUserContentController userContentController, WKScriptMessage message, Action<NSObject, NSString> replyHandler);
 	}
 
+	/// <summary>Enumerates how a download redirect is handled.</summary>
 	[iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Native]
 	enum WKDownloadRedirectPolicy : long {
+		/// <summary>Cancel the download.</summary>
 		Cancel,
+		/// <summary>Follow the redirect.</summary>
 		Allow,
 	}
 

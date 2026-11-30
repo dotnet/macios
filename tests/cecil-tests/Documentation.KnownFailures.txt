@@ -6676,8 +6676,6 @@ F:Vision.VNTrackOpticalFlowRequestRevision.One
 F:Vision.VNTrackTranslationalImageRegistrationRequestRevision.One
 F:WatchConnectivity.WCErrorCode.CompanionAppNotInstalled
 F:WatchConnectivity.WCErrorCode.WatchOnlyApp
-F:WebKit.WKDownloadRedirectPolicy.Allow
-F:WebKit.WKDownloadRedirectPolicy.Cancel
 F:WebKit.WKErrorCode.AttributedStringContentFailedToLoad
 F:WebKit.WKErrorCode.AttributedStringContentLoadTimedOut
 F:WebKit.WKErrorCode.CredentialNotFound
@@ -58853,7 +58851,6 @@ T:WebKit.WKContextMenuElementInfo
 T:WebKit.WKDomNodeSnapshot
 T:WebKit.WKDownload
 T:WebKit.WKDownloadDelegateDecidePlaceholderPolicyCallback
-T:WebKit.WKDownloadRedirectPolicy
 T:WebKit.WKFindConfiguration
 T:WebKit.WKFindResult
 T:WebKit.WKFormInfo

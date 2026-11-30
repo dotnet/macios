@@ -281,9 +281,12 @@ namespace ARKit {
 		Person = 255,
 	}
 
+	/// <summary>Enumerates the priorities of collaboration data.</summary>
 	[Native]
 	public enum ARCollaborationDataPriority : long {
+		/// <summary>The data is critical, and must be delivered reliably.</summary>
 		Critical,
+		/// <summary>The data is optional, and may be dropped if it can't be delivered in time.</summary>
 		Optional,
 	}
 

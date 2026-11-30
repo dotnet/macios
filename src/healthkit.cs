@@ -154,9 +154,9 @@ namespace HealthKit {
 		InitialLow = 1,
 		/// <summary>The walking steadiness was very low for the first time.</summary>
 		InitialVeryLow = 2,
-		/// <summary>The walking steadiness was low again.</summary>
+		/// <summary>Walking steadiness stayed low for a long time.</summary>
 		RepeatLow = 3,
-		/// <summary>The walking steadiness was very low again.</summary>
+		/// <summary>Walking steadiness stayed very low for a long time.</summary>
 		RepeatVeryLow = 4,
 	}
 

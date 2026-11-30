@@ -1287,11 +1287,6 @@ F:CoreImage.CIRawDecoderVersion.Version9Dng
 F:CoreImage.CIRawDecoderVersion.VersionNone
 F:CoreLocation.CLError.HistoricalLocationError
 F:CoreLocation.CLError.PromptDeclined
-F:CoreLocation.CLLiveUpdateConfiguration.Airborne
-F:CoreLocation.CLLiveUpdateConfiguration.AutomotiveNavigation
-F:CoreLocation.CLLiveUpdateConfiguration.Default
-F:CoreLocation.CLLiveUpdateConfiguration.Fitness
-F:CoreLocation.CLLiveUpdateConfiguration.OtherNavigation
 F:CoreLocation.CLLocationPushServiceError.MissingEntitlement
 F:CoreLocation.CLLocationPushServiceError.MissingPushExtension
 F:CoreLocation.CLLocationPushServiceError.MissingPushServerEnvironment
@@ -53884,7 +53879,6 @@ T:CoreLocation.CLBeaconIdentityCondition
 T:CoreLocation.CLBeaconIdentityConstraint
 T:CoreLocation.CLCircularGeographicCondition
 T:CoreLocation.CLCondition
-T:CoreLocation.CLLiveUpdateConfiguration
 T:CoreLocation.CLLocationPushServiceError
 T:CoreLocation.CLLocationSourceInformation
 T:CoreLocation.CLLocationUpdater

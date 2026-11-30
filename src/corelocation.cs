@@ -77,13 +77,19 @@ namespace CoreLocation {
 		Unmonitored,
 	}
 
+	/// <summary>Enumerates the configurations that optimize live location updates for an activity.</summary>
 	[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
 	[Native]
 	public enum CLLiveUpdateConfiguration : long {
+		/// <summary>The default configuration.</summary>
 		Default = 0,
+		/// <summary>Optimized for navigation in a car.</summary>
 		AutomotiveNavigation,
+		/// <summary>Optimized for navigation by other means than a car, such as by foot or on a bike.</summary>
 		OtherNavigation,
+		/// <summary>Optimized for fitness activities.</summary>
 		Fitness,
+		/// <summary>Optimized for flying.</summary>
 		Airborne,
 		/// <summary>Configures location updates for vehicular maritime navigation.</summary>
 		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]

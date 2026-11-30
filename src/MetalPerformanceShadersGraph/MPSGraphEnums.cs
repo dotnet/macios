@@ -83,9 +83,13 @@ namespace MetalPerformanceShadersGraph {
 		Metal = 0,
 	}
 
+	/// <summary>Enumerates how the values of a loss are reduced to a result.</summary>
 	public enum MPSGraphLossReductionType : ulong {
+		/// <summary>The loss isn't reduced; it's returned for each element.</summary>
 		Axis = 0,
+		/// <summary>The losses are added together.</summary>
 		Sum = 1,
+		/// <summary>The mean of the losses is returned.</summary>
 		Mean = 2,
 	}
 

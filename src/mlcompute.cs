@@ -7,33 +7,55 @@ namespace MLCompute {
 	// compilation helper for async custom types
 	interface MLCExecutionResult { }
 
+	/// <summary>Enumerates the activation functions of a neural network layer.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum MLCActivationType {
+		/// <summary>No activation.</summary>
 		None = 0,
+		/// <summary>Rectified linear unit (ReLU).</summary>
 		ReLU = 1,
+		/// <summary>Linear activation.</summary>
 		Linear = 2,
+		/// <summary>Sigmoid activation.</summary>
 		Sigmoid = 3,
+		/// <summary>Hard sigmoid activation, a piecewise linear approximation of the sigmoid.</summary>
 		HardSigmoid = 4,
+		/// <summary>Hyperbolic tangent activation.</summary>
 		Tanh = 5,
+		/// <summary>Absolute value activation.</summary>
 		Absolute = 6,
+		/// <summary>SoftPlus activation, a smooth approximation of ReLU.</summary>
 		SoftPlus = 7,
+		/// <summary>SoftSign activation.</summary>
 		SoftSign = 8,
+		/// <summary>Exponential linear unit (ELU).</summary>
 		Elu = 9,
+		/// <summary>ReLU with an upper bound of n.</summary>
 		ReLun = 10,
+		/// <summary>Logarithm of the sigmoid.</summary>
 		LogSigmoid = 11,
+		/// <summary>Scaled exponential linear unit (SELU).</summary>
 		Selu = 12,
+		/// <summary>Continuously differentiable exponential linear unit (CELU).</summary>
 		Celu = 13,
+		/// <summary>Hard shrink activation.</summary>
 		HardShrink = 14,
+		/// <summary>Soft shrink activation.</summary>
 		SoftShrink = 15,
+		/// <summary>Tanh shrink activation.</summary>
 		TanhShrink = 16,
+		/// <summary>Threshold activation.</summary>
 		Threshold = 17,
+		/// <summary>Gaussian error linear unit (GELU).</summary>
 		Gelu = 18,
+		/// <summary>Hard swish activation.</summary>
 		[TV (14, 5)]
 		[iOS (14, 5)]
 		[MacCatalyst (14, 5)]
 		HardSwish = 19,
+		/// <summary>Clamps the values to a range.</summary>
 		[TV (14, 5)]
 		[iOS (14, 5)]
 		[MacCatalyst (14, 5)]

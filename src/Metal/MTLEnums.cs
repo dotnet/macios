@@ -1989,11 +1989,14 @@ namespace Metal {
 	}
 
 
+	/// <summary>Enumerates how a sparse texture region is aligned to tile boundaries.</summary>
 	[Flags, TV (17, 0)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLSparseTextureRegionAlignmentMode : ulong {
+		/// <summary>The region is expanded to the nearest tile boundaries.</summary>
 		Outward = 0x0,
+		/// <summary>The region is shrunk to the nearest tile boundaries.</summary>
 		Inward = 0x1,
 	}
 

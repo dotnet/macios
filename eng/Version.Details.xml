@@ -12,35 +12,35 @@
       <Uri>https://github.com/dotnet/dotnet</Uri>
       <Sha>4e2a090337c5ac974a209e8910a0edcdf63cbfac</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.NET.Runtime.MonoTargets.Sdk" Version="12.0.0-alpha.1.26578.109">
-      <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>4e2a090337c5ac974a209e8910a0edcdf63cbfac</Sha>
-    </Dependency>
     <!-- Set TRACKING_DOTNET_RUNTIME_SEPARATELY to something in Make.config if changing the version outside of dependency flow -->
     <Dependency Name="Microsoft.NETCore.App.Ref" Version="12.0.0-alpha.1.26578.109">
       <Uri>https://github.com/dotnet/dotnet</Uri>
       <Sha>4e2a090337c5ac974a209e8910a0edcdf63cbfac</Sha>
+    </Dependency>
+    <Dependency Name="Microsoft.Apple.Tools.MaciOS" Version="1.0.0-preview.1.26576.1">
+      <Uri>https://github.com/dotnet/macios-devtools</Uri>
+      <Sha>4aec2a75386539a7d4edd859774456d99a1142e8</Sha>
     </Dependency>
     <Dependency Name="Microsoft.DotNet.Cecil" Version="0.11.5-preview.26578.109">
       <Uri>https://github.com/dotnet/dotnet</Uri>
       <Sha>4e2a090337c5ac974a209e8910a0edcdf63cbfac</Sha>
     </Dependency>
     <!-- This is a subscription of the .NET 11/Xcode 27.2 versions of our packages -->
-    <Dependency Name="Microsoft.MacCatalyst.Sdk.net11.0_27.2" Version="27.2.11062">
+    <Dependency Name="Microsoft.MacCatalyst.Sdk.net11.0_27.2" Version="27.2.11066">
       <Uri>https://github.com/dotnet/macios</Uri>
-      <Sha>b6c7add1805ff2c8e38d40cc537b1e98ff42ec92</Sha>
+      <Sha>eb55d31bf09fec46a79236aa56edb91dbae92f9b</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.macOS.Sdk.net11.0_27.2" Version="27.2.11062">
+    <Dependency Name="Microsoft.macOS.Sdk.net11.0_27.2" Version="27.2.11066">
       <Uri>https://github.com/dotnet/macios</Uri>
-      <Sha>b6c7add1805ff2c8e38d40cc537b1e98ff42ec92</Sha>
+      <Sha>eb55d31bf09fec46a79236aa56edb91dbae92f9b</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.iOS.Sdk.net11.0_27.2" Version="27.2.11062">
+    <Dependency Name="Microsoft.iOS.Sdk.net11.0_27.2" Version="27.2.11066">
       <Uri>https://github.com/dotnet/macios</Uri>
-      <Sha>b6c7add1805ff2c8e38d40cc537b1e98ff42ec92</Sha>
+      <Sha>eb55d31bf09fec46a79236aa56edb91dbae92f9b</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.tvOS.Sdk.net11.0_27.2" Version="27.2.11062">
+    <Dependency Name="Microsoft.tvOS.Sdk.net11.0_27.2" Version="27.2.11066">
       <Uri>https://github.com/dotnet/macios</Uri>
-      <Sha>b6c7add1805ff2c8e38d40cc537b1e98ff42ec92</Sha>
+      <Sha>eb55d31bf09fec46a79236aa56edb91dbae92f9b</Sha>
     </Dependency>
   </ProductDependencies>
   <ToolsetDependencies>

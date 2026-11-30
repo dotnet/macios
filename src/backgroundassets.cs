@@ -46,15 +46,15 @@ namespace BackgroundAssets {
 	[ErrorDomain ("BAErrorDomain")]
 	[Native]
 	public enum BAErrorCode : long {
-		/// <summary>The download is invalid.</summary>
+		/// <summary>The error code is invalid.</summary>
 		DownloadInvalid = 0,
 		/// <summary>The call isn't allowed from an extension.</summary>
 		CallFromExtensionNotAllowed = 50,
 		/// <summary>The call isn't allowed from an inactive process.</summary>
 		CallFromInactiveProcessNotAllowed = 51,
-		/// <summary>The connection from the caller wasn't accepted.</summary>
+		/// <summary>The caller wasn't accepted because of its app or extension identifier.</summary>
 		CallerConnectionNotAccepted = 55,
-		/// <summary>The connection from the caller is invalid.</summary>
+		/// <summary>The connection to the Background Assets service is invalid.</summary>
 		CallerConnectionInvalid = 56,
 		/// <summary>The download is already scheduled.</summary>
 		DownloadAlreadyScheduled = 100,
@@ -72,13 +72,13 @@ namespace BackgroundAssets {
 		DownloadWouldExceedAllowance = 112,
 		/// <summary>The download doesn't exist.</summary>
 		DownloadDoesNotExist = 113,
-		/// <summary>The download isn't allowed for its domain.</summary>
+		/// <summary>The URL can't be downloaded until the app is launched.</summary>
 		SessionDownloadDisallowedByDomain = 202,
-		/// <summary>The download isn't allowed because of the download allowance.</summary>
+		/// <summary>The download won't be allowed because the download allowance is used up.</summary>
 		SessionDownloadDisallowedByAllowance = 203,
-		/// <summary>The download allowance was exceeded.</summary>
+		/// <summary>The download already failed because the download allowance was exceeded.</summary>
 		SessionDownloadAllowanceExceeded = 204,
-		/// <summary>The download isn't permitted before the app is launched for the first time.</summary>
+		/// <summary>The download can't be scheduled before the app has been launched.</summary>
 		SessionDownloadNotPermittedBeforeAppLaunch = 206,
 	}
 

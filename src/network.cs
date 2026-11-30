@@ -3,6 +3,7 @@ using CoreFoundation;
 
 namespace Network {
 
+	/// <summary>Enumerates the domains that a network error can belong to.</summary>
 	[MacCatalyst (13, 1)]
 	[NativeName ("nw_error_domain_t")]
 	public enum NWErrorDomain {
@@ -18,6 +19,7 @@ namespace Network {
 		[Field ("kNWErrorDomainTLS")]
 		Tls = 3,
 
+		/// <summary>A Wi-Fi Aware error domain.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("kNWErrorDomainWiFiAware")]
 		WiFiAware,

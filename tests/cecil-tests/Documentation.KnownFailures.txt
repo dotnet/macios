@@ -6676,8 +6676,6 @@ F:Vision.VNTrackOpticalFlowRequestRevision.One
 F:Vision.VNTrackTranslationalImageRegistrationRequestRevision.One
 F:WatchConnectivity.WCErrorCode.CompanionAppNotInstalled
 F:WatchConnectivity.WCErrorCode.WatchOnlyApp
-F:WebKit.WKDownloadPlaceholderPolicy.Disable
-F:WebKit.WKDownloadPlaceholderPolicy.Enable
 F:WebKit.WKDownloadRedirectPolicy.Allow
 F:WebKit.WKDownloadRedirectPolicy.Cancel
 F:WebKit.WKErrorCode.AttributedStringContentFailedToLoad
@@ -58855,7 +58853,6 @@ T:WebKit.WKContextMenuElementInfo
 T:WebKit.WKDomNodeSnapshot
 T:WebKit.WKDownload
 T:WebKit.WKDownloadDelegateDecidePlaceholderPolicyCallback
-T:WebKit.WKDownloadPlaceholderPolicy
 T:WebKit.WKDownloadRedirectPolicy
 T:WebKit.WKFindConfiguration
 T:WebKit.WKFindResult

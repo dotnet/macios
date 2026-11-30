@@ -7272,10 +7272,13 @@ namespace WebKit {
 
 	}
 
+	/// <summary>Enumerates whether a placeholder file is shown for a download.</summary>
 	[iOS (18, 2), MacCatalyst (18, 2), Mac (15, 2)]
 	[Native]
 	public enum WKDownloadPlaceholderPolicy : long {
+		/// <summary>Don't create a placeholder file.</summary>
 		Disable,
+		/// <summary>Create a placeholder file.</summary>
 		Enable,
 	}
 

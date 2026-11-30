@@ -4653,11 +4653,14 @@ namespace UIKit {
 		Sliding,
 	}
 
+	/// <summary>Enumerates the footer modes of a list section.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum UICollectionLayoutListFooterMode : long {
+		/// <summary>The section has no footer.</summary>
 		None,
+		/// <summary>The section has a supplementary footer.</summary>
 		Supplementary,
 	}
 

@@ -62,10 +62,6 @@ F:ARKit.ARErrorCode.MicrophoneUnauthorized
 F:ARKit.ARErrorCode.RequestFailed
 F:ARKit.ARGeometryPrimitiveType.Line
 F:ARKit.ARGeometryPrimitiveType.Triangle
-F:ARKit.ARGeoTrackingState.Initializing
-F:ARKit.ARGeoTrackingState.Localized
-F:ARKit.ARGeoTrackingState.Localizing
-F:ARKit.ARGeoTrackingState.NotAvailable
 F:ARKit.ARGeoTrackingStateReason.DevicePointedTooLow
 F:ARKit.ARGeoTrackingStateReason.GeoDataNotLoaded
 F:ARKit.ARGeoTrackingStateReason.NeedLocationPermissions
@@ -52922,7 +52918,6 @@ T:ARKit.ARGeometryElement
 T:ARKit.ARGeometryPrimitiveType
 T:ARKit.ARGeometrySource
 T:ARKit.ARGeoTrackingConfiguration
-T:ARKit.ARGeoTrackingState
 T:ARKit.ARGeoTrackingStateReason
 T:ARKit.ARGeoTrackingStatus
 T:ARKit.ARMatteGenerator

@@ -338,12 +338,17 @@ namespace ARKit {
 		High,
 	}
 
+	/// <summary>Enumerates the states of geographic tracking.</summary>
 	[iOS (14, 0)]
 	[Native]
 	public enum ARGeoTrackingState : long {
+		/// <summary>Geographic tracking isn't available.</summary>
 		NotAvailable,
+		/// <summary>Geographic tracking is initializing.</summary>
 		Initializing,
+		/// <summary>Geographic tracking is determining the device's position in the world.</summary>
 		Localizing,
+		/// <summary>Geographic tracking has determined the device's position in the world.</summary>
 		Localized,
 	}
 

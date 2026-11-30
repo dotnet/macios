@@ -917,9 +917,6 @@ F:AVSystemRouting.AVSystemRouteEventReason.Deactivate
 F:AVSystemRouting.AVSystemRouteLaunchMode.Application
 F:AVSystemRouting.AVSystemRouteLaunchMode.Player
 F:AVSystemRouting.AVSystemRoutingError.ConnectionFailed
-F:BackgroundAssets.BAContentRequest.Install
-F:BackgroundAssets.BAContentRequest.Periodic
-F:BackgroundAssets.BAContentRequest.Update
 F:BackgroundAssets.BADownloadState.Created
 F:BackgroundAssets.BADownloadState.Downloading
 F:BackgroundAssets.BADownloadState.Failed
@@ -53440,7 +53437,6 @@ T:BackgroundAssets.BAAssetPackManagerGetAssetPackCompletionHandler
 T:BackgroundAssets.BAAssetPackManagerGetStatusCompletionHandler
 T:BackgroundAssets.BAAssetPackManagerRemoveAssetPackCompletionHandler
 T:BackgroundAssets.BAAssetPackManifest
-T:BackgroundAssets.BAContentRequest
 T:BackgroundAssets.BADownload
 T:BackgroundAssets.BADownloadManager
 T:BackgroundAssets.BADownloadState

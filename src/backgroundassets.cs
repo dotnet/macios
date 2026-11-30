@@ -20,11 +20,15 @@ namespace BackgroundAssets {
 		Finished,
 	}
 
+	/// <summary>Enumerates the reasons the system asks an extension for content.</summary>
 	[TV (18, 4), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum BAContentRequest : long {
+		/// <summary>The app was installed.</summary>
 		Install = 1,
+		/// <summary>The app was updated.</summary>
 		Update,
+		/// <summary>The system makes a periodic request.</summary>
 		Periodic,
 		/// <summary>A content request resulting from a change to the application's preferred language.</summary>
 		[TV (27, 0), Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]

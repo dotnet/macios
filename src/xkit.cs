@@ -3814,14 +3814,20 @@ namespace UIKit {
 		UpstreamAffinity = (1uL << 4),
 	}
 
+	/// <summary>Enumerates the options used when enumerating the layout fragments of a text layout manager.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Flags]
 	[Native]
 	public enum NSTextLayoutFragmentEnumerationOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>Enumerate the layout fragments in reverse order.</summary>
 		Reverse = (1uL << 0),
+		/// <summary>Estimate the size of the fragments rather than calculating the exact layout.</summary>
 		EstimatesSize = (1uL << 1),
+		/// <summary>Make sure the layout of each fragment is calculated before it's returned.</summary>
 		EnsuresLayout = (1uL << 2),
+		/// <summary>Make sure the extra line fragment at the end of the text is included.</summary>
 		EnsuresExtraLineFragment = (1uL << 3),
 	}
 

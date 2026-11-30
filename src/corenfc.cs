@@ -824,12 +824,16 @@ namespace CoreNFC {
 		Pace = 0x8,
 	}
 
+	/// <summary>Enumerates the kinds of additional information requested in a FeliCa polling command.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NFCFeliCaPollingRequestCode
 		: long {
+		/// <summary>No additional information.</summary>
 		NoRequest = 0,
+		/// <summary>Request the system code.</summary>
 		SystemCode = 1,
+		/// <summary>Request the communication performance.</summary>
 		CommunicationPerformance = 2,
 	}
 

@@ -26320,7 +26320,7 @@ namespace AVFoundation {
 	[iOS (18, 2), TV (18, 2), Mac (15, 2), MacCatalyst (18, 2)]
 	[Native]
 	enum AVAudioSessionMicrophoneInjectionMode : long {
-		/// <summary>No audio is injected.</summary>
+		/// <summary>Microphone injection isn't preferred. This is the default.</summary>
 		None = 0,
 		/// <summary>Spoken audio is injected into the microphone stream.</summary>
 		SpokenAudio = 1,

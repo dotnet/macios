@@ -9987,11 +9987,15 @@ namespace AppKit {
 		CGRect ConfinementRectForMenu (NSMenu menu, NSScreen screen);
 	}
 
+	/// <summary>Enumerates when a menu item shows its image.</summary>
 	[Mac (27, 0), NoMacCatalyst]
 	[Native]
 	public enum NSMenuItemImageVisibility : long {
+		/// <summary>The system decides whether to show the image.</summary>
 		Automatic = 0,
+		/// <summary>The image is always shown.</summary>
 		Visible = 1,
+		/// <summary>The image is never shown.</summary>
 		Hidden = 2,
 	}
 

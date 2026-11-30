@@ -52,9 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSMenuItemImageVisibility.Automatic
-F:AppKit.NSMenuItemImageVisibility.Hidden
-F:AppKit.NSMenuItemImageVisibility.Visible
 F:AppKit.NSPasteboardName.Drag
 F:AppKit.NSPasteboardName.Find
 F:AppKit.NSPasteboardName.Font
@@ -53433,7 +53430,6 @@ T:AppKit.NSMenu
 T:AppKit.NSMenuItem
 T:AppKit.NSMenuItemBadge
 T:AppKit.NSMenuItemCell
-T:AppKit.NSMenuItemImageVisibility
 T:AppKit.NSMenuToolbarItem
 T:AppKit.NSMutableAttributedStringAppKitAddons
 T:AppKit.NSMutableFontCollection

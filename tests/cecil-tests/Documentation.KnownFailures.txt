@@ -3199,8 +3199,6 @@ F:HealthKit.HKFhirResourceType.Coverage
 F:HealthKit.HKFhirResourceType.DiagnosticReport
 F:HealthKit.HKFhirResourceType.DocumentReference
 F:HealthKit.HKFhirResourceType.MedicationRequest
-F:HealthKit.HKMedicationDoseEventScheduleType.AsNeeded
-F:HealthKit.HKMedicationDoseEventScheduleType.Schedule
 F:HealthKit.HKMedicationGeneralForm.Capsule
 F:HealthKit.HKMedicationGeneralForm.Cream
 F:HealthKit.HKMedicationGeneralForm.Device
@@ -55875,7 +55873,6 @@ T:HealthKit.HKLiveWorkoutBuilder
 T:HealthKit.HKLiveWorkoutDataSource
 T:HealthKit.HKMedicationConcept
 T:HealthKit.HKMedicationDoseEvent
-T:HealthKit.HKMedicationDoseEventScheduleType
 T:HealthKit.HKMedicationDoseEventType
 T:HealthKit.HKMedicationGeneralForm
 T:HealthKit.HKObserverQueryDescriptorUpdateHandler

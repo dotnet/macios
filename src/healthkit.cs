@@ -6476,10 +6476,13 @@ namespace HealthKit {
 		NotLogged,
 	}
 
+	/// <summary>Enumerates how a medication dose is scheduled.</summary>
 	[MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum HKMedicationDoseEventScheduleType : long {
+		/// <summary>The medication is taken as needed.</summary>
 		AsNeeded = 1,
+		/// <summary>The medication is taken on a schedule.</summary>
 		Schedule,
 	}
 

@@ -301,11 +301,15 @@ namespace MapKit {
 		Realistic,
 	}
 
+	/// <summary>Enumerates the types of map features.</summary>
 	[NoMac, iOS (16, 0), MacCatalyst (16, 0), NoTV]
 	[Native]
 	public enum MKMapFeatureType : long {
+		/// <summary>A point of interest.</summary>
 		PointOfInterest = 0,
+		/// <summary>A territory, such as a country or a state.</summary>
 		Territory,
+		/// <summary>A physical feature, such as a mountain or a lake.</summary>
 		PhysicalFeature,
 	}
 

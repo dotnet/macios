@@ -4633,11 +4633,14 @@ namespace UIKit {
 		Both = (Horizontal | Vertical),
 	}
 
+	/// <summary>Enumerates the types of scrolling input.</summary>
 	[NoTV, iOS (13, 4)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIScrollType : long {
+		/// <summary>Scrolling input from a device that scrolls in steps, such as a mouse wheel.</summary>
 		Discrete,
+		/// <summary>Scrolling input from a device that scrolls smoothly, such as a trackpad.</summary>
 		Continuous,
 	}
 

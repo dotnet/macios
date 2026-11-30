@@ -2573,10 +2573,13 @@ namespace Metal {
 		Complete = 3,
 	}
 
+	/// <summary>Enumerates the optimization levels for compiling a Metal library.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLLibraryOptimizationLevel : long {
+		/// <summary>Optimizes for performance.</summary>
 		Default = 0,
+		/// <summary>Optimizes for a smaller code size.</summary>
 		Size = 1,
 	}
 

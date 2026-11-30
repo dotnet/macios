@@ -3206,12 +3206,16 @@ namespace AuthenticationServices {
 	}
 
 
+	/// <summary>Enumerates the kinds of generated passwords.</summary>
 	[NoTV, NoMac, iOS (26, 2), MacCatalyst (26, 2)]
 	enum ASGeneratedPasswordKind {
+		/// <summary>A password made of letters and digits.</summary>
 		[Field ("ASGeneratedPasswordKindAlphanumeric")]
 		Alphanumeric,
+		/// <summary>A passphrase made of words.</summary>
 		[Field ("ASGeneratedPasswordKindPassphrase")]
 		Passphrase,
+		/// <summary>A strong password with a mix of character types.</summary>
 		[Field ("ASGeneratedPasswordKindStrong")]
 		Strong,
 	}

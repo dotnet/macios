@@ -1029,7 +1029,7 @@ namespace MonoTests.System.Net.Http {
 
 						// Request line: "GET /path HTTP/1.1"
 						var requestLine = reader.ReadLine ();
-						if (requestLine is null)
+						if (string.IsNullOrEmpty (requestLine))
 							return;
 						var requestLineParts = requestLine.Split (' ');
 						var path = requestLineParts.Length > 1 ? requestLineParts [1] : "";

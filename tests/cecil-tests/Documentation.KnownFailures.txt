@@ -3199,10 +3199,6 @@ F:HealthKit.HKFhirResourceType.Coverage
 F:HealthKit.HKFhirResourceType.DiagnosticReport
 F:HealthKit.HKFhirResourceType.DocumentReference
 F:HealthKit.HKFhirResourceType.MedicationRequest
-F:HealthKit.HKGad7AssessmentRisk.Mild
-F:HealthKit.HKGad7AssessmentRisk.Moderate
-F:HealthKit.HKGad7AssessmentRisk.NoneToMinimal
-F:HealthKit.HKGad7AssessmentRisk.Severe
 F:HealthKit.HKHealthConceptDomain.Medication
 F:HealthKit.HKHeartRateRecoveryTestType.MaxExercise
 F:HealthKit.HKHeartRateRecoveryTestType.PredictionNonExercise
@@ -55873,7 +55869,6 @@ T:HealthKit.HKElectrocardiogramType
 T:HealthKit.HKElectrocardiogramVoltageMeasurement
 T:HealthKit.HKFhirVersion
 T:HealthKit.HKGad7Assessment
-T:HealthKit.HKGad7AssessmentRisk
 T:HealthKit.HKGlassesLensSpecification
 T:HealthKit.HKGlassesPrescription
 T:HealthKit.HKHealthConceptDomain

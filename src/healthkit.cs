@@ -211,13 +211,18 @@ namespace HealthKit {
 		Recovery,
 	}
 
+	/// <summary>Enumerates the risk levels of a GAD-7 anxiety assessment.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	[NativeName ("HKGAD7AssessmentRisk")]
 	public enum HKGad7AssessmentRisk : long {
+		/// <summary>None to minimal anxiety.</summary>
 		NoneToMinimal = 1,
+		/// <summary>Mild anxiety.</summary>
 		Mild,
+		/// <summary>Moderate anxiety.</summary>
 		Moderate,
+		/// <summary>Severe anxiety.</summary>
 		Severe,
 	}
 

@@ -69,17 +69,26 @@ namespace DeviceDiscoveryExtension {
 		Playing = 2,
 	}
 
+	/// <summary>Enumerates the error codes of the device discovery extension.</summary>
 	[Mac (15, 0), iOS (16, 0), MacCatalyst (18, 0), NoTV]
 	[ErrorDomain ("DDErrorDomain")]
 	[Native]
 	public enum DDErrorCode : long {
+		/// <summary>The operation succeeded.</summary>
 		Success = 0,
+		/// <summary>An unknown failure occurred.</summary>
 		Unknown = 350000,
+		/// <summary>A parameter is invalid.</summary>
 		BadParameter = 350001,
+		/// <summary>A value or operation isn't supported.</summary>
 		Unsupported = 350002,
+		/// <summary>The session or operation timed out.</summary>
 		Timeout = 350003,
+		/// <summary>An internal problem occurred.</summary>
 		Internal = 350004,
+		/// <summary>A required entitlement is missing.</summary>
 		MissingEntitlement = 350005,
+		/// <summary>The app doesn't have permission to perform the operation.</summary>
 		Permission = 350006,
 		// Next, // don't bind 'Next', it's not static and we'd have to break compat if it were ever to change
 	}

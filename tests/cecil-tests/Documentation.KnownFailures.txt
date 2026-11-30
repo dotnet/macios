@@ -2515,14 +2515,6 @@ F:CryptoTokenKit.TKTokenOperation.None
 F:CryptoTokenKit.TKTokenOperation.PerformKeyExchange
 F:CryptoTokenKit.TKTokenOperation.ReadData
 F:CryptoTokenKit.TKTokenOperation.SignData
-F:DeviceDiscoveryExtension.DDErrorCode.BadParameter
-F:DeviceDiscoveryExtension.DDErrorCode.Internal
-F:DeviceDiscoveryExtension.DDErrorCode.MissingEntitlement
-F:DeviceDiscoveryExtension.DDErrorCode.Permission
-F:DeviceDiscoveryExtension.DDErrorCode.Success
-F:DeviceDiscoveryExtension.DDErrorCode.Timeout
-F:DeviceDiscoveryExtension.DDErrorCode.Unknown
-F:DeviceDiscoveryExtension.DDErrorCode.Unsupported
 F:DeviceDiscoveryExtension.DDEventType.DeviceChanged
 F:DeviceDiscoveryExtension.DDEventType.DeviceFound
 F:DeviceDiscoveryExtension.DDEventType.DeviceLost
@@ -54466,7 +54458,6 @@ T:DeviceDiscoveryExtension.DDDevice
 T:DeviceDiscoveryExtension.DDDeviceEvent
 T:DeviceDiscoveryExtension.DDDeviceProtocolStrings
 T:DeviceDiscoveryExtension.DDDiscoverySession
-T:DeviceDiscoveryExtension.DDErrorCode
 T:DeviceDiscoveryExtension.DDEventType
 T:DeviceDiscoveryUI.DDDevicePickerViewController
 T:EventKit.EKAlarmType

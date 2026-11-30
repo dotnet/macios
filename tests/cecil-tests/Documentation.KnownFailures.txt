@@ -52,8 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSGlassEffectViewStyle.Clear
-F:AppKit.NSGlassEffectViewStyle.Regular
 F:AppKit.NSHorizontalDirections.All
 F:AppKit.NSHorizontalDirections.Left
 F:AppKit.NSHorizontalDirections.Right
@@ -53411,7 +53409,6 @@ T:AppKit.NSGestureRecognizer_NSTouchBar
 T:AppKit.NSGesturesProbe
 T:AppKit.NSGlassEffectContainerView
 T:AppKit.NSGlassEffectView
-T:AppKit.NSGlassEffectViewStyle
 T:AppKit.NSGlyphGenerator
 T:AppKit.NSGlyphInfo
 T:AppKit.NSGradient

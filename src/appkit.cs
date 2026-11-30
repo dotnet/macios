@@ -35347,10 +35347,13 @@ namespace AppKit {
 		nfloat Spacing { get; set; }
 	}
 
+	/// <summary>Enumerates the styles of a glass effect view.</summary>
 	[NoMacCatalyst, Mac (26, 0)]
 	[Native]
 	public enum NSGlassEffectViewStyle : long {
+		/// <summary>The regular glass style.</summary>
 		Regular,
+		/// <summary>A more transparent glass style.</summary>
 		Clear,
 	}
 

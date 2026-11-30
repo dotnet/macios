@@ -4999,10 +4999,13 @@ namespace WebKit {
 		Handled,
 	}
 
+	/// <summary>Enumerates the policies for accepting cookies.</summary>
 	[iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum WKCookiePolicy : long {
+		/// <summary>Allow cookies.</summary>
 		Allow,
+		/// <summary>Don't allow cookies.</summary>
 		Disallow,
 	}
 

@@ -6676,8 +6676,6 @@ F:Vision.VNTrackOpticalFlowRequestRevision.One
 F:Vision.VNTrackTranslationalImageRegistrationRequestRevision.One
 F:WatchConnectivity.WCErrorCode.CompanionAppNotInstalled
 F:WatchConnectivity.WCErrorCode.WatchOnlyApp
-F:WebKit.WKCookiePolicy.Allow
-F:WebKit.WKCookiePolicy.Disallow
 F:WebKit.WKDialogResult.AskAgain
 F:WebKit.WKDialogResult.Handled
 F:WebKit.WKDialogResult.ShowDefault
@@ -58857,7 +58855,6 @@ T:WebKit.WebViewValidateUserInterface
 T:WebKit.WKContentWorld
 T:WebKit.WKContentWorldConfiguration
 T:WebKit.WKContextMenuElementInfo
-T:WebKit.WKCookiePolicy
 T:WebKit.WKDialogResult
 T:WebKit.WKDomNodeSnapshot
 T:WebKit.WKDownload

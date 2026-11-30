@@ -6686,16 +6686,6 @@ F:WebKit.WKErrorCode.MalformedCredential
 F:WebKit.WKErrorCode.NavigationAppBoundDomain
 F:WebKit.WKNavigationActionPolicy.Download
 F:WebKit.WKNavigationResponsePolicy.Download
-F:WebKit.WKWebExtensionTabChangedProperties.Loading
-F:WebKit.WKWebExtensionTabChangedProperties.Muted
-F:WebKit.WKWebExtensionTabChangedProperties.None
-F:WebKit.WKWebExtensionTabChangedProperties.Pinned
-F:WebKit.WKWebExtensionTabChangedProperties.PlayingAudio
-F:WebKit.WKWebExtensionTabChangedProperties.ReaderMode
-F:WebKit.WKWebExtensionTabChangedProperties.Size
-F:WebKit.WKWebExtensionTabChangedProperties.Title
-F:WebKit.WKWebExtensionTabChangedProperties.Url
-F:WebKit.WKWebExtensionTabChangedProperties.ZoomFactor
 F:WebKit.WKWebExtensionWindowState.Fullscreen
 F:WebKit.WKWebExtensionWindowState.Maximized
 F:WebKit.WKWebExtensionWindowState.Minimized
@@ -58810,7 +58800,6 @@ T:WebKit.WKWebExtensionMessagePortDisconnectHandlerCallback
 T:WebKit.WKWebExtensionMessagePortMessageHandlerCallback
 T:WebKit.WKWebExtensionMessagePortSendMessageCallback
 T:WebKit.WKWebExtensionTabCallback
-T:WebKit.WKWebExtensionTabChangedProperties
 T:WebKit.WKWebExtensionTabConfiguration
 T:WebKit.WKWebExtensionTabDetectLocaleCallback
 T:WebKit.WKWebExtensionTabDuplicateCallback

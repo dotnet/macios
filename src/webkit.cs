@@ -7544,19 +7544,30 @@ namespace WebKit {
 #endif
 	}
 
+	/// <summary>Enumerates the properties of a tab that can change.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Flags]
 	[Native]
 	public enum WKWebExtensionTabChangedProperties : ulong {
+		/// <summary>No properties.</summary>
 		None = 0,
+		/// <summary>The loading state.</summary>
 		Loading = 1uL << 1,
+		/// <summary>The muted state.</summary>
 		Muted = 1uL << 2,
+		/// <summary>The pinned state.</summary>
 		Pinned = 1uL << 3,
+		/// <summary>Whether the tab is playing audio.</summary>
 		PlayingAudio = 1uL << 4,
+		/// <summary>The reader mode state.</summary>
 		ReaderMode = 1uL << 5,
+		/// <summary>The size.</summary>
 		Size = 1uL << 6,
+		/// <summary>The title.</summary>
 		Title = 1uL << 7,
+		/// <summary>The URL.</summary>
 		Url = 1uL << 8,
+		/// <summary>The zoom factor.</summary>
 		ZoomFactor = 1uL << 9,
 	}
 

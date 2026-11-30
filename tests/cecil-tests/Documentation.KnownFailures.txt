@@ -4858,9 +4858,6 @@ F:ShazamKit.SHMediaItemProperty.TimeRanges
 F:ShazamKit.SHMediaItemProperty.Title
 F:ShazamKit.SHMediaItemProperty.VideoUrl
 F:ShazamKit.SHMediaItemProperty.WebUrl
-F:StoreKit.SKAdNetworkCoarseConversionValue.High
-F:StoreKit.SKAdNetworkCoarseConversionValue.Low
-F:StoreKit.SKAdNetworkCoarseConversionValue.Medium
 F:StoreKit.SKError.IneligibleForOffer
 F:StoreKit.SKError.OverlayCancelled
 F:StoreKit.SKError.OverlayInvalidConfiguration
@@ -57007,7 +57004,6 @@ T:SpriteKit.SKTextureAtlasLoadCallback
 T:StateReporting.SRStateReporter
 T:StoreKit.SKAdImpression
 T:StoreKit.SKAdNetwork
-T:StoreKit.SKAdNetworkCoarseConversionValue
 T:StoreKit.SKArcadeService
 T:StoreKit.SKArcadeServiceRegisterHandler
 T:StoreKit.SKArcadeServiceSubscriptionHandler

@@ -223,44 +223,83 @@ namespace CoreMedia {
 		DV420,
 	}
 
+	/// <summary>Enumerates the MPEG-2 video profiles, such as HDV and XDCAM.</summary>
 	enum CMMPEG2VideoProfile : int {
+		/// <summary>HDV 720p at 30 frames per second.</summary>
 		HDV_720p30 = 0x68647631, // 'hdv1'
+		/// <summary>HDV 1080i at 60 fields per second.</summary>
 		HDV_1080i60 = 0x68647632, // 'hdv2'
+		/// <summary>HDV 1080i at 50 fields per second.</summary>
 		HDV_1080i50 = 0x68647633, // 'hdv3'
+		/// <summary>HDV 720p at 24 frames per second.</summary>
 		HDV_720p24 = 0x68647634, // 'hdv4'
+		/// <summary>HDV 720p at 25 frames per second.</summary>
 		HDV_720p25 = 0x68647635, // 'hdv5'
+		/// <summary>HDV 1080p at 24 frames per second.</summary>
 		HDV_1080p24 = 0x68647636, // 'hdv6'
+		/// <summary>HDV 1080p at 25 frames per second.</summary>
 		HDV_1080p25 = 0x68647637, // 'hdv7'
+		/// <summary>HDV 1080p at 30 frames per second.</summary>
 		HDV_1080p30 = 0x68647638, // 'hdv8'
+		/// <summary>HDV 720p at 60 frames per second.</summary>
 		HDV_720p60 = 0x68647639, // 'hdv9'
+		/// <summary>HDV 720p at 50 frames per second.</summary>
 		HDV_720p50 = 0x68647661, // 'hdva'
+		/// <summary>XDCAM HD 1080i at 60 fields per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_HD_1080i60_VBR35 = 0x78647632, // 'xdv2'
+		/// <summary>XDCAM HD 1080i at 50 fields per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_HD_1080i50_VBR35 = 0x78647633, // 'xdv3'
+		/// <summary>XDCAM HD 1080p at 24 frames per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_HD_1080p24_VBR35 = 0x78647636, // 'xdv6'
+		/// <summary>XDCAM HD 1080p at 25 frames per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_HD_1080p25_VBR35 = 0x78647637, // 'xdv7'
+		/// <summary>XDCAM HD 1080p at 30 frames per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_HD_1080p30_VBR35 = 0x78647638, // 'xdv8'
+		/// <summary>XDCAM EX 720p at 24 frames per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_EX_720p24_VBR35 = 0x78647634, // 'xdv4'
+		/// <summary>XDCAM EX 720p at 25 frames per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_EX_720p25_VBR35 = 0x78647635, // 'xdv5'
+		/// <summary>XDCAM EX 720p at 30 frames per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_EX_720p30_VBR35 = 0x78647631, // 'xdv1'
+		/// <summary>XDCAM EX 720p at 50 frames per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_EX_720p50_VBR35 = 0x78647661, // 'xdva'
+		/// <summary>XDCAM EX 720p at 60 frames per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_EX_720p60_VBR35 = 0x78647639, // 'xdv9'
+		/// <summary>XDCAM EX 1080i at 60 fields per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_EX_1080i60_VBR35 = 0x78647662, // 'xdvb'
+		/// <summary>XDCAM EX 1080i at 50 fields per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_EX_1080i50_VBR35 = 0x78647663, // 'xdvc'
+		/// <summary>XDCAM EX 1080p at 24 frames per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_EX_1080p24_VBR35 = 0x78647664, // 'xdvd'
+		/// <summary>XDCAM EX 1080p at 25 frames per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_EX_1080p25_VBR35 = 0x78647665, // 'xdve'
+		/// <summary>XDCAM EX 1080p at 30 frames per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_EX_1080p30_VBR35 = 0x78647666, // 'xdvf'
+		/// <summary>XDCAM HD422 720p at 50 frames per second, with a constant bit rate of 50 Mbps.</summary>
 		XDCAM_HD422_720p50_CBR50 = 0x78643561, // 'xd5a'
+		/// <summary>XDCAM HD422 720p at 60 frames per second, with a constant bit rate of 50 Mbps.</summary>
 		XDCAM_HD422_720p60_CBR50 = 0x78643539, // 'xd59'
+		/// <summary>XDCAM HD422 1080i at 60 fields per second, with a constant bit rate of 50 Mbps.</summary>
 		XDCAM_HD422_1080i60_CBR50 = 0x78643562, // 'xd5b'
+		/// <summary>XDCAM HD422 1080i at 50 fields per second, with a constant bit rate of 50 Mbps.</summary>
 		XDCAM_HD422_1080i50_CBR50 = 0x78643563, // 'xd5c'
+		/// <summary>XDCAM HD422 1080p at 24 frames per second, with a constant bit rate of 50 Mbps.</summary>
 		XDCAM_HD422_1080p24_CBR50 = 0x78643564, // 'xd5d'
+		/// <summary>XDCAM HD422 1080p at 25 frames per second, with a constant bit rate of 50 Mbps.</summary>
 		XDCAM_HD422_1080p25_CBR50 = 0x78643565, // 'xd5e'
+		/// <summary>XDCAM HD422 1080p at 30 frames per second, with a constant bit rate of 50 Mbps.</summary>
 		XDCAM_HD422_1080p30_CBR50 = 0x78643566, // 'xd5f'
+		/// <summary>XDCAM HD at 540p.</summary>
 		XDCAM_HD_540p = 0x78646864, // 'xdhd'
+		/// <summary>XDCAM HD422 at 540p.</summary>
 		XDCAM_HD422_540p = 0x78646832, // 'xdh2'
+		/// <summary>XDCAM HD422 720p at 24 frames per second, with a constant bit rate of 50 Mbps.</summary>
 		XDCAM_HD422_720p24_CBR50 = 0x78643534, // 'xd54'
+		/// <summary>XDCAM HD422 720p at 25 frames per second, with a constant bit rate of 50 Mbps.</summary>
 		XDCAM_HD422_720p25_CBR50 = 0x78643535, // 'xd55'
+		/// <summary>XDCAM HD422 720p at 30 frames per second, with a constant bit rate of 50 Mbps.</summary>
 		XDCAM_HD422_720p30_CBR50 = 0x78643531, // 'xd51'
+		/// <summary>The XF codec profile.</summary>
 		XF = 0x78667a31, // 'xfz1'
 	}
 

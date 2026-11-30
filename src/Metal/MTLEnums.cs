@@ -2542,12 +2542,17 @@ namespace Metal {
 		Low = 2,
 	}
 
+	/// <summary>Enumerates the status of an I/O command buffer.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLIOStatus : long {
+		/// <summary>The commands haven't finished yet.</summary>
 		Pending = 0,
+		/// <summary>The commands were cancelled.</summary>
 		Cancelled = 1,
+		/// <summary>The commands failed with an error.</summary>
 		Error = 2,
+		/// <summary>The commands finished successfully.</summary>
 		Complete = 3,
 	}
 

@@ -4279,10 +4279,6 @@ F:Metal.MTLIntersectionFunctionSignature.PrimitiveMotion
 F:Metal.MTLIntersectionFunctionSignature.TriangleData
 F:Metal.MTLIntersectionFunctionSignature.UserData
 F:Metal.MTLIntersectionFunctionSignature.WorldSpaceData
-F:Metal.MTLIOStatus.Cancelled
-F:Metal.MTLIOStatus.Complete
-F:Metal.MTLIOStatus.Error
-F:Metal.MTLIOStatus.Pending
 F:Metal.MTLLanguageVersion.v2_2
 F:Metal.MTLLanguageVersion.v2_3
 F:Metal.MTLLanguageVersion.v2_4
@@ -56801,7 +56797,6 @@ T:Metal.MTLIntersectionFunctionSignature
 T:Metal.MTLIntersectionFunctionTableDescriptor
 T:Metal.MTLIntersectionFunctionTableExtensions
 T:Metal.MTLIOCompressionContext
-T:Metal.MTLIOStatus
 T:Metal.MTLLibraryOptimizationLevel
 T:Metal.MTLLibraryType
 T:Metal.MTLLinkedFunctions

@@ -34166,11 +34166,15 @@ namespace AppKit {
 		Collapsed = 2,
 	}
 
+	/// <summary>Enumerates how many options a picker Touch Bar item can select.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSPickerTouchBarItemSelectionMode : long {
+		/// <summary>At most one option is selected at a time.</summary>
 		SelectOne = 0,
+		/// <summary>Any number of options can be selected.</summary>
 		SelectAny = 1,
+		/// <summary>Options are only highlighted while pressed, and don't stay selected.</summary>
 		Momentary = 2,
 	}
 

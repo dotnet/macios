@@ -1947,13 +1947,17 @@ namespace AVFoundation {
 		Mpeg4CmafCompliant,
 	}
 
+	/// <summary>Enumerates the audio categories used when arbitrating audio routes.</summary>
 	[TV (15, 0)]
 	[iOS (15, 0)]
 	[MacCatalyst (15, 0)]
 	[Native]
 	public enum AVAudioRoutingArbitrationCategory : long {
+		/// <summary>The app is playing audio.</summary>
 		Playback = 0,
+		/// <summary>The app is playing and recording audio.</summary>
 		PlayAndRecord = 1,
+		/// <summary>The app is playing and recording voice audio, such as a phone call.</summary>
 		PlayAndRecordVoice = 2,
 	}
 

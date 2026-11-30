@@ -2017,37 +2017,57 @@ namespace Metal {
 		InvalidDescriptor,
 	}
 
+	/// <summary>Enumerates the families of GPUs that Metal supports.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLGpuFamily : long {
+		/// <summary>The Apple1 GPU family.</summary>
 		Apple1 = 1001,
+		/// <summary>The Apple2 GPU family.</summary>
 		Apple2 = 1002,
+		/// <summary>The Apple3 GPU family.</summary>
 		Apple3 = 1003,
+		/// <summary>The Apple4 GPU family.</summary>
 		Apple4 = 1004,
+		/// <summary>The Apple5 GPU family.</summary>
 		Apple5 = 1005,
+		/// <summary>The Apple6 GPU family.</summary>
 		[NoTV, iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Apple6 = 1006,
+		/// <summary>The Apple7 GPU family.</summary>
 		[NoTV, iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Apple7 = 1007,
+		/// <summary>The Apple8 GPU family.</summary>
 		Apple8 = 1008,
+		/// <summary>The Apple9 GPU family.</summary>
 		[NoTV]
 		Apple9 = 1009,
+		/// <summary>The Apple10 GPU family.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		Apple10 = 1010,
 		/// <summary>The Apple11 GPU family.</summary>
 		Apple11 = 1011,
+		/// <summary>The Mac1 GPU family. Deprecated; use <see cref="MTLGpuFamily.Mac2" /> instead.</summary>
 		Mac1 = 2001,
+		/// <summary>The Mac2 GPU family.</summary>
 		Mac2 = 2002,
+		/// <summary>The Common1 GPU family, with the base set of features shared by all Metal GPUs.</summary>
 		Common1 = 3001,
+		/// <summary>The Common2 GPU family, which adds features to <see cref="MTLGpuFamily.Common1" />.</summary>
 		Common2 = 3002,
+		/// <summary>The Common3 GPU family, which adds features to <see cref="MTLGpuFamily.Common2" />.</summary>
 		Common3 = 3003,
+		/// <summary>The iOSMac1 GPU family, for Mac Catalyst apps. Deprecated; use <see cref="MTLGpuFamily.Mac2" /> instead.</summary>
 		iOSMac1 = 4001,
+		/// <summary>The iOSMac2 GPU family, for Mac Catalyst apps. Deprecated; use <see cref="MTLGpuFamily.Mac2" /> instead.</summary>
 		iOSMac2 = 4002,
 
+		/// <summary>The Metal 3 GPU family.</summary>
 		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
 		Metal3 = 5001,
+		/// <summary>The Metal 4 GPU family.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		Metal4 = 5002,
 	}

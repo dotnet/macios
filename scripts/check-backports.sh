@@ -11,6 +11,7 @@ net10_branch=${NET10_BRANCH:-release/10.0.1xx}
 net11_branch=${NET11_BRANCH:-release/11.0.1xx}
 default_branch=""
 verbose=0
+script_directory=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 
 red=""
 green=""
@@ -109,130 +110,196 @@ fetch_sources ()
 		jq '[.[].data.repository.pullRequests.nodes[]]' > "$temporary_directory/sources-$label.json"
 }
 
-fetch_backport_prs ()
+fetch_backport_search ()
 {
-	local cutoff
+	local query_string=$1
 	local cursor=""
 	local page_file="$temporary_directory/page.json"
-	local branch label source_file source_number query_string target_branch
-	local branches_file seen_branches_file next_branches_file searched_sources_file
-	local parents_file="$temporary_directory/stack-parents.jsonl"
+	local search_count has_next_page
 
-	cutoff=$(jq -rs '[.[][].createdAt] | min // ""' "$temporary_directory"/sources-*.json)
-	: > "$temporary_directory/backports.jsonl"
-
-	while [[ -n $cutoff ]]; do
+	while :; do
 		# shellcheck disable=SC2016 # GraphQL variables are not shell variables.
 		gh api graphql \
-			-F owner="${repository%/*}" \
-			-F name="${repository#*/}" \
+			-F queryString="$query_string" \
 			${cursor:+-f endCursor="$cursor"} \
 			-f query='
-				query($owner: String!, $name: String!, $endCursor: String) {
-					repository(owner: $owner, name: $name) {
-						defaultBranchRef { name }
-						pullRequests(first: 100, after: $endCursor, orderBy: {field: CREATED_AT, direction: DESC}) {
-							nodes { number title url state body createdAt baseRefName headRefName headRepository { nameWithOwner } }
-							pageInfo { hasNextPage endCursor }
+				query($queryString: String!, $endCursor: String) {
+					search(query: $queryString, type: ISSUE, first: 100, after: $endCursor) {
+						issueCount
+						nodes {
+							... on PullRequest {
+								number title url state body createdAt mergedAt baseRefName headRefName headRepository { nameWithOwner } mergeCommit { oid }
+							}
 						}
+						pageInfo { hasNextPage endCursor }
 					}
 				}
-			' > "$page_file"
+			' > "$page_file" || return 1
 
-		default_branch=$(jq -r '.data.repository.defaultBranchRef.name' "$page_file")
-
-		jq -c --arg net10 "$net10_branch" --arg net11 "$net11_branch" --arg cutoff "$cutoff" '
-			.data.repository as $repo |
-			$repo.pullRequests.nodes[] |
-			select(.createdAt >= $cutoff) |
-			select(.baseRefName != $repo.defaultBranchRef.name or .baseRefName == $net10 or .baseRefName == $net11)
-		' "$page_file" >> "$temporary_directory/backports.jsonl"
-
-		if ! jq -e --arg cutoff "$cutoff" '
-			.data.repository.pullRequests |
-			.pageInfo.hasNextPage and (.nodes[-1].createdAt >= $cutoff)
-		' "$page_file" > /dev/null; then
-			break
+		search_count=$(jq -er '.data.search.issueCount' "$page_file") || return 1
+		if [[ ! $search_count =~ ^[0-9]+$ ]]; then
+			printf 'GitHub search returned an invalid result count: %s\n' "$search_count" >&2
+			return 1
 		fi
-		cursor=$(jq -r '.data.repository.pullRequests.pageInfo.endCursor' "$page_file")
+		if [[ $search_count -gt 1000 ]]; then
+			return 2
+		fi
+		jq -c -L "$script_directory" \
+			--arg repository "$repository" \
+			--slurpfile source_numbers "$temporary_directory/source-numbers.json" \
+			'
+				include "check-backports";
+				($source_numbers[0]) as $source_numbers |
+				.data.search.nodes[]? as $pr |
+				select($pr.number != null) |
+				select(any(
+					backport_sources($pr.body; $repository)[];
+					. as $number | $source_numbers | index($number) != null
+				)) |
+				$pr
+			' "$page_file" >> "$temporary_directory/backports.jsonl" || return 1
+		has_next_page=$(jq -er '
+			if .data.search.pageInfo.hasNextPage == true then "true"
+			elif .data.search.pageInfo.hasNextPage == false then "false"
+			else error("Missing or invalid hasNextPage value")
+			end
+		' "$page_file") || return 1
+		case $has_next_page in
+		true)
+			cursor=$(jq -er '.data.search.pageInfo.endCursor' "$page_file") || return 1
+			if [[ -z $cursor ]]; then
+				printf 'GitHub search indicated another page but returned no cursor.\n' >&2
+				return 1
+			fi
+			;;
+		false)
+			break
+			;;
+		*)
+			printf 'GitHub search returned an invalid pagination flag: %s\n' "$has_next_page" >&2
+			return 1
+			;;
+		esac
+	done
+}
+
+fetch_backport_prs ()
+{
+	local branch label target_branch history_file query_string search_count year month month_end start_year current_year result
+	local branches_file seen_parent_branches_file next_branches_file
+	local parents_file="$temporary_directory/stack-parents.jsonl"
+
+	if [[ $(jq -rs '[.[][]] | length' "$temporary_directory"/sources-*.json) -eq 0 ]]; then
+		default_branch=$(gh api "repos/$repository" --jq '.default_branch')
+		printf '[]\n' > "$temporary_directory/backports.json"
+		for label in backport-to-net10.0 backport-to-net11.0; do
+			printf '[]\n' > "$temporary_directory/history-$label.json"
+		done
+		return
+	fi
+
+	default_branch=$(gh api "repos/$repository" --jq '.default_branch')
+	: > "$temporary_directory/backports.jsonl"
+	jq -rs '[.[][] | .number | tostring] | unique' "$temporary_directory"/sources-*.json > "$temporary_directory/source-numbers.json"
+	start_year=$(jq -rs '[.[][] | .createdAt] | min | split("-")[0] | tonumber' "$temporary_directory"/sources-*.json)
+
+	current_year=$(date +%Y)
+	for ((year = start_year; year <= current_year; year++)); do
+		query_string="repo:$repository is:pr in:body (\"Backport of\" OR \"Source PR\") created:$year-01-01..$year-12-31"
+		if fetch_backport_search "$query_string"; then
+			continue
+		else
+			result=$?
+		fi
+		if [[ $result -ne 2 ]]; then
+			return "$result"
+		fi
+
+		for ((month = 1; month <= 12; month++)); do
+			printf -v search_count '%02d' "$month"
+			case $month in
+			1|3|5|7|8|10|12)
+				month_end=31
+				;;
+			4|6|9|11)
+				month_end=30
+				;;
+			2)
+				if (( year % 400 == 0 || (year % 4 == 0 && year % 100 != 0) )); then
+					month_end=29
+				else
+					month_end=28
+				fi
+				;;
+			esac
+			query_string="repo:$repository is:pr in:body (\"Backport of\" OR \"Source PR\") created:$year-$search_count-01..$year-$search_count-$month_end"
+			if fetch_backport_search "$query_string"; then
+				continue
+			else
+				result=$?
+			fi
+			if [[ $result -ne 2 ]]; then
+				return "$result"
+			fi
+			printf 'GitHub search found more than 1,000 candidate PRs in %s-%s; the 1,000-result search limit prevents a complete scan.\n' "$year" "$search_count" >&2
+			return 1
+		done
 	done
 
-	# Search for old backports per target when no recent direct backport exists.
-	searched_sources_file="$temporary_directory/searched-sources.txt"
-	: > "$searched_sources_file"
+	# Save each target's history to recognize marker-bearing direct commits.
 	for label in backport-to-net10.0 backport-to-net11.0; do
-		source_file="$temporary_directory/sources-$label.json"
 		if [[ $label == "backport-to-net10.0" ]]; then
 			target_branch=$net10_branch
 		else
 			target_branch=$net11_branch
 		fi
-
-		while IFS= read -r source_number; do
-			if jq -es --arg source "$source_number" --arg target "$target_branch" '
-				any(.[]; .baseRefName == $target and any((.body // "") | scan("(?i)backport of (?:https://github\\.com/[^/\\s]+/[^/\\s]+/pull/)?#?([0-9]+)"); .[0] == $source))
-			' "$temporary_directory/backports.jsonl" > /dev/null; then
-				continue
-			fi
-			if grep -Fqx -- "$source_number" "$searched_sources_file"; then
-				continue
-			fi
-			printf '%s\n' "$source_number" >> "$searched_sources_file"
-
-			query_string="repo:$repository is:pr in:body \"Backport of #$source_number\""
-			# shellcheck disable=SC2016 # GraphQL variables are not shell variables.
-			gh api graphql \
-				--paginate \
-				--slurp \
-				-f queryString="$query_string" \
-				-f query='
-					query($queryString: String!, $endCursor: String) {
-						search(query: $queryString, type: ISSUE, first: 100, after: $endCursor) {
-							nodes {
-								... on PullRequest {
-									number title url state body createdAt baseRefName headRefName headRepository { nameWithOwner }
-								}
-							}
-							pageInfo { hasNextPage endCursor }
-						}
+		history_file="$temporary_directory/history-$label.json"
+		git fetch "$remote" "$target_branch" --quiet
+		git log --format='%H%x1f%B%x1e' FETCH_HEAD |
+			jq -Rs '
+				split("\u001e") |
+				map(
+					ltrimstr("\n") |
+					select(length > 0) |
+					split("\u001f") |
+					{
+						commit: .[0],
+						message: (.[1:] | join("\u001f"))
 					}
-				' |
-				jq -c --arg source "$source_number" --arg cutoff "$cutoff" '
-					[.[].data.search.nodes[]? |
-						select(.createdAt < $cutoff) |
-						select(([((.body // "") | scan("(?i)backport of (?:https://github\\.com/[^/\\s]+/[^/\\s]+/pull/)?#?([0-9]+)") | .[0])] | index($source)) != null)
-					][]
-				' >> "$temporary_directory/backports.jsonl"
-		done < <(jq -r '.[].number | tostring' "$source_file")
+				)
+			' > "$history_file"
 	done
 
 	branches_file="$temporary_directory/stack-branches.txt"
-	seen_branches_file="$temporary_directory/seen-stack-branches.txt"
+	seen_parent_branches_file="$temporary_directory/seen-parent-branches.txt"
 	next_branches_file="$temporary_directory/next-stack-branches.txt"
-	: > "$seen_branches_file"
+	: > "$seen_parent_branches_file"
 
-	jq -rs \
+	jq -L "$script_directory" -sr \
 		--arg default "$default_branch" \
 		--arg net10 "$net10_branch" \
 		--arg net11 "$net11_branch" \
-		'[.[] |
-			select((.body // "") | test("(?i)backport of (?:https://github\\.com/[^/\\s]+/[^/\\s]+/pull/)?#?[0-9]+")) |
-			.baseRefName |
-			select(. != $default and . != $net10 and . != $net11)
-		] | unique[]' \
+		--arg repository "$repository" \
+		'
+			include "check-backports";
+			[.[] |
+				select((backport_sources(.body; $repository) | length) > 0) |
+				.baseRefName |
+				select(. != $default and . != $net10 and . != $net11)
+			] | unique[]
+		' \
 		"$temporary_directory/backports.jsonl" > "$branches_file"
 
-	# Resolve older stack parents by their head branch instead of paging through
-	# every pull request created before the oldest labeled source pull request.
+	# Follow the parent chain of marker-bearing backports; unrelated release PRs need no lookup.
 	while [[ -s $branches_file ]]; do
 		IFS= read -r branch < "$branches_file"
 		tail -n +2 "$branches_file" > "$next_branches_file"
 		mv "$next_branches_file" "$branches_file"
 
-		if grep -Fqx -- "$branch" "$seen_branches_file"; then
+		if grep -Fqx -- "$branch" "$seen_parent_branches_file"; then
 			continue
 		fi
-		printf '%s\n' "$branch" >> "$seen_branches_file"
+		printf '%s\n' "$branch" >> "$seen_parent_branches_file"
 
 		# shellcheck disable=SC2016 # GraphQL variables are not shell variables.
 		gh api graphql \
@@ -245,15 +312,15 @@ fetch_backport_prs ()
 				query($owner: String!, $name: String!, $headRefName: String!, $endCursor: String) {
 					repository(owner: $owner, name: $name) {
 						pullRequests(first: 100, after: $endCursor, headRefName: $headRefName, states: [OPEN, CLOSED, MERGED]) {
-							nodes { number title url state body createdAt baseRefName headRefName headRepository { nameWithOwner } }
+							nodes { number title url state createdAt mergedAt baseRefName headRefName headRepository { nameWithOwner } mergeCommit { oid } }
 							pageInfo { hasNextPage endCursor }
 						}
 					}
 				}
 			' |
 			jq -c --arg repository "$repository" '
-				[.[].data.repository.pullRequests.nodes[] |
-					select(.headRepository.nameWithOwner == $repository)
+				[.[].data.repository.pullRequests.nodes[]? |
+					select((.headRepository.nameWithOwner // "" | ascii_downcase) == ($repository | ascii_downcase))
 				][]
 			' > "$parents_file"
 
@@ -267,9 +334,12 @@ fetch_backport_prs ()
 	done
 
 	jq -s '
-		unique_by(.number) |
-		sort_by([if .state == "MERGED" then 2 elif .state == "OPEN" then 1 else 0 end, .createdAt]) |
-		reverse
+		reduce .[] as $pr (
+			{};
+			(.[$pr.number | tostring] // {}) as $existing |
+			.[$pr.number | tostring] = ($existing + $pr)
+		) |
+		[.[]]
 	' "$temporary_directory/backports.jsonl" > "$temporary_directory/backports.json"
 }
 
@@ -383,33 +453,15 @@ check_backports ()
 {
 	local label=$1
 	local target_branch=$2
-	local target_ref
 	local sources_file="$temporary_directory/sources-$label.json"
-	local history_file="$temporary_directory/history.json"
+	local history_file="$temporary_directory/history-$label.json"
 	local results_file="$temporary_directory/results.json"
 	local message prefix source_title index remaining
 	local message_width=0
 	local merged_count=0
 	local messages=() prefixes=() titles=()
 
-	git fetch "$remote" "$target_branch" --quiet
-	target_ref=FETCH_HEAD
-
-	git log --format='%H%x1f%B%x1e' "$target_ref" |
-		jq -Rs '
-			split("\u001e") |
-			map(
-				ltrimstr("\n") |
-				select(length > 0) |
-				split("\u001f") |
-				{
-					commit: .[0],
-					message: (.[1:] | join("\u001f"))
-				}
-			)
-		' > "$history_file"
-
-	jq \
+	jq -L "$script_directory" \
 		--arg branch "$target_branch" \
 		--arg repository "$repository" \
 		--arg default "$default_branch" \
@@ -418,25 +470,49 @@ check_backports ()
 		--slurpfile backports "$temporary_directory/backports.json" \
 		--slurpfile history "$history_file" \
 		'
+			include "check-backports";
+
+			def active_parents($parents):
+				([$parents[] | select(.state == "OPEN" or .state == "MERGED")]) as $active |
+				if ($active | length) > 0 then $active else $parents end;
+
 			def reaches_target($branch; $target; $default; $net10; $net11; $heads; $visited):
 				if $branch == $target then true
 				elif $branch == $default or $branch == $net10 or $branch == $net11 then false
 				elif $visited[$branch] then false
 				else
-					($heads[$branch] // [] | unique) as $bases |
+					active_parents($heads[$branch] // []) as $parents |
+					([$parents[].baseRefName] | unique) as $bases |
 					if ($bases | length) != 1 then false
 					else reaches_target($bases[0]; $target; $default; $net10; $net11; $heads; $visited + {($branch): true})
 					end
 				end;
 
-			def index_backports($items; $field):
+			def chain_is_merged($branch; $target; $default; $net10; $net11; $heads; $visited; $after_oid; $after_time; $history_oids):
+				if $after_oid == null then false
+				elif $branch == $target then $history_oids[$after_oid] == true
+				elif $branch == $default or $branch == $net10 or $branch == $net11 then false
+				elif $visited[$branch] then false
+				else
+					active_parents($heads[$branch] // []) as $parents |
+					([$parents[].baseRefName] | unique) as $bases |
+					if ($bases | length) != 1 or ($parents | length) != 1 or
+						(all($parents[]; .baseRefName == $bases[0] and .state == "MERGED") | not) then false
+					else
+						$parents[0] as $parent |
+						($parent.mergeCommit.oid // null) as $parent_oid |
+						if $parent_oid == null then false
+						elif $history_oids[$after_oid] != true and
+							($after_time == null or $parent.mergedAt == null or $parent.mergedAt < $after_time) then false
+						else chain_is_merged($bases[0]; $target; $default; $net10; $net11; $heads; $visited + {($branch): true}; $parent_oid; $parent.mergedAt; $history_oids)
+						end
+					end
+				end;
+
+			def index_backports($items; $field; $repository):
 				reduce $items[] as $item (
 					{};
-					reduce (
-						($item[$field] // "") |
-						scan("(?i)backport of (?:https://github\\.com/[^/\\s]+/[^/\\s]+/pull/)?#?([0-9]+)") |
-						.[0]
-					) as $number (
+					reduce backport_sources($item[$field]; $repository)[] as $number (
 						.;
 						.[$number] //= $item
 					)
@@ -444,13 +520,35 @@ check_backports ()
 
 			(reduce $backports[0][] as $pr (
 				{};
-				if $pr.headRepository.nameWithOwner == $repository then
-					.[$pr.headRefName] += [$pr.baseRefName]
+				if $pr.headRefName != null and
+					($pr.headRepository.nameWithOwner // "" | ascii_downcase) == ($repository | ascii_downcase) then
+					.[$pr.headRefName] += [{
+						baseRefName: $pr.baseRefName,
+						state: $pr.state,
+						mergedAt: $pr.mergedAt,
+						mergeCommit: $pr.mergeCommit
+					}]
 				else . end
 			)) as $heads |
-			[$backports[0][] | select(reaches_target(.baseRefName; $branch; $default; $net10; $net11; $heads; {}))] as $target_backports |
-			index_backports($target_backports; "body") as $backports_by_source |
-			index_backports($history[0]; "message") as $commits_by_source |
+			(reduce $history[0][] as $commit ({}; .[$commit.commit] = true)) as $history_oids |
+			(
+			[
+				$backports[0][] |
+				select(reaches_target(.baseRefName; $branch; $default; $net10; $net11; $heads; {})) |
+				. + {
+					effectiveState: (
+						if .state != "MERGED" then .state
+						elif chain_is_merged(.baseRefName; $branch; $default; $net10; $net11; $heads; {}; .mergeCommit.oid; .mergedAt; $history_oids) then "MERGED"
+						else "STACKED"
+						end
+					)
+				}
+			] |
+			sort_by([if .effectiveState == "MERGED" then 3 elif .effectiveState == "OPEN" then 2 elif .effectiveState == "STACKED" then 1 else 0 end, .createdAt]) |
+			reverse
+			) as $target_backports |
+			index_backports($target_backports; "body"; $repository) as $backports_by_source |
+			index_backports($history[0]; "message"; $repository) as $commits_by_source |
 			map(
 				. as $source
 				| if .baseRefName == $branch then
@@ -462,8 +560,9 @@ check_backports ()
 						backport: $backport,
 						commit: $commit,
 						result: (
-							if $backport != null then "found"
+							if $backport.effectiveState == "MERGED" then "found"
 							elif $commit != null then "found-in-history"
+							elif $backport != null then "found"
 							else "missing"
 							end
 						)
@@ -520,7 +619,7 @@ check_backports ()
 				.result,
 				.number,
 				(.backport.number // "-"),
-				(.backport.state // "-"),
+				(.backport.effectiveState // "-"),
 				(.commit.commit // "-"),
 				.title
 			] | @tsv

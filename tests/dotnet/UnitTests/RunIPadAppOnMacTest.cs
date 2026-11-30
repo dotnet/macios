@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 
 using Xamarin.Utils;
@@ -140,7 +141,7 @@ public class RunIPadAppOnMacTest {
 		Assert.That (File.ReadAllText (Path.Combine (directory, "run-command.txt")).Trim (), Is.EqualTo ("/bin/sh"), "launcher");
 		Assert.That (File.ReadAllText (Path.Combine (directory, "run-directory.txt")).Trim (), Is.EqualTo (directory), "working directory");
 		var arguments = File.ReadAllText (Path.Combine (directory, "run-arguments.txt")).Trim ();
-		Assert.That (arguments, Does.EndWith ("launch.sh\""), "launcher arguments");
+		Assert.That (arguments, Does.EndWith ("launch.sh"), "launcher arguments");
 		var launcher = Path.Combine (directory, arguments.Trim ('"'));
 		Assert.That (File.ReadAllLines (Path.Combine (directory, "wrapper-files.txt")), Does.Contain (launcher), "launcher FileWrites");
 		var script = File.ReadAllText (launcher);
@@ -172,6 +173,71 @@ public class RunIPadAppOnMacTest {
 		};
 		DotNet.AssertBuild (project, properties, target: target == "Run" ? "Build;Run" : target);
 		Assert.That (Path.Combine (directory, "launch-ran.txt"), Does.Exist, "direct target must execute the literal launcher path");
+	}
+
+	[Test]
+	public void ProcessRunPreservesQuotesInIntermediatePath ()
+	{
+		var project = CreateProject (out var directory, intermediateOutputPath: "obj/\"quoted\"/");
+		var arguments = DotNet.GetProperty (project, "RunArguments", target: "_PrepareIPadAppOnMac");
+		var wrapper = File.ReadAllText (Path.Combine (directory, "wrapper-path.txt")).Trim ();
+		var launcher = Path.Combine (directory, Path.GetDirectoryName (wrapper) ?? throw new InvalidOperationException ("Missing wrapper directory."), "launch.sh");
+		File.WriteAllText (launcher, "echo launched > launch-ran.txt\n");
+		var startInfo = new ProcessStartInfo ("/bin/sh", arguments) {
+			UseShellExecute = false,
+			WorkingDirectory = directory,
+		};
+		using var process = Process.Start (startInfo) ?? throw new InvalidOperationException ("Could not start launcher process.");
+		Assert.That (process.WaitForExit (30000), Is.True, "launcher completion");
+		Assert.That (process.ExitCode, Is.EqualTo (0), "launcher exit code");
+		Assert.That (Path.Combine (directory, "launch-ran.txt"), Does.Exist, "process arguments must preserve quotes in the launcher path");
+	}
+
+	[TestCase (true, "")]
+	[TestCase (true, "stdout")]
+	[TestCase (true, "stderr")]
+	[TestCase (false, "")]
+	[TestCase (false, "stdout")]
+	[TestCase (false, "stderr")]
+	public void DefaultsToOutputTerminals (bool terminal, string overriddenStream)
+	{
+		var project = CreateProject (out var directory);
+		var stdout = overriddenStream == "stdout" ? Path.Combine (directory, "custom-stdout.txt") : "";
+		var stderr = overriddenStream == "stderr" ? Path.Combine (directory, "custom-stderr.txt") : "";
+		var terminalPath = "";
+		if (terminal) {
+			var runner = Path.Combine (directory, "terminal.sh");
+			File.WriteAllText (runner, $"""
+				/usr/bin/tty > terminal-path.txt
+				exec "{Configuration.DotNetExecutable}" build "{project}" -t:_PrepareIPadAppOnMac -nr:false "-p:StandardOutputPath={stdout}" "-p:StandardErrorPath={stderr}" </dev/null
+
+				""");
+			var execution = new Execution {
+				FileName = "/usr/bin/script",
+				Arguments = ["-q", Path.Combine (directory, "terminal.log"), "/bin/sh", runner],
+				WorkingDirectory = directory,
+				CloseStandardInput = true,
+				Timeout = TimeSpan.FromMinutes (1),
+			};
+			var result = execution.RunAsync ().Result;
+			Assert.That (result.ExitCode, Is.EqualTo (0), result.Output.MergedOutput);
+			terminalPath = File.ReadAllText (Path.Combine (directory, "terminal-path.txt")).Trim ();
+			Assert.That (terminalPath, Does.StartWith ("/dev/"), "pseudo-terminal");
+		} else {
+			DotNet.AssertBuild (project, new Dictionary<string, string> {
+				{ "StandardOutputPath", stdout },
+				{ "StandardErrorPath", stderr },
+			}, target: "_PrepareIPadAppOnMac");
+		}
+		var wrapper = File.ReadAllText (Path.Combine (directory, "wrapper-path.txt")).Trim ();
+		var script = File.ReadAllText (Path.Combine (directory, Path.GetDirectoryName (wrapper) ?? throw new InvalidOperationException ("Missing wrapper directory."), "launch.sh"));
+		foreach (var (option, path) in new [] { ("stdout", stdout), ("stderr", stderr) }) {
+			var expected = path.Length > 0 ? path : terminalPath;
+			if (expected.Length > 0)
+				Assert.That (script, Does.Contain ($"'--{option}' '{expected}'"), option);
+			else
+				Assert.That (script, Does.Not.Contain ($"'--{option}'"), option);
+		}
 	}
 
 	[Test]

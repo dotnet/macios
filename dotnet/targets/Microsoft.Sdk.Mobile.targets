@@ -200,27 +200,9 @@
 	</Target>
 
 	<Target Name="_ComputeIPadAppOnMacRunArguments" DependsOnTargets="_CreateIPadAppOnMacWrapper">
-		<Exec
-			Command="tty"
-			Condition="'$(StandardOutputPath)' == '' Or '$(StandardErrorPath)' == ''"
-			ConsoleToMSBuild="true"
-			IgnoreStandardErrorWarningFormat="true"
-			IgnoreExitCode="true"
-			>
-			<Output TaskParameter="ConsoleOutput" ItemName="_IPadAppOnMacTtyOutput" />
-		</Exec>
-		<PropertyGroup>
-			<_IPadAppOnMacTtyPath>@(_IPadAppOnMacTtyOutput)</_IPadAppOnMacTtyPath>
-			<StandardOutputPath Condition="'$(StandardOutputPath)' == '' And Exists('$(_IPadAppOnMacTtyPath)')">$(_IPadAppOnMacTtyPath)</StandardOutputPath>
-			<StandardErrorPath Condition="'$(StandardErrorPath)' == '' And Exists('$(_IPadAppOnMacTtyPath)')">$(_IPadAppOnMacTtyPath)</StandardErrorPath>
-		</PropertyGroup>
 		<ItemGroup>
 			<_IPadAppOnMacOpenArgument Include="-n" Argument="-n" />
 			<_IPadAppOnMacOpenArgument Include="-W" Argument="-W" Condition="'$(WaitForExit)' != 'false'" />
-			<_IPadAppOnMacOpenArgument Include="--stdout" Argument="--stdout" Condition="'$(StandardOutputPath)' != ''" />
-			<_IPadAppOnMacOpenArgument Include="stdout" Argument="$(StandardOutputPath)" Condition="'$(StandardOutputPath)' != ''" />
-			<_IPadAppOnMacOpenArgument Include="--stderr" Argument="--stderr" Condition="'$(StandardErrorPath)' != ''" />
-			<_IPadAppOnMacOpenArgument Include="stderr" Argument="$(StandardErrorPath)" Condition="'$(StandardErrorPath)' != ''" />
 			<_IPadAppOnMacOpenArgument Include="--stdin" Argument="--stdin" Condition="'$(StandardInputPath)' != ''" />
 			<_IPadAppOnMacOpenArgument Include="stdin" Argument="$(StandardInputPath)" Condition="'$(StandardInputPath)' != ''" />
 			<_IPadAppOnMacOpenArgument Include="@(RuntimeEnvironmentVariable)" Argument="--env=%(RuntimeEnvironmentVariable.Identity)=%(RuntimeEnvironmentVariable.Value)" />
@@ -228,14 +210,17 @@
 		</ItemGroup>
 		<PropertyGroup>
 			<RunCommand>/bin/sh</RunCommand>
-			<RunArguments>"$(_IPadAppOnMacLaunchDirectory)launch.sh"</RunArguments>
 			<_IPadAppOnMacShellRunArguments>'$(_IPadAppOnMacLaunchDirectory.Replace(`'`, `'\''`))launch.sh'</_IPadAppOnMacShellRunArguments>
 			<RunWorkingDirectory>$(MSBuildProjectDirectory)</RunWorkingDirectory>
 		</PropertyGroup>
 		<WriteIPadAppOnMacLauncher
-			OutputFile="$(_IPadAppOnMacLaunchDirectory)launch.sh"
 			Arguments="@(_IPadAppOnMacOpenArgument)"
-		/>
+			OutputFile="$(_IPadAppOnMacLaunchDirectory)launch.sh"
+			StandardErrorPath="$(StandardErrorPath)"
+			StandardOutputPath="$(StandardOutputPath)"
+			>
+			<Output TaskParameter="RunArguments" PropertyName="RunArguments" />
+		</WriteIPadAppOnMacLauncher>
 		<ItemGroup>
 			<FileWrites Include="$(_IPadAppOnMacLaunchDirectory)launch.sh" />
 		</ItemGroup>

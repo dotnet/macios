@@ -48,11 +48,15 @@ namespace DeviceDiscoveryExtension {
 		Invalidating = 30,
 	}
 
+	/// <summary>Enumerates the media playback states of a device.</summary>
 	[Mac (15, 0), iOS (16, 0), MacCatalyst (18, 0), NoTV]
 	[Native]
 	public enum DDDeviceMediaPlaybackState : long {
+		/// <summary>The device isn't playing any media content.</summary>
 		NoContent = 0,
+		/// <summary>Playback of media content is paused.</summary>
 		Paused = 1,
+		/// <summary>Media content is playing.</summary>
 		Playing = 2,
 	}
 

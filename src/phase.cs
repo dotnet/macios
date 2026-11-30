@@ -303,12 +303,16 @@ namespace Phase {
 		Wood = 1834448228,
 	}
 
+	/// <summary>Enumerates the categories of the spatial pipeline.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	public enum PhaseSpatialCategory {
+		/// <summary>Sound that travels directly from the source to the listener.</summary>
 		[Field ("PHASESpatialCategoryDirectPathTransmission")]
 		DirectPathTransmission,
+		/// <summary>Sound that reflects off nearby surfaces and reaches the listener shortly after the direct sound.</summary>
 		[Field ("PHASESpatialCategoryEarlyReflections")]
 		EarlyReflections,
+		/// <summary>The reverberation that follows the early reflections.</summary>
 		[Field ("PHASESpatialCategoryLateReverb")]
 		LateReverb,
 	}

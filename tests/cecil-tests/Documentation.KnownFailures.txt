@@ -4550,9 +4550,6 @@ F:PencilKit.PKToolPickerVisibility.Hidden
 F:PencilKit.PKToolPickerVisibility.Inactive
 F:PencilKit.PKToolPickerVisibility.Inherited
 F:PencilKit.PKToolPickerVisibility.Visible
-F:Phase.PhaseSpatialCategory.DirectPathTransmission
-F:Phase.PhaseSpatialCategory.EarlyReflections
-F:Phase.PhaseSpatialCategory.LateReverb
 F:Phase.PhaseSpatializationMode.AlwaysUseBinaural
 F:Phase.PhaseSpatializationMode.AlwaysUseChannelBased
 F:Phase.PhaseSpatializationMode.Automatic
@@ -56966,7 +56963,6 @@ T:Phase.PhaseSoundEvent
 T:Phase.PhaseSoundEventNodeAsset
 T:Phase.PhaseSoundEventNodeDefinition
 T:Phase.PhaseSource
-T:Phase.PhaseSpatialCategory
 T:Phase.PhaseSpatializationMode
 T:Phase.PhaseSpatialMixerDefinition
 T:Phase.PhaseSpatialPipeline

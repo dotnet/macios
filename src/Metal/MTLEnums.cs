@@ -2560,11 +2560,14 @@ namespace Metal {
 		Inherited = 1,
 	}
 
+	/// <summary>Enumerates what a pipeline data set serializer captures.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Flags]
 	[Native]
 	public enum MTL4PipelineDataSetSerializerConfiguration : ulong {
+		/// <summary>Captures pipeline descriptors, so they can be serialized as a pipelines script. This is the default.</summary>
 		Descriptors = (1 << 0),
+		/// <summary>Captures compiled pipeline binary functions, so they can be serialized as an archive.</summary>
 		Binaries = (1 << 1),
 	}
 

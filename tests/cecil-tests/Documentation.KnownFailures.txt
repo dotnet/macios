@@ -5124,14 +5124,6 @@ F:TouchController.TCControlLayoutAnchorCoordinateSystem.Absolute
 F:TouchController.TCControlLayoutAnchorCoordinateSystem.Relative
 F:TouchController.TCThrottleOrientation.Horizontal
 F:TouchController.TCThrottleOrientation.Vertical
-F:TVMLKit.TVViewElementStyleType.Color
-F:TVMLKit.TVViewElementStyleType.Double
-F:TVMLKit.TVViewElementStyleType.EdgeInsets
-F:TVMLKit.TVViewElementStyleType.Integer
-F:TVMLKit.TVViewElementStyleType.Point
-F:TVMLKit.TVViewElementStyleType.String
-F:TVMLKit.TVViewElementStyleType.Transform
-F:TVMLKit.TVViewElementStyleType.Url
 F:TVServices.TVContentItemImageShape.ExtraWide
 F:TVServices.TVContentItemImageShape.Hdtv
 F:TVServices.TVContentItemImageShape.None
@@ -57503,7 +57495,6 @@ T:TVMLKit.TVTimeRange
 T:TVMLKit.TVViewElement
 T:TVMLKit.TVViewElementDispatchResult
 T:TVMLKit.TVViewElementStyle
-T:TVMLKit.TVViewElementStyleType
 T:TVServices.TVAppProfileDescriptor
 T:TVServices.TVContentIdentifier
 T:TVServices.TVContentItem

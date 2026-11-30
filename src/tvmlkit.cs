@@ -167,16 +167,25 @@ namespace TVMLKit {
 		Last,
 	}
 
+	/// <summary>Enumerates the value types of a TVML view element style.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVViewElementStyleType : long {
+		/// <summary>An integer.</summary>
 		Integer = 1,
+		/// <summary>A double.</summary>
 		Double,
+		/// <summary>A point.</summary>
 		Point,
+		/// <summary>A string.</summary>
 		String,
+		/// <summary>A color.</summary>
 		Color,
+		/// <summary>A URL.</summary>
 		Url,
+		/// <summary>A transform.</summary>
 		Transform,
+		/// <summary>Edge insets.</summary>
 		EdgeInsets,
 	}
 

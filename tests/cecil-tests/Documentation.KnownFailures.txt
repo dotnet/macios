@@ -6275,11 +6275,6 @@ F:VideoToolbox.VTDecodeFrameFlags.None
 F:VideoToolbox.VTDecodeInfoFlags.FrameInterrupted
 F:VideoToolbox.VTDecodeInfoFlags.None
 F:VideoToolbox.VTDecodeInfoFlags.SkippedLeadingFrameDropped
-F:VideoToolbox.VTProjectionKind.AppleImmersiveVideo
-F:VideoToolbox.VTProjectionKind.Equirectangular
-F:VideoToolbox.VTProjectionKind.HalfEquirectangular
-F:VideoToolbox.VTProjectionKind.ParametricImmersive
-F:VideoToolbox.VTProjectionKind.Rectilinear
 F:VideoToolbox.VTQPModulationLevel.Default
 F:VideoToolbox.VTQPModulationLevel.Disable
 F:VideoToolbox.VTRotation.ClockwiseNinety
@@ -58273,7 +58268,6 @@ T:VideoToolbox.VTPixelRotationPropertyKeys
 T:VideoToolbox.VTPixelRotationSession
 T:VideoToolbox.VTPixelTransferSession
 T:VideoToolbox.VTProfessionalVideoWorkflow
-T:VideoToolbox.VTProjectionKind
 T:VideoToolbox.VTQPModulationLevel
 T:VideoToolbox.VTRawProcessingParameterKey
 T:VideoToolbox.VTRawProcessingParameterListElementKey

@@ -1085,20 +1085,26 @@ namespace VideoToolbox {
 		Right,
 	}
 
+	/// <summary>Enumerates the projections of video.</summary>
 	[NoTV, MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum VTProjectionKind {
+		/// <summary>Standard rectilinear (flat) projection.</summary>
 		[Field ("kVTProjectionKind_Rectilinear")]
 		Rectilinear,
 
+		/// <summary>Equirectangular projection, covering 360 degrees.</summary>
 		[Field ("kVTProjectionKind_Equirectangular")]
 		Equirectangular,
 
+		/// <summary>Half equirectangular projection, covering 180 degrees.</summary>
 		[Field ("kVTProjectionKind_HalfEquirectangular")]
 		HalfEquirectangular,
 
+		/// <summary>A parametric immersive projection.</summary>
 		[Field ("kVTProjectionKind_ParametricImmersive")]
 		ParametricImmersive,
 
+		/// <summary>The Apple Immersive Video projection.</summary>
 		[NoTV, MacCatalyst (27, 0), Mac (27, 0), iOS (27, 0)]
 		[Field ("kVTProjectionKind_AppleImmersiveVideo")]
 		AppleImmersiveVideo,

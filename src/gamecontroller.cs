@@ -1613,20 +1613,26 @@ namespace GameController {
 		SteeringWheel,
 	}
 
+	/// <summary>Enumerates the names of the directional pad inputs of a physical input profile.</summary>
 	[TV (14, 0), iOS (14, 0), MacCatalyst (14, 0)]
 	public enum GCInputDirectionPadName {
+		/// <summary>The directional pad.</summary>
 		[Field ("GCInputDirectionPad")]
 		DirectionPad,
 
+		/// <summary>The left thumbstick.</summary>
 		[Field ("GCInputLeftThumbstick")]
 		LeftThumbstick,
 
+		/// <summary>The right thumbstick.</summary>
 		[Field ("GCInputRightThumbstick")]
 		RightThumbstick,
 
+		/// <summary>The first touch on the DualShock touchpad.</summary>
 		[Field ("GCInputDualShockTouchpadOne")]
 		DualShockTouchpadOne,
 
+		/// <summary>The second touch on the DualShock touchpad.</summary>
 		[Field ("GCInputDualShockTouchpadTwo")]
 		DualShockTouchpadTwo,
 	}

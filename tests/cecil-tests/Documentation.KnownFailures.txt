@@ -2709,11 +2709,6 @@ F:GameController.GCInputDirectional.CardinalDpad
 F:GameController.GCInputDirectional.CenterButton
 F:GameController.GCInputDirectional.Dpad
 F:GameController.GCInputDirectional.TouchSurfaceButton
-F:GameController.GCInputDirectionPadName.DirectionPad
-F:GameController.GCInputDirectionPadName.DualShockTouchpadOne
-F:GameController.GCInputDirectionPadName.DualShockTouchpadTwo
-F:GameController.GCInputDirectionPadName.LeftThumbstick
-F:GameController.GCInputDirectionPadName.RightThumbstick
 F:GameController.GCInputElementName.Shifter
 F:GameController.GCInputMicroGamepad.ButtonA
 F:GameController.GCInputMicroGamepad.ButtonMenu
@@ -55074,7 +55069,6 @@ T:GameController.GCGearShifterElement
 T:GameController.GCHapticsLocality
 T:GameController.GCInput
 T:GameController.GCInputDirectional
-T:GameController.GCInputDirectionPadName
 T:GameController.GCInputElementName
 T:GameController.GCInputMicroGamepad
 T:GameController.GCInputXbox

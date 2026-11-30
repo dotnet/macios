@@ -436,9 +436,12 @@ namespace CoreMedia {
 		// any new entries here might need new entries in the CMMediaSubType enum as well
 	}
 
+	/// <summary>Enumerates the text format types.</summary>
 	[MacCatalyst (13, 1)]
 	public enum CMTextFormatType : uint {
+		/// <summary>QuickTime text.</summary>
 		QTText = 0x74657874, // 'text'
+		/// <summary>3GPP timed text.</summary>
 		Text3G = 0x74783367, // 'tx3g'
 
 		// any new entries here might need new entries in the CMMediaSubType enum as well

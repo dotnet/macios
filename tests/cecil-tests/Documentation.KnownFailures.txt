@@ -1511,8 +1511,6 @@ F:CoreLocationUI.CLLocationButtonLabel.ShareCurrentLocation
 F:CoreLocationUI.CLLocationButtonLabel.ShareMyCurrentLocation
 F:CoreMedia.CMMediaType.TaggedBufferGroup
 F:CoreMedia.CMMuxedStreamType.EmbeddedDeviceScreenRecording
-F:CoreMedia.CMTextFormatType.QTText
-F:CoreMedia.CMTextFormatType.Text3G
 F:CoreMedia.CMVideoCodecType.AppleProRes4444XQ
 F:CoreMedia.CMVideoCodecType.AppleProResRaw
 F:CoreMedia.CMVideoCodecType.AppleProResRawHQ
@@ -54566,7 +54564,6 @@ T:CoreMedia.CMFormatDescriptionPixelAspectRatio
 T:CoreMedia.CMFormatDescriptionPixelAspectRatioKeys
 T:CoreMedia.CMHevcTemporalLevelInfoSettings
 T:CoreMedia.CMMetadataFormatDescription
-T:CoreMedia.CMTextFormatType
 T:CoreMedia.LensStabilizationStatus
 T:CoreMidi.Midi2DeviceInfo
 T:CoreMidi.Midi2DeviceManufacturer

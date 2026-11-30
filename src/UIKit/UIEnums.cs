@@ -4734,12 +4734,17 @@ namespace UIKit {
 		Large,
 	}
 
+	/// <summary>Enumerates the alignments of the title of a button configuration.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum UIButtonConfigurationTitleAlignment : long {
+		/// <summary>The system picks the alignment.</summary>
 		Automatic,
+		/// <summary>The title is aligned to the leading edge.</summary>
 		Leading,
+		/// <summary>The title is centered.</summary>
 		Center,
+		/// <summary>The title is aligned to the trailing edge.</summary>
 		Trailing,
 	}
 

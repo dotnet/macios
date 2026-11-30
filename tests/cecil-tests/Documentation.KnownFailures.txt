@@ -6050,10 +6050,6 @@ F:UIKit.UIBlurEffectStyle.SystemThinMaterialLight
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterial
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialDark
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialLight
-F:UIKit.UIButtonConfigurationTitleAlignment.Automatic
-F:UIKit.UIButtonConfigurationTitleAlignment.Center
-F:UIKit.UIButtonConfigurationTitleAlignment.Leading
-F:UIKit.UIButtonConfigurationTitleAlignment.Trailing
 F:UIKit.UIButtonRole.Cancel
 F:UIKit.UIButtonRole.Destructive
 F:UIKit.UIButtonRole.Normal
@@ -58461,7 +58457,6 @@ T:UIKit.UIBezierPath
 T:UIKit.UIBlurEffect
 T:UIKit.UIButton
 T:UIKit.UIButtonConfiguration
-T:UIKit.UIButtonConfigurationTitleAlignment
 T:UIKit.UIButtonConfigurationUpdateHandler
 T:UIKit.UIButtonPointerStyleProvider
 T:UIKit.UIButtonRole

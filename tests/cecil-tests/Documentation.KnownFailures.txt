@@ -4599,9 +4599,6 @@ F:Phase.PhaseSpatialPipelineFlags.EarlyReflections
 F:Phase.PhaseSpatialPipelineFlags.LateReverb
 F:Phase.PhaseUpdateMode.Automatic
 F:Phase.PhaseUpdateMode.Manual
-F:Photos.PHAssetAdjustmentsState.CameraAutoAdjusted
-F:Photos.PHAssetAdjustmentsState.None
-F:Photos.PHAssetAdjustmentsState.UserAdjusted
 F:Photos.PHAssetCollectionSubtype.SmartAlbumCinematic
 F:Photos.PHAssetCollectionSubtype.SmartAlbumRAW
 F:Photos.PHAssetCollectionSubtype.SmartAlbumScreenRecordings
@@ -56868,7 +56865,6 @@ T:Phase.PhaseStringMetaParameterDefinition
 T:Phase.PhaseSwitchNodeDefinition
 T:Phase.PhaseUpdateMode
 T:Photos.FigExifCustomRenderedValue
-T:Photos.PHAssetAdjustmentsState
 T:Photos.PHAssetExtendedMetadata
 T:Photos.PHAssetPlaybackStyle
 T:Photos.PHAssetPlaybackVariation

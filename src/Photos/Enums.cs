@@ -328,11 +328,15 @@ namespace Photos {
 		Raw = 1,
 	}
 
+	/// <summary>Enumerates how an asset has been adjusted.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum PHAssetAdjustmentsState : long {
+		/// <summary>The asset hasn't been adjusted.</summary>
 		None = 0,
+		/// <summary>The user adjusted the asset.</summary>
 		UserAdjusted = 2,
+		/// <summary>The camera automatically adjusted the asset.</summary>
 		CameraAutoAdjusted = 3,
 	}
 

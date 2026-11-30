@@ -6063,10 +6063,6 @@ F:UIKit.UIFocusHeading.First
 F:UIKit.UIFocusHeading.Last
 F:UIKit.UIFontTextStyle.ExtraLargeTitle
 F:UIKit.UIFontTextStyle.ExtraLargeTitle2
-F:UIKit.UIHingeStatus.Closed
-F:UIKit.UIHingeStatus.FullyOpen
-F:UIKit.UIHingeStatus.PartiallyOpen
-F:UIKit.UIHingeStatus.Unknown
 F:UIKit.UIImageDynamicRange.ConstrainedHigh
 F:UIKit.UIImageDynamicRange.High
 F:UIKit.UIImageDynamicRange.Standard
@@ -58496,7 +58492,6 @@ T:UIKit.UIHinge
 T:UIKit.UIHingeInteraction
 T:UIKit.UIHingeInteractionUpdate
 T:UIKit.UIHingeInteractionUpdateHandler
-T:UIKit.UIHingeStatus
 T:UIKit.UIHoverAutomaticEffect
 T:UIKit.UIHoverGestureRecognizer
 T:UIKit.UIHoverHighlightEffect

@@ -5136,12 +5136,17 @@ namespace UIKit {
 		VerticalPreferred = 2,
 	}
 
+	/// <summary>Enumerates the states of the hinge of a foldable device.</summary>
 	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 	[Native]
 	public enum UIHingeStatus : long {
+		/// <summary>The state isn't known.</summary>
 		Unknown = 0,
+		/// <summary>The hinge is closed.</summary>
 		Closed = 1,
+		/// <summary>The hinge is partially open.</summary>
 		PartiallyOpen = 2,
+		/// <summary>The hinge is fully open.</summary>
 		FullyOpen = 3,
 	}
 

@@ -2704,19 +2704,28 @@ namespace Intents {
 		Subscribed,
 	}
 
+	/// <summary>Enumerates the reasons why a media item can't be played by a play-media intent.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INPlayMediaMediaItemUnsupportedReason : long {
+		/// <summary>The user must sign in first.</summary>
 		LoginRequired = 1,
+		/// <summary>A subscription is required.</summary>
 		SubscriptionRequired,
+		/// <summary>The media type isn't supported.</summary>
 		UnsupportedMediaType,
+		/// <summary>The device's explicit content settings don't allow this item.</summary>
 		ExplicitContentSettings,
+		/// <summary>The cellular data settings don't allow this item.</summary>
 		CellularDataSettings,
+		/// <summary>The item is restricted content.</summary>
 		RestrictedContent,
+		/// <summary>The service is unavailable.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		ServiceUnavailable,
+		/// <summary>The item isn't available in the user's region.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		RegionRestriction,

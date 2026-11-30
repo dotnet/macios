@@ -2382,8 +2382,6 @@ F:FileProvider.NSFileProviderError.VersionNoLongerAvailable
 F:FileProvider.NSFileProviderError.VersionOutOfDate
 F:FileProvider.NSFileProviderItemCapabilities.Evicting
 F:FileProvider.NSFileProviderItemCapabilities.ExcludingFromSync
-F:FileProvider.NSFileProviderKnownFolders.Desktop
-F:FileProvider.NSFileProviderKnownFolders.Documents
 F:FileProvider.NSFileProviderManagerDisconnectionOptions.None
 F:FileProvider.NSFileProviderManagerDisconnectionOptions.Temporary
 F:FileProvider.NSFileProviderMaterializationFlags.KnownSparseRanges
@@ -54466,7 +54464,6 @@ T:FileProvider.NSFileProviderItemVersion
 T:FileProvider.NSFileProviderKnownFolderLocation
 T:FileProvider.NSFileProviderKnownFolderLocationCallback
 T:FileProvider.NSFileProviderKnownFolderLocations
-T:FileProvider.NSFileProviderKnownFolders
 T:FileProvider.NSFileProviderManager_Diagnostics
 T:FileProvider.NSFileProviderManager_ExternalDomain
 T:FileProvider.NSFileProviderManager_KnownFolders

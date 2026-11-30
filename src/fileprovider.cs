@@ -1672,10 +1672,13 @@ namespace FileProvider {
 		NSProgress FetchPartialContents (string itemIdentifier, NSFileProviderItemVersion requestedVersion, NSFileProviderRequest request, NSRange requestedRange, nuint alignment, NSFileProviderFetchContentsOptions options, NSFileProviderPartialContentFetchingCompletionHandler completionHandler);
 	}
 
+	/// <summary>Enumerates the known folders a file provider can sync.</summary>
 	[NoTV, iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 	[Native]
 	public enum NSFileProviderKnownFolders : ulong {
+		/// <summary>The Desktop folder.</summary>
 		Desktop = 1 << 0,
+		/// <summary>The Documents folder.</summary>
 		Documents = 1 << 1,
 	}
 

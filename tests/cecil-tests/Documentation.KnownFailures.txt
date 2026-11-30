@@ -6084,9 +6084,6 @@ F:UIKit.UISplitViewControllerDisplayMode.TwoDisplaceSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoOverSecondary
 F:UIKit.UIStatusBarStyle.DarkContent
 F:UIKit.UITableViewStyle.InsetGrouped
-F:UIKit.UITextMathExpressionCompletionType.Default
-F:UIKit.UITextMathExpressionCompletionType.No
-F:UIKit.UITextMathExpressionCompletionType.Yes
 F:UIKit.UITextSearchFoundTextStyle.Found
 F:UIKit.UITextSearchFoundTextStyle.Highlighted
 F:UIKit.UITextSearchFoundTextStyle.Normal
@@ -58187,7 +58184,6 @@ T:UIKit.UITextItem
 T:UIKit.UITextItemMenuConfiguration
 T:UIKit.UITextItemMenuPreview
 T:UIKit.UITextLoupeSession
-T:UIKit.UITextMathExpressionCompletionType
 T:UIKit.UITextPlaceholder
 T:UIKit.UITextPosition
 T:UIKit.UITextRange

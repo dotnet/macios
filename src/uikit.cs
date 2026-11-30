@@ -37455,11 +37455,15 @@ namespace UIKit {
 		SectionHeaders = 1 << 0,
 	}
 
+	/// <summary>Enumerates whether math expression completion is enabled for a text input.</summary>
 	[Native]
 	[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UITextMathExpressionCompletionType : long {
+		/// <summary>Uses the default behavior.</summary>
 		Default,
+		/// <summary>Math expression completion is disabled.</summary>
 		No,
+		/// <summary>Math expression completion is enabled.</summary>
 		Yes,
 	}
 

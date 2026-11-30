@@ -3770,8 +3770,6 @@ F:Intents.INPlaybackQueueLocation.Later
 F:Intents.INPlaybackQueueLocation.Next
 F:Intents.INPlaybackQueueLocation.Now
 F:Intents.INPlaybackQueueLocation.Unknown
-F:Intents.INPlayMediaPlaybackSpeedUnsupportedReason.AboveMaximum
-F:Intents.INPlayMediaPlaybackSpeedUnsupportedReason.BelowMinimum
 F:Intents.INRequestRideIntentResponseCode.FailureRequiringAppLaunchRideScheduledTooFar
 F:Intents.INReservationActionType.CheckIn
 F:Intents.INReservationActionType.Unknown
@@ -56388,7 +56386,6 @@ T:Intents.INPlayMediaIntent
 T:Intents.INPlayMediaIntentResponse
 T:Intents.INPlayMediaMediaItemResolutionResult
 T:Intents.INPlayMediaPlaybackSpeedResolutionResult
-T:Intents.INPlayMediaPlaybackSpeedUnsupportedReason
 T:Intents.INPreferences
 T:Intents.INRelevanceProvider
 T:Intents.INRelevantShortcut

@@ -2731,11 +2731,14 @@ namespace Intents {
 		RegionRestriction,
 	}
 
+	/// <summary>Enumerates the reasons why a playback speed can't be used by a play-media intent.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INPlayMediaPlaybackSpeedUnsupportedReason : long {
+		/// <summary>The speed is below the minimum.</summary>
 		BelowMinimum = 1,
+		/// <summary>The speed is above the maximum.</summary>
 		AboveMaximum,
 	}
 

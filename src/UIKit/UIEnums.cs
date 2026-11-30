@@ -4694,12 +4694,17 @@ namespace UIKit {
 		NewFromPasteboard,
 	}
 
+	/// <summary>Enumerates the states of a band selection interaction.</summary>
 	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum UIBandSelectionInteractionState : long {
+		/// <summary>The interaction might start.</summary>
 		Possible = 0,
+		/// <summary>The interaction has started.</summary>
 		Began,
+		/// <summary>The user is selecting items.</summary>
 		Selecting,
+		/// <summary>The interaction has ended.</summary>
 		Ended,
 	}
 

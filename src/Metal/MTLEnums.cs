@@ -2159,18 +2159,25 @@ namespace Metal {
 		NonOpaque = (1u << 3),
 	}
 
+	/// <summary>Enumerates how an acceleration structure will be used, so Metal can optimize it.</summary>
 	[iOS (14, 0), TV (16, 0)]
 	[MacCatalyst (14, 0)]
 	[Flags]
 	[Native]
 	public enum MTLAccelerationStructureUsage : ulong {
+		/// <summary>No specific usage. This is the default.</summary>
 		None = 0x0,
+		/// <summary>The structure can be refit after it's built.</summary>
 		Refit = (1uL << 0),
+		/// <summary>Prefers a faster build over faster ray intersection.</summary>
 		PreferFastBuild = (1uL << 1),
+		/// <summary>Allows larger limits on the number of geometries and instances.</summary>
 		[iOS (15, 0), MacCatalyst (15, 0), TV (16, 0)]
 		ExtendedLimits = (1uL << 2),
+		/// <summary>Prefers faster ray intersection over a faster build.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		PreferFastIntersection = (1uL << 4),
+		/// <summary>Prefers a smaller memory footprint, possibly at the cost of build or intersection performance.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		MinimizeMemory = (1uL << 5),
 	}

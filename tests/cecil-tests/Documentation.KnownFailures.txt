@@ -4217,12 +4217,6 @@ F:MessageUI.MFMailComposeControllerDeferredAction.None
 F:Metal.MTLAccelerationStructureSizes.AccelerationStructureSize
 F:Metal.MTLAccelerationStructureSizes.BuildScratchBufferSize
 F:Metal.MTLAccelerationStructureSizes.RefitScratchBufferSize
-F:Metal.MTLAccelerationStructureUsage.ExtendedLimits
-F:Metal.MTLAccelerationStructureUsage.MinimizeMemory
-F:Metal.MTLAccelerationStructureUsage.None
-F:Metal.MTLAccelerationStructureUsage.PreferFastBuild
-F:Metal.MTLAccelerationStructureUsage.PreferFastIntersection
-F:Metal.MTLAccelerationStructureUsage.Refit
 F:Metal.MTLArgumentType.InstanceAccelerationStructure
 F:Metal.MTLArgumentType.IntersectionFunctionTable
 F:Metal.MTLArgumentType.PrimitiveAccelerationStructure
@@ -56892,7 +56886,6 @@ T:Metal.MTLAccelerationStructurePassSampleBufferAttachmentDescriptor
 T:Metal.MTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray
 T:Metal.MTLAccelerationStructureSizes
 T:Metal.MTLAccelerationStructureTriangleGeometryDescriptor
-T:Metal.MTLAccelerationStructureUsage
 T:Metal.MTLArchitecture
 T:Metal.MTLAttribute
 T:Metal.MTLAttributeDescriptor

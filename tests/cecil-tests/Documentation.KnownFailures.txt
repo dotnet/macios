@@ -1797,18 +1797,6 @@ F:CoreGraphics.RMatrix3.M23
 F:CoreGraphics.RMatrix3.M31
 F:CoreGraphics.RMatrix3.M32
 F:CoreGraphics.RMatrix3.M33
-F:CoreHaptics.CHHapticDynamicParameterId.AudioAttackTimeControl
-F:CoreHaptics.CHHapticDynamicParameterId.AudioBrightnessControl
-F:CoreHaptics.CHHapticDynamicParameterId.AudioDecayTimeControl
-F:CoreHaptics.CHHapticDynamicParameterId.AudioPanControl
-F:CoreHaptics.CHHapticDynamicParameterId.AudioPitchControl
-F:CoreHaptics.CHHapticDynamicParameterId.AudioReleaseTimeControl
-F:CoreHaptics.CHHapticDynamicParameterId.AudioVolumeControl
-F:CoreHaptics.CHHapticDynamicParameterId.HapticAttackTimeControl
-F:CoreHaptics.CHHapticDynamicParameterId.HapticDecayTimeControl
-F:CoreHaptics.CHHapticDynamicParameterId.HapticIntensityControl
-F:CoreHaptics.CHHapticDynamicParameterId.HapticReleaseTimeControl
-F:CoreHaptics.CHHapticDynamicParameterId.HapticSharpnessControl
 F:CoreHaptics.CHHapticEngineFinishedAction.LeaveEngineRunning
 F:CoreHaptics.CHHapticEngineFinishedAction.StopEngine
 F:CoreHaptics.CHHapticEngineStoppedReason.ApplicationSuspended
@@ -54085,7 +54073,6 @@ T:CoreGraphics.NVector4i
 T:CoreGraphics.RMatrix3
 T:CoreHaptics.CHHapticAudioResourceDefinition
 T:CoreHaptics.CHHapticDynamicParameter
-T:CoreHaptics.CHHapticDynamicParameterId
 T:CoreHaptics.CHHapticEngine
 T:CoreHaptics.CHHapticEngineFinishedAction
 T:CoreHaptics.CHHapticEngineStoppedReason

@@ -45,42 +45,55 @@ namespace CoreHaptics {
 		AudioBrightness,
 	}
 
+	/// <summary>Enumerates the identifiers of parameters that can change while a haptic pattern plays.</summary>
 	[TV (14, 0)]
 	[MacCatalyst (13, 1)]
 	public enum CHHapticDynamicParameterId {
+		/// <summary>Scales the intensity of haptic events.</summary>
 		[Field ("CHHapticDynamicParameterIDHapticIntensityControl")]
 		HapticIntensityControl,
 
+		/// <summary>Scales the sharpness of haptic events.</summary>
 		[Field ("CHHapticDynamicParameterIDHapticSharpnessControl")]
 		HapticSharpnessControl,
 
+		/// <summary>Scales the attack time of haptic events.</summary>
 		[Field ("CHHapticDynamicParameterIDHapticAttackTimeControl")]
 		HapticAttackTimeControl,
 
+		/// <summary>Scales the decay time of haptic events.</summary>
 		[Field ("CHHapticDynamicParameterIDHapticDecayTimeControl")]
 		HapticDecayTimeControl,
 
+		/// <summary>Scales the release time of haptic events.</summary>
 		[Field ("CHHapticDynamicParameterIDHapticReleaseTimeControl")]
 		HapticReleaseTimeControl,
 
+		/// <summary>Scales the volume of audio events.</summary>
 		[Field ("CHHapticDynamicParameterIDAudioVolumeControl")]
 		AudioVolumeControl,
 
+		/// <summary>Changes the pan of audio events.</summary>
 		[Field ("CHHapticDynamicParameterIDAudioPanControl")]
 		AudioPanControl,
 
+		/// <summary>Scales the brightness of audio events.</summary>
 		[Field ("CHHapticDynamicParameterIDAudioBrightnessControl")]
 		AudioBrightnessControl,
 
+		/// <summary>Changes the pitch of audio events.</summary>
 		[Field ("CHHapticDynamicParameterIDAudioPitchControl")]
 		AudioPitchControl,
 
+		/// <summary>Scales the attack time of audio events.</summary>
 		[Field ("CHHapticDynamicParameterIDAudioAttackTimeControl")]
 		AudioAttackTimeControl,
 
+		/// <summary>Scales the decay time of audio events.</summary>
 		[Field ("CHHapticDynamicParameterIDAudioDecayTimeControl")]
 		AudioDecayTimeControl,
 
+		/// <summary>Scales the release time of audio events.</summary>
 		[Field ("CHHapticDynamicParameterIDAudioReleaseTimeControl")]
 		AudioReleaseTimeControl,
 	}

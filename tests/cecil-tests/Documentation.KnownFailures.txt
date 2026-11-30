@@ -6063,10 +6063,6 @@ F:UIKit.UIFocusHeading.First
 F:UIKit.UIFocusHeading.Last
 F:UIKit.UIFontTextStyle.ExtraLargeTitle
 F:UIKit.UIFontTextStyle.ExtraLargeTitle2
-F:UIKit.UIImageDynamicRange.ConstrainedHigh
-F:UIKit.UIImageDynamicRange.High
-F:UIKit.UIImageDynamicRange.Standard
-F:UIKit.UIImageDynamicRange.Unspecified
 F:UIKit.UIImageSymbolColorRenderingMode.Automatic
 F:UIKit.UIImageSymbolColorRenderingMode.Flat
 F:UIKit.UIImageSymbolColorRenderingMode.Gradient
@@ -58500,7 +58496,6 @@ T:UIKit.UIHoverStyle
 T:UIKit.UIImage
 T:UIKit.UIImageAsset
 T:UIKit.UIImageConfiguration
-T:UIKit.UIImageDynamicRange
 T:UIKit.UIImageReader
 T:UIKit.UIImageReaderConfiguration
 T:UIKit.UIImageResizingModeExtensions

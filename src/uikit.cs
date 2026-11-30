@@ -35882,12 +35882,17 @@ namespace UIKit {
 		Continuous,
 	}
 
+	/// <summary>Enumerates the dynamic ranges of an image.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum UIImageDynamicRange : long {
+		/// <summary>The dynamic range isn't specified.</summary>
 		Unspecified = -1,
+		/// <summary>Standard dynamic range.</summary>
 		Standard = 0,
+		/// <summary>High dynamic range, constrained to a limited amount of headroom.</summary>
 		ConstrainedHigh = 1,
+		/// <summary>High dynamic range.</summary>
 		High = 2,
 	}
 

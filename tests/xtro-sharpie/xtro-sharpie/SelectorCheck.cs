@@ -397,7 +397,7 @@ namespace Extrospection {
 				// we inlined this protocol in UIResponder but Apple has it on NSObject
 				return "UIResponder";
 			default:
-				return Helpers.GetManagedName (category.ClassInterface.Name);
+				return category.ClassInterface.Name;
 			}
 		}
 

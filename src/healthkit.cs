@@ -105,11 +105,14 @@ namespace HealthKit {
 		Active,
 	}
 
+	/// <summary>Enumerates the ways the Move ring of the user's activity summary is measured.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HKActivityMoveMode : long {
+		/// <summary>The Move ring is based on active energy burned.</summary>
 		ActiveEnergy = 1,
+		/// <summary>The Move ring is based on Apple Move Time.</summary>
 		AppleMoveTime = 2,
 	}
 

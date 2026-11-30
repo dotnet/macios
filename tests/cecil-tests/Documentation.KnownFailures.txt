@@ -3121,8 +3121,6 @@ F:GameKit.GKPeerConnectionState.ConnectedRelay
 F:GameKit.GKReleaseState.Prereleased
 F:GameKit.GKReleaseState.Released
 F:GameKit.GKReleaseState.Unknown
-F:HealthKit.HKActivityMoveMode.ActiveEnergy
-F:HealthKit.HKActivityMoveMode.AppleMoveTime
 F:HealthKit.HKAppleEcgAlgorithmVersion.Version1
 F:HealthKit.HKAppleEcgAlgorithmVersion.Version2
 F:HealthKit.HKAppleSleepingBreathingDisturbancesClassification.Elevated
@@ -55924,7 +55922,6 @@ T:GameplayKit.SKNode_GameplayKit
 T:GameSave.GSSyncedDirectory
 T:GameSave.GSSyncedDirectoryState
 T:GameSave.GSSyncedDirectoryVersion
-T:HealthKit.HKActivityMoveMode
 T:HealthKit.HKActivityMoveModeObject
 T:HealthKit.HKAnchoredObjectUpdateHandler
 T:HealthKit.HKAppleEcgAlgorithmVersion

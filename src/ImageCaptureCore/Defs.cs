@@ -69,55 +69,104 @@ namespace ImageCaptureCore {
 		Object = -21450,
 	}
 
+	/// <summary>Enumerates the result codes returned by Image Capture operations.</summary>
 	[Native]
 	public enum ICReturnCode : long {
+		/// <summary>The operation succeeded.</summary>
 		Success = 0,
+		/// <summary>A parameter was invalid.</summary>
 		InvalidParam = -9922,
+		/// <summary>Communication with the device timed out.</summary>
 		CommunicationTimedOut = -9923,
+		/// <summary>The scan was canceled.</summary>
 		ScanOperationCanceled = -9924,
+		/// <summary>The scanner is in use by a local user.</summary>
 		ScannerInUseByLocalUser = -9925,
+		/// <summary>The scanner is in use by a remote user.</summary>
 		ScannerInUseByRemoteUser = -9926,
+		/// <summary>The device couldn't open a session.</summary>
 		DeviceFailedToOpenSession = -9927,
+		/// <summary>The device couldn't close the session.</summary>
 		DeviceFailedToCloseSession = -9928,
+		/// <summary>The scanner couldn't select the functional unit.</summary>
 		ScannerFailedToSelectFunctionalUnit = -9929,
+		/// <summary>The scanner couldn't complete the overview scan.</summary>
 		ScannerFailedToCompleteOverviewScan = -9930,
+		/// <summary>The scanner couldn't complete the scan.</summary>
 		ScannerFailedToCompleteScan = -9931,
+		/// <summary>The scanner sent unrequested status information.</summary>
 		ReceivedUnsolicitedScannerStatusInfo = -9932,
+		/// <summary>The scanner sent unrequested error information.</summary>
 		ReceivedUnsolicitedScannerErrorInfo = -9933,
+		/// <summary>The download failed.</summary>
 		DownloadFailed = -9934,
+		/// <summary>The upload failed.</summary>
 		UploadFailed = -9935,
+		/// <summary>The pass-through command couldn't be completed.</summary>
 		FailedToCompletePassThroughCommand = -9936,
+		/// <summary>The download was canceled.</summary>
 		DownloadCanceled = -9937,
+		/// <summary>Tethered capture couldn't be enabled.</summary>
 		FailedToEnableTethering = -9938,
+		/// <summary>Tethered capture couldn't be disabled.</summary>
 		FailedToDisableTethering = -9939,
+		/// <summary>The request to send a message to the device couldn't be completed.</summary>
 		FailedToCompleteSendMessageRequest = -9940,
+		/// <summary>Deleting the files failed.</summary>
 		DeleteFilesFailed = -9941,
+		/// <summary>Deleting the files was canceled.</summary>
 		DeleteFilesCanceled = -9942,
+		/// <summary>The device is locked with a passcode.</summary>
 		DeviceIsPasscodeLocked = -9943,
+		/// <summary>The device couldn't take a picture.</summary>
 		DeviceFailedToTakePicture = -9944,
+		/// <summary>The software required by the device isn't installed.</summary>
 		DeviceSoftwareNotInstalled = -9945,
+		/// <summary>The software required by the device is being installed.</summary>
 		DeviceSoftwareIsBeingInstalled = -9946,
+		/// <summary>Installing the software required by the device completed.</summary>
 		DeviceSoftwareInstallationCompleted = -9947,
+		/// <summary>Installing the software required by the device was canceled.</summary>
 		DeviceSoftwareInstallationCanceled = -9948,
+		/// <summary>Installing the software required by the device failed.</summary>
 		DeviceSoftwareInstallationFailed = -9949,
+		/// <summary>The software required by the device isn't available.</summary>
 		DeviceSoftwareNotAvailable = -9950,
+		/// <summary>The device couldn't be paired.</summary>
 		DeviceCouldNotPair = -9951,
+		/// <summary>The device couldn't be unpaired.</summary>
 		DeviceCouldNotUnpair = -9952,
+		/// <summary>The device needs credentials.</summary>
 		DeviceNeedsCredentials = -9953,
+		/// <summary>The device is busy enumerating its contents.</summary>
 		DeviceIsBusyEnumerating = -9954,
+		/// <summary>A command sent to the device failed.</summary>
 		DeviceCommandGeneralFailure = -9955,
+		/// <summary>The device couldn't complete the transfer.</summary>
 		DeviceFailedToCompleteTransfer = -9956,
+		/// <summary>The device couldn't send data.</summary>
 		DeviceFailedToSendData = -9957,
+		/// <summary>The device has no open session.</summary>
 		SessionNotOpened = -9958,
+		/// <summary>The thumbnail isn't available.</summary>
 		ThumbnailNotAvailable = ICReturnCodeOffset.Thumbnail,
+		/// <summary>The thumbnail is already being fetched.</summary>
 		ThumbnailAlreadyFetching = ICReturnCodeOffset.Thumbnail - 1,
+		/// <summary>Fetching the thumbnail was canceled.</summary>
 		ThumbnailCanceled = ICReturnCodeOffset.Thumbnail - 2,
+		/// <summary>The thumbnail is invalid.</summary>
 		ThumbnailInvalid = ICReturnCodeOffset.Thumbnail - 3,
+		/// <summary>The device was ejected.</summary>
 		ErrorDeviceEjected = ICReturnCodeOffset.System,
+		/// <summary>The metadata isn't available.</summary>
 		MetadataNotAvailable = ICReturnCodeOffset.Metadata,
+		/// <summary>The metadata is already being fetched.</summary>
 		MetadataAlreadyFetching = ICReturnCodeOffset.Metadata - 1,
+		/// <summary>Fetching the metadata was canceled.</summary>
 		MetadataCanceled = ICReturnCodeOffset.Metadata - 2,
+		/// <summary>The metadata is invalid.</summary>
 		MetadataInvalid = ICReturnCodeOffset.Metadata - 3,
+		/// <summary>Several errors occurred; the details are in an error dictionary.</summary>
 		MultiErrorDictionary = -30000,
 	}
 

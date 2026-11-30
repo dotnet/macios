@@ -962,8 +962,10 @@ namespace VideoToolbox {
 		CMFormatDescriptionLogTransferFunction LogTransferFunction { get; set; }
 	}
 
+	/// <summary>Enumerates the lens algorithms used in camera calibration data.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum VTCameraCalibrationLensAlgorithmKind {
+		/// <summary>A parametric lens model.</summary>
 		[Field ("kVTCameraCalibrationLensAlgorithmKind_ParametricLens")]
 		ParametricLens,
 	}

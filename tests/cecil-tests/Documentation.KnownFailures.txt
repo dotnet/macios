@@ -1793,11 +1793,6 @@ F:CoreMedia.CMVideoCodecType.DolbyVisionHevc
 F:CoreMedia.CMVideoCodecType.HevcWithAlpha
 F:CoreMedia.CMVideoCodecType.JPEG_XL
 F:CoreMedia.CMVideoCodecType.VP9
-F:CoreMidi.MidiCIProcessInquiryMessageType.EndOfMidiMessageReport
-F:CoreMidi.MidiCIProcessInquiryMessageType.InquiryMidiMessageReport
-F:CoreMidi.MidiCIProcessInquiryMessageType.InquiryProcessInquiryCapabilities
-F:CoreMidi.MidiCIProcessInquiryMessageType.ReplyToMidiMessageReport
-F:CoreMidi.MidiCIProcessInquiryMessageType.ReplyToProcessInquiryCapabilities
 F:CoreMidi.MidiCIProfileIdManufacturerSpecific.Info1
 F:CoreMidi.MidiCIProfileIdManufacturerSpecific.Info2
 F:CoreMidi.MidiCIProfileIdManufacturerSpecific.SysExId1
@@ -54693,7 +54688,6 @@ T:CoreMidi.MidiCIDeviceManagerDictionaryKey
 T:CoreMidi.MidiCIDiscoveredNode
 T:CoreMidi.MidiCIDiscoveryManager
 T:CoreMidi.MidiCIDiscoveryResponseDelegate
-T:CoreMidi.MidiCIProcessInquiryMessageType
 T:CoreMidi.MidiCIProfile
 T:CoreMidi.MidiCIProfileChangedHandler
 T:CoreMidi.MidiCIProfileId

@@ -291,13 +291,19 @@ namespace CoreMidi {
 		Notify = 0x3F,
 	}
 
+	/// <summary>Enumerates the MIDI-CI process inquiry message types.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDICIProcessInquiryMessageType")]
 	public enum MidiCIProcessInquiryMessageType : byte /* MIDIUInteger7 = typedef UInt8 MIDIUInteger7;   //! 7  bits usable; allowed values 0x0~0x7F */ {
+		/// <summary>A message that asks which process inquiry capabilities a device has.</summary>
 		InquiryProcessInquiryCapabilities = 0x40,
+		/// <summary>A reply to a process inquiry capabilities message.</summary>
 		ReplyToProcessInquiryCapabilities = 0x41,
+		/// <summary>A message that asks for a report of the current MIDI messages.</summary>
 		InquiryMidiMessageReport = 0x42,
+		/// <summary>A reply to a MIDI message report inquiry.</summary>
 		ReplyToMidiMessageReport = 0x43,
+		/// <summary>A message that marks the end of a MIDI message report.</summary>
 		EndOfMidiMessageReport = 0x44,
 	}
 

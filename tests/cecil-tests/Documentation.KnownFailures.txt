@@ -2773,9 +2773,6 @@ F:Foundation.NSNumberFormatterStyle.OrdinalStyle
 F:Foundation.NSOrderedCollectionDifferenceCalculationOptions.InferMoves
 F:Foundation.NSOrderedCollectionDifferenceCalculationOptions.OmitInsertedObjects
 F:Foundation.NSOrderedCollectionDifferenceCalculationOptions.OmitRemovedObjects
-F:Foundation.NSPresentationIntentTableColumnAlignment.Center
-F:Foundation.NSPresentationIntentTableColumnAlignment.Left
-F:Foundation.NSPresentationIntentTableColumnAlignment.Right
 F:Foundation.NSRegularExpressionOptions.UseUnixLineSeparators
 F:Foundation.NSRelativeDateTimeFormatterStyle.Named
 F:Foundation.NSRelativeDateTimeFormatterStyle.Numeric
@@ -55227,7 +55224,6 @@ T:Foundation.NSPortMessage
 T:Foundation.NSPortNameServer
 T:Foundation.NSPredicate
 T:Foundation.NSPresentationIntent
-T:Foundation.NSPresentationIntentTableColumnAlignment
 T:Foundation.NSProcessInfo
 T:Foundation.NSProcessInfo_NSUserInformation
 T:Foundation.NSProcessInfoThermalState

@@ -481,11 +481,15 @@ namespace Foundation {
 		TableCell,
 	}
 
+	/// <summary>Enumerates the alignment of the content of a table column.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSPresentationIntentTableColumnAlignment : long {
+		/// <summary>Content is aligned to the left.</summary>
 		Left,
+		/// <summary>Content is centered.</summary>
 		Center,
+		/// <summary>Content is aligned to the right.</summary>
 		Right,
 	}
 

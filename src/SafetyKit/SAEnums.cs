@@ -48,13 +48,18 @@ namespace SafetyKit {
 		Failed,
 	}
 
+	/// <summary>Enumerates the errors that SafetyKit can report.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), NoTV]
 	[ErrorDomain ("SAErrorDomain")]
 	[Native]
 	public enum SAErrorCode : long {
+		/// <summary>The app is not authorized to perform the requested operation.</summary>
 		NotAuthorized = 1,
+		/// <summary>The API is restricted on this device at the current time.</summary>
 		NotAllowed,
+		/// <summary>An invalid argument was passed to the API.</summary>
 		InvalidArgument,
+		/// <summary>The requested operation failed. Retrying may succeed.</summary>
 		OperationFailed,
 	}
 }

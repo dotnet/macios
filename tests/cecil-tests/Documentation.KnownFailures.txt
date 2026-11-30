@@ -5384,10 +5384,6 @@ F:QuickLookThumbnailing.QLThumbnailGenerationRequestRepresentationTypes.Thumbnai
 F:QuickLookThumbnailing.QLThumbnailRepresentationType.Icon
 F:QuickLookThumbnailing.QLThumbnailRepresentationType.LowQualityThumbnail
 F:QuickLookThumbnailing.QLThumbnailRepresentationType.Thumbnail
-F:SafetyKit.SAErrorCode.InvalidArgument
-F:SafetyKit.SAErrorCode.NotAllowed
-F:SafetyKit.SAErrorCode.NotAuthorized
-F:SafetyKit.SAErrorCode.OperationFailed
 F:ScreenCaptureKit.SCCaptureDynamicRange.HdrCanonicalDisplay
 F:ScreenCaptureKit.SCCaptureDynamicRange.HdrLocalDisplay
 F:ScreenCaptureKit.SCCaptureDynamicRange.Sdr
@@ -58049,7 +58045,6 @@ T:SafetyKit.SACrashDetectionManager
 T:SafetyKit.SACrashDetectionManagerRequestAuthorizationCompletionHandler
 T:SafetyKit.SAEmergencyResponseManager
 T:SafetyKit.SAEmergencyResponseManagerDialVoiceCallCompletionHandler
-T:SafetyKit.SAErrorCode
 T:SceneKit.SCNAccelerationConstraint
 T:SceneKit.SCNAnimation
 T:SceneKit.SCNAnimationDidStartHandler

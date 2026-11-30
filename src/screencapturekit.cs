@@ -133,16 +133,23 @@ namespace ScreenCaptureKit {
 		MissingBackgroundMode = -3824,
 	}
 
+	/// <summary>Enumerates the status of a captured frame.</summary>
 	[UnsupportedSimulator ("ios")]
 	[UnsupportedSimulator ("tvos")]
 	[iOS (27, 0), TV (27, 0), MacCatalyst (18, 2)]
 	[Native]
 	enum SCFrameStatus : long {
+		/// <summary>The frame has new, complete content.</summary>
 		Complete,
+		/// <summary>The content didn't change, so there's no new frame.</summary>
 		Idle,
+		/// <summary>The frame is blank.</summary>
 		Blank,
+		/// <summary>The stream is suspended.</summary>
 		Suspended,
+		/// <summary>The first frame after the stream started.</summary>
 		Started,
+		/// <summary>The stream stopped.</summary>
 		Stopped,
 	}
 

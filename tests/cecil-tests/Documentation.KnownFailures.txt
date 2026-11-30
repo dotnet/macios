@@ -4738,12 +4738,6 @@ F:SafetyKit.SAErrorCode.InvalidArgument
 F:SafetyKit.SAErrorCode.NotAllowed
 F:SafetyKit.SAErrorCode.NotAuthorized
 F:SafetyKit.SAErrorCode.OperationFailed
-F:ScreenCaptureKit.SCFrameStatus.Blank
-F:ScreenCaptureKit.SCFrameStatus.Complete
-F:ScreenCaptureKit.SCFrameStatus.Idle
-F:ScreenCaptureKit.SCFrameStatus.Started
-F:ScreenCaptureKit.SCFrameStatus.Stopped
-F:ScreenCaptureKit.SCFrameStatus.Suspended
 F:ScreenCaptureKit.SCPresenterOverlayAlertSetting.Always
 F:ScreenCaptureKit.SCPresenterOverlayAlertSetting.Never
 F:ScreenCaptureKit.SCPresenterOverlayAlertSetting.System
@@ -57105,7 +57099,6 @@ T:ScreenCaptureKit.SCContentFilter
 T:ScreenCaptureKit.SCContentSharingPicker
 T:ScreenCaptureKit.SCContentSharingPickerConfiguration
 T:ScreenCaptureKit.SCDisplay
-T:ScreenCaptureKit.SCFrameStatus
 T:ScreenCaptureKit.SCPresenterOverlayAlertSetting
 T:ScreenCaptureKit.SCRecordingEditor
 T:ScreenCaptureKit.SCRecordingEditorMode

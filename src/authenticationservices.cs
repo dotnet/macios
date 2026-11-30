@@ -817,11 +817,15 @@ namespace AuthenticationServices {
 		DynamicOpenId = 4,
 	}
 
+	/// <summary>Enumerates the age ranges of a user.</summary>
 	[TV (17, 4), Mac (14, 4), iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum ASUserAgeRange : long {
+		/// <summary>The age range is unknown.</summary>
 		Unknown,
+		/// <summary>The user is a child.</summary>
 		Child,
+		/// <summary>The user isn't a child.</summary>
 		NotChild,
 	}
 

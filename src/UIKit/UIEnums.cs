@@ -4944,13 +4944,18 @@ namespace UIKit {
 		MoneyAmount,
 	}
 
+	/// <summary>Enumerates how a scene joins a collection of scenes.</summary>
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[NoTV, NoiOS]
 	[Native]
 	public enum UISceneCollectionJoinBehavior : long {
+		/// <summary>The system picks the behavior.</summary>
 		Automatic,
+		/// <summary>The scene prefers to join the collection.</summary>
 		Preferred,
+		/// <summary>The scene can't join the collection.</summary>
 		Disallowed,
+		/// <summary>The scene prefers to join the collection, but isn't activated.</summary>
 		PreferredWithoutActivating,
 	}
 

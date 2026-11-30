@@ -6074,10 +6074,6 @@ F:UIKit.UIPressType.PageDown
 F:UIKit.UIPressType.PageUp
 F:UIKit.UIPressType.TVRemoteFourColors
 F:UIKit.UIPressType.TVRemoteOneTwoThree
-F:UIKit.UISceneCollectionJoinBehavior.Automatic
-F:UIKit.UISceneCollectionJoinBehavior.Disallowed
-F:UIKit.UISceneCollectionJoinBehavior.Preferred
-F:UIKit.UISceneCollectionJoinBehavior.PreferredWithoutActivating
 F:UIKit.UISceneErrorCode.GeometryRequestDenied
 F:UIKit.UISceneErrorCode.GeometryRequestUnsupported
 F:UIKit.UISceneErrorCode.MultipleScenesNotSupported
@@ -58222,7 +58218,6 @@ T:UIKit.UISceneAccessoryRegistration
 T:UIKit.UISceneActivationConditions
 T:UIKit.UISceneActivationRequestOptions
 T:UIKit.UISceneClosureConfirmation
-T:UIKit.UISceneCollectionJoinBehavior
 T:UIKit.UISceneConfiguration
 T:UIKit.UISceneConnectionOptions
 T:UIKit.UISceneDestructionCondition

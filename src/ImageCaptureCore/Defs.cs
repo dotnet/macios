@@ -469,9 +469,12 @@ namespace ImageCaptureCore {
 		Template = 3,
 	}
 
+	/// <summary>Enumerates how scanned data is transferred.</summary>
 	[Native]
 	public enum ICScannerTransferMode : ulong {
+		/// <summary>The scanned data is saved to a file.</summary>
 		FileBased = 0,
+		/// <summary>The scanned data is delivered in memory.</summary>
 		MemoryBased = 1,
 	}
 

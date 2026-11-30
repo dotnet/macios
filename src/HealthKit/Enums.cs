@@ -681,21 +681,23 @@ namespace HealthKit {
 		OpenWater,
 	}
 
+	/// <summary>Enumerates the swimming stroke styles.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKSwimmingStrokeStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The stroke style is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A mix of stroke styles.</summary>
 		Mixed,
-		/// <summary>To be added.</summary>
+		/// <summary>Freestyle.</summary>
 		Freestyle,
-		/// <summary>To be added.</summary>
+		/// <summary>Backstroke.</summary>
 		Backstroke,
-		/// <summary>To be added.</summary>
+		/// <summary>Breaststroke.</summary>
 		Breaststroke,
-		/// <summary>To be added.</summary>
+		/// <summary>Butterfly.</summary>
 		Butterfly,
+		/// <summary>Swimming with a kickboard.</summary>
 		[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 		Kickboard = 6,
 	}

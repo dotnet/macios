@@ -29,11 +29,15 @@ namespace Phase {
 		Paused = 2,
 	}
 
+	/// <summary>Enumerates the spatialization modes.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseSpatializationMode : long {
+		/// <summary>Choose the mode automatically.</summary>
 		Automatic = 0,
+		/// <summary>Always use binaural rendering.</summary>
 		AlwaysUseBinaural = 1,
+		/// <summary>Always use channel-based rendering.</summary>
 		AlwaysUseChannelBased = 2,
 	}
 

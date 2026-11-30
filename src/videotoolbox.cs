@@ -3623,10 +3623,13 @@ namespace VideoToolbox {
 		Revision1 = 1,
 	}
 
+	/// <summary>Enumerates the types of input of the super resolution scaler.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum VTSuperResolutionScalerConfigurationInputType : long {
+		/// <summary>The input is video.</summary>
 		Video = 1,
+		/// <summary>The input is a still image.</summary>
 		Image = 2,
 	}
 

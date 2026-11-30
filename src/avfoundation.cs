@@ -26256,10 +26256,13 @@ namespace AVFoundation {
 		string AdjustmentType { get; }
 	}
 
+	/// <summary>Enumerates the modes for injecting audio into the microphone stream.</summary>
 	[iOS (18, 2), TV (18, 2), Mac (15, 2), MacCatalyst (18, 2)]
 	[Native]
 	enum AVAudioSessionMicrophoneInjectionMode : long {
+		/// <summary>No audio is injected.</summary>
 		None = 0,
+		/// <summary>Spoken audio is injected into the microphone stream.</summary>
 		SpokenAudio = 1,
 	}
 

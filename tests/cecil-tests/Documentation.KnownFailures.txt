@@ -802,8 +802,6 @@ F:AVFoundation.AVAudioSessionCategoryOptions.FarFieldInput
 F:AVFoundation.AVAudioSessionCategoryOptions.OverrideMutedMicrophoneInterruption
 F:AVFoundation.AVAudioSessionErrorCode.ExpiredSession
 F:AVFoundation.AVAudioSessionErrorCode.SessionNotActive
-F:AVFoundation.AVAudioSessionMicrophoneInjectionMode.None
-F:AVFoundation.AVAudioSessionMicrophoneInjectionMode.SpokenAudio
 F:AVFoundation.AVAudioSessionMode.Default
 F:AVFoundation.AVAudioSessionMode.DualRoute
 F:AVFoundation.AVAudioSessionMode.GameChat
@@ -54100,7 +54098,6 @@ T:AVFoundation.AVAudioSessionCapability
 T:AVFoundation.AVAudioSessionDeactivationOptions
 T:AVFoundation.AVAudioSessionDeactivationSource
 T:AVFoundation.AVAudioSessionIOType
-T:AVFoundation.AVAudioSessionMicrophoneInjectionMode
 T:AVFoundation.AVAudioSessionMode
 T:AVFoundation.AVAudioSessionPortExtensionBluetoothMicrophone
 T:AVFoundation.AVAudioSessionPromptStyle

@@ -6069,9 +6069,6 @@ F:UIKit.UILayoutPriority.DragThatCannotResizeScene
 F:UIKit.UILayoutPriority.DragThatCanResizeScene
 F:UIKit.UILayoutPriority.SceneSizeStayPut
 F:UIKit.UIModalPresentationStyle.Automatic
-F:UIKit.UINavigationItemBackButtonDisplayMode.Default
-F:UIKit.UINavigationItemBackButtonDisplayMode.Generic
-F:UIKit.UINavigationItemBackButtonDisplayMode.Minimal
 F:UIKit.UINavigationItemLargeTitleDisplayMode.Inline
 F:UIKit.UINavigationItemSearchBarPlacement.Automatic
 F:UIKit.UINavigationItemSearchBarPlacement.Inline
@@ -58220,7 +58217,6 @@ T:UIKit.UINavigationBar
 T:UIKit.UINavigationBarAppearance
 T:UIKit.UINavigationController
 T:UIKit.UINavigationItem
-T:UIKit.UINavigationItemBackButtonDisplayMode
 T:UIKit.UINavigationItemSearchBarPlacement
 T:UIKit.UINavigationItemStyle
 T:UIKit.UINib

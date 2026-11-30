@@ -4986,12 +4986,16 @@ namespace UIKit {
 		Shadow,
 	}
 
+	/// <summary>Enumerates how the back button of a navigation item is displayed.</summary>
 	[NoTV, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum UINavigationItemBackButtonDisplayMode : long {
+		/// <summary>Shows the title of the previous item.</summary>
 		Default = 0,
+		/// <summary>Shows a generic title.</summary>
 		Generic = 1,
+		/// <summary>Shows only the chevron.</summary>
 		Minimal = 2,
 	}
 

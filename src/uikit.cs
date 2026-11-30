@@ -35817,10 +35817,13 @@ namespace UIKit {
 		Never,
 	}
 
+	/// <summary>Enumerates the alignments of a content unavailable view.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum UIContentUnavailableAlignment : long {
+		/// <summary>The content is centered.</summary>
 		Center,
+		/// <summary>The content uses its natural alignment.</summary>
 		Natural,
 	}
 

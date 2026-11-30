@@ -216,9 +216,11 @@ namespace HealthKit {
 		NearlyEveryDay,
 	}
 
+	/// <summary>Enumerates the ways sound is conducted to the ear during an audiogram test.</summary>
 	[MacCatalyst (18, 1), Mac (15, 1), iOS (18, 1)]
 	[Native]
 	public enum HKAudiogramConductionType : long {
+		/// <summary>The sound is conducted through the air.</summary>
 		Air = 0,
 	}
 

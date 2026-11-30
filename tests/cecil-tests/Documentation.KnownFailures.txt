@@ -3121,7 +3121,6 @@ F:GameKit.GKPeerConnectionState.ConnectedRelay
 F:GameKit.GKReleaseState.Prereleased
 F:GameKit.GKReleaseState.Released
 F:GameKit.GKReleaseState.Unknown
-F:HealthKit.HKAudiogramConductionType.Air
 F:HealthKit.HKAudiogramSensitivityTestSide.Left
 F:HealthKit.HKAudiogramSensitivityTestSide.Right
 F:HealthKit.HKCategoryTypeIdentifier.AbdominalCramps
@@ -55924,7 +55923,6 @@ T:HealthKit.HKAttachmentStore
 T:HealthKit.HKAttachmentStoreCompletionHandler
 T:HealthKit.HKAttachmentStoreDataHandler
 T:HealthKit.HKAttachmentStoreGetAttachmentCompletionHandler
-T:HealthKit.HKAudiogramConductionType
 T:HealthKit.HKAudiogramSample
 T:HealthKit.HKAudiogramSampleType
 T:HealthKit.HKAudiogramSensitivityPoint

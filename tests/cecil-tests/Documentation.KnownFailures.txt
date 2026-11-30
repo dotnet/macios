@@ -2363,8 +2363,6 @@ F:EventKit.EKErrorCode.NotificationSavedWithoutCollection
 F:EventKit.EKErrorCode.NotificationsCollectionFlagNotSet
 F:EventKit.EKErrorCode.ReminderAlarmContainsEmailOrUrl
 F:EventKit.EKErrorCode.SourceMismatch
-F:FileProvider.NSFileProviderDeleteItemOptions.None
-F:FileProvider.NSFileProviderDeleteItemOptions.Recursive
 F:FileProvider.NSFileProviderDomainRemovalMode.PreserveDirtyUserData
 F:FileProvider.NSFileProviderDomainRemovalMode.PreserveDownloadedUserData
 F:FileProvider.NSFileProviderDomainRemovalMode.RemoveAll
@@ -54481,7 +54479,6 @@ T:ExecutionPolicy.EPExecutionPolicy
 T:ExtensionKit.EXAppExtensionBrowserViewController
 T:ExtensionKit.EXHostViewController
 T:FileProvider.NSFileProviderCreateOrModifyItemCompletionHandler
-T:FileProvider.NSFileProviderDeleteItemOptions
 T:FileProvider.NSFileProviderDomainRemovalMode
 T:FileProvider.NSFileProviderDomainTestingModes
 T:FileProvider.NSFileProviderDomainVersion

@@ -1152,12 +1152,15 @@ namespace FileProvider {
 		DeletionConflicted = 2,
 	}
 
+	/// <summary>Enumerates the options for deleting an item.</summary>
 	[iOS (16, 0)]
 	[NoMacCatalyst]
 	[Native]
 	[Flags]
 	enum NSFileProviderDeleteItemOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0,
+		/// <summary>Deletes the item and all of its children.</summary>
 		Recursive = 1,
 	}
 

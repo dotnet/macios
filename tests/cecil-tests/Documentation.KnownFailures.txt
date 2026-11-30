@@ -2311,10 +2311,6 @@ F:Foundation.NSUrlSessionWebSocketCloseCode.UnsupportedData
 F:Foundation.NSUrlSessionWebSocketMessageType.Data
 F:Foundation.NSUrlSessionWebSocketMessageType.String
 F:Foundation.NSXpcConnectionOptions.Privileged
-F:FSKit.FSKernelCacheCoherencyType.NoCache
-F:FSKit.FSKernelCacheCoherencyType.ReadCache
-F:FSKit.FSKernelCacheCoherencyType.WriteBack
-F:FSKit.FSKernelCacheCoherencyType.WriteThrough
 F:FSKit.FSMatchResult.NotRecognized
 F:FSKit.FSMatchResult.Recognized
 F:FSKit.FSMatchResult.Usable
@@ -54955,7 +54951,6 @@ T:FSKit.FSItem
 T:FSKit.FSItemAttributes
 T:FSKit.FSItemGetAttributesRequest
 T:FSKit.FSItemSetAttributesRequest
-T:FSKit.FSKernelCacheCoherencyType
 T:FSKit.FSKitFunctions
 T:FSKit.FSListXattrsResult
 T:FSKit.FSLookupItemKoioResult

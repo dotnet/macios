@@ -1605,15 +1605,20 @@ namespace FSKit {
 		ReadWriteWithCache,
 	}
 
+	/// <summary>Enumerates the kinds of cache coherency the kernel uses for a file.</summary>
 #if !STABLE_FSKIT
 	[Experimental ("APL0002")]
 #endif
 	[Mac (27, 0)]
 	[Native]
 	public enum FSKernelCacheCoherencyType : long {
+		/// <summary>The kernel doesn't cache the data.</summary>
 		NoCache = 0,
+		/// <summary>The kernel caches data that is read.</summary>
 		ReadCache,
+		/// <summary>The kernel caches data, and writes changes to the file system immediately.</summary>
 		WriteThrough,
+		/// <summary>The kernel caches data, and writes changes to the file system later.</summary>
 		WriteBack,
 	}
 

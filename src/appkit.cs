@@ -16993,11 +16993,15 @@ namespace AppKit {
 		bool SendsSearchStringImmediately { get; set; }
 	}
 
+	/// <summary>Enumerates the roles of a segmented control.</summary>
 	[Mac (27, 0), NoMacCatalyst]
 	[Native]
 	public enum NSSegmentedControlRole : long {
+		/// <summary>The system picks the role.</summary>
 		Automatic = 0,
+		/// <summary>The segments act as tabs that switch between content.</summary>
 		Tabs = 1,
+		/// <summary>The segments select a value.</summary>
 		ValueSelection = 2,
 	}
 

@@ -2460,15 +2460,22 @@ namespace MetalPerformanceShadersGraph {
 		LocalFlatten4d,
 	}
 
+	/// <summary>Enumerates the rounding modes of nearest-neighbor resizing.</summary>
 	[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum MPSGraphResizeNearestRoundingMode : ulong {
+		/// <summary>Rounds to the nearest value; ties round up.</summary>
 		RoundPreferCeil = 0,
+		/// <summary>Rounds to the nearest value; ties round down.</summary>
 		RoundPreferFloor = 1,
+		/// <summary>Rounds up.</summary>
 		Ceil = 2,
+		/// <summary>Rounds down.</summary>
 		Floor = 3,
+		/// <summary>Rounds to the nearest value; ties round to the even value.</summary>
 		[iOS (16, 3), TV (16, 3), MacCatalyst (16, 3)]
 		RoundToEven = 4,
+		/// <summary>Rounds to the nearest value; ties round to the odd value.</summary>
 		[iOS (16, 3), TV (16, 3), MacCatalyst (16, 3)]
 		RoundToOdd = 5,
 	}

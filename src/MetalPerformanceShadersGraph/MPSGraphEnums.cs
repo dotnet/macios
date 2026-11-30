@@ -53,7 +53,7 @@ namespace MetalPerformanceShadersGraph {
 		Explicit = 0,
 		/// <summary>No padding is added.</summary>
 		Valid = 1,
-		/// <summary>Padding is added so the output size matches the input size, divided by the stride.</summary>
+		/// <summary>Padding is added so the output size is the input size divided by the stride, rounded up.</summary>
 		Same = 2,
 		/// <summary>The padding values are given explicitly, with an offset.</summary>
 		ExplicitOffset = 3,

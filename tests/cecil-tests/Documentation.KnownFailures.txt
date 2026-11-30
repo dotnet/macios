@@ -3754,12 +3754,6 @@ F:Intents.INCallRecordType.Ringing
 F:Intents.INCallRecordTypeOptions.InProgress
 F:Intents.INCallRecordTypeOptions.OnHold
 F:Intents.INCallRecordTypeOptions.Ringing
-F:Intents.INGetReservationDetailsIntentResponseCode.Failure
-F:Intents.INGetReservationDetailsIntentResponseCode.FailureRequiringAppLaunch
-F:Intents.INGetReservationDetailsIntentResponseCode.InProgress
-F:Intents.INGetReservationDetailsIntentResponseCode.Ready
-F:Intents.INGetReservationDetailsIntentResponseCode.Success
-F:Intents.INGetReservationDetailsIntentResponseCode.Unspecified
 F:Intents.INHangUpCallIntentResponseCode.Failure
 F:Intents.INHangUpCallIntentResponseCode.FailureNoCallToHangUp
 F:Intents.INHangUpCallIntentResponseCode.FailureRequiringAppLaunch
@@ -56410,7 +56404,6 @@ T:Intents.INFocusStatus
 T:Intents.INFocusStatusCenter
 T:Intents.INGetReservationDetailsIntent
 T:Intents.INGetReservationDetailsIntentResponse
-T:Intents.INGetReservationDetailsIntentResponseCode
 T:Intents.INHangUpCallIntent
 T:Intents.INHangUpCallIntentResponse
 T:Intents.INHangUpCallIntentResponseCode

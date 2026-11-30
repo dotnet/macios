@@ -2597,15 +2597,22 @@ namespace Intents {
 		InApp,
 	}
 
+	/// <summary>Enumerates the response codes for a get-reservation-details intent.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INGetReservationDetailsIntentResponseCode : long {
+		/// <summary>No response code was specified.</summary>
 		Unspecified = 0,
+		/// <summary>The intent is ready to be handled.</summary>
 		Ready,
+		/// <summary>The intent is being handled and is still in progress.</summary>
 		InProgress,
+		/// <summary>The intent was handled successfully.</summary>
 		Success,
+		/// <summary>The intent could not be handled.</summary>
 		Failure,
+		/// <summary>The intent could not be handled in the extension, and the app must be launched to handle it.</summary>
 		FailureRequiringAppLaunch,
 	}
 

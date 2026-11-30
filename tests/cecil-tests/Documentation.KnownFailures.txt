@@ -5384,10 +5384,6 @@ F:QuickLookThumbnailing.QLThumbnailGenerationRequestRepresentationTypes.Thumbnai
 F:QuickLookThumbnailing.QLThumbnailRepresentationType.Icon
 F:QuickLookThumbnailing.QLThumbnailRepresentationType.LowQualityThumbnail
 F:QuickLookThumbnailing.QLThumbnailRepresentationType.Thumbnail
-F:SafetyKit.SAEmergencyResponseManagerVoiceCallStatus.Active
-F:SafetyKit.SAEmergencyResponseManagerVoiceCallStatus.Dialing
-F:SafetyKit.SAEmergencyResponseManagerVoiceCallStatus.Disconnected
-F:SafetyKit.SAEmergencyResponseManagerVoiceCallStatus.Failed
 F:SafetyKit.SAErrorCode.InvalidArgument
 F:SafetyKit.SAErrorCode.NotAllowed
 F:SafetyKit.SAErrorCode.NotAuthorized
@@ -58053,7 +58049,6 @@ T:SafetyKit.SACrashDetectionManager
 T:SafetyKit.SACrashDetectionManagerRequestAuthorizationCompletionHandler
 T:SafetyKit.SAEmergencyResponseManager
 T:SafetyKit.SAEmergencyResponseManagerDialVoiceCallCompletionHandler
-T:SafetyKit.SAEmergencyResponseManagerVoiceCallStatus
 T:SafetyKit.SAErrorCode
 T:SceneKit.SCNAccelerationConstraint
 T:SceneKit.SCNAnimation

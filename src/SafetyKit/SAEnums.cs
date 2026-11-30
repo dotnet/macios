@@ -34,12 +34,17 @@ namespace SafetyKit {
 		Disabled,
 	}
 
+	/// <summary>Enumerates the states of a voice call that was requested from the emergency response manager.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), NoTV]
 	[Native]
 	public enum SAEmergencyResponseManagerVoiceCallStatus : long {
+		/// <summary>The system is dialing the call.</summary>
 		Dialing,
+		/// <summary>The call is connected and active.</summary>
 		Active,
+		/// <summary>The call was disconnected after it was active.</summary>
 		Disconnected,
+		/// <summary>The call failed to connect.</summary>
 		Failed,
 	}
 

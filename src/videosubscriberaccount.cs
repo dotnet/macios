@@ -464,12 +464,14 @@ namespace VideoSubscriberAccount {
 		string Body { get; }
 	}
 
+	/// <summary>Enumerates the protocols an account provider can use to authenticate a user.</summary>
 	[NoMacCatalyst]
 	enum VSAccountProviderAuthenticationScheme {
-		/// <summary>To be added.</summary>
+		/// <summary>The SAML protocol.</summary>
 		[Field ("VSAccountProviderAuthenticationSchemeSAML")]
 		Saml,
 
+		/// <summary>Any authentication protocol.</summary>
 		[Field ("VSAccountProviderAuthenticationSchemeAPI")]
 		Api,
 	}

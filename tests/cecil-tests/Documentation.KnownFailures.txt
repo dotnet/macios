@@ -7022,7 +7022,6 @@ F:UserNotifications.UNErrorCode.ContentProvidingObjectNotAllowed
 F:UserNotifications.UNNotificationCategoryOptions.AllowAnnouncement
 F:UserNotifications.UNNotificationPresentationOptions.Banner
 F:UserNotifications.UNNotificationPresentationOptions.List
-F:VideoSubscriberAccount.VSAccountProviderAuthenticationScheme.Api
 F:VideoSubscriberAccount.VSErrorCode.Rejected
 F:VideoSubscriberAccount.VSErrorCode.Unsupported
 F:VideoSubscriberAccount.VSUserAccountQueryOption.AllDevices
@@ -59293,7 +59292,6 @@ T:UniformTypeIdentifiers.UTTypes
 T:UserNotifications.UNNotificationActionIcon
 T:UserNotifications.UNNotificationAttributedMessageContext
 T:VideoSubscriberAccount.VSAccountApplicationProvider
-T:VideoSubscriberAccount.VSAccountProviderAuthenticationScheme
 T:VideoSubscriberAccount.VSAccountProviderResponse
 T:VideoSubscriberAccount.VSAppleSubscription
 T:VideoSubscriberAccount.VSAutoSignInToken

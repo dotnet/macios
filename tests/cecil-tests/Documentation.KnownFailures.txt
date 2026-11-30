@@ -2311,10 +2311,6 @@ F:Foundation.NSUrlSessionWebSocketCloseCode.UnsupportedData
 F:Foundation.NSUrlSessionWebSocketMessageType.Data
 F:Foundation.NSUrlSessionWebSocketMessageType.String
 F:Foundation.NSXpcConnectionOptions.Privileged
-F:FSKit.FSSetXattrPolicy.AlwaysSet
-F:FSKit.FSSetXattrPolicy.Delete
-F:FSKit.FSSetXattrPolicy.MustCreate
-F:FSKit.FSSetXattrPolicy.MustReplace
 F:FSKit.FSSyncFlags.DWait
 F:FSKit.FSSyncFlags.NoWait
 F:FSKit.FSSyncFlags.Wait
@@ -54960,7 +54956,6 @@ T:FSKit.FSRenameItemResult
 T:FSKit.FSResource
 T:FSKit.FSSeekRegionResult
 T:FSKit.FSSetAttributesResult
-T:FSKit.FSSetXattrPolicy
 T:FSKit.FSSetXattrResult
 T:FSKit.FSStatFSResult
 T:FSKit.FSSyncFlags

@@ -979,15 +979,20 @@ namespace FSKit {
 		void Deactivate (FSDeactivateOptions options, FSVolumeOperationsDeactivateHandler reply);
 	}
 
+	/// <summary>Enumerates how an extended attribute is set.</summary>
 #if !STABLE_FSKIT
 	[Experimental ("APL0002")]
 #endif
 	[Mac (15, 4)]
 	[Native]
 	enum FSSetXattrPolicy : ulong {
+		/// <summary>Sets the value, whether or not the extended attribute already exists.</summary>
 		AlwaysSet = 0,
+		/// <summary>Sets the value, but fails if the extended attribute already exists.</summary>
 		MustCreate = 1,
+		/// <summary>Sets the value, but fails if the extended attribute doesn't already exist.</summary>
 		MustReplace = 2,
+		/// <summary>Deletes the value, and fails if the extended attribute doesn't exist.</summary>
 		Delete = 3,
 	}
 

@@ -4169,10 +4169,13 @@ namespace UIKit {
 		CompactInline,
 	}
 
+	/// <summary>Enumerates the styles of a text alternative.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UITextAlternativeStyle : long {
+		/// <summary>No style.</summary>
 		None,
+		/// <summary>The alternative has a low confidence.</summary>
 		LowConfidence,
 	}
 

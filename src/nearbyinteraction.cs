@@ -314,11 +314,11 @@ namespace NearbyInteraction {
 		Relative = 1,
 	}
 
+	/// <summary>Enumerates the types of DL-TDOA (downlink time difference of arrival) measurements.</summary>
 	[NoTV, NoMacCatalyst, NoMac, iOS (26, 0)]
 	[Native]
 	[NativeName ("NIDLTDOAMeasurementType")]
 	// DLTDOA = Down Link Time Difference of Arrival(DL-TDoA)
-	/// <summary>Enumerates the types of DL-TDOA (downlink time difference of arrival) measurements.</summary>
 	public enum NIDlTdoaMeasurementType : long {
 		/// <summary>A poll measurement.</summary>
 		Poll = 0,

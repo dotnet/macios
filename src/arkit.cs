@@ -352,17 +352,27 @@ namespace ARKit {
 		Localized,
 	}
 
+	/// <summary>Enumerates the reasons geographic tracking is in its current state.</summary>
 	[iOS (14, 0)]
 	[Native]
 	public enum ARGeoTrackingStateReason : long {
+		/// <summary>There's no reason to report.</summary>
 		None,
+		/// <summary>Geographic tracking isn't available at the current location.</summary>
 		NotAvailableAtLocation,
+		/// <summary>The app needs permission to use the device's location.</summary>
 		NeedLocationPermissions,
+		/// <summary>World tracking isn't stable enough.</summary>
 		WorldTrackingUnstable,
+		/// <summary>Waiting for the device's location.</summary>
 		WaitingForLocation,
+		/// <summary>Waiting for the check of whether geographic tracking is available at the location.</summary>
 		WaitingForAvailabilityCheck,
+		/// <summary>The geographic data for the area isn't loaded yet.</summary>
 		GeoDataNotLoaded,
+		/// <summary>The device is pointed too low, and needs to be raised to see the surroundings.</summary>
 		DevicePointedTooLow,
+		/// <summary>Matching the camera image to the surroundings failed.</summary>
 		VisualLocalizationFailed,
 	}
 

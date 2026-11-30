@@ -1132,8 +1132,6 @@ F:CFNetwork.CFHTTPMessage.AuthenticationScheme.Digest
 F:CFNetwork.CFHTTPMessage.AuthenticationScheme.Negotiate
 F:CFNetwork.CFHTTPMessage.AuthenticationScheme.NTLM
 F:CFNetwork.CFHTTPMessage.AuthenticationScheme.OAuth1
-F:Cinematic.CNSpatialAudioContentType.Spatial
-F:Cinematic.CNSpatialAudioContentType.Stereo
 F:Cinematic.CNSpatialAudioRenderingStyle.Cinematic
 F:Cinematic.CNSpatialAudioRenderingStyle.CinematicBackgroundStem
 F:Cinematic.CNSpatialAudioRenderingStyle.CinematicForegroundStem
@@ -53650,7 +53648,6 @@ T:Cinematic.CNRenderingSessionFrameAttributes
 T:Cinematic.CNScript
 T:Cinematic.CNScriptChanges
 T:Cinematic.CNScriptFrame
-T:Cinematic.CNSpatialAudioContentType
 T:Cinematic.CNSpatialAudioRenderingStyle
 T:ClassKit.CLSBinaryItem
 T:ClassKit.CLSProgressReportingCapability

@@ -123,10 +123,13 @@ namespace Cinematic {
 		InFrameBackgroundStem = 9,
 	}
 
+	/// <summary>Enumerates the types of spatial audio content.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum CNSpatialAudioContentType : long {
+		/// <summary>Stereo audio.</summary>
 		Stereo,
+		/// <summary>Spatial audio.</summary>
 		Spatial,
 	}
 

@@ -24,10 +24,13 @@ namespace SafetyKit {
 		Authorized,
 	}
 
+	/// <summary>Enumerates the emergency responses to a crash detection event.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), NoTV]
 	[Native]
 	public enum SACrashDetectionEventResponse : long {
+		/// <summary>An Emergency SOS response to the crash event was attempted.</summary>
 		Attempted,
+		/// <summary>Emergency SOS responses to crash events are disabled.</summary>
 		Disabled,
 	}
 

@@ -27788,11 +27788,15 @@ namespace AVFoundation {
 		Interstitial = 1,
 	}
 
+	/// <summary>Enumerates the multichannel audio modes of a capture device.</summary>
 	[TV (18, 0), MacCatalyst (18, 0), Mac (15, 0), iOS (18, 0)]
 	[Native]
 	public enum AVCaptureMultichannelAudioMode : long {
+		/// <summary>Capture mono audio.</summary>
 		None = 0,
+		/// <summary>Capture stereo audio.</summary>
 		Stereo = 1,
+		/// <summary>Capture first-order ambisonics audio.</summary>
 		FirstOrderAmbisonics = 2,
 	}
 

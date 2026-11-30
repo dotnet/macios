@@ -819,9 +819,6 @@ F:AVFoundation.AVCaptureDeviceType.DeskViewCamera
 F:AVFoundation.AVCaptureDeviceType.External
 F:AVFoundation.AVCaptureDeviceType.ExternalUnknown
 F:AVFoundation.AVCaptureDeviceType.Microphone
-F:AVFoundation.AVCaptureMultichannelAudioMode.FirstOrderAmbisonics
-F:AVFoundation.AVCaptureMultichannelAudioMode.None
-F:AVFoundation.AVCaptureMultichannelAudioMode.Stereo
 F:AVFoundation.AVCapturePhotoOutputCaptureReadiness.NotReadyMomentarily
 F:AVFoundation.AVCapturePhotoOutputCaptureReadiness.NotReadyWaitingForCapture
 F:AVFoundation.AVCapturePhotoOutputCaptureReadiness.NotReadyWaitingForProcessing
@@ -54047,7 +54044,6 @@ T:AVFoundation.AVCaptureIndexPicker
 T:AVFoundation.AVCaptureIndexPickerCallback
 T:AVFoundation.AVCaptureIndexPickerTitleTransform
 T:AVFoundation.AVCaptureMultiCamSession
-T:AVFoundation.AVCaptureMultichannelAudioMode
 T:AVFoundation.AVCapturePhotoOutputCaptureReadiness
 T:AVFoundation.AVCapturePhotoOutputReadinessCoordinator
 T:AVFoundation.AVCapturePhotoQualityPrioritization

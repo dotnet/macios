@@ -7700,15 +7700,23 @@ namespace WebKit {
 		BackgroundContentFailedToLoad,
 	}
 
+	/// <summary>Enumerates the permission statuses of a web extension context.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Native]
 	public enum WKWebExtensionContextPermissionStatus : long {
+		/// <summary>The permission was explicitly denied.</summary>
 		DeniedExplicitly = -3,
+		/// <summary>The permission was implicitly denied.</summary>
 		DeniedImplicitly = -2,
+		/// <summary>The permission was implicitly requested.</summary>
 		RequestedImplicitly = -1,
+		/// <summary>The status is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The permission was explicitly requested.</summary>
 		RequestedExplicitly = 1,
+		/// <summary>The permission was implicitly granted.</summary>
 		GrantedImplicitly = 2,
+		/// <summary>The permission was explicitly granted.</summary>
 		GrantedExplicitly = 3,
 	}
 

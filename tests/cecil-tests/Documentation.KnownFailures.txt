@@ -6686,13 +6686,6 @@ F:WebKit.WKErrorCode.MalformedCredential
 F:WebKit.WKErrorCode.NavigationAppBoundDomain
 F:WebKit.WKNavigationActionPolicy.Download
 F:WebKit.WKNavigationResponsePolicy.Download
-F:WebKit.WKWebExtensionContextPermissionStatus.DeniedExplicitly
-F:WebKit.WKWebExtensionContextPermissionStatus.DeniedImplicitly
-F:WebKit.WKWebExtensionContextPermissionStatus.GrantedExplicitly
-F:WebKit.WKWebExtensionContextPermissionStatus.GrantedImplicitly
-F:WebKit.WKWebExtensionContextPermissionStatus.RequestedExplicitly
-F:WebKit.WKWebExtensionContextPermissionStatus.RequestedImplicitly
-F:WebKit.WKWebExtensionContextPermissionStatus.Unknown
 F:WebKit.WKWebExtensionDataRecordError.LocalStorageFailed
 F:WebKit.WKWebExtensionDataRecordError.SessionStorageFailed
 F:WebKit.WKWebExtensionDataRecordError.SynchronizedStorageFailed
@@ -58839,7 +58832,6 @@ T:WebKit.WKWebExtensionAction
 T:WebKit.WKWebExtensionCommand
 T:WebKit.WKWebExtensionContext
 T:WebKit.WKWebExtensionContextCallback
-T:WebKit.WKWebExtensionContextPermissionStatus
 T:WebKit.WKWebExtensionController
 T:WebKit.WKWebExtensionControllerConfiguration
 T:WebKit.WKWebExtensionControllerDataRecordCallback

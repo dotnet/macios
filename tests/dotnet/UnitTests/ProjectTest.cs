@@ -3311,6 +3311,7 @@ namespace Xamarin.Tests {
 		[TestCase (ApplePlatform.MacCatalyst, "What's Up")]
 		[TestCase (ApplePlatform.iOS, "'Quoted'")]
 		[TestCase (ApplePlatform.iOS, "Quoted'")]
+		[TestCase (ApplePlatform.iOS, "Rock;Roll's")]
 		public void AssemblyNameWithSingleQuote (ApplePlatform platform, string assemblyName)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (platform);
@@ -3318,7 +3319,7 @@ namespace Xamarin.Tests {
 			var projectPath = GetProjectPath ("MySimpleApp", platform: platform);
 			Clean (projectPath);
 			var properties = GetDefaultProperties ();
-			properties ["AssemblyName"] = assemblyName;
+			properties ["file:AssemblyName"] = assemblyName;
 			properties ["ExcludeTouchUnitReference"] = "true";
 			var result = DotNet.AssertBuildFailure (projectPath, properties);
 			var errors = BinLog.GetBuildLogErrors (result.BinLogPath).ToArray ();

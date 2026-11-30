@@ -133,9 +133,10 @@ Created archives are exposed in the [ApplicationArtifact](build-items.md#applica
 
 The name of the output assembly, without its file extension.
 
-Single quotes (`'`) are not supported in this property. Remove any single quotes
-from `AssemblyName` in the project file. This does not restrict the app's display
-name, which can be set using [ApplicationTitle](#applicationtitle).
+`AssemblyName` can't contain single quotes (`'`). To use a single quote in the
+app's display name, set `CFBundleDisplayName` directly in `Info.plist`. On macOS
+and Mac Catalyst with .NET 10 or later, keep [ApplicationTitle](#applicationtitle)
+free of single quotes too, because it also sets the app bundle name.
 
 ## BGenEmitDebugInformation
 

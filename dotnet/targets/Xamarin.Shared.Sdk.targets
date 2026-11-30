@@ -3149,8 +3149,8 @@
 		Condition="$(AssemblyName.Contains(`'`))">
 		<MacDevMessage
 			Error="true"
+			FormatArguments="$([MSBuild]::Escape($(AssemblyName)))"
 			ResourceName="AssemblyNameContainsSingleQuote"
-			FormatArguments="$(AssemblyName)"
 		/>
 	</Target>
 

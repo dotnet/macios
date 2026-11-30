@@ -1343,11 +1343,14 @@ namespace CoreMidi {
 		NativeHandle Constructor (Midi2DeviceManufacturer manufacturerId, ushort family, ushort modelNumber, Midi2DeviceRevisionLevel revisionLevel);
 	}
 
+	/// <summary>Enumerates the protocols supported by a Universal MIDI Packet (UMP) endpoint.</summary>
 	[Flags]
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDIUMPProtocolOptions")]
 	public enum MidiUmpProtocolOptions : byte /* MIDIUInteger4 */ {
+		/// <summary>The endpoint supports MIDI 1.0.</summary>
 		SupportedProtocolMidi1 = 1,
+		/// <summary>The endpoint supports MIDI 2.0.</summary>
 		SupportedProtocolMidi2 = 1 << 1,
 	}
 

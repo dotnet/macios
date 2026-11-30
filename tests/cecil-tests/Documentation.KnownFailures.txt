@@ -1803,8 +1803,6 @@ F:CoreMidi.MidiCIProfileIdStandard.ProfileIdByte1
 F:CoreMidi.MidiCIProfileIdStandard.ProfileLevel
 F:CoreMidi.MidiCIProfileIdStandard.ProfileNumber
 F:CoreMidi.MidiCIProfileIdStandard.ProfileVersion
-F:CoreMidi.MidiUmpProtocolOptions.SupportedProtocolMidi1
-F:CoreMidi.MidiUmpProtocolOptions.SupportedProtocolMidi2
 F:CoreMidi.MidiUtilityStatus.DeltaClockstampTicksPerQuarterNote
 F:CoreMidi.MidiUtilityStatus.JitterReductionClock
 F:CoreMidi.MidiUtilityStatus.JitterReductionTimestamp
@@ -54612,7 +54610,6 @@ T:CoreMidi.MidiUmpEndpointManagerDictionaryKey
 T:CoreMidi.MidiUmpFunctionBlock
 T:CoreMidi.MidiUmpMutableEndpoint
 T:CoreMidi.MidiUmpMutableFunctionBlock
-T:CoreMidi.MidiUmpProtocolOptions
 T:CoreMidi.MidiUtilityStatus
 T:CoreMidi.UmpStreamMessageFormat
 T:CoreMidi.UmpStreamMessageStatus

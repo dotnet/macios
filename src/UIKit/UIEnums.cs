@@ -5047,11 +5047,15 @@ namespace UIKit {
 	}
 
 	// NSInteger -> NSTextTable.h
+	/// <summary>Enumerates the layers of a text block.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSTextBlockLayer : long {
+		/// <summary>The padding layer, between the text and the border.</summary>
 		Padding = -1,
+		/// <summary>The border layer, surrounding the padding.</summary>
 		Border = 0,
+		/// <summary>The margin layer, outside the border.</summary>
 		Margin = 1,
 	}
 

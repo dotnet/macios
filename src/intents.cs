@@ -2960,12 +2960,16 @@ namespace Intents {
 		Flagged,
 	}
 
+	/// <summary>Enumerates the kinds of temporal event triggers a task supports. Values can be combined.</summary>
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INTemporalEventTriggerTypeOptions : ulong {
+		/// <summary>The task isn't scheduled.</summary>
 		NotScheduled = (1uL << 0),
+		/// <summary>The task is scheduled once.</summary>
 		ScheduledNonRecurring = (1uL << 1),
+		/// <summary>The task is scheduled to recur.</summary>
 		ScheduledRecurring = (1uL << 2),
 	}
 

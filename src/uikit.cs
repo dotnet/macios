@@ -4268,6 +4268,7 @@ namespace UIKit {
 		BottomToTop = 4,
 	}
 
+	/// <summary>Enumerates the display modes of a paste control.</summary>
 #if XAMCORE_5_0
 	[TV (16, 0), iOS (16, 0), NoMacCatalyst]
 #else
@@ -4276,9 +4277,13 @@ namespace UIKit {
 #endif
 	[Native]
 	public enum UIPasteControlDisplayMode : ulong {
+		/// <summary>Shows an icon and a label.</summary>
 		IconAndLabel,
+		/// <summary>Shows only an icon.</summary>
 		IconOnly,
+		/// <summary>Shows only a label.</summary>
 		LabelOnly,
+		/// <summary>Shows an arrow and a label.</summary>
 		[TV (18, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		ArrowAndLabel,
 	}

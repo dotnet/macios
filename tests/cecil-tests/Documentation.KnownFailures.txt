@@ -6081,10 +6081,6 @@ F:UIKit.UIPasteboardDetectionPattern.PostalAddress
 F:UIKit.UIPasteboardDetectionPattern.ProbableWebSearch
 F:UIKit.UIPasteboardDetectionPattern.ProbableWebUrl
 F:UIKit.UIPasteboardDetectionPattern.ShipmentTrackingNumber
-F:UIKit.UIPasteControlDisplayMode.ArrowAndLabel
-F:UIKit.UIPasteControlDisplayMode.IconAndLabel
-F:UIKit.UIPasteControlDisplayMode.IconOnly
-F:UIKit.UIPasteControlDisplayMode.LabelOnly
 F:UIKit.UIPencilInteractionPhase.Began
 F:UIKit.UIPencilInteractionPhase.Cancelled
 F:UIKit.UIPencilInteractionPhase.Changed
@@ -58213,7 +58209,6 @@ T:UIKit.UIPasteboardDetectionPattern
 T:UIKit.UIPasteboardOptionKeys
 T:UIKit.UIPasteControl
 T:UIKit.UIPasteControlConfiguration
-T:UIKit.UIPasteControlDisplayMode
 T:UIKit.UIPencilHoverPose
 T:UIKit.UIPencilInteraction
 T:UIKit.UIPencilInteractionPhase

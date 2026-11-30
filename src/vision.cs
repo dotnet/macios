@@ -617,13 +617,18 @@ namespace Vision {
 		One = 1,
 	}
 
+	/// <summary>Enumerates the accuracy levels of an optical flow computation.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum VNGenerateOpticalFlowRequestComputationAccuracy : ulong {
+		/// <summary>Low accuracy; this is the fastest option.</summary>
 		Low = 0,
+		/// <summary>Medium accuracy.</summary>
 		Medium,
+		/// <summary>High accuracy.</summary>
 		High,
+		/// <summary>Very high accuracy; this is the slowest option.</summary>
 		VeryHigh,
 	}
 

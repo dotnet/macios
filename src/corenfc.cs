@@ -811,11 +811,15 @@ namespace CoreNFC {
 		DesFire = 4,
 	}
 
+	/// <summary>Enumerates the NDEF status of a tag.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NFCNdefStatus : ulong {
+		/// <summary>The tag doesn't support NDEF.</summary>
 		NotSupported = 1,
+		/// <summary>The tag supports NDEF, and can be read and written.</summary>
 		ReadWrite = 2,
+		/// <summary>The tag supports NDEF, but can only be read.</summary>
 		ReadOnly = 3,
 	}
 

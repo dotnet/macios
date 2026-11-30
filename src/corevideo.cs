@@ -869,7 +869,7 @@ namespace CoreVideo {
 		// Create stub DictionaryContainer class
 	}
 
-	/// <summary>Enumerates the arrangements of color filters (sensels) in a versatile Bayer pixel buffer.</summary>
+	/// <summary>Enumerates the arrangements of color-filtered sensor elements (sensels) in a versatile Bayer pixel buffer.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	public enum CVVersatileBayerPattern : uint {

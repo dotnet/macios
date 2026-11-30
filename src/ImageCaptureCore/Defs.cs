@@ -273,16 +273,26 @@ namespace ImageCaptureCore {
 		Planar = 1,
 	}
 
+	/// <summary>Enumerates the pixel data types of a scan.</summary>
 	[Native]
 	public enum ICScannerPixelDataType : ulong {
+		/// <summary>Black and white.</summary>
 		BW = 0,
+		/// <summary>Grayscale.</summary>
 		Gray = 1,
+		/// <summary>Red, green and blue.</summary>
 		Rgb = 2,
+		/// <summary>Palette-based color.</summary>
 		Palette = 3,
+		/// <summary>Cyan, magenta and yellow.</summary>
 		Cmy = 4,
+		/// <summary>Cyan, magenta, yellow and black.</summary>
 		Cmyk = 5,
+		/// <summary>YUV color.</summary>
 		Yuv = 6,
+		/// <summary>YUV color with a black channel.</summary>
 		Yuvk = 7,
+		/// <summary>CIE XYZ color.</summary>
 		Ciexyz = 8,
 	}
 

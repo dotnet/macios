@@ -3538,15 +3538,6 @@ F:IdentityLookup.ILMessageFilterSubAction.TransactionalPublicServices
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalReminders
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalRewards
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalWeather
-F:ImageCaptureCore.ICScannerPixelDataType.BW
-F:ImageCaptureCore.ICScannerPixelDataType.Ciexyz
-F:ImageCaptureCore.ICScannerPixelDataType.Cmy
-F:ImageCaptureCore.ICScannerPixelDataType.Cmyk
-F:ImageCaptureCore.ICScannerPixelDataType.Gray
-F:ImageCaptureCore.ICScannerPixelDataType.Palette
-F:ImageCaptureCore.ICScannerPixelDataType.Rgb
-F:ImageCaptureCore.ICScannerPixelDataType.Yuv
-F:ImageCaptureCore.ICScannerPixelDataType.Yuvk
 F:ImageCaptureCore.ICScannerTransferMode.FileBased
 F:ImageCaptureCore.ICScannerTransferMode.MemoryBased
 F:ImageCaptureCore.ICTransportType.Bluetooth
@@ -55918,7 +55909,6 @@ T:ImageCaptureCore.ICScannerFunctionalUnitDocumentFeeder
 T:ImageCaptureCore.ICScannerFunctionalUnitFlatbed
 T:ImageCaptureCore.ICScannerFunctionalUnitNegativeTransparency
 T:ImageCaptureCore.ICScannerFunctionalUnitPositiveTransparency
-T:ImageCaptureCore.ICScannerPixelDataType
 T:ImageCaptureCore.ICScannerStatus
 T:ImageCaptureCore.ICScannerTransferMode
 T:ImageCaptureCore.ICStatusNotificationKeys

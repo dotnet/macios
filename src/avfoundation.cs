@@ -19659,11 +19659,15 @@ namespace AVFoundation {
 		bool AutomaticallyEnablesExposureSignals { get; set; }
 	}
 
+	/// <summary>Enumerates the focus modes of cinematic video.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum AVCaptureCinematicVideoFocusMode : long {
+		/// <summary>No cinematic focus is applied.</summary>
 		None = 0,
+		/// <summary>A strong focus lock on the subject.</summary>
 		Strong = 1,
+		/// <summary>A weak focus lock on the subject.</summary>
 		Weak = 2,
 	}
 

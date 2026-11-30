@@ -1849,18 +1849,22 @@ namespace Metal {
 		ThreadPositionInGridYIndexed = 8,
 	}
 
+	/// <summary>Enumerates the stages of a render pass.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLRenderStages : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The vertex stage.</summary>
 		Vertex = (1 << 0),
-		/// <summary>To be added.</summary>
+		/// <summary>The fragment stage.</summary>
 		Fragment = (1 << 1),
+		/// <summary>The tile stage.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		Tile = (1uL << 2),
 
+		/// <summary>The object stage of a mesh shader pipeline.</summary>
 		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
 		Object = (1uL << 3),
+		/// <summary>The mesh stage of a mesh shader pipeline.</summary>
 		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
 		Mesh = (1uL << 4),
 	}

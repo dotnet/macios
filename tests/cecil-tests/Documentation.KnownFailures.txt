@@ -4309,9 +4309,6 @@ F:Metal.MTLPixelFormat.BGRA10_XR
 F:Metal.MTLPixelFormat.BGRA10_XR_sRGB
 F:Metal.MTLPixelFormat.Depth16Unorm
 F:Metal.MTLPixelFormat.Unspecialized
-F:Metal.MTLRenderStages.Mesh
-F:Metal.MTLRenderStages.Object
-F:Metal.MTLRenderStages.Tile
 F:Metal.MTLResourceId.Impl
 F:Metal.MTLResourceOptions.HazardTrackingModeTracked
 F:Metal.MTLSamplerReductionMode.Maximum
@@ -56800,7 +56797,6 @@ T:Metal.MTLReadWriteTextureTier
 T:Metal.MTLRenderPassSampleBufferAttachmentDescriptor
 T:Metal.MTLRenderPassSampleBufferAttachmentDescriptorArray
 T:Metal.MTLRenderPipelineFunctionsDescriptor
-T:Metal.MTLRenderStages
 T:Metal.MTLResidencySetDescriptor
 T:Metal.MTLResourceId
 T:Metal.MTLResourceStatePassDescriptor

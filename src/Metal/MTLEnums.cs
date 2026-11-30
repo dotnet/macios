@@ -2481,10 +2481,13 @@ namespace Metal {
 		Tensor = 37,
 	}
 
+	/// <summary>Enumerates how an I/O command queue runs its command buffers.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLIOCommandQueueType : long {
+		/// <summary>Command buffers can run at the same time.</summary>
 		Concurrent = 0,
+		/// <summary>Command buffers run one after another.</summary>
 		Serial = 1,
 	}
 

@@ -522,13 +522,19 @@ namespace HealthKit {
 		None,
 	}
 
+	/// <summary>Enumerates the amounts of vaginal bleeding.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum HKCategoryValueVaginalBleeding : long {
+		/// <summary>The amount wasn't specified.</summary>
 		Unspecified = 1,
+		/// <summary>Light bleeding.</summary>
 		Light = 2,
+		/// <summary>Medium bleeding.</summary>
 		Medium = 3,
+		/// <summary>Heavy bleeding.</summary>
 		Heavy = 4,
+		/// <summary>No bleeding.</summary>
 		None = 5,
 	}
 

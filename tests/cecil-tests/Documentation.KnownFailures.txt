@@ -3186,11 +3186,6 @@ F:HealthKit.HKCategoryValueOvulationTestResult.LuteinizingHormoneSurge
 F:HealthKit.HKCategoryValueSleepAnalysis.AsleepCore
 F:HealthKit.HKCategoryValueSleepAnalysis.AsleepDeep
 F:HealthKit.HKCategoryValueSleepAnalysis.AsleepREM
-F:HealthKit.HKCategoryValueVaginalBleeding.Heavy
-F:HealthKit.HKCategoryValueVaginalBleeding.Light
-F:HealthKit.HKCategoryValueVaginalBleeding.Medium
-F:HealthKit.HKCategoryValueVaginalBleeding.None
-F:HealthKit.HKCategoryValueVaginalBleeding.Unspecified
 F:HealthKit.HKCharacteristicTypeIdentifier.ActivityMoveMode
 F:HealthKit.HKClinicalTypeIdentifier.ClinicalNoteRecord
 F:HealthKit.HKClinicalTypeIdentifier.CoverageRecord
@@ -55895,7 +55890,6 @@ T:HealthKit.HKAudiogramSensitivityPoint
 T:HealthKit.HKAudiogramSensitivityPointClampingRange
 T:HealthKit.HKAudiogramSensitivityTest
 T:HealthKit.HKCategoryValueSleepAnalysisAsleep
-T:HealthKit.HKCategoryValueVaginalBleeding
 T:HealthKit.HKClinicalCoding
 T:HealthKit.HKContactsLensSpecification
 T:HealthKit.HKContactsPrescription

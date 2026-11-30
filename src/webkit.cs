@@ -4982,12 +4982,17 @@ namespace WebKit {
 		void DeleteRow (int /* int, not NSInteger */ index);
 	}
 
+	/// <summary>Enumerates the fullscreen states of a web view.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum WKFullscreenState : long {
+		/// <summary>The web view isn't in fullscreen.</summary>
 		NotInFullscreen,
+		/// <summary>The web view is entering fullscreen.</summary>
 		EnteringFullscreen,
+		/// <summary>The web view is in fullscreen.</summary>
 		InFullscreen,
+		/// <summary>The web view is exiting fullscreen.</summary>
 		ExitingFullscreen,
 	}
 

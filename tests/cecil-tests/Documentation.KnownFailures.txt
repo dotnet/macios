@@ -6684,10 +6684,6 @@ F:WebKit.WKErrorCode.JavaScriptAppBoundDomain
 F:WebKit.WKErrorCode.JavaScriptInvalidFrameTarget
 F:WebKit.WKErrorCode.MalformedCredential
 F:WebKit.WKErrorCode.NavigationAppBoundDomain
-F:WebKit.WKFullscreenState.EnteringFullscreen
-F:WebKit.WKFullscreenState.ExitingFullscreen
-F:WebKit.WKFullscreenState.InFullscreen
-F:WebKit.WKFullscreenState.NotInFullscreen
 F:WebKit.WKInactiveSchedulingPolicy.None
 F:WebKit.WKInactiveSchedulingPolicy.Suspend
 F:WebKit.WKInactiveSchedulingPolicy.Throttle
@@ -58854,7 +58850,6 @@ T:WebKit.WKDownloadDelegateDecidePlaceholderPolicyCallback
 T:WebKit.WKFindConfiguration
 T:WebKit.WKFindResult
 T:WebKit.WKFormInfo
-T:WebKit.WKFullscreenState
 T:WebKit.WKHttpCookieStoreGetCookiesCallback
 T:WebKit.WKInactiveSchedulingPolicy
 T:WebKit.WKJSHandle

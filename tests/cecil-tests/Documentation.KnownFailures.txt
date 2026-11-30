@@ -3200,11 +3200,6 @@ F:HealthKit.HKFhirResourceType.DiagnosticReport
 F:HealthKit.HKFhirResourceType.DocumentReference
 F:HealthKit.HKFhirResourceType.MedicationRequest
 F:HealthKit.HKMetricPrefix.Femto
-F:HealthKit.HKPhq9AssessmentAnswer.MoreThanHalfTheDays
-F:HealthKit.HKPhq9AssessmentAnswer.NearlyEveryDay
-F:HealthKit.HKPhq9AssessmentAnswer.NotAtAll
-F:HealthKit.HKPhq9AssessmentAnswer.PreferNotToAnswer
-F:HealthKit.HKPhq9AssessmentAnswer.SeveralDays
 F:HealthKit.HKPhq9AssessmentRisk.Mild
 F:HealthKit.HKPhq9AssessmentRisk.Moderate
 F:HealthKit.HKPhq9AssessmentRisk.ModeratelySevere
@@ -55858,7 +55853,6 @@ T:HealthKit.HKMedicationDoseEvent
 T:HealthKit.HKMedicationDoseEventType
 T:HealthKit.HKObserverQueryDescriptorUpdateHandler
 T:HealthKit.HKPhq9Assessment
-T:HealthKit.HKPhq9AssessmentAnswer
 T:HealthKit.HKPhq9AssessmentRisk
 T:HealthKit.HKPhysicalEffortEstimationType
 T:HealthKit.HKPrescriptionType

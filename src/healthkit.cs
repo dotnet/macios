@@ -6101,14 +6101,20 @@ namespace HealthKit {
 		Severe,
 	}
 
+	/// <summary>Enumerates the answers to a question in the PHQ-9 depression assessment.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	[NativeName ("HKPHQ9AssessmentAnswer")]
 	public enum HKPhq9AssessmentAnswer : long {
+		/// <summary>Not at all.</summary>
 		NotAtAll = 0,
+		/// <summary>Several days.</summary>
 		SeveralDays,
+		/// <summary>More than half the days.</summary>
 		MoreThanHalfTheDays,
+		/// <summary>Nearly every day.</summary>
 		NearlyEveryDay,
+		/// <summary>The user preferred not to answer.</summary>
 		PreferNotToAnswer,
 	}
 

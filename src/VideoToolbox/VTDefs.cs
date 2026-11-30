@@ -447,7 +447,7 @@ namespace VideoToolbox {
 		[Field ("kVTHDRMetadataInsertionMode_Auto")]
 		Auto,
 
-		/// <summary>Request that the standard dynamic range (SDR) of the content is preserved.</summary>
+		/// <summary>Ask that the content's standard dynamic range (SDR) be preserved.</summary>
 		[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("kVTHDRMetadataInsertionMode_RequestSDRRangePreservation")]
 		RequestSdrRangePreservation,

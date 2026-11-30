@@ -241,10 +241,14 @@ namespace ImageCaptureCore {
 		Pixels = 5,
 	}
 
+	/// <summary>Enumerates the number of bits used for each channel of a scanned pixel.</summary>
 	[Native]
 	public enum ICScannerBitDepth : ulong {
+		/// <summary>1 bit per channel.</summary>
 		Bits1 = 1,
+		/// <summary>8 bits per channel.</summary>
 		Bits8 = 8,
+		/// <summary>16 bits per channel.</summary>
 		Bits16 = 16,
 	}
 

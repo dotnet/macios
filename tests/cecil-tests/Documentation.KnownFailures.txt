@@ -3538,9 +3538,6 @@ F:IdentityLookup.ILMessageFilterSubAction.TransactionalPublicServices
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalReminders
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalRewards
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalWeather
-F:ImageCaptureCore.ICScannerBitDepth.Bits1
-F:ImageCaptureCore.ICScannerBitDepth.Bits16
-F:ImageCaptureCore.ICScannerBitDepth.Bits8
 F:ImageCaptureCore.ICScannerColorDataFormatType.Chunky
 F:ImageCaptureCore.ICScannerColorDataFormatType.Planar
 F:ImageCaptureCore.ICScannerFeatureType.Boolean
@@ -55929,7 +55926,6 @@ T:ImageCaptureCore.ICDeviceBrowser
 T:ImageCaptureCore.ICDeviceCapabilities
 T:ImageCaptureCore.ICDeviceLocationDescriptions
 T:ImageCaptureCore.ICScannerBandData
-T:ImageCaptureCore.ICScannerBitDepth
 T:ImageCaptureCore.ICScannerColorDataFormatType
 T:ImageCaptureCore.ICScannerDevice
 T:ImageCaptureCore.ICScannerFeature

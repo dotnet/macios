@@ -3189,14 +3189,6 @@ F:HealthKit.HKCategoryValueSleepAnalysis.AsleepREM
 F:HealthKit.HKCharacteristicTypeIdentifier.ActivityMoveMode
 F:HealthKit.HKClinicalTypeIdentifier.ClinicalNoteRecord
 F:HealthKit.HKClinicalTypeIdentifier.CoverageRecord
-F:HealthKit.HKElectrocardiogramClassification.AtrialFibrillation
-F:HealthKit.HKElectrocardiogramClassification.InconclusiveHighHeartRate
-F:HealthKit.HKElectrocardiogramClassification.InconclusiveLowHeartRate
-F:HealthKit.HKElectrocardiogramClassification.InconclusiveOther
-F:HealthKit.HKElectrocardiogramClassification.InconclusivePoorReading
-F:HealthKit.HKElectrocardiogramClassification.NotSet
-F:HealthKit.HKElectrocardiogramClassification.SinusRhythm
-F:HealthKit.HKElectrocardiogramClassification.Unrecognized
 F:HealthKit.HKElectrocardiogramLead.AppleWatchSimilarToLeadI
 F:HealthKit.HKElectrocardiogramSymptomsStatus.None
 F:HealthKit.HKElectrocardiogramSymptomsStatus.NotSet
@@ -55886,7 +55878,6 @@ T:HealthKit.HKCumulativeQuantitySample
 T:HealthKit.HKDetailedCdaErrors
 T:HealthKit.HKDiscreteQuantitySample
 T:HealthKit.HKElectrocardiogram
-T:HealthKit.HKElectrocardiogramClassification
 T:HealthKit.HKElectrocardiogramLead
 T:HealthKit.HKElectrocardiogramQuery
 T:HealthKit.HKElectrocardiogramQueryDataHandler

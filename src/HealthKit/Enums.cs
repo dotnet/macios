@@ -902,17 +902,26 @@ namespace HealthKit {
 		Central,
 	}
 
+	/// <summary>Enumerates the classifications of an electrocardiogram.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HKElectrocardiogramClassification : long {
+		/// <summary>No classification was set.</summary>
 		NotSet = 0,
+		/// <summary>A sinus rhythm.</summary>
 		SinusRhythm,
+		/// <summary>Atrial fibrillation.</summary>
 		AtrialFibrillation,
+		/// <summary>Inconclusive because of a low heart rate.</summary>
 		InconclusiveLowHeartRate,
+		/// <summary>Inconclusive because of a high heart rate.</summary>
 		InconclusiveHighHeartRate,
+		/// <summary>Inconclusive because of a poor reading.</summary>
 		InconclusivePoorReading,
+		/// <summary>Inconclusive for another reason.</summary>
 		InconclusiveOther,
+		/// <summary>The classification wasn't recognized.</summary>
 		Unrecognized = 100,
 	}
 

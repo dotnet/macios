@@ -6050,12 +6050,6 @@ F:UIKit.UIBlurEffectStyle.SystemThinMaterialLight
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterial
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialDark
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialLight
-F:UIKit.UIButtonConfigurationCornerStyle.Capsule
-F:UIKit.UIButtonConfigurationCornerStyle.Dynamic
-F:UIKit.UIButtonConfigurationCornerStyle.Fixed
-F:UIKit.UIButtonConfigurationCornerStyle.Large
-F:UIKit.UIButtonConfigurationCornerStyle.Medium
-F:UIKit.UIButtonConfigurationCornerStyle.Small
 F:UIKit.UIButtonConfigurationIndicator.Automatic
 F:UIKit.UIButtonConfigurationIndicator.None
 F:UIKit.UIButtonConfigurationIndicator.Popup
@@ -58478,7 +58472,6 @@ T:UIKit.UIBezierPath
 T:UIKit.UIBlurEffect
 T:UIKit.UIButton
 T:UIKit.UIButtonConfiguration
-T:UIKit.UIButtonConfigurationCornerStyle
 T:UIKit.UIButtonConfigurationIndicator
 T:UIKit.UIButtonConfigurationMacIdiomStyle
 T:UIKit.UIButtonConfigurationSize

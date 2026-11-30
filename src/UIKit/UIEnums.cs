@@ -4738,14 +4738,21 @@ namespace UIKit {
 		Trailing,
 	}
 
+	/// <summary>Enumerates the corner styles of a button configuration.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum UIButtonConfigurationCornerStyle : long {
+		/// <summary>The corner radius is fixed.</summary>
 		Fixed = -1,
+		/// <summary>The corner radius is chosen by the system based on the button.</summary>
 		Dynamic,
+		/// <summary>A small corner radius.</summary>
 		Small,
+		/// <summary>A medium corner radius.</summary>
 		Medium,
+		/// <summary>A large corner radius.</summary>
 		Large,
+		/// <summary>The corners are fully rounded, so the button has a capsule shape.</summary>
 		Capsule,
 	}
 

@@ -4214,13 +4214,6 @@ F:MediaExtension.MEFormatReaderParseAdditionalFragmentsStatus.SizeIncreased
 F:MessageUI.MFMailComposeControllerDeferredAction.AddMissingRecipients
 F:MessageUI.MFMailComposeControllerDeferredAction.AdjustInsertionPoint
 F:MessageUI.MFMailComposeControllerDeferredAction.None
-F:Metal.MTL4CommandQueueError.AccessRevoked
-F:Metal.MTL4CommandQueueError.DeviceRemoved
-F:Metal.MTL4CommandQueueError.Internal
-F:Metal.MTL4CommandQueueError.None
-F:Metal.MTL4CommandQueueError.NotPermitted
-F:Metal.MTL4CommandQueueError.OutOfMemory
-F:Metal.MTL4CommandQueueError.Timeout
 F:Metal.MTL4CompilerTaskStatus.Compiling
 F:Metal.MTL4CompilerTaskStatus.Finished
 F:Metal.MTL4CompilerTaskStatus.None
@@ -56891,7 +56884,6 @@ T:Metal.MTL4BinaryFunctionDescriptor
 T:Metal.MTL4CommandAllocatorDescriptor
 T:Metal.MTL4CommandBufferOptions
 T:Metal.MTL4CommandQueueDescriptor
-T:Metal.MTL4CommandQueueError
 T:Metal.MTL4CommitFeedbackHandler
 T:Metal.MTL4CommitOptions
 T:Metal.MTL4CompilerDescriptor

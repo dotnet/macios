@@ -2493,18 +2493,26 @@ namespace Metal {
 		Unspecialized = 2,
 	}
 
+	/// <summary>Enumerates the errors a Metal 4 command queue can report.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	[ErrorDomain ("MTL4CommandQueueErrorDomain")]
 	[UnsupportedSimulator ("ios")]
 	[UnsupportedSimulator ("tvos")]
 	public enum MTL4CommandQueueError : long {
+		/// <summary>No error occurred.</summary>
 		None = 0,
+		/// <summary>The operation took too long and timed out.</summary>
 		Timeout = 1,
+		/// <summary>The process isn't permitted to use the GPU for this operation.</summary>
 		NotPermitted = 2,
+		/// <summary>The GPU ran out of memory.</summary>
 		OutOfMemory = 3,
+		/// <summary>The GPU was removed while the command was running.</summary>
 		DeviceRemoved = 4,
+		/// <summary>The process's access to the GPU was revoked.</summary>
 		AccessRevoked = 5,
+		/// <summary>An internal error occurred.</summary>
 		Internal = 6,
 	}
 

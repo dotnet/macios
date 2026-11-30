@@ -6068,10 +6068,6 @@ F:UIKit.UIImpactFeedbackStyle.Soft
 F:UIKit.UILayoutPriority.DragThatCannotResizeScene
 F:UIKit.UILayoutPriority.DragThatCanResizeScene
 F:UIKit.UILayoutPriority.SceneSizeStayPut
-F:UIKit.UIMenuSystemFindElementGroupConfigurationStyle.Automatic
-F:UIKit.UIMenuSystemFindElementGroupConfigurationStyle.EditableText
-F:UIKit.UIMenuSystemFindElementGroupConfigurationStyle.NonEditableText
-F:UIKit.UIMenuSystemFindElementGroupConfigurationStyle.Search
 F:UIKit.UIMessageConversationEntryDataKind.Attachment
 F:UIKit.UIMessageConversationEntryDataKind.Other
 F:UIKit.UIMessageConversationEntryDataKind.Text
@@ -58227,7 +58223,6 @@ T:UIKit.UIMenuElementProviderCompletion
 T:UIKit.UIMenuElementProviderCreateHandler
 T:UIKit.UIMenuSystem
 T:UIKit.UIMenuSystemFindElementGroupConfiguration
-T:UIKit.UIMenuSystemFindElementGroupConfigurationStyle
 T:UIKit.UIMessageConversationContext
 T:UIKit.UIMessageConversationEntry
 T:UIKit.UIMessageConversationEntryDataKind

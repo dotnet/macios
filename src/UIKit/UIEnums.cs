@@ -5252,12 +5252,17 @@ namespace UIKit {
 		Included,
 	}
 
+	/// <summary>Enumerates the styles of the find group in a system menu.</summary>
 	[TV (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum UIMenuSystemFindElementGroupConfigurationStyle : long {
+		/// <summary>The system picks the style.</summary>
 		Automatic = 0,
+		/// <summary>The style for searching.</summary>
 		Search,
+		/// <summary>The style for finding text in non-editable text.</summary>
 		NonEditableText,
+		/// <summary>The style for finding and replacing text in editable text.</summary>
 		EditableText,
 	}
 

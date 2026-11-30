@@ -4599,11 +4599,15 @@ namespace GameKit {
 		void CheckPendingGameActivityExistence (GKGameActivityCheckPendingGameActivityExistenceHandler completionHandler);
 	}
 
+	/// <summary>Enumerates the play styles of a game activity.</summary>
 	[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum GKGameActivityPlayStyle : long {
+		/// <summary>The play style isn't specified.</summary>
 		Unspecified = 0,
+		/// <summary>The players play at the same time.</summary>
 		Synchronous = 1,
+		/// <summary>The players don't need to play at the same time.</summary>
 		Asynchronous = 2,
 	}
 

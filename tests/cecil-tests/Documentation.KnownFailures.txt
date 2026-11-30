@@ -3029,9 +3029,6 @@ F:GameKit.GKError.ICloudUnavailable
 F:GameKit.GKError.LockdownMode
 F:GameKit.GKError.NotAuthorized
 F:GameKit.GKError.RestrictedToAutomatch
-F:GameKit.GKGameActivityPlayStyle.Asynchronous
-F:GameKit.GKGameActivityPlayStyle.Synchronous
-F:GameKit.GKGameActivityPlayStyle.Unspecified
 F:GameKit.GKGameActivityState.Active
 F:GameKit.GKGameActivityState.Ended
 F:GameKit.GKGameActivityState.Initialized
@@ -55004,7 +55001,6 @@ T:GameKit.GKGameActivityDefinitionLoadImageHandler
 T:GameKit.GKGameActivityDefinitionLoadLeaderboardsHandler
 T:GameKit.GKGameActivityFindMatchHandler
 T:GameKit.GKGameActivityFindPlayersForHostedMatchHandler
-T:GameKit.GKGameActivityPlayStyle
 T:GameKit.GKGameActivityState
 T:GameKit.GKGameCenterViewController
 T:GameKit.GKGameSession

@@ -269,15 +269,17 @@ namespace Vision {
 		Four = 4,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to detect face landmarks.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum VNDetectFaceLandmarksRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 2 of the request.</summary>
 		Two = 2,
+		/// <summary>Revision 3 of the request.</summary>
 		[MacCatalyst (13, 1)]
 		Three = 3,
 	}

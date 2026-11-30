@@ -229,14 +229,21 @@ namespace Phase {
 		PresetAir = 1835286898,
 	}
 
+	/// <summary>Enumerates the material presets used to model how sound reflects off a surface.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseMaterialPreset : long {
+		/// <summary>Cardboard.</summary>
 		Cardboard = 1833136740,
+		/// <summary>Glass.</summary>
 		Glass = 1833397363,
+		/// <summary>Brickwork.</summary>
 		Brickwork = 1833071211,
+		/// <summary>Concrete.</summary>
 		Concrete = 1833132914,
+		/// <summary>Drywall.</summary>
 		Drywall = 1833202295,
+		/// <summary>Wood.</summary>
 		Wood = 1834448228,
 	}
 

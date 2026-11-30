@@ -3802,15 +3802,22 @@ namespace UIKit {
 		Highlight = 2,
 	}
 
+	/// <summary>Enumerates the options used when enumerating the text segments of a text layout manager.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Flags]
 	[Native]
 	public enum NSTextLayoutManagerSegmentOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>The range of each segment doesn't need to be provided.</summary>
 		RangeNotRequired = (1uL << 0),
+		/// <summary>Segments that are in the middle of a multi-fragment range are skipped.</summary>
 		MiddleFragmentsExcluded = (1uL << 1),
+		/// <summary>The first segment is extended to the start of its line.</summary>
 		HeadSegmentExtended = (1uL << 2),
+		/// <summary>The last segment is extended to the end of its line.</summary>
 		TailSegmentExtended = (1uL << 3),
+		/// <summary>Use upstream affinity at the boundaries of the text range.</summary>
 		UpstreamAffinity = (1uL << 4),
 	}
 

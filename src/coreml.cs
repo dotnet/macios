@@ -1760,7 +1760,7 @@ namespace CoreML {
 	public enum MLSpecializationStrategy : long {
 		/// <summary>The strategy that works well for most applications.</summary>
 		Default = 0,
-		/// <summary>Prefer prediction latency, at the possible cost of specialization time, memory use and disk space for the specialized artifacts.</summary>
+		/// <summary>Prefer faster predictions, at the possible cost of specialization time, memory use and disk space for the specialized artifacts.</summary>
 		FastPrediction = 1,
 	}
 

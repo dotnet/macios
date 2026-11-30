@@ -190,7 +190,7 @@ namespace NetworkExtension {
 	[NoMacCatalyst]
 	[Native]
 	enum NENetworkRuleProtocol : long {
-		/// <summary>Any protocol.</summary>
+		/// <summary>Matches TCP and UDP traffic.</summary>
 		Any = 0,
 		/// <summary>TCP.</summary>
 		Tcp = 1,

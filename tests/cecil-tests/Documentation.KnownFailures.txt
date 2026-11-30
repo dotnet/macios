@@ -592,11 +592,6 @@ F:AudioToolbox.MidiData.buffer
 F:AudioToolbox.MidiData.data
 F:AudioToolbox.MidiData.len
 F:AudioToolbox.MidiData.start
-F:AudioUnit.AudioAggregateDriftCompensation.HighQuality
-F:AudioUnit.AudioAggregateDriftCompensation.LowQuality
-F:AudioUnit.AudioAggregateDriftCompensation.MaxQuality
-F:AudioUnit.AudioAggregateDriftCompensation.MediumQuality
-F:AudioUnit.AudioAggregateDriftCompensation.MinQuality
 F:AudioUnit.AudioComponentInstantiationOptions.LoadedRemotely
 F:AudioUnit.AudioComponentStatus.InstanceTimedOut
 F:AudioUnit.AudioComponentType.SpeechSynthesize
@@ -52744,7 +52739,6 @@ T:AudioToolbox.AUSpatialMixerPointSourceInHeadMode
 T:AudioToolbox.AUSpatialMixerSourceMode
 T:AudioToolbox.AUVoiceIOOtherAudioDuckingLevel
 T:AudioUnit.AU3DMixerRenderingFlags
-T:AudioUnit.AudioAggregateDriftCompensation
 T:AudioUnit.AudioComponentValidationResult
 T:AudioUnit.AudioObjectPropertyScope
 T:AudioUnit.AudioObjectPropertySelector

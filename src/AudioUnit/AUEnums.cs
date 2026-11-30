@@ -1542,12 +1542,18 @@ namespace AudioUnit {
 #endif
 	}
 
+	/// <summary>Enumerates the quality of the drift compensation of a device in an aggregate device.</summary>
 	[MacCatalyst (17, 0), NoTV, NoiOS]
 	public enum AudioAggregateDriftCompensation : uint {
+		/// <summary>The lowest quality.</summary>
 		MinQuality = 0,
+		/// <summary>Low quality.</summary>
 		LowQuality = 0x20,
+		/// <summary>Medium quality.</summary>
 		MediumQuality = 0x40,
+		/// <summary>High quality.</summary>
 		HighQuality = 0x60,
+		/// <summary>The highest quality.</summary>
 		MaxQuality = 0x7F,
 	}
 }

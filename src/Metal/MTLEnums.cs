@@ -2461,10 +2461,13 @@ namespace Metal {
 		Enabled = 1,
 	}
 
+	/// <summary>Enumerates whether alpha-to-one is enabled for a render pipeline.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTL4AlphaToOneState : long {
+		/// <summary>Alpha-to-one is disabled.</summary>
 		Disabled = 0,
+		/// <summary>Alpha-to-one is enabled.</summary>
 		Enabled = 1,
 	}
 

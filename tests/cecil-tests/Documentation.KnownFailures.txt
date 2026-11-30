@@ -6874,8 +6874,6 @@ F:Vision.VNErrorCode.TuriCore
 F:Vision.VNErrorCode.UnsupportedComputeDevice
 F:Vision.VNErrorCode.UnsupportedComputeStage
 F:Vision.VNErrorCode.UnsupportedRequest
-F:Vision.VNGenerateOpticalFlowRequestRevision.One
-F:Vision.VNGenerateOpticalFlowRequestRevision.Unspecified
 F:Vision.VNGeneratePersonSegmentationRequestQualityLevel.Accurate
 F:Vision.VNGeneratePersonSegmentationRequestQualityLevel.Balanced
 F:Vision.VNGeneratePersonSegmentationRequestQualityLevel.Fast
@@ -59026,7 +59024,6 @@ T:Vision.VNGenerateForegroundInstanceMaskRequest
 T:Vision.VNGenerateImageFeaturePrintRequest
 T:Vision.VNGenerateObjectnessBasedSaliencyImageRequest
 T:Vision.VNGenerateOpticalFlowRequest
-T:Vision.VNGenerateOpticalFlowRequestRevision
 T:Vision.VNGeneratePersonInstanceMaskRequest
 T:Vision.VNGeneratePersonSegmentationRequest
 T:Vision.VNGeneratePersonSegmentationRequestQualityLevel

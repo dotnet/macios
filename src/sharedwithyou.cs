@@ -41,10 +41,13 @@ namespace SharedWithYou {
 		Material,
 	}
 
+	/// <summary>Enumerates the contexts in which an attribution view is displayed.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum SWAttributionViewDisplayContext : long {
+		/// <summary>The view is displayed in a summary, such as a list.</summary>
 		Summary = 0,
+		/// <summary>The view is displayed in a detailed view.</summary>
 		Detail,
 	}
 

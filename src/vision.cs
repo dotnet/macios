@@ -882,11 +882,15 @@ namespace Vision {
 		All,
 	}
 
+	/// <summary>Enumerates the quality levels of a person segmentation request.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum VNGeneratePersonSegmentationRequestQualityLevel : ulong {
+		/// <summary>The most accurate (and slowest) quality level.</summary>
 		Accurate = 0,
+		/// <summary>A balance between accuracy and speed.</summary>
 		Balanced,
+		/// <summary>The fastest (and least accurate) quality level.</summary>
 		Fast,
 	}
 

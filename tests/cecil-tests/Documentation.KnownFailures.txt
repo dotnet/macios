@@ -6874,9 +6874,6 @@ F:Vision.VNErrorCode.TuriCore
 F:Vision.VNErrorCode.UnsupportedComputeDevice
 F:Vision.VNErrorCode.UnsupportedComputeStage
 F:Vision.VNErrorCode.UnsupportedRequest
-F:Vision.VNGeneratePersonSegmentationRequestQualityLevel.Accurate
-F:Vision.VNGeneratePersonSegmentationRequestQualityLevel.Balanced
-F:Vision.VNGeneratePersonSegmentationRequestQualityLevel.Fast
 F:Vision.VNGeneratePersonSegmentationRequestRevision.One
 F:Vision.VNHumanBodyPose3DObservationHeightEstimation.Measured
 F:Vision.VNHumanBodyPose3DObservationHeightEstimation.Reference
@@ -59026,7 +59023,6 @@ T:Vision.VNGenerateObjectnessBasedSaliencyImageRequest
 T:Vision.VNGenerateOpticalFlowRequest
 T:Vision.VNGeneratePersonInstanceMaskRequest
 T:Vision.VNGeneratePersonSegmentationRequest
-T:Vision.VNGeneratePersonSegmentationRequestQualityLevel
 T:Vision.VNGeneratePersonSegmentationRequestRevision
 T:Vision.VNGeometryUtils
 T:Vision.VNHomographicImageRegistrationRequestRevision

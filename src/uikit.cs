@@ -37499,12 +37499,17 @@ namespace UIKit {
 		Yes,
 	}
 
+	/// <summary>Enumerates the Writing Tools behaviors of a text input.</summary>
 	[Native]
 	[NoTV, NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UIWritingToolsBehavior : long {
+		/// <summary>Writing Tools is disabled.</summary>
 		None = -1,
+		/// <summary>Uses the default behavior.</summary>
 		Default = 0,
+		/// <summary>Writing Tools offers its complete experience.</summary>
 		Complete,
+		/// <summary>Writing Tools offers a limited experience.</summary>
 		Limited,
 	}
 

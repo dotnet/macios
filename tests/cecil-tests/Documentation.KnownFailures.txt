@@ -6091,10 +6091,6 @@ F:UIKit.UITouchProperties.Roll
 F:UIKit.UITouchType.IndirectPointer
 F:UIKit.UIUserInterfaceIdiom.Mac
 F:UIKit.UIUserInterfaceIdiom.Vision
-F:UIKit.UIWritingToolsBehavior.Complete
-F:UIKit.UIWritingToolsBehavior.Default
-F:UIKit.UIWritingToolsBehavior.Limited
-F:UIKit.UIWritingToolsBehavior.None
 F:UIKit.UIWritingToolsCoordinatorContextScope.FullDocument
 F:UIKit.UIWritingToolsCoordinatorContextScope.UserSelection
 F:UIKit.UIWritingToolsCoordinatorContextScope.VisibleArea
@@ -58206,7 +58202,6 @@ T:UIKit.UIWindowSceneGeometryPreferencesMac
 T:UIKit.UIWindowScenePlacement
 T:UIKit.UIWindowSceneProminentPlacement
 T:UIKit.UIWindowSceneStandardPlacement
-T:UIKit.UIWritingToolsBehavior
 T:UIKit.UIWritingToolsCoordinator
 T:UIKit.UIWritingToolsCoordinatorAnimationParameters
 T:UIKit.UIWritingToolsCoordinatorContext

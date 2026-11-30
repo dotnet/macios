@@ -6686,9 +6686,6 @@ F:WebKit.WKErrorCode.MalformedCredential
 F:WebKit.WKErrorCode.NavigationAppBoundDomain
 F:WebKit.WKNavigationActionPolicy.Download
 F:WebKit.WKNavigationResponsePolicy.Download
-F:WebKit.WKPermissionDecision.Deny
-F:WebKit.WKPermissionDecision.Grant
-F:WebKit.WKPermissionDecision.Prompt
 F:WebKit.WKUserInterfaceDirectionPolicy.Content
 F:WebKit.WKUserInterfaceDirectionPolicy.System
 F:WebKit.WKWebExtensionContextError.AlreadyLoaded
@@ -58844,7 +58841,6 @@ T:WebKit.WKNavigationDelegateShouldGoToBackForwardListItemCallback
 T:WebKit.WKNavigationDelegateWillSubmitFormCallback
 T:WebKit.WKOpenPanelParameters
 T:WebKit.WKPdfConfiguration
-T:WebKit.WKPermissionDecision
 T:WebKit.WKUIDelegateRequestGeolocationPermissionCallback
 T:WebKit.WKUserInterfaceDirectionPolicy
 T:WebKit.WKWebExtension

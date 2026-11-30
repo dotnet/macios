@@ -181,11 +181,15 @@ namespace WebKit {
 		CameraAndMicrophone,
 	}
 
+	/// <summary>Enumerates the decisions for a permission request.</summary>
 	[iOS (15, 0), NoTV, MacCatalyst (15, 0)]
 	[Native]
 	public enum WKPermissionDecision : long {
+		/// <summary>Ask the user.</summary>
 		Prompt,
+		/// <summary>Grant the permission.</summary>
 		Grant,
+		/// <summary>Deny the permission.</summary>
 		Deny,
 	}
 

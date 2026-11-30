@@ -6686,8 +6686,6 @@ F:WebKit.WKErrorCode.MalformedCredential
 F:WebKit.WKErrorCode.NavigationAppBoundDomain
 F:WebKit.WKNavigationActionPolicy.Download
 F:WebKit.WKNavigationResponsePolicy.Download
-F:WebKit.WKUserInterfaceDirectionPolicy.Content
-F:WebKit.WKUserInterfaceDirectionPolicy.System
 F:WebKit.WKWebExtensionContextError.AlreadyLoaded
 F:WebKit.WKWebExtensionContextError.BackgroundContentFailedToLoad
 F:WebKit.WKWebExtensionContextError.BaseUrlAlreadyInUse
@@ -58842,7 +58840,6 @@ T:WebKit.WKNavigationDelegateWillSubmitFormCallback
 T:WebKit.WKOpenPanelParameters
 T:WebKit.WKPdfConfiguration
 T:WebKit.WKUIDelegateRequestGeolocationPermissionCallback
-T:WebKit.WKUserInterfaceDirectionPolicy
 T:WebKit.WKWebExtension
 T:WebKit.WKWebExtensionAction
 T:WebKit.WKWebExtensionCommand

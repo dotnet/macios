@@ -5030,10 +5030,13 @@ namespace WebKit {
 		None,
 	}
 
+	/// <summary>Enumerates how the user interface direction of a web view is determined.</summary>
 	[NoiOS, NoMacCatalyst]
 	[Native]
 	public enum WKUserInterfaceDirectionPolicy : long {
+		/// <summary>The direction of the content is used.</summary>
 		Content,
+		/// <summary>The direction of the system is used.</summary>
 		System,
 	}
 

@@ -1594,18 +1594,22 @@ namespace AuthenticationServices {
 	}
 #endif
 
+	/// <summary>Enumerates whether user verification is wanted for a public key credential.</summary>
 	[iOS (15, 0), MacCatalyst (15, 0), TV (16, 0)]
 #if XAMCORE_5_0
 	enum ASAuthorizationPublicKeyCredentialUserVerificationPreference {
 #else
 	enum ASAuthorizationPublicKeyCredentialUserVerificationPreferenceEnum {
 #endif
+		/// <summary>User verification is preferred, but not required.</summary>
 		[Field ("ASAuthorizationPublicKeyCredentialUserVerificationPreferencePreferred")]
 		Preferred,
 
+		/// <summary>User verification is required.</summary>
 		[Field ("ASAuthorizationPublicKeyCredentialUserVerificationPreferenceRequired")]
 		Required,
 
+		/// <summary>User verification isn't wanted.</summary>
 		[Field ("ASAuthorizationPublicKeyCredentialUserVerificationPreferenceDiscouraged")]
 		Discouraged,
 	}

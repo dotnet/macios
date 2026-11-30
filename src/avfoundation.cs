@@ -27802,14 +27802,18 @@ namespace AVFoundation {
 		FirstOrderAmbisonics = 2,
 	}
 
+	/// <summary>Enumerates the reasons a timeline snapshot is out of sync with the integrated timeline.</summary>
 	[MacCatalyst (18, 0), TV (18, 0), Mac (15, 0), iOS (18, 0)]
 	enum AVPlayerIntegratedTimelineSnapshotsOutOfSyncReason {
+		/// <summary>The segments of the timeline changed.</summary>
 		[Field ("AVPlayerIntegratedTimelineSnapshotsOutOfSyncReasonSegmentsChanged")]
 		SegmentsChanged,
 
+		/// <summary>The current segment changed.</summary>
 		[Field ("AVPlayerIntegratedTimelineSnapshotsOutOfSyncReasonCurrentSegmentChanged")]
 		CurrentSegmentChanged,
 
+		/// <summary>The loaded time ranges changed.</summary>
 		[Field ("AVPlayerIntegratedTimelineSnapshotsOutOfSyncReasonLoadedTimeRangesChanged")]
 		LoadedTimeRangesChanged,
 	}

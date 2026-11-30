@@ -10,13 +10,19 @@
 using CoreFoundation;
 
 namespace BackgroundAssets {
+	/// <summary>Enumerates the states of a download.</summary>
 	[TV (18, 4), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum BADownloadState : long {
+		/// <summary>The download failed.</summary>
 		Failed = -1,
+		/// <summary>The download was created.</summary>
 		Created = 0,
+		/// <summary>The download is waiting to start.</summary>
 		Waiting,
+		/// <summary>The download is in progress.</summary>
 		Downloading,
+		/// <summary>The download finished.</summary>
 		Finished,
 	}
 

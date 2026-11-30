@@ -37388,11 +37388,15 @@ namespace UIKit {
 		SidebarOnly = 6,
 	}
 
+	/// <summary>Enumerates the modes of a tab bar controller.</summary>
 	[Native]
 	[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UITabBarControllerMode : long {
+		/// <summary>The system picks the mode.</summary>
 		Automatic = 0,
+		/// <summary>The tabs are shown in a tab bar.</summary>
 		TabBar = 1,
+		/// <summary>The tabs are shown in a sidebar.</summary>
 		[NoTV]
 		TabSidebar = 2,
 	}

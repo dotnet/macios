@@ -4338,11 +4338,15 @@ namespace UIKit {
 		Highlighted,
 	}
 
+	/// <summary>Enumerates how a text search matches the search string.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UITextSearchMatchMethod : long {
+		/// <summary>Matches text that contains the search string.</summary>
 		Contains,
+		/// <summary>Matches text that starts with the search string.</summary>
 		StartsWith,
+		/// <summary>Matches only full words.</summary>
 		FullWord,
 	}
 

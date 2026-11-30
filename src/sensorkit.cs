@@ -353,10 +353,13 @@ namespace SensorKit {
 		Unguided,
 	}
 
+	/// <summary>Enumerates the contexts in which face metrics were collected. Values can be combined.</summary>
 	[Flags, NoTV, NoMac, iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum SRFaceMetricsContext : ulong {
+		/// <summary>The metrics were collected while the device was being unlocked.</summary>
 		DeviceUnlock = 1uL << 0,
+		/// <summary>The metrics were collected while a messaging app was in use.</summary>
 		MessagingAppUsage = 1uL << 1,
 	}
 

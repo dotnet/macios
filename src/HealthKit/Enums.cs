@@ -864,14 +864,20 @@ namespace HealthKit {
 		NotPresent,
 	}
 
+	/// <summary>Enumerates the severity of a symptom.</summary>
 	[iOS (13, 6)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKCategoryValueSeverity : long {
+		/// <summary>The severity wasn't specified.</summary>
 		Unspecified = 0,
+		/// <summary>The symptom isn't present.</summary>
 		NotPresent,
+		/// <summary>The symptom is mild.</summary>
 		Mild,
+		/// <summary>The symptom is moderate.</summary>
 		Moderate,
+		/// <summary>The symptom is severe.</summary>
 		Severe,
 	}
 

@@ -3183,11 +3183,6 @@ F:HealthKit.HKCategoryTypeIdentifier.Wheezing
 F:HealthKit.HKCategoryValueMenstrualFlow.None
 F:HealthKit.HKCategoryValueOvulationTestResult.EstrogenSurge
 F:HealthKit.HKCategoryValueOvulationTestResult.LuteinizingHormoneSurge
-F:HealthKit.HKCategoryValueSeverity.Mild
-F:HealthKit.HKCategoryValueSeverity.Moderate
-F:HealthKit.HKCategoryValueSeverity.NotPresent
-F:HealthKit.HKCategoryValueSeverity.Severe
-F:HealthKit.HKCategoryValueSeverity.Unspecified
 F:HealthKit.HKCategoryValueSleepAnalysis.AsleepCore
 F:HealthKit.HKCategoryValueSleepAnalysis.AsleepDeep
 F:HealthKit.HKCategoryValueSleepAnalysis.AsleepREM
@@ -55899,7 +55894,6 @@ T:HealthKit.HKAudiogramSampleType
 T:HealthKit.HKAudiogramSensitivityPoint
 T:HealthKit.HKAudiogramSensitivityPointClampingRange
 T:HealthKit.HKAudiogramSensitivityTest
-T:HealthKit.HKCategoryValueSeverity
 T:HealthKit.HKCategoryValueSleepAnalysisAsleep
 T:HealthKit.HKCategoryValueVaginalBleeding
 T:HealthKit.HKClinicalCoding

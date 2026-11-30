@@ -170,13 +170,17 @@ namespace SensorKit {
 		FrontBottomLeft,
 	}
 
+	/// <summary>Enumerates the authorization states for a sensor.</summary>
 	[NoTV, NoMac]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum SRAuthorizationStatus : long {
+		/// <summary>The user hasn't yet decided whether to allow access.</summary>
 		NotDetermined = 0,
+		/// <summary>The user granted access.</summary>
 		Authorized,
+		/// <summary>The user denied access.</summary>
 		Denied,
 	}
 

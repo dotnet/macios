@@ -236,11 +236,14 @@ namespace UIKit {
 		GrayscaleDisplay = 1uL << 4,
 	}
 
+	/// <summary>Enumerates the rendering qualities used when printing.</summary>
 	[NoTV, iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Native]
 	public enum UIPrintRenderingQuality : long {
+		/// <summary>Renders with the best quality.</summary>
 		Best,
+		/// <summary>Renders quickly to keep the interface responsive.</summary>
 		Responsive,
 	}
 

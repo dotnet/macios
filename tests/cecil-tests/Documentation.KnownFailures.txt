@@ -6074,8 +6074,6 @@ F:UIKit.UIPressType.PageDown
 F:UIKit.UIPressType.PageUp
 F:UIKit.UIPressType.TVRemoteFourColors
 F:UIKit.UIPressType.TVRemoteOneTwoThree
-F:UIKit.UIPrintRenderingQuality.Best
-F:UIKit.UIPrintRenderingQuality.Responsive
 F:UIKit.UISceneActivationState.Background
 F:UIKit.UISceneActivationState.ForegroundActive
 F:UIKit.UISceneActivationState.ForegroundInactive
@@ -58219,7 +58217,6 @@ T:UIKit.UIPrinterDestination
 T:UIKit.UIPrintInteraction
 T:UIKit.UIPrintInteractionCutterBehavior
 T:UIKit.UIPrintInteractionPaperList
-T:UIKit.UIPrintRenderingQuality
 T:UIKit.UIPrintServiceExtension
 T:UIKit.UIProgressView
 T:UIKit.UIPushBehavior

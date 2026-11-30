@@ -3754,12 +3754,6 @@ F:Intents.INCallRecordType.Ringing
 F:Intents.INCallRecordTypeOptions.InProgress
 F:Intents.INCallRecordTypeOptions.OnHold
 F:Intents.INCallRecordTypeOptions.Ringing
-F:Intents.INDeleteTasksIntentResponseCode.Failure
-F:Intents.INDeleteTasksIntentResponseCode.FailureRequiringAppLaunch
-F:Intents.INDeleteTasksIntentResponseCode.InProgress
-F:Intents.INDeleteTasksIntentResponseCode.Ready
-F:Intents.INDeleteTasksIntentResponseCode.Success
-F:Intents.INDeleteTasksIntentResponseCode.Unspecified
 F:Intents.INDeleteTasksTaskListUnsupportedReason.NoTaskListFound
 F:Intents.INDeleteTasksTaskUnsupportedReason.Found
 F:Intents.INDeleteTasksTaskUnsupportedReason.InApp
@@ -56419,7 +56413,6 @@ T:Intents.INDateSearchTypeResolutionResult
 T:Intents.INDefaultCardTemplate
 T:Intents.INDeleteTasksIntent
 T:Intents.INDeleteTasksIntentResponse
-T:Intents.INDeleteTasksIntentResponseCode
 T:Intents.INDeleteTasksTaskListResolutionResult
 T:Intents.INDeleteTasksTaskListUnsupportedReason
 T:Intents.INDeleteTasksTaskResolutionResult

@@ -451,20 +451,33 @@ namespace Foundation {
 		BlockHTML = 1uL << 9,
 	}
 
+	/// <summary>Enumerates the kinds of block-level presentation intents in an attributed string.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSPresentationIntentKind : long {
+		/// <summary>A paragraph.</summary>
 		Paragraph,
+		/// <summary>A header.</summary>
 		Header,
+		/// <summary>An ordered list.</summary>
 		OrderedList,
+		/// <summary>An unordered list.</summary>
 		UnorderedList,
+		/// <summary>An item in a list.</summary>
 		ListItem,
+		/// <summary>A block of code.</summary>
 		CodeBlock,
+		/// <summary>A block quote.</summary>
 		BlockQuote,
+		/// <summary>A thematic break, such as a horizontal rule.</summary>
 		ThematicBreak,
+		/// <summary>A table.</summary>
 		Table,
+		/// <summary>The header row of a table.</summary>
 		TableHeaderRow,
+		/// <summary>A row of a table.</summary>
 		TableRow,
+		/// <summary>A cell of a table.</summary>
 		TableCell,
 	}
 

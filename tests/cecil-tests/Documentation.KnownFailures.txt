@@ -2773,18 +2773,6 @@ F:Foundation.NSNumberFormatterStyle.OrdinalStyle
 F:Foundation.NSOrderedCollectionDifferenceCalculationOptions.InferMoves
 F:Foundation.NSOrderedCollectionDifferenceCalculationOptions.OmitInsertedObjects
 F:Foundation.NSOrderedCollectionDifferenceCalculationOptions.OmitRemovedObjects
-F:Foundation.NSPresentationIntentKind.BlockQuote
-F:Foundation.NSPresentationIntentKind.CodeBlock
-F:Foundation.NSPresentationIntentKind.Header
-F:Foundation.NSPresentationIntentKind.ListItem
-F:Foundation.NSPresentationIntentKind.OrderedList
-F:Foundation.NSPresentationIntentKind.Paragraph
-F:Foundation.NSPresentationIntentKind.Table
-F:Foundation.NSPresentationIntentKind.TableCell
-F:Foundation.NSPresentationIntentKind.TableHeaderRow
-F:Foundation.NSPresentationIntentKind.TableRow
-F:Foundation.NSPresentationIntentKind.ThematicBreak
-F:Foundation.NSPresentationIntentKind.UnorderedList
 F:Foundation.NSPresentationIntentTableColumnAlignment.Center
 F:Foundation.NSPresentationIntentTableColumnAlignment.Left
 F:Foundation.NSPresentationIntentTableColumnAlignment.Right
@@ -55239,7 +55227,6 @@ T:Foundation.NSPortMessage
 T:Foundation.NSPortNameServer
 T:Foundation.NSPredicate
 T:Foundation.NSPresentationIntent
-T:Foundation.NSPresentationIntentKind
 T:Foundation.NSPresentationIntentTableColumnAlignment
 T:Foundation.NSProcessInfo
 T:Foundation.NSProcessInfo_NSUserInformation

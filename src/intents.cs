@@ -8884,14 +8884,21 @@ namespace Intents {
 		void ConfirmShareFocusStatus (INShareFocusStatusIntent intent, Action<INShareFocusStatusIntentResponse> completion);
 	}
 
+	/// <summary>Enumerates the response codes for a share-focus-status intent.</summary>
 	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum INShareFocusStatusIntentResponseCode : long {
+		/// <summary>No response code was specified.</summary>
 		Unspecified = 0,
+		/// <summary>The intent is ready to be handled.</summary>
 		Ready,
+		/// <summary>The intent is being handled and is still in progress.</summary>
 		InProgress,
+		/// <summary>The intent was handled successfully.</summary>
 		Success,
+		/// <summary>The intent could not be handled.</summary>
 		Failure,
+		/// <summary>The intent could not be handled in the extension, and the app must be launched to handle it.</summary>
 		FailureRequiringAppLaunch,
 	}
 

@@ -211,11 +211,15 @@ namespace CarPlay {
 		Bottom,
 	}
 
+	/// <summary>Enumerates when an assistant cell is shown.</summary>
 	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum CPAssistantCellVisibility : long {
+		/// <summary>The assistant cell is never shown.</summary>
 		Off = 0,
+		/// <summary>The assistant cell is shown only while a limited user interface is active.</summary>
 		WhileLimitedUIActive,
+		/// <summary>The assistant cell is always shown.</summary>
 		Always,
 	}
 

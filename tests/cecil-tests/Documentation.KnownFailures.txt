@@ -1144,9 +1144,6 @@ F:CallKit.CXErrorCodeIncomingCallError.CallIsProtected
 F:CallKit.CXErrorCodeIncomingCallError.FilteredBySensitiveParticipants
 F:CallKit.CXErrorCodeIncomingCallError.FilteredDuringRestrictedSharingMode
 F:CallKit.CXErrorCodeRequestTransactionError.CallIsProtected
-F:CarPlay.CPAssistantCellVisibility.Always
-F:CarPlay.CPAssistantCellVisibility.Off
-F:CarPlay.CPAssistantCellVisibility.WhileLimitedUIActive
 F:CarPlay.CPBarButtonStyle.None
 F:CarPlay.CPBarButtonStyle.Rounded
 F:CarPlay.CPChargingStationConnectionConnector.Ccs1
@@ -54029,7 +54026,6 @@ T:CallKit.CXSetTranslatingCallAction
 T:CarPlay.CPActionSheetTemplate
 T:CarPlay.CPAlertTemplate
 T:CarPlay.CPAssistantCellConfiguration
-T:CarPlay.CPAssistantCellVisibility
 T:CarPlay.CPBarButtonHandler
 T:CarPlay.CPBarButtonStyle
 T:CarPlay.CPButton

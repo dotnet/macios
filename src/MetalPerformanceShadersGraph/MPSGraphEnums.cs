@@ -86,9 +86,12 @@ namespace MetalPerformanceShadersGraph {
 		ArgumentMax = 5,
 	}
 
+	/// <summary>Enumerates the interpolation modes used when resizing a tensor.</summary>
 	[Native]
 	public enum MPSGraphResizeMode : ulong {
+		/// <summary>Nearest-neighbor interpolation.</summary>
 		Nearest = 0,
+		/// <summary>Bilinear interpolation.</summary>
 		Bilinear = 1,
 	}
 

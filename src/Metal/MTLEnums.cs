@@ -2524,10 +2524,13 @@ namespace Metal {
 		Sphere = 2,
 	}
 
+	/// <summary>Enumerates the visibility of symbols in a compiled Metal library.</summary>
 	[iOS (16, 4), MacCatalyst (16, 4), TV (16, 4)]
 	[Native]
 	public enum MTLCompileSymbolVisibility : long {
+		/// <summary>Symbols have the default visibility.</summary>
 		Default = 0,
+		/// <summary>Symbols are hidden, so they aren't exported from the library.</summary>
 		Hidden = 1,
 	}
 

@@ -4231,8 +4231,6 @@ F:Metal.MTLBlendFactor.Unspecialized
 F:Metal.MTLBlendOperation.Unspecialized
 F:Metal.MTLColorWriteMask.Unspecialized
 F:Metal.MTLCommandBufferError.StackOverflow
-F:Metal.MTLCompileSymbolVisibility.Default
-F:Metal.MTLCompileSymbolVisibility.Hidden
 F:Metal.MTLCoordinate2D.X
 F:Metal.MTLCoordinate2D.Y
 F:Metal.MTLCounterSampleBufferError.Internal
@@ -56848,7 +56846,6 @@ T:Metal.MTLBufferLayoutDescriptorArray
 T:Metal.MTLCaptureDescriptor
 T:Metal.MTLCommandBufferDescriptor
 T:Metal.MTLCommandQueueDescriptor
-T:Metal.MTLCompileSymbolVisibility
 T:Metal.MTLComputePassDescriptor
 T:Metal.MTLComputePassSampleBufferAttachmentDescriptor
 T:Metal.MTLComputePassSampleBufferAttachmentDescriptorArray

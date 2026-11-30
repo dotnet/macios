@@ -202,8 +202,11 @@ namespace MonoTests.System.Net.Http {
 					var size = Convert.ToInt32 (sizeLine.Trim (), 16);
 					if (size == 0) {
 						// Skip any trailers.
-						while (!string.IsNullOrEmpty (ReadLine (stream))) {
+						string? trailerLine;
+						while ((trailerLine = ReadLine (stream)) is not null && trailerLine.Length > 0) {
 						}
+						if (trailerLine is null)
+							throw new IOException ("Unexpected end of chunked request trailers.");
 						break;
 					}
 					CopyBytes (stream, body, size);

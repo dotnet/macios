@@ -223,7 +223,7 @@ namespace SensorKit {
 		AgeLimit,
 		/// <summary>The data was deleted because no clients were interested in it.</summary>
 		NoInterestedClients,
-		/// <summary>The system deleted the data.</summary>
+		/// <summary>The system deleted the data because it was in an invalid state.</summary>
 		SystemInitiated,
 	}
 

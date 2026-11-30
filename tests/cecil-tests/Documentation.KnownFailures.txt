@@ -3180,7 +3180,6 @@ F:HealthKit.HKCategoryTypeIdentifier.ToothbrushingEvent
 F:HealthKit.HKCategoryTypeIdentifier.VaginalDryness
 F:HealthKit.HKCategoryTypeIdentifier.Vomiting
 F:HealthKit.HKCategoryTypeIdentifier.Wheezing
-F:HealthKit.HKCategoryValueEnvironmentalAudioExposureEvent.MomentaryLimit
 F:HealthKit.HKCategoryValueHeadphoneAudioExposureEvent.SevenDayLimit
 F:HealthKit.HKCategoryValueLowCardioFitnessEvent.LowFitness
 F:HealthKit.HKCategoryValueMenstrualFlow.None
@@ -55910,7 +55909,6 @@ T:HealthKit.HKAudiogramSampleType
 T:HealthKit.HKAudiogramSensitivityPoint
 T:HealthKit.HKAudiogramSensitivityPointClampingRange
 T:HealthKit.HKAudiogramSensitivityTest
-T:HealthKit.HKCategoryValueEnvironmentalAudioExposureEvent
 T:HealthKit.HKCategoryValueHeadphoneAudioExposureEvent
 T:HealthKit.HKCategoryValueLowCardioFitnessEvent
 T:HealthKit.HKCategoryValuePregnancyTestResult

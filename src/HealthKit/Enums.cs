@@ -844,10 +844,12 @@ namespace HealthKit {
 		Version2 = 2,
 	}
 
+	/// <summary>Enumerates the types of environmental audio exposure events.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HKCategoryValueEnvironmentalAudioExposureEvent : long {
+		/// <summary>The momentary audio exposure limit was exceeded.</summary>
 		MomentaryLimit = 1,
 	}
 

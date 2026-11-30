@@ -3521,10 +3521,13 @@ namespace VideoToolbox {
 		bool HasDiscontinuity { get; set; }
 	}
 
+	/// <summary>Enumerates the flags of a frame submitted for motion estimation.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Flags]
 	public enum VTMotionEstimationFrameFlags : uint {
+		/// <summary>No flags.</summary>
 		None = 0,
+		/// <summary>The current buffer will be the reference buffer for the next frame.</summary>
 		CurrentBufferWillBeNextReferenceBuffer = 1u << 0,
 	}
 

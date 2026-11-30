@@ -912,9 +912,6 @@ F:AVKit.AVKitError.ContentDisallowedByPasscode
 F:AVKit.AVKitError.ContentDisallowedByProfile
 F:AVKit.AVKitError.ContentRatingUnknown
 F:AVKit.AVKitError.RecordingFailed
-F:AVKit.AVRoutePickerViewButtonStyle.Custom
-F:AVKit.AVRoutePickerViewButtonStyle.Plain
-F:AVKit.AVRoutePickerViewButtonStyle.System
 F:AVKit.AVVideoFrameAnalysisType.AVVideoFrameAnalysisTypeDefault
 F:AVKit.AVVideoFrameAnalysisType.AVVideoFrameAnalysisTypeMachineReadableCode
 F:AVKit.AVVideoFrameAnalysisType.AVVideoFrameAnalysisTypeNone
@@ -53427,7 +53424,6 @@ T:AVKit.AVPlaybackUserInterfaceTimelineSegment
 T:AVKit.AVPlayerView
 T:AVKit.AVPlayerViewTrimResult
 T:AVKit.AVRoutePickerView
-T:AVKit.AVRoutePickerViewButtonStyle
 T:AVKit.AVVideoFrameAnalysisType
 T:AVKit.UIWindow_AVAdditions
 T:AVRouting.AVCustomDeviceRoute

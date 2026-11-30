@@ -1022,11 +1022,15 @@ namespace AVKit {
 		AVCustomRoutingController CustomRoutingController { get; set; }
 	}
 
+	/// <summary>Enumerates the styles of the button of a route picker view.</summary>
 	[NoiOS, NoMac, NoMacCatalyst]
 	[Native]
 	public enum AVRoutePickerViewButtonStyle : long {
+		/// <summary>The system style.</summary>
 		System,
+		/// <summary>A plain style, without a background.</summary>
 		Plain,
+		/// <summary>A custom style that is provided by the app.</summary>
 		Custom,
 	}
 

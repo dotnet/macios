@@ -37237,12 +37237,17 @@ namespace UIKit {
 		SupplementaryHeader = 1 << 0,
 	}
 
+	/// <summary>Enumerates the prominence levels of a color.</summary>
 	[Native]
 	[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UIColorProminence : long {
+		/// <summary>The primary, most prominent level.</summary>
 		Primary,
+		/// <summary>The secondary level.</summary>
 		Secondary,
+		/// <summary>The tertiary level.</summary>
 		Tertiary,
+		/// <summary>The quaternary, least prominent level.</summary>
 		Quaternary,
 	}
 

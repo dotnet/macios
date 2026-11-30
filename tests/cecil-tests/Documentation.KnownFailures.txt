@@ -6051,10 +6051,6 @@ F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterial
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialDark
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialLight
 F:UIKit.UIButtonType.Close
-F:UIKit.UIColorProminence.Primary
-F:UIKit.UIColorProminence.Quaternary
-F:UIKit.UIColorProminence.Secondary
-F:UIKit.UIColorProminence.Tertiary
 F:UIKit.UIContentInsetsReference.Automatic
 F:UIKit.UIContentInsetsReference.LayoutMargins
 F:UIKit.UIContentInsetsReference.None
@@ -58474,7 +58470,6 @@ T:UIKit.UICollisionBehavior
 T:UIKit.UIColor
 T:UIKit.UIColorEffect
 T:UIKit.UIColorPickerViewController
-T:UIKit.UIColorProminence
 T:UIKit.UIColorWell
 T:UIKit.UICommand
 T:UIKit.UICommandAlternate

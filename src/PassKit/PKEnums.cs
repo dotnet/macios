@@ -429,11 +429,15 @@ namespace PassKit {
 		SetupError,
 	}
 
+	/// <summary>Enumerates the results of sharing a secure element pass.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), NoTV, NoMac]
 	[Native]
 	public enum PKShareSecureElementPassResult : long {
+		/// <summary>The user canceled sharing.</summary>
 		Canceled,
+		/// <summary>The pass was shared.</summary>
 		Shared,
+		/// <summary>Sharing failed.</summary>
 		Failed,
 	}
 

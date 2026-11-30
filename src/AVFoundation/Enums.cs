@@ -2585,14 +2585,18 @@ namespace AVFoundation {
 		AppleImmersiveVideo,
 	}
 
+	/// <summary>Enumerates the cues of an interstitial event.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	enum AVPlayerInterstitialEventCue {
+		/// <summary>No cue.</summary>
 		[Field ("AVPlayerInterstitialEventNoCue")]
 		NoCue,
 
+		/// <summary>The cue to join an interstitial event.</summary>
 		[Field ("AVPlayerInterstitialEventJoinCue")]
 		JoinCue,
 
+		/// <summary>The cue to leave an interstitial event.</summary>
 		[Field ("AVPlayerInterstitialEventLeaveCue")]
 		LeaveCue,
 	}

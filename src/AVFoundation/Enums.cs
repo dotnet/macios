@@ -1931,15 +1931,21 @@ namespace AVFoundation {
 		MonoStereoAndMultichannel = 7,
 	}
 
+	/// <summary>Enumerates the device orientations used to orient stereo audio.</summary>
 	[TV (14, 0)]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum AVAudioStereoOrientation : long {
+		/// <summary>No orientation.</summary>
 		None = 0,
+		/// <summary>The device is in portrait orientation.</summary>
 		Portrait = 1,
+		/// <summary>The device is in portrait orientation, upside down.</summary>
 		PortraitUpsideDown = 2,
+		/// <summary>The device is in landscape orientation, rotated to the right.</summary>
 		LandscapeRight = 3,
+		/// <summary>The device is in landscape orientation, rotated to the left.</summary>
 		LandscapeLeft = 4,
 	}
 

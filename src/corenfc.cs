@@ -837,14 +837,20 @@ namespace CoreNFC {
 		CommunicationPerformance = 2,
 	}
 
+	/// <summary>Enumerates the maximum number of time slots in a FeliCa polling command.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NFCFeliCaPollingTimeSlot
 		: long {
+		/// <summary>One time slot.</summary>
 		Max1 = 0,
+		/// <summary>Up to two time slots.</summary>
 		Max2 = 1,
+		/// <summary>Up to four time slots.</summary>
 		Max4 = 3,
+		/// <summary>Up to eight time slots.</summary>
 		Max8 = 7,
+		/// <summary>Up to sixteen time slots.</summary>
 		Max16 = 15,
 	}
 

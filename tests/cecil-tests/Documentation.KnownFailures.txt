@@ -1652,11 +1652,6 @@ F:CoreMotion.CMWaterSubmersionDepthState.Unknown
 F:CoreMotion.CMWaterSubmersionState.NotSubmerged
 F:CoreMotion.CMWaterSubmersionState.Submerged
 F:CoreMotion.CMWaterSubmersionState.Unknown
-F:CoreNFC.NFCFeliCaPollingTimeSlot.Max1
-F:CoreNFC.NFCFeliCaPollingTimeSlot.Max16
-F:CoreNFC.NFCFeliCaPollingTimeSlot.Max2
-F:CoreNFC.NFCFeliCaPollingTimeSlot.Max4
-F:CoreNFC.NFCFeliCaPollingTimeSlot.Max8
 F:CoreNFC.NFCIso15693RequestFlag.Address
 F:CoreNFC.NFCIso15693RequestFlag.CommandSpecificBit8
 F:CoreNFC.NFCIso15693RequestFlag.DualSubCarriers
@@ -54210,7 +54205,6 @@ T:CoreMotion.CMWaterSubmersionMeasurement
 T:CoreMotion.CMWaterSubmersionState
 T:CoreMotion.CMWaterTemperature
 T:CoreNFC.NFCFeliCaPollingCompletionHandler
-T:CoreNFC.NFCFeliCaPollingTimeSlot
 T:CoreNFC.NFCFeliCaReadWithoutEncryptionCompletionHandler
 T:CoreNFC.NFCFeliCaRequestServiceV2CompletionHandler
 T:CoreNFC.NFCFeliCaRequestSpecificationVersionCompletionHandler

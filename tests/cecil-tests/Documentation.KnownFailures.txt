@@ -3195,9 +3195,6 @@ F:HealthKit.HKErrorCode.NoData
 F:HealthKit.HKErrorCode.NotPermissibleForGuestUserMode
 F:HealthKit.HKErrorCode.RequiredAuthorizationDenied
 F:HealthKit.HKErrorCode.WorkoutActivityNotAllowed
-F:HealthKit.HKFhirRelease.Dstu2
-F:HealthKit.HKFhirRelease.R4
-F:HealthKit.HKFhirRelease.Unknown
 F:HealthKit.HKFhirResourceType.Coverage
 F:HealthKit.HKFhirResourceType.DiagnosticReport
 F:HealthKit.HKFhirResourceType.DocumentReference
@@ -55878,7 +55875,6 @@ T:HealthKit.HKElectrocardiogramQuery
 T:HealthKit.HKElectrocardiogramQueryDataHandler
 T:HealthKit.HKElectrocardiogramType
 T:HealthKit.HKElectrocardiogramVoltageMeasurement
-T:HealthKit.HKFhirRelease
 T:HealthKit.HKFhirVersion
 T:HealthKit.HKGad7Assessment
 T:HealthKit.HKGad7AssessmentAnswer

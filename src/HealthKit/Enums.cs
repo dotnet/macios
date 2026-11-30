@@ -947,13 +947,17 @@ namespace HealthKit {
 		Present = 2,
 	}
 
+	/// <summary>Enumerates the releases of the FHIR (Fast Healthcare Interoperability Resources) standard.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	public enum HKFhirRelease {
+		/// <summary>The DSTU2 release.</summary>
 		[Field ("HKFHIRReleaseDSTU2")]
 		Dstu2,
+		/// <summary>The R4 release.</summary>
 		[Field ("HKFHIRReleaseR4")]
 		R4,
+		/// <summary>The release is unknown.</summary>
 		[Field ("HKFHIRReleaseUnknown")]
 		Unknown,
 	}

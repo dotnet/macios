@@ -2768,14 +2768,20 @@ namespace Intents {
 		CheckIn,
 	}
 
+	/// <summary>Enumerates the statuses of a reservation.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INReservationStatus : long {
+		/// <summary>The status is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The reservation was canceled.</summary>
 		Canceled,
+		/// <summary>The reservation is pending.</summary>
 		Pending,
+		/// <summary>The reservation is on hold.</summary>
 		Hold,
+		/// <summary>The reservation is confirmed.</summary>
 		Confirmed,
 	}
 

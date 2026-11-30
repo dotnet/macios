@@ -23270,11 +23270,15 @@ namespace AppKit {
 		NSString [] ValidAttributesForMarkedText { get; }
 	}
 
+	/// <summary>Enumerates how the user can interact with text.</summary>
 	[Mac (27, 0), NoMacCatalyst]
 	[Native]
 	public enum NSTextSelectionMode : long {
+		/// <summary>The text can be selected and edited.</summary>
 		Editable,
+		/// <summary>The text can be selected but not edited.</summary>
 		Selectable,
+		/// <summary>The text can't be selected or edited.</summary>
 		NonInteractive,
 	}
 

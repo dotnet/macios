@@ -620,9 +620,11 @@ namespace Vision {
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to detect 3D human body poses.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	enum VNDetectHumanBodyPose3DRequestRevision : ulong {
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 

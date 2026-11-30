@@ -6084,8 +6084,6 @@ F:UIKit.UISplitViewControllerDisplayMode.TwoDisplaceSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoOverSecondary
 F:UIKit.UIStatusBarStyle.DarkContent
 F:UIKit.UITableViewStyle.InsetGrouped
-F:UIKit.UITextAttachmentViewProviderReusePolicy.EditingInlineParagraphs
-F:UIKit.UITextAttachmentViewProviderReusePolicy.ScrollingOutOfViewport
 F:UIKit.UITextFormattingViewControllerChangeType.DecreaseFontSize
 F:UIKit.UITextFormattingViewControllerChangeType.DecreaseIndentation
 F:UIKit.UITextFormattingViewControllerChangeType.Font
@@ -58231,7 +58229,6 @@ T:UIKit.UITabSidebarScrollTarget
 T:UIKit.UITapGestureRecognizer
 T:UIKit.UITargetedPreview
 T:UIKit.UITextAlignmentExtensions
-T:UIKit.UITextAttachmentViewProviderReusePolicy
 T:UIKit.UITextAttributesConversionHandler
 T:UIKit.UITextChecker
 T:UIKit.UITextCheckerGrammarCompletionHandler

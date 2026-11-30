@@ -5503,11 +5503,14 @@ namespace UIKit {
 	}
 
 	// NSUInteger -> UITextView.h
+	/// <summary>Enumerates when a text attachment view provider can reuse its view.</summary>
 	[Flags]
 	[TV (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum UITextAttachmentViewProviderReusePolicy : ulong {
+		/// <summary>The view can be reused when it scrolls out of the viewport.</summary>
 		ScrollingOutOfViewport = 1uL << 0,
+		/// <summary>The view can be reused when the text is edited inline.</summary>
 		EditingInlineParagraphs = 1uL << 1,
 	}
 

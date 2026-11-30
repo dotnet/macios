@@ -54,8 +54,8 @@ namespace ImageCaptureCore {
 	public enum ICReturnCodeOffset : long {
 #else
 	public enum ICReturnCodeOffset {
-		/// <summary>The base value of the thumbnail error codes.</summary>
 #endif
+		/// <summary>The base value of the thumbnail error codes.</summary>
 		Thumbnail = -21000,
 		/// <summary>The base value of the metadata error codes.</summary>
 		Metadata = -21050,

@@ -5384,9 +5384,6 @@ F:QuickLookThumbnailing.QLThumbnailGenerationRequestRepresentationTypes.Thumbnai
 F:QuickLookThumbnailing.QLThumbnailRepresentationType.Icon
 F:QuickLookThumbnailing.QLThumbnailRepresentationType.LowQualityThumbnail
 F:QuickLookThumbnailing.QLThumbnailRepresentationType.Thumbnail
-F:SafetyKit.SAAuthorizationStatus.Authorized
-F:SafetyKit.SAAuthorizationStatus.Denied
-F:SafetyKit.SAAuthorizationStatus.NotDetermined
 F:SafetyKit.SACrashDetectionEventResponse.Attempted
 F:SafetyKit.SACrashDetectionEventResponse.Disabled
 F:SafetyKit.SAEmergencyResponseManagerVoiceCallStatus.Active
@@ -58053,7 +58050,6 @@ T:SafariServices.SFSafariViewControllerDataStore
 T:SafariServices.SFSafariViewControllerPrewarmingToken
 T:SafariServices.SFSafariWindow
 T:SafariServices.SFUniversalLink
-T:SafetyKit.SAAuthorizationStatus
 T:SafetyKit.SACrashDetectionEvent
 T:SafetyKit.SACrashDetectionEventResponse
 T:SafetyKit.SACrashDetectionManager

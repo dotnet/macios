@@ -12,11 +12,15 @@
 
 namespace SafetyKit {
 
+	/// <summary>Enumerates the states of the user's authorization for the app to use SafetyKit.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), NoTV]
 	[Native]
 	public enum SAAuthorizationStatus : long {
+		/// <summary>The user has not been asked yet.</summary>
 		NotDetermined = 0,
+		/// <summary>The user denied access.</summary>
 		Denied,
+		/// <summary>The user authorized access.</summary>
 		Authorized,
 	}
 

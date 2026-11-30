@@ -2909,25 +2909,40 @@ namespace Intents {
 		RequiringInAppAuthentication,
 	}
 
+	/// <summary>Enumerates the response codes for a start-call intent.</summary>
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INStartCallIntentResponseCode : long {
+		/// <summary>No response code was specified.</summary>
 		Unspecified = 0,
+		/// <summary>The intent is ready to be handled.</summary>
 		Ready,
+		/// <summary>The intent must be continued in the app.</summary>
 		ContinueInApp,
+		/// <summary>The user must confirm before the call starts.</summary>
 		UserConfirmationRequired,
+		/// <summary>The intent could not be handled.</summary>
 		Failure,
+		/// <summary>The intent could not be handled in the extension, and the app must be launched to handle it.</summary>
 		FailureRequiringAppLaunch,
+		/// <summary>The calling service isn't available.</summary>
 		FailureCallingServiceNotAvailable,
+		/// <summary>The app doesn't support calling this contact.</summary>
 		FailureContactNotSupportedByApp,
+		/// <summary>Airplane mode is enabled.</summary>
 		FailureAirplaneModeEnabled,
+		/// <summary>The call couldn't be handed off.</summary>
 		FailureUnableToHandOff,
+		/// <summary>The app must be configured before calls can be made.</summary>
 		FailureAppConfigurationRequired,
+		/// <summary>A call is already in progress.</summary>
 		FailureCallInProgress,
+		/// <summary>A call is currently ringing.</summary>
 		[Deprecated (PlatformName.iOS, 16, 0)]
 		[Deprecated (PlatformName.MacCatalyst, 16, 0)]
 		FailureCallRinging,
+		/// <summary>A response code value. This is a placeholder and shouldn't normally be used.</summary>
 		[NoTV, NoMac, iOS (17, 0), MacCatalyst (17, 0)]
 		ResponseCode,
 	}

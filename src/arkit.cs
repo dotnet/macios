@@ -227,12 +227,18 @@ namespace ARKit {
 		Door,
 	}
 
+	/// <summary>Enumerates the goals of the coaching overlay.</summary>
 	[Native]
 	public enum ARCoachingGoal : long {
+		/// <summary>Coach the user to achieve normal tracking.</summary>
 		Tracking,
+		/// <summary>Coach the user to find a horizontal plane.</summary>
 		HorizontalPlane,
+		/// <summary>Coach the user to find a vertical plane.</summary>
 		VerticalPlane,
+		/// <summary>Coach the user to find a horizontal or vertical plane.</summary>
 		AnyPlane,
+		/// <summary>Coach the user to achieve geographic tracking.</summary>
 		[iOS (15, 0)]
 		GeoTracking,
 	}

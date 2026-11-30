@@ -52,11 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:ARKit.ARCoachingGoal.AnyPlane
-F:ARKit.ARCoachingGoal.GeoTracking
-F:ARKit.ARCoachingGoal.HorizontalPlane
-F:ARKit.ARCoachingGoal.Tracking
-F:ARKit.ARCoachingGoal.VerticalPlane
 F:ARKit.ARCollaborationDataPriority.Critical
 F:ARKit.ARCollaborationDataPriority.Optional
 F:ARKit.ARConfidenceLevel.High
@@ -52934,7 +52929,6 @@ T:ARKit.ARAppClipCodeAnchor
 T:ARKit.ARBody2D
 T:ARKit.ARBodyAnchor
 T:ARKit.ARBodyTrackingConfiguration
-T:ARKit.ARCoachingGoal
 T:ARKit.ARCoachingOverlayView
 T:ARKit.ARCollaborationData
 T:ARKit.ARCollaborationDataPriority

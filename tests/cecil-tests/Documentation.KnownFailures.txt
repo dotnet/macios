@@ -6271,9 +6271,6 @@ F:VideoSubscriberAccount.VSUserAccountQueryOptions.AllDevices
 F:VideoSubscriberAccount.VSUserAccountQueryOptions.None
 F:VideoSubscriberAccount.VSUserAccountType.Free
 F:VideoSubscriberAccount.VSUserAccountType.Paid
-F:VideoToolbox.VTCameraCalibrationLensRole.Left
-F:VideoToolbox.VTCameraCalibrationLensRole.Mono
-F:VideoToolbox.VTCameraCalibrationLensRole.Right
 F:VideoToolbox.VTDecodeFrameFlags.None
 F:VideoToolbox.VTDecodeInfoFlags.FrameInterrupted
 F:VideoToolbox.VTDecodeInfoFlags.None
@@ -58281,7 +58278,6 @@ T:VideoSubscriberAccount.VSUserAccountManagerQueryAutoSignInTokenCallback
 T:VideoSubscriberAccount.VSUserAccountManagerRequestAutoSignInAuthorizationCallback
 T:VideoSubscriberAccount.VSUserAccountQueryOptions
 T:VideoSubscriberAccount.VSUserAccountType
-T:VideoToolbox.VTCameraCalibrationLensRole
 T:VideoToolbox.VTCompressionPreset
 T:VideoToolbox.VTCompressionPresetKey
 T:VideoToolbox.VTCompressionPropertyCameraCalibration

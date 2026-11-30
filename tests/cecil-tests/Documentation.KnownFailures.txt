@@ -2283,9 +2283,6 @@ F:CoreVideo.CVVersatileBayerPattern.Bggr
 F:CoreVideo.CVVersatileBayerPattern.Gbrg
 F:CoreVideo.CVVersatileBayerPattern.Grbg
 F:CoreVideo.CVVersatileBayerPattern.Rggb
-F:CryptoTokenKit.TKSmartCardPinConfirmation.Current
-F:CryptoTokenKit.TKSmartCardPinConfirmation.New
-F:CryptoTokenKit.TKSmartCardPinConfirmation.None
 F:CryptoTokenKit.TKSmartCardPinEncoding.Ascii
 F:CryptoTokenKit.TKSmartCardPinEncoding.Bcd
 F:CryptoTokenKit.TKSmartCardPinEncoding.Binary
@@ -54337,7 +54334,6 @@ T:CryptoTokenKit.TKSmartCard
 T:CryptoTokenKit.TKSmartCardAtr
 T:CryptoTokenKit.TKSmartCardAtrInterfaceGroup
 T:CryptoTokenKit.TKSmartCardExecuteCallback
-T:CryptoTokenKit.TKSmartCardPinConfirmation
 T:CryptoTokenKit.TKSmartCardPinEncoding
 T:CryptoTokenKit.TKSmartCardPinFormat
 T:CryptoTokenKit.TKSmartCardPinJustification

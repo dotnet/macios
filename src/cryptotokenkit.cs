@@ -104,6 +104,7 @@ namespace CryptoTokenKit {
 		Timeout = (1uL << 2),
 	}
 
+	/// <summary>Enumerates which PINs the user must enter to confirm a PIN change.</summary>
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
@@ -111,8 +112,11 @@ namespace CryptoTokenKit {
 	[MacCatalyst (13, 1)]
 	[Native ("TKSmartCardPINConfirmation")]
 	public enum TKSmartCardPinConfirmation : ulong {
+		/// <summary>No confirmation.</summary>
 		None = 0x0,
+		/// <summary>The user must confirm the new PIN.</summary>
 		New = (1uL << 0),
+		/// <summary>The user must enter the current PIN.</summary>
 		Current = (1uL << 1),
 	}
 

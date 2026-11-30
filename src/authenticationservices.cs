@@ -740,14 +740,20 @@ namespace AuthenticationServices {
 		CrossPlatform,
 	}
 
+	/// <summary>Enumerates the types of federation of a Platform SSO extension.</summary>
 	[NoTV, NoiOS, NoMacCatalyst]
 	[Native]
 	public enum ASAuthorizationProviderExtensionFederationType : long {
+		/// <summary>No federation.</summary>
 		None = 0,
+		/// <summary>WS-Trust federation.</summary>
 		WSTrust = 1,
+		/// <summary>Dynamic WS-Trust federation.</summary>
 		DynamicWSTrust = 2,
+		/// <summary>OpenID federation.</summary>
 		[Mac (27, 0)]
 		OpenId = 3,
+		/// <summary>Dynamic OpenID federation.</summary>
 		[Mac (27, 0)]
 		DynamicOpenId = 4,
 	}

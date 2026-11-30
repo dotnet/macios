@@ -26266,12 +26266,17 @@ namespace AVFoundation {
 		Granted = ('g' << 24) + ('r' << 16) + ('n' << 8) + 't', // 'grnt'
 	}
 
+	/// <summary>Enumerates the permission states for injecting audio into the microphone stream.</summary>
 	[iOS (18, 2), TV (18, 2), Mac (15, 2), MacCatalyst (18, 2)]
 	[Native]
 	public enum AVAudioApplicationMicrophoneInjectionPermission : long {
+		/// <summary>The microphone injection service is disabled.</summary>
 		ServiceDisabled = ('s' << 24) + ('r' << 16) + ('d' << 8) + 's', // 'srds'
+		/// <summary>The user hasn't been asked for permission yet.</summary>
 		Undetermined = ('u' << 24) + ('n' << 16) + ('d' << 8) + 't', // 'undt'
+		/// <summary>The user denied permission.</summary>
 		Denied = ('d' << 24) + ('e' << 16) + ('n' << 8) + 'y', // 'deny'
+		/// <summary>The user granted permission.</summary>
 		Granted = ('g' << 24) + ('r' << 16) + ('n' << 8) + 't', // 'grnt'
 	}
 

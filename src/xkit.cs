@@ -5465,12 +5465,16 @@ namespace UIKit {
 	[Native]
 #if MONOMAC
 	public enum NSWritingToolsCoordinatorContextScope : long
+	/// <summary>Enumerates the scopes of the text that Writing Tools gets as context.</summary>
 #else
 	public enum UIWritingToolsCoordinatorContextScope : long
 #endif
 	{
+		/// <summary>The text the user selected.</summary>
 		UserSelection,
+		/// <summary>The whole document.</summary>
 		FullDocument,
+		/// <summary>The visible area of the document.</summary>
 		VisibleArea,
 	}
 

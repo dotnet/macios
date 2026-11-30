@@ -6091,9 +6091,6 @@ F:UIKit.UITouchProperties.Roll
 F:UIKit.UITouchType.IndirectPointer
 F:UIKit.UIUserInterfaceIdiom.Mac
 F:UIKit.UIUserInterfaceIdiom.Vision
-F:UIKit.UIWritingToolsCoordinatorContextScope.FullDocument
-F:UIKit.UIWritingToolsCoordinatorContextScope.UserSelection
-F:UIKit.UIWritingToolsCoordinatorContextScope.VisibleArea
 F:UIKit.UIWritingToolsCoordinatorState.Inactive
 F:UIKit.UIWritingToolsCoordinatorState.InteractiveResting
 F:UIKit.UIWritingToolsCoordinatorState.InteractiveStreaming
@@ -58205,7 +58202,6 @@ T:UIKit.UIWindowSceneStandardPlacement
 T:UIKit.UIWritingToolsCoordinator
 T:UIKit.UIWritingToolsCoordinatorAnimationParameters
 T:UIKit.UIWritingToolsCoordinatorContext
-T:UIKit.UIWritingToolsCoordinatorContextScope
 T:UIKit.UIWritingToolsCoordinatorDelegateReplaceRangeCallback
 T:UIKit.UIWritingToolsCoordinatorDelegateRequestsBoundingBezierPathsCallback
 T:UIKit.UIWritingToolsCoordinatorDelegateRequestsContextsCallback

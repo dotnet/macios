@@ -633,8 +633,10 @@ namespace CoreMedia {
 		Right,
 	}
 
+	/// <summary>Enumerates the origins of the extrinsic parameters in camera calibration data.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum CMFormatDescriptionCameraCalibrationExtrinsicOriginSource {
+		/// <summary>The origin is the baseline of a stereo camera system.</summary>
 		[Field ("kCMFormatDescriptionCameraCalibrationExtrinsicOriginSource_StereoCameraSystemBaseline")]
 		StereoCameraSystemBaseline,
 	}

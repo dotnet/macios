@@ -29,6 +29,9 @@ namespace Xamarin.Tests {
 				</Project>
 				"""));
 			var properties = GetDefaultProperties (runtimeIdentifiers);
+			var checkStripping = platform == ApplePlatform.MacOSX && customPublishDir;
+			if (checkStripping)
+				properties ["NoSymbolStrip"] = "false";
 			var linkModeProperty = platform == ApplePlatform.MacOSX ? "LinkMode" : "MtouchLink";
 			if (customPublishDir) {
 				properties ["PublishDir"] = Path.Combine (projectDirectory, "bin") + Path.DirectorySeparatorChar;
@@ -50,17 +53,34 @@ namespace Xamarin.Tests {
 			properties [linkModeProperty] = unlinkedMode;
 			DotNet.AssertBuild (projectPath, properties);
 			var unlinkedFiles = GetManagedBundleFiles ();
+			string? stripStamp = null;
+			DateTime stripTime = default;
+			if (checkStripping) {
+				var stripStamps = Directory.GetFiles (Path.Combine (projectDirectory, "obj"), "libSystem.Native.dylib", SearchOption.AllDirectories)
+					.Where (v => v.Contains ($"{Path.DirectorySeparatorChar}strip{Path.DirectorySeparatorChar}"))
+					.ToArray ();
+				Assert.That (stripStamps, Has.Length.EqualTo (1), "Native library strip stamp");
+				stripStamp = stripStamps.Single ();
+				stripTime = File.GetLastWriteTimeUtc (stripStamp);
+			}
 			File.WriteAllText (markerPath, "Removed when build properties change");
 
 			properties [linkModeProperty] = linkedMode;
 			DotNet.AssertBuild (projectPath, properties);
 			Assert.That (markerPath, Does.Not.Exist, "Changed properties recreate the bundle");
 			var incrementalFiles = GetManagedBundleFiles ();
+			if (stripStamp is not null) {
+				Assert.That (stripStamp, Does.Exist, "Recopied native library is stripped");
+				Assert.That (File.GetLastWriteTimeUtc (stripStamp), Is.GreaterThan (stripTime), "Property change reruns native library stripping");
+				stripTime = File.GetLastWriteTimeUtc (stripStamp);
+			}
 			File.WriteAllText (markerPath, "Preserved when build properties do not change");
 
 			DotNet.AssertBuild (projectPath, properties);
 			Assert.That (markerPath, Does.Exist, "Unchanged properties preserve the bundle");
 			Assert.That (GetManagedBundleFiles (), Is.EquivalentTo (incrementalFiles), "Unchanged linked build");
+			if (stripStamp is not null)
+				Assert.That (File.GetLastWriteTimeUtc (stripStamp), Is.EqualTo (stripTime), "Unchanged build skips native library stripping");
 
 			properties [linkModeProperty] = unlinkedMode;
 			DotNet.AssertBuild (projectPath, properties);

@@ -478,15 +478,21 @@ namespace ImageCaptureCore {
 		MemoryBased = 1,
 	}
 
+	/// <summary>Enumerates the transports a device can use to connect to the computer.</summary>
 	enum ICTransportType {
+		/// <summary>USB.</summary>
 		[Field ("ICTransportTypeUSB")]
 		Usb,
+		/// <summary>FireWire.</summary>
 		[Field ("ICTransportTypeFireWire")]
 		FireWire,
+		/// <summary>Bluetooth.</summary>
 		[Field ("ICTransportTypeBluetooth")]
 		Bluetooth,
+		/// <summary>TCP/IP.</summary>
 		[Field ("ICTransportTypeTCPIP")]
 		TcpIp,
+		/// <summary>Mass storage.</summary>
 		[Field ("ICTransportTypeMassStorage")]
 		MassStorage,
 		/// <summary>Represents a proximity transport type for devices.</summary>

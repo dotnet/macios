@@ -3538,11 +3538,6 @@ F:IdentityLookup.ILMessageFilterSubAction.TransactionalPublicServices
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalReminders
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalRewards
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalWeather
-F:ImageCaptureCore.ICTransportType.Bluetooth
-F:ImageCaptureCore.ICTransportType.FireWire
-F:ImageCaptureCore.ICTransportType.MassStorage
-F:ImageCaptureCore.ICTransportType.TcpIp
-F:ImageCaptureCore.ICTransportType.Usb
 F:ImageIO.CGImageAnimationStatus.AllocationFailure
 F:ImageIO.CGImageAnimationStatus.CorruptInputImage
 F:ImageIO.CGImageAnimationStatus.IncompleteInputImage
@@ -55909,7 +55904,6 @@ T:ImageCaptureCore.ICScannerFunctionalUnitNegativeTransparency
 T:ImageCaptureCore.ICScannerFunctionalUnitPositiveTransparency
 T:ImageCaptureCore.ICScannerStatus
 T:ImageCaptureCore.ICStatusNotificationKeys
-T:ImageCaptureCore.ICTransportType
 T:ImageIO.CGCopyImageSourceOptions
 T:ImageIO.CGImageAnimation
 T:ImageIO.CGImageAnimation.CGImageSourceAnimationHandler

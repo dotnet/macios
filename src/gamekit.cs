@@ -4611,12 +4611,17 @@ namespace GameKit {
 		Asynchronous = 2,
 	}
 
+	/// <summary>Enumerates the states of a game activity.</summary>
 	[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum GKGameActivityState : ulong {
+		/// <summary>The activity was created, but hasn't started.</summary>
 		Initialized = 0,
+		/// <summary>The activity is in progress.</summary>
 		Active = 1,
+		/// <summary>The activity is paused.</summary>
 		Paused = 2,
+		/// <summary>The activity has ended.</summary>
 		Ended = 4,
 	}
 

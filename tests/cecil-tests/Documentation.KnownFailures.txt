@@ -6030,12 +6030,6 @@ F:TVServices.TVTopShelfItemImageTraits.Scale2x
 F:TVServices.TVTopShelfSectionedItemImageShape.Hdtv
 F:TVServices.TVTopShelfSectionedItemImageShape.Poster
 F:TVServices.TVTopShelfSectionedItemImageShape.Square
-F:UIKit.NSDirectionalRectEdge.All
-F:UIKit.NSDirectionalRectEdge.Bottom
-F:UIKit.NSDirectionalRectEdge.Leading
-F:UIKit.NSDirectionalRectEdge.None
-F:UIKit.NSDirectionalRectEdge.Top
-F:UIKit.NSDirectionalRectEdge.Trailing
 F:UIKit.NSLineBreakStrategy.HangulWordPriority
 F:UIKit.NSLineBreakStrategy.None
 F:UIKit.NSLineBreakStrategy.PushOut
@@ -58589,7 +58583,6 @@ T:UIKit.NSDiffableDataSourceSectionSnapshot`1
 T:UIKit.NSDiffableDataSourceSectionTransaction`2
 T:UIKit.NSDiffableDataSourceSnapshot`2
 T:UIKit.NSDiffableDataSourceTransaction`2
-T:UIKit.NSDirectionalRectEdge
 T:UIKit.NSLineBreakStrategy
 T:UIKit.NSObject_UIAccessibilityHitTest
 T:UIKit.NSObject_UIAccessibilityTextNavigation

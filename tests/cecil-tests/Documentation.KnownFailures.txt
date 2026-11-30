@@ -116,10 +116,6 @@ F:AppKit.NSGlassEffectViewStyle.Regular
 F:AppKit.NSHorizontalDirections.All
 F:AppKit.NSHorizontalDirections.Left
 F:AppKit.NSHorizontalDirections.Right
-F:AppKit.NSLineBreakStrategy.HangulWordPriority
-F:AppKit.NSLineBreakStrategy.None
-F:AppKit.NSLineBreakStrategy.PushOut
-F:AppKit.NSLineBreakStrategy.Standard
 F:AppKit.NSMenuItemImageVisibility.Automatic
 F:AppKit.NSMenuItemImageVisibility.Hidden
 F:AppKit.NSMenuItemImageVisibility.Visible
@@ -52281,7 +52277,6 @@ T:AppKit.NSLayoutGuide
 T:AppKit.NSLayoutManager_NSTextViewSupport
 T:AppKit.NSLevelIndicator
 T:AppKit.NSLevelIndicatorCell
-T:AppKit.NSLineBreakStrategy
 T:AppKit.NSMagnificationGestureRecognizer
 T:AppKit.NSMatrix
 T:AppKit.NSMenu

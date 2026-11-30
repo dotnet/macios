@@ -3937,11 +3937,14 @@ namespace UIKit {
 		bool ResolvesNaturalAlignmentWithBaseWritingDirection { get; set; }
 	}
 
+	/// <summary>Enumerates the options for enumerating the text elements of a text content manager.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Flags]
 	[Native]
 	public enum NSTextContentManagerEnumerationOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>Enumerates the text elements in reverse order.</summary>
 		Reverse = (1uL << 0),
 	}
 

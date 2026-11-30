@@ -2780,11 +2780,14 @@ namespace Metal {
 		MetalFloat4E2M1 = 148,
 	}
 
+	/// <summary>Enumerates the errors that can occur when using a Metal device.</summary>
 	[iOS (26, 4), TV (26, 4), Mac (26, 4), MacCatalyst (26, 4)]
 	[Native]
 	[ErrorDomain ("MTLDeviceErrorDomain")]
 	public enum MTLDeviceError : long {
+		/// <summary>No error occurred.</summary>
 		None = 0,
+		/// <summary>The operation isn't supported on this device.</summary>
 		NotSupported = 1,
 	}
 

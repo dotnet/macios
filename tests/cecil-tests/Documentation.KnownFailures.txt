@@ -4252,8 +4252,6 @@ F:Metal.MTLDataType.ULong2
 F:Metal.MTLDataType.ULong3
 F:Metal.MTLDataType.ULong4
 F:Metal.MTLDataType.VisibleFunctionTable
-F:Metal.MTLDeviceError.None
-F:Metal.MTLDeviceError.NotSupported
 F:Metal.MTLDeviceLocation.BuiltIn
 F:Metal.MTLDeviceLocation.External
 F:Metal.MTLDeviceLocation.Slot
@@ -56838,7 +56836,6 @@ T:Metal.MTLCreateComputePipelineStateCompletionHandler
 T:Metal.MTLCreateDynamicLibraryCompletionHandler
 T:Metal.MTLCreateLibraryCompletionHandler
 T:Metal.MTLCreateRenderPipelineStateCompletionHandler
-T:Metal.MTLDeviceError
 T:Metal.MTLDeviceLocation
 T:Metal.MTLDeviceNotificationHandler
 T:Metal.MTLDispatchType

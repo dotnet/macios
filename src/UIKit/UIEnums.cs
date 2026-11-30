@@ -4478,14 +4478,20 @@ namespace UIKit {
 		FirstItemInSection,
 	}
 
+	/// <summary>Enumerates the reference used to compute content insets.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum UIContentInsetsReference : long {
+		/// <summary>The system picks the reference.</summary>
 		Automatic,
+		/// <summary>No reference is used.</summary>
 		None,
+		/// <summary>Content insets are relative to the safe area.</summary>
 		SafeArea,
+		/// <summary>Content insets are relative to the layout margins.</summary>
 		LayoutMargins,
+		/// <summary>Content insets are relative to the readable content guide.</summary>
 		ReadableContent,
 	}
 

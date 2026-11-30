@@ -6051,11 +6051,6 @@ F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterial
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialDark
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialLight
 F:UIKit.UIButtonType.Close
-F:UIKit.UIContentInsetsReference.Automatic
-F:UIKit.UIContentInsetsReference.LayoutMargins
-F:UIKit.UIContentInsetsReference.None
-F:UIKit.UIContentInsetsReference.ReadableContent
-F:UIKit.UIContentInsetsReference.SafeArea
 F:UIKit.UIContentUnavailableAlignment.Center
 F:UIKit.UIContentUnavailableAlignment.Natural
 F:UIKit.UIContextMenuConfigurationElementOrder.Automatic
@@ -58476,7 +58471,6 @@ T:UIKit.UICommandAlternate
 T:UIKit.UIConfigurationColorTransformer
 T:UIKit.UIConfigurationColorTransformerHandler
 T:UIKit.UIConfigurationTextAttributesTransformerHandler
-T:UIKit.UIContentInsetsReference
 T:UIKit.UIContentUnavailableAlignment
 T:UIKit.UIContentUnavailableButtonProperties
 T:UIKit.UIContentUnavailableConfiguration

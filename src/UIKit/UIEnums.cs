@@ -5339,11 +5339,15 @@ namespace UIKit {
 		Thumbless,
 	}
 
+	/// <summary>Enumerates the layout environments of a split view controller.</summary>
 	[TV (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum UISplitViewControllerLayoutEnvironment : long {
+		/// <summary>No layout environment.</summary>
 		None,
+		/// <summary>The split view controller shows its columns side by side.</summary>
 		Expanded,
+		/// <summary>The split view controller shows its columns as a stack.</summary>
 		Collapsed,
 	}
 

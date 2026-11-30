@@ -1278,12 +1278,15 @@ namespace BrowserEngineKit {
 		Visited,
 	}
 
+	/// <summary>Enumerates the accessibility notifications a browser engine can post.</summary>
 	[BackingFieldType (typeof (uint))]
 	[iOS (18, 0), TV (18, 0), MacCatalyst (18, 0), NoMac]
 	public enum BEAccessibilityNotification : long {
+		/// <summary>The selection changed.</summary>
 		[Field ("BEAccessibilitySelectionChangedNotification")]
 		SelectionChanged,
 
+		/// <summary>The value of an element changed.</summary>
 		[Field ("BEAccessibilityValueChangedNotification")]
 		Changed,
 	}

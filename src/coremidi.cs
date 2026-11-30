@@ -77,13 +77,13 @@ namespace CoreMidi {
 	[MacCatalyst (14, 0)]
 	[NativeName ("MIDICVStatus")]
 	public enum MidiCVStatus : uint {
-		/// <summary>A registered parameter number controller message.</summary>
-		RegisteredPnc = 0,
-		/// <summary>An assignable parameter number controller message.</summary>
-		AssignablePnc = 1,
 		/// <summary>A registered per-note controller message.</summary>
-		RegisteredControl = 2,
+		RegisteredPnc = 0,
 		/// <summary>An assignable per-note controller message.</summary>
+		AssignablePnc = 1,
+		/// <summary>A registered parameter number message.</summary>
+		RegisteredControl = 2,
+		/// <summary>An assignable (non-registered) parameter number message.</summary>
 		AssignableControl = 3,
 		/// <summary>A relative registered parameter number controller message.</summary>
 		RelRegisteredControl = 4,

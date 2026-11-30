@@ -52,17 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSFontTextStyle.Body
-F:AppKit.NSFontTextStyle.Callout
-F:AppKit.NSFontTextStyle.Caption1
-F:AppKit.NSFontTextStyle.Caption2
-F:AppKit.NSFontTextStyle.Footnote
-F:AppKit.NSFontTextStyle.Headline
-F:AppKit.NSFontTextStyle.LargeTitle
-F:AppKit.NSFontTextStyle.Subheadline
-F:AppKit.NSFontTextStyle.Title1
-F:AppKit.NSFontTextStyle.Title2
-F:AppKit.NSFontTextStyle.Title3
 F:AppKit.NSGlassEffectViewStyle.Clear
 F:AppKit.NSGlassEffectViewStyle.Regular
 F:AppKit.NSHorizontalDirections.All
@@ -53411,7 +53400,6 @@ T:AppKit.NSFontCollection
 T:AppKit.NSFontDescriptor
 T:AppKit.NSFontManager
 T:AppKit.NSFontPanel
-T:AppKit.NSFontTextStyle
 T:AppKit.NSFontWeight
 T:AppKit.NSFontWidth
 T:AppKit.NSForm

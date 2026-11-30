@@ -34615,38 +34615,50 @@ namespace AppKit {
 		Rounded,
 	}
 
+	/// <summary>Enumerates the semantic text styles used to pick a font for a given role.</summary>
 	[NoMacCatalyst]
 	public enum NSFontTextStyle {
+		/// <summary>The style for large titles.</summary>
 		[Field ("NSFontTextStyleLargeTitle")]
 		LargeTitle,
 
+		/// <summary>The style for first-level titles.</summary>
 		[Field ("NSFontTextStyleTitle1")]
 		Title1,
 
+		/// <summary>The style for second-level titles.</summary>
 		[Field ("NSFontTextStyleTitle2")]
 		Title2,
 
+		/// <summary>The style for third-level titles.</summary>
 		[Field ("NSFontTextStyleTitle3")]
 		Title3,
 
+		/// <summary>The style for headlines.</summary>
 		[Field ("NSFontTextStyleHeadline")]
 		Headline,
 
+		/// <summary>The style for subheadlines.</summary>
 		[Field ("NSFontTextStyleSubheadline")]
 		Subheadline,
 
+		/// <summary>The style for body text.</summary>
 		[Field ("NSFontTextStyleBody")]
 		Body,
 
+		/// <summary>The style for callouts.</summary>
 		[Field ("NSFontTextStyleCallout")]
 		Callout,
 
+		/// <summary>The style for footnotes.</summary>
 		[Field ("NSFontTextStyleFootnote")]
 		Footnote,
 
+		/// <summary>The style for first-level captions.</summary>
 		[Field ("NSFontTextStyleCaption1")]
 		Caption1,
 
+		/// <summary>The style for second-level captions.</summary>
 		[Field ("NSFontTextStyleCaption2")]
 		Caption2,
 	}

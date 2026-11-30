@@ -787,6 +787,12 @@ namespace Xamarin.Tests {
 			var properties = GetDefaultProperties (runtimeIdentifier);
 			DotNet.AssertBuild (project_path, properties);
 
+			if (project == "NativeDynamicLibraryReferencesApp") {
+				AssertDynamicLibraryId (platform, appPath, GetRelativeDylibDirectory (platform), "libframework.dylib");
+			} else if (project == "NativeMergeableDylibReferencesApp") {
+				AssertDynamicLibraryId (platform, appPath, GetRelativeDylibDirectory (platform), "libMergeableFramework.dylib");
+			}
+
 			if (platform == ApplePlatform.MacOSX || platform == ApplePlatform.MacCatalyst) {
 				var appExecutable = Path.Combine (appPath, "Contents", "MacOS", Path.GetFileNameWithoutExtension (project_path));
 				Assert.That (appExecutable, Does.Exist, "There is an executable");
@@ -1092,6 +1098,38 @@ namespace Xamarin.Tests {
 			var appExecutable = GetNativeExecutable (platform, appPath);
 			Assert.That (appExecutable, Does.Exist, "There is an executable");
 			ExecuteWithMagicWordAndAssert (platform, runtimeIdentifiers, appExecutable);
+		}
+
+		[Test]
+		[TestCase (ApplePlatform.iOS)]
+		[TestCase (ApplePlatform.TVOS)]
+		[TestCase (ApplePlatform.MacCatalyst)]
+		[TestCase (ApplePlatform.MacOSX)]
+		public void BindingWithObsoleteNativeLibrary (ApplePlatform platform)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+
+			var project_path = GetProjectPath ("BindingOldStyle", platform: platform);
+			Clean (project_path);
+
+			var properties = GetDefaultProperties ();
+			properties ["NoBindingEmbedding"] = "true";
+			DotNet.AssertRestore (project_path, properties);
+
+			foreach (var version in new [] { "12.0", "13.0" }) {
+				properties ["TargetFrameworkVersion"] = version;
+				var expectError = version != "12.0";
+				var rv = DotNet.Execute ("build", project_path, properties, assert_success: !expectError, target: "_PrepareNativeReferences", extraArguments: ["--no-restore"]);
+				var errors = BinLog.GetBuildLogErrors (rv.BinLogPath).ToArray ();
+				var warnings = BinLog.GetBuildLogWarnings (rv.BinLogPath).FilterWarnings (platform).ToArray ();
+				Assert.That (rv.ExitCode, expectError ? Is.Not.EqualTo (0) : Is.EqualTo (0), $"Exit code (.NET {version})");
+				Assert.That (errors.Length, Is.EqualTo (expectError ? 1 : 0), $"Error count (.NET {version})");
+				Assert.That (warnings.Length, Is.EqualTo (expectError ? 0 : 1), $"Warning count (.NET {version})");
+				if (expectError)
+					Assert.That (errors [0].Message, Is.EqualTo ("The ObjcBindingNativeLibrary item group is not supported in .NET 13+. Use NativeReference instead."), $"Error message (.NET {version})");
+				else
+					Assert.That (warnings [0].Message, Is.EqualTo ("The ObjcBindingNativeLibrary item group is deprecated and will not be supported in .NET 13+. Use NativeReference instead."), $"Warning message (.NET {version})");
+			}
 		}
 
 		[Test]
@@ -3266,6 +3304,10 @@ namespace Xamarin.Tests {
 								.FilterWarnings (platform);
 			var expectedWarnings = new ExpectedBuildMessage [] {
 				new ExpectedBuildMessage ($"ILC", $"MonoTouchFixtures.ObjCRuntime.ClassTest.GetHandle(): Using member 'System.Type.MakeArrayType()' which has 'RequiresDynamicCodeAttribute' can break functionality when AOT compiling. The code for an array of the specified type might not be available."),
+				new ExpectedBuildMessage ($"MSBuild", $"The type Bindings.Test.Protocol.P2 has a [Protocol] and a [BaseType] attribute, but no [Model] attribute. This is likely incorrect; either remove the [BaseType] attribute, or add a [Model] attribute."),
+				new ExpectedBuildMessage ($"MSBuild", $"The type Bindings.Test.ProtocolWithBlockProperties has a [Protocol] and a [BaseType] attribute, but no [Model] attribute. This is likely incorrect; either remove the [BaseType] attribute, or add a [Model] attribute."),
+				new ExpectedBuildMessage ($"MSBuild", $"[NullAllowed] should not be used on methods, like 'Element GetElement(Key)', but only on properties, parameters and return values."),
+				new ExpectedBuildMessage ($"MSBuild", $"[NullAllowed] should not be used on methods, like 'Foundation.NSEnumerator`1[Element] GetEnumerator()', but only on properties, parameters and return values."),
 				new ExpectedBuildMessage ($"MSBuild", $"It's not safe to remove the dynamic registrar, because monotouchtest references 'ObjCRuntime.Runtime.ConnectMethod (System.Reflection.MethodInfo, ObjCRuntime.Selector)'."),
 				new ExpectedBuildMessage ($"MSBuild", $"It's not safe to remove the dynamic registrar, because monotouchtest references 'ObjCRuntime.Runtime.ConnectMethod (System.Type, System.Reflection.MethodInfo, Foundation.ExportAttribute)'."),
 				new ExpectedBuildMessage ($"MSBuild", $"It's not safe to remove the dynamic registrar, because monotouchtest references 'ObjCRuntime.Runtime.ConnectMethod (System.Type, System.Reflection.MethodInfo, ObjCRuntime.Selector)'."),

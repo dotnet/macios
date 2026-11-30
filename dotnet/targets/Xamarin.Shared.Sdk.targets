@@ -26,7 +26,6 @@
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.LinkNativeCode" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.MergeAppBundles" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.MergeRuntimeConfigFiles" AssemblyFile="$(_TaskAssemblyName)" />
-	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.MobileILStrip" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.MacDevMessage" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.PostTrimmingProcessing" AssemblyFile="$(_TaskAssemblyName)" />
 
@@ -267,7 +266,6 @@
 		<!-- We re-use ComputeFilesToPublish & CopyFilesToPublishDirectory to copy files to the .app -->
 		<!-- ComputeFilesToPublish will run ILLink -->
 		<!-- single-rid build (either plain single, or inner build for multi-rid build) -->
-		<!-- Note - _ComputeStripAssemblyIL must be before _StripAssemblyIL as msbuild DependsOn do not execute before Conditions are evaluated -->
 		<CreateAppBundleDependsOn Condition="'$(RuntimeIdentifiers)' == ''">
 			$(CreateAppBundleDependsOn);
 			_CopyResourcesToBundle;
@@ -289,8 +287,6 @@
 			_ComputeFrameworkFilesToPublish;
 			_ComputeDynamicLibrariesToPublish;
 			ComputeFilesToPublish;
-			_ComputeStripAssemblyIL;
-			_StripAssemblyIL;
 			_LoadLinkerOutput;
 			_CompileNativeExecutable;
 			_LinkNativeExecutable;
@@ -1069,6 +1065,17 @@
 		</_ComputeFrameworkFilesToPublishDependsOn>
 	</PropertyGroup>
 
+	<ItemDefinitionGroup>
+		<_FilteredFrameworkToPublish>
+			<NoSymbolStrip></NoSymbolStrip>
+			<NoDSymUtil></NoDSymUtil>
+		</_FilteredFrameworkToPublish>
+		<_FrameworksFromAppExtensions>
+			<NoSymbolStrip></NoSymbolStrip>
+			<NoDSymUtil></NoDSymUtil>
+		</_FrameworksFromAppExtensions>
+	</ItemDefinitionGroup>
+
 	<!-- Look in the _FrameworkNativeReference items for frameworks that need to be added to the app bundle, and add all those frameworks to _FrameworkToPublish -->
 	<Target Name="_ComputeFrameworkFilesToPublish" DependsOnTargets="$(_ComputeFrameworkFilesToPublishDependsOn)">
 		<ItemGroup>
@@ -1091,14 +1098,20 @@
 			FrameworkToPublish="@(_FrameworkToPublish)"
 			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
 		>
-			<Output TaskParameter="FrameworkToPublish" ItemName="_FilteredFrameworkToPublish" />
+			<Output TaskParameter="FrameworkToPublish" ItemName="_FilteredFrameworkToPublishFromTask" />
 		</FilterStaticFrameworks>
+		<ItemGroup>
+			<_FilteredFrameworkToPublish Include="@(_FilteredFrameworkToPublishFromTask)" />
+		</ItemGroup>
 
 		<!-- If we're an app extension, store the list of all the frameworks to disk (and don't publish any of them to the appex) -->
 		<!-- Note that app extensions may be nested, so we first check if we have any app extensions with frameworks, read those, then store the full list to disk if we're an app extension, so the containing app project sees everything -->
 		<ReadItemsFromFile File="@(_ResolvedAppExtensionReferences->'%(Identity)\..\native-frameworks.items')" Condition="Exists('%(Identity)\..\native-frameworks.items')">
-			<Output TaskParameter="Items" ItemName="_FrameworksFromAppExtensions" />
+			<Output TaskParameter="Items" ItemName="_FrameworksFromAppExtensionsFromFile" />
 		</ReadItemsFromFile>
+		<ItemGroup>
+			<_FrameworksFromAppExtensions Include="@(_FrameworksFromAppExtensionsFromFile)" />
+		</ItemGroup>
 
 		<WriteItemsToFile
 			Condition="'$(IsAppExtension)' == 'true'"
@@ -1112,6 +1125,8 @@
 		<ItemGroup>
 			<_FrameworksFromAppExtensions Update="@(_FrameworksFromAppExtensions)">
 				<TargetDirectory>$(_RelativePublishDir)$(_AppBundleFrameworksDir)\%(Filename)%(Extension).framework</TargetDirectory>
+				<NoSymbolStrip Condition="'%(_FrameworksFromAppExtensions.NoSymbolStrip)' == ''">$(NoSymbolStrip)</NoSymbolStrip>
+				<NoDSymUtil Condition="'%(_FrameworksFromAppExtensions.NoDSymUtil)' == ''">$(NoDSymUtil)</NoDSymUtil>
 			</_FrameworksFromAppExtensions>
 		</ItemGroup>
 
@@ -1133,9 +1148,14 @@
 		<PropertyGroup>
 			<_CopyDirectoriesToBundleInputFile>$(DeviceSpecificIntermediateOutputPath)CopyDirectoriesToBundleInputs.cache</_CopyDirectoriesToBundleInputFile>
 		</PropertyGroup>
+		<ItemGroup>
+			<_CopyDirectoriesToBundleInput Include="StripFrameworkHeaders=$(StripFrameworkHeaders)" />
+			<_CopyDirectoriesToBundleInput
+				Include="@(_DirectoriesToPublish->'%(Identity)|%(NoSymbolStrip)|%(NoDSymUtil)')" />
+		</ItemGroup>
 		<WriteLinesToFile
 			File="$(_CopyDirectoriesToBundleInputFile)"
-			Lines="StripFrameworkHeaders=$(StripFrameworkHeaders)"
+			Lines="@(_CopyDirectoriesToBundleInput)"
 			Overwrite="true"
 			WriteOnlyWhenDifferent="true"
 		/>
@@ -1216,55 +1236,6 @@
 			</ResolvedFileToPublish>
 		</ItemGroup>
 	</Target>
-
-	<Target Name="_ComputeStripAssemblyIL" Condition=" '$(EnableAssemblyILStripping)' == '' " DependsOnTargets="_ComputeVariables;ComputeFilesToPublish">
-		<PropertyGroup>
-			<!-- Don't strip IL by default -->
-			<EnableAssemblyILStripping>false</EnableAssemblyILStripping>
-
-			<!-- Don't strip if we are running the interpreter  -->
-			<EnableAssemblyILStripping Condition="'$(MtouchInterpreter)' != ''">false</EnableAssemblyILStripping>
-		</PropertyGroup>
-	</Target>
-
-	<!-- The DependsOnTargets here will not force EnableAssemblyILStripping to be calculated before the condition is evaulated. The order in CreateAppBundleDependsOn matters. -->
-	<Target Name="_StripAssemblyIL" Condition="'$(EnableAssemblyILStripping)' == 'true'" DependsOnTargets="_ComputeStripAssemblyIL">
-		<PropertyGroup>
-			<_StrippedAssemblyDirectory>$(DeviceSpecificIntermediateOutputPath)stripped</_StrippedAssemblyDirectory>
-		</PropertyGroup>
-		<ItemGroup>
-			<_AssembliesToBeStripped Include="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.dll' And '%(ResolvedFileToPublish.Culture)' == ''">
-				<OutputPath>$(_StrippedAssemblyDirectory)\%(ResolvedFileToPublish.OriginalRelativePath)</OutputPath>
-			</_AssembliesToBeStripped>
-
-			<!-- Some assemblies added to ResolvedFileToPublish don't have OriginalRelativePath set (e.g. the
-			     TypeMap assemblies the trimmable-static registrar generates). Without it the OutputPath above
-			     collapses to the bare stripped directory, and ILStrip fails trying to write to a directory
-			     ("Access to the path '.../stripped/' is denied"). Fall back to the file name in that case. -->
-			<_AssembliesToBeStripped Condition="'%(_AssembliesToBeStripped.OriginalRelativePath)' == ''">
-				<OutputPath>$(_StrippedAssemblyDirectory)\%(Filename)%(Extension)</OutputPath>
-			</_AssembliesToBeStripped>
-
-			<!-- Use forward slashes in OutputPath, otherwise ILStrip will create filenames that resemble the part of
-				 the relative path of the item that uses backslashes, instead of writing the file to the location of the
-				 relative path. -->
-			<_AssembliesToBeStripped>
-				<OutputPath>$([System.String]::Copy('%(OutputPath)').Replace('\', '/'))</OutputPath>
-			</_AssembliesToBeStripped>
-		</ItemGroup>
-		<MobileILStrip
-			Assemblies="@(_AssembliesToBeStripped)"
-			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true'"
-			>
-			<Output TaskParameter="StrippedAssemblies" ItemName="_StrippedAssemblies" />
-		</MobileILStrip>
-		<ItemGroup>
-			<ResolvedFileToPublish Remove="@(_AssembliesToBeStripped)" />
-			<ResolvedFileToPublish Include="@(_StrippedAssemblies)" />
-		</ItemGroup>
-	</Target>
-
 
 	<!--
 		When building for NativeAOT with the trimmable-static registrar, we generate
@@ -2180,7 +2151,8 @@
 			</_DynamicLibraryToReidentify>
 			<!-- Set ComputedRelativePath from Filename and Extension if not set (i.e. RelativePath didn't exist on the item) -->
 			<_DynamicLibraryToReidentify Update="@(_DynamicLibraryToReidentify)" Condition="'%(SourceItemGroup)' == '_FileNativeReference' And '%(_DynamicLibraryToReidentify.ComputedRelativePath)' == ''">
-				<ComputedRelativePath>Contents/$(_CustomBundleName)/%(Filename)%(Extension)</ComputedRelativePath>
+				<ComputedRelativePath Condition="'$(SdkIsMobile)' == 'true'">%(Filename)%(Extension)</ComputedRelativePath>
+				<ComputedRelativePath Condition="'$(SdkIsDesktop)' == 'true'">Contents/$(_CustomBundleName)/%(Filename)%(Extension)</ComputedRelativePath>
 			</_DynamicLibraryToReidentify>
 			<!-- Compute DynamicLibraryId and ReidentifiedPath -->
 			<_DynamicLibraryToReidentify Update="@(_DynamicLibraryToReidentify)" Condition="'%(SourceItemGroup)' == '_FileNativeReference'">
@@ -2946,6 +2918,9 @@ global using nfloat = global::System.Runtime.InteropServices.NFloat%3B
 		</_CollectItemsForPostProcessingDependsOn>
 	</PropertyGroup>
 	<Target Name="_CollectR2RFrameworksForPostProcessing" DependsOnTargets="_ComputeFrameworksToCreate;_PrepareR2RModules">
+		<ReadItemsFromFile File="@(_AppExtensionR2RPostProcessingItemsPath)" Condition="'@(_RuntimeIdentifiersAsItems->Count())' != '0' And '@(_AppExtensionR2RPostProcessingItemsPath->Count())' != '0'">
+			<Output TaskParameter="Items" ItemName="_AppExtensionPostProcessingItemsForR2RFrameworks" />
+		</ReadItemsFromFile>
 		<ItemGroup>
 			<!-- Add CoreCLR runtime -->
 			<_PostProcessingItem
@@ -2960,6 +2935,21 @@ global using nfloat = global::System.Runtime.InteropServices.NFloat%3B
 				<Kind>Framework</Kind>
 				<DSymName>%(_R2RModule.FrameworkName).framework.dSYM</DSymName>
 			</_PostProcessingItem>
+			<!-- App extension frameworks are copied into the container app. -->
+			<_AppExtensionR2RFrameworkForPostProcessing Include="@(_FrameworksFromAppExtensions)" Condition="'$(IsAppExtension)' != 'true' And '%(_FrameworksFromAppExtensions.Extension)' == '.r2r'" />
+			<_AppExtensionR2RFrameworkForPostProcessing Include="@(_AppExtensionPostProcessingItemsForR2RFrameworks)" Condition="'@(_RuntimeIdentifiersAsItems->Count())' != '0' And '$(IsAppExtension)' != 'true' And '%(_AppExtensionPostProcessingItemsForR2RFrameworks.Kind)' == 'Framework' And '%(_AppExtensionPostProcessingItemsForR2RFrameworks.Extension)' == '.r2r'" />
+			<_AppExtensionR2RFrameworkPostProcessingItem Include="@(_AppExtensionR2RFrameworkForPostProcessing->'$([System.IO.Path]::GetFileName($(AppBundleDir)))/$(_AppFrameworksRelativePath)%(Filename)%(Extension).framework/%(Filename)%(Extension)')">
+				<Kind>Framework</Kind>
+				<DSymName>%(Filename)%(Extension).framework.dSYM</DSymName>
+				<NoSymbolStrip Condition="'$(NoSymbolStrip)' == 'true' Or '%(_AppExtensionR2RFrameworkForPostProcessing.NoSymbolStrip)' == 'true'">true</NoSymbolStrip>
+				<NoDSymUtil Condition="'$(NoDSymUtil)' == 'true' Or '%(_AppExtensionR2RFrameworkForPostProcessing.NoDSymUtil)' == 'true'">true</NoDSymUtil>
+			</_AppExtensionR2RFrameworkPostProcessingItem>
+		</ItemGroup>
+		<RemoveDuplicates Inputs="@(_AppExtensionR2RFrameworkPostProcessingItem)">
+			<Output TaskParameter="Filtered" ItemName="_UniqueAppExtensionR2RFrameworkPostProcessingItem" />
+		</RemoveDuplicates>
+		<ItemGroup>
+			<_PostProcessingItem Include="@(_UniqueAppExtensionR2RFrameworkPostProcessingItem)" />
 		</ItemGroup>
 	</Target>
 

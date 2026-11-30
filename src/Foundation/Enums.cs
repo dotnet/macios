@@ -393,23 +393,39 @@ namespace Foundation {
 		PluralMany,
 	}
 
+	/// <summary>Enumerates grammatical parts of speech.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSGrammaticalPartOfSpeech : long {
+		/// <summary>The part of speech isn't set.</summary>
 		NotSet = 0,
+		/// <summary>A determiner.</summary>
 		Determiner,
+		/// <summary>A pronoun.</summary>
 		Pronoun,
+		/// <summary>A letter.</summary>
 		Letter,
+		/// <summary>An adverb.</summary>
 		Adverb,
+		/// <summary>A particle.</summary>
 		Particle,
+		/// <summary>An adjective.</summary>
 		Adjective,
+		/// <summary>An adposition.</summary>
 		Adposition,
+		/// <summary>A verb.</summary>
 		Verb,
+		/// <summary>A noun.</summary>
 		Noun,
+		/// <summary>A conjunction.</summary>
 		Conjunction,
+		/// <summary>A numeral.</summary>
 		Numeral,
+		/// <summary>An interjection.</summary>
 		Interjection,
+		/// <summary>A preposition.</summary>
 		Preposition,
+		/// <summary>An abbreviation.</summary>
 		Abbreviation,
 	}
 

@@ -37513,15 +37513,22 @@ namespace UIKit {
 		Limited,
 	}
 
+	/// <summary>Enumerates the kinds of results Writing Tools can produce.</summary>
 	[Flags]
 	[Native]
 	[NoTV, NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UIWritingToolsResultOptions : ulong {
+		/// <summary>The default result.</summary>
 		Default = 0,
+		/// <summary>Plain text.</summary>
 		PlainText = 1 << 0,
+		/// <summary>Rich text.</summary>
 		RichText = 1 << 1,
+		/// <summary>A list.</summary>
 		List = 1 << 2,
+		/// <summary>A table.</summary>
 		Table = 1 << 3,
+		/// <summary>Text with presentation intents, such as headings and lists.</summary>
 		[iOS (26, 0), MacCatalyst (26, 0)]
 		PresentationIntent = 1 << 4,
 	}

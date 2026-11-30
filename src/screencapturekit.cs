@@ -219,15 +219,20 @@ namespace ScreenCaptureKit {
 		SingleDisplay = 1 << 4,
 	}
 
+	/// <summary>Enumerates the kinds of content that are being shared.</summary>
 	[UnsupportedSimulator ("ios")]
 	[UnsupportedSimulator ("tvos")]
 	[iOS (27, 0), TV (27, 0), MacCatalyst (18, 2)]
 	[Native]
 	public enum SCShareableContentStyle : long {
+		/// <summary>No content is being shared.</summary>
 		None,
+		/// <summary>A window is being shared.</summary>
 		Window,
+		/// <summary>A display is being shared.</summary>
 		[NoTV]
 		Display,
+		/// <summary>An application is being shared.</summary>
 		[NoiOS, NoTV, MacCatalyst (18, 2)]
 		Application,
 	}

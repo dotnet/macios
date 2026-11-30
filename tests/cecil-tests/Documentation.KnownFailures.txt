@@ -4738,10 +4738,6 @@ F:SafetyKit.SAErrorCode.InvalidArgument
 F:SafetyKit.SAErrorCode.NotAllowed
 F:SafetyKit.SAErrorCode.NotAuthorized
 F:SafetyKit.SAErrorCode.OperationFailed
-F:ScreenCaptureKit.SCShareableContentStyle.Application
-F:ScreenCaptureKit.SCShareableContentStyle.Display
-F:ScreenCaptureKit.SCShareableContentStyle.None
-F:ScreenCaptureKit.SCShareableContentStyle.Window
 F:ScreenCaptureKit.SCStreamConfigurationPreset.CaptureHdrRecordingPreservedSdrHdr10
 F:ScreenCaptureKit.SCStreamConfigurationPreset.CaptureHdrScreenshotCanonicalDisplay
 F:ScreenCaptureKit.SCStreamConfigurationPreset.CaptureHdrScreenshotLocalDisplay
@@ -57101,7 +57097,6 @@ T:ScreenCaptureKit.SCScreenshotManagerCaptureScreenshotCallback
 T:ScreenCaptureKit.SCScreenshotOutput
 T:ScreenCaptureKit.SCShareableContent
 T:ScreenCaptureKit.SCShareableContentInfo
-T:ScreenCaptureKit.SCShareableContentStyle
 T:ScreenCaptureKit.SCStream
 T:ScreenCaptureKit.SCStreamConfiguration
 T:ScreenCaptureKit.SCStreamConfigurationPreset

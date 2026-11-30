@@ -4550,9 +4550,6 @@ F:PencilKit.PKToolPickerVisibility.Hidden
 F:PencilKit.PKToolPickerVisibility.Inactive
 F:PencilKit.PKToolPickerVisibility.Inherited
 F:PencilKit.PKToolPickerVisibility.Visible
-F:Phase.PhaseSoundEventSeekHandlerReason.Error
-F:Phase.PhaseSoundEventSeekHandlerReason.ErrorSeekAlreadyInProgress
-F:Phase.PhaseSoundEventSeekHandlerReason.SeekSuccessful
 F:Phase.PhaseSoundEventStartHandlerReason.Error
 F:Phase.PhaseSoundEventStartHandlerReason.FinishedPlaying
 F:Phase.PhaseSoundEventStartHandlerReason.Terminated
@@ -56971,7 +56968,6 @@ T:Phase.PhaseSoundAsset
 T:Phase.PhaseSoundEvent
 T:Phase.PhaseSoundEventNodeAsset
 T:Phase.PhaseSoundEventNodeDefinition
-T:Phase.PhaseSoundEventSeekHandlerReason
 T:Phase.PhaseSoundEventStartHandlerReason
 T:Phase.PhaseSource
 T:Phase.PhaseSpatialCategory

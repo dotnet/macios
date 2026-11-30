@@ -138,11 +138,15 @@ namespace Phase {
 		Terminated = 2,
 	}
 
+	/// <summary>Enumerates the reasons the seek handler of a sound event is called.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseSoundEventSeekHandlerReason : long {
+		/// <summary>An error occurred.</summary>
 		Error = 0,
+		/// <summary>Another seek is already in progress.</summary>
 		ErrorSeekAlreadyInProgress = 1,
+		/// <summary>The seek succeeded.</summary>
 		SeekSuccessful = 2,
 	}
 

@@ -684,9 +684,11 @@ namespace NaturalLanguage {
 		NSString OrganizationName { get; }
 	}
 
+	/// <summary>Enumerates the types of distance between two embedding vectors.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NLDistanceType : long {
+		/// <summary>The cosine distance.</summary>
 		Cosine,
 	}
 

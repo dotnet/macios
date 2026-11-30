@@ -4925,7 +4925,6 @@ F:MLCompute.MLCSoftmaxOperation.LogSoftmax
 F:MLCompute.MLCSoftmaxOperation.Softmax
 F:ModelIO.MDLMaterialPropertyType.Buffer
 F:ModelIO.MDLMeshBufferType.Custom
-F:NaturalLanguage.NLDistanceType.Cosine
 F:NaturalLanguage.NLLanguage.Kazakh
 F:NaturalLanguage.NLScript.Arabic
 F:NaturalLanguage.NLScript.Armenian
@@ -56616,7 +56615,6 @@ T:ModelIO.MDLTransformTranslateOp
 T:ModelIO.MDLUtility
 T:NaturalLanguage.NLContextualEmbedding
 T:NaturalLanguage.NLContextualEmbeddingResult
-T:NaturalLanguage.NLDistanceType
 T:NaturalLanguage.NLEmbedding
 T:NaturalLanguage.NLEnumerateNeighborsHandler
 T:NaturalLanguage.NLGazetteer

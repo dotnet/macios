@@ -5240,11 +5240,15 @@ namespace UIKit {
 		NonRepeatable,
 	}
 
+	/// <summary>Enumerates whether a system menu element group is included in a menu.</summary>
 	[TV (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum UIMenuSystemElementGroupPreference : long {
+		/// <summary>The system decides whether to include the group.</summary>
 		Automatic = 0,
+		/// <summary>The group is removed from the menu.</summary>
 		Removed,
+		/// <summary>The group is included in the menu.</summary>
 		Included,
 	}
 

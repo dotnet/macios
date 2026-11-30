@@ -6068,9 +6068,6 @@ F:UIKit.UIImpactFeedbackStyle.Soft
 F:UIKit.UILayoutPriority.DragThatCannotResizeScene
 F:UIKit.UILayoutPriority.DragThatCanResizeScene
 F:UIKit.UILayoutPriority.SceneSizeStayPut
-F:UIKit.UIMenuSystemElementGroupPreference.Automatic
-F:UIKit.UIMenuSystemElementGroupPreference.Included
-F:UIKit.UIMenuSystemElementGroupPreference.Removed
 F:UIKit.UIMenuSystemFindElementGroupConfigurationStyle.Automatic
 F:UIKit.UIMenuSystemFindElementGroupConfigurationStyle.EditableText
 F:UIKit.UIMenuSystemFindElementGroupConfigurationStyle.NonEditableText
@@ -58229,7 +58226,6 @@ T:UIKit.UIMenuElementHighlightStateUpdateHandler
 T:UIKit.UIMenuElementProviderCompletion
 T:UIKit.UIMenuElementProviderCreateHandler
 T:UIKit.UIMenuSystem
-T:UIKit.UIMenuSystemElementGroupPreference
 T:UIKit.UIMenuSystemFindElementGroupConfiguration
 T:UIKit.UIMenuSystemFindElementGroupConfigurationStyle
 T:UIKit.UIMessageConversationContext

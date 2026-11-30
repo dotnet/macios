@@ -1509,9 +1509,6 @@ F:CoreLocationUI.CLLocationButtonLabel.SendCurrentLocation
 F:CoreLocationUI.CLLocationButtonLabel.SendMyCurrentLocation
 F:CoreLocationUI.CLLocationButtonLabel.ShareCurrentLocation
 F:CoreLocationUI.CLLocationButtonLabel.ShareMyCurrentLocation
-F:CoreMedia.CMFormatDescriptionCameraCalibrationLensRole.Left
-F:CoreMedia.CMFormatDescriptionCameraCalibrationLensRole.Mono
-F:CoreMedia.CMFormatDescriptionCameraCalibrationLensRole.Right
 F:CoreMedia.CMFormatDescriptionChromaLocation.Bottom
 F:CoreMedia.CMFormatDescriptionChromaLocation.BottomLeft
 F:CoreMedia.CMFormatDescriptionChromaLocation.Center
@@ -54734,7 +54731,6 @@ T:CoreLocationUI.CLLocationButtonIcon
 T:CoreLocationUI.CLLocationButtonLabel
 T:CoreMedia.CMCompressionPropertyCameraCalibration
 T:CoreMedia.CMCompressionPropertyCameraCalibrationKey
-T:CoreMedia.CMFormatDescriptionCameraCalibrationLensRole
 T:CoreMedia.CMFormatDescriptionChromaLocation
 T:CoreMedia.CMFormatDescriptionCleanAperture
 T:CoreMedia.CMFormatDescriptionCleanApertureKeys

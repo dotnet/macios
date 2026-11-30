@@ -625,14 +625,18 @@ namespace CoreMedia {
 		Color,
 	}
 
+	/// <summary>Enumerates the roles of a lens in camera calibration data.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum CMFormatDescriptionCameraCalibrationLensRole {
+		/// <summary>The lens is the only lens of a single-lens camera.</summary>
 		[Field ("kCMFormatDescriptionCameraCalibrationLensRole_Mono")]
 		Mono,
 
+		/// <summary>The lens is the left lens of a stereo camera.</summary>
 		[Field ("kCMFormatDescriptionCameraCalibrationLensRole_Left")]
 		Left,
 
+		/// <summary>The lens is the right lens of a stereo camera.</summary>
 		[Field ("kCMFormatDescriptionCameraCalibrationLensRole_Right")]
 		Right,
 	}

@@ -323,10 +323,13 @@ namespace CarPlay {
 		ChangeHighwayRight = 53,
 	}
 
+	/// <summary>Enumerates the types of junctions in a maneuver.</summary>
 	[NoTV, NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum CPJunctionType : ulong {
+		/// <summary>An intersection.</summary>
 		Intersection = 0,
+		/// <summary>A roundabout.</summary>
 		Roundabout = 1,
 	}
 

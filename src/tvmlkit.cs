@@ -54,26 +54,45 @@ namespace TVMLKit {
 		Bottom,
 	}
 
+	/// <summary>Enumerates the positions of a TVML element.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVElementPosition : long {
+		/// <summary>The position isn't defined.</summary>
 		Undefined,
+		/// <summary>The center.</summary>
 		Center,
+		/// <summary>The top.</summary>
 		Top,
+		/// <summary>The bottom.</summary>
 		Bottom,
+		/// <summary>The left.</summary>
 		Left,
+		/// <summary>The right.</summary>
 		Right,
+		/// <summary>The top left.</summary>
 		TopLeft,
+		/// <summary>The top right.</summary>
 		TopRight,
+		/// <summary>The bottom left.</summary>
 		BottomLeft,
+		/// <summary>The bottom right.</summary>
 		BottomRight,
+		/// <summary>The header.</summary>
 		Header,
+		/// <summary>The footer.</summary>
 		Footer,
+		/// <summary>The leading edge.</summary>
 		Leading,
+		/// <summary>The trailing edge.</summary>
 		Trailing,
+		/// <summary>The top leading corner.</summary>
 		TopLeading,
+		/// <summary>The top trailing corner.</summary>
 		TopTrailing,
+		/// <summary>The bottom leading corner.</summary>
 		BottomLeading,
+		/// <summary>The bottom trailing corner.</summary>
 		BottomTrailing,
 	}
 

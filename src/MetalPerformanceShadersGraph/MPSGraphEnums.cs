@@ -121,9 +121,13 @@ namespace MetalPerformanceShadersGraph {
 		Csr = 2,
 	}
 
+	/// <summary>Enumerates the distributions of random numbers.</summary>
 	public enum MPSGraphRandomDistribution : ulong {
+		/// <summary>A uniform distribution.</summary>
 		Uniform = 0,
+		/// <summary>A normal distribution.</summary>
 		Normal = 1,
+		/// <summary>A normal distribution truncated to a range.</summary>
 		TruncatedNormal = 2,
 	}
 

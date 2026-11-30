@@ -10,15 +10,21 @@
 
 namespace AutomaticAssessmentConfiguration {
 
+	/// <summary>Enumerates the errors reported by an assessment session.</summary>
 	[ErrorDomain ("AEAssessmentErrorDomain")]
 	[iOS (13, 4)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum AEAssessmentErrorCode : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
+		/// <summary>The platform doesn't support this assessment session.</summary>
 		UnsupportedPlatform = 2,
+		/// <summary>Multiple participants aren't supported.</summary>
 		MultipleParticipantsNotSupported = 3,
+		/// <summary>Updating the configuration of a running session isn't supported.</summary>
 		ConfigurationUpdatesNotSupported = 4,
+		/// <summary>The required participants aren't available.</summary>
 		RequiredParticipantsNotAvailable = 5,
 	}
 

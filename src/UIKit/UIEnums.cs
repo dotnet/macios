@@ -4640,12 +4640,16 @@ namespace UIKit {
 		All = Discrete | Continuous,
 	}
 
+	/// <summary>Enumerates how a pointer effect tints a view.</summary>
 	[NoTV, iOS (13, 4)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIPointerEffectTintMode : long {
+		/// <summary>No tint.</summary>
 		None = 0,
+		/// <summary>The tint is drawn on top of the view.</summary>
 		Overlay,
+		/// <summary>The tint is drawn behind the view.</summary>
 		Underlay,
 	}
 

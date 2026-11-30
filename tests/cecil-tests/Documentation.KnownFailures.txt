@@ -6070,9 +6070,6 @@ F:UIKit.UILayoutPriority.DragThatCanResizeScene
 F:UIKit.UILayoutPriority.SceneSizeStayPut
 F:UIKit.UIModalPresentationStyle.Automatic
 F:UIKit.UINavigationItemLargeTitleDisplayMode.Inline
-F:UIKit.UIPointerEffectTintMode.None
-F:UIKit.UIPointerEffectTintMode.Overlay
-F:UIKit.UIPointerEffectTintMode.Underlay
 F:UIKit.UIPressType.PageDown
 F:UIKit.UIPressType.PageUp
 F:UIKit.UIPressType.TVRemoteFourColors
@@ -58198,7 +58195,6 @@ T:UIKit.UIPercentDrivenInteractiveTransition
 T:UIKit.UIPhotoSearchSuggestion
 T:UIKit.UIPointerAccessory
 T:UIKit.UIPointerEffect
-T:UIKit.UIPointerEffectTintMode
 T:UIKit.UIPointerHighlightEffect
 T:UIKit.UIPointerHoverEffect
 T:UIKit.UIPointerInteraction

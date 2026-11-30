@@ -6874,9 +6874,6 @@ F:Vision.VNErrorCode.TuriCore
 F:Vision.VNErrorCode.UnsupportedComputeDevice
 F:Vision.VNErrorCode.UnsupportedComputeStage
 F:Vision.VNErrorCode.UnsupportedRequest
-F:Vision.VNGenerateAttentionBasedSaliencyImageRequestRevision.One
-F:Vision.VNGenerateAttentionBasedSaliencyImageRequestRevision.Two
-F:Vision.VNGenerateAttentionBasedSaliencyImageRequestRevision.Unspecified
 F:Vision.VNGenerateImageFeaturePrintRequestRevision.One
 F:Vision.VNGenerateImageFeaturePrintRequestRevision.Two
 F:Vision.VNGenerateImageFeaturePrintRequestRevision.Unspecified
@@ -59035,7 +59032,6 @@ T:Vision.VNDetectTrajectoriesRequest
 T:Vision.VNFaceObservationRequestRevision
 T:Vision.VNFeaturePrintObservation
 T:Vision.VNGenerateAttentionBasedSaliencyImageRequest
-T:Vision.VNGenerateAttentionBasedSaliencyImageRequestRevision
 T:Vision.VNGenerateForegroundInstanceMaskRequest
 T:Vision.VNGenerateImageFeaturePrintRequest
 T:Vision.VNGenerateImageFeaturePrintRequestRevision

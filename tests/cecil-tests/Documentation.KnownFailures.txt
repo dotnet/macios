@@ -6876,8 +6876,6 @@ F:Vision.VNErrorCode.UnsupportedComputeStage
 F:Vision.VNErrorCode.UnsupportedRequest
 F:Vision.VNImageCropAndScaleOption.ScaleFillRotate90Ccw
 F:Vision.VNImageCropAndScaleOption.ScaleFitRotate90Ccw
-F:Vision.VNRequestTextRecognitionLevel.Accurate
-F:Vision.VNRequestTextRecognitionLevel.Fast
 F:Vision.VNStatefulRequestRevision.One
 F:Vision.VNStatefulRequestRevision.Unspecified
 F:Vision.VNTrackHomographicImageRegistrationRequestRevision.One
@@ -58948,7 +58946,6 @@ T:Vision.VNRecognizeTextRequest
 T:Vision.VNRectangleObservationRequestRevision
 T:Vision.VNRequestProgressHandler
 T:Vision.VNRequestRevision
-T:Vision.VNRequestTextRecognitionLevel
 T:Vision.VNSaliencyImageObservation
 T:Vision.VNStatefulRequest
 T:Vision.VNStatefulRequestRevision

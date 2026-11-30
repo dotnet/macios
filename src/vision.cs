@@ -546,10 +546,13 @@ namespace Vision {
 		Two = 2,
 	}
 
+	/// <summary>Enumerates the trade-offs between speed and accuracy when recognizing text.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum VNRequestTextRecognitionLevel : long {
+		/// <summary>Favors accuracy over speed.</summary>
 		Accurate = 0,
+		/// <summary>Favors speed over accuracy.</summary>
 		Fast,
 	}
 

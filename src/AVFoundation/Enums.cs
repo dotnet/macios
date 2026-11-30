@@ -1208,13 +1208,17 @@ namespace AVFoundation {
 		Cancelled,
 	}
 
+	/// <summary>Enumerates the actions that can be taken on a content proposal.</summary>
 	[NoiOS]
 	[NoMac]
 	[NoMacCatalyst]
 	[Native]
 	public enum AVContentProposalAction : long {
+		/// <summary>Accept the proposal.</summary>
 		Accept,
+		/// <summary>Reject the proposal.</summary>
 		Reject,
+		/// <summary>Defer the decision until later.</summary>
 		Defer,
 	}
 

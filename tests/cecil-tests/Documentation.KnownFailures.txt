@@ -826,9 +826,6 @@ F:AVFoundation.AVCaptureVideoStabilizationMode.LowLatency
 F:AVFoundation.AVCaptureVideoStabilizationMode.PreviewOptimized
 F:AVFoundation.AVContentKeySystem.AuthorizationToken
 F:AVFoundation.AVContentKeySystem.ClearKey
-F:AVFoundation.AVContentProposalAction.Accept
-F:AVFoundation.AVContentProposalAction.Defer
-F:AVFoundation.AVContentProposalAction.Reject
 F:AVFoundation.AVCoordinatedPlaybackSuspensionReason.AudioSessionInterrupted
 F:AVFoundation.AVCoordinatedPlaybackSuspensionReason.CoordinatedPlaybackNotPossible
 F:AVFoundation.AVCoordinatedPlaybackSuspensionReason.PlayingInterstitial
@@ -54033,7 +54030,6 @@ T:AVFoundation.AVContentKeySession_AVContentKeyRecipients
 T:AVFoundation.AVContentKeySessionServerPlaybackContextOptions
 T:AVFoundation.AVContentKeySpecifier
 T:AVFoundation.AVContentProposal
-T:AVFoundation.AVContentProposalAction
 T:AVFoundation.AVContinuityDevice
 T:AVFoundation.AVCoordinatedPlaybackParticipant
 T:AVFoundation.AVCoordinatedPlaybackSuspension

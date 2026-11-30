@@ -1272,18 +1272,30 @@ namespace CoreMedia {
 		AdditionalViews = 1uL << 1,
 	}
 
+	/// <summary>Enumerates the errors of tag collection operations.</summary>
 	[MacCatalyst (17, 0), TV (17, 0), iOS (17, 0)]
 	public enum CMTagCollectionError {
+		/// <summary>The operation succeeded.</summary>
 		Success = 0,
+		/// <summary>A parameter is invalid.</summary>
 		ParamErr = -15740,
+		/// <summary>Memory allocation failed.</summary>
 		AllocationFailed = -15741,
+		/// <summary>An internal error occurred.</summary>
 		InternalError = -15742,
+		/// <summary>The tag is invalid.</summary>
 		InvalidTag = -15743,
+		/// <summary>The tag collection dictionary is invalid.</summary>
 		InvalidTagCollectionDictionary = -15744,
+		/// <summary>The tag collection data is invalid.</summary>
 		InvalidTagCollectionData = -15745,
+		/// <summary>The tag wasn't found.</summary>
 		TagNotFound = -15746,
+		/// <summary>The version of the tag collection data is invalid.</summary>
 		InvalidTagCollectionDataVersion = -15747,
+		/// <summary>The buffer is too small.</summary>
 		ExhaustedBufferSize = -15748,
+		/// <summary>The operation isn't implemented yet.</summary>
 		NotYetImplemented = -15749,
 	}
 

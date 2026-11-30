@@ -1511,17 +1511,6 @@ F:CoreLocationUI.CLLocationButtonLabel.ShareCurrentLocation
 F:CoreLocationUI.CLLocationButtonLabel.ShareMyCurrentLocation
 F:CoreMedia.CMMediaType.TaggedBufferGroup
 F:CoreMedia.CMMuxedStreamType.EmbeddedDeviceScreenRecording
-F:CoreMedia.CMTagCollectionError.AllocationFailed
-F:CoreMedia.CMTagCollectionError.ExhaustedBufferSize
-F:CoreMedia.CMTagCollectionError.InternalError
-F:CoreMedia.CMTagCollectionError.InvalidTag
-F:CoreMedia.CMTagCollectionError.InvalidTagCollectionData
-F:CoreMedia.CMTagCollectionError.InvalidTagCollectionDataVersion
-F:CoreMedia.CMTagCollectionError.InvalidTagCollectionDictionary
-F:CoreMedia.CMTagCollectionError.NotYetImplemented
-F:CoreMedia.CMTagCollectionError.ParamErr
-F:CoreMedia.CMTagCollectionError.Success
-F:CoreMedia.CMTagCollectionError.TagNotFound
 F:CoreMedia.CMTagDataType.Flags
 F:CoreMedia.CMTagDataType.Float64
 F:CoreMedia.CMTagDataType.Invalid
@@ -54590,7 +54579,6 @@ T:CoreMedia.CMFormatDescriptionPixelAspectRatio
 T:CoreMedia.CMFormatDescriptionPixelAspectRatioKeys
 T:CoreMedia.CMHevcTemporalLevelInfoSettings
 T:CoreMedia.CMMetadataFormatDescription
-T:CoreMedia.CMTagCollectionError
 T:CoreMedia.CMTagDataType
 T:CoreMedia.CMTagError
 T:CoreMedia.CMTaggedBufferGroupError

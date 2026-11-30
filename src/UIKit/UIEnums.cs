@@ -5320,10 +5320,13 @@ namespace UIKit {
 		EditableText,
 	}
 
+	/// <summary>Enumerates the styles of a slider.</summary>
 	[NoTV, iOS (26, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum UISliderStyle : long {
+		/// <summary>The default style.</summary>
 		Default,
+		/// <summary>A style without a thumb.</summary>
 		Thumbless,
 	}
 

@@ -6076,8 +6076,6 @@ F:UIKit.UIPressType.TVRemoteFourColors
 F:UIKit.UIPressType.TVRemoteOneTwoThree
 F:UIKit.UIScrollViewKeyboardDismissMode.InteractiveWithAccessory
 F:UIKit.UIScrollViewKeyboardDismissMode.OnDragWithAccessory
-F:UIKit.UISliderStyle.Default
-F:UIKit.UISliderStyle.Thumbless
 F:UIKit.UISplitViewControllerBackgroundStyle.None
 F:UIKit.UISplitViewControllerBackgroundStyle.Sidebar
 F:UIKit.UISplitViewControllerColumn.Compact
@@ -58235,7 +58233,6 @@ T:UIKit.UIShape
 T:UIKit.UIShapeResolutionContext
 T:UIKit.UISheetPresentationController
 T:UIKit.UISheetPresentationControllerDetent
-T:UIKit.UISliderStyle
 T:UIKit.UISliderTick
 T:UIKit.UISliderTrackConfiguration
 T:UIKit.UISmartReplySuggestion

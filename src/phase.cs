@@ -17,11 +17,15 @@ namespace Phase {
 		Manual = 1,
 	}
 
+	/// <summary>Enumerates the rendering states of the engine.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseRenderingState : long {
+		/// <summary>The engine is stopped.</summary>
 		Stopped = 0,
+		/// <summary>The engine is started.</summary>
 		Started = 1,
+		/// <summary>The engine is paused.</summary>
 		Paused = 2,
 	}
 

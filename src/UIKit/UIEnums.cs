@@ -5594,12 +5594,16 @@ namespace UIKit {
 		PrefersTabBar = 2,
 	}
 
+	/// <summary>Enumerates the edges where a vertical bar can be placed.</summary>
 	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 	[Native]
 	public enum UIVerticalBarEdge : long {
+		/// <summary>The edge isn't specified.</summary>
 		Unspecified = 0,
+		/// <summary>The leading edge.</summary>
 		[NoTV]
 		Leading = 1,
+		/// <summary>The trailing edge.</summary>
 		[NoTV]
 		Trailing = 2,
 	}

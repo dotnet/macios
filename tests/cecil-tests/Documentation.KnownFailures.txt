@@ -4550,11 +4550,6 @@ F:PencilKit.PKToolPickerVisibility.Hidden
 F:PencilKit.PKToolPickerVisibility.Inactive
 F:PencilKit.PKToolPickerVisibility.Inherited
 F:PencilKit.PKToolPickerVisibility.Visible
-F:Phase.PhaseCullOption.DoNotCull
-F:Phase.PhaseCullOption.SleepWakeAtRandomOffset
-F:Phase.PhaseCullOption.SleepWakeAtRealtimeOffset
-F:Phase.PhaseCullOption.SleepWakeAtZero
-F:Phase.PhaseCullOption.Terminate
 F:Phase.PhaseCurveType.Cubed
 F:Phase.PhaseCurveType.HoldStartValue
 F:Phase.PhaseCurveType.InverseCubed
@@ -56992,7 +56987,6 @@ T:Phase.PhaseChannelMixerDefinition
 T:Phase.PhaseConeDirectivityModelParameters
 T:Phase.PhaseConeDirectivityModelSubbandParameters
 T:Phase.PhaseContainerNodeDefinition
-T:Phase.PhaseCullOption
 T:Phase.PhaseCurveType
 T:Phase.PhaseDefinition
 T:Phase.PhaseDirectivityModelParameters

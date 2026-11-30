@@ -150,13 +150,19 @@ namespace Phase {
 		JumpToEndValue = 1668434501,
 	}
 
+	/// <summary>Enumerates how a sound is culled when it can't be played.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseCullOption : long {
+		/// <summary>The sound is terminated.</summary>
 		Terminate = 0,
+		/// <summary>The sound sleeps, and wakes up at its beginning.</summary>
 		SleepWakeAtZero = 1,
+		/// <summary>The sound sleeps, and wakes up at a random offset.</summary>
 		SleepWakeAtRandomOffset = 2,
+		/// <summary>The sound sleeps, and wakes up at the offset it would have reached in real time.</summary>
 		SleepWakeAtRealtimeOffset = 3,
+		/// <summary>The sound isn't culled.</summary>
 		DoNotCull = 4,
 	}
 

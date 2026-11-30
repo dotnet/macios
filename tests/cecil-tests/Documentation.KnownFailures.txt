@@ -4215,9 +4215,6 @@ F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Ndhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Nhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oidhw
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oihw
-F:MLCompute.MLCPaddingPolicy.Same
-F:MLCompute.MLCPaddingPolicy.UsePaddingSize
-F:MLCompute.MLCPaddingPolicy.Valid
 F:MLCompute.MLCPaddingType.Constant
 F:MLCompute.MLCPaddingType.Reflect
 F:MLCompute.MLCPaddingType.Symmetric
@@ -56783,7 +56780,6 @@ T:MLCompute.MLCMultiheadAttentionLayer
 T:MLCompute.MLCOptimizer
 T:MLCompute.MLCOptimizerDescriptor
 T:MLCompute.MLCPaddingLayer
-T:MLCompute.MLCPaddingPolicy
 T:MLCompute.MLCPaddingPolicyExtensions
 T:MLCompute.MLCPaddingType
 T:MLCompute.MLCPaddingTypeExtensions

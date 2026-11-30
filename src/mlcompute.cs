@@ -282,12 +282,16 @@ namespace MLCompute {
 		OutputAndStates = 1,
 	}
 
+	/// <summary>Enumerates the padding policies of a layer.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum MLCPaddingPolicy {
+		/// <summary>Pad so the output has the same size as the input.</summary>
 		Same = 0,
+		/// <summary>Don't pad.</summary>
 		Valid = 1,
+		/// <summary>Use the specified padding size.</summary>
 		UsePaddingSize = 2,
 	}
 

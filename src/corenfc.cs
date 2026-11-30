@@ -935,11 +935,14 @@ namespace CoreNFC {
 		UnsupportedApplicationVersion = 25408,
 	}
 
+	/// <summary>Enumerates the modes of a Value Added Service (VAS) request.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NFCVasMode
 		: long {
+		/// <summary>Only the URL is requested.</summary>
 		UrlOnly = 0,
+		/// <summary>The normal mode.</summary>
 		Normal = 1,
 	}
 

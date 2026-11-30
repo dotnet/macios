@@ -1285,8 +1285,6 @@ F:CoreImage.CIRawDecoderVersion.Version8Dng
 F:CoreImage.CIRawDecoderVersion.Version9
 F:CoreImage.CIRawDecoderVersion.Version9Dng
 F:CoreImage.CIRawDecoderVersion.VersionNone
-F:CoreLocation.CLAccuracyAuthorization.FullAccuracy
-F:CoreLocation.CLAccuracyAuthorization.ReducedAccuracy
 F:CoreLocation.CLError.HistoricalLocationError
 F:CoreLocation.CLError.PromptDeclined
 F:CoreLocation.CLLiveUpdateConfiguration.Airborne
@@ -53879,7 +53877,6 @@ T:CoreImage.CIThermal
 T:CoreImage.CIToneMapHeadroom
 T:CoreImage.CIVividLightBlendMode
 T:CoreImage.CIXRay
-T:CoreLocation.CLAccuracyAuthorization
 T:CoreLocation.CLBackgroundActivitySession
 T:CoreLocation.CLBackgroundActivitySessionCreateHandler
 T:CoreLocation.CLBackgroundActivitySessionDiagnostic

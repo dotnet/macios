@@ -5523,7 +5523,6 @@ namespace UIKit {
 	[Native]
 #if MONOMAC
 	public enum NSWritingToolsCoordinatorTextDecoration : long
-	/// <summary>Enumerates the decorations Writing Tools applies to text.</summary>
 #else
 	public enum UIWritingToolsCoordinatorTextDecoration : long
 #endif

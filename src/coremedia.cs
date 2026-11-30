@@ -1396,12 +1396,18 @@ namespace CoreMedia {
 		CMTag ProjectionTypeParametricImmersive { get; }
 	}
 
+	/// <summary>Enumerates the projections of video.</summary>
 	[MacCatalyst (17, 0), TV (17, 0), iOS (17, 0)]
 	public enum CMProjectionType : ulong {
+		/// <summary>Standard rectangular (flat) projection.</summary>
 		Rectangular = ('r' << 24) + ('e' << 16) + ('c' << 8) + 't', // 'rect',
+		/// <summary>Equirectangular projection, covering 360 degrees.</summary>
 		Equirectangular = ('e' << 24) + ('q' << 16) + ('u' << 8) + 'i', // 'equi',
+		/// <summary>Half equirectangular projection, covering 180 degrees.</summary>
 		HalfEquirectangular = ('h' << 24) + ('e' << 16) + ('q' << 8) + 'u', // 'hequ',
+		/// <summary>Fisheye projection.</summary>
 		Fisheye = ('f' << 24) + ('i' << 16) + ('s' << 8) + 'h', // 'fish',
+		/// <summary>A parametric immersive projection.</summary>
 		ParametricImmersive = ('p' << 24) + ('r' << 16) + ('i' << 8) + 'm',// 'prim'
 	}
 

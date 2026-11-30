@@ -1511,11 +1511,6 @@ F:CoreLocationUI.CLLocationButtonLabel.ShareCurrentLocation
 F:CoreLocationUI.CLLocationButtonLabel.ShareMyCurrentLocation
 F:CoreMedia.CMMediaType.TaggedBufferGroup
 F:CoreMedia.CMMuxedStreamType.EmbeddedDeviceScreenRecording
-F:CoreMedia.CMProjectionType.Equirectangular
-F:CoreMedia.CMProjectionType.Fisheye
-F:CoreMedia.CMProjectionType.HalfEquirectangular
-F:CoreMedia.CMProjectionType.ParametricImmersive
-F:CoreMedia.CMProjectionType.Rectangular
 F:CoreMedia.CMSampleBufferAttachmentKey.Hdr10PlusPerFrameData
 F:CoreMedia.CMStereoViewComponents.LeftEye
 F:CoreMedia.CMStereoViewComponents.None
@@ -54613,7 +54608,6 @@ T:CoreMedia.CMFormatDescriptionPixelAspectRatio
 T:CoreMedia.CMFormatDescriptionPixelAspectRatioKeys
 T:CoreMedia.CMHevcTemporalLevelInfoSettings
 T:CoreMedia.CMMetadataFormatDescription
-T:CoreMedia.CMProjectionType
 T:CoreMedia.CMSampleBufferAttachmentKey
 T:CoreMedia.CMStereoViewComponents
 T:CoreMedia.CMStereoViewInterpretationOptions

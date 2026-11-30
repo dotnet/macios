@@ -6082,10 +6082,6 @@ F:UIKit.UISplitViewControllerDisplayMode.SecondaryOnly
 F:UIKit.UISplitViewControllerDisplayMode.TwoBesideSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoDisplaceSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoOverSecondary
-F:UIKit.UISplitViewControllerSplitBehavior.Automatic
-F:UIKit.UISplitViewControllerSplitBehavior.Displace
-F:UIKit.UISplitViewControllerSplitBehavior.Overlay
-F:UIKit.UISplitViewControllerSplitBehavior.Tile
 F:UIKit.UISplitViewControllerStyle.DoubleColumn
 F:UIKit.UISplitViewControllerStyle.TripleColumn
 F:UIKit.UISplitViewControllerStyle.Unspecified
@@ -58237,7 +58233,6 @@ T:UIKit.UISplitViewControllerGetSecondaryViewController
 T:UIKit.UISplitViewControllerGetTopColumnForCollapsing
 T:UIKit.UISplitViewControllerGetViewController
 T:UIKit.UISplitViewControllerHidePredicate
-T:UIKit.UISplitViewControllerSplitBehavior
 T:UIKit.UISplitViewControllerStyle
 T:UIKit.UISpringTimingParameters
 T:UIKit.UIStackView

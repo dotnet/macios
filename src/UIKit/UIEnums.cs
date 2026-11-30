@@ -5001,13 +5001,18 @@ namespace UIKit {
 		Inspector,
 	}
 
+	/// <summary>Enumerates how a split view controller shows its columns.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum UISplitViewControllerSplitBehavior : long {
+		/// <summary>The system picks the behavior.</summary>
 		Automatic,
+		/// <summary>The columns are tiled next to each other.</summary>
 		Tile,
+		/// <summary>The columns overlay the content.</summary>
 		Overlay,
+		/// <summary>The columns push the content aside.</summary>
 		Displace,
 	}
 

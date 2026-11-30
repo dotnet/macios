@@ -2593,11 +2593,15 @@ namespace Metal {
 		Size = 1,
 	}
 
+	/// <summary>Enumerates the page sizes of sparse resources.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLSparsePageSize : long {
+		/// <summary>Pages are 16 KB.</summary>
 		Size16 = 101,
+		/// <summary>Pages are 64 KB.</summary>
 		Size64 = 102,
+		/// <summary>Pages are 256 KB.</summary>
 		Size256 = 103,
 	}
 

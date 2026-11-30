@@ -6164,46 +6164,85 @@ namespace HealthKit {
 		VeryPleasant,
 	}
 
+	/// <summary>Enumerates the labels that describe a state of mind.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum HKStateOfMindLabel : long {
+		/// <summary>Amazed.</summary>
 		Amazed = 1,
+		/// <summary>Amused.</summary>
 		Amused,
+		/// <summary>Angry.</summary>
 		Angry,
+		/// <summary>Anxious.</summary>
 		Anxious,
+		/// <summary>Ashamed.</summary>
 		Ashamed,
+		/// <summary>Brave.</summary>
 		Brave,
+		/// <summary>Calm.</summary>
 		Calm,
+		/// <summary>Content.</summary>
 		Content,
+		/// <summary>Disappointed.</summary>
 		Disappointed,
+		/// <summary>Discouraged.</summary>
 		Discouraged,
+		/// <summary>Disgusted.</summary>
 		Disgusted,
+		/// <summary>Embarrassed.</summary>
 		Embarrassed,
+		/// <summary>Excited.</summary>
 		Excited,
+		/// <summary>Frustrated.</summary>
 		Frustrated,
+		/// <summary>Grateful.</summary>
 		Grateful,
+		/// <summary>Guilty.</summary>
 		Guilty,
+		/// <summary>Happy.</summary>
 		Happy,
+		/// <summary>Hopeless.</summary>
 		Hopeless,
+		/// <summary>Irritated.</summary>
 		Irritated,
+		/// <summary>Jealous.</summary>
 		Jealous,
+		/// <summary>Joyful.</summary>
 		Joyful,
+		/// <summary>Lonely.</summary>
 		Lonely,
+		/// <summary>Passionate.</summary>
 		Passionate,
+		/// <summary>Peaceful.</summary>
 		Peaceful,
+		/// <summary>Proud.</summary>
 		Proud,
+		/// <summary>Relieved.</summary>
 		Relieved,
+		/// <summary>Sad.</summary>
 		Sad,
+		/// <summary>Scared.</summary>
 		Scared,
+		/// <summary>Stressed.</summary>
 		Stressed,
+		/// <summary>Surprised.</summary>
 		Surprised,
+		/// <summary>Worried.</summary>
 		Worried,
+		/// <summary>Annoyed.</summary>
 		Annoyed,
+		/// <summary>Confident.</summary>
 		Confident,
+		/// <summary>Drained.</summary>
 		Drained,
+		/// <summary>Hopeful.</summary>
 		Hopeful,
+		/// <summary>Indifferent.</summary>
 		Indifferent,
+		/// <summary>Overwhelmed.</summary>
 		Overwhelmed,
+		/// <summary>Satisfied.</summary>
 		Satisfied,
 	}
 

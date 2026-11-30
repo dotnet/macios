@@ -72,13 +72,17 @@ namespace PhotosUI {
 		Undefined,
 	}
 
+	/// <summary>Enumerates how the picker represents selected assets.</summary>
 	[NoTV]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum PHPickerConfigurationAssetRepresentationMode : long {
+		/// <summary>The picker chooses the representation.</summary>
 		Automatic = 0,
+		/// <summary>The current representation of the asset is used, without transcoding.</summary>
 		Current = 1,
+		/// <summary>A representation that's compatible with most apps is used, which may require transcoding.</summary>
 		Compatible = 2,
 	}
 

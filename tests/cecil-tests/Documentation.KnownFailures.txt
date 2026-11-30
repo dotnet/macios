@@ -3754,17 +3754,6 @@ F:Intents.INCallRecordType.Ringing
 F:Intents.INCallRecordTypeOptions.InProgress
 F:Intents.INCallRecordTypeOptions.OnHold
 F:Intents.INCallRecordTypeOptions.Ringing
-F:Intents.INCarChargingConnectorType.Ccs1
-F:Intents.INCarChargingConnectorType.Ccs2
-F:Intents.INCarChargingConnectorType.ChaDeMo
-F:Intents.INCarChargingConnectorType.Gbtac
-F:Intents.INCarChargingConnectorType.Gbtdc
-F:Intents.INCarChargingConnectorType.J1772
-F:Intents.INCarChargingConnectorType.Mennekes
-F:Intents.INCarChargingConnectorType.NacsAC
-F:Intents.INCarChargingConnectorType.NacsDC
-F:Intents.INCarChargingConnectorType.None
-F:Intents.INCarChargingConnectorType.Tesla
 F:Intents.INDailyRoutineSituation.ActiveWorkout
 F:Intents.INDailyRoutineSituation.Commute
 F:Intents.INDailyRoutineSituation.HeadphonesConnected
@@ -56433,7 +56422,6 @@ T:Intents.INCallGroup
 T:Intents.INCallRecordFilter
 T:Intents.INCallRecordResolutionResult
 T:Intents.INCar
-T:Intents.INCarChargingConnectorType
 T:Intents.INCarHeadUnit
 T:Intents.INDailyRoutineRelevanceProvider
 T:Intents.INDailyRoutineSituation

@@ -3338,43 +3338,55 @@ namespace Intents {
 		Swim,
 	}
 
+	/// <summary>Enumerates the connector types used to charge an electric car.</summary>
 	[iOS (14, 0), NoMac, NoTV]
 	[MacCatalyst (14, 0)]
 	enum INCarChargingConnectorType {
+		/// <summary>No connector type.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The J1772 connector.</summary>
 		[Field ("INCarChargingConnectorTypeJ1772")]
 		J1772,
 
+		/// <summary>The Combined Charging System (CCS) type 1 connector.</summary>
 		[Field ("INCarChargingConnectorTypeCCS1")]
 		Ccs1,
 
+		/// <summary>The Combined Charging System (CCS) type 2 connector.</summary>
 		[Field ("INCarChargingConnectorTypeCCS2")]
 		Ccs2,
 
+		/// <summary>The CHAdeMO connector.</summary>
 		[Field ("INCarChargingConnectorTypeCHAdeMO")]
 		ChaDeMo,
 
+		/// <summary>The GB/T AC connector.</summary>
 		[Field ("INCarChargingConnectorTypeGBTAC")]
 		Gbtac,
 
+		/// <summary>The GB/T DC connector.</summary>
 		[Field ("INCarChargingConnectorTypeGBTDC")]
 		Gbtdc,
 
+		/// <summary>The Tesla connector. This value is deprecated, use <see cref="F:Intents.INCarChargingConnectorType.NacsDC" /> instead.</summary>
 		[Deprecated (PlatformName.iOS, 17, 4, message: "Use 'INCarChargingConnectorType.NacsDc' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 17, 4, message: "Use 'INCarChargingConnectorType.NacsDc' instead.")]
 		[Field ("INCarChargingConnectorTypeTesla")]
 		Tesla,
 
+		/// <summary>The Mennekes connector.</summary>
 		[Field ("INCarChargingConnectorTypeMennekes")]
 		Mennekes,
 
+		/// <summary>The North American Charging Standard (NACS) DC connector.</summary>
 		[iOS (17, 4), MacCatalyst (17, 4)]
 		[Field ("INCarChargingConnectorTypeNACSDC")]
 		NacsDC,
 
+		/// <summary>The North American Charging Standard (NACS) AC connector.</summary>
 		[iOS (17, 4), MacCatalyst (17, 4)]
 		[Field ("INCarChargingConnectorTypeNACSAC")]
 		NacsAC,

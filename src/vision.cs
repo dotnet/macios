@@ -693,67 +693,88 @@ namespace Vision {
 		One = 1,
 	}
 
+	/// <summary>Enumerates the joints that can be detected in a human body pose.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum VNHumanBodyPoseObservationJointName {
+		/// <summary>No joint.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The nose.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameNose")]
 		Nose,
 
+		/// <summary>The left eye.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftEye")]
 		LeftEye,
 
+		/// <summary>The right eye.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightEye")]
 		RightEye,
 
+		/// <summary>The left ear.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftEar")]
 		LeftEar,
 
+		/// <summary>The right ear.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightEar")]
 		RightEar,
 
+		/// <summary>The left shoulder.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftShoulder")]
 		LeftShoulder,
 
+		/// <summary>The right shoulder.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightShoulder")]
 		RightShoulder,
 
+		/// <summary>The neck.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameNeck")]
 		Neck,
 
+		/// <summary>The left elbow.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftElbow")]
 		LeftElbow,
 
+		/// <summary>The right elbow.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightElbow")]
 		RightElbow,
 
+		/// <summary>The left wrist.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftWrist")]
 		LeftWrist,
 
+		/// <summary>The right wrist.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightWrist")]
 		RightWrist,
 
+		/// <summary>The left hip.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftHip")]
 		LeftHip,
 
+		/// <summary>The right hip.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightHip")]
 		RightHip,
 
+		/// <summary>The root joint, at the center of the hips.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRoot")]
 		Root,
 
+		/// <summary>The left knee.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftKnee")]
 		LeftKnee,
 
+		/// <summary>The right knee.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightKnee")]
 		RightKnee,
 
+		/// <summary>The left ankle.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftAnkle")]
 		LeftAnkle,
 
+		/// <summary>The right ankle.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightAnkle")]
 		RightAnkle,
 	}

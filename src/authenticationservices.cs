@@ -94,9 +94,11 @@ namespace AuthenticationServices {
 		PresentationContextInvalid = 3,
 	}
 
+	/// <summary>Enumerates the options for an authorization controller request.</summary>
 	[Flags, NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum ASAuthorizationControllerRequestOptions : ulong {
+		/// <summary>Only shows credentials that are available right away, and fails if there aren't any.</summary>
 		ImmediatelyAvailableCredentials = 1uL << 0,
 	}
 

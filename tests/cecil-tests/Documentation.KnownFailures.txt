@@ -5020,9 +5020,6 @@ F:NetworkExtension.NEProviderStopReason.AppUpdate
 F:NetworkExtension.NEProviderStopReason.InternalError
 F:NetworkExtension.NEProviderStopReason.Sleep
 F:NetworkExtension.NETunnelProviderRoutingMethod.NetworkRule
-F:NetworkExtension.NEUrlFilterVerdict.Allow
-F:NetworkExtension.NEUrlFilterVerdict.Deny
-F:NetworkExtension.NEUrlFilterVerdict.Unknown
 F:NetworkExtension.NEVpnConnectionError.AuthenticationFailed
 F:NetworkExtension.NEVpnConnectionError.ClientCertificateExpired
 F:NetworkExtension.NEVpnConnectionError.ClientCertificateInvalid
@@ -56765,7 +56762,6 @@ T:NetworkExtension.NETransparentProxyManager
 T:NetworkExtension.NETransparentProxyNetworkSettings
 T:NetworkExtension.NETransparentProxyProvider
 T:NetworkExtension.NEUrlFilter
-T:NetworkExtension.NEUrlFilterVerdict
 T:NetworkExtension.NEVpnConnectionError
 T:NetworkExtension.NEVpnIkev2PostQuantumKeyExchangeMethod
 T:NetworkExtension.NEVpnIkev2PpkConfiguration

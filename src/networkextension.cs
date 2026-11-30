@@ -5028,12 +5028,16 @@ namespace NetworkExtension {
 	}
 
 
+	/// <summary>Enumerates the verdicts a URL filter can give for a URL.</summary>
 	[MacCatalyst (26, 0), NoTV, Mac (26, 0), iOS (26, 0)]
 	[Native]
 	[NativeName ("NEURLFilterVerdict")]
 	public enum NEUrlFilterVerdict : long {
+		/// <summary>The validation failed.</summary>
 		Unknown = 1,
+		/// <summary>The URL should be allowed.</summary>
 		Allow = 2,
+		/// <summary>The URL should be denied.</summary>
 		Deny = 3,
 	}
 

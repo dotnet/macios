@@ -5492,6 +5492,7 @@ namespace UIKit {
 		VisibleArea,
 	}
 
+	/// <summary>Enumerates the animations Writing Tools applies to text.</summary>
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
 	[Native]
 #if MONOMAC

@@ -2311,10 +2311,6 @@ F:Foundation.NSUrlSessionWebSocketCloseCode.UnsupportedData
 F:Foundation.NSUrlSessionWebSocketMessageType.Data
 F:Foundation.NSUrlSessionWebSocketMessageType.String
 F:Foundation.NSXpcConnectionOptions.Privileged
-F:FSKit.FSMatchResult.NotRecognized
-F:FSKit.FSMatchResult.Recognized
-F:FSKit.FSMatchResult.Usable
-F:FSKit.FSMatchResult.UsableButLimited
 F:FSKit.FSPreallocateFlags.All
 F:FSKit.FSPreallocateFlags.Contiguous
 F:FSKit.FSPreallocateFlags.FromEof
@@ -54955,7 +54951,6 @@ T:FSKit.FSKitFunctions
 T:FSKit.FSListXattrsResult
 T:FSKit.FSLookupItemKoioResult
 T:FSKit.FSLookupItemResult
-T:FSKit.FSMatchResult
 T:FSKit.FSMetadataRange
 T:FSKit.FSModuleIdentity
 T:FSKit.FSMutableFileDataBuffer

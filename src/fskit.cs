@@ -403,15 +403,20 @@ namespace FSKit {
 		bool Enabled { [Bind ("isEnabled")] get; }
 	}
 
+	/// <summary>Enumerates the results of probing a resource.</summary>
 #if !STABLE_FSKIT
 	[Experimental ("APL0002")]
 #endif
 	[Mac (15, 4)]
 	[Native]
 	public enum FSMatchResult : long {
+		/// <summary>The probe doesn't recognize the resource.</summary>
 		NotRecognized = 0,
+		/// <summary>The probe recognizes the resource but can't use it.</summary>
 		Recognized,
+		/// <summary>The probe recognizes the resource and can use it, but only in a limited way.</summary>
 		UsableButLimited,
+		/// <summary>The probe recognizes the resource and can use it.</summary>
 		Usable,
 	}
 

@@ -893,9 +893,6 @@ F:AVFoundation.AVVideoCodecType.AppleProResRaw
 F:AVFoundation.AVVideoCodecType.AppleProResRawHQ
 F:AVFoundation.AVVideoCodecType.HevcWithAlpha
 F:AVFoundation.AVVideoCodecType.JpegXl
-F:AVFoundation.AVVideoRange.Hlg
-F:AVFoundation.AVVideoRange.PQ
-F:AVFoundation.AVVideoRange.Sdr
 F:AVFoundation.CMTagCollectionVideoOutputPreset.Monoscopic
 F:AVFoundation.CMTagCollectionVideoOutputPreset.Stereoscopic
 F:AVKit.AVAudioSessionRouteSelection.External
@@ -54090,7 +54087,6 @@ T:AVFoundation.AVVideoCompositionRenderHint
 T:AVFoundation.AVVideoLogTransferFunction
 T:AVFoundation.AVVideoOutputSpecification
 T:AVFoundation.AVVideoPerformanceMetrics
-T:AVFoundation.AVVideoRange
 T:AVFoundation.AVVideoTransferFunction
 T:AVFoundation.AVVideoYCbCrMatrix
 T:AVFoundation.AVZoomRange

@@ -20162,15 +20162,19 @@ namespace AVFoundation {
 
 	}
 
+	/// <summary>Enumerates the dynamic ranges of video.</summary>
 	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 	enum AVVideoRange {
 
+		/// <summary>Standard dynamic range.</summary>
 		[Field ("AVVideoRangeSDR")]
 		Sdr,
 
+		/// <summary>High dynamic range using Hybrid Log-Gamma (HLG).</summary>
 		[Field ("AVVideoRangeHLG")]
 		Hlg,
 
+		/// <summary>High dynamic range using the Perceptual Quantizer (PQ).</summary>
 		[Field ("AVVideoRangePQ")]
 		PQ,
 	}

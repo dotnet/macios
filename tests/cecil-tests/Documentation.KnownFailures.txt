@@ -802,8 +802,6 @@ F:AVFoundation.AVAudioSessionCategoryOptions.FarFieldInput
 F:AVFoundation.AVAudioSessionCategoryOptions.OverrideMutedMicrophoneInterruption
 F:AVFoundation.AVAudioSessionErrorCode.ExpiredSession
 F:AVFoundation.AVAudioSessionErrorCode.SessionNotActive
-F:AVFoundation.AVAudioSessionRouteSharingPolicy.LongFormAudio
-F:AVFoundation.AVAudioSessionRouteSharingPolicy.LongFormVideo
 F:AVFoundation.AVAudioSpatializationFormats.MonoAndStereo
 F:AVFoundation.AVAudioSpatializationFormats.MonoStereoAndMultichannel
 F:AVFoundation.AVAudioSpatializationFormats.Multichannel
@@ -54084,7 +54082,6 @@ T:AVFoundation.AVAudioSessionIOType
 T:AVFoundation.AVAudioSessionPortExtensionBluetoothMicrophone
 T:AVFoundation.AVAudioSessionPromptStyle
 T:AVFoundation.AVAudioSessionResumptionRecommendation
-T:AVFoundation.AVAudioSessionRouteSharingPolicy
 T:AVFoundation.AVAudioSinkNode
 T:AVFoundation.AVAudioSinkNodeReceiverHandler
 T:AVFoundation.AVAudioSinkNodeReceiverHandler2

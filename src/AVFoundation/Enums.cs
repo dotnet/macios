@@ -1492,22 +1492,25 @@ namespace AVFoundation {
 		CannotDoInCurrentContext = 2,
 	}
 
+	/// <summary>Enumerates the route sharing policies of an audio session.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudioSessionRouteSharingPolicy : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Follow the standard rules for audio routing.</summary>
 		Default = 0,
 #if !XAMCORE_5_0
-		/// <summary>To be added.</summary>
+		/// <summary>Deprecated. Use <see cref="LongFormAudio"/> instead.</summary>
 		[Deprecated (PlatformName.iOS, 13, 0, message: "Use 'LongFormAudio' instead.")]
 		[Deprecated (PlatformName.TvOS, 13, 0, message: "Use 'LongFormAudio' instead.")]
 		[Deprecated (PlatformName.MacOSX, 10, 15, message: "Use 'LongFormAudio' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 13, 11, message: "Use 'LongFormAudio' instead.")]
 		LongForm = 1,
 #endif
+		/// <summary>Route to the same output as other long-form audio apps, such as music and podcasts.</summary>
 		LongFormAudio = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Route independently of other apps.</summary>
 		Independent = 2,
+		/// <summary>Route to the same output as other long-form video apps.</summary>
 		[NoTV]
 		[NoMac]
 		[MacCatalyst (14, 0)]

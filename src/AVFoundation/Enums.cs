@@ -1533,7 +1533,7 @@ namespace AVFoundation {
 #endif
 		/// <summary>Route to the same output as other long-form audio apps, such as music and podcasts.</summary>
 		LongFormAudio = 1,
-		/// <summary>Route independently of other apps.</summary>
+		/// <summary>Route independently of other apps. Apps shouldn't set this value; the system sets it, for example when a route picker directs video to a wireless route.</summary>
 		Independent = 2,
 		/// <summary>Route to the same output as other long-form video apps.</summary>
 		[NoTV]

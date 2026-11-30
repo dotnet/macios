@@ -6065,8 +6065,6 @@ F:UIKit.UIFontTextStyle.ExtraLargeTitle
 F:UIKit.UIFontTextStyle.ExtraLargeTitle2
 F:UIKit.UIImpactFeedbackStyle.Rigid
 F:UIKit.UIImpactFeedbackStyle.Soft
-F:UIKit.UILabelVibrancy.Automatic
-F:UIKit.UILabelVibrancy.None
 F:UIKit.UILayoutPriority.DragThatCannotResizeScene
 F:UIKit.UILayoutPriority.DragThatCanResizeScene
 F:UIKit.UILayoutPriority.SceneSizeStayPut
@@ -58309,7 +58307,6 @@ T:UIKit.UIKey
 T:UIKit.UIKeyboardLayoutGuide
 T:UIKit.UIKeyCommand
 T:UIKit.UILabel
-T:UIKit.UILabelVibrancy
 T:UIKit.UILargeContentViewerInteraction
 T:UIKit.UILayoutGuide
 T:UIKit.UILayoutGuide_UIConstraintBasedLayoutDebugging

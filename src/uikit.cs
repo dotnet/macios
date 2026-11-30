@@ -35896,10 +35896,13 @@ namespace UIKit {
 		High = 2,
 	}
 
+	/// <summary>Enumerates the vibrancy options of a label.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum UILabelVibrancy : long {
+		/// <summary>The label has no vibrancy.</summary>
 		None,
+		/// <summary>The system picks the vibrancy.</summary>
 		Automatic,
 	}
 

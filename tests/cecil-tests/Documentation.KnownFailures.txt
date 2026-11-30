@@ -912,14 +912,6 @@ F:AVKit.AVKitError.ContentDisallowedByPasscode
 F:AVKit.AVKitError.ContentDisallowedByProfile
 F:AVKit.AVKitError.ContentRatingUnknown
 F:AVKit.AVKitError.RecordingFailed
-F:AVKit.AVPlaybackUserInterfaceTimelineSegmentType.Advertisement
-F:AVKit.AVPlaybackUserInterfaceTimelineSegmentType.Bonus
-F:AVKit.AVPlaybackUserInterfaceTimelineSegmentType.Credits
-F:AVKit.AVPlaybackUserInterfaceTimelineSegmentType.Intro
-F:AVKit.AVPlaybackUserInterfaceTimelineSegmentType.Other
-F:AVKit.AVPlaybackUserInterfaceTimelineSegmentType.Primary
-F:AVKit.AVPlaybackUserInterfaceTimelineSegmentType.Recap
-F:AVKit.AVPlaybackUserInterfaceTimelineSegmentType.Trailer
 F:AVKit.AVRoutePickerViewButtonState.Active
 F:AVKit.AVRoutePickerViewButtonState.ActiveHighlighted
 F:AVKit.AVRoutePickerViewButtonState.Normal
@@ -53436,7 +53428,6 @@ T:AVKit.AVPlaybackUserInterfaceContentVideoProperties
 T:AVKit.AVPlaybackUserInterfaceMediaSelectionOption
 T:AVKit.AVPlaybackUserInterfacePlaybackPosition
 T:AVKit.AVPlaybackUserInterfaceTimelineSegment
-T:AVKit.AVPlaybackUserInterfaceTimelineSegmentType
 T:AVKit.AVPlayerView
 T:AVKit.AVPlayerViewTrimResult
 T:AVKit.AVRoutePickerView

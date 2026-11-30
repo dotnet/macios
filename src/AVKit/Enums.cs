@@ -116,16 +116,25 @@ namespace AVKit {
 		Seek = 1uL << 2,
 	}
 
+	/// <summary>Enumerates the types of segments on a playback timeline.</summary>
 	[NoTV, NoMac, iOS (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum AVPlaybackUserInterfaceTimelineSegmentType : long {
+		/// <summary>The primary content.</summary>
 		Primary = 0,
+		/// <summary>An advertisement.</summary>
 		Advertisement,
+		/// <summary>Bonus content.</summary>
 		Bonus,
+		/// <summary>The credits.</summary>
 		Credits,
+		/// <summary>An introduction.</summary>
 		Intro,
+		/// <summary>A recap of earlier content.</summary>
 		Recap,
+		/// <summary>A trailer.</summary>
 		Trailer,
+		/// <summary>Any other kind of content.</summary>
 		Other,
 	}
 

@@ -724,10 +724,13 @@ namespace AuthenticationServices {
 		IntPtr _Credential { get; }
 	}
 
+	/// <summary>Enumerates the information an app can request about the user.</summary>
 	[MacCatalyst (13, 1)]
 	enum ASAuthorizationScope {
+		/// <summary>The user's full name.</summary>
 		[Field ("ASAuthorizationScopeFullName")]
 		FullName,
+		/// <summary>The user's email address.</summary>
 		[Field ("ASAuthorizationScopeEmail")]
 		Email,
 	}

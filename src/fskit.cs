@@ -1272,6 +1272,7 @@ namespace FSKit {
 		Async = 0x400,
 	}
 
+	/// <summary>Enumerates the error codes reported by FSKit.</summary>
 #if !STABLE_FSKIT
 	[Experimental ("APL0002")]
 #endif
@@ -1279,12 +1280,19 @@ namespace FSKit {
 	[Mac (15, 4)]
 	[Native]
 	public enum FSErrorCode : long {
+		/// <summary>The file system module failed to load.</summary>
 		ModuleLoadFailed = 4500,
+		/// <summary>FSKit didn't recognize the resource, and probing didn't find a match.</summary>
 		ResourceUnrecognized = 4501,
+		/// <summary>The resource is damaged, and needs repairing or a repair failed.</summary>
 		ResourceDamaged = 4502,
+		/// <summary>FSKit recognizes the resource, but it can't be used, for example because it uses features the module doesn't support.</summary>
 		ResourceUnusable = 4503,
+		/// <summary>An operation is in progress.</summary>
 		StatusOperationInProgress = 4504,
+		/// <summary>An operation is paused.</summary>
 		StatusOperationPaused = 4505,
+		/// <summary>While enumerating a directory, the given cookie didn't resolve to a valid directory entry.</summary>
 		InvalidDirectoryCookie = 4506,
 	}
 

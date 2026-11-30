@@ -2311,13 +2311,6 @@ F:Foundation.NSUrlSessionWebSocketCloseCode.UnsupportedData
 F:Foundation.NSUrlSessionWebSocketMessageType.Data
 F:Foundation.NSUrlSessionWebSocketMessageType.String
 F:Foundation.NSXpcConnectionOptions.Privileged
-F:FSKit.FSErrorCode.InvalidDirectoryCookie
-F:FSKit.FSErrorCode.ModuleLoadFailed
-F:FSKit.FSErrorCode.ResourceDamaged
-F:FSKit.FSErrorCode.ResourceUnrecognized
-F:FSKit.FSErrorCode.ResourceUnusable
-F:FSKit.FSErrorCode.StatusOperationInProgress
-F:FSKit.FSErrorCode.StatusOperationPaused
 F:FSKit.FSExtentType.Data
 F:FSKit.FSExtentType.ReadOnly
 F:FSKit.FSExtentType.ZeroFill
@@ -54992,7 +54985,6 @@ T:FSKit.FSDeactivateItemResult
 T:FSKit.FSDirectoryEntryPacker
 T:FSKit.FSEntityIdentifier
 T:FSKit.FSEnumerateDirectoryResult
-T:FSKit.FSErrorCode
 T:FSKit.FSExtentPacker
 T:FSKit.FSExtentType
 T:FSKit.FSFileName

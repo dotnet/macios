@@ -6091,12 +6091,6 @@ F:UIKit.UITouchProperties.Roll
 F:UIKit.UITouchType.IndirectPointer
 F:UIKit.UIUserInterfaceIdiom.Mac
 F:UIKit.UIUserInterfaceIdiom.Vision
-F:UIKit.UIWindowSceneSessionRole.Application
-F:UIKit.UIWindowSceneSessionRole.AssistiveAccessApplication
-F:UIKit.UIWindowSceneSessionRole.CameraCaptureAccessory
-F:UIKit.UIWindowSceneSessionRole.CarTemplateApplication
-F:UIKit.UIWindowSceneSessionRole.ExternalDisplay
-F:UIKit.UIWindowSceneSessionRole.ExternalDisplayNonInteractive
 F:UIKit.UIWritingToolsBehavior.Complete
 F:UIKit.UIWritingToolsBehavior.Default
 F:UIKit.UIWritingToolsBehavior.Limited
@@ -58211,7 +58205,6 @@ T:UIKit.UIWindowSceneGeometryPreferencesIOS
 T:UIKit.UIWindowSceneGeometryPreferencesMac
 T:UIKit.UIWindowScenePlacement
 T:UIKit.UIWindowSceneProminentPlacement
-T:UIKit.UIWindowSceneSessionRole
 T:UIKit.UIWindowSceneStandardPlacement
 T:UIKit.UIWritingToolsBehavior
 T:UIKit.UIWritingToolsCoordinator

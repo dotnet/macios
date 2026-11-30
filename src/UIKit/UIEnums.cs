@@ -3856,14 +3856,18 @@ namespace UIKit {
 		Pop,
 	}
 
+	/// <summary>Enumerates the roles of a window scene session.</summary>
 	[MacCatalyst (13, 1)]
 	public enum UIWindowSceneSessionRole {
+		/// <summary>The scene is for the app's main window.</summary>
 		[Field ("UIWindowSceneSessionRoleApplication")]
 		Application,
 
+		/// <summary>The scene is for an external display.</summary>
 		[Field ("UIWindowSceneSessionRoleExternalDisplay")]
 		ExternalDisplay,
 
+		/// <summary>The scene is for a CarPlay template application.</summary>
 		[NoTV]
 		[MacCatalyst (13, 1)]
 #if HAS_CARPLAY
@@ -3871,14 +3875,17 @@ namespace UIKit {
 #endif
 		CarTemplateApplication,
 
+		/// <summary>The scene is for a non-interactive external display.</summary>
 		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 		[Field ("UIWindowSceneSessionRoleExternalDisplayNonInteractive")]
 		ExternalDisplayNonInteractive,
 
+		/// <summary>The scene is for the app in Assistive Access.</summary>
 		[TV (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 		[Field ("UIWindowSceneSessionRoleAssistiveAccessApplication")]
 		AssistiveAccessApplication,
 
+		/// <summary>The scene is for a camera capture accessory.</summary>
 		[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 		[Field ("UIWindowSceneSessionRoleCameraCaptureAccessory")]
 		CameraCaptureAccessory,

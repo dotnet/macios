@@ -1610,12 +1610,16 @@ namespace AuthenticationServices {
 		Discouraged,
 	}
 
+	/// <summary>Enumerates whether a credential should be a resident key (stored on the authenticator).</summary>
 	[iOS (15, 0), MacCatalyst (15, 0), NoTV]
 	enum ASAuthorizationPublicKeyCredentialResidentKeyPreference {
+		/// <summary>A resident key isn't preferred.</summary>
 		[Field ("ASAuthorizationPublicKeyCredentialResidentKeyPreferenceDiscouraged")]
 		Discouraged,
+		/// <summary>A resident key is preferred, but not required.</summary>
 		[Field ("ASAuthorizationPublicKeyCredentialResidentKeyPreferencePreferred")]
 		Preferred,
+		/// <summary>A resident key is required.</summary>
 		[Field ("ASAuthorizationPublicKeyCredentialResidentKeyPreferenceRequired")]
 		Required,
 	}

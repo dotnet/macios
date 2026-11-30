@@ -4642,93 +4642,95 @@ namespace UIKit {
 		void PerformEditingTransaction (NSTextStorage textStorage, Action transaction);
 	}
 
+	/// <summary>Enumerates the marker formats of a text list.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	enum NSTextListMarkerFormats {
+		/// <summary>The marker is a custom string.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		CustomString = -1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A box marker.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerBox")]
 		Box,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A check mark marker.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerCheck")]
 		Check,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A circle marker.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerCircle")]
 		Circle,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A diamond marker.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerDiamond")]
 		Diamond,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A disc (filled circle) marker.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerDisc")]
 		Disc,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A hyphen marker.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerHyphen")]
 		Hyphen,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A square marker.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerSquare")]
 		Square,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lowercase hexadecimal numbers (a, b, c ...).</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerLowercaseHexadecimal")]
 		LowercaseHexadecimal,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Uppercase hexadecimal numbers (A, B, C ...).</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerUppercaseHexadecimal")]
 		UppercaseHexadecimal,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Octal numbers.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerOctal")]
 		Octal,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lowercase letters (a, b, c ...).</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerLowercaseAlpha")]
 		LowercaseAlpha,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Uppercase letters (A, B, C ...).</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerUppercaseAlpha")]
 		UppercaseAlpha,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lowercase Latin letters (a, b, c ...).</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerLowercaseLatin")]
 		LowercaseLatin,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Uppercase Latin letters (A, B, C ...).</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerUppercaseLatin")]
 		UppercaseLatin,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lowercase Roman numerals (i, ii, iii ...).</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerLowercaseRoman")]
 		LowercaseRoman,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Uppercase Roman numerals (I, II, III ...).</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerUppercaseRoman")]
 		UppercaseRoman,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Decimal numbers (1, 2, 3 ...).</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerDecimal")]
 		Decimal,

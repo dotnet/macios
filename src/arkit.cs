@@ -321,9 +321,9 @@ namespace ARKit {
 	public enum ARAltitudeSource : long {
 		/// <summary>The source of the altitude isn't known.</summary>
 		Unknown,
-		/// <summary>The altitude comes from a coarse source, such as the map data for the location.</summary>
+		/// <summary>The altitude comes from a coarse digital elevation model. It's too imprecise at close range, but enough to anchor distant content.</summary>
 		Coarse,
-		/// <summary>The altitude comes from a precise source, such as the device's measurements.</summary>
+		/// <summary>The altitude comes from a high-resolution digital elevation model.</summary>
 		Precise,
 		/// <summary>The altitude was provided by the app.</summary>
 		UserDefined,

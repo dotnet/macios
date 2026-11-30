@@ -118,11 +118,16 @@ namespace ImageCaptureCore {
 		Scanner = 2,
 	}
 
+	/// <summary>Enumerates where a device is located relative to this computer.</summary>
 	[Native]
 	public enum ICDeviceLocationType : ulong {
+		/// <summary>The device is directly connected to this computer.</summary>
 		Local = 256,
+		/// <summary>The device is shared by another computer.</summary>
 		Shared = 512,
+		/// <summary>The device was found over Bonjour.</summary>
 		Bonjour = 1024,
+		/// <summary>The device is connected over Bluetooth.</summary>
 		Bluetooth = 2048,
 	}
 

@@ -407,7 +407,6 @@ namespace NaturalLanguage {
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 #if XAMCORE_5_0
 	public enum NLContextualEmbeddingKey {
-	/// <summary>Enumerates the keys used to describe a contextual embedding.</summary>
 #else
 	public enum NLContextualEmebeddingKey {
 		/// <summary>The languages the embedding supports.</summary>

@@ -1248,6 +1248,7 @@ namespace FSKit {
 		void PreallocateSpace (FSItem item, long offset, nuint length, FSPreallocateFlags flags, FSVolumePreallocateOperationsHandler reply);
 	}
 
+	/// <summary>Enumerates the flags that describe an I/O operation that is being completed.</summary>
 #if !STABLE_FSKIT
 	[Experimental ("APL0002")]
 #endif
@@ -1256,8 +1257,11 @@ namespace FSKit {
 	[Native]
 	[NativeName ("FSCompleteIOFlags")]
 	public enum FSCompleteIoFlags : ulong {
+		/// <summary>The operation is a read.</summary>
 		Read = FSBlockmapFlags.Read,
+		/// <summary>The operation is a write.</summary>
 		Write = FSBlockmapFlags.Write,
+		/// <summary>The operation is asynchronous.</summary>
 		Async = 0x400,
 	}
 

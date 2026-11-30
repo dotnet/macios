@@ -2311,9 +2311,6 @@ F:Foundation.NSUrlSessionWebSocketCloseCode.UnsupportedData
 F:Foundation.NSUrlSessionWebSocketMessageType.Data
 F:Foundation.NSUrlSessionWebSocketMessageType.String
 F:Foundation.NSXpcConnectionOptions.Privileged
-F:FSKit.FSCompleteIoFlags.Async
-F:FSKit.FSCompleteIoFlags.Read
-F:FSKit.FSCompleteIoFlags.Write
 F:FSKit.FSContainerState.Active
 F:FSKit.FSContainerState.Blocked
 F:FSKit.FSContainerState.NotReady
@@ -54995,7 +54992,6 @@ T:FSKit.FSBlockmapResult
 T:FSKit.FSCheckAccessResult
 T:FSKit.FSClient
 T:FSKit.FSClientMountSingleVolumeCompletionHandler
-T:FSKit.FSCompleteIoFlags
 T:FSKit.FSCompleteIoResult
 T:FSKit.FSConstants
 T:FSKit.FSContainerIdentifier

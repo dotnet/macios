@@ -21,12 +21,17 @@ namespace TouchController {
 		Horizontal,
 	}
 
+	/// <summary>Enumerates the shapes of the collider of a touch control.</summary>
 	[NoMacCatalyst, iOS (26, 0)]
 	[Native]
 	public enum TCColliderShape : long {
+		/// <summary>A circle.</summary>
 		Circle,
+		/// <summary>A rectangle.</summary>
 		Rect,
+		/// <summary>The left side of the screen.</summary>
 		LeftSide,
+		/// <summary>The right side of the screen.</summary>
 		RightSide,
 	}
 

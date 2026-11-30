@@ -1375,14 +1375,18 @@ namespace FSKit {
 		RootDirectory = 2,
 	}
 
+	/// <summary>Enumerates the options for synchronizing a volume.</summary>
 #if !STABLE_FSKIT
 	[Experimental ("APL0002")]
 #endif
 	[Mac (15, 4)]
 	[Native]
 	public enum FSSyncFlags : long {
+		/// <summary>Synchronized I/O with file-integrity completion.</summary>
 		Wait = 1,
+		/// <summary>Starts the I/O but doesn't wait for it to finish.</summary>
 		NoWait = 2,
+		/// <summary>Synchronized I/O with data-integrity completion.</summary>
 		DWait = 4,
 	}
 

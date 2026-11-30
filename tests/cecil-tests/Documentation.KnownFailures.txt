@@ -2311,9 +2311,6 @@ F:Foundation.NSUrlSessionWebSocketCloseCode.UnsupportedData
 F:Foundation.NSUrlSessionWebSocketMessageType.Data
 F:Foundation.NSUrlSessionWebSocketMessageType.String
 F:Foundation.NSXpcConnectionOptions.Privileged
-F:FSKit.FSSyncFlags.DWait
-F:FSKit.FSSyncFlags.NoWait
-F:FSKit.FSSyncFlags.Wait
 F:FSKit.FSVolumeCaseFormat.Insensitive
 F:FSKit.FSVolumeCaseFormat.InsensitiveCasePreserving
 F:FSKit.FSVolumeCaseFormat.Sensitive
@@ -54958,7 +54955,6 @@ T:FSKit.FSSeekRegionResult
 T:FSKit.FSSetAttributesResult
 T:FSKit.FSSetXattrResult
 T:FSKit.FSStatFSResult
-T:FSKit.FSSyncFlags
 T:FSKit.FSTask
 T:FSKit.FSTaskCancellationCallback
 T:FSKit.FSTaskOptions

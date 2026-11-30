@@ -2781,16 +2781,6 @@ F:Foundation.NSRelativeDateTimeFormatterUnitsStyle.Full
 F:Foundation.NSRelativeDateTimeFormatterUnitsStyle.Short
 F:Foundation.NSRelativeDateTimeFormatterUnitsStyle.SpellOut
 F:Foundation.NSStringDrawingOptions.OptionsResolvesNaturalAlignmentWithBaseWritingDirection
-F:Foundation.NSStringEnumerationOptions.ByCaretPositions
-F:Foundation.NSStringEnumerationOptions.ByComposedCharacterSequences
-F:Foundation.NSStringEnumerationOptions.ByDeletionClusters
-F:Foundation.NSStringEnumerationOptions.ByLines
-F:Foundation.NSStringEnumerationOptions.ByParagraphs
-F:Foundation.NSStringEnumerationOptions.BySentences
-F:Foundation.NSStringEnumerationOptions.ByWords
-F:Foundation.NSStringEnumerationOptions.Localized
-F:Foundation.NSStringEnumerationOptions.Reverse
-F:Foundation.NSStringEnumerationOptions.SubstringNotRequired
 F:Foundation.NSUrlBookmarkCreationOptions.CreationWithoutImplicitSecurityScope
 F:Foundation.NSUrlBookmarkResolutionOptions.WithoutImplicitStartAccessing
 F:Foundation.NSUrlErrorNetworkUnavailableReason.Cellular
@@ -55244,7 +55234,6 @@ T:Foundation.NSSet`1
 T:Foundation.NSSortDescriptor
 T:Foundation.NSStream
 T:Foundation.NSString
-T:Foundation.NSStringEnumerationOptions
 T:Foundation.NSStringTransform
 T:Foundation.NSTask
 T:Foundation.NSTaskTerminationReason

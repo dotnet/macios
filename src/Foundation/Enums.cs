@@ -311,18 +311,29 @@ namespace Foundation {
 		PlaceName,
 	}
 
+	/// <summary>Enumerates the options for enumerating the substrings of a string.</summary>
 	[Flags]
 	[Native]
 	public enum NSStringEnumerationOptions : ulong {
+		/// <summary>Enumerates by line.</summary>
 		ByLines = 0x0,
+		/// <summary>Enumerates by paragraph.</summary>
 		ByParagraphs = 0x1,
+		/// <summary>Enumerates by composed character sequence.</summary>
 		ByComposedCharacterSequences = 0x2,
+		/// <summary>Enumerates by word.</summary>
 		ByWords = 0x3,
+		/// <summary>Enumerates by sentence.</summary>
 		BySentences = 0x4,
+		/// <summary>Enumerates by the positions where the caret can be placed.</summary>
 		ByCaretPositions = 0x5,
+		/// <summary>Enumerates by the clusters of characters that are deleted together.</summary>
 		ByDeletionClusters = 0x6,
+		/// <summary>Enumerates in reverse order.</summary>
 		Reverse = 1uL << 8,
+		/// <summary>Doesn't provide the substring to the enumeration block, only its range.</summary>
 		SubstringNotRequired = 1uL << 9,
+		/// <summary>Uses the current locale when determining the substring boundaries.</summary>
 		Localized = 1uL << 10,
 	}
 

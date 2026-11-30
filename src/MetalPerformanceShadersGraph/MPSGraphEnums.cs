@@ -77,7 +77,9 @@ namespace MetalPerformanceShadersGraph {
 		Set = 6,
 	}
 
+	/// <summary>Enumerates the types of devices a graph can run on.</summary>
 	public enum MPSGraphDeviceType : uint {
+		/// <summary>A Metal device.</summary>
 		Metal = 0,
 	}
 

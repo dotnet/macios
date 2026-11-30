@@ -2637,11 +2637,15 @@ namespace AVFoundation {
 		FreeRunSync = 4,
 	}
 
+	/// <summary>Enumerates the types of timecode sources.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum AVCaptureTimecodeSourceType : long {
+		/// <summary>The timecode is derived from a frame count.</summary>
 		FrameCount = 0,
+		/// <summary>The timecode is derived from the real-time clock.</summary>
 		RealTimeClock = 1,
+		/// <summary>The timecode comes from an external source.</summary>
 		External = 2,
 	}
 

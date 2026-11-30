@@ -2108,15 +2108,22 @@ namespace AVFoundation {
 		Overline = 1uL << 2,
 	}
 
+	/// <summary>Enumerates how characters in a caption are combined into a single horizontal run in vertical text.</summary>
 	[iOS (18, 0), MacCatalyst (18, 0)]
 	[NoTV]
 	[Native]
 	public enum AVCaptionTextCombine : long {
+		/// <summary>Combine all characters.</summary>
 		All = -1,
+		/// <summary>Don't combine any characters.</summary>
 		None = 0,
+		/// <summary>Combine runs of one digit.</summary>
 		OneDigit = 1,
+		/// <summary>Combine runs of up to two digits.</summary>
 		TwoDigits = 2,
+		/// <summary>Combine runs of up to three digits.</summary>
 		ThreeDigits = 3,
+		/// <summary>Combine runs of up to four digits.</summary>
 		FourDigits = 4,
 	}
 

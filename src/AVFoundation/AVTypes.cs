@@ -806,8 +806,8 @@ namespace AVFoundation {
 	}
 #endif // !XAMCORE_5_0 && !__IOS__ && !__TVOS__
 
-/// <summary>Enumerates the units used for caption measurements.</summary>
 #if !__TVOS__
+	/// <summary>Enumerates the units used for caption measurements.</summary>
 	[SupportedOSPlatform ("macos")]
 	[UnsupportedOSPlatform ("tvos")]
 	[SupportedOSPlatform ("ios18.0")]

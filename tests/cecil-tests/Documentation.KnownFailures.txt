@@ -19656,9 +19656,9 @@ M:IOBluetooth.IOBluetoothDevice.SetSupervisionTimeout(System.UInt16)
 M:IOBluetooth.IOBluetoothDeviceAsyncCallbacks.ConnectionComplete(IOBluetooth.IOBluetoothDevice,System.Int32)
 M:IOBluetooth.IOBluetoothDeviceAsyncCallbacks.RemoteNameRequestComplete(IOBluetooth.IOBluetoothDevice,System.Int32)
 M:IOBluetooth.IOBluetoothDeviceAsyncCallbacks.SdpQueryComplete(IOBluetooth.IOBluetoothDevice,System.Int32)
-M:IOBluetooth.IOBluetoothDeviceInquiry.#ctor(Foundation.NSObject)
+M:IOBluetooth.IOBluetoothDeviceInquiry.#ctor(IOBluetooth.IIOBluetoothDeviceInquiryDelegate)
 M:IOBluetooth.IOBluetoothDeviceInquiry.ClearFoundDevices
-M:IOBluetooth.IOBluetoothDeviceInquiry.Create(Foundation.NSObject)
+M:IOBluetooth.IOBluetoothDeviceInquiry.Create(IOBluetooth.IIOBluetoothDeviceInquiryDelegate)
 M:IOBluetooth.IOBluetoothDeviceInquiry.SetSearchCriteria(System.UInt32,System.UInt32,System.UInt32)
 M:IOBluetooth.IOBluetoothDeviceInquiry.Start
 M:IOBluetooth.IOBluetoothDeviceInquiry.Stop
@@ -19681,14 +19681,14 @@ M:IOBluetooth.IOBluetoothDevicePairDelegate.DevicePairingStarted(Foundation.NSOb
 M:IOBluetooth.IOBluetoothDevicePairDelegate.DevicePairingUserConfirmationRequest(Foundation.NSObject,System.UInt32)
 M:IOBluetooth.IOBluetoothDevicePairDelegate.DevicePairingUserPasskeyNotification(Foundation.NSObject,System.UInt32)
 M:IOBluetooth.IOBluetoothDevicePairDelegate.DeviceSimplePairingComplete(Foundation.NSObject,System.Byte)
-M:IOBluetooth.IOBluetoothHandsFree.#ctor(IOBluetooth.IOBluetoothDevice,Foundation.NSObject)
+M:IOBluetooth.IOBluetoothHandsFree.#ctor(IOBluetooth.IOBluetoothDevice,IOBluetooth.IIOBluetoothHandsFreeDelegate)
 M:IOBluetooth.IOBluetoothHandsFree.Connect
 M:IOBluetooth.IOBluetoothHandsFree.ConnectSco
 M:IOBluetooth.IOBluetoothHandsFree.Disconnect
 M:IOBluetooth.IOBluetoothHandsFree.DisconnectSco
 M:IOBluetooth.IOBluetoothHandsFree.GetIndicator(System.String)
 M:IOBluetooth.IOBluetoothHandsFree.SetIndicator(System.String,System.Int32)
-M:IOBluetooth.IOBluetoothHandsFreeAudioGateway.#ctor(IOBluetooth.IOBluetoothDevice,Foundation.NSObject)
+M:IOBluetooth.IOBluetoothHandsFreeAudioGateway.#ctor(IOBluetooth.IOBluetoothDevice,IOBluetooth.IIOBluetoothHandsFreeAudioGatewayDelegate)
 M:IOBluetooth.IOBluetoothHandsFreeAudioGateway.CreateIndicator(System.String,System.Int32,System.Int32,System.Int32)
 M:IOBluetooth.IOBluetoothHandsFreeAudioGateway.ProcessAtCommand(System.String)
 M:IOBluetooth.IOBluetoothHandsFreeAudioGateway.SendOkResponse
@@ -19704,7 +19704,7 @@ M:IOBluetooth.IOBluetoothHandsFreeDelegate.Connected(IOBluetooth.IOBluetoothHand
 M:IOBluetooth.IOBluetoothHandsFreeDelegate.Disconnected(IOBluetooth.IOBluetoothHandsFree,Foundation.NSNumber)
 M:IOBluetooth.IOBluetoothHandsFreeDelegate.ScoConnectionClosed(IOBluetooth.IOBluetoothHandsFree,Foundation.NSNumber)
 M:IOBluetooth.IOBluetoothHandsFreeDelegate.ScoConnectionOpened(IOBluetooth.IOBluetoothHandsFree,Foundation.NSNumber)
-M:IOBluetooth.IOBluetoothHandsFreeDevice.#ctor(IOBluetooth.IOBluetoothDevice,Foundation.NSObject)
+M:IOBluetooth.IOBluetoothHandsFreeDevice.#ctor(IOBluetooth.IOBluetoothDevice,IOBluetooth.IIOBluetoothHandsFreeDeviceDelegate)
 M:IOBluetooth.IOBluetoothHandsFreeDevice.AcceptCall
 M:IOBluetooth.IOBluetoothHandsFreeDevice.AcceptCallOnPhone
 M:IOBluetooth.IOBluetoothHandsFreeDevice.AddHeldCall

@@ -1051,6 +1051,7 @@ namespace FSKit {
 		void Write (NSData contents, FSItem item, long offset, FSVolumeReadWriteOperationsWriteHandler reply);
 	}
 
+	/// <summary>Enumerates the access rights a file system can allow or deny.</summary>
 #if !STABLE_FSKIT
 	[Experimental ("APL0002")]
 #endif
@@ -1058,22 +1059,39 @@ namespace FSKit {
 	[Flags]
 	[Native]
 	enum FSAccessMask : ulong {
+		/// <summary>Reading data is allowed.</summary>
 		ReadData = (1 << 1),
+		/// <summary>Listing the contents of a directory is allowed. This is an alias for <see cref="FSAccessMask.ReadData" />.</summary>
 		ListDirectory = ReadData,
+		/// <summary>Writing data is allowed.</summary>
 		WriteData = (1 << 2),
+		/// <summary>Adding a file to a directory is allowed. This is an alias for <see cref="FSAccessMask.WriteData" />.</summary>
 		AddFile = WriteData,
+		/// <summary>Executing a file is allowed.</summary>
 		Execute = (1 << 3),
+		/// <summary>Searching a directory is allowed. This is an alias for <see cref="FSAccessMask.Execute" />.</summary>
 		Search = Execute,
+		/// <summary>Deleting an item is allowed.</summary>
 		Delete = (1 << 4),
+		/// <summary>Appending data to a file is allowed.</summary>
 		AppendData = (1 << 5),
+		/// <summary>Adding a subdirectory is allowed. This is an alias for <see cref="FSAccessMask.AppendData" />.</summary>
 		AddSubdirectory = AppendData,
+		/// <summary>Deleting an item from a directory is allowed.</summary>
 		DeleteChild = (1 << 6),
+		/// <summary>Reading the attributes of an item is allowed.</summary>
 		ReadAttributes = (1 << 7),
+		/// <summary>Writing the attributes of an item is allowed.</summary>
 		WriteAttributes = (1 << 8),
+		/// <summary>Reading the extended attributes of an item is allowed.</summary>
 		ReadXattr = (1 << 9),
+		/// <summary>Writing the extended attributes of an item is allowed.</summary>
 		WriteXattr = (1 << 10),
+		/// <summary>Reading the security information of an item is allowed.</summary>
 		ReadSecurity = (1 << 11),
+		/// <summary>Writing the security information of an item is allowed.</summary>
 		WriteSecurity = (1 << 12),
+		/// <summary>Taking ownership of an item is allowed.</summary>
 		TakeOwnership = (1 << 13),
 	}
 

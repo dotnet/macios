@@ -93,11 +93,14 @@ namespace Accessibility {
 		NativeHandle Constructor ([NullAllowed] NSAttributedString attributedTitle, [NullAllowed] string summary, IAXDataAxisDescriptor xAxis, [NullAllowed] AXNumericDataAxisDescriptor yAxis, [NullAllowed] IAXDataAxisDescriptor [] additionalAxes, AXDataSeriesDescriptor [] series);
 	}
 
+	/// <summary>Enumerates the importance of custom accessibility content.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum AXCustomContentImportance : ulong {
+		/// <summary>The content has the default importance.</summary>
 		Default,
+		/// <summary>The content is important, and is read before other content.</summary>
 		High,
 	}
 

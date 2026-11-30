@@ -1,5 +1,3 @@
-F:Accessibility.AXCustomContentImportance.Default
-F:Accessibility.AXCustomContentImportance.High
 F:Accessibility.AXFeatureOverrideSessionError.AppNotEntitled
 F:Accessibility.AXFeatureOverrideSessionError.OverrideIsAlreadyActive
 F:Accessibility.AXFeatureOverrideSessionError.OverrideNotFoundForUUID
@@ -52196,7 +52194,6 @@ T:Accessibility.AXBrailleTranslator
 T:Accessibility.AXCategoricalDataAxisDescriptor
 T:Accessibility.AXChartDescriptor
 T:Accessibility.AXCustomContent
-T:Accessibility.AXCustomContentImportance
 T:Accessibility.AXDataPoint
 T:Accessibility.AXDataPointValue
 T:Accessibility.AXDataSeriesDescriptor

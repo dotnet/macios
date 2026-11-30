@@ -5461,6 +5461,7 @@ namespace UIKit {
 		Temporary = 4,
 	}
 
+	/// <summary>Enumerates the parts of a document that are provided as context for Writing Tools.</summary>
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
 	[Native]
 #if MONOMAC
@@ -5469,8 +5470,11 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorContextScope : long
 #endif
 	{
+		/// <summary>The text the user selected.</summary>
 		UserSelection,
+		/// <summary>The entire document.</summary>
 		FullDocument,
+		/// <summary>The part of the document that is currently visible.</summary>
 		VisibleArea,
 	}
 

@@ -5164,14 +5164,6 @@ F:PassKit.PKVehicleConnectionSessionConnectionState.Connected
 F:PassKit.PKVehicleConnectionSessionConnectionState.Connecting
 F:PassKit.PKVehicleConnectionSessionConnectionState.Disconnected
 F:PassKit.PKVehicleConnectionSessionConnectionState.FailedToConnect
-F:PdfKit.PdfAccessPermissions.Commenting
-F:PdfKit.PdfAccessPermissions.ContentAccessibility
-F:PdfKit.PdfAccessPermissions.ContentCopying
-F:PdfKit.PdfAccessPermissions.DocumentAssembly
-F:PdfKit.PdfAccessPermissions.DocumentChanges
-F:PdfKit.PdfAccessPermissions.FormFieldEntry
-F:PdfKit.PdfAccessPermissions.HighQualityPrinting
-F:PdfKit.PdfAccessPermissions.LowQualityPrinting
 F:PdfKit.PdfSelectionGranularity.Character
 F:PdfKit.PdfSelectionGranularity.Line
 F:PdfKit.PdfSelectionGranularity.Word
@@ -57809,7 +57801,6 @@ T:PassKit.PKVehicleConnectionSession
 T:PassKit.PKVehicleConnectionSessionConnectionState
 T:PdfKit.ClassForAnnotationClassDelegate
 T:PdfKit.ClassForAnnotationTypeDelegate
-T:PdfKit.PdfAccessPermissions
 T:PdfKit.PdfAnnotationButtonWidget
 T:PdfKit.PdfAnnotationChoiceWidget
 T:PdfKit.PdfAnnotationCircle

@@ -2403,7 +2403,9 @@ namespace MetalPerformanceShadersGraph {
 
 	[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
 	// Not a native enum
+	/// <summary>Enumerates the stages of a graph execution.</summary>
 	public enum MPSGraphExecutionStage : ulong {
+		/// <summary>The execution completed.</summary>
 		Completed = 0,
 	}
 

@@ -4596,9 +4596,9 @@ namespace UIKit {
 	public enum NSTextSelectionNavigationModifier : ulong {
 		/// <summary>Extends the selection instead of moving it.</summary>
 		Extend = (1uL << 0),
-		/// <summary>Moves according to the visual order of the text instead of the logical order.</summary>
+		/// <summary>Extends the selection inside the rectangular area defined by the anchor and dragged positions.</summary>
 		Visual = (1uL << 1),
-		/// <summary>Moves several selections at the same time.</summary>
+		/// <summary>Extends the selection inside the rectangular area defined by the anchor and dragged positions, and produces one selection per line.</summary>
 		Multiple = (1uL << 2),
 	}
 

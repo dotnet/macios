@@ -4608,10 +4608,6 @@ F:Photos.PHAssetMediaSubtype.PhotoAnimation
 F:Photos.PHAssetMediaSubtype.SmartAlbumSpatial
 F:Photos.PHAssetMediaSubtype.VideoCinematic
 F:Photos.PHAssetMediaSubtype.VideoScreenRecording
-F:Photos.PHAssetPlaybackVariation.AutoLoop
-F:Photos.PHAssetPlaybackVariation.LongExposure
-F:Photos.PHAssetPlaybackVariation.Mirror
-F:Photos.PHAssetPlaybackVariation.None
 F:Photos.PHAssetRating.Five
 F:Photos.PHAssetRating.Four
 F:Photos.PHAssetRating.One
@@ -56867,7 +56863,6 @@ T:Phase.PhaseUpdateMode
 T:Photos.FigExifCustomRenderedValue
 T:Photos.PHAssetExtendedMetadata
 T:Photos.PHAssetPlaybackStyle
-T:Photos.PHAssetPlaybackVariation
 T:Photos.PHAssetRating
 T:Photos.PHAssetResourceUploadJob
 T:Photos.PHAssetResourceUploadJobAction

@@ -445,12 +445,17 @@ namespace Photos {
 		VideoLooping = 5,
 	}
 
+	/// <summary>Enumerates the playback variations of an asset.</summary>
 	[TV (11, 0), Mac (10, 15), iOS (11, 0), MacCatalyst (13, 1)]
 	[Native]
 	public enum PHAssetPlaybackVariation : long {
+		/// <summary>The asset has no playback variation.</summary>
 		None = 0,
+		/// <summary>The asset plays as a loop.</summary>
 		AutoLoop = 1,
+		/// <summary>The asset plays forward and then backward, in a loop.</summary>
 		Mirror = 2,
+		/// <summary>The asset shows a long exposure effect.</summary>
 		LongExposure = 3,
 	}
 

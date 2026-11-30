@@ -807,9 +807,6 @@ F:AVFoundation.AVCaptionPoint.X
 F:AVFoundation.AVCaptionPoint.Y
 F:AVFoundation.AVCaptionSize.Height
 F:AVFoundation.AVCaptionSize.Width
-F:AVFoundation.AVCaptureCenterStageControlMode.App
-F:AVFoundation.AVCaptureCenterStageControlMode.Cooperative
-F:AVFoundation.AVCaptureCenterStageControlMode.User
 F:AVFoundation.AVCaptureCinematicVideoFocusMode.None
 F:AVFoundation.AVCaptureCinematicVideoFocusMode.Strong
 F:AVFoundation.AVCaptureCinematicVideoFocusMode.Weak
@@ -54040,7 +54037,6 @@ T:AVFoundation.AVCaptionSize
 T:AVFoundation.AVCaptureAudioFileOutput
 T:AVFoundation.AVCaptureAudioPreviewOutput
 T:AVFoundation.AVCaptureBroadcastVideoOutput
-T:AVFoundation.AVCaptureCenterStageControlMode
 T:AVFoundation.AVCaptureCinematicVideoFocusMode
 T:AVFoundation.AVCaptureControl
 T:AVFoundation.AVCaptureDeferredPhotoProxy

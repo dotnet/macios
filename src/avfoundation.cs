@@ -25379,13 +25379,17 @@ namespace AVFoundation {
 		void LeaveArbitration ();
 	}
 
+	/// <summary>Enumerates who controls the Center Stage feature.</summary>
 	[TV (17, 0)]
 	[iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Native]
 	public enum AVCaptureCenterStageControlMode : long {
+		/// <summary>The user controls Center Stage.</summary>
 		User = 0,
+		/// <summary>The app controls Center Stage.</summary>
 		App = 1,
+		/// <summary>The user and the app share control of Center Stage.</summary>
 		Cooperative = 2,
 	}
 

@@ -52,8 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSCollectionLayoutAnchorOffsetType.Absolute
-F:AppKit.NSCollectionLayoutAnchorOffsetType.Fractional
 F:AppKit.NSCollectionLayoutSectionOrthogonalScrollingBehavior.Continuous
 F:AppKit.NSCollectionLayoutSectionOrthogonalScrollingBehavior.ContinuousGroupLeadingBoundary
 F:AppKit.NSCollectionLayoutSectionOrthogonalScrollingBehavior.GroupPaging
@@ -53394,7 +53392,6 @@ T:AppKit.NSClipView
 T:AppKit.NSCoderAppKitAddons
 T:AppKit.NSCollectionElementKind
 T:AppKit.NSCollectionLayoutAnchor
-T:AppKit.NSCollectionLayoutAnchorOffsetType
 T:AppKit.NSCollectionLayoutBoundarySupplementaryItem
 T:AppKit.NSCollectionLayoutDecorationItem
 T:AppKit.NSCollectionLayoutDimension

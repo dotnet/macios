@@ -4901,8 +4901,6 @@ F:StoreKit.SKError.OverlayTimeout
 F:StoreKit.SKError.UnsupportedPlatform
 F:StoreKit.SKOverlayPosition.Raised
 F:StoreKit.SKOverlayPosition.SKOverlayPositionBottom
-F:TouchController.TCControlLayoutAnchorCoordinateSystem.Absolute
-F:TouchController.TCControlLayoutAnchorCoordinateSystem.Relative
 F:TouchController.TCThrottleOrientation.Horizontal
 F:TouchController.TCThrottleOrientation.Vertical
 F:TVMLKit.TVColorType.LinearGradientLeftToRight
@@ -57102,7 +57100,6 @@ T:TouchController.TCButtonDescriptor
 T:TouchController.TCControlContents
 T:TouchController.TCControlImage
 T:TouchController.TCControlLabel
-T:TouchController.TCControlLayoutAnchorCoordinateSystem
 T:TouchController.TCDirectionPad
 T:TouchController.TCDirectionPadDescriptor
 T:TouchController.TCSwitch

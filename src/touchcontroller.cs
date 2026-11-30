@@ -103,10 +103,13 @@ namespace TouchController {
 		BottomRight,
 	}
 
+	/// <summary>Enumerates the coordinate systems of the anchor of a control.</summary>
 	[NoMacCatalyst, iOS (26, 0)]
 	[Native]
 	public enum TCControlLayoutAnchorCoordinateSystem : long {
+		/// <summary>The position is relative to the anchor.</summary>
 		Relative,
+		/// <summary>The position is absolute.</summary>
 		Absolute,
 	}
 

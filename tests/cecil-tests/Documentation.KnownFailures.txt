@@ -2638,8 +2638,6 @@ F:Foundation.NSActivityOptions.AnimationTrackingEnabled
 F:Foundation.NSActivityOptions.InitiatedAllowingIdleSystemSleep
 F:Foundation.NSActivityOptions.TrackingEnabled
 F:Foundation.NSActivityOptions.UserInteractive
-F:Foundation.NSBackgroundActivityResult.Deferred
-F:Foundation.NSBackgroundActivityResult.Finished
 F:Foundation.NSBundleExecutableArchitecture.ARM64
 F:Foundation.NSCalendarType.Bangla
 F:Foundation.NSCalendarType.Dangi
@@ -55043,7 +55041,6 @@ T:Foundation.NSAttributedStringMarkdownSourcePosition
 T:Foundation.NSAutoreleasePool
 T:Foundation.NSBackgroundActivityCompletionAction
 T:Foundation.NSBackgroundActivityCompletionHandler
-T:Foundation.NSBackgroundActivityResult
 T:Foundation.NSBackgroundActivityScheduler
 T:Foundation.NSBindingSelectionMarker
 T:Foundation.NSBlockOperation

@@ -22814,11 +22814,14 @@ namespace Foundation {
 		UltraConstrained = 3,
 	}
 
+	/// <summary>Enumerates the results of a background activity.</summary>
 	[NoTV, NoiOS]
 	[NoMacCatalyst]
 	[Native]
 	public enum NSBackgroundActivityResult : long {
+		/// <summary>The activity finished.</summary>
 		Finished = 1,
+		/// <summary>The activity should be run again later.</summary>
 		Deferred = 2,
 	}
 

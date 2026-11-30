@@ -1509,13 +1509,6 @@ F:CoreLocationUI.CLLocationButtonLabel.SendCurrentLocation
 F:CoreLocationUI.CLLocationButtonLabel.SendMyCurrentLocation
 F:CoreLocationUI.CLLocationButtonLabel.ShareCurrentLocation
 F:CoreLocationUI.CLLocationButtonLabel.ShareMyCurrentLocation
-F:CoreMedia.CMFormatDescriptionChromaLocation.Bottom
-F:CoreMedia.CMFormatDescriptionChromaLocation.BottomLeft
-F:CoreMedia.CMFormatDescriptionChromaLocation.Center
-F:CoreMedia.CMFormatDescriptionChromaLocation.DV420
-F:CoreMedia.CMFormatDescriptionChromaLocation.Left
-F:CoreMedia.CMFormatDescriptionChromaLocation.Top
-F:CoreMedia.CMFormatDescriptionChromaLocation.TopLeft
 F:CoreMedia.CMFormatDescriptionColorPrimaries.DCI_P3
 F:CoreMedia.CMFormatDescriptionColorPrimaries.EBU_3213
 F:CoreMedia.CMFormatDescriptionColorPrimaries.ITU_R_2020
@@ -54731,7 +54724,6 @@ T:CoreLocationUI.CLLocationButtonIcon
 T:CoreLocationUI.CLLocationButtonLabel
 T:CoreMedia.CMCompressionPropertyCameraCalibration
 T:CoreMedia.CMCompressionPropertyCameraCalibrationKey
-T:CoreMedia.CMFormatDescriptionChromaLocation
 T:CoreMedia.CMFormatDescriptionCleanAperture
 T:CoreMedia.CMFormatDescriptionCleanApertureKeys
 T:CoreMedia.CMFormatDescriptionColorPrimaries

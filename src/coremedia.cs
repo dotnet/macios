@@ -164,25 +164,33 @@ namespace CoreMedia {
 		ITU_R_2020,
 	}
 
+	/// <summary>Enumerates the locations of chroma samples relative to luma samples.</summary>
 	enum CMFormatDescriptionChromaLocation {
+		/// <summary>Chroma samples are horizontally co-sited with the left luma samples, and vertically centered between luma rows.</summary>
 		[Field ("kCMFormatDescriptionChromaLocation_Left")]
 		Left,
 
+		/// <summary>Chroma samples are centered between the luma samples.</summary>
 		[Field ("kCMFormatDescriptionChromaLocation_Center")]
 		Center,
 
+		/// <summary>Chroma samples are co-sited with the top left luma sample.</summary>
 		[Field ("kCMFormatDescriptionChromaLocation_TopLeft")]
 		TopLeft,
 
+		/// <summary>Chroma samples are horizontally centered, and vertically co-sited with the top luma samples.</summary>
 		[Field ("kCMFormatDescriptionChromaLocation_Top")]
 		Top,
 
+		/// <summary>Chroma samples are co-sited with the bottom left luma sample.</summary>
 		[Field ("kCMFormatDescriptionChromaLocation_BottomLeft")]
 		BottomLeft,
 
+		/// <summary>Chroma samples are horizontally centered, and vertically co-sited with the bottom luma samples.</summary>
 		[Field ("kCMFormatDescriptionChromaLocation_Bottom")]
 		Bottom,
 
+		/// <summary>Chroma samples are located as in DV 4:2:0 video.</summary>
 		[Field ("kCMFormatDescriptionChromaLocation_DV420")]
 		DV420,
 	}

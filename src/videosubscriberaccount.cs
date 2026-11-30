@@ -74,11 +74,14 @@ namespace VideoSubscriberAccount {
 	}
 #endif // !XAMCORE_5_0
 
+	/// <summary>Enumerates the options for querying user accounts.</summary>
 	[TV (16, 0), NoMacCatalyst, iOS (16, 0)]
 	[Flags]
 	[Native]
 	public enum VSUserAccountQueryOptions : long {
+		/// <summary>Return only the accounts registered on this device.</summary>
 		None = 0x0,
+		/// <summary>Also return the accounts registered on other devices in the user's iCloud account.</summary>
 		AllDevices,
 	}
 

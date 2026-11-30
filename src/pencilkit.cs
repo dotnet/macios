@@ -87,16 +87,22 @@ namespace PencilKit {
 		PencilOnly,
 	}
 
+	/// <summary>Enumerates the versions of PencilKit content, which determine the features a drawing can use.</summary>
 	[iOS (17, 0)]
 	[Introduced (PlatformName.MacCatalyst, 17, 0)]
 	[Native]
 	public enum PKContentVersion : long {
+		/// <summary>The version with the inks introduced in iOS 14: pen, pencil, and marker.</summary>
 		Version1 = 1,
+		/// <summary>The version with the inks introduced in iOS 17: monoline, fountain pen, watercolor, and crayon, in addition to those of the first version.</summary>
 		Version2 = 2,
+		/// <summary>The version with the updated fountain pen.</summary>
 		[iOS (17, 4), Mac (14, 4), MacCatalyst (17, 4)]
 		Version3 = 3,
+		/// <summary>The version with the reed pen.</summary>
 		[iOS (26, 0), Mac (26, 0), MacCatalyst (26, 0)]
 		Version4 = 4,
+		/// <summary>The version that follows <see cref="PKContentVersion.Version4" />.</summary>
 		[iOS (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 		Version5 = 5,
 	}

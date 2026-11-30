@@ -1319,6 +1319,7 @@ namespace FSKit {
 		InvalidDirectoryCookie = 4506,
 	}
 
+	/// <summary>Enumerates when FSKit tells a volume to deactivate items.</summary>
 #if !STABLE_FSKIT
 	[Experimental ("APL0002")]
 #endif
@@ -1326,9 +1327,13 @@ namespace FSKit {
 	[Flags]
 	[Native]
 	public enum FSItemDeactivationOptions : ulong {
+		/// <summary>FSKit never asks the volume to deactivate items.</summary>
 		Never = 0x0,
+		/// <summary>FSKit always asks the volume to deactivate items.</summary>
 		Always = ulong.MaxValue,
+		/// <summary>FSKit asks the volume to deactivate items that were removed while still open, when they're last closed.</summary>
 		ForRemovedItems = (1uL << 0),
+		/// <summary>FSKit asks the volume to deactivate items that have preallocated space.</summary>
 		ForPreallocatedItems = (1uL << 1)
 	}
 

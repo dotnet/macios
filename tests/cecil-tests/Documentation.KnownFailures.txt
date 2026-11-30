@@ -2311,10 +2311,6 @@ F:Foundation.NSUrlSessionWebSocketCloseCode.UnsupportedData
 F:Foundation.NSUrlSessionWebSocketMessageType.Data
 F:Foundation.NSUrlSessionWebSocketMessageType.String
 F:Foundation.NSXpcConnectionOptions.Privileged
-F:FSKit.FSItemDeactivationOptions.Always
-F:FSKit.FSItemDeactivationOptions.ForPreallocatedItems
-F:FSKit.FSItemDeactivationOptions.ForRemovedItems
-F:FSKit.FSItemDeactivationOptions.Never
 F:FSKit.FSItemId.Invalid
 F:FSKit.FSItemId.ParentOfRoot
 F:FSKit.FSItemId.RootDirectory
@@ -54973,7 +54969,6 @@ T:FSKit.FSGetAttributesResult
 T:FSKit.FSGetXattrResult
 T:FSKit.FSItem
 T:FSKit.FSItemAttributes
-T:FSKit.FSItemDeactivationOptions
 T:FSKit.FSItemGetAttributesRequest
 T:FSKit.FSItemId
 T:FSKit.FSItemSetAttributesRequest

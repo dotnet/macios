@@ -2486,11 +2486,15 @@ namespace AVFoundation {
 		Authorized,
 	}
 
+	/// <summary>Enumerates the traits of a synthesized voice.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum AVSpeechSynthesisVoiceTraits : ulong {
+		/// <summary>No traits.</summary>
 		None = 0x0,
+		/// <summary>The voice is a novelty voice.</summary>
 		IsNoveltyVoice = 1uL << 0,
+		/// <summary>The voice is a Personal Voice.</summary>
 		IsPersonalVoice = 1uL << 1,
 	}
 	/// <summary>Enumerates how tracks in an alternate track group are handled when reading media.</summary>

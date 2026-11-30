@@ -41,26 +41,44 @@ namespace BackgroundAssets {
 		LanguageChange = 4,
 	}
 
+	/// <summary>Enumerates the error codes reported by Background Assets.</summary>
 	[TV (18, 4), iOS (17, 0), MacCatalyst (17, 0)]
 	[ErrorDomain ("BAErrorDomain")]
 	[Native]
 	public enum BAErrorCode : long {
+		/// <summary>The download is invalid.</summary>
 		DownloadInvalid = 0,
+		/// <summary>The call isn't allowed from an extension.</summary>
 		CallFromExtensionNotAllowed = 50,
+		/// <summary>The call isn't allowed from an inactive process.</summary>
 		CallFromInactiveProcessNotAllowed = 51,
+		/// <summary>The connection from the caller wasn't accepted.</summary>
 		CallerConnectionNotAccepted = 55,
+		/// <summary>The connection from the caller is invalid.</summary>
 		CallerConnectionInvalid = 56,
+		/// <summary>The download is already scheduled.</summary>
 		DownloadAlreadyScheduled = 100,
+		/// <summary>The download isn't scheduled.</summary>
 		DownloadNotScheduled = 101,
+		/// <summary>The download failed to start.</summary>
 		DownloadFailedToStart = 102,
+		/// <summary>The download has already failed.</summary>
 		DownloadAlreadyFailed = 103,
+		/// <summary>Essential downloads aren't permitted.</summary>
 		DownloadEssentialDownloadNotPermitted = 109,
+		/// <summary>Background activity is prohibited, so the download can't be done.</summary>
 		DownloadBackgroundActivityProhibited = 111,
+		/// <summary>The download would exceed the allowance for downloads.</summary>
 		DownloadWouldExceedAllowance = 112,
+		/// <summary>The download doesn't exist.</summary>
 		DownloadDoesNotExist = 113,
+		/// <summary>The download isn't allowed for its domain.</summary>
 		SessionDownloadDisallowedByDomain = 202,
+		/// <summary>The download isn't allowed because of the download allowance.</summary>
 		SessionDownloadDisallowedByAllowance = 203,
+		/// <summary>The download allowance was exceeded.</summary>
 		SessionDownloadAllowanceExceeded = 204,
+		/// <summary>The download isn't permitted before the app is launched for the first time.</summary>
 		SessionDownloadNotPermittedBeforeAppLaunch = 206,
 	}
 

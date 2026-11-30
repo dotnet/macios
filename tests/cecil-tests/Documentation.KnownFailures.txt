@@ -912,7 +912,6 @@ F:AVKit.AVKitError.ContentDisallowedByPasscode
 F:AVKit.AVKitError.ContentDisallowedByProfile
 F:AVKit.AVKitError.ContentRatingUnknown
 F:AVKit.AVKitError.RecordingFailed
-F:AVSystemRouting.AVSystemRoutingError.ConnectionFailed
 F:BrowserEngineKit.BEAccessibilityContainerType.Alert
 F:BrowserEngineKit.BEAccessibilityContainerType.Article
 F:BrowserEngineKit.BEAccessibilityContainerType.DescriptionList
@@ -53323,7 +53322,6 @@ T:AVSystemRouting.AVSystemRouteEvent
 T:AVSystemRouting.AVSystemRouteMediaSession
 T:AVSystemRouting.AVSystemRouteSession
 T:AVSystemRouting.AVSystemRouteSessionStartHandler
-T:AVSystemRouting.AVSystemRoutingError
 T:BackgroundAssets.BAAppExtensionInfo
 T:BackgroundAssets.BAAssetPack
 T:BackgroundAssets.BAAssetPackManager

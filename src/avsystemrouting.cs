@@ -26,10 +26,12 @@ namespace AVSystemRouting {
 		Deactivate,
 	}
 
+	/// <summary>Enumerates the error codes reported by the system routing framework.</summary>
 	[iOS (27, 0)]
 	[ErrorDomain ("AVSystemRoutingErrorDomain")]
 	[Native]
 	public enum AVSystemRoutingError : long {
+		/// <summary>The connection failed.</summary>
 		ConnectionFailed = -73985,
 	}
 

@@ -40,12 +40,17 @@ namespace TVMLKit {
 		Trailing,
 	}
 
+	/// <summary>Enumerates the vertical alignments of the content of a TVML element.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVElementContentAlignment : long {
+		/// <summary>The alignment isn't defined.</summary>
 		Undefined,
+		/// <summary>Aligned to the top.</summary>
 		Top,
+		/// <summary>Aligned to the center.</summary>
 		Center,
+		/// <summary>Aligned to the bottom.</summary>
 		Bottom,
 	}
 

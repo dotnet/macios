@@ -2959,10 +2959,13 @@ namespace Metal {
 		MachineLearning = 1L << 2,
 	}
 
+	/// <summary>Enumerates the planes of a tensor.</summary>
 	[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
 	[Native]
 	public enum MTLTensorPlaneType : long {
+		/// <summary>The plane that contains the tensor's data.</summary>
 		Data = 0,
+		/// <summary>The plane that contains the scale values for the tensor's data.</summary>
 		Scales = 1,
 	}
 

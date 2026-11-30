@@ -4317,8 +4317,6 @@ F:Metal.MTLShaderValidation.Enabled
 F:Metal.MTLStitchedLibraryOptions.FailOnBinaryArchiveMiss
 F:Metal.MTLStitchedLibraryOptions.None
 F:Metal.MTLStitchedLibraryOptions.StoreLibraryInMetalPipelinesScript
-F:Metal.MTLTensorPlaneType.Data
-F:Metal.MTLTensorPlaneType.Scales
 F:Metal.MTLTensorUsage.Compute
 F:Metal.MTLTensorUsage.MachineLearning
 F:Metal.MTLTensorUsage.Render
@@ -56777,7 +56775,6 @@ T:Metal.MTLTensorAuxiliaryPlaneType
 T:Metal.MTLTensorBufferAttachments
 T:Metal.MTLTensorDescriptor
 T:Metal.MTLTensorExtents
-T:Metal.MTLTensorPlaneType
 T:Metal.MTLTensorReferenceType
 T:Metal.MTLTensorUsage
 T:Metal.MTLTessellationControlPointIndexType

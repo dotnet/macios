@@ -3531,10 +3531,13 @@ namespace VideoToolbox {
 		CurrentBufferWillBeNextReferenceBuffer = 1u << 0,
 	}
 
+	/// <summary>Enumerates the flags of motion estimation results.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Flags]
 	public enum VTMotionEstimationInfoFlags : uint {
+		/// <summary>No flags.</summary>
 		None = 0,
+		/// <summary>Reserved.</summary>
 		Reserved0 = 1u << 0,
 	}
 

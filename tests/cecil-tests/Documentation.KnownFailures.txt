@@ -4532,8 +4532,6 @@ F:OSLog.OSLogStoreScope.CurrentProcessIdentifier
 F:PassKit.PKMerchantCapability.InstantFundsOut
 F:PassKit.PKPassType.Any
 F:PassKit.PKPassType.SecureElement
-F:PassKit.PKPayLaterAction.Calculator
-F:PassKit.PKPayLaterAction.LearnMore
 F:PassKit.PKPayLaterDisplayStyle.Badge
 F:PassKit.PKPayLaterDisplayStyle.Checkout
 F:PassKit.PKPayLaterDisplayStyle.Price
@@ -56810,7 +56808,6 @@ T:PassKit.PKIssuerProvisioningExtensionStatus
 T:PassKit.PKJapanIndividualNumberCardMetadata
 T:PassKit.PKPassLibrarySignDataCompletionHandler
 T:PassKit.PKPassRelevantDate
-T:PassKit.PKPayLaterAction
 T:PassKit.PKPayLaterDisplayStyle
 T:PassKit.PKPayLaterView
 T:PassKit.PKPaymentAuthorizationResult

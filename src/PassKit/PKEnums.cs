@@ -470,10 +470,13 @@ namespace PassKit {
 		RecipientContactInvalidError,
 	}
 
+	/// <summary>Enumerates the actions of a Pay Later view.</summary>
 	[NoTV, NoMac, iOS (17, 0), NoMacCatalyst]
 	[Native]
 	public enum PKPayLaterAction : long {
+		/// <summary>Show information about Apple Pay Later.</summary>
 		LearnMore = 0,
+		/// <summary>Show the Apple Pay Later calculator.</summary>
 		Calculator,
 	}
 

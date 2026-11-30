@@ -4550,19 +4550,6 @@ F:PencilKit.PKToolPickerVisibility.Hidden
 F:PencilKit.PKToolPickerVisibility.Inactive
 F:PencilKit.PKToolPickerVisibility.Inherited
 F:PencilKit.PKToolPickerVisibility.Visible
-F:Phase.PhaseReverbPreset.Cathedral
-F:Phase.PhaseReverbPreset.LargeChamber
-F:Phase.PhaseReverbPreset.LargeHall
-F:Phase.PhaseReverbPreset.LargeHall2
-F:Phase.PhaseReverbPreset.LargeRoom
-F:Phase.PhaseReverbPreset.LargeRoom2
-F:Phase.PhaseReverbPreset.MediumChamber
-F:Phase.PhaseReverbPreset.MediumHall
-F:Phase.PhaseReverbPreset.MediumHall2
-F:Phase.PhaseReverbPreset.MediumHall3
-F:Phase.PhaseReverbPreset.MediumRoom
-F:Phase.PhaseReverbPreset.None
-F:Phase.PhaseReverbPreset.SmallRoom
 F:Phase.PhaseSoundEventError.ApiMisuse
 F:Phase.PhaseSoundEventError.BadData
 F:Phase.PhaseSoundEventError.InvalidInstance
@@ -56989,7 +56976,6 @@ T:Phase.PhasePullStreamNodeDefinition
 T:Phase.PhasePushStreamNode
 T:Phase.PhasePushStreamNodeDefinition
 T:Phase.PhaseRandomNodeDefinition
-T:Phase.PhaseReverbPreset
 T:Phase.PhaseSamplerNodeDefinition
 T:Phase.PhaseShape
 T:Phase.PhaseShapeElement

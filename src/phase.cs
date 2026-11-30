@@ -37,21 +37,35 @@ namespace Phase {
 		AlwaysUseChannelBased = 2,
 	}
 
+	/// <summary>Enumerates the reverb presets.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseReverbPreset : long {
+		/// <summary>No reverb.</summary>
 		None = 1917742958,
+		/// <summary>A small room.</summary>
 		SmallRoom = 1918063213,
+		/// <summary>A medium room.</summary>
 		MediumRoom = 1917669997,
+		/// <summary>A large room.</summary>
 		LargeRoom = 1917604401,
+		/// <summary>An alternate large room.</summary>
 		LargeRoom2 = 1917604402,
+		/// <summary>A medium chamber.</summary>
 		MediumChamber = 1917666152,
+		/// <summary>A large chamber.</summary>
 		LargeChamber = 1917600616,
+		/// <summary>A medium hall.</summary>
 		MediumHall = 1917667377,
+		/// <summary>A second medium hall.</summary>
 		MediumHall2 = 1917667378,
+		/// <summary>A third medium hall.</summary>
 		MediumHall3 = 1917667379,
+		/// <summary>A large hall.</summary>
 		LargeHall = 1917601841,
+		/// <summary>An alternate large hall.</summary>
 		LargeHall2 = 1917601842,
+		/// <summary>A cathedral.</summary>
 		Cathedral = 1917023336,
 	}
 

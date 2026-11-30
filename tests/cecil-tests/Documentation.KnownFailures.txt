@@ -882,10 +882,6 @@ F:AVFoundation.AVMetadataObjectType.HumanFullBody
 F:AVFoundation.AVMetadataObjectType.MicroPdf417Code
 F:AVFoundation.AVMetadataObjectType.MicroQRCode
 F:AVFoundation.AVMetadataObjectType.SalientObject
-F:AVFoundation.AVPlayerRateDidChangeReason.AppBackgrounded
-F:AVFoundation.AVPlayerRateDidChangeReason.AudioSessionInterrupted
-F:AVFoundation.AVPlayerRateDidChangeReason.SetRateCalled
-F:AVFoundation.AVPlayerRateDidChangeReason.SetRateFailed
 F:AVFoundation.AVPlayerViewControllerSkippingBehavior.Default
 F:AVFoundation.AVPlayerViewControllerSkippingBehavior.SkipItem
 F:AVFoundation.AVPlayerWaitingReason.WaitingDuringInterstitialEvent
@@ -54082,7 +54078,6 @@ T:AVFoundation.AVPlayerLayer
 T:AVFoundation.AVPlayerLooper
 T:AVFoundation.AVPlayerMediaSelectionCriteria
 T:AVFoundation.AVPlayerPlaybackCoordinator
-T:AVFoundation.AVPlayerRateDidChangeReason
 T:AVFoundation.AVPlayerVideoOutput
 T:AVFoundation.AVPlayerVideoOutputConfiguration
 T:AVFoundation.AVPlayerViewControllerSkippingBehavior

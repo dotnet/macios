@@ -20130,18 +20130,23 @@ namespace AVFoundation {
 	/// <summary>A delegate for the completion handler of <see cref="AVFoundation.AVCaptureStillImageOutput.CaptureStillImageAsynchronously(AVFoundation.AVCaptureConnection,AVFoundation.AVCaptureCompletionHandler)" />.</summary>
 	delegate void AVCaptureCompletionHandler (CMSampleBuffer imageDataSampleBuffer, [NullAllowed] NSError error);
 
+	/// <summary>Enumerates the reasons the playback rate of a player changed.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	enum AVPlayerRateDidChangeReason {
 
+		/// <summary>The app set the rate.</summary>
 		[Field ("AVPlayerRateDidChangeReasonSetRateCalled")]
 		SetRateCalled,
 
+		/// <summary>Setting the rate failed.</summary>
 		[Field ("AVPlayerRateDidChangeReasonSetRateFailed")]
 		SetRateFailed,
 
+		/// <summary>The audio session was interrupted.</summary>
 		[Field ("AVPlayerRateDidChangeReasonAudioSessionInterrupted")]
 		AudioSessionInterrupted,
 
+		/// <summary>The app moved to the background.</summary>
 		[Field ("AVPlayerRateDidChangeReasonAppBackgrounded")]
 		AppBackgrounded,
 

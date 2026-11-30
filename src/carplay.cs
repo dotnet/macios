@@ -162,10 +162,13 @@ namespace CarPlay {
 		Rounded,
 	}
 
+	/// <summary>Enumerates the layouts of an information template.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	[Native]
 	public enum CPInformationTemplateLayout : long {
+		/// <summary>The items are laid out in a single column aligned to the leading edge.</summary>
 		Leading = 0,
+		/// <summary>The items are laid out in two columns.</summary>
 		TwoColumn,
 	}
 

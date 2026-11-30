@@ -430,11 +430,16 @@ namespace ImageCaptureCore {
 		OverviewScanInProgress = (1u << 2),
 	}
 
+	/// <summary>Enumerates the types of scanner features.</summary>
 	[Native]
 	public enum ICScannerFeatureType : ulong {
+		/// <summary>A feature with a fixed list of values to choose from.</summary>
 		Enumeration = 0,
+		/// <summary>A feature with a numeric range of values.</summary>
 		Range = 1,
+		/// <summary>A feature that's either on or off.</summary>
 		Boolean = 2,
+		/// <summary>A feature that defines scan areas by a template.</summary>
 		Template = 3,
 	}
 

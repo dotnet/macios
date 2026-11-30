@@ -3538,10 +3538,6 @@ F:IdentityLookup.ILMessageFilterSubAction.TransactionalPublicServices
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalReminders
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalRewards
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalWeather
-F:ImageCaptureCore.ICScannerFeatureType.Boolean
-F:ImageCaptureCore.ICScannerFeatureType.Enumeration
-F:ImageCaptureCore.ICScannerFeatureType.Range
-F:ImageCaptureCore.ICScannerFeatureType.Template
 F:ImageCaptureCore.ICScannerFunctionalUnitState.OverviewScanInProgress
 F:ImageCaptureCore.ICScannerFunctionalUnitState.Ready
 F:ImageCaptureCore.ICScannerFunctionalUnitState.ScanInProgress
@@ -55930,7 +55926,6 @@ T:ImageCaptureCore.ICScannerFeatureBoolean
 T:ImageCaptureCore.ICScannerFeatureEnumeration
 T:ImageCaptureCore.ICScannerFeatureRange
 T:ImageCaptureCore.ICScannerFeatureTemplate
-T:ImageCaptureCore.ICScannerFeatureType
 T:ImageCaptureCore.ICScannerFunctionalUnit
 T:ImageCaptureCore.ICScannerFunctionalUnitDocumentFeeder
 T:ImageCaptureCore.ICScannerFunctionalUnitFlatbed

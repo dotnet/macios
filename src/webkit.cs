@@ -8094,10 +8094,13 @@ namespace WebKit {
 		Synchronized = 4,
 	}
 
+	/// <summary>Enumerates the types of window.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Native]
 	public enum WKWebExtensionWindowType : long {
+		/// <summary>A normal window.</summary>
 		Normal,
+		/// <summary>A popup window.</summary>
 		Popup,
 	}
 

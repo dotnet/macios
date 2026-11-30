@@ -4829,12 +4829,16 @@ namespace UIKit {
 		Compact,
 	}
 
+	/// <summary>Enumerates the active appearances of the user interface.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum UIUserInterfaceActiveAppearance : long {
+		/// <summary>The appearance isn't specified.</summary>
 		Unspecified = -1,
+		/// <summary>The user interface has an inactive appearance.</summary>
 		Inactive,
+		/// <summary>The user interface has an active appearance.</summary>
 		Active,
 	}
 

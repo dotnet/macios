@@ -6089,9 +6089,6 @@ F:UIKit.UITouchPhase.RegionExited
 F:UIKit.UITouchPhase.RegionMoved
 F:UIKit.UITouchProperties.Roll
 F:UIKit.UITouchType.IndirectPointer
-F:UIKit.UIUserInterfaceActiveAppearance.Active
-F:UIKit.UIUserInterfaceActiveAppearance.Inactive
-F:UIKit.UIUserInterfaceActiveAppearance.Unspecified
 F:UIKit.UIUserInterfaceIdiom.Mac
 F:UIKit.UIUserInterfaceIdiom.Vision
 F:UIKit.UIUserInterfaceLevel.Base
@@ -58213,7 +58210,6 @@ T:UIKit.UIUpdateActionPhase
 T:UIKit.UIUpdateInfo
 T:UIKit.UIUpdateLink
 T:UIKit.UIUpdateLinkCallback
-T:UIKit.UIUserInterfaceActiveAppearance
 T:UIKit.UIUserInterfaceLevel
 T:UIKit.UIVerticalBarBehavior
 T:UIKit.UIVerticalBarCompressionBehavior

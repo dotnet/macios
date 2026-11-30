@@ -532,12 +532,17 @@ namespace NetworkExtension {
 		CannotBeRemoved = 4,
 	}
 
+	/// <summary>Enumerates the errors reported by a relay manager.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum NERelayManagerError : long {
+		/// <summary>The relay manager is invalid.</summary>
 		Invalid = 1,
+		/// <summary>The relay manager isn't enabled.</summary>
 		Disabled = 2,
+		/// <summary>The relay manager needs to be loaded.</summary>
 		Stale = 3,
+		/// <summary>The relay manager can't be removed.</summary>
 		CannotBeRemoved = 4,
 	}
 

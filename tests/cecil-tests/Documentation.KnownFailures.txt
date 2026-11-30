@@ -5019,10 +5019,6 @@ F:NetworkExtension.NEHotspotConfigurationError.UserUnauthorized
 F:NetworkExtension.NEProviderStopReason.AppUpdate
 F:NetworkExtension.NEProviderStopReason.InternalError
 F:NetworkExtension.NEProviderStopReason.Sleep
-F:NetworkExtension.NERelayManagerError.CannotBeRemoved
-F:NetworkExtension.NERelayManagerError.Disabled
-F:NetworkExtension.NERelayManagerError.Invalid
-F:NetworkExtension.NERelayManagerError.Stale
 F:NetworkExtension.NETrafficDirection.Any
 F:NetworkExtension.NETrafficDirection.Inbound
 F:NetworkExtension.NETrafficDirection.Outbound
@@ -56767,7 +56763,6 @@ T:NetworkExtension.NENetworkRule
 T:NetworkExtension.NEPrivateLteNetwork
 T:NetworkExtension.NERelay
 T:NetworkExtension.NERelayManager
-T:NetworkExtension.NERelayManagerError
 T:NetworkExtension.NERelayManagerGetLastClientErrorsCallback
 T:NetworkExtension.NETrafficDirection
 T:NetworkExtension.NETransparentProxyManager

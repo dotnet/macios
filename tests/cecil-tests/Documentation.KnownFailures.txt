@@ -6051,9 +6051,6 @@ F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterial
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialDark
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialLight
 F:UIKit.UIButtonType.Close
-F:UIKit.UICellConfigurationDragState.Dragging
-F:UIKit.UICellConfigurationDragState.Lifting
-F:UIKit.UICellConfigurationDragState.None
 F:UIKit.UICellConfigurationDropState.None
 F:UIKit.UICellConfigurationDropState.NotTargeted
 F:UIKit.UICellConfigurationDropState.Targeted
@@ -58464,7 +58461,6 @@ T:UIKit.UICellAccessoryOutlineDisclosure
 T:UIKit.UICellAccessoryPopUpMenu
 T:UIKit.UICellAccessoryPosition
 T:UIKit.UICellAccessoryReorder
-T:UIKit.UICellConfigurationDragState
 T:UIKit.UICellConfigurationDropState
 T:UIKit.UICellConfigurationState
 T:UIKit.UICloudSharingControllerPreparationCompletionHandler

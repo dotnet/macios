@@ -4407,12 +4407,16 @@ namespace UIKit {
 		Trailing,
 	}
 
+	/// <summary>Enumerates the drag states of a cell.</summary>
 	[NoTV, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum UICellConfigurationDragState : long {
+		/// <summary>The cell isn't involved in a drag operation.</summary>
 		None,
+		/// <summary>The cell is being lifted for a drag operation.</summary>
 		Lifting,
+		/// <summary>The cell is being dragged.</summary>
 		Dragging,
 	}
 

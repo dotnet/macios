@@ -2613,20 +2613,25 @@ namespace GameController {
 		GCDualSenseAdaptiveTrigger RightTrigger { get; }
 	}
 
+	/// <summary>Enumerates the names of the directional inputs of a physical input profile.</summary>
 	[TV (14, 5)]
 	[iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	enum GCInputDirectional {
+		/// <summary>The directional pad.</summary>
 		[Field ("GCInputDirectionalDpad")]
 		Dpad,
 
+		/// <summary>The directional pad, limited to the four cardinal directions.</summary>
 		[Field ("GCInputDirectionalCardinalDpad")]
 		CardinalDpad,
 
+		/// <summary>The button in the center of the directional pad.</summary>
 		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 		[Field ("GCInputDirectionalCenterButton")]
 		CenterButton,
 
+		/// <summary>The button of the touch surface.</summary>
 		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 		[Field ("GCInputDirectionalTouchSurfaceButton")]
 		TouchSurfaceButton,

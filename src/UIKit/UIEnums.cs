@@ -5078,10 +5078,13 @@ namespace UIKit {
 	}
 
 	// NSInteger -> NSTextTable.h
+	/// <summary>Enumerates the algorithms a text table uses to lay out its columns.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSTextTableLayoutAlgorithm : long {
+		/// <summary>Calculates column widths based on the table's contents.</summary>
 		Automatic = 0,
+		/// <summary>Uses the table's specified column widths without considering its contents.</summary>
 		Fixed = 1,
 	}
 }

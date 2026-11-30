@@ -2555,12 +2555,16 @@ namespace ARKit {
 		// [Export ("initWithName:")] marked as NS_UNAVAILABLE
 	}
 
+	/// <summary>Enumerates the kinds of scene reconstruction.</summary>
 	[iOS (13, 4)]
 	[Native]
 	[Flags]
 	enum ARSceneReconstruction : ulong {
+		/// <summary>No scene reconstruction.</summary>
 		None = 0,
+		/// <summary>Reconstructs the scene as a mesh.</summary>
 		Mesh = 1,
+		/// <summary>Reconstructs the scene as a mesh, and classifies each face of the mesh.</summary>
 		MeshWithClassification = (1 << 1) | (1 << 0),
 	}
 

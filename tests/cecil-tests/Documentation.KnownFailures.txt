@@ -60,9 +60,6 @@ F:ARKit.ARErrorCode.InvalidCollaborationData
 F:ARKit.ARErrorCode.LocationUnauthorized
 F:ARKit.ARErrorCode.MicrophoneUnauthorized
 F:ARKit.ARErrorCode.RequestFailed
-F:ARKit.ARSceneReconstruction.Mesh
-F:ARKit.ARSceneReconstruction.MeshWithClassification
-F:ARKit.ARSceneReconstruction.None
 F:ARKit.ARSegmentationClass.None
 F:ARKit.ARSegmentationClass.Person
 F:ARKit.ARSessionRunOptions.ResetSceneReconstruction
@@ -52899,7 +52896,6 @@ T:ARKit.ARPositionalTrackingConfiguration
 T:ARKit.ARQuickLookPreviewItem
 T:ARKit.ARRaycastQuery
 T:ARKit.ARRaycastResult
-T:ARKit.ARSceneReconstruction
 T:ARKit.ARSCNPlaneGeometry
 T:ARKit.ARSegmentationClass
 T:ARKit.ARSessionCaptureHighResolutionFrame

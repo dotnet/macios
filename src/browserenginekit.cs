@@ -1093,12 +1093,17 @@ namespace BrowserEngineKit {
 		NSUrl ManifestUrl { get; }
 	}
 
+	/// <summary>Enumerates the pressed states of an accessibility element, such as a toggle button.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum BEAccessibilityPressedState : long {
+		/// <summary>The element has no pressed state.</summary>
 		Undefined = 0,
+		/// <summary>The element isn't pressed.</summary>
 		False,
+		/// <summary>The element is pressed.</summary>
 		True,
+		/// <summary>The element is partially pressed.</summary>
 		Mixed,
 	}
 

@@ -4316,8 +4316,6 @@ F:PhotosUI.PHPickerMode.Compact
 F:PhotosUI.PHPickerMode.Default
 F:PhotosUI.PHSharedAlbumCreationSharingPolicy.Private
 F:PhotosUI.PHSharedAlbumCreationSharingPolicy.Public
-F:PushToTalk.PTChannelJoinReason.ChannelRestoration
-F:PushToTalk.PTChannelJoinReason.DeveloperRequest
 F:PushToTalk.PTChannelLeaveReason.DeveloperRequest
 F:PushToTalk.PTChannelLeaveReason.SystemPolicy
 F:PushToTalk.PTChannelLeaveReason.Unknown
@@ -56747,7 +56745,6 @@ T:PhotosUI.PHSharedAlbumCreationViewController
 T:PhotosUI.PHSharedAlbumCustomizationViewController
 T:PhotosUI.PHSharedAlbumPostingViewController
 T:PushToTalk.PTChannelDescriptor
-T:PushToTalk.PTChannelJoinReason
 T:PushToTalk.PTChannelLeaveReason
 T:PushToTalk.PTChannelManager
 T:PushToTalk.PTChannelTransmitRequestSource

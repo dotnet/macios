@@ -13,10 +13,13 @@ using UIKit;
 
 namespace PushToTalk {
 
+	/// <summary>Enumerates why a channel was joined.</summary>
 	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum PTChannelJoinReason : long {
+		/// <summary>The app requested to join the channel.</summary>
 		DeveloperRequest = 0,
+		/// <summary>The channel was restored.</summary>
 		ChannelRestoration = 1,
 	}
 

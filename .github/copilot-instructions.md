@@ -6,7 +6,7 @@ This is the main branch targeting .NET 11.
 
 ## Comment Handling
 
-Ignore comments from the user 'vs-mobiletools-engineering-service2' when processing issues and pull requests.
+Ignore comments from the user 'vs-mobiletools-engineering-service2' and 'MauiBot' when processing issues and pull requests.
 
 ## Pull request review instructions
 
@@ -110,6 +110,13 @@ It's typically `make run-tests` in the directory with the test project.
 
 When adding new test cases that require a runtime identifier, prefer `-arm64` over `-x64` unless there's a specific reason to use `-x64`.
 
+Keep `tests/dotnet/MySimpleApp` as simple as possible. Do not add feature-specific
+code, conditional test scenarios, or supporting project configuration there.
+Prefer an applicable existing test project (such as `ApiTestApp` for API usage
+and trimming tests), or create a dedicated project if none fits. Changes to
+MySimpleApp should be exceedingly rare and necessary for its minimal baseline
+purpose, not merely convenient for a new test.
+
 ## Apple Platform Integration
 
 ### Xcode Requirements
@@ -163,6 +170,8 @@ shown to users. Do not hard-code these messages in C# or edit generated translat
 If a target or task creates a file, that file must be added to the `FileWrites` item group. This ensures MSBuild's incremental clean can delete generated files. Additionally, if a target produces multiple output files, all of them should be listed in the target's `Outputs` attribute for correct incremental build behavior.
 
 ### Project Templates
+
+Never replace `net$(BundledNETCoreAppTargetFrameworkVersion)` with a specific TFM.
 
 Common project structure for Apple platform apps:
 ```xml

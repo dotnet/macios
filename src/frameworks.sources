@@ -94,6 +94,7 @@ APPKIT_SOURCES = \
 	AppKit/DoubleWrapper.cs \
 	AppKit/EventArgs.cs \
 	AppKit/Functions.cs \
+	AppKit/NSAccessibilityElementLoading.cs \
 	AppKit/NSActionCell.cs \
 	AppKit/NSAlert.cs \
 	AppKit/NSApplication.cs \
@@ -1921,6 +1922,7 @@ SHARED_CORE_SOURCES = \
 	ObjCRuntime/ErrorConstants.cs \
 	ObjCRuntime/Extensions.cs \
 	ObjCRuntime/INativeObject.cs \
+	ObjCRuntime/IReleaseOnMainThread.cs \
 	ObjCRuntime/LinkWithAttribute.cs \
 	ObjCRuntime/Messaging.cs \
 	ObjCRuntime/NativeAttribute.cs \
@@ -1999,6 +2001,7 @@ SHARED_SOURCES = \
 	ObjCRuntime/UserDelegateTypeAttribute.cs \
 	System.Net.Http/CFContentStream.cs \
 	System.Net.Http/CFNetworkHandler.cs \
+	WidgetKit/WidgetCenter.cs \
 
 #
 # Here we list the frameworks each platform contains.
@@ -2155,6 +2158,7 @@ MACOS_FRAMEWORKS =          \
 	VideoToolbox            \
 	Vision                  \
 	WebKit                  \
+	WidgetKit               \
 
 IOS_FRAMEWORKS =         \
 	$(COMMON_FRAMEWORKS) \
@@ -2278,6 +2282,7 @@ IOS_FRAMEWORKS =         \
 	VisionKit \
 	WatchConnectivity \
 	WebKit \
+	WidgetKit \
 
 TVOS_FRAMEWORKS =           \
 	$(COMMON_FRAMEWORKS)    \
@@ -2450,6 +2455,7 @@ MACCATALYST_FRAMEWORKS = \
 	Vision \
 	VisionKit \
 	WebKit \
+	WidgetKit \
 
 #
 # Compute the SOURCES variables.

@@ -4317,12 +4317,6 @@ F:Metal.MTLShaderValidation.Enabled
 F:Metal.MTLStitchedLibraryOptions.FailOnBinaryArchiveMiss
 F:Metal.MTLStitchedLibraryOptions.None
 F:Metal.MTLStitchedLibraryOptions.StoreLibraryInMetalPipelinesScript
-F:Metal.MTLTextureSwizzle.Alpha
-F:Metal.MTLTextureSwizzle.Blue
-F:Metal.MTLTextureSwizzle.Green
-F:Metal.MTLTextureSwizzle.One
-F:Metal.MTLTextureSwizzle.Red
-F:Metal.MTLTextureSwizzle.Zero
 F:Metal.MTLTextureSwizzleChannels.Alpha
 F:Metal.MTLTextureSwizzleChannels.Blue
 F:Metal.MTLTextureSwizzleChannels.Green
@@ -56773,7 +56767,6 @@ T:Metal.MTLTessellationFactorFormat
 T:Metal.MTLTessellationFactorStepFunction
 T:Metal.MTLTessellationPartitionMode
 T:Metal.MTLTextureReferenceType
-T:Metal.MTLTextureSwizzle
 T:Metal.MTLTextureSwizzleChannels
 T:Metal.MTLTextureViewDescriptor
 T:Metal.MTLTileRenderPipelineColorAttachmentDescriptor

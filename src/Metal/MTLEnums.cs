@@ -2429,13 +2429,20 @@ namespace Metal {
 		Dynamic = 1,
 	}
 
+	/// <summary>Enumerates the values a texture channel can be mapped to when reading a texture.</summary>
 	[MacCatalyst (13, 1)]
 	public enum MTLTextureSwizzle : byte {
+		/// <summary>The channel reads as 0.</summary>
 		Zero = 0,
+		/// <summary>The channel reads as 1.</summary>
 		One = 1,
+		/// <summary>The channel reads the red component.</summary>
 		Red = 2,
+		/// <summary>The channel reads the green component.</summary>
 		Green = 3,
+		/// <summary>The channel reads the blue component.</summary>
 		Blue = 4,
+		/// <summary>The channel reads the alpha component.</summary>
 		Alpha = 5,
 	}
 

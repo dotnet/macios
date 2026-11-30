@@ -70,7 +70,10 @@ The result check runs again after collecting diagnostics and after stopping
 the app. If results arrive while stopping the app, xharness reports that
 attempt instead of relaunching. A complete result in the test log is reported
 as-is. If the run did not finish and a failure was printed, xharness reports
-that failure and notes that the run was interrupted.
+that failure and notes that the run was interrupted. A timeout while collecting
+diagnostics or stopping the app also prevents a relaunch. If mlaunch exits
+before the app (`MT1111`), xharness keeps looking for the crash until the
+listener finishes or the run times out.
 
 xharness stops looking for crash reports two minutes after the launch (the
 60-second window, plus up to 60 seconds for the report to be written; on CI,
@@ -90,12 +93,14 @@ When a relaunch is triggered, xharness saves the SpringBoard and app
 lifecycle messages to `simulator-lifecycle-springboard.log`, stops the app,
 and launches it once more on the same (still booted) simulator, with a new
 listener and new logs. The first attempt's test log, standard output and
-standard error stay in the test's report, with "(attempt 1, ended after a
-SpringBoard crash)" added to their descriptions. Its crash reports are also
-kept. The relaunch is noted in the execution log and test summary. The second
-attempt's result is reported as usual. These early stops collect lifecycle
-messages and crash reports, not app stacks; stack collection still runs on
-normal timeouts as described above.
+standard error stay in the test's report, along with its `simulator-run` log,
+with "(attempt 1, ended after a SpringBoard crash)" added to their descriptions.
+Its crash reports are also kept. Each attempt's launch output is written to
+its own `simulator-run` log and mirrored to the execution log. The relaunch is
+noted in the execution log and test summary. The second attempt's result is
+reported as usual. These early stops collect lifecycle messages and crash
+reports, not app stacks; stack collection still runs on normal timeouts as
+described above.
 
 If stopping the launch process or terminating the app fails, xharness does
 not relaunch it. It keeps the diagnostics and reports a harness failure.

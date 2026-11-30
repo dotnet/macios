@@ -431,7 +431,7 @@ namespace Xharness {
 			}
 
 			// If the result is "Crashed" but the log shows a launch failure, report it as such
-			if (Result == TestExecutingResult.Crashed && IsLaunchFailure (MainLog)) {
+			if (Result == TestExecutingResult.Crashed && IsLaunchFailure (attempt.RunLog)) {
 				Result = TestExecutingResult.LaunchFailure;
 				FailureMessage = "Test app failed to launch.";
 			}
@@ -446,10 +446,14 @@ namespace Xharness {
 			public required ListenerTransport Transport { get; init; }
 			public required ISimpleListener Listener { get; init; }
 			public required IFileBackedLog TestLog { get; init; }
+			public required IFileBackedLog RunLog { get; init; }
 			public required string? [] ProgressLogs { get; init; }
 			public required ICrashSnapshotReporter CrashReporter { get; init; }
 			public required ITestReporter TestReporter { get; init; }
 			public required CancellationTokenSource LaunchCallbackCancellation { get; init; }
+			public CancellationTokenSource? SimulatorLaunchTimeout { get; init; }
+			public CancellationTokenSource? SimulatorReporterTimeout { get; init; }
+			public SimulatorAttemptLifecycle? Lifecycle { get; init; }
 			public required List<string> AttemptLogs { get; init; }
 			public bool ListenerStopped { get; set; }
 			public string? FailureWhileStopping { get; set; }
@@ -486,8 +490,15 @@ namespace Xharness {
 			// object that will take care of capturing and parsing the results
 			ICrashSnapshotReporter crashReporter = snapshotReporterFactory.Create (MainLog, Logs, isDevice: !isSimulator, deviceName, AppInformation);
 
-			var testReporter = testReporterFactory.Create (MainLog,
-				MainLog,
+			IFileBackedLog runLog = MainLog;
+			if (isSimulator) {
+				var attemptLog = Logs.Create ($"simulator-run-{Harness.Helpers.Timestamp}{suffix}.log", "Simulator launch and test reporter");
+				attemptLogs.Add (attemptLog.FullPath);
+				runLog = Log.CreateReadableAggregatedLog (attemptLog, MainLog);
+			}
+
+			var testReporter = testReporterFactory.Create (runLog,
+				runLog,
 				Logs,
 				crashReporter,
 				listener,
@@ -499,12 +510,20 @@ namespace Xharness {
 				testReporterTimeout,
 				buildTask?.Logs?.Directory);
 
-			// Cancelled if the attempt is discarded, so that a discarded attempt can't report a launch failure.
 			var launchCallbackCancellation = new CancellationTokenSource ();
-			listener.ConnectedTask
-				.TimeoutAfter (TimeSpan.FromMinutes (harness.LaunchTimeout))
-				.ContinueWith (testReporter.LaunchCallback, launchCallbackCancellation.Token)
-				.DoNotAwait ();
+			CancellationTokenSource? simulatorLaunchTimeout = null;
+			CancellationTokenSource? simulatorReporterTimeout = null;
+			SimulatorAttemptLifecycle? lifecycle = null;
+			if (isSimulator) {
+				simulatorLaunchTimeout = new CancellationTokenSource (TimeSpan.FromMinutes (harness.LaunchTimeout));
+				simulatorReporterTimeout = new CancellationTokenSource (testReporterTimeout);
+				lifecycle = new SimulatorAttemptLifecycle (listener, simulatorLaunchTimeout.Token, simulatorReporterTimeout.Token, testReporter.LaunchCallback);
+			} else {
+				listener.ConnectedTask
+					.TimeoutAfter (TimeSpan.FromMinutes (harness.LaunchTimeout))
+					.ContinueWith (testReporter.LaunchCallback, launchCallbackCancellation.Token)
+					.DoNotAwait ();
+			}
 
 			args.AddRange (harness.EnvironmentVariables.Select (kvp => new SetEnvVariableArgument (kvp.Key, kvp.Value)));
 
@@ -537,11 +556,15 @@ namespace Xharness {
 				Transport = transport,
 				Listener = listener,
 				TestLog = listener_log,
+				RunLog = runLog,
 				// The test runner's console output goes through NSLog, which writes to stderr.
 				ProgressLogs = new [] { listener_log.FullPath, stdout_log, stderr_log },
 				CrashReporter = crashReporter,
 				TestReporter = testReporter,
 				LaunchCallbackCancellation = launchCallbackCancellation,
+				SimulatorLaunchTimeout = simulatorLaunchTimeout,
+				SimulatorReporterTimeout = simulatorReporterTimeout,
+				Lifecycle = lifecycle,
 				AttemptLogs = attemptLogs,
 			};
 		}
@@ -551,106 +574,120 @@ namespace Xharness {
 		{
 			var testReporter = attempt.TestReporter;
 			var udid = simulator!.UDID;
+			var lifecycle = attempt.Lifecycle ?? throw new InvalidOperationException ("The simulator attempt has no lifecycle.");
+			try {
+				await attempt.CrashReporter.StartCaptureAsync ();
 
-			await attempt.CrashReporter.StartCaptureAsync ();
+				using var launchProcess = new Process ();
+				using var runCancellation = new CancellationTokenSource ();
+				using var timeoutCancellation = new CancellationTokenSource ();
+				using var detectorCancellation = new CancellationTokenSource ();
+				var attemptStart = DateTimeOffset.Now;
+				var detector = new SpringBoardCrashDetector (SpringBoardCrashDetector.DefaultDirectory, udid, attemptStart, MainLog);
+				var launchedPid = 0;
+				var launcherDoesNotWait = 0;
+				var pidLog = new CallbackLog (line => {
+					if (ProcessDiagnostics.TryParsePid (line, AppInformation.BundleIdentifier, out var pid))
+						Interlocked.Exchange (ref launchedPid, pid);
+					if (TestReporter.IsNoWaitMessage (line))
+						Interlocked.Exchange (ref launcherDoesNotWait, 1);
+				});
+				var launchLog = Log.CreateAggregatedLog (testReporter.CallbackLog, attempt.RunLog, pidLog);
+				var execution = processManager.RunAsync (launchProcess, attempt.Arguments, launchLog, testReporterTimeout + TimeSpan.FromMinutes (3), cancellationToken: runCancellation.Token, diagnostics: false);
+				timeoutCancellation.CancelAfter (testReporterTimeout);
+				Task<string?>? crashTask = null;
 
-			using var launchProcess = new Process ();
-			using var runCancellation = new CancellationTokenSource ();
-			using var timeoutCancellation = CancellationTokenSource.CreateLinkedTokenSource (testReporter.CancellationToken);
-			using var detectorCancellation = new CancellationTokenSource ();
-			var attemptStart = DateTimeOffset.Now;
-			var detector = new SpringBoardCrashDetector (SpringBoardCrashDetector.DefaultDirectory, udid, attemptStart, MainLog);
-			var launchedPid = 0;
-			var pidLog = new CallbackLog (line => {
-				if (ProcessDiagnostics.TryParsePid (line, AppInformation.BundleIdentifier, out var pid))
-					Interlocked.Exchange (ref launchedPid, pid);
-			});
-			var launchLog = Log.CreateAggregatedLog (testReporter.CallbackLog, MainLog, pidLog);
-			var execution = processManager.RunAsync (launchProcess, attempt.Arguments, launchLog, testReporterTimeout + TimeSpan.FromMinutes (3), cancellationToken: runCancellation.Token, diagnostics: false);
-			var timeoutTask = Task.Delay (testReporterTimeout, timeoutCancellation.Token);
-			var crashTask = detector.WaitForCrashAsync (detectorCancellation.Token);
-
-			// Never end an attempt that has finished, or that has shown a failed test or the final summary.
-			string? GetTestProgress ()
-			{
-				if (attempt.Listener.CompletionTask.IsCompleted)
-					return "completed";
-				if (execution.IsCompleted || timeoutTask.IsCompleted)
-					return "finished or timed out";
-				if (SimulatorAttemptController.HasTestResults (MainLog, out _, attempt.ProgressLogs))
-					return "reported results";
-				return null;
-			}
-
-			var completed = await Task.WhenAny (execution, timeoutTask, crashTask);
-			if (completed == crashTask) {
-				if (crashTask.Result is string crashReport) {
-					var progress = await SimulatorAttemptController.GetProgressAfterDiagnosticsAsync (GetTestProgress, async () => {
-						MainLog.WriteLine ($"SpringBoard crashed in the simulator {udid} right after launching the test app (crash report: {crashReport}).");
-						try {
-							await ProcessDiagnostics.CollectSimulatorLifecycleAsync (processManager, Logs, MainLog, udid, AppInformation.BundleIdentifier, DateTimeOffset.Now - attemptStart + TimeSpan.FromMinutes (1),
-								$"simulator-lifecycle-springboard{attempt.Suffix}.log", $"Simulator SpringBoard and test app lifecycle (attempt {attempt.Number}, SpringBoard crash)");
-						} catch (Exception e) {
-							MainLog.WriteLine ($"Failed to collect the simulator lifecycle log: {e.Message}");
-						}
-					});
-					if (progress is null) {
-						MainLog.WriteLine ("Ending this attempt.");
-						timeoutCancellation.Cancel ();
-						runCancellation.Cancel ();
-						ProcessExecutionResult stoppedResult;
-						try {
-							stoppedResult = await execution;
-						} catch (Exception e) {
-							MainLog.WriteLine ($"Failed to stop the test app: {e}");
-							attempt.StopFailure = $"The simulator launch process failed while stopping the test app: {e.Message}";
-							stoppedResult = new ProcessExecutionResult { ExitCode = 1 };
-						}
-						// Make sure the app isn't still running when it's launched again.
-						try {
-							await TerminateSimulatorAppAsync (Volatile.Read (ref launchedPid) > 0);
-						} catch (Exception e) {
-							MainLog.WriteLine ($"Failed to terminate the simulator test app: {e}");
-							attempt.StopFailure ??= $"Could not stop the simulator test app after a SpringBoard crash: {e.Message}";
-						}
-						StopListener (attempt.Listener);
-						attempt.ListenerStopped = true;
-						var hasResults = SimulatorAttemptController.HasTestResults (MainLog, out var failure, attempt.ProgressLogs);
-						if (attempt.StopFailure is not null) {
-							if (failure is not null)
-								attempt.StopFailure += $"; a test failure was also reported: {failure}";
-							attempt.LaunchCallbackCancellation.Cancel ();
-							return false;
-						}
-						if (hasResults) {
-							attempt.FailureWhileStopping = failure;
-							MainLog.WriteLine ("Test results arrived while stopping the app; reporting this attempt instead of relaunching.");
-							await testReporter.CollectSimulatorResult (stoppedResult);
-							return false;
-						}
-						return true;
-					}
-					MainLog.WriteLine ($"SpringBoard crashed in the simulator {udid} right after launching the test app (crash report: {crashReport}), but the test run has already {progress}. Waiting for the test run to finish.");
-				}
-				await Task.WhenAny (execution, timeoutTask);
-			}
-			detectorCancellation.Cancel ();
-			await crashTask;
-
-			var timedOut = !execution.IsCompleted;
-			timeoutCancellation.Cancel ();
-			if (timedOut) {
+				SimulatorAttemptOutcome outcome;
 				try {
-					await testReporter.CollectSimulatorResult (new ProcessExecutionResult { TimedOut = true });
+					outcome = await lifecycle.RunAsync (
+						execution,
+						timeoutCancellation.Token,
+						() => Volatile.Read (ref launcherDoesNotWait) != 0,
+						() => crashTask = detector.WaitForCrashAsync (detectorCancellation.Token),
+						() => SimulatorAttemptController.HasTestResults (MainLog, out _, attempt.ProgressLogs) ? "reported results" : null,
+						async crashReport => {
+							MainLog.WriteLine ($"SpringBoard crashed in the simulator {udid} right after launching the test app (crash report: {crashReport}).");
+							try {
+								await ProcessDiagnostics.CollectSimulatorLifecycleAsync (processManager, Logs, MainLog, udid, AppInformation.BundleIdentifier, DateTimeOffset.Now - attemptStart + TimeSpan.FromMinutes (1),
+									$"simulator-lifecycle-springboard{attempt.Suffix}.log", $"Simulator SpringBoard and test app lifecycle (attempt {attempt.Number}, SpringBoard crash)");
+							} catch (Exception e) {
+								MainLog.WriteLine ($"Failed to collect the simulator lifecycle log: {e.Message}");
+							}
+						},
+						async () => {
+							MainLog.WriteLine ("Ending this attempt.");
+							runCancellation.Cancel ();
+							ProcessExecutionResult stoppedResult;
+							string? stopFailure = null;
+							try {
+								stoppedResult = await execution;
+							} catch (Exception e) {
+								MainLog.WriteLine ($"Failed to stop the test app: {e}");
+								stopFailure = $"The simulator launch process failed while stopping the test app: {e.Message}";
+								stoppedResult = new ProcessExecutionResult { ExitCode = 1 };
+							}
+							// Make sure the app isn't still running when it's launched again.
+							try {
+								await TerminateSimulatorAppAsync (Volatile.Read (ref launchedPid) > 0);
+							} catch (Exception e) {
+								MainLog.WriteLine ($"Failed to terminate the simulator test app: {e}");
+								stopFailure ??= $"Could not stop the simulator test app after a SpringBoard crash: {e.Message}";
+							}
+							return new SimulatorStoppedProcess (stoppedResult, stopFailure);
+						},
+						() => {
+							StopListener (attempt.Listener);
+							attempt.ListenerStopped = true;
+							var hasResults = SimulatorAttemptController.HasTestResults (MainLog, out var failure, attempt.ProgressLogs);
+							return (hasResults, failure);
+						},
+						(crashReport, progress) => MainLog.WriteLine ($"SpringBoard crashed in the simulator {udid} right after launching the test app (crash report: {crashReport}), but the test run has already {progress}. Waiting for the test run to finish."));
 				} finally {
-					// Collect the app's stacks before cancelling mlaunch, which may also terminate the app.
-					runCancellation.Cancel ();
+					detectorCancellation.Cancel ();
+					if (crashTask is not null)
+						await crashTask;
 				}
-				await execution;
-			} else {
-				await testReporter.CollectSimulatorResult (await execution);
+
+				if (outcome.Kind == SimulatorAttemptOutcomeKind.Aborted)
+					return true;
+				if (outcome.Kind == SimulatorAttemptOutcomeKind.StopFailed) {
+					attempt.StopFailure = outcome.StopFailure ?? throw new InvalidOperationException ("The simulator stop failed without an error.");
+					if (outcome.TestFailure is not null)
+						attempt.StopFailure += $"; a test failure was also reported: {outcome.TestFailure}";
+					if (outcome.TimedOutWhileStopping)
+						attempt.StopFailure += "; the test also timed out while stopping";
+					return false;
+				}
+				if (outcome.Kind == SimulatorAttemptOutcomeKind.StoppedWithResults) {
+					attempt.FailureWhileStopping = outcome.TestFailure;
+					MainLog.WriteLine ("Test results arrived while stopping the app; reporting this attempt instead of relaunching.");
+					await testReporter.CollectSimulatorResult (outcome.Result ?? throw new InvalidOperationException ("The stopped simulator attempt has no process result."));
+					return false;
+				}
+				if (outcome.Kind == SimulatorAttemptOutcomeKind.TimedOut) {
+					attempt.FailureWhileStopping = outcome.TestFailure;
+					if (outcome.TestFailure is not null)
+						MainLog.WriteLine ($"A test failure was also reported while stopping: {outcome.TestFailure}");
+					try {
+						await testReporter.CollectSimulatorResult (new ProcessExecutionResult { TimedOut = true });
+					} finally {
+						// Collect the app's stacks before cancelling mlaunch, which may also terminate the app.
+						runCancellation.Cancel ();
+					}
+					await execution;
+				} else {
+					await testReporter.CollectSimulatorResult (outcome.Result ?? throw new InvalidOperationException ("The simulator attempt has no process result."));
+				}
+				return false;
+			} finally {
+				try {
+					await lifecycle.DisposeAsync ();
+				} finally {
+					attempt.SimulatorLaunchTimeout?.Dispose ();
+					attempt.SimulatorReporterTimeout?.Dispose ();
+					attempt.LaunchCallbackCancellation.Dispose ();
+				}
 			}
-			return false;
 		}
 
 		async Task TerminateSimulatorAppAsync (bool launchReported)
@@ -668,7 +705,6 @@ namespace Xharness {
 
 		async Task DiscardSimulatorAttemptAsync (int attemptNumber, LaunchAttempt attempt)
 		{
-			attempt.LaunchCallbackCancellation.Cancel ();
 			if (!attempt.ListenerStopped)
 				StopListener (attempt.Listener);
 			await attempt.CrashReporter.EndCaptureAsync (TimeSpan.FromSeconds (5));

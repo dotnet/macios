@@ -4124,11 +4124,15 @@ namespace UIKit {
 		Large = 2,
 	}
 
+	/// <summary>Enumerates how a collection view reacts when a self-sizing cell changes size.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UICollectionViewSelfSizingInvalidation : long {
+		/// <summary>Self-sizing invalidation is disabled.</summary>
 		Disabled,
+		/// <summary>The layout is invalidated when the cell's preferred size changes.</summary>
 		Enabled,
+		/// <summary>The layout is invalidated when the cell's preferred size or its constraints change.</summary>
 		EnabledIncludingConstraints,
 	}
 

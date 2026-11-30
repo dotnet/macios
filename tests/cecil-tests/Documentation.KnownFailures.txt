@@ -6051,9 +6051,6 @@ F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterial
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialDark
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialLight
 F:UIKit.UIButtonType.Close
-F:UIKit.UICollectionViewSelfSizingInvalidation.Disabled
-F:UIKit.UICollectionViewSelfSizingInvalidation.Enabled
-F:UIKit.UICollectionViewSelfSizingInvalidation.EnabledIncludingConstraints
 F:UIKit.UIColorProminence.Primary
 F:UIKit.UIColorProminence.Quaternary
 F:UIKit.UIColorProminence.Secondary
@@ -58469,7 +58466,6 @@ T:UIKit.UICollectionViewLayoutAttributes
 T:UIKit.UICollectionViewLayoutInvalidationContext
 T:UIKit.UICollectionViewListCell
 T:UIKit.UICollectionViewPlaceholder
-T:UIKit.UICollectionViewSelfSizingInvalidation
 T:UIKit.UICollectionViewSupplementaryRegistration
 T:UIKit.UICollectionViewSupplementaryRegistrationConfigurationHandler
 T:UIKit.UICollectionViewTransitionLayout

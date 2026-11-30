@@ -1751,10 +1751,13 @@ namespace CoreML {
 		MLMultiArrayDataType DataType { get; }
 	}
 
+	/// <summary>Enumerates the optimization strategies for model specialization.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum MLSpecializationStrategy : long {
+		/// <summary>The strategy that works well for most applications.</summary>
 		Default = 0,
+		/// <summary>Prefer prediction latency, at the possible cost of specialization time, memory use and disk space for the specialized artifacts.</summary>
 		FastPrediction = 1,
 	}
 

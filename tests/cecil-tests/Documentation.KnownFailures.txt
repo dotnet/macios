@@ -2211,8 +2211,6 @@ F:CoreML.MLMultiArrayDataType.Float16
 F:CoreML.MLMultiArrayDataType.Float64
 F:CoreML.MLReshapeFrequencyHint.Frequent
 F:CoreML.MLReshapeFrequencyHint.Infrequent
-F:CoreML.MLSpecializationStrategy.Default
-F:CoreML.MLSpecializationStrategy.FastPrediction
 F:CoreMotion.CMDeviceMotionSensorLocation.Default
 F:CoreMotion.CMDeviceMotionSensorLocation.HeadphoneLeft
 F:CoreMotion.CMDeviceMotionSensorLocation.HeadphoneRight
@@ -55240,7 +55238,6 @@ T:CoreML.MLOptimizationHints
 T:CoreML.MLParameterDescription
 T:CoreML.MLParameterKey
 T:CoreML.MLReshapeFrequencyHint
-T:CoreML.MLSpecializationStrategy
 T:CoreML.MLState
 T:CoreML.MLStateConstraint
 T:CoreML.MLStateGetMultiArrayForStateHandler

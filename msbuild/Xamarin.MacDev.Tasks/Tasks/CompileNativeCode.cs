@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading;
 
 using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
@@ -14,6 +15,7 @@ using Xamarin.Utils;
 
 namespace Xamarin.MacDev.Tasks {
 	public class CompileNativeCode : XamarinParallelTask, ICancelableTask, ITaskCallback {
+		CancellationTokenSource? cancellationTokenSource;
 
 		#region Inputs
 		public string ClangPath { get; set; } = "";
@@ -52,6 +54,9 @@ namespace Xamarin.MacDev.Tasks {
 
 				return ExecuteRemotely ();
 			}
+
+			cancellationTokenSource = new CancellationTokenSource ();
+			var cancellationToken = cancellationTokenSource.Token;
 
 			// Start with the longest compilation to make efficient use of parallel resources.
 			var sortedCompileInfo = CompileInfo
@@ -138,14 +143,24 @@ namespace Xamarin.MacDev.Tasks {
 				work.Add ((executable, arguments));
 			}
 
-			ForEach (work, (item) => ExecuteAsync (item.Executable, item.Arguments).Wait ());
+			ForEach (work, (item) => {
+				if (cancellationToken.IsCancellationRequested)
+					return;
+				try {
+					ExecuteAsync (item.Executable, item.Arguments, cancellationToken: cancellationToken).Wait ();
+				} catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) {
+					// Cancellation is requested by MSBuild; don't report it as a tool failure.
+				} catch (AggregateException e) when (e.InnerException is OperationCanceledException && cancellationToken.IsCancellationRequested) {
+					// Cancellation is requested by MSBuild; don't report it as a tool failure.
+				}
+			});
 
 			// Collect all output files (regardless of compilation success)
 			CompiledOutputFiles = outputFiles
 				.Select (file => new TaskItem (file))
 				.ToArray ();
 
-			return !Log.HasLoggedErrors;
+			return !cancellationToken.IsCancellationRequested && !Log.HasLoggedErrors;
 		}
 
 		public bool ShouldCopyToBuildServer (ITaskItem item)
@@ -195,6 +210,8 @@ namespace Xamarin.MacDev.Tasks {
 		{
 			if (ShouldExecuteRemotely ())
 				BuildConnection.CancelAsync (BuildEngine4).Wait ();
+			else
+				cancellationTokenSource?.Cancel ();
 		}
 
 		string GetIncludeDirectory (ITaskItem item)

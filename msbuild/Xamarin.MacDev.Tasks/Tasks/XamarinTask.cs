@@ -211,7 +211,7 @@ namespace Xamarin.MacDev.Tasks {
 				log.LogMessage (importance, output);
 			}
 
-			if (showErrorIfFailure && rv.ExitCode != 0) {
+			if (showErrorIfFailure && rv.ExitCode != 0 && cancellationToken?.IsCancellationRequested != true) {
 				var stderr = rv.Output.StandardError.Trim ();
 				if (stderr.Length > 1024)
 					stderr = stderr.Substring (0, 1024);

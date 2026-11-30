@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Diagnostics;
 using System.Collections.Generic;
+using System.Threading;
 using Task = System.Threading.Tasks.Task;
 
 using Microsoft.Build.Framework;
@@ -16,6 +17,8 @@ using Xamarin.Messaging.Build.Client;
 
 namespace Xamarin.MacDev.Tasks {
 	public class CompileSceneKitAssets : XamarinParallelTask, ICancelableTask, IHasProjectDir, IHasResourcePrefix {
+		CancellationTokenSource? cancellationTokenSource;
+
 		#region Inputs
 
 		[Required]
@@ -63,7 +66,7 @@ namespace Xamarin.MacDev.Tasks {
 			}
 		}
 
-		Task CopySceneKitAssets (string scnassets, string output, string intermediate)
+		Task CopySceneKitAssets (string scnassets, string output, string intermediate, CancellationToken cancellationToken)
 		{
 			var environment = new Dictionary<string, string?> ();
 			var args = new List<string> ();
@@ -83,7 +86,7 @@ namespace Xamarin.MacDev.Tasks {
 			args.Add ($"--resources-folder-path={AppBundleName}");
 
 			var executable = GetExecutable (args, ToolName, CopySceneKitAssetsPath);
-			return ExecuteAsync (executable, args, environment: environment, showErrorIfFailure: true);
+			return ExecuteAsync (executable, args, environment: environment, showErrorIfFailure: true, cancellationToken: cancellationToken);
 		}
 
 		static bool TryGetScnAssetsPath (string file, out string scnassets)
@@ -102,6 +105,9 @@ namespace Xamarin.MacDev.Tasks {
 					FixUpRootedPaths (SceneKitAssets);
 				});
 			}
+
+			cancellationTokenSource = new CancellationTokenSource ();
+			var cancellationToken = cancellationTokenSource.Token;
 
 			var intermediate = Path.Combine (IntermediateOutputPath, ToolName, AppBundleName);
 			var bundleResources = new List<ITaskItem> ();
@@ -169,7 +175,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			if (modified.Count == 0) {
 				BundleResources = bundleResources.ToArray ();
-				return !Log.HasLoggedErrors;
+				return !cancellationToken.IsCancellationRequested && !Log.HasLoggedErrors;
 			}
 
 			if (!Directory.Exists (intermediate))
@@ -182,17 +188,30 @@ namespace Xamarin.MacDev.Tasks {
 
 				work.Add ((item.ItemSpec, output));
 			}
-			ForEach (work, (item) => CopySceneKitAssets (item.Source, item.Output, intermediate).Wait ());
+			ForEach (work, (item) => {
+				if (cancellationToken.IsCancellationRequested)
+					return;
+				try {
+					CopySceneKitAssets (item.Source, item.Output, intermediate, cancellationToken).Wait ();
+				} catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) {
+					// Cancellation is requested by MSBuild; don't report it as a tool failure.
+				} catch (AggregateException e) when (e.InnerException is OperationCanceledException && cancellationToken.IsCancellationRequested) {
+					// Cancellation is requested by MSBuild; don't report it as a tool failure.
+				}
+			});
 
 			BundleResources = bundleResources.ToArray ();
 
-			return !Log.HasLoggedErrors;
+			return !cancellationToken.IsCancellationRequested && !Log.HasLoggedErrors;
 		}
 
 		public void Cancel ()
 		{
-			if (ShouldExecuteRemotely ())
+			if (ShouldExecuteRemotely ()) {
 				BuildConnection.CancelAsync (BuildEngine4).Wait ();
+			} else {
+				cancellationTokenSource?.Cancel ();
+			}
 		}
 
 		void FixUpRootedPaths (ITaskItem [] sceneKitAssets)

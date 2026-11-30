@@ -17,9 +17,13 @@ namespace Xamarin.MacDev.Tasks {
 		int GetMaxDegreeOfParallelism ()
 		{
 			if (!string.IsNullOrEmpty (MaxDegreeOfParallelism)) {
-				if (int.TryParse (MaxDegreeOfParallelism, out var max))
-					return max;
-				Log.LogWarning (MSBStrings.W7121 /* Unable to parse the value '{0}' for the property 'MaxDegreeOfParallelism'. Falling back to the default value (number of processors / 2). */, MaxDegreeOfParallelism);
+				if (int.TryParse (MaxDegreeOfParallelism, out var max)) {
+					if (max > 0 || max == -1)
+						return max;
+					Log.LogWarning (MSBStrings.W7122 /* The value '{0}' for the property 'MaxDegreeOfParallelism' must be -1 or a positive integer. Falling back to the default value (number of processors / 2). */, MaxDegreeOfParallelism);
+				} else {
+					Log.LogWarning (MSBStrings.W7121 /* Unable to parse the value '{0}' for the property 'MaxDegreeOfParallelism'. Falling back to the default value (number of processors / 2). */, MaxDegreeOfParallelism);
+				}
 			}
 			return Math.Max (Environment.ProcessorCount / 2, 1);
 		}

@@ -235,12 +235,16 @@ in release builds.
 ## ClangMaxDegreeOfParallelism
 
 The maximum number of `clang` processes to run in parallel per task. The default
-is half the number of processors, with a minimum of one.
+is half the number of processors, with a minimum of one. Set this to `-1` to
+remove the limit.
 
 ## ClangPath
 
 The full path to the `clang` tool used to compile native code. The default
 behavior is to use `xcrun clang`.
+
+Clean the build when changing this property so that all affected object files
+are rebuilt.
 
 ## CodesignAllocate
 
@@ -885,7 +889,8 @@ Applicable to iOS; setting this value will set [SupportedOSPlatformVersion](#sup
 ## InstallNameToolMaxDegreeOfParallelism
 
 The maximum number of `install_name_tool` processes to run in parallel per task.
-The default is half the number of processors, with a minimum of one.
+The default is half the number of processors, with a minimum of one. Set this to
+`-1` to remove the limit.
 
 ## InstallNameToolPath
 
@@ -1755,7 +1760,8 @@ $ dotnet run -p:WaitForExit=true
 ## SceneKitMaxDegreeOfParallelism
 
 The maximum number of `copySceneKitAssets` processes to run in parallel per task.
-The default is half the number of processors, with a minimum of one.
+The default is half the number of processors, with a minimum of one. Set this to
+`-1` to remove the limit.
 
 ## SdkIsDesktop
 

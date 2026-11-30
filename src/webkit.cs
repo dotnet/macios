@@ -8448,13 +8448,18 @@ namespace WebKit {
 		InvalidPath,
 	}
 
+	/// <summary>Enumerates the options for matching web extension match patterns.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Native]
 	[Flags]
 	public enum WKWebExtensionMatchPatternOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0,
+		/// <summary>Ignore the scheme when matching.</summary>
 		IgnoreSchemes = 1uL << 0,
+		/// <summary>Ignore the path when matching.</summary>
 		IgnorePaths = 1uL << 1,
+		/// <summary>Match in both directions, so either pattern can match the other.</summary>
 		MatchBidirectionally = 1uL << 2,
 	}
 

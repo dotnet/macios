@@ -977,13 +977,19 @@ namespace HealthKit {
 		StepTest = 4,
 	}
 
+	/// <summary>Enumerates the directions of the base of a prism in a vision prescription.</summary>
 	[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 	[Native]
 	public enum HKPrismBase : long {
+		/// <summary>No prism base.</summary>
 		None = 0,
+		/// <summary>The base points up.</summary>
 		Up,
+		/// <summary>The base points down.</summary>
 		Down,
+		/// <summary>The base points in, toward the nose.</summary>
 		In,
+		/// <summary>The base points out, away from the nose.</summary>
 		Out,
 	}
 

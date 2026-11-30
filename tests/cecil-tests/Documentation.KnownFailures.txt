@@ -6076,10 +6076,6 @@ F:UIKit.UIPressType.TVRemoteFourColors
 F:UIKit.UIPressType.TVRemoteOneTwoThree
 F:UIKit.UIScrollViewKeyboardDismissMode.InteractiveWithAccessory
 F:UIKit.UIScrollViewKeyboardDismissMode.OnDragWithAccessory
-F:UIKit.UISearchControllerScopeBarActivation.Automatic
-F:UIKit.UISearchControllerScopeBarActivation.Manual
-F:UIKit.UISearchControllerScopeBarActivation.OnSearchActivation
-F:UIKit.UISearchControllerScopeBarActivation.OnTextEntry
 F:UIKit.UISheetPresentationControllerDetentIdentifier.Large
 F:UIKit.UISheetPresentationControllerDetentIdentifier.Medium
 F:UIKit.UISheetPresentationControllerDetentIdentifier.Unknown
@@ -58232,7 +58228,6 @@ T:UIKit.UISearchBar
 T:UIKit.UISearchBarPredicate
 T:UIKit.UISearchContainerViewController
 T:UIKit.UISearchController
-T:UIKit.UISearchControllerScopeBarActivation
 T:UIKit.UISearchSuggestionItem
 T:UIKit.UISearchTab
 T:UIKit.UISearchTextField

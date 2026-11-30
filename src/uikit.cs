@@ -268,12 +268,17 @@ namespace UIKit {
 		Popup,
 	}
 
+	/// <summary>Enumerates when the scope bar of a search controller is shown.</summary>
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UISearchControllerScopeBarActivation : long {
+		/// <summary>The system picks the behavior.</summary>
 		Automatic,
+		/// <summary>The app shows the scope bar.</summary>
 		Manual,
+		/// <summary>The scope bar is shown when the user enters text.</summary>
 		OnTextEntry,
+		/// <summary>The scope bar is shown when the search is activated.</summary>
 		OnSearchActivation,
 	}
 

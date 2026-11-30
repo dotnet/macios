@@ -2219,14 +2219,20 @@ namespace Metal {
 		EncoderExecutionStatus = 1uL << 0,
 	}
 
+	/// <summary>Enumerates the execution state of a command encoder after an error.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum MTLCommandEncoderErrorState : long {
+		/// <summary>The state of the encoder is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The encoder finished running.</summary>
 		Completed = 1,
+		/// <summary>The encoder was running when the error happened, but it wasn't the cause.</summary>
 		Affected = 2,
+		/// <summary>The encoder hadn't started running.</summary>
 		Pending = 3,
+		/// <summary>The encoder caused the error.</summary>
 		Faulted = 4,
 	}
 

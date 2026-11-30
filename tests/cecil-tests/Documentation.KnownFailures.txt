@@ -6091,8 +6091,6 @@ F:UIKit.UITouchProperties.Roll
 F:UIKit.UITouchType.IndirectPointer
 F:UIKit.UIUserInterfaceIdiom.Mac
 F:UIKit.UIUserInterfaceIdiom.Vision
-F:UIKit.UIViewReservedRegionQueryOptions.IncludeInactive
-F:UIKit.UIViewReservedRegionQueryOptions.None
 F:UIKit.UIWindowSceneDismissalAnimation.Commit
 F:UIKit.UIWindowSceneDismissalAnimation.Decline
 F:UIKit.UIWindowSceneDismissalAnimation.Standard
@@ -58200,7 +58198,6 @@ T:UIKit.UIViewPropertyAnimator
 T:UIKit.UIViewReservedRegion
 T:UIKit.UIViewReservedRegionIdentifier
 T:UIKit.UIViewReservedRegionKind
-T:UIKit.UIViewReservedRegionQueryOptions
 T:UIKit.UIVisualEffect
 T:UIKit.UIVisualEffectView
 T:UIKit.UIWebLoaderControl

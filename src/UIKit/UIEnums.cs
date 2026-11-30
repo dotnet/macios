@@ -5621,11 +5621,14 @@ namespace UIKit {
 		Trailing = 2,
 	}
 
+	/// <summary>Enumerates the options for querying the reserved regions of a view.</summary>
 	[Flags]
 	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 	[Native]
 	public enum UIViewReservedRegionQueryOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0,
+		/// <summary>Includes inactive regions.</summary>
 		IncludeInactive = 1uL << 0,
 	}
 

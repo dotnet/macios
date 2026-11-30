@@ -4612,10 +4612,6 @@ F:Photos.PHAssetResourceType.AdjustmentBasePairedVideo
 F:Photos.PHAssetResourceType.AdjustmentBaseVideo
 F:Photos.PHAssetResourceType.FullSizePairedVideo
 F:Photos.PHAssetResourceType.PhotoProxy
-F:Photos.PHAssetResourceUploadJobState.Failed
-F:Photos.PHAssetResourceUploadJobState.Pending
-F:Photos.PHAssetResourceUploadJobState.Registered
-F:Photos.PHAssetResourceUploadJobState.Succeeded
 F:Photos.PHAuthorizationStatus.Limited
 F:Photos.PHCollectionListSubtype.RootFolder
 F:Photos.PHObjectType.Asset
@@ -56861,7 +56857,6 @@ T:Photos.PHAssetResourceUploadJob
 T:Photos.PHAssetResourceUploadJobAction
 T:Photos.PHAssetResourceUploadJobChangeRequest
 T:Photos.PHAssetResourceUploadJobOptions
-T:Photos.PHAssetResourceUploadJobState
 T:Photos.PHChangeRequest
 T:Photos.PHCloudIdentifier
 T:Photos.PHCloudIdentifierMapping

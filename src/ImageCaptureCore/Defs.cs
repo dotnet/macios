@@ -184,79 +184,152 @@ namespace ImageCaptureCore {
 		Ciexyz = 8,
 	}
 
+	/// <summary>Enumerates the document sizes a scanner can scan.</summary>
 	[Native]
 	public enum ICScannerDocumentType : ulong {
+		/// <summary>The size of the scanner's platen. Not valid for scanners without a platen.</summary>
 		Default = 0,
+		/// <summary>A4, 210 mm x 297 mm.</summary>
 		A4 = 1,
+		/// <summary>B5 (JIS B5), 182 mm x 257 mm.</summary>
 		B5 = 2,
+		/// <summary>US Letter, 215.9 mm x 279.4 mm.</summary>
 		USLetter = 3,
+		/// <summary>US Legal, 215.9 mm x 355.6 mm.</summary>
 		USLegal = 4,
+		/// <summary>A5, 148 mm x 210 mm.</summary>
 		A5 = 5,
+		/// <summary>B4 (ISO B4), 250 mm x 353 mm.</summary>
 		IsoB4 = 6,
+		/// <summary>B6 (ISO B6), 125 mm x 176 mm.</summary>
 		IsoB6 = 7,
+		/// <summary>US Ledger, 279.4 mm x 431.8 mm.</summary>
 		USLedger = 9,
+		/// <summary>US Executive, 184.15 mm x 266.7 mm.</summary>
 		USExecutive = 10,
+		/// <summary>A3, 297 mm x 420 mm.</summary>
 		A3 = 11,
+		/// <summary>B3/ISO B3, 353 mm x 500 mm.</summary>
 		IsoB3 = 12,
+		/// <summary>A6, 105 mm x 148 mm.</summary>
 		A6 = 13,
+		/// <summary>C4, 229 mm x 324 mm.</summary>
 		C4 = 14,
+		/// <summary>C5, 162 mm x 229 mm.</summary>
 		C5 = 15,
+		/// <summary>C6, 114 mm x 162 mm.</summary>
 		C6 = 16,
+		/// <summary>4A0, 1682 mm x 2378 mm.</summary>
 		Type4A0 = 17,
+		/// <summary>2A0, 1189 mm x 1682 mm.</summary>
 		Type2A0 = 18,
+		/// <summary>A0, 841 mm x 1189 mm.</summary>
 		A0 = 19,
+		/// <summary>A1, 594 mm x 841 mm.</summary>
 		A1 = 20,
+		/// <summary>A2, 420 mm x 594 mm.</summary>
 		A2 = 21,
+		/// <summary>A7, 74 mm x 105 mm.</summary>
 		A7 = 22,
+		/// <summary>A8, 52 mm x 74 mm.</summary>
 		A8 = 23,
+		/// <summary>A9, 37 mm x 52 mm.</summary>
 		A9 = 24,
+		/// <summary>A10, 26 mm x 37 mm.</summary>
 		A10 = 25,
+		/// <summary>ISO B0, 1000 mm x 1414 mm.</summary>
 		IsoB0 = 26,
+		/// <summary>ISO B1, 707 mm x 1000 mm.</summary>
 		IsoB1 = 27,
+		/// <summary>ISO B2, 500 mm x 707 mm.</summary>
 		IsoB2 = 28,
+		/// <summary>ISO B5, 176 mm x 250 mm.</summary>
 		IsoB5 = 29,
+		/// <summary>ISO B7, 88 mm x 125 mm.</summary>
 		IsoB7 = 30,
+		/// <summary>ISO B8, 62 mm x 88 mm.</summary>
 		IsoB8 = 31,
+		/// <summary>ISO B9, 44 mm x 62 mm.</summary>
 		IsoB9 = 32,
+		/// <summary>ISO B10, 31 mm x 44 mm.</summary>
 		IsoB10 = 33,
+		/// <summary>JIS B0, 1030 mm x 1456 mm.</summary>
 		JisB0 = 34,
+		/// <summary>JIS B1, 728 mm x 1030 mm.</summary>
 		JisB1 = 35,
+		/// <summary>JIS B2, 515 mm x 728 mm.</summary>
 		JisB2 = 36,
+		/// <summary>JIS B3, 364 mm x 515 mm.</summary>
 		JisB3 = 37,
+		/// <summary>JIS B4, 257 mm x 364 mm.</summary>
 		JisB4 = 38,
+		/// <summary>JIS B6, 128 mm x 182 mm.</summary>
 		JisB6 = 39,
+		/// <summary>JIS B7, 91 mm x 128 mm.</summary>
 		JisB7 = 40,
+		/// <summary>JIS B8, 64 mm x 91 mm.</summary>
 		JisB8 = 41,
+		/// <summary>JIS B9, 45 mm x 64 mm.</summary>
 		JisB9 = 42,
+		/// <summary>JIS B10, 32 mm x 45 mm.</summary>
 		JisB10 = 43,
+		/// <summary>C0, 917 mm x 1297 mm.</summary>
 		C0 = 44,
+		/// <summary>C1, 648 mm x 917 mm.</summary>
 		C1 = 45,
+		/// <summary>C2, 458 mm x 648 mm.</summary>
 		C2 = 46,
+		/// <summary>C3, 324 mm x 458 mm.</summary>
 		C3 = 47,
+		/// <summary>C7, 81 mm x 114 mm.</summary>
 		C7 = 48,
+		/// <summary>C8, 57 mm x 81 mm.</summary>
 		C8 = 49,
+		/// <summary>C9, 40 mm x 57 mm.</summary>
 		C9 = 50,
+		/// <summary>C10, 28 mm x 40 mm.</summary>
 		C10 = 51,
+		/// <summary>US Statement, 139.7 mm x 215.9 mm.</summary>
 		USStatement = 52,
+		/// <summary>Business Card, 90 mm x 55 mm.</summary>
 		BusinessCard = 53,
+		/// <summary>Japanese E, 82.55 mm x 120.65 mm.</summary>
 		E = 60,
+		/// <summary>3R, 88.9 mm x 127 mm.</summary>
 		Type3R = 61,
+		/// <summary>4R, 101.6 mm x 152.4 mm.</summary>
 		Type4R = 62,
+		/// <summary>5R, 127 mm x 177.8 mm.</summary>
 		Type5R = 63,
+		/// <summary>6R, 152.4 mm x 203.2 mm.</summary>
 		Type6R = 64,
+		/// <summary>8R, 203.2 mm x 254 mm.</summary>
 		Type8R = 65,
+		/// <summary>S8R, 203.2 mm x 304.8 mm.</summary>
 		S8R = 66,
+		/// <summary>10R, 254 mm x 304.8 mm.</summary>
 		Type10R = 67,
+		/// <summary>S10R, 254 mm x 381 mm.</summary>
 		S10R = 68,
+		/// <summary>11R, 279.4 mm x 355.6 mm.</summary>
 		Type11R = 69,
+		/// <summary>12R, 304.8 mm x 381 mm.</summary>
 		Type12R = 70,
+		/// <summary>S12R, 304.8 mm x 457.2 mm.</summary>
 		S12R = 71,
+		/// <summary>Instamatic 110, 13 mm x 17 mm.</summary>
 		Instamatic110 = 72,
+		/// <summary>APS High Definition, 30.2 mm x 16.7 mm.</summary>
 		ApsH = 73,
+		/// <summary>APS Classic, 25.1 mm x 16.7 mm.</summary>
 		ApsC = 74,
+		/// <summary>APS Panoramic, 30.2 mm x 9.5 mm.</summary>
 		ApsP = 75,
+		/// <summary>Standard 35 mm, 36 mm x 24 mm.</summary>
 		Standard35 = 76,
+		/// <summary>Medium Format, 60 mm x 60 mm.</summary>
 		Mf = 77,
+		/// <summary>Large Format, 100 mm x 120 mm.</summary>
 		Lf = 78,
 	}
 

@@ -6084,9 +6084,6 @@ F:UIKit.UISplitViewControllerDisplayMode.TwoDisplaceSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoOverSecondary
 F:UIKit.UIStatusBarStyle.DarkContent
 F:UIKit.UITableViewStyle.InsetGrouped
-F:UIKit.UITextGrammarCheckingType.Default
-F:UIKit.UITextGrammarCheckingType.No
-F:UIKit.UITextGrammarCheckingType.Yes
 F:UIKit.UITextInlinePredictionType.Default
 F:UIKit.UITextInlinePredictionType.No
 F:UIKit.UITextInlinePredictionType.Yes
@@ -58188,7 +58185,6 @@ T:UIKit.UITextFormattingViewControllerComponentGroup
 T:UIKit.UITextFormattingViewControllerConfiguration
 T:UIKit.UITextFormattingViewControllerFormattingDescriptor
 T:UIKit.UITextFormattingViewControllerFormattingStyle
-T:UIKit.UITextGrammarCheckingType
 T:UIKit.UITextInlinePredictionType
 T:UIKit.UITextInputContext
 T:UIKit.UITextInputMode

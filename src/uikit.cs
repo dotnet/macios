@@ -37455,11 +37455,15 @@ namespace UIKit {
 		Yes,
 	}
 
+	/// <summary>Enumerates whether grammar checking is enabled for a text input.</summary>
 	[Native]
 	[TV (27, 0), NoMac, iOS (27, 0), MacCatalyst (27, 0)]
 	enum UITextGrammarCheckingType : long {
+		/// <summary>Uses the default behavior.</summary>
 		Default,
+		/// <summary>Grammar checking is disabled.</summary>
 		No,
+		/// <summary>Grammar checking is enabled.</summary>
 		Yes,
 	}
 

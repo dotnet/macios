@@ -20,9 +20,9 @@
 #include "delegates.h"
 #include "runtime-internal.h"
 #include "xamarin/xamarin.h"
-#include "host_runtime_contract.h"
 
 #include "xamarin/coreclr-bridge.h"
+#include "host_runtime_contract.h"
 
 #if defined (DEBUG)
 //extern BOOL NSZombieEnabled;
@@ -2145,6 +2145,7 @@ xamarin_compute_trusted_platform_assemblies ()
 }
 
 struct xamarin_host_assembly_path {
+	const char *simple_name;
 	const char *directory;
 	const char *file_name;
 };
@@ -2152,6 +2153,14 @@ struct xamarin_host_assembly_path {
 static const char **xamarin_host_assembly_names;
 static struct xamarin_host_assembly_path *xamarin_host_assembly_paths;
 static size_t xamarin_host_assembly_count;
+
+static int
+xamarin_compare_assembly_paths (const void *left, const void *right)
+{
+	const struct xamarin_host_assembly_path *a = (const struct xamarin_host_assembly_path *) left;
+	const struct xamarin_host_assembly_path *b = (const struct xamarin_host_assembly_path *) right;
+	return strcasecmp (a->simple_name, b->simple_name);
+}
 
 static void
 xamarin_initialize_trusted_platform_assemblies ()
@@ -2171,9 +2180,13 @@ xamarin_initialize_trusted_platform_assemblies ()
 		// The runtime may request these strings after startup, so keep them for the process lifetime.
 		size_t i = xamarin_host_assembly_count++;
 		xamarin_host_assembly_names [i] = strdup ([name UTF8String]);
+		xamarin_host_assembly_paths [i].simple_name = xamarin_host_assembly_names [i];
 		xamarin_host_assembly_paths [i].directory = strdup ([[path stringByDeletingLastPathComponent] UTF8String]);
 		xamarin_host_assembly_paths [i].file_name = strdup ([file_name UTF8String]);
 	}
+
+	// Sort only the lookup index, preserving the original assembly enumeration order and precedence.
+	qsort (xamarin_host_assembly_paths, xamarin_host_assembly_count, sizeof (*xamarin_host_assembly_paths), xamarin_compare_assembly_paths);
 }
 
 static bool
@@ -2187,15 +2200,15 @@ xamarin_get_assembly_names (const char * const **names, size_t *count, void *con
 static bool
 xamarin_resolve_assembly_to_path (const char *simple_name, const char **directory, const char **file_name, void *contract_context)
 {
-	for (size_t i = 0; i < xamarin_host_assembly_count; i++) {
-		if (strcasecmp (simple_name, xamarin_host_assembly_names [i]) != 0)
-			continue;
+	const struct xamarin_host_assembly_path key = { .simple_name = simple_name };
+	const struct xamarin_host_assembly_path *path = (const struct xamarin_host_assembly_path *) bsearch (
+		&key, xamarin_host_assembly_paths, xamarin_host_assembly_count, sizeof (*xamarin_host_assembly_paths), xamarin_compare_assembly_paths);
+	if (path == NULL)
+		return false;
 
-		*directory = xamarin_host_assembly_paths [i].directory;
-		*file_name = xamarin_host_assembly_paths [i].file_name;
-		return true;
-	}
-	return false;
+	*directory = path->directory;
+	*file_name = path->file_name;
+	return true;
 }
 
 // Find the directory that contains System.Private.CoreLib.dll, looking in:

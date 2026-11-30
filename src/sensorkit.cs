@@ -1614,14 +1614,19 @@ namespace SensorKit {
 		NSMeasurement<NSUnitAcceleration> Z { get; }
 	}
 
+	/// <summary>Enumerates what a photoplethysmogram sample was used for.</summary>
 	[NoTV, NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	public enum SRPhotoplethysmogramSampleUsage {
+		/// <summary>Measuring heart rate in the foreground.</summary>
 		[Field ("SRPhotoplethysmogramSampleUsageForegroundHeartRate")]
 		ForegroundHeartRate,
+		/// <summary>A deep breathing session.</summary>
 		[Field ("SRPhotoplethysmogramSampleUsageDeepBreathing")]
 		DeepBreathing,
+		/// <summary>Measuring blood oxygen in the foreground.</summary>
 		[Field ("SRPhotoplethysmogramSampleUsageForegroundBloodOxygen")]
 		ForegroundBloodOxygen,
+		/// <summary>Background measurements made by the system.</summary>
 		[Field ("SRPhotoplethysmogramSampleUsageBackgroundSystem")]
 		BackgroundSystem,
 	}

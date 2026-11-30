@@ -5146,10 +5146,6 @@ F:Security.TlsProtocolVersion.Tls12
 F:Security.TlsProtocolVersion.Tls13
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:SensorKit.SRPhotoplethysmogramSampleUsage.BackgroundSystem
-F:SensorKit.SRPhotoplethysmogramSampleUsage.DeepBreathing
-F:SensorKit.SRPhotoplethysmogramSampleUsage.ForegroundBloodOxygen
-F:SensorKit.SRPhotoplethysmogramSampleUsage.ForegroundHeartRate
 F:SensorKit.SRSensor.Accelerometer
 F:SensorKit.SRSensor.AcousticSettings
 F:SensorKit.SRSensor.AmbientLightSensor
@@ -57599,7 +57595,6 @@ T:SensorKit.SRPhoneUsageReport
 T:SensorKit.SRPhotoplethysmogramAccelerometerSample
 T:SensorKit.SRPhotoplethysmogramOpticalSample
 T:SensorKit.SRPhotoplethysmogramSample
-T:SensorKit.SRPhotoplethysmogramSampleUsage
 T:SensorKit.SRSensor
 T:SensorKit.SRSensorReader
 T:SensorKit.SRSleepSession

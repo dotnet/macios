@@ -13916,62 +13916,82 @@ namespace AppKit {
 		Drag,
 	}
 
+	/// <summary>Enumerates the standard data types that can be stored on a pasteboard.</summary>
 	[NoMacCatalyst]
 	enum NSPasteboardType {
+		/// <summary>The contents of a file.</summary>
 		[Field ("NSFileContentsPboardType")]
 		FileContents,
 
+		/// <summary>Plain text.</summary>
 		[Field ("NSPasteboardTypeString")]
 		String,
 
+		/// <summary>PDF data.</summary>
 		[Field ("NSPasteboardTypePDF")]
 		Pdf,
 
+		/// <summary>TIFF image data.</summary>
 		[Field ("NSPasteboardTypeTIFF")]
 		Tiff,
 
+		/// <summary>PNG image data.</summary>
 		[Field ("NSPasteboardTypePNG")]
 		Png,
 
+		/// <summary>Rich Text Format (RTF) data.</summary>
 		[Field ("NSPasteboardTypeRTF")]
 		Rtf,
 
+		/// <summary>Rich Text Format with attachments (RTFD) data.</summary>
 		[Field ("NSPasteboardTypeRTFD")]
 		Rtfd,
 
+		/// <summary>HTML data.</summary>
 		[Field ("NSPasteboardTypeHTML")]
 		Html,
 
+		/// <summary>Tab-separated text.</summary>
 		[Field ("NSPasteboardTypeTabularText")]
 		TabularText,
 
+		/// <summary>Font and character attribute information.</summary>
 		[Field ("NSPasteboardTypeFont")]
 		Font,
 
+		/// <summary>Paragraph formatting information.</summary>
 		[Field ("NSPasteboardTypeRuler")]
 		Ruler,
 
+		/// <summary>Color data.</summary>
 		[Field ("NSPasteboardTypeColor")]
 		Color,
 
+		/// <summary>Sound data.</summary>
 		[Field ("NSPasteboardTypeSound")]
 		Sound,
 
+		/// <summary>Multiple text selections.</summary>
 		[Field ("NSPasteboardTypeMultipleTextSelection")]
 		MultipleTextSelection,
 
+		/// <summary>The options of a text finder.</summary>
 		[Field ("NSPasteboardTypeTextFinderOptions")]
 		TextFinderOptions,
 
+		/// <summary>A URL.</summary>
 		[Field ("NSPasteboardTypeURL")]
 		Url,
 
+		/// <summary>A file URL.</summary>
 		[Field ("NSPasteboardTypeFileURL")]
 		FileUrl,
 
+		/// <summary>Collaboration metadata that describes shared content.</summary>
 		[Field ("NSPasteboardTypeCollaborationMetadata", "SharedWithYou")]
 		CollaborationMetadata,
 
+		/// <summary>The search options of the find panel.</summary>
 		[Field ("NSFindPanelSearchOptionsPboardType")]
 		FindPanelSearchOptions,
 

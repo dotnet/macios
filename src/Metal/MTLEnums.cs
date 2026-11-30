@@ -2408,11 +2408,14 @@ namespace Metal {
 		UserData = (1uL << 9),
 	}
 
+	/// <summary>Enumerates the types of Metal libraries.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum MTLLibraryType : long {
+		/// <summary>A library that can be loaded and used directly.</summary>
 		Executable = 0,
+		/// <summary>A library that can be linked to by other libraries.</summary>
 		Dynamic = 1,
 	}
 

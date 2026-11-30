@@ -199,13 +199,13 @@ namespace StoreKit {
 	/// <summary>Enumerates the coarse conversion values of SKAdNetwork.</summary>
 	[NoMac, iOS (16, 1), MacCatalyst (16, 1), NoTV]
 	public enum SKAdNetworkCoarseConversionValue {
-		/// <summary>A high conversion value.</summary>
+		/// <summary>High.</summary>
 		[Field ("SKAdNetworkCoarseConversionValueHigh")]
 		High,
-		/// <summary>A medium conversion value.</summary>
+		/// <summary>Medium.</summary>
 		[Field ("SKAdNetworkCoarseConversionValueMedium")]
 		Medium,
-		/// <summary>A low conversion value.</summary>
+		/// <summary>Low.</summary>
 		[Field ("SKAdNetworkCoarseConversionValueLow")]
 		Low,
 	}

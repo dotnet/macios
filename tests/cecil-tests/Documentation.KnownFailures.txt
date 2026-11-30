@@ -2199,7 +2199,6 @@ F:CoreMidi.UmpStreamMessageStatus.ProductInstanceIDNotification
 F:CoreMidi.UmpStreamMessageStatus.StartOfClip
 F:CoreMidi.UmpStreamMessageStatus.StreamConfigurationNotification
 F:CoreMidi.UmpStreamMessageStatus.StreamConfigurationRequest
-F:CoreML.MLComputeUnits.CPUAndNeuralEngine
 F:CoreML.MLFeatureType.State
 F:CoreML.MLModelError.ModelCollection
 F:CoreML.MLModelError.ModelDecryption
@@ -55217,7 +55216,6 @@ T:CoreMidi.UmpStreamMessageStatus
 T:CoreML.MLComputePlan
 T:CoreML.MLComputePlanCost
 T:CoreML.MLComputePlanDeviceUsage
-T:CoreML.MLComputeUnits
 T:CoreML.MLCpuComputeDevice
 T:CoreML.MLFeatureValueImageOption
 T:CoreML.MLGpuComputeDevice

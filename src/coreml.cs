@@ -111,15 +111,17 @@ namespace CoreML {
 		Range = 3,
 	}
 
+	/// <summary>Enumerates the processing units that Core ML can use to run a model.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MLComputeUnits : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Use only the CPU.</summary>
 		CpuOnly = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Use the CPU and the GPU.</summary>
 		CpuAndGpu = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Use all available processing units.</summary>
 		All = 2,
+		/// <summary>Use the CPU and the Neural Engine.</summary>
 		CPUAndNeuralEngine = 3,
 	}
 

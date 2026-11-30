@@ -77,13 +77,19 @@ namespace TVMLKit {
 		BottomTrailing,
 	}
 
+	/// <summary>Enumerates the types of events on a TVML element.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVElementEventType : long {
+		/// <summary>The user pressed the Play button.</summary>
 		Play = 1,
+		/// <summary>The user selected the element.</summary>
 		Select,
+		/// <summary>The user pressed and held the select button on the element.</summary>
 		HoldSelect,
+		/// <summary>The element was highlighted.</summary>
 		Highlight,
+		/// <summary>The element changed.</summary>
 		Change,
 	}
 

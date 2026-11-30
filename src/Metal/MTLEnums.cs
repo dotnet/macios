@@ -2481,11 +2481,15 @@ namespace Metal {
 		PipelineIndependent = 1uL << 1,
 	}
 
+	/// <summary>Enumerates whether blending is enabled for a color attachment.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTL4BlendState : long {
+		/// <summary>Blending is disabled.</summary>
 		Disabled = 0,
+		/// <summary>Blending is enabled.</summary>
 		Enabled = 1,
+		/// <summary>The blend state isn't fixed when the pipeline is created, so it can be specialized later.</summary>
 		Unspecialized = 2,
 	}
 

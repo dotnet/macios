@@ -459,11 +459,15 @@ namespace PassKit {
 		short None { get; }
 	}
 
+	/// <summary>Enumerates the types of identity documents that can be added to the wallet.</summary>
 	[iOS (26, 0), Mac (26, 0), MacCatalyst (26, 0), NoTV]
 	[Native]
 	public enum PKAddIdentityDocumentType : long {
+		/// <summary>An ID card.</summary>
 		IdCard,
+		/// <summary>A mobile driver's license.</summary>
 		Mdl,
+		/// <summary>A photo ID.</summary>
 		PhotoId,
 	}
 

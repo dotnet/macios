@@ -4529,9 +4529,6 @@ F:OSLog.OSLogMessageComponentArgumentCategory.String
 F:OSLog.OSLogMessageComponentArgumentCategory.UInt64
 F:OSLog.OSLogMessageComponentArgumentCategory.Undefined
 F:OSLog.OSLogStoreScope.CurrentProcessIdentifier
-F:PassKit.PKAddIdentityDocumentType.IdCard
-F:PassKit.PKAddIdentityDocumentType.Mdl
-F:PassKit.PKAddIdentityDocumentType.PhotoId
 F:PassKit.PKAddSecureElementPassErrorCode.DeviceNotReadyError
 F:PassKit.PKAddSecureElementPassErrorCode.DeviceNotSupportedError
 F:PassKit.PKAddSecureElementPassErrorCode.GenericError
@@ -56816,7 +56813,6 @@ T:PassKit.PKAddCarKeyPassConfiguration
 T:PassKit.PKAddIdentityDocumentConfiguration
 T:PassKit.PKAddIdentityDocumentConfigurationGetConfigurationCompletionHandler
 T:PassKit.PKAddIdentityDocumentMetadata
-T:PassKit.PKAddIdentityDocumentType
 T:PassKit.PKAddPassMetadataPreview
 T:PassKit.PKAddPaymentPassStyle
 T:PassKit.PKAddSecureElementPassConfiguration

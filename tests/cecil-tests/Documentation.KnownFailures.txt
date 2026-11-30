@@ -2311,9 +2311,6 @@ F:Foundation.NSUrlSessionWebSocketCloseCode.UnsupportedData
 F:Foundation.NSUrlSessionWebSocketMessageType.Data
 F:Foundation.NSUrlSessionWebSocketMessageType.String
 F:Foundation.NSXpcConnectionOptions.Privileged
-F:FSKit.FSVolumeCaseFormat.Insensitive
-F:FSKit.FSVolumeCaseFormat.InsensitiveCasePreserving
-F:FSKit.FSVolumeCaseFormat.Sensitive
 F:FSKit.FSVolumeOpenModes.Read
 F:FSKit.FSVolumeOpenModes.Write
 F:GameController.GCAcceleration.X
@@ -54966,7 +54963,6 @@ T:FSKit.FSUpgradeItemResult
 T:FSKit.FSVolume
 T:FSKit.FSVolumeAccessCheckHandlerCheckAccessHandler
 T:FSKit.FSVolumeAccessCheckOperationsCheckAccessHandler
-T:FSKit.FSVolumeCaseFormat
 T:FSKit.FSVolumeDataCacheHandlerOpenItemHandler
 T:FSKit.FSVolumeDataCacheHandlerUpgradeItemHandler
 T:FSKit.FSVolumeHandlerActivateHandler

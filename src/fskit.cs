@@ -1402,14 +1402,18 @@ namespace FSKit {
 		ReadOnly = 1uL << 0,
 	}
 
+	/// <summary>Enumerates how a volume treats the case of file names.</summary>
 #if !STABLE_FSKIT
 	[Experimental ("APL0002")]
 #endif
 	[Mac (15, 4)]
 	[Native]
 	public enum FSVolumeCaseFormat : long {
+		/// <summary>The volume is case sensitive.</summary>
 		Sensitive = 0,
+		/// <summary>The volume isn't case sensitive.</summary>
 		Insensitive = 1,
+		/// <summary>The volume isn't case sensitive, but it preserves the case of file and directory names.</summary>
 		InsensitiveCasePreserving = 2,
 	}
 

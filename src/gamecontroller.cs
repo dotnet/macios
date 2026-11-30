@@ -1479,90 +1479,117 @@ namespace GameController {
 		Shifter,
 	}
 
+	/// <summary>Enumerates the names of the button inputs of a physical input profile.</summary>
 	[TV (14, 0), iOS (14, 0), MacCatalyst (14, 0)]
 	public enum GCInputButtonName {
+		/// <summary>The A button.</summary>
 		[Field ("GCInputButtonA")]
 		ButtonA,
 
+		/// <summary>The B button.</summary>
 		[Field ("GCInputButtonB")]
 		ButtonB,
 
+		/// <summary>The X button.</summary>
 		[Field ("GCInputButtonX")]
 		ButtonX,
 
+		/// <summary>The Y button.</summary>
 		[Field ("GCInputButtonY")]
 		ButtonY,
 
+		/// <summary>The button under the left thumbstick.</summary>
 		[Field ("GCInputLeftThumbstickButton")]
 		LeftThumbstickButton,
 
+		/// <summary>The button under the right thumbstick.</summary>
 		[Field ("GCInputRightThumbstickButton")]
 		RightThumbstickButton,
 
+		/// <summary>The left shoulder button.</summary>
 		[Field ("GCInputLeftShoulder")]
 		LeftShoulder,
 
+		/// <summary>The right shoulder button.</summary>
 		[Field ("GCInputRightShoulder")]
 		RightShoulder,
 
+		/// <summary>The left bumper.</summary>
 		[TV (17, 4), Mac (14, 4), iOS (17, 4), MacCatalyst (17, 4)]
 		[Field ("GCInputLeftBumper")]
 		LeftBumper,
 
+		/// <summary>The right bumper.</summary>
 		[TV (17, 4), Mac (14, 4), iOS (17, 4), MacCatalyst (17, 4)]
 		[Field ("GCInputRightBumper")]
 		RightBumper,
 
+		/// <summary>The left trigger.</summary>
 		[Field ("GCInputLeftTrigger")]
 		LeftTrigger,
 
+		/// <summary>The right trigger.</summary>
 		[Field ("GCInputRightTrigger")]
 		RightTrigger,
 
+		/// <summary>The Home button.</summary>
 		[Field ("GCInputButtonHome")]
 		ButtonHome,
 
+		/// <summary>The Menu button.</summary>
 		[Field ("GCInputButtonMenu")]
 		ButtonMenu,
 
+		/// <summary>The Options button.</summary>
 		[Field ("GCInputButtonOptions")]
 		ButtonOptions,
 
+		/// <summary>The Share button.</summary>
 		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 		[Field ("GCInputButtonShare")]
 		ButtonShare,
 
+		/// <summary>The first Xbox paddle.</summary>
 		[Field ("GCInputXboxPaddleOne")]
 		PaddleOne,
 
+		/// <summary>The second Xbox paddle.</summary>
 		[Field ("GCInputXboxPaddleTwo")]
 		PaddleTwo,
 
+		/// <summary>The third Xbox paddle.</summary>
 		[Field ("GCInputXboxPaddleThree")]
 		PaddleThree,
 
+		/// <summary>The fourth Xbox paddle.</summary>
 		[Field ("GCInputXboxPaddleFour")]
 		PaddleFour,
 
+		/// <summary>The button of the DualShock touchpad.</summary>
 		[Field ("GCInputDualShockTouchpadButton")]
 		DualShockTouchpadButton,
 
+		/// <summary>The left paddle of a racing wheel.</summary>
 		[NoiOS, NoTV, MacCatalyst (16, 0)]
 		[Field ("GCInputLeftPaddle")]
 		LeftPaddle,
 
+		/// <summary>The accelerator pedal.</summary>
 		[NoiOS, NoTV, MacCatalyst (16, 0)]
 		[Field ("GCInputPedalAccelerator")]
 		PedalAccelerator,
 
+		/// <summary>The brake pedal.</summary>
 		[NoiOS, NoTV, MacCatalyst (16, 0)]
 		[Field ("GCInputPedalBrake")]
 		PedalBrake,
 
+		/// <summary>The clutch pedal.</summary>
 		[NoiOS, NoTV, MacCatalyst (16, 0)]
 		[Field ("GCInputPedalClutch")]
 		PedalClutch,
 
+		/// <summary>The right paddle of a racing wheel.</summary>
 		[NoiOS, NoTV, MacCatalyst (16, 0)]
 		[Field ("GCInputRightPaddle")]
 		RightPaddle,

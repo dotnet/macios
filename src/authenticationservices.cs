@@ -939,17 +939,22 @@ namespace AuthenticationServices {
 		DeviceNotConfiguredForPasskeyCreation = 1010,
 	}
 
+	/// <summary>Enumerates the operations of an authorization request.</summary>
 	[MacCatalyst (13, 1)]
 	enum ASAuthorizationOperation {
+		/// <summary>An implicit operation, where the system picks the operation.</summary>
 		[Field ("ASAuthorizationOperationImplicit")]
 		Implicit,
 
+		/// <summary>A login operation.</summary>
 		[Field ("ASAuthorizationOperationLogin")]
 		Login,
 
+		/// <summary>A refresh operation.</summary>
 		[Field ("ASAuthorizationOperationRefresh")]
 		Refresh,
 
+		/// <summary>A logout operation.</summary>
 		[Field ("ASAuthorizationOperationLogout")]
 		Logout,
 	}

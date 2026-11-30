@@ -38000,11 +38000,15 @@ namespace UIKit {
 	[return: NullAllowed]
 	delegate NSObject AXObjectReturnBlock ();
 
+	/// <summary>Enumerates the expanded states of an accessibility element.</summary>
 	[Native]
 	[TV (18, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum UIAccessibilityExpandedStatus : long {
+		/// <summary>The element can't be expanded or collapsed.</summary>
 		Unsupported = 0,
+		/// <summary>The element is expanded.</summary>
 		Expanded,
+		/// <summary>The element is collapsed.</summary>
 		Collapsed,
 	}
 

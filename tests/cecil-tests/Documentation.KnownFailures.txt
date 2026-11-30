@@ -1245,12 +1245,6 @@ F:BackgroundAssets.BAManagedErrorCode.AssetPackNotFound
 F:BackgroundAssets.BAManagedErrorCode.FileNotFound
 F:BrowserEngineKit.BEDirectionalTextRange.Length
 F:BrowserEngineKit.BEDirectionalTextRange.Offset
-F:BrowserEngineKit.BESelectionTouchPhase.Ended
-F:BrowserEngineKit.BESelectionTouchPhase.EndedMovingBackward
-F:BrowserEngineKit.BESelectionTouchPhase.EndedMovingForward
-F:BrowserEngineKit.BESelectionTouchPhase.EndedNotMoving
-F:BrowserEngineKit.BESelectionTouchPhase.Moved
-F:BrowserEngineKit.BESelectionTouchPhase.Started
 F:BrowserEngineKit.BETextDocumentRequestOptions.AttributedText
 F:BrowserEngineKit.BETextDocumentRequestOptions.AutocorrectedRanges
 F:BrowserEngineKit.BETextDocumentRequestOptions.MarkedTextRects
@@ -53662,7 +53656,6 @@ T:BrowserEngineKit.BERenderingProcess
 T:BrowserEngineKit.BERenderingProcessCreateCallback
 T:BrowserEngineKit.BEScrollView
 T:BrowserEngineKit.BEScrollViewScrollUpdate
-T:BrowserEngineKit.BESelectionTouchPhase
 T:BrowserEngineKit.BETextAlternatives
 T:BrowserEngineKit.BETextDocumentContext
 T:BrowserEngineKit.BETextDocumentRequest

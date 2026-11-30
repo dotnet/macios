@@ -440,14 +440,21 @@ namespace BrowserEngineKit {
 		ForceTouch = 15,
 	}
 
+	/// <summary>Enumerates the phases of a touch that changes a selection.</summary>
 	[TV (17, 4), Mac (14, 4), iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum BESelectionTouchPhase : long {
+		/// <summary>The touch started.</summary>
 		Started,
+		/// <summary>The touch moved.</summary>
 		Moved,
+		/// <summary>The touch ended.</summary>
 		Ended,
+		/// <summary>The touch ended while moving forward.</summary>
 		EndedMovingForward,
+		/// <summary>The touch ended while moving backward.</summary>
 		EndedMovingBackward,
+		/// <summary>The touch ended without moving.</summary>
 		EndedNotMoving,
 	}
 

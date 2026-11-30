@@ -454,15 +454,20 @@ namespace VideoToolbox {
 
 	}
 
+	/// <summary>Enumerates the rotations of video.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	public enum VTRotation {
+		/// <summary>No rotation.</summary>
 		[DefaultEnumValue]
 		[Field ("kVTRotation_0")]
 		Zero,
+		/// <summary>Rotated 90 degrees clockwise.</summary>
 		[Field ("kVTRotation_CW90")]
 		ClockwiseNinety,
+		/// <summary>Rotated 180 degrees.</summary>
 		[Field ("kVTRotation_180")]
 		OneHundredAndEighty,
+		/// <summary>Rotated 90 degrees counterclockwise.</summary>
 		[Field ("kVTRotation_CCW90")]
 		CounterclockwiseNinety,
 	}

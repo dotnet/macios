@@ -6275,10 +6275,6 @@ F:VideoToolbox.VTDecodeFrameFlags.None
 F:VideoToolbox.VTDecodeInfoFlags.FrameInterrupted
 F:VideoToolbox.VTDecodeInfoFlags.None
 F:VideoToolbox.VTDecodeInfoFlags.SkippedLeadingFrameDropped
-F:VideoToolbox.VTRotation.ClockwiseNinety
-F:VideoToolbox.VTRotation.CounterclockwiseNinety
-F:VideoToolbox.VTRotation.OneHundredAndEighty
-F:VideoToolbox.VTRotation.Zero
 F:VideoToolbox.VTStatus.CouldNotFindExtensionErr
 F:VideoToolbox.VTStatus.CouldNotOutputTaggedBufferGroupErr
 F:VideoToolbox.VTStatus.DecoderNeedsRosetta
@@ -58275,7 +58271,6 @@ T:VideoToolbox.VTRawProcessingParameterValueTypeKey
 T:VideoToolbox.VTRawProcessingProperty
 T:VideoToolbox.VTRawProcessingPropertyKey
 T:VideoToolbox.VTRawProcessingSession
-T:VideoToolbox.VTRotation
 T:VideoToolbox.VTSampleAttachmentKey
 T:VideoToolbox.VTSampleAttachmentQualityMetrics
 T:VideoToolbox.VTSampleAttachmentQualityMetricsKey

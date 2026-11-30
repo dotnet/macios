@@ -1,11 +1,11 @@
 {
   "author": "Microsoft",
-  "name": "Mac Catalyst 应用程序",
-  "description": "用于创建 .NET Mac Catalyst 应用程序的项目",
+  "name": "Mac Catalyst Application",
+  "description": "A project for creating a .NET Mac Catalyst application",
   "symbols/bundleId/displayName": "Bundle ID",
-  "symbols/bundleId/description": "在 Info.plist 中替代 CFBundleIdentifier",
+  "symbols/bundleId/description": "Overrides CFBundleIdentifier in the Info.plist",
   "symbols/minOSVersion/displayName": "Minimum OS version",
-  "symbols/minOSVersion/description": "替代项目文件中的 SupportedOSPlatformVersion",
+  "symbols/minOSVersion/description": "Overrides SupportedOSPlatformVersion in the project file",
   "symbols/Framework/description": "The target framework for the project.",
   "symbols/Framework/choices/net12.0-maccatalyst/description": "Target net12.0-maccatalyst",
   "symbols/Framework/choices/net11.0-maccatalyst/description": "Target net11.0-maccatalyst"

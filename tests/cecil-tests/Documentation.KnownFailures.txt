@@ -6865,9 +6865,6 @@ F:Vision.VNBarcodeSymbology.GS1DataBarLimited
 F:Vision.VNBarcodeSymbology.MicroPdf417
 F:Vision.VNBarcodeSymbology.MicroQR
 F:Vision.VNBarcodeSymbology.MsiPlessey
-F:Vision.VNElementType.Double
-F:Vision.VNElementType.Float
-F:Vision.VNElementType.Unknown
 F:Vision.VNErrorCode.DataUnavailable
 F:Vision.VNErrorCode.ResourceCorrupted
 F:Vision.VNErrorCode.ResourceUnavailable
@@ -59035,7 +59032,6 @@ T:Vision.VNDetectHumanRectanglesRequest
 T:Vision.VNDetectRectanglesRequestRevision
 T:Vision.VNDetectTextRectanglesRequestRevision
 T:Vision.VNDetectTrajectoriesRequest
-T:Vision.VNElementType
 T:Vision.VNFaceObservationRequestRevision
 T:Vision.VNFeaturePrintObservation
 T:Vision.VNGenerateAttentionBasedSaliencyImageRequest

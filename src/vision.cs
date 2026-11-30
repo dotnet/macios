@@ -549,11 +549,15 @@ namespace Vision {
 		Three = 3,
 	}
 
+	/// <summary>Enumerates the element types of the values in a feature print.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum VNElementType : ulong {
+		/// <summary>The element type is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The elements are single-precision floating-point numbers.</summary>
 		Float = 1,
+		/// <summary>The elements are double-precision floating-point numbers.</summary>
 		Double = 2,
 	}
 

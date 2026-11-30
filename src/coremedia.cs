@@ -1307,10 +1307,14 @@ namespace CoreMedia {
 		InternalError = -15782,
 	}
 
+	/// <summary>Enumerates the errors of tag operations.</summary>
 	[MacCatalyst (17, 0), TV (17, 0), iOS (17, 0)]
 	public enum CMTagError {
+		/// <summary>The operation succeeded.</summary>
 		Success = 0,
+		/// <summary>A parameter is invalid.</summary>
 		ParamErr = -15730,
+		/// <summary>Memory allocation failed.</summary>
 		AllocationFailed = -15731,
 	}
 

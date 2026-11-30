@@ -128,9 +128,9 @@ namespace Security {
 		Chacha20Poly1305Sha256 = 4867,
 	}
 
+	/// <summary>Enumerates the predefined groups of TLS cipher suites.</summary>
 	[MacCatalyst (13, 1)]
 	// CF_ENUM(uint16_t, tls_ciphersuite_group_t)
-	/// <summary>Enumerates the predefined groups of TLS cipher suites.</summary>
 	[NativeName ("tls_ciphersuite_group_t")]
 	public enum TlsCipherSuiteGroup : ushort {
 		/// <summary>The default group of cipher suites.</summary>

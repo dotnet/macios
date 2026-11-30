@@ -35,13 +35,18 @@ namespace GameController {
 		Moving,
 	}
 
+	/// <summary>Enumerates the battery states of a game controller.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum GCDeviceBatteryState : long {
+		/// <summary>The battery state is unknown.</summary>
 		Unknown = -1,
+		/// <summary>The battery is discharging.</summary>
 		Discharging,
+		/// <summary>The battery is charging.</summary>
 		Charging,
+		/// <summary>The battery is fully charged.</summary>
 		Full,
 	}
 

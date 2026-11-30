@@ -2702,10 +2702,6 @@ F:FSKit.FSVolumeOpenModes.Write
 F:GameController.GCAcceleration.X
 F:GameController.GCAcceleration.Y
 F:GameController.GCAcceleration.Z
-F:GameController.GCDeviceBatteryState.Charging
-F:GameController.GCDeviceBatteryState.Discharging
-F:GameController.GCDeviceBatteryState.Full
-F:GameController.GCDeviceBatteryState.Unknown
 F:GameController.GCDevicePhysicalInputElementChange.Changed
 F:GameController.GCDevicePhysicalInputElementChange.NoChange
 F:GameController.GCDevicePhysicalInputElementChange.UnknownChange
@@ -55108,7 +55104,6 @@ T:GameController.GCControllerTouchpad
 T:GameController.GCControllerTouchpadHandler
 T:GameController.GCControllerUserCustomizations
 T:GameController.GCDeviceBattery
-T:GameController.GCDeviceBatteryState
 T:GameController.GCDeviceCursor
 T:GameController.GCDeviceHaptics
 T:GameController.GCDeviceLight

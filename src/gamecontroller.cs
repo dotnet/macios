@@ -3399,6 +3399,7 @@ namespace GameController {
 		NSString DidChangeNotification { get; }
 	}
 
+	/// <summary>Enumerates the types of UI events that a game controller can generate.</summary>
 #if !XAMCORE_5_0
 	[TV (18, 0)]
 #if __TVOS__
@@ -3408,7 +3409,9 @@ namespace GameController {
 	[NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	enum GCUIEventTypes : ulong {
+		/// <summary>No events.</summary>
 		None = 0U,
+		/// <summary>Gamepad events.</summary>
 		Gamepad = (1U << 0),
 	}
 

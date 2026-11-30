@@ -2712,8 +2712,6 @@ F:GameController.GCQuaternion.Z
 F:GameController.GCRotationRate.X
 F:GameController.GCRotationRate.Y
 F:GameController.GCRotationRate.Z
-F:GameController.GCUIEventTypes.Gamepad
-F:GameController.GCUIEventTypes.None
 F:GameKit.GKAccessPointLocation.BottomLeading
 F:GameKit.GKAccessPointLocation.BottomTrailing
 F:GameKit.GKAccessPointLocation.TopLeading
@@ -55067,7 +55065,6 @@ T:GameController.GCRacingWheelInput
 T:GameController.GCRacingWheelInputState
 T:GameController.GCRotationRate
 T:GameController.GCSteeringWheelElement
-T:GameController.GCUIEventTypes
 T:GameController.GCVirtualController
 T:GameController.GCVirtualControllerConfiguration
 T:GameController.GCVirtualControllerElementConfiguration

@@ -2881,10 +2881,13 @@ namespace AuthenticationServices {
 		bool MatchesUrl (NSUrl url);
 	}
 
+	/// <summary>Enumerates the styles of a platform public key credential registration request.</summary>
 	[NoTV, Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum ASAuthorizationPlatformPublicKeyCredentialRegistrationRequestStyle : long {
+		/// <summary>The user is asked to confirm the registration.</summary>
 		Standard,
+		/// <summary>The credential is registered automatically after the user signs in, if the system allows it.</summary>
 		Conditional,
 	}
 

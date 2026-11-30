@@ -4861,18 +4861,6 @@ F:ShazamKit.SHMediaItemProperty.WebUrl
 F:StoreKit.SKAdNetworkCoarseConversionValue.High
 F:StoreKit.SKAdNetworkCoarseConversionValue.Low
 F:StoreKit.SKAdNetworkCoarseConversionValue.Medium
-F:StoreKit.SKANError.AdNetworkIdMissing
-F:StoreKit.SKANError.ImpressionMissingRequiredValue
-F:StoreKit.SKANError.ImpressionNotFound
-F:StoreKit.SKANError.ImpressionTooShort
-F:StoreKit.SKANError.InvalidAdvertisedAppId
-F:StoreKit.SKANError.InvalidCampaignId
-F:StoreKit.SKANError.InvalidConversionValue
-F:StoreKit.SKANError.InvalidSourceAppId
-F:StoreKit.SKANError.InvalidVersion
-F:StoreKit.SKANError.MismatchedSourceAppId
-F:StoreKit.SKANError.Unknown
-F:StoreKit.SKANError.Unsupported
 F:StoreKit.SKError.IneligibleForOffer
 F:StoreKit.SKError.OverlayCancelled
 F:StoreKit.SKError.OverlayInvalidConfiguration
@@ -57020,7 +57008,6 @@ T:StateReporting.SRStateReporter
 T:StoreKit.SKAdImpression
 T:StoreKit.SKAdNetwork
 T:StoreKit.SKAdNetworkCoarseConversionValue
-T:StoreKit.SKANError
 T:StoreKit.SKArcadeService
 T:StoreKit.SKArcadeServiceRegisterHandler
 T:StoreKit.SKArcadeServiceSubscriptionHandler

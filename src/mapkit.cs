@@ -3417,10 +3417,13 @@ namespace MapKit {
 		MKMapItemDetailSelectionAccessoryPresentationStyle OpenInMaps { get; }
 	}
 
+	/// <summary>Enumerates how much a local search respects the region it was given.</summary>
 	[Native]
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum MKLocalSearchRegionPriority : long {
+		/// <summary>The region is a hint, and results outside it can be returned.</summary>
 		Default = 0,
+		/// <summary>Results must be inside the region.</summary>
 		Required,
 	}
 

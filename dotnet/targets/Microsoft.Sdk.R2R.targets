@@ -526,6 +526,7 @@
 			DynamicLibrary="@(_CreatedFrameworkExecutableFromDylibs)"
 			FixupLibraryReferences="true"
 			IntermediateNativeLibraryDir="$(_ComputeFrameworksForDylibsIntermediatePath)"
+			MaxDegreeOfParallelism="$(InstallNameToolMaxDegreeOfParallelism)"
 			SdkDevPath="$(_SdkDevPath)"
 		/>
 	</Target>

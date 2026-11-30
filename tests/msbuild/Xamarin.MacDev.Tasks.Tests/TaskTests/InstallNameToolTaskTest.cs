@@ -113,6 +113,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			var task = CreateTask<InstallNameTool> ();
 			task.IntermediateNativeLibraryDir = root;
+			task.MaxDegreeOfParallelism = "2";
 			task.DynamicLibrary = Enumerable.Range (0, 20).Select (i => {
 				var source = Path.Combine (tmp, $"lib{i}.dylib");
 				File.WriteAllText (source, "library");
@@ -144,7 +145,7 @@ namespace Xamarin.MacDev.Tasks {
 				else if (line == "end")
 					active--;
 			}
-			Assert.That (peak, Is.LessThanOrEqualTo (Math.Min (Environment.ProcessorCount, 4)), "concurrent invocations");
+			Assert.That (peak, Is.LessThanOrEqualTo (2), "concurrent invocations");
 			Assert.That (active, Is.Zero, "all invocations completed");
 			foreach (var item in task.DynamicLibrary) {
 				Assert.That (item.GetMetadata ("ReidentifiedPath"), Does.Exist, "output");

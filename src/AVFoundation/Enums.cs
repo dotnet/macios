@@ -2002,13 +2002,17 @@ namespace AVFoundation {
 		ResumeImmediately = (1uL << 0),
 	}
 
+	/// <summary>Enumerates the microphone modes.</summary>
 	[TV (17, 0)]
 	[iOS (15, 0)]
 	[MacCatalyst (15, 0)]
 	[Native]
 	public enum AVCaptureMicrophoneMode : long {
+		/// <summary>Standard microphone processing.</summary>
 		Standard = 0,
+		/// <summary>Capture a wider range of sound, including ambient sound.</summary>
 		WideSpectrum = 1,
+		/// <summary>Isolate the user's voice from background noise.</summary>
 		VoiceIsolation = 2,
 	}
 

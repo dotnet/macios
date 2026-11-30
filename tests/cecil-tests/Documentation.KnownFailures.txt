@@ -819,9 +819,6 @@ F:AVFoundation.AVCaptureDeviceType.DeskViewCamera
 F:AVFoundation.AVCaptureDeviceType.External
 F:AVFoundation.AVCaptureDeviceType.ExternalUnknown
 F:AVFoundation.AVCaptureDeviceType.Microphone
-F:AVFoundation.AVCaptureMicrophoneMode.Standard
-F:AVFoundation.AVCaptureMicrophoneMode.VoiceIsolation
-F:AVFoundation.AVCaptureMicrophoneMode.WideSpectrum
 F:AVFoundation.AVCaptureMultichannelAudioMode.FirstOrderAmbisonics
 F:AVFoundation.AVCaptureMultichannelAudioMode.None
 F:AVFoundation.AVCaptureMultichannelAudioMode.Stereo
@@ -54049,7 +54046,6 @@ T:AVFoundation.AVCaptureFraming
 T:AVFoundation.AVCaptureIndexPicker
 T:AVFoundation.AVCaptureIndexPickerCallback
 T:AVFoundation.AVCaptureIndexPickerTitleTransform
-T:AVFoundation.AVCaptureMicrophoneMode
 T:AVFoundation.AVCaptureMultiCamSession
 T:AVFoundation.AVCaptureMultichannelAudioMode
 T:AVFoundation.AVCapturePhotoOutputCaptureReadiness

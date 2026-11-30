@@ -6083,8 +6083,6 @@ F:UIKit.UISplitViewControllerDisplayMode.TwoBesideSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoDisplaceSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoOverSecondary
 F:UIKit.UIStatusBarStyle.DarkContent
-F:UIKit.UITableViewContentHuggingElements.None
-F:UIKit.UITableViewContentHuggingElements.SectionHeaders
 F:UIKit.UITableViewSelfSizingInvalidation.Disabled
 F:UIKit.UITableViewSelfSizingInvalidation.Enabled
 F:UIKit.UITableViewSelfSizingInvalidation.EnabledIncludingConstraints
@@ -58225,7 +58223,6 @@ T:UIKit.UITabGroup
 T:UIKit.UITableView
 T:UIKit.UITableViewCell
 T:UIKit.UITableViewCellConfigurationUpdateHandler
-T:UIKit.UITableViewContentHuggingElements
 T:UIKit.UITableViewController
 T:UIKit.UITableViewDiffableDataSource`2
 T:UIKit.UITableViewDiffableDataSourceCellProvider

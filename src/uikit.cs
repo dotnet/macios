@@ -37433,10 +37433,13 @@ namespace UIKit {
 		RootSection = 2,
 	}
 
+	/// <summary>Enumerates the elements of a table view that the content can hug.</summary>
 	[Native]
 	[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UITableViewContentHuggingElements : long {
+		/// <summary>No elements.</summary>
 		None = 0,
+		/// <summary>The section headers.</summary>
 		SectionHeaders = 1 << 0,
 	}
 

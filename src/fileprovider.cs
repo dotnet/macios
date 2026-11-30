@@ -1488,11 +1488,14 @@ namespace FileProvider {
 		INSFileProviderTestingCollisionResolution GetAsCollisionResolution ();
 	}
 
+	/// <summary>Enumerates the sides of a testing operation.</summary>
 	[NoMacCatalyst]
 	[NoTV, iOS (16, 0)]
 	[Native]
 	public enum NSFileProviderTestingOperationSide : ulong {
+		/// <summary>The disk side.</summary>
 		Disk = 0,
+		/// <summary>The file provider side.</summary>
 		FileProvider = 1,
 	}
 

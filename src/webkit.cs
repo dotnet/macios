@@ -8101,12 +8101,17 @@ namespace WebKit {
 		Popup,
 	}
 
+	/// <summary>Enumerates the states of a window.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Native]
 	public enum WKWebExtensionWindowState : long {
+		/// <summary>A normal window.</summary>
 		Normal,
+		/// <summary>A minimized window.</summary>
 		Minimized,
+		/// <summary>A maximized window.</summary>
 		Maximized,
+		/// <summary>A fullscreen window.</summary>
 		Fullscreen,
 	}
 

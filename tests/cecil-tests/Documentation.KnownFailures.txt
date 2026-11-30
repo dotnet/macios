@@ -6686,10 +6686,6 @@ F:WebKit.WKErrorCode.MalformedCredential
 F:WebKit.WKErrorCode.NavigationAppBoundDomain
 F:WebKit.WKNavigationActionPolicy.Download
 F:WebKit.WKNavigationResponsePolicy.Download
-F:WebKit.WKWebExtensionWindowState.Fullscreen
-F:WebKit.WKWebExtensionWindowState.Maximized
-F:WebKit.WKWebExtensionWindowState.Minimized
-F:WebKit.WKWebExtensionWindowState.Normal
 F:WebKit.WKWebExtensionWindowType.Normal
 F:WebKit.WKWebExtensionWindowType.Popup
 F:WebKit.WKWebpagePreferencesUpgradeToHttpsPolicy.AutomaticFallbackToHttp
@@ -58806,7 +58802,6 @@ T:WebKit.WKWebExtensionTabDuplicateCallback
 T:WebKit.WKWebExtensionTabTakeSnapshotCallback
 T:WebKit.WKWebExtensionWindowCallback
 T:WebKit.WKWebExtensionWindowConfiguration
-T:WebKit.WKWebExtensionWindowState
 T:WebKit.WKWebExtensionWindowType
 T:WebKit.WKWebpagePreferences
 T:WebKit.WKWebpagePreferencesUpgradeToHttpsPolicy

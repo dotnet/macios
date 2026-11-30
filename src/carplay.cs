@@ -206,10 +206,13 @@ namespace CarPlay {
 		Star,
 	}
 
+	/// <summary>Enumerates the items shown at the trailing edge of a message list item.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	[Native]
 	public enum CPMessageTrailingItem : long {
+		/// <summary>No item.</summary>
 		None,
+		/// <summary>A mute icon.</summary>
 		Mute,
 	}
 

@@ -2872,12 +2872,16 @@ namespace Intents {
 		NoTasksFound = 1,
 	}
 
+	/// <summary>Enumerates the reasons why the requested call capability isn't supported by a start-call intent.</summary>
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INStartCallCallCapabilityUnsupportedReason : long {
+		/// <summary>Video calls aren't supported.</summary>
 		VideoCallUnsupported = 1,
+		/// <summary>The microphone isn't accessible.</summary>
 		MicrophoneNotAccessible,
+		/// <summary>The camera isn't accessible.</summary>
 		CameraNotAccessible,
 	}
 

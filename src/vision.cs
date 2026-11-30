@@ -779,31 +779,40 @@ namespace Vision {
 		RightAnkle,
 	}
 
+	/// <summary>Enumerates the groups of joints in a human body pose.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum VNHumanBodyPoseObservationJointsGroupName {
+		/// <summary>No group.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The joints of the face.</summary>
 		[Field ("VNHumanBodyPoseObservationJointsGroupNameFace")]
 		Face,
 
+		/// <summary>The joints of the torso.</summary>
 		[Field ("VNHumanBodyPoseObservationJointsGroupNameTorso")]
 		Torso,
 
+		/// <summary>The joints of the left arm.</summary>
 		[Field ("VNHumanBodyPoseObservationJointsGroupNameLeftArm")]
 		LeftArm,
 
+		/// <summary>The joints of the right arm.</summary>
 		[Field ("VNHumanBodyPoseObservationJointsGroupNameRightArm")]
 		RightArm,
 
+		/// <summary>The joints of the left leg.</summary>
 		[Field ("VNHumanBodyPoseObservationJointsGroupNameLeftLeg")]
 		LeftLeg,
 
+		/// <summary>The joints of the right leg.</summary>
 		[Field ("VNHumanBodyPoseObservationJointsGroupNameRightLeg")]
 		RightLeg,
 
+		/// <summary>All the joints.</summary>
 		[Field ("VNHumanBodyPoseObservationJointsGroupNameAll")]
 		All,
 	}

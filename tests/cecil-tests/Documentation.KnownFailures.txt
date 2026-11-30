@@ -6874,14 +6874,6 @@ F:Vision.VNErrorCode.TuriCore
 F:Vision.VNErrorCode.UnsupportedComputeDevice
 F:Vision.VNErrorCode.UnsupportedComputeStage
 F:Vision.VNErrorCode.UnsupportedRequest
-F:Vision.VNHumanBodyPoseObservationJointsGroupName.All
-F:Vision.VNHumanBodyPoseObservationJointsGroupName.Face
-F:Vision.VNHumanBodyPoseObservationJointsGroupName.LeftArm
-F:Vision.VNHumanBodyPoseObservationJointsGroupName.LeftLeg
-F:Vision.VNHumanBodyPoseObservationJointsGroupName.None
-F:Vision.VNHumanBodyPoseObservationJointsGroupName.RightArm
-F:Vision.VNHumanBodyPoseObservationJointsGroupName.RightLeg
-F:Vision.VNHumanBodyPoseObservationJointsGroupName.Torso
 F:Vision.VNHumanHandPoseObservationJointName.IndexDip
 F:Vision.VNHumanHandPoseObservationJointName.IndexMcp
 F:Vision.VNHumanHandPoseObservationJointName.IndexPip
@@ -58978,7 +58970,6 @@ T:Vision.VNGeometryUtils
 T:Vision.VNHomographicImageRegistrationRequestRevision
 T:Vision.VNHumanBodyPose3DObservation
 T:Vision.VNHumanBodyPoseObservation
-T:Vision.VNHumanBodyPoseObservationJointsGroupName
 T:Vision.VNHumanBodyRecognizedPoint3D
 T:Vision.VNHumanHandPoseObservation
 T:Vision.VNHumanHandPoseObservationJointName

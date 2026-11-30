@@ -4993,10 +4993,6 @@ F:NearbyInteraction.NINearbyObjectVerticalDirectionEstimate.AboveOrBelow
 F:NearbyInteraction.NINearbyObjectVerticalDirectionEstimate.Below
 F:NearbyInteraction.NINearbyObjectVerticalDirectionEstimate.Same
 F:NearbyInteraction.NINearbyObjectVerticalDirectionEstimate.Unknown
-F:Network.NWLinkQuality.Good
-F:Network.NWLinkQuality.Minimal
-F:Network.NWLinkQuality.Moderate
-F:Network.NWLinkQuality.Unknown
 F:NetworkExtension.NEAppPushManagerError.ConfigurationInvalid
 F:NetworkExtension.NEAppPushManagerError.ConfigurationNotLoaded
 F:NetworkExtension.NEAppPushManagerError.InactiveSession
@@ -57687,7 +57683,6 @@ T:Network.NWFramerInputDelegate
 T:Network.NWFramerMessage
 T:Network.NWFramerParseCompletionDelegate
 T:Network.NWIPMetadata
-T:Network.NWLinkQuality
 T:Network.NWMulticastGroup
 T:Network.NWMultiplexGroup
 T:Network.NWPrivacyContext

@@ -4214,9 +4214,6 @@ F:MediaExtension.MEFormatReaderParseAdditionalFragmentsStatus.SizeIncreased
 F:MessageUI.MFMailComposeControllerDeferredAction.AddMissingRecipients
 F:MessageUI.MFMailComposeControllerDeferredAction.AdjustInsertionPoint
 F:MessageUI.MFMailComposeControllerDeferredAction.None
-F:Metal.MTL4VisibilityOptions.Device
-F:Metal.MTL4VisibilityOptions.None
-F:Metal.MTL4VisibilityOptions.ResourceAlias
 F:Metal.MTLAccelerationStructureInstanceDescriptorType.Default
 F:Metal.MTLAccelerationStructureInstanceDescriptorType.Indirect
 F:Metal.MTLAccelerationStructureInstanceDescriptorType.IndirectMotion
@@ -56895,7 +56892,6 @@ T:Metal.MTL4SpecializedFunctionDescriptor
 T:Metal.MTL4StaticLinkingDescriptor
 T:Metal.MTL4StitchedFunctionDescriptor
 T:Metal.MTL4TileRenderPipelineDescriptor
-T:Metal.MTL4VisibilityOptions
 T:Metal.MTLAccelerationStructureBoundingBoxGeometryDescriptor
 T:Metal.MTLAccelerationStructureCurveGeometryDescriptor
 T:Metal.MTLAccelerationStructureDescriptor

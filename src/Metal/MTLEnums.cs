@@ -2605,12 +2605,16 @@ namespace Metal {
 		Precise = 1,
 	}
 
+	/// <summary>Enumerates the visibility of memory operations to other GPU work.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	[Flags]
 	public enum MTL4VisibilityOptions : ulong {
+		/// <summary>Memory operations aren't made visible outside the command.</summary>
 		None = 0,
+		/// <summary>Memory operations are made visible to the whole device.</summary>
 		Device = 1 << 0,
+		/// <summary>Memory operations are made visible to resources that alias the same memory.</summary>
 		ResourceAlias = 1 << 1,
 	}
 

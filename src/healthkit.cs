@@ -6207,26 +6207,45 @@ namespace HealthKit {
 		Satisfied,
 	}
 
+	/// <summary>Enumerates the areas of life a state of mind can be associated with.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum HKStateOfMindAssociation : long {
+		/// <summary>Community.</summary>
 		Community = 1,
+		/// <summary>Current events.</summary>
 		CurrentEvents,
+		/// <summary>Dating.</summary>
 		Dating,
+		/// <summary>Education.</summary>
 		Education,
+		/// <summary>Family.</summary>
 		Family,
+		/// <summary>Fitness.</summary>
 		Fitness,
+		/// <summary>Friends.</summary>
 		Friends,
+		/// <summary>Health.</summary>
 		Health,
+		/// <summary>Hobbies.</summary>
 		Hobbies,
+		/// <summary>Identity.</summary>
 		Identity,
+		/// <summary>Money.</summary>
 		Money,
+		/// <summary>A partner.</summary>
 		Partner,
+		/// <summary>Self-care.</summary>
 		SelfCare,
+		/// <summary>Spirituality.</summary>
 		Spirituality,
+		/// <summary>Tasks.</summary>
 		Tasks,
+		/// <summary>Travel.</summary>
 		Travel,
+		/// <summary>Work.</summary>
 		Work,
+		/// <summary>The weather.</summary>
 		Weather,
 	}
 

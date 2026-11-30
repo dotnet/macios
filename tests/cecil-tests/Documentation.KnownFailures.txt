@@ -3255,12 +3255,6 @@ F:HealthKit.HKWorkoutActivityType.SocialDance
 F:HealthKit.HKWorkoutActivityType.SwimBikeRun
 F:HealthKit.HKWorkoutActivityType.Transition
 F:HealthKit.HKWorkoutActivityType.UnderwaterDiving
-F:HealthKit.HKWorkoutSessionState.Ended
-F:HealthKit.HKWorkoutSessionState.NotStarted
-F:HealthKit.HKWorkoutSessionState.Paused
-F:HealthKit.HKWorkoutSessionState.Prepared
-F:HealthKit.HKWorkoutSessionState.Running
-F:HealthKit.HKWorkoutSessionState.Stopped
 F:HealthKit.HKWorkoutSessionType.Mirrored
 F:HealthKit.HKWorkoutSessionType.Primary
 F:HomeKit.HMAccessoryCategoryType.AirPort
@@ -55783,7 +55777,6 @@ T:HealthKit.HKWorkoutRouteBuilderDataHandler
 T:HealthKit.HKWorkoutRouteQuery
 T:HealthKit.HKWorkoutRouteQueryDataHandler
 T:HealthKit.HKWorkoutSession
-T:HealthKit.HKWorkoutSessionState
 T:HealthKit.HKWorkoutSessionType
 T:HealthKit.HKWorkoutSwimmingLocationType
 T:HomeKit.HMAccessControl

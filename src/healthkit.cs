@@ -78,17 +78,24 @@ namespace HealthKit {
 		Outdoor,
 	}
 
+	/// <summary>Enumerates the states of a workout session.</summary>
 	[iOS (17, 0)]
 	[MacCatalyst (17, 0)]
 	[Native]
 	public enum HKWorkoutSessionState : long {
+		/// <summary>The session hasn't started.</summary>
 		NotStarted = 1,
+		/// <summary>The session is running.</summary>
 		Running,
+		/// <summary>The session has ended.</summary>
 		Ended,
+		/// <summary>The session is paused.</summary>
 		[NoMacCatalyst]
 		Paused,
+		/// <summary>The session is prepared and ready to start.</summary>
 		[NoMacCatalyst]
 		Prepared,
+		/// <summary>The session is stopped.</summary>
 		[NoMacCatalyst]
 		Stopped,
 	}

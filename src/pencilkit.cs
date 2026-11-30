@@ -115,7 +115,7 @@ namespace PencilKit {
 		/// <summary>The version with the reed pen.</summary>
 		[iOS (26, 0), Mac (26, 0), MacCatalyst (26, 0)]
 		Version4 = 4,
-		/// <summary>The version that follows <see cref="PKContentVersion.Version4" />.</summary>
+		/// <summary>The version that follows <see cref="PKContentVersion.Version4" />, for content created on iOS 27 and later.</summary>
 		[iOS (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 		Version5 = 5,
 	}

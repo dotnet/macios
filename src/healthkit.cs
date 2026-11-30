@@ -6595,7 +6595,7 @@ namespace HealthKit {
 		Taken,
 		/// <summary>The user skipped the dose.</summary>
 		Skipped,
-		/// <summary>The dose wasn't logged.</summary>
+		/// <summary>The user undid a status they logged earlier.</summary>
 		NotLogged,
 	}
 

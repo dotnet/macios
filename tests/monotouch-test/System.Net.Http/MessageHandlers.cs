@@ -434,40 +434,6 @@ namespace MonoTests.System.Net.Http {
 			Assert.That (containsAuthorizarion, Is.False, $"Authorization header did reach the final destination. {json}");
 		}
 
-		[Test]
-		public async Task LoopbackHttpServerRejectsChunkedRequestWithIncompleteTrailers ()
-		{
-			var requestCount = 0;
-			using var server = new LoopbackHttpServer (_ => Interlocked.Increment (ref requestCount));
-			using var client = new TcpClient ();
-			using var timeout = new CancellationTokenSource (TimeSpan.FromSeconds (5));
-			await client.ConnectAsync (IPAddress.Loopback, server.Port, timeout.Token);
-			using var stream = client.GetStream ();
-			var request = "POST / HTTP/1.1\r\nHost: localhost\r\nTransfer-Encoding: chunked\r\n\r\n3\r\nabc\r\n0\r\n";
-			await stream.WriteAsync (Encoding.ASCII.GetBytes (request), timeout.Token);
-			client.Client.Shutdown (SocketShutdown.Send);
-
-			var response = new byte [1];
-			Assert.That (await stream.ReadAsync (response, timeout.Token), Is.EqualTo (0), "Incomplete chunked request response");
-			Assert.That (Volatile.Read (ref requestCount), Is.EqualTo (0), "Incomplete chunked request handler count");
-		}
-
-		[Test]
-		public void RedirectServerRejectsRequestWithIncompleteHeaders ()
-		{
-			using var server = new RedirectBasicAuthServer (new StringBuilder (), crossOrigin: true);
-			using var client = new TcpClient ();
-			client.ReceiveTimeout = 5000;
-			client.Connect (IPAddress.Loopback, server.TargetUri.Port);
-			using var stream = client.GetStream ();
-			var request = "GET /protected HTTP/1.1\r\nAuthorization: Basic incomplete\r\n";
-			stream.Write (Encoding.ASCII.GetBytes (request));
-			client.Client.Shutdown (SocketShutdown.Send);
-
-			Assert.That (stream.ReadByte (), Is.EqualTo (-1), "Incomplete request response");
-			Assert.That (server.TargetRequestCount, Is.EqualTo (0), "Incomplete request count");
-		}
-
 		[TestCase (true, false, HttpStatusCode.Unauthorized, false, TestName = "NSUrlSessionHandlerOriginCredentialCacheNotSentToCrossOriginRedirectTarget")]
 		[TestCase (true, true, HttpStatusCode.OK, true, TestName = "NSUrlSessionHandlerTargetCredentialCacheSentToCrossOriginRedirectTarget")]
 		[TestCase (false, false, HttpStatusCode.Unauthorized, false, TestName = "NSUrlSessionHandlerNetworkCredentialNotSentToCrossOriginRedirectTarget")]

@@ -2449,13 +2449,19 @@ namespace AVFoundation {
 		Passthrough = 42,
 	}
 
+	/// <summary>Enumerates the dynamic range control configurations for audio.</summary>
 	[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum AVAudioDynamicRangeControlConfiguration : long {
+		/// <summary>No dynamic range control.</summary>
 		None = 0,
+		/// <summary>Dynamic range control tuned for music.</summary>
 		Music = 1,
+		/// <summary>Dynamic range control tuned for speech.</summary>
 		Speech = 2,
+		/// <summary>Dynamic range control tuned for movies.</summary>
 		Movie = 3,
+		/// <summary>Dynamic range control tuned for captured audio.</summary>
 		Capture = 4,
 	}
 

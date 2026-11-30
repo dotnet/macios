@@ -13,6 +13,7 @@ namespace Xamarin.Tests {
 		// and the asset pack directory name is "<bundle identifier>.<tags>.assetpack".
 		const string assetPackName = "com.xamarin.appwithondemandresources.MusicTag.assetpack";
 
+		[Category ("RemoteWindowsInclusive")]
 		[TestCase (ApplePlatform.iOS, "ios-arm64", "AppStore")]
 		[TestCase (ApplePlatform.iOS, "ios-arm64", "AdHoc")]
 		[TestCase (ApplePlatform.TVOS, "tvos-arm64", "AppStore")]

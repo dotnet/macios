@@ -29,10 +29,13 @@ using UIWindowScene = System.Object;
 
 namespace ScreenCaptureKit {
 
+	/// <summary>Enumerates the display a screenshot is meant to be shown on.</summary>
 	[NoiOS, NoTV, Mac (26, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum SCScreenshotDisplayIntent : long {
+		/// <summary>The screenshot is meant for a canonical reference display.</summary>
 		Canonical,
+		/// <summary>The screenshot is meant for the local display.</summary>
 		Local,
 	}
 

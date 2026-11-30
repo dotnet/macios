@@ -4738,8 +4738,6 @@ F:SafetyKit.SAErrorCode.InvalidArgument
 F:SafetyKit.SAErrorCode.NotAllowed
 F:SafetyKit.SAErrorCode.NotAuthorized
 F:SafetyKit.SAErrorCode.OperationFailed
-F:ScreenCaptureKit.SCScreenshotDisplayIntent.Canonical
-F:ScreenCaptureKit.SCScreenshotDisplayIntent.Local
 F:ScreenCaptureKit.SCScreenshotDynamicRange.Hdr
 F:ScreenCaptureKit.SCScreenshotDynamicRange.Sdr
 F:ScreenCaptureKit.SCScreenshotDynamicRange.SdrAndHdr
@@ -57100,7 +57098,6 @@ T:ScreenCaptureKit.SCRecordingOutput
 T:ScreenCaptureKit.SCRecordingOutputConfiguration
 T:ScreenCaptureKit.SCRunningApplication
 T:ScreenCaptureKit.SCScreenshotConfiguration
-T:ScreenCaptureKit.SCScreenshotDisplayIntent
 T:ScreenCaptureKit.SCScreenshotDynamicRange
 T:ScreenCaptureKit.SCScreenshotManager
 T:ScreenCaptureKit.SCScreenshotManagerCaptureImageCallback

@@ -264,27 +264,45 @@ namespace SensorKit {
 		Gym,
 	}
 
+	/// <summary>Enumerates the types of notification events.</summary>
 	[NoTV, NoMac]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	enum SRNotificationEvent : long {
+		/// <summary>The event is unknown.</summary>
 		Unknown,
+		/// <summary>The notification was received.</summary>
 		Received,
+		/// <summary>The user performed the default action.</summary>
 		DefaultAction,
+		/// <summary>The user performed a supplementary action.</summary>
 		SupplementaryAction,
+		/// <summary>The user cleared the notification.</summary>
 		Clear,
+		/// <summary>The user cleared all notifications in Notification Center.</summary>
 		NotificationCenterClearAll,
+		/// <summary>The notification was removed.</summary>
 		Removed,
+		/// <summary>The notification was hidden.</summary>
 		Hide,
+		/// <summary>The user performed a long look at the notification.</summary>
 		LongLook,
+		/// <summary>The notification was silenced.</summary>
 		Silence,
+		/// <summary>The notification launched the app.</summary>
 		AppLaunch,
+		/// <summary>The notification expired.</summary>
 		Expired,
+		/// <summary>The user pulled down the notification banner.</summary>
 		BannerPulldown,
+		/// <summary>Multiple taps were coalesced into one.</summary>
 		TapCoalesce,
+		/// <summary>The notification was removed as a duplicate.</summary>
 		Deduped,
+		/// <summary>The device was activated.</summary>
 		DeviceActivated,
+		/// <summary>The device was unlocked.</summary>
 		DeviceUnlocked,
 	}
 

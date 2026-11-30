@@ -4229,9 +4229,6 @@ F:Metal.MTLBlendFactor.Source1Alpha
 F:Metal.MTLBlendFactor.Source1Color
 F:Metal.MTLBlendFactor.Unspecialized
 F:Metal.MTLBlendOperation.Unspecialized
-F:Metal.MTLCaptureError.AlreadyCapturing
-F:Metal.MTLCaptureError.InvalidDescriptor
-F:Metal.MTLCaptureError.NotSupported
 F:Metal.MTLColorWriteMask.Unspecialized
 F:Metal.MTLCommandBufferError.StackOverflow
 F:Metal.MTLCommandBufferErrorOption.EncoderExecutionStatus
@@ -56874,7 +56871,6 @@ T:Metal.MTLBlitPassSampleBufferAttachmentDescriptorArray
 T:Metal.MTLBufferLayoutDescriptor
 T:Metal.MTLBufferLayoutDescriptorArray
 T:Metal.MTLCaptureDescriptor
-T:Metal.MTLCaptureError
 T:Metal.MTLCommandBufferDescriptor
 T:Metal.MTLCommandBufferErrorOption
 T:Metal.MTLCommandEncoderErrorState

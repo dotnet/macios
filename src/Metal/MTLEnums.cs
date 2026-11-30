@@ -2004,12 +2004,16 @@ namespace Metal {
 		Tracked = 2,
 	}
 
+	/// <summary>Enumerates the errors that can occur when starting a GPU capture.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	[ErrorDomain ("MTLCaptureErrorDomain")]
 	public enum MTLCaptureError : long {
+		/// <summary>The requested capture destination isn't supported.</summary>
 		NotSupported = 1,
+		/// <summary>A capture is already in progress.</summary>
 		AlreadyCapturing,
+		/// <summary>The capture descriptor is invalid.</summary>
 		InvalidDescriptor,
 	}
 

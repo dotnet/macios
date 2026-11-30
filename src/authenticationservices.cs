@@ -747,10 +747,13 @@ namespace AuthenticationServices {
 		Preferred,
 	}
 
+	/// <summary>Enumerates the large blob operations of an assertion request.</summary>
 	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum ASAuthorizationPublicKeyCredentialLargeBlobAssertionOperation : long {
+		/// <summary>Reads the large blob.</summary>
 		Read,
+		/// <summary>Writes the large blob.</summary>
 		Write,
 	}
 

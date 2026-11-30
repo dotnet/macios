@@ -6070,12 +6070,6 @@ F:UIKit.UILayoutPriority.DragThatCanResizeScene
 F:UIKit.UILayoutPriority.SceneSizeStayPut
 F:UIKit.UIModalPresentationStyle.Automatic
 F:UIKit.UINavigationItemLargeTitleDisplayMode.Inline
-F:UIKit.UINavigationItemSearchBarPlacement.Automatic
-F:UIKit.UINavigationItemSearchBarPlacement.Inline
-F:UIKit.UINavigationItemSearchBarPlacement.Integrated
-F:UIKit.UINavigationItemSearchBarPlacement.IntegratedButton
-F:UIKit.UINavigationItemSearchBarPlacement.IntegratedCentered
-F:UIKit.UINavigationItemSearchBarPlacement.Stacked
 F:UIKit.UINavigationItemStyle.Browser
 F:UIKit.UINavigationItemStyle.Editor
 F:UIKit.UINavigationItemStyle.Navigator
@@ -58217,7 +58211,6 @@ T:UIKit.UINavigationBar
 T:UIKit.UINavigationBarAppearance
 T:UIKit.UINavigationController
 T:UIKit.UINavigationItem
-T:UIKit.UINavigationItemSearchBarPlacement
 T:UIKit.UINavigationItemStyle
 T:UIKit.UINib
 T:UIKit.UIOpenUrlContext

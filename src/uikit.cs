@@ -4205,16 +4205,23 @@ namespace UIKit {
 		Content,
 	}
 
+	/// <summary>Enumerates where the search bar of a navigation item is placed.</summary>
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UINavigationItemSearchBarPlacement : long {
+		/// <summary>The system picks the placement.</summary>
 		Automatic,
+		/// <summary>The search bar is placed inline in the navigation bar.</summary>
 		Inline,
+		/// <summary>The search bar is stacked below the title.</summary>
 		Stacked,
+		/// <summary>The search bar is integrated into the bar and centered.</summary>
 		[iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		IntegratedCentered = 3,
+		/// <summary>The search bar is integrated into the bar as a button.</summary>
 		[iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		IntegratedButton = 4,
+		/// <summary>The search bar is integrated into the bar. This is an alias for <see cref="UINavigationItemSearchBarPlacement.Inline"/>.</summary>
 		[iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		Integrated = Inline,
 	}

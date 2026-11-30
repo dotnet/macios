@@ -6068,10 +6068,6 @@ F:UIKit.UIImpactFeedbackStyle.Soft
 F:UIKit.UILayoutPriority.DragThatCannotResizeScene
 F:UIKit.UILayoutPriority.DragThatCanResizeScene
 F:UIKit.UILayoutPriority.SceneSizeStayPut
-F:UIKit.UIMenuOptions.Destructive
-F:UIKit.UIMenuOptions.DisplayAsPalette
-F:UIKit.UIMenuOptions.DisplayInline
-F:UIKit.UIMenuOptions.SingleSelection
 F:UIKit.UIMenuSystemElementGroupPreference.Automatic
 F:UIKit.UIMenuSystemElementGroupPreference.Included
 F:UIKit.UIMenuSystemElementGroupPreference.Removed
@@ -58232,7 +58228,6 @@ T:UIKit.UIMenuElement
 T:UIKit.UIMenuElementHighlightStateUpdateHandler
 T:UIKit.UIMenuElementProviderCompletion
 T:UIKit.UIMenuElementProviderCreateHandler
-T:UIKit.UIMenuOptions
 T:UIKit.UIMenuSystem
 T:UIKit.UIMenuSystemElementGroupPreference
 T:UIKit.UIMenuSystemFindElementGroupConfiguration

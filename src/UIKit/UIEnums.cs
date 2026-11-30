@@ -3818,14 +3818,19 @@ namespace UIKit {
 		KeepsMenuPresented = 1uL << 3,
 	}
 
+	/// <summary>Enumerates the options of a menu.</summary>
 	[Flags]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIMenuOptions : ulong {
+		/// <summary>The menu's children are shown inline in the parent menu.</summary>
 		DisplayInline = 1uL << 0,
+		/// <summary>The menu is destructive.</summary>
 		Destructive = 1uL << 1,
+		/// <summary>At most one of the menu's children can be selected at a time.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		SingleSelection = 1uL << 5,
+		/// <summary>The menu is shown as a palette.</summary>
 		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 		DisplayAsPalette = 1uL << 7,
 	}

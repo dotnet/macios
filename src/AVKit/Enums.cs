@@ -73,12 +73,16 @@ namespace AVKit {
 		LanguageMismatch,
 	}
 
+	/// <summary>Enumerates the contents of the legible media options menu.</summary>
 	[Flags]
 	[NoTV, Mac (26, 4), iOS (26, 4), MacCatalyst (26, 4)]
 	[Native]
 	public enum AVLegibleMediaOptionsMenuContents : long {
+		/// <summary>The legible media options, such as subtitles and captions.</summary>
 		Legible = 1L << 0,
+		/// <summary>The option to change the appearance of captions.</summary>
 		CaptionAppearance = 1L << 1,
+		/// <summary>All the contents.</summary>
 		All = Legible | CaptionAppearance,
 	}
 

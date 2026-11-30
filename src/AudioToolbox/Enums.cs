@@ -11,12 +11,16 @@ namespace AudioToolbox {
 		UserInterfaceParameter = (1u << 3),
 	}
 
+	/// <summary>Enumerates the output types of a spatial mixer audio unit.</summary>
 	[TV (14, 0)]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	public enum AUSpatialMixerOutputType : uint {
+		/// <summary>Render for headphones.</summary>
 		Headphones = 1,
+		/// <summary>Render for the device's built-in speakers.</summary>
 		BuiltInSpeakers = 2,
+		/// <summary>Render for external speakers.</summary>
 		ExternalSpeakers = 3,
 	}
 

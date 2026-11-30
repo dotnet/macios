@@ -3320,9 +3320,6 @@ F:LocalAuthentication.LAStatus.BiometryNotPaired
 F:LocalAuthentication.LAStatus.CompanionNotAvailable
 F:LocalAuthentication.LAStatus.InvalidDimension
 F:LocalAuthentication.LAStatus.WatchNotAvailable
-F:MailKit.MEComposeSessionErrorCode.Body
-F:MailKit.MEComposeSessionErrorCode.Headers
-F:MailKit.MEComposeSessionErrorCode.Recipients
 F:MailKit.MEComposeUserAction.Forward
 F:MailKit.MEComposeUserAction.NewMessage
 F:MailKit.MEComposeUserAction.Reply
@@ -55419,7 +55416,6 @@ T:LocalAuthenticationEmbeddedUI.LAAuthenticationView
 T:MailKit.MEAddressAnnotation
 T:MailKit.MEComposeContext
 T:MailKit.MEComposeSession
-T:MailKit.MEComposeSessionErrorCode
 T:MailKit.MEComposeUserAction
 T:MailKit.MEDecodedMessage
 T:MailKit.MEDecodedMessageBanner

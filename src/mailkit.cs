@@ -3,12 +3,16 @@ using AVFoundation;
 using AppKit;
 
 namespace MailKit {
+	/// <summary>Enumerates the errors of a compose session.</summary>
 	[NoTV, NoiOS, NoMacCatalyst]
 	[Native]
 	[ErrorDomain ("MEComposeSessionErrorDomain")]
 	public enum MEComposeSessionErrorCode : long {
+		/// <summary>The recipients are invalid.</summary>
 		Recipients = 0,
+		/// <summary>The headers are invalid.</summary>
 		Headers = 1,
+		/// <summary>The body is invalid.</summary>
 		Body = 2,
 	}
 

@@ -2517,13 +2517,16 @@ namespace Metal {
 		Error = 1,
 	}
 
+	/// <summary>Enumerates the errors that can occur with Metal I/O.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	[ErrorDomain ("MTLIOErrorDomain")]
 	[UnsupportedSimulator ("ios")]
 	[UnsupportedSimulator ("tvos")]
 	public enum MTLIOError : long {
+		/// <summary>The URL is invalid.</summary>
 		UrlInvalid = 1,
+		/// <summary>An internal error occurred.</summary>
 		Internal = 2,
 	}
 

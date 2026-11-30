@@ -2332,13 +2332,13 @@ namespace AVFoundation {
 	[TV (17, 2), Mac (14, 2), iOS (17, 2), MacCatalyst (17, 2)]
 	[Native]
 	public enum AVAudioSessionRenderingMode : long {
-		/// <summary>Rendering mode isn't applicable.</summary>
+		/// <summary>The default mode when no asset is loaded or playing.</summary>
 		NotApplicable = 0,
 		/// <summary>Mono or stereo audio.</summary>
 		MonoStereo = 1,
 		/// <summary>Surround audio.</summary>
 		Surround = 2,
-		/// <summary>Spatial audio.</summary>
+		/// <summary>Fallback mode when the content is a Dolby variant but the hardware can't play it.</summary>
 		SpatialAudio = 3,
 		/// <summary>Dolby Audio.</summary>
 		DolbyAudio = 4,

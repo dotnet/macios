@@ -20123,7 +20123,7 @@ namespace AVFoundation {
 		SmudgeNotDetected = 1,
 		/// <summary>The lens is smudged.</summary>
 		Smudged = 2,
-		/// <summary>The status couldn't be determined.</summary>
+		/// <summary>The detection result hasn't settled yet, for example because of excessive camera movement.</summary>
 		Unknown = 3,
 	}
 

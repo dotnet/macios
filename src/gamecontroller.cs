@@ -2440,15 +2440,21 @@ namespace GameController {
 	interface GCDirectionalGamepad {
 	}
 
+	/// <summary>Enumerates the modes of a DualSense adaptive trigger.</summary>
 	[TV (14, 5)]
 	[iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Native]
 	enum GCDualSenseAdaptiveTriggerMode : long {
+		/// <summary>The trigger has no resistance or effect.</summary>
 		Off = 0,
+		/// <summary>The trigger resists movement from a given position.</summary>
 		Feedback = 1,
+		/// <summary>The trigger simulates the click of a weapon trigger.</summary>
 		Weapon = 2,
+		/// <summary>The trigger vibrates.</summary>
 		Vibration = 3,
+		/// <summary>The trigger resists movement, with a resistance that increases between a start and an end position.</summary>
 		[TV (15, 4), iOS (15, 4), MacCatalyst (15, 4)]
 		SlopeFeedback = 4,
 	}

@@ -2702,11 +2702,6 @@ F:FSKit.FSVolumeOpenModes.Write
 F:GameController.GCAcceleration.X
 F:GameController.GCAcceleration.Y
 F:GameController.GCAcceleration.Z
-F:GameController.GCDualSenseAdaptiveTriggerMode.Feedback
-F:GameController.GCDualSenseAdaptiveTriggerMode.Off
-F:GameController.GCDualSenseAdaptiveTriggerMode.SlopeFeedback
-F:GameController.GCDualSenseAdaptiveTriggerMode.Vibration
-F:GameController.GCDualSenseAdaptiveTriggerMode.Weapon
 F:GameController.GCDualSenseAdaptiveTriggerPositionalAmplitudes.Values
 F:GameController.GCDualSenseAdaptiveTriggerPositionalResistiveStrengths.Values
 F:GameController.GCDualSenseAdaptiveTriggerStatus.FeedbackLoadApplied
@@ -55106,7 +55101,6 @@ T:GameController.GCDeviceHaptics
 T:GameController.GCDeviceLight
 T:GameController.GCDirectionalGamepad
 T:GameController.GCDualSenseAdaptiveTrigger
-T:GameController.GCDualSenseAdaptiveTriggerMode
 T:GameController.GCDualSenseAdaptiveTriggerPositionalAmplitudes
 T:GameController.GCDualSenseAdaptiveTriggerPositionalResistiveStrengths
 T:GameController.GCDualSenseAdaptiveTriggerStatus

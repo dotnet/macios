@@ -1135,11 +1135,15 @@ namespace BrowserEngineKit {
 		DescriptionList = 1uL << 11,
 	}
 
+	/// <summary>Enumerates the orientations of an accessibility element.</summary>
 	[TV (27, 0), Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum BEAccessibilityOrientation : long {
+		/// <summary>The orientation is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The element is oriented vertically.</summary>
 		Vertical,
+		/// <summary>The element is oriented horizontally.</summary>
 		Horizontal,
 	}
 

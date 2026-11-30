@@ -1243,9 +1243,6 @@ F:BackgroundAssets.BAErrorCode.SessionDownloadDisallowedByDomain
 F:BackgroundAssets.BAErrorCode.SessionDownloadNotPermittedBeforeAppLaunch
 F:BackgroundAssets.BAManagedErrorCode.AssetPackNotFound
 F:BackgroundAssets.BAManagedErrorCode.FileNotFound
-F:BrowserEngineKit.BEAccessibilityOrientation.Horizontal
-F:BrowserEngineKit.BEAccessibilityOrientation.Unknown
-F:BrowserEngineKit.BEAccessibilityOrientation.Vertical
 F:BrowserEngineKit.BEAccessibilityPressedState.False
 F:BrowserEngineKit.BEAccessibilityPressedState.Mixed
 F:BrowserEngineKit.BEAccessibilityPressedState.True
@@ -53667,7 +53664,6 @@ T:BackgroundTasks.BGTaskRequest
 T:BackgroundTasks.BGTaskScheduler
 T:BackgroundTasks.BGTaskSchedulerSubmitCompletionHandler
 T:BrowserEngineCore.BEAudioSession
-T:BrowserEngineKit.BEAccessibilityOrientation
 T:BrowserEngineKit.BEAccessibilityPressedState
 T:BrowserEngineKit.BEAccessibilityRemoteElement
 T:BrowserEngineKit.BEAccessibilityRemoteHostElement

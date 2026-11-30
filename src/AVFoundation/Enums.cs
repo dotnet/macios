@@ -2313,44 +2313,80 @@ namespace AVFoundation {
 		DolbyAtmos = 5,
 	}
 
+	/// <summary>Enumerates the MIDI control change message types.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	[NativeName ("AVMIDIControlChangeMessageType")]
 	public enum AVMidiControlChangeMessageType : long {
+		/// <summary>Selects a bank of sounds.</summary>
 		BankSelect = 0,
+		/// <summary>The modulation wheel.</summary>
 		ModWheel = 1,
+		/// <summary>The breath controller.</summary>
 		Breath = 2,
+		/// <summary>The foot controller.</summary>
 		Foot = 4,
+		/// <summary>The time it takes to glide between notes.</summary>
 		PortamentoTime = 5,
+		/// <summary>The data entry value, used with registered parameter numbers (RPN).</summary>
 		DataEntry = 6,
+		/// <summary>The channel volume.</summary>
 		Volume = 7,
+		/// <summary>The stereo balance.</summary>
 		Balance = 8,
+		/// <summary>The stereo pan position.</summary>
 		Pan = 10,
+		/// <summary>The expression controller, a secondary volume control.</summary>
 		Expression = 11,
+		/// <summary>The sustain pedal.</summary>
 		Sustain = 64,
+		/// <summary>Turns portamento (gliding between notes) on or off.</summary>
 		Portamento = 65,
+		/// <summary>The sostenuto pedal.</summary>
 		Sostenuto = 66,
+		/// <summary>The soft pedal.</summary>
 		Soft = 67,
+		/// <summary>The legato pedal.</summary>
 		LegatoPedal = 68,
+		/// <summary>The second hold pedal.</summary>
 		Hold2Pedal = 69,
+		/// <summary>The sound filter resonance.</summary>
 		FilterResonance = 71,
+		/// <summary>The sound release time.</summary>
 		ReleaseTime = 72,
+		/// <summary>The sound attack time.</summary>
 		AttackTime = 73,
+		/// <summary>The sound brightness.</summary>
 		Brightness = 74,
+		/// <summary>The sound decay time.</summary>
 		DecayTime = 75,
+		/// <summary>The vibrato rate.</summary>
 		VibratoRate = 76,
+		/// <summary>The vibrato depth.</summary>
 		VibratoDepth = 77,
+		/// <summary>The vibrato delay.</summary>
 		VibratoDelay = 78,
+		/// <summary>The reverb send level.</summary>
 		ReverbLevel = 91,
+		/// <summary>The chorus send level.</summary>
 		ChorusLevel = 93,
+		/// <summary>The least significant byte of the registered parameter number (RPN).</summary>
 		RpnLsb = 100,
+		/// <summary>The most significant byte of the registered parameter number (RPN).</summary>
 		RpnMsb = 101,
+		/// <summary>Silences all sounds on the channel immediately.</summary>
 		AllSoundOff = 120,
+		/// <summary>Resets all controllers to their default values.</summary>
 		ResetAllControllers = 121,
+		/// <summary>Turns off all notes that are currently on.</summary>
 		AllNotesOff = 123,
+		/// <summary>Turns omni mode off.</summary>
 		OmniModeOff = 124,
+		/// <summary>Turns omni mode on.</summary>
 		OmniModeOn = 125,
+		/// <summary>Turns mono mode on.</summary>
 		MonoModeOn = 126,
+		/// <summary>Turns mono mode off (polyphonic mode).</summary>
 		MonoModeOff = 127,
 	}
 

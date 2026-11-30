@@ -3592,8 +3592,6 @@ F:MailKit.MEMessageState.Received
 F:MailKit.MEMessageState.Sending
 F:MapKit.MKAnnotationViewCollisionMode.None
 F:MapKit.MKErrorCode.DecodingFailed
-F:MapKit.MKMapElevationStyle.Flat
-F:MapKit.MKMapElevationStyle.Realistic
 F:MapKit.MKMapFeatureOptions.PhysicalFeatures
 F:MapKit.MKMapFeatureOptions.PointsOfInterest
 F:MapKit.MKMapFeatureOptions.Territories
@@ -55882,7 +55880,6 @@ T:MapKit.MKMapCamera
 T:MapKit.MKMapCameraBoundary
 T:MapKit.MKMapCameraZoomRange
 T:MapKit.MKMapConfiguration
-T:MapKit.MKMapElevationStyle
 T:MapKit.MKMapFeatureAnnotation
 T:MapKit.MKMapFeatureOptions
 T:MapKit.MKMapFeatureType

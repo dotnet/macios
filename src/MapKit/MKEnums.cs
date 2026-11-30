@@ -287,10 +287,13 @@ namespace MapKit {
 		BottomTrailing,
 	}
 
+	/// <summary>Enumerates the elevation styles of a map.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	public enum MKMapElevationStyle : long {
+		/// <summary>A flat map.</summary>
 		Flat = 0,
+		/// <summary>A map with realistic elevation.</summary>
 		Realistic,
 	}
 

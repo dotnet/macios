@@ -38559,18 +38559,23 @@ namespace UIKit {
 		Natural = 16,
 	}
 
+	/// <summary>Enumerates the text list styles a text formatting view controller offers.</summary>
 	[Flags]
 	[NoTV, NoMacCatalyst, iOS (18, 0)]
 	enum UITextFormattingViewControllerTextList {
+		/// <summary>A list with disc markers.</summary>
 		[Field ("UITextFormattingViewControllerTextListDisc")]
 		Disc = 1,
 
+		/// <summary>A list with hyphen markers.</summary>
 		[Field ("UITextFormattingViewControllerTextListHyphen")]
 		Hyphen = 2,
 
+		/// <summary>A list with decimal numbers.</summary>
 		[Field ("UITextFormattingViewControllerTextListDecimal")]
 		Decimal = 4,
 
+		/// <summary>Another list style.</summary>
 		[Field ("UITextFormattingViewControllerTextListOther")]
 		Other = 8,
 	}

@@ -242,12 +242,16 @@ namespace MapKit {
 		PhysicalFeature = 1 << 3,
 	}
 
+	/// <summary>Enumerates the types of results a local search can return. Values can be combined.</summary>
 	[Flags]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MKLocalSearchResultType : ulong {
+		/// <summary>Addresses.</summary>
 		Address = 1 << 0,
+		/// <summary>Points of interest.</summary>
 		PointOfInterest = 1 << 1,
+		/// <summary>Physical features, such as mountains or lakes.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		PhysicalFeature = 1 << 2,
 	}

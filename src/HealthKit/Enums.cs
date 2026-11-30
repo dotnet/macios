@@ -925,10 +925,12 @@ namespace HealthKit {
 		Unrecognized = 100,
 	}
 
+	/// <summary>Enumerates the leads of an electrocardiogram.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HKElectrocardiogramLead : long {
+		/// <summary>The lead recorded by an Apple Watch, which is similar to lead I.</summary>
 		AppleWatchSimilarToLeadI = 1,
 	}
 

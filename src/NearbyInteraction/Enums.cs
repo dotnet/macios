@@ -79,11 +79,15 @@ namespace NearbyInteraction {
 		AboveOrBelow = 4,
 	}
 
+	/// <summary>Enumerates the motion states of a nearby object.</summary>
 	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NIMotionActivityState : long {
+		/// <summary>The state is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The object is stationary.</summary>
 		Stationary = 1,
+		/// <summary>The object is moving.</summary>
 		Moving = 2,
 	}
 }

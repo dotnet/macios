@@ -4209,9 +4209,6 @@ F:NaturalLanguage.NLTaggerAssetsResult.Available
 F:NaturalLanguage.NLTaggerAssetsResult.Error
 F:NaturalLanguage.NLTaggerAssetsResult.NotAvailable
 F:NaturalLanguage.NLTagScheme.SentimentScore
-F:NearbyInteraction.NIMotionActivityState.Moving
-F:NearbyInteraction.NIMotionActivityState.Stationary
-F:NearbyInteraction.NIMotionActivityState.Unknown
 F:NearbyInteraction.NINearbyObjectRemovalReason.PeerEnded
 F:NearbyInteraction.NINearbyObjectRemovalReason.Timeout
 F:NearbyInteraction.NINearbyObjectVerticalDirectionEstimate.Above
@@ -56392,7 +56389,6 @@ T:NearbyInteraction.NIDiscoveryToken
 T:NearbyInteraction.NIDlTdoaConfiguration
 T:NearbyInteraction.NIDlTdoaMeasurement
 T:NearbyInteraction.NIDlTdoaMeasurementFloorElevation
-T:NearbyInteraction.NIMotionActivityState
 T:NearbyInteraction.NINearbyAccessoryConfiguration
 T:NearbyInteraction.NINearbyObject
 T:NearbyInteraction.NINearbyObjectRemovalReason

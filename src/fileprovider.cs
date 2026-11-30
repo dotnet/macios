@@ -1422,17 +1422,26 @@ namespace FileProvider {
 		NSComparisonResult Compare (NSFileProviderDomainVersion otherVersion);
 	}
 
+	/// <summary>Enumerates the types of testing operations.</summary>
 	[NoMacCatalyst]
 	[NoTV, iOS (16, 0)]
 	[Native]
 	public enum NSFileProviderTestingOperationType : long {
+		/// <summary>An ingestion.</summary>
 		Ingestion = 0,
+		/// <summary>A lookup.</summary>
 		Lookup = 1,
+		/// <summary>A creation.</summary>
 		Creation = 2,
+		/// <summary>A modification.</summary>
 		Modification = 3,
+		/// <summary>A deletion.</summary>
 		Deletion = 4,
+		/// <summary>A content fetch.</summary>
 		ContentFetch = 5,
+		/// <summary>An enumeration of children.</summary>
 		ChildrenEnumeration = 6,
+		/// <summary>A collision resolution.</summary>
 		CollisionResolution = 7,
 	}
 

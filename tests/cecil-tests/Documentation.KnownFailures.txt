@@ -1509,10 +1509,6 @@ F:CoreLocationUI.CLLocationButtonLabel.SendCurrentLocation
 F:CoreLocationUI.CLLocationButtonLabel.SendMyCurrentLocation
 F:CoreLocationUI.CLLocationButtonLabel.ShareCurrentLocation
 F:CoreLocationUI.CLLocationButtonLabel.ShareMyCurrentLocation
-F:CoreMedia.CMFormatDescriptionFieldDetail.SpatialFirstLineEarly
-F:CoreMedia.CMFormatDescriptionFieldDetail.SpatialFirstLineLate
-F:CoreMedia.CMFormatDescriptionFieldDetail.TemporalBottomFirst
-F:CoreMedia.CMFormatDescriptionFieldDetail.TemporalTopFirst
 F:CoreMedia.CMFormatDescriptionHeroEye.Left
 F:CoreMedia.CMFormatDescriptionHeroEye.Right
 F:CoreMedia.CMFormatDescriptionLogTransferFunction.AppleLog
@@ -54721,7 +54717,6 @@ T:CoreMedia.CMFormatDescriptionCleanAperture
 T:CoreMedia.CMFormatDescriptionCleanApertureKeys
 T:CoreMedia.CMFormatDescriptionExtensionKeys
 T:CoreMedia.CMFormatDescriptionExtensions
-T:CoreMedia.CMFormatDescriptionFieldDetail
 T:CoreMedia.CMFormatDescriptionHeroEye
 T:CoreMedia.CMFormatDescriptionLogTransferFunction
 T:CoreMedia.CMFormatDescriptionPixelAspectRatio

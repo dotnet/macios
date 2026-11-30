@@ -66,16 +66,21 @@ namespace CoreMedia {
 		NSNumber [] VerticalOffsetRational { get; }
 	}
 
+	/// <summary>Enumerates how the fields of interlaced video are stored and ordered.</summary>
 	enum CMFormatDescriptionFieldDetail {
+		/// <summary>Each field is stored in a separate frame, and the top field comes first in time.</summary>
 		[Field ("kCMFormatDescriptionFieldDetail_TemporalTopFirst")]
 		TemporalTopFirst,
 
+		/// <summary>Each field is stored in a separate frame, and the bottom field comes first in time.</summary>
 		[Field ("kCMFormatDescriptionFieldDetail_TemporalBottomFirst")]
 		TemporalBottomFirst,
 
+		/// <summary>Both fields are stored in a single frame, and the first line is earlier in time.</summary>
 		[Field ("kCMFormatDescriptionFieldDetail_SpatialFirstLineEarly")]
 		SpatialFirstLineEarly,
 
+		/// <summary>Both fields are stored in a single frame, and the first line is later in time.</summary>
 		[Field ("kCMFormatDescriptionFieldDetail_SpatialFirstLineLate")]
 		SpatialFirstLineLate,
 	}

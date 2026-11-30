@@ -3,11 +3,15 @@ using UIKit;
 
 namespace CoreLocationUI {
 
+	/// <summary>Enumerates the icons that a <see cref="CLLocationButton" /> can show.</summary>
 	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum CLLocationButtonIcon : long {
+		/// <summary>The button shows no icon.</summary>
 		None = 0,
+		/// <summary>The button shows a filled location arrow.</summary>
 		ArrowFilled,
+		/// <summary>The button shows an outlined location arrow.</summary>
 		ArrowOutline,
 	}
 

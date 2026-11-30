@@ -1889,9 +1889,6 @@ F:CoreLocation.CLMonitoringState.Unsatisfied
 F:CoreLocation.CLServiceSessionAuthorizationRequirement.Always
 F:CoreLocation.CLServiceSessionAuthorizationRequirement.None
 F:CoreLocation.CLServiceSessionAuthorizationRequirement.WhenInUse
-F:CoreLocationUI.CLLocationButtonIcon.ArrowFilled
-F:CoreLocationUI.CLLocationButtonIcon.ArrowOutline
-F:CoreLocationUI.CLLocationButtonIcon.None
 F:CoreLocationUI.CLLocationButtonLabel.CurrentLocation
 F:CoreLocationUI.CLLocationButtonLabel.None
 F:CoreLocationUI.CLLocationButtonLabel.SendCurrentLocation
@@ -55193,7 +55190,6 @@ T:CoreLocation.CLServiceSessionCreateHandler
 T:CoreLocation.CLServiceSessionDiagnostic
 T:CoreLocation.CLUpdate
 T:CoreLocationUI.CLLocationButton
-T:CoreLocationUI.CLLocationButtonIcon
 T:CoreLocationUI.CLLocationButtonLabel
 T:CoreMedia.CMAudioCodecType
 T:CoreMedia.CMCompressionPropertyCameraCalibration

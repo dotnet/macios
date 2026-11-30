@@ -3538,8 +3538,6 @@ F:IdentityLookup.ILMessageFilterSubAction.TransactionalPublicServices
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalReminders
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalRewards
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalWeather
-F:ImageCaptureCore.ICDeviceType.Camera
-F:ImageCaptureCore.ICDeviceType.Scanner
 F:ImageCaptureCore.ICExifOrientationType.Orientation1
 F:ImageCaptureCore.ICExifOrientationType.Orientation2
 F:ImageCaptureCore.ICExifOrientationType.Orientation3
@@ -55993,7 +55991,6 @@ T:ImageCaptureCore.ICDevice
 T:ImageCaptureCore.ICDeviceBrowser
 T:ImageCaptureCore.ICDeviceCapabilities
 T:ImageCaptureCore.ICDeviceLocationDescriptions
-T:ImageCaptureCore.ICDeviceType
 T:ImageCaptureCore.ICExifOrientationType
 T:ImageCaptureCore.ICReturnCode
 T:ImageCaptureCore.ICReturnCodeOffset

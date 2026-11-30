@@ -112,9 +112,12 @@ namespace ImageCaptureCore {
 		MultiErrorDictionary = -30000,
 	}
 
+	/// <summary>Enumerates the types of devices.</summary>
 	[Native]
 	public enum ICDeviceType : ulong {
+		/// <summary>A camera.</summary>
 		Camera = 1,
+		/// <summary>A scanner.</summary>
 		Scanner = 2,
 	}
 

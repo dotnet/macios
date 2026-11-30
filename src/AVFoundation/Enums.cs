@@ -2120,14 +2120,20 @@ namespace AVFoundation {
 		FourDigits = 4,
 	}
 
+	/// <summary>Enumerates how caption text is aligned.</summary>
 	[iOS (18, 0), MacCatalyst (18, 0)]
 	[NoTV]
 	[Native]
 	public enum AVCaptionTextAlignment : long {
+		/// <summary>Align to the start of the line.</summary>
 		Start = 0,
+		/// <summary>Align to the end of the line.</summary>
 		End = 1,
+		/// <summary>Center the text.</summary>
 		Center = 2,
+		/// <summary>Align to the left.</summary>
 		Left = 3,
+		/// <summary>Align to the right.</summary>
 		Right = 4,
 	}
 

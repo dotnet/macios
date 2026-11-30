@@ -807,11 +807,6 @@ F:AVFoundation.AVCaptionPoint.X
 F:AVFoundation.AVCaptionPoint.Y
 F:AVFoundation.AVCaptionSize.Height
 F:AVFoundation.AVCaptionSize.Width
-F:AVFoundation.AVCaptionTextAlignment.Center
-F:AVFoundation.AVCaptionTextAlignment.End
-F:AVFoundation.AVCaptionTextAlignment.Left
-F:AVFoundation.AVCaptionTextAlignment.Right
-F:AVFoundation.AVCaptionTextAlignment.Start
 F:AVFoundation.AVCaptionTextCombine.All
 F:AVFoundation.AVCaptionTextCombine.FourDigits
 F:AVFoundation.AVCaptionTextCombine.None
@@ -54062,7 +54057,6 @@ T:AVFoundation.AVCaptionRendererScene
 T:AVFoundation.AVCaptionRuby
 T:AVFoundation.AVCaptionSettings
 T:AVFoundation.AVCaptionSize
-T:AVFoundation.AVCaptionTextAlignment
 T:AVFoundation.AVCaptionTextCombine
 T:AVFoundation.AVCaptionUnitsType
 T:AVFoundation.AVCaptureAspectRatio

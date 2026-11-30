@@ -1138,13 +1138,17 @@ namespace FileProvider {
 		NSData BeforeFirstSyncComponent { get; }
 	}
 
+	/// <summary>Enumerates the options for creating an item.</summary>
 	[iOS (16, 0)]
 	[NoMacCatalyst]
 	[Native]
 	[Flags]
 	enum NSFileProviderCreateItemOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0,
+		/// <summary>The item may already exist.</summary>
 		MayAlreadyExist = 1,
+		/// <summary>A conflicting deletion occurred.</summary>
 		DeletionConflicted = 2,
 	}
 

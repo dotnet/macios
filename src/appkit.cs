@@ -81,16 +81,25 @@ namespace AppKit {
 	//	void DrawAtPoint (CGPoint atPoint, CGRect fromRect, NSCompositingOperation operation, float fractionDelta);
 	//}
 
+	/// <summary>Enumerates the edges and corners of a frame that a resize cursor can point at.</summary>
 	[Native]
 	[Mac (15, 0), MacCatalyst (18, 0)]
 	enum NSCursorFrameResizePosition : ulong {
+		/// <summary>The top edge.</summary>
 		Top = (1 << 0),
+		/// <summary>The left edge.</summary>
 		Left = (1 << 1),
+		/// <summary>The bottom edge.</summary>
 		Bottom = (1 << 2),
+		/// <summary>The right edge.</summary>
 		Right = (1 << 3),
+		/// <summary>The top-left corner.</summary>
 		TopLeft = (Top | Left),
+		/// <summary>The top-right corner.</summary>
 		TopRight = (Top | Right),
+		/// <summary>The bottom-left corner.</summary>
 		BottomLeft = (Bottom | Left),
+		/// <summary>The bottom-right corner.</summary>
 		BottomRight = (Bottom | Right),
 	}
 

@@ -1,6 +1,6 @@
 {
   "author": "Microsoft",
-  "name": "Zobrazení tvOS",
-  "description": "Zobrazení tvOS",
-  "symbols/namespace/description": "obor názvů pro vygenerovaný kód"
+  "name": "tvOS View",
+  "description": "A tvOS View",
+  "symbols/namespace/description": "namespace for the generated code"
 }

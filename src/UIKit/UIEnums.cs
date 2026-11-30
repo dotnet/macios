@@ -3791,11 +3791,15 @@ namespace UIKit {
 		Background,
 	}
 
+	/// <summary>Enumerates the states of a menu element.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIMenuElementState : long {
+		/// <summary>The element is off.</summary>
 		Off,
+		/// <summary>The element is on.</summary>
 		On,
+		/// <summary>The element is in a mixed state.</summary>
 		Mixed,
 	}
 

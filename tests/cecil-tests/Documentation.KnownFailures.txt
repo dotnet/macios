@@ -6068,9 +6068,6 @@ F:UIKit.UIImpactFeedbackStyle.Soft
 F:UIKit.UILayoutPriority.DragThatCannotResizeScene
 F:UIKit.UILayoutPriority.DragThatCanResizeScene
 F:UIKit.UILayoutPriority.SceneSizeStayPut
-F:UIKit.UIMenuElementState.Mixed
-F:UIKit.UIMenuElementState.Off
-F:UIKit.UIMenuElementState.On
 F:UIKit.UIMenuIdentifier.About
 F:UIKit.UIMenuIdentifier.Alignment
 F:UIKit.UIMenuIdentifier.Application
@@ -58286,7 +58283,6 @@ T:UIKit.UIMenuElement
 T:UIKit.UIMenuElementHighlightStateUpdateHandler
 T:UIKit.UIMenuElementProviderCompletion
 T:UIKit.UIMenuElementProviderCreateHandler
-T:UIKit.UIMenuElementState
 T:UIKit.UIMenuIdentifier
 T:UIKit.UIMenuOptions
 T:UIKit.UIMenuSystem

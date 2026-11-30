@@ -2874,33 +2874,52 @@ namespace Metal {
 		All = 0x7fffffffffffffffL,
 	}
 
+	/// <summary>Enumerates the data types of the elements in a tensor.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTLTensorDataType : long {
+		/// <summary>No data type.</summary>
 		None = (long) MTLDataType.None,
+		/// <summary>32-bit floating point.</summary>
 		Float32 = (long) MTLDataType.Float,
+		/// <summary>16-bit floating point.</summary>
 		Float16 = (long) MTLDataType.Half,
+		/// <summary>16-bit brain floating point.</summary>
 		BFloat16 = (long) MTLDataType.BFloat,
+		/// <summary>Signed 8-bit integer.</summary>
 		Int8 = (long) MTLDataType.Char,
+		/// <summary>Unsigned 8-bit integer.</summary>
 		UInt8 = (long) MTLDataType.UChar,
+		/// <summary>Signed 16-bit integer.</summary>
 		Int16 = (long) MTLDataType.Short,
+		/// <summary>Unsigned 16-bit integer.</summary>
 		UInt16 = (long) MTLDataType.UShort,
+		/// <summary>Signed 32-bit integer.</summary>
 		Int32 = (long) MTLDataType.Int,
+		/// <summary>Unsigned 32-bit integer.</summary>
 		UInt32 = (long) MTLDataType.UInt,
+		/// <summary>Signed 4-bit integer.</summary>
 		[iOS (26, 4), TV (26, 4), Mac (26, 4), MacCatalyst (26, 4)]
 		Int4 = 143,
+		/// <summary>Unsigned 4-bit integer.</summary>
 		[iOS (26, 4), TV (26, 4), Mac (26, 4), MacCatalyst (26, 4)]
 		UInt4 = 144,
+		/// <summary>Unsigned 8-bit floating point with 8 exponent bits and no mantissa bits.</summary>
 		[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 		MetalFloat8UE8M0 = 145,
+		/// <summary>Unsigned 2-bit integer.</summary>
 		[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 		UInt2 = 149,
+		/// <summary>Signed 2-bit integer.</summary>
 		[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 		Int2 = 150,
+		/// <summary>8-bit floating point with 5 exponent bits and 2 mantissa bits.</summary>
 		[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 		MetalFloat8E5M2 = 141,
+		/// <summary>8-bit floating point with 4 exponent bits and 3 mantissa bits.</summary>
 		[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 		MetalFloat8E4M3 = 142,
+		/// <summary>4-bit floating point with 2 exponent bits and 1 mantissa bit.</summary>
 		[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 		MetalFloat4E2M1 = 148,
 	}

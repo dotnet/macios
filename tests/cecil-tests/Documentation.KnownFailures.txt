@@ -3986,12 +3986,6 @@ F:ObjCRuntime.Dlfcn.Mode.Now
 F:ObjCRuntime.NativeHandle.Zero
 F:ObjCRuntime.NMath.E
 F:ObjCRuntime.NMath.PI
-F:OSLog.OSLogMessageComponentArgumentCategory.Data
-F:OSLog.OSLogMessageComponentArgumentCategory.Double
-F:OSLog.OSLogMessageComponentArgumentCategory.Int64
-F:OSLog.OSLogMessageComponentArgumentCategory.String
-F:OSLog.OSLogMessageComponentArgumentCategory.UInt64
-F:OSLog.OSLogMessageComponentArgumentCategory.Undefined
 F:OSLog.OSLogStoreScope.CurrentProcessIdentifier
 F:PassKit.PKAddIdentityDocumentType.IdCard
 F:PassKit.PKAddIdentityDocumentType.Mdl
@@ -56398,7 +56392,6 @@ T:OSLog.OSLogEntryLog
 T:OSLog.OSLogEntrySignpost
 T:OSLog.OSLogEnumerator
 T:OSLog.OSLogMessageComponent
-T:OSLog.OSLogMessageComponentArgumentCategory
 T:OSLog.OSLogPosition
 T:OSLog.OSLogStore
 T:OSLog.OSLogStoreScope

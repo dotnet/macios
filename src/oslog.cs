@@ -67,14 +67,21 @@ namespace OSLog {
 		Reverse = 0x1,
 	}
 
+	/// <summary>Enumerates the categories of the argument of a log message component.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	enum OSLogMessageComponentArgumentCategory : long {
+		/// <summary>The category isn't defined.</summary>
 		Undefined,
+		/// <summary>Binary data.</summary>
 		Data,
+		/// <summary>A double-precision floating-point number.</summary>
 		Double,
+		/// <summary>A signed 64-bit integer.</summary>
 		Int64,
+		/// <summary>A string.</summary>
 		String,
+		/// <summary>An unsigned 64-bit integer.</summary>
 		UInt64,
 	}
 

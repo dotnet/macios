@@ -7798,11 +7798,14 @@ namespace Metal {
 		nint BufferSize { get; set; }
 	}
 
+	/// <summary>Enumerates the errors that can occur when creating a log state.</summary>
 	[Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0), TV (18, 0)]
 	[ErrorDomain ("MTLLogStateErrorDomain")]
 	[Native]
 	enum MTLLogStateError : ulong {
+		/// <summary>The requested log buffer size is invalid.</summary>
 		InvalidSize = 1,
+		/// <summary>The log state is invalid.</summary>
 		Invalid = 2,
 	}
 

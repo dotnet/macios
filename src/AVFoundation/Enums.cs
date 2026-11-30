@@ -2008,13 +2008,16 @@ namespace AVFoundation {
 		PlayImmediately = (1uL << 0),
 	}
 
+	/// <summary>Enumerates the options for a seek in a delegating playback coordinator.</summary>
 	[TV (15, 0)]
 	[iOS (15, 0)]
 	[MacCatalyst (15, 0)]
 	[Flags]
 	[Native]
 	public enum AVDelegatingPlaybackCoordinatorSeekOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0,
+		/// <summary>Resume playback immediately after the seek.</summary>
 		ResumeImmediately = (1uL << 0),
 	}
 

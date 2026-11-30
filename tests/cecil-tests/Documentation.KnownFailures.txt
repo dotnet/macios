@@ -826,8 +826,6 @@ F:AVFoundation.AVCaptureVideoStabilizationMode.LowLatency
 F:AVFoundation.AVCaptureVideoStabilizationMode.PreviewOptimized
 F:AVFoundation.AVContentKeySystem.AuthorizationToken
 F:AVFoundation.AVContentKeySystem.ClearKey
-F:AVFoundation.AVDelegatingPlaybackCoordinatorSeekOptions.None
-F:AVFoundation.AVDelegatingPlaybackCoordinatorSeekOptions.ResumeImmediately
 F:AVFoundation.AVError.AirPlayReceiverTemporarilyUnavailable
 F:AVFoundation.AVError.AutoWhiteBalanceNotLocked
 F:AVFoundation.AVError.ContentKeyInvalid
@@ -54033,7 +54031,6 @@ T:AVFoundation.AVDelegatingPlaybackCoordinatorPauseCommand
 T:AVFoundation.AVDelegatingPlaybackCoordinatorPlaybackControlCommand
 T:AVFoundation.AVDelegatingPlaybackCoordinatorPlayCommand
 T:AVFoundation.AVDelegatingPlaybackCoordinatorSeekCommand
-T:AVFoundation.AVDelegatingPlaybackCoordinatorSeekOptions
 T:AVFoundation.AVDepthData
 T:AVFoundation.AVDepthDataQuality
 T:AVFoundation.AVDisplayCriteria

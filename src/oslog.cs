@@ -58,10 +58,12 @@ namespace OSLog {
 		LongTerm30,
 	}
 
+	/// <summary>Enumerates the options for enumerating log entries.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Flags]
 	[Native]
 	enum OSLogEnumeratorOptions : ulong {
+		/// <summary>Enumerates the entries in reverse order.</summary>
 		Reverse = 0x1,
 	}
 

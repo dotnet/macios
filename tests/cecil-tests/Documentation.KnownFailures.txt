@@ -3986,7 +3986,6 @@ F:ObjCRuntime.Dlfcn.Mode.Now
 F:ObjCRuntime.NativeHandle.Zero
 F:ObjCRuntime.NMath.E
 F:ObjCRuntime.NMath.PI
-F:OSLog.OSLogEnumeratorOptions.Reverse
 F:OSLog.OSLogMessageComponentArgumentCategory.Data
 F:OSLog.OSLogMessageComponentArgumentCategory.Double
 F:OSLog.OSLogMessageComponentArgumentCategory.Int64
@@ -56398,7 +56397,6 @@ T:OSLog.OSLogEntryBoundary
 T:OSLog.OSLogEntryLog
 T:OSLog.OSLogEntrySignpost
 T:OSLog.OSLogEnumerator
-T:OSLog.OSLogEnumeratorOptions
 T:OSLog.OSLogMessageComponent
 T:OSLog.OSLogMessageComponentArgumentCategory
 T:OSLog.OSLogPosition

@@ -889,23 +889,37 @@ namespace MonoTests.System.Net.Http {
 		static T RunRedirectTestOnBackgroundThread<T> (Func<StringBuilder, CancellationToken, T> func)
 		{
 			var log = new StringBuilder ();
-			using var cancellationTokenSource = new CancellationTokenSource ();
+			var cancellationTokenSource = new CancellationTokenSource ();
+			var cancellationToken = cancellationTokenSource.Token;
+			var disposeTokenSource = true;
 
-			var task = Task.Factory.StartNew (() => func (log, cancellationTokenSource.Token), CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
-			using var waitHandle = ((IAsyncResult) task).AsyncWaitHandle;
-			if (!waitHandle.WaitOne (RedirectTestTimeout)) {
-				string progress;
-				lock (log)
-					progress = log.ToString ();
-				cancellationTokenSource.Cancel ();
-				var stopped = waitHandle.WaitOne (TimeSpan.FromSeconds (5));
-				if (!stopped)
-					Interlocked.Exchange (ref redirectAppContextSwitchTestsBlocked, 1);
-				else if (task.IsFaulted)
-					_ = task.Exception;
-				Assert.Fail ($"The test did not complete within {RedirectTestTimeout.TotalSeconds} seconds. Background worker stopped: {stopped}. Progress:\n{progress}");
+			try {
+				var task = Task.Factory.StartNew (() => func (log, cancellationToken), CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+				using var waitHandle = ((IAsyncResult) task).AsyncWaitHandle;
+				if (!waitHandle.WaitOne (RedirectTestTimeout)) {
+					// Cancellation callbacks can also block, so keep them off the test thread.
+					var cancellationTask = Task.Run (() => cancellationTokenSource.Cancel ());
+					var cleanupTask = Task.WhenAll (task, cancellationTask);
+					_ = cleanupTask.ContinueWith (completed => {
+						if (completed.IsFaulted)
+							Console.WriteLine ($"Redirect test cleanup failed: {completed.Exception}");
+						cancellationTokenSource.Dispose ();
+					}, CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
+					disposeTokenSource = false;
+					using var cleanupWaitHandle = ((IAsyncResult) cleanupTask).AsyncWaitHandle;
+					var stopped = cleanupWaitHandle.WaitOne (TimeSpan.FromSeconds (5));
+					if (!stopped)
+						Interlocked.Exchange (ref redirectAppContextSwitchTestsBlocked, 1);
+					string progress;
+					lock (log)
+						progress = log.ToString ();
+					Assert.Fail ($"The test did not complete within {RedirectTestTimeout.TotalSeconds} seconds. Cleanup {(stopped ? "completed" : "did not complete")}. Progress:\n{progress}");
+				}
+				return task.GetAwaiter ().GetResult ();
+			} finally {
+				if (disposeTokenSource)
+					cancellationTokenSource.Dispose ();
 			}
-			return task.GetAwaiter ().GetResult ();
 		}
 
 		static HttpResponseMessage GetResponseWithTimeout (StringBuilder log, HttpClient client, Uri uri, CancellationToken cancellationToken)

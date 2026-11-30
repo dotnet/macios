@@ -23507,11 +23507,15 @@ namespace Foundation {
 		FailUploadOnConflict = 1uL << 1,
 	}
 
+	/// <summary>Enumerates what happens to local changes when synchronization is resumed.</summary>
 	[MacCatalyst (26, 0), NoTV, Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum NSFileManagerResumeSyncBehavior : long {
+		/// <summary>Keeps the local changes.</summary>
 		PreserveLocalChanges = 0,
+		/// <summary>Uploads the local changes first, and fails if there's a conflict.</summary>
 		AfterUploadWithFailOnConflict = 1,
+		/// <summary>Discards the local changes.</summary>
 		DropLocalChanges = 2,
 	}
 

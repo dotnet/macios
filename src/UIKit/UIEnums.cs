@@ -4370,12 +4370,16 @@ namespace UIKit {
 		Destructive,
 	}
 
+	/// <summary>Enumerates when a cell accessory is displayed.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum UICellAccessoryDisplayedState : long {
+		/// <summary>The accessory is always displayed.</summary>
 		Always,
+		/// <summary>The accessory is only displayed while the cell is being edited.</summary>
 		WhenEditing,
+		/// <summary>The accessory is only displayed while the cell isn't being edited.</summary>
 		WhenNotEditing,
 	}
 

@@ -6051,9 +6051,6 @@ F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterial
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialDark
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialLight
 F:UIKit.UIButtonType.Close
-F:UIKit.UICellAccessoryDisplayedState.Always
-F:UIKit.UICellAccessoryDisplayedState.WhenEditing
-F:UIKit.UICellAccessoryDisplayedState.WhenNotEditing
 F:UIKit.UICellAccessoryOutlineDisclosureStyle.Automatic
 F:UIKit.UICellAccessoryOutlineDisclosureStyle.Cell
 F:UIKit.UICellAccessoryOutlineDisclosureStyle.Header
@@ -58465,7 +58462,6 @@ T:UIKit.UICellAccessoryCustomView
 T:UIKit.UICellAccessoryDelete
 T:UIKit.UICellAccessoryDetail
 T:UIKit.UICellAccessoryDisclosureIndicator
-T:UIKit.UICellAccessoryDisplayedState
 T:UIKit.UICellAccessoryInsert
 T:UIKit.UICellAccessoryLabel
 T:UIKit.UICellAccessoryMultiselect

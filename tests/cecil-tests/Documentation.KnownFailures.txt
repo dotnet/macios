@@ -4215,12 +4215,6 @@ F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Ndhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Nhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oidhw
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oihw
-F:MLCompute.MLCExecutionOptions.ForwardForInference
-F:MLCompute.MLCExecutionOptions.None
-F:MLCompute.MLCExecutionOptions.PerLayerProfiling
-F:MLCompute.MLCExecutionOptions.Profiling
-F:MLCompute.MLCExecutionOptions.SkipWritingInputDataToDevice
-F:MLCompute.MLCExecutionOptions.Synchronous
 F:MLCompute.MLCGradientClippingType.GlobalNorm
 F:MLCompute.MLCGradientClippingType.Norm
 F:MLCompute.MLCGradientClippingType.Value
@@ -56784,7 +56778,6 @@ T:MLCompute.MLCDevice
 T:MLCompute.MLCDropoutLayer
 T:MLCompute.MLCEmbeddingDescriptor
 T:MLCompute.MLCEmbeddingLayer
-T:MLCompute.MLCExecutionOptions
 T:MLCompute.MLCFullyConnectedLayer
 T:MLCompute.MLCGatherLayer
 T:MLCompute.MLCGradientClippingType

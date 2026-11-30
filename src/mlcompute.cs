@@ -206,16 +206,23 @@ namespace MLCompute {
 				 // Count, // must be last, not available in swift
 	}
 
+	/// <summary>Enumerates the options for executing a graph.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Flags]
 	enum MLCExecutionOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>Don't write the input data to the device before execution.</summary>
 		SkipWritingInputDataToDevice = 0x1,
+		/// <summary>Execute synchronously.</summary>
 		Synchronous = 0x2,
+		/// <summary>Measure the execution time of the graph.</summary>
 		Profiling = 0x4,
+		/// <summary>Execute the forward pass for inference only.</summary>
 		ForwardForInference = 0x8,
+		/// <summary>Measure the execution time of each layer.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		PerLayerProfiling = 0x10,
 	}

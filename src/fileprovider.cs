@@ -182,12 +182,16 @@ namespace FileProvider {
 		LocalVersionConflictingWithServer = -2015,
 	}
 
+	/// <summary>Enumerates what happens to the user's data when a domain is removed.</summary>
 	[iOS (16, 0), NoMacCatalyst]
 	[Native]
 	public enum NSFileProviderDomainRemovalMode : long {
+		/// <summary>All data is removed.</summary>
 		RemoveAll = 0,
+		/// <summary>Data that has local changes that weren't uploaded yet is preserved.</summary>
 		[NoiOS, NoMacCatalyst]
 		PreserveDirtyUserData = 1,
+		/// <summary>Data that was downloaded is preserved.</summary>
 		[NoiOS, NoMacCatalyst]
 		PreserveDownloadedUserData = 2,
 	}

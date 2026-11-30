@@ -1111,7 +1111,7 @@ namespace Security {
 	/// <summary>Enumerates the algorithms that can be used with a <see cref="SecKey"/> to sign, verify, encrypt, decrypt or exchange keys.</summary>
 	[MacCatalyst (13, 1)]
 	enum SecKeyAlgorithm {
-		/// <summary>Raw RSA signing and verification. The size of the input data must be the same as the block size of the key.</summary>
+		/// <summary>Raw RSA signing and verification. The input data can't be longer than the block size of the key; shorter data is accepted.</summary>
 		[Field ("kSecKeyAlgorithmRSASignatureRaw")]
 		RsaSignatureRaw,
 

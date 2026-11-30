@@ -409,8 +409,8 @@ namespace NaturalLanguage {
 	public enum NLContextualEmbeddingKey {
 #else
 	public enum NLContextualEmebeddingKey {
-		/// <summary>The languages the embedding supports.</summary>
 #endif
+		/// <summary>The languages the embedding supports.</summary>
 		[Field ("NLContextualEmbeddingKeyLanguages")]
 		Languages,
 		/// <summary>The scripts the embedding supports.</summary>

@@ -223,9 +223,11 @@ namespace Phase {
 		DataRendered = 0,
 	}
 
+	/// <summary>Enumerates the medium presets used to model how sound travels.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseMediumPreset : long {
+		/// <summary>Air.</summary>
 		PresetAir = 1835286898,
 	}
 

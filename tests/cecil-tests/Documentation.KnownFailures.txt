@@ -2705,7 +2705,6 @@ F:GameController.GCAcceleration.Z
 F:GameController.GCDualSenseAdaptiveTriggerPositionalAmplitudes.Values
 F:GameController.GCDualSenseAdaptiveTriggerPositionalResistiveStrengths.Values
 F:GameController.GCExtendedGamepadSnapshotData.SupportsClickableThumbsticks
-F:GameController.GCInputAxisName.SteeringWheel
 F:GameController.GCInputButtonName.ButtonA
 F:GameController.GCInputButtonName.ButtonB
 F:GameController.GCInputButtonName.ButtonHome
@@ -55100,7 +55099,6 @@ T:GameController.GCGameControllerActivationContext
 T:GameController.GCGearShifterElement
 T:GameController.GCHapticsLocality
 T:GameController.GCInput
-T:GameController.GCInputAxisName
 T:GameController.GCInputButtonName
 T:GameController.GCInputDirectional
 T:GameController.GCInputDirectionPadName

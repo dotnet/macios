@@ -1578,8 +1578,10 @@ namespace GameController {
 		RightSideButton,
 	}
 
+	/// <summary>Enumerates the names of the axis inputs of a physical input profile.</summary>
 	[NoiOS, NoTV, MacCatalyst (16, 0)]
 	public enum GCInputAxisName {
+		/// <summary>The steering wheel.</summary>
 		[Field ("GCInputSteeringWheel")]
 		SteeringWheel,
 	}

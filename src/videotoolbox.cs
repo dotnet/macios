@@ -1119,9 +1119,12 @@ namespace VideoToolbox {
 		OverUnder,
 	}
 
+	/// <summary>Enumerates the levels of quantization parameter (QP) modulation of an encoder.</summary>
 	[NoTV, Mac (15, 0), NoiOS, NoMacCatalyst]
 	public enum VTQPModulationLevel {
+		/// <summary>The encoder decides whether to use QP modulation.</summary>
 		Default = -1,
+		/// <summary>QP modulation is disabled.</summary>
 		Disable = 0,
 	}
 

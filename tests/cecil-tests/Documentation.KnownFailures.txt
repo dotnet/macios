@@ -6275,8 +6275,6 @@ F:VideoToolbox.VTDecodeFrameFlags.None
 F:VideoToolbox.VTDecodeInfoFlags.FrameInterrupted
 F:VideoToolbox.VTDecodeInfoFlags.None
 F:VideoToolbox.VTDecodeInfoFlags.SkippedLeadingFrameDropped
-F:VideoToolbox.VTQPModulationLevel.Default
-F:VideoToolbox.VTQPModulationLevel.Disable
 F:VideoToolbox.VTRotation.ClockwiseNinety
 F:VideoToolbox.VTRotation.CounterclockwiseNinety
 F:VideoToolbox.VTRotation.OneHundredAndEighty
@@ -58268,7 +58266,6 @@ T:VideoToolbox.VTPixelRotationPropertyKeys
 T:VideoToolbox.VTPixelRotationSession
 T:VideoToolbox.VTPixelTransferSession
 T:VideoToolbox.VTProfessionalVideoWorkflow
-T:VideoToolbox.VTQPModulationLevel
 T:VideoToolbox.VTRawProcessingParameterKey
 T:VideoToolbox.VTRawProcessingParameterListElementKey
 T:VideoToolbox.VTRawProcessingParameters

@@ -15,21 +15,33 @@ namespace MetalPerformanceShadersGraph {
 		Default = SynchronizeResults,
 	}
 
+	/// <summary>Enumerates the layouts of tensor data, named after the order of the dimensions (N is the batch, C the channels, H the height, W the width, D the depth, O the output channels and I the input channels).</summary>
 	[Native]
 	public enum MPSGraphTensorNamedDataLayout : ulong {
+		/// <summary>Batch, channels, height, width.</summary>
 		Nchw = 0,
+		/// <summary>Batch, height, width, channels.</summary>
 		Nhwc = 1,
+		/// <summary>Output channels, input channels, height, width.</summary>
 		Oihw = 2,
+		/// <summary>Height, width, input channels, output channels.</summary>
 		Hwio = 3,
+		/// <summary>Channels, height, width.</summary>
 		Chw = 4,
+		/// <summary>Height, width, channels.</summary>
 		Hwc = 5,
+		/// <summary>Height, width.</summary>
 		Hw = 6,
+		/// <summary>Batch, channels, depth, height, width.</summary>
 		[iOS (16, 3), TV (16, 3), MacCatalyst (16, 3)]
 		Ncdhw = 7,
+		/// <summary>Batch, depth, height, width, channels.</summary>
 		[iOS (16, 3), TV (16, 3), MacCatalyst (16, 3)]
 		Ndhwc = 8,
+		/// <summary>Output channels, input channels, depth, height, width.</summary>
 		[iOS (16, 3), TV (16, 3), MacCatalyst (16, 3)]
 		Oidhw = 9,
+		/// <summary>Depth, height, width, input channels, output channels.</summary>
 		[iOS (16, 3), TV (16, 3), MacCatalyst (16, 3)]
 		Dhwio = 10,
 	}

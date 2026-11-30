@@ -2,12 +2,17 @@
 #nullable enable
 
 namespace AudioToolbox {
+	/// <summary>Enumerates the flags of an audio setting.</summary>
 	[MacCatalyst (13, 1)]
 	[Flags]
 	public enum AudioSettingsFlags : uint {
+		/// <summary>The parameter is meant for expert users.</summary>
 		ExpertParameter = (1u << 0),
+		/// <summary>The parameter shouldn't be shown to the user.</summary>
 		InvisibleParameter = (1u << 1),
+		/// <summary>The parameter controls other parameters.</summary>
 		MetaParameter = (1u << 2),
+		/// <summary>The parameter is meant to be shown in the user interface.</summary>
 		UserInterfaceParameter = (1u << 3),
 	}
 

@@ -526,10 +526,6 @@ F:AudioToolbox.AudioPacketRangeByteCountTranslation.Packet
 F:AudioToolbox.AudioPacketRangeByteCountTranslation.PacketCount
 F:AudioToolbox.AudioPacketRollDistanceTranslation.Packet
 F:AudioToolbox.AudioPacketRollDistanceTranslation.RollDistance
-F:AudioToolbox.AudioSettingsFlags.ExpertParameter
-F:AudioToolbox.AudioSettingsFlags.InvisibleParameter
-F:AudioToolbox.AudioSettingsFlags.MetaParameter
-F:AudioToolbox.AudioSettingsFlags.UserInterfaceParameter
 F:AudioToolbox.MidiData.buffer
 F:AudioToolbox.MidiData.data
 F:AudioToolbox.MidiData.len
@@ -52894,7 +52890,6 @@ T:AudioToolbox.AudioIndependentPacketTranslation
 T:AudioToolbox.AudioPacketDependencyInfoTranslation
 T:AudioToolbox.AudioPacketRangeByteCountTranslation
 T:AudioToolbox.AudioPacketRollDistanceTranslation
-T:AudioToolbox.AudioSettingsFlags
 T:AudioUnit.AU3DMixerRenderingFlags
 T:AudioUnit.AudioAggregateDriftCompensation
 T:AudioUnit.AudioComponentValidationResult

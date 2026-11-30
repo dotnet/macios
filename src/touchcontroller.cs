@@ -14,10 +14,13 @@ using UIKit;
 
 namespace TouchController {
 
+	/// <summary>Enumerates the orientations of a throttle control.</summary>
 	[NoMacCatalyst, iOS (26, 0)]
 	[Native]
 	public enum TCThrottleOrientation : long {
+		/// <summary>The throttle moves vertically.</summary>
 		Vertical,
+		/// <summary>The throttle moves horizontally.</summary>
 		Horizontal,
 	}
 

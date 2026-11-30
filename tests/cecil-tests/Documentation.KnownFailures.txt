@@ -4215,9 +4215,6 @@ F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Ndhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Nhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oidhw
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oihw
-F:MLCompute.MLCConvolutionType.Depthwise
-F:MLCompute.MLCConvolutionType.Standard
-F:MLCompute.MLCConvolutionType.Transposed
 F:MLCompute.MLCDataType.Boolean
 F:MLCompute.MLCDataType.Float16
 F:MLCompute.MLCDataType.Float32
@@ -56794,7 +56791,6 @@ T:MLCompute.MLCComparisonOperationExtensions
 T:MLCompute.MLCConcatenationLayer
 T:MLCompute.MLCConvolutionDescriptor
 T:MLCompute.MLCConvolutionLayer
-T:MLCompute.MLCConvolutionType
 T:MLCompute.MLCConvolutionTypeExtensions
 T:MLCompute.MLCDataType
 T:MLCompute.MLCDevice

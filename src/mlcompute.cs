@@ -143,12 +143,16 @@ namespace MLCompute {
 		// Count, // must be last, not available in swift
 	}
 
+	/// <summary>Enumerates the types of convolution.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum MLCConvolutionType {
+		/// <summary>A standard convolution.</summary>
 		Standard = 0,
+		/// <summary>A transposed convolution.</summary>
 		Transposed = 1,
+		/// <summary>A depthwise convolution.</summary>
 		Depthwise = 2,
 	}
 

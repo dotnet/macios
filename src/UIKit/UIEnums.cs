@@ -5467,11 +5467,15 @@ namespace UIKit {
 	}
 
 	// NSInteger -> UITabBarControllerSidebar.h
+	/// <summary>Enumerates where the tabs of a tab bar controller are placed.</summary>
 	[NoTV, iOS (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum UITabBarControllerSidebarPlacement : long {
+		/// <summary>The system picks the placement.</summary>
 		Automatic = 0,
+		/// <summary>The tabs are placed in the sidebar.</summary>
 		Sidebar = 1,
+		/// <summary>The tabs are placed in the tab bar.</summary>
 		TabBar = 2,
 	}
 

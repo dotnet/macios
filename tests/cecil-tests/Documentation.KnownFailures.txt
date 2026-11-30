@@ -6684,10 +6684,6 @@ F:WebKit.WKErrorCode.JavaScriptAppBoundDomain
 F:WebKit.WKErrorCode.JavaScriptInvalidFrameTarget
 F:WebKit.WKErrorCode.MalformedCredential
 F:WebKit.WKErrorCode.NavigationAppBoundDomain
-F:WebKit.WKMediaPlaybackState.None
-F:WebKit.WKMediaPlaybackState.Paused
-F:WebKit.WKMediaPlaybackState.Playing
-F:WebKit.WKMediaPlaybackState.Suspended
 F:WebKit.WKNavigationActionPolicy.Download
 F:WebKit.WKNavigationResponsePolicy.Download
 F:WebKit.WKPermissionDecision.Deny
@@ -58844,7 +58840,6 @@ T:WebKit.WKFormInfo
 T:WebKit.WKHttpCookieStoreGetCookiesCallback
 T:WebKit.WKJSHandle
 T:WebKit.WKJSHandleGetWindowProxyFrameCallback
-T:WebKit.WKMediaPlaybackState
 T:WebKit.WKNavigationDelegateShouldGoToBackForwardListItemCallback
 T:WebKit.WKNavigationDelegateWillSubmitFormCallback
 T:WebKit.WKOpenPanelParameters

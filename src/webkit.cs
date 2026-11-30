@@ -7202,13 +7202,18 @@ namespace WebKit {
 		Allow,
 	}
 
+	/// <summary>Enumerates the media playback states of a web view.</summary>
 	[iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Native]
 	enum WKMediaPlaybackState : ulong {
+		/// <summary>No media is loaded.</summary>
 		None,
+		/// <summary>Media is paused.</summary>
 		Paused,
+		/// <summary>Media is suspended.</summary>
 		Suspended,
+		/// <summary>Media is playing.</summary>
 		Playing,
 	}
 

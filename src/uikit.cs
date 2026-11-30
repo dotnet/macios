@@ -30848,22 +30848,26 @@ namespace UIKit {
 		nfloat GetScaledValue (nfloat value, [NullAllowed] UITraitCollection traitCollection);
 	}
 
+	/// <summary>Enumerates the actions the user prefers for an Apple Pencil gesture.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIPencilPreferredAction : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Ignores the gesture.</summary>
 		Ignore = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Switches between the current tool and the eraser.</summary>
 		SwitchEraser,
-		/// <summary>To be added.</summary>
+		/// <summary>Switches to the previously used tool.</summary>
 		SwitchPrevious,
-		/// <summary>To be added.</summary>
+		/// <summary>Shows the color palette.</summary>
 		ShowColorPalette,
+		/// <summary>Shows the ink attributes.</summary>
 		[iOS (16, 0), MacCatalyst (16, 0)]
 		ShowInkAttributes,
+		/// <summary>Shows a contextual palette.</summary>
 		[iOS (17, 5), MacCatalyst (17, 5)]
 		ShowContextualPalette,
+		/// <summary>Runs a system shortcut.</summary>
 		[iOS (17, 5), MacCatalyst (17, 5)]
 		RunSystemShortcut,
 	}

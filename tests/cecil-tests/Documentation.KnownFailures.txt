@@ -6070,9 +6070,6 @@ F:UIKit.UILayoutPriority.DragThatCanResizeScene
 F:UIKit.UILayoutPriority.SceneSizeStayPut
 F:UIKit.UIModalPresentationStyle.Automatic
 F:UIKit.UINavigationItemLargeTitleDisplayMode.Inline
-F:UIKit.UIPencilPreferredAction.RunSystemShortcut
-F:UIKit.UIPencilPreferredAction.ShowContextualPalette
-F:UIKit.UIPencilPreferredAction.ShowInkAttributes
 F:UIKit.UIPointerEffectTintMode.None
 F:UIKit.UIPointerEffectTintMode.Overlay
 F:UIKit.UIPointerEffectTintMode.Underlay
@@ -58197,7 +58194,6 @@ T:UIKit.UIPencilHoverPose
 T:UIKit.UIPencilInteraction
 T:UIKit.UIPencilInteractionSqueeze
 T:UIKit.UIPencilInteractionTap
-T:UIKit.UIPencilPreferredAction
 T:UIKit.UIPercentDrivenInteractiveTransition
 T:UIKit.UIPhotoSearchSuggestion
 T:UIKit.UIPointerAccessory

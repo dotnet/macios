@@ -4757,10 +4757,6 @@ F:Security.TlsProtocolVersion.Tls12
 F:Security.TlsProtocolVersion.Tls13
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:SharedWithYou.SWHighlightCenterErrorCode.AccessDenied
-F:SharedWithYou.SWHighlightCenterErrorCode.InternalError
-F:SharedWithYou.SWHighlightCenterErrorCode.InvalidURL
-F:SharedWithYou.SWHighlightCenterErrorCode.NoError
 F:SharedWithYou.SWHighlightChangeEventTrigger.Comment
 F:SharedWithYou.SWHighlightChangeEventTrigger.Edit
 F:SharedWithYou.SWHighlightMembershipEventTrigger.AddedCollaborator
@@ -56978,7 +56974,6 @@ T:SharedWithYou.SWCollaborationHighlight
 T:SharedWithYou.SWCollaborationView
 T:SharedWithYou.SWHighlight
 T:SharedWithYou.SWHighlightCenter
-T:SharedWithYou.SWHighlightCenterErrorCode
 T:SharedWithYou.SWHighlightChangeEvent
 T:SharedWithYou.SWHighlightChangeEventTrigger
 T:SharedWithYou.SWHighlightMembershipEvent

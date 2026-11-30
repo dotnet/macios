@@ -65,13 +65,18 @@ namespace SharedWithYou {
 		Trailing,
 	}
 
+	/// <summary>Enumerates the errors reported by the highlight center.</summary>
 	[TV (16, 0), iOS (16, 0)]
 	[MacCatalyst (16, 0)]
 	[Native]
 	public enum SWHighlightCenterErrorCode : long {
+		/// <summary>There's no error.</summary>
 		NoError = 0,
+		/// <summary>An internal error occurred.</summary>
 		InternalError,
+		/// <summary>The URL is invalid.</summary>
 		InvalidURL,
+		/// <summary>Access was denied.</summary>
 		AccessDenied,
 	}
 

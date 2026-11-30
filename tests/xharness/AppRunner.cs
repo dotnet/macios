@@ -116,7 +116,7 @@ namespace Xharness {
 
 		public async Task InitializeAsync ()
 		{
-			appInformation = await appBundleInformationParser.ParseFromProject2 (harness.AppBundleLocator, projectFilePath, target, buildConfiguration!);
+			appInformation = await appBundleInformationParser.ParseFromProject2 (harness.AppBundleLocator, projectFilePath, target, buildConfiguration!, MainLog);
 			AppInformation.Variation = variation;
 		}
 

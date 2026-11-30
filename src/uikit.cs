@@ -30868,12 +30868,17 @@ namespace UIKit {
 		RunSystemShortcut,
 	}
 
+	/// <summary>Enumerates the phases of an Apple Pencil interaction.</summary>
 	[NoTV, iOS (17, 5), MacCatalyst (17, 5)]
 	[Native]
 	public enum UIPencilInteractionPhase : ulong {
+		/// <summary>The interaction began.</summary>
 		Began,
+		/// <summary>The interaction changed.</summary>
 		Changed,
+		/// <summary>The interaction ended.</summary>
 		Ended,
+		/// <summary>The interaction was cancelled.</summary>
 		Cancelled,
 	}
 

@@ -1245,10 +1245,6 @@ F:BackgroundAssets.BAManagedErrorCode.AssetPackNotFound
 F:BackgroundAssets.BAManagedErrorCode.FileNotFound
 F:BrowserEngineKit.BEDirectionalTextRange.Length
 F:BrowserEngineKit.BEDirectionalTextRange.Offset
-F:BrowserEngineKit.BEWebContentFilterPermissionDecision.Allowed
-F:BrowserEngineKit.BEWebContentFilterPermissionDecision.Denied
-F:BrowserEngineKit.BEWebContentFilterPermissionDecision.Error
-F:BrowserEngineKit.BEWebContentFilterPermissionDecision.Pending
 F:CallKit.CXErrorCode.InvalidArgument
 F:CallKit.CXErrorCode.MissingVoIPBackgroundMode
 F:CallKit.CXErrorCode.Unentitled
@@ -53662,7 +53658,6 @@ T:BrowserEngineKit.BEWebContentFilter
 T:BrowserEngineKit.BEWebContentFilterAllowUrlCallback
 T:BrowserEngineKit.BEWebContentFilterEvaluateUrlCallback
 T:BrowserEngineKit.BEWebContentFilterEvaluateUrlWithMainFrameCallback
-T:BrowserEngineKit.BEWebContentFilterPermissionDecision
 T:BrowserEngineKit.BEWebContentFilterRequestPermissionCallback
 T:BrowserEngineKit.BEWebContentProcess
 T:BrowserEngineKit.BEWebContentProcessCreateCallback

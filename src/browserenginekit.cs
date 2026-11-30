@@ -1507,12 +1507,17 @@ namespace BrowserEngineKit {
 		NativeHandle Constructor (string identifier, int hostPid);
 	}
 
+	/// <summary>Enumerates the decisions of a web content filter about whether content is permitted.</summary>
 	[NoTV, NoMac, iOS (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum BEWebContentFilterPermissionDecision : long {
+		/// <summary>The decision couldn't be made because of an error.</summary>
 		Error,
+		/// <summary>The content is allowed.</summary>
 		Allowed,
+		/// <summary>The content is denied.</summary>
 		Denied,
+		/// <summary>The decision is still pending.</summary>
 		Pending,
 	}
 

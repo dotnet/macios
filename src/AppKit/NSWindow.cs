@@ -67,6 +67,7 @@ namespace AppKit {
 		///   <para>This method is obsolete, and should not be used.</para>
 		/// </remarks>
 		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos15.0", "Do not use this method.")]
 		static public NSWindow FromWindowRef (IntPtr windowRef)
 		{

@@ -28,6 +28,7 @@ namespace AppKit {
 		///   <para>This property is obsolete, because OpenGL is deprecated. Use Metal instead.</para>
 		/// </remarks>
 		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos10.7")]
 		unsafe public Rectangle SwapRectangle {
 			get {
@@ -46,6 +47,7 @@ namespace AppKit {
 		///   <para>This property is obsolete, because OpenGL is deprecated. Use Metal instead.</para>
 		/// </remarks>
 		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos10.7")]
 		public bool SwapRectangleEnabled {
 			get {
@@ -62,6 +64,7 @@ namespace AppKit {
 		///   <para>This property is obsolete, because OpenGL is deprecated. Use Metal instead.</para>
 		/// </remarks>
 		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos10.7")]
 		public bool RasterizationEnabled {
 			get {
@@ -119,6 +122,7 @@ namespace AppKit {
 		///   <para>This property is obsolete, because OpenGL is deprecated. Use Metal instead.</para>
 		/// </remarks>
 		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos10.7")]
 		public bool StateValidation {
 			get {

@@ -21,6 +21,7 @@ namespace UIKit {
 		/// <remarks>This constructor is provided to make it possible to fully initialize an alert view when it is created.</remarks>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
+		[UnsupportedOSPlatform ("tvos")]
 		[ObsoletedOSPlatform ("ios8.0", "Use 'UIAlertController' instead.")]
 		[ObsoletedOSPlatform ("maccatalyst", "Use 'UIAlertController' instead.")]
 		public UIAlertView (string title, string message, IUIAlertViewDelegate del, string cancelButtonTitle, params string [] otherButtons)

@@ -15,6 +15,9 @@ namespace SecurityInterface {
 		///   <para>This property is obsolete, because <see cref="SecKeychain" /> is deprecated.</para>
 		/// </remarks>
 		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("ios")]
+		[UnsupportedOSPlatform ("tvos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos10.10", "SecKeychain is deprecated.")]
 		public SecKeychain? Keychain => _Keychain == IntPtr.Zero ? null : new SecKeychain (_Keychain, owns: false);
 

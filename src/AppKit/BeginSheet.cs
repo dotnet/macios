@@ -39,6 +39,7 @@ namespace AppKit {
 		///   <para>This method is obsolete. Use <see cref="NSWindow.BeginSheet(NSWindow,Action{nint})" /> instead.</para>
 		/// </remarks>
 		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos10.10", "Use NSWindow.BeginSheet instead.")]
 		public void BeginSheet (NSWindow sheet, NSWindow docWindow)
 		{
@@ -53,6 +54,7 @@ namespace AppKit {
 		///   <para>This method is obsolete. Use <see cref="NSWindow.BeginSheet(NSWindow,Action{nint})" /> instead.</para>
 		/// </remarks>
 		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos10.10", "Use NSWindow.BeginSheet instead.")]
 		public void BeginSheet (NSWindow sheet, NSWindow docWindow, Action onEnded)
 		{
@@ -71,6 +73,7 @@ namespace AppKit {
 		///   <para>This method is obsolete. Use <see cref="NSSavePanel.BeginSheet(NSWindow,NSSavePanelComplete)" /> instead.</para>
 		/// </remarks>
 		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos10.6", "Use NSSavePanel.BeginSheet (NSWindow, NSSavePanelComplete) instead.")]
 		public void BeginSheet (string directory, string fileName, string [] fileTypes, NSWindow modalForWindow)
 		{
@@ -87,6 +90,7 @@ namespace AppKit {
 		///   <para>This method is obsolete. Use <see cref="NSSavePanel.BeginSheet(NSWindow,NSSavePanelComplete)" /> instead.</para>
 		/// </remarks>
 		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos10.6", "Use NSSavePanel.BeginSheet (NSWindow, NSSavePanelComplete) instead.")]
 		public void BeginSheet (string directory, string fileName, string [] fileTypes, NSWindow modalForWindow, Action onEnded)
 		{
@@ -103,6 +107,7 @@ namespace AppKit {
 		///   <para>This method is obsolete. Use <see cref="BeginSheet(NSPrintInfo,NSWindow,Action{NSPageLayoutResult})" /> instead.</para>
 		/// </remarks>
 		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos14.0")]
 		public void BeginSheet (NSPrintInfo printInfo, NSWindow docWindow)
 		{
@@ -117,6 +122,7 @@ namespace AppKit {
 		///   <para>This method is obsolete. Use <see cref="BeginSheet(NSPrintInfo,NSWindow,Action{NSPageLayoutResult})" /> instead.</para>
 		/// </remarks>
 		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos14.0")]
 		public void BeginSheet (NSPrintInfo printInfo, NSWindow docWindow, Action onEnded)
 		{

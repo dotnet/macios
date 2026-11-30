@@ -48,6 +48,7 @@ namespace AppKit {
 		///   <para>This property is obsolete. Use the properties and methods on <see cref="NSButton" /> directly instead.</para>
 		/// </remarks>
 		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos10.10")]
 		public new NSButtonCell Cell {
 			get { return (NSButtonCell) base.Cell; }

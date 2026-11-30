@@ -59,6 +59,7 @@ namespace UIKit {
 		/// </remarks>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
+		[UnsupportedOSPlatform ("tvos")]
 		[ObsoletedOSPlatform ("ios8.0", "Use 'UIAlertController' instead.")]
 		[ObsoletedOSPlatform ("maccatalyst", "Use 'UIAlertController' instead.")]
 		public UIActionSheet (string? title, IUIActionSheetDelegate? del, string? cancelTitle, string? destroy, params string? []? other)
@@ -88,6 +89,7 @@ namespace UIKit {
 		/// <remarks>Pass <see langword="null" /> to <paramref name="title" /> if there is no text to display in the title area.</remarks>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
+		[UnsupportedOSPlatform ("tvos")]
 		[ObsoletedOSPlatform ("ios8.0", "Use 'UIAlertController' instead.")]
 		[ObsoletedOSPlatform ("maccatalyst", "Use 'UIAlertController' instead.")]
 		public UIActionSheet (string? title, IUIActionSheetDelegate? del)
@@ -98,6 +100,7 @@ namespace UIKit {
 		/// <remarks>Pass <see langword="null" /> to <paramref name="title" /> if there is no text to display in the title area.</remarks>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
+		[UnsupportedOSPlatform ("tvos")]
 		[ObsoletedOSPlatform ("ios8.0", "Use 'UIAlertController' instead.")]
 		[ObsoletedOSPlatform ("maccatalyst", "Use 'UIAlertController' instead.")]
 		public UIActionSheet (string? title)

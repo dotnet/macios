@@ -44,6 +44,7 @@ namespace AppKit {
 		///   <para>This method is obsolete. Use <see cref="FromCGContext(CGContext,bool)" /> instead.</para>
 		/// </remarks>
 		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos10.14", "Use 'FromCGContext' instead.")]
 		public static NSGraphicsContext FromGraphicsPort (CGContext context, bool initialFlippedState)
 		{
@@ -60,6 +61,7 @@ namespace AppKit {
 		///   <para>This property is obsolete. Use <see cref="CGContext" /> instead.</para>
 		/// </remarks>
 		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos10.14", "Use 'CGContext' instead.")]
 		public virtual CGContext GraphicsPort {
 			get { return new CGContext (GraphicsPortHandle, false); }

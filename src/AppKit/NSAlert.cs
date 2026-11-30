@@ -68,6 +68,7 @@ namespace AppKit {
 		///   <para>This method is obsolete. Use <see cref="BeginSheet(NSWindow,Action{NSModalResponse})" /> instead.</para>
 		/// </remarks>
 		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos10.10", "Use BeginSheet (NSWindow, Action<NSModalResponse>) instead.")]
 		public void BeginSheet (NSWindow window)
 		{
@@ -81,6 +82,7 @@ namespace AppKit {
 		///   <para>This method is obsolete. Use <see cref="BeginSheet(NSWindow,Action{NSModalResponse})" /> instead.</para>
 		/// </remarks>
 		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos10.10", "Use BeginSheet (NSWindow, Action<NSModalResponse>) instead.")]
 		public void BeginSheet (NSWindow window, Action? onEnded)
 		{
@@ -97,6 +99,7 @@ namespace AppKit {
 		///   <para>This method is obsolete. Use <see cref="BeginSheet(NSWindow,Action{NSModalResponse})" /> instead.</para>
 		/// </remarks>
 		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos10.10", "Use BeginSheet (NSWindow, Action<NSModalResponse>) instead.")]
 		public void BeginSheetForResponse (NSWindow window, Action<nint> onEnded)
 		{
@@ -111,6 +114,7 @@ namespace AppKit {
 		///   <para>This method runs a modal session for <see cref="NSApplication.SharedApplication" />.</para>
 		/// </remarks>
 		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos10.10", "Use BeginSheet (NSWindow, Action<NSModalResponse>) instead.")]
 		public nint RunSheetModal (NSWindow window)
 		{
@@ -126,6 +130,7 @@ namespace AppKit {
 		///   <para>This method is obsolete. Use <see cref="BeginSheet(NSWindow,Action{NSModalResponse})" /> instead.</para>
 		/// </remarks>
 		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos10.10", "Use BeginSheet (NSWindow, Action<NSModalResponse>) instead.")]
 		public nint RunSheetModal (NSWindow? window, NSApplication application)
 		{

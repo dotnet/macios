@@ -20,6 +20,7 @@ namespace AppKit {
 		///   <para>This property is obsolete. Use the properties and methods on <see cref="NSSegmentedControl" /> directly instead.</para>
 		/// </remarks>
 		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos10.10")]
 		public new NSSegmentedCell Cell {
 			get { return (NSSegmentedCell) base.Cell; }

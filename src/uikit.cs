@@ -37387,17 +37387,25 @@ namespace UIKit {
 		PresentationIntent = 1 << 4,
 	}
 
+	/// <summary>Enumerates the list environments that a view can be shown in.</summary>
 	[Native]
 	[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UIListEnvironment : long {
+		/// <summary>The environment isn't specified.</summary>
 		Unspecified = 0,
+		/// <summary>The view isn't in a list.</summary>
 		None = 1,
+		/// <summary>A plain list.</summary>
 		Plain = 2,
+		/// <summary>A grouped list.</summary>
 		Grouped = 3,
+		/// <summary>A grouped list with insets.</summary>
 		[NoTV]
 		InsetGrouped = 4,
+		/// <summary>A sidebar list.</summary>
 		[NoTV]
 		Sidebar = 5,
+		/// <summary>A plain sidebar list.</summary>
 		[NoTV]
 		SidebarPlain = 6,
 	}

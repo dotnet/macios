@@ -6068,13 +6068,6 @@ F:UIKit.UIImpactFeedbackStyle.Soft
 F:UIKit.UILayoutPriority.DragThatCannotResizeScene
 F:UIKit.UILayoutPriority.DragThatCanResizeScene
 F:UIKit.UILayoutPriority.SceneSizeStayPut
-F:UIKit.UIListEnvironment.Grouped
-F:UIKit.UIListEnvironment.InsetGrouped
-F:UIKit.UIListEnvironment.None
-F:UIKit.UIListEnvironment.Plain
-F:UIKit.UIListEnvironment.Sidebar
-F:UIKit.UIListEnvironment.SidebarPlain
-F:UIKit.UIListEnvironment.Unspecified
 F:UIKit.UIListSeparatorVisibility.Automatic
 F:UIKit.UIListSeparatorVisibility.Hidden
 F:UIKit.UIListSeparatorVisibility.Visible
@@ -58302,7 +58295,6 @@ T:UIKit.UIListContentConfiguration
 T:UIKit.UIListContentImageProperties
 T:UIKit.UIListContentTextProperties
 T:UIKit.UIListContentView
-T:UIKit.UIListEnvironment
 T:UIKit.UIListSeparatorConfiguration
 T:UIKit.UIListSeparatorVisibility
 T:UIKit.UILocalizedIndexedCollation

@@ -271,7 +271,7 @@ namespace AudioUnit {
 		System = 0,
 	}
 
-	/// <summary>Enumerates the properties of the audio hardware system object.</summary>
+	/// <summary>Enumerates audio object property selectors.</summary>
 	[MacCatalyst (13, 1)]
 	[NoTV]
 	[NoiOS]

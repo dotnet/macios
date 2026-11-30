@@ -32,19 +32,19 @@ namespace ImageCaptureCore {
 	public enum ICExifOrientationType : ulong {
 		/// <summary>The image is upright, with its 0th row at the top and its 0th column on the left.</summary>
 		Orientation1 = 1,
-		/// <summary>The image is mirrored horizontally.</summary>
+		/// <summary>The image is flipped horizontally.</summary>
 		Orientation2 = 2,
 		/// <summary>The image is rotated by 180 degrees.</summary>
 		Orientation3 = 3,
-		/// <summary>The image is mirrored vertically.</summary>
+		/// <summary>The image is flipped vertically.</summary>
 		Orientation4 = 4,
-		/// <summary>The image is mirrored horizontally and rotated by 270 degrees clockwise.</summary>
+		/// <summary>The image is rotated by 90 degrees counterclockwise and flipped vertically.</summary>
 		Orientation5 = 5,
-		/// <summary>The image is rotated by 90 degrees clockwise.</summary>
+		/// <summary>The image is rotated by 90 degrees counterclockwise.</summary>
 		Orientation6 = 6,
-		/// <summary>The image is mirrored horizontally and rotated by 90 degrees clockwise.</summary>
+		/// <summary>The image is rotated by 90 degrees clockwise and flipped vertically.</summary>
 		Orientation7 = 7,
-		/// <summary>The image is rotated by 270 degrees clockwise.</summary>
+		/// <summary>The image is rotated by 90 degrees clockwise.</summary>
 		Orientation8 = 8,
 	}
 

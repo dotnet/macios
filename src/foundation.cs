@@ -1311,12 +1311,17 @@ namespace Foundation {
 		Dependent,
 	}
 
+	/// <summary>Enumerates grammatical persons.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum NSGrammaticalPerson : long {
+		/// <summary>The person isn't set.</summary>
 		NotSet = 0,
+		/// <summary>First person.</summary>
 		First,
+		/// <summary>Second person.</summary>
 		Second,
+		/// <summary>Third person.</summary>
 		Third,
 	}
 

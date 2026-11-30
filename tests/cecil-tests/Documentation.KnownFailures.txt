@@ -2664,10 +2664,6 @@ F:Foundation.NSDirectoryEnumerationOptions.IncludesDirectoriesPostOrder
 F:Foundation.NSDirectoryEnumerationOptions.None
 F:Foundation.NSDirectoryEnumerationOptions.ProducesRelativePathUrls
 F:Foundation.NSFileCoordinatorWritingOptions.ContentIndependentMetadataOnly
-F:Foundation.NSGrammaticalPerson.First
-F:Foundation.NSGrammaticalPerson.NotSet
-F:Foundation.NSGrammaticalPerson.Second
-F:Foundation.NSGrammaticalPerson.Third
 F:Foundation.NSGrammaticalPronounType.NotSet
 F:Foundation.NSGrammaticalPronounType.Personal
 F:Foundation.NSGrammaticalPronounType.Possessive
@@ -55063,7 +55059,6 @@ T:Foundation.NSFileVersion
 T:Foundation.NSFileVersionNonlocalVersionsCompletionHandler
 T:Foundation.NSFileWrapper
 T:Foundation.NSFormatter
-T:Foundation.NSGrammaticalPerson
 T:Foundation.NSGrammaticalPronounType
 T:Foundation.NSHost
 T:Foundation.NSHttpCookie

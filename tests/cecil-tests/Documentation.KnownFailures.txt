@@ -52,7 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSTextHighlightStyle.Default
 F:AppKit.NSTextInputTraitType.Default
 F:AppKit.NSTextInputTraitType.No
 F:AppKit.NSTextInputTraitType.Yes
@@ -53515,7 +53514,6 @@ T:AppKit.NSTextFieldTextCheckingResults
 T:AppKit.NSTextFinder
 T:AppKit.NSTextFinderMatchingType
 T:AppKit.NSTextFinderSupport
-T:AppKit.NSTextHighlightStyle
 T:AppKit.NSTextInputContext
 T:AppKit.NSTextInputTraitType
 T:AppKit.NSTextInsertionIndicator

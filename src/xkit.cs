@@ -5320,8 +5320,10 @@ namespace UIKit {
 		UTType ContentType { get; }
 	}
 
+	/// <summary>Enumerates the styles used for highlighted text.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum NSTextHighlightStyle {
+		/// <summary>The default highlight style.</summary>
 		[DefaultEnumValue]
 		[Field ("NSTextHighlightStyleDefault")]
 		Default,

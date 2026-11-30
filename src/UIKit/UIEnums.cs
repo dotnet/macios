@@ -4951,10 +4951,13 @@ namespace UIKit {
 	}
 
 	// NSInteger -> UIBarMinimization.h
+	/// <summary>Enumerates when a minimized bar is restored.</summary>
 	[TV (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum UIBarMinimizationRestorationBehavior : long {
+		/// <summary>The system picks the behavior.</summary>
 		Automatic = 0,
+		/// <summary>The bar is restored when the content is scrolled to its edge.</summary>
 		[NoTV]
 		AtScrollEdge,
 	}

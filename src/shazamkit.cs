@@ -3,19 +3,30 @@ using AVFoundation;
 
 namespace ShazamKit {
 
+	/// <summary>Enumerates the errors reported by ShazamKit.</summary>
 	[Native]
 	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 	[ErrorDomain ("SHErrorDomain")]
 	public enum SHErrorCode : long {
+		/// <summary>The audio format is invalid.</summary>
 		InvalidAudioFormat = 100,
+		/// <summary>The audio has a discontinuity.</summary>
 		AudioDiscontinuity = 101,
+		/// <summary>The signature is invalid.</summary>
 		SignatureInvalid = 200,
+		/// <summary>The duration of the signature is invalid.</summary>
 		SignatureDurationInvalid = 201,
+		/// <summary>The attempt to find a match failed.</summary>
 		MatchAttemptFailed = 202,
+		/// <summary>The custom catalog is invalid.</summary>
 		CustomCatalogInvalid = 300,
+		/// <summary>The URL of the custom catalog is invalid.</summary>
 		CustomCatalogInvalidURL = 301,
+		/// <summary>Syncing with the media library failed.</summary>
 		MediaLibrarySyncFailed = 400,
+		/// <summary>An internal error occurred.</summary>
 		InternalError = 500,
+		/// <summary>Fetching the media item failed.</summary>
 		MediaItemFetchFailed = 600,
 	}
 

@@ -4778,16 +4778,6 @@ F:SharedWithYou.SWHighlightPersistenceEventTrigger.Created
 F:SharedWithYou.SWHighlightPersistenceEventTrigger.Deleted
 F:SharedWithYou.SWHighlightPersistenceEventTrigger.Moved
 F:SharedWithYou.SWHighlightPersistenceEventTrigger.Renamed
-F:ShazamKit.SHErrorCode.AudioDiscontinuity
-F:ShazamKit.SHErrorCode.CustomCatalogInvalid
-F:ShazamKit.SHErrorCode.CustomCatalogInvalidURL
-F:ShazamKit.SHErrorCode.InternalError
-F:ShazamKit.SHErrorCode.InvalidAudioFormat
-F:ShazamKit.SHErrorCode.MatchAttemptFailed
-F:ShazamKit.SHErrorCode.MediaItemFetchFailed
-F:ShazamKit.SHErrorCode.MediaLibrarySyncFailed
-F:ShazamKit.SHErrorCode.SignatureDurationInvalid
-F:ShazamKit.SHErrorCode.SignatureInvalid
 F:ShazamKit.SHMediaItemProperty.AppleMusicId
 F:ShazamKit.SHMediaItemProperty.AppleMusicUrl
 F:ShazamKit.SHMediaItemProperty.Artist
@@ -57043,7 +57033,6 @@ T:SharedWithYouCore.SWStartCollaborationAction
 T:SharedWithYouCore.SWUpdateCollaborationParticipantsAction
 T:ShazamKit.SHCatalog
 T:ShazamKit.SHCustomCatalog
-T:ShazamKit.SHErrorCode
 T:ShazamKit.SHMatch
 T:ShazamKit.SHMatchedMediaItem
 T:ShazamKit.SHMediaItem

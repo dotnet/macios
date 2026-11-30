@@ -59,45 +59,72 @@ namespace Security {
 
 	[MacCatalyst (13, 1)]
 	// CF_ENUM(uint16_t, tls_ciphersuite_t)
+	/// <summary>Enumerates the TLS cipher suites.</summary>
 	[NativeName ("tls_ciphersuite_t")]
 	public enum TlsCipherSuite : ushort {
+		/// <summary>The TLS_RSA_WITH_3DES_EDE_CBC_SHA cipher suite: RSA key exchange, 3DES in CBC mode, and SHA-1. This cipher suite is deprecated.</summary>
 		[Deprecated (PlatformName.MacOSX, 15, 0)]
 		[Deprecated (PlatformName.iOS, 18, 0)]
 		[Deprecated (PlatformName.TvOS, 18, 0)]
 		[Deprecated (PlatformName.MacCatalyst, 18, 0)]
 		RsaWith3desEdeCbcSha = 10,
+		/// <summary>The TLS_RSA_WITH_AES_128_CBC_SHA cipher suite: RSA key exchange, AES-128 in CBC mode, and SHA-1.</summary>
 		RsaWithAes128CbcSha = 47,
+		/// <summary>The TLS_RSA_WITH_AES_256_CBC_SHA cipher suite: RSA key exchange, AES-256 in CBC mode, and SHA-1.</summary>
 		RsaWithAes256CbcSha = 53,
+		/// <summary>The TLS_RSA_WITH_AES_128_GCM_SHA256 cipher suite: RSA key exchange, AES-128 in GCM mode, and SHA-256.</summary>
 		RsaWithAes128GcmSha256 = 156,
+		/// <summary>The TLS_RSA_WITH_AES_256_GCM_SHA384 cipher suite: RSA key exchange, AES-256 in GCM mode, and SHA-384.</summary>
 		RsaWithAes256GcmSha384 = 157,
+		/// <summary>The TLS_RSA_WITH_AES_128_CBC_SHA256 cipher suite: RSA key exchange, AES-128 in CBC mode, and SHA-256.</summary>
 		RsaWithAes128CbcSha256 = 60,
+		/// <summary>The TLS_RSA_WITH_AES_256_CBC_SHA256 cipher suite: RSA key exchange, AES-256 in CBC mode, and SHA-256.</summary>
 		RsaWithAes256CbcSha256 = 61,
+		/// <summary>The TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA cipher suite: ECDHE key exchange with ECDSA authentication, 3DES in CBC mode, and SHA-1. This cipher suite is deprecated.</summary>
 		[Deprecated (PlatformName.MacOSX, 15, 0)]
 		[Deprecated (PlatformName.iOS, 18, 0)]
 		[Deprecated (PlatformName.TvOS, 18, 0)]
 		[Deprecated (PlatformName.MacCatalyst, 18, 0)]
 		EcdheEcdsaWith3desEdeCbcSha = 49160,
+		/// <summary>The TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA cipher suite: ECDHE key exchange with ECDSA authentication, AES-128 in CBC mode, and SHA-1.</summary>
 		EcdheEcdsaWithAes128CbcSha = 49161,
+		/// <summary>The TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA cipher suite: ECDHE key exchange with ECDSA authentication, AES-256 in CBC mode, and SHA-1.</summary>
 		EcdheEcdsaWithAes256CbcSha = 49162,
+		/// <summary>The TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA cipher suite: ECDHE key exchange with RSA authentication, 3DES in CBC mode, and SHA-1. This cipher suite is deprecated.</summary>
 		[Deprecated (PlatformName.MacOSX, 15, 0)]
 		[Deprecated (PlatformName.iOS, 18, 0)]
 		[Deprecated (PlatformName.TvOS, 18, 0)]
 		[Deprecated (PlatformName.MacCatalyst, 18, 0)]
 		EcdheRsaWith3desEdeCbcSha = 49170,
+		/// <summary>The TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA cipher suite: ECDHE key exchange with RSA authentication, AES-128 in CBC mode, and SHA-1.</summary>
 		EcdheRsaWithAes128CbcSha = 49171,
+		/// <summary>The TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA cipher suite: ECDHE key exchange with RSA authentication, AES-256 in CBC mode, and SHA-1.</summary>
 		EcdheRsaWithAes256CbcSha = 49172,
+		/// <summary>The TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256 cipher suite: ECDHE key exchange with ECDSA authentication, AES-128 in CBC mode, and SHA-256.</summary>
 		EcdheEcdsaWithAes128CbcSha256 = 49187,
+		/// <summary>The TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384 cipher suite: ECDHE key exchange with ECDSA authentication, AES-256 in CBC mode, and SHA-384.</summary>
 		EcdheEcdsaWithAes256CbcSha384 = 49188,
+		/// <summary>The TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256 cipher suite: ECDHE key exchange with RSA authentication, AES-128 in CBC mode, and SHA-256.</summary>
 		EcdheRsaWithAes128CbcSha256 = 49191,
+		/// <summary>The TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384 cipher suite: ECDHE key exchange with RSA authentication, AES-256 in CBC mode, and SHA-384.</summary>
 		EcdheRsaWithAes256CbcSha384 = 49192,
+		/// <summary>The TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 cipher suite: ECDHE key exchange with ECDSA authentication, AES-128 in GCM mode, and SHA-256.</summary>
 		EcdheEcdsaWithAes128GcmSha256 = 49195,
+		/// <summary>The TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 cipher suite: ECDHE key exchange with ECDSA authentication, AES-256 in GCM mode, and SHA-384.</summary>
 		EcdheEcdsaWithAes256GcmSha384 = 49196,
+		/// <summary>The TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 cipher suite: ECDHE key exchange with RSA authentication, AES-128 in GCM mode, and SHA-256.</summary>
 		EcdheRsaWithAes128GcmSha256 = 49199,
+		/// <summary>The TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 cipher suite: ECDHE key exchange with RSA authentication, AES-256 in GCM mode, and SHA-384.</summary>
 		EcdheRsaWithAes256GcmSha384 = 49200,
+		/// <summary>The TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 cipher suite: ECDHE key exchange with RSA authentication, ChaCha20-Poly1305, and SHA-256.</summary>
 		EcdheRsaWithChacha20Poly1305Sha256 = 52392,
+		/// <summary>The TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256 cipher suite: ECDHE key exchange with ECDSA authentication, ChaCha20-Poly1305, and SHA-256.</summary>
 		EcdheEcdsaWithChacha20Poly1305Sha256 = 52393,
+		/// <summary>The TLS_AES_128_GCM_SHA256 cipher suite: TLS 1.3 cipher suite using AES-128 in GCM mode and SHA-256.</summary>
 		Aes128GcmSha256 = 4865,
+		/// <summary>The TLS_AES_256_GCM_SHA384 cipher suite: TLS 1.3 cipher suite using AES-256 in GCM mode and SHA-384.</summary>
 		Aes256GcmSha384 = 4866,
+		/// <summary>The TLS_CHACHA20_POLY1305_SHA256 cipher suite: TLS 1.3 cipher suite using ChaCha20-Poly1305 and SHA-256.</summary>
 		Chacha20Poly1305Sha256 = 4867,
 	}
 

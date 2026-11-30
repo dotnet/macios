@@ -3958,20 +3958,28 @@ namespace UIKit {
 		NewItem,
 	}
 
+	/// <summary>Enumerates the kinds of text content an accessibility element can show.</summary>
 	[MacCatalyst (13, 1)]
 	public enum UIAccessibilityTextualContext {
+		/// <summary>Text in a word processor.</summary>
 		[Field ("UIAccessibilityTextualContextWordProcessing")]
 		WordProcessing,
+		/// <summary>Narrative text, such as a book.</summary>
 		[Field ("UIAccessibilityTextualContextNarrative")]
 		Narrative,
+		/// <summary>Text in a messaging app.</summary>
 		[Field ("UIAccessibilityTextualContextMessaging")]
 		Messaging,
+		/// <summary>Text in a spreadsheet.</summary>
 		[Field ("UIAccessibilityTextualContextSpreadsheet")]
 		Spreadsheet,
+		/// <summary>Text that shows file system content.</summary>
 		[Field ("UIAccessibilityTextualContextFileSystem")]
 		FileSystem,
+		/// <summary>Source code.</summary>
 		[Field ("UIAccessibilityTextualContextSourceCode")]
 		SourceCode,
+		/// <summary>Text in a console.</summary>
 		[Field ("UIAccessibilityTextualContextConsole")]
 		Console,
 	}

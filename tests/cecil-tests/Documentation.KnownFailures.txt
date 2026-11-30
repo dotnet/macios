@@ -6031,13 +6031,6 @@ F:TVServices.TVTopShelfSectionedItemImageShape.Hdtv
 F:TVServices.TVTopShelfSectionedItemImageShape.Poster
 F:TVServices.TVTopShelfSectionedItemImageShape.Square
 F:UIKit.UIAccessibilityContainerType.SemanticGroup
-F:UIKit.UIAccessibilityTextualContext.Console
-F:UIKit.UIAccessibilityTextualContext.FileSystem
-F:UIKit.UIAccessibilityTextualContext.Messaging
-F:UIKit.UIAccessibilityTextualContext.Narrative
-F:UIKit.UIAccessibilityTextualContext.SourceCode
-F:UIKit.UIAccessibilityTextualContext.Spreadsheet
-F:UIKit.UIAccessibilityTextualContext.WordProcessing
 F:UIKit.UIAccessibilityTraits.Adjustable
 F:UIKit.UIAccessibilityTraits.AllowsDirectInteraction
 F:UIKit.UIAccessibilityTraits.Button
@@ -58517,7 +58510,6 @@ T:UIKit.UIAccessibilityCustomRotorItemResult
 T:UIKit.UIAccessibilityCustomRotorSearch
 T:UIKit.UIAccessibilityCustomRotorSearchPredicate
 T:UIKit.UIAccessibilityElement
-T:UIKit.UIAccessibilityTextualContext
 T:UIKit.UIAccessibilityTraits
 T:UIKit.UIAction
 T:UIKit.UIActionHandler

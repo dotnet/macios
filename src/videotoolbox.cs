@@ -3144,10 +3144,13 @@ namespace VideoToolbox {
 		VTMotionBlurParametersSubmissionMode SubmissionMode { get; }
 	}
 
+	/// <summary>Enumerates the quality priorities of optical flow.</summary>
 	[MacCatalyst (18, 4), NoTV, iOS (26, 0), Mac (15, 4)]
 	[Native]
 	public enum VTOpticalFlowConfigurationQualityPrioritization : long {
+		/// <summary>A balance between speed and quality.</summary>
 		Normal = 1,
+		/// <summary>Prioritize quality.</summary>
 		Quality = 2,
 	}
 

@@ -6275,8 +6275,6 @@ F:VideoToolbox.VTDecodeFrameFlags.None
 F:VideoToolbox.VTDecodeInfoFlags.FrameInterrupted
 F:VideoToolbox.VTDecodeInfoFlags.None
 F:VideoToolbox.VTDecodeInfoFlags.SkippedLeadingFrameDropped
-F:VideoToolbox.VTOpticalFlowConfigurationQualityPrioritization.Normal
-F:VideoToolbox.VTOpticalFlowConfigurationQualityPrioritization.Quality
 F:VideoToolbox.VTOpticalFlowConfigurationRevision.Revision1
 F:VideoToolbox.VTOpticalFlowParametersSubmissionMode.Random
 F:VideoToolbox.VTOpticalFlowParametersSubmissionMode.Sequential
@@ -58272,7 +58270,6 @@ T:VideoToolbox.VTMotionBlurParameters
 T:VideoToolbox.VTMotionEstimationSessionCreationOption
 T:VideoToolbox.VTMotionEstimationSessionCreationOptionKey
 T:VideoToolbox.VTOpticalFlowConfiguration
-T:VideoToolbox.VTOpticalFlowConfigurationQualityPrioritization
 T:VideoToolbox.VTOpticalFlowConfigurationRevision
 T:VideoToolbox.VTOpticalFlowParameters
 T:VideoToolbox.VTOpticalFlowParametersSubmissionMode

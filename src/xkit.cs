@@ -4545,14 +4545,21 @@ namespace UIKit {
 		CGPoint ConvertInteractionPoint (CGPoint point, INSTextLocation containerLocation);
 	}
 
+	/// <summary>Enumerates the directions a text selection can move in.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSTextSelectionNavigationDirection : long {
+		/// <summary>Forward in the text.</summary>
 		Forward,
+		/// <summary>Backward in the text.</summary>
 		Backward,
+		/// <summary>To the right.</summary>
 		Right,
+		/// <summary>To the left.</summary>
 		Left,
+		/// <summary>Up.</summary>
 		Up,
+		/// <summary>Down.</summary>
 		Down,
 	}
 

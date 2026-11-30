@@ -6986,11 +6986,15 @@ namespace WebKit {
 		NSUrl LinkUrl { get; }
 	}
 
+	/// <summary>Enumerates the content modes of a web page.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum WKContentMode : long {
+		/// <summary>The content mode that's recommended for the current device.</summary>
 		Recommended,
+		/// <summary>Content optimized for mobile devices.</summary>
 		Mobile,
+		/// <summary>Content optimized for desktop computers.</summary>
 		Desktop,
 	}
 

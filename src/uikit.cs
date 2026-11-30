@@ -34416,12 +34416,16 @@ namespace UIKit {
 		NativeHandle Constructor (CGRect frame);
 	}
 
+	/// <summary>Enumerates the visibility of list separators.</summary>
 	[NoTV, iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Native]
 	public enum UIListSeparatorVisibility : long {
+		/// <summary>The system picks the visibility.</summary>
 		Automatic,
+		/// <summary>The separator is visible.</summary>
 		Visible,
+		/// <summary>The separator is hidden.</summary>
 		Hidden,
 	}
 

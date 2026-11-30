@@ -6068,9 +6068,6 @@ F:UIKit.UIImpactFeedbackStyle.Soft
 F:UIKit.UILayoutPriority.DragThatCannotResizeScene
 F:UIKit.UILayoutPriority.DragThatCanResizeScene
 F:UIKit.UILayoutPriority.SceneSizeStayPut
-F:UIKit.UIListSeparatorVisibility.Automatic
-F:UIKit.UIListSeparatorVisibility.Hidden
-F:UIKit.UIListSeparatorVisibility.Visible
 F:UIKit.UIMailConversationEntryKind.News
 F:UIKit.UIMailConversationEntryKind.None
 F:UIKit.UIMailConversationEntryKind.Personal
@@ -58296,7 +58293,6 @@ T:UIKit.UIListContentImageProperties
 T:UIKit.UIListContentTextProperties
 T:UIKit.UIListContentView
 T:UIKit.UIListSeparatorConfiguration
-T:UIKit.UIListSeparatorVisibility
 T:UIKit.UILocalizedIndexedCollation
 T:UIKit.UILongPressGestureRecognizer
 T:UIKit.UIMailConversationContext

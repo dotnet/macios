@@ -66,11 +66,16 @@ namespace AudioToolbox {
 		Auto = 2,
 	}
 
+	/// <summary>Enumerates how much other audio is reduced while a voice processing audio unit is active.</summary>
 	[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 	public enum AUVoiceIOOtherAudioDuckingLevel : uint {
+		/// <summary>Use the system's default ducking level.</summary>
 		Default = 0,
+		/// <summary>Apply the minimum amount of ducking.</summary>
 		Min = 10,
+		/// <summary>Apply a moderate amount of ducking.</summary>
 		Mid = 20,
+		/// <summary>Apply the maximum amount of ducking.</summary>
 		Max = 30,
 	}
 

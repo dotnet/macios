@@ -572,10 +572,6 @@ F:AudioToolbox.AudioSettingsFlags.ExpertParameter
 F:AudioToolbox.AudioSettingsFlags.InvisibleParameter
 F:AudioToolbox.AudioSettingsFlags.MetaParameter
 F:AudioToolbox.AudioSettingsFlags.UserInterfaceParameter
-F:AudioToolbox.AUVoiceIOOtherAudioDuckingLevel.Default
-F:AudioToolbox.AUVoiceIOOtherAudioDuckingLevel.Max
-F:AudioToolbox.AUVoiceIOOtherAudioDuckingLevel.Mid
-F:AudioToolbox.AUVoiceIOOtherAudioDuckingLevel.Min
 F:AudioToolbox.MidiData.buffer
 F:AudioToolbox.MidiData.data
 F:AudioToolbox.MidiData.len
@@ -52943,7 +52939,6 @@ T:AudioToolbox.AudioPacketDependencyInfoTranslation
 T:AudioToolbox.AudioPacketRangeByteCountTranslation
 T:AudioToolbox.AudioPacketRollDistanceTranslation
 T:AudioToolbox.AudioSettingsFlags
-T:AudioToolbox.AUVoiceIOOtherAudioDuckingLevel
 T:AudioUnit.AU3DMixerRenderingFlags
 T:AudioUnit.AudioAggregateDriftCompensation
 T:AudioUnit.AudioComponentValidationResult

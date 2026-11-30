@@ -1144,8 +1144,6 @@ F:CallKit.CXErrorCodeIncomingCallError.CallIsProtected
 F:CallKit.CXErrorCodeIncomingCallError.FilteredBySensitiveParticipants
 F:CallKit.CXErrorCodeIncomingCallError.FilteredDuringRestrictedSharingMode
 F:CallKit.CXErrorCodeRequestTransactionError.CallIsProtected
-F:CarPlay.CPTrafficSide.Left
-F:CarPlay.CPTrafficSide.Right
 F:CFNetwork.CFHTTPMessage.AuthenticationScheme.Basic
 F:CFNetwork.CFHTTPMessage.AuthenticationScheme.Default
 F:CFNetwork.CFHTTPMessage.AuthenticationScheme.Digest
@@ -53981,7 +53979,6 @@ T:CarPlay.CPTemplateOperationCompletionHandler
 T:CarPlay.CPTextButton
 T:CarPlay.CPThumbnailImage
 T:CarPlay.CPTimeRemainingColor
-T:CarPlay.CPTrafficSide
 T:CarPlay.CPTripEstimateStyle
 T:CarPlay.CPTripPreviewTextConfiguration
 T:CarPlay.CPVoiceControlState

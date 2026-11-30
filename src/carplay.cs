@@ -410,10 +410,13 @@ namespace CarPlay {
 		Roundabout = 1,
 	}
 
+	/// <summary>Enumerates the side of the road that traffic drives on.</summary>
 	[NoTV, NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum CPTrafficSide : ulong {
+		/// <summary>Traffic drives on the right.</summary>
 		Right = 0,
+		/// <summary>Traffic drives on the left.</summary>
 		Left = 1,
 	}
 

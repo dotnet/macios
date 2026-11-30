@@ -27788,10 +27788,13 @@ namespace AVFoundation {
 
 	interface IAVMetricEventStreamSubscriber { }
 
+	/// <summary>Enumerates the types of segments of a player item.</summary>
 	[MacCatalyst (18, 0), TV (18, 0), Mac (15, 0), iOS (18, 0)]
 	[Native]
 	public enum AVPlayerItemSegmentType : long {
+		/// <summary>A segment of the primary content.</summary>
 		Primary = 0,
+		/// <summary>A segment of interstitial content.</summary>
 		Interstitial = 1,
 	}
 

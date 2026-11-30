@@ -66,19 +66,30 @@ namespace PushToTalk {
 		InstantiationAlreadyInProgress = 5,
 	}
 
+	/// <summary>Enumerates the errors that can occur with a push-to-talk channel.</summary>
 	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	[ErrorDomain ("PTChannelErrorDomain")]
 	public enum PTChannelError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 0,
+		/// <summary>The channel wasn't found.</summary>
 		ChannelNotFound = 1,
+		/// <summary>The limit on the number of channels was reached.</summary>
 		ChannelLimitReached = 2,
+		/// <summary>A call is active.</summary>
 		CallActive = 3,
+		/// <summary>A transmission is already in progress.</summary>
 		TransmissionInProgress = 4,
+		/// <summary>The transmission wasn't found.</summary>
 		TransmissionNotFound = 5,
+		/// <summary>The app isn't in the foreground.</summary>
 		AppNotForeground = 6,
+		/// <summary>A device management restriction prevents the operation.</summary>
 		DeviceManagementRestriction = 7,
+		/// <summary>A Screen Time restriction prevents the operation.</summary>
 		ScreenTimeRestriction = 8,
+		/// <summary>The transmission isn't allowed.</summary>
 		TransmissionNotAllowed = 9,
 	}
 

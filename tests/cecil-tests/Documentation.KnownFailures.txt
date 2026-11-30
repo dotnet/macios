@@ -6091,9 +6091,6 @@ F:UIKit.UITouchProperties.Roll
 F:UIKit.UITouchType.IndirectPointer
 F:UIKit.UIUserInterfaceIdiom.Mac
 F:UIKit.UIUserInterfaceIdiom.Vision
-F:UIKit.UIUserInterfaceLevel.Base
-F:UIKit.UIUserInterfaceLevel.Elevated
-F:UIKit.UIUserInterfaceLevel.Unspecified
 F:UIKit.UIVerticalBarBehavior.Automatic
 F:UIKit.UIVerticalBarBehavior.Disabled
 F:UIKit.UIVerticalBarCompressionBehavior.Automatic
@@ -58210,7 +58207,6 @@ T:UIKit.UIUpdateActionPhase
 T:UIKit.UIUpdateInfo
 T:UIKit.UIUpdateLink
 T:UIKit.UIUpdateLinkCallback
-T:UIKit.UIUserInterfaceLevel
 T:UIKit.UIVerticalBarBehavior
 T:UIKit.UIVerticalBarCompressionBehavior
 T:UIKit.UIVerticalBarEdge

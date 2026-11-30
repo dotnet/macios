@@ -4127,12 +4127,16 @@ namespace UIKit {
 		Bold,
 	}
 
+	/// <summary>Enumerates the elevation levels of the user interface.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIUserInterfaceLevel : long {
+		/// <summary>The level isn't specified.</summary>
 		Unspecified = -1,
+		/// <summary>The base level.</summary>
 		Base,
+		/// <summary>The elevated level.</summary>
 		Elevated,
 	}
 

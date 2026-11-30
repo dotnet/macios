@@ -1680,14 +1680,18 @@ namespace AVFoundation {
 		UnknownWritingSpeed,
 	}
 
+	/// <summary>Enumerates the reasons professional video storage is busy.</summary>
 	[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 	public enum AVProVideoStorageBusyReason {
+		/// <summary>The storage is adjusting its capacity.</summary>
 		[Field ("AVProVideoStorageBusyReasonAdjustingCapacity")]
 		AdjustingCapacity,
 
+		/// <summary>The storage is replenishing.</summary>
 		[Field ("AVProVideoStorageBusyReasonReplenishing")]
 		Replenishing,
 
+		/// <summary>The storage is being used for capturing.</summary>
 		[Field ("AVProVideoStorageBusyReasonCapturing")]
 		Capturing,
 	}

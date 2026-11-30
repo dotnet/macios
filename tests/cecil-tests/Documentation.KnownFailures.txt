@@ -882,9 +882,6 @@ F:AVFoundation.AVMetadataObjectType.HumanFullBody
 F:AVFoundation.AVMetadataObjectType.MicroPdf417Code
 F:AVFoundation.AVMetadataObjectType.MicroQRCode
 F:AVFoundation.AVMetadataObjectType.SalientObject
-F:AVFoundation.AVProVideoStorageBusyReason.AdjustingCapacity
-F:AVFoundation.AVProVideoStorageBusyReason.Capturing
-F:AVFoundation.AVProVideoStorageBusyReason.Replenishing
 F:AVFoundation.AVSampleBufferRequestMode.Opportunistic
 F:AVFoundation.AVSampleCursorAudioDependencyInfo.IsIndependentlyDecodable
 F:AVFoundation.AVSampleCursorAudioDependencyInfo.PacketRefreshCount
@@ -54075,7 +54072,6 @@ T:AVFoundation.AVPlayerVideoOutput
 T:AVFoundation.AVPlayerVideoOutputConfiguration
 T:AVFoundation.AVPortraitEffectsMatte
 T:AVFoundation.AVProVideoStorage
-T:AVFoundation.AVProVideoStorageBusyReason
 T:AVFoundation.AVProVideoStorageReplenishCapacityCompletionHandler
 T:AVFoundation.AVQueuePlayer
 T:AVFoundation.AVRenderedCaptionImage

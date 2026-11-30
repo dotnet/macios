@@ -2540,10 +2540,13 @@ namespace Metal {
 		Timestamp,
 	}
 
+	/// <summary>Enumerates whether a pipeline supports indirect command buffers.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTL4IndirectCommandBufferSupportState : long {
+		/// <summary>The pipeline doesn't support indirect command buffers.</summary>
 		Disabled = 0,
+		/// <summary>The pipeline supports indirect command buffers.</summary>
 		Enabled = 1,
 	}
 

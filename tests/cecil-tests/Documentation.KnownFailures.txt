@@ -3243,8 +3243,6 @@ F:HealthKit.HKQuantityTypeIdentifier.WalkingSpeed
 F:HealthKit.HKQuantityTypeIdentifier.WalkingStepLength
 F:HealthKit.HKQuantityTypeIdentifier.WaterTemperature
 F:HealthKit.HKQuantityTypeIdentifier.WorkoutEffortScore
-F:HealthKit.HKScoredAssessmentTypeIdentifier.Gad7
-F:HealthKit.HKScoredAssessmentTypeIdentifier.Phq9
 F:HealthKit.HKStateOfMindAssociation.Community
 F:HealthKit.HKStateOfMindAssociation.CurrentEvents
 F:HealthKit.HKStateOfMindAssociation.Dating
@@ -55846,7 +55844,6 @@ T:HealthKit.HKQuantitySeriesSampleQueryQuantityHandler
 T:HealthKit.HKQueryDescriptor
 T:HealthKit.HKScoredAssessment
 T:HealthKit.HKScoredAssessmentType
-T:HealthKit.HKScoredAssessmentTypeIdentifier
 T:HealthKit.HKSeriesBuilder
 T:HealthKit.HKSeriesSample
 T:HealthKit.HKSeriesType

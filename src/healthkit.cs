@@ -6267,10 +6267,13 @@ namespace HealthKit {
 		HKStateOfMind Create (NSDate date, HKStateOfMindKind kind, double valence, [BindAs (typeof (HKStateOfMindLabel []))] NSNumber [] labels, [BindAs (typeof (HKStateOfMindAssociation []))] NSNumber [] associations, [NullAllowed] NSDictionary<NSString, NSObject> metadata);
 	}
 
+	/// <summary>Enumerates the identifiers of scored assessment types.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum HKScoredAssessmentTypeIdentifier {
+		/// <summary>The GAD-7 anxiety assessment.</summary>
 		[Field ("HKScoredAssessmentTypeIdentifierGAD7")]
 		Gad7,
+		/// <summary>The PHQ-9 depression assessment.</summary>
 		[Field ("HKScoredAssessmentTypeIdentifierPHQ9")]
 		Phq9,
 	}

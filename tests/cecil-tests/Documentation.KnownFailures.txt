@@ -3452,19 +3452,6 @@ F:HomeKit.HMServiceType.WiFiRouter
 F:HomeKit.HMServiceType.WiFiSatellite
 F:IdentityLookup.ILMessageFilterAction.Promotion
 F:IdentityLookup.ILMessageFilterAction.Transaction
-F:IdentityLookup.ILMessageFilterSubAction.None
-F:IdentityLookup.ILMessageFilterSubAction.PromotionalCoupons
-F:IdentityLookup.ILMessageFilterSubAction.PromotionalOffers
-F:IdentityLookup.ILMessageFilterSubAction.PromotionalOthers
-F:IdentityLookup.ILMessageFilterSubAction.TransactionalCarrier
-F:IdentityLookup.ILMessageFilterSubAction.TransactionalFinance
-F:IdentityLookup.ILMessageFilterSubAction.TransactionalHealth
-F:IdentityLookup.ILMessageFilterSubAction.TransactionalOrders
-F:IdentityLookup.ILMessageFilterSubAction.TransactionalOthers
-F:IdentityLookup.ILMessageFilterSubAction.TransactionalPublicServices
-F:IdentityLookup.ILMessageFilterSubAction.TransactionalReminders
-F:IdentityLookup.ILMessageFilterSubAction.TransactionalRewards
-F:IdentityLookup.ILMessageFilterSubAction.TransactionalWeather
 F:ImageCaptureCore.ICBrowsedDeviceType.Bluetooth
 F:ImageCaptureCore.ICBrowsedDeviceType.Bonjour
 F:ImageCaptureCore.ICBrowsedDeviceType.Camera
@@ -56226,7 +56213,6 @@ T:HomeKit.HMZone
 T:IdentityLookup.ILMessageFilterCapabilitiesQueryRequest
 T:IdentityLookup.ILMessageFilterCapabilitiesQueryResponse
 T:IdentityLookup.ILMessageFilterError
-T:IdentityLookup.ILMessageFilterSubAction
 T:ImageCaptureCore.ICBrowsedDeviceType
 T:ImageCaptureCore.ICButtonType
 T:ImageCaptureCore.ICCameraDevice

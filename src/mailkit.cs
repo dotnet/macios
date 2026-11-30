@@ -437,11 +437,14 @@ namespace MailKit {
 		void EncodeMessage (MEMessage message, MEComposeContext composeContext, Action<MEMessageEncodingResult> completionHandler);
 	}
 
+	/// <summary>Enumerates the errors of message security handlers.</summary>
 	[ErrorDomain ("MEMessageSecurityErrorDomain")]
 	[NoTV, NoMacCatalyst, NoiOS]
 	[Native]
 	public enum MEMessageSecurityErrorCode : long {
+		/// <summary>An error occurred while encoding the message.</summary>
 		EncodingError = 0,
+		/// <summary>An error occurred while decoding the message.</summary>
 		DecodingError = 1,
 	}
 

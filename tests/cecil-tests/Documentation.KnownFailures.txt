@@ -3320,8 +3320,6 @@ F:LocalAuthentication.LAStatus.BiometryNotPaired
 F:LocalAuthentication.LAStatus.CompanionNotAvailable
 F:LocalAuthentication.LAStatus.InvalidDimension
 F:LocalAuthentication.LAStatus.WatchNotAvailable
-F:MailKit.MEMessageSecurityErrorCode.DecodingError
-F:MailKit.MEMessageSecurityErrorCode.EncodingError
 F:MailKit.MEMessageState.Draft
 F:MailKit.MEMessageState.Received
 F:MailKit.MEMessageState.Sending
@@ -55402,7 +55400,6 @@ T:MailKit.MEMessage
 T:MailKit.MEMessageAction
 T:MailKit.MEMessageActionDecision
 T:MailKit.MEMessageEncodingResult
-T:MailKit.MEMessageSecurityErrorCode
 T:MailKit.MEMessageSecurityInformation
 T:MailKit.MEMessageSigner
 T:MailKit.MEMessageState

@@ -2689,12 +2689,16 @@ namespace Intents {
 		Recommended,
 	}
 
+	/// <summary>Enumerates the subscription states of a user of a media service.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INMediaUserContextSubscriptionStatus : long {
+		/// <summary>The subscription status is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The user isn't subscribed.</summary>
 		NotSubscribed,
+		/// <summary>The user is subscribed.</summary>
 		Subscribed,
 	}
 

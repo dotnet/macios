@@ -3760,9 +3760,6 @@ F:Intents.INIntentIdentifier.AnswerCall
 F:Intents.INIntentIdentifier.HangUpCall
 F:Intents.INIntentIdentifier.None
 F:Intents.INIntentIdentifier.StartCall
-F:Intents.INMediaUserContextSubscriptionStatus.NotSubscribed
-F:Intents.INMediaUserContextSubscriptionStatus.Subscribed
-F:Intents.INMediaUserContextSubscriptionStatus.Unknown
 F:Intents.INMessageReactionType.Emoji
 F:Intents.INMessageReactionType.Generic
 F:Intents.INMessageReactionType.Unknown
@@ -56390,7 +56387,6 @@ T:Intents.INMediaItem
 T:Intents.INMediaItemResolutionResult
 T:Intents.INMediaSearch
 T:Intents.INMediaUserContext
-T:Intents.INMediaUserContextSubscriptionStatus
 T:Intents.INMessageLinkMetadata
 T:Intents.INMessageReaction
 T:Intents.INMessageReactionType

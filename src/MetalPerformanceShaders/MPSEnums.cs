@@ -710,12 +710,16 @@ namespace MetalPerformanceShaders {
 		Src4TextureType = (MPSConstants.FunctionConstantIndex >> (int) (4 * BitCount)) & Mask,
 	}
 
+	/// <summary>Enumerates the options for choosing a Metal device. Values can be combined.</summary>
 	[Flags]
 	[Native]
 	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	public enum MPSDeviceOptions : ulong {
+		/// <summary>The default device options.</summary>
 		Default = 0x0,
+		/// <summary>Prefer a low-power device.</summary>
 		LowPower = 0x1,
+		/// <summary>Skip removable devices.</summary>
 		SkipRemovable = 0x2,
 	}
 

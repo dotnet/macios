@@ -4025,9 +4025,6 @@ F:MetalPerformanceShaders.MPSDataType.Int64
 F:MetalPerformanceShaders.MPSDataType.UInt2
 F:MetalPerformanceShaders.MPSDataType.UInt4
 F:MetalPerformanceShaders.MPSDataType.UInt64
-F:MetalPerformanceShaders.MPSDeviceOptions.Default
-F:MetalPerformanceShaders.MPSDeviceOptions.LowPower
-F:MetalPerformanceShaders.MPSDeviceOptions.SkipRemovable
 F:MetalPerformanceShaders.MPSDimensionSlice.Length
 F:MetalPerformanceShaders.MPSDimensionSlice.Start
 F:MetalPerformanceShaders.MPSFloatDataTypeBit.ExponentBit
@@ -56138,7 +56135,6 @@ T:MetalPerformanceShaders.MPSCnnYoloLossDescriptor
 T:MetalPerformanceShaders.MPSCnnYoloLossNode
 T:MetalPerformanceShaders.MPSCommandBuffer
 T:MetalPerformanceShaders.MPSConstants
-T:MetalPerformanceShaders.MPSDeviceOptions
 T:MetalPerformanceShaders.MPSDimensionSlice
 T:MetalPerformanceShaders.MPSFloatDataTypeBit
 T:MetalPerformanceShaders.MPSFloatDataTypeShift

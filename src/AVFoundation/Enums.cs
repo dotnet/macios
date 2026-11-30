@@ -1641,17 +1641,22 @@ namespace AVFoundation {
 		IncompatibleTemporaryDirectoryContents,
 	}
 
+	/// <summary>Enumerates the reasons an external storage device isn't recommended for capture.</summary>
 	[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 	public enum AVExternalStorageDeviceReasonNotRecommendedForCaptureUse {
+		/// <summary>The device is encrypted.</summary>
 		[Field ("AVExternalStorageDeviceReasonNotRecommendedForCaptureUseEncrypted")]
 		Encrypted,
 
+		/// <summary>The device uses an unsupported file system.</summary>
 		[Field ("AVExternalStorageDeviceReasonNotRecommendedForCaptureUseUnsupportedFileSystem")]
 		UnsupportedFileSystem,
 
+		/// <summary>The device has a slow writing speed.</summary>
 		[Field ("AVExternalStorageDeviceReasonNotRecommendedForCaptureUseSlowWritingSpeed")]
 		SlowWritingSpeed,
 
+		/// <summary>The writing speed of the device isn't known.</summary>
 		[Field ("AVExternalStorageDeviceReasonNotRecommendedForCaptureUseUnknownWritingSpeed")]
 		UnknownWritingSpeed,
 	}

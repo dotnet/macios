@@ -306,12 +306,15 @@ namespace SensorKit {
 		DeviceUnlocked,
 	}
 
+	/// <summary>Enumerates the wrists a watch can be worn on.</summary>
 	[NoTV, NoMac]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	enum SRWristLocation : long {
+		/// <summary>The left wrist.</summary>
 		Left,
+		/// <summary>The right wrist.</summary>
 		Right,
 	}
 

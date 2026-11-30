@@ -28,10 +28,13 @@ namespace CarPlay {
 		Circle = 1,
 	}
 
+	/// <summary>Enumerates the shapes of the elements in an image grid list row item.</summary>
 	[NoTV, NoMac, iOS (26, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum CPListImageRowItemImageGridElementShape : long {
+		/// <summary>A rounded rectangle.</summary>
 		RoundedRect = 0,
+		/// <summary>A circle.</summary>
 		Circle = 1,
 	}
 

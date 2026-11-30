@@ -2082,13 +2082,17 @@ namespace Metal {
 		Unspecified = ulong.MaxValue,
 	}
 
+	/// <summary>Enumerates the errors that can occur when creating a counter sample buffer.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	[ErrorDomain ("MTLCounterErrorDomain")]
 	public enum MTLCounterSampleBufferError : long {
+		/// <summary>There isn't enough memory to create the buffer.</summary>
 		OutOfMemory,
+		/// <summary>The buffer descriptor is invalid.</summary>
 		Invalid = 1,
+		/// <summary>An internal error occurred.</summary>
 		Internal = 2,
 	}
 

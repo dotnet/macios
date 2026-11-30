@@ -4233,9 +4233,6 @@ F:Metal.MTLColorWriteMask.Unspecialized
 F:Metal.MTLCommandBufferError.StackOverflow
 F:Metal.MTLCoordinate2D.X
 F:Metal.MTLCoordinate2D.Y
-F:Metal.MTLCounterSampleBufferError.Internal
-F:Metal.MTLCounterSampleBufferError.Invalid
-F:Metal.MTLCounterSampleBufferError.OutOfMemory
 F:Metal.MTLCounterSamplingPoint.BlitBoundary
 F:Metal.MTLCounterSamplingPoint.DispatchBoundary
 F:Metal.MTLCounterSamplingPoint.DrawBoundary
@@ -56851,7 +56848,6 @@ T:Metal.MTLComputePassSampleBufferAttachmentDescriptor
 T:Metal.MTLComputePassSampleBufferAttachmentDescriptorArray
 T:Metal.MTLCoordinate2D
 T:Metal.MTLCounterSampleBufferDescriptor
-T:Metal.MTLCounterSampleBufferError
 T:Metal.MTLCounterSamplingPoint
 T:Metal.MTLCreateComputePipelineStateCompletionHandler
 T:Metal.MTLCreateDynamicLibraryCompletionHandler

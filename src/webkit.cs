@@ -8634,10 +8634,12 @@ namespace WebKit {
 		WebRequest = 1 << 15,
 	}
 
+	/// <summary>Enumerates the types of data stored by a web view.</summary>
 	[Flags]
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum WKWebViewDataType : ulong {
+		/// <summary>Data in session storage.</summary>
 		SessionStorage = 1uL << 0,
 	}
 }

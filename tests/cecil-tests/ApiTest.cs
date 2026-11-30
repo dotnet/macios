@@ -280,6 +280,8 @@ namespace Cecil.Tests {
 		[Test]
 		public void NoPublicStructFields ()
 		{
+			Configuration.IgnoreIfAnyIgnoredPlatforms ();
+
 			var failures = new Dictionary<string, (string Message, string Location)> ();
 			foreach (var info in Helper.NetPlatformImplementationAssemblyDefinitions) {
 				foreach (var type in info.Assembly.EnumerateTypes (t => t.IsValueType && !t.IsEnum && t.IsPubliclyVisible ())) {

@@ -6051,9 +6051,6 @@ F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterial
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialDark
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialLight
 F:UIKit.UIButtonType.Close
-F:UIKit.UIContextMenuConfigurationElementOrder.Automatic
-F:UIKit.UIContextMenuConfigurationElementOrder.Fixed
-F:UIKit.UIContextMenuConfigurationElementOrder.Priority
 F:UIKit.UIContextMenuInteractionAppearance.Compact
 F:UIKit.UIContextMenuInteractionAppearance.Rich
 F:UIKit.UIContextMenuInteractionAppearance.Unknown
@@ -58477,7 +58474,6 @@ T:UIKit.UIContentUnavailableTextProperties
 T:UIKit.UIContentUnavailableView
 T:UIKit.UIContextMenuActionProvider
 T:UIKit.UIContextMenuConfiguration
-T:UIKit.UIContextMenuConfigurationElementOrder
 T:UIKit.UIContextMenuContentPreviewProvider
 T:UIKit.UIContextMenuInteraction
 T:UIKit.UIContextMenuInteractionAppearance

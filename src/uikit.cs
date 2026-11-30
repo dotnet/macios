@@ -4136,11 +4136,15 @@ namespace UIKit {
 		EnabledIncludingConstraints,
 	}
 
+	/// <summary>Enumerates how the elements of a context menu are ordered.</summary>
 	[TV (17, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UIContextMenuConfigurationElementOrder : long {
+		/// <summary>The system picks the order.</summary>
 		Automatic = 0,
+		/// <summary>The most important elements are placed closest to the user's finger.</summary>
 		Priority,
+		/// <summary>The elements are shown in the order they were added.</summary>
 		Fixed,
 	}
 

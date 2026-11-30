@@ -30882,13 +30882,13 @@ namespace UIKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIPencilPreferredAction : long {
-		/// <summary>Ignores the gesture.</summary>
+		/// <summary>No action, or the user disabled pencil interactions in the Accessibility settings.</summary>
 		Ignore = 0,
 		/// <summary>Switches between the current tool and the eraser.</summary>
 		SwitchEraser,
-		/// <summary>Switches to the previously used tool.</summary>
+		/// <summary>Switches between the current tool and the previously used tool.</summary>
 		SwitchPrevious,
-		/// <summary>Shows the color palette.</summary>
+		/// <summary>Shows and hides the color palette.</summary>
 		ShowColorPalette,
 		/// <summary>Shows the ink attributes.</summary>
 		[iOS (16, 0), MacCatalyst (16, 0)]

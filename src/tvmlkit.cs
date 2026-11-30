@@ -112,13 +112,19 @@ namespace TVMLKit {
 		Change,
 	}
 
+	/// <summary>Enumerates which parts of a TVML element need to be updated.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVElementUpdateType : long {
+		/// <summary>No update is needed.</summary>
 		None,
+		/// <summary>The element's subtree needs to be updated.</summary>
 		Subtree,
+		/// <summary>The element's styles need to be updated.</summary>
 		Styles,
+		/// <summary>The element's children need to be updated.</summary>
 		Children,
+		/// <summary>The element itself needs to be updated.</summary>
 		Self,
 	}
 

@@ -5124,11 +5124,6 @@ F:TouchController.TCControlLayoutAnchorCoordinateSystem.Absolute
 F:TouchController.TCControlLayoutAnchorCoordinateSystem.Relative
 F:TouchController.TCThrottleOrientation.Horizontal
 F:TouchController.TCThrottleOrientation.Vertical
-F:TVMLKit.TVElementUpdateType.Children
-F:TVMLKit.TVElementUpdateType.None
-F:TVMLKit.TVElementUpdateType.Self
-F:TVMLKit.TVElementUpdateType.Styles
-F:TVMLKit.TVElementUpdateType.Subtree
 F:TVMLKit.TVImageType.Decoration
 F:TVMLKit.TVImageType.Fullscreen
 F:TVMLKit.TVImageType.Hero
@@ -57531,7 +57526,6 @@ T:TVMLKit.TVBrowserViewController
 T:TVMLKit.TVColor
 T:TVMLKit.TVDocumentViewController
 T:TVMLKit.TVElementFactory
-T:TVMLKit.TVElementUpdateType
 T:TVMLKit.TVHighlight
 T:TVMLKit.TVHighlightGroup
 T:TVMLKit.TVImageElement

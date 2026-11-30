@@ -102,12 +102,17 @@ namespace AuthenticationServices {
 		ImmediatelyAvailableCredentials = 1uL << 0,
 	}
 
+	/// <summary>Enumerates the authentication methods of a Platform SSO extension.</summary>
 	[NoTV, NoiOS, NoMacCatalyst]
 	[Native]
 	public enum ASAuthorizationProviderExtensionAuthenticationMethod : long {
+		/// <summary>Authenticates with a password.</summary>
 		Password = 1,
+		/// <summary>Authenticates with a key stored in the Secure Enclave.</summary>
 		UserSecureEnclaveKey = 2,
+		/// <summary>Authenticates with a smart card.</summary>
 		SmartCard = 3,
+		/// <summary>Authenticates with OpenID.</summary>
 		[Mac (27, 0)]
 		OpenId = 5,
 	}

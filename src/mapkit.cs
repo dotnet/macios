@@ -3273,15 +3273,22 @@ namespace MapKit {
 		bool ShowsTraffic { get; set; }
 	}
 
+	/// <summary>Enumerates the parts of an address that an address filter can include. Values can be combined.</summary>
 	[Flags]
 	[Native]
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum MKAddressFilterOption : ulong {
+		/// <summary>The country.</summary>
 		Country = 1 << 0,
+		/// <summary>The administrative area, such as a state or province.</summary>
 		AdministrativeArea = 1 << 1,
+		/// <summary>The sub-administrative area, such as a county.</summary>
 		SubAdministrativeArea = 1 << 2,
+		/// <summary>The locality, such as a city.</summary>
 		Locality = 1 << 3,
+		/// <summary>The sub-locality, such as a neighborhood.</summary>
 		SubLocality = 1 << 4,
+		/// <summary>The postal code.</summary>
 		PostalCode = 1 << 5,
 	}
 

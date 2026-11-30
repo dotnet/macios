@@ -3590,12 +3590,6 @@ F:MailKit.MEMessageSecurityErrorCode.EncodingError
 F:MailKit.MEMessageState.Draft
 F:MailKit.MEMessageState.Received
 F:MailKit.MEMessageState.Sending
-F:MapKit.MKAddressFilterOption.AdministrativeArea
-F:MapKit.MKAddressFilterOption.Country
-F:MapKit.MKAddressFilterOption.Locality
-F:MapKit.MKAddressFilterOption.PostalCode
-F:MapKit.MKAddressFilterOption.SubAdministrativeArea
-F:MapKit.MKAddressFilterOption.SubLocality
 F:MapKit.MKAddressRepresentationsContextStyle.Automatic
 F:MapKit.MKAddressRepresentationsContextStyle.Full
 F:MapKit.MKAddressRepresentationsContextStyle.Short
@@ -55868,7 +55862,6 @@ T:MailKit.MEMessageState
 T:MailKit.MEOutgoingMessageEncodingStatus
 T:MapKit.MKAddress
 T:MapKit.MKAddressFilter
-T:MapKit.MKAddressFilterOption
 T:MapKit.MKAddressRepresentations
 T:MapKit.MKAddressRepresentationsContextStyle
 T:MapKit.MKAnnotationView

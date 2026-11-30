@@ -396,11 +396,29 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "Full", "Release", true)]
 		public void PackageVersionDowngradeAndUpgrade (ApplePlatform platform, string runtimeIdentifiers, string linkMode, string configuration, bool publishAot)
 		{
+			PackageVersionDowngradeAndUpgradeImpl (platform, runtimeIdentifiers, linkMode, configuration, publishAot);
+		}
+
+		[Test]
+		[Category ("RemoteWindows")]
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "None", "Debug", false)]
+		public void PackageVersionDowngradeAndUpgradeOnRemoteWindows (ApplePlatform platform, string runtimeIdentifiers, string linkMode, string configuration, bool publishAot)
+		{
+			Configuration.IgnoreIfNotOnWindows ();
+			PackageVersionDowngradeAndUpgradeImpl (platform, runtimeIdentifiers, linkMode, configuration, publishAot, isRemoteWindows: true);
+		}
+
+		void PackageVersionDowngradeAndUpgradeImpl (ApplePlatform platform, string runtimeIdentifiers, string linkMode, string configuration, bool publishAot, bool isRemoteWindows = false)
+		{
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
 
 			var projectPath = GenerateProject (platform, TestName, runtimeIdentifiers, out _);
 			var appPath = GetAppPath (projectPath, platform, runtimeIdentifiers, configuration);
+			if (isRemoteWindows) {
+				var binDir = GetBinDir (projectPath, platform, runtimeIdentifiers, configuration);
+				appPath = Path.Combine (binDir, "AppBundle", Path.GetFileName (appPath));
+			}
 			var projectDir = Path.GetDirectoryName (projectPath)!;
 			var mainFile = Path.Combine (projectDir, "Main.cs");
 			var linkModeProperty = platform == ApplePlatform.MacOSX ? "LinkMode" : "MtouchLink";
@@ -439,6 +457,8 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 			properties ["Configuration"] = configuration;
 			properties ["SuppressTrimAnalysisWarnings"] = "true";
 			properties ["SuppressAotAnalysisWarnings"] = "true";
+			if (isRemoteWindows)
+				properties ["CopyAppBundle"] = "true";
 			if (publishAot) {
 				properties ["PublishAot"] = "true";
 				properties ["CreatePackage"] = "false";

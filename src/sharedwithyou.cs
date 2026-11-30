@@ -51,12 +51,17 @@ namespace SharedWithYou {
 		Detail,
 	}
 
+	/// <summary>Enumerates the horizontal alignments of an attribution view.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum SWAttributionViewHorizontalAlignment : long {
+		/// <summary>The default alignment.</summary>
 		Default = 0,
+		/// <summary>Aligned to the leading edge.</summary>
 		Leading,
+		/// <summary>Aligned to the center.</summary>
 		Center,
+		/// <summary>Aligned to the trailing edge.</summary>
 		Trailing,
 	}
 

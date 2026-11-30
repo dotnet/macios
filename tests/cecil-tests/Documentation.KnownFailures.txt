@@ -4757,10 +4757,6 @@ F:Security.TlsProtocolVersion.Tls12
 F:Security.TlsProtocolVersion.Tls13
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:SharedWithYou.SWAttributionViewHorizontalAlignment.Center
-F:SharedWithYou.SWAttributionViewHorizontalAlignment.Default
-F:SharedWithYou.SWAttributionViewHorizontalAlignment.Leading
-F:SharedWithYou.SWAttributionViewHorizontalAlignment.Trailing
 F:SharedWithYou.SWHighlightCenterErrorCode.AccessDenied
 F:SharedWithYou.SWHighlightCenterErrorCode.InternalError
 F:SharedWithYou.SWHighlightCenterErrorCode.InvalidURL
@@ -56978,7 +56974,6 @@ T:SensorKit.SRWristTemperature
 T:SensorKit.SRWristTemperatureSession
 T:ServiceManagement.SMAppService
 T:SharedWithYou.SWAttributionView
-T:SharedWithYou.SWAttributionViewHorizontalAlignment
 T:SharedWithYou.SWCollaborationHighlight
 T:SharedWithYou.SWCollaborationView
 T:SharedWithYou.SWHighlight

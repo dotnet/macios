@@ -5247,11 +5247,15 @@ namespace UIKit {
 	}
 
 	// NSInteger -> UIMenuElement.h
+	/// <summary>Enumerates the visibility of the image of a menu element.</summary>
 	[TV (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum UIMenuElementImageVisibility : long {
+		/// <summary>The system picks the visibility.</summary>
 		Automatic = 0,
+		/// <summary>The image is visible.</summary>
 		Visible = 1,
+		/// <summary>The image is hidden.</summary>
 		Hidden = 2,
 	}
 

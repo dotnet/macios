@@ -43,6 +43,8 @@ namespace Foundation {
 			var state = new BindingRegistrationState (this, binding, observable);
 			var registration = new BindingRegistration (state);
 			var pending = pendingBindingRegistration;
+			// A managed override may implement the binding without reaching the native entry point.
+			state.Operation = BeginBindingOperation (binding, false);
 			pendingBindingRegistration = state;
 			try {
 #if XAMCORE_5_0
@@ -52,6 +54,7 @@ namespace Foundation {
 				Bind (binding, observable, keyPath, options);
 #pragma warning restore CS0618
 #endif
+				state.Operation?.Complete ();
 				if (state.Operation is not null &&
 					bindingRegistrations.TryGetValue (this, out var registrations) &&
 					registrations.TryGetValue (state.Name, out var operation) && ReferenceEquals (operation, state.Operation)) {
@@ -61,13 +64,15 @@ namespace Foundation {
 				}
 			} catch {
 				// Cocoa may install a binding before raising an exception while evaluating its key path.
-				if (state.Operation is not null &&
-					bindingRegistrations.TryGetValue (this, out var registrations) &&
-					registrations.TryGetValue (state.Name, out var operation) && ReferenceEquals (operation, state.Operation))
-					Unbind (binding);
-				state.Operation?.Complete ();
-				state.Release ();
-				GC.SuppressFinalize (registration);
+				var operation = state.Operation;
+				if (operation is not null) {
+					operation.State = state;
+					FailBindingOperation (binding, operation);
+					if (operation.Retired)
+						state.Release ();
+				}
+				if (!state.IsActive)
+					GC.SuppressFinalize (registration);
 				throw;
 			} finally {
 				pendingBindingRegistration = pending;
@@ -99,7 +104,7 @@ namespace Foundation {
 			var name = binding.ToString ();
 			var registrations = bindingRegistrations.GetOrCreateValue (this);
 			registrations.TryGetValue (name, out var previous);
-			var operation = new BindingOperation (previous?.State);
+			var operation = new BindingOperation (previous);
 			registrations [name] = operation;
 			var pending = pendingBindingRegistration;
 			if (bindingOperation && pending is not null && pending.Matches (this, name)) {
@@ -110,18 +115,37 @@ namespace Foundation {
 			return operation;
 		}
 
-		sealed class BindingOperation {
-			BindingRegistrationState? previous;
-			public BindingRegistrationState? State;
+		void FailBindingOperation (NSString binding, BindingOperation operation)
+		{
+			var name = binding.ToString ();
+			if (!bindingRegistrations.TryGetValue (this, out var registrations) ||
+				!registrations.TryGetValue (name, out var current) || !ReferenceEquals (current, operation))
+				return;
+			Unbind (binding);
+			operation.Complete ();
+			operation.Retired = true;
+			if (registrations.TryGetValue (name, out current) && ReferenceEquals (current, operation))
+				registrations.Remove (name);
+		}
 
-			public BindingOperation (BindingRegistrationState? previous)
+		sealed class BindingOperation {
+			// Failed cleanup must leave earlier endpoints rooted for a later successful unbind.
+			BindingOperation? previous;
+			public BindingRegistrationState? State;
+			public bool Retired;
+
+			public BindingOperation (BindingOperation? previous)
 			{
 				this.previous = previous;
 			}
 
 			public void Complete ()
 			{
-				previous?.Release ();
+				if (previous is null)
+					return;
+				previous.Complete ();
+				previous.Retired = true;
+				previous.State?.Release ();
 				previous = null;
 			}
 		}
@@ -164,6 +188,7 @@ namespace Foundation {
 
 				using var binding = new NSString (Name);
 				receiver.Unbind (binding);
+				Operation?.Complete ();
 				if (registrations.TryGetValue (Name, out current) && ReferenceEquals (current, Operation))
 					registrations.Remove (Name);
 				Release ();

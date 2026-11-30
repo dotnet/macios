@@ -59,15 +59,26 @@ namespace Xamarin.Mac.Tests {
 		class BindingOverride : BindingObject {
 			public int BindCount;
 			public Action? AfterBind;
+			public bool CallBase = true;
 
 			[Obsolete ("Tests the legacy Bind override.")]
 			public override void Bind (NSString binding, NSObject observable, string keyPath, NSDictionary? options)
 			{
 				BindCount++;
-				base.Bind (binding, observable, keyPath, options);
+				if (CallBase)
+					base.Bind (binding, observable, keyPath, options);
 				var afterBind = AfterBind;
 				AfterBind = null;
 				afterBind?.Invoke ();
+			}
+
+			public override void Unbind (NSString binding)
+			{
+				if (CallBase) {
+					base.Unbind (binding);
+				} else if (Observer is not null) {
+					Observer.Count++;
+				}
 			}
 		}
 #endif
@@ -320,6 +331,73 @@ namespace Xamarin.Mac.Tests {
 		}
 
 #if !XAMCORE_5_0
+		[Test]
+		public void CustomBindingRetainsEndpointsUntilDisposed ()
+		{
+			var observer = new UnbindObserver ();
+			var (token, receiver, observable) = CreateCustomRegistration (observer);
+			try {
+				Collect ();
+				Assert.That (receiver.IsAlive, Is.True, "Custom receiver rooted");
+				Assert.That (observable.IsAlive, Is.True, "Custom observable rooted");
+			} finally {
+				token.Dispose ();
+			}
+			Assert.That (observer.Count, Is.EqualTo (1), "Custom Unbind called");
+			token.Dispose ();
+			Assert.That (observer.Count, Is.EqualTo (1), "Idempotent custom unbinding");
+			WaitForCollection (receiver, observable);
+			GC.KeepAlive (token);
+		}
+
+		[MethodImpl (MethodImplOptions.NoInlining)]
+		static (IDisposable Token, WeakReference Receiver, WeakReference Observable) CreateCustomRegistration (UnbindObserver observer)
+		{
+			var receiver = new BindingOverride { CallBase = false, Observer = observer };
+			var observable = new BindingObject ();
+			using var binding = new NSString ("enabled");
+			var token = receiver.BindWithLifetime (binding, observable, "enabled");
+			Assert.That (receiver.BindCount, Is.EqualTo (1), "Custom Bind called");
+			return (token, new WeakReference (receiver), new WeakReference (observable));
+		}
+
+		[TestCase (false)]
+		[TestCase (true)]
+		public void FailedLegacyRebindingReleasesEndpoints (bool typedOptions)
+		{
+			var (token, receiver, observable) = FailLegacyRebinding (typedOptions);
+			try {
+				WaitForCollection (receiver, observable);
+			} finally {
+				token.Dispose ();
+			}
+			GC.KeepAlive (token);
+		}
+
+		[MethodImpl (MethodImplOptions.NoInlining)]
+		static (IDisposable Token, WeakReference Receiver, WeakReference Observable) FailLegacyRebinding (bool typedOptions)
+		{
+			using var pool = new NSAutoreleasePool ();
+			var receiver = new BindingObject ();
+			var observable = new BindingObject ();
+			using var replacement = new BindingObject ();
+			using var binding = new NSString ("enabled");
+			var token = receiver.BindWithLifetime (binding, observable, "enabled");
+			var options = new NSBindingOptions { RaisesForNotApplicableKeys = true };
+			Assert.Throws<ObjCException> (() => {
+				if (typedOptions)
+					receiver.Bind (binding, replacement, "missingKey", options);
+				else
+					receiver.Bind (binding, replacement, "missingKey", options.Dictionary);
+			});
+			using var info = receiver.GetBindingInfo (binding);
+			Assert.That (info, Is.Null, "Failed legacy binding removed");
+			var unbindCount = receiver.UnbindCount;
+			token.Dispose ();
+			Assert.That (receiver.UnbindCount, Is.EqualTo (unbindCount), "Failed legacy binding invalidated token");
+			return (token, new WeakReference (receiver), new WeakReference (observable));
+		}
+
 		[Test]
 		public void NestedRebindingInvalidatesOuterToken ()
 		{

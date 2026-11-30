@@ -12939,8 +12939,8 @@ namespace Foundation {
 		[NoiOS]
 		[NoMacCatalyst]
 		[NoTV]
-		[PreSnippet ("var bindingOperation = BeginBindingOperation (binding, true);", Optimizable = true)]
-		[PostSnippet ("bindingOperation.Complete ();", Optimizable = true)]
+		[PreSnippet ("var bindingOperation = BeginBindingOperation (binding, true);\ntry {", Optimizable = true)]
+		[PostSnippet ("} catch {\nFailBindingOperation (binding, bindingOperation);\nthrow;\n}\nbindingOperation.Complete ();", Optimizable = true)]
 		[Export ("bind:toObject:withKeyPath:options:")]
 #if XAMCORE_5_0
 		[Internal]

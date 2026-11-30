@@ -208,11 +208,6 @@ F:AppKit.NSTextContentType.Username
 F:AppKit.NSTextInputTraitType.Default
 F:AppKit.NSTextInputTraitType.No
 F:AppKit.NSTextInputTraitType.Yes
-F:AppKit.NSTextLayoutFragmentEnumerationOptions.EnsuresExtraLineFragment
-F:AppKit.NSTextLayoutFragmentEnumerationOptions.EnsuresLayout
-F:AppKit.NSTextLayoutFragmentEnumerationOptions.EstimatesSize
-F:AppKit.NSTextLayoutFragmentEnumerationOptions.None
-F:AppKit.NSTextLayoutFragmentEnumerationOptions.Reverse
 F:AppKit.NSTextLayoutFragmentState.CalculatedUsageBounds
 F:AppKit.NSTextLayoutFragmentState.EstimatedUsageBounds
 F:AppKit.NSTextLayoutFragmentState.LayoutAvailable
@@ -52469,7 +52464,6 @@ T:AppKit.NSTextInputContext
 T:AppKit.NSTextInputTraitType
 T:AppKit.NSTextInsertionIndicator
 T:AppKit.NSTextLayoutFragment
-T:AppKit.NSTextLayoutFragmentEnumerationOptions
 T:AppKit.NSTextLayoutFragmentState
 T:AppKit.NSTextLayoutManager
 T:AppKit.NSTextLayoutManagerEnumerateRenderingAttributesDelegate

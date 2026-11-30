@@ -3592,8 +3592,6 @@ F:MailKit.MEMessageState.Received
 F:MailKit.MEMessageState.Sending
 F:MapKit.MKAnnotationViewCollisionMode.None
 F:MapKit.MKErrorCode.DecodingFailed
-F:MapKit.MKStandardMapEmphasisStyle.Default
-F:MapKit.MKStandardMapEmphasisStyle.Muted
 F:MediaExtension.MEDecodeFrameStatus.FrameDropped
 F:MediaExtension.MEDecodeFrameStatus.NoStatus
 F:MediaExtension.MEError.AllocationFailure
@@ -55911,7 +55909,6 @@ T:MapKit.MKScaleView
 T:MapKit.MKSelectionAccessory
 T:MapKit.MKShape
 T:MapKit.MKStandardMapConfiguration
-T:MapKit.MKStandardMapEmphasisStyle
 T:MapKit.MKTileOverlay
 T:MapKit.MKTileOverlayRenderer
 T:MapKit.MKUserLocation

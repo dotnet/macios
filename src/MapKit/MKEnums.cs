@@ -315,10 +315,13 @@ namespace MapKit {
 		PhysicalFeature,
 	}
 
+	/// <summary>Enumerates the emphasis styles of a standard map.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	public enum MKStandardMapEmphasisStyle : long {
+		/// <summary>The default emphasis.</summary>
 		Default = 0,
+		/// <summary>A muted style that de-emphasizes the map to make overlays stand out.</summary>
 		Muted,
 	}
 

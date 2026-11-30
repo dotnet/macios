@@ -2664,18 +2664,28 @@ namespace Intents {
 		My,
 	}
 
+	/// <summary>Enumerates the orders in which media can be sorted.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INMediaSortOrder : long {
+		/// <summary>The sort order is unknown.</summary>
 		Unknown = 0,
+		/// <summary>Newest first.</summary>
 		Newest,
+		/// <summary>Oldest first.</summary>
 		Oldest,
+		/// <summary>Best first.</summary>
 		Best,
+		/// <summary>Worst first.</summary>
 		Worst,
+		/// <summary>Most popular first.</summary>
 		Popular,
+		/// <summary>Least popular first.</summary>
 		Unpopular,
+		/// <summary>Trending items first.</summary>
 		Trending,
+		/// <summary>Recommended items first.</summary>
 		Recommended,
 	}
 

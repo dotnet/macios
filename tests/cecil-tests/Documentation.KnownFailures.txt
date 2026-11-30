@@ -3760,15 +3760,6 @@ F:Intents.INIntentIdentifier.AnswerCall
 F:Intents.INIntentIdentifier.HangUpCall
 F:Intents.INIntentIdentifier.None
 F:Intents.INIntentIdentifier.StartCall
-F:Intents.INMediaSortOrder.Best
-F:Intents.INMediaSortOrder.Newest
-F:Intents.INMediaSortOrder.Oldest
-F:Intents.INMediaSortOrder.Popular
-F:Intents.INMediaSortOrder.Recommended
-F:Intents.INMediaSortOrder.Trending
-F:Intents.INMediaSortOrder.Unknown
-F:Intents.INMediaSortOrder.Unpopular
-F:Intents.INMediaSortOrder.Worst
 F:Intents.INMediaUserContextSubscriptionStatus.NotSubscribed
 F:Intents.INMediaUserContextSubscriptionStatus.Subscribed
 F:Intents.INMediaUserContextSubscriptionStatus.Unknown
@@ -56398,7 +56389,6 @@ T:Intents.INMediaDestinationResolutionResult
 T:Intents.INMediaItem
 T:Intents.INMediaItemResolutionResult
 T:Intents.INMediaSearch
-T:Intents.INMediaSortOrder
 T:Intents.INMediaUserContext
 T:Intents.INMediaUserContextSubscriptionStatus
 T:Intents.INMessageLinkMetadata

@@ -39,9 +39,9 @@ namespace QuickLookThumbnailing {
 	enum QLThumbnailGenerationRequestRepresentationTypes : ulong {
 		/// <summary>No representation is requested.</summary>
 		None = 0,
-		/// <summary>Request an icon that represents the file type.</summary>
+		/// <summary>Request an icon that represents the file type. Its size may not match the requested size.</summary>
 		Icon = 1,
-		/// <summary>Request a thumbnail that may come from a cache or from a quick, low quality generation.</summary>
+		/// <summary>Request a thumbnail that may come from a cache or from a quick, low quality generation. Its size may not match the requested size.</summary>
 		LowQualityThumbnail = 1 << 1,
 		/// <summary>Request a thumbnail that satisfies the parameters of the request.</summary>
 		Thumbnail = 1 << 2,

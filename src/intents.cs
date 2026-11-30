@@ -2947,12 +2947,16 @@ namespace Intents {
 		ResponseCode,
 	}
 
+	/// <summary>Enumerates the priorities of a task.</summary>
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INTaskPriority : long {
+		/// <summary>The priority is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The task isn't flagged.</summary>
 		NotFlagged,
+		/// <summary>The task is flagged.</summary>
 		Flagged,
 	}
 

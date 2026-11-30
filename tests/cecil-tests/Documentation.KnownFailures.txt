@@ -819,10 +819,6 @@ F:AVFoundation.AVCaptureDeviceType.DeskViewCamera
 F:AVFoundation.AVCaptureDeviceType.External
 F:AVFoundation.AVCaptureDeviceType.ExternalUnknown
 F:AVFoundation.AVCaptureDeviceType.Microphone
-F:AVFoundation.AVCapturePrimaryConstituentDeviceSwitchingBehavior.Auto
-F:AVFoundation.AVCapturePrimaryConstituentDeviceSwitchingBehavior.Locked
-F:AVFoundation.AVCapturePrimaryConstituentDeviceSwitchingBehavior.Restricted
-F:AVFoundation.AVCapturePrimaryConstituentDeviceSwitchingBehavior.Unsupported
 F:AVFoundation.AVCaptureReactionType.Balloons
 F:AVFoundation.AVCaptureReactionType.Confetti
 F:AVFoundation.AVCaptureReactionType.Fireworks
@@ -54033,7 +54029,6 @@ T:AVFoundation.AVCaptureIndexPickerCallback
 T:AVFoundation.AVCaptureIndexPickerTitleTransform
 T:AVFoundation.AVCaptureMultiCamSession
 T:AVFoundation.AVCapturePhotoOutputReadinessCoordinator
-T:AVFoundation.AVCapturePrimaryConstituentDeviceSwitchingBehavior
 T:AVFoundation.AVCaptureReactionEffectState
 T:AVFoundation.AVCaptureReactionType
 T:AVFoundation.AVCaptureReactionType_Extensions

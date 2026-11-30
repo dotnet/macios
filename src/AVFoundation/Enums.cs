@@ -2228,14 +2228,19 @@ namespace AVFoundation {
 		Stopped = 3,
 	}
 
+	/// <summary>Enumerates how a virtual capture device switches its primary constituent device.</summary>
 	[TV (17, 0)]
 	[MacCatalyst (15, 0)]
 	[iOS (15, 0)]
 	[Native]
 	public enum AVCapturePrimaryConstituentDeviceSwitchingBehavior : long {
+		/// <summary>Switching isn't supported.</summary>
 		Unsupported = 0,
+		/// <summary>The device switches automatically.</summary>
 		Auto = 1,
+		/// <summary>The device only switches under specific conditions.</summary>
 		Restricted = 2,
+		/// <summary>The device doesn't switch.</summary>
 		Locked = 3,
 	}
 

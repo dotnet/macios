@@ -4491,10 +4491,13 @@ namespace UIKit {
 		Vertical = 1,
 	}
 
+	/// <summary>Enumerates the writing directions of text.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSTextSelectionNavigationWritingDirection : long {
+		/// <summary>The text is written from left to right.</summary>
 		LeftToRight = 0,
+		/// <summary>The text is written from right to left.</summary>
 		RightToLeft = 1,
 	}
 

@@ -2833,11 +2833,14 @@ namespace Intents {
 		RegionRestriction,
 	}
 
+	/// <summary>Enumerates the reasons why a temporal event trigger can't be used by a set-task-attribute intent.</summary>
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INSetTaskAttributeTemporalEventTriggerUnsupportedReason : long {
+		/// <summary>The trigger time is in the past.</summary>
 		TimeInPast = 1,
+		/// <summary>The recurrence of the trigger is invalid.</summary>
 		InvalidRecurrence,
 	}
 

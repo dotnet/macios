@@ -101,13 +101,18 @@ namespace AVKit {
 		Scrubbing,
 	}
 
+	/// <summary>Enumerates the seek capabilities of a playback user interface.</summary>
 	[Flags]
 	[NoTV, NoMac, iOS (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum AVPlaybackUserInterfaceSeekCapabilities : ulong {
+		/// <summary>No seek capabilities.</summary>
 		None = 0,
+		/// <summary>The user can scan forward.</summary>
 		ScanForward = 1uL << 0,
+		/// <summary>The user can scan backward.</summary>
 		ScanBackward = 1uL << 1,
+		/// <summary>The user can seek to a specific time.</summary>
 		Seek = 1uL << 2,
 	}
 

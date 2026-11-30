@@ -337,11 +337,15 @@ namespace Foundation {
 		ApplyReplacementIndexAttribute = 1uL << 1,
 	}
 
+	/// <summary>Enumerates how much Markdown syntax is interpreted when creating an attributed string.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSAttributedStringMarkdownInterpretedSyntax : long {
+		/// <summary>Interprets all Markdown syntax, including block-level elements.</summary>
 		Full = 0,
+		/// <summary>Interprets only inline Markdown syntax, and collapses whitespace.</summary>
 		InlineOnly = 1,
+		/// <summary>Interprets only inline Markdown syntax, and preserves whitespace.</summary>
 		InlineOnlyPreservingWhitespace = 2,
 	}
 

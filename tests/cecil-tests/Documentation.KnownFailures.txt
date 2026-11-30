@@ -4553,9 +4553,6 @@ F:PencilKit.PKToolPickerVisibility.Visible
 F:Phase.PhaseSpatializationMode.AlwaysUseBinaural
 F:Phase.PhaseSpatializationMode.AlwaysUseChannelBased
 F:Phase.PhaseSpatializationMode.Automatic
-F:Phase.PhaseSpatialPipelineFlags.DirectPathTransmission
-F:Phase.PhaseSpatialPipelineFlags.EarlyReflections
-F:Phase.PhaseSpatialPipelineFlags.LateReverb
 F:Phase.PhaseUpdateMode.Automatic
 F:Phase.PhaseUpdateMode.Manual
 F:Photos.PHAccessLevel.AddOnly
@@ -56967,7 +56964,6 @@ T:Phase.PhaseSpatializationMode
 T:Phase.PhaseSpatialMixerDefinition
 T:Phase.PhaseSpatialPipeline
 T:Phase.PhaseSpatialPipelineEntry
-T:Phase.PhaseSpatialPipelineFlags
 T:Phase.PhaseStreamNode
 T:Phase.PhaseStringMetaParameter
 T:Phase.PhaseStringMetaParameterDefinition

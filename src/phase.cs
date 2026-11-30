@@ -317,12 +317,16 @@ namespace Phase {
 		LateReverb,
 	}
 
+	/// <summary>Enumerates the parts of the spatial pipeline.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Flags]
 	[Native]
 	public enum PhaseSpatialPipelineFlags : ulong {
+		/// <summary>The direct path transmission.</summary>
 		DirectPathTransmission = 1uL << 0,
+		/// <summary>The early reflections.</summary>
 		EarlyReflections = 1uL << 1,
+		/// <summary>The late reverb.</summary>
 		LateReverb = 1uL << 2,
 	}
 

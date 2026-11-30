@@ -2311,14 +2311,6 @@ F:Foundation.NSUrlSessionWebSocketCloseCode.UnsupportedData
 F:Foundation.NSUrlSessionWebSocketMessageType.Data
 F:Foundation.NSUrlSessionWebSocketMessageType.String
 F:Foundation.NSXpcConnectionOptions.Privileged
-F:FSKit.FSItemType.BlockDevice
-F:FSKit.FSItemType.CharDevice
-F:FSKit.FSItemType.Directory
-F:FSKit.FSItemType.Fifo
-F:FSKit.FSItemType.File
-F:FSKit.FSItemType.Socket
-F:FSKit.FSItemType.Symlink
-F:FSKit.FSItemType.Unknown
 F:FSKit.FSKernelCacheCoherencyAction.Invalidate
 F:FSKit.FSKernelCacheCoherencyAction.Push
 F:FSKit.FSKernelCacheCoherencyAction.PushInvalidate
@@ -54968,7 +54960,6 @@ T:FSKit.FSItem
 T:FSKit.FSItemAttributes
 T:FSKit.FSItemGetAttributesRequest
 T:FSKit.FSItemSetAttributesRequest
-T:FSKit.FSItemType
 T:FSKit.FSKernelCacheCoherencyAction
 T:FSKit.FSKernelCacheCoherencyType
 T:FSKit.FSKitFunctions

@@ -224,19 +224,28 @@ namespace FSKit {
 		InhibitKernelOffloadedIo = 1L << 17,
 	}
 
+	/// <summary>Enumerates the types of file system items.</summary>
 #if !STABLE_FSKIT
 	[Experimental ("APL0002")]
 #endif
 	[Mac (15, 4)]
 	[Native]
 	public enum FSItemType : long {
+		/// <summary>The type of the item isn't known.</summary>
 		Unknown = 0,
+		/// <summary>A regular file.</summary>
 		File,
+		/// <summary>A directory.</summary>
 		Directory,
+		/// <summary>A symbolic link.</summary>
 		Symlink,
+		/// <summary>A first-in-first-out (FIFO) named pipe.</summary>
 		Fifo,
+		/// <summary>A character device.</summary>
 		CharDevice,
+		/// <summary>A block device.</summary>
 		BlockDevice,
+		/// <summary>A socket.</summary>
 		Socket,
 	}
 

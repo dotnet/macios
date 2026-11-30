@@ -4096,11 +4096,14 @@ namespace UIKit {
 		Copy,
 	}
 
+	/// <summary>Enumerates the intents for the preview of an activity item.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	public enum UIActivityItemsConfigurationPreviewIntent {
+		/// <summary>The preview is shown at full size.</summary>
 		[Field ("UIActivityItemsConfigurationPreviewIntentFullSize")]
 		FullSize,
+		/// <summary>The preview is shown as a thumbnail.</summary>
 		[Field ("UIActivityItemsConfigurationPreviewIntentThumbnail")]
 		Thumbnail,
 	}

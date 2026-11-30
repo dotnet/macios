@@ -6033,8 +6033,6 @@ F:TVServices.TVTopShelfSectionedItemImageShape.Square
 F:UIKit.UIAccessibilityContainerType.SemanticGroup
 F:UIKit.UIActivityIndicatorViewStyle.Large
 F:UIKit.UIActivityIndicatorViewStyle.Medium
-F:UIKit.UIActivityItemsConfigurationPreviewIntent.FullSize
-F:UIKit.UIActivityItemsConfigurationPreviewIntent.Thumbnail
 F:UIKit.UIActivitySectionTypes.None
 F:UIKit.UIActivitySectionTypes.PeopleSuggestions
 F:UIKit.UIAlertControllerSeverity.Critical
@@ -58488,7 +58486,6 @@ T:UIKit.UIActivityItemsConfiguration
 T:UIKit.UIActivityItemsConfigurationMetadataKey
 T:UIKit.UIActivityItemsConfigurationMetadataProviderHandler
 T:UIKit.UIActivityItemsConfigurationPerItemMetadataProviderHandler
-T:UIKit.UIActivityItemsConfigurationPreviewIntent
 T:UIKit.UIActivityItemsConfigurationPreviewProviderHandler
 T:UIKit.UIActivitySectionTypes
 T:UIKit.UIAlertAction

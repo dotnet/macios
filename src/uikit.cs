@@ -37219,10 +37219,13 @@ namespace UIKit {
 		PeopleSuggestions,
 	}
 
+	/// <summary>Enumerates the elements of a list section that the content can hug.</summary>
 	[Native]
 	[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UICollectionLayoutListContentHuggingElements : ulong {
+		/// <summary>No elements.</summary>
 		None = 0,
+		/// <summary>The supplementary header.</summary>
 		SupplementaryHeader = 1 << 0,
 	}
 

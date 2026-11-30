@@ -6051,8 +6051,6 @@ F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterial
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialDark
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialLight
 F:UIKit.UIButtonType.Close
-F:UIKit.UICollectionLayoutListContentHuggingElements.None
-F:UIKit.UICollectionLayoutListContentHuggingElements.SupplementaryHeader
 F:UIKit.UICollectionLayoutListFooterMode.None
 F:UIKit.UICollectionLayoutListFooterMode.Supplementary
 F:UIKit.UICollectionLayoutListHeaderMode.FirstItemInSection
@@ -58457,7 +58455,6 @@ T:UIKit.UICellConfigurationState
 T:UIKit.UICloudSharingControllerPreparationCompletionHandler
 T:UIKit.UICloudSharingControllerPreparationHandler
 T:UIKit.UICollectionLayoutListConfiguration
-T:UIKit.UICollectionLayoutListContentHuggingElements
 T:UIKit.UICollectionLayoutListFooterMode
 T:UIKit.UICollectionLayoutListHeaderMode
 T:UIKit.UICollectionLayoutListItemSeparatorHandler

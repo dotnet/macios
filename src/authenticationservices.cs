@@ -1169,14 +1169,19 @@ namespace AuthenticationServices {
 		bool UserInterfaceEnabled { [Bind ("isUserInterfaceEnabled")] get; set; }
 	}
 
+	/// <summary>Enumerates the types of the Sign in with Apple button, which determine its text.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum ASAuthorizationAppleIdButtonType : long {
+		/// <summary>The button says "Sign in with Apple".</summary>
 		SignIn,
+		/// <summary>The button says "Continue with Apple".</summary>
 		Continue,
+		/// <summary>The button says "Sign up with Apple".</summary>
 		[TV (13, 2), iOS (13, 2)]
 		[MacCatalyst (13, 1)]
 		SignUp,
+		/// <summary>The default button type. This is the same as <see cref="ASAuthorizationAppleIdButtonType.SignIn" />.</summary>
 		Default = SignIn,
 	}
 

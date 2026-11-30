@@ -190,17 +190,27 @@ namespace TVMLKit {
 		Decoration,
 	}
 
+	/// <summary>Enumerates the states of playback.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVPlaybackState : long {
+		/// <summary>The state isn't defined.</summary>
 		Undefined,
+		/// <summary>Playback is about to begin.</summary>
 		Begin,
+		/// <summary>The media is loading.</summary>
 		Loading,
+		/// <summary>The media is playing.</summary>
 		Playing,
+		/// <summary>Playback is paused.</summary>
 		Paused,
+		/// <summary>Playback is scanning.</summary>
 		Scanning,
+		/// <summary>Playback is fast-forwarding.</summary>
 		FastForwarding,
+		/// <summary>Playback is rewinding.</summary>
 		Rewinding,
+		/// <summary>Playback has ended.</summary>
 		End,
 	}
 

@@ -5124,15 +5124,6 @@ F:TouchController.TCControlLayoutAnchorCoordinateSystem.Absolute
 F:TouchController.TCControlLayoutAnchorCoordinateSystem.Relative
 F:TouchController.TCThrottleOrientation.Horizontal
 F:TouchController.TCThrottleOrientation.Vertical
-F:TVMLKit.TVPlaybackState.Begin
-F:TVMLKit.TVPlaybackState.End
-F:TVMLKit.TVPlaybackState.FastForwarding
-F:TVMLKit.TVPlaybackState.Loading
-F:TVMLKit.TVPlaybackState.Paused
-F:TVMLKit.TVPlaybackState.Playing
-F:TVMLKit.TVPlaybackState.Rewinding
-F:TVMLKit.TVPlaybackState.Scanning
-F:TVMLKit.TVPlaybackState.Undefined
 F:TVMLKit.TVPlaylistEndAction.Pause
 F:TVMLKit.TVPlaylistEndAction.Stop
 F:TVMLKit.TVPlaylistEndAction.WaitForMoreItems
@@ -57515,7 +57506,6 @@ T:TVMLKit.TVImageElement
 T:TVMLKit.TVInterfaceFactory
 T:TVMLKit.TVMediaItem
 T:TVMLKit.TVPlaybackCustomEventUserInfo
-T:TVMLKit.TVPlaybackState
 T:TVMLKit.TVPlayer
 T:TVMLKit.TVPlaylist
 T:TVMLKit.TVPlaylistEndAction

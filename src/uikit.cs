@@ -38521,11 +38521,15 @@ namespace UIKit {
 
 	interface IUITabBarControllerSidebarAnimating { }
 
+	/// <summary>Enumerates when focus is deferred to an item.</summary>
 	[TV (18, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum UIFocusItemDeferralMode : long {
+		/// <summary>The system decides when to defer focus.</summary>
 		Automatic,
+		/// <summary>Focus is always deferred.</summary>
 		Always,
+		/// <summary>Focus is never deferred.</summary>
 		Never,
 	}
 

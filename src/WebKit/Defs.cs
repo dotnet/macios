@@ -157,11 +157,15 @@ namespace WebKit {
 		All = UInt64.MaxValue,
 	}
 
+	/// <summary>Enumerates the states of media capture in a web view.</summary>
 	[iOS (15, 0), NoTV, MacCatalyst (15, 0)]
 	[Native]
 	public enum WKMediaCaptureState : long {
+		/// <summary>No media is being captured.</summary>
 		None,
+		/// <summary>Media is being captured.</summary>
 		Active,
+		/// <summary>Media capture is muted.</summary>
 		Muted,
 	}
 

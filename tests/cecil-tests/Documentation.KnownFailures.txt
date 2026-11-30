@@ -7029,8 +7029,6 @@ F:VideoSubscriberAccount.VSOriginatingDeviceCategory.Mobile
 F:VideoSubscriberAccount.VSOriginatingDeviceCategory.Other
 F:VideoSubscriberAccount.VSUserAccountQueryOption.AllDevices
 F:VideoSubscriberAccount.VSUserAccountQueryOption.None
-F:VideoSubscriberAccount.VSUserAccountType.Free
-F:VideoSubscriberAccount.VSUserAccountType.Paid
 F:VideoToolbox.HdrMetadataInsertionMode.Auto
 F:VideoToolbox.HdrMetadataInsertionMode.None
 F:VideoToolbox.HdrMetadataInsertionMode.RequestSdrRangePreservation
@@ -59313,7 +59311,6 @@ T:VideoSubscriberAccount.VSUserAccountManager
 T:VideoSubscriberAccount.VSUserAccountManagerCallback
 T:VideoSubscriberAccount.VSUserAccountManagerQueryAutoSignInTokenCallback
 T:VideoSubscriberAccount.VSUserAccountManagerRequestAutoSignInAuthorizationCallback
-T:VideoSubscriberAccount.VSUserAccountType
 T:VideoToolbox.HdrMetadataInsertionMode
 T:VideoToolbox.VTAlphaChannelMode
 T:VideoToolbox.VTCameraCalibrationExtrinsicOriginSource

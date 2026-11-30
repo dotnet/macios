@@ -85,10 +85,13 @@ namespace VideoSubscriberAccount {
 		AllDevices,
 	}
 
+	/// <summary>Enumerates the kinds of content access a user account has.</summary>
 	[TV (16, 0), NoMacCatalyst, iOS (16, 0)]
 	[Native]
 	public enum VSUserAccountType : long {
+		/// <summary>The user has access to free content only. This is the default.</summary>
 		Free,
+		/// <summary>The user has access to content offered to paid subscriptions.</summary>
 		Paid,
 	}
 

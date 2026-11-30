@@ -4262,9 +4262,6 @@ F:Metal.MTLFunctionType.Intersection
 F:Metal.MTLFunctionType.Mesh
 F:Metal.MTLFunctionType.Object
 F:Metal.MTLFunctionType.Visible
-F:Metal.MTLHeapType.Automatic
-F:Metal.MTLHeapType.Placement
-F:Metal.MTLHeapType.Sparse
 F:Metal.MTLIndirectCommandBufferExecutionRange.Length
 F:Metal.MTLIndirectCommandBufferExecutionRange.Location
 F:Metal.MTLIndirectCommandType.ConcurrentDispatch
@@ -56808,7 +56805,6 @@ T:Metal.MTLFunctionStitchingFunctionNode
 T:Metal.MTLFunctionStitchingGraph
 T:Metal.MTLFunctionStitchingInputNode
 T:Metal.MTLHeapDescriptor
-T:Metal.MTLHeapType
 T:Metal.MTLIndirectCommandBufferDescriptor
 T:Metal.MTLIndirectCommandBufferExecutionRange
 T:Metal.MTLIndirectCommandType

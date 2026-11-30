@@ -2076,11 +2076,15 @@ namespace Metal {
 		Metal4 = 5002,
 	}
 
+	/// <summary>Enumerates how a heap allocates resources.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLHeapType : long {
+		/// <summary>Metal chooses the placement of resources in the heap.</summary>
 		Automatic = 0,
+		/// <summary>The app chooses where resources are placed in the heap.</summary>
 		Placement = 1,
+		/// <summary>The heap is for sparse textures and buffers.</summary>
 		[TV (16, 0)]
 		[MacCatalyst (13, 1)]
 		Sparse = 2,

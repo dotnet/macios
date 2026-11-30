@@ -6684,9 +6684,6 @@ F:WebKit.WKErrorCode.JavaScriptAppBoundDomain
 F:WebKit.WKErrorCode.JavaScriptInvalidFrameTarget
 F:WebKit.WKErrorCode.MalformedCredential
 F:WebKit.WKErrorCode.NavigationAppBoundDomain
-F:WebKit.WKInactiveSchedulingPolicy.None
-F:WebKit.WKInactiveSchedulingPolicy.Suspend
-F:WebKit.WKInactiveSchedulingPolicy.Throttle
 F:WebKit.WKMediaCaptureState.Active
 F:WebKit.WKMediaCaptureState.Muted
 F:WebKit.WKMediaCaptureState.None
@@ -58851,7 +58848,6 @@ T:WebKit.WKFindConfiguration
 T:WebKit.WKFindResult
 T:WebKit.WKFormInfo
 T:WebKit.WKHttpCookieStoreGetCookiesCallback
-T:WebKit.WKInactiveSchedulingPolicy
 T:WebKit.WKJSHandle
 T:WebKit.WKJSHandleGetWindowProxyFrameCallback
 T:WebKit.WKMediaCaptureState

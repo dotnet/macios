@@ -5018,11 +5018,15 @@ namespace WebKit {
 		Disallow,
 	}
 
+	/// <summary>Enumerates how an inactive web view is scheduled.</summary>
 	[iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum WKInactiveSchedulingPolicy : long {
+		/// <summary>Suspend the web view.</summary>
 		Suspend,
+		/// <summary>Throttle the web view.</summary>
 		Throttle,
+		/// <summary>Don't change how the web view is scheduled.</summary>
 		None,
 	}
 

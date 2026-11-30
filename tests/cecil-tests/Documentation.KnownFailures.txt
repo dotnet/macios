@@ -3754,10 +3754,6 @@ F:Intents.INCallRecordType.Ringing
 F:Intents.INCallRecordTypeOptions.InProgress
 F:Intents.INCallRecordTypeOptions.OnHold
 F:Intents.INCallRecordTypeOptions.Ringing
-F:Intents.INDailyRoutineSituation.ActiveWorkout
-F:Intents.INDailyRoutineSituation.Commute
-F:Intents.INDailyRoutineSituation.HeadphonesConnected
-F:Intents.INDailyRoutineSituation.PhysicalActivityIncomplete
 F:Intents.INDayOfWeekOptions.Friday
 F:Intents.INDayOfWeekOptions.Monday
 F:Intents.INDayOfWeekOptions.Saturday
@@ -56424,7 +56420,6 @@ T:Intents.INCallRecordResolutionResult
 T:Intents.INCar
 T:Intents.INCarHeadUnit
 T:Intents.INDailyRoutineRelevanceProvider
-T:Intents.INDailyRoutineSituation
 T:Intents.INDateComponentsRange
 T:Intents.INDateRelevanceProvider
 T:Intents.INDateSearchTypeResolutionResult

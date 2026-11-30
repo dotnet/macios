@@ -2420,28 +2420,33 @@ namespace Intents {
 		One,
 	}
 
+	/// <summary>Enumerates the situations in a user's daily routine.</summary>
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INDailyRoutineSituation : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The morning.</summary>
 		Morning,
-		/// <summary>To be added.</summary>
+		/// <summary>The evening.</summary>
 		Evening,
-		/// <summary>To be added.</summary>
+		/// <summary>The user is at home.</summary>
 		Home,
-		/// <summary>To be added.</summary>
+		/// <summary>The user is at work.</summary>
 		Work,
-		/// <summary>To be added.</summary>
+		/// <summary>The user is at school.</summary>
 		School,
-		/// <summary>To be added.</summary>
+		/// <summary>The user is at the gym.</summary>
 		Gym,
+		/// <summary>The user is commuting.</summary>
 		[MacCatalyst (13, 1)]
 		Commute,
+		/// <summary>Headphones are connected.</summary>
 		[MacCatalyst (13, 1)]
 		HeadphonesConnected,
+		/// <summary>The user is in an active workout.</summary>
 		[MacCatalyst (13, 1)]
 		ActiveWorkout,
+		/// <summary>The user hasn't completed their physical activity goal.</summary>
 		[MacCatalyst (13, 1)]
 		PhysicalActivityIncomplete,
 	}

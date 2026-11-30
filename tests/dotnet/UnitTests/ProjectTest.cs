@@ -807,6 +807,7 @@ namespace Xamarin.Tests {
 		[TestCase (ApplePlatform.MacOSX, "osx-arm64", false, false, false)]
 		[TestCase (ApplePlatform.MacOSX, "osx-arm64", true, false, false)]
 		[TestCase (ApplePlatform.MacOSX, "osx-arm64", true, true, false)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", false, true, true)]
 		[TestCase (ApplePlatform.MacOSX, "osx-arm64", true, true, true)]
 		public void PInvokeStaticLibraryTargets (ApplePlatform platform, string runtimeIdentifier, bool remapped, bool prepareAssemblies, bool nativeAot)
 		{
@@ -825,6 +826,7 @@ namespace Xamarin.Tests {
 				properties ["Configuration"] = "Release";
 				properties ["PublishAot"] = "true";
 				properties ["_IsPublishing"] = "true";
+				properties ["_ExportSymbolsExplicitly"] = "false";
 				properties.Remove ("MtouchExtraArgs");
 				appPath = GetAppPath (projectPath, platform, runtimeIdentifier, "Release");
 			}

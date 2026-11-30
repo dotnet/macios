@@ -21,6 +21,11 @@ namespace NativeFileReferencesApp {
 		[DllImport (SecondLibrary)]
 		static extern int getIntOfChocolate ();
 
+#if NATIVEAOT
+		[DllImport (FirstLibrary)]
+		static extern int unusedMissingEntryPoint ();
+#endif
+
 		static int Main (string [] args)
 		{
 #if REMAPPED_PINVOKES && !NATIVEAOT

@@ -34595,17 +34595,22 @@ namespace AppKit {
 		NSCollectionViewDiffableDataSourceSupplementaryViewProvider SupplementaryViewProvider { get; set; }
 	}
 
+	/// <summary>Enumerates the system font designs.</summary>
 	[NoMacCatalyst]
 	public enum NSFontDescriptorSystemDesign {
+		/// <summary>The default system font design.</summary>
 		[Field ("NSFontDescriptorSystemDesignDefault")]
 		Default,
 
+		/// <summary>A serif design.</summary>
 		[Field ("NSFontDescriptorSystemDesignSerif")]
 		Serif,
 
+		/// <summary>A monospaced design.</summary>
 		[Field ("NSFontDescriptorSystemDesignMonospaced")]
 		Monospaced,
 
+		/// <summary>A design with rounded letterforms.</summary>
 		[Field ("NSFontDescriptorSystemDesignRounded")]
 		Rounded,
 	}

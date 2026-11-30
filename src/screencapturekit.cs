@@ -108,35 +108,60 @@ namespace ScreenCaptureKit {
 		NSUrl FileUrl { get; set; }
 	}
 
+	/// <summary>Enumerates the error codes reported by ScreenCaptureKit streams.</summary>
 	[UnsupportedSimulator ("ios")]
 	[UnsupportedSimulator ("tvos")]
 	[iOS (27, 0), TV (27, 0), MacCatalyst (18, 2)]
 	[ErrorDomain ("SCStreamErrorDomain")]
 	[Native]
 	enum SCStreamErrorCode : long {
+		/// <summary>The user declined to share their screen or audio.</summary>
 		UserDeclined = -3801,
+		/// <summary>The stream failed to start.</summary>
 		FailedToStart = -3802,
+		/// <summary>The app is missing the entitlements needed to capture.</summary>
 		MissingEntitlements = -3803,
+		/// <summary>The connection to the application is invalid.</summary>
 		FailedApplicationConnectionInvalid = -3804,
+		/// <summary>The connection to the application was interrupted.</summary>
 		FailedApplicationConnectionInterrupted = -3805,
+		/// <summary>There's no matching application context.</summary>
 		FailedNoMatchingApplicationContext = -3806,
+		/// <summary>The stream is already started.</summary>
 		AttemptToStartStreamState = -3807,
+		/// <summary>The stream is already stopped.</summary>
 		AttemptToStopStreamState = -3808,
+		/// <summary>The filter can't be updated in the current state of the stream.</summary>
 		AttemptToUpdateFilterState = -3809,
+		/// <summary>The configuration can't be updated in the current state of the stream.</summary>
 		AttemptToConfigState = -3810,
+		/// <summary>An internal error occurred.</summary>
 		InternalError = -3811,
+		/// <summary>A parameter is invalid.</summary>
 		InvalidParameter = -3812,
+		/// <summary>There's no list of windows to capture.</summary>
 		NoWindowList = -3813,
+		/// <summary>There's no list of displays to capture.</summary>
 		NoDisplayList = -3814,
+		/// <summary>There's nothing to capture.</summary>
 		NoCaptureSource = -3815,
+		/// <summary>The stream is being removed.</summary>
 		RemovingStream = -3816,
+		/// <summary>The user stopped the stream.</summary>
 		UserStopped = -3817,
+		/// <summary>Starting the audio capture failed.</summary>
 		FailedToStartAudioCapture = -3818,
+		/// <summary>Stopping the audio capture failed.</summary>
 		FailedToStopAudioCapture = -3819,
+		/// <summary>Starting the microphone capture failed.</summary>
 		FailedToStartMicrophoneCapture = -3820,
+		/// <summary>The system stopped the stream.</summary>
 		SystemStoppedStream = -3821,
+		/// <summary>There's not enough storage space.</summary>
 		InsufficientStorage = -3822,
+		/// <summary>The operation isn't supported.</summary>
 		NotSupported = -3823,
+		/// <summary>The app is missing the background mode needed for the operation.</summary>
 		MissingBackgroundMode = -3824,
 	}
 

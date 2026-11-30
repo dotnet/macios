@@ -1405,10 +1405,14 @@ namespace CoreMedia {
 		ParametricImmersive = ('p' << 24) + ('r' << 16) + ('i' << 8) + 'm',// 'prim'
 	}
 
+	/// <summary>Enumerates how the views of stereoscopic video are packed into a frame.</summary>
 	[MacCatalyst (17, 0), TV (17, 0), iOS (17, 0)]
 	public enum CMPackingType : ulong {
+		/// <summary>The views aren't packed.</summary>
 		None = ('n' << 24) + ('o' << 16) + ('n' << 8) + 'e', // 'none',
+		/// <summary>The views are packed side by side.</summary>
 		SideBySide = ('s' << 24) + ('i' << 16) + ('d' << 8) + 'e', // 'side',
+		/// <summary>The views are packed one over the other.</summary>
 		OverUnder = ('o' << 24) + ('v' << 16) + ('e' << 8) + 'r', // 'over',
 	}
 

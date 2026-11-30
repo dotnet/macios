@@ -268,12 +268,17 @@ namespace CoreMidi {
 		RestrictedBandwidth = 2,
 	}
 
+	/// <summary>Enumerates the hints a function block gives about how a user interface should present it.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDIUMPFunctionBlockUIHint")]
 	public enum MidiUmpFunctionBlockUIHint {
+		/// <summary>There's no hint.</summary>
 		Unknown = 0,
+		/// <summary>The function block mainly receives data.</summary>
 		Receiver = 1,
+		/// <summary>The function block mainly sends data.</summary>
 		Sender = 2,
+		/// <summary>The function block both sends and receives data.</summary>
 		SenderReceiver = 3,
 	}
 

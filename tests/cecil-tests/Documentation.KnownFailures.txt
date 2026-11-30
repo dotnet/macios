@@ -3766,10 +3766,6 @@ F:Intents.INMessageType.ThirdPartyAttachment
 F:Intents.INPersonHandleLabel.School
 F:Intents.INPersonRelationship.Daughter
 F:Intents.INPersonRelationship.Son
-F:Intents.INPlaybackQueueLocation.Later
-F:Intents.INPlaybackQueueLocation.Next
-F:Intents.INPlaybackQueueLocation.Now
-F:Intents.INPlaybackQueueLocation.Unknown
 F:Intents.INRequestRideIntentResponseCode.FailureRequiringAppLaunchRideScheduledTooFar
 F:Intents.INReservationActionType.CheckIn
 F:Intents.INReservationActionType.Unknown
@@ -56378,7 +56374,6 @@ T:Intents.INObjectResolutionResult
 T:Intents.INObjectSection`1
 T:Intents.INOutgoingMessageTypeResolutionResult
 T:Intents.INPaymentMethodResolutionResult
-T:Intents.INPlaybackQueueLocation
 T:Intents.INPlaybackQueueLocationResolutionResult
 T:Intents.INPlaybackRepeatMode
 T:Intents.INPlaybackRepeatModeResolutionResult

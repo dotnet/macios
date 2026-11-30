@@ -2742,13 +2742,18 @@ namespace Intents {
 		AboveMaximum,
 	}
 
+	/// <summary>Enumerates the locations in a playback queue where media can be added.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INPlaybackQueueLocation : long {
+		/// <summary>The location is unknown.</summary>
 		Unknown = 0,
+		/// <summary>Play now.</summary>
 		Now,
+		/// <summary>Play next.</summary>
 		Next,
+		/// <summary>Play later.</summary>
 		Later,
 	}
 

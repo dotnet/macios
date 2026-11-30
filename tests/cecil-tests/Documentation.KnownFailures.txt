@@ -6030,9 +6030,6 @@ F:TVServices.TVTopShelfItemImageTraits.Scale2x
 F:TVServices.TVTopShelfSectionedItemImageShape.Hdtv
 F:TVServices.TVTopShelfSectionedItemImageShape.Poster
 F:TVServices.TVTopShelfSectionedItemImageShape.Square
-F:UIKit.NSTextLayoutManagerSegmentType.Highlight
-F:UIKit.NSTextLayoutManagerSegmentType.Selection
-F:UIKit.NSTextLayoutManagerSegmentType.Standard
 F:UIKit.NSTextListMarkerFormats.CustomString
 F:UIKit.NSTextListOptions.None
 F:UIKit.NSTextScalingType.iOS
@@ -58543,7 +58540,6 @@ T:UIKit.NSTextLayoutFragment
 T:UIKit.NSTextLayoutManager
 T:UIKit.NSTextLayoutManagerEnumerateRenderingAttributesDelegate
 T:UIKit.NSTextLayoutManagerEnumerateTextSegmentsDelegate
-T:UIKit.NSTextLayoutManagerSegmentType
 T:UIKit.NSTextLineFragment
 T:UIKit.NSTextList
 T:UIKit.NSTextListElement

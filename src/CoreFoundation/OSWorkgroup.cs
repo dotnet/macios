@@ -255,6 +255,11 @@ namespace CoreFoundation {
 	}
 
 	/// <summary>A workgroup whose threads work towards a repeating deadline.</summary>
+	/// <remarks>
+	/// The calling thread must have joined this workgroup (see <see cref="OSWorkgroup.Join" />) before calling <c>Start</c>, <c>Update</c>, <c>Finish</c>
+	/// or any of the <c>Try</c> variants; otherwise the process is terminated by the operating system, instead of an error being returned.
+	/// A started interval must be finished before the last reference to it is released, otherwise the process is terminated as well.
+	/// </remarks>
 	[SupportedOSPlatform ("ios")]
 	[SupportedOSPlatform ("maccatalyst")]
 	[SupportedOSPlatform ("macos")]

@@ -78,20 +78,33 @@ namespace MonoTouchFixtures.CoreFoundation {
 
 			var now = mach_absolute_time ();
 			var delta = 100_000_000UL;
-			wg.Start (now, now + delta);
-			wg.Update (now + 2 * delta);
-			wg.Finish ();
+			var started = false;
+			try {
+				wg.Start (now, now + delta);
+				started = true;
+				wg.Update (now + 2 * delta);
+				wg.Finish ();
+				started = false;
 
-			Assert.That (wg.TryStart (now, now + delta), Is.True, "TryStart");
-			Assert.That (wg.TryUpdate (now + 2 * delta), Is.True, "TryUpdate");
-			Assert.That (wg.TryFinish (), Is.True, "TryFinish");
+				Assert.That (wg.TryStart (now, now + delta), Is.True, "TryStart");
+				started = true;
+				Assert.That (wg.TryUpdate (now + 2 * delta), Is.True, "TryUpdate");
+				Assert.That (wg.TryFinish (), Is.True, "TryFinish");
+				started = false;
 
-			Assert.That (wg.TryStart (now, now + delta, out var error), Is.True, "TryStart error");
-			Assert.That (error, Is.EqualTo (0), "TryStart error value");
-			Assert.That (wg.TryUpdate (now + 2 * delta, out error), Is.True, "TryUpdate error");
-			Assert.That (error, Is.EqualTo (0), "TryUpdate error value");
-			Assert.That (wg.TryFinish (out error), Is.True, "TryFinish error");
-			Assert.That (error, Is.EqualTo (0), "TryFinish error value");
+				Assert.That (wg.TryStart (now, now + delta, out var error), Is.True, "TryStart error");
+				started = true;
+				Assert.That (error, Is.EqualTo (0), "TryStart error value");
+				Assert.That (wg.TryUpdate (now + 2 * delta, out error), Is.True, "TryUpdate error");
+				Assert.That (error, Is.EqualTo (0), "TryUpdate error value");
+				Assert.That (wg.TryFinish (out error), Is.True, "TryFinish error");
+				started = false;
+				Assert.That (error, Is.EqualTo (0), "TryFinish error value");
+			} finally {
+				// Releasing the last reference to a started interval aborts the process.
+				if (started)
+					wg.TryFinish ();
+			}
 		}
 
 		[Test]
@@ -112,6 +125,9 @@ namespace MonoTouchFixtures.CoreFoundation {
 			using var child = OSWorkgroup.Create (null, parent);
 			Assert.That (child, Is.Not.Null, "Create");
 			Assert.Throws<ArgumentNullException> (() => OSWorkgroup.Create ("name", null!), "null workgroup");
+
+			using var unnamed = global::AudioToolbox.AudioWorkInterval.Create (null);
+			Assert.That (unnamed, Is.Not.Null, "unnamed interval");
 		}
 
 #if __MACOS__

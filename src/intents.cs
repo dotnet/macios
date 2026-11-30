@@ -2877,17 +2877,25 @@ namespace Intents {
 		PlaylistNotEditable = 2,
 	}
 
+	/// <summary>Enumerates the days of the week. Values can be combined.</summary>
 	[Flags]
 	[NoTV, NoMac, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum INDayOfWeekOptions : ulong {
+		/// <summary>Monday.</summary>
 		Monday = (1uL << 0),
+		/// <summary>Tuesday.</summary>
 		Tuesday = (1uL << 1),
+		/// <summary>Wednesday.</summary>
 		Wednesday = (1uL << 2),
+		/// <summary>Thursday.</summary>
 		Thursday = (1uL << 3),
+		/// <summary>Friday.</summary>
 		Friday = (1uL << 4),
+		/// <summary>Saturday.</summary>
 		Saturday = (1uL << 5),
+		/// <summary>Sunday.</summary>
 		Sunday = (1uL << 6),
 	}
 

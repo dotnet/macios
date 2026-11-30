@@ -3754,13 +3754,6 @@ F:Intents.INCallRecordType.Ringing
 F:Intents.INCallRecordTypeOptions.InProgress
 F:Intents.INCallRecordTypeOptions.OnHold
 F:Intents.INCallRecordTypeOptions.Ringing
-F:Intents.INDayOfWeekOptions.Friday
-F:Intents.INDayOfWeekOptions.Monday
-F:Intents.INDayOfWeekOptions.Saturday
-F:Intents.INDayOfWeekOptions.Sunday
-F:Intents.INDayOfWeekOptions.Thursday
-F:Intents.INDayOfWeekOptions.Tuesday
-F:Intents.INDayOfWeekOptions.Wednesday
 F:Intents.INDeleteTasksIntentResponseCode.Failure
 F:Intents.INDeleteTasksIntentResponseCode.FailureRequiringAppLaunch
 F:Intents.INDeleteTasksIntentResponseCode.InProgress
@@ -56423,7 +56416,6 @@ T:Intents.INDailyRoutineRelevanceProvider
 T:Intents.INDateComponentsRange
 T:Intents.INDateRelevanceProvider
 T:Intents.INDateSearchTypeResolutionResult
-T:Intents.INDayOfWeekOptions
 T:Intents.INDefaultCardTemplate
 T:Intents.INDeleteTasksIntent
 T:Intents.INDeleteTasksIntentResponse

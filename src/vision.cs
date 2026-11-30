@@ -1069,15 +1069,19 @@ namespace Vision {
 		All,
 	}
 
+	/// <summary>Enumerates the stages of a request's computation.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	public enum VNComputeStage {
+		/// <summary>No stage.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The main stage of the computation.</summary>
 		[Field ("VNComputeStageMain")]
 		Main,
 
+		/// <summary>The post-processing stage of the computation.</summary>
 		[Field ("VNComputeStagePostProcessing")]
 		PostProcessing,
 	}

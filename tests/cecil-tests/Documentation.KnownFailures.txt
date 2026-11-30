@@ -6030,8 +6030,6 @@ F:UIKit.UIWritingToolsResultOptions.PlainText
 F:UIKit.UIWritingToolsResultOptions.PresentationIntent
 F:UIKit.UIWritingToolsResultOptions.RichText
 F:UIKit.UIWritingToolsResultOptions.Table
-F:UniformTypeIdentifiers.UTTagClass.FilenameExtension
-F:UniformTypeIdentifiers.UTTagClass.MimeType
 F:UserNotifications.UNAuthorizationOptions.Announcement
 F:UserNotifications.UNAuthorizationOptions.TimeSensitive
 F:UserNotifications.UNAuthorizationStatus.Ephemeral
@@ -57913,7 +57911,6 @@ T:UIKit.UIZoomTransitionOptions
 T:UIKit.UIZoomTransitionSourceViewProviderContext
 T:UniformTypeIdentifiers.NSString_UTAdditions
 T:UniformTypeIdentifiers.NSUrl_UTAdditions
-T:UniformTypeIdentifiers.UTTagClass
 T:UniformTypeIdentifiers.UTType
 T:UniformTypeIdentifiers.UTTypes
 T:UserNotifications.UNNotificationActionIcon

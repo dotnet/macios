@@ -3199,10 +3199,6 @@ F:HealthKit.HKFhirResourceType.Coverage
 F:HealthKit.HKFhirResourceType.DiagnosticReport
 F:HealthKit.HKFhirResourceType.DocumentReference
 F:HealthKit.HKFhirResourceType.MedicationRequest
-F:HealthKit.HKGad7AssessmentAnswer.MoreThanHalfTheDays
-F:HealthKit.HKGad7AssessmentAnswer.NearlyEveryDay
-F:HealthKit.HKGad7AssessmentAnswer.NotAtAll
-F:HealthKit.HKGad7AssessmentAnswer.SeveralDays
 F:HealthKit.HKGad7AssessmentRisk.Mild
 F:HealthKit.HKGad7AssessmentRisk.Moderate
 F:HealthKit.HKGad7AssessmentRisk.NoneToMinimal
@@ -55877,7 +55873,6 @@ T:HealthKit.HKElectrocardiogramType
 T:HealthKit.HKElectrocardiogramVoltageMeasurement
 T:HealthKit.HKFhirVersion
 T:HealthKit.HKGad7Assessment
-T:HealthKit.HKGad7AssessmentAnswer
 T:HealthKit.HKGad7AssessmentRisk
 T:HealthKit.HKGlassesLensSpecification
 T:HealthKit.HKGlassesPrescription

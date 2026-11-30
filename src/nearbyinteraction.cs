@@ -294,8 +294,11 @@ namespace NearbyInteraction {
 	[Native]
 	[NativeName ("NIDLTDOADiscoveryMethod")]
 	// DLTDOA = Down Link Time Difference of Arrival(DL-TDoA)
+	/// <summary>Enumerates how DL-TDOA (downlink time difference of arrival) anchors are discovered.</summary>
 	public enum NIDlTdoaDiscoveryMethod : long {
+		/// <summary>Discovery over Wi-Fi.</summary>
 		WiFi = 0,
+		/// <summary>Discovery over Bluetooth Low Energy.</summary>
 		BluetoothLowEnergy = 1,
 	}
 

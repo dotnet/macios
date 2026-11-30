@@ -1612,17 +1612,22 @@ namespace AVFoundation {
 		SparselyInterleavedWithMainMediaData = 2,
 	}
 
+	/// <summary>Enumerates the reasons why an export session could not be resumed.</summary>
 	[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 	public enum AVAssetExportSessionResumptionFailureReason {
+		/// <summary>The export preset doesn't support resuming on this platform.</summary>
 		[Field ("AVAssetExportSessionResumptionFailureReasonUnsupportedForPresetOnPlatform")]
 		UnsupportedForPresetOnPlatform,
 
+		/// <summary>The temporary directory used by the previous export session no longer exists.</summary>
 		[Field ("AVAssetExportSessionResumptionFailureReasonTemporaryDirectoryDoesNotExist")]
 		TemporaryDirectoryDoesNotExist,
 
+		/// <summary>The settings of the new export session don't match those of the previous session.</summary>
 		[Field ("AVAssetExportSessionResumptionFailureReasonIncompatibleSessionSettings")]
 		IncompatibleSessionSettings,
 
+		/// <summary>The contents of the temporary directory aren't compatible with the new export session.</summary>
 		[Field ("AVAssetExportSessionResumptionFailureReasonIncompatibleTemporaryDirectoryContents")]
 		IncompatibleTemporaryDirectoryContents,
 	}

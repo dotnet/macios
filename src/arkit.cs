@@ -2511,29 +2511,38 @@ namespace ARKit {
 		nuint GetJointIndex (ARSkeletonJointName jointName);
 	}
 
+	/// <summary>Enumerates the joints of a skeleton that can be tracked.</summary>
 	enum ARSkeletonJointName {
 
+		/// <summary>The root joint, at the base of the skeleton.</summary>
 		[Field ("ARSkeletonJointNameRoot")]
 		Root,
 
+		/// <summary>The head.</summary>
 		[Field ("ARSkeletonJointNameHead")]
 		Head,
 
+		/// <summary>The left hand.</summary>
 		[Field ("ARSkeletonJointNameLeftHand")]
 		LeftHand,
 
+		/// <summary>The right hand.</summary>
 		[Field ("ARSkeletonJointNameRightHand")]
 		RightHand,
 
+		/// <summary>The left foot.</summary>
 		[Field ("ARSkeletonJointNameLeftFoot")]
 		LeftFoot,
 
+		/// <summary>The right foot.</summary>
 		[Field ("ARSkeletonJointNameRightFoot")]
 		RightFoot,
 
+		/// <summary>The left shoulder.</summary>
 		[Field ("ARSkeletonJointNameLeftShoulder")]
 		LeftShoulder,
 
+		/// <summary>The right shoulder.</summary>
 		[Field ("ARSkeletonJointNameRightShoulder")]
 		RightShoulder,
 	}

@@ -62,14 +62,6 @@ F:ARKit.ARErrorCode.MicrophoneUnauthorized
 F:ARKit.ARErrorCode.RequestFailed
 F:ARKit.ARSessionRunOptions.ResetSceneReconstruction
 F:ARKit.ARSessionRunOptions.StopTrackedRaycasts
-F:ARKit.ARSkeletonJointName.Head
-F:ARKit.ARSkeletonJointName.LeftFoot
-F:ARKit.ARSkeletonJointName.LeftHand
-F:ARKit.ARSkeletonJointName.LeftShoulder
-F:ARKit.ARSkeletonJointName.RightFoot
-F:ARKit.ARSkeletonJointName.RightHand
-F:ARKit.ARSkeletonJointName.RightShoulder
-F:ARKit.ARSkeletonJointName.Root
 F:AudioToolbox.AudioChannelBit.CenterTopFront
 F:AudioToolbox.AudioChannelBit.CenterTopMiddle
 F:AudioToolbox.AudioChannelBit.CenterTopRear
@@ -52900,7 +52892,6 @@ T:ARKit.ARSkeleton
 T:ARKit.ARSkeleton2D
 T:ARKit.ARSkeleton3D
 T:ARKit.ARSkeletonDefinition
-T:ARKit.ARSkeletonJointName
 T:ARKit.ARTrackedRaycast
 T:ARKit.GetGeolocationCallback
 T:AudioToolbox.AudioCodecPropertyId

@@ -2639,17 +2639,22 @@ namespace GameController {
 		TouchSurfaceButton,
 	}
 
+	/// <summary>Enumerates the names of the inputs of a micro gamepad.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	enum GCInputMicroGamepad {
+		/// <summary>The directional pad.</summary>
 		[Field ("GCInputMicroGamepadDpad")]
 		Dpad,
 
+		/// <summary>The A button.</summary>
 		[Field ("GCInputMicroGamepadButtonA")]
 		ButtonA,
 
+		/// <summary>The X button.</summary>
 		[Field ("GCInputMicroGamepadButtonX")]
 		ButtonX,
 
+		/// <summary>The Menu button.</summary>
 		[Field ("GCInputMicroGamepadButtonMenu")]
 		ButtonMenu,
 	}

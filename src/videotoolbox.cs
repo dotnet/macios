@@ -2522,8 +2522,10 @@ namespace VideoToolbox {
 		NSString FlipVerticalOrientation { get; }
 	}
 
+	/// <summary>Enumerates the HDR formats for which per-frame metadata can be generated.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	public enum VTHdrPerFrameMetadataGenerationHdrFormatType {
+		/// <summary>Dolby Vision.</summary>
 		[Field ("kVTHDRPerFrameMetadataGenerationHDRFormatType_DolbyVision")]
 		DolbyVision,
 	}

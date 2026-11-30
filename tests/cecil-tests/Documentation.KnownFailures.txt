@@ -6275,7 +6275,6 @@ F:VideoToolbox.VTDecodeFrameFlags.None
 F:VideoToolbox.VTDecodeInfoFlags.FrameInterrupted
 F:VideoToolbox.VTDecodeInfoFlags.None
 F:VideoToolbox.VTDecodeInfoFlags.SkippedLeadingFrameDropped
-F:VideoToolbox.VTHdrPerFrameMetadataGenerationHdrFormatType.DolbyVision
 F:VideoToolbox.VTHeroEye.Left
 F:VideoToolbox.VTHeroEye.Right
 F:VideoToolbox.VTMotionBlurConfigurationQualityPrioritization.Normal
@@ -58273,7 +58272,6 @@ T:VideoToolbox.VTFrameProcessorProcessFrameOutputHandler
 T:VideoToolbox.VTFrameProcessorProcessHandler
 T:VideoToolbox.VTFrameRateConversionConfiguration
 T:VideoToolbox.VTFrameRateConversionParameters
-T:VideoToolbox.VTHdrPerFrameMetadataGenerationHdrFormatType
 T:VideoToolbox.VTHdrPerFrameMetadataGenerationOptions
 T:VideoToolbox.VTHdrPerFrameMetadataGenerationOptionsKey
 T:VideoToolbox.VTHeroEye

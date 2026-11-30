@@ -336,11 +336,15 @@ namespace ARKit {
 		VisualLocalizationFailed,
 	}
 
+	/// <summary>Enumerates the states of decoding the URL of an App Clip Code.</summary>
 	[iOS (14, 3)]
 	[Native]
 	public enum ARAppClipCodeUrlDecodingState : long {
+		/// <summary>The URL is being decoded.</summary>
 		Decoding,
+		/// <summary>Decoding the URL failed.</summary>
 		Failed,
+		/// <summary>The URL was decoded.</summary>
 		Decoded,
 	}
 

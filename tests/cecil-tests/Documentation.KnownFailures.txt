@@ -3243,8 +3243,6 @@ F:HealthKit.HKQuantityTypeIdentifier.WalkingSpeed
 F:HealthKit.HKQuantityTypeIdentifier.WalkingStepLength
 F:HealthKit.HKQuantityTypeIdentifier.WaterTemperature
 F:HealthKit.HKQuantityTypeIdentifier.WorkoutEffortScore
-F:HealthKit.HKStateOfMindKind.DailyMood
-F:HealthKit.HKStateOfMindKind.MomentaryEmotion
 F:HealthKit.HKStateOfMindLabel.Amazed
 F:HealthKit.HKStateOfMindLabel.Amused
 F:HealthKit.HKStateOfMindLabel.Angry
@@ -55831,7 +55829,6 @@ T:HealthKit.HKSeriesSample
 T:HealthKit.HKSeriesType
 T:HealthKit.HKSourceRevisionInfo
 T:HealthKit.HKStateOfMind
-T:HealthKit.HKStateOfMindKind
 T:HealthKit.HKStateOfMindLabel
 T:HealthKit.HKStateOfMindType
 T:HealthKit.HKStateOfMindValenceClassification

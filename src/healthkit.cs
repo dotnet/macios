@@ -6249,10 +6249,13 @@ namespace HealthKit {
 		Weather,
 	}
 
+	/// <summary>Enumerates the kinds of state-of-mind logs.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum HKStateOfMindKind : long {
+		/// <summary>An emotion felt at a moment in time.</summary>
 		MomentaryEmotion = 1,
+		/// <summary>The mood for the whole day.</summary>
 		DailyMood = 2,
 	}
 

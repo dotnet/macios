@@ -23335,11 +23335,14 @@ namespace AppKit {
 		NSDraggingSession MakeDraggingSession (NSTextSelectionManager selectionManager, NSGestureRecognizer gesture);
 	}
 
+	/// <summary>Enumerates the situations in which a text attachment view provider's view can be reused.</summary>
 	[NoMacCatalyst]
 	[Native]
 	[Flags]
 	public enum NSTextAttachmentViewProviderReusePolicy : ulong {
+		/// <summary>The view can be reused when it scrolls out of the viewport.</summary>
 		ScrollingOutOfViewport = 1uL << 0,
+		/// <summary>The view can be reused while the paragraphs around it are being edited.</summary>
 		EditingInlineParagraphs = 1uL << 1,
 	}
 

@@ -5433,13 +5433,18 @@ namespace UIKit {
 	[Native]
 #if MONOMAC
 	public enum NSWritingToolsCoordinatorState : long
+	/// <summary>Enumerates the states of a Writing Tools coordinator.</summary>
 #else
 	public enum UIWritingToolsCoordinatorState : long
 #endif
 	{
+		/// <summary>Writing Tools isn't active.</summary>
 		Inactive,
+		/// <summary>Writing Tools is making changes without user interaction.</summary>
 		Noninteractive,
+		/// <summary>The user is interacting with Writing Tools, and it's waiting for input.</summary>
 		InteractiveResting,
+		/// <summary>The user is interacting with Writing Tools, and it's streaming a result.</summary>
 		InteractiveStreaming,
 	}
 

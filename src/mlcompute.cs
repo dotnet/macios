@@ -189,13 +189,18 @@ namespace MLCompute {
 		// Count, // must be last, not available in swift
 	}
 
+	/// <summary>Enumerates the types of device a computation can run on.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum MLCDeviceType /* int32_t */ {
+		/// <summary>The CPU.</summary>
 		Cpu = 0,
+		/// <summary>The GPU.</summary>
 		Gpu = 1,
+		/// <summary>Any available device.</summary>
 		Any = 2,
+		/// <summary>The Apple Neural Engine.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		Ane = 3, // Apple neural engine
 				 // Count, // must be last, not available in swift

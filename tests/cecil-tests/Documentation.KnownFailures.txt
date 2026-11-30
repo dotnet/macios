@@ -3246,8 +3246,6 @@ F:HealthKit.HKQuantityTypeIdentifier.WorkoutEffortScore
 F:HealthKit.HKStatisticsOptions.Duration
 F:HealthKit.HKStatisticsOptions.MostRecent
 F:HealthKit.HKVO2MaxTestType.PredictionStepTest
-F:HealthKit.HKWaterSalinity.FreshWater
-F:HealthKit.HKWaterSalinity.SaltWater
 F:HealthKit.HKWorkoutActivityType.CardioDance
 F:HealthKit.HKWorkoutActivityType.Cooldown
 F:HealthKit.HKWorkoutActivityType.DiscSports
@@ -55777,7 +55775,6 @@ T:HealthKit.HKVerifiableClinicalRecordQueryResultHandler
 T:HealthKit.HKVerifiableClinicalRecordSubject
 T:HealthKit.HKVisionPrescription
 T:HealthKit.HKVisionPrism
-T:HealthKit.HKWaterSalinity
 T:HealthKit.HKWorkoutActivity
 T:HealthKit.HKWorkoutEffortRelationship
 T:HealthKit.HKWorkoutEffortRelationshipQuery

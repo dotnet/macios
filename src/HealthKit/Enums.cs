@@ -1051,10 +1051,13 @@ namespace HealthKit {
 		DeviceSensed,
 	}
 
+	/// <summary>Enumerates the salinity of the water in which a workout took place.</summary>
 	[MacCatalyst (17, 0), iOS (17, 0)]
 	[Native]
 	public enum HKWaterSalinity : long {
+		/// <summary>Fresh water.</summary>
 		FreshWater = 1,
+		/// <summary>Salt water.</summary>
 		SaltWater,
 	}
 

@@ -1617,16 +1617,22 @@ namespace FSKit {
 		WriteBack,
 	}
 
+	/// <summary>Enumerates the actions that keep the kernel's cache coherent with the file system.</summary>
 #if !STABLE_FSKIT
 	[Experimental ("APL0002")]
 #endif
 	[Mac (27, 0)]
 	[Native]
 	public enum FSKernelCacheCoherencyAction : long {
+		/// <summary>Writes the cached data to the file system.</summary>
 		Push = 0,
+		/// <summary>Writes the cached data to the file system, and then discards it from the cache.</summary>
 		PushInvalidate,
+		/// <summary>Discards the cached data.</summary>
 		Invalidate,
+		/// <summary>Updates the cached data.</summary>
 		Update,
+		/// <summary>Revokes the kernel's access to the cached data.</summary>
 		Revoke,
 	}
 

@@ -22542,12 +22542,17 @@ namespace Foundation {
 		Named,
 	}
 
+	/// <summary>Enumerates the styles of the units in a relative date and time formatter.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NSRelativeDateTimeFormatterUnitsStyle : long {
+		/// <summary>Uses full unit names, such as "1 month ago".</summary>
 		Full = 0,
+		/// <summary>Spells out the numbers, such as "one month ago".</summary>
 		SpellOut,
+		/// <summary>Uses short unit names, such as "1 mo. ago".</summary>
 		Short,
+		/// <summary>Uses the shortest unit names, such as "1 mo. ago".</summary>
 		Abbreviated,
 	}
 

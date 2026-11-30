@@ -2707,10 +2707,6 @@ F:Foundation.NSNumberFormatterStyle.CurrencyIsoCodeStyle
 F:Foundation.NSNumberFormatterStyle.CurrencyPluralStyle
 F:Foundation.NSNumberFormatterStyle.OrdinalStyle
 F:Foundation.NSRegularExpressionOptions.UseUnixLineSeparators
-F:Foundation.NSRelativeDateTimeFormatterUnitsStyle.Abbreviated
-F:Foundation.NSRelativeDateTimeFormatterUnitsStyle.Full
-F:Foundation.NSRelativeDateTimeFormatterUnitsStyle.Short
-F:Foundation.NSRelativeDateTimeFormatterUnitsStyle.SpellOut
 F:Foundation.NSStringDrawingOptions.OptionsResolvesNaturalAlignmentWithBaseWritingDirection
 F:Foundation.NSUrlBookmarkCreationOptions.CreationWithoutImplicitSecurityScope
 F:Foundation.NSUrlBookmarkResolutionOptions.WithoutImplicitStartAccessing
@@ -55138,7 +55134,6 @@ T:Foundation.NSPurgeableData
 T:Foundation.NSRecursiveLock
 T:Foundation.NSRegularExpression
 T:Foundation.NSRelativeDateTimeFormatter
-T:Foundation.NSRelativeDateTimeFormatterUnitsStyle
 T:Foundation.NSRunLoop
 T:Foundation.NSScriptCommand
 T:Foundation.NSScriptCommandDescription

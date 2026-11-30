@@ -16,16 +16,25 @@ namespace MailKit {
 		Body = 2,
 	}
 
+	/// <summary>Enumerates the colors that can be applied to a message.</summary>
 	[NoTV, NoiOS, NoMacCatalyst]
 	[Native]
 	public enum MEMessageActionMessageColor : long {
+		/// <summary>No color.</summary>
 		None,
+		/// <summary>Green.</summary>
 		Green,
+		/// <summary>Yellow.</summary>
 		Yellow,
+		/// <summary>Orange.</summary>
 		Orange,
+		/// <summary>Red.</summary>
 		Red,
+		/// <summary>Purple.</summary>
 		Purple,
+		/// <summary>Blue.</summary>
 		Blue,
+		/// <summary>Gray.</summary>
 		Gray,
 	}
 

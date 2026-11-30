@@ -4901,7 +4901,7 @@ namespace UIKit {
 		Automatic = 0,
 		/// <summary>The background is always shown.</summary>
 		Prominent = 1,
-		/// <summary>The background is only shown while the user interacts with the control.</summary>
+		/// <summary>A minimal background is shown, regardless of the interaction.</summary>
 		Minimal = 2,
 	}
 

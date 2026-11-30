@@ -2856,7 +2856,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 	<Target Name="_CollectAdditionalAppExtensionCodesigningData" DependsOnTargets="_PlaceAppExtensions">
 		<ItemGroup>
-			<_AdditionalAppExtensionToSign Include="@(_ResolvedAppExtensionReferences)" Condition="'%(_ResolvedAppExtensionReferences.IsAdditionalAppExtension)' == 'true'" RemoveMetadata="InputFiles;OutputFiles;ManifestPath;CopyStampFile" />
+			<_AdditionalAppExtensionToSign Include="@(_ResolvedAppExtensionReferences)" Condition="'%(_ResolvedAppExtensionReferences.IsAdditionalAppExtension)' == 'true'" RemoveMetadata="InputFiles;OutputFiles;ManifestPath;CopyStampFile;CopyRequired" />
 			<_CodesignBundle Include="@(_AdditionalAppExtensionToSign->'$(_AppBundleName)$(AppBundleExtension)/%(BundleRelativePath)%(Filename)%(Extension)')">
 				<CodesignAllocate>$(_CodesignAllocate)</CodesignAllocate>
 				<CodesignDisableTimestamp>false</CodesignDisableTimestamp>
@@ -2972,6 +2972,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			Condition="'$(IsMacEnabled)' == 'true' And '@(_ResolvedAppExtensionReferences)' != ''"
 			AppBundlePath="$(_AppBundlePath)"
 			AppExtensionReferences="@(_ResolvedAppExtensionReferences)"
+			CopyStampDirectory="$(DeviceSpecificIntermediateOutputPath)app-extensions"
 			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
 			>
 			<Output TaskParameter="ResolvedAppExtensionReferences" ItemName="_PlacedAppExtensionReferences" />
@@ -2979,9 +2980,6 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<ItemGroup>
 			<_ResolvedAppExtensionReferences Remove="@(_ResolvedAppExtensionReferences)" />
 			<_ResolvedAppExtensionReferences Include="@(_PlacedAppExtensionReferences)" />
-			<_ResolvedAppExtensionReferences>
-				<CopyStampFile>$(DeviceSpecificIntermediateOutputPath)app-extensions/%(_ResolvedAppExtensionReferences.ContainerName)/%(_ResolvedAppExtensionReferences.Filename)%(_ResolvedAppExtensionReferences.Extension).stamp</CopyStampFile>
-			</_ResolvedAppExtensionReferences>
 		</ItemGroup>
 	</Target>
 
@@ -3003,41 +3001,31 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			Condition="'$(IsMacEnabled)' == 'true'"
 			Directories="@(_StaleAppExtensions)"
 		/>
-		<MakeDir
+		<Delete
 			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true' And '@(_ResolvedAppExtensionReferences->Count())' != '0'"
-			Directories="$(DeviceSpecificIntermediateOutputPath)app-extensions/%(_ResolvedAppExtensionReferences.ContainerName)"
-		/>
-		<WriteLinesToFile
-			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true' And '@(_ResolvedAppExtensionReferences->Count())' != '0'"
-			File="%(_ResolvedAppExtensionReferences.CopyStampFile).inputs"
-			Lines="%(_ResolvedAppExtensionReferences.InputFiles)"
-			Overwrite="true"
-			WriteOnlyWhenDifferent="true"
+			Condition="'$(IsMacEnabled)' == 'true' And '@(_StaleAppExtensions->Count())' != '0'"
+			Files="$(DeviceSpecificIntermediateOutputPath)codesign/$(_AppBundleName)$(AppBundleExtension)/.stampfile"
 		/>
 	</Target>
 
 	<Target Name="_CopyAppExtensionsToBundle"
 			DependsOnTargets="_RemoveStaleAppExtensions"
-			Inputs="%(_ResolvedAppExtensionReferences.InputFiles);%(_ResolvedAppExtensionReferences.CopyStampFile).inputs"
-			Outputs="%(_ResolvedAppExtensionReferences.OutputFiles);%(_ResolvedAppExtensionReferences.CopyStampFile)"
 			>
 		<MakeDir
 			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true'"
+			Condition="'$(IsMacEnabled)' == 'true' And '%(_ResolvedAppExtensionReferences.CopyRequired)' == 'true'"
 			Directories="$(_AppExtensionRoot)%(_ResolvedAppExtensionReferences.ContainerName)"
 		/>
 
 		<RemoveDir
 			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true'"
+			Condition="'$(IsMacEnabled)' == 'true' And '%(_ResolvedAppExtensionReferences.CopyRequired)' == 'true'"
 			Directories="$(_AppExtensionRoot)%(_ResolvedAppExtensionReferences.ContainerName)/%(_ResolvedAppExtensionReferences.Filename)%(_ResolvedAppExtensionReferences.Extension)"
 		/>
 
 		<Ditto
 			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true'"
+			Condition="'$(IsMacEnabled)' == 'true' And '%(_ResolvedAppExtensionReferences.CopyRequired)' == 'true'"
 			DittoPath="$(DittoPath)"
 			Source="@(_ResolvedAppExtensionReferences)"
 			Destination="$(_AppExtensionRoot)%(_ResolvedAppExtensionReferences.ContainerName)\%(_ResolvedAppExtensionReferences.FileName)%(_ResolvedAppExtensionReferences.Extension)"
@@ -3049,7 +3037,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<!-- Delete any code signatures and dSYM dirs since they are now invalid -->
 		<RemoveDir
 			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true'"
+			Condition="'$(IsMacEnabled)' == 'true' And '%(_ResolvedAppExtensionReferences.CopyRequired)' == 'true'"
 			Directories="$(_AppExtensionRoot)%(_ResolvedAppExtensionReferences.ContainerName)\%(_ResolvedAppExtensionReferences.FileName)%(_ResolvedAppExtensionReferences.Extension)\$(_AppCodeSignatureRelativePath)_CodeSignature;
 						$(_AppBundlePath)..\%(_ResolvedAppExtensionReferences.FileName)%(_ResolvedAppExtensionReferences.Extension).dSYM"
 		/>

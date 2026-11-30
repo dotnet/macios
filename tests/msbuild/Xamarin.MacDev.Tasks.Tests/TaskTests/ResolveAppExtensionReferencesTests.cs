@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Xml.Linq;
 
 using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
@@ -26,6 +27,7 @@ namespace Xamarin.MacDev.Tasks {
 			var contents = platform == ApplePlatform.MacOSX || platform == ApplePlatform.MacCatalyst ? "Contents" : "";
 			var task = CreateTask<ResolveAppExtensionReferences> ();
 			task.AppBundlePath = Path.Combine (directory, "Container.app");
+			task.CopyStampDirectory = Path.Combine (directory, "obj");
 			task.TargetFrameworkMoniker = TargetFramework.GetTargetFramework (platform).ToString ();
 			task.AppExtensionReferences = new [] {
 				CreateExtension (directory, "Legacy", contents, "NSExtension"),
@@ -84,6 +86,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			var task = CreateTask<ResolveAppExtensionReferences> ();
 			task.TargetFrameworkMoniker = TargetFramework.GetTargetFramework (ApplePlatform.iOS).ToString ();
+			task.CopyStampDirectory = Path.Combine (directory, "obj");
 			task.AppExtensionReferences = new [] { item };
 			ExecuteTask (task, expectedErrorCount: 1);
 			Assert.That (task.ResolvedAppExtensionReferences, Is.Empty);
@@ -92,9 +95,10 @@ namespace Xamarin.MacDev.Tasks {
 				Assert.That (Engine.Logger.ErrorEvents [0].Code, Is.EqualTo ("MT7236"), "Error code");
 		}
 
-		[TestCase (ApplePlatform.iOS)]
-		[TestCase (ApplePlatform.MacOSX)]
-		public void CopyAndSignTargets (ApplePlatform platform)
+		[TestCase (ApplePlatform.iOS, false)]
+		[TestCase (ApplePlatform.MacOSX, false)]
+		[TestCase (ApplePlatform.MacOSX, true)]
+		public void CopyAndSignTargets (ApplePlatform platform, bool merged)
 		{
 			if (!OperatingSystem.IsMacOS ())
 				Assert.Ignore ("Copying app extensions requires ditto on macOS.");
@@ -103,16 +107,21 @@ namespace Xamarin.MacDev.Tasks {
 			var contents = platform == ApplePlatform.MacOSX ? "Contents" : "";
 			var legacy = CreateExtension (Path.Combine (directory, "Legacy", "build"), "Legacy", contents, "NSExtension");
 			var modern = CreateExtension (Path.Combine (directory, "Modern", "build"), "Modern", contents, "NSExtension");
+			if (platform == ApplePlatform.MacOSX) {
+				CreateExecutable (legacy.ItemSpec, "Legacy", "XPC!");
+				CreateExecutable (modern.ItemSpec, "Modern", "XPC!");
+			}
 			var headers = Path.Combine (modern.ItemSpec, contents, "Frameworks", "Native.framework", "Headers");
 			Directory.CreateDirectory (headers);
 			File.WriteAllText (Path.Combine (headers, "Native.h"), "header");
 			var project = Path.Combine (directory, "Placement.proj");
-			File.WriteAllText (project, """
+			var projectXml = XElement.Parse ("""
 				<Project>
 				  <PropertyGroup>
 				    <_ComputedTargetFrameworkMoniker>.NETCoreApp,Version=v11.0,Profile=$(TestPlatform)</_ComputedTargetFrameworkMoniker>
 				  </PropertyGroup>
 				  <Import Project="$(Repo)/msbuild/Xamarin.Shared/Xamarin.Shared.targets" />
+				  <UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.MergeAppBundles" AssemblyFile="$(_TaskAssemblyName)" />
 				  <ItemGroup>
 				    <AdditionalAppExtensions Include="$(MSBuildThisFileDirectory)Legacy" Condition="'$(RemoveLegacy)' != 'true'">
 				      <Name>Legacy</Name>
@@ -129,12 +138,33 @@ namespace Xamarin.MacDev.Tasks {
 				  <Target Name="_DetectSigningIdentity" />
 				  <Target Name="_GenerateBundleName" />
 				  <Target Name="Restore" />
-				  <Target Name="Check" DependsOnTargets="_CopyAppExtensionsToBundle;_CollectAdditionalAppExtensionCodesigningData;_StripFrameworkHeaders;_RegisterEmbeddedAppExtensionFileWrites">
+				  <Target Name="_PostProcessAppBundle" />
+				  <Target Name="_RunRidSpecificBuild">
+				    <ItemGroup>
+				      <_AssemblyPublishDirectories Include="$(MergeInput)" />
+				      <_AssemblyPublishInputs Include="$(MergeInput)/**/*" />
+				    </ItemGroup>
+				  </Target>
+				  <Target Name="RecordMergedPayload" AfterTargets="_CreateMergedAppBundle">
+				    <WriteLinesToFile File="$(_AppExtensionRoot)Extensions/Modern.appex/Contents/merged-only" Lines="merged" Overwrite="true" WriteOnlyWhenDifferent="true" Condition="Exists('$(_AppExtensionRoot)Extensions/Modern.appex/Contents')" />
+				  </Target>
+				  <Target Name="Check" DependsOnTargets="$(CreateAppBundleDependsOn);_CollectAdditionalAppExtensionCodesigningData;_StripFrameworkHeaders;_RegisterEmbeddedAppExtensionFileWrites">
 				    <WriteItemsToFile File="$(MSBuildThisFileDirectory)signing.items" ItemName="Bundle" Items="@(_CodesignBundle)" IncludeMetadata="true" Overwrite="true" />
 				    <WriteItemsToFile File="$(MSBuildThisFileDirectory)writes.items" ItemName="File" Items="@(FileWrites)" Overwrite="true" />
 				  </Target>
 				</Project>
 				""");
+			var sdkTargets = XElement.Load (Path.Combine (Configuration.SourceRoot, "dotnet", "targets", "Xamarin.Shared.Sdk.targets"));
+			var sdkNs = sdkTargets.Name.Namespace;
+			var mergeTarget = new XElement (sdkTargets.Elements (sdkNs + "Target").Single (v => (string?) v.Attribute ("Name") == "_CreateMergedAppBundle"));
+			foreach (var element in mergeTarget.DescendantsAndSelf ())
+				element.Name = element.Name.LocalName;
+			projectXml.Add (mergeTarget);
+			var mergeDependencies = sdkTargets.Descendants (sdkNs + "CreateAppBundleDependsOn").Single (v => (string?) v.Attribute ("Condition") == "'$(RuntimeIdentifiers)' != ''").Value;
+			projectXml.Add (new XElement ("PropertyGroup",
+				new XElement ("CreateAppBundleDependsOn", new XAttribute ("Condition", "'$(MergeInput)' == ''"), "_CopyAppExtensionsToBundle"),
+				new XElement ("CreateAppBundleDependsOn", new XAttribute ("Condition", "'$(MergeInput)' != ''"), mergeDependencies)));
+			projectXml.Save (project);
 			var app = Path.Combine (directory, "Container.app");
 			var properties = new Dictionary<string, string> {
 				{ "Repo", Configuration.SourceRoot },
@@ -151,22 +181,39 @@ namespace Xamarin.MacDev.Tasks {
 				{ "_AppCodeSignatureRelativePath", string.IsNullOrEmpty (contents) ? "" : contents + Path.DirectorySeparatorChar },
 				{ "DeviceSpecificIntermediateOutputPath", Path.Combine (directory, "obj") + Path.DirectorySeparatorChar },
 			};
-			void Build () => DotNet.AssertBuild (project, properties, target: "Check");
+			void Build ()
+			{
+				if (merged) {
+					var innerApp = Path.Combine (directory, "Inner.app");
+					var innerProperties = new Dictionary<string, string> (properties) {
+						["AppBundleDir"] = innerApp,
+						["_AppBundlePath"] = innerApp + Path.DirectorySeparatorChar,
+						["_AppExtensionRoot"] = Path.Combine (innerApp, contents) + Path.DirectorySeparatorChar,
+						["DeviceSpecificIntermediateOutputPath"] = Path.Combine (directory, "obj", "inner") + Path.DirectorySeparatorChar,
+					};
+					innerProperties.Remove ("MergeInput");
+					DotNet.AssertBuild (project, innerProperties, target: "Check");
+					properties ["MergeInput"] = innerApp;
+				}
+				DotNet.AssertBuild (project, properties, target: "Check");
+			}
 			Build ();
 			var legacyCopy = Path.Combine (app, contents, "PlugIns", "Legacy.appex");
 			var modernCopy = Path.Combine (app, contents, "PlugIns", "Modern.appex");
 			Assert.That (legacyCopy, Does.Exist, "Legacy copy");
 			Assert.That (modernCopy, Does.Exist, "Initial modern copy");
 
-			var manifest = new PDictionary {
-				{ "EXAppExtensionAttributes", new PDictionary () },
-			};
+			var manifest = PDictionary.OpenFile (Path.Combine (modern.ItemSpec, contents, "Info.plist"));
+			manifest.Remove ("NSExtension");
+			manifest ["EXAppExtensionAttributes"] = new PDictionary ();
 			manifest.Save (Path.Combine (modern.ItemSpec, contents, "Info.plist"));
 			Build ();
 			Assert.That (modernCopy, Does.Not.Exist, "Old container cleaned");
 			modernCopy = Path.Combine (app, contents, "Extensions", "Modern.appex");
 			var copiedManifest = Path.Combine (modernCopy, contents, "Info.plist");
 			Assert.That (copiedManifest, Does.Exist, "New container");
+			if (merged)
+				Assert.That (Path.Combine (modernCopy, contents, "merged-only"), Does.Exist, "Merged payload is not replaced by a single-architecture copy");
 			var timestamp = File.GetLastWriteTimeUtc (copiedManifest);
 			Build ();
 			Assert.That (File.GetLastWriteTimeUtc (copiedManifest), Is.EqualTo (timestamp), "No-op build must not copy again");
@@ -193,16 +240,61 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (reader.Items.Select (v => v.ItemSpec), Does.Contain (copiedManifest), "FileWrites contains concrete copied paths");
 			Assert.That (reader.Items.Select (v => v.ItemSpec), Has.None.Contains ("*"), "FileWrites expands wildcards");
 
-			File.Delete (copiedManifest);
-			Build ();
-			Assert.That (copiedManifest, Does.Exist, "Missing output restored");
+			if (!merged) {
+				File.Delete (copiedManifest);
+				Build ();
+				Assert.That (copiedManifest, Does.Exist, "Missing output restored");
+
+				var sourcePayload = Path.Combine (modern.ItemSpec, contents, "payload");
+				File.WriteAllText (sourcePayload, "initial");
+				Build ();
+				var copiedPayload = Path.Combine (modernCopy, contents, "payload");
+				File.WriteAllText (sourcePayload, "updated");
+				Configuration.Touch (sourcePayload);
+				Build ();
+				Assert.That (File.ReadAllText (copiedPayload), Is.EqualTo ("updated"), "Changed source recopied");
+				File.Delete (sourcePayload);
+				Build ();
+				Assert.That (copiedPayload, Does.Not.Exist, "Removed source file cleaned");
+			}
+
+			var signingStamp = Path.Combine (directory, "obj", "codesign", "Container.app", ".stampfile");
+			void Sign ()
+			{
+				var task = CreateTask<Codesign> ();
+				task.TargetFrameworkMoniker = TargetFramework.GetTargetFramework (platform).ToString ();
+				task.CodesignAllocate = Path.Combine (Configuration.XcodeLocation, "Toolchains", "XcodeDefault.xctoolchain", "usr", "bin", "codesign_allocate");
+				task.SigningKey = "-";
+				task.DisableTimestamp = true;
+				task.StampFile = signingStamp;
+				task.Resources = new [] { new TaskItem (app, new Dictionary<string, string> { { "CodesignDeep", "true" } }) };
+				ExecuteTask (task);
+				Assert.That (ExecutionHelper.Execute ("/usr/bin/codesign", new [] { "--verify", "--deep", "--strict", app }, out var output), Is.EqualTo (0), output.ToString ());
+			}
+			if (platform == ApplePlatform.MacOSX) {
+				Directory.Delete (Path.Combine (modern.ItemSpec, contents, "Frameworks"), true);
+				Build ();
+				CreateExecutable (app, "Container", "APPL");
+				Sign ();
+				var signedTime = File.GetLastWriteTimeUtc (signingStamp);
+				Build ();
+				Assert.That (File.GetLastWriteTimeUtc (signingStamp), Is.EqualTo (signedTime), "No-op build keeps signing stamp");
+			}
 			properties ["RemoveLegacy"] = "true";
 			Build ();
 			Assert.That (legacyCopy, Does.Not.Exist, "Removed reference cleaned");
+			if (platform == ApplePlatform.MacOSX) {
+				Assert.That (signingStamp, Does.Not.Exist, "Removing an extension invalidates the signed app");
+				Sign ();
+			}
 			properties ["RemoveModern"] = "true";
 			Build ();
 			Assert.That (modernCopy, Does.Not.Exist, "Last reference cleaned");
 			Assert.That (Path.Combine (directory, ".inputs"), Does.Not.Exist, "No input list without extensions");
+			if (platform == ApplePlatform.MacOSX) {
+				Assert.That (signingStamp, Does.Not.Exist, "Removing the last extension invalidates the signed app");
+				Sign ();
+			}
 		}
 
 		static ITaskItem CreateExtension (string directory, string name, string contents, string key)
@@ -215,6 +307,19 @@ namespace Xamarin.MacDev.Tasks {
 			var item = new TaskItem (path);
 			item.SetMetadata ("CodesignEntitlements", "custom.entitlements");
 			return item;
+		}
+
+		static void CreateExecutable (string bundle, string name, string packageType)
+		{
+			var path = Path.Combine (bundle, "Contents", "Info.plist");
+			var plist = File.Exists (path) ? PDictionary.OpenFile (path) : new PDictionary ();
+			plist ["CFBundleIdentifier"] = "com.example." + name;
+			plist ["CFBundleExecutable"] = name;
+			plist ["CFBundlePackageType"] = packageType;
+			plist.Save (path);
+			var executables = Path.Combine (bundle, "Contents", "MacOS");
+			Directory.CreateDirectory (executables);
+			File.Copy ("/usr/bin/true", Path.Combine (executables, name), true);
 		}
 	}
 }

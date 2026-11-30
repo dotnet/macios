@@ -20,6 +20,9 @@ namespace Xamarin.MacDev.Tasks {
 		[Required]
 		public string AppBundlePath { get; set; } = "";
 
+		[Required]
+		public string CopyStampDirectory { get; set; } = "";
+
 		public ITaskItem [] AppExtensionReferences { get; set; } = [];
 
 		[Output]
@@ -33,9 +36,11 @@ namespace Xamarin.MacDev.Tasks {
 					return false;
 
 				for (var i = 0; i < references.Length; i++) {
-					// Only placement metadata crosses back: signing imports still need the Windows paths.
+					// Keep the Mac's freshness result, but signing imports still need the Windows paths.
 					references [i].SetMetadata ("ContainerName", ResolvedAppExtensionReferences [i].GetMetadata ("ContainerName"));
 					references [i].SetMetadata ("BundleRelativePath", ResolvedAppExtensionReferences [i].GetMetadata ("BundleRelativePath"));
+					references [i].SetMetadata ("CopyRequired", ResolvedAppExtensionReferences [i].GetMetadata ("CopyRequired"));
+					references [i].SetMetadata ("CopyStampFile", Path.Combine (CopyStampDirectory, references [i].GetMetadata ("ContainerName"), Path.GetFileName (references [i].ItemSpec) + ".stamp"));
 				}
 				ResolvedAppExtensionReferences = references;
 				return true;
@@ -71,6 +76,9 @@ namespace Xamarin.MacDev.Tasks {
 					? Path.Combine ("Contents", container)
 					: container;
 				item.SetMetadata ("BundleRelativePath", relativePath + Path.DirectorySeparatorChar);
+				var stampFile = Path.Combine (CopyStampDirectory, container, Path.GetFileName (item.ItemSpec) + ".stamp");
+				item.SetMetadata ("CopyStampFile", stampFile);
+				item.SetMetadata ("CopyRequired", "true");
 				if (Directory.Exists (item.ItemSpec)) {
 					var files = Directory.GetFiles (item.ItemSpec, "*", SearchOption.AllDirectories);
 					Array.Sort (files, StringComparer.Ordinal);
@@ -79,8 +87,21 @@ namespace Xamarin.MacDev.Tasks {
 					var sourcePrefix = item.ItemSpec.TrimEnd (Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
 					var outputs = files.Select (v => v.Substring (sourcePrefix.Length))
 						.Where (v => !IsRemovedAfterCopy (v))
-						.Select (v => Path.Combine (destination, v));
+						.Select (v => Path.Combine (destination, v)).ToArray ();
 					item.SetMetadata ("OutputFiles", string.Join (";", outputs));
+					var inputList = stampFile + ".inputs";
+					var inputsChanged = !File.Exists (inputList) || !File.ReadAllLines (inputList).SequenceEqual (files);
+					var stampTime = File.GetLastWriteTimeUtc (stampFile);
+					// Windows only has placeholders for remote outputs, so decide freshness here on the Mac.
+					var copyRequired = inputsChanged || !File.Exists (stampFile)
+						|| File.GetLastWriteTimeUtc (inputList) > stampTime
+						|| files.Any (v => File.GetLastWriteTimeUtc (v) > stampTime)
+						|| outputs.Any (v => !File.Exists (v));
+					item.SetMetadata ("CopyRequired", copyRequired ? "true" : "false");
+					if (inputsChanged) {
+						Directory.CreateDirectory (Path.Combine (CopyStampDirectory, container));
+						File.WriteAllLines (inputList, files);
+					}
 				}
 				resolved.Add (item);
 			}

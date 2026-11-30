@@ -3770,8 +3770,6 @@ F:Intents.INRequestRideIntentResponseCode.FailureRequiringAppLaunchRideScheduled
 F:Intents.INSearchForMessagesIntentResponseCode.FailureRequiringInAppAuthentication
 F:Intents.INSendMessageIntentResponseCode.FailureRequiringInAppAuthentication
 F:Intents.INSendMessageRecipientUnsupportedReason.RequiringInAppAuthentication
-F:Intents.INTicketedEventCategory.Movie
-F:Intents.INTicketedEventCategory.Unknown
 F:Intents.INUnsendMessagesIntentResponseCode.Failure
 F:Intents.INUnsendMessagesIntentResponseCode.FailureMessageNotFound
 F:Intents.INUnsendMessagesIntentResponseCode.FailureMessageServiceNotAvailable
@@ -56338,7 +56336,6 @@ T:Intents.INTaskPriorityResolutionResult
 T:Intents.INTaskType
 T:Intents.INTemporalEventTriggerTypeOptionsResolutionResult
 T:Intents.INTicketedEvent
-T:Intents.INTicketedEventCategory
 T:Intents.INTicketedEventReservation
 T:Intents.INTimeIntervalResolutionResult
 T:Intents.INTrainReservation

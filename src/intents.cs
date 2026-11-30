@@ -2973,11 +2973,14 @@ namespace Intents {
 		ScheduledRecurring = (1uL << 2),
 	}
 
+	/// <summary>Enumerates the categories of ticketed events.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INTicketedEventCategory : long {
+		/// <summary>The category is unknown.</summary>
 		Unknown = 0,
+		/// <summary>A movie.</summary>
 		Movie,
 	}
 

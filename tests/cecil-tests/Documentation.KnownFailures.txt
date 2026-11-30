@@ -572,8 +572,6 @@ F:AudioToolbox.AudioSettingsFlags.ExpertParameter
 F:AudioToolbox.AudioSettingsFlags.InvisibleParameter
 F:AudioToolbox.AudioSettingsFlags.MetaParameter
 F:AudioToolbox.AudioSettingsFlags.UserInterfaceParameter
-F:AudioToolbox.AUSpatialMixerPointSourceInHeadMode.Bypass
-F:AudioToolbox.AUSpatialMixerPointSourceInHeadMode.Mono
 F:AudioToolbox.AUSpatialMixerSourceMode.AmbienceBed
 F:AudioToolbox.AUSpatialMixerSourceMode.Bypass
 F:AudioToolbox.AUSpatialMixerSourceMode.PointSource
@@ -52949,7 +52947,6 @@ T:AudioToolbox.AudioPacketDependencyInfoTranslation
 T:AudioToolbox.AudioPacketRangeByteCountTranslation
 T:AudioToolbox.AudioPacketRollDistanceTranslation
 T:AudioToolbox.AudioSettingsFlags
-T:AudioToolbox.AUSpatialMixerPointSourceInHeadMode
 T:AudioToolbox.AUSpatialMixerSourceMode
 T:AudioToolbox.AUVoiceIOOtherAudioDuckingLevel
 T:AudioUnit.AU3DMixerRenderingFlags

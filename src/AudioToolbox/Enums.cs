@@ -24,11 +24,14 @@ namespace AudioToolbox {
 		ExternalSpeakers = 3,
 	}
 
+	/// <summary>Enumerates how a point source is rendered when it's inside the listener's head.</summary>
 	[TV (14, 0)]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	public enum AUSpatialMixerPointSourceInHeadMode : uint {
+		/// <summary>The source is rendered as a single mono signal.</summary>
 		Mono = 0,
+		/// <summary>The source bypasses spatialization and is rendered as is.</summary>
 		Bypass = 1,
 	}
 

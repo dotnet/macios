@@ -1657,9 +1657,6 @@ F:CoreBluetooth.CBError.LEGattNearBackgroundNotificationLimit
 F:CoreBluetooth.CBError.PeerRemovedPairingInformation
 F:CoreBluetooth.CBError.TooManyLEPairedDevices
 F:CoreData.NSAttributeType.CompositeAttributeType
-F:CoreData.NSBatchInsertRequestResultType.Count
-F:CoreData.NSBatchInsertRequestResultType.ObjectIds
-F:CoreData.NSBatchInsertRequestResultType.StatusOnly
 F:CoreData.NSPersistentCloudKitContainerEventResultType.CountEvents
 F:CoreData.NSPersistentCloudKitContainerEventResultType.Events
 F:CoreData.NSPersistentCloudKitContainerEventType.Export
@@ -54968,7 +54965,6 @@ T:CoreBluetooth.RestoredState
 T:CoreData.NSBatchInsertRequest
 T:CoreData.NSBatchInsertRequestDictionaryHandler
 T:CoreData.NSBatchInsertRequestManagedObjectHandler
-T:CoreData.NSBatchInsertRequestResultType
 T:CoreData.NSBatchInsertResult
 T:CoreData.NSCompositeAttributeDescription
 T:CoreData.NSCoreDataCoreSpotlightDelegate

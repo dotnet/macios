@@ -332,11 +332,15 @@ namespace CoreData {
 		TransactionsAndChanges = 5,
 	}
 
+	/// <summary>Enumerates the kinds of result that a batch insert request returns.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSBatchInsertRequestResultType : ulong {
+		/// <summary>The result is a Boolean that indicates whether the request succeeded.</summary>
 		StatusOnly = 0,
+		/// <summary>The result is the object IDs of the rows that were inserted or updated.</summary>
 		ObjectIds = 1,
+		/// <summary>The result is the number of rows that were inserted or updated.</summary>
 		Count = 2,
 	}
 

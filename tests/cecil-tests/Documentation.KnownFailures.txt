@@ -6686,12 +6686,6 @@ F:WebKit.WKErrorCode.MalformedCredential
 F:WebKit.WKErrorCode.NavigationAppBoundDomain
 F:WebKit.WKNavigationActionPolicy.Download
 F:WebKit.WKNavigationResponsePolicy.Download
-F:WebKit.WKWebExtensionContextError.AlreadyLoaded
-F:WebKit.WKWebExtensionContextError.BackgroundContentFailedToLoad
-F:WebKit.WKWebExtensionContextError.BaseUrlAlreadyInUse
-F:WebKit.WKWebExtensionContextError.NoBackgroundContent
-F:WebKit.WKWebExtensionContextError.NotLoaded
-F:WebKit.WKWebExtensionContextError.Unknown
 F:WebKit.WKWebExtensionContextPermissionStatus.DeniedExplicitly
 F:WebKit.WKWebExtensionContextPermissionStatus.DeniedImplicitly
 F:WebKit.WKWebExtensionContextPermissionStatus.GrantedExplicitly
@@ -58845,7 +58839,6 @@ T:WebKit.WKWebExtensionAction
 T:WebKit.WKWebExtensionCommand
 T:WebKit.WKWebExtensionContext
 T:WebKit.WKWebExtensionContextCallback
-T:WebKit.WKWebExtensionContextError
 T:WebKit.WKWebExtensionContextPermissionStatus
 T:WebKit.WKWebExtensionController
 T:WebKit.WKWebExtensionControllerConfiguration

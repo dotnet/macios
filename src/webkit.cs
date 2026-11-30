@@ -7681,15 +7681,22 @@ namespace WebKit {
 		bool ShouldBypassPermissions (WKWebExtensionContext context);
 	}
 
+	/// <summary>Enumerates the errors of a web extension context.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[ErrorDomain ("WKWebExtensionContextErrorDomain")]
 	[Native]
 	public enum WKWebExtensionContextError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
+		/// <summary>The extension context is already loaded.</summary>
 		AlreadyLoaded,
+		/// <summary>The extension context isn't loaded.</summary>
 		NotLoaded,
+		/// <summary>The base URL is already in use by another extension context.</summary>
 		BaseUrlAlreadyInUse,
+		/// <summary>The extension has no background content.</summary>
 		NoBackgroundContent,
+		/// <summary>The background content of the extension failed to load.</summary>
 		BackgroundContentFailedToLoad,
 	}
 

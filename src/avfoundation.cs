@@ -25157,17 +25157,23 @@ namespace AVFoundation {
 		bool ProvidesExpiredSessionReports { get; }
 	}
 
+	/// <summary>Enumerates the types of semantic segmentation matte.</summary>
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	enum AVSemanticSegmentationMatteType {
+		/// <summary>No matte.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
+		/// <summary>A matte for skin.</summary>
 		[Field ("AVSemanticSegmentationMatteTypeSkin")]
 		Skin,
+		/// <summary>A matte for hair.</summary>
 		[Field ("AVSemanticSegmentationMatteTypeHair")]
 		Hair,
+		/// <summary>A matte for teeth.</summary>
 		[Field ("AVSemanticSegmentationMatteTypeTeeth")]
 		Teeth,
+		/// <summary>A matte for glasses.</summary>
 		[Introduced (PlatformName.MacCatalyst, 14, 1)]
 		[iOS (14, 1)]
 		[TV (15, 0)]

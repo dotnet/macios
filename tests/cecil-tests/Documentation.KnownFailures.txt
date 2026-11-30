@@ -884,11 +884,6 @@ F:AVFoundation.AVMetadataObjectType.MicroQRCode
 F:AVFoundation.AVMetadataObjectType.SalientObject
 F:AVFoundation.AVSampleCursorAudioDependencyInfo.IsIndependentlyDecodable
 F:AVFoundation.AVSampleCursorAudioDependencyInfo.PacketRefreshCount
-F:AVFoundation.AVSemanticSegmentationMatteType.Glasses
-F:AVFoundation.AVSemanticSegmentationMatteType.Hair
-F:AVFoundation.AVSemanticSegmentationMatteType.None
-F:AVFoundation.AVSemanticSegmentationMatteType.Skin
-F:AVFoundation.AVSemanticSegmentationMatteType.Teeth
 F:AVFoundation.AVSpatialCaptureDiscomfortReason.NotEnoughLight
 F:AVFoundation.AVSpatialCaptureDiscomfortReason.SubjectTooClose
 F:AVFoundation.AVSpeechSynthesisMarkerMark.Bookmark
@@ -54089,7 +54084,6 @@ T:AVFoundation.AVSampleBufferVideoRendererLoadVideoPerformanceMetricsCallback
 T:AVFoundation.AVSampleCursor
 T:AVFoundation.AVSampleCursorAudioDependencyInfo
 T:AVFoundation.AVSemanticSegmentationMatte
-T:AVFoundation.AVSemanticSegmentationMatteType
 T:AVFoundation.AVSpatialCaptureDiscomfortReason
 T:AVFoundation.AVSpatialVideoConfiguration
 T:AVFoundation.AVSpeechSynthesisMarker

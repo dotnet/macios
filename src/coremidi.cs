@@ -374,9 +374,11 @@ namespace CoreMidi {
 		UsbMidi,
 	}
 
+	/// <summary>Enumerates the special request identifiers used in MIDI-CI property exchange.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDICIPropertyExchangeRequestID")]
 	public enum MidiCIPropertyExchangeRequestID : byte /* UInt8  */ {
+		/// <summary>The identifier of a request that couldn't be processed.</summary>
 		BadRequest = 0xFF,
 	}
 

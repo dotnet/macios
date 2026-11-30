@@ -1803,7 +1803,6 @@ F:CoreMidi.MidiCIProfileIdStandard.ProfileIdByte1
 F:CoreMidi.MidiCIProfileIdStandard.ProfileLevel
 F:CoreMidi.MidiCIProfileIdStandard.ProfileNumber
 F:CoreMidi.MidiCIProfileIdStandard.ProfileVersion
-F:CoreMidi.MidiCIPropertyExchangeRequestID.BadRequest
 F:CoreMidi.MidiCVStatus.AssignableControl
 F:CoreMidi.MidiCVStatus.AssignablePnc
 F:CoreMidi.MidiCVStatus.ChannelPressure
@@ -54669,7 +54668,6 @@ T:CoreMidi.MidiCIProfileIdManufacturerSpecific
 T:CoreMidi.MidiCIProfileIdStandard
 T:CoreMidi.MidiCIProfileSpecificDataHandler
 T:CoreMidi.MidiCIProfileState
-T:CoreMidi.MidiCIPropertyExchangeRequestID
 T:CoreMidi.MidiCIResponder
 T:CoreMidi.MidiCISession
 T:CoreMidi.MidiCISessionDisconnectHandler

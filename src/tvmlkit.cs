@@ -118,13 +118,13 @@ namespace TVMLKit {
 	public enum TVElementUpdateType : long {
 		/// <summary>No update is needed.</summary>
 		None,
-		/// <summary>The element's subtree needs to be updated.</summary>
+		/// <summary>An element in the subtree changed, without changing the order of the element's immediate children.</summary>
 		Subtree,
-		/// <summary>The element's styles need to be updated.</summary>
+		/// <summary>The styles may have changed because media queries were evaluated again.</summary>
 		Styles,
-		/// <summary>The element's children need to be updated.</summary>
+		/// <summary>Children were added, removed, or replaced, so their order changed.</summary>
 		Children,
-		/// <summary>The element itself needs to be updated.</summary>
+		/// <summary>The element and its subtree changed.</summary>
 		Self,
 	}
 

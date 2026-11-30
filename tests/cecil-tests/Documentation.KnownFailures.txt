@@ -6084,9 +6084,6 @@ F:UIKit.UISplitViewControllerDisplayMode.TwoDisplaceSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoOverSecondary
 F:UIKit.UIStatusBarStyle.DarkContent
 F:UIKit.UITableViewStyle.InsetGrouped
-F:UIKit.UITextItemContentType.Link
-F:UIKit.UITextItemContentType.Tag
-F:UIKit.UITextItemContentType.TextAttachment
 F:UIKit.UITextMathExpressionCompletionType.Default
 F:UIKit.UITextMathExpressionCompletionType.No
 F:UIKit.UITextMathExpressionCompletionType.Yes
@@ -58187,7 +58184,6 @@ T:UIKit.UITextInputReturnHandler
 T:UIKit.UITextInputStringTokenizer
 T:UIKit.UITextInteraction
 T:UIKit.UITextItem
-T:UIKit.UITextItemContentType
 T:UIKit.UITextItemMenuConfiguration
 T:UIKit.UITextItemMenuPreview
 T:UIKit.UITextLoupeSession

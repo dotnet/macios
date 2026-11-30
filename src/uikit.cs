@@ -36008,11 +36008,15 @@ namespace UIKit {
 		Yes,
 	}
 
+	/// <summary>Enumerates the types of content of a text item.</summary>
 	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum UITextItemContentType : long {
+		/// <summary>A link.</summary>
 		Link = 0,
+		/// <summary>A text attachment.</summary>
 		TextAttachment = 1,
+		/// <summary>A tag.</summary>
 		Tag = 2,
 	}
 

@@ -220,14 +220,19 @@ namespace TVMLKit {
 		WaitForMoreItems,
 	}
 
+	/// <summary>Enumerates the types of media items.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	public enum TVMediaItemType {
 		// NS_TYPED_EXTENSIBLE_ENUM
+		/// <summary>The type is a custom value that isn't known.</summary>
 		[DefaultEnumValue]
 		UnknownCustomExtension = -1,
+		/// <summary>No type.</summary>
 		None,
+		/// <summary>An audio item.</summary>
 		[Field ("TVMediaItemTypeAudio")]
 		Audio,
+		/// <summary>A video item.</summary>
 		[Field ("TVMediaItemTypeVideo")]
 		Video,
 	}

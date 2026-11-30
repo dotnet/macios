@@ -1172,14 +1172,19 @@ namespace FileProvider {
 		Recursive = 1,
 	}
 
+	/// <summary>Enumerates the options for modifying an item.</summary>
 	[iOS (16, 0)]
 	[NoMacCatalyst]
 	[Native]
 	[Flags]
 	enum NSFileProviderModifyItemOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0,
+		/// <summary>The modified item may already exist.</summary>
 		MayAlreadyExist = 1,
+		/// <summary>The modification fails if there's a conflict.</summary>
 		FailOnConflict = 1uL << 1,
+		/// <summary>The presenting application requested an immediate upload.</summary>
 		IsImmediateUploadRequestByPresentingApplication = 1uL << 2,
 	}
 

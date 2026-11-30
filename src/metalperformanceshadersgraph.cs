@@ -2409,12 +2409,16 @@ namespace MetalPerformanceShadersGraph {
 		Completed = 0,
 	}
 
+	/// <summary>Enumerates how the result of a fast Fourier transform (FFT) is scaled.</summary>
 	[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	[NativeName ("MPSGraphFFTScalingMode")]
 	public enum MPSGraphFftScalingMode : ulong {
+		/// <summary>The result isn't scaled.</summary>
 		None = 0,
+		/// <summary>The result is divided by the number of elements.</summary>
 		Size,
+		/// <summary>The result is divided by the square root of the number of elements.</summary>
 		Unitary,
 	}
 

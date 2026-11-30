@@ -2658,10 +2658,6 @@ F:Foundation.NSCocoaError.CompressionErrorMinimum
 F:Foundation.NSCocoaError.CompressionFailedError
 F:Foundation.NSCocoaError.DecompressionFailedError
 F:Foundation.NSCocoaError.XpcConnectionCodeSigningRequirementFailure
-F:Foundation.NSDataCompressionAlgorithm.Lz4
-F:Foundation.NSDataCompressionAlgorithm.Lzfse
-F:Foundation.NSDataCompressionAlgorithm.Lzma
-F:Foundation.NSDataCompressionAlgorithm.Zlib
 F:Foundation.NSDataWritingOptions.FileProtectionCompleteWhenUserInactive
 F:Foundation.NSDateFormatterBehavior.Mode_10_0
 F:Foundation.NSDirectoryEnumerationOptions.IncludesDirectoriesPostOrder
@@ -55057,7 +55053,6 @@ T:Foundation.NSCondition
 T:Foundation.NSConditionLock
 T:Foundation.NSConnection
 T:Foundation.NSData
-T:Foundation.NSDataCompressionAlgorithm
 T:Foundation.NSDataDetector
 T:Foundation.NSDate
 T:Foundation.NSDateComponents

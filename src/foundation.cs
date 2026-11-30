@@ -5856,12 +5856,17 @@ namespace Foundation {
 		bool Compress (NSDataCompressionAlgorithm algorithm, [NullAllowed] out NSError error);
 	}
 
+	/// <summary>Enumerates the algorithms for compressing data.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NSDataCompressionAlgorithm : long {
+		/// <summary>The LZFSE algorithm.</summary>
 		Lzfse = 0,
+		/// <summary>The LZ4 algorithm.</summary>
 		Lz4,
+		/// <summary>The LZMA algorithm.</summary>
 		Lzma,
+		/// <summary>The zlib algorithm.</summary>
 		Zlib,
 	}
 

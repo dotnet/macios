@@ -2601,10 +2601,13 @@ namespace AVFoundation {
 		LeaveCue,
 	}
 
+	/// <summary>Enumerates how an interstitial event occupies the primary timeline.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum AVPlayerInterstitialEventTimelineOccupancy : long {
+		/// <summary>The event occupies a single point on the timeline.</summary>
 		SinglePoint = 0,
+		/// <summary>The event fills a range of the timeline.</summary>
 		Fill = 1,
 	}
 

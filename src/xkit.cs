@@ -5308,7 +5308,6 @@ namespace UIKit {
 
 	}
 
-	/// <summary>Enumerates the reasons the text changed while Writing Tools is active.</summary>
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
 	[Native]
 #if MONOMAC
@@ -5317,13 +5316,10 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorTextUpdateReason : long
 #endif
 	{
-		/// <summary>The user typed in the text.</summary>
 		Typing,
-		/// <summary>The user undid or redid a change.</summary>
 		UndoRedo,
 	}
 
-	/// <summary>Enumerates the states of a Writing Tools coordinator.</summary>
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
 	[Native]
 #if MONOMAC
@@ -5332,17 +5328,12 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorState : long
 #endif
 	{
-		/// <summary>Writing Tools isn't active.</summary>
 		Inactive,
-		/// <summary>Writing Tools is working on the text, and the user can't interact with it.</summary>
 		Noninteractive,
-		/// <summary>Writing Tools is waiting for the user to interact with the text.</summary>
 		InteractiveResting,
-		/// <summary>Writing Tools is streaming changes into the text while the user can interact with it.</summary>
 		InteractiveStreaming,
 	}
 
-	/// <summary>Enumerates the reasons Writing Tools replaces text.</summary>
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
 	[Native]
 #if MONOMAC
@@ -5351,22 +5342,16 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorTextReplacementReason : long
 #endif
 	{
-		/// <summary>The text is replaced while the user is interacting with Writing Tools.</summary>
 		Interactive,
-		/// <summary>The text is replaced without user interaction.</summary>
 		Noninteractive,
-		/// <summary>The user accepted the replacement.</summary>
 		[MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 		Accepted = 2,
-		/// <summary>The user rejected the replacement.</summary>
 		[MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 		Rejected = 3,
-		/// <summary>The replacement is temporary, such as while the user previews a suggestion.</summary>
 		[MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 		Temporary = 4,
 	}
 
-	/// <summary>Enumerates the parts of a document that are provided as context for Writing Tools.</summary>
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
 	[Native]
 #if MONOMAC
@@ -5375,15 +5360,11 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorContextScope : long
 #endif
 	{
-		/// <summary>The text the user selected.</summary>
 		UserSelection,
-		/// <summary>The entire document.</summary>
 		FullDocument,
-		/// <summary>The part of the document that is currently visible.</summary>
 		VisibleArea,
 	}
 
-	/// <summary>Enumerates the animations a Writing Tools coordinator can apply to text.</summary>
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
 	[Native]
 #if MONOMAC
@@ -5392,24 +5373,17 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorTextAnimation : long
 #endif
 	{
-		/// <summary>Shows that Writing Tools is about to change the text.</summary>
 		Anticipate,
-		/// <summary>Animates the removal of text.</summary>
 		Remove,
-		/// <summary>Animates the insertion of text.</summary>
 		Insert,
-		/// <summary>Shows that Writing Tools is about to change the text, while the text view is inactive.</summary>
 		[NoiOS, NoMacCatalyst]
 		AnticipateInactive = 8,
-		/// <summary>Animates the translation of text.</summary>
 		[NoiOS, NoMacCatalyst]
 		Translate = 9,
-		/// <summary>Draws attention to a grammar issue in the text.</summary>
 		[MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 		IndicateGrammar = 10,
 	}
 
-	/// <summary>Enumerates the decorations a Writing Tools coordinator can apply to text.</summary>
 	[TV (27, 0), MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 	[Native]
 #if MONOMAC
@@ -5418,9 +5392,7 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorTextDecoration : long
 #endif
 	{
-		/// <summary>No decoration.</summary>
 		None,
-		/// <summary>An underline that marks a grammar issue.</summary>
 		GrammarUnderline,
 	}
 

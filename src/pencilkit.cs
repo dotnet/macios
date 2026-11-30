@@ -109,7 +109,7 @@ namespace PencilKit {
 		Version1 = 1,
 		/// <summary>The version with the inks introduced in iOS 17: monoline, fountain pen, watercolor, and crayon, in addition to those of the first version.</summary>
 		Version2 = 2,
-		/// <summary>The version with the updated fountain pen.</summary>
+		/// <summary>The version with inks that support barrel-roll angle data.</summary>
 		[iOS (17, 4), Mac (14, 4), MacCatalyst (17, 4)]
 		Version3 = 3,
 		/// <summary>The version with the reed pen.</summary>

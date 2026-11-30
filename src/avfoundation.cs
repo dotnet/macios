@@ -22230,14 +22230,19 @@ namespace AVFoundation {
 		string VideoFieldMode { get; set; }
 	}
 
+	/// <summary>Enumerates the playback restrictions of an interstitial event.</summary>
 	[iOS (14, 5), TV (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Flags]
 	[Native]
 	enum AVPlayerInterstitialEventRestrictions : ulong {
+		/// <summary>No restrictions.</summary>
 		None = 0,
+		/// <summary>The user can't seek forward in the primary content.</summary>
 		ConstrainsSeekingForwardInPrimaryContent = (1 << 0),
+		/// <summary>Playback must happen at the preferred rate for it to advance.</summary>
 		RequiresPlaybackAtPreferredRateForAdvancement = (1 << 2),
+		/// <summary>The default restrictions. Same as <see cref="None"/>.</summary>
 		DefaultPolicy = None,
 	}
 

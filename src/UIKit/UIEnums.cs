@@ -5214,7 +5214,7 @@ namespace UIKit {
 	public enum UIButtonConfigurationCornerStyle : long {
 		/// <summary>The corner radius is fixed.</summary>
 		Fixed = -1,
-		/// <summary>The corner radius is chosen by the system based on the button.</summary>
+		/// <summary>The corner radius of the background style is adjusted for Dynamic Type.</summary>
 		Dynamic,
 		/// <summary>A small corner radius.</summary>
 		Small,

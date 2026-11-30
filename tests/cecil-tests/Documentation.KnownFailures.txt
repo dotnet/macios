@@ -2793,9 +2793,6 @@ F:Foundation.NSURLRequestAttribution.Developer
 F:Foundation.NSURLRequestAttribution.User
 F:Foundation.NSUrlRequestNetworkServiceType.AVStreaming
 F:Foundation.NSUrlRequestNetworkServiceType.ResponsiveAV
-F:Foundation.NSUrlSessionConfiguration.SessionConfigurationType.Background
-F:Foundation.NSUrlSessionConfiguration.SessionConfigurationType.Default
-F:Foundation.NSUrlSessionConfiguration.SessionConfigurationType.Ephemeral
 F:Foundation.NSUrlSessionTaskMetricsDomainResolutionProtocol.Https
 F:Foundation.NSUrlSessionTaskMetricsDomainResolutionProtocol.Tcp
 F:Foundation.NSUrlSessionTaskMetricsDomainResolutionProtocol.Tls
@@ -54686,7 +54683,6 @@ T:Foundation.NSUrlResponse
 T:Foundation.NSUrlSession
 T:Foundation.NSUrlSessionAllPendingTasks
 T:Foundation.NSUrlSessionConfiguration
-T:Foundation.NSUrlSessionConfiguration.SessionConfigurationType
 T:Foundation.NSUrlSessionDataRead
 T:Foundation.NSUrlSessionDataTask
 T:Foundation.NSUrlSessionDelayedRequestDisposition

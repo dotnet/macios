@@ -12,9 +12,13 @@ namespace Foundation {
 	// issue when we want to interact with the cookie containers, since depending on the configuration type
 	// the cookie container can be shared or not. This code should be transparent to the user, and is only used internaly.
 	public partial class NSUrlSessionConfiguration {
+		/// <summary>Enumerates the types of a session configuration.</summary>
 		public enum SessionConfigurationType {
+			/// <summary>A default session configuration.</summary>
 			Default,
+			/// <summary>A session configuration for sessions that transfer data in the background.</summary>
 			Background,
+			/// <summary>A session configuration that doesn't store caches, cookies, or credentials on disk.</summary>
 			Ephemeral,
 		}
 

@@ -2283,11 +2283,6 @@ F:CoreVideo.CVVersatileBayerPattern.Bggr
 F:CoreVideo.CVVersatileBayerPattern.Gbrg
 F:CoreVideo.CVVersatileBayerPattern.Grbg
 F:CoreVideo.CVVersatileBayerPattern.Rggb
-F:CryptoTokenKit.TKTokenOperation.DecryptData
-F:CryptoTokenKit.TKTokenOperation.None
-F:CryptoTokenKit.TKTokenOperation.PerformKeyExchange
-F:CryptoTokenKit.TKTokenOperation.ReadData
-F:CryptoTokenKit.TKTokenOperation.SignData
 F:DeviceDiscoveryExtension.DDDeviceCategory.AccessorySetup
 F:DeviceDiscoveryExtension.DDDeviceCategory.DesktopComputer
 F:DeviceDiscoveryExtension.DDDeviceCategory.HiFiSpeaker
@@ -54344,7 +54339,6 @@ T:CryptoTokenKit.TKTokenKeychainContents
 T:CryptoTokenKit.TKTokenKeychainItem
 T:CryptoTokenKit.TKTokenKeychainKey
 T:CryptoTokenKit.TKTokenKeyExchangeParameters
-T:CryptoTokenKit.TKTokenOperation
 T:CryptoTokenKit.TKTokenPasswordAuthOperation
 T:CryptoTokenKit.TKTokenSession
 T:CryptoTokenKit.TKTokenSmartCardPinAuthOperation

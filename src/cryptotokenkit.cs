@@ -153,16 +153,22 @@ namespace CryptoTokenKit {
 		Any = (1uL << 16) - 0x1,
 	}
 
+	/// <summary>Enumerates the operations of a token.</summary>
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum TKTokenOperation : long {
+		/// <summary>No operation.</summary>
 		None = 0,
+		/// <summary>Reading data.</summary>
 		ReadData = 1,
+		/// <summary>Signing data.</summary>
 		SignData = 2,
+		/// <summary>Decrypting data.</summary>
 		DecryptData = 3,
+		/// <summary>Performing a key exchange.</summary>
 		PerformKeyExchange = 4,
 	}
 

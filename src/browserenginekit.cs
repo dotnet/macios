@@ -451,13 +451,18 @@ namespace BrowserEngineKit {
 		EndedNotMoving,
 	}
 
+	/// <summary>Enumerates the flags that describe a text selection change.</summary>
 	[Flags]
 	[TV (17, 4), Mac (14, 4), iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum BESelectionFlags : ulong {
+		/// <summary>No flags.</summary>
 		None = 0x0,
+		/// <summary>The selected word is near the tap.</summary>
 		WordIsNearTap = 1uL << 0,
+		/// <summary>The selection's start and end were flipped.</summary>
 		SelectionFlipped = 1uL << 1,
+		/// <summary>The boundary of the phrase changed.</summary>
 		PhraseBoundaryChanged = 1uL << 2,
 	}
 

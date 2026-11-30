@@ -1133,6 +1133,7 @@ namespace FSKit {
 		void SetVolumeName (FSFileName name, FSVolumeRenameOperationsSetVolumeNameHandler reply);
 	}
 
+	/// <summary>Enumerates the flags that describe how a file's blocks are mapped for I/O.</summary>
 #if !STABLE_FSKIT
 	[Experimental ("APL0002")]
 #endif
@@ -1140,7 +1141,9 @@ namespace FSKit {
 	[Flags]
 	[Native]
 	public enum FSBlockmapFlags : ulong {
+		/// <summary>The blocks are mapped for reading.</summary>
 		Read = 0x100,
+		/// <summary>The blocks are mapped for writing.</summary>
 		Write = 0x200,
 	}
 

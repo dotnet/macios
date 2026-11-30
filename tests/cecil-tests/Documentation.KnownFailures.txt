@@ -2311,8 +2311,6 @@ F:Foundation.NSUrlSessionWebSocketCloseCode.UnsupportedData
 F:Foundation.NSUrlSessionWebSocketMessageType.Data
 F:Foundation.NSUrlSessionWebSocketMessageType.String
 F:Foundation.NSXpcConnectionOptions.Privileged
-F:FSKit.FSBlockmapFlags.Read
-F:FSKit.FSBlockmapFlags.Write
 F:FSKit.FSCompleteIoFlags.Async
 F:FSKit.FSCompleteIoFlags.Read
 F:FSKit.FSCompleteIoFlags.Write
@@ -54993,7 +54991,6 @@ T:FSKit.FSActivateResult
 T:FSKit.FSBlockDeviceResource
 T:FSKit.FSBlockDeviceResourceReadReplyHandler
 T:FSKit.FSBlockDeviceResourceWriteReplyHandler
-T:FSKit.FSBlockmapFlags
 T:FSKit.FSBlockmapResult
 T:FSKit.FSCheckAccessResult
 T:FSKit.FSClient

@@ -2312,22 +2312,28 @@ namespace AVFoundation {
 		Unavailable = 2,
 	}
 
+	/// <summary>Enumerates the kinds of special playback configurations an asset can require.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	enum AVAssetPlaybackConfigurationOption {
+		/// <summary>The asset contains stereoscopic video.</summary>
 		[Field ("AVAssetPlaybackConfigurationOptionStereoVideo")]
 		StereoVideo,
 
+		/// <summary>The asset contains stereoscopic video with multiple views.</summary>
 		[Field ("AVAssetPlaybackConfigurationOptionStereoMultiviewVideo")]
 		StereoMultiviewVideo,
 
+		/// <summary>The asset contains spatial video.</summary>
 		[MacCatalyst (18, 0), TV (18, 0), Mac (15, 0), iOS (18, 0)]
 		[Field ("AVAssetPlaybackConfigurationOptionSpatialVideo")]
 		SpatialVideo,
 
+		/// <summary>The asset contains video with a non-rectilinear projection.</summary>
 		[MacCatalyst (26, 0), NoTV, Mac (26, 0), iOS (26, 0)]
 		[Field ("AVAssetPlaybackConfigurationOptionNonRectilinearProjection")]
 		NonRectilinearProjection,
 
+		/// <summary>The asset contains Apple Immersive Video.</summary>
 		[NoMacCatalyst, NoTV, Mac (26, 0), NoiOS]
 		[Field ("AVAssetPlaybackConfigurationOptionAppleImmersiveVideo")]
 		AppleImmersiveVideo,

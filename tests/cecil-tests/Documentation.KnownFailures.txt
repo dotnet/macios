@@ -4548,9 +4548,6 @@ F:PassKit.PKPaymentButtonType.TopUp
 F:PassKit.PKPaymentErrorCode.CouponCodeExpired
 F:PassKit.PKPaymentErrorCode.CouponCodeInvalid
 F:PassKit.PKPaymentMethodType.EMoney
-F:PassKit.PKRadioTechnology.Bluetooth
-F:PassKit.PKRadioTechnology.Nfc
-F:PassKit.PKRadioTechnology.None
 F:PassKit.PKSecureElementPassActivationState.Activated
 F:PassKit.PKSecureElementPassActivationState.Activating
 F:PassKit.PKSecureElementPassActivationState.Deactivated
@@ -56816,7 +56813,6 @@ T:PassKit.PKPaymentRequestShippingContactUpdate
 T:PassKit.PKPaymentRequestShippingMethodUpdate
 T:PassKit.PKPaymentRequestUpdate
 T:PassKit.PKPaymentTokenContext
-T:PassKit.PKRadioTechnology
 T:PassKit.PKRecurringPaymentRequest
 T:PassKit.PKRecurringPaymentSummaryItem
 T:PassKit.PKSecureElementPass

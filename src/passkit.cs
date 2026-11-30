@@ -3406,13 +3406,17 @@ namespace PassKit {
 	interface PKPaymentInformationEventExtension {
 	}
 
+	/// <summary>Enumerates the radio technologies a pass can use. Values can be combined.</summary>
 	[iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Flags]
 	[Native]
 	enum PKRadioTechnology : ulong {
+		/// <summary>No radio technology.</summary>
 		None = 0,
+		/// <summary>Near-field communication (NFC).</summary>
 		Nfc = 1 << 0,
+		/// <summary>Bluetooth.</summary>
 		Bluetooth = 1 << 1,
 	}
 

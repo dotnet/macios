@@ -1144,8 +1144,6 @@ F:CallKit.CXErrorCodeIncomingCallError.CallIsProtected
 F:CallKit.CXErrorCodeIncomingCallError.FilteredBySensitiveParticipants
 F:CallKit.CXErrorCodeIncomingCallError.FilteredDuringRestrictedSharingMode
 F:CallKit.CXErrorCodeRequestTransactionError.CallIsProtected
-F:CarPlay.CPAssistantCellActionType.PlayMedia
-F:CarPlay.CPAssistantCellActionType.StartCall
 F:CarPlay.CPAssistantCellPosition.Bottom
 F:CarPlay.CPAssistantCellPosition.Top
 F:CarPlay.CPAssistantCellVisibility.Always
@@ -54032,7 +54030,6 @@ T:BusinessChat.BCParameterName
 T:CallKit.CXSetTranslatingCallAction
 T:CarPlay.CPActionSheetTemplate
 T:CarPlay.CPAlertTemplate
-T:CarPlay.CPAssistantCellActionType
 T:CarPlay.CPAssistantCellConfiguration
 T:CarPlay.CPAssistantCellPosition
 T:CarPlay.CPAssistantCellVisibility

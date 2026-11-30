@@ -216,10 +216,13 @@ namespace CarPlay {
 		Always,
 	}
 
+	/// <summary>Enumerates the actions an assistant cell can start when tapped.</summary>
 	[iOS (15, 0), MacCatalyst (15, 0), NoMac, NoTV]
 	[Native]
 	public enum CPAssistantCellActionType : long {
+		/// <summary>Plays media.</summary>
 		PlayMedia = 0,
+		/// <summary>Starts a call.</summary>
 		StartCall,
 	}
 

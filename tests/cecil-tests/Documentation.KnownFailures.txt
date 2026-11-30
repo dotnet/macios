@@ -6686,9 +6686,6 @@ F:WebKit.WKErrorCode.MalformedCredential
 F:WebKit.WKErrorCode.NavigationAppBoundDomain
 F:WebKit.WKNavigationActionPolicy.Download
 F:WebKit.WKNavigationResponsePolicy.Download
-F:WebKit.WKWebExtensionDataType.Local
-F:WebKit.WKWebExtensionDataType.Session
-F:WebKit.WKWebExtensionDataType.Synchronized
 F:WebKit.WKWebExtensionError.InvalidArchive
 F:WebKit.WKWebExtensionError.InvalidBackgroundPersistence
 F:WebKit.WKWebExtensionError.InvalidDeclarativeNetRequestEntry
@@ -58843,7 +58840,6 @@ T:WebKit.WKWebExtensionControllerDelegatePromptForPermissionsToAccessUrlsCallbac
 T:WebKit.WKWebExtensionControllerDelegateSendMessageCallback
 T:WebKit.WKWebExtensionCreateCallback
 T:WebKit.WKWebExtensionDataRecord
-T:WebKit.WKWebExtensionDataType
 T:WebKit.WKWebExtensionError
 T:WebKit.WKWebExtensionMatchPattern
 T:WebKit.WKWebExtensionMatchPatternError

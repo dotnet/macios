@@ -8056,15 +8056,19 @@ namespace WebKit {
 		void Connect (WKWebExtensionController controller, WKWebExtensionMessagePort port, WKWebExtensionContext extensionContext, WKWebExtensionControllerDelegateConnectCallback completionHandler);
 	}
 
+	/// <summary>Enumerates the types of web extension data.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Flags]
 	enum WKWebExtensionDataType {
+		/// <summary>Data in local storage.</summary>
 		[Field ("WKWebExtensionDataTypeLocal")]
 		Local = 1,
 
+		/// <summary>Data in session storage.</summary>
 		[Field ("WKWebExtensionDataTypeSession")]
 		Session = 2,
 
+		/// <summary>Data in synchronized storage.</summary>
 		[Field ("WKWebExtensionDataTypeSynchronized")]
 		Synchronized = 4,
 	}

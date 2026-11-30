@@ -4757,9 +4757,6 @@ F:Security.TlsProtocolVersion.Tls12
 F:Security.TlsProtocolVersion.Tls13
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:SharedWithYou.SWAttributionViewBackgroundStyle.Color
-F:SharedWithYou.SWAttributionViewBackgroundStyle.Default
-F:SharedWithYou.SWAttributionViewBackgroundStyle.Material
 F:SharedWithYou.SWAttributionViewDisplayContext.Detail
 F:SharedWithYou.SWAttributionViewDisplayContext.Summary
 F:SharedWithYou.SWAttributionViewHorizontalAlignment.Center
@@ -56983,7 +56980,6 @@ T:SensorKit.SRWristTemperature
 T:SensorKit.SRWristTemperatureSession
 T:ServiceManagement.SMAppService
 T:SharedWithYou.SWAttributionView
-T:SharedWithYou.SWAttributionViewBackgroundStyle
 T:SharedWithYou.SWAttributionViewDisplayContext
 T:SharedWithYou.SWAttributionViewHorizontalAlignment
 T:SharedWithYou.SWCollaborationHighlight

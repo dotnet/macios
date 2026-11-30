@@ -29,11 +29,15 @@ using NSMenuItem = Foundation.NSObject;
 
 namespace SharedWithYou {
 
+	/// <summary>Enumerates the background styles of an attribution view.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum SWAttributionViewBackgroundStyle : long {
+		/// <summary>The default background.</summary>
 		Default = 0,
+		/// <summary>A solid color background.</summary>
 		Color,
+		/// <summary>A material background.</summary>
 		Material,
 	}
 

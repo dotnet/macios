@@ -7727,12 +7727,16 @@ namespace Metal {
 		bool HasPerformanceProfile (NSProcessPerformanceProfile performanceProfile);
 	}
 
+	/// <summary>Enumerates the options for creating a stitched library.</summary>
 	[Flags]
 	[Native]
 	[Mac (15, 0), TV (18, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum MTLStitchedLibraryOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0,
+		/// <summary>Creating the library fails if it isn't found in the binary archive.</summary>
 		FailOnBinaryArchiveMiss = 1 << 0,
+		/// <summary>Stores the library in a Metal pipelines script.</summary>
 		StoreLibraryInMetalPipelinesScript = 1 << 1,
 	}
 

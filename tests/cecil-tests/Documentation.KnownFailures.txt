@@ -4294,9 +4294,6 @@ F:Metal.MTLPixelFormat.Depth16Unorm
 F:Metal.MTLPixelFormat.Unspecialized
 F:Metal.MTLResourceId.Impl
 F:Metal.MTLResourceOptions.HazardTrackingModeTracked
-F:Metal.MTLStitchedLibraryOptions.FailOnBinaryArchiveMiss
-F:Metal.MTLStitchedLibraryOptions.None
-F:Metal.MTLStitchedLibraryOptions.StoreLibraryInMetalPipelinesScript
 F:Metal.MTLTextureSwizzleChannels.Alpha
 F:Metal.MTLTextureSwizzleChannels.Blue
 F:Metal.MTLTextureSwizzleChannels.Green
@@ -56725,7 +56722,6 @@ T:Metal.MTLSharedTextureHandle
 T:Metal.MTLStageInputOutputDescriptor
 T:Metal.MTLStepFunction
 T:Metal.MTLStitchedLibraryDescriptor
-T:Metal.MTLStitchedLibraryOptions
 T:Metal.MTLTensorAuxiliaryPlaneDescriptor
 T:Metal.MTLTensorAuxiliaryPlaneDescriptorMap
 T:Metal.MTLTensorAuxiliaryPlaneType

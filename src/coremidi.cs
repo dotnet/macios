@@ -256,11 +256,15 @@ namespace CoreMidi {
 		EndOfClip = 0x21,
 	}
 
+	/// <summary>Enumerates whether a function block works as a MIDI 1.0 port, and its bandwidth limits.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDIUMPFunctionBlockMIDI1Info")]
 	public enum MidiUmpFunctionBlockMidi1Info {
+		/// <summary>The function block isn't a MIDI 1.0 port.</summary>
 		NotMidi1 = 0,
+		/// <summary>The function block is a MIDI 1.0 port without a bandwidth limit.</summary>
 		UnrestrictedBandwidth = 1,
+		/// <summary>The function block is a MIDI 1.0 port limited to the bandwidth of a MIDI 1.0 connection.</summary>
 		RestrictedBandwidth = 2,
 	}
 

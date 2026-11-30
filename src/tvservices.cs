@@ -283,10 +283,13 @@ namespace TVServices {
 		string Title { get; set; }
 	}
 
+	/// <summary>Enumerates the screen scales that a top shelf item image is made for.</summary>
 	[Flags]
 	[Native]
 	enum TVTopShelfItemImageTraits : ulong {
+		/// <summary>The image is made for a screen scale of 1x.</summary>
 		Scale1x = 1,
+		/// <summary>The image is made for a screen scale of 2x.</summary>
 		Scale2x = 2,
 	}
 

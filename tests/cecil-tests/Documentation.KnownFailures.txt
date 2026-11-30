@@ -5063,8 +5063,6 @@ F:TVMLKit.TVViewElementStyleType.Point
 F:TVMLKit.TVViewElementStyleType.String
 F:TVMLKit.TVViewElementStyleType.Transform
 F:TVMLKit.TVViewElementStyleType.Url
-F:TVServices.TVTopShelfItemImageTraits.Scale1x
-F:TVServices.TVTopShelfItemImageTraits.Scale2x
 F:TVServices.TVTopShelfSectionedItemImageShape.Hdtv
 F:TVServices.TVTopShelfSectionedItemImageShape.Poster
 F:TVServices.TVTopShelfSectionedItemImageShape.Square
@@ -57194,7 +57192,6 @@ T:TVServices.TVTopShelfContentProvider
 T:TVServices.TVTopShelfInsetContent
 T:TVServices.TVTopShelfItem
 T:TVServices.TVTopShelfItemCollection
-T:TVServices.TVTopShelfItemImageTraits
 T:TVServices.TVTopShelfItems
 T:TVServices.TVTopShelfNamedAttribute
 T:TVServices.TVTopShelfObject

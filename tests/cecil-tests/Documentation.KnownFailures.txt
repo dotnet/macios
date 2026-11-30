@@ -4215,8 +4215,6 @@ F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Ndhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Nhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oidhw
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oihw
-F:MLCompute.MLCSoftmaxOperation.LogSoftmax
-F:MLCompute.MLCSoftmaxOperation.Softmax
 F:ModelIO.MDLMaterialPropertyType.Buffer
 F:ModelIO.MDLMeshBufferType.Custom
 F:NaturalLanguage.NLContextualEmbeddingAssetsResult.Available
@@ -56770,7 +56768,6 @@ T:MLCompute.MLCSelectionLayer
 T:MLCompute.MLCSgdOptimizer
 T:MLCompute.MLCSliceLayer
 T:MLCompute.MLCSoftmaxLayer
-T:MLCompute.MLCSoftmaxOperation
 T:MLCompute.MLCSoftmaxOperationExtensions
 T:MLCompute.MLCSplitLayer
 T:MLCompute.MLCTensor

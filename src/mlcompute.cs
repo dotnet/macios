@@ -401,11 +401,14 @@ namespace MLCompute {
 		Linear = 1,
 	}
 
+	/// <summary>Enumerates the softmax operations.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum MLCSoftmaxOperation {
+		/// <summary>The softmax function.</summary>
 		Softmax = 0,
+		/// <summary>The logarithm of the softmax function.</summary>
 		LogSoftmax = 1,
 	}
 

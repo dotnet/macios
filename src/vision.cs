@@ -957,11 +957,15 @@ namespace Vision {
 		Fast,
 	}
 
+	/// <summary>Enumerates how a set of points is connected.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum VNPointsClassification : long {
+		/// <summary>The points aren't connected to each other.</summary>
 		Disconnected = 0,
+		/// <summary>The points form an open path.</summary>
 		OpenPath,
+		/// <summary>The points form a closed path.</summary>
 		ClosedPath,
 	}
 

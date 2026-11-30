@@ -6876,9 +6876,6 @@ F:Vision.VNErrorCode.UnsupportedComputeStage
 F:Vision.VNErrorCode.UnsupportedRequest
 F:Vision.VNImageCropAndScaleOption.ScaleFillRotate90Ccw
 F:Vision.VNImageCropAndScaleOption.ScaleFitRotate90Ccw
-F:Vision.VNPointsClassification.ClosedPath
-F:Vision.VNPointsClassification.Disconnected
-F:Vision.VNPointsClassification.OpenPath
 F:Vision.VNRecognizeAnimalsRequestRevision.One
 F:Vision.VNRecognizeAnimalsRequestRevision.Two
 F:Vision.VNRecognizeAnimalsRequestRevision.Unspecified
@@ -58948,7 +58945,6 @@ T:Vision.VNImageAestheticsScoresObservation
 T:Vision.VNInstanceMaskObservation
 T:Vision.VNPoint
 T:Vision.VNPoint3D
-T:Vision.VNPointsClassification
 T:Vision.VNRecognizeAnimalsRequest
 T:Vision.VNRecognizeAnimalsRequestRevision
 T:Vision.VNRecognizedObjectObservation

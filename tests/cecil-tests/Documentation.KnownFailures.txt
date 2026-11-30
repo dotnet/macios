@@ -3754,8 +3754,6 @@ F:Intents.INCallRecordType.Ringing
 F:Intents.INCallRecordTypeOptions.InProgress
 F:Intents.INCallRecordTypeOptions.OnHold
 F:Intents.INCallRecordTypeOptions.Ringing
-F:Intents.INDeleteTasksTaskUnsupportedReason.Found
-F:Intents.INDeleteTasksTaskUnsupportedReason.InApp
 F:Intents.INEditMessageIntentResponseCode.Failure
 F:Intents.INEditMessageIntentResponseCode.FailureMessageNotFound
 F:Intents.INEditMessageIntentResponseCode.FailureMessageServiceNotAvailable
@@ -56414,7 +56412,6 @@ T:Intents.INDeleteTasksIntent
 T:Intents.INDeleteTasksIntentResponse
 T:Intents.INDeleteTasksTaskListResolutionResult
 T:Intents.INDeleteTasksTaskResolutionResult
-T:Intents.INDeleteTasksTaskUnsupportedReason
 T:Intents.INDoubleResolutionResult
 T:Intents.INEditMessageIntent
 T:Intents.INEditMessageIntentResponse

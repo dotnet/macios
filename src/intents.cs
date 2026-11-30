@@ -2584,13 +2584,16 @@ namespace Intents {
 		NoTaskListFound = 1,
 	}
 
+	/// <summary>Enumerates the reasons why a task can't be deleted by a delete-tasks intent. This type is deprecated.</summary>
 	[Deprecated (PlatformName.iOS, 15, 0)]
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 15, 0)]
 	[Native]
 	public enum INDeleteTasksTaskUnsupportedReason : long {
+		/// <summary>No matching task was found.</summary>
 		Found = 1,
+		/// <summary>The task must be deleted in the app.</summary>
 		InApp,
 	}
 

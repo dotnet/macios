@@ -35907,11 +35907,15 @@ namespace UIKit {
 		Natural,
 	}
 
+	/// <summary>Enumerates the capture states of a scene.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum UISceneCaptureState : long {
+		/// <summary>The capture state isn't specified.</summary>
 		Unspecified = -1,
+		/// <summary>The scene isn't being captured.</summary>
 		Inactive = 0,
+		/// <summary>The scene is being captured.</summary>
 		Active = 1,
 	}
 

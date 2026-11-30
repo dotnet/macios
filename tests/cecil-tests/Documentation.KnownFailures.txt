@@ -6074,9 +6074,6 @@ F:UIKit.UIPressType.PageDown
 F:UIKit.UIPressType.PageUp
 F:UIKit.UIPressType.TVRemoteFourColors
 F:UIKit.UIPressType.TVRemoteOneTwoThree
-F:UIKit.UISceneCaptureState.Active
-F:UIKit.UISceneCaptureState.Inactive
-F:UIKit.UISceneCaptureState.Unspecified
 F:UIKit.UISceneCollectionJoinBehavior.Automatic
 F:UIKit.UISceneCollectionJoinBehavior.Disallowed
 F:UIKit.UISceneCollectionJoinBehavior.Preferred
@@ -58224,7 +58221,6 @@ T:UIKit.UISceneAccessory
 T:UIKit.UISceneAccessoryRegistration
 T:UIKit.UISceneActivationConditions
 T:UIKit.UISceneActivationRequestOptions
-T:UIKit.UISceneCaptureState
 T:UIKit.UISceneClosureConfirmation
 T:UIKit.UISceneCollectionJoinBehavior
 T:UIKit.UISceneConfiguration

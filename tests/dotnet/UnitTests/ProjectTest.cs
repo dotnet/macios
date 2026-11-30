@@ -1097,6 +1097,37 @@ namespace Xamarin.Tests {
 		}
 
 		[Test]
+		[TestCase ("", "FileSystem", null)]
+		[TestCase ("ABSTRACT_BASE", "ConcreteFileSystem", null)]
+		[TestCase ("NO_FILE_SYSTEM", null, "MT2325")]
+		[TestCase ("MULTIPLE_FILE_SYSTEMS", null, "MT2326")]
+		[TestCase ("MISSING_OPERATIONS", null, "MT2327")]
+		public void FSKitExtension (string testCase, string? expectedClass, string? expectedError)
+		{
+			var platform = ApplePlatform.MacOSX;
+			var runtimeIdentifiers = "osx-arm64";
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var project_path = GetProjectPath ("FSKitExtensionProject", runtimeIdentifiers: runtimeIdentifiers, platform: platform, out _);
+			Clean (project_path);
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["FSKitTestCase"] = testCase;
+
+			if (expectedError is not null) {
+				var rv = DotNet.AssertBuildFailure (project_path, properties);
+				var errors = BinLog.GetBuildLogErrors (rv.BinLogPath).ToArray ();
+				Assert.That (errors.Select (e => e.Code), Has.Some.EqualTo (expectedError), "Error code");
+				return;
+			}
+
+			DotNet.AssertBuild (project_path, properties);
+			var generatedSwift = Directory.GetFiles (Path.Combine (Path.GetDirectoryName (project_path)!, "obj"), "fskit-extension.swift", SearchOption.AllDirectories);
+			Assert.That (generatedSwift, Has.Length.EqualTo (1), "Generated Swift code");
+			Assert.That (File.ReadAllText (generatedSwift [0]), Does.Contain ($"FSKitExtensionProject_{expectedClass}()"), "File system class");
+		}
+
+		[Test]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-x64")]
 		public void AbsoluteOutputPath (ApplePlatform platform, string runtimeIdentifiers)
 		{

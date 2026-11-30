@@ -2623,12 +2623,17 @@ namespace AVFoundation {
 		High = 2,
 	}
 
+	/// <summary>Enumerates the states of a skippable interstitial event.</summary>
 	[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum AVPlayerInterstitialEventSkippableEventState : long {
+		/// <summary>The event can't be skipped.</summary>
 		NotSkippable = 0,
+		/// <summary>The event can be skipped, but not yet.</summary>
 		NotYetEligible = 1,
+		/// <summary>The event can be skipped now.</summary>
 		Eligible = 2,
+		/// <summary>The event could be skipped before, but not anymore.</summary>
 		NoLongerEligible = 3,
 	}
 

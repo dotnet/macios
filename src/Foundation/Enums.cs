@@ -504,10 +504,13 @@ namespace Foundation {
 		Right,
 	}
 
+	/// <summary>Enumerates who a URL request is attributed to.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSURLRequestAttribution : ulong {
+		/// <summary>The request was made by the developer's code.</summary>
 		Developer = 0,
+		/// <summary>The request was made on behalf of a user action.</summary>
 		User = 1,
 	}
 }

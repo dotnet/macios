@@ -2787,8 +2787,6 @@ F:Foundation.NSUrlErrorNetworkUnavailableReason.Cellular
 F:Foundation.NSUrlErrorNetworkUnavailableReason.Constrained
 F:Foundation.NSUrlErrorNetworkUnavailableReason.Expensive
 F:Foundation.NSUrlErrorNetworkUnavailableReason.UltraConstrained
-F:Foundation.NSURLRequestAttribution.Developer
-F:Foundation.NSURLRequestAttribution.User
 F:Foundation.NSUrlRequestNetworkServiceType.AVStreaming
 F:Foundation.NSUrlRequestNetworkServiceType.ResponsiveAV
 F:Foundation.NSUrlSessionConfiguration.SessionConfigurationType.Background
@@ -55282,7 +55280,6 @@ T:Foundation.NSUrlProtectionSpace
 T:Foundation.NSUrlProtocol
 T:Foundation.NSUrlQueryItem
 T:Foundation.NSUrlRequest
-T:Foundation.NSURLRequestAttribution
 T:Foundation.NSUrlResponse
 T:Foundation.NSUrlSession
 T:Foundation.NSUrlSessionAllPendingTasks

@@ -34367,13 +34367,18 @@ namespace UIKit {
 		// Action<NSDiffableDataSourceTransaction<SectionType, ItemType>> DidReorderHandler { get; set; }
 	}
 
+	/// <summary>Enumerates the transformations applied to the text of a list content configuration.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum UIListContentTextTransform : long {
+		/// <summary>The text isn't transformed.</summary>
 		None,
+		/// <summary>The text is shown in uppercase.</summary>
 		Uppercase,
+		/// <summary>The text is shown in lowercase.</summary>
 		Lowercase,
+		/// <summary>The first letter of each word is capitalized.</summary>
 		Capitalized,
 	}
 

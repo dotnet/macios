@@ -5296,11 +5296,15 @@ namespace UIKit {
 		Trailing,
 	}
 
+	/// <summary>Enumerates the presentation styles of a window scene.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum UIWindowScenePresentationStyle : ulong {
+		/// <summary>The system picks the style.</summary>
 		Automatic,
+		/// <summary>The standard style.</summary>
 		Standard,
+		/// <summary>A prominent style.</summary>
 		Prominent,
 	}
 

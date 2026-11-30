@@ -4209,11 +4209,6 @@ F:NaturalLanguage.NLTaggerAssetsResult.Available
 F:NaturalLanguage.NLTaggerAssetsResult.Error
 F:NaturalLanguage.NLTaggerAssetsResult.NotAvailable
 F:NaturalLanguage.NLTagScheme.SentimentScore
-F:NearbyInteraction.NINearbyObjectVerticalDirectionEstimate.Above
-F:NearbyInteraction.NINearbyObjectVerticalDirectionEstimate.AboveOrBelow
-F:NearbyInteraction.NINearbyObjectVerticalDirectionEstimate.Below
-F:NearbyInteraction.NINearbyObjectVerticalDirectionEstimate.Same
-F:NearbyInteraction.NINearbyObjectVerticalDirectionEstimate.Unknown
 F:Network.NWErrorDomain.WiFiAware
 F:Network.NWLinkQuality.Good
 F:Network.NWLinkQuality.Minimal
@@ -56389,7 +56384,6 @@ T:NearbyInteraction.NIDlTdoaMeasurement
 T:NearbyInteraction.NIDlTdoaMeasurementFloorElevation
 T:NearbyInteraction.NINearbyAccessoryConfiguration
 T:NearbyInteraction.NINearbyObject
-T:NearbyInteraction.NINearbyObjectVerticalDirectionEstimate
 T:NearbyInteraction.NINearbyPeerConfiguration
 T:NearbyInteraction.NISession
 T:Network.NSProtocolFramerOptions

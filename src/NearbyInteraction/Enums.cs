@@ -72,13 +72,19 @@ namespace NearbyInteraction {
 		Converged,
 	}
 
+	/// <summary>Enumerates the estimates of the vertical direction of a nearby object relative to the device.</summary>
 	[iOS (16, 0), NoTV, MacCatalyst (16, 0)]
 	[Native]
 	public enum NINearbyObjectVerticalDirectionEstimate : long {
+		/// <summary>The vertical direction is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The object is at about the same height.</summary>
 		Same = 1,
+		/// <summary>The object is above.</summary>
 		Above = 2,
+		/// <summary>The object is below.</summary>
 		Below = 3,
+		/// <summary>The object is either above or below.</summary>
 		AboveOrBelow = 4,
 	}
 

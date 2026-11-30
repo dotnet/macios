@@ -2388,10 +2388,15 @@ namespace MetalPerformanceShadersGraph {
 
 	[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 	// Not a native enum
+	/// <summary>Enumerates the platforms a graph can be deployed to.</summary>
 	public enum MPSGraphDeploymentPlatform : ulong {
+		/// <summary>macOS.</summary>
 		macOS = 0,
+		/// <summary>iOS.</summary>
 		iOS = 1,
+		/// <summary>tvOS.</summary>
 		tvOS = 2,
+		/// <summary>visionOS.</summary>
 		[iOS (17, 4), TV (17, 4), Mac (14, 4), MacCatalyst (17, 4)]
 		visionOS = 3,
 	}

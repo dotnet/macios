@@ -2757,11 +2757,14 @@ namespace Intents {
 		Later,
 	}
 
+	/// <summary>Enumerates the types of reservation actions.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INReservationActionType : long {
+		/// <summary>The action type is unknown.</summary>
 		Unknown = 0,
+		/// <summary>Check in for the reservation.</summary>
 		CheckIn,
 	}
 

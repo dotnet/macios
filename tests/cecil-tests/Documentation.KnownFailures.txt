@@ -3767,8 +3767,6 @@ F:Intents.INPersonHandleLabel.School
 F:Intents.INPersonRelationship.Daughter
 F:Intents.INPersonRelationship.Son
 F:Intents.INRequestRideIntentResponseCode.FailureRequiringAppLaunchRideScheduledTooFar
-F:Intents.INReservationActionType.CheckIn
-F:Intents.INReservationActionType.Unknown
 F:Intents.INReservationStatus.Canceled
 F:Intents.INReservationStatus.Confirmed
 F:Intents.INReservationStatus.Hold
@@ -56390,7 +56388,6 @@ T:Intents.INRentalCar
 T:Intents.INRentalCarReservation
 T:Intents.INReservation
 T:Intents.INReservationAction
-T:Intents.INReservationActionType
 T:Intents.INReservationStatus
 T:Intents.INRestaurantReservation
 T:Intents.INSearchForMediaIntent

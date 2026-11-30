@@ -802,8 +802,6 @@ F:AVFoundation.AVAudioSessionCategoryOptions.FarFieldInput
 F:AVFoundation.AVAudioSessionCategoryOptions.OverrideMutedMicrophoneInterruption
 F:AVFoundation.AVAudioSessionErrorCode.ExpiredSession
 F:AVFoundation.AVAudioSessionErrorCode.SessionNotActive
-F:AVFoundation.AVAudioVoiceProcessingSpeechActivityEvent.Ended
-F:AVFoundation.AVAudioVoiceProcessingSpeechActivityEvent.Started
 F:AVFoundation.AVCaptionAnimation.CharacterReveal
 F:AVFoundation.AVCaptionAnimation.None
 F:AVFoundation.AVCaptionConversionAdjustmentType.TimeRange
@@ -54076,7 +54074,6 @@ T:AVFoundation.AVAudioSinkNodeReceiverHandlerRaw
 T:AVFoundation.AVAudioSourceNode
 T:AVFoundation.AVAudioUnitComponentFilter
 T:AVFoundation.AVAudioVoiceProcessingOtherAudioDuckingConfiguration
-T:AVFoundation.AVAudioVoiceProcessingSpeechActivityEvent
 T:AVFoundation.AVAUPresetEvent
 T:AVFoundation.AVAuthorizationMediaType
 T:AVFoundation.AVCameraCalibrationData

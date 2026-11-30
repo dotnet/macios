@@ -2272,10 +2272,13 @@ namespace AVFoundation {
 		ProprietaryEvent = 127,
 	}
 
+	/// <summary>Enumerates the speech activity events detected by voice processing.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum AVAudioVoiceProcessingSpeechActivityEvent : long {
+		/// <summary>Speech has started.</summary>
 		Started = 0,
+		/// <summary>Speech has ended.</summary>
 		Ended = 1,
 	}
 

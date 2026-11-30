@@ -2213,11 +2213,6 @@ F:CoreML.MLReshapeFrequencyHint.Frequent
 F:CoreML.MLReshapeFrequencyHint.Infrequent
 F:CoreML.MLSpecializationStrategy.Default
 F:CoreML.MLSpecializationStrategy.FastPrediction
-F:CoreML.MLTaskState.Cancelling
-F:CoreML.MLTaskState.Completed
-F:CoreML.MLTaskState.Failed
-F:CoreML.MLTaskState.Running
-F:CoreML.MLTaskState.Suspended
 F:CoreML.MLUpdateProgressEvent.EpochEnd
 F:CoreML.MLUpdateProgressEvent.MiniBatchEnd
 F:CoreML.MLUpdateProgressEvent.TrainingBegin
@@ -55254,7 +55249,6 @@ T:CoreML.MLStateConstraint
 T:CoreML.MLStateGetMultiArrayForStateHandler
 T:CoreML.MLStateGetPredictionCompletionHandler
 T:CoreML.MLTask
-T:CoreML.MLTaskState
 T:CoreML.MLUpdateContext
 T:CoreML.MLUpdateProgressEvent
 T:CoreML.MLUpdateProgressHandlers

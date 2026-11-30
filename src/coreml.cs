@@ -125,13 +125,19 @@ namespace CoreML {
 		CPUAndNeuralEngine = 3,
 	}
 
+	/// <summary>Enumerates the states that a Core ML task can be in.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MLTaskState : long {
+		/// <summary>The task is suspended.</summary>
 		Suspended = 1,
+		/// <summary>The task is running.</summary>
 		Running = 2,
+		/// <summary>The task is being cancelled.</summary>
 		Cancelling = 3,
+		/// <summary>The task has completed.</summary>
 		Completed = 4,
+		/// <summary>The task has failed.</summary>
 		Failed = 5,
 	}
 

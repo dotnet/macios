@@ -2310,24 +2310,31 @@ namespace Metal {
 		Validation = 0,
 	}
 
+	/// <summary>Enumerates the options for compiling a Metal function.</summary>
 	[Flags, iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum MTLFunctionOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>Compiles the function to a binary.</summary>
 		[TV (16, 0)]
 		[MacCatalyst (14, 0)]
 		CompileToBinary = 1uL << 0,
+		/// <summary>Stores the function in a Metal pipelines script. Deprecated; use <see cref="MTLFunctionOptions.StoreFunctionInMetalPipelinesScript" /> instead.</summary>
 		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 		[Deprecated (PlatformName.MacCatalyst, 18, 0, message: "Use 'StoreFunctionInMetalPipelinesScript' instead.")]
 		[Deprecated (PlatformName.iOS, 18, 0, message: "Use 'StoreFunctionInMetalPipelinesScript' instead.")]
 		[Deprecated (PlatformName.TvOS, 18, 0, message: "Use 'StoreFunctionInMetalPipelinesScript' instead.")]
 		[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'StoreFunctionInMetalPipelinesScript' instead.")]
 		StoreFunctionInMetalScript = 1uL << 1,
+		/// <summary>Stores the function in a Metal pipelines script.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		StoreFunctionInMetalPipelinesScript = 1 << 1,
+		/// <summary>Compilation fails if the function isn't found in the binary archive.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		FailOnBinaryArchiveMiss = 1 << 2,
+		/// <summary>Compiles the function so it doesn't depend on a specific pipeline state.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		PipelineIndependent = 1uL << 3,
 	}

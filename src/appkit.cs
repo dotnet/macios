@@ -163,15 +163,22 @@ namespace AppKit {
 		Limited,
 	}
 
+	/// <summary>Enumerates the kinds of content a text view accepts as a result from Writing Tools.</summary>
 	[Flags]
 	[Native]
 	[Mac (15, 0), NoMacCatalyst]
 	enum NSWritingToolsResultOptions : ulong {
+		/// <summary>The system picks the result type.</summary>
 		Default = 0,
+		/// <summary>Plain text.</summary>
 		PlainText = 1 << 0,
+		/// <summary>Rich text.</summary>
 		RichText = 1 << 1,
+		/// <summary>Lists.</summary>
 		List = 1 << 2,
+		/// <summary>Tables.</summary>
 		Table = 1 << 3,
+		/// <summary>Presentation intents that describe the structure of the text.</summary>
 		[Mac (26, 0)]
 		PresentationIntent = 1uL << 4,
 	}

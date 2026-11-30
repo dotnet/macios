@@ -52,12 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSWritingToolsResultOptions.Default
-F:AppKit.NSWritingToolsResultOptions.List
-F:AppKit.NSWritingToolsResultOptions.PlainText
-F:AppKit.NSWritingToolsResultOptions.PresentationIntent
-F:AppKit.NSWritingToolsResultOptions.RichText
-F:AppKit.NSWritingToolsResultOptions.Table
 F:ARKit.ARAltitudeSource.Coarse
 F:ARKit.ARAltitudeSource.Precise
 F:ARKit.ARAltitudeSource.Unknown
@@ -53525,7 +53519,6 @@ T:AppKit.NSWritingToolsCoordinatorDelegateRequestsPreviewForTextAnimationWithTex
 T:AppKit.NSWritingToolsCoordinatorDelegateRequestsRangeCallback
 T:AppKit.NSWritingToolsCoordinatorDelegateRequestsSingleContainerSubrangesCallback
 T:AppKit.NSWritingToolsCoordinatorDelegateRequestsUnderlinePathsCallback
-T:AppKit.NSWritingToolsResultOptions
 T:AppTrackingTransparency.ATTrackingManager
 T:ARKit.ARAltitudeSource
 T:ARKit.ARAppClipCodeAnchor

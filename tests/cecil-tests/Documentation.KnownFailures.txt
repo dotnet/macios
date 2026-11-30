@@ -5124,11 +5124,6 @@ F:TouchController.TCControlLayoutAnchorCoordinateSystem.Absolute
 F:TouchController.TCControlLayoutAnchorCoordinateSystem.Relative
 F:TouchController.TCThrottleOrientation.Horizontal
 F:TouchController.TCThrottleOrientation.Vertical
-F:TVMLKit.TVTextElementStyle.Decoration
-F:TVMLKit.TVTextElementStyle.Description
-F:TVMLKit.TVTextElementStyle.None
-F:TVMLKit.TVTextElementStyle.Subtitle
-F:TVMLKit.TVTextElementStyle.Title
 F:TVMLKit.TVViewElementStyleType.Color
 F:TVMLKit.TVViewElementStyleType.Double
 F:TVMLKit.TVViewElementStyleType.EdgeInsets
@@ -57504,7 +57499,6 @@ T:TVMLKit.TVPlayer
 T:TVMLKit.TVPlaylist
 T:TVMLKit.TVStyleFactory
 T:TVMLKit.TVTextElement
-T:TVMLKit.TVTextElementStyle
 T:TVMLKit.TVTimeRange
 T:TVMLKit.TVViewElement
 T:TVMLKit.TVViewElementDispatchResult

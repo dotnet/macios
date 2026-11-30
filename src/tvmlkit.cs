@@ -180,13 +180,19 @@ namespace TVMLKit {
 		EdgeInsets,
 	}
 
+	/// <summary>Enumerates the styles of a TVML text element.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVTextElementStyle : long {
+		/// <summary>No style.</summary>
 		None,
+		/// <summary>A title.</summary>
 		Title,
+		/// <summary>A subtitle.</summary>
 		Subtitle,
+		/// <summary>A description.</summary>
 		Description,
+		/// <summary>A decoration.</summary>
 		Decoration,
 	}
 

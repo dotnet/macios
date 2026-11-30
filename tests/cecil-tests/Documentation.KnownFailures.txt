@@ -2071,9 +2071,6 @@ F:CoreML.MLTaskState.Suspended
 F:CoreML.MLUpdateProgressEvent.EpochEnd
 F:CoreML.MLUpdateProgressEvent.MiniBatchEnd
 F:CoreML.MLUpdateProgressEvent.TrainingBegin
-F:CoreMotion.CMDeviceMotionSensorLocation.Default
-F:CoreMotion.CMDeviceMotionSensorLocation.HeadphoneLeft
-F:CoreMotion.CMDeviceMotionSensorLocation.HeadphoneRight
 F:CoreMotion.CMError.NilData
 F:CoreMotion.CMError.Size
 F:CoreMotion.CMHeadphoneActivityStatus.Connected
@@ -54145,7 +54142,6 @@ T:CoreMotion.CMAbsoluteAltitudeData
 T:CoreMotion.CMAmbientPressureData
 T:CoreMotion.CMAuthorizationStatus
 T:CoreMotion.CMBatchedSensorManager
-T:CoreMotion.CMDeviceMotionSensorLocation
 T:CoreMotion.CMDyskineticSymptomResult
 T:CoreMotion.CMHeadphoneActivityHandler
 T:CoreMotion.CMHeadphoneActivityManager

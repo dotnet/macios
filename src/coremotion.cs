@@ -1265,12 +1265,16 @@ namespace CoreMotion {
 		High,
 	}
 
+	/// <summary>Enumerates the locations of the sensors that provide device motion data.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum CMDeviceMotionSensorLocation : long {
+		/// <summary>The sensors of the device itself.</summary>
 		Default,
+		/// <summary>The sensors in the left headphone.</summary>
 		HeadphoneLeft,
+		/// <summary>The sensors in the right headphone.</summary>
 		HeadphoneRight,
 	}
 

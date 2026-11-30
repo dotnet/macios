@@ -52,9 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSPickerTouchBarItemControlRepresentation.Automatic
-F:AppKit.NSPickerTouchBarItemControlRepresentation.Collapsed
-F:AppKit.NSPickerTouchBarItemControlRepresentation.Expanded
 F:AppKit.NSPickerTouchBarItemSelectionMode.Momentary
 F:AppKit.NSPickerTouchBarItemSelectionMode.SelectAny
 F:AppKit.NSPickerTouchBarItemSelectionMode.SelectOne
@@ -53442,7 +53439,6 @@ T:AppKit.NSPathControl
 T:AppKit.NSPathControlItem
 T:AppKit.NSPdfImageRep
 T:AppKit.NSPickerTouchBarItem
-T:AppKit.NSPickerTouchBarItemControlRepresentation
 T:AppKit.NSPickerTouchBarItemSelectionMode
 T:AppKit.NSPopover
 T:AppKit.NSPopoverTouchBarItem

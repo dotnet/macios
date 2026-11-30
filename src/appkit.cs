@@ -34154,11 +34154,15 @@ namespace AppKit {
 		GroupPagingCentered,
 	}
 
+	/// <summary>Enumerates how a picker Touch Bar item presents its options.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSPickerTouchBarItemControlRepresentation : long {
+		/// <summary>The system picks the representation based on the available space.</summary>
 		Automatic = 0,
+		/// <summary>All options are shown at once.</summary>
 		Expanded = 1,
+		/// <summary>The options are shown in a collapsed control.</summary>
 		Collapsed = 2,
 	}
 

@@ -52,9 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSCursorFrameResizeDirections.All
-F:AppKit.NSCursorFrameResizeDirections.Inward
-F:AppKit.NSCursorFrameResizeDirections.Outward
 F:AppKit.NSCursorFrameResizePosition.Bottom
 F:AppKit.NSCursorFrameResizePosition.BottomLeft
 F:AppKit.NSCursorFrameResizePosition.BottomRight
@@ -53417,7 +53414,6 @@ T:AppKit.NSControlTextValidation
 T:AppKit.NSCorrectionIndicatorType
 T:AppKit.NSCorrectionResponse
 T:AppKit.NSCursor
-T:AppKit.NSCursorFrameResizeDirections
 T:AppKit.NSCursorFrameResizePosition
 T:AppKit.NSCustomImageRep
 T:AppKit.NSCustomTouchBarItem

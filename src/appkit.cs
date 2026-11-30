@@ -94,11 +94,15 @@ namespace AppKit {
 		BottomRight = (Bottom | Right),
 	}
 
+	/// <summary>Enumerates the directions in which a frame resize cursor can indicate that a frame can be resized.</summary>
 	[Native]
 	[Mac (15, 0), MacCatalyst (18, 0)]
 	enum NSCursorFrameResizeDirections : ulong {
+		/// <summary>The frame can be resized inward (made smaller).</summary>
 		Inward = (1 << 0),
+		/// <summary>The frame can be resized outward (made larger).</summary>
 		Outward = (1 << 1),
+		/// <summary>The frame can be resized in both directions.</summary>
 		All = (Inward | Outward),
 	}
 

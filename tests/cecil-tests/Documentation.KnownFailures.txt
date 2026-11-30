@@ -5338,17 +5338,6 @@ F:ScreenCaptureKit.SCStreamType.Window
 F:Security.SecAccessControlCreateFlags.Companion
 F:Security.SecAccessControlCreateFlags.Watch
 F:Security.SecAuthenticationType.Any
-F:Security.SecKeyAlgorithm.EcdsaSignatureDigestRfc4754
-F:Security.SecKeyAlgorithm.EcdsaSignatureDigestRfc4754Sha1
-F:Security.SecKeyAlgorithm.EcdsaSignatureDigestRfc4754Sha224
-F:Security.SecKeyAlgorithm.EcdsaSignatureDigestRfc4754Sha256
-F:Security.SecKeyAlgorithm.EcdsaSignatureDigestRfc4754Sha384
-F:Security.SecKeyAlgorithm.EcdsaSignatureDigestRfc4754Sha512
-F:Security.SecKeyAlgorithm.EcdsaSignatureMessageRfc4754Sha1
-F:Security.SecKeyAlgorithm.EcdsaSignatureMessageRfc4754Sha224
-F:Security.SecKeyAlgorithm.EcdsaSignatureMessageRfc4754Sha256
-F:Security.SecKeyAlgorithm.EcdsaSignatureMessageRfc4754Sha384
-F:Security.SecKeyAlgorithm.EcdsaSignatureMessageRfc4754Sha512
 F:Security.SecStatusCode.CertificateDuplicateExtension
 F:Security.SecStatusCode.CertificateIsCA
 F:Security.SecStatusCode.CertificateNameNotAllowed
@@ -57003,7 +56992,6 @@ T:ScriptingBridge.SBElementArray
 T:ScriptingBridge.SBObject
 T:SearchKit.SKTextAnalysis
 T:SearchKit.SKTextAnalysisKeys
-T:Security.SecKeyAlgorithm
 T:Security.SecKeyKeyExchangeParameter
 T:Security.SecKeyOperationType
 T:Security.SecProtocolChallenge

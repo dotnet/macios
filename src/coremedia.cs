@@ -780,21 +780,27 @@ namespace CoreMedia {
 		NSString AnyDisplayIsSynchronizedToLockedGenlockSignalKey { get; }
 	}
 
+	/// <summary>Enumerates the projections of video.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	public enum CMFormatDescriptionProjectionKind {
+		/// <summary>Standard rectilinear (flat) projection.</summary>
 		[Field ("kCMFormatDescriptionProjectionKind_Rectilinear")]
 		Rectilinear,
 
+		/// <summary>Equirectangular projection, covering 360 degrees.</summary>
 		[Field ("kCMFormatDescriptionProjectionKind_Equirectangular")]
 		Equirectangular,
 
+		/// <summary>Half equirectangular projection, covering 180 degrees.</summary>
 		[Field ("kCMFormatDescriptionProjectionKind_HalfEquirectangular")]
 		HalfEquirectangular,
 
+		/// <summary>A parametric immersive projection.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("kCMFormatDescriptionProjectionKind_ParametricImmersive")]
 		ParametricImmersive,
 
+		/// <summary>The Apple Immersive Video projection.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("kCMFormatDescriptionProjectionKind_AppleImmersiveVideo")]
 		AppleImmersiveVideo,

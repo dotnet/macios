@@ -18,10 +18,13 @@ namespace CarPlay {
 		FullName,
 	}
 
+	/// <summary>Enumerates the shapes of the elements in a condensed list image row item.</summary>
 	[NoTV, NoMac, iOS (26, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum CPListImageRowItemCondensedElementShape : long {
+		/// <summary>A rounded rectangle.</summary>
 		RoundedRect = 0,
+		/// <summary>A circle.</summary>
 		Circle = 1,
 	}
 

@@ -30,6 +30,8 @@ namespace MonoTests.System.Net.Http {
 	public class MessageHandlerTest {
 		const string AllowSameOriginRedirectCredentialsSwitch = "Foundation.NSUrlSessionHandler.AllowSameOriginRedirectCredentials";
 		const string UseSharedCredentialStorageSwitch = "Foundation.NSUrlSessionHandler.UseSharedCredentialStorage";
+		// A worker that survives cancellation may still read these process-wide switches.
+		static int redirectTestWorkerDidNotStop;
 
 		public MessageHandlerTest ()
 		{
@@ -323,9 +325,14 @@ namespace MonoTests.System.Net.Http {
 						using var client = await acceptTask;
 						using var stream = client.GetStream ();
 						using (var reader = new StreamReader (stream, Encoding.ASCII, false, 1024, leaveOpen: true)) {
-							while (!string.IsNullOrEmpty (await reader.ReadLineAsync (serverCancellationToken))) {
+							if (string.IsNullOrEmpty (await reader.ReadLineAsync (serverCancellationToken)))
+								continue;
+							string? line;
+							while ((line = await reader.ReadLineAsync (serverCancellationToken)) is not null && line.Length > 0) {
 								// Skip the request line and headers.
 							}
+							if (line is null)
+								continue;
 						}
 
 						var headers = $"HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nContent-Length: {expectedHttpResponseContentLength}\r\nConnection: close\r\n\r\n";
@@ -434,7 +441,7 @@ namespace MonoTests.System.Net.Http {
 		[TestCase (false, false, HttpStatusCode.Unauthorized, false, TestName = "NSUrlSessionHandlerNetworkCredentialNotSentToCrossOriginRedirectTarget")]
 		public void NSUrlSessionHandlerCredentialsCrossOriginRedirectTarget (bool useCredentialCache, bool cacheRedirectTarget, HttpStatusCode expectedStatusCode, bool expectAuthorizationHeader)
 		{
-			var (statusCode, targetRequestCount, targetAuthorizationHeaderCount) = RunRedirectTestOnBackgroundThread (log => {
+			var (statusCode, targetRequestCount, targetAuthorizationHeaderCount) = RunRedirectTestOnBackgroundThread ((log, cancellationToken) => {
 				using var server = new RedirectBasicAuthServer (log, crossOrigin: true);
 				using var handler = new NSUrlSessionHandler ();
 				var username = "origin-user";
@@ -450,7 +457,7 @@ namespace MonoTests.System.Net.Http {
 				}
 
 				using var client = new HttpClient (handler);
-				using var response = GetResponseWithTimeout (log, client, new Uri (server.OriginUri, "start"));
+				using var response = GetResponseWithTimeout (log, client, new Uri (server.OriginUri, "start"), cancellationToken);
 				return (response.StatusCode, server.TargetRequestCount, server.TargetAuthorizationHeaders.Length);
 			});
 
@@ -463,18 +470,19 @@ namespace MonoTests.System.Net.Http {
 		[TestCase (true, HttpStatusCode.OK, TestName = "NSUrlSessionHandlerNetworkCredentialSentAfterSameOriginRedirectWithAppContextSwitch")]
 		public void NSUrlSessionHandlerNetworkCredentialSameOriginRedirectCredentials (bool allowSameOriginRedirectCredentials, HttpStatusCode expectedStatusCode)
 		{
+			EnsureRedirectTestWorkerStopped ();
 			AppContext.TryGetSwitch (AllowSameOriginRedirectCredentialsSwitch, out var originalValue);
 			try {
 				AppContext.SetSwitch (AllowSameOriginRedirectCredentialsSwitch, allowSameOriginRedirectCredentials);
 
-				var (statusCode, targetRequestCount, targetAuthorizationHeaderCount) = RunRedirectTestOnBackgroundThread (log => {
+				var (statusCode, targetRequestCount, targetAuthorizationHeaderCount) = RunRedirectTestOnBackgroundThread ((log, cancellationToken) => {
 					using var server = new RedirectBasicAuthServer (log, crossOrigin: false);
 					using var handler = new NSUrlSessionHandler {
 						Credentials = new NetworkCredential ("origin-user", "origin-password"),
 					};
 
 					using var client = new HttpClient (handler);
-					using var response = GetResponseWithTimeout (log, client, new Uri (server.OriginUri, "start"));
+					using var response = GetResponseWithTimeout (log, client, new Uri (server.OriginUri, "start"), cancellationToken);
 					return (response.StatusCode, server.TargetRequestCount, server.TargetAuthorizationHeaders.Length);
 				});
 
@@ -482,7 +490,8 @@ namespace MonoTests.System.Net.Http {
 				Assert.That (targetRequestCount, Is.GreaterThanOrEqualTo (1), "Target request count");
 				Assert.That (targetAuthorizationHeaderCount > 0, Is.EqualTo (allowSameOriginRedirectCredentials), "Authorization header presence.");
 			} finally {
-				AppContext.SetSwitch (AllowSameOriginRedirectCredentialsSwitch, originalValue);
+				if (Volatile.Read (ref redirectTestWorkerDidNotStop) == 0)
+					AppContext.SetSwitch (AllowSameOriginRedirectCredentialsSwitch, originalValue);
 			}
 		}
 
@@ -490,11 +499,12 @@ namespace MonoTests.System.Net.Http {
 		[TestCase (true, HttpStatusCode.OK, true, TestName = "NSUrlSessionHandlerNetworkCredentialSentToCrossOriginRedirectWithSharedCredentialStorage")]
 		public void NSUrlSessionHandlerUseSharedCredentialStorage (bool useSharedCredentialStorage, HttpStatusCode expectedStatusCode, bool expectSecondRequestAuthorizationHeader)
 		{
+			EnsureRedirectTestWorkerStopped ();
 			AppContext.TryGetSwitch (UseSharedCredentialStorageSwitch, out var originalValue);
 			try {
 				AppContext.SetSwitch (UseSharedCredentialStorageSwitch, useSharedCredentialStorage);
 
-				var (statusCode, authHeadersFromSecondRequest) = RunRedirectTestOnBackgroundThread (log => {
+				var (statusCode, authHeadersFromSecondRequest) = RunRedirectTestOnBackgroundThread ((log, cancellationToken) => {
 					using var server = new RedirectBasicAuthServer (log, crossOrigin: true);
 
 					// First, prime the shared credential storage by making a successful auth request
@@ -506,7 +516,7 @@ namespace MonoTests.System.Net.Http {
 
 					using (var primingHandler = new NSUrlSessionHandler { Credentials = cache }) {
 						using var primingClient = new HttpClient (primingHandler);
-						using var primingResponse = GetResponseWithTimeout (log, primingClient, new Uri (server.OriginUri, "start"));
+						using var primingResponse = GetResponseWithTimeout (log, primingClient, new Uri (server.OriginUri, "start"), cancellationToken);
 					}
 
 					// Record how many auth headers the server received from the priming request
@@ -522,14 +532,15 @@ namespace MonoTests.System.Net.Http {
 					};
 
 					using var client = new HttpClient (handler);
-					using var response = GetResponseWithTimeout (log, client, new Uri (server.OriginUri, "start"));
+					using var response = GetResponseWithTimeout (log, client, new Uri (server.OriginUri, "start"), cancellationToken);
 					return (response.StatusCode, server.TargetAuthorizationHeaders.Length - authHeadersAfterPriming);
 				});
 
 				Assert.That (statusCode, Is.EqualTo (expectedStatusCode), "StatusCode");
 				Assert.That (authHeadersFromSecondRequest > 0, Is.EqualTo (expectSecondRequestAuthorizationHeader), "Authorization header on second request.");
 			} finally {
-				AppContext.SetSwitch (UseSharedCredentialStorageSwitch, originalValue);
+				if (Volatile.Read (ref redirectTestWorkerDidNotStop) == 0)
+					AppContext.SetSwitch (UseSharedCredentialStorageSwitch, originalValue);
 			}
 		}
 
@@ -873,13 +884,23 @@ namespace MonoTests.System.Net.Http {
 		// Run the networking part of a test on a background thread, and wait for it with a timeout.
 		// Nothing here needs the main thread, and this way a hang anywhere (listener startup, the request, or disposal)
 		// fails the test instead of blocking the main thread (and thus the entire test run) indefinitely.
-		static T RunRedirectTestOnBackgroundThread<T> (Func<StringBuilder, T> func)
+		static void EnsureRedirectTestWorkerStopped ()
+		{
+			if (Volatile.Read (ref redirectTestWorkerDidNotStop) != 0)
+				Assert.Ignore ("A previous redirect test worker did not stop; skipping AppContext switch test.");
+		}
+
+		static T RunRedirectTestOnBackgroundThread<T> (Func<StringBuilder, CancellationToken, T> func)
 		{
 			var log = new StringBuilder ();
+			using var cancellationTokenSource = new CancellationTokenSource ();
 
-			var task = Task.Factory.StartNew (() => func (log), CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+			var task = Task.Factory.StartNew (() => func (log, cancellationTokenSource.Token), CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
 			using var waitHandle = ((IAsyncResult) task).AsyncWaitHandle;
 			if (!waitHandle.WaitOne (RedirectTestTimeout)) {
+				cancellationTokenSource.Cancel ();
+				if (!waitHandle.WaitOne (TimeSpan.FromSeconds (5)))
+					Volatile.Write (ref redirectTestWorkerDidNotStop, 1);
 				string progress;
 				lock (log)
 					progress = log.ToString ();
@@ -888,16 +909,17 @@ namespace MonoTests.System.Net.Http {
 			return task.GetAwaiter ().GetResult ();
 		}
 
-		static HttpResponseMessage GetResponseWithTimeout (StringBuilder log, HttpClient client, Uri uri)
+		static HttpResponseMessage GetResponseWithTimeout (StringBuilder log, HttpClient client, Uri uri, CancellationToken cancellationToken)
 		{
 			var stopwatch = Stopwatch.StartNew ();
-			using var cts = new CancellationTokenSource (RedirectRequestTimeout);
+			using var timeoutCts = new CancellationTokenSource (RedirectRequestTimeout);
+			using var cts = CancellationTokenSource.CreateLinkedTokenSource (timeoutCts.Token, cancellationToken);
 			LogRedirectTest (log, $"RedirectBasicAuthServer starting HttpClient.GetAsync for {uri}.");
 			try {
 				var response = client.GetAsync (uri, cts.Token).GetAwaiter ().GetResult ();
 				LogRedirectTest (log, $"RedirectBasicAuthServer completed HttpClient.GetAsync for {uri} with status {(int) response.StatusCode} after {stopwatch.ElapsedMilliseconds} ms.");
 				return response;
-			} catch (OperationCanceledException e) when (cts.IsCancellationRequested) {
+			} catch (OperationCanceledException e) when (timeoutCts.IsCancellationRequested) {
 				throw new TimeoutException ($"Request to {uri} timed out after {stopwatch.ElapsedMilliseconds} ms.", e);
 			}
 		}
@@ -1014,11 +1036,13 @@ namespace MonoTests.System.Net.Http {
 
 						string? authorization = null;
 						string? line;
-						while (!string.IsNullOrEmpty (line = reader.ReadLine ())) {
+						while ((line = reader.ReadLine ()) is not null && line.Length > 0) {
 							var colon = line.IndexOf (':');
 							if (colon > 0 && string.Equals (line.Substring (0, colon).Trim (), "Authorization", StringComparison.OrdinalIgnoreCase))
 								authorization = line.Substring (colon + 1).Trim ();
 						}
+						if (line is null)
+							return;
 
 						string response;
 						if (isTarget || (!crossOrigin && string.Equals (path, "/protected", StringComparison.Ordinal))) {

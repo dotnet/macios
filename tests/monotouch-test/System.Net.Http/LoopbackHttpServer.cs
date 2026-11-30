@@ -195,19 +195,30 @@ namespace MonoTests.System.Net.Http {
 			var body = new MemoryStream ();
 			if (string.Equals (headers ["Transfer-Encoding"], "chunked", StringComparison.OrdinalIgnoreCase)) {
 				while (true) {
-					var sizeLine = ReadLine (stream) ?? "";
+					var sizeLine = ReadLine (stream);
+					if (sizeLine is null)
+						throw new IOException ("Unexpected end of chunked request body.");
 					var semicolon = sizeLine.IndexOf (';');
 					if (semicolon >= 0)
 						sizeLine = sizeLine.Substring (0, semicolon);
 					var size = Convert.ToInt32 (sizeLine.Trim (), 16);
 					if (size == 0) {
 						// Skip any trailers.
-						while (!string.IsNullOrEmpty (ReadLine (stream))) {
+						while (true) {
+							var trailer = ReadLine (stream);
+							if (trailer is null)
+								throw new IOException ("Unexpected end of chunked request trailers.");
+							if (trailer.Length == 0)
+								break;
 						}
 						break;
 					}
 					CopyBytes (stream, body, size);
-					ReadLine (stream);
+					var chunkTerminator = ReadLine (stream);
+					if (chunkTerminator is null)
+						throw new IOException ("Unexpected end of chunked request body.");
+					if (chunkTerminator.Length != 0)
+						throw new IOException ("Invalid chunk terminator.");
 				}
 			} else if (long.TryParse (headers ["Content-Length"], out var contentLength) && contentLength > 0) {
 				CopyBytes (stream, body, contentLength);

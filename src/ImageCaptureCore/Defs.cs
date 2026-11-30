@@ -27,15 +27,24 @@
 
 namespace ImageCaptureCore {
 
+	/// <summary>Enumerates the EXIF orientation values of an image.</summary>
 	[Native]
 	public enum ICExifOrientationType : ulong {
+		/// <summary>The image is upright, with its 0th row at the top and its 0th column on the left.</summary>
 		Orientation1 = 1,
+		/// <summary>The image is mirrored horizontally.</summary>
 		Orientation2 = 2,
+		/// <summary>The image is rotated by 180 degrees.</summary>
 		Orientation3 = 3,
+		/// <summary>The image is mirrored vertically.</summary>
 		Orientation4 = 4,
+		/// <summary>The image is mirrored horizontally and rotated by 270 degrees clockwise.</summary>
 		Orientation5 = 5,
+		/// <summary>The image is rotated by 90 degrees clockwise.</summary>
 		Orientation6 = 6,
+		/// <summary>The image is mirrored horizontally and rotated by 90 degrees clockwise.</summary>
 		Orientation7 = 7,
+		/// <summary>The image is rotated by 270 degrees clockwise.</summary>
 		Orientation8 = 8,
 	}
 

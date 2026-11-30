@@ -3538,14 +3538,6 @@ F:IdentityLookup.ILMessageFilterSubAction.TransactionalPublicServices
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalReminders
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalRewards
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalWeather
-F:ImageCaptureCore.ICExifOrientationType.Orientation1
-F:ImageCaptureCore.ICExifOrientationType.Orientation2
-F:ImageCaptureCore.ICExifOrientationType.Orientation3
-F:ImageCaptureCore.ICExifOrientationType.Orientation4
-F:ImageCaptureCore.ICExifOrientationType.Orientation5
-F:ImageCaptureCore.ICExifOrientationType.Orientation6
-F:ImageCaptureCore.ICExifOrientationType.Orientation7
-F:ImageCaptureCore.ICExifOrientationType.Orientation8
 F:ImageCaptureCore.ICReturnCode.CommunicationTimedOut
 F:ImageCaptureCore.ICReturnCode.DeleteFilesCanceled
 F:ImageCaptureCore.ICReturnCode.DeleteFilesFailed
@@ -55991,7 +55983,6 @@ T:ImageCaptureCore.ICDevice
 T:ImageCaptureCore.ICDeviceBrowser
 T:ImageCaptureCore.ICDeviceCapabilities
 T:ImageCaptureCore.ICDeviceLocationDescriptions
-T:ImageCaptureCore.ICExifOrientationType
 T:ImageCaptureCore.ICReturnCode
 T:ImageCaptureCore.ICReturnCodeOffset
 T:ImageCaptureCore.ICScannerBandData

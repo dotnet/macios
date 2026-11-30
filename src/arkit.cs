@@ -275,10 +275,14 @@ namespace ARKit {
 		Half = 1,
 	}
 
+	/// <summary>Enumerates the kinds of surfaces a raycast can hit.</summary>
 	[Native]
 	public enum ARRaycastTarget : long {
+		/// <summary>The extent of a detected plane.</summary>
 		ExistingPlaneGeometry,
+		/// <summary>A detected plane, extended infinitely in all directions.</summary>
 		ExistingPlaneInfinite,
+		/// <summary>A plane that ARKit estimates from the scene, without it having been detected yet.</summary>
 		EstimatedPlane,
 	}
 

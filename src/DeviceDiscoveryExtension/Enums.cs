@@ -10,10 +10,13 @@
 
 namespace DeviceDiscoveryExtension {
 
+	/// <summary>Enumerates the protocols a device supports.</summary>
 	[Mac (15, 0), iOS (16, 0), MacCatalyst (18, 0), NoTV]
 	[Native]
 	public enum DDDeviceProtocol : long {
+		/// <summary>An invalid protocol.</summary>
 		Invalid = 0,
+		/// <summary>The DIAL protocol.</summary>
 		Dial = 1,
 	}
 

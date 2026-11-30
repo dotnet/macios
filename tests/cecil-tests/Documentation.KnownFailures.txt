@@ -2515,8 +2515,6 @@ F:CryptoTokenKit.TKTokenOperation.None
 F:CryptoTokenKit.TKTokenOperation.PerformKeyExchange
 F:CryptoTokenKit.TKTokenOperation.ReadData
 F:CryptoTokenKit.TKTokenOperation.SignData
-F:DeviceDiscoveryExtension.DDDeviceProtocol.Dial
-F:DeviceDiscoveryExtension.DDDeviceProtocol.Invalid
 F:DeviceDiscoveryExtension.DDDeviceState.Activated
 F:DeviceDiscoveryExtension.DDDeviceState.Activating
 F:DeviceDiscoveryExtension.DDDeviceState.Authorized
@@ -54476,7 +54474,6 @@ T:DataDetection.DDMatchShipmentTrackingNumber
 T:DeviceCheck.DCAppAttestService
 T:DeviceDiscoveryExtension.DDDevice
 T:DeviceDiscoveryExtension.DDDeviceEvent
-T:DeviceDiscoveryExtension.DDDeviceProtocol
 T:DeviceDiscoveryExtension.DDDeviceProtocolStrings
 T:DeviceDiscoveryExtension.DDDeviceState
 T:DeviceDiscoveryExtension.DDDeviceSupports

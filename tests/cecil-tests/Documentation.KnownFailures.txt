@@ -4757,10 +4757,6 @@ F:Security.TlsProtocolVersion.Tls12
 F:Security.TlsProtocolVersion.Tls13
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:SharedWithYou.SWHighlightPersistenceEventTrigger.Created
-F:SharedWithYou.SWHighlightPersistenceEventTrigger.Deleted
-F:SharedWithYou.SWHighlightPersistenceEventTrigger.Moved
-F:SharedWithYou.SWHighlightPersistenceEventTrigger.Renamed
 F:StoreKit.SKAdNetworkCoarseConversionValue.High
 F:StoreKit.SKAdNetworkCoarseConversionValue.Low
 F:StoreKit.SKAdNetworkCoarseConversionValue.Medium
@@ -56974,7 +56970,6 @@ T:SharedWithYou.SWHighlightChangeEvent
 T:SharedWithYou.SWHighlightMembershipEvent
 T:SharedWithYou.SWHighlightMentionEvent
 T:SharedWithYou.SWHighlightPersistenceEvent
-T:SharedWithYou.SWHighlightPersistenceEventTrigger
 T:SharedWithYou.SWRemoveParticipantAlert
 T:SharedWithYou.SWRemoveParticipantAlertController
 T:SharedWithYouCore.SWAction

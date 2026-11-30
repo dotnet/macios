@@ -100,12 +100,17 @@ namespace SharedWithYou {
 		RemovedCollaborator = 2,
 	}
 
+	/// <summary>Enumerates what triggered a highlight persistence event.</summary>
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum SWHighlightPersistenceEventTrigger : long {
+		/// <summary>The content was created.</summary>
 		Created = 1,
+		/// <summary>The content was deleted.</summary>
 		Deleted = 2,
+		/// <summary>The content was renamed.</summary>
 		Renamed = 3,
+		/// <summary>The content was moved.</summary>
 		Moved = 4,
 	}
 

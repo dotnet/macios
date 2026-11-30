@@ -377,10 +377,13 @@ namespace PassKit {
 		Continue,
 	}
 
+	/// <summary>Enumerates the styles of an identity button.</summary>
 	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum PKIdentityButtonStyle : long {
+		/// <summary>A black button.</summary>
 		Black = 0,
+		/// <summary>A button with an outline.</summary>
 		Outline,
 	}
 

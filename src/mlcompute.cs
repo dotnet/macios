@@ -156,24 +156,34 @@ namespace MLCompute {
 		Depthwise = 2,
 	}
 
+	/// <summary>Enumerates the data types of tensors.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum MLCDataType {
+		/// <summary>The data type is invalid.</summary>
 		Invalid = 0,
+		/// <summary>A 32-bit floating-point number.</summary>
 		Float32 = 1,
+		/// <summary>A 16-bit floating-point number.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		Float16 = 3,
+		/// <summary>A Boolean value.</summary>
 		Boolean = 4,
+		/// <summary>A signed 64-bit integer.</summary>
 		Int64 = 5,
+		/// <summary>A signed 32-bit integer.</summary>
 		Int32 = 7,
+/// <summary>Deprecated alias of <see cref="Int32"/>. Use <see cref="Int32"/> instead.</summary>
 #if !XAMCORE_5_0
 		[Obsolete ("Use 'Int32' instead.")]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		Inot32 = Int32,
 #endif
+		/// <summary>A signed 8-bit integer.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		Int8 = 8,
+		/// <summary>An unsigned 8-bit integer.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		UInt8 = 9,
 		// Count, // must be last, not available in swift

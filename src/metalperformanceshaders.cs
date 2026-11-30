@@ -16731,9 +16731,13 @@ namespace MetalPerformanceShaders {
 		void ReturnTexture (IMTLTexture texture);
 	}
 
+	/// <summary>Enumerates the bit masks of the parts of a floating point value.</summary>
 	public enum MPSFloatDataTypeBit : uint {
+		/// <summary>The mask for the sign bit.</summary>
 		SignBit = 0x00800000,
+		/// <summary>The mask for the exponent bits.</summary>
 		ExponentBit = 0x007C0000,
+		/// <summary>The mask for the mantissa bits.</summary>
 		MantissaBit = 0x0003FC00,
 	}
 

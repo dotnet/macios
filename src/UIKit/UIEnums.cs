@@ -4420,12 +4420,16 @@ namespace UIKit {
 		Dragging,
 	}
 
+	/// <summary>Enumerates the drop states of a cell.</summary>
 	[NoTV, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum UICellConfigurationDropState : long {
+		/// <summary>The cell isn't involved in a drop operation.</summary>
 		None,
+		/// <summary>A drop is in progress, but the cell isn't the target.</summary>
 		NotTargeted,
+		/// <summary>A drop is in progress, and the cell is the target.</summary>
 		Targeted,
 	}
 

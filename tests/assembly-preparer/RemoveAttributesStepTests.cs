@@ -55,6 +55,7 @@ public class RemoveAttributesStepTests : BaseClass {
 			{(optimization is null ? "" : $"Optimize={optimization}")}
 			TypeMapAssemblyName=_TypeMap
 			TypeMapOutputDirectory={Path.Combine (directory, "typemaps")}
+			UnmanagedCallersOnlyMapPath={Path.Combine (directory, "uco.txt")}
 			""";
 		using var preparer = CreatePreparer (ApplePlatform.iOS, false, p => {
 			p.Registrar = registrar;
@@ -63,6 +64,7 @@ public class RemoveAttributesStepTests : BaseClass {
 		}, Code, out var info, extraConfig: config, testAssemblyTrimMode: trimMode);
 
 		AssertPrepare (preparer);
+		Assert.That (((TestLogger) preparer.Configuration.Logger).Errors, Is.Empty, "Preparation errors");
 
 		var directBinding = preparer.Configuration.DerivedLinkContext.IsDirectBindingValue;
 		Assert.That (directBinding, Is.Not.Null, "Preparation-time type map");

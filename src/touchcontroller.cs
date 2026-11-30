@@ -110,9 +110,9 @@ namespace TouchController {
 	[NoMacCatalyst, iOS (26, 0)]
 	[Native]
 	public enum TCControlLayoutAnchorCoordinateSystem : long {
-		/// <summary>The position is relative to the anchor.</summary>
+		/// <summary>The anchor is positioned relative to the size of the device's screen. On larger devices this coordinate system is reduced, so controls are easier to reach.</summary>
 		Relative,
-		/// <summary>The position is absolute.</summary>
+		/// <summary>The anchor is positioned using the edges of the screen.</summary>
 		Absolute,
 	}
 

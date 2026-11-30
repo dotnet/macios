@@ -68,11 +68,11 @@ namespace CoreMedia {
 
 	/// <summary>Enumerates how the fields of interlaced video are stored and ordered.</summary>
 	enum CMFormatDescriptionFieldDetail {
-		/// <summary>Each field is stored in a separate frame, and the top field comes first in time.</summary>
+		/// <summary>The top field comes first in time.</summary>
 		[Field ("kCMFormatDescriptionFieldDetail_TemporalTopFirst")]
 		TemporalTopFirst,
 
-		/// <summary>Each field is stored in a separate frame, and the bottom field comes first in time.</summary>
+		/// <summary>The bottom field comes first in time.</summary>
 		[Field ("kCMFormatDescriptionFieldDetail_TemporalBottomFirst")]
 		TemporalBottomFirst,
 

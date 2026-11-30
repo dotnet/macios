@@ -5002,7 +5002,7 @@ namespace WebKit {
 	public enum WKDialogResult : long {
 		/// <summary>Show the default dialog.</summary>
 		ShowDefault = 1,
-		/// <summary>Ask the user again.</summary>
+		/// <summary>The delegate didn't display the Lockdown Mode first-use message, so other web views can check again.</summary>
 		AskAgain,
 		/// <summary>The app handled the dialog.</summary>
 		Handled,

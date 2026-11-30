@@ -834,7 +834,7 @@ namespace CoreNFC {
 		Iso15693 = 0x2,
 		/// <summary>Tags that use ISO 18092 (such as FeliCa).</summary>
 		Iso18092 = 0x4,
-		/// <summary>Passive Authentication with Contactless Extended Access Control (PACE) tags.</summary>
+		/// <summary>Tags that support Password Authenticated Connection Establishment (PACE).</summary>
 		Pace = 0x8,
 	}
 

@@ -2623,11 +2623,11 @@ namespace AVFoundation {
 		[Field ("AVPlayerInterstitialEventNoCue")]
 		NoCue,
 
-		/// <summary>The cue to join an interstitial event.</summary>
+		/// <summary>The interstitial event plays before primary playback starts.</summary>
 		[Field ("AVPlayerInterstitialEventJoinCue")]
 		JoinCue,
 
-		/// <summary>The cue to leave an interstitial event.</summary>
+		/// <summary>The interstitial event plays after primary playback ends without an error.</summary>
 		[Field ("AVPlayerInterstitialEventLeaveCue")]
 		LeaveCue,
 	}

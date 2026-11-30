@@ -234,13 +234,17 @@ namespace Phase {
 		LateReverb = 1uL << 2,
 	}
 
+	/// <summary>Enumerates which aspects of head tracking are applied automatically.</summary>
 	[Flags]
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	[NativeName ("PHASEAutomaticHeadTrackingFlags")]
 	public enum PhaseAutomaticHeadTrackingFlags : ulong {
+		/// <summary>No automatic head tracking.</summary>
 		None = 0,
+		/// <summary>Track the orientation of the head.</summary>
 		Orientation = 1UL << 0,
+		/// <summary>Track the position of the head.</summary>
 		Position = 1uL << 1
 	}
 

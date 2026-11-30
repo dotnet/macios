@@ -4550,9 +4550,6 @@ F:PencilKit.PKToolPickerVisibility.Hidden
 F:PencilKit.PKToolPickerVisibility.Inactive
 F:PencilKit.PKToolPickerVisibility.Inherited
 F:PencilKit.PKToolPickerVisibility.Visible
-F:Phase.PhaseAutomaticHeadTrackingFlags.None
-F:Phase.PhaseAutomaticHeadTrackingFlags.Orientation
-F:Phase.PhaseAutomaticHeadTrackingFlags.Position
 F:Phase.PhaseCalibrationMode.AbsoluteSpl
 F:Phase.PhaseCalibrationMode.None
 F:Phase.PhaseCalibrationMode.RelativeSpl
@@ -56991,7 +56988,6 @@ T:PencilKit.UIResponder_PKResponderState
 T:Phase.PhaseAmbientMixerDefinition
 T:Phase.PhaseAsset
 T:Phase.PhaseAssetRegistry
-T:Phase.PhaseAutomaticHeadTrackingFlags
 T:Phase.PhaseBlendNodeDefinition
 T:Phase.PhaseCalibrationMode
 T:Phase.PhaseCardioidDirectivityModelParameters

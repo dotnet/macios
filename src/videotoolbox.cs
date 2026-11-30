@@ -3633,11 +3633,15 @@ namespace VideoToolbox {
 		Image = 2,
 	}
 
+	/// <summary>Enumerates the statuses of the machine learning model of the super resolution scaler.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum VTSuperResolutionScalerConfigurationModelStatus : long {
+		/// <summary>The model must be downloaded.</summary>
 		DownloadRequired = 0,
+		/// <summary>The model is being downloaded.</summary>
 		Downloading = 1,
+		/// <summary>The model is ready to use.</summary>
 		Ready = 2,
 	}
 

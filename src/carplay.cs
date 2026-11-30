@@ -184,10 +184,13 @@ namespace CarPlay {
 		Cloud,
 	}
 
+	/// <summary>Enumerates where a list item shows its playing indicator.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	[Native]
 	public enum CPListItemPlayingIndicatorLocation : long {
+		/// <summary>At the leading edge of the item.</summary>
 		Leading = 0,
+		/// <summary>At the trailing edge of the item.</summary>
 		Trailing,
 	}
 

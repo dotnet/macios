@@ -13,15 +13,22 @@ using NSImage = Foundation.NSObject;
 
 namespace QuickLookThumbnailing {
 
+	/// <summary>Enumerates the errors that can occur when generating thumbnails.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	[ErrorDomain ("QLThumbnailErrorDomain")]
 	enum QLThumbnailError : long {
+		/// <summary>The thumbnail could not be generated.</summary>
 		GenerationFailed,
+		/// <summary>The thumbnail could not be saved to the requested URL.</summary>
 		SavingToUrlFailed,
+		/// <summary>No cached thumbnail is available.</summary>
 		NoCachedThumbnail,
+		/// <summary>No thumbnail is available in the cloud.</summary>
 		NoCloudThumbnail,
+		/// <summary>The thumbnail request is invalid.</summary>
 		RequestInvalid,
+		/// <summary>The thumbnail request was cancelled.</summary>
 		RequestCancelled,
 	}
 

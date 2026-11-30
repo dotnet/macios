@@ -2283,16 +2283,6 @@ F:CoreVideo.CVVersatileBayerPattern.Bggr
 F:CoreVideo.CVVersatileBayerPattern.Gbrg
 F:CoreVideo.CVVersatileBayerPattern.Grbg
 F:CoreVideo.CVVersatileBayerPattern.Rggb
-F:CryptoTokenKit.TKErrorCode.AuthenticationFailed
-F:CryptoTokenKit.TKErrorCode.AuthenticationNeeded
-F:CryptoTokenKit.TKErrorCode.BadParameter
-F:CryptoTokenKit.TKErrorCode.CanceledByUser
-F:CryptoTokenKit.TKErrorCode.CommunicationError
-F:CryptoTokenKit.TKErrorCode.CorruptedData
-F:CryptoTokenKit.TKErrorCode.InvalidatedDeviceKey
-F:CryptoTokenKit.TKErrorCode.NotImplemented
-F:CryptoTokenKit.TKErrorCode.ObjectNotFound
-F:CryptoTokenKit.TKErrorCode.TokenNotFound
 F:CryptoTokenKit.TKSmartCardPinCharset.Alphanumeric
 F:CryptoTokenKit.TKSmartCardPinCharset.Numeric
 F:CryptoTokenKit.TKSmartCardPinCharset.UpperAlphanumeric
@@ -54347,7 +54337,6 @@ T:CoreWlan.CWWiFiClient
 T:CryptoTokenKit.TKBerTlvRecord
 T:CryptoTokenKit.TKCompactTlvRecord
 T:CryptoTokenKit.TKCreateNfcSlotCallback
-T:CryptoTokenKit.TKErrorCode
 T:CryptoTokenKit.TKGetSlotCallback
 T:CryptoTokenKit.TKSimpleTlvRecord
 T:CryptoTokenKit.TKSmartCard

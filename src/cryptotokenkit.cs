@@ -9,6 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 using Security;
 
 namespace CryptoTokenKit {
+	/// <summary>Enumerates the errors that can occur when using a cryptographic token.</summary>
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
@@ -16,15 +17,25 @@ namespace CryptoTokenKit {
 	[ErrorDomain ("TKErrorDomain")]
 	[MacCatalyst (13, 1)]
 	public enum TKErrorCode : long {
+		/// <summary>The operation isn't implemented.</summary>
 		NotImplemented = -1,
+		/// <summary>Communication with the token failed.</summary>
 		CommunicationError = -2,
+		/// <summary>The data is corrupted.</summary>
 		CorruptedData = -3,
+		/// <summary>The user canceled the operation.</summary>
 		CanceledByUser = -4,
+		/// <summary>Authentication failed.</summary>
 		AuthenticationFailed = -5,
+		/// <summary>The object wasn't found.</summary>
 		ObjectNotFound = -6,
+		/// <summary>The token wasn't found.</summary>
 		TokenNotFound = -7,
+		/// <summary>A parameter is invalid.</summary>
 		BadParameter = -8,
+		/// <summary>The operation needs authentication.</summary>
 		AuthenticationNeeded = -9,
+		/// <summary>The device key is no longer valid.</summary>
 		InvalidatedDeviceKey = -10,
 	}
 

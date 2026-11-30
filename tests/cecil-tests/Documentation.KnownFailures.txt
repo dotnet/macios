@@ -4256,8 +4256,6 @@ F:Metal.MTLFeatureSet.macOS_GPUFamily1_v4
 F:Metal.MTLFeatureSet.macOS_GPUFamily2_v1
 F:Metal.MTLFeatureSet.tvOS_GPUFamily1_v3
 F:Metal.MTLFeatureSet.tvOS_GPUFamily2_v2
-F:Metal.MTLFloatingPointConversionRoundingMode.ToNearestEven
-F:Metal.MTLFloatingPointConversionRoundingMode.TowardZero
 F:Metal.MTLFunctionType.Intersection
 F:Metal.MTLFunctionType.Mesh
 F:Metal.MTLFunctionType.Object
@@ -56694,7 +56692,6 @@ T:Metal.MTLCreateLibraryCompletionHandler
 T:Metal.MTLCreateRenderPipelineStateCompletionHandler
 T:Metal.MTLDeviceNotificationHandler
 T:Metal.MTLDispatchType
-T:Metal.MTLFloatingPointConversionRoundingMode
 T:Metal.MTLFunctionConstant
 T:Metal.MTLFunctionConstantValues
 T:Metal.MTLFunctionDescriptor

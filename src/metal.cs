@@ -7748,10 +7748,13 @@ namespace Metal {
 		Precise = 1,
 	}
 
+	/// <summary>Enumerates the rounding modes used when converting floating-point values.</summary>
 	[Native]
 	[Mac (27, 0), TV (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 	enum MTLFloatingPointConversionRoundingMode : long {
+		/// <summary>Rounds to the nearest value; ties round to the even value.</summary>
 		ToNearestEven = 0,
+		/// <summary>Rounds toward zero.</summary>
 		TowardZero = 1,
 	}
 

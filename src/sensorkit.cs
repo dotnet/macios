@@ -356,94 +356,124 @@ namespace SensorKit {
 		InMotion = 1uL << 2,
 	}
 
+	/// <summary>Enumerates the categories of apps in device usage reports.</summary>
 	[NoTV, NoMac]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum SRDeviceUsageCategory {
+		/// <summary>Games.</summary>
 		[Field ("SRDeviceUsageCategoryGames")]
 		Games,
 
+		/// <summary>Business.</summary>
 		[Field ("SRDeviceUsageCategoryBusiness")]
 		Business,
 
+		/// <summary>Weather.</summary>
 		[Field ("SRDeviceUsageCategoryWeather")]
 		Weather,
 
+		/// <summary>Utilities.</summary>
 		[Field ("SRDeviceUsageCategoryUtilities")]
 		Utilities,
 
+		/// <summary>Travel.</summary>
 		[Field ("SRDeviceUsageCategoryTravel")]
 		Travel,
 
+		/// <summary>Sports.</summary>
 		[Field ("SRDeviceUsageCategorySports")]
 		Sports,
 
+		/// <summary>Social networking.</summary>
 		[Field ("SRDeviceUsageCategorySocialNetworking")]
 		SocialNetworking,
 
+		/// <summary>Reference.</summary>
 		[Field ("SRDeviceUsageCategoryReference")]
 		Reference,
 
+		/// <summary>Productivity.</summary>
 		[Field ("SRDeviceUsageCategoryProductivity")]
 		Productivity,
 
+		/// <summary>Photo and video.</summary>
 		[Field ("SRDeviceUsageCategoryPhotoAndVideo")]
 		PhotoAndVideo,
 
+		/// <summary>News.</summary>
 		[Field ("SRDeviceUsageCategoryNews")]
 		News,
 
+		/// <summary>Navigation.</summary>
 		[Field ("SRDeviceUsageCategoryNavigation")]
 		Navigation,
 
+		/// <summary>Music.</summary>
 		[Field ("SRDeviceUsageCategoryMusic")]
 		Music,
 
+		/// <summary>Lifestyle.</summary>
 		[Field ("SRDeviceUsageCategoryLifestyle")]
 		Lifestyle,
 
+		/// <summary>Health and fitness.</summary>
 		[Field ("SRDeviceUsageCategoryHealthAndFitness")]
 		HealthAndFitness,
 
+		/// <summary>Finance.</summary>
 		[Field ("SRDeviceUsageCategoryFinance")]
 		Finance,
 
+		/// <summary>Entertainment.</summary>
 		[Field ("SRDeviceUsageCategoryEntertainment")]
 		Entertainment,
 
+		/// <summary>Education.</summary>
 		[Field ("SRDeviceUsageCategoryEducation")]
 		Education,
 
+		/// <summary>Books.</summary>
 		[Field ("SRDeviceUsageCategoryBooks")]
 		Books,
 
+		/// <summary>Medical.</summary>
 		[Field ("SRDeviceUsageCategoryMedical")]
 		Medical,
 
+		/// <summary>Newsstand.</summary>
 		[Field ("SRDeviceUsageCategoryNewsstand")]
 		Newsstand,
 
+		/// <summary>Catalogs.</summary>
 		[Field ("SRDeviceUsageCategoryCatalogs")]
 		Catalogs,
 
+		/// <summary>Kids.</summary>
 		[Field ("SRDeviceUsageCategoryKids")]
 		Kids,
 
+		/// <summary>Miscellaneous.</summary>
 		[Field ("SRDeviceUsageCategoryMiscellaneous")]
 		Miscellaneous,
 
+		/// <summary>Food and drink.</summary>
 		[Field ("SRDeviceUsageCategoryFoodAndDrink")]
 		FoodAndDrink,
 
+		/// <summary>Developer tools.</summary>
 		[Field ("SRDeviceUsageCategoryDeveloperTools")]
 		DeveloperTools,
 
+		/// <summary>Graphics and design.</summary>
 		[Field ("SRDeviceUsageCategoryGraphicsAndDesign")]
 		GraphicsAndDesign,
 
+		/// <summary>Shopping.</summary>
 		[Field ("SRDeviceUsageCategoryShopping")]
 		Shopping,
 
+		/// <summary>Stickers.</summary>
 		[Field ("SRDeviceUsageCategoryStickers")]
 		Stickers,
 	}

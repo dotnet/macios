@@ -6058,11 +6058,6 @@ F:UIKit.UIDatePickerMode.YearAndMonth
 F:UIKit.UIDocumentBrowserErrorCode.NoLocationAvailable
 F:UIKit.UIEditingInteractionConfiguration.Default
 F:UIKit.UIEditingInteractionConfiguration.None
-F:UIKit.UIEditMenuArrowDirection.Automatic
-F:UIKit.UIEditMenuArrowDirection.Down
-F:UIKit.UIEditMenuArrowDirection.Left
-F:UIKit.UIEditMenuArrowDirection.Right
-F:UIKit.UIEditMenuArrowDirection.Up
 F:UIKit.UIEventButtonMask.Primary
 F:UIKit.UIEventButtonMask.Secondary
 F:UIKit.UIEventType.Hover
@@ -58487,7 +58482,6 @@ T:UIKit.UIDynamicBehavior
 T:UIKit.UIDynamicItemBehavior
 T:UIKit.UIDynamicItemGroup
 T:UIKit.UIEditingInteractionConfiguration
-T:UIKit.UIEditMenuArrowDirection
 T:UIKit.UIEditMenuConfiguration
 T:UIKit.UIEditMenuInteraction
 T:UIKit.UIEvent

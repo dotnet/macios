@@ -4148,13 +4148,19 @@ namespace UIKit {
 		Fixed,
 	}
 
+	/// <summary>Enumerates the directions of the arrow of an edit menu.</summary>
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UIEditMenuArrowDirection : long {
+		/// <summary>The system picks the direction.</summary>
 		Automatic = 0,
+		/// <summary>The arrow points up.</summary>
 		Up = 1,
+		/// <summary>The arrow points down.</summary>
 		Down = 2,
+		/// <summary>The arrow points left.</summary>
 		Left = 3,
+		/// <summary>The arrow points right.</summary>
 		Right = 4,
 	}
 

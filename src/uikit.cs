@@ -35801,11 +35801,15 @@ namespace UIKit {
 		UITextInputContext Current { get; }
 	}
 
+	/// <summary>Enumerates the bounce behaviors of an orthogonally scrolling section.</summary>
 	[TV (17, 0), iOS (17, 0)]
 	[Native]
 	public enum UICollectionLayoutSectionOrthogonalScrollingBounce : long {
+		/// <summary>The system picks the behavior.</summary>
 		Automatic,
+		/// <summary>The section always bounces.</summary>
 		Always,
+		/// <summary>The section never bounces.</summary>
 		Never,
 	}
 

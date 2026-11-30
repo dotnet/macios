@@ -357,11 +357,14 @@ namespace CoreData {
 		PrintSchema = 1 << 2,
 	}
 
+	/// <summary>Enumerates the kinds of result that a CloudKit container event request returns.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum NSPersistentCloudKitContainerEventResultType : long {
+		/// <summary>The result is an array of <see cref="NSPersistentCloudKitContainerEvent" /> objects.</summary>
 		Events = 0,
+		/// <summary>The result is an array of numbers that count the matching events.</summary>
 		CountEvents,
 	}
 

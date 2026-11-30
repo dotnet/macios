@@ -6519,11 +6519,14 @@ namespace AVFoundation {
 		NSString WeakDynamicRangePolicy { get; set; }
 	}
 
+	/// <summary>Enumerates how an image generator treats the dynamic range of the source video.</summary>
 	[TV (18, 0), MacCatalyst (18, 0), Mac (15, 0), iOS (18, 0)]
 	enum AVAssetImageGeneratorDynamicRangePolicy {
+		/// <summary>Always generate standard dynamic range (SDR) images.</summary>
 		[Field ("AVAssetImageGeneratorDynamicRangePolicyForceSDR")]
 		DynamicRangePolicyForceSdr,
 
+		/// <summary>Generate images with the same dynamic range as the source.</summary>
 		[Field ("AVAssetImageGeneratorDynamicRangePolicyMatchSource")]
 		DynamicRangePolicyMatchSource,
 	}

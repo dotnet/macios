@@ -11,36 +11,47 @@
 
 namespace CoreHaptics {
 
+	/// <summary>Enumerates the identifiers of the parameters of a haptic or audio event.</summary>
 	[TV (14, 0)]
 	[MacCatalyst (13, 1)]
 	public enum CHHapticEventParameterId {
+		/// <summary>The intensity of a haptic event.</summary>
 		[Field ("CHHapticEventParameterIDHapticIntensity")]
 		HapticIntensity,
 
+		/// <summary>The sharpness of a haptic event.</summary>
 		[Field ("CHHapticEventParameterIDHapticSharpness")]
 		HapticSharpness,
 
+		/// <summary>The attack time of an event.</summary>
 		[Field ("CHHapticEventParameterIDAttackTime")]
 		AttackTime,
 
+		/// <summary>The decay time of an event.</summary>
 		[Field ("CHHapticEventParameterIDDecayTime")]
 		DecayTime,
 
+		/// <summary>The release time of an event.</summary>
 		[Field ("CHHapticEventParameterIDReleaseTime")]
 		ReleaseTime,
 
+		/// <summary>Whether the event is sustained.</summary>
 		[Field ("CHHapticEventParameterIDSustained")]
 		Sustained,
 
+		/// <summary>The volume of an audio event.</summary>
 		[Field ("CHHapticEventParameterIDAudioVolume")]
 		AudioVolume,
 
+		/// <summary>The pitch of an audio event.</summary>
 		[Field ("CHHapticEventParameterIDAudioPitch")]
 		AudioPitch,
 
+		/// <summary>The pan of an audio event.</summary>
 		[Field ("CHHapticEventParameterIDAudioPan")]
 		AudioPan,
 
+		/// <summary>The brightness of an audio event.</summary>
 		[Field ("CHHapticEventParameterIDAudioBrightness")]
 		AudioBrightness,
 	}

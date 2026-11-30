@@ -1797,16 +1797,6 @@ F:CoreGraphics.RMatrix3.M23
 F:CoreGraphics.RMatrix3.M31
 F:CoreGraphics.RMatrix3.M32
 F:CoreGraphics.RMatrix3.M33
-F:CoreHaptics.CHHapticEventParameterId.AttackTime
-F:CoreHaptics.CHHapticEventParameterId.AudioBrightness
-F:CoreHaptics.CHHapticEventParameterId.AudioPan
-F:CoreHaptics.CHHapticEventParameterId.AudioPitch
-F:CoreHaptics.CHHapticEventParameterId.AudioVolume
-F:CoreHaptics.CHHapticEventParameterId.DecayTime
-F:CoreHaptics.CHHapticEventParameterId.HapticIntensity
-F:CoreHaptics.CHHapticEventParameterId.HapticSharpness
-F:CoreHaptics.CHHapticEventParameterId.ReleaseTime
-F:CoreHaptics.CHHapticEventParameterId.Sustained
 F:CoreHaptics.CHHapticEventType.AudioContinuous
 F:CoreHaptics.CHHapticEventType.AudioCustom
 F:CoreHaptics.CHHapticEventType.HapticContinuous
@@ -54043,7 +54033,6 @@ T:CoreHaptics.CHHapticDynamicParameter
 T:CoreHaptics.CHHapticEngine
 T:CoreHaptics.CHHapticEvent
 T:CoreHaptics.CHHapticEventParameter
-T:CoreHaptics.CHHapticEventParameterId
 T:CoreHaptics.CHHapticEventType
 T:CoreHaptics.CHHapticParameterCurve
 T:CoreHaptics.CHHapticParameterCurveControlPoint

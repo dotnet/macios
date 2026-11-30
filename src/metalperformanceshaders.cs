@@ -16555,11 +16555,15 @@ namespace MetalPerformanceShaders {
 		void _ReshapeWithMtl4CommandEncoder (IMTL4ComputeCommandEncoder encoder, MPSNDArray sourceArray, nuint numberOfDimensions, /* NSUInteger */ IntPtr dimensionSizes, MPSNDArray destinationArray);
 	}
 
+	/// <summary>Enumerates the quantization schemes of an N-dimensional array.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum MPSNDArrayQuantizationScheme : ulong {
+		/// <summary>The array isn't quantized.</summary>
 		None = 0,
+		/// <summary>Affine quantization.</summary>
 		Affine,
+		/// <summary>Quantization using a lookup table.</summary>
 		Lut,
 	}
 

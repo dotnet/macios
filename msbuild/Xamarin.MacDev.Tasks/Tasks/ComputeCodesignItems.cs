@@ -206,7 +206,7 @@ namespace Xamarin.MacDev.Tasks {
 
 				var path = PathUtils.ConvertToMacPath (item.GetMetadata ("CodesignItemPath"));
 				var pattern = PathUtils.ConvertToMacPath (item.GetMetadata ("FilePattern"));
-				var ownerPath = Path.Combine (Path.GetDirectoryName (AppBundleDir)!, PathUtils.ConvertToMacPath (owner));
+				var ownerPath = Path.Combine (Path.GetDirectoryName (AppBundleDir) ?? "", PathUtils.ConvertToMacPath (owner));
 				var canonicalOwner = PathUtils.EnsureTrailingSlash (PathUtils.ResolveSymbolicLinks (Path.GetFullPath (ownerPath)));
 				if (!string.Equals (canonicalOwner, PathUtils.EnsureTrailingSlash (PathUtils.ResolveSymbolicLinks (appBundlePath)), StringComparison.Ordinal) && !ValidateCodesignPath (appBundlePath, ownerPath))
 					continue;
@@ -216,7 +216,8 @@ namespace Xamarin.MacDev.Tasks {
 				}
 
 				path = Path.Combine (ownerPath, path);
-				if (!ValidateCodesignPath (ownerPath, path))
+				var searchesOwner = !string.IsNullOrEmpty (pattern) && string.Equals (canonicalOwner, PathUtils.EnsureTrailingSlash (PathUtils.ResolveSymbolicLinks (Path.GetFullPath (path))), StringComparison.Ordinal);
+				if (!searchesOwner && !ValidateCodesignPath (ownerPath, path))
 					continue;
 
 				IEnumerable<string> files;
@@ -254,6 +255,9 @@ namespace Xamarin.MacDev.Tasks {
 					}
 
 					var canonicalPath = PathUtils.ResolveSymbolicLinks (Path.GetFullPath (file));
+					var parent = Path.GetDirectoryName (canonicalPath) ?? "";
+					if (Path.GetExtension (parent) == ".framework" && Path.GetFileName (canonicalPath) == Path.GetFileNameWithoutExtension (parent))
+						canonicalPath = parent;
 					// Explicit files take precedence over directory discovery, even through symlinks.
 					if (!string.IsNullOrEmpty (pattern) && explicitPaths.Contains (canonicalPath))
 						continue;
@@ -266,7 +270,10 @@ namespace Xamarin.MacDev.Tasks {
 					result.RemoveMetadata ("FilePattern");
 					result.RemoveMetadata ("OriginalItemSpec");
 					var relativePath = PathUtils.AbsoluteToRelative (PathUtils.ResolveSymbolicLinks (appBundlePath), canonicalPath);
-					result.SetMetadata ("CodesignStampFile", Path.Combine (appBundleStampPath, relativePath));
+					var stampFile = Path.Combine (appBundleStampPath, relativePath);
+					if (Directory.Exists (canonicalPath))
+						stampFile = Path.Combine (stampFile, ".stampfile");
+					result.SetMetadata ("CodesignStampFile", stampFile);
 					output.Add (result);
 				}
 			}

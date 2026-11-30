@@ -104,6 +104,40 @@ namespace Xamarin.MacDev.Tasks {
 		}
 
 		[Test]
+		public void DiscoversFromBundleRoot ()
+		{
+			var task = CreateComputeTask (CustomItem (".", "**/*"));
+			var helper = WriteMachO (task.AppBundleDir, "Contents/Helpers/tool");
+			ExecuteTask (task);
+			Assert.That (task.OutputCodesignItems.Select (v => v.ItemSpec), Is.EqualTo (new [] { PathUtils.ResolveSymbolicLinks (helper) }), "Bundle-root search");
+		}
+
+		[TestCase (false, false)]
+		[TestCase (true, false)]
+		[TestCase (true, true)]
+		public void SignsFlatFrameworkOnce (bool explicitFile, bool symlink)
+		{
+			if (symlink)
+				Configuration.IgnoreIfNotOnMacOS ();
+			var item = CustomItem (symlink ? "alias" : explicitFile ? "Contents/Frameworks/Foo.framework/Foo" : "Contents/Frameworks", explicitFile ? "" : "**/*");
+			item.SetMetadata ("CodesignSigningKey", "framework-key");
+			item.SetMetadata ("CodesignEntitlements", "Framework.entitlements");
+			var task = CreateComputeTask (item);
+			var binary = WriteMachO (task.AppBundleDir, "Contents/Frameworks/Foo.framework/Foo", 6);
+			if (symlink)
+				PathUtils.CreateSymlink (Path.Combine (task.AppBundleDir, "alias"), binary);
+			task.CodesignBundle = new [] { new TaskItem ("App.app", new Dictionary<string, string> { { "CodesignSigningKey", "-" } }) };
+			ExecuteTask (task);
+			var framework = PathUtils.ResolveSymbolicLinks (Path.Combine (task.AppBundleDir, "Contents/Frameworks/Foo.framework"));
+			Assert.That (task.OutputCodesignItems, Has.Length.EqualTo (2), "App and framework");
+			var result = task.OutputCodesignItems.Single (v => v.ItemSpec == framework);
+			Assert.That (result.GetMetadata ("CodesignSigningKey"), Is.EqualTo ("framework-key"), "Custom signing key");
+			Assert.That (result.GetMetadata ("CodesignEntitlements"), Is.EqualTo ("Framework.entitlements"), "Custom entitlements");
+			Assert.That (result.GetMetadata ("CodesignStampFile"), Is.EqualTo (Path.Combine (task.CodesignStampPath, "App.app/Contents/Frameworks/Foo.framework/.stampfile")), "Bundle stamp");
+			Assert.That (Engine.Logger.WarningsEvents, Is.Empty, "No conflicting automatic request");
+		}
+
+		[Test]
 		public void UniversalExecutable ()
 		{
 			var task = CreateComputeTask (CustomItem ("ffmpeg"));
@@ -337,6 +371,7 @@ namespace Xamarin.MacDev.Tasks {
 			var projectPath = Path.Combine (directory, "Test.proj");
 			var item = new XElement ("CodesignItem", new XAttribute ("Include", "Contents/MacOS/ffmpeg"));
 			if (customSettings) {
+				File.WriteAllText (Path.Combine (directory, "Helper.entitlements"), "<plist/>");
 				item.Add (new XElement ("CodesignEntitlements", "Helper.entitlements"));
 				item.Add (new XElement ("CodesignSigningKey", "helper-key"));
 				item.Add (new XElement ("CodesignUseHardenedRuntime", "false"));
@@ -371,7 +406,7 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (result.GetMetadata ("CodesignAllocate"), Is.EqualTo ("/codesign_allocate"), "Signing tool");
 			Assert.That (result.GetMetadata ("CodesignSigningKey"), Is.EqualTo (customSettings ? "helper-key" : "app-key"), "Signing key");
 			Assert.That (result.GetMetadata ("CodesignUseHardenedRuntime"), Is.EqualTo (customSettings ? "false" : "true"), "Hardened runtime");
-			Assert.That (result.GetMetadata ("CodesignEntitlements"), Is.EqualTo (customSettings ? "Helper.entitlements" : ""), "Do not inherit app entitlements");
+			Assert.That (result.GetMetadata ("CodesignEntitlements"), Is.EqualTo (customSettings ? Path.Combine (directory, "Helper.entitlements") : ""), "Resolve helper entitlements without inheriting app entitlements");
 			if (string.IsNullOrEmpty (parentContainer))
 				return;
 
@@ -400,6 +435,7 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (nested.ItemSpec, Is.EqualTo (owner + "/Contents/MacOS/ffmpeg"), "Nested item path");
 			Assert.That (nested.GetMetadata ("CodesignItemAppBundle"), Is.EqualTo (owner), "Nested owner");
 			Assert.That (nested.GetMetadata ("SourceProjectPath"), Is.EqualTo (directory), "Original entitlement directory");
+			Assert.That (nested.GetMetadata ("CodesignEntitlements"), Is.EqualTo (Path.Combine (directory, "Helper.entitlements")), "Entitlements remain in the declaring project");
 
 			var compute = CreateComputeTask (reader.Items);
 			compute.AppBundleDir = Path.Combine (parentDirectory, "Main.app");

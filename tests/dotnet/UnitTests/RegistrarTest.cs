@@ -12,11 +12,15 @@ namespace Xamarin.Tests {
 			{ "MSBuildLogPropertyTracking", "1" },
 		};
 
-		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]
-		[TestCase (ApplePlatform.TVOS, "tvossimulator-arm64")]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64")]
-		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
-		public void NativeAotWithoutAppleApiUsage (ApplePlatform platform, string runtimeIdentifier)
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", false)]
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", true)]
+		[TestCase (ApplePlatform.TVOS, "tvossimulator-arm64", false)]
+		[TestCase (ApplePlatform.TVOS, "tvossimulator-arm64", true)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", false)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", true)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", false)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", true)]
+		public void NativeAotWithoutAppleApiUsage (ApplePlatform platform, string runtimeIdentifier, bool useManagedStaticRegistrar)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
@@ -36,6 +40,8 @@ namespace Xamarin.Tests {
 			properties ["Configuration"] = "Release";
 			properties ["PublishAot"] = "true";
 			properties ["_IsPublishing"] = "true";
+			if (useManagedStaticRegistrar)
+				properties ["Registrar"] = "managed-static";
 			DotNet.AssertBuild (projectPath, properties);
 
 			File.WriteAllText (mainPath, """

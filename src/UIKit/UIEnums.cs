@@ -5321,9 +5321,9 @@ namespace UIKit {
 	public enum UIHdrHeadroomUsageLimit : long {
 		/// <summary>No limit is specified.</summary>
 		Unspecified = -1,
-		/// <summary>The view uses HDR headroom only while it's active.</summary>
+		/// <summary>The HDR headroom usage limits are in effect, so HDR headroom usage should be restricted.</summary>
 		Active,
-		/// <summary>The view doesn't use HDR headroom.</summary>
+		/// <summary>The HDR headroom usage limits are disabled, so HDR headroom usage is unrestricted.</summary>
 		Inactive,
 	}
 

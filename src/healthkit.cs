@@ -116,10 +116,12 @@ namespace HealthKit {
 		AppleMoveTime = 2,
 	}
 
+	/// <summary>Enumerates the types of headphone audio exposure events.</summary>
 	[iOS (14, 2)]
 	[MacCatalyst (14, 2)]
 	[Native]
 	public enum HKCategoryValueHeadphoneAudioExposureEvent : long {
+		/// <summary>The seven-day headphone audio exposure limit was exceeded.</summary>
 		SevenDayLimit = 1,
 	}
 

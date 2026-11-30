@@ -1,6 +1,6 @@
 {
   "author": "Microsoft",
-  "name": "Контроллер Mac Catalyst",
-  "description": "Класс контроллера MacCatalyst",
-  "symbols/namespace/description": "пространство имен для созданного кода"
+  "name": "Mac Catalyst Controller",
+  "description": "A MacCatalyst Controller class",
+  "symbols/namespace/description": "namespace for the generated code"
 }

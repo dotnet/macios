@@ -1110,11 +1110,14 @@ namespace VideoToolbox {
 		AppleImmersiveVideo,
 	}
 
+	/// <summary>Enumerates how the views of stereoscopic video are packed into a single frame.</summary>
 	[NoTV, MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum VTViewPackingKind {
+		/// <summary>The views are packed side by side.</summary>
 		[Field ("kVTViewPackingKind_SideBySide")]
 		SideBySide,
 
+		/// <summary>The views are packed one over the other.</summary>
 		[Field ("kVTViewPackingKind_OverUnder")]
 		OverUnder,
 	}

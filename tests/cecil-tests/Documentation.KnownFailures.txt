@@ -6288,8 +6288,6 @@ F:VideoToolbox.VTStatus.VideoDecoderReferenceMissing
 F:VideoToolbox.VTStatus.VideoDecoderUnknownErr
 F:VideoToolbox.VTStatus.VideoEncoderAutoWhiteBalanceNotLockedErr
 F:VideoToolbox.VTStatus.VideoEncoderMVHEVCVideoLayerIDsMismatchErr
-F:VideoToolbox.VTViewPackingKind.OverUnder
-F:VideoToolbox.VTViewPackingKind.SideBySide
 F:Vision.VNAnimalBodyPoseObservationJointName.LeftBackElbow
 F:Vision.VNAnimalBodyPoseObservationJointName.LeftBackKnee
 F:Vision.VNAnimalBodyPoseObservationJointName.LeftBackPaw
@@ -58271,7 +58269,6 @@ T:VideoToolbox.VTSuperResolutionScalerConfigurationDownloadConfigurationModelCal
 T:VideoToolbox.VTSuperResolutionScalerParameters
 T:VideoToolbox.VTTemporalNoiseFilterConfiguration
 T:VideoToolbox.VTTemporalNoiseFilterParameters
-T:VideoToolbox.VTViewPackingKind
 T:Vision.VNAnimalBodyPoseObservation
 T:Vision.VNAnimalBodyPoseObservationJointName
 T:Vision.VNAnimalBodyPoseObservationJointsGroupName

@@ -13180,11 +13180,15 @@ namespace AppKit {
 		NSLayoutConstraint [] GetConstraintsAffectingLayout (NSLayoutConstraintOrientation orientation);
 	}
 
+	/// <summary>Enumerates the axes along which a view layout region adapts to its available space.</summary>
 	[Mac (26, 0), NoMacCatalyst]
 	[Native]
 	public enum NSViewLayoutRegionAdaptivityAxis : long {
+		/// <summary>The layout region doesn't adapt along any axis.</summary>
 		None,
+		/// <summary>The layout region adapts along the horizontal axis.</summary>
 		Horizontal,
+		/// <summary>The layout region adapts along the vertical axis.</summary>
 		Vertical,
 	}
 

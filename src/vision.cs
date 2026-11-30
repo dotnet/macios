@@ -831,84 +831,111 @@ namespace Vision {
 		ClosedPath,
 	}
 
+	/// <summary>Enumerates the joints that can be detected in an animal body pose.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	public enum VNAnimalBodyPoseObservationJointName {
+		/// <summary>No joint.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The top of the left ear.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftEarTop")]
 		LeftEarTop,
 
+		/// <summary>The top of the right ear.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightEarTop")]
 		RightEarTop,
 
+		/// <summary>The middle of the left ear.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftEarMiddle")]
 		LeftEarMiddle,
 
+		/// <summary>The middle of the right ear.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightEarMiddle")]
 		RightEarMiddle,
 
+		/// <summary>The bottom of the left ear.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftEarBottom")]
 		LeftEarBottom,
 
+		/// <summary>The bottom of the right ear.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightEarBottom")]
 		RightEarBottom,
 
+		/// <summary>The left eye.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftEye")]
 		LeftEye,
 
+		/// <summary>The right eye.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightEye")]
 		RightEye,
 
+		/// <summary>The nose.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameNose")]
 		Nose,
 
+		/// <summary>The neck.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameNeck")]
 		Neck,
 
+		/// <summary>The left front elbow.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftFrontElbow")]
 		LeftFrontElbow,
 
+		/// <summary>The right front elbow.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightFrontElbow")]
 		RightFrontElbow,
 
+		/// <summary>The left front knee.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftFrontKnee")]
 		LeftFrontKnee,
 
+		/// <summary>The right front knee.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightFrontKnee")]
 		RightFrontKnee,
 
+		/// <summary>The left front paw.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftFrontPaw")]
 		LeftFrontPaw,
 
+		/// <summary>The right front paw.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightFrontPaw")]
 		RightFrontPaw,
 
+		/// <summary>The left back elbow.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftBackElbow")]
 		LeftBackElbow,
 
+		/// <summary>The right back elbow.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightBackElbow")]
 		RightBackElbow,
 
+		/// <summary>The left back knee.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftBackKnee")]
 		LeftBackKnee,
 
+		/// <summary>The right back knee.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightBackKnee")]
 		RightBackKnee,
 
+		/// <summary>The left back paw.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftBackPaw")]
 		LeftBackPaw,
 
+		/// <summary>The right back paw.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightBackPaw")]
 		RightBackPaw,
 
+		/// <summary>The top of the tail, near the body.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameTailTop")]
 		TailTop,
 
+		/// <summary>The middle of the tail.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameTailMiddle")]
 		TailMiddle,
 
+		/// <summary>The bottom of the tail, farthest from the body.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameTailBottom")]
 		TailBottom,
 	}

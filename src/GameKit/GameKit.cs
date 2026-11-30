@@ -548,12 +548,15 @@ namespace GameKit {
 		BottomTrailing,
 	}
 
+	/// <summary>Enumerates the types of a leaderboard.</summary>
 	[TV (14, 0)]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum GKLeaderboardType : long {
+		/// <summary>A leaderboard that doesn't reset.</summary>
 		Classic,
+		/// <summary>A leaderboard that resets on a regular schedule.</summary>
 		Recurring,
 	}
 

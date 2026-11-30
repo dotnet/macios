@@ -3032,8 +3032,6 @@ F:GameKit.GKError.RestrictedToAutomatch
 F:GameKit.GKGameCenterViewControllerState.Dashboard
 F:GameKit.GKGameCenterViewControllerState.LocalPlayerFriendsList
 F:GameKit.GKGameCenterViewControllerState.LocalPlayerProfile
-F:GameKit.GKLeaderboardType.Classic
-F:GameKit.GKLeaderboardType.Recurring
 F:GameKit.GKMatchmakingMode.AutomatchOnly
 F:GameKit.GKMatchmakingMode.Default
 F:GameKit.GKMatchmakingMode.InviteOnly
@@ -55006,7 +55004,6 @@ T:GameKit.GKLeaderboard
 T:GameKit.GKLeaderboardEntry
 T:GameKit.GKLeaderboardScore
 T:GameKit.GKLeaderboardSet
-T:GameKit.GKLeaderboardType
 T:GameKit.GKLocalPlayer
 T:GameKit.GKMatch
 T:GameKit.GKMatchedPlayers

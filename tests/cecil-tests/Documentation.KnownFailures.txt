@@ -3637,13 +3637,6 @@ F:ImageCaptureCore.ICTransportType.FireWire
 F:ImageCaptureCore.ICTransportType.MassStorage
 F:ImageCaptureCore.ICTransportType.TcpIp
 F:ImageCaptureCore.ICTransportType.Usb
-F:ImageIO.CGImageAuxiliaryDataType.IsoGainMap
-F:ImageIO.CGImageAuxiliaryDataType.SemanticSegmentationGlassesMatte
-F:ImageIO.CGImageAuxiliaryDataType.SemanticSegmentationHairMatte
-F:ImageIO.CGImageAuxiliaryDataType.SemanticSegmentationSkinMatte
-F:ImageIO.CGImageAuxiliaryDataType.SemanticSegmentationSkyMatte
-F:ImageIO.CGImageAuxiliaryDataType.SemanticSegmentationTeethMatte
-F:ImageIO.CGImageAuxiliaryDataType.TypeHdrGainMap
 F:ImageIO.CGImagePropertyAstcBlockSize.BlockSize4x4
 F:ImageIO.CGImagePropertyAstcBlockSize.BlockSize8x8
 F:ImageIO.CGImagePropertyEncoder.AstcEncoder
@@ -55254,7 +55247,6 @@ T:ImageIO.CGCopyImageSourceOptions
 T:ImageIO.CGImageAnimation
 T:ImageIO.CGImageAnimation.CGImageSourceAnimationHandler
 T:ImageIO.CGImageAnimationOptions
-T:ImageIO.CGImageAuxiliaryDataType
 T:ImageIO.CGImageDecodeOptions
 T:ImageIO.CGImagePropertyAstcBlockSize
 T:ImageIO.CGImagePropertyEncoder

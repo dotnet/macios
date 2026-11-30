@@ -9456,18 +9456,28 @@ namespace AppKit {
 		string GetCharacters (NSEventModifierFlags modifiers);
 	}
 
+	/// <summary>Enumerates the modifier keys that can be held down while an event occurs.</summary>
 	[Flags]
 	[Native]
 	[NoMacCatalyst]
 	public enum NSEventModifierFlags : ulong {
+		/// <summary>The Caps Lock key is on.</summary>
 		CapsLock = 1uL << 16,
+		/// <summary>The Shift key is held down.</summary>
 		Shift = 1uL << 17,
+		/// <summary>The Control key is held down.</summary>
 		Control = 1uL << 18,
+		/// <summary>The Option (Alt) key is held down.</summary>
 		Option = 1uL << 19,
+		/// <summary>The Command key is held down.</summary>
 		Command = 1uL << 20,
+		/// <summary>A key on the numeric keypad or an arrow key is pressed.</summary>
 		NumericPad = 1uL << 21,
+		/// <summary>The Help key is held down.</summary>
 		Help = 1uL << 22,
+		/// <summary>A function key is held down.</summary>
 		Function = 1uL << 23,
+		/// <summary>A mask that selects the device-independent modifier flags.</summary>
 		DeviceIndependentFlagsMask = 0xffff0000L,
 	}
 

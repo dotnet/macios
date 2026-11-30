@@ -52,15 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSEventModifierFlags.CapsLock
-F:AppKit.NSEventModifierFlags.Command
-F:AppKit.NSEventModifierFlags.Control
-F:AppKit.NSEventModifierFlags.DeviceIndependentFlagsMask
-F:AppKit.NSEventModifierFlags.Function
-F:AppKit.NSEventModifierFlags.Help
-F:AppKit.NSEventModifierFlags.NumericPad
-F:AppKit.NSEventModifierFlags.Option
-F:AppKit.NSEventModifierFlags.Shift
 F:AppKit.NSFontDescriptorSystemDesign.Default
 F:AppKit.NSFontDescriptorSystemDesign.Monospaced
 F:AppKit.NSFontDescriptorSystemDesign.Rounded
@@ -53416,7 +53407,6 @@ T:AppKit.NSDraggingSession
 T:AppKit.NSDrawer
 T:AppKit.NSEPSImageRep
 T:AppKit.NSEvent
-T:AppKit.NSEventModifierFlags
 T:AppKit.NSFilePromiseProvider
 T:AppKit.NSFilePromiseReceiver
 T:AppKit.NSFont

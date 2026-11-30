@@ -4160,189 +4160,370 @@ namespace UIKit {
 		Inline,
 	}
 
+	/// <summary>Enumerates the HID usage codes of the keys on a keyboard.</summary>
 	[Introduced (PlatformName.MacCatalyst, 13, 4)]
 	[iOS (13, 4), TV (13, 4)]
 	[Native ("UIKeyboardHIDUsage")]
 	public enum UIKeyboardHidUsage : long {
+		/// <summary>Keyboard error: too many keys are pressed at the same time.</summary>
 		KeyboardErrorRollOver = 1,
+		/// <summary>Keyboard error: the keyboard failed its power-on self test.</summary>
 		KeyboardPostFail = 2,
+		/// <summary>Keyboard error: an undefined error occurred.</summary>
 		KeyboardErrorUndefined = 3,
+		/// <summary>The A key.</summary>
 		KeyboardA = 4,
+		/// <summary>The B key.</summary>
 		KeyboardB = 5,
+		/// <summary>The C key.</summary>
 		KeyboardC = 6,
+		/// <summary>The D key.</summary>
 		KeyboardD = 7,
+		/// <summary>The E key.</summary>
 		KeyboardE = 8,
+		/// <summary>The F key.</summary>
 		KeyboardF = 9,
+		/// <summary>The G key.</summary>
 		KeyboardG = 10,
+		/// <summary>The H key.</summary>
 		KeyboardH = 11,
+		/// <summary>The I key.</summary>
 		KeyboardI = 12,
+		/// <summary>The J key.</summary>
 		KeyboardJ = 13,
+		/// <summary>The K key.</summary>
 		KeyboardK = 14,
+		/// <summary>The L key.</summary>
 		KeyboardL = 15,
+		/// <summary>The M key.</summary>
 		KeyboardM = 16,
+		/// <summary>The N key.</summary>
 		KeyboardN = 17,
+		/// <summary>The O key.</summary>
 		KeyboardO = 18,
+		/// <summary>The P key.</summary>
 		KeyboardP = 19,
+		/// <summary>The Q key.</summary>
 		KeyboardQ = 20,
+		/// <summary>The R key.</summary>
 		KeyboardR = 21,
+		/// <summary>The S key.</summary>
 		KeyboardS = 22,
+		/// <summary>The T key.</summary>
 		KeyboardT = 23,
+		/// <summary>The U key.</summary>
 		KeyboardU = 24,
+		/// <summary>The V key.</summary>
 		KeyboardV = 25,
+		/// <summary>The W key.</summary>
 		KeyboardW = 26,
+		/// <summary>The X key.</summary>
 		KeyboardX = 27,
+		/// <summary>The Y key.</summary>
 		KeyboardY = 28,
+		/// <summary>The Z key.</summary>
 		KeyboardZ = 29,
+		/// <summary>The 1 key.</summary>
 		Keyboard1 = 30,
+		/// <summary>The 2 key.</summary>
 		Keyboard2 = 31,
+		/// <summary>The 3 key.</summary>
 		Keyboard3 = 32,
+		/// <summary>The 4 key.</summary>
 		Keyboard4 = 33,
+		/// <summary>The 5 key.</summary>
 		Keyboard5 = 34,
+		/// <summary>The 6 key.</summary>
 		Keyboard6 = 35,
+		/// <summary>The 7 key.</summary>
 		Keyboard7 = 36,
+		/// <summary>The 8 key.</summary>
 		Keyboard8 = 37,
+		/// <summary>The 9 key.</summary>
 		Keyboard9 = 38,
+		/// <summary>The 0 key.</summary>
 		Keyboard0 = 39,
+		/// <summary>The return or enter key.</summary>
 		KeyboardReturnOrEnter = 40,
+		/// <summary>The escape key.</summary>
 		KeyboardEscape = 41,
+		/// <summary>The delete or backspace key.</summary>
 		KeyboardDeleteOrBackspace = 42,
+		/// <summary>The tab key.</summary>
 		KeyboardTab = 43,
+		/// <summary>The spacebar key.</summary>
 		KeyboardSpacebar = 44,
+		/// <summary>The hyphen key.</summary>
 		KeyboardHyphen = 45,
+		/// <summary>The equal sign key.</summary>
 		KeyboardEqualSign = 46,
+		/// <summary>The open bracket key.</summary>
 		KeyboardOpenBracket = 47,
+		/// <summary>The close bracket key.</summary>
 		KeyboardCloseBracket = 48,
+		/// <summary>The backslash key.</summary>
 		KeyboardBackslash = 49,
+		/// <summary>The non-US pound key.</summary>
 		KeyboardNonUSPound = 50,
+		/// <summary>The semicolon key.</summary>
 		KeyboardSemicolon = 51,
+		/// <summary>The quote key.</summary>
 		KeyboardQuote = 52,
+		/// <summary>The grave accent and tilde key.</summary>
 		KeyboardGraveAccentAndTilde = 53,
+		/// <summary>The comma key.</summary>
 		KeyboardComma = 54,
+		/// <summary>The period key.</summary>
 		KeyboardPeriod = 55,
+		/// <summary>The slash key.</summary>
 		KeyboardSlash = 56,
+		/// <summary>The caps lock key.</summary>
 		KeyboardCapsLock = 57,
+		/// <summary>The F1 key.</summary>
 		KeyboardF1 = 58,
+		/// <summary>The F2 key.</summary>
 		KeyboardF2 = 59,
+		/// <summary>The F3 key.</summary>
 		KeyboardF3 = 60,
+		/// <summary>The F4 key.</summary>
 		KeyboardF4 = 61,
+		/// <summary>The F5 key.</summary>
 		KeyboardF5 = 62,
+		/// <summary>The F6 key.</summary>
 		KeyboardF6 = 63,
+		/// <summary>The F7 key.</summary>
 		KeyboardF7 = 64,
+		/// <summary>The F8 key.</summary>
 		KeyboardF8 = 65,
+		/// <summary>The F9 key.</summary>
 		KeyboardF9 = 66,
+		/// <summary>The F10 key.</summary>
 		KeyboardF10 = 67,
+		/// <summary>The F11 key.</summary>
 		KeyboardF11 = 68,
+		/// <summary>The F12 key.</summary>
 		KeyboardF12 = 69,
+		/// <summary>The print screen key.</summary>
 		KeyboardPrintScreen = 70,
+		/// <summary>The scroll lock key.</summary>
 		KeyboardScrollLock = 71,
+		/// <summary>The pause key.</summary>
 		KeyboardPause = 72,
+		/// <summary>The insert key.</summary>
 		KeyboardInsert = 73,
+		/// <summary>The home key.</summary>
 		KeyboardHome = 74,
+		/// <summary>The page up key.</summary>
 		KeyboardPageUp = 75,
+		/// <summary>The delete forward key.</summary>
 		KeyboardDeleteForward = 76,
+		/// <summary>The end key.</summary>
 		KeyboardEnd = 77,
+		/// <summary>The page down key.</summary>
 		KeyboardPageDown = 78,
+		/// <summary>The right arrow key.</summary>
 		KeyboardRightArrow = 79,
+		/// <summary>The left arrow key.</summary>
 		KeyboardLeftArrow = 80,
+		/// <summary>The down arrow key.</summary>
 		KeyboardDownArrow = 81,
+		/// <summary>The up arrow key.</summary>
 		KeyboardUpArrow = 82,
+		/// <summary>The num lock key on the numeric keypad.</summary>
 		KeypadNumLock = 83,
+		/// <summary>The slash key on the numeric keypad.</summary>
 		KeypadSlash = 84,
+		/// <summary>The asterisk key on the numeric keypad.</summary>
 		KeypadAsterisk = 85,
+		/// <summary>The hyphen key on the numeric keypad.</summary>
 		KeypadHyphen = 86,
+		/// <summary>The plus key on the numeric keypad.</summary>
 		KeypadPlus = 87,
+		/// <summary>The enter key on the numeric keypad.</summary>
 		KeypadEnter = 88,
+		/// <summary>The 1 key on the numeric keypad.</summary>
 		Keypad1 = 89,
+		/// <summary>The 2 key on the numeric keypad.</summary>
 		Keypad2 = 90,
+		/// <summary>The 3 key on the numeric keypad.</summary>
 		Keypad3 = 91,
+		/// <summary>The 4 key on the numeric keypad.</summary>
 		Keypad4 = 92,
+		/// <summary>The 5 key on the numeric keypad.</summary>
 		Keypad5 = 93,
+		/// <summary>The 6 key on the numeric keypad.</summary>
 		Keypad6 = 94,
+		/// <summary>The 7 key on the numeric keypad.</summary>
 		Keypad7 = 95,
+		/// <summary>The 8 key on the numeric keypad.</summary>
 		Keypad8 = 96,
+		/// <summary>The 9 key on the numeric keypad.</summary>
 		Keypad9 = 97,
+		/// <summary>The 0 key on the numeric keypad.</summary>
 		Keypad0 = 98,
+		/// <summary>The period key on the numeric keypad.</summary>
 		KeypadPeriod = 99,
+		/// <summary>The non-US backslash key.</summary>
 		KeyboardNonUSBackslash = 100,
+		/// <summary>The application key.</summary>
 		KeyboardApplication = 101,
+		/// <summary>The power key.</summary>
 		KeyboardPower = 102,
+		/// <summary>The equal sign key on the numeric keypad.</summary>
 		KeypadEqualSign = 103,
+		/// <summary>The F13 key.</summary>
 		KeyboardF13 = 104,
+		/// <summary>The F14 key.</summary>
 		KeyboardF14 = 105,
+		/// <summary>The F15 key.</summary>
 		KeyboardF15 = 106,
+		/// <summary>The F16 key.</summary>
 		KeyboardF16 = 107,
+		/// <summary>The F17 key.</summary>
 		KeyboardF17 = 108,
+		/// <summary>The F18 key.</summary>
 		KeyboardF18 = 109,
+		/// <summary>The F19 key.</summary>
 		KeyboardF19 = 110,
+		/// <summary>The F20 key.</summary>
 		KeyboardF20 = 111,
+		/// <summary>The F21 key.</summary>
 		KeyboardF21 = 112,
+		/// <summary>The F22 key.</summary>
 		KeyboardF22 = 113,
+		/// <summary>The F23 key.</summary>
 		KeyboardF23 = 114,
+		/// <summary>The F24 key.</summary>
 		KeyboardF24 = 115,
+		/// <summary>The execute key.</summary>
 		KeyboardExecute = 116,
+		/// <summary>The help key.</summary>
 		KeyboardHelp = 117,
+		/// <summary>The menu key.</summary>
 		KeyboardMenu = 118,
+		/// <summary>The select key.</summary>
 		KeyboardSelect = 119,
+		/// <summary>The stop key.</summary>
 		KeyboardStop = 120,
+		/// <summary>The again key.</summary>
 		KeyboardAgain = 121,
+		/// <summary>The undo key.</summary>
 		KeyboardUndo = 122,
+		/// <summary>The cut key.</summary>
 		KeyboardCut = 123,
+		/// <summary>The copy key.</summary>
 		KeyboardCopy = 124,
+		/// <summary>The paste key.</summary>
 		KeyboardPaste = 125,
+		/// <summary>The find key.</summary>
 		KeyboardFind = 126,
+		/// <summary>The mute key.</summary>
 		KeyboardMute = 127,
+		/// <summary>The volume up key.</summary>
 		KeyboardVolumeUp = 128,
+		/// <summary>The volume down key.</summary>
 		KeyboardVolumeDown = 129,
+		/// <summary>The locking caps lock key.</summary>
 		KeyboardLockingCapsLock = 130,
+		/// <summary>The locking num lock key.</summary>
 		KeyboardLockingNumLock = 131,
+		/// <summary>The locking scroll lock key.</summary>
 		KeyboardLockingScrollLock = 132,
+		/// <summary>The comma key on the numeric keypad.</summary>
 		KeypadComma = 133,
+		/// <summary>The equal sign key on the numeric keypad of an AS/400 keyboard.</summary>
 		KeypadEqualSignAS400 = 134,
+		/// <summary>International key 1, used by keyboards for some languages.</summary>
 		KeyboardInternational1 = 135,
+		/// <summary>International key 2, used by keyboards for some languages.</summary>
 		KeyboardInternational2 = 136,
+		/// <summary>International key 3, used by keyboards for some languages.</summary>
 		KeyboardInternational3 = 137,
+		/// <summary>International key 4, used by keyboards for some languages.</summary>
 		KeyboardInternational4 = 138,
+		/// <summary>International key 5, used by keyboards for some languages.</summary>
 		KeyboardInternational5 = 139,
+		/// <summary>International key 6, used by keyboards for some languages.</summary>
 		KeyboardInternational6 = 140,
+		/// <summary>International key 7, used by keyboards for some languages.</summary>
 		KeyboardInternational7 = 141,
+		/// <summary>International key 8, used by keyboards for some languages.</summary>
 		KeyboardInternational8 = 142,
+		/// <summary>International key 9, used by keyboards for some languages.</summary>
 		KeyboardInternational9 = 143,
+		/// <summary>Language key 1, used by keyboards for some languages.</summary>
 		KeyboardLang1 = 144,
+		/// <summary>Language key 2, used by keyboards for some languages.</summary>
 		KeyboardLang2 = 145,
+		/// <summary>Language key 3, used by keyboards for some languages.</summary>
 		KeyboardLang3 = 146,
+		/// <summary>Language key 4, used by keyboards for some languages.</summary>
 		KeyboardLang4 = 147,
+		/// <summary>Language key 5, used by keyboards for some languages.</summary>
 		KeyboardLang5 = 148,
+		/// <summary>Language key 6, used by keyboards for some languages.</summary>
 		KeyboardLang6 = 149,
+		/// <summary>Language key 7, used by keyboards for some languages.</summary>
 		KeyboardLang7 = 150,
+		/// <summary>Language key 8, used by keyboards for some languages.</summary>
 		KeyboardLang8 = 151,
+		/// <summary>Language key 9, used by keyboards for some languages.</summary>
 		KeyboardLang9 = 152,
+		/// <summary>The alternate erase key.</summary>
 		KeyboardAlternateErase = 153,
+		/// <summary>The system request or attention key.</summary>
 		KeyboardSysReqOrAttention = 154,
+		/// <summary>The cancel key.</summary>
 		KeyboardCancel = 155,
+		/// <summary>The clear key.</summary>
 		KeyboardClear = 156,
+		/// <summary>The prior key.</summary>
 		KeyboardPrior = 157,
+		/// <summary>The return key.</summary>
 		KeyboardReturn = 158,
+		/// <summary>The separator key.</summary>
 		KeyboardSeparator = 159,
+		/// <summary>The out key.</summary>
 		KeyboardOut = 160,
+		/// <summary>The oper key.</summary>
 		KeyboardOper = 161,
+		/// <summary>The clear or again key.</summary>
 		KeyboardClearOrAgain = 162,
+		/// <summary>The CrSel or Props key.</summary>
 		KeyboardCrSelOrProps = 163,
+		/// <summary>The ExSel key.</summary>
 		KeyboardExSel = 164,
+		/// <summary>The left control key.</summary>
 		KeyboardLeftControl = 224,
+		/// <summary>The left shift key.</summary>
 		KeyboardLeftShift = 225,
+		/// <summary>The left Alt key (Option on Apple keyboards).</summary>
 		KeyboardLeftAlt = 226,
+		/// <summary>The left GUI key (Command on Apple keyboards).</summary>
 		KeyboardLeftGui = 227,
+		/// <summary>The right control key.</summary>
 		KeyboardRightControl = 228,
+		/// <summary>The right shift key.</summary>
 		KeyboardRightShift = 229,
+		/// <summary>The right Alt key (Option on Apple keyboards).</summary>
 		KeyboardRightAlt = 230,
+		/// <summary>The right GUI key (Command on Apple keyboards).</summary>
 		KeyboardRightGui = 231,
+		/// <summary>Reserved.</summary>
 		KeyboardReserved = 65535,
+		/// <summary>An alias for <see cref="UIKeyboardHidUsage.KeyboardLang1"/>.</summary>
 		KeyboardHangul = KeyboardLang1,
+		/// <summary>An alias for <see cref="UIKeyboardHidUsage.KeyboardLang2"/>.</summary>
 		KeyboardHanja = KeyboardLang2,
+		/// <summary>An alias for <see cref="UIKeyboardHidUsage.KeyboardLang1"/>.</summary>
 		KeyboardKanaSwitch = KeyboardLang1,
+		/// <summary>An alias for <see cref="UIKeyboardHidUsage.KeyboardLang2"/>.</summary>
 		KeyboardAlphanumericSwitch = KeyboardLang2,
+		/// <summary>An alias for <see cref="UIKeyboardHidUsage.KeyboardLang3"/>.</summary>
 		KeyboardKatakana = KeyboardLang3,
+		/// <summary>An alias for <see cref="UIKeyboardHidUsage.KeyboardLang4"/>.</summary>
 		KeyboardHiragana = KeyboardLang4,
+		/// <summary>An alias for <see cref="UIKeyboardHidUsage.KeyboardLang5"/>.</summary>
 		KeyboardZenkakuHankakuKanji = KeyboardLang5,
 	}
 

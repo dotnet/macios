@@ -82,13 +82,16 @@ namespace CryptoTokenKit {
 		Bcd = 2,
 	}
 
+	/// <summary>Enumerates how a smart card PIN is justified within its field.</summary>
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
 	[MacCatalyst (13, 1)]
 	[Native ("TKSmartCardPINJustification")]
 	public enum TKSmartCardPinJustification : long {
+		/// <summary>The PIN is aligned to the left.</summary>
 		Left = 0,
+		/// <summary>The PIN is aligned to the right.</summary>
 		Right = 1,
 	}
 

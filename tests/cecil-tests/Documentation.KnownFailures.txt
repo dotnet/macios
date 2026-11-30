@@ -1803,17 +1803,6 @@ F:CoreMidi.MidiCIProfileIdStandard.ProfileIdByte1
 F:CoreMidi.MidiCIProfileIdStandard.ProfileLevel
 F:CoreMidi.MidiCIProfileIdStandard.ProfileNumber
 F:CoreMidi.MidiCIProfileIdStandard.ProfileVersion
-F:CoreMidi.MidiCIProfileMessageType.DetailsInquiry
-F:CoreMidi.MidiCIProfileMessageType.ProfileAdded
-F:CoreMidi.MidiCIProfileMessageType.ProfileDisabledReport
-F:CoreMidi.MidiCIProfileMessageType.ProfileEnabledReport
-F:CoreMidi.MidiCIProfileMessageType.ProfileInquiry
-F:CoreMidi.MidiCIProfileMessageType.ProfileRemoved
-F:CoreMidi.MidiCIProfileMessageType.ProfileSpecificData
-F:CoreMidi.MidiCIProfileMessageType.ReplyToDetailsInquiry
-F:CoreMidi.MidiCIProfileMessageType.ReplyToProfileInquiry
-F:CoreMidi.MidiCIProfileMessageType.SetProfileOff
-F:CoreMidi.MidiCIProfileMessageType.SetProfileOn
 F:CoreMidi.MidiCIProfileType.FunctionBlock
 F:CoreMidi.MidiCIProfileType.Group
 F:CoreMidi.MidiCIProfileType.Multichannel
@@ -54693,7 +54682,6 @@ T:CoreMidi.MidiCIProfileChangedHandler
 T:CoreMidi.MidiCIProfileId
 T:CoreMidi.MidiCIProfileIdManufacturerSpecific
 T:CoreMidi.MidiCIProfileIdStandard
-T:CoreMidi.MidiCIProfileMessageType
 T:CoreMidi.MidiCIProfileSpecificDataHandler
 T:CoreMidi.MidiCIProfileState
 T:CoreMidi.MidiCIProfileType

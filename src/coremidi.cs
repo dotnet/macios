@@ -259,19 +259,31 @@ namespace CoreMidi {
 		UsbMidi,
 	}
 
+	/// <summary>Enumerates the MIDI-CI profile message types.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDICIProfileMessageType")]
 	public enum MidiCIProfileMessageType : byte /* MIDIUInteger7 = typedef UInt8 MIDIUInteger7;   //! 7  bits usable; allowed values 0x0~0x7F */ {
+		/// <summary>A message that asks which profiles a device has.</summary>
 		ProfileInquiry = 0x20,
+		/// <summary>A reply to a profile inquiry.</summary>
 		ReplyToProfileInquiry = 0x21,
+		/// <summary>A message that turns a profile on.</summary>
 		SetProfileOn = 0x22,
+		/// <summary>A message that turns a profile off.</summary>
 		SetProfileOff = 0x23,
+		/// <summary>A message that reports that a profile was turned on.</summary>
 		ProfileEnabledReport = 0x24,
+		/// <summary>A message that reports that a profile was turned off.</summary>
 		ProfileDisabledReport = 0x25,
+		/// <summary>A message that reports that a profile was added.</summary>
 		ProfileAdded = 0x26,
+		/// <summary>A message that reports that a profile was removed.</summary>
 		ProfileRemoved = 0x27,
+		/// <summary>A message that asks for details about a profile.</summary>
 		DetailsInquiry = 0x28,
+		/// <summary>A reply to a profile details inquiry.</summary>
 		ReplyToDetailsInquiry = 0x29,
+		/// <summary>A message that carries data specific to a profile.</summary>
 		ProfileSpecificData = 0x2F,
 	}
 

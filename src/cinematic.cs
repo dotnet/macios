@@ -7,16 +7,24 @@ using Metal;
 
 namespace Cinematic {
 
+	/// <summary>Enumerates the errors of Cinematic operations.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (26, 0)]
 	[ErrorDomain ("CNCinematicErrorDomain")]
 	[Native]
 	public enum CNCinematicErrorCode : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
+		/// <summary>The data couldn't be read.</summary>
 		Unreadable = 2,
+		/// <summary>The data is incomplete.</summary>
 		Incomplete = 3,
+		/// <summary>The data is malformed.</summary>
 		Malformed = 4,
+		/// <summary>The operation or data isn't supported.</summary>
 		Unsupported = 5,
+		/// <summary>The data is incompatible.</summary>
 		Incompatible = 6,
+		/// <summary>The operation was cancelled.</summary>
 		Cancelled = 7,
 		/// <summary>Required Cinematic resources could not be downloaded.</summary>
 		DownloadFailed = 8,

@@ -1132,13 +1132,6 @@ F:CFNetwork.CFHTTPMessage.AuthenticationScheme.Digest
 F:CFNetwork.CFHTTPMessage.AuthenticationScheme.Negotiate
 F:CFNetwork.CFHTTPMessage.AuthenticationScheme.NTLM
 F:CFNetwork.CFHTTPMessage.AuthenticationScheme.OAuth1
-F:Cinematic.CNCinematicErrorCode.Cancelled
-F:Cinematic.CNCinematicErrorCode.Incompatible
-F:Cinematic.CNCinematicErrorCode.Incomplete
-F:Cinematic.CNCinematicErrorCode.Malformed
-F:Cinematic.CNCinematicErrorCode.Unknown
-F:Cinematic.CNCinematicErrorCode.Unreadable
-F:Cinematic.CNCinematicErrorCode.Unsupported
 F:Cinematic.CNDetectionType.AutoFocus
 F:Cinematic.CNDetectionType.CatBody
 F:Cinematic.CNDetectionType.CatHead
@@ -53659,7 +53652,6 @@ T:Cinematic.CNAssetSpatialAudioInfo
 T:Cinematic.CNAssetSpatialAudioInfoCheckIfContainsSpatialAudioCallback
 T:Cinematic.CNAssetSpatialAudioInfoLoadCallback
 T:Cinematic.CNBoundsPrediction
-T:Cinematic.CNCinematicErrorCode
 T:Cinematic.CNCompositionInfo
 T:Cinematic.CNCustomDetectionTrack
 T:Cinematic.CNDetection

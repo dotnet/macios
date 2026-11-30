@@ -47,6 +47,8 @@ partial class TestRuntime {
 	// When using NativeAOT on .NET 11+, ILLink does not run, and assembly post-processing
 	// happens after ILC. Attributes we'd otherwise remove (such as [Protocol]) therefore
 	// remain at runtime.
+	// NUnit tests also request complete reflection metadata, so otherwise-unused members
+	// can remain visible.
 	public static bool IsNativeAOT {
 		get {
 #if NATIVEAOT

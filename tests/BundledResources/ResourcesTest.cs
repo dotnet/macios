@@ -55,8 +55,13 @@ namespace BundledResources {
 					"basn3p08__with__loc.png",
 					"xamvideotest.mp4",
 				};
-				var oldPrefixed = expectedResources.Select (v => $"__monotouch_content_{v}").ToArray ();
-				var newPrefixed = expectedResources.Select (v => $"__monotouch_item_BundleResource_{v}").ToArray ();
+#if __MACOS__
+				const string prefix = "__xammac";
+#else
+				const string prefix = "__monotouch";
+#endif
+				var oldPrefixed = expectedResources.Select (v => $"{prefix}_content_{v}").ToArray ();
+				var newPrefixed = expectedResources.Select (v => $"{prefix}_item_BundleResource_{v}").ToArray ();
 				Assert.That (resources, Is.EquivalentTo (oldPrefixed).Or.EquivalentTo (newPrefixed), "Resources");
 			}
 		}

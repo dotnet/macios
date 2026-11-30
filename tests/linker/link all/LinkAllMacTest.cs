@@ -52,9 +52,7 @@ namespace LinkAllTests {
 		}
 
 		[Test]
-#if NATIVEAOT
 		[DynamicDependency (DynamicallyAccessedMemberTypes.PublicConstructors | DynamicallyAccessedMemberTypes.PublicProperties, typeof (SerializeMe))]
-#endif
 		public void XmlSerialization ()
 		{
 			const string xml = "<?xml version=\"1.0\" encoding=\"utf-8\"?>" +

@@ -531,9 +531,6 @@ namespace LinkAll {
 		[Test]
 		public void LinkedAwayGenericTypeAsOptionalMemberInProtocol ()
 		{
-			if (TestRuntime.IsNativeAOT)
-				Assert.Ignore ("NativeAOT does not yet remove protocol metadata: https://github.com/dotnet/macios/issues/16678");
-
 			if (!global::XamarinTests.ObjCRuntime.Registrar.IsTrimmableStaticRegistrar)
 				Assert.Ignore ("This test only applies to the trimmable static registrar.");
 
@@ -547,7 +544,8 @@ namespace LinkAll {
 			// Don't use constants here, because the linker can see what we're trying to do and keeps the type we're verifying has been removed.
 			string prefix = NamespacePrefix;
 			string suffix = AssemblyName;
-			Assert.That (Helper.GetType (prefix + "Foundation.NSSet`1, " + suffix), Is.Null, "NSSet<T> must be linked away, otherwise this test is useless");
+			// NativeAOT still exposes this type in reflection: https://github.com/dotnet/macios/issues/16678
+			Assert.That (Helper.GetType (prefix + "Foundation.NSSet`1, " + suffix), TestRuntime.IsNativeAOT ? Is.Not.Null : Is.Null, "NSSet<T>");
 		}
 
 		[Protocol (Name = "ProtocolWithGenericsInOptionalMember", WrapperType = typeof (ProtocolWithGenericsInOptionalMemberWrapper))]

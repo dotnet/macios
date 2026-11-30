@@ -341,15 +341,20 @@ namespace UIKit {
 		GreaterThanOrEqual = 1,
 	}
 
+	/// <summary>Enumerates the strategies used to break text into lines.</summary>
 	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	public enum NSLineBreakStrategy : ulong {
+		/// <summary>No line break strategy is used.</summary>
 		[iOS (14, 0), TV (14, 0), MacCatalyst (14, 0)]
 		None = 0x0,
+		/// <summary>Lets a line grow beyond the usual limit to avoid breaking the text in an unwanted position.</summary>
 		PushOut = 1uL << 0,
+		/// <summary>Prefers breaking Korean text between words rather than between characters.</summary>
 		[iOS (14, 0), TV (14, 0), MacCatalyst (14, 0)]
 		HangulWordPriority = 1uL << 1,
+		/// <summary>The set of strategies the system uses for standard text.</summary>
 		[iOS (14, 0), TV (14, 0), MacCatalyst (14, 0)]
 		Standard = 0xffff,
 	}

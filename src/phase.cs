@@ -122,10 +122,13 @@ namespace Phase {
 		Prepared = 2,
 	}
 
+	/// <summary>Enumerates the types of asset.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseAssetType : long {
+		/// <summary>The asset is loaded into memory.</summary>
 		Resident = 0,
+		/// <summary>The asset is streamed from disk.</summary>
 		Streamed = 1,
 	}
 

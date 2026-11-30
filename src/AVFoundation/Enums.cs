@@ -1995,13 +1995,16 @@ namespace AVFoundation {
 		AuthorizationTokenData,
 	}
 
+	/// <summary>Enumerates the options for a rate change in a delegating playback coordinator.</summary>
 	[TV (15, 0)]
 	[iOS (15, 0)]
 	[MacCatalyst (15, 0)]
 	[Flags]
 	[Native]
 	public enum AVDelegatingPlaybackCoordinatorRateChangeOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0,
+		/// <summary>Start playback immediately.</summary>
 		PlayImmediately = (1uL << 0),
 	}
 

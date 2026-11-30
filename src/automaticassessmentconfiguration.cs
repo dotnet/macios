@@ -37,13 +37,17 @@ namespace AutomaticAssessmentConfiguration {
 		NSString RestrictedSystemParticipants { get; set; }
 	}
 
+	/// <summary>Enumerates the autocorrect modes that can be allowed during an assessment.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (18, 0)]
 	[Mac (15, 0)]
 	[Native]
 	enum AEAutocorrectMode : long {
+		/// <summary>No autocorrection.</summary>
 		None = 0,
+		/// <summary>Spelling autocorrection.</summary>
 		Spelling = 1 << 0,
+		/// <summary>Punctuation autocorrection.</summary>
 		Punctuation = 1 << 1,
 	}
 

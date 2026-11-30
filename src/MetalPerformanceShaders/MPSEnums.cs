@@ -430,18 +430,21 @@ namespace MetalPerformanceShaders {
 		Identity = 1,
 	}
 
+	/// <summary>Enumerates the usage options of an acceleration structure. Values can be combined.</summary>
 	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	public enum MPSAccelerationStructureUsage : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No usage options.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The acceleration structure can be refit when the geometry changes.</summary>
 		Refit = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The acceleration structure is expected to be rebuilt frequently.</summary>
 		FrequentRebuild = 2,
+		/// <summary>Prefer building the acceleration structure on the GPU.</summary>
 		[MacCatalyst (13, 1)]
 		PreferGpuBuild = 4,
+		/// <summary>Prefer building the acceleration structure on the CPU.</summary>
 		[MacCatalyst (13, 1)]
 		PreferCpuBuild = 8,
 	}

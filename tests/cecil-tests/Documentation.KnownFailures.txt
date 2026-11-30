@@ -4006,8 +4006,6 @@ F:Metal.MTLVisibilityResultType.Reset
 F:Metal.NSDeviceCertification.iPhonePerformanceGaming
 F:Metal.NSProcessPerformanceProfile.Default
 F:Metal.NSProcessPerformanceProfile.Sustained
-F:MetalPerformanceShaders.MPSAccelerationStructureUsage.PreferCpuBuild
-F:MetalPerformanceShaders.MPSAccelerationStructureUsage.PreferGpuBuild
 F:MetalPerformanceShaders.MPSAliasingStrategy.AliasingReserved
 F:MetalPerformanceShaders.MPSAliasingStrategy.Default
 F:MetalPerformanceShaders.MPSAliasingStrategy.DontCare
@@ -56060,7 +56058,6 @@ T:MetalPerformanceShaders.MPSAccelerationStructure
 T:MetalPerformanceShaders.MPSAccelerationStructureCompletionHandler
 T:MetalPerformanceShaders.MPSAccelerationStructureGroup
 T:MetalPerformanceShaders.MPSAccelerationStructureStatus
-T:MetalPerformanceShaders.MPSAccelerationStructureUsage
 T:MetalPerformanceShaders.MPSAliasingStrategy
 T:MetalPerformanceShaders.MPSBoundingBoxIntersectionTestType
 T:MetalPerformanceShaders.MPSCnnAdd

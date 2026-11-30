@@ -777,11 +777,15 @@ namespace AuthenticationServices {
 		Write,
 	}
 
+	/// <summary>Enumerates whether a credential request came from a different origin.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum ASPublicKeyCredentialClientDataCrossOriginValue : long {
+		/// <summary>The cross-origin value isn't set.</summary>
 		NotSet,
+		/// <summary>The request came from a different origin.</summary>
 		CrossOrigin,
+		/// <summary>The request came from the same origin as all of its ancestor frames.</summary>
 		SameOriginWithAncestors,
 	}
 

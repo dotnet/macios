@@ -2720,10 +2720,6 @@ F:Foundation.NSGrammaticalDefiniteness.NotSet
 F:Foundation.NSGrammaticalDetermination.Dependent
 F:Foundation.NSGrammaticalDetermination.Independent
 F:Foundation.NSGrammaticalDetermination.NotSet
-F:Foundation.NSGrammaticalGender.Feminine
-F:Foundation.NSGrammaticalGender.Masculine
-F:Foundation.NSGrammaticalGender.Neuter
-F:Foundation.NSGrammaticalGender.NotSet
 F:Foundation.NSGrammaticalNumber.NotSet
 F:Foundation.NSGrammaticalNumber.Plural
 F:Foundation.NSGrammaticalNumber.PluralFew
@@ -55191,7 +55187,6 @@ T:Foundation.NSFormatter
 T:Foundation.NSGrammaticalCase
 T:Foundation.NSGrammaticalDefiniteness
 T:Foundation.NSGrammaticalDetermination
-T:Foundation.NSGrammaticalGender
 T:Foundation.NSGrammaticalNumber
 T:Foundation.NSGrammaticalPartOfSpeech
 T:Foundation.NSGrammaticalPerson

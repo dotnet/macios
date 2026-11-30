@@ -359,12 +359,17 @@ namespace Foundation {
 		PartiallyParsedIfPossible = 1,
 	}
 
+	/// <summary>Enumerates grammatical genders.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSGrammaticalGender : long {
+		/// <summary>The gender isn't set.</summary>
 		NotSet = 0,
+		/// <summary>Feminine.</summary>
 		Feminine,
+		/// <summary>Masculine.</summary>
 		Masculine,
+		/// <summary>Neuter.</summary>
 		Neuter,
 	}
 

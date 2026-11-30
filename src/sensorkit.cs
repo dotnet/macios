@@ -11,11 +11,14 @@ using ARKit;
 
 namespace SensorKit {
 
+	/// <summary>Enumerates how long acoustic settings samples are kept.</summary>
 	[iOS (26, 0)]
 	[MacCatalyst (26, 0)]
 	[Native]
 	public enum SRAcousticSettingsSampleLifetime : long {
+		/// <summary>The samples are kept for eight days.</summary>
 		EightDays = 1,
+		/// <summary>The samples are kept until the user deletes them.</summary>
 		UntilUserDeletes,
 	}
 

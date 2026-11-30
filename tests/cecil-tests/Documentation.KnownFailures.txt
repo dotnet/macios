@@ -5144,8 +5144,6 @@ F:Security.TlsProtocolVersion.Tls10
 F:Security.TlsProtocolVersion.Tls11
 F:Security.TlsProtocolVersion.Tls12
 F:Security.TlsProtocolVersion.Tls13
-F:SensorKit.SRAcousticSettingsSampleLifetime.EightDays
-F:SensorKit.SRAcousticSettingsSampleLifetime.UntilUserDeletes
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
 F:SensorKit.SRAmbientLightSensorPlacement.FrontBottom
@@ -57687,7 +57685,6 @@ T:SensorKit.SRAcousticSettingsAccessibility
 T:SensorKit.SRAcousticSettingsAccessibilityBackgroundSounds
 T:SensorKit.SRAcousticSettingsAccessibilityHeadphoneAccommodations
 T:SensorKit.SRAcousticSettingsMusicEQ
-T:SensorKit.SRAcousticSettingsSampleLifetime
 T:SensorKit.SRAmbientLightChromaticity
 T:SensorKit.SRAmbientLightSample
 T:SensorKit.SRAmbientLightSensorPlacement

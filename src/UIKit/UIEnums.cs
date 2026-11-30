@@ -5345,7 +5345,7 @@ namespace UIKit {
 	public enum UIImageSymbolVariableValueMode : long {
 		/// <summary>The system picks the mode.</summary>
 		Automatic = 0,
-		/// <summary>The variable value changes the color of the layers.</summary>
+		/// <summary>Sets the opacity of each variable layer to either on or off, depending on how its threshold compares to the current value.</summary>
 		Color,
 		/// <summary>The variable value changes how much of the symbol is drawn.</summary>
 		Draw,

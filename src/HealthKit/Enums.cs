@@ -1023,10 +1023,13 @@ namespace HealthKit {
 		PredictionExercise,
 	}
 
+	/// <summary>Enumerates how physical effort was estimated.</summary>
 	[MacCatalyst (17, 0), iOS (17, 0)]
 	[Native]
 	public enum HKPhysicalEffortEstimationType : long {
+		/// <summary>The effort was estimated by looking up the activity.</summary>
 		ActivityLookup = 1,
+		/// <summary>The effort was estimated from device sensor data.</summary>
 		DeviceSensed,
 	}
 

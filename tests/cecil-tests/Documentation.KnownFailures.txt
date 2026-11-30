@@ -3200,8 +3200,6 @@ F:HealthKit.HKFhirResourceType.DiagnosticReport
 F:HealthKit.HKFhirResourceType.DocumentReference
 F:HealthKit.HKFhirResourceType.MedicationRequest
 F:HealthKit.HKMetricPrefix.Femto
-F:HealthKit.HKPhysicalEffortEstimationType.ActivityLookup
-F:HealthKit.HKPhysicalEffortEstimationType.DeviceSensed
 F:HealthKit.HKPrismBase.Down
 F:HealthKit.HKPrismBase.In
 F:HealthKit.HKPrismBase.None
@@ -55848,7 +55846,6 @@ T:HealthKit.HKMedicationDoseEvent
 T:HealthKit.HKMedicationDoseEventType
 T:HealthKit.HKObserverQueryDescriptorUpdateHandler
 T:HealthKit.HKPhq9Assessment
-T:HealthKit.HKPhysicalEffortEstimationType
 T:HealthKit.HKPrescriptionType
 T:HealthKit.HKPrismBase
 T:HealthKit.HKQuantitySeriesSampleQueryQuantityHandler

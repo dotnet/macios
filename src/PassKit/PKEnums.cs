@@ -441,11 +441,15 @@ namespace PassKit {
 		Failed,
 	}
 
+	/// <summary>Enumerates the errors that can occur with a vehicle connection.</summary>
 	[iOS (16, 0), NoTV, MacCatalyst (16, 0)]
 	[Native]
 	public enum PKVehicleConnectionErrorCode : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 0,
+		/// <summary>The session couldn't be started.</summary>
 		SessionUnableToStart,
+		/// <summary>The session isn't active.</summary>
 		SessionNotActive,
 	}
 

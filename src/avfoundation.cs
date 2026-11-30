@@ -2987,17 +2987,22 @@ namespace AVFoundation {
 	/// <summary>The delegate for <see cref="AVFoundation.AVAudioSession.RequestRecordPermission(AVFoundation.AVPermissionGranted)" />.</summary>
 	delegate void AVPermissionGranted (bool granted);
 
+	/// <summary>Enumerates the reasons an audio session was interrupted.</summary>
 	[iOS (14, 5), TV (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Native]
 	public enum AVAudioSessionInterruptionReason : ulong {
+		/// <summary>The interruption was caused by another audio session.</summary>
 		Default = 0,
+		/// <summary>The app was suspended by the system. This reason is no longer reported.</summary>
 		[Deprecated (PlatformName.MacCatalyst, 16, 0, message: "Not reported anymore.")]
 		[Deprecated (PlatformName.iOS, 16, 0, message: "Not reported anymore.")]
 		[Deprecated (PlatformName.TvOS, 16, 0, message: "Not reported anymore.")]
 		[Deprecated (PlatformName.MacOSX, 11, 3, message: "Not reported anymore.")]
 		AppWasSuspended = 1,
+		/// <summary>The built-in microphone was muted.</summary>
 		BuiltInMicMuted = 2,
+		/// <summary>The audio route was disconnected.</summary>
 		// visionOS only // WasBackgrounded = 3,
 		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0), NoMac]
 		RouteDisconnected = 4,

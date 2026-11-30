@@ -802,10 +802,6 @@ F:AVFoundation.AVAudioSessionCategoryOptions.FarFieldInput
 F:AVFoundation.AVAudioSessionCategoryOptions.OverrideMutedMicrophoneInterruption
 F:AVFoundation.AVAudioSessionErrorCode.ExpiredSession
 F:AVFoundation.AVAudioSessionErrorCode.SessionNotActive
-F:AVFoundation.AVAudioSessionInterruptionReason.AppWasSuspended
-F:AVFoundation.AVAudioSessionInterruptionReason.BuiltInMicMuted
-F:AVFoundation.AVAudioSessionInterruptionReason.Default
-F:AVFoundation.AVAudioSessionInterruptionReason.RouteDisconnected
 F:AVFoundation.AVAudioSessionMicrophoneInjectionMode.None
 F:AVFoundation.AVAudioSessionMicrophoneInjectionMode.SpokenAudio
 F:AVFoundation.AVAudioSessionMode.Default
@@ -54103,7 +54099,6 @@ T:AVFoundation.AVAudioSequencerUserCallback
 T:AVFoundation.AVAudioSessionCapability
 T:AVFoundation.AVAudioSessionDeactivationOptions
 T:AVFoundation.AVAudioSessionDeactivationSource
-T:AVFoundation.AVAudioSessionInterruptionReason
 T:AVFoundation.AVAudioSessionIOType
 T:AVFoundation.AVAudioSessionMicrophoneInjectionMode
 T:AVFoundation.AVAudioSessionMode

@@ -6030,11 +6030,6 @@ F:TVServices.TVTopShelfItemImageTraits.Scale2x
 F:TVServices.TVTopShelfSectionedItemImageShape.Hdtv
 F:TVServices.TVTopShelfSectionedItemImageShape.Poster
 F:TVServices.TVTopShelfSectionedItemImageShape.Square
-F:UIKit.NSTextLayoutFragmentEnumerationOptions.EnsuresExtraLineFragment
-F:UIKit.NSTextLayoutFragmentEnumerationOptions.EnsuresLayout
-F:UIKit.NSTextLayoutFragmentEnumerationOptions.EstimatesSize
-F:UIKit.NSTextLayoutFragmentEnumerationOptions.None
-F:UIKit.NSTextLayoutFragmentEnumerationOptions.Reverse
 F:UIKit.NSTextLayoutFragmentState.CalculatedUsageBounds
 F:UIKit.NSTextLayoutFragmentState.EstimatedUsageBounds
 F:UIKit.NSTextLayoutFragmentState.LayoutAvailable
@@ -58555,7 +58550,6 @@ T:UIKit.NSTextContentManager
 T:UIKit.NSTextContentStorage
 T:UIKit.NSTextElement
 T:UIKit.NSTextLayoutFragment
-T:UIKit.NSTextLayoutFragmentEnumerationOptions
 T:UIKit.NSTextLayoutFragmentState
 T:UIKit.NSTextLayoutManager
 T:UIKit.NSTextLayoutManagerEnumerateRenderingAttributesDelegate

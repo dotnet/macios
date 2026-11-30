@@ -2092,60 +2092,79 @@ namespace Metal {
 		Internal = 2,
 	}
 
+	/// <summary>Enumerates the names of the counters and counter sets that are commonly available on Metal devices.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	public enum MTLCommonCounter {
+		/// <summary>The GPU timestamp.</summary>
 		[Field ("MTLCommonCounterTimestamp")]
 		Timestamp,
 
+		/// <summary>The number of patches processed by the tessellator.</summary>
 		[Field ("MTLCommonCounterTessellationInputPatches")]
 		TessellationInputPatches,
 
+		/// <summary>The number of times the vertex function is invoked.</summary>
 		[Field ("MTLCommonCounterVertexInvocations")]
 		VertexInvocations,
 
+		/// <summary>The number of times the post-tessellation vertex function is invoked.</summary>
 		[Field ("MTLCommonCounterPostTessellationVertexInvocations")]
 		PostTessellationVertexInvocations,
 
+		/// <summary>The number of primitives sent to the clipper.</summary>
 		[Field ("MTLCommonCounterClipperInvocations")]
 		ClipperInvocations,
 
+		/// <summary>The number of primitives the clipper outputs.</summary>
 		[Field ("MTLCommonCounterClipperPrimitivesOut")]
 		ClipperPrimitivesOut,
 
+		/// <summary>The number of times the fragment function is invoked.</summary>
 		[Field ("MTLCommonCounterFragmentInvocations")]
 		FragmentInvocations,
 
+		/// <summary>The number of fragments that pass the depth and stencil tests.</summary>
 		[Field ("MTLCommonCounterFragmentsPassed")]
 		FragmentsPassed,
 
+		/// <summary>The number of times the compute kernel is invoked.</summary>
 		[Field ("MTLCommonCounterComputeKernelInvocations")]
 		ComputeKernelInvocations,
 
+		/// <summary>The total number of GPU cycles.</summary>
 		[Field ("MTLCommonCounterTotalCycles")]
 		TotalCycles,
 
+		/// <summary>The number of GPU cycles spent in vertex shading.</summary>
 		[Field ("MTLCommonCounterVertexCycles")]
 		VertexCycles,
 
+		/// <summary>The number of GPU cycles spent in tessellation.</summary>
 		[Field ("MTLCommonCounterTessellationCycles")]
 		TessellationCycles,
 
+		/// <summary>The number of GPU cycles spent in post-tessellation vertex shading.</summary>
 		[Field ("MTLCommonCounterPostTessellationVertexCycles")]
 		PostTessellationVertexCycles,
 
+		/// <summary>The number of GPU cycles spent in fragment shading.</summary>
 		[Field ("MTLCommonCounterFragmentCycles")]
 		FragmentCycles,
 
+		/// <summary>The number of GPU cycles spent writing to render targets.</summary>
 		[Field ("MTLCommonCounterRenderTargetWriteCycles")]
 		RenderTargetWriteCycles,
 
+		/// <summary>The counter set that contains timestamp counters.</summary>
 		[Field ("MTLCommonCounterSetTimestamp")]
 		SetTimestamp,
 
+		/// <summary>The counter set that contains stage utilization counters.</summary>
 		[Field ("MTLCommonCounterSetStageUtilization")]
 		SetStageUtilization,
 
+		/// <summary>The counter set that contains statistic counters.</summary>
 		[Field ("MTLCommonCounterSetStatistic")]
 		SetStatistic,
 	}

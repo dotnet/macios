@@ -922,12 +922,17 @@ namespace PencilKit {
 		Opacity = 1 << 1,
 	}
 
+	/// <summary>Enumerates the visibility of a tool picker.</summary>
 	[iOS (26, 0), NoMac, MacCatalyst (26, 0)]
 	[Native]
 	public enum PKToolPickerVisibility : long {
+		/// <summary>The tool picker inherits its visibility from its context.</summary>
 		Inherited,
+		/// <summary>The tool picker is inactive.</summary>
 		Inactive,
+		/// <summary>The tool picker is hidden.</summary>
 		Hidden,
+		/// <summary>The tool picker is visible.</summary>
 		Visible,
 	}
 

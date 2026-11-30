@@ -4403,10 +4403,6 @@ F:PdfKit.PdfAccessPermissions.LowQualityPrinting
 F:PdfKit.PdfSelectionGranularity.Character
 F:PdfKit.PdfSelectionGranularity.Line
 F:PdfKit.PdfSelectionGranularity.Word
-F:PencilKit.PKToolPickerVisibility.Hidden
-F:PencilKit.PKToolPickerVisibility.Inactive
-F:PencilKit.PKToolPickerVisibility.Inherited
-F:PencilKit.PKToolPickerVisibility.Visible
 F:Phase.PhaseAssetError.AlreadyExists
 F:Phase.PhaseAssetError.BadParameters
 F:Phase.PhaseAssetError.FailedToLoad
@@ -56591,7 +56587,6 @@ T:PencilKit.PKToolPickerItem
 T:PencilKit.PKToolPickerLassoItem
 T:PencilKit.PKToolPickerRulerItem
 T:PencilKit.PKToolPickerScribbleItem
-T:PencilKit.PKToolPickerVisibility
 T:PencilKit.UIResponder_PKResponderState
 T:Phase.PhaseAmbientMixerDefinition
 T:Phase.PhaseAsset

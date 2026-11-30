@@ -3869,124 +3869,176 @@ namespace UIKit {
 		CameraCaptureAccessory,
 	}
 
+	/// <summary>Enumerates the identifiers of the standard menus.</summary>
 	[MacCatalyst (13, 1)]
 	public enum UIMenuIdentifier {
+		/// <summary>No menu.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
+		/// <summary>The application menu.</summary>
 		[Field ("UIMenuApplication")]
 		Application,
+		/// <summary>The File menu.</summary>
 		[Field ("UIMenuFile")]
 		File,
+		/// <summary>The Edit menu.</summary>
 		[Field ("UIMenuEdit")]
 		Edit,
+		/// <summary>The View menu.</summary>
 		[Field ("UIMenuView")]
 		View,
+		/// <summary>The Window menu.</summary>
 		[Field ("UIMenuWindow")]
 		Window,
+		/// <summary>The Help menu.</summary>
 		[Field ("UIMenuHelp")]
 		Help,
+		/// <summary>The About menu.</summary>
 		[Field ("UIMenuAbout")]
 		About,
+		/// <summary>The Preferences menu.</summary>
 		[Field ("UIMenuPreferences")]
 		Preferences,
+		/// <summary>The Services menu.</summary>
 		[Field ("UIMenuServices")]
 		Services,
+		/// <summary>The menu that hides the app.</summary>
 		[Field ("UIMenuHide")]
 		Hide,
+		/// <summary>The menu that quits the app.</summary>
 		[Field ("UIMenuQuit")]
 		Quit,
+		/// <summary>The menu that creates a new scene. This value is deprecated, use <see cref="UIMenuIdentifier.NewItem"/> instead.</summary>
 		[Deprecated (PlatformName.iOS, 26, 0, message: "Use 'UIMenuNewItem' instead.")]
 		[Deprecated (PlatformName.TvOS, 26, 0, message: "Use 'UIMenuNewItem' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 26, 0, message: "Use 'UIMenuNewItem' instead.")]
 		[Field ("UIMenuNewScene")]
 		NewScene,
+		/// <summary>The menu that closes the window.</summary>
 		[Field ("UIMenuClose")]
 		Close,
+		/// <summary>The Print menu.</summary>
 		[Field ("UIMenuPrint")]
 		Print,
+		/// <summary>The menu with the undo and redo commands.</summary>
 		[Field ("UIMenuUndoRedo")]
 		UndoRedo,
+		/// <summary>The menu with the standard edit commands.</summary>
 		[Field ("UIMenuStandardEdit")]
 		StandardEdit,
+		/// <summary>The Find menu.</summary>
 		[Field ("UIMenuFind")]
 		Find,
+		/// <summary>The Replace menu.</summary>
 		[Field ("UIMenuReplace")]
 		Replace,
+		/// <summary>The Share menu.</summary>
 		[Field ("UIMenuShare")]
 		Share,
+		/// <summary>The menu with the text style commands.</summary>
 		[Field ("UIMenuTextStyle")]
 		TextStyle,
+		/// <summary>The Spelling menu.</summary>
 		[Field ("UIMenuSpelling")]
 		Spelling,
+		/// <summary>The menu with the spelling panel commands.</summary>
 		[Field ("UIMenuSpellingPanel")]
 		SpellingPanel,
+		/// <summary>The menu with the spelling options.</summary>
 		[Field ("UIMenuSpellingOptions")]
 		SpellingOptions,
+		/// <summary>The Substitutions menu.</summary>
 		[Field ("UIMenuSubstitutions")]
 		Substitutions,
+		/// <summary>The menu with the substitutions panel commands.</summary>
 		[Field ("UIMenuSubstitutionsPanel")]
 		SubstitutionsPanel,
+		/// <summary>The menu with the substitution options.</summary>
 		[Field ("UIMenuSubstitutionOptions")]
 		SubstitutionOptions,
+		/// <summary>The Transformations menu.</summary>
 		[Field ("UIMenuTransformations")]
 		Transformations,
+		/// <summary>The Speech menu.</summary>
 		[Field ("UIMenuSpeech")]
 		Speech,
+		/// <summary>The Lookup menu.</summary>
 		[Field ("UIMenuLookup")]
 		Lookup,
+		/// <summary>The Learn menu.</summary>
 		[Field ("UIMenuLearn")]
 		Learn,
+		/// <summary>The Format menu.</summary>
 		[Field ("UIMenuFormat")]
 		Format,
+		/// <summary>The Font menu.</summary>
 		[Field ("UIMenuFont")]
 		Font,
+		/// <summary>The menu with the text size commands.</summary>
 		[Field ("UIMenuTextSize")]
 		TextSize,
+		/// <summary>The menu with the text color commands.</summary>
 		[Field ("UIMenuTextColor")]
 		TextColor,
+		/// <summary>The menu with the commands to copy and paste text styles.</summary>
 		[Field ("UIMenuTextStylePasteboard")]
 		TextStylePasteboard,
+		/// <summary>The Text menu.</summary>
 		[Field ("UIMenuText")]
 		Text,
+		/// <summary>The menu with the writing direction commands.</summary>
 		[Field ("UIMenuWritingDirection")]
 		WritingDirection,
+		/// <summary>The menu with the text alignment commands.</summary>
 		[Field ("UIMenuAlignment")]
 		Alignment,
+		/// <summary>The Toolbar menu.</summary>
 		[Field ("UIMenuToolbar")]
 		Toolbar,
+		/// <summary>The Sidebar menu.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		[Field ("UIMenuSidebar")]
 		Sidebar,
+		/// <summary>The menu with the full screen commands.</summary>
 		[Field ("UIMenuFullscreen")]
 		Fullscreen,
+		/// <summary>The menu with the minimize and zoom commands.</summary>
 		[Field ("UIMenuMinimizeAndZoom")]
 		MinimizeAndZoom,
+		/// <summary>The menu that brings all windows to the front.</summary>
 		[Field ("UIMenuBringAllToFront")]
 		BringAllToFront,
+		/// <summary>The root menu.</summary>
 		[Field ("UIMenuRoot")]
 		Root,
 
+		/// <summary>The Open Recent menu.</summary>
 		[iOS (14, 0), TV (14, 0)]
 		[MacCatalyst (14, 0)]
 		[Field ("UIMenuOpenRecent")]
 		OpenRecent,
 
+		/// <summary>The Document menu.</summary>
 		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 		[Field ("UIMenuDocument")]
 		Document,
 
+		/// <summary>The AutoFill menu.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("UIMenuAutoFill")]
 		AutoFill,
+		/// <summary>The Open menu.</summary>
 		[TV (18, 1), iOS (18, 1), MacCatalyst (18, 1)]
 		[Field ("UIMenuOpen")]
 		Open,
 
+		/// <summary>The menu with the find panel commands.</summary>
 		[TV (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 		[Field ("UIMenuFindPanel")]
 		FindPanel,
 
+		/// <summary>The menu that creates a new item.</summary>
 		[TV (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 		[Field ("UIMenuNewItem")]
 		NewItem,

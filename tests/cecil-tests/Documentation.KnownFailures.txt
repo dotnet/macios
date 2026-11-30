@@ -4529,8 +4529,6 @@ F:OSLog.OSLogMessageComponentArgumentCategory.String
 F:OSLog.OSLogMessageComponentArgumentCategory.UInt64
 F:OSLog.OSLogMessageComponentArgumentCategory.Undefined
 F:OSLog.OSLogStoreScope.CurrentProcessIdentifier
-F:PassKit.PKIssuerProvisioningExtensionAuthorizationResult.Authorized
-F:PassKit.PKIssuerProvisioningExtensionAuthorizationResult.Canceled
 F:PassKit.PKMerchantCapability.InstantFundsOut
 F:PassKit.PKPassLibraryAuthorizationStatus.Authorized
 F:PassKit.PKPassLibraryAuthorizationStatus.Denied
@@ -56810,7 +56808,6 @@ T:PassKit.PKIdentityPhotoIdDescriptor
 T:PassKit.PKIdentityRequest
 T:PassKit.PKInformationRequestCompletionBlock
 T:PassKit.PKInstantFundsOutFeeSummaryItem
-T:PassKit.PKIssuerProvisioningExtensionAuthorizationResult
 T:PassKit.PKIssuerProvisioningExtensionHandler
 T:PassKit.PKIssuerProvisioningExtensionPassEntry
 T:PassKit.PKIssuerProvisioningExtensionPaymentPassEntry

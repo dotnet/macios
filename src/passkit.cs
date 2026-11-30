@@ -2919,12 +2919,15 @@ namespace PassKit {
 		SigningCertificate,
 	}
 
+	/// <summary>Enumerates the results of authorization in an issuer provisioning extension.</summary>
 	[NoTV, NoMac]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum PKIssuerProvisioningExtensionAuthorizationResult : long {
+		/// <summary>The user canceled authorization.</summary>
 		Canceled,
+		/// <summary>The user was authorized.</summary>
 		Authorized,
 	}
 

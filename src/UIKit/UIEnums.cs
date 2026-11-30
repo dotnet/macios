@@ -4383,12 +4383,16 @@ namespace UIKit {
 		WhenNotEditing,
 	}
 
+	/// <summary>Enumerates the styles of an outline disclosure accessory.</summary>
 	[NoTV, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum UICellAccessoryOutlineDisclosureStyle : long {
+		/// <summary>The system picks the style.</summary>
 		Automatic,
+		/// <summary>The accessory is shown as a header.</summary>
 		Header,
+		/// <summary>The accessory is shown as a cell.</summary>
 		Cell,
 	}
 

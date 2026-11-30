@@ -6051,9 +6051,6 @@ F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterial
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialDark
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialLight
 F:UIKit.UIButtonType.Close
-F:UIKit.UICellAccessoryOutlineDisclosureStyle.Automatic
-F:UIKit.UICellAccessoryOutlineDisclosureStyle.Cell
-F:UIKit.UICellAccessoryOutlineDisclosureStyle.Header
 F:UIKit.UICellAccessoryPlacement.Leading
 F:UIKit.UICellAccessoryPlacement.Trailing
 F:UIKit.UICellConfigurationDragState.Dragging
@@ -58466,7 +58463,6 @@ T:UIKit.UICellAccessoryInsert
 T:UIKit.UICellAccessoryLabel
 T:UIKit.UICellAccessoryMultiselect
 T:UIKit.UICellAccessoryOutlineDisclosure
-T:UIKit.UICellAccessoryOutlineDisclosureStyle
 T:UIKit.UICellAccessoryPlacement
 T:UIKit.UICellAccessoryPopUpMenu
 T:UIKit.UICellAccessoryPosition

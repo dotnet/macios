@@ -4437,48 +4437,60 @@ namespace AVFoundation {
 		MultiRoute,
 	}
 
+	/// <summary>Enumerates the modes of an audio session, which customize it for a specific kind of app.</summary>
 	[NoMac] // Apple's documentation says the enum is available on macOS, but none of the individual values are, so just don't expose the enum on macOS.
 	enum AVAudioSessionMode {
+		/// <summary>The default mode.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAudioSessionModeDefault")]
 		Default,
 
+		/// <summary>Mode for voice over IP (VoIP) apps.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAudioSessionModeVoiceChat")]
 		VoiceChat,
 
+		/// <summary>Mode for apps that record video.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAudioSessionModeVideoRecording")]
 		VideoRecording,
 
+		/// <summary>Mode for apps that perform audio measurement, with minimal system-supplied signal processing.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAudioSessionModeMeasurement")]
 		Measurement,
 
+		/// <summary>Mode for game apps that have voice chat. Normally set by Game Kit.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAudioSessionModeGameChat")]
 		GameChat,
 
+		/// <summary>Mode for apps that play movies.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAudioSessionModeMoviePlayback")]
 		MoviePlayback,
 
+		/// <summary>Mode for video chat apps.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAudioSessionModeVideoChat")]
 		VideoChat,
 
+		/// <summary>Mode for apps that play spoken audio, such as podcasts or audiobooks.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAudioSessionModeSpokenAudio")]
 		SpokenAudio,
 
+		/// <summary>Mode for apps that play short voice prompts, such as navigation instructions.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAudioSessionModeVoicePrompt")]
 		VoicePrompt,
 
+		/// <summary>Mode for apps that play short form video.</summary>
 		[MacCatalyst (26, 0), NoTV, NoMac, iOS (26, 0)]
 		[Field ("AVAudioSessionModeShortFormVideo")]
 		ShortFormVideo,
 
+		/// <summary>Mode for apps that use two different audio routes at the same time.</summary>
 		[MacCatalyst (26, 2), NoTV, NoMac, iOS (26, 2)]
 		[Field ("AVAudioSessionModeDualRoute")]
 		DualRoute,

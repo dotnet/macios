@@ -2710,10 +2710,6 @@ F:Foundation.NSRegularExpressionOptions.UseUnixLineSeparators
 F:Foundation.NSStringDrawingOptions.OptionsResolvesNaturalAlignmentWithBaseWritingDirection
 F:Foundation.NSUrlBookmarkCreationOptions.CreationWithoutImplicitSecurityScope
 F:Foundation.NSUrlBookmarkResolutionOptions.WithoutImplicitStartAccessing
-F:Foundation.NSUrlErrorNetworkUnavailableReason.Cellular
-F:Foundation.NSUrlErrorNetworkUnavailableReason.Constrained
-F:Foundation.NSUrlErrorNetworkUnavailableReason.Expensive
-F:Foundation.NSUrlErrorNetworkUnavailableReason.UltraConstrained
 F:Foundation.NSUrlRequestNetworkServiceType.AVStreaming
 F:Foundation.NSUrlRequestNetworkServiceType.ResponsiveAV
 F:Foundation.NSUrlSessionConfiguration.SessionConfigurationType.Background
@@ -55186,7 +55182,6 @@ T:Foundation.NSUrlConnection
 T:Foundation.NSUrlCredential
 T:Foundation.NSUrlCredentialStorage
 T:Foundation.NSUrlDownload
-T:Foundation.NSUrlErrorNetworkUnavailableReason
 T:Foundation.NSUrlProtectionSpace
 T:Foundation.NSUrlProtocol
 T:Foundation.NSUrlQueryItem

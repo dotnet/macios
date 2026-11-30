@@ -22858,12 +22858,17 @@ namespace Foundation {
 		void DidClose (NSUrlSession session, NSUrlSessionWebSocketTask webSocketTask, NSUrlSessionWebSocketCloseCode closeCode, [NullAllowed] NSData reason);
 	}
 
+	/// <summary>Enumerates why the network is unavailable for a URL request.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NSUrlErrorNetworkUnavailableReason : long {
+		/// <summary>The request isn't allowed to use the cellular network.</summary>
 		Cellular = 0,
+		/// <summary>The request isn't allowed to use an expensive network.</summary>
 		Expensive = 1,
+		/// <summary>The request isn't allowed to use a network in Low Data Mode.</summary>
 		Constrained = 2,
+		/// <summary>The request isn't allowed to use an ultra-constrained network.</summary>
 		[TV (26, 1), Mac (26, 1), iOS (26, 1)]
 		UltraConstrained = 3,
 	}

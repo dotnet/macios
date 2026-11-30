@@ -6033,10 +6033,6 @@ F:TVServices.TVTopShelfSectionedItemImageShape.Square
 F:UIKit.UIAccessibilityContainerType.SemanticGroup
 F:UIKit.UIActivityIndicatorViewStyle.Large
 F:UIKit.UIActivityIndicatorViewStyle.Medium
-F:UIKit.UIAxis.Both
-F:UIKit.UIAxis.Horizontal
-F:UIKit.UIAxis.Neither
-F:UIKit.UIAxis.Vertical
 F:UIKit.UIBandSelectionInteractionState.Began
 F:UIKit.UIBandSelectionInteractionState.Ended
 F:UIKit.UIBandSelectionInteractionState.Possible
@@ -58484,7 +58480,6 @@ T:UIKit.UIArrangement
 T:UIKit.UIArrangementViewController
 T:UIKit.UIArrangementViewState
 T:UIKit.UIAttachmentBehavior
-T:UIKit.UIAxis
 T:UIKit.UIBackgroundConfiguration
 T:UIKit.UIBackgroundExtensionView
 T:UIKit.UIBandSelectionInteraction

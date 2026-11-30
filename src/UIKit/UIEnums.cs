@@ -4314,13 +4314,18 @@ namespace UIKit {
 		Secondary = 1L << 1,
 	}
 
+	/// <summary>Enumerates the axes along which a layout or interaction can happen.</summary>
 	[Flags, TV (13, 4), iOS (13, 4)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIAxis : ulong {
+		/// <summary>Neither axis.</summary>
 		Neither = 0uL,
+		/// <summary>The horizontal axis.</summary>
 		Horizontal = 1uL << 0,
+		/// <summary>The vertical axis.</summary>
 		Vertical = 1uL << 1,
+		/// <summary>Both the horizontal and the vertical axis.</summary>
 		Both = (Horizontal | Vertical),
 	}
 

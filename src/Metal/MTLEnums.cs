@@ -2935,14 +2935,18 @@ namespace Metal {
 		NotSupported = 1,
 	}
 
+	/// <summary>Enumerates the errors that can occur when creating a tensor.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	[ErrorDomain ("MTLTensorDomain")]
 	[UnsupportedSimulator ("ios")]
 	[UnsupportedSimulator ("tvos")]
 	public enum MTLTensorError : long {
+		/// <summary>No error occurred.</summary>
 		None = 0,
+		/// <summary>An internal error occurred.</summary>
 		InternalError = 1,
+		/// <summary>The tensor descriptor is invalid.</summary>
 		InvalidDescriptor = 2,
 	}
 

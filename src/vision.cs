@@ -643,9 +643,11 @@ namespace Vision {
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to generate person segmentation masks.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	enum VNGeneratePersonSegmentationRequestRevision : ulong {
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 

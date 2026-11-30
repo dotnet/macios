@@ -6874,7 +6874,6 @@ F:Vision.VNErrorCode.TuriCore
 F:Vision.VNErrorCode.UnsupportedComputeDevice
 F:Vision.VNErrorCode.UnsupportedComputeStage
 F:Vision.VNErrorCode.UnsupportedRequest
-F:Vision.VNGeneratePersonSegmentationRequestRevision.One
 F:Vision.VNHumanBodyPose3DObservationHeightEstimation.Measured
 F:Vision.VNHumanBodyPose3DObservationHeightEstimation.Reference
 F:Vision.VNHumanBodyPose3DObservationJointName.CenterHead
@@ -59023,7 +59022,6 @@ T:Vision.VNGenerateObjectnessBasedSaliencyImageRequest
 T:Vision.VNGenerateOpticalFlowRequest
 T:Vision.VNGeneratePersonInstanceMaskRequest
 T:Vision.VNGeneratePersonSegmentationRequest
-T:Vision.VNGeneratePersonSegmentationRequestRevision
 T:Vision.VNGeometryUtils
 T:Vision.VNHomographicImageRegistrationRequestRevision
 T:Vision.VNHumanBodyPose3DObservation

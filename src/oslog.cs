@@ -2,14 +2,21 @@ using CoreFoundation;
 
 namespace OSLog {
 
+	/// <summary>Enumerates the severity levels of a log entry.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	enum OSLogEntryLogLevel : long {
+		/// <summary>The level isn't defined.</summary>
 		Undefined,
+		/// <summary>A debugging message.</summary>
 		Debug,
+		/// <summary>An informational message.</summary>
 		Info,
+		/// <summary>A message about a normal but significant condition.</summary>
 		Notice,
+		/// <summary>An error message.</summary>
 		Error,
+		/// <summary>A message about a fault in the system or app.</summary>
 		Fault,
 	}
 

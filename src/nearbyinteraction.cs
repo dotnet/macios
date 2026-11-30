@@ -302,11 +302,11 @@ namespace NearbyInteraction {
 		BluetoothLowEnergy = 1,
 	}
 
+	/// <summary>Enumerates the coordinate systems of a DL-TDOA (downlink time difference of arrival) anchor.</summary>
 	[NoTV, NoMacCatalyst, NoMac, iOS (26, 0)]
 	[Native]
 	[NativeName ("NIDLTDOACoordinatesType")]
 	// DLTDOA = Down Link Time Difference of Arrival(DL-TDoA)
-	/// <summary>Enumerates the coordinate systems of a DL-TDOA (downlink time difference of arrival) anchor.</summary>
 	public enum NIDlTdoaCoordinatesType : long {
 		/// <summary>Geodetic coordinates (latitude, longitude and altitude).</summary>
 		Geodetic = 0,

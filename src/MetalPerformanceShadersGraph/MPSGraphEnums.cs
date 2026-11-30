@@ -34,12 +34,18 @@ namespace MetalPerformanceShadersGraph {
 		Dhwio = 10,
 	}
 
+	/// <summary>Enumerates how the padding of a convolution or pooling operation is determined.</summary>
 	[Native]
 	public enum MPSGraphPaddingStyle : ulong {
+		/// <summary>The padding values are given explicitly.</summary>
 		Explicit = 0,
+		/// <summary>No padding is added.</summary>
 		Valid = 1,
+		/// <summary>Padding is added so the output size matches the input size, divided by the stride.</summary>
 		Same = 2,
+		/// <summary>The padding values are given explicitly, with an offset.</summary>
 		ExplicitOffset = 3,
+		/// <summary>Like <see cref="MPSGraphPaddingStyle.Same" />, but any extra padding is added at the beginning (the ONNX SAME_LOWER behavior).</summary>
 		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
 		OnnxSameLower = 4,
 	}

@@ -749,11 +749,15 @@ namespace AuthenticationServices {
 		Email,
 	}
 
+	/// <summary>Enumerates whether a user is likely a real person.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum ASUserDetectionStatus : long {
+		/// <summary>The system doesn't support detecting this.</summary>
 		Unsupported,
+		/// <summary>The status is unknown.</summary>
 		Unknown,
+		/// <summary>The user is likely a real person.</summary>
 		LikelyReal,
 	}
 

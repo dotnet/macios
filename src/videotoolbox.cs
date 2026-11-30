@@ -3619,9 +3619,11 @@ namespace VideoToolbox {
 		Normal = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the super resolution scaler algorithm.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum VTSuperResolutionScalerConfigurationRevision : long {
+		/// <summary>The first revision.</summary>
 		Revision1 = 1,
 	}
 

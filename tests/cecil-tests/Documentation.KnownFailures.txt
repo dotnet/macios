@@ -3121,9 +3121,6 @@ F:GameKit.GKPeerConnectionState.ConnectedRelay
 F:GameKit.GKReleaseState.Prereleased
 F:GameKit.GKReleaseState.Released
 F:GameKit.GKReleaseState.Unknown
-F:HealthKit.HKAppleWalkingSteadinessClassification.Low
-F:HealthKit.HKAppleWalkingSteadinessClassification.Ok
-F:HealthKit.HKAppleWalkingSteadinessClassification.VeryLow
 F:HealthKit.HKAudiogramConductionType.Air
 F:HealthKit.HKAudiogramSensitivityTestSide.Left
 F:HealthKit.HKAudiogramSensitivityTestSide.Right
@@ -55922,7 +55919,6 @@ T:HealthKit.HKActivityMoveModeObject
 T:HealthKit.HKAnchoredObjectUpdateHandler
 T:HealthKit.HKAppleSleepingBreathingDisturbances
 T:HealthKit.HKAppleWalkingSteadiness
-T:HealthKit.HKAppleWalkingSteadinessClassification
 T:HealthKit.HKAttachment
 T:HealthKit.HKAttachmentStore
 T:HealthKit.HKAttachmentStoreCompletionHandler

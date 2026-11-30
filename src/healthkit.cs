@@ -123,12 +123,16 @@ namespace HealthKit {
 		SevenDayLimit = 1,
 	}
 
+	/// <summary>Enumerates the classifications of walking steadiness.</summary>
 	[iOS (15, 0)]
 	[MacCatalyst (15, 0)]
 	[Native]
 	public enum HKAppleWalkingSteadinessClassification : long {
+		/// <summary>Walking steadiness is OK.</summary>
 		Ok = 1,
+		/// <summary>Walking steadiness is low.</summary>
 		Low,
+		/// <summary>Walking steadiness is very low.</summary>
 		VeryLow,
 	}
 

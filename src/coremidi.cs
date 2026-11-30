@@ -231,12 +231,17 @@ namespace CoreMidi {
 		End = 0x03,
 	}
 
+	/// <summary>Enumerates the MIDI Capability Inquiry (MIDI-CI) categories a device supports.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDICICategoryOptions")]
 	public enum MidiCICategoryOptions : byte /* MIDIUInteger7 = typedef UInt8 MIDIUInteger7;   //! 7  bits usable; allowed values 0x0~0x7F */ {
+		/// <summary>The device supports protocol negotiation.</summary>
 		ProtocolNegotiation = (1 << 1),
+		/// <summary>The device supports profile configuration.</summary>
 		ProfileConfigurationSupported = (1 << 2),
+		/// <summary>The device supports property exchange.</summary>
 		PropertyExchangeSupported = (1 << 3),
+		/// <summary>The device supports process inquiry.</summary>
 		ProcessInquirySupported = (1 << 4),
 	}
 

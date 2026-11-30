@@ -1793,10 +1793,6 @@ F:CoreMedia.CMVideoCodecType.DolbyVisionHevc
 F:CoreMedia.CMVideoCodecType.HevcWithAlpha
 F:CoreMedia.CMVideoCodecType.JPEG_XL
 F:CoreMedia.CMVideoCodecType.VP9
-F:CoreMidi.MidiCICategoryOptions.ProcessInquirySupported
-F:CoreMidi.MidiCICategoryOptions.ProfileConfigurationSupported
-F:CoreMidi.MidiCICategoryOptions.PropertyExchangeSupported
-F:CoreMidi.MidiCICategoryOptions.ProtocolNegotiation
 F:CoreMidi.MidiCIDeviceType.LegacyMidi1
 F:CoreMidi.MidiCIDeviceType.Unknown
 F:CoreMidi.MidiCIDeviceType.UsbMidi
@@ -54701,7 +54697,6 @@ T:CoreMidi.Midi2DeviceInfo
 T:CoreMidi.Midi2DeviceManufacturer
 T:CoreMidi.Midi2DeviceRevisionLevel
 T:CoreMidi.MidiBluetoothDriver
-T:CoreMidi.MidiCICategoryOptions
 T:CoreMidi.MidiCIDevice
 T:CoreMidi.MidiCIDeviceInfo
 T:CoreMidi.MidiCIDeviceManager

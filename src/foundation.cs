@@ -1242,23 +1242,39 @@ namespace Foundation {
 		ListItemDelimiter,
 	}
 
+	/// <summary>Enumerates grammatical cases.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum NSGrammaticalCase : long {
+		/// <summary>The case isn't set.</summary>
 		NotSet = 0,
+		/// <summary>Nominative.</summary>
 		Nominative,
+		/// <summary>Accusative.</summary>
 		Accusative,
+		/// <summary>Dative.</summary>
 		Dative,
+		/// <summary>Genitive.</summary>
 		Genitive,
+		/// <summary>Prepositional.</summary>
 		Prepositional,
+		/// <summary>Ablative.</summary>
 		Ablative,
+		/// <summary>Adessive.</summary>
 		Adessive,
+		/// <summary>Allative.</summary>
 		Allative,
+		/// <summary>Elative.</summary>
 		Elative,
+		/// <summary>Illative.</summary>
 		Illative,
+		/// <summary>Essive.</summary>
 		Essive,
+		/// <summary>Inessive.</summary>
 		Inessive,
+		/// <summary>Locative.</summary>
 		Locative,
+		/// <summary>Translative.</summary>
 		Translative,
 	}
 

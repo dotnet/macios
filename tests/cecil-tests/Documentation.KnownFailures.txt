@@ -4209,9 +4209,6 @@ F:NaturalLanguage.NLTaggerAssetsResult.Available
 F:NaturalLanguage.NLTaggerAssetsResult.Error
 F:NaturalLanguage.NLTaggerAssetsResult.NotAvailable
 F:NaturalLanguage.NLTagScheme.SentimentScore
-F:NearbyInteraction.NIAlgorithmConvergenceStatus.Converged
-F:NearbyInteraction.NIAlgorithmConvergenceStatus.NotConverged
-F:NearbyInteraction.NIAlgorithmConvergenceStatus.Unknown
 F:NearbyInteraction.NIAlgorithmConvergenceStatusReason.InsufficientHorizontalSweep
 F:NearbyInteraction.NIAlgorithmConvergenceStatusReason.InsufficientLighting
 F:NearbyInteraction.NIAlgorithmConvergenceStatusReason.InsufficientMovement
@@ -56410,7 +56407,6 @@ T:NaturalLanguage.NLTaggerAssetsResult
 T:NaturalLanguage.NLVectorDictionary
 T:NaturalLanguage.TokenVectorEnumeratorHandler
 T:NearbyInteraction.NIAlgorithmConvergence
-T:NearbyInteraction.NIAlgorithmConvergenceStatus
 T:NearbyInteraction.NIAlgorithmConvergenceStatusReason
 T:NearbyInteraction.NIAlgorithmConvergenceStatusReasonValues
 T:NearbyInteraction.NIConfiguration

@@ -46,11 +46,15 @@ namespace NearbyInteraction {
 		PeerEnded,
 	}
 
+	/// <summary>Enumerates whether the nearby interaction algorithm has converged.</summary>
 	[iOS (16, 0), NoTV, MacCatalyst (16, 0)]
 	[Native]
 	public enum NIAlgorithmConvergenceStatus : long {
+		/// <summary>The convergence status is unknown.</summary>
 		Unknown,
+		/// <summary>The algorithm hasn't converged.</summary>
 		NotConverged,
+		/// <summary>The algorithm has converged.</summary>
 		Converged,
 	}
 

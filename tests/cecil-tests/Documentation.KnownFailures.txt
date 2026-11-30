@@ -52,8 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSPasteboardTypeTextFinderOptionKey.CaseInsensitiveKey
-F:AppKit.NSPasteboardTypeTextFinderOptionKey.MatchingTypeKey
 F:AppKit.NSPickerTouchBarItemControlRepresentation.Automatic
 F:AppKit.NSPickerTouchBarItemControlRepresentation.Collapsed
 F:AppKit.NSPickerTouchBarItemControlRepresentation.Expanded
@@ -53438,7 +53436,6 @@ T:AppKit.NSPanel
 T:AppKit.NSPanGestureRecognizer
 T:AppKit.NSPasteboard
 T:AppKit.NSPasteboardItem
-T:AppKit.NSPasteboardTypeTextFinderOptionKey
 T:AppKit.NSPathCell
 T:AppKit.NSPathComponentCell
 T:AppKit.NSPathControl

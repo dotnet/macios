@@ -14019,11 +14019,14 @@ namespace AppKit {
 		// NSRTFPboardType
 	}
 
+	/// <summary>Enumerates the keys used in the text finder options dictionary stored on a pasteboard.</summary>
 	[NoMacCatalyst]
 	enum NSPasteboardTypeTextFinderOptionKey {
+		/// <summary>The key for whether the search ignores case.</summary>
 		[Field ("NSTextFinderCaseInsensitiveKey")]
 		CaseInsensitiveKey,
 
+		/// <summary>The key for the kind of matching to use.</summary>
 		[Field ("NSTextFinderMatchingTypeKey")]
 		MatchingTypeKey,
 	}

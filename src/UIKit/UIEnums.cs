@@ -5063,12 +5063,17 @@ namespace UIKit {
 	}
 
 	// NSInteger -> NSTextTable.h
+	/// <summary>Enumerates the vertical alignments of content in a text block.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSTextBlockVerticalAlignment : long {
+		/// <summary>Aligns content with the top of the text block.</summary>
 		Top = 0,
+		/// <summary>Centers content vertically in the text block.</summary>
 		Middle = 1,
+		/// <summary>Aligns content with the bottom of the text block.</summary>
 		Bottom = 2,
+		/// <summary>Aligns content with the baseline of the text block.</summary>
 		Baseline = 3,
 	}
 

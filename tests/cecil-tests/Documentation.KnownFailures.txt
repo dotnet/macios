@@ -6030,10 +6030,6 @@ F:TVServices.TVTopShelfItemImageTraits.Scale2x
 F:TVServices.TVTopShelfSectionedItemImageShape.Hdtv
 F:TVServices.TVTopShelfSectionedItemImageShape.Poster
 F:TVServices.TVTopShelfSectionedItemImageShape.Square
-F:UIKit.NSTextBlockVerticalAlignment.Baseline
-F:UIKit.NSTextBlockVerticalAlignment.Bottom
-F:UIKit.NSTextBlockVerticalAlignment.Middle
-F:UIKit.NSTextBlockVerticalAlignment.Top
 F:UIKit.NSTextContentManagerEnumerationOptions.None
 F:UIKit.NSTextContentManagerEnumerationOptions.Reverse
 F:UIKit.NSTextHighlightColorScheme.Blue
@@ -58564,7 +58560,6 @@ T:UIKit.NSObject_UIAccessibilityTextNavigation
 T:UIKit.NSObject_UIAccessibilityTextOperations
 T:UIKit.NSTextAttachmentViewProvider
 T:UIKit.NSTextBlock
-T:UIKit.NSTextBlockVerticalAlignment
 T:UIKit.NSTextContentManager
 T:UIKit.NSTextContentManagerEnumerationOptions
 T:UIKit.NSTextContentStorage

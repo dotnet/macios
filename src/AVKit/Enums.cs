@@ -55,14 +55,19 @@ namespace AVKit {
 		External = 2,
 	}
 
+	/// <summary>Enumerates the states of the button of a route picker view.</summary>
 	[NoiOS]
 	[NoTV]
 	[NoMacCatalyst]
 	[Native]
 	public enum AVRoutePickerViewButtonState : long {
+		/// <summary>The normal state.</summary>
 		Normal,
+		/// <summary>The normal state, while the button is highlighted.</summary>
 		NormalHighlighted,
+		/// <summary>The active state, which means that a route other than the local device is in use.</summary>
 		Active,
+		/// <summary>The active state, while the button is highlighted.</summary>
 		ActiveHighlighted,
 	}
 

@@ -3747,13 +3747,6 @@ F:ImageIO.CGImagePropertyTgaCompression.None
 F:ImageIO.CGImagePropertyTgaCompression.Rle
 F:ImageKit.IKCameraDeviceViewDisplayMode.None
 F:ImageKit.IKScannerDeviceViewDisplayMode.None
-F:Intents.INAnswerCallIntentResponseCode.ContinueInApp
-F:Intents.INAnswerCallIntentResponseCode.Failure
-F:Intents.INAnswerCallIntentResponseCode.FailureRequiringAppLaunch
-F:Intents.INAnswerCallIntentResponseCode.InProgress
-F:Intents.INAnswerCallIntentResponseCode.Ready
-F:Intents.INAnswerCallIntentResponseCode.Success
-F:Intents.INAnswerCallIntentResponseCode.Unspecified
 F:Intents.INCallAudioRoute.BluetoothAudioRoute
 F:Intents.INCallAudioRoute.SpeakerphoneAudioRoute
 F:Intents.INCallAudioRoute.Unknown
@@ -56433,7 +56426,6 @@ T:Intents.INAirport
 T:Intents.INAirportGate
 T:Intents.INAnswerCallIntent
 T:Intents.INAnswerCallIntentResponse
-T:Intents.INAnswerCallIntentResponseCode
 T:Intents.INBoatReservation
 T:Intents.INBoatTrip
 T:Intents.INBooleanResolutionResult

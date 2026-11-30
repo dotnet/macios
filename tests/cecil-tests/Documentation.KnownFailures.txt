@@ -7025,8 +7025,6 @@ F:UserNotifications.UNNotificationPresentationOptions.List
 F:VideoSubscriberAccount.VSAccountProviderAuthenticationScheme.Api
 F:VideoSubscriberAccount.VSErrorCode.Rejected
 F:VideoSubscriberAccount.VSErrorCode.Unsupported
-F:VideoSubscriberAccount.VSOriginatingDeviceCategory.Mobile
-F:VideoSubscriberAccount.VSOriginatingDeviceCategory.Other
 F:VideoSubscriberAccount.VSUserAccountQueryOption.AllDevices
 F:VideoSubscriberAccount.VSUserAccountQueryOption.None
 F:VideoToolbox.HdrMetadataInsertionMode.Auto
@@ -59302,7 +59300,6 @@ T:VideoSubscriberAccount.VSAutoSignInToken
 T:VideoSubscriberAccount.VSAutoSignInTokenUpdateContext
 T:VideoSubscriberAccount.VSCheckAccessOptionKeys
 T:VideoSubscriberAccount.VSErrorInfo
-T:VideoSubscriberAccount.VSOriginatingDeviceCategory
 T:VideoSubscriberAccount.VSSubscription
 T:VideoSubscriberAccount.VSSubscriptionAccessLevel
 T:VideoSubscriberAccount.VSSubscriptionRegistrationCenter

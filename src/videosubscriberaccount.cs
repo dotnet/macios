@@ -95,10 +95,13 @@ namespace VideoSubscriberAccount {
 		Paid,
 	}
 
+	/// <summary>Enumerates the categories of the device that registered a user account.</summary>
 	[TV (16, 0), NoMacCatalyst, iOS (16, 0)]
 	[Native]
 	public enum VSOriginatingDeviceCategory : long {
+		/// <summary>The account was registered on a mobile device.</summary>
 		Mobile,
+		/// <summary>The account was registered on another kind of device.</summary>
 		Other,
 	}
 

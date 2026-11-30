@@ -1073,12 +1073,27 @@ namespace Xamarin.Tests {
 			var project_path = GetProjectPath (project, runtimeIdentifiers: runtimeIdentifiers, platform: platform, out var appPath);
 			Clean (project_path);
 			var properties = GetDefaultProperties (runtimeIdentifiers);
-			DotNet.AssertBuild (project_path, properties);
+			var rv = DotNet.AssertBuild (project_path, properties);
+			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_CompileSwiftSources", "Initial build");
 
 			if (CanExecute (platform, runtimeIdentifiers)) {
 				var appExecutable = GetNativeExecutable (platform, appPath);
 				ExecuteWithMagicWordAndAssert (platform, runtimeIdentifiers, appExecutable);
 			}
+
+			// Nothing changed, so the Swift code must not be compiled again.
+			rv = DotNet.AssertBuild (project_path, properties);
+			var allTargets = BinLog.GetAllTargets (rv.BinLogPath);
+			AssertTargetNotExecuted (allTargets, "_CompileSwiftSources", "Unchanged build");
+			AssertTargetNotExecuted (allTargets, "_LinkNativeExecutable", "Unchanged build");
+
+			// Changing a header that's only included from a bridging header must compile the Swift code again.
+			var header = Path.Combine (Path.GetDirectoryName (Path.GetDirectoryName (project_path))!, "OtherModule", "Values.h");
+			File.SetLastWriteTimeUtc (header, DateTime.UtcNow);
+			rv = DotNet.AssertBuild (project_path, properties);
+			allTargets = BinLog.GetAllTargets (rv.BinLogPath);
+			AssertTargetExecuted (allTargets, "_CompileSwiftSources", "Changed included header");
+			AssertTargetExecuted (allTargets, "_LinkNativeExecutable", "Changed included header");
 		}
 
 		[Test]

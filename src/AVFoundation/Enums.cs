@@ -2468,12 +2468,17 @@ namespace AVFoundation {
 		Ended = 1,
 	}
 
+	/// <summary>Enumerates the authorization statuses for using a Personal Voice.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum AVSpeechSynthesisPersonalVoiceAuthorizationStatus : ulong {
+		/// <summary>The user hasn't been asked yet.</summary>
 		NotDetermined,
+		/// <summary>The user denied access.</summary>
 		Denied,
+		/// <summary>Personal Voice isn't supported on this device.</summary>
 		Unsupported,
+		/// <summary>The user granted access.</summary>
 		Authorized,
 	}
 

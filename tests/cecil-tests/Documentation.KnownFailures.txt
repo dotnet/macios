@@ -3320,15 +3320,6 @@ F:LocalAuthentication.LAStatus.BiometryNotPaired
 F:LocalAuthentication.LAStatus.CompanionNotAvailable
 F:LocalAuthentication.LAStatus.InvalidDimension
 F:LocalAuthentication.LAStatus.WatchNotAvailable
-F:MailKit.MEMessageActionFlag.Blue
-F:MailKit.MEMessageActionFlag.DefaultColor
-F:MailKit.MEMessageActionFlag.Gray
-F:MailKit.MEMessageActionFlag.Green
-F:MailKit.MEMessageActionFlag.None
-F:MailKit.MEMessageActionFlag.Orange
-F:MailKit.MEMessageActionFlag.Purple
-F:MailKit.MEMessageActionFlag.Red
-F:MailKit.MEMessageActionFlag.Yellow
 F:MailKit.MEMessageActionMessageColor.Blue
 F:MailKit.MEMessageActionMessageColor.Gray
 F:MailKit.MEMessageActionMessageColor.Green
@@ -55421,7 +55412,6 @@ T:MailKit.MEExtensionViewController
 T:MailKit.MEMessage
 T:MailKit.MEMessageAction
 T:MailKit.MEMessageActionDecision
-T:MailKit.MEMessageActionFlag
 T:MailKit.MEMessageActionMessageColor
 T:MailKit.MEMessageEncodingResult
 T:MailKit.MEMessageEncryptionState

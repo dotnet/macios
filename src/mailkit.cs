@@ -91,17 +91,27 @@ namespace MailKit {
 		NSData RawData { get; }
 	}
 
+	/// <summary>Enumerates the flag colors that can be applied to a message.</summary>
 	[NoTV, NoMacCatalyst, NoiOS]
 	[Native]
 	public enum MEMessageActionFlag : long {
+		/// <summary>No flag.</summary>
 		None,
+		/// <summary>A flag with the default color.</summary>
 		DefaultColor,
+		/// <summary>A red flag.</summary>
 		Red,
+		/// <summary>An orange flag.</summary>
 		Orange,
+		/// <summary>A yellow flag.</summary>
 		Yellow,
+		/// <summary>A green flag.</summary>
 		Green,
+		/// <summary>A blue flag.</summary>
 		Blue,
+		/// <summary>A purple flag.</summary>
 		Purple,
+		/// <summary>A gray flag.</summary>
 		Gray,
 	}
 

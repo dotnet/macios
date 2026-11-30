@@ -4324,11 +4324,14 @@ namespace UIKit {
 		KeyboardZenkakuHankakuKanji = KeyboardLang5,
 	}
 
+	/// <summary>Enumerates the buttons of a pointing device.</summary>
 	[Flags, NoTV, iOS (13, 4)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIEventButtonMask : ulong {
+		/// <summary>The primary button.</summary>
 		Primary = 1L << 0,
+		/// <summary>The secondary button.</summary>
 		Secondary = 1L << 1,
 	}
 

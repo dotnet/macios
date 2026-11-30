@@ -6056,8 +6056,6 @@ F:UIKit.UIDataDetectorType.Money
 F:UIKit.UIDataDetectorType.PhysicalValue
 F:UIKit.UIDatePickerMode.YearAndMonth
 F:UIKit.UIDocumentBrowserErrorCode.NoLocationAvailable
-F:UIKit.UIEventButtonMask.Primary
-F:UIKit.UIEventButtonMask.Secondary
 F:UIKit.UIEventType.Hover
 F:UIKit.UIEventType.Scroll
 F:UIKit.UIEventType.Transform
@@ -58484,7 +58482,6 @@ T:UIKit.UIEditMenuInteraction
 T:UIKit.UIEvent
 T:UIKit.UIEventAttribution
 T:UIKit.UIEventAttributionView
-T:UIKit.UIEventButtonMask
 T:UIKit.UIEventButtonMaskExtensions
 T:UIKit.UIFieldBehavior
 T:UIKit.UIFieldCustomEvaluator

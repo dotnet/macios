@@ -6458,14 +6458,21 @@ namespace HealthKit {
 		NSSet<HKClinicalCoding> RelatedCodings { get; }
 	}
 
+	/// <summary>Enumerates the statuses of a logged medication dose.</summary>
 	[MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum HKMedicationDoseEventLogStatus : long {
+		/// <summary>The user hasn't interacted with the dose.</summary>
 		NotInteracted = 1,
+		/// <summary>The reminder notification wasn't sent.</summary>
 		NotificationNotSent,
+		/// <summary>The user snoozed the reminder.</summary>
 		Snoozed,
+		/// <summary>The user took the dose.</summary>
 		Taken,
+		/// <summary>The user skipped the dose.</summary>
 		Skipped,
+		/// <summary>The dose wasn't logged.</summary>
 		NotLogged,
 	}
 

@@ -3199,12 +3199,6 @@ F:HealthKit.HKFhirResourceType.Coverage
 F:HealthKit.HKFhirResourceType.DiagnosticReport
 F:HealthKit.HKFhirResourceType.DocumentReference
 F:HealthKit.HKFhirResourceType.MedicationRequest
-F:HealthKit.HKMedicationDoseEventLogStatus.NotificationNotSent
-F:HealthKit.HKMedicationDoseEventLogStatus.NotInteracted
-F:HealthKit.HKMedicationDoseEventLogStatus.NotLogged
-F:HealthKit.HKMedicationDoseEventLogStatus.Skipped
-F:HealthKit.HKMedicationDoseEventLogStatus.Snoozed
-F:HealthKit.HKMedicationDoseEventLogStatus.Taken
 F:HealthKit.HKMedicationDoseEventScheduleType.AsNeeded
 F:HealthKit.HKMedicationDoseEventScheduleType.Schedule
 F:HealthKit.HKMedicationGeneralForm.Capsule
@@ -55881,7 +55875,6 @@ T:HealthKit.HKLiveWorkoutBuilder
 T:HealthKit.HKLiveWorkoutDataSource
 T:HealthKit.HKMedicationConcept
 T:HealthKit.HKMedicationDoseEvent
-T:HealthKit.HKMedicationDoseEventLogStatus
 T:HealthKit.HKMedicationDoseEventScheduleType
 T:HealthKit.HKMedicationDoseEventType
 T:HealthKit.HKMedicationGeneralForm

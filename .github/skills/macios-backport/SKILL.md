@@ -74,7 +74,8 @@ files or cache PR metadata across runs.
 For a merged source PR, use its current REST `merge_commit_sha`:
 
 ```bash
-gh api "repos/dotnet/macios/pulls/$PR"
+repository=${REPOSITORY:-dotnet/macios}
+gh api "repos/$repository/pulls/$PR"
 ```
 
 Fetch that commit if it is not available locally. Cherry-pick the merged commit
@@ -151,16 +152,16 @@ conflicts. If intent cannot be established, ask rather than guess.
 
 For a merged PR, derive the subject and body from the merged commit, not the
 current PR title. For an explicitly requested unmerged PR, use its title and body.
-Strip a trailing ` (#NUMBER)` from a merged commit's subject, then apply this
-bracket-prefix cleanup exactly:
+Strip a trailing ` (#NUMBER)` from a merged commit's subject, then remove a
+leading release-branch prefix if present:
 
 ```bash
 SUBJECT=$(git log -1 --pretty=%s "$MERGED_SHA" | sed -e 's/ [\(]#[0-9]*[\)]$//')
-SUBJECT=$(printf '%s\n' "$SUBJECT" | sed 's/[[].*[]].*\([[].*[]]\)/\1/')
+SUBJECT=$(printf '%s\n' "$SUBJECT" | sed 's/^\[release\/[^]]*\][[:space:]]*//')
 printf '[%s] %s\n' "$TARGET_BRANCH" "$SUBJECT"
 ```
 
-For an unmerged PR, apply the second command to its title before formatting.
+For an unmerged PR, apply the release-prefix `sed` command to its title before formatting.
 `TARGET_BRANCH` is the final release branch, even for a stacked PR whose actual
 base is another backport branch. Do not add a backport suffix, source PR number,
 or issue-closing suffix to this generated title.

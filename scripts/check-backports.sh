@@ -108,11 +108,11 @@ fetch_sources ()
 
 fetch_backport_prs ()
 {
-	# A backport is always created after its source pull request, so stop
-	# paging once we're past the oldest labeled source pull request.
 	local cutoff
 	local cursor=""
 	local page_file="$temporary_directory/page.json"
+	local branch branches_file seen_branches_file next_branches_file default_branch=""
+	local parents_file="$temporary_directory/stack-parents.jsonl"
 
 	cutoff=$(jq -rs '[.[][].createdAt] | min // ""' "$temporary_directory"/sources-*.json)
 	: > "$temporary_directory/backports.jsonl"
@@ -135,6 +135,8 @@ fetch_backport_prs ()
 				}
 			' > "$page_file"
 
+		default_branch=$(jq -r '.data.repository.defaultBranchRef.name' "$page_file")
+
 		jq -c --arg net10 "$net10_branch" --arg net11 "$net11_branch" --arg cutoff "$cutoff" '
 			.data.repository as $repo |
 			$repo.pullRequests.nodes[] |
@@ -151,7 +153,67 @@ fetch_backport_prs ()
 		cursor=$(jq -r '.data.repository.pullRequests.pageInfo.endCursor' "$page_file")
 	done
 
-	jq -s '.' "$temporary_directory/backports.jsonl" > "$temporary_directory/backports.json"
+	branches_file="$temporary_directory/stack-branches.txt"
+	seen_branches_file="$temporary_directory/seen-stack-branches.txt"
+	next_branches_file="$temporary_directory/next-stack-branches.txt"
+	: > "$seen_branches_file"
+
+	jq -rs \
+		--arg default "$default_branch" \
+		--arg net10 "$net10_branch" \
+		--arg net11 "$net11_branch" \
+		'[.[] |
+			select((.body // "") | test("(?i)backport of (?:https://github\\.com/[^/\\s]+/[^/\\s]+/pull/)?#?[0-9]+")) |
+			.baseRefName |
+			select(. != $default and . != $net10 and . != $net11)
+		] | unique[]' \
+		"$temporary_directory/backports.jsonl" > "$branches_file"
+
+	# Resolve older stack parents by their head branch instead of paging through
+	# every pull request created before the oldest labeled source pull request.
+	while [[ -s $branches_file ]]; do
+		IFS= read -r branch < "$branches_file"
+		tail -n +2 "$branches_file" > "$next_branches_file"
+		mv "$next_branches_file" "$branches_file"
+
+		if grep -Fqx -- "$branch" "$seen_branches_file"; then
+			continue
+		fi
+		printf '%s\n' "$branch" >> "$seen_branches_file"
+
+		# shellcheck disable=SC2016 # GraphQL variables are not shell variables.
+		gh api graphql \
+			--paginate \
+			--slurp \
+			-F owner="${repository%/*}" \
+			-F name="${repository#*/}" \
+			-f headRefName="$branch" \
+			-f query='
+				query($owner: String!, $name: String!, $headRefName: String!, $endCursor: String) {
+					repository(owner: $owner, name: $name) {
+						pullRequests(first: 100, after: $endCursor, headRefName: $headRefName, states: [OPEN, CLOSED, MERGED]) {
+							nodes { number title url state body createdAt baseRefName headRefName headRepository { nameWithOwner } }
+							pageInfo { hasNextPage endCursor }
+						}
+					}
+				}
+			' |
+			jq -c --arg repository "$repository" '
+				[.[].data.repository.pullRequests.nodes[] |
+					select(.headRepository.nameWithOwner == $repository)
+				][]
+			' > "$parents_file"
+
+		jq -r \
+			--arg default "$default_branch" \
+			--arg net10 "$net10_branch" \
+			--arg net11 "$net11_branch" \
+			'select(.baseRefName != $default and .baseRefName != $net10 and .baseRefName != $net11) | .baseRefName' \
+			"$parents_file" >> "$branches_file"
+		cat "$parents_file" >> "$temporary_directory/backports.jsonl"
+	done
+
+	jq -s 'unique_by(.number)' "$temporary_directory/backports.jsonl" > "$temporary_directory/backports.json"
 }
 
 check_issue_labels ()
@@ -178,14 +240,14 @@ check_issue_labels ()
 							number url
 							closedByPullRequestsReferences(first: 25, includeClosedPrs: true) {
 								nodes {
-									number url
+									number url state
 									repository { nameWithOwner }
 									labels(first: 100) {
 										nodes { name }
-										pageInfo { hasNextPage }
+										labelsPageInfo: pageInfo { hasNextPage }
 									}
 								}
-								pageInfo { hasNextPage }
+								referencesPageInfo: pageInfo { hasNextPage }
 							}
 						}
 						pageInfo { hasNextPage endCursor }
@@ -210,11 +272,11 @@ check_issue_labels ()
 							issue(number: $number) {
 								closedByPullRequestsReferences(first: 100, after: $endCursor, includeClosedPrs: true) {
 									nodes {
-										number url
+										number url state
 										repository { nameWithOwner }
 										labels(first: 100) {
 											nodes { name }
-											pageInfo { hasNextPage }
+											labelsPageInfo: pageInfo { hasNextPage }
 										}
 									}
 									pageInfo { hasNextPage endCursor }
@@ -236,7 +298,7 @@ check_issue_labels ()
 					jq '[.[][] | .name]' > "$labels_file"
 			else
 				jq --argjson number "$pr_number" --arg repository "$pr_repository" '
-					.[] | select(.number == $number and .repository.nameWithOwner == $repository) |
+					.[] | select(.number == $number and .repository.nameWithOwner == $repository and .state != "CLOSED") |
 					[.labels.nodes[].name]
 				' "$pull_requests_file" > "$labels_file"
 			fi
@@ -250,11 +312,11 @@ check_issue_labels ()
 			fi
 		done < <(
 			jq -r --arg repository "$repository" '
-				.[] | select(.repository.nameWithOwner == $repository) |
-				[.number, .url, .repository.nameWithOwner, .labels.pageInfo.hasNextPage] | @tsv
+				.[] | select(.repository.nameWithOwner == $repository and .state != "CLOSED") |
+				[.number, .url, .repository.nameWithOwner, .labels.labelsPageInfo.hasNextPage] | @tsv
 			' "$pull_requests_file"
 		)
-	done < <(jq -r '.[] | [.number, .url, .closedByPullRequestsReferences.pageInfo.hasNextPage] | @tsv' "$issues_file")
+	done < <(jq -r '.[] | [.number, .url, .closedByPullRequestsReferences.referencesPageInfo.hasNextPage] | @tsv' "$issues_file")
 	if [[ $found_mismatch -ne 0 ]]; then
 		echo
 	fi
@@ -299,7 +361,11 @@ check_backports ()
 			def reaches_target($branch; $target; $heads; $visited):
 				if $branch == $target then true
 				elif $visited[$branch] then false
-				else any($heads[$branch][]?; reaches_target(.; $target; $heads; $visited + {($branch): true}))
+				else
+					($heads[$branch] // [] | unique) as $bases |
+					if ($bases | length) != 1 then false
+					else reaches_target($bases[0]; $target; $heads; $visited + {($branch): true})
+					end
 				end;
 
 			def index_backports($items; $field):

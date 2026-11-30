@@ -232,6 +232,16 @@ faster.
 If this value is not specified, the checks are kept in debug builds and removed
 in release builds.
 
+## ClangMaxDegreeOfParallelism
+
+The maximum number of `clang` processes to run in parallel per task. The default
+is half the number of processors, with a minimum of one.
+
+## ClangPath
+
+The full path to the `clang` tool used to compile native code. The default
+behavior is to use `xcrun clang`.
+
 ## CodesignAllocate
 
 The path to the `codesign_allocate` tool.
@@ -378,21 +388,6 @@ The default value is `true`.
 The full path to the `copySceneKitAssets` tool.
 
 The default behavior is to use `xcrun copySceneKitAssets`.
-
-## ClangPath
-
-The full path to the `clang` tool used to compile native code. The default
-behavior is to use `xcrun clang`.
-
-## CompileNativeCodeMaxDegreeOfParallelism
-
-The maximum number of `clang` processes to run in parallel per task. The default
-is half the number of processors, with a minimum of one.
-
-## CompileSceneKitAssetsMaxDegreeOfParallelism
-
-The maximum number of `copySceneKitAssets` processes to run in parallel per task.
-The default is half the number of processors, with a minimum of one.
 
 ## CoreMLCompilerPath
 
@@ -1756,6 +1751,11 @@ Example:
 ```shell
 $ dotnet run -p:WaitForExit=true
 ```
+
+## SceneKitMaxDegreeOfParallelism
+
+The maximum number of `copySceneKitAssets` processes to run in parallel per task.
+The default is half the number of processors, with a minimum of one.
 
 ## SdkIsDesktop
 

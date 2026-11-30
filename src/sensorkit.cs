@@ -341,12 +341,17 @@ namespace SensorKit {
 		Confused,
 	}
 
+	/// <summary>Enumerates the types of text input sessions.</summary>
 	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum SRTextInputSessionType : long {
+		/// <summary>Input using the system keyboard.</summary>
 		Keyboard = 1,
+		/// <summary>Input using a third-party keyboard.</summary>
 		ThirdPartyKeyboard,
+		/// <summary>Input using Apple Pencil.</summary>
 		Pencil,
+		/// <summary>Input using dictation.</summary>
 		Dictation,
 	}
 

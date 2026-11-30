@@ -5146,10 +5146,6 @@ F:Security.TlsProtocolVersion.Tls12
 F:Security.TlsProtocolVersion.Tls13
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:SensorKit.SRTextInputSessionType.Dictation
-F:SensorKit.SRTextInputSessionType.Keyboard
-F:SensorKit.SRTextInputSessionType.Pencil
-F:SensorKit.SRTextInputSessionType.ThirdPartyKeyboard
 F:SensorKit.SRWristLocation.Left
 F:SensorKit.SRWristLocation.Right
 F:SensorKit.SRWristTemperatureCondition.InMotion
@@ -57575,7 +57571,6 @@ T:SensorKit.SRSpeechExpression
 T:SensorKit.SRSpeechMetrics
 T:SensorKit.SRSupplementalCategory
 T:SensorKit.SRTextInputSession
-T:SensorKit.SRTextInputSessionType
 T:SensorKit.SRVisit
 T:SensorKit.SRWebUsage
 T:SensorKit.SRWristDetection

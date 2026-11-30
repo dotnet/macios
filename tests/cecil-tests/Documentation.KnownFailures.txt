@@ -5063,9 +5063,6 @@ F:TVMLKit.TVViewElementStyleType.Point
 F:TVMLKit.TVViewElementStyleType.String
 F:TVMLKit.TVViewElementStyleType.Transform
 F:TVMLKit.TVViewElementStyleType.Url
-F:TVServices.TVTopShelfSectionedItemImageShape.Hdtv
-F:TVServices.TVTopShelfSectionedItemImageShape.Poster
-F:TVServices.TVTopShelfSectionedItemImageShape.Square
 F:UIKit.NSAttributedStringDocumentType.DocFormat
 F:UIKit.NSAttributedStringDocumentType.Html
 F:UIKit.NSAttributedStringDocumentType.MacSimple
@@ -57197,7 +57194,6 @@ T:TVServices.TVTopShelfNamedAttribute
 T:TVServices.TVTopShelfObject
 T:TVServices.TVTopShelfSectionedContent
 T:TVServices.TVTopShelfSectionedItem
-T:TVServices.TVTopShelfSectionedItemImageShape
 T:TVServices.TVUserActivityType
 T:TVServices.TVUserManager
 T:TVUIKit.TVCaptionButtonView

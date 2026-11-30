@@ -351,10 +351,14 @@ namespace TVServices {
 		CGSize GetImageSize (TVTopShelfSectionedItemImageShape shape);
 	}
 
+	/// <summary>Enumerates the shapes of the images of items in a sectioned top shelf.</summary>
 	[Native]
 	public enum TVTopShelfSectionedItemImageShape : long {
+		/// <summary>A square shape.</summary>
 		Square,
+		/// <summary>A poster shape.</summary>
 		Poster,
+		/// <summary>A high-definition television shape.</summary>
 		Hdtv,
 	}
 

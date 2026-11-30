@@ -3189,9 +3189,6 @@ F:HealthKit.HKCategoryValueSleepAnalysis.AsleepREM
 F:HealthKit.HKCharacteristicTypeIdentifier.ActivityMoveMode
 F:HealthKit.HKClinicalTypeIdentifier.ClinicalNoteRecord
 F:HealthKit.HKClinicalTypeIdentifier.CoverageRecord
-F:HealthKit.HKDataTypeIdentifier.HeartbeatSeries
-F:HealthKit.HKDataTypeIdentifier.StateOfMind
-F:HealthKit.HKDataTypeIdentifier.UserAnnotatedMedicationConcept
 F:HealthKit.HKDevicePlacementSide.Central
 F:HealthKit.HKDevicePlacementSide.Left
 F:HealthKit.HKDevicePlacementSide.Right
@@ -55890,7 +55887,6 @@ T:HealthKit.HKClinicalCoding
 T:HealthKit.HKContactsLensSpecification
 T:HealthKit.HKContactsPrescription
 T:HealthKit.HKCumulativeQuantitySample
-T:HealthKit.HKDataTypeIdentifier
 T:HealthKit.HKDetailedCdaErrors
 T:HealthKit.HKDevicePlacementSide
 T:HealthKit.HKDiscreteQuantitySample

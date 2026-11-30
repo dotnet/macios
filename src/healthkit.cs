@@ -3399,15 +3399,19 @@ namespace HealthKit {
 		Food,
 	}
 
+	/// <summary>Enumerates the identifiers of some HealthKit data types.</summary>
 	[MacCatalyst (13, 1)]
 	enum HKDataTypeIdentifier {
+		/// <summary>The heartbeat series data type.</summary>
 		[Field ("HKDataTypeIdentifierHeartbeatSeries")]
 		HeartbeatSeries,
 
+		/// <summary>The state-of-mind data type.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HKDataTypeIdentifierStateOfMind")]
 		StateOfMind,
 
+		/// <summary>The user-annotated medication concept data type.</summary>
 		[MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("HKDataTypeIdentifierUserAnnotatedMedicationConcept")]
 		UserAnnotatedMedicationConcept,

@@ -333,24 +333,33 @@ namespace PassKit {
 		Access,
 	}
 
+	/// <summary>Enumerates the errors that can occur when adding a secure element pass.</summary>
 	[iOS (13, 4)]
 	[MacCatalyst (13, 1)]
 	[ErrorDomain ("PKAddSecureElementPassErrorDomain")]
 	[Native]
 	public enum PKAddSecureElementPassErrorCode : long {
+		/// <summary>A generic error occurred.</summary>
 		GenericError = 0,
 #if !XAMCORE_5_0
+		/// <summary>An unknown error occurred. This value is an alias for <see cref="F:PassKit.PKAddSecureElementPassErrorCode.GenericError" />.</summary>
 		[Deprecated (PlatformName.iOS, 18, 0, message: "Use 'GenericError' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 18, 0, message: "Use 'GenericError' instead.")]
 		[Deprecated (PlatformName.TvOS, 18, 0, message: "Use 'GenericError' instead.")]
 		[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'GenericError' instead.")]
 		UnknownError = GenericError,
 #endif
+		/// <summary>The user canceled the operation.</summary>
 		UserCanceledError,
+		/// <summary>Adding the pass is unavailable.</summary>
 		UnavailableError,
+		/// <summary>The configuration is invalid.</summary>
 		InvalidConfigurationError,
+		/// <summary>The device isn't supported.</summary>
 		DeviceNotSupportedError,
+		/// <summary>The device isn't ready.</summary>
 		DeviceNotReadyError,
+		/// <summary>The OS version isn't supported.</summary>
 		OSVersionNotSupportedError,
 	}
 

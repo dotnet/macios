@@ -4317,9 +4317,6 @@ F:Metal.MTLShaderValidation.Enabled
 F:Metal.MTLStitchedLibraryOptions.FailOnBinaryArchiveMiss
 F:Metal.MTLStitchedLibraryOptions.None
 F:Metal.MTLStitchedLibraryOptions.StoreLibraryInMetalPipelinesScript
-F:Metal.MTLTensorUsage.Compute
-F:Metal.MTLTensorUsage.MachineLearning
-F:Metal.MTLTensorUsage.Render
 F:Metal.MTLTextureCompressionType.Lossless
 F:Metal.MTLTextureCompressionType.Lossy
 F:Metal.MTLTextureSparseTier.None
@@ -56776,7 +56773,6 @@ T:Metal.MTLTensorBufferAttachments
 T:Metal.MTLTensorDescriptor
 T:Metal.MTLTensorExtents
 T:Metal.MTLTensorReferenceType
-T:Metal.MTLTensorUsage
 T:Metal.MTLTessellationControlPointIndexType
 T:Metal.MTLTessellationFactorFormat
 T:Metal.MTLTessellationFactorStepFunction

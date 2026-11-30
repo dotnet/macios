@@ -2950,12 +2950,16 @@ namespace Metal {
 		InvalidDescriptor = 2,
 	}
 
+	/// <summary>Enumerates how a tensor is used.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	[Flags]
 	public enum MTLTensorUsage : ulong {
+		/// <summary>The tensor is used in compute commands.</summary>
 		Compute = 1L << 0,
+		/// <summary>The tensor is used in render commands.</summary>
 		Render = 1L << 1,
+		/// <summary>The tensor is used in machine learning commands.</summary>
 		MachineLearning = 1L << 2,
 	}
 

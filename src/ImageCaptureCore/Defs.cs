@@ -223,11 +223,16 @@ namespace ImageCaptureCore {
 		Remote = 65024,
 	}
 
+	/// <summary>Enumerates the types of functional units a scanner can have.</summary>
 	[Native]
 	public enum ICScannerFunctionalUnitType : ulong {
+		/// <summary>A flatbed.</summary>
 		Flatbed = 0,
+		/// <summary>A unit for scanning positive transparencies.</summary>
 		PositiveTransparency = 1,
+		/// <summary>A unit for scanning negative transparencies.</summary>
 		NegativeTransparency = 2,
+		/// <summary>A document feeder.</summary>
 		DocumentFeeder = 3,
 	}
 

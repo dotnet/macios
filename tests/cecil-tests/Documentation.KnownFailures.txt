@@ -5146,9 +5146,6 @@ F:Security.TlsProtocolVersion.Tls12
 F:Security.TlsProtocolVersion.Tls13
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:SensorKit.SRElectrocardiogramDataFlags.CrownTouched
-F:SensorKit.SRElectrocardiogramDataFlags.None
-F:SensorKit.SRElectrocardiogramDataFlags.SignalInvalid
 F:SensorKit.SRElectrocardiogramLead.LeftArmMinusRightArm
 F:SensorKit.SRElectrocardiogramLead.RightArmMinusLeftArm
 F:SensorKit.SRElectrocardiogramSessionGuidance.Guided
@@ -57645,7 +57642,6 @@ T:SensorKit.SRDeletionRecord
 T:SensorKit.SRDevice
 T:SensorKit.SRDeviceUsageReport
 T:SensorKit.SRElectrocardiogramData
-T:SensorKit.SRElectrocardiogramDataFlags
 T:SensorKit.SRElectrocardiogramLead
 T:SensorKit.SRElectrocardiogramSample
 T:SensorKit.SRElectrocardiogramSession

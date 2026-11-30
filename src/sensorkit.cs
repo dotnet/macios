@@ -303,11 +303,15 @@ namespace SensorKit {
 		OffScreen,
 	}
 
+	/// <summary>Enumerates flags that describe electrocardiogram data. Values can be combined.</summary>
 	[Flags, NoTV, NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum SRElectrocardiogramDataFlags : ulong {
+		/// <summary>No flags are set.</summary>
 		None = 0x0,
+		/// <summary>The signal is invalid.</summary>
 		SignalInvalid = 1uL << 0,
+		/// <summary>The crown was touched.</summary>
 		CrownTouched = 1uL << 1,
 	}
 

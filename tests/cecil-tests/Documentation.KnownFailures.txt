@@ -1803,10 +1803,6 @@ F:CoreMidi.MidiCIProfileIdStandard.ProfileIdByte1
 F:CoreMidi.MidiCIProfileIdStandard.ProfileLevel
 F:CoreMidi.MidiCIProfileIdStandard.ProfileNumber
 F:CoreMidi.MidiCIProfileIdStandard.ProfileVersion
-F:CoreMidi.MidiCIProfileType.FunctionBlock
-F:CoreMidi.MidiCIProfileType.Group
-F:CoreMidi.MidiCIProfileType.Multichannel
-F:CoreMidi.MidiCIProfileType.SingleChannel
 F:CoreMidi.MidiCIPropertyExchangeMessageType.InquiryGetPropertyData
 F:CoreMidi.MidiCIPropertyExchangeMessageType.InquiryHasPropertyData_Reserved
 F:CoreMidi.MidiCIPropertyExchangeMessageType.InquiryPropertyExchangeCapabilities
@@ -54684,7 +54680,6 @@ T:CoreMidi.MidiCIProfileIdManufacturerSpecific
 T:CoreMidi.MidiCIProfileIdStandard
 T:CoreMidi.MidiCIProfileSpecificDataHandler
 T:CoreMidi.MidiCIProfileState
-T:CoreMidi.MidiCIProfileType
 T:CoreMidi.MidiCIPropertyExchangeMessageType
 T:CoreMidi.MidiCIPropertyExchangeRequestID
 T:CoreMidi.MidiCIResponder

@@ -339,12 +339,17 @@ namespace CoreMidi {
 		MIDICINAK = 0x7F,
 	}
 
+	/// <summary>Enumerates the scopes a MIDI-CI profile can apply to.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDICIProfileType")]
 	public enum MidiCIProfileType : byte /* UInt8  */ {
+		/// <summary>The profile applies to a single channel.</summary>
 		SingleChannel = 1,
+		/// <summary>The profile applies to a group.</summary>
 		Group = 2,
+		/// <summary>The profile applies to a function block.</summary>
 		FunctionBlock = 3,
+		/// <summary>The profile applies to multiple channels.</summary>
 		Multichannel = 4,
 	}
 

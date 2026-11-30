@@ -1208,15 +1208,21 @@ namespace FileProvider {
 		Temporary = 1,
 	}
 
+	/// <summary>Enumerates the file system flags of an item.</summary>
 	[iOS (15, 0)]
 	[NoMacCatalyst]
 	[Native]
 	[Flags]
 	enum NSFileProviderFileSystemFlags : ulong {
+		/// <summary>The user can execute the item.</summary>
 		UserExecutable = 1uL << 0,
+		/// <summary>The user can read the item.</summary>
 		UserReadable = 1uL << 1,
+		/// <summary>The user can write the item.</summary>
 		UserWritable = 1uL << 2,
+		/// <summary>The item is hidden.</summary>
 		Hidden = 1uL << 3,
+		/// <summary>The path extension of the item is hidden.</summary>
 		PathExtensionHidden = 1uL << 4,
 	}
 

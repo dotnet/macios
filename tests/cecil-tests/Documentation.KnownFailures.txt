@@ -795,9 +795,6 @@ F:AVFoundation.AVAssetExportSessionPreset.MvHevc1440x1440
 F:AVFoundation.AVAssetExportSessionPreset.MvHevc4320x4320
 F:AVFoundation.AVAssetExportSessionPreset.MvHevc7680x7680
 F:AVFoundation.AVAssetExportSessionPreset.MvHevc960x960
-F:AVFoundation.AVAssetTrackGroupOutputHandling.DefaultPolicy
-F:AVFoundation.AVAssetTrackGroupOutputHandling.None
-F:AVFoundation.AVAssetTrackGroupOutputHandling.PreserveAlternateTracks
 F:AVFoundation.AVAssetWriterInputMediaDataLocation.SparselyInterleavedWithMainMediaData
 F:AVFoundation.AVAudio3DMixingPointSourceInHeadMode.Bypass
 F:AVFoundation.AVAudio3DMixingPointSourceInHeadMode.Mono
@@ -54115,7 +54112,6 @@ T:AVFoundation.AVAssetSegmentReportSampleInformation
 T:AVFoundation.AVAssetSegmentTrackReport
 T:AVFoundation.AVAssetTrack
 T:AVFoundation.AVAssetTrackGroup
-T:AVFoundation.AVAssetTrackGroupOutputHandling
 T:AVFoundation.AVAssetTrackPlan
 T:AVFoundation.AVAssetTrackSegment
 T:AVFoundation.AVAssetVariant

@@ -2255,11 +2255,15 @@ namespace AVFoundation {
 		IsNoveltyVoice = 1uL << 0,
 		IsPersonalVoice = 1uL << 1,
 	}
+	/// <summary>Enumerates how tracks in an alternate track group are handled when reading media.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native, Flags]
 	public enum AVAssetTrackGroupOutputHandling : ulong {
+		/// <summary>No special handling; the default behavior applies.</summary>
 		None = 0x0,
+		/// <summary>Preserve all alternate tracks in a group, instead of only the one selected for playback.</summary>
 		PreserveAlternateTracks = (1uL << 0),
+		/// <summary>The default handling. Same as <see cref="None"/>.</summary>
 		DefaultPolicy = None,
 	}
 

@@ -3201,11 +3201,15 @@ namespace AuthenticationServices {
 		NSNumber Ed25519 { get; }
 	}
 
+	/// <summary>Enumerates what triggered a request to save a password.</summary>
 	[NoTV, NoMac, iOS (26, 2), MacCatalyst (26, 2)]
 	[Native]
 	public enum ASSavePasswordRequestEvent : long {
+		/// <summary>The user asked to save the password.</summary>
 		UserInitiated,
+		/// <summary>The form the password was entered in disappeared.</summary>
 		FormDidDisappear,
+		/// <summary>A generated password was filled in.</summary>
 		GeneratedPasswordFilled
 	}
 

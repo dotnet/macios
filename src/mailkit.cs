@@ -38,11 +38,15 @@ namespace MailKit {
 		Gray,
 	}
 
+	/// <summary>Enumerates the states of a message.</summary>
 	[NoTV, NoiOS, NoMacCatalyst]
 	[Native]
 	public enum MEMessageState : long {
+		/// <summary>The message was received.</summary>
 		Received = 0,
+		/// <summary>The message is a draft.</summary>
 		Draft = 1,
+		/// <summary>The message is being sent.</summary>
 		Sending = 2,
 	}
 

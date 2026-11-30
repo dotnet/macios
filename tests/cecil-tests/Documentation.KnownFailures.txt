@@ -3320,9 +3320,6 @@ F:LocalAuthentication.LAStatus.BiometryNotPaired
 F:LocalAuthentication.LAStatus.CompanionNotAvailable
 F:LocalAuthentication.LAStatus.InvalidDimension
 F:LocalAuthentication.LAStatus.WatchNotAvailable
-F:MailKit.MEMessageState.Draft
-F:MailKit.MEMessageState.Received
-F:MailKit.MEMessageState.Sending
 F:MapKit.MKAddressFilterOption.AdministrativeArea
 F:MapKit.MKAddressFilterOption.Country
 F:MapKit.MKAddressFilterOption.Locality
@@ -55402,7 +55399,6 @@ T:MailKit.MEMessageActionDecision
 T:MailKit.MEMessageEncodingResult
 T:MailKit.MEMessageSecurityInformation
 T:MailKit.MEMessageSigner
-T:MailKit.MEMessageState
 T:MailKit.MEOutgoingMessageEncodingStatus
 T:MapKit.MKAddress
 T:MapKit.MKAddressFilter

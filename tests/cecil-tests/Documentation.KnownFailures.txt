@@ -4215,11 +4215,6 @@ F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Ndhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Nhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oidhw
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oihw
-F:MLCompute.MLCGraphCompilationOptions.ComputeAllGradients
-F:MLCompute.MLCGraphCompilationOptions.DebugLayers
-F:MLCompute.MLCGraphCompilationOptions.DisableLayerFusion
-F:MLCompute.MLCGraphCompilationOptions.LinkGraphs
-F:MLCompute.MLCGraphCompilationOptions.None
 F:MLCompute.MLCLossType.CategoricalCrossEntropy
 F:MLCompute.MLCLossType.CosineDistance
 F:MLCompute.MLCLossType.Hinge
@@ -56780,7 +56775,6 @@ T:MLCompute.MLCGatherLayer
 T:MLCompute.MLCGradientClippingTypeExtensions
 T:MLCompute.MLCGramMatrixLayer
 T:MLCompute.MLCGraph
-T:MLCompute.MLCGraphCompilationOptions
 T:MLCompute.MLCGraphCompletionHandler
 T:MLCompute.MLCGroupNormalizationLayer
 T:MLCompute.MLCInferenceGraph

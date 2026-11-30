@@ -227,15 +227,21 @@ namespace MLCompute {
 		PerLayerProfiling = 0x10,
 	}
 
+	/// <summary>Enumerates the options for compiling a graph.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Flags]
 	enum MLCGraphCompilationOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>Keep the intermediate results of each layer, for debugging.</summary>
 		DebugLayers = 0x1,
+		/// <summary>Don't fuse layers.</summary>
 		DisableLayerFusion = 0x2,
+		/// <summary>Link the graph to other graphs.</summary>
 		LinkGraphs = 0x4,
+		/// <summary>Compute the gradients of all tensors.</summary>
 		ComputeAllGradients = 0x8,
 	}
 

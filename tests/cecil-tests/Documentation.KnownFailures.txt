@@ -6030,12 +6030,6 @@ F:TVServices.TVTopShelfItemImageTraits.Scale2x
 F:TVServices.TVTopShelfSectionedItemImageShape.Hdtv
 F:TVServices.TVTopShelfSectionedItemImageShape.Poster
 F:TVServices.TVTopShelfSectionedItemImageShape.Square
-F:UIKit.NSTextHighlightColorScheme.Blue
-F:UIKit.NSTextHighlightColorScheme.Default
-F:UIKit.NSTextHighlightColorScheme.Mint
-F:UIKit.NSTextHighlightColorScheme.Orange
-F:UIKit.NSTextHighlightColorScheme.Pink
-F:UIKit.NSTextHighlightColorScheme.Purple
 F:UIKit.NSTextHighlightStyle.Default
 F:UIKit.NSTextLayoutFragmentEnumerationOptions.EnsuresExtraLineFragment
 F:UIKit.NSTextLayoutFragmentEnumerationOptions.EnsuresLayout
@@ -58561,7 +58555,6 @@ T:UIKit.NSTextBlock
 T:UIKit.NSTextContentManager
 T:UIKit.NSTextContentStorage
 T:UIKit.NSTextElement
-T:UIKit.NSTextHighlightColorScheme
 T:UIKit.NSTextHighlightStyle
 T:UIKit.NSTextLayoutFragment
 T:UIKit.NSTextLayoutFragmentEnumerationOptions

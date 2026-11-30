@@ -51,11 +51,15 @@ namespace AutomaticAssessmentConfiguration {
 		Punctuation = 1 << 1,
 	}
 
+	/// <summary>Enumerates the types of user accounts.</summary>
 	[NoiOS, MacCatalyst (27, 0), Mac (27, 0)]
 	[Native]
 	enum AEUserAccountType : long {
+		/// <summary>Any type of account.</summary>
 		Any = 0,
+		/// <summary>A standard account.</summary>
 		Standard = 1,
+		/// <summary>A guest account.</summary>
 		Guest = 2,
 	}
 

@@ -117,13 +117,18 @@ namespace SensorKit {
 		Disabled,
 	}
 
+	/// <summary>Enumerates the listening modes of headphones.</summary>
 	[iOS (27, 0)]
 	[MacCatalyst (27, 0)]
 	[Native]
 	public enum SRHeadphoneSettingsListeningMode : long {
+		/// <summary>Normal listening mode.</summary>
 		Normal = 1,
+		/// <summary>Active noise cancelling.</summary>
 		ActiveNoiseCancelling,
+		/// <summary>Transparency mode, which lets outside sound through.</summary>
 		Transparency,
+		/// <summary>Active noise cancelling that's enabled automatically.</summary>
 		AutoActiveNoiseCancelling,
 	}
 

@@ -5146,10 +5146,6 @@ F:Security.TlsProtocolVersion.Tls12
 F:Security.TlsProtocolVersion.Tls13
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:SensorKit.SRHeadphoneSettingsListeningMode.ActiveNoiseCancelling
-F:SensorKit.SRHeadphoneSettingsListeningMode.AutoActiveNoiseCancelling
-F:SensorKit.SRHeadphoneSettingsListeningMode.Normal
-F:SensorKit.SRHeadphoneSettingsListeningMode.Transparency
 F:SensorKit.SRHeadphoneSettingsSettingEnablement.Disabled
 F:SensorKit.SRHeadphoneSettingsSettingEnablement.Enabled
 F:SensorKit.SRHeadphoneSettingsSettingEnablement.Unsupported
@@ -57633,7 +57629,6 @@ T:SensorKit.SRFetchRequest
 T:SensorKit.SRFetchResult`1
 T:SensorKit.SRHeadphoneSettings
 T:SensorKit.SRHeadphoneSettingsHearingAssistance
-T:SensorKit.SRHeadphoneSettingsListeningMode
 T:SensorKit.SRHeadphoneSettingsSettingEnablement
 T:SensorKit.SRKeyboardMetrics
 T:SensorKit.SRKeyboardMetricsSentimentCategory

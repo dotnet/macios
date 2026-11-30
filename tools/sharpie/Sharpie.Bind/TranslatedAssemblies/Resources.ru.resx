@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ErrorMessageNotFound" xml:space="preserve">
+		<value>Не удалось найти сообщение об ошибке для кода {0}. Сообщите об отсутствующем сообщении в GitHub на странице https://github.com/dotnet/macios/issues/new</value>
+		<comment>
+			This is the default message when an error code can not be found.
+		</comment>
+	</data>
+  <data name="SHARPIE0000" xml:space="preserve">
+		<value>Произошла непредвиденная ошибка: {0}. Отправьте отчет об ошибках на странице https://github.com/dotnet/macios/issues.</value>
+	</data>
+  <data name="SHARPIE0001" xml:space="preserve">
+		<value>Неподдерживаемая конструкция: {0}. Сгенерированные привязки могут быть неполными. Сообщите о проблеме на странице https://github.com/dotnet/macios/issues.</value>
+	</data>
+  <data name="SHARPIE0002" xml:space="preserve">
+		<value>Необходимо указать выходной каталог.</value>
+	</data>
+  <data name="SHARPIE0003" xml:space="preserve">
+		<value>Не удалось проанализировать единицу трансляции (ошибка: {0}).</value>
+	</data>
+  <data name="SHARPIE0004" xml:space="preserve">
+		<value>Не удалось создать единицу трансляции по неизвестным причинам. Сообщите о проблеме на странице https://github.com/dotnet/macios/issues.</value>
+	</data>
+  <data name="SHARPIE0005" xml:space="preserve">
+		<value>Сбой компиляции с ошибкой: {0}</value>
+	</data>
+  <data name="SHARPIE0006" xml:space="preserve">
+		<value>Не удалось вычислить расположение сборки платформы для платформы {0}: {1}</value>
+	</data>
+  <data name="SHARPIE0007" xml:space="preserve">
+		<value>Путь к сборке вычисляемой платформы не существует для платформы {0}: {1}</value>
+	</data>
+  <data name="SHARPIE0008" xml:space="preserve">
+		<value>Не удалось вычислить путь цепочки инструментов для платформы "{0}": {1}</value>
+	</data>
+  <data name="SHARPIE0009" xml:space="preserve">
+		<value>Сбой для пути к SDK (сбой "xcrun --show-sdk-path"): {0}</value>
+	</data>
+  <data name="SHARPIE0010" xml:space="preserve">
+		<value>Требуется путь к каталогу ресурсов clang.</value>
+	</data>
+  <data name="SHARPIE0011" xml:space="preserve">
+		<value>Указанный каталог ресурсов clang не существует: {0}</value>
+	</data>
+  <data name="SHARPIE0012" xml:space="preserve">
+		<value>Не удалось найти каталог ресурсов clang, так как выполнение происходит не изнутри NuGet.</value>
+	</data>
+  <data name="SHARPIE0013" xml:space="preserve">
+		<value>Не удалось найти каталог ресурсов clang, так как каталог {0} не существует.</value>
+	</data>
+  <data name="SHARPIE0014" xml:space="preserve">
+		<value>Платформа "{0}" указана в списке исключенных платформ, но не найдена в SDK.</value>
+	</data>
+  <data name="SHARPIE0015" xml:space="preserve">
+		<value>Неизвестный аргумент: {0}</value>
+	</data>
+  <data name="SHARPIE0016" xml:space="preserve">
+		<value>Нельзя одновременно указывать исходную платформу и исходный файл.</value>
+	</data>
+  <data name="SHARPIE0017" xml:space="preserve">
+		<value>Платформа "{0}" не существует.</value>
+	</data>
+  <data name="SHARPIE0018" xml:space="preserve">
+		<value>Платформа "{0}" не содержит единый заголовок или карту модуля.</value>
+	</data>
+  <data name="SHARPIE0099" xml:space="preserve">
+		<value>Внутренняя ошибка: {0}. Сообщите о проблеме на странице https://github.com/dotnet/macios/issues.</value>
+	</data>
+  <data name="SHARPIE1000" xml:space="preserve">
+		<value>Во время компиляции возникло предупреждение: {0}</value>
+	</data>
+</root>

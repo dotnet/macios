@@ -4226,11 +4226,15 @@ namespace UIKit {
 		Integrated = Inline,
 	}
 
+	/// <summary>Enumerates the styles of a navigation item.</summary>
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UINavigationItemStyle : long {
+		/// <summary>The style for navigating through content.</summary>
 		Navigator,
+		/// <summary>The style for browsing content.</summary>
 		Browser,
+		/// <summary>The style for editing content.</summary>
 		Editor,
 	}
 

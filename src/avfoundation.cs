@@ -26193,8 +26193,10 @@ namespace AVFoundation {
 		AVCaption GetConformedCaption (AVCaption caption, [NullAllowed] out NSError outError);
 	}
 
+	/// <summary>Enumerates the types of warnings a caption conversion can produce.</summary>
 	[NoTV, iOS (18, 0), MacCatalyst (15, 0)]
 	enum AVCaptionConversionWarningType {
+		/// <summary>The conversion produced more media data than the target format allows.</summary>
 		[Field ("AVCaptionConversionWarningTypeExcessMediaData")]
 		ExcessMediaData,
 	}

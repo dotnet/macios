@@ -4738,9 +4738,6 @@ F:SafetyKit.SAErrorCode.InvalidArgument
 F:SafetyKit.SAErrorCode.NotAllowed
 F:SafetyKit.SAErrorCode.NotAuthorized
 F:SafetyKit.SAErrorCode.OperationFailed
-F:ScreenCaptureKit.SCStreamOutputType.Audio
-F:ScreenCaptureKit.SCStreamOutputType.Microphone
-F:ScreenCaptureKit.SCStreamOutputType.Screen
 F:ScreenCaptureKit.SCStreamType.Display
 F:ScreenCaptureKit.SCStreamType.Window
 F:Security.SecAccessControlCreateFlags.Companion
@@ -57071,7 +57068,6 @@ T:ScreenCaptureKit.SCShareableContentInfo
 T:ScreenCaptureKit.SCStream
 T:ScreenCaptureKit.SCStreamConfiguration
 T:ScreenCaptureKit.SCStreamFrameInfoKeys
-T:ScreenCaptureKit.SCStreamOutputType
 T:ScreenCaptureKit.SCStreamType
 T:ScreenCaptureKit.SCVideoEffectOutput
 T:ScreenCaptureKit.SCWindow

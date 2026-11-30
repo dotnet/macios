@@ -185,13 +185,17 @@ namespace ScreenCaptureKit {
 		Stopped,
 	}
 
+	/// <summary>Enumerates the kinds of output a stream can deliver.</summary>
 	[UnsupportedSimulator ("ios")]
 	[UnsupportedSimulator ("tvos")]
 	[iOS (27, 0), TV (27, 0), MacCatalyst (18, 2)]
 	[Native]
 	enum SCStreamOutputType : long {
+		/// <summary>Video frames of the screen.</summary>
 		Screen,
+		/// <summary>Audio from the captured content.</summary>
 		Audio,
+		/// <summary>Audio from the microphone.</summary>
 		[NoTV, Mac (15, 0)]
 		Microphone,
 	}

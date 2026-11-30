@@ -3031,17 +3031,25 @@ namespace Intents {
 		Audio,
 	}
 
+	/// <summary>Enumerates the kinds of activities a shortcut is suggested for. Values can be combined.</summary>
 	[Flags]
 	[NoTV, NoMac, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum INShortcutAvailabilityOptions : ulong {
+		/// <summary>Mindfulness.</summary>
 		Mindfulness = (1uL << 0),
+		/// <summary>Journaling.</summary>
 		Journaling = (1uL << 1),
+		/// <summary>Music.</summary>
 		Music = (1uL << 2),
+		/// <summary>Podcasts.</summary>
 		Podcasts = (1uL << 3),
+		/// <summary>Reading.</summary>
 		Reading = (1uL << 4),
+		/// <summary>Wrapping up the day.</summary>
 		WrapUpYourDay = (1uL << 5),
+		/// <summary>Yoga and stretching.</summary>
 		YogaAndStretching = (1uL << 6),
 	}
 

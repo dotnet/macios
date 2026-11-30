@@ -3770,13 +3770,6 @@ F:Intents.INRequestRideIntentResponseCode.FailureRequiringAppLaunchRideScheduled
 F:Intents.INSearchForMessagesIntentResponseCode.FailureRequiringInAppAuthentication
 F:Intents.INSendMessageIntentResponseCode.FailureRequiringInAppAuthentication
 F:Intents.INSendMessageRecipientUnsupportedReason.RequiringInAppAuthentication
-F:Intents.INShortcutAvailabilityOptions.Journaling
-F:Intents.INShortcutAvailabilityOptions.Mindfulness
-F:Intents.INShortcutAvailabilityOptions.Music
-F:Intents.INShortcutAvailabilityOptions.Podcasts
-F:Intents.INShortcutAvailabilityOptions.Reading
-F:Intents.INShortcutAvailabilityOptions.WrapUpYourDay
-F:Intents.INShortcutAvailabilityOptions.YogaAndStretching
 F:Intents.INSnoozeTasksIntentResponseCode.Failure
 F:Intents.INSnoozeTasksIntentResponseCode.FailureRequiringAppLaunch
 F:Intents.INSnoozeTasksIntentResponseCode.InProgress
@@ -56371,7 +56364,6 @@ T:Intents.INSetTaskAttributeTemporalEventTriggerResolutionResult
 T:Intents.INShareFocusStatusIntent
 T:Intents.INShareFocusStatusIntentResponse
 T:Intents.INShortcut
-T:Intents.INShortcutAvailabilityOptions
 T:Intents.INSnoozeTasksIntent
 T:Intents.INSnoozeTasksIntentResponse
 T:Intents.INSnoozeTasksIntentResponseCode

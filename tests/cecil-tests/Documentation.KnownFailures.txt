@@ -6068,12 +6068,6 @@ F:UIKit.UIImpactFeedbackStyle.Soft
 F:UIKit.UILayoutPriority.DragThatCannotResizeScene
 F:UIKit.UILayoutPriority.DragThatCanResizeScene
 F:UIKit.UILayoutPriority.SceneSizeStayPut
-F:UIKit.UIMailConversationEntryKind.News
-F:UIKit.UIMailConversationEntryKind.None
-F:UIKit.UIMailConversationEntryKind.Personal
-F:UIKit.UIMailConversationEntryKind.Promotion
-F:UIKit.UIMailConversationEntryKind.Social
-F:UIKit.UIMailConversationEntryKind.Transaction
 F:UIKit.UIMenuElementAttributes.Destructive
 F:UIKit.UIMenuElementAttributes.Disabled
 F:UIKit.UIMenuElementAttributes.Hidden
@@ -58297,7 +58291,6 @@ T:UIKit.UILocalizedIndexedCollation
 T:UIKit.UILongPressGestureRecognizer
 T:UIKit.UIMailConversationContext
 T:UIKit.UIMailConversationEntry
-T:UIKit.UIMailConversationEntryKind
 T:UIKit.UIMainMenuSystem
 T:UIKit.UIMainMenuSystemBuildHandler
 T:UIKit.UIMainMenuSystemConfiguration

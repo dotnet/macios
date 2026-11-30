@@ -38726,14 +38726,21 @@ namespace UIKit {
 		NSSet<NSString> ResponseSecondaryRecipientIdentifiers { get; set; }
 	}
 
+	/// <summary>Enumerates the kinds of mail conversation entries.</summary>
 	[NoTV, NoMacCatalyst, iOS (18, 4)]
 	[Native]
 	public enum UIMailConversationEntryKind : long {
+		/// <summary>No kind.</summary>
 		None = 0,
+		/// <summary>A personal message.</summary>
 		Personal = 1,
+		/// <summary>A promotional message.</summary>
 		Promotion = 2,
+		/// <summary>A message from a social network.</summary>
 		Social = 3,
+		/// <summary>A message about a transaction.</summary>
 		Transaction = 4,
+		/// <summary>A news message.</summary>
 		News = 5,
 	}
 

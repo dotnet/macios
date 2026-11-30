@@ -184,11 +184,14 @@ namespace CoreMidi {
 		Pitch = 3,
 	}
 
+	/// <summary>Enumerates the options of a per-note management message.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (15, 0)]
 	[NativeName ("MIDIPerNoteManagementOptions")]
 	[Flags]
 	public enum MidiPerNoteManagementOptions : byte {
+		/// <summary>Reset the per-note controllers to their default values.</summary>
 		Reset = 1 << 0,
+		/// <summary>Detach the per-note controllers from the note.</summary>
 		Detach = 1 << 1,
 	}
 

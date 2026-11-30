@@ -6084,11 +6084,6 @@ F:UIKit.UISplitViewControllerDisplayMode.TwoDisplaceSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoOverSecondary
 F:UIKit.UIStatusBarStyle.DarkContent
 F:UIKit.UITableViewStyle.InsetGrouped
-F:UIKit.UITextFormattingViewControllerTextAlignment.Center
-F:UIKit.UITextFormattingViewControllerTextAlignment.Justified
-F:UIKit.UITextFormattingViewControllerTextAlignment.Left
-F:UIKit.UITextFormattingViewControllerTextAlignment.Natural
-F:UIKit.UITextFormattingViewControllerTextAlignment.Right
 F:UIKit.UITextFormattingViewControllerTextList.Decimal
 F:UIKit.UITextFormattingViewControllerTextList.Disc
 F:UIKit.UITextFormattingViewControllerTextList.Hyphen
@@ -58197,7 +58192,6 @@ T:UIKit.UITextFormattingViewControllerComponentGroup
 T:UIKit.UITextFormattingViewControllerConfiguration
 T:UIKit.UITextFormattingViewControllerFormattingDescriptor
 T:UIKit.UITextFormattingViewControllerFormattingStyle
-T:UIKit.UITextFormattingViewControllerTextAlignment
 T:UIKit.UITextFormattingViewControllerTextList
 T:UIKit.UITextGrammarCheckingType
 T:UIKit.UITextInlinePredictionType

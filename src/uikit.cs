@@ -38534,21 +38534,27 @@ namespace UIKit {
 		NativeHandle Constructor (UITextFormattingViewControllerComponentGroup [] groups);
 	}
 
+	/// <summary>Enumerates the text alignments a text formatting view controller offers.</summary>
 	[Flags]
 	[NoTV, NoMacCatalyst, iOS (18, 0)]
 	enum UITextFormattingViewControllerTextAlignment {
+		/// <summary>Aligns the text to the left.</summary>
 		[Field ("UITextFormattingViewControllerTextAlignmentLeft")]
 		Left = 1,
 
+		/// <summary>Centers the text.</summary>
 		[Field ("UITextFormattingViewControllerTextAlignmentCenter")]
 		Center = 2,
 
+		/// <summary>Aligns the text to the right.</summary>
 		[Field ("UITextFormattingViewControllerTextAlignmentRight")]
 		Right = 4,
 
+		/// <summary>Justifies the text.</summary>
 		[Field ("UITextFormattingViewControllerTextAlignmentJustified")]
 		Justified = 8,
 
+		/// <summary>Uses the natural alignment of the text.</summary>
 		[Field ("UITextFormattingViewControllerTextAlignmentNatural")]
 		Natural = 16,
 	}

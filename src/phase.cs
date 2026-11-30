@@ -71,15 +71,22 @@ namespace Phase {
 		OutOfMemory = 1346925670,
 	}
 
+	/// <summary>Enumerates the errors of asset operations.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	[ErrorDomain ("PHASEAssetErrorDomain")]
 	public enum PhaseAssetError : long {
+		/// <summary>The asset failed to load.</summary>
 		FailedToLoad = 1346920801,
+		/// <summary>The engine instance is invalid.</summary>
 		InvalidEngineInstance = 1346920802,
+		/// <summary>A parameter is invalid.</summary>
 		BadParameters = 1346920803,
+		/// <summary>The asset already exists.</summary>
 		AlreadyExists = 1346920804,
+		/// <summary>A general error occurred.</summary>
 		GeneralError = 1346920805,
+		/// <summary>Memory allocation failed.</summary>
 		MemoryAllocation = 1346920806,
 	}
 

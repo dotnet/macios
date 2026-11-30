@@ -4550,12 +4550,6 @@ F:PencilKit.PKToolPickerVisibility.Hidden
 F:PencilKit.PKToolPickerVisibility.Inactive
 F:PencilKit.PKToolPickerVisibility.Inherited
 F:PencilKit.PKToolPickerVisibility.Visible
-F:Phase.PhaseAssetError.AlreadyExists
-F:Phase.PhaseAssetError.BadParameters
-F:Phase.PhaseAssetError.FailedToLoad
-F:Phase.PhaseAssetError.GeneralError
-F:Phase.PhaseAssetError.InvalidEngineInstance
-F:Phase.PhaseAssetError.MemoryAllocation
 F:Phase.PhaseAssetType.Resident
 F:Phase.PhaseAssetType.Streamed
 F:Phase.PhaseAutomaticHeadTrackingFlags.None
@@ -56998,7 +56992,6 @@ T:PencilKit.PKToolPickerVisibility
 T:PencilKit.UIResponder_PKResponderState
 T:Phase.PhaseAmbientMixerDefinition
 T:Phase.PhaseAsset
-T:Phase.PhaseAssetError
 T:Phase.PhaseAssetRegistry
 T:Phase.PhaseAssetType
 T:Phase.PhaseAutomaticHeadTrackingFlags

@@ -7758,14 +7758,21 @@ namespace Metal {
 		TowardZero = 1,
 	}
 
+	/// <summary>Enumerates the severity levels of a Metal log message.</summary>
 	[Native]
 	[Mac (15, 0), TV (18, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum MTLLogLevel : long {
+		/// <summary>The level isn't defined.</summary>
 		Undefined,
+		/// <summary>A debugging message.</summary>
 		Debug,
+		/// <summary>An informational message.</summary>
 		Info,
+		/// <summary>A message about a normal but significant condition.</summary>
 		Notice,
+		/// <summary>An error message.</summary>
 		Error,
+		/// <summary>A message about a fault in the system or app.</summary>
 		Fault,
 	}
 

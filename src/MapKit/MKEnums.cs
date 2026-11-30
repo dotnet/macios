@@ -247,10 +247,13 @@ namespace MapKit {
 		PhysicalFeature = 1 << 2,
 	}
 
+	/// <summary>Enumerates the route preferences for directions.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	public enum MKDirectionsRoutePreference : long {
+		/// <summary>Any route is acceptable.</summary>
 		Any = 0,
+		/// <summary>Routes should avoid the specified features.</summary>
 		Avoid,
 	}
 

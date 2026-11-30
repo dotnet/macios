@@ -3591,8 +3591,6 @@ F:MailKit.MEMessageState.Draft
 F:MailKit.MEMessageState.Received
 F:MailKit.MEMessageState.Sending
 F:MapKit.MKAnnotationViewCollisionMode.None
-F:MapKit.MKDirectionsRoutePreference.Any
-F:MapKit.MKDirectionsRoutePreference.Avoid
 F:MapKit.MKErrorCode.DecodingFailed
 F:MapKit.MKLocalSearchCompleterResultType.Address
 F:MapKit.MKLocalSearchCompleterResultType.PhysicalFeature
@@ -55869,7 +55867,6 @@ T:MapKit.MKCreateClusterAnnotation
 T:MapKit.MKDirections
 T:MapKit.MKDirectionsRequest
 T:MapKit.MKDirectionsResponse
-T:MapKit.MKDirectionsRoutePreference
 T:MapKit.MKDistanceFormatter
 T:MapKit.MKETAResponse
 T:MapKit.MKGeocodingRequest

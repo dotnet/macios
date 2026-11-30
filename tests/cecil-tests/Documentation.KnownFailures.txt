@@ -6030,9 +6030,6 @@ F:TVServices.TVTopShelfItemImageTraits.Scale2x
 F:TVServices.TVTopShelfSectionedItemImageShape.Hdtv
 F:TVServices.TVTopShelfSectionedItemImageShape.Poster
 F:TVServices.TVTopShelfSectionedItemImageShape.Square
-F:UIKit.NSTextSelectionNavigationModifier.Extend
-F:UIKit.NSTextSelectionNavigationModifier.Multiple
-F:UIKit.NSTextSelectionNavigationModifier.Visual
 F:UIKit.NSTextSelectionNavigationWritingDirection.LeftToRight
 F:UIKit.NSTextSelectionNavigationWritingDirection.RightToLeft
 F:UIKit.NSTextTableLayoutAlgorithm.Automatic
@@ -58524,7 +58521,6 @@ T:UIKit.NSTextSelectionDataSourceEnumerateCaretOffsetsDelegate
 T:UIKit.NSTextSelectionDataSourceEnumerateContainerBoundariesDelegate
 T:UIKit.NSTextSelectionDataSourceEnumerateSubstringsDelegate
 T:UIKit.NSTextSelectionNavigation
-T:UIKit.NSTextSelectionNavigationModifier
 T:UIKit.NSTextSelectionNavigationWritingDirection
 T:UIKit.NSTextTable
 T:UIKit.NSTextTableBlock

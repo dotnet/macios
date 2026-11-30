@@ -4586,12 +4586,16 @@ namespace UIKit {
 		Document,
 	}
 
+	/// <summary>Enumerates the modifiers that change how a text selection moves.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Flags]
 	[Native]
 	public enum NSTextSelectionNavigationModifier : ulong {
+		/// <summary>Extends the selection instead of moving it.</summary>
 		Extend = (1uL << 0),
+		/// <summary>Moves according to the visual order of the text instead of the logical order.</summary>
 		Visual = (1uL << 1),
+		/// <summary>Moves several selections at the same time.</summary>
 		Multiple = (1uL << 2),
 	}
 

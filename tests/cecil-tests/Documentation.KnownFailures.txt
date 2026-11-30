@@ -52,17 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSAttributedStringDocumentType.DocFormat
-F:AppKit.NSAttributedStringDocumentType.Html
-F:AppKit.NSAttributedStringDocumentType.MacSimple
-F:AppKit.NSAttributedStringDocumentType.OfficeOpenXml
-F:AppKit.NSAttributedStringDocumentType.OpenDocument
-F:AppKit.NSAttributedStringDocumentType.Plain
-F:AppKit.NSAttributedStringDocumentType.Rtf
-F:AppKit.NSAttributedStringDocumentType.Rtfd
-F:AppKit.NSAttributedStringDocumentType.Unknown
-F:AppKit.NSAttributedStringDocumentType.WebArchive
-F:AppKit.NSAttributedStringDocumentType.WordML
 F:AppKit.NSCollectionLayoutAnchorOffsetType.Absolute
 F:AppKit.NSCollectionLayoutAnchorOffsetType.Fractional
 F:AppKit.NSCollectionLayoutSectionOrthogonalScrollingBehavior.Continuous
@@ -52160,7 +52149,6 @@ T:AppKit.NSArrayController
 T:AppKit.NSATSTypesetter
 T:AppKit.NSAttributedString_NSExtendedStringDrawing
 T:AppKit.NSAttributedStringDocumentReadingOptions
-T:AppKit.NSAttributedStringDocumentType
 T:AppKit.NSBackgroundExtensionView
 T:AppKit.NSBezierPath
 T:AppKit.NSBindingOption

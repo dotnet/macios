@@ -51,11 +51,14 @@ namespace Phase {
 		Cathedral = 1917023336,
 	}
 
+	/// <summary>Enumerates the general errors of the engine.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	[ErrorDomain ("PHASEErrorDomain")]
 	public enum PhaseError : long {
+		/// <summary>Initialization failed.</summary>
 		InitializeFailed = 1346913633,
+		/// <summary>The object is invalid.</summary>
 		InvalidObject = 1346913634,
 	}
 

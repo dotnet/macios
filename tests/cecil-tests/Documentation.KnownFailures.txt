@@ -4550,8 +4550,6 @@ F:PencilKit.PKToolPickerVisibility.Hidden
 F:PencilKit.PKToolPickerVisibility.Inactive
 F:PencilKit.PKToolPickerVisibility.Inherited
 F:PencilKit.PKToolPickerVisibility.Visible
-F:Phase.PhaseError.InitializeFailed
-F:Phase.PhaseError.InvalidObject
 F:Phase.PhaseMaterialPreset.Brickwork
 F:Phase.PhaseMaterialPreset.Cardboard
 F:Phase.PhaseMaterialPreset.Concrete
@@ -56985,7 +56983,6 @@ T:Phase.PhaseEngine
 T:Phase.PhaseEnvelope
 T:Phase.PhaseEnvelopeDistanceModelParameters
 T:Phase.PhaseEnvelopeSegment
-T:Phase.PhaseError
 T:Phase.PhaseGeneratorNodeDefinition
 T:Phase.PhaseGeometricSpreadingDistanceModelParameters
 T:Phase.PhaseGlobalMetaParameterAsset

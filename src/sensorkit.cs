@@ -19,25 +19,42 @@ namespace SensorKit {
 		UntilUserDeletes,
 	}
 
+	/// <summary>Enumerates the names of the Background Sounds that can be played by the accessibility feature.</summary>
 	[iOS (26, 0)]
 	[MacCatalyst (26, 0)]
 	[Native]
 	public enum SRAcousticSettingsAccessibilityBackgroundSoundsName : long {
+		/// <summary>Balanced noise.</summary>
 		BalancedNoise = 1,
+		/// <summary>Bright noise.</summary>
 		BrightNoise,
+		/// <summary>Dark noise.</summary>
 		DarkNoise,
+		/// <summary>Ocean sounds.</summary>
 		Ocean,
+		/// <summary>Rain sounds.</summary>
 		Rain,
+		/// <summary>Stream sounds.</summary>
 		Stream,
+		/// <summary>Night sounds.</summary>
 		Night,
+		/// <summary>Fire sounds.</summary>
 		Fire,
+		/// <summary>Babble sounds.</summary>
 		Babble,
+		/// <summary>Steam sounds.</summary>
 		Steam,
+		/// <summary>Airplane sounds.</summary>
 		Airplane,
+		/// <summary>Boat sounds.</summary>
 		Boat,
+		/// <summary>Bus sounds.</summary>
 		Bus,
+		/// <summary>Train sounds.</summary>
 		Train,
+		/// <summary>Rain on a roof.</summary>
 		RainOnRoof,
+		/// <summary>A quiet night.</summary>
 		QuietNight,
 	}
 

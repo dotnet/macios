@@ -2516,12 +2516,17 @@ namespace Metal {
 		Internal = 6,
 	}
 
+	/// <summary>Enumerates the status of a Metal 4 compiler task.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTL4CompilerTaskStatus : long {
+		/// <summary>The task has no status; it hasn't been created or has been cancelled.</summary>
 		None = 0,
+		/// <summary>The task is scheduled but hasn't started compiling.</summary>
 		Scheduled = 1,
+		/// <summary>The task is compiling.</summary>
 		Compiling = 2,
+		/// <summary>The task has finished.</summary>
 		Finished = 3,
 	}
 

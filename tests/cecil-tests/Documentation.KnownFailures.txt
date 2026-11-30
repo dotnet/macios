@@ -4214,10 +4214,6 @@ F:MediaExtension.MEFormatReaderParseAdditionalFragmentsStatus.SizeIncreased
 F:MessageUI.MFMailComposeControllerDeferredAction.AddMissingRecipients
 F:MessageUI.MFMailComposeControllerDeferredAction.AdjustInsertionPoint
 F:MessageUI.MFMailComposeControllerDeferredAction.None
-F:Metal.MTL4CompilerTaskStatus.Compiling
-F:Metal.MTL4CompilerTaskStatus.Finished
-F:Metal.MTL4CompilerTaskStatus.None
-F:Metal.MTL4CompilerTaskStatus.Scheduled
 F:Metal.MTL4CounterHeapType.Invalid
 F:Metal.MTL4CounterHeapType.Timestamp
 F:Metal.MTL4IndirectCommandBufferSupportState.Disabled
@@ -56888,7 +56884,6 @@ T:Metal.MTL4CommitFeedbackHandler
 T:Metal.MTL4CommitOptions
 T:Metal.MTL4CompilerDescriptor
 T:Metal.MTL4CompilerTaskOptions
-T:Metal.MTL4CompilerTaskStatus
 T:Metal.MTL4ComputePipelineDescriptor
 T:Metal.MTL4CounterHeapDescriptor
 T:Metal.MTL4CounterHeapType

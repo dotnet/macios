@@ -3796,16 +3796,20 @@ namespace Vision {
 		bool _ComputeDistance (IntPtr outDistance, VNFeaturePrintObservation featurePrint, [NullAllowed] out NSError error);
 	}
 
+	/// <summary>Enumerates the kinds of animals that can be recognized.</summary>
 	[MacCatalyst (13, 1)]
 	enum VNAnimalIdentifier {
 
+		/// <summary>The animal isn't recognized.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		Unknown = -1,
 
+		/// <summary>A dog.</summary>
 		[Field ("VNAnimalIdentifierDog")]
 		Dog,
 
+		/// <summary>A cat.</summary>
 		[Field ("VNAnimalIdentifierCat")]
 		Cat,
 	}

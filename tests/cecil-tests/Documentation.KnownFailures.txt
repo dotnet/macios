@@ -3770,9 +3770,6 @@ F:Intents.INRequestRideIntentResponseCode.FailureRequiringAppLaunchRideScheduled
 F:Intents.INSearchForMessagesIntentResponseCode.FailureRequiringInAppAuthentication
 F:Intents.INSendMessageIntentResponseCode.FailureRequiringInAppAuthentication
 F:Intents.INSendMessageRecipientUnsupportedReason.RequiringInAppAuthentication
-F:Intents.INStickerType.Emoji
-F:Intents.INStickerType.Generic
-F:Intents.INStickerType.Unknown
 F:Intents.INTaskPriority.Flagged
 F:Intents.INTaskPriority.NotFlagged
 F:Intents.INTaskPriority.Unknown
@@ -56343,7 +56340,6 @@ T:Intents.INStartCallContactResolutionResult
 T:Intents.INStartCallIntent
 T:Intents.INStartCallIntentResponse
 T:Intents.INSticker
-T:Intents.INStickerType
 T:Intents.INTaskPriority
 T:Intents.INTaskPriorityResolutionResult
 T:Intents.INTaskType

@@ -3583,11 +3583,15 @@ namespace Intents {
 		Generic,
 	}
 
+	/// <summary>Enumerates the types of stickers.</summary>
 	[Native]
 	[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0), NoTV]
 	public enum INStickerType : long {
+		/// <summary>The sticker type is unknown.</summary>
 		Unknown = 0,
+		/// <summary>An emoji sticker.</summary>
 		Emoji,
+		/// <summary>A generic sticker.</summary>
 		Generic,
 	}
 

@@ -108,12 +108,16 @@ namespace SensorKit {
 		PhoneAndMedia,
 	}
 
+	/// <summary>Enumerates whether a headphone setting is supported and enabled.</summary>
 	[iOS (27, 0)]
 	[MacCatalyst (27, 0)]
 	[Native]
 	public enum SRHeadphoneSettingsSettingEnablement : long {
+		/// <summary>The setting isn't supported.</summary>
 		Unsupported = 0,
+		/// <summary>The setting is enabled.</summary>
 		Enabled,
+		/// <summary>The setting is disabled.</summary>
 		Disabled,
 	}
 

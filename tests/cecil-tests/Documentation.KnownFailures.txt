@@ -5146,9 +5146,6 @@ F:Security.TlsProtocolVersion.Tls12
 F:Security.TlsProtocolVersion.Tls13
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:SensorKit.SRHeadphoneSettingsSettingEnablement.Disabled
-F:SensorKit.SRHeadphoneSettingsSettingEnablement.Enabled
-F:SensorKit.SRHeadphoneSettingsSettingEnablement.Unsupported
 F:SensorKit.SRKeyboardMetricsSentimentCategory.Absolutist
 F:SensorKit.SRKeyboardMetricsSentimentCategory.Anger
 F:SensorKit.SRKeyboardMetricsSentimentCategory.Anxiety
@@ -57629,7 +57626,6 @@ T:SensorKit.SRFetchRequest
 T:SensorKit.SRFetchResult`1
 T:SensorKit.SRHeadphoneSettings
 T:SensorKit.SRHeadphoneSettingsHearingAssistance
-T:SensorKit.SRHeadphoneSettingsSettingEnablement
 T:SensorKit.SRKeyboardMetrics
 T:SensorKit.SRKeyboardMetricsSentimentCategory
 T:SensorKit.SRKeyboardProbabilityMetric`1

@@ -42,14 +42,18 @@ namespace AudioToolbox {
 		AmbienceBed = 3,
 	}
 
+	/// <summary>Enumerates whether a spatial mixer audio unit uses a personalized head-related transfer function (HRTF).</summary>
 	[TV (16, 0)]
 	[iOS (16, 0)]
 	[MacCatalyst (16, 0)]
 	public enum AUSpatialMixerPersonalizedHrtfMode : uint {
+		/// <summary>Don't use a personalized HRTF.</summary>
 		[iOS (18, 0), TV (18, 0), MacCatalyst (18, 0)]
 		Off = 0,
+		/// <summary>Use a personalized HRTF.</summary>
 		[iOS (18, 0), TV (18, 0), MacCatalyst (18, 0)]
 		On = 1,
+		/// <summary>Use a personalized HRTF if it's available.</summary>
 		[iOS (18, 0), TV (18, 0), MacCatalyst (18, 0)]
 		Auto = 2,
 	}

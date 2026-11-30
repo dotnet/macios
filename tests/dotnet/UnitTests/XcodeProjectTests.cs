@@ -233,11 +233,24 @@ public class Binding
 			var xcodeProjDirSrc = Path.Combine (XCodeTestProjectDir, xcodeProjName);
 			var xcodeProjDirDest = Cache.CreateTemporaryDirectory ($"{TestName}XcProj");
 			var xcodeProjPath = Path.Combine (xcodeProjDirDest, $"{xcodeProjName}.xcodeproj");
+			var xcodeOutputPath = Path.Combine (testDir, "xcode-output") + Path.DirectorySeparatorChar;
 			FileHelpers.CopyDirectory (xcodeProjDirSrc, xcodeProjDirDest);
 			AddXcodeProjectItem (proj, xcodeProjPath,
 				new Dictionary<string, string> {
+					{ "ForceLoad", "true" },
+					{ "Frameworks", "Foundation" },
+					{ "OutputPath", xcodeOutputPath },
 					{ "SchemeName", xcodeProjName },
+					{ "SmartLink", "false" },
+					{ "Visible", "false" },
 				});
+			File.WriteAllText (proj, File.ReadAllText (proj).Replace ("</Project>", @"
+<Target Name=""LogXcodeProjectItems"" AfterTargets=""_AddXcodeProjectNativeReferences"">
+  <Message Text=""XcodeNativeReference: %(NativeReference.FullPath)|%(NativeReference.Kind)|%(NativeReference.ForceLoad)|%(NativeReference.Frameworks)|%(NativeReference.SmartLink)|%(NativeReference.Visible)"" />
+  <Message Text=""XcodeFileWrite: %(FileWrites.FullPath)"" />
+  <Message Text=""XcodeStamp: $(_BuildXcodeProjectsStamp)"" />
+</Target>
+</Project>"));
 
 			// Build the first time
 			var properties = GetDefaultProperties ();
@@ -255,6 +268,16 @@ public class Binding
 			allTargets = BinLog.GetAllTargets (rv.BinLogPath);
 			AssertTargetNotExecuted (allTargets, "_BuildXcodeProjects", "Second _BuildXcodeProjects");
 			AssertTargetExecuted (allTargets, "_AddXcodeProjectNativeReferences", "Second _AddXcodeProjectNativeReferences");
+			var messages = BinLog.GetBuildMessages (rv.BinLogPath).Select (v => v.Message).OfType<string> ().ToArray ();
+			var nativeReferences = messages.Where (v => v.StartsWith ("XcodeNativeReference: ", StringComparison.Ordinal)).ToArray ();
+			var expectedNativeReferences = new [] { xcodeProjName, "DynamicDependency" }
+				.Select (v => $"XcodeNativeReference: {Path.Combine (xcodeOutputPath, "xcframeworks", $"{v}{platform.AsString ()}.xcframework")}|Framework|true|Foundation|false|false");
+			Assert.That (nativeReferences, Is.EquivalentTo (expectedNativeReferences), "Second-build native references and forwarded metadata");
+			foreach (var output in Directory.GetFiles (xcodeOutputPath, "*", SearchOption.AllDirectories))
+				Assert.That (messages, Does.Contain ($"XcodeFileWrite: {output}"), $"Second-build FileWrites: {output}");
+			var stamp = messages.Single (v => v.StartsWith ("XcodeStamp: ", StringComparison.Ordinal));
+			var stampPath = Path.GetFullPath (Path.Combine (testDir, stamp.Substring ("XcodeStamp: ".Length)));
+			Assert.That (messages, Does.Contain ($"XcodeFileWrite: {stampPath}"), "Second-build stamp in FileWrites");
 			Assert.That (expectedXcodeFxOutput, Does.Exist, $"Expected xcframework output '{expectedXcodeFxOutput}' did not exist.");
 			var outputFxSecondWriteTime = File.GetLastWriteTime (expectedXcodeFxOutput);
 			Assert.That (outputFxFirstWriteTime, Is.EqualTo (outputFxSecondWriteTime), $"Expected '{expectedXcodeFxOutput}' write time to be '{outputFxFirstWriteTime}', but was '{outputFxSecondWriteTime}'");

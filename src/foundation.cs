@@ -23522,10 +23522,13 @@ namespace Foundation {
 		DropLocalChanges = 2,
 	}
 
+	/// <summary>Enumerates what happens when uploading a local version of a file that conflicts with the remote version.</summary>
 	[MacCatalyst (26, 0), NoTV, Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum NSFileManagerUploadLocalVersionConflictPolicy : long {
+		/// <summary>Uses the default conflict handling.</summary>
 		Default = 0,
+		/// <summary>The upload fails if there's a conflict.</summary>
 		FailOnConflict = 1,
 	}
 

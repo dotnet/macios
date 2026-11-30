@@ -287,19 +287,31 @@ namespace CoreMidi {
 		ProfileSpecificData = 0x2F,
 	}
 
+	/// <summary>Enumerates the MIDI-CI property exchange message types.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDICIPropertyExchangeMessageType")]
 	public enum MidiCIPropertyExchangeMessageType : byte /* MIDIUInteger7 = typedef UInt8 MIDIUInteger7;   //! 7  bits usable; allowed values 0x0~0x7F */ {
+		/// <summary>A message that asks which property exchange capabilities a device has.</summary>
 		InquiryPropertyExchangeCapabilities = 0x30,
+		/// <summary>A reply to a property exchange capabilities inquiry.</summary>
 		ReplyToPropertyExchangeCapabilities = 0x31,
+		/// <summary>Reserved for a message that asks whether property data is available.</summary>
 		InquiryHasPropertyData_Reserved = 0x32,
+		/// <summary>Reserved for a reply to the message that asks whether property data is available.</summary>
 		InquiryReplyToHasPropertyData_Reserved = 0x33,
+		/// <summary>A message that asks for property data.</summary>
 		InquiryGetPropertyData = 0x34,
+		/// <summary>A reply to a message that asks for property data.</summary>
 		ReplyToGetProperty = 0x35,
+		/// <summary>A message that sets property data.</summary>
 		InquirySetPropertyData = 0x36,
+		/// <summary>A reply to a message that sets property data.</summary>
 		ReplyToSetPropertyData = 0x37,
+		/// <summary>A message that starts or ends a subscription to property changes.</summary>
 		Subscription = 0x38,
+		/// <summary>A reply to a subscription message.</summary>
 		ReplyToSubscription = 0x39,
+		/// <summary>A message that notifies another device about an event.</summary>
 		Notify = 0x3F,
 	}
 

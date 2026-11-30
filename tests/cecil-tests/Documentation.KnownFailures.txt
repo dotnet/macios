@@ -4270,9 +4270,6 @@ F:Metal.MTLLanguageVersion.v3_1
 F:Metal.MTLLanguageVersion.v3_2
 F:Metal.MTLLanguageVersion.v4_0
 F:Metal.MTLLanguageVersion.v4_1
-F:Metal.MTLMathMode.Fast
-F:Metal.MTLMathMode.Relaxed
-F:Metal.MTLMathMode.Safe
 F:Metal.MTLMatrixLayout.ColumnMajor
 F:Metal.MTLMatrixLayout.RowMajor
 F:Metal.MTLPipelineOption.BindingInfo
@@ -56702,7 +56699,6 @@ T:Metal.MTLLinkedFunctions
 T:Metal.MTLLogicalToPhysicalColorAttachmentMap
 T:Metal.MTLLogStateDescriptor
 T:Metal.MTLLogStateLogHandler
-T:Metal.MTLMathMode
 T:Metal.MTLMatrixLayout
 T:Metal.MTLMeshRenderPipelineDescriptor
 T:Metal.MTLMotionKeyframeData

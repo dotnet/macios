@@ -7733,11 +7733,15 @@ namespace Metal {
 		StoreLibraryInMetalPipelinesScript = 1 << 1,
 	}
 
+	/// <summary>Enumerates how the compiler optimizes floating-point math.</summary>
 	[Native]
 	[Mac (15, 0), TV (18, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum MTLMathMode : long {
+		/// <summary>Disables optimizations that could change the results, such as those that assume no NaN or infinity values.</summary>
 		Safe = 0,
+		/// <summary>Allows some optimizations that can slightly change results.</summary>
 		Relaxed = 1,
+		/// <summary>Allows aggressive optimizations that can change results more significantly.</summary>
 		Fast = 2,
 	}
 

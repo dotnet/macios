@@ -4548,11 +4548,6 @@ F:PassKit.PKPaymentButtonType.TopUp
 F:PassKit.PKPaymentErrorCode.CouponCodeExpired
 F:PassKit.PKPaymentErrorCode.CouponCodeInvalid
 F:PassKit.PKPaymentMethodType.EMoney
-F:PassKit.PKSecureElementPassActivationState.Activated
-F:PassKit.PKSecureElementPassActivationState.Activating
-F:PassKit.PKSecureElementPassActivationState.Deactivated
-F:PassKit.PKSecureElementPassActivationState.RequiresActivation
-F:PassKit.PKSecureElementPassActivationState.Suspended
 F:PassKit.PKShareSecureElementPassErrorCode.SetupError
 F:PassKit.PKShareSecureElementPassErrorCode.UnknownError
 F:PassKit.PKShareSecureElementPassResult.Canceled
@@ -56816,7 +56811,6 @@ T:PassKit.PKPaymentTokenContext
 T:PassKit.PKRecurringPaymentRequest
 T:PassKit.PKRecurringPaymentSummaryItem
 T:PassKit.PKSecureElementPass
-T:PassKit.PKSecureElementPassActivationState
 T:PassKit.PKShareablePassMetadata
 T:PassKit.PKShareablePassMetadataPreview
 T:PassKit.PKShareSecureElementPassErrorCode

@@ -110,14 +110,20 @@ namespace PassKit {
 		Deactivated,
 	}
 
+	/// <summary>Enumerates the activation states of a secure element pass.</summary>
 	[iOS (13, 4)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PKSecureElementPassActivationState : long {
+		/// <summary>The pass is activated.</summary>
 		Activated,
+		/// <summary>The pass requires activation.</summary>
 		RequiresActivation,
+		/// <summary>The pass is being activated.</summary>
 		Activating,
+		/// <summary>The pass is suspended.</summary>
 		Suspended,
+		/// <summary>The pass is deactivated.</summary>
 		Deactivated,
 	}
 

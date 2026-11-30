@@ -82,13 +82,18 @@ namespace SensorKit {
 		Strong,
 	}
 
+	/// <summary>Enumerates what the Headphone Accommodations media enhancement is applied to.</summary>
 	[iOS (26, 0)]
 	[MacCatalyst (26, 0)]
 	[Native]
 	public enum SRAcousticSettingsAccessibilityHeadphoneAccommodationsMediaEnhanceApplication : long {
+		/// <summary>It isn't applied to anything.</summary>
 		None = 1,
+		/// <summary>It's applied to phone calls.</summary>
 		Phone,
+		/// <summary>It's applied to media.</summary>
 		Media,
+		/// <summary>It's applied to both phone calls and media.</summary>
 		PhoneAndMedia,
 	}
 

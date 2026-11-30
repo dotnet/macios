@@ -3592,10 +3592,6 @@ F:MailKit.MEMessageState.Received
 F:MailKit.MEMessageState.Sending
 F:MapKit.MKAnnotationViewCollisionMode.None
 F:MapKit.MKErrorCode.DecodingFailed
-F:MapKit.MKLocalSearchCompleterResultType.Address
-F:MapKit.MKLocalSearchCompleterResultType.PhysicalFeature
-F:MapKit.MKLocalSearchCompleterResultType.PointOfInterest
-F:MapKit.MKLocalSearchCompleterResultType.Query
 F:MapKit.MKLocalSearchRegionPriority.Default
 F:MapKit.MKLocalSearchRegionPriority.Required
 F:MapKit.MKLocalSearchResultType.Address
@@ -55881,7 +55877,6 @@ T:MapKit.MKImageryMapConfiguration
 T:MapKit.MKLocalPointsOfInterestRequest
 T:MapKit.MKLocalSearch
 T:MapKit.MKLocalSearchCompleter
-T:MapKit.MKLocalSearchCompleterResultType
 T:MapKit.MKLocalSearchCompletion
 T:MapKit.MKLocalSearchRegionPriority
 T:MapKit.MKLocalSearchRequest

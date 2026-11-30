@@ -566,30 +566,52 @@ namespace Photos {
 		SdofPlusOriginal_OriginalImage = 9,
 	}
 
+	/// <summary>Enumerates the error codes reported by the Photos framework.</summary>
 	[ErrorDomain ("PHPhotosErrorDomain")]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHPhotosError : long {
+		/// <summary>An internal error occurred.</summary>
 		InternalError = -1,
+		/// <summary>The user cancelled the operation.</summary>
 		UserCancelled = 3072,
+		/// <summary>The volume that contains the photo library is offline.</summary>
 		LibraryVolumeOffline = 3114,
+		/// <summary>The photo library is being handed over to another writer.</summary>
 		RelinquishingLibraryBundleToWriter = 3142,
+		/// <summary>The system photo library is being switched.</summary>
 		SwitchingSystemPhotoLibrary = 3143,
+		/// <summary>The operation needs network access, which wasn't allowed.</summary>
 		NetworkAccessRequired = 3164,
+		/// <summary>A network error occurred.</summary>
 		NetworkError = 3169,
+		/// <summary>No object was found for the identifier.</summary>
 		IdentifierNotFound = 3201,
+		/// <summary>More than one object was found for the identifier.</summary>
 		MultipleIdentifiersFound = 3202,
+		/// <summary>The requested change isn't supported.</summary>
 		ChangeNotSupported = 3300,
+		/// <summary>The operation was interrupted.</summary>
 		OperationInterrupted = 3301,
+		/// <summary>The resource is invalid.</summary>
 		InvalidResource = 3302,
+		/// <summary>A required resource is missing.</summary>
 		MissingResource = 3303,
+		/// <summary>There isn't enough space to complete the operation.</summary>
 		NotEnoughSpace = 3305,
+		/// <summary>The request isn't supported for this asset.</summary>
 		RequestNotSupportedForAsset = 3306,
+		/// <summary>A limit was exceeded.</summary>
 		LimitExceeded = 3307,
+		/// <summary>Access to the photo library is restricted.</summary>
 		AccessRestricted = 3310,
+		/// <summary>The user denied access to the photo library.</summary>
 		AccessUserDenied = 3311,
+		/// <summary>The photo library is inside a File Provider sync root, which isn't supported.</summary>
 		LibraryInFileProviderSyncRoot = 5423,
+		/// <summary>The persistent change token has expired.</summary>
 		PersistentChangeTokenExpired = 3105,
+		/// <summary>The details of the persistent changes aren't available.</summary>
 		PersistentChangeDetailsUnavailable = 3210,
 	}
 

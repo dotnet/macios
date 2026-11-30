@@ -6246,10 +6246,13 @@ namespace HealthKit {
 		NativeHandle Constructor ([NullAllowed] NSPredicate predicate, [NullAllowed] HKQueryAnchor anchor, HKWorkoutEffortRelationshipQueryOptions options, HKWorkoutEffortRelationshipQueryResultsHandler resultsHandler);
 	}
 
+	/// <summary>Enumerates the classifications of breathing disturbances during sleep.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum HKAppleSleepingBreathingDisturbancesClassification : long {
+		/// <summary>Breathing disturbances aren't elevated.</summary>
 		NotElevated,
+		/// <summary>Breathing disturbances are elevated.</summary>
 		Elevated,
 	}
 

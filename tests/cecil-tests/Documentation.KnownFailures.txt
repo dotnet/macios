@@ -3121,8 +3121,6 @@ F:GameKit.GKPeerConnectionState.ConnectedRelay
 F:GameKit.GKReleaseState.Prereleased
 F:GameKit.GKReleaseState.Released
 F:GameKit.GKReleaseState.Unknown
-F:HealthKit.HKAppleSleepingBreathingDisturbancesClassification.Elevated
-F:HealthKit.HKAppleSleepingBreathingDisturbancesClassification.NotElevated
 F:HealthKit.HKAppleWalkingSteadinessClassification.Low
 F:HealthKit.HKAppleWalkingSteadinessClassification.Ok
 F:HealthKit.HKAppleWalkingSteadinessClassification.VeryLow
@@ -55923,7 +55921,6 @@ T:GameSave.GSSyncedDirectoryVersion
 T:HealthKit.HKActivityMoveModeObject
 T:HealthKit.HKAnchoredObjectUpdateHandler
 T:HealthKit.HKAppleSleepingBreathingDisturbances
-T:HealthKit.HKAppleSleepingBreathingDisturbancesClassification
 T:HealthKit.HKAppleWalkingSteadiness
 T:HealthKit.HKAppleWalkingSteadinessClassification
 T:HealthKit.HKAttachment

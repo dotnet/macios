@@ -211,12 +211,6 @@ F:AppKit.NSTextInputTraitType.Yes
 F:AppKit.NSTextSelectionMode.Editable
 F:AppKit.NSTextSelectionMode.NonInteractive
 F:AppKit.NSTextSelectionMode.Selectable
-F:AppKit.NSTextSelectionNavigationDirection.Backward
-F:AppKit.NSTextSelectionNavigationDirection.Down
-F:AppKit.NSTextSelectionNavigationDirection.Forward
-F:AppKit.NSTextSelectionNavigationDirection.Left
-F:AppKit.NSTextSelectionNavigationDirection.Right
-F:AppKit.NSTextSelectionNavigationDirection.Up
 F:AppKit.NSTextSelectionNavigationLayoutOrientation.Horizontal
 F:AppKit.NSTextSelectionNavigationLayoutOrientation.Vertical
 F:AppKit.NSTextSelectionNavigationModifier.Extend
@@ -52450,7 +52444,6 @@ T:AppKit.NSTextSelectionDataSourceEnumerateSubstringsDelegate
 T:AppKit.NSTextSelectionManager
 T:AppKit.NSTextSelectionMode
 T:AppKit.NSTextSelectionNavigation
-T:AppKit.NSTextSelectionNavigationDirection
 T:AppKit.NSTextSelectionNavigationLayoutOrientation
 T:AppKit.NSTextSelectionNavigationModifier
 T:AppKit.NSTextSelectionNavigationWritingDirection

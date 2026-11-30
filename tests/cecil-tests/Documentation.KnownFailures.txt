@@ -1245,9 +1245,6 @@ F:BackgroundAssets.BAManagedErrorCode.AssetPackNotFound
 F:BackgroundAssets.BAManagedErrorCode.FileNotFound
 F:BrowserEngineKit.BEDirectionalTextRange.Length
 F:BrowserEngineKit.BEDirectionalTextRange.Offset
-F:BrowserEngineKit.BEKeyModifierFlags.CapsLock
-F:BrowserEngineKit.BEKeyModifierFlags.None
-F:BrowserEngineKit.BEKeyModifierFlags.Shift
 F:BrowserEngineKit.BEKeyPressState.Down
 F:BrowserEngineKit.BEKeyPressState.Up
 F:BrowserEngineKit.BEScrollViewScrollUpdatePhase.Began
@@ -53661,7 +53658,6 @@ T:BrowserEngineKit.BEDragInteraction
 T:BrowserEngineKit.BEDragInteractionDelegateGetDragItemsCallback
 T:BrowserEngineKit.BEKeyEntry
 T:BrowserEngineKit.BEKeyEntryContext
-T:BrowserEngineKit.BEKeyModifierFlags
 T:BrowserEngineKit.BEKeyPressState
 T:BrowserEngineKit.BELayerHierarchy
 T:BrowserEngineKit.BELayerHierarchyHandle

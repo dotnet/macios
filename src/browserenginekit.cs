@@ -472,12 +472,16 @@ namespace BrowserEngineKit {
 		AddUnderline = 1uL << 0,
 	}
 
+	/// <summary>Enumerates the modifier keys that can be held during a key press.</summary>
 	[TV (17, 4), NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Flags]
 	[Native]
 	public enum BEKeyModifierFlags : long {
+		/// <summary>No modifier keys.</summary>
 		None,
+		/// <summary>The Shift key.</summary>
 		Shift,
+		/// <summary>The Caps Lock key.</summary>
 		CapsLock,
 	}
 

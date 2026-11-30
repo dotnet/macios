@@ -432,12 +432,17 @@ namespace SensorKit {
 		BypassVoiceProcessing = (1uL << 0),
 	}
 
+	/// <summary>Enumerates conditions that can affect a wrist temperature sample. Values can be combined.</summary>
 	[Flags, NoTV, NoMac, iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum SRWristTemperatureCondition : ulong {
+		/// <summary>No conditions apply.</summary>
 		None = 0x0,
+		/// <summary>The device was off the wrist.</summary>
 		OffWrist = 1uL << 0,
+		/// <summary>The device was on the charger.</summary>
 		OnCharger = 1uL << 1,
+		/// <summary>The device was in motion.</summary>
 		InMotion = 1uL << 2,
 	}
 

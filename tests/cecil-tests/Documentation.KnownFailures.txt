@@ -5146,10 +5146,6 @@ F:Security.TlsProtocolVersion.Tls12
 F:Security.TlsProtocolVersion.Tls13
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:SensorKit.SRWristTemperatureCondition.InMotion
-F:SensorKit.SRWristTemperatureCondition.None
-F:SensorKit.SRWristTemperatureCondition.OffWrist
-F:SensorKit.SRWristTemperatureCondition.OnCharger
 F:SharedWithYou.SWAttributionViewBackgroundStyle.Color
 F:SharedWithYou.SWAttributionViewBackgroundStyle.Default
 F:SharedWithYou.SWAttributionViewBackgroundStyle.Material
@@ -57573,7 +57569,6 @@ T:SensorKit.SRVisit
 T:SensorKit.SRWebUsage
 T:SensorKit.SRWristDetection
 T:SensorKit.SRWristTemperature
-T:SensorKit.SRWristTemperatureCondition
 T:SensorKit.SRWristTemperatureSession
 T:ServiceManagement.SMAppService
 T:SharedWithYou.SWAttributionView

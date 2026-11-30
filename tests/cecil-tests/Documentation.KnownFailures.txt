@@ -1144,9 +1144,6 @@ F:CallKit.CXErrorCodeIncomingCallError.CallIsProtected
 F:CallKit.CXErrorCodeIncomingCallError.FilteredBySensitiveParticipants
 F:CallKit.CXErrorCodeIncomingCallError.FilteredDuringRestrictedSharingMode
 F:CallKit.CXErrorCodeRequestTransactionError.CallIsProtected
-F:CarPlay.CPTextButtonStyle.Cancel
-F:CarPlay.CPTextButtonStyle.Confirm
-F:CarPlay.CPTextButtonStyle.Normal
 F:CarPlay.CPTrafficSide.Left
 F:CarPlay.CPTrafficSide.Right
 F:CFNetwork.CFHTTPMessage.AuthenticationScheme.Basic
@@ -53982,7 +53979,6 @@ T:CarPlay.CPTemplateApplicationInstrumentClusterScene
 T:CarPlay.CPTemplateApplicationScene
 T:CarPlay.CPTemplateOperationCompletionHandler
 T:CarPlay.CPTextButton
-T:CarPlay.CPTextButtonStyle
 T:CarPlay.CPThumbnailImage
 T:CarPlay.CPTimeRemainingColor
 T:CarPlay.CPTrafficSide

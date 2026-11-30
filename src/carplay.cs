@@ -216,11 +216,15 @@ namespace CarPlay {
 		Mute,
 	}
 
+	/// <summary>Enumerates the styles of a text button.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	[Native]
 	public enum CPTextButtonStyle : long {
+		/// <summary>The normal style.</summary>
 		Normal = 0,
+		/// <summary>The style for a button that cancels an action.</summary>
 		Cancel,
+		/// <summary>The style for a button that confirms an action.</summary>
 		Confirm,
 	}
 

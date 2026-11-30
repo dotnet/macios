@@ -2918,15 +2918,22 @@ namespace Intents {
 		Sunday = (1uL << 6),
 	}
 
+	/// <summary>Enumerates the response codes for a list-cars intent.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum INListCarsIntentResponseCode : long {
+		/// <summary>No response code was specified.</summary>
 		Unspecified = 0,
+		/// <summary>The intent is ready to be handled.</summary>
 		Ready,
+		/// <summary>The intent is being handled and is still in progress.</summary>
 		InProgress,
+		/// <summary>The intent was handled successfully.</summary>
 		Success,
+		/// <summary>The intent could not be handled.</summary>
 		Failure,
+		/// <summary>The intent could not be handled in the extension, and the app must be launched to handle it.</summary>
 		FailureRequiringAppLaunch,
 	}
 

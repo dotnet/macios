@@ -3760,12 +3760,6 @@ F:Intents.INIntentIdentifier.AnswerCall
 F:Intents.INIntentIdentifier.HangUpCall
 F:Intents.INIntentIdentifier.None
 F:Intents.INIntentIdentifier.StartCall
-F:Intents.INListCarsIntentResponseCode.Failure
-F:Intents.INListCarsIntentResponseCode.FailureRequiringAppLaunch
-F:Intents.INListCarsIntentResponseCode.InProgress
-F:Intents.INListCarsIntentResponseCode.Ready
-F:Intents.INListCarsIntentResponseCode.Success
-F:Intents.INListCarsIntentResponseCode.Unspecified
 F:Intents.INMediaAffinityType.Dislike
 F:Intents.INMediaAffinityType.Like
 F:Intents.INMediaAffinityType.Unknown
@@ -56410,7 +56404,6 @@ T:Intents.INInteraction
 T:Intents.INLengthResolutionResult
 T:Intents.INListCarsIntent
 T:Intents.INListCarsIntentResponse
-T:Intents.INListCarsIntentResponseCode
 T:Intents.INLocationRelevanceProvider
 T:Intents.INLodgingReservation
 T:Intents.INMassResolutionResult

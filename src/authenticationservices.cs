@@ -179,11 +179,15 @@ namespace AuthenticationServices {
 		SetupAssistant = 1 << 6,
 	}
 
+	/// <summary>Enumerates whether a web browser may manage public key credentials.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (16, 4)]
 	[Native]
 	public enum ASAuthorizationWebBrowserPublicKeyCredentialManagerAuthorizationState : long {
+		/// <summary>The user authorized the browser.</summary>
 		Authorized,
+		/// <summary>The user denied the browser.</summary>
 		Denied,
+		/// <summary>The user hasn't decided yet.</summary>
 		NotDetermined,
 	}
 

@@ -423,10 +423,14 @@ namespace ImageCaptureCore {
 		Lf = 78,
 	}
 
+	/// <summary>Enumerates the states of a scanner functional unit.</summary>
 	[Flags]
 	public enum ICScannerFunctionalUnitState : uint {
+		/// <summary>The functional unit is ready.</summary>
 		Ready = (1u << 0),
+		/// <summary>A scan is in progress.</summary>
 		ScanInProgress = (1u << 1),
+		/// <summary>An overview scan is in progress.</summary>
 		OverviewScanInProgress = (1u << 2),
 	}
 

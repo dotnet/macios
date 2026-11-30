@@ -3538,14 +3538,6 @@ F:IdentityLookup.ILMessageFilterSubAction.TransactionalPublicServices
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalReminders
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalRewards
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalWeather
-F:ImageCaptureCore.ICBrowsedDeviceType.Bluetooth
-F:ImageCaptureCore.ICBrowsedDeviceType.Bonjour
-F:ImageCaptureCore.ICBrowsedDeviceType.Camera
-F:ImageCaptureCore.ICBrowsedDeviceType.Local
-F:ImageCaptureCore.ICBrowsedDeviceType.None
-F:ImageCaptureCore.ICBrowsedDeviceType.Remote
-F:ImageCaptureCore.ICBrowsedDeviceType.Scanner
-F:ImageCaptureCore.ICBrowsedDeviceType.Shared
 F:ImageCaptureCore.ICDeviceLocationType.Bluetooth
 F:ImageCaptureCore.ICDeviceLocationType.Bonjour
 F:ImageCaptureCore.ICDeviceLocationType.Local
@@ -55992,7 +55984,6 @@ T:IdentityLookup.ILMessageFilterCapabilitiesQueryRequest
 T:IdentityLookup.ILMessageFilterCapabilitiesQueryResponse
 T:IdentityLookup.ILMessageFilterError
 T:IdentityLookup.ILMessageFilterSubAction
-T:ImageCaptureCore.ICBrowsedDeviceType
 T:ImageCaptureCore.ICButtonType
 T:ImageCaptureCore.ICCameraDevice
 T:ImageCaptureCore.ICCameraDevice.DidDownloadDataDelegate

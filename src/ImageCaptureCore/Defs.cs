@@ -127,16 +127,25 @@ namespace ImageCaptureCore {
 	}
 
 	// Combination of ICDeviceTypeMask and ICDeviceLocationTypeMask
+	/// <summary>Enumerates the kinds of devices a device browser looks for.</summary>
 	[Native]
 	[Flags]
 	public enum ICBrowsedDeviceType : ulong {
+		/// <summary>No devices.</summary>
 		None = 0,
+		/// <summary>Cameras.</summary>
 		Camera = 1,
+		/// <summary>Scanners.</summary>
 		Scanner = 2,
+		/// <summary>Devices that are directly connected to this computer.</summary>
 		Local = 256,
+		/// <summary>Devices that are shared by another computer.</summary>
 		Shared = 512,
+		/// <summary>Devices found over Bonjour.</summary>
 		Bonjour = 1024,
+		/// <summary>Devices connected over Bluetooth.</summary>
 		Bluetooth = 2048,
+		/// <summary>Devices that aren't directly connected to this computer (shared, Bonjour and Bluetooth devices).</summary>
 		Remote = 65024,
 	}
 

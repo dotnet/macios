@@ -439,13 +439,18 @@ namespace Accessibility {
 		NSString Ssml { get; }
 	}
 
+	/// <summary>Enumerates the errors that can occur in a feature override session.</summary>
 	[iOS (18, 2), NoTV, NoMacCatalyst, NoMac]
 	[Native]
 	[ErrorDomain ("AXFeatureOverrideSessionErrorDomain")]
 	public enum AXFeatureOverrideSessionError : long {
+		/// <summary>An undefined error occurred.</summary>
 		Undefined = 0,
+		/// <summary>The app doesn't have the required entitlement.</summary>
 		AppNotEntitled,
+		/// <summary>The override is already active.</summary>
 		OverrideIsAlreadyActive,
+		/// <summary>No override was found for the given UUID.</summary>
 		OverrideNotFoundForUUID,
 	}
 

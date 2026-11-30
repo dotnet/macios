@@ -1627,10 +1627,13 @@ namespace AuthenticationServices {
 		TokenExchange = 1L << 4,
 	}
 
+	/// <summary>Enumerates the versions of the Platform SSO protocol.</summary>
 	[NoTV, NoiOS, NoMacCatalyst]
 	[Native]
 	public enum ASAuthorizationProviderExtensionPlatformSSOProtocolVersion : long {
+		/// <summary>Version 1.0.</summary>
 		Version1_0 = 0,
+		/// <summary>Version 2.0.</summary>
 		Version2_0 = 1,
 	}
 

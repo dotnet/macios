@@ -10,10 +10,13 @@ using NMatrix4 = global::CoreGraphics.NMatrix4;
 
 namespace Phase {
 
+	/// <summary>Enumerates how the engine is updated.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseUpdateMode : long {
+		/// <summary>The engine is updated automatically.</summary>
 		Automatic = 0,
+		/// <summary>The app updates the engine explicitly.</summary>
 		Manual = 1,
 	}
 

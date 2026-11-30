@@ -310,12 +310,16 @@ namespace MLCompute {
 		Constant = 3,
 	}
 
+	/// <summary>Enumerates the types of pooling.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum MLCPoolingType {
+		/// <summary>Max pooling.</summary>
 		Max = 1,
+		/// <summary>Average pooling.</summary>
 		Average = 2,
+		/// <summary>L2-norm pooling.</summary>
 		L2Norm = 3,
 		// Count, // must be last, not available in swift
 	}

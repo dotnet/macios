@@ -291,9 +291,11 @@ namespace FileProvider {
 		KnownSparseRanges = 1uL << 0,
 	}
 
+	/// <summary>Enumerates the options for fetching the contents of an item.</summary>
 	[Flags, NoTV, NoMacCatalyst, NoiOS]
 	[Native]
 	public enum NSFileProviderFetchContentsOptions : ulong {
+		/// <summary>The fetched contents must be of the requested version.</summary>
 		StrictVersioning = 1uL << 0,
 	}
 

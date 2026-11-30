@@ -2380,7 +2380,6 @@ F:FileProvider.NSFileProviderError.ProviderTranslocated
 F:FileProvider.NSFileProviderError.UnsyncedEdits
 F:FileProvider.NSFileProviderError.VersionNoLongerAvailable
 F:FileProvider.NSFileProviderError.VersionOutOfDate
-F:FileProvider.NSFileProviderFetchContentsOptions.StrictVersioning
 F:FileProvider.NSFileProviderFileSystemFlags.Hidden
 F:FileProvider.NSFileProviderFileSystemFlags.PathExtensionHidden
 F:FileProvider.NSFileProviderFileSystemFlags.UserExecutable
@@ -54478,7 +54477,6 @@ T:FileProvider.NSFileProviderDomainVersion
 T:FileProvider.NSFileProviderExternalVolumeHandlingShouldConnectExternalDomainCallback
 T:FileProvider.NSFileProviderFavoriteRank
 T:FileProvider.NSFileProviderFetchContentsCompletionHandler
-T:FileProvider.NSFileProviderFetchContentsOptions
 T:FileProvider.NSFileProviderFileSystemFlags
 T:FileProvider.NSFileProviderGetIdentifierHandler
 T:FileProvider.NSFileProviderItemFields

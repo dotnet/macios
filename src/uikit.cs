@@ -253,11 +253,15 @@ namespace UIKit {
 		Always,
 	}
 
+	/// <summary>Enumerates the indicators a button configuration can show.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UIButtonConfigurationIndicator : long {
+		/// <summary>The system picks the indicator.</summary>
 		Automatic,
+		/// <summary>No indicator.</summary>
 		None,
+		/// <summary>A pop-up indicator.</summary>
 		Popup,
 	}
 

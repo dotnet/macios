@@ -6,10 +6,13 @@ using UniformTypeIdentifiers;
 
 namespace AVSystemRouting {
 
+	/// <summary>Enumerates how an app is launched for a system route.</summary>
 	[iOS (27, 0)]
 	[Native]
 	public enum AVSystemRouteLaunchMode : long {
+		/// <summary>The app is launched in the foreground.</summary>
 		Application,
+		/// <summary>The app is launched as a player.</summary>
 		Player,
 	}
 

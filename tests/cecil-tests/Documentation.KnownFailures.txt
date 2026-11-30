@@ -912,8 +912,6 @@ F:AVKit.AVKitError.ContentDisallowedByPasscode
 F:AVKit.AVKitError.ContentDisallowedByProfile
 F:AVKit.AVKitError.ContentRatingUnknown
 F:AVKit.AVKitError.RecordingFailed
-F:AVSystemRouting.AVSystemRouteLaunchMode.Application
-F:AVSystemRouting.AVSystemRouteLaunchMode.Player
 F:AVSystemRouting.AVSystemRoutingError.ConnectionFailed
 F:BrowserEngineKit.BEAccessibilityContainerType.Alert
 F:BrowserEngineKit.BEAccessibilityContainerType.Article
@@ -53322,7 +53320,6 @@ T:AVSystemRouting.AVSystemRouteControllerObserverCompletionHandler
 T:AVSystemRouting.AVSystemRouteDataChannel
 T:AVSystemRouting.AVSystemRouteDataCompletionHandler
 T:AVSystemRouting.AVSystemRouteEvent
-T:AVSystemRouting.AVSystemRouteLaunchMode
 T:AVSystemRouting.AVSystemRouteMediaSession
 T:AVSystemRouting.AVSystemRouteSession
 T:AVSystemRouting.AVSystemRouteSessionStartHandler

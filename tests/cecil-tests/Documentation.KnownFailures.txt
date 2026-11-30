@@ -4215,15 +4215,6 @@ F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Ndhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Nhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oidhw
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oihw
-F:MLCompute.MLCLossType.CategoricalCrossEntropy
-F:MLCompute.MLCLossType.CosineDistance
-F:MLCompute.MLCLossType.Hinge
-F:MLCompute.MLCLossType.Huber
-F:MLCompute.MLCLossType.Log
-F:MLCompute.MLCLossType.MeanAbsoluteError
-F:MLCompute.MLCLossType.MeanSquaredError
-F:MLCompute.MLCLossType.SigmoidCrossEntropy
-F:MLCompute.MLCLossType.SoftmaxCrossEntropy
 F:MLCompute.MLCLstmResultMode.Output
 F:MLCompute.MLCLstmResultMode.OutputAndStates
 F:MLCompute.MLCPaddingPolicy.Same
@@ -56783,7 +56774,6 @@ T:MLCompute.MLCLayer
 T:MLCompute.MLCLayerNormalizationLayer
 T:MLCompute.MLCLossDescriptor
 T:MLCompute.MLCLossLayer
-T:MLCompute.MLCLossType
 T:MLCompute.MLCLossTypeExtensions
 T:MLCompute.MLCLstmDescriptor
 T:MLCompute.MLCLstmLayer

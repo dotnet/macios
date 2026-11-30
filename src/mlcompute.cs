@@ -245,18 +245,28 @@ namespace MLCompute {
 		ComputeAllGradients = 0x8,
 	}
 
+	/// <summary>Enumerates the types of loss function.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum MLCLossType {
+		/// <summary>Mean absolute error.</summary>
 		MeanAbsoluteError = 0,
+		/// <summary>Mean squared error.</summary>
 		MeanSquaredError = 1,
+		/// <summary>Softmax cross entropy.</summary>
 		SoftmaxCrossEntropy = 2,
+		/// <summary>Sigmoid cross entropy.</summary>
 		SigmoidCrossEntropy = 3,
+		/// <summary>Categorical cross entropy.</summary>
 		CategoricalCrossEntropy = 4,
+		/// <summary>Hinge loss.</summary>
 		Hinge = 5,
+		/// <summary>Huber loss.</summary>
 		Huber = 6,
+		/// <summary>Cosine distance.</summary>
 		CosineDistance = 7,
+		/// <summary>Log loss.</summary>
 		Log = 8,
 		// Count, // must be last, not available in swift
 	}

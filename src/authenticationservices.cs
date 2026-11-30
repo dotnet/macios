@@ -3045,18 +3045,23 @@ namespace AuthenticationServices {
 		ASAuthorizationPublicKeyCredentialLargeBlobRegistrationOutput LargeBlobRegistrationOutput { get; }
 	}
 
+	/// <summary>Enumerates the encryption algorithms of a Platform SSO extension.</summary>
 	[NoTV, Mac (15, 0), NoiOS, NoMacCatalyst]
 	[BackingFieldType (typeof (NSNumber))]
 	public enum ASAuthorizationProviderExtensionEncryptionAlgorithm {
+		/// <summary>ECDHE with AES-256-GCM.</summary>
 		[Field ("ASAuthorizationProviderExtensionEncryptionAlgorithmECDHE_A256GCM")]
 		EcdheA256Gcm,
 
+		/// <summary>HPKE with P-256, SHA-256 and AES-256-GCM.</summary>
 		[Field ("ASAuthorizationProviderExtensionEncryptionAlgorithmHPKE_P256_SHA256_AES_GCM_256")]
 		HpkeP256Sha256AesGcm256,
 
+		/// <summary>HPKE with P-384, SHA-384 and AES-256-GCM.</summary>
 		[Field ("ASAuthorizationProviderExtensionEncryptionAlgorithmHPKE_P384_SHA384_AES_GCM_256")]
 		HpkeP384Sha384AesGcm256,
 
+		/// <summary>HPKE with Curve25519, SHA-256 and ChaCha20-Poly1305.</summary>
 		[Field ("ASAuthorizationProviderExtensionEncryptionAlgorithmHPKE_Curve25519_SHA256_ChachaPoly")]
 		HpkeCurve25519Sha256ChachaPoly,
 	}

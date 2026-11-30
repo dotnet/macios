@@ -4039,11 +4039,15 @@ namespace UIKit {
 		High,
 	}
 
+	/// <summary>Enumerates the legibility weights of text.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UILegibilityWeight : long {
+		/// <summary>The weight isn't specified.</summary>
 		Unspecified = -1,
+		/// <summary>The regular weight.</summary>
 		Regular,
+		/// <summary>A bold weight, to improve legibility.</summary>
 		Bold,
 	}
 

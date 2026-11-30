@@ -786,11 +786,14 @@ namespace CoreNFC {
 		NFCNdefMessage GetNdefMessagePayload ();
 	}
 
+	/// <summary>Enumerates the encryption algorithms used by a FeliCa tag.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NFCFeliCaEncryptionId
 		: long {
+		/// <summary>Advanced Encryption Standard (AES).</summary>
 		Aes = 79,
+		/// <summary>Data Encryption Standard (DES).</summary>
 		Des = 65,
 	}
 

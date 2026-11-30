@@ -1652,8 +1652,6 @@ F:CoreMotion.CMWaterSubmersionDepthState.Unknown
 F:CoreMotion.CMWaterSubmersionState.NotSubmerged
 F:CoreMotion.CMWaterSubmersionState.Submerged
 F:CoreMotion.CMWaterSubmersionState.Unknown
-F:CoreNFC.NFCFeliCaEncryptionId.Aes
-F:CoreNFC.NFCFeliCaEncryptionId.Des
 F:CoreNFC.NFCFeliCaPollingRequestCode.CommunicationPerformance
 F:CoreNFC.NFCFeliCaPollingRequestCode.NoRequest
 F:CoreNFC.NFCFeliCaPollingRequestCode.SystemCode
@@ -54214,7 +54212,6 @@ T:CoreMotion.CMWaterSubmersionManager
 T:CoreMotion.CMWaterSubmersionMeasurement
 T:CoreMotion.CMWaterSubmersionState
 T:CoreMotion.CMWaterTemperature
-T:CoreNFC.NFCFeliCaEncryptionId
 T:CoreNFC.NFCFeliCaPollingCompletionHandler
 T:CoreNFC.NFCFeliCaPollingRequestCode
 T:CoreNFC.NFCFeliCaPollingTimeSlot

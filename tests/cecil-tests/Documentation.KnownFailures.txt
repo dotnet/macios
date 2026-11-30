@@ -4214,9 +4214,6 @@ F:MediaExtension.MEFormatReaderParseAdditionalFragmentsStatus.SizeIncreased
 F:MessageUI.MFMailComposeControllerDeferredAction.AddMissingRecipients
 F:MessageUI.MFMailComposeControllerDeferredAction.AdjustInsertionPoint
 F:MessageUI.MFMailComposeControllerDeferredAction.None
-F:Metal.MTL4RenderEncoderOptions.None
-F:Metal.MTL4RenderEncoderOptions.Resuming
-F:Metal.MTL4RenderEncoderOptions.Suspending
 F:Metal.MTL4ShaderReflection.BindingInfo
 F:Metal.MTL4ShaderReflection.BufferTypeInfo
 F:Metal.MTL4ShaderReflection.None
@@ -56893,7 +56890,6 @@ T:Metal.MTL4PipelineDescriptor
 T:Metal.MTL4PipelineOptions
 T:Metal.MTL4PipelineStageDynamicLinkingDescriptor
 T:Metal.MTL4PrimitiveAccelerationStructureDescriptor
-T:Metal.MTL4RenderEncoderOptions
 T:Metal.MTL4RenderPassDescriptor
 T:Metal.MTL4RenderPipelineBinaryFunctionsDescriptor
 T:Metal.MTL4RenderPipelineColorAttachmentDescriptor

@@ -2571,11 +2571,15 @@ namespace Metal {
 		Binaries = (1 << 1),
 	}
 
+	/// <summary>Enumerates the options for a Metal 4 render command encoder.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTL4RenderEncoderOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>The render pass is suspended at the end of this encoder, so it can be resumed later.</summary>
 		Suspending = (1uL << 0),
+		/// <summary>The render pass resumes a previously suspended render pass.</summary>
 		Resuming = (1uL << 1),
 	}
 

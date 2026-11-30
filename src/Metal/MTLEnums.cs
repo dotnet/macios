@@ -2507,10 +2507,13 @@ namespace Metal {
 		LzBitmap = 4,
 	}
 
+	/// <summary>Enumerates the status of a compression operation.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLIOCompressionStatus : long {
+		/// <summary>The compression finished successfully.</summary>
 		Complete = 0,
+		/// <summary>The compression failed.</summary>
 		Error = 1,
 	}
 

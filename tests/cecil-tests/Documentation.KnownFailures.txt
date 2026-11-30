@@ -4279,8 +4279,6 @@ F:Metal.MTLIntersectionFunctionSignature.PrimitiveMotion
 F:Metal.MTLIntersectionFunctionSignature.TriangleData
 F:Metal.MTLIntersectionFunctionSignature.UserData
 F:Metal.MTLIntersectionFunctionSignature.WorldSpaceData
-F:Metal.MTLIOCompressionStatus.Complete
-F:Metal.MTLIOCompressionStatus.Error
 F:Metal.MTLIOError.Internal
 F:Metal.MTLIOError.UrlInvalid
 F:Metal.MTLIOPriority.High
@@ -56808,7 +56806,6 @@ T:Metal.MTLIntersectionFunctionSignature
 T:Metal.MTLIntersectionFunctionTableDescriptor
 T:Metal.MTLIntersectionFunctionTableExtensions
 T:Metal.MTLIOCompressionContext
-T:Metal.MTLIOCompressionStatus
 T:Metal.MTLIOError
 T:Metal.MTLIOPriority
 T:Metal.MTLIOStatus

@@ -3754,10 +3754,6 @@ F:Intents.INCallRecordType.Ringing
 F:Intents.INCallRecordTypeOptions.InProgress
 F:Intents.INCallRecordTypeOptions.OnHold
 F:Intents.INCallRecordTypeOptions.Ringing
-F:Intents.INFocusStatusAuthorizationStatus.Authorized
-F:Intents.INFocusStatusAuthorizationStatus.Denied
-F:Intents.INFocusStatusAuthorizationStatus.NotDetermined
-F:Intents.INFocusStatusAuthorizationStatus.Restricted
 F:Intents.INGetReservationDetailsIntentResponseCode.Failure
 F:Intents.INGetReservationDetailsIntentResponseCode.FailureRequiringAppLaunch
 F:Intents.INGetReservationDetailsIntentResponseCode.InProgress
@@ -56411,7 +56407,6 @@ T:Intents.INFileResolutionResult
 T:Intents.INFlight
 T:Intents.INFlightReservation
 T:Intents.INFocusStatus
-T:Intents.INFocusStatusAuthorizationStatus
 T:Intents.INFocusStatusCenter
 T:Intents.INGetReservationDetailsIntent
 T:Intents.INGetReservationDetailsIntentResponse

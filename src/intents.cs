@@ -14449,12 +14449,17 @@ namespace Intents {
 		INFlight Flight { get; }
 	}
 
+	/// <summary>Enumerates the authorization states for sharing the Focus status.</summary>
 	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum INFocusStatusAuthorizationStatus : long {
+		/// <summary>The user hasn't yet decided whether to allow access.</summary>
 		NotDetermined = 0,
+		/// <summary>Access is restricted, and the user can't change it.</summary>
 		Restricted,
+		/// <summary>The user denied access.</summary>
 		Denied,
+		/// <summary>The user granted access.</summary>
 		Authorized,
 	}
 

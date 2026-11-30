@@ -788,12 +788,17 @@ namespace AuthenticationServices {
 		ASUserAgeRange UserAgeRange { get; }
 	}
 
+	/// <summary>Enumerates the states of an Apple ID credential.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum ASAuthorizationAppleIdProviderCredentialState : long {
+		/// <summary>The user revoked the authorization.</summary>
 		Revoked,
+		/// <summary>The user is authorized.</summary>
 		Authorized,
+		/// <summary>The credential wasn't found.</summary>
 		NotFound,
+		/// <summary>The app was transferred to a different developer team, and the user needs to sign in again.</summary>
 		Transferred,
 	}
 

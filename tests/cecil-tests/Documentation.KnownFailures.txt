@@ -6271,7 +6271,6 @@ F:VideoSubscriberAccount.VSUserAccountQueryOptions.AllDevices
 F:VideoSubscriberAccount.VSUserAccountQueryOptions.None
 F:VideoSubscriberAccount.VSUserAccountType.Free
 F:VideoSubscriberAccount.VSUserAccountType.Paid
-F:VideoToolbox.VTCameraCalibrationLensDomain.Color
 F:VideoToolbox.VTCameraCalibrationLensRole.Left
 F:VideoToolbox.VTCameraCalibrationLensRole.Mono
 F:VideoToolbox.VTCameraCalibrationLensRole.Right
@@ -58282,7 +58281,6 @@ T:VideoSubscriberAccount.VSUserAccountManagerQueryAutoSignInTokenCallback
 T:VideoSubscriberAccount.VSUserAccountManagerRequestAutoSignInAuthorizationCallback
 T:VideoSubscriberAccount.VSUserAccountQueryOptions
 T:VideoSubscriberAccount.VSUserAccountType
-T:VideoToolbox.VTCameraCalibrationLensDomain
 T:VideoToolbox.VTCameraCalibrationLensRole
 T:VideoToolbox.VTCompressionPreset
 T:VideoToolbox.VTCompressionPresetKey

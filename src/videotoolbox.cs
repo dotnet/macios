@@ -970,8 +970,10 @@ namespace VideoToolbox {
 		ParametricLens,
 	}
 
+	/// <summary>Enumerates the lens domains used in camera calibration data.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum VTCameraCalibrationLensDomain {
+		/// <summary>The color domain.</summary>
 		[Field ("kVTCameraCalibrationLensDomain_Color")]
 		Color,
 	}

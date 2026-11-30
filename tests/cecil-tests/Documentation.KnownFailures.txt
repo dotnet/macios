@@ -3747,8 +3747,6 @@ F:ImageIO.CGImagePropertyTgaCompression.None
 F:ImageIO.CGImagePropertyTgaCompression.Rle
 F:ImageKit.IKCameraDeviceViewDisplayMode.None
 F:ImageKit.IKScannerDeviceViewDisplayMode.None
-F:Intents.INAddMediaMediaDestinationUnsupportedReason.PlaylistNameNotFound
-F:Intents.INAddMediaMediaDestinationUnsupportedReason.PlaylistNotEditable
 F:Intents.INAddMediaMediaItemUnsupportedReason.CellularDataSettings
 F:Intents.INAddMediaMediaItemUnsupportedReason.ExplicitContentSettings
 F:Intents.INAddMediaMediaItemUnsupportedReason.LoginRequired
@@ -56438,7 +56436,6 @@ T:ImageKit.SaveOptionsShouldShowUTType
 T:Intents.INAddMediaIntent
 T:Intents.INAddMediaIntentResponse
 T:Intents.INAddMediaMediaDestinationResolutionResult
-T:Intents.INAddMediaMediaDestinationUnsupportedReason
 T:Intents.INAddMediaMediaItemResolutionResult
 T:Intents.INAddMediaMediaItemUnsupportedReason
 T:Intents.INAddTasksTargetTaskListConfirmationReason

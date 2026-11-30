@@ -2843,11 +2843,14 @@ namespace Intents {
 		RegionRestriction,
 	}
 
+	/// <summary>Enumerates the reasons why a media destination can't be used by an add-media intent.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INAddMediaMediaDestinationUnsupportedReason : long {
+		/// <summary>No playlist with the given name was found.</summary>
 		PlaylistNameNotFound = 1,
+		/// <summary>The playlist can't be edited.</summary>
 		PlaylistNotEditable = 2,
 	}
 

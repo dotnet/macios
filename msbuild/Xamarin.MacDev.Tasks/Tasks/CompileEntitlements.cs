@@ -65,6 +65,8 @@ namespace Xamarin.MacDev.Tasks {
 
 		public bool Debug { get; set; }
 
+		public bool DiscoverEmbeddedProvisioningProfile { get; set; }
+
 		public bool GenerateArchivedExpandedEntitlements { get; set; } = true;
 
 		public string Entitlements { get; set; } = string.Empty;
@@ -468,6 +470,12 @@ namespace Xamarin.MacDev.Tasks {
 			default:
 				Log.LogError (MSBStrings.E0048, SdkPlatform);
 				return false;
+			}
+
+			if (DiscoverEmbeddedProvisioningProfile && string.IsNullOrEmpty (ProvisioningProfile)) {
+				var embeddedProfile = Path.Combine (AppBundleDir, platform == MobileProvisionPlatform.MacOS ? "Contents/embedded.provisionprofile" : "embedded.mobileprovision");
+				if (File.Exists (embeddedProfile))
+					ProvisioningProfile = embeddedProfile;
 			}
 
 			if (!string.IsNullOrEmpty (ProvisioningProfile)) {

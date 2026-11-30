@@ -2845,9 +2845,6 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<_AdditionalAppExtensionContents Condition="'$(_PlatformName)' == 'macOS' Or '$(_PlatformName)' == 'MacCatalyst'">Contents/</_AdditionalAppExtensionContents>
 			<_AdditionalAppExtensionEntitlements>%(AdditionalAppExtensions.CodesignEntitlements)</_AdditionalAppExtensionEntitlements>
 			<_AdditionalAppExtensionEntitlements Condition="'$(_AdditionalAppExtensionEntitlements)' == '' And Exists('%(AdditionalAppExtensions.Identity)/%(AdditionalAppExtensions.Name).entitlements')">%(AdditionalAppExtensions.Identity)/%(AdditionalAppExtensions.Name).entitlements</_AdditionalAppExtensionEntitlements>
-			<_AdditionalAppExtensionProvisioningProfile></_AdditionalAppExtensionProvisioningProfile>
-			<_AdditionalAppExtensionProvisioningProfile Condition="Exists('$(_AdditionalAppExtensionBundle)/embedded.mobileprovision')">$(_AdditionalAppExtensionBundle)/embedded.mobileprovision</_AdditionalAppExtensionProvisioningProfile>
-			<_AdditionalAppExtensionProvisioningProfile Condition="Exists('$(_AdditionalAppExtensionBundle)/Contents/embedded.provisionprofile')">$(_AdditionalAppExtensionBundle)/Contents/embedded.provisionprofile</_AdditionalAppExtensionProvisioningProfile>
 		</PropertyGroup>
 		<ReadAppManifest
 			SessionId="$(BuildSessionId)"
@@ -2864,9 +2861,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			BundleIdentifier="$(_AdditionalAppExtensionBundleIdentifier)"
 			CompiledEntitlements="$(DeviceSpecificIntermediateOutputPath)additional-app-extensions\%(AdditionalAppExtensions.Name).xcent"
 			Debug="$(_BundlerDebug)"
+			DiscoverEmbeddedProvisioningProfile="true"
 			Entitlements="$(_AdditionalAppExtensionEntitlements)"
 			GenerateArchivedExpandedEntitlements="false"
-			ProvisioningProfile="$(_AdditionalAppExtensionProvisioningProfile)"
 			SdkDevPath="$(_SdkDevPath)"
 			SdkIsSimulator="$(_SdkIsSimulator)"
 			SdkPlatform="$(_SdkPlatform)"

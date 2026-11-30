@@ -1144,12 +1144,6 @@ F:CallKit.CXErrorCodeIncomingCallError.CallIsProtected
 F:CallKit.CXErrorCodeIncomingCallError.FilteredBySensitiveParticipants
 F:CallKit.CXErrorCodeIncomingCallError.FilteredDuringRestrictedSharingMode
 F:CallKit.CXErrorCodeRequestTransactionError.CallIsProtected
-F:CarPlay.CPRouteSource.Inactive
-F:CarPlay.CPRouteSource.IOSDestinationsOnly
-F:CarPlay.CPRouteSource.IOSRouteDestinationsModified
-F:CarPlay.CPRouteSource.IOSRouteModified
-F:CarPlay.CPRouteSource.IOSUnchanged
-F:CarPlay.CPRouteSource.Vehicle
 F:CarPlay.CPTextButtonStyle.Cancel
 F:CarPlay.CPTextButtonStyle.Confirm
 F:CarPlay.CPTextButtonStyle.Normal
@@ -53979,7 +53973,6 @@ T:CarPlay.CPPointOfInterestTemplate
 T:CarPlay.CPRouteDetail
 T:CarPlay.CPRouteInformation
 T:CarPlay.CPRouteSegment
-T:CarPlay.CPRouteSource
 T:CarPlay.CPSearchTemplateDelegateUpdateHandler
 T:CarPlay.CPSelectableListItemHandler
 T:CarPlay.CPSportsOverlay

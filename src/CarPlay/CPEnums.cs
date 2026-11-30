@@ -59,14 +59,21 @@ namespace CarPlay {
 		Mandated,
 	}
 
+	/// <summary>Enumerates where the current route comes from.</summary>
 	[NoTV, NoMac, iOS (26, 4), MacCatalyst (26, 4)]
 	[Native]
 	public enum CPRouteSource : ulong {
+		/// <summary>There's no active route.</summary>
 		Inactive = 0,
+		/// <summary>The route is on the iOS device and hasn't been changed.</summary>
 		IOSUnchanged = 1,
+		/// <summary>The route on the iOS device was modified.</summary>
 		IOSRouteModified = 2,
+		/// <summary>The destinations of the route on the iOS device were modified.</summary>
 		IOSRouteDestinationsModified = 3,
+		/// <summary>Only the destinations are known from the iOS device.</summary>
 		IOSDestinationsOnly = 4,
+		/// <summary>The route comes from the vehicle.</summary>
 		Vehicle = 5,
 	}
 

@@ -51,11 +51,15 @@ namespace PushToTalk {
 		HandsfreeButton = 3,
 	}
 
+	/// <summary>Enumerates the status of the push-to-talk service.</summary>
 	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum PTServiceStatus : long {
+		/// <summary>The service is ready.</summary>
 		Ready,
+		/// <summary>The service is connecting.</summary>
 		Connecting,
+		/// <summary>The service is unavailable.</summary>
 		Unavailable,
 	}
 

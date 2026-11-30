@@ -4316,9 +4316,6 @@ F:PhotosUI.PHPickerMode.Compact
 F:PhotosUI.PHPickerMode.Default
 F:PhotosUI.PHSharedAlbumCreationSharingPolicy.Private
 F:PhotosUI.PHSharedAlbumCreationSharingPolicy.Public
-F:PushToTalk.PTServiceStatus.Connecting
-F:PushToTalk.PTServiceStatus.Ready
-F:PushToTalk.PTServiceStatus.Unavailable
 F:PushToTalk.PTTransmissionMode.FullDuplex
 F:PushToTalk.PTTransmissionMode.HalfDuplex
 F:PushToTalk.PTTransmissionMode.ListenOnly
@@ -56734,7 +56731,6 @@ T:PushToTalk.PTChannelDescriptor
 T:PushToTalk.PTChannelManager
 T:PushToTalk.PTParticipant
 T:PushToTalk.PTPushResult
-T:PushToTalk.PTServiceStatus
 T:PushToTalk.PTTransmissionMode
 T:QuartzComposer.QCComposition
 T:QuartzComposer.QCCompositionLayer

@@ -5146,8 +5146,6 @@ F:Security.TlsProtocolVersion.Tls12
 F:Security.TlsProtocolVersion.Tls13
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:SensorKit.SRElectrocardiogramSessionGuidance.Guided
-F:SensorKit.SRElectrocardiogramSessionGuidance.Unguided
 F:SensorKit.SRElectrocardiogramSessionState.Active
 F:SensorKit.SRElectrocardiogramSessionState.Begin
 F:SensorKit.SRElectrocardiogramSessionState.End
@@ -57642,7 +57640,6 @@ T:SensorKit.SRDeviceUsageReport
 T:SensorKit.SRElectrocardiogramData
 T:SensorKit.SRElectrocardiogramSample
 T:SensorKit.SRElectrocardiogramSession
-T:SensorKit.SRElectrocardiogramSessionGuidance
 T:SensorKit.SRElectrocardiogramSessionState
 T:SensorKit.SRErrorCode
 T:SensorKit.SRFaceMetrics

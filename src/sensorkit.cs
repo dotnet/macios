@@ -333,10 +333,13 @@ namespace SensorKit {
 		End,
 	}
 
+	/// <summary>Enumerates whether an electrocardiogram session was guided.</summary>
 	[NoTV, NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum SRElectrocardiogramSessionGuidance : long {
+		/// <summary>The session was guided.</summary>
 		Guided = 1,
+		/// <summary>The session wasn't guided.</summary>
 		Unguided,
 	}
 

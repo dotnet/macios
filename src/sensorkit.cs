@@ -246,15 +246,21 @@ namespace SensorKit {
 		PromptDeclined,
 	}
 
+	/// <summary>Enumerates the categories of a location.</summary>
 	[NoTV, NoMac]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	enum SRLocationCategory : long {
+		/// <summary>The category is unknown.</summary>
 		Unknown,
+		/// <summary>A home.</summary>
 		Home,
+		/// <summary>A workplace.</summary>
 		Work,
+		/// <summary>A school.</summary>
 		School,
+		/// <summary>A gym.</summary>
 		Gym,
 	}
 

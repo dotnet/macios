@@ -5146,11 +5146,6 @@ F:Security.TlsProtocolVersion.Tls12
 F:Security.TlsProtocolVersion.Tls13
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:SensorKit.SRLocationCategory.Gym
-F:SensorKit.SRLocationCategory.Home
-F:SensorKit.SRLocationCategory.School
-F:SensorKit.SRLocationCategory.Unknown
-F:SensorKit.SRLocationCategory.Work
 F:SensorKit.SRMediaEventType.OffScreen
 F:SensorKit.SRMediaEventType.OnScreen
 F:SensorKit.SRNotificationEvent.AppLaunch
@@ -57618,7 +57613,6 @@ T:SensorKit.SRHeadphoneSettings
 T:SensorKit.SRHeadphoneSettingsHearingAssistance
 T:SensorKit.SRKeyboardMetrics
 T:SensorKit.SRKeyboardProbabilityMetric`1
-T:SensorKit.SRLocationCategory
 T:SensorKit.SRMediaEvent
 T:SensorKit.SRMediaEventType
 T:SensorKit.SRMessagesUsageReport

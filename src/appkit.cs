@@ -25058,11 +25058,15 @@ namespace AppKit {
 		string Text { get; }
 	}
 
+	/// <summary>Enumerates the roles of a toolbar item group.</summary>
 	[Mac (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum NSToolbarItemGroupRole : long {
+		/// <summary>The system picks the role.</summary>
 		Automatic = 0,
+		/// <summary>The items act as tabs that switch between content.</summary>
 		Tabs = 1,
+		/// <summary>The items select a value.</summary>
 		ValueSelection = 2,
 	}
 

@@ -6152,15 +6152,23 @@ namespace HealthKit {
 		nint Score { get; }
 	}
 
+	/// <summary>Enumerates how pleasant a state of mind is.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum HKStateOfMindValenceClassification : long {
+		/// <summary>Very unpleasant.</summary>
 		VeryUnpleasant = 1,
+		/// <summary>Unpleasant.</summary>
 		Unpleasant,
+		/// <summary>Slightly unpleasant.</summary>
 		SlightlyUnpleasant,
+		/// <summary>Neutral.</summary>
 		Neutral,
+		/// <summary>Slightly pleasant.</summary>
 		SlightlyPleasant,
+		/// <summary>Pleasant.</summary>
 		Pleasant,
+		/// <summary>Very pleasant.</summary>
 		VeryPleasant,
 	}
 

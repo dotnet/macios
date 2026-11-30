@@ -3243,13 +3243,6 @@ F:HealthKit.HKQuantityTypeIdentifier.WalkingSpeed
 F:HealthKit.HKQuantityTypeIdentifier.WalkingStepLength
 F:HealthKit.HKQuantityTypeIdentifier.WaterTemperature
 F:HealthKit.HKQuantityTypeIdentifier.WorkoutEffortScore
-F:HealthKit.HKStateOfMindValenceClassification.Neutral
-F:HealthKit.HKStateOfMindValenceClassification.Pleasant
-F:HealthKit.HKStateOfMindValenceClassification.SlightlyPleasant
-F:HealthKit.HKStateOfMindValenceClassification.SlightlyUnpleasant
-F:HealthKit.HKStateOfMindValenceClassification.Unpleasant
-F:HealthKit.HKStateOfMindValenceClassification.VeryPleasant
-F:HealthKit.HKStateOfMindValenceClassification.VeryUnpleasant
 F:HealthKit.HKStatisticsOptions.Duration
 F:HealthKit.HKStatisticsOptions.MostRecent
 F:HealthKit.HKSwimmingStrokeStyle.Kickboard
@@ -55792,7 +55785,6 @@ T:HealthKit.HKSeriesType
 T:HealthKit.HKSourceRevisionInfo
 T:HealthKit.HKStateOfMind
 T:HealthKit.HKStateOfMindType
-T:HealthKit.HKStateOfMindValenceClassification
 T:HealthKit.HKSwimmingStrokeStyle
 T:HealthKit.HKUserAnnotatedMedication
 T:HealthKit.HKUserAnnotatedMedicationPredicateKeyPath

@@ -659,14 +659,22 @@ namespace MetalPerformanceShaders {
 		//Count, // must always be last, and because of this it will cause breaking changes.
 	}
 
+	/// <summary>Enumerates the indices used by custom kernels for buffers and textures.</summary>
 	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	public enum MPSCustomKernelIndex : uint {
+		/// <summary>The index of the destination.</summary>
 		DestIndex = 0,
+		/// <summary>The index of the first source.</summary>
 		Src0Index = 0,
+		/// <summary>The index of the second source.</summary>
 		Src1Index = 1,
+		/// <summary>The index of the third source.</summary>
 		Src2Index = 2,
+		/// <summary>The index of the fourth source.</summary>
 		Src3Index = 3,
+		/// <summary>The index of the fifth source.</summary>
 		Src4Index = 4,
+		/// <summary>The index of the user data.</summary>
 		UserDataIndex = 30,
 	}
 

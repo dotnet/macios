@@ -4011,13 +4011,6 @@ F:MetalPerformanceShaders.MPSConstants.BatchSizeIndex
 F:MetalPerformanceShaders.MPSConstants.FunctionConstantIndex
 F:MetalPerformanceShaders.MPSConstants.NDArrayConstantIndex
 F:MetalPerformanceShaders.MPSConstants.UserConstantIndex
-F:MetalPerformanceShaders.MPSCustomKernelIndex.DestIndex
-F:MetalPerformanceShaders.MPSCustomKernelIndex.Src0Index
-F:MetalPerformanceShaders.MPSCustomKernelIndex.Src1Index
-F:MetalPerformanceShaders.MPSCustomKernelIndex.Src2Index
-F:MetalPerformanceShaders.MPSCustomKernelIndex.Src3Index
-F:MetalPerformanceShaders.MPSCustomKernelIndex.Src4Index
-F:MetalPerformanceShaders.MPSCustomKernelIndex.UserDataIndex
 F:MetalPerformanceShaders.MPSDataType.AlternateEncodingBit
 F:MetalPerformanceShaders.MPSDataType.BFloat16
 F:MetalPerformanceShaders.MPSDataType.Bool
@@ -56145,7 +56138,6 @@ T:MetalPerformanceShaders.MPSCnnYoloLossDescriptor
 T:MetalPerformanceShaders.MPSCnnYoloLossNode
 T:MetalPerformanceShaders.MPSCommandBuffer
 T:MetalPerformanceShaders.MPSConstants
-T:MetalPerformanceShaders.MPSCustomKernelIndex
 T:MetalPerformanceShaders.MPSDeviceOptions
 T:MetalPerformanceShaders.MPSDimensionSlice
 T:MetalPerformanceShaders.MPSFloatDataTypeBit

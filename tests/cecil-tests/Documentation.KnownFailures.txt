@@ -2707,8 +2707,6 @@ F:Foundation.NSNumberFormatterStyle.CurrencyIsoCodeStyle
 F:Foundation.NSNumberFormatterStyle.CurrencyPluralStyle
 F:Foundation.NSNumberFormatterStyle.OrdinalStyle
 F:Foundation.NSRegularExpressionOptions.UseUnixLineSeparators
-F:Foundation.NSRelativeDateTimeFormatterStyle.Named
-F:Foundation.NSRelativeDateTimeFormatterStyle.Numeric
 F:Foundation.NSRelativeDateTimeFormatterUnitsStyle.Abbreviated
 F:Foundation.NSRelativeDateTimeFormatterUnitsStyle.Full
 F:Foundation.NSRelativeDateTimeFormatterUnitsStyle.Short
@@ -55140,7 +55138,6 @@ T:Foundation.NSPurgeableData
 T:Foundation.NSRecursiveLock
 T:Foundation.NSRegularExpression
 T:Foundation.NSRelativeDateTimeFormatter
-T:Foundation.NSRelativeDateTimeFormatterStyle
 T:Foundation.NSRelativeDateTimeFormatterUnitsStyle
 T:Foundation.NSRunLoop
 T:Foundation.NSScriptCommand

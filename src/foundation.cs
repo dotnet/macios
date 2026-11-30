@@ -22532,10 +22532,13 @@ namespace Foundation {
 		string GetString ([NullAllowed] NSObject obj);
 	}
 
+	/// <summary>Enumerates the styles of a relative date and time formatter.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NSRelativeDateTimeFormatterStyle : long {
+		/// <summary>Uses numbers, such as "1 day ago".</summary>
 		Numeric = 0,
+		/// <summary>Uses names where possible, such as "yesterday".</summary>
 		Named,
 	}
 

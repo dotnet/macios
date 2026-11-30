@@ -227,14 +227,20 @@ namespace CoreMidi {
 		BankValid = 1 << 0,
 	}
 
+	/// <summary>Enumerates the status values of MIDI utility messages.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (15, 0)]
 	[NativeName ("MIDIUtilityStatus")]
 	public enum MidiUtilityStatus : uint {
+		/// <summary>A message that does nothing.</summary>
 		Noop = 0,
+		/// <summary>A jitter reduction clock message.</summary>
 		JitterReductionClock = 1,
+		/// <summary>A jitter reduction timestamp message.</summary>
 		JitterReductionTimestamp = 2,
+		/// <summary>A message that sets the number of delta clockstamp ticks per quarter note.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		DeltaClockstampTicksPerQuarterNote = 0x3,
+		/// <summary>A message that gives the number of ticks since the last event.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		TicksSinceLastEvent = 0x4,
 	}

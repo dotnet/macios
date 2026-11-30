@@ -1325,13 +1325,17 @@ namespace CoreAnimation {
 		Continuous,
 	}
 
+	/// <summary>Enumerates the options that control when a layer's contents are tone mapped.</summary>
 	[Mac (15, 0), iOS (18, 0), TV (18, 0), MacCatalyst (18, 0)]
 	enum CAToneMapMode {
+		/// <summary>The system decides whether to tone map. This is the default.</summary>
 		[DefaultEnumValue]
 		[Field ("CAToneMapModeAutomatic")]
 		Automatic,
+		/// <summary>The contents are never tone mapped.</summary>
 		[Field ("CAToneMapModeNever")]
 		Never,
+		/// <summary>The contents are tone mapped whenever the system supports it, including PQ, HLG and extended-range contents.</summary>
 		[Field ("CAToneMapModeIfSupported")]
 		IfSupported,
 	}

@@ -1639,9 +1639,6 @@ F:CoreAnimation.CADynamicRange.Standard
 F:CoreAnimation.CAFrameRateRange.Maximum
 F:CoreAnimation.CAFrameRateRange.Minimum
 F:CoreAnimation.CAFrameRateRange.Preferred
-F:CoreAnimation.CAToneMapMode.Automatic
-F:CoreAnimation.CAToneMapMode.IfSupported
-F:CoreAnimation.CAToneMapMode.Never
 F:CoreAnimation.CATransform3D.M11
 F:CoreAnimation.CATransform3D.M12
 F:CoreAnimation.CATransform3D.M13
@@ -54959,7 +54956,6 @@ T:CoreAnimation.CARenderer
 T:CoreAnimation.CARendererOptions
 T:CoreAnimation.CATextLayerAlignmentMode
 T:CoreAnimation.CATextLayerTruncationMode
-T:CoreAnimation.CAToneMapMode
 T:CoreAudioKit.AUAudioUnitViewConfiguration
 T:CoreAudioKit.AUAudioUnitViewControllerExtensions
 T:CoreAudioKit.AUGenericView

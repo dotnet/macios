@@ -1470,94 +1470,124 @@ namespace CoreMedia {
 		ITUT_T35MetadataSMPTE2094_50,
 	}
 
+	/// <summary>Enumerates the base data types of metadata values.</summary>
 	enum CMMetadataBaseDataType {
+		/// <summary>Raw binary data.</summary>
 		[Field ("kCMMetadataBaseDataType_RawData")]
 		RawData,
 
+		/// <summary>A UTF-8 encoded string.</summary>
 		[Field ("kCMMetadataBaseDataType_UTF8")]
 		Utf8,
 
+		/// <summary>A UTF-16 encoded string.</summary>
 		[Field ("kCMMetadataBaseDataType_UTF16")]
 		Utf16,
 
+		/// <summary>A GIF image.</summary>
 		[Field ("kCMMetadataBaseDataType_GIF")]
 		Gif,
 
+		/// <summary>A JPEG image.</summary>
 		[Field ("kCMMetadataBaseDataType_JPEG")]
 		Jpeg,
 
+		/// <summary>A PNG image.</summary>
 		[Field ("kCMMetadataBaseDataType_PNG")]
 		Png,
 
+		/// <summary>A BMP image.</summary>
 		[Field ("kCMMetadataBaseDataType_BMP")]
 		Bmp,
 
+		/// <summary>A 32-bit floating-point number.</summary>
 		[Field ("kCMMetadataBaseDataType_Float32")]
 		Float32,
 
+		/// <summary>A 64-bit floating-point number.</summary>
 		[Field ("kCMMetadataBaseDataType_Float64")]
 		Float64,
 
+		/// <summary>A signed 8-bit integer.</summary>
 		[Field ("kCMMetadataBaseDataType_SInt8")]
 		SInt8,
 
+		/// <summary>A signed 16-bit integer.</summary>
 		[Field ("kCMMetadataBaseDataType_SInt16")]
 		SInt16,
 
+		/// <summary>A signed 32-bit integer.</summary>
 		[Field ("kCMMetadataBaseDataType_SInt32")]
 		SInt32,
 
+		/// <summary>A signed 64-bit integer.</summary>
 		[Field ("kCMMetadataBaseDataType_SInt64")]
 		SInt64,
 
+		/// <summary>An unsigned 8-bit integer.</summary>
 		[Field ("kCMMetadataBaseDataType_UInt8")]
 		UInt8,
 
+		/// <summary>An unsigned 16-bit integer.</summary>
 		[Field ("kCMMetadataBaseDataType_UInt16")]
 		UInt16,
 
+		/// <summary>An unsigned 32-bit integer.</summary>
 		[Field ("kCMMetadataBaseDataType_UInt32")]
 		UInt32,
 
+		/// <summary>An unsigned 64-bit integer.</summary>
 		[Field ("kCMMetadataBaseDataType_UInt64")]
 		UInt64,
 
+		/// <summary>A point made of two 32-bit floating-point numbers.</summary>
 		[Field ("kCMMetadataBaseDataType_PointF32")]
 		PointF32,
 
+		/// <summary>A size made of two 32-bit floating-point numbers.</summary>
 		[Field ("kCMMetadataBaseDataType_DimensionsF32")]
 		DimensionsF32,
 
+		/// <summary>A rectangle made of 32-bit floating-point numbers.</summary>
 		[Field ("kCMMetadataBaseDataType_RectF32")]
 		RectF32,
 
+		/// <summary>An affine transform made of 64-bit floating-point numbers.</summary>
 		[Field ("kCMMetadataBaseDataType_AffineTransformF64")]
 		AffineTransformF64,
 
+		/// <summary>A polygon made of points with 32-bit floating-point coordinates.</summary>
 		[Field ("kCMMetadataBaseDataType_PolygonF32")]
 		PolygonF32,
 
+		/// <summary>A polyline made of points with 32-bit floating-point coordinates.</summary>
 		[Field ("kCMMetadataBaseDataType_PolylineF32")]
 		PolylineF32,
 
+		/// <summary>A JSON string.</summary>
 		[Field ("kCMMetadataBaseDataType_JSON")]
 		Json,
 
+		/// <summary>A perspective transform made of 64-bit floating-point numbers.</summary>
 		[Field ("kCMMetadataBaseDataType_PerspectiveTransformF64")]
 		PerspectiveTransformF64,
 
+		/// <summary>A rectangle in raster coordinates.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("kCMMetadataBaseDataType_RasterRectangleValue")]
 		RasterRectangleValue,
 
+		/// <summary>An extended rectangle in raster coordinates.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("kCMMetadataBaseDataType_ExtendedRasterRectangleValue")]
 		ExtendedRasterRectangleValue,
 
+		/// <summary>A string encoded as Mac OS Roman.</summary>
 		[MacCatalyst (27, 0), TV (27, 0), Mac (27, 0), iOS (27, 0)]
 		[Field ("kCMMetadataBaseDataType_MacRoman")]
 		MacRoman,
 
+		/// <summary>A string encoded as ISO Latin 1.</summary>
 		[MacCatalyst (27, 0), TV (27, 0), Mac (27, 0), iOS (27, 0)]
 		[Field ("kCMMetadataBaseDataType_ISOLatin1")]
 		IsoLatin1,

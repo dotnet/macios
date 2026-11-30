@@ -63,11 +63,15 @@ namespace PushToTalk {
 		Unavailable,
 	}
 
+	/// <summary>Enumerates the transmission modes of a channel.</summary>
 	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum PTTransmissionMode : long {
+		/// <summary>Participants can send and receive at the same time.</summary>
 		FullDuplex,
+		/// <summary>Participants take turns sending and receiving.</summary>
 		HalfDuplex,
+		/// <summary>Participants can only receive.</summary>
 		ListenOnly,
 	}
 

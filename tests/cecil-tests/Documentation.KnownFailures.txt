@@ -1144,8 +1144,6 @@ F:CallKit.CXErrorCodeIncomingCallError.CallIsProtected
 F:CallKit.CXErrorCodeIncomingCallError.FilteredBySensitiveParticipants
 F:CallKit.CXErrorCodeIncomingCallError.FilteredDuringRestrictedSharingMode
 F:CallKit.CXErrorCodeRequestTransactionError.CallIsProtected
-F:CarPlay.CPBarButtonStyle.None
-F:CarPlay.CPBarButtonStyle.Rounded
 F:CarPlay.CPChargingStationConnectionConnector.Ccs1
 F:CarPlay.CPChargingStationConnectionConnector.Ccs2
 F:CarPlay.CPChargingStationConnectionConnector.ChaDeMo
@@ -54027,7 +54025,6 @@ T:CarPlay.CPActionSheetTemplate
 T:CarPlay.CPAlertTemplate
 T:CarPlay.CPAssistantCellConfiguration
 T:CarPlay.CPBarButtonHandler
-T:CarPlay.CPBarButtonStyle
 T:CarPlay.CPButton
 T:CarPlay.CPChargingStationConnection
 T:CarPlay.CPChargingStationConnectionConnector

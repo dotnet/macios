@@ -149,10 +149,13 @@ namespace CarPlay {
 		Dark,
 	}
 
+	/// <summary>Enumerates the styles of a bar button.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	[Native]
 	public enum CPBarButtonStyle : long {
+		/// <summary>The button has no background.</summary>
 		None,
+		/// <summary>The button has a rounded background.</summary>
 		Rounded,
 	}
 

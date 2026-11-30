@@ -2636,10 +2636,13 @@ namespace AVFoundation {
 		AirPlayVideo = 1,
 	}
 
+	/// <summary>Enumerates what a broadcast video output sends in place of a dropped frame.</summary>
 	[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy : long {
+		/// <summary>Repeat the previous frame.</summary>
 		RepeatPreviousFrame = 0,
+		/// <summary>Send a black frame.</summary>
 		BlackFrame = 1,
 	}
 }

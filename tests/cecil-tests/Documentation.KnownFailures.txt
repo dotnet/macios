@@ -819,7 +819,6 @@ F:AVFoundation.AVCaptureDeviceType.DeskViewCamera
 F:AVFoundation.AVCaptureDeviceType.External
 F:AVFoundation.AVCaptureDeviceType.ExternalUnknown
 F:AVFoundation.AVCaptureDeviceType.Microphone
-F:AVFoundation.AVCaptureSceneMonitoringStatus.NotEnoughLight
 F:AVFoundation.AVCaptureSessionInterruptionReason.SensitiveContentMitigationActivated
 F:AVFoundation.AVCaptureSystemPressureFactors.CameraTemperature
 F:AVFoundation.AVCaptureSystemUserInterface.MicrophoneModes
@@ -54023,7 +54022,6 @@ T:AVFoundation.AVCaptureMultiCamSession
 T:AVFoundation.AVCapturePhotoOutputReadinessCoordinator
 T:AVFoundation.AVCaptureReactionEffectState
 T:AVFoundation.AVCaptureReactionType_Extensions
-T:AVFoundation.AVCaptureSceneMonitoringStatus
 T:AVFoundation.AVCaptureScreenInput
 T:AVFoundation.AVCaptureSlider
 T:AVFoundation.AVCaptureSliderCallback

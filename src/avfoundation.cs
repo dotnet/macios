@@ -19671,9 +19671,11 @@ namespace AVFoundation {
 		Weak = 2,
 	}
 
+	/// <summary>Enumerates the statuses reported by scene monitoring.</summary>
 	[Flags]
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum AVCaptureSceneMonitoringStatus {
+		/// <summary>There isn't enough light in the scene.</summary>
 		[Field ("AVCaptureSceneMonitoringStatusNotEnoughLight")]
 		NotEnoughLight = 1,
 

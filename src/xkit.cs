@@ -4156,12 +4156,17 @@ namespace UIKit {
 		nfloat GetFractionOfDistanceThroughGlyph (CGPoint point);
 	}
 
+	/// <summary>Enumerates the layout states of a text layout fragment.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSTextLayoutFragmentState : ulong {
+		/// <summary>The fragment has no layout information.</summary>
 		None = 0,
+		/// <summary>The usage bounds of the fragment are estimated.</summary>
 		EstimatedUsageBounds = 1,
+		/// <summary>The usage bounds of the fragment have been calculated.</summary>
 		CalculatedUsageBounds = 2,
+		/// <summary>The layout of the fragment is complete.</summary>
 		LayoutAvailable = 3,
 	}
 

@@ -139,12 +139,17 @@ namespace AuthenticationServices {
 		UserSmartCard = 20,
 	}
 
+	/// <summary>Enumerates the results of a Platform SSO registration.</summary>
 	[NoTV, NoiOS, NoMacCatalyst]
 	[Native]
 	public enum ASAuthorizationProviderExtensionRegistrationResult : long {
+		/// <summary>The registration succeeded.</summary>
 		Success = 0,
+		/// <summary>The registration failed, and might be retried.</summary>
 		Failed = 1,
+		/// <summary>The registration needs user interaction.</summary>
 		UserInterfaceRequired = 2,
+		/// <summary>The registration failed, and shouldn't be retried.</summary>
 		FailedNoRetry = 3,
 	}
 

@@ -2174,13 +2174,18 @@ namespace AVFoundation {
 		After = 1,
 	}
 
+	/// <summary>Enumerates how ruby text is aligned relative to its base text.</summary>
 	[iOS (18, 0), MacCatalyst (18, 0)]
 	[NoTV]
 	[Native]
 	public enum AVCaptionRubyAlignment : long {
+		/// <summary>Align to the start of the base text.</summary>
 		Start = 0,
+		/// <summary>Center over the base text.</summary>
 		Center = 1,
+		/// <summary>Distribute the characters evenly, with space between them.</summary>
 		DistributeSpaceBetween = 2,
+		/// <summary>Distribute the characters evenly, with space around them.</summary>
 		DistributeSpaceAround = 3,
 	}
 

@@ -805,10 +805,6 @@ F:AVFoundation.AVAudioSessionErrorCode.SessionNotActive
 F:AVFoundation.AVCaptionDimension.Value
 F:AVFoundation.AVCaptionPoint.X
 F:AVFoundation.AVCaptionPoint.Y
-F:AVFoundation.AVCaptionRubyAlignment.Center
-F:AVFoundation.AVCaptionRubyAlignment.DistributeSpaceAround
-F:AVFoundation.AVCaptionRubyAlignment.DistributeSpaceBetween
-F:AVFoundation.AVCaptionRubyAlignment.Start
 F:AVFoundation.AVCaptionRubyPosition.After
 F:AVFoundation.AVCaptionRubyPosition.Before
 F:AVFoundation.AVCaptionSize.Height
@@ -54066,7 +54062,6 @@ T:AVFoundation.AVCaptionRegion
 T:AVFoundation.AVCaptionRenderer
 T:AVFoundation.AVCaptionRendererScene
 T:AVFoundation.AVCaptionRuby
-T:AVFoundation.AVCaptionRubyAlignment
 T:AVFoundation.AVCaptionRubyPosition
 T:AVFoundation.AVCaptionSettings
 T:AVFoundation.AVCaptionSize

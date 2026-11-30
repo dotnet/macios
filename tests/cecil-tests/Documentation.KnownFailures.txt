@@ -4006,7 +4006,6 @@ F:Metal.MTLVisibilityResultType.Reset
 F:Metal.NSDeviceCertification.iPhonePerformanceGaming
 F:Metal.NSProcessPerformanceProfile.Default
 F:Metal.NSProcessPerformanceProfile.Sustained
-F:MetalPerformanceShaders.MPSBoundingBoxIntersectionTestType.Fast
 F:MetalPerformanceShaders.MPSCnnConvolutionWeightsLayout.Ohwi
 F:MetalPerformanceShaders.MPSCnnNeuronType.GeLU
 F:MetalPerformanceShaders.MPSConstants.BatchSizeIndex
@@ -56051,7 +56050,6 @@ T:MetalPerformanceShaders.MPSAccelerationStructure
 T:MetalPerformanceShaders.MPSAccelerationStructureCompletionHandler
 T:MetalPerformanceShaders.MPSAccelerationStructureGroup
 T:MetalPerformanceShaders.MPSAccelerationStructureStatus
-T:MetalPerformanceShaders.MPSBoundingBoxIntersectionTestType
 T:MetalPerformanceShaders.MPSCnnAdd
 T:MetalPerformanceShaders.MPSCnnAddGradient
 T:MetalPerformanceShaders.MPSCnnArithmetic

@@ -366,13 +366,15 @@ namespace MetalPerformanceShaders {
 		Watertight = 1,
 	}
 
+	/// <summary>Enumerates the types of ray and bounding box intersection tests.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSBoundingBoxIntersectionTestType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The default test, which is the same as <see cref="F:MetalPerformanceShaders.MPSBoundingBoxIntersectionTestType.AxisAligned" />.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A test that handles axis-aligned rays correctly, but can be slower.</summary>
 		AxisAligned = 1,
+		/// <summary>A faster test that can miss intersections for axis-aligned rays. This value is deprecated.</summary>
 		[MacCatalyst (13, 1)]
 		Fast = 2,
 	}

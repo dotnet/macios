@@ -34,17 +34,27 @@ namespace OSLog {
 		Event,
 	}
 
+	/// <summary>Enumerates how long a log entry is kept in the log store.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	enum OSLogEntryStoreCategory : long {
+		/// <summary>The category isn't defined.</summary>
 		Undefined,
+		/// <summary>The entry is metadata.</summary>
 		Metadata,
+		/// <summary>The entry is kept for a short time.</summary>
 		ShortTerm,
+		/// <summary>The entry is kept for a long time, with the duration chosen automatically.</summary>
 		LongTermAuto,
+		/// <summary>The entry is kept for 1 day.</summary>
 		LongTerm1,
+		/// <summary>The entry is kept for 3 days.</summary>
 		LongTerm3,
+		/// <summary>The entry is kept for 7 days.</summary>
 		LongTerm7,
+		/// <summary>The entry is kept for 14 days.</summary>
 		LongTerm14,
+		/// <summary>The entry is kept for 30 days.</summary>
 		LongTerm30,
 	}
 

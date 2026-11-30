@@ -1,7 +1,7 @@
 {
   "author": "Microsoft",
-  "name": "tvOS-Bindungsbibliothek",
-  "description": "Ein Projekt zum Erstellen einer .NET tvOS-Bindungsbibliothek",
+  "name": "tvOS Binding Library",
+  "description": "A project for creating a .NET tvOS binding library",
   "symbols/Framework/description": "The target framework for the project.",
   "symbols/Framework/choices/net12.0-tvos/description": "Target net12.0-tvos",
   "symbols/Framework/choices/net11.0-tvos/description": "Target net11.0-tvos"

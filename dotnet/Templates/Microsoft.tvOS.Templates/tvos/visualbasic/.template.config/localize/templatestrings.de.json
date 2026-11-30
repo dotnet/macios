@@ -1,11 +1,11 @@
 {
   "author": "Microsoft",
-  "name": "tvOS-Anwendung",
-  "description": "Ein Projekt zum Erstellen einer .NET tvOS-Anwendung",
+  "name": "tvOS Application",
+  "description": "A project for creating a .NET tvOS application",
   "symbols/bundleId/displayName": "Bundle ID",
-  "symbols/bundleId/description": "Überschreibt „CFBundleIdentifier“ in „Info.plist“",
+  "symbols/bundleId/description": "Overrides CFBundleIdentifier in the Info.plist",
   "symbols/minOSVersion/displayName": "Minimum OS version",
-  "symbols/minOSVersion/description": "Überschreibt „SupportedOSPlatformVersion“ in der Projektdatei.",
+  "symbols/minOSVersion/description": "Overrides SupportedOSPlatformVersion in the project file",
   "symbols/Framework/description": "The target framework for the project.",
   "symbols/Framework/choices/net12.0-tvos/description": "Target net12.0-tvos",
   "symbols/Framework/choices/net11.0-tvos/description": "Target net11.0-tvos"

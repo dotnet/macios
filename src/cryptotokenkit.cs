@@ -88,6 +88,7 @@ namespace CryptoTokenKit {
 		Right = 1,
 	}
 
+	/// <summary>Enumerates the ways entering a smart card PIN can complete.</summary>
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
@@ -95,8 +96,11 @@ namespace CryptoTokenKit {
 	[MacCatalyst (13, 1)]
 	[Native ("TKSmartCardPINCompletion")]
 	public enum TKSmartCardPinCompletion : ulong {
+		/// <summary>The PIN is complete when it reaches the maximum length.</summary>
 		MaxLength = (1uL << 0),
+		/// <summary>The PIN is complete when the user presses a key to confirm it.</summary>
 		Key = (1uL << 1),
+		/// <summary>The PIN is complete when the entry times out.</summary>
 		Timeout = (1uL << 2),
 	}
 

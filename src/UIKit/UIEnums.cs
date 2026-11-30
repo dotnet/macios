@@ -5570,10 +5570,13 @@ namespace UIKit {
 		FullyOpen = 3,
 	}
 
+	/// <summary>Enumerates the behaviors of a vertical bar.</summary>
 	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 	[Native]
 	public enum UIVerticalBarBehavior : long {
+		/// <summary>The system picks the behavior.</summary>
 		Automatic = 0,
+		/// <summary>The vertical bar is disabled.</summary>
 		Disabled = 1,
 	}
 

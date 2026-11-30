@@ -3098,15 +3098,19 @@ namespace AuthenticationServices {
 		HpkeCurve25519Sha256ChachaPoly,
 	}
 
+	/// <summary>Enumerates the signing algorithms of a Platform SSO extension.</summary>
 	[NoTV, Mac (15, 0), NoiOS, NoMacCatalyst]
 	[BackingFieldType (typeof (NSNumber))]
 	public enum ASAuthorizationProviderExtensionSigningAlgorithm {
+		/// <summary>ECDSA with P-256 and SHA-256.</summary>
 		[Field ("ASAuthorizationProviderExtensionSigningAlgorithmES256")]
 		ES256,
 
+		/// <summary>ECDSA with P-384 and SHA-384.</summary>
 		[Field ("ASAuthorizationProviderExtensionSigningAlgorithmES384")]
 		ES384,
 
+		/// <summary>EdDSA with Curve25519.</summary>
 		[Field ("ASAuthorizationProviderExtensionSigningAlgorithmEd25519")]
 		Ed25519,
 	}

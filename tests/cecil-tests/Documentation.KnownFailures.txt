@@ -2702,9 +2702,6 @@ F:FSKit.FSVolumeOpenModes.Write
 F:GameController.GCAcceleration.X
 F:GameController.GCAcceleration.Y
 F:GameController.GCAcceleration.Z
-F:GameController.GCDevicePhysicalInputElementChange.Changed
-F:GameController.GCDevicePhysicalInputElementChange.NoChange
-F:GameController.GCDevicePhysicalInputElementChange.UnknownChange
 F:GameController.GCDualSenseAdaptiveTriggerMode.Feedback
 F:GameController.GCDualSenseAdaptiveTriggerMode.Off
 F:GameController.GCDualSenseAdaptiveTriggerMode.SlopeFeedback
@@ -55107,7 +55104,6 @@ T:GameController.GCDeviceBattery
 T:GameController.GCDeviceCursor
 T:GameController.GCDeviceHaptics
 T:GameController.GCDeviceLight
-T:GameController.GCDevicePhysicalInputElementChange
 T:GameController.GCDirectionalGamepad
 T:GameController.GCDualSenseAdaptiveTrigger
 T:GameController.GCDualSenseAdaptiveTriggerMode

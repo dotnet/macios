@@ -75,11 +75,15 @@ namespace GameController {
 		Index4,
 	}
 
+	/// <summary>Enumerates whether an input element changed since the previous state.</summary>
 	[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum GCDevicePhysicalInputElementChange : long {
+		/// <summary>It isn't known whether the element changed.</summary>
 		UnknownChange = -1,
+		/// <summary>The element didn't change.</summary>
 		NoChange = 0,
+		/// <summary>The element changed.</summary>
 		Changed = 1,
 	}
 }

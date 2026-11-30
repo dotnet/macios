@@ -222,11 +222,15 @@ namespace TVMLKit {
 		One,
 	}
 
+	/// <summary>Enumerates what happens when playback reaches the end of a playlist.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVPlaylistEndAction : long {
+		/// <summary>Playback stops.</summary>
 		Stop = 0,
+		/// <summary>Playback pauses.</summary>
 		Pause,
+		/// <summary>Playback waits for more items to be added.</summary>
 		WaitForMoreItems,
 	}
 

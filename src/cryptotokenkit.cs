@@ -39,16 +39,22 @@ namespace CryptoTokenKit {
 		InvalidatedDeviceKey = -10,
 	}
 
+	/// <summary>Enumerates the states of a smart card slot.</summary>
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum TKSmartCardSlotState : long {
+		/// <summary>The slot is no longer available.</summary>
 		Missing = 0,
+		/// <summary>The slot has no card.</summary>
 		Empty = 1,
+		/// <summary>The slot has a card, and it's being probed.</summary>
 		Probing = 2,
+		/// <summary>The slot has a card that doesn't respond.</summary>
 		MuteCard = 3,
+		/// <summary>The slot has a valid card.</summary>
 		ValidCard = 4,
 	}
 

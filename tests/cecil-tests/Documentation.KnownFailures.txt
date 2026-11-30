@@ -6686,9 +6686,6 @@ F:WebKit.WKErrorCode.MalformedCredential
 F:WebKit.WKErrorCode.NavigationAppBoundDomain
 F:WebKit.WKNavigationActionPolicy.Download
 F:WebKit.WKNavigationResponsePolicy.Download
-F:WebKit.WKWebExtensionMessagePortError.MessageInvalid
-F:WebKit.WKWebExtensionMessagePortError.NotConnected
-F:WebKit.WKWebExtensionMessagePortError.Unknown
 F:WebKit.WKWebExtensionPermission.ActiveTab
 F:WebKit.WKWebExtensionPermission.Alarms
 F:WebKit.WKWebExtensionPermission.ClipboardWrite
@@ -58826,7 +58823,6 @@ T:WebKit.WKWebExtensionDataRecord
 T:WebKit.WKWebExtensionMatchPattern
 T:WebKit.WKWebExtensionMessagePort
 T:WebKit.WKWebExtensionMessagePortDisconnectHandlerCallback
-T:WebKit.WKWebExtensionMessagePortError
 T:WebKit.WKWebExtensionMessagePortMessageHandlerCallback
 T:WebKit.WKWebExtensionMessagePortSendMessageCallback
 T:WebKit.WKWebExtensionPermission

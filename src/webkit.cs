@@ -8335,12 +8335,16 @@ namespace WebKit {
 		nuint GetSizeInBytes (WKWebExtensionDataType dataTypes);
 	}
 
+	/// <summary>Enumerates the errors of a web extension message port.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Native]
 	[ErrorDomain ("WKWebExtensionMessagePortErrorDomain")]
 	public enum WKWebExtensionMessagePortError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
+		/// <summary>The port isn't connected.</summary>
 		NotConnected,
+		/// <summary>The message is invalid.</summary>
 		MessageInvalid,
 	}
 

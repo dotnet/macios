@@ -70,11 +70,11 @@ namespace IdentityLookup {
 	public enum ILMessageFilterSubAction : long {
 		/// <summary>Not enough information to decide on an action. In a query response, the message is shown normally.</summary>
 		None = 0,
-		/// <summary>Prevents the message from being shown normally and filters it as an other transactional message.</summary>
+		/// <summary>Prevents the message from being shown normally and filters it as an Other transactional message.</summary>
 		TransactionalOthers = 10000,
 		/// <summary>Prevents the message from being shown normally and filters it as a finance message.</summary>
 		TransactionalFinance = 10001,
-		/// <summary>Prevents the message from being shown normally and filters it as an orders (e-commerce) message.</summary>
+		/// <summary>Prevents the message from being shown normally and filters it as an Orders (e-commerce) message.</summary>
 		TransactionalOrders = 10002,
 		/// <summary>Prevents the message from being shown normally and filters it as a reminder message.</summary>
 		TransactionalReminders = 10003,
@@ -86,9 +86,9 @@ namespace IdentityLookup {
 		TransactionalCarrier = 10006,
 		/// <summary>Prevents the message from being shown normally and filters it as a rewards message.</summary>
 		TransactionalRewards = 10007,
-		/// <summary>Prevents the message from being shown normally and filters it as a public services message.</summary>
+		/// <summary>Prevents the message from being shown normally and filters it as a government message.</summary>
 		TransactionalPublicServices = 10008,
-		/// <summary>Prevents the message from being shown normally and filters it as an other promotional message.</summary>
+		/// <summary>Prevents the message from being shown normally and filters it as an Other promotional message.</summary>
 		PromotionalOthers = 20000,
 		/// <summary>Prevents the message from being shown normally and filters it as an offers message.</summary>
 		PromotionalOffers = 20001,

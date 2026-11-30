@@ -1170,57 +1170,73 @@ namespace Foundation {
 	}
 
 	// we follow the API found in swift
+	/// <summary>Enumerates the attribute names used by attributed strings for inflection, Markdown and presentation intents.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	public enum NSAttributedStringNameKey {
 
+		/// <summary>The alternate description of the text, such as the alt text of an image.</summary>
 		[Field ("NSAlternateDescriptionAttributeName")]
 		AlternateDescription,
 
+		/// <summary>The URL of the image for the text.</summary>
 		[Field ("NSImageURLAttributeName")]
 		ImageUrl,
 
+		/// <summary>The inflection rule applied to the text.</summary>
 		[Field ("NSInflectionRuleAttributeName")]
 		InflectionRule,
 
+		/// <summary>The alternative text to use if the text can't be inflected.</summary>
 		[Field ("NSInflectionAlternativeAttributeName")]
 		InflectionAlternative,
 
+		/// <summary>The inline presentation intent of the text.</summary>
 		[Field ("NSInlinePresentationIntentAttributeName")]
 		InlinePresentationIntent,
 
+		/// <summary>The language identifier of the text.</summary>
 		[Field ("NSLanguageIdentifierAttributeName")]
 		LanguageIdentifier,
 
+		/// <summary>The position in the Markdown source that the text came from.</summary>
 		[TV (16, 0), iOS (16, 0)]
 		[MacCatalyst (16, 0)]
 		[Field ("NSMarkdownSourcePositionAttributeName")]
 		MarkdownSourcePosition,
 
+		/// <summary>The morphology used to inflect the text.</summary>
 		[Field ("NSMorphologyAttributeName")]
 		Morphology,
 
+		/// <summary>The block-level presentation intent of the text.</summary>
 		[Field ("NSPresentationIntentAttributeName")]
 		PresentationIntentAttributeName,
 
+		/// <summary>The index of the replacement the text belongs to.</summary>
 		[Field ("NSReplacementIndexAttributeName")]
 		ReplacementIndex,
 
+		/// <summary>The argument the text must agree with when inflected.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("NSInflectionAgreementArgumentAttributeName")]
 		InflectionAgreementArgument,
 
+		/// <summary>The concept the text must agree with when inflected.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("NSInflectionAgreementConceptAttributeName")]
 		InflectionAgreementConcept,
 
+		/// <summary>The concept the text refers to when inflected.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("NSInflectionReferentConceptAttributeName")]
 		InflectionReferentConcept,
 
+		/// <summary>The localized number format applied to the text.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("NSLocalizedNumberFormatAttributeName")]
 		LocalizedNumberFormat,
 
+		/// <summary>The delimiter that separates the items of a list.</summary>
 		[TV (26, 0), Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 		[Field ("NSListItemDelimiterAttributeName")]
 		ListItemDelimiter,

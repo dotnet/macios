@@ -38287,69 +38287,91 @@ namespace UIKit {
 		NativeHandle Constructor (UITextFormattingViewControllerConfiguration configuration);
 	}
 
+	/// <summary>Enumerates the types of changes a text formatting view controller can make.</summary>
 	[NoTV, NoMacCatalyst, iOS (18, 0)]
 	enum UITextFormattingViewControllerChangeType {
+		/// <summary>The change type isn't defined.</summary>
 		[DefaultEnumValue]
 		[Field ("UITextFormattingViewControllerUndefinedChangeType")]
 		Undefined,
 
+		/// <summary>Makes the text bold.</summary>
 		[Field ("UITextFormattingViewControllerSetBoldChangeType")]
 		SetBold,
 
+		/// <summary>Removes the bold style.</summary>
 		[Field ("UITextFormattingViewControllerRemoveBoldChangeType")]
 		RemoveBold,
 
+		/// <summary>Makes the text italic.</summary>
 		[Field ("UITextFormattingViewControllerSetItalicChangeType")]
 		SetItalic,
 
+		/// <summary>Removes the italic style.</summary>
 		[Field ("UITextFormattingViewControllerRemoveItalicChangeType")]
 		RemoveItalic,
 
+		/// <summary>Underlines the text.</summary>
 		[Field ("UITextFormattingViewControllerSetUnderlineChangeType")]
 		SetUnderline,
 
+		/// <summary>Removes the underline.</summary>
 		[Field ("UITextFormattingViewControllerRemoveUnderlineChangeType")]
 		RemoveUnderline,
 
+		/// <summary>Strikes through the text.</summary>
 		[Field ("UITextFormattingViewControllerSetStrikethroughChangeType")]
 		SetStrikethrough,
 
+		/// <summary>Removes the strikethrough.</summary>
 		[Field ("UITextFormattingViewControllerRemoveStrikethroughChangeType")]
 		RemoveStrikethrough,
 
+		/// <summary>Changes the font.</summary>
 		[Field ("UITextFormattingViewControllerFontChangeType")]
 		Font,
 
+		/// <summary>Changes the font size.</summary>
 		[Field ("UITextFormattingViewControllerFontSizeChangeType")]
 		FontSize,
 
+		/// <summary>Increases the font size.</summary>
 		[Field ("UITextFormattingViewControllerIncreaseFontSizeChangeType")]
 		IncreaseFontSize,
 
+		/// <summary>Decreases the font size.</summary>
 		[Field ("UITextFormattingViewControllerDecreaseFontSizeChangeType")]
 		DecreaseFontSize,
 
+		/// <summary>Changes the text color.</summary>
 		[Field ("UITextFormattingViewControllerTextColorChangeType")]
 		TextColor,
 
+		/// <summary>Changes the line height, in points.</summary>
 		[Field ("UITextFormattingViewControllerLineHeightPointSizeChangeType")]
 		LineHeightPointSize,
 
+		/// <summary>Increases the indentation.</summary>
 		[Field ("UITextFormattingViewControllerIncreaseIndentationChangeType")]
 		IncreaseIndentation,
 
+		/// <summary>Decreases the indentation.</summary>
 		[Field ("UITextFormattingViewControllerDecreaseIndentationChangeType")]
 		DecreaseIndentation,
 
+		/// <summary>Changes the formatting style.</summary>
 		[Field ("UITextFormattingViewControllerFormattingStyleChangeType")]
 		FormattingStyle,
 
+		/// <summary>Changes the text list.</summary>
 		[Field ("UITextFormattingViewControllerTextListChangeType")]
 		TextList,
 
+		/// <summary>Changes the text alignment.</summary>
 		[Field ("UITextFormattingViewControllerTextAlignmentChangeType")]
 		TextAlignment,
 
+		/// <summary>Changes the highlight.</summary>
 		[Field ("UITextFormattingViewControllerHighlightChangeType")]
 		Highlight,
 	}

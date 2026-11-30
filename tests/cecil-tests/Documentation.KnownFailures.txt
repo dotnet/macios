@@ -3320,10 +3320,6 @@ F:LocalAuthentication.LAStatus.BiometryNotPaired
 F:LocalAuthentication.LAStatus.CompanionNotAvailable
 F:LocalAuthentication.LAStatus.InvalidDimension
 F:LocalAuthentication.LAStatus.WatchNotAvailable
-F:MailKit.MEComposeUserAction.Forward
-F:MailKit.MEComposeUserAction.NewMessage
-F:MailKit.MEComposeUserAction.Reply
-F:MailKit.MEComposeUserAction.ReplyAll
 F:MailKit.MEMessageActionFlag.Blue
 F:MailKit.MEMessageActionFlag.DefaultColor
 F:MailKit.MEMessageActionFlag.Gray
@@ -55416,7 +55412,6 @@ T:LocalAuthenticationEmbeddedUI.LAAuthenticationView
 T:MailKit.MEAddressAnnotation
 T:MailKit.MEComposeContext
 T:MailKit.MEComposeSession
-T:MailKit.MEComposeUserAction
 T:MailKit.MEDecodedMessage
 T:MailKit.MEDecodedMessageBanner
 T:MailKit.MEEmailAddress

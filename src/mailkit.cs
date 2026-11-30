@@ -465,12 +465,17 @@ namespace MailKit {
 		void ReloadVisibleMessages ([NullAllowed] Action<NSError> completionHandler);
 	}
 
+	/// <summary>Enumerates the actions that started a compose session.</summary>
 	[NoTV, NoMacCatalyst, NoiOS]
 	[Native]
 	public enum MEComposeUserAction : long {
+		/// <summary>The user is writing a new message.</summary>
 		NewMessage = 1,
+		/// <summary>The user is replying to a message.</summary>
 		Reply = 2,
+		/// <summary>The user is replying to all the recipients of a message.</summary>
 		ReplyAll = 3,
+		/// <summary>The user is forwarding a message.</summary>
 		Forward = 4,
 	}
 

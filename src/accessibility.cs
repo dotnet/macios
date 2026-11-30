@@ -29,14 +29,21 @@ namespace Accessibility {
 		AXChartDescriptor AccessibilityChartDescriptor { get; set; }
 	}
 
+	/// <summary>Enumerates the directions in which the content of a chart is laid out.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum AXChartDescriptorContentDirection : long {
+		/// <summary>The content goes from left to right.</summary>
 		LeftToRight = 0,
+		/// <summary>The content goes from right to left.</summary>
 		RightToLeft,
+		/// <summary>The content goes from top to bottom.</summary>
 		TopToBottom,
+		/// <summary>The content goes from bottom to top.</summary>
 		BottomToTop,
+		/// <summary>The content goes around a center point, clockwise.</summary>
 		RadialClockwise,
+		/// <summary>The content goes around a center point, counterclockwise.</summary>
 		RadialCounterClockwise,
 	}
 

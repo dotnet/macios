@@ -1,9 +1,3 @@
-F:Accessibility.AXChartDescriptorContentDirection.BottomToTop
-F:Accessibility.AXChartDescriptorContentDirection.LeftToRight
-F:Accessibility.AXChartDescriptorContentDirection.RadialClockwise
-F:Accessibility.AXChartDescriptorContentDirection.RadialCounterClockwise
-F:Accessibility.AXChartDescriptorContentDirection.RightToLeft
-F:Accessibility.AXChartDescriptorContentDirection.TopToBottom
 F:Accessibility.AXCustomContentImportance.Default
 F:Accessibility.AXCustomContentImportance.High
 F:Accessibility.AXFeatureOverrideSessionError.AppNotEntitled
@@ -52201,7 +52195,6 @@ T:Accessibility.AXBrailleTranslationResult
 T:Accessibility.AXBrailleTranslator
 T:Accessibility.AXCategoricalDataAxisDescriptor
 T:Accessibility.AXChartDescriptor
-T:Accessibility.AXChartDescriptorContentDirection
 T:Accessibility.AXCustomContent
 T:Accessibility.AXCustomContentImportance
 T:Accessibility.AXDataPoint

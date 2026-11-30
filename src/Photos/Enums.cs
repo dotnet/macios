@@ -577,11 +577,11 @@ namespace Photos {
 		UserCancelled = 3072,
 		/// <summary>The volume that contains the photo library is offline.</summary>
 		LibraryVolumeOffline = 3114,
-		/// <summary>The photo library is being handed over to another writer.</summary>
+		/// <summary>The photo library is unavailable because the user moved, renamed, or deleted the system photo library.</summary>
 		RelinquishingLibraryBundleToWriter = 3142,
 		/// <summary>The system photo library is being switched.</summary>
 		SwitchingSystemPhotoLibrary = 3143,
-		/// <summary>The operation needs network access, which wasn't allowed.</summary>
+		/// <summary>The request needs network access, and network access wasn't enabled.</summary>
 		NetworkAccessRequired = 3164,
 		/// <summary>A network error occurred.</summary>
 		NetworkError = 3169,

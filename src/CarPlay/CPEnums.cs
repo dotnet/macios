@@ -83,12 +83,17 @@ namespace CarPlay {
 		Video,
 	}
 
+	/// <summary>Enumerates the playback actions that can be offered for a list item.</summary>
 	[NoTV, NoMac, iOS (26, 4), MacCatalyst (26, 4)]
 	[Native]
 	public enum CPPlaybackAction : long {
+		/// <summary>No action.</summary>
 		None = 0,
+		/// <summary>Start playback.</summary>
 		Play,
+		/// <summary>Pause playback.</summary>
 		Pause,
+		/// <summary>Play again from the beginning.</summary>
 		Replay,
 	}
 

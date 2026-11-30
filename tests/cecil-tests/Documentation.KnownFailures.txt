@@ -1144,10 +1144,6 @@ F:CallKit.CXErrorCodeIncomingCallError.CallIsProtected
 F:CallKit.CXErrorCodeIncomingCallError.FilteredBySensitiveParticipants
 F:CallKit.CXErrorCodeIncomingCallError.FilteredDuringRestrictedSharingMode
 F:CallKit.CXErrorCodeRequestTransactionError.CallIsProtected
-F:CarPlay.CPPlaybackAction.None
-F:CarPlay.CPPlaybackAction.Pause
-F:CarPlay.CPPlaybackAction.Play
-F:CarPlay.CPPlaybackAction.Replay
 F:CarPlay.CPPlaybackPresentation.Audio
 F:CarPlay.CPPlaybackPresentation.None
 F:CarPlay.CPPlaybackPresentation.Video
@@ -53986,7 +53982,6 @@ T:CarPlay.CPNowPlayingTemplate
 T:CarPlay.CPPanel
 T:CarPlay.CPPanelButtonConfiguration
 T:CarPlay.CPPanelItem
-T:CarPlay.CPPlaybackAction
 T:CarPlay.CPPlaybackConfiguration
 T:CarPlay.CPPlaybackPresentation
 T:CarPlay.CPPointOfInterest

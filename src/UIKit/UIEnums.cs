@@ -4708,11 +4708,15 @@ namespace UIKit {
 		Ended,
 	}
 
+	/// <summary>Enumerates the behavioral styles of a control.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum UIBehavioralStyle : ulong {
+		/// <summary>The system picks the style.</summary>
 		Automatic = 0,
+		/// <summary>The control behaves like it does on iPad.</summary>
 		Pad,
+		/// <summary>The control behaves like it does on macOS.</summary>
 		Mac,
 	}
 

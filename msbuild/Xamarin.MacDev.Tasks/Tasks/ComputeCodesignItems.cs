@@ -65,6 +65,9 @@ namespace Xamarin.MacDev.Tasks {
 			// Make sure AppBundleDir has a trailing slash
 			var appBundlePath = PathUtils.EnsureTrailingSlash (Path.GetFullPath (AppBundleDir)!);
 			var appBundleStampPath = Path.Combine (CodesignStampPath, Path.GetFileName (appBundlePath.TrimEnd (Path.DirectorySeparatorChar)));
+			var bundlePaths = CodesignBundle
+				.Select (v => PathUtils.ResolveSymbolicLinks (Path.GetFullPath (Path.Combine (appBundlePath, "..", v.ItemSpec))))
+				.ToArray ();
 
 			// Add the app bundles themselves
 			foreach (var bundle in CodesignBundle) {
@@ -113,9 +116,14 @@ namespace Xamarin.MacDev.Tasks {
 			//  - *.xpc directories
 			foreach (var bundle in CodesignBundle) {
 				var bundlePath = Path.Combine (Path.GetDirectoryName (Path.GetDirectoryName (appBundlePath)!)!, bundle.ItemSpec);
+				var canonicalBundlePath = PathUtils.ResolveSymbolicLinks (Path.GetFullPath (bundlePath));
+				var nestedBundlePaths = bundlePaths.Where (v => v.StartsWith (PathUtils.EnsureTrailingSlash (canonicalBundlePath), StringComparison.OrdinalIgnoreCase)).ToArray ();
 				var filesToSign = FindFilesToSign (bundlePath);
 				ValidateHardenedRuntime (bundle, bundlePath, filesToSign);
 				foreach (var lib in filesToSign) {
+					// Explicit nested bundles provide their own signing metadata, including for their libraries.
+					if (nestedBundlePaths.Any (v => string.Equals (v, lib, StringComparison.OrdinalIgnoreCase) || lib.StartsWith (PathUtils.EnsureTrailingSlash (v), StringComparison.OrdinalIgnoreCase)))
+						continue;
 					if (Array.Find (CodesignItems, (v) => string.Equals (v.ItemSpec, lib, StringComparison.OrdinalIgnoreCase)) is not null)
 						continue;
 					var pathInBundle = lib.Substring (appBundlePath.Length);
@@ -184,6 +192,14 @@ namespace Xamarin.MacDev.Tasks {
 				}
 			}
 
+			foreach (var item in output) {
+				if (!item.ItemSpec.EndsWith (".xpc", StringComparison.OrdinalIgnoreCase))
+					continue;
+				var path = PathUtils.ResolveSymbolicLinks (Path.GetFullPath (item.ItemSpec));
+				if (!bundlePaths.Contains (path, StringComparer.OrdinalIgnoreCase))
+					ValidateHardenedRuntime (item, path, FindFilesToSign (path));
+			}
+
 			OutputCodesignItems = output.ToArray ();
 
 			return !Log.HasLoggedErrors;
@@ -203,13 +219,13 @@ namespace Xamarin.MacDev.Tasks {
 			if (library is null)
 				return;
 
-			var entitlementsPath = bundle.GetMetadata ("CodesignEntitlements");
+			var entitlementsPath = ResolvePath (bundle, bundle.GetMetadata ("CodesignEntitlements"));
 			if (!string.IsNullOrEmpty (entitlementsPath)) {
 				PDictionary entitlements;
 				try {
 					entitlements = PDictionary.OpenFile (entitlementsPath);
 				} catch (Exception ex) {
-					Log.LogError (MSBStrings.E0113, entitlementsPath, ex.Message);
+					Log.LogError (MSBStrings.E0113, entitlementsPath, ex.Message); // Error loading Entitlements.plist template '{0}': {1}
 					return;
 				}
 				if (entitlements.TryGetValue ("com.apple.security.cs.disable-library-validation", out PBoolean? disabled) && disabled.Value)

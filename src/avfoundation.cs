@@ -22256,9 +22256,9 @@ namespace AVFoundation {
 	enum AVPlayerInterstitialEventRestrictions : ulong {
 		/// <summary>No restrictions.</summary>
 		None = 0,
-		/// <summary>The user can't seek forward in the primary content.</summary>
+		/// <summary>Seeking in the primary content from before the event to after the event isn't allowed.</summary>
 		ConstrainsSeekingForwardInPrimaryContent = (1 << 0),
-		/// <summary>Playback must happen at the preferred rate for it to advance.</summary>
+		/// <summary>Advancing the current time in the interstitial item, either by seeking ahead or by playing faster than the preferred rate, isn't allowed.</summary>
 		RequiresPlaybackAtPreferredRateForAdvancement = (1 << 2),
 		/// <summary>The default restrictions. Same as <see cref="None"/>.</summary>
 		DefaultPolicy = None,

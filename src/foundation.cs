@@ -22797,21 +22797,35 @@ namespace Foundation {
 		string String { get; }
 	}
 
+	/// <summary>Enumerates the close codes of a WebSocket connection.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NSUrlSessionWebSocketCloseCode : long {
+		/// <summary>The close code is invalid.</summary>
 		Invalid = 0,
+		/// <summary>The connection closed normally.</summary>
 		NormalClosure = 1000,
+		/// <summary>The endpoint is going away, for instance because the server is shutting down.</summary>
 		GoingAway = 1001,
+		/// <summary>The connection closed because of a protocol error.</summary>
 		ProtocolError = 1002,
+		/// <summary>The connection closed because the endpoint received data it can't accept.</summary>
 		UnsupportedData = 1003,
+		/// <summary>No close code was received.</summary>
 		NoStatusReceived = 1005,
+		/// <summary>The connection closed abnormally, without a close frame.</summary>
 		AbnormalClosure = 1006,
+		/// <summary>The connection closed because a message had invalid data.</summary>
 		InvalidFramePayloadData = 1007,
+		/// <summary>The connection closed because a message violated the endpoint's policy.</summary>
 		PolicyViolation = 1008,
+		/// <summary>The connection closed because a message was too big.</summary>
 		MessageTooBig = 1009,
+		/// <summary>The connection closed because the server didn't negotiate an extension the client requires.</summary>
 		MandatoryExtensionMissing = 1010,
+		/// <summary>The connection closed because of an unexpected error on the server.</summary>
 		InternalServerError = 1011,
+		/// <summary>The connection closed because the TLS handshake failed.</summary>
 		TlsHandshakeFailure = 1015,
 	}
 

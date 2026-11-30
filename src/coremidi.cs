@@ -302,12 +302,17 @@ namespace CoreMidi {
 		Bidirectional = 3,
 	}
 
+	/// <summary>Enumerates how a UMP stream message is split across packets.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("UMPStreamMessageFormat")]
 	public enum UmpStreamMessageFormat : byte {
+		/// <summary>The message is contained in a single packet.</summary>
 		Complete = 0x00,
+		/// <summary>The packet contains the start of the message.</summary>
 		Start = 0x01,
+		/// <summary>The packet contains a continuation of the message.</summary>
 		Continuing = 0x02,
+		/// <summary>The packet contains the end of the message.</summary>
 		End = 0x03,
 	}
 

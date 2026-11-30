@@ -1803,10 +1803,6 @@ F:CoreMidi.MidiCIProfileIdStandard.ProfileIdByte1
 F:CoreMidi.MidiCIProfileIdStandard.ProfileLevel
 F:CoreMidi.MidiCIProfileIdStandard.ProfileNumber
 F:CoreMidi.MidiCIProfileIdStandard.ProfileVersion
-F:CoreMidi.UmpStreamMessageFormat.Complete
-F:CoreMidi.UmpStreamMessageFormat.Continuing
-F:CoreMidi.UmpStreamMessageFormat.End
-F:CoreMidi.UmpStreamMessageFormat.Start
 F:CoreMidi.UmpStreamMessageStatus.DeviceIdentityNotification
 F:CoreMidi.UmpStreamMessageStatus.EndOfClip
 F:CoreMidi.UmpStreamMessageStatus.EndpointDiscovery
@@ -54605,7 +54601,6 @@ T:CoreMidi.MidiUmpEndpointManagerDictionaryKey
 T:CoreMidi.MidiUmpFunctionBlock
 T:CoreMidi.MidiUmpMutableEndpoint
 T:CoreMidi.MidiUmpMutableFunctionBlock
-T:CoreMidi.UmpStreamMessageFormat
 T:CoreMidi.UmpStreamMessageStatus
 T:CoreML.MLComputePlan
 T:CoreML.MLComputePlanCost

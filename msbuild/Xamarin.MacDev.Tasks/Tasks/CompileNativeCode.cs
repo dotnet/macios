@@ -15,7 +15,7 @@ using Xamarin.Utils;
 
 namespace Xamarin.MacDev.Tasks {
 	public class CompileNativeCode : XamarinParallelTask, ICancelableTask, ITaskCallback {
-		CancellationTokenSource? cancellationTokenSource;
+		readonly CancellationTokenSource cancellationTokenSource = new ();
 
 		#region Inputs
 		public string ClangPath { get; set; } = "";
@@ -55,8 +55,9 @@ namespace Xamarin.MacDev.Tasks {
 				return ExecuteRemotely ();
 			}
 
-			cancellationTokenSource = new CancellationTokenSource ();
 			var cancellationToken = cancellationTokenSource.Token;
+			if (cancellationToken.IsCancellationRequested)
+				return false;
 
 			// Start with the longest compilation to make efficient use of parallel resources.
 			var sortedCompileInfo = CompileInfo
@@ -147,7 +148,7 @@ namespace Xamarin.MacDev.Tasks {
 				if (cancellationToken.IsCancellationRequested)
 					return;
 				try {
-					ExecuteAsync (item.Executable, item.Arguments, cancellationToken: cancellationToken).Wait ();
+					ExecuteAsync (item.Executable, item.Arguments, cancellationToken: cancellationToken, suppressErrorIfCancelled: true).Wait ();
 				} catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) {
 					// Cancellation is requested by MSBuild; don't report it as a tool failure.
 				} catch (AggregateException e) when (e.InnerException is OperationCanceledException && cancellationToken.IsCancellationRequested) {
@@ -211,7 +212,7 @@ namespace Xamarin.MacDev.Tasks {
 			if (ShouldExecuteRemotely ())
 				BuildConnection.CancelAsync (BuildEngine4).Wait ();
 			else
-				cancellationTokenSource?.Cancel ();
+				cancellationTokenSource.Cancel ();
 		}
 
 		string GetIncludeDirectory (ITaskItem item)

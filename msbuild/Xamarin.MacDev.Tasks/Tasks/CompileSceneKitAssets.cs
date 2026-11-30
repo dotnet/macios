@@ -17,7 +17,7 @@ using Xamarin.Messaging.Build.Client;
 
 namespace Xamarin.MacDev.Tasks {
 	public class CompileSceneKitAssets : XamarinParallelTask, ICancelableTask, IHasProjectDir, IHasResourcePrefix {
-		CancellationTokenSource? cancellationTokenSource;
+		readonly CancellationTokenSource cancellationTokenSource = new ();
 
 		#region Inputs
 
@@ -86,7 +86,7 @@ namespace Xamarin.MacDev.Tasks {
 			args.Add ($"--resources-folder-path={AppBundleName}");
 
 			var executable = GetExecutable (args, ToolName, CopySceneKitAssetsPath);
-			return ExecuteAsync (executable, args, environment: environment, showErrorIfFailure: true, cancellationToken: cancellationToken);
+			return ExecuteAsync (executable, args, environment: environment, showErrorIfFailure: true, cancellationToken: cancellationToken, suppressErrorIfCancelled: true);
 		}
 
 		static bool TryGetScnAssetsPath (string file, out string scnassets)
@@ -106,8 +106,9 @@ namespace Xamarin.MacDev.Tasks {
 				});
 			}
 
-			cancellationTokenSource = new CancellationTokenSource ();
 			var cancellationToken = cancellationTokenSource.Token;
+			if (cancellationToken.IsCancellationRequested)
+				return false;
 
 			var intermediate = Path.Combine (IntermediateOutputPath, ToolName, AppBundleName);
 			var bundleResources = new List<ITaskItem> ();
@@ -210,7 +211,7 @@ namespace Xamarin.MacDev.Tasks {
 			if (ShouldExecuteRemotely ()) {
 				BuildConnection.CancelAsync (BuildEngine4).Wait ();
 			} else {
-				cancellationTokenSource?.Cancel ();
+				cancellationTokenSource.Cancel ();
 			}
 		}
 

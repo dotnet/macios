@@ -34,6 +34,25 @@ namespace Xamarin.MacDev.Tasks {
 			return tool;
 		}
 
+		static string CreateBlockingTool (string directory, string events, string releaseFile)
+		{
+			var tool = Path.Combine (directory, "blocking native tool");
+			var quotedEvents = "'" + events.Replace ("'", "'\\''") + "'";
+			var quotedReleaseFile = "'" + releaseFile.Replace ("'", "'\\''") + "'";
+			File.WriteAllText (tool, $"""
+				#!/bin/sh
+				printf 'start\n' >> {quotedEvents}
+				while [ ! -f {quotedReleaseFile} ]; do
+					/bin/sleep 0.05
+				done
+				printf 'end\n' >> {quotedEvents}
+				""");
+			if (OperatingSystem.IsWindows ())
+				return tool;
+			File.SetUnixFileMode (tool, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+			return tool;
+		}
+
 		static void AssertConcurrencyLimit (string events, bool allProcessesCompleted = true)
 		{
 			var active = 0;
@@ -49,7 +68,7 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (peak, Is.LessThanOrEqualTo (MaxDegreeOfParallelism), "concurrent processes");
 		}
 
-		static void AssertCancellationStopsQueuedWork (Func<bool> execute, Action cancel, string events)
+		static void AssertCancellationStopsQueuedWork (Func<bool> execute, Action cancel, string events, string releaseFile)
 		{
 			var execution = System.Threading.Tasks.Task.Run (execute);
 			var timeout = DateTime.UtcNow.AddSeconds (5);
@@ -60,10 +79,18 @@ namespace Xamarin.MacDev.Tasks {
 			}
 
 			cancel ();
-			Assert.That (execution.Wait (TimeSpan.FromSeconds (10)), Is.True, "task stopped after cancellation");
+			bool stoppedBeforeRelease;
+			try {
+				stoppedBeforeRelease = execution.Wait (TimeSpan.FromSeconds (2));
+			} finally {
+				File.WriteAllText (releaseFile, "");
+			}
+			Assert.That (stoppedBeforeRelease, Is.True, "active tools stopped before release");
+			Assert.That (execution.Wait (TimeSpan.FromSeconds (5)), Is.True, "task completed");
 			Assert.That (execution.Result, Is.False, "cancelled task result");
 			var lines = File.ReadAllLines (events);
 			Assert.That (lines.Count (line => line == "start"), Is.EqualTo (MaxDegreeOfParallelism), "no queued processes started");
+			Assert.That (lines.Count (line => line == "end"), Is.Zero, "active tools were killed");
 			AssertConcurrencyLimit (events, allProcessesCompleted: false);
 		}
 
@@ -181,8 +208,9 @@ namespace Xamarin.MacDev.Tasks {
 
 			var directory = Cache.CreateTemporaryDirectory ();
 			var events = Path.Combine (directory, "events");
+			var releaseFile = Path.Combine (directory, "release");
 			var task = CreateTask<CompileNativeCode> ();
-			task.ClangPath = CreateSlowTool (directory, events, "10");
+			task.ClangPath = CreateBlockingTool (directory, events, releaseFile);
 			task.MaxDegreeOfParallelism = MaxDegreeOfParallelism.ToString ();
 			task.MinimumOSVersion = "15.0";
 			task.SdkIsSimulator = true;
@@ -196,7 +224,7 @@ namespace Xamarin.MacDev.Tasks {
 				return (Microsoft.Build.Framework.ITaskItem) item;
 			}).ToArray ();
 
-			AssertCancellationStopsQueuedWork (task.Execute, task.Cancel, events);
+			AssertCancellationStopsQueuedWork (task.Execute, task.Cancel, events, releaseFile);
 		}
 
 		[Test]
@@ -210,8 +238,9 @@ namespace Xamarin.MacDev.Tasks {
 
 			var directory = Cache.CreateTemporaryDirectory ();
 			var events = Path.Combine (directory, "events");
+			var releaseFile = Path.Combine (directory, "release");
 			var task = CreateTask<CompileSceneKitAssets> ();
-			task.CopySceneKitAssetsPath = CreateSlowTool (directory, events, "10");
+			task.CopySceneKitAssetsPath = CreateBlockingTool (directory, events, releaseFile);
 			task.MaxDegreeOfParallelism = MaxDegreeOfParallelism.ToString ();
 			task.AppBundleName = "Test.app";
 			task.IntermediateOutputPath = Path.Combine (directory, "obj");
@@ -231,7 +260,35 @@ namespace Xamarin.MacDev.Tasks {
 				return (Microsoft.Build.Framework.ITaskItem) item;
 			}).ToArray ();
 
-			AssertCancellationStopsQueuedWork (task.Execute, task.Cancel, events);
+			AssertCancellationStopsQueuedWork (task.Execute, task.Cancel, events, releaseFile);
+		}
+
+		[Test]
+		[NonParallelizable]
+		public void CompileNativeCodeRespectsCancellationBeforeExecute ()
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires local task execution.");
+				return;
+			}
+
+			var task = CreateTask<CompileNativeCode> ();
+			task.Cancel ();
+			Assert.That (task.Execute (), Is.False, "cancelled task result");
+		}
+
+		[Test]
+		[NonParallelizable]
+		public void CompileSceneKitAssetsRespectsCancellationBeforeExecute ()
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires local task execution.");
+				return;
+			}
+
+			var task = CreateTask<CompileSceneKitAssets> ();
+			task.Cancel ();
+			Assert.That (task.Execute (), Is.False, "cancelled task result");
 		}
 	}
 }

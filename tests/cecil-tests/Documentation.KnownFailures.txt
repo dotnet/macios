@@ -3767,13 +3767,6 @@ F:Intents.INPersonHandleLabel.School
 F:Intents.INPersonRelationship.Daughter
 F:Intents.INPersonRelationship.Son
 F:Intents.INRequestRideIntentResponseCode.FailureRequiringAppLaunchRideScheduledTooFar
-F:Intents.INSearchForMediaIntentResponseCode.ContinueInApp
-F:Intents.INSearchForMediaIntentResponseCode.Failure
-F:Intents.INSearchForMediaIntentResponseCode.FailureRequiringAppLaunch
-F:Intents.INSearchForMediaIntentResponseCode.InProgress
-F:Intents.INSearchForMediaIntentResponseCode.Ready
-F:Intents.INSearchForMediaIntentResponseCode.Success
-F:Intents.INSearchForMediaIntentResponseCode.Unspecified
 F:Intents.INSearchForMediaMediaItemUnsupportedReason.CellularDataSettings
 F:Intents.INSearchForMediaMediaItemUnsupportedReason.ExplicitContentSettings
 F:Intents.INSearchForMediaMediaItemUnsupportedReason.LoginRequired
@@ -56386,7 +56379,6 @@ T:Intents.INReservationAction
 T:Intents.INRestaurantReservation
 T:Intents.INSearchForMediaIntent
 T:Intents.INSearchForMediaIntentResponse
-T:Intents.INSearchForMediaIntentResponseCode
 T:Intents.INSearchForMediaMediaItemResolutionResult
 T:Intents.INSearchForMediaMediaItemUnsupportedReason
 T:Intents.INSeat

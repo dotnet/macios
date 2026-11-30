@@ -826,11 +826,14 @@ namespace HealthKit {
 		Increased,
 	}
 
+	/// <summary>Enumerates the versions of the algorithm used to classify an electrocardiogram.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HKAppleEcgAlgorithmVersion : long {
+		/// <summary>Version 1 of the algorithm.</summary>
 		Version1 = 1,
+		/// <summary>Version 2 of the algorithm.</summary>
 		Version2 = 2,
 	}
 

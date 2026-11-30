@@ -571,14 +571,19 @@ namespace GameKit {
 		InviteOnly = 3,
 	}
 
+	/// <summary>Enumerates the status of the authorization to access the friends of the local player.</summary>
 	[TV (14, 5)]
 	[iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Native]
 	public enum GKFriendsAuthorizationStatus : long {
+		/// <summary>The user hasn't been asked yet.</summary>
 		NotDetermined = 0,
+		/// <summary>Access is restricted, for example by parental controls.</summary>
 		Restricted,
+		/// <summary>The user denied access.</summary>
 		Denied,
+		/// <summary>The user authorized access.</summary>
 		Authorized,
 	}
 }

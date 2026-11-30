@@ -3029,10 +3029,6 @@ F:GameKit.GKError.ICloudUnavailable
 F:GameKit.GKError.LockdownMode
 F:GameKit.GKError.NotAuthorized
 F:GameKit.GKError.RestrictedToAutomatch
-F:GameKit.GKFriendsAuthorizationStatus.Authorized
-F:GameKit.GKFriendsAuthorizationStatus.Denied
-F:GameKit.GKFriendsAuthorizationStatus.NotDetermined
-F:GameKit.GKFriendsAuthorizationStatus.Restricted
 F:GameKit.GKGameActivityPlayStyle.Asynchronous
 F:GameKit.GKGameActivityPlayStyle.Synchronous
 F:GameKit.GKGameActivityPlayStyle.Unspecified
@@ -54999,7 +54995,6 @@ T:GameKit.GKDialogController
 T:GameKit.GKEntriesForPlayerScopeHandler
 T:GameKit.GKEntriesForPlayersHandler
 T:GameKit.GKFetchItemsForIdentityVerificationSignatureCompletionHandler
-T:GameKit.GKFriendsAuthorizationStatus
 T:GameKit.GKGameActivity
 T:GameKit.GKGameActivityCheckPendingGameActivityExistenceHandler
 T:GameKit.GKGameActivityDefinition

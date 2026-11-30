@@ -4233,8 +4233,6 @@ F:Metal.MTLColorWriteMask.Unspecialized
 F:Metal.MTLCommandBufferError.StackOverflow
 F:Metal.MTLCoordinate2D.X
 F:Metal.MTLCoordinate2D.Y
-F:Metal.MTLCurveType.Flat
-F:Metal.MTLCurveType.Round
 F:Metal.MTLDataType.BFloat
 F:Metal.MTLDataType.BFloat2
 F:Metal.MTLDataType.BFloat3
@@ -56840,7 +56838,6 @@ T:Metal.MTLCreateComputePipelineStateCompletionHandler
 T:Metal.MTLCreateDynamicLibraryCompletionHandler
 T:Metal.MTLCreateLibraryCompletionHandler
 T:Metal.MTLCreateRenderPipelineStateCompletionHandler
-T:Metal.MTLCurveType
 T:Metal.MTLDeviceError
 T:Metal.MTLDeviceLocation
 T:Metal.MTLDeviceNotificationHandler

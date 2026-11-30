@@ -2510,10 +2510,13 @@ namespace Metal {
 		WriteOnly = 2,
 	}
 
+	/// <summary>Enumerates the cross-section types of a curve.</summary>
 	[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
 	[Native]
 	public enum MTLCurveType : long {
+		/// <summary>The curve has a round cross-section.</summary>
 		Round = 0,
+		/// <summary>The curve has a flat cross-section that faces the ray.</summary>
 		Flat = 1,
 	}
 

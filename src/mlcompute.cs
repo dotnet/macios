@@ -390,11 +390,14 @@ namespace MLCompute {
 		L2 = 2,
 	}
 
+	/// <summary>Enumerates the sampling modes used when resizing.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum MLCSampleMode {
+		/// <summary>Nearest-neighbor sampling.</summary>
 		Nearest = 0,
+		/// <summary>Linear sampling.</summary>
 		Linear = 1,
 	}
 

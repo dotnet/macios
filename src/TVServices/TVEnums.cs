@@ -25,9 +25,12 @@ namespace TVServices {
 		ExtraWide,
 	}
 
+	/// <summary>Enumerates the styles of the content on the top shelf.</summary>
 	[Native]
 	public enum TVTopShelfContentStyle : long {
+		/// <summary>The content is shown as a single row of inset items.</summary>
 		Inset = 1,
+		/// <summary>The content is shown in sections.</summary>
 		Sectioned = 2,
 	}
 

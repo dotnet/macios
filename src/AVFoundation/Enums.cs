@@ -1129,15 +1129,17 @@ namespace AVFoundation {
 		Reverse = -1,
 	}
 
+	/// <summary>Enumerates how a sample buffer request is processed.</summary>
 	[iOS (15, 0)]
 	[TV (15, 0)]
 	[MacCatalyst (15, 0)]
 	[Native]
 	public enum AVSampleBufferRequestMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The request is processed immediately.</summary>
 		Immediate,
-		/// <summary>To be added.</summary>
+		/// <summary>The request is processed at a scheduled time.</summary>
 		Scheduled,
+		/// <summary>The request is processed when the system has capacity for it.</summary>
 		[MacCatalyst (13, 1)]
 		Opportunistic = 2,
 	}

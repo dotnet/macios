@@ -882,7 +882,6 @@ F:AVFoundation.AVMetadataObjectType.HumanFullBody
 F:AVFoundation.AVMetadataObjectType.MicroPdf417Code
 F:AVFoundation.AVMetadataObjectType.MicroQRCode
 F:AVFoundation.AVMetadataObjectType.SalientObject
-F:AVFoundation.AVSampleBufferRequestMode.Opportunistic
 F:AVFoundation.AVSampleCursorAudioDependencyInfo.IsIndependentlyDecodable
 F:AVFoundation.AVSampleCursorAudioDependencyInfo.PacketRefreshCount
 F:AVFoundation.AVSemanticSegmentationMatteType.Glasses
@@ -54085,7 +54084,6 @@ T:AVFoundation.AVSampleBufferGeneratorBatchMakeReadyCallback
 T:AVFoundation.AVSampleBufferRenderSynchronizer
 T:AVFoundation.AVSampleBufferRequest
 T:AVFoundation.AVSampleBufferRequestDirection
-T:AVFoundation.AVSampleBufferRequestMode
 T:AVFoundation.AVSampleBufferVideoRenderer
 T:AVFoundation.AVSampleBufferVideoRendererLoadVideoPerformanceMetricsCallback
 T:AVFoundation.AVSampleCursor

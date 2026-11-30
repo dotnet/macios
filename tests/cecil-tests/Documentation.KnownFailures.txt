@@ -5124,11 +5124,6 @@ F:TouchController.TCControlLayoutAnchorCoordinateSystem.Absolute
 F:TouchController.TCControlLayoutAnchorCoordinateSystem.Relative
 F:TouchController.TCThrottleOrientation.Horizontal
 F:TouchController.TCThrottleOrientation.Vertical
-F:TVMLKit.TVMediaItemContentRatingDomain.Movie
-F:TVMLKit.TVMediaItemContentRatingDomain.Music
-F:TVMLKit.TVMediaItemContentRatingDomain.None
-F:TVMLKit.TVMediaItemContentRatingDomain.TVShow
-F:TVMLKit.TVMediaItemContentRatingDomain.UnknownCustomExtension
 F:TVMLKit.TVMediaItemType.Audio
 F:TVMLKit.TVMediaItemType.None
 F:TVMLKit.TVMediaItemType.UnknownCustomExtension
@@ -57523,7 +57518,6 @@ T:TVMLKit.TVHighlightGroup
 T:TVMLKit.TVImageElement
 T:TVMLKit.TVInterfaceFactory
 T:TVMLKit.TVMediaItem
-T:TVMLKit.TVMediaItemContentRatingDomain
 T:TVMLKit.TVMediaItemType
 T:TVMLKit.TVPlaybackCustomEventUserInfo
 T:TVMLKit.TVPlaybackState

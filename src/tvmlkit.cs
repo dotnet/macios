@@ -232,17 +232,23 @@ namespace TVMLKit {
 		Video,
 	}
 
+	/// <summary>Enumerates the domains of content ratings of a media item.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	public enum TVMediaItemContentRatingDomain {
 		// NS_TYPED_EXTENSIBLE_ENUM
+		/// <summary>The domain is a custom value that isn't known.</summary>
 		[DefaultEnumValue]
 		UnknownCustomExtension = -1,
+		/// <summary>No domain.</summary>
 		[Field (null)] // property is nullable
 		None,
+		/// <summary>The movie domain.</summary>
 		[Field ("TVMediaItemContentRatingDomainMovie")]
 		Movie,
+		/// <summary>The TV show domain.</summary>
 		[Field ("TVMediaItemContentRatingDomainTVShow")]
 		TVShow,
+		/// <summary>The music domain.</summary>
 		[Field ("TVMediaItemContentRatingDomainMusic")]
 		Music,
 	}

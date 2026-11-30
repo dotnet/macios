@@ -37413,11 +37413,15 @@ namespace UIKit {
 		Tile = 2,
 	}
 
+	/// <summary>Enumerates the appearances of a tab group in a sidebar.</summary>
 	[Native]
 	[NoTV, NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UITabGroupSidebarAppearance : ulong {
+		/// <summary>The system picks the appearance.</summary>
 		Automatic = 0,
+		/// <summary>The group is shown inline.</summary>
 		Inline = 1,
+		/// <summary>The group is shown as a root section.</summary>
 		RootSection = 2,
 	}
 

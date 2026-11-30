@@ -2213,9 +2213,6 @@ F:CoreML.MLReshapeFrequencyHint.Frequent
 F:CoreML.MLReshapeFrequencyHint.Infrequent
 F:CoreML.MLSpecializationStrategy.Default
 F:CoreML.MLSpecializationStrategy.FastPrediction
-F:CoreML.MLUpdateProgressEvent.EpochEnd
-F:CoreML.MLUpdateProgressEvent.MiniBatchEnd
-F:CoreML.MLUpdateProgressEvent.TrainingBegin
 F:CoreMotion.CMDeviceMotionSensorLocation.Default
 F:CoreMotion.CMDeviceMotionSensorLocation.HeadphoneLeft
 F:CoreMotion.CMDeviceMotionSensorLocation.HeadphoneRight
@@ -55250,7 +55247,6 @@ T:CoreML.MLStateGetMultiArrayForStateHandler
 T:CoreML.MLStateGetPredictionCompletionHandler
 T:CoreML.MLTask
 T:CoreML.MLUpdateContext
-T:CoreML.MLUpdateProgressEvent
 T:CoreML.MLUpdateProgressHandlers
 T:CoreML.MLUpdateTask
 T:CoreMotion.CMAbsoluteAltitudeData

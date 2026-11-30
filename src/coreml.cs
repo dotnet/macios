@@ -141,12 +141,16 @@ namespace CoreML {
 		Failed = 5,
 	}
 
+	/// <summary>Enumerates the events for which an update task can call its progress handler.</summary>
 	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	public enum MLUpdateProgressEvent : ulong {
+		/// <summary>Training has begun.</summary>
 		TrainingBegin = 1L << 0,
+		/// <summary>An epoch has ended.</summary>
 		EpochEnd = 1L << 1,
+		/// <summary>A mini batch has ended. This event may cause performance problems during pipeline execution.</summary>
 		MiniBatchEnd = 1L << 2,
 	}
 

@@ -549,18 +549,23 @@ namespace Vision {
 		Fast,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to recognize text.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum VNRecognizeTextRequestRevision : ulong {
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request. This revision is deprecated, use <see cref="VNRecognizeTextRequestRevision.Two" /> or <see cref="VNRecognizeTextRequestRevision.Three" /> instead.</summary>
 		[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'Two' or 'Three' instead.")]
 		[Deprecated (PlatformName.iOS, 18, 0, message: "Use 'Two' or 'Three' instead.")]
 		[Deprecated (PlatformName.TvOS, 18, 0, message: "Use 'Two' or 'Three' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 18, 0, message: "Use 'Two' or 'Three' instead.")]
 		One = 1,
+		/// <summary>Revision 2 of the request.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Two = 2,
+		/// <summary>Revision 3 of the request.</summary>
 		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 		Three = 3,
 	}

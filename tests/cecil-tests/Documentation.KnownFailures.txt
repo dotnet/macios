@@ -6083,9 +6083,6 @@ F:UIKit.UISplitViewControllerDisplayMode.TwoBesideSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoDisplaceSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoOverSecondary
 F:UIKit.UIStatusBarStyle.DarkContent
-F:UIKit.UISwitchStyle.Automatic
-F:UIKit.UISwitchStyle.Checkbox
-F:UIKit.UISwitchStyle.Sliding
 F:UIKit.UITabAccessoryEnvironment.Inline
 F:UIKit.UITabAccessoryEnvironment.None
 F:UIKit.UITabAccessoryEnvironment.Regular
@@ -58240,7 +58237,6 @@ T:UIKit.UIStoryboardSegue
 T:UIKit.UIStoryboardUnwindSegueSource
 T:UIKit.UIStoryboardViewControllerCreator
 T:UIKit.UISwipeGestureRecognizer
-T:UIKit.UISwitchStyle
 T:UIKit.UISymbolContentTransition
 T:UIKit.UISymbolEffectCompletionContext
 T:UIKit.UITab

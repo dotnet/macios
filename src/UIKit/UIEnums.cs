@@ -5020,12 +5020,16 @@ namespace UIKit {
 		Displace,
 	}
 
+	/// <summary>Enumerates the styles of a switch.</summary>
 	[NoTV, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum UISwitchStyle : long {
+		/// <summary>The system picks the style.</summary>
 		Automatic = 0,
+		/// <summary>A checkbox.</summary>
 		Checkbox,
+		/// <summary>A sliding switch.</summary>
 		Sliding,
 	}
 

@@ -49,11 +49,15 @@ namespace QuickLookThumbnailing {
 		All = UInt64.MaxValue,
 	}
 
+	/// <summary>Enumerates the kinds of thumbnail representation.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum QLThumbnailRepresentationType : long {
+		/// <summary>An icon for the file type, provided by the system. It may not satisfy the parameters of the request.</summary>
 		Icon = 0,
+		/// <summary>A thumbnail from a cache or from a low quality generation. It may not satisfy the parameters of the request.</summary>
 		LowQualityThumbnail = 1,
+		/// <summary>The final thumbnail, which satisfies the parameters of the request.</summary>
 		Thumbnail = 2,
 	}
 

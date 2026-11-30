@@ -5357,9 +5357,6 @@ F:PushToTalk.PTServiceStatus.Unavailable
 F:PushToTalk.PTTransmissionMode.FullDuplex
 F:PushToTalk.PTTransmissionMode.HalfDuplex
 F:PushToTalk.PTTransmissionMode.ListenOnly
-F:QuickLookThumbnailing.QLThumbnailRepresentationType.Icon
-F:QuickLookThumbnailing.QLThumbnailRepresentationType.LowQualityThumbnail
-F:QuickLookThumbnailing.QLThumbnailRepresentationType.Thumbnail
 F:ScreenCaptureKit.SCCaptureDynamicRange.HdrCanonicalDisplay
 F:ScreenCaptureKit.SCCaptureDynamicRange.HdrLocalDisplay
 F:ScreenCaptureKit.SCCaptureDynamicRange.Sdr
@@ -57970,7 +57967,6 @@ T:QuickLookThumbnailing.QLThumbnailGenerator
 T:QuickLookThumbnailing.QLThumbnailProvider
 T:QuickLookThumbnailing.QLThumbnailReply
 T:QuickLookThumbnailing.QLThumbnailRepresentation
-T:QuickLookThumbnailing.QLThumbnailRepresentationType
 T:QuickLookUI.QLFilePreviewRequest
 T:QuickLookUI.QLPreviewPanel
 T:QuickLookUI.QLPreviewPanelController

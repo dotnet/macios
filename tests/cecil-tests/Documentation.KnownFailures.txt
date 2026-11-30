@@ -52,8 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSTextContentManagerEnumerationOptions.None
-F:AppKit.NSTextContentManagerEnumerationOptions.Reverse
 F:AppKit.NSTextContentType.AddressCity
 F:AppKit.NSTextContentType.AddressCityAndState
 F:AppKit.NSTextContentType.AddressLine2
@@ -53555,7 +53553,6 @@ T:AppKit.NSTextBlock
 T:AppKit.NSTextCheckingController
 T:AppKit.NSTextCheckingOptions
 T:AppKit.NSTextContentManager
-T:AppKit.NSTextContentManagerEnumerationOptions
 T:AppKit.NSTextContentStorage
 T:AppKit.NSTextContentType
 T:AppKit.NSTextElement

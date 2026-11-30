@@ -1793,10 +1793,6 @@ F:CoreMedia.CMVideoCodecType.DolbyVisionHevc
 F:CoreMedia.CMVideoCodecType.HevcWithAlpha
 F:CoreMedia.CMVideoCodecType.JPEG_XL
 F:CoreMedia.CMVideoCodecType.VP9
-F:CoreMidi.MidiCIDeviceType.LegacyMidi1
-F:CoreMidi.MidiCIDeviceType.Unknown
-F:CoreMidi.MidiCIDeviceType.UsbMidi
-F:CoreMidi.MidiCIDeviceType.Virtual
 F:CoreMidi.MidiCIManagementMessageType.Discovery
 F:CoreMidi.MidiCIManagementMessageType.InquiryEndpointInformation
 F:CoreMidi.MidiCIManagementMessageType.InvalidateMUID
@@ -54701,7 +54697,6 @@ T:CoreMidi.MidiCIDevice
 T:CoreMidi.MidiCIDeviceInfo
 T:CoreMidi.MidiCIDeviceManager
 T:CoreMidi.MidiCIDeviceManagerDictionaryKey
-T:CoreMidi.MidiCIDeviceType
 T:CoreMidi.MidiCIDiscoveredNode
 T:CoreMidi.MidiCIDiscoveryManager
 T:CoreMidi.MidiCIDiscoveryResponseDelegate

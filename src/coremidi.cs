@@ -245,12 +245,17 @@ namespace CoreMidi {
 		ProcessInquirySupported = (1 << 4),
 	}
 
+	/// <summary>Enumerates the kinds of devices that a MIDI-CI device can be.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDICIDeviceType")]
 	public enum MidiCIDeviceType : byte /* UInt8 */ {
+		/// <summary>The device type is unknown.</summary>
 		Unknown = 0,
+		/// <summary>A device that uses the legacy MIDI 1.0 protocol.</summary>
 		LegacyMidi1,
+		/// <summary>A virtual device.</summary>
 		Virtual,
+		/// <summary>A USB MIDI device.</summary>
 		UsbMidi,
 	}
 

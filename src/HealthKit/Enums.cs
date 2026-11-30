@@ -853,11 +853,14 @@ namespace HealthKit {
 		MomentaryLimit = 1,
 	}
 
+	/// <summary>Enumerates whether a symptom or condition is present.</summary>
 	[iOS (13, 6)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKCategoryValuePresence : long {
+		/// <summary>It's present.</summary>
 		Present = 0,
+		/// <summary>It's not present.</summary>
 		NotPresent,
 	}
 

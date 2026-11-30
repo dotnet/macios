@@ -3189,10 +3189,6 @@ F:HealthKit.HKCategoryValueSleepAnalysis.AsleepREM
 F:HealthKit.HKCharacteristicTypeIdentifier.ActivityMoveMode
 F:HealthKit.HKClinicalTypeIdentifier.ClinicalNoteRecord
 F:HealthKit.HKClinicalTypeIdentifier.CoverageRecord
-F:HealthKit.HKDevicePlacementSide.Central
-F:HealthKit.HKDevicePlacementSide.Left
-F:HealthKit.HKDevicePlacementSide.Right
-F:HealthKit.HKDevicePlacementSide.Unknown
 F:HealthKit.HKElectrocardiogramClassification.AtrialFibrillation
 F:HealthKit.HKElectrocardiogramClassification.InconclusiveHighHeartRate
 F:HealthKit.HKElectrocardiogramClassification.InconclusiveLowHeartRate
@@ -55888,7 +55884,6 @@ T:HealthKit.HKContactsLensSpecification
 T:HealthKit.HKContactsPrescription
 T:HealthKit.HKCumulativeQuantitySample
 T:HealthKit.HKDetailedCdaErrors
-T:HealthKit.HKDevicePlacementSide
 T:HealthKit.HKDiscreteQuantitySample
 T:HealthKit.HKElectrocardiogram
 T:HealthKit.HKElectrocardiogramClassification

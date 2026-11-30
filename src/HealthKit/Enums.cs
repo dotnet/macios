@@ -887,13 +887,18 @@ namespace HealthKit {
 		Severe,
 	}
 
+	/// <summary>Enumerates the sides of the body where a device was placed.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HKDevicePlacementSide : long {
+		/// <summary>The side is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The left side.</summary>
 		Left,
+		/// <summary>The right side.</summary>
 		Right,
+		/// <summary>The center.</summary>
 		Central,
 	}
 

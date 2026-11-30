@@ -2716,10 +2716,13 @@ namespace AVFoundation {
 		NotRequired = 7,
 	}
 
+	/// <summary>Enumerates the playback modes reported in metric events.</summary>
 	[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum AVMetricPlaybackMode : long {
+		/// <summary>The content plays locally.</summary>
 		Local = 0,
+		/// <summary>The content plays on another device using AirPlay.</summary>
 		AirPlayVideo = 1,
 	}
 

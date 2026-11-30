@@ -882,8 +882,6 @@ F:AVFoundation.AVMetadataObjectType.HumanFullBody
 F:AVFoundation.AVMetadataObjectType.MicroPdf417Code
 F:AVFoundation.AVMetadataObjectType.MicroQRCode
 F:AVFoundation.AVMetadataObjectType.SalientObject
-F:AVFoundation.AVMetricPlaybackMode.AirPlayVideo
-F:AVFoundation.AVMetricPlaybackMode.Local
 F:AVFoundation.AVMidiControlChangeMessageType.AllNotesOff
 F:AVFoundation.AVMidiControlChangeMessageType.AllSoundOff
 F:AVFoundation.AVMidiControlChangeMessageType.AttackTime
@@ -54077,7 +54075,6 @@ T:AVFoundation.AVMetricHlsMediaSegmentRequestEvent
 T:AVFoundation.AVMetricHlsPlaylistRequestEvent
 T:AVFoundation.AVMetricMediaRendition
 T:AVFoundation.AVMetricMediaResourceRequestEvent
-T:AVFoundation.AVMetricPlaybackMode
 T:AVFoundation.AVMetricPlaybackModeSwitchEvent
 T:AVFoundation.AVMetricPlayerItemInitialLikelyToKeepUpEvent
 T:AVFoundation.AVMetricPlayerItemLikelyToKeepUpEvent

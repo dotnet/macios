@@ -5146,11 +5146,6 @@ F:Security.TlsProtocolVersion.Tls12
 F:Security.TlsProtocolVersion.Tls13
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:SensorKit.SRDeletionReason.AgeLimit
-F:SensorKit.SRDeletionReason.LowDiskSpace
-F:SensorKit.SRDeletionReason.NoInterestedClients
-F:SensorKit.SRDeletionReason.SystemInitiated
-F:SensorKit.SRDeletionReason.UserInitiated
 F:SensorKit.SRDeviceUsageCategory.Books
 F:SensorKit.SRDeviceUsageCategory.Business
 F:SensorKit.SRDeviceUsageCategory.Catalogs
@@ -57675,7 +57670,6 @@ T:SensorKit.SRAmbientLightChromaticity
 T:SensorKit.SRAmbientLightSample
 T:SensorKit.SRApplicationUsage
 T:SensorKit.SRAudioLevel
-T:SensorKit.SRDeletionReason
 T:SensorKit.SRDeletionRecord
 T:SensorKit.SRDevice
 T:SensorKit.SRDeviceUsageCategory

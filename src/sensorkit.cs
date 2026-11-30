@@ -196,15 +196,21 @@ namespace SensorKit {
 		Right,
 	}
 
+	/// <summary>Enumerates the reasons why sensor data was deleted.</summary>
 	[NoTV, NoMac]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	enum SRDeletionReason : long {
+		/// <summary>The user deleted the data.</summary>
 		UserInitiated,
+		/// <summary>The data was deleted because the device is low on disk space.</summary>
 		LowDiskSpace,
+		/// <summary>The data was deleted because it reached its age limit.</summary>
 		AgeLimit,
+		/// <summary>The data was deleted because no clients were interested in it.</summary>
 		NoInterestedClients,
+		/// <summary>The system deleted the data.</summary>
 		SystemInitiated,
 	}
 

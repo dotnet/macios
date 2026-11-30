@@ -31291,15 +31291,20 @@ namespace UIKit {
 
 	[MacCatalyst (13, 1)]
 	/* NS_TYPED_ENUM */
+	/// <summary>Enumerates the designs of the system font.</summary>
 	enum UIFontDescriptorSystemDesign {
+		/// <summary>The default design.</summary>
 		[DefaultEnumValue]
 		[Field ("UIFontDescriptorSystemDesignDefault")]
 		Default,
+		/// <summary>A design with rounded letterforms.</summary>
 		[Field ("UIFontDescriptorSystemDesignRounded")]
 		Rounded,
+		/// <summary>A serif design.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("UIFontDescriptorSystemDesignSerif")]
 		Serif,
+		/// <summary>A monospaced design.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("UIFontDescriptorSystemDesignMonospaced")]
 		Monospaced,

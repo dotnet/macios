@@ -6061,10 +6061,6 @@ F:UIKit.UIEventType.Scroll
 F:UIKit.UIEventType.Transform
 F:UIKit.UIFocusHeading.First
 F:UIKit.UIFocusHeading.Last
-F:UIKit.UIFontDescriptorSystemDesign.Default
-F:UIKit.UIFontDescriptorSystemDesign.Monospaced
-F:UIKit.UIFontDescriptorSystemDesign.Rounded
-F:UIKit.UIFontDescriptorSystemDesign.Serif
 F:UIKit.UIFontTextStyle.ExtraLargeTitle
 F:UIKit.UIFontTextStyle.ExtraLargeTitle2
 F:UIKit.UIFontWidth.Compressed
@@ -58481,7 +58477,6 @@ T:UIKit.UIFocusMovementHint
 T:UIKit.UIFocusSystem
 T:UIKit.UIFocusUpdateContext
 T:UIKit.UIFontDescriptor
-T:UIKit.UIFontDescriptorSystemDesign
 T:UIKit.UIFontMetrics
 T:UIKit.UIFontPickerViewController
 T:UIKit.UIFontPickerViewControllerConfiguration

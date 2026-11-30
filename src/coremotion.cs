@@ -1702,10 +1702,13 @@ namespace CoreMotion {
 		NSDate Date { get; }
 	}
 
+	/// <summary>Enumerates the connection status of headphones that provide motion data.</summary>
 	[Native]
 	[NoTV, Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum CMHeadphoneActivityStatus : long {
+		/// <summary>The headphones are disconnected.</summary>
 		Disconnected = 0,
+		/// <summary>The headphones are connected.</summary>
 		Connected,
 	}
 

@@ -2073,8 +2073,6 @@ F:CoreML.MLUpdateProgressEvent.MiniBatchEnd
 F:CoreML.MLUpdateProgressEvent.TrainingBegin
 F:CoreMotion.CMError.NilData
 F:CoreMotion.CMError.Size
-F:CoreMotion.CMHeadphoneActivityStatus.Connected
-F:CoreMotion.CMHeadphoneActivityStatus.Disconnected
 F:CoreMotion.CMHighFrequencyHeartRateDataConfidence.High
 F:CoreMotion.CMHighFrequencyHeartRateDataConfidence.Highest
 F:CoreMotion.CMHighFrequencyHeartRateDataConfidence.Low
@@ -54145,7 +54143,6 @@ T:CoreMotion.CMBatchedSensorManager
 T:CoreMotion.CMDyskineticSymptomResult
 T:CoreMotion.CMHeadphoneActivityHandler
 T:CoreMotion.CMHeadphoneActivityManager
-T:CoreMotion.CMHeadphoneActivityStatus
 T:CoreMotion.CMHeadphoneActivityStatusHandler
 T:CoreMotion.CMHeadphoneDeviceMotionHandler
 T:CoreMotion.CMHeadphoneMotionManager

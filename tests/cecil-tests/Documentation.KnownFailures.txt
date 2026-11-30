@@ -6082,9 +6082,6 @@ F:UIKit.UISplitViewControllerDisplayMode.SecondaryOnly
 F:UIKit.UISplitViewControllerDisplayMode.TwoBesideSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoDisplaceSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoOverSecondary
-F:UIKit.UISplitViewControllerStyle.DoubleColumn
-F:UIKit.UISplitViewControllerStyle.TripleColumn
-F:UIKit.UISplitViewControllerStyle.Unspecified
 F:UIKit.UIStatusBarStyle.DarkContent
 F:UIKit.UISwitchStyle.Automatic
 F:UIKit.UISwitchStyle.Checkbox
@@ -58233,7 +58230,6 @@ T:UIKit.UISplitViewControllerGetSecondaryViewController
 T:UIKit.UISplitViewControllerGetTopColumnForCollapsing
 T:UIKit.UISplitViewControllerGetViewController
 T:UIKit.UISplitViewControllerHidePredicate
-T:UIKit.UISplitViewControllerStyle
 T:UIKit.UISpringTimingParameters
 T:UIKit.UIStackView
 T:UIKit.UIStandardTextCursorView

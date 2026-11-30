@@ -4974,12 +4974,16 @@ namespace UIKit {
 		PreferredWithoutActivating,
 	}
 
+	/// <summary>Enumerates the styles of a split view controller.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum UISplitViewControllerStyle : long {
+		/// <summary>The style isn't specified.</summary>
 		Unspecified,
+		/// <summary>A style with two columns.</summary>
 		DoubleColumn,
+		/// <summary>A style with three columns.</summary>
 		TripleColumn,
 	}
 

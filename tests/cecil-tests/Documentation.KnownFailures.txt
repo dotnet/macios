@@ -6030,17 +6030,6 @@ F:TVServices.TVTopShelfItemImageTraits.Scale2x
 F:TVServices.TVTopShelfSectionedItemImageShape.Hdtv
 F:TVServices.TVTopShelfSectionedItemImageShape.Poster
 F:TVServices.TVTopShelfSectionedItemImageShape.Square
-F:UIKit.NSAttributedStringDocumentType.DocFormat
-F:UIKit.NSAttributedStringDocumentType.Html
-F:UIKit.NSAttributedStringDocumentType.MacSimple
-F:UIKit.NSAttributedStringDocumentType.OfficeOpenXml
-F:UIKit.NSAttributedStringDocumentType.OpenDocument
-F:UIKit.NSAttributedStringDocumentType.Plain
-F:UIKit.NSAttributedStringDocumentType.Rtf
-F:UIKit.NSAttributedStringDocumentType.Rtfd
-F:UIKit.NSAttributedStringDocumentType.Unknown
-F:UIKit.NSAttributedStringDocumentType.WebArchive
-F:UIKit.NSAttributedStringDocumentType.WordML
 F:UIKit.NSDirectionalRectEdge.All
 F:UIKit.NSDirectionalRectEdge.Bottom
 F:UIKit.NSDirectionalRectEdge.Leading
@@ -58582,7 +58571,6 @@ T:TVUIKit.TVPosterView
 T:UIKit.AXObjectReturnBlock
 T:UIKit.NSAdaptiveImageGlyph
 T:UIKit.NSAttributedStringDocumentReadingOptions
-T:UIKit.NSAttributedStringDocumentType
 T:UIKit.NSCollectionLayoutAnchor
 T:UIKit.NSCollectionLayoutBoundarySupplementaryItem
 T:UIKit.NSCollectionLayoutDecorationItem

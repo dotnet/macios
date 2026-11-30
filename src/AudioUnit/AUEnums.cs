@@ -1415,9 +1415,12 @@ namespace AudioUnit {
 		Release = 2,
 	}
 
+	/// <summary>Enumerates the speech activity events that a voice processing audio unit can report.</summary>
 	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 	public enum AUVoiceIOSpeechActivityEvent : uint {
+		/// <summary>Speech started.</summary>
 		Started = 0,
+		/// <summary>Speech ended.</summary>
 		Ended = 1,
 	}
 

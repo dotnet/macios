@@ -416,12 +416,16 @@ namespace PdfKit {
 		FormFieldEntry = (1uL << 7),
 	}
 
+	/// <summary>Enumerates the granularity at which text selections are created.</summary>
 	[Native]
 	[iOS (18, 0), Mac (15, 0), MacCatalyst (18, 0)]
 	[TV (18, 2)]
 	enum PdfSelectionGranularity : ulong {
+		/// <summary>The selection is made by character.</summary>
 		Character,
+		/// <summary>The selection is made by word.</summary>
 		Word,
+		/// <summary>The selection is made by line.</summary>
 		Line,
 	}
 

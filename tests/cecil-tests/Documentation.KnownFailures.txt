@@ -5164,9 +5164,6 @@ F:PassKit.PKVehicleConnectionSessionConnectionState.Connected
 F:PassKit.PKVehicleConnectionSessionConnectionState.Connecting
 F:PassKit.PKVehicleConnectionSessionConnectionState.Disconnected
 F:PassKit.PKVehicleConnectionSessionConnectionState.FailedToConnect
-F:PdfKit.PdfSelectionGranularity.Character
-F:PdfKit.PdfSelectionGranularity.Line
-F:PdfKit.PdfSelectionGranularity.Word
 F:PencilKit.PKCanvasViewDrawingPolicy.AnyInput
 F:PencilKit.PKCanvasViewDrawingPolicy.Default
 F:PencilKit.PKCanvasViewDrawingPolicy.PencilOnly
@@ -57826,7 +57823,6 @@ T:PdfKit.PdfDocumentAttributes
 T:PdfKit.PdfDocumentWriteOptions
 T:PdfKit.PdfPageImageInitializationOption
 T:PdfKit.PdfPageImageInitializationOptionKeys
-T:PdfKit.PdfSelectionGranularity
 T:PdfKit.PdfViewScale
 T:PdfKit.PdfViewTitle
 T:PencilKit.PKCanvasView

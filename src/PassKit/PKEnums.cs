@@ -387,18 +387,28 @@ namespace PassKit {
 		Outline,
 	}
 
+	/// <summary>Enumerates the errors that can occur when requesting identity information.</summary>
 	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	[ErrorDomain ("PKIdentityErrorDomain")]
 	public enum PKIdentityError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 0,
+		/// <summary>The request isn't supported.</summary>
 		NotSupported = 1,
+		/// <summary>The user canceled the request.</summary>
 		Cancelled = 2,
+		/// <summary>The network isn't available.</summary>
 		NetworkUnavailable = 3,
+		/// <summary>The request didn't ask for any elements.</summary>
 		NoElementsRequested = 4,
+		/// <summary>Another request is already in progress.</summary>
 		RequestAlreadyInProgress = 5,
+		/// <summary>The nonce is invalid.</summary>
 		InvalidNonce = 6,
+		/// <summary>A requested element is invalid.</summary>
 		InvalidElement = 7,
+		/// <summary>The region isn't supported.</summary>
 		RegionNotSupported = 8,
 	}
 

@@ -4529,15 +4529,6 @@ F:OSLog.OSLogMessageComponentArgumentCategory.String
 F:OSLog.OSLogMessageComponentArgumentCategory.UInt64
 F:OSLog.OSLogMessageComponentArgumentCategory.Undefined
 F:OSLog.OSLogStoreScope.CurrentProcessIdentifier
-F:PassKit.PKIdentityError.Cancelled
-F:PassKit.PKIdentityError.InvalidElement
-F:PassKit.PKIdentityError.InvalidNonce
-F:PassKit.PKIdentityError.NetworkUnavailable
-F:PassKit.PKIdentityError.NoElementsRequested
-F:PassKit.PKIdentityError.NotSupported
-F:PassKit.PKIdentityError.RegionNotSupported
-F:PassKit.PKIdentityError.RequestAlreadyInProgress
-F:PassKit.PKIdentityError.Unknown
 F:PassKit.PKIssuerProvisioningExtensionAuthorizationResult.Authorized
 F:PassKit.PKIssuerProvisioningExtensionAuthorizationResult.Canceled
 F:PassKit.PKMerchantCapability.InstantFundsOut
@@ -56813,7 +56804,6 @@ T:PassKit.PKIdentityDocument
 T:PassKit.PKIdentityDocumentMetadata
 T:PassKit.PKIdentityDriversLicenseDescriptor
 T:PassKit.PKIdentityElement
-T:PassKit.PKIdentityError
 T:PassKit.PKIdentityIntentToStore
 T:PassKit.PKIdentityNationalIdCardDescriptor
 T:PassKit.PKIdentityPhotoIdDescriptor

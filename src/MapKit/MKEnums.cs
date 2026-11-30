@@ -266,12 +266,16 @@ namespace MapKit {
 		Avoid,
 	}
 
+	/// <summary>Enumerates the types of map features that can be selected. Values can be combined.</summary>
 	[Flags]
 	[NoMac, iOS (16, 0), MacCatalyst (16, 0), NoTV]
 	[Native]
 	public enum MKMapFeatureOptions : long {
+		/// <summary>Points of interest.</summary>
 		PointsOfInterest = 1 << (int) MKMapFeatureType.PointOfInterest,
+		/// <summary>Territories, such as countries or states.</summary>
 		Territories = 1 << (int) MKMapFeatureType.Territory,
+		/// <summary>Physical features, such as mountains or lakes.</summary>
 		PhysicalFeatures = 1 << (int) MKMapFeatureType.PhysicalFeature,
 	}
 

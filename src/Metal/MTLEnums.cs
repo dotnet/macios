@@ -2072,13 +2072,18 @@ namespace Metal {
 		GpuTraceDocument,
 	}
 
+	/// <summary>Enumerates where a Metal device is physically located.</summary>
 	[NoiOS, NoTV]
 	[NoMacCatalyst]
 	[Native]
 	public enum MTLDeviceLocation : ulong {
+		/// <summary>The device is built into the computer.</summary>
 		BuiltIn = 0,
+		/// <summary>The device is in an expansion slot.</summary>
 		Slot = 1,
+		/// <summary>The device is connected externally.</summary>
 		External = 2,
+		/// <summary>The location of the device isn't specified.</summary>
 		Unspecified = ulong.MaxValue,
 	}
 

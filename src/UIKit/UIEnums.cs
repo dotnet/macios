@@ -5054,13 +5054,18 @@ namespace UIKit {
 		Supplementary,
 	}
 
+	/// <summary>Enumerates the styles of the separator below a title bar.</summary>
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[NoTV, NoiOS]
 	[Native]
 	public enum UITitlebarSeparatorStyle : long {
+		/// <summary>The system picks the style.</summary>
 		Automatic,
+		/// <summary>No separator.</summary>
 		None,
+		/// <summary>A line separator.</summary>
 		Line,
+		/// <summary>A shadow separator.</summary>
 		Shadow,
 	}
 

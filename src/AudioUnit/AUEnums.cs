@@ -1363,21 +1363,23 @@ namespace AudioUnit {
 		InterruptAtLoop = 32,
 	}
 
+	/// <summary>Enumerates the algorithms a spatial mixer can use to position a sound.</summary>
 	public enum AUSpatializationAlgorithm : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Equal-power panning.</summary>
 		EqualPowerPanning = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A spherical head model.</summary>
 		SphericalHead = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A head-related transfer function (HRTF).</summary>
 		Hrtf = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>A sound field.</summary>
 		SoundField = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Vector-based amplitude panning.</summary>
 		VectorBasedPanning = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Passes stereo through without spatialization.</summary>
 		StereoPassThrough = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>A high-quality head-related transfer function (HRTF).</summary>
 		HrtfHQ = 6,
+		/// <summary>Chooses the algorithm based on the output type.</summary>
 		[iOS (14, 0)]
 		[TV (14, 0)]
 		[MacCatalyst (14, 0)]

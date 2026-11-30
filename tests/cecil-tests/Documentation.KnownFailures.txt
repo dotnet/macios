@@ -621,7 +621,6 @@ F:AudioUnit.AudioUnitStatus.MissingKey
 F:AudioUnit.AudioUnitStatus.MultipleVoiceProcessors
 F:AudioUnit.AudioUnitStatus.RenderTimeout
 F:AudioUnit.AURenderEventType.MidiEventList
-F:AudioUnit.AUSpatializationAlgorithm.UseOutputType
 F:AudioUnit.AUVoiceIOSpeechActivityEvent.Ended
 F:AudioUnit.AUVoiceIOSpeechActivityEvent.Started
 F:AuthenticationServices.ASExtensionErrorCode.MatchedExcludedCredential
@@ -52766,7 +52765,6 @@ T:AudioUnit.AURenderPullInputBlock
 T:AudioUnit.AUReverbRoomType
 T:AudioUnit.AUScheduledAudioSliceFlags
 T:AudioUnit.AUScheduleParameterBlock
-T:AudioUnit.AUSpatializationAlgorithm
 T:AudioUnit.AUSpatialMixerAttenuationCurve
 T:AudioUnit.AUSpatialMixerRenderingFlags
 T:AudioUnit.AUVoiceIOSpeechActivityEvent

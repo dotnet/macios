@@ -3611,9 +3611,11 @@ namespace VideoToolbox {
 		CGRectDictionary ContentAnalyzerCropRectangle { get; set; }
 	}
 
+	/// <summary>Enumerates the quality priorities of the super resolution scaler.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum VTSuperResolutionScalerConfigurationQualityPrioritization : long {
+		/// <summary>A balance between speed and quality.</summary>
 		Normal = 1,
 	}
 

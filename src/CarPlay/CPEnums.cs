@@ -41,14 +41,21 @@ namespace CarPlay {
 		Circle = 1,
 	}
 
+	/// <summary>Enumerates the reasons a route was recalculated.</summary>
 	[NoTV, NoMac, iOS (26, 4), MacCatalyst (26, 4)]
 	[Native]
 	public enum CPRerouteReason : long {
+		/// <summary>The reason is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The driver missed a turn.</summary>
 		MissedTurn,
+		/// <summary>The route was recalculated because the navigation app went offline or came back online.</summary>
 		Offline,
+		/// <summary>A different route was chosen.</summary>
 		AlternateRoute,
+		/// <summary>A waypoint of the route was changed.</summary>
 		WaypointModified,
+		/// <summary>The route was changed because something required it, such as a road closure.</summary>
 		Mandated,
 	}
 

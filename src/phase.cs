@@ -188,10 +188,13 @@ namespace Phase {
 		Looping = 1,
 	}
 
+	/// <summary>Enumerates the normalization modes of a sound.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseNormalizationMode : long {
+		/// <summary>No normalization.</summary>
 		None = 0,
+		/// <summary>The sound is normalized dynamically.</summary>
 		Dynamic = 1,
 	}
 

@@ -35813,12 +35813,16 @@ namespace UIKit {
 		Active = 1,
 	}
 
+	/// <summary>Enumerates the options for a direct touch area.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Flags]
 	[Native]
 	public enum UIAccessibilityDirectTouchOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>VoiceOver doesn't speak when the user touches the area.</summary>
 		SilentOnTouch = 1uL << 0,
+		/// <summary>The user must activate the element before direct touch is enabled.</summary>
 		RequiresActivation = 1uL << 1,
 	}
 

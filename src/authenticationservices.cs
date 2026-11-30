@@ -1012,19 +1012,23 @@ namespace AuthenticationServices {
 		void CancelAuthorization (ASAuthorizationProviderExtensionAuthorizationRequest request);
 	}
 
+	/// <summary>Enumerates the operations of an authorization provider.</summary>
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[NoTV]
 	enum ASAuthorizationProviderAuthorizationOperation {
 		// no value yet - but we must handle `nil` as a default value
+		/// <summary>No operation.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The configuration was removed.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		[Field ("ASAuthorizationProviderAuthorizationOperationConfigurationRemoved")]
 		ConfigurationRemoved,
 
+		/// <summary>A direct request.</summary>
 		[NoTV, iOS (16, 0)]
 		[MacCatalyst (16, 0)]
 		[Field ("ASAuthorizationProviderAuthorizationOperationDirectRequest")]

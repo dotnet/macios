@@ -42,6 +42,7 @@ public class RunIPadAppOnMacTest {
 					<UseFloatingTargetPlatformVersion>true</UseFloatingTargetPlatformVersion>
 					<SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
 					<OutputType>Exe</OutputType>
+					<ValidateSceneManifest>false</ValidateSceneManifest>
 					<RuntimeIdentifier>{{runtimeIdentifier}}</RuntimeIdentifier>
 					<StandardOutputPath>$(MSBuildProjectDirectory)/{{System.Security.SecurityElement.Escape (standardOutputFileName.Replace ("$", "%24"))}}</StandardOutputPath>
 					<StandardErrorPath>$(MSBuildProjectDirectory)/stderr.txt</StandardErrorPath>
@@ -150,8 +151,8 @@ public class RunIPadAppOnMacTest {
 		Assert.That (script, Does.Contain ("'--env=IPAD_TEST_VARIABLE=value with spaces'"), "runtime environment");
 
 		var argumentProbe = Path.Combine (directory, "arguments.sh");
-		File.WriteAllText (argumentProbe, script.Replace ("exec /usr/bin/open", "exec /usr/bin/printf '%s\\n'"));
-		var result = Execution.RunAsync ("/bin/sh", [argumentProbe, "", "argument with spaces", "$literal;argument", ""], null, Console.Out, workingDirectory: directory).Result;
+		File.WriteAllText (argumentProbe, "set -- '' \"$@\" ''\n" + script.Replace ("exec /usr/bin/open", "exec /usr/bin/printf '%s\\n'"));
+		var result = Execution.RunAsync ("/bin/sh", [argumentProbe, "argument with spaces", "$literal;argument"], null, Console.Out, workingDirectory: directory).Result;
 		Assert.That (result.ExitCode, Is.EqualTo (0), "generated script");
 		var argumentsPassed = result.Output.StandardOutput.Split ('\n');
 		Assert.That (argumentsPassed, Does.Contain (Path.Combine (directory, standardOutputFileName)), "shell metacharacters in stream paths");

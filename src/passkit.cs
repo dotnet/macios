@@ -2905,13 +2905,17 @@ namespace PassKit {
 		Share,
 	}
 
+	/// <summary>Enumerates the types of data in a barcode event configuration.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[NoTV]
 	[Native]
 	public enum PKBarcodeEventConfigurationDataType : long {
+		/// <summary>The data type is unknown.</summary>
 		Unknown,
+		/// <summary>Signing key material.</summary>
 		SigningKeyMaterial,
+		/// <summary>A signing certificate.</summary>
 		SigningCertificate,
 	}
 

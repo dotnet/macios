@@ -4529,9 +4529,6 @@ F:OSLog.OSLogMessageComponentArgumentCategory.String
 F:OSLog.OSLogMessageComponentArgumentCategory.UInt64
 F:OSLog.OSLogMessageComponentArgumentCategory.Undefined
 F:OSLog.OSLogStoreScope.CurrentProcessIdentifier
-F:PassKit.PKBarcodeEventConfigurationDataType.SigningCertificate
-F:PassKit.PKBarcodeEventConfigurationDataType.SigningKeyMaterial
-F:PassKit.PKBarcodeEventConfigurationDataType.Unknown
 F:PassKit.PKDisbursementErrorCode.RecipientContactInvalidError
 F:PassKit.PKDisbursementErrorCode.UnknownError
 F:PassKit.PKDisbursementErrorCode.UnsupportedCardError
@@ -56807,7 +56804,6 @@ T:PassKit.PKAddSecureElementPassViewController
 T:PassKit.PKAddShareablePassConfiguration
 T:PassKit.PKAutomaticReloadPaymentRequest
 T:PassKit.PKAutomaticReloadPaymentSummaryItem
-T:PassKit.PKBarcodeEventConfigurationDataType
 T:PassKit.PKBarcodeEventConfigurationRequest
 T:PassKit.PKBarcodeEventMetadataRequest
 T:PassKit.PKBarcodeEventMetadataResponse

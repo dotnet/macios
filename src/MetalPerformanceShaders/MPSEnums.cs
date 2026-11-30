@@ -193,12 +193,16 @@ namespace MetalPerformanceShaders {
 		NonPositiveDefinite = -3,
 	}
 
+	/// <summary>Enumerates the distributions of random matrix values.</summary>
 	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	[Flags]
 	[Native]
 	public enum MPSMatrixRandomDistribution : ulong {
+		/// <summary>The default distribution.</summary>
 		Default = 0x1,
+		/// <summary>A uniform distribution.</summary>
 		Uniform = 0x2,
+		/// <summary>A normal distribution.</summary>
 		[iOS (14, 0), TV (14, 0)]
 		[Introduced (PlatformName.MacCatalyst, 14, 0)]
 		Normal = Default | Uniform,

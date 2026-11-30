@@ -136,13 +136,18 @@ namespace HealthKit {
 		VeryLow,
 	}
 
+	/// <summary>Enumerates the types of walking steadiness events.</summary>
 	[iOS (15, 0)]
 	[MacCatalyst (15, 0)]
 	[Native]
 	public enum HKCategoryValueAppleWalkingSteadinessEvent : long {
+		/// <summary>The walking steadiness was low for the first time.</summary>
 		InitialLow = 1,
+		/// <summary>The walking steadiness was very low for the first time.</summary>
 		InitialVeryLow = 2,
+		/// <summary>The walking steadiness was low again.</summary>
 		RepeatLow = 3,
+		/// <summary>The walking steadiness was very low again.</summary>
 		RepeatVeryLow = 4,
 	}
 

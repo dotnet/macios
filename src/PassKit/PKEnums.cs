@@ -453,12 +453,17 @@ namespace PassKit {
 		SessionNotActive,
 	}
 
+	/// <summary>Enumerates the connection states of a vehicle connection session.</summary>
 	[iOS (16, 0), NoTV, MacCatalyst (16, 0)]
 	[Native]
 	public enum PKVehicleConnectionSessionConnectionState : long {
+		/// <summary>The session is disconnected.</summary>
 		Disconnected = 0,
+		/// <summary>The session is connected.</summary>
 		Connected,
+		/// <summary>The session is connecting.</summary>
 		Connecting,
+		/// <summary>The session failed to connect.</summary>
 		FailedToConnect,
 	}
 

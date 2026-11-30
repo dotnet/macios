@@ -4548,10 +4548,6 @@ F:PassKit.PKPaymentButtonType.TopUp
 F:PassKit.PKPaymentErrorCode.CouponCodeExpired
 F:PassKit.PKPaymentErrorCode.CouponCodeInvalid
 F:PassKit.PKPaymentMethodType.EMoney
-F:PassKit.PKVehicleConnectionSessionConnectionState.Connected
-F:PassKit.PKVehicleConnectionSessionConnectionState.Connecting
-F:PassKit.PKVehicleConnectionSessionConnectionState.Disconnected
-F:PassKit.PKVehicleConnectionSessionConnectionState.FailedToConnect
 F:PdfKit.PdfAccessPermissions.Commenting
 F:PdfKit.PdfAccessPermissions.ContentAccessibility
 F:PdfKit.PdfAccessPermissions.ContentCopying
@@ -56807,7 +56803,6 @@ T:PassKit.PKStoredValuePassBalance
 T:PassKit.PKStoredValuePassProperties
 T:PassKit.PKTransitPassProperties
 T:PassKit.PKVehicleConnectionSession
-T:PassKit.PKVehicleConnectionSessionConnectionState
 T:PdfKit.ClassForAnnotationClassDelegate
 T:PdfKit.ClassForAnnotationTypeDelegate
 T:PdfKit.PdfAccessPermissions

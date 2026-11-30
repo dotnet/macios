@@ -973,11 +973,15 @@ namespace CoreMotion {
 		Authorized,
 	}
 
+	/// <summary>Enumerates which device an odometer measurement came from.</summary>
 	[iOS (15, 4), MacCatalyst (15, 4), TV (15, 4)]
 	[Native]
 	public enum CMOdometerOriginDevice : long {
+		/// <summary>The device is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The measurement came from this device.</summary>
 		Local,
+		/// <summary>The measurement came from another device, such as a paired Apple Watch.</summary>
 		Remote,
 	}
 

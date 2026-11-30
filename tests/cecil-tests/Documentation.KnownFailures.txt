@@ -2073,9 +2073,6 @@ F:CoreML.MLUpdateProgressEvent.MiniBatchEnd
 F:CoreML.MLUpdateProgressEvent.TrainingBegin
 F:CoreMotion.CMError.NilData
 F:CoreMotion.CMError.Size
-F:CoreMotion.CMOdometerOriginDevice.Local
-F:CoreMotion.CMOdometerOriginDevice.Remote
-F:CoreMotion.CMOdometerOriginDevice.Unknown
 F:CoreMotion.CMWaterSubmersionDepthState.ApproachingMaxDepth
 F:CoreMotion.CMWaterSubmersionDepthState.NotSubmerged
 F:CoreMotion.CMWaterSubmersionDepthState.PastMaxDepth
@@ -54144,7 +54141,6 @@ T:CoreMotion.CMHeadphoneDeviceMotionHandler
 T:CoreMotion.CMHeadphoneMotionManager
 T:CoreMotion.CMHighFrequencyHeartRateData
 T:CoreMotion.CMOdometerData
-T:CoreMotion.CMOdometerOriginDevice
 T:CoreMotion.CMPedometerEventType
 T:CoreMotion.CMRecordedPressureData
 T:CoreMotion.CMRecordedRotationRateData

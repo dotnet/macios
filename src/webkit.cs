@@ -8433,13 +8433,18 @@ namespace WebKit {
 		bool ShouldBePrivate { get; }
 	}
 
+	/// <summary>Enumerates the errors of a web extension match pattern.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[ErrorDomain ("WKWebExtensionMatchPatternErrorDomain")]
 	[Native]
 	public enum WKWebExtensionMatchPatternError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
+		/// <summary>The scheme is invalid.</summary>
 		InvalidScheme,
+		/// <summary>The host is invalid.</summary>
 		InvalidHost,
+		/// <summary>The path is invalid.</summary>
 		InvalidPath,
 	}
 

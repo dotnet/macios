@@ -6686,10 +6686,6 @@ F:WebKit.WKErrorCode.MalformedCredential
 F:WebKit.WKErrorCode.NavigationAppBoundDomain
 F:WebKit.WKNavigationActionPolicy.Download
 F:WebKit.WKNavigationResponsePolicy.Download
-F:WebKit.WKWebExtensionMatchPatternError.InvalidHost
-F:WebKit.WKWebExtensionMatchPatternError.InvalidPath
-F:WebKit.WKWebExtensionMatchPatternError.InvalidScheme
-F:WebKit.WKWebExtensionMatchPatternError.Unknown
 F:WebKit.WKWebExtensionMatchPatternOptions.IgnorePaths
 F:WebKit.WKWebExtensionMatchPatternOptions.IgnoreSchemes
 F:WebKit.WKWebExtensionMatchPatternOptions.MatchBidirectionally
@@ -58832,7 +58828,6 @@ T:WebKit.WKWebExtensionControllerDelegateSendMessageCallback
 T:WebKit.WKWebExtensionCreateCallback
 T:WebKit.WKWebExtensionDataRecord
 T:WebKit.WKWebExtensionMatchPattern
-T:WebKit.WKWebExtensionMatchPatternError
 T:WebKit.WKWebExtensionMatchPatternOptions
 T:WebKit.WKWebExtensionMessagePort
 T:WebKit.WKWebExtensionMessagePortDisconnectHandlerCallback

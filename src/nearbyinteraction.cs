@@ -303,8 +303,11 @@ namespace NearbyInteraction {
 	[Native]
 	[NativeName ("NIDLTDOACoordinatesType")]
 	// DLTDOA = Down Link Time Difference of Arrival(DL-TDoA)
+	/// <summary>Enumerates the coordinate systems of a DL-TDOA (downlink time difference of arrival) anchor.</summary>
 	public enum NIDlTdoaCoordinatesType : long {
+		/// <summary>Geodetic coordinates (latitude, longitude and altitude).</summary>
 		Geodetic = 0,
+		/// <summary>Coordinates relative to a reference point.</summary>
 		Relative = 1,
 	}
 

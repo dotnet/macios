@@ -4209,8 +4209,6 @@ F:NaturalLanguage.NLTaggerAssetsResult.Available
 F:NaturalLanguage.NLTaggerAssetsResult.Error
 F:NaturalLanguage.NLTaggerAssetsResult.NotAvailable
 F:NaturalLanguage.NLTagScheme.SentimentScore
-F:NearbyInteraction.NIDlTdoaCoordinatesType.Geodetic
-F:NearbyInteraction.NIDlTdoaCoordinatesType.Relative
 F:NearbyInteraction.NIDlTdoaDiscoveryMethod.BluetoothLowEnergy
 F:NearbyInteraction.NIDlTdoaDiscoveryMethod.WiFi
 F:NearbyInteraction.NIDlTdoaMeasurementType.Final
@@ -56407,7 +56405,6 @@ T:NearbyInteraction.NIAlgorithmConvergenceStatusReasonValues
 T:NearbyInteraction.NIConfiguration
 T:NearbyInteraction.NIDiscoveryToken
 T:NearbyInteraction.NIDlTdoaConfiguration
-T:NearbyInteraction.NIDlTdoaCoordinatesType
 T:NearbyInteraction.NIDlTdoaDiscoveryMethod
 T:NearbyInteraction.NIDlTdoaMeasurement
 T:NearbyInteraction.NIDlTdoaMeasurementFloorElevation

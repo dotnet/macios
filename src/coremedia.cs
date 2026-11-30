@@ -260,11 +260,14 @@ namespace CoreMedia {
 		PremultipliedAlpha,
 	}
 
+	/// <summary>Enumerates the log transfer functions of video.</summary>
 	[iOS (17, 2), TV (17, 2), Mac (14, 2), MacCatalyst (17, 2)]
 	enum CMFormatDescriptionLogTransferFunction {
+		/// <summary>The Apple Log transfer function.</summary>
 		[Field ("kCMFormatDescriptionLogTransferFunction_AppleLog")]
 		AppleLog,
 
+		/// <summary>The Apple Log 2 transfer function.</summary>
 		[MacCatalyst (27, 0), TV (27, 0), Mac (27, 0), iOS (27, 0)]
 		[Field ("kCMFormatDescriptionLogTransferFunction_AppleLog2")]
 		AppleLog2,

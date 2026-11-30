@@ -1073,11 +1073,14 @@ namespace VideoToolbox {
 		// which should probably be updated if this class is updated.
 	}
 
+	/// <summary>Enumerates the hero eye of stereoscopic video, the eye whose view is used for monoscopic display.</summary>
 	[NoTV, MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum VTHeroEye {
+		/// <summary>The left eye.</summary>
 		[Field ("kVTHeroEye_Left")]
 		Left,
 
+		/// <summary>The right eye.</summary>
 		[Field ("kVTHeroEye_Right")]
 		Right,
 	}

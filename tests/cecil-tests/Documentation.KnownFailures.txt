@@ -6275,8 +6275,6 @@ F:VideoToolbox.VTDecodeFrameFlags.None
 F:VideoToolbox.VTDecodeInfoFlags.FrameInterrupted
 F:VideoToolbox.VTDecodeInfoFlags.None
 F:VideoToolbox.VTDecodeInfoFlags.SkippedLeadingFrameDropped
-F:VideoToolbox.VTHeroEye.Left
-F:VideoToolbox.VTHeroEye.Right
 F:VideoToolbox.VTMotionBlurConfigurationQualityPrioritization.Normal
 F:VideoToolbox.VTMotionBlurConfigurationQualityPrioritization.Quality
 F:VideoToolbox.VTMotionBlurConfigurationRevision.Revision1
@@ -58274,7 +58272,6 @@ T:VideoToolbox.VTFrameRateConversionConfiguration
 T:VideoToolbox.VTFrameRateConversionParameters
 T:VideoToolbox.VTHdrPerFrameMetadataGenerationOptions
 T:VideoToolbox.VTHdrPerFrameMetadataGenerationOptionsKey
-T:VideoToolbox.VTHeroEye
 T:VideoToolbox.VTLowLatencyFrameInterpolationConfiguration
 T:VideoToolbox.VTLowLatencyFrameInterpolationParameters
 T:VideoToolbox.VTLowLatencySuperResolutionScalerConfiguration

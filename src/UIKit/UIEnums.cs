@@ -4034,10 +4034,13 @@ namespace UIKit {
 		Elevated,
 	}
 
+	/// <summary>Enumerates the editing interaction configurations of a view.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIEditingInteractionConfiguration : long {
+		/// <summary>No editing interaction.</summary>
 		None = 0,
+		/// <summary>The default editing interaction.</summary>
 		Default = 1,
 	}
 

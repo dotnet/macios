@@ -6056,8 +6056,6 @@ F:UIKit.UIDataDetectorType.Money
 F:UIKit.UIDataDetectorType.PhysicalValue
 F:UIKit.UIDatePickerMode.YearAndMonth
 F:UIKit.UIDocumentBrowserErrorCode.NoLocationAvailable
-F:UIKit.UIEditingInteractionConfiguration.Default
-F:UIKit.UIEditingInteractionConfiguration.None
 F:UIKit.UIEventButtonMask.Primary
 F:UIKit.UIEventButtonMask.Secondary
 F:UIKit.UIEventType.Hover
@@ -58481,7 +58479,6 @@ T:UIKit.UIDynamicAnimator
 T:UIKit.UIDynamicBehavior
 T:UIKit.UIDynamicItemBehavior
 T:UIKit.UIDynamicItemGroup
-T:UIKit.UIEditingInteractionConfiguration
 T:UIKit.UIEditMenuConfiguration
 T:UIKit.UIEditMenuInteraction
 T:UIKit.UIEvent

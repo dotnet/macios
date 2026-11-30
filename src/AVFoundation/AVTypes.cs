@@ -806,6 +806,7 @@ namespace AVFoundation {
 	}
 #endif // !XAMCORE_5_0 && !__IOS__ && !__TVOS__
 
+/// <summary>Enumerates the units used for caption measurements.</summary>
 #if !__TVOS__
 	[SupportedOSPlatform ("macos")]
 	[UnsupportedOSPlatform ("tvos")]
@@ -813,8 +814,11 @@ namespace AVFoundation {
 	[SupportedOSPlatform ("maccatalyst18.0")]
 	[Native]
 	public enum AVCaptionUnitsType : long {
+		/// <summary>The unit isn't specified.</summary>
 		Unspecified = 0,
+		/// <summary>The value is measured in cells.</summary>
 		Cells,
+		/// <summary>The value is a percentage.</summary>
 		Percent,
 	}
 #endif // __TVOS__

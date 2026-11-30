@@ -807,9 +807,6 @@ F:AVFoundation.AVCaptionPoint.X
 F:AVFoundation.AVCaptionPoint.Y
 F:AVFoundation.AVCaptionSize.Height
 F:AVFoundation.AVCaptionSize.Width
-F:AVFoundation.AVCaptionUnitsType.Cells
-F:AVFoundation.AVCaptionUnitsType.Percent
-F:AVFoundation.AVCaptionUnitsType.Unspecified
 F:AVFoundation.AVCaptureAspectRatio.FourByThree4x3
 F:AVFoundation.AVCaptureAspectRatio.NineBySixteen9x16
 F:AVFoundation.AVCaptureAspectRatio.OneByOne1x1
@@ -54051,7 +54048,6 @@ T:AVFoundation.AVCaptionRendererScene
 T:AVFoundation.AVCaptionRuby
 T:AVFoundation.AVCaptionSettings
 T:AVFoundation.AVCaptionSize
-T:AVFoundation.AVCaptionUnitsType
 T:AVFoundation.AVCaptureAspectRatio
 T:AVFoundation.AVCaptureAudioFileOutput
 T:AVFoundation.AVCaptureAudioPreviewOutput

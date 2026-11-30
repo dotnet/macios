@@ -6084,12 +6084,6 @@ F:UIKit.UISplitViewControllerDisplayMode.TwoDisplaceSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoOverSecondary
 F:UIKit.UIStatusBarStyle.DarkContent
 F:UIKit.UITableViewStyle.InsetGrouped
-F:UIKit.UITextFormattingViewControllerHighlight.Blue
-F:UIKit.UITextFormattingViewControllerHighlight.Default
-F:UIKit.UITextFormattingViewControllerHighlight.Mint
-F:UIKit.UITextFormattingViewControllerHighlight.Orange
-F:UIKit.UITextFormattingViewControllerHighlight.Pink
-F:UIKit.UITextFormattingViewControllerHighlight.Purple
 F:UIKit.UITextFormattingViewControllerTextAlignment.Center
 F:UIKit.UITextFormattingViewControllerTextAlignment.Justified
 F:UIKit.UITextFormattingViewControllerTextAlignment.Left
@@ -58203,7 +58197,6 @@ T:UIKit.UITextFormattingViewControllerComponentGroup
 T:UIKit.UITextFormattingViewControllerConfiguration
 T:UIKit.UITextFormattingViewControllerFormattingDescriptor
 T:UIKit.UITextFormattingViewControllerFormattingStyle
-T:UIKit.UITextFormattingViewControllerHighlight
 T:UIKit.UITextFormattingViewControllerTextAlignment
 T:UIKit.UITextFormattingViewControllerTextList
 T:UIKit.UITextGrammarCheckingType

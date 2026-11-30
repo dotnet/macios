@@ -38569,25 +38569,32 @@ namespace UIKit {
 		Other = 8,
 	}
 
+	/// <summary>Enumerates the highlight colors a text formatting view controller offers.</summary>
 	[Flags]
 	[NoTV, NoMacCatalyst, iOS (18, 0)]
 	enum UITextFormattingViewControllerHighlight {
+		/// <summary>The default highlight.</summary>
 		[DefaultEnumValue]
 		[Field ("UITextFormattingViewControllerHighlightDefault")]
 		Default = 1,
 
+		/// <summary>A purple highlight.</summary>
 		[Field ("UITextFormattingViewControllerHighlightPurple")]
 		Purple = 2,
 
+		/// <summary>A pink highlight.</summary>
 		[Field ("UITextFormattingViewControllerHighlightPink")]
 		Pink = 4,
 
+		/// <summary>An orange highlight.</summary>
 		[Field ("UITextFormattingViewControllerHighlightOrange")]
 		Orange = 8,
 
+		/// <summary>A mint highlight.</summary>
 		[Field ("UITextFormattingViewControllerHighlightMint")]
 		Mint = 16,
 
+		/// <summary>A blue highlight.</summary>
 		[Field ("UITextFormattingViewControllerHighlightBlue")]
 		Blue = 32,
 	}

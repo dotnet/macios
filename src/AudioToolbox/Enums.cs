@@ -123,48 +123,89 @@ namespace AudioToolbox {
 		InFrameBackgroundStem = 9,
 	}
 
+	/// <summary>Enumerates the properties of an audio codec.</summary>
 	public enum AudioCodecPropertyId : uint {
+		/// <summary>The size of the input buffer, in bytes.</summary>
 		InputBufferSize = 0x74627566, // 'tbuf'
+		/// <summary>The number of frames in a packet.</summary>
 		PacketFrameSize = 0x70616b66, // 'pakf'
+		/// <summary>Whether the size of packets can vary.</summary>
 		HasVariablePacketByteSizes = 0x76706b3f, // 'vpk?'
+		/// <summary>Whether packets depend on previous packets.</summary>
 		EmploysDependentPackets = 0x64706b3f, // 'dpk?'
+		/// <summary>The maximum size of a packet, in bytes.</summary>
 		MaximumPacketByteSize = 0x70616b62, // 'pakb'
+		/// <summary>The size limit of packets for variable bit rate (VBR) encoding.</summary>
 		PacketSizeLimitForVbr = 0x70616b6c, // 'pakl'
+		/// <summary>The current input format.</summary>
 		CurrentInputFormat = 0x69666d74, // 'ifmt'
+		/// <summary>The current output format.</summary>
 		CurrentOutputFormat = 0x6f666d74, // 'ofmt'
+		/// <summary>The magic cookie, which contains the codec's configuration data.</summary>
 		MagicCookie = 0x6b756b69, // 'kuki'
+		/// <summary>The amount of the input buffer that is in use, in bytes.</summary>
 		UsedInputBufferSize = 0x75627566, // 'ubuf'
+		/// <summary>Whether the codec is initialized.</summary>
 		IsInitialized = 0x696e6974, // 'init'
+		/// <summary>The current target bit rate.</summary>
 		CurrentTargetBitRate = 0x62726174, // 'brat'
+		/// <summary>The current input sample rate.</summary>
 		CurrentInputSampleRate = 0x63697372, // 'cisr'
+		/// <summary>The current output sample rate.</summary>
 		CurrentOutputSampleRate = 0x636f7372, // 'cosr'
+		/// <summary>The quality setting.</summary>
 		QualitySetting = 0x73726371, // 'srcq'
+		/// <summary>The range of bit rates that can be used with the current settings.</summary>
 		ApplicableBitRateRange = 0x62727461, // 'brta'
+		/// <summary>The range of bit rates that is recommended for the current settings.</summary>
 		RecommendedBitRateRange = 0x62727472, // 'brtr'
+		/// <summary>The input sample rates that can be used with the current settings.</summary>
 		ApplicableInputSampleRates = 0x69737261, // 'isra'
+		/// <summary>The output sample rates that can be used with the current settings.</summary>
 		ApplicableOutputSampleRates = 0x6f737261, // 'osra'
+		/// <summary>The number of zeros the codec padded at the start of the data.</summary>
 		PaddedZeros = 0x70616430, // 'pad0'
+		/// <summary>The method used to prime the codec.</summary>
 		PrimeMethod = 0x70726d6d, // 'prmm'
+		/// <summary>Information about the priming of the codec.</summary>
 		PrimeInfo = 0x7072696d, // 'prim'
+		/// <summary>The current input channel layout.</summary>
 		CurrentInputChannelLayout = 0x69636c20, // 'icl '
+		/// <summary>The current output channel layout.</summary>
 		CurrentOutputChannelLayout = 0x6f636c20, // 'ocl '
+		/// <summary>The codec's settings, as a dictionary.</summary>
 		Settings = 0x61637320, // 'acs '
+		/// <summary>The list of formats the codec supports.</summary>
 		FormatList = 0x6163666c, // 'acfl'
+		/// <summary>The bit rate control mode.</summary>
 		BitRateControlMode = 0x61636266, // 'acbf'
+		/// <summary>The sound quality to use for variable bit rate (VBR) encoding.</summary>
 		SoundQualityForVbr = 0x76627271, // 'vbrq'
+		/// <summary>The bit rate to use for variable bit rate (VBR) encoding.</summary>
 		BitRateForVbr = 0x76627262, // 'vbrb'
+		/// <summary>The delay mode of the codec.</summary>
 		DelayMode = 0x646d6f64, // 'dmod'
+		/// <summary>Adjusts the local quality of the encoded audio.</summary>
 		AdjustLocalQuality = 0x5e71616c, // '^qal'
+		/// <summary>The dynamic range control mode.</summary>
 		DynamicRangeControlMode = 0x6d647263, // 'mdrc'
+		/// <summary>Adjusts the compression profile.</summary>
 		AdjustCompressionProfile = 0x5e70726f, // '^pro'
+		/// <summary>The constant used to calculate the program target level.</summary>
 		ProgramTargetLevelConstant = 0x70746c63, // 'ptlc'
+		/// <summary>Adjusts the constant used to calculate the program target level.</summary>
 		AdjustTargetLevelConstant = 0x5e746c63, // '^tlc'
+		/// <summary>The program target level.</summary>
 		ProgramTargetLevel = 0x7070746c, // 'pptl'
+		/// <summary>Adjusts the program target level.</summary>
 		AdjustTargetLevel = 0x5e70746c, // '^ptl'
+		/// <summary>The dynamic range control configuration.</summary>
 		[iOS (26, 0), TV (26, 0), Mac (26, 0), MacCatalyst (26, 0)]
 		DynamicRangeControlConfiguration = 0x63647263, // 'cdrc'
+		/// <summary>The content source of the audio.</summary>
 		[iOS (26, 0), TV (26, 0), Mac (26, 0), MacCatalyst (26, 0)]
 		ContentSource = 0x63737263, // 'csrc'
+		/// <summary>The frequency of the audio spatial processing (ASP).</summary>
 		[iOS (26, 0), TV (26, 0), Mac (26, 0), MacCatalyst (26, 0)]
 		AspFrequency = 0x61737066, // 'aspf'
 	}

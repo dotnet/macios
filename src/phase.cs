@@ -132,20 +132,32 @@ namespace Phase {
 		Streamed = 1,
 	}
 
+	/// <summary>Enumerates the types of curves used for values that change over time.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseCurveType : long {
+		/// <summary>A linear curve.</summary>
 		Linear = 1668435054,
+		/// <summary>A squared curve.</summary>
 		Squared = 1668436849,
+		/// <summary>An inverse squared curve.</summary>
 		InverseSquared = 1668434257,
+		/// <summary>A cubed curve.</summary>
 		Cubed = 1668432757,
+		/// <summary>An inverse cubed curve.</summary>
 		InverseCubed = 1668434243,
+		/// <summary>A sine curve.</summary>
 		Sine = 1668436846,
+		/// <summary>An inverse sine curve.</summary>
 		InverseSine = 1668434259,
+		/// <summary>A sigmoid curve.</summary>
 		Sigmoid = 1668436839,
+		/// <summary>An inverse sigmoid curve.</summary>
 		InverseSigmoid = 1668434247,
+		/// <summary>Holds the start value for the whole duration.</summary>
 		[iOS (16, 0), MacCatalyst (16, 0)]
 		HoldStartValue = 1668434003,
+		/// <summary>Jumps to the end value immediately.</summary>
 		[iOS (16, 0), MacCatalyst (16, 0)]
 		JumpToEndValue = 1668434501,
 	}

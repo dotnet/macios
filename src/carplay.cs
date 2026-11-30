@@ -275,62 +275,117 @@ namespace CarPlay {
 		Preferred,
 	}
 
+	/// <summary>Enumerates the types of navigation maneuvers.</summary>
 	[NoTV, NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum CPManeuverType : ulong {
+		/// <summary>No turn.</summary>
 		NoTurn = 0,
+		/// <summary>Turn left.</summary>
 		LeftTurn = 1,
+		/// <summary>Turn right.</summary>
 		RightTurn = 2,
+		/// <summary>Continue straight ahead.</summary>
 		StraightAhead = 3,
+		/// <summary>Make a U-turn.</summary>
 		UTurn = 4,
+		/// <summary>Follow the road.</summary>
 		FollowRoad = 5,
+		/// <summary>Enter a roundabout.</summary>
 		EnterRoundabout = 6,
+		/// <summary>Exit a roundabout.</summary>
 		ExitRoundabout = 7,
+		/// <summary>Take an off-ramp.</summary>
 		OffRamp = 8,
+		/// <summary>Take an on-ramp.</summary>
 		OnRamp = 9,
+		/// <summary>Arrive at the end of the navigation.</summary>
 		ArriveEndOfNavigation = 10,
+		/// <summary>Start the route.</summary>
 		StartRoute = 11,
+		/// <summary>Arrive at the destination.</summary>
 		ArriveAtDestination = 12,
+		/// <summary>Keep to the left.</summary>
 		KeepLeft = 13,
+		/// <summary>Keep to the right.</summary>
 		KeepRight = 14,
+		/// <summary>Enter a ferry.</summary>
 		EnterFerry = 15,
+		/// <summary>Exit a ferry.</summary>
 		ExitFerry = 16,
+		/// <summary>Change to another ferry.</summary>
 		ChangeFerry = 17,
+		/// <summary>Start the route by making a U-turn.</summary>
 		StartRouteWithUTurn = 18,
+		/// <summary>Make a U-turn at a roundabout.</summary>
 		UTurnAtRoundabout = 19,
+		/// <summary>Turn left at the end of the road.</summary>
 		LeftTurnAtEnd = 20,
+		/// <summary>Turn right at the end of the road.</summary>
 		RightTurnAtEnd = 21,
+		/// <summary>Take the highway off-ramp on the left.</summary>
 		HighwayOffRampLeft = 22,
+		/// <summary>Take the highway off-ramp on the right.</summary>
 		HighwayOffRampRight = 23,
+		/// <summary>Arrive at the destination, which is on the left.</summary>
 		ArriveAtDestinationLeft = 24,
+		/// <summary>Arrive at the destination, which is on the right.</summary>
 		ArriveAtDestinationRight = 25,
+		/// <summary>Make a U-turn when possible.</summary>
 		UTurnWhenPossible = 26,
+		/// <summary>Arrive at the end of the directions.</summary>
 		ArriveEndOfDirections = 27,
+		/// <summary>Take the first exit of a roundabout.</summary>
 		RoundaboutExit1 = 28,
+		/// <summary>Take the second exit of a roundabout.</summary>
 		RoundaboutExit2 = 29,
+		/// <summary>Take the third exit of a roundabout.</summary>
 		RoundaboutExit3 = 30,
+		/// <summary>Take the fourth exit of a roundabout.</summary>
 		RoundaboutExit4 = 31,
+		/// <summary>Take the fifth exit of a roundabout.</summary>
 		RoundaboutExit5 = 32,
+		/// <summary>Take the sixth exit of a roundabout.</summary>
 		RoundaboutExit6 = 33,
+		/// <summary>Take the seventh exit of a roundabout.</summary>
 		RoundaboutExit7 = 34,
+		/// <summary>Take the eighth exit of a roundabout.</summary>
 		RoundaboutExit8 = 35,
+		/// <summary>Take the ninth exit of a roundabout.</summary>
 		RoundaboutExit9 = 36,
+		/// <summary>Take the tenth exit of a roundabout.</summary>
 		RoundaboutExit10 = 37,
+		/// <summary>Take the eleventh exit of a roundabout.</summary>
 		RoundaboutExit11 = 38,
+		/// <summary>Take the twelfth exit of a roundabout.</summary>
 		RoundaboutExit12 = 39,
+		/// <summary>Take the thirteenth exit of a roundabout.</summary>
 		RoundaboutExit13 = 40,
+		/// <summary>Take the fourteenth exit of a roundabout.</summary>
 		RoundaboutExit14 = 41,
+		/// <summary>Take the fifteenth exit of a roundabout.</summary>
 		RoundaboutExit15 = 42,
+		/// <summary>Take the sixteenth exit of a roundabout.</summary>
 		RoundaboutExit16 = 43,
+		/// <summary>Take the seventeenth exit of a roundabout.</summary>
 		RoundaboutExit17 = 44,
+		/// <summary>Take the eighteenth exit of a roundabout.</summary>
 		RoundaboutExit18 = 45,
+		/// <summary>Take the nineteenth exit of a roundabout.</summary>
 		RoundaboutExit19 = 46,
+		/// <summary>Make a sharp left turn.</summary>
 		SharpLeftTurn = 47,
+		/// <summary>Make a sharp right turn.</summary>
 		SharpRightTurn = 48,
+		/// <summary>Make a slight left turn.</summary>
 		SlightLeftTurn = 49,
+		/// <summary>Make a slight right turn.</summary>
 		SlightRightTurn = 50,
+		/// <summary>Change to another highway.</summary>
 		ChangeHighway = 51,
+		/// <summary>Change to another highway on the left.</summary>
 		ChangeHighwayLeft = 52,
+		/// <summary>Change to another highway on the right.</summary>
 		ChangeHighwayRight = 53,
 	}
 

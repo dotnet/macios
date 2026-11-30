@@ -5580,12 +5580,16 @@ namespace UIKit {
 		Disabled = 1,
 	}
 
+	/// <summary>Enumerates what a vertical bar compresses when there isn't enough room.</summary>
 	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 	[Native]
 	public enum UIVerticalBarCompressionBehavior : long {
+		/// <summary>The system picks the behavior.</summary>
 		Automatic = 0,
+		/// <summary>Prefers to keep the bar items visible.</summary>
 		[NoTV]
 		PrefersBarItems = 1,
+		/// <summary>Prefers to keep the tab bar visible.</summary>
 		[NoTV]
 		PrefersTabBar = 2,
 	}

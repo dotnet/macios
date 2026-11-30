@@ -6091,9 +6091,6 @@ F:UIKit.UITouchProperties.Roll
 F:UIKit.UITouchType.IndirectPointer
 F:UIKit.UIUserInterfaceIdiom.Mac
 F:UIKit.UIUserInterfaceIdiom.Vision
-F:UIKit.UIVerticalBarCompressionBehavior.Automatic
-F:UIKit.UIVerticalBarCompressionBehavior.PrefersBarItems
-F:UIKit.UIVerticalBarCompressionBehavior.PrefersTabBar
 F:UIKit.UIVerticalBarEdge.Leading
 F:UIKit.UIVerticalBarEdge.Trailing
 F:UIKit.UIVerticalBarEdge.Unspecified
@@ -58205,7 +58202,6 @@ T:UIKit.UIUpdateActionPhase
 T:UIKit.UIUpdateInfo
 T:UIKit.UIUpdateLink
 T:UIKit.UIUpdateLinkCallback
-T:UIKit.UIVerticalBarCompressionBehavior
 T:UIKit.UIVerticalBarEdge
 T:UIKit.UIVibrancyEffect
 T:UIKit.UIVibrancyEffectStyle

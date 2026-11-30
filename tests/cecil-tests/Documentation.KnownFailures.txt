@@ -211,8 +211,6 @@ F:AppKit.NSTextInputTraitType.Yes
 F:AppKit.NSTextSelectionMode.Editable
 F:AppKit.NSTextSelectionMode.NonInteractive
 F:AppKit.NSTextSelectionMode.Selectable
-F:AppKit.NSTextSelectionNavigationWritingDirection.LeftToRight
-F:AppKit.NSTextSelectionNavigationWritingDirection.RightToLeft
 F:AppKit.NSToolbarItemGroupControlRepresentation.Automatic
 F:AppKit.NSToolbarItemGroupControlRepresentation.Collapsed
 F:AppKit.NSToolbarItemGroupControlRepresentation.Expanded
@@ -52439,7 +52437,6 @@ T:AppKit.NSTextSelectionDataSourceEnumerateSubstringsDelegate
 T:AppKit.NSTextSelectionManager
 T:AppKit.NSTextSelectionMode
 T:AppKit.NSTextSelectionNavigation
-T:AppKit.NSTextSelectionNavigationWritingDirection
 T:AppKit.NSTextTable
 T:AppKit.NSTextTableBlock
 T:AppKit.NSTextView

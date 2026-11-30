@@ -5513,11 +5513,14 @@ namespace UIKit {
 	[Native]
 #if MONOMAC
 	public enum NSWritingToolsCoordinatorTextDecoration : long
+	/// <summary>Enumerates the decorations Writing Tools applies to text.</summary>
 #else
 	public enum UIWritingToolsCoordinatorTextDecoration : long
 #endif
 	{
+		/// <summary>No decoration.</summary>
 		None,
+		/// <summary>Underlines text with a grammar issue.</summary>
 		GrammarUnderline,
 	}
 

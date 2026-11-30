@@ -9,19 +9,15 @@ using System.Linq;
 namespace Xamarin.Tests {
 	[TestFixture]
 	public class RuntimeConfigurationTest : TestBaseClass {
-		[TestCase (ApplePlatform.MacOSX, "osx-arm64", false, false)]
-		[TestCase (ApplePlatform.MacOSX, "osx-arm64", false, true)]
-		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64", false, false)]
-		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64", false, true)]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", false, false)]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", false, true)]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", true, false)]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", true, true)]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", false, false)]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", false, true)]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", true, false)]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", true, true)]
-		public void TrustedPlatformAssembliesWithPathSeparators (ApplePlatform platform, string runtimeIdentifiers, bool useMonoRuntime, bool generateTrustedPlatformAssemblies)
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", false)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", true)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64", false)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64", true)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", false)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", true)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", false)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", true)]
+		public void TrustedPlatformAssembliesWithPathSeparators (ApplePlatform platform, string runtimeIdentifiers, bool generateTrustedPlatformAssemblies)
 		{
 			var project = "MySimpleApp";
 			Configuration.IgnoreIfIgnoredPlatform (platform);
@@ -30,7 +26,6 @@ namespace Xamarin.Tests {
 			var project_path = GetProjectPath (project, runtimeIdentifiers, platform, out var appPath);
 			Clean (project_path);
 			var properties = GetDefaultProperties (runtimeIdentifiers);
-			properties ["UseMonoRuntime"] = useMonoRuntime.ToString ();
 			properties ["GenerateTrustedPlatformAssemblies"] = generateTrustedPlatformAssemblies.ToString ();
 			DotNet.AssertBuild (project_path, properties);
 
@@ -41,6 +36,35 @@ namespace Xamarin.Tests {
 			FileHelpers.CopyDirectory (appPath, relocatedAppPath);
 			var appExecutable = GetNativeExecutable (platform, relocatedAppPath);
 			ExecuteWithMagicWordAndAssert (appExecutable);
+		}
+
+		[TestCase (ApplePlatform.iOS, "ios-arm64", true)]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", false)]
+		[TestCase (ApplePlatform.TVOS, "tvossimulator-arm64", true)]
+		[TestCase (ApplePlatform.TVOS, "tvossimulator-arm64", false)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", true)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", false)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", true)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", false)]
+		public void NativeAotInvariantGlobalization (ApplePlatform platform, string runtimeIdentifiers, bool prepareAssemblies)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var project_path = GetProjectPath ("MySimpleApp", platform: platform);
+			Clean (project_path);
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["PublishAot"] = "true";
+			properties ["_IsPublishing"] = "true";
+			properties ["InvariantGlobalization"] = "true";
+			properties ["PrepareAssemblies"] = prepareAssemblies.ToString ();
+
+			DotNet.AssertBuild (project_path, properties);
+
+			var appPath = GetAppPath (project_path, platform, runtimeIdentifiers);
+			var appExecutable = GetNativeExecutable (platform, appPath);
+			Assert.That (appExecutable, Does.Exist, "NativeAOT executable");
+			ExecuteWithMagicWordAndAssert (platform, runtimeIdentifiers, appExecutable);
 		}
 
 		[Test]

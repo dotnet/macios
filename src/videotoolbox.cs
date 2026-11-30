@@ -2946,10 +2946,13 @@ namespace VideoToolbox {
 
 	interface IVTFrameProcessorParameters { }
 
+	/// <summary>Enumerates the quality priorities of frame rate conversion.</summary>
 	[MacCatalyst (18, 4), NoTV, iOS (26, 0), Mac (15, 4)]
 	[Native]
 	public enum VTFrameRateConversionConfigurationQualityPrioritization : long {
+		/// <summary>A balance between speed and quality.</summary>
 		Normal = 1,
+		/// <summary>Prioritize quality.</summary>
 		Quality = 2,
 	}
 

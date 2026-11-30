@@ -429,16 +429,25 @@ namespace Foundation {
 		Abbreviation,
 	}
 
+	/// <summary>Enumerates the presentation intents of inline text in an attributed string.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSInlinePresentationIntent : ulong {
+		/// <summary>Emphasized text, usually shown in italics.</summary>
 		Emphasized = 1uL << 0,
+		/// <summary>Strongly emphasized text, usually shown in bold.</summary>
 		StronglyEmphasized = 1uL << 1,
+		/// <summary>Code text.</summary>
 		Code = 1uL << 2,
+		/// <summary>Text with a strikethrough.</summary>
 		Strikethrough = 1uL << 5,
+		/// <summary>A soft line break.</summary>
 		SoftBreak = 1uL << 6,
+		/// <summary>A hard line break.</summary>
 		LineBreak = 1uL << 7,
+		/// <summary>Inline HTML.</summary>
 		InlineHTML = 1uL << 8,
+		/// <summary>A block of HTML.</summary>
 		BlockHTML = 1uL << 9,
 	}
 

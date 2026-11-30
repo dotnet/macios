@@ -2728,14 +2728,6 @@ F:Foundation.NSGrammaticalPronounType.NotSet
 F:Foundation.NSGrammaticalPronounType.Personal
 F:Foundation.NSGrammaticalPronounType.Possessive
 F:Foundation.NSGrammaticalPronounType.Reflexive
-F:Foundation.NSInlinePresentationIntent.BlockHTML
-F:Foundation.NSInlinePresentationIntent.Code
-F:Foundation.NSInlinePresentationIntent.Emphasized
-F:Foundation.NSInlinePresentationIntent.InlineHTML
-F:Foundation.NSInlinePresentationIntent.LineBreak
-F:Foundation.NSInlinePresentationIntent.SoftBreak
-F:Foundation.NSInlinePresentationIntent.Strikethrough
-F:Foundation.NSInlinePresentationIntent.StronglyEmphasized
 F:Foundation.NSJsonReadingOptions.FragmentsAllowed
 F:Foundation.NSJsonReadingOptions.Json5Allowed
 F:Foundation.NSJsonReadingOptions.TopLevelDictionaryAssumed
@@ -55175,7 +55167,6 @@ T:Foundation.NSIndexPath
 T:Foundation.NSIndexSet
 T:Foundation.NSInflectionRule
 T:Foundation.NSInflectionRuleExplicit
-T:Foundation.NSInlinePresentationIntent
 T:Foundation.NSInputStream
 T:Foundation.NSInvocation
 T:Foundation.NSIso8601DateFormatter

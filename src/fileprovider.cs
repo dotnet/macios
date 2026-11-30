@@ -293,13 +293,18 @@ namespace FileProvider {
 		StrictVersioning = 1uL << 0,
 	}
 
+	/// <summary>Enumerates how the contents of an item are downloaded.</summary>
 	[Native]
 	[iOS (16, 0), NoTV, NoMacCatalyst]
 	public enum NSFileProviderContentPolicy : long {
+		/// <summary>The item uses the content policy of its parent.</summary>
 		Inherited,
+		/// <summary>The contents are downloaded when needed.</summary>
 		[NoiOS, NoMacCatalyst]
 		DownloadLazily,
+		/// <summary>The contents are downloaded when needed, and are evicted when the remote version changes.</summary>
 		DownloadLazilyAndEvictOnRemoteUpdate,
+		/// <summary>The contents are downloaded right away and kept downloaded.</summary>
 		[NoiOS, NoMacCatalyst]
 		DownloadEagerlyAndKeepDownloaded,
 	}

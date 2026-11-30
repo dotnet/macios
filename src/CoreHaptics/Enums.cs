@@ -64,19 +64,19 @@ namespace CoreHaptics {
 		[Field ("CHHapticDynamicParameterIDHapticIntensityControl")]
 		HapticIntensityControl,
 
-		/// <summary>Scales the sharpness of haptic events.</summary>
+		/// <summary>Adds an offset to the sharpness of haptic events.</summary>
 		[Field ("CHHapticDynamicParameterIDHapticSharpnessControl")]
 		HapticSharpnessControl,
 
-		/// <summary>Scales the attack time of haptic events.</summary>
+		/// <summary>Adds an offset to the attack time of haptic events.</summary>
 		[Field ("CHHapticDynamicParameterIDHapticAttackTimeControl")]
 		HapticAttackTimeControl,
 
-		/// <summary>Scales the decay time of haptic events.</summary>
+		/// <summary>Adds an offset to the decay time of haptic events.</summary>
 		[Field ("CHHapticDynamicParameterIDHapticDecayTimeControl")]
 		HapticDecayTimeControl,
 
-		/// <summary>Scales the release time of haptic events.</summary>
+		/// <summary>Adds an offset to the release time of haptic events.</summary>
 		[Field ("CHHapticDynamicParameterIDHapticReleaseTimeControl")]
 		HapticReleaseTimeControl,
 
@@ -88,7 +88,7 @@ namespace CoreHaptics {
 		[Field ("CHHapticDynamicParameterIDAudioPanControl")]
 		AudioPanControl,
 
-		/// <summary>Scales the brightness of audio events.</summary>
+		/// <summary>Adds an offset to the brightness of audio events.</summary>
 		[Field ("CHHapticDynamicParameterIDAudioBrightnessControl")]
 		AudioBrightnessControl,
 
@@ -96,15 +96,15 @@ namespace CoreHaptics {
 		[Field ("CHHapticDynamicParameterIDAudioPitchControl")]
 		AudioPitchControl,
 
-		/// <summary>Scales the attack time of audio events.</summary>
+		/// <summary>Adds an offset to the attack time of audio events.</summary>
 		[Field ("CHHapticDynamicParameterIDAudioAttackTimeControl")]
 		AudioAttackTimeControl,
 
-		/// <summary>Scales the decay time of audio events.</summary>
+		/// <summary>Adds an offset to the decay time of audio events.</summary>
 		[Field ("CHHapticDynamicParameterIDAudioDecayTimeControl")]
 		AudioDecayTimeControl,
 
-		/// <summary>Scales the release time of audio events.</summary>
+		/// <summary>Adds an offset to the release time of audio events.</summary>
 		[Field ("CHHapticDynamicParameterIDAudioReleaseTimeControl")]
 		AudioReleaseTimeControl,
 	}

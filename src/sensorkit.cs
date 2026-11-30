@@ -11,7 +11,7 @@ using ARKit;
 
 namespace SensorKit {
 
-	/// <summary>Enumerates how long acoustic settings samples are kept.</summary>
+	/// <summary>Enumerates how long audio exposure samples are kept.</summary>
 	[iOS (26, 0)]
 	[MacCatalyst (26, 0)]
 	[Native]

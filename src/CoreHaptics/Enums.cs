@@ -109,18 +109,23 @@ namespace CoreHaptics {
 		AudioReleaseTimeControl,
 	}
 
+	/// <summary>Enumerates the types of haptic and audio events.</summary>
 	[TV (14, 0)]
 	[MacCatalyst (13, 1)]
 	public enum CHHapticEventType {
+		/// <summary>A short haptic event, such as a tap.</summary>
 		[Field ("CHHapticEventTypeHapticTransient")]
 		HapticTransient,
 
+		/// <summary>A haptic event that lasts for a period of time.</summary>
 		[Field ("CHHapticEventTypeHapticContinuous")]
 		HapticContinuous,
 
+		/// <summary>An audio event that lasts for a period of time, using a built-in waveform.</summary>
 		[Field ("CHHapticEventTypeAudioContinuous")]
 		AudioContinuous,
 
+		/// <summary>An audio event that plays a custom audio resource.</summary>
 		[Field ("CHHapticEventTypeAudioCustom")]
 		AudioCustom,
 	}

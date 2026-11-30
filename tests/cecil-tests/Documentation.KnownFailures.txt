@@ -1797,10 +1797,6 @@ F:CoreGraphics.RMatrix3.M23
 F:CoreGraphics.RMatrix3.M31
 F:CoreGraphics.RMatrix3.M32
 F:CoreGraphics.RMatrix3.M33
-F:CoreHaptics.CHHapticEventType.AudioContinuous
-F:CoreHaptics.CHHapticEventType.AudioCustom
-F:CoreHaptics.CHHapticEventType.HapticContinuous
-F:CoreHaptics.CHHapticEventType.HapticTransient
 F:CoreImage.CIDynamicRangeOption.ConstrainedHigh
 F:CoreImage.CIDynamicRangeOption.High
 F:CoreImage.CIDynamicRangeOption.Standard
@@ -54033,7 +54029,6 @@ T:CoreHaptics.CHHapticDynamicParameter
 T:CoreHaptics.CHHapticEngine
 T:CoreHaptics.CHHapticEvent
 T:CoreHaptics.CHHapticEventParameter
-T:CoreHaptics.CHHapticEventType
 T:CoreHaptics.CHHapticParameterCurve
 T:CoreHaptics.CHHapticParameterCurveControlPoint
 T:CoreHaptics.CHHapticPattern

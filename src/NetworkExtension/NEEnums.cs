@@ -516,14 +516,19 @@ namespace NetworkExtension {
 		Https = 3,
 	}
 
+	/// <summary>Enumerates the errors reported by a DNS settings manager.</summary>
 	[NoTV, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native ("NEDNSSettingsManagerError")]
 	[ErrorDomain ("NEDNSSettingsErrorDomain")]
 	public enum NEDnsSettingsManagerError : long {
+		/// <summary>The DNS settings manager is invalid.</summary>
 		Invalid = 1,
+		/// <summary>The DNS settings manager isn't enabled.</summary>
 		Disabled = 2,
+		/// <summary>The DNS settings manager needs to be loaded.</summary>
 		Stale = 3,
+		/// <summary>The DNS settings manager can't be removed.</summary>
 		CannotBeRemoved = 4,
 	}
 

@@ -8546,54 +8546,71 @@ namespace WebKit {
 		bool MatchesPattern ([NullAllowed] WKWebExtensionMatchPattern pattern, WKWebExtensionMatchPatternOptions options);
 	}
 
+	/// <summary>Enumerates the permissions a web extension can request.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Flags]
 	enum WKWebExtensionPermission {
+		/// <summary>Access to the active tab when the user invokes the extension.</summary>
 		[Field ("WKWebExtensionPermissionActiveTab")]
 		ActiveTab = 1 << 0,
 
+		/// <summary>Schedule alarms.</summary>
 		[Field ("WKWebExtensionPermissionAlarms")]
 		Alarms = 1 << 1,
 
+		/// <summary>Write to the clipboard.</summary>
 		[Field ("WKWebExtensionPermissionClipboardWrite")]
 		ClipboardWrite = 1 << 2,
 
+		/// <summary>Add items to context menus.</summary>
 		[Field ("WKWebExtensionPermissionContextMenus")]
 		ContextMenus = 1 << 3,
 
+		/// <summary>Access cookies.</summary>
 		[Field ("WKWebExtensionPermissionCookies")]
 		Cookies = 1 << 4,
 
+		/// <summary>Block or modify network requests using declarative rules.</summary>
 		[Field ("WKWebExtensionPermissionDeclarativeNetRequest")]
 		DeclarativeNetRequest = 1 << 5,
 
+		/// <summary>Get feedback about declarative net request rules.</summary>
 		[Field ("WKWebExtensionPermissionDeclarativeNetRequestFeedback")]
 		DeclarativeNetRequestFeedback = 1 << 6,
 
+		/// <summary>Modify network requests using declarative rules, for hosts the extension has access to.</summary>
 		[Field ("WKWebExtensionPermissionDeclarativeNetRequestWithHostAccess")]
 		DeclarativeNetRequestWithHostAccess = 1 << 7,
 
+		/// <summary>Add items to menus.</summary>
 		[Field ("WKWebExtensionPermissionMenus")]
 		Menus = 1 << 8,
 
+		/// <summary>Exchange messages with native apps.</summary>
 		[Field ("WKWebExtensionPermissionNativeMessaging")]
 		NativeMessaging = 1 << 9,
 
+		/// <summary>Inject scripts and styles into web pages.</summary>
 		[Field ("WKWebExtensionPermissionScripting")]
 		Scripting = 1 << 10,
 
+		/// <summary>Use extension storage.</summary>
 		[Field ("WKWebExtensionPermissionStorage")]
 		Storage = 1 << 11,
 
+		/// <summary>Access tab properties, such as URL and title.</summary>
 		[Field ("WKWebExtensionPermissionTabs")]
 		Tabs = 1 << 12,
 
+		/// <summary>Use an unlimited amount of storage.</summary>
 		[Field ("WKWebExtensionPermissionUnlimitedStorage")]
 		UnlimitedStorage = 1 << 13,
 
+		/// <summary>Get information about navigation events.</summary>
 		[Field ("WKWebExtensionPermissionWebNavigation")]
 		WebNavigation = 1 << 14,
 
+		/// <summary>Observe network requests.</summary>
 		[Field ("WKWebExtensionPermissionWebRequest")]
 		WebRequest = 1 << 15,
 	}

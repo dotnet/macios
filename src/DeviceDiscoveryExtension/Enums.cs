@@ -93,12 +93,16 @@ namespace DeviceDiscoveryExtension {
 		DeviceChanged = 42,
 	}
 
+	/// <summary>Enumerates the capabilities a device supports.</summary>
 	[Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0), NoTV]
 	[Native]
 	[Flags]
 	public enum DDDeviceSupports : ulong {
+		/// <summary>The device supports Bluetooth Low Energy pairing.</summary>
 		BluetoothPairingLE = 1 << 1,
+		/// <summary>The device supports bringing up classic transport profiles when the low energy transport of the peripheral is connected.</summary>
 		BluetoothTransportBridging = 1 << 2,
+		/// <summary>The device supports the Bluetooth Low Energy HID service.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 		BluetoothHid = (1uL << 3),
 	}

@@ -1803,12 +1803,6 @@ F:CoreMidi.MidiCIProfileIdStandard.ProfileIdByte1
 F:CoreMidi.MidiCIProfileIdStandard.ProfileLevel
 F:CoreMidi.MidiCIProfileIdStandard.ProfileNumber
 F:CoreMidi.MidiCIProfileIdStandard.ProfileVersion
-F:CoreMidi.MidiSysExStatus.Complete
-F:CoreMidi.MidiSysExStatus.Continue
-F:CoreMidi.MidiSysExStatus.End
-F:CoreMidi.MidiSysExStatus.MixedDataSetHeader
-F:CoreMidi.MidiSysExStatus.MixedDataSetPayload
-F:CoreMidi.MidiSysExStatus.Start
 F:CoreMidi.MidiSystemStatus.ActiveSending
 F:CoreMidi.MidiSystemStatus.Continue
 F:CoreMidi.MidiSystemStatus.EndOfExclusive
@@ -54638,7 +54632,6 @@ T:CoreMidi.MidiCIResponder
 T:CoreMidi.MidiCISession
 T:CoreMidi.MidiCISessionDisconnectHandler
 T:CoreMidi.MidiReceiveBlock
-T:CoreMidi.MidiSysExStatus
 T:CoreMidi.MidiSystemStatus
 T:CoreMidi.MidiUmpCIObjectBackingType
 T:CoreMidi.MidiUmpCIProfile

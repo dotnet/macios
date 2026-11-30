@@ -143,15 +143,22 @@ namespace CoreMidi {
 		Invalid = 0xFF,
 	}
 
+	/// <summary>Enumerates the status values of system exclusive messages.</summary>
 	[iOS (14, 0), TV (15, 0)]
 	[MacCatalyst (14, 0)]
 	[NativeName ("MIDISysExStatus")]
 	public enum MidiSysExStatus : uint {
+		/// <summary>The message contains the complete system exclusive data.</summary>
 		Complete = 0,
+		/// <summary>The message contains the start of the system exclusive data.</summary>
 		Start = 1,
+		/// <summary>The message contains a continuation of the system exclusive data.</summary>
 		Continue = 2,
+		/// <summary>The message contains the end of the system exclusive data.</summary>
 		End = 3,
+		/// <summary>The message is the header of a mixed data set.</summary>
 		MixedDataSetHeader = 8,
+		/// <summary>The message is the payload of a mixed data set.</summary>
 		MixedDataSetPayload = 9,
 	}
 

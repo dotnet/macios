@@ -2466,16 +2466,24 @@ namespace Intents {
 		Information,
 	}
 
+	/// <summary>Enumerates the response codes for an add-media intent.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INAddMediaIntentResponseCode : long {
+		/// <summary>No response code was specified.</summary>
 		Unspecified = 0,
+		/// <summary>The intent is ready to be handled.</summary>
 		Ready = 1,
+		/// <summary>The intent is being handled and is still in progress.</summary>
 		InProgress = 2,
+		/// <summary>The intent was handled successfully.</summary>
 		Success = 3,
+		/// <summary>The intent must be handled in the app.</summary>
 		HandleInApp = 4,
+		/// <summary>The intent could not be handled.</summary>
 		Failure = 5,
+		/// <summary>The intent could not be handled in the extension, and the app must be launched to handle it.</summary>
 		FailureRequiringAppLaunch = 6,
 	}
 

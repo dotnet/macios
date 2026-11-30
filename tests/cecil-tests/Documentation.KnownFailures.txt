@@ -3747,7 +3747,6 @@ F:ImageIO.CGImagePropertyTgaCompression.None
 F:ImageIO.CGImagePropertyTgaCompression.Rle
 F:ImageKit.IKCameraDeviceViewDisplayMode.None
 F:ImageKit.IKScannerDeviceViewDisplayMode.None
-F:Intents.INAddTasksTargetTaskListConfirmationReason.ListShouldBeCreated
 F:Intents.INAddTasksTemporalEventTriggerUnsupportedReason.InvalidRecurrence
 F:Intents.INAddTasksTemporalEventTriggerUnsupportedReason.TimeInPast
 F:Intents.INAnswerCallIntentResponseCode.ContinueInApp
@@ -56429,7 +56428,6 @@ T:Intents.INAddMediaIntent
 T:Intents.INAddMediaIntentResponse
 T:Intents.INAddMediaMediaDestinationResolutionResult
 T:Intents.INAddMediaMediaItemResolutionResult
-T:Intents.INAddTasksTargetTaskListConfirmationReason
 T:Intents.INAddTasksTargetTaskListResolutionResult
 T:Intents.INAddTasksTemporalEventTriggerResolutionResult
 T:Intents.INAddTasksTemporalEventTriggerUnsupportedReason

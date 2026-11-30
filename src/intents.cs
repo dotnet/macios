@@ -2514,10 +2514,12 @@ namespace Intents {
 		RegionRestriction,
 	}
 
+	/// <summary>Enumerates the reasons why confirmation is needed for the target task list of an add-tasks intent.</summary>
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INAddTasksTargetTaskListConfirmationReason : long {
+		/// <summary>The task list doesn't exist and should be created.</summary>
 		ListShouldBeCreated = 1,
 	}
 

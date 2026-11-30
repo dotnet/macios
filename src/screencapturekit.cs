@@ -172,11 +172,15 @@ namespace ScreenCaptureKit {
 		Display,
 	}
 
+	/// <summary>Enumerates when the presenter overlay privacy alert is shown.</summary>
 	[NoiOS, NoTV, MacCatalyst (18, 2)]
 	[Native]
 	public enum SCPresenterOverlayAlertSetting : long {
+		/// <summary>The system decides when to show the alert.</summary>
 		System,
+		/// <summary>The alert is never shown.</summary>
 		Never,
+		/// <summary>The alert is always shown.</summary>
 		Always,
 	}
 

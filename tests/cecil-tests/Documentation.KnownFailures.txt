@@ -5146,8 +5146,6 @@ F:Security.TlsProtocolVersion.Tls12
 F:Security.TlsProtocolVersion.Tls13
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:SensorKit.SRCrownOrientation.Left
-F:SensorKit.SRCrownOrientation.Right
 F:SensorKit.SRDeletionReason.AgeLimit
 F:SensorKit.SRDeletionReason.LowDiskSpace
 F:SensorKit.SRDeletionReason.NoInterestedClients
@@ -57677,7 +57675,6 @@ T:SensorKit.SRAmbientLightChromaticity
 T:SensorKit.SRAmbientLightSample
 T:SensorKit.SRApplicationUsage
 T:SensorKit.SRAudioLevel
-T:SensorKit.SRCrownOrientation
 T:SensorKit.SRDeletionReason
 T:SensorKit.SRDeletionRecord
 T:SensorKit.SRDevice

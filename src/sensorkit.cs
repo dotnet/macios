@@ -184,12 +184,15 @@ namespace SensorKit {
 		Denied,
 	}
 
+	/// <summary>Enumerates the sides of the watch where the crown is worn.</summary>
 	[NoTV, NoMac]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	enum SRCrownOrientation : long {
+		/// <summary>The crown is on the left.</summary>
 		Left,
+		/// <summary>The crown is on the right.</summary>
 		Right,
 	}
 

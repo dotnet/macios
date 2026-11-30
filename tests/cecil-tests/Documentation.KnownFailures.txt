@@ -1,8 +1,3 @@
-F:Accessibility.AXFeatureOverrideSessionOptions.Grayscale
-F:Accessibility.AXFeatureOverrideSessionOptions.InvertColors
-F:Accessibility.AXFeatureOverrideSessionOptions.VoiceControl
-F:Accessibility.AXFeatureOverrideSessionOptions.VoiceOver
-F:Accessibility.AXFeatureOverrideSessionOptions.Zoom
 F:Accessibility.AXHearingDeviceEar.Both
 F:Accessibility.AXHearingDeviceEar.Left
 F:Accessibility.AXHearingDeviceEar.None
@@ -52195,7 +52190,6 @@ T:Accessibility.AXDataPointValue
 T:Accessibility.AXDataSeriesDescriptor
 T:Accessibility.AXFeatureOverrideSession
 T:Accessibility.AXFeatureOverrideSessionManager
-T:Accessibility.AXFeatureOverrideSessionOptions
 T:Accessibility.AXHearingDeviceEar
 T:Accessibility.AXHearingUtilities
 T:Accessibility.AXLiveAudioGraph

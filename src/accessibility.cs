@@ -454,14 +454,20 @@ namespace Accessibility {
 		OverrideNotFoundForUUID,
 	}
 
+	/// <summary>Enumerates the accessibility features that can be overridden in a session. Values can be combined.</summary>
 	[iOS (18, 2), NoTV, NoMacCatalyst, NoMac]
 	[Flags]
 	[Native]
 	public enum AXFeatureOverrideSessionOptions : ulong {
+		/// <summary>Grayscale.</summary>
 		Grayscale = 1uL << 0,
+		/// <summary>Invert Colors.</summary>
 		InvertColors = 1uL << 1,
+		/// <summary>Voice Control.</summary>
 		VoiceControl = 1uL << 2,
+		/// <summary>VoiceOver.</summary>
 		VoiceOver = 1uL << 3,
+		/// <summary>Zoom.</summary>
 		Zoom = 1uL << 4,
 	}
 

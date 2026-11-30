@@ -2333,10 +2333,13 @@ namespace Metal {
 		Lossy = 1,
 	}
 
+	/// <summary>Enumerates the data that can be updated when refitting an acceleration structure.</summary>
 	[Flags, iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLAccelerationStructureRefitOptions : ulong {
+		/// <summary>Refits the structure using updated vertex data.</summary>
 		VertexData = (1uL << 0),
+		/// <summary>Refits the structure using updated per-primitive data.</summary>
 		PerPrimitiveData = (1uL << 1),
 	}
 

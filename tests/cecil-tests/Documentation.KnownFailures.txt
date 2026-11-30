@@ -6876,7 +6876,6 @@ F:Vision.VNErrorCode.UnsupportedComputeStage
 F:Vision.VNErrorCode.UnsupportedRequest
 F:Vision.VNImageCropAndScaleOption.ScaleFillRotate90Ccw
 F:Vision.VNImageCropAndScaleOption.ScaleFitRotate90Ccw
-F:Vision.VNTrackTranslationalImageRegistrationRequestRevision.One
 F:WatchConnectivity.WCErrorCode.CompanionAppNotInstalled
 F:WatchConnectivity.WCErrorCode.WatchOnlyApp
 F:WebKit.WKContentMode.Desktop
@@ -58944,7 +58943,6 @@ T:Vision.VNTrackHomographicImageRegistrationRequest
 T:Vision.VNTrackOpticalFlowRequest
 T:Vision.VNTrackRectangleRequestRevision
 T:Vision.VNTrackTranslationalImageRegistrationRequest
-T:Vision.VNTrackTranslationalImageRegistrationRequestRevision
 T:Vision.VNTrajectoryObservation
 T:Vision.VNTranslationalImageRegistrationRequestRevision
 T:Vision.VNVector

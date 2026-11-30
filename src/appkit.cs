@@ -127,11 +127,15 @@ namespace AppKit {
 		All = (Left | Right),
 	}
 
+	/// <summary>Enumerates vertical directions.</summary>
 	[Native]
 	[Mac (15, 0), MacCatalyst (18, 0)]
 	enum NSVerticalDirections : ulong {
+		/// <summary>The upward direction.</summary>
 		Up = (1 << 0),
+		/// <summary>The downward direction.</summary>
 		Down = (1 << 1),
+		/// <summary>Both the upward and downward directions.</summary>
 		All = (Up | Down),
 	}
 

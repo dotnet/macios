@@ -1341,12 +1341,18 @@ namespace CoreMedia {
 		StereoViewInterpretation = ('e' << 24) + ('y' << 16) + ('i' << 8) + 'p', // 'eyip'
 	}
 
+	/// <summary>Enumerates the data types of a tag value.</summary>
 	[MacCatalyst (17, 0), TV (17, 0), iOS (17, 0)]
 	public enum CMTagDataType : uint {
+		/// <summary>The data type is invalid.</summary>
 		Invalid = 0,
+		/// <summary>A signed 64-bit integer.</summary>
 		SInt64 = 2,
+		/// <summary>A 64-bit floating-point number.</summary>
 		Float64 = 3,
+		/// <summary>A four-character code.</summary>
 		OSType = 5,
+		/// <summary>A set of flags.</summary>
 		Flags = 7,
 	}
 

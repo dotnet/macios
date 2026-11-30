@@ -67,14 +67,18 @@ namespace CryptoTokenKit {
 		UpperAlphanumeric = 2,
 	}
 
+	/// <summary>Enumerates how a smart card PIN is encoded.</summary>
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
 	[MacCatalyst (13, 1)]
 	[Native ("TKSmartCardPINEncoding")]
 	public enum TKSmartCardPinEncoding : long {
+		/// <summary>The PIN is encoded as binary.</summary>
 		Binary = 0,
+		/// <summary>The PIN is encoded as ASCII characters.</summary>
 		Ascii = 1,
+		/// <summary>The PIN is encoded as binary-coded decimal (BCD).</summary>
 		Bcd = 2,
 	}
 

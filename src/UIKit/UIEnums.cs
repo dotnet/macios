@@ -4146,11 +4146,14 @@ namespace UIKit {
 		Default = 1,
 	}
 
+	/// <summary>Enumerates the background styles of a split view controller.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UISplitViewControllerBackgroundStyle : long {
+		/// <summary>No background.</summary>
 		None,
+		/// <summary>The sidebar background.</summary>
 		Sidebar,
 	}
 

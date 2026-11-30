@@ -2147,12 +2147,16 @@ namespace AVFoundation {
 		RollUp = 1,
 	}
 
+	/// <summary>Enumerates how text is aligned within a caption region, along the block direction.</summary>
 	[iOS (18, 0), MacCatalyst (18, 0)]
 	[NoTV]
 	[Native]
 	public enum AVCaptionRegionDisplayAlignment : long {
+		/// <summary>Align the text to the start of the region.</summary>
 		Before = 0,
+		/// <summary>Center the text in the region.</summary>
 		Center = 1,
+		/// <summary>Align the text to the end of the region.</summary>
 		After = 2,
 	}
 

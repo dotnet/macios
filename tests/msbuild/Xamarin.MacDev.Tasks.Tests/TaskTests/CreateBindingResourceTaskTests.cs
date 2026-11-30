@@ -79,6 +79,26 @@ namespace Xamarin.MacDev.Tasks {
 			AssertResourceDirectory (directory, false);
 		}
 
+		[TestCase ("true")]
+		[TestCase ("false")]
+		public void RebuildWithSystemFrameworkOnly (string compress)
+		{
+			var original = ExecuteTask (compress, false, out _);
+			Assert.That (original.PackagedFiles, Is.Not.Empty, "Original package");
+
+			var task = CreateTask<CreateBindingResourcePackage> ();
+			task.Compress = compress;
+			task.BindingResourcePath = original.BindingResourcePath;
+			task.IntermediateOutputPath = original.IntermediateOutputPath;
+			task.NativeReferences = new [] { CreateSystemFramework () };
+
+			ExecuteTask (task);
+
+			Assert.That (task.PackagedFiles, Is.Empty, "Rebuilt package");
+			Assert.That (Directory.Exists (task.BindingResourcePath), Is.False, "Stale package directory");
+			Assert.That (File.Exists (task.BindingResourcePath + ".zip"), Is.False, "Stale package zip");
+		}
+
 		[Test]
 		[TestCase (true, false)]
 		[TestCase (false, true)]

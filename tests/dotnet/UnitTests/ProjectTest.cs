@@ -567,11 +567,17 @@ namespace Xamarin.Tests {
 			var properties = GetDefaultProperties (runtimeIdentifier);
 			properties ["Configuration"] = "Release";
 			properties ["SystemFramework"] = $"/System/Library/Frameworks/{framework}.framework";
+			properties ["SystemWeakFramework"] = "ScreenSaver";
 			DotNet.AssertBuild (projectPath, properties);
 
 			var executable = GetNativeExecutable (platform, appPath);
 			Assert.That (GetLinkedWithFrameworks (executable), Does.Contain ($"/System/Library/Frameworks/{framework}.framework/Versions/A/{framework}"), "System framework linkage");
 			Assert.That (Directory.GetDirectories (appPath, $"{framework}.framework", SearchOption.AllDirectories), Is.Empty, "System framework must not be bundled");
+			foreach (var file in MachO.Read (executable)) {
+				var commands = file.load_commands.OfType<DylibLoadCommand> ().Where (v => v.name == "/System/Library/Frameworks/ScreenSaver.framework/Versions/A/ScreenSaver").ToArray ();
+				Assert.That (commands.Length, Is.EqualTo (1), "Weak system framework load commands");
+				Assert.That (commands [0].cmd, Is.EqualTo ((uint) MachO.LoadCommands.LoadWeakDylib), "System framework must be weakly linked");
+			}
 			ExecuteWithMagicWordAndAssert (platform, runtimeIdentifier, executable);
 		}
 

@@ -46,7 +46,10 @@ namespace Xamarin.MacDev.Tasks {
 
 			var nativeReferences = NativeReferences.Where (v => !v.IsSystemFramework ()).ToArray ();
 			if (nativeReferences.Length == 0) {
-				// Nothing to do here
+				if (Directory.Exists (BindingResourcePath))
+					Directory.Delete (BindingResourcePath, true);
+				if (File.Exists (BindingResourcePath + ".zip"))
+					File.Delete (BindingResourcePath + ".zip");
 				return true;
 			}
 

@@ -2139,11 +2139,14 @@ namespace AVFoundation {
 		TopToBottomAndRightToLeft = 2,
 	}
 
+	/// <summary>Enumerates the scroll modes of a caption region.</summary>
 	[iOS (18, 0), MacCatalyst (18, 0)]
 	[NoTV]
 	[Native]
 	public enum AVCaptionRegionScroll : long {
+		/// <summary>The region doesn't scroll.</summary>
 		None = 0,
+		/// <summary>New lines scroll up from the bottom of the region.</summary>
 		RollUp = 1,
 	}
 

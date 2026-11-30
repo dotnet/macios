@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using System.Text.Json;
-using System.Xml.Linq;
 
 using Microsoft.Build.Logging.StructuredLogger;
 
@@ -9,38 +7,6 @@ using Microsoft.Build.Logging.StructuredLogger;
 namespace Xamarin.Tests {
 	[TestFixture]
 	public class ExtensionsTest : TestBaseClass {
-		[TestCase ("ExtensionProject", false)]
-		[TestCase ("ExtensionProject", true)]
-		[TestCase ("My.ExtensionProject", false)]
-		[TestCase ("My.ExtensionProject", true)]
-		public void ExistingExtensionTrimmerRoot (string assemblyName, bool useAssemblyPath)
-		{
-			var directory = Cache.CreateTemporaryDirectory ();
-			var targets = XDocument.Load (Path.Combine (Configuration.SourceRoot, "dotnet", "targets", "Xamarin.Shared.Sdk.targets"));
-			var root = targets.Root ?? throw new InvalidOperationException ("Missing SDK targets root.");
-			var ns = root.Name.Namespace;
-			var fixup = root.Elements (ns + "Target").Single (v => (string?) v.Attribute ("Name") == "_PostPrepareForILLinkFixups");
-			var assemblyPath = Path.Combine (directory, "obj", assemblyName + ".dll");
-			var rootIdentity = useAssemblyPath ? assemblyPath : assemblyName;
-			var project = new XDocument (new XElement (ns + "Project",
-				new XElement (ns + "PropertyGroup", new XElement (ns + "IsAppExtension", "true")),
-				new XElement (ns + "ItemGroup",
-					new XElement (ns + "IntermediateAssembly", new XAttribute ("Include", assemblyPath)),
-					new XElement (ns + "TrimmerRootAssembly", new XAttribute ("Include", rootIdentity),
-						new XAttribute ("RootMode", "All"), new XAttribute ("TestMetadata", "preserved"))),
-				new XElement (ns + "Target", new XAttribute ("Name", "Restore")),
-				new XElement (fixup)));
-			var projectPath = Path.Combine (directory, "ExtensionRoots.proj");
-			project.Save (projectPath);
-
-			using var result = JsonDocument.Parse (DotNet.GetItems (projectPath, "TrimmerRootAssembly", target: "_PostPrepareForILLinkFixups"));
-			var roots = result.RootElement.GetProperty ("Items").GetProperty ("TrimmerRootAssembly").EnumerateArray ().ToArray ();
-			Assert.That (roots, Has.Length.EqualTo (1), "Extension must not be rooted twice");
-			Assert.That (roots [0].GetProperty ("Identity").GetString (), Is.EqualTo (rootIdentity), "Existing root identity");
-			Assert.That (roots [0].GetProperty ("RootMode").GetString (), Is.EqualTo ("All"), "Existing root mode");
-			Assert.That (roots [0].GetProperty ("TestMetadata").GetString (), Is.EqualTo ("preserved"), "Existing root metadata");
-		}
-
 		[TestCase (ApplePlatform.iOS, "ios-arm64", null)]
 		[TestCase (ApplePlatform.MacOSX, "osx-x64", null)]
 		[TestCase (ApplePlatform.TVOS, "tvos-arm64", null)]

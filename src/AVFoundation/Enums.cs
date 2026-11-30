@@ -1855,12 +1855,16 @@ namespace AVFoundation {
 		Male,
 		Female,
 	}
+	/// <summary>Enumerates the trade-offs between photo quality and capture speed.</summary>
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]
 	public enum AVCapturePhotoQualityPrioritization : long {
+		/// <summary>Prioritize capture speed over quality.</summary>
 		Speed = 1,
+		/// <summary>Balance speed and quality.</summary>
 		Balanced = 2,
+		/// <summary>Prioritize quality over capture speed.</summary>
 		Quality = 3,
 	}
 

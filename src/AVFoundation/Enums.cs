@@ -1964,14 +1964,18 @@ namespace AVFoundation {
 		LandscapeLeft = 4,
 	}
 
+	/// <summary>Enumerates the profiles of a file type.</summary>
 	[TV (14, 0)]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	public enum AVFileTypeProfile {
+		/// <summary>No profile.</summary>
 		[Field (null)]
 		None = 0,
+		/// <summary>The MPEG-4 profile for Apple HTTP Live Streaming (HLS).</summary>
 		[Field ("AVFileTypeProfileMPEG4AppleHLS")]
 		Mpeg4AppleHls,
+		/// <summary>The MPEG-4 profile compliant with CMAF.</summary>
 		[Field ("AVFileTypeProfileMPEG4CMAFCompliant")]
 		Mpeg4CmafCompliant,
 	}

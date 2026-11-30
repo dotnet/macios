@@ -22542,10 +22542,13 @@ namespace Foundation {
 		string GetString ([NullAllowed] NSObject obj);
 	}
 
+	/// <summary>Enumerates the types of changes in a collection.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NSCollectionChangeType : long {
+		/// <summary>An object was inserted.</summary>
 		Insert,
+		/// <summary>An object was removed.</summary>
 		Remove,
 	}
 

@@ -2658,8 +2658,6 @@ F:Foundation.NSCocoaError.CompressionErrorMinimum
 F:Foundation.NSCocoaError.CompressionFailedError
 F:Foundation.NSCocoaError.DecompressionFailedError
 F:Foundation.NSCocoaError.XpcConnectionCodeSigningRequirementFailure
-F:Foundation.NSCollectionChangeType.Insert
-F:Foundation.NSCollectionChangeType.Remove
 F:Foundation.NSDataCompressionAlgorithm.Lz4
 F:Foundation.NSDataCompressionAlgorithm.Lzfse
 F:Foundation.NSDataCompressionAlgorithm.Lzma
@@ -55053,7 +55051,6 @@ T:Foundation.NSCalendar
 T:Foundation.NSCalendarDate
 T:Foundation.NSCharacterSet
 T:Foundation.NSCoder
-T:Foundation.NSCollectionChangeType
 T:Foundation.NSComparisonPredicate
 T:Foundation.NSCompoundPredicate
 T:Foundation.NSCondition

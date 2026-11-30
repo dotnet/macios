@@ -301,15 +301,23 @@ namespace CoreMidi {
 		EndOfMidiMessageReport = 0x44,
 	}
 
+	/// <summary>Enumerates the MIDI-CI management message types.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDICIManagementMessageType")]
 	public enum MidiCIManagementMessageType : byte /* MIDIUInteger7 = typedef UInt8 MIDIUInteger7;   //! 7  bits usable; allowed values 0x0~0x7F */ {
+		/// <summary>A message that discovers other MIDI-CI devices.</summary>
 		Discovery = 0x70,
+		/// <summary>A reply to a discovery message.</summary>
 		ReplyToDiscovery = 0x71,
+		/// <summary>A message that asks for information about an endpoint.</summary>
 		InquiryEndpointInformation = 0x72,
+		/// <summary>A reply to an endpoint information inquiry.</summary>
 		ReplyToEndpointInformation = 0x73,
+		/// <summary>A message that acknowledges a previous message.</summary>
 		MIDICIACK = 0x7D,
+		/// <summary>A message that invalidates a MIDI-CI unique identifier (MUID).</summary>
 		InvalidateMUID = 0x7E,
+		/// <summary>A message that rejects a previous message.</summary>
 		MIDICINAK = 0x7F,
 	}
 

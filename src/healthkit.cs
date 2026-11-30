@@ -192,21 +192,27 @@ namespace HealthKit {
 		EuDigitalCovidCertificate,
 	}
 
+	/// <summary>Enumerates the credential types of a verifiable clinical record.</summary>
 	[iOS (15, 4), MacCatalyst (15, 4)]
 	public enum HKVerifiableClinicalRecordCredentialType {
+		/// <summary>No credential type.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>A COVID-19 credential.</summary>
 		[Field ("HKVerifiableClinicalRecordCredentialTypeCOVID19")]
 		Covid19,
 
+		/// <summary>An immunization credential.</summary>
 		[Field ("HKVerifiableClinicalRecordCredentialTypeImmunization")]
 		Immunization,
 
+		/// <summary>A laboratory result credential.</summary>
 		[Field ("HKVerifiableClinicalRecordCredentialTypeLaboratory")]
 		Laboratory,
 
+		/// <summary>A recovery credential.</summary>
 		[Field ("HKVerifiableClinicalRecordCredentialTypeRecovery")]
 		Recovery,
 	}

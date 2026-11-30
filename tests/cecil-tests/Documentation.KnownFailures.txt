@@ -2363,8 +2363,6 @@ F:EventKit.EKErrorCode.NotificationSavedWithoutCollection
 F:EventKit.EKErrorCode.NotificationsCollectionFlagNotSet
 F:EventKit.EKErrorCode.ReminderAlarmContainsEmailOrUrl
 F:EventKit.EKErrorCode.SourceMismatch
-F:FileProvider.NSFileProviderDomainTestingModes.AlwaysEnabled
-F:FileProvider.NSFileProviderDomainTestingModes.Interactive
 F:FileProvider.NSFileProviderError.ApplicationExtensionNotFound
 F:FileProvider.NSFileProviderError.CannotSynchronize
 F:FileProvider.NSFileProviderError.DirectoryNotEmpty
@@ -54476,7 +54474,6 @@ T:ExecutionPolicy.EPExecutionPolicy
 T:ExtensionKit.EXAppExtensionBrowserViewController
 T:ExtensionKit.EXHostViewController
 T:FileProvider.NSFileProviderCreateOrModifyItemCompletionHandler
-T:FileProvider.NSFileProviderDomainTestingModes
 T:FileProvider.NSFileProviderDomainVersion
 T:FileProvider.NSFileProviderExternalVolumeHandlingShouldConnectExternalDomainCallback
 T:FileProvider.NSFileProviderFavoriteRank

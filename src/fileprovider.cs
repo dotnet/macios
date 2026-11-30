@@ -1368,11 +1368,14 @@ namespace FileProvider {
 		NSDictionary UserInfo { get; }
 	}
 
+	/// <summary>Enumerates the testing modes of a domain.</summary>
 	[NoTV, iOS (15, 0), NoMacCatalyst]
 	[Flags]
 	[Native]
 	public enum NSFileProviderDomainTestingModes : ulong {
+		/// <summary>Testing operations are always enabled.</summary>
 		AlwaysEnabled = 1uL << 0,
+		/// <summary>Testing operations are enabled for interactive use.</summary>
 		Interactive = 1uL << 1,
 	}
 

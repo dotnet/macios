@@ -3121,8 +3121,6 @@ F:GameKit.GKPeerConnectionState.ConnectedRelay
 F:GameKit.GKReleaseState.Prereleased
 F:GameKit.GKReleaseState.Released
 F:GameKit.GKReleaseState.Unknown
-F:HealthKit.HKAudiogramSensitivityTestSide.Left
-F:HealthKit.HKAudiogramSensitivityTestSide.Right
 F:HealthKit.HKCategoryTypeIdentifier.AbdominalCramps
 F:HealthKit.HKCategoryTypeIdentifier.Acne
 F:HealthKit.HKCategoryTypeIdentifier.AppetiteChanges
@@ -55928,7 +55926,6 @@ T:HealthKit.HKAudiogramSampleType
 T:HealthKit.HKAudiogramSensitivityPoint
 T:HealthKit.HKAudiogramSensitivityPointClampingRange
 T:HealthKit.HKAudiogramSensitivityTest
-T:HealthKit.HKAudiogramSensitivityTestSide
 T:HealthKit.HKCategoryValueAppetiteChanges
 T:HealthKit.HKCategoryValueAppleWalkingSteadinessEvent
 T:HealthKit.HKCategoryValueAudioExposureEvent

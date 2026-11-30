@@ -224,10 +224,13 @@ namespace HealthKit {
 		Air = 0,
 	}
 
+	/// <summary>Enumerates the ear that was tested in an audiogram sensitivity test.</summary>
 	[MacCatalyst (18, 1), Mac (15, 1), iOS (18, 1)]
 	[Native]
 	public enum HKAudiogramSensitivityTestSide : long {
+		/// <summary>The left ear.</summary>
 		Left = 0,
+		/// <summary>The right ear.</summary>
 		Right = 1,
 	}
 

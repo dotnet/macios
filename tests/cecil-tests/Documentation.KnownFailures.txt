@@ -807,11 +807,6 @@ F:AVFoundation.AVCaptionPoint.X
 F:AVFoundation.AVCaptionPoint.Y
 F:AVFoundation.AVCaptionSize.Height
 F:AVFoundation.AVCaptionSize.Width
-F:AVFoundation.AVCaptureAspectRatio.FourByThree4x3
-F:AVFoundation.AVCaptureAspectRatio.NineBySixteen9x16
-F:AVFoundation.AVCaptureAspectRatio.OneByOne1x1
-F:AVFoundation.AVCaptureAspectRatio.SixteenByNine16x9
-F:AVFoundation.AVCaptureAspectRatio.ThreeByFour3x4
 F:AVFoundation.AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy.BlackFrame
 F:AVFoundation.AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy.RepeatPreviousFrame
 F:AVFoundation.AVCaptureCameraLensSmudgeDetectionStatus.Disabled
@@ -54048,7 +54043,6 @@ T:AVFoundation.AVCaptionRendererScene
 T:AVFoundation.AVCaptionRuby
 T:AVFoundation.AVCaptionSettings
 T:AVFoundation.AVCaptionSize
-T:AVFoundation.AVCaptureAspectRatio
 T:AVFoundation.AVCaptureAudioFileOutput
 T:AVFoundation.AVCaptureAudioPreviewOutput
 T:AVFoundation.AVCaptureBroadcastVideoOutput

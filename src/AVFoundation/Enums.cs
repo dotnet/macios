@@ -2555,20 +2555,26 @@ namespace AVFoundation {
 		Capture = 4,
 	}
 
+	/// <summary>Enumerates the aspect ratios supported for capture.</summary>
 	[NoTV, NoMacCatalyst, NoMac, iOS (26, 0)]
 	public enum AVCaptureAspectRatio {
+		/// <summary>A 1:1 (square) aspect ratio.</summary>
 		[Field ("AVCaptureAspectRatio1x1")]
 		OneByOne1x1,
 
+		/// <summary>A 16:9 aspect ratio.</summary>
 		[Field ("AVCaptureAspectRatio16x9")]
 		SixteenByNine16x9,
 
+		/// <summary>A 9:16 aspect ratio.</summary>
 		[Field ("AVCaptureAspectRatio9x16")]
 		NineBySixteen9x16,
 
+		/// <summary>A 4:3 aspect ratio.</summary>
 		[Field ("AVCaptureAspectRatio4x3")]
 		FourByThree4x3,
 
+		/// <summary>A 3:4 aspect ratio.</summary>
 		[Field ("AVCaptureAspectRatio3x4")]
 		ThreeByFour3x4,
 	}

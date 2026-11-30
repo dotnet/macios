@@ -4848,12 +4848,17 @@ namespace UIKit {
 		BorderlessTinted,
 	}
 
+	/// <summary>Enumerates the priorities of a focus group.</summary>
 	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum UIFocusGroupPriority : long {
+		/// <summary>The group is ignored.</summary>
 		Ignored = 0,
+		/// <summary>The group has the priority of a previously focused group.</summary>
 		PreviouslyFocused = 1000,
+		/// <summary>The group has a higher priority than the other groups.</summary>
 		Prioritized = 2000,
+		/// <summary>The group has the priority of the currently focused group.</summary>
 		CurrentlyFocused = Int64.MaxValue,
 	}
 

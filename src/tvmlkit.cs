@@ -138,12 +138,17 @@ namespace TVMLKit {
 		AutoHighlightIdentifier,
 	}
 
+	/// <summary>Enumerates the types of images in a TVML element.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVImageType : long {
+		/// <summary>A regular image.</summary>
 		Image,
+		/// <summary>A full-screen image.</summary>
 		Fullscreen,
+		/// <summary>A decorative image.</summary>
 		Decoration,
+		/// <summary>A hero image.</summary>
 		Hero,
 	}
 

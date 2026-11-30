@@ -5124,10 +5124,6 @@ F:TouchController.TCControlLayoutAnchorCoordinateSystem.Absolute
 F:TouchController.TCControlLayoutAnchorCoordinateSystem.Relative
 F:TouchController.TCThrottleOrientation.Horizontal
 F:TouchController.TCThrottleOrientation.Vertical
-F:TVMLKit.TVImageType.Decoration
-F:TVMLKit.TVImageType.Fullscreen
-F:TVMLKit.TVImageType.Hero
-F:TVMLKit.TVImageType.Image
 F:TVMLKit.TVMediaItemContentRatingDomain.Movie
 F:TVMLKit.TVMediaItemContentRatingDomain.Music
 F:TVMLKit.TVMediaItemContentRatingDomain.None
@@ -57529,7 +57525,6 @@ T:TVMLKit.TVElementFactory
 T:TVMLKit.TVHighlight
 T:TVMLKit.TVHighlightGroup
 T:TVMLKit.TVImageElement
-T:TVMLKit.TVImageType
 T:TVMLKit.TVInterfaceFactory
 T:TVMLKit.TVMediaItem
 T:TVMLKit.TVMediaItemContentRatingDomain

@@ -1268,21 +1268,27 @@ namespace BrowserEngineKit {
 		CVPixelBuffer GetBrowserAccessibilityImageData (NSDictionary attributes);
 	}
 
+	/// <summary>Enumerates the accessibility traits a browser engine can add to an element.</summary>
 	[BackingFieldType (typeof (ulong))]
 	[iOS (18, 0), TV (18, 0), MacCatalyst (18, 0), NoMac]
 	public enum BEAccessibilityTrait : long {
+		/// <summary>The element is a menu item.</summary>
 		[Field ("BEAccessibilityTraitMenuItem")]
 		MenuItem,
 
+		/// <summary>The element is a button that shows a pop-up menu.</summary>
 		[Field ("BEAccessibilityTraitPopUpButton")]
 		PopUpButton,
 
+		/// <summary>The element is a radio button.</summary>
 		[Field ("BEAccessibilityTraitRadioButton")]
 		RadioButton,
 
+		/// <summary>The element is read-only.</summary>
 		[Field ("BEAccessibilityTraitReadOnly")]
 		ReadOnly,
 
+		/// <summary>The element is a link that was already visited.</summary>
 		[Field ("BEAccessibilityTraitVisited")]
 		Visited,
 	}

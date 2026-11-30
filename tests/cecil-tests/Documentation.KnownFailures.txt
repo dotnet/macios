@@ -5124,8 +5124,6 @@ F:TouchController.TCControlLayoutAnchorCoordinateSystem.Absolute
 F:TouchController.TCControlLayoutAnchorCoordinateSystem.Relative
 F:TouchController.TCThrottleOrientation.Horizontal
 F:TouchController.TCThrottleOrientation.Vertical
-F:TVMLKit.TVElementResettableProperty.AutoHighlightIdentifier
-F:TVMLKit.TVElementResettableProperty.UpdateType
 F:TVMLKit.TVElementUpdateType.Children
 F:TVMLKit.TVElementUpdateType.None
 F:TVMLKit.TVElementUpdateType.Self
@@ -57533,7 +57531,6 @@ T:TVMLKit.TVBrowserViewController
 T:TVMLKit.TVColor
 T:TVMLKit.TVDocumentViewController
 T:TVMLKit.TVElementFactory
-T:TVMLKit.TVElementResettableProperty
 T:TVMLKit.TVElementUpdateType
 T:TVMLKit.TVHighlight
 T:TVMLKit.TVHighlightGroup

@@ -122,10 +122,13 @@ namespace TVMLKit {
 		Self,
 	}
 
+	/// <summary>Enumerates the properties of a TVML element that can be reset.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVElementResettableProperty : long {
+		/// <summary>The update type.</summary>
 		UpdateType,
+		/// <summary>The automatic highlight identifier.</summary>
 		AutoHighlightIdentifier,
 	}
 

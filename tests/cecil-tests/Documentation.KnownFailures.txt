@@ -4901,8 +4901,6 @@ F:StoreKit.SKError.OverlayTimeout
 F:StoreKit.SKError.UnsupportedPlatform
 F:StoreKit.SKOverlayPosition.Raised
 F:StoreKit.SKOverlayPosition.SKOverlayPositionBottom
-F:TouchController.TCControlLabelRole.Button
-F:TouchController.TCControlLabelRole.DirectionPad
 F:TouchController.TCControlLayoutAnchor.BottomCenter
 F:TouchController.TCControlLayoutAnchor.BottomLeft
 F:TouchController.TCControlLayoutAnchor.BottomRight
@@ -57113,7 +57111,6 @@ T:TouchController.TCButtonDescriptor
 T:TouchController.TCControlContents
 T:TouchController.TCControlImage
 T:TouchController.TCControlLabel
-T:TouchController.TCControlLabelRole
 T:TouchController.TCControlLayoutAnchor
 T:TouchController.TCControlLayoutAnchorCoordinateSystem
 T:TouchController.TCDirectionPad

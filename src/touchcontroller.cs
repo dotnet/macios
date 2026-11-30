@@ -69,10 +69,13 @@ namespace TouchController {
 		Pentagon,
 	}
 
+	/// <summary>Enumerates the roles of the label of a control.</summary>
 	[NoMacCatalyst, iOS (26, 0)]
 	[Native]
 	public enum TCControlLabelRole : long {
+		/// <summary>The label is for a button.</summary>
 		Button,
+		/// <summary>The label is for a directional pad.</summary>
 		DirectionPad,
 	}
 

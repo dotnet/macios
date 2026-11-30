@@ -2374,9 +2374,6 @@ F:CoreText.CTFrameProgression.LeftToRight
 F:CoreVideo.CVFillExtendedPixelsCallBackDataStruct.FillCallBack
 F:CoreVideo.CVFillExtendedPixelsCallBackDataStruct.UserInfo
 F:CoreVideo.CVFillExtendedPixelsCallBackDataStruct.Version
-F:CoreVideo.CVPixelFormatComponentRangeValues.FullRange
-F:CoreVideo.CVPixelFormatComponentRangeValues.VideoRange
-F:CoreVideo.CVPixelFormatComponentRangeValues.WideRange
 F:CoreVideo.CVPixelFormatType.Argb2101010LEPacked
 F:CoreVideo.CVPixelFormatType.CV128RGBAFloat
 F:CoreVideo.CVPixelFormatType.CV14BayerBggr
@@ -55432,7 +55429,6 @@ T:CoreVideo.CVOpenGLESTexture
 T:CoreVideo.CVOpenGLESTextureCache
 T:CoreVideo.CVPixelFormatComponentRange
 T:CoreVideo.CVPixelFormatComponentRangeKeys
-T:CoreVideo.CVPixelFormatComponentRangeValues
 T:CoreVideo.CVPixelFormatKeys
 T:CoreVideo.CVPixelFormatTypeExtensions
 T:CoreVideo.CVVersatileBayerPattern

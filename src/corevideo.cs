@@ -1013,17 +1013,21 @@ namespace CoreVideo {
 	}
 #endif // !XAMCORE_5_0
 
+	/// <summary>Enumerates the ranges of values that the components of a pixel format can use.</summary>
 #if XAMCORE_5_0
 	enum CVPixelFormatComponentRange {
 #else
 	enum CVPixelFormatComponentRangeValues {
 #endif
+		/// <summary>The components use the video range, which leaves headroom and footroom around the nominal values.</summary>
 		[Field ("kCVPixelFormatComponentRange_VideoRange")]
 		VideoRange,
 
+		/// <summary>The components use the full range of their bit depth.</summary>
 		[Field ("kCVPixelFormatComponentRange_FullRange")]
 		FullRange,
 
+		/// <summary>The components use the wide range, which extends beyond the nominal values.</summary>
 		[Field ("kCVPixelFormatComponentRange_WideRange")]
 		WideRange,
 	}

@@ -2786,9 +2786,9 @@ namespace CoreSpotlight {
 	public enum CSSuggestionKind : long {
 		/// <summary>The suggestion has no specific kind.</summary>
 		None,
-		/// <summary>The suggestion was provided by the app.</summary>
+		/// <summary>Custom suggestions are grouped together when suggestions are sorted.</summary>
 		Custom,
-		/// <summary>The suggestion was provided by the system.</summary>
+		/// <summary>The suggestion is displayed normally.</summary>
 		Default,
 	}
 

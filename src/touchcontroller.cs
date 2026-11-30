@@ -45,12 +45,17 @@ namespace TouchController {
 		Rect,
 	}
 
+	/// <summary>Enumerates the directions of a directional pad.</summary>
 	[NoMacCatalyst, iOS (26, 0)]
 	[Native]
 	public enum TCControlContentsDpadDirection : long {
+		/// <summary>Up.</summary>
 		Up,
+		/// <summary>Down.</summary>
 		Down,
+		/// <summary>Left.</summary>
 		Left,
+		/// <summary>Right.</summary>
 		Right,
 	}
 

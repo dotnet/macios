@@ -6030,7 +6030,6 @@ F:TVServices.TVTopShelfItemImageTraits.Scale2x
 F:TVServices.TVTopShelfSectionedItemImageShape.Hdtv
 F:TVServices.TVTopShelfSectionedItemImageShape.Poster
 F:TVServices.TVTopShelfSectionedItemImageShape.Square
-F:UIKit.NSTextHighlightStyle.Default
 F:UIKit.NSTextLayoutFragmentEnumerationOptions.EnsuresExtraLineFragment
 F:UIKit.NSTextLayoutFragmentEnumerationOptions.EnsuresLayout
 F:UIKit.NSTextLayoutFragmentEnumerationOptions.EstimatesSize
@@ -58555,7 +58554,6 @@ T:UIKit.NSTextBlock
 T:UIKit.NSTextContentManager
 T:UIKit.NSTextContentStorage
 T:UIKit.NSTextElement
-T:UIKit.NSTextHighlightStyle
 T:UIKit.NSTextLayoutFragment
 T:UIKit.NSTextLayoutFragmentEnumerationOptions
 T:UIKit.NSTextLayoutFragmentState

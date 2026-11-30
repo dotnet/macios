@@ -439,12 +439,16 @@ namespace PassKit {
 		UnavailableRecurringTransaction,
 	}
 
+	/// <summary>Enumerates the errors that can occur during a disbursement.</summary>
 	[NoTV, Mac (15, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	[ErrorDomain ("PKDisbursementErrorDomain")]
 	public enum PKDisbursementErrorCode : long {
+		/// <summary>An unknown error occurred.</summary>
 		UnknownError = -1,
+		/// <summary>The card isn't supported.</summary>
 		UnsupportedCardError = 1,
+		/// <summary>The recipient's contact information is invalid.</summary>
 		RecipientContactInvalidError,
 	}
 

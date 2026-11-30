@@ -4529,9 +4529,6 @@ F:OSLog.OSLogMessageComponentArgumentCategory.String
 F:OSLog.OSLogMessageComponentArgumentCategory.UInt64
 F:OSLog.OSLogMessageComponentArgumentCategory.Undefined
 F:OSLog.OSLogStoreScope.CurrentProcessIdentifier
-F:PassKit.PKDisbursementErrorCode.RecipientContactInvalidError
-F:PassKit.PKDisbursementErrorCode.UnknownError
-F:PassKit.PKDisbursementErrorCode.UnsupportedCardError
 F:PassKit.PKIdentityButtonLabel.Continue
 F:PassKit.PKIdentityButtonLabel.Verify
 F:PassKit.PKIdentityButtonLabel.VerifyAge
@@ -56813,7 +56810,6 @@ T:PassKit.PKDateComponentsRange
 T:PassKit.PKDeferredPaymentRequest
 T:PassKit.PKDeferredPaymentSummaryItem
 T:PassKit.PKDirbursementError
-T:PassKit.PKDisbursementErrorCode
 T:PassKit.PKDisbursementRequestSchedule
 T:PassKit.PKDisbursementSummaryItem
 T:PassKit.PKIdentityAnyOfDescriptor

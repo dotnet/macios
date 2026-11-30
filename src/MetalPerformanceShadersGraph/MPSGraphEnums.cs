@@ -133,9 +133,13 @@ namespace MetalPerformanceShadersGraph {
 	// For COO, indexTensor0 is x index and indexTensor1 is y index
 	// For CSC, indexTensor0 and indexTensor1 correspond to rowIndex and colStarts respectively.
 	// For CSR, indexTensor0 and indexTensor1 correspond to colIndex and rowStarts respectively.
+	/// <summary>Enumerates the storage formats of sparse tensors.</summary>
 	public enum MPSGraphSparseStorageType : ulong {
+		/// <summary>Coordinate (COO) format.</summary>
 		Coo = 0,
+		/// <summary>Compressed sparse column (CSC) format.</summary>
 		Csc = 1,
+		/// <summary>Compressed sparse row (CSR) format.</summary>
 		Csr = 2,
 	}
 

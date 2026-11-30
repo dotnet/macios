@@ -5437,7 +5437,6 @@ namespace UIKit {
 	[Native]
 #if MONOMAC
 	public enum NSWritingToolsCoordinatorState : long
-	/// <summary>Enumerates the states of a Writing Tools coordinator.</summary>
 #else
 	public enum UIWritingToolsCoordinatorState : long
 #endif

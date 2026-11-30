@@ -2281,16 +2281,23 @@ namespace Metal {
 		BlitBoundary,
 	}
 
+	/// <summary>Enumerates the errors that can occur when using a Metal dynamic library.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	[ErrorDomain ("MTLDynamicLibraryDomain")]
 	[Native]
 	public enum MTLDynamicLibraryError : ulong {
+		/// <summary>No error occurred.</summary>
 		None = 0,
+		/// <summary>The library file is invalid.</summary>
 		InvalidFile = 1,
+		/// <summary>Compiling the library failed.</summary>
 		CompilationFailure = 2,
+		/// <summary>The library's install name couldn't be resolved.</summary>
 		UnresolvedInstallName = 3,
+		/// <summary>A library that this library depends on couldn't be loaded.</summary>
 		DependencyLoadFailure = 4,
+		/// <summary>The operation isn't supported.</summary>
 		Unsupported = 5,
 	}
 

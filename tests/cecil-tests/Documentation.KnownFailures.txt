@@ -4252,12 +4252,6 @@ F:Metal.MTLDataType.ULong2
 F:Metal.MTLDataType.ULong3
 F:Metal.MTLDataType.ULong4
 F:Metal.MTLDataType.VisibleFunctionTable
-F:Metal.MTLDynamicLibraryError.CompilationFailure
-F:Metal.MTLDynamicLibraryError.DependencyLoadFailure
-F:Metal.MTLDynamicLibraryError.InvalidFile
-F:Metal.MTLDynamicLibraryError.None
-F:Metal.MTLDynamicLibraryError.UnresolvedInstallName
-F:Metal.MTLDynamicLibraryError.Unsupported
 F:Metal.MTLFeatureSet.macOS_GPUFamily1_v4
 F:Metal.MTLFeatureSet.macOS_GPUFamily2_v1
 F:Metal.MTLFeatureSet.tvOS_GPUFamily1_v3
@@ -56834,7 +56828,6 @@ T:Metal.MTLCreateLibraryCompletionHandler
 T:Metal.MTLCreateRenderPipelineStateCompletionHandler
 T:Metal.MTLDeviceNotificationHandler
 T:Metal.MTLDispatchType
-T:Metal.MTLDynamicLibraryError
 T:Metal.MTLFloatingPointConversionRoundingMode
 T:Metal.MTLFunctionConstant
 T:Metal.MTLFunctionConstantValues

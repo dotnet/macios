@@ -129,8 +129,8 @@ namespace CoreMidi {
 		Data128 = 5,
 		/// <summary>A flex data message.</summary>
 		FlexData = 0xD,
-		/// <summary>An alias for <see cref="Stream" />.</summary>
 #if !XAMCORE_5_0
+		/// <summary>An alias for <see cref="Stream" />.</summary>
 		[Deprecated (PlatformName.iOS, 18, 0, message: "Use 'Stream' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 18, 0, message: "Use 'Stream' instead.")]
 		[Deprecated (PlatformName.TvOS, 18, 0, message: "Use 'Stream' instead.")]

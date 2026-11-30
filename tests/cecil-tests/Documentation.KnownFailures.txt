@@ -5124,14 +5124,6 @@ F:TouchController.TCControlLayoutAnchorCoordinateSystem.Absolute
 F:TouchController.TCControlLayoutAnchorCoordinateSystem.Relative
 F:TouchController.TCThrottleOrientation.Horizontal
 F:TouchController.TCThrottleOrientation.Vertical
-F:TVMLKit.TVDocumentEvent.Appear
-F:TVMLKit.TVDocumentEvent.Disappear
-F:TVMLKit.TVDocumentEvent.Highlight
-F:TVMLKit.TVDocumentEvent.HoldSelect
-F:TVMLKit.TVDocumentEvent.Load
-F:TVMLKit.TVDocumentEvent.Play
-F:TVMLKit.TVDocumentEvent.Select
-F:TVMLKit.TVDocumentEvent.Unload
 F:TVMLKit.TVElementAlignment.Center
 F:TVMLKit.TVElementAlignment.Leading
 F:TVMLKit.TVElementAlignment.Left
@@ -57572,7 +57564,6 @@ T:TVMLKit.TVApplicationControllerContext
 T:TVMLKit.TVBrowserTransitionAnimator
 T:TVMLKit.TVBrowserViewController
 T:TVMLKit.TVColor
-T:TVMLKit.TVDocumentEvent
 T:TVMLKit.TVDocumentViewController
 T:TVMLKit.TVElementAlignment
 T:TVMLKit.TVElementContentAlignment

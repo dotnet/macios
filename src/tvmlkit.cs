@@ -799,22 +799,31 @@ namespace TVMLKit {
 		bool HandleEvent (TVDocumentViewController documentViewController, NSString /* TVDocumentEvent */ @event, TVViewElement element);
 	}
 
+	/// <summary>Enumerates the events that can be dispatched for a TVML document.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	enum TVDocumentEvent {
+		/// <summary>The user pressed the Play button.</summary>
 		[Field ("TVDocumentEventPlay")]
 		Play,
+		/// <summary>The user selected an element.</summary>
 		[Field ("TVDocumentEventSelect")]
 		Select,
+		/// <summary>The user pressed and held the select button on an element.</summary>
 		[Field ("TVDocumentEventHoldSelect")]
 		HoldSelect,
+		/// <summary>An element was highlighted.</summary>
 		[Field ("TVDocumentEventHighlight")]
 		Highlight,
+		/// <summary>The document was loaded.</summary>
 		[Field ("TVDocumentEventLoad")]
 		Load,
+		/// <summary>The document was unloaded.</summary>
 		[Field ("TVDocumentEventUnload")]
 		Unload,
+		/// <summary>The document appeared.</summary>
 		[Field ("TVDocumentEventAppear")]
 		Appear,
+		/// <summary>The document disappeared.</summary>
 		[Field ("TVDocumentEventDisappear")]
 		Disappear,
 	}

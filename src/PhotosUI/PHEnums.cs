@@ -127,10 +127,13 @@ namespace PhotosUI {
 		RemoveCaptions = 1 << 1,
 	}
 
+	/// <summary>Enumerates who can access a shared album.</summary>
 	[NoTV, Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum PHSharedAlbumCreationSharingPolicy : long {
+		/// <summary>Only invited people can access the album.</summary>
 		Private = 0,
+		/// <summary>Anyone with the link can access the album.</summary>
 		Public = 1,
 	}
 }

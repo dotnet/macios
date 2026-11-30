@@ -2664,10 +2664,6 @@ F:Foundation.NSDirectoryEnumerationOptions.IncludesDirectoriesPostOrder
 F:Foundation.NSDirectoryEnumerationOptions.None
 F:Foundation.NSDirectoryEnumerationOptions.ProducesRelativePathUrls
 F:Foundation.NSFileCoordinatorWritingOptions.ContentIndependentMetadataOnly
-F:Foundation.NSGrammaticalPronounType.NotSet
-F:Foundation.NSGrammaticalPronounType.Personal
-F:Foundation.NSGrammaticalPronounType.Possessive
-F:Foundation.NSGrammaticalPronounType.Reflexive
 F:Foundation.NSJsonReadingOptions.FragmentsAllowed
 F:Foundation.NSJsonReadingOptions.Json5Allowed
 F:Foundation.NSJsonReadingOptions.TopLevelDictionaryAssumed
@@ -55059,7 +55055,6 @@ T:Foundation.NSFileVersion
 T:Foundation.NSFileVersionNonlocalVersionsCompletionHandler
 T:Foundation.NSFileWrapper
 T:Foundation.NSFormatter
-T:Foundation.NSGrammaticalPronounType
 T:Foundation.NSHost
 T:Foundation.NSHttpCookie
 T:Foundation.NSHttpCookieStorage

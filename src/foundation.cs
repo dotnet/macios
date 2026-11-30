@@ -1278,12 +1278,17 @@ namespace Foundation {
 		Translative,
 	}
 
+	/// <summary>Enumerates grammatical pronoun types.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum NSGrammaticalPronounType : long {
+		/// <summary>The pronoun type isn't set.</summary>
 		NotSet = 0,
+		/// <summary>A personal pronoun.</summary>
 		Personal,
+		/// <summary>A reflexive pronoun.</summary>
 		Reflexive,
+		/// <summary>A possessive pronoun.</summary>
 		Possessive,
 	}
 

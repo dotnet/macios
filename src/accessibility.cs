@@ -98,9 +98,9 @@ namespace Accessibility {
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum AXCustomContentImportance : ulong {
-		/// <summary>The content has the default importance.</summary>
+		/// <summary>The content is spoken only when the user asks for it.</summary>
 		Default,
-		/// <summary>The content is important, and is read before other content.</summary>
+		/// <summary>The content is spoken right away.</summary>
 		High,
 	}
 

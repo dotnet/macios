@@ -5146,8 +5146,6 @@ F:Security.TlsProtocolVersion.Tls12
 F:Security.TlsProtocolVersion.Tls13
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:SensorKit.SRPhotoplethysmogramOpticalSampleCondition.SignalSaturation
-F:SensorKit.SRPhotoplethysmogramOpticalSampleCondition.UnreliableNoise
 F:SensorKit.SRPhotoplethysmogramSampleUsage.BackgroundSystem
 F:SensorKit.SRPhotoplethysmogramSampleUsage.DeepBreathing
 F:SensorKit.SRPhotoplethysmogramSampleUsage.ForegroundBloodOxygen
@@ -57600,7 +57598,6 @@ T:SensorKit.SRNotificationUsage
 T:SensorKit.SRPhoneUsageReport
 T:SensorKit.SRPhotoplethysmogramAccelerometerSample
 T:SensorKit.SRPhotoplethysmogramOpticalSample
-T:SensorKit.SRPhotoplethysmogramOpticalSampleCondition
 T:SensorKit.SRPhotoplethysmogramSample
 T:SensorKit.SRPhotoplethysmogramSampleUsage
 T:SensorKit.SRSensor

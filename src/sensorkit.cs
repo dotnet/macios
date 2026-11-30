@@ -1527,10 +1527,13 @@ namespace SensorKit {
 		string Identifier { get; }
 	}
 
+	/// <summary>Enumerates the conditions that can affect a photoplethysmogram optical sample.</summary>
 	[NoTV, NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	public enum SRPhotoplethysmogramOpticalSampleCondition {
+		/// <summary>The signal is saturated.</summary>
 		[Field ("SRPhotoplethysmogramOpticalSampleConditionSignalSaturation")]
 		SignalSaturation,
+		/// <summary>The sample is unreliable because of noise.</summary>
 		[Field ("SRPhotoplethysmogramOpticalSampleConditionUnreliableNoise")]
 		UnreliableNoise,
 	}

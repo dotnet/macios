@@ -5456,7 +5456,6 @@ namespace UIKit {
 	[Native]
 #if MONOMAC
 	public enum NSWritingToolsCoordinatorTextReplacementReason : long
-	/// <summary>Enumerates the reasons Writing Tools replaces text.</summary>
 #else
 	public enum UIWritingToolsCoordinatorTextReplacementReason : long
 #endif

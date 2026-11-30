@@ -2429,9 +2429,12 @@ namespace Metal {
 		Alpha = 5,
 	}
 
+	/// <summary>Enumerates what happens to a motion path outside its time range.</summary>
 	[iOS (15, 0), MacCatalyst (15, 0), TV (17, 0)]
 	public enum MTLMotionBorderMode : uint {
+		/// <summary>The motion is clamped to the first or last keyframe.</summary>
 		Clamp = 0,
+		/// <summary>The instance vanishes outside the time range.</summary>
 		Vanish = 1,
 	}
 

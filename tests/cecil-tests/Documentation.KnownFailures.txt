@@ -4287,8 +4287,6 @@ F:Metal.MTLMathMode.Relaxed
 F:Metal.MTLMathMode.Safe
 F:Metal.MTLMatrixLayout.ColumnMajor
 F:Metal.MTLMatrixLayout.RowMajor
-F:Metal.MTLMotionBorderMode.Clamp
-F:Metal.MTLMotionBorderMode.Vanish
 F:Metal.MTLPipelineOption.BindingInfo
 F:Metal.MTLPipelineOption.FailOnBinaryArchiveMiss
 F:Metal.MTLPixelFormat.ASTC_10x10_HDR
@@ -56786,7 +56784,6 @@ T:Metal.MTLMathFloatingPointFunctions
 T:Metal.MTLMathMode
 T:Metal.MTLMatrixLayout
 T:Metal.MTLMeshRenderPipelineDescriptor
-T:Metal.MTLMotionBorderMode
 T:Metal.MTLMotionKeyframeData
 T:Metal.MTLMultisampleStencilResolveFilter
 T:Metal.MTLNewComputePipelineStateWithReflectionCompletionHandler

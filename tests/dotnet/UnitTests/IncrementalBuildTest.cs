@@ -34,9 +34,18 @@ namespace Xamarin.Tests {
 				properties ["PublishDir"] = Path.Combine (projectDirectory, "bin") + Path.DirectorySeparatorChar;
 				linkModeProperty = "TrimMode";
 			}
+			if (runtimeIdentifiers.Contains (';')) {
+				File.WriteAllText (projectPath, File.ReadAllText (projectPath).Replace ("</Project>", """
+						<PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+							<LinkMode>$(TestLinkMode)</LinkMode>
+						</PropertyGroup>
+					</Project>
+					"""));
+				linkModeProperty = "TestLinkMode";
+			}
 			var unlinkedMode = customPublishDir ? "copy" : "None";
 			var linkedMode = customPublishDir ? "full" : "SdkOnly";
-			var markerPath = Path.Combine (appPath!, GetRelativeResourcesDirectory (platform), "bundle-marker.txt");
+			var markerPath = Path.Combine (GetResourcesDirectory (platform, appPath!), "bundle-marker.txt");
 
 			properties [linkModeProperty] = unlinkedMode;
 			DotNet.AssertBuild (projectPath, properties);
@@ -70,7 +79,7 @@ namespace Xamarin.Tests {
 
 			Dictionary<string, long> GetManagedBundleFiles ()
 			{
-				var resourcesDirectory = Path.Combine (appPath!, GetRelativeResourcesDirectory (platform));
+				var resourcesDirectory = GetResourcesDirectory (platform, appPath!);
 				Assert.That (File.ReadAllText (Path.Combine (resourcesDirectory, "resource.txt")), Is.EqualTo ("Bundle resource"), "Bundle resource");
 				Assert.That (Path.Combine (resourcesDirectory, "Main.storyboardc"), Does.Exist, "Compiled storyboard");
 				Assert.That (GetInfoPListPath (platform, appPath!), Does.Exist, "App manifest");

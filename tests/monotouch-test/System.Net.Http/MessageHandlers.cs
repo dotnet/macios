@@ -886,17 +886,18 @@ namespace MonoTests.System.Net.Http {
 		// Run the networking part of a test on a background thread, and wait for it with a timeout.
 		// Nothing here needs the main thread, and this way a hang anywhere (listener startup, the request, or disposal)
 		// fails the test instead of blocking the main thread (and thus the entire test run) indefinitely.
-		static T RunRedirectTestOnBackgroundThread<T> (Func<StringBuilder, CancellationToken, T> func)
+		static T RunRedirectTestOnBackgroundThread<T> (Func<StringBuilder, CancellationToken, T> func, TimeSpan? testTimeout = null, TimeSpan? cleanupTimeout = null)
 		{
 			var log = new StringBuilder ();
 			var cancellationTokenSource = new CancellationTokenSource ();
 			var cancellationToken = cancellationTokenSource.Token;
 			var disposeTokenSource = true;
+			var timeout = testTimeout ?? RedirectTestTimeout;
 
 			try {
 				var task = Task.Factory.StartNew (() => func (log, cancellationToken), CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
 				using var waitHandle = ((IAsyncResult) task).AsyncWaitHandle;
-				if (!waitHandle.WaitOne (RedirectTestTimeout)) {
+				if (!waitHandle.WaitOne (timeout)) {
 					// Cancellation callbacks can also block, so keep them off the test thread.
 					var cancellationTask = Task.Run (() => cancellationTokenSource.Cancel ());
 					var cleanupTask = Task.WhenAll (task, cancellationTask);
@@ -907,18 +908,103 @@ namespace MonoTests.System.Net.Http {
 					}, CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
 					disposeTokenSource = false;
 					using var cleanupWaitHandle = ((IAsyncResult) cleanupTask).AsyncWaitHandle;
-					var stopped = cleanupWaitHandle.WaitOne (TimeSpan.FromSeconds (5));
+					var stopped = cleanupWaitHandle.WaitOne (cleanupTimeout ?? TimeSpan.FromSeconds (5));
 					if (!stopped)
 						Interlocked.Exchange (ref redirectAppContextSwitchTestsBlocked, 1);
 					string progress;
 					lock (log)
 						progress = log.ToString ();
-					Assert.Fail ($"The test did not complete within {RedirectTestTimeout.TotalSeconds} seconds. Cleanup {(stopped ? "completed" : "did not complete")}. Progress:\n{progress}");
+					Assert.Fail ($"The test did not complete within {timeout.TotalSeconds} seconds. Cleanup {(stopped ? "completed" : "did not complete")}. Progress:\n{progress}");
 				}
 				return task.GetAwaiter ().GetResult ();
 			} finally {
 				if (disposeTokenSource)
 					cancellationTokenSource.Dispose ();
+			}
+		}
+
+		static bool IsCancellationTokenSourceDisposed (CancellationToken token)
+		{
+			try {
+				_ = token.WaitHandle;
+				return false;
+			} catch (ObjectDisposedException) {
+				return true;
+			}
+		}
+
+		[TestCase (false, false, TestName = "RedirectTimeoutCleanupCompletes")]
+		[TestCase (true, false, TestName = "RedirectTimeoutCleanupWaitsForWorker")]
+		[TestCase (false, true, TestName = "RedirectTimeoutCleanupWaitsForCallback")]
+		[NonParallelizable]
+		public void RedirectTimeoutCleanup (bool blockWorker, bool blockCallback)
+		{
+			lock (RedirectAppContextSwitchesLock) {
+				if (Volatile.Read (ref redirectAppContextSwitchTestsBlocked) != 0)
+					Assert.Inconclusive ("A previous redirect test timed out without stopping its background worker.");
+
+				var tokenReady = new TaskCompletionSource<CancellationToken> (TaskCreationOptions.RunContinuationsAsynchronously);
+				var callbackStarted = new TaskCompletionSource<bool> (TaskCreationOptions.RunContinuationsAsynchronously);
+				var callbackCompleted = new TaskCompletionSource<bool> (TaskCreationOptions.RunContinuationsAsynchronously);
+				var workerCompleted = new TaskCompletionSource<bool> (TaskCreationOptions.RunContinuationsAsynchronously);
+				var release = new TaskCompletionSource<bool> (TaskCreationOptions.RunContinuationsAsynchronously);
+
+				Task<int> run;
+				// Keep the expected Assert.Fail from recording a failure against this test.
+				using (ExecutionContext.SuppressFlow ()) {
+					run = Task.Factory.StartNew (() => RunRedirectTestOnBackgroundThread ((log, token) => {
+						token.Register (() => {
+							callbackStarted.TrySetResult (true);
+							try {
+								if (blockCallback)
+									release.Task.GetAwaiter ().GetResult ();
+							} finally {
+								callbackCompleted.TrySetResult (true);
+							}
+						});
+						tokenReady.TrySetResult (token);
+						try {
+							token.WaitHandle.WaitOne ();
+							if (blockWorker)
+								release.Task.GetAwaiter ().GetResult ();
+							return 0;
+						} finally {
+							workerCompleted.TrySetResult (true);
+						}
+					}, TimeSpan.FromSeconds (2), TimeSpan.FromMilliseconds (300)), CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+				}
+
+				using var finished = ((IAsyncResult) run).AsyncWaitHandle;
+				try {
+					Assert.That (tokenReady.Task.Wait (TimeSpan.FromSeconds (5)), Is.True, "Worker started");
+					Assert.That (callbackStarted.Task.Wait (TimeSpan.FromSeconds (5)), Is.True, "Cancellation started");
+					if (blockCallback)
+						Assert.That (workerCompleted.Task.Wait (TimeSpan.FromSeconds (5)), Is.True, "Worker completed");
+					if (blockWorker)
+						Assert.That (callbackCompleted.Task.Wait (TimeSpan.FromSeconds (5)), Is.True, "Callback completed");
+					Assert.That (finished.WaitOne (TimeSpan.FromSeconds (4)), Is.True, "Helper returned within the cleanup bound");
+
+					var failure = Assert.Throws<AssertionException> (() => run.GetAwaiter ().GetResult ());
+					var blocked = blockWorker || blockCallback;
+					Assert.That (failure?.Message, Does.Contain (blocked ? "Cleanup did not complete" : "Cleanup completed"), "Timeout message");
+					Assert.That (Volatile.Read (ref redirectAppContextSwitchTestsBlocked), Is.EqualTo (blocked ? 1 : 0), "Switch tests blocked");
+					var token = tokenReady.Task.Result;
+					if (blocked)
+						Assert.That (IsCancellationTokenSourceDisposed (token), Is.False, "Token source remains alive");
+
+					release.TrySetResult (true);
+					Assert.That (workerCompleted.Task.Wait (TimeSpan.FromSeconds (5)), Is.True, "Worker stopped");
+					Assert.That (callbackCompleted.Task.Wait (TimeSpan.FromSeconds (5)), Is.True, "Callback stopped");
+					Assert.That (SpinWait.SpinUntil (() => IsCancellationTokenSourceDisposed (token), TimeSpan.FromSeconds (5)), Is.True, "Token source disposed");
+				} finally {
+					release.TrySetResult (true);
+					var stopped = finished.WaitOne (TimeSpan.FromSeconds (5))
+						&& workerCompleted.Task.Wait (TimeSpan.FromSeconds (5))
+						&& callbackCompleted.Task.Wait (TimeSpan.FromSeconds (5))
+						&& tokenReady.Task.IsCompletedSuccessfully
+						&& SpinWait.SpinUntil (() => IsCancellationTokenSourceDisposed (tokenReady.Task.Result), TimeSpan.FromSeconds (5));
+					Interlocked.Exchange (ref redirectAppContextSwitchTestsBlocked, stopped ? 0 : 1);
+				}
 			}
 		}
 

@@ -2283,11 +2283,6 @@ F:CoreVideo.CVVersatileBayerPattern.Bggr
 F:CoreVideo.CVVersatileBayerPattern.Gbrg
 F:CoreVideo.CVVersatileBayerPattern.Grbg
 F:CoreVideo.CVVersatileBayerPattern.Rggb
-F:CryptoTokenKit.TKSmartCardProtocol.Any
-F:CryptoTokenKit.TKSmartCardProtocol.None
-F:CryptoTokenKit.TKSmartCardProtocol.T0
-F:CryptoTokenKit.TKSmartCardProtocol.T1
-F:CryptoTokenKit.TKSmartCardProtocol.T15
 F:CryptoTokenKit.TKSmartCardSlotState.Empty
 F:CryptoTokenKit.TKSmartCardSlotState.Missing
 F:CryptoTokenKit.TKSmartCardSlotState.MuteCard
@@ -54330,7 +54325,6 @@ T:CryptoTokenKit.TKSmartCardAtr
 T:CryptoTokenKit.TKSmartCardAtrInterfaceGroup
 T:CryptoTokenKit.TKSmartCardExecuteCallback
 T:CryptoTokenKit.TKSmartCardPinFormat
-T:CryptoTokenKit.TKSmartCardProtocol
 T:CryptoTokenKit.TKSmartCardSendCallback
 T:CryptoTokenKit.TKSmartCardSlot
 T:CryptoTokenKit.TKSmartCardSlotManager

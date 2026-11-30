@@ -127,6 +127,7 @@ namespace CryptoTokenKit {
 		Current = (1uL << 1),
 	}
 
+	/// <summary>Enumerates the communication protocols of a smart card.</summary>
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
@@ -134,10 +135,15 @@ namespace CryptoTokenKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum TKSmartCardProtocol : ulong {
+		/// <summary>No protocol.</summary>
 		None = 0x0,
+		/// <summary>The T=0 protocol.</summary>
 		T0 = (1uL << 0),
+		/// <summary>The T=1 protocol.</summary>
 		T1 = (1uL << 1),
+		/// <summary>The T=15 protocol.</summary>
 		T15 = (1uL << 15),
+		/// <summary>Any protocol.</summary>
 		Any = (1uL << 16) - 0x1,
 	}
 

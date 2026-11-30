@@ -363,12 +363,17 @@ namespace PassKit {
 		OSVersionNotSupportedError,
 	}
 
+	/// <summary>Enumerates the labels of an identity button.</summary>
 	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum PKIdentityButtonLabel : long {
+		/// <summary>The label "Verify Identity".</summary>
 		VerifyIdentity = 0,
+		/// <summary>The label "Verify".</summary>
 		Verify,
+		/// <summary>The label "Verify Age".</summary>
 		VerifyAge,
+		/// <summary>The label "Continue".</summary>
 		Continue,
 	}
 

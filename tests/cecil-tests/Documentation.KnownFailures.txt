@@ -4529,10 +4529,6 @@ F:OSLog.OSLogMessageComponentArgumentCategory.String
 F:OSLog.OSLogMessageComponentArgumentCategory.UInt64
 F:OSLog.OSLogMessageComponentArgumentCategory.Undefined
 F:OSLog.OSLogStoreScope.CurrentProcessIdentifier
-F:PassKit.PKIdentityButtonLabel.Continue
-F:PassKit.PKIdentityButtonLabel.Verify
-F:PassKit.PKIdentityButtonLabel.VerifyAge
-F:PassKit.PKIdentityButtonLabel.VerifyIdentity
 F:PassKit.PKIdentityButtonStyle.Black
 F:PassKit.PKIdentityButtonStyle.Outline
 F:PassKit.PKIdentityError.Cancelled
@@ -56815,7 +56811,6 @@ T:PassKit.PKDisbursementSummaryItem
 T:PassKit.PKIdentityAnyOfDescriptor
 T:PassKit.PKIdentityAuthorizationController
 T:PassKit.PKIdentityButton
-T:PassKit.PKIdentityButtonLabel
 T:PassKit.PKIdentityButtonStyle
 T:PassKit.PKIdentityDocument
 T:PassKit.PKIdentityDocumentMetadata

@@ -2705,11 +2705,6 @@ F:GameController.GCAcceleration.Z
 F:GameController.GCDualSenseAdaptiveTriggerPositionalAmplitudes.Values
 F:GameController.GCDualSenseAdaptiveTriggerPositionalResistiveStrengths.Values
 F:GameController.GCExtendedGamepadSnapshotData.SupportsClickableThumbsticks
-F:GameController.GCPhysicalInputSourceDirection.Down
-F:GameController.GCPhysicalInputSourceDirection.Left
-F:GameController.GCPhysicalInputSourceDirection.NotApplicable
-F:GameController.GCPhysicalInputSourceDirection.Right
-F:GameController.GCPhysicalInputSourceDirection.Up
 F:GameController.GCQuaternion.W
 F:GameController.GCQuaternion.X
 F:GameController.GCQuaternion.Y
@@ -55071,7 +55066,6 @@ T:GameController.GCMouseInput
 T:GameController.GCMouseMoved
 T:GameController.GCPhysicalInputElementCollection`2
 T:GameController.GCPhysicalInputProfile
-T:GameController.GCPhysicalInputSourceDirection
 T:GameController.GCProductCategory
 T:GameController.GCQuaternion
 T:GameController.GCRacingWheel

@@ -27,13 +27,19 @@ using BezierPath = UIKit.UIBezierPath;
 
 namespace GameController {
 
+	/// <summary>Enumerates the directions of a physical input source.</summary>
 	[Flags]
 	[Native]
 	public enum GCPhysicalInputSourceDirection : ulong {
+		/// <summary>The input source has no direction.</summary>
 		NotApplicable = 0x0,
+		/// <summary>Up.</summary>
 		Up = (1uL << 0),
+		/// <summary>Right.</summary>
 		Right = (1uL << 1),
+		/// <summary>Down.</summary>
 		Down = (1uL << 2),
+		/// <summary>Left.</summary>
 		Left = (1uL << 3),
 	}
 

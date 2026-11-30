@@ -427,11 +427,15 @@ namespace PassKit {
 		FailedToConnect,
 	}
 
+	/// <summary>Enumerates whether Apple Pay Later is available.</summary>
 	[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum PKApplePayLaterAvailability : long {
+		/// <summary>Apple Pay Later is available.</summary>
 		Available,
+		/// <summary>Apple Pay Later is unavailable because an item isn't eligible.</summary>
 		UnavailableItemIneligible,
+		/// <summary>Apple Pay Later is unavailable because the transaction is recurring.</summary>
 		UnavailableRecurringTransaction,
 	}
 

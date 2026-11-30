@@ -2311,11 +2311,6 @@ F:Foundation.NSUrlSessionWebSocketCloseCode.UnsupportedData
 F:Foundation.NSUrlSessionWebSocketMessageType.Data
 F:Foundation.NSUrlSessionWebSocketMessageType.String
 F:Foundation.NSXpcConnectionOptions.Privileged
-F:FSKit.FSDataCacheErrorCode.CacheFlushFailed
-F:FSKit.FSDataCacheErrorCode.CacheInvalidationFailed
-F:FSKit.FSDataCacheErrorCode.CacheOperationConflict
-F:FSKit.FSDataCacheErrorCode.InvalidCacheModeCoherency
-F:FSKit.FSDataCacheErrorCode.InvalidCacheTransition
 F:FSKit.FSDataCacheMode.None
 F:FSKit.FSDataCacheMode.ReadWithCache
 F:FSKit.FSDataCacheMode.ReadWriteWithCache
@@ -54997,7 +54992,6 @@ T:FSKit.FSCreateFileKoioResult
 T:FSKit.FSCreateItemResult
 T:FSKit.FSCreateLinkResult
 T:FSKit.FSCreateSymlinkResult
-T:FSKit.FSDataCacheErrorCode
 T:FSKit.FSDataCacheMode
 T:FSKit.FSDeactivateItemResult
 T:FSKit.FSDeactivateOptions

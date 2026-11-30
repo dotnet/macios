@@ -1519,6 +1519,7 @@ namespace FSKit {
 		bool Writable { [Bind ("isWritable")] get; }
 	}
 
+	/// <summary>Enumerates the error codes related to the data cache.</summary>
 #if !STABLE_FSKIT
 	[Experimental ("APL0002")]
 #endif
@@ -1526,10 +1527,15 @@ namespace FSKit {
 	[Mac (27, 0)]
 	[Native]
 	public enum FSDataCacheErrorCode : long {
+		/// <summary>The requested cache mode isn't valid for the coherency type.</summary>
 		InvalidCacheModeCoherency = 4510,
+		/// <summary>The transition between the cache modes isn't valid.</summary>
 		InvalidCacheTransition = 4511,
+		/// <summary>Flushing the cache failed.</summary>
 		CacheFlushFailed = 4512,
+		/// <summary>Invalidating the cache failed.</summary>
 		CacheInvalidationFailed = 4513,
+		/// <summary>The cache operation conflicts with another operation.</summary>
 		CacheOperationConflict = 4514,
 	}
 

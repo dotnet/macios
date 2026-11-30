@@ -3183,9 +3183,6 @@ F:HealthKit.HKCategoryTypeIdentifier.Wheezing
 F:HealthKit.HKCategoryValueMenstrualFlow.None
 F:HealthKit.HKCategoryValueOvulationTestResult.EstrogenSurge
 F:HealthKit.HKCategoryValueOvulationTestResult.LuteinizingHormoneSurge
-F:HealthKit.HKCategoryValueProgesteroneTestResult.Indeterminate
-F:HealthKit.HKCategoryValueProgesteroneTestResult.Negative
-F:HealthKit.HKCategoryValueProgesteroneTestResult.Positive
 F:HealthKit.HKCategoryValueSeverity.Mild
 F:HealthKit.HKCategoryValueSeverity.Moderate
 F:HealthKit.HKCategoryValueSeverity.NotPresent
@@ -55902,7 +55899,6 @@ T:HealthKit.HKAudiogramSampleType
 T:HealthKit.HKAudiogramSensitivityPoint
 T:HealthKit.HKAudiogramSensitivityPointClampingRange
 T:HealthKit.HKAudiogramSensitivityTest
-T:HealthKit.HKCategoryValueProgesteroneTestResult
 T:HealthKit.HKCategoryValueSeverity
 T:HealthKit.HKCategoryValueSleepAnalysisAsleep
 T:HealthKit.HKCategoryValueVaginalBleeding

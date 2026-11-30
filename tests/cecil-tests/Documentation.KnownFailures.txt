@@ -2311,8 +2311,6 @@ F:Foundation.NSUrlSessionWebSocketCloseCode.UnsupportedData
 F:Foundation.NSUrlSessionWebSocketMessageType.Data
 F:Foundation.NSUrlSessionWebSocketMessageType.String
 F:Foundation.NSXpcConnectionOptions.Privileged
-F:FSKit.FSSeekRegion.Data
-F:FSKit.FSSeekRegion.Hole
 F:FSKit.FSSetXattrPolicy.AlwaysSet
 F:FSKit.FSSetXattrPolicy.Delete
 F:FSKit.FSSetXattrPolicy.MustCreate
@@ -54960,7 +54958,6 @@ T:FSKit.FSReadSymlinkResult
 T:FSKit.FSRemoveItemResult
 T:FSKit.FSRenameItemResult
 T:FSKit.FSResource
-T:FSKit.FSSeekRegion
 T:FSKit.FSSeekRegionResult
 T:FSKit.FSSetAttributesResult
 T:FSKit.FSSetXattrPolicy

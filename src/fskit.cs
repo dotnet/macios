@@ -1651,13 +1651,16 @@ namespace FSKit {
 		Revoke,
 	}
 
+	/// <summary>Enumerates the kinds of regions a seek operation can look for in a file.</summary>
 #if !STABLE_FSKIT
 	[Experimental ("APL0002")]
 #endif
 	[Mac (27, 0)]
 	[Native]
 	public enum FSSeekRegion : ulong {
+		/// <summary>A hole, which is a range that isn't allocated.</summary>
 		Hole = 1,
+		/// <summary>A range that contains data.</summary>
 		Data = 2,
 	}
 

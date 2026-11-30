@@ -3245,8 +3245,6 @@ F:HealthKit.HKQuantityTypeIdentifier.WaterTemperature
 F:HealthKit.HKQuantityTypeIdentifier.WorkoutEffortScore
 F:HealthKit.HKStatisticsOptions.Duration
 F:HealthKit.HKStatisticsOptions.MostRecent
-F:HealthKit.HKUserAnnotatedMedicationPredicateKeyPath.HasSchedule
-F:HealthKit.HKUserAnnotatedMedicationPredicateKeyPath.IsArchived
 F:HealthKit.HKUserMotionContext.Active
 F:HealthKit.HKUserMotionContext.NotSet
 F:HealthKit.HKUserMotionContext.Stationary
@@ -55785,7 +55783,6 @@ T:HealthKit.HKSourceRevisionInfo
 T:HealthKit.HKStateOfMind
 T:HealthKit.HKStateOfMindType
 T:HealthKit.HKUserAnnotatedMedication
-T:HealthKit.HKUserAnnotatedMedicationPredicateKeyPath
 T:HealthKit.HKUserAnnotatedMedicationQuery
 T:HealthKit.HKUserAnnotatedMedicationQueryCallback
 T:HealthKit.HKUserAnnotatedMedicationType

@@ -6640,11 +6640,14 @@ namespace HealthKit {
 		HKMedicationConcept Medication { get; }
 	}
 
+	/// <summary>Enumerates the key paths that can be used in predicates for user-annotated medications.</summary>
 	[MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum HKUserAnnotatedMedicationPredicateKeyPath {
+		/// <summary>The key path for whether the medication is archived.</summary>
 		[Field ("HKUserAnnotatedMedicationPredicateKeyPathIsArchived")]
 		IsArchived,
 
+		/// <summary>The key path for whether the medication has a schedule.</summary>
 		[Field ("HKUserAnnotatedMedicationPredicateKeyPathHasSchedule")]
 		HasSchedule,
 	}

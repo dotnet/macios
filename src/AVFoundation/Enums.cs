@@ -2177,14 +2177,21 @@ namespace AVFoundation {
 		ExposureModeChanged = 1uL << 2,
 	}
 
+	/// <summary>Enumerates the audio rendering modes of an audio session.</summary>
 	[TV (17, 2), Mac (14, 2), iOS (17, 2), MacCatalyst (17, 2)]
 	[Native]
 	public enum AVAudioSessionRenderingMode : long {
+		/// <summary>Rendering mode isn't applicable.</summary>
 		NotApplicable = 0,
+		/// <summary>Mono or stereo audio.</summary>
 		MonoStereo = 1,
+		/// <summary>Surround audio.</summary>
 		Surround = 2,
+		/// <summary>Spatial audio.</summary>
 		SpatialAudio = 3,
+		/// <summary>Dolby Audio.</summary>
 		DolbyAudio = 4,
+		/// <summary>Dolby Atmos.</summary>
 		DolbyAtmos = 5,
 	}
 

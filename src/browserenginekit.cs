@@ -382,10 +382,13 @@ namespace BrowserEngineKit {
 
 	interface IBETextInputDelegate { }
 
+	/// <summary>Enumerates the states of a key press.</summary>
 	[TV (17, 4), NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum BEKeyPressState : long {
+		/// <summary>The key is pressed down.</summary>
 		Down = 1,
+		/// <summary>The key is released.</summary>
 		Up = 2,
 	}
 

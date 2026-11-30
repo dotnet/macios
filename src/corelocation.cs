@@ -2091,11 +2091,15 @@ namespace CoreLocation {
 		bool AuthorizationRequestInProgress { get; }
 	}
 
+	/// <summary>Enumerates the location authorization an app needs for a service session.</summary>
 	[Native]
 	[TV (18, 0), Mac (26, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	public enum CLServiceSessionAuthorizationRequirement : long {
+		/// <summary>No location authorization is needed.</summary>
 		None = 0,
+		/// <summary>The app needs authorization to use location when it's in use.</summary>
 		WhenInUse = 1,
+		/// <summary>The app needs authorization to always use location.</summary>
 		[NoTV, NoMac]
 		Always = 2,
 	}

@@ -3740,13 +3740,19 @@ namespace UIKit {
 		GeometryRequestDenied,
 	}
 
+	/// <summary>Enumerates the scales of a symbol image.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIImageSymbolScale : long {
+		/// <summary>The default scale.</summary>
 		Default = -1,
+		/// <summary>The scale isn't specified.</summary>
 		Unspecified = 0,
+		/// <summary>A small scale.</summary>
 		Small = 1,
+		/// <summary>A medium scale.</summary>
 		Medium,
+		/// <summary>A large scale.</summary>
 		Large,
 	}
 

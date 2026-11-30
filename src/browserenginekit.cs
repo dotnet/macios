@@ -989,15 +989,22 @@ namespace BrowserEngineKit {
 		NativeHandle Constructor (BEKeyEntry keyEntry);
 	}
 
+	/// <summary>Enumerates the information to include in a text document request.</summary>
 	[Flags]
 	[TV (17, 4), NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum BETextDocumentRequestOptions : long {
+		/// <summary>No information.</summary>
 		None = 0x0,
+		/// <summary>The text.</summary>
 		Text = 1L << 0,
+		/// <summary>The text with its attributes.</summary>
 		AttributedText = 1L << 1,
+		/// <summary>The rectangles of the text.</summary>
 		TextRects = 1L << 2,
+		/// <summary>The rectangles of the marked text.</summary>
 		MarkedTextRects = 1L << 5,
+		/// <summary>The ranges of text that were autocorrected.</summary>
 		AutocorrectedRanges = 1L << 7,
 	}
 

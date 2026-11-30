@@ -345,13 +345,15 @@ namespace Vision {
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to track objects.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum VNTrackObjectRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
+		/// <summary>Revision 2 of the request.</summary>
 		[MacCatalyst (13, 1)]
 		Two = 2,
 	}

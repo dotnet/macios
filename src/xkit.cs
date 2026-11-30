@@ -5448,6 +5448,7 @@ namespace UIKit {
 		InteractiveStreaming,
 	}
 
+	/// <summary>Enumerates the reasons Writing Tools replaces text.</summary>
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
 	[Native]
 #if MONOMAC
@@ -5456,12 +5457,17 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorTextReplacementReason : long
 #endif
 	{
+		/// <summary>The text is replaced while the user is interacting with Writing Tools.</summary>
 		Interactive,
+		/// <summary>The text is replaced without user interaction.</summary>
 		Noninteractive,
+		/// <summary>The user accepted the replacement.</summary>
 		[MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 		Accepted = 2,
+		/// <summary>The user rejected the replacement.</summary>
 		[MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 		Rejected = 3,
+		/// <summary>The replacement is temporary, such as while the user previews a suggestion.</summary>
 		[MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 		Temporary = 4,
 	}

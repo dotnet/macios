@@ -1487,11 +1487,15 @@ namespace CoreMotion {
 		NSDate StartDate { get; }
 	}
 
+	/// <summary>Enumerates whether a device is submerged in water.</summary>
 	[iOS (16, 0), NoMacCatalyst, NoTV]
 	[Native]
 	public enum CMWaterSubmersionState : long {
+		/// <summary>It isn't known whether the device is submerged.</summary>
 		Unknown = 0,
+		/// <summary>The device isn't submerged.</summary>
 		NotSubmerged,
+		/// <summary>The device is submerged.</summary>
 		Submerged,
 	}
 

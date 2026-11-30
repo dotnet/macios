@@ -2073,9 +2073,6 @@ F:CoreML.MLUpdateProgressEvent.MiniBatchEnd
 F:CoreML.MLUpdateProgressEvent.TrainingBegin
 F:CoreMotion.CMError.NilData
 F:CoreMotion.CMError.Size
-F:CoreMotion.CMWaterSubmersionState.NotSubmerged
-F:CoreMotion.CMWaterSubmersionState.Submerged
-F:CoreMotion.CMWaterSubmersionState.Unknown
 F:CoreNFC.NFCFeliCaEncryptionId.Aes
 F:CoreNFC.NFCFeliCaEncryptionId.Des
 F:CoreNFC.NFCFeliCaPollingRequestCode.CommunicationPerformance
@@ -54142,7 +54139,6 @@ T:CoreMotion.CMTremorResult
 T:CoreMotion.CMWaterSubmersionEvent
 T:CoreMotion.CMWaterSubmersionManager
 T:CoreMotion.CMWaterSubmersionMeasurement
-T:CoreMotion.CMWaterSubmersionState
 T:CoreMotion.CMWaterTemperature
 T:CoreNFC.NFCFeliCaEncryptionId
 T:CoreNFC.NFCFeliCaPollingCompletionHandler

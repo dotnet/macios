@@ -2496,13 +2496,19 @@ namespace AVFoundation {
 		DefaultPolicy = None,
 	}
 
+	/// <summary>Enumerates the types of marker produced during speech synthesis.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum AVSpeechSynthesisMarkerMark : long {
+		/// <summary>A marker for a phoneme.</summary>
 		Phoneme,
+		/// <summary>A marker for a word.</summary>
 		Word,
+		/// <summary>A marker for a sentence.</summary>
 		Sentence,
+		/// <summary>A marker for a paragraph.</summary>
 		Paragraph,
+		/// <summary>A marker for a bookmark.</summary>
 		Bookmark,
 	}
 

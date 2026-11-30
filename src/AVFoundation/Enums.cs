@@ -2317,12 +2317,17 @@ namespace AVFoundation {
 		Bookmark,
 	}
 
+	/// <summary>Enumerates how much other audio is reduced while voice processing is active.</summary>
 	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum AVAudioVoiceProcessingOtherAudioDuckingLevel : long {
+		/// <summary>Use the system's default ducking level.</summary>
 		Default = 0,
+		/// <summary>Apply the minimum amount of ducking.</summary>
 		Min = 10,
+		/// <summary>Apply a moderate amount of ducking.</summary>
 		Mid = 20,
+		/// <summary>Apply the maximum amount of ducking.</summary>
 		Max = 30,
 	}
 

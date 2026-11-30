@@ -436,14 +436,18 @@ namespace VideoToolbox {
 		Average,
 	}
 
+	/// <summary>Enumerates how HDR metadata is inserted into encoded video.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	public enum HdrMetadataInsertionMode {
+		/// <summary>Don't insert HDR metadata.</summary>
 		[Field ("kVTHDRMetadataInsertionMode_None")]
 		None,
+		/// <summary>Insert HDR metadata automatically, if needed.</summary>
 		[Field ("kVTHDRMetadataInsertionMode_Auto")]
 		Auto,
 
+		/// <summary>Request that the standard dynamic range (SDR) of the content is preserved.</summary>
 		[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("kVTHDRMetadataInsertionMode_RequestSDRRangePreservation")]
 		RequestSdrRangePreservation,

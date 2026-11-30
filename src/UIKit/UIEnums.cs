@@ -4396,11 +4396,14 @@ namespace UIKit {
 		Cell,
 	}
 
+	/// <summary>Enumerates where a cell accessory is placed.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum UICellAccessoryPlacement : long {
+		/// <summary>The accessory is placed at the leading edge of the cell.</summary>
 		Leading,
+		/// <summary>The accessory is placed at the trailing edge of the cell.</summary>
 		Trailing,
 	}
 

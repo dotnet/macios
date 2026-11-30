@@ -816,13 +816,18 @@ namespace HealthKit {
 		Unnecessary,
 	}
 
+	/// <summary>Enumerates the values for appetite changes.</summary>
 	[iOS (13, 6)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKCategoryValueAppetiteChanges : long {
+		/// <summary>No change was specified.</summary>
 		Unspecified = 0,
+		/// <summary>The appetite didn't change.</summary>
 		NoChange,
+		/// <summary>The appetite decreased.</summary>
 		Decreased,
+		/// <summary>The appetite increased.</summary>
 		Increased,
 	}
 

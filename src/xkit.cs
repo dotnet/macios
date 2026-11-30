@@ -5429,6 +5429,7 @@ namespace UIKit {
 		UndoRedo,
 	}
 
+	/// <summary>Enumerates the states of a Writing Tools coordinator.</summary>
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
 	[Native]
 #if MONOMAC
@@ -5437,9 +5438,13 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorState : long
 #endif
 	{
+		/// <summary>Writing Tools isn't active.</summary>
 		Inactive,
+		/// <summary>Writing Tools is working on the text, and the user can't interact with it.</summary>
 		Noninteractive,
+		/// <summary>Writing Tools is waiting for the user to interact with the text.</summary>
 		InteractiveResting,
+		/// <summary>Writing Tools is streaming changes into the text while the user can interact with it.</summary>
 		InteractiveStreaming,
 	}
 

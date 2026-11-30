@@ -27843,11 +27843,14 @@ namespace AVFoundation {
 		LoadedTimeRangesChanged,
 	}
 
+	/// <summary>Enumerates the reasons spatial capture may be uncomfortable to view.</summary>
 	[MacCatalyst (18, 0), TV (18, 0), Mac (15, 0), iOS (18, 0)]
 	enum AVSpatialCaptureDiscomfortReason {
+		/// <summary>There isn't enough light in the scene.</summary>
 		[Field ("AVSpatialCaptureDiscomfortReasonNotEnoughLight")]
 		NotEnoughLight,
 
+		/// <summary>The subject is too close to the camera.</summary>
 		[Field ("AVSpatialCaptureDiscomfortReasonSubjectTooClose")]
 		SubjectTooClose,
 	}

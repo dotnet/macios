@@ -884,8 +884,6 @@ F:AVFoundation.AVMetadataObjectType.MicroQRCode
 F:AVFoundation.AVMetadataObjectType.SalientObject
 F:AVFoundation.AVSampleCursorAudioDependencyInfo.IsIndependentlyDecodable
 F:AVFoundation.AVSampleCursorAudioDependencyInfo.PacketRefreshCount
-F:AVFoundation.AVSpatialCaptureDiscomfortReason.NotEnoughLight
-F:AVFoundation.AVSpatialCaptureDiscomfortReason.SubjectTooClose
 F:AVFoundation.AVSpeechSynthesisMarkerMark.Bookmark
 F:AVFoundation.AVSpeechSynthesisMarkerMark.Paragraph
 F:AVFoundation.AVSpeechSynthesisMarkerMark.Phoneme
@@ -54084,7 +54082,6 @@ T:AVFoundation.AVSampleBufferVideoRendererLoadVideoPerformanceMetricsCallback
 T:AVFoundation.AVSampleCursor
 T:AVFoundation.AVSampleCursorAudioDependencyInfo
 T:AVFoundation.AVSemanticSegmentationMatte
-T:AVFoundation.AVSpatialCaptureDiscomfortReason
 T:AVFoundation.AVSpatialVideoConfiguration
 T:AVFoundation.AVSpeechSynthesisMarker
 T:AVFoundation.AVSpeechSynthesisMarkerMark

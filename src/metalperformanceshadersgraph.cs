@@ -2422,12 +2422,17 @@ namespace MetalPerformanceShadersGraph {
 		Unitary,
 	}
 
+	/// <summary>Enumerates how the coordinates of a box are specified in non-maximum suppression.</summary>
 	[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum MPSGraphNonMaximumSuppressionCoordinateMode : ulong {
+		/// <summary>The box is given by two opposite corners, with the height coordinate first.</summary>
 		CornersHeightFirst = 0,
+		/// <summary>The box is given by two opposite corners, with the width coordinate first.</summary>
 		CornersWidthFirst = 1,
+		/// <summary>The box is given by its center and size, with the height first.</summary>
 		CentersHeightFirst = 2,
+		/// <summary>The box is given by its center and size, with the width first.</summary>
 		CentersWidthFirst = 3,
 	}
 

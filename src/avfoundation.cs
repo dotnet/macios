@@ -20185,24 +20185,30 @@ namespace AVFoundation {
 		NSString RateDidChangeOriginatingParticipant { get; }
 	}
 
+	/// <summary>Enumerates the reasons a player is waiting.</summary>
 	[MacCatalyst (14, 5)]
 	enum AVPlayerWaitingReason {
+		/// <summary>The player is waiting to minimize stalls.</summary>
 		[MacCatalyst (15, 0)]
 		[Field ("AVPlayerWaitingToMinimizeStallsReason")]
 		WaitingToMinimizeStalls,
 
+		/// <summary>The player is evaluating the buffering rate.</summary>
 		[MacCatalyst (15, 0)]
 		[Field ("AVPlayerWaitingWhileEvaluatingBufferingRateReason")]
 		WaitingWhileEvaluatingBufferingRate,
 
+		/// <summary>The player has no item to play.</summary>
 		[MacCatalyst (15, 0)]
 		[Field ("AVPlayerWaitingWithNoItemToPlayReason")]
 		WaitingWithNoItemToPlay,
 
+		/// <summary>The player is waiting during an interstitial event.</summary>
 		[iOS (14, 5), TV (14, 5), MacCatalyst (14, 5)]
 		[Field ("AVPlayerWaitingDuringInterstitialEventReason")]
 		WaitingDuringInterstitialEvent,
 
+		/// <summary>The player is waiting for coordinated playback.</summary>
 		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 		[Field ("AVPlayerWaitingForCoordinatedPlaybackReason")]
 		WaitingForCoordinatedPlayback,

@@ -882,11 +882,6 @@ F:AVFoundation.AVMetadataObjectType.HumanFullBody
 F:AVFoundation.AVMetadataObjectType.MicroPdf417Code
 F:AVFoundation.AVMetadataObjectType.MicroQRCode
 F:AVFoundation.AVMetadataObjectType.SalientObject
-F:AVFoundation.AVPlayerWaitingReason.WaitingDuringInterstitialEvent
-F:AVFoundation.AVPlayerWaitingReason.WaitingForCoordinatedPlayback
-F:AVFoundation.AVPlayerWaitingReason.WaitingToMinimizeStalls
-F:AVFoundation.AVPlayerWaitingReason.WaitingWhileEvaluatingBufferingRate
-F:AVFoundation.AVPlayerWaitingReason.WaitingWithNoItemToPlay
 F:AVFoundation.AVProVideoStorageBusyReason.AdjustingCapacity
 F:AVFoundation.AVProVideoStorageBusyReason.Capturing
 F:AVFoundation.AVProVideoStorageBusyReason.Replenishing
@@ -54078,7 +54073,6 @@ T:AVFoundation.AVPlayerMediaSelectionCriteria
 T:AVFoundation.AVPlayerPlaybackCoordinator
 T:AVFoundation.AVPlayerVideoOutput
 T:AVFoundation.AVPlayerVideoOutputConfiguration
-T:AVFoundation.AVPlayerWaitingReason
 T:AVFoundation.AVPortraitEffectsMatte
 T:AVFoundation.AVProVideoStorage
 T:AVFoundation.AVProVideoStorageBusyReason

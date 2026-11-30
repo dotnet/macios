@@ -4030,8 +4030,6 @@ F:MetalPerformanceShaders.MPSDimensionSlice.Start
 F:MetalPerformanceShaders.MPSImageFeatureChannelFormat.Reserved0
 F:MetalPerformanceShaders.MPSMatrixOffset.ColumnOffset
 F:MetalPerformanceShaders.MPSMatrixOffset.RowOffset
-F:MetalPerformanceShaders.MPSTemporalWeighting.Average
-F:MetalPerformanceShaders.MPSTemporalWeighting.ExponentialMovingAverage
 F:MetalPerformanceShadersGraph.MPSGraphDeploymentPlatform.iOS
 F:MetalPerformanceShadersGraph.MPSGraphDeploymentPlatform.macOS
 F:MetalPerformanceShadersGraph.MPSGraphDeploymentPlatform.tvOS
@@ -56254,7 +56252,6 @@ T:MetalPerformanceShaders.MPSSvfgDenoiser
 T:MetalPerformanceShaders.MPSSvgf
 T:MetalPerformanceShaders.MPSSvgfDefaultTextureAllocator
 T:MetalPerformanceShaders.MPSTemporalAA
-T:MetalPerformanceShaders.MPSTemporalWeighting
 T:MetalPerformanceShaders.MPSTemporaryNDArray
 T:MetalPerformanceShaders.MPSTransformType
 T:MetalPerformanceShaders.MPSTriangleAccelerationStructure

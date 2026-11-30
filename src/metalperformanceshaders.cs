@@ -16650,10 +16650,13 @@ namespace MetalPerformanceShaders {
 		Ohwi = 0,
 	}
 
+	/// <summary>Enumerates how samples are weighted over time when denoising.</summary>
 	[MacCatalyst (13, 0)]
 	[Native]
 	public enum MPSTemporalWeighting : ulong {
+		/// <summary>Samples are averaged equally.</summary>
 		Average = 0,
+		/// <summary>Samples are averaged with an exponential moving average, so recent samples have more weight.</summary>
 		ExponentialMovingAverage = 1,
 	}
 

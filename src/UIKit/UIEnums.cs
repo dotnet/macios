@@ -4817,12 +4817,16 @@ namespace UIKit {
 		Justified,
 	}
 
+	/// <summary>Enumerates the interaction states of a page control.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum UIPageControlInteractionState : long {
+		/// <summary>The user isn't interacting with the control.</summary>
 		None = 0,
+		/// <summary>The user is tapping to move between pages.</summary>
 		Discrete = 1,
+		/// <summary>The user is dragging to move between pages.</summary>
 		Continuous = 2,
 	}
 

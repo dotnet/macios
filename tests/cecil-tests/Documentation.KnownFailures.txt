@@ -6070,9 +6070,6 @@ F:UIKit.UILayoutPriority.DragThatCanResizeScene
 F:UIKit.UILayoutPriority.SceneSizeStayPut
 F:UIKit.UIModalPresentationStyle.Automatic
 F:UIKit.UINavigationItemLargeTitleDisplayMode.Inline
-F:UIKit.UIPageControlInteractionState.Continuous
-F:UIKit.UIPageControlInteractionState.Discrete
-F:UIKit.UIPageControlInteractionState.None
 F:UIKit.UIPasteboardDetectionPattern.CalendarEvent
 F:UIKit.UIPasteboardDetectionPattern.EmailAddress
 F:UIKit.UIPasteboardDetectionPattern.FlightNumber
@@ -58205,7 +58202,6 @@ T:UIKit.UIOpenUrlContext
 T:UIKit.UIOverlayArrangement
 T:UIKit.UIOverlayArrangementViewProperties
 T:UIKit.UIPageControl
-T:UIKit.UIPageControlInteractionState
 T:UIKit.UIPageControlProgress
 T:UIKit.UIPageControlTimerProgress
 T:UIKit.UIPageViewController

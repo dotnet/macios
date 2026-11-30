@@ -740,10 +740,13 @@ namespace AuthenticationServices {
 		LikelyReal,
 	}
 
+	/// <summary>Enumerates whether large blob support is required for a credential.</summary>
 	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum ASAuthorizationPublicKeyCredentialLargeBlobSupportRequirement : long {
+		/// <summary>Large blob support is required.</summary>
 		Required,
+		/// <summary>Large blob support is preferred, but not required.</summary>
 		Preferred,
 	}
 

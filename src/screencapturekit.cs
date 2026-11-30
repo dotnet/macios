@@ -255,11 +255,14 @@ namespace ScreenCaptureKit {
 		CaptureHdrRecordingPreservedSdrHdr10,
 	}
 
+	/// <summary>Enumerates the modes of the recording editor.</summary>
 	[UnsupportedSimulator ("tvos")]
 	[NoiOS, NoMac, NoMacCatalyst, TV (27, 0)]
 	[Native]
 	public enum SCRecordingEditorMode : long {
+		/// <summary>The recording is shown in a preview.</summary>
 		Preview,
+		/// <summary>The recording is shown in a way that lets the user share it.</summary>
 		Share,
 	}
 

@@ -49,41 +49,54 @@ namespace AutomaticAssessmentConfiguration {
 		Guest = 2,
 	}
 
+	/// <summary>Enumerates the items of the Apple menu.</summary>
 	[NoiOS, MacCatalyst (27, 0), Mac (27, 0)]
 	enum AEAppleMenuItem {
+		/// <summary>The About This Mac item.</summary>
 		[Field ("AEAppleMenuItemAboutThisMac")]
 		AboutThisMac,
 
+		/// <summary>The App Store item.</summary>
 		[Field ("AEAppleMenuItemAppStore")]
 		AppStore,
 
+		/// <summary>The Force Quit item.</summary>
 		[Field ("AEAppleMenuItemForceQuit")]
 		ForceQuit,
 
+		/// <summary>The Location item.</summary>
 		[Field ("AEAppleMenuItemLocation")]
 		Location,
 
+		/// <summary>The Lock Screen item.</summary>
 		[Field ("AEAppleMenuItemLockScreen")]
 		LockScreen,
 
+		/// <summary>The Log Out item.</summary>
 		[Field ("AEAppleMenuItemLogout")]
 		Logout,
 
+		/// <summary>The Recent Items item.</summary>
 		[Field ("AEAppleMenuItemRecent")]
 		Recent,
 
+		/// <summary>The Restart item.</summary>
 		[Field ("AEAppleMenuItemRestart")]
 		Restart,
 
+		/// <summary>The Shut Down item.</summary>
 		[Field ("AEAppleMenuItemShutDown")]
 		ShutDown,
 
+		/// <summary>The Sleep item.</summary>
 		[Field ("AEAppleMenuItemSleep")]
 		Sleep,
 
+		/// <summary>The System Information item.</summary>
 		[Field ("AEAppleMenuItemSystemInformation")]
 		SystemInformation,
 
+		/// <summary>The System Settings item.</summary>
 		[Field ("AEAppleMenuItemSystemSettings")]
 		SystemSettings,
 	}

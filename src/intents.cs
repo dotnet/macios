@@ -2649,12 +2649,16 @@ namespace Intents {
 		Playlist,
 	}
 
+	/// <summary>Enumerates the ways a media request can refer to media.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INMediaReference : long {
+		/// <summary>The reference is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The media that's currently playing.</summary>
 		CurrentlyPlaying,
+		/// <summary>The user's own media.</summary>
 		[TV (14, 5), iOS (14, 5)]
 		[MacCatalyst (14, 5)]
 		My,

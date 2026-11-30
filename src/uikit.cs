@@ -38467,14 +38467,21 @@ namespace UIKit {
 		HighlightPicker,
 	}
 
+	/// <summary>Enumerates the sizes of a component of a text formatting view controller.</summary>
 	[NoTV, NoMacCatalyst, iOS (18, 0)]
 	[Native]
 	public enum UITextFormattingViewControllerComponentSize : long {
+		/// <summary>The system picks the size.</summary>
 		Automatic = 0,
+		/// <summary>A mini component.</summary>
 		Mini = 1,
+		/// <summary>A small component.</summary>
 		Small = 2,
+		/// <summary>A regular component.</summary>
 		Regular = 3,
+		/// <summary>A large component.</summary>
 		Large = 4,
+		/// <summary>An extra large component.</summary>
 		ExtraLarge = 5,
 	}
 

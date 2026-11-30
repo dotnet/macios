@@ -6084,12 +6084,6 @@ F:UIKit.UISplitViewControllerDisplayMode.TwoDisplaceSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoOverSecondary
 F:UIKit.UIStatusBarStyle.DarkContent
 F:UIKit.UITableViewStyle.InsetGrouped
-F:UIKit.UITextFormattingViewControllerComponentSize.Automatic
-F:UIKit.UITextFormattingViewControllerComponentSize.ExtraLarge
-F:UIKit.UITextFormattingViewControllerComponentSize.Large
-F:UIKit.UITextFormattingViewControllerComponentSize.Mini
-F:UIKit.UITextFormattingViewControllerComponentSize.Regular
-F:UIKit.UITextFormattingViewControllerComponentSize.Small
 F:UIKit.UITextFormattingViewControllerHighlight.Blue
 F:UIKit.UITextFormattingViewControllerHighlight.Default
 F:UIKit.UITextFormattingViewControllerHighlight.Mint
@@ -58206,7 +58200,6 @@ T:UIKit.UITextFormattingViewController
 T:UIKit.UITextFormattingViewControllerChangeValue
 T:UIKit.UITextFormattingViewControllerComponent
 T:UIKit.UITextFormattingViewControllerComponentGroup
-T:UIKit.UITextFormattingViewControllerComponentSize
 T:UIKit.UITextFormattingViewControllerConfiguration
 T:UIKit.UITextFormattingViewControllerFormattingDescriptor
 T:UIKit.UITextFormattingViewControllerFormattingStyle

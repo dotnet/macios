@@ -205,7 +205,6 @@ F:AppKit.NSTextContentType.Sublocality
 F:AppKit.NSTextContentType.TelephoneNumber
 F:AppKit.NSTextContentType.Url
 F:AppKit.NSTextContentType.Username
-F:AppKit.NSTextHighlightStyle.Default
 F:AppKit.NSTextInputTraitType.Default
 F:AppKit.NSTextInputTraitType.No
 F:AppKit.NSTextInputTraitType.Yes
@@ -52466,7 +52465,6 @@ T:AppKit.NSTextFieldTextCheckingResults
 T:AppKit.NSTextFinder
 T:AppKit.NSTextFinderMatchingType
 T:AppKit.NSTextFinderSupport
-T:AppKit.NSTextHighlightStyle
 T:AppKit.NSTextInputContext
 T:AppKit.NSTextInputTraitType
 T:AppKit.NSTextInsertionIndicator

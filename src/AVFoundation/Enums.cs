@@ -1879,10 +1879,13 @@ namespace AVFoundation {
 		AmbienceBed = 3,
 	}
 
+	/// <summary>Enumerates how a point source is rendered when it's inside the listener's head.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudio3DMixingPointSourceInHeadMode : long {
+		/// <summary>The source is rendered as a single mono signal.</summary>
 		Mono = 0,
+		/// <summary>The source bypasses spatialization and is rendered as is.</summary>
 		Bypass = 1,
 	}
 

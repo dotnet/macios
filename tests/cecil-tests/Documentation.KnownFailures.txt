@@ -795,8 +795,6 @@ F:AVFoundation.AVAssetExportSessionPreset.MvHevc1440x1440
 F:AVFoundation.AVAssetExportSessionPreset.MvHevc4320x4320
 F:AVFoundation.AVAssetExportSessionPreset.MvHevc7680x7680
 F:AVFoundation.AVAssetExportSessionPreset.MvHevc960x960
-F:AVFoundation.AVAudio3DMixingPointSourceInHeadMode.Bypass
-F:AVFoundation.AVAudio3DMixingPointSourceInHeadMode.Mono
 F:AVFoundation.AVAudio3DMixingRenderingAlgorithm.Auto
 F:AVFoundation.AVAudio3DMixingRenderingAlgorithm.HrtfHQ
 F:AVFoundation.AVAudio3DMixingSourceMode.AmbienceBed
@@ -54134,7 +54132,6 @@ T:AVFoundation.AVAssetWritingPlannerProgress
 T:AVFoundation.AVAssetWritingPlannerSegmentCallback
 T:AVFoundation.AVAsynchronousCIImageFilteringRequest
 T:AVFoundation.AVAsynchronousVideoCompositionRequest
-T:AVFoundation.AVAudio3DMixingPointSourceInHeadMode
 T:AVFoundation.AVAudio3DMixingSourceMode
 T:AVFoundation.AVAudioApplication
 T:AVFoundation.AVAudioApplicationMicrophoneInjectionPermission

@@ -2131,11 +2131,14 @@ namespace AVFoundation {
 		Right = 4,
 	}
 
+	/// <summary>Enumerates the writing modes of a caption region.</summary>
 	[iOS (18, 0), MacCatalyst (18, 0)]
 	[NoTV]
 	[Native]
 	public enum AVCaptionRegionWritingMode : long {
+		/// <summary>Text flows from left to right, and lines flow from top to bottom.</summary>
 		LeftToRightAndTopToBottom = 0,
+		/// <summary>Text flows from top to bottom, and lines flow from right to left.</summary>
 		TopToBottomAndRightToLeft = 2,
 	}
 

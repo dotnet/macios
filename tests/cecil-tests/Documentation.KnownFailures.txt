@@ -1797,13 +1797,6 @@ F:CoreGraphics.RMatrix3.M23
 F:CoreGraphics.RMatrix3.M31
 F:CoreGraphics.RMatrix3.M32
 F:CoreGraphics.RMatrix3.M33
-F:CoreHaptics.CHHapticEngineStoppedReason.ApplicationSuspended
-F:CoreHaptics.CHHapticEngineStoppedReason.AudioSessionInterrupt
-F:CoreHaptics.CHHapticEngineStoppedReason.EngineDestroyed
-F:CoreHaptics.CHHapticEngineStoppedReason.GameControllerDisconnect
-F:CoreHaptics.CHHapticEngineStoppedReason.IdleTimeout
-F:CoreHaptics.CHHapticEngineStoppedReason.NotifyWhenFinished
-F:CoreHaptics.CHHapticEngineStoppedReason.SystemError
 F:CoreHaptics.CHHapticErrorCode.BadEventEntry
 F:CoreHaptics.CHHapticErrorCode.BadParameterEntry
 F:CoreHaptics.CHHapticErrorCode.EngineNotRunning
@@ -54072,7 +54065,6 @@ T:CoreGraphics.RMatrix3
 T:CoreHaptics.CHHapticAudioResourceDefinition
 T:CoreHaptics.CHHapticDynamicParameter
 T:CoreHaptics.CHHapticEngine
-T:CoreHaptics.CHHapticEngineStoppedReason
 T:CoreHaptics.CHHapticErrorCode
 T:CoreHaptics.CHHapticEvent
 T:CoreHaptics.CHHapticEventParameter

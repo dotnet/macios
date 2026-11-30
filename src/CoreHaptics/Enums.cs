@@ -155,22 +155,30 @@ namespace CoreHaptics {
 		LeaveEngineRunning = 2,
 	}
 
+	/// <summary>Enumerates the reasons why a haptic engine stopped.</summary>
 	[TV (14, 0)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum CHHapticEngineStoppedReason : long {
+		/// <summary>The audio session was interrupted.</summary>
 		AudioSessionInterrupt = 1,
+		/// <summary>The app was suspended.</summary>
 		ApplicationSuspended = 2,
+		/// <summary>The engine was idle for too long.</summary>
 		IdleTimeout = 3,
+		/// <summary>The engine stopped because it finished playing, as requested.</summary>
 		NotifyWhenFinished = 4,
+		/// <summary>The engine was destroyed.</summary>
 		[iOS (14, 0)]
 		[NoMac]
 		[MacCatalyst (14, 0)]
 		EngineDestroyed = 5,
+		/// <summary>The game controller disconnected.</summary>
 		[iOS (14, 0)]
 		[NoMac]
 		[MacCatalyst (14, 0)]
 		GameControllerDisconnect = 6,
+		/// <summary>A system error occurred.</summary>
 		SystemError = -1,
 	}
 }

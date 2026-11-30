@@ -2239,15 +2239,20 @@ namespace AVFoundation {
 		Locked = 3,
 	}
 
+	/// <summary>Enumerates the conditions under which a virtual device is allowed to switch its primary constituent device when switching is restricted.</summary>
 	[TV (17, 0)]
 	[MacCatalyst (15, 0)]
 	[iOS (15, 0)]
 	[Flags]
 	[Native]
 	public enum AVCapturePrimaryConstituentDeviceRestrictedSwitchingBehaviorConditions : ulong {
+		/// <summary>Don't allow switching based on any condition.</summary>
 		None = 0x0,
+		/// <summary>Allow switching when the video zoom changes.</summary>
 		VideoZoomChanged = 1uL << 0,
+		/// <summary>Allow switching when the focus mode changes.</summary>
 		FocusModeChanged = 1uL << 1,
+		/// <summary>Allow switching when the exposure mode changes.</summary>
 		ExposureModeChanged = 1uL << 2,
 	}
 

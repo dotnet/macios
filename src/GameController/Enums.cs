@@ -26,12 +26,16 @@ namespace GameController {
 		Version1 = 0x0100,
 	}
 
+	/// <summary>Enumerates the states of a touch.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum GCTouchState : long {
+		/// <summary>The touch isn't touching the surface.</summary>
 		Up,
+		/// <summary>The touch is touching the surface.</summary>
 		Down,
+		/// <summary>The touch is moving on the surface.</summary>
 		Moving,
 	}
 

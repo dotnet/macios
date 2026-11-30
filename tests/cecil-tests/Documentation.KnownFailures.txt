@@ -4529,8 +4529,6 @@ F:OSLog.OSLogMessageComponentArgumentCategory.String
 F:OSLog.OSLogMessageComponentArgumentCategory.UInt64
 F:OSLog.OSLogMessageComponentArgumentCategory.Undefined
 F:OSLog.OSLogStoreScope.CurrentProcessIdentifier
-F:PassKit.PKAddShareablePassConfigurationPrimaryAction.Add
-F:PassKit.PKAddShareablePassConfigurationPrimaryAction.Share
 F:PassKit.PKApplePayLaterAvailability.Available
 F:PassKit.PKApplePayLaterAvailability.UnavailableItemIneligible
 F:PassKit.PKApplePayLaterAvailability.UnavailableRecurringTransaction
@@ -56810,7 +56808,6 @@ T:PassKit.PKAddPaymentPassStyle
 T:PassKit.PKAddSecureElementPassConfiguration
 T:PassKit.PKAddSecureElementPassViewController
 T:PassKit.PKAddShareablePassConfiguration
-T:PassKit.PKAddShareablePassConfigurationPrimaryAction
 T:PassKit.PKApplePayLaterAvailability
 T:PassKit.PKAutomaticReloadPaymentRequest
 T:PassKit.PKAutomaticReloadPaymentSummaryItem

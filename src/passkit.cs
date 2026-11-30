@@ -2893,12 +2893,15 @@ namespace PassKit {
 		string PairedTerminalIdentifier { get; }
 	}
 
+	/// <summary>Enumerates the primary actions of a shareable pass configuration.</summary>
 	[NoTV]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum PKAddShareablePassConfigurationPrimaryAction : ulong {
+		/// <summary>The primary action is to add the pass.</summary>
 		Add,
+		/// <summary>The primary action is to share the pass.</summary>
 		Share,
 	}
 

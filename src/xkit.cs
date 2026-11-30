@@ -4413,10 +4413,13 @@ namespace UIKit {
 		Sentence,
 	}
 
+	/// <summary>Enumerates which side of a line break a text selection position is associated with.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSTextSelectionAffinity : long {
+		/// <summary>The position is associated with the end of the preceding line.</summary>
 		Upstream = 0,
+		/// <summary>The position is associated with the start of the following line.</summary>
 		Downstream = 1,
 	}
 

@@ -128,7 +128,7 @@ namespace Xamarin.MacDev.Tasks {
 		[TestCase (null)]
 		public void ExternalAssetCatalog (string? catalogPath)
 		{
-			var sourceDir = Path.Combine (Configuration.SourceRoot, "tests", "dotnet", "AppWithXCAssets", "tvos", "Resources", "Images.xcassets");
+			var sourceDir = Path.Combine (Configuration.SourceRoot, "tests", "dotnet", "AppWithXCAssets", ApplePlatform.TVOS.AsString (), "Resources", "Images.xcassets");
 			var files = Directory.GetFiles (sourceDir, "*", SearchOption.AllDirectories);
 			var imageAssets = files.Select (v => v + "|" + catalogPath + v.Substring (sourceDir.Length)).ToArray ();
 			var actool = CreateACToolTask (ApplePlatform.TVOS, Cache.CreateTemporaryDirectory (), out var _, imageAssets);

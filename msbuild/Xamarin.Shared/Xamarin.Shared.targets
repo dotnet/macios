@@ -369,6 +369,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 	<Target Name="_CleanBindingResourcePackage">
 		<RemoveDir Directories="$(BindingResourcePath);" />  
+		<Delete Files="$(BindingResourcePath).zip" />
 	</Target>
 
 	<Target Name="_CleanDebugSymbols" Condition="'$(_CanOutputAppBundle)' == 'true'" DependsOnTargets="_GenerateBundleName">

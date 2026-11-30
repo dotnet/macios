@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 using Microsoft.Build.Framework;
+using Microsoft.Build.Utilities;
 
 using Xamarin.Localization.MSBuild;
 using Xamarin.Messaging.Build.Client;
@@ -99,8 +100,29 @@ namespace Xamarin.MacDev.Tasks {
 
 		public IEnumerable<ITaskItem> GetAdditionalItemsToBeCopied ()
 		{
-			return CreateItemsForAllFilesRecursively (WorkingDirectory)
-				.Where (item => !InputExcludeDirectories.Any (directory => PathUtils.IsPathContained (directory, item.ItemSpec)));
+			if (!Directory.Exists (WorkingDirectory))
+				yield break;
+
+			foreach (var item in GetSourceFiles (WorkingDirectory))
+				yield return item;
+		}
+
+		IEnumerable<ITaskItem> GetSourceFiles (string directory)
+		{
+			var fullPath = Path.GetFullPath (directory).TrimEnd (Path.DirectorySeparatorChar);
+			var comparison = Path.DirectorySeparatorChar == '\\' ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+			if (InputExcludeDirectories.Any (excluded => !string.IsNullOrEmpty (excluded) &&
+				(string.Equals (Path.GetFullPath (excluded).TrimEnd (Path.DirectorySeparatorChar), fullPath, comparison) ||
+				PathUtils.IsPathContained (excluded, directory))))
+				yield break;
+
+			foreach (var file in Directory.EnumerateFiles (directory))
+				yield return new TaskItem (file);
+
+			foreach (var subdirectory in Directory.EnumerateDirectories (directory)) {
+				foreach (var item in GetSourceFiles (subdirectory))
+					yield return item;
+			}
 		}
 
 		public bool ShouldCopyToBuildServer (ITaskItem item) => true;

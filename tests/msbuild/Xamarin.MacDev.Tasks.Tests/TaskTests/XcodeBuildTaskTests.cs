@@ -52,8 +52,19 @@ namespace Xamarin.MacDev.Tasks {
 			var task = CreateTask<CreateXcArchive> ();
 			task.WorkingDirectory = directory;
 			task.InputExcludeDirectories = new [] { Path.Combine (directory, "obj"), Path.Combine (directory, "bin") };
-			var inputs = task.GetAdditionalItemsToBeCopied ().ToArray ();
-			Assert.That (inputs.Select (v => v.ItemSpec), Is.EquivalentTo (files.Select (v => Path.Combine (directory, v))), "Files copied to the Mac");
+			var excludedDirectory = Path.Combine (directory, "obj");
+			var originalMode = OperatingSystem.IsWindows () ? default : File.GetUnixFileMode (excludedDirectory);
+			try {
+				if (!OperatingSystem.IsWindows ())
+					File.SetUnixFileMode (excludedDirectory, UnixFileMode.None);
+				var inputs = task.GetAdditionalItemsToBeCopied ().ToArray ();
+				Assert.That (inputs.Select (v => v.ItemSpec), Is.EquivalentTo (files.Select (v => Path.Combine (directory, v))), "Files copied without entering excluded directories");
+			} finally {
+				if (!OperatingSystem.IsWindows ())
+					File.SetUnixFileMode (excludedDirectory, originalMode);
+			}
+			task.InputExcludeDirectories = new [] { directory };
+			Assert.That (task.GetAdditionalItemsToBeCopied (), Is.Empty, "Excluded source root");
 		}
 
 		[Test]

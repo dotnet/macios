@@ -210,12 +210,17 @@ namespace BrowserEngineKit {
 		NSObject WeakDelegate { get; set; }
 	}
 
+	/// <summary>Enumerates the phases of a scroll update.</summary>
 	[TV (17, 4), NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum BEScrollViewScrollUpdatePhase : long {
+		/// <summary>The scrolling began.</summary>
 		Began,
+		/// <summary>The scrolling changed.</summary>
 		Changed,
+		/// <summary>The scrolling ended.</summary>
 		Ended,
+		/// <summary>The scrolling was cancelled.</summary>
 		Cancelled,
 	}
 

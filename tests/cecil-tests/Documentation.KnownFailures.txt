@@ -1245,10 +1245,6 @@ F:BackgroundAssets.BAManagedErrorCode.AssetPackNotFound
 F:BackgroundAssets.BAManagedErrorCode.FileNotFound
 F:BrowserEngineKit.BEDirectionalTextRange.Length
 F:BrowserEngineKit.BEDirectionalTextRange.Offset
-F:BrowserEngineKit.BEScrollViewScrollUpdatePhase.Began
-F:BrowserEngineKit.BEScrollViewScrollUpdatePhase.Cancelled
-F:BrowserEngineKit.BEScrollViewScrollUpdatePhase.Changed
-F:BrowserEngineKit.BEScrollViewScrollUpdatePhase.Ended
 F:BrowserEngineKit.BESelectionFlags.None
 F:BrowserEngineKit.BESelectionFlags.PhraseBoundaryChanged
 F:BrowserEngineKit.BESelectionFlags.SelectionFlipped
@@ -53670,7 +53666,6 @@ T:BrowserEngineKit.BERenderingProcess
 T:BrowserEngineKit.BERenderingProcessCreateCallback
 T:BrowserEngineKit.BEScrollView
 T:BrowserEngineKit.BEScrollViewScrollUpdate
-T:BrowserEngineKit.BEScrollViewScrollUpdatePhase
 T:BrowserEngineKit.BESelectionFlags
 T:BrowserEngineKit.BESelectionTouchPhase
 T:BrowserEngineKit.BETextAlternatives

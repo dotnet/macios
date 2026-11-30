@@ -5201,15 +5201,19 @@ namespace UIKit {
 		Inside,
 	}
 
+	/// <summary>Enumerates the identifiers of the standard detents of a sheet.</summary>
 	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
 	public enum UISheetPresentationControllerDetentIdentifier {
+		/// <summary>The detent isn't known.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		Unknown = -1,
 
+		/// <summary>The medium detent.</summary>
 		[Field ("UISheetPresentationControllerDetentIdentifierMedium")]
 		Medium,
 
+		/// <summary>The large detent.</summary>
 		[Field ("UISheetPresentationControllerDetentIdentifierLarge")]
 		Large,
 	}

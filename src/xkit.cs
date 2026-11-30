@@ -5443,7 +5443,7 @@ namespace UIKit {
 	{
 		/// <summary>Writing Tools isn't active.</summary>
 		Inactive,
-		/// <summary>Writing Tools is making changes without user interaction.</summary>
+		/// <summary>Writing Tools handles the interaction in the system UI, not in the text view.</summary>
 		Noninteractive,
 		/// <summary>The user is interacting with Writing Tools, and it's waiting for input.</summary>
 		InteractiveResting,
@@ -5451,6 +5451,7 @@ namespace UIKit {
 		InteractiveStreaming,
 	}
 
+	/// <summary>Enumerates the reasons Writing Tools replaces text.</summary>
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
 	[Native]
 #if MONOMAC

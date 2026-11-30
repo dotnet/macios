@@ -103,11 +103,14 @@ namespace CarPlay {
 		Lists = 1uL << 1,
 	}
 
+	/// <summary>Enumerates the content styles that are available for the light and dark appearance.</summary>
 	[NoTV, NoMac]
 	[Flags]
 	[Native]
 	enum CPContentStyle : ulong {
+		/// <summary>Content for the light appearance.</summary>
 		Light = 1uL << 0,
+		/// <summary>Content for the dark appearance.</summary>
 		Dark = 1uL << 1,
 	}
 

@@ -1144,8 +1144,6 @@ F:CallKit.CXErrorCodeIncomingCallError.CallIsProtected
 F:CallKit.CXErrorCodeIncomingCallError.FilteredBySensitiveParticipants
 F:CallKit.CXErrorCodeIncomingCallError.FilteredDuringRestrictedSharingMode
 F:CallKit.CXErrorCodeRequestTransactionError.CallIsProtected
-F:CarPlay.CPContentStyle.Dark
-F:CarPlay.CPContentStyle.Light
 F:CarPlay.CPImageOverlayAlignment.Center
 F:CarPlay.CPImageOverlayAlignment.Leading
 F:CarPlay.CPImageOverlayAlignment.Trailing
@@ -54023,7 +54021,6 @@ T:CarPlay.CPContactCallButton
 T:CarPlay.CPContactDirectionsButton
 T:CarPlay.CPContactMessageButton
 T:CarPlay.CPContactTemplate
-T:CarPlay.CPContentStyle
 T:CarPlay.CPDashboardButton
 T:CarPlay.CPDashboardController
 T:CarPlay.CPImageOverlay

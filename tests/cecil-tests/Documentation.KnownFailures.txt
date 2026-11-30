@@ -1644,9 +1644,6 @@ F:CoreData.NSPersistentCloudKitContainerSchemaInitializationOptions.DryRun
 F:CoreData.NSPersistentCloudKitContainerSchemaInitializationOptions.None
 F:CoreData.NSPersistentCloudKitContainerSchemaInitializationOptions.PrintSchema
 F:CoreData.NSPersistentStoreRequestType.BatchInsert
-F:CoreFoundation.CFByteOrder.BigEndian
-F:CoreFoundation.CFByteOrder.LittleEndian
-F:CoreFoundation.CFByteOrder.Unknown
 F:CoreFoundation.CFComparisonResult.EqualTo
 F:CoreFoundation.CFComparisonResult.GreaterThan
 F:CoreFoundation.CFComparisonResult.LessThan
@@ -53838,7 +53835,6 @@ T:CoreData.NSPersistentHistoryToken
 T:CoreData.NSPersistentHistoryTransaction
 T:CoreData.NSStagedMigrationManager
 T:CoreFoundation.CFArray
-T:CoreFoundation.CFByteOrder
 T:CoreFoundation.CFComparisonResult
 T:CoreFoundation.CFStringTransform
 T:CoreFoundation.CGAffineTransformComponents

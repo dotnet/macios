@@ -292,10 +292,14 @@ namespace CoreFoundation {
 		Fault = 0x11,
 	}
 
+	/// <summary>Enumerates the byte orders.</summary>
 	[Native]
 	public enum CFByteOrder : long {
+		/// <summary>The byte order is unknown.</summary>
 		Unknown,
+		/// <summary>Little-endian byte order.</summary>
 		LittleEndian,
+		/// <summary>Big-endian byte order.</summary>
 		BigEndian,
 	}
 

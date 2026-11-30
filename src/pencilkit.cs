@@ -33,11 +33,15 @@ using CoreGraphics;
 
 namespace PencilKit {
 
+	/// <summary>Enumerates the types of eraser.</summary>
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[Native]
 	enum PKEraserType : long {
+		/// <summary>Erases whole strokes.</summary>
 		Vector,
+		/// <summary>Erases the part of the strokes that the eraser touches.</summary>
 		Bitmap,
+		/// <summary>Erases the part of the strokes that the eraser touches, using a fixed width.</summary>
 		[iOS (16, 4), MacCatalyst (16, 4)]
 		FixedWidthBitmap,
 	}

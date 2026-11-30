@@ -4403,9 +4403,6 @@ F:PdfKit.PdfAccessPermissions.LowQualityPrinting
 F:PdfKit.PdfSelectionGranularity.Character
 F:PdfKit.PdfSelectionGranularity.Line
 F:PdfKit.PdfSelectionGranularity.Word
-F:PencilKit.PKEraserType.Bitmap
-F:PencilKit.PKEraserType.FixedWidthBitmap
-F:PencilKit.PKEraserType.Vector
 F:PencilKit.PKInkType.Crayon
 F:PencilKit.PKInkType.FountainPen
 F:PencilKit.PKInkType.Marker
@@ -56582,7 +56579,6 @@ T:PencilKit.PKCanvasView
 T:PencilKit.PKConvertedBezierPoint
 T:PencilKit.PKDrawing
 T:PencilKit.PKEraserTool
-T:PencilKit.PKEraserType
 T:PencilKit.PKFloatRange
 T:PencilKit.PKInk
 T:PencilKit.PKInkingTool

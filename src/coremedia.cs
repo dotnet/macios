@@ -1417,54 +1417,69 @@ namespace CoreMedia {
 		TaggedBufferGroup = ('t' << 24) + ('b' << 16) + ('g' << 8) + 'r', // 'tbgr',
 	}
 
+	/// <summary>Enumerates the identifiers of well-known metadata items.</summary>
 	enum CMMetadataIdentifier {
+		/// <summary>The location, as an ISO 6709 string.</summary>
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataLocation_ISO6709")]
 		QuickTimeMetadataLocation_ISO6709,
 
+		/// <summary>The direction the camera is facing.</summary>
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataDirection_Facing")]
 		QuickTimeMetadataDirection_Facing,
 
+		/// <summary>The preferred affine transform to apply to the video.</summary>
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataPreferredAffineTransform")]
 		QuickTimeMetadataPreferredAffineTransform,
 
+		/// <summary>The orientation of the video.</summary>
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataVideoOrientation")]
 		QuickTimeMetadataVideoOrientation,
 
+		/// <summary>The transform of the still image of a Live Photo.</summary>
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataLivePhotoStillImageTransform")]
 		QuickTimeMetadataLivePhotoStillImageTransform,
 
+		/// <summary>The reference dimensions of the still image transform of a Live Photo.</summary>
 		[TV (13, 2), iOS (13, 2)]
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataLivePhotoStillImageTransformReferenceDimensions")]
 		QuickTimeMetadataLivePhotoStillImageTransformReferenceDimensions,
 
+		/// <summary>The identifier of a segment.</summary>
 		[MacCatalyst (18, 0), TV (18, 0), Mac (15, 0), iOS (18, 0)]
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataSegmentIdentifier")]
 		QuickTimeMetadataSegmentIdentifier,
 
+		/// <summary>The illuminance of the scene.</summary>
 		[MacCatalyst (18, 0), TV (18, 0), Mac (15, 0), iOS (18, 0)]
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataSceneIlluminance")]
 		QuickTimeMetadataSceneIlluminance,
 
+		/// <summary>The spatial audio mix.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataSpatialAudioMix")]
 		QuickTimeMetadataSpatialAudioMix,
 
+		/// <summary>The display mask rectangle of monoscopic video.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleMono")]
 		QuickTimeMetadataDisplayMaskRectangleMono,
 
+		/// <summary>The display mask rectangle of the left eye of stereoscopic video.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleStereoLeft")]
 		QuickTimeMetadataDisplayMaskRectangleStereoLeft,
 
+		/// <summary>The display mask rectangle of the right eye of stereoscopic video.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleStereoRight")]
 		QuickTimeMetadataDisplayMaskRectangleStereoRight,
 
+		/// <summary>The presentation metadata of immersive media.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataPresentationImmersiveMedia")]
 		QuickTimeMetadataPresentationImmersiveMedia,
 
+		/// <summary>ITU-T T.35 metadata for SMPTE ST 2094-50.</summary>
 		[MacCatalyst (27, 0), TV (27, 0), Mac (27, 0), iOS (27, 0)]
 		[Field ("kCMMetadataIdentifier_ITUT_T35MetadataSMPTE2094_50")]
 		ITUT_T35MetadataSMPTE2094_50,

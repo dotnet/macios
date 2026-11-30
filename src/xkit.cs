@@ -5487,17 +5487,24 @@ namespace UIKit {
 	[Native]
 #if MONOMAC
 	public enum NSWritingToolsCoordinatorTextAnimation : long
+	/// <summary>Enumerates the animations Writing Tools applies to text.</summary>
 #else
 	public enum UIWritingToolsCoordinatorTextAnimation : long
 #endif
 	{
+		/// <summary>Animates the text to show that a change is coming.</summary>
 		Anticipate,
+		/// <summary>Animates the removal of text.</summary>
 		Remove,
+		/// <summary>Animates the insertion of text.</summary>
 		Insert,
+		/// <summary>Animates the text to show that a change is coming, while Writing Tools is inactive.</summary>
 		[NoiOS, NoMacCatalyst]
 		AnticipateInactive = 8,
+		/// <summary>Animates the translation of text.</summary>
 		[NoiOS, NoMacCatalyst]
 		Translate = 9,
+		/// <summary>Animates the text to indicate a grammar issue.</summary>
 		[MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 		IndicateGrammar = 10,
 	}

@@ -37198,10 +37198,13 @@ namespace UIKit {
 		Collaborate,
 	}
 
+	/// <summary>Enumerates the sections that can be shown in an activity view controller.</summary>
 	[Native]
 	[NoTV, NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UIActivitySectionTypes : ulong {
+		/// <summary>No section.</summary>
 		None = 0,
+		/// <summary>The section with suggested people to share with.</summary>
 		PeopleSuggestions,
 	}
 

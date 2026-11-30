@@ -480,12 +480,17 @@ namespace PassKit {
 		Calculator,
 	}
 
+	/// <summary>Enumerates the display styles of a Pay Later view.</summary>
 	[NoTV, NoMac, iOS (17, 0), NoMacCatalyst]
 	[Native]
 	public enum PKPayLaterDisplayStyle : long {
+		/// <summary>The standard style.</summary>
 		Standard = 0,
+		/// <summary>A badge style.</summary>
 		Badge,
+		/// <summary>A style for the checkout page.</summary>
 		Checkout,
+		/// <summary>A style that's shown next to a price.</summary>
 		Price,
 	}
 

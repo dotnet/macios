@@ -3538,13 +3538,6 @@ F:IdentityLookup.ILMessageFilterSubAction.TransactionalPublicServices
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalReminders
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalRewards
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalWeather
-F:ImageCaptureCore.ICReturnCodeOffset.Delete
-F:ImageCaptureCore.ICReturnCodeOffset.Download
-F:ImageCaptureCore.ICReturnCodeOffset.ExFat
-F:ImageCaptureCore.ICReturnCodeOffset.Metadata
-F:ImageCaptureCore.ICReturnCodeOffset.Ptp
-F:ImageCaptureCore.ICReturnCodeOffset.System
-F:ImageCaptureCore.ICReturnCodeOffset.Thumbnail
 F:ImageCaptureCore.ICScannerBitDepth.Bits1
 F:ImageCaptureCore.ICScannerBitDepth.Bits16
 F:ImageCaptureCore.ICScannerBitDepth.Bits8
@@ -55935,7 +55928,6 @@ T:ImageCaptureCore.ICDevice
 T:ImageCaptureCore.ICDeviceBrowser
 T:ImageCaptureCore.ICDeviceCapabilities
 T:ImageCaptureCore.ICDeviceLocationDescriptions
-T:ImageCaptureCore.ICReturnCodeOffset
 T:ImageCaptureCore.ICScannerBandData
 T:ImageCaptureCore.ICScannerBitDepth
 T:ImageCaptureCore.ICScannerColorDataFormatType

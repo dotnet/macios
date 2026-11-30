@@ -48,18 +48,26 @@ namespace ImageCaptureCore {
 		Orientation8 = 8,
 	}
 
+	/// <summary>Enumerates the base values for groups of Image Capture error codes.</summary>
 #if XAMCORE_5_0
 	[Native]
 	public enum ICReturnCodeOffset : long {
 #else
 	public enum ICReturnCodeOffset {
+		/// <summary>The base value of the thumbnail error codes.</summary>
 #endif
 		Thumbnail = -21000,
+		/// <summary>The base value of the metadata error codes.</summary>
 		Metadata = -21050,
+		/// <summary>The base value of the download error codes.</summary>
 		Download = -21100,
+		/// <summary>The base value of the delete error codes.</summary>
 		Delete = -21150,
+		/// <summary>The base value of the ExFAT error codes.</summary>
 		ExFat = -21200,
+		/// <summary>The base value of the Picture Transfer Protocol (PTP) error codes.</summary>
 		Ptp = -21250,
+		/// <summary>The base value of the system error codes.</summary>
 		System = -21300,
 		/// <summary>The device error code offset.</summary>
 		Device = -21350,

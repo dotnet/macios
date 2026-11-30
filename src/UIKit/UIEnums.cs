@@ -3984,14 +3984,21 @@ namespace UIKit {
 		Console,
 	}
 
+	/// <summary>Enumerates the orthogonal scrolling behaviors of a section in a collection view layout.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UICollectionLayoutSectionOrthogonalScrollingBehavior : long {
+		/// <summary>The section doesn't scroll orthogonally.</summary>
 		None,
+		/// <summary>The section scrolls continuously.</summary>
 		Continuous,
+		/// <summary>The section scrolls continuously and settles on the leading boundary of a group.</summary>
 		ContinuousGroupLeadingBoundary,
+		/// <summary>The section scrolls one page at a time.</summary>
 		Paging,
+		/// <summary>The section scrolls one group at a time.</summary>
 		GroupPaging,
+		/// <summary>The section scrolls one group at a time and centers the group.</summary>
 		GroupPagingCentered,
 	}
 

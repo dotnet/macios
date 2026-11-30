@@ -247,12 +247,16 @@ namespace UIKit {
 		Responsive,
 	}
 
+	/// <summary>Enumerates the visibility of the display mode button of a split view controller.</summary>
 	[TV (14, 5), iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Native]
 	public enum UISplitViewControllerDisplayModeButtonVisibility : long {
+		/// <summary>The system decides when to show the button.</summary>
 		Automatic,
+		/// <summary>The button is never shown.</summary>
 		Never,
+		/// <summary>The button is always shown.</summary>
 		Always,
 	}
 

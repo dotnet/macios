@@ -5011,7 +5011,6 @@ F:Network.NWPathUnsatisfiedReason.CellularDenied
 F:Network.NWPathUnsatisfiedReason.LocalNetworkDenied
 F:Network.NWPathUnsatisfiedReason.NotAvailable
 F:Network.NWPathUnsatisfiedReason.WifiDenied
-F:NetworkExtension.NEFilterDataAttribute.HasIpHeader
 F:NetworkExtension.NEFilterManagerError.ConfigurationInternalError
 F:NetworkExtension.NEFilterManagerError.ConfigurationPermissionDenied
 F:NetworkExtension.NEFilterManagerGrade.Firewall
@@ -56775,7 +56774,6 @@ T:NetworkExtension.NEDnsOverTlsSettings
 T:NetworkExtension.NEDnsSettingsManager
 T:NetworkExtension.NEEthernetTunnelNetworkSettings
 T:NetworkExtension.NEEthernetTunnelProvider
-T:NetworkExtension.NEFilterDataAttribute
 T:NetworkExtension.NEFilterManagerGrade
 T:NetworkExtension.NEFilterPacketContext
 T:NetworkExtension.NEFilterPacketHandler

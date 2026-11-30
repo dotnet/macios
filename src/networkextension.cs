@@ -218,9 +218,11 @@ namespace NetworkExtension {
 		High,
 	}
 
+	/// <summary>Enumerates the attributes of the data read by a content filter.</summary>
 	[NoTV, NoiOS, NoMacCatalyst]
 	[Native]
 	public enum NEFilterDataAttribute : long {
+		/// <summary>The data includes the IP header.</summary>
 		HasIpHeader = 1,
 	}
 

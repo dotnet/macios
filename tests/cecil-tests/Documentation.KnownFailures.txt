@@ -4215,16 +4215,6 @@ F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Ndhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Nhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oidhw
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oihw
-F:MLCompute.MLCReductionType.All
-F:MLCompute.MLCReductionType.Any
-F:MLCompute.MLCReductionType.ArgMax
-F:MLCompute.MLCReductionType.ArgMin
-F:MLCompute.MLCReductionType.L1Norm
-F:MLCompute.MLCReductionType.Max
-F:MLCompute.MLCReductionType.Mean
-F:MLCompute.MLCReductionType.Min
-F:MLCompute.MLCReductionType.None
-F:MLCompute.MLCReductionType.Sum
 F:MLCompute.MLCRegularizationType.L1
 F:MLCompute.MLCRegularizationType.L2
 F:MLCompute.MLCRegularizationType.None
@@ -56776,7 +56766,6 @@ T:MLCompute.MLCPoolingDescriptor
 T:MLCompute.MLCPoolingLayer
 T:MLCompute.MLCPoolingTypeExtensions
 T:MLCompute.MLCReductionLayer
-T:MLCompute.MLCReductionType
 T:MLCompute.MLCReductionTypeExtensions
 T:MLCompute.MLCRegularizationType
 T:MLCompute.MLCReshapeLayer

@@ -340,25 +340,36 @@ namespace MLCompute {
 		// Count, // must be last, not available in swift
 	}
 
+	/// <summary>Enumerates the types of reduction.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum MLCReductionType {
+		/// <summary>No reduction.</summary>
 		None = 0,
+		/// <summary>The sum of the values.</summary>
 		Sum = 1,
+		/// <summary>The mean of the values.</summary>
 		Mean = 2,
+		/// <summary>The maximum of the values.</summary>
 		Max = 3,
+		/// <summary>The minimum of the values.</summary>
 		Min = 4,
+		/// <summary>The index of the maximum value.</summary>
 		ArgMax = 5,
+		/// <summary>The index of the minimum value.</summary>
 		ArgMin = 6,
+		/// <summary>The L1 norm of the values.</summary>
 		[TV (14, 5)]
 		[iOS (14, 5)]
 		[MacCatalyst (14, 5)]
 		L1Norm = 7,
+		/// <summary>True if any of the values is true.</summary>
 		[TV (14, 5)]
 		[iOS (14, 5)]
 		[MacCatalyst (14, 5)]
 		Any = 8,
+		/// <summary>True if all of the values are true.</summary>
 		[TV (14, 5)]
 		[iOS (14, 5)]
 		[MacCatalyst (14, 5)]

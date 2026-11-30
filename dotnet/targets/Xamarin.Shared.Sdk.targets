@@ -1381,6 +1381,14 @@
 			<TrimmerRootDescriptor Include="@(_TrimmerRootDescriptorFromCustomLinkerSteps)" />
 		</ItemGroup>
 
+		<ItemGroup>
+			<!-- The generated Swift code (and bridging headers) for FSKit extensions -->
+			<FileWrites Include="@(_GeneratedSwiftSource)" />
+			<FileWrites Include="@(_GeneratedSwiftSource->'%(Identity).stamp')" />
+			<FileWrites Include="@(_GeneratedSwiftSource->'%(BridgingHeader)')" Condition="'%(_GeneratedSwiftSource.BridgingHeader)' != ''" />
+			<FileWrites Include="@(_GeneratedSwiftSource->'%(BridgingHeader).stamp')" Condition="'%(_GeneratedSwiftSource.BridgingHeader)' != ''" />
+		</ItemGroup>
+
 		<ItemGroup Condition="'$(Registrar)' == 'trimmable-static'">
 			<_TypeMapAssemblies Include="$(_TypeMapOutputDirectory)/*.dll" />
 			<FileWrites Include="@(_TypeMapAssemblies)" />
@@ -2150,7 +2158,7 @@
 		DependsOnTargets="_ComputeSwiftSourceInputs"
 		Condition="'$(IsMacEnabled)' == 'true'"
 		Inputs="@(_SwiftSource);@(_SwiftBridgingHeader);@(_SwiftSourceDependency);$(_SwiftSourceInputsFile)"
-		Outputs="@(_SwiftObjectFile)"
+		Outputs="@(_SwiftObjectFile);@(_SwiftDependencyListFile)"
 		>
 		<CompileSwift
 			SessionId="$(BuildSessionId)"

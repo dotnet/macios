@@ -1631,12 +1631,16 @@ namespace AuthenticationServices {
 		Required,
 	}
 
+	/// <summary>Enumerates the transports a security key can use.</summary>
 	[iOS (15, 0), MacCatalyst (15, 0), NoTV]
 	enum ASAuthorizationSecurityKeyPublicKeyCredentialDescriptorTransport {
+		/// <summary>USB.</summary>
 		[Field ("ASAuthorizationSecurityKeyPublicKeyCredentialDescriptorTransportUSB")]
 		Usb,
+		/// <summary>NFC.</summary>
 		[Field ("ASAuthorizationSecurityKeyPublicKeyCredentialDescriptorTransportNFC")]
 		Nfc,
+		/// <summary>Bluetooth.</summary>
 		[Field ("ASAuthorizationSecurityKeyPublicKeyCredentialDescriptorTransportBluetooth")]
 		Bluetooth,
 	}

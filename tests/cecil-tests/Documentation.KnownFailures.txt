@@ -6083,9 +6083,6 @@ F:UIKit.UISplitViewControllerDisplayMode.TwoBesideSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoDisplaceSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoOverSecondary
 F:UIKit.UIStatusBarStyle.DarkContent
-F:UIKit.UITabBarControllerSidebarLayout.Automatic
-F:UIKit.UITabBarControllerSidebarLayout.Overlap
-F:UIKit.UITabBarControllerSidebarLayout.Tile
 F:UIKit.UITabBarControllerSidebarPlacement.Automatic
 F:UIKit.UITabBarControllerSidebarPlacement.Sidebar
 F:UIKit.UITabBarControllerSidebarPlacement.TabBar
@@ -58238,7 +58235,6 @@ T:UIKit.UITabBar
 T:UIKit.UITabBarAppearance
 T:UIKit.UITabBarController
 T:UIKit.UITabBarControllerSidebar
-T:UIKit.UITabBarControllerSidebarLayout
 T:UIKit.UITabBarControllerSidebarPlacement
 T:UIKit.UITabBarGetDisplayedViewControllers
 T:UIKit.UITabBarItem

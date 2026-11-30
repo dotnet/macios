@@ -37401,11 +37401,15 @@ namespace UIKit {
 		TabSidebar = 2,
 	}
 
+	/// <summary>Enumerates the layouts of the sidebar of a tab bar controller.</summary>
 	[Native]
 	[NoTV, NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UITabBarControllerSidebarLayout : long {
+		/// <summary>The system picks the layout.</summary>
 		Automatic = 0,
+		/// <summary>The sidebar overlaps the content.</summary>
 		Overlap = 1,
+		/// <summary>The sidebar is tiled next to the content.</summary>
 		Tile = 2,
 	}
 

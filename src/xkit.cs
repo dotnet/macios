@@ -5510,7 +5510,7 @@ namespace UIKit {
 		/// <summary>Animates the text to show that a change is coming, while Writing Tools is inactive.</summary>
 		[NoiOS, NoMacCatalyst]
 		AnticipateInactive = 8,
-		/// <summary>Animates the translation of text.</summary>
+		/// <summary>Animates the movement of the trailing text during a replacement animation.</summary>
 		[NoiOS, NoMacCatalyst]
 		Translate = 9,
 		/// <summary>Animates the text to indicate a grammar issue.</summary>
@@ -5518,6 +5518,7 @@ namespace UIKit {
 		IndicateGrammar = 10,
 	}
 
+	/// <summary>Enumerates the decorations Writing Tools applies to text.</summary>
 	[TV (27, 0), MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 	[Native]
 #if MONOMAC

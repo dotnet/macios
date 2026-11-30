@@ -85,9 +85,11 @@ namespace OSLog {
 		UInt64,
 	}
 
+	/// <summary>Enumerates the scopes of a log store.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	enum OSLogStoreScope : long {
+		/// <summary>The log entries of the whole system.</summary>
 #if XAMCORE_5_0
 		[NoTV, NoiOS, NoMacCatalyst]
 #endif
@@ -95,6 +97,7 @@ namespace OSLog {
 		[Obsolete ("Not available on the current platform.")]
 #endif
 		System = 0,
+		/// <summary>The log entries of the current process.</summary>
 		CurrentProcessIdentifier = 1,
 	}
 

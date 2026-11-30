@@ -3986,7 +3986,6 @@ F:ObjCRuntime.Dlfcn.Mode.Now
 F:ObjCRuntime.NativeHandle.Zero
 F:ObjCRuntime.NMath.E
 F:ObjCRuntime.NMath.PI
-F:OSLog.OSLogStoreScope.CurrentProcessIdentifier
 F:PassKit.PKAddIdentityDocumentType.IdCard
 F:PassKit.PKAddIdentityDocumentType.Mdl
 F:PassKit.PKAddIdentityDocumentType.PhotoId
@@ -56394,7 +56393,6 @@ T:OSLog.OSLogEnumerator
 T:OSLog.OSLogMessageComponent
 T:OSLog.OSLogPosition
 T:OSLog.OSLogStore
-T:OSLog.OSLogStoreScope
 T:PassKit.PKAddCarKeyPassConfiguration
 T:PassKit.PKAddIdentityDocumentConfiguration
 T:PassKit.PKAddIdentityDocumentConfigurationGetConfigurationCompletionHandler

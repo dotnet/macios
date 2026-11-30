@@ -4403,14 +4403,6 @@ F:PdfKit.PdfAccessPermissions.LowQualityPrinting
 F:PdfKit.PdfSelectionGranularity.Character
 F:PdfKit.PdfSelectionGranularity.Line
 F:PdfKit.PdfSelectionGranularity.Word
-F:PencilKit.PKInkType.Crayon
-F:PencilKit.PKInkType.FountainPen
-F:PencilKit.PKInkType.Marker
-F:PencilKit.PKInkType.Monoline
-F:PencilKit.PKInkType.Pen
-F:PencilKit.PKInkType.Pencil
-F:PencilKit.PKInkType.Reed
-F:PencilKit.PKInkType.Watercolor
 F:PencilKit.PKToolPickerCustomItemControlOptions.None
 F:PencilKit.PKToolPickerCustomItemControlOptions.Opacity
 F:PencilKit.PKToolPickerCustomItemControlOptions.Width
@@ -56582,7 +56574,6 @@ T:PencilKit.PKEraserTool
 T:PencilKit.PKFloatRange
 T:PencilKit.PKInk
 T:PencilKit.PKInkingTool
-T:PencilKit.PKInkType
 T:PencilKit.PKInterpolatedPointsEnumeratorHandler
 T:PencilKit.PKLassoTool
 T:PencilKit.PKResponderState

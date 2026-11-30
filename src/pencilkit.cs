@@ -46,33 +46,42 @@ namespace PencilKit {
 		FixedWidthBitmap,
 	}
 
+	/// <summary>Enumerates the types of ink.</summary>
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	enum PKInkType {
+		/// <summary>A pen.</summary>
 		[Field ("PKInkTypePen")]
 		Pen,
 
+		/// <summary>A pencil.</summary>
 		[Field ("PKInkTypePencil")]
 		Pencil,
 
+		/// <summary>A marker.</summary>
 		[Field ("PKInkTypeMarker")]
 		Marker,
 
+		/// <summary>A monoline pen, which draws lines of uniform width.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("PKInkTypeMonoline")]
 		Monoline,
 
+		/// <summary>A fountain pen.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("PKInkTypeFountainPen")]
 		FountainPen,
 
+		/// <summary>A watercolor brush.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("PKInkTypeWatercolor")]
 		Watercolor,
 
+		/// <summary>A crayon.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("PKInkTypeCrayon")]
 		Crayon,
 
+		/// <summary>A reed pen.</summary>
 		[iOS (26, 0), Mac (26, 0), MacCatalyst (26, 0)]
 		[Field ("PKInkTypeReed")]
 		Reed,

@@ -6686,10 +6686,6 @@ F:WebKit.WKErrorCode.MalformedCredential
 F:WebKit.WKErrorCode.NavigationAppBoundDomain
 F:WebKit.WKNavigationActionPolicy.Download
 F:WebKit.WKNavigationResponsePolicy.Download
-F:WebKit.WKWebExtensionDataRecordError.LocalStorageFailed
-F:WebKit.WKWebExtensionDataRecordError.SessionStorageFailed
-F:WebKit.WKWebExtensionDataRecordError.SynchronizedStorageFailed
-F:WebKit.WKWebExtensionDataRecordError.Unknown
 F:WebKit.WKWebExtensionDataType.Local
 F:WebKit.WKWebExtensionDataType.Session
 F:WebKit.WKWebExtensionDataType.Synchronized
@@ -58847,7 +58843,6 @@ T:WebKit.WKWebExtensionControllerDelegatePromptForPermissionsToAccessUrlsCallbac
 T:WebKit.WKWebExtensionControllerDelegateSendMessageCallback
 T:WebKit.WKWebExtensionCreateCallback
 T:WebKit.WKWebExtensionDataRecord
-T:WebKit.WKWebExtensionDataRecordError
 T:WebKit.WKWebExtensionDataType
 T:WebKit.WKWebExtensionError
 T:WebKit.WKWebExtensionMatchPattern

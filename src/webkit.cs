@@ -8275,13 +8275,18 @@ namespace WebKit {
 		WKWebsiteDataStore DefaultWebsiteDataStore { get; set; }
 	}
 
+	/// <summary>Enumerates the errors of a web extension data record.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Native]
 	[ErrorDomain ("WKWebExtensionDataRecordErrorDomain")]
 	public enum WKWebExtensionDataRecordError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
+		/// <summary>Accessing local storage failed.</summary>
 		LocalStorageFailed,
+		/// <summary>Accessing session storage failed.</summary>
 		SessionStorageFailed,
+		/// <summary>Accessing synchronized storage failed.</summary>
 		SynchronizedStorageFailed,
 	}
 

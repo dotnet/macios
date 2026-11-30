@@ -52,11 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSPasteboardName.Drag
-F:AppKit.NSPasteboardName.Find
-F:AppKit.NSPasteboardName.Font
-F:AppKit.NSPasteboardName.General
-F:AppKit.NSPasteboardName.Ruler
 F:AppKit.NSPasteboardType.CollaborationMetadata
 F:AppKit.NSPasteboardType.Color
 F:AppKit.NSPasteboardType.FileContents
@@ -53464,7 +53459,6 @@ T:AppKit.NSPanel
 T:AppKit.NSPanGestureRecognizer
 T:AppKit.NSPasteboard
 T:AppKit.NSPasteboardItem
-T:AppKit.NSPasteboardName
 T:AppKit.NSPasteboardType
 T:AppKit.NSPasteboardTypeFindPanelSearchOptionKey
 T:AppKit.NSPasteboardTypeTextFinderOptionKey

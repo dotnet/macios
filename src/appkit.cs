@@ -13892,20 +13892,26 @@ namespace AppKit {
 	/// <param name="error">The detection error, or <see langword="null"/> if detection succeeded.</param>
 	delegate void NSPasteboardDetectMetadataCompletionHandler ([NullAllowed] Dictionary<NSPasteboardMetadataType, UTType> detectedMetadata, [NullAllowed] NSError error);
 
+	/// <summary>Enumerates the names of the system pasteboards.</summary>
 	[NoMacCatalyst]
 	enum NSPasteboardName {
+		/// <summary>The general pasteboard, used for copy and paste.</summary>
 		[Field ("NSPasteboardNameGeneral")]
 		General,
 
+		/// <summary>The pasteboard used for font information.</summary>
 		[Field ("NSPasteboardNameFont")]
 		Font,
 
+		/// <summary>The pasteboard used for ruler information.</summary>
 		[Field ("NSPasteboardNameRuler")]
 		Ruler,
 
+		/// <summary>The pasteboard used for find panel search text.</summary>
 		[Field ("NSPasteboardNameFind")]
 		Find,
 
+		/// <summary>The pasteboard used for drag and drop.</summary>
 		[Field ("NSPasteboardNameDrag")]
 		Drag,
 	}

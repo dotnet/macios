@@ -5025,9 +5025,6 @@ F:NetworkExtension.NEVpnIke2CertificateType.Rsapss
 F:NetworkExtension.NEVpnIke2DiffieHellman.Group31
 F:NetworkExtension.NEVpnIke2DiffieHellman.Group32
 F:NetworkExtension.NEVpnIke2EncryptionAlgorithm.ChaCha20Poly1305
-F:NetworkExtension.NEVpnIkev2PostQuantumKeyExchangeMethod.Method36
-F:NetworkExtension.NEVpnIkev2PostQuantumKeyExchangeMethod.Method37
-F:NetworkExtension.NEVpnIkev2PostQuantumKeyExchangeMethod.None
 F:ObjCRuntime.Dlfcn.Mode.First
 F:ObjCRuntime.Dlfcn.Mode.Global
 F:ObjCRuntime.Dlfcn.Mode.Lazy
@@ -56743,7 +56740,6 @@ T:NetworkExtension.NETransparentProxyManager
 T:NetworkExtension.NETransparentProxyNetworkSettings
 T:NetworkExtension.NETransparentProxyProvider
 T:NetworkExtension.NEUrlFilter
-T:NetworkExtension.NEVpnIkev2PostQuantumKeyExchangeMethod
 T:NetworkExtension.NEVpnIkev2PpkConfiguration
 T:NetworkExtension.NEVpnIkev2TlsVersion
 T:NotificationCenter.NCWidgetListViewController

@@ -5071,12 +5071,16 @@ namespace NetworkExtension {
 		void GetVerdict (NSUrl url, Action<NEUrlFilterVerdict> completionHandler);
 	}
 
+	/// <summary>Enumerates the post-quantum key exchange methods of IKEv2.</summary>
 	[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	[NativeName ("NEVPNIKEv2PostQuantumKeyExchangeMethod")]
 	public enum NEVpnIkev2PostQuantumKeyExchangeMethod : long {
+		/// <summary>Doesn't perform a post-quantum key exchange.</summary>
 		None = 0,
+		/// <summary>Post-quantum key exchange method 36 (ML-KEM-768).</summary>
 		Method36 = 36,
+		/// <summary>Post-quantum key exchange method 37 (ML-KEM-1024).</summary>
 		Method37 = 37
 	}
 }

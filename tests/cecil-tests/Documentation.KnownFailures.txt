@@ -908,10 +908,6 @@ F:AVFoundation.AVVideoRange.PQ
 F:AVFoundation.AVVideoRange.Sdr
 F:AVFoundation.CMTagCollectionVideoOutputPreset.Monoscopic
 F:AVFoundation.CMTagCollectionVideoOutputPreset.Stereoscopic
-F:AVKit.AVDisplayDynamicRange.Automatic
-F:AVKit.AVDisplayDynamicRange.ConstrainedHigh
-F:AVKit.AVDisplayDynamicRange.High
-F:AVKit.AVDisplayDynamicRange.Standard
 F:AVKit.AVKitError.ContentDisallowedByPasscode
 F:AVKit.AVKitError.ContentDisallowedByProfile
 F:AVKit.AVKitError.ContentRatingUnknown
@@ -53434,7 +53430,6 @@ T:AVKit.AVCaptureViewControlsStyle
 T:AVKit.AVContentProposalViewController
 T:AVKit.AVContinuityDevicePickerViewController
 T:AVKit.AVCustomRoutingControllerDelegateCompletionHandler
-T:AVKit.AVDisplayDynamicRange
 T:AVKit.AVDisplayManager
 T:AVKit.AVInputPickerInteraction
 T:AVKit.AVInterstitialTimeRange

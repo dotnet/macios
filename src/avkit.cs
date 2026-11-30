@@ -1389,12 +1389,17 @@ namespace AVKit {
 		NativeHandle Constructor ([NullAllowed] AVAudioSession audioSession);
 	}
 
+	/// <summary>Enumerates the dynamic ranges a display can be asked to use.</summary>
 	[MacCatalyst (26, 0), NoTV, Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum AVDisplayDynamicRange : long {
+		/// <summary>The system chooses the dynamic range.</summary>
 		Automatic = 0,
+		/// <summary>Standard dynamic range.</summary>
 		Standard = 1,
+		/// <summary>High dynamic range, with a limited amount of extra brightness.</summary>
 		ConstrainedHigh = 2,
+		/// <summary>High dynamic range.</summary>
 		High = 3,
 	}
 

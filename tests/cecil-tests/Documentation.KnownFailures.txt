@@ -1803,18 +1803,6 @@ F:CoreMidi.MidiCIProfileIdStandard.ProfileIdByte1
 F:CoreMidi.MidiCIProfileIdStandard.ProfileLevel
 F:CoreMidi.MidiCIProfileIdStandard.ProfileNumber
 F:CoreMidi.MidiCIProfileIdStandard.ProfileVersion
-F:CoreMidi.UmpStreamMessageStatus.DeviceIdentityNotification
-F:CoreMidi.UmpStreamMessageStatus.EndOfClip
-F:CoreMidi.UmpStreamMessageStatus.EndpointDiscovery
-F:CoreMidi.UmpStreamMessageStatus.EndpointInfoNotification
-F:CoreMidi.UmpStreamMessageStatus.EndpointNameNotification
-F:CoreMidi.UmpStreamMessageStatus.FunctionBlockDiscovery
-F:CoreMidi.UmpStreamMessageStatus.FunctionBlockInfoNotification
-F:CoreMidi.UmpStreamMessageStatus.FunctionBlockNameNotification
-F:CoreMidi.UmpStreamMessageStatus.ProductInstanceIDNotification
-F:CoreMidi.UmpStreamMessageStatus.StartOfClip
-F:CoreMidi.UmpStreamMessageStatus.StreamConfigurationNotification
-F:CoreMidi.UmpStreamMessageStatus.StreamConfigurationRequest
 F:CoreML.MLComputeUnits.CPUAndNeuralEngine
 F:CoreML.MLFeatureType.State
 F:CoreML.MLModelError.ModelCollection
@@ -54601,7 +54589,6 @@ T:CoreMidi.MidiUmpEndpointManagerDictionaryKey
 T:CoreMidi.MidiUmpFunctionBlock
 T:CoreMidi.MidiUmpMutableEndpoint
 T:CoreMidi.MidiUmpMutableFunctionBlock
-T:CoreMidi.UmpStreamMessageStatus
 T:CoreML.MLComputePlan
 T:CoreML.MLComputePlanCost
 T:CoreML.MLComputePlanDeviceUsage

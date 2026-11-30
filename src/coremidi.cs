@@ -245,20 +245,33 @@ namespace CoreMidi {
 		TicksSinceLastEvent = 0x4,
 	}
 
+	/// <summary>Enumerates the status values of UMP stream messages.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("UMPStreamMessageStatus")]
 	public enum UmpStreamMessageStatus : uint {
+		/// <summary>A message that asks for information about an endpoint.</summary>
 		EndpointDiscovery = 0x00,
+		/// <summary>A message that provides information about an endpoint.</summary>
 		EndpointInfoNotification = 0x01,
+		/// <summary>A message that provides the identity of a device.</summary>
 		DeviceIdentityNotification = 0x02,
+		/// <summary>A message that provides the name of an endpoint.</summary>
 		EndpointNameNotification = 0x03,
+		/// <summary>A message that provides the product instance identifier of an endpoint.</summary>
 		ProductInstanceIDNotification = 0x04,
+		/// <summary>A message that requests a stream configuration.</summary>
 		StreamConfigurationRequest = 0x05,
+		/// <summary>A message that provides the stream configuration.</summary>
 		StreamConfigurationNotification = 0x06,
+		/// <summary>A message that asks for information about function blocks.</summary>
 		FunctionBlockDiscovery = 0x10,
+		/// <summary>A message that provides information about a function block.</summary>
 		FunctionBlockInfoNotification = 0x11,
+		/// <summary>A message that provides the name of a function block.</summary>
 		FunctionBlockNameNotification = 0x12,
+		/// <summary>A message that marks the start of a clip.</summary>
 		StartOfClip = 0x20,
+		/// <summary>A message that marks the end of a clip.</summary>
 		EndOfClip = 0x21,
 	}
 

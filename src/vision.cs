@@ -469,11 +469,15 @@ namespace Vision {
 		Three = 3,
 	}
 
+	/// <summary>Enumerates the sets of face landmark points that can be detected.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum VNRequestFaceLandmarksConstellation : ulong {
+		/// <summary>No constellation is defined.</summary>
 		NotDefined = 0,
+		/// <summary>A constellation of 65 landmark points.</summary>
 		SixtyFivePoints,
+		/// <summary>A constellation of 76 landmark points.</summary>
 		SeventySixPoints,
 	}
 

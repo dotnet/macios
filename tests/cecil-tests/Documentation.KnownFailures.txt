@@ -6876,9 +6876,6 @@ F:Vision.VNErrorCode.UnsupportedComputeStage
 F:Vision.VNErrorCode.UnsupportedRequest
 F:Vision.VNImageCropAndScaleOption.ScaleFillRotate90Ccw
 F:Vision.VNImageCropAndScaleOption.ScaleFitRotate90Ccw
-F:Vision.VNRequestFaceLandmarksConstellation.NotDefined
-F:Vision.VNRequestFaceLandmarksConstellation.SeventySixPoints
-F:Vision.VNRequestFaceLandmarksConstellation.SixtyFivePoints
 F:Vision.VNRequestTextRecognitionLevel.Accurate
 F:Vision.VNRequestTextRecognitionLevel.Fast
 F:Vision.VNStatefulRequestRevision.One
@@ -58949,7 +58946,6 @@ T:Vision.VNRecognizedText
 T:Vision.VNRecognizedTextObservation
 T:Vision.VNRecognizeTextRequest
 T:Vision.VNRectangleObservationRequestRevision
-T:Vision.VNRequestFaceLandmarksConstellation
 T:Vision.VNRequestProgressHandler
 T:Vision.VNRequestRevision
 T:Vision.VNRequestTextRecognitionLevel

@@ -1629,14 +1629,21 @@ namespace AuthenticationServices {
 	// }
 	//
 
+	/// <summary>Enumerates the grant types a Platform SSO extension supports.</summary>
 	[Flags, NoTV, NoiOS, NoMacCatalyst]
 	[Native]
 	public enum ASAuthorizationProviderExtensionSupportedGrantTypes : long {
+		/// <summary>No grant types.</summary>
 		None = 0x0,
+		/// <summary>The password grant type.</summary>
 		Password = 1L << 0,
+		/// <summary>The JWT bearer grant type.</summary>
 		JwtBearer = 1L << 1,
+		/// <summary>The SAML 1.1 grant type.</summary>
 		Saml11 = 1L << 2,
+		/// <summary>The SAML 2.0 grant type.</summary>
 		Saml20 = 1L << 3,
+		/// <summary>The token exchange grant type.</summary>
 		[Mac (27, 0)]
 		TokenExchange = 1L << 4,
 	}

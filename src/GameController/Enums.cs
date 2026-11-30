@@ -50,12 +50,16 @@ namespace GameController {
 		Full,
 	}
 
+	/// <summary>Enumerates how system gestures are handled for an input.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum GCSystemGestureState : long {
+		/// <summary>System gestures are enabled. The input is used by the system gesture, so the app doesn't receive it.</summary>
 		Enabled = 0,
+		/// <summary>The app always receives the input, even if the system gesture also uses it.</summary>
 		AlwaysReceive,
+		/// <summary>System gestures are disabled for this input.</summary>
 		Disabled,
 	}
 

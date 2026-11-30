@@ -2712,9 +2712,6 @@ F:GameController.GCQuaternion.Z
 F:GameController.GCRotationRate.X
 F:GameController.GCRotationRate.Y
 F:GameController.GCRotationRate.Z
-F:GameController.GCSystemGestureState.AlwaysReceive
-F:GameController.GCSystemGestureState.Disabled
-F:GameController.GCSystemGestureState.Enabled
 F:GameController.GCTouchState.Down
 F:GameController.GCTouchState.Moving
 F:GameController.GCTouchState.Up
@@ -55073,7 +55070,6 @@ T:GameController.GCRacingWheelInput
 T:GameController.GCRacingWheelInputState
 T:GameController.GCRotationRate
 T:GameController.GCSteeringWheelElement
-T:GameController.GCSystemGestureState
 T:GameController.GCTouchState
 T:GameController.GCUIEventTypes
 T:GameController.GCVirtualController

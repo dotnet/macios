@@ -2642,10 +2642,13 @@ namespace AVFoundation {
 		Fill = 1,
 	}
 
+	/// <summary>Enumerates the presets of a tag collection video output.</summary>
 	// Yes, this type is in AVFoundation, not CoreMedia
 	[TV (17, 2), Mac (14, 2), iOS (17, 2), MacCatalyst (17, 2)]
 	public enum CMTagCollectionVideoOutputPreset : uint {
+		/// <summary>Monoscopic (single view) video.</summary>
 		Monoscopic,
+		/// <summary>Stereoscopic (two view) video.</summary>
 		Stereoscopic,
 	}
 

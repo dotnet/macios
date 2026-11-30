@@ -2531,11 +2531,15 @@ namespace Metal {
 		Bezier = 3,
 	}
 
+	/// <summary>Enumerates the shapes at the ends of a curve.</summary>
 	[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
 	[Native]
 	public enum MTLCurveEndCaps : long {
+		/// <summary>The curve ends have no caps.</summary>
 		None = 0,
+		/// <summary>The curve ends have flat disk caps.</summary>
 		Disk = 1,
+		/// <summary>The curve ends have spherical caps.</summary>
 		Sphere = 2,
 	}
 

@@ -98,25 +98,33 @@ namespace CoreMedia {
 		nint VerticalSpacing { get; set; }
 	}
 
+	/// <summary>Enumerates the color primaries of video.</summary>
 	enum CMFormatDescriptionColorPrimaries {
+		/// <summary>ITU-R BT.709-2 (HD video) primaries.</summary>
 		[Field ("kCMFormatDescriptionColorPrimaries_ITU_R_709_2")]
 		ITU_R_709_2,
 
+		/// <summary>EBU Tech. 3213-E primaries.</summary>
 		[Field ("kCMFormatDescriptionColorPrimaries_EBU_3213")]
 		EBU_3213,
 
+		/// <summary>SMPTE C primaries.</summary>
 		[Field ("kCMFormatDescriptionColorPrimaries_SMPTE_C")]
 		SMPTE_C,
 
+		/// <summary>DCI P3 primaries.</summary>
 		[Field ("kCMFormatDescriptionColorPrimaries_DCI_P3")]
 		DCI_P3,
 
+		/// <summary>P3 primaries with a D65 white point.</summary>
 		[Field ("kCMFormatDescriptionColorPrimaries_P3_D65")]
 		P3_D65,
 
+		/// <summary>ITU-R BT.2020 primaries.</summary>
 		[Field ("kCMFormatDescriptionColorPrimaries_ITU_R_2020")]
 		ITU_R_2020,
 
+		/// <summary>P22 phosphor primaries.</summary>
 		[Field ("kCMFormatDescriptionColorPrimaries_P22")]
 		P22,
 	}

@@ -6084,8 +6084,6 @@ F:UIKit.UISplitViewControllerDisplayMode.TwoDisplaceSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoOverSecondary
 F:UIKit.UIStatusBarStyle.DarkContent
 F:UIKit.UITableViewStyle.InsetGrouped
-F:UIKit.UITextViewBorderStyle.None
-F:UIKit.UITextViewBorderStyle.RoundedRect
 F:UIKit.UITitlebarSeparatorStyle.Automatic
 F:UIKit.UITitlebarSeparatorStyle.Line
 F:UIKit.UITitlebarSeparatorStyle.None
@@ -58186,7 +58184,6 @@ T:UIKit.UITextSearchOptions
 T:UIKit.UITextSelectionDisplayInteraction
 T:UIKit.UITextSelectionRect
 T:UIKit.UITextView
-T:UIKit.UITextViewBorderStyle
 T:UIKit.UITextViewChange
 T:UIKit.UITextViewCondition
 T:UIKit.UITextViewDelegateShouldInteractTextDelegate

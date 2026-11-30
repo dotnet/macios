@@ -36028,10 +36028,13 @@ namespace UIKit {
 		Tag = 2,
 	}
 
+	/// <summary>Enumerates the border styles of a text view.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum UITextViewBorderStyle : long {
+		/// <summary>No border.</summary>
 		None,
+		/// <summary>A rounded rectangle border.</summary>
 		[NoTV, NoiOS, NoMacCatalyst]
 		RoundedRect,
 	}

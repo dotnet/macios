@@ -3255,8 +3255,6 @@ F:HealthKit.HKWorkoutActivityType.SocialDance
 F:HealthKit.HKWorkoutActivityType.SwimBikeRun
 F:HealthKit.HKWorkoutActivityType.Transition
 F:HealthKit.HKWorkoutActivityType.UnderwaterDiving
-F:HealthKit.HKWorkoutEffortRelationshipQueryOptions.Default
-F:HealthKit.HKWorkoutEffortRelationshipQueryOptions.MostRelevant
 F:HealthKit.HKWorkoutSessionState.Ended
 F:HealthKit.HKWorkoutSessionState.NotStarted
 F:HealthKit.HKWorkoutSessionState.Paused
@@ -55778,7 +55776,6 @@ T:HealthKit.HKVisionPrism
 T:HealthKit.HKWorkoutActivity
 T:HealthKit.HKWorkoutEffortRelationship
 T:HealthKit.HKWorkoutEffortRelationshipQuery
-T:HealthKit.HKWorkoutEffortRelationshipQueryOptions
 T:HealthKit.HKWorkoutEffortRelationshipQueryResultsHandler
 T:HealthKit.HKWorkoutRelationshipCallback
 T:HealthKit.HKWorkoutRoute

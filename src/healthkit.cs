@@ -6371,10 +6371,13 @@ namespace HealthKit {
 		HKSample [] Samples { get; }
 	}
 
+	/// <summary>Enumerates the options for querying effort relationships of a workout.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum HKWorkoutEffortRelationshipQueryOptions : long {
+		/// <summary>The default behavior.</summary>
 		Default = 0,
+		/// <summary>Return only the most relevant relationship.</summary>
 		MostRelevant = 1 << 0,
 	}
 

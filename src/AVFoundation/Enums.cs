@@ -2452,11 +2452,15 @@ namespace AVFoundation {
 		FollowExistingItems = 1,
 	}
 
+	/// <summary>Enumerates the content protection status of an external display.</summary>
 	[TV (17, 4), Mac (14, 4), iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum AVExternalContentProtectionStatus : long {
+		/// <summary>The status is still being determined.</summary>
 		Pending = 0,
+		/// <summary>The protection is sufficient to play the content.</summary>
 		Sufficient = 1,
+		/// <summary>The protection isn't sufficient to play the content.</summary>
 		Insufficient = 2,
 	}
 

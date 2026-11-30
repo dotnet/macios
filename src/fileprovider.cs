@@ -1181,21 +1181,33 @@ namespace FileProvider {
 		IsImmediateUploadRequestByPresentingApplication = 1uL << 2,
 	}
 
+	/// <summary>Enumerates the fields of an item.</summary>
 	[iOS (16, 0)]
 	[NoMacCatalyst]
 	[Native]
 	[Flags]
 	enum NSFileProviderItemFields : ulong {
+		/// <summary>The contents.</summary>
 		Contents = 1uL << 0,
+		/// <summary>The file name.</summary>
 		Filename = 1uL << 1,
+		/// <summary>The identifier of the parent item.</summary>
 		ParentItemIdentifier = 1uL << 2,
+		/// <summary>The date the item was last used.</summary>
 		LastUsedDate = 1uL << 3,
+		/// <summary>The tag data.</summary>
 		TagData = 1uL << 4,
+		/// <summary>The favorite rank.</summary>
 		FavoriteRank = 1uL << 5,
+		/// <summary>The creation date.</summary>
 		CreationDate = 1uL << 6,
+		/// <summary>The date the contents were last modified.</summary>
 		ContentModificationDate = 1uL << 7,
+		/// <summary>The file system flags.</summary>
 		FileSystemFlags = 1uL << 8,
+		/// <summary>The extended attributes.</summary>
 		ExtendedAttributes = 1uL << 9,
+		/// <summary>The type and creator codes.</summary>
 		TypeAndCreator = 1uL << 10,
 	}
 

@@ -5460,9 +5460,9 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorTextReplacementReason : long
 #endif
 	{
-		/// <summary>The user is interacting with Writing Tools.</summary>
+		/// <summary>The replacement is animated.</summary>
 		Interactive,
-		/// <summary>Writing Tools replaced the text without user interaction.</summary>
+		/// <summary>The text is replaced without animating the change.</summary>
 		Noninteractive,
 		/// <summary>The user accepted a suggestion.</summary>
 		[MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
@@ -5475,6 +5475,7 @@ namespace UIKit {
 		Temporary = 4,
 	}
 
+	/// <summary>Enumerates the scopes of the text that Writing Tools gets as context.</summary>
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
 	[Native]
 #if MONOMAC

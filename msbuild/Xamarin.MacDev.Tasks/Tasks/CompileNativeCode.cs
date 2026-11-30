@@ -132,7 +132,7 @@ namespace Xamarin.MacDev.Tasks {
 				outputFiles.Add (outputFile); // We keep the relative path for remote builds
 				src = Path.GetFullPath (src);
 				outputFile = Path.GetFullPath (outputFile);
-				var temporaryOutput = outputFile + "." + Guid.NewGuid ().ToString ("N") + ".tmp";
+				var temporaryOutput = Path.Combine (Path.GetDirectoryName (outputFile)!, Guid.NewGuid ().ToString ("N") + ".tmp");
 				arguments.Add ("-o");
 				arguments.Add (temporaryOutput);
 

@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 
 using Microsoft.Build.Framework;
 
@@ -11,7 +12,9 @@ using Xamarin.Utils;
 #nullable enable
 
 namespace Xamarin.MacDev.Tasks {
-	public class InstallNameTool : XamarinParallelTask, ITaskCallback {
+	public class InstallNameTool : XamarinParallelTask, ITaskCallback, ICancelableTask {
+		readonly CancellationTokenSource cancellationTokenSource = new ();
+
 		protected override string MaxDegreeOfParallelismPropertyName => "InstallNameToolMaxDegreeOfParallelism";
 
 		[Required]
@@ -37,6 +40,10 @@ namespace Xamarin.MacDev.Tasks {
 		{
 			if (ShouldExecuteRemotely ())
 				return ExecuteRemotely ();
+
+			var cancellationToken = cancellationTokenSource.Token;
+			if (cancellationToken.IsCancellationRequested)
+				return false;
 
 			var work = new List<(string Executable, string Source, string Target, List<string> Arguments, string StampFile, string StampContents)> ();
 			var reidentified = new List<ITaskItem> ();
@@ -83,34 +90,57 @@ namespace Xamarin.MacDev.Tasks {
 				reidentified.Add (new Microsoft.Build.Utilities.TaskItem (target));
 			}
 
-			ForEach (work, (item) => Reidentify (item.Executable, item.Source, item.Target, item.Arguments, item.StampFile, item.StampContents));
+			ForEach (work, (item) => {
+				if (cancellationToken.IsCancellationRequested)
+					return;
+				Reidentify (item.Executable, item.Source, item.Target, item.Arguments, item.StampFile, item.StampContents, cancellationToken);
+			});
 
 			ReidentifiedDynamicLibrary = reidentified.ToArray ();
 
-			return !Log.HasLoggedErrors;
+			return !cancellationToken.IsCancellationRequested && !Log.HasLoggedErrors;
 		}
 
-		void Reidentify (string executable, string source, string target, List<string> arguments, string stampFile, string stampContents)
+		void Reidentify (string executable, string source, string target, List<string> arguments, string stampFile, string stampContents, CancellationToken cancellationToken)
 		{
-			// install_name_tool modifies the file in-place, so copy it to a temporary file first.
-			var temporaryTarget = target + ".tmp";
+			var temporaryTarget = Path.Combine (Path.GetDirectoryName (target)!, Guid.NewGuid ().ToString ("N") + ".tmp");
 			Directory.CreateDirectory (Path.GetDirectoryName (temporaryTarget)!);
-			File.Copy (source, temporaryTarget, true);
 			try {
-				var result = ExecuteAsync (executable, arguments).GetAwaiter ().GetResult ();
-				if (result.ExitCode != 0)
+				File.Copy (source, temporaryTarget);
+				if (cancellationToken.IsCancellationRequested)
 					return;
 
-				File.Delete (target);
-				File.Move (temporaryTarget, target);
+				var actualArguments = new List<string> (arguments);
+				actualArguments [actualArguments.Count - 1] = temporaryTarget;
+				var result = ExecuteAsync (executable, actualArguments, cancellationToken: cancellationToken, suppressErrorIfCancelled: true).GetAwaiter ().GetResult ();
+				if (result.ExitCode != 0 || cancellationToken.IsCancellationRequested)
+					return;
+
+				if (File.Exists (target))
+					File.Replace (temporaryTarget, target, null);
+				else
+					File.Move (temporaryTarget, target);
 
 				if (!string.IsNullOrEmpty (stampFile)) {
 					Directory.CreateDirectory (Path.GetDirectoryName (stampFile)!);
 					File.WriteAllText (stampFile, stampContents);
 				}
+			} catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) {
+				// Cancellation is requested by MSBuild; don't report it as a tool failure.
+			} catch (AggregateException e) when (e.InnerException is OperationCanceledException && cancellationToken.IsCancellationRequested) {
+				// Cancellation is requested by MSBuild; don't report it as a tool failure.
 			} finally {
-				File.Delete (temporaryTarget);
+				if (File.Exists (temporaryTarget))
+					File.Delete (temporaryTarget);
 			}
+		}
+
+		public void Cancel ()
+		{
+			if (ShouldExecuteRemotely ())
+				BuildConnection.CancelAsync (BuildEngine4).Wait ();
+			else
+				cancellationTokenSource.Cancel ();
 		}
 
 		bool IsUpToDate (string sourceLibrary, string destinationLibrary, string executable, List<string> arguments, string stampFile, out string stampFileContents)

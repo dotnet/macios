@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 
@@ -17,6 +18,20 @@ namespace Xamarin.MacDev.Tasks {
 	public class ParallelNativeToolTaskTests : TestBase {
 		const int MaxDegreeOfParallelism = 2;
 		const int WorkItemCount = 8;
+
+		sealed class CancelAfterDirectorySymlinkPublication : CompileSceneKitAssets {
+			public string OutputSymlinkToCancelAfter { get; set; } = "";
+			public bool PublishedSymlink { get; private set; }
+
+			protected override void PublishAsset (string source, string outputFile, bool isSymlink, bool isDirectory)
+			{
+				base.PublishAsset (source, outputFile, isSymlink, isDirectory);
+				if (isSymlink && isDirectory && string.Equals (outputFile, OutputSymlinkToCancelAfter, StringComparison.OrdinalIgnoreCase)) {
+					PublishedSymlink = true;
+					Cancel ();
+				}
+			}
+		}
 
 		static string CreateSlowTool (string directory, string events, string delay = "0.1", bool outputIsDirectory = false)
 		{
@@ -52,11 +67,12 @@ namespace Xamarin.MacDev.Tasks {
 			return tool;
 		}
 
-		static string CreateBlockingTool (string directory, string events, string releaseFile, bool createOutput = false, bool outputIsDirectory = false)
+		static string CreateBlockingTool (string directory, string events, string releaseFile, bool createOutput = false, bool outputIsDirectory = false, string outputName = "partial")
 		{
 			var tool = Path.Combine (directory, "blocking native tool");
 			var quotedEvents = "'" + events.Replace ("'", "'\\''") + "'";
 			var quotedReleaseFile = "'" + releaseFile.Replace ("'", "'\\''") + "'";
+			var quotedOutputName = "'" + outputName.Replace ("'", "'\\''") + "'";
 			var outputSetup = createOutput ? $"""
 				while [ "$#" -gt 0 ]; do
 					if [ "$1" = "-o" ]; then
@@ -68,7 +84,7 @@ namespace Xamarin.MacDev.Tasks {
 				done
 				if [ "{(outputIsDirectory ? "true" : "false")}" = "true" ]; then
 					mkdir -p "$output"
-					printf 'partial' > "$output/partial"
+					printf 'partial' > "$output"/{quotedOutputName}
 				else
 					mkdir -p "$(dirname "$output")"
 					printf 'partial' > "$output"
@@ -98,16 +114,25 @@ namespace Xamarin.MacDev.Tasks {
 				#!/bin/sh
 				source="$1"
 				shift
+				targetBuildDir=""
 				while [ "$#" -gt 0 ]; do
 					if [ "$1" = "-o" ]; then
 						output="$2"
 						shift 2
+					elif [ "$(printf '%s\n' "$1" | cut -d= -f1)" = "--target-build-dir" ]; then
+						targetBuildDir="$(printf '%s\n' "$1" | cut -d= -f2-)"
+						shift
 					else
 						shift
 					fi
 				done
+				case "$output" in
+					"$targetBuildDir"/*) printf 'mirrored\n' >> {quotedEvents} ;;
+					*) printf 'not-mirrored\n' >> {quotedEvents} ;;
+				esac
 				mkdir -p "$output"
 				cp -R "$source"/. "$output"/
+				find "$output" -name .DS_Store -type f -delete
 				printf 'start\n' >> {quotedEvents}
 				printf 'end\n' >> {quotedEvents}
 				""");
@@ -117,7 +142,7 @@ namespace Xamarin.MacDev.Tasks {
 			return tool;
 		}
 
-		static void AssertConcurrencyLimit (string events, bool allProcessesCompleted = true)
+		static void AssertConcurrencyLimit (string events, int expectedLimit, bool allProcessesCompleted = true)
 		{
 			var active = 0;
 			var peak = 0;
@@ -129,7 +154,28 @@ namespace Xamarin.MacDev.Tasks {
 			}
 			if (allProcessesCompleted)
 				Assert.That (active, Is.Zero, "all processes completed");
-			Assert.That (peak, Is.LessThanOrEqualTo (MaxDegreeOfParallelism), "concurrent processes");
+			Assert.That (peak, Is.EqualTo (expectedLimit), "configured parallelism is used");
+		}
+
+		static void AssertConfiguredConcurrency (Func<bool> execute, string events, string releaseFile, int expectedLimit)
+		{
+			var execution = System.Threading.Tasks.Task.Run (execute);
+			var timeout = DateTime.UtcNow.AddSeconds (5);
+			while (!execution.IsCompleted && DateTime.UtcNow < timeout) {
+				if (File.Exists (events) && File.ReadAllLines (events).Count (line => line == "start") >= expectedLimit)
+					break;
+				System.Threading.Thread.Sleep (10);
+			}
+
+			var startedBeforeRelease = File.Exists (events) ? File.ReadAllLines (events).Count (line => line == "start") : 0;
+			if (startedBeforeRelease >= expectedLimit)
+				System.Threading.Thread.Sleep (100);
+			File.WriteAllText (releaseFile, "");
+
+			Assert.That (execution.Wait (TimeSpan.FromSeconds (10)), Is.True, "task completed");
+			Assert.That (execution.Result, Is.True, "task result");
+			Assert.That (startedBeforeRelease, Is.GreaterThanOrEqualTo (expectedLimit), "configured workers reached the barrier before release");
+			AssertConcurrencyLimit (events, expectedLimit);
 		}
 
 		static void AssertCancellationStopsQueuedWork (Func<bool> execute, Action cancel, string events, string releaseFile)
@@ -142,25 +188,26 @@ namespace Xamarin.MacDev.Tasks {
 				System.Threading.Thread.Sleep (10);
 			}
 
+			var startedBeforeCancel = File.Exists (events) ? File.ReadAllLines (events).Count (line => line == "start") : 0;
 			cancel ();
-			bool stoppedBeforeRelease;
-			try {
-				stoppedBeforeRelease = execution.Wait (TimeSpan.FromSeconds (2));
-			} finally {
+			var stoppedBeforeRelease = execution.Wait (TimeSpan.FromSeconds (5));
+			if (!stoppedBeforeRelease)
 				File.WriteAllText (releaseFile, "");
-			}
+			Assert.That (execution.Wait (TimeSpan.FromSeconds (10)), Is.True, "task completed");
 			Assert.That (stoppedBeforeRelease, Is.True, "active tools stopped before release");
-			Assert.That (execution.Wait (TimeSpan.FromSeconds (5)), Is.True, "task completed");
 			Assert.That (execution.Result, Is.False, "cancelled task result");
+			Assert.That (startedBeforeCancel, Is.EqualTo (MaxDegreeOfParallelism), "active workers reached the cancellation barrier");
 			var lines = File.ReadAllLines (events);
 			Assert.That (lines.Count (line => line == "start"), Is.EqualTo (MaxDegreeOfParallelism), "no queued processes started");
-			Assert.That (lines.Count (line => line == "end"), Is.Zero, "active tools were killed");
-			AssertConcurrencyLimit (events, allProcessesCompleted: false);
+			if (stoppedBeforeRelease)
+				Assert.That (lines.Count (line => line == "end"), Is.Zero, "active tools were killed");
+			AssertConcurrencyLimit (events, MaxDegreeOfParallelism, allProcessesCompleted: false);
 		}
 
-		[Test]
+		[TestCase (1)]
+		[TestCase (2)]
 		[NonParallelizable]
-		public void CompileNativeCodeLimitsConcurrentProcesses ()
+		public void CompileNativeCodeLimitsConcurrentProcesses (int maxDegreeOfParallelism)
 		{
 			if (OperatingSystem.IsWindows ()) {
 				Assert.Ignore ("This test requires a Unix shell.");
@@ -169,9 +216,10 @@ namespace Xamarin.MacDev.Tasks {
 
 			var directory = Cache.CreateTemporaryDirectory ();
 			var events = Path.Combine (directory, "events");
+			var releaseFile = Path.Combine (directory, "release");
 			var task = CreateTask<CompileNativeCode> ();
-			task.ClangPath = CreateSlowTool (directory, events);
-			task.MaxDegreeOfParallelism = MaxDegreeOfParallelism.ToString ();
+			task.ClangPath = CreateBlockingTool (directory, events, releaseFile, createOutput: true);
+			task.MaxDegreeOfParallelism = maxDegreeOfParallelism.ToString ();
 			task.MinimumOSVersion = "15.0";
 			task.SdkIsSimulator = true;
 			task.SdkRoot = directory;
@@ -184,17 +232,17 @@ namespace Xamarin.MacDev.Tasks {
 				return (Microsoft.Build.Framework.ITaskItem) item;
 			}).ToArray ();
 
-			ExecuteTask (task);
+			AssertConfiguredConcurrency (task.Execute, events, releaseFile, maxDegreeOfParallelism);
 
 			Assert.That (File.ReadAllLines (events).Count (line => line == "start"), Is.EqualTo (WorkItemCount), "process count");
-			AssertConcurrencyLimit (events);
 			Assert.That (task.CompiledOutputFiles, Has.Length.EqualTo (WorkItemCount), "compiled output count");
 			Assert.That (task.CompiledOutputFiles.All (file => File.Exists (file.ItemSpec)), Is.True, "compiler outputs were published");
 		}
 
-		[Test]
+		[TestCase (1)]
+		[TestCase (2)]
 		[NonParallelizable]
-		public void CompileSceneKitAssetsLimitsConcurrentProcesses ()
+		public void CompileSceneKitAssetsLimitsConcurrentProcesses (int maxDegreeOfParallelism)
 		{
 			if (OperatingSystem.IsWindows ()) {
 				Assert.Ignore ("This test requires a Unix shell.");
@@ -203,9 +251,10 @@ namespace Xamarin.MacDev.Tasks {
 
 			var directory = Cache.CreateTemporaryDirectory ();
 			var events = Path.Combine (directory, "events");
+			var releaseFile = Path.Combine (directory, "release");
 			var task = CreateTask<CompileSceneKitAssets> ();
-			task.CopySceneKitAssetsPath = CreateSlowTool (directory, events, outputIsDirectory: true);
-			task.MaxDegreeOfParallelism = MaxDegreeOfParallelism.ToString ();
+			task.CopySceneKitAssetsPath = CreateBlockingTool (directory, events, releaseFile, createOutput: true, outputIsDirectory: true, outputName: "scene.scn");
+			task.MaxDegreeOfParallelism = maxDegreeOfParallelism.ToString ();
 			task.AppBundleName = "Test.app";
 			task.IntermediateOutputPath = Path.Combine (directory, "obj");
 			task.ProjectDir = directory;
@@ -224,11 +273,93 @@ namespace Xamarin.MacDev.Tasks {
 				return (Microsoft.Build.Framework.ITaskItem) item;
 			}).ToArray ();
 
-			ExecuteTask (task);
+			AssertConfiguredConcurrency (task.Execute, events, releaseFile, maxDegreeOfParallelism);
 
 			Assert.That (File.ReadAllLines (events).Count (line => line == "start"), Is.EqualTo (WorkItemCount), "process count");
-			AssertConcurrencyLimit (events);
 			Assert.That (task.BundleResources, Has.Length.EqualTo (WorkItemCount), "bundle resource count");
+			Assert.That (task.BundleResources.All (file => File.Exists (file.ItemSpec)), Is.True, "all expected resources were published");
+		}
+
+		[Test]
+		[NonParallelizable]
+		public void CompileSceneKitAssetsRejectsMissingExpectedOutput ()
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires a Unix shell.");
+				return;
+			}
+
+			var directory = Cache.CreateTemporaryDirectory ();
+			var events = Path.Combine (directory, "events");
+			var scnassets = Path.Combine (directory, "scene.scnassets");
+			Directory.CreateDirectory (scnassets);
+			var scene = Path.Combine (scnassets, "scene.scn");
+			File.WriteAllText (scene, "");
+			var item = new TaskItem (scene);
+			item.SetMetadata ("LogicalName", "scene.scnassets/scene.scn");
+			var task = CreateTask<CompileSceneKitAssets> ();
+			task.CopySceneKitAssetsPath = CreateSlowTool (directory, events, outputIsDirectory: true);
+			task.AppBundleName = "Test.app";
+			task.IntermediateOutputPath = Path.Combine (directory, "obj");
+			task.ProjectDir = directory;
+			task.ResourcePrefix = "";
+			task.SceneKitAssets = [item];
+			task.SdkPlatform = "iPhoneSimulator";
+			task.SdkRoot = directory;
+			task.SdkVersion = "18.0";
+			task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
+
+			Assert.That (task.Execute (), Is.False, "missing expected output result");
+			Assert.That (Engine.Logger.ErrorEvents, Has.Count.EqualTo (1), "missing expected output error");
+			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain ("did not produce the expected output"), "error explains missing tool output");
+		}
+
+		[Test]
+		[NonParallelizable]
+		public void CompileSceneKitAssetsAllowsOmittedMetadataFiles ()
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires a Unix shell.");
+				return;
+			}
+
+			var directory = Cache.CreateTemporaryDirectory ();
+			var events = Path.Combine (directory, "events");
+			var releaseFile = Path.Combine (directory, "release");
+			File.WriteAllText (releaseFile, "");
+			var scnassets = Path.Combine (directory, "scene.scnassets");
+			Directory.CreateDirectory (scnassets);
+			var scene = Path.Combine (scnassets, "scene.scn");
+			var settings = Path.Combine (scnassets, "Settings.json");
+			var hidden = Path.Combine (scnassets, ".hidden");
+			File.WriteAllText (scene, "");
+			File.WriteAllText (settings, "{}");
+			File.WriteAllText (hidden, "");
+
+			TaskItem CreateAsset (string path)
+			{
+				var item = new TaskItem (path);
+				item.SetMetadata ("LogicalName", $"scene.scnassets/{Path.GetFileName (path)}");
+				return item;
+			}
+
+			var task = CreateTask<CompileSceneKitAssets> ();
+			task.CopySceneKitAssetsPath = CreateBlockingTool (directory, events, releaseFile, createOutput: true, outputIsDirectory: true, outputName: "scene.scn");
+			task.AppBundleName = "Test.app";
+			task.IntermediateOutputPath = Path.Combine (directory, "obj");
+			task.ProjectDir = directory;
+			task.ResourcePrefix = "";
+			task.SceneKitAssets = [CreateAsset (scene), CreateAsset (settings), CreateAsset (hidden)];
+			task.SdkPlatform = "iPhoneSimulator";
+			task.SdkRoot = directory;
+			task.SdkVersion = "18.0";
+			task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
+
+			Assert.That (task.Execute (), Is.True, "metadata files omitted by the tool are not required outputs");
+			var output = Path.Combine (task.IntermediateOutputPath, "copySceneKitAssets", task.AppBundleName, "scene.scnassets");
+			Assert.That (File.Exists (Path.Combine (output, "scene.scn")), Is.True, "expected scene output");
+			Assert.That (File.Exists (Path.Combine (output, "Settings.json")), Is.False, "settings metadata omitted");
+			Assert.That (File.Exists (Path.Combine (output, ".hidden")), Is.False, "hidden metadata omitted");
 		}
 
 		[TestCase ("0")]
@@ -265,6 +396,44 @@ namespace Xamarin.MacDev.Tasks {
 
 		[Test]
 		[NonParallelizable]
+		public void CompileNativeCodeParsesUnlimitedParallelismWithInvariantCulture ()
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires a Unix shell.");
+				return;
+			}
+
+			var directory = Cache.CreateTemporaryDirectory ();
+			var events = Path.Combine (directory, "events");
+			var source = Path.Combine (directory, "source.mm");
+			File.WriteAllText (source, "");
+			var item = new TaskItem (source);
+			item.SetMetadata ("Arch", "arm64");
+			var task = CreateTask<CompileNativeCode> ();
+			task.ClangPath = CreateSlowTool (directory, events);
+			task.CompileInfo = [item];
+			task.MaxDegreeOfParallelism = "-1";
+			task.MinimumOSVersion = "15.0";
+			task.SdkIsSimulator = true;
+			task.SdkRoot = directory;
+			task.TargetFrameworkMoniker = TargetFramework.GetTargetFramework (ApplePlatform.iOS).ToString ();
+
+			var originalCulture = CultureInfo.CurrentCulture;
+			try {
+				var culture = (CultureInfo) originalCulture.Clone ();
+				culture.NumberFormat = (NumberFormatInfo) culture.NumberFormat.Clone ();
+				culture.NumberFormat.NegativeSign = "−";
+				CultureInfo.CurrentCulture = culture;
+				ExecuteTask (task);
+			} finally {
+				CultureInfo.CurrentCulture = originalCulture;
+			}
+
+			Assert.That (Engine.Logger.WarningsEvents, Is.Empty, "invariant -1 is accepted regardless of current culture");
+		}
+
+		[Test]
+		[NonParallelizable]
 		public void CompileNativeCodeCancellationStopsQueuedProcesses ()
 		{
 			if (OperatingSystem.IsWindows ()) {
@@ -297,6 +466,7 @@ namespace Xamarin.MacDev.Tasks {
 				.Select (line => line.Substring ("output:".Length));
 			Assert.That (partiallyWrittenOutputs, Is.Not.Empty, "fake compiler created partial outputs");
 			Assert.That (partiallyWrittenOutputs.Any (File.Exists), Is.False, "cancelled compiler outputs are removed");
+			Assert.That (task.CompiledOutputFiles.All (file => !File.Exists (file.ItemSpec)), Is.True, "cancelled outputs were not published");
 		}
 
 		[Test]
@@ -339,6 +509,7 @@ namespace Xamarin.MacDev.Tasks {
 				.Select (line => line.Substring ("output:".Length));
 			Assert.That (partiallyWrittenOutputs, Is.Not.Empty, "fake tool created partial outputs");
 			Assert.That (partiallyWrittenOutputs.Any (Directory.Exists), Is.False, "cancelled SceneKit outputs are removed");
+			Assert.That (task.BundleResources.All (resource => !File.Exists (resource.ItemSpec)), Is.True, "cancelled catalog files were not published");
 		}
 
 		[Test]
@@ -384,7 +555,360 @@ namespace Xamarin.MacDev.Tasks {
 
 		[Test]
 		[NonParallelizable]
-		public void CompileSceneKitAssetsPreservesOtherCatalogsWhenRebuildingOne ()
+		public void CompileSceneKitAssetsRejectsAppBundleNameOutsideIntermediateOutput ()
+		{
+			var task = CreateTask<CompileSceneKitAssets> ();
+			task.AppBundleName = "../outside.app";
+			task.IntermediateOutputPath = Path.Combine (Cache.CreateTemporaryDirectory (), "obj");
+
+			Assert.That (task.Execute (), Is.False, "invalid bundle path result");
+			Assert.That (Engine.Logger.ErrorEvents, Has.Count.EqualTo (1), "bundle path error");
+			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain ("outside the intermediate output directory"), "error explains invalid output path");
+		}
+
+		[Test]
+		[NonParallelizable]
+		public void CompileSceneKitAssetsRebuildsCatalogsSharingOutputDirectoryTogether ()
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires a Unix shell.");
+				return;
+			}
+
+			var directory = Cache.CreateTemporaryDirectory ();
+			var events = Path.Combine (directory, "events");
+			var task = CreateTask<CompileSceneKitAssets> ();
+			task.CopySceneKitAssetsPath = CreateSceneKitCopyTool (directory, events);
+			task.AppBundleName = "Test.app";
+			task.IntermediateOutputPath = Path.Combine (directory, "obj");
+			task.ProjectDir = directory;
+			task.ResourcePrefix = "";
+			task.SdkPlatform = "iPhoneSimulator";
+			task.SdkRoot = directory;
+			task.SdkVersion = "18.0";
+			task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
+			var linkedResource = Path.Combine (directory, "linked-resource.png");
+			File.WriteAllText (linkedResource, "linked resource");
+			var linkedDirectory = Path.Combine (directory, "linked-assets");
+			Directory.CreateDirectory (linkedDirectory);
+			File.WriteAllText (Path.Combine (linkedDirectory, "asset.png"), "linked directory asset");
+
+			TaskItem CreateAsset (string catalogName, string fileName)
+			{
+				var catalog = Path.Combine (directory, catalogName + ".scnassets");
+				Directory.CreateDirectory (catalog);
+				File.WriteAllText (Path.Combine (catalog, ".DS_Store"), "");
+				File.CreateSymbolicLink (Path.Combine (catalog, $"{catalogName}-linked.png"), linkedResource);
+				Directory.CreateSymbolicLink (Path.Combine (catalog, $"{catalogName}-linked-assets"), linkedDirectory);
+				var source = Path.Combine (catalog, fileName);
+				File.WriteAllText (source, catalogName);
+				var item = new TaskItem (source);
+				item.SetMetadata ("LogicalName", $"shared.scnassets/{fileName}");
+				return item;
+			}
+
+			var firstSource = Path.Combine (directory, "first.scnassets", "first.scn");
+			var secondSource = Path.Combine (directory, "second.scnassets", "second.scn");
+			var firstAsset = CreateAsset ("first", "first.scn");
+			var secondAsset = CreateAsset ("second", "second.scn");
+			var firstLinkedAsset = CreateExistingAsset (Path.Combine (directory, "first.scnassets", "first-linked.png"), "shared.scnassets/first-linked.png");
+			var secondLinkedAsset = CreateExistingAsset (Path.Combine (directory, "second.scnassets", "second-linked.png"), "shared.scnassets/second-linked.png");
+			var linkedDirectoryAssetPath = Path.Combine (directory, "first.scnassets", "first-linked-assets", "asset.png");
+			var linkedDirectoryAsset = CreateExistingAsset (linkedDirectoryAssetPath, "shared.scnassets/first-linked-assets/asset.png");
+			task.SceneKitAssets = [firstAsset, secondAsset, firstLinkedAsset, secondLinkedAsset, linkedDirectoryAsset];
+			Assert.That (task.Execute (), Is.True, "initial build");
+			Assert.That (File.ReadAllLines (events).Count (line => line == "mirrored"), Is.EqualTo (2), "staged output preserves its path relative to the build directory");
+			Assert.That (File.ReadAllLines (events).Contains ("not-mirrored"), Is.False, "staged output remains under the staged build directory");
+
+			var output = Path.Combine (task.IntermediateOutputPath, "copySceneKitAssets", task.AppBundleName, "shared.scnassets");
+			Assert.That (File.Exists (Path.Combine (output, "first.scn")), Is.True, "first catalog output");
+			Assert.That (File.Exists (Path.Combine (output, "second.scn")), Is.True, "second catalog output");
+			var linkedOutput = Path.Combine (output, "first-linked.png");
+			Assert.That (PathUtils.IsSymlink (linkedOutput), Is.True, "symlinked asset is preserved");
+			Assert.That (PathUtils.GetSymlinkTarget (linkedOutput), Is.EqualTo (linkedResource), "symlink target is preserved");
+			var linkedDirectoryOutput = Path.Combine (output, "first-linked-assets");
+			Assert.That (PathUtils.IsSymlink (linkedDirectoryOutput), Is.True, "symlinked directory is preserved");
+			Assert.That (PathUtils.GetSymlinkTarget (linkedDirectoryOutput), Is.EqualTo (linkedDirectory), "symlinked directory target is preserved");
+
+			File.SetLastWriteTimeUtc (firstSource, DateTime.UtcNow.AddMinutes (2));
+			var incrementalTask = CreateTask<CompileSceneKitAssets> ();
+			incrementalTask.CopySceneKitAssetsPath = CreateSceneKitCopyTool (directory, events);
+			incrementalTask.AppBundleName = task.AppBundleName;
+			incrementalTask.IntermediateOutputPath = task.IntermediateOutputPath;
+			incrementalTask.ProjectDir = task.ProjectDir;
+			incrementalTask.ResourcePrefix = task.ResourcePrefix;
+			incrementalTask.SdkPlatform = task.SdkPlatform;
+			incrementalTask.SdkRoot = task.SdkRoot;
+			incrementalTask.SdkVersion = task.SdkVersion;
+			incrementalTask.TargetFrameworkMoniker = task.TargetFrameworkMoniker;
+			incrementalTask.SceneKitAssets = [
+				CreateExistingAsset (firstSource, "shared.scnassets/first.scn"),
+				CreateExistingAsset (secondSource, "shared.scnassets/second.scn"),
+				CreateExistingAsset (Path.Combine (directory, "first.scnassets", "first-linked.png"), "shared.scnassets/first-linked.png"),
+				CreateExistingAsset (Path.Combine (directory, "second.scnassets", "second-linked.png"), "shared.scnassets/second-linked.png"),
+				CreateExistingAsset (linkedDirectoryAssetPath, "shared.scnassets/first-linked-assets/asset.png")
+			];
+
+			Assert.That (incrementalTask.Execute (), Is.True, "incremental rebuild");
+			Assert.That (File.ReadAllLines (events).Count (line => line == "start"), Is.EqualTo (4), "both catalogs sharing the output directory rebuilt");
+			Assert.That (File.Exists (Path.Combine (output, "first.scn")), Is.True, "rebuilt catalog output");
+			Assert.That (File.Exists (Path.Combine (output, "second.scn")), Is.True, "other catalog output preserved");
+
+			TaskItem CreateExistingAsset (string source, string logicalName)
+			{
+				var item = new TaskItem (source);
+				item.SetMetadata ("LogicalName", logicalName);
+				return item;
+			}
+		}
+
+		[Test]
+		[NonParallelizable]
+		public void CompileSceneKitAssetsUsesResolvedResourceWhenCatalogsShareAnOutputPath ()
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires a Unix shell.");
+				return;
+			}
+
+			var directory = Cache.CreateTemporaryDirectory ();
+			var events = Path.Combine (directory, "events");
+			var appCatalog = Path.Combine (directory, "app.scnassets");
+			var libraryCatalog = Path.Combine (directory, "library.scnassets");
+			Directory.CreateDirectory (appCatalog);
+			Directory.CreateDirectory (libraryCatalog);
+
+			var appOverride = Path.Combine (appCatalog, "override.scn");
+			File.WriteAllText (appOverride, "app override");
+			var libraryOverride = Path.Combine (libraryCatalog, "override.scn");
+			File.WriteAllText (libraryOverride, "library override");
+			var libraryRetained = Path.Combine (libraryCatalog, "retained.png");
+			File.WriteAllText (libraryRetained, "library resource");
+
+			TaskItem CreateAsset (string path, string logicalName, bool fromLibrary = false)
+			{
+				var item = new TaskItem (path);
+				item.SetMetadata ("LogicalName", logicalName);
+				if (fromLibrary)
+					item.SetMetadata ("BundledInAssembly", "Library.dll");
+				return item;
+			}
+
+			var task = CreateTask<CompileSceneKitAssets> ();
+			task.CopySceneKitAssetsPath = CreateSceneKitCopyTool (directory, events);
+			task.AppBundleName = "Test.app";
+			task.IntermediateOutputPath = Path.Combine (directory, "obj");
+			task.ProjectDir = directory;
+			task.ResourcePrefix = "";
+			task.SceneKitAssets = [
+				CreateAsset (appOverride, "shared.scnassets/override.scn"),
+				CreateAsset (libraryOverride, "shared.scnassets/override.scn", fromLibrary: true),
+				CreateAsset (libraryRetained, "shared.scnassets/retained.png", fromLibrary: true)
+			];
+			task.SdkPlatform = "iPhoneSimulator";
+			task.SdkRoot = directory;
+			task.SdkVersion = "18.0";
+			task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
+
+			Assert.That (task.Execute (), Is.True, "catalogs with an overridden resource build successfully");
+			var output = Path.Combine (task.IntermediateOutputPath, "copySceneKitAssets", task.AppBundleName, "shared.scnassets");
+			Assert.That (File.ReadAllText (Path.Combine (output, "override.scn")), Is.EqualTo ("app override"), "project resource wins");
+			Assert.That (File.ReadAllText (Path.Combine (output, "retained.png")), Is.EqualTo ("library resource"), "non-overridden library resource is retained");
+		}
+
+		[Test]
+		[NonParallelizable]
+		public void CompileSceneKitAssetsOmitsResourcesDroppedAsLibraryDuplicates ()
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires a Unix shell.");
+				return;
+			}
+
+			var directory = Cache.CreateTemporaryDirectory ();
+			var task = CreateTask<CompileSceneKitAssets> ();
+			task.CopySceneKitAssetsPath = CreateSceneKitCopyTool (directory, Path.Combine (directory, "events"));
+			task.AppBundleName = "Test.app";
+			task.IntermediateOutputPath = Path.Combine (directory, "obj");
+			task.ProjectDir = directory;
+			task.ResourcePrefix = "";
+			task.SdkPlatform = "iPhoneSimulator";
+			task.SdkRoot = directory;
+			task.SdkVersion = "18.0";
+			task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
+
+			TaskItem CreateLibraryAsset (string catalogName, string fileName, string logicalName, string assembly)
+			{
+				var catalog = Path.Combine (directory, catalogName + ".scnassets");
+				Directory.CreateDirectory (catalog);
+				var path = Path.Combine (catalog, fileName);
+				File.WriteAllText (path, fileName);
+				var item = new TaskItem (path);
+				item.SetMetadata ("LogicalName", logicalName);
+				item.SetMetadata ("BundledInAssembly", assembly);
+				return item;
+			}
+
+			task.SceneKitAssets = [
+				CreateLibraryAsset ("first", "duplicate.png", "shared.scnassets/duplicate.png", "First.dll"),
+				CreateLibraryAsset ("first", "first.png", "shared.scnassets/first.png", "First.dll"),
+				CreateLibraryAsset ("second", "duplicate.png", "shared.scnassets/duplicate.png", "Second.dll"),
+				CreateLibraryAsset ("second", "second.png", "shared.scnassets/second.png", "Second.dll")
+			];
+
+			Assert.That (task.Execute (), Is.True, "catalogs with a duplicate library resource build successfully");
+			var output = Path.Combine (task.IntermediateOutputPath, "copySceneKitAssets", task.AppBundleName, "shared.scnassets");
+			Assert.That (File.Exists (Path.Combine (output, "duplicate.png")), Is.False, "resource dropped from both libraries is not published");
+			Assert.That (File.ReadAllText (Path.Combine (output, "first.png")), Is.EqualTo ("first.png"), "first library's unique resource is published");
+			Assert.That (File.ReadAllText (Path.Combine (output, "second.png")), Is.EqualTo ("second.png"), "second library's unique resource is published");
+		}
+
+		[Test]
+		[NonParallelizable]
+		public void CompileSceneKitAssetsRejectsFileAndDirectoryOutputCollisions ()
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires a Unix shell.");
+				return;
+			}
+
+			var directory = Cache.CreateTemporaryDirectory ();
+			var events = Path.Combine (directory, "events");
+			var firstCatalog = Path.Combine (directory, "first.scnassets");
+			var secondCatalog = Path.Combine (directory, "second.scnassets");
+			Directory.CreateDirectory (firstCatalog);
+			Directory.CreateDirectory (Path.Combine (secondCatalog, "collision"));
+			var firstAsset = Path.Combine (firstCatalog, "collision");
+			File.WriteAllText (firstAsset, "file");
+			var secondAsset = Path.Combine (secondCatalog, "collision", "asset.png");
+			File.WriteAllText (secondAsset, "nested resource");
+
+			TaskItem CreateAsset (string path, string logicalName)
+			{
+				var item = new TaskItem (path);
+				item.SetMetadata ("LogicalName", logicalName);
+				return item;
+			}
+
+			var task = CreateTask<CompileSceneKitAssets> ();
+			task.CopySceneKitAssetsPath = CreateSceneKitCopyTool (directory, events);
+			task.AppBundleName = "Test.app";
+			task.IntermediateOutputPath = Path.Combine (directory, "obj");
+			task.ProjectDir = directory;
+			task.ResourcePrefix = "";
+			task.SceneKitAssets = [
+				CreateAsset (firstAsset, "shared.scnassets/collision"),
+				CreateAsset (secondAsset, "shared.scnassets/collision/asset.png")
+			];
+			task.SdkPlatform = "iPhoneSimulator";
+			task.SdkRoot = directory;
+			task.SdkVersion = "18.0";
+			task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
+
+			Assert.That (task.Execute (), Is.False, "file and nested directory collision is rejected");
+			Assert.That (Engine.Logger.ErrorEvents, Has.Count.EqualTo (1), "one path collision error");
+			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain ("both map to output path"), "error explains the collision");
+			Assert.That (Directory.Exists (Path.Combine (task.IntermediateOutputPath, "copySceneKitAssets", task.AppBundleName, "shared.scnassets")), Is.False, "conflicting output was not published");
+		}
+
+		[Test]
+		[NonParallelizable]
+		public void CompileSceneKitAssetsReplacesStaleDirectorySymlinkBeforePublishing ()
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires a Unix shell.");
+				return;
+			}
+
+			var directory = Cache.CreateTemporaryDirectory ();
+			var task = CreateTask<CompileSceneKitAssets> ();
+			task.CopySceneKitAssetsPath = CreateSceneKitCopyTool (directory, Path.Combine (directory, "events"));
+			task.AppBundleName = "Test.app";
+			task.IntermediateOutputPath = Path.Combine (directory, "obj");
+			task.ProjectDir = directory;
+			task.ResourcePrefix = "";
+			task.SdkPlatform = "iPhoneSimulator";
+			task.SdkRoot = directory;
+			task.SdkVersion = "18.0";
+			task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
+
+			var catalog = Path.Combine (directory, "scene.scnassets");
+			var sourceDirectory = Path.Combine (catalog, "linked-assets");
+			Directory.CreateDirectory (sourceDirectory);
+			var source = Path.Combine (sourceDirectory, "scene.scn");
+			File.WriteAllText (source, "scene contents");
+			var asset = new TaskItem (source);
+			asset.SetMetadata ("LogicalName", "shared.scnassets/linked-assets/scene.scn");
+			task.SceneKitAssets = [asset];
+
+			var outputRoot = Path.Combine (task.IntermediateOutputPath, "copySceneKitAssets", task.AppBundleName, "shared.scnassets");
+			var externalDirectory = Path.Combine (directory, "external");
+			Directory.CreateDirectory (outputRoot);
+			Directory.CreateDirectory (externalDirectory);
+			var externalFile = Path.Combine (externalDirectory, "keep.txt");
+			File.WriteAllText (externalFile, "preserve");
+			var linkedOutput = Path.Combine (outputRoot, "linked-assets");
+			Directory.CreateSymbolicLink (linkedOutput, externalDirectory);
+
+			Assert.That (task.Execute (), Is.True, "catalog with a stale output symlink builds successfully");
+			Assert.That (Directory.Exists (linkedOutput), Is.True, "the output parent is now a directory");
+			Assert.That (PathUtils.IsSymlink (linkedOutput), Is.False, "the stale symlink was replaced");
+			Assert.That (File.ReadAllText (Path.Combine (linkedOutput, "scene.scn")), Is.EqualTo ("scene contents"), "SceneKit asset was published");
+			Assert.That (File.ReadAllText (externalFile), Is.EqualTo ("preserve"), "external symlink target was not modified");
+		}
+
+		[Test]
+		[NonParallelizable]
+		public void CompileSceneKitAssetsCancellationDoesNotDeleteThroughPublishedDirectorySymlink ()
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires a Unix shell.");
+				return;
+			}
+
+			var directory = Cache.CreateTemporaryDirectory ();
+			var task = CreateTask<CancelAfterDirectorySymlinkPublication> ();
+			task.CopySceneKitAssetsPath = CreateSceneKitCopyTool (directory, Path.Combine (directory, "events"));
+			task.AppBundleName = "Test.app";
+			task.IntermediateOutputPath = Path.Combine (directory, "obj");
+			task.ProjectDir = directory;
+			task.ResourcePrefix = "";
+			task.SdkPlatform = "iPhoneSimulator";
+			task.SdkRoot = directory;
+			task.SdkVersion = "18.0";
+			task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
+
+			var catalog = Path.Combine (directory, "scene.scnassets");
+			Directory.CreateDirectory (catalog);
+			var linkedAssets = Path.Combine (directory, "linked-assets");
+			Directory.CreateDirectory (linkedAssets);
+			var externalAssets = Path.Combine (directory, "external-assets");
+			Directory.CreateDirectory (externalAssets);
+			var externalScene = Path.Combine (externalAssets, "external-scene.scn");
+			File.WriteAllText (externalScene, "original scene");
+			var nestedLink = Path.Combine (linkedAssets, "nested-link");
+			Directory.CreateSymbolicLink (nestedLink, externalAssets);
+			Directory.CreateSymbolicLink (Path.Combine (catalog, "linked-assets"), linkedAssets);
+			var trigger = Path.Combine (catalog, "trigger.scn");
+			File.WriteAllText (trigger, "updated scene");
+			File.SetLastWriteTimeUtc (trigger, DateTime.UtcNow.AddMinutes (2));
+
+			var item = new TaskItem (trigger);
+			item.SetMetadata ("LogicalName", "shared.scnassets/linked-assets/nested-link/external-scene.scn");
+			task.SceneKitAssets = [item];
+
+			var linkedOutput = Path.Combine (task.IntermediateOutputPath, "copySceneKitAssets", task.AppBundleName, "shared.scnassets", "linked-assets");
+			task.OutputSymlinkToCancelAfter = linkedOutput;
+			Assert.That (task.Execute (), Is.False, "cancelled task result");
+			Assert.That (task.PublishedSymlink, Is.True, "directory symlink was published before cancellation");
+			Assert.That (Directory.Exists (linkedOutput), Is.False, "published directory symlink was unlinked");
+			Assert.That (PathUtils.IsSymlink (nestedLink), Is.True, "nested external symlink remains intact");
+			Assert.That (File.ReadAllText (externalScene), Is.EqualTo ("original scene"), "linked source asset remains intact");
+		}
+
+		[Test]
+		[NonParallelizable]
+		public void CompileSceneKitAssetsRejectsOverlappingCatalogOutputs ()
 		{
 			if (OperatingSystem.IsWindows ()) {
 				Assert.Ignore ("This test requires a Unix shell.");
@@ -404,49 +928,25 @@ namespace Xamarin.MacDev.Tasks {
 			task.SdkVersion = "18.0";
 			task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
 
-			TaskItem CreateAsset (string catalogName, string fileName)
+			TaskItem CreateAsset (string catalogName, string sceneName)
 			{
 				var catalog = Path.Combine (directory, catalogName + ".scnassets");
 				Directory.CreateDirectory (catalog);
-				var source = Path.Combine (catalog, fileName);
-				File.WriteAllText (source, catalogName);
-				var item = new TaskItem (source);
-				item.SetMetadata ("LogicalName", $"shared.scnassets/{fileName}");
+				File.WriteAllText (Path.Combine (catalog, sceneName), "");
+				File.WriteAllText (Path.Combine (catalog, "shared.png"), "");
+				var item = new TaskItem (Path.Combine (catalog, sceneName));
+				item.SetMetadata ("LogicalName", $"shared.scnassets/{sceneName}");
 				return item;
 			}
 
-			var firstSource = Path.Combine (directory, "first.scnassets", "first.scn");
 			task.SceneKitAssets = [CreateAsset ("first", "first.scn"), CreateAsset ("second", "second.scn")];
-			Assert.That (task.Execute (), Is.True, "initial build");
 
-			var output = Path.Combine (task.IntermediateOutputPath, "copySceneKitAssets", task.AppBundleName, "shared.scnassets");
-			Assert.That (File.Exists (Path.Combine (output, "first.scn")), Is.True, "first catalog output");
-			Assert.That (File.Exists (Path.Combine (output, "second.scn")), Is.True, "second catalog output");
-
-			File.SetLastWriteTimeUtc (firstSource, DateTime.UtcNow.AddMinutes (2));
-			var incrementalTask = CreateTask<CompileSceneKitAssets> ();
-			incrementalTask.CopySceneKitAssetsPath = CreateSceneKitCopyTool (directory, events);
-			incrementalTask.AppBundleName = task.AppBundleName;
-			incrementalTask.IntermediateOutputPath = task.IntermediateOutputPath;
-			incrementalTask.ProjectDir = task.ProjectDir;
-			incrementalTask.ResourcePrefix = task.ResourcePrefix;
-			incrementalTask.SdkPlatform = task.SdkPlatform;
-			incrementalTask.SdkRoot = task.SdkRoot;
-			incrementalTask.SdkVersion = task.SdkVersion;
-			incrementalTask.TargetFrameworkMoniker = task.TargetFrameworkMoniker;
-			incrementalTask.SceneKitAssets = [CreateExistingAsset (firstSource, "shared.scnassets/first.scn"), CreateExistingAsset (Path.Combine (directory, "second.scnassets", "second.scn"), "shared.scnassets/second.scn")];
-
-			Assert.That (incrementalTask.Execute (), Is.True, "incremental rebuild");
-			Assert.That (File.ReadAllLines (events).Count (line => line == "start"), Is.EqualTo (3), "only one catalog rebuilt");
-			Assert.That (File.Exists (Path.Combine (output, "first.scn")), Is.True, "rebuilt catalog output");
-			Assert.That (File.Exists (Path.Combine (output, "second.scn")), Is.True, "other catalog output preserved");
-
-			TaskItem CreateExistingAsset (string source, string logicalName)
-			{
-				var item = new TaskItem (source);
-				item.SetMetadata ("LogicalName", logicalName);
-				return item;
-			}
+			Assert.That (task.Execute (), Is.False, "overlapping catalog output result");
+			Assert.That (Engine.Logger.ErrorEvents, Has.Count.EqualTo (1), "one conflicting resource path");
+			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain ("both map to output path"), "error explains the collision");
+			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain ("shared.scnassets/shared.png"), "error identifies the conflicting output");
+			Assert.That (File.ReadAllLines (events).Count (line => line == "start"), Is.EqualTo (2), "both catalog outputs were staged before collision detection");
+			Assert.That (Directory.Exists (Path.Combine (task.IntermediateOutputPath, "copySceneKitAssets", task.AppBundleName, "shared.scnassets")), Is.False, "conflicting catalogs were not published");
 		}
 
 		[Test]

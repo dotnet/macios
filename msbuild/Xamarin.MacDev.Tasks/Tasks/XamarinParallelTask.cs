@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -19,7 +20,7 @@ namespace Xamarin.MacDev.Tasks {
 		int GetMaxDegreeOfParallelism ()
 		{
 			if (!string.IsNullOrEmpty (MaxDegreeOfParallelism)) {
-				if (int.TryParse (MaxDegreeOfParallelism, out var max)) {
+				if (int.TryParse (MaxDegreeOfParallelism, NumberStyles.Integer, CultureInfo.InvariantCulture, out var max)) {
 					if (max > 0 || max == -1)
 						return max;
 					Log.LogWarning (MSBStrings.W7122 /* The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2). */, MaxDegreeOfParallelism, MaxDegreeOfParallelismPropertyName);

@@ -80,7 +80,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			ExecuteTask (task, 1);
 
-			Assert.That (target + ".tmp", Does.Not.Exist, "temporary file cleaned up");
+			Assert.That (Directory.EnumerateFiles (Path.GetDirectoryName (target)!, "*.tmp"), Is.Empty, "temporary file cleaned up");
 			Assert.That (target, Does.Not.Exist, "target not created on failure");
 		}
 
@@ -97,15 +97,19 @@ namespace Xamarin.MacDev.Tasks {
 			var root = Path.Combine (tmp, "output");
 			var events = Path.Combine (tmp, "events");
 			var arguments = Path.Combine (tmp, "arguments");
+			var releaseFile = Path.Combine (tmp, "release");
 			var xcrun = Path.Combine (tmp, "xcrun");
 			var customTool = Path.Combine (tmp, "custom install name tool");
 			var quotedEvents = "'" + events.Replace ("'", "'\\''") + "'";
 			var quotedArguments = "'" + arguments.Replace ("'", "'\\''") + "'";
+			var quotedReleaseFile = "'" + releaseFile.Replace ("'", "'\\''") + "'";
 			File.WriteAllText (xcrun, $"""
 				#!/bin/sh
 				printf '%s\n' "$1" >> {quotedArguments}
 				printf 'start\n' >> {quotedEvents}
-				/bin/sleep 0.2
+				while [ ! -f {quotedReleaseFile} ]; do
+					/bin/sleep 0.05
+				done
 				printf 'end\n' >> {quotedEvents}
 				""");
 			File.SetUnixFileMode (xcrun, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
@@ -129,7 +133,27 @@ namespace Xamarin.MacDev.Tasks {
 			var path = Environment.GetEnvironmentVariable ("PATH");
 			try {
 				Environment.SetEnvironmentVariable ("PATH", tmp + Path.PathSeparator + path);
-				ExecuteTask (task);
+				var execution = System.Threading.Tasks.Task.Run (() => ExecuteTask (task));
+				var timeout = DateTime.UtcNow.AddSeconds (5);
+				while (!execution.IsCompleted && DateTime.UtcNow < timeout) {
+					if (File.Exists (events) && File.ReadAllLines (events).Count (line => line == "start") >= 2)
+						break;
+					System.Threading.Thread.Sleep (10);
+				}
+				var startedBeforeRelease = File.Exists (events) ? File.ReadAllLines (events).Count (line => line == "start") : 0;
+				if (startedBeforeRelease >= 2)
+					System.Threading.Thread.Sleep (100);
+				File.WriteAllText (releaseFile, "");
+				try {
+					Assert.That (execution.Wait (TimeSpan.FromSeconds (10)), Is.True, "initial task completed");
+				} finally {
+					if (!execution.IsCompleted) {
+						task.Cancel ();
+						execution.Wait ();
+					}
+				}
+				Assert.That (startedBeforeRelease, Is.GreaterThanOrEqualTo (2), "configured workers reached the barrier before release");
+
 				ExecuteTask (task);
 
 				var item = task.DynamicLibrary [0];
@@ -160,7 +184,7 @@ namespace Xamarin.MacDev.Tasks {
 				else if (line == "end")
 					active--;
 			}
-			Assert.That (peak, Is.LessThanOrEqualTo (2), "concurrent invocations");
+			Assert.That (peak, Is.EqualTo (2), "configured parallelism is used");
 			Assert.That (active, Is.Zero, "all invocations completed");
 			foreach (var item in libraries) {
 				Assert.That (item.GetMetadata ("ReidentifiedPath"), Does.Exist, "output");
@@ -193,7 +217,71 @@ namespace Xamarin.MacDev.Tasks {
 
 			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain (task.InstallNameToolPath), "error identifies the failing tool");
 			Assert.That (target, Does.Not.Exist, "target");
-			Assert.That (target + ".tmp", Does.Not.Exist, "temporary file");
+			Assert.That (Directory.EnumerateFiles (Path.GetDirectoryName (target)!, "*.tmp"), Is.Empty, "temporary file");
+		}
+
+		[Test]
+		[NonParallelizable]
+		public void CancellationStopsQueuedInstallNameToolProcesses ()
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires a Unix shell.");
+				return;
+			}
+
+			var tmp = Cache.CreateTemporaryDirectory ();
+			var root = Path.Combine (tmp, "output");
+			Directory.CreateDirectory (root);
+			var events = Path.Combine (tmp, "events");
+			var releaseFile = Path.Combine (tmp, "release");
+			var tool = Path.Combine (tmp, "blocking install name tool");
+			var quotedEvents = "'" + events.Replace ("'", "'\\''") + "'";
+			var quotedReleaseFile = "'" + releaseFile.Replace ("'", "'\\''") + "'";
+			File.WriteAllText (tool, $"""
+				#!/bin/sh
+				printf 'start\n' >> {quotedEvents}
+				while [ ! -f {quotedReleaseFile} ]; do
+					/bin/sleep 0.05
+				done
+				printf 'end\n' >> {quotedEvents}
+				""");
+			File.SetUnixFileMode (tool, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+
+			var task = CreateTask<InstallNameTool> ();
+			task.InstallNameToolPath = tool;
+			task.IntermediateNativeLibraryDir = root;
+			task.MaxDegreeOfParallelism = "2";
+			task.DynamicLibrary = Enumerable.Range (0, 8).Select (i => {
+				var source = Path.Combine (tmp, $"lib{i}.dylib");
+				File.WriteAllText (source, "library");
+				var item = new TaskItem (source);
+				item.SetMetadata ("ReidentifiedPath", Path.Combine (root, $"lib{i}.dylib"));
+				item.SetMetadata ("UpdatedId", $"@rpath/lib{i}.dylib");
+				return (ITaskItem) item;
+			}).ToArray ();
+
+			var execution = System.Threading.Tasks.Task.Run (task.Execute);
+			var timeout = DateTime.UtcNow.AddSeconds (5);
+			while (!execution.IsCompleted && DateTime.UtcNow < timeout) {
+				if (File.Exists (events) && File.ReadAllLines (events).Count (line => line == "start") >= 2)
+					break;
+				System.Threading.Thread.Sleep (10);
+			}
+
+			var startedBeforeCancel = File.Exists (events) ? File.ReadAllLines (events).Count (line => line == "start") : 0;
+			task.Cancel ();
+			var stoppedBeforeRelease = execution.Wait (TimeSpan.FromSeconds (5));
+			if (!stoppedBeforeRelease)
+				File.WriteAllText (releaseFile, "");
+			Assert.That (execution.Wait (TimeSpan.FromSeconds (10)), Is.True, "task completed");
+			Assert.That (stoppedBeforeRelease, Is.True, "active tools stopped before release");
+			Assert.That (execution.Result, Is.False, "cancelled task result");
+			var lines = File.ReadAllLines (events);
+			Assert.That (startedBeforeCancel, Is.EqualTo (2), "configured workers started");
+			Assert.That (lines.Count (line => line == "start"), Is.EqualTo (2), "no queued processes started");
+			Assert.That (lines.Count (line => line == "end"), Is.Zero, "active tools were killed");
+			Assert.That (Engine.Logger.ErrorEvents, Is.Empty, "cancellation does not log tool errors");
+			Assert.That (Directory.EnumerateFiles (root, "*.tmp", SearchOption.AllDirectories), Is.Empty, "temporary files cleaned up");
 		}
 	}
 }

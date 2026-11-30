@@ -52,9 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSHorizontalDirections.All
-F:AppKit.NSHorizontalDirections.Left
-F:AppKit.NSHorizontalDirections.Right
 F:AppKit.NSLineBreakStrategy.HangulWordPriority
 F:AppKit.NSLineBreakStrategy.None
 F:AppKit.NSLineBreakStrategy.PushOut
@@ -53420,7 +53417,6 @@ T:AppKit.NSGridView
 T:AppKit.NSGroupTouchBarItem
 T:AppKit.NSHapticFeedbackManager
 T:AppKit.NSHelpManager
-T:AppKit.NSHorizontalDirections
 T:AppKit.NSImage
 T:AppKit.NSImageCell
 T:AppKit.NSImageHint

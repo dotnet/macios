@@ -115,11 +115,15 @@ namespace AppKit {
 		All = (Inward | Outward),
 	}
 
+	/// <summary>Enumerates horizontal directions.</summary>
 	[Native]
 	[Mac (15, 0), MacCatalyst (18, 0)]
 	enum NSHorizontalDirections : ulong {
+		/// <summary>The left direction.</summary>
 		Left = (1 << 0),
+		/// <summary>The right direction.</summary>
 		Right = (1 << 1),
+		/// <summary>Both the left and right directions.</summary>
 		All = (Left | Right),
 	}
 

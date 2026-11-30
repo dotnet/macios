@@ -1072,13 +1072,19 @@ namespace Vision {
 		PostProcessing,
 	}
 
+	/// <summary>Enumerates the composite types of a barcode.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum VNBarcodeCompositeType : long {
+		/// <summary>The barcode isn't a composite barcode.</summary>
 		None = 0,
+		/// <summary>A linked composite barcode.</summary>
 		Linked,
+		/// <summary>A GS1 composite barcode of type A.</summary>
 		Gs1TypeA,
+		/// <summary>A GS1 composite barcode of type B.</summary>
 		Gs1TypeB,
+		/// <summary>A GS1 composite barcode of type C.</summary>
 		Gs1TypeC,
 	}
 

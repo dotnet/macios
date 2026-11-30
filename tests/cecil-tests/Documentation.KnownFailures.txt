@@ -6858,11 +6858,6 @@ F:VideoToolbox.VTSuperResolutionScalerParametersSubmissionMode.Random
 F:VideoToolbox.VTSuperResolutionScalerParametersSubmissionMode.Sequential
 F:VideoToolbox.VTViewPackingKind.OverUnder
 F:VideoToolbox.VTViewPackingKind.SideBySide
-F:Vision.VNBarcodeCompositeType.Gs1TypeA
-F:Vision.VNBarcodeCompositeType.Gs1TypeB
-F:Vision.VNBarcodeCompositeType.Gs1TypeC
-F:Vision.VNBarcodeCompositeType.Linked
-F:Vision.VNBarcodeCompositeType.None
 F:Vision.VNBarcodeSymbology.Codabar
 F:Vision.VNBarcodeSymbology.GS1DataBar
 F:Vision.VNBarcodeSymbology.GS1DataBarExpanded
@@ -59051,7 +59046,6 @@ T:VideoToolbox.VTTemporalNoiseFilterConfiguration
 T:VideoToolbox.VTTemporalNoiseFilterParameters
 T:VideoToolbox.VTViewPackingKind
 T:Vision.VNAnimalBodyPoseObservation
-T:Vision.VNBarcodeCompositeType
 T:Vision.VNBarcodeObservationRequestRevision
 T:Vision.VNCalculateImageAestheticsScoresRequest
 T:Vision.VNCalculateImageAestheticsScoresRequestRevision

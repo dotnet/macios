@@ -1884,11 +1884,15 @@ namespace AVFoundation {
 		Normal = 0x6e726d6c, //1852992876 - 'nrml'
 	}
 
+	/// <summary>Enumerates the genders of a synthesized voice.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVSpeechSynthesisVoiceGender : long {
+		/// <summary>The gender isn't specified.</summary>
 		Unspecified,
+		/// <summary>A male voice.</summary>
 		Male,
+		/// <summary>A female voice.</summary>
 		Female,
 	}
 	/// <summary>Enumerates the trade-offs between photo quality and capture speed.</summary>

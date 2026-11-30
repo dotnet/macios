@@ -884,9 +884,6 @@ F:AVFoundation.AVMetadataObjectType.MicroQRCode
 F:AVFoundation.AVMetadataObjectType.SalientObject
 F:AVFoundation.AVSampleCursorAudioDependencyInfo.IsIndependentlyDecodable
 F:AVFoundation.AVSampleCursorAudioDependencyInfo.PacketRefreshCount
-F:AVFoundation.AVSpeechSynthesisVoiceGender.Female
-F:AVFoundation.AVSpeechSynthesisVoiceGender.Male
-F:AVFoundation.AVSpeechSynthesisVoiceGender.Unspecified
 F:AVFoundation.AVSpeechSynthesisVoiceQuality.Premium
 F:AVFoundation.AVSpeechSynthesisVoiceTraits.IsNoveltyVoice
 F:AVFoundation.AVSpeechSynthesisVoiceTraits.IsPersonalVoice
@@ -54079,7 +54076,6 @@ T:AVFoundation.AVSpeechSynthesisProviderAudioUnit
 T:AVFoundation.AVSpeechSynthesisProviderOutputBlock
 T:AVFoundation.AVSpeechSynthesisProviderRequest
 T:AVFoundation.AVSpeechSynthesisProviderVoice
-T:AVFoundation.AVSpeechSynthesisVoiceGender
 T:AVFoundation.AVSpeechSynthesisVoiceTraits
 T:AVFoundation.AVSpeechSynthesizerBufferCallback
 T:AVFoundation.AVSpeechSynthesizerMarkerCallback

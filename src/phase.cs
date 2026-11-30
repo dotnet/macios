@@ -146,11 +146,15 @@ namespace Phase {
 		SeekSuccessful = 2,
 	}
 
+	/// <summary>Enumerates the prepare states of a sound event.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseSoundEventPrepareState : long {
+		/// <summary>Preparation hasn't started.</summary>
 		NotStarted = 0,
+		/// <summary>Preparation is in progress.</summary>
 		InProgress = 1,
+		/// <summary>The sound event is prepared.</summary>
 		Prepared = 2,
 	}
 

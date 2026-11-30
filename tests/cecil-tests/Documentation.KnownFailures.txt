@@ -2638,8 +2638,6 @@ F:Foundation.NSActivityOptions.AnimationTrackingEnabled
 F:Foundation.NSActivityOptions.InitiatedAllowingIdleSystemSleep
 F:Foundation.NSActivityOptions.TrackingEnabled
 F:Foundation.NSActivityOptions.UserInteractive
-F:Foundation.NSAttributedStringMarkdownParsingFailurePolicy.Error
-F:Foundation.NSAttributedStringMarkdownParsingFailurePolicy.PartiallyParsedIfPossible
 F:Foundation.NSAttributedStringNameKey.AlternateDescription
 F:Foundation.NSAttributedStringNameKey.ImageUrl
 F:Foundation.NSAttributedStringNameKey.InflectionAgreementArgument
@@ -55116,7 +55114,6 @@ T:Foundation.NSAppleScript
 T:Foundation.NSArray
 T:Foundation.NSAttributedString
 T:Foundation.NSAttributedStringCompletionHandler
-T:Foundation.NSAttributedStringMarkdownParsingFailurePolicy
 T:Foundation.NSAttributedStringMarkdownParsingOptions
 T:Foundation.NSAttributedStringMarkdownSourcePosition
 T:Foundation.NSAttributedStringNameKey

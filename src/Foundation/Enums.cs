@@ -349,10 +349,13 @@ namespace Foundation {
 		InlineOnlyPreservingWhitespace = 2,
 	}
 
+	/// <summary>Enumerates what happens when Markdown can't be parsed.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSAttributedStringMarkdownParsingFailurePolicy : long {
+		/// <summary>Parsing fails with an error.</summary>
 		Error = 0,
+		/// <summary>Returns the part of the string that was parsed, if possible.</summary>
 		PartiallyParsedIfPossible = 1,
 	}
 

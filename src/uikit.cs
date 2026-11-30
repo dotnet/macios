@@ -37188,10 +37188,13 @@ namespace UIKit {
 		UICanvasFeedbackGenerator GetFeedbackGenerator (UIView forView);
 	}
 
+	/// <summary>Enumerates the modes for sharing an item with an activity view controller.</summary>
 	[Native]
 	[NoTV, NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UIActivityCollaborationMode : long {
+		/// <summary>Sends a copy of the item.</summary>
 		SendCopy,
+		/// <summary>Shares the item so that the recipients can collaborate on it.</summary>
 		Collaborate,
 	}
 

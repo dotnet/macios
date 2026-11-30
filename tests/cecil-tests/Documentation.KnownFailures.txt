@@ -6031,9 +6031,6 @@ F:TVServices.TVTopShelfSectionedItemImageShape.Hdtv
 F:TVServices.TVTopShelfSectionedItemImageShape.Poster
 F:TVServices.TVTopShelfSectionedItemImageShape.Square
 F:UIKit.UIAccessibilityContainerType.SemanticGroup
-F:UIKit.UIAccessibilityContrast.High
-F:UIKit.UIAccessibilityContrast.Normal
-F:UIKit.UIAccessibilityContrast.Unspecified
 F:UIKit.UIAccessibilityDirectTouchOptions.None
 F:UIKit.UIAccessibilityDirectTouchOptions.RequiresActivation
 F:UIKit.UIAccessibilityDirectTouchOptions.SilentOnTouch
@@ -58523,7 +58520,6 @@ T:UIKit.NSTextViewportLayoutController
 T:UIKit.NSUIViewToolbarItem
 T:UIKit.OptionsMenuProviderHandler
 T:UIKit.ShouldDismiss
-T:UIKit.UIAccessibilityContrast
 T:UIKit.UIAccessibilityCustomActionHandler
 T:UIKit.UIAccessibilityCustomRotor
 T:UIKit.UIAccessibilityCustomRotorItemResult

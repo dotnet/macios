@@ -3987,11 +3987,15 @@ namespace UIKit {
 		GroupPagingCentered,
 	}
 
+	/// <summary>Enumerates the accessibility contrast settings.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIAccessibilityContrast : long {
+		/// <summary>The contrast setting isn't specified.</summary>
 		Unspecified = -1,
+		/// <summary>Normal contrast.</summary>
 		Normal,
+		/// <summary>Increased contrast.</summary>
 		High,
 	}
 

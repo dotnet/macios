@@ -2459,23 +2459,35 @@ namespace GameController {
 		SlopeFeedback = 4,
 	}
 
+	/// <summary>Enumerates the states of a DualSense adaptive trigger.</summary>
 	[TV (14, 5)]
 	[iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Native]
 	enum GCDualSenseAdaptiveTriggerStatus : long {
+		/// <summary>The state is unknown.</summary>
 		Unknown = -1,
+		/// <summary>The trigger is in feedback mode, and no load is applied.</summary>
 		FeedbackNoLoad,
+		/// <summary>The trigger is in feedback mode, and a load is applied.</summary>
 		FeedbackLoadApplied,
+		/// <summary>The trigger is in weapon mode, and ready to fire.</summary>
 		WeaponReady,
+		/// <summary>The trigger is in weapon mode, and firing.</summary>
 		WeaponFiring,
+		/// <summary>The trigger is in weapon mode, and has fired.</summary>
 		WeaponFired,
+		/// <summary>The trigger is in vibration mode, and not vibrating.</summary>
 		VibrationNotVibrating,
+		/// <summary>The trigger is in vibration mode, and vibrating.</summary>
 		VibrationIsVibrating,
+		/// <summary>The trigger is in slope feedback mode, and ready.</summary>
 		[TV (15, 4), iOS (15, 4), MacCatalyst (15, 4)]
 		SlopeFeedbackReady,
+		/// <summary>The trigger is in slope feedback mode, and applying a load.</summary>
 		[TV (15, 4), iOS (15, 4), MacCatalyst (15, 4)]
 		SlopeFeedbackApplyingLoad,
+		/// <summary>The trigger is in slope feedback mode, and finished applying the load.</summary>
 		[TV (15, 4), iOS (15, 4), MacCatalyst (15, 4)]
 		SlopeFeedbackFinished,
 	}

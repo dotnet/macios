@@ -6074,10 +6074,6 @@ F:UIKit.UIPressType.PageDown
 F:UIKit.UIPressType.PageUp
 F:UIKit.UIPressType.TVRemoteFourColors
 F:UIKit.UIPressType.TVRemoteOneTwoThree
-F:UIKit.UIScreenReferenceDisplayModeStatus.Enabled
-F:UIKit.UIScreenReferenceDisplayModeStatus.Limited
-F:UIKit.UIScreenReferenceDisplayModeStatus.NotEnabled
-F:UIKit.UIScreenReferenceDisplayModeStatus.NotSupported
 F:UIKit.UIScrollType.Continuous
 F:UIKit.UIScrollType.Discrete
 F:UIKit.UIScrollTypeMask.All
@@ -58228,7 +58224,6 @@ T:UIKit.UISceneWindowingBehaviors
 T:UIKit.UISceneWindowingControlStyle
 T:UIKit.UIScreen
 T:UIKit.UIScreenMode
-T:UIKit.UIScreenReferenceDisplayModeStatus
 T:UIKit.UIScreenshotService
 T:UIKit.UIScreenshotServiceDelegatePdfHandler
 T:UIKit.UIScribbleInteraction

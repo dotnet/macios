@@ -4291,12 +4291,17 @@ namespace UIKit {
 		ArrowAndLabel,
 	}
 
+	/// <summary>Enumerates the status of the reference display mode of a screen.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UIScreenReferenceDisplayModeStatus : long {
+		/// <summary>The screen doesn't support the reference display mode.</summary>
 		NotSupported,
+		/// <summary>The screen supports the reference display mode, but it isn't enabled.</summary>
 		NotEnabled,
+		/// <summary>The reference display mode is enabled, with limitations.</summary>
 		Limited,
+		/// <summary>The reference display mode is enabled.</summary>
 		Enabled,
 	}
 

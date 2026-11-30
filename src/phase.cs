@@ -130,11 +130,15 @@ namespace Phase {
 		Terminated = 2,
 	}
 
+	/// <summary>Enumerates the reasons the start handler of a sound event is called.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseSoundEventStartHandlerReason : long {
+		/// <summary>An error occurred.</summary>
 		Error = 0,
+		/// <summary>The sound event finished playing.</summary>
 		FinishedPlaying = 1,
+		/// <summary>The sound event was terminated.</summary>
 		Terminated = 2,
 	}
 

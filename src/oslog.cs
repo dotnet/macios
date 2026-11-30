@@ -20,12 +20,17 @@ namespace OSLog {
 		Fault,
 	}
 
+	/// <summary>Enumerates the types of signpost log entries.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	enum OSLogEntrySignpostType : long {
+		/// <summary>The type isn't defined.</summary>
 		Undefined,
+		/// <summary>The start of an interval.</summary>
 		IntervalBegin,
+		/// <summary>The end of an interval.</summary>
 		IntervalEnd,
+		/// <summary>A single event.</summary>
 		Event,
 	}
 

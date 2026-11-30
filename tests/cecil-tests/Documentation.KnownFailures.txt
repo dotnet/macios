@@ -3986,10 +3986,6 @@ F:ObjCRuntime.Dlfcn.Mode.Now
 F:ObjCRuntime.NativeHandle.Zero
 F:ObjCRuntime.NMath.E
 F:ObjCRuntime.NMath.PI
-F:OSLog.OSLogEntrySignpostType.Event
-F:OSLog.OSLogEntrySignpostType.IntervalBegin
-F:OSLog.OSLogEntrySignpostType.IntervalEnd
-F:OSLog.OSLogEntrySignpostType.Undefined
 F:OSLog.OSLogEntryStoreCategory.LongTerm1
 F:OSLog.OSLogEntryStoreCategory.LongTerm14
 F:OSLog.OSLogEntryStoreCategory.LongTerm3
@@ -56410,7 +56406,6 @@ T:OSLog.OSLogEntryActivity
 T:OSLog.OSLogEntryBoundary
 T:OSLog.OSLogEntryLog
 T:OSLog.OSLogEntrySignpost
-T:OSLog.OSLogEntrySignpostType
 T:OSLog.OSLogEntryStoreCategory
 T:OSLog.OSLogEnumerator
 T:OSLog.OSLogEnumeratorOptions

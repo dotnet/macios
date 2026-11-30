@@ -3016,10 +3016,6 @@ F:GameController.GCTouchState.Moving
 F:GameController.GCTouchState.Up
 F:GameController.GCUIEventTypes.Gamepad
 F:GameController.GCUIEventTypes.None
-F:GameKit.GKAccessPointLocation.BottomLeading
-F:GameKit.GKAccessPointLocation.BottomTrailing
-F:GameKit.GKAccessPointLocation.TopLeading
-F:GameKit.GKAccessPointLocation.TopTrailing
 F:GameKit.GKError.ApiNotAvailable
 F:GameKit.GKError.ApiObsolete
 F:GameKit.GKError.AppUnlisted
@@ -54985,7 +54981,6 @@ T:GameController.GCXboxGamepad
 T:GameController.InputStateAvailableHandler
 T:GameController.UISceneConnectionOptions_GameController
 T:GameKit.GKAccessPoint
-T:GameKit.GKAccessPointLocation
 T:GameKit.GKAchievement
 T:GameKit.GKAchievementChallenge
 T:GameKit.GKAchievementDescription

@@ -532,14 +532,19 @@ namespace GameKit {
 		NoAnswer = 5,
 	}
 
+	/// <summary>Enumerates the locations of the Game Center access point on the screen.</summary>
 	[TV (14, 0)]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum GKAccessPointLocation : long {
+		/// <summary>The top leading corner.</summary>
 		TopLeading,
+		/// <summary>The top trailing corner.</summary>
 		TopTrailing,
+		/// <summary>The bottom leading corner.</summary>
 		BottomLeading,
+		/// <summary>The bottom trailing corner.</summary>
 		BottomTrailing,
 	}
 

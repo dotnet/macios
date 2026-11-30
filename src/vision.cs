@@ -1291,12 +1291,17 @@ namespace Vision {
 		Measured,
 	}
 
+	/// <summary>Enumerates the accuracy levels of an optical flow tracking request.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum VNTrackOpticalFlowRequestComputationAccuracy : ulong {
+		/// <summary>Low accuracy; this is the fastest option.</summary>
 		Low = 0,
+		/// <summary>Medium accuracy.</summary>
 		Medium,
+		/// <summary>High accuracy.</summary>
 		High,
+		/// <summary>Very high accuracy; this is the slowest option.</summary>
 		VeryHigh,
 	}
 

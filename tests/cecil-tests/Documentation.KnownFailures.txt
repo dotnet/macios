@@ -6876,10 +6876,6 @@ F:Vision.VNErrorCode.UnsupportedComputeStage
 F:Vision.VNErrorCode.UnsupportedRequest
 F:Vision.VNImageCropAndScaleOption.ScaleFillRotate90Ccw
 F:Vision.VNImageCropAndScaleOption.ScaleFitRotate90Ccw
-F:Vision.VNTrackOpticalFlowRequestComputationAccuracy.High
-F:Vision.VNTrackOpticalFlowRequestComputationAccuracy.Low
-F:Vision.VNTrackOpticalFlowRequestComputationAccuracy.Medium
-F:Vision.VNTrackOpticalFlowRequestComputationAccuracy.VeryHigh
 F:Vision.VNTrackOpticalFlowRequestRevision.One
 F:Vision.VNTrackTranslationalImageRegistrationRequestRevision.One
 F:WatchConnectivity.WCErrorCode.CompanionAppNotInstalled
@@ -58947,7 +58943,6 @@ T:Vision.VNStatefulRequest
 T:Vision.VNTextObservationRequestRevision
 T:Vision.VNTrackHomographicImageRegistrationRequest
 T:Vision.VNTrackOpticalFlowRequest
-T:Vision.VNTrackOpticalFlowRequestComputationAccuracy
 T:Vision.VNTrackOpticalFlowRequestRevision
 T:Vision.VNTrackRectangleRequestRevision
 T:Vision.VNTrackTranslationalImageRegistrationRequest

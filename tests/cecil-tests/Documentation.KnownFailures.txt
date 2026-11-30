@@ -5063,13 +5063,6 @@ F:TVMLKit.TVViewElementStyleType.Point
 F:TVMLKit.TVViewElementStyleType.String
 F:TVMLKit.TVViewElementStyleType.Transform
 F:TVMLKit.TVViewElementStyleType.Url
-F:TVServices.TVContentItemImageShape.ExtraWide
-F:TVServices.TVContentItemImageShape.Hdtv
-F:TVServices.TVContentItemImageShape.None
-F:TVServices.TVContentItemImageShape.Poster
-F:TVServices.TVContentItemImageShape.Sdtv
-F:TVServices.TVContentItemImageShape.Square
-F:TVServices.TVContentItemImageShape.Wide
 F:TVServices.TVContentItemImageTrait.ScreenScale1x
 F:TVServices.TVContentItemImageTrait.ScreenScale2x
 F:TVServices.TVContentItemImageTrait.UserInterfaceStyleDark
@@ -57209,7 +57202,6 @@ T:TVMLKit.TVViewElementStyleType
 T:TVServices.TVAppProfileDescriptor
 T:TVServices.TVContentIdentifier
 T:TVServices.TVContentItem
-T:TVServices.TVContentItemImageShape
 T:TVServices.TVContentItemImageShapeExtensions
 T:TVServices.TVContentItemImageTrait
 T:TVServices.TVTopShelfAction

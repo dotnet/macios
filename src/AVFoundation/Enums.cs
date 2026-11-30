@@ -2645,16 +2645,25 @@ namespace AVFoundation {
 		External = 2,
 	}
 
+	/// <summary>Enumerates the synchronization states of a timecode generator.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum AVCaptureTimecodeGeneratorSynchronizationStatus : long {
+		/// <summary>The status isn't known.</summary>
 		Unknown = 0,
+		/// <summary>A timecode source was selected.</summary>
 		SourceSelected = 1,
+		/// <summary>The generator is synchronizing with its source.</summary>
 		Synchronizing = 2,
+		/// <summary>The generator is synchronized with its source.</summary>
 		Synchronized = 3,
+		/// <summary>Synchronization timed out.</summary>
 		TimedOut = 4,
+		/// <summary>The timecode source isn't available.</summary>
 		SourceUnavailable = 5,
+		/// <summary>The timecode source isn't supported.</summary>
 		SourceUnsupported = 6,
+		/// <summary>Synchronization isn't required.</summary>
 		NotRequired = 7,
 	}
 

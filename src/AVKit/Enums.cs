@@ -66,10 +66,13 @@ namespace AVKit {
 		ActiveHighlighted,
 	}
 
+	/// <summary>Enumerates the reasons the state of the legible media options menu changed.</summary>
 	[NoTV, Mac (26, 4), iOS (26, 4), MacCatalyst (26, 4)]
 	[Native]
 	public enum AVLegibleMediaOptionsMenuStateChangeReason : long {
+		/// <summary>There's no specific reason.</summary>
 		None = 0,
+		/// <summary>The language of the selected option doesn't match the language of the audio.</summary>
 		LanguageMismatch,
 	}
 

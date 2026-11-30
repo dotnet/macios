@@ -912,8 +912,6 @@ F:AVKit.AVKitError.ContentDisallowedByPasscode
 F:AVKit.AVKitError.ContentDisallowedByProfile
 F:AVKit.AVKitError.ContentRatingUnknown
 F:AVKit.AVKitError.RecordingFailed
-F:AVKit.AVLegibleMediaOptionsMenuStateChangeReason.LanguageMismatch
-F:AVKit.AVLegibleMediaOptionsMenuStateChangeReason.None
 F:AVKit.AVPlaybackUserInterfacePlaybackState.Normal
 F:AVKit.AVPlaybackUserInterfacePlaybackState.Scanning
 F:AVKit.AVPlaybackUserInterfacePlaybackState.Scrubbing
@@ -53433,7 +53431,6 @@ T:AVKit.AVInterstitialTimeRange
 T:AVKit.AVKitMetadataIdentifier
 T:AVKit.AVLegibleMediaOptionsMenuController
 T:AVKit.AVLegibleMediaOptionsMenuState
-T:AVKit.AVLegibleMediaOptionsMenuStateChangeReason
 T:AVKit.AVNavigationMarkersGroup
 T:AVKit.AVPictureInPictureControllerContentSource
 T:AVKit.AVPictureInPictureVideoCallViewController

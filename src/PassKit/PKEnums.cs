@@ -520,9 +520,11 @@ namespace PassKit {
 		Restricted = 2,
 	}
 
+	/// <summary>Enumerates the capabilities of the pass library.</summary>
 	[iOS (26, 0), Mac (26, 0), MacCatalyst (26, 0), NoTV]
 	[Native]
 	public enum PKPassLibraryCapability : long {
+		/// <summary>The capability to add passes in the background.</summary>
 		BackgroundAddPasses,
 	}
 }

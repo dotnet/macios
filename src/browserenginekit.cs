@@ -1102,22 +1102,36 @@ namespace BrowserEngineKit {
 		Mixed,
 	}
 
+	/// <summary>Enumerates the types of accessibility containers in web content.</summary>
 	[Flags]
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum BEAccessibilityContainerType : ulong {
+		/// <summary>Not a container.</summary>
 		None = 0x0,
+		/// <summary>A landmark region.</summary>
 		Landmark = 1uL << 0,
+		/// <summary>A table.</summary>
 		Table = 1uL << 1,
+		/// <summary>A list.</summary>
 		List = 1uL << 2,
+		/// <summary>A group of form controls.</summary>
 		Fieldset = 1uL << 3,
+		/// <summary>A dialog.</summary>
 		Dialog = 1uL << 4,
+		/// <summary>A tree.</summary>
 		Tree = 1uL << 5,
+		/// <summary>A frame.</summary>
 		Frame = 1uL << 6,
+		/// <summary>An article.</summary>
 		Article = 1uL << 7,
+		/// <summary>A group of semantically related content.</summary>
 		SemanticGroup = 1uL << 8,
+		/// <summary>A scrollable area.</summary>
 		ScrollArea = 1uL << 9,
+		/// <summary>An alert.</summary>
 		Alert = 1uL << 10,
+		/// <summary>A list of terms and their descriptions.</summary>
 		DescriptionList = 1uL << 11,
 	}
 

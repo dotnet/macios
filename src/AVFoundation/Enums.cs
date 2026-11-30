@@ -1755,20 +1755,22 @@ namespace AVFoundation {
 		High = 1,
 	}
 
+	/// <summary>Enumerates the factors that contribute to system pressure on a capture device.</summary>
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[NoMac]
 	[Flags]
 	[Native]
 	public enum AVCaptureSystemPressureFactors : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No factors.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The system temperature is elevated.</summary>
 		SystemTemperature = (1 << 0),
-		/// <summary>To be added.</summary>
+		/// <summary>The peak power is elevated.</summary>
 		PeakPower = (1 << 1),
-		/// <summary>To be added.</summary>
+		/// <summary>The depth module temperature is elevated.</summary>
 		DepthModuleTemperature = (1 << 2),
+		/// <summary>The camera temperature is elevated.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0)]
 		CameraTemperature = (1uL << 3),
 		/// <summary>Indicates that the system is 30 seconds away from unexpected power off.</summary>

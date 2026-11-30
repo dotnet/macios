@@ -820,7 +820,6 @@ F:AVFoundation.AVCaptureDeviceType.External
 F:AVFoundation.AVCaptureDeviceType.ExternalUnknown
 F:AVFoundation.AVCaptureDeviceType.Microphone
 F:AVFoundation.AVCaptureSessionInterruptionReason.SensitiveContentMitigationActivated
-F:AVFoundation.AVCaptureSystemPressureFactors.CameraTemperature
 F:AVFoundation.AVCaptureSystemUserInterface.MicrophoneModes
 F:AVFoundation.AVCaptureSystemUserInterface.VideoEffects
 F:AVFoundation.AVCaptureTimecodeGeneratorSynchronizationStatus.NotRequired
@@ -54029,7 +54028,6 @@ T:AVFoundation.AVCaptureSmartFramingMonitor
 T:AVFoundation.AVCaptureSpatialAudioMetadataSampleGenerator
 T:AVFoundation.AVCaptureSystemExposureBiasSlider
 T:AVFoundation.AVCaptureSystemExposureBiasSliderCallback
-T:AVFoundation.AVCaptureSystemPressureFactors
 T:AVFoundation.AVCaptureSystemPressureLevel
 T:AVFoundation.AVCaptureSystemPressureState
 T:AVFoundation.AVCaptureSystemUserInterface

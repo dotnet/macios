@@ -2458,10 +2458,6 @@ F:CoreVideo.CVPixelFormatType.TwoComponent16
 F:CoreVideo.CVPixelFormatType.TwoComponent16Half
 F:CoreVideo.CVPixelFormatType.TwoComponent32Float
 F:CoreVideo.CVPixelFormatType.TwoComponent8
-F:CoreVideo.CVVersatileBayerPattern.Bggr
-F:CoreVideo.CVVersatileBayerPattern.Gbrg
-F:CoreVideo.CVVersatileBayerPattern.Grbg
-F:CoreVideo.CVVersatileBayerPattern.Rggb
 F:CryptoTokenKit.TKErrorCode.AuthenticationFailed
 F:CryptoTokenKit.TKErrorCode.AuthenticationNeeded
 F:CryptoTokenKit.TKErrorCode.BadParameter
@@ -55431,7 +55427,6 @@ T:CoreVideo.CVPixelFormatComponentRange
 T:CoreVideo.CVPixelFormatComponentRangeKeys
 T:CoreVideo.CVPixelFormatKeys
 T:CoreVideo.CVPixelFormatTypeExtensions
-T:CoreVideo.CVVersatileBayerPattern
 T:CoreWlan.CWChannel
 T:CoreWlan.CWIbssModeSecurity
 T:CoreWlan.CWKeychain

@@ -817,73 +817,96 @@ namespace Vision {
 		All,
 	}
 
+	/// <summary>Enumerates the joints that can be detected in a human hand pose.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum VNHumanHandPoseObservationJointName {
+		/// <summary>No joint.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The wrist.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameWrist")]
 		Wrist,
 
+		/// <summary>The carpometacarpal joint of the thumb, at its base.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameThumbCMC")]
 		ThumbCmc,
 
+		/// <summary>The metacarpophalangeal joint of the thumb.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameThumbMP")]
 		ThumbMP,
 
+		/// <summary>The interphalangeal joint of the thumb.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameThumbIP")]
 		ThumbIP,
 
+		/// <summary>The tip of the thumb.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameThumbTip")]
 		ThumbTip,
 
+		/// <summary>The metacarpophalangeal joint of the index finger, at its base.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameIndexMCP")]
 		IndexMcp,
 
+		/// <summary>The proximal interphalangeal joint of the index finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameIndexPIP")]
 		IndexPip,
 
+		/// <summary>The distal interphalangeal joint of the index finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameIndexDIP")]
 		IndexDip,
 
+		/// <summary>The tip of the index finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameIndexTip")]
 		IndexTip,
 
+		/// <summary>The metacarpophalangeal joint of the middle finger, at its base.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameMiddleMCP")]
 		MiddleMcp,
 
+		/// <summary>The proximal interphalangeal joint of the middle finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameMiddlePIP")]
 		MiddlePip,
 
+		/// <summary>The distal interphalangeal joint of the middle finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameMiddleDIP")]
 		MiddleDip,
 
+		/// <summary>The tip of the middle finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameMiddleTip")]
 		MiddleTip,
 
+		/// <summary>The metacarpophalangeal joint of the ring finger, at its base.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameRingMCP")]
 		RingMcp,
 
+		/// <summary>The proximal interphalangeal joint of the ring finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameRingPIP")]
 		RingPip,
 
+		/// <summary>The distal interphalangeal joint of the ring finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameRingDIP")]
 		RingDip,
 
+		/// <summary>The tip of the ring finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameRingTip")]
 		RingTip,
 
+		/// <summary>The metacarpophalangeal joint of the little finger, at its base.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameLittleMCP")]
 		LittleMcp,
 
+		/// <summary>The proximal interphalangeal joint of the little finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameLittlePIP")]
 		LittlePip,
 
+		/// <summary>The distal interphalangeal joint of the little finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameLittleDIP")]
 		LittleDip,
 
+		/// <summary>The tip of the little finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameLittleTip")]
 		LittleTip,
 	}

@@ -38534,11 +38534,15 @@ namespace UIKit {
 		UIApplicationCategoryWebBrowser = 1,
 	}
 
+	/// <summary>Enumerates whether an app is the default app for a category.</summary>
 	[NoTV, NoMacCatalyst, iOS (18, 2)]
 	[Native]
 	public enum UIApplicationCategoryDefaultStatus : long {
+		/// <summary>The status isn't available.</summary>
 		Unavailable,
+		/// <summary>The app is the default app for the category.</summary>
 		IsDefault,
+		/// <summary>The app isn't the default app for the category.</summary>
 		NotDefault,
 	}
 

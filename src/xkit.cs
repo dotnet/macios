@@ -3794,11 +3794,15 @@ namespace UIKit {
 		NSTextAttachmentViewProvider GetCachedTextAttachmentViewProvider (NSTextLayoutManager textLayoutManager, NSTextAttachment attachment);
 	}
 
+	/// <summary>Enumerates the kinds of text segments that can be enumerated.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSTextLayoutManagerSegmentType : long {
+		/// <summary>Segments used for standard text layout.</summary>
 		Standard = 0,
+		/// <summary>Segments used to draw the selection.</summary>
 		Selection = 1,
+		/// <summary>Segments used to draw highlights.</summary>
 		Highlight = 2,
 	}
 

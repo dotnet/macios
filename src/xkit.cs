@@ -5432,6 +5432,7 @@ namespace UIKit {
 		UndoRedo,
 	}
 
+	/// <summary>Enumerates the states of a Writing Tools coordinator.</summary>
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
 	[Native]
 #if MONOMAC

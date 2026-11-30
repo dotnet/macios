@@ -162,21 +162,34 @@ namespace CoreMidi {
 		MixedDataSetPayload = 9,
 	}
 
+	/// <summary>Enumerates the status values of MIDI system messages.</summary>
 	[iOS (14, 0), TV (15, 0)]
 	[MacCatalyst (14, 0)]
 	[NativeName ("MIDISystemStatus")]
 	public enum MidiSystemStatus : uint {
+		/// <summary>Marks the start of a system exclusive message.</summary>
 		StartOfExclusive = 240,
+		/// <summary>Marks the end of a system exclusive message.</summary>
 		EndOfExclusive = 247,
+		/// <summary>A MIDI time code quarter frame message.</summary>
 		Mtc = 241,
+		/// <summary>A song position pointer message.</summary>
 		SongPosPointer = 242,
+		/// <summary>A song select message.</summary>
 		SongSelect = 243,
+		/// <summary>A tune request message.</summary>
 		TuneRequest = 246,
+		/// <summary>A timing clock message.</summary>
 		TimingClock = 248,
+		/// <summary>A message that starts playback.</summary>
 		Start = 250,
+		/// <summary>A message that continues playback.</summary>
 		Continue = 251,
+		/// <summary>A message that stops playback.</summary>
 		Stop = 252,
+		/// <summary>An active sensing message.</summary>
 		ActiveSending = 254,
+		/// <summary>A system reset message.</summary>
 		SystemReset = 255,
 	}
 

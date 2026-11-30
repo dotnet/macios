@@ -1803,18 +1803,6 @@ F:CoreMidi.MidiCIProfileIdStandard.ProfileIdByte1
 F:CoreMidi.MidiCIProfileIdStandard.ProfileLevel
 F:CoreMidi.MidiCIProfileIdStandard.ProfileNumber
 F:CoreMidi.MidiCIProfileIdStandard.ProfileVersion
-F:CoreMidi.MidiSystemStatus.ActiveSending
-F:CoreMidi.MidiSystemStatus.Continue
-F:CoreMidi.MidiSystemStatus.EndOfExclusive
-F:CoreMidi.MidiSystemStatus.Mtc
-F:CoreMidi.MidiSystemStatus.SongPosPointer
-F:CoreMidi.MidiSystemStatus.SongSelect
-F:CoreMidi.MidiSystemStatus.Start
-F:CoreMidi.MidiSystemStatus.StartOfExclusive
-F:CoreMidi.MidiSystemStatus.Stop
-F:CoreMidi.MidiSystemStatus.SystemReset
-F:CoreMidi.MidiSystemStatus.TimingClock
-F:CoreMidi.MidiSystemStatus.TuneRequest
 F:CoreMidi.MidiUmpCIObjectBackingType.DriverDevice
 F:CoreMidi.MidiUmpCIObjectBackingType.Unknown
 F:CoreMidi.MidiUmpCIObjectBackingType.UsbMidi
@@ -54632,7 +54620,6 @@ T:CoreMidi.MidiCIResponder
 T:CoreMidi.MidiCISession
 T:CoreMidi.MidiCISessionDisconnectHandler
 T:CoreMidi.MidiReceiveBlock
-T:CoreMidi.MidiSystemStatus
 T:CoreMidi.MidiUmpCIObjectBackingType
 T:CoreMidi.MidiUmpCIProfile
 T:CoreMidi.MidiUmpEndpoint

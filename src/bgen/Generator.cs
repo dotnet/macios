@@ -3503,7 +3503,7 @@ public partial class Generator : IMemberGatherer {
 				} else if (isNSObject && !isForcedType) {
 					by_ref_processing.AppendFormat ("{0} = Runtime.GetNSObject<{1}> ({0}Value)!;\n", pi.Name.GetSafeParamName (), TypeManager.RenderType (elementType));
 				} else if (isNSObject || isINativeObjectSubclass) {
-					if (!pi.IsOut)
+					if (!pi.IsOut && !(isForcedType && isForcedOwns))
 						by_ref_processing.AppendFormat ("if ({0}Value != {0}.GetHandle ())\n\t", pi.Name.GetSafeParamName ());
 					by_ref_processing.AppendFormat ("{0} = Runtime.GetINativeObject<{1}> ({0}Value, {2}, {3})!;\n", pi.Name.GetSafeParamName (), TypeManager.RenderType (elementType), isForcedType ? "true" : "false", (isForcedType && isForcedOwns) ? "true" : "false");
 				} else {

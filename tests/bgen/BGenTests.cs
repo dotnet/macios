@@ -513,6 +513,10 @@ namespace GeneratorTests {
 						Assert.That (((MethodReference) lookup.Operand).Parameters.Count, Is.EqualTo (3), typeName);
 						Assert.That (lookup.Previous.Previous.OpCode, Is.EqualTo (OpCodes.Ldc_I4_1), $"{typeName}: forced type");
 						Assert.That (lookup.Previous.OpCode, Is.EqualTo (handler == "ForcedOwnedObjectHandler" ? OpCodes.Ldc_I4_1 : OpCodes.Ldc_I4_0), $"{typeName}: owns");
+						if (typeName == $"NID{handler}") {
+							var comparesHandle = method.Body.Instructions.Any (v => v.Operand is MethodReference mr && mr.Name == "GetHandle");
+							Assert.That (comparesHandle, Is.EqualTo (handler != "ForcedOwnedObjectHandler"), $"{typeName}: only compare handles for unowned results");
+						}
 					}
 				}
 			}

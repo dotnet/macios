@@ -6362,8 +6362,10 @@ namespace HealthKit {
 		NativeHandle Constructor (string system, [NullAllowed] string version, string code);
 	}
 
+	/// <summary>Enumerates the domains of health concepts.</summary>
 	[MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum HKHealthConceptDomain {
+		/// <summary>The medication domain.</summary>
 		[Field ("HKHealthConceptDomainMedication")]
 		Medication,
 	}

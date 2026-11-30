@@ -3199,7 +3199,6 @@ F:HealthKit.HKFhirResourceType.Coverage
 F:HealthKit.HKFhirResourceType.DiagnosticReport
 F:HealthKit.HKFhirResourceType.DocumentReference
 F:HealthKit.HKFhirResourceType.MedicationRequest
-F:HealthKit.HKHealthConceptDomain.Medication
 F:HealthKit.HKHeartRateRecoveryTestType.MaxExercise
 F:HealthKit.HKHeartRateRecoveryTestType.PredictionNonExercise
 F:HealthKit.HKHeartRateRecoveryTestType.PredictionSubMaxExercise
@@ -55871,7 +55870,6 @@ T:HealthKit.HKFhirVersion
 T:HealthKit.HKGad7Assessment
 T:HealthKit.HKGlassesLensSpecification
 T:HealthKit.HKGlassesPrescription
-T:HealthKit.HKHealthConceptDomain
 T:HealthKit.HKHealthConceptIdentifier
 T:HealthKit.HKHealthStore_HKWorkoutRelationship
 T:HealthKit.HKHealthStoreCompletionHandler

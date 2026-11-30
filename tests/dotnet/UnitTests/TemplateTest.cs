@@ -269,7 +269,24 @@ namespace Xamarin.Tests {
 			}
 		}
 
-		void ExecuteXpcServiceTemplate (string directory, string serviceDirectory, Dictionary<string, string> properties)
+		[TestCase (false)]
+		[TestCase (true)]
+		public void ExecuteTrimmedXpcServiceTemplate (bool publishAot)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (ApplePlatform.MacOSX);
+
+			var directory = Cache.CreateTemporaryDirectory ();
+			var serviceDirectory = Path.Combine (directory, "macos-xpc-service");
+			DotNet.AssertNew (serviceDirectory, "macos-xpc-service", language: "C#");
+			var properties = GetDefaultProperties (GetDefaultRuntimeIdentifier (ApplePlatform.MacOSX));
+			properties ["Configuration"] = "Release";
+			if (!publishAot)
+				properties ["TrimMode"] = "full";
+			properties ["PublishAot"] = publishAot.ToString ();
+			ExecuteXpcServiceTemplate (directory, serviceDirectory, properties, publishAot);
+		}
+
+		void ExecuteXpcServiceTemplate (string directory, string serviceDirectory, Dictionary<string, string> properties, bool publish = false)
 		{
 			var hostDirectory = Path.Combine (directory, "Host");
 			Directory.CreateDirectory (hostDirectory);
@@ -317,14 +334,18 @@ namespace Xamarin.Tests {
 				}
 				Console.WriteLine ("All XPC proxies replied and were disposed.");
 				""");
-			DotNet.AssertBuild (project, properties);
+			if (publish)
+				DotNet.AssertPublish (project, properties);
+			else
+				DotNet.AssertBuild (project, properties);
 			var linkItems = Directory.GetFiles (serviceDirectory, "_MainLinkWith.items", SearchOption.AllDirectories);
 			Assert.That (linkItems, Is.Not.Empty, "Native link inputs");
 			foreach (var file in linkItems)
 				Assert.That (File.ReadAllText (file), Does.Not.Contain ("libextension"), "XPC services must not link NSExtensionMain");
 			var runtimeIdentifiers = GetDefaultRuntimeIdentifier (ApplePlatform.MacOSX);
 			if (CanExecute (ApplePlatform.MacOSX, runtimeIdentifiers)) {
-				var executable = GetNativeExecutable (ApplePlatform.MacOSX, GetAppPath (project, ApplePlatform.MacOSX, runtimeIdentifiers));
+				var configuration = properties.TryGetValue ("Configuration", out var value) ? value : "Debug";
+				var executable = GetNativeExecutable (ApplePlatform.MacOSX, GetAppPath (project, ApplePlatform.MacOSX, runtimeIdentifiers, configuration));
 				var exitCode = ExecutionHelper.Execute (executable, [], out string? output, TimeSpan.FromSeconds (45));
 				Assert.That (exitCode, Is.Zero, output);
 				Assert.That (output, Does.Contain ("All XPC proxies replied and were disposed."));

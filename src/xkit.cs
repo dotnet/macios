@@ -4556,15 +4556,23 @@ namespace UIKit {
 		Down,
 	}
 
+	/// <summary>Enumerates the destinations a text selection can move to.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSTextSelectionNavigationDestination : long {
+		/// <summary>The next or previous character.</summary>
 		Character,
+		/// <summary>The next or previous word.</summary>
 		Word,
+		/// <summary>The next or previous line.</summary>
 		Line,
+		/// <summary>The next or previous sentence.</summary>
 		Sentence,
+		/// <summary>The next or previous paragraph.</summary>
 		Paragraph,
+		/// <summary>The start or end of the text container.</summary>
 		Container,
+		/// <summary>The start or end of the document.</summary>
 		Document,
 	}
 

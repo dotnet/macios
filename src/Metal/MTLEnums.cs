@@ -2182,15 +2182,21 @@ namespace Metal {
 		MinimizeMemory = (1uL << 5),
 	}
 
+	/// <summary>Enumerates the errors that can occur when using a binary archive.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	[ErrorDomain ("MTLBinaryArchiveDomain")]
 	[Native]
 	public enum MTLBinaryArchiveError : ulong {
+		/// <summary>No error occurred.</summary>
 		None = 0,
+		/// <summary>The archive file is invalid.</summary>
 		InvalidFile = 1,
+		/// <summary>The archive contains an unexpected element.</summary>
 		UnexpectedElement = 2,
+		/// <summary>Compiling a function for the archive failed.</summary>
 		CompilationFailure = 3,
+		/// <summary>An internal error occurred.</summary>
 		InternalError = 4,
 	}
 

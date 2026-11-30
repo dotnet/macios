@@ -4223,11 +4223,6 @@ F:Metal.MTLArgumentType.PrimitiveAccelerationStructure
 F:Metal.MTLArgumentType.VisibleFunctionTable
 F:Metal.MTLAttributeFormat.FloatRG11B10
 F:Metal.MTLAttributeFormat.FloatRGB9E5
-F:Metal.MTLBinaryArchiveError.CompilationFailure
-F:Metal.MTLBinaryArchiveError.InternalError
-F:Metal.MTLBinaryArchiveError.InvalidFile
-F:Metal.MTLBinaryArchiveError.None
-F:Metal.MTLBinaryArchiveError.UnexpectedElement
 F:Metal.MTLBindingAccess.ReadOnly
 F:Metal.MTLBindingAccess.ReadWrite
 F:Metal.MTLBindingAccess.WriteOnly
@@ -56892,7 +56887,6 @@ T:Metal.MTLAttributeDescriptor
 T:Metal.MTLAttributeDescriptorArray
 T:Metal.MTLBarrierScope
 T:Metal.MTLBinaryArchiveDescriptor
-T:Metal.MTLBinaryArchiveError
 T:Metal.MTLBindingAccess
 T:Metal.MTLBindingType
 T:Metal.MTLBlitPassDescriptor

@@ -251,18 +251,24 @@ namespace ScreenCaptureKit {
 		HdrCanonicalDisplay,
 	}
 
+	/// <summary>Enumerates the presets that configure a stream for common capture scenarios.</summary>
 	[UnsupportedSimulator ("ios")]
 	[NoTV, iOS (27, 0), Mac (15, 0), MacCatalyst (18, 2)]
 	[Native]
 	public enum SCStreamConfigurationPreset : long {
+		/// <summary>Streams high dynamic range content for the local display.</summary>
 		[NoiOS]
 		CaptureHdrStreamLocalDisplay,
+		/// <summary>Streams high dynamic range content for a canonical reference display.</summary>
 		[NoiOS]
 		CaptureHdrStreamCanonicalDisplay,
+		/// <summary>Takes a high dynamic range screenshot for the local display.</summary>
 		[NoiOS]
 		CaptureHdrScreenshotLocalDisplay,
+		/// <summary>Takes a high dynamic range screenshot for a canonical reference display.</summary>
 		[NoiOS]
 		CaptureHdrScreenshotCanonicalDisplay,
+		/// <summary>Records high dynamic range content in HDR10, while preserving the standard dynamic range look.</summary>
 		[iOS (27, 0), MacCatalyst (26, 0), Mac (26, 0)]
 		CaptureHdrRecordingPreservedSdrHdr10,
 	}

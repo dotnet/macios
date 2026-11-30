@@ -3245,9 +3245,6 @@ F:HealthKit.HKQuantityTypeIdentifier.WaterTemperature
 F:HealthKit.HKQuantityTypeIdentifier.WorkoutEffortScore
 F:HealthKit.HKStatisticsOptions.Duration
 F:HealthKit.HKStatisticsOptions.MostRecent
-F:HealthKit.HKVerifiableClinicalRecordSourceType.EuDigitalCovidCertificate
-F:HealthKit.HKVerifiableClinicalRecordSourceType.None
-F:HealthKit.HKVerifiableClinicalRecordSourceType.SmartHealthCard
 F:HealthKit.HKVisionEye.Left
 F:HealthKit.HKVisionEye.Right
 F:HealthKit.HKVisionPrescriptionType.Contacts
@@ -55781,7 +55778,6 @@ T:HealthKit.HKUserAnnotatedMedicationType
 T:HealthKit.HKVerifiableClinicalRecord
 T:HealthKit.HKVerifiableClinicalRecordQuery
 T:HealthKit.HKVerifiableClinicalRecordQueryResultHandler
-T:HealthKit.HKVerifiableClinicalRecordSourceType
 T:HealthKit.HKVerifiableClinicalRecordSubject
 T:HealthKit.HKVisionEye
 T:HealthKit.HKVisionPrescription

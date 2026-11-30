@@ -179,15 +179,19 @@ namespace HealthKit {
 		Indeterminate,
 	}
 
+	/// <summary>Enumerates the source types of a verifiable clinical record.</summary>
 	[iOS (15, 4), MacCatalyst (15, 4)]
 	public enum HKVerifiableClinicalRecordSourceType {
+		/// <summary>No source type.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>A SMART Health Card.</summary>
 		[Field ("HKVerifiableClinicalRecordSourceTypeSMARTHealthCard")]
 		SmartHealthCard,
 
+		/// <summary>An EU Digital COVID Certificate.</summary>
 		[Field ("HKVerifiableClinicalRecordSourceTypeEUDigitalCOVIDCertificate")]
 		EuDigitalCovidCertificate,
 	}

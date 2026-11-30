@@ -1433,11 +1433,16 @@ namespace AudioUnit {
 		Ended = 1,
 	}
 
+	/// <summary>Enumerates the types of audio unit events.</summary>
 	[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
 	public enum AudioUnitEventType : uint {
+		/// <summary>The value of a parameter changed.</summary>
 		ParameterValueChange = 0,
+		/// <summary>The user started changing a parameter.</summary>
 		BeginParameterChangeGesture = 1,
+		/// <summary>The user finished changing a parameter.</summary>
 		EndParameterChangeGesture = 2,
+		/// <summary>A property changed.</summary>
 		PropertyChange = 3,
 	}
 

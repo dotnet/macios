@@ -596,10 +596,6 @@ F:AudioUnit.AudioComponentInstantiationOptions.LoadedRemotely
 F:AudioUnit.AudioComponentStatus.InstanceTimedOut
 F:AudioUnit.AudioComponentType.SpeechSynthesize
 F:AudioUnit.AudioComponentValidationParameter.LoadOutOfProcess
-F:AudioUnit.AudioUnitEventType.BeginParameterChangeGesture
-F:AudioUnit.AudioUnitEventType.EndParameterChangeGesture
-F:AudioUnit.AudioUnitEventType.ParameterValueChange
-F:AudioUnit.AudioUnitEventType.PropertyChange
 F:AudioUnit.AudioUnitParameterType.DynamicsProcessorOverallGain
 F:AudioUnit.AudioUnitParameterUnit.MIDI2Controller
 F:AudioUnit.AudioUnitStatus.ComponentManagerNotSupported
@@ -52734,7 +52730,6 @@ T:AudioUnit.AU3DMixerRenderingFlags
 T:AudioUnit.AudioComponentValidationResult
 T:AudioUnit.AudioObjectPropertyScope
 T:AudioUnit.AudioUnitBusType
-T:AudioUnit.AudioUnitEventType
 T:AudioUnit.AudioUnitParameterOptions
 T:AudioUnit.AudioUnitSubType
 T:AudioUnit.AUImplementorStringFromValueCallback

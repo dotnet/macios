@@ -2206,7 +2206,7 @@ namespace CoreImage {
 		NSString Point1 { get; }
 	}
 
-	/// <summary>Enumerates how much dynamic range Core Image uses when it renders.</summary>
+	/// <summary>Enumerates the tone mapping modes that Core Image uses when it renders.</summary>
 	[MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0), TV (26, 0)]
 	enum CIDynamicRangeOption {
 		/// <summary>Standard dynamic range. Images with content headroom metadata are tone mapped to a maximum pixel value of 1.0.</summary>

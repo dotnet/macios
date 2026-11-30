@@ -56,14 +56,20 @@ namespace CoreLocation {
 		Far,
 	}
 
+	/// <summary>Enumerates the error codes reported by the location push service.</summary>
 	[ErrorDomain ("CLLocationPushServiceErrorDomain")]
 	[iOS (15, 0), NoTV, NoMacCatalyst, NoMac]
 	[Native]
 	public enum CLLocationPushServiceError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 0,
+		/// <summary>The app doesn't have a location push service extension.</summary>
 		MissingPushExtension = 1,
+		/// <summary>The push server environment isn't specified.</summary>
 		MissingPushServerEnvironment = 2,
+		/// <summary>The app is missing a required entitlement.</summary>
 		MissingEntitlement = 3,
+		/// <summary>The platform doesn't support location push.</summary>
 		UnsupportedPlatform = 4,
 	}
 

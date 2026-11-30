@@ -16741,9 +16741,13 @@ namespace MetalPerformanceShaders {
 		MantissaBit = 0x0003FC00,
 	}
 
+	/// <summary>Enumerates the bit shifts of the parts of a floating point value.</summary>
 	public enum MPSFloatDataTypeShift : uint {
+		/// <summary>The shift of the sign bit.</summary>
 		SignShift = 23,
+		/// <summary>The shift of the exponent bits.</summary>
 		ExponentShift = 18,
+		/// <summary>The shift of the mantissa bits.</summary>
 		MantissaShift = 10,
 	}
 

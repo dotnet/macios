@@ -2318,7 +2318,7 @@ namespace AVFoundation {
 	[Flags]
 	[Native]
 	public enum AVCapturePrimaryConstituentDeviceRestrictedSwitchingBehaviorConditions : ulong {
-		/// <summary>Don't allow switching based on any condition.</summary>
+		/// <summary>Disallow fallback switching. Switching needed to satisfy the requested zoom factor is still allowed.</summary>
 		None = 0x0,
 		/// <summary>Allow switching when the video zoom changes.</summary>
 		VideoZoomChanged = 1uL << 0,

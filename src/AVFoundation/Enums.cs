@@ -1981,9 +1981,12 @@ namespace AVFoundation {
 		PlayAndRecordVoice = 2,
 	}
 
+	/// <summary>Enumerates the types of data in a content key response.</summary>
 	[MacCatalyst (13, 1)]
 	public enum AVContentKeyResponseDataType {
+		/// <summary>The response contains FairPlay Streaming key response data.</summary>
 		FairPlayStreamingKeyResponseData,
+		/// <summary>The response contains authorization token data.</summary>
 		[MacCatalyst (13, 1)]
 		AuthorizationTokenData,
 	}

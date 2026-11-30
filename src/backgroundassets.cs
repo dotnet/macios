@@ -54,16 +54,24 @@ namespace BackgroundAssets {
 		SessionDownloadNotPermittedBeforeAppLaunch = 206,
 	}
 
+	/// <summary>Enumerates the status of an asset pack.</summary>
 	[TV (26, 0), iOS (26, 0), MacCatalyst (26, 0), Mac (26, 0)]
 	[Flags]
 	[Native]
 	public enum BAAssetPackStatus : ulong {
+		/// <summary>The asset pack is available to download.</summary>
 		DownloadAvailable = 1uL << 0,
+		/// <summary>An update of the asset pack is available.</summary>
 		UpdateAvailable = 1uL << 1,
+		/// <summary>The asset pack is up to date.</summary>
 		UpToDate = 1uL << 2,
+		/// <summary>The asset pack is out of date.</summary>
 		OutOfDate = 1uL << 3,
+		/// <summary>The asset pack is obsolete.</summary>
 		Obsolete = 1uL << 4,
+		/// <summary>The asset pack is being downloaded.</summary>
 		Downloading = 1uL << 5,
+		/// <summary>The asset pack is downloaded.</summary>
 		Downloaded = 1uL << 6,
 	}
 

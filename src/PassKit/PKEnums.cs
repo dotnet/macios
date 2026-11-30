@@ -418,11 +418,14 @@ namespace PassKit {
 		RegionNotSupported = 8,
 	}
 
+	/// <summary>Enumerates the errors that can occur when sharing a secure element pass.</summary>
 	[iOS (16, 0), NoTV, MacCatalyst (16, 0)]
 	[Native]
 	[ErrorDomain ("PKShareSecureElementPassErrorDomain")]
 	public enum PKShareSecureElementPassErrorCode : long {
+		/// <summary>An unknown error occurred.</summary>
 		UnknownError,
+		/// <summary>An error occurred while setting up the share.</summary>
 		SetupError,
 	}
 

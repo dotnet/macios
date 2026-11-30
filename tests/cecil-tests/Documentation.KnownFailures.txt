@@ -4548,8 +4548,6 @@ F:PassKit.PKPaymentButtonType.TopUp
 F:PassKit.PKPaymentErrorCode.CouponCodeExpired
 F:PassKit.PKPaymentErrorCode.CouponCodeInvalid
 F:PassKit.PKPaymentMethodType.EMoney
-F:PassKit.PKShareSecureElementPassErrorCode.SetupError
-F:PassKit.PKShareSecureElementPassErrorCode.UnknownError
 F:PassKit.PKShareSecureElementPassResult.Canceled
 F:PassKit.PKShareSecureElementPassResult.Failed
 F:PassKit.PKShareSecureElementPassResult.Shared
@@ -56813,7 +56811,6 @@ T:PassKit.PKRecurringPaymentSummaryItem
 T:PassKit.PKSecureElementPass
 T:PassKit.PKShareablePassMetadata
 T:PassKit.PKShareablePassMetadataPreview
-T:PassKit.PKShareSecureElementPassErrorCode
 T:PassKit.PKShareSecureElementPassResult
 T:PassKit.PKShareSecureElementPassViewController
 T:PassKit.PKShippingContactEditingMode

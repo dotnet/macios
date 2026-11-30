@@ -6084,11 +6084,6 @@ F:UIKit.UISplitViewControllerDisplayMode.TwoDisplaceSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoOverSecondary
 F:UIKit.UIStatusBarStyle.DarkContent
 F:UIKit.UITableViewStyle.InsetGrouped
-F:UIKit.UITitlebarToolbarStyle.Automatic
-F:UIKit.UITitlebarToolbarStyle.Expanded
-F:UIKit.UITitlebarToolbarStyle.Preference
-F:UIKit.UITitlebarToolbarStyle.Unified
-F:UIKit.UITitlebarToolbarStyle.UnifiedCompact
 F:UIKit.UITouchPhase.RegionEntered
 F:UIKit.UITouchPhase.RegionExited
 F:UIKit.UITouchPhase.RegionMoved
@@ -58184,7 +58179,6 @@ T:UIKit.UITextViewDelegateShouldInteractTextDelegate
 T:UIKit.UITextViewDelegateShouldInteractUrlDelegate
 T:UIKit.UITextViewRange
 T:UIKit.UITitlebar
-T:UIKit.UITitlebarToolbarStyle
 T:UIKit.UIToolbarAppearance
 T:UIKit.UIToolTipConfiguration
 T:UIKit.UIToolTipInteraction

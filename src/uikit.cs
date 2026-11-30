@@ -35069,15 +35069,21 @@ namespace UIKit {
 		Hidden,
 	}
 
+	/// <summary>Enumerates the styles of a toolbar in a title bar.</summary>
 	[MacCatalyst (14, 0)]
 	[NoiOS]
 	[NoTV]
 	[Native]
 	public enum UITitlebarToolbarStyle : long {
+		/// <summary>The system picks the style.</summary>
 		Automatic,
+		/// <summary>The toolbar is shown below the title.</summary>
 		Expanded,
+		/// <summary>The toolbar is shown in the style of a preferences window.</summary>
 		Preference,
+		/// <summary>The toolbar is shown next to the title.</summary>
 		Unified,
+		/// <summary>The toolbar is shown next to the title in a compact style.</summary>
 		UnifiedCompact,
 	}
 

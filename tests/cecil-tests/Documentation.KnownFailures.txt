@@ -4215,18 +4215,6 @@ F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Ndhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Nhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oidhw
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oihw
-F:MLCompute.MLCComparisonOperation.Equal
-F:MLCompute.MLCComparisonOperation.Greater
-F:MLCompute.MLCComparisonOperation.GreaterOrEqual
-F:MLCompute.MLCComparisonOperation.Less
-F:MLCompute.MLCComparisonOperation.LessOrEqual
-F:MLCompute.MLCComparisonOperation.LogicalAnd
-F:MLCompute.MLCComparisonOperation.LogicalNand
-F:MLCompute.MLCComparisonOperation.LogicalNor
-F:MLCompute.MLCComparisonOperation.LogicalNot
-F:MLCompute.MLCComparisonOperation.LogicalOr
-F:MLCompute.MLCComparisonOperation.LogicalXor
-F:MLCompute.MLCComparisonOperation.NotEqual
 F:MLCompute.MLCConvolutionType.Depthwise
 F:MLCompute.MLCConvolutionType.Standard
 F:MLCompute.MLCConvolutionType.Transposed
@@ -56802,7 +56790,6 @@ T:MLCompute.MLCArithmeticLayer
 T:MLCompute.MLCArithmeticOperationExtensions
 T:MLCompute.MLCBatchNormalizationLayer
 T:MLCompute.MLCComparisonLayer
-T:MLCompute.MLCComparisonOperation
 T:MLCompute.MLCComparisonOperationExtensions
 T:MLCompute.MLCConcatenationLayer
 T:MLCompute.MLCConvolutionDescriptor

@@ -2668,21 +2668,34 @@ namespace MLCompute {
 		bool Execute (NSDictionary<NSString, MLCTensorData> inputsData, [NullAllowed] NSDictionary<NSString, MLCTensorData> lossLabelsData, [NullAllowed] NSDictionary<NSString, MLCTensorData> lossLabelWeightsData, [NullAllowed] NSDictionary<NSString, MLCTensorData> outputsData, nuint batchSize, MLCExecutionOptions options, [NullAllowed] MLCGraphCompletionHandler completionHandler);
 	}
 
+	/// <summary>Enumerates the comparison and logical operations of a layer.</summary>
 	[TV (14, 5)]
 	[iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	enum MLCComparisonOperation {
+		/// <summary>Equal to.</summary>
 		Equal = 0,
+		/// <summary>Not equal to.</summary>
 		NotEqual = 1,
+		/// <summary>Less than.</summary>
 		Less = 2,
+		/// <summary>Greater than.</summary>
 		Greater = 3,
+		/// <summary>Less than or equal to.</summary>
 		LessOrEqual = 4,
+		/// <summary>Greater than or equal to.</summary>
 		GreaterOrEqual = 5,
+		/// <summary>Logical AND.</summary>
 		LogicalAnd = 6,
+		/// <summary>Logical OR.</summary>
 		LogicalOr = 7,
+		/// <summary>Logical NOT.</summary>
 		LogicalNot = 8,
+		/// <summary>Logical NAND.</summary>
 		LogicalNand = 9,
+		/// <summary>Logical NOR.</summary>
 		LogicalNor = 10,
+		/// <summary>Logical XOR.</summary>
 		LogicalXor = 11,
 	}
 

@@ -2161,13 +2161,18 @@ namespace AVFoundation {
 		DistributeSpaceAround = 3,
 	}
 
+	/// <summary>Enumerates the states of a caption conversion validator.</summary>
 	[iOS (18, 0), MacCatalyst (18, 0)]
 	[NoTV]
 	[Native]
 	public enum AVCaptionConversionValidatorStatus : long {
+		/// <summary>The validation hasn't started.</summary>
 		Unknown = 0,
+		/// <summary>The validation is in progress.</summary>
 		Validating = 1,
+		/// <summary>The validation has completed.</summary>
 		Completed = 2,
+		/// <summary>The validation was stopped.</summary>
 		Stopped = 3,
 	}
 

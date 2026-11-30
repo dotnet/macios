@@ -802,10 +802,6 @@ F:AVFoundation.AVAudioSessionCategoryOptions.FarFieldInput
 F:AVFoundation.AVAudioSessionCategoryOptions.OverrideMutedMicrophoneInterruption
 F:AVFoundation.AVAudioSessionErrorCode.ExpiredSession
 F:AVFoundation.AVAudioSessionErrorCode.SessionNotActive
-F:AVFoundation.AVCaptionConversionValidatorStatus.Completed
-F:AVFoundation.AVCaptionConversionValidatorStatus.Stopped
-F:AVFoundation.AVCaptionConversionValidatorStatus.Unknown
-F:AVFoundation.AVCaptionConversionValidatorStatus.Validating
 F:AVFoundation.AVCaptionConversionWarningType.ExcessMediaData
 F:AVFoundation.AVCaptionDecoration.LineThrough
 F:AVFoundation.AVCaptionDecoration.None
@@ -54078,7 +54074,6 @@ T:AVFoundation.AVCaption
 T:AVFoundation.AVCaptionConversionAdjustment
 T:AVFoundation.AVCaptionConversionTimeRangeAdjustment
 T:AVFoundation.AVCaptionConversionValidator
-T:AVFoundation.AVCaptionConversionValidatorStatus
 T:AVFoundation.AVCaptionConversionWarning
 T:AVFoundation.AVCaptionConversionWarningType
 T:AVFoundation.AVCaptionDecoration

@@ -62,10 +62,6 @@ F:ARKit.ARErrorCode.MicrophoneUnauthorized
 F:ARKit.ARErrorCode.RequestFailed
 F:ARKit.ARGeometryPrimitiveType.Line
 F:ARKit.ARGeometryPrimitiveType.Triangle
-F:ARKit.ARGeoTrackingAccuracy.High
-F:ARKit.ARGeoTrackingAccuracy.Low
-F:ARKit.ARGeoTrackingAccuracy.Medium
-F:ARKit.ARGeoTrackingAccuracy.Undetermined
 F:ARKit.ARGeoTrackingState.Initializing
 F:ARKit.ARGeoTrackingState.Localized
 F:ARKit.ARGeoTrackingState.Localizing
@@ -52925,7 +52921,6 @@ T:ARKit.ARGeoAnchor
 T:ARKit.ARGeometryElement
 T:ARKit.ARGeometryPrimitiveType
 T:ARKit.ARGeometrySource
-T:ARKit.ARGeoTrackingAccuracy
 T:ARKit.ARGeoTrackingConfiguration
 T:ARKit.ARGeoTrackingState
 T:ARKit.ARGeoTrackingStateReason

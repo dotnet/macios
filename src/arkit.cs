@@ -324,12 +324,17 @@ namespace ARKit {
 		High,
 	}
 
+	/// <summary>Enumerates the accuracy levels of geographic tracking.</summary>
 	[iOS (14, 0)]
 	[Native]
 	public enum ARGeoTrackingAccuracy : long {
+		/// <summary>The accuracy hasn't been determined yet.</summary>
 		Undetermined,
+		/// <summary>Low accuracy.</summary>
 		Low,
+		/// <summary>Medium accuracy.</summary>
 		Medium,
+		/// <summary>High accuracy.</summary>
 		High,
 	}
 

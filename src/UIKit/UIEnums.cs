@@ -3782,12 +3782,17 @@ namespace UIKit {
 		Black,
 	}
 
+	/// <summary>Enumerates the activation states of a scene.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UISceneActivationState : long {
+		/// <summary>The scene isn't attached to the app.</summary>
 		Unattached = -1,
+		/// <summary>The scene is in the foreground and receives events.</summary>
 		ForegroundActive,
+		/// <summary>The scene is in the foreground but doesn't receive events.</summary>
 		ForegroundInactive,
+		/// <summary>The scene is in the background.</summary>
 		Background,
 	}
 

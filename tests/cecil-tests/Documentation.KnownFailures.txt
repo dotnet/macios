@@ -6074,10 +6074,6 @@ F:UIKit.UIPressType.PageDown
 F:UIKit.UIPressType.PageUp
 F:UIKit.UIPressType.TVRemoteFourColors
 F:UIKit.UIPressType.TVRemoteOneTwoThree
-F:UIKit.UISceneActivationState.Background
-F:UIKit.UISceneActivationState.ForegroundActive
-F:UIKit.UISceneActivationState.ForegroundInactive
-F:UIKit.UISceneActivationState.Unattached
 F:UIKit.UISceneCaptureState.Active
 F:UIKit.UISceneCaptureState.Inactive
 F:UIKit.UISceneCaptureState.Unspecified
@@ -58228,7 +58224,6 @@ T:UIKit.UISceneAccessory
 T:UIKit.UISceneAccessoryRegistration
 T:UIKit.UISceneActivationConditions
 T:UIKit.UISceneActivationRequestOptions
-T:UIKit.UISceneActivationState
 T:UIKit.UISceneCaptureState
 T:UIKit.UISceneClosureConfirmation
 T:UIKit.UISceneCollectionJoinBehavior

@@ -2390,25 +2390,42 @@ namespace AVFoundation {
 		MonoModeOff = 127,
 	}
 
+	/// <summary>Enumerates the MIDI meta event types.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	[NativeName ("AVMIDIMetaEventType")]
 	public enum AVMidiMetaEventType : long {
+		/// <summary>A sequence number.</summary>
 		SequenceNumber = 0,
+		/// <summary>Text of any kind.</summary>
 		Text = 1,
+		/// <summary>A copyright notice.</summary>
 		Copyright = 2,
+		/// <summary>The name of the sequence or track.</summary>
 		TrackName = 3,
+		/// <summary>The name of an instrument.</summary>
 		Instrument = 4,
+		/// <summary>A lyric.</summary>
 		Lyric = 5,
+		/// <summary>A marker.</summary>
 		Marker = 6,
+		/// <summary>A cue point.</summary>
 		CuePoint = 7,
+		/// <summary>A MIDI channel prefix.</summary>
 		MidiChannel = 32,
+		/// <summary>A MIDI port.</summary>
 		MidiPort = 33,
+		/// <summary>The end of a track.</summary>
 		EndOfTrack = 47,
+		/// <summary>A tempo change.</summary>
 		Tempo = 81,
+		/// <summary>An SMPTE time offset.</summary>
 		SmpteOffset = 84,
+		/// <summary>A time signature.</summary>
 		TimeSignature = 88,
+		/// <summary>A key signature.</summary>
 		KeySignature = 89,
+		/// <summary>A sequencer-specific (proprietary) event.</summary>
 		ProprietaryEvent = 127,
 	}
 

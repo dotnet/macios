@@ -6051,9 +6051,6 @@ F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterial
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialDark
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialLight
 F:UIKit.UIButtonType.Close
-F:UIKit.UIContextMenuInteractionAppearance.Compact
-F:UIKit.UIContextMenuInteractionAppearance.Rich
-F:UIKit.UIContextMenuInteractionAppearance.Unknown
 F:UIKit.UIContextMenuInteractionCommitStyle.Dismiss
 F:UIKit.UIContextMenuInteractionCommitStyle.Pop
 F:UIKit.UIControlEvent.MenuActionTriggered
@@ -58476,7 +58473,6 @@ T:UIKit.UIContextMenuActionProvider
 T:UIKit.UIContextMenuConfiguration
 T:UIKit.UIContextMenuContentPreviewProvider
 T:UIKit.UIContextMenuInteraction
-T:UIKit.UIContextMenuInteractionAppearance
 T:UIKit.UIContextMenuInteractionCommitStyle
 T:UIKit.UIContextMenuSystem
 T:UIKit.UIControl

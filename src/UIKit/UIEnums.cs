@@ -4495,12 +4495,16 @@ namespace UIKit {
 		ReadableContent,
 	}
 
+	/// <summary>Enumerates the appearances of a context menu interaction.</summary>
 	[TV (17, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum UIContextMenuInteractionAppearance : long {
+		/// <summary>The appearance isn't known.</summary>
 		Unknown = 0,
+		/// <summary>The menu is shown with a rich appearance, including a preview.</summary>
 		Rich,
+		/// <summary>The menu is shown with a compact appearance.</summary>
 		Compact,
 	}
 

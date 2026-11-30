@@ -86,10 +86,13 @@ namespace PhotosUI {
 		Compatible = 2,
 	}
 
+	/// <summary>Enumerates the modes of a photo picker.</summary>
 	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum PHPickerMode : long {
+		/// <summary>The default mode.</summary>
 		Default = 0,
+		/// <summary>A compact mode.</summary>
 		Compact = 1,
 	}
 

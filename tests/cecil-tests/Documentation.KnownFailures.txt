@@ -4544,8 +4544,6 @@ F:Photos.PHPhotosError.RelinquishingLibraryBundleToWriter
 F:Photos.PHPhotosError.RequestNotSupportedForAsset
 F:Photos.PHPhotosError.SwitchingSystemPhotoLibrary
 F:Photos.PHPhotosError.UserCancelled
-F:PhotosUI.PHPickerMode.Compact
-F:PhotosUI.PHPickerMode.Default
 F:PhotosUI.PHSharedAlbumCreationSharingPolicy.Private
 F:PhotosUI.PHSharedAlbumCreationSharingPolicy.Public
 F:PushToTalk.PTChannelError.AppNotForeground
@@ -56691,7 +56689,6 @@ T:PhotosUI.PHEditingExtensionContext
 T:PhotosUI.PHPhotoLibrary_PhotosUISupport
 T:PhotosUI.PHPickerConfiguration
 T:PhotosUI.PHPickerFilter
-T:PhotosUI.PHPickerMode
 T:PhotosUI.PHPickerResult
 T:PhotosUI.PHPickerSearchText
 T:PhotosUI.PHPickerUpdateConfiguration

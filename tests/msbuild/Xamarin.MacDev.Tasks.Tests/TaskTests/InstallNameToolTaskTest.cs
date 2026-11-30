@@ -96,20 +96,21 @@ namespace Xamarin.MacDev.Tasks {
 			var tmp = Cache.CreateTemporaryDirectory ();
 			var root = Path.Combine (tmp, "output");
 			var events = Path.Combine (tmp, "events");
+			var arguments = Path.Combine (tmp, "arguments");
 			var xcrun = Path.Combine (tmp, "xcrun");
+			var customTool = Path.Combine (tmp, "custom install name tool");
 			var quotedEvents = "'" + events.Replace ("'", "'\\''") + "'";
+			var quotedArguments = "'" + arguments.Replace ("'", "'\\''") + "'";
 			File.WriteAllText (xcrun, $"""
 				#!/bin/sh
-				if [ "$1" = "--find" ]; then
-					printf 'find\n' >> {quotedEvents}
-					printf '%s\n' "$0"
-				else
-					printf 'start\n' >> {quotedEvents}
-					/bin/sleep 0.2
-					printf 'end\n' >> {quotedEvents}
-				fi
+				printf '%s\n' "$1" >> {quotedArguments}
+				printf 'start\n' >> {quotedEvents}
+				/bin/sleep 0.2
+				printf 'end\n' >> {quotedEvents}
 				""");
 			File.SetUnixFileMode (xcrun, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+			File.Copy (xcrun, customTool);
+			File.SetUnixFileMode (customTool, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
 
 			var task = CreateTask<InstallNameTool> ();
 			task.IntermediateNativeLibraryDir = root;
@@ -123,20 +124,34 @@ namespace Xamarin.MacDev.Tasks {
 				item.SetMetadata ("StampFile", Path.Combine (root, $"lib{i}.stamp"));
 				return (ITaskItem) item;
 			}).ToArray ();
+			var libraries = task.DynamicLibrary;
 
 			var path = Environment.GetEnvironmentVariable ("PATH");
 			try {
 				Environment.SetEnvironmentVariable ("PATH", tmp + Path.PathSeparator + path);
 				ExecuteTask (task);
 				ExecuteTask (task);
+
+				var item = task.DynamicLibrary [0];
+				var target = item.GetMetadata ("ReidentifiedPath");
+				var stamp = item.GetMetadata ("StampFile");
+				Assert.That (File.ReadAllText (stamp), Is.EqualTo ($"install_name_tool\n-id\n@rpath/lib0.dylib\n{target}.tmp"), "default stamp");
+				task.DynamicLibrary = [item];
+				task.InstallNameToolPath = customTool;
+				ExecuteTask (task);
+				ExecuteTask (task);
+				Assert.That (File.ReadAllText (stamp), Is.EqualTo ($"tool-path: {customTool}\n-id\n@rpath/lib0.dylib\n{target}.tmp"), "override stamp");
+				task.InstallNameToolPath = "";
+				ExecuteTask (task);
 			} finally {
 				Environment.SetEnvironmentVariable ("PATH", path);
 			}
 
 			var lines = File.ReadAllLines (events);
-			Assert.That (lines.Count (line => line == "find"), Is.EqualTo (1), "tool lookup");
-			Assert.That (lines.Count (line => line == "start"), Is.EqualTo (20), "tool invocations");
-			Assert.That (lines.Count (line => line == "end"), Is.EqualTo (20), "completed invocations");
+			Assert.That (lines.Count (line => line == "start"), Is.EqualTo (22), "tool invocations");
+			Assert.That (lines.Count (line => line == "end"), Is.EqualTo (22), "completed invocations");
+			Assert.That (File.ReadAllLines (arguments).Count (arg => arg == "install_name_tool"), Is.EqualTo (21), "xcrun invocations");
+			Assert.That (File.ReadAllLines (arguments).Count (arg => arg == "-id"), Is.EqualTo (1), "direct invocation");
 			var active = 0;
 			var peak = 0;
 			foreach (var line in lines) {
@@ -147,17 +162,17 @@ namespace Xamarin.MacDev.Tasks {
 			}
 			Assert.That (peak, Is.LessThanOrEqualTo (2), "concurrent invocations");
 			Assert.That (active, Is.Zero, "all invocations completed");
-			foreach (var item in task.DynamicLibrary) {
+			foreach (var item in libraries) {
 				Assert.That (item.GetMetadata ("ReidentifiedPath"), Does.Exist, "output");
 				Assert.That (item.GetMetadata ("StampFile"), Does.Exist, "stamp");
 			}
 		}
 
 		[Test]
-		public void DoesNotCopyWhenToolLookupFails ()
+		public void CleansUpTemporaryFileWhenOverrideFails ()
 		{
-			if (!OperatingSystem.IsMacOS ()) {
-				Assert.Ignore ("This test requires xcrun.");
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires /usr/bin/false.");
 				return;
 			}
 
@@ -170,13 +185,13 @@ namespace Xamarin.MacDev.Tasks {
 			item.SetMetadata ("UpdatedId", "@rpath/lib.dylib");
 
 			var task = CreateTask<InstallNameTool> ();
-			task.SdkDevPath = Path.Combine (tmp, "missing-xcode");
+			task.InstallNameToolPath = "/usr/bin/false";
 			task.IntermediateNativeLibraryDir = Path.Combine (tmp, "output");
 			task.DynamicLibrary = [item];
 
 			ExecuteTask (task, 1);
 
-			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain ("xcrun"), "error identifies the failing tool");
+			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain (task.InstallNameToolPath), "error identifies the failing tool");
 			Assert.That (target, Does.Not.Exist, "target");
 			Assert.That (target + ".tmp", Does.Not.Exist, "temporary file");
 		}

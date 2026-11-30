@@ -3933,14 +3933,6 @@ F:NetworkExtension.NEVpnIke2EncryptionAlgorithm.ChaCha20Poly1305
 F:NetworkExtension.NEVpnIkev2PostQuantumKeyExchangeMethod.Method36
 F:NetworkExtension.NEVpnIkev2PostQuantumKeyExchangeMethod.Method37
 F:NetworkExtension.NEVpnIkev2PostQuantumKeyExchangeMethod.None
-F:ObjCRuntime.Dlfcn.Mode.First
-F:ObjCRuntime.Dlfcn.Mode.Global
-F:ObjCRuntime.Dlfcn.Mode.Lazy
-F:ObjCRuntime.Dlfcn.Mode.Local
-F:ObjCRuntime.Dlfcn.Mode.NoDelete
-F:ObjCRuntime.Dlfcn.Mode.NoLoad
-F:ObjCRuntime.Dlfcn.Mode.None
-F:ObjCRuntime.Dlfcn.Mode.Now
 F:ObjCRuntime.NativeHandle.Zero
 F:ObjCRuntime.NMath.E
 F:ObjCRuntime.NMath.PI
@@ -56326,7 +56318,6 @@ T:NotificationCenter.NCWidgetSearchViewController
 T:ObjCBindings.BindingTypeAttribute`1
 T:ObjCBindings.ExportAttribute`1
 T:ObjCRuntime.DisposableObject
-T:ObjCRuntime.Dlfcn.Mode
 T:ObjCRuntime.NativeHandle
 T:ObjCRuntime.NativeNameAttribute
 T:ObjCRuntime.NativeObjectExtensions

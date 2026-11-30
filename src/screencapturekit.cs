@@ -185,13 +185,19 @@ namespace ScreenCaptureKit {
 		Nominal,
 	}
 
+	/// <summary>Enumerates the kinds of content a user can pick in the content sharing picker.</summary>
 	[Flags, NoiOS, NoTV, MacCatalyst (18, 2)]
 	[Native]
 	public enum SCContentSharingPickerMode : ulong {
+		/// <summary>The user can pick a single window.</summary>
 		SingleWindow = 1 << 0,
+		/// <summary>The user can pick multiple windows.</summary>
 		MultipleWindows = 1 << 1,
+		/// <summary>The user can pick a single application.</summary>
 		SingleApplication = 1 << 2,
+		/// <summary>The user can pick multiple applications.</summary>
 		MultipleApplications = 1 << 3,
+		/// <summary>The user can pick a single display.</summary>
 		SingleDisplay = 1 << 4,
 	}
 

@@ -4738,11 +4738,6 @@ F:SafetyKit.SAErrorCode.InvalidArgument
 F:SafetyKit.SAErrorCode.NotAllowed
 F:SafetyKit.SAErrorCode.NotAuthorized
 F:SafetyKit.SAErrorCode.OperationFailed
-F:ScreenCaptureKit.SCContentSharingPickerMode.MultipleApplications
-F:ScreenCaptureKit.SCContentSharingPickerMode.MultipleWindows
-F:ScreenCaptureKit.SCContentSharingPickerMode.SingleApplication
-F:ScreenCaptureKit.SCContentSharingPickerMode.SingleDisplay
-F:ScreenCaptureKit.SCContentSharingPickerMode.SingleWindow
 F:ScreenCaptureKit.SCFrameStatus.Blank
 F:ScreenCaptureKit.SCFrameStatus.Complete
 F:ScreenCaptureKit.SCFrameStatus.Idle
@@ -57109,7 +57104,6 @@ T:ScreenCaptureKit.SCClipBufferingOutputExportCompletionHandler
 T:ScreenCaptureKit.SCContentFilter
 T:ScreenCaptureKit.SCContentSharingPicker
 T:ScreenCaptureKit.SCContentSharingPickerConfiguration
-T:ScreenCaptureKit.SCContentSharingPickerMode
 T:ScreenCaptureKit.SCDisplay
 T:ScreenCaptureKit.SCFrameStatus
 T:ScreenCaptureKit.SCPresenterOverlayAlertSetting

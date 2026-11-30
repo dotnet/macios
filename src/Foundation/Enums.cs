@@ -326,11 +326,14 @@ namespace Foundation {
 		Localized = 1uL << 10,
 	}
 
+	/// <summary>Enumerates the options for creating an attributed string from a format string.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Flags]
 	[Native]
 	public enum NSAttributedStringFormattingOptions : ulong {
+		/// <summary>Inserts the attributes of the arguments without merging them with the attributes of the format string.</summary>
 		InsertArgumentAttributesWithoutMerging = 1uL << 0,
+		/// <summary>Adds the replacement index attribute to the text that replaces each format specifier.</summary>
 		ApplyReplacementIndexAttribute = 1uL << 1,
 	}
 

@@ -3443,18 +3443,6 @@ F:MapKit.MKPointOfInterestCategory.Zoo
 F:MapKit.MKScaleViewAlignment.Center
 F:MapKit.MKStandardMapEmphasisStyle.Default
 F:MapKit.MKStandardMapEmphasisStyle.Muted
-F:MediaExtension.MEError.AllocationFailure
-F:MediaExtension.MEError.EndOfStream
-F:MediaExtension.MEError.InternalFailure
-F:MediaExtension.MEError.InvalidParameter
-F:MediaExtension.MEError.LocationNotAvailable
-F:MediaExtension.MEError.NoSamples
-F:MediaExtension.MEError.NoSuchEdit
-F:MediaExtension.MEError.ParsingFailure
-F:MediaExtension.MEError.PermissionDenied
-F:MediaExtension.MEError.PropertyNotSupported
-F:MediaExtension.MEError.ReferenceMissing
-F:MediaExtension.MEError.UnsupportedFeature
 F:MediaExtension.MEFileInfoFragmentsStatus.ContainsFragments
 F:MediaExtension.MEFileInfoFragmentsStatus.CouldContainButDoesNotContainFragments
 F:MediaExtension.MEFileInfoFragmentsStatus.CouldNotContainFragments
@@ -55482,7 +55470,6 @@ T:MediaExtension.MEByteSource
 T:MediaExtension.MEByteSourceReadBytesCallback
 T:MediaExtension.MEByteSourceReadDataCallback
 T:MediaExtension.MEDecodeFrameOptions
-T:MediaExtension.MEError
 T:MediaExtension.MEEstimatedSampleLocation
 T:MediaExtension.MEFileInfo
 T:MediaExtension.MEFileInfoFragmentsStatus

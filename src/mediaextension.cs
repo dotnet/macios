@@ -6,21 +6,34 @@ using CoreVideo;
 using UniformTypeIdentifiers;
 
 namespace MediaExtension {
+	/// <summary>Enumerates the errors of media extensions.</summary>
 	[NoTV, NoiOS, Mac (15, 0), NoMacCatalyst]
 	[Native]
 	[ErrorDomain ("MediaExtensionErrorDomain")]
 	public enum MEError : long {
+		/// <summary>The feature isn't supported.</summary>
 		UnsupportedFeature = -19320,
+		/// <summary>Memory allocation failed.</summary>
 		AllocationFailure = -19321,
+		/// <summary>A parameter is invalid.</summary>
 		InvalidParameter = -19322,
+		/// <summary>Parsing failed.</summary>
 		ParsingFailure = -19323,
+		/// <summary>An internal error occurred.</summary>
 		InternalFailure = -19324,
+		/// <summary>The property isn't supported.</summary>
 		PropertyNotSupported = -19325,
+		/// <summary>The edit doesn't exist.</summary>
 		NoSuchEdit = -19326,
+		/// <summary>There are no samples.</summary>
 		NoSamples = -19327,
+		/// <summary>The location isn't available.</summary>
 		LocationNotAvailable = -19328,
+		/// <summary>The end of the stream was reached.</summary>
 		EndOfStream = -19329,
+		/// <summary>Permission was denied.</summary>
 		PermissionDenied = -19330,
+		/// <summary>A reference is missing.</summary>
 		ReferenceMissing = -19331,
 	}
 

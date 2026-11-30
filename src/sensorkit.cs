@@ -1085,95 +1085,121 @@ namespace SensorKit {
 		void FetchDevicesFailed (SRSensorReader reader, NSError error);
 	}
 
+	/// <summary>Enumerates the sensors that SensorKit can read from.</summary>
 	[NoTV, NoMac]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum SRSensor {
+		/// <summary>An invalid sensor.</summary>
 		[Field (null)]
 		Invalid = -1,
 
+		/// <summary>The ambient light sensor.</summary>
 		[Field ("SRSensorAmbientLightSensor")]
 		AmbientLightSensor,
 
+		/// <summary>The accelerometer.</summary>
 		[Field ("SRSensorAccelerometer")]
 		Accelerometer,
 
+		/// <summary>The rotation rate.</summary>
 		[Field ("SRSensorRotationRate")]
 		RotationRate,
 
+		/// <summary>Visits to locations.</summary>
 		[Field ("SRSensorVisits")]
 		Visits,
 
+		/// <summary>Pedometer data.</summary>
 		[Field ("SRSensorPedometerData")]
 		PedometerData,
 
+		/// <summary>The device usage report.</summary>
 		[Field ("SRSensorDeviceUsageReport")]
 		DeviceUsageReport,
 
+		/// <summary>The messages usage report.</summary>
 		[Field ("SRSensorMessagesUsageReport")]
 		MessagesUsageReport,
 
+		/// <summary>The phone usage report.</summary>
 		[Field ("SRSensorPhoneUsageReport")]
 		PhoneUsageReport,
 
+		/// <summary>Whether the device is on the user's wrist.</summary>
 		[Field ("SRSensorOnWristState")]
 		OnWristState,
 
+		/// <summary>Keyboard metrics.</summary>
 		[Field ("SRSensorKeyboardMetrics")]
 		KeyboardMetrics,
 
+		/// <summary>Siri speech metrics.</summary>
 		[iOS (15, 0), MacCatalyst (15, 0)]
 		[Field ("SRSensorSiriSpeechMetrics")]
 		SiriSpeechMetrics,
 
+		/// <summary>Telephony speech metrics.</summary>
 		[iOS (15, 0), MacCatalyst (15, 0)]
 		[Field ("SRSensorTelephonySpeechMetrics")]
 		TelephonySpeechMetrics,
 
+		/// <summary>The ambient pressure.</summary>
 		[iOS (15, 4), MacCatalyst (15, 4)]
 		[Field ("SRSensorAmbientPressure")]
 		AmbientPressure,
 
+		/// <summary>Media events.</summary>
 		[iOS (16, 4), MacCatalyst (16, 4)]
 		[Field ("SRSensorMediaEvents")]
 		MediaEvents,
 
+		/// <summary>Face metrics.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("SRSensorFaceMetrics")]
 		FaceMetrics,
 
+		/// <summary>The heart rate.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("SRSensorHeartRate")]
 		HeartRate,
 
+		/// <summary>The odometer.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("SRSensorOdometer")]
 		Odometer,
 
+		/// <summary>The wrist temperature.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("SRSensorWristTemperature")]
 		WristTemperature,
 
+		/// <summary>The electrocardiogram.</summary>
 		[iOS (17, 4), MacCatalyst (17, 4)]
 		[Field ("SRSensorElectrocardiogram")]
 		Electrocardiogram,
 
+		/// <summary>The photoplethysmogram.</summary>
 		[iOS (17, 4), MacCatalyst (17, 4)]
 		[Field ("SRSensorPhotoplethysmogram")]
 		Photoplethysmogram,
 
+		/// <summary>Acoustic settings.</summary>
 		[iOS (26, 0), MacCatalyst (26, 0)]
 		[Field ("SRSensorAcousticSettings")]
 		AcousticSettings,
 
+		/// <summary>Sleep sessions.</summary>
 		[iOS (26, 0), MacCatalyst (26, 0)]
 		[Field ("SRSensorSleepSessions")]
 		SleepSessions,
 
+		/// <summary>Headphone motion.</summary>
 		[iOS (27, 0), MacCatalyst (27, 0)]
 		[Field ("SRSensorHeadphoneMotion")]
 		HeadphoneMotion,
 
+		/// <summary>Headphone settings.</summary>
 		[iOS (27, 0), MacCatalyst (27, 0)]
 		[Field ("SRSensorHeadphoneSettings")]
 		HeadphoneSettings,

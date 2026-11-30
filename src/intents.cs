@@ -2942,7 +2942,7 @@ namespace Intents {
 		[Deprecated (PlatformName.iOS, 16, 0)]
 		[Deprecated (PlatformName.MacCatalyst, 16, 0)]
 		FailureCallRinging,
-		/// <summary>A response code value. This is a placeholder and shouldn't normally be used.</summary>
+		/// <summary>The call can't start until the user signs in to the app.</summary>
 		[NoTV, NoMac, iOS (17, 0), MacCatalyst (17, 0)]
 		ResponseCode,
 	}

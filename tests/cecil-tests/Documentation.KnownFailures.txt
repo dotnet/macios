@@ -3760,9 +3760,6 @@ F:Intents.INIntentIdentifier.AnswerCall
 F:Intents.INIntentIdentifier.HangUpCall
 F:Intents.INIntentIdentifier.None
 F:Intents.INIntentIdentifier.StartCall
-F:Intents.INMediaDestinationType.Library
-F:Intents.INMediaDestinationType.Playlist
-F:Intents.INMediaDestinationType.Unknown
 F:Intents.INMediaItemType.AlgorithmicRadioStation
 F:Intents.INMediaItemType.Music
 F:Intents.INMediaItemType.News
@@ -56407,7 +56404,6 @@ T:Intents.INMassResolutionResult
 T:Intents.INMediaAffinityTypeResolutionResult
 T:Intents.INMediaDestination
 T:Intents.INMediaDestinationResolutionResult
-T:Intents.INMediaDestinationType
 T:Intents.INMediaItem
 T:Intents.INMediaItemResolutionResult
 T:Intents.INMediaItemType

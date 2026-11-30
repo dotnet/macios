@@ -2629,12 +2629,16 @@ namespace Intents {
 		Dislike,
 	}
 
+	/// <summary>Enumerates the kinds of destinations media can be added to.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INMediaDestinationType : long {
+		/// <summary>The destination type is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The user's media library.</summary>
 		Library,
+		/// <summary>A playlist.</summary>
 		Playlist,
 	}
 

@@ -38766,11 +38766,15 @@ namespace UIKit {
 		bool IsJunk { get; set; }
 	}
 
+	/// <summary>Enumerates the kinds of data in a message conversation entry.</summary>
 	[NoTV, NoMacCatalyst, iOS (18, 4)]
 	[Native]
 	public enum UIMessageConversationEntryDataKind : long {
+		/// <summary>The entry contains text.</summary>
 		Text = 0,
+		/// <summary>The entry contains an attachment.</summary>
 		Attachment = 1,
+		/// <summary>The entry contains another kind of data.</summary>
 		Other = 2,
 	}
 

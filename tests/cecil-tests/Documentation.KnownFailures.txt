@@ -6068,9 +6068,6 @@ F:UIKit.UIImpactFeedbackStyle.Soft
 F:UIKit.UILayoutPriority.DragThatCannotResizeScene
 F:UIKit.UILayoutPriority.DragThatCanResizeScene
 F:UIKit.UILayoutPriority.SceneSizeStayPut
-F:UIKit.UIMessageConversationEntryDataKind.Attachment
-F:UIKit.UIMessageConversationEntryDataKind.Other
-F:UIKit.UIMessageConversationEntryDataKind.Text
 F:UIKit.UIModalPresentationStyle.Automatic
 F:UIKit.UINavigationBarNSToolbarSection.Content
 F:UIKit.UINavigationBarNSToolbarSection.None
@@ -58225,7 +58222,6 @@ T:UIKit.UIMenuSystem
 T:UIKit.UIMenuSystemFindElementGroupConfiguration
 T:UIKit.UIMessageConversationContext
 T:UIKit.UIMessageConversationEntry
-T:UIKit.UIMessageConversationEntryDataKind
 T:UIKit.UIMotionEffect
 T:UIKit.UIMotionEffectGroup
 T:UIKit.UINavigationBar

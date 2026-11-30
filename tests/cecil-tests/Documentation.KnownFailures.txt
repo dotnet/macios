@@ -6874,13 +6874,6 @@ F:Vision.VNErrorCode.TuriCore
 F:Vision.VNErrorCode.UnsupportedComputeDevice
 F:Vision.VNErrorCode.UnsupportedComputeStage
 F:Vision.VNErrorCode.UnsupportedRequest
-F:Vision.VNHumanHandPoseObservationJointsGroupName.All
-F:Vision.VNHumanHandPoseObservationJointsGroupName.IndexFinger
-F:Vision.VNHumanHandPoseObservationJointsGroupName.LittleFinger
-F:Vision.VNHumanHandPoseObservationJointsGroupName.MiddleFinger
-F:Vision.VNHumanHandPoseObservationJointsGroupName.None
-F:Vision.VNHumanHandPoseObservationJointsGroupName.RingFinger
-F:Vision.VNHumanHandPoseObservationJointsGroupName.Thumb
 F:Vision.VNImageCropAndScaleOption.ScaleFillRotate90Ccw
 F:Vision.VNImageCropAndScaleOption.ScaleFitRotate90Ccw
 F:Vision.VNPointsClassification.ClosedPath
@@ -58950,7 +58943,6 @@ T:Vision.VNHumanBodyPose3DObservation
 T:Vision.VNHumanBodyPoseObservation
 T:Vision.VNHumanBodyRecognizedPoint3D
 T:Vision.VNHumanHandPoseObservation
-T:Vision.VNHumanHandPoseObservationJointsGroupName
 T:Vision.VNHumanObservation
 T:Vision.VNImageAestheticsScoresObservation
 T:Vision.VNInstanceMaskObservation

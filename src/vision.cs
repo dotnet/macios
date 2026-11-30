@@ -911,28 +911,36 @@ namespace Vision {
 		LittleTip,
 	}
 
+	/// <summary>Enumerates the groups of joints in a human hand pose.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum VNHumanHandPoseObservationJointsGroupName {
+		/// <summary>No group.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The joints of the thumb.</summary>
 		[Field ("VNHumanHandPoseObservationJointsGroupNameThumb")]
 		Thumb,
 
+		/// <summary>The joints of the index finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointsGroupNameIndexFinger")]
 		IndexFinger,
 
+		/// <summary>The joints of the middle finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointsGroupNameMiddleFinger")]
 		MiddleFinger,
 
+		/// <summary>The joints of the ring finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointsGroupNameRingFinger")]
 		RingFinger,
 
+		/// <summary>The joints of the little finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointsGroupNameLittleFinger")]
 		LittleFinger,
 
+		/// <summary>All the joints.</summary>
 		[Field ("VNHumanHandPoseObservationJointsGroupNameAll")]
 		All,
 	}

@@ -5480,7 +5480,6 @@ namespace UIKit {
 	[Native]
 #if MONOMAC
 	public enum NSWritingToolsCoordinatorContextScope : long
-	/// <summary>Enumerates the scopes of the text that Writing Tools gets as context.</summary>
 #else
 	public enum UIWritingToolsCoordinatorContextScope : long
 #endif

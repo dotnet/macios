@@ -48,14 +48,21 @@ using AVRouting;
 #endif
 
 namespace AVKit {
+	/// <summary>Enumerates the kinds of analysis that can be performed on a video frame.</summary>
 	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	enum AVVideoFrameAnalysisType : ulong {
+		/// <summary>No analysis.</summary>
 		AVVideoFrameAnalysisTypeNone = 0,
+		/// <summary>The default analysis.</summary>
 		AVVideoFrameAnalysisTypeDefault = 1 << 0,
+		/// <summary>Analysis that finds text.</summary>
 		AVVideoFrameAnalysisTypeText = 1 << 1,
+		/// <summary>Analysis that finds subjects.</summary>
 		AVVideoFrameAnalysisTypeSubject = 1 << 2,
+		/// <summary>Analysis that finds items for visual search.</summary>
 		AVVideoFrameAnalysisTypeVisualSearch = 1 << 3,
+		/// <summary>Analysis that finds machine-readable codes, such as QR codes.</summary>
 		[NoMac, NoMacCatalyst]
 		AVVideoFrameAnalysisTypeMachineReadableCode = 1 << 4,
 	}

@@ -52,14 +52,18 @@ namespace CryptoTokenKit {
 		ValidCard = 4,
 	}
 
+	/// <summary>Enumerates the characters allowed in a smart card PIN.</summary>
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
 	[MacCatalyst (13, 1)]
 	[Native ("TKSmartCardPINCharset")]
 	public enum TKSmartCardPinCharset : long {
+		/// <summary>Digits only.</summary>
 		Numeric = 0,
+		/// <summary>Letters and digits.</summary>
 		Alphanumeric = 1,
+		/// <summary>Uppercase letters and digits.</summary>
 		UpperAlphanumeric = 2,
 	}
 

@@ -6030,12 +6030,6 @@ F:TVServices.TVTopShelfItemImageTraits.Scale2x
 F:TVServices.TVTopShelfSectionedItemImageShape.Hdtv
 F:TVServices.TVTopShelfSectionedItemImageShape.Poster
 F:TVServices.TVTopShelfSectionedItemImageShape.Square
-F:UIKit.NSTextLayoutManagerSegmentOptions.HeadSegmentExtended
-F:UIKit.NSTextLayoutManagerSegmentOptions.MiddleFragmentsExcluded
-F:UIKit.NSTextLayoutManagerSegmentOptions.None
-F:UIKit.NSTextLayoutManagerSegmentOptions.RangeNotRequired
-F:UIKit.NSTextLayoutManagerSegmentOptions.TailSegmentExtended
-F:UIKit.NSTextLayoutManagerSegmentOptions.UpstreamAffinity
 F:UIKit.NSTextLayoutManagerSegmentType.Highlight
 F:UIKit.NSTextLayoutManagerSegmentType.Selection
 F:UIKit.NSTextLayoutManagerSegmentType.Standard
@@ -58549,7 +58543,6 @@ T:UIKit.NSTextLayoutFragment
 T:UIKit.NSTextLayoutManager
 T:UIKit.NSTextLayoutManagerEnumerateRenderingAttributesDelegate
 T:UIKit.NSTextLayoutManagerEnumerateTextSegmentsDelegate
-T:UIKit.NSTextLayoutManagerSegmentOptions
 T:UIKit.NSTextLayoutManagerSegmentType
 T:UIKit.NSTextLineFragment
 T:UIKit.NSTextList

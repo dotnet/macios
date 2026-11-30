@@ -1337,13 +1337,17 @@ namespace FSKit {
 		ForPreallocatedItems = (1uL << 1)
 	}
 
+	/// <summary>Enumerates the special item identifiers.</summary>
 #if !STABLE_FSKIT
 	[Experimental ("APL0002")]
 #endif
 	[Mac (15, 4)]
 	public enum FSItemId : ulong {
+		/// <summary>The identifier of an invalid item.</summary>
 		Invalid = 0,
+		/// <summary>The identifier of the item that is the parent of the root directory.</summary>
 		ParentOfRoot = 1,
+		/// <summary>The identifier of the root directory.</summary>
 		RootDirectory = 2,
 	}
 

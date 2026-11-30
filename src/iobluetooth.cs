@@ -275,10 +275,10 @@ namespace IOBluetooth {
 
 		[Static]
 		[Export ("inquiryWithDelegate:")]
-		IOBluetoothDeviceInquiry Create ([NullAllowed] NSObject delegateObject);
+		IOBluetoothDeviceInquiry Create ([NullAllowed] IIOBluetoothDeviceInquiryDelegate delegateObject);
 
 		[Export ("initWithDelegate:")]
-		NativeHandle Constructor ([NullAllowed] NSObject delegateObject);
+		NativeHandle Constructor ([NullAllowed] IIOBluetoothDeviceInquiryDelegate delegateObject);
 
 		[Export ("start")]
 		int Start ();
@@ -951,7 +951,7 @@ namespace IOBluetooth {
 		void SetIndicator (string indicatorName, int indicatorValue);
 
 		[Export ("initWithDevice:delegate:")]
-		NativeHandle Constructor (IOBluetoothDevice device, [NullAllowed] NSObject delegateObject);
+		NativeHandle Constructor (IOBluetoothDevice device, [NullAllowed] IIOBluetoothHandsFreeDelegate delegateObject);
 
 		[Export ("connect")]
 		void Connect ();
@@ -990,7 +990,7 @@ namespace IOBluetooth {
 	[DisableDefaultCtor]
 	interface IOBluetoothHandsFreeAudioGateway {
 		[Export ("initWithDevice:delegate:")]
-		NativeHandle Constructor (IOBluetoothDevice device, [NullAllowed] NSObject delegateObject);
+		NativeHandle Constructor (IOBluetoothDevice device, [NullAllowed] IIOBluetoothHandsFreeAudioGatewayDelegate delegateObject);
 
 		[Export ("createIndicator:min:max:currentValue:")]
 		void CreateIndicator (string indicatorName, int minValue, int maxValue, int currentValue);
@@ -1059,7 +1059,7 @@ namespace IOBluetooth {
 	[DisableDefaultCtor]
 	interface IOBluetoothHandsFreeDevice {
 		[Export ("initWithDevice:delegate:")]
-		NativeHandle Constructor (IOBluetoothDevice device, [NullAllowed] NSObject delegateObject);
+		NativeHandle Constructor (IOBluetoothDevice device, [NullAllowed] IIOBluetoothHandsFreeDeviceDelegate delegateObject);
 
 		[Export ("dialNumber:")]
 		void DialNumber (string number);

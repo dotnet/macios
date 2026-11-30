@@ -3059,14 +3059,19 @@ namespace MetalPerformanceShadersGraph {
 		MPSGraphTensor ScatterAlongAxis (MPSGraphTensor axisTensor, MPSGraphTensor dataTensor, MPSGraphTensor updatesTensor, MPSGraphTensor indicesTensor, MPSGraphScatterMode mode, [NullAllowed] string name);
 	}
 
+	/// <summary>Enumerates the reduced-precision optimizations allowed in fast math operations.</summary>
 	[iOS (26, 0), TV (26, 0), MacCatalyst (26, 0), Mac (26, 0)]
 	[Native]
 	enum MPSGraphReducedPrecisionFastMath : ulong {
+		/// <summary>No reduced-precision optimizations.</summary>
 		None = 0,
+		/// <summary>Allows 16-bit floating point intermediate values in the Winograd transform of 2D convolutions.</summary>
 		AllowFP16Conv2DWinogradTransformIntermediate = 1 << 1,
 		/// <summary>Allows converting operands from FP32 to FP19 format for reduced precision fast math operations.</summary>
 		AllowConvertingOperandsFromFP32ToFP19 = 1 << 2,
+		/// <summary>Allows 16-bit floating point intermediate values. This is the same as <see cref="MPSGraphReducedPrecisionFastMath.AllowFP16Conv2DWinogradTransformIntermediate" />.</summary>
 		AllowFP16Intermediates = AllowFP16Conv2DWinogradTransformIntermediate,
+		/// <summary>The default, which is <see cref="MPSGraphReducedPrecisionFastMath.None" />.</summary>
 		Default = None,
 	}
 }

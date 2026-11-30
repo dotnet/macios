@@ -3756,18 +3756,29 @@ namespace UIKit {
 		Large,
 	}
 
+	/// <summary>Enumerates the weights of a symbol image.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIImageSymbolWeight : long {
+		/// <summary>The weight isn't specified.</summary>
 		Unspecified = 0,
+		/// <summary>The ultra-light weight.</summary>
 		UltraLight = 1,
+		/// <summary>The thin weight.</summary>
 		Thin,
+		/// <summary>The light weight.</summary>
 		Light,
+		/// <summary>The regular weight.</summary>
 		Regular,
+		/// <summary>The medium weight.</summary>
 		Medium,
+		/// <summary>The semibold weight.</summary>
 		Semibold,
+		/// <summary>The bold weight.</summary>
 		Bold,
+		/// <summary>The heavy weight.</summary>
 		Heavy,
+		/// <summary>The black weight.</summary>
 		Black,
 	}
 

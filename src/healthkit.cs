@@ -153,12 +153,16 @@ namespace HealthKit {
 		RepeatVeryLow = 4,
 	}
 
+	/// <summary>Enumerates the results of a pregnancy test.</summary>
 	[iOS (15, 0)]
 	[MacCatalyst (15, 0)]
 	[Native]
 	public enum HKCategoryValuePregnancyTestResult : long {
+		/// <summary>The result is negative.</summary>
 		Negative = 1,
+		/// <summary>The result is positive.</summary>
 		Positive,
+		/// <summary>The result is indeterminate.</summary>
 		Indeterminate,
 	}
 

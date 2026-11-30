@@ -6070,9 +6070,6 @@ F:UIKit.UILayoutPriority.DragThatCanResizeScene
 F:UIKit.UILayoutPriority.SceneSizeStayPut
 F:UIKit.UIModalPresentationStyle.Automatic
 F:UIKit.UINavigationItemLargeTitleDisplayMode.Inline
-F:UIKit.UIPageControlBackgroundStyle.Automatic
-F:UIKit.UIPageControlBackgroundStyle.Minimal
-F:UIKit.UIPageControlBackgroundStyle.Prominent
 F:UIKit.UIPageControlDirection.BottomToTop
 F:UIKit.UIPageControlDirection.LeftToRight
 F:UIKit.UIPageControlDirection.Natural
@@ -58213,7 +58210,6 @@ T:UIKit.UIOpenUrlContext
 T:UIKit.UIOverlayArrangement
 T:UIKit.UIOverlayArrangementViewProperties
 T:UIKit.UIPageControl
-T:UIKit.UIPageControlBackgroundStyle
 T:UIKit.UIPageControlDirection
 T:UIKit.UIPageControlInteractionState
 T:UIKit.UIPageControlProgress

@@ -4826,12 +4826,16 @@ namespace UIKit {
 		Continuous = 2,
 	}
 
+	/// <summary>Enumerates the background styles of a page control.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum UIPageControlBackgroundStyle : long {
+		/// <summary>The system picks the style.</summary>
 		Automatic = 0,
+		/// <summary>The background is always shown.</summary>
 		Prominent = 1,
+		/// <summary>The background is only shown while the user interacts with the control.</summary>
 		Minimal = 2,
 	}
 

@@ -4231,8 +4231,6 @@ F:Metal.MTLBlendFactor.Unspecialized
 F:Metal.MTLBlendOperation.Unspecialized
 F:Metal.MTLColorWriteMask.Unspecialized
 F:Metal.MTLCommandBufferError.StackOverflow
-F:Metal.MTLCommandBufferErrorOption.EncoderExecutionStatus
-F:Metal.MTLCommandBufferErrorOption.None
 F:Metal.MTLCommandEncoderErrorState.Affected
 F:Metal.MTLCommandEncoderErrorState.Completed
 F:Metal.MTLCommandEncoderErrorState.Faulted
@@ -56872,7 +56870,6 @@ T:Metal.MTLBufferLayoutDescriptor
 T:Metal.MTLBufferLayoutDescriptorArray
 T:Metal.MTLCaptureDescriptor
 T:Metal.MTLCommandBufferDescriptor
-T:Metal.MTLCommandBufferErrorOption
 T:Metal.MTLCommandEncoderErrorState
 T:Metal.MTLCommandQueueDescriptor
 T:Metal.MTLCommonCounter

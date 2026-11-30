@@ -2207,12 +2207,15 @@ namespace Metal {
 		InternalError = 4,
 	}
 
+	/// <summary>Enumerates the options for reporting errors from a command buffer.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Flags]
 	[Native]
 	public enum MTLCommandBufferErrorOption : ulong {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>Records the execution status of each command encoder, so error information is available for them.</summary>
 		EncoderExecutionStatus = 1uL << 0,
 	}
 

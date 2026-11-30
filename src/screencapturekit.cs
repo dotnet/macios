@@ -39,11 +39,15 @@ namespace ScreenCaptureKit {
 		Local,
 	}
 
+	/// <summary>Enumerates the dynamic ranges of a screenshot.</summary>
 	[NoiOS, NoTV, Mac (26, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum SCScreenshotDynamicRange : long {
+		/// <summary>A standard dynamic range screenshot.</summary>
 		Sdr,
+		/// <summary>A high dynamic range screenshot.</summary>
 		Hdr,
+		/// <summary>Both a standard dynamic range and a high dynamic range screenshot.</summary>
 		SdrAndHdr,
 	}
 

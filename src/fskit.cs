@@ -179,29 +179,48 @@ namespace FSKit {
 		void WipeResource (FSBlockDeviceResource resource, FSFileSystemBaseWipeResourceCompletionHandler completionHandler);
 	}
 
+	/// <summary>Enumerates the attributes of a file system item.</summary>
 #if !STABLE_FSKIT
 	[Experimental ("APL0002")]
 #endif
 	[Mac (15, 4)]
 	[Native]
 	public enum FSItemAttribute : long {
+		/// <summary>The type of the item.</summary>
 		Type = 1L << 0,
+		/// <summary>The mode (permissions) of the item.</summary>
 		Mode = 1L << 1,
+		/// <summary>The number of links to the item.</summary>
 		LinkCount = 1L << 2,
+		/// <summary>The user ID of the item's owner.</summary>
 		Uid = 1L << 3,
+		/// <summary>The group ID of the item's group.</summary>
 		Gid = 1L << 4,
+		/// <summary>The flags of the item.</summary>
 		Flags = 1L << 5,
+		/// <summary>The size of the item.</summary>
 		Size = 1L << 6,
+		/// <summary>The size allocated for the item on disk.</summary>
 		AllocSize = 1L << 7,
+		/// <summary>The file ID of the item.</summary>
 		FileId = 1L << 8,
+		/// <summary>The ID of the item's parent.</summary>
 		ParentId = 1L << 9,
+		/// <summary>The time the item was last accessed.</summary>
 		AccessTime = 1L << 10,
+		/// <summary>The time the item was last modified.</summary>
 		ModifyTime = 1L << 11,
+		/// <summary>The time the item's attributes were last changed.</summary>
 		ChangeTime = 1L << 12,
+		/// <summary>The time the item was created.</summary>
 		BirthTime = 1L << 13,
+		/// <summary>The time the item was last backed up.</summary>
 		BackupTime = 1L << 14,
+		/// <summary>The time the item was added to its directory.</summary>
 		AddedTime = 1L << 15,
+		/// <summary>Whether the item supports only a limited set of extended attributes.</summary>
 		SupportsLimitedXAttrs = 1L << 16,
+		/// <summary>Whether kernel-offloaded I/O is turned off for the item.</summary>
 		InhibitKernelOffloadedIo = 1L << 17,
 	}
 

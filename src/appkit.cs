@@ -34056,14 +34056,21 @@ namespace AppKit {
 		string CustomizationLabel { get; set; }
 	}
 
+	/// <summary>Enumerates how a collection layout section scrolls in the direction orthogonal to the main layout axis.</summary>
 	[NoMacCatalyst]
 	[Native]
 	public enum NSCollectionLayoutSectionOrthogonalScrollingBehavior : long {
+		/// <summary>The section doesn't scroll orthogonally; it scrolls with the rest of the layout.</summary>
 		None,
+		/// <summary>The section scrolls orthogonally, with no snapping.</summary>
 		Continuous,
+		/// <summary>The section scrolls orthogonally and comes to rest with the leading edge of a group aligned to the section's leading boundary.</summary>
 		ContinuousGroupLeadingBoundary,
+		/// <summary>The section scrolls orthogonally one page at a time, where a page is the width of the section's visible bounds.</summary>
 		Paging,
+		/// <summary>The section scrolls orthogonally one group at a time, aligning the leading edge of a group to the section's leading boundary.</summary>
 		GroupPaging,
+		/// <summary>The section scrolls orthogonally one group at a time, centering the group in the section's visible bounds.</summary>
 		GroupPagingCentered,
 	}
 

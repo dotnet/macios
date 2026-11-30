@@ -44,14 +44,22 @@ namespace MetalPerformanceShadersGraph {
 		OnnxSameLower = 4,
 	}
 
+	/// <summary>Enumerates how a tensor is padded.</summary>
 	[Native]
 	public enum MPSGraphPaddingMode : long {
+		/// <summary>Pads with a constant value.</summary>
 		Constant = 0,
+		/// <summary>Pads with the values reflected around the edge, without repeating the edge values.</summary>
 		Reflect = 1,
+		/// <summary>Pads with the values mirrored around the edge, including the edge values.</summary>
 		Symmetric = 2,
+		/// <summary>Pads by repeating the edge values.</summary>
 		ClampToEdge = 3,
+		/// <summary>Pads with zeros.</summary>
 		Zero = 4,
+		/// <summary>Pads by repeating the tensor periodically.</summary>
 		Periodic = 5,
+		/// <summary>Pads by repeating the tensor periodically, with the sign of the values flipped.</summary>
 		AntiPeriodic = 6,
 	}
 

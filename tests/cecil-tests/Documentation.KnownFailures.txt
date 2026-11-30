@@ -6089,13 +6089,6 @@ F:UIKit.UITableViewSelfSizingInvalidation.Disabled
 F:UIKit.UITableViewSelfSizingInvalidation.Enabled
 F:UIKit.UITableViewSelfSizingInvalidation.EnabledIncludingConstraints
 F:UIKit.UITableViewStyle.InsetGrouped
-F:UIKit.UITabPlacement.Automatic
-F:UIKit.UITabPlacement.Default
-F:UIKit.UITabPlacement.Fixed
-F:UIKit.UITabPlacement.Movable
-F:UIKit.UITabPlacement.Optional
-F:UIKit.UITabPlacement.Pinned
-F:UIKit.UITabPlacement.SidebarOnly
 F:UIKit.UITextAlternativeStyle.LowConfidence
 F:UIKit.UITextAlternativeStyle.None
 F:UIKit.UITextAttachmentViewProviderReusePolicy.EditingInlineParagraphs
@@ -58241,7 +58234,6 @@ T:UIKit.UITableViewHeaderFooterView
 T:UIKit.UITableViewHeaderFooterViewConfigurationUpdateHandler
 T:UIKit.UITableViewPlaceholder
 T:UIKit.UITableViewSelfSizingInvalidation
-T:UIKit.UITabPlacement
 T:UIKit.UITabSidebarItem
 T:UIKit.UITabSidebarItemRequest
 T:UIKit.UITabSidebarScrollTarget

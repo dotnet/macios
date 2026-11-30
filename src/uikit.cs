@@ -37376,15 +37376,23 @@ namespace UIKit {
 		Default,
 	}
 
+	/// <summary>Enumerates where a tab is placed.</summary>
 	[Native]
 	[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UITabPlacement : long {
+		/// <summary>The system picks the placement.</summary>
 		Automatic = 0,
+		/// <summary>The tab has the default placement.</summary>
 		Default = 1,
+		/// <summary>The tab is optional, and the user can choose to show or hide it.</summary>
 		Optional = 2,
+		/// <summary>The user can move the tab.</summary>
 		Movable = 3,
+		/// <summary>The tab is pinned.</summary>
 		Pinned = 4,
+		/// <summary>The tab is fixed in its position.</summary>
 		Fixed = 5,
+		/// <summary>The tab is only shown in the sidebar.</summary>
 		SidebarOnly = 6,
 	}
 

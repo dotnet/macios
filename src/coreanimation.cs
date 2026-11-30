@@ -3941,17 +3941,22 @@ namespace CoreAnimation {
 		bool Paused { [Bind ("isPaused")] get; set; }
 	}
 
+	/// <summary>Enumerates how much dynamic range a layer uses when it renders its colors and contents.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum CADynamicRange {
+		/// <summary>The system decides how much dynamic range to use.</summary>
 		[Field ("CADynamicRangeAutomatic")]
 		Automatic,
 
+		/// <summary>Standard dynamic range. Tone-mapped images and colors with headroom tagging are limited to a maximum pixel value of 1.0.</summary>
 		[Field ("CADynamicRangeStandard")]
 		Standard,
 
+		/// <summary>Extended dynamic range, with the brightness adjusted so the layer works well with other composited content.</summary>
 		[Field ("CADynamicRangeConstrainedHigh")]
 		ConstrainedHigh,
 
+		/// <summary>High dynamic range, which gives the best HDR quality. Use it when the user is focused on the content.</summary>
 		[Field ("CADynamicRangeHigh")]
 		High,
 	}

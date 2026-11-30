@@ -147,11 +147,7 @@ its input. Application arguments after `dotnet run --` and
 `RuntimeEnvironmentVariable` items are forwarded to the app.
 This target does not attach a managed debugger.
 
-`dotnet test` is not currently supported for this destination: Microsoft Testing
-Platform's named-pipe connection requires Unix-domain sockets, which the pinned
-iOS runtime reports as unsupported. The runtime change in
-[dotnet/runtime#135167](https://github.com/dotnet/runtime/pull/135167) removes this
-restriction, but is not yet included in the runtime dependency used here.
+This target does not add `dotnet test` integration for this destination.
 Launching a test app with `dotnet run` does not establish the `dotnet test`
 protocol. Also, macOS `open` does not propagate the app's exit code, so its success
 must not be interpreted as a passing test run.

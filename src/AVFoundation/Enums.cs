@@ -2072,13 +2072,17 @@ namespace AVFoundation {
 		MicrophoneModes = 2,
 	}
 
+	/// <summary>Enumerates how a player behaves with audiovisual content when the app moves to the background.</summary>
 	[TV (15, 0)]
 	[iOS (15, 0)]
 	[MacCatalyst (15, 0)]
 	[Native]
 	public enum AVPlayerAudiovisualBackgroundPlaybackPolicy : long {
+		/// <summary>The system decides whether playback continues.</summary>
 		Automatic = 1,
+		/// <summary>Playback pauses.</summary>
 		Pauses = 2,
+		/// <summary>Playback continues if possible.</summary>
 		ContinuesIfPossible = 3,
 	}
 

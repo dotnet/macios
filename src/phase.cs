@@ -213,13 +213,18 @@ namespace Phase {
 		AbsoluteSpl = 2,
 	}
 
+	/// <summary>Enumerates the options of a buffer scheduled on a push stream.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Flags]
 	[Native]
 	public enum PhasePushStreamBufferOptions : ulong {
+		/// <summary>The default behavior.</summary>
 		Default = 1uL << 0,
+		/// <summary>The buffer loops.</summary>
 		Loops = 1uL << 1,
+		/// <summary>The buffer interrupts the buffer that is currently playing.</summary>
 		Interrupts = 1uL << 2,
+		/// <summary>The buffer interrupts the current buffer at the next loop point.</summary>
 		InterruptsAtLoop = 1uL << 3,
 	}
 

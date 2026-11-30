@@ -4157,11 +4157,15 @@ namespace UIKit {
 		Sidebar,
 	}
 
+	/// <summary>Enumerates the layout styles of a tab bar item.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UITabBarItemAppearanceStyle : long {
+		/// <summary>The image is shown above the title.</summary>
 		Stacked,
+		/// <summary>The image and the title are shown side by side.</summary>
 		Inline,
+		/// <summary>The image and the title are shown side by side in a compact layout.</summary>
 		CompactInline,
 	}
 

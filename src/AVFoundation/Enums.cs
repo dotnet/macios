@@ -2055,11 +2055,14 @@ namespace AVFoundation {
 		UserIsChangingCurrentTime,
 	}
 
+	/// <summary>Enumerates the animations that can be applied to a caption.</summary>
 	[iOS (18, 0), MacCatalyst (18, 0)]
 	[NoTV]
 	[Native]
 	public enum AVCaptionAnimation : long {
+		/// <summary>No animation.</summary>
 		None = 0,
+		/// <summary>The caption's characters are revealed one at a time.</summary>
 		CharacterReveal = 1,
 	}
 

@@ -802,8 +802,6 @@ F:AVFoundation.AVAudioSessionCategoryOptions.FarFieldInput
 F:AVFoundation.AVAudioSessionCategoryOptions.OverrideMutedMicrophoneInterruption
 F:AVFoundation.AVAudioSessionErrorCode.ExpiredSession
 F:AVFoundation.AVAudioSessionErrorCode.SessionNotActive
-F:AVFoundation.AVCaptionAnimation.CharacterReveal
-F:AVFoundation.AVCaptionAnimation.None
 F:AVFoundation.AVCaptionConversionAdjustmentType.TimeRange
 F:AVFoundation.AVCaptionConversionValidatorStatus.Completed
 F:AVFoundation.AVCaptionConversionValidatorStatus.Stopped
@@ -54078,7 +54076,6 @@ T:AVFoundation.AVAUPresetEvent
 T:AVFoundation.AVAuthorizationMediaType
 T:AVFoundation.AVCameraCalibrationData
 T:AVFoundation.AVCaption
-T:AVFoundation.AVCaptionAnimation
 T:AVFoundation.AVCaptionConversionAdjustment
 T:AVFoundation.AVCaptionConversionAdjustmentType
 T:AVFoundation.AVCaptionConversionTimeRangeAdjustment

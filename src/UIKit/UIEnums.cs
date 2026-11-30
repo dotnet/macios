@@ -4083,11 +4083,14 @@ namespace UIKit {
 		Decline = 3,
 	}
 
+	/// <summary>Enumerates the interactions supported by an activity items configuration.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	public enum UIActivityItemsConfigurationInteraction {
+		/// <summary>The user shares the items.</summary>
 		[Field ("UIActivityItemsConfigurationInteractionShare")]
 		Share,
+		/// <summary>The user copies the items.</summary>
 		[iOS (16, 4), MacCatalyst (16, 4)]
 		[Field ("UIActivityItemsConfigurationInteractionCopy")]
 		Copy,

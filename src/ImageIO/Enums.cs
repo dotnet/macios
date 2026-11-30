@@ -106,10 +106,13 @@ namespace ImageIO {
 	}
 
 	// Yes, no [Native] here
+	/// <summary>Enumerates the compression methods of a TGA image.</summary>
 	[iOS (14, 1), TV (14, 2)]
 	[MacCatalyst (14, 1)]
 	public enum CGImagePropertyTgaCompression : uint {
+		/// <summary>The image isn't compressed.</summary>
 		None = 0,
+		/// <summary>The image is compressed using run-length encoding (RLE).</summary>
 		Rle,
 	}
 }

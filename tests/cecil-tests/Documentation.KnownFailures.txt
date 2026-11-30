@@ -3637,8 +3637,6 @@ F:ImageCaptureCore.ICTransportType.FireWire
 F:ImageCaptureCore.ICTransportType.MassStorage
 F:ImageCaptureCore.ICTransportType.TcpIp
 F:ImageCaptureCore.ICTransportType.Usb
-F:ImageIO.CGImagePropertyTgaCompression.None
-F:ImageIO.CGImagePropertyTgaCompression.Rle
 F:ImageKit.IKCameraDeviceViewDisplayMode.None
 F:ImageKit.IKScannerDeviceViewDisplayMode.None
 F:Intents.INAddMediaIntentResponseCode.Failure
@@ -55243,7 +55241,6 @@ T:ImageIO.CGImageAnimation
 T:ImageIO.CGImageAnimation.CGImageSourceAnimationHandler
 T:ImageIO.CGImageAnimationOptions
 T:ImageIO.CGImageDecodeOptions
-T:ImageIO.CGImagePropertyTgaCompression
 T:ImageIO.CGImageProviderPreferredTileSize
 T:ImageIO.IOCameraExtrinsics
 T:ImageIO.IOCameraModel

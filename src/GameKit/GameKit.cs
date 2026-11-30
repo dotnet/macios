@@ -560,14 +560,19 @@ namespace GameKit {
 		Recurring,
 	}
 
+	/// <summary>Enumerates the modes used to find players for a match.</summary>
 	[TV (14, 0)]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum GKMatchmakingMode : long {
+		/// <summary>Finds players using all available methods.</summary>
 		Default = 0,
+		/// <summary>Finds nearby players only.</summary>
 		NearbyOnly = 1,
+		/// <summary>Finds players using automatch only.</summary>
 		AutomatchOnly = 2,
+		/// <summary>Finds players using invitations only.</summary>
 		[TV (15, 0)]
 		[iOS (15, 0)]
 		[MacCatalyst (15, 0)]

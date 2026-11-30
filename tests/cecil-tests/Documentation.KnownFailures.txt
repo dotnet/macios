@@ -1668,14 +1668,6 @@ F:CoreNFC.NFCReaderError.ReaderTransceiveErrorTagNotConnected
 F:CoreNFC.NFCTagType.FeliCa
 F:CoreNFC.NFCTagType.Iso7816Compatible
 F:CoreNFC.NFCTagType.MiFare
-F:CoreNFC.NFCVasErrorCode.DataNotActivated
-F:CoreNFC.NFCVasErrorCode.DataNotFound
-F:CoreNFC.NFCVasErrorCode.IncorrectData
-F:CoreNFC.NFCVasErrorCode.Success
-F:CoreNFC.NFCVasErrorCode.UnsupportedApplicationVersion
-F:CoreNFC.NFCVasErrorCode.UserIntervention
-F:CoreNFC.NFCVasErrorCode.WrongLCField
-F:CoreNFC.NFCVasErrorCode.WrongParameters
 F:CoreNFC.NFCVasMode.Normal
 F:CoreNFC.NFCVasMode.UrlOnly
 F:CoreServices.FSEventStreamCreateFlags.DeviceState
@@ -54196,7 +54188,6 @@ T:CoreNFC.NFCPaymentTagReaderSession
 T:CoreNFC.NFCQueryNdefStatusCompletionHandler
 T:CoreNFC.NFCTagReaderSession
 T:CoreNFC.NFCVasCommandConfiguration
-T:CoreNFC.NFCVasErrorCode
 T:CoreNFC.NFCVasMode
 T:CoreNFC.NFCVasReaderSession
 T:CoreNFC.NFCVasResponse

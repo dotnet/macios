@@ -912,17 +912,26 @@ namespace CoreNFC {
 		WaitTimeExtension = (1 << 6),
 	}
 
+	/// <summary>Enumerates the error codes of a Value Added Service (VAS) request.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NFCVasErrorCode
 		: long {
+		/// <summary>The request succeeded.</summary>
 		Success = 36864,
+		/// <summary>The requested data wasn't found.</summary>
 		DataNotFound = 27267,
+		/// <summary>The requested data isn't activated.</summary>
 		DataNotActivated = 25223,
+		/// <summary>A parameter is wrong.</summary>
 		WrongParameters = 27392,
+		/// <summary>The LC field is wrong.</summary>
 		WrongLCField = 26368,
+		/// <summary>The user must take an action first.</summary>
 		UserIntervention = 27012,
+		/// <summary>The data is incorrect.</summary>
 		IncorrectData = 27264,
+		/// <summary>The version of the application isn't supported.</summary>
 		UnsupportedApplicationVersion = 25408,
 	}
 

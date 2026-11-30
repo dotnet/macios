@@ -16,11 +16,15 @@ using UIKit;
 #endif
 
 namespace VideoSubscriberAccount {
+	/// <summary>Enumerates the states of the user's consent to automatic sign in.</summary>
 	[TV (26, 0), NoMacCatalyst, Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum VSAutoSignInAuthorization : long {
+		/// <summary>The user has neither granted nor denied consent to automatic sign in.</summary>
 		NotDetermined = 0,
+		/// <summary>The app can store and use automatic sign in tokens.</summary>
 		Granted,
+		/// <summary>The user has denied consent to automatic sign in.</summary>
 		Denied,
 	}
 

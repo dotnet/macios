@@ -201,10 +201,13 @@ namespace CarPlay {
 		Confirm,
 	}
 
+	/// <summary>Enumerates where an assistant cell is shown in a list.</summary>
 	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum CPAssistantCellPosition : long {
+		/// <summary>At the top of the list.</summary>
 		Top = 0,
+		/// <summary>At the bottom of the list.</summary>
 		Bottom,
 	}
 

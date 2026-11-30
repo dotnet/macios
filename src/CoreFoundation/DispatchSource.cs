@@ -840,8 +840,11 @@ namespace CoreFoundation {
 			}
 
 			const int O_EVTONLY = 0x8000;
-			[DllImport (Constants.libcLibrary, SetLastError = true)]
+			[DllImport (Constants.libcLibrary)]
 			extern static int open (IntPtr path, int flags);
+
+			[DllImport (Constants.libcLibrary)]
+			unsafe extern static int* __error ();
 
 			[DllImport (Constants.libcLibrary)]
 			internal extern static int close (int fd);
@@ -858,8 +861,13 @@ namespace CoreFoundation {
 
 				using var pathPtr = new TransientString (path);
 				fd = open (pathPtr, O_EVTONLY);
-				if (fd == -1)
-					throw new IOException ("Failure to open the file", Marshal.GetLastWin32Error ());
+				if (fd == -1) {
+					int error;
+					unsafe {
+						error = *__error ();
+					}
+					throw new IOException ("Failure to open the file", error);
+				}
 				if (type_vnode == IntPtr.Zero)
 					type_vnode = Dlfcn.dlsym (Libraries.System.Handle, "_dispatch_source_type_vnode");
 				this.queue = queue;

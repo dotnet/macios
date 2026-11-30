@@ -293,6 +293,10 @@ namespace Cecil.Tests {
 					result.IsBlittable = false;
 					result.Result.Append ($"The P/Invoke specifies a CharSet ({pinfo.Attributes & PInvokeAttributes.CharSetMask})\n");
 				}
+				if (pinfo.SupportsLastError) {
+					result.IsBlittable = false;
+					result.Result.Append ("The P/Invoke specifies SetLastError = true\n");
+				}
 			}
 			var localResult = new StringBuilder ();
 			var types = TypesFromMethod (method);

@@ -233,7 +233,7 @@ public partial class Generator : IMemberGatherer {
 			return mt.Encoding;
 
 		if (mai.Type.IsValueType) {
-			if (!formatted) {
+			if (!formatted && mai.Type.Name.EndsWith ("_Blittable", StringComparison.Ordinal)) {
 				var nativeNameAttr = AttributeManager.GetCustomAttribute<ObjCRuntime.NativeNameAttribute> (mai.Type);
 				if (!string.IsNullOrEmpty (nativeNameAttr?.NativeName))
 					return nativeNameAttr.NativeName;
@@ -259,8 +259,12 @@ public partial class Generator : IMemberGatherer {
 				return TypeManager.FormatType (null, elementType) + "*";
 			}
 
-			var nativeNameAttr = AttributeManager.GetCustomAttribute<ObjCRuntime.NativeNameAttribute> (elementType);
-			var elementName = !string.IsNullOrEmpty (nativeNameAttr?.NativeName) ? nativeNameAttr.NativeName : elementType.Name;
+			var elementName = elementType.Name;
+			if (elementName.EndsWith ("_Blittable", StringComparison.Ordinal)) {
+				var nativeNameAttr = AttributeManager.GetCustomAttribute<ObjCRuntime.NativeNameAttribute> (elementType);
+				if (!string.IsNullOrEmpty (nativeNameAttr?.NativeName))
+					elementName = nativeNameAttr.NativeName;
+			}
 			return (mai.IsOut ? "out " : "ref ") + elementName;
 		}
 

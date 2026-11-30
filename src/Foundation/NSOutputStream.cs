@@ -30,8 +30,9 @@ namespace Foundation {
 				throw new ArgumentNullException (nameof (buffer));
 			if (len > (nuint) buffer.Length)
 				throw new ArgumentException ();
+			byte empty = 0;
 			fixed (byte* ptr = buffer) {
-				var result = objc_msgSend (Handle, Selector.GetHandle (selWriteMaxLength), (IntPtr) ptr, len);
+				var result = objc_msgSend (Handle, Selector.GetHandle (selWriteMaxLength), (IntPtr) (buffer.Length == 0 ? &empty : ptr), len);
 				GC.KeepAlive (this);
 				return result;
 			}

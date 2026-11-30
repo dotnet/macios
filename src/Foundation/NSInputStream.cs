@@ -42,8 +42,9 @@ namespace Foundation {
 				throw new ArgumentNullException (nameof (buffer));
 			if (len > (nuint) buffer.Length)
 				throw new ArgumentException ("The requested length exceeds the buffer length.", nameof (len));
+			byte empty = 0;
 			fixed (byte* ptr = buffer) {
-				var result = objc_msgSend (Handle, Selector.GetHandle (selReadMaxLength), (IntPtr) ptr, len);
+				var result = objc_msgSend (Handle, Selector.GetHandle (selReadMaxLength), (IntPtr) (buffer.Length == 0 ? &empty : ptr), len);
 				GC.KeepAlive (this);
 				return result;
 			}

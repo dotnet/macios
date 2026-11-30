@@ -14028,11 +14028,14 @@ namespace AppKit {
 		MatchingTypeKey,
 	}
 
+	/// <summary>Enumerates the keys used in the find panel search options dictionary stored on a pasteboard.</summary>
 	[NoMacCatalyst]
 	enum NSPasteboardTypeFindPanelSearchOptionKey {
+		/// <summary>The key for whether the search ignores case.</summary>
 		[Field ("NSFindPanelCaseInsensitiveSearch")]
 		CaseInsensitiveSearch,
 
+		/// <summary>The key for the kind of substring matching to use.</summary>
 		[Field ("NSFindPanelSubstringMatch")]
 		SubstringMatch,
 	}

@@ -344,12 +344,16 @@ namespace CoreData {
 		Count = 2,
 	}
 
+	/// <summary>Enumerates the options for initializing the CloudKit schema of a persistent container.</summary>
 	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	public enum NSPersistentCloudKitContainerSchemaInitializationOptions : ulong {
+		/// <summary>Use the default behavior.</summary>
 		None = 0x0,
+		/// <summary>Validate the model and generate the records, but do not upload them to CloudKit. This is useful in unit tests to check that the model works with CloudKit.</summary>
 		DryRun = 1 << 1,
+		/// <summary>Log the generated records to the console.</summary>
 		PrintSchema = 1 << 2,
 	}
 

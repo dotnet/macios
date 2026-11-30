@@ -34207,11 +34207,15 @@ namespace AppKit {
 		Yes,
 	}
 
+	/// <summary>Enumerates how a toolbar item group presents its items.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSToolbarItemGroupControlRepresentation : long {
+		/// <summary>The system picks the representation based on the available space.</summary>
 		Automatic,
+		/// <summary>All items are shown at once.</summary>
 		Expanded,
+		/// <summary>The items are shown in a collapsed control.</summary>
 		Collapsed,
 	}
 

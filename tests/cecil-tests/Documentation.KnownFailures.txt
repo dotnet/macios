@@ -1838,15 +1838,6 @@ F:CoreHaptics.CHHapticEventType.HapticTransient
 F:CoreImage.CIDynamicRangeOption.ConstrainedHigh
 F:CoreImage.CIDynamicRangeOption.High
 F:CoreImage.CIDynamicRangeOption.Standard
-F:CoreImage.CIRawDecoderVersion.Version6
-F:CoreImage.CIRawDecoderVersion.Version6Dng
-F:CoreImage.CIRawDecoderVersion.Version7
-F:CoreImage.CIRawDecoderVersion.Version7Dng
-F:CoreImage.CIRawDecoderVersion.Version8
-F:CoreImage.CIRawDecoderVersion.Version8Dng
-F:CoreImage.CIRawDecoderVersion.Version9
-F:CoreImage.CIRawDecoderVersion.Version9Dng
-F:CoreImage.CIRawDecoderVersion.VersionNone
 F:CoreLocation.CLAccuracyAuthorization.FullAccuracy
 F:CoreLocation.CLAccuracyAuthorization.ReducedAccuracy
 F:CoreLocation.CLError.HistoricalLocationError
@@ -55094,7 +55085,6 @@ T:CoreImage.CIPalettize
 T:CoreImage.CIPersonSegmentation
 T:CoreImage.CIPerspectiveRotate
 T:CoreImage.CIPlugIn
-T:CoreImage.CIRawDecoderVersion
 T:CoreImage.CIRawFilter
 T:CoreImage.CIReductionFilter
 T:CoreImage.CIRenderDestination

@@ -1360,36 +1360,46 @@ namespace CoreImage {
 		CISobelGradients SobelGradientsFilter { get; }
 	}
 
+	/// <summary>Enumerates the versions of the RAW decoder that Core Image can use.</summary>
 	[iOS (15, 0), MacCatalyst (15, 0), TV (15, 0)]
 	[NativeName ("CIRAWDecoderVersion")]
 	public enum CIRawDecoderVersion : long {
 
+		/// <summary>No specific decoder version.</summary>
 		[Field ("CIRAWDecoderVersionNone")]
 		VersionNone = 0,
 
+		/// <summary>Version 9 of the RAW decoder.</summary>
 		[iOS (26, 0), MacCatalyst (26, 0), TV (26, 0), Mac (26, 0)]
 		[Field ("CIRAWDecoderVersion9")]
 		Version9 = 7,
 
+		/// <summary>Version 9 of the RAW decoder for DNG files.</summary>
 		[iOS (26, 0), MacCatalyst (26, 0), TV (26, 0), Mac (26, 0)]
 		[Field ("CIRAWDecoderVersion9DNG")]
 		Version9Dng = 8,
 
+		/// <summary>Version 8 of the RAW decoder.</summary>
 		[Field ("CIRAWDecoderVersion8")]
 		Version8 = 1,
 
+		/// <summary>Version 8 of the RAW decoder for DNG files.</summary>
 		[Field ("CIRAWDecoderVersion8DNG")]
 		Version8Dng = 2,
 
+		/// <summary>Version 7 of the RAW decoder.</summary>
 		[Field ("CIRAWDecoderVersion7")]
 		Version7 = 3,
 
+		/// <summary>Version 7 of the RAW decoder for DNG files.</summary>
 		[Field ("CIRAWDecoderVersion7DNG")]
 		Version7Dng = 4,
 
+		/// <summary>Version 6 of the RAW decoder.</summary>
 		[Field ("CIRAWDecoderVersion6")]
 		Version6 = 5,
 
+		/// <summary>Version 6 of the RAW decoder for DNG files.</summary>
 		[Field ("CIRAWDecoderVersion6DNG")]
 		Version6Dng = 6,
 	}

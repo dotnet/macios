@@ -13,10 +13,13 @@ namespace AVSystemRouting {
 		Player,
 	}
 
+	/// <summary>Enumerates the reasons for a system route event.</summary>
 	[iOS (27, 0)]
 	[Native]
 	public enum AVSystemRouteEventReason : long {
+		/// <summary>The route was activated.</summary>
 		Activate,
+		/// <summary>The route was deactivated.</summary>
 		Deactivate,
 	}
 

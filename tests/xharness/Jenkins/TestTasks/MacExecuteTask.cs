@@ -99,16 +99,15 @@ namespace Xharness.Jenkins.TestTasks {
 					Jenkins.MainLog.WriteLine ("Executing {0} ({1} - {2})", TestName, Mode, Variation);
 					var log = Logs.Create ($"execute-{Platform}-{Timestamp}.txt", LogType.ExecutionLog.ToString ());
 					ICrashSnapshotReporter? snapshot = null;
+					ProcessExecutionResult? result = null;
+					var timeout = TimeSpan.FromMinutes (20);
 					if (!Jenkins.Harness.DryRun) {
 						ExecutionResult = TestExecutingResult.Running;
 
 						snapshot = CrashReportSnapshotFactory.Create (log, Logs, isDevice: false, deviceName: null, appInformation);
 						await snapshot.StartCaptureAsync ();
 
-						ProcessExecutionResult? result = null;
 						try {
-							var timeout = TimeSpan.FromMinutes (20);
-
 							var execution = ProcessManager.RunAsync (proc, log, timeout + TimeSpan.FromMinutes (3), diagnostics: false);
 							var started = proc.StartTime.ToUniversalTime ();
 							using var timeoutCancellation = new System.Threading.CancellationTokenSource ();
@@ -138,7 +137,9 @@ namespace Xharness.Jenkins.TestTasks {
 					if (IsUnitTest) {
 						var reporterFactory = new TestReporterFactory (ProcessManager);
 						var listener = new Microsoft.DotNet.XHarness.iOS.Shared.Listeners.SimpleFileListener (xmlLog!.FullPath, log, xmlLog, useXmlOutput);
-						var reporter = reporterFactory.Create (Harness.HarnessLog!, log, Logs, snapshot!, listener, Harness.ResultParser, appInformation, RunMode.MacOS, Harness.XmlJargon, "no device here", TimeSpan.Zero);
+						var reporter = reporterFactory.Create (Harness.HarnessLog!, log, Logs, snapshot!, listener, Harness.ResultParser, appInformation, RunMode.MacOS, Harness.XmlJargon, "no device here", timeout);
+						if (result?.TimedOut == true)
+							await reporter.CollectDeviceResult (result);
 						var rv = await reporter.ParseResult ();
 
 						if (ExecutionResult == TestExecutingResult.Succeeded) {

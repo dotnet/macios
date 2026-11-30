@@ -4176,12 +4176,17 @@ namespace UIKit {
 		None,
 	}
 
+	/// <summary>Enumerates the sizes of a menu element.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UIMenuElementSize : long {
+		/// <summary>A small element.</summary>
 		Small = 0,
+		/// <summary>A medium element.</summary>
 		Medium,
+		/// <summary>A large element.</summary>
 		Large,
+		/// <summary>The system picks the size.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		Automatic = -1,
 	}

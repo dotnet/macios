@@ -1,7 +1,3 @@
-F:Accessibility.AXHearingDeviceEar.Both
-F:Accessibility.AXHearingDeviceEar.Left
-F:Accessibility.AXHearingDeviceEar.None
-F:Accessibility.AXHearingDeviceEar.Right
 F:Accessibility.AXNumericDataAxisDescriptorScale.Linear
 F:Accessibility.AXNumericDataAxisDescriptorScale.Ln
 F:Accessibility.AXNumericDataAxisDescriptorScale.Log10
@@ -52190,7 +52186,6 @@ T:Accessibility.AXDataPointValue
 T:Accessibility.AXDataSeriesDescriptor
 T:Accessibility.AXFeatureOverrideSession
 T:Accessibility.AXFeatureOverrideSessionManager
-T:Accessibility.AXHearingDeviceEar
 T:Accessibility.AXHearingUtilities
 T:Accessibility.AXLiveAudioGraph
 T:Accessibility.AXMathExpression

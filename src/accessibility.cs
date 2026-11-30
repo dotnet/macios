@@ -235,13 +235,18 @@ namespace Accessibility {
 		NativeHandle Constructor (NSAttributedString attributedName, bool isContinuous, AXDataPoint [] dataPoints);
 	}
 
+	/// <summary>Enumerates the ears a hearing device is used with. Values can be combined.</summary>
 	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
 	[Flags]
 	[Native]
 	public enum AXHearingDeviceEar : ulong {
+		/// <summary>No ear.</summary>
 		None = 0,
+		/// <summary>The left ear.</summary>
 		Left = 1 << 1,
+		/// <summary>The right ear.</summary>
 		Right = 1 << 2,
+		/// <summary>Both ears.</summary>
 		Both = Left | Right,
 	}
 

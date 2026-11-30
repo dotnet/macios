@@ -512,7 +512,7 @@ namespace PassKit {
 		Badge,
 		/// <summary>A style for the checkout page.</summary>
 		Checkout,
-		/// <summary>A style that's shown next to a price.</summary>
+		/// <summary>A style that's shown beneath a product's price.</summary>
 		Price,
 	}
 

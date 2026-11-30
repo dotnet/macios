@@ -5016,11 +5016,6 @@ F:NetworkExtension.NEFilterManagerError.ConfigurationPermissionDenied
 F:NetworkExtension.NEHotspotConfigurationError.InvalidSsidPrefix
 F:NetworkExtension.NEHotspotConfigurationError.SystemDenied
 F:NetworkExtension.NEHotspotConfigurationError.UserUnauthorized
-F:NetworkExtension.NEHotspotNetworkSecurityType.Enterprise
-F:NetworkExtension.NEHotspotNetworkSecurityType.Open
-F:NetworkExtension.NEHotspotNetworkSecurityType.Personal
-F:NetworkExtension.NEHotspotNetworkSecurityType.Unknown
-F:NetworkExtension.NEHotspotNetworkSecurityType.Wep
 F:NetworkExtension.NENetworkRuleProtocol.Any
 F:NetworkExtension.NENetworkRuleProtocol.Tcp
 F:NetworkExtension.NENetworkRuleProtocol.Udp
@@ -56771,7 +56766,6 @@ T:NetworkExtension.NEHotspotConfigurationEapType
 T:NetworkExtension.NEHotspotConfigurationManagerJoinHotspotCallback
 T:NetworkExtension.NEHotspotConfigurationTtlsInnerAuthenticationType
 T:NetworkExtension.NEHotspotHS20Settings
-T:NetworkExtension.NEHotspotNetworkSecurityType
 T:NetworkExtension.NENetworkRule
 T:NetworkExtension.NENetworkRuleProtocol
 T:NetworkExtension.NEPrivateLteNetwork

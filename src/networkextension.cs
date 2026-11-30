@@ -243,13 +243,19 @@ namespace NetworkExtension {
 		HasIpHeader = 1,
 	}
 
+	/// <summary>Enumerates the security types of a Wi-Fi hotspot network.</summary>
 	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	enum NEHotspotNetworkSecurityType : long {
+		/// <summary>An open network.</summary>
 		Open = 0,
+		/// <summary>A WEP network.</summary>
 		Wep = 1,
+		/// <summary>A WPA or WPA2 personal network.</summary>
 		Personal = 2,
+		/// <summary>An enterprise network.</summary>
 		Enterprise = 3,
+		/// <summary>The security type isn't known.</summary>
 		Unknown = 4,
 	}
 

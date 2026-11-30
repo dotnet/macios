@@ -1154,14 +1154,18 @@ namespace FSKit {
 		Write = 0x200,
 	}
 
+	/// <summary>Enumerates the types of extents that map a range of a file to space on disk.</summary>
 #if !STABLE_FSKIT
 	[Experimental ("APL0002")]
 #endif
 	[Mac (15, 4)]
 	[Native]
 	public enum FSExtentType : long {
+		/// <summary>The extent contains valid data.</summary>
 		Data = 0,
+		/// <summary>The extent contains uninitialized data, which reads as zeros.</summary>
 		ZeroFill = 1,
+		/// <summary>The extent is read-only.</summary>
 		[Mac (27, 0)]
 		ReadOnly = 2,
 	}

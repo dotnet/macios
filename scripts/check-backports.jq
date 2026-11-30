@@ -4,23 +4,49 @@
 def repo_matches($owner; $name; $repository):
 	(($owner + "/" + $name) | ascii_downcase) == ($repository | ascii_downcase);
 
+# Removes complete HTML comments from a line. An unterminated "<!--" only
+# starts a comment if a later line closes it.
+def strip_line_comments($closed_later):
+	gsub("<!--[\\s\\S]*?-->"; "") as $text |
+	if ($text | contains("<!--")) and $closed_later then
+		{text: ($text | sub("<!--[\\s\\S]*$"; "")), open: true}
+	else
+		{text: $text, open: false}
+	end;
+
 def strip_ignored_content($text):
 	($text // "" | gsub("\\r\\n?"; "\n") | split("\n")) as $lines |
-	reduce $lines[] as $line (
-		{fence: "", lines: []};
-		if .fence != "" then
+	([$lines | to_entries[] | select(.value | contains("-->")) | .key] | max // -1) as $last_close |
+	reduce range(0; $lines | length) as $i (
+		{fence: "", comment: false, lines: []};
+		$lines[$i] as $line |
+		($i < $last_close) as $closed_later |
+		if .comment then
+			if ($line | contains("-->")) then
+				($line | sub("^[\\s\\S]*?-->"; "") | strip_line_comments($closed_later)) as $rest |
+				.comment = $rest.open |
+				.lines += [$rest.text]
+			else .
+			end
+		elif .fence != "" then
 			.fence as $fence |
 			if ($line | test("^[ \\t]*" + $fence[0:1] + "{" + ($fence | length | tostring) + ",}[ \\t]*$")) then
 				.fence = ""
 			else .
 			end
-		elif ($line | test("^[ \\t]*(`{3,}[^`]*|~{3,}.*)$")) then
-			.fence = ($line | capture("^[ \\t]*(?<fence>`{3,}|~{3,})").fence)
 		else
-			.lines += [$line]
+			($line | strip_line_comments($closed_later)) as $stripped |
+			if $stripped.open then
+				.comment = true |
+				.lines += [$stripped.text]
+			elif ($stripped.text | test("^[ \\t]*(`{3,}[^`]*|~{3,}.*)$")) then
+				.fence = ($stripped.text | capture("^[ \\t]*(?<fence>`{3,}|~{3,})").fence)
+			else
+				.lines += [$stripped.text]
+			end
 		end
 	) |
-	.lines | join("\n") | gsub("<!--[\\s\\S]*?-->"; "");
+	.lines | join("\n");
 
 def backport_sources($text; $repository):
 	strip_ignored_content($text) as $cleaned |

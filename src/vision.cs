@@ -1046,60 +1046,79 @@ namespace Vision {
 		All,
 	}
 
+	/// <summary>Enumerates the joints that can be detected in a 3D human body pose.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	public enum VNHumanBodyPose3DObservationJointName {
+		/// <summary>No joint.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The root joint, at the center of the hips.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameRoot")]
 		Root,
 
+		/// <summary>The right hip.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameRightHip")]
 		RightHip,
 
+		/// <summary>The right knee.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameRightKnee")]
 		RightKnee,
 
+		/// <summary>The right ankle.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameRightAnkle")]
 		RightAnkle,
 
+		/// <summary>The right shoulder.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameRightShoulder")]
 		RightShoulder,
 
+		/// <summary>The left hip.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameLeftHip")]
 		LeftHip,
 
+		/// <summary>The left knee.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameLeftKnee")]
 		LeftKnee,
 
+		/// <summary>The left ankle.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameLeftAnkle")]
 		LeftAnkle,
 
+		/// <summary>The spine.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameSpine")]
 		Spine,
 
+		/// <summary>The point between the shoulders.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameCenterShoulder")]
 		CenterShoulder,
 
+		/// <summary>The center of the head.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameCenterHead")]
 		CenterHead,
 
+		/// <summary>The top of the head.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameTopHead")]
 		TopHead,
 
+		/// <summary>The left shoulder.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameLeftShoulder")]
 		LeftShoulder,
 
+		/// <summary>The left elbow.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameLeftElbow")]
 		LeftElbow,
 
+		/// <summary>The left wrist.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameLeftWrist")]
 		LeftWrist,
 
+		/// <summary>The right elbow.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameRightElbow")]
 		RightElbow,
 
+		/// <summary>The right wrist.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameRightWrist")]
 		RightWrist,
 	}

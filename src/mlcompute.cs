@@ -377,12 +377,16 @@ namespace MLCompute {
 		// Count, // must be last, not available in swift
 	}
 
+	/// <summary>Enumerates the types of regularization.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum MLCRegularizationType {
+		/// <summary>No regularization.</summary>
 		None = 0,
+		/// <summary>L1 regularization.</summary>
 		L1 = 1,
+		/// <summary>L2 regularization.</summary>
 		L2 = 2,
 	}
 

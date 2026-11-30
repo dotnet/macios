@@ -4215,9 +4215,6 @@ F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Ndhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Nhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oidhw
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oihw
-F:MLCompute.MLCRegularizationType.L1
-F:MLCompute.MLCRegularizationType.L2
-F:MLCompute.MLCRegularizationType.None
 F:MLCompute.MLCSampleMode.Linear
 F:MLCompute.MLCSampleMode.Nearest
 F:MLCompute.MLCSoftmaxOperation.LogSoftmax
@@ -56767,7 +56764,6 @@ T:MLCompute.MLCPoolingLayer
 T:MLCompute.MLCPoolingTypeExtensions
 T:MLCompute.MLCReductionLayer
 T:MLCompute.MLCReductionTypeExtensions
-T:MLCompute.MLCRegularizationType
 T:MLCompute.MLCReshapeLayer
 T:MLCompute.MLCRmsPropOptimizer
 T:MLCompute.MLCSampleMode

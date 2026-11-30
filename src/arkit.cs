@@ -2624,16 +2624,25 @@ namespace ARKit {
 		ARGeometryPrimitiveType PrimitiveType { get; }
 	}
 
+	/// <summary>Enumerates the classifications of a mesh face.</summary>
 	[iOS (13, 4)]
 	[Native]
 	enum ARMeshClassification : long {
+		/// <summary>The face isn't classified.</summary>
 		None,
+		/// <summary>A wall.</summary>
 		Wall,
+		/// <summary>A floor.</summary>
 		Floor,
+		/// <summary>A ceiling.</summary>
 		Ceiling,
+		/// <summary>A table.</summary>
 		Table,
+		/// <summary>A seat.</summary>
 		Seat,
+		/// <summary>A window.</summary>
 		Window,
+		/// <summary>A door.</summary>
 		Door,
 	}
 

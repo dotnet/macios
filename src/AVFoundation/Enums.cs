@@ -1137,7 +1137,7 @@ namespace AVFoundation {
 	public enum AVSampleBufferRequestMode : long {
 		/// <summary>The request is processed immediately.</summary>
 		Immediate,
-		/// <summary>The request is processed at a scheduled time.</summary>
+		/// <summary>The request is needed by the time the generator's timebase reaches the sample's presentation time. The generator tries to deliver the data in time, and holds off loading it until it's needed.</summary>
 		Scheduled,
 		/// <summary>The request is processed when the system has capacity for it.</summary>
 		[MacCatalyst (13, 1)]

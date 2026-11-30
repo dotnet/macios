@@ -108,18 +108,29 @@ namespace Cinematic {
 		Custom = 102,
 	}
 
+	/// <summary>Enumerates the styles for rendering spatial audio.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum CNSpatialAudioRenderingStyle : long {
+		/// <summary>The cinematic style.</summary>
 		Cinematic = 0,
+		/// <summary>The studio style.</summary>
 		Studio = 1,
+		/// <summary>The in-frame style.</summary>
 		InFrame = 2,
+		/// <summary>The background stem of the cinematic style.</summary>
 		CinematicBackgroundStem = 3,
+		/// <summary>The foreground stem of the cinematic style.</summary>
 		CinematicForegroundStem = 4,
+		/// <summary>The foreground stem of the studio style.</summary>
 		StudioForegroundStem = 5,
+		/// <summary>The foreground stem of the in-frame style.</summary>
 		InFrameForegroundStem = 6,
+		/// <summary>The standard style.</summary>
 		Standard = 7,
+		/// <summary>The background stem of the studio style.</summary>
 		StudioBackgroundStem = 8,
+		/// <summary>The background stem of the in-frame style.</summary>
 		InFrameBackgroundStem = 9,
 	}
 

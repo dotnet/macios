@@ -1132,16 +1132,6 @@ F:CFNetwork.CFHTTPMessage.AuthenticationScheme.Digest
 F:CFNetwork.CFHTTPMessage.AuthenticationScheme.Negotiate
 F:CFNetwork.CFHTTPMessage.AuthenticationScheme.NTLM
 F:CFNetwork.CFHTTPMessage.AuthenticationScheme.OAuth1
-F:Cinematic.CNSpatialAudioRenderingStyle.Cinematic
-F:Cinematic.CNSpatialAudioRenderingStyle.CinematicBackgroundStem
-F:Cinematic.CNSpatialAudioRenderingStyle.CinematicForegroundStem
-F:Cinematic.CNSpatialAudioRenderingStyle.InFrame
-F:Cinematic.CNSpatialAudioRenderingStyle.InFrameBackgroundStem
-F:Cinematic.CNSpatialAudioRenderingStyle.InFrameForegroundStem
-F:Cinematic.CNSpatialAudioRenderingStyle.Standard
-F:Cinematic.CNSpatialAudioRenderingStyle.Studio
-F:Cinematic.CNSpatialAudioRenderingStyle.StudioBackgroundStem
-F:Cinematic.CNSpatialAudioRenderingStyle.StudioForegroundStem
 F:ClassKit.CLSContextTopic.None
 F:ClassKit.CLSContextType.Course
 F:ClassKit.CLSContextType.Custom
@@ -53648,7 +53638,6 @@ T:Cinematic.CNRenderingSessionFrameAttributes
 T:Cinematic.CNScript
 T:Cinematic.CNScriptChanges
 T:Cinematic.CNScriptFrame
-T:Cinematic.CNSpatialAudioRenderingStyle
 T:ClassKit.CLSBinaryItem
 T:ClassKit.CLSProgressReportingCapability
 T:CloudKit.CKAcceptPerShareCompletionHandler

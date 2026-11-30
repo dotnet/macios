@@ -2374,8 +2374,6 @@ F:CoreText.CTFrameProgression.LeftToRight
 F:CoreVideo.CVFillExtendedPixelsCallBackDataStruct.FillCallBack
 F:CoreVideo.CVFillExtendedPixelsCallBackDataStruct.UserInfo
 F:CoreVideo.CVFillExtendedPixelsCallBackDataStruct.Version
-F:CoreVideo.CVImageBufferAlphaChannelMode.Premultiplied
-F:CoreVideo.CVImageBufferAlphaChannelMode.Straight
 F:CoreVideo.CVPixelFormatComponentRangeValues.FullRange
 F:CoreVideo.CVPixelFormatComponentRangeValues.VideoRange
 F:CoreVideo.CVPixelFormatComponentRangeValues.WideRange
@@ -55424,7 +55422,6 @@ T:CoreText.CTFontManager.CTFontManagerRequestFontsHandler
 T:CoreText.CTFontManager.CTFontRegistrationHandler
 T:CoreText.CTFontManagerErrorKeys
 T:CoreVideo.CVFillExtendedPixelsCallBackDataStruct
-T:CoreVideo.CVImageBufferAlphaChannelMode
 T:CoreVideo.CVImageBufferColorPrimaries
 T:CoreVideo.CVImageBufferDisplayMaskRectangle
 T:CoreVideo.CVImageBufferDisplayMaskRectangleKeys

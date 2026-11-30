@@ -6084,9 +6084,6 @@ F:UIKit.UISplitViewControllerDisplayMode.TwoDisplaceSecondary
 F:UIKit.UISplitViewControllerDisplayMode.TwoOverSecondary
 F:UIKit.UIStatusBarStyle.DarkContent
 F:UIKit.UITableViewStyle.InsetGrouped
-F:UIKit.UITextInlinePredictionType.Default
-F:UIKit.UITextInlinePredictionType.No
-F:UIKit.UITextInlinePredictionType.Yes
 F:UIKit.UITextInteractionMode.Editable
 F:UIKit.UITextInteractionMode.NonEditable
 F:UIKit.UITextItemContentType.Link
@@ -58185,7 +58182,6 @@ T:UIKit.UITextFormattingViewControllerComponentGroup
 T:UIKit.UITextFormattingViewControllerConfiguration
 T:UIKit.UITextFormattingViewControllerFormattingDescriptor
 T:UIKit.UITextFormattingViewControllerFormattingStyle
-T:UIKit.UITextInlinePredictionType
 T:UIKit.UITextInputContext
 T:UIKit.UITextInputMode
 T:UIKit.UITextInputPasswordRules

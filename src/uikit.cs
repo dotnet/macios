@@ -35996,11 +35996,15 @@ namespace UIKit {
 		Oversize,
 	}
 
+	/// <summary>Enumerates whether inline predictions are enabled for a text input.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum UITextInlinePredictionType : long {
+		/// <summary>Uses the default behavior.</summary>
 		Default,
+		/// <summary>Inline predictions are disabled.</summary>
 		No,
+		/// <summary>Inline predictions are enabled.</summary>
 		Yes,
 	}
 

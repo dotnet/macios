@@ -1144,9 +1144,6 @@ F:CallKit.CXErrorCodeIncomingCallError.CallIsProtected
 F:CallKit.CXErrorCodeIncomingCallError.FilteredBySensitiveParticipants
 F:CallKit.CXErrorCodeIncomingCallError.FilteredDuringRestrictedSharingMode
 F:CallKit.CXErrorCodeRequestTransactionError.CallIsProtected
-F:CarPlay.CPPlaybackPresentation.Audio
-F:CarPlay.CPPlaybackPresentation.None
-F:CarPlay.CPPlaybackPresentation.Video
 F:CarPlay.CPRerouteReason.AlternateRoute
 F:CarPlay.CPRerouteReason.Mandated
 F:CarPlay.CPRerouteReason.MissedTurn
@@ -53983,7 +53980,6 @@ T:CarPlay.CPPanel
 T:CarPlay.CPPanelButtonConfiguration
 T:CarPlay.CPPanelItem
 T:CarPlay.CPPlaybackConfiguration
-T:CarPlay.CPPlaybackPresentation
 T:CarPlay.CPPointOfInterest
 T:CarPlay.CPPointOfInterestTemplate
 T:CarPlay.CPRerouteReason

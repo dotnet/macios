@@ -75,11 +75,15 @@ namespace CarPlay {
 		Trailing,
 	}
 
+	/// <summary>Enumerates how the playback of a list item is presented.</summary>
 	[NoTV, NoMac, iOS (26, 4), MacCatalyst (26, 4)]
 	[Native]
 	public enum CPPlaybackPresentation : long {
+		/// <summary>No playback presentation.</summary>
 		None = 0,
+		/// <summary>The playback is presented as audio.</summary>
 		Audio,
+		/// <summary>The playback is presented as video.</summary>
 		Video,
 	}
 

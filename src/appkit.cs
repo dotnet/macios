@@ -16390,11 +16390,14 @@ namespace AppKit {
 		bool ShowsContentTypes { get; set; }
 	}
 
+	/// <summary>Enumerates the touch capabilities of a screen.</summary>
 	[Mac (27, 0), NoMacCatalyst]
 	[Native]
 	[Flags]
 	public enum NSScreenTouchCapabilities : ulong {
+		/// <summary>The screen has no touch capabilities.</summary>
 		None = 0x0,
+		/// <summary>The screen supports multi-touch input.</summary>
 		MultiTouch = 1uL << 0,
 	}
 

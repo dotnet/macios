@@ -52,8 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSScreenTouchCapabilities.MultiTouch
-F:AppKit.NSScreenTouchCapabilities.None
 F:AppKit.NSSegmentedControlRole.Automatic
 F:AppKit.NSSegmentedControlRole.Tabs
 F:AppKit.NSSegmentedControlRole.ValueSelection
@@ -53459,7 +53457,6 @@ T:AppKit.NSRulerViewUnits
 T:AppKit.NSRunningApplication
 T:AppKit.NSSavePanel
 T:AppKit.NSScreen
-T:AppKit.NSScreenTouchCapabilities
 T:AppKit.NSScrollEdgeEffectStyle
 T:AppKit.NSScroller
 T:AppKit.NSScrollView

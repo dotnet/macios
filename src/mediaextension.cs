@@ -49,11 +49,15 @@ namespace MediaExtension {
 		CouldContainButDoesNotContainFragments = 2,
 	}
 
+	/// <summary>Enumerates the results of parsing additional fragments.</summary>
 	[Flags, NoTV, NoiOS, Mac (15, 0), NoMacCatalyst]
 	[Native]
 	public enum MEFormatReaderParseAdditionalFragmentsStatus : ulong {
+		/// <summary>The size of the media increased.</summary>
 		SizeIncreased = 1uL << 0,
+		/// <summary>A fragment was added.</summary>
 		FragmentAdded = 1uL << 1,
+		/// <summary>There are no more fragments.</summary>
 		FragmentsComplete = 1uL << 2,
 	}
 

@@ -59,10 +59,13 @@ namespace TouchController {
 		Right,
 	}
 
+	/// <summary>Enumerates the styles of the elements of a directional pad.</summary>
 	[NoMacCatalyst, iOS (26, 0)]
 	[Native]
 	public enum TCControlContentsDpadElementStyle : long {
+		/// <summary>Circular elements.</summary>
 		Circle,
+		/// <summary>Pentagon-shaped elements.</summary>
 		Pentagon,
 	}
 

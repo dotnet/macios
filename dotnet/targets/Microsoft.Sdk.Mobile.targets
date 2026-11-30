@@ -160,7 +160,8 @@
 
 	<!-- The .NET SDK invokes DeployToDevice and ComputeRunArguments separately, but direct Run target invocations need both. -->
 	<Target Name="Run" DependsOnTargets="DeployToDevice;ComputeRunArguments">
-		<Exec Command="$(RunCommand) $(RunArguments)" WorkingDirectory="$(RunWorkingDirectory)" />
+		<Exec Command="$(RunCommand) $(RunArguments)" WorkingDirectory="$(RunWorkingDirectory)" Condition="'$(Device)' != '$(_IPadAppOnMacDeviceName)'" />
+		<Exec Command="$(RunCommand) $(_IPadAppOnMacShellRunArguments)" WorkingDirectory="$(RunWorkingDirectory)" Condition="'$(Device)' == '$(_IPadAppOnMacDeviceName)'" />
 	</Target>
 
 	<Target Name="_ValidateRunIPadAppOnMac">
@@ -228,6 +229,7 @@
 		<PropertyGroup>
 			<RunCommand>/bin/sh</RunCommand>
 			<RunArguments>"$(_IPadAppOnMacLaunchDirectory)launch.sh"</RunArguments>
+			<_IPadAppOnMacShellRunArguments>'$(_IPadAppOnMacLaunchDirectory.Replace(`'`, `'\''`))launch.sh'</_IPadAppOnMacShellRunArguments>
 			<RunWorkingDirectory>$(MSBuildProjectDirectory)</RunWorkingDirectory>
 		</PropertyGroup>
 		<WriteIPadAppOnMacLauncher
@@ -240,7 +242,7 @@
 	</Target>
 
 	<Target Name="RunIPadAppOnMac" DependsOnTargets="_PrepareIPadAppOnMac">
-		<Exec Command="$(RunCommand) $(RunArguments)" WorkingDirectory="$(RunWorkingDirectory)" />
+		<Exec Command="$(RunCommand) $(_IPadAppOnMacShellRunArguments)" WorkingDirectory="$(RunWorkingDirectory)" />
 	</Target>
 
 	<Target Name="_PrepareRunIPadAppOnMac"

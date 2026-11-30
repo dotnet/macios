@@ -19,7 +19,7 @@ public class RunIPadAppOnMacTest {
 		Configuration.IgnoreIfIgnoredPlatform (ApplePlatform.iOS);
 	}
 
-	string CreateProject (out string directory, string deviceFamilies = "<integer>2</integer>", string runtimeIdentifier = "ios-arm64")
+	string CreateProject (out string directory, string deviceFamilies = "<integer>2</integer>", string runtimeIdentifier = "ios-arm64", string intermediateOutputPath = "")
 	{
 		directory = Cache.CreateTemporaryDirectory ();
 		var project = Path.Combine (directory, "Test.csproj");
@@ -51,6 +51,9 @@ public class RunIPadAppOnMacTest {
 					<RuntimeEnvironmentVariable Include="IPAD_SPECIAL_VARIABLE" Value="{{System.Security.SecurityElement.Escape (specialEnvironmentValue.Replace (";", "%3B").Replace ("$", "%24"))}}" />
 				</ItemGroup>
 				<Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+				<PropertyGroup>
+					<IntermediateOutputPath Condition="{{(intermediateOutputPath.Length > 0 ? "true" : "false")}}">{{System.Security.SecurityElement.Escape (intermediateOutputPath.Replace ("$", "%24"))}}</IntermediateOutputPath>
+				</PropertyGroup>
 				<Target Name="SetFixtureBundlePaths" AfterTargets="_GenerateBundleName">
 					<PropertyGroup>
 						<_AppBundleName>Test App</_AppBundleName>
@@ -77,6 +80,9 @@ public class RunIPadAppOnMacTest {
 					<ItemGroup>
 						<Devices Remove="@(Devices)" Condition="'%(Identity)' != '$(_IPadAppOnMacDeviceName)'" />
 					</ItemGroup>
+				</Target>
+				<Target Name="ReplaceLauncher" BeforeTargets="Run;RunIPadAppOnMac" Condition="'$(ReplaceLauncher)' == 'true'">
+					<WriteLinesToFile File="$(_IPadAppOnMacLaunchDirectory)launch.sh" Lines="echo launched &gt; launch-ran.txt" Overwrite="true" />
 				</Target>
 				<Target Name="RecordDevices" AfterTargets="ComputeAvailableDevices;KeepOnlyMacDestination">
 					<WriteLinesToFile File="devices.txt" Lines="@(Devices->'%(Identity)|%(Description)|%(Type)|%(UDID)|%(RuntimeIdentifier)')" Overwrite="true" />
@@ -137,7 +143,7 @@ public class RunIPadAppOnMacTest {
 		var launcher = Path.Combine (directory, arguments.Trim ('"'));
 		Assert.That (File.ReadAllLines (Path.Combine (directory, "wrapper-files.txt")), Does.Contain (launcher), "launcher FileWrites");
 		var script = File.ReadAllText (launcher);
-		Assert.That (script, Does.Contain ("\"--app-arg=$arg\""), "forward managed application arguments");
+		Assert.That (script, Does.Contain ("--app-arg \"$arg\""), "forward managed application arguments");
 		Assert.That (script, Does.Contain ("exec /usr/bin/open '-n' '-W'"), "wait for exit by default");
 		Assert.That (script, Does.Contain ($"'--stderr' '{directory}/stderr.txt'"), "stderr override");
 		Assert.That (script, Does.Contain ($"'--stdin' '{directory}/input.txt'"), "stdin override");
@@ -145,13 +151,26 @@ public class RunIPadAppOnMacTest {
 
 		var argumentProbe = Path.Combine (directory, "arguments.sh");
 		File.WriteAllText (argumentProbe, script.Replace ("exec /usr/bin/open", "exec /usr/bin/printf '%s\\n'"));
-		var result = Execution.RunAsync ("/bin/sh", [argumentProbe, "argument with spaces", "$literal;argument"], null, Console.Out, workingDirectory: directory).Result;
+		var result = Execution.RunAsync ("/bin/sh", [argumentProbe, "", "argument with spaces", "$literal;argument", ""], null, Console.Out, workingDirectory: directory).Result;
 		Assert.That (result.ExitCode, Is.EqualTo (0), "generated script");
 		var argumentsPassed = result.Output.StandardOutput.Split ('\n');
 		Assert.That (argumentsPassed, Does.Contain (Path.Combine (directory, standardOutputFileName)), "shell metacharacters in stream paths");
 		Assert.That (argumentsPassed, Does.Contain ($"--env=IPAD_SPECIAL_VARIABLE={specialEnvironmentValue}"), "shell metacharacters must be preserved literally");
-		Assert.That (argumentsPassed, Does.Contain ("--app-arg=argument with spaces"), "spaces in application arguments");
-		Assert.That (argumentsPassed, Does.Contain ("--app-arg=$literal;argument"), "literal application arguments");
+		var appArguments = argumentsPassed.SkipWhile (v => v != "--args").Skip (1).SkipLast (1).ToArray ();
+		Assert.That (appArguments, Is.EqualTo (new [] { "--app-arg", "", "--app-arg", "argument with spaces", "--app-arg", "$literal;argument", "--app-arg", "" }), "native argument/value pairs, including leading and trailing empty arguments");
+	}
+
+	[TestCase ("RunIPadAppOnMac")]
+	[TestCase ("Run")]
+	public void DirectRunPreservesLiteralIntermediatePath (string target)
+	{
+		var project = CreateProject (out var directory, intermediateOutputPath: "obj/literal $HOME `printf expanded`/");
+		var properties = new Dictionary<string, string> {
+			{ "Device", "My Mac (Designed for iPad)" },
+			{ "ReplaceLauncher", "true" },
+		};
+		DotNet.AssertBuild (project, properties, target: target == "Run" ? "Build;Run" : target);
+		Assert.That (Path.Combine (directory, "launch-ran.txt"), Does.Exist, "direct target must execute the literal launcher path");
 	}
 
 	[Test]

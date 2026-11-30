@@ -17,7 +17,7 @@ namespace Xamarin.MacDev.Tasks {
 		public override bool Execute ()
 		{
 			// iOS runtimes only pass app-arg options through to managed Main.
-			var script = new StringBuilder ("for arg do\nshift\nset -- \"$@\" \"--app-arg=$arg\"\ndone\nexec /usr/bin/open");
+			var script = new StringBuilder ("for arg do\nshift\nset -- \"$@\" --app-arg \"$arg\"\ndone\nexec /usr/bin/open");
 			foreach (var argument in Arguments) {
 				script.Append (" '");
 				script.Append (argument.GetMetadata ("Argument").Replace ("'", "'\\''"));

@@ -19663,11 +19663,11 @@ namespace AVFoundation {
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum AVCaptureCinematicVideoFocusMode : long {
-		/// <summary>No cinematic focus is applied.</summary>
+		/// <summary>No focus mode is specified. Weak focus is used as the default.</summary>
 		None = 0,
-		/// <summary>A strong focus lock on the subject.</summary>
+		/// <summary>The subject stays in focus until it exits the scene.</summary>
 		Strong = 1,
-		/// <summary>A weak focus lock on the subject.</summary>
+		/// <summary>Focus is adjusted automatically, according to the prominence of the subjects in the scene.</summary>
 		Weak = 2,
 	}
 

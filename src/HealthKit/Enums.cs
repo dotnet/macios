@@ -981,12 +981,17 @@ namespace HealthKit {
 		Contacts,
 	}
 
+	/// <summary>Enumerates the types of tests used to determine cycling functional threshold power.</summary>
 	[MacCatalyst (17, 0), iOS (17, 0)]
 	[Native]
 	public enum HKCyclingFunctionalThresholdPowerTestType : long {
+		/// <summary>A maximum-effort exercise lasting 60 minutes.</summary>
 		MaxExercise60Minute = 1,
+		/// <summary>A maximum-effort exercise lasting 20 minutes.</summary>
 		MaxExercise20Minute,
+		/// <summary>A ramp test.</summary>
 		RampTest,
+		/// <summary>The value was predicted from an exercise.</summary>
 		PredictionExercise,
 	}
 

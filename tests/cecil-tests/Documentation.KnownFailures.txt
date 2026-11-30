@@ -3189,10 +3189,6 @@ F:HealthKit.HKCategoryValueSleepAnalysis.AsleepREM
 F:HealthKit.HKCharacteristicTypeIdentifier.ActivityMoveMode
 F:HealthKit.HKClinicalTypeIdentifier.ClinicalNoteRecord
 F:HealthKit.HKClinicalTypeIdentifier.CoverageRecord
-F:HealthKit.HKCyclingFunctionalThresholdPowerTestType.MaxExercise20Minute
-F:HealthKit.HKCyclingFunctionalThresholdPowerTestType.MaxExercise60Minute
-F:HealthKit.HKCyclingFunctionalThresholdPowerTestType.PredictionExercise
-F:HealthKit.HKCyclingFunctionalThresholdPowerTestType.RampTest
 F:HealthKit.HKDataTypeIdentifier.HeartbeatSeries
 F:HealthKit.HKDataTypeIdentifier.StateOfMind
 F:HealthKit.HKDataTypeIdentifier.UserAnnotatedMedicationConcept
@@ -55894,7 +55890,6 @@ T:HealthKit.HKClinicalCoding
 T:HealthKit.HKContactsLensSpecification
 T:HealthKit.HKContactsPrescription
 T:HealthKit.HKCumulativeQuantitySample
-T:HealthKit.HKCyclingFunctionalThresholdPowerTestType
 T:HealthKit.HKDataTypeIdentifier
 T:HealthKit.HKDetailedCdaErrors
 T:HealthKit.HKDevicePlacementSide

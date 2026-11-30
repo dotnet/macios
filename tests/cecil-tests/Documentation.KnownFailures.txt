@@ -4264,17 +4264,6 @@ F:Metal.MTLFunctionType.Object
 F:Metal.MTLFunctionType.Visible
 F:Metal.MTLIndirectCommandBufferExecutionRange.Length
 F:Metal.MTLIndirectCommandBufferExecutionRange.Location
-F:Metal.MTLIntersectionFunctionSignature.CurveData
-F:Metal.MTLIntersectionFunctionSignature.ExtendedLimits
-F:Metal.MTLIntersectionFunctionSignature.InstanceMotion
-F:Metal.MTLIntersectionFunctionSignature.Instancing
-F:Metal.MTLIntersectionFunctionSignature.IntersectionFunctionBuffer
-F:Metal.MTLIntersectionFunctionSignature.MaxLevels
-F:Metal.MTLIntersectionFunctionSignature.None
-F:Metal.MTLIntersectionFunctionSignature.PrimitiveMotion
-F:Metal.MTLIntersectionFunctionSignature.TriangleData
-F:Metal.MTLIntersectionFunctionSignature.UserData
-F:Metal.MTLIntersectionFunctionSignature.WorldSpaceData
 F:Metal.MTLLanguageVersion.v2_2
 F:Metal.MTLLanguageVersion.v2_3
 F:Metal.MTLLanguageVersion.v2_4
@@ -56788,7 +56777,6 @@ T:Metal.MTLIndirectCommandBufferExecutionRange
 T:Metal.MTLIndirectInstanceAccelerationStructureDescriptor
 T:Metal.MTLInstanceAccelerationStructureDescriptor
 T:Metal.MTLIntersectionFunctionDescriptor
-T:Metal.MTLIntersectionFunctionSignature
 T:Metal.MTLIntersectionFunctionTableDescriptor
 T:Metal.MTLIntersectionFunctionTableExtensions
 T:Metal.MTLIOCompressionContext

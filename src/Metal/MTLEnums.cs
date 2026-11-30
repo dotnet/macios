@@ -2372,26 +2372,38 @@ namespace Metal {
 		PipelineIndependent = 1uL << 3,
 	}
 
+	/// <summary>Enumerates the capabilities that an intersection function uses, which determine its signature.</summary>
 	[Flags, iOS (14, 0), TV (16, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum MTLIntersectionFunctionSignature : ulong {
+		/// <summary>No capabilities.</summary>
 		None = 0x0,
+		/// <summary>The function uses instance data.</summary>
 		Instancing = (1uL << 0),
+		/// <summary>The function uses triangle barycentric coordinates and front-facing information.</summary>
 		TriangleData = (1uL << 1),
+		/// <summary>The function uses world-space origin and direction.</summary>
 		WorldSpaceData = (1uL << 2),
+		/// <summary>The function supports motion in instances.</summary>
 		[iOS (15, 0), MacCatalyst (15, 0)]
 		InstanceMotion = (1uL << 3),
+		/// <summary>The function supports motion in primitives.</summary>
 		[iOS (15, 0), MacCatalyst (15, 0)]
 		PrimitiveMotion = (1uL << 4),
+		/// <summary>The function uses the extended limits for geometries and instances.</summary>
 		[iOS (15, 0), MacCatalyst (15, 0)]
 		ExtendedLimits = (1uL << 5),
+		/// <summary>The function uses the maximum number of acceleration structure levels.</summary>
 		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 		MaxLevels = (1uL << 6),
+		/// <summary>The function uses curve data.</summary>
 		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 		CurveData = (1uL << 7),
+		/// <summary>The function uses an intersection function buffer.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		IntersectionFunctionBuffer = (1uL << 8),
+		/// <summary>The function uses user data.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		UserData = (1uL << 9),
 	}

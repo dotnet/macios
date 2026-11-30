@@ -12,9 +12,12 @@
 
 namespace CarPlay {
 
+	/// <summary>Enumerates how a message list item identifies the conversation.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	public enum CPMessageListItemType {
+		/// <summary>The conversation is identified by an identifier, such as a phone number.</summary>
 		Identifier,
+		/// <summary>The conversation is identified by the full name of the contact.</summary>
 		FullName,
 	}
 

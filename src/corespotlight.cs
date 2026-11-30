@@ -2780,11 +2780,15 @@ namespace CoreSpotlight {
 		AllowMail = 1 << 0,
 	}
 
+	/// <summary>Enumerates the kinds of search suggestions.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum CSSuggestionKind : long {
+		/// <summary>The suggestion has no specific kind.</summary>
 		None,
+		/// <summary>The suggestion was provided by the app.</summary>
 		Custom,
+		/// <summary>The suggestion was provided by the system.</summary>
 		Default,
 	}
 

@@ -2362,9 +2362,6 @@ F:CoreSpotlight.CSSearchableItemUpdateListenerOptions.Priority
 F:CoreSpotlight.CSSearchableItemUpdateListenerOptions.Summarization
 F:CoreSpotlight.CSSearchQuerySourceOptions.AllowMail
 F:CoreSpotlight.CSSearchQuerySourceOptions.Default
-F:CoreSpotlight.CSSuggestionKind.Custom
-F:CoreSpotlight.CSSuggestionKind.Default
-F:CoreSpotlight.CSSuggestionKind.None
 F:CoreText.CTFontManagerError.AssetNotFound
 F:CoreText.CTFontManagerError.CancelledByUser
 F:CoreText.CTFontManagerError.DuplicatedName
@@ -55424,7 +55421,6 @@ T:CoreSpotlight.CSSearchableIndexEndIndexHandler
 T:CoreSpotlight.CSSearchableItemUpdateListenerOptions
 T:CoreSpotlight.CSSearchQueryContext
 T:CoreSpotlight.CSSuggestion
-T:CoreSpotlight.CSSuggestionKind
 T:CoreSpotlight.CSUserQuery
 T:CoreSpotlight.CSUserQueryContext
 T:CoreTelephony.CTCellularPlanProperties

@@ -22,14 +22,21 @@ namespace TVMLKit {
 		LinearGradientLeftToRight,
 	}
 
+	/// <summary>Enumerates the alignments of a TVML element.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVElementAlignment : long {
+		/// <summary>The alignment isn't defined.</summary>
 		Undefined,
+		/// <summary>Aligned to the left.</summary>
 		Left,
+		/// <summary>Aligned to the center.</summary>
 		Center,
+		/// <summary>Aligned to the right.</summary>
 		Right,
+		/// <summary>Aligned to the leading edge.</summary>
 		Leading,
+		/// <summary>Aligned to the trailing edge.</summary>
 		Trailing,
 	}
 

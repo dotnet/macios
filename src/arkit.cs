@@ -305,11 +305,15 @@ namespace ARKit {
 		UserDefined,
 	}
 
+	/// <summary>Enumerates the confidence levels of depth data.</summary>
 	[iOS (14, 0)]
 	[Native]
 	public enum ARConfidenceLevel : long {
+		/// <summary>Low confidence.</summary>
 		Low,
+		/// <summary>Medium confidence.</summary>
 		Medium,
+		/// <summary>High confidence.</summary>
 		High,
 	}
 

@@ -52,9 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:ARKit.ARConfidenceLevel.High
-F:ARKit.ARConfidenceLevel.Low
-F:ARKit.ARConfidenceLevel.Medium
 F:ARKit.ARErrorCode.GeoTrackingFailed
 F:ARKit.ARErrorCode.GeoTrackingNotAvailableAtLocation
 F:ARKit.ARErrorCode.HighResolutionFrameCaptureFailed
@@ -52929,7 +52926,6 @@ T:ARKit.ARBodyAnchor
 T:ARKit.ARBodyTrackingConfiguration
 T:ARKit.ARCoachingOverlayView
 T:ARKit.ARCollaborationData
-T:ARKit.ARConfidenceLevel
 T:ARKit.ARDepthData
 T:ARKit.ARFrameSemantics
 T:ARKit.ARGeoAnchor

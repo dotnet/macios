@@ -2970,12 +2970,16 @@ namespace Intents {
 		FailureRequiringAppLaunch,
 	}
 
+	/// <summary>Enumerates the types of outgoing messages.</summary>
 	[NoTV, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum INOutgoingMessageType : long {
+		/// <summary>The message type is unknown.</summary>
 		Unknown = 0,
+		/// <summary>A text message.</summary>
 		Text,
+		/// <summary>An audio message.</summary>
 		Audio,
 	}
 

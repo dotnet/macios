@@ -3763,9 +3763,6 @@ F:Intents.INIntentIdentifier.StartCall
 F:Intents.INMessageType.MediaAnimatedImage
 F:Intents.INMessageType.Reaction
 F:Intents.INMessageType.ThirdPartyAttachment
-F:Intents.INOutgoingMessageType.Audio
-F:Intents.INOutgoingMessageType.Text
-F:Intents.INOutgoingMessageType.Unknown
 F:Intents.INPersonHandleLabel.School
 F:Intents.INPersonRelationship.Daughter
 F:Intents.INPersonRelationship.Son
@@ -56390,7 +56387,6 @@ T:Intents.INObject
 T:Intents.INObjectCollection`1
 T:Intents.INObjectResolutionResult
 T:Intents.INObjectSection`1
-T:Intents.INOutgoingMessageType
 T:Intents.INOutgoingMessageTypeResolutionResult
 T:Intents.INPaymentMethodResolutionResult
 T:Intents.INPlaybackQueueLocation

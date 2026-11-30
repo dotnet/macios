@@ -1509,8 +1509,6 @@ F:CoreLocationUI.CLLocationButtonLabel.SendCurrentLocation
 F:CoreLocationUI.CLLocationButtonLabel.SendMyCurrentLocation
 F:CoreLocationUI.CLLocationButtonLabel.ShareCurrentLocation
 F:CoreLocationUI.CLLocationButtonLabel.ShareMyCurrentLocation
-F:CoreMedia.CMAudioCodecType.AacAudibleProtected
-F:CoreMedia.CMAudioCodecType.AacLCProtected
 F:CoreMedia.CMFormatDescriptionAlphaChannelMode.PremultipliedAlpha
 F:CoreMedia.CMFormatDescriptionAlphaChannelMode.StraightAlpha
 F:CoreMedia.CMFormatDescriptionCameraCalibrationExtrinsicOriginSource.StereoCameraSystemBaseline
@@ -54739,7 +54737,6 @@ T:CoreLocation.CLUpdate
 T:CoreLocationUI.CLLocationButton
 T:CoreLocationUI.CLLocationButtonIcon
 T:CoreLocationUI.CLLocationButtonLabel
-T:CoreMedia.CMAudioCodecType
 T:CoreMedia.CMCompressionPropertyCameraCalibration
 T:CoreMedia.CMCompressionPropertyCameraCalibrationKey
 T:CoreMedia.CMFormatDescriptionAlphaChannelMode

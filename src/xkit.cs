@@ -4481,10 +4481,13 @@ namespace UIKit {
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	delegate void NSTextSelectionDataSourceEnumerateContainerBoundariesDelegate (INSTextLocation location, out bool stop);
 
+	/// <summary>Enumerates the orientations of a text layout.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSTextSelectionNavigationLayoutOrientation : long {
+		/// <summary>The text is laid out horizontally.</summary>
 		Horizontal = 0,
+		/// <summary>The text is laid out vertically.</summary>
 		Vertical = 1,
 	}
 

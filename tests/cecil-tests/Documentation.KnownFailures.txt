@@ -52,8 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSTextSelectionNavigationLayoutOrientation.Horizontal
-F:AppKit.NSTextSelectionNavigationLayoutOrientation.Vertical
 F:AppKit.NSTextSelectionNavigationModifier.Extend
 F:AppKit.NSTextSelectionNavigationModifier.Multiple
 F:AppKit.NSTextSelectionNavigationModifier.Visual
@@ -53485,7 +53483,6 @@ T:AppKit.NSTextSelectionDataSourceEnumerateContainerBoundariesDelegate
 T:AppKit.NSTextSelectionDataSourceEnumerateSubstringsDelegate
 T:AppKit.NSTextSelectionManager
 T:AppKit.NSTextSelectionNavigation
-T:AppKit.NSTextSelectionNavigationLayoutOrientation
 T:AppKit.NSTextSelectionNavigationModifier
 T:AppKit.NSTextSelectionNavigationWritingDirection
 T:AppKit.NSTextTable

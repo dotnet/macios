@@ -256,11 +256,15 @@ namespace CarPlay {
 		UserPreference,
 	}
 
+	/// <summary>Enumerates how well a lane suits the planned route.</summary>
 	[NoTV, NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum CPLaneStatus : long {
+		/// <summary>The lane isn't a good choice for the route.</summary>
 		NotGood = 0,
+		/// <summary>The lane is a good choice for the route.</summary>
 		Good,
+		/// <summary>The lane is the preferred choice for the route.</summary>
 		Preferred,
 	}
 

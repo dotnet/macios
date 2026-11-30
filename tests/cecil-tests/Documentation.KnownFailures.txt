@@ -1144,9 +1144,6 @@ F:CallKit.CXErrorCodeIncomingCallError.CallIsProtected
 F:CallKit.CXErrorCodeIncomingCallError.FilteredBySensitiveParticipants
 F:CallKit.CXErrorCodeIncomingCallError.FilteredDuringRestrictedSharingMode
 F:CallKit.CXErrorCodeRequestTransactionError.CallIsProtected
-F:CarPlay.CPLaneStatus.Good
-F:CarPlay.CPLaneStatus.NotGood
-F:CarPlay.CPLaneStatus.Preferred
 F:CarPlay.CPListImageRowItemCondensedElementShape.Circle
 F:CarPlay.CPListImageRowItemCondensedElementShape.RoundedRect
 F:CarPlay.CPListImageRowItemImageGridElementShape.Circle
@@ -54020,7 +54017,6 @@ T:CarPlay.CPInformationTemplate
 T:CarPlay.CPInstrumentClusterController
 T:CarPlay.CPLane
 T:CarPlay.CPLaneGuidance
-T:CarPlay.CPLaneStatus
 T:CarPlay.CPListImageRowItem
 T:CarPlay.CPListImageRowItemCardElement
 T:CarPlay.CPListImageRowItemCondensedElement

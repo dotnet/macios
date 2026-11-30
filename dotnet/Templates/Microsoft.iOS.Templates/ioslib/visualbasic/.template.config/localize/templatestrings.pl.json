@@ -2,7 +2,7 @@
   "author": "Microsoft",
   "name": "Biblioteka klas systemy iOS",
   "description": "Projekt służący do tworzenia biblioteki klas platformy .NET 6 dla systemu iOS",
-  "symbols/Framework/description": "The target framework for the project.",
-  "symbols/Framework/choices/net12.0-ios/description": "Target net12.0-ios",
-  "symbols/Framework/choices/net11.0-ios/description": "Target net11.0-ios"
+  "symbols/Framework/description": "Platforma docelowa dla tego projektu.",
+  "symbols/Framework/choices/net12.0-ios/description": "Element docelowy net12.0-ios",
+  "symbols/Framework/choices/net11.0-ios/description": "Docelowy net11.0-ios"
 }

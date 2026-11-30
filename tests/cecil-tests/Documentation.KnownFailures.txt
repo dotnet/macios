@@ -1803,16 +1803,6 @@ F:CoreMidi.MidiCIProfileIdStandard.ProfileIdByte1
 F:CoreMidi.MidiCIProfileIdStandard.ProfileLevel
 F:CoreMidi.MidiCIProfileIdStandard.ProfileNumber
 F:CoreMidi.MidiCIProfileIdStandard.ProfileVersion
-F:CoreMidi.MidiMessageType.ChannelVoice1
-F:CoreMidi.MidiMessageType.ChannelVoice2
-F:CoreMidi.MidiMessageType.Data128
-F:CoreMidi.MidiMessageType.FlexData
-F:CoreMidi.MidiMessageType.Invalid
-F:CoreMidi.MidiMessageType.Stream
-F:CoreMidi.MidiMessageType.SysEx
-F:CoreMidi.MidiMessageType.System
-F:CoreMidi.MidiMessageType.UnknownF
-F:CoreMidi.MidiMessageType.Utility
 F:CoreMidi.MidiNoteAttribute.ManufacturerSpecific
 F:CoreMidi.MidiNoteAttribute.None
 F:CoreMidi.MidiNoteAttribute.Pitch
@@ -54656,7 +54646,6 @@ T:CoreMidi.MidiCIProfileState
 T:CoreMidi.MidiCIResponder
 T:CoreMidi.MidiCISession
 T:CoreMidi.MidiCISessionDisconnectHandler
-T:CoreMidi.MidiMessageType
 T:CoreMidi.MidiNoteAttribute
 T:CoreMidi.MidiPerNoteManagementOptions
 T:CoreMidi.MidiProgramChangeOptions

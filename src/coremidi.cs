@@ -107,17 +107,26 @@ namespace CoreMidi {
 		PerNoteMgmt = 15,
 	}
 
+	/// <summary>Enumerates the message types of a Universal MIDI Packet (UMP).</summary>
 	[iOS (14, 0), TV (15, 0)]
 	[MacCatalyst (14, 0)]
 	[NativeName ("MIDIMessageType")]
 	public enum MidiMessageType : uint {
+		/// <summary>A utility message.</summary>
 		Utility = 0,
+		/// <summary>A system common or system real-time message.</summary>
 		System = 1,
+		/// <summary>A MIDI 1.0 channel voice message.</summary>
 		ChannelVoice1 = 2,
+		/// <summary>A 7-bit system exclusive message.</summary>
 		SysEx = 3,
+		/// <summary>A MIDI 2.0 channel voice message.</summary>
 		ChannelVoice2 = 4,
+		/// <summary>A 128-bit data message.</summary>
 		Data128 = 5,
+		/// <summary>A flex data message.</summary>
 		FlexData = 0xD,
+		/// <summary>An alias for <see cref="Stream" />.</summary>
 #if !XAMCORE_5_0
 		[Deprecated (PlatformName.iOS, 18, 0, message: "Use 'Stream' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 18, 0, message: "Use 'Stream' instead.")]
@@ -125,7 +134,9 @@ namespace CoreMidi {
 		[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'Stream' instead.")]
 		UnknownF = Stream,
 #endif
+		/// <summary>A UMP stream message.</summary>
 		Stream = 0xF,
+		/// <summary>An invalid message type.</summary>
 		Invalid = 0xFF,
 	}
 

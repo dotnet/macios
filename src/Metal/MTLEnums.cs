@@ -2471,10 +2471,13 @@ namespace Metal {
 		Enabled = 1,
 	}
 
+	/// <summary>Enumerates the options for creating binary functions.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTL4BinaryFunctionOptions : ulong {
+		/// <summary>No options. This is the default.</summary>
 		None = 0x0,
+		/// <summary>Compiles the function so its function handles return the same resource ID in all pipeline states. The function must be linked to the pipeline that uses it.</summary>
 		PipelineIndependent = 1uL << 1,
 	}
 

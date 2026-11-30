@@ -4403,9 +4403,6 @@ F:PdfKit.PdfAccessPermissions.LowQualityPrinting
 F:PdfKit.PdfSelectionGranularity.Character
 F:PdfKit.PdfSelectionGranularity.Line
 F:PdfKit.PdfSelectionGranularity.Word
-F:PencilKit.PKToolPickerCustomItemControlOptions.None
-F:PencilKit.PKToolPickerCustomItemControlOptions.Opacity
-F:PencilKit.PKToolPickerCustomItemControlOptions.Width
 F:PencilKit.PKToolPickerVisibility.Hidden
 F:PencilKit.PKToolPickerVisibility.Inactive
 F:PencilKit.PKToolPickerVisibility.Inherited
@@ -56588,7 +56585,6 @@ T:PencilKit.PKToolPickerCustomItem
 T:PencilKit.PKToolPickerCustomItemConfiguration
 T:PencilKit.PKToolPickerCustomItemConfigurationImageProviderCallback
 T:PencilKit.PKToolPickerCustomItemConfigurationViewControllerProvider
-T:PencilKit.PKToolPickerCustomItemControlOptions
 T:PencilKit.PKToolPickerEraserItem
 T:PencilKit.PKToolPickerInkingItem
 T:PencilKit.PKToolPickerItem

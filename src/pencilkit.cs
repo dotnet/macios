@@ -909,12 +909,16 @@ namespace PencilKit {
 
 	interface IPKToolPickerDelegate { }
 
+	/// <summary>Enumerates the controls that are shown for a custom item of the tool picker.</summary>
 	[iOS (18, 0), MacCatalyst (18, 0), NoMac]
 	[Native]
 	[Flags]
 	enum PKToolPickerCustomItemControlOptions : ulong {
+		/// <summary>No width or opacity control.</summary>
 		None = 0,
+		/// <summary>A width control, if the item supports adjusting the width.</summary>
 		Width = 1 << 0,
+		/// <summary>An opacity control, if the item supports adjusting the color.</summary>
 		Opacity = 1 << 1,
 	}
 

@@ -5146,9 +5146,6 @@ F:Security.TlsProtocolVersion.Tls12
 F:Security.TlsProtocolVersion.Tls13
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:SensorKit.SRHeadphoneSettingsAdaptiveAudioStrength.High
-F:SensorKit.SRHeadphoneSettingsAdaptiveAudioStrength.Low
-F:SensorKit.SRHeadphoneSettingsAdaptiveAudioStrength.Medium
 F:SensorKit.SRHeadphoneSettingsListeningMode.ActiveNoiseCancelling
 F:SensorKit.SRHeadphoneSettingsListeningMode.AutoActiveNoiseCancelling
 F:SensorKit.SRHeadphoneSettingsListeningMode.Normal
@@ -57635,7 +57632,6 @@ T:SensorKit.SRFaceMetricsExpression
 T:SensorKit.SRFetchRequest
 T:SensorKit.SRFetchResult`1
 T:SensorKit.SRHeadphoneSettings
-T:SensorKit.SRHeadphoneSettingsAdaptiveAudioStrength
 T:SensorKit.SRHeadphoneSettingsHearingAssistance
 T:SensorKit.SRHeadphoneSettingsListeningMode
 T:SensorKit.SRHeadphoneSettingsSettingEnablement

@@ -127,11 +127,15 @@ namespace SensorKit {
 		AutoActiveNoiseCancelling,
 	}
 
+	/// <summary>Enumerates the strengths of the Adaptive Audio setting of headphones.</summary>
 	[iOS (27, 0)]
 	[MacCatalyst (27, 0)]
 	public enum SRHeadphoneSettingsAdaptiveAudioStrength : uint {
+		/// <summary>Low strength.</summary>
 		Low = 1,
+		/// <summary>Medium strength.</summary>
 		Medium,
+		/// <summary>High strength.</summary>
 		High,
 	}
 

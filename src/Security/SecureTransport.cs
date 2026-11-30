@@ -38,9 +38,9 @@ namespace Security {
 		All = 6,
 	}
 
+	/// <summary>Enumerates the versions of the TLS and DTLS protocols.</summary>
 	[MacCatalyst (13, 1)]
 	// CF_ENUM(uint16_t, tls_protocol_version_t)
-	/// <summary>Enumerates the versions of the TLS and DTLS protocols.</summary>
 	[NativeName ("tls_protocol_version_t")]
 	public enum TlsProtocolVersion : ushort {
 		/// <summary>TLS version 1.0.</summary>

@@ -448,14 +448,19 @@ namespace Vision {
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to estimate face capture quality.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum VNDetectFaceCaptureQualityRequestRevision : ulong {
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
+		/// <summary>Revision 2 of the request.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Two = 2,
+		/// <summary>Revision 3 of the request.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		Three = 3,
 	}

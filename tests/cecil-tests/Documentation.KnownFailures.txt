@@ -6056,7 +6056,6 @@ F:UIKit.UIDataDetectorType.Money
 F:UIKit.UIDataDetectorType.PhysicalValue
 F:UIKit.UIDatePickerMode.YearAndMonth
 F:UIKit.UIDocumentBrowserErrorCode.NoLocationAvailable
-F:UIKit.UIDocumentCreationIntent.Default
 F:UIKit.UIDragLiftBehavior.Default
 F:UIKit.UIDragLiftBehavior.Extended
 F:UIKit.UIEditingInteractionConfiguration.Default
@@ -58478,7 +58477,6 @@ T:UIKit.UIDeferredMenuElementProvider
 T:UIKit.UIDeferredMenuElementProviderHandler
 T:UIKit.UIDevice
 T:UIKit.UIDictationPhrase
-T:UIKit.UIDocumentCreationIntent
 T:UIKit.UIDocumentInteractionProbe
 T:UIKit.UIDocumentInteractionRectangle
 T:UIKit.UIDocumentProperties

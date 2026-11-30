@@ -37262,8 +37262,10 @@ namespace UIKit {
 		Quaternary,
 	}
 
+	/// <summary>Enumerates the intents for creating a document.</summary>
 	[NoTV, NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UIDocumentCreationIntent {
+		/// <summary>The default intent.</summary>
 		[DefaultEnumValue]
 		[Field ("UIDocumentCreationIntentDefault")]
 		Default,

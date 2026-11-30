@@ -2863,10 +2863,12 @@ namespace Intents {
 		FailureRequiringAppLaunch,
 	}
 
+	/// <summary>Enumerates the reasons why a task can't be snoozed by a snooze-tasks intent.</summary>
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INSnoozeTasksTaskUnsupportedReason : long {
+		/// <summary>No matching tasks were found.</summary>
 		NoTasksFound = 1,
 	}
 

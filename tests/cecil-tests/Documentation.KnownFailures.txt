@@ -3770,7 +3770,6 @@ F:Intents.INRequestRideIntentResponseCode.FailureRequiringAppLaunchRideScheduled
 F:Intents.INSearchForMessagesIntentResponseCode.FailureRequiringInAppAuthentication
 F:Intents.INSendMessageIntentResponseCode.FailureRequiringInAppAuthentication
 F:Intents.INSendMessageRecipientUnsupportedReason.RequiringInAppAuthentication
-F:Intents.INSnoozeTasksTaskUnsupportedReason.NoTasksFound
 F:Intents.INStartCallCallCapabilityUnsupportedReason.CameraNotAccessible
 F:Intents.INStartCallCallCapabilityUnsupportedReason.MicrophoneNotAccessible
 F:Intents.INStartCallCallCapabilityUnsupportedReason.VideoCallUnsupported
@@ -56361,7 +56360,6 @@ T:Intents.INShortcut
 T:Intents.INSnoozeTasksIntent
 T:Intents.INSnoozeTasksIntentResponse
 T:Intents.INSnoozeTasksTaskResolutionResult
-T:Intents.INSnoozeTasksTaskUnsupportedReason
 T:Intents.INSpatialEventTrigger
 T:Intents.INSpeakableString
 T:Intents.INSpeedResolutionResult

@@ -290,11 +290,11 @@ namespace NearbyInteraction {
 		NativeHandle Constructor (nint networkIdentifier, NIDlTdoaDiscoveryMethod discoveryMethod);
 	}
 
+	/// <summary>Enumerates how DL-TDOA (downlink time difference of arrival) anchors are discovered.</summary>
 	[NoTV, NoMacCatalyst, NoMac, iOS (27, 0)]
 	[Native]
 	[NativeName ("NIDLTDOADiscoveryMethod")]
 	// DLTDOA = Down Link Time Difference of Arrival(DL-TDoA)
-	/// <summary>Enumerates how DL-TDOA (downlink time difference of arrival) anchors are discovered.</summary>
 	public enum NIDlTdoaDiscoveryMethod : long {
 		/// <summary>Discovery over Wi-Fi.</summary>
 		WiFi = 0,

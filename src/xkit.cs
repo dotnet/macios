@@ -4736,12 +4736,14 @@ namespace UIKit {
 		Decimal,
 	}
 
+	/// <summary>Enumerates the options of a text list.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Flags]
 	[Native]
 	public enum NSTextListOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The marker of the enclosing list is prepended to the marker of this list.</summary>
 		PrependEnclosingMarker = 1,
 	}
 

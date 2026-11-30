@@ -3637,9 +3637,6 @@ F:ImageCaptureCore.ICTransportType.FireWire
 F:ImageCaptureCore.ICTransportType.MassStorage
 F:ImageCaptureCore.ICTransportType.TcpIp
 F:ImageCaptureCore.ICTransportType.Usb
-F:ImageIO.CGImagePropertyEncoder.AstcEncoder
-F:ImageIO.CGImagePropertyEncoder.BCEncoder
-F:ImageIO.CGImagePropertyEncoder.PvrEncoder
 F:ImageIO.CGImagePropertyTgaCompression.None
 F:ImageIO.CGImagePropertyTgaCompression.Rle
 F:ImageKit.IKCameraDeviceViewDisplayMode.None
@@ -55246,7 +55243,6 @@ T:ImageIO.CGImageAnimation
 T:ImageIO.CGImageAnimation.CGImageSourceAnimationHandler
 T:ImageIO.CGImageAnimationOptions
 T:ImageIO.CGImageDecodeOptions
-T:ImageIO.CGImagePropertyEncoder
 T:ImageIO.CGImagePropertyTgaCompression
 T:ImageIO.CGImageProviderPreferredTileSize
 T:ImageIO.IOCameraExtrinsics

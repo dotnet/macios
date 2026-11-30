@@ -4751,14 +4751,18 @@ namespace ImageIO {
 		NSString Center { get; }
 	}
 
+	/// <summary>Enumerates the encoders that can be used to encode a texture image.</summary>
 	enum CGImagePropertyEncoder {
 		// ASTC: Adaptive Scalable Texture Compression
+		/// <summary>The ASTC (Adaptive Scalable Texture Compression) encoder.</summary>
 		[Field ("kCGImagePropertyASTCEncoder")]
 		AstcEncoder,
 
+		/// <summary>The PVR encoder.</summary>
 		[Field ("kCGImagePropertyPVREncoder")]
 		PvrEncoder,
 
+		/// <summary>The BC (block compression) encoder.</summary>
 		[Field ("kCGImagePropertyBCEncoder")]
 		BCEncoder,
 	}

@@ -4214,8 +4214,6 @@ F:MediaExtension.MEFormatReaderParseAdditionalFragmentsStatus.SizeIncreased
 F:MessageUI.MFMailComposeControllerDeferredAction.AddMissingRecipients
 F:MessageUI.MFMailComposeControllerDeferredAction.AdjustInsertionPoint
 F:MessageUI.MFMailComposeControllerDeferredAction.None
-F:Metal.MTL4AlphaToCoverageState.Disabled
-F:Metal.MTL4AlphaToCoverageState.Enabled
 F:Metal.MTL4AlphaToOneState.Disabled
 F:Metal.MTL4AlphaToOneState.Enabled
 F:Metal.MTL4BinaryFunctionOptions.None
@@ -56895,7 +56893,6 @@ T:Metal.MTL4AccelerationStructureMotionBoundingBoxGeometryDescriptor
 T:Metal.MTL4AccelerationStructureMotionCurveGeometryDescriptor
 T:Metal.MTL4AccelerationStructureMotionTriangleGeometryDescriptor
 T:Metal.MTL4AccelerationStructureTriangleGeometryDescriptor
-T:Metal.MTL4AlphaToCoverageState
 T:Metal.MTL4AlphaToOneState
 T:Metal.MTL4ArgumentTableDescriptor
 T:Metal.MTL4BinaryFunctionDescriptor

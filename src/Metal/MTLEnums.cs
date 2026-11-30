@@ -2451,10 +2451,13 @@ namespace Metal {
 		Hidden = 1,
 	}
 
+	/// <summary>Enumerates whether alpha-to-coverage is enabled for a render pipeline.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTL4AlphaToCoverageState : long {
+		/// <summary>Alpha-to-coverage is disabled.</summary>
 		Disabled = 0,
+		/// <summary>Alpha-to-coverage is enabled.</summary>
 		Enabled = 1,
 	}
 

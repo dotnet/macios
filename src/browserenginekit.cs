@@ -406,18 +406,29 @@ namespace BrowserEngineKit {
 		double Timestamp { get; }
 	}
 
+	/// <summary>Enumerates the types of text interaction gestures.</summary>
 	[TV (17, 4), Mac (14, 4), iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum BEGestureType : long {
+		/// <summary>A loupe gesture.</summary>
 		Loupe = 0,
+		/// <summary>A tap with one finger.</summary>
 		OneFingerTap = 1,
+		/// <summary>A double tap followed by a hold.</summary>
 		DoubleTapAndHold = 2,
+		/// <summary>A double tap.</summary>
 		DoubleTap = 3,
+		/// <summary>A double tap with one finger.</summary>
 		OneFingerDoubleTap = 8,
+		/// <summary>A triple tap with one finger.</summary>
 		OneFingerTripleTap = 9,
+		/// <summary>A tap with two fingers.</summary>
 		TwoFingerSingleTap = 10,
+		/// <summary>A gesture with two fingers that selects a range of text.</summary>
 		TwoFingerRangedSelectGesture = 11,
+		/// <summary>A drag of the boundary of a phrase.</summary>
 		IMPhraseBoundaryDrag = 14,
+		/// <summary>A force touch.</summary>
 		ForceTouch = 15,
 	}
 

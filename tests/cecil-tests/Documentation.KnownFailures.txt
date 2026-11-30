@@ -1245,16 +1245,6 @@ F:BackgroundAssets.BAManagedErrorCode.AssetPackNotFound
 F:BackgroundAssets.BAManagedErrorCode.FileNotFound
 F:BrowserEngineKit.BEDirectionalTextRange.Length
 F:BrowserEngineKit.BEDirectionalTextRange.Offset
-F:BrowserEngineKit.BEGestureType.DoubleTap
-F:BrowserEngineKit.BEGestureType.DoubleTapAndHold
-F:BrowserEngineKit.BEGestureType.ForceTouch
-F:BrowserEngineKit.BEGestureType.IMPhraseBoundaryDrag
-F:BrowserEngineKit.BEGestureType.Loupe
-F:BrowserEngineKit.BEGestureType.OneFingerDoubleTap
-F:BrowserEngineKit.BEGestureType.OneFingerTap
-F:BrowserEngineKit.BEGestureType.OneFingerTripleTap
-F:BrowserEngineKit.BEGestureType.TwoFingerRangedSelectGesture
-F:BrowserEngineKit.BEGestureType.TwoFingerSingleTap
 F:BrowserEngineKit.BEKeyModifierFlags.CapsLock
 F:BrowserEngineKit.BEKeyModifierFlags.None
 F:BrowserEngineKit.BEKeyModifierFlags.Shift
@@ -53669,7 +53659,6 @@ T:BrowserEngineKit.BEDownloadMonitorResumeMonitoringCallback
 T:BrowserEngineKit.BEDownloadMonitorUseDownloadsFolderCallback
 T:BrowserEngineKit.BEDragInteraction
 T:BrowserEngineKit.BEDragInteractionDelegateGetDragItemsCallback
-T:BrowserEngineKit.BEGestureType
 T:BrowserEngineKit.BEKeyEntry
 T:BrowserEngineKit.BEKeyEntryContext
 T:BrowserEngineKit.BEKeyModifierFlags

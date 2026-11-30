@@ -2466,10 +2466,13 @@ namespace Metal {
 		IndirectMotion = 4,
 	}
 
+	/// <summary>Enumerates the types of texture compression.</summary>
 	[iOS (15, 0), MacCatalyst (15, 0), TV (17, 0)]
 	[Native]
 	public enum MTLTextureCompressionType : long {
+		/// <summary>Lossless compression, which preserves the texture's contents.</summary>
 		Lossless = 0,
+		/// <summary>Lossy compression, which might change the texture's contents to save memory.</summary>
 		Lossy = 1,
 	}
 

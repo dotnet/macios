@@ -4317,8 +4317,6 @@ F:Metal.MTLShaderValidation.Enabled
 F:Metal.MTLStitchedLibraryOptions.FailOnBinaryArchiveMiss
 F:Metal.MTLStitchedLibraryOptions.None
 F:Metal.MTLStitchedLibraryOptions.StoreLibraryInMetalPipelinesScript
-F:Metal.MTLTextureCompressionType.Lossless
-F:Metal.MTLTextureCompressionType.Lossy
 F:Metal.MTLTextureSparseTier.None
 F:Metal.MTLTextureSparseTier.Tier1
 F:Metal.MTLTextureSparseTier.Tier2
@@ -56777,7 +56775,6 @@ T:Metal.MTLTessellationControlPointIndexType
 T:Metal.MTLTessellationFactorFormat
 T:Metal.MTLTessellationFactorStepFunction
 T:Metal.MTLTessellationPartitionMode
-T:Metal.MTLTextureCompressionType
 T:Metal.MTLTextureReferenceType
 T:Metal.MTLTextureSparseTier
 T:Metal.MTLTextureSwizzle

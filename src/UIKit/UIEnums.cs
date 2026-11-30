@@ -4653,24 +4653,31 @@ namespace UIKit {
 		Deny,
 	}
 
+	/// <summary>Enumerates the identifiers of the system actions for paste operations.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	public enum UIActionIdentifier {
+		/// <summary>No action.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None = -1,
 
+		/// <summary>Pastes the content of the pasteboard.</summary>
 		[Field ("UIActionPaste")]
 		Paste,
 
+		/// <summary>Pastes the content of the pasteboard and matches the style of the destination.</summary>
 		[Field ("UIActionPasteAndMatchStyle")]
 		PasteAndMatchStyle,
 
+		/// <summary>Pastes the content of the pasteboard and navigates to it.</summary>
 		[Field ("UIActionPasteAndGo")]
 		PasteAndGo,
 
+		/// <summary>Pastes the content of the pasteboard and searches for it.</summary>
 		[Field ("UIActionPasteAndSearch")]
 		PasteAndSearch,
 
+		/// <summary>Creates a new item from the content of the pasteboard.</summary>
 		[TV (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 		[Field ("UIActionNewFromPasteboard")]
 		NewFromPasteboard,

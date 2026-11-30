@@ -6031,12 +6031,6 @@ F:TVServices.TVTopShelfSectionedItemImageShape.Hdtv
 F:TVServices.TVTopShelfSectionedItemImageShape.Poster
 F:TVServices.TVTopShelfSectionedItemImageShape.Square
 F:UIKit.UIAccessibilityContainerType.SemanticGroup
-F:UIKit.UIActionIdentifier.NewFromPasteboard
-F:UIKit.UIActionIdentifier.None
-F:UIKit.UIActionIdentifier.Paste
-F:UIKit.UIActionIdentifier.PasteAndGo
-F:UIKit.UIActionIdentifier.PasteAndMatchStyle
-F:UIKit.UIActionIdentifier.PasteAndSearch
 F:UIKit.UIActivityCollaborationMode.Collaborate
 F:UIKit.UIActivityCollaborationMode.SendCopy
 F:UIKit.UIActivityIndicatorViewStyle.Large
@@ -58492,7 +58486,6 @@ T:UIKit.UIAccessibilityCustomRotorSearchPredicate
 T:UIKit.UIAccessibilityElement
 T:UIKit.UIAction
 T:UIKit.UIActionHandler
-T:UIKit.UIActionIdentifier
 T:UIKit.UIActivityCollaborationMode
 T:UIKit.UIActivityCollaborationModeRestriction
 T:UIKit.UIActivityIndicatorView

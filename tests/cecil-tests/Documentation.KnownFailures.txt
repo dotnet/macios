@@ -4215,10 +4215,6 @@ F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Ndhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Nhwc
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oidhw
 F:MetalPerformanceShadersGraph.MPSGraphTensorNamedDataLayout.Oihw
-F:MLCompute.MLCRandomInitializerType.GlorotUniform
-F:MLCompute.MLCRandomInitializerType.Invalid
-F:MLCompute.MLCRandomInitializerType.Uniform
-F:MLCompute.MLCRandomInitializerType.Xavier
 F:MLCompute.MLCReductionType.All
 F:MLCompute.MLCReductionType.Any
 F:MLCompute.MLCReductionType.ArgMax
@@ -56779,7 +56775,6 @@ T:MLCompute.MLCPlatform
 T:MLCompute.MLCPoolingDescriptor
 T:MLCompute.MLCPoolingLayer
 T:MLCompute.MLCPoolingTypeExtensions
-T:MLCompute.MLCRandomInitializerType
 T:MLCompute.MLCReductionLayer
 T:MLCompute.MLCReductionType
 T:MLCompute.MLCReductionTypeExtensions

@@ -324,13 +324,18 @@ namespace MLCompute {
 		// Count, // must be last, not available in swift
 	}
 
+	/// <summary>Enumerates the types of random initializers.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum MLCRandomInitializerType {
+		/// <summary>The initializer type is invalid.</summary>
 		Invalid = 0,
+		/// <summary>Values from a uniform distribution.</summary>
 		Uniform = 1,
+		/// <summary>Values from a Glorot (Xavier) uniform distribution.</summary>
 		GlorotUniform = 2,
+		/// <summary>Values from a Xavier distribution.</summary>
 		Xavier = 3,
 		// Count, // must be last, not available in swift
 	}

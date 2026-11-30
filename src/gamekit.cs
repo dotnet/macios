@@ -4332,15 +4332,15 @@ namespace GameKit {
 		NSDictionary<GKPlayer, NSDictionary<NSString, NSObject>> PlayerProperties { get; }
 	}
 
-	/// <summary>Enumerates the release states of a game.</summary>
+	/// <summary>Enumerates the release states of an App Store Connect resource, such as an achievement or a leaderboard.</summary>
 	[TV (18, 4), Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4)]
 	[Native]
 	public enum GKReleaseState : ulong {
-		/// <summary>The release state isn't known.</summary>
+		/// <summary>The release state of the resource can't be determined.</summary>
 		Unknown,
-		/// <summary>The game is released.</summary>
+		/// <summary>The resource is associated with a released version of the app.</summary>
 		Released,
-		/// <summary>The game isn't released yet.</summary>
+		/// <summary>The resource was created in App Store Connect, but isn't associated with a released version of the app yet.</summary>
 		Prereleased,
 	}
 

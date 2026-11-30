@@ -117,16 +117,25 @@ namespace AuthenticationServices {
 		OpenId = 5,
 	}
 
+	/// <summary>Enumerates the types of keys of a Platform SSO extension.</summary>
 	[NoTV, NoiOS, NoMacCatalyst]
 	[Native]
 	public enum ASAuthorizationProviderExtensionKeyType : long {
+		/// <summary>A key the device uses for signing.</summary>
 		DeviceSigning = 1,
+		/// <summary>A key the device uses for encryption.</summary>
 		DeviceEncryption = 2,
+		/// <summary>A key stored in the Secure Enclave.</summary>
 		SecureEnclaveKey = 3,
+		/// <summary>A signing key shared between users of the device.</summary>
 		SharedDeviceSigning = 4,
+		/// <summary>An encryption key shared between users of the device.</summary>
 		SharedDeviceEncryption = 5,
+		/// <summary>A signing key for the current device.</summary>
 		CurrentDeviceSigning = 10,
+		/// <summary>An encryption key for the current device.</summary>
 		CurrentDeviceEncryption = 11,
+		/// <summary>The user's smart card key.</summary>
 		UserSmartCard = 20,
 	}
 

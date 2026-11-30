@@ -4550,8 +4550,6 @@ F:PencilKit.PKToolPickerVisibility.Hidden
 F:PencilKit.PKToolPickerVisibility.Inactive
 F:PencilKit.PKToolPickerVisibility.Inherited
 F:PencilKit.PKToolPickerVisibility.Visible
-F:Phase.PhasePlaybackMode.Looping
-F:Phase.PhasePlaybackMode.OneShot
 F:Phase.PhasePushStreamBufferOptions.Default
 F:Phase.PhasePushStreamBufferOptions.Interrupts
 F:Phase.PhasePushStreamBufferOptions.InterruptsAtLoop
@@ -56994,7 +56992,6 @@ T:Phase.PhaseNumberMetaParameterDefinition
 T:Phase.PhaseNumericPair
 T:Phase.PhaseObject
 T:Phase.PhaseOccluder
-T:Phase.PhasePlaybackMode
 T:Phase.PhasePullStreamNode
 T:Phase.PhasePullStreamNodeDefinition
 T:Phase.PhasePushStreamBufferOptions

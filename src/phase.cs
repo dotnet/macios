@@ -181,10 +181,13 @@ namespace Phase {
 		DoNotCull = 4,
 	}
 
+	/// <summary>Enumerates the playback modes of a sound.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhasePlaybackMode : long {
+		/// <summary>The sound plays once.</summary>
 		OneShot = 0,
+		/// <summary>The sound plays in a loop.</summary>
 		Looping = 1,
 	}
 

@@ -321,10 +321,13 @@ namespace Photos {
 		UserPick = (1 << 1),
 	}
 
+	/// <summary>Enumerates which original resource to use for an asset that has both a compressed and a raw version.</summary>
 	[TV (27, 0), Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum PHOriginalResourceChoice : long {
+		/// <summary>The compressed version, such as a JPEG image.</summary>
 		Compressed = 0,
+		/// <summary>The raw version.</summary>
 		Raw = 1,
 	}
 

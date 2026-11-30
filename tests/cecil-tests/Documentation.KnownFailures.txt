@@ -52,10 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:ARKit.ARAltitudeSource.Coarse
-F:ARKit.ARAltitudeSource.Precise
-F:ARKit.ARAltitudeSource.Unknown
-F:ARKit.ARAltitudeSource.UserDefined
 F:ARKit.ARAppClipCodeUrlDecodingState.Decoded
 F:ARKit.ARAppClipCodeUrlDecodingState.Decoding
 F:ARKit.ARAppClipCodeUrlDecodingState.Failed
@@ -52937,7 +52933,6 @@ T:AppKit.NSWritingToolsCoordinatorDelegateRequestsRangeCallback
 T:AppKit.NSWritingToolsCoordinatorDelegateRequestsSingleContainerSubrangesCallback
 T:AppKit.NSWritingToolsCoordinatorDelegateRequestsUnderlinePathsCallback
 T:AppTrackingTransparency.ATTrackingManager
-T:ARKit.ARAltitudeSource
 T:ARKit.ARAppClipCodeAnchor
 T:ARKit.ARAppClipCodeUrlDecodingState
 T:ARKit.ARBody2D

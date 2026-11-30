@@ -282,12 +282,17 @@ namespace ARKit {
 	}
 
 
+	/// <summary>Enumerates how the altitude of a geographic anchor was determined.</summary>
 	[iOS (14, 0)]
 	[Native]
 	public enum ARAltitudeSource : long {
+		/// <summary>The source of the altitude isn't known.</summary>
 		Unknown,
+		/// <summary>The altitude comes from a coarse source, such as the map data for the location.</summary>
 		Coarse,
+		/// <summary>The altitude comes from a precise source, such as the device's measurements.</summary>
 		Precise,
+		/// <summary>The altitude was provided by the app.</summary>
 		UserDefined,
 	}
 

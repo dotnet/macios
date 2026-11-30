@@ -2705,7 +2705,6 @@ F:GameController.GCAcceleration.Z
 F:GameController.GCDualSenseAdaptiveTriggerPositionalAmplitudes.Values
 F:GameController.GCDualSenseAdaptiveTriggerPositionalResistiveStrengths.Values
 F:GameController.GCExtendedGamepadSnapshotData.SupportsClickableThumbsticks
-F:GameController.GCInputElementName.Shifter
 F:GameController.GCInputMicroGamepad.ButtonA
 F:GameController.GCInputMicroGamepad.ButtonMenu
 F:GameController.GCInputMicroGamepad.ButtonX
@@ -55064,7 +55063,6 @@ T:GameController.GCGameControllerActivationContext
 T:GameController.GCGearShifterElement
 T:GameController.GCHapticsLocality
 T:GameController.GCInput
-T:GameController.GCInputElementName
 T:GameController.GCInputMicroGamepad
 T:GameController.GCInputXbox
 T:GameController.GCKey

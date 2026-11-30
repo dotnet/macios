@@ -1473,8 +1473,10 @@ namespace GameController {
 		GCControllerButtonInput ButtonShare { get; }
 	}
 
+	/// <summary>Enumerates the names of other input elements of a physical input profile.</summary>
 	[NoiOS, NoTV, MacCatalyst (16, 0)]
 	public enum GCInputElementName {
+		/// <summary>The gear shifter.</summary>
 		[Field ("GCInputShifter")]
 		Shifter,
 	}

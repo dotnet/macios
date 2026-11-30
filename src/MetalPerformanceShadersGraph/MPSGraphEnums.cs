@@ -122,9 +122,12 @@ namespace MetalPerformanceShadersGraph {
 		Level1 = 1L,
 	}
 
+	/// <summary>Enumerates the optimization profiles of a graph.</summary>
 	[TV (15, 4), iOS (15, 4), MacCatalyst (15, 4)]
 	public enum MPSGraphOptimizationProfile : ulong {
+		/// <summary>Optimizes for performance.</summary>
 		Performance = 0,
+		/// <summary>Optimizes for power efficiency.</summary>
 		PowerEfficiency = 1L,
 	}
 }

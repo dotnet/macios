@@ -5546,11 +5546,6 @@ F:Security.TlsCipherSuite.RsaWithAes128GcmSha256
 F:Security.TlsCipherSuite.RsaWithAes256CbcSha
 F:Security.TlsCipherSuite.RsaWithAes256CbcSha256
 F:Security.TlsCipherSuite.RsaWithAes256GcmSha384
-F:Security.TlsCipherSuiteGroup.Ats
-F:Security.TlsCipherSuiteGroup.AtsCompatibility
-F:Security.TlsCipherSuiteGroup.Compatibility
-F:Security.TlsCipherSuiteGroup.Default
-F:Security.TlsCipherSuiteGroup.Legacy
 F:Security.TlsProtocolVersion.Dtls10
 F:Security.TlsProtocolVersion.Dtls12
 F:Security.TlsProtocolVersion.Tls10
@@ -57245,7 +57240,6 @@ T:Security.SslCipherSuiteGroup
 T:Security.SslSessionConfig
 T:Security.SslSessionStrengthPolicy
 T:Security.TlsCipherSuite
-T:Security.TlsCipherSuiteGroup
 T:Security.TlsProtocolVersion
 T:SecurityUI.SFCertificatePresentation
 T:SensitiveContentAnalysis.SCSensitivityAnalysis

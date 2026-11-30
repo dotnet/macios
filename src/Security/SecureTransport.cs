@@ -96,12 +96,18 @@ namespace Security {
 
 	[MacCatalyst (13, 1)]
 	// CF_ENUM(uint16_t, tls_ciphersuite_group_t)
+	/// <summary>Enumerates the predefined groups of TLS cipher suites.</summary>
 	[NativeName ("tls_ciphersuite_group_t")]
 	public enum TlsCipherSuiteGroup : ushort {
+		/// <summary>The default group of cipher suites.</summary>
 		Default,
+		/// <summary>A group of cipher suites that favors compatibility with more servers.</summary>
 		Compatibility,
+		/// <summary>A group that also includes older, weaker cipher suites.</summary>
 		Legacy,
+		/// <summary>The group of cipher suites that App Transport Security allows.</summary>
 		Ats,
+		/// <summary>The group of cipher suites that App Transport Security allows, plus some that favor compatibility.</summary>
 		AtsCompatibility,
 		/// <summary>The ciphersuite group that conforms to the App Transport Security Forward Compatibility Profile version 2.1.</summary>
 		[iOS (26, 5), TV (26, 5), Mac (26, 5), MacCatalyst (26, 5)]

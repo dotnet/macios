@@ -349,7 +349,7 @@ namespace UIKit {
 		/// <summary>No line break strategy is used.</summary>
 		[iOS (14, 0), TV (14, 0), MacCatalyst (14, 0)]
 		None = 0x0,
-		/// <summary>Pushes a word to the next line to avoid leaving a single short word at the end of a paragraph.</summary>
+		/// <summary>Pushes out the last line of a paragraph by a word, to avoid leaving a single word alone on that line.</summary>
 		PushOut = 1uL << 0,
 		/// <summary>Breaks Korean text at word boundaries instead of at characters.</summary>
 		[iOS (14, 0), TV (14, 0), MacCatalyst (14, 0)]

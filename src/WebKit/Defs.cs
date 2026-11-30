@@ -169,11 +169,15 @@ namespace WebKit {
 		Muted,
 	}
 
+	/// <summary>Enumerates the types of media capture requested by a web page.</summary>
 	[iOS (15, 0), NoTV, MacCatalyst (15, 0)]
 	[Native]
 	public enum WKMediaCaptureType : long {
+		/// <summary>Capture from the camera.</summary>
 		Camera,
+		/// <summary>Capture from the microphone.</summary>
 		Microphone,
+		/// <summary>Capture from both the camera and the microphone.</summary>
 		CameraAndMicrophone,
 	}
 

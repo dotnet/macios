@@ -6684,9 +6684,6 @@ F:WebKit.WKErrorCode.JavaScriptAppBoundDomain
 F:WebKit.WKErrorCode.JavaScriptInvalidFrameTarget
 F:WebKit.WKErrorCode.MalformedCredential
 F:WebKit.WKErrorCode.NavigationAppBoundDomain
-F:WebKit.WKMediaCaptureType.Camera
-F:WebKit.WKMediaCaptureType.CameraAndMicrophone
-F:WebKit.WKMediaCaptureType.Microphone
 F:WebKit.WKMediaPlaybackState.None
 F:WebKit.WKMediaPlaybackState.Paused
 F:WebKit.WKMediaPlaybackState.Playing
@@ -58847,7 +58844,6 @@ T:WebKit.WKFormInfo
 T:WebKit.WKHttpCookieStoreGetCookiesCallback
 T:WebKit.WKJSHandle
 T:WebKit.WKJSHandleGetWindowProxyFrameCallback
-T:WebKit.WKMediaCaptureType
 T:WebKit.WKMediaPlaybackState
 T:WebKit.WKNavigationDelegateShouldGoToBackForwardListItemCallback
 T:WebKit.WKNavigationDelegateWillSubmitFormCallback

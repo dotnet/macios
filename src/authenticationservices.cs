@@ -1180,11 +1180,15 @@ namespace AuthenticationServices {
 		Default = SignIn,
 	}
 
+	/// <summary>Enumerates the styles of the Sign in with Apple button.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum ASAuthorizationAppleIdButtonStyle : long {
+		/// <summary>A white button with black text.</summary>
 		White = 0,
+		/// <summary>A white button with a black outline and black text.</summary>
 		WhiteOutline = 1,
+		/// <summary>A black button with white text.</summary>
 		Black = 2,
 	}
 

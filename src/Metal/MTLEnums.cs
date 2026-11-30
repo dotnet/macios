@@ -1996,11 +1996,15 @@ namespace Metal {
 		Unmap = 0x1,
 	}
 
+	/// <summary>Enumerates how Metal tracks hazards for a resource.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLHazardTrackingMode : ulong {
+		/// <summary>Uses the default hazard tracking mode of the resource type.</summary>
 		Default = 0,
+		/// <summary>Metal doesn't track hazards; the app is responsible for synchronization.</summary>
 		Untracked = 1,
+		/// <summary>Metal tracks hazards and synchronizes access to the resource.</summary>
 		Tracked = 2,
 	}
 

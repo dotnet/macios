@@ -4262,9 +4262,6 @@ F:Metal.MTLFunctionType.Intersection
 F:Metal.MTLFunctionType.Mesh
 F:Metal.MTLFunctionType.Object
 F:Metal.MTLFunctionType.Visible
-F:Metal.MTLHazardTrackingMode.Default
-F:Metal.MTLHazardTrackingMode.Tracked
-F:Metal.MTLHazardTrackingMode.Untracked
 F:Metal.MTLHeapType.Automatic
 F:Metal.MTLHeapType.Placement
 F:Metal.MTLHeapType.Sparse
@@ -56810,7 +56807,6 @@ T:Metal.MTLFunctionReflection
 T:Metal.MTLFunctionStitchingFunctionNode
 T:Metal.MTLFunctionStitchingGraph
 T:Metal.MTLFunctionStitchingInputNode
-T:Metal.MTLHazardTrackingMode
 T:Metal.MTLHeapDescriptor
 T:Metal.MTLHeapType
 T:Metal.MTLIndirectCommandBufferDescriptor

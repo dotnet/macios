@@ -4599,8 +4599,6 @@ F:Phase.PhaseSpatialPipelineFlags.EarlyReflections
 F:Phase.PhaseSpatialPipelineFlags.LateReverb
 F:Phase.PhaseUpdateMode.Automatic
 F:Phase.PhaseUpdateMode.Manual
-F:Photos.PHAccessLevel.AddOnly
-F:Photos.PHAccessLevel.ReadWrite
 F:Photos.PHAssetAdjustmentsState.CameraAutoAdjusted
 F:Photos.PHAssetAdjustmentsState.None
 F:Photos.PHAssetAdjustmentsState.UserAdjusted
@@ -56870,7 +56868,6 @@ T:Phase.PhaseStringMetaParameterDefinition
 T:Phase.PhaseSwitchNodeDefinition
 T:Phase.PhaseUpdateMode
 T:Photos.FigExifCustomRenderedValue
-T:Photos.PHAccessLevel
 T:Photos.PHAssetAdjustmentsState
 T:Photos.PHAssetExtendedMetadata
 T:Photos.PHAssetPlaybackStyle

@@ -574,11 +574,14 @@ namespace Photos {
 		PersistentChangeDetailsUnavailable = 3210,
 	}
 
+	/// <summary>Enumerates the levels of access an app can request to the photo library.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum PHAccessLevel : long {
+		/// <summary>The app can only add items to the photo library.</summary>
 		AddOnly = 1,
+		/// <summary>The app can read from and write to the photo library.</summary>
 		ReadWrite = 2,
 	}
 

@@ -4223,18 +4223,6 @@ F:Metal.MTLArgumentType.PrimitiveAccelerationStructure
 F:Metal.MTLArgumentType.VisibleFunctionTable
 F:Metal.MTLAttributeFormat.FloatRG11B10
 F:Metal.MTLAttributeFormat.FloatRGB9E5
-F:Metal.MTLBindingType.Buffer
-F:Metal.MTLBindingType.Imageblock
-F:Metal.MTLBindingType.ImageblockData
-F:Metal.MTLBindingType.InstanceAccelerationStructure
-F:Metal.MTLBindingType.IntersectionFunctionTable
-F:Metal.MTLBindingType.ObjectPayload
-F:Metal.MTLBindingType.PrimitiveAccelerationStructure
-F:Metal.MTLBindingType.Sampler
-F:Metal.MTLBindingType.Tensor
-F:Metal.MTLBindingType.Texture
-F:Metal.MTLBindingType.ThreadgroupMemory
-F:Metal.MTLBindingType.VisibleFunctionTable
 F:Metal.MTLBlendFactor.OneMinusSource1Alpha
 F:Metal.MTLBlendFactor.OneMinusSource1Color
 F:Metal.MTLBlendFactor.Source1Alpha
@@ -56884,7 +56872,6 @@ T:Metal.MTLAttributeDescriptor
 T:Metal.MTLAttributeDescriptorArray
 T:Metal.MTLBarrierScope
 T:Metal.MTLBinaryArchiveDescriptor
-T:Metal.MTLBindingType
 T:Metal.MTLBlitPassDescriptor
 T:Metal.MTLBlitPassSampleBufferAttachmentDescriptor
 T:Metal.MTLBlitPassSampleBufferAttachmentDescriptorArray

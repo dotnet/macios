@@ -2356,20 +2356,33 @@ namespace Metal {
 		PerPrimitiveData = (1uL << 1),
 	}
 
+	/// <summary>Enumerates the types of resources that can be bound to a shader.</summary>
 	[iOS (14, 0), MacCatalyst (14, 0), TV (14, 0)]
 	[Native]
 	public enum MTLBindingType : long {
+		/// <summary>A buffer.</summary>
 		Buffer = 0,
+		/// <summary>Threadgroup memory.</summary>
 		ThreadgroupMemory = 1,
+		/// <summary>A texture.</summary>
 		Texture = 2,
+		/// <summary>A sampler state.</summary>
 		Sampler = 3,
+		/// <summary>Imageblock data.</summary>
 		ImageblockData = 16,
+		/// <summary>An imageblock.</summary>
 		Imageblock = 17,
+		/// <summary>A visible function table.</summary>
 		VisibleFunctionTable = 24,
+		/// <summary>A primitive acceleration structure.</summary>
 		PrimitiveAccelerationStructure = 25,
+		/// <summary>An instance acceleration structure.</summary>
 		InstanceAccelerationStructure = 26,
+		/// <summary>An intersection function table.</summary>
 		IntersectionFunctionTable = 27,
+		/// <summary>An object payload, used between the object and mesh stages of a mesh shader pipeline.</summary>
 		ObjectPayload = 34,
+		/// <summary>A tensor.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		Tensor = 37,
 	}

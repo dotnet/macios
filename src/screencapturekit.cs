@@ -204,13 +204,17 @@ namespace ScreenCaptureKit {
 		Application,
 	}
 
+	/// <summary>Enumerates the dynamic ranges a capture can use.</summary>
 	[UnsupportedSimulator ("ios")]
 	[NoTV, iOS (27, 0), Mac (15, 0), MacCatalyst (18, 2)]
 	[Native]
 	public enum SCCaptureDynamicRange : long {
+		/// <summary>Standard dynamic range.</summary>
 		Sdr,
+		/// <summary>High dynamic range, matching the capabilities of the local display.</summary>
 		[NoiOS]
 		HdrLocalDisplay,
+		/// <summary>High dynamic range, matching a canonical reference display.</summary>
 		HdrCanonicalDisplay,
 	}
 

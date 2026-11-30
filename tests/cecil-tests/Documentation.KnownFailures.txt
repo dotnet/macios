@@ -3443,8 +3443,6 @@ F:MapKit.MKPointOfInterestCategory.Zoo
 F:MapKit.MKScaleViewAlignment.Center
 F:MapKit.MKStandardMapEmphasisStyle.Default
 F:MapKit.MKStandardMapEmphasisStyle.Muted
-F:MediaExtension.MEDecodeFrameStatus.FrameDropped
-F:MediaExtension.MEDecodeFrameStatus.NoStatus
 F:MediaExtension.MEError.AllocationFailure
 F:MediaExtension.MEError.EndOfStream
 F:MediaExtension.MEError.InternalFailure
@@ -55484,7 +55482,6 @@ T:MediaExtension.MEByteSource
 T:MediaExtension.MEByteSourceReadBytesCallback
 T:MediaExtension.MEByteSourceReadDataCallback
 T:MediaExtension.MEDecodeFrameOptions
-T:MediaExtension.MEDecodeFrameStatus
 T:MediaExtension.MEError
 T:MediaExtension.MEEstimatedSampleLocation
 T:MediaExtension.MEFileInfo

@@ -440,11 +440,14 @@ namespace MediaExtension {
 		MEByteSource GetByteSource (string relatedFileName, [NullAllowed] out NSError error);
 	}
 
+	/// <summary>Enumerates the status of a decoded frame.</summary>
 	[Flags]
 	[NoTV, NoiOS, Mac (15, 0), NoMacCatalyst]
 	[Native]
 	public enum MEDecodeFrameStatus : ulong {
+		/// <summary>No status.</summary>
 		NoStatus = 0,
+		/// <summary>The frame was dropped.</summary>
 		FrameDropped = 1uL << 0,
 	}
 

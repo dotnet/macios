@@ -412,29 +412,38 @@ namespace Accessibility {
 		NSString Technology { get; }
 	}
 
+	/// <summary>Enumerates the assistive technologies.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum AXTechnology {
+		/// <summary>VoiceOver.</summary>
 		[Field ("AXTechnologyVoiceOver")]
 		VoiceOver,
 
+		/// <summary>Switch Control.</summary>
 		[Field ("AXTechnologySwitchControl")]
 		SwitchControl,
 
+		/// <summary>Voice Control.</summary>
 		[Field ("AXTechnologyVoiceControl")]
 		VoiceControl,
 
+		/// <summary>Full Keyboard Access.</summary>
 		[Field ("AXTechnologyFullKeyboardAccess")]
 		FullKeyboardAccess,
 
+		/// <summary>Speak Screen.</summary>
 		[Field ("AXTechnologySpeakScreen")]
 		SpeakScreen,
 
+		/// <summary>Automation.</summary>
 		[Field ("AXTechnologyAutomation")]
 		Automation,
 
+		/// <summary>Hover Text.</summary>
 		[Field ("AXTechnologyHoverText")]
 		HoverText,
 
+		/// <summary>Zoom.</summary>
 		[Field ("AXTechnologyZoom")]
 		Zoom,
 	}

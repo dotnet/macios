@@ -1,11 +1,3 @@
-F:Accessibility.AXTechnology.Automation
-F:Accessibility.AXTechnology.FullKeyboardAccess
-F:Accessibility.AXTechnology.HoverText
-F:Accessibility.AXTechnology.SpeakScreen
-F:Accessibility.AXTechnology.SwitchControl
-F:Accessibility.AXTechnology.VoiceControl
-F:Accessibility.AXTechnology.VoiceOver
-F:Accessibility.AXTechnology.Zoom
 F:AccessorySetupKit.ASAccessoryEventType.AccessoryAdded
 F:AccessorySetupKit.ASAccessoryEventType.AccessoryChanged
 F:AccessorySetupKit.ASAccessoryEventType.AccessoryRemoved
@@ -52201,7 +52193,6 @@ T:Accessibility.AXNumericDataAxisDescriptor
 T:Accessibility.AXPrefers
 T:Accessibility.AXRequest
 T:Accessibility.AXSettings
-T:Accessibility.AXTechnology
 T:Accessibility.ValueDescriptionProviderHandler
 T:AccessoryAccess.AAUsbAccessory
 T:AccessoryAccess.AAUsbAccessoryManager

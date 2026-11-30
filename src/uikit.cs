@@ -36952,71 +36952,92 @@ namespace UIKit {
 		double Fast { get; }
 	}
 
+	/// <summary>Enumerates the traits that describe the behavior and characteristics of an accessibility element.</summary>
 #if XAMCORE_5_0
 	[BackingFieldType (typeof (ulong))]
 #else
 	[BackingFieldType (typeof (ulong), GetConstantMethodName = "GetConstantValue")]
 #endif
 	public enum UIAccessibilityTraits : long {
+		/// <summary>The element has no traits.</summary>
 		[Field ("UIAccessibilityTraitNone")]
 		None,
 
+		/// <summary>The element behaves like a button.</summary>
 		[Field ("UIAccessibilityTraitButton")]
 		Button,
 
+		/// <summary>The element behaves like a link.</summary>
 		[Field ("UIAccessibilityTraitLink")]
 		Link,
 
+		/// <summary>The element is a header that divides content into sections.</summary>
 		[Field ("UIAccessibilityTraitHeader")]
 		Header,
 
+		/// <summary>The element is a search field.</summary>
 		[Field ("UIAccessibilityTraitSearchField")]
 		SearchField,
 
+		/// <summary>The element is an image.</summary>
 		[Field ("UIAccessibilityTraitImage")]
 		Image,
 
+		/// <summary>The element is selected.</summary>
 		[Field ("UIAccessibilityTraitSelected")]
 		Selected,
 
+		/// <summary>The element plays its own sound when activated.</summary>
 		[Field ("UIAccessibilityTraitPlaysSound")]
 		PlaysSound,
 
+		/// <summary>The element behaves like a keyboard key.</summary>
 		[Field ("UIAccessibilityTraitKeyboardKey")]
 		KeyboardKey,
 
+		/// <summary>The element's text can't be changed.</summary>
 		[Field ("UIAccessibilityTraitStaticText")]
 		StaticText,
 
+		/// <summary>The element provides a summary of the current conditions in the app.</summary>
 		[Field ("UIAccessibilityTraitSummaryElement")]
 		SummaryElement,
 
+		/// <summary>The element is disabled and doesn't respond to user interaction.</summary>
 		[Field ("UIAccessibilityTraitNotEnabled")]
 		NotEnabled,
 
+		/// <summary>The element's label or value changes often.</summary>
 		[Field ("UIAccessibilityTraitUpdatesFrequently")]
 		UpdatesFrequently,
 
+		/// <summary>Activating the element starts a media session, so VoiceOver stays silent.</summary>
 		[Field ("UIAccessibilityTraitStartsMediaSession")]
 		StartsMediaSession,
 
+		/// <summary>The element can be adjusted by incrementing or decrementing its value.</summary>
 		[Field ("UIAccessibilityTraitAdjustable")]
 		Adjustable,
 
+		/// <summary>The element allows direct touch interaction for VoiceOver users.</summary>
 		[Field ("UIAccessibilityTraitAllowsDirectInteraction")]
 		AllowsDirectInteraction,
 
+		/// <summary>VoiceOver turns the page after it finishes reading the element.</summary>
 		[Field ("UIAccessibilityTraitCausesPageTurn")]
 		CausesPageTurn,
 
+		/// <summary>The element is a tab bar.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("UIAccessibilityTraitTabBar")]
 		TabBar,
 
+		/// <summary>The element supports zooming in on its content.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
 		[Field ("UIAccessibilityTraitSupportsZoom")]
 		SupportsZoom,
 
+		/// <summary>The element is a button that can be toggled on and off.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
 		[Field ("UIAccessibilityTraitToggleButton")]
 		ToggleButton,

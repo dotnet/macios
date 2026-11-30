@@ -26,7 +26,8 @@ namespace Xamarin.Tests {
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
 
 			var projectPath = GenerateProject (platform, nameof (NativeAotWithoutAppleApiUsage), runtimeIdentifier, out _);
-			var mainPath = Path.Combine (Path.GetDirectoryName (projectPath)!, "Main.cs");
+			var projectDirectory = Path.GetDirectoryName (projectPath) ?? throw new InvalidOperationException ("The generated project path has no directory.");
+			var mainPath = Path.Combine (projectDirectory, "Main.cs");
 			File.WriteAllText (mainPath, """
 				class MainClass {
 					static void Main ()

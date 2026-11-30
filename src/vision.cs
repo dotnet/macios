@@ -940,27 +940,35 @@ namespace Vision {
 		TailBottom,
 	}
 
+	/// <summary>Enumerates the groups of joints in an animal body pose.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	public enum VNAnimalBodyPoseObservationJointsGroupName {
+		/// <summary>No group.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The joints of the head.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointsGroupNameHead")]
 		Head,
 
+		/// <summary>The joints of the trunk.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointsGroupNameTrunk")]
 		Trunk,
 
+		/// <summary>The joints of the front legs.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointsGroupNameForelegs")]
 		Forelegs,
 
+		/// <summary>The joints of the back legs.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointsGroupNameHindlegs")]
 		Hindlegs,
 
+		/// <summary>The joints of the tail.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointsGroupNameTail")]
 		Tail,
 
+		/// <summary>All the joints.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointsGroupNameAll")]
 		All,
 	}

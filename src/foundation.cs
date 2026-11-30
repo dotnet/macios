@@ -22607,7 +22607,7 @@ namespace Foundation {
 		OmitInsertedObjects = (1uL << 0),
 		/// <summary>The difference doesn't include the removed objects.</summary>
 		OmitRemovedObjects = (1uL << 1),
-		/// <summary>Detects objects that were moved and reports them as moves, instead of as separate removals and insertions.</summary>
+		/// <summary>Detects objects that were moved, by associating the matching removals and insertions through their associated index.</summary>
 		InferMoves = (1uL << 2),
 	}
 

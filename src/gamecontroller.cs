@@ -2497,7 +2497,7 @@ namespace GameController {
 		Weapon = 2,
 		/// <summary>The trigger vibrates.</summary>
 		Vibration = 3,
-		/// <summary>The trigger resists movement, with a resistance that increases between a start and an end position.</summary>
+		/// <summary>The trigger resists movement, with a resistance that varies between the configured start and end strengths.</summary>
 		[TV (15, 4), iOS (15, 4), MacCatalyst (15, 4)]
 		SlopeFeedback = 4,
 	}

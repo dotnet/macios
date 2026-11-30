@@ -878,7 +878,7 @@ namespace AuthenticationServices {
 		Authorized,
 		/// <summary>The credential wasn't found.</summary>
 		NotFound,
-		/// <summary>The app was transferred to a different developer team, and the user needs to sign in again.</summary>
+		/// <summary>The app was transferred to a different developer team. The user's team-scoped identifier must be migrated.</summary>
 		Transferred,
 	}
 

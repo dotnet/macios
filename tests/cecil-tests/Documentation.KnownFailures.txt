@@ -6686,15 +6686,6 @@ F:WebKit.WKErrorCode.MalformedCredential
 F:WebKit.WKErrorCode.NavigationAppBoundDomain
 F:WebKit.WKNavigationActionPolicy.Download
 F:WebKit.WKNavigationResponsePolicy.Download
-F:WebKit.WKWebExtensionError.InvalidArchive
-F:WebKit.WKWebExtensionError.InvalidBackgroundPersistence
-F:WebKit.WKWebExtensionError.InvalidDeclarativeNetRequestEntry
-F:WebKit.WKWebExtensionError.InvalidManifest
-F:WebKit.WKWebExtensionError.InvalidManifestEntry
-F:WebKit.WKWebExtensionError.InvalidResourceCodeSignature
-F:WebKit.WKWebExtensionError.ResourceNotFound
-F:WebKit.WKWebExtensionError.Unknown
-F:WebKit.WKWebExtensionError.UnsupportedManifestVersion
 F:WebKit.WKWebExtensionMatchPatternError.InvalidHost
 F:WebKit.WKWebExtensionMatchPatternError.InvalidPath
 F:WebKit.WKWebExtensionMatchPatternError.InvalidScheme
@@ -58840,7 +58831,6 @@ T:WebKit.WKWebExtensionControllerDelegatePromptForPermissionsToAccessUrlsCallbac
 T:WebKit.WKWebExtensionControllerDelegateSendMessageCallback
 T:WebKit.WKWebExtensionCreateCallback
 T:WebKit.WKWebExtensionDataRecord
-T:WebKit.WKWebExtensionError
 T:WebKit.WKWebExtensionMatchPattern
 T:WebKit.WKWebExtensionMatchPatternError
 T:WebKit.WKWebExtensionMatchPatternOptions

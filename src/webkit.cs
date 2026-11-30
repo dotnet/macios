@@ -7323,18 +7323,28 @@ namespace WebKit {
 		Lockdown,
 	}
 
+	/// <summary>Enumerates the errors of a web extension.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Native]
 	[ErrorDomain ("WKWebExtensionErrorDomain")]
 	public enum WKWebExtensionError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
+		/// <summary>A resource wasn't found.</summary>
 		ResourceNotFound,
+		/// <summary>A resource has an invalid code signature.</summary>
 		InvalidResourceCodeSignature,
+		/// <summary>The manifest is invalid.</summary>
 		InvalidManifest,
+		/// <summary>The manifest version isn't supported.</summary>
 		UnsupportedManifestVersion,
+		/// <summary>An entry in the manifest is invalid.</summary>
 		InvalidManifestEntry,
+		/// <summary>A declarative net request entry is invalid.</summary>
 		InvalidDeclarativeNetRequestEntry,
+		/// <summary>The background persistence setting is invalid.</summary>
 		InvalidBackgroundPersistence,
+		/// <summary>The extension archive is invalid.</summary>
 		InvalidArchive,
 	}
 

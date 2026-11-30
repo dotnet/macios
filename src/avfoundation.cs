@@ -26258,11 +26258,15 @@ namespace AVFoundation {
 		SpokenAudio = 1,
 	}
 
+	/// <summary>Enumerates the permission states for recording audio.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum AVAudioApplicationRecordPermission : long {
+		/// <summary>The user hasn't been asked for permission yet.</summary>
 		Undetermined = ('u' << 24) + ('n' << 16) + ('d' << 8) + 't', // 'undt'
+		/// <summary>The user denied permission to record.</summary>
 		Denied = ('d' << 24) + ('e' << 16) + ('n' << 8) + 'y', // 'deny'
+		/// <summary>The user granted permission to record.</summary>
 		Granted = ('g' << 24) + ('r' << 16) + ('n' << 8) + 't', // 'grnt'
 	}
 

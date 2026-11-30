@@ -797,9 +797,6 @@ F:AVFoundation.AVAssetExportSessionPreset.MvHevc7680x7680
 F:AVFoundation.AVAssetExportSessionPreset.MvHevc960x960
 F:AVFoundation.AVAudio3DMixingRenderingAlgorithm.Auto
 F:AVFoundation.AVAudio3DMixingRenderingAlgorithm.HrtfHQ
-F:AVFoundation.AVAudioApplicationRecordPermission.Denied
-F:AVFoundation.AVAudioApplicationRecordPermission.Granted
-F:AVFoundation.AVAudioApplicationRecordPermission.Undetermined
 F:AVFoundation.AVAudioContentSource.AppleAVSpatialLive
 F:AVFoundation.AVAudioContentSource.AppleAVSpatialOffline
 F:AVFoundation.AVAudioContentSource.AppleAVTraditionalLive
@@ -54125,7 +54122,6 @@ T:AVFoundation.AVAssetWritingPlannerSegmentCallback
 T:AVFoundation.AVAsynchronousCIImageFilteringRequest
 T:AVFoundation.AVAsynchronousVideoCompositionRequest
 T:AVFoundation.AVAudioApplication
-T:AVFoundation.AVAudioApplicationRecordPermission
 T:AVFoundation.AVAudioApplicationSetInputMuteStateChangeHandler
 T:AVFoundation.AVAudioContentSource
 T:AVFoundation.AVAudioConverterInputHandler

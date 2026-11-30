@@ -6381,59 +6381,78 @@ namespace HealthKit {
 		HKHealthConceptDomain Domain { get; }
 	}
 
+	/// <summary>Enumerates the general forms of a medication.</summary>
 	[MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum HKMedicationGeneralForm {
+		/// <summary>A capsule.</summary>
 		[Field ("HKMedicationGeneralFormCapsule")]
 		Capsule,
 
+		/// <summary>A cream.</summary>
 		[Field ("HKMedicationGeneralFormCream")]
 		Cream,
 
+		/// <summary>A device.</summary>
 		[Field ("HKMedicationGeneralFormDevice")]
 		Device,
 
+		/// <summary>Drops.</summary>
 		[Field ("HKMedicationGeneralFormDrops")]
 		Drops,
 
+		/// <summary>Foam.</summary>
 		[Field ("HKMedicationGeneralFormFoam")]
 		Foam,
 
+		/// <summary>A gel.</summary>
 		[Field ("HKMedicationGeneralFormGel")]
 		Gel,
 
+		/// <summary>An inhaler.</summary>
 		[Field ("HKMedicationGeneralFormInhaler")]
 		Inhaler,
 
+		/// <summary>An injection.</summary>
 		[Field ("HKMedicationGeneralFormInjection")]
 		Injection,
 
+		/// <summary>A liquid.</summary>
 		[Field ("HKMedicationGeneralFormLiquid")]
 		Liquid,
 
+		/// <summary>A lotion.</summary>
 		[Field ("HKMedicationGeneralFormLotion")]
 		Lotion,
 
+		/// <summary>An ointment.</summary>
 		[Field ("HKMedicationGeneralFormOintment")]
 		Ointment,
 
+		/// <summary>A patch.</summary>
 		[Field ("HKMedicationGeneralFormPatch")]
 		Patch,
 
+		/// <summary>A powder.</summary>
 		[Field ("HKMedicationGeneralFormPowder")]
 		Powder,
 
+		/// <summary>A spray.</summary>
 		[Field ("HKMedicationGeneralFormSpray")]
 		Spray,
 
+		/// <summary>A suppository.</summary>
 		[Field ("HKMedicationGeneralFormSuppository")]
 		Suppository,
 
+		/// <summary>A tablet.</summary>
 		[Field ("HKMedicationGeneralFormTablet")]
 		Tablet,
 
+		/// <summary>A topical medication.</summary>
 		[Field ("HKMedicationGeneralFormTopical")]
 		Topical,
 
+		/// <summary>The form is unknown.</summary>
 		[Field ("HKMedicationGeneralFormUnknown")]
 		Unknown,
 	}

@@ -173,6 +173,7 @@ namespace Xamarin.Tests {
 		{
 			var env = new Dictionary<string, string?> {
 				["DOTNET_ROLL_FORWARD"] = "Major",
+				["DOTNET_ROLL_FORWARD_TO_PRERELEASE"] = "1",
 			};
 			return ExecuteCommand (tool, env, args);
 		}

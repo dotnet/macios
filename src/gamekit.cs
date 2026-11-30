@@ -4332,11 +4332,15 @@ namespace GameKit {
 		NSDictionary<GKPlayer, NSDictionary<NSString, NSObject>> PlayerProperties { get; }
 	}
 
+	/// <summary>Enumerates the release states of a game.</summary>
 	[TV (18, 4), Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4)]
 	[Native]
 	public enum GKReleaseState : ulong {
+		/// <summary>The release state isn't known.</summary>
 		Unknown,
+		/// <summary>The game is released.</summary>
 		Released,
+		/// <summary>The game isn't released yet.</summary>
 		Prereleased,
 	}
 

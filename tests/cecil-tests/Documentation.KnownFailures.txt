@@ -3033,9 +3033,6 @@ F:GameKit.GKGameCenterViewControllerState.Dashboard
 F:GameKit.GKGameCenterViewControllerState.LocalPlayerFriendsList
 F:GameKit.GKGameCenterViewControllerState.LocalPlayerProfile
 F:GameKit.GKPeerConnectionState.ConnectedRelay
-F:GameKit.GKReleaseState.Prereleased
-F:GameKit.GKReleaseState.Released
-F:GameKit.GKReleaseState.Unknown
 F:HealthKit.HKActivityMoveMode.ActiveEnergy
 F:HealthKit.HKActivityMoveMode.AppleMoveTime
 F:HealthKit.HKAppleEcgAlgorithmVersion.Version1
@@ -55010,7 +55007,6 @@ T:GameKit.GKMatchReinvitationForDisconnectedPlayer
 T:GameKit.GKMatchRequest
 T:GameKit.GKNotificationBanner
 T:GameKit.GKPlayer
-T:GameKit.GKReleaseState
 T:GameKit.GKScore
 T:GameKit.GKScoreChallenge
 T:GameKit.GKTransportType

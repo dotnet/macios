@@ -38411,44 +38411,58 @@ namespace UIKit {
 		NSString Highlight { get; }
 	}
 
+	/// <summary>Enumerates the components of a text formatting view controller.</summary>
 	[NoTV, NoMacCatalyst, iOS (18, 0)]
 	enum UITextFormattingViewControllerComponentKey {
+		/// <summary>The formatting styles component.</summary>
 		[Field ("UITextFormattingViewControllerFormattingStylesComponentKey")]
 		FormattingStyles,
 
+		/// <summary>The font attributes component.</summary>
 		[Field ("UITextFormattingViewControllerFontAttributesComponentKey")]
 		FontAttributes,
 
+		/// <summary>The font picker component.</summary>
 		[Field ("UITextFormattingViewControllerFontPickerComponentKey")]
 		FontPicker,
 
+		/// <summary>The font size component.</summary>
 		[Field ("UITextFormattingViewControllerFontSizeComponentKey")]
 		FontSize,
 
+		/// <summary>The font point size component.</summary>
 		[Field ("UITextFormattingViewControllerFontPointSizeComponentKey")]
 		FontPointSize,
 
+		/// <summary>The text alignment component.</summary>
 		[Field ("UITextFormattingViewControllerTextAlignmentComponentKey")]
 		TextAlignment,
 
+		/// <summary>The text alignment and justification component.</summary>
 		[Field ("UITextFormattingViewControllerTextAlignmentAndJustificationComponentKey")]
 		TextAlignmentAndJustification,
 
+		/// <summary>The text indentation component.</summary>
 		[Field ("UITextFormattingViewControllerTextIndentationComponentKey")]
 		TextIndentation,
 
+		/// <summary>The line height component.</summary>
 		[Field ("UITextFormattingViewControllerLineHeightComponentKey")]
 		LineHeight,
 
+		/// <summary>The list styles component.</summary>
 		[Field ("UITextFormattingViewControllerListStylesComponentKey")]
 		ListStyles,
 
+		/// <summary>The text color component.</summary>
 		[Field ("UITextFormattingViewControllerTextColorComponentKey")]
 		TextColor,
 
+		/// <summary>The highlight component.</summary>
 		[Field ("UITextFormattingViewControllerHighlightComponentKey")]
 		Highlight,
 
+		/// <summary>The highlight picker component.</summary>
 		[Field ("UITextFormattingViewControllerHighlightPickerComponentKey")]
 		HighlightPicker,
 	}

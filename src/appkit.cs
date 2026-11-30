@@ -34223,11 +34223,15 @@ namespace AppKit {
 		Collapsed,
 	}
 
+	/// <summary>Enumerates how many items of a toolbar item group can be selected.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSToolbarItemGroupSelectionMode : long {
+		/// <summary>At most one item is selected at a time.</summary>
 		SelectOne = 0,
+		/// <summary>Any number of items can be selected.</summary>
 		SelectAny = 1,
+		/// <summary>Items are only highlighted while pressed, and don't stay selected.</summary>
 		Momentary = 2,
 	}
 

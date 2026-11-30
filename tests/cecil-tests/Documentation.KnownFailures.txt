@@ -52,9 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSToolbarItemGroupSelectionMode.Momentary
-F:AppKit.NSToolbarItemGroupSelectionMode.SelectAny
-F:AppKit.NSToolbarItemGroupSelectionMode.SelectOne
 F:AppKit.NSToolbarItemVisibilityPriority.High
 F:AppKit.NSToolbarItemVisibilityPriority.Low
 F:AppKit.NSToolbarItemVisibilityPriority.Standard
@@ -53508,7 +53505,6 @@ T:AppKit.NSToolbarIdentifiers
 T:AppKit.NSToolbarImmovableItemIdentifiers
 T:AppKit.NSToolbarItem
 T:AppKit.NSToolbarItemGroup
-T:AppKit.NSToolbarItemGroupSelectionMode
 T:AppKit.NSToolbarItemVisibilityPriority
 T:AppKit.NSToolbarWillInsert
 T:AppKit.NSTouch

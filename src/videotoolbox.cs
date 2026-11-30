@@ -3154,9 +3154,11 @@ namespace VideoToolbox {
 		Quality = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the optical flow algorithm.</summary>
 	[MacCatalyst (18, 4), NoTV, iOS (26, 0), Mac (15, 4)]
 	[Native]
 	public enum VTOpticalFlowConfigurationRevision : long {
+		/// <summary>The first revision.</summary>
 		Revision1 = 1,
 	}
 

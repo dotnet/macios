@@ -4118,13 +4118,18 @@ namespace UIKit {
 		Thumbnail,
 	}
 
+	/// <summary>Enumerates the styles of a date picker.</summary>
 	[NoTV, iOS (13, 4)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIDatePickerStyle : long {
+		/// <summary>The system picks the style.</summary>
 		Automatic,
+		/// <summary>A wheel-style picker.</summary>
 		Wheels,
+		/// <summary>A compact style that shows the date in a button and opens a picker when tapped.</summary>
 		Compact,
+		/// <summary>An inline style that shows the picker directly.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Inline,

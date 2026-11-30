@@ -6055,10 +6055,6 @@ F:UIKit.UIControlEvent.MenuActionTriggered
 F:UIKit.UIDataDetectorType.Money
 F:UIKit.UIDataDetectorType.PhysicalValue
 F:UIKit.UIDatePickerMode.YearAndMonth
-F:UIKit.UIDatePickerStyle.Automatic
-F:UIKit.UIDatePickerStyle.Compact
-F:UIKit.UIDatePickerStyle.Inline
-F:UIKit.UIDatePickerStyle.Wheels
 F:UIKit.UIDocumentBrowserErrorCode.NoLocationAvailable
 F:UIKit.UIDocumentCreationIntent.Default
 F:UIKit.UIDragLiftBehavior.Default
@@ -58476,7 +58472,6 @@ T:UIKit.UIConversationEntry
 T:UIKit.UICornerConfiguration
 T:UIKit.UICornerRadius
 T:UIKit.UICubicTimingParameters
-T:UIKit.UIDatePickerStyle
 T:UIKit.UIDeferredMenuElement
 T:UIKit.UIDeferredMenuElementCompletionHandler
 T:UIKit.UIDeferredMenuElementProvider

@@ -373,15 +373,23 @@ namespace Foundation {
 		Neuter,
 	}
 
+	/// <summary>Enumerates grammatical numbers.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSGrammaticalNumber : long {
+		/// <summary>The number isn't set.</summary>
 		NotSet = 0,
+		/// <summary>Singular.</summary>
 		Singular,
+		/// <summary>The form used for zero.</summary>
 		Zero,
+		/// <summary>Plural.</summary>
 		Plural,
+		/// <summary>The plural form used for two.</summary>
 		PluralTwo,
+		/// <summary>The plural form used for a few.</summary>
 		PluralFew,
+		/// <summary>The plural form used for many.</summary>
 		PluralMany,
 	}
 

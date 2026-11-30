@@ -2720,13 +2720,6 @@ F:Foundation.NSGrammaticalDefiniteness.NotSet
 F:Foundation.NSGrammaticalDetermination.Dependent
 F:Foundation.NSGrammaticalDetermination.Independent
 F:Foundation.NSGrammaticalDetermination.NotSet
-F:Foundation.NSGrammaticalNumber.NotSet
-F:Foundation.NSGrammaticalNumber.Plural
-F:Foundation.NSGrammaticalNumber.PluralFew
-F:Foundation.NSGrammaticalNumber.PluralMany
-F:Foundation.NSGrammaticalNumber.PluralTwo
-F:Foundation.NSGrammaticalNumber.Singular
-F:Foundation.NSGrammaticalNumber.Zero
 F:Foundation.NSGrammaticalPartOfSpeech.Abbreviation
 F:Foundation.NSGrammaticalPartOfSpeech.Adjective
 F:Foundation.NSGrammaticalPartOfSpeech.Adposition
@@ -55187,7 +55180,6 @@ T:Foundation.NSFormatter
 T:Foundation.NSGrammaticalCase
 T:Foundation.NSGrammaticalDefiniteness
 T:Foundation.NSGrammaticalDetermination
-T:Foundation.NSGrammaticalNumber
 T:Foundation.NSGrammaticalPartOfSpeech
 T:Foundation.NSGrammaticalPerson
 T:Foundation.NSGrammaticalPronounType

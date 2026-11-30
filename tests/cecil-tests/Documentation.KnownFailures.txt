@@ -803,9 +803,6 @@ F:AVFoundation.AVAudioSessionCategoryOptions.OverrideMutedMicrophoneInterruption
 F:AVFoundation.AVAudioSessionErrorCode.ExpiredSession
 F:AVFoundation.AVAudioSessionErrorCode.SessionNotActive
 F:AVFoundation.AVCaptionDimension.Value
-F:AVFoundation.AVCaptionFontStyle.Italic
-F:AVFoundation.AVCaptionFontStyle.Normal
-F:AVFoundation.AVCaptionFontStyle.Unknown
 F:AVFoundation.AVCaptionFontWeight.Bold
 F:AVFoundation.AVCaptionFontWeight.Normal
 F:AVFoundation.AVCaptionFontWeight.Unknown
@@ -54071,7 +54068,6 @@ T:AVFoundation.AVCaptionConversionTimeRangeAdjustment
 T:AVFoundation.AVCaptionConversionValidator
 T:AVFoundation.AVCaptionConversionWarning
 T:AVFoundation.AVCaptionDimension
-T:AVFoundation.AVCaptionFontStyle
 T:AVFoundation.AVCaptionFontWeight
 T:AVFoundation.AVCaptionFormatConformer
 T:AVFoundation.AVCaptionGroup

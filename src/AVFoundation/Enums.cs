@@ -2075,12 +2075,16 @@ namespace AVFoundation {
 		Bold = 2,
 	}
 
+	/// <summary>Enumerates the font styles of a caption.</summary>
 	[iOS (18, 0), MacCatalyst (18, 0)]
 	[NoTV]
 	[Native]
 	public enum AVCaptionFontStyle : long {
+		/// <summary>The font style isn't known.</summary>
 		Unknown = 0,
+		/// <summary>Normal (upright) text.</summary>
 		Normal = 1,
+		/// <summary>Italic text.</summary>
 		Italic = 2,
 	}
 

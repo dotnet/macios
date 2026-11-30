@@ -3180,7 +3180,6 @@ F:HealthKit.HKCategoryTypeIdentifier.ToothbrushingEvent
 F:HealthKit.HKCategoryTypeIdentifier.VaginalDryness
 F:HealthKit.HKCategoryTypeIdentifier.Vomiting
 F:HealthKit.HKCategoryTypeIdentifier.Wheezing
-F:HealthKit.HKCategoryValueLowCardioFitnessEvent.LowFitness
 F:HealthKit.HKCategoryValueMenstrualFlow.None
 F:HealthKit.HKCategoryValueOvulationTestResult.EstrogenSurge
 F:HealthKit.HKCategoryValueOvulationTestResult.LuteinizingHormoneSurge
@@ -55908,7 +55907,6 @@ T:HealthKit.HKAudiogramSampleType
 T:HealthKit.HKAudiogramSensitivityPoint
 T:HealthKit.HKAudiogramSensitivityPointClampingRange
 T:HealthKit.HKAudiogramSensitivityTest
-T:HealthKit.HKCategoryValueLowCardioFitnessEvent
 T:HealthKit.HKCategoryValuePregnancyTestResult
 T:HealthKit.HKCategoryValuePresence
 T:HealthKit.HKCategoryValueProgesteroneTestResult

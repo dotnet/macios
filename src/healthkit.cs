@@ -5689,10 +5689,12 @@ namespace HealthKit {
 		Patch,
 	}
 
+	/// <summary>Enumerates the types of low cardio fitness events.</summary>
 	[iOS (14, 3)]
 	[MacCatalyst (14, 3)]
 	[Native]
 	enum HKCategoryValueLowCardioFitnessEvent : long {
+		/// <summary>The user's cardio fitness is low.</summary>
 		LowFitness = 1,
 	}
 

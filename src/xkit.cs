@@ -4974,43 +4974,55 @@ namespace UIKit {
 		NSTextListElement ParentElement { get; }
 	}
 
+	/// <summary>Enumerates the document formats that can be used to read or write an attributed string.</summary>
 	enum NSAttributedStringDocumentType {
+		/// <summary>The document format is unknown.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		Unknown = NSDocumentType.Unknown,
 
+		/// <summary>Plain text.</summary>
 		[Field ("NSPlainTextDocumentType")]
 		Plain = NSDocumentType.PlainText,
 
+		/// <summary>Rich Text Format with attachments (RTFD).</summary>
 		[Field ("NSRTFDTextDocumentType")]
 		Rtfd = NSDocumentType.RTFD,
 
+		/// <summary>Rich Text Format (RTF).</summary>
 		[Field ("NSRTFTextDocumentType")]
 		Rtf = NSDocumentType.RTF,
 
+		/// <summary>HTML.</summary>
 		[Field ("NSHTMLTextDocumentType")]
 		Html = NSDocumentType.HTML,
 
+		/// <summary>The legacy Mac SimpleText format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Field ("NSMacSimpleTextDocumentType")]
 		MacSimple = NSDocumentType.MacSimpleText,
 
+		/// <summary>The Microsoft Word 97-2004 .doc format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Field ("NSDocFormatTextDocumentType")]
 		DocFormat = NSDocumentType.DocFormat,
 
+		/// <summary>The Microsoft Word XML (WordML) format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Field ("NSWordMLTextDocumentType")]
 		WordML = NSDocumentType.WordML,
 
+		/// <summary>The Safari web archive format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Field ("NSWebArchiveTextDocumentType")]
 		WebArchive = NSDocumentType.WebArchive,
 
+		/// <summary>The Office Open XML (.docx) format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Field ("NSOfficeOpenXMLTextDocumentType")]
 		OfficeOpenXml = NSDocumentType.OfficeOpenXml,
 
+		/// <summary>The OpenDocument text (.odt) format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Field ("NSOpenDocumentTextDocumentType")]
 		OpenDocument = NSDocumentType.OpenDocument,

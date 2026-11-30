@@ -99,7 +99,7 @@ namespace AccessorySetupKit {
 		Unknown = 0,
 		/// <summary>The discovery session activated.</summary>
 		Activated = 10,
-		/// <summary>The discovery session invalidated.</summary>
+		/// <summary>The discovery session was invalidated.</summary>
 		Invalidated = 11,
 		/// <summary>The migration of an accessory completed.</summary>
 		MigrationComplete = 20,
@@ -113,7 +113,7 @@ namespace AccessorySetupKit {
 		Discovered = 33,
 		/// <summary>The discovery session picker appeared.</summary>
 		PickerDidPresent = 40,
-		/// <summary>The discovery session picker dismissed.</summary>
+		/// <summary>The discovery session picker was dismissed.</summary>
 		PickerDidDismiss = 50,
 		/// <summary>The discovery session picker started bridging with an accessory.</summary>
 		PickerSetupBridging = 60,

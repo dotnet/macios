@@ -3443,10 +3443,13 @@ namespace PassKit {
 		NSDate DeferredDate { get; set; }
 	}
 
+	/// <summary>Enumerates the modes for editing the shipping contact.</summary>
 	[iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PKShippingContactEditingMode : ulong {
+		/// <summary>The user can edit the shipping contact.</summary>
 		Enabled = 1,
+		/// <summary>The user picks up the order from a store.</summary>
 		StorePickup,
 	}
 

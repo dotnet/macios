@@ -2590,10 +2590,13 @@ namespace ARKit {
 		nint Stride { get; }
 	}
 
+	/// <summary>Enumerates the types of primitives that make up a geometry.</summary>
 	[iOS (13, 4)]
 	[Native]
 	enum ARGeometryPrimitiveType : long {
+		/// <summary>A line.</summary>
 		Line,
+		/// <summary>A triangle.</summary>
 		Triangle,
 	}
 

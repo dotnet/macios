@@ -60,8 +60,6 @@ F:ARKit.ARErrorCode.InvalidCollaborationData
 F:ARKit.ARErrorCode.LocationUnauthorized
 F:ARKit.ARErrorCode.MicrophoneUnauthorized
 F:ARKit.ARErrorCode.RequestFailed
-F:ARKit.ARGeometryPrimitiveType.Line
-F:ARKit.ARGeometryPrimitiveType.Triangle
 F:ARKit.ARMatteResolution.Full
 F:ARKit.ARMatteResolution.Half
 F:ARKit.ARMeshClassification.Ceiling
@@ -52906,7 +52904,6 @@ T:ARKit.ARCollaborationData
 T:ARKit.ARDepthData
 T:ARKit.ARGeoAnchor
 T:ARKit.ARGeometryElement
-T:ARKit.ARGeometryPrimitiveType
 T:ARKit.ARGeometrySource
 T:ARKit.ARGeoTrackingConfiguration
 T:ARKit.ARGeoTrackingStatus

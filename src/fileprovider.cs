@@ -1156,7 +1156,7 @@ namespace FileProvider {
 		None = 0,
 		/// <summary>The item may already exist.</summary>
 		MayAlreadyExist = 1,
-		/// <summary>A conflicting deletion occurred.</summary>
+		/// <summary>The system recreates the item because it couldn't apply the extension's deletion: it found a local edit it didn't know about.</summary>
 		DeletionConflicted = 2,
 	}
 

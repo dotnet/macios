@@ -354,10 +354,14 @@ namespace MLCompute {
 		LogSoftmax = 1,
 	}
 
+	/// <summary>Enumerates the methods of clipping gradients.</summary>
 	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 	public enum MLCGradientClippingType {
+		/// <summary>Clip each gradient value to a range.</summary>
 		Value = 0,
+		/// <summary>Clip the gradients of a tensor based on its norm.</summary>
 		Norm = 1,
+		/// <summary>Clip the gradients of all tensors based on their combined norm.</summary>
 		GlobalNorm = 2,
 	}
 

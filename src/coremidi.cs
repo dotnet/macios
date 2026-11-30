@@ -61,11 +61,14 @@ namespace CoreMidi {
 		Anyone,
 	}
 
+	/// <summary>Enumerates the MIDI protocol versions.</summary>
 	[iOS (14, 0), TV (15, 0)]
 	[MacCatalyst (14, 0)]
 	[NativeName ("MIDIProtocolID")]
 	public enum MidiProtocolId {
+		/// <summary>MIDI 1.0.</summary>
 		Protocol_1_0 = 1,
+		/// <summary>MIDI 2.0.</summary>
 		Protocol_2_0 = 2,
 	}
 

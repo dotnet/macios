@@ -2066,12 +2066,16 @@ namespace AVFoundation {
 		CharacterReveal = 1,
 	}
 
+	/// <summary>Enumerates the font weights of a caption.</summary>
 	[iOS (18, 0), MacCatalyst (18, 0)]
 	[NoTV]
 	[Native]
 	public enum AVCaptionFontWeight : long {
+		/// <summary>The font weight isn't known.</summary>
 		Unknown = 0,
+		/// <summary>Normal weight.</summary>
 		Normal = 1,
+		/// <summary>Bold weight.</summary>
 		Bold = 2,
 	}
 

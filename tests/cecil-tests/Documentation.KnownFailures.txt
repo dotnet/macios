@@ -885,8 +885,6 @@ F:AVFoundation.AVMetadataObjectType.SalientObject
 F:AVFoundation.AVSampleCursorAudioDependencyInfo.IsIndependentlyDecodable
 F:AVFoundation.AVSampleCursorAudioDependencyInfo.PacketRefreshCount
 F:AVFoundation.AVSpeechSynthesisVoiceQuality.Premium
-F:AVFoundation.AVVariantPreferences.None
-F:AVFoundation.AVVariantPreferences.ScalabilityToLosslessAudio
 F:AVFoundation.AVVideoCodecType.AppleProRes422HQ
 F:AVFoundation.AVVideoCodecType.AppleProRes422LT
 F:AVFoundation.AVVideoCodecType.AppleProRes422Proxy
@@ -54081,7 +54079,6 @@ T:AVFoundation.AVSynchronizedLayer
 T:AVFoundation.AVTextStyleRule
 T:AVFoundation.AVTimedMetadataGroup
 T:AVFoundation.AVUrlAsset
-T:AVFoundation.AVVariantPreferences
 T:AVFoundation.AVVideoApertureMode
 T:AVFoundation.AVVideoComposition
 T:AVFoundation.AVVideoCompositionCoreAnimationTool

@@ -21195,12 +21195,15 @@ namespace AVFoundation {
 		string InterstitialEventIdentifier { get; }
 	}
 
+	/// <summary>Enumerates the preferences for selecting a variant of an HLS stream.</summary>
 	[TV (14, 5), iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Flags]
 	[Native]
 	public enum AVVariantPreferences : ulong {
+		/// <summary>No preferences.</summary>
 		None = 0,
+		/// <summary>Prefer variants that scale to lossless audio.</summary>
 		ScalabilityToLosslessAudio = 1 << 0,
 	}
 

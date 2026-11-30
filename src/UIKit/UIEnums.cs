@@ -4720,12 +4720,17 @@ namespace UIKit {
 		Mac,
 	}
 
+	/// <summary>Enumerates the sizes of a button configuration.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum UIButtonConfigurationSize : long {
+		/// <summary>A medium button.</summary>
 		Medium,
+		/// <summary>A small button.</summary>
 		Small,
+		/// <summary>A mini button.</summary>
 		Mini,
+		/// <summary>A large button.</summary>
 		Large,
 	}
 

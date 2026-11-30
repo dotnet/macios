@@ -1248,11 +1248,15 @@ namespace CoreMedia {
 		NSString TimeMappingTargetKey { get; }
 	}
 
+	/// <summary>Enumerates the views of stereoscopic video.</summary>
 	[Flags]
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	public enum CMStereoViewComponents : ulong {
+		/// <summary>No views.</summary>
 		None = 0x0,
+		/// <summary>The left eye view.</summary>
 		LeftEye = 1uL << 0,
+		/// <summary>The right eye view.</summary>
 		RightEye = 1uL << 1,
 	}
 

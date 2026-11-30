@@ -3760,9 +3760,6 @@ F:Intents.INIntentIdentifier.AnswerCall
 F:Intents.INIntentIdentifier.HangUpCall
 F:Intents.INIntentIdentifier.None
 F:Intents.INIntentIdentifier.StartCall
-F:Intents.INMediaAffinityType.Dislike
-F:Intents.INMediaAffinityType.Like
-F:Intents.INMediaAffinityType.Unknown
 F:Intents.INMediaDestinationType.Library
 F:Intents.INMediaDestinationType.Playlist
 F:Intents.INMediaDestinationType.Unknown
@@ -56407,7 +56404,6 @@ T:Intents.INListCarsIntentResponse
 T:Intents.INLocationRelevanceProvider
 T:Intents.INLodgingReservation
 T:Intents.INMassResolutionResult
-T:Intents.INMediaAffinityType
 T:Intents.INMediaAffinityTypeResolutionResult
 T:Intents.INMediaDestination
 T:Intents.INMediaDestinationResolutionResult

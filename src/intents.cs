@@ -2616,12 +2616,16 @@ namespace Intents {
 		FailureRequiringAppLaunch,
 	}
 
+	/// <summary>Enumerates whether a user likes or dislikes a media item.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INMediaAffinityType : long {
+		/// <summary>The affinity is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The user likes the item.</summary>
 		Like,
+		/// <summary>The user dislikes the item.</summary>
 		Dislike,
 	}
 

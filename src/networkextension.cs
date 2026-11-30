@@ -259,7 +259,7 @@ namespace NetworkExtension {
 		Open = 0,
 		/// <summary>A WEP network.</summary>
 		Wep = 1,
-		/// <summary>A WPA or WPA2 personal network.</summary>
+		/// <summary>A WPA, WPA2 or WPA3 network that uses a pre-shared secret.</summary>
 		Personal = 2,
 		/// <summary>An enterprise network.</summary>
 		Enterprise = 3,

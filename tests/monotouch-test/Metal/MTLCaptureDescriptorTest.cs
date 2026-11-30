@@ -62,22 +62,24 @@ namespace MonoTouchFixtures.Metal {
 				Assert.That (descriptor.CaptureObject, Is.Null, "Cleared Queue CaptureObject");
 			}
 
-			// Set IMTLCaptureScope
-			using var scope = MTLCaptureManager.Shared.CreateNewCaptureScope (device);
-			if (scope is not null) {
-				descriptor.SetCaptureObject (scope);
-				Assert.That (descriptor.CaptureObject?.Handle, Is.EqualTo (scope.Handle), "Scope CaptureObject Handle");
-				Assert.That (descriptor.TryGetCaptureObject (out outScope), Is.True, "Scope TryGetCaptureObject IMTLCaptureScope");
-				using (outScope) {
-					Assert.That (outScope?.Handle, Is.EqualTo (scope.Handle), "Scope outScope Handle");
-				}
-				Assert.That (descriptor.TryGetCaptureObject (out outDevice), Is.False, "Scope TryGetCaptureObject IMTLDevice");
-				Assert.That (outDevice, Is.Null, "Scope outDevice");
-				Assert.That (descriptor.TryGetCaptureObject (out outQueue), Is.False, "Scope TryGetCaptureObject IMTLCommandQueue");
-				Assert.That (outQueue, Is.Null, "Scope outQueue");
+			// Set IMTLCaptureScope (MTLCaptureManager is not available in the iOS/tvOS simulator)
+			if (!TestRuntime.IsSimulator) {
+				using var scope = MTLCaptureManager.Shared.CreateNewCaptureScope (device);
+				if (scope is not null) {
+					descriptor.SetCaptureObject (scope);
+					Assert.That (descriptor.CaptureObject?.Handle, Is.EqualTo (scope.Handle), "Scope CaptureObject Handle");
+					Assert.That (descriptor.TryGetCaptureObject (out outScope), Is.True, "Scope TryGetCaptureObject IMTLCaptureScope");
+					using (outScope) {
+						Assert.That (outScope?.Handle, Is.EqualTo (scope.Handle), "Scope outScope Handle");
+					}
+					Assert.That (descriptor.TryGetCaptureObject (out outDevice), Is.False, "Scope TryGetCaptureObject IMTLDevice");
+					Assert.That (outDevice, Is.Null, "Scope outDevice");
+					Assert.That (descriptor.TryGetCaptureObject (out outQueue), Is.False, "Scope TryGetCaptureObject IMTLCommandQueue");
+					Assert.That (outQueue, Is.Null, "Scope outQueue");
 
-				descriptor.SetCaptureObject ((IMTLCaptureScope?) null);
-				Assert.That (descriptor.CaptureObject, Is.Null, "Cleared Scope CaptureObject");
+					descriptor.SetCaptureObject ((IMTLCaptureScope?) null);
+					Assert.That (descriptor.CaptureObject, Is.Null, "Cleared Scope CaptureObject");
+				}
 			}
 		}
 	}

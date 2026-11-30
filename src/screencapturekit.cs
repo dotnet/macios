@@ -135,7 +135,7 @@ namespace ScreenCaptureKit {
 		AttemptToUpdateFilterState = -3809,
 		/// <summary>The configuration can't be updated in the current state of the stream.</summary>
 		AttemptToConfigState = -3810,
-		/// <summary>An internal error occurred.</summary>
+		/// <summary>The stream failed to start because video or audio capture failed.</summary>
 		InternalError = -3811,
 		/// <summary>A parameter is invalid.</summary>
 		InvalidParameter = -3812,

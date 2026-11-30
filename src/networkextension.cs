@@ -204,13 +204,18 @@ namespace NetworkExtension {
 		Delay = 2,
 	}
 
+	/// <summary>Enumerates the events reported for a network flow.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NEFilterReportEvent : long {
+		/// <summary>A new flow.</summary>
 		NewFlow = 1,
+		/// <summary>A decision to allow or block, made after analyzing some of the flow's data.</summary>
 		DataDecision = 2,
+		/// <summary>The flow was closed.</summary>
 		FlowClosed = 3,
+		/// <summary>The latest statistics of the flow.</summary>
 		[NoiOS]
 		[NoMacCatalyst]
 		Statistics = 4,

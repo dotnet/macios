@@ -3637,12 +3637,6 @@ F:ImageCaptureCore.ICTransportType.FireWire
 F:ImageCaptureCore.ICTransportType.MassStorage
 F:ImageCaptureCore.ICTransportType.TcpIp
 F:ImageCaptureCore.ICTransportType.Usb
-F:ImageIO.CGImageAnimationStatus.AllocationFailure
-F:ImageIO.CGImageAnimationStatus.CorruptInputImage
-F:ImageIO.CGImageAnimationStatus.IncompleteInputImage
-F:ImageIO.CGImageAnimationStatus.Ok
-F:ImageIO.CGImageAnimationStatus.ParameterError
-F:ImageIO.CGImageAnimationStatus.UnsupportedFormat
 F:ImageIO.CGImageAuxiliaryDataType.IsoGainMap
 F:ImageIO.CGImageAuxiliaryDataType.SemanticSegmentationGlassesMatte
 F:ImageIO.CGImageAuxiliaryDataType.SemanticSegmentationHairMatte
@@ -55260,7 +55254,6 @@ T:ImageIO.CGCopyImageSourceOptions
 T:ImageIO.CGImageAnimation
 T:ImageIO.CGImageAnimation.CGImageSourceAnimationHandler
 T:ImageIO.CGImageAnimationOptions
-T:ImageIO.CGImageAnimationStatus
 T:ImageIO.CGImageAuxiliaryDataType
 T:ImageIO.CGImageDecodeOptions
 T:ImageIO.CGImagePropertyAstcBlockSize

@@ -88,13 +88,20 @@ namespace ImageIO {
 		Paeth = 0x80,
 	}
 
+	/// <summary>Enumerates the status codes of an image animation.</summary>
 	[MacCatalyst (13, 1)]
 	public enum CGImageAnimationStatus {
+		/// <summary>The operation succeeded.</summary>
 		Ok = 0,
+		/// <summary>A parameter is invalid.</summary>
 		ParameterError = -22140,
+		/// <summary>The input image is corrupt.</summary>
 		CorruptInputImage = -22141,
+		/// <summary>The image format isn't supported.</summary>
 		UnsupportedFormat = -22142,
+		/// <summary>The input image is incomplete.</summary>
 		IncompleteInputImage = -22143,
+		/// <summary>Memory couldn't be allocated.</summary>
 		AllocationFailure = -22144,
 	}
 

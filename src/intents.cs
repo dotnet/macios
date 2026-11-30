@@ -14475,20 +14475,33 @@ namespace Intents {
 		FailureRequiringInAppAuthentication,
 	}
 
+	/// <summary>Enumerates the response codes for an edit-message intent.</summary>
 	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum INEditMessageIntentResponseCode : long {
+		/// <summary>No response code was specified.</summary>
 		Unspecified = 0,
+		/// <summary>The intent is ready to be handled.</summary>
 		Ready,
+		/// <summary>The intent is being handled and is still in progress.</summary>
 		InProgress,
+		/// <summary>The intent was handled successfully.</summary>
 		Success,
+		/// <summary>The intent could not be handled.</summary>
 		Failure,
+		/// <summary>The intent could not be handled in the extension, and the app must be launched to handle it.</summary>
 		FailureRequiringAppLaunch,
+		/// <summary>The message to edit wasn't found.</summary>
 		FailureMessageNotFound,
+		/// <summary>The message can no longer be edited because the edit time limit has passed.</summary>
 		FailurePastEditTimeLimit,
+		/// <summary>This type of message can't be edited.</summary>
 		FailureMessageTypeUnsupported,
+		/// <summary>The messaging service doesn't support editing.</summary>
 		FailureUnsupportedOnService,
+		/// <summary>The messaging service isn't available.</summary>
 		FailureMessageServiceNotAvailable,
+		/// <summary>The intent could not be handled because the user must authenticate in the app first.</summary>
 		FailureRequiringInAppAuthentication,
 	}
 

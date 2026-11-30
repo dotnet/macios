@@ -3754,18 +3754,6 @@ F:Intents.INCallRecordType.Ringing
 F:Intents.INCallRecordTypeOptions.InProgress
 F:Intents.INCallRecordTypeOptions.OnHold
 F:Intents.INCallRecordTypeOptions.Ringing
-F:Intents.INEditMessageIntentResponseCode.Failure
-F:Intents.INEditMessageIntentResponseCode.FailureMessageNotFound
-F:Intents.INEditMessageIntentResponseCode.FailureMessageServiceNotAvailable
-F:Intents.INEditMessageIntentResponseCode.FailureMessageTypeUnsupported
-F:Intents.INEditMessageIntentResponseCode.FailurePastEditTimeLimit
-F:Intents.INEditMessageIntentResponseCode.FailureRequiringAppLaunch
-F:Intents.INEditMessageIntentResponseCode.FailureRequiringInAppAuthentication
-F:Intents.INEditMessageIntentResponseCode.FailureUnsupportedOnService
-F:Intents.INEditMessageIntentResponseCode.InProgress
-F:Intents.INEditMessageIntentResponseCode.Ready
-F:Intents.INEditMessageIntentResponseCode.Success
-F:Intents.INEditMessageIntentResponseCode.Unspecified
 F:Intents.INFocusStatusAuthorizationStatus.Authorized
 F:Intents.INFocusStatusAuthorizationStatus.Denied
 F:Intents.INFocusStatusAuthorizationStatus.NotDetermined
@@ -56415,7 +56403,6 @@ T:Intents.INDeleteTasksTaskResolutionResult
 T:Intents.INDoubleResolutionResult
 T:Intents.INEditMessageIntent
 T:Intents.INEditMessageIntentResponse
-T:Intents.INEditMessageIntentResponseCode
 T:Intents.INEnergyResolutionResult
 T:Intents.INEnumResolutionResult
 T:Intents.INExtension

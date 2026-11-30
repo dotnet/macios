@@ -154,10 +154,13 @@ namespace CoreML {
 		MiniBatchEnd = 1L << 2,
 	}
 
+	/// <summary>Enumerates how often the input shape of a loaded model is expected to change.</summary>
 	[TV (17, 4), Mac (14, 4), iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum MLReshapeFrequencyHint : long {
+		/// <summary>The input shape is expected to change often. Core ML tries to make shape changes fast and avoids shape-specific optimizations, so each prediction may be slower. This is the default.</summary>
 		Frequent = 0,
+		/// <summary>The input shape is expected to be stable. When the shape changes, Core ML re-optimizes for the new shape, which takes some time but makes later predictions for that shape faster.</summary>
 		Infrequent = 1,
 	}
 

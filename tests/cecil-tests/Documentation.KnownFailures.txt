@@ -2209,8 +2209,6 @@ F:CoreML.MLModelError.Update
 F:CoreML.MLMultiArrayDataType.Float
 F:CoreML.MLMultiArrayDataType.Float16
 F:CoreML.MLMultiArrayDataType.Float64
-F:CoreML.MLReshapeFrequencyHint.Frequent
-F:CoreML.MLReshapeFrequencyHint.Infrequent
 F:CoreMotion.CMDeviceMotionSensorLocation.Default
 F:CoreMotion.CMDeviceMotionSensorLocation.HeadphoneLeft
 F:CoreMotion.CMDeviceMotionSensorLocation.HeadphoneRight
@@ -55237,7 +55235,6 @@ T:CoreML.MLNumericConstraint
 T:CoreML.MLOptimizationHints
 T:CoreML.MLParameterDescription
 T:CoreML.MLParameterKey
-T:CoreML.MLReshapeFrequencyHint
 T:CoreML.MLState
 T:CoreML.MLStateConstraint
 T:CoreML.MLStateGetMultiArrayForStateHandler

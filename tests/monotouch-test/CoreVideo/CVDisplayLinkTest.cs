@@ -121,8 +121,10 @@ namespace MonoTouchFixtures.CoreVideo {
 			var refreshPeriod = displayLink.NominalOutputVideoRefreshPeriod;
 			var latency = displayLink.OutputVideoLatency;
 			Assert.Multiple (() => {
-				Assert.That (refreshPeriod.TimeScale, Is.GreaterThanOrEqualTo (0), "RefreshPeriod.TimeScale");
-				Assert.That (latency.TimeScale, Is.GreaterThanOrEqualTo (0), "Latency.TimeScale");
+				Assert.That (refreshPeriod.TimeScale, Is.InRange (0, int.MaxValue), "RefreshPeriod.TimeScale");
+				Assert.That (refreshPeriod.TimeFlags, Is.EqualTo ((CVTimeFlags) 0).Or.EqualTo (CVTimeFlags.IsIndefinite), "RefreshPeriod.TimeFlags");
+				Assert.That (latency.TimeScale, Is.InRange (0, int.MaxValue), "Latency.TimeScale");
+				Assert.That (latency.TimeFlags, Is.EqualTo ((CVTimeFlags) 0).Or.EqualTo (CVTimeFlags.IsIndefinite), "Latency.TimeFlags");
 			});
 		}
 	}

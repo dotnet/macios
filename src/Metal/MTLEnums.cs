@@ -2995,10 +2995,13 @@ namespace Metal {
 		Tier2 = 2,
 	}
 
+	/// <summary>Enumerates how a visibility test result is stored in the visibility result buffer.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTLVisibilityResultType : long {
+		/// <summary>The result is reset, so it overwrites the previous value in the buffer.</summary>
 		Reset = 0,
+		/// <summary>The result is added to the previous value in the buffer.</summary>
 		Accumulate = 1,
 	}
 

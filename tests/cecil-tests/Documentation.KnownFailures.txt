@@ -4328,8 +4328,6 @@ F:Metal.MTLVertexAmplificationViewMapping.RenderTargetArrayIndexOffset
 F:Metal.MTLVertexAmplificationViewMapping.ViewportArrayIndexOffset
 F:Metal.MTLVertexFormat.FloatRG11B10
 F:Metal.MTLVertexFormat.FloatRgb9E5
-F:Metal.MTLVisibilityResultType.Accumulate
-F:Metal.MTLVisibilityResultType.Reset
 F:Metal.NSDeviceCertification.iPhonePerformanceGaming
 F:Metal.NSProcessPerformanceProfile.Default
 F:Metal.NSProcessPerformanceProfile.Sustained
@@ -56775,7 +56773,6 @@ T:Metal.MTLTileRenderPipelineDescriptor
 T:Metal.MTLTransformType
 T:Metal.MTLType
 T:Metal.MTLVertexAmplificationViewMapping
-T:Metal.MTLVisibilityResultType
 T:Metal.MTLVisibleFunctionTableDescriptor
 T:Metal.NSDeviceCertification
 T:Metal.NSProcessInfo_NSDeviceCertification

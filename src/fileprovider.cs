@@ -1763,15 +1763,23 @@ namespace FileProvider {
 		NSUrl GetStateDirectoryUrl (out NSError error);
 	}
 
+	/// <summary>Enumerates why a volume isn't supported.</summary>
 	[NoTV, NoiOS, NoMacCatalyst, Mac (15, 0)]
 	[Native]
 	public enum NSFileProviderVolumeUnsupportedReason : ulong {
+		/// <summary>The volume is supported.</summary>
 		None = 0,
+		/// <summary>The reason is unknown.</summary>
 		Unknown = 1 << 0,
+		/// <summary>The volume isn't an APFS volume.</summary>
 		NonAPFS = 1 << 1,
+		/// <summary>The volume isn't encrypted.</summary>
 		NonEncrypted = 1 << 2,
+		/// <summary>The volume is read-only.</summary>
 		ReadOnly = 1 << 3,
+		/// <summary>The volume is a network volume.</summary>
 		Network = 1 << 4,
+		/// <summary>The volume is quarantined.</summary>
 		Quarantined = 1 << 5,
 	}
 

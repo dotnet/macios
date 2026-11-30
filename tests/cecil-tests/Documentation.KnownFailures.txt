@@ -2384,13 +2384,6 @@ F:FileProvider.NSFileProviderItemCapabilities.Evicting
 F:FileProvider.NSFileProviderItemCapabilities.ExcludingFromSync
 F:FileProvider.NSFileProviderTypeAndCreator.Creator
 F:FileProvider.NSFileProviderTypeAndCreator.Type
-F:FileProvider.NSFileProviderVolumeUnsupportedReason.Network
-F:FileProvider.NSFileProviderVolumeUnsupportedReason.NonAPFS
-F:FileProvider.NSFileProviderVolumeUnsupportedReason.None
-F:FileProvider.NSFileProviderVolumeUnsupportedReason.NonEncrypted
-F:FileProvider.NSFileProviderVolumeUnsupportedReason.Quarantined
-F:FileProvider.NSFileProviderVolumeUnsupportedReason.ReadOnly
-F:FileProvider.NSFileProviderVolumeUnsupportedReason.Unknown
 F:Foundation.NSActivityOptions.AnimationTrackingEnabled
 F:Foundation.NSActivityOptions.InitiatedAllowingIdleSystemSleep
 F:Foundation.NSActivityOptions.TrackingEnabled
@@ -54459,7 +54452,6 @@ T:FileProvider.NSFileProviderRequest
 T:FileProvider.NSFileProviderStringSearchRequest
 T:FileProvider.NSFileProviderTypeAndCreator
 T:FileProvider.NSFileProviderUserInfo
-T:FileProvider.NSFileProviderVolumeUnsupportedReason
 T:FinderSync.FIFinderSync
 T:FinderSync.FIFinderSyncController
 T:FinderSync.GetValuesCompletionHandler

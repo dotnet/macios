@@ -3637,8 +3637,6 @@ F:ImageCaptureCore.ICTransportType.FireWire
 F:ImageCaptureCore.ICTransportType.MassStorage
 F:ImageCaptureCore.ICTransportType.TcpIp
 F:ImageCaptureCore.ICTransportType.Usb
-F:ImageIO.CGImagePropertyAstcBlockSize.BlockSize4x4
-F:ImageIO.CGImagePropertyAstcBlockSize.BlockSize8x8
 F:ImageIO.CGImagePropertyEncoder.AstcEncoder
 F:ImageIO.CGImagePropertyEncoder.BCEncoder
 F:ImageIO.CGImagePropertyEncoder.PvrEncoder
@@ -55248,7 +55246,6 @@ T:ImageIO.CGImageAnimation
 T:ImageIO.CGImageAnimation.CGImageSourceAnimationHandler
 T:ImageIO.CGImageAnimationOptions
 T:ImageIO.CGImageDecodeOptions
-T:ImageIO.CGImagePropertyAstcBlockSize
 T:ImageIO.CGImagePropertyEncoder
 T:ImageIO.CGImagePropertyTgaCompression
 T:ImageIO.CGImageProviderPreferredTileSize

@@ -4763,11 +4763,14 @@ namespace ImageIO {
 		BCEncoder,
 	}
 
+	/// <summary>Enumerates the block sizes of an ASTC (Adaptive Scalable Texture Compression) image.</summary>
 	[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum CGImagePropertyAstcBlockSize {
+		/// <summary>Blocks of 4x4 pixels.</summary>
 		[Field ("kCGImagePropertyASTCBlockSize4x4")]
 		BlockSize4x4,
 
+		/// <summary>Blocks of 8x8 pixels.</summary>
 		[Field ("kCGImagePropertyASTCBlockSize8x8")]
 		BlockSize8x8,
 	}

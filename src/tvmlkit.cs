@@ -692,11 +692,14 @@ namespace TVMLKit {
 		void Present (bool animated);
 	}
 
+	/// <summary>Enumerates the errors that can occur when working with a TVML document.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	[ErrorDomain ("TVDocumentErrorDomain")]
 	public enum TVDocumentError : long {
+		/// <summary>The operation failed.</summary>
 		Failed,
+		/// <summary>The operation was canceled.</summary>
 		Cancelled,
 	}
 

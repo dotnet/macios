@@ -2390,13 +2390,19 @@ namespace AVFoundation {
 		Max = 30,
 	}
 
+	/// <summary>Enumerates whether a photo output is ready to capture a photo.</summary>
 	[TV (17, 0), MacCatalyst (17, 0), iOS (17, 0)]
 	[Native]
 	public enum AVCapturePhotoOutputCaptureReadiness : long {
+		/// <summary>The capture session isn't running.</summary>
 		SessionNotRunning = 0,
+		/// <summary>The output is ready to capture a photo.</summary>
 		Ready = 1,
+		/// <summary>The output isn't ready, but will be shortly.</summary>
 		NotReadyMomentarily = 2,
+		/// <summary>The output isn't ready because it's waiting for a capture to finish.</summary>
 		NotReadyWaitingForCapture = 3,
+		/// <summary>The output isn't ready because it's waiting for photo processing to finish.</summary>
 		NotReadyWaitingForProcessing = 4,
 	}
 

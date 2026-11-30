@@ -6063,8 +6063,6 @@ F:UIKit.UIFocusHeading.First
 F:UIKit.UIFocusHeading.Last
 F:UIKit.UIFontTextStyle.ExtraLargeTitle
 F:UIKit.UIFontTextStyle.ExtraLargeTitle2
-F:UIKit.UIGlassEffectStyle.Clear
-F:UIKit.UIGlassEffectStyle.Regular
 F:UIKit.UIHdrHeadroomUsageLimit.Active
 F:UIKit.UIHdrHeadroomUsageLimit.Inactive
 F:UIKit.UIHdrHeadroomUsageLimit.Unspecified
@@ -58484,7 +58482,6 @@ T:UIKit.UIGesturesPress
 T:UIKit.UIGesturesProbe
 T:UIKit.UIGlassContainerEffect
 T:UIKit.UIGlassEffect
-T:UIKit.UIGlassEffectStyle
 T:UIKit.UIGraphicsImageRenderer
 T:UIKit.UIGraphicsImageRendererContext
 T:UIKit.UIGraphicsImageRendererFormat

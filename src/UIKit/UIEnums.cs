@@ -5013,10 +5013,13 @@ namespace UIKit {
 		Vertical,
 	}
 
+	/// <summary>Enumerates the styles of a glass effect.</summary>
 	[TV (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum UIGlassEffectStyle : long {
+		/// <summary>The regular glass style.</summary>
 		Regular,
+		/// <summary>A clear glass style.</summary>
 		Clear,
 	}
 

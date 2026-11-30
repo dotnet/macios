@@ -4355,13 +4355,18 @@ namespace UIKit {
 		Underlay,
 	}
 
+	/// <summary>Enumerates the roles of a button.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum UIButtonRole : long {
+		/// <summary>A normal button.</summary>
 		Normal,
+		/// <summary>The primary button.</summary>
 		Primary,
+		/// <summary>A button that cancels the operation.</summary>
 		Cancel,
+		/// <summary>A button that performs a destructive action.</summary>
 		Destructive,
 	}
 

@@ -6050,10 +6050,6 @@ F:UIKit.UIBlurEffectStyle.SystemThinMaterialLight
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterial
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialDark
 F:UIKit.UIBlurEffectStyle.SystemUltraThinMaterialLight
-F:UIKit.UIButtonRole.Cancel
-F:UIKit.UIButtonRole.Destructive
-F:UIKit.UIButtonRole.Normal
-F:UIKit.UIButtonRole.Primary
 F:UIKit.UIButtonType.Close
 F:UIKit.UICalendarViewDecorationSize.Large
 F:UIKit.UICalendarViewDecorationSize.Medium
@@ -58459,7 +58455,6 @@ T:UIKit.UIButton
 T:UIKit.UIButtonConfiguration
 T:UIKit.UIButtonConfigurationUpdateHandler
 T:UIKit.UIButtonPointerStyleProvider
-T:UIKit.UIButtonRole
 T:UIKit.UICalendarSelection
 T:UIKit.UICalendarSelectionMultiDate
 T:UIKit.UICalendarSelectionSingleDate

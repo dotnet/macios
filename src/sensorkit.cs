@@ -58,6 +58,7 @@ namespace SensorKit {
 		QuietNight,
 	}
 
+	/// <summary>Enumerates the tuning of the Headphone Accommodations media enhancement.</summary>
 	[iOS (26, 0)]
 	[MacCatalyst (26, 0)]
 	[Native]
@@ -65,8 +66,11 @@ namespace SensorKit {
 		/// <summary>No tuning is applied to the Custom Audio Setup tone.</summary>
 		[iOS (26, 4), MacCatalyst (26, 4)]
 		None = 0,
+		/// <summary>The tone is balanced.</summary>
 		BalancedTone = 1,
+		/// <summary>The vocal range is emphasized.</summary>
 		VocalRange,
+		/// <summary>Brightness is emphasized.</summary>
 		Brightness,
 	}
 

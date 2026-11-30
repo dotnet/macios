@@ -4932,11 +4932,15 @@ namespace UIKit {
 		Inactive,
 	}
 
+	/// <summary>Enumerates how a symbol image renders its colors.</summary>
 	[TV (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum UIImageSymbolColorRenderingMode : long {
+		/// <summary>The system picks the mode.</summary>
 		Automatic = 0,
+		/// <summary>Colors are rendered flat.</summary>
 		Flat,
+		/// <summary>Colors are rendered as gradients.</summary>
 		Gradient,
 	}
 

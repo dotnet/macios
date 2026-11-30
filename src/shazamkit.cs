@@ -30,46 +30,65 @@ namespace ShazamKit {
 		MediaItemFetchFailed = 600,
 	}
 
+	/// <summary>Enumerates the properties of a media item.</summary>
 	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 	[Static]
 	enum SHMediaItemProperty {
+		/// <summary>The Shazam ID.</summary>
 		[Field ("SHMediaItemShazamID")]
 		ShazamId,
+		/// <summary>The title.</summary>
 		[Field ("SHMediaItemTitle")]
 		Title,
+		/// <summary>The subtitle.</summary>
 		[Field ("SHMediaItemSubtitle")]
 		Subtitle,
+		/// <summary>The artist.</summary>
 		[Field ("SHMediaItemArtist")]
 		Artist,
+		/// <summary>The URL of the web page for the item.</summary>
 		[Field ("SHMediaItemWebURL")]
 		WebUrl,
+		/// <summary>The Apple Music ID.</summary>
 		[Field ("SHMediaItemAppleMusicID")]
 		AppleMusicId,
+		/// <summary>The Apple Music URL.</summary>
 		[Field ("SHMediaItemAppleMusicURL")]
 		AppleMusicUrl,
+		/// <summary>The URL of the artwork.</summary>
 		[Field ("SHMediaItemArtworkURL")]
 		ArtworkUrl,
+		/// <summary>The URL of the video.</summary>
 		[Field ("SHMediaItemVideoURL")]
 		VideoUrl,
+		/// <summary>Whether the item has explicit content.</summary>
 		[Field ("SHMediaItemExplicitContent")]
 		ExplicitContent,
+		/// <summary>The genres.</summary>
 		[Field ("SHMediaItemGenres")]
 		Genres,
+		/// <summary>The International Standard Recording Code (ISRC).</summary>
 		[Field ("SHMediaItemISRC")]
 		Isrc,
+		/// <summary>The offset of the match in the reference signature.</summary>
 		[Field ("SHMediaItemMatchOffset")]
 		MatchOffset,
+		/// <summary>The frequency skew of the match.</summary>
 		[Field ("SHMediaItemFrequencySkew")]
 		FrequencySkew,
+		/// <summary>The time ranges of the match.</summary>
 		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 		[Field ("SHMediaItemTimeRanges")]
 		TimeRanges,
+		/// <summary>The frequency skew ranges of the match.</summary>
 		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 		[Field ("SHMediaItemFrequencySkewRanges")]
 		FrequencySkewRanges,
+		/// <summary>The creation date.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("SHMediaItemCreationDate")]
 		CreationDate,
+		/// <summary>The confidence of the match.</summary>
 		[TV (18, 4), Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4)]
 		[Field ("SHMediaItemConfidence")]
 		Confidence,

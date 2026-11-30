@@ -908,9 +908,6 @@ F:AVFoundation.AVVideoRange.PQ
 F:AVFoundation.AVVideoRange.Sdr
 F:AVFoundation.CMTagCollectionVideoOutputPreset.Monoscopic
 F:AVFoundation.CMTagCollectionVideoOutputPreset.Stereoscopic
-F:AVKit.AVAudioSessionRouteSelection.External
-F:AVKit.AVAudioSessionRouteSelection.Local
-F:AVKit.AVAudioSessionRouteSelection.None
 F:AVKit.AVCaptureEventPhase.Began
 F:AVKit.AVCaptureEventPhase.Cancelled
 F:AVKit.AVCaptureEventPhase.Ended
@@ -53428,7 +53425,6 @@ T:AVFoundation.AVZoomRange
 T:AVFoundation.CMTagCollectionVideoOutputPreset
 T:AVFoundation.CMTagCollectionVideoOutputPreset_Extensions
 T:AVKit.AVAudioSession_AVPlaybackRouteSelecting
-T:AVKit.AVAudioSessionRouteSelection
 T:AVKit.AVCaptureDeviceDescriptor
 T:AVKit.AVCaptureDeviceDirectionCoordinator
 T:AVKit.AVCaptureDeviceDirectionCoordinatorChangeHandler

@@ -41,13 +41,17 @@ namespace AVKit {
 		RecordingFailed = -1200,
 	}
 
+	/// <summary>Enumerates which audio route is selected.</summary>
 	[NoTV]
 	[NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudioSessionRouteSelection : long {
+		/// <summary>No route is selected.</summary>
 		None = 0,
+		/// <summary>The local route, such as the device's speaker, is selected.</summary>
 		Local = 1,
+		/// <summary>An external route, such as a wireless speaker, is selected.</summary>
 		External = 2,
 	}
 

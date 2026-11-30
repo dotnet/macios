@@ -2670,7 +2670,7 @@ namespace AVFoundation {
 	public enum AVPlayerInterstitialEventSkippableEventState : long {
 		/// <summary>The event can't be skipped.</summary>
 		NotSkippable = 0,
-		/// <summary>The event can be skipped, but not yet.</summary>
+		/// <summary>The event isn't eligible to be skipped yet, but will become eligible eventually.</summary>
 		NotYetEligible = 1,
 		/// <summary>The event can be skipped now.</summary>
 		Eligible = 2,

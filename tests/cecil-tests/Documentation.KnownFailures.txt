@@ -1132,18 +1132,6 @@ F:CFNetwork.CFHTTPMessage.AuthenticationScheme.Digest
 F:CFNetwork.CFHTTPMessage.AuthenticationScheme.Negotiate
 F:CFNetwork.CFHTTPMessage.AuthenticationScheme.NTLM
 F:CFNetwork.CFHTTPMessage.AuthenticationScheme.OAuth1
-F:Cinematic.CNDetectionType.AutoFocus
-F:Cinematic.CNDetectionType.CatBody
-F:Cinematic.CNDetectionType.CatHead
-F:Cinematic.CNDetectionType.Custom
-F:Cinematic.CNDetectionType.DogBody
-F:Cinematic.CNDetectionType.DogHead
-F:Cinematic.CNDetectionType.FixedFocus
-F:Cinematic.CNDetectionType.HumanFace
-F:Cinematic.CNDetectionType.HumanHead
-F:Cinematic.CNDetectionType.HumanTorso
-F:Cinematic.CNDetectionType.SportsBall
-F:Cinematic.CNDetectionType.Unknown
 F:Cinematic.CNRenderingQuality.Export
 F:Cinematic.CNRenderingQuality.ExportHigh
 F:Cinematic.CNRenderingQuality.Preview
@@ -53656,7 +53644,6 @@ T:Cinematic.CNCompositionInfo
 T:Cinematic.CNCustomDetectionTrack
 T:Cinematic.CNDetection
 T:Cinematic.CNDetectionTrack
-T:Cinematic.CNDetectionType
 T:Cinematic.CNFixedDetectionTrack
 T:Cinematic.CNImageRenderingSession
 T:Cinematic.CNImageRenderingSessionConfiguration

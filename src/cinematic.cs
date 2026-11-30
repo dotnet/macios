@@ -73,20 +73,33 @@ namespace Cinematic {
 		ExportHigh,
 	}
 
+	/// <summary>Enumerates the types of detected subject.</summary>
 	[TV (17, 0), iOS (17, 0)]
 	[Native]
 	public enum CNDetectionType : long {
+		/// <summary>The type isn't known.</summary>
 		Unknown = 0,
+		/// <summary>A human face.</summary>
 		HumanFace = 1,
+		/// <summary>A human head.</summary>
 		HumanHead = 2,
+		/// <summary>A human torso.</summary>
 		HumanTorso = 3,
+		/// <summary>A cat's body.</summary>
 		CatBody = 4,
+		/// <summary>A dog's body.</summary>
 		DogBody = 5,
+		/// <summary>A cat's head.</summary>
 		CatHead = 9,
+		/// <summary>A dog's head.</summary>
 		DogHead = 10,
+		/// <summary>A sports ball.</summary>
 		SportsBall = 11,
+		/// <summary>A subject chosen by autofocus.</summary>
 		AutoFocus = 100,
+		/// <summary>A fixed focus point.</summary>
 		FixedFocus = 101,
+		/// <summary>A custom subject.</summary>
 		Custom = 102,
 	}
 

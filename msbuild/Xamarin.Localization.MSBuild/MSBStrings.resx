@@ -1822,6 +1822,13 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
 {0} - The reason for the failure, as reported by devicectl or by the device discovery. Do not translate 'devicectl'.</comment>
     </data>
     <data name="E7201" xml:space="preserve">
+        <value>The --aot option is not supported because Mono AOT compilation has been removed.</value>
+        <comment>Shown when the --aot option is passed in AppBundleExtraOptions. Do not translate --aot, AppBundleExtraOptions, or Mono AOT.</comment>
+    </data>
+    <data name="E7202" xml:space="preserve">
+        <value>The binding generator failed for unknown reasons. Please file an issue at https://github.com/dotnet/macios/issues/new/choose.</value>
+    </data>
+    <data name="E7203" xml:space="preserve">
         <value>The Swift source files in the module '{0}' must all have the same '{1}' metadata, but found different values: '{2}' and '{3}'.</value>
         <comment>Shown when SwiftSource items in the same Swift module have conflicting metadata.
 {0} - The name of the Swift module.
@@ -1829,7 +1836,7 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
 {2} - One of the values.
 {3} - Another value.</comment>
     </data>
-    <data name="E7202" xml:space="preserve">
+    <data name="E7204" xml:space="preserve">
         <value>Unable to parse the additional Swift compiler arguments '{0}' for the Swift module '{1}': {2}</value>
         <comment>Shown when the 'AdditionalArguments' metadata on SwiftSource items can't be parsed.
 {0} - The arguments.

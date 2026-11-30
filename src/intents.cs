@@ -3472,11 +3472,15 @@ namespace Intents {
 		NacsAC,
 	}
 
+	/// <summary>Enumerates the types of message reactions.</summary>
 	[Native]
 	[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0), NoTV]
 	public enum INMessageReactionType : long {
+		/// <summary>The reaction type is unknown.</summary>
 		Unknown = 0,
+		/// <summary>An emoji reaction.</summary>
 		Emoji,
+		/// <summary>A generic reaction.</summary>
 		Generic,
 	}
 

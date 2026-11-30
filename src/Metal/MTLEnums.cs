@@ -2143,13 +2143,19 @@ namespace Metal {
 		SetStatistic,
 	}
 
+	/// <summary>Enumerates the options for an instance in an acceleration structure.</summary>
 	[Flags, iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	public enum MTLAccelerationStructureInstanceOptions : uint {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>Disables triangle culling for this instance.</summary>
 		DisableTriangleCulling = (1u << 0),
+		/// <summary>Triangles with a counter-clockwise winding are front-facing.</summary>
 		TriangleFrontFacingWindingCounterClockwise = (1u << 1),
+		/// <summary>Treats all geometry in this instance as opaque.</summary>
 		Opaque = (1u << 2),
+		/// <summary>Treats all geometry in this instance as non-opaque.</summary>
 		NonOpaque = (1u << 3),
 	}
 

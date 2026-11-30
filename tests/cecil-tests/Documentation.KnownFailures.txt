@@ -3538,8 +3538,6 @@ F:IdentityLookup.ILMessageFilterSubAction.TransactionalPublicServices
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalReminders
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalRewards
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalWeather
-F:ImageCaptureCore.ICScannerColorDataFormatType.Chunky
-F:ImageCaptureCore.ICScannerColorDataFormatType.Planar
 F:ImageCaptureCore.ICScannerFeatureType.Boolean
 F:ImageCaptureCore.ICScannerFeatureType.Enumeration
 F:ImageCaptureCore.ICScannerFeatureType.Range
@@ -55926,7 +55924,6 @@ T:ImageCaptureCore.ICDeviceBrowser
 T:ImageCaptureCore.ICDeviceCapabilities
 T:ImageCaptureCore.ICDeviceLocationDescriptions
 T:ImageCaptureCore.ICScannerBandData
-T:ImageCaptureCore.ICScannerColorDataFormatType
 T:ImageCaptureCore.ICScannerDevice
 T:ImageCaptureCore.ICScannerFeature
 T:ImageCaptureCore.ICScannerFeatureBoolean

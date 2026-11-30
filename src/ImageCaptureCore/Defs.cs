@@ -252,9 +252,12 @@ namespace ImageCaptureCore {
 		Bits16 = 16,
 	}
 
+	/// <summary>Enumerates how the channels of multi-channel scan data are transferred.</summary>
 	[Native]
 	public enum ICScannerColorDataFormatType : ulong {
+		/// <summary>The data from all channels is interleaved.</summary>
 		Chunky = 0,
+		/// <summary>Each channel is transferred one after the other.</summary>
 		Planar = 1,
 	}
 

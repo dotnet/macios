@@ -52,9 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSViewExclusiveGestureBehavior.Exclusive
-F:AppKit.NSViewExclusiveGestureBehavior.Inherit
-F:AppKit.NSViewExclusiveGestureBehavior.NotExclusive
 F:AppKit.NSViewLayoutRegionAdaptivityAxis.Horizontal
 F:AppKit.NSViewLayoutRegionAdaptivityAxis.None
 F:AppKit.NSViewLayoutRegionAdaptivityAxis.Vertical
@@ -53521,7 +53518,6 @@ T:AppKit.NSViewController
 T:AppKit.NSViewCornerConfiguration
 T:AppKit.NSViewCornerRadii
 T:AppKit.NSViewCornerRadius
-T:AppKit.NSViewExclusiveGestureBehavior
 T:AppKit.NSViewLayoutRegion
 T:AppKit.NSViewLayoutRegionAdaptivityAxis
 T:AppKit.NSVisualEffectView

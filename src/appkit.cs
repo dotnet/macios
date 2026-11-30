@@ -20240,11 +20240,15 @@ namespace AppKit {
 		NSTextSelectionManager TextSelectionManager { get; set; }
 	}
 
+	/// <summary>Enumerates how a view's gestures interact with gestures of other views.</summary>
 	[Mac (27, 0), NoMacCatalyst]
 	[Native]
 	public enum NSViewExclusiveGestureBehavior : long {
+		/// <summary>The view uses the behavior of its parent.</summary>
 		Inherit = 0,
+		/// <summary>The view's gestures take priority and block gestures of other views.</summary>
 		Exclusive = 1,
+		/// <summary>The view's gestures can be recognized together with gestures of other views.</summary>
 		NotExclusive = 2,
 	}
 

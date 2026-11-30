@@ -134,31 +134,41 @@ namespace CoreMedia {
 		P22,
 	}
 
+	/// <summary>Enumerates the transfer functions of video.</summary>
 	enum CMFormatDescriptionTransferFunction {
+		/// <summary>The ITU-R BT.709-2 transfer function.</summary>
 		[Field ("kCMFormatDescriptionTransferFunction_ITU_R_709_2")]
 		ITU_R_709_2,
 
+		/// <summary>The SMPTE 240M-1995 transfer function.</summary>
 		[Field ("kCMFormatDescriptionTransferFunction_SMPTE_240M_1995")]
 		SMPTE_240M_1995,
 
+		/// <summary>Use the gamma value specified separately.</summary>
 		[Field ("kCMFormatDescriptionTransferFunction_UseGamma")]
 		UseGamma,
 
+		/// <summary>The ITU-R BT.2020 transfer function.</summary>
 		[Field ("kCMFormatDescriptionTransferFunction_ITU_R_2020")]
 		ITU_R_2020,
 
+		/// <summary>The SMPTE ST 428-1 transfer function.</summary>
 		[Field ("kCMFormatDescriptionTransferFunction_SMPTE_ST_428_1")]
 		SMPTE_ST_428_1,
 
+		/// <summary>The SMPTE ST 2084 (Perceptual Quantizer, PQ) transfer function.</summary>
 		[Field ("kCMFormatDescriptionTransferFunction_SMPTE_ST_2084_PQ")]
 		SMPTE_ST_2084_PQ,
 
+		/// <summary>The ITU-R BT.2100 Hybrid Log-Gamma (HLG) transfer function.</summary>
 		[Field ("kCMFormatDescriptionTransferFunction_ITU_R_2100_HLG")]
 		ITU_R_2100_HLG,
 
+		/// <summary>A linear transfer function.</summary>
 		[Field ("kCMFormatDescriptionTransferFunction_Linear")]
 		Linear,
 
+		/// <summary>The sRGB transfer function.</summary>
 		[Field ("kCMFormatDescriptionTransferFunction_sRGB")]
 		SRGB,
 	}

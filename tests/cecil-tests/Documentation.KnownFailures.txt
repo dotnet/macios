@@ -1144,15 +1144,6 @@ F:CallKit.CXErrorCodeIncomingCallError.CallIsProtected
 F:CallKit.CXErrorCodeIncomingCallError.FilteredBySensitiveParticipants
 F:CallKit.CXErrorCodeIncomingCallError.FilteredDuringRestrictedSharingMode
 F:CallKit.CXErrorCodeRequestTransactionError.CallIsProtected
-F:CarPlay.CPChargingStationConnectionConnector.Ccs1
-F:CarPlay.CPChargingStationConnectionConnector.Ccs2
-F:CarPlay.CPChargingStationConnectionConnector.ChaDeMo
-F:CarPlay.CPChargingStationConnectionConnector.Gbtac
-F:CarPlay.CPChargingStationConnectionConnector.Gbtdc
-F:CarPlay.CPChargingStationConnectionConnector.J1772
-F:CarPlay.CPChargingStationConnectionConnector.Mennekes
-F:CarPlay.CPChargingStationConnectionConnector.NacsAC
-F:CarPlay.CPChargingStationConnectionConnector.NacsDC
 F:CarPlay.CPContentStyle.Dark
 F:CarPlay.CPContentStyle.Light
 F:CarPlay.CPImageOverlayAlignment.Center
@@ -54027,7 +54018,6 @@ T:CarPlay.CPAssistantCellConfiguration
 T:CarPlay.CPBarButtonHandler
 T:CarPlay.CPButton
 T:CarPlay.CPChargingStationConnection
-T:CarPlay.CPChargingStationConnectionConnector
 T:CarPlay.CPContact
 T:CarPlay.CPContactCallButton
 T:CarPlay.CPContactDirectionsButton

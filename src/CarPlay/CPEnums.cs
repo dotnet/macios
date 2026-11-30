@@ -79,17 +79,27 @@ namespace CarPlay {
 		Replay,
 	}
 
+	/// <summary>Enumerates the connector types of an electric vehicle charging station.</summary>
 	[NoTV, NoMac, NoMacCatalyst, iOS (27, 0)]
 	[Native]
 	public enum CPChargingStationConnectionConnector : long {
+		/// <summary>A Combined Charging System (CCS) Type 1 connector.</summary>
 		Ccs1,
+		/// <summary>A Combined Charging System (CCS) Type 2 connector.</summary>
 		Ccs2,
+		/// <summary>An SAE J1772 connector.</summary>
 		J1772,
+		/// <summary>A CHAdeMO connector.</summary>
 		ChaDeMo,
+		/// <summary>A Mennekes (IEC 62196 Type 2) connector.</summary>
 		Mennekes,
+		/// <summary>A GB/T DC (fast charging) connector.</summary>
 		Gbtdc,
+		/// <summary>A GB/T AC connector.</summary>
 		Gbtac,
+		/// <summary>A North American Charging Standard (NACS) DC connector.</summary>
 		NacsDC,
+		/// <summary>A North American Charging Standard (NACS) AC connector.</summary>
 		NacsAC,
 	}
 }

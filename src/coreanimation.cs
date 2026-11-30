@@ -1325,7 +1325,7 @@ namespace CoreAnimation {
 		Continuous,
 	}
 
-	/// <summary>Enumerates the options that control when a layer's contents are tone mapped.</summary>
+	/// <summary>Enumerates the options that control when the contents of a layer, or the drawables of a Metal layer, are tone mapped.</summary>
 	[Mac (15, 0), iOS (18, 0), TV (18, 0), MacCatalyst (18, 0)]
 	enum CAToneMapMode {
 		/// <summary>The system decides whether to tone map. This is the default.</summary>
@@ -3941,7 +3941,7 @@ namespace CoreAnimation {
 		bool Paused { [Bind ("isPaused")] get; set; }
 	}
 
-	/// <summary>Enumerates how much dynamic range a layer uses when it renders its colors and contents.</summary>
+	/// <summary>Enumerates the tone mapping modes for the colors and contents of a layer.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum CADynamicRange {
 		/// <summary>The system decides how much dynamic range to use.</summary>

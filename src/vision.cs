@@ -1165,10 +1165,13 @@ namespace Vision {
 		Gs1TypeC,
 	}
 
+	/// <summary>Enumerates how the height of a detected 3D human body is estimated.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum VNHumanBodyPose3DObservationHeightEstimation : long {
+		/// <summary>The height is a reference value that doesn't depend on the measured person.</summary>
 		Reference = 0,
+		/// <summary>The height is measured from the depth data of the image.</summary>
 		Measured,
 	}
 

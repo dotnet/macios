@@ -908,9 +908,6 @@ F:AVFoundation.AVVideoRange.PQ
 F:AVFoundation.AVVideoRange.Sdr
 F:AVFoundation.CMTagCollectionVideoOutputPreset.Monoscopic
 F:AVFoundation.CMTagCollectionVideoOutputPreset.Stereoscopic
-F:AVKit.AVCaptureEventPhase.Began
-F:AVKit.AVCaptureEventPhase.Cancelled
-F:AVKit.AVCaptureEventPhase.Ended
 F:AVKit.AVDisplayDynamicRange.Automatic
 F:AVKit.AVDisplayDynamicRange.ConstrainedHigh
 F:AVKit.AVDisplayDynamicRange.High
@@ -53431,7 +53428,6 @@ T:AVKit.AVCaptureDeviceDirectionCoordinatorChangeHandler
 T:AVKit.AVCaptureDeviceDirectionMap
 T:AVKit.AVCaptureEvent
 T:AVKit.AVCaptureEventInteraction
-T:AVKit.AVCaptureEventPhase
 T:AVKit.AVCaptureEventSound
 T:AVKit.AVCaptureView
 T:AVKit.AVCaptureViewControlsStyle

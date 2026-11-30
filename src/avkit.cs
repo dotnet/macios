@@ -1254,11 +1254,15 @@ namespace AVKit {
 		bool ShouldPlaySound { get; }
 	}
 
+	/// <summary>Enumerates the phases of a capture event.</summary>
 	[iOS (17, 2), NoMac, MacCatalyst (17, 2), NoTV]
 	[Native]
 	public enum AVCaptureEventPhase : ulong {
+		/// <summary>The event began.</summary>
 		Began,
+		/// <summary>The event ended.</summary>
 		Ended,
+		/// <summary>The event was cancelled.</summary>
 		Cancelled,
 	}
 

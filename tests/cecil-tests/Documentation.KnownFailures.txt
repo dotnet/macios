@@ -5146,11 +5146,6 @@ F:Security.TlsProtocolVersion.Tls12
 F:Security.TlsProtocolVersion.Tls13
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:SensorKit.SRErrorCode.DataInaccessible
-F:SensorKit.SRErrorCode.FetchRequestInvalid
-F:SensorKit.SRErrorCode.InvalidEntitlement
-F:SensorKit.SRErrorCode.NoAuthorization
-F:SensorKit.SRErrorCode.PromptDeclined
 F:SensorKit.SRFaceMetricsContext.DeviceUnlock
 F:SensorKit.SRFaceMetricsContext.MessagingAppUsage
 F:SensorKit.SRHeadphoneSettingsAdaptiveAudioStrength.High
@@ -57637,7 +57632,6 @@ T:SensorKit.SRDeviceUsageReport
 T:SensorKit.SRElectrocardiogramData
 T:SensorKit.SRElectrocardiogramSample
 T:SensorKit.SRElectrocardiogramSession
-T:SensorKit.SRErrorCode
 T:SensorKit.SRFaceMetrics
 T:SensorKit.SRFaceMetricsContext
 T:SensorKit.SRFaceMetricsExpression

@@ -214,16 +214,22 @@ namespace SensorKit {
 		SystemInitiated,
 	}
 
+	/// <summary>Enumerates the error codes reported by SensorKit.</summary>
 	[NoTV, NoMac]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	[ErrorDomain ("SRErrorDomain")]
 	enum SRErrorCode : long {
+		/// <summary>The app doesn't have the required entitlement.</summary>
 		InvalidEntitlement,
+		/// <summary>The user hasn't authorized access to the sensor.</summary>
 		NoAuthorization,
+		/// <summary>The data can't be accessed, for instance because the device is locked.</summary>
 		DataInaccessible,
+		/// <summary>The fetch request is invalid.</summary>
 		FetchRequestInvalid,
+		/// <summary>The user declined the authorization prompt.</summary>
 		PromptDeclined,
 	}
 

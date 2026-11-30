@@ -4258,7 +4258,6 @@ F:Metal.MTLFeatureSet.tvOS_GPUFamily1_v3
 F:Metal.MTLFeatureSet.tvOS_GPUFamily2_v2
 F:Metal.MTLFloatingPointConversionRoundingMode.ToNearestEven
 F:Metal.MTLFloatingPointConversionRoundingMode.TowardZero
-F:Metal.MTLFunctionLogType.Validation
 F:Metal.MTLFunctionOptions.CompileToBinary
 F:Metal.MTLFunctionOptions.FailOnBinaryArchiveMiss
 F:Metal.MTLFunctionOptions.None
@@ -56832,7 +56831,6 @@ T:Metal.MTLFloatingPointConversionRoundingMode
 T:Metal.MTLFunctionConstant
 T:Metal.MTLFunctionConstantValues
 T:Metal.MTLFunctionDescriptor
-T:Metal.MTLFunctionLogType
 T:Metal.MTLFunctionOptions
 T:Metal.MTLFunctionReflection
 T:Metal.MTLFunctionStitchingFunctionNode

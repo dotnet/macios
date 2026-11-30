@@ -2301,10 +2301,12 @@ namespace Metal {
 		Unsupported = 5,
 	}
 
+	/// <summary>Enumerates the types of messages that a Metal function can log.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum MTLFunctionLogType : ulong {
+		/// <summary>A message produced by shader validation.</summary>
 		Validation = 0,
 	}
 

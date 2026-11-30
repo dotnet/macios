@@ -4550,7 +4550,6 @@ F:PencilKit.PKToolPickerVisibility.Hidden
 F:PencilKit.PKToolPickerVisibility.Inactive
 F:PencilKit.PKToolPickerVisibility.Inherited
 F:PencilKit.PKToolPickerVisibility.Visible
-F:Phase.PhasePushStreamCompletionCallbackCondition.DataRendered
 F:Phase.PhaseRenderingState.Paused
 F:Phase.PhaseRenderingState.Started
 F:Phase.PhaseRenderingState.Stopped
@@ -56990,7 +56989,6 @@ T:Phase.PhaseObject
 T:Phase.PhaseOccluder
 T:Phase.PhasePullStreamNode
 T:Phase.PhasePullStreamNodeDefinition
-T:Phase.PhasePushStreamCompletionCallbackCondition
 T:Phase.PhasePushStreamNode
 T:Phase.PhasePushStreamNodeDefinition
 T:Phase.PhaseRandomNodeDefinition

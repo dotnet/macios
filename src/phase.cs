@@ -228,9 +228,11 @@ namespace Phase {
 		InterruptsAtLoop = 1uL << 3,
 	}
 
+	/// <summary>Enumerates when the completion callback of a push stream buffer is called.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhasePushStreamCompletionCallbackCondition : long {
+		/// <summary>When the data has been rendered.</summary>
 		DataRendered = 0,
 	}
 

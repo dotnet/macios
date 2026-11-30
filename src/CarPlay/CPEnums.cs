@@ -54,11 +54,15 @@ namespace CarPlay {
 		Vehicle = 5,
 	}
 
+	/// <summary>Enumerates how an overlay is aligned over an image.</summary>
 	[NoTV, NoMac, iOS (26, 4), MacCatalyst (26, 4)]
 	[Native]
 	public enum CPImageOverlayAlignment : long {
+		/// <summary>Aligned to the leading edge.</summary>
 		Leading,
+		/// <summary>Aligned to the center.</summary>
 		Center,
+		/// <summary>Aligned to the trailing edge.</summary>
 		Trailing,
 	}
 

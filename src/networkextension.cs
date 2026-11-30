@@ -267,28 +267,48 @@ namespace NetworkExtension {
 		Unknown = 4,
 	}
 
+	/// <summary>Enumerates the errors reported by a VPN connection.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (17, 0)]
 	[Native]
 	[ErrorDomain ("NEVPNConnectionErrorDomain")]
 	public enum NEVpnConnectionError : long {
+		/// <summary>The connection was terminated because the system slept for a long time.</summary>
 		Overslept = 1,
+		/// <summary>The connection couldn't be established because the system isn't connected to a network.</summary>
 		NoNetworkAvailable = 2,
+		/// <summary>The connection was terminated because the network conditions changed in a way that couldn't be recovered from.</summary>
 		UnrecoverableNetworkChange = 3,
+		/// <summary>The connection couldn't be established because the configuration is invalid.</summary>
 		ConfigurationFailed = 4,
+		/// <summary>The address of the VPN server couldn't be determined.</summary>
 		ServerAddressResolutionFailed = 5,
+		/// <summary>Network communication with the VPN server failed.</summary>
 		ServerNotResponding = 6,
+		/// <summary>The VPN server is no longer working.</summary>
 		ServerDead = 7,
+		/// <summary>The VPN server rejected the user credentials.</summary>
 		AuthenticationFailed = 8,
+		/// <summary>The client certificate is invalid.</summary>
 		ClientCertificateInvalid = 9,
+		/// <summary>The client certificate isn't valid yet.</summary>
 		ClientCertificateNotYetValid = 10,
+		/// <summary>The client certificate has expired.</summary>
 		ClientCertificateExpired = 11,
+		/// <summary>The VPN plug-in stopped unexpectedly.</summary>
 		PluginFailed = 12,
+		/// <summary>The VPN configuration couldn't be found.</summary>
 		ConfigurationNotFound = 13,
+		/// <summary>The VPN plug-in couldn't be found or needs to be updated.</summary>
 		PluginDisabled = 14,
+		/// <summary>The VPN protocol negotiation failed.</summary>
 		NegotiationFailed = 15,
+		/// <summary>The VPN server ended the connection.</summary>
 		ServerDisconnected = 16,
+		/// <summary>The server certificate is invalid.</summary>
 		ServerCertificateInvalid = 17,
+		/// <summary>The server certificate isn't valid yet.</summary>
 		ServerCertificateNotYetValid = 18,
+		/// <summary>The server certificate has expired.</summary>
 		ServerCertificateExpired = 19,
 	}
 

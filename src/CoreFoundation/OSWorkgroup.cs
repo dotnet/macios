@@ -26,7 +26,7 @@ namespace CoreFoundation {
 	/// <remarks>
 	/// The token must be disposed on the same thread that joined the workgroup.
 	/// Leaving a workgroup can't be done from the finalizer thread, so if the token is collected by the GC without being disposed,
-	/// a warning is logged and the thread stays in the workgroup.
+	/// a warning is logged, the thread stays in the workgroup, and the workgroup is leaked.
 	/// </remarks>
 	[SupportedOSPlatform ("ios")]
 	[SupportedOSPlatform ("maccatalyst")]
@@ -56,7 +56,8 @@ namespace CoreFoundation {
 				return;
 			Runtime.NSLog ("An OSWorkgroupJoinToken was collected by the GC without being disposed; the thread has not left the workgroup.");
 			Marshal.FreeHGlobal (token);
-			OSWorkgroup.os_release (workgroup);
+			// The retained workgroup reference is intentionally leaked: releasing the last external reference
+			// to a workgroup interval that's still started makes libdispatch abort the process.
 		}
 
 		internal static IntPtr Allocate () => Marshal.AllocHGlobal (TokenSize);

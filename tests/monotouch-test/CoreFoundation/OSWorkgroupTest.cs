@@ -14,6 +14,12 @@ namespace MonoTouchFixtures.CoreFoundation {
 		[DllImport ("/usr/lib/libSystem.dylib")]
 		static extern ulong mach_absolute_time ();
 
+		[DllImport ("/usr/lib/libSystem.dylib")]
+		static extern uint mach_task_self ();
+
+		[DllImport ("/usr/lib/libSystem.dylib")]
+		static extern int mach_port_deallocate (uint task, uint name);
+
 		[SetUp]
 		public void SetUp ()
 		{
@@ -113,14 +119,24 @@ namespace MonoTouchFixtures.CoreFoundation {
 		public void MachPort ()
 		{
 			using var wg = global::AudioToolbox.AudioWorkInterval.Create ("monotouch-test-port");
-			Assert.That (wg.TryCopyPort (out var port), Is.True, "TryCopyPort");
-			Assert.That (port, Is.Not.EqualTo (0u), "port");
-			Assert.That (wg.TryCopyPort (out var port2, out var error), Is.True, "TryCopyPort error");
-			Assert.That (error, Is.EqualTo (0), "error");
-			Assert.That (port2, Is.Not.EqualTo (0u), "port2");
+			uint port = 0;
+			uint port2 = 0;
+			try {
+				Assert.That (wg.TryCopyPort (out port), Is.True, "TryCopyPort");
+				Assert.That (port, Is.Not.EqualTo (0u), "port");
+				Assert.That (wg.TryCopyPort (out port2, out var error), Is.True, "TryCopyPort error");
+				Assert.That (error, Is.EqualTo (0), "error");
+				Assert.That (port2, Is.Not.EqualTo (0u), "port2");
 
-			using var fromPort = OSWorkgroup.Create ("monotouch-test-from-port", port);
-			Assert.That (fromPort, Is.Not.Null, "Create from port");
+				using var fromPort = OSWorkgroup.Create ("monotouch-test-from-port", port);
+				Assert.That (fromPort, Is.Not.Null, "Create from port");
+			} finally {
+				// Each successful TryCopyPort returns a send right the caller owns.
+				if (port != 0)
+					mach_port_deallocate (mach_task_self (), port);
+				if (port2 != 0)
+					mach_port_deallocate (mach_task_self (), port2);
+			}
 		}
 #endif
 	}

@@ -1287,10 +1287,6 @@ F:CoreImage.CIRawDecoderVersion.Version9Dng
 F:CoreImage.CIRawDecoderVersion.VersionNone
 F:CoreLocation.CLError.HistoricalLocationError
 F:CoreLocation.CLError.PromptDeclined
-F:CoreLocation.CLMonitoringState.Satisfied
-F:CoreLocation.CLMonitoringState.Unknown
-F:CoreLocation.CLMonitoringState.Unmonitored
-F:CoreLocation.CLMonitoringState.Unsatisfied
 F:CoreLocation.CLServiceSessionAuthorizationRequirement.Always
 F:CoreLocation.CLServiceSessionAuthorizationRequirement.None
 F:CoreLocation.CLServiceSessionAuthorizationRequirement.WhenInUse
@@ -53880,7 +53876,6 @@ T:CoreLocation.CLMonitor
 T:CoreLocation.CLMonitorConfiguration
 T:CoreLocation.CLMonitoringEvent
 T:CoreLocation.CLMonitoringRecord
-T:CoreLocation.CLMonitoringState
 T:CoreLocation.CLServiceSession
 T:CoreLocation.CLServiceSessionAuthorizationRequirement
 T:CoreLocation.CLServiceSessionCreateHandler

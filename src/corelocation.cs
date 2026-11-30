@@ -73,12 +73,17 @@ namespace CoreLocation {
 		UnsupportedPlatform = 4,
 	}
 
+	/// <summary>Enumerates the states of a condition that is being monitored.</summary>
 	[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
 	[Native]
 	public enum CLMonitoringState : ulong {
+		/// <summary>The state of the condition isn't known.</summary>
 		Unknown,
+		/// <summary>The condition is satisfied.</summary>
 		Satisfied,
+		/// <summary>The condition isn't satisfied.</summary>
 		Unsatisfied,
+		/// <summary>The condition isn't being monitored.</summary>
 		[Mac (14, 2), iOS (17, 2), MacCatalyst (17, 2), NoTV]
 		Unmonitored,
 	}

@@ -5019,9 +5019,6 @@ F:NetworkExtension.NEHotspotConfigurationError.UserUnauthorized
 F:NetworkExtension.NEProviderStopReason.AppUpdate
 F:NetworkExtension.NEProviderStopReason.InternalError
 F:NetworkExtension.NEProviderStopReason.Sleep
-F:NetworkExtension.NETrafficDirection.Any
-F:NetworkExtension.NETrafficDirection.Inbound
-F:NetworkExtension.NETrafficDirection.Outbound
 F:NetworkExtension.NETunnelProviderRoutingMethod.NetworkRule
 F:NetworkExtension.NEUrlFilterVerdict.Allow
 F:NetworkExtension.NEUrlFilterVerdict.Deny
@@ -56764,7 +56761,6 @@ T:NetworkExtension.NEPrivateLteNetwork
 T:NetworkExtension.NERelay
 T:NetworkExtension.NERelayManager
 T:NetworkExtension.NERelayManagerGetLastClientErrorsCallback
-T:NetworkExtension.NETrafficDirection
 T:NetworkExtension.NETransparentProxyManager
 T:NetworkExtension.NETransparentProxyNetworkSettings
 T:NetworkExtension.NETransparentProxyProvider

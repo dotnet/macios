@@ -171,12 +171,16 @@ namespace NetworkExtension {
 		Inspector = 2,
 	}
 
+	/// <summary>Enumerates the directions of network traffic.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NETrafficDirection : long {
+		/// <summary>Any direction.</summary>
 		Any = 0,
+		/// <summary>Inbound traffic.</summary>
 		Inbound = 1,
+		/// <summary>Outbound traffic.</summary>
 		Outbound = 2,
 	}
 

@@ -618,9 +618,11 @@ namespace Vision {
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to calculate image aesthetics scores.</summary>
 	[Native]
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum VNCalculateImageAestheticsScoresRequestRevision : ulong {
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 

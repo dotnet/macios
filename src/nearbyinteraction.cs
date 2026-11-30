@@ -206,17 +206,22 @@ namespace NearbyInteraction {
 		NativeHandle Constructor (NSUuid bluetoothIdentifier, [NullAllowed] NSUuid previousBluetoothIdentifier);
 	}
 
+	/// <summary>Enumerates the reasons why the algorithm hasn't converged.</summary>
 	[iOS (16, 0), NoMac, NoTV, MacCatalyst (16, 0)]
 	public enum NIAlgorithmConvergenceStatusReason {
+		/// <summary>The device needs to be moved more horizontally.</summary>
 		[Field ("NIAlgorithmConvergenceStatusReasonInsufficientHorizontalSweep")]
 		InsufficientHorizontalSweep,
 
+		/// <summary>The device needs to be moved more vertically.</summary>
 		[Field ("NIAlgorithmConvergenceStatusReasonInsufficientVerticalSweep")]
 		InsufficientVerticalSweep,
 
+		/// <summary>The device needs to be moved more.</summary>
 		[Field ("NIAlgorithmConvergenceStatusReasonInsufficientMovement")]
 		InsufficientMovement,
 
+		/// <summary>There isn't enough light.</summary>
 		[Field ("NIAlgorithmConvergenceStatusReasonInsufficientLighting")]
 		InsufficientLighting,
 	}

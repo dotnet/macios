@@ -5417,6 +5417,7 @@ namespace UIKit {
 
 	}
 
+	/// <summary>Enumerates the reasons the text changed while Writing Tools is active.</summary>
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
 	[Native]
 #if MONOMAC

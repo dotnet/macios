@@ -882,8 +882,6 @@ F:AVFoundation.AVMetadataObjectType.HumanFullBody
 F:AVFoundation.AVMetadataObjectType.MicroPdf417Code
 F:AVFoundation.AVMetadataObjectType.MicroQRCode
 F:AVFoundation.AVMetadataObjectType.SalientObject
-F:AVFoundation.AVPlayerLooperItemOrdering.FollowExistingItems
-F:AVFoundation.AVPlayerLooperItemOrdering.PrecedeExistingItems
 F:AVFoundation.AVPlayerNetworkResourcePriority.Default
 F:AVFoundation.AVPlayerNetworkResourcePriority.High
 F:AVFoundation.AVPlayerNetworkResourcePriority.Low
@@ -54085,7 +54083,6 @@ T:AVFoundation.AVPlayerItemVideoOutput
 T:AVFoundation.AVPlayerItemVideoOutputSettings
 T:AVFoundation.AVPlayerLayer
 T:AVFoundation.AVPlayerLooper
-T:AVFoundation.AVPlayerLooperItemOrdering
 T:AVFoundation.AVPlayerMediaSelectionCriteria
 T:AVFoundation.AVPlayerNetworkResourcePriority
 T:AVFoundation.AVPlayerPlaybackCoordinator

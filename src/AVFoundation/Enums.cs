@@ -2527,10 +2527,13 @@ namespace AVFoundation {
 		NotReadyWaitingForProcessing = 4,
 	}
 
+	/// <summary>Enumerates where a looped item is placed relative to the existing items in the queue.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum AVPlayerLooperItemOrdering : long {
+		/// <summary>Before the existing items.</summary>
 		PrecedeExistingItems = 0,
+		/// <summary>After the existing items.</summary>
 		FollowExistingItems = 1,
 	}
 

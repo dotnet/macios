@@ -60,8 +60,6 @@ F:ARKit.ARErrorCode.InvalidCollaborationData
 F:ARKit.ARErrorCode.LocationUnauthorized
 F:ARKit.ARErrorCode.MicrophoneUnauthorized
 F:ARKit.ARErrorCode.RequestFailed
-F:ARKit.ARPlaneClassification.Door
-F:ARKit.ARPlaneClassification.Window
 F:ARKit.ARRaycastTarget.EstimatedPlane
 F:ARKit.ARRaycastTarget.ExistingPlaneGeometry
 F:ARKit.ARRaycastTarget.ExistingPlaneInfinite
@@ -52901,7 +52899,6 @@ T:ARKit.ARMatteGenerator
 T:ARKit.ARMeshAnchor
 T:ARKit.ARMeshGeometry
 T:ARKit.ARParticipantAnchor
-T:ARKit.ARPlaneClassification
 T:ARKit.ARPlaneClassificationStatus
 T:ARKit.ARPlaneExtent
 T:ARKit.ARPositionalTrackingConfiguration

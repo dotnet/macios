@@ -208,22 +208,25 @@ namespace ARKit {
 		Known,
 	}
 
+	/// <summary>Enumerates the classifications of a detected plane.</summary>
 	[NoTV, NoMac]
 	[Native]
 	public enum ARPlaneClassification : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The plane isn't classified.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A wall.</summary>
 		Wall,
-		/// <summary>To be added.</summary>
+		/// <summary>A floor.</summary>
 		Floor,
-		/// <summary>To be added.</summary>
+		/// <summary>A ceiling.</summary>
 		Ceiling,
-		/// <summary>To be added.</summary>
+		/// <summary>A table.</summary>
 		Table,
-		/// <summary>To be added.</summary>
+		/// <summary>A seat.</summary>
 		Seat,
+		/// <summary>A window.</summary>
 		Window,
+		/// <summary>A door.</summary>
 		Door,
 	}
 

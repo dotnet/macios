@@ -2865,23 +2865,38 @@ namespace VideoToolbox {
 
 	interface IVTFrameProcessorConfiguration { }
 
+	/// <summary>Enumerates the errors of a frame processor.</summary>
 	[MacCatalyst (18, 4), TV (26, 0), iOS (26, 0), Mac (15, 4)]
 	[ErrorDomain ("VTFrameProcessorErrorDomain")] // this field is only available in Mac Catalyst for Mac Catalyst 26+
 	[Native]
 	public enum VTFrameProcessorError : long {
+		/// <summary>An unknown error occurred.</summary>
 		UnknownError = -19730,
+		/// <summary>The resolution isn't supported.</summary>
 		UnsupportedResolution = -19731,
+		/// <summary>The session hasn't been started.</summary>
 		SessionNotStarted = -19732,
+		/// <summary>The session is already active.</summary>
 		SessionAlreadyActive = -19733,
+		/// <summary>A fatal error occurred.</summary>
 		FatalError = -19734,
+		/// <summary>An error occurred in the session.</summary>
 		SessionLevelError = -19735,
+		/// <summary>Initialization failed.</summary>
 		InitializationFailed = -19736,
+		/// <summary>The input isn't supported.</summary>
 		UnsupportedInput = -19737,
+		/// <summary>Memory allocation failed.</summary>
 		MemoryAllocationFailure = -19738,
+		/// <summary>The revision isn't supported.</summary>
 		RevisionNotSupported = -19739,
+		/// <summary>An error occurred while processing a frame.</summary>
 		ProcessingError = -19740,
+		/// <summary>A parameter is invalid.</summary>
 		InvalidParameterError = -19741,
+		/// <summary>The frame timing is invalid.</summary>
 		InvalidFrameTiming = -19742,
+		/// <summary>Downloading an asset failed.</summary>
 		AssetDownloadFailed = -19743,
 	}
 

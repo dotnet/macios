@@ -6030,8 +6030,6 @@ F:TVServices.TVTopShelfItemImageTraits.Scale2x
 F:TVServices.TVTopShelfSectionedItemImageShape.Hdtv
 F:TVServices.TVTopShelfSectionedItemImageShape.Poster
 F:TVServices.TVTopShelfSectionedItemImageShape.Square
-F:UIKit.NSTextSelectionAffinity.Downstream
-F:UIKit.NSTextSelectionAffinity.Upstream
 F:UIKit.NSTextSelectionGranularity.Character
 F:UIKit.NSTextSelectionGranularity.Line
 F:UIKit.NSTextSelectionGranularity.Paragraph
@@ -58542,7 +58540,6 @@ T:UIKit.NSTextListElement
 T:UIKit.NSTextParagraph
 T:UIKit.NSTextRange
 T:UIKit.NSTextSelection
-T:UIKit.NSTextSelectionAffinity
 T:UIKit.NSTextSelectionDataSourceEnumerateCaretOffsetsDelegate
 T:UIKit.NSTextSelectionDataSourceEnumerateContainerBoundariesDelegate
 T:UIKit.NSTextSelectionDataSourceEnumerateSubstringsDelegate

@@ -4413,10 +4413,13 @@ namespace UIKit {
 		Sentence,
 	}
 
+	/// <summary>Enumerates the affinities of a text selection at a line boundary.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSTextSelectionAffinity : long {
+		/// <summary>The selection is associated with the text before the boundary.</summary>
 		Upstream = 0,
+		/// <summary>The selection is associated with the text after the boundary.</summary>
 		Downstream = 1,
 	}
 

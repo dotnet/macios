@@ -3180,7 +3180,6 @@ F:HealthKit.HKCategoryTypeIdentifier.ToothbrushingEvent
 F:HealthKit.HKCategoryTypeIdentifier.VaginalDryness
 F:HealthKit.HKCategoryTypeIdentifier.Vomiting
 F:HealthKit.HKCategoryTypeIdentifier.Wheezing
-F:HealthKit.HKCategoryValueAudioExposureEvent.LoudEnvironment
 F:HealthKit.HKCategoryValueContraceptive.Implant
 F:HealthKit.HKCategoryValueContraceptive.Injection
 F:HealthKit.HKCategoryValueContraceptive.IntrauterineDevice
@@ -55918,7 +55917,6 @@ T:HealthKit.HKAudiogramSampleType
 T:HealthKit.HKAudiogramSensitivityPoint
 T:HealthKit.HKAudiogramSensitivityPointClampingRange
 T:HealthKit.HKAudiogramSensitivityTest
-T:HealthKit.HKCategoryValueAudioExposureEvent
 T:HealthKit.HKCategoryValueContraceptive
 T:HealthKit.HKCategoryValueEnvironmentalAudioExposureEvent
 T:HealthKit.HKCategoryValueHeadphoneAudioExposureEvent

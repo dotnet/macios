@@ -562,9 +562,11 @@ namespace HealthKit {
 		Idle,
 	}
 
+	/// <summary>Enumerates the types of audio exposure events.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKCategoryValueAudioExposureEvent : long {
+		/// <summary>The user was in a loud environment.</summary>
 		LoudEnvironment = 1,
 	}
 

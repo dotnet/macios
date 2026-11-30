@@ -795,8 +795,6 @@ F:AVFoundation.AVAssetExportSessionPreset.MvHevc1440x1440
 F:AVFoundation.AVAssetExportSessionPreset.MvHevc4320x4320
 F:AVFoundation.AVAssetExportSessionPreset.MvHevc7680x7680
 F:AVFoundation.AVAssetExportSessionPreset.MvHevc960x960
-F:AVFoundation.AVAssetSegmentType.Initialization
-F:AVFoundation.AVAssetSegmentType.Separable
 F:AVFoundation.AVAssetTrackGroupOutputHandling.DefaultPolicy
 F:AVFoundation.AVAssetTrackGroupOutputHandling.None
 F:AVFoundation.AVAssetTrackGroupOutputHandling.PreserveAlternateTracks
@@ -54115,7 +54113,6 @@ T:AVFoundation.AVAssetResourceRenewalRequest
 T:AVFoundation.AVAssetSegmentReport
 T:AVFoundation.AVAssetSegmentReportSampleInformation
 T:AVFoundation.AVAssetSegmentTrackReport
-T:AVFoundation.AVAssetSegmentType
 T:AVFoundation.AVAssetTrack
 T:AVFoundation.AVAssetTrackGroup
 T:AVFoundation.AVAssetTrackGroupOutputHandling

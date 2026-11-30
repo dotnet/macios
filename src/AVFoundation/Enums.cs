@@ -1884,12 +1884,15 @@ namespace AVFoundation {
 		Bypass = 1,
 	}
 
+	/// <summary>Enumerates the types of segment data produced by an asset writer.</summary>
 	[TV (14, 0)]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum AVAssetSegmentType : long {
+		/// <summary>The segment is an initialization segment.</summary>
 		Initialization = 1,
+		/// <summary>The segment is a separable segment (a media segment).</summary>
 		Separable = 2,
 	}
 

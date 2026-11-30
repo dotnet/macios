@@ -6070,11 +6070,6 @@ F:UIKit.UILayoutPriority.DragThatCanResizeScene
 F:UIKit.UILayoutPriority.SceneSizeStayPut
 F:UIKit.UIModalPresentationStyle.Automatic
 F:UIKit.UINavigationItemLargeTitleDisplayMode.Inline
-F:UIKit.UIPageControlDirection.BottomToTop
-F:UIKit.UIPageControlDirection.LeftToRight
-F:UIKit.UIPageControlDirection.Natural
-F:UIKit.UIPageControlDirection.RightToLeft
-F:UIKit.UIPageControlDirection.TopToBottom
 F:UIKit.UIPageControlInteractionState.Continuous
 F:UIKit.UIPageControlInteractionState.Discrete
 F:UIKit.UIPageControlInteractionState.None
@@ -58210,7 +58205,6 @@ T:UIKit.UIOpenUrlContext
 T:UIKit.UIOverlayArrangement
 T:UIKit.UIOverlayArrangementViewProperties
 T:UIKit.UIPageControl
-T:UIKit.UIPageControlDirection
 T:UIKit.UIPageControlInteractionState
 T:UIKit.UIPageControlProgress
 T:UIKit.UIPageControlTimerProgress

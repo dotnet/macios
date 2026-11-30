@@ -4252,13 +4252,19 @@ namespace UIKit {
 		Large = 3,
 	}
 
+	/// <summary>Enumerates the directions in which a page control shows its pages.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UIPageControlDirection : long {
+		/// <summary>The direction follows the layout direction of the user interface.</summary>
 		Natural = 0,
+		/// <summary>The pages are shown from left to right.</summary>
 		LeftToRight = 1,
+		/// <summary>The pages are shown from right to left.</summary>
 		RightToLeft = 2,
+		/// <summary>The pages are shown from top to bottom.</summary>
 		TopToBottom = 3,
+		/// <summary>The pages are shown from bottom to top.</summary>
 		BottomToTop = 4,
 	}
 

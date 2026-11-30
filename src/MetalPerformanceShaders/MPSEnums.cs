@@ -404,29 +404,34 @@ namespace MetalPerformanceShaders {
 		PackedOriginDirection = 3,
 	}
 
+	/// <summary>Enumerates the data an intersection test returns for each intersection.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSIntersectionDataType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The distance to the intersection.</summary>
 		Distance = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The distance and the index of the primitive.</summary>
 		PrimitiveIndex = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The distance, the primitive index and the barycentric coordinates.</summary>
 		PrimitiveIndexCoordinates = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The distance, the primitive index and the instance index.</summary>
 		PrimitiveIndexInstanceIndex = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The distance, the primitive index, the instance index and the barycentric coordinates.</summary>
 		PrimitiveIndexInstanceIndexCoordinates = 4,
 
+		/// <summary>The distance, the primitive index and the buffer index.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		PrimitiveIndexBufferIndex = 5,
 
+		/// <summary>The distance, the primitive index, the buffer index and the barycentric coordinates.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		PrimitiveIndexBufferIndexCoordinates = 6,
 
+		/// <summary>The distance, the primitive index, the buffer index and the instance index.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		PrimitiveIndexBufferIndexInstanceIndex = 7,
 
+		/// <summary>The distance, the primitive index, the buffer index, the instance index and the barycentric coordinates.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		PrimitiveIndexBufferIndexInstanceIndexCoordinates = 8,
 	}

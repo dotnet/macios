@@ -2530,10 +2530,13 @@ namespace Metal {
 		Finished = 3,
 	}
 
+	/// <summary>Enumerates the types of counter heaps.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTL4CounterHeapType : long {
+		/// <summary>The heap type is invalid.</summary>
 		Invalid,
+		/// <summary>The heap stores GPU timestamps.</summary>
 		Timestamp,
 	}
 

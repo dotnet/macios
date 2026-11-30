@@ -2662,13 +2662,19 @@ namespace AVFoundation {
 		Shadow,
 	}
 
+	/// <summary>Enumerates the states of an external sync device.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum AVExternalSyncDeviceStatus : long {
+		/// <summary>The device isn't available.</summary>
 		Unavailable = 0,
+		/// <summary>The device is ready.</summary>
 		Ready = 1,
+		/// <summary>The device is calibrating.</summary>
 		Calibrating = 2,
+		/// <summary>The device is synchronized to the external signal.</summary>
 		ActiveSync = 3,
+		/// <summary>The device is free-running without synchronization to the external signal.</summary>
 		FreeRunSync = 4,
 	}
 

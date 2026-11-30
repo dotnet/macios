@@ -852,11 +852,6 @@ F:AVFoundation.AVError.SegmentStartedWithNonSyncSample
 F:AVFoundation.AVError.SessionHardwareCostOverage
 F:AVFoundation.AVError.ToneMappingFailed
 F:AVFoundation.AVError.UnsupportedDeviceActiveFormat
-F:AVFoundation.AVExternalSyncDeviceStatus.ActiveSync
-F:AVFoundation.AVExternalSyncDeviceStatus.Calibrating
-F:AVFoundation.AVExternalSyncDeviceStatus.FreeRunSync
-F:AVFoundation.AVExternalSyncDeviceStatus.Ready
-F:AVFoundation.AVExternalSyncDeviceStatus.Unavailable
 F:AVFoundation.AVFileTypeProfile.Mpeg4AppleHls
 F:AVFoundation.AVFileTypeProfile.Mpeg4CmafCompliant
 F:AVFoundation.AVFileTypeProfile.None
@@ -54035,7 +54030,6 @@ T:AVFoundation.AVExternalStorageDeviceDiscoverySession
 T:AVFoundation.AVExternalStorageDeviceRequestAccessCallback
 T:AVFoundation.AVExternalSyncDevice
 T:AVFoundation.AVExternalSyncDeviceDiscoverySession
-T:AVFoundation.AVExternalSyncDeviceStatus
 T:AVFoundation.AVFileTypeProfile
 T:AVFoundation.AVFragmentedAsset
 T:AVFoundation.AVFragmentedAsset_AVFragmentedAssetTrackInspection

@@ -2515,13 +2515,6 @@ F:CryptoTokenKit.TKTokenOperation.None
 F:CryptoTokenKit.TKTokenOperation.PerformKeyExchange
 F:CryptoTokenKit.TKTokenOperation.ReadData
 F:CryptoTokenKit.TKTokenOperation.SignData
-F:DeviceDiscoveryExtension.DDDeviceCategory.AccessorySetup
-F:DeviceDiscoveryExtension.DDDeviceCategory.DesktopComputer
-F:DeviceDiscoveryExtension.DDDeviceCategory.HiFiSpeaker
-F:DeviceDiscoveryExtension.DDDeviceCategory.HiFiSpeakerMultiple
-F:DeviceDiscoveryExtension.DDDeviceCategory.LaptopComputer
-F:DeviceDiscoveryExtension.DDDeviceCategory.Tv
-F:DeviceDiscoveryExtension.DDDeviceCategory.TvWithMediaBox
 F:DeviceDiscoveryExtension.DDDeviceMediaPlaybackState.NoContent
 F:DeviceDiscoveryExtension.DDDeviceMediaPlaybackState.Paused
 F:DeviceDiscoveryExtension.DDDeviceMediaPlaybackState.Playing
@@ -54485,7 +54478,6 @@ T:DataDetection.DDMatchPostalAddress
 T:DataDetection.DDMatchShipmentTrackingNumber
 T:DeviceCheck.DCAppAttestService
 T:DeviceDiscoveryExtension.DDDevice
-T:DeviceDiscoveryExtension.DDDeviceCategory
 T:DeviceDiscoveryExtension.DDDeviceEvent
 T:DeviceDiscoveryExtension.DDDeviceMediaPlaybackState
 T:DeviceDiscoveryExtension.DDDeviceProtocol

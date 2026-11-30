@@ -17,15 +17,23 @@ namespace DeviceDiscoveryExtension {
 		Dial = 1,
 	}
 
+	/// <summary>Enumerates the categories of a device.</summary>
 	[Mac (15, 0), iOS (16, 0), MacCatalyst (18, 0), NoTV]
 	[Native]
 	public enum DDDeviceCategory : long {
+		/// <summary>A hi-fi speaker.</summary>
 		HiFiSpeaker = 0,
+		/// <summary>Multiple hi-fi speakers.</summary>
 		HiFiSpeakerMultiple = 1,
+		/// <summary>A TV with a media box.</summary>
 		TvWithMediaBox = 2,
+		/// <summary>A TV.</summary>
 		Tv = 3,
+		/// <summary>A laptop computer.</summary>
 		LaptopComputer = 4,
+		/// <summary>A desktop computer.</summary>
 		DesktopComputer = 5,
+		/// <summary>A device set up with AccessorySetupKit.</summary>
 		[iOS (18, 0)]
 		AccessorySetup = 6,
 	}

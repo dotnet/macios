@@ -3162,10 +3162,13 @@ namespace VideoToolbox {
 		Revision1 = 1,
 	}
 
+	/// <summary>Enumerates the order in which frames are submitted for optical flow.</summary>
 	[MacCatalyst (18, 4), NoTV, iOS (26, 0), Mac (15, 4)]
 	[Native]
 	public enum VTOpticalFlowParametersSubmissionMode : long {
+		/// <summary>Frames are submitted in any order.</summary>
 		Random = 1,
+		/// <summary>Frames are submitted in sequential order.</summary>
 		Sequential = 2,
 	}
 

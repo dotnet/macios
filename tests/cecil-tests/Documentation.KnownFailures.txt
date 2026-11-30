@@ -6275,8 +6275,6 @@ F:VideoToolbox.VTDecodeFrameFlags.None
 F:VideoToolbox.VTDecodeInfoFlags.FrameInterrupted
 F:VideoToolbox.VTDecodeInfoFlags.None
 F:VideoToolbox.VTDecodeInfoFlags.SkippedLeadingFrameDropped
-F:VideoToolbox.VTOpticalFlowParametersSubmissionMode.Random
-F:VideoToolbox.VTOpticalFlowParametersSubmissionMode.Sequential
 F:VideoToolbox.VTProjectionKind.AppleImmersiveVideo
 F:VideoToolbox.VTProjectionKind.Equirectangular
 F:VideoToolbox.VTProjectionKind.HalfEquirectangular
@@ -58270,7 +58268,6 @@ T:VideoToolbox.VTMotionEstimationSessionCreationOption
 T:VideoToolbox.VTMotionEstimationSessionCreationOptionKey
 T:VideoToolbox.VTOpticalFlowConfiguration
 T:VideoToolbox.VTOpticalFlowParameters
-T:VideoToolbox.VTOpticalFlowParametersSubmissionMode
 T:VideoToolbox.VTPixelRotationProperties
 T:VideoToolbox.VTPixelRotationPropertyKeys
 T:VideoToolbox.VTPixelRotationSession

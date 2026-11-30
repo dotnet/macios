@@ -69,25 +69,41 @@ namespace CoreMidi {
 		Protocol_2_0 = 2,
 	}
 
+	/// <summary>Enumerates the status values of MIDI channel voice messages.</summary>
 	[iOS (14, 0), TV (15, 0)]
 	[MacCatalyst (14, 0)]
 	[NativeName ("MIDICVStatus")]
 	public enum MidiCVStatus : uint {
+		/// <summary>A registered parameter number controller message.</summary>
 		RegisteredPnc = 0,
+		/// <summary>An assignable parameter number controller message.</summary>
 		AssignablePnc = 1,
+		/// <summary>A registered per-note controller message.</summary>
 		RegisteredControl = 2,
+		/// <summary>An assignable per-note controller message.</summary>
 		AssignableControl = 3,
+		/// <summary>A relative registered parameter number controller message.</summary>
 		RelRegisteredControl = 4,
+		/// <summary>A relative assignable parameter number controller message.</summary>
 		RelAssignableControl = 5,
+		/// <summary>A per-note pitch bend message.</summary>
 		PerNotePitchBend = 6,
 		// 7 is not present in the headers..
+		/// <summary>A note off message.</summary>
 		NoteOff = 8,
+		/// <summary>A note on message.</summary>
 		NoteOn = 9,
+		/// <summary>A polyphonic key pressure message.</summary>
 		PolyPressure = 10,
+		/// <summary>A control change message.</summary>
 		ControlChange = 11,
+		/// <summary>A program change message.</summary>
 		ProgramChange = 12,
+		/// <summary>A channel pressure message.</summary>
 		ChannelPressure = 13,
+		/// <summary>A pitch bend message.</summary>
 		PitchBend = 14,
+		/// <summary>A per-note management message.</summary>
 		PerNoteMgmt = 15,
 	}
 

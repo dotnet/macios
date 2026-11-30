@@ -1495,15 +1495,23 @@ namespace CoreMotion {
 		Submerged,
 	}
 
+	/// <summary>Enumerates the depth states of a device that's submerged in water.</summary>
 	[iOS (16, 0), NoMacCatalyst, NoTV]
 	[Native]
 	public enum CMWaterSubmersionDepthState : long {
+		/// <summary>The depth state is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The device isn't submerged.</summary>
 		NotSubmerged = 100,
+		/// <summary>The device is submerged at a shallow depth.</summary>
 		SubmergedShallow = 200,
+		/// <summary>The device is submerged at a deeper depth.</summary>
 		SubmergedDeep = 300,
+		/// <summary>The device is approaching its maximum depth.</summary>
 		ApproachingMaxDepth = 400,
+		/// <summary>The device is past its maximum depth.</summary>
 		PastMaxDepth = 500,
+		/// <summary>The depth sensor reported an error.</summary>
 		SensorDepthError = 600,
 	}
 

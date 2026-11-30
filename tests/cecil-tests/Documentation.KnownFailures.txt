@@ -2073,13 +2073,6 @@ F:CoreML.MLUpdateProgressEvent.MiniBatchEnd
 F:CoreML.MLUpdateProgressEvent.TrainingBegin
 F:CoreMotion.CMError.NilData
 F:CoreMotion.CMError.Size
-F:CoreMotion.CMWaterSubmersionDepthState.ApproachingMaxDepth
-F:CoreMotion.CMWaterSubmersionDepthState.NotSubmerged
-F:CoreMotion.CMWaterSubmersionDepthState.PastMaxDepth
-F:CoreMotion.CMWaterSubmersionDepthState.SensorDepthError
-F:CoreMotion.CMWaterSubmersionDepthState.SubmergedDeep
-F:CoreMotion.CMWaterSubmersionDepthState.SubmergedShallow
-F:CoreMotion.CMWaterSubmersionDepthState.Unknown
 F:CoreMotion.CMWaterSubmersionState.NotSubmerged
 F:CoreMotion.CMWaterSubmersionState.Submerged
 F:CoreMotion.CMWaterSubmersionState.Unknown
@@ -54146,7 +54139,6 @@ T:CoreMotion.CMRecordedPressureData
 T:CoreMotion.CMRecordedRotationRateData
 T:CoreMotion.CMRotationRateData
 T:CoreMotion.CMTremorResult
-T:CoreMotion.CMWaterSubmersionDepthState
 T:CoreMotion.CMWaterSubmersionEvent
 T:CoreMotion.CMWaterSubmersionManager
 T:CoreMotion.CMWaterSubmersionMeasurement

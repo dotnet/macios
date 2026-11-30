@@ -118,11 +118,15 @@ namespace Phase {
 		MemoryAllocation = 1346920806,
 	}
 
+	/// <summary>Enumerates the reasons the prepare handler of a sound event is called.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseSoundEventPrepareHandlerReason : long {
+		/// <summary>An error occurred.</summary>
 		Error = 0,
+		/// <summary>The sound event is prepared.</summary>
 		Prepared = 1,
+		/// <summary>The sound event was terminated.</summary>
 		Terminated = 2,
 	}
 

@@ -4264,10 +4264,6 @@ F:Metal.MTLFunctionType.Object
 F:Metal.MTLFunctionType.Visible
 F:Metal.MTLIndirectCommandBufferExecutionRange.Length
 F:Metal.MTLIndirectCommandBufferExecutionRange.Location
-F:Metal.MTLIndirectCommandType.ConcurrentDispatch
-F:Metal.MTLIndirectCommandType.ConcurrentDispatchThreads
-F:Metal.MTLIndirectCommandType.DrawMeshThreadgroups
-F:Metal.MTLIndirectCommandType.DrawMeshThreads
 F:Metal.MTLIntersectionFunctionSignature.CurveData
 F:Metal.MTLIntersectionFunctionSignature.ExtendedLimits
 F:Metal.MTLIntersectionFunctionSignature.InstanceMotion
@@ -56789,7 +56785,6 @@ T:Metal.MTLFunctionStitchingInputNode
 T:Metal.MTLHeapDescriptor
 T:Metal.MTLIndirectCommandBufferDescriptor
 T:Metal.MTLIndirectCommandBufferExecutionRange
-T:Metal.MTLIndirectCommandType
 T:Metal.MTLIndirectInstanceAccelerationStructureDescriptor
 T:Metal.MTLInstanceAccelerationStructureDescriptor
 T:Metal.MTLIntersectionFunctionDescriptor

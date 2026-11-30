@@ -1943,28 +1943,33 @@ namespace Metal {
 		RenderTargets = 1 << 2,
 	}
 
+	/// <summary>Enumerates the types of commands that an indirect command buffer can contain.</summary>
 	[Flags]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLIndirectCommandType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Draw commands.</summary>
 		Draw = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Indexed draw commands.</summary>
 		DrawIndexed = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Tessellated patch draw commands.</summary>
 		[TV (14, 5)]
 		[MacCatalyst (13, 1)]
 		DrawPatches = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Indexed tessellated patch draw commands.</summary>
 		[TV (14, 5)]
 		[MacCatalyst (13, 1)]
 		DrawIndexedPatches = 1 << 3,
+		/// <summary>Concurrent compute dispatch commands, specified using threadgroups.</summary>
 		[MacCatalyst (13, 1)]
 		ConcurrentDispatch = 1 << 5,
+		/// <summary>Concurrent compute dispatch commands, specified using threads.</summary>
 		[MacCatalyst (13, 1)]
 		ConcurrentDispatchThreads = 1 << 6,
+		/// <summary>Mesh draw commands, specified using threadgroups.</summary>
 		[NoMac, iOS (17, 0), TV (18, 1), MacCatalyst (17, 0)]
 		DrawMeshThreadgroups = (1uL << 7),
+		/// <summary>Mesh draw commands, specified using threads.</summary>
 		[NoMac, iOS (17, 0), TV (18, 1), MacCatalyst (17, 0)]
 		DrawMeshThreads = (1uL << 8),
 	}

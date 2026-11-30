@@ -159,12 +159,15 @@ namespace NetworkExtension {
 		SystemDenied = 17,
 	}
 
+	/// <summary>Enumerates the grades of a content filter.</summary>
 	[NoTV]
 	[NoiOS]
 	[NoMacCatalyst]
 	[Native]
 	enum NEFilterManagerGrade : long {
+		/// <summary>The filter acts as a firewall and can block some network traffic. Firewall filters see traffic before other filters.</summary>
 		Firewall = 1,
+		/// <summary>The filter inspects network traffic. Inspector filters see traffic after firewall filters.</summary>
 		Inspector = 2,
 	}
 

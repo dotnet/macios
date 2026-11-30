@@ -5855,30 +5855,47 @@ namespace AppKit {
 		nuint IndexOfItem (NSComboBoxCell comboBox, string value);
 	}
 
+	/// <summary>Enumerates the events a control can report to its target-action handlers.</summary>
 	[Mac (11, 0), NoMacCatalyst]
 	[Native]
 	[Flags]
 	public enum NSControlEvents : ulong {
+		/// <summary>A tracking interaction started on the control.</summary>
 		TrackingBegan = 1uL << 0,
+		/// <summary>A repeated tracking interaction occurred on the control.</summary>
 		[Mac (27, 0)]
 		TrackingRepeated = 1uL << 1,
+		/// <summary>A tracking interaction is being dragged inside the control's bounds.</summary>
 		TrackingInside = 1uL << 2,
+		/// <summary>A tracking interaction is being dragged outside the control's bounds.</summary>
 		TrackingOutside = 1uL << 3,
+		/// <summary>A tracking interaction entered the control's bounds.</summary>
 		TrackingEntered = 1uL << 4,
+		/// <summary>A tracking interaction left the control's bounds.</summary>
 		TrackingExited = 1uL << 5,
+		/// <summary>A tracking interaction ended inside the control's bounds.</summary>
 		TrackingEndedInside = 1uL << 6,
+		/// <summary>A tracking interaction ended outside the control's bounds.</summary>
 		TrackingEndedOutside = 1uL << 7,
+		/// <summary>A tracking interaction was cancelled.</summary>
 		TrackingCancelled = 1uL << 8,
+		/// <summary>The control's value changed.</summary>
 		[Mac (27, 0)]
 		ValueChanged = 1uL << 12,
+		/// <summary>The control's primary action was triggered.</summary>
 		[Mac (27, 0)]
 		PrimaryActionTriggered = 1uL << 13,
+		/// <summary>The control's menu action was triggered.</summary>
 		[Mac (27, 0)]
 		MenuActionTriggered = 1uL << 14,
+		/// <summary>All of the tracking events.</summary>
 		AllTrackingEvents = 0x00000FFF,
+		/// <summary>The range of event values reserved for application use.</summary>
 		[Mac (27, 0)]
 		ApplicationReserved = 0x0F000000,
+		/// <summary>The range of event values reserved for system use.</summary>
 		SystemReserved = 0xF0000000,
+		/// <summary>All of the control events.</summary>
 		AllEvents = 0xFFFFFFFF,
 	}
 

@@ -692,11 +692,15 @@ namespace NaturalLanguage {
 		Cosine,
 	}
 
+	/// <summary>Enumerates the results of a request for the assets of a tagger.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NLTaggerAssetsResult : long {
+		/// <summary>The assets are available.</summary>
 		Available,
+		/// <summary>The assets aren't available.</summary>
 		NotAvailable,
+		/// <summary>An error occurred.</summary>
 		Error,
 	}
 

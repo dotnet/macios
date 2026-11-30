@@ -4957,9 +4957,6 @@ F:NaturalLanguage.NLScript.Thai
 F:NaturalLanguage.NLScript.Tibetan
 F:NaturalLanguage.NLScript.TraditionalChinese
 F:NaturalLanguage.NLScript.Undetermined
-F:NaturalLanguage.NLTaggerAssetsResult.Available
-F:NaturalLanguage.NLTaggerAssetsResult.Error
-F:NaturalLanguage.NLTaggerAssetsResult.NotAvailable
 F:NaturalLanguage.NLTagScheme.SentimentScore
 F:NearbyInteraction.NIAlgorithmConvergenceStatus.Converged
 F:NearbyInteraction.NIAlgorithmConvergenceStatus.NotConverged
@@ -56620,7 +56617,6 @@ T:NaturalLanguage.NLEnumerateNeighborsHandler
 T:NaturalLanguage.NLGazetteer
 T:NaturalLanguage.NLScript
 T:NaturalLanguage.NLStrongDictionary
-T:NaturalLanguage.NLTaggerAssetsResult
 T:NaturalLanguage.NLVectorDictionary
 T:NaturalLanguage.TokenVectorEnumeratorHandler
 T:NearbyInteraction.NIAlgorithmConvergence

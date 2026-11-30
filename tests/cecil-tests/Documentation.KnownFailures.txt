@@ -4294,9 +4294,6 @@ F:Metal.MTLPixelFormat.Depth16Unorm
 F:Metal.MTLPixelFormat.Unspecialized
 F:Metal.MTLResourceId.Impl
 F:Metal.MTLResourceOptions.HazardTrackingModeTracked
-F:Metal.MTLShaderValidation.Default
-F:Metal.MTLShaderValidation.Disabled
-F:Metal.MTLShaderValidation.Enabled
 F:Metal.MTLStitchedLibraryOptions.FailOnBinaryArchiveMiss
 F:Metal.MTLStitchedLibraryOptions.None
 F:Metal.MTLStitchedLibraryOptions.StoreLibraryInMetalPipelinesScript
@@ -56721,7 +56718,6 @@ T:Metal.MTLResourceStatePassSampleBufferAttachmentDescriptor
 T:Metal.MTLResourceStatePassSampleBufferAttachmentDescriptorArray
 T:Metal.MTLResourceViewPoolDescriptor
 T:Metal.MTLSamplerBorderColor
-T:Metal.MTLShaderValidation
 T:Metal.MTLSharedEventHandle
 T:Metal.MTLSharedEventListener
 T:Metal.MTLSharedEventNotificationBlock

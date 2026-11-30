@@ -7819,11 +7819,15 @@ namespace Metal {
 		Invalid = 2,
 	}
 
+	/// <summary>Enumerates whether shader validation is used.</summary>
 	[Native]
 	[Mac (15, 0), TV (18, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum MTLShaderValidation : long {
+		/// <summary>Uses the default shader validation behavior.</summary>
 		Default = 0,
+		/// <summary>Shader validation is enabled.</summary>
 		Enabled = 1,
+		/// <summary>Shader validation is disabled.</summary>
 		Disabled = 2,
 	}
 

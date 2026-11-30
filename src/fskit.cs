@@ -591,12 +591,14 @@ namespace FSKit {
 	interface FSVolumeIdentifier {
 	}
 
+	/// <summary>Enumerates the options for deactivating a volume or container.</summary>
 #if !STABLE_FSKIT
 	[Experimental ("APL0002")]
 #endif
 	[Mac (15, 4)]
 	[Native]
 	public enum FSDeactivateOptions : long {
+		/// <summary>Force the deactivation.</summary>
 		Force = 1 << 0,
 	}
 

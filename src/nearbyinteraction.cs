@@ -318,9 +318,13 @@ namespace NearbyInteraction {
 	[Native]
 	[NativeName ("NIDLTDOAMeasurementType")]
 	// DLTDOA = Down Link Time Difference of Arrival(DL-TDoA)
+	/// <summary>Enumerates the types of DL-TDOA (downlink time difference of arrival) measurements.</summary>
 	public enum NIDlTdoaMeasurementType : long {
+		/// <summary>A poll measurement.</summary>
 		Poll = 0,
+		/// <summary>A response measurement.</summary>
 		Response = 1,
+		/// <summary>A final measurement.</summary>
 		Final = 2,
 	}
 

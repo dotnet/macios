@@ -4209,9 +4209,6 @@ F:NaturalLanguage.NLTaggerAssetsResult.Available
 F:NaturalLanguage.NLTaggerAssetsResult.Error
 F:NaturalLanguage.NLTaggerAssetsResult.NotAvailable
 F:NaturalLanguage.NLTagScheme.SentimentScore
-F:NearbyInteraction.NIDlTdoaMeasurementType.Final
-F:NearbyInteraction.NIDlTdoaMeasurementType.Poll
-F:NearbyInteraction.NIDlTdoaMeasurementType.Response
 F:NearbyInteraction.NIErrorCode.AccessoryPeerDeviceUnavailable
 F:NearbyInteraction.NIErrorCode.ActiveExtendedDistanceSessionsLimitExceeded
 F:NearbyInteraction.NIErrorCode.ActiveSessionsLimitExceeded
@@ -56405,7 +56402,6 @@ T:NearbyInteraction.NIDiscoveryToken
 T:NearbyInteraction.NIDlTdoaConfiguration
 T:NearbyInteraction.NIDlTdoaMeasurement
 T:NearbyInteraction.NIDlTdoaMeasurementFloorElevation
-T:NearbyInteraction.NIDlTdoaMeasurementType
 T:NearbyInteraction.NIErrorCode
 T:NearbyInteraction.NIMotionActivityState
 T:NearbyInteraction.NINearbyAccessoryConfiguration

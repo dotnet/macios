@@ -37,11 +37,15 @@ namespace MediaExtension {
 		ReferenceMissing = -19331,
 	}
 
+	/// <summary>Enumerates whether a file contains fragments.</summary>
 	[NoTV, NoiOS, Mac (15, 0), NoMacCatalyst]
 	[Native]
 	public enum MEFileInfoFragmentsStatus : long {
+		/// <summary>The file can't contain fragments.</summary>
 		CouldNotContainFragments = 0,
+		/// <summary>The file contains fragments.</summary>
 		ContainsFragments = 1,
+		/// <summary>The file could contain fragments, but doesn't.</summary>
 		CouldContainButDoesNotContainFragments = 2,
 	}
 

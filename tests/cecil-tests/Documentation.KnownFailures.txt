@@ -3443,9 +3443,6 @@ F:MapKit.MKPointOfInterestCategory.Zoo
 F:MapKit.MKScaleViewAlignment.Center
 F:MapKit.MKStandardMapEmphasisStyle.Default
 F:MapKit.MKStandardMapEmphasisStyle.Muted
-F:MediaExtension.MEFileInfoFragmentsStatus.ContainsFragments
-F:MediaExtension.MEFileInfoFragmentsStatus.CouldContainButDoesNotContainFragments
-F:MediaExtension.MEFileInfoFragmentsStatus.CouldNotContainFragments
 F:MediaExtension.MEFormatReaderParseAdditionalFragmentsStatus.FragmentAdded
 F:MediaExtension.MEFormatReaderParseAdditionalFragmentsStatus.FragmentsComplete
 F:MediaExtension.MEFormatReaderParseAdditionalFragmentsStatus.SizeIncreased
@@ -55472,7 +55469,6 @@ T:MediaExtension.MEByteSourceReadDataCallback
 T:MediaExtension.MEDecodeFrameOptions
 T:MediaExtension.MEEstimatedSampleLocation
 T:MediaExtension.MEFileInfo
-T:MediaExtension.MEFileInfoFragmentsStatus
 T:MediaExtension.MEFormatReaderInstantiationOptions
 T:MediaExtension.MEFormatReaderLoadFileInfoCallback
 T:MediaExtension.MEFormatReaderLoadMetadataCallback

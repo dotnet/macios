@@ -2084,14 +2084,19 @@ namespace AVFoundation {
 		Italic = 2,
 	}
 
+	/// <summary>Enumerates the text decorations that can be applied to a caption.</summary>
 	[iOS (18, 0), MacCatalyst (18, 0)]
 	[NoTV]
 	[Flags]
 	[Native]
 	public enum AVCaptionDecoration : ulong {
+		/// <summary>No decoration.</summary>
 		None = 0x0,
+		/// <summary>The text is underlined.</summary>
 		Underline = 1uL << 0,
+		/// <summary>The text has a line through it.</summary>
 		LineThrough = 1uL << 1,
+		/// <summary>The text has a line above it.</summary>
 		Overline = 1uL << 2,
 	}
 

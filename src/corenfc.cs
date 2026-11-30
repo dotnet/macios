@@ -878,15 +878,23 @@ namespace CoreNFC {
 		CommandSpecificBit8 = (1 << 7),
 	}
 
+	/// <summary>Enumerates the response flags of an ISO 15693 response.</summary>
 	[Flags, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	public enum NFCIso15693ResponseFlag : byte {
+		/// <summary>The tag reported an error.</summary>
 		Error = (1 << 0),
+		/// <summary>The response buffer is valid.</summary>
 		ResponseBufferValid = (1 << 1),
+		/// <summary>This is the final response.</summary>
 		FinalResponse = (1 << 2),
+		/// <summary>The protocol extension flag.</summary>
 		ProtocolExtension = (1 << 3),
+		/// <summary>Bit 5 of the block security status.</summary>
 		BlockSecurityStatusBit5 = (1 << 4),
+		/// <summary>Bit 6 of the block security status.</summary>
 		BlockSecurityStatusBit6 = (1 << 5),
+		/// <summary>The tag requests a longer wait time.</summary>
 		WaitTimeExtension = (1 << 6),
 	}
 

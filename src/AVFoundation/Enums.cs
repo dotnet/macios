@@ -2166,11 +2166,14 @@ namespace AVFoundation {
 		After = 2,
 	}
 
+	/// <summary>Enumerates where ruby text is placed relative to its base text.</summary>
 	[iOS (18, 0), MacCatalyst (18, 0)]
 	[NoTV]
 	[Native]
 	public enum AVCaptionRubyPosition : long {
+		/// <summary>Before the base text.</summary>
 		Before = 0,
+		/// <summary>After the base text.</summary>
 		After = 1,
 	}
 

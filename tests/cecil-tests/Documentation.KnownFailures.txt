@@ -1835,9 +1835,6 @@ F:CoreHaptics.CHHapticEventType.AudioContinuous
 F:CoreHaptics.CHHapticEventType.AudioCustom
 F:CoreHaptics.CHHapticEventType.HapticContinuous
 F:CoreHaptics.CHHapticEventType.HapticTransient
-F:CoreImage.CIDynamicRangeOption.ConstrainedHigh
-F:CoreImage.CIDynamicRangeOption.High
-F:CoreImage.CIDynamicRangeOption.Standard
 F:CoreLocation.CLAccuracyAuthorization.FullAccuracy
 F:CoreLocation.CLAccuracyAuthorization.ReducedAccuracy
 F:CoreLocation.CLError.HistoricalLocationError
@@ -55054,7 +55051,6 @@ T:CoreImage.CIDisparityToDepth
 T:CoreImage.CIDistanceGradientFromRedMask
 T:CoreImage.CIDither
 T:CoreImage.CIDocumentEnhancer
-T:CoreImage.CIDynamicRangeOption
 T:CoreImage.CIEdgePreserveUpsampleFilter
 T:CoreImage.CIFilterApply
 T:CoreImage.CIGaborGradients

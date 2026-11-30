@@ -4983,14 +4983,20 @@ namespace UIKit {
 		TripleColumn,
 	}
 
+	/// <summary>Enumerates the columns of a split view controller.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum UISplitViewControllerColumn : long {
+		/// <summary>The primary column.</summary>
 		Primary,
+		/// <summary>The supplementary column.</summary>
 		Supplementary,
+		/// <summary>The secondary column.</summary>
 		Secondary,
+		/// <summary>The column shown when the split view is compact.</summary>
 		Compact,
+		/// <summary>The inspector column.</summary>
 		[NoTV, iOS (26, 0), MacCatalyst (26, 0)]
 		Inspector,
 	}

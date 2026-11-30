@@ -6076,11 +6076,6 @@ F:UIKit.UIPressType.TVRemoteFourColors
 F:UIKit.UIPressType.TVRemoteOneTwoThree
 F:UIKit.UIScrollViewKeyboardDismissMode.InteractiveWithAccessory
 F:UIKit.UIScrollViewKeyboardDismissMode.OnDragWithAccessory
-F:UIKit.UISplitViewControllerColumn.Compact
-F:UIKit.UISplitViewControllerColumn.Inspector
-F:UIKit.UISplitViewControllerColumn.Primary
-F:UIKit.UISplitViewControllerColumn.Secondary
-F:UIKit.UISplitViewControllerColumn.Supplementary
 F:UIKit.UISplitViewControllerDisplayMode.OneBesideSecondary
 F:UIKit.UISplitViewControllerDisplayMode.OneOverSecondary
 F:UIKit.UISplitViewControllerDisplayMode.SecondaryOnly
@@ -58241,7 +58236,6 @@ T:UIKit.UISplitArrangementDimensionRange
 T:UIKit.UISplitArrangementViewProperties
 T:UIKit.UISplitViewController
 T:UIKit.UISplitViewControllerCanCollapsePredicate
-T:UIKit.UISplitViewControllerColumn
 T:UIKit.UISplitViewControllerDisplayEvent
 T:UIKit.UISplitViewControllerDisplayModeButtonVisibility
 T:UIKit.UISplitViewControllerFetchTargetForActionHandler

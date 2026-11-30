@@ -4193,17 +4193,26 @@ namespace UIKit {
 		NonEditable,
 	}
 
+	/// <summary>Enumerates the styles of a vibrancy effect.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIVibrancyEffectStyle : long {
+		/// <summary>The style for primary labels.</summary>
 		Label,
+		/// <summary>The style for secondary labels.</summary>
 		SecondaryLabel,
+		/// <summary>The style for tertiary labels.</summary>
 		TertiaryLabel,
+		/// <summary>The style for quaternary labels.</summary>
 		QuaternaryLabel,
+		/// <summary>The style for fills.</summary>
 		Fill,
+		/// <summary>The style for secondary fills.</summary>
 		SecondaryFill,
+		/// <summary>The style for tertiary fills.</summary>
 		TertiaryFill,
+		/// <summary>The style for separators.</summary>
 		Separator,
 	}
 

@@ -6091,14 +6091,6 @@ F:UIKit.UITouchProperties.Roll
 F:UIKit.UITouchType.IndirectPointer
 F:UIKit.UIUserInterfaceIdiom.Mac
 F:UIKit.UIUserInterfaceIdiom.Vision
-F:UIKit.UIVibrancyEffectStyle.Fill
-F:UIKit.UIVibrancyEffectStyle.Label
-F:UIKit.UIVibrancyEffectStyle.QuaternaryLabel
-F:UIKit.UIVibrancyEffectStyle.SecondaryFill
-F:UIKit.UIVibrancyEffectStyle.SecondaryLabel
-F:UIKit.UIVibrancyEffectStyle.Separator
-F:UIKit.UIVibrancyEffectStyle.TertiaryFill
-F:UIKit.UIVibrancyEffectStyle.TertiaryLabel
 F:UIKit.UIViewLayoutRegionAdaptivityAxis.Horizontal
 F:UIKit.UIViewLayoutRegionAdaptivityAxis.None
 F:UIKit.UIViewLayoutRegionAdaptivityAxis.Vertical
@@ -58200,7 +58192,6 @@ T:UIKit.UIUpdateInfo
 T:UIKit.UIUpdateLink
 T:UIKit.UIUpdateLinkCallback
 T:UIKit.UIVibrancyEffect
-T:UIKit.UIVibrancyEffectStyle
 T:UIKit.UIView
 T:UIKit.UIViewConfigurationState
 T:UIKit.UIViewController

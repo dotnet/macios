@@ -22767,10 +22767,13 @@ namespace Foundation {
 		NSUnitInformationStorage Kibibits { get; }
 	}
 
+	/// <summary>Enumerates the types of WebSocket messages.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NSUrlSessionWebSocketMessageType : long {
+		/// <summary>A binary message.</summary>
 		Data = 0,
+		/// <summary>A text message.</summary>
 		String = 1,
 	}
 

@@ -2715,8 +2715,6 @@ F:Foundation.NSUrlRequestNetworkServiceType.ResponsiveAV
 F:Foundation.NSUrlSessionConfiguration.SessionConfigurationType.Background
 F:Foundation.NSUrlSessionConfiguration.SessionConfigurationType.Default
 F:Foundation.NSUrlSessionConfiguration.SessionConfigurationType.Ephemeral
-F:Foundation.NSUrlSessionWebSocketMessageType.Data
-F:Foundation.NSUrlSessionWebSocketMessageType.String
 F:Foundation.NSXpcConnectionOptions.Privileged
 F:FSKit.FSAccessMask.AddFile
 F:FSKit.FSAccessMask.AddSubdirectory
@@ -55185,7 +55183,6 @@ T:Foundation.NSUrlSessionTaskMetrics
 T:Foundation.NSUrlSessionTaskTransactionMetrics
 T:Foundation.NSUrlSessionUploadTask
 T:Foundation.NSUrlSessionWebSocketMessage
-T:Foundation.NSUrlSessionWebSocketMessageType
 T:Foundation.NSUrlSessionWebSocketTask
 T:Foundation.NSUserActivity
 T:Foundation.NSUserDefaults

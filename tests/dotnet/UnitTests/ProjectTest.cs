@@ -43,6 +43,9 @@ namespace Xamarin.Tests {
 						<PropertyGroup Condition="'$(TargetFramework)' == '{Configuration.DotNetTfm}'">
 							<OutputType>{(reference.OutputType == "Exe" ? "Library" : "Exe")}</OutputType>
 						</PropertyGroup>
+						<ItemGroup Condition="'$(TargetFramework)' == '{Configuration.DotNetTfm}'">
+							<AdditionalTargetFrameworkInfoProperty Include="OutputType;IsAppExtension;MSBuildProjectFullPath" />
+						</ItemGroup>
 					</Project>
 					""" + Environment.NewLine);
 				projectReferences.AppendLine ($"""<ProjectReference Include="{reference.Name}/{reference.Name}.csproj" ReferenceOutputAssembly="{reference.ReferenceOutputAssembly}" />""");

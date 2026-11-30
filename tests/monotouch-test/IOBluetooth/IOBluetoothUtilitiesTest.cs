@@ -61,6 +61,31 @@ namespace MonoTouchFixtures.IOBluetooth {
 			Assert.That (IOBluetoothUtilities.TryParseDeviceAddress (colons!, out var fromColons), Is.True, "Parse colons");
 			Assert.That (fromColons.ToByteArray (), Is.EqualTo (knownBytes), "Colons bytes");
 		}
+
+		// The argument checks run before any native call, so a wrapper without a native object is enough.
+		class L2CapChannel : IOBluetoothL2CAPChannel {
+			public L2CapChannel () : base (NativeHandle.Zero) { }
+		}
+
+		class RfcommChannel : IOBluetoothRFCOMMChannel {
+			public RfcommChannel () : base (NativeHandle.Zero) { }
+		}
+
+		[Test]
+		public void L2CapChannel_WriteSync_InvalidBuffer ()
+		{
+			var channel = new L2CapChannel ();
+			Assert.Throws<ArgumentNullException> (() => channel.WriteSync (null!), "Null");
+			Assert.Throws<ArgumentOutOfRangeException> (() => channel.WriteSync (new byte [ushort.MaxValue + 1]), "Oversized");
+		}
+
+		[Test]
+		public void RfcommChannel_WriteSync_InvalidBuffer ()
+		{
+			var channel = new RfcommChannel ();
+			Assert.Throws<ArgumentNullException> (() => channel.WriteSync (null!), "Null");
+			Assert.Throws<ArgumentOutOfRangeException> (() => channel.WriteSync (new byte [ushort.MaxValue + 1]), "Oversized");
+		}
 	}
 }
 

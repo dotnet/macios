@@ -3754,13 +3754,6 @@ F:Intents.INCallRecordType.Ringing
 F:Intents.INCallRecordTypeOptions.InProgress
 F:Intents.INCallRecordTypeOptions.OnHold
 F:Intents.INCallRecordTypeOptions.Ringing
-F:Intents.INHangUpCallIntentResponseCode.Failure
-F:Intents.INHangUpCallIntentResponseCode.FailureNoCallToHangUp
-F:Intents.INHangUpCallIntentResponseCode.FailureRequiringAppLaunch
-F:Intents.INHangUpCallIntentResponseCode.InProgress
-F:Intents.INHangUpCallIntentResponseCode.Ready
-F:Intents.INHangUpCallIntentResponseCode.Success
-F:Intents.INHangUpCallIntentResponseCode.Unspecified
 F:Intents.INIntentErrorCode.NoAppIntent
 F:Intents.INIntentErrorCode.UnableToCreateAppIntentRepresentation
 F:Intents.INIntentIdentifier.AnswerCall
@@ -56406,7 +56399,6 @@ T:Intents.INGetReservationDetailsIntent
 T:Intents.INGetReservationDetailsIntentResponse
 T:Intents.INHangUpCallIntent
 T:Intents.INHangUpCallIntentResponse
-T:Intents.INHangUpCallIntentResponseCode
 T:Intents.INImage
 T:Intents.INIntegerResolutionResult
 T:Intents.INIntent

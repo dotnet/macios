@@ -325,11 +325,15 @@ namespace SensorKit {
 		LeftArmMinusRightArm,
 	}
 
+	/// <summary>Enumerates the states of an electrocardiogram session.</summary>
 	[NoTV, NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum SRElectrocardiogramSessionState : long {
+		/// <summary>The session is beginning.</summary>
 		Begin = 1,
+		/// <summary>The session is active.</summary>
 		Active,
+		/// <summary>The session is ending.</summary>
 		End,
 	}
 

@@ -802,10 +802,6 @@ F:AVFoundation.AVAudioSessionCategoryOptions.FarFieldInput
 F:AVFoundation.AVAudioSessionCategoryOptions.OverrideMutedMicrophoneInterruption
 F:AVFoundation.AVAudioSessionErrorCode.ExpiredSession
 F:AVFoundation.AVAudioSessionErrorCode.SessionNotActive
-F:AVFoundation.AVAudioSpatializationFormats.MonoAndStereo
-F:AVFoundation.AVAudioSpatializationFormats.MonoStereoAndMultichannel
-F:AVFoundation.AVAudioSpatializationFormats.Multichannel
-F:AVFoundation.AVAudioSpatializationFormats.None
 F:AVFoundation.AVAudioStereoOrientation.LandscapeLeft
 F:AVFoundation.AVAudioStereoOrientation.LandscapeRight
 F:AVFoundation.AVAudioStereoOrientation.None
@@ -54087,7 +54083,6 @@ T:AVFoundation.AVAudioSinkNodeReceiverHandler
 T:AVFoundation.AVAudioSinkNodeReceiverHandler2
 T:AVFoundation.AVAudioSinkNodeReceiverHandlerRaw
 T:AVFoundation.AVAudioSourceNode
-T:AVFoundation.AVAudioSpatializationFormats
 T:AVFoundation.AVAudioStereoOrientation
 T:AVFoundation.AVAudioUnitComponentFilter
 T:AVFoundation.AVAudioVoiceProcessingOtherAudioDuckingConfiguration

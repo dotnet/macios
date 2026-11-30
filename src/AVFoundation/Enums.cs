@@ -1914,15 +1914,20 @@ namespace AVFoundation {
 		Separable = 2,
 	}
 
+	/// <summary>Enumerates the audio formats that can be spatialized.</summary>
 	[TV (14, 0)]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Flags]
 	[Native]
 	public enum AVAudioSpatializationFormats : ulong {
+		/// <summary>No formats.</summary>
 		None = 0,
+		/// <summary>Mono and stereo formats.</summary>
 		MonoAndStereo = 3,
+		/// <summary>Multichannel formats.</summary>
 		Multichannel = 4,
+		/// <summary>Mono, stereo, and multichannel formats.</summary>
 		MonoStereoAndMultichannel = 7,
 	}
 

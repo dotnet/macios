@@ -174,8 +174,8 @@ namespace MLCompute {
 		Int64 = 5,
 		/// <summary>A signed 32-bit integer.</summary>
 		Int32 = 7,
-/// <summary>Deprecated alias of <see cref="Int32"/>. Use <see cref="Int32"/> instead.</summary>
 #if !XAMCORE_5_0
+		/// <summary>Deprecated alias of <see cref="Int32"/>. Use <see cref="Int32"/> instead.</summary>
 		[Obsolete ("Use 'Int32' instead.")]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		Inot32 = Int32,

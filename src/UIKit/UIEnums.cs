@@ -4992,12 +4992,16 @@ namespace UIKit {
 		Secondary = 2,
 	}
 
+	/// <summary>Enumerates how a bar button item behaves along an axis.</summary>
 	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 	[Native]
 	public enum UIBarButtonItemAxisBehavior : long {
+		/// <summary>The system picks the behavior.</summary>
 		Automatic = 0,
+		/// <summary>The item is only laid out horizontally.</summary>
 		[NoTV]
 		HorizontalOnly = 1,
+		/// <summary>The item is laid out vertically when there's room.</summary>
 		[NoTV]
 		VerticalPreferred = 2,
 	}

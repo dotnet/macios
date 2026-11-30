@@ -6033,9 +6033,6 @@ F:TVServices.TVTopShelfSectionedItemImageShape.Square
 F:UIKit.UIAccessibilityContainerType.SemanticGroup
 F:UIKit.UIActivityIndicatorViewStyle.Large
 F:UIKit.UIActivityIndicatorViewStyle.Medium
-F:UIKit.UIBarButtonItemAxisBehavior.Automatic
-F:UIKit.UIBarButtonItemAxisBehavior.HorizontalOnly
-F:UIKit.UIBarButtonItemAxisBehavior.VerticalPreferred
 F:UIKit.UIBarButtonSystemItem.Close
 F:UIKit.UIBarButtonSystemItem.WritingTools
 F:UIKit.UIBarMinimizationBehavior.Automatic
@@ -58483,7 +58480,6 @@ T:UIKit.UIBandSelectionInteractionShouldBeginHandler
 T:UIKit.UIBarAppearance
 T:UIKit.UIBarButtonItem
 T:UIKit.UIBarButtonItemAppearance
-T:UIKit.UIBarButtonItemAxisBehavior
 T:UIKit.UIBarButtonItemBadge
 T:UIKit.UIBarButtonItemGroup
 T:UIKit.UIBarButtonItemStateAppearance

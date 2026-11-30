@@ -2846,19 +2846,31 @@ namespace Metal {
 		MTLBufferSparseTier1 = 1,
 	}
 
+	/// <summary>Enumerates the stages of GPU work.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTLStages : ulong {
+		/// <summary>The vertex stage.</summary>
 		Vertex = 1uL << 0,
+		/// <summary>The fragment stage.</summary>
 		Fragment = 1uL << 1,
+		/// <summary>The tile stage.</summary>
 		Tile = 1uL << 2,
+		/// <summary>The object stage of a mesh shader pipeline.</summary>
 		Object = 1uL << 3,
+		/// <summary>The mesh stage of a mesh shader pipeline.</summary>
 		Mesh = 1uL << 4,
+		/// <summary>The stage that updates resource state.</summary>
 		ResourceState = 1uL << 26,
+		/// <summary>The compute dispatch stage.</summary>
 		Dispatch = 1uL << 27,
+		/// <summary>The blit stage.</summary>
 		Blit = 1uL << 28,
+		/// <summary>The acceleration structure build stage.</summary>
 		AccelerationStructure = 1uL << 29,
+		/// <summary>The machine learning stage.</summary>
 		MachineLearning = 1uL << 30,
+		/// <summary>All stages.</summary>
 		All = 0x7fffffffffffffffL,
 	}
 

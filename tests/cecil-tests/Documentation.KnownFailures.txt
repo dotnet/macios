@@ -4403,9 +4403,6 @@ F:PdfKit.PdfAccessPermissions.LowQualityPrinting
 F:PdfKit.PdfSelectionGranularity.Character
 F:PdfKit.PdfSelectionGranularity.Line
 F:PdfKit.PdfSelectionGranularity.Word
-F:PencilKit.PKCanvasViewDrawingPolicy.AnyInput
-F:PencilKit.PKCanvasViewDrawingPolicy.Default
-F:PencilKit.PKCanvasViewDrawingPolicy.PencilOnly
 F:PencilKit.PKContentVersion.Version1
 F:PencilKit.PKContentVersion.Version2
 F:PencilKit.PKContentVersion.Version3
@@ -56587,7 +56584,6 @@ T:PdfKit.PdfSelectionGranularity
 T:PdfKit.PdfViewScale
 T:PdfKit.PdfViewTitle
 T:PencilKit.PKCanvasView
-T:PencilKit.PKCanvasViewDrawingPolicy
 T:PencilKit.PKContentVersion
 T:PencilKit.PKConvertedBezierPoint
 T:PencilKit.PKDrawing

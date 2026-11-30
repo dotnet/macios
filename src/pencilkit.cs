@@ -74,12 +74,16 @@ namespace PencilKit {
 		Reed,
 	}
 
+	/// <summary>Enumerates which kinds of input can draw on a canvas view.</summary>
 	[iOS (14, 0), NoMac]
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[Native]
 	enum PKCanvasViewDrawingPolicy : ulong {
+		/// <summary>The system picks the policy; Apple Pencil draws and fingers scroll, unless the user chose otherwise.</summary>
 		Default,
+		/// <summary>Both Apple Pencil and fingers draw.</summary>
 		AnyInput,
+		/// <summary>Only Apple Pencil draws, and fingers scroll.</summary>
 		PencilOnly,
 	}
 

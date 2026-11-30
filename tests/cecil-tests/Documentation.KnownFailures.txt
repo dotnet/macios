@@ -4544,12 +4544,6 @@ F:Photos.PHPhotosError.RelinquishingLibraryBundleToWriter
 F:Photos.PHPhotosError.RequestNotSupportedForAsset
 F:Photos.PHPhotosError.SwitchingSystemPhotoLibrary
 F:Photos.PHPhotosError.UserCancelled
-F:PhotosUI.PHPickerCapabilities.CollectionNavigation
-F:PhotosUI.PHPickerCapabilities.None
-F:PhotosUI.PHPickerCapabilities.Search
-F:PhotosUI.PHPickerCapabilities.SelectionActions
-F:PhotosUI.PHPickerCapabilities.SensitivityAnalysisIntervention
-F:PhotosUI.PHPickerCapabilities.StagingArea
 F:PhotosUI.PHPickerConfigurationAssetRepresentationMode.Automatic
 F:PhotosUI.PHPickerConfigurationAssetRepresentationMode.Compatible
 F:PhotosUI.PHPickerConfigurationAssetRepresentationMode.Current
@@ -56705,7 +56699,6 @@ T:Photos.PHProjectSectionType
 T:Photos.PHProjectTextElementType
 T:PhotosUI.PHEditingExtensionContext
 T:PhotosUI.PHPhotoLibrary_PhotosUISupport
-T:PhotosUI.PHPickerCapabilities
 T:PhotosUI.PHPickerConfiguration
 T:PhotosUI.PHPickerConfigurationAssetRepresentationMode
 T:PhotosUI.PHPickerConfigurationSelection

@@ -89,14 +89,21 @@ namespace PhotosUI {
 		Compact = 1,
 	}
 
+	/// <summary>Enumerates the capabilities of a photo picker. Values can be combined.</summary>
 	[Flags, NoTV, iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum PHPickerCapabilities : ulong {
+		/// <summary>No capabilities.</summary>
 		None = 0,
+		/// <summary>The picker supports searching.</summary>
 		Search = 1 << 0,
+		/// <summary>The picker has a staging area for the selected items.</summary>
 		StagingArea = 1 << 1,
+		/// <summary>The picker supports navigating collections.</summary>
 		CollectionNavigation = 1 << 2,
+		/// <summary>The picker supports selection actions.</summary>
 		SelectionActions = 1 << 3,
+		/// <summary>The picker supports intervention for sensitive content.</summary>
 		SensitivityAnalysisIntervention = 1uL << 4,
 	}
 

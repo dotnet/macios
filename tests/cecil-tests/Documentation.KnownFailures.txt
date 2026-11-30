@@ -2515,8 +2515,6 @@ F:CryptoTokenKit.TKTokenOperation.None
 F:CryptoTokenKit.TKTokenOperation.PerformKeyExchange
 F:CryptoTokenKit.TKTokenOperation.ReadData
 F:CryptoTokenKit.TKTokenOperation.SignData
-F:DeviceDiscoveryExtension.DDDeviceWiFiAwareServiceRole.Publisher
-F:DeviceDiscoveryExtension.DDDeviceWiFiAwareServiceRole.Subscriber
 F:DeviceDiscoveryExtension.DDErrorCode.BadParameter
 F:DeviceDiscoveryExtension.DDErrorCode.Internal
 F:DeviceDiscoveryExtension.DDErrorCode.MissingEntitlement
@@ -54467,7 +54465,6 @@ T:DeviceCheck.DCAppAttestService
 T:DeviceDiscoveryExtension.DDDevice
 T:DeviceDiscoveryExtension.DDDeviceEvent
 T:DeviceDiscoveryExtension.DDDeviceProtocolStrings
-T:DeviceDiscoveryExtension.DDDeviceWiFiAwareServiceRole
 T:DeviceDiscoveryExtension.DDDiscoverySession
 T:DeviceDiscoveryExtension.DDErrorCode
 T:DeviceDiscoveryExtension.DDEventType

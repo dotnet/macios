@@ -107,10 +107,13 @@ namespace DeviceDiscoveryExtension {
 		BluetoothHid = (1uL << 3),
 	}
 
+	/// <summary>Enumerates the roles of a Wi-Fi Aware service.</summary>
 	[Native]
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), NoTV]
 	public enum DDDeviceWiFiAwareServiceRole : long {
+		/// <summary>The device subscribes to the service.</summary>
 		Subscriber = 10,
+		/// <summary>The device publishes the service.</summary>
 		Publisher = 20,
 	}
 }

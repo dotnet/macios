@@ -31,7 +31,7 @@ namespace GameController {
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum GCTouchState : long {
-		/// <summary>The touch isn't touching the surface.</summary>
+		/// <summary>Nothing is touching the surface.</summary>
 		Up,
 		/// <summary>The touch is touching the surface.</summary>
 		Down,
@@ -59,11 +59,11 @@ namespace GameController {
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum GCSystemGestureState : long {
-		/// <summary>System gestures are enabled. The input is used by the system gesture, so the app doesn't receive it.</summary>
+		/// <summary>System gesture recognizers run before the input is sent to the app. This is the default.</summary>
 		Enabled = 0,
-		/// <summary>The app always receives the input, even if the system gesture also uses it.</summary>
+		/// <summary>The app receives the input at the same time as the system gesture recognizers process it.</summary>
 		AlwaysReceive,
-		/// <summary>System gestures are disabled for this input.</summary>
+		/// <summary>System gesture recognizers don't run. The app receives the input directly.</summary>
 		Disabled,
 	}
 

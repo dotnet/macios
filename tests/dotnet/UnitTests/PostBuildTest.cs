@@ -476,10 +476,10 @@ namespace Xamarin.Tests {
 		public void PublishAfterBuildOnRemoteWindowsTest (ApplePlatform platform, string runtimeIdentifiers)
 		{
 			Configuration.IgnoreIfNotOnWindows ();
-			PublishTestImpl (platform, runtimeIdentifiers, "Build;Publish", timeout: TimeSpan.FromMinutes (25));
+			PublishTestImpl (platform, runtimeIdentifiers, "Build;Publish", timeout: TimeSpan.FromMinutes (25), verifyPublishedDSym: true);
 		}
 
-		void PublishTestImpl (ApplePlatform platform, string runtimeIdentifiers, string? target = null, TimeSpan? timeout = null)
+		void PublishTestImpl (ApplePlatform platform, string runtimeIdentifiers, string? target = null, TimeSpan? timeout = null, bool verifyPublishedDSym = false)
 		{
 			var project = "MySimpleApp";
 			Configuration.IgnoreIfIgnoredPlatform (platform);
@@ -511,12 +511,40 @@ namespace Xamarin.Tests {
 			properties ["UseMonoRuntime"] = "false";
 			properties [pathVariable] = pkgPath;
 
+			if (verifyPublishedDSym) {
+				properties ["NoDSymUtil"] = "false";
+				var verificationTargets = Path.Combine (tmpdir, "VerifyPublishedDSym.targets");
+				File.WriteAllText (verificationTargets, """
+					<Project>
+						<Target Name="_VerifyPublishedDSym" AfterTargets="Publish">
+							<GetFiles
+								SessionId="$(BuildSessionId)"
+								Path="$(PublishDir)$(_AppBundleName).app.dSYM/Contents"
+								Pattern="Info.plist">
+								<Output TaskParameter="Files" ItemName="_PublishedDSymInfoPlist" />
+							</GetFiles>
+							<GetFiles
+								SessionId="$(BuildSessionId)"
+								Path="$(PublishDir)$(_AppBundleName).app.dSYM/Contents/Resources/DWARF"
+								Pattern="*">
+								<Output TaskParameter="Files" ItemName="_PublishedDSymSymbolFiles" />
+							</GetFiles>
+							<Error Condition="'@(_PublishedDSymInfoPlist->Count())' != '1'" Text="The published dSYM Info.plist is missing." />
+							<Error Condition="'@(_PublishedDSymSymbolFiles->Count())' == '0'" Text="The published dSYM has no symbol files." />
+						</Target>
+					</Project>
+					""");
+				properties ["CustomAfterMicrosoftCommonTargets"] = verificationTargets;
+			}
+
 			var result = target is null
 				? DotNet.AssertPublish (project_path, properties)
 				: DotNet.AssertBuild (project_path, properties, target: target, timeout: timeout);
 
 			Assert.That (pkgPath, Does.Exist, "ipa/pkg creation");
 			AssertApplicationArtifact (result.BinLogPath, pkgPath, platform, packageExtension, isDirectory: false);
+			if (verifyPublishedDSym)
+				AssertTargetExecuted (BinLog.GetAllTargets (result.BinLogPath), "_VerifyPublishedDSym", "Published dSYM verification");
 		}
 
 		[TestCase (ApplePlatform.iOS, "ios-arm64", "ipa", "IpaPackagePath")]

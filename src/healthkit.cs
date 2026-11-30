@@ -5666,16 +5666,24 @@ namespace HealthKit {
 		HKActivityMoveMode ActivityMoveMode { get; }
 	}
 
+	/// <summary>Enumerates the types of contraceptives.</summary>
 	[iOS (14, 3)]
 	[MacCatalyst (14, 3)]
 	[Native]
 	enum HKCategoryValueContraceptive : long {
+		/// <summary>The type of contraceptive wasn't specified.</summary>
 		Unspecified = 1,
+		/// <summary>An implant.</summary>
 		Implant,
+		/// <summary>An injection.</summary>
 		Injection,
+		/// <summary>An intrauterine device.</summary>
 		IntrauterineDevice,
+		/// <summary>An intravaginal ring.</summary>
 		IntravaginalRing,
+		/// <summary>An oral contraceptive.</summary>
 		Oral,
+		/// <summary>A patch.</summary>
 		Patch,
 	}
 

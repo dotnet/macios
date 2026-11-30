@@ -364,7 +364,7 @@ namespace CoreData {
 	public enum NSPersistentCloudKitContainerEventResultType : long {
 		/// <summary>The result is an array of <see cref="NSPersistentCloudKitContainerEvent" /> objects.</summary>
 		Events = 0,
-		/// <summary>The result is an array of numbers that count the matching events.</summary>
+		/// <summary>The result is an array of counts of the matching events.</summary>
 		CountEvents,
 	}
 

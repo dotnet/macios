@@ -678,35 +678,62 @@ namespace MetalPerformanceShaders {
 		UserDataIndex = 30,
 	}
 
+	/// <summary>Enumerates the texture types and related masks used by image kernels.</summary>
 	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	public enum MPSImageType : uint {
+		/// <summary>A 2D texture.</summary>
 		Type2d = 0,
+		/// <summary>A 2D texture array.</summary>
 		Type2dArray = 1,
+		/// <summary>A batch of 2D textures.</summary>
 		Array2d = 2,
+		/// <summary>A batch of 2D texture arrays.</summary>
 		Array2dArray = 3,
 
+		/// <summary>The mask for the array bit.</summary>
 		ArrayMask = 1,
+		/// <summary>The mask for the batch bit.</summary>
 		BatchMask = 2,
+		/// <summary>The mask for the texture type bits.</summary>
 		TypeMask = 3,
+		/// <summary>The texture has no alpha channel.</summary>
 		NoAlpha = 4,
+		/// <summary>The mask for the texel format bits.</summary>
 		TexelFormatMask = 56,
+		/// <summary>The shift of the texel format bits.</summary>
 		TexelFormatShift = 3,
+		/// <summary>The standard texel format.</summary>
 		TexelFormatStandard = 0u << (int) TexelFormatShift,
+		/// <summary>The 8-bit unsigned normalized texel format.</summary>
 		TexelFormatUnorm8 = 1u << (int) TexelFormatShift,
+		/// <summary>The 16-bit floating point texel format.</summary>
 		TexelFormatFloat16 = 2u << (int) TexelFormatShift,
+		/// <summary>The 16-bit brain floating point (bfloat16) texel format.</summary>
 		TexelFormatBFloat16 = 3u << (int) TexelFormatShift,
+		/// <summary>The number of bits used to describe one texture type.</summary>
 		BitCount = 6,
+		/// <summary>The mask for one texture type, including its flags.</summary>
 		Mask = (1u << (int) BitCount) - 1,
+		/// <summary>A 2D texture without an alpha channel.</summary>
 		Type2dNoAlpha = Type2d | NoAlpha,
+		/// <summary>A 2D texture array without an alpha channel.</summary>
 		Type2dArrayNoAlpha = Type2dArray | NoAlpha,
+		/// <summary>A batch of 2D textures without an alpha channel.</summary>
 		Array2dNoAlpha = Type2d | BatchMask | NoAlpha,
+		/// <summary>A batch of 2D texture arrays without an alpha channel.</summary>
 		Array2dArrayNoAlpha = Type2dArray | BatchMask | NoAlpha,
 
+		/// <summary>The texture type of the destination.</summary>
 		DestTextureType = (MPSConstants.FunctionConstantIndex >> (int) (0 * BitCount)) & Mask,
+		/// <summary>The texture type of the first source.</summary>
 		Src0TextureType = (MPSConstants.FunctionConstantIndex >> (int) (0 * BitCount)) & Mask,
+		/// <summary>The texture type of the second source.</summary>
 		Src1TextureType = (MPSConstants.FunctionConstantIndex >> (int) (1 * BitCount)) & Mask,
+		/// <summary>The texture type of the third source.</summary>
 		Src2TextureType = (MPSConstants.FunctionConstantIndex >> (int) (2 * BitCount)) & Mask,
+		/// <summary>The texture type of the fourth source.</summary>
 		Src3TextureType = (MPSConstants.FunctionConstantIndex >> (int) (3 * BitCount)) & Mask,
+		/// <summary>The texture type of the fifth source.</summary>
 		Src4TextureType = (MPSConstants.FunctionConstantIndex >> (int) (4 * BitCount)) & Mask,
 	}
 

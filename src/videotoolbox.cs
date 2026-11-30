@@ -525,10 +525,13 @@ namespace VideoToolbox {
 		NSDictionary ConsistentQuality { get; }
 	}
 
+	/// <summary>Enumerates how the alpha channel is stored in video.</summary>
 	[MacCatalyst (13, 1)]
 	enum VTAlphaChannelMode {
+		/// <summary>The color values aren't premultiplied by the alpha value.</summary>
 		[Field ("kVTAlphaChannelMode_StraightAlpha")]
 		StraightAlpha,
+		/// <summary>The color values are premultiplied by the alpha value.</summary>
 		[DefaultEnumValue]
 		[Field ("kVTAlphaChannelMode_PremultipliedAlpha")]
 		PremultipliedAlpha,

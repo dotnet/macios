@@ -236,13 +236,20 @@ namespace ImageCaptureCore {
 		DocumentFeeder = 3,
 	}
 
+	/// <summary>Enumerates the units of measurement a scanner uses.</summary>
 	[Native]
 	public enum ICScannerMeasurementUnit : ulong {
+		/// <summary>Inches.</summary>
 		Inches = 0,
+		/// <summary>Centimeters.</summary>
 		Centimeters = 1,
+		/// <summary>Picas.</summary>
 		Picas = 2,
+		/// <summary>Points.</summary>
 		Points = 3,
+		/// <summary>Twips (a twentieth of a point).</summary>
 		Twips = 4,
+		/// <summary>Pixels.</summary>
 		Pixels = 5,
 	}
 

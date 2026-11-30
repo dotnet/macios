@@ -3538,12 +3538,6 @@ F:IdentityLookup.ILMessageFilterSubAction.TransactionalPublicServices
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalReminders
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalRewards
 F:IdentityLookup.ILMessageFilterSubAction.TransactionalWeather
-F:ImageCaptureCore.ICScannerMeasurementUnit.Centimeters
-F:ImageCaptureCore.ICScannerMeasurementUnit.Inches
-F:ImageCaptureCore.ICScannerMeasurementUnit.Picas
-F:ImageCaptureCore.ICScannerMeasurementUnit.Pixels
-F:ImageCaptureCore.ICScannerMeasurementUnit.Points
-F:ImageCaptureCore.ICScannerMeasurementUnit.Twips
 F:ImageCaptureCore.ICScannerPixelDataType.BW
 F:ImageCaptureCore.ICScannerPixelDataType.Ciexyz
 F:ImageCaptureCore.ICScannerPixelDataType.Cmy
@@ -55924,7 +55918,6 @@ T:ImageCaptureCore.ICScannerFunctionalUnitDocumentFeeder
 T:ImageCaptureCore.ICScannerFunctionalUnitFlatbed
 T:ImageCaptureCore.ICScannerFunctionalUnitNegativeTransparency
 T:ImageCaptureCore.ICScannerFunctionalUnitPositiveTransparency
-T:ImageCaptureCore.ICScannerMeasurementUnit
 T:ImageCaptureCore.ICScannerPixelDataType
 T:ImageCaptureCore.ICScannerStatus
 T:ImageCaptureCore.ICScannerTransferMode

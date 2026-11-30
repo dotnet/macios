@@ -14,15 +14,17 @@ namespace Xamarin.MacDev.Tasks {
 		// How many tasks we execute in parallel. Default is number of processors / 2.
 		public string MaxDegreeOfParallelism { get; set; } = string.Empty;
 
+		protected virtual string MaxDegreeOfParallelismPropertyName => nameof (MaxDegreeOfParallelism);
+
 		int GetMaxDegreeOfParallelism ()
 		{
 			if (!string.IsNullOrEmpty (MaxDegreeOfParallelism)) {
 				if (int.TryParse (MaxDegreeOfParallelism, out var max)) {
 					if (max > 0 || max == -1)
 						return max;
-					Log.LogWarning (MSBStrings.W7122 /* The value '{0}' for the property 'MaxDegreeOfParallelism' must be -1 or a positive integer. Falling back to the default value (number of processors / 2). */, MaxDegreeOfParallelism);
+					Log.LogWarning (MSBStrings.W7122 /* The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2). */, MaxDegreeOfParallelism, MaxDegreeOfParallelismPropertyName);
 				} else {
-					Log.LogWarning (MSBStrings.W7121 /* Unable to parse the value '{0}' for the property 'MaxDegreeOfParallelism'. Falling back to the default value (number of processors / 2). */, MaxDegreeOfParallelism);
+					Log.LogWarning (MSBStrings.W7121 /* Unable to parse the value '{0}' for the property '{1}'. Falling back to the default value (number of processors / 2). */, MaxDegreeOfParallelism, MaxDegreeOfParallelismPropertyName);
 				}
 			}
 			return Math.Max (Environment.ProcessorCount / 2, 1);

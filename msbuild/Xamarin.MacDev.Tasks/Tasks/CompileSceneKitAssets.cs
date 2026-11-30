@@ -19,6 +19,8 @@ namespace Xamarin.MacDev.Tasks {
 	public class CompileSceneKitAssets : XamarinParallelTask, ICancelableTask, IHasProjectDir, IHasResourcePrefix {
 		readonly CancellationTokenSource cancellationTokenSource = new ();
 
+		protected override string MaxDegreeOfParallelismPropertyName => "SceneKitMaxDegreeOfParallelism";
+
 		#region Inputs
 
 		[Required]
@@ -198,6 +200,9 @@ namespace Xamarin.MacDev.Tasks {
 					// Cancellation is requested by MSBuild; don't report it as a tool failure.
 				} catch (AggregateException e) when (e.InnerException is OperationCanceledException && cancellationToken.IsCancellationRequested) {
 					// Cancellation is requested by MSBuild; don't report it as a tool failure.
+				} finally {
+					if (cancellationToken.IsCancellationRequested && Directory.Exists (item.Output))
+						Directory.Delete (item.Output, recursive: true);
 				}
 			});
 

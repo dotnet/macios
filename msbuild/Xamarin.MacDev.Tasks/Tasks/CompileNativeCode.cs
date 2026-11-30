@@ -17,6 +17,8 @@ namespace Xamarin.MacDev.Tasks {
 	public class CompileNativeCode : XamarinParallelTask, ICancelableTask, ITaskCallback {
 		readonly CancellationTokenSource cancellationTokenSource = new ();
 
+		protected override string MaxDegreeOfParallelismPropertyName => "ClangMaxDegreeOfParallelism";
+
 		#region Inputs
 		public string ClangPath { get; set; } = "";
 

@@ -12,6 +12,8 @@ using Xamarin.Utils;
 
 namespace Xamarin.MacDev.Tasks {
 	public class InstallNameTool : XamarinParallelTask, ITaskCallback {
+		protected override string MaxDegreeOfParallelismPropertyName => "InstallNameToolMaxDegreeOfParallelism";
+
 		[Required]
 		public ITaskItem [] DynamicLibrary { get; set; } = [];
 

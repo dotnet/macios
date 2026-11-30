@@ -34,13 +34,27 @@ namespace Xamarin.MacDev.Tasks {
 			return tool;
 		}
 
-		static string CreateBlockingTool (string directory, string events, string releaseFile)
+		static string CreateBlockingTool (string directory, string events, string releaseFile, bool createOutput = false)
 		{
 			var tool = Path.Combine (directory, "blocking native tool");
 			var quotedEvents = "'" + events.Replace ("'", "'\\''") + "'";
 			var quotedReleaseFile = "'" + releaseFile.Replace ("'", "'\\''") + "'";
+			var outputSetup = createOutput ? $"""
+				while [ "$#" -gt 0 ]; do
+					if [ "$1" = "-o" ]; then
+						output="$2"
+						shift 2
+					else
+						shift
+					fi
+				done
+				mkdir -p "$output"
+				printf 'partial' > "$output/partial"
+				printf 'output:%s\n' "$output" >> {quotedEvents}
+				""" : "";
 			File.WriteAllText (tool, $"""
 				#!/bin/sh
+				{outputSetup}
 				printf 'start\n' >> {quotedEvents}
 				while [ ! -f {quotedReleaseFile} ]; do
 					/bin/sleep 0.05
@@ -195,6 +209,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			Assert.That (Engine.Logger.WarningsEvents, Has.Count.EqualTo (1), "invalid setting warning");
 			Assert.That (Engine.Logger.WarningsEvents [0].Message, Does.Contain ("must be -1 or a positive integer"), "warning explains valid values");
+			Assert.That (Engine.Logger.WarningsEvents [0].Message, Does.Contain ("ClangMaxDegreeOfParallelism"), "warning names the project property");
 		}
 
 		[Test]
@@ -225,6 +240,7 @@ namespace Xamarin.MacDev.Tasks {
 			}).ToArray ();
 
 			AssertCancellationStopsQueuedWork (task.Execute, task.Cancel, events, releaseFile);
+			Assert.That (Engine.Logger.ErrorEvents, Is.Empty, "cancellation does not log tool errors");
 		}
 
 		[Test]
@@ -240,7 +256,7 @@ namespace Xamarin.MacDev.Tasks {
 			var events = Path.Combine (directory, "events");
 			var releaseFile = Path.Combine (directory, "release");
 			var task = CreateTask<CompileSceneKitAssets> ();
-			task.CopySceneKitAssetsPath = CreateBlockingTool (directory, events, releaseFile);
+			task.CopySceneKitAssetsPath = CreateBlockingTool (directory, events, releaseFile, createOutput: true);
 			task.MaxDegreeOfParallelism = MaxDegreeOfParallelism.ToString ();
 			task.AppBundleName = "Test.app";
 			task.IntermediateOutputPath = Path.Combine (directory, "obj");
@@ -261,6 +277,12 @@ namespace Xamarin.MacDev.Tasks {
 			}).ToArray ();
 
 			AssertCancellationStopsQueuedWork (task.Execute, task.Cancel, events, releaseFile);
+			Assert.That (Engine.Logger.ErrorEvents, Is.Empty, "cancellation does not log tool errors");
+			var partiallyWrittenOutputs = File.ReadAllLines (events)
+				.Where (line => line.StartsWith ("output:", StringComparison.Ordinal))
+				.Select (line => line.Substring ("output:".Length));
+			Assert.That (partiallyWrittenOutputs, Is.Not.Empty, "fake tool created partial outputs");
+			Assert.That (partiallyWrittenOutputs.Any (Directory.Exists), Is.False, "cancelled SceneKit outputs are removed");
 		}
 
 		[Test]

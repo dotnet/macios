@@ -36923,12 +36923,16 @@ namespace UIKit {
 #endif
 	}
 
+	/// <summary>Enumerates the priorities of an accessibility announcement.</summary>
 	[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 	public enum UIAccessibilityPriority {
+		/// <summary>The announcement has a high priority.</summary>
 		[Field ("UIAccessibilityPriorityHigh")]
 		High,
+		/// <summary>The announcement has the default priority.</summary>
 		[Field ("UIAccessibilityPriorityDefault")]
 		Default,
+		/// <summary>The announcement has a low priority.</summary>
 		[Field ("UIAccessibilityPriorityLow")]
 		Low,
 	}

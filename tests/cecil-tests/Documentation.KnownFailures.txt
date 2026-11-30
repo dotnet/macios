@@ -6031,9 +6031,6 @@ F:TVServices.TVTopShelfSectionedItemImageShape.Hdtv
 F:TVServices.TVTopShelfSectionedItemImageShape.Poster
 F:TVServices.TVTopShelfSectionedItemImageShape.Square
 F:UIKit.UIAccessibilityContainerType.SemanticGroup
-F:UIKit.UIAccessibilityPriority.Default
-F:UIKit.UIAccessibilityPriority.High
-F:UIKit.UIAccessibilityPriority.Low
 F:UIKit.UIAccessibilityTextualContext.Console
 F:UIKit.UIAccessibilityTextualContext.FileSystem
 F:UIKit.UIAccessibilityTextualContext.Messaging
@@ -58520,7 +58517,6 @@ T:UIKit.UIAccessibilityCustomRotorItemResult
 T:UIKit.UIAccessibilityCustomRotorSearch
 T:UIKit.UIAccessibilityCustomRotorSearchPredicate
 T:UIKit.UIAccessibilityElement
-T:UIKit.UIAccessibilityPriority
 T:UIKit.UIAccessibilityTextualContext
 T:UIKit.UIAccessibilityTraits
 T:UIKit.UIAction

@@ -2399,30 +2399,53 @@ namespace AVFoundation {
 		NoLongerEligible = 3,
 	}
 
+	/// <summary>Enumerates the content sources of spatial audio, used to tell the system how audio was captured or authored.</summary>
 	[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum AVAudioContentSource : long {
+		/// <summary>The content source isn't specified.</summary>
 		Unspecified = -1,
+		/// <summary>Reserved for future use.</summary>
 		Reserved = 0,
+		/// <summary>Traditional (non-spatial) content captured with Apple devices.</summary>
 		AppleCaptureTraditional = 1,
+		/// <summary>Spatial content captured with Apple devices.</summary>
 		AppleCaptureSpatial = 2,
+		/// <summary>Enhanced spatial content captured with Apple devices.</summary>
 		AppleCaptureSpatialEnhanced = 3,
+		/// <summary>Traditional (non-spatial) music content from Apple Music.</summary>
 		AppleMusicTraditional = 4,
+		/// <summary>Spatial music content from Apple Music.</summary>
 		AppleMusicSpatial = 5,
+		/// <summary>Traditional (non-spatial) audio/video content from Apple, mixed offline.</summary>
 		AppleAVTraditionalOffline = 6,
+		/// <summary>Spatial audio/video content from Apple, mixed offline.</summary>
 		AppleAVSpatialOffline = 7,
+		/// <summary>Traditional (non-spatial) live audio/video content from Apple.</summary>
 		AppleAVTraditionalLive = 8,
+		/// <summary>Spatial live audio/video content from Apple.</summary>
 		AppleAVSpatialLive = 9,
+		/// <summary>Apple content that is passed through without additional processing.</summary>
 		ApplePassthrough = 10,
+		/// <summary>Traditional (non-spatial) content captured by an app.</summary>
 		CaptureTraditional = 33,
+		/// <summary>Spatial content captured by an app.</summary>
 		CaptureSpatial = 34,
+		/// <summary>Enhanced spatial content captured by an app.</summary>
 		CaptureSpatial_Enhanced = 35,
+		/// <summary>Traditional (non-spatial) music content.</summary>
 		MusicTraditional = 36,
+		/// <summary>Spatial music content.</summary>
 		MusicSpatial = 37,
+		/// <summary>Traditional (non-spatial) audio/video content, mixed offline.</summary>
 		AVTraditionalOffline = 38,
+		/// <summary>Spatial audio/video content, mixed offline.</summary>
 		AVSpatialOffline = 39,
+		/// <summary>Traditional (non-spatial) live audio/video content.</summary>
 		AVTraditionalLive = 40,
+		/// <summary>Spatial live audio/video content.</summary>
 		AVSpatialLive = 41,
+		/// <summary>Content that is passed through without additional processing.</summary>
 		Passthrough = 42,
 	}
 

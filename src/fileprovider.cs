@@ -285,9 +285,11 @@ namespace FileProvider {
 		ContentEnumerating = Reading,
 	}
 
+	/// <summary>Enumerates the flags that describe how an item is materialized.</summary>
 	[Flags, NoTV, NoMacCatalyst, NoiOS]
 	[Native]
 	public enum NSFileProviderMaterializationFlags : ulong {
+		/// <summary>The item has known sparse ranges.</summary>
 		KnownSparseRanges = 1uL << 0,
 	}
 

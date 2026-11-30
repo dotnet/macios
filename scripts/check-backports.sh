@@ -9,6 +9,7 @@ repository=${REPOSITORY:-dotnet/macios}
 remote=${REMOTE:-origin}
 net10_branch=${NET10_BRANCH:-release/10.0.1xx}
 net11_branch=${NET11_BRANCH:-release/11.0.1xx}
+default_branch=""
 verbose=0
 
 red=""
@@ -76,6 +77,8 @@ for command in gh git jq; do
 	fi
 done
 
+repository=$(gh api "repos/$repository" --jq '.full_name')
+
 temporary_directory=$(mktemp -d)
 trap 'rm -rf "$temporary_directory"' EXIT
 
@@ -111,7 +114,8 @@ fetch_backport_prs ()
 	local cutoff
 	local cursor=""
 	local page_file="$temporary_directory/page.json"
-	local branch branches_file seen_branches_file next_branches_file default_branch=""
+	local branch label source_file source_number query_string target_branch
+	local branches_file seen_branches_file next_branches_file searched_sources_file
 	local parents_file="$temporary_directory/stack-parents.jsonl"
 
 	cutoff=$(jq -rs '[.[][].createdAt] | min // ""' "$temporary_directory"/sources-*.json)
@@ -151,6 +155,55 @@ fetch_backport_prs ()
 			break
 		fi
 		cursor=$(jq -r '.data.repository.pullRequests.pageInfo.endCursor' "$page_file")
+	done
+
+	# Search for old backports per target when no recent direct backport exists.
+	searched_sources_file="$temporary_directory/searched-sources.txt"
+	: > "$searched_sources_file"
+	for label in backport-to-net10.0 backport-to-net11.0; do
+		source_file="$temporary_directory/sources-$label.json"
+		if [[ $label == "backport-to-net10.0" ]]; then
+			target_branch=$net10_branch
+		else
+			target_branch=$net11_branch
+		fi
+
+		while IFS= read -r source_number; do
+			if jq -es --arg source "$source_number" --arg target "$target_branch" '
+				any(.[]; .baseRefName == $target and any((.body // "") | scan("(?i)backport of (?:https://github\\.com/[^/\\s]+/[^/\\s]+/pull/)?#?([0-9]+)"); .[0] == $source))
+			' "$temporary_directory/backports.jsonl" > /dev/null; then
+				continue
+			fi
+			if grep -Fqx -- "$source_number" "$searched_sources_file"; then
+				continue
+			fi
+			printf '%s\n' "$source_number" >> "$searched_sources_file"
+
+			query_string="repo:$repository is:pr in:body \"Backport of #$source_number\""
+			# shellcheck disable=SC2016 # GraphQL variables are not shell variables.
+			gh api graphql \
+				--paginate \
+				--slurp \
+				-f queryString="$query_string" \
+				-f query='
+					query($queryString: String!, $endCursor: String) {
+						search(query: $queryString, type: ISSUE, first: 100, after: $endCursor) {
+							nodes {
+								... on PullRequest {
+									number title url state body createdAt baseRefName headRefName headRepository { nameWithOwner }
+								}
+							}
+							pageInfo { hasNextPage endCursor }
+						}
+					}
+				' |
+				jq -c --arg source "$source_number" --arg cutoff "$cutoff" '
+					[.[].data.search.nodes[]? |
+						select(.createdAt < $cutoff) |
+						select(([((.body // "") | scan("(?i)backport of (?:https://github\\.com/[^/\\s]+/[^/\\s]+/pull/)?#?([0-9]+)") | .[0])] | index($source)) != null)
+					][]
+				' >> "$temporary_directory/backports.jsonl"
+		done < <(jq -r '.[].number | tostring' "$source_file")
 	done
 
 	branches_file="$temporary_directory/stack-branches.txt"
@@ -213,7 +266,11 @@ fetch_backport_prs ()
 		cat "$parents_file" >> "$temporary_directory/backports.jsonl"
 	done
 
-	jq -s 'unique_by(.number)' "$temporary_directory/backports.jsonl" > "$temporary_directory/backports.json"
+	jq -s '
+		unique_by(.number) |
+		sort_by([if .state == "MERGED" then 2 elif .state == "OPEN" then 1 else 0 end, .createdAt]) |
+		reverse
+	' "$temporary_directory/backports.jsonl" > "$temporary_directory/backports.json"
 }
 
 check_issue_labels ()
@@ -355,16 +412,20 @@ check_backports ()
 	jq \
 		--arg branch "$target_branch" \
 		--arg repository "$repository" \
+		--arg default "$default_branch" \
+		--arg net10 "$net10_branch" \
+		--arg net11 "$net11_branch" \
 		--slurpfile backports "$temporary_directory/backports.json" \
 		--slurpfile history "$history_file" \
 		'
-			def reaches_target($branch; $target; $heads; $visited):
+			def reaches_target($branch; $target; $default; $net10; $net11; $heads; $visited):
 				if $branch == $target then true
+				elif $branch == $default or $branch == $net10 or $branch == $net11 then false
 				elif $visited[$branch] then false
 				else
 					($heads[$branch] // [] | unique) as $bases |
 					if ($bases | length) != 1 then false
-					else reaches_target($bases[0]; $target; $heads; $visited + {($branch): true})
+					else reaches_target($bases[0]; $target; $default; $net10; $net11; $heads; $visited + {($branch): true})
 					end
 				end;
 
@@ -387,7 +448,7 @@ check_backports ()
 					.[$pr.headRefName] += [$pr.baseRefName]
 				else . end
 			)) as $heads |
-			[$backports[0][] | select(reaches_target(.baseRefName; $branch; $heads; {}))] as $target_backports |
+			[$backports[0][] | select(reaches_target(.baseRefName; $branch; $default; $net10; $net11; $heads; {}))] as $target_backports |
 			index_backports($target_backports; "body") as $backports_by_source |
 			index_backports($history[0]; "message") as $commits_by_source |
 			map(

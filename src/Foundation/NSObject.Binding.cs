@@ -11,7 +11,10 @@ using System.Threading;
 #if __MACOS__ && !COREBUILD
 namespace Foundation {
 	public partial class NSObject {
-		static readonly ConditionalWeakTable<NSObject, Dictionary<string, BindingRegistrationState>> bindingRegistrations = new ();
+		static readonly ConditionalWeakTable<NSObject, Dictionary<string, BindingOperation>> bindingRegistrations = new ();
+
+		[ThreadStatic]
+		static BindingRegistrationState? pendingBindingRegistration;
 
 		/// <summary>Binds a property to an observable and keeps both objects alive until the binding is removed.</summary>
 		/// <param name="binding">The name of the binding on this object.</param>
@@ -22,7 +25,7 @@ namespace Foundation {
 		/// <remarks>
 		///   <para>Keep the registration for as long as the binding is needed, and dispose it on the main thread before disposing either object.</para>
 		///   <para>Removing or replacing this binding through the managed API invalidates the previous registration. Disposing an invalidated registration has no effect.</para>
-		///   <para>If establishing the binding fails, any binding with this name is removed before the exception is rethrown.</para>
+		///   <para>If establishing the binding fails, its partial binding is removed before the exception is rethrown, unless a later operation has replaced it.</para>
 		///   <para>An undisposed registration logs a warning and schedules unbinding on the main thread when collected. Both objects remain rooted until cleanup completes. Explicit disposal is required to break cycles where either object retains the registration.</para>
 		/// </remarks>
 		[SupportedOSPlatform ("macos")]
@@ -39,6 +42,8 @@ namespace Foundation {
 
 			var state = new BindingRegistrationState (this, binding, observable);
 			var registration = new BindingRegistration (state);
+			var pending = pendingBindingRegistration;
+			pendingBindingRegistration = state;
 			try {
 #if XAMCORE_5_0
 				_Bind (binding, observable, keyPath, options);
@@ -47,14 +52,25 @@ namespace Foundation {
 				Bind (binding, observable, keyPath, options);
 #pragma warning restore CS0618
 #endif
-				ReleaseBindingRegistration (binding);
-				bindingRegistrations.GetOrCreateValue (this) [state.Name] = state;
+				if (state.Operation is not null &&
+					bindingRegistrations.TryGetValue (this, out var registrations) &&
+					registrations.TryGetValue (state.Name, out var operation) && ReferenceEquals (operation, state.Operation)) {
+					operation.State = state;
+				} else {
+					state.Release ();
+				}
 			} catch {
 				// Cocoa may install a binding before raising an exception while evaluating its key path.
-				Unbind (binding);
+				if (state.Operation is not null &&
+					bindingRegistrations.TryGetValue (this, out var registrations) &&
+					registrations.TryGetValue (state.Name, out var operation) && ReferenceEquals (operation, state.Operation))
+					Unbind (binding);
+				state.Operation?.Complete ();
 				state.Release ();
 				GC.SuppressFinalize (registration);
 				throw;
+			} finally {
+				pendingBindingRegistration = pending;
 			}
 			return registration;
 		}
@@ -78,32 +94,57 @@ namespace Foundation {
 			return BindWithLifetime (binding, observable, keyPath, options.GetDictionary ());
 		}
 
-		void ReleaseBindingRegistration (NSString binding)
+		BindingOperation BeginBindingOperation (NSString binding, bool bindingOperation)
 		{
-			if (!bindingRegistrations.TryGetValue (this, out var registrations))
-				return;
 			var name = binding.ToString ();
-			if (registrations.TryGetValue (name, out var state)) {
-				registrations.Remove (name);
-				state.Release ();
+			var registrations = bindingRegistrations.GetOrCreateValue (this);
+			registrations.TryGetValue (name, out var previous);
+			var operation = new BindingOperation (previous?.State);
+			registrations [name] = operation;
+			var pending = pendingBindingRegistration;
+			if (bindingOperation && pending is not null && pending.Matches (this, name)) {
+				// Claim only the first native call; any later rebind supersedes this registration.
+				pending.Operation = operation;
+				pendingBindingRegistration = null;
+			}
+			return operation;
+		}
+
+		sealed class BindingOperation {
+			BindingRegistrationState? previous;
+			public BindingRegistrationState? State;
+
+			public BindingOperation (BindingRegistrationState? previous)
+			{
+				this.previous = previous;
+			}
+
+			public void Complete ()
+			{
+				previous?.Release ();
+				previous = null;
 			}
 		}
 
 		sealed class BindingRegistrationState {
 			NSObject? receiver;
 			NSObject? observable;
-			NSString? binding;
 			GCHandle lifetime;
 
 			public readonly string Name;
 			public bool IsActive => Volatile.Read (ref receiver) is not null;
+			public BindingOperation? Operation;
+
+			public bool Matches (NSObject receiver, string name)
+			{
+				return ReferenceEquals (this.receiver, receiver) && Name == name;
+			}
 
 			public BindingRegistrationState (NSObject receiver, NSString binding, NSObject observable)
 			{
 				this.receiver = receiver;
 				this.observable = observable;
 				Name = binding.ToString ();
-				this.binding = new NSString (Name);
 				// Root the endpoints independently of the finalizable token until main-thread cleanup finishes.
 				lifetime = GCHandle.Alloc (this);
 			}
@@ -114,14 +155,16 @@ namespace Foundation {
 					return;
 				AppKit.NSApplication.EnsureUIThread ();
 				var receiver = this.receiver;
-				var binding = this.binding;
 				var observable = this.observable;
-				if (receiver is null || binding is null)
+				if (receiver is null)
+					return;
+				if (!bindingRegistrations.TryGetValue (receiver, out var registrations) ||
+					!registrations.TryGetValue (Name, out var current) || !ReferenceEquals (current, Operation))
 					return;
 
+				using var binding = new NSString (Name);
 				receiver.Unbind (binding);
-				if (bindingRegistrations.TryGetValue (receiver, out var registrations) &&
-					registrations.TryGetValue (Name, out var current) && ReferenceEquals (current, this))
+				if (registrations.TryGetValue (Name, out current) && ReferenceEquals (current, Operation))
 					registrations.Remove (Name);
 				Release ();
 				GC.KeepAlive (observable);
@@ -131,8 +174,9 @@ namespace Foundation {
 			{
 				Volatile.Write (ref receiver, null);
 				observable = null;
-				binding?.Dispose ();
-				binding = null;
+				if (Operation is not null && ReferenceEquals (Operation.State, this))
+					Operation.State = null;
+				Operation = null;
 				if (lifetime.IsAllocated)
 					lifetime.Free ();
 			}

@@ -12,6 +12,12 @@ namespace Xamarin.Mac.Tests {
 	[TestFixture]
 	[Preserve (AllMembers = true)]
 	public class NSObjectBindingTest {
+		class UnbindObserver {
+			public int Count;
+			public bool OnMainThread;
+			public string? Binding;
+		}
+
 		[Register]
 		[Preserve (AllMembers = true)]
 		class BindingObject : NSObject {
@@ -32,12 +38,18 @@ namespace Xamarin.Mac.Tests {
 
 			public int UnbindCount;
 			public bool UnboundOnMainThread;
+			public UnbindObserver? Observer;
 
 			public override void Unbind (NSString binding)
 			{
 				UnbindCount++;
 				UnboundOnMainThread = NSThread.IsMain;
 				base.Unbind (binding);
+				if (Observer is not null) {
+					Observer.Binding = binding.ToString ();
+					Observer.OnMainThread = NSThread.IsMain;
+					Observer.Count++;
+				}
 			}
 		}
 
@@ -46,12 +58,16 @@ namespace Xamarin.Mac.Tests {
 		[Preserve (AllMembers = true)]
 		class BindingOverride : BindingObject {
 			public int BindCount;
+			public Action? AfterBind;
 
 			[Obsolete ("Tests the legacy Bind override.")]
 			public override void Bind (NSString binding, NSObject observable, string keyPath, NSDictionary? options)
 			{
 				BindCount++;
 				base.Bind (binding, observable, keyPath, options);
+				var afterBind = AfterBind;
+				AfterBind = null;
+				afterBind?.Invoke ();
 			}
 		}
 #endif
@@ -122,9 +138,9 @@ namespace Xamarin.Mac.Tests {
 		}
 
 		[MethodImpl (MethodImplOptions.NoInlining)]
-		static (WeakReference Token, WeakReference Receiver) ForgetRegistration (BindingObject observable)
+		static (WeakReference Token, WeakReference Receiver) ForgetRegistration (BindingObject observable, UnbindObserver? observer = null)
 		{
-			var receiver = new BindingObject ();
+			var receiver = new BindingObject { Observer = observer };
 			using var binding = new NSString ("enabled");
 			var token = receiver.BindWithLifetime (binding, observable, "enabled");
 			return (new WeakReference (token), new WeakReference (receiver));
@@ -146,17 +162,15 @@ namespace Xamarin.Mac.Tests {
 		public void ForgottenRegistrationUnbindsOnMainThread ()
 		{
 			using var observable = new BindingObject ();
-			var (token, receiver) = ForgetRegistration (observable);
+			var observer = new UnbindObserver ();
+			var (token, receiver) = ForgetRegistration (observable, observer);
 			Collect ();
 			Assert.That (token.IsAlive, Is.False, "Token collected despite rooted endpoints");
 			AssertReceiverState (receiver, 0);
 			observable.Enabled = false;
 
-			Assert.That (TestRuntime.RunAsync (TimeSpan.FromSeconds (10), () => {
-				var target = receiver.Target as BindingObject;
-				return target is not null && target.UnbindCount == 1;
-			}), Is.True, "Queued unbinding completed");
-			AssertReceiverState (receiver, 1);
+			Assert.That (TestRuntime.RunAsync (TimeSpan.FromSeconds (10), () => observer.Count == 1), Is.True, "Queued unbinding completed");
+			Assert.That (observer.OnMainThread, Is.True, "Finalizer cleanup runs on main thread");
 			WaitForCollection (receiver);
 			observable.Enabled = true;
 		}
@@ -246,6 +260,19 @@ namespace Xamarin.Mac.Tests {
 		}
 
 		[Test]
+		public void UnbindOverrideCanUseBindingAfterBaseCall ()
+		{
+			using var receiver = new BindingObject ();
+			using var observable = new BindingObject ();
+			using var binding = new NSString ("enabled");
+			var observer = new UnbindObserver ();
+			receiver.Observer = observer;
+			using var token = receiver.BindWithLifetime (binding, observable, "enabled");
+			token.Dispose ();
+			Assert.That (observer.Binding, Is.EqualTo ("enabled"), "Unbind argument remains valid after base call");
+		}
+
+		[Test]
 		public void InvalidArguments ()
 		{
 			using var receiver = new BindingObject ();
@@ -293,6 +320,27 @@ namespace Xamarin.Mac.Tests {
 		}
 
 #if !XAMCORE_5_0
+		[Test]
+		public void NestedRebindingInvalidatesOuterToken ()
+		{
+			using var receiver = new BindingOverride ();
+			using var first = new BindingObject ();
+			using var second = new BindingObject ();
+			using var binding = new NSString ("enabled");
+			IDisposable? replacement = null;
+			receiver.AfterBind = () => replacement = receiver.BindWithLifetime (binding, second, "enabled");
+			using var outer = receiver.BindWithLifetime (binding, first, "enabled");
+			using (replacement) {
+				Assert.That (replacement, Is.Not.Null, "Nested registration created");
+				outer.Dispose ();
+				second.Enabled = false;
+				Assert.That (receiver.Enabled, Is.False, "Outer token did not remove nested binding");
+				replacement?.Dispose ();
+				second.Enabled = true;
+				Assert.That (receiver.Enabled, Is.False, "Nested token removed its binding");
+			}
+		}
+
 		[Test]
 		public void PreservesBindOverride ()
 		{

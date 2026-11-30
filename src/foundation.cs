@@ -12939,7 +12939,8 @@ namespace Foundation {
 		[NoiOS]
 		[NoMacCatalyst]
 		[NoTV]
-		[PostSnippet ("ReleaseBindingRegistration (binding);", Optimizable = true)]
+		[PreSnippet ("var bindingOperation = BeginBindingOperation (binding, true);", Optimizable = true)]
+		[PostSnippet ("bindingOperation.Complete ();", Optimizable = true)]
 		[Export ("bind:toObject:withKeyPath:options:")]
 #if XAMCORE_5_0
 		[Internal]
@@ -12961,7 +12962,8 @@ namespace Foundation {
 		[NoiOS]
 		[NoMacCatalyst]
 		[NoTV]
-		[PostSnippet ("ReleaseBindingRegistration (binding);", Optimizable = true)]
+		[PreSnippet ("var bindingOperation = BeginBindingOperation (binding, false);", Optimizable = true)]
+		[PostSnippet ("bindingOperation.Complete ();", Optimizable = true)]
 		[Export ("unbind:")]
 		void Unbind (NSString binding);
 

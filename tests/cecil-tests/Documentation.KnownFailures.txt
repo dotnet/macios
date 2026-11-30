@@ -2311,9 +2311,6 @@ F:Foundation.NSUrlSessionWebSocketCloseCode.UnsupportedData
 F:Foundation.NSUrlSessionWebSocketMessageType.Data
 F:Foundation.NSUrlSessionWebSocketMessageType.String
 F:Foundation.NSXpcConnectionOptions.Privileged
-F:FSKit.FSDataCacheMode.None
-F:FSKit.FSDataCacheMode.ReadWithCache
-F:FSKit.FSDataCacheMode.ReadWriteWithCache
 F:FSKit.FSDeactivateOptions.Force
 F:FSKit.FSErrorCode.InvalidDirectoryCookie
 F:FSKit.FSErrorCode.ModuleLoadFailed
@@ -54992,7 +54989,6 @@ T:FSKit.FSCreateFileKoioResult
 T:FSKit.FSCreateItemResult
 T:FSKit.FSCreateLinkResult
 T:FSKit.FSCreateSymlinkResult
-T:FSKit.FSDataCacheMode
 T:FSKit.FSDeactivateItemResult
 T:FSKit.FSDeactivateOptions
 T:FSKit.FSDirectoryEntryPacker

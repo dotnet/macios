@@ -1539,14 +1539,18 @@ namespace FSKit {
 		CacheOperationConflict = 4514,
 	}
 
+	/// <summary>Enumerates the data cache modes of a file.</summary>
 #if !STABLE_FSKIT
 	[Experimental ("APL0002")]
 #endif
 	[Mac (27, 0)]
 	[Native]
 	public enum FSDataCacheMode : long {
+		/// <summary>Data isn't cached.</summary>
 		None = 0,
+		/// <summary>Reads use the cache.</summary>
 		ReadWithCache,
+		/// <summary>Both reads and writes use the cache.</summary>
 		ReadWriteWithCache,
 	}
 

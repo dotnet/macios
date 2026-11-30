@@ -2936,11 +2936,15 @@ namespace Metal {
 		Accumulate = 1,
 	}
 
+	/// <summary>Enumerates how a sampler combines the texels it reads.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTLSamplerReductionMode : ulong {
+		/// <summary>Returns the weighted average of the texels.</summary>
 		WeightedAverage = 0,
+		/// <summary>Returns the minimum of the texels.</summary>
 		Minimum = 1,
+		/// <summary>Returns the maximum of the texels.</summary>
 		Maximum = 2,
 	}
 

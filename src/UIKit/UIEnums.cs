@@ -4922,14 +4922,19 @@ namespace UIKit {
 	}
 
 	// NSInteger -> UIBarMinimization.h
+	/// <summary>Enumerates when a bar minimizes.</summary>
 	[TV (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum UIBarMinimizationBehavior : long {
+		/// <summary>The system picks the behavior.</summary>
 		Automatic = 0,
+		/// <summary>The bar never minimizes.</summary>
 		[NoTV]
 		Never,
+		/// <summary>The bar minimizes when the user scrolls down.</summary>
 		[NoTV]
 		OnScrollDown,
+		/// <summary>The bar minimizes when the user scrolls up.</summary>
 		[NoTV]
 		OnScrollUp,
 	}

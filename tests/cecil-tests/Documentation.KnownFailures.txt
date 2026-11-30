@@ -6035,10 +6035,6 @@ F:UIKit.UIActivityIndicatorViewStyle.Large
 F:UIKit.UIActivityIndicatorViewStyle.Medium
 F:UIKit.UIBarButtonSystemItem.Close
 F:UIKit.UIBarButtonSystemItem.WritingTools
-F:UIKit.UIBarMinimizationBehavior.Automatic
-F:UIKit.UIBarMinimizationBehavior.Never
-F:UIKit.UIBarMinimizationBehavior.OnScrollDown
-F:UIKit.UIBarMinimizationBehavior.OnScrollUp
 F:UIKit.UIBarMinimizationRestorationBehavior.AtScrollEdge
 F:UIKit.UIBarMinimizationRestorationBehavior.Automatic
 F:UIKit.UIBarMinimizationSafeAreaAdjustment.Automatic
@@ -58486,7 +58482,6 @@ T:UIKit.UIBarButtonItemStateAppearance
 T:UIKit.UIBarButtonItemVisibilityPriority
 T:UIKit.UIBarItem
 T:UIKit.UIBarMinimization
-T:UIKit.UIBarMinimizationBehavior
 T:UIKit.UIBarMinimizationRestorationBehavior
 T:UIKit.UIBarMinimizationSafeAreaAdjustment
 T:UIKit.UIBehavioralStyle

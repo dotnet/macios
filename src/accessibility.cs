@@ -280,11 +280,15 @@ namespace Accessibility {
 		void Stop ();
 	}
 
+	/// <summary>Enumerates the scales of a numeric data axis.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum AXNumericDataAxisDescriptorScale : long {
+		/// <summary>A linear scale.</summary>
 		Linear = 0,
+		/// <summary>A base-10 logarithmic scale.</summary>
 		Log10,
+		/// <summary>A natural logarithmic scale.</summary>
 		Ln,
 	}
 

@@ -1,6 +1,3 @@
-F:Accessibility.AXNumericDataAxisDescriptorScale.Linear
-F:Accessibility.AXNumericDataAxisDescriptorScale.Ln
-F:Accessibility.AXNumericDataAxisDescriptorScale.Log10
 F:Accessibility.AXSettingsFeature.AssistiveTouch
 F:Accessibility.AXSettingsFeature.AssistiveTouchDevices
 F:Accessibility.AXSettingsFeature.DwellControl
@@ -52204,7 +52201,6 @@ T:Accessibility.AXMathExpressionTableRow
 T:Accessibility.AXMathExpressionText
 T:Accessibility.AXMathExpressionUnderOver
 T:Accessibility.AXNumericDataAxisDescriptor
-T:Accessibility.AXNumericDataAxisDescriptorScale
 T:Accessibility.AXPrefers
 T:Accessibility.AXRequest
 T:Accessibility.AXSettings

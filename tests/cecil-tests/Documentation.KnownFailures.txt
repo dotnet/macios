@@ -3245,8 +3245,6 @@ F:HealthKit.HKQuantityTypeIdentifier.WaterTemperature
 F:HealthKit.HKQuantityTypeIdentifier.WorkoutEffortScore
 F:HealthKit.HKStatisticsOptions.Duration
 F:HealthKit.HKStatisticsOptions.MostRecent
-F:HealthKit.HKVisionPrescriptionType.Contacts
-F:HealthKit.HKVisionPrescriptionType.Glasses
 F:HealthKit.HKVO2MaxTestType.PredictionStepTest
 F:HealthKit.HKWaterSalinity.FreshWater
 F:HealthKit.HKWaterSalinity.SaltWater
@@ -55778,7 +55776,6 @@ T:HealthKit.HKVerifiableClinicalRecordQuery
 T:HealthKit.HKVerifiableClinicalRecordQueryResultHandler
 T:HealthKit.HKVerifiableClinicalRecordSubject
 T:HealthKit.HKVisionPrescription
-T:HealthKit.HKVisionPrescriptionType
 T:HealthKit.HKVisionPrism
 T:HealthKit.HKWaterSalinity
 T:HealthKit.HKWorkoutActivity

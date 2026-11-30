@@ -1017,10 +1017,13 @@ namespace HealthKit {
 		Right,
 	}
 
+	/// <summary>Enumerates the types of vision prescriptions.</summary>
 	[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 	[Native]
 	public enum HKVisionPrescriptionType : ulong {
+		/// <summary>A prescription for glasses.</summary>
 		Glasses = 1,
+		/// <summary>A prescription for contact lenses.</summary>
 		Contacts,
 	}
 

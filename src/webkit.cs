@@ -7210,7 +7210,7 @@ namespace WebKit {
 	[MacCatalyst (14, 5)]
 	[Native]
 	enum WKMediaPlaybackState : ulong {
-		/// <summary>No media is loaded.</summary>
+		/// <summary>The web view has no media playback.</summary>
 		None,
 		/// <summary>Media is paused.</summary>
 		Paused,

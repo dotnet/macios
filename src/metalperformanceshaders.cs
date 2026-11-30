@@ -16638,9 +16638,11 @@ namespace MetalPerformanceShaders {
 		NativeHandle Constructor (IMTLDevice device, MPSNDArrayAffineQuantizationDescriptor quantizationDescriptor);
 	}
 
+	/// <summary>Enumerates the layouts of convolution weights.</summary>
 	[MacCatalyst (13, 1)]
 	[NativeName ("MPSCNNConvolutionWeightsLayout")]
 	public enum MPSCnnConvolutionWeightsLayout : uint {
+		/// <summary>The weights are laid out as output channels, height, width, input channels.</summary>
 		Ohwi = 0,
 	}
 

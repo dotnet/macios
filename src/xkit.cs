@@ -5421,11 +5421,14 @@ namespace UIKit {
 	[Native]
 #if MONOMAC
 	public enum NSWritingToolsCoordinatorTextUpdateReason : long
+	/// <summary>Enumerates the reasons the text changed while Writing Tools is active.</summary>
 #else
 	public enum UIWritingToolsCoordinatorTextUpdateReason : long
 #endif
 	{
+		/// <summary>The user typed.</summary>
 		Typing,
+		/// <summary>The user performed an undo or redo.</summary>
 		UndoRedo,
 	}
 

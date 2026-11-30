@@ -6091,8 +6091,6 @@ F:UIKit.UITouchProperties.Roll
 F:UIKit.UITouchType.IndirectPointer
 F:UIKit.UIUserInterfaceIdiom.Mac
 F:UIKit.UIUserInterfaceIdiom.Vision
-F:UIKit.UIWritingToolsCoordinatorTextUpdateReason.Typing
-F:UIKit.UIWritingToolsCoordinatorTextUpdateReason.UndoRedo
 F:UIKit.UIWritingToolsResultOptions.Default
 F:UIKit.UIWritingToolsResultOptions.List
 F:UIKit.UIWritingToolsResultOptions.PlainText
@@ -58195,7 +58193,6 @@ T:UIKit.UIWritingToolsCoordinatorDelegateRequestsPreviewForTextAnimationWithText
 T:UIKit.UIWritingToolsCoordinatorDelegateRequestsRangeCallback
 T:UIKit.UIWritingToolsCoordinatorDelegateRequestsSingleContainerSubrangesCallback
 T:UIKit.UIWritingToolsCoordinatorDelegateRequestsUnderlinePathsCallback
-T:UIKit.UIWritingToolsCoordinatorTextUpdateReason
 T:UIKit.UIWritingToolsResultOptions
 T:UIKit.UIZoomTransitionAlignmentRectContext
 T:UIKit.UIZoomTransitionInteractionContext

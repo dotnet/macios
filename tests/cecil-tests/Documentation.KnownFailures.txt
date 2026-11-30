@@ -1803,10 +1803,6 @@ F:CoreMidi.MidiCIProfileIdStandard.ProfileIdByte1
 F:CoreMidi.MidiCIProfileIdStandard.ProfileLevel
 F:CoreMidi.MidiCIProfileIdStandard.ProfileNumber
 F:CoreMidi.MidiCIProfileIdStandard.ProfileVersion
-F:CoreMidi.MidiNoteAttribute.ManufacturerSpecific
-F:CoreMidi.MidiNoteAttribute.None
-F:CoreMidi.MidiNoteAttribute.Pitch
-F:CoreMidi.MidiNoteAttribute.ProfileSpecific
 F:CoreMidi.MidiPerNoteManagementOptions.Detach
 F:CoreMidi.MidiPerNoteManagementOptions.Reset
 F:CoreMidi.MidiProgramChangeOptions.BankValid
@@ -54646,7 +54642,6 @@ T:CoreMidi.MidiCIProfileState
 T:CoreMidi.MidiCIResponder
 T:CoreMidi.MidiCISession
 T:CoreMidi.MidiCISessionDisconnectHandler
-T:CoreMidi.MidiNoteAttribute
 T:CoreMidi.MidiPerNoteManagementOptions
 T:CoreMidi.MidiProgramChangeOptions
 T:CoreMidi.MidiProtocolId

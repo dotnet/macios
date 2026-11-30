@@ -170,12 +170,17 @@ namespace CoreMidi {
 		SystemReset = 255,
 	}
 
+	/// <summary>Enumerates the kinds of attributes that can be attached to a MIDI 2.0 note.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (15, 0)]
 	[NativeName ("MIDINoteAttribute")]
 	public enum MidiNoteAttribute : byte {
+		/// <summary>The note has no attribute.</summary>
 		None = 0,
+		/// <summary>The attribute is defined by the device manufacturer.</summary>
 		ManufacturerSpecific = 1,
+		/// <summary>The attribute is defined by a MIDI-CI profile.</summary>
 		ProfileSpecific = 2,
+		/// <summary>The attribute is a pitch.</summary>
 		Pitch = 3,
 	}
 

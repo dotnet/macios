@@ -60,9 +60,6 @@ F:ARKit.ARErrorCode.InvalidCollaborationData
 F:ARKit.ARErrorCode.LocationUnauthorized
 F:ARKit.ARErrorCode.MicrophoneUnauthorized
 F:ARKit.ARErrorCode.RequestFailed
-F:ARKit.ARRaycastTargetAlignment.Any
-F:ARKit.ARRaycastTargetAlignment.Horizontal
-F:ARKit.ARRaycastTargetAlignment.Vertical
 F:ARKit.ARSceneReconstruction.Mesh
 F:ARKit.ARSceneReconstruction.MeshWithClassification
 F:ARKit.ARSceneReconstruction.None
@@ -52902,7 +52899,6 @@ T:ARKit.ARPositionalTrackingConfiguration
 T:ARKit.ARQuickLookPreviewItem
 T:ARKit.ARRaycastQuery
 T:ARKit.ARRaycastResult
-T:ARKit.ARRaycastTargetAlignment
 T:ARKit.ARSceneReconstruction
 T:ARKit.ARSCNPlaneGeometry
 T:ARKit.ARSegmentationClass

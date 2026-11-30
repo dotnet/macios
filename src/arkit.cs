@@ -286,10 +286,14 @@ namespace ARKit {
 		EstimatedPlane,
 	}
 
+	/// <summary>Enumerates the alignments of the surfaces a raycast can hit.</summary>
 	[Native]
 	public enum ARRaycastTargetAlignment : long {
+		/// <summary>Horizontal surfaces.</summary>
 		Horizontal,
+		/// <summary>Vertical surfaces.</summary>
 		Vertical,
+		/// <summary>Surfaces with any alignment.</summary>
 		Any,
 	}
 

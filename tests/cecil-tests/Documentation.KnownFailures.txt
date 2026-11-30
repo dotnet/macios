@@ -819,14 +819,6 @@ F:AVFoundation.AVCaptureDeviceType.DeskViewCamera
 F:AVFoundation.AVCaptureDeviceType.External
 F:AVFoundation.AVCaptureDeviceType.ExternalUnknown
 F:AVFoundation.AVCaptureDeviceType.Microphone
-F:AVFoundation.AVCaptureReactionType.Balloons
-F:AVFoundation.AVCaptureReactionType.Confetti
-F:AVFoundation.AVCaptureReactionType.Fireworks
-F:AVFoundation.AVCaptureReactionType.Heart
-F:AVFoundation.AVCaptureReactionType.Lasers
-F:AVFoundation.AVCaptureReactionType.Rain
-F:AVFoundation.AVCaptureReactionType.ThumbsDown
-F:AVFoundation.AVCaptureReactionType.ThumbsUp
 F:AVFoundation.AVCaptureSceneMonitoringStatus.NotEnoughLight
 F:AVFoundation.AVCaptureSessionInterruptionReason.SensitiveContentMitigationActivated
 F:AVFoundation.AVCaptureSystemPressureFactors.CameraTemperature
@@ -54030,7 +54022,6 @@ T:AVFoundation.AVCaptureIndexPickerTitleTransform
 T:AVFoundation.AVCaptureMultiCamSession
 T:AVFoundation.AVCapturePhotoOutputReadinessCoordinator
 T:AVFoundation.AVCaptureReactionEffectState
-T:AVFoundation.AVCaptureReactionType
 T:AVFoundation.AVCaptureReactionType_Extensions
 T:AVFoundation.AVCaptureSceneMonitoringStatus
 T:AVFoundation.AVCaptureScreenInput

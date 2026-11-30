@@ -4123,9 +4123,6 @@ F:MediaExtension.MEFileInfoFragmentsStatus.CouldNotContainFragments
 F:MediaExtension.MEFormatReaderParseAdditionalFragmentsStatus.FragmentAdded
 F:MediaExtension.MEFormatReaderParseAdditionalFragmentsStatus.FragmentsComplete
 F:MediaExtension.MEFormatReaderParseAdditionalFragmentsStatus.SizeIncreased
-F:MessageUI.MFMailComposeControllerDeferredAction.AddMissingRecipients
-F:MessageUI.MFMailComposeControllerDeferredAction.AdjustInsertionPoint
-F:MessageUI.MFMailComposeControllerDeferredAction.None
 F:Metal.MTL4AlphaToCoverageState.Disabled
 F:Metal.MTL4AlphaToCoverageState.Enabled
 F:Metal.MTL4AlphaToOneState.Disabled
@@ -55735,7 +55732,6 @@ T:MediaSetup.MSServiceAccount
 T:MediaSetup.MSSetupSession
 T:Messages.MSMessageLiveLayout
 T:Messages.MSMessagesAppPresentationStyle
-T:MessageUI.MFMailComposeControllerDeferredAction
 T:Metal.IMTLComputeCommandEncoderExtensions
 T:Metal.MTL4AccelerationStructureBoundingBoxGeometryDescriptor
 T:Metal.MTL4AccelerationStructureCurveGeometryDescriptor

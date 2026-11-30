@@ -1,6 +1,3 @@
-F:Accessibility.AXSettingsFeature.AssistiveTouch
-F:Accessibility.AXSettingsFeature.AssistiveTouchDevices
-F:Accessibility.AXSettingsFeature.DwellControl
 F:Accessibility.AXTechnology.Automation
 F:Accessibility.AXTechnology.FullKeyboardAccess
 F:Accessibility.AXTechnology.HoverText
@@ -52204,7 +52201,6 @@ T:Accessibility.AXNumericDataAxisDescriptor
 T:Accessibility.AXPrefers
 T:Accessibility.AXRequest
 T:Accessibility.AXSettings
-T:Accessibility.AXSettingsFeature
 T:Accessibility.AXTechnology
 T:Accessibility.ValueDescriptionProviderHandler
 T:AccessoryAccess.AAUsbAccessory

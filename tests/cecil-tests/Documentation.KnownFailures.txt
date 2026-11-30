@@ -3770,7 +3770,6 @@ F:Intents.INPlaybackQueueLocation.Later
 F:Intents.INPlaybackQueueLocation.Next
 F:Intents.INPlaybackQueueLocation.Now
 F:Intents.INPlaybackQueueLocation.Unknown
-F:Intents.INPlayMediaIntentResponseCode.FailureMaxStreamLimitReached
 F:Intents.INPlayMediaMediaItemUnsupportedReason.CellularDataSettings
 F:Intents.INPlayMediaMediaItemUnsupportedReason.ExplicitContentSettings
 F:Intents.INPlayMediaMediaItemUnsupportedReason.LoginRequired
@@ -56395,7 +56394,6 @@ T:Intents.INPlaybackRepeatMode
 T:Intents.INPlaybackRepeatModeResolutionResult
 T:Intents.INPlayMediaIntent
 T:Intents.INPlayMediaIntentResponse
-T:Intents.INPlayMediaIntentResponseCode
 T:Intents.INPlayMediaMediaItemResolutionResult
 T:Intents.INPlayMediaMediaItemUnsupportedReason
 T:Intents.INPlayMediaPlaybackSpeedResolutionResult

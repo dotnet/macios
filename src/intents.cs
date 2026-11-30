@@ -2384,32 +2384,34 @@ namespace Intents {
 		News,
 	}
 
+	/// <summary>Enumerates the response codes for a play-media intent.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INPlayMediaIntentResponseCode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No response code was specified.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The intent is ready to be handled.</summary>
 		Ready = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The intent must be continued in the app.</summary>
 		ContinueInApp = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The intent is being handled and is still in progress.</summary>
 		InProgress = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The intent was handled successfully.</summary>
 		Success = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The intent must be handled in the app.</summary>
 		HandleInApp = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The intent could not be handled.</summary>
 		Failure = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The intent could not be handled in the extension, and the app must be launched to handle it.</summary>
 		FailureRequiringAppLaunch = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The media type is unknown.</summary>
 		FailureUnknownMediaType = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>There is no unplayed content.</summary>
 		FailureNoUnplayedContent = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The content is restricted.</summary>
 		FailureRestrictedContent = 10,
+		/// <summary>The maximum number of streams has been reached.</summary>
 		FailureMaxStreamLimitReached = 11,
 	}
 

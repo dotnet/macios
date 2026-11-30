@@ -1213,7 +1213,6 @@
 		</ItemGroup>
 	</Target>
 
-
 	<!--
 		When building for NativeAOT with the trimmable-static registrar, we generate
 		the native registrar code *after* the NativeAOT compiler (ILC) has run, instead of before. This lets

@@ -4222,12 +4222,17 @@ namespace UIKit {
 		Editor,
 	}
 
+	/// <summary>Enumerates the presentation sizes of a toolbar item.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UINSToolbarItemPresentationSize : long {
+		/// <summary>The size isn't specified.</summary>
 		Unspecified = -1,
+		/// <summary>The regular size.</summary>
 		Regular = 0,
+		/// <summary>The small size.</summary>
 		Small = 1,
+		/// <summary>The large size.</summary>
 		Large = 3,
 	}
 

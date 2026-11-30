@@ -1649,9 +1649,11 @@ namespace AuthenticationServices {
 		Bluetooth,
 	}
 
+	/// <summary>Enumerates the COSE algorithm identifiers.</summary>
 	[iOS (15, 0), MacCatalyst (15, 0), NoTV]
 	[Native]
 	enum ASCoseAlgorithmIdentifier : long {
+		/// <summary>ECDSA with P-256 and SHA-256.</summary>
 		ES256 = -7,
 	}
 

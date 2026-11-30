@@ -4229,8 +4229,6 @@ F:Metal.MTLBlendFactor.Source1Alpha
 F:Metal.MTLBlendFactor.Source1Color
 F:Metal.MTLBlendFactor.Unspecialized
 F:Metal.MTLBlendOperation.Unspecialized
-F:Metal.MTLCaptureDestination.DeveloperTools
-F:Metal.MTLCaptureDestination.GpuTraceDocument
 F:Metal.MTLCaptureError.AlreadyCapturing
 F:Metal.MTLCaptureError.InvalidDescriptor
 F:Metal.MTLCaptureError.NotSupported
@@ -56876,7 +56874,6 @@ T:Metal.MTLBlitPassSampleBufferAttachmentDescriptorArray
 T:Metal.MTLBufferLayoutDescriptor
 T:Metal.MTLBufferLayoutDescriptorArray
 T:Metal.MTLCaptureDescriptor
-T:Metal.MTLCaptureDestination
 T:Metal.MTLCaptureError
 T:Metal.MTLCommandBufferDescriptor
 T:Metal.MTLCommandBufferErrorOption

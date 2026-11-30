@@ -2058,10 +2058,13 @@ namespace Metal {
 		Sparse = 2,
 	}
 
+	/// <summary>Enumerates where a GPU capture is stored.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLCaptureDestination : long {
+		/// <summary>The capture is sent to Xcode's developer tools.</summary>
 		DeveloperTools = 1,
+		/// <summary>The capture is saved to a GPU trace document file.</summary>
 		GpuTraceDocument,
 	}
 

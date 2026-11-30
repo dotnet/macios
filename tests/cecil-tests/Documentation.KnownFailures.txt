@@ -52,12 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSDirectionalRectEdge.All
-F:AppKit.NSDirectionalRectEdge.Bottom
-F:AppKit.NSDirectionalRectEdge.Leading
-F:AppKit.NSDirectionalRectEdge.None
-F:AppKit.NSDirectionalRectEdge.Top
-F:AppKit.NSDirectionalRectEdge.Trailing
 F:AppKit.NSEventModifierFlags.CapsLock
 F:AppKit.NSEventModifierFlags.Command
 F:AppKit.NSEventModifierFlags.Control
@@ -53413,7 +53407,6 @@ T:AppKit.NSDatePickerCell
 T:AppKit.NSDictionaryController
 T:AppKit.NSDictionaryControllerKeyValuePair
 T:AppKit.NSDiffableDataSourceSnapshot`2
-T:AppKit.NSDirectionalRectEdge
 T:AppKit.NSDockTile
 T:AppKit.NSDocument
 T:AppKit.NSDocumentController

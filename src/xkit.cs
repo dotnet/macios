@@ -152,15 +152,22 @@ namespace UIKit {
 		ContainerBreak = (1 << 5),
 	}
 
+	/// <summary>Enumerates the edges of a rectangle, using leading and trailing edges that adapt to the layout direction.</summary>
 	[MacCatalyst (13, 0)]
 	[Flags]
 	[Native]
 	public enum NSDirectionalRectEdge : ulong {
+		/// <summary>No edge.</summary>
 		None = 0x0,
+		/// <summary>The top edge.</summary>
 		Top = 1uL << 0,
+		/// <summary>The leading edge (the left edge in a left-to-right layout, the right edge in a right-to-left layout).</summary>
 		Leading = 1uL << 1,
+		/// <summary>The bottom edge.</summary>
 		Bottom = 1uL << 2,
+		/// <summary>The trailing edge (the right edge in a left-to-right layout, the left edge in a right-to-left layout).</summary>
 		Trailing = 1uL << 3,
+		/// <summary>All four edges.</summary>
 		All = Top | Leading | Bottom | Trailing,
 	}
 

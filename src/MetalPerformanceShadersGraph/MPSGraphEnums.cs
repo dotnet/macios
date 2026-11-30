@@ -69,13 +69,20 @@ namespace MetalPerformanceShadersGraph {
 		AntiPeriodic = 6,
 	}
 
+	/// <summary>Enumerates the reduction operations.</summary>
 	[Native]
 	public enum MPSGraphReductionMode : ulong {
+		/// <summary>The minimum value.</summary>
 		Min = 0,
+		/// <summary>The maximum value.</summary>
 		Max = 1,
+		/// <summary>The sum of the values.</summary>
 		Sum = 2,
+		/// <summary>The product of the values.</summary>
 		Product = 3,
+		/// <summary>The index of the minimum value.</summary>
 		ArgumentMin = 4,
+		/// <summary>The index of the maximum value.</summary>
 		ArgumentMax = 5,
 	}
 

@@ -264,7 +264,7 @@ namespace MapKit {
 	public enum MKDirectionsRoutePreference : long {
 		/// <summary>Any route is acceptable.</summary>
 		Any = 0,
-		/// <summary>Routes should avoid the specified features.</summary>
+		/// <summary>Avoid tolls or highways, depending on which preference this value is assigned to.</summary>
 		Avoid,
 	}
 

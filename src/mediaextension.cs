@@ -27,11 +27,11 @@ namespace MediaExtension {
 		NoSuchEdit = -19326,
 		/// <summary>There are no samples.</summary>
 		NoSamples = -19327,
-		/// <summary>The location isn't available.</summary>
+		/// <summary>The sample can't be read directly from the file, for example because it isn't contiguous or spans more than one file.</summary>
 		LocationNotAvailable = -19328,
 		/// <summary>The end of the stream was reached.</summary>
 		EndOfStream = -19329,
-		/// <summary>Permission was denied.</summary>
+		/// <summary>The client requested an invalid operation on a byte source.</summary>
 		PermissionDenied = -19330,
 		/// <summary>A reference is missing.</summary>
 		ReferenceMissing = -19331,

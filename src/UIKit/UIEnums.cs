@@ -5382,14 +5382,19 @@ namespace UIKit {
 		Inline,
 	}
 
+	/// <summary>Enumerates when a tab bar minimizes.</summary>
 	[TV (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum UITabBarMinimizeBehavior : long {
+		/// <summary>The system picks the behavior.</summary>
 		Automatic = 0,
+		/// <summary>The tab bar never minimizes.</summary>
 		[NoTV]
 		Never,
+		/// <summary>The tab bar minimizes when the user scrolls down.</summary>
 		[NoTV]
 		OnScrollDown,
+		/// <summary>The tab bar minimizes when the user scrolls up.</summary>
 		[NoTV]
 		OnScrollUp,
 	}

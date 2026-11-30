@@ -1222,12 +1222,15 @@ namespace AVFoundation {
 		Defer,
 	}
 
+	/// <summary>Enumerates the behaviors of the skip controls of a player view controller.</summary>
 	[NoiOS]
 	[NoMac]
 	[NoMacCatalyst]
 	[Native]
 	public enum AVPlayerViewControllerSkippingBehavior : long {
+		/// <summary>The default skipping behavior.</summary>
 		Default = 0,
+		/// <summary>Skipping moves to the next item.</summary>
 		SkipItem,
 	}
 

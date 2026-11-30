@@ -882,8 +882,6 @@ F:AVFoundation.AVMetadataObjectType.HumanFullBody
 F:AVFoundation.AVMetadataObjectType.MicroPdf417Code
 F:AVFoundation.AVMetadataObjectType.MicroQRCode
 F:AVFoundation.AVMetadataObjectType.SalientObject
-F:AVFoundation.AVPlayerViewControllerSkippingBehavior.Default
-F:AVFoundation.AVPlayerViewControllerSkippingBehavior.SkipItem
 F:AVFoundation.AVPlayerWaitingReason.WaitingDuringInterstitialEvent
 F:AVFoundation.AVPlayerWaitingReason.WaitingForCoordinatedPlayback
 F:AVFoundation.AVPlayerWaitingReason.WaitingToMinimizeStalls
@@ -54080,7 +54078,6 @@ T:AVFoundation.AVPlayerMediaSelectionCriteria
 T:AVFoundation.AVPlayerPlaybackCoordinator
 T:AVFoundation.AVPlayerVideoOutput
 T:AVFoundation.AVPlayerVideoOutputConfiguration
-T:AVFoundation.AVPlayerViewControllerSkippingBehavior
 T:AVFoundation.AVPlayerWaitingReason
 T:AVFoundation.AVPortraitEffectsMatte
 T:AVFoundation.AVProVideoStorage

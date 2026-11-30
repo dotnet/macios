@@ -910,20 +910,32 @@ namespace AuthenticationServices {
 	[Protocol]
 	interface ASAuthorizationCredential : NSCopying, NSSecureCoding { }
 
+	/// <summary>Enumerates the errors that can occur during an authorization request.</summary>
 	[MacCatalyst (13, 1)]
 	[ErrorDomain ("ASAuthorizationErrorDomain")]
 	[Native]
 	public enum ASAuthorizationError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1000,
+		/// <summary>The user canceled the request.</summary>
 		Canceled = 1001,
+		/// <summary>The authorization request got an invalid response.</summary>
 		InvalidResponse = 1002,
+		/// <summary>The authorization request wasn't handled.</summary>
 		NotHandled = 1003,
+		/// <summary>The authorization request failed.</summary>
 		Failed = 1004,
+		/// <summary>The authorization request needs user interaction, but it isn't allowed.</summary>
 		NotInteractive = 1005,
+		/// <summary>The request matched a credential that was excluded.</summary>
 		MatchedExcludedCredential = 1006,
+		/// <summary>An error occurred while importing credentials.</summary>
 		CredentialImport = 1007,
+		/// <summary>An error occurred while exporting credentials.</summary>
 		CredentialExport = 1008,
+		/// <summary>The app should use Sign in with Apple instead.</summary>
 		PreferSignInWithApple = 1009,
+		/// <summary>The device isn't set up to create passkeys.</summary>
 		DeviceNotConfiguredForPasskeyCreation = 1010,
 	}
 

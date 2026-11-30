@@ -3592,7 +3592,6 @@ F:MailKit.MEMessageState.Received
 F:MailKit.MEMessageState.Sending
 F:MapKit.MKAnnotationViewCollisionMode.None
 F:MapKit.MKErrorCode.DecodingFailed
-F:MapKit.MKScaleViewAlignment.Center
 F:MapKit.MKStandardMapEmphasisStyle.Default
 F:MapKit.MKStandardMapEmphasisStyle.Muted
 F:MediaExtension.MEDecodeFrameStatus.FrameDropped
@@ -55909,7 +55908,6 @@ T:MapKit.MKReverseGeocodingRequestGetMapItemsCompletionHandler
 T:MapKit.MKRoute
 T:MapKit.MKRouteStep
 T:MapKit.MKScaleView
-T:MapKit.MKScaleViewAlignment
 T:MapKit.MKSelectionAccessory
 T:MapKit.MKShape
 T:MapKit.MKStandardMapConfiguration

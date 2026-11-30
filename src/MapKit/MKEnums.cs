@@ -201,14 +201,16 @@ namespace MapKit {
 		None,
 	}
 
+	/// <summary>Enumerates the alignments of a scale view.</summary>
 	[NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MKScaleViewAlignment : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Aligned to the leading edge.</summary>
 		Leading,
-		/// <summary>To be added.</summary>
+		/// <summary>Aligned to the trailing edge.</summary>
 		Trailing,
+		/// <summary>Aligned to the center.</summary>
 		[TV (26, 0), NoMac, iOS (26, 0), MacCatalyst (26, 0)]
 		Center,
 	}

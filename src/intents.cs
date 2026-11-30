@@ -3066,10 +3066,12 @@ namespace Intents {
 		YogaAndStretching = (1uL << 6),
 	}
 
+	/// <summary>Enumerates the reasons why a call record can't be called back by a start-call intent.</summary>
 	[NoTV, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum INStartCallCallRecordToCallBackUnsupportedReason : long {
+		/// <summary>No matching call was found.</summary>
 		NoMatchingCall = 1,
 	}
 

@@ -2530,11 +2530,15 @@ namespace Metal {
 		Internal = 2,
 	}
 
+	/// <summary>Enumerates the priorities of an I/O command queue.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLIOPriority : long {
+		/// <summary>High priority.</summary>
 		High = 0,
+		/// <summary>Normal priority.</summary>
 		Normal = 1,
+		/// <summary>Low priority.</summary>
 		Low = 2,
 	}
 

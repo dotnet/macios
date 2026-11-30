@@ -1302,18 +1302,30 @@ namespace CoreMedia {
 		AllocationFailed = -15731,
 	}
 
+	/// <summary>Enumerates the categories of a tag.</summary>
 	[MacCatalyst (17, 0), TV (17, 0), iOS (17, 0)]
 	public enum CMTagCategory : uint {
+		/// <summary>The category isn't defined.</summary>
 		Undefined = 0,
+		/// <summary>The media type.</summary>
 		MediaType = ('m' << 24) + ('d' << 16) + ('i' << 8) + 'a', // 'mdia'
+		/// <summary>The media subtype.</summary>
 		MediaSubType = ('m' << 24) + ('s' << 16) + ('u' << 8) + 'b', // 'msub'
+		/// <summary>The track identifier.</summary>
 		TrackId = ('t' << 24) + ('r' << 16) + ('a' << 8) + 'k', // 'trak'
+		/// <summary>The video channel identifier.</summary>
 		ChannelId = ('v' << 24) + ('c' << 16) + ('h' << 8) + 'n', // 'vchn'
+		/// <summary>The video layer identifier.</summary>
 		VideoLayerId = ('v' << 24) + ('l' << 16) + ('a' << 8) + 'y', // 'vlay'
+		/// <summary>The pixel format.</summary>
 		PixelFormat = ('p' << 24) + ('i' << 16) + ('x' << 8) + 'f', // 'pixf'
+		/// <summary>The packing type of stereoscopic video.</summary>
 		PackingType = ('p' << 24) + ('a' << 16) + ('c' << 8) + 'k', // 'pack'
+		/// <summary>The projection type of video.</summary>
 		ProjectionType = ('p' << 24) + ('r' << 16) + ('o' << 8) + 'j', // 'proj'
+		/// <summary>The stereo view (which eyes the video is for).</summary>
 		StereoView = ('e' << 24) + ('y' << 16) + ('e' << 8) + 's', // 'eyes'
+		/// <summary>The interpretation of the stereo views.</summary>
 		StereoViewInterpretation = ('e' << 24) + ('y' << 16) + ('i' << 8) + 'p', // 'eyip'
 	}
 

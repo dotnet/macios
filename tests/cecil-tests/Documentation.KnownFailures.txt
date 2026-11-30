@@ -1511,17 +1511,6 @@ F:CoreLocationUI.CLLocationButtonLabel.ShareCurrentLocation
 F:CoreLocationUI.CLLocationButtonLabel.ShareMyCurrentLocation
 F:CoreMedia.CMMediaType.TaggedBufferGroup
 F:CoreMedia.CMMuxedStreamType.EmbeddedDeviceScreenRecording
-F:CoreMedia.CMTagCategory.ChannelId
-F:CoreMedia.CMTagCategory.MediaSubType
-F:CoreMedia.CMTagCategory.MediaType
-F:CoreMedia.CMTagCategory.PackingType
-F:CoreMedia.CMTagCategory.PixelFormat
-F:CoreMedia.CMTagCategory.ProjectionType
-F:CoreMedia.CMTagCategory.StereoView
-F:CoreMedia.CMTagCategory.StereoViewInterpretation
-F:CoreMedia.CMTagCategory.TrackId
-F:CoreMedia.CMTagCategory.Undefined
-F:CoreMedia.CMTagCategory.VideoLayerId
 F:CoreMedia.CMTagCollectionError.AllocationFailed
 F:CoreMedia.CMTagCollectionError.ExhaustedBufferSize
 F:CoreMedia.CMTagCollectionError.InternalError
@@ -54601,7 +54590,6 @@ T:CoreMedia.CMFormatDescriptionPixelAspectRatio
 T:CoreMedia.CMFormatDescriptionPixelAspectRatioKeys
 T:CoreMedia.CMHevcTemporalLevelInfoSettings
 T:CoreMedia.CMMetadataFormatDescription
-T:CoreMedia.CMTagCategory
 T:CoreMedia.CMTagCollectionError
 T:CoreMedia.CMTagDataType
 T:CoreMedia.CMTagError

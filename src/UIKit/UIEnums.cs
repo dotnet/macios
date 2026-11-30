@@ -4458,12 +4458,16 @@ namespace UIKit {
 #endif
 	}
 
+	/// <summary>Enumerates the header modes of a list section.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum UICollectionLayoutListHeaderMode : long {
+		/// <summary>The section has no header.</summary>
 		None,
+		/// <summary>The section has a supplementary header.</summary>
 		Supplementary,
+		/// <summary>The first item of the section is used as the header.</summary>
 		FirstItemInSection,
 	}
 

@@ -38542,10 +38542,12 @@ namespace UIKit {
 		NotDefault,
 	}
 
+	/// <summary>Enumerates the error codes for requests about the default app of a category.</summary>
 	[NoTV, NoMacCatalyst, iOS (18, 2)]
 	[ErrorDomain ("UIApplicationCategoryDefaultErrorDomain")]
 	[Native]
 	public enum UIApplicationCategoryDefaultErrorCode : long {
+		/// <summary>The app has made too many requests and was rate limited.</summary>
 		RateLimited = 1,
 	}
 

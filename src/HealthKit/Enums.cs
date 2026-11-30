@@ -1007,10 +1007,13 @@ namespace HealthKit {
 		Active,
 	}
 
+	/// <summary>Enumerates the eyes a vision prescription applies to.</summary>
 	[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 	[Native]
 	public enum HKVisionEye : long {
+		/// <summary>The left eye.</summary>
 		Left = 1,
+		/// <summary>The right eye.</summary>
 		Right,
 	}
 

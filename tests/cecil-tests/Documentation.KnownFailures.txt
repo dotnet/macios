@@ -6063,9 +6063,6 @@ F:UIKit.UIFocusHeading.First
 F:UIKit.UIFocusHeading.Last
 F:UIKit.UIFontTextStyle.ExtraLargeTitle
 F:UIKit.UIFontTextStyle.ExtraLargeTitle2
-F:UIKit.UIHdrHeadroomUsageLimit.Active
-F:UIKit.UIHdrHeadroomUsageLimit.Inactive
-F:UIKit.UIHdrHeadroomUsageLimit.Unspecified
 F:UIKit.UIHingeStatus.Closed
 F:UIKit.UIHingeStatus.FullyOpen
 F:UIKit.UIHingeStatus.PartiallyOpen
@@ -58495,7 +58492,6 @@ T:UIKit.UIGraphicsRendererFormat
 T:UIKit.UIGravityBehavior
 T:UIKit.UIGuidedAccessAccessibilityFeature
 T:UIKit.UIGuidedAccessErrorCode
-T:UIKit.UIHdrHeadroomUsageLimit
 T:UIKit.UIHinge
 T:UIKit.UIHingeInteraction
 T:UIKit.UIHingeInteractionUpdate

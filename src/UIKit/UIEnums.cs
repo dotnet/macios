@@ -4920,11 +4920,15 @@ namespace UIKit {
 		Prominent,
 	}
 
+	/// <summary>Enumerates the limits on the HDR headroom a view can use.</summary>
 	[TV (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum UIHdrHeadroomUsageLimit : long {
+		/// <summary>No limit is specified.</summary>
 		Unspecified = -1,
+		/// <summary>The view uses HDR headroom only while it's active.</summary>
 		Active,
+		/// <summary>The view doesn't use HDR headroom.</summary>
 		Inactive,
 	}
 

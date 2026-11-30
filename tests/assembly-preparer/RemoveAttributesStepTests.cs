@@ -40,11 +40,15 @@ public class RemoveAttributesStepTests : BaseClass {
 	[TestCase (true, RegistrarMode.ManagedStatic, "link", false, false)]
 	[TestCase (true, RegistrarMode.TrimmableStatic, "copy", false, false)]
 	[TestCase (true, RegistrarMode.TrimmableStatic, "link", true, false)]
-	[TestCase (true, RegistrarMode.TrimmableStatic, "link", false, false, "-remove-register-attributes")]
-	[TestCase (false, RegistrarMode.TrimmableStatic, "link", false, false, "+remove-register-attributes")]
-	[TestCase (true, RegistrarMode.TrimmableStatic, "link", false, false, "-remove-register-attributes", XamarinRuntime.NativeAOT)]
-	[TestCase (true, RegistrarMode.TrimmableStatic, "link", false, true, "+remove-register-attributes", XamarinRuntime.NativeAOT)]
-	public void Preparation (bool eligible, RegistrarMode registrar, string trimMode, bool dynamicRegistrationSupported, bool expectedRemoval, string? optimization = null, XamarinRuntime runtime = XamarinRuntime.MonoVM)
+	[TestCase (true, RegistrarMode.TrimmableStatic, "link", false, false, "-trim-register-attributes")]
+	[TestCase (false, RegistrarMode.TrimmableStatic, "link", false, false, "+trim-register-attributes")]
+	[TestCase (true, RegistrarMode.TrimmableStatic, "link", false, false, "-trim-register-attributes", XamarinRuntime.NativeAOT)]
+	[TestCase (true, RegistrarMode.TrimmableStatic, "link", false, true, "+trim-register-attributes", XamarinRuntime.NativeAOT)]
+	[TestCase (true, RegistrarMode.TrimmableStatic, "link", false, false, null, XamarinRuntime.NativeAOT, false)]
+	[TestCase (true, RegistrarMode.TrimmableStatic, "link", false, false, "+trim-register-attributes", XamarinRuntime.CoreCLR, false)]
+	[TestCase (true, RegistrarMode.TrimmableStatic, "link", false, true, "-trim-register-attributes", XamarinRuntime.CoreCLR, true)]
+	[TestCase (true, RegistrarMode.TrimmableStatic, "link", true, false, null, XamarinRuntime.CoreCLR, true)]
+	public void Preparation (bool eligible, RegistrarMode registrar, string trimMode, bool dynamicRegistrationSupported, bool expectedRemoval, string? optimization = null, XamarinRuntime runtime = XamarinRuntime.MonoVM, bool? trimRegisterAttributes = null)
 	{
 		var directory = Xamarin.Cache.CreateTemporaryDirectory ();
 		var config = $"""
@@ -53,6 +57,7 @@ public class RemoveAttributesStepTests : BaseClass {
 			DynamicRegistrationSupported={dynamicRegistrationSupported}
 			XamarinRuntime={runtime}
 			{(optimization is null ? "" : $"Optimize={optimization}")}
+			TrimRegisterAttributes={trimRegisterAttributes}
 			TypeMapAssemblyName=_TypeMap
 			TypeMapOutputDirectory={Path.Combine (directory, "typemaps")}
 			UnmanagedCallersOnlyMapPath={Path.Combine (directory, "uco.txt")}

@@ -29,7 +29,7 @@ namespace Xamarin.Bundler {
 			"experimental-xforms-product-type",
 			"force-rejected-types-removal",
 			"redirect-class-handles",
-			"remove-register-attributes",
+			"trim-register-attributes",
 		};
 
 		static readonly ApplePlatform [] [] valid_platforms = new ApplePlatform [] [] {
@@ -51,7 +51,7 @@ namespace Xamarin.Bundler {
 			/* Opt.ExperimentalFormsProductType       */ new ApplePlatform [] { ApplePlatform.iOS, ApplePlatform.MacOSX, ApplePlatform.TVOS, ApplePlatform.MacCatalyst },
 			/* Opt.ForceRejectedTypesRemoval          */ new ApplePlatform [] { ApplePlatform.iOS,                       ApplePlatform.TVOS, ApplePlatform.MacCatalyst },
 			/* Opt.RedirectClassHandles               */ new ApplePlatform [] {                                                                                        },
-			/* Opt.RemoveRegisterAttributes           */ new ApplePlatform [] { ApplePlatform.iOS, ApplePlatform.MacOSX, ApplePlatform.TVOS, ApplePlatform.MacCatalyst },
+			/* Opt.TrimRegisterAttributes             */ new ApplePlatform [] { ApplePlatform.iOS, ApplePlatform.MacOSX, ApplePlatform.TVOS, ApplePlatform.MacCatalyst },
 		};
 
 		enum Opt {
@@ -73,7 +73,7 @@ namespace Xamarin.Bundler {
 			ExperimentalFormsProductType,
 			ForceRejectedTypesRemoval,
 			RedirectClassHandles,
-			RemoveRegisterAttributes,
+			TrimRegisterAttributes,
 		}
 
 		bool? [] values;
@@ -145,9 +145,9 @@ namespace Xamarin.Bundler {
 			set { values [(int) Opt.CustomAttributesRemoval] = value; }
 		}
 
-		public bool? RemoveRegisterAttributes {
-			get { return values [(int) Opt.RemoveRegisterAttributes]; }
-			set { values [(int) Opt.RemoveRegisterAttributes] = value; }
+		public bool? TrimRegisterAttributes {
+			get { return values [(int) Opt.TrimRegisterAttributes]; }
+			set { values [(int) Opt.TrimRegisterAttributes] = value; }
 		}
 
 		public bool? ExperimentalFormsProductType {
@@ -308,8 +308,8 @@ namespace Xamarin.Bundler {
 			if (!CustomAttributesRemoval.HasValue)
 				CustomAttributesRemoval = true;
 
-			if (!RemoveRegisterAttributes.HasValue)
-				RemoveRegisterAttributes = true;
+			if (!TrimRegisterAttributes.HasValue)
+				TrimRegisterAttributes = true;
 		}
 
 		public void Parse (ApplePlatform platform, string options, List<ProductException> messages)

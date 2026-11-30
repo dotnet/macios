@@ -264,8 +264,9 @@ class MainClass {
 		[TestCase ("managed-static", null, null, false)]
 		[TestCase ("trimmable-static", "false", null, false)]
 		[TestCase ("trimmable-static", null, "true", false)]
-		[TestCase ("trimmable-static", null, null, true, "-remove-register-attributes")]
-		public void ExportAttributeRemovalEligibility (string registrar, string? trimExportAttributes, string? dynamicRegistrationSupported, bool expectedRemoval, string? optimization = null)
+		[TestCase ("trimmable-static", null, null, true, "-trim-register-attributes")]
+		[TestCase ("trimmable-static", null, null, true, null, "false")]
+		public void ExportAttributeRemovalEligibility (string registrar, string? trimExportAttributes, string? dynamicRegistrationSupported, bool expectedRemoval, string? optimization = null, string? trimRegisterAttributes = null)
 		{
 			var platform = ApplePlatform.iOS;
 			var runtimeIdentifiers = "iossimulator-arm64";
@@ -287,6 +288,8 @@ class MainClass {
 				properties ["DynamicRegistrationSupported"] = dynamicRegistrationSupported;
 			if (optimization is not null)
 				properties ["AppBundleExtraOptions"] = $"--optimize={optimization}";
+			if (trimRegisterAttributes is not null)
+				properties ["TrimRegisterAttributes"] = trimRegisterAttributes;
 
 			var target = "Compile;_ComputePublishTrimmed;_ComputeLinkMode;_ComputeLinkerArguments;_PrepareAssemblies;_SetDynamicRegistrationSupportedFeature;_SetTrimExportAttributesFeature;_ComputeFrameworkFilesToPublish;_ComputeDynamicLibrariesToPublish;ComputeFilesToPublish";
 			var assemblyDirectory = Path.Combine (GetObjDir (projectPath, platform, runtimeIdentifiers, configuration), "postprocessed-assemblies");
@@ -295,8 +298,17 @@ class MainClass {
 			var appAssemblyPath = Path.Combine (assemblyDirectory, project + ".dll");
 
 			AssertExportMetadata (platformAssemblyPath, appAssemblyPath, !expectedRemoval);
-			var trimRegisterAttributes = registrar == "trimmable-static" && dynamicRegistrationSupported != "true" && optimization != "-remove-register-attributes";
-			AssertRegisterMetadata (platformAssemblyPath, appAssemblyPath, !trimRegisterAttributes);
+			var expectedRegisterRemoval = registrar == "trimmable-static" && dynamicRegistrationSupported != "true" && optimization != "-trim-register-attributes" && trimRegisterAttributes != "false";
+			AssertRegisterMetadata (platformAssemblyPath, appAssemblyPath, !expectedRegisterRemoval);
+
+			if (trimRegisterAttributes == "false") {
+				properties ["TrimRegisterAttributes"] = "true";
+				DotNet.AssertBuild (projectPath, properties, target: target);
+				AssertRegisterMetadata (platformAssemblyPath, appAssemblyPath, false);
+				properties ["TrimRegisterAttributes"] = "false";
+				DotNet.AssertBuild (projectPath, properties, target: target);
+				AssertRegisterMetadata (platformAssemblyPath, appAssemblyPath, true);
+			}
 
 			if (expectedRemoval) {
 				properties ["DynamicRegistrationSupported"] = "true";

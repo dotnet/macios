@@ -38,35 +38,33 @@ namespace Xamarin.Linker.Steps {
 		{
 			// this avoids calling FullName (which allocates a string)
 			var attr_type = attribute.Constructor.DeclaringType;
-			if (!LinkContext.App.IsPostProcessingAssemblies) {
-				return attr_type.Namespace == Namespaces.Foundation
-					&& attr_type.Name == "RegisterAttribute"
-					&& LinkContext.App.Optimizations.RemoveRegisterAttributes == true
-					&& LinkContext.App.CanTrimRegistrarAttributes
-					&& LinkContext.App.Registrar == Xamarin.Bundler.RegistrarMode.TrimmableStatic
-					&& !LinkContext.App.DynamicRegistrationSupported
-					&& provider is TypeDefinition type
-					&& LinkContext.IsDirectBindingValue?.TryGetValue (type, out var isDirectBinding) == true
-					&& isDirectBinding == true;
-			}
-
-			if (attr_type.Name == "PreserveAttribute")
+			var preparing = !LinkContext.App.IsPostProcessingAssemblies;
+			if (!preparing && attr_type.Name == "PreserveAttribute")
 				return true;
 
 			switch (attr_type.Namespace) {
 			case Namespaces.ObjCRuntime:
 				switch (attr_type.Name) {
 				case "NativeNameAttribute":
-					return true;
+					return !preparing;
 				case "AdoptsAttribute":
-					return LinkContext.App.Optimizations.RegisterProtocols == true;
+					return !preparing && LinkContext.App.Optimizations.RegisterProtocols == true;
 				}
 				goto default;
 			case Namespaces.Foundation:
 				switch (attr_type.Name) {
+				case "RegisterAttribute":
+					return preparing
+						&& LinkContext.App.Optimizations.TrimRegisterAttributes == true
+						&& LinkContext.App.CanTrimRegistrarAttributes
+						&& LinkContext.App.Registrar == Xamarin.Bundler.RegistrarMode.TrimmableStatic
+						&& !LinkContext.App.DynamicRegistrationSupported
+						&& provider is TypeDefinition type
+						&& LinkContext.IsDirectBindingValue?.TryGetValue (type, out var isDirectBinding) == true
+						&& isDirectBinding == true;
 				case "ProtocolAttribute":
 				case "ProtocolMemberAttribute":
-					return LinkContext.App.Optimizations.RegisterProtocols == true;
+					return !preparing && LinkContext.App.Optimizations.RegisterProtocols == true;
 				}
 				goto default;
 			default:

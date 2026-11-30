@@ -1260,6 +1260,7 @@ namespace FSKit {
 		void PreallocateSpace (FSItem file, long offset, nuint length, FSPreallocateFlags flags, FSExtentPacker packer, FSVolumeKernelOffloadedIoOperationsPreallocateSpaceHandler reply);
 	}
 
+	/// <summary>Enumerates the options for preallocating space for a file.</summary>
 #if !STABLE_FSKIT
 	[Experimental ("APL0002")]
 #endif
@@ -1267,9 +1268,13 @@ namespace FSKit {
 	[Flags]
 	[Native]
 	enum FSPreallocateFlags : ulong {
+		/// <summary>Allocates contiguous space.</summary>
 		Contiguous = 0x2,
+		/// <summary>Allocates all the requested space, or no space at all.</summary>
 		All = 0x4,
+		/// <summary>Allocates space that isn't freed when the file is closed.</summary>
 		Persist = 0x8,
+		/// <summary>Allocates space from the end of the file.</summary>
 		FromEof = 0x10,
 	}
 

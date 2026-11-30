@@ -195,10 +195,12 @@ namespace CoreMidi {
 		Detach = 1 << 1,
 	}
 
+	/// <summary>Enumerates the options of a program change message.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (15, 0)]
 	[NativeName ("MIDIProgramChangeOptions")]
 	[Flags]
 	public enum MidiProgramChangeOptions : byte {
+		/// <summary>The bank value in the message is valid.</summary>
 		BankValid = 1 << 0,
 	}
 

@@ -7421,18 +7421,18 @@ namespace AVFoundation {
 		bool CanApplyOutputSettings ([NullAllowed] NSDictionary outputSettings, AVMediaTypes mediaType);
 
 		/// <summary>Determines whether the writer supports the audio settings for the specified media type.</summary>
-		/// <param name="outputSettings">The audio settings.</param>
+		/// <param name="outputSettings">The audio settings, or <see langword="null" /> for passthrough.</param>
 		/// <param name="mediaType">The media type to check.</param>
 		/// <returns>Whether the settings are supported.</returns>
 		[Wrap ("CanApplyOutputSettings (outputSettings.GetDictionary (), mediaType.GetConstant ()!)")]
-		bool CanApplyOutputSettings (AudioSettings outputSettings, AVMediaTypes mediaType);
+		bool CanApplyOutputSettings ([NullAllowed] AudioSettings outputSettings, AVMediaTypes mediaType);
 
 		/// <summary>Determines whether the writer supports the video settings for the specified media type.</summary>
-		/// <param name="outputSettings">The compressed video settings.</param>
+		/// <param name="outputSettings">The compressed video settings, or <see langword="null" /> for passthrough.</param>
 		/// <param name="mediaType">The media type to check.</param>
 		/// <returns>Whether the settings are supported.</returns>
 		[Wrap ("CanApplyOutputSettings (outputSettings.GetDictionary (), mediaType.GetConstant ()!)")]
-		bool CanApplyOutputSettings (AVVideoSettingsCompressed outputSettings, AVMediaTypes mediaType);
+		bool CanApplyOutputSettings ([NullAllowed] AVVideoSettingsCompressed outputSettings, AVMediaTypes mediaType);
 
 		[Export ("canAddInput:")]
 		bool CanAddInput (AVAssetWriterInput input);

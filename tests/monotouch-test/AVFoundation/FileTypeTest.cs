@@ -37,6 +37,10 @@ namespace MonoTouchFixtures.AVFoundation {
 				Assert.That (writer.AvailableMediaTypes, Is.Not.Empty, "Available media type identifiers");
 				Assert.That (writer.CanApplyOutputSettings ((NSDictionary?) null, AVMediaTypes.Video),
 					Is.EqualTo (writer.CanApplyOutputSettings ((NSDictionary?) null, "vide")), "Passthrough settings");
+				Assert.That (writer.CanApplyOutputSettings ((AudioSettings?) null, AVMediaTypes.Audio),
+					Is.EqualTo (writer.CanApplyOutputSettings ((NSDictionary?) null, "soun")), "Audio passthrough settings");
+				Assert.That (writer.CanApplyOutputSettings ((AVVideoSettingsCompressed?) null, AVMediaTypes.Video),
+					Is.EqualTo (writer.CanApplyOutputSettings ((NSDictionary?) null, "vide")), "Video passthrough settings");
 			} finally {
 				File.Delete (path);
 			}

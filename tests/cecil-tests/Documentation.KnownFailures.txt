@@ -5011,10 +5011,6 @@ F:Network.NWPathUnsatisfiedReason.CellularDenied
 F:Network.NWPathUnsatisfiedReason.LocalNetworkDenied
 F:Network.NWPathUnsatisfiedReason.NotAvailable
 F:Network.NWPathUnsatisfiedReason.WifiDenied
-F:NetworkExtension.NEAppPushManagerError.ConfigurationInvalid
-F:NetworkExtension.NEAppPushManagerError.ConfigurationNotLoaded
-F:NetworkExtension.NEAppPushManagerError.InactiveSession
-F:NetworkExtension.NEAppPushManagerError.InternalError
 F:NetworkExtension.NEDnsProtocol.Cleartext
 F:NetworkExtension.NEDnsProtocol.Https
 F:NetworkExtension.NEDnsProtocol.Tls
@@ -56777,7 +56773,6 @@ T:Network.NWWebSocketRequest
 T:Network.NWWebSocketResponse
 T:NetworkExtension.NEAppProxyFlowOpenCallback
 T:NetworkExtension.NEAppPushManager
-T:NetworkExtension.NEAppPushManagerError
 T:NetworkExtension.NEAppPushProvider
 T:NetworkExtension.NEDatagramAndFlowEndpointsRead
 T:NetworkExtension.NEDatagramRead

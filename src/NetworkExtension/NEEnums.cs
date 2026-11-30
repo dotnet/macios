@@ -487,14 +487,19 @@ namespace NetworkExtension {
 	}
 #endif
 
+	/// <summary>Enumerates the errors reported by an app push manager.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	[ErrorDomain ("NEAppPushErrorDomain")]
 	public enum NEAppPushManagerError : long {
+		/// <summary>The configuration is invalid.</summary>
 		ConfigurationInvalid = 1,
+		/// <summary>The configuration needs to be loaded.</summary>
 		ConfigurationNotLoaded = 2,
+		/// <summary>An internal error occurred.</summary>
 		InternalError = 3,
+		/// <summary>The session isn't active.</summary>
 		InactiveSession = 4,
 	}
 

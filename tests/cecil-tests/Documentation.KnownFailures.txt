@@ -2515,11 +2515,6 @@ F:CryptoTokenKit.TKTokenOperation.None
 F:CryptoTokenKit.TKTokenOperation.PerformKeyExchange
 F:CryptoTokenKit.TKTokenOperation.ReadData
 F:CryptoTokenKit.TKTokenOperation.SignData
-F:DeviceDiscoveryExtension.DDDeviceState.Activated
-F:DeviceDiscoveryExtension.DDDeviceState.Activating
-F:DeviceDiscoveryExtension.DDDeviceState.Authorized
-F:DeviceDiscoveryExtension.DDDeviceState.Invalid
-F:DeviceDiscoveryExtension.DDDeviceState.Invalidating
 F:DeviceDiscoveryExtension.DDDeviceSupports.BluetoothHid
 F:DeviceDiscoveryExtension.DDDeviceSupports.BluetoothPairingLE
 F:DeviceDiscoveryExtension.DDDeviceSupports.BluetoothTransportBridging
@@ -54475,7 +54470,6 @@ T:DeviceCheck.DCAppAttestService
 T:DeviceDiscoveryExtension.DDDevice
 T:DeviceDiscoveryExtension.DDDeviceEvent
 T:DeviceDiscoveryExtension.DDDeviceProtocolStrings
-T:DeviceDiscoveryExtension.DDDeviceState
 T:DeviceDiscoveryExtension.DDDeviceSupports
 T:DeviceDiscoveryExtension.DDDeviceWiFiAwareServiceRole
 T:DeviceDiscoveryExtension.DDDiscoverySession

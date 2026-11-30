@@ -41,13 +41,19 @@ namespace DeviceDiscoveryExtension {
 		AccessorySetup = 6,
 	}
 
+	/// <summary>Enumerates the states of a device.</summary>
 	[Mac (15, 0), iOS (16, 0), MacCatalyst (18, 0), NoTV]
 	[Native]
 	public enum DDDeviceState : long {
+		/// <summary>The device is in an invalid or unapproved state.</summary>
 		Invalid = 0,
+		/// <summary>The user selected the device.</summary>
 		Activating = 10,
+		/// <summary>The device is authorized and connected.</summary>
 		Activated = 20,
+		/// <summary>The user authorized the device.</summary>
 		Authorized = 25,
+		/// <summary>The device is being invalidated.</summary>
 		Invalidating = 30,
 	}
 

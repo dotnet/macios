@@ -4991,11 +4991,15 @@ namespace WebKit {
 		ExitingFullscreen,
 	}
 
+	/// <summary>Enumerates the results of a dialog shown for a web page.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum WKDialogResult : long {
+		/// <summary>Show the default dialog.</summary>
 		ShowDefault = 1,
+		/// <summary>Ask the user again.</summary>
 		AskAgain,
+		/// <summary>The app handled the dialog.</summary>
 		Handled,
 	}
 

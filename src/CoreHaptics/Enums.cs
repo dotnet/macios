@@ -114,33 +114,58 @@ namespace CoreHaptics {
 		AudioCustom,
 	}
 
+	/// <summary>Enumerates the errors reported by Core Haptics.</summary>
 	[TV (14, 0)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum CHHapticErrorCode : long {
+		/// <summary>The engine isn't running.</summary>
 		EngineNotRunning = -4805,
+		/// <summary>The operation isn't permitted.</summary>
 		OperationNotPermitted = -4806,
+		/// <summary>The engine timed out while starting.</summary>
 		EngineStartTimeout = -4808,
+		/// <summary>The operation isn't supported.</summary>
 		NotSupported = -4809,
+		/// <summary>The haptic server failed to initialize.</summary>
 		ServerInitFailed = -4810,
+		/// <summary>The haptic server was interrupted.</summary>
 		ServerInterrupted = -4811,
+		/// <summary>The pattern player is invalid.</summary>
 		InvalidPatternPlayer = -4812,
+		/// <summary>The pattern data is invalid.</summary>
 		InvalidPatternData = -4813,
+		/// <summary>The pattern dictionary is invalid.</summary>
 		InvalidPatternDictionary = -4814,
+		/// <summary>The audio session is invalid.</summary>
 		InvalidAudioSession = -4815,
+		/// <summary>An engine parameter is invalid.</summary>
 		InvalidEngineParameter = -4816,
+		/// <summary>A parameter type is invalid.</summary>
 		InvalidParameterType = -4820,
+		/// <summary>An event type is invalid.</summary>
 		InvalidEventType = -4821,
+		/// <summary>An event time is invalid.</summary>
 		InvalidEventTime = -4822,
+		/// <summary>An event duration is invalid.</summary>
 		InvalidEventDuration = -4823,
+		/// <summary>An audio resource is invalid.</summary>
 		InvalidAudioResource = -4824,
+		/// <summary>A resource isn't available.</summary>
 		ResourceNotAvailable = -4825,
+		/// <summary>An event entry is invalid.</summary>
 		BadEventEntry = -4830,
+		/// <summary>A parameter entry is invalid.</summary>
 		BadParameterEntry = -4831,
+		/// <summary>A time value is invalid.</summary>
 		InvalidTime = -4840,
+		/// <summary>The file wasn't found.</summary>
 		FileNotFound = -4851,
+		/// <summary>There isn't enough power.</summary>
 		InsufficientPower = -4897,
+		/// <summary>An unknown error occurred.</summary>
 		UnknownError = -4898,
+		/// <summary>A memory error occurred.</summary>
 		MemoryError = -4899,
 	}
 

@@ -6068,10 +6068,6 @@ F:UIKit.UIImpactFeedbackStyle.Soft
 F:UIKit.UILayoutPriority.DragThatCannotResizeScene
 F:UIKit.UILayoutPriority.DragThatCanResizeScene
 F:UIKit.UILayoutPriority.SceneSizeStayPut
-F:UIKit.UIMenuElementAttributes.Destructive
-F:UIKit.UIMenuElementAttributes.Disabled
-F:UIKit.UIMenuElementAttributes.Hidden
-F:UIKit.UIMenuElementAttributes.KeepsMenuPresented
 F:UIKit.UIMenuElementImageVisibility.Automatic
 F:UIKit.UIMenuElementImageVisibility.Hidden
 F:UIKit.UIMenuElementImageVisibility.Visible
@@ -58297,7 +58293,6 @@ T:UIKit.UIMainMenuSystemConfiguration
 T:UIKit.UIMenu
 T:UIKit.UIMenuDisplayPreferences
 T:UIKit.UIMenuElement
-T:UIKit.UIMenuElementAttributes
 T:UIKit.UIMenuElementHighlightStateUpdateHandler
 T:UIKit.UIMenuElementImageVisibility
 T:UIKit.UIMenuElementProviderCompletion

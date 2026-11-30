@@ -3799,12 +3799,17 @@ namespace UIKit {
 		Mixed,
 	}
 
+	/// <summary>Enumerates the attributes of a menu element.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIMenuElementAttributes : ulong {
+		/// <summary>The element is disabled.</summary>
 		Disabled = 1uL << 0,
+		/// <summary>The element performs a destructive action.</summary>
 		Destructive = 1uL << 1,
+		/// <summary>The element is hidden.</summary>
 		Hidden = 1uL << 2,
+		/// <summary>The menu stays open after the element is selected.</summary>
 		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 		KeepsMenuPresented = 1uL << 3,
 	}

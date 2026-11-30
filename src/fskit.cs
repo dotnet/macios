@@ -1385,11 +1385,11 @@ namespace FSKit {
 	[Mac (15, 4)]
 	[Native]
 	public enum FSSyncFlags : long {
-		/// <summary>Synchronized I/O with file-integrity completion.</summary>
+		/// <summary>Waits until the data and the metadata needed to read it back are written.</summary>
 		Wait = 1,
 		/// <summary>Starts the I/O but doesn't wait for it to finish.</summary>
 		NoWait = 2,
-		/// <summary>Synchronized I/O with data-integrity completion.</summary>
+		/// <summary>Waits until the data is written, but not necessarily the metadata.</summary>
 		DWait = 4,
 	}
 

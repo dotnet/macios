@@ -27858,12 +27858,15 @@ namespace AVFoundation {
 		SubjectTooClose,
 	}
 
+	/// <summary>Enumerates how per-frame HDR display metadata is handled by a video composition.</summary>
 	[MacCatalyst (17, 0), NoTV, iOS (17, 0)]
 	[NativeName ("AVVideoCompositionPerFrameHDRDisplayMetadataPolicy")]
 	enum AVVideoCompositionPerFrameHdrDisplayMetadataPolicy {
+		/// <summary>Pass through the metadata from the source.</summary>
 		[Field ("AVVideoCompositionPerFrameHDRDisplayMetadataPolicyPropagate")]
 		Propagate,
 
+		/// <summary>Generate the metadata.</summary>
 		[Field ("AVVideoCompositionPerFrameHDRDisplayMetadataPolicyGenerate")]
 		Generate,
 	}

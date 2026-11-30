@@ -893,8 +893,6 @@ F:AVFoundation.AVVideoCodecType.AppleProResRaw
 F:AVFoundation.AVVideoCodecType.AppleProResRawHQ
 F:AVFoundation.AVVideoCodecType.HevcWithAlpha
 F:AVFoundation.AVVideoCodecType.JpegXl
-F:AVFoundation.AVVideoCompositionPerFrameHdrDisplayMetadataPolicy.Generate
-F:AVFoundation.AVVideoCompositionPerFrameHdrDisplayMetadataPolicy.Propagate
 F:AVFoundation.AVVideoRange.Hlg
 F:AVFoundation.AVVideoRange.PQ
 F:AVFoundation.AVVideoRange.Sdr
@@ -54087,7 +54085,6 @@ T:AVFoundation.AVVideoCompositionCreateCallback
 T:AVFoundation.AVVideoCompositionDetermineValidityCallback
 T:AVFoundation.AVVideoCompositionInstruction
 T:AVFoundation.AVVideoCompositionLayerInstruction
-T:AVFoundation.AVVideoCompositionPerFrameHdrDisplayMetadataPolicy
 T:AVFoundation.AVVideoCompositionRenderContext
 T:AVFoundation.AVVideoCompositionRenderHint
 T:AVFoundation.AVVideoLogTransferFunction

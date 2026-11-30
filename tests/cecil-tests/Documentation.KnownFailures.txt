@@ -6063,9 +6063,6 @@ F:UIKit.UIFocusHeading.First
 F:UIKit.UIFocusHeading.Last
 F:UIKit.UIFontTextStyle.ExtraLargeTitle
 F:UIKit.UIFontTextStyle.ExtraLargeTitle2
-F:UIKit.UIImageSymbolVariableValueMode.Automatic
-F:UIKit.UIImageSymbolVariableValueMode.Color
-F:UIKit.UIImageSymbolVariableValueMode.Draw
 F:UIKit.UIImageSymbolWeight.Black
 F:UIKit.UIImageSymbolWeight.Bold
 F:UIKit.UIImageSymbolWeight.Heavy
@@ -58492,7 +58489,6 @@ T:UIKit.UIImageReader
 T:UIKit.UIImageReaderConfiguration
 T:UIKit.UIImageResizingModeExtensions
 T:UIKit.UIImageSymbolConfiguration
-T:UIKit.UIImageSymbolVariableValueMode
 T:UIKit.UIImageSymbolWeight
 T:UIKit.UIImageView
 T:UIKit.UIIndirectScribbleInteraction

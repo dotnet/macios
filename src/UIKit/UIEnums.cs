@@ -4950,11 +4950,15 @@ namespace UIKit {
 		Gradient,
 	}
 
+	/// <summary>Enumerates how a symbol image renders its variable value.</summary>
 	[TV (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum UIImageSymbolVariableValueMode : long {
+		/// <summary>The system picks the mode.</summary>
 		Automatic = 0,
+		/// <summary>The variable value changes the color of the layers.</summary>
 		Color,
+		/// <summary>The variable value changes how much of the symbol is drawn.</summary>
 		Draw,
 	}
 

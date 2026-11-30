@@ -6090,14 +6090,20 @@ namespace HealthKit {
 	interface HKStateOfMindType {
 	}
 
+	/// <summary>Enumerates the risk levels of a PHQ-9 depression assessment.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	[NativeName ("HKPHQ9AssessmentRisk")]
 	public enum HKPhq9AssessmentRisk : long {
+		/// <summary>None to minimal depression.</summary>
 		NoneToMinimal = 1,
+		/// <summary>Mild depression.</summary>
 		Mild,
+		/// <summary>Moderate depression.</summary>
 		Moderate,
+		/// <summary>Moderately severe depression.</summary>
 		ModeratelySevere,
+		/// <summary>Severe depression.</summary>
 		Severe,
 	}
 

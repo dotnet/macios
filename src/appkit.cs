@@ -135,10 +135,13 @@ namespace AppKit {
 		All = (Up | Down),
 	}
 
+	/// <summary>Enumerates how content is shared with other people.</summary>
 	[Native]
 	[Mac (15, 0), NoMacCatalyst]
 	enum NSSharingCollaborationMode : long {
+		/// <summary>Sends a copy of the content to the recipients.</summary>
 		SendCopy,
+		/// <summary>Shares the content so the recipients can collaborate on the same copy.</summary>
 		Collaborate,
 	}
 

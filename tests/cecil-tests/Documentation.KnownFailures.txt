@@ -52,8 +52,6 @@ F:AdServices.AAAttributionErrorCode.InternalError
 F:AdServices.AAAttributionErrorCode.NetworkError
 F:AdServices.AAAttributionErrorCode.PlatformNotSupported
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
-F:AppKit.NSSharingCollaborationMode.Collaborate
-F:AppKit.NSSharingCollaborationMode.SendCopy
 F:AppKit.NSTextAttachmentViewProviderReusePolicy.EditingInlineParagraphs
 F:AppKit.NSTextAttachmentViewProviderReusePolicy.ScrollingOutOfViewport
 F:AppKit.NSTextContentManagerEnumerationOptions.None
@@ -53476,7 +53474,6 @@ T:AppKit.NSSecureTextFieldCell
 T:AppKit.NSSegmentBackgroundStyle_NSSegmentedCell
 T:AppKit.NSSegmentedCell
 T:AppKit.NSSegmentedControl
-T:AppKit.NSSharingCollaborationMode
 T:AppKit.NSSharingCollaborationModeRestriction
 T:AppKit.NSSharingService
 T:AppKit.NSSharingServiceAnchoringViewForSharingService

@@ -70,6 +70,7 @@ namespace SensorKit {
 		Brightness,
 	}
 
+	/// <summary>Enumerates how much soft sounds are boosted by the Headphone Accommodations media enhancement.</summary>
 	[iOS (26, 0)]
 	[MacCatalyst (26, 0)]
 	[Native]
@@ -77,8 +78,11 @@ namespace SensorKit {
 		/// <summary>No boosting is applied to soft sounds.</summary>
 		[iOS (26, 4), MacCatalyst (26, 4)]
 		None = 0,
+		/// <summary>Soft sounds are boosted slightly.</summary>
 		Slight = 1,
+		/// <summary>Soft sounds are boosted moderately.</summary>
 		Moderate,
+		/// <summary>Soft sounds are boosted strongly.</summary>
 		Strong,
 	}
 

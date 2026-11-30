@@ -359,17 +359,27 @@ namespace UIKit {
 		Standard = 0xffff,
 	}
 
+	/// <summary>Enumerates the ways a rectangle can be aligned relative to another rectangle.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSRectAlignment : long {
+		/// <summary>No alignment.</summary>
 		None = 0,
+		/// <summary>Aligned to the top.</summary>
 		Top,
+		/// <summary>Aligned to the top leading corner.</summary>
 		TopLeading,
+		/// <summary>Aligned to the leading edge.</summary>
 		Leading,
+		/// <summary>Aligned to the bottom leading corner.</summary>
 		BottomLeading,
+		/// <summary>Aligned to the bottom.</summary>
 		Bottom,
+		/// <summary>Aligned to the bottom trailing corner.</summary>
 		BottomTrailing,
+		/// <summary>Aligned to the trailing edge.</summary>
 		Trailing,
+		/// <summary>Aligned to the top trailing corner.</summary>
 		TopTrailing,
 	}
 

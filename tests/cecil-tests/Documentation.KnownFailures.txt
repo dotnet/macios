@@ -6030,15 +6030,6 @@ F:TVServices.TVTopShelfItemImageTraits.Scale2x
 F:TVServices.TVTopShelfSectionedItemImageShape.Hdtv
 F:TVServices.TVTopShelfSectionedItemImageShape.Poster
 F:TVServices.TVTopShelfSectionedItemImageShape.Square
-F:UIKit.NSRectAlignment.Bottom
-F:UIKit.NSRectAlignment.BottomLeading
-F:UIKit.NSRectAlignment.BottomTrailing
-F:UIKit.NSRectAlignment.Leading
-F:UIKit.NSRectAlignment.None
-F:UIKit.NSRectAlignment.Top
-F:UIKit.NSRectAlignment.TopLeading
-F:UIKit.NSRectAlignment.TopTrailing
-F:UIKit.NSRectAlignment.Trailing
 F:UIKit.NSTextBlockDimension.Height
 F:UIKit.NSTextBlockDimension.MaximumHeight
 F:UIKit.NSTextBlockDimension.MaximumWidth
@@ -58582,7 +58573,6 @@ T:UIKit.NSDiffableDataSourceTransaction`2
 T:UIKit.NSObject_UIAccessibilityHitTest
 T:UIKit.NSObject_UIAccessibilityTextNavigation
 T:UIKit.NSObject_UIAccessibilityTextOperations
-T:UIKit.NSRectAlignment
 T:UIKit.NSTextAttachmentViewProvider
 T:UIKit.NSTextBlock
 T:UIKit.NSTextBlockDimension

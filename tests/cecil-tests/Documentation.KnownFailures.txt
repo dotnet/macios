@@ -5546,12 +5546,6 @@ F:Security.TlsCipherSuite.RsaWithAes128GcmSha256
 F:Security.TlsCipherSuite.RsaWithAes256CbcSha
 F:Security.TlsCipherSuite.RsaWithAes256CbcSha256
 F:Security.TlsCipherSuite.RsaWithAes256GcmSha384
-F:Security.TlsProtocolVersion.Dtls10
-F:Security.TlsProtocolVersion.Dtls12
-F:Security.TlsProtocolVersion.Tls10
-F:Security.TlsProtocolVersion.Tls11
-F:Security.TlsProtocolVersion.Tls12
-F:Security.TlsProtocolVersion.Tls13
 F:SensorKit.SRAcousticSettingsAccessibilityBackgroundSoundsName.Airplane
 F:SensorKit.SRAcousticSettingsAccessibilityBackgroundSoundsName.Babble
 F:SensorKit.SRAcousticSettingsAccessibilityBackgroundSoundsName.BalancedNoise
@@ -57240,7 +57234,6 @@ T:Security.SslCipherSuiteGroup
 T:Security.SslSessionConfig
 T:Security.SslSessionStrengthPolicy
 T:Security.TlsCipherSuite
-T:Security.TlsProtocolVersion
 T:SecurityUI.SFCertificatePresentation
 T:SensitiveContentAnalysis.SCSensitivityAnalysis
 T:SensitiveContentAnalysis.SCSensitivityAnalyzer

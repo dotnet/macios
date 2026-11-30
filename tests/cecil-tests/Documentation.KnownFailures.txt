@@ -5063,8 +5063,6 @@ F:TVMLKit.TVViewElementStyleType.Point
 F:TVMLKit.TVViewElementStyleType.String
 F:TVMLKit.TVViewElementStyleType.Transform
 F:TVMLKit.TVViewElementStyleType.Url
-F:TVServices.TVTopShelfCarouselContentStyle.Actions
-F:TVServices.TVTopShelfCarouselContentStyle.Details
 F:TVServices.TVTopShelfCarouselItemMediaOptions.AudioDescription
 F:TVServices.TVTopShelfCarouselItemMediaOptions.AudioDolbyAtmos
 F:TVServices.TVTopShelfCarouselItemMediaOptions.AudioTranscriptionClosedCaptioning
@@ -57201,7 +57199,6 @@ T:TVServices.TVContentItem
 T:TVServices.TVContentItemImageShapeExtensions
 T:TVServices.TVTopShelfAction
 T:TVServices.TVTopShelfCarouselContent
-T:TVServices.TVTopShelfCarouselContentStyle
 T:TVServices.TVTopShelfCarouselItem
 T:TVServices.TVTopShelfCarouselItemMediaOptions
 T:TVServices.TVTopShelfContentProvider

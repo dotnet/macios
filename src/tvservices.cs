@@ -120,9 +120,12 @@ namespace TVServices {
 		NativeHandle Constructor (NSUrl url);
 	}
 
+	/// <summary>Enumerates the content styles of a carousel on the top shelf.</summary>
 	[Native]
 	enum TVTopShelfCarouselContentStyle : long {
+		/// <summary>The carousel emphasizes the actions of an item.</summary>
 		Actions,
+		/// <summary>The carousel emphasizes the details of an item.</summary>
 		Details,
 	}
 

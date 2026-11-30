@@ -1211,12 +1211,15 @@ namespace FileProvider {
 		TypeAndCreator = 1uL << 10,
 	}
 
+	/// <summary>Enumerates the options for disconnecting a domain.</summary>
 	[NoMacCatalyst]
 	[NoiOS]
 	[Native]
 	[Flags]
 	enum NSFileProviderManagerDisconnectionOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0,
+		/// <summary>The disconnection is temporary.</summary>
 		Temporary = 1,
 	}
 

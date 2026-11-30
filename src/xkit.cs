@@ -5483,6 +5483,7 @@ namespace UIKit {
 		VisibleArea,
 	}
 
+	/// <summary>Enumerates the animations a Writing Tools coordinator can apply to text.</summary>
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
 	[Native]
 #if MONOMAC
@@ -5491,13 +5492,19 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorTextAnimation : long
 #endif
 	{
+		/// <summary>Shows that Writing Tools is about to change the text.</summary>
 		Anticipate,
+		/// <summary>Animates the removal of text.</summary>
 		Remove,
+		/// <summary>Animates the insertion of text.</summary>
 		Insert,
+		/// <summary>Shows that Writing Tools is about to change the text, while the text view is inactive.</summary>
 		[NoiOS, NoMacCatalyst]
 		AnticipateInactive = 8,
+		/// <summary>Animates the translation of text.</summary>
 		[NoiOS, NoMacCatalyst]
 		Translate = 9,
+		/// <summary>Draws attention to a grammar issue in the text.</summary>
 		[MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 		IndicateGrammar = 10,
 	}

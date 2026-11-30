@@ -6056,8 +6056,6 @@ F:UIKit.UIDataDetectorType.Money
 F:UIKit.UIDataDetectorType.PhysicalValue
 F:UIKit.UIDatePickerMode.YearAndMonth
 F:UIKit.UIDocumentBrowserErrorCode.NoLocationAvailable
-F:UIKit.UIDragLiftBehavior.Default
-F:UIKit.UIDragLiftBehavior.Extended
 F:UIKit.UIEditingInteractionConfiguration.Default
 F:UIKit.UIEditingInteractionConfiguration.None
 F:UIKit.UIEditMenuArrowDirection.Automatic
@@ -58484,7 +58482,6 @@ T:UIKit.UIDocumentViewController
 T:UIKit.UIDocumentViewControllerLaunchOptions
 T:UIKit.UIDocumentViewForPreview
 T:UIKit.UIDocViewController
-T:UIKit.UIDragLiftBehavior
 T:UIKit.UIDynamicAnimator
 T:UIKit.UIDynamicBehavior
 T:UIKit.UIDynamicItemBehavior

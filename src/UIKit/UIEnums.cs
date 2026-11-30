@@ -5064,10 +5064,13 @@ namespace UIKit {
 	}
 
 	// NSUInteger -> UIDragInteraction.h
+	/// <summary>Enumerates the behaviors for lifting an item to drag it.</summary>
 	[NoTV, iOS (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum UIDragLiftBehavior : ulong {
+		/// <summary>The default lift behavior.</summary>
 		Default = 0,
+		/// <summary>An extended lift behavior.</summary>
 		Extended = 1,
 	}
 

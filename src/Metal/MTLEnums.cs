@@ -2302,14 +2302,20 @@ namespace Metal {
 		Vanish = 1,
 	}
 
+	/// <summary>Enumerates the layouts of instance descriptors in an instance acceleration structure.</summary>
 	[iOS (15, 0), MacCatalyst (15, 0), TV (16, 0)]
 	[Native]
 	public enum MTLAccelerationStructureInstanceDescriptorType : ulong {
+		/// <summary>The default instance descriptor layout.</summary>
 		Default = 0,
+		/// <summary>The descriptor includes a user-provided ID for each instance.</summary>
 		UserID = 1,
+		/// <summary>The descriptor supports motion (animated) instances.</summary>
 		Motion = 2,
+		/// <summary>The descriptor refers to its acceleration structure indirectly, using a resource ID.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
 		Indirect = 3,
+		/// <summary>The descriptor supports motion and refers to its acceleration structure indirectly.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
 		IndirectMotion = 4,
 	}

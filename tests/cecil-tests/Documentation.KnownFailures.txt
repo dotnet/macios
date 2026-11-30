@@ -3760,12 +3760,6 @@ F:Intents.INIntentIdentifier.AnswerCall
 F:Intents.INIntentIdentifier.HangUpCall
 F:Intents.INIntentIdentifier.None
 F:Intents.INIntentIdentifier.StartCall
-F:Intents.INMediaItemType.AlgorithmicRadioStation
-F:Intents.INMediaItemType.Music
-F:Intents.INMediaItemType.News
-F:Intents.INMediaItemType.PodcastStation
-F:Intents.INMediaItemType.RadioStation
-F:Intents.INMediaItemType.Station
 F:Intents.INMediaReference.CurrentlyPlaying
 F:Intents.INMediaReference.My
 F:Intents.INMediaReference.Unknown
@@ -56406,7 +56400,6 @@ T:Intents.INMediaDestination
 T:Intents.INMediaDestinationResolutionResult
 T:Intents.INMediaItem
 T:Intents.INMediaItemResolutionResult
-T:Intents.INMediaItemType
 T:Intents.INMediaReference
 T:Intents.INMediaSearch
 T:Intents.INMediaSortOrder

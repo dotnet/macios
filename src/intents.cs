@@ -2328,50 +2328,57 @@ namespace Intents {
 		Subway,
 	}
 
+	/// <summary>Enumerates the types of media items.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INMediaItemType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The type is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A song.</summary>
 		Song,
-		/// <summary>To be added.</summary>
+		/// <summary>An album.</summary>
 		Album,
-		/// <summary>To be added.</summary>
+		/// <summary>An artist.</summary>
 		Artist,
-		/// <summary>To be added.</summary>
+		/// <summary>A genre.</summary>
 		Genre,
-		/// <summary>To be added.</summary>
+		/// <summary>A playlist.</summary>
 		Playlist,
-		/// <summary>To be added.</summary>
+		/// <summary>A podcast show.</summary>
 		PodcastShow,
-		/// <summary>To be added.</summary>
+		/// <summary>A podcast episode.</summary>
 		PodcastEpisode,
-		/// <summary>To be added.</summary>
+		/// <summary>A podcast playlist.</summary>
 		PodcastPlaylist,
-		/// <summary>To be added.</summary>
+		/// <summary>A music station.</summary>
 		MusicStation,
-		/// <summary>To be added.</summary>
+		/// <summary>An audiobook.</summary>
 		AudioBook,
-		/// <summary>To be added.</summary>
+		/// <summary>A movie.</summary>
 		Movie,
-		/// <summary>To be added.</summary>
+		/// <summary>A TV show.</summary>
 		TVShow,
-		/// <summary>To be added.</summary>
+		/// <summary>A TV show episode.</summary>
 		TVShowEpisode,
-		/// <summary>To be added.</summary>
+		/// <summary>A music video.</summary>
 		MusicVideo,
+		/// <summary>A podcast station.</summary>
 		[MacCatalyst (13, 1)]
 		PodcastStation,
+		/// <summary>A radio station.</summary>
 		[MacCatalyst (13, 1)]
 		RadioStation,
+		/// <summary>A station.</summary>
 		[MacCatalyst (13, 1)]
 		Station,
+		/// <summary>Music in general.</summary>
 		[MacCatalyst (13, 1)]
 		Music,
+		/// <summary>A radio station that picks its content algorithmically.</summary>
 		[MacCatalyst (13, 1)]
 		AlgorithmicRadioStation,
+		/// <summary>News content.</summary>
 		[iOS (13, 4, 1)]
 		[MacCatalyst (13, 1)]
 		News,

@@ -60,8 +60,6 @@ F:ARKit.ARErrorCode.InvalidCollaborationData
 F:ARKit.ARErrorCode.LocationUnauthorized
 F:ARKit.ARErrorCode.MicrophoneUnauthorized
 F:ARKit.ARErrorCode.RequestFailed
-F:ARKit.ARSegmentationClass.None
-F:ARKit.ARSegmentationClass.Person
 F:ARKit.ARSessionRunOptions.ResetSceneReconstruction
 F:ARKit.ARSessionRunOptions.StopTrackedRaycasts
 F:ARKit.ARSkeletonJointName.Head
@@ -52897,7 +52895,6 @@ T:ARKit.ARQuickLookPreviewItem
 T:ARKit.ARRaycastQuery
 T:ARKit.ARRaycastResult
 T:ARKit.ARSCNPlaneGeometry
-T:ARKit.ARSegmentationClass
 T:ARKit.ARSessionCaptureHighResolutionFrame
 T:ARKit.ARSkeleton
 T:ARKit.ARSkeleton2D

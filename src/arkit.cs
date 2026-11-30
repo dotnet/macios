@@ -297,8 +297,11 @@ namespace ARKit {
 		Any,
 	}
 
+	/// <summary>Enumerates the classes of a segmentation buffer.</summary>
 	public enum ARSegmentationClass : byte {
+		/// <summary>A pixel that doesn't belong to any class.</summary>
 		None = 0,
+		/// <summary>A pixel that belongs to a person.</summary>
 		Person = 255,
 	}
 

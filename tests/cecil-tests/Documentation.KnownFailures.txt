@@ -1803,10 +1803,6 @@ F:CoreMidi.MidiCIProfileIdStandard.ProfileIdByte1
 F:CoreMidi.MidiCIProfileIdStandard.ProfileLevel
 F:CoreMidi.MidiCIProfileIdStandard.ProfileNumber
 F:CoreMidi.MidiCIProfileIdStandard.ProfileVersion
-F:CoreMidi.MidiUmpFunctionBlockDirection.Bidirectional
-F:CoreMidi.MidiUmpFunctionBlockDirection.Input
-F:CoreMidi.MidiUmpFunctionBlockDirection.Output
-F:CoreMidi.MidiUmpFunctionBlockDirection.Unknown
 F:CoreMidi.MidiUmpFunctionBlockMidi1Info.NotMidi1
 F:CoreMidi.MidiUmpFunctionBlockMidi1Info.RestrictedBandwidth
 F:CoreMidi.MidiUmpFunctionBlockMidi1Info.UnrestrictedBandwidth
@@ -54621,7 +54617,6 @@ T:CoreMidi.MidiUmpEndpoint
 T:CoreMidi.MidiUmpEndpointManager
 T:CoreMidi.MidiUmpEndpointManagerDictionaryKey
 T:CoreMidi.MidiUmpFunctionBlock
-T:CoreMidi.MidiUmpFunctionBlockDirection
 T:CoreMidi.MidiUmpFunctionBlockMidi1Info
 T:CoreMidi.MidiUmpFunctionBlockUIHint
 T:CoreMidi.MidiUmpMutableEndpoint

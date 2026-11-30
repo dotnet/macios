@@ -273,12 +273,17 @@ namespace CoreMidi {
 		SenderReceiver = 3,
 	}
 
+	/// <summary>Enumerates the data directions of a function block.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDIUMPFunctionBlockDirection")]
 	public enum MidiUmpFunctionBlockDirection {
+		/// <summary>The direction is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The function block receives data.</summary>
 		Input = 1,
+		/// <summary>The function block sends data.</summary>
 		Output = 2,
+		/// <summary>The function block both sends and receives data.</summary>
 		Bidirectional = 3,
 	}
 

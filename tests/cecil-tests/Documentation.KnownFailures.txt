@@ -4738,9 +4738,6 @@ F:SafetyKit.SAErrorCode.InvalidArgument
 F:SafetyKit.SAErrorCode.NotAllowed
 F:SafetyKit.SAErrorCode.NotAuthorized
 F:SafetyKit.SAErrorCode.OperationFailed
-F:ScreenCaptureKit.SCCaptureResolutionType.Automatic
-F:ScreenCaptureKit.SCCaptureResolutionType.Best
-F:ScreenCaptureKit.SCCaptureResolutionType.Nominal
 F:ScreenCaptureKit.SCContentSharingPickerMode.MultipleApplications
 F:ScreenCaptureKit.SCContentSharingPickerMode.MultipleWindows
 F:ScreenCaptureKit.SCContentSharingPickerMode.SingleApplication
@@ -57107,7 +57104,6 @@ T:SceneKit.SCNReplicatorConstraint
 T:SceneKit.SCNSliderConstraint
 T:SceneKit.SCNTessellationSmoothingMode
 T:SceneKit.SCNTimingFunction
-T:ScreenCaptureKit.SCCaptureResolutionType
 T:ScreenCaptureKit.SCClipBufferingOutput
 T:ScreenCaptureKit.SCClipBufferingOutputExportCompletionHandler
 T:ScreenCaptureKit.SCContentFilter

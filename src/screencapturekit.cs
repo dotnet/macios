@@ -173,11 +173,15 @@ namespace ScreenCaptureKit {
 		Always,
 	}
 
+	/// <summary>Enumerates how the resolution of a capture is chosen.</summary>
 	[NoiOS, NoTV, MacCatalyst (18, 2)]
 	[Native]
 	public enum SCCaptureResolutionType : long {
+		/// <summary>The system chooses the resolution.</summary>
 		Automatic,
+		/// <summary>The capture uses the best available resolution.</summary>
 		Best,
+		/// <summary>The capture uses the nominal resolution of the content.</summary>
 		Nominal,
 	}
 

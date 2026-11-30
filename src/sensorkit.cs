@@ -332,10 +332,13 @@ namespace SensorKit {
 		Dictation,
 	}
 
+	/// <summary>Enumerates the types of media events.</summary>
 	[NoTV, NoMac, iOS (16, 4), MacCatalyst (16, 4)]
 	[Native]
 	public enum SRMediaEventType : long {
+		/// <summary>The media appeared on screen.</summary>
 		OnScreen = 1,
+		/// <summary>The media went off screen.</summary>
 		OffScreen,
 	}
 

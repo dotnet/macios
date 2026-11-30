@@ -91,6 +91,8 @@ steps:
   env:
     MACIOS_UPLOAD_PREFIX: ${{ parameters.uploadPrefix }}
 
+- template: ../common/dotnet-profile-diagnostics.yml
+
 # expand all the prebuilt test dependencies
 - bash: |
     ls -Rla@ $(Build.SourcesDirectory)/artifacts

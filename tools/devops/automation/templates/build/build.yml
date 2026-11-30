@@ -176,6 +176,8 @@ steps:
       DOTNET_DbgMiniDumpType: 4
       DOTNET_DbgMiniDumpName: $(Agent.TempDirectory)/dotnet_%t_%p.minidump
 
+  - template: ../common/dotnet-profile-diagnostics.yml
+
   - ${{ each step in parameters.buildSteps }}:
       - ${{ each pair in step }}:
           ${{ pair.key }}: ${{ pair.value }}

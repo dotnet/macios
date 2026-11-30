@@ -1,0 +1,45 @@
+# Diagnose https://github.com/dotnet/macios/issues/27230
+steps:
+- bash: |
+    echo "Effective identity:"
+    id
+    echo "umask:"
+    umask
+    echo "HOME: ${HOME:-<unset>}"
+    echo "DOTNET_CLI_HOME: ${DOTNET_CLI_HOME:-<unset>}"
+    echo "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: ${DOTNET_ADD_GLOBAL_TOOLS_TO_PATH:-<unset>}"
+
+    cli_home="${DOTNET_CLI_HOME:-${HOME:-}}"
+    if [ -z "$cli_home" ]; then
+      echo "Cannot determine the .NET CLI profile directory."
+      exit 0
+    fi
+
+    profile="$cli_home/.dotnet"
+    shopt -s nullglob
+    sentinels=("$profile/"*.toolpath.sentinel)
+
+    if [ "${#sentinels[@]}" -eq 0 ]; then
+      echo "No toolpath sentinels found in $profile (the directory may be inaccessible)."
+    fi
+
+    for path in "$cli_home" "$profile" "${sentinels[@]}"; do
+      echo "Inspecting $path"
+      if [ ! -e "$path" ] && [ ! -L "$path" ]; then
+        echo "Path does not exist or is inaccessible."
+        continue
+      fi
+      ls -ldeO@ "$path" || echo "Could not inspect $path."
+      if [ -L "$path" ]; then
+        ls -ldeO@L "$path" || echo "Could not inspect the target of $path."
+      fi
+      if [ -w "$path" ]; then
+        echo "Writable: yes"
+      else
+        echo "Writable: no"
+      fi
+    done
+  displayName: 'Collect .NET profile diagnostics'
+  workingDirectory: "$(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)"
+  condition: failed()
+  continueOnError: true

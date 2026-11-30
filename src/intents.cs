@@ -2885,17 +2885,26 @@ namespace Intents {
 		CameraNotAccessible,
 	}
 
+	/// <summary>Enumerates the reasons why a contact can't be called by a start-call intent.</summary>
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INStartCallContactUnsupportedReason : long {
+		/// <summary>No matching contact was found.</summary>
 		NoContactFound = 1,
+		/// <summary>Calling multiple contacts isn't supported.</summary>
 		MultipleContactsUnsupported,
+		/// <summary>The contact has no handle with the requested label.</summary>
 		NoHandleForLabel,
+		/// <summary>The contact's handle is invalid.</summary>
 		InvalidHandle,
+		/// <summary>MMI or USSD codes aren't supported.</summary>
 		UnsupportedMmiUssd,
+		/// <summary>There is no call history to redial from.</summary>
 		NoCallHistoryForRedial,
+		/// <summary>There is no usable handle to redial.</summary>
 		NoUsableHandleForRedial,
+		/// <summary>The user must authenticate in the app first.</summary>
 		[NoTV, NoMac, iOS (17, 0), MacCatalyst (17, 0)]
 		RequiringInAppAuthentication,
 	}

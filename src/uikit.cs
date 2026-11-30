@@ -35057,12 +35057,15 @@ namespace UIKit {
 		UIPointerAccessory CreateArrow (UIPointerAccessoryPosition position);
 	}
 
+	/// <summary>Enumerates the visibility of a title bar's title.</summary>
 	[NoiOS]
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UITitlebarTitleVisibility : long {
+		/// <summary>The title is visible.</summary>
 		Visible,
+		/// <summary>The title is hidden.</summary>
 		Hidden,
 	}
 

@@ -1278,12 +1278,17 @@ namespace CoreMotion {
 		HeadphoneRight,
 	}
 
+	/// <summary>Enumerates the confidence in a high-frequency heart rate measurement.</summary>
 	[NoTV, NoMac, iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum CMHighFrequencyHeartRateDataConfidence : long {
+		/// <summary>Low confidence.</summary>
 		Low = 0,
+		/// <summary>Medium confidence.</summary>
 		Medium,
+		/// <summary>High confidence.</summary>
 		High,
+		/// <summary>The highest confidence.</summary>
 		Highest,
 	}
 

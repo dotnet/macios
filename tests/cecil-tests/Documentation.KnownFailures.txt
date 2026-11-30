@@ -4608,12 +4608,6 @@ F:Photos.PHAssetMediaSubtype.PhotoAnimation
 F:Photos.PHAssetMediaSubtype.SmartAlbumSpatial
 F:Photos.PHAssetMediaSubtype.VideoCinematic
 F:Photos.PHAssetMediaSubtype.VideoScreenRecording
-F:Photos.PHAssetRating.Five
-F:Photos.PHAssetRating.Four
-F:Photos.PHAssetRating.One
-F:Photos.PHAssetRating.Three
-F:Photos.PHAssetRating.Two
-F:Photos.PHAssetRating.Unset
 F:Photos.PHAssetResourceType.AdjustmentBasePairedVideo
 F:Photos.PHAssetResourceType.AdjustmentBaseVideo
 F:Photos.PHAssetResourceType.FullSizePairedVideo
@@ -56863,7 +56857,6 @@ T:Phase.PhaseUpdateMode
 T:Photos.FigExifCustomRenderedValue
 T:Photos.PHAssetExtendedMetadata
 T:Photos.PHAssetPlaybackStyle
-T:Photos.PHAssetRating
 T:Photos.PHAssetResourceUploadJob
 T:Photos.PHAssetResourceUploadJobAction
 T:Photos.PHAssetResourceUploadJobChangeRequest

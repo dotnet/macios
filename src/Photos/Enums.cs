@@ -340,14 +340,21 @@ namespace Photos {
 		CameraAutoAdjusted = 3,
 	}
 
+	/// <summary>Enumerates the star ratings that can be given to an asset.</summary>
 	[TV (27, 0), Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum PHAssetRating : long {
+		/// <summary>The asset has no rating.</summary>
 		Unset = 0,
+		/// <summary>A rating of one star.</summary>
 		One,
+		/// <summary>A rating of two stars.</summary>
 		Two,
+		/// <summary>A rating of three stars.</summary>
 		Three,
+		/// <summary>A rating of four stars.</summary>
 		Four,
+		/// <summary>A rating of five stars.</summary>
 		Five,
 	}
 

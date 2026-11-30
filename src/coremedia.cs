@@ -270,11 +270,14 @@ namespace CoreMedia {
 		AppleLog2,
 	}
 
+	/// <summary>Enumerates the hero eye of stereoscopic video, the eye whose view is used for monoscopic display.</summary>
 	[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 	enum CMFormatDescriptionHeroEye {
+		/// <summary>The left eye.</summary>
 		[Field ("kCMFormatDescriptionHeroEye_Left")]
 		Left,
 
+		/// <summary>The right eye.</summary>
 		[Field ("kCMFormatDescriptionHeroEye_Right")]
 		Right,
 	}

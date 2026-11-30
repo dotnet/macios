@@ -5063,10 +5063,6 @@ F:TVMLKit.TVViewElementStyleType.Point
 F:TVMLKit.TVViewElementStyleType.String
 F:TVMLKit.TVViewElementStyleType.Transform
 F:TVMLKit.TVViewElementStyleType.Url
-F:TVServices.TVContentItemImageTrait.ScreenScale1x
-F:TVServices.TVContentItemImageTrait.ScreenScale2x
-F:TVServices.TVContentItemImageTrait.UserInterfaceStyleDark
-F:TVServices.TVContentItemImageTrait.UserInterfaceStyleLight
 F:TVServices.TVTopShelfCarouselContentStyle.Actions
 F:TVServices.TVTopShelfCarouselContentStyle.Details
 F:TVServices.TVTopShelfCarouselItemMediaOptions.AudioDescription
@@ -57203,7 +57199,6 @@ T:TVServices.TVAppProfileDescriptor
 T:TVServices.TVContentIdentifier
 T:TVServices.TVContentItem
 T:TVServices.TVContentItemImageShapeExtensions
-T:TVServices.TVContentItemImageTrait
 T:TVServices.TVTopShelfAction
 T:TVServices.TVTopShelfCarouselContent
 T:TVServices.TVTopShelfCarouselContentStyle

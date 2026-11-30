@@ -4030,7 +4030,6 @@ F:MetalPerformanceShaders.MPSDimensionSlice.Start
 F:MetalPerformanceShaders.MPSImageFeatureChannelFormat.Reserved0
 F:MetalPerformanceShaders.MPSMatrixOffset.ColumnOffset
 F:MetalPerformanceShaders.MPSMatrixOffset.RowOffset
-F:MetalPerformanceShaders.MPSRayDataType.PackedOriginDirection
 F:MetalPerformanceShaders.MPSTemporalWeighting.Average
 F:MetalPerformanceShaders.MPSTemporalWeighting.ExponentialMovingAverage
 F:MetalPerformanceShadersGraph.MPSGraphDeploymentPlatform.iOS
@@ -56245,7 +56244,6 @@ T:MetalPerformanceShaders.MPSNNSubtractionGradientNode
 T:MetalPerformanceShaders.MPSNNTrainingStyle
 T:MetalPerformanceShaders.MPSNNUnaryReductionNode
 T:MetalPerformanceShaders.MPSPredicate
-T:MetalPerformanceShaders.MPSRayDataType
 T:MetalPerformanceShaders.MPSRayIntersector
 T:MetalPerformanceShaders.MPSRayMaskOptions
 T:MetalPerformanceShaders.MPSRnnMatrixId

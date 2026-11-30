@@ -395,15 +395,17 @@ namespace MetalPerformanceShaders {
 		Instance = 2,
 	}
 
+	/// <summary>Enumerates the data layouts of a ray.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSRayDataType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The origin and the direction.</summary>
 		OriginDirection = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The origin, the minimum distance, the direction and the maximum distance.</summary>
 		OriginMinDistanceDirectionMaxDistance = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The origin, the mask, the direction and the maximum distance.</summary>
 		OriginMaskDirectionMaxDistance = 2,
+		/// <summary>The origin and the direction, stored as packed values.</summary>
 		[MacCatalyst (13, 1)]
 		PackedOriginDirection = 3,
 	}

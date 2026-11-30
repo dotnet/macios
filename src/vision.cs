@@ -209,11 +209,15 @@ namespace Vision {
 		MsiPlessey,
 	}
 
+	/// <summary>Enumerates the chirality (handedness) of a detected hand.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum VNChirality : long {
+		/// <summary>The chirality couldn't be determined.</summary>
 		Unknown = 0,
+		/// <summary>A left hand.</summary>
 		Left = -1,
+		/// <summary>A right hand.</summary>
 		Right = 1,
 	}
 

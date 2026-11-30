@@ -6865,9 +6865,6 @@ F:Vision.VNBarcodeSymbology.GS1DataBarLimited
 F:Vision.VNBarcodeSymbology.MicroPdf417
 F:Vision.VNBarcodeSymbology.MicroQR
 F:Vision.VNBarcodeSymbology.MsiPlessey
-F:Vision.VNChirality.Left
-F:Vision.VNChirality.Right
-F:Vision.VNChirality.Unknown
 F:Vision.VNClassifyImageRequestRevision.One
 F:Vision.VNClassifyImageRequestRevision.Two
 F:Vision.VNClassifyImageRequestRevision.Unspecified
@@ -59047,7 +59044,6 @@ T:VideoToolbox.VTViewPackingKind
 T:Vision.VNAnimalBodyPoseObservation
 T:Vision.VNBarcodeObservationRequestRevision
 T:Vision.VNCalculateImageAestheticsScoresRequest
-T:Vision.VNChirality
 T:Vision.VNCircle
 T:Vision.VNClassifyImageRequest
 T:Vision.VNClassifyImageRequestRevision

@@ -440,9 +440,11 @@ namespace Vision {
 		Two = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to detect document segments.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	enum VNDetectDocumentSegmentationRequestRevision : ulong {
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 

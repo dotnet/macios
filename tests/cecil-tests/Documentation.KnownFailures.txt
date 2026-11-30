@@ -6865,7 +6865,6 @@ F:Vision.VNBarcodeSymbology.GS1DataBarLimited
 F:Vision.VNBarcodeSymbology.MicroPdf417
 F:Vision.VNBarcodeSymbology.MicroQR
 F:Vision.VNBarcodeSymbology.MsiPlessey
-F:Vision.VNDetectDocumentSegmentationRequestRevision.One
 F:Vision.VNDetectFaceCaptureQualityRequestRevision.One
 F:Vision.VNDetectFaceCaptureQualityRequestRevision.Three
 F:Vision.VNDetectFaceCaptureQualityRequestRevision.Two
@@ -59041,7 +59040,6 @@ T:Vision.VNCoreMLRequestRevision
 T:Vision.VNDetectAnimalBodyPoseRequest
 T:Vision.VNDetectContoursRequest
 T:Vision.VNDetectDocumentSegmentationRequest
-T:Vision.VNDetectDocumentSegmentationRequestRevision
 T:Vision.VNDetectedObjectObservationRequestRevision
 T:Vision.VNDetectedPoint
 T:Vision.VNDetectFaceCaptureQualityRequest

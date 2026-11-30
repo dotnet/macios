@@ -55,15 +55,20 @@ namespace FSKit {
 		bool OpenFileSystemExtensionsSettings ();
 	}
 
+	/// <summary>Enumerates the states of a container.</summary>
 #if !STABLE_FSKIT
 	[Experimental ("APL0002")]
 #endif
 	[Mac (15, 4)]
 	[Native]
 	public enum FSContainerState : long {
+		/// <summary>The container isn't ready.</summary>
 		NotReady = 0,
+		/// <summary>The container can't become ready because of an error that can potentially be fixed, such as an incorrect password.</summary>
 		Blocked,
+		/// <summary>The container is ready, but not active.</summary>
 		Ready,
+		/// <summary>The container is active, and one or more of its volumes are active.</summary>
 		Active,
 	}
 

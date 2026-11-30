@@ -2311,10 +2311,6 @@ F:Foundation.NSUrlSessionWebSocketCloseCode.UnsupportedData
 F:Foundation.NSUrlSessionWebSocketMessageType.Data
 F:Foundation.NSUrlSessionWebSocketMessageType.String
 F:Foundation.NSXpcConnectionOptions.Privileged
-F:FSKit.FSContainerState.Active
-F:FSKit.FSContainerState.Blocked
-F:FSKit.FSContainerState.NotReady
-F:FSKit.FSContainerState.Ready
 F:FSKit.FSDataCacheErrorCode.CacheFlushFailed
 F:FSKit.FSDataCacheErrorCode.CacheInvalidationFailed
 F:FSKit.FSDataCacheErrorCode.CacheOperationConflict
@@ -54995,7 +54991,6 @@ T:FSKit.FSClientMountSingleVolumeCompletionHandler
 T:FSKit.FSCompleteIoResult
 T:FSKit.FSConstants
 T:FSKit.FSContainerIdentifier
-T:FSKit.FSContainerState
 T:FSKit.FSContainerStatus
 T:FSKit.FSContext
 T:FSKit.FSCreateFileKoioResult

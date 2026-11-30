@@ -111,12 +111,16 @@ namespace PhotosUI {
 		SensitivityAnalysisIntervention = 1uL << 4,
 	}
 
+	/// <summary>Enumerates the metadata that can be removed from picked assets. Values can be combined.</summary>
 	[NoTV, Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 	[Flags]
 	[Native]
 	public enum PHPickerMetadataOptions : ulong {
+		/// <summary>No metadata is removed.</summary>
 		None = 0,
+		/// <summary>The location is removed.</summary>
 		RemoveLocation = 1 << 0,
+		/// <summary>The captions are removed.</summary>
 		RemoveCaptions = 1 << 1,
 	}
 

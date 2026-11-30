@@ -1287,11 +1287,15 @@ namespace Foundation {
 		Possessive,
 	}
 
+	/// <summary>Enumerates grammatical definiteness.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum NSGrammaticalDefiniteness : long {
+		/// <summary>The definiteness isn't set.</summary>
 		NotSet = 0,
+		/// <summary>Indefinite.</summary>
 		Indefinite,
+		/// <summary>Definite.</summary>
 		Definite,
 	}
 

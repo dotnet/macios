@@ -484,11 +484,14 @@ namespace BrowserEngineKit {
 		string [] AlternativeStrings { get; }
 	}
 
+	/// <summary>Enumerates the options for replacing text.</summary>
 	[TV (17, 4), NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Flags]
 	[Native]
 	public enum BETextReplacementOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>Underlines the replacement text.</summary>
 		AddUnderline = 1uL << 0,
 	}
 

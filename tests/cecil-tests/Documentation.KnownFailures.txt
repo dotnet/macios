@@ -1245,8 +1245,6 @@ F:BackgroundAssets.BAManagedErrorCode.AssetPackNotFound
 F:BackgroundAssets.BAManagedErrorCode.FileNotFound
 F:BrowserEngineKit.BEDirectionalTextRange.Length
 F:BrowserEngineKit.BEDirectionalTextRange.Offset
-F:BrowserEngineKit.BETextReplacementOptions.AddUnderline
-F:BrowserEngineKit.BETextReplacementOptions.None
 F:BrowserEngineKit.BEWebContentFilterPermissionDecision.Allowed
 F:BrowserEngineKit.BEWebContentFilterPermissionDecision.Denied
 F:BrowserEngineKit.BEWebContentFilterPermissionDecision.Error
@@ -53658,7 +53656,6 @@ T:BrowserEngineKit.BETextInputReplaceTextCallback
 T:BrowserEngineKit.BETextInputRequestTextContextForAutocorrectionCallback
 T:BrowserEngineKit.BETextInputRequestTextRectsCallback
 T:BrowserEngineKit.BETextInteraction
-T:BrowserEngineKit.BETextReplacementOptions
 T:BrowserEngineKit.BETextSuggestion
 T:BrowserEngineKit.BEWebAppManifest
 T:BrowserEngineKit.BEWebContentFilter

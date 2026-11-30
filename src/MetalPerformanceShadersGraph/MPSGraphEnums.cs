@@ -2,11 +2,16 @@
 using Metal;
 
 namespace MetalPerformanceShadersGraph {
+	/// <summary>Enumerates the options for executing a graph.</summary>
 	[Flags]
 	public enum MPSGraphOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0,
+		/// <summary>Synchronizes the results to the CPU at the end of the execution, if running on a discrete GPU.</summary>
 		SynchronizeResults = 1,
+		/// <summary>Enables verbose output.</summary>
 		Verbose = 2,
+		/// <summary>The default options, which are the same as <see cref="MPSGraphOptions.SynchronizeResults" />.</summary>
 		Default = SynchronizeResults,
 	}
 

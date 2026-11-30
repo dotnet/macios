@@ -1861,12 +1861,17 @@ namespace AVFoundation {
 		Quality = 3,
 	}
 
+	/// <summary>Enumerates the output types an audio environment can render for.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudioEnvironmentOutputType : long {
+		/// <summary>Choose the output type automatically based on the current audio route.</summary>
 		Auto = 0,
+		/// <summary>Render for headphones.</summary>
 		Headphones = 1,
+		/// <summary>Render for the device's built-in speakers.</summary>
 		BuiltInSpeakers = 2,
+		/// <summary>Render for external speakers.</summary>
 		ExternalSpeakers = 3,
 	}
 

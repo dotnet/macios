@@ -797,10 +797,6 @@ F:AVFoundation.AVAssetExportSessionPreset.MvHevc7680x7680
 F:AVFoundation.AVAssetExportSessionPreset.MvHevc960x960
 F:AVFoundation.AVAudio3DMixingRenderingAlgorithm.Auto
 F:AVFoundation.AVAudio3DMixingRenderingAlgorithm.HrtfHQ
-F:AVFoundation.AVAudioEnvironmentOutputType.Auto
-F:AVFoundation.AVAudioEnvironmentOutputType.BuiltInSpeakers
-F:AVFoundation.AVAudioEnvironmentOutputType.ExternalSpeakers
-F:AVFoundation.AVAudioEnvironmentOutputType.Headphones
 F:AVFoundation.AVAudioRoutingArbitrationCategory.PlayAndRecord
 F:AVFoundation.AVAudioRoutingArbitrationCategory.PlayAndRecordVoice
 F:AVFoundation.AVAudioRoutingArbitrationCategory.Playback
@@ -54098,7 +54094,6 @@ T:AVFoundation.AVAudioApplication
 T:AVFoundation.AVAudioApplicationSetInputMuteStateChangeHandler
 T:AVFoundation.AVAudioConverterInputHandler
 T:AVFoundation.AVAudioEngineManualRenderingBlock
-T:AVFoundation.AVAudioEnvironmentOutputType
 T:AVFoundation.AVAudioInputNodeMutedSpeechEventListener
 T:AVFoundation.AVAudioIONodeInputBlock
 T:AVFoundation.AVAudioMix

@@ -5146,16 +5146,6 @@ F:Security.TlsProtocolVersion.Tls12
 F:Security.TlsProtocolVersion.Tls13
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:SensorKit.SRKeyboardMetricsSentimentCategory.Absolutist
-F:SensorKit.SRKeyboardMetricsSentimentCategory.Anger
-F:SensorKit.SRKeyboardMetricsSentimentCategory.Anxiety
-F:SensorKit.SRKeyboardMetricsSentimentCategory.Confused
-F:SensorKit.SRKeyboardMetricsSentimentCategory.Death
-F:SensorKit.SRKeyboardMetricsSentimentCategory.Down
-F:SensorKit.SRKeyboardMetricsSentimentCategory.Health
-F:SensorKit.SRKeyboardMetricsSentimentCategory.LowEnergy
-F:SensorKit.SRKeyboardMetricsSentimentCategory.Positive
-F:SensorKit.SRKeyboardMetricsSentimentCategory.Sad
 F:SensorKit.SRLocationCategory.Gym
 F:SensorKit.SRLocationCategory.Home
 F:SensorKit.SRLocationCategory.School
@@ -57627,7 +57617,6 @@ T:SensorKit.SRFetchResult`1
 T:SensorKit.SRHeadphoneSettings
 T:SensorKit.SRHeadphoneSettingsHearingAssistance
 T:SensorKit.SRKeyboardMetrics
-T:SensorKit.SRKeyboardMetricsSentimentCategory
 T:SensorKit.SRKeyboardProbabilityMetric`1
 T:SensorKit.SRLocationCategory
 T:SensorKit.SRMediaEvent

@@ -291,18 +291,29 @@ namespace SensorKit {
 		Right,
 	}
 
+	/// <summary>Enumerates the categories of sentiment detected in keyboard input.</summary>
 	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum SRKeyboardMetricsSentimentCategory : long {
+		/// <summary>Absolutist language.</summary>
 		Absolutist,
+		/// <summary>Language that indicates feeling down.</summary>
 		Down,
+		/// <summary>Language related to death.</summary>
 		Death,
+		/// <summary>Language that indicates anxiety.</summary>
 		Anxiety,
+		/// <summary>Language that indicates anger.</summary>
 		Anger,
+		/// <summary>Language related to health.</summary>
 		Health,
+		/// <summary>Positive language.</summary>
 		Positive,
+		/// <summary>Language that indicates sadness.</summary>
 		Sad,
+		/// <summary>Language that indicates low energy.</summary>
 		LowEnergy,
+		/// <summary>Language that indicates confusion.</summary>
 		Confused,
 	}
 

@@ -2608,21 +2608,27 @@ namespace AVFoundation {
 		ThreeByFour3x4,
 	}
 
+	/// <summary>Enumerates the preset white balance temperature and tint values.</summary>
 	[TV (26, 0), NoMac, MacCatalyst (26, 0), iOS (26, 0)]
 	[BackingFieldType (typeof (AVCaptureWhiteBalanceTemperatureAndTintValues))]
 	public enum AVCaptureWhiteBalanceTemperatureAndTintValue {
+		/// <summary>Values for tungsten lighting.</summary>
 		[Field ("AVCaptureWhiteBalanceTemperatureAndTintValuesTungsten")]
 		Tungsten,
 
+		/// <summary>Values for fluorescent lighting.</summary>
 		[Field ("AVCaptureWhiteBalanceTemperatureAndTintValuesFluorescent")]
 		Fluorescent,
 
+		/// <summary>Values for daylight.</summary>
 		[Field ("AVCaptureWhiteBalanceTemperatureAndTintValuesDaylight")]
 		Daylight,
 
+		/// <summary>Values for cloudy conditions.</summary>
 		[Field ("AVCaptureWhiteBalanceTemperatureAndTintValuesCloudy")]
 		Cloudy,
 
+		/// <summary>Values for shade.</summary>
 		[Field ("AVCaptureWhiteBalanceTemperatureAndTintValuesShadow")]
 		Shadow,
 	}

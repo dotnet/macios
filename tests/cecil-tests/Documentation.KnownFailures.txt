@@ -4270,8 +4270,6 @@ F:Metal.MTLLanguageVersion.v3_1
 F:Metal.MTLLanguageVersion.v3_2
 F:Metal.MTLLanguageVersion.v4_0
 F:Metal.MTLLanguageVersion.v4_1
-F:Metal.MTLMatrixLayout.ColumnMajor
-F:Metal.MTLMatrixLayout.RowMajor
 F:Metal.MTLPipelineOption.BindingInfo
 F:Metal.MTLPipelineOption.FailOnBinaryArchiveMiss
 F:Metal.MTLPixelFormat.ASTC_10x10_HDR
@@ -56699,7 +56697,6 @@ T:Metal.MTLLinkedFunctions
 T:Metal.MTLLogicalToPhysicalColorAttachmentMap
 T:Metal.MTLLogStateDescriptor
 T:Metal.MTLLogStateLogHandler
-T:Metal.MTLMatrixLayout
 T:Metal.MTLMeshRenderPipelineDescriptor
 T:Metal.MTLMotionKeyframeData
 T:Metal.MTLMultisampleStencilResolveFilter

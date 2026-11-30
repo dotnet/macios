@@ -7662,10 +7662,13 @@ namespace Metal {
 		nuint ThreadgroupMemoryDataSize { get; }
 	}
 
+	/// <summary>Enumerates how matrix elements are laid out in memory.</summary>
 	[Native]
 	[Mac (15, 0), TV (18, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum MTLMatrixLayout : long {
+		/// <summary>Elements of a column are contiguous in memory.</summary>
 		ColumnMajor = 0,
+		/// <summary>Elements of a row are contiguous in memory.</summary>
 		RowMajor = 1,
 	}
 

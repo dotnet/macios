@@ -5327,19 +5327,26 @@ namespace UIKit {
 		Default,
 	}
 
+	/// <summary>Enumerates the color schemes used for highlighted text.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum NSTextHighlightColorScheme {
+		/// <summary>The default color scheme.</summary>
 		[DefaultEnumValue]
 		[Field ("NSTextHighlightColorSchemeDefault")]
 		Default,
+		/// <summary>A purple color scheme.</summary>
 		[Field ("NSTextHighlightColorSchemePurple")]
 		Purple,
+		/// <summary>A pink color scheme.</summary>
 		[Field ("NSTextHighlightColorSchemePink")]
 		Pink,
+		/// <summary>An orange color scheme.</summary>
 		[Field ("NSTextHighlightColorSchemeOrange")]
 		Orange,
+		/// <summary>A mint color scheme.</summary>
 		[Field ("NSTextHighlightColorSchemeMint")]
 		Mint,
+		/// <summary>A blue color scheme.</summary>
 		[Field ("NSTextHighlightColorSchemeBlue")]
 		Blue,
 

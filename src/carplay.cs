@@ -242,12 +242,17 @@ namespace CarPlay {
 		StartCall,
 	}
 
+	/// <summary>Enumerates whether instrument cluster navigation is enabled.</summary>
 	[NoTV, NoMac, iOS (15, 4), MacCatalyst (15, 4)]
 	[Native]
 	public enum CPInstrumentClusterSetting : ulong {
+		/// <summary>The setting isn't specified.</summary>
 		Unspecified,
+		/// <summary>Instrument cluster navigation is enabled.</summary>
 		Enabled,
+		/// <summary>Instrument cluster navigation is disabled.</summary>
 		Disabled,
+		/// <summary>Instrument cluster navigation follows the user's preference.</summary>
 		UserPreference,
 	}
 

@@ -1144,10 +1144,6 @@ F:CallKit.CXErrorCodeIncomingCallError.CallIsProtected
 F:CallKit.CXErrorCodeIncomingCallError.FilteredBySensitiveParticipants
 F:CallKit.CXErrorCodeIncomingCallError.FilteredDuringRestrictedSharingMode
 F:CallKit.CXErrorCodeRequestTransactionError.CallIsProtected
-F:CarPlay.CPInstrumentClusterSetting.Disabled
-F:CarPlay.CPInstrumentClusterSetting.Enabled
-F:CarPlay.CPInstrumentClusterSetting.Unspecified
-F:CarPlay.CPInstrumentClusterSetting.UserPreference
 F:CarPlay.CPJunctionType.Intersection
 F:CarPlay.CPJunctionType.Roundabout
 F:CarPlay.CPLaneStatus.Good
@@ -54024,7 +54020,6 @@ T:CarPlay.CPInformationItem
 T:CarPlay.CPInformationRatingItem
 T:CarPlay.CPInformationTemplate
 T:CarPlay.CPInstrumentClusterController
-T:CarPlay.CPInstrumentClusterSetting
 T:CarPlay.CPJunctionType
 T:CarPlay.CPLane
 T:CarPlay.CPLaneGuidance

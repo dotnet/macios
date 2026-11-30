@@ -816,11 +816,14 @@ namespace CoreMedia {
 		AppleImmersiveVideo,
 	}
 
+	/// <summary>Enumerates how the views of stereoscopic video are packed into a single frame.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	public enum CMFormatDescriptionViewPackingKind {
+		/// <summary>The views are packed side by side.</summary>
 		[Field ("kCMFormatDescriptionViewPackingKind_SideBySide")]
 		SideBySide,
 
+		/// <summary>The views are packed one over the other.</summary>
 		[Field ("kCMFormatDescriptionViewPackingKind_OverUnder")]
 		OverUnder,
 	}

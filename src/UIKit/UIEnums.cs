@@ -4433,19 +4433,25 @@ namespace UIKit {
 		Targeted,
 	}
 
+	/// <summary>Enumerates the appearances of a list in a collection view layout.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum UICollectionLayoutListAppearance : long {
+		/// <summary>A plain list.</summary>
 		Plain,
+		/// <summary>A grouped list.</summary>
 		Grouped,
+		/// <summary>A grouped list with insets.</summary>
 #if !TVOS
 		[NoTV]
 		[MacCatalyst (14, 0)]
 		InsetGrouped,
+		/// <summary>A sidebar list.</summary>
 		[NoTV]
 		[MacCatalyst (14, 0)]
 		Sidebar,
+		/// <summary>A plain sidebar list.</summary>
 		[NoTV]
 		[MacCatalyst (14, 0)]
 		SidebarPlain,

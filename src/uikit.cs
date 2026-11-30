@@ -31364,9 +31364,9 @@ namespace UIKit {
 		NSDictionary<NSString, NSObject> UserInfo { get; set; }
 	}
 
+	/// <summary>Enumerates the designs of the system font.</summary>
 	[MacCatalyst (13, 1)]
 	/* NS_TYPED_ENUM */
-	/// <summary>Enumerates the designs of the system font.</summary>
 	enum UIFontDescriptorSystemDesign {
 		/// <summary>The default design.</summary>
 		[DefaultEnumValue]

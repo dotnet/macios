@@ -4794,8 +4794,8 @@ namespace UIKit {
 		Plain,
 		/// <summary>A grouped list.</summary>
 		Grouped,
-		/// <summary>A grouped list with insets.</summary>
 #if !TVOS
+		/// <summary>A grouped list with insets.</summary>
 		[NoTV]
 		[MacCatalyst (14, 0)]
 		InsetGrouped,

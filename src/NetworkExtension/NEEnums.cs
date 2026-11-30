@@ -427,8 +427,8 @@ namespace NetworkExtension {
 		NetworkRule = 3,
 	}
 
-	/// <summary>Enumerates commands that can be made to a Hotspot Helper to facilitate registering for Wi-Fi access.</summary>
 #if !MONOMAC
+	/// <summary>Enumerates commands that can be made to a Hotspot Helper to facilitate registering for Wi-Fi access.</summary>
 	[NoTV]
 	[NoMac]
 	[MacCatalyst (13, 1)]

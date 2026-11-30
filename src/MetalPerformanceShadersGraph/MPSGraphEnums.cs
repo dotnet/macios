@@ -113,9 +113,12 @@ namespace MetalPerformanceShadersGraph {
 		BoxMuller = 1,
 	}
 
+	/// <summary>Enumerates the optimization levels of a graph.</summary>
 	[TV (15, 4), iOS (15, 4), MacCatalyst (15, 4)]
 	public enum MPSGraphOptimization : ulong {
+		/// <summary>The graph performs core optimizations only.</summary>
 		Level0 = 0,
+		/// <summary>The graph performs additional optimizations, such as placing operations on different hardware blocks like the Neural Engine, CPU and GPU.</summary>
 		Level1 = 1L,
 	}
 

@@ -4843,6 +4843,7 @@ namespace UIKit {
 		Minimal = 2,
 	}
 
+	/// <summary>Enumerates the patterns that can be detected in the content of the pasteboard.</summary>
 #if XAMCORE_5_0
 	[iOS (14, 0), TV (14, 0), NoMacCatalyst]
 #else
@@ -4851,12 +4852,16 @@ namespace UIKit {
 	[Obsoleted (PlatformName.MacCatalyst, 17, 4, message: Constants.ApiRemovedGeneral)]
 #endif
 	public enum UIPasteboardDetectionPattern {
+		/// <summary>A probable web URL.</summary>
 		[Field ("UIPasteboardDetectionPatternProbableWebURL")]
 		ProbableWebUrl,
+		/// <summary>A probable web search.</summary>
 		[Field ("UIPasteboardDetectionPatternProbableWebSearch")]
 		ProbableWebSearch,
+		/// <summary>A number.</summary>
 		[Field ("UIPasteboardDetectionPatternNumber")]
 		Number,
+		/// <summary>A link.</summary>
 #if XAMCORE_5_0
 		[iOS (15, 0), TV (15, 0), NoMacCatalyst]
 #else
@@ -4865,6 +4870,7 @@ namespace UIKit {
 #endif
 		[Field ("UIPasteboardDetectionPatternLink")]
 		Link,
+		/// <summary>A phone number.</summary>
 #if XAMCORE_5_0
 		[iOS (15, 0), TV (15, 0), NoMacCatalyst]
 #else
@@ -4873,6 +4879,7 @@ namespace UIKit {
 #endif
 		[Field ("UIPasteboardDetectionPatternPhoneNumber")]
 		PhoneNumber,
+		/// <summary>An email address.</summary>
 #if XAMCORE_5_0
 		[iOS (15, 0), TV (15, 0), NoMacCatalyst]
 #else
@@ -4881,6 +4888,7 @@ namespace UIKit {
 #endif
 		[Field ("UIPasteboardDetectionPatternEmailAddress")]
 		EmailAddress,
+		/// <summary>A postal address.</summary>
 #if XAMCORE_5_0
 		[iOS (15, 0), TV (15, 0), NoMacCatalyst]
 #else
@@ -4889,6 +4897,7 @@ namespace UIKit {
 #endif
 		[Field ("UIPasteboardDetectionPatternPostalAddress")]
 		PostalAddress,
+		/// <summary>A calendar event.</summary>
 #if XAMCORE_5_0
 		[iOS (15, 0), TV (15, 0), NoMacCatalyst]
 #else
@@ -4897,6 +4906,7 @@ namespace UIKit {
 #endif
 		[Field ("UIPasteboardDetectionPatternCalendarEvent")]
 		CalendarEvent,
+		/// <summary>A shipment tracking number.</summary>
 #if XAMCORE_5_0
 		[iOS (15, 0), TV (15, 0), NoMacCatalyst]
 #else
@@ -4905,6 +4915,7 @@ namespace UIKit {
 #endif
 		[Field ("UIPasteboardDetectionPatternShipmentTrackingNumber")]
 		ShipmentTrackingNumber,
+		/// <summary>A flight number.</summary>
 #if XAMCORE_5_0
 		[iOS (15, 0), TV (15, 0), NoMacCatalyst]
 #else
@@ -4913,6 +4924,7 @@ namespace UIKit {
 #endif
 		[Field ("UIPasteboardDetectionPatternFlightNumber")]
 		FlightNumber,
+		/// <summary>An amount of money.</summary>
 #if XAMCORE_5_0
 		[iOS (15, 0), TV (15, 0), NoMacCatalyst]
 #else

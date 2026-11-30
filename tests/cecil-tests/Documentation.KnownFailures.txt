@@ -6070,17 +6070,6 @@ F:UIKit.UILayoutPriority.DragThatCanResizeScene
 F:UIKit.UILayoutPriority.SceneSizeStayPut
 F:UIKit.UIModalPresentationStyle.Automatic
 F:UIKit.UINavigationItemLargeTitleDisplayMode.Inline
-F:UIKit.UIPasteboardDetectionPattern.CalendarEvent
-F:UIKit.UIPasteboardDetectionPattern.EmailAddress
-F:UIKit.UIPasteboardDetectionPattern.FlightNumber
-F:UIKit.UIPasteboardDetectionPattern.Link
-F:UIKit.UIPasteboardDetectionPattern.MoneyAmount
-F:UIKit.UIPasteboardDetectionPattern.Number
-F:UIKit.UIPasteboardDetectionPattern.PhoneNumber
-F:UIKit.UIPasteboardDetectionPattern.PostalAddress
-F:UIKit.UIPasteboardDetectionPattern.ProbableWebSearch
-F:UIKit.UIPasteboardDetectionPattern.ProbableWebUrl
-F:UIKit.UIPasteboardDetectionPattern.ShipmentTrackingNumber
 F:UIKit.UIPencilInteractionPhase.Began
 F:UIKit.UIPencilInteractionPhase.Cancelled
 F:UIKit.UIPencilInteractionPhase.Changed
@@ -58205,7 +58194,6 @@ T:UIKit.UIPageViewGetNumber
 T:UIKit.UIPageViewGetViewController
 T:UIKit.UIPageViewSpineLocationCallback
 T:UIKit.UIPanGestureRecognizer
-T:UIKit.UIPasteboardDetectionPattern
 T:UIKit.UIPasteboardOptionKeys
 T:UIKit.UIPasteControl
 T:UIKit.UIPasteControlConfiguration

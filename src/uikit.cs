@@ -4098,10 +4098,13 @@ namespace UIKit {
 		AccessibilityExtraExtraExtraLarge,
 	}
 
+	/// <summary>Enumerates the severity levels of an alert controller.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	public enum UIAlertControllerSeverity : long {
+		/// <summary>The alert has the default severity.</summary>
 		Default = 0,
+		/// <summary>The alert is critical.</summary>
 		Critical,
 	}
 

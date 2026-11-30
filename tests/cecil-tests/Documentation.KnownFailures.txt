@@ -6033,8 +6033,6 @@ F:TVServices.TVTopShelfSectionedItemImageShape.Square
 F:UIKit.UIAccessibilityContainerType.SemanticGroup
 F:UIKit.UIActivityIndicatorViewStyle.Large
 F:UIKit.UIActivityIndicatorViewStyle.Medium
-F:UIKit.UIAlertControllerSeverity.Critical
-F:UIKit.UIAlertControllerSeverity.Default
 F:UIKit.UIApplicationCategory.UIApplicationCategoryWebBrowser
 F:UIKit.UIApplicationCategoryDefaultErrorCode.RateLimited
 F:UIKit.UIApplicationCategoryDefaultStatus.IsDefault
@@ -58487,7 +58485,6 @@ T:UIKit.UIActivityItemsConfigurationPerItemMetadataProviderHandler
 T:UIKit.UIActivityItemsConfigurationPreviewProviderHandler
 T:UIKit.UIAlertAction
 T:UIKit.UIAlertController
-T:UIKit.UIAlertControllerSeverity
 T:UIKit.UIAlertViewPredicate
 T:UIKit.UIApplication
 T:UIKit.UIApplication_DefaultApplication

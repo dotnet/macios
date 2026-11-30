@@ -357,17 +357,19 @@ namespace CoreAnimation {
 		CAFrameRateRange PreferredFrameRateRange { get; set; }
 	}
 
+	/// <summary>Enumerates the pixel formats that a layer can use for its contents.</summary>
 	[MacCatalyst (13, 1)]
 	enum CAContentsFormat {
-		/// <summary>To be added.</summary>
+		/// <summary>Grayscale, with alpha if the layer is not opaque, using an unsigned 8-bit integer per component.</summary>
 		[Field ("kCAContentsFormatGray8Uint")]
 		Gray8Uint,
-		/// <summary>To be added.</summary>
+		/// <summary>RGBA using an unsigned 8-bit integer per component.</summary>
 		[Field ("kCAContentsFormatRGBA8Uint")]
 		Rgba8Uint,
-		/// <summary>To be added.</summary>
+		/// <summary>RGBA using a 16-bit half-precision floating-point value per component.</summary>
 		[Field ("kCAContentsFormatRGBA16Float")]
 		Rgba16Float,
+		/// <summary>Core Animation chooses the best format for the layer's drawing commands.</summary>
 		[Field ("kCAContentsFormatAutomatic")]
 		Automatic,
 	}

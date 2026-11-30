@@ -2550,10 +2550,13 @@ namespace Metal {
 		Enabled = 1,
 	}
 
+	/// <summary>Enumerates how logical color attachments are mapped to physical color attachments.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTL4LogicalToPhysicalColorAttachmentMappingState : long {
+		/// <summary>Each logical color attachment maps to the physical color attachment with the same index.</summary>
 		Identity = 0,
+		/// <summary>The mapping is inherited from the render pass.</summary>
 		Inherited = 1,
 	}
 

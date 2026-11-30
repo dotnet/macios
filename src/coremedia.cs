@@ -1260,11 +1260,15 @@ namespace CoreMedia {
 		RightEye = 1uL << 1,
 	}
 
+	/// <summary>Enumerates the options for interpreting the views of stereoscopic video.</summary>
 	[Flags]
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	public enum CMStereoViewInterpretationOptions : ulong {
+		/// <summary>The default interpretation.</summary>
 		Default = 0,
+		/// <summary>The order of the views is reversed (the right eye comes first).</summary>
 		StereoOrderReversed = 1uL << 0,
+		/// <summary>The video contains additional views.</summary>
 		AdditionalViews = 1uL << 1,
 	}
 

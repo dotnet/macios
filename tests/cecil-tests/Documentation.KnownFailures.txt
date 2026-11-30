@@ -3747,9 +3747,6 @@ F:ImageIO.CGImagePropertyTgaCompression.None
 F:ImageIO.CGImagePropertyTgaCompression.Rle
 F:ImageKit.IKCameraDeviceViewDisplayMode.None
 F:ImageKit.IKScannerDeviceViewDisplayMode.None
-F:Intents.INCallAudioRoute.BluetoothAudioRoute
-F:Intents.INCallAudioRoute.SpeakerphoneAudioRoute
-F:Intents.INCallAudioRoute.Unknown
 F:Intents.INCallDestinationType.CallBack
 F:Intents.INCallRecordType.InProgress
 F:Intents.INCallRecordType.OnHold
@@ -56431,7 +56428,6 @@ T:Intents.INBoatTrip
 T:Intents.INBooleanResolutionResult
 T:Intents.INBusReservation
 T:Intents.INBusTrip
-T:Intents.INCallAudioRoute
 T:Intents.INCallCapabilityResolutionResult
 T:Intents.INCallGroup
 T:Intents.INCallRecordFilter

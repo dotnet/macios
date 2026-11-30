@@ -2534,12 +2534,16 @@ namespace Intents {
 		InvalidRecurrence,
 	}
 
+	/// <summary>Enumerates the audio routes a call can use.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INCallAudioRoute : long {
+		/// <summary>The audio route is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The call uses the speakerphone.</summary>
 		SpeakerphoneAudioRoute,
+		/// <summary>The call uses a Bluetooth device.</summary>
 		BluetoothAudioRoute,
 	}
 

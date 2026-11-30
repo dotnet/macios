@@ -1797,8 +1797,6 @@ F:CoreGraphics.RMatrix3.M23
 F:CoreGraphics.RMatrix3.M31
 F:CoreGraphics.RMatrix3.M32
 F:CoreGraphics.RMatrix3.M33
-F:CoreHaptics.CHHapticEngineFinishedAction.LeaveEngineRunning
-F:CoreHaptics.CHHapticEngineFinishedAction.StopEngine
 F:CoreHaptics.CHHapticEngineStoppedReason.ApplicationSuspended
 F:CoreHaptics.CHHapticEngineStoppedReason.AudioSessionInterrupt
 F:CoreHaptics.CHHapticEngineStoppedReason.EngineDestroyed
@@ -54074,7 +54072,6 @@ T:CoreGraphics.RMatrix3
 T:CoreHaptics.CHHapticAudioResourceDefinition
 T:CoreHaptics.CHHapticDynamicParameter
 T:CoreHaptics.CHHapticEngine
-T:CoreHaptics.CHHapticEngineFinishedAction
 T:CoreHaptics.CHHapticEngineStoppedReason
 T:CoreHaptics.CHHapticErrorCode
 T:CoreHaptics.CHHapticEvent

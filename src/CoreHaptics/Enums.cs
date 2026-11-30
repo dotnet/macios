@@ -144,11 +144,14 @@ namespace CoreHaptics {
 		MemoryError = -4899,
 	}
 
+	/// <summary>Enumerates what the engine should do when it finishes playing.</summary>
 	[TV (14, 0)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum CHHapticEngineFinishedAction : long {
+		/// <summary>Stop the engine.</summary>
 		StopEngine = 1,
+		/// <summary>Leave the engine running.</summary>
 		LeaveEngineRunning = 2,
 	}
 

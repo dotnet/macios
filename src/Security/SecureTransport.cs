@@ -57,9 +57,9 @@ namespace Security {
 		Dtls12 = 65277,
 	}
 
+	/// <summary>Enumerates the TLS cipher suites.</summary>
 	[MacCatalyst (13, 1)]
 	// CF_ENUM(uint16_t, tls_ciphersuite_t)
-	/// <summary>Enumerates the TLS cipher suites.</summary>
 	[NativeName ("tls_ciphersuite_t")]
 	public enum TlsCipherSuite : ushort {
 		/// <summary>The TLS_RSA_WITH_3DES_EDE_CBC_SHA cipher suite: RSA key exchange, 3DES in CBC mode, and SHA-1. This cipher suite is deprecated.</summary>

@@ -3592,9 +3592,6 @@ F:MailKit.MEMessageState.Received
 F:MailKit.MEMessageState.Sending
 F:MapKit.MKAnnotationViewCollisionMode.None
 F:MapKit.MKErrorCode.DecodingFailed
-F:MapKit.MKLookAroundBadgePosition.BottomTrailing
-F:MapKit.MKLookAroundBadgePosition.TopLeading
-F:MapKit.MKLookAroundBadgePosition.TopTrailing
 F:MapKit.MKMapElevationStyle.Flat
 F:MapKit.MKMapElevationStyle.Realistic
 F:MapKit.MKMapFeatureOptions.PhysicalFeatures
@@ -55875,7 +55872,6 @@ T:MapKit.MKLocalSearchCompleter
 T:MapKit.MKLocalSearchCompletion
 T:MapKit.MKLocalSearchRequest
 T:MapKit.MKLocalSearchResponse
-T:MapKit.MKLookAroundBadgePosition
 T:MapKit.MKLookAroundScene
 T:MapKit.MKLookAroundSceneRequest
 T:MapKit.MKLookAroundSnapshot

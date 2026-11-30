@@ -275,11 +275,15 @@ namespace MapKit {
 		PhysicalFeatures = 1 << (int) MKMapFeatureType.PhysicalFeature,
 	}
 
+	/// <summary>Enumerates the positions of the badge in a Look Around view.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), NoTV]
 	[Native]
 	public enum MKLookAroundBadgePosition : long {
+		/// <summary>The top leading corner.</summary>
 		TopLeading = 0,
+		/// <summary>The top trailing corner.</summary>
 		TopTrailing,
+		/// <summary>The bottom trailing corner.</summary>
 		BottomTrailing,
 	}
 

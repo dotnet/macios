@@ -6068,8 +6068,6 @@ F:UIKit.UIImpactFeedbackStyle.Soft
 F:UIKit.UILayoutPriority.DragThatCannotResizeScene
 F:UIKit.UILayoutPriority.DragThatCanResizeScene
 F:UIKit.UILayoutPriority.SceneSizeStayPut
-F:UIKit.UILetterformAwareSizingRule.Oversize
-F:UIKit.UILetterformAwareSizingRule.Typographic
 F:UIKit.UIListContentTextAlignment.Center
 F:UIKit.UIListContentTextAlignment.Justified
 F:UIKit.UIListContentTextAlignment.Natural
@@ -58307,7 +58305,6 @@ T:UIKit.UILabel
 T:UIKit.UILargeContentViewerInteraction
 T:UIKit.UILayoutGuide
 T:UIKit.UILayoutGuide_UIConstraintBasedLayoutDebugging
-T:UIKit.UILetterformAwareSizingRule
 T:UIKit.UIListContentConfiguration
 T:UIKit.UIListContentImageProperties
 T:UIKit.UIListContentTextAlignment

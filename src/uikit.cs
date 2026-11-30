@@ -35906,10 +35906,13 @@ namespace UIKit {
 		Automatic,
 	}
 
+	/// <summary>Enumerates the rules used to size text based on its letterforms.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum UILetterformAwareSizingRule : long {
+		/// <summary>Sizes the text using typographic metrics.</summary>
 		Typographic,
+		/// <summary>Sizes the text so it also fits letterforms that extend beyond the typographic metrics.</summary>
 		Oversize,
 	}
 

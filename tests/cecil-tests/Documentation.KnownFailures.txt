@@ -2664,11 +2664,6 @@ F:Foundation.NSDirectoryEnumerationOptions.IncludesDirectoriesPostOrder
 F:Foundation.NSDirectoryEnumerationOptions.None
 F:Foundation.NSDirectoryEnumerationOptions.ProducesRelativePathUrls
 F:Foundation.NSFileCoordinatorWritingOptions.ContentIndependentMetadataOnly
-F:Foundation.NSFileProtectionType.Complete
-F:Foundation.NSFileProtectionType.CompleteUnlessOpen
-F:Foundation.NSFileProtectionType.CompleteUntilFirstUserAuthentication
-F:Foundation.NSFileProtectionType.CompleteWhenUserInactive
-F:Foundation.NSFileProtectionType.None
 F:Foundation.NSGrammaticalCase.Ablative
 F:Foundation.NSGrammaticalCase.Accusative
 F:Foundation.NSGrammaticalCase.Adessive
@@ -55084,7 +55079,6 @@ T:Foundation.NSFileManagerFetchLatestRemoteVersionOfItemHandler
 T:Foundation.NSFileManagerSyncForUbiquitousItemHandler
 T:Foundation.NSFileManagerUnmountOptions
 T:Foundation.NSFileManagerUploadLocalVersionOfUbiquitousItemHandler
-T:Foundation.NSFileProtectionType
 T:Foundation.NSFileProviderService
 T:Foundation.NSFileVersion
 T:Foundation.NSFileVersionNonlocalVersionsCompletionHandler

@@ -2583,11 +2583,15 @@ namespace Metal {
 		Resuming = (1uL << 1),
 	}
 
+	/// <summary>Enumerates the kinds of shader reflection information to create.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTL4ShaderReflection : ulong {
+		/// <summary>No reflection information.</summary>
 		None = 0x0,
+		/// <summary>Creates information about the shader's resource bindings.</summary>
 		BindingInfo = 1uL << 0,
+		/// <summary>Creates information about the types of the buffers the shader uses.</summary>
 		BufferTypeInfo = 1uL << 1,
 	}
 

@@ -912,9 +912,6 @@ F:AVKit.AVKitError.ContentDisallowedByPasscode
 F:AVKit.AVKitError.ContentDisallowedByProfile
 F:AVKit.AVKitError.ContentRatingUnknown
 F:AVKit.AVKitError.RecordingFailed
-F:AVKit.AVPlaybackUserInterfacePlaybackState.Normal
-F:AVKit.AVPlaybackUserInterfacePlaybackState.Scanning
-F:AVKit.AVPlaybackUserInterfacePlaybackState.Scrubbing
 F:AVKit.AVPlaybackUserInterfaceSeekCapabilities.None
 F:AVKit.AVPlaybackUserInterfaceSeekCapabilities.ScanBackward
 F:AVKit.AVPlaybackUserInterfaceSeekCapabilities.ScanForward
@@ -53442,7 +53439,6 @@ T:AVKit.AVPlaybackUserInterfaceContentUrlArtwork
 T:AVKit.AVPlaybackUserInterfaceContentVideoProperties
 T:AVKit.AVPlaybackUserInterfaceMediaSelectionOption
 T:AVKit.AVPlaybackUserInterfacePlaybackPosition
-T:AVKit.AVPlaybackUserInterfacePlaybackState
 T:AVKit.AVPlaybackUserInterfaceSeekCapabilities
 T:AVKit.AVPlaybackUserInterfaceTimelineSegment
 T:AVKit.AVPlaybackUserInterfaceTimelineSegmentType

@@ -89,11 +89,15 @@ namespace AVKit {
 		All = Legible | CaptionAppearance,
 	}
 
+	/// <summary>Enumerates the playback states of a playback user interface.</summary>
 	[NoTV, NoMac, iOS (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum AVPlaybackUserInterfacePlaybackState : long {
+		/// <summary>Normal playback.</summary>
 		Normal = 0,
+		/// <summary>The user is scanning through the content.</summary>
 		Scanning,
+		/// <summary>The user is scrubbing through the content.</summary>
 		Scrubbing,
 	}
 

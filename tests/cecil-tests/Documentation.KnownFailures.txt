@@ -5063,14 +5063,6 @@ F:TVMLKit.TVViewElementStyleType.Point
 F:TVMLKit.TVViewElementStyleType.String
 F:TVMLKit.TVViewElementStyleType.Transform
 F:TVMLKit.TVViewElementStyleType.Url
-F:TVServices.TVTopShelfCarouselItemMediaOptions.AudioDescription
-F:TVServices.TVTopShelfCarouselItemMediaOptions.AudioDolbyAtmos
-F:TVServices.TVTopShelfCarouselItemMediaOptions.AudioTranscriptionClosedCaptioning
-F:TVServices.TVTopShelfCarouselItemMediaOptions.AudioTranscriptionSdh
-F:TVServices.TVTopShelfCarouselItemMediaOptions.VideoColorSpaceDolbyVision
-F:TVServices.TVTopShelfCarouselItemMediaOptions.VideoColorSpaceHdr
-F:TVServices.TVTopShelfCarouselItemMediaOptions.VideoResolution4K
-F:TVServices.TVTopShelfCarouselItemMediaOptions.VideoResolutionHD
 F:TVServices.TVTopShelfContentStyle.Inset
 F:TVServices.TVTopShelfContentStyle.Sectioned
 F:TVServices.TVTopShelfItemImageTraits.Scale1x
@@ -57200,7 +57192,6 @@ T:TVServices.TVContentItemImageShapeExtensions
 T:TVServices.TVTopShelfAction
 T:TVServices.TVTopShelfCarouselContent
 T:TVServices.TVTopShelfCarouselItem
-T:TVServices.TVTopShelfCarouselItemMediaOptions
 T:TVServices.TVTopShelfContentProvider
 T:TVServices.TVTopShelfContentStyle
 T:TVServices.TVTopShelfInsetContent

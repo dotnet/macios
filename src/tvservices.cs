@@ -148,16 +148,25 @@ namespace TVServices {
 		NativeHandle Constructor (TVTopShelfCarouselContentStyle style, TVTopShelfCarouselItem [] items);
 	}
 
+	/// <summary>Enumerates the media characteristics that a carousel item on the top shelf can advertise.</summary>
 	[Flags]
 	[Native]
 	public enum TVTopShelfCarouselItemMediaOptions : ulong {
+		/// <summary>The video has high-definition resolution.</summary>
 		VideoResolutionHD = 1uL << 0,
+		/// <summary>The video has 4K resolution.</summary>
 		VideoResolution4K = 2uL << 0,
+		/// <summary>The video uses a high dynamic range color space.</summary>
 		VideoColorSpaceHdr = 1uL << 6,
+		/// <summary>The video uses the Dolby Vision color space.</summary>
 		VideoColorSpaceDolbyVision = 2uL << 6,
+		/// <summary>The audio uses Dolby Atmos.</summary>
 		AudioDolbyAtmos = 1uL << 12,
+		/// <summary>Closed captions are available.</summary>
 		AudioTranscriptionClosedCaptioning = 1uL << 13,
+		/// <summary>Subtitles for the deaf and hard of hearing (SDH) are available.</summary>
 		AudioTranscriptionSdh = 1uL << 14,
+		/// <summary>An audio description is available.</summary>
 		AudioDescription = 1uL << 15,
 	}
 

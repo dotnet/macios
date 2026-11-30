@@ -162,8 +162,6 @@ F:AppKit.NSSharingCollaborationMode.Collaborate
 F:AppKit.NSSharingCollaborationMode.SendCopy
 F:AppKit.NSTextAttachmentViewProviderReusePolicy.EditingInlineParagraphs
 F:AppKit.NSTextAttachmentViewProviderReusePolicy.ScrollingOutOfViewport
-F:AppKit.NSTextContentManagerEnumerationOptions.None
-F:AppKit.NSTextContentManagerEnumerationOptions.Reverse
 F:AppKit.NSTextContentType.AddressCity
 F:AppKit.NSTextContentType.AddressCityAndState
 F:AppKit.NSTextContentType.AddressLine2
@@ -52462,7 +52460,6 @@ T:AppKit.NSTextBlock
 T:AppKit.NSTextCheckingController
 T:AppKit.NSTextCheckingOptions
 T:AppKit.NSTextContentManager
-T:AppKit.NSTextContentManagerEnumerationOptions
 T:AppKit.NSTextContentStorage
 T:AppKit.NSTextContentType
 T:AppKit.NSTextElement

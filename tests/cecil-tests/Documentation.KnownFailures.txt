@@ -4316,10 +4316,6 @@ F:PhotosUI.PHPickerMode.Compact
 F:PhotosUI.PHPickerMode.Default
 F:PhotosUI.PHSharedAlbumCreationSharingPolicy.Private
 F:PhotosUI.PHSharedAlbumCreationSharingPolicy.Public
-F:PushToTalk.PTChannelLeaveReason.DeveloperRequest
-F:PushToTalk.PTChannelLeaveReason.SystemPolicy
-F:PushToTalk.PTChannelLeaveReason.Unknown
-F:PushToTalk.PTChannelLeaveReason.UserRequest
 F:PushToTalk.PTChannelTransmitRequestSource.DeveloperRequest
 F:PushToTalk.PTChannelTransmitRequestSource.HandsfreeButton
 F:PushToTalk.PTChannelTransmitRequestSource.Unknown
@@ -56745,7 +56741,6 @@ T:PhotosUI.PHSharedAlbumCreationViewController
 T:PhotosUI.PHSharedAlbumCustomizationViewController
 T:PhotosUI.PHSharedAlbumPostingViewController
 T:PushToTalk.PTChannelDescriptor
-T:PushToTalk.PTChannelLeaveReason
 T:PushToTalk.PTChannelManager
 T:PushToTalk.PTChannelTransmitRequestSource
 T:PushToTalk.PTInstantiationError

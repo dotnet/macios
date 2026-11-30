@@ -23,12 +23,17 @@ namespace PushToTalk {
 		ChannelRestoration = 1,
 	}
 
+	/// <summary>Enumerates why a channel was left.</summary>
 	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum PTChannelLeaveReason : long {
+		/// <summary>The reason is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The user requested to leave the channel.</summary>
 		UserRequest = 1,
+		/// <summary>The app requested to leave the channel.</summary>
 		DeveloperRequest = 2,
+		/// <summary>A system policy caused the channel to be left.</summary>
 		SystemPolicy = 3,
 	}
 

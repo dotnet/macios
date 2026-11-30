@@ -95,14 +95,22 @@ namespace MetalPerformanceShadersGraph {
 		Bilinear = 1,
 	}
 
+	/// <summary>Enumerates how scattered values are combined with the existing values.</summary>
 	[Native]
 	public enum MPSGraphScatterMode : long {
+		/// <summary>Adds the values.</summary>
 		Add = 0,
+		/// <summary>Subtracts the values.</summary>
 		Sub = 1,
+		/// <summary>Multiplies the values.</summary>
 		Mul = 2,
+		/// <summary>Divides the values.</summary>
 		Div = 3,
+		/// <summary>Keeps the minimum of the values.</summary>
 		Min = 4,
+		/// <summary>Keeps the maximum of the values.</summary>
 		Max = 5,
+		/// <summary>Replaces the existing values.</summary>
 		Set = 6,
 	}
 

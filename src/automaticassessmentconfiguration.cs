@@ -111,26 +111,34 @@ namespace AutomaticAssessmentConfiguration {
 		SystemSettings,
 	}
 
+	/// <summary>Enumerates the items of the menu bar.</summary>
 	[NoiOS, MacCatalyst (27, 0), Mac (27, 0)]
 	enum AEMenuBarItem {
+		/// <summary>The battery item.</summary>
 		[Field ("AEMenuBarItemBattery")]
 		Battery,
 
+		/// <summary>The Bluetooth item.</summary>
 		[Field ("AEMenuBarItemBluetooth")]
 		Bluetooth,
 
+		/// <summary>The clock item.</summary>
 		[Field ("AEMenuBarItemClock")]
 		Clock,
 
+		/// <summary>The displays item.</summary>
 		[Field ("AEMenuBarItemDisplays")]
 		Displays,
 
+		/// <summary>The keyboard item.</summary>
 		[Field ("AEMenuBarItemKeyboard")]
 		Keyboard,
 
+		/// <summary>The volume item.</summary>
 		[Field ("AEMenuBarItemVolume")]
 		Volume,
 
+		/// <summary>The Wi-Fi item.</summary>
 		[Field ("AEMenuBarItemWifi")]
 		Wifi,
 	}

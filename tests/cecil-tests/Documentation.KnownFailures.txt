@@ -2365,9 +2365,6 @@ F:CoreSpotlight.CSSearchQuerySourceOptions.Default
 F:CoreSpotlight.CSSuggestionKind.Custom
 F:CoreSpotlight.CSSuggestionKind.Default
 F:CoreSpotlight.CSSuggestionKind.None
-F:CoreSpotlight.CSUserInteraction.Default
-F:CoreSpotlight.CSUserInteraction.Focus
-F:CoreSpotlight.CSUserInteraction.Select
 F:CoreText.CTFontManagerError.AssetNotFound
 F:CoreText.CTFontManagerError.CancelledByUser
 F:CoreText.CTFontManagerError.DuplicatedName
@@ -55428,7 +55425,6 @@ T:CoreSpotlight.CSSearchableItemUpdateListenerOptions
 T:CoreSpotlight.CSSearchQueryContext
 T:CoreSpotlight.CSSuggestion
 T:CoreSpotlight.CSSuggestionKind
-T:CoreSpotlight.CSUserInteraction
 T:CoreSpotlight.CSUserQuery
 T:CoreSpotlight.CSUserQueryContext
 T:CoreTelephony.CTCellularPlanProperties

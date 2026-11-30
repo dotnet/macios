@@ -68,7 +68,7 @@ namespace Xamarin.MacDev.Tasks {
 			}
 		}
 
-		Task CopySceneKitAssets (string scnassets, string output, string intermediate, CancellationToken cancellationToken)
+		System.Threading.Tasks.Task<Execution> CopySceneKitAssets (string scnassets, string output, string intermediate, CancellationToken cancellationToken)
 		{
 			var environment = new Dictionary<string, string?> ();
 			var args = new List<string> ();
@@ -187,22 +187,37 @@ namespace Xamarin.MacDev.Tasks {
 			var work = new List<(string Source, string Output)> ();
 			foreach (var item in items) {
 				var bundleDir = BundleResource.GetLogicalName (this, new TaskItem (item));
-				var output = Path.Combine (intermediate, bundleDir);
+				var output = Path.GetFullPath (Path.Combine (intermediate, bundleDir));
+				if (!PathUtils.IsPathContained (intermediate, output)) {
+					Log.LogError (MSBStrings.E7197 /* The SceneKit asset '{0}' would be written to '{1}', which is outside the intermediate output directory '{2}'. */, item.ItemSpec, output, intermediate);
+					continue;
+				}
 
 				work.Add ((item.ItemSpec, output));
 			}
 			ForEach (work, (item) => {
 				if (cancellationToken.IsCancellationRequested)
 					return;
+				var temporaryOutput = item.Output + "." + Guid.NewGuid ().ToString ("N") + ".tmp";
 				try {
-					CopySceneKitAssets (item.Source, item.Output, intermediate, cancellationToken).Wait ();
+					Directory.CreateDirectory (Path.GetDirectoryName (temporaryOutput)!);
+					var result = CopySceneKitAssets (item.Source, temporaryOutput, intermediate, cancellationToken).GetAwaiter ().GetResult ();
+					if (result.ExitCode == 0 && !cancellationToken.IsCancellationRequested) {
+						if (Directory.Exists (item.Output))
+							Directory.Delete (item.Output, recursive: true);
+						else if (File.Exists (item.Output))
+							File.Delete (item.Output);
+						Directory.Move (temporaryOutput, item.Output);
+					}
 				} catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) {
 					// Cancellation is requested by MSBuild; don't report it as a tool failure.
 				} catch (AggregateException e) when (e.InnerException is OperationCanceledException && cancellationToken.IsCancellationRequested) {
 					// Cancellation is requested by MSBuild; don't report it as a tool failure.
 				} finally {
-					if (cancellationToken.IsCancellationRequested && Directory.Exists (item.Output))
-						Directory.Delete (item.Output, recursive: true);
+					if (Directory.Exists (temporaryOutput))
+						Directory.Delete (temporaryOutput, recursive: true);
+					else if (File.Exists (temporaryOutput))
+						File.Delete (temporaryOutput);
 				}
 			});
 

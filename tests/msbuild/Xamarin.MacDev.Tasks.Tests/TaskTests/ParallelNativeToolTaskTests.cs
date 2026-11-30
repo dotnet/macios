@@ -18,12 +18,30 @@ namespace Xamarin.MacDev.Tasks {
 		const int MaxDegreeOfParallelism = 2;
 		const int WorkItemCount = 8;
 
-		static string CreateSlowTool (string directory, string events, string delay = "0.1")
+		static string CreateSlowTool (string directory, string events, string delay = "0.1", bool outputIsDirectory = false)
 		{
 			var tool = Path.Combine (directory, "custom native tool");
 			var quotedEvents = "'" + events.Replace ("'", "'\\''") + "'";
+			var outputSetup = $"""
+				while [ "$#" -gt 0 ]; do
+					if [ "$1" = "-o" ]; then
+						output="$2"
+						shift 2
+					else
+						shift
+					fi
+				done
+				if [ "{(outputIsDirectory ? "true" : "false")}" = "true" ]; then
+					mkdir -p "$output"
+					printf 'output' > "$output/output"
+				else
+					mkdir -p "$(dirname "$output")"
+					printf 'output' > "$output"
+				fi
+				""";
 			File.WriteAllText (tool, $"""
 				#!/bin/sh
+				{outputSetup}
 				printf 'start\n' >> {quotedEvents}
 				/bin/sleep {delay}
 				printf 'end\n' >> {quotedEvents}
@@ -34,7 +52,7 @@ namespace Xamarin.MacDev.Tasks {
 			return tool;
 		}
 
-		static string CreateBlockingTool (string directory, string events, string releaseFile, bool createOutput = false)
+		static string CreateBlockingTool (string directory, string events, string releaseFile, bool createOutput = false, bool outputIsDirectory = false)
 		{
 			var tool = Path.Combine (directory, "blocking native tool");
 			var quotedEvents = "'" + events.Replace ("'", "'\\''") + "'";
@@ -48,8 +66,13 @@ namespace Xamarin.MacDev.Tasks {
 						shift
 					fi
 				done
-				mkdir -p "$output"
-				printf 'partial' > "$output/partial"
+				if [ "{(outputIsDirectory ? "true" : "false")}" = "true" ]; then
+					mkdir -p "$output"
+					printf 'partial' > "$output/partial"
+				else
+					mkdir -p "$(dirname "$output")"
+					printf 'partial' > "$output"
+				fi
 				printf 'output:%s\n' "$output" >> {quotedEvents}
 				""" : "";
 			File.WriteAllText (tool, $"""
@@ -139,6 +162,7 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (File.ReadAllLines (events).Count (line => line == "start"), Is.EqualTo (WorkItemCount), "process count");
 			AssertConcurrencyLimit (events);
 			Assert.That (task.CompiledOutputFiles, Has.Length.EqualTo (WorkItemCount), "compiled output count");
+			Assert.That (task.CompiledOutputFiles.All (file => File.Exists (file.ItemSpec)), Is.True, "compiler outputs were published");
 		}
 
 		[Test]
@@ -153,7 +177,7 @@ namespace Xamarin.MacDev.Tasks {
 			var directory = Cache.CreateTemporaryDirectory ();
 			var events = Path.Combine (directory, "events");
 			var task = CreateTask<CompileSceneKitAssets> ();
-			task.CopySceneKitAssetsPath = CreateSlowTool (directory, events);
+			task.CopySceneKitAssetsPath = CreateSlowTool (directory, events, outputIsDirectory: true);
 			task.MaxDegreeOfParallelism = MaxDegreeOfParallelism.ToString ();
 			task.AppBundleName = "Test.app";
 			task.IntermediateOutputPath = Path.Combine (directory, "obj");
@@ -225,7 +249,7 @@ namespace Xamarin.MacDev.Tasks {
 			var events = Path.Combine (directory, "events");
 			var releaseFile = Path.Combine (directory, "release");
 			var task = CreateTask<CompileNativeCode> ();
-			task.ClangPath = CreateBlockingTool (directory, events, releaseFile);
+			task.ClangPath = CreateBlockingTool (directory, events, releaseFile, createOutput: true);
 			task.MaxDegreeOfParallelism = MaxDegreeOfParallelism.ToString ();
 			task.MinimumOSVersion = "15.0";
 			task.SdkIsSimulator = true;
@@ -241,6 +265,11 @@ namespace Xamarin.MacDev.Tasks {
 
 			AssertCancellationStopsQueuedWork (task.Execute, task.Cancel, events, releaseFile);
 			Assert.That (Engine.Logger.ErrorEvents, Is.Empty, "cancellation does not log tool errors");
+			var partiallyWrittenOutputs = File.ReadAllLines (events)
+				.Where (line => line.StartsWith ("output:", StringComparison.Ordinal))
+				.Select (line => line.Substring ("output:".Length));
+			Assert.That (partiallyWrittenOutputs, Is.Not.Empty, "fake compiler created partial outputs");
+			Assert.That (partiallyWrittenOutputs.Any (File.Exists), Is.False, "cancelled compiler outputs are removed");
 		}
 
 		[Test]
@@ -256,7 +285,7 @@ namespace Xamarin.MacDev.Tasks {
 			var events = Path.Combine (directory, "events");
 			var releaseFile = Path.Combine (directory, "release");
 			var task = CreateTask<CompileSceneKitAssets> ();
-			task.CopySceneKitAssetsPath = CreateBlockingTool (directory, events, releaseFile, createOutput: true);
+			task.CopySceneKitAssetsPath = CreateBlockingTool (directory, events, releaseFile, createOutput: true, outputIsDirectory: true);
 			task.MaxDegreeOfParallelism = MaxDegreeOfParallelism.ToString ();
 			task.AppBundleName = "Test.app";
 			task.IntermediateOutputPath = Path.Combine (directory, "obj");
@@ -283,6 +312,40 @@ namespace Xamarin.MacDev.Tasks {
 				.Select (line => line.Substring ("output:".Length));
 			Assert.That (partiallyWrittenOutputs, Is.Not.Empty, "fake tool created partial outputs");
 			Assert.That (partiallyWrittenOutputs.Any (Directory.Exists), Is.False, "cancelled SceneKit outputs are removed");
+		}
+
+		[Test]
+		[NonParallelizable]
+		public void CompileSceneKitAssetsRejectsLogicalNameOutsideIntermediateOutput ()
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires local task execution.");
+				return;
+			}
+
+			var directory = Cache.CreateTemporaryDirectory ();
+			var events = Path.Combine (directory, "events");
+			var task = CreateTask<CompileSceneKitAssets> ();
+			task.CopySceneKitAssetsPath = CreateSlowTool (directory, events, outputIsDirectory: true);
+			task.AppBundleName = "Test.app";
+			task.IntermediateOutputPath = Path.Combine (directory, "obj");
+			task.ProjectDir = directory;
+			task.ResourcePrefix = "";
+			task.SdkPlatform = "iPhoneSimulator";
+			task.SdkRoot = directory;
+			task.SdkVersion = "18.0";
+			task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
+			var scnassets = Path.Combine (directory, "scene.scnassets");
+			Directory.CreateDirectory (scnassets);
+			var scene = Path.Combine (scnassets, "scene.scn");
+			File.WriteAllText (scene, "");
+			var item = new TaskItem (scene);
+			item.SetMetadata ("LogicalName", "../../../../outside.scnassets/scene.scn");
+			task.SceneKitAssets = [item];
+
+			Assert.That (task.Execute (), Is.False, "invalid logical name result");
+			Assert.That (Engine.Logger.ErrorEvents.Single ().Message, Does.Contain ("outside the intermediate output directory"), "error explains invalid output path");
+			Assert.That (File.Exists (events), Is.False, "invalid output was rejected before launching the tool");
 		}
 
 		[Test]

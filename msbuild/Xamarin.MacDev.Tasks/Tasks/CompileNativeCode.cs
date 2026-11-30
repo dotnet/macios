@@ -72,7 +72,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			var compileInfo = sortedCompileInfo.Select (v => v.Item).ToArray ();
 
-			var work = new List<(string Executable, List<string> Arguments)> ();
+			var work = new List<(string Executable, List<string> Arguments, string Output, string TemporaryOutput)> ();
 			var outputFiles = new List<string> ();
 
 			foreach (var info in compileInfo) {
@@ -132,8 +132,9 @@ namespace Xamarin.MacDev.Tasks {
 				outputFiles.Add (outputFile); // We keep the relative path for remote builds
 				src = Path.GetFullPath (src);
 				outputFile = Path.GetFullPath (outputFile);
+				var temporaryOutput = outputFile + "." + Guid.NewGuid ().ToString ("N") + ".tmp";
 				arguments.Add ("-o");
-				arguments.Add (outputFile);
+				arguments.Add (temporaryOutput);
 
 				var outputDirectory = Path.GetDirectoryName (outputFile);
 				if (!string.IsNullOrEmpty (outputDirectory))
@@ -143,18 +144,26 @@ namespace Xamarin.MacDev.Tasks {
 				arguments.Add (src);
 
 				var executable = GetExecutable (arguments, "clang", ClangPath);
-				work.Add ((executable, arguments));
+				work.Add ((executable, arguments, outputFile, temporaryOutput));
 			}
 
 			ForEach (work, (item) => {
 				if (cancellationToken.IsCancellationRequested)
 					return;
 				try {
-					ExecuteAsync (item.Executable, item.Arguments, cancellationToken: cancellationToken, suppressErrorIfCancelled: true).Wait ();
+					var result = ExecuteAsync (item.Executable, item.Arguments, cancellationToken: cancellationToken, suppressErrorIfCancelled: true).GetAwaiter ().GetResult ();
+					if (result.ExitCode == 0 && !cancellationToken.IsCancellationRequested) {
+						if (File.Exists (item.Output))
+							File.Delete (item.Output);
+						File.Move (item.TemporaryOutput, item.Output);
+					}
 				} catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) {
 					// Cancellation is requested by MSBuild; don't report it as a tool failure.
 				} catch (AggregateException e) when (e.InnerException is OperationCanceledException && cancellationToken.IsCancellationRequested) {
 					// Cancellation is requested by MSBuild; don't report it as a tool failure.
+				} finally {
+					if (File.Exists (item.TemporaryOutput))
+						File.Delete (item.TemporaryOutput);
 				}
 			});
 

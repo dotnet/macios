@@ -5452,16 +5452,22 @@ namespace UIKit {
 	[Native]
 #if MONOMAC
 	public enum NSWritingToolsCoordinatorTextReplacementReason : long
+	/// <summary>Enumerates the reasons Writing Tools replaces text.</summary>
 #else
 	public enum UIWritingToolsCoordinatorTextReplacementReason : long
 #endif
 	{
+		/// <summary>The user is interacting with Writing Tools.</summary>
 		Interactive,
+		/// <summary>Writing Tools replaced the text without user interaction.</summary>
 		Noninteractive,
+		/// <summary>The user accepted a suggestion.</summary>
 		[MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 		Accepted = 2,
+		/// <summary>The user rejected a suggestion.</summary>
 		[MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 		Rejected = 3,
+		/// <summary>The replacement is temporary.</summary>
 		[MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 		Temporary = 4,
 	}

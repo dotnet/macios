@@ -2573,12 +2573,14 @@ namespace Intents {
 		FailureRequiringAppLaunch,
 	}
 
+	/// <summary>Enumerates the reasons why a task list can't be used by a delete-tasks intent. This type is deprecated.</summary>
 	[Deprecated (PlatformName.iOS, 15, 0)]
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 15, 0)]
 	[Native]
 	public enum INDeleteTasksTaskListUnsupportedReason : long {
+		/// <summary>No matching task list was found.</summary>
 		NoTaskListFound = 1,
 	}
 

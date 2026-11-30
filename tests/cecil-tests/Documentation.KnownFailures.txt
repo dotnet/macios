@@ -3754,7 +3754,6 @@ F:Intents.INCallRecordType.Ringing
 F:Intents.INCallRecordTypeOptions.InProgress
 F:Intents.INCallRecordTypeOptions.OnHold
 F:Intents.INCallRecordTypeOptions.Ringing
-F:Intents.INDeleteTasksTaskListUnsupportedReason.NoTaskListFound
 F:Intents.INDeleteTasksTaskUnsupportedReason.Found
 F:Intents.INDeleteTasksTaskUnsupportedReason.InApp
 F:Intents.INEditMessageIntentResponseCode.Failure
@@ -56414,7 +56413,6 @@ T:Intents.INDefaultCardTemplate
 T:Intents.INDeleteTasksIntent
 T:Intents.INDeleteTasksIntentResponse
 T:Intents.INDeleteTasksTaskListResolutionResult
-T:Intents.INDeleteTasksTaskListUnsupportedReason
 T:Intents.INDeleteTasksTaskResolutionResult
 T:Intents.INDeleteTasksTaskUnsupportedReason
 T:Intents.INDoubleResolutionResult

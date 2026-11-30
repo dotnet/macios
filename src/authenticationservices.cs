@@ -762,10 +762,13 @@ namespace AuthenticationServices {
 		SameOriginWithAncestors,
 	}
 
+	/// <summary>Enumerates the types of authenticator attachment for a public key credential.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum ASAuthorizationPublicKeyCredentialAttachment : long {
+		/// <summary>The authenticator is built into the device.</summary>
 		Platform,
+		/// <summary>The authenticator is a separate device, such as a security key.</summary>
 		CrossPlatform,
 	}
 

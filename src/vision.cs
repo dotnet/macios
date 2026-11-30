@@ -702,9 +702,11 @@ namespace Vision {
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to track optical flow.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	enum VNTrackOpticalFlowRequestRevision : ulong {
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 

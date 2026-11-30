@@ -6275,8 +6275,6 @@ F:VideoToolbox.VTDecodeFrameFlags.None
 F:VideoToolbox.VTDecodeInfoFlags.FrameInterrupted
 F:VideoToolbox.VTDecodeInfoFlags.None
 F:VideoToolbox.VTDecodeInfoFlags.SkippedLeadingFrameDropped
-F:VideoToolbox.VTMotionBlurParametersSubmissionMode.Random
-F:VideoToolbox.VTMotionBlurParametersSubmissionMode.Sequential
 F:VideoToolbox.VTMotionEstimationFrameFlags.CurrentBufferWillBeNextReferenceBuffer
 F:VideoToolbox.VTMotionEstimationFrameFlags.None
 F:VideoToolbox.VTMotionEstimationInfoFlags.None
@@ -58275,7 +58273,6 @@ T:VideoToolbox.VTLowLatencySuperResolutionScalerConfiguration
 T:VideoToolbox.VTLowLatencySuperResolutionScalerParameters
 T:VideoToolbox.VTMotionBlurConfiguration
 T:VideoToolbox.VTMotionBlurParameters
-T:VideoToolbox.VTMotionBlurParametersSubmissionMode
 T:VideoToolbox.VTMotionEstimationFrameFlags
 T:VideoToolbox.VTMotionEstimationInfoFlags
 T:VideoToolbox.VTMotionEstimationSessionCreationOption

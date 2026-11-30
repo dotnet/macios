@@ -208,12 +208,6 @@ F:AppKit.NSTextContentType.Username
 F:AppKit.NSTextInputTraitType.Default
 F:AppKit.NSTextInputTraitType.No
 F:AppKit.NSTextInputTraitType.Yes
-F:AppKit.NSTextLayoutManagerSegmentOptions.HeadSegmentExtended
-F:AppKit.NSTextLayoutManagerSegmentOptions.MiddleFragmentsExcluded
-F:AppKit.NSTextLayoutManagerSegmentOptions.None
-F:AppKit.NSTextLayoutManagerSegmentOptions.RangeNotRequired
-F:AppKit.NSTextLayoutManagerSegmentOptions.TailSegmentExtended
-F:AppKit.NSTextLayoutManagerSegmentOptions.UpstreamAffinity
 F:AppKit.NSTextLayoutManagerSegmentType.Highlight
 F:AppKit.NSTextLayoutManagerSegmentType.Selection
 F:AppKit.NSTextLayoutManagerSegmentType.Standard
@@ -52463,7 +52457,6 @@ T:AppKit.NSTextLayoutFragment
 T:AppKit.NSTextLayoutManager
 T:AppKit.NSTextLayoutManagerEnumerateRenderingAttributesDelegate
 T:AppKit.NSTextLayoutManagerEnumerateTextSegmentsDelegate
-T:AppKit.NSTextLayoutManagerSegmentOptions
 T:AppKit.NSTextLayoutManagerSegmentType
 T:AppKit.NSTextLineFragment
 T:AppKit.NSTextList

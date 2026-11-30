@@ -26254,8 +26254,10 @@ namespace AVFoundation {
 		CMTime DurationOffset { get; }
 	}
 
+	/// <summary>Enumerates the types of adjustments a caption conversion can make.</summary>
 	[iOS (18, 0), MacCatalyst (15, 0), NoTV]
 	enum AVCaptionConversionAdjustmentType {
+		/// <summary>The time range of a caption was adjusted.</summary>
 		[Field ("AVCaptionConversionAdjustmentTypeTimeRange")]
 		TimeRange,
 	}

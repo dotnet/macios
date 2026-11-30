@@ -882,9 +882,6 @@ F:AVFoundation.AVMetadataObjectType.HumanFullBody
 F:AVFoundation.AVMetadataObjectType.MicroPdf417Code
 F:AVFoundation.AVMetadataObjectType.MicroQRCode
 F:AVFoundation.AVMetadataObjectType.SalientObject
-F:AVFoundation.AVPlayerNetworkResourcePriority.Default
-F:AVFoundation.AVPlayerNetworkResourcePriority.High
-F:AVFoundation.AVPlayerNetworkResourcePriority.Low
 F:AVFoundation.AVPlayerRateDidChangeReason.AppBackgrounded
 F:AVFoundation.AVPlayerRateDidChangeReason.AudioSessionInterrupted
 F:AVFoundation.AVPlayerRateDidChangeReason.SetRateCalled
@@ -54084,7 +54081,6 @@ T:AVFoundation.AVPlayerItemVideoOutputSettings
 T:AVFoundation.AVPlayerLayer
 T:AVFoundation.AVPlayerLooper
 T:AVFoundation.AVPlayerMediaSelectionCriteria
-T:AVFoundation.AVPlayerNetworkResourcePriority
 T:AVFoundation.AVPlayerPlaybackCoordinator
 T:AVFoundation.AVPlayerRateDidChangeReason
 T:AVFoundation.AVPlayerVideoOutput

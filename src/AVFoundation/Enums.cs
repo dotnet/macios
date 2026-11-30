@@ -2621,11 +2621,15 @@ namespace AVFoundation {
 		Stereoscopic,
 	}
 
+	/// <summary>Enumerates the priority of network resources used by a player.</summary>
 	[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum AVPlayerNetworkResourcePriority : long {
+		/// <summary>The default priority.</summary>
 		Default = 0,
+		/// <summary>Low priority.</summary>
 		Low = 1,
+		/// <summary>High priority.</summary>
 		High = 2,
 	}
 

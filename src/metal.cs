@@ -7702,9 +7702,11 @@ namespace Metal {
 		IMTLLogState LogState { get; set; }
 	}
 
+	/// <summary>Enumerates the certifications a device can have.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[BackingFieldType (typeof (nint))]
 	enum NSDeviceCertification {
+		/// <summary>The device is certified for high-performance gaming on iPhone.</summary>
 		[Field ("NSDeviceCertificationiPhonePerformanceGaming")]
 		iPhonePerformanceGaming,
 	}

@@ -4738,12 +4738,16 @@ namespace UIKit {
 		Active,
 	}
 
+	/// <summary>Enumerates the text alignments of a list content configuration.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum UIListContentTextAlignment : long {
+		/// <summary>Uses the natural alignment of the text.</summary>
 		Natural,
+		/// <summary>Centers the text.</summary>
 		Center,
+		/// <summary>Justifies the text.</summary>
 		Justified,
 	}
 

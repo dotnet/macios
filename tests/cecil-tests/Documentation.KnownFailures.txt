@@ -6068,9 +6068,6 @@ F:UIKit.UIImpactFeedbackStyle.Soft
 F:UIKit.UILayoutPriority.DragThatCannotResizeScene
 F:UIKit.UILayoutPriority.DragThatCanResizeScene
 F:UIKit.UILayoutPriority.SceneSizeStayPut
-F:UIKit.UIListContentTextAlignment.Center
-F:UIKit.UIListContentTextAlignment.Justified
-F:UIKit.UIListContentTextAlignment.Natural
 F:UIKit.UIListContentTextTransform.Capitalized
 F:UIKit.UIListContentTextTransform.Lowercase
 F:UIKit.UIListContentTextTransform.None
@@ -58307,7 +58304,6 @@ T:UIKit.UILayoutGuide
 T:UIKit.UILayoutGuide_UIConstraintBasedLayoutDebugging
 T:UIKit.UIListContentConfiguration
 T:UIKit.UIListContentImageProperties
-T:UIKit.UIListContentTextAlignment
 T:UIKit.UIListContentTextProperties
 T:UIKit.UIListContentTextTransform
 T:UIKit.UIListContentView

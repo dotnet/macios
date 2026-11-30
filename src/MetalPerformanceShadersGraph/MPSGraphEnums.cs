@@ -131,8 +131,11 @@ namespace MetalPerformanceShadersGraph {
 		TruncatedNormal = 2,
 	}
 
+	/// <summary>Enumerates the methods for sampling a normal distribution.</summary>
 	public enum MPSGraphRandomNormalSamplingMethod : ulong {
+		/// <summary>Samples using the inverse of the cumulative distribution function.</summary>
 		InvCdf = 0,
+		/// <summary>Samples using the Box-Muller transform.</summary>
 		BoxMuller = 1,
 	}
 

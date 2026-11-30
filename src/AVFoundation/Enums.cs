@@ -2051,26 +2051,33 @@ namespace AVFoundation {
 		ContinuesIfPossible = 3,
 	}
 
+	/// <summary>Enumerates the reasons coordinated playback was suspended.</summary>
 	[TV (15, 0)]
 	[iOS (15, 0)]
 	[MacCatalyst (15, 0)]
 	public enum AVCoordinatedPlaybackSuspensionReason {
 
+		/// <summary>The audio session was interrupted.</summary>
 		[Field ("AVCoordinatedPlaybackSuspensionReasonAudioSessionInterrupted")]
 		AudioSessionInterrupted,
 
+		/// <summary>The player is recovering from a stall.</summary>
 		[Field ("AVCoordinatedPlaybackSuspensionReasonStallRecovery")]
 		StallRecovery,
 
+		/// <summary>The player is playing an interstitial.</summary>
 		[Field ("AVCoordinatedPlaybackSuspensionReasonPlayingInterstitial")]
 		PlayingInterstitial,
 
+		/// <summary>Coordinated playback isn't possible.</summary>
 		[Field ("AVCoordinatedPlaybackSuspensionReasonCoordinatedPlaybackNotPossible")]
 		CoordinatedPlaybackNotPossible,
 
+		/// <summary>The user must take an action before playback can continue.</summary>
 		[Field ("AVCoordinatedPlaybackSuspensionReasonUserActionRequired")]
 		UserActionRequired,
 
+		/// <summary>The user is changing the current playback time.</summary>
 		[Field ("AVCoordinatedPlaybackSuspensionReasonUserIsChangingCurrentTime")]
 		UserIsChangingCurrentTime,
 	}

@@ -2491,13 +2491,19 @@ namespace Metal {
 		Serial = 1,
 	}
 
+	/// <summary>Enumerates the compression methods supported for I/O file handles.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLIOCompressionMethod : long {
+		/// <summary>Zlib compression.</summary>
 		Zlib = 0,
+		/// <summary>LZFSE compression.</summary>
 		Lzfse = 1,
+		/// <summary>LZ4 compression.</summary>
 		Lz4 = 2,
+		/// <summary>LZMA compression.</summary>
 		Lzma = 3,
+		/// <summary>LZBitmap compression.</summary>
 		LzBitmap = 4,
 	}
 

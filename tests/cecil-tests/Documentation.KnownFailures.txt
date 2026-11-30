@@ -4864,8 +4864,6 @@ F:StoreKit.SKError.OverlayInvalidConfiguration
 F:StoreKit.SKError.OverlayPresentedInBackgroundScene
 F:StoreKit.SKError.OverlayTimeout
 F:StoreKit.SKError.UnsupportedPlatform
-F:StoreKit.SKOverlayPosition.Raised
-F:StoreKit.SKOverlayPosition.SKOverlayPositionBottom
 F:TVMLKit.TVColorType.LinearGradientLeftToRight
 F:TVMLKit.TVColorType.LinearGradientTopToBottom
 F:TVMLKit.TVColorType.None
@@ -57014,7 +57012,6 @@ T:StoreKit.SKOverlay
 T:StoreKit.SKOverlayAppClipConfiguration
 T:StoreKit.SKOverlayAppConfiguration
 T:StoreKit.SKOverlayConfiguration
-T:StoreKit.SKOverlayPosition
 T:StoreKit.SKOverlayTransitionContext
 T:StoreKit.SKPayment
 T:StoreKit.SKPaymentDiscount

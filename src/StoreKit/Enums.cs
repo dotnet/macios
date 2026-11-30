@@ -185,11 +185,14 @@ namespace StoreKit {
 		FreeTrial,
 	}
 
+	/// <summary>Enumerates the positions of a StoreKit overlay.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum SKOverlayPosition : long {
+		/// <summary>The overlay is at the bottom of the screen.</summary>
 		SKOverlayPositionBottom = 0,
+		/// <summary>The overlay is raised above the bottom of the screen.</summary>
 		Raised = 1,
 	}
 

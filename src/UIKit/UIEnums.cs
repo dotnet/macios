@@ -3799,11 +3799,14 @@ namespace UIKit {
 		DisplayAsPalette = 1uL << 7,
 	}
 
+	/// <summary>Enumerates how a context menu preview is committed.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIContextMenuInteractionCommitStyle : long {
+		/// <summary>The preview is dismissed.</summary>
 		Dismiss = 0,
+		/// <summary>The preview is popped to full screen.</summary>
 		Pop,
 	}
 

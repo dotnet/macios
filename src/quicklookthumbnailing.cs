@@ -32,14 +32,20 @@ namespace QuickLookThumbnailing {
 		RequestCancelled,
 	}
 
+	/// <summary>Enumerates the kinds of thumbnail representation that a request can ask for.</summary>
 	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	enum QLThumbnailGenerationRequestRepresentationTypes : ulong {
+		/// <summary>No representation is requested.</summary>
 		None = 0,
+		/// <summary>Request an icon that represents the file type.</summary>
 		Icon = 1,
+		/// <summary>Request a thumbnail that may come from a cache or from a quick, low quality generation.</summary>
 		LowQualityThumbnail = 1 << 1,
+		/// <summary>Request a thumbnail that satisfies the parameters of the request.</summary>
 		Thumbnail = 1 << 2,
+		/// <summary>Request all representation types.</summary>
 		All = UInt64.MaxValue,
 	}
 

@@ -35,13 +35,18 @@ namespace AudioToolbox {
 		Bypass = 1,
 	}
 
+	/// <summary>Enumerates how a spatial mixer audio unit renders an audio source.</summary>
 	[TV (14, 0)]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	public enum AUSpatialMixerSourceMode : uint {
+		/// <summary>Spatialize the source if it's mono, otherwise leave it as is.</summary>
 		SpatializeIfMono = 0,
+		/// <summary>Don't spatialize the source; mix it as is.</summary>
 		Bypass = 1,
+		/// <summary>Treat the source as a single point in space.</summary>
 		PointSource = 2,
+		/// <summary>Treat the source as an ambient bed that's fixed relative to the listener's environment.</summary>
 		AmbienceBed = 3,
 	}
 

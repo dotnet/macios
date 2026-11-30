@@ -23500,10 +23500,13 @@ namespace Foundation {
 		NSLocalizedNumberFormatRule Automatic { get; }
 	}
 
+	/// <summary>Enumerates the synchronization controls a file provider supports.</summary>
 	[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum NSFileManagerSupportedSyncControls : ulong {
+		/// <summary>Synchronization can be paused.</summary>
 		PauseSync = 1uL << 0,
+		/// <summary>An upload can be made to fail if there's a conflict.</summary>
 		FailUploadOnConflict = 1uL << 1,
 	}
 

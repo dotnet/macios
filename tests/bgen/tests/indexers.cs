@@ -111,6 +111,11 @@ namespace IndexerTests {
 			[Wrap ("GetProtocolValue ((int) index)")]
 			get;
 		}
+
+		int this [float index] {
+			[NotImplemented]
+			set;
+		}
 	}
 
 	[BaseType (typeof (NSObject))]

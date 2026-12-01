@@ -47,10 +47,19 @@ namespace GeneratorTests {
 			bgen.AssertNoMethod (derived.FullName, "set_Item", "System.Void", "System.Int32", "System.Int32");
 
 			var protocolClass = bgen.ApiAssembly.MainModule.GetType ("IndexerTests.ProtocolIndexers");
-			Assert.That (protocolClass.Properties.Count (p => p.Name == "Item"), Is.EqualTo (3), "Injected protocol indexers");
+			Assert.That (protocolClass.Properties.Count (p => p.Name == "Item"), Is.EqualTo (4), "Injected protocol indexers");
 			bgen.AssertMethod (protocolClass.FullName, "get_Item", attributes, "System.Int32", "System.Int32");
 			bgen.AssertMethod (protocolClass.FullName, "get_Item", attributes, "System.Int32", "System.UIntPtr");
 			bgen.AssertMethod (protocolClass.FullName, "get_Item", attributes, "System.Int32", "System.Char");
+			bgen.AssertMethod (protocolClass.FullName, "set_Item", attributes, "System.Void", "System.Single", "System.Int32");
+			bgen.AssertNoMethod (protocolClass.FullName, "get_Item", "System.Int32", "System.Single");
+			var protocolSetter = protocolClass.Properties.Single (p => p.Name == "Item" && p.Parameters [0].ParameterType.FullName == "System.Single").SetMethod;
+			Assert.That (protocolSetter.Body.Instructions.Any (i => i.Operand is MethodReference m && m.DeclaringType.FullName == "System.NotImplementedException" && m.Name == ".ctor"), Is.True, "Throwing protocol indexer");
+
+			var protocol = bgen.ApiAssembly.MainModule.GetType ("IndexerTests.IIndexedProtocol");
+			Assert.That (protocol.Properties.Any (p => p.Name == "Item"), Is.False, "No native protocol indexers");
+			Assert.That (protocol.CustomAttributes.Where (a => a.AttributeType.Name == "ProtocolMemberAttribute")
+				.Any (a => a.Properties.Any (p => p.Name == "Name" && Equals (p.Argument.Value, "Item"))), Is.False, "No native protocol indexer metadata");
 
 			Assert.That (bgen.TmpDirectory, Is.Not.Null, "Generated source directory");
 			var source = File.ReadAllText (Path.Combine (bgen.TmpDirectory ?? throw new InvalidOperationException (), "IndexerTests", "WrappedIndexers.g.cs"));

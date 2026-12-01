@@ -5047,6 +5047,9 @@ public partial class Generator : IMemberGatherer {
 		var list = type.GetProperties (BindingFlags.Public | BindingFlags.Instance);
 
 		foreach (var p in list) {
+			if (p.GetIndexParameters ().Length > 0)
+				continue;
+
 			var attrs = AttributeManager.GetCustomAttributes<Attribute> (p);
 			AvailabilityBaseAttribute? availabilityAttribute = null;
 			bool hasExportAttribute = false;

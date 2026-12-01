@@ -600,6 +600,10 @@
 	<data name="MX0133" xml:space="preserve">
 		<value>Found more than 1 assembly matching '{0}' choosing first:{1}{2}</value>
 	</data>
+
+	<data name="MX0134" xml:space="preserve">
+		<value>The optimization '{0}' is no longer supported.</value>
+	</data>
 	
 	<data name="MX0135" xml:space="preserve">
 		<value>Did not link system framework '{0}' (referenced by assembly '{1}') because it was introduced in {2} {3}, and we're using the {2} {4} SDK.</value>
@@ -1669,10 +1673,14 @@
 	</data>
 
 	<data name="MT4199" xml:space="preserve">
-		<value>The NSCell subclass '{0}' does not have a constructor that takes a single ObjCRuntime.NativeHandle argument. Add this constructor so that copied native cells can be wrapped in managed instances.</value>
+		<value>Cannot export the instance selector 'retainCount' on the member '{0}.{1}' because the garbage collector must be able to call it without running managed code.</value>
 	</data>
 
 	<data name="MT4200" xml:space="preserve">
+		<value>The NSCell subclass '{0}' does not have a constructor that takes a single ObjCRuntime.NativeHandle argument. Add this constructor so that copied native cells can be wrapped in managed instances.</value>
+	</data>
+
+	<data name="MT4201" xml:space="preserve">
 		<value>The NSCell subclass '{0}' does not implement Copy (NSZone). Override this method to copy the managed state when the native cell is copied.</value>
 	</data>
 

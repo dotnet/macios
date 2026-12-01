@@ -2648,7 +2648,20 @@ third-party binding, please contact the vendor.
 
 ### MT4180: Cannot construct an instance of the type '*' from Objective-C because the type is abstract. [Runtime exception]
 
-### MT4199: The NSCell subclass '{type}' does not have a constructor that takes a single ObjCRuntime.NativeHandle argument.
+### MT4199: Cannot export the instance selector 'retainCount' on the member '{type}.{member}' because the garbage collector must be able to call it without running managed code.
+
+The garbage collector calls `retainCount` while managed code cannot safely run.
+A managed implementation can cause hangs, crashes, or heap corruption.
+
+Remove the export of the instance selector `retainCount`, including exports on
+property getters or category methods. Bindings to the native `retainCount` method
+and class (static) selectors are not affected.
+
+`Runtime.ConnectMethod` also rejects instance `retainCount` callbacks, even on
+native wrappers. A type with a rejected `retainCount` method is not registered
+with Objective-C, and later attempts to register it report the same error.
+
+### MT4200: The NSCell subclass '{type}' does not have a constructor that takes a single ObjCRuntime.NativeHandle argument.
 
 On macOS, copying an `NSCell` can create a native instance without calling a
 managed constructor. Every concrete managed subclass of `NSCell`, including
@@ -2656,7 +2669,7 @@ indirect subclasses such as subclasses of `NSButtonCell`, should declare a
 constructor that takes a single `ObjCRuntime.NativeHandle` argument and passes
 it to the base constructor. Constructors are not inherited.
 
-### MT4200: The NSCell subclass '{type}' does not implement Copy (NSZone).
+### MT4201: The NSCell subclass '{type}' does not implement Copy (NSZone).
 
 On macOS, native `NSCell` copying does not copy managed fields. Implement or
 inherit a managed override of `Copy (NSZone)` that calls the base implementation
@@ -3525,7 +3538,24 @@ Where * can be:
 
 <a name="MT7199"></a>
 
-### MT7199: The framework '*' has an incorrectly capitalized extension. Rename it to use the lowercase '.framework' extension to ensure it is linked and bundled correctly.
+### MT7199: The app's Info.plist does not contain a UIApplicationSceneManifest dictionary.
+
+Apps built against the iOS or Mac Catalyst 27.0 SDK or later must adopt the UIKit
+scene lifecycle to launch on iOS or macOS 27.0 or later. Add the scene manifest
+and delegate, and migrate custom lifecycle handlers by following the instructions
+at https://aka.ms/uiscene.
+
+The check examines the merged app manifest, including partial manifests. It
+does not verify the scene delegate implementation. If the check incorrectly
+rejects an app that configures scenes in code, set the MSBuild property
+`ValidateSceneManifest` to `false`. This only disables build-time validation;
+it does not bypass the operating system's requirement.
+
+*MSBuild task: CompileAppManifest*
+
+<a name="MT7200"></a>
+
+### MT7200: The framework '*' has an incorrectly capitalized extension. Rename it to use the lowercase '.framework' extension to ensure it is linked and bundled correctly.
 
 Native framework directory names must end in lowercase `.framework`. Other
 capitalization, such as `.Framework`, may prevent the framework from being linked

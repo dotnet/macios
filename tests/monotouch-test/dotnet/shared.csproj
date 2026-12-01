@@ -41,7 +41,7 @@
     <NoWarn>$(NoWarn);CS8002</NoWarn>
 
     <!-- CustomCell intentionally does not override Copy (NSZone), to test the native copying trampoline. -->
-    <AppBundleExtraOptions Condition="$(TargetFramework.EndsWith('-macos'))">$(AppBundleExtraOptions) --nowarn:4200</AppBundleExtraOptions>
+    <AppBundleExtraOptions Condition="$(TargetFramework.EndsWith('-macos'))">$(AppBundleExtraOptions) --nowarn:4201</AppBundleExtraOptions>
   </PropertyGroup>
 
   <ItemGroup>

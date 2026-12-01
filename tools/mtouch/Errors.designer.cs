@@ -2686,7 +2686,7 @@ namespace Xamarin.Bundler {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The NSCell subclass &apos;{0}&apos; does not have a constructor that takes a single ObjCRuntime.NativeHandle argument. Add this constructor so that copied native cells can be wrapped in managed instances..
+        ///   Looks up a localized string similar to Cannot export the instance selector &apos;retainCount&apos; on the member &apos;{0}.{1}&apos; because the garbage collector must be able to call it without running managed code..
         /// </summary>
         public static string MT4199 {
             get {
@@ -2695,11 +2695,20 @@ namespace Xamarin.Bundler {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The NSCell subclass &apos;{0}&apos; does not implement Copy (NSZone). Override this method to copy the managed state when the native cell is copied..
+        ///   Looks up a localized string similar to The NSCell subclass &apos;{0}&apos; does not have a constructor that takes a single ObjCRuntime.NativeHandle argument. Add this constructor so that copied native cells can be wrapped in managed instances..
         /// </summary>
         public static string MT4200 {
             get {
                 return ResourceManager.GetString("MT4200", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The NSCell subclass &apos;{0}&apos; does not implement Copy (NSZone). Override this method to copy the managed state when the native cell is copied..
+        /// </summary>
+        public static string MT4201 {
+            get {
+                return ResourceManager.GetString("MT4201", resourceCulture);
             }
         }
         
@@ -3204,6 +3213,15 @@ namespace Xamarin.Bundler {
         public static string MX0133 {
             get {
                 return ResourceManager.GetString("MX0133", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The optimization &apos;{0}&apos; is no longer supported..
+        /// </summary>
+        public static string MX0134 {
+            get {
+                return ResourceManager.GetString("MX0134", resourceCulture);
             }
         }
         

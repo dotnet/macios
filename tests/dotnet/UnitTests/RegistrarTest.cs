@@ -496,10 +496,29 @@ namespace Xamarin.Tests {
 			properties ["MonoBundlingExtraArgs"] = "--skip-marking-nsobjects-in-user-assemblies";
 			properties ["TrimmerSingleWarn"] = "false";
 			properties ["SuppressTrimAnalysisWarnings"] = "false";
+			if (publishAot)
+				properties ["IlcGenerateDgmlFile"] = "true";
 			var result = DotNet.AssertBuild (projectPath, properties);
 			result.AssertNoWarnings (v => !Extensions.IsFilteredWarning (v, platform));
 
-			if (!publishAot) {
+			if (publishAot) {
+				var dependencyGraph = Directory.GetFiles (GetObjDir (projectPath, platform, runtimeIdentifier),
+					nameof (NativeOnlyConstructor) + ".codegen.dgml.xml", SearchOption.AllDirectories).Single ();
+				var nativeConstructors = new List<string> ();
+				var unusedDependencies = new List<string> ();
+				using var reader = System.Xml.XmlReader.Create (dependencyGraph);
+				while (reader.ReadToFollowing ("Node", "http://schemas.microsoft.com/vs/2009/dgml")) {
+					var label = reader.GetAttribute ("Label");
+					if (label is null)
+						continue;
+					if (label.Contains ("NativeOnly..ctor", StringComparison.Ordinal))
+						nativeConstructors.Add (label);
+					if (label.Contains ("UnusedConstructorDependency", StringComparison.Ordinal))
+						unusedDependencies.Add (label);
+				}
+				Assert.That (nativeConstructors, Is.Not.Empty, "Native constructor in compiler dependency graph");
+				Assert.That (unusedDependencies, Is.Empty, "Unused constructor dependencies in compiler dependency graph");
+			} else {
 				var assemblyPath = Path.Combine (appPath, GetRelativeAssemblyDirectory (platform), nameof (NativeOnlyConstructor) + ".dll");
 				using var module = ModuleDefinition.ReadModule (assemblyPath);
 				var type = module.GetType ("NativeOnly");

@@ -56,6 +56,14 @@ public class ProtocolMemberPreservationTests : BaseClass {
 				void Method () { }
 			}
 
+			[Protocol]
+			public interface IOptimizableProtocol {
+				[BindingImpl (BindingImplOptions.GeneratedCode | BindingImplOptions.Optimizable)]
+				[DynamicDependency ("Method")]
+				static IOptimizableProtocol () { Console.WriteLine ("Protocol initialization"); }
+				void Method () { }
+			}
+
 			public class NonProtocol {
 				[BindingImpl (BindingImplOptions.GeneratedCode | BindingImplOptions.Optimizable)]
 				[DynamicDependency ("Method")]
@@ -67,10 +75,16 @@ public class ProtocolMemberPreservationTests : BaseClass {
 		using var preparer = CreatePreparer (ApplePlatform.MacOSX, true, preparer => {
 			preparer.Registrar = RegistrarMode.TrimmableStatic;
 			preparer.Optimizations.RemoveDynamicRegistrar = true;
-		}, code, out _);
+		}, code, out var testInfo);
+		using var original = AssemblyDefinition.ReadAssembly (testInfo.InputPath);
+		var originalConstructor = original.MainModule.GetType ("IOptimizableProtocol").GetStaticConstructor ();
+		var originalInstructions = originalConstructor.Body.Instructions.Select (v => v.ToString ()).ToArray ();
 		AssertPrepare (preparer);
 
 		var assembly = preparer.Configuration.Assemblies.Single (v => v.Name.Name == "Test");
+		var processedConstructor = assembly.MainModule.GetType ("IOptimizableProtocol").GetStaticConstructor ();
+		Assert.That (processedConstructor.CustomAttributes.Where (v => v.AttributeType.Name == "DynamicDependencyAttribute"), Is.Empty, "Optimizable protocol member dependency removed");
+		Assert.That (processedConstructor.Body.Instructions.Select (v => v.ToString ()).ToArray (), Is.EqualTo (originalInstructions), "Optimizable protocol constructor body");
 		foreach (var name in new [] { "ICustomProtocol", "NonProtocol" }) {
 			var cctor = assembly.MainModule.GetType (name).GetStaticConstructor ();
 			Assert.That (cctor, Is.Not.Null, name);

@@ -453,7 +453,7 @@ namespace Xamarin.Tests {
 				}
 
 				static class UnusedConstructorDependency {
-					public static void Run () => throw new Exception ("UnusedConstructorDependency_91CA5E37");
+					public static void Run () => throw new Exception ("Unused constructor");
 				}
 
 				class Program {
@@ -473,7 +473,6 @@ namespace Xamarin.Tests {
 						using var obj = Runtime.GetNSObject<NativeOnly> (handle);
 						Release (handle, Selector.GetHandle ("release"));
 						try {
-							Console.WriteLine ("RetainedConstructorDependency_46B8F2D0");
 							if (obj is null || obj.Value != 42 || !ReferenceEquals (obj, NativeOnly.InitializedInstance))
 								throw new Exception ("Native construction did not initialize the expected wrapper.");
 							if (obj.RetainCount != 1)
@@ -497,15 +496,18 @@ namespace Xamarin.Tests {
 			properties ["MonoBundlingExtraArgs"] = "--skip-marking-nsobjects-in-user-assemblies";
 			properties ["TrimmerSingleWarn"] = "false";
 			properties ["SuppressTrimAnalysisWarnings"] = "false";
+			if (publishAot)
+				properties ["IlcGenerateDgmlFile"] = "true";
 			var result = DotNet.AssertBuild (projectPath, properties);
 			result.AssertNoWarnings (v => !Extensions.IsFilteredWarning (v, platform));
 
 			if (publishAot) {
-				var executable = File.ReadAllBytes (GetNativeExecutable (platform, appPath));
-				Assert.That (executable.AsSpan ().IndexOf (System.Text.Encoding.Unicode.GetBytes ("RetainedConstructorDependency_46B8F2D0")),
-					Is.GreaterThanOrEqualTo (0), "Retained string marker");
-				Assert.That (executable.AsSpan ().IndexOf (System.Text.Encoding.Unicode.GetBytes ("UnusedConstructorDependency_91CA5E37")),
-					Is.EqualTo (-1), "Unused constructor dependencies");
+				var dependencyGraph = Directory.GetFiles (GetObjDir (projectPath, platform, runtimeIdentifier),
+					"*.codegen.dgml.xml", SearchOption.AllDirectories).Single ();
+				Assert.That (File.ReadLines (dependencyGraph).Any (v => v.Contains ("NativeOnlyConstructor_NativeOnly___ctor\"", StringComparison.Ordinal)),
+					Is.True, "Native constructor in compiler dependency graph");
+				Assert.That (File.ReadLines (dependencyGraph).Any (v => v.Contains ("UnusedConstructorDependency", StringComparison.Ordinal)),
+					Is.False, "Unused constructor dependencies");
 			} else {
 				var assemblyPath = Path.Combine (appPath, GetRelativeAssemblyDirectory (platform), nameof (NativeOnlyConstructor) + ".dll");
 				using var module = ModuleDefinition.ReadModule (assemblyPath);

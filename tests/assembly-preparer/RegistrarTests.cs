@@ -58,7 +58,7 @@ public class RegistrarTests : BaseClass {
 			p.Registrar = RegistrarMode.ManagedStatic;
 			// Override only the registrar's version, after the native SDK has been located and mapped.
 			p.Configuration.Application.SdkVersion = Version.Parse (sdkVersion);
-		}, code, out _);
+		}, code, out _, extraConfig: $"UnmanagedCallersOnlyMapPath={Path.Combine (Xamarin.Cache.CreateTemporaryDirectory (), "uco.txt")}");
 		var logger = (TestLogger) preparer.Configuration.Logger;
 		if (available) {
 			AssertPrepare (preparer);

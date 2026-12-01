@@ -162,7 +162,7 @@ namespace Xamarin.MacDev.Tasks {
 						arguments.Add (Path.GetFileNameWithoutExtension (lib));
 						break;
 					default:
-						Log.LogError (7211, null, MSBStrings.E7211, libExtension, lib); // Unknown library extension '{0}' to link with for {1}.
+						Log.LogError (7249, null, MSBStrings.E7249, libExtension, lib); // Unknown library extension '{0}' to link with for {1}.
 						return false;
 					}
 				}

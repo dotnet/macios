@@ -59,7 +59,7 @@ namespace Xamarin.MacDev.Tasks {
 
 		[TestCase ("E0179", true, "MT0179", new [] { "TestTask" })]
 		[TestCase ("W0108b", false, "MT0108", new [] { "key", "value" })]
-		[TestCase ("W7225", false, "MT7225", new string [0])]
+		[TestCase ("W7263", false, "MT7263", new string [0])]
 		[TestCase ("E7152_InvalidMtouchHttpClientHandler", true, "MT7152", new [] { "invalid" })]
 		public void ResourceDiagnostic (string resource, bool error, string expectedCode, string [] arguments)
 		{
@@ -92,7 +92,7 @@ namespace Xamarin.MacDev.Tasks {
 			task.Warning = !error;
 			task.FormatArguments = [new TaskItem ("invalid")];
 			ExecuteTask (task, 1);
-			Assert.That (Engine.Logger.ErrorEvents [0].Code, Is.EqualTo ("MT7223"), "Code");
+			Assert.That (Engine.Logger.ErrorEvents [0].Code, Is.EqualTo ("MT7261"), "Code");
 		}
 
 		[Test]
@@ -136,7 +136,7 @@ namespace Xamarin.MacDev.Tasks {
 			var task = CreateTask<CreateDebugConfiguration> ();
 			task.AppBundleDir = Path.Combine (Cache.CreateTemporaryDirectory (), "missing");
 			ExecuteTask (task, 1);
-			Assert.That (Engine.Logger.ErrorEvents [0].Code, Is.EqualTo ("MT7226"), "Code");
+			Assert.That (Engine.Logger.ErrorEvents [0].Code, Is.EqualTo ("MT7264"), "Code");
 			Assert.That (Engine.Logger.ErrorEvents [0].File, Is.EqualTo (Path.Combine (task.AppBundleDir, "MonoTouchDebugConfiguration.txt")), "File");
 		}
 
@@ -148,7 +148,7 @@ namespace Xamarin.MacDev.Tasks {
 			task.SourceFiles = [new TaskItem (Path.Combine (directory, "missing"))];
 			task.DestinationFiles = [new TaskItem (Path.Combine (directory, "output"))];
 			ExecuteTask (task, 1);
-			Assert.That (Engine.Logger.ErrorEvents [0].Code, Is.EqualTo ("MT7228"), "Code");
+			Assert.That (Engine.Logger.ErrorEvents [0].Code, Is.EqualTo ("MT7266"), "Code");
 		}
 
 		[Test]
@@ -261,8 +261,8 @@ namespace Xamarin.MacDev.Tasks {
 				["msbuild", project, "-t:_VerifyValidProperties", "-p:_PlatformName=macOS", "-p:UseNativeHttpHandler=true", "-nologo", "-v:normal"],
 				out string? output, TimeSpan.FromMinutes (1));
 			Assert.That (exitCode, Is.EqualTo (0), output);
-			Assert.That (output, Does.Contain ("warning MT7225"), "Warning code");
-			Assert.That (output, Does.Contain (MSBStrings.W7225), "Warning message");
+			Assert.That (output, Does.Contain ("warning MT7263"), "Warning code");
+			Assert.That (output, Does.Contain (MSBStrings.W7263), "Warning message");
 		}
 	}
 }

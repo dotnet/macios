@@ -292,7 +292,7 @@ namespace Xamarin.MacDev.Tasks {
 					return false;
 				}
 			} else if (ParseBoolean (item, "CodesignWarnIfNoEntitlements", false)) {
-				Log.LogWarning (7202, null, MSBStrings.W7202, item.ItemSpec); // No entitlements set for {0}.
+				Log.LogWarning (7240, null, MSBStrings.W7240, item.ItemSpec); // No entitlements set for {0}.
 			}
 
 			args.Add ("-v");
@@ -560,7 +560,7 @@ namespace Xamarin.MacDev.Tasks {
 					continue;
 				}
 
-				Log.LogWarning (7203, null, MSBStrings.W7203, res.ItemSpec); // Unable to sign '{0}': file or directory not found.
+				Log.LogWarning (7241, null, MSBStrings.W7241, res.ItemSpec); // Unable to sign '{0}': file or directory not found.
 			}
 
 #if false

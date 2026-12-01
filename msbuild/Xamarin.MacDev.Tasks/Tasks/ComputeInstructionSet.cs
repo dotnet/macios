@@ -239,7 +239,7 @@ namespace Xamarin.MacDev.Tasks {
 
 				return !Log.HasLoggedErrors;
 			} catch (Exception ex) {
-				Log.LogError (7209, null, MSBStrings.E7209, ex.Message); // Error computing instruction set: {0}
+				Log.LogError (7247, null, MSBStrings.E7247, ex.Message); // Error computing instruction set: {0}
 				return false;
 			}
 		}

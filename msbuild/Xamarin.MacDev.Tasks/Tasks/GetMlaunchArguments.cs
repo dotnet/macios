@@ -242,7 +242,7 @@ namespace Xamarin.MacDev.Tasks {
 				var sb = new StringBuilder ();
 				sb.AppendLine ();
 				AppendDiscardedDevices (sb, "", "Simulator");
-				Log.LogError (7219, null, MSBStrings.E7219, sb.ToString ().TrimEnd ()); // The 'Devices' item group does not contain any simulators.{0}
+				Log.LogError (7257, null, MSBStrings.E7257, sb.ToString ().TrimEnd ()); // The 'Devices' item group does not contain any simulators.{0}
 				return "";
 			}
 
@@ -386,7 +386,7 @@ namespace Xamarin.MacDev.Tasks {
 			var sb = new StringBuilder ();
 			sb.AppendLine ();
 			AppendDiscardedDevices (sb, "", GetApplicableDeviceType ());
-			Log.LogError (7220, null, MSBStrings.E7220, sb.ToString ().TrimEnd ()); // No applicable and available devices found.{0}
+			Log.LogError (7258, null, MSBStrings.E7258, sb.ToString ().TrimEnd ()); // No applicable and available devices found.{0}
 		}
 
 		protected string GenerateCommandLineCommands ()
@@ -532,7 +532,7 @@ namespace Xamarin.MacDev.Tasks {
 			sb.AppendLine ();
 
 			// Sadly the only way to have the help show up in the terminal reliably is to make it a warning
-			Log.LogWarning (7221, null, MSBStrings.W7221, sb.ToString ()); // {0}
+			Log.LogWarning (7259, null, MSBStrings.W7259, sb.ToString ()); // {0}
 		}
 
 		public override bool Execute ()

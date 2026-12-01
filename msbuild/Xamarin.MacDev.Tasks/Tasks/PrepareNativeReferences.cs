@@ -41,7 +41,7 @@ namespace Xamarin.MacDev.Tasks {
 				return;
 
 			if (!Enum.TryParse (value, out target)) {
-				Log.LogError (7214, item.ItemSpec, MSBStrings.E7214, value); // Unknown link target: {0}
+				Log.LogError (7252, item.ItemSpec, MSBStrings.E7252, value); // Unknown link target: {0}
 				return;
 			}
 

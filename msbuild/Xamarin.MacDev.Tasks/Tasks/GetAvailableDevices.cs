@@ -119,7 +119,7 @@ public class GetAvailableDevices : XamarinTask, ICancelableTask {
 
 		if (Verbose) {
 			foreach (var dd in DiscardedDevices)
-				Log.LogWarning (7218, null, MSBStrings.W7218, dd.ItemSpec, dd.GetMetadata ("DiscardedReason")); // Discarded '{0}' because: {1}
+				Log.LogWarning (7256, null, MSBStrings.W7256, dd.ItemSpec, dd.GetMetadata ("DiscardedReason")); // Discarded '{0}' because: {1}
 		}
 
 		return true;

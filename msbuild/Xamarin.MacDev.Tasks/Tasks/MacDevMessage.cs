@@ -13,6 +13,7 @@ namespace Xamarin.MacDev.Tasks {
 	/// <summary>
 	/// Provides a localizable way to log a message from an MSBuild target.
 	/// </summary>
+	[MSBuildMultiThreadableTask]
 	public class MacDevMessage : Task {
 
 		/// <summary>
@@ -35,7 +36,7 @@ namespace Xamarin.MacDev.Tasks {
 			if ((Error || Warning) && (ResourceName.Length < 5 ||
 				(ResourceName [0] != 'E' && ResourceName [0] != 'W') ||
 				!int.TryParse (ResourceName.Substring (1, 4), NumberStyles.None, CultureInfo.InvariantCulture, out code))) {
-				Log.LogError (7223, null, MSBStrings.E7223, ResourceName); // The resource '{0}' is not a numbered SDK diagnostic.
+				Log.LogError (7261, null, MSBStrings.E7261, ResourceName); // The resource '{0}' is not a numbered SDK diagnostic.
 				return false;
 			}
 			var msg = MSBStrings.ResourceManager.GetString (ResourceName, MSBStrings.Culture) ?? $"Could not find the resource '{ResourceName}'.";

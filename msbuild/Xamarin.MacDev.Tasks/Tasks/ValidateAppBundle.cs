@@ -332,7 +332,7 @@ namespace Xamarin.MacDev.Tasks {
 				validFamilies = new AppleDeviceFamily [] { AppleDeviceFamily.TV };
 				break;
 			default:
-				Log.LogError (7222, null, MSBStrings.E7222, Platform); // Invalid platform: {0}
+				Log.LogError (7260, null, MSBStrings.E7260, Platform); // Invalid platform: {0}
 				break;
 			}
 

@@ -123,7 +123,7 @@ namespace Xamarin.MacDev.Tasks {
 		public async Task ExecuteTaskWithWindowsTaskEnvironment ()
 		{
 			var message = new ExecuteTaskMessage {
-				TaskName = typeof (WriteFileWithTaskEnvironment).FullName!,
+				TaskName = "Xamarin.MacDev.Tasks.WriteFileWithTaskEnvironment",
 				SessionId = "test-build-session",
 				AppName = "test-application",
 				Inputs = "{\"TaskEnvironment\":{\"ProjectDirectory\":\"C:\\\\Projects\\\\App\"},\"File\":\"output.txt\"}",

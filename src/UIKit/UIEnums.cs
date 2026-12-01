@@ -4464,7 +4464,7 @@ namespace UIKit {
 	}
 
 #if XAMCORE_5_0
-	[iOS (14, 0), TV (14, 0), NoMacCatalyst]
+	[iOS (14, 0), NoTV, NoMacCatalyst]
 #else
 	[iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
@@ -4478,7 +4478,7 @@ namespace UIKit {
 		[Field ("UIPasteboardDetectionPatternNumber")]
 		Number,
 #if XAMCORE_5_0
-		[iOS (15, 0), TV (15, 0), NoMacCatalyst]
+		[iOS (15, 0), NoTV, NoMacCatalyst]
 #else
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		[Obsoleted (PlatformName.MacCatalyst, 17, 4, message: Constants.ApiRemovedGeneral)]
@@ -4486,7 +4486,7 @@ namespace UIKit {
 		[Field ("UIPasteboardDetectionPatternLink")]
 		Link,
 #if XAMCORE_5_0
-		[iOS (15, 0), TV (15, 0), NoMacCatalyst]
+		[iOS (15, 0), NoTV, NoMacCatalyst]
 #else
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		[Obsoleted (PlatformName.MacCatalyst, 17, 4, message: Constants.ApiRemovedGeneral)]
@@ -4494,7 +4494,7 @@ namespace UIKit {
 		[Field ("UIPasteboardDetectionPatternPhoneNumber")]
 		PhoneNumber,
 #if XAMCORE_5_0
-		[iOS (15, 0), TV (15, 0), NoMacCatalyst]
+		[iOS (15, 0), NoTV, NoMacCatalyst]
 #else
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		[Obsoleted (PlatformName.MacCatalyst, 17, 4, message: Constants.ApiRemovedGeneral)]
@@ -4502,7 +4502,7 @@ namespace UIKit {
 		[Field ("UIPasteboardDetectionPatternEmailAddress")]
 		EmailAddress,
 #if XAMCORE_5_0
-		[iOS (15, 0), TV (15, 0), NoMacCatalyst]
+		[iOS (15, 0), NoTV, NoMacCatalyst]
 #else
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		[Obsoleted (PlatformName.MacCatalyst, 17, 4, message: Constants.ApiRemovedGeneral)]
@@ -4510,7 +4510,7 @@ namespace UIKit {
 		[Field ("UIPasteboardDetectionPatternPostalAddress")]
 		PostalAddress,
 #if XAMCORE_5_0
-		[iOS (15, 0), TV (15, 0), NoMacCatalyst]
+		[iOS (15, 0), NoTV, NoMacCatalyst]
 #else
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		[Obsoleted (PlatformName.MacCatalyst, 17, 4, message: Constants.ApiRemovedGeneral)]
@@ -4518,7 +4518,7 @@ namespace UIKit {
 		[Field ("UIPasteboardDetectionPatternCalendarEvent")]
 		CalendarEvent,
 #if XAMCORE_5_0
-		[iOS (15, 0), TV (15, 0), NoMacCatalyst]
+		[iOS (15, 0), NoTV, NoMacCatalyst]
 #else
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		[Obsoleted (PlatformName.MacCatalyst, 17, 4, message: Constants.ApiRemovedGeneral)]
@@ -4526,7 +4526,7 @@ namespace UIKit {
 		[Field ("UIPasteboardDetectionPatternShipmentTrackingNumber")]
 		ShipmentTrackingNumber,
 #if XAMCORE_5_0
-		[iOS (15, 0), TV (15, 0), NoMacCatalyst]
+		[iOS (15, 0), NoTV, NoMacCatalyst]
 #else
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		[Obsoleted (PlatformName.MacCatalyst, 17, 4, message: Constants.ApiRemovedGeneral)]
@@ -4534,7 +4534,7 @@ namespace UIKit {
 		[Field ("UIPasteboardDetectionPatternFlightNumber")]
 		FlightNumber,
 #if XAMCORE_5_0
-		[iOS (15, 0), TV (15, 0), NoMacCatalyst]
+		[iOS (15, 0), NoTV, NoMacCatalyst]
 #else
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		[Obsoleted (PlatformName.MacCatalyst, 17, 4, message: Constants.ApiRemovedGeneral)]

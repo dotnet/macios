@@ -164,6 +164,25 @@ namespace MonoTouchFixtures.Foundation {
 				result.Dispose ();
 		}
 
+		[TestCase (NSJsonReadingOptions.MutableContainers)]
+		[TestCase ((NSJsonReadingOptions) 0)]
+		public void GetGenericDictionary_Nested (NSJsonReadingOptions options)
+		{
+			using var json = NSData.FromString ("{\"nested\":{\"number\":42}}");
+			using var dictionary = (NSDictionary) NSJsonSerialization.Deserialize (json, options, out var error);
+			using (error)
+				Assert.That (error, Is.Null, "JSON error");
+			var dc = new DictionaryContainerPoker ();
+			((NSMutableDictionary) dc.Dictionary) [key] = dictionary;
+
+			using var result = dc.GetNSDictionary_<NSString, NSDictionary<NSString, NSNumber>> (key);
+			Assert.That (result, Is.Not.Null, "Dictionary");
+			using var nestedKey = new NSString ("nested");
+			using var numberKey = new NSString ("number");
+			using var nested = result [nestedKey];
+			Assert.That (nested [numberKey].Int32Value, Is.EqualTo (42), "Nested value");
+		}
+
 		[Test]
 		public void SetArrayValue_NSNumber ()
 		{

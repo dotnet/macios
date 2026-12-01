@@ -458,9 +458,12 @@ namespace Foundation {
 			if (dictionary is NSDictionary<TKey, TValue> typedDictionary)
 				return typedDictionary;
 
-			var keys = dictionary.Keys;
-			using var nativeKeys = NSArray.FromNSObjects (keys);
-			return NSDictionary<TKey, TValue>.FromObjectsAndKeys (dictionary.ObjectsForKeys (nativeKeys, NSNull.Null), keys);
+			using var pool = new NSAutoreleasePool ();
+			var keys = dictionary._AllKeys ();
+			var values = dictionary._ObjectsForKeys (keys, NSNull.Null.Handle);
+			var result = Runtime.GetNSObject<NSDictionary<TKey, TValue>> (NSDictionary._FromObjectsAndKeysInternal (values, keys));
+			GC.KeepAlive (dictionary);
+			return result;
 		}
 
 		/// <summary>Returns an <see cref="NSData" /> with the contents of a value type of type <typeparamref name="T" /> associated with <paramref name="key" />.</summary>

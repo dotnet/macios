@@ -808,7 +808,9 @@ namespace Test {
 			Assert.That (contents, Does.Contain ("using var nsa_strings = new TransientCFObject (CFArray.Create (strings));"), "Array lifetime uses a disposable holder");
 			Assert.That (contents, Does.Not.Contain ("strings is null ?"), "Nullable arrays are handled by CFArray.Create");
 			Assert.That (contents, Does.Contain ("NativeHandle objectsValue = objectsArrayValue;"), "Ref parameter is a mutable handle, not a copy of the holder");
-			Assert.That (contents, Does.Contain ("using var objectsArrayValue = new TransientCFObject (CFArray.Create (objects));"), "Ref array lifetime uses a disposable holder");
+			Assert.That (contents, Does.Contain ("using var objectsArrayValue = new TransientCFObject (CFArray.Create (objects ?? []));"), "Null native-object ref arrays remain empty native arrays");
+			Assert.That (contents, Does.Contain ("using var codersArrayValue = new TransientCFObject (CFArray.Create (coders ?? []));"), "Null protocol ref arrays remain empty native arrays");
+			Assert.That (contents, Does.Contain ("using var stringsArrayValue = new TransientCFObject (CFArray.Create (strings));"), "Null string ref arrays remain null native arrays");
 			Assert.That (contents, Does.Contain ("if (objectsValue != (NativeHandle) objectsArrayValue)"), "Compare ref array against its original handle");
 			var trampolineContents = File.ReadAllText (Path.Combine (bgen.TmpDirectory, "ObjCRuntime", "Trampolines.g.cs"));
 			Assert.That (trampolineContents, Does.Contain ("using var nsa_strings = new TransientCFObject (CFArray.Create (strings));"), "Block array lifetime uses a disposable holder");

@@ -45,6 +45,7 @@ namespace MonoTouchFixtures.CoreFoundation {
 		[Test]
 		public void FromStringsTest ()
 		{
+			Assert.Throws<ArgumentNullException> (() => CFArray.FromStrings (null), "Null array");
 			using var a = CFArray.FromStrings (TestArray);
 			VerifyArray (a);
 			Assert.That (CFGetRetainCount (a.Handle), Is.EqualTo ((nint) 1), "RC");

@@ -3454,7 +3454,8 @@ public partial class Generator : IMemberGatherer {
 						by_ref_init.AppendFormat ("NSString.CreateNative ({0}, true);\n", pi.Name.GetSafeParamName ());
 						by_ref_init.AppendFormat ("var {0}OriginalValue = {0}Value;\n", pi.Name.GetSafeParamName ());
 					} else if (isArrayOfNSObject || isArrayOfINativeObjectSubclass || isArrayOfString) {
-						by_ref_init.Insert (0, $"using var {safe_name}ArrayValue = new TransientCFObject (CFArray.Create ({safe_name}));\n");
+						var arrayValue = isArrayOfString ? safe_name : $"{safe_name} ?? []";
+						by_ref_init.Insert (0, $"using var {safe_name}ArrayValue = new TransientCFObject (CFArray.Create ({arrayValue}));\n");
 						by_ref_init.AppendFormat ("{0}ArrayValue;\n", safe_name);
 					} else if (isNSObject || isINativeObjectSubclass) {
 						by_ref_init.AppendFormat ("Runtime.RetainAndAutoreleaseNativeObject ({0});\n", pi.Name.GetSafeParamName ());

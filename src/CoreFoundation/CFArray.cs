@@ -58,19 +58,30 @@ namespace CoreFoundation {
 
 		internal static CFArray FromIntPtrs (params NativeHandle [] values)
 		{
+			ArgumentNullException.ThrowIfNull (values);
 			return new CFArray (Create (values), true);
 		}
 
 		internal static CFArray FromNativeObjects (params INativeObject [] values)
 		{
-			return new CFArray (Create (values), true);
+			return new CFArray (CreateNonNullNativeObjects (values), true);
 		}
 
 		internal static CFArray? FromNullableNativeObjects (params INativeObject []? values)
 		{
 			if (values is null)
 				return null;
-			return new CFArray (Create (values), true);
+			return new CFArray (CreateNonNullNativeObjects (values), true);
+		}
+
+		static NativeHandle CreateNonNullNativeObjects (INativeObject [] values)
+		{
+			ArgumentNullException.ThrowIfNull (values);
+			for (var i = 0; i < values.Length; i++) {
+				if (values [i] is null)
+					throw new ArgumentNullException (nameof (values), $"Element [{i}] is null");
+			}
+			return Create (values);
 		}
 
 		public nint Count {
@@ -202,6 +213,7 @@ namespace CoreFoundation {
 		/// <remarks>If any string in <paramref name="items" /> is null, a <see cref="NSNull" /> entry will be created for that element.</remarks>
 		public static CFArray FromStrings (params string? [] items)
 		{
+			ArgumentNullException.ThrowIfNull (items);
 			return new CFArray (Create (items), true);
 		}
 

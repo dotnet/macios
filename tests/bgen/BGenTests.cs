@@ -978,9 +978,38 @@ namespace GeneratorTests {
 		}
 
 		[Test]
-		public void ReturnRelease ()
+		[TestCase (Profile.iOS)]
+		[TestCase (Profile.tvOS)]
+		[TestCase (Profile.macOSMobile)]
+		[TestCase (Profile.MacCatalyst)]
+		public void ReturnRelease (Profile profile)
 		{
-			BuildFile (Profile.iOS, "return-release.cs");
+			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
+			var bgen = BuildFile (profile, "return-release.cs");
+			bgen.AssertNoWarnings ();
+
+			var module = bgen.ApiAssembly.MainModule;
+			var protocol = module.GetType ("NS", "IProtocolWithReturnRelease");
+			var wrapper = module.GetType ("NS", "ProtocolWithReturnReleaseWrapper");
+			Assert.Multiple (() => {
+				foreach (var name in new [] { "RequiredProperty", "OptionalProperty" }) {
+					var getter = protocol.Properties.Single (property => property.Name == name).GetMethod;
+					Assert.That (getter.MethodReturnType.CustomAttributes.Count (attribute => attribute.AttributeType.Name == "ReleaseAttribute"), Is.EqualTo (1), getter.FullName);
+					var helper = protocol.Methods.Single (method => method.Name == "_Get" + name);
+					bgen.AssertApiCallsMethod (getter, helper.Name, getter.FullName);
+					Assert.That (PassesOwnsEqualsTrue (helper), Is.True, helper.FullName);
+				}
+
+				var wrapperGetter = wrapper.Properties.Single (property => property.Name == "RequiredProperty").GetMethod;
+				Assert.That (wrapperGetter.MethodReturnType.CustomAttributes.Count (attribute => attribute.AttributeType.Name == "ReleaseAttribute"), Is.EqualTo (1), wrapperGetter.FullName);
+				Assert.That (PassesOwnsEqualsTrue (wrapperGetter), Is.True, wrapperGetter.FullName);
+				foreach (var type in new [] { protocol, wrapper }) {
+					var setter = type.Properties.Single (property => property.Name == "RequiredProperty").SetMethod;
+					Assert.That (setter.MethodReturnType.CustomAttributes, Is.Empty, setter.FullName);
+				}
+				var setterHelper = protocol.Methods.Single (method => method.Name == "_SetRequiredProperty");
+				Assert.That (setterHelper.MethodReturnType.CustomAttributes, Is.Empty, setterHelper.FullName);
+			});
 		}
 
 		[Test]
@@ -2015,27 +2044,6 @@ namespace GeneratorTests {
 			var bgen = BuildFile (profile, "release-attribute.cs");
 			bgen.AssertNoWarnings ();
 
-			var passesOwnsEqualsTrue = new Func<MethodDefinition, bool> ((method) => {
-				foreach (var ins in method.Body.Instructions) {
-					switch (ins.OpCode.Code) {
-					case Code.Call:
-					case Code.Calli:
-					case Code.Callvirt:
-						var mr = (MethodReference) ins.Operand;
-						switch (mr.Name) {
-						case "GetINativeObject":
-						case "GetNSObject":
-						case "FromHandle":
-						case "ArrayFromHandle":
-							var prev = ins.Previous;
-							return prev.OpCode.Code == Code.Ldc_I4_1;
-						}
-						break;
-					}
-				}
-				return false;
-			});
-
 			// The last argument in the call to GetNSObject, GetINativeObject or FromHandle (or any other object-creating methods) must be 'true'.
 			var methods = bgen.ApiAssembly.MainModule.GetType ("NS", "ReleaseAttributeTest").Methods
 								.Where ((v) => !v.IsConstructor)
@@ -2043,12 +2051,34 @@ namespace GeneratorTests {
 								.Where (v => v.Name != "get_ClassHandle");
 			Assert.Multiple (() => {
 				foreach (var method in methods) {
-					Assert.That (passesOwnsEqualsTrue (method), Is.True, method.Name);
+					Assert.That (PassesOwnsEqualsTrue (method), Is.True, method.Name);
 					Assert.That (method.MethodReturnType.CustomAttributes.Count (attribute => attribute.AttributeType.Name == "ReleaseAttribute"), Is.EqualTo (1), method.Name);
 				}
 				var setter = bgen.ApiAssembly.MainModule.GetType ("NS", "ReleaseAttributeTest").Methods.Single (method => method.Name == "set_NewWritableObject");
 				Assert.That (setter.MethodReturnType.CustomAttributes, Is.Empty, setter.Name);
 			});
+		}
+
+		static bool PassesOwnsEqualsTrue (MethodDefinition method)
+		{
+			foreach (var ins in method.Body.Instructions) {
+				switch (ins.OpCode.Code) {
+				case Code.Call:
+				case Code.Calli:
+				case Code.Callvirt:
+					var mr = (MethodReference) ins.Operand;
+					switch (mr.Name) {
+					case "GetINativeObject":
+					case "GetNSObject":
+					case "FromHandle":
+					case "ArrayFromHandle":
+						var prev = ins.Previous;
+						return prev.OpCode.Code == Code.Ldc_I4_1;
+					}
+					break;
+				}
+			}
+			return false;
 		}
 
 		[Test]

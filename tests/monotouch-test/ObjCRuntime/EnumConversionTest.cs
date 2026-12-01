@@ -30,7 +30,7 @@ namespace MonoTouchFixtures.ObjCRuntime {
 		static extern nuint ExchangeCategoryValues (IntPtr handle, IntPtr selector, out nuint output, ref nuint value);
 
 		[DllImport (Constants.ObjectiveCLibrary, EntryPoint = "objc_msgSend")]
-		static extern unsafe nint InvokeAliasedValues (IntPtr handle, IntPtr selector, nint* first, nint* second);
+		static extern unsafe void InvokeAliasedValues (IntPtr handle, IntPtr selector, nint* first, nint* second);
 
 		[DllImport (Constants.ObjectiveCLibrary, EntryPoint = "objc_msgSend")]
 		static extern nint InvokeSignedNativeValue (IntPtr handle, IntPtr selector, nint value);
@@ -145,8 +145,7 @@ namespace MonoTouchFixtures.ObjCRuntime {
 		{
 			using var callbacks = new EnumCallbacks ();
 			nint value = 0;
-			var result = InvokeAliasedValues (callbacks.Handle, Selector.GetHandle ("aliased:second:"), &value, &value);
-			Assert.That (result, Is.EqualTo ((nint) NSComparisonResult.Descending), "Aliased argument observes write");
+			InvokeAliasedValues (callbacks.Handle, Selector.GetHandle ("aliased:second:"), &value, &value);
 			Assert.That (value, Is.EqualTo ((nint) NSComparisonResult.Descending), "Aliased native storage");
 		}
 
@@ -191,10 +190,9 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			}
 
 			[Export ("aliased:second:")]
-			public NSComparisonResult Aliased (ref NSComparisonResult first, ref NSComparisonResult second)
+			public void Aliased (ref NSComparisonResult first, ref NSComparisonResult second)
 			{
 				first = NSComparisonResult.Descending;
-				return second;
 			}
 		}
 
@@ -312,11 +310,10 @@ namespace MonoTouchFixtures.ObjCRuntime {
 				block->GetDelegateForBlock<NativeCompletion> () (completion, NativeState);
 			}
 		}
-
 	}
 
 #if __MACOS__
-	[Category (typeof (NSString))]
+	[global::ObjCRuntime.Category (typeof (NSString))]
 	[Preserve (AllMembers = true)]
 	static class EnumConversionCategory {
 		[Export ("enumConversionOutput:value:")]

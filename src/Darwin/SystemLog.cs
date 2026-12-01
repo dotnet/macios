@@ -156,7 +156,9 @@ namespace Darwin {
 		int LogText (Message? message, string text)
 		{
 			// asl_send accepts literal text without the variadic asl_log ABI or printf formatting.
-			using var copy = new Message (Message.Kind.Message);
+			using var copy = Message.Create (Message.Kind.Message);
+			if (copy is null)
+				return -1;
 			if (message is not null) {
 				for (var i = 0; ; i++) {
 					var key = message [i];
@@ -320,6 +322,14 @@ namespace Darwin {
 		public Message (Kind kind)
 			: base (asl_new (kind), true)
 		{
+		}
+
+		internal static Message? Create (Kind kind)
+		{
+			var handle = asl_new (kind);
+			if (handle == IntPtr.Zero)
+				return null;
+			return new Message (handle, true);
 		}
 
 		[DllImport (Constants.SystemLibrary)]

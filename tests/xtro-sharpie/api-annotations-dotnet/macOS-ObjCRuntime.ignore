@@ -4,7 +4,6 @@
 !unknown-pinvoke! asl_free bound
 !unknown-pinvoke! asl_get bound
 !unknown-pinvoke! asl_key bound
-!unknown-pinvoke! asl_log bound
 !unknown-pinvoke! asl_new bound
 !unknown-pinvoke! asl_open bound
 !unknown-pinvoke! asl_open_from_file bound

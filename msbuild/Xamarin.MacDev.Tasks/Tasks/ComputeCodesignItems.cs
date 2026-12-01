@@ -256,6 +256,9 @@ namespace Xamarin.MacDev.Tasks {
 
 					var canonicalPath = PathUtils.ResolveSymbolicLinks (Path.GetFullPath (file));
 					var parent = Path.GetDirectoryName (canonicalPath) ?? "";
+					var versions = Path.GetDirectoryName (parent) ?? "";
+					if (Path.GetFileName (versions) == "Versions")
+						parent = Path.GetDirectoryName (versions) ?? "";
 					if (Path.GetExtension (parent) == ".framework" && Path.GetFileName (canonicalPath) == Path.GetFileNameWithoutExtension (parent))
 						canonicalPath = parent;
 					// Explicit files take precedence over directory discovery, even through symlinks.

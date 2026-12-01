@@ -115,15 +115,23 @@ namespace Xamarin.MacDev.Tasks {
 		[TestCase (false, false)]
 		[TestCase (true, false)]
 		[TestCase (true, true)]
-		public void SignsFlatFrameworkOnce (bool explicitFile, bool symlink)
+		[TestCase (false, false, true)]
+		[TestCase (true, false, true)]
+		[TestCase (true, true, true)]
+		public void SignsFrameworkOnce (bool explicitFile, bool symlink, bool versioned = false)
 		{
-			if (symlink)
+			if (symlink || versioned)
 				Configuration.IgnoreIfNotOnMacOS ();
 			var item = CustomItem (symlink ? "alias" : explicitFile ? "Contents/Frameworks/Foo.framework/Foo" : "Contents/Frameworks", explicitFile ? "" : "**/*");
 			item.SetMetadata ("CodesignSigningKey", "framework-key");
 			item.SetMetadata ("CodesignEntitlements", "Framework.entitlements");
 			var task = CreateComputeTask (item);
-			var binary = WriteMachO (task.AppBundleDir, "Contents/Frameworks/Foo.framework/Foo", 6);
+			var frameworkPath = Path.Combine (task.AppBundleDir, "Contents/Frameworks/Foo.framework");
+			var binary = WriteMachO (frameworkPath, versioned ? "Versions/A/Foo" : "Foo", 6);
+			if (versioned) {
+				PathUtils.CreateSymlink (Path.Combine (frameworkPath, "Versions/Current"), "A");
+				PathUtils.CreateSymlink (Path.Combine (frameworkPath, "Foo"), "Versions/Current/Foo");
+			}
 			if (symlink)
 				PathUtils.CreateSymlink (Path.Combine (task.AppBundleDir, "alias"), binary);
 			task.CodesignBundle = new [] { new TaskItem ("App.app", new Dictionary<string, string> { { "CodesignSigningKey", "-" } }) };

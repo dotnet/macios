@@ -167,8 +167,14 @@ public class NativeObjectFactoryTests {
 	{
 		var source = CreateCompilation ("SourceWrapper", wrapperSource,
 			EmitReference (CreateCompilation ("FactoryRuntime", factorySource)));
-		Assert.True (new TypeInfo (source.GetTypeByMetadataName ("ThirdParty.Native")!).IsCreatableNativeObject);
+		var type = new TypeInfo (source.GetTypeByMetadataName ("ThirdParty.Native")!);
+		Assert.True (type.IsCreatableNativeObject);
+		Assert.True (type.IsINativeObject);
 	}
+
+	[Fact]
+	public void FactoryInterfaceImpliesNativeObject ()
+		=> Assert.True (GetTypeInfo ().IsINativeObject);
 
 	[Fact]
 	public void PreservesArrayElementFactory ()
@@ -176,7 +182,9 @@ public class NativeObjectFactoryTests {
 		var array = GetFieldTypeInfo ("Array");
 		Assert.False (array.IsCreatableNativeObject);
 		Assert.True (array.ArrayElementIsCreatableNativeObject);
+		Assert.True (array.ArrayElementIsINativeObject);
 		Assert.True (array.ToArrayElementType ().IsCreatableNativeObject);
+		Assert.True (array.ToArrayElementType ().IsINativeObject);
 	}
 
 	[Theory]
@@ -370,7 +378,8 @@ public class NativeObjectFactoryTests {
 		};
 		var expression = FieldConstantGetter (property);
 		Assert.Contains ("GetCreatableNativeObject<global::ThirdParty.Native>", Text (expression));
-		Assert.Contains ("Dlfcn.GetIndirect", Text (expression));
+		Assert.Contains ("Dlfcn.GetIntPtr", Text (expression));
+		Assert.DoesNotContain ("GetIndirect", Text (expression));
 		Assert.EndsWith (", false)!", Text (expression));
 		Assert.Contains ("SetIntPtr", Text (FieldConstantSetter (property, "value")));
 	}

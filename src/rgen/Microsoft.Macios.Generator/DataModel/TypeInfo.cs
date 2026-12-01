@@ -413,6 +413,7 @@ readonly partial struct TypeInfo : IEquatable<TypeInfo> {
 
 		IsWrapped = symbol.IsWrapped (isNSObject);
 		IsCreatableNativeObject = HasNativeObjectFactory (symbol, IsWrapped);
+		isINativeObject |= IsCreatableNativeObject;
 		if (symbol is IArrayTypeSymbol arraySymbol) {
 			// override the name and namespace with the array name
 			(Name, Namespace) = GetTypeNameAndNamespace (arraySymbol.ElementType);
@@ -421,8 +422,8 @@ readonly partial struct TypeInfo : IEquatable<TypeInfo> {
 			ArrayElementType = arraySymbol.ElementType.SpecialType;
 			ArrayElementEnumUnderlyingType = arraySymbol.ElementType is INamedTypeSymbol enumType ? enumType.EnumUnderlyingType?.SpecialType : null;
 			ArrayElementTypeIsWrapped = arraySymbol.ElementType.IsWrapped ();
-			ArrayElementIsINativeObject = arraySymbol.ElementType.IsINativeObject ();
 			ArrayElementIsCreatableNativeObject = HasNativeObjectFactory (arraySymbol.ElementType, ArrayElementTypeIsWrapped);
+			ArrayElementIsINativeObject = ArrayElementIsCreatableNativeObject || arraySymbol.ElementType.IsINativeObject ();
 		}
 
 		static bool HasNativeObjectFactory (ITypeSymbol symbol, bool isWrapped)

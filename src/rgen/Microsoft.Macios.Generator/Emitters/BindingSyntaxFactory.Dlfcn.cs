@@ -602,7 +602,7 @@ static partial class BindingSyntaxFactory {
 		if (returnType.IsCreatableNativeObject) {
 			return (
 				Getter: (libraryName, fieldName) => GetINativeObject (returnType, [
-					Argument (MemberInvocationExpression (Dlfcn, "GetIndirect", [
+					Argument (MemberInvocationExpression (Dlfcn, "GetIntPtr", [
 						GetLibraryArgument (libraryName),
 						GetLiteralExpressionArgument (SyntaxKind.StringLiteralExpression, fieldName)
 					])),

@@ -118,7 +118,7 @@ namespace Xamarin.MacDev.Tasks {
 				Directory.Delete (basePath, true);
 			}
 		}
-	
+
 		[Test]
 		public async Task ExecuteTaskWithWindowsTaskEnvironment ()
 		{

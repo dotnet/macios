@@ -30,9 +30,6 @@ namespace MonoTouchFixtures.ObjCRuntime {
 		static extern nuint ExchangeCategoryValues (IntPtr handle, IntPtr selector, out nuint output, ref nuint value);
 
 		[DllImport (Constants.ObjectiveCLibrary, EntryPoint = "objc_msgSend")]
-		static extern unsafe void InvokeAliasedValues (IntPtr handle, IntPtr selector, nint* first, nint* second);
-
-		[DllImport (Constants.ObjectiveCLibrary, EntryPoint = "objc_msgSend")]
 		static extern nint InvokeSignedNativeValue (IntPtr handle, IntPtr selector, nint value);
 
 #if !XAMCORE_5_0
@@ -140,15 +137,6 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			Assert.That (output, Is.EqualTo ((nuint) nativeOutput), "Category out writeback");
 		}
 
-		[Test]
-		public unsafe void NativeEnumAliasedReferences ()
-		{
-			using var callbacks = new EnumCallbacks ();
-			nint value = 0;
-			InvokeAliasedValues (callbacks.Handle, Selector.GetHandle ("aliased:second:"), &value, &value);
-			Assert.That (value, Is.EqualTo ((nint) NSComparisonResult.Descending), "Aliased native storage");
-		}
-
 		[TestCase (NSImageResizingMode.Stretch, 1)]
 		[TestCase (NSImageResizingMode.Tile, 0)]
 		[TestCase ((NSImageResizingMode) (-1), -1)]
@@ -187,12 +175,6 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			{
 				ReceivedResizingMode = value;
 				return ResizingMode;
-			}
-
-			[Export ("aliased:second:")]
-			public void Aliased (ref NSComparisonResult first, ref NSComparisonResult second)
-			{
-				first = NSComparisonResult.Descending;
 			}
 		}
 

@@ -869,12 +869,17 @@ namespace CoreVideo {
 		// Create stub DictionaryContainer class
 	}
 
+	/// <summary>Enumerates the arrangements of color-filtered sensor elements (sensels) in a versatile Bayer pixel buffer.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	public enum CVVersatileBayerPattern : uint {
+		/// <summary>The top-left sensel is red-filtered, followed by green on its row, and green and blue on the next row.</summary>
 		Rggb = 0,
+		/// <summary>The top-left sensel is green-filtered, followed by red on its row, and blue and green on the next row.</summary>
 		Grbg = 1,
+		/// <summary>The top-left sensel is green-filtered, followed by blue on its row, and red and green on the next row.</summary>
 		Gbrg = 2,
+		/// <summary>The top-left sensel is blue-filtered, followed by green on its row, and green and red on the next row.</summary>
 		Bggr = 3,
 	}
 
@@ -1013,17 +1018,21 @@ namespace CoreVideo {
 	}
 #endif // !XAMCORE_5_0
 
+	/// <summary>Enumerates the ranges of values that the components of a pixel format can use.</summary>
 #if XAMCORE_5_0
 	enum CVPixelFormatComponentRange {
 #else
 	enum CVPixelFormatComponentRangeValues {
 #endif
+		/// <summary>The components use the video range, which leaves headroom and footroom around the nominal values.</summary>
 		[Field ("kCVPixelFormatComponentRange_VideoRange")]
 		VideoRange,
 
+		/// <summary>The components use the full range of their bit depth.</summary>
 		[Field ("kCVPixelFormatComponentRange_FullRange")]
 		FullRange,
 
+		/// <summary>The components use the wide range, which extends beyond the nominal values.</summary>
 		[Field ("kCVPixelFormatComponentRange_WideRange")]
 		WideRange,
 	}

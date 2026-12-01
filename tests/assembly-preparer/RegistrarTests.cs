@@ -43,8 +43,8 @@ public class RegistrarTests : BaseClass {
 		Assert.That (((RequiredModifierType) method.Parameters [0].ParameterType).ElementType.IsByReference, Is.True, "Managed byref signature");
 
 		if (registrar == RegistrarMode.Static) {
-			var header = File.ReadAllText (Path.Combine (preparer.Configuration.CacheDirectory, "registrar.h"));
-			Assert.That (header, Does.Match (@"inspectRect:\s*\([^)]*\*[^)]*\)\s*\w+\s+writable:\s*\([^)]*\*[^)]*\)"), "Native pointer parameters");
+			var source = File.ReadAllText (Path.Combine (preparer.Configuration.CacheDirectory, "registrar.mm"));
+			Assert.That (source, Does.Match (@"inspectRect:\s*\([^)]*\*[^)]*\)\s*\w+\s+writable:\s*\([^)]*\*[^)]*\)"), "Native pointer parameters");
 		} else {
 			var callbacks = derived.NestedTypes.Single (v => v.Name == "__Registrar_Callbacks__");
 			var callback = callbacks.Methods.Single (v => v.Name.EndsWith ("_Inspect", StringComparison.Ordinal));

@@ -1131,7 +1131,10 @@ namespace Test {
 			foreach (var methodName in new [] { "TestMatrix", ".ctor" }) {
 				var method = type.Methods.Single (v => v.Name == methodName && v.Parameters.Count == 1 && v.Parameters [0].Name == "matrix");
 				Assert.That (method.Parameters [0].IsIn, Is.True, methodName);
-				Assert.That (method.Parameters [0].ParameterType.IsByReference, Is.True, methodName + " by reference");
+				var parameterType = method.Parameters [0].ParameterType;
+				while (parameterType is IModifierType modifier)
+					parameterType = modifier.ElementType;
+				Assert.That (parameterType.IsByReference, Is.True, methodName + " by reference");
 			}
 			var callback = bgen.ApiAssembly.MainModule.GetType ("BI1064.MatrixCallback").Methods.Single (v => v.Name == "Invoke");
 			Assert.That (callback.Parameters [0].IsIn, Is.True, "Callback matrix");

@@ -2124,7 +2124,8 @@ NativeHandle Constructor (ReadOnlySpan<char> str, [NullAllowed] NSDictionary att
 ```
 
 The generator copies the characters into a temporary native string and releases
-that string after the native call. An empty or default span creates an empty
+that string in a `finally` block, including when a native exception is marshalled
+to managed code. An empty or default span creates an empty
 native string, not `nil`. The span's backing storage is not retained by native
 code. Existing `string` overloads can be kept alongside span overloads.
 

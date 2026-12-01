@@ -91,28 +91,29 @@ namespace GeneratorTests {
 		}
 
 		[Test]
-		[TestCase (Profile.iOS)]
-		public void ExportedReadOnlySpanParameter (Profile profile)
+		[TestCase ("""[Export ("consume:")] void Consume (ReadOnlySpan<char> value);""", "Consume")]
+		[TestCase ("""[Export ("value")] ReadOnlySpan<char> Value { set; }""", "set_Value")]
+		public void ExportedReadOnlySpanParameter (string member, string memberName)
 		{
+			var profile = Profile.iOS;
 			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
 			var bgen = new BGenTool {
 				Profile = profile,
 			};
-			bgen.CreateTemporaryBinding ("""
+			bgen.CreateTemporaryBinding ($$"""
 				using System;
 				using Foundation;
 
 				namespace SpanTests {
 					[BaseType (typeof (NSObject))]
 					interface SpanConsumer {
-						[Export ("consume:")]
-						void Consume (ReadOnlySpan<char> value);
+						{{member}}
 					}
 				}
 				""");
 
 			bgen.AssertExecuteError ("exported span parameter");
-			bgen.AssertError (1130, "The member 'SpanTests.SpanConsumer.Consume' has a ReadOnlySpan<char> parameter and cannot be exported to Objective-C. Use [Bind] instead of [Export] for managed-only span overloads.");
+			bgen.AssertError (1130, $"The member 'SpanTests.SpanConsumer.{memberName}' has a ReadOnlySpan<char> parameter and cannot be exported to Objective-C. Use [Bind] instead of [Export] for managed-only span overloads.");
 		}
 
 		[Test]

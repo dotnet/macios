@@ -25,5 +25,9 @@ namespace SpanTests {
 
 		[Bind ("consume:other:")]
 		void Consume (ReadOnlySpan<char> first, ReadOnlySpan<char> second);
+
+		[MarshalNativeExceptions]
+		[Bind ("consumeThrowing:other:")]
+		int ConsumeThrowing (ReadOnlySpan<char> first, ReadOnlySpan<char> second);
 	}
 }

@@ -1180,7 +1180,7 @@ namespace FileProvider {
 	enum NSFileProviderModifyItemOptions : ulong {
 		/// <summary>No options.</summary>
 		None = 0,
-		/// <summary>The modified item may already exist.</summary>
+		/// <summary>The changes may already exist in remote storage, for example when a move merges two directories.</summary>
 		MayAlreadyExist = 1,
 		/// <summary>The modification fails if there's a conflict.</summary>
 		FailOnConflict = 1uL << 1,
@@ -1403,9 +1403,9 @@ namespace FileProvider {
 	[Flags]
 	[Native]
 	public enum NSFileProviderDomainTestingModes : ulong {
-		/// <summary>Testing operations are always enabled.</summary>
+		/// <summary>Enables the domain automatically.</summary>
 		AlwaysEnabled = 1uL << 0,
-		/// <summary>Testing operations are enabled for interactive use.</summary>
+		/// <summary>Disables automatic scheduling and execution, so operations must be run manually. Also disables some of the normal crash guarantees.</summary>
 		Interactive = 1uL << 1,
 	}
 

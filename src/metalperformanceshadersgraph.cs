@@ -2416,9 +2416,9 @@ namespace MetalPerformanceShadersGraph {
 	public enum MPSGraphFftScalingMode : ulong {
 		/// <summary>The result isn't scaled.</summary>
 		None = 0,
-		/// <summary>The result is divided by the number of elements.</summary>
+		/// <summary>The result is divided by the product of the sizes of the transformed dimensions (batch dimensions are excluded).</summary>
 		Size,
-		/// <summary>The result is divided by the square root of the number of elements.</summary>
+		/// <summary>The result is divided by the square root of the product of the sizes of the transformed dimensions (batch dimensions are excluded).</summary>
 		Unitary,
 	}
 

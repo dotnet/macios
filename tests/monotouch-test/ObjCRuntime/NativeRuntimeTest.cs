@@ -1,5 +1,7 @@
 using System.Text;
 
+using NMatrix4 = global::CoreGraphics.NMatrix4;
+
 namespace MonoTouchFixtures.ObjCRuntime {
 
 	[TestFixture]
@@ -33,10 +35,10 @@ namespace MonoTouchFixtures.ObjCRuntime {
 		static extern NativeHandle x_create_matrix_output_test ();
 
 		[DllImport ("__Internal")]
-		unsafe static extern byte xamarin_simd__bool_objc_msgSend_out_NMatrix4_NativeHandle_ref_NativeHandle (NativeHandle receiver, IntPtr selector, CoreGraphics.NMatrix4* output, NativeHandle joint, out NativeHandle error);
+		unsafe static extern byte xamarin_simd__bool_objc_msgSend_out_NMatrix4_NativeHandle_ref_NativeHandle (NativeHandle receiver, IntPtr selector, NMatrix4* output, NativeHandle joint, out NativeHandle error);
 
 		[DllImport ("__Internal")]
-		unsafe static extern byte xamarin_simd__bool_objc_msgSendSuper_out_NMatrix4_NativeHandle_ref_NativeHandle (ref Messaging.objc_super receiver, IntPtr selector, CoreGraphics.NMatrix4* output, NativeHandle joint, out NativeHandle error);
+		unsafe static extern byte xamarin_simd__bool_objc_msgSendSuper_out_NMatrix4_NativeHandle_ref_NativeHandle (ref Messaging.objc_super receiver, IntPtr selector, NMatrix4* output, NativeHandle joint, out NativeHandle error);
 
 		[TestCase (false, false)]
 		[TestCase (false, true)]
@@ -52,13 +54,13 @@ namespace MonoTouchFixtures.ObjCRuntime {
 				SuperHandle = Class.GetHandle ("MatrixOutputTest"),
 			};
 
-			var size = sizeof (CoreGraphics.NMatrix4) + 32;
+			var size = sizeof (NMatrix4) + 32;
 			byte* storage = stackalloc byte [size];
 			for (var index = 0; index < size; index++)
 				storage [index] = 0x5a;
 
 			// Match scalar-float alignment while deliberately violating native SIMD alignment.
-			var output = (CoreGraphics.NMatrix4*) ((((nuint) storage + 15) & ~(nuint) 15) + 4);
+			var output = (NMatrix4*) ((((nuint) storage + 15) & ~(nuint) 15) + 4);
 			Assert.That ((nuint) output % 16, Is.EqualTo ((nuint) 4), "Caller output alignment");
 
 			var jointHandle = success ? joint.Handle : NativeHandle.Zero;
@@ -82,7 +84,7 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			for (var index = 0; index < 16; index++)
 				Assert.That (((float*) output) [index], Is.EqualTo (success ? index + 1f : 0f), $"Matrix field {index}");
 			for (var index = 0; index < size; index++)
-				if (storage + index < (byte*) output || storage + index >= (byte*) output + sizeof (CoreGraphics.NMatrix4))
+				if (storage + index < (byte*) output || storage + index >= (byte*) output + sizeof (NMatrix4))
 					Assert.That (storage [index], Is.EqualTo ((byte) 0x5a), $"Canary {index}");
 		}
 

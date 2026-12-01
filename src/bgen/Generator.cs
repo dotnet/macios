@@ -335,9 +335,12 @@ public partial class Generator : IMemberGatherer {
 			_ => null,
 		});
 		var nullableProvider = (ICustomAttributeProvider?) minfo?.ReturnParameter ?? cu;
+		var isNullable = AttributeManager.IsNullable (nullableProvider, useNullableContext: true);
+		if (cu is PropertyInfo propertyInfo)
+			isNullable |= AttributeManager.IsNullable (propertyInfo.GetMethod?.ReturnParameter, useNullableContext: true);
 		if ((originalType == TypeCache.NSNumber || originalType == TypeCache.NSValue) &&
 			rv.Type.IsValueType && TypeManager.GetUnderlyingNullableType (rv.Type) is null &&
-			AttributeManager.IsNullable (nullableProvider) && bindAsNullabilityWarnings.Add (nullableProvider)) {
+			isNullable && bindAsNullabilityWarnings.Add (nullableProvider)) {
 			var target = cu is ParameterInfo parameter
 				? $"{FormatProvider (parameter.Member)} (parameter '{parameter.Name}')"
 				: FormatProvider (cu);

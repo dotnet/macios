@@ -282,10 +282,12 @@ namespace GeneratorTests {
 		public void BI1130 (string bindAsType, string nativeType, string diagnosticType, bool expectWarning)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (Profile.iOS.AsPlatform ());
-			foreach (var memberKind in new [] { "Property", "ReadOnlyProperty", "Return", "Parameter" }) {
+			foreach (var memberKind in new [] { "Property", "ReadOnlyProperty", "Getter", "PropertyAndGetter", "Return", "Parameter" }) {
 				var member = memberKind switch {
 					"Property" => $"[NullAllowed, BindAs (typeof ({bindAsType})), Export (\"value\")] {nativeType} Value {{ get; set; }}",
 					"ReadOnlyProperty" => $"[NullAllowed, BindAs (typeof ({bindAsType})), Export (\"value\")] {nativeType} Value {{ get; }}",
+					"Getter" => $"[BindAs (typeof ({bindAsType})), Export (\"value\")] {nativeType} Value {{ [return: NullAllowed] get; set; }}",
+					"PropertyAndGetter" => $"[NullAllowed, BindAs (typeof ({bindAsType})), Export (\"value\")] {nativeType} Value {{ [return: NullAllowed] get; set; }}",
 					"Return" => $"[return: NullAllowed, BindAs (typeof ({bindAsType}))] [Export (\"value\")] {nativeType} Value ();",
 					"Parameter" => $"[Export (\"setValue:\")] void Value ([NullAllowed, BindAs (typeof ({bindAsType}))] {nativeType} value);",
 					_ => throw new ArgumentException (nameof (memberKind)),
@@ -314,6 +316,47 @@ namespace BindAsNullability {{
 					bgen.AssertNoWarnings ();
 				}
 			}
+		}
+
+		[TestCase ("NSNumber", "int", "System.Int32")]
+		[TestCase ("NSValue", "CoreGraphics.CGRect", "CoreGraphics.CGRect")]
+		public void BI1130_NullableContext (string nativeType, string bindAsType, string diagnosticType)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (Profile.iOS.AsPlatform ());
+			var bgen = new BGenTool { Profile = Profile.iOS };
+			bgen.CreateTemporaryBinding ($@"
+#nullable enable
+using Foundation;
+using ObjCRuntime;
+
+namespace BindAsNullability {{
+	[BaseType (typeof (NSObject))]
+	interface TestClass {{
+		[BindAs (typeof ({bindAsType})), Export (""value"")]
+		{nativeType}? Value {{ get; set; }}
+
+		[return: BindAs (typeof ({bindAsType}))]
+		[Export (""getValue"")]
+		{nativeType}? GetValue ();
+
+		[Export (""setValue:"")]
+		void SetValue ([BindAs (typeof ({bindAsType}))] {nativeType}? value);
+
+		[BindAs (typeof ({bindAsType})), Export (""requiredValue"")]
+		{nativeType} RequiredValue {{ get; set; }}
+
+		[return: BindAs (typeof ({bindAsType}))]
+		[Export (""getRequiredValue"")]
+		{nativeType} GetRequiredValue ();
+
+		[Export (""setRequiredValue:"")]
+		void SetRequiredValue ([BindAs (typeof ({bindAsType}))] {nativeType} value);
+	}}
+}}");
+			bgen.AssertExecute ("nullable context");
+			foreach (var member in new [] { "Value", "GetValue", "SetValue (parameter 'value')" })
+				bgen.AssertWarning (1130, $"The nullable binding 'BindAsNullability.TestClass.{member}' uses the non-nullable [BindAs] type '{diagnosticType}'. Use a nullable type in [BindAs] to preserve null values.");
+			bgen.AssertWarningCount (3);
 		}
 
 		[TestCase (true)]

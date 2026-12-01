@@ -98,6 +98,7 @@ namespace GeneratorTests {
 		[TestCase ("BINDAS_RETURN_TYPE")]
 		public void AlwaysReturnNewInstanceInvalidReturn (string define)
 		{
+			Configuration.IgnoreIfIgnoredPlatform (Profile.iOS.AsPlatform ());
 			var bgen = new BGenTool {
 				Profile = Profile.iOS,
 				Defines = new [] { define },

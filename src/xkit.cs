@@ -341,8 +341,12 @@ namespace UIKit {
 		/// <summary>Creates a font with the same characteristics and a different size.</summary>
 		/// <param name="size">The new size in points.</param>
 		/// <returns>An independently disposable wrapper for the resized font.</returns>
+#if __MACOS__ && !XAMCORE_5_0
+		[Wrap ("GetFont (size)", IsVirtual = true)]
+#else
 		[Export ("fontWithSize:")]
 		[return: AlwaysReturnNewInstance]
+#endif
 		NSFont CreateWithSize (nfloat size);
 
 		/// <summary>Creates a resized font. Use <see cref="CreateWithSize(nfloat)" /> instead.</summary>
@@ -353,7 +357,8 @@ namespace UIKit {
 		/// <summary>Creates a resized font. Use <see cref="CreateWithSize(nfloat)" /> instead.</summary>
 		[EditorBrowsable (EditorBrowsableState.Never)]
 #if __MACOS__ && !XAMCORE_5_0
-		[Wrap ("CreateWithSize (fontSize)", IsVirtual = true)]
+		[Export ("fontWithSize:")]
+		[return: AlwaysReturnNewInstance]
 		NSFont GetFont (nfloat fontSize);
 #else
 		[Wrap ("CreateWithSize (size)", IsVirtual = true)]
@@ -455,7 +460,11 @@ namespace UIKit {
 		NSFont SystemFontOfSize (nfloat fontSize, UIFontWeight weight, UIFontWidth width);
 
 		/// <summary>Gets the PostScript name of the font.</summary>
+#if !__MACOS__ && !XAMCORE_5_0
+		[Wrap ("Name")]
+#else
 		[Export ("fontName")]
+#endif
 		string FontName { get; }
 
 		/// <summary>Gets the font name. Use <see cref="FontName" /> instead.</summary>
@@ -463,7 +472,7 @@ namespace UIKit {
 #if __MACOS__ || XAMCORE_5_0
 		[Wrap ("FontName")]
 #else
-		[Wrap ("FontName", IsVirtual = true)]
+		[Export ("fontName", ArgumentSemantic.Retain)]
 #endif
 		string Name { get; }
 
@@ -751,7 +760,11 @@ namespace UIKit {
 		/// <param name="aName">The glyph name.</param>
 		/// <returns>The glyph identifier, or zero if the glyph does not exist.</returns>
 		[NoiOS, NoTV, NoMacCatalyst]
+#if XAMCORE_5_0
 		[Export ("glyphWithName:")]
+#else
+		[Wrap ("GlyphWithName (aName)", IsVirtual = true)]
+#endif
 		[Deprecated (PlatformName.MacOSX, 10, 13, message: "Use the 'CGGlyph' APIs instead.")]
 		uint GetGlyphWithName (string aName); /* NSGlyph = unsigned int */
 
@@ -759,7 +772,11 @@ namespace UIKit {
 		[NoiOS, NoTV, NoMacCatalyst]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Deprecated (PlatformName.MacOSX, 10, 13, message: "Use the 'CGGlyph' APIs instead.")]
+#if XAMCORE_5_0
 		[Wrap ("GetGlyphWithName (aName)", IsVirtual = true)]
+#else
+		[Export ("glyphWithName:")]
+#endif
 		uint GlyphWithName (string aName);
 
 		/// <summary>Gets the character set supported by the font.</summary>
@@ -801,7 +818,11 @@ namespace UIKit {
 		/// <param name="aGlyph">The legacy glyph identifier.</param>
 		/// <returns>The glyph's bounding rectangle.</returns>
 		[NoiOS, NoTV, NoMacCatalyst]
+#if XAMCORE_5_0
 		[Export ("boundingRectForGlyph:")]
+#else
+		[Wrap ("BoundingRectForGlyph (aGlyph)", IsVirtual = true)]
+#endif
 		[Deprecated (PlatformName.MacOSX, 10, 13, message: "Use the 'CGGlyph' APIs instead.")]
 		CGRect GetBoundingRect (uint /* NSGlyph = unsigned int */ aGlyph);
 
@@ -809,14 +830,22 @@ namespace UIKit {
 		[NoiOS, NoTV, NoMacCatalyst]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Deprecated (PlatformName.MacOSX, 10, 13, message: "Use the 'CGGlyph' APIs instead.")]
+#if XAMCORE_5_0
 		[Wrap ("GetBoundingRect (aGlyph)", IsVirtual = true)]
+#else
+		[Export ("boundingRectForGlyph:")]
+#endif
 		CGRect BoundingRectForGlyph (uint aGlyph);
 
 		/// <summary>Gets the advancement of a legacy glyph.</summary>
 		/// <param name="aGlyph">The legacy glyph identifier.</param>
 		/// <returns>The glyph's advancement.</returns>
 		[NoiOS, NoTV, NoMacCatalyst]
+#if XAMCORE_5_0
 		[Export ("advancementForGlyph:")]
+#else
+		[Wrap ("AdvancementForGlyph (aGlyph)", IsVirtual = true)]
+#endif
 		[Deprecated (PlatformName.MacOSX, 10, 13, message: "Use the 'CGGlyph' APIs instead.")]
 		CGSize GetAdvancement (uint /* NSGlyph = unsigned int */ aGlyph);
 
@@ -824,7 +853,11 @@ namespace UIKit {
 		[NoiOS, NoTV, NoMacCatalyst]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Deprecated (PlatformName.MacOSX, 10, 13, message: "Use the 'CGGlyph' APIs instead.")]
+#if XAMCORE_5_0
 		[Wrap ("GetAdvancement (aGlyph)", IsVirtual = true)]
+#else
+		[Export ("advancementForGlyph:")]
+#endif
 		CGSize AdvancementForGlyph (uint aGlyph);
 
 		/// <summary>Sets this font in the current graphics context.</summary>

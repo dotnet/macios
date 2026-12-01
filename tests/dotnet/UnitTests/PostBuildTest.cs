@@ -797,21 +797,30 @@ namespace Xamarin.Tests {
 		}
 
 		[Test]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", false, false)]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", true, false)]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", false, true)]
-		public void AppExtensionR2RFrameworkPostProcessingWithMultipleRuntimeIdentifiers (ApplePlatform platform, string runtimeIdentifiers, bool extensionOptsOutOfPostProcessing, bool appOptsOutOfPostProcessing)
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", false, false, false, null)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", true, false, false, null)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", false, true, false, null)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", false, false, true, null)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", true, false, true, null)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", false, false, false, "maccatalyst-arm64")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", false, true, false, "maccatalyst-arm64")]
+		public void AppExtensionR2RFrameworkPostProcessingWithMultipleRuntimeIdentifiers (ApplePlatform platform, string runtimeIdentifiers, bool extensionOptsOutOfPostProcessing, bool appOptsOutOfPostProcessing, bool nestedExtension, string? extensionRuntimeIdentifier)
 		{
 			const string configuration = "Release";
-			const string frameworkName = "ExtensionProject.r2r";
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
 
-			var projectPath = GetProjectPath ("ExtensionConsumer", runtimeIdentifiers, platform, out var appPath, configuration: configuration);
+			var projectPath = GetProjectPath ("ExtensionConsumer", platform: platform);
+			var appPath = GetAppPath (projectPath, platform, "", configuration);
 			var extensionProjectPath = GetProjectPath ("ExtensionProject", platform: platform);
+			var nestedExtensionProjectPath = GetProjectPath ("ExtensionProjectWithFrameworks", platform: platform);
+			if (nestedExtension)
+				Clean (nestedExtensionProjectPath);
 			Clean (extensionProjectPath);
 			Clean (projectPath);
 			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties.Remove ("RuntimeIdentifier");
+			properties ["RuntimeIdentifiers"] = runtimeIdentifiers;
 			properties ["Configuration"] = configuration;
 			properties ["EnableCodeSigning"] = "false";
 			properties ["UseMonoRuntime"] = "false";
@@ -822,39 +831,68 @@ namespace Xamarin.Tests {
 				properties ["NoSymbolStrip"] = "true";
 				properties ["NoDSymUtil"] = "true";
 			}
-			var extensionProperties = GetDefaultProperties (runtimeIdentifiers);
+			var extensionProperties = GetDefaultProperties (extensionRuntimeIdentifier ?? runtimeIdentifiers);
 			extensionProperties ["Configuration"] = configuration;
 			extensionProperties ["EnableCodeSigning"] = "false";
 			extensionProperties ["UseMonoRuntime"] = "false";
 			extensionProperties ["CreateR2RFramework"] = "true";
 			extensionProperties ["NoSymbolStrip"] = extensionOptsOutOfPostProcessing ? "true" : "false";
 			extensionProperties ["NoDSymUtil"] = extensionOptsOutOfPostProcessing ? "true" : "false";
+			if (nestedExtension) {
+				extensionProperties ["TestNestedExtension"] = "true";
+				properties ["TestNestedExtension"] = "true";
+			}
 			DotNet.AssertBuild (extensionProjectPath, extensionProperties);
 			properties ["_BuildReferencedExtensionProjects"] = "false";
+			if (extensionRuntimeIdentifier is not null)
+				properties ["TestExtensionRuntimeIdentifier"] = extensionRuntimeIdentifier;
 
 			var result = DotNet.AssertBuild (projectPath, properties);
 
 			var frameworkDirectory = platform == ApplePlatform.MacCatalyst ? Path.Combine (appPath, "Contents", "Frameworks") : Path.Combine (appPath, "Frameworks");
-			var framework = Path.Combine (frameworkDirectory, frameworkName + ".framework", frameworkName);
-			var dsymDir = Path.Combine (Path.GetDirectoryName (appPath)!, frameworkName + ".framework.dSYM");
-			Assert.That (framework, Does.Exist, "Extension framework");
-			var frameworkItemSuffix = $"{frameworkName}.framework/{frameworkName}";
 			var appBundlePrefix = Path.GetFileName (appPath).Replace ('\\', '/') + "/";
-			var frameworkItems = GetPostProcessingItems (result.BinLogPath).Where (i => {
-				var itemSpec = i.ItemSpec.Replace ('\\', '/');
-				return itemSpec.StartsWith (appBundlePrefix, StringComparison.Ordinal) && itemSpec.EndsWith (frameworkItemSuffix, StringComparison.Ordinal) && !itemSpec.Contains ("/PlugIns/", StringComparison.Ordinal);
-			}).ToArray ();
-			Assert.That (frameworkItems.Length, Is.EqualTo (1), "Extension framework post-processing item");
-			if (extensionOptsOutOfPostProcessing || appOptsOutOfPostProcessing) {
-				Assert.That (frameworkItems [0].GetMetadata ("NoSymbolStrip"), Is.EqualTo ("true"), "NoSymbolStrip metadata");
-				Assert.That (frameworkItems [0].GetMetadata ("NoDSymUtil"), Is.EqualTo ("true"), "NoDSymUtil metadata");
-				Assert.That (dsymDir, Does.Not.Exist, "Extension framework dSYM should not be generated");
-			} else {
-				Assert.That (dsymDir, Does.Exist, "Extension framework dSYM");
-				var frameworkUuids = AssertExecute ("xcrun", "dwarfdump", "--uuid", framework).ToString ().Split ('\n', StringSplitOptions.RemoveEmptyEntries).Select (line => line.Split (' ', StringSplitOptions.RemoveEmptyEntries) [1]).ToArray ();
-				var dsym = Path.Combine (dsymDir, "Contents", "Resources", "DWARF", frameworkName);
-				var dsymUuids = AssertExecute ("xcrun", "dwarfdump", "--uuid", dsym).ToString ().Split ('\n', StringSplitOptions.RemoveEmptyEntries).Select (line => line.Split (' ', StringSplitOptions.RemoveEmptyEntries) [1]).ToArray ();
-				Assert.That (dsymUuids, Is.EquivalentTo (frameworkUuids), "Extension framework dSYM UUIDs");
+			var postProcessingItems = GetPostProcessingItems (result.BinLogPath);
+			var extensionProjects = new List<string> { extensionProjectPath };
+			if (nestedExtension)
+				extensionProjects.Add (nestedExtensionProjectPath);
+			var extensionRuntimeIdentifiers = (extensionRuntimeIdentifier ?? runtimeIdentifiers).Split (';');
+			var sliceDirectory = Cache.CreateTemporaryDirectory ();
+			foreach (var extensionProject in extensionProjects) {
+				var frameworkName = Path.GetFileNameWithoutExtension (extensionProject) + ".r2r";
+				var framework = Path.Combine (frameworkDirectory, frameworkName + ".framework", frameworkName);
+				var dsymDir = Path.Combine (Path.GetDirectoryName (appPath)!, frameworkName + ".framework.dSYM");
+				Assert.That (framework, Does.Exist, $"Extension framework: {frameworkName}");
+				var frameworkItemSuffix = $"{frameworkName}.framework/{frameworkName}";
+				var frameworkItems = postProcessingItems.Where (i => {
+					var itemSpec = i.ItemSpec.Replace ('\\', '/');
+					return itemSpec.StartsWith (appBundlePrefix, StringComparison.Ordinal) && itemSpec.EndsWith (frameworkItemSuffix, StringComparison.Ordinal) && !itemSpec.Contains ("/PlugIns/", StringComparison.Ordinal);
+				}).ToArray ();
+				Assert.That (frameworkItems.Length, Is.EqualTo (1), $"Extension framework post-processing item: {frameworkName}");
+				var optsOutOfPostProcessing = extensionOptsOutOfPostProcessing || appOptsOutOfPostProcessing;
+				foreach (var rid in extensionRuntimeIdentifiers) {
+					var originalFramework = Path.Combine (GetObjDir (extensionProject, platform, rid, configuration), "r2rframework", frameworkName + ".framework", frameworkName);
+					Assert.That (originalFramework, Does.Exist, $"Original extension framework: {frameworkName}, {rid}");
+					var slice = framework;
+					if (extensionRuntimeIdentifiers.Length > 1) {
+						slice = Path.Combine (sliceDirectory, frameworkName + "-" + rid);
+						AssertExecute ("xcrun", "lipo", framework, "-thin", rid.Substring (rid.LastIndexOf ('-') + 1).Replace ("x64", "x86_64"), "-output", slice);
+					}
+					if (optsOutOfPostProcessing)
+						Assert.That (new FileInfo (slice).Length, Is.EqualTo (new FileInfo (originalFramework).Length), $"Extension framework should not be stripped: {frameworkName}, {rid}");
+					else
+						Assert.That (new FileInfo (slice).Length, Is.LessThan (new FileInfo (originalFramework).Length), $"Extension framework should be stripped: {frameworkName}, {rid}");
+				}
+				if (optsOutOfPostProcessing) {
+					Assert.That (frameworkItems [0].GetMetadata ("NoSymbolStrip"), Is.EqualTo ("true"), "NoSymbolStrip metadata");
+					Assert.That (frameworkItems [0].GetMetadata ("NoDSymUtil"), Is.EqualTo ("true"), "NoDSymUtil metadata");
+					Assert.That (dsymDir, Does.Not.Exist, "Extension framework dSYM should not be generated");
+				} else {
+					Assert.That (dsymDir, Does.Exist, "Extension framework dSYM");
+					var frameworkUuids = AssertExecute ("xcrun", "dwarfdump", "--uuid", framework).ToString ().Split ('\n', StringSplitOptions.RemoveEmptyEntries).Select (line => line.Split (' ', StringSplitOptions.RemoveEmptyEntries) [1]).ToArray ();
+					var dsym = Path.Combine (dsymDir, "Contents", "Resources", "DWARF", frameworkName);
+					var dsymUuids = AssertExecute ("xcrun", "dwarfdump", "--uuid", dsym).ToString ().Split ('\n', StringSplitOptions.RemoveEmptyEntries).Select (line => line.Split (' ', StringSplitOptions.RemoveEmptyEntries) [1]).ToArray ();
+					Assert.That (dsymUuids, Is.EquivalentTo (frameworkUuids), "Extension framework dSYM UUIDs");
+				}
 			}
 		}
 

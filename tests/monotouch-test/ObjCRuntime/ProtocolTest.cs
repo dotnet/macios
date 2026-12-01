@@ -17,7 +17,7 @@ namespace MonoTouchFixtures.ObjCRuntime {
 		[Test]
 		public void UnregisteredNonProtocolInterface ()
 		{
-			if (Runtime.IsTrimmableStaticRegistrar)
+			if (global::XamarinTests.ObjCRuntime.Registrar.IsTrimmableStaticRegistrar)
 				Assert.Ignore ("The trimmable static registrar does not use token-based protocol lookup.");
 
 			Assert.Throws<ArgumentException> (() => new Protocol (typeof (IDisposable)));

@@ -118,7 +118,13 @@ namespace CoreGraphics {
 		static extern IntPtr CGDisplayStreamGetRunLoopSource (IntPtr displayStream);
 
 		/// <summary>Gets the stream's run-loop source, or <see langword="null" /> for a dispatch-queue stream.</summary>
-		public CFRunLoopSource? RunLoopSource => Runtime.GetINativeObject<CFRunLoopSource> (CGDisplayStreamGetRunLoopSource (GetCheckedHandle ()), owns: false);
+		public CFRunLoopSource? RunLoopSource {
+			get {
+				var source = Runtime.GetINativeObject<CFRunLoopSource> (CGDisplayStreamGetRunLoopSource (GetCheckedHandle ()), owns: false);
+				GC.KeepAlive (this);
+				return source;
+			}
+		}
 	}
 }
 

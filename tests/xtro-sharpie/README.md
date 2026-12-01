@@ -149,7 +149,8 @@ SDK or hide all uses of a delegate after checking only one of them.
 
 `EnumCheck` compares numeric values for members whose native name is the native
 enum name followed by the managed member name. Exact-case matches take precedence;
-case-insensitive matching is used only when the native name is unambiguous. This detects
+case-insensitive matching is used only when the native name is unambiguous.
+Names are resolved before skipping unavailable or deprecated native members. This detects
 reordered members even when both enums contain the same set of numeric values.
 Aliases are checked individually. Renamed members that do not follow this naming
 convention still receive the existing missing/extra numeric value checks.

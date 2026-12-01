@@ -220,8 +220,7 @@ namespace Extrospection {
 				} else {
 					native_values [nativeConstant] = new (value.ToString (), value);
 				}
-				if (!decl.IsDeprecated () && !value.IsDeprecated () && value.IsAvailable ())
-					native_values_by_name [value.Name] = (nativeConstant, value);
+				native_values_by_name [value.Name] = (nativeConstant, value);
 				// assume, sequentially assigned (in case next `value.InitExpr` is null)
 				var t = nativeConstant.GetType ();
 				if (signed) {
@@ -258,7 +257,7 @@ namespace Extrospection {
 						hasNativeValue = true;
 					}
 				}
-				if (f.IsAvailable () && hasNativeValue) {
+				if (f.IsAvailable () && hasNativeValue && nativeValue.Decl.IsAvailable () && !nativeValue.Decl.IsDeprecated ()) {
 					var matches = managedValue.Equals (nativeValue.Value);
 					if (!signed && native && (ulong) nativeValue.Value == UInt32.MaxValue && (ulong) managedValue == UInt64.MaxValue)
 						matches = true;
@@ -347,7 +346,11 @@ namespace Extrospection {
 				enum_typedefs [context] = typedefs;
 			}
 
-			return typedefs.TryGetValue (decl.Name, out var namingTypedef) ? namingTypedef : null;
+			if (typedefs.TryGetValue (decl.Name, out var namingTypedef) &&
+				namingTypedef.UnderlyingType.UnqualifiedDesugaredType is EnumType enumType &&
+				enumType.Decl.CanonicalDecl == decl.CanonicalDecl)
+				return namingTypedef;
+			return null;
 		}
 
 		static bool IsErrorEnum (string typeName)

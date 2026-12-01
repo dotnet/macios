@@ -435,6 +435,10 @@ namespace Xamarin.MacDev.Tasks {
 				}
 			}
 
+			BundleResources = bundleResources.Where (resource => {
+				var fileName = Path.GetFileName (resource.ItemSpec);
+				return (!fileName.StartsWith (".", StringComparison.Ordinal) && !string.Equals (fileName, "Settings.json", StringComparison.OrdinalIgnoreCase)) || ExistsOrIsSymlink (intermediate, resource.ItemSpec);
+			}).ToArray ();
 			return !cancellationToken.IsCancellationRequested && !Log.HasLoggedErrors;
 		}
 

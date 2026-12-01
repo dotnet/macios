@@ -314,9 +314,10 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain ("did not produce the expected output"), "error explains missing tool output");
 		}
 
-		[Test]
+		[TestCase (false)]
+		[TestCase (true)]
 		[NonParallelizable]
-		public void CompileSceneKitAssetsAllowsOmittedMetadataFiles ()
+		public void CompileSceneKitAssetsAllowsOmittedMetadataFiles (bool emitMetadata)
 		{
 			if (OperatingSystem.IsWindows ()) {
 				Assert.Ignore ("This test requires a Unix shell.");
@@ -344,7 +345,7 @@ namespace Xamarin.MacDev.Tasks {
 			}
 
 			var task = CreateTask<CompileSceneKitAssets> ();
-			task.CopySceneKitAssetsPath = CreateBlockingTool (directory, events, releaseFile, createOutput: true, outputIsDirectory: true, outputName: "scene.scn");
+			task.CopySceneKitAssetsPath = emitMetadata ? CreateSceneKitCopyTool (directory, events) : CreateBlockingTool (directory, events, releaseFile, createOutput: true, outputIsDirectory: true, outputName: "scene.scn");
 			task.AppBundleName = "Test.app";
 			task.IntermediateOutputPath = Path.Combine (directory, "obj");
 			task.ProjectDir = directory;
@@ -358,8 +359,10 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (task.Execute (), Is.True, "metadata files omitted by the tool are not required outputs");
 			var output = Path.Combine (task.IntermediateOutputPath, "copySceneKitAssets", task.AppBundleName, "scene.scnassets");
 			Assert.That (File.Exists (Path.Combine (output, "scene.scn")), Is.True, "expected scene output");
-			Assert.That (File.Exists (Path.Combine (output, "Settings.json")), Is.False, "settings metadata omitted");
-			Assert.That (File.Exists (Path.Combine (output, ".hidden")), Is.False, "hidden metadata omitted");
+			Assert.That (File.Exists (Path.Combine (output, "Settings.json")), Is.EqualTo (emitMetadata), "settings metadata");
+			Assert.That (File.Exists (Path.Combine (output, ".hidden")), Is.EqualTo (emitMetadata), "hidden metadata");
+			var expectedResources = emitMetadata ? new [] { "scene.scn", "Settings.json", ".hidden" } : new [] { "scene.scn" };
+			Assert.That (task.BundleResources.Select (resource => Path.GetFileName (resource.ItemSpec)), Is.EquivalentTo (expectedResources), "only emitted assets are returned for bundle copying");
 		}
 
 		[TestCase ("0")]

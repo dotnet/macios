@@ -204,7 +204,11 @@ namespace Xamarin.Tests {
 			var projectDirectory = Path.GetDirectoryName (projectPath) ?? throw new InvalidOperationException ("Missing project directory.");
 			var library = Path.Combine (projectDirectory, "libtest.a");
 			var manifest = Path.ChangeExtension (library, ".manifest");
-			File.Copy (Path.Combine (Configuration.GetTestLibraryDirectory (platform, null), "libtest.a"), library);
+			var source = Path.Combine (projectDirectory, "library.c");
+			var objectFile = Path.Combine (projectDirectory, "library.o");
+			File.WriteAllText (source, "void manifest_test (void) {}");
+			AssertExecute ("xcrun", "clang", "-arch", "arm64", "-c", source, "-o", objectFile);
+			AssertExecute ("xcrun", "ar", "-rcs", library, objectFile);
 			var libraryTimestamp = File.GetLastWriteTimeUtc (library);
 			File.WriteAllText (Path.Combine (projectDirectory, "Main.cs"), "class MainClass { static int Main () => 0; }");
 			var contents = File.ReadAllText (projectPath).Replace ("</Project>", """

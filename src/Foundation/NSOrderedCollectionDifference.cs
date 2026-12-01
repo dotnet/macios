@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Collections;
 
 namespace Foundation {
-	public delegate NSOrderedCollectionChange? NSOrderedCollectionDifferenceGetDifferenceHandler (NSOrderedCollectionChange collectionChange);
+	public delegate NSOrderedCollectionChange NSOrderedCollectionDifferenceGetDifferenceHandler (NSOrderedCollectionChange collectionChange);
 
 	public partial class NSOrderedCollectionDifference {
 
@@ -12,7 +12,7 @@ namespace Foundation {
 		public NSOrderedCollectionChange [] Removals => NSArray.NonNullArrayFromHandleDropNullElements<NSOrderedCollectionChange> (_Removals);
 
 		[BindingImpl (BindingImplOptions.Optimizable)]
-		internal static unsafe BlockLiteral CreateTransformBlock (Func<IntPtr, NSOrderedCollectionChange?> callback)
+		internal static unsafe BlockLiteral CreateTransformBlock (Func<IntPtr, NSOrderedCollectionChange> callback)
 		{
 			delegate* unmanaged<IntPtr, IntPtr, IntPtr> trampoline = &GetDiffHandler;
 			return new BlockLiteral (trampoline, callback, typeof (NSOrderedCollectionDifference), nameof (GetDiffHandler));
@@ -22,7 +22,7 @@ namespace Foundation {
 		[UserDelegateType (typeof (NSOrderedCollectionDifferenceGetDifferenceHandler))]
 		static IntPtr GetDiffHandler (IntPtr block, IntPtr change)
 		{
-			var callback = BlockLiteral.GetTarget<Func<IntPtr, NSOrderedCollectionChange?>> (block);
+			var callback = BlockLiteral.GetTarget<Func<IntPtr, NSOrderedCollectionChange>> (block);
 			return Runtime.RetainAndAutoreleaseNSObject (callback?.Invoke (change));
 		}
 

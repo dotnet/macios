@@ -19,6 +19,27 @@ namespace MonoTouchFixtures.Foundation {
 		}
 
 		[Test]
+		public void CachedNonGenericChanges ()
+		{
+			using var inserted = new NSString ("Inserted");
+			using var removed = new NSString ("Removed");
+			using var indexes = new NSIndexSet (0);
+			using var difference = new NSOrderedCollectionDifference<NSString> (indexes, new [] { inserted }, indexes, new [] { removed });
+			var baseInsertions = ((NSOrderedCollectionDifference) difference).Insertions;
+			var baseRemovals = ((NSOrderedCollectionDifference) difference).Removals;
+			var insertions = difference.Insertions;
+			var removals = difference.Removals;
+			Assert.That (insertions.Length, Is.EqualTo (1), "Insertion count");
+			Assert.That (removals.Length, Is.EqualTo (1), "Removal count");
+			Assert.That (insertions [0].Handle, Is.EqualTo (baseInsertions [0].Handle), "Insertion handle");
+			Assert.That (removals [0].Handle, Is.EqualTo (baseRemovals [0].Handle), "Removal handle");
+			Assert.That (insertions [0].Object, Is.EqualTo (inserted), "Inserted object");
+			Assert.That (removals [0].Object, Is.EqualTo (removed), "Removed object");
+			GC.KeepAlive (baseInsertions);
+			GC.KeepAlive (baseRemovals);
+		}
+
+		[Test]
 		public void TransformNativeObjects ()
 		{
 			using var original = new CGColor (1, 0, 0);

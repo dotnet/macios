@@ -6,7 +6,7 @@ using System.Collections.Generic;
 using System.Collections;
 
 namespace Foundation {
-	public delegate NSOrderedCollectionChange<TKey>? NSOrderedCollectionDifferenceGetDifferenceHandler<TKey> (NSOrderedCollectionChange<TKey> collectionChange)
+	public delegate NSOrderedCollectionChange<TKey> NSOrderedCollectionDifferenceGetDifferenceHandler<TKey> (NSOrderedCollectionChange<TKey> collectionChange)
 		where TKey : class, INativeObject;
 
 	[SupportedOSPlatform ("ios"), SupportedOSPlatform ("tvos"), SupportedOSPlatform ("macos"), SupportedOSPlatform ("maccatalyst")]
@@ -37,9 +37,9 @@ namespace Foundation {
 			InitializeHandle (_Init (inserts, insertedArray, removes, removedArray), "initWithInsertIndexes:insertedObjects:removeIndexes:removedObjects:");
 		}
 
-		public new NSOrderedCollectionChange<TKey> [] Insertions => NSArray.NonNullArrayFromHandleDropNullElements<NSOrderedCollectionChange<TKey>> (_Insertions);
+		public new NSOrderedCollectionChange<TKey> [] Insertions => NSArray.NonNullArrayFromHandleDropNullElements (_Insertions, handle => Runtime.GetNSObject<NSOrderedCollectionChange<TKey>> (handle) ?? throw new InvalidOperationException ("The native change is null."));
 
-		public new NSOrderedCollectionChange<TKey> [] Removals => NSArray.NonNullArrayFromHandleDropNullElements<NSOrderedCollectionChange<TKey>> (_Removals);
+		public new NSOrderedCollectionChange<TKey> [] Removals => NSArray.NonNullArrayFromHandleDropNullElements (_Removals, handle => Runtime.GetNSObject<NSOrderedCollectionChange<TKey>> (handle) ?? throw new InvalidOperationException ("The native change is null."));
 
 		public NSOrderedCollectionDifference<TKey>? GetDifference (NSOrderedCollectionDifferenceGetDifferenceHandler<TKey> callback)
 		{

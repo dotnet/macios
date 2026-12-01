@@ -78,7 +78,7 @@ public class RegistrarTests : BaseClass {
 			TypeMapOutputDirectory={Path.Combine (tmpdir, "typemaps")}
 			UnmanagedCallersOnlyMapPath={Path.Combine (tmpdir, "uco.txt")}
 			""";
-		using var preparer = CreatePreparer (ApplePlatform.MacOSX, true, p => p.Registrar = registrar, code, out _, extraConfig: config);
+		using var preparer = CreatePreparer (ApplePlatform.MacOSX, p => p.Registrar = registrar, code, out _, extraConfig: config);
 		AssertPrepare (preparer);
 		if (registrar == RegistrarMode.Static)
 			new RegistrarStep ().Process (preparer.Configuration.DerivedLinkContext);
@@ -122,7 +122,7 @@ public class RegistrarTests : BaseClass {
 			UnmanagedCallersOnlyMapPath={Path.Combine (tmpdir, "uco.txt")}
 			{(promote ? "WarnAsError" : "NoWarn")}={code}
 			""";
-		using var preparer = CreatePreparer (ApplePlatform.MacOSX, true, p => p.Registrar = registrar, source, out _, extraConfig: config);
+		using var preparer = CreatePreparer (ApplePlatform.MacOSX, p => p.Registrar = registrar, source, out _, extraConfig: config);
 		preparer.Prepare (out var exceptions);
 		if (registrar == RegistrarMode.Static)
 			new RegistrarStep ().Process (preparer.Configuration.DerivedLinkContext);
@@ -158,7 +158,7 @@ public class RegistrarTests : BaseClass {
 		}
 		""";
 
-		using var preparer = CreatePreparer (ApplePlatform.MacOSX, true, p => p.Registrar = RegistrarMode.ManagedStatic, code, out _,
+		using var preparer = CreatePreparer (ApplePlatform.MacOSX, p => p.Registrar = RegistrarMode.ManagedStatic, code, out _,
 			extraConfig: $"UnmanagedCallersOnlyMapPath={Path.Combine (Xamarin.Cache.CreateTemporaryDirectory (), "uco.txt")}");
 		preparer.Prepare (out _);
 
@@ -193,7 +193,7 @@ public class RegistrarTests : BaseClass {
 		}
 		""";
 
-		using var preparer = CreatePreparer (ApplePlatform.MacOSX, true, p => p.Registrar = RegistrarMode.ManagedStatic, code, out _,
+		using var preparer = CreatePreparer (ApplePlatform.MacOSX, p => p.Registrar = RegistrarMode.ManagedStatic, code, out _,
 			extraConfig: $"UnmanagedCallersOnlyMapPath={Path.Combine (Xamarin.Cache.CreateTemporaryDirectory (), "uco.txt")}");
 		AssertPrepare (preparer);
 		var logger = (TestLogger) preparer.Configuration.Logger;
@@ -319,7 +319,7 @@ public class RegistrarTests : BaseClass {
 			}
 			""";
 
-		using var preparer = CreatePreparer (ApplePlatform.iOS, false, p => p.Registrar = registrar, code, out _,
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = registrar, code, out _,
 			extraConfig: $"UnmanagedCallersOnlyMapPath={Path.Combine (Xamarin.Cache.CreateTemporaryDirectory (), "uco.txt")}");
 		preparer.Prepare (out _);
 		if (registrar == RegistrarMode.Static)
@@ -365,7 +365,7 @@ public class RegistrarTests : BaseClass {
 			}
 			""";
 
-		using var preparer = CreatePreparer (ApplePlatform.iOS, false, p => p.Registrar = registrar, code, out _,
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = registrar, code, out _,
 			extraConfig: $"UnmanagedCallersOnlyMapPath={Path.Combine (Xamarin.Cache.CreateTemporaryDirectory (), "uco.txt")}");
 		AssertPrepare (preparer);
 		if (registrar == RegistrarMode.Static)

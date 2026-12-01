@@ -121,6 +121,7 @@ namespace MonoTouchFixtures.Foundation {
 				Assert.That (keyword, Is.EqualTo ((uint) Keyword), method);
 			}
 
+			[Obsolete ("Use 'SetParamDescriptor' instead.")]
 			public override void SetParamDescriptorforKeyword (NSAppleEventDescriptor descriptor, uint keyword)
 			{
 				RecordCall (nameof (SetParamDescriptorforKeyword), keyword);
@@ -138,6 +139,7 @@ namespace MonoTouchFixtures.Foundation {
 				RecordCall (nameof (RemoveParamDescriptorWithKeyword), keyword);
 			}
 
+			[Obsolete ("Use 'SetAttributeDescriptor' instead.")]
 			public override void SetAttributeDescriptorforKeyword (NSAppleEventDescriptor descriptor, uint keyword)
 			{
 				RecordCall (nameof (SetAttributeDescriptorforKeyword), keyword);
@@ -150,6 +152,7 @@ namespace MonoTouchFixtures.Foundation {
 				return this;
 			}
 
+			[Obsolete ("Use 'SetDescriptor' instead.")]
 			public override void SetDescriptorforKeyword (NSAppleEventDescriptor descriptor, uint keyword)
 			{
 				RecordCall (nameof (SetDescriptorforKeyword), keyword);

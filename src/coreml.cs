@@ -111,41 +111,56 @@ namespace CoreML {
 		Range = 3,
 	}
 
+	/// <summary>Enumerates the processing units that Core ML can use to run a model.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MLComputeUnits : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Use only the CPU.</summary>
 		CpuOnly = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Use the CPU and the GPU.</summary>
 		CpuAndGpu = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Use all available processing units.</summary>
 		All = 2,
+		/// <summary>Use the CPU and the Neural Engine.</summary>
 		CPUAndNeuralEngine = 3,
 	}
 
+	/// <summary>Enumerates the states that a Core ML task can be in.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MLTaskState : long {
+		/// <summary>The task is suspended.</summary>
 		Suspended = 1,
+		/// <summary>The task is running.</summary>
 		Running = 2,
+		/// <summary>The task is being cancelled.</summary>
 		Cancelling = 3,
+		/// <summary>The task has completed.</summary>
 		Completed = 4,
+		/// <summary>The task has failed.</summary>
 		Failed = 5,
 	}
 
+	/// <summary>Enumerates the events for which an update task can call its progress handler.</summary>
 	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	public enum MLUpdateProgressEvent : ulong {
+		/// <summary>Training has begun.</summary>
 		TrainingBegin = 1L << 0,
+		/// <summary>An epoch has ended.</summary>
 		EpochEnd = 1L << 1,
+		/// <summary>A mini batch has ended. This event may cause performance problems during pipeline execution.</summary>
 		MiniBatchEnd = 1L << 2,
 	}
 
+	/// <summary>Enumerates how often the input shape of a loaded model is expected to change.</summary>
 	[TV (17, 4), Mac (14, 4), iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum MLReshapeFrequencyHint : long {
+		/// <summary>The input shape is expected to change often. Core ML tries to make shape changes fast and avoids shape-specific optimizations, so each prediction may be slower. This is the default.</summary>
 		Frequent = 0,
+		/// <summary>The input shape is expected to be stable. When the shape changes, Core ML re-optimizes for the new shape, which takes some time but makes later predictions for that shape faster.</summary>
 		Infrequent = 1,
 	}
 
@@ -1739,10 +1754,13 @@ namespace CoreML {
 		MLMultiArrayDataType DataType { get; }
 	}
 
+	/// <summary>Enumerates the optimization strategies for model specialization.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum MLSpecializationStrategy : long {
+		/// <summary>The strategy that works well for most applications.</summary>
 		Default = 0,
+		/// <summary>Prefer faster predictions, at the possible cost of specialization time, memory use and disk space for the specialized artifacts.</summary>
 		FastPrediction = 1,
 	}
 

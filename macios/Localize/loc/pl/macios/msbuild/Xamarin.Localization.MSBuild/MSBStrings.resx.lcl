@@ -2932,6 +2932,42 @@
         </Str>
         <Disp Icon="Str" />
       </Item>
+      <Item ItemId=";E7199" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The app's Info.plist does not contain a UIApplicationSceneManifest dictionary. Apps built with the iOS or Mac Catalyst 27.0 SDK or later must use the UIKit scene lifecycle or they will crash at launch on iOS or macOS 27.0 or later. Add a scene manifest and scene delegate, and migrate custom lifecycle handlers as described at https://aka.ms/uiscene. To skip this build-time validation, set the MSBuild property ValidateSceneManifest to false; this does not disable the operating system's requirement.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Plik Info.plist aplikacji nie zawiera słownika UIApplicationSceneManifest. Aplikacje skompilowane przy użyciu pakietu SDK iOS lub Mac Catalyst 27.0 albo nowszego muszą korzystać z cyklu życia scen UIKit. W przeciwnym razie ulegną awarii podczas uruchamiania w systemie iOS lub macOS 27.0 albo nowszym. Dodaj manifest sceny i delegata sceny, a następnie przeprowadź migrację niestandardowych procedur obsługi cyklu życia zgodnie z opisem na stronie https://aka.ms/uiscene. Aby pominąć tę walidację podczas kompilowania, ustaw właściwość MSBuild ValidateSceneManifest na false. Nie wyłącza to wymogu systemu operacyjnego.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";E7200" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[Failed to list physical devices with devicectl: {0}]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Nie można wyświetlić listy urządzeń fizycznych z elementem devicectl: {0}]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";E7201" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The --aot option is not supported because Mono AOT compilation has been removed.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Opcja --aot nie jest obsługiwana, ponieważ kompilacja Mono AOT została usunięta.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";E7202" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The binding generator failed for unknown reasons. Please file an issue at https://github.com/dotnet/macios/issues/new/choose.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Generator powiązań nie powiódł się z nieznanych przyczyn. Zgłoś problem pod adresem https://github.com/dotnet/macios/issues/new/choose.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
       <Item ItemId=";InvalidFramework" ItemType="0;.resx" PsrId="211" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[Invalid framework: {0}]]></Val>
@@ -3939,6 +3975,15 @@
           <Val><![CDATA[Ignoring invalid R2R input hash for '{0}' in cache '{1}'.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
             <Val><![CDATA[Ignorowanie nieprawidłowego skrótu wejściowego R2R dla elementu „{0}” w pamięci podręcznej „{1}”.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";W7200" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The framework '{0}' has an incorrectly capitalized extension. Rename it to use the lowercase '.framework' extension to ensure it is linked and bundled correctly.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Platforma „{0}” ma rozszerzenie zapisane z nieprawidłową wielkością liter. Zmień jej nazwę, aby używała rozszerzenia „.framework” zapisanego małymi literami, dzięki czemu będzie prawidłowo łączona i dołączana do pakietu.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />

@@ -295,6 +295,44 @@ public class EnumTests {
 		Assert.That (messages, Is.Empty);
 	}
 
+	[TestCase ("deprecated")]
+	[TestCase ("availability(macos,introduced=10.0,deprecated=10.1)")]
+	[TestCase ("availability(macos,unavailable)")]
+	public void UnavailableOrDeprecatedCaseCollidingNativeMember (string attribute)
+	{
+		var messages = Check ($$"""
+			enum TestEnum {
+				TestEnumFoo __attribute__(({{attribute}})) = 0,
+				TestEnumFOO = 1
+			};
+			""", [("Foo", 0), ("FOO", 1)]);
+		if (attribute == "availability(macos,unavailable)") {
+			Assert.That (messages, Is.EqualTo (new [] {
+				"!extra-enum-value! Managed value 0 for TestEnum.Foo is available for the current platform while the value in the native header is not",
+			}));
+		} else {
+			Assert.That (messages, Is.Empty);
+		}
+	}
+
+	[TestCase ("deprecated")]
+	[TestCase ("availability(macos,unavailable)")]
+	public void UnrelatedEnumTypedef (string attribute)
+	{
+		var messages = Check ($$"""
+			enum Other;
+			typedef enum Other TestEnum __attribute__(({{attribute}}));
+			enum TestEnum {
+				TestEnumFirst = 0,
+				TestEnumSecond = 1
+			};
+			""", [("First", 1), ("Second", 0)]);
+		Assert.That (messages, Is.EquivalentTo (new [] {
+			Wrong ("First", 1, 0),
+			Wrong ("Second", 0, 1),
+		}));
+	}
+
 	[Test]
 	public void ExistingMissingAndExtraValueDiagnostics ()
 	{

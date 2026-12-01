@@ -123,11 +123,11 @@ namespace Network {
 		[DllImport (Constants.NetworkLibrary)]
 		unsafe static extern void nw_framer_set_output_handler (OS_nw_framer framer, void* output_handler);
 
-		[UserDelegateType (typeof (Action<NWFramer, NWProtocolMetadata, ulong, bool>))]
+		[UserDelegateType (typeof (Action<NWFramer, NWFramerMessage, ulong, bool>))]
 		[UnmanagedCallersOnly]
 		static void TrampolineOutputHandler (IntPtr block, OS_nw_framer framer, OS_nw_protocol_metadata message, nuint message_length, byte is_complete)
 		{
-			var del = BlockLiteral.GetTarget<Action<NWFramer, NWProtocolMetadata, nuint, bool>> (block);
+			var del = BlockLiteral.GetTarget<Action<NWFramer, NWFramerMessage, nuint, bool>> (block);
 			if (del is not null) {
 				var nwFramer = new NWFramer (framer, owns: true);
 				var nwProtocolMetadata = new NWFramerMessage (message, owns: true);

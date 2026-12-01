@@ -359,6 +359,9 @@ An interface in the API definition assembly does not have an attribute that tell
 the binding generator how to process it, so no binding code is generated for it.
 Attributes on base interfaces do not apply to derived interfaces.
 
+Protocol placeholders such as `IFoo`, paired with a `[Protocol] Foo` definition
+in the same namespace and assembly, are recognized and do not produce this warning.
+
 To fix this warning, add the appropriate binding attribute to the interface. If
 the interface is managed code rather than a binding definition, move it to a
 source file compiled only into the final binding assembly.

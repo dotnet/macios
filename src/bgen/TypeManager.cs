@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
 
@@ -670,6 +671,24 @@ public class TypeManager {
 		return t.IsSubclassOf (TypeCache.DictionaryContainerType) || (t.IsInterface && AttributeManager.HasAttribute<StrongDictionaryAttribute> (t));
 	}
 
+	public bool IsProtocolInterface (Type type, bool checkPrefix, [NotNullWhen (true)] out Type? protocol)
+	{
+		protocol = null;
+		// for subclassing the type (from the binding files) is not yet prefixed by an `I`
+		if (checkPrefix && type.Name [0] != 'I')
+			return false;
+
+		protocol = type;
+		if (AttributeManager.HasAttribute<ProtocolAttribute> (type))
+			return true;
+
+		protocol = type.Assembly.GetType (type.Namespace + "." + type.Name.Substring (1), false);
+		if (protocol is null)
+			return false;
+
+		return AttributeManager.HasAttribute<ProtocolAttribute> (protocol);
+	}
+
 	public Api ParseApi (Assembly api, bool processEnums)
 	{
 		var types = new List<Type> ();
@@ -684,7 +703,7 @@ public class TypeManager {
 				AttributeManager.HasAttribute<PartialAttribute> (t)) {
 				// skip those types that are not available
 				types.Add (t);
-			} else if (t.IsInterface && !isStrongDictionary) {
+			} else if (t.IsInterface && !isStrongDictionary && !IsProtocolInterface (t, true, out _)) {
 				ErrorHelper.Warning (BindingTouch, 1130, t.FullName);
 			}
 			if (isStrongDictionary)

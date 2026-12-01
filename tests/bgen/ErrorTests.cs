@@ -101,6 +101,8 @@ namespace UnusedInterfaces {
 	interface Unused : Parent {}
 
 	interface Standalone {}
+
+	interface IStandalone {}
 }");
 			const string message = "The interface 'UnusedInterfaces.{0}' is being ignored because it does not have a [BaseType], [Protocol], [Static], [Partial] or [StrongDictionary] attribute.";
 			if (warningLevel == "error") {
@@ -116,7 +118,8 @@ namespace UnusedInterfaces {
 				} else {
 					bgen.AssertWarning (1130, string.Format (message, "Unused"));
 					bgen.AssertWarning (1130, string.Format (message, "Standalone"));
-					bgen.AssertWarningCount (2);
+					bgen.AssertWarning (1130, string.Format (message, "IStandalone"));
+					bgen.AssertWarningCount (3);
 				}
 			}
 		}
@@ -128,6 +131,7 @@ namespace UnusedInterfaces {
 			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
 			var bgen = new BGenTool {
 				Profile = profile,
+				WarnAsError = "1130",
 			};
 			bgen.CreateTemporaryBinding (@"
 using Foundation;
@@ -137,8 +141,16 @@ namespace RecognizedInterfaces {
 	[BaseType (typeof (NSObject))]
 	interface BoundClass {}
 
+	interface IBoundProtocol {}
+
 	[Protocol]
 	interface BoundProtocol {}
+
+	interface IBoundModel {}
+
+	[Protocol, Model]
+	[BaseType (typeof (NSObject))]
+	interface BoundModel {}
 
 	[Static]
 	interface Keys {}

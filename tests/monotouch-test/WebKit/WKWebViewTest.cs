@@ -28,6 +28,9 @@ namespace MonoTouchFixtures.WebKit {
 		static extern IntPtr InitializeWebView (IntPtr receiver, IntPtr selector, CGRect frame, IntPtr configuration);
 
 		[DllImport (Constants.ObjectiveCLibrary, EntryPoint = "objc_msgSend")]
+		static extern IntPtr ReinitializeWebView (IntPtr receiver, IntPtr selector, IntPtr configuration);
+
+		[DllImport (Constants.ObjectiveCLibrary, EntryPoint = "objc_msgSend")]
 		static extern void SendVoid (IntPtr receiver, IntPtr selector);
 
 		[SetUp]
@@ -83,16 +86,10 @@ namespace MonoTouchFixtures.WebKit {
 		{
 			AppContext.SetSwitch (switchName, enabled);
 			using var configuration = new WKWebViewConfiguration ();
-			using var view = new TestWebView (configuration);
-			AppContext.SetSwitch (switchName, !enabled);
-			try {
-				var handle = SendIntPtr (view.Handle, Selector.GetHandle ("initForMemoryPressureTest"));
-				Assert.That (handle, Is.EqualTo ((IntPtr) view.Handle), "Native initializer result");
-				Assert.That (TestWebView.ReinitializedInstance, Is.SameAs (view), "Exported constructor reused peer");
-				Assert.That (GetMemoryPressure (view), Is.EqualTo (enabled ? expectedPressure : 0), "Original accounting and switch decision");
-			} finally {
-				TestWebView.ReinitializedInstance = null;
-			}
+			using var view = new TestWebView (configuration, enabled);
+			Assert.That (view.ConstructorReentered, Is.True, "Exported constructor reused peer");
+			Assert.That (Runtime.GetNSObject<WKWebView> (view.Handle), Is.SameAs (view), "Registered peer");
+			Assert.That (GetMemoryPressure (view), Is.EqualTo (enabled ? expectedPressure : 0), "Original accounting and switch decision");
 		}
 
 		[Test]
@@ -111,6 +108,7 @@ namespace MonoTouchFixtures.WebKit {
 		[MethodImpl (MethodImplOptions.NoInlining)]
 		static void CreateCollectibleView (Action<int> onFinalized)
 		{
+			using var pool = new NSAutoreleasePool ();
 			using var configuration = new WKWebViewConfiguration ();
 			var view = new TestWebView (configuration) { OnFinalized = onFinalized };
 			Assert.That (GetMemoryPressure (view), Is.EqualTo (expectedPressure), "Before collection");
@@ -133,21 +131,24 @@ namespace MonoTouchFixtures.WebKit {
 		[Register ("MemoryPressureTestWebView")]
 		[Preserve (AllMembers = true)]
 		class TestWebView : WKWebView {
-			public static TestWebView ReinitializedInstance;
+			public bool ConstructorReentered;
 			public Action<int> OnFinalized;
 
+			[Export ("initForMemoryPressureTest:")]
 			public TestWebView (WKWebViewConfiguration configuration) : base (CGRect.Empty, configuration)
 			{
+				ConstructorReentered = true;
+			}
+
+			public TestWebView (WKWebViewConfiguration configuration, bool enabled) : base (NSObjectFlag.Empty)
+			{
+				AppContext.SetSwitch (switchName, !enabled);
+				InitializeHandle (ReinitializeWebView (Handle, Selector.GetHandle ("initForMemoryPressureTest:"), configuration.Handle));
+				GC.KeepAlive (configuration);
 			}
 
 			public TestWebView (NativeHandle handle) : base (handle)
 			{
-			}
-
-			[Export ("initForMemoryPressureTest")]
-			public TestWebView () : base (NSObjectFlag.Empty)
-			{
-				ReinitializedInstance = this;
 			}
 
 			protected override void Dispose (bool disposing)

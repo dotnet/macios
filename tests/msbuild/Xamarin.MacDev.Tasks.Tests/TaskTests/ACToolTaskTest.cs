@@ -105,6 +105,34 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (Engine.Logger.WarningsEvents, Is.Empty, "Warnings");
 		}
 
+		[TestCase (true, true)]
+		[TestCase (true, false)]
+		[TestCase (false, true)]
+		public void ClientAssetDirectories (bool iconExists, bool launchExists)
+		{
+			var projectDir = Cache.CreateTemporaryDirectory ();
+			var client = CreateValidationTask (projectDir);
+			client.XSAppIconAssets = "Resources/Images.xcassets/Icon.appiconset";
+			client.XSLaunchImageAssets = "Resources/Images.xcassets/Launch.launchimage";
+			if (iconExists)
+				Directory.CreateDirectory (Path.Combine (projectDir, client.XSAppIconAssets));
+			if (launchExists)
+				Directory.CreateDirectory (Path.Combine (projectDir, client.XSLaunchImageAssets));
+
+			ExecuteTask (client);
+
+			// Transfer the remaining inputs to a server with no copied directories.
+			var server = CreateValidationTask (Cache.CreateTemporaryDirectory ());
+			server.XSAppIconAssets = client.XSAppIconAssets;
+			server.XSLaunchImageAssets = client.XSLaunchImageAssets;
+			ExecuteTask (server);
+
+			var missing = (iconExists ? 0 : 1) + (launchExists ? 0 : 1);
+			Assert.That (Engine.Logger.WarningsEvents, Has.Count.EqualTo (2 * missing), "Only missing directories warn on either machine");
+			Assert.That (client.XSAppIconAssets, Is.EqualTo (iconExists ? "" : "Resources/Images.xcassets/Icon.appiconset"), "Icon input");
+			Assert.That (client.XSLaunchImageAssets, Is.EqualTo (launchExists ? "" : "Resources/Images.xcassets/Launch.launchimage"), "Launch image input");
+		}
+
 		ValidateAssetCatalogPaths CreateValidationTask (string projectDir, params string [] imageAssets)
 		{
 			var task = CreateTask<ValidateAssetCatalogPaths> ();

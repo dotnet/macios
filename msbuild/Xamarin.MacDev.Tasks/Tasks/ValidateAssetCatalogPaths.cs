@@ -24,6 +24,12 @@ namespace Xamarin.MacDev.Tasks {
 
 		public override bool Execute ()
 		{
+			// Empty directories aren't copied to the build server.
+			if (DirectoryExists (XSAppIconAssets))
+				XSAppIconAssets = "";
+			if (DirectoryExists (XSLaunchImageAssets))
+				XSLaunchImageAssets = "";
+
 			if (ShouldExecuteRemotely ())
 				return ExecuteRemotely ();
 
@@ -32,15 +38,15 @@ namespace Xamarin.MacDev.Tasks {
 			return !Log.HasLoggedErrors;
 		}
 
+		bool DirectoryExists (string value)
+			=> !string.IsNullOrEmpty (value) && Directory.Exists (Path.Combine (ProjectDir, value.Replace ('\\', '/')));
+
 		void ValidateDirectory (string value, string key)
 		{
 			if (string.IsNullOrEmpty (value))
 				return;
 
 			var directory = Path.GetFullPath (Path.Combine (ProjectDir, value.Replace ('\\', '/')));
-			if (Directory.Exists (directory))
-				return;
-
 			var prefix = directory.TrimEnd (Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
 			foreach (var asset in ImageAssets) {
 				var path = Path.GetFullPath (Path.Combine (ProjectDir, BundleResource.GetVirtualProjectPath (this, asset)));

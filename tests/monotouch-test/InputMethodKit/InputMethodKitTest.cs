@@ -5,14 +5,49 @@
 
 #if __MACOS__
 using System;
+using System.Runtime.InteropServices;
 using Foundation;
 using InputMethodKit;
 using NUnit.Framework;
+using ObjCRuntime;
 
 namespace MonoTouchFixtures.InputMethodKit {
 	[TestFixture]
 	[Preserve (AllMembers = true)]
 	public class InputMethodKitTest {
+		[DllImport ("/usr/lib/libobjc.dylib", EntryPoint = "objc_msgSend")]
+		[return: MarshalAs (UnmanagedType.I1)]
+		static extern bool SendInputText (IntPtr receiver, IntPtr selector, IntPtr text, IntPtr client);
+
+		[Preserve (AllMembers = true)]
+		class InputDelegate : IMKServerInput {
+			public string? Text { get; private set; }
+			public NSObject? Client { get; private set; }
+			public bool Handled { get; set; }
+
+			public override bool InputText (string text, NSObject sender)
+			{
+				Text = text;
+				Client = sender;
+				return Handled;
+			}
+		}
+
+		[TestCase (true)]
+		[TestCase (false)]
+		public void InputCallback (bool handled)
+		{
+			using var input = new InputDelegate { Handled = handled };
+			using var text = new NSString ("input method text");
+			using var client = new NSObject ();
+
+			var result = SendInputText (input.Handle, Selector.GetHandle ("inputText:client:"), text.Handle, client.Handle);
+
+			Assert.That (result, Is.EqualTo (handled), "Return value");
+			Assert.That (input.Text, Is.EqualTo (text.ToString ()), "Text");
+			Assert.That (input.Client, Is.SameAs (client), "Client");
+		}
+
 		[Test]
 		public void Constants ()
 		{

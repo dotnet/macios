@@ -211,6 +211,25 @@ namespace Xamarin.Tests {
 			Directory.Delete (emptyDirectory);
 			BuildAndAssertPackage (true, "Removed empty bundle directory");
 			BuildAndAssertPackage (false, "Unchanged bundle after removing empty directory");
+			if (!OperatingSystem.IsWindows ()) {
+				var bundleMode = File.GetUnixFileMode (appPath);
+				File.SetUnixFileMode (appPath, bundleMode ^ UnixFileMode.OtherWrite);
+				BuildAndAssertPackage (true, "Changed bundle root permissions");
+				BuildAndAssertPackage (false, "Unchanged bundle root permissions");
+
+				var firstTarget = Path.Combine (resourcesDirectory, "FirstTarget");
+				var secondTarget = Path.Combine (resourcesDirectory, "SecondTarget");
+				var directoryLink = Path.Combine (resourcesDirectory, "DirectoryLink");
+				Directory.CreateDirectory (firstTarget);
+				Directory.CreateDirectory (secondTarget);
+				Directory.CreateSymbolicLink (directoryLink, "FirstTarget");
+				BuildAndAssertPackage (true, "Added directory symlink");
+				BuildAndAssertPackage (false, "Unchanged directory symlink");
+				Directory.Delete (directoryLink);
+				Directory.CreateSymbolicLink (directoryLink, "SecondTarget");
+				BuildAndAssertPackage (true, "Retargeted directory symlink");
+				BuildAndAssertPackage (false, "Unchanged retargeted directory symlink");
+			}
 		}
 
 		[Test]

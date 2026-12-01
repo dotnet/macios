@@ -3690,6 +3690,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			Condition="'$(IsMacEnabled)' == 'true'"
 			DirectoryPath="$(AppBundleDir)"
 			IncludeDirectories="true"
+			IncludeRootDirectory="true"
 			IncludeUnixFileMode="true"
 			Pattern="*"
 			Recursive="true"
@@ -3708,7 +3709,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		</GetFileSystemEntries>
 		<WriteLinesToFile
 			File="$(_InstallerInputsFile)"
-			Lines="AppBundleDir=$(AppBundleDir);PkgPackagePath=$(PkgPackagePath);EnablePackageSigning=$(EnablePackageSigning);PackageSigningKey=$(PackageSigningKey);PackagingExtraArgs=$(PackagingExtraArgs);ProductBuildPath=$(ProductBuildPath);ProductDefinition=$(_CompiledProductDefinition);@(_InstallerBundleInventory->'%(Identity)|%(UnixFileMode)')"
+			Lines="AppBundleDir=$(AppBundleDir);PkgPackagePath=$(PkgPackagePath);EnablePackageSigning=$(EnablePackageSigning);PackageSigningKey=$(PackageSigningKey);PackagingExtraArgs=$(PackagingExtraArgs);ProductBuildPath=$(ProductBuildPath);ProductDefinition=$(_CompiledProductDefinition);@(_InstallerBundleInventory->'%(Identity)|%(UnixFileMode)|%(SymlinkTarget)')"
 			Overwrite="true"
 			WriteOnlyWhenDifferent="true"
 		/>

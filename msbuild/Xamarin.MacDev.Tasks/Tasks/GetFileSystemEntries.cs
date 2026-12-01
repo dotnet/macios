@@ -32,6 +32,8 @@ namespace Xamarin.MacDev.Tasks {
 
 		public bool IncludeUnixFileMode { get; set; }
 
+		public bool IncludeRootDirectory { get; set; }
+
 		// If the input directory should be copied from Windows to the Mac in
 		// a remote build.
 		public bool CopyFromWindows { get; set; }
@@ -69,6 +71,8 @@ namespace Xamarin.MacDev.Tasks {
 				var entriesFullPath = IncludeDirectories ?
 					Directory.EnumerateFileSystemEntries (path, Pattern, searchOption) :
 					Directory.EnumerateFiles (path, Pattern, searchOption);
+				if (IncludeDirectories && IncludeRootDirectory)
+					entriesFullPath = new [] { path }.Concat (entriesFullPath);
 
 				Log.LogMessage (MessageImportance.Low, $"Searching for {(IncludeDirectories ? "files and directories" : "files")} in {path} with pattern '{Pattern}' and search option {searchOption}. Current directory: {Environment.CurrentDirectory}");
 
@@ -77,13 +81,19 @@ namespace Xamarin.MacDev.Tasks {
 						Log.LogError (MSBStrings.E7119 /* Task execution was cancelled. */);
 						return false;
 					}
-					var recursiveDir = entry.Substring (path.Length + 1);
+					var recursiveDir = entry == path ? "" : entry.Substring (path.Length + 1);
 					var newItem = new TaskItem (ProjectCollection.Escape (entry));
 					item.CopyMetadataTo (newItem);
 					newItem.SetMetadata ("RecursiveDir", recursiveDir);
 					newItem.SetMetadata ("OriginalItemSpec", item.ItemSpec);
-					if (IncludeUnixFileMode)
-						newItem.SetMetadata ("UnixFileMode", PathUtils.GetFileMode (entry).ToString (CultureInfo.InvariantCulture));
+					if (IncludeUnixFileMode) {
+						var mode = PathUtils.GetFileMode (entry);
+						newItem.SetMetadata ("UnixFileMode", mode.ToString (CultureInfo.InvariantCulture));
+						const int S_IFMT = 0xF000;
+						const int S_IFLNK = 0xA000;
+						if ((mode & S_IFMT) == S_IFLNK)
+							newItem.SetMetadata ("SymlinkTarget", PathUtils.GetSymlinkTarget (entry));
+					}
 					entries.Add (newItem);
 				}
 			}

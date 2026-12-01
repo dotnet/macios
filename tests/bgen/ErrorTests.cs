@@ -88,12 +88,8 @@ namespace GeneratorTests {
 		[TestCase ("Introduced (PlatformName.WatchOS, 7, 0)", "Unavailable (PlatformName.WatchOS)", "WatchOS")]
 		[TestCase ("iOS (14, 0)", "Unavailable (PlatformName.iOS)", "iOS")]
 		[TestCase ("Introduced (PlatformName.TvOS, 14, 0)", "NoTV", "TvOS")]
-		[TestCase ("SupportedOSPlatform (\"ios\")", "UnsupportedOSPlatform (\"ios\")", "iOS")]
-		[TestCase ("SupportedOSPlatform (\"ios14.0\")", "UnsupportedOSPlatform (\"ios\")", "iOS")]
-		[TestCase ("SupportedOSPlatform (\"tvos14.0\")", "UnsupportedOSPlatform (\"tvos\")", "TvOS")]
-		[TestCase ("SupportedOSPlatform (\"macos14.0\")", "UnsupportedOSPlatform (\"macos\")", "MacOSX")]
-		[TestCase ("SupportedOSPlatform (\"maccatalyst14.0\")", "UnsupportedOSPlatform (\"maccatalyst\")", "MacCatalyst")]
-		[TestCase ("SupportedOSPlatform (\"watchos7.0\")", "UnsupportedOSPlatform (\"watchos\")", "WatchOS")]
+		[TestCase ("SupportedOSPlatform (\"ios14.0\")", "NoiOS", "iOS")]
+		[TestCase ("iOS (14, 0)", "UnsupportedOSPlatform (\"ios\")", "iOS")]
 		public void ConflictingAvailability (string introduced, string unavailable, string platform)
 		{
 			foreach (var attributes in new [] { $"[{introduced}] [{unavailable}]", $"[{unavailable}] [{introduced}]" })
@@ -106,6 +102,12 @@ namespace GeneratorTests {
 		[TestCase ("[BaseType (typeof (NSObject))] interface Conflict { [Export (\"value\")] int Value { ATTRIBUTES get; set; } }", "Conflict.get_Value")]
 		[TestCase ("[BaseType (typeof (NSObject))] interface Conflict { [Export (\"value\")] int Value { get; ATTRIBUTES set; } }", "Conflict.set_Value")]
 		[TestCase ("[Native] public enum Conflict : long { ATTRIBUTES Value }", "Conflict.Value")]
+		[TestCase ("[NoiOS] [BaseType (typeof (NSObject))] interface Conflict { ATTRIBUTES [Export (\"method\")] void Method (); }", "Conflict.Method")]
+		[TestCase ("[NoiOS] [BaseType (typeof (NSObject))] interface Conflict { ATTRIBUTES [Export (\"value\")] int Value { get; set; } }", "Conflict.Value")]
+		[TestCase ("[NoiOS] [BaseType (typeof (NSObject))] interface Conflict { [Export (\"value\")] int Value { ATTRIBUTES get; set; } }", "Conflict.get_Value")]
+		[TestCase ("[BaseType (typeof (NSObject))] interface Conflict { [NoiOS] [Export (\"value\")] int Value { ATTRIBUTES get; set; } }", "Conflict.get_Value")]
+		[TestCase ("[BaseType (typeof (NSObject))] interface Conflict { [NoiOS] [Export (\"value\")] int Value { get; ATTRIBUTES set; } }", "Conflict.set_Value")]
+		[TestCase ("[NoiOS] [Native] public enum Conflict : long { ATTRIBUTES Value }", "Conflict.Value")]
 		public void ConflictingAvailabilityOnMembers (string declaration, string member)
 		{
 			AssertConflictingAvailability ("[NoTV] [TV (14, 0)]", declaration, "TvOS", member);
@@ -138,6 +140,30 @@ namespace GeneratorTests {
 			bgen.CreateTemporaryBinding ($"using ObjCRuntime; using System.Runtime.Versioning;\nnamespace NS {{ {attributes} [Native] public enum Valid : long {{ Value }} }}");
 			bgen.AssertExecute ("non-conflicting availability");
 			bgen.AssertNoWarnings ();
+		}
+
+		[TestCase ("ios", "ios")]
+		[TestCase ("ios14.0", "ios")]
+		[TestCase ("tvos14.0", "tvos")]
+		[TestCase ("macos14.0", "macos")]
+		[TestCase ("maccatalyst14.0", "maccatalyst")]
+		[TestCase ("watchos7.0", "watchos")]
+		public void NonConflictingPlatformRanges (string supported, string unsupported)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (Profile.iOS.AsPlatform ());
+			foreach (var attributes in new [] {
+				$"[SupportedOSPlatform (\"{supported}\")] [UnsupportedOSPlatform (\"{unsupported}\")]",
+				$"[UnsupportedOSPlatform (\"{unsupported}\")] [SupportedOSPlatform (\"{supported}\")]",
+			}) {
+				var bgen = new BGenTool {
+					Profile = Profile.iOS,
+					ProcessEnums = true,
+				};
+				bgen.CreateTemporaryBinding ($"using ObjCRuntime; using System.Runtime.Versioning;\nnamespace NS {{ {attributes} [Native] public enum Valid : long {{ Value }} }}");
+				bgen.AssertExecute ("platform support range");
+				bgen.AssertNoWarnings ();
+				Assert.That (bgen.ApiAssembly.MainModule.GetType ("NS.Valid"), Is.Not.Null, "Range must not exclude the type");
+			}
 		}
 
 		[TestCase ("[TV (14, 0)]", "[NoTV]")]

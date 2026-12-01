@@ -295,7 +295,7 @@ public class AttributeManager {
 		return rv;
 	}
 
-	IEnumerable<System.Attribute> ConvertOldAttributes (CustomAttributeData attribute)
+	IEnumerable<System.Attribute> ConvertOldAttributes (CustomAttributeData attribute, ICustomAttributeProvider? provider)
 	{
 		switch (attribute.GetAttributeType ().Namespace) {
 		case null: // Root namespace such as PlatformAvailabilityShadow.cs
@@ -350,8 +350,12 @@ public class AttributeManager {
 		case "UnsupportedOSPlatformAttribute":
 			var uarg = attribute.ConstructorArguments [0].Value as string ?? "";
 			(var up, var uv) = ParseOSPlatformAttribute (uarg);
+			// A matching SupportedOSPlatform starts a support range, not a contradiction.
+			var hasSupportedPlatform = GetAttributes (provider)?.Any (candidate =>
+				candidate.GetAttributeType ().FullName == "System.Runtime.Versioning.SupportedOSPlatformAttribute" &&
+				ParseOSPlatformAttribute (candidate.ConstructorArguments [0].Value as string).Item1 == up) == true;
 			// might have been available for a while...
-			if (uv is null)
+			if (uv is null && !hasSupportedPlatform)
 				return AttributeFactory.CreateNewAttribute<UnavailableAttribute> (this, up).Yield ();
 			else
 				return Enumerable.Empty<System.Attribute> ();
@@ -411,7 +415,7 @@ public class AttributeManager {
 
 	IEnumerable<T> CreateAttributeInstance<T> (CustomAttributeData attribute, ICustomAttributeProvider? provider) where T : System.Attribute
 	{
-		var convertedAttributes = ConvertOldAttributes (attribute);
+		var convertedAttributes = ConvertOldAttributes (attribute, provider);
 		if (convertedAttributes.Any ())
 			return convertedAttributes.OfType<T> ();
 

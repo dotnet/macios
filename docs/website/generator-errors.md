@@ -356,15 +356,18 @@ and rename the binding method if a different factory method name is desired.
 ### <a name='BI1130'/>BI1130: The availability attributes on '\*' are contradictory: it is both introduced and unavailable on '\*'. Remove one of the conflicting attributes.
 
 A binding type or member cannot be both introduced and unavailable on the same
-platform. For example, `[TV (14, 0)]` and `[NoTV]` contradict each other, as do
-`[SupportedOSPlatform ("tvos14.0")]` and `[UnsupportedOSPlatform ("tvos")]`.
+platform. For example, `[TV (14, 0)]` and `[NoTV]` contradict each other.
 Remove the incorrect attribute.
 
 This error only applies to attributes declared on the same type or member.
 Availability inherited from a containing type or an inlined protocol is handled
-separately. A versioned `[UnsupportedOSPlatform]` attribute can be combined with
-`[SupportedOSPlatform]` to describe an API that is only available for certain
-versions.
+separately. Members and accessors are validated even when their containing type
+or property is unavailable on the target platform.
+
+The .NET `[SupportedOSPlatform]` and `[UnsupportedOSPlatform]` attributes can
+describe valid support ranges. For example, `[UnsupportedOSPlatform ("tvos")]`
+and `[SupportedOSPlatform ("tvos14.0")]` mean that support starts at tvOS 14.
+These combinations do not cause BI1130, regardless of attribute order.
 
 <!-- 2xxx: reserved -->
 <!-- 3xxx: reserved -->

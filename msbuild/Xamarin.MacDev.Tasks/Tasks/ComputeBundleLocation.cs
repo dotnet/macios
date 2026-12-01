@@ -224,7 +224,7 @@ namespace Xamarin.MacDev.Tasks {
 				var references = document.DocumentElement?.SelectNodes ("NativeReference");
 				var matches = references?.Cast<XmlNode> ().Where (v => v.Attributes? ["Name"]?.Value == name).ToArray ();
 				if (document.DocumentElement?.Name != "BindingAssembly" || matches is null || matches.Length != 1) {
-					Log.LogError (MSBStrings.E7201 /* The native library manifest '{0}' must contain a BindingAssembly element with a NativeReference named '{1}'. */, manifest, name);
+					Log.LogError (MSBStrings.E7239 /* The native library manifest '{0}' must contain a BindingAssembly element with a NativeReference named '{1}'. */, manifest, name);
 					return;
 				}
 				ResolveNativeReferences.ApplyManifestMetadata (Log, item, matches [0], manifest);

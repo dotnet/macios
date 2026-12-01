@@ -2,7 +2,9 @@
 # since this is an "out" variable that is NOT `NSData **`, let's leave this one here for now.
 !missing-null-allowed! 'System.Void ImageCaptureCore.ICCameraDevice::RequestSendPtpCommand(Foundation.NSData,Foundation.NSData,Foundation.NSObject,ObjCRuntime.Selector,System.IntPtr)' is missing an [NullAllowed] on parameter #1
 
-# initial results
+# Preserve shipped ICReturnCode members. Native thumbnail and metadata errors now belong
+# to separate enums, and all but ThumbnailNotAvailable have different numeric values.
+# ErrorDeviceEjected retains the historical System offset; it has no current native member.
 !extra-enum-value! Managed value -21000 for ICReturnCode.ThumbnailNotAvailable not found in native headers
 !extra-enum-value! Managed value -21001 for ICReturnCode.ThumbnailAlreadyFetching not found in native headers
 !extra-enum-value! Managed value -21002 for ICReturnCode.ThumbnailCanceled not found in native headers
@@ -12,6 +14,8 @@
 !extra-enum-value! Managed value -21052 for ICReturnCode.MetadataCanceled not found in native headers
 !extra-enum-value! Managed value -21053 for ICReturnCode.MetadataInvalid not found in native headers
 !extra-enum-value! Managed value -21300 for ICReturnCode.ErrorDeviceEjected not found in native headers
+
+# initial results
 !extra-protocol-member! unexpected selector ICDeviceDelegate::device:didReceiveButtonPress: found
 !extra-protocol-member! unexpected selector ICDeviceDelegate::device:didReceiveCustomNotification:data: found
 !incorrect-protocol-member! ICCameraDeviceDelegate::cameraDevice:didAddItem: is OPTIONAL and should NOT be abstract

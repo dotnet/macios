@@ -1375,7 +1375,7 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
         <comment>Shown when the --aot option is passed in AppBundleExtraOptions. Do not translate --aot, AppBundleExtraOptions, or Mono AOT.</comment>
     </data>
     <data name="E7202" xml:space="preserve">
-        <value>An absolute OutputPath is not supported when building remotely. Note that this may occur as a consequence of setting UseArtifactsOutput=true or ArtifactsPath.</value>
+        <value>The binding generator failed for unknown reasons. Please file an issue at https://github.com/dotnet/macios/issues/new/choose.</value>
     </data>
     <data name="E7203" xml:space="preserve">
         <value>The property 'AotAssemblies' is set to 'true', which is not supported when not using the Mono runtime (for instance when using CoreCLR). Please remove it from the project file.</value>
@@ -1448,7 +1448,7 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
         <value>A connection to a Mac is required in order to continue</value>
     </data>
     <data name="E7232" xml:space="preserve">
-        <value>Only CoreCLR is supported on macOS. Set 'UseMonoRuntime=false' to use CoreCLR.</value>
+        <value>The Mono runtime is no longer supported. Set 'UseMonoRuntime=false' to use CoreCLR or NativeAOT.</value>
     </data>
     <data name="E7233" xml:space="preserve">
         <value>Could not find the CFBundleIdentifier value in the app's Info.plist.</value>
@@ -1524,6 +1524,12 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
     </data>
     <data name="E7270" xml:space="preserve">
         <value>The property 'AotAssemblies' is not supported because Mono AOT compilation has been removed.</value>
+    </data>
+    <data name="E7273" xml:space="preserve">
+        <value>An absolute OutputPath is not supported when building remotely. Note that this may occur as a consequence of setting UseArtifactsOutput=true or ArtifactsPath.</value>
+    </data>
+    <data name="E7274" xml:space="preserve">
+        <value>The ObjcBindingNativeLibrary item group is not supported in .NET 13+. Use NativeReference instead.</value>
     </data>
 
     <data name="M0001" xml:space="preserve">
@@ -2027,6 +2033,9 @@ None</value>
     </data>
     <data name="W7272" xml:space="preserve">
         <value>The property 'MtouchFloat32' has no effect because Mono AOT compilation has been removed.</value>
+    </data>
+    <data name="W7275" xml:space="preserve">
+        <value>The ObjcBindingNativeLibrary item group is deprecated and will not be supported in .NET 13+. Use NativeReference instead.</value>
     </data>
 
 </root>

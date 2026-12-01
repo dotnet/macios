@@ -466,7 +466,7 @@ Copyright (C) 2011-2013 Xamarin. All rights reserved.
 		<MacDevMessage
 			Condition="'$(IsMacEnabled)' == 'true' And $([System.IO.Path]::IsPathRooted('$(OutputPath)'))"
 			Error="true"
-			ResourceName="E7202"
+			ResourceName="E7273"
 		/>
 		<!-- An absolute IntermediateOutputPath is not supported when building remotely. Note that this may occur as a consequence of setting UseArtifactsOutput=true or ArtifactsPath. -->
 		<MacDevMessage

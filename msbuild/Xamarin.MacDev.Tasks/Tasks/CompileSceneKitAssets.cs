@@ -377,7 +377,7 @@ namespace Xamarin.MacDev.Tasks {
 						while (true) {
 							if (outputOwners.TryGetValue (ancestorDirectory, out conflictingCatalog))
 								break;
-							if (string.Equals (ancestorDirectory, item.Output, StringComparison.OrdinalIgnoreCase))
+							if (string.Equals (ancestorDirectory, intermediate, StringComparison.OrdinalIgnoreCase))
 								break;
 							ancestorDirectory = Path.GetDirectoryName (ancestorDirectory)!;
 						}
@@ -398,7 +398,7 @@ namespace Xamarin.MacDev.Tasks {
 						while (true) {
 							if (!outputDirectoryOwners.ContainsKey (ancestorDirectory))
 								outputDirectoryOwners.Add (ancestorDirectory, item.Source);
-							if (string.Equals (ancestorDirectory, item.Output, StringComparison.OrdinalIgnoreCase))
+							if (string.Equals (ancestorDirectory, intermediate, StringComparison.OrdinalIgnoreCase))
 								break;
 							ancestorDirectory = Path.GetDirectoryName (ancestorDirectory)!;
 						}

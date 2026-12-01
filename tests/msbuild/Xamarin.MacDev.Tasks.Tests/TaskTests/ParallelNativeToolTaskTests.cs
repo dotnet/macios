@@ -901,6 +901,54 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (File.ReadAllText (externalFile), Is.EqualTo ("preserve"), "external symlink target was not modified");
 		}
 
+		[TestCase (true)]
+		[TestCase (false)]
+		[NonParallelizable]
+		public void CompileSceneKitAssetsRejectsNestedCatalogBelowDirectorySymlink (bool outerCatalogFirst)
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires a Unix shell.");
+				return;
+			}
+
+			var directory = Cache.CreateTemporaryDirectory ();
+			var task = CreateTask<CompileSceneKitAssets> ();
+			task.CopySceneKitAssetsPath = CreateSceneKitCopyTool (directory, Path.Combine (directory, "events"));
+			task.AppBundleName = "Test.app";
+			task.IntermediateOutputPath = Path.Combine (directory, "obj");
+			task.MaxDegreeOfParallelism = "1";
+			task.ProjectDir = directory;
+			task.ResourcePrefix = "";
+			task.SdkPlatform = "iPhoneSimulator";
+			task.SdkRoot = directory;
+			task.SdkVersion = "18.0";
+			task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
+
+			var externalDirectory = Path.Combine (directory, "external");
+			Directory.CreateDirectory (externalDirectory);
+			var outerCatalog = Path.Combine (directory, "outer.scnassets");
+			Directory.CreateDirectory (outerCatalog);
+			var outerScene = Path.Combine (outerCatalog, "outer.scn");
+			File.WriteAllText (outerScene, "outer");
+			Directory.CreateSymbolicLink (Path.Combine (outerCatalog, "link"), externalDirectory);
+			var innerCatalog = Path.Combine (directory, "inner.scnassets");
+			Directory.CreateDirectory (innerCatalog);
+			var innerScene = Path.Combine (innerCatalog, "inner.scn");
+			File.WriteAllText (innerScene, "inner");
+
+			var outerItem = new TaskItem (outerScene);
+			outerItem.SetMetadata ("LogicalName", "outer.scnassets/outer.scn");
+			var innerItem = new TaskItem (innerScene);
+			innerItem.SetMetadata ("LogicalName", "outer.scnassets/link/inner.scnassets/inner.scn");
+			task.SceneKitAssets = outerCatalogFirst ? [outerItem, innerItem] : [innerItem, outerItem];
+
+			Assert.That (task.Execute (), Is.False, "nested catalog below a directory symlink is rejected");
+			Assert.That (Engine.Logger.ErrorEvents, Has.Count.EqualTo (1), "one path collision error");
+			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain ("both map to output path"), "error explains the collision");
+			Assert.That (Directory.EnumerateFileSystemEntries (externalDirectory), Is.Empty, "nothing was written through the symlink");
+			Assert.That (Directory.Exists (Path.Combine (task.IntermediateOutputPath, "copySceneKitAssets", task.AppBundleName, "outer.scnassets")), Is.False, "conflicting catalogs were not published");
+		}
+
 		[Test]
 		[NonParallelizable]
 		public void CompileSceneKitAssetsAcceptsRelativeSymlinksWhoseTargetIsOutsideStagingDirectory ()

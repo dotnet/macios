@@ -164,6 +164,17 @@ namespace MonoTouchFixtures.CoreMidi {
 		}
 
 		[Test]
+		public void DisposedTest ()
+		{
+			var obj = new MidiEventList (MidiProtocolId.Protocol_1_0);
+			obj.Dispose ();
+			Assert.Throws<ObjectDisposedException> (() => obj.Add (0, new uint [] { 1 }), "Add");
+			Assert.Throws<ObjectDisposedException> (() => _ = obj.PacketCount, "PacketCount");
+			Assert.Throws<ObjectDisposedException> (() => obj.Iterate ((in MidiEventPacket packet) => { }), "Iterate");
+			Assert.Throws<ObjectDisposedException> (() => obj.ForEachEvent ((ulong timeStamp, MidiUniversalMessage message) => { }), "ForEachEvent");
+		}
+
+		[Test]
 		public void ForEachEventTest_Null ()
 		{
 			using var obj = new MidiEventList (MidiProtocolId.Protocol_1_0);

@@ -46,11 +46,19 @@ namespace CoreMidi {
 
 		static readonly int MinimumSize = Marshal.SizeOf<MIDIEventList> ();
 
+		unsafe MIDIEventList* DataPointer {
+			get {
+				if (midiDataPointer is null)
+					throw new ObjectDisposedException (nameof (MidiEventList));
+				return midiDataPointer;
+			}
+		}
+
 		/// <summary>The <see cref="MidiProtocolId" /> protocol for the packets in this list of packets.</summary>
 		/// <returns>The <see cref="MidiProtocolId" /> protocol for the packets in this list of packets.</returns>
 		public unsafe MidiProtocolId Protocol {
 			get {
-				return midiDataPointer->protocol;
+				return DataPointer->protocol;
 			}
 		}
 
@@ -58,7 +66,7 @@ namespace CoreMidi {
 		/// <returns>The number of packets in this list.</returns>
 		public unsafe uint PacketCount {
 			get {
-				return midiDataPointer->numPackets;
+				return DataPointer->numPackets;
 			}
 		}
 
@@ -118,11 +126,10 @@ namespace CoreMidi {
 
 		void Dispose (bool disposing)
 		{
-			if (owns) {
-				unsafe {
+			unsafe {
+				if (owns)
 					Marshal.FreeHGlobal ((IntPtr) midiDataPointer);
-					midiDataPointer = null;
-				}
+				midiDataPointer = null;
 			}
 		}
 
@@ -142,7 +149,7 @@ namespace CoreMidi {
 		[SupportedOSPlatform ("maccatalyst")]
 		public unsafe int /* OSStatus */ Send (MidiPort port, MidiEndpoint destination)
 		{
-			var rv = MIDISendEventList (port.Handle, destination.Handle, midiDataPointer);
+			var rv = MIDISendEventList (port.Handle, destination.Handle, DataPointer);
 			GC.KeepAlive (this);
 			GC.KeepAlive (port);
 			GC.KeepAlive (destination);
@@ -158,7 +165,7 @@ namespace CoreMidi {
 		[SupportedOSPlatform ("maccatalyst")]
 		public unsafe int /* OSStatus */ Receive (MidiEndpoint source)
 		{
-			var rv = MIDIReceivedEventList (source.Handle, midiDataPointer);
+			var rv = MIDIReceivedEventList (source.Handle, DataPointer);
 			GC.KeepAlive (this);
 			GC.KeepAlive (source);
 			return rv;
@@ -180,7 +187,7 @@ namespace CoreMidi {
 				return false;
 
 			fixed (uint* wordsPtr = words) {
-				var rv = MIDIEventListAdd (midiDataPointer, (ulong) midiDataSize, currentPacket, time, (ulong) words.Length, wordsPtr);
+				var rv = MIDIEventListAdd (DataPointer, (ulong) midiDataSize, currentPacket, time, (ulong) words.Length, wordsPtr);
 				if (rv is not null) {
 					currentPacket = rv;
 					return true;
@@ -234,7 +241,7 @@ namespace CoreMidi {
 				yield break;
 
 			unsafe {
-				MidiEventPacket* packet = &midiDataPointer->packet;
+				MidiEventPacket* packet = &DataPointer->packet;
 				packetToYield = CopyPacket (packet);
 				packetPtr = (IntPtr) packet;
 			}
@@ -284,7 +291,7 @@ namespace CoreMidi {
 			if (packetCount == 0)
 				return;
 
-			MidiEventPacket* packet = &midiDataPointer->packet;
+			MidiEventPacket* packet = &DataPointer->packet;
 			for (var i = 0; i < packetCount; i++) {
 				uint* wordPointer = &packet->word_00;
 				var nextPacket = (MidiEventPacket*) (wordPointer + packet->WordCount);
@@ -307,7 +314,7 @@ namespace CoreMidi {
 
 			var gch = GCHandle.Alloc (visitor);
 			try {
-				MIDIEventListForEachEvent (midiDataPointer, &TrampolineForEachEvent, (void*) GCHandle.ToIntPtr (gch));
+				MIDIEventListForEachEvent (DataPointer, &TrampolineForEachEvent, (void*) GCHandle.ToIntPtr (gch));
 				GC.KeepAlive (this);
 			} finally {
 				gch.Free ();

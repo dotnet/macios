@@ -68,32 +68,38 @@ namespace MonoTouchFixtures.CoreMidi {
 							Assert.That (ref2, Is.EqualTo (IntPtr.Zero), "GetRefCons A 2");
 						}
 
-						ref1 = unchecked((IntPtr) 0xfee1600d);
-						ref2 = 0x42f00f00;
-						var setB = ep.SetRefCons (ref1, ref2);
-						Assert.That (setB, Is.EqualTo (MidiError.Ok).Or.EqualTo (ParamErr), "SetRefCons B");
+						try {
+							var testRef1 = unchecked((IntPtr) 0xfee1600d);
+							var testRef2 = (IntPtr) 0x42f00f00;
+							var setB = ep.SetRefCons (testRef1, testRef2);
+							Assert.That (setB, Is.EqualTo (MidiError.Ok).Or.EqualTo (ParamErr), "SetRefCons B");
 
-						var getC = ep.GetRefCons (out var ref1C, out var ref2C);
-						Assert.That (getC, Is.EqualTo (MidiError.Ok).Or.EqualTo (ParamErr), "GetRefCons C");
-						if (setB == MidiError.Ok && getC == MidiError.Ok) {
-							Assert.That (ref1C, Is.EqualTo (ref1), "GetRefCons C 1");
-							Assert.That (ref2C, Is.EqualTo (ref2), "GetRefCons C 2");
-						} else if (getC == ParamErr) {
-							Assert.That (ref1C, Is.EqualTo (IntPtr.Zero), "GetRefCons C 1");
-							Assert.That (ref2C, Is.EqualTo (IntPtr.Zero), "GetRefCons C 2");
-						}
+							var getC = ep.GetRefCons (out var ref1C, out var ref2C);
+							Assert.That (getC, Is.EqualTo (MidiError.Ok).Or.EqualTo (ParamErr), "GetRefCons C");
+							if (setB == MidiError.Ok && getC == MidiError.Ok) {
+								Assert.That (ref1C, Is.EqualTo (testRef1), "GetRefCons C 1");
+								Assert.That (ref2C, Is.EqualTo (testRef2), "GetRefCons C 2");
+							} else if (getC == ParamErr) {
+								Assert.That (ref1C, Is.EqualTo (IntPtr.Zero), "GetRefCons C 1");
+								Assert.That (ref2C, Is.EqualTo (IntPtr.Zero), "GetRefCons C 2");
+							}
 
-						var setD = ep.SetRefCons (IntPtr.Zero, IntPtr.Zero);
-						Assert.That (setD, Is.EqualTo (MidiError.Ok).Or.EqualTo (ParamErr), "SetRefCons D");
+							var setD = ep.SetRefCons (IntPtr.Zero, IntPtr.Zero);
+							Assert.That (setD, Is.EqualTo (MidiError.Ok).Or.EqualTo (ParamErr), "SetRefCons D");
 
-						var getE = ep.GetRefCons (out var ref1E, out var ref2E);
-						Assert.That (getE, Is.EqualTo (MidiError.Ok).Or.EqualTo (ParamErr), "GetRefCons E");
-						if (setD == MidiError.Ok && getE == MidiError.Ok) {
-							Assert.That (ref1E, Is.EqualTo (IntPtr.Zero), "GetRefCons E 1");
-							Assert.That (ref2E, Is.EqualTo (IntPtr.Zero), "GetRefCons E 2");
-						} else if (getE == ParamErr) {
-							Assert.That (ref1E, Is.EqualTo (IntPtr.Zero), "GetRefCons E 1");
-							Assert.That (ref2E, Is.EqualTo (IntPtr.Zero), "GetRefCons E 2");
+							var getE = ep.GetRefCons (out var ref1E, out var ref2E);
+							Assert.That (getE, Is.EqualTo (MidiError.Ok).Or.EqualTo (ParamErr), "GetRefCons E");
+							if (setD == MidiError.Ok && getE == MidiError.Ok) {
+								Assert.That (ref1E, Is.EqualTo (IntPtr.Zero), "GetRefCons E 1");
+								Assert.That (ref2E, Is.EqualTo (IntPtr.Zero), "GetRefCons E 2");
+							} else if (getE == ParamErr) {
+								Assert.That (ref1E, Is.EqualTo (IntPtr.Zero), "GetRefCons E 1");
+								Assert.That (ref2E, Is.EqualTo (IntPtr.Zero), "GetRefCons E 2");
+							}
+						} finally {
+							// Restore the endpoint's original refcons.
+							if (getA == MidiError.Ok)
+								ep.SetRefCons (ref1, ref2);
 						}
 
 						anyChecks = true;

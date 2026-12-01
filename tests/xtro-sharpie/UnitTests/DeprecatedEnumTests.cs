@@ -148,6 +148,41 @@ public class DeprecatedEnumTests {
 		Assert.That (messages, Is.EqualTo (expected ? new [] { Missing } : []));
 	}
 
+	[TestCase (Platforms.iOS, false)]
+	[TestCase (Platforms.tvOS, false)]
+	[TestCase (Platforms.MacCatalyst, false)]
+	[TestCase (Platforms.macOS, false)]
+	[TestCase (Platforms.iOS, true)]
+	[TestCase (Platforms.tvOS, true)]
+	[TestCase (Platforms.MacCatalyst, true)]
+	[TestCase (Platforms.macOS, true)]
+	public void AnyAppleOSDeprecation (Platforms platform, bool explicitPlatform)
+	{
+		var nativePlatform = platform.AsPlatformAttributeString ();
+		var specific = explicitPlatform ? $"__attribute__((availability({nativePlatform}, introduced=14.0, deprecated=26.0)))" : "";
+		var messages = Check ($"enum __attribute__((availability(anyAppleOS, introduced=14.0, deprecated=27.0))) {specific} NativeEnum {{ Value }};", platform,
+			(_, type) => {
+				if (!explicitPlatform)
+					return;
+				var module = type.Module;
+				var constructor = new MethodReference (".ctor", module.TypeSystem.Void, new TypeReference ("ObjCRuntime", "DeprecatedAttribute", module, module)) { HasThis = true };
+				var attribute = new CustomAttribute (constructor);
+				foreach (var value in new object [] { (byte) Helpers.GetPlatformManagedValue (platform), 27, 0, (byte) 0, "" }) {
+					var argumentType = value is byte ? module.TypeSystem.Byte : value is int ? module.TypeSystem.Int32 : module.TypeSystem.String;
+					constructor.Parameters.Add (new ParameterDefinition (argumentType));
+					attribute.ConstructorArguments.Add (new CustomAttributeArgument (argumentType, value));
+				}
+				type.CustomAttributes.Add (attribute);
+				AddAttribute (type, "ObsoletedOSPlatformAttribute", nativePlatform + "27.0");
+			}, unit => {
+				var decl = unit.Decls.OfType<EnumDecl> ().Single ();
+				Assert.That (decl.Attrs.GetAvailabilityAttributes ().Any (v => v.AvailabilityAttributePlatformIdentifierName == "anyAppleOS"), Is.True, "Mixed-case native identifier");
+			});
+		Assert.That (messages, Is.EqualTo (explicitPlatform
+			? new [] { "!deprecated-attribute-wrong! NativeEnum has 27.0 not 26.0 on [Deprecated] attribute" }
+			: new [] { Missing }));
+	}
+
 	[TestCase ("maccatalyst", Platforms.MacCatalyst)]
 	[TestCase ("tvos", Platforms.tvOS)]
 	public void ExplicitIntroductionPreventsInheritance (string nativePlatform, Platforms platform)

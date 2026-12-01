@@ -13,34 +13,51 @@ using NSImage = Foundation.NSObject;
 
 namespace QuickLookThumbnailing {
 
+	/// <summary>Enumerates the errors that can occur when generating thumbnails.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	[ErrorDomain ("QLThumbnailErrorDomain")]
 	enum QLThumbnailError : long {
+		/// <summary>The thumbnail could not be generated.</summary>
 		GenerationFailed,
+		/// <summary>The thumbnail could not be saved to the requested URL.</summary>
 		SavingToUrlFailed,
+		/// <summary>No cached thumbnail is available.</summary>
 		NoCachedThumbnail,
+		/// <summary>No thumbnail is available in the cloud.</summary>
 		NoCloudThumbnail,
+		/// <summary>The thumbnail request is invalid.</summary>
 		RequestInvalid,
+		/// <summary>The thumbnail request was cancelled.</summary>
 		RequestCancelled,
 	}
 
+	/// <summary>Enumerates the kinds of thumbnail representation that a request can ask for.</summary>
 	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	enum QLThumbnailGenerationRequestRepresentationTypes : ulong {
+		/// <summary>No representation is requested.</summary>
 		None = 0,
+		/// <summary>Request an icon that represents the file type. Its size may not match the requested size.</summary>
 		Icon = 1,
+		/// <summary>Request a thumbnail that may come from a cache or from a quick, low quality generation. Its size may not match the requested size.</summary>
 		LowQualityThumbnail = 1 << 1,
+		/// <summary>Request a thumbnail that satisfies the parameters of the request.</summary>
 		Thumbnail = 1 << 2,
+		/// <summary>Request all representation types.</summary>
 		All = UInt64.MaxValue,
 	}
 
+	/// <summary>Enumerates the kinds of thumbnail representation.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum QLThumbnailRepresentationType : long {
+		/// <summary>An icon for the file type, provided by the system. It may not satisfy the parameters of the request.</summary>
 		Icon = 0,
+		/// <summary>A thumbnail from a cache or from a low quality generation. It may not satisfy the parameters of the request.</summary>
 		LowQualityThumbnail = 1,
+		/// <summary>The final thumbnail, which satisfies the parameters of the request.</summary>
 		Thumbnail = 2,
 	}
 

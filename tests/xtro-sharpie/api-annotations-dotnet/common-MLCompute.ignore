@@ -9,6 +9,7 @@
 !deprecated-attribute-missing! MLCGradientClippingType missing a [Deprecated] attribute
 !deprecated-attribute-missing! MLCGraphCompilationOptions missing a [Deprecated] attribute
 !deprecated-attribute-missing! MLCLossType missing a [Deprecated] attribute
+!deprecated-attribute-missing! MLCLstmResultMode missing a [Deprecated] attribute
 !deprecated-attribute-missing! MLCPaddingPolicy missing a [Deprecated] attribute
 !deprecated-attribute-missing! MLCPaddingType missing a [Deprecated] attribute
 !deprecated-attribute-missing! MLCPoolingType missing a [Deprecated] attribute

@@ -802,16 +802,15 @@ namespace Xamarin.Tests {
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", false, true, false, null)]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", false, false, true, null)]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", true, false, true, null)]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", false, false, false, "maccatalyst-arm64")]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", false, true, false, "maccatalyst-arm64")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", false, false, false, "maccatalyst-arm64")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", false, true, false, "maccatalyst-arm64")]
 		public void AppExtensionR2RFrameworkPostProcessingWithMultipleRuntimeIdentifiers (ApplePlatform platform, string runtimeIdentifiers, bool extensionOptsOutOfPostProcessing, bool appOptsOutOfPostProcessing, bool nestedExtension, string? extensionRuntimeIdentifier)
 		{
 			const string configuration = "Release";
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
 
-			var projectPath = GetProjectPath ("ExtensionConsumer", platform: platform);
-			var appPath = GetAppPath (projectPath, platform, "", configuration);
+			var projectPath = GetProjectPath ("ExtensionConsumer", runtimeIdentifiers, platform, out var appPath, configuration: configuration);
 			var extensionProjectPath = GetProjectPath ("ExtensionProject", platform: platform);
 			var nestedExtensionProjectPath = GetProjectPath ("ExtensionProjectWithFrameworks", platform: platform);
 			if (nestedExtension)
@@ -819,8 +818,6 @@ namespace Xamarin.Tests {
 			Clean (extensionProjectPath);
 			Clean (projectPath);
 			var properties = GetDefaultProperties (runtimeIdentifiers);
-			properties.Remove ("RuntimeIdentifier");
-			properties ["RuntimeIdentifiers"] = runtimeIdentifiers;
 			properties ["Configuration"] = configuration;
 			properties ["EnableCodeSigning"] = "false";
 			properties ["UseMonoRuntime"] = "false";

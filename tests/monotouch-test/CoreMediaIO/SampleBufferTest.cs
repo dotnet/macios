@@ -100,16 +100,40 @@ namespace MonoTouchFixtures.CoreMediaIO {
 		[Test]
 		public void CopyAttachments ()
 		{
-			Assert.That (CMIOSampleBuffer.CreateNoDataMarker (CMIOSampleBufferNoDataEvent.NoMedia, null, 1, 0, out var source), Is.Zero, "Source");
+			using var format = CMFormatDescription.Create (CMMediaType.ClosedCaption, (uint) CMClosedCaptionFormatType.CEA608, out var formatError);
+			Assert.That (formatError, Is.EqualTo (CMFormatDescriptionError.None), "Format");
+			if (format is null)
+				throw new AssertionException ("No format description returned.");
+			var timing = new CMSampleTimingInfo {
+				Duration = new CMTime (1, 30),
+				PresentationTimeStamp = CMTime.Zero,
+				DecodeTimeStamp = CMTime.Invalid,
+			};
+			Assert.That (CMIOSampleBuffer.Create (null, format, 1, [timing], [], 1, 0, out var source), Is.Zero, "Source");
 			if (source is null)
 				throw new AssertionException ("No source buffer returned.");
 			using (source) {
-				Assert.That (CMIOSampleBuffer.CreateNoDataMarker (CMIOSampleBufferNoDataEvent.NoMedia, null, 2, 0, out var destination), Is.Zero, "Destination");
+				const string attachmentKey = "CoreMediaIO.CopyAttachments";
+				using var attachmentValue = new NSString ("source attachment");
+				source.SetAttachment (attachmentKey, attachmentValue, CMAttachmentMode.ShouldPropagate);
+				var sourceAttachments = source.GetSampleAttachments (true);
+				Assert.That (sourceAttachments, Has.Length.EqualTo (1), "Source sample attachments");
+				var sourceAttachment = sourceAttachments [0];
+				if (sourceAttachment is null)
+					throw new AssertionException ("No source sample attachment returned.");
+				sourceAttachment.NotSync = true;
+				Assert.That (CMIOSampleBuffer.Create (null, format, 1, [timing], [], 2, 0, out var destination), Is.Zero, "Destination");
 				if (destination is null)
 					throw new AssertionException ("No destination buffer returned.");
 				using (destination) {
 					Assert.That (CMIOSampleBuffer.CopyNonRequiredAttachments (source, destination, CMAttachmentMode.ShouldPropagate), Is.Zero, "Copy buffer attachments");
+					using var copiedValue = destination.GetAttachment<NSString> (attachmentKey, out var mode);
+					Assert.That (copiedValue?.ToString (), Is.EqualTo (attachmentValue.ToString ()), "Copied buffer attachment");
+					Assert.That (mode, Is.EqualTo (CMAttachmentMode.ShouldPropagate), "Copied attachment mode");
 					Assert.That (CMIOSampleBuffer.CopySampleAttachments (source, destination), Is.Zero, "Copy sample attachments");
+					var destinationAttachments = destination.GetSampleAttachments (false);
+					Assert.That (destinationAttachments, Has.Length.EqualTo (1), "Destination sample attachments");
+					Assert.That (destinationAttachments [0]?.NotSync, Is.True, "Copied sample attachment");
 					Assert.That (CMIOSampleBuffer.GetSequenceNumber (destination), Is.EqualTo (2), "Required sequence preserved");
 				}
 			}

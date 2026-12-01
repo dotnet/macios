@@ -95,10 +95,11 @@ namespace Xamarin.MacDev.Tasks {
 			ExecuteTask (task, 1);
 		}
 
-		[Test]
-		public void ManifestCannotRedirectOutput ()
+		[TestCase ("/tmp/macios-manifest-escape.stamp")]
+		[TestCase ("../../escape.stamp")]
+		public void ManifestCannotRedirectOutput (string stampFile)
 		{
-			var task = CreateManifestTask ("libtest.dylib", @"<BindingAssembly>
+			var task = CreateManifestTask ("libtest.dylib", $@"<BindingAssembly>
 	<NativeReference Name=""libtest.dylib"">
 		<LinkerFlags>-lz</LinkerFlags>
 		<PublishFolderType>RootDirectory</PublishFolderType>
@@ -107,6 +108,7 @@ namespace Xamarin.MacDev.Tasks {
 		<Link>../../escape</Link>
 		<DestinationSubDirectory>../../escape</DestinationSubDirectory>
 		<Identity>evil</Identity>
+		<StampFile>{stampFile}</StampFile>
 	</NativeReference>
 </BindingAssembly>", out var manifest);
 			ExecuteTask (task);
@@ -116,9 +118,9 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (native.GetMetadata ("PublishFolderType"), Is.EqualTo ("DynamicLibrary"), "PublishFolderType");
 			Assert.That (native.GetMetadata ("RelativePath"), Is.EqualTo (Path.Combine ("MonoBundle", "libtest.dylib")), "RelativePath");
 			Assert.That (native.GetMetadata ("Identity"), Is.EqualTo (native.ItemSpec), "Identity");
-			foreach (var metadata in new [] { "TargetPath", "Link", "DestinationSubDirectory" })
+			foreach (var metadata in new [] { "TargetPath", "Link", "DestinationSubDirectory", "StampFile" })
 				Assert.That (native.GetMetadata (metadata), Is.Empty, metadata);
-			Assert.That (Engine.Logger.WarningsEvents.Count, Is.EqualTo (6), "warnings");
+			Assert.That (Engine.Logger.WarningsEvents.Count, Is.EqualTo (7), "warnings");
 		}
 
 		[Test]

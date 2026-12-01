@@ -339,6 +339,7 @@ namespace Xamarin.MacDev.Tasks {
 			"PublishFolderType",
 			"TargetDirectory",
 			"SourceDirectory",
+			"StampFile",
 			"TargetPath",
 			"Link",
 			"DestinationSubDirectory",

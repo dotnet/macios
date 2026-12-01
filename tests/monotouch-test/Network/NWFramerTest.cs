@@ -64,6 +64,7 @@ namespace MonoTouchFixtures.Network {
 			var output = new TaskCompletionSource<(bool HasMessage, nuint Length, bool Complete)> (TaskCreationOptions.RunContinuationsAsynchronously);
 			var cancelled = new TaskCompletionSource<bool> (TaskCreationOptions.RunContinuationsAsynchronously);
 			using var definition = NWProtocolDefinition.CreateFramerDefinition ("OutputHandler", NWFramerCreateFlags.Default, framer => {
+				framer.InputHandler = inputFramer => 0;
 				framer.OutputHandler = (outputFramer, message, length, isComplete) => {
 					output.TrySetResult ((message is not null, length, isComplete));
 				};

@@ -163,6 +163,12 @@ namespace Xamarin.Tests {
 		[TestCase (ApplePlatform.TVOS, "tvos-arm64", "Release", null, null, "trimmable-static")]
 		[TestCase (ApplePlatform.iOS, "ios-arm64", "Debug", null, "false", "trimmable-static")]
 		[TestCase (ApplePlatform.iOS, "ios-arm64", "Release", null, "true", "partial-static")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", "Debug", null, null, "partial-static")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", "Release", null, null, "trimmable-static")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", "Debug", null, "false", "trimmable-static")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", "Release", null, "true", "partial-static")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "Debug", null, null, "partial-static")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "Release", null, null, "trimmable-static")]
 		public void DefaultCoreCLRRegistrar (ApplePlatform platform, string runtimeIdentifiers, string configuration, string? linkMode, string? debug, string expectedRegistrar)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (platform);
@@ -174,9 +180,9 @@ namespace Xamarin.Tests {
 			var properties = GetDefaultProperties (runtimeIdentifiers);
 			properties ["Configuration"] = configuration;
 			if (linkMode is not null)
-				properties ["MtouchLink"] = linkMode;
+				properties [platform == ApplePlatform.MacOSX ? "LinkMode" : "MtouchLink"] = linkMode;
 			if (debug is not null)
-				properties ["MtouchDebug"] = debug;
+				properties [platform == ApplePlatform.MacOSX ? "MmpDebug" : "MtouchDebug"] = debug;
 			properties ["UseMonoRuntime"] = "false";
 
 			var result = DotNet.AssertBuild (projectPath, properties, environmentVariables: EnablePropertyTracking);

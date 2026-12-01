@@ -35,38 +35,68 @@ namespace CoreMedia {
 		{
 			if (element == IntPtr.Zero)
 				throw new ArgumentException ("The queue element must not be null.", nameof (element));
-			return CMSimpleQueueEnqueue (GetCheckedHandle (), element);
+			var result = CMSimpleQueueEnqueue (GetCheckedHandle (), element);
+			GC.KeepAlive (this);
+			return result;
 		}
 
 		[DllImport (Constants.CoreMediaLibrary)]
 		static extern IntPtr CMSimpleQueueDequeue (IntPtr queue);
 
 		/// <summary>Removes and returns the head pointer, or zero if the queue is empty.</summary>
-		public IntPtr Dequeue () => CMSimpleQueueDequeue (GetCheckedHandle ());
+		public IntPtr Dequeue ()
+		{
+			var result = CMSimpleQueueDequeue (GetCheckedHandle ());
+			GC.KeepAlive (this);
+			return result;
+		}
 
 		[DllImport (Constants.CoreMediaLibrary)]
 		static extern IntPtr CMSimpleQueueGetHead (IntPtr queue);
 
 		/// <summary>Gets the head pointer without removing it, or zero if the queue is empty.</summary>
-		public IntPtr Head => CMSimpleQueueGetHead (GetCheckedHandle ());
+		public IntPtr Head {
+			get {
+				var result = CMSimpleQueueGetHead (GetCheckedHandle ());
+				GC.KeepAlive (this);
+				return result;
+			}
+		}
 
 		[DllImport (Constants.CoreMediaLibrary)]
 		static extern int CMSimpleQueueReset (IntPtr queue);
 
 		/// <summary>Empties the queue without releasing its elements, returning an OSStatus error code or zero on success. Reader and writer access must be suspended during this call.</summary>
-		public int Reset () => CMSimpleQueueReset (GetCheckedHandle ());
+		public int Reset ()
+		{
+			var result = CMSimpleQueueReset (GetCheckedHandle ());
+			GC.KeepAlive (this);
+			return result;
+		}
 
 		[DllImport (Constants.CoreMediaLibrary)]
 		static extern int CMSimpleQueueGetCapacity (IntPtr queue);
 
 		/// <summary>Gets the maximum number of elements the queue can hold.</summary>
-		public int Capacity => CMSimpleQueueGetCapacity (GetCheckedHandle ());
+		public int Capacity {
+			get {
+				var result = CMSimpleQueueGetCapacity (GetCheckedHandle ());
+				GC.KeepAlive (this);
+				return result;
+			}
+		}
 
 		[DllImport (Constants.CoreMediaLibrary)]
 		static extern int CMSimpleQueueGetCount (IntPtr queue);
 
 		/// <summary>Gets the number of elements currently in the queue.</summary>
-		public int Count => CMSimpleQueueGetCount (GetCheckedHandle ());
+		public int Count {
+			get {
+				var result = CMSimpleQueueGetCount (GetCheckedHandle ());
+				GC.KeepAlive (this);
+				return result;
+			}
+		}
 
 		[DllImport (Constants.CoreMediaLibrary)]
 		static extern nint CMSimpleQueueGetTypeID ();

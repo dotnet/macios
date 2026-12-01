@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 
@@ -9,6 +10,7 @@ using Microsoft.Build.Utilities;
 
 using Xamarin.Localization.MSBuild;
 using Xamarin.Messaging.Build.Client;
+using Xamarin.Utils;
 
 #nullable enable
 
@@ -27,6 +29,8 @@ namespace Xamarin.MacDev.Tasks {
 
 		[Required]
 		public bool IncludeDirectories { get; set; }
+
+		public bool IncludeUnixFileMode { get; set; }
 
 		// If the input directory should be copied from Windows to the Mac in
 		// a remote build.
@@ -78,6 +82,8 @@ namespace Xamarin.MacDev.Tasks {
 					item.CopyMetadataTo (newItem);
 					newItem.SetMetadata ("RecursiveDir", recursiveDir);
 					newItem.SetMetadata ("OriginalItemSpec", item.ItemSpec);
+					if (IncludeUnixFileMode)
+						newItem.SetMetadata ("UnixFileMode", PathUtils.GetFileMode (entry).ToString (CultureInfo.InvariantCulture));
 					entries.Add (newItem);
 				}
 			}

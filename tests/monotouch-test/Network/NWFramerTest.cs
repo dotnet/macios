@@ -56,8 +56,9 @@ namespace MonoTouchFixtures.Network {
 			}
 		}
 
-		[Test]
-		public void OutputHandler ()
+		[TestCase (true)]
+		[TestCase (false)]
+		public void OutputHandler (bool hasMessage)
 		{
 			TestRuntime.AssertXcodeVersion (11, 0);
 
@@ -79,10 +80,14 @@ namespace MonoTouchFixtures.Network {
 			connection.SetQueue (DispatchQueue.DefaultGlobalQueue);
 			connection.SetStateChangeHandler ((state, error) => {
 				if (state == NWConnectionState.Ready) {
-					using var message = NWFramerMessage.Create (definition);
-					using var context = new NWContentContext ("OutputHandler");
-					context.SetMetadata (message);
-					connection.Send (new byte [] { 1, 2, 3 }, context, true, sendError => { });
+					if (hasMessage) {
+						using var message = NWFramerMessage.Create (definition);
+						using var context = new NWContentContext ("OutputHandler");
+						context.SetMetadata (message);
+						connection.Send (new byte [] { 1, 2, 3 }, context, true, sendError => { });
+					} else {
+						connection.Send (new byte [] { 1, 2, 3 }, NWContentContext.DefaultMessage, true, sendError => { });
+					}
 				} else if (state == NWConnectionState.Cancelled)
 					cancelled.TrySetResult (true);
 				else if (state == NWConnectionState.Failed)
@@ -92,7 +97,7 @@ namespace MonoTouchFixtures.Network {
 
 			try {
 				Assert.That (output.Task.Wait (TimeSpan.FromSeconds (10)), Is.True, "Output timed out");
-				Assert.That (output.Task.Result.HasMessage, Is.True, "Message");
+				Assert.That (output.Task.Result.HasMessage, Is.EqualTo (hasMessage), "Message");
 				Assert.That (output.Task.Result.Length, Is.EqualTo ((nuint) 3), "Length");
 				Assert.That (output.Task.Result.Complete, Is.True, "Complete");
 			} finally {

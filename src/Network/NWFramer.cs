@@ -127,16 +127,16 @@ namespace Network {
 		[UnmanagedCallersOnly]
 		static void TrampolineOutputHandler (IntPtr block, OS_nw_framer framer, OS_nw_protocol_metadata message, nuint message_length, byte is_complete)
 		{
-			var del = BlockLiteral.GetTarget<Action<NWFramer, NWFramerMessage, nuint, bool>> (block);
+			var del = BlockLiteral.GetTarget<Action<NWFramer, NWFramerMessage?, nuint, bool>> (block);
 			if (del is not null) {
 				var nwFramer = new NWFramer (framer, owns: true);
-				var nwProtocolMetadata = new NWFramerMessage (message, owns: true);
+				var nwProtocolMetadata = message == IntPtr.Zero ? null : new NWFramerMessage (message, owns: true);
 				del (nwFramer, nwProtocolMetadata, message_length, is_complete != 0);
 			}
 		}
 
 		[BindingImpl (BindingImplOptions.Optimizable)]
-		public Action<NWFramer, NWFramerMessage, nuint, bool> OutputHandler {
+		public Action<NWFramer, NWFramerMessage?, nuint, bool> OutputHandler {
 			set {
 				unsafe {
 					if (value is null) {

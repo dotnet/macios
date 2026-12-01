@@ -30,6 +30,7 @@ namespace GeneratorTests {
 				("ProtocolCollection", "Foundation.NSString"),
 				("ProtocolElementCollection", "Foundation.INSCopying"),
 				("TypedDerivedCollection", "Foundation.NSString"),
+				("TypedConstructedCollection", "Foundation.NSString"),
 				("ExternalMaterialCollection", "ModelIO.MDLMaterialProperty"),
 			}) {
 				var type = module.GetType ("FastEnumeration", name);
@@ -42,6 +43,8 @@ namespace GeneratorTests {
 			Assert.That (derived.Methods.Any (v => v.Name == "GetEnumerator"), Is.False, "Use inherited enumerator");
 			var repeated = module.GetType ("FastEnumeration", "RepeatedStringCollection");
 			Assert.That (repeated.Methods.Any (v => v.Name == "GetEnumerator"), Is.False, "Repeated attribute uses inherited enumerator");
+			var constructed = module.GetType ("FastEnumeration", "ConstructedStringCollection");
+			Assert.That (constructed.Methods.Any (v => v.Name == "GetEnumerator"), Is.False, "Constructed base uses inherited enumerator");
 			var protocol = module.GetType ("FastEnumeration", "IStringCollectionProtocol");
 			Assert.That (protocol.Interfaces.Select (v => v.InterfaceType.FullName), Does.Contain ("System.Collections.Generic.IEnumerable`1<Foundation.NSString>"), "Protocol interface");
 			Assert.That (protocol.Methods.Count (v => v.Name.EndsWith ("GetEnumerator") && v.HasBody), Is.EqualTo (2), "Default implementations");

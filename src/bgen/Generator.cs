@@ -5112,10 +5112,11 @@ public partial class Generator : IMemberGatherer {
 			return null;
 
 		if (attribute.GenericParameterName is not null) {
-			var parameter = type.GetGenericArguments ().FirstOrDefault (v => v.Name == attribute.GenericParameterName);
+			var definition = type.IsGenericType ? type.GetGenericTypeDefinition () : type;
+			var parameter = definition.GetGenericArguments ().FirstOrDefault (v => v.Name == attribute.GenericParameterName);
 			if (parameter is null)
 				throw new BindingException (1130, true, type.FullName, attribute.GenericParameterName);
-			return TypeManager.FormatType (type, parameter);
+			return TypeManager.FormatType (type, type.GetGenericArguments () [parameter.GenericParameterPosition]);
 		}
 
 		var elementType = attribute.ElementType ?? TypeCache.NSObject;

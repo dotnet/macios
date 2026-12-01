@@ -36,6 +36,16 @@ namespace FastEnumeration {
 	interface GenericCollection<T> where T : NSObject {
 	}
 
+	[BaseType (typeof (GenericCollection<NSString>))]
+	[NSFastEnumeration (typeof (NSString))]
+	interface ConstructedStringCollection {
+	}
+
+	[BaseType (typeof (GenericCollection<NSObject>))]
+	[NSFastEnumeration (typeof (NSString))]
+	interface TypedConstructedCollection {
+	}
+
 	[BaseType (typeof (NSObject))]
 	[NSFastEnumeration ("TKey")]
 	interface GenericKeyCollection<TKey, TElement>

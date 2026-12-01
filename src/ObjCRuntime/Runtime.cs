@@ -513,6 +513,8 @@ namespace ObjCRuntime {
 		{
 			if (GetGCHandleTarget (type) is not Type enumType)
 				throw new ArgumentException ("Expected an enum type handle.", nameof (type));
+			if (enumType.IsByRef)
+				enumType = enumType.GetElementType () ?? throw new ArgumentException ("Expected a byref element type.", nameof (type));
 			return ConvertNativeEnumValue (enumType, value, toManaged != 0);
 		}
 

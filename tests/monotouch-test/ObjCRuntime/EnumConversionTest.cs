@@ -125,7 +125,7 @@ namespace MonoTouchFixtures.ObjCRuntime {
 		}
 
 		[TestCase (4, 3)]
-		[TestCase (3, 4)]
+		[TestCase (3, 2)]
 		[TestCase (42, 42)]
 		public void NativeEnumCategoryRefOut (int native, int nativeOutput)
 		{
@@ -307,7 +307,7 @@ namespace MonoTouchFixtures.ObjCRuntime {
 				value = NSImageInterpolation.High;
 				break;
 			case NSImageInterpolation.High:
-				value = NSImageInterpolation.Medium;
+				value = NSImageInterpolation.Low;
 				break;
 			}
 			output = value;

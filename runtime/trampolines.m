@@ -108,17 +108,9 @@ xamarin_native_enum_has_conversion (MonoClass *klass, GCHandle *exception_gchand
 uint64_t
 xamarin_convert_native_enum_value (MonoType *type, uint64_t value, bool to_managed, GCHandle *exception_gchandle)
 {
-	MonoClass *klass = mono_class_from_mono_type (type);
-	if (!mono_class_is_enum (klass)) {
-		xamarin_mono_object_release (&klass);
-		return value;
-	}
-	MonoType *enum_type = mono_class_get_type (klass);
-	MonoReflectionType *reflection_type = mono_type_get_object (mono_domain_get (), enum_type);
+	MonoReflectionType *reflection_type = mono_type_get_object (mono_domain_get (), type);
 	uint64_t rv = xamarin_convert_native_enum (reflection_type, value, to_managed, exception_gchandle);
 	xamarin_mono_object_release (&reflection_type);
-	xamarin_mono_object_release (&enum_type);
-	xamarin_mono_object_release (&klass);
 	return rv;
 }
 

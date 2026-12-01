@@ -66,11 +66,15 @@ namespace CoreSpotlight {
 		CompleteUntilFirstUserAuthentication,
 	}
 
+	/// <summary>Enumerates the ways a user can interact with a Spotlight search result or suggestion.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum CSUserInteraction : long {
+		/// <summary>The user selected the item.</summary>
 		Select,
+		/// <summary>The default interaction. This is the same as <see cref="Select" />.</summary>
 		Default = Select,
+		/// <summary>The user focused the item without selecting it.</summary>
 		Focus,
 	}
 }

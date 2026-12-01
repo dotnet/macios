@@ -1561,6 +1561,7 @@ public partial class Generator : IMemberGatherer {
 		print ("static partial void ConvertNativeEnumValue (Type type, ref ulong value, bool toManaged)");
 		print ("{");
 		indent++;
+		var convertedTypes = new List<string> ();
 		foreach (var type in api.Types.Concat (TypeCache.NSObject.Assembly.GetTypes ()).Where (v => v.IsEnum).DistinctBy (v => v.FullName).OrderBy (v => v.FullName, StringComparer.Ordinal)) {
 			if (type.IsUnavailable (this))
 				continue;
@@ -1568,6 +1569,7 @@ public partial class Generator : IMemberGatherer {
 			if (native is null || string.IsNullOrEmpty (native.ConvertToManaged) || string.IsNullOrEmpty (native.ConvertToNative))
 				continue;
 			var enumType = TypeManager.RenderType (type);
+			convertedTypes.Add (enumType);
 			var signed = type.GetEnumUnderlyingType () == TypeCache.System_Int64;
 			string Qualify (string method)
 			{
@@ -1580,6 +1582,13 @@ public partial class Generator : IMemberGatherer {
 			indent--;
 			print ("}");
 		}
+		indent--;
+		print ("}");
+		print ("static partial void HasNativeEnumConversion (Type type, ref bool result)");
+		print ("{");
+		indent++;
+		if (convertedTypes.Count > 0)
+			print ($"result = {string.Join (" || ", convertedTypes.Select (v => $"type == typeof ({v})"))};");
 		indent--;
 		print ("}");
 		print ("}");

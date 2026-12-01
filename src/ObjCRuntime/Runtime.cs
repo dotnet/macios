@@ -559,6 +559,16 @@ namespace ObjCRuntime {
 		// The binding generator emits direct calls to the NativeAttribute conversion helpers.
 		static partial void ConvertNativeEnumValue (Type type, ref ulong value, bool toManaged);
 
+		static sbyte HasNativeEnumConversion (IntPtr type)
+		{
+			if (GetGCHandleTarget (type) is not Type enumType)
+				throw new ArgumentException ("Expected an enum type handle.", nameof (type));
+			var result = false;
+			HasNativeEnumConversion (enumType, ref result);
+			return result ? (sbyte) 1 : (sbyte) 0;
+		}
+
+		static partial void HasNativeEnumConversion (Type type, ref bool result);
 
 		// value: native NSString *
 		// returns: GCHandle to a (smart) enum value. Caller must free the GCHandle.

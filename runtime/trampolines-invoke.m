@@ -366,10 +366,13 @@ xamarin_invoke_trampoline (enum TrampolineType trampoline_type, id self, SEL sel
 						default: {
 							MonoClass *p_klass = mono_class_from_mono_type (p);
 							ADD_TO_MONOOBJECT_RELEASE_LIST  (p_klass);
-							if (mono_type_is_byref (p) && mono_class_is_enum (p_klass) && mono_class_value_size (p_klass, NULL) == sizeof (uint64_t) && arg != NULL) {
+							bool convert_enum = mono_type_is_byref (p) && mono_class_is_enum (p_klass) && mono_class_value_size (p_klass, NULL) == sizeof (uint64_t) && arg != NULL && xamarin_native_enum_has_conversion (p_klass, &exception_gchandle);
+							if (exception_gchandle != INVALID_GCHANDLE)
+								goto exception_handling;
+							if (convert_enum) {
 								MonoReflectionMethod *rmethod = mono_method_get_object (domain, method, NULL);
 								ADD_TO_MONOOBJECT_RELEASE_LIST (rmethod);
-								bool is_out = xamarin_is_parameter_out (rmethod, (int) i, &exception_gchandle) != 0;
+								bool is_out = xamarin_is_parameter_out (rmethod, (int) (i + mofs), &exception_gchandle) != 0;
 								if (exception_gchandle != INVALID_GCHANDLE)
 									goto exception_handling;
 								uint64_t *value = (uint64_t *) xamarin_calloc (sizeof (uint64_t));
@@ -657,6 +660,10 @@ xamarin_invoke_trampoline (enum TrampolineType trampoline_type, id self, SEL sel
 	// writeback
 	if (needs_writeback) {
 		iter = NULL;
+		if (isCategoryInstance) {
+			p = mono_signature_get_params (msig, &iter);
+			ADD_TO_MONOOBJECT_RELEASE_LIST (p);
+		}
 		iterator (IteratorStart, context, NULL, 0, NULL, &exception_gchandle); // start
 		if (exception_gchandle != INVALID_GCHANDLE)
 			goto exception_handling;

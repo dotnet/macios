@@ -27,6 +27,12 @@ namespace MonoTouchFixtures.ObjCRuntime {
 		static extern nuint ExchangeNativeValues (IntPtr handle, IntPtr selector, ref nuint value, out nuint output);
 
 		[DllImport (Constants.ObjectiveCLibrary, EntryPoint = "objc_msgSend")]
+		static extern nuint ExchangeCategoryValues (IntPtr handle, IntPtr selector, out nuint output, ref nuint value);
+
+		[DllImport (Constants.ObjectiveCLibrary, EntryPoint = "objc_msgSend")]
+		static extern unsafe nint InvokeAliasedValues (IntPtr handle, IntPtr selector, nint* first, nint* second);
+
+		[DllImport (Constants.ObjectiveCLibrary, EntryPoint = "objc_msgSend")]
 		static extern nint InvokeSignedNativeValue (IntPtr handle, IntPtr selector, nint value);
 
 #if !XAMCORE_5_0
@@ -106,19 +112,42 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			}
 		}
 
-		[TestCase (NSImageInterpolation.Medium, 4)]
-		[TestCase (NSImageInterpolation.High, 3)]
-		[TestCase ((NSImageInterpolation) 42, 42)]
-		public void NativeEnumRefOut (NSImageInterpolation managed, int native)
+		[TestCase (NSImageInterpolation.Medium, 4, NSImageInterpolation.High, 3)]
+		[TestCase (NSImageInterpolation.High, 3, NSImageInterpolation.Medium, 4)]
+		[TestCase ((NSImageInterpolation) 42, 42, (NSImageInterpolation) 42, 42)]
+		public void NativeEnumRefOut (NSImageInterpolation managed, int native, NSImageInterpolation managedOutput, int nativeOutput)
 		{
 			using var callbacks = new EnumCallbacks ();
-			callbacks.ReturnValue = managed;
+			callbacks.ReturnValue = managedOutput;
 			var value = (nuint) native;
 			var result = ExchangeNativeValues (callbacks.Handle, Selector.GetHandle ("exchange:output:"), ref value, out var output);
 			Assert.That (callbacks.ReceivedValue, Is.EqualTo (managed), "Ref argument");
-			Assert.That (value, Is.EqualTo ((nuint) native), "Ref writeback");
-			Assert.That (output, Is.EqualTo ((nuint) native), "Out writeback");
-			Assert.That (result, Is.EqualTo ((nuint) native), "Return value");
+			Assert.That (value, Is.EqualTo ((nuint) nativeOutput), "Ref writeback");
+			Assert.That (output, Is.EqualTo ((nuint) nativeOutput), "Out writeback");
+			Assert.That (result, Is.EqualTo ((nuint) nativeOutput), "Return value");
+		}
+
+		[TestCase (4, 3)]
+		[TestCase (3, 4)]
+		[TestCase (42, 42)]
+		public void NativeEnumCategoryRefOut (int native, int nativeOutput)
+		{
+			using var str = new NSString ("Enum category");
+			var value = (nuint) native;
+			var result = ExchangeCategoryValues (str.Handle, Selector.GetHandle ("enumConversionOutput:value:"), out var output, ref value);
+			Assert.That (result, Is.EqualTo ((nuint) native), "Category ref input");
+			Assert.That (value, Is.EqualTo ((nuint) nativeOutput), "Category ref writeback");
+			Assert.That (output, Is.EqualTo ((nuint) nativeOutput), "Category out writeback");
+		}
+
+		[Test]
+		public unsafe void NativeEnumAliasedReferences ()
+		{
+			using var callbacks = new EnumCallbacks ();
+			nint value = 0;
+			var result = InvokeAliasedValues (callbacks.Handle, Selector.GetHandle ("aliased:second:"), &value, &value);
+			Assert.That (result, Is.EqualTo ((nint) NSComparisonResult.Descending), "Aliased argument observes write");
+			Assert.That (value, Is.EqualTo ((nint) NSComparisonResult.Descending), "Aliased native storage");
 		}
 
 		[TestCase (NSImageResizingMode.Stretch, 1)]
@@ -159,6 +188,13 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			{
 				ReceivedResizingMode = value;
 				return ResizingMode;
+			}
+
+			[Export ("aliased:second:")]
+			public NSComparisonResult Aliased (ref NSComparisonResult first, ref NSComparisonResult second)
+			{
+				first = NSComparisonResult.Descending;
+				return second;
 			}
 		}
 
@@ -276,7 +312,30 @@ namespace MonoTouchFixtures.ObjCRuntime {
 				block->GetDelegateForBlock<NativeCompletion> () (completion, NativeState);
 			}
 		}
+
 	}
+
+#if __MACOS__
+	[Category (typeof (NSString))]
+	[Preserve (AllMembers = true)]
+	static class EnumConversionCategory {
+		[Export ("enumConversionOutput:value:")]
+		public static NSImageInterpolation Exchange (this NSString str, out NSImageInterpolation output, ref NSImageInterpolation value)
+		{
+			var input = value;
+			switch (value) {
+			case NSImageInterpolation.Medium:
+				value = NSImageInterpolation.High;
+				break;
+			case NSImageInterpolation.High:
+				value = NSImageInterpolation.Medium;
+				break;
+			}
+			output = value;
+			return input;
+		}
+	}
+#endif
 }
 
 #endif

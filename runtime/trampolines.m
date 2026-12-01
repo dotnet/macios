@@ -94,6 +94,17 @@ xamarin_get_primitive_size (char type)
 	}
 }
 
+bool
+xamarin_native_enum_has_conversion (MonoClass *klass, GCHandle *exception_gchandle)
+{
+	MonoType *type = mono_class_get_type (klass);
+	MonoReflectionType *reflection_type = mono_type_get_object (mono_domain_get (), type);
+	bool rv = xamarin_has_native_enum_conversion (reflection_type, exception_gchandle) != 0;
+	xamarin_mono_object_release (&reflection_type);
+	xamarin_mono_object_release (&type);
+	return rv;
+}
+
 uint64_t
 xamarin_convert_native_enum_value (MonoType *type, uint64_t value, bool to_managed, GCHandle *exception_gchandle)
 {

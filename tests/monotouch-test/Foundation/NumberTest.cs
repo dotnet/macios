@@ -94,6 +94,33 @@ namespace MonoTouchFixtures.Foundation {
 			Assert.That (number.Handle, Is.EqualTo (handle), "The existing wrapper must not be disposed");
 		}
 
+		[DllImport (Constants.CoreFoundationLibrary)]
+		static extern IntPtr CFNumberCreate (IntPtr allocator, nint theType, ref double value);
+
+		[Test]
+		public void ToValueWithoutManagedWrapper ()
+		{
+			using var warmup = new NSNumber (123.75);
+			for (var i = 0; i < 100; i++)
+				NSNumber.ToDouble (warmup.Handle);
+
+			var value = 1234567.875;
+			const nint float64Type = 6;
+			var handle = CFNumberCreate (IntPtr.Zero, float64Type, ref value);
+			try {
+				Assert.That (handle, Is.Not.EqualTo (IntPtr.Zero), "Native number");
+				Assert.That (Runtime.TryGetNSObject (handle), Is.Null, "No wrapper before conversion");
+				var before = GC.GetAllocatedBytesForCurrentThread ();
+				var actual = NSNumber.ToDouble (handle);
+				var allocated = GC.GetAllocatedBytesForCurrentThread () - before;
+				Assert.That (actual, Is.EqualTo (value), "Value");
+				Assert.That (allocated, Is.EqualTo (0), "First conversion managed allocations");
+				Assert.That (Runtime.TryGetNSObject (handle), Is.Null, "No wrapper after conversion");
+			} finally {
+				TestRuntime.CFRelease (handle);
+			}
+		}
+
 		[Test]
 		public void ToValueNull ()
 		{

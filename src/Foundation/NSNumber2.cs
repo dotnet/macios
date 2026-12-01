@@ -15,6 +15,22 @@ namespace Foundation {
 #else
 	, IComparable, IComparable<NSNumber>, IEquatable<NSNumber> {
 
+		static class ValueSelectors {
+			internal static readonly IntPtr Bool = Selector.GetHandle ("boolValue");
+			internal static readonly IntPtr Byte = Selector.GetHandle ("unsignedCharValue");
+			internal static readonly IntPtr SByte = Selector.GetHandle ("charValue");
+			internal static readonly IntPtr Int16 = Selector.GetHandle ("shortValue");
+			internal static readonly IntPtr UInt16 = Selector.GetHandle ("unsignedShortValue");
+			internal static readonly IntPtr Int32 = Selector.GetHandle ("intValue");
+			internal static readonly IntPtr UInt32 = Selector.GetHandle ("unsignedIntValue");
+			internal static readonly IntPtr Int64 = Selector.GetHandle ("longLongValue");
+			internal static readonly IntPtr UInt64 = Selector.GetHandle ("unsignedLongLongValue");
+			internal static readonly IntPtr Float = Selector.GetHandle ("floatValue");
+			internal static readonly IntPtr Double = Selector.GetHandle ("doubleValue");
+			internal static readonly IntPtr NInt = Selector.GetHandle ("integerValue");
+			internal static readonly IntPtr NUInt = Selector.GetHandle ("unsignedIntegerValue");
+		}
+
 		/// <summary>
 		/// Implicitly converts a <see cref="float"/> value to an <see cref="NSNumber"/>.
 		/// </summary>
@@ -266,7 +282,7 @@ namespace Foundation {
 		{
 			if (handle == NativeHandle.Zero)
 				return default (bool);
-			return Messaging.bool_objc_msgSend (handle, Selector.GetHandle ("boolValue")) != 0;
+			return Messaging.bool_objc_msgSend (handle, ValueSelectors.Bool) != 0;
 		}
 
 		/// <summary>
@@ -278,7 +294,7 @@ namespace Foundation {
 		{
 			if (handle == NativeHandle.Zero)
 				return default (byte);
-			return Messaging.byte_objc_msgSend (handle, Selector.GetHandle ("unsignedCharValue"));
+			return Messaging.byte_objc_msgSend (handle, ValueSelectors.Byte);
 		}
 
 		/// <summary>
@@ -290,7 +306,7 @@ namespace Foundation {
 		{
 			if (handle == NativeHandle.Zero)
 				return default (sbyte);
-			return Messaging.SByte_objc_msgSend (handle, Selector.GetHandle ("charValue"));
+			return Messaging.SByte_objc_msgSend (handle, ValueSelectors.SByte);
 		}
 
 		/// <summary>
@@ -302,7 +318,7 @@ namespace Foundation {
 		{
 			if (handle == NativeHandle.Zero)
 				return default (short);
-			return Messaging.short_objc_msgSend (handle, Selector.GetHandle ("shortValue"));
+			return Messaging.short_objc_msgSend (handle, ValueSelectors.Int16);
 		}
 
 		/// <summary>
@@ -314,7 +330,7 @@ namespace Foundation {
 		{
 			if (handle == NativeHandle.Zero)
 				return default (ushort);
-			return Messaging.UInt16_objc_msgSend (handle, Selector.GetHandle ("unsignedShortValue"));
+			return Messaging.UInt16_objc_msgSend (handle, ValueSelectors.UInt16);
 		}
 
 		/// <summary>
@@ -326,7 +342,7 @@ namespace Foundation {
 		{
 			if (handle == NativeHandle.Zero)
 				return default (int);
-			return Messaging.int_objc_msgSend (handle, Selector.GetHandle ("intValue"));
+			return Messaging.int_objc_msgSend (handle, ValueSelectors.Int32);
 		}
 
 		/// <summary>
@@ -338,7 +354,7 @@ namespace Foundation {
 		{
 			if (handle == NativeHandle.Zero)
 				return default (uint);
-			return Messaging.UInt32_objc_msgSend (handle, Selector.GetHandle ("unsignedIntValue"));
+			return Messaging.UInt32_objc_msgSend (handle, ValueSelectors.UInt32);
 		}
 
 		/// <summary>
@@ -350,7 +366,7 @@ namespace Foundation {
 		{
 			if (handle == NativeHandle.Zero)
 				return default (long);
-			return Messaging.Int64_objc_msgSend (handle, Selector.GetHandle ("longLongValue"));
+			return Messaging.Int64_objc_msgSend (handle, ValueSelectors.Int64);
 		}
 
 		/// <summary>
@@ -362,7 +378,7 @@ namespace Foundation {
 		{
 			if (handle == NativeHandle.Zero)
 				return default (ulong);
-			return Messaging.UInt64_objc_msgSend (handle, Selector.GetHandle ("unsignedLongLongValue"));
+			return Messaging.UInt64_objc_msgSend (handle, ValueSelectors.UInt64);
 		}
 
 		/// <summary>
@@ -374,7 +390,7 @@ namespace Foundation {
 		{
 			if (handle == NativeHandle.Zero)
 				return default (float);
-			return Messaging.float_objc_msgSend (handle, Selector.GetHandle ("floatValue"));
+			return Messaging.float_objc_msgSend (handle, ValueSelectors.Float);
 		}
 
 		/// <summary>
@@ -396,7 +412,7 @@ namespace Foundation {
 		{
 			if (handle == NativeHandle.Zero)
 				return default (double);
-			return Messaging.Double_objc_msgSend (handle, Selector.GetHandle ("doubleValue"));
+			return Messaging.Double_objc_msgSend (handle, ValueSelectors.Double);
 		}
 
 		/// <summary>
@@ -408,7 +424,7 @@ namespace Foundation {
 		{
 			if (handle == NativeHandle.Zero)
 				return default (nint);
-			return Messaging.IntPtr_objc_msgSend (handle, Selector.GetHandle ("integerValue"));
+			return Messaging.IntPtr_objc_msgSend (handle, ValueSelectors.NInt);
 		}
 
 		/// <summary>
@@ -420,7 +436,7 @@ namespace Foundation {
 		{
 			if (handle == NativeHandle.Zero)
 				return default (nuint);
-			return (nuint) Messaging.UIntPtr_objc_msgSend (handle, Selector.GetHandle ("unsignedIntegerValue"));
+			return (nuint) Messaging.UIntPtr_objc_msgSend (handle, ValueSelectors.NUInt);
 		}
 
 		/// <summary>Reads the nullable boolean value of a native <see cref="NSNumber"/> without creating a managed wrapper.</summary>

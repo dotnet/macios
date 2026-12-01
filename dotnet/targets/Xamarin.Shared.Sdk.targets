@@ -1585,7 +1585,7 @@
 		<!-- The property 'MtouchInterpreter' has no effect when not using the Mono runtime (for instance when using CoreCLR). -->
 		<MacDevMessage
 			Condition="'$(UseMonoRuntime)' == 'false' And '$(MtouchInterpreter)' != '' And '$(UseInterpreter)' != 'true'"
-			ResourceName="W7238"
+			ResourceName="W7276"
 			Warning="true"
 		/>
 		<!-- The property 'MtouchUseLlvm' has no effect when not using the Mono runtime (for instance when using CoreCLR). -->

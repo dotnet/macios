@@ -1456,6 +1456,13 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
     <data name="E7235" xml:space="preserve">
         <value>The property 'MtouchArch' is deprecated, please remove it from the project file. Use 'RuntimeIdentifier' or 'RuntimeIdentifiers' instead to specify the target architecture.</value>
     </data>
+    <data name="E7238" xml:space="preserve">
+        <value>Could not copy the file '{0}' to '{1}': {2}</value>
+        <comment>Shown when copying an asset catalog file fails.
+{0} - The source file path.
+{1} - The destination file path.
+{2} - The error message.</comment>
+    </data>
     <data name="E7242" xml:space="preserve">
         <value>Setting 'NoBindingEmbedding' to 'false' is not supported in .NET 12+. Please remove this property from your project file.</value>
     </data>
@@ -1994,9 +2001,6 @@ None</value>
     <data name="W7237" xml:space="preserve">
         <value>The property 'MtouchFloat32' has no effect when not using the Mono runtime (for instance when using CoreCLR).</value>
     </data>
-    <data name="W7238" xml:space="preserve">
-        <value>The property 'MtouchInterpreter' has no effect when not using the Mono runtime (for instance when using CoreCLR).</value>
-    </data>
     <data name="W7239" xml:space="preserve">
         <value>The property 'MtouchUseLlvm' has no effect when not using the Mono runtime (for instance when using CoreCLR).</value>
     </data>
@@ -2036,6 +2040,9 @@ None</value>
     </data>
     <data name="W7275" xml:space="preserve">
         <value>The ObjcBindingNativeLibrary item group is deprecated and will not be supported in .NET 13+. Use NativeReference instead.</value>
+    </data>
+    <data name="W7276" xml:space="preserve">
+        <value>The property 'MtouchInterpreter' has no effect when not using the Mono runtime (for instance when using CoreCLR).</value>
     </data>
 
 </root>

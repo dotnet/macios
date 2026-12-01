@@ -4755,7 +4755,6 @@ namespace Xamarin.Tests {
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			var projectPath = GetProjectPath ("MySimpleApp", platform: platform);
 			var properties = GetDefaultProperties ();
-			properties ["_TaskAssemblyName"] = Path.Combine (Configuration.GetSdkRoot (platform), "msbuild", Configuration.DotNetTfm, "Xamarin.MacDev.Tasks.dll");
 			properties ["_PlatformName"] = platform.AsString ();
 			properties ["UseNativeHttpHandler"] = useNativeHttpHandler;
 			properties ["NoWarn"] = suppressWarning ? "MT7260" : "";

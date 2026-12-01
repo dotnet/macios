@@ -1,6 +1,9 @@
 using System;
 using System.IO;
 using System.Reflection;
+using Microsoft.Build.Construction;
+using Microsoft.Build.Evaluation;
+using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
 using NUnit.Framework;
 using System.Globalization;
@@ -142,19 +145,51 @@ namespace Xamarin.MacDev.Tasks {
 		[TestCase (@"Assets\Images;Other/Images")]
 		public void MacDevMessageFormatsMetadataArguments (string resourcePrefix)
 		{
-			var count = new TaskItem ("Count");
-			count.SetMetadata ("Value", "4");
-			var prefix = new TaskItem ("Prefix");
-			prefix.SetMetadata ("Value", resourcePrefix);
-			var task = CreateTask<MacDevMessage> ();
-			task.Error = true;
-			task.ResourceName = "E7257";
-			task.FormatArguments = [count, prefix];
-			task.FormatArgumentsMetadata = "Value";
+			var error = BuildDiagnosticTarget ("msbuild/Xamarin.Shared/Xamarin.Shared.targets", "_ValidateResourcePrefixCount", new Dictionary<string, string> {
+				{ "_ResourcePrefixCount", "4" },
+				{ "_ResourcePrefix", resourcePrefix },
+			});
 
-			ExecuteTask (task, 1);
+			Assert.That (error.Code, Is.EqualTo ("MT7257"));
+			Assert.That (error.Message, Is.EqualTo ($"AppBundleResourcePrefix supports up to 3 semicolon-separated paths, but 4 were specified: '{resourcePrefix}'. Please reduce the number of resource prefix paths."));
+		}
 
-			Assert.That (Engine.Logger.ErrorEvents [0].Message, Is.EqualTo ($"AppBundleResourcePrefix supports up to 3 semicolon-separated paths, but 4 were specified: '{resourcePrefix}'. Please reduce the number of resource prefix paths."));
+		[Test]
+		public void MacDevMessagePreservesEmptyMiddleArgument ()
+		{
+			var error = BuildDiagnosticTarget ("dotnet/targets/Xamarin.Shared.Sdk.targets", "_ComputePublishTrimmed", new Dictionary<string, string> {
+				{ "_PlatformName", "macOS" },
+				{ "_PublishTrimmedError", "true" },
+				{ "PublishTrimmed", "" },
+			});
+
+			Assert.That (error.Code, Is.EqualTo ("MT7245"));
+			Assert.That (error.Message, Is.EqualTo ("macOS projects do not support setting 'PublishTrimmed' to any value (current value: ). Use the 'LinkMode' property to configure trimming behavior instead."));
+		}
+
+		BuildErrorEventArgs BuildDiagnosticTarget (string targetsPath, string target, Dictionary<string, string> properties)
+		{
+			var root = ProjectRootElement.Create (Engine.ProjectCollection);
+			var propertyGroup = root.AddPropertyGroup ();
+			propertyGroup.AddProperty ("_TaskAssemblyName", typeof (MacDevMessage).Assembly.Location);
+			foreach (var property in properties)
+				propertyGroup.AddProperty (property.Key, property.Value);
+			root.AddImport (Path.Combine (Configuration.RootPath, targetsPath));
+			var project = new Project (root, null, null, Engine.ProjectCollection);
+			var logger = new DiagnosticLogger ();
+
+			Assert.That (project.Build (target, new [] { logger }), Is.False, "Expected the diagnostic target to fail");
+			Assert.That (logger.Errors, Has.Count.EqualTo (1), string.Join ("\n", logger.Errors.Select (v => v.Message)));
+			return logger.Errors [0];
+		}
+
+		class DiagnosticLogger : Microsoft.Build.Utilities.Logger {
+			public List<BuildErrorEventArgs> Errors { get; } = [];
+
+			public override void Initialize (IEventSource eventSource)
+			{
+				eventSource.ErrorRaised += (sender, e) => Errors.Add (e);
+			}
 		}
 	}
 }

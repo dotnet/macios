@@ -216,8 +216,13 @@ namespace Xamarin.Tests {
 			}
 
 			var rv = ExecuteBgen (arguments);
-			if (rv != 0 || !CompileGeneratedCode)
+			if (rv != 0)
 				return rv;
+			if (!CompileGeneratedCode) {
+				if (InProcess)
+					ParseMessages ();
+				return rv;
+			}
 
 			var compileResult = Compile (AssemblyPath, File.ReadAllLines (GetGeneratedSourcesFileList ()).Concat (Sources).Concat (ExtraSources), false);
 			if (InProcess)

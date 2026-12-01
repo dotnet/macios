@@ -580,12 +580,14 @@ namespace Test {
 			bgen.AssertWarning (1103, "'FooType`1' does not live under a namespace; namespaces are a highly recommended .NET best practice");
 		}
 
-		[TestCase (Profile.iOS)]
-		public void Bug18035 (Profile profile)
+		[TestCase (Profile.iOS, true)]
+		[TestCase (Profile.iOS, false)]
+		public void Bug18035 (Profile profile, bool compileGeneratedCode)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
 			var bgen = new BGenTool ();
 			bgen.Profile = profile;
+			bgen.CompileGeneratedCode = compileGeneratedCode;
 			bgen.AddTestApiDefinition ("bug18025.cs");
 			bgen.CreateTemporaryBinding ();
 			bgen.AssertExecute ("build");

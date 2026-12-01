@@ -421,6 +421,11 @@ computed by the build, such as `RelativePath`, `PublishFolderType`,
 `SourceDirectory`, and `TargetDirectory`, is not a portable configuration
 interface and must not be set in a binding resource package manifest.
 
+Native framework directory names must use the lowercase `.framework` extension.
+Other capitalization, such as `.Framework` or `.FRAMEWORK`, produces warning
+`MT7200` because the framework may not be linked or bundled
+correctly. Rename the directory and update the reference to use `.framework`.
+
 ## ObjcBindingApiDefinition
 
 An item group that lists all the API definitions for binding projects.
@@ -439,7 +444,8 @@ This item group is deprecated, use [NativeReference](#nativereference) instead.
 
 An item group that lists all the native libraries that should be included in a binding project.
 
-This item group is deprecated, use [NativeReference](#nativereference) instead.
+This item group is deprecated. Use [NativeReference](#nativereference) instead.
+It produces a build warning when targeting .NET 12 or earlier, and a build error when targeting .NET 13 or later.
 
 ## PartialAppManifest
 

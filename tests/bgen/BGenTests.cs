@@ -2014,6 +2014,7 @@ namespace Test {
 			var bgen = BuildFile (profile, "delegate-fields.cs");
 
 			var constants = File.ReadAllText (Path.Combine (bgen.TmpDirectory!, "DelegateFields", "FieldConstants.g.cs"));
+			Assert.That (constants, Does.Contain ("Dlfcn.SetInt32 (Libraries.__Internal.Handle, \"Counter\", value);"), "Write-only field setter");
 			Assert.That (constants, Does.Contain ("public static Transformer RequiredTransformer"), "Required delegate");
 			Assert.That (constants, Does.Contain ("public static Transformer? NullableTransformer"), "Nullable delegate");
 			Assert.That (constants, Does.Contain ("public static global::System.Action Action"), "System delegate");

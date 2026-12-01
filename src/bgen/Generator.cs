@@ -6784,7 +6784,8 @@ public partial class Generator : IMemberGatherer {
 
 					PrintAttributes (field_pi, platform: true);
 					PrintAttributes (field_pi.GetGetMethod (), preserve: true, advice: true);
-					PrintDelegateProxy (field_pi.GetGetMethod ()!);
+					if (field_pi.TryCanRead (out var fieldGetter))
+						PrintDelegateProxy (fieldGetter);
 					print ("get {");
 					indent++;
 					if (field_pi.PropertyType == TypeCache.NSString) {

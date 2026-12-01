@@ -12,6 +12,9 @@ namespace DelegateFields {
 
 	[Static]
 	interface FieldConstants {
+		[Field ("Counter", "__Internal")]
+		int Counter { set; }
+
 		[Field ("RequiredTransformer", "__Internal")]
 		Transformer RequiredTransformer { get; }
 

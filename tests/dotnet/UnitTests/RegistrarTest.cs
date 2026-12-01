@@ -49,7 +49,7 @@ namespace Xamarin.Tests {
 	<Target Name=""Restore"" />
 	<ItemGroup>
 		<ManagedAssemblyToLink Include=""{string.Join (";", assemblies.Select (v => Path.Combine (directory, "original", v + ".dll")))};original/TrimmedCallbacks.dll;original/TrimmedUserLibrary.dll"" />
-		<UnmanagedEntryPointsAssembly Include=""MyApp;ExplicitLibrary;Microsoft.iOS"" />
+		<UnmanagedEntryPointsAssembly Include=""MyApp;ExplicitLibrary"" />
 	</ItemGroup>
 </Project>");
 

@@ -23,7 +23,13 @@ if($IsPr.ToLower() -eq "true") {
     $commit = git rev-parse --verify "$SourceVersion^2"
 
     if ([string]::IsNullOrWhiteSpace($SourceBranch)) {
-        throw "The PR source branch is required."
+        # Pipeline-resource triggers retain the PR ref but not System.PullRequest.SourceBranch.
+        if ($Env:BUILD_SOURCEBRANCH -match '^refs/pull/([0-9]+)/merge$') {
+            $SourceBranch = "pull/$($Matches[1])/head"
+            Write-Host "PR source branch unavailable; using local branch $SourceBranch."
+        } else {
+            throw "The PR source branch or a refs/pull/<number>/merge build ref is required."
+        }
     }
     $branch = $SourceBranch -replace '^refs/heads/', ''
     git check-ref-format --branch $branch | Out-Null

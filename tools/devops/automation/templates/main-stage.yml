@@ -80,6 +80,7 @@ stages:
         steps:
           - template: common/configure.yml
             parameters:
+              isPR: ${{ parameters.isPR }}
               repositoryAlias: ${{ parameters.repositoryAlias }}
               commit: ${{ parameters.commit }}
               statusContext: 'VSTS: simulator tests'

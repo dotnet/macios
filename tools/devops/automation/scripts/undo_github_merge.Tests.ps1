@@ -7,6 +7,8 @@ Describe 'Queued PR checkout' {
     }
 
     BeforeEach {
+        $previousBuildSourceBranch = $Env:BUILD_SOURCEBRANCH
+        $Env:BUILD_SOURCEBRANCH = ''
         $repository = Join-Path $TestDrive ([guid]::NewGuid().ToString())
         New-Item -ItemType Directory -Path $repository | Out-Null
         Push-Location $repository
@@ -33,6 +35,7 @@ Describe 'Queued PR checkout' {
 
     AfterEach {
         Pop-Location
+        $Env:BUILD_SOURCEBRANCH = $previousBuildSourceBranch
     }
 
     It 'checks out the queued PR parent instead of the target or live PR head' {
@@ -67,7 +70,7 @@ Describe 'Queued PR checkout' {
     It 'keeps the existing checkout for non-PR builds' {
         git checkout --quiet $sourceBranch
 
-        & $scriptPath -SourceVersion $queuedMerge -IsPr false
+        & $scriptPath -SourceVersion $liveHead -IsPr false
 
         git rev-parse HEAD | Should -Be $liveHead
         git symbolic-ref --short HEAD | Should -Be $sourceBranch
@@ -87,7 +90,35 @@ Describe 'Queued PR checkout' {
 
     It 'rejects a missing PR source branch without changing the checkout' {
         { & $scriptPath -SourceVersion $queuedMerge -IsPr true } |
-            Should -Throw '*PR source branch is required*'
+            Should -Throw '*PR source branch or a refs/pull/<number>/merge build ref is required*'
+
+        git rev-parse HEAD | Should -Be $queuedMerge
+    }
+
+    It 'pins resource-triggered PR runs to a named branch without PR source metadata' {
+        $Env:BUILD_SOURCEBRANCH = 'refs/pull/42/merge'
+
+        & $scriptPath -SourceVersion $queuedMerge -IsPr true
+        & $scriptPath -SourceVersion $queuedMerge -IsPr true
+
+        git rev-parse HEAD | Should -Be $queuedHead
+        git symbolic-ref --short HEAD | Should -Be 'pull/42/head'
+        git rev-parse refs/remotes/origin/pull/42/head | Should -Be $liveHead
+    }
+
+    It 'prefers the actual source branch when the build also has a PR ref' {
+        $Env:BUILD_SOURCEBRANCH = 'refs/pull/42/merge'
+
+        & $scriptPath -SourceVersion $queuedMerge -SourceBranch "refs/heads/$sourceBranch" -IsPr true
+
+        git rev-parse HEAD | Should -Be $queuedHead
+        git symbolic-ref --short HEAD | Should -Be $sourceBranch
+    }
+
+    It 'does not treat an ordinary branch build ref as missing PR source metadata' {
+        $Env:BUILD_SOURCEBRANCH = 'refs/heads/main'
+
+        { & $scriptPath -SourceVersion $queuedMerge -IsPr true } | Should -Throw
 
         git rev-parse HEAD | Should -Be $queuedMerge
     }
@@ -111,5 +142,25 @@ Describe 'Queued PR checkout' {
         $script = Get-Content -Raw $scriptPath
 
         $script | Should -Match '^#Requires -Version 7\.4'
+    }
+
+    It 'passes the actual PR state through configuration templates and every caller' {
+        $templates = Join-Path $PSScriptRoot '../templates'
+        foreach ($path in @('common/configure.yml', 'common/load_configuration.yml')) {
+            $yaml = Get-Content -Raw (Join-Path $templates $path)
+            $yaml | Should -Match 'name: isPR\r?\n(?:[ ]+displayName:[^\r\n]*\r?\n)?[ ]+type: boolean'
+            $checkout = [regex]::Match($yaml, '(?m)^[ ]*- template: checkout\.yml\r?\n[ ]+parameters:\r?\n[ ]+isPR: ([^\r\n]+)')
+            $checkout.Success | Should -BeTrue -Because $path
+            $checkout.Groups[1].Value | Should -Be '${{ parameters.isPR }}' -Because $path
+        }
+        $callCount = 0
+        foreach ($file in Get-ChildItem -Path $templates -Filter '*.yml' -Recurse) {
+            $yaml = Get-Content -Raw $file.FullName
+            foreach ($call in [regex]::Matches($yaml, '(?m)^(?<indent>[ ]*)- template: (?:\.\./)?common/(?:configure|load_configuration)\.yml\r?\n\k<indent>  parameters:[ ]*\r?\n(?<parameters>(?:\k<indent>    [^\r\n]*\r?\n)+)')) {
+                $call.Groups['parameters'].Value | Should -Match 'isPR: \$\{\{ parameters\.isPR \}\}' -Because $file.Name
+                $callCount++
+            }
+        }
+        $callCount | Should -BeGreaterThan 0
     }
 }

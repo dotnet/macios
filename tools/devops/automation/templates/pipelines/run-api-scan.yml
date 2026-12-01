@@ -60,6 +60,7 @@ stages:
         steps:
           - template: ../common/configure.yml
             parameters: 
+              isPR: ${{ parameters.isPR }}
               repositoryAlias: self
               commit: HEAD
               statusContext: 'VSTS: simulator tests' 

@@ -17,6 +17,9 @@ The manifest only needs to be recreated when you add a new module that you want 
 the PR head captured by GitHub's merge commit when the build was queued. The
 local branch uses `System.PullRequest.SourceBranch` (without `refs/heads/`),
 so the checkout retains the PR's source branch name rather than a detached HEAD.
+Pipeline-resource triggers do not provide this source branch variable. For those
+runs, a `Build.SourceBranch` of `refs/pull/<number>/merge` selects the local branch
+`pull/<number>/head`, still pointing to the queued merge's second parent.
 It must not fetch the live PR head: a PR can advance while jobs are waiting to start,
 and every job must use the same source revision as the packages it consumes.
 Non-PR builds keep their current checkout.

@@ -194,7 +194,8 @@ namespace Xamarin.MacDev.Tasks {
 				success = rv && !Log.HasLoggedErrors;
 				return success;
 			} catch (Exception e) {
-				((IToolLog) this).LogException (e);
+				foreach (var exception in ErrorHelper.CollectExceptions (new [] { e }))
+					((IToolLog) this).LogException (exception);
 				return false;
 			} finally {
 				if (!success && !string.IsNullOrEmpty (msbuildOutputFile))

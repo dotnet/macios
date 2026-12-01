@@ -308,7 +308,7 @@ namespace Xamarin.Bundler {
 		}
 
 		// Shows any warnings, and if there are any errors, throws an AggregateException.
-		public static void ThrowIfErrors (IToolLog log, IList<Exception> exceptions)
+		public static void ThrowIfErrors (IToolLog log, IEnumerable<Exception> exceptions)
 		{
 			if (exceptions?.Any () != true)
 				return;

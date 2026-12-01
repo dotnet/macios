@@ -79,6 +79,8 @@ public class ConsoleLog : IToolLog {
 #if BGENERATOR
 		Console.Error.WriteLine (exception);
 #else
+		if (exception.GetWarningLevel (diagnosticContext ?? this) == ErrorHelper.WarningLevel.Disable)
+			return;
 		Console.Error.WriteLine (exception.ToString (diagnosticContext ?? this));
 #endif
 	}
@@ -88,6 +90,8 @@ public class ConsoleLog : IToolLog {
 #if BGENERATOR
 		Console.WriteLine (exception);
 #else
+		if (exception.GetWarningLevel (diagnosticContext ?? this) == ErrorHelper.WarningLevel.Disable)
+			return;
 		Console.WriteLine (exception.ToString (diagnosticContext ?? this));
 #endif
 	}

@@ -602,7 +602,7 @@ namespace Xamarin.Bundler {
 			}
 
 			Optimizations.Initialize (this, out var messages);
-			ErrorHelper.Show (this, messages);
+			ErrorHelper.ThrowIfErrors (this, messages);
 			if (this.Verbosity > 3)
 				this.Log (4, $"Enabled optimizations: {Optimizations}");
 		}

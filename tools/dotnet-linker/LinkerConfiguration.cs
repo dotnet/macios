@@ -764,7 +764,7 @@ namespace Xamarin.Linker {
 			if (!StringUtils.IsNullOrEmpty (user_optimize_flags)) {
 				var messages = new List<ProductException> ();
 				Application.Optimizations.Parse (Application.Platform, user_optimize_flags, messages);
-				ErrorHelper.Show (Application, messages);
+				ErrorHelper.ThrowIfErrors (Application, messages);
 			}
 
 			Application.CreateCache (significantLines.ToArray ());

@@ -57,6 +57,30 @@ public class WarningConfigurationTests {
 		Assert.That (ErrorHelper.GetWarningLevel (second, 1234), Is.EqualTo (ErrorHelper.WarningLevel.Warning));
 	}
 
+	[TestCase ("unknown-optimization", 132)]
+	[TestCase ("dead-code-elimination", 2003)]
+	public void PromotedInitializationWarning (string optimization, int code)
+	{
+		const ApplePlatform platform = ApplePlatform.MacOSX;
+		Configuration.IgnoreIfIgnoredPlatform (platform);
+		var logger = new TestLogger { Platform = platform };
+		var lines = new List<string> {
+			"AreAnyAssembliesTrimmed=false",
+			$"Platform={platform.AsString ()}",
+			$"TargetFramework={TargetFramework.GetTargetFramework (platform)}",
+			$"SdkDevPath={Configuration.XcodeLocation}",
+			$"SdkVersion={Configuration.GetSdkVersion (platform)}",
+			"Registrar=dynamic",
+			$"Optimize={optimization}",
+			$"MSBuildWarningsAsErrors=MM{code:0000}",
+		};
+		var exception = Assert.Throws<AggregateException> (() => new Xamarin.Linker.LinkerConfiguration (logger, lines, "warnings.txt"));
+		var errors = ErrorHelper.CollectExceptions (exception.InnerExceptions);
+		Assert.That (errors, Has.Count.EqualTo (1), "Initialization errors");
+		Assert.That (errors [0], Is.InstanceOf<ProductException> ());
+		Assert.That (((ProductException) errors [0]).Code, Is.EqualTo (code), "Promoted diagnostic");
+	}
+
 	[TestCase (ApplePlatform.iOS, "MT")]
 	[TestCase (ApplePlatform.MacOSX, "MM")]
 	public void ConfigurationRoundTrip (ApplePlatform platform, string prefix)
@@ -98,6 +122,11 @@ public class WarningConfigurationTests {
 			replay.Logger.LogError (new ProductException (1235, false, "Direct warning"));
 			replay.Application.LogWarning (new ProductException (1236, false, "Exempt warning"));
 			replay.Logger.LogWarning (new ProductException (1236, false, "Direct exempt warning"));
+			replay.Application.LogWarning (new ProductException (1234, false, "Suppressed warning"));
+			replay.Logger.LogWarning (new ProductException (1234, false, "Direct suppressed warning"));
+			replay.Application.LogError (new ProductException (1234, false, "Suppressed promoted warning"));
+			replay.Logger.LogError (new ProductException (1234, false, "Direct suppressed promoted warning"));
+			Xamarin.Linker.LinkerConfiguration.Report (replay.Context, new ProductException (1234, false, "Suppressed replay warning"));
 		} finally {
 			Console.SetError (previousError);
 			Console.SetOut (previousOutput);

@@ -238,11 +238,17 @@ The full path to the `clang` tool used to compile native code.
 
 The default behavior is to use `xcrun clang`.
 
+Clean and rebuild the project after changing this property. Otherwise, an
+incremental build may keep outputs from the previously configured tool.
+
 ## ClangPlusPlusPath
 
 The full path to the `clang++` tool used to link native code.
 
 The default behavior is to use `xcrun clang++`.
+
+Clean and rebuild the project after changing this property. Otherwise, an
+incremental build may keep outputs from the previously configured tool.
 
 ## CodesignAllocate
 
@@ -456,6 +462,9 @@ The full path to the `derq` tool used to convert entitlements to DER format
 when embedding them in the native executable.
 
 The default behavior is to use `xcrun derq`.
+
+Clean and rebuild the project after changing this property. Otherwise, an
+incremental build may keep outputs from the previously configured tool.
 
 ## Device
 
@@ -900,6 +909,9 @@ The full path to the `install_name_tool` tool used to update native library
 install names and references.
 
 The default behavior is to use `xcrun install_name_tool`.
+
+Clean and rebuild the project after changing this property. Otherwise, an
+incremental build may keep outputs from the previously configured tool.
 
 ## iOSMinimumVersion
 

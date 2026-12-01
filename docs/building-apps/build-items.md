@@ -305,7 +305,7 @@ Example:
 <Target Name="WriteApplicationArtifacts" AfterTargets="Build">
     <WriteLinesToFile
         File="$(OutputPath)application-artifacts.txt"
-        Lines="%(ApplicationArtifact.Identity)|%(ApplicationArtifact.PackageFormat)"
+        Lines="@(ApplicationArtifact->'%(Identity)|%(PackageFormat)')"
         Overwrite="true" />
 </Target>
 ```
@@ -316,6 +316,11 @@ See also the [GetApplicationArtifacts](build-targets.md#getapplicationartifacts)
 
 An item group that contains any native references that should be linked into
 or linked with when building the native executable.
+
+Native framework directory names must use the lowercase `.framework` extension.
+Other capitalization, such as `.Framework` or `.FRAMEWORK`, produces warning
+`MT7200` because the framework may not be linked or bundled
+correctly. Rename the directory and update the reference to use `.framework`.
 
 ## ObjcBindingApiDefinition
 
@@ -335,7 +340,8 @@ This item group is deprecated, use [NativeReference](#nativereference) instead.
 
 An item group that lists all the native libraries that should be included in a binding project.
 
-This item group is deprecated, use [NativeReference](#nativereference) instead.
+This item group is deprecated. Use [NativeReference](#nativereference) instead.
+It produces a build warning when targeting .NET 12 or earlier, and a build error when targeting .NET 13 or later.
 
 ## PartialAppManifest
 

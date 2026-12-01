@@ -119,10 +119,10 @@ public class DeprecatedEnumTests {
 			#line 1 "/native/CoreMIDI.framework/Headers/CoreMIDI.h"
 			enum {{Deprecated}} NativeEnum { Value };
 			""", prepare: (_, type) => {
-				type.Namespace = framework;
-				type.CustomAttributes.Clear ();
-				AddAttribute (type, "NativeNameAttribute", nativeName);
-			});
+			type.Namespace = framework;
+			type.CustomAttributes.Clear ();
+			AddAttribute (type, "NativeNameAttribute", nativeName);
+		});
 		Assert.That (messages, Is.EqualTo (new [] { $"!deprecated-attribute-missing! {nativeName} missing a [Deprecated] attribute" }));
 	}
 

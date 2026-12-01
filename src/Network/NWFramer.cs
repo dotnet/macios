@@ -317,7 +317,8 @@ namespace Network {
 			var del = BlockLiteral.GetTarget<Action<Memory<byte>, bool>> (block);
 			if (del is not null) {
 				var bBuffer = new byte [buffer_length];
-				Marshal.Copy (buffer, bBuffer, 0, (int) buffer_length);
+				if (buffer_length != 0)
+					Marshal.Copy (buffer, bBuffer, 0, (int) buffer_length);
 				var mValue = new Memory<byte> (bBuffer);
 				del (mValue, is_complete != 0);
 				// Report the whole buffer as consumed when the Action callback returns.
@@ -352,7 +353,8 @@ namespace Network {
 			var del = BlockLiteral.GetTarget<NWFramerParseCompletionDelegate> (block);
 			if (del is not null) {
 				var bBuffer = new byte [buffer_length];
-				Marshal.Copy (buffer, bBuffer, 0, (int) buffer_length);
+				if (buffer_length != 0)
+					Marshal.Copy (buffer, bBuffer, 0, (int) buffer_length);
 				var mValue = new Memory<byte> (bBuffer);
 				return del (mValue, is_complete != 0);
 			}

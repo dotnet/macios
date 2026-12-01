@@ -2517,12 +2517,12 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt7069-unknown-response-parameter"></a>
 
-- [MT7069](https://learn.microsoft.com/dotnet/ios/messages/mt7069): Unknown response parameter: *
+- [MT7069](https://learn.microsoft.com/dotnet/ios/messages/mt7069): Xamarin.iOS 14+ does not support watchOS 1 apps. Please migrate your project to watchOS 2+.
 <a name="MT7070"></a>
 
 <a id="mt7070-all-intents-must-have-a-title"></a>
 
-- [MT7070](https://learn.microsoft.com/dotnet/ios/messages/mt7070): All Intents must have a Title
+- [MT7070](https://learn.microsoft.com/dotnet/ios/messages/mt7070): Invalid architecture ({0}): can't link more than one architecture at a time.
 <a name="MT7199"></a>
 
 <a id="mt7199-the-apps-infoplist-does-not-contain-a-uiapplicationscenemanifest-dictionary"></a>

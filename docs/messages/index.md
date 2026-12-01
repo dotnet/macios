@@ -1099,8 +1099,8 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT7066](mt7066.md): Error loading '*': *.
 - [MT7067](mt7067.md): Error saving '*': *.
 - [MT7068](mt7068.md): Error loading '*': * (historical)
-- [MT7069](mt7069.md): Unknown response parameter: *
-- [MT7070](mt7070.md): All Intents must have a Title
+- [MT7069](mt7069.md): Xamarin.iOS 14+ does not support watchOS 1 apps. Please migrate your project to watchOS 2+.
+- [MT7070](mt7070.md): Invalid architecture ({0}): can't link more than one architecture at a time.
 - [MT7091](mt7091.md): File '{0}' is not a valid framework: {1}
 - [MT7094](mt7094.md): The file or directory '{0}' is not a framework nor a file within a framework.
 - [MT7138](mt7138.md): Invalid value '{0}' for the 'ValidateEntitlements' property. Valid values are: 'disable', 'warn' or 'error'.

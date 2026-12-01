@@ -2557,7 +2557,7 @@ namespace Registrar {
 #if MONOMAC || BUNDLER
 			if (isNSCellSubclass && !objcType.IsWrapper && !objcType.IsModel && !IsAbstract (type)) {
 				if (!hasNativeHandleConstructor)
-					ReportWarning (4200, Errors.MT4200, GetTypeFullName (type));
+					ReportWarning (ref exceptions, 4200, Errors.MT4200, GetTypeFullName (type));
 
 				var hasManagedCopy = false;
 				for (ObjCType? current = objcType; current is not null && !current.IsWrapper; current = current.BaseType) {
@@ -2567,7 +2567,7 @@ namespace Registrar {
 					}
 				}
 				if (!hasManagedCopy)
-					ReportWarning (4201, Errors.MT4201, GetTypeFullName (type));
+					ReportWarning (ref exceptions, 4201, Errors.MT4201, GetTypeFullName (type));
 			}
 #endif
 
@@ -2916,6 +2916,11 @@ namespace Registrar {
 			// to NSLog and is using NSString (and we haven't necessarily finished registering
 			// everything yet).
 			R.NSLog (String.Format (message, args));
+		}
+
+		protected virtual void ReportWarning ([NotNullIfNotNull (nameof (exceptions))] ref List<Exception>? exceptions, int code, string message, params object? [] args)
+		{
+			ReportWarning (code, message, args);
 		}
 
 		protected virtual void ReportWarning (int code, string message, params object? [] args)

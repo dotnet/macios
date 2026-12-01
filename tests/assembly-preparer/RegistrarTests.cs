@@ -58,6 +58,10 @@ public class RegistrarTests : BaseClass {
 			abstract class AbstractCell : NSCell {
 			}
 
+			[Model]
+			class ModelCell : NSCell {
+			}
+
 			[Register ("WrappedCell", true)]
 			class WrappedCell : NSCell {
 			}
@@ -87,6 +91,53 @@ public class RegistrarTests : BaseClass {
 			expected.Add ($"4201: The NSCell subclass '{type}' does not implement Copy (NSZone). Override this method to copy the managed state when the native cell is copied.");
 		Assert.That (logger.Warnings.Select (v => $"{v.Code}: {v.Message}"), Is.EquivalentTo (expected), "Warnings");
 		Assert.That (logger.Errors, Is.Empty, "Errors");
+	}
+
+	[Test]
+	[Combinatorial]
+	public void NSCellSubclassWarningLevels (
+		[Values (RegistrarMode.Static, RegistrarMode.ManagedStatic, RegistrarMode.TrimmableStatic)] RegistrarMode registrar,
+		[Values (4200, 4201)] int code,
+		[Values (false, true)] bool promote)
+	{
+		var source = """
+			using AppKit;
+			using Foundation;
+			using ObjCRuntime;
+
+			class MissingConstructor : NSCell {
+				public override NSObject Copy (NSZone zone) => base.Copy (zone);
+			}
+
+			class MissingCopy : NSCell {
+				protected MissingCopy (NativeHandle handle) : base (handle) {}
+			}
+			""";
+		var tmpdir = Xamarin.Cache.CreateTemporaryDirectory ();
+		var config = $"""
+			AssemblyName=Microsoft.macOS.dll
+			CacheDirectory={tmpdir}
+			TypeMapAssemblyName=_TypeMap
+			TypeMapOutputDirectory={Path.Combine (tmpdir, "typemaps")}
+			UnmanagedCallersOnlyMapPath={Path.Combine (tmpdir, "uco.txt")}
+			{(promote ? "WarnAsError" : "NoWarn")}={code}
+			""";
+		using var preparer = CreatePreparer (ApplePlatform.MacOSX, true, p => p.Registrar = registrar, source, out _, extraConfig: config);
+		preparer.Prepare (out var exceptions);
+		if (registrar == RegistrarMode.Static)
+			new RegistrarStep ().Process (preparer.Configuration.DerivedLinkContext);
+
+		var logger = (TestLogger) preparer.Configuration.Logger;
+		Assert.That (logger.Warnings.Select (v => v.Code), Is.EqualTo (new [] { code == 4200 ? 4201 : 4200 }), "Remaining warning");
+		if (promote) {
+			Assert.That (logger.Errors.Where (v => v.Code == code).Select (v => v.Message),
+				Is.EqualTo (code == 4200
+					? new [] { "The NSCell subclass 'MissingConstructor' does not have a constructor that takes a single ObjCRuntime.NativeHandle argument. Add this constructor so that copied native cells can be wrapped in managed instances." }
+					: new [] { "The NSCell subclass 'MissingCopy' does not implement Copy (NSZone). Override this method to copy the managed state when the native cell is copied." }), "Promoted diagnostic");
+		} else {
+			Assert.That (logger.Errors, Is.Empty, "Errors");
+			Assert.That (exceptions, Is.Empty, "Exceptions");
+		}
 	}
 
 	[TestCase (ApplePlatform.iOS)]

@@ -189,6 +189,13 @@ namespace MonoTouchFixtures.Foundation {
 		}
 
 		[Test]
+		public void AsProtocol_AppDefinedImplementation ()
+		{
+			using var obj = new MonoTouchFixtures.ObjCRuntime.SomeConsumer ();
+			Assert.That (obj.AsProtocol<MonoTouchFixtures.ObjCRuntime.ISomeDelegate> (), Is.SameAs (obj));
+		}
+
+		[Test]
 		public void AsProtocol_NativeImplementation ()
 		{
 			using var obj = new AsProtocolCopyingObject ();

@@ -215,7 +215,7 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mm0134-32-bit-applications-should-be-migrated-to-64-bit"></a>
 
-- [MM0134](https://learn.microsoft.com/dotnet/ios/messages/mm0134): 32-bit applications should be migrated to 64-bit.
+- [MM0134](https://learn.microsoft.com/dotnet/ios/messages/mm0134): The optimization '{0}' is no longer supported.
 <a name="MM0135"></a>
 
 <a id="mm0135-did-not-link-system-framework-0-referenced-by-assembly-1-because-it-was-introduced-in-2-3-and-were-using-the-2-4-sdk"></a>

@@ -1924,7 +1924,9 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt4167-cannot-register-the-method--because-the-signature-contains-a-generic-type--with-a-generic-argument-type-that-isnt-an-nsobject-subclass"></a>
 
-- [MT4167](https://learn.microsoft.com/dotnet/ios/messages/mt4167): Cannot register the method '\*' because the signature contains a generic type (\*) with a generic argument type that isn't an NSObject subclass (*).
+<a id="mt4167-cannot-register-the-method--because-the-signature-contains-a-generic-type--with-a-generic-argument-type-that-doesnt-implement-inativeobject"></a>
+
+- [MT4167](https://learn.microsoft.com/dotnet/ios/messages/mt4167): Cannot register the method '\*' because the signature contains a generic type (\*) with a generic argument type that doesn't implement INativeObject (*).
 <a name="MT4168"></a>
 
 <a id="mt4168-cannot-register-the-type-managed_name-because-its-objective-c-name-exported_name-is-an-objective-c-keyword-please-use-a-different-name"></a>
@@ -1990,6 +1992,11 @@ Errors and warnings are now documented on individual pages. See the [complete di
 <a id="mt4180-cannot-construct-an-instance-of-the-type--from-objective-c-because-the-type-is-abstract-runtime-exception"></a>
 
 - [MT4180](https://learn.microsoft.com/dotnet/ios/messages/mt4180): Cannot construct an instance of the type '*' from Objective-C because the type is abstract. [Runtime exception]
+<a name="MT4199"></a>
+
+<a id="mt4199-cannot-export-the-instance-selector-retaincount-on-the-member-typemember-because-the-garbage-collector-must-be-able-to-call-it-without-running-managed-code"></a>
+
+- [MT4199](https://learn.microsoft.com/dotnet/ios/messages/mt4199): Cannot export the instance selector 'retainCount' on the member '{0}.{1}' because the garbage collector must be able to call it without running managed code.
 
 ## MT5xxx: GCC and toolchain error messages
 

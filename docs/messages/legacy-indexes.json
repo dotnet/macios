@@ -2348,7 +2348,8 @@
           {
             "code": "MT4167",
             "headings": [
-              "### MT4167: Cannot register the method '\\*' because the signature contains a generic type (\\*) with a generic argument type that isn't an NSObject subclass (*)."
+              "### MT4167: Cannot register the method '\\*' because the signature contains a generic type (\\*) with a generic argument type that isn't an NSObject subclass (*).",
+              "### MT4167: Cannot register the method '\\*' because the signature contains a generic type (\\*) with a generic argument type that doesn't implement INativeObject (*)."
             ]
           },
           {
@@ -2427,6 +2428,12 @@
             "code": "MT4180",
             "headings": [
               "### MT4180: Cannot construct an instance of the type '*' from Objective-C because the type is abstract. [Runtime exception]"
+            ]
+          },
+          {
+            "code": "MT4199",
+            "headings": [
+              "### MT4199: Cannot export the instance selector 'retainCount' on the member '{type}.{member}' because the garbage collector must be able to call it without running managed code."
             ]
           }
         ]

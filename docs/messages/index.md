@@ -203,7 +203,7 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MM0131](mm0131.md): Product assembly '{0}' not found in assembly list: '{1}'
 - [MM0132](mm0132.md): Unknown optimization: \*. Valid values are: \*
 - [MM0133](mm0133.md): Found more than 1 assembly matching '{0}' choosing first: '{1}'
-- [MM0134](mm0134.md): 32-bit applications should be migrated to 64-bit. (historical)
+- [MM0134](mm0134.md): The optimization '{0}' is no longer supported.
 - [MM0135](mm0135.md): Did not link system framework '{0}' (referenced by assembly '{1}') because it was introduced in {2} {3}, and we're using the {2} {4} SDK.
 - [MM0138](mm0138.md): Building 32-bit apps is not possible when using Xcode 10. Please migrate project to the Unified API. (historical)
 - [MM0139](mm0139.md): Building 32-bit apps is not possible when using Xcode 10. Please change the architecture in the project's Mac Build options to 'x86_64'. (historical)
@@ -579,6 +579,7 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 ## MT0xxx: tool configuration
 
 - [MT0090](mt0090.md): The target framework '{0}' is deprecated. Use '{1}' instead. (historical)
+- [MT0134](mt0134.md): The optimization '{0}' is no longer supported.
 - [MT0148](mt0148.md): Unable to parse the linker flags '{0}' from the LinkWith attribute for the library '{1}' in {2} : {3}
 - [MT0150](mt0150.md): Internal error: The interpreter is currently only available for 64 bits. (historical)
 - [MT0156](mt0156.md): Internal error: byref array is neither string, NSObject or INativeObject. (historical)
@@ -934,7 +935,7 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT4164](mt4164.md): Cannot export the property '\*' because its selector '\*' is an Objective-C keyword. Please use a different name.
 - [MT4165](mt4165.md): The registrar couldn't find the type 'System.Void' in any of the referenced assemblies.
 - [MT4166](mt4166.md): Cannot register the method '\*' because the signature contains a type (\*) that isn't a reference type. (historical)
-- [MT4167](mt4167.md): Cannot register the method '\*' because the signature contains a generic type (\*) with a generic argument type that isn't an NSObject subclass (*). (historical)
+- [MT4167](mt4167.md): Cannot register the method '\*' because the signature contains a generic type (\*) with a generic argument type that doesn't implement INativeObject (*).
 - [MT4168](mt4168.md): Cannot register the type '{managed\_name}' because its Objective-C name '{exported\_name}' is an Objective-C keyword. Please use a different name.
 - [MT4169](mt4169.md): Failed to generate a P/Invoke wrapper for {method}: {message}
 - [MT4170](mt4170.md): The registrar can't convert from '{managed type}' to '{native type}' for the return value in the method {method}.
@@ -948,6 +949,7 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT4178](mt4178.md): The class '{class}' will not be registered because the WatchKit framework has been removed from the iOS SDK.
 - [MT4179](mt4179.md): The registrar found the abstract type '{type}' in the signature for '{member}'. Abstract types should not be used in the signature for a member exported to Objective-C.
 - [MT4180](mt4180.md): Cannot construct an instance of the type '*' from Objective-C because the type is abstract. [Runtime exception] (historical)
+- [MT4199](mt4199.md): Cannot export the instance selector 'retainCount' on the member '{0}.{1}' because the garbage collector must be able to call it without running managed code.
 
 ## MT4xxx: code generation
 

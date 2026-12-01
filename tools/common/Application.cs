@@ -80,7 +80,6 @@ namespace Xamarin.Bundler {
 		public bool? PublishReadyToRun;
 		public string PublishReadyToRunContainerFormat = "";
 
-		public bool CanTrimRegistrarAttributes;
 		public bool? TrimExportAttributes;
 		public HashSet<ExportAttributeRemovalBlocker> TrimExportAttributesBlockers = new HashSet<ExportAttributeRemovalBlocker> ();
 

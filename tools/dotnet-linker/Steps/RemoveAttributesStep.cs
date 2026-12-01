@@ -39,16 +39,19 @@ namespace Xamarin.Linker.Steps {
 			// this avoids calling FullName (which allocates a string)
 			var attr_type = attribute.Constructor.DeclaringType;
 			var preparing = !LinkContext.App.IsPostProcessingAssemblies;
-			if (!preparing && attr_type.Name == "PreserveAttribute")
+			if (preparing && (attr_type.Namespace != Namespaces.Foundation || attr_type.Name != "RegisterAttribute"))
+				return false;
+
+			if (attr_type.Name == "PreserveAttribute")
 				return true;
 
 			switch (attr_type.Namespace) {
 			case Namespaces.ObjCRuntime:
 				switch (attr_type.Name) {
 				case "NativeNameAttribute":
-					return !preparing;
+					return true;
 				case "AdoptsAttribute":
-					return !preparing && LinkContext.App.Optimizations.RegisterProtocols == true;
+					return LinkContext.App.Optimizations.RegisterProtocols == true;
 				}
 				goto default;
 			case Namespaces.Foundation:
@@ -56,7 +59,6 @@ namespace Xamarin.Linker.Steps {
 				case "RegisterAttribute":
 					return preparing
 						&& LinkContext.App.Optimizations.TrimRegisterAttributes == true
-						&& LinkContext.App.CanTrimRegistrarAttributes
 						&& LinkContext.App.Registrar == Xamarin.Bundler.RegistrarMode.TrimmableStatic
 						&& !LinkContext.App.DynamicRegistrationSupported
 						&& provider is TypeDefinition type
@@ -64,7 +66,7 @@ namespace Xamarin.Linker.Steps {
 						&& isDirectBinding == true;
 				case "ProtocolAttribute":
 				case "ProtocolMemberAttribute":
-					return !preparing && LinkContext.App.Optimizations.RegisterProtocols == true;
+					return LinkContext.App.Optimizations.RegisterProtocols == true;
 				}
 				goto default;
 			default:

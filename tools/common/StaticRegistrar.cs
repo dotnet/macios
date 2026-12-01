@@ -716,7 +716,7 @@ namespace Registrar {
 				return true;
 
 			if (name == StringConstants.RegisterAttribute)
-				return App.CanTrimRegistrarAttributes;
+				return App.Registrar == RegistrarMode.TrimmableStatic;
 
 			return name == StringConstants.ExportAttribute && (App.TrimExportAttributes == true || App.Registrar == RegistrarMode.Static);
 		}

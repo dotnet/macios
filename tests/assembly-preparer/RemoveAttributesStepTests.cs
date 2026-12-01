@@ -4,6 +4,7 @@
 using MonoTouch.Tuner;
 
 using Xamarin.Linker;
+using Xamarin.Linker.Steps;
 
 namespace AssemblyPreparerTests;
 
@@ -23,6 +24,7 @@ public class RemoveAttributesStepTests : BaseClass {
 		[Register ("NativeWrapperAncestor", true)]
 		public class WrapperAncestor : NSObject {}
 
+		[Preserve]
 		[Register ("NativeApplicationSubclass")]
 		public class ApplicationSubclass : WrapperAncestor {}
 
@@ -35,25 +37,23 @@ public class RemoveAttributesStepTests : BaseClass {
 		}
 		""";
 
-	[TestCase (true, RegistrarMode.TrimmableStatic, "link", false, true)]
-	[TestCase (false, RegistrarMode.TrimmableStatic, "link", false, false)]
-	[TestCase (true, RegistrarMode.ManagedStatic, "link", false, false)]
-	[TestCase (true, RegistrarMode.TrimmableStatic, "copy", false, false)]
-	[TestCase (true, RegistrarMode.TrimmableStatic, "link", true, false)]
-	[TestCase (true, RegistrarMode.TrimmableStatic, "link", false, false, "-trim-register-attributes")]
-	[TestCase (false, RegistrarMode.TrimmableStatic, "link", false, false, "+trim-register-attributes")]
-	[TestCase (true, RegistrarMode.TrimmableStatic, "link", false, false, "-trim-register-attributes", XamarinRuntime.NativeAOT)]
-	[TestCase (true, RegistrarMode.TrimmableStatic, "link", false, true, "+trim-register-attributes", XamarinRuntime.NativeAOT)]
-	[TestCase (true, RegistrarMode.TrimmableStatic, "link", false, false, null, XamarinRuntime.NativeAOT, false)]
-	[TestCase (true, RegistrarMode.TrimmableStatic, "link", false, false, "+trim-register-attributes", XamarinRuntime.CoreCLR, false)]
-	[TestCase (true, RegistrarMode.TrimmableStatic, "link", false, true, "-trim-register-attributes", XamarinRuntime.CoreCLR, true)]
-	[TestCase (true, RegistrarMode.TrimmableStatic, "link", true, false, null, XamarinRuntime.CoreCLR, true)]
-	public void Preparation (bool eligible, RegistrarMode registrar, string trimMode, bool dynamicRegistrationSupported, bool expectedRemoval, string? optimization = null, XamarinRuntime runtime = XamarinRuntime.MonoVM, bool? trimRegisterAttributes = null)
+	[TestCase (RegistrarMode.TrimmableStatic, "link", false, true)]
+	[TestCase (RegistrarMode.ManagedStatic, "link", false, false)]
+	[TestCase (RegistrarMode.TrimmableStatic, "copy", false, false)]
+	[TestCase (RegistrarMode.TrimmableStatic, "link", true, false)]
+	[TestCase (RegistrarMode.TrimmableStatic, "link", false, false, "-trim-register-attributes")]
+	[TestCase (RegistrarMode.ManagedStatic, "link", false, false, "+trim-register-attributes")]
+	[TestCase (RegistrarMode.TrimmableStatic, "link", false, false, "-trim-register-attributes", XamarinRuntime.NativeAOT)]
+	[TestCase (RegistrarMode.TrimmableStatic, "link", false, true, "+trim-register-attributes", XamarinRuntime.NativeAOT)]
+	[TestCase (RegistrarMode.TrimmableStatic, "link", false, false, null, XamarinRuntime.NativeAOT, false)]
+	[TestCase (RegistrarMode.TrimmableStatic, "link", false, false, "+trim-register-attributes", XamarinRuntime.CoreCLR, false)]
+	[TestCase (RegistrarMode.TrimmableStatic, "link", false, true, "-trim-register-attributes", XamarinRuntime.CoreCLR, true)]
+	[TestCase (RegistrarMode.TrimmableStatic, "link", true, false, null, XamarinRuntime.CoreCLR, true)]
+	public void Preparation (RegistrarMode registrar, string trimMode, bool dynamicRegistrationSupported, bool expectedRemoval, string? optimization = null, XamarinRuntime runtime = XamarinRuntime.MonoVM, bool? trimRegisterAttributes = null)
 	{
 		var directory = Xamarin.Cache.CreateTemporaryDirectory ();
 		var config = $"""
 			AssemblyName=Microsoft.iOS.dll
-			CanTrimRegistrarAttributes={eligible}
 			DynamicRegistrationSupported={dynamicRegistrationSupported}
 			XamarinRuntime={runtime}
 			{(optimization is null ? "" : $"Optimize={optimization}")}
@@ -83,6 +83,7 @@ public class RemoveAttributesStepTests : BaseClass {
 			AssertRegister (assembly.MainModule.GetType (name), !expectedRemoval);
 		AssertRegister (assembly.MainModule.GetType ("WrapperAncestor"), true);
 		AssertRegister (assembly.MainModule.GetType ("ApplicationSubclass"), true);
+		Assert.That (assembly.MainModule.GetType ("ApplicationSubclass").CustomAttributes.Any (v => v.AttributeType.FullName == "Foundation.PreserveAttribute"), Is.True, "Preserve retained during preparation");
 		AssertRegister (assembly.MainModule.GetType ("NonNSObject"), true);
 	}
 
@@ -93,7 +94,6 @@ public class RemoveAttributesStepTests : BaseClass {
 		var directory = Xamarin.Cache.CreateTemporaryDirectory ();
 		var config = $"""
 			AssemblyName=Microsoft.iOS.dll
-			CanTrimRegistrarAttributes=true
 			DynamicRegistrationSupported=false
 			Registrar=trimmable-static
 			CacheDirectory={directory}
@@ -142,6 +142,11 @@ public class RemoveAttributesStepTests : BaseClass {
 		Assert.That (header, Does.Not.Contain ("NativeSkippedWrapper"), "Skipped wrapper is not registered");
 		Assert.That (header, Does.Contain ("__attribute__((objc_class_stub))"), "Recovered stub declaration");
 		Assert.That (source, Does.Contain ("[NativeStubWrapper class];"), "Recovered stub initialization");
+
+		new RemoveAttributesStep ().Process (context);
+		var applicationSubclass = context.GetAssemblies ().SelectMany (v => v.MainModule.Types).Single (v => v.Name == "ApplicationSubclass");
+		AssertRegister (applicationSubclass, true);
+		Assert.That (applicationSubclass.CustomAttributes.Any (v => v.AttributeType.FullName == "Foundation.PreserveAttribute"), Is.False, "Preserve removed during post-processing");
 	}
 
 	static void AssertRegister (TypeDefinition type, bool expected)

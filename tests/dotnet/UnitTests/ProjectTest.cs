@@ -777,6 +777,24 @@ namespace Xamarin.Tests {
 			Assert.That (DotNet.GetProperty (projectPath, "ComputedPlatform", properties), Is.EqualTo (expectedSimulator ? "iPhoneSimulator" : "iPhone"), "ComputedPlatform");
 		}
 
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", true)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", false)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64", false)]
+		public void RuntimeIdentifiersWithInferredRuntimeIdentifier (ApplePlatform platform, string runtimeIdentifiers, bool readyToRun)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			var projectPath = GetProjectPath ("MySimpleApp", platform: platform);
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["UseMonoRuntime"] = "false";
+			properties ["_IsPublishing"] = "true";
+			properties ["PublishReadyToRun"] = readyToRun ? "true" : "false";
+			properties ["SelfContained"] = readyToRun ? "false" : "true";
+
+			Assert.That (DotNet.GetProperty (projectPath, "UseCurrentRuntimeIdentifier", properties), Is.EqualTo ("true"), "SDK host RID inference");
+			Assert.That (DotNet.GetProperty (projectPath, "RuntimeIdentifier", properties), Is.Empty, "Outer build RuntimeIdentifier");
+			Assert.That (DotNet.GetProperty (projectPath, "RuntimeIdentifiers", properties), Is.EqualTo (runtimeIdentifiers), "RuntimeIdentifiers");
+		}
+
 		[Test]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64")]
 		public void IsNotOverrideRuntimeIdentifier (ApplePlatform platform, string runtimeIdentifiers)

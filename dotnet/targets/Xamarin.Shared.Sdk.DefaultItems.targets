@@ -20,6 +20,11 @@
 	</ItemGroup>
 
 	<!-- Architecture -->
+	<!-- The .NET SDK can infer a host RuntimeIdentifier after our early conflict resolution. Clear it for the outer multi-RID build. -->
+	<PropertyGroup Condition="'$(RuntimeIdentifiers)' != '' And '$(RuntimeIdentifier)' != ''">
+		<RuntimeIdentifier />
+	</PropertyGroup>
+
 	<PropertyGroup>
 		<_ComputeTargetArchitecturesDependsOn>
 			$(_ComputeTargetArchitecturesDependsOn);

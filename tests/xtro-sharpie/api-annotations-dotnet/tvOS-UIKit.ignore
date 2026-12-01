@@ -399,5 +399,4 @@
 ## Existing deprecations exposed by fixing Objective-C class-selector matching.
 !deprecated-attribute-missing! +NSCollectionLayoutGroup::horizontalGroupWithLayoutSize:subitem:count: missing a [Deprecated] attribute
 !deprecated-attribute-missing! +NSCollectionLayoutGroup::verticalGroupWithLayoutSize:subitem:count: missing a [Deprecated] attribute
-!deprecated-attribute-missing! +UIScreen::mainScreen missing a [Deprecated] attribute
 !deprecated-attribute-missing! +UIScreen::screens missing a [Deprecated] attribute

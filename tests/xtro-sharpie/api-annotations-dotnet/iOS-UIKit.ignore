@@ -463,6 +463,5 @@
 !deprecated-attribute-missing! +NSCollectionLayoutGroup::horizontalGroupWithLayoutSize:subitem:count: missing a [Deprecated] attribute
 !deprecated-attribute-missing! +NSCollectionLayoutGroup::verticalGroupWithLayoutSize:subitem:count: missing a [Deprecated] attribute
 !deprecated-attribute-missing! +UIFontPickerViewControllerConfiguration::filterPredicateForFilteredLanguages: missing a [Deprecated] attribute
-!deprecated-attribute-missing! +UIScreen::mainScreen missing a [Deprecated] attribute
 !deprecated-attribute-missing! +UIScreen::screens missing a [Deprecated] attribute
 !deprecated-attribute-missing! +UIViewController::attemptRotationToDeviceOrientation missing a [Deprecated] attribute

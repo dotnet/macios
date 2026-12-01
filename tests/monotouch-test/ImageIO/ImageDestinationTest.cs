@@ -106,7 +106,7 @@ namespace MonoTouchFixtures.ImageIO {
 			destination.AddImage (source, 0);
 
 			Assert.That (useSave ? destination.Save () : destination.Close (), Is.True, "Save result");
-			Assert.That (destination.Handle, Is.EqualTo (IntPtr.Zero), "Disposed");
+			Assert.That ((IntPtr) destination.Handle, Is.EqualTo (IntPtr.Zero), "Disposed");
 			Assert.That (destData.Length, Is.GreaterThan ((nuint) 0), "Saved data");
 			using var savedSource = CGImageSource.FromData (destData);
 			Assert.That (savedSource, Is.Not.Null, "Saved source");

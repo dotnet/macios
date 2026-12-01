@@ -1788,4 +1788,40 @@ static void create_thread_exit_object_key (void)
 }
 @end
 
+@interface MatrixOutputTest : NSObject
+-(BOOL) getMatrix: (simd_float4x4 *) output joint: (id) joint error: (NSError **) error;
+@end
+
+@implementation MatrixOutputTest
+-(BOOL) getMatrix: (simd_float4x4 *) output joint: (id) joint error: (NSError **) error
+{
+	if ((uintptr_t) output % 16 != 0) {
+		*error = [NSError errorWithDomain: @"MatrixOutputTest" code: 16 userInfo: nil];
+		return NO;
+	}
+
+	if (joint == nil) {
+		*error = [NSError errorWithDomain: @"MatrixOutputTest" code: 42 userInfo: nil];
+		return NO;
+	}
+
+	for (int column = 0; column < 4; column++)
+		for (int row = 0; row < 4; row++)
+			output->columns [column] [row] = 4 * column + row + 1;
+	*error = nil;
+	return YES;
+}
+@end
+
+@interface MatrixOutputTestDerived : MatrixOutputTest
+@end
+
+@implementation MatrixOutputTestDerived
+@end
+
+id x_create_matrix_output_test (void)
+{
+	return [MatrixOutputTestDerived new];
+}
+
 #include "libtest.decompile.m"

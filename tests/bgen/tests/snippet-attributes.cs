@@ -48,14 +48,14 @@ namespace NS {
 
 	[BaseType (typeof (NSObject))]
 	[ConstructorSnippet ("Console.WriteLine (\"Constructor!\");")]
-	interface ConstructorNotOptimizable : NSCoding {
+	interface ConstructorNotOptimizable : INSCoding {
 		[Export ("initWithValue:")]
 		NativeHandle Constructor (int value);
 	}
 
 	[BaseType (typeof (NSObject))]
 	[ConstructorSnippet ("Console.WriteLine (\"Constructor!\");", Optimizable = true)]
-	interface ConstructorOptimizable : NSCoding {
+	interface ConstructorOptimizable : INSCoding {
 		[Export ("initWithValue:")]
 		NativeHandle Constructor (int value);
 	}

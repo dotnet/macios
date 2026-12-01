@@ -121,14 +121,18 @@ namespace Xamarin.MacDev.Tasks {
 					var eq = arg.IndexOfAny (separators);
 					var value = string.Empty;
 					var name = arg;
-					var nextValue = string.Empty;
 					var hasValue = false;
 					if (eq >= 0) {
 						name = arg.Substring (0, eq);
 						value = arg.Substring (eq + 1);
 						hasValue = true;
-					} else if (i < args.Length - 1) {
-						nextValue = args [i + 1];
+					}
+
+					string GetRequiredValue ()
+					{
+						if (hasValue)
+							return value;
+						return i < args.Length - 1 ? args [++i] : "";
 					}
 
 					switch (name) {
@@ -161,16 +165,13 @@ namespace Xamarin.MacDev.Tasks {
 						verbosity--;
 						break;
 					case "marshal-managed-exceptions":
-						value = hasValue ? value : nextValue; // requires a value, which might be the next option
-						MarshalManagedExceptionMode = value;
+						MarshalManagedExceptionMode = GetRequiredValue ();
 						break;
 					case "marshal-objectivec-exceptions":
-						value = hasValue ? value : nextValue; // requires a value, which might be the next option
-						MarshalObjectiveCExceptionMode = value;
+						MarshalObjectiveCExceptionMode = GetRequiredValue ();
 						break;
 					case "custom_bundle_name":
-						value = hasValue ? value : nextValue; // requires a value, which might be the next option
-						CustomBundleName = value;
+						CustomBundleName = GetRequiredValue ();
 						break;
 					case "optimize":
 						if (!string.IsNullOrEmpty (Optimize))
@@ -184,11 +185,10 @@ namespace Xamarin.MacDev.Tasks {
 						RequirePInvokeWrappers = string.IsNullOrEmpty (value) ? "true" : value;
 						break;
 					case "registrar":
-						value = hasValue ? value : nextValue; // requires a value, which might be the next option
-						Registrar = value;
+						Registrar = GetRequiredValue ();
 						break;
 					case "setenv":
-						value = hasValue ? value : nextValue; // requires a value, which might be the next option
+						value = GetRequiredValue ();
 						var colon = value.IndexOfAny (separators);
 						var item = new TaskItem (value.Substring (0, colon));
 						item.SetMetadata ("Value", value.Substring (colon + 1));
@@ -200,8 +200,7 @@ namespace Xamarin.MacDev.Tasks {
 					case "xml":
 						if (xml is null)
 							xml = new List<string> ();
-						value = hasValue ? value : nextValue; // requires a value, which might be the next option
-						xml.Add (value);
+						xml.Add (GetRequiredValue ());
 						break;
 					case "nostrip":
 						if (!ParseBool (value))
@@ -209,7 +208,7 @@ namespace Xamarin.MacDev.Tasks {
 						break;
 					case "gcc_flags": // mtouch uses gcc_flags
 					case "link_flags": // mmp uses link_flags
-						value = hasValue ? value : nextValue; // requires a value, which might be the next option
+						value = GetRequiredValue ();
 						if (!StringUtils.TryParseArguments (value, out var lf, out var ex)) {
 							Log.LogError (MSBStrings.E0189 /* Could not parse the custom linker argument(s) '-{0}': {1} */, $"-{name}={value}", ex.Message);
 							continue;

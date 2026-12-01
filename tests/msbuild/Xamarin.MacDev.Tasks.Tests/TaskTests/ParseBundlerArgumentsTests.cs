@@ -50,6 +50,32 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (task.AssemblyILStrippingRequested, Is.EqualTo (requested));
 		}
 
+		[TestCase ("--custom_bundle_name --nostrip:false", "--nostrip:false")]
+		[TestCase ("--custom_bundle_name=--nostrip:false", "--nostrip:false")]
+		public void BundleNameDoesNotRequestAssemblyILStripping (string option, string expectedName)
+		{
+			var task = CreateTask<CustomParseBundlerArguments> ();
+			task.ExtraArgs = option;
+			ExecuteTask (task);
+			Assert.That (task.CustomBundleName, Is.EqualTo (expectedName));
+			Assert.That (task.AssemblyILStrippingRequested, Is.Null);
+		}
+
+		[TestCase ("--marshal-managed-exceptions --nostrip:false")]
+		[TestCase ("--marshal-objectivec-exceptions --nostrip:false")]
+		[TestCase ("--registrar --nostrip:false")]
+		[TestCase ("--setenv --nostrip:false")]
+		[TestCase ("--xml --nostrip:false")]
+		[TestCase ("--gcc_flags --nostrip:false")]
+		[TestCase ("--link_flags --nostrip:false")]
+		public void RequiredValueDoesNotRequestAssemblyILStripping (string option)
+		{
+			var task = CreateTask<CustomParseBundlerArguments> ();
+			task.ExtraArgs = option;
+			ExecuteTask (task);
+			Assert.That (task.AssemblyILStrippingRequested, Is.Null, option);
+		}
+
 		[Test]
 		public void NoSymbolStrip ()
 		{

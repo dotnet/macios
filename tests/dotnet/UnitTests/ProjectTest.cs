@@ -4754,8 +4754,9 @@ namespace Xamarin.Tests {
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			var projectPath = Path.Combine (Configuration.SourceRoot, "dotnet", "targets", "Xamarin.Shared.Sdk.targets");
 			var properties = new Dictionary<string, string> ();
-			properties ["_XamarinSdkRootDirectory"] = Path.GetDirectoryName (Configuration.GetSdkRoot (platform))!;
-			properties ["_TaskAssemblyName"] = Path.Combine (Configuration.GetSdkRoot (platform), "msbuild", Configuration.DotNetTfm, "Xamarin.MacDev.Tasks.dll");
+			var sdkRoot = Configuration.GetSdkRoot (platform);
+			properties ["_XamarinSdkRootDirectory"] = Path.GetDirectoryName (sdkRoot) ?? throw new InvalidOperationException ($"No parent directory for SDK tools path '{sdkRoot}'.");
+			properties ["_TaskAssemblyName"] = Path.Combine (sdkRoot, "msbuild", Configuration.DotNetTfm, "Xamarin.MacDev.Tasks.dll");
 			properties ["_PlatformName"] = platform.AsString ();
 			properties ["_TargetsDirectory"] = Path.Combine (Configuration.SourceRoot, "msbuild", "Xamarin.Shared") + Path.DirectorySeparatorChar;
 			properties ["OutputType"] = "Library";
@@ -4774,14 +4775,16 @@ namespace Xamarin.Tests {
 		[TestCase ("", "-nostrip:0", "--nostrip:false is not supported because assembly IL stripping has been removed.")]
 		[TestCase ("false", "--nostrip", null)]
 		[TestCase ("", "--nosymbolstrip", null)]
+		[TestCase ("", "--custom_bundle_name --nostrip:false", null)]
 		public void AssemblyILStrippingProperties (string propertyValue, string extraArgs, string? expectedError)
 		{
 			var platform = ApplePlatform.iOS;
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			var projectPath = Path.Combine (Configuration.SourceRoot, "dotnet", "targets", "Xamarin.Shared.Sdk.targets");
 			var properties = new Dictionary<string, string> ();
-			properties ["_XamarinSdkRootDirectory"] = Path.GetDirectoryName (Configuration.GetSdkRoot (platform))!;
-			properties ["_TaskAssemblyName"] = Path.Combine (Configuration.GetSdkRoot (platform), "msbuild", Configuration.DotNetTfm, "Xamarin.MacDev.Tasks.dll");
+			var sdkRoot = Configuration.GetSdkRoot (platform);
+			properties ["_XamarinSdkRootDirectory"] = Path.GetDirectoryName (sdkRoot) ?? throw new InvalidOperationException ($"No parent directory for SDK tools path '{sdkRoot}'.");
+			properties ["_TaskAssemblyName"] = Path.Combine (sdkRoot, "msbuild", Configuration.DotNetTfm, "Xamarin.MacDev.Tasks.dll");
 			properties ["_PlatformName"] = platform.AsString ();
 			properties ["_TargetsDirectory"] = Path.Combine (Configuration.SourceRoot, "msbuild", "Xamarin.Shared") + Path.DirectorySeparatorChar;
 			properties ["OutputType"] = "Library";

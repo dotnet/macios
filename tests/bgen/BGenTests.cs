@@ -2029,6 +2029,12 @@ namespace Test {
 			bgen.AssertApiCallsMethod (type.Methods.Single (v => v.Name == "set_Object"), "GetHandle", "AllowNull setter accepts a null object");
 			bgen.AssertApiCallsMethod (type.Methods.Single (v => v.Name == "set_RequiredObject"), "GetNonNullHandle", "Non-nullable setter unchanged");
 
+			if (profile != Profile.macOSMobile) {
+				var appearanceContents = File.ReadAllText (Path.Combine (bgen.TmpDirectory!, "AllowNullProperties", "AppearanceProperties.g.cs"));
+				Assert.That (appearanceContents, Does.Contain ("public virtual global::UIKit.UIColor Color"), "Non-nullable instance getter");
+				Assert.That (appearanceContents, Does.Contain ("public virtual global::UIKit.UIColor? Color"), "Nullable appearance proxy getter");
+			}
+
 			foreach (var typeName in new [] { "IPropertiesProtocol", "PropertiesProtocol", "PropertiesProtocolWrapper", "ProtocolImplementation" }) {
 				var protocolType = bgen.ApiAssembly.MainModule.GetType ($"AllowNullProperties.{typeName}");
 				var property = protocolType.Properties.Single (v => v.Name == "Object");

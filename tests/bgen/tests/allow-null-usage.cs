@@ -23,6 +23,15 @@ namespace AllowNullProperties {
 			accessibility.AccessibilityUserInputLabels = null;
 			accessibility.AccessibilityUserInputLabels.ToString ();
 		}
+
+		static void UseAppearance (AppearanceProperties properties)
+		{
+			properties.Color = null;
+			properties.Color.ToString ();
+			AppearanceProperties.Appearance.Color = null;
+			if (AppearanceProperties.Appearance.Color is { } color)
+				color.ToString ();
+		}
 #else
 		static void UseAppKit (AppKit.NSAlert alert, AppKit.NSObjectController controller)
 		{

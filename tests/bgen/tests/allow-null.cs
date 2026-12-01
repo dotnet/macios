@@ -58,4 +58,14 @@ namespace AllowNullProperties {
 	[BaseType (typeof (NSObject))]
 	interface ProtocolImplementation : PropertiesProtocol {
 	}
+
+#if !MONOMAC
+	[BaseType (typeof (UIKit.UIView))]
+	interface AppearanceProperties {
+		[Export ("color")]
+		[Appearance]
+		[AllowNull]
+		UIKit.UIColor Color { get; set; }
+	}
+#endif
 }

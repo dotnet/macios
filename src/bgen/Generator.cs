@@ -4075,7 +4075,8 @@ public partial class Generator : IMemberGatherer {
 		Type? inlinedType = pi.DeclaringType == type ? null : type;
 		GetAccessorInfo (pi, out var getter, out var setter, out var generate_getter, out var generate_setter);
 
-		var nullable = !pi.PropertyType.IsValueType && AttributeManager.IsNullable (pi);
+		var nullable = !pi.PropertyType.IsValueType && (AttributeManager.IsNullable (pi) ||
+			(is_appearance && AttributeManager.HasAllowNullAttribute (pi)));
 
 		// So we don't hide the get or set of a parent property with the same name, we need to see if we have a parent declaring the same property
 		var parentBaseType = TypeManager.GetParentTypeWithSameNamedProperty (ReflectionExtensions.GetBaseTypeAttribute (type, this), pi.Name);
@@ -4200,7 +4201,8 @@ public partial class Generator : IMemberGatherer {
 			var bindAsAttrib = GetOneBindAsAttribute (minfo.mi);
 			propertyTypeName = TypeManager.FormatType (bindAsAttrib.Type.DeclaringType, bindAsAttrib.Type);
 			// it remains nullable only if the BindAs type can be null (i.e. a reference type)
-			nullable = !bindAsAttrib.Type.IsValueType && AttributeManager.IsNullable (pi);
+			nullable = !bindAsAttrib.Type.IsValueType && (AttributeManager.IsNullable (pi) ||
+				(is_appearance && AttributeManager.HasAllowNullAttribute (pi)));
 		} else {
 			// Only apply nullability bytes for void-returning delegate types (Action<> variants).
 			// Func<> types have a covariant TResult which creates a type mismatch with the

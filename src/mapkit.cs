@@ -2324,7 +2324,7 @@ namespace MapKit {
 		[Export ("createPath")]
 		void CreatePath ();
 
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[NullAllowed]
 		[Export ("path")]
 		CGPath Path { get; set; }
 

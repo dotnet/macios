@@ -169,9 +169,12 @@ namespace CoreVideo {
 		FlushExcessBuffers = 1,
 	}
 
+	/// <summary>Enumerates how the alpha channel of an image buffer relates to its color channels.</summary>
 	public enum CVImageBufferAlphaChannelMode {
+		/// <summary>The color channels are not multiplied by the alpha channel.</summary>
 		[Field ("kCVImageBufferAlphaChannelMode_StraightAlpha")]
 		Straight,
+		/// <summary>The color channels are already multiplied by the alpha channel.</summary>
 		[Field ("kCVImageBufferAlphaChannelMode_PremultipliedAlpha")]
 		Premultiplied,
 	}

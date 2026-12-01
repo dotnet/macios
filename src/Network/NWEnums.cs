@@ -467,15 +467,20 @@ namespace Network {
 		Datagram = 3,
 	}
 
+	/// <summary>Enumerates the quality levels of a network link.</summary>
 	[NativeName ("nw_link_quality_t")]
 #if XAMCORE_5_0
 	public enum NWLinkQuality : byte {
 #else
 	public enum NWLinkQuality : uint {
 #endif
+		/// <summary>No link quality measurement is available.</summary>
 		Unknown = 0,
+		/// <summary>The link quality is minimal.</summary>
 		Minimal = 10,
+		/// <summary>The link quality is moderate.</summary>
 		Moderate = 20,
+		/// <summary>The link quality is good.</summary>
 		Good = 30,
 	}
 }

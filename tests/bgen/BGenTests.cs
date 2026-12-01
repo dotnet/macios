@@ -752,6 +752,44 @@ namespace Test {
 			Assert.That (mixed.Split ("GetInt32Value (LegacyKeys.LegacyKey!)").Length - 1, Is.EqualTo (2), "Legacy key selection");
 			Assert.That (mixed, Does.Contain ("GetInt32Value (LegacyKeys.LegacyKey)"), "Qualified legacy key");
 			Assert.That (mixed, Does.Contain ("GetInt32Value (Keys.Inline)"), "Inline key in legacy dictionary");
+
+			var collisions = bgen.ApiAssembly.MainModule.GetType ("InlineStrongDictionary.Collisions.MixedOptions");
+			Assert.That (collisions.NestedTypes.Single ().Name, Is.EqualTo ("__Keys"), "Reserve container and qualified export names");
+			var qualified = bgen.ApiAssembly.MainModule.GetType ("InlineStrongDictionary.Collisions.QualifiedOptions");
+			Assert.That (qualified.NestedTypes.Single ().Name, Is.EqualTo ("_Keys"), "Reserve export name without a container");
+			void AssertKeyAccess (TypeDefinition dictionary, string propertyName, string keyType, string keyName)
+			{
+				var property = dictionary.Properties.Single (v => v.Name == propertyName);
+				foreach (var accessor in new [] { property.GetMethod, property.SetMethod }) {
+					var calls = accessor.Body.Instructions.Where (v => v.Operand is MethodReference method &&
+						method.DeclaringType.FullName == keyType && method.Name == "get_" + keyName);
+					Assert.That (calls.Count (), Is.EqualTo (1), dictionary.FullName + "." + accessor.Name);
+				}
+			}
+			AssertKeyAccess (collisions, "Value", "InlineStrongDictionary.Collisions.Keys", "ValueKey");
+			AssertKeyAccess (collisions, "Renamed", "InlineStrongDictionary.Collisions.Keys", "ValueKey");
+			AssertKeyAccess (collisions, "Qualified", "InlineStrongDictionary.Collisions._Keys", "OtherKey");
+			AssertKeyAccess (collisions, "ValueKey", collisions.FullName + "/__Keys", "ValueKey");
+			AssertKeyAccess (collisions, "OtherKey", collisions.FullName + "/__Keys", "OtherKey");
+			AssertKeyAccess (qualified, "Legacy", "InlineStrongDictionary.Collisions.Keys", "ValueKey");
+			AssertKeyAccess (qualified, "ValueKey", qualified.FullName + "/_Keys", "ValueKey");
+
+			foreach (var propertyName in new [] { "DeviceOnly", "SimulatorVersion" }) {
+				var key = keys.Properties.Single (v => v.Name == propertyName);
+				var attributeName = propertyName == "DeviceOnly" ? "UnsupportedSimulatorAttribute" : "SupportedSimulatorAttribute";
+				var version = propertyName == "DeviceOnly" ? "" : "18.1";
+				string [] expected = profile switch {
+					Profile.iOS => new [] { "ios" + version },
+					Profile.tvOS => new [] { "tvos" + version },
+					_ => [],
+				};
+				foreach (var provider in new ICustomAttributeProvider [] { key, key.GetMethod }) {
+					var attributes = provider.CustomAttributes.Where (v =>
+						v.AttributeType.Name == "SupportedSimulatorAttribute" || v.AttributeType.Name == "UnsupportedSimulatorAttribute").ToArray ();
+					Assert.That (attributes.Select (v => v.AttributeType.Name), Is.All.EqualTo (attributeName), propertyName + " attribute type");
+					Assert.That (attributes.Select (v => (string) v.ConstructorArguments [0].Value), Is.EqualTo (expected), propertyName + " simulator availability");
+				}
+			}
 		}
 
 		[Test]

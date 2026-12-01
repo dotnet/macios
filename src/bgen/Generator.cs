@@ -1943,6 +1943,15 @@ public partial class Generator : IMemberGatherer {
 				var properties = dictType.GatherProperties (this).Where (pi => !pi.IsUnavailable (this)).ToArray ();
 				var inlineFields = properties.Where (pi => AttributeManager.HasAttribute<FieldAttribute> (pi)).ToArray ();
 				var keyMemberNames = new HashSet<string> (properties.Select (pi => pi.Name), StringComparer.Ordinal) { typeName };
+				if (!string.IsNullOrEmpty (keyContainerType))
+					keyMemberNames.Add (keyContainerType.Split ('.') [0].TrimStart ('@'));
+				foreach (var pi in properties) {
+					foreach (var export in AttributeManager.GetCustomAttributes<ExportAttribute> (pi)) {
+						var selector = export.Selector;
+						if (selector?.IndexOf ('.') >= 0)
+							keyMemberNames.Add (selector.Split ('.') [0].TrimStart ('@'));
+					}
+				}
 				var keysTypeName = "Keys";
 				while (!keyMemberNames.Add (keysTypeName))
 					keysTypeName = "_" + keysTypeName;
@@ -1965,8 +1974,11 @@ public partial class Generator : IMemberGatherer {
 						print ("static NSString? {0};", cacheName);
 						print ("[Field (\"{0}\", \"{1}\")]", field.SymbolName, libraryPath ?? libraryName);
 						PrintPlatformAttributes (pi);
+						PrintSimulatorAvailabilityAttributes (pi);
 						print ("internal static NSString {0} {{", pi.Name);
 						indent++;
+						PrintSimulatorAvailabilityAttributes (pi);
+						PrintSimulatorAvailabilityAttributes (pi.GetGetMethod ());
 						print ("get {");
 						indent++;
 						print ("if ({0} is null)", cacheName);

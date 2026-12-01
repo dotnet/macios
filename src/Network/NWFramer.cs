@@ -123,7 +123,7 @@ namespace Network {
 		[DllImport (Constants.NetworkLibrary)]
 		unsafe static extern void nw_framer_set_output_handler (OS_nw_framer framer, void* output_handler);
 
-		[UserDelegateType (typeof (Action<NWFramer, NWFramerMessage?, ulong, bool>))]
+		[UserDelegateType (typeof (Action<NWFramer, NWFramerMessage, ulong, bool>))]
 		[UnmanagedCallersOnly]
 		static void TrampolineOutputHandler (IntPtr block, OS_nw_framer framer, OS_nw_protocol_metadata message, nuint message_length, byte is_complete)
 		{

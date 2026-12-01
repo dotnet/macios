@@ -86,6 +86,7 @@ namespace CoreGraphics {
 			return Runtime.GetINativeObject<CGDisplayStream> (handle, owns: true);
 		}
 
+		[UserDelegateType (typeof (CGDisplayStreamFrameAvailableHandler))]
 		[UnmanagedCallersOnly]
 		static void FrameAvailable (IntPtr block, CGDisplayStreamFrameStatus status, ulong displayTime, IntPtr frameSurface, IntPtr update)
 		{
@@ -104,7 +105,12 @@ namespace CoreGraphics {
 
 		/// <summary>Starts delivering frames.</summary>
 		/// <returns>Zero on success, or a CoreGraphics error code.</returns>
-		public int Start () => CGDisplayStreamStart (GetCheckedHandle ());
+		public int Start ()
+		{
+			var result = CGDisplayStreamStart (GetCheckedHandle ());
+			GC.KeepAlive (this);
+			return result;
+		}
 
 		[DllImport (Constants.CoreGraphicsLibrary)]
 		static extern int CGDisplayStreamStop (IntPtr displayStream);
@@ -112,7 +118,12 @@ namespace CoreGraphics {
 		/// <summary>Requests that the stream stop delivering frames.</summary>
 		/// <returns>Zero on success, or a CoreGraphics error code.</returns>
 		/// <remarks>Wait for the callback with <see cref="CGDisplayStreamFrameStatus.Stopped" /> before disposing the stream.</remarks>
-		public int Stop () => CGDisplayStreamStop (GetCheckedHandle ());
+		public int Stop ()
+		{
+			var result = CGDisplayStreamStop (GetCheckedHandle ());
+			GC.KeepAlive (this);
+			return result;
+		}
 
 		[DllImport (Constants.CoreGraphicsLibrary)]
 		static extern IntPtr CGDisplayStreamGetRunLoopSource (IntPtr displayStream);

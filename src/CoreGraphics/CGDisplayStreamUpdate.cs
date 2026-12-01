@@ -67,13 +67,20 @@ namespace CoreGraphics {
 		public void GetMovedRectsDelta (out nfloat dx, out nfloat dy)
 		{
 			CGDisplayStreamUpdateGetMovedRectsDelta (GetCheckedHandle (), out dx, out dy);
+			GC.KeepAlive (this);
 		}
 
 		[DllImport (Constants.CoreGraphicsLibrary)]
 		static extern nuint CGDisplayStreamUpdateGetDropCount (IntPtr update);
 
 		/// <summary>Gets the number of frames dropped since the previous callback.</summary>
-		public nuint DropCount => CGDisplayStreamUpdateGetDropCount (GetCheckedHandle ());
+		public nuint DropCount {
+			get {
+				var result = CGDisplayStreamUpdateGetDropCount (GetCheckedHandle ());
+				GC.KeepAlive (this);
+				return result;
+			}
+		}
 	}
 }
 

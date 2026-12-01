@@ -57,7 +57,7 @@ namespace Xamarin.Messaging.Build {
 		// Newer MSBuild versions add a 'TaskEnvironment' property to built-in tasks such as MakeDir.
 		// The serialized value describes the Windows machine and can't be deserialized, so remove it
 		// and let the task use its default value, which uses the current process' environment.
-		internal static string RemoveTaskEnvironment (string inputs)
+		static string RemoveTaskEnvironment (string inputs)
 		{
 			if (!inputs.Contains ("\"TaskEnvironment\"", StringComparison.Ordinal))
 				return inputs;

@@ -34,8 +34,15 @@ namespace MonoTouchFixtures.SensorKit {
 		[TestCase ((SRSensor) int.MaxValue)]
 		public void InvalidSensor (SRSensor sensor)
 		{
-			Assert.Throws<ArgumentOutOfRangeException> (() => SRSensorReader.RequestAuthorization ([sensor], _ => { }), "Callback");
-			Assert.Throws<ArgumentOutOfRangeException> (() => SRSensorReader.RequestAuthorizationAsync (sensor), "Async");
+			var callbackException = Assert.Throws<ArgumentOutOfRangeException> (() => SRSensorReader.RequestAuthorization ([sensor], _ => { }), "Callback");
+			Assert.That (callbackException?.ActualValue, Is.EqualTo (sensor), "Callback rejected sensor");
+			Assert.That (callbackException?.ParamName, Is.EqualTo ("sensors"), "Callback parameter");
+			Assert.That (callbackException?.Message, Does.Contain ("native constant"), "Callback reason");
+
+			var asyncException = Assert.Throws<ArgumentOutOfRangeException> (() => SRSensorReader.RequestAuthorizationAsync (sensor), "Async");
+			Assert.That (asyncException?.ActualValue, Is.EqualTo (sensor), "Async rejected sensor");
+			Assert.That (asyncException?.ParamName, Is.EqualTo ("sensors"), "Async parameter");
+			Assert.That (asyncException?.Message, Does.Contain ("native constant"), "Async reason");
 		}
 	}
 }

@@ -35,7 +35,7 @@ namespace SensorKit {
 		{
 			ArgumentNullException.ThrowIfNull (sensors);
 
-			return new NSSet<NSString> (Array.ConvertAll (sensors, sensor => sensor.GetConstant () ?? throw new ArgumentOutOfRangeException (nameof (sensors))));
+			return new NSSet<NSString> (Array.ConvertAll (sensors, sensor => sensor.GetConstant () ?? throw new ArgumentOutOfRangeException (nameof (sensors), sensor, "The sensor does not have an available native constant.")));
 		}
 	}
 }

@@ -19,7 +19,7 @@ namespace Cecil.Tests {
 
 	[TestFixture]
 	public class AttributeTest {
-		[TestCaseSource (typeof (Helper), nameof (Helper.NetPlatformAssemblyDefinitions))]
+		[TestCaseSource (typeof (Helper), nameof (Helper.NetPlatformImplementationAssemblyDefinitions))]
 		public void FontVirtualExports (AssemblyInfo info)
 		{
 			var isMac = info.Platform == ApplePlatform.MacOSX;

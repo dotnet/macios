@@ -161,6 +161,35 @@ namespace MonoTouchFixtures.UIKit {
 		}
 
 		[Test]
+		public void MixedTargetCallbacks ()
+		{
+			using (var ctrl = new UIControl ()) {
+				var counts = new int [3];
+				EventHandler handler = (sender, args) => counts [0]++;
+				Action<UIControl> action = sender => counts [1]++;
+				Action<UIControl, UIEvent> actionWithEvent = (sender, uievent) => counts [2]++;
+				ctrl.AddTarget (handler, UIControlEvent.ValueChanged);
+				ctrl.AddTarget (action, UIControlEvent.ValueChanged);
+				ctrl.AddTarget (actionWithEvent, UIControlEvent.ValueChanged);
+
+				ctrl.SendActionForControlEvents (UIControlEvent.ValueChanged);
+				Assert.That (counts, Is.EqualTo (new int [] { 1, 1, 1 }), "All callback types registered");
+
+				ctrl.RemoveTarget (action, UIControlEvent.ValueChanged);
+				ctrl.SendActionForControlEvents (UIControlEvent.ValueChanged);
+				Assert.That (counts, Is.EqualTo (new int [] { 2, 1, 2 }), "Single-parameter action removed");
+
+				ctrl.RemoveTarget (handler, UIControlEvent.ValueChanged);
+				ctrl.SendActionForControlEvents (UIControlEvent.ValueChanged);
+				Assert.That (counts, Is.EqualTo (new int [] { 2, 1, 3 }), "Event handler removed");
+
+				ctrl.RemoveTarget (actionWithEvent, UIControlEvent.ValueChanged);
+				ctrl.SendActionForControlEvents (UIControlEvent.ValueChanged);
+				Assert.That (counts, Is.EqualTo (new int [] { 2, 1, 3 }), "All callbacks removed");
+			}
+		}
+
+		[Test]
 		public void TargetWithEvent ()
 		{
 			using (var ctrl = new UIControl ())

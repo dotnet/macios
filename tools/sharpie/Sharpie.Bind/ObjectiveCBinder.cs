@@ -510,7 +510,8 @@ public abstract partial class ObjectiveCBinder : IDisposable {
 		}
 		massager.Massage (generator.SyntaxTree);
 
-		if (!generator.SyntaxTree.Descendants.Any (node => node is TypeDeclaration or DelegateDeclaration)) {
+		if (!generator.SyntaxTree.Descendants.Any (node => node is DelegateDeclaration ||
+			node is TypeDeclaration type && (type.Members.Count > 0 || type.Annotation<Decl> () is not null))) {
 			bindingResult.ReportWarning (1001 /* No bindings were generated. Check that the input contains bindable declarations, that the correct language is selected, and that --scope includes the input headers. */);
 			return bindingResult;
 		}

@@ -172,16 +172,47 @@ public class CommandLineTests {
 		Assert.That (File.Exists (binder.OutputStructsAndEnumsPath), Is.False, "No structs and enums file");
 	}
 
-	[Test]
-	public void UnavailableOutput ()
+	[TestCase ("__attribute__((unavailable))\n@interface UnavailableClass\n@end\n")]
+	[TestCase ("void UnavailableFunction (void) __attribute__((unavailable));\n")]
+	[TestCase ("extern const int UnavailableConstant __attribute__((unavailable));\n")]
+	public void UnavailableOutput (string code)
 	{
 		var tmpdir = Cache.CreateTemporaryDirectory ();
 		var header = Path.Combine (tmpdir, "Test.h");
-		File.WriteAllText (header, "__attribute__((unavailable))\n@interface UnavailableClass\n@end\n");
+		File.WriteAllText (header, code);
 		using var binder = CreateTool (Path.Combine (tmpdir, "output"), "--header=" + header, "--namespace=EmptyNamespace");
 		var result = binder.BindInOrOut ();
 		result.AssertSuccess ("");
 		result.AssertWarnings ((1001, "No bindings were generated. Check that the input contains bindable declarations, that the correct language is selected, and that --scope includes the input headers.", null, null));
 		Assert.That (File.Exists (binder.OutputApiDefinitionPath), Is.False, "No API definition file");
+		Assert.That (File.Exists (binder.OutputStructsAndEnumsPath), Is.False, "No structs and enums file");
+	}
+
+	[TestCase ("@interface EmptyNativeType\n@end\n", "ApiDefinition.cs")]
+	[TestCase ("struct EmptyNativeType {};\n", "StructsAndEnums.cs")]
+	public void EmptyNativeType (string code, string fileName)
+	{
+		var tmpdir = Cache.CreateTemporaryDirectory ();
+		var header = Path.Combine (tmpdir, "Test.h");
+		File.WriteAllText (header, code);
+		var output = Path.Combine (tmpdir, "output");
+		using var binder = CreateTool (output, "--header=" + header);
+		var result = binder.BindInOrOut ();
+		result.AssertSuccess (null);
+		result.AssertNoWarnings ();
+		Assert.That (File.ReadAllText (Path.Combine (output, fileName)), Does.Contain ("EmptyNativeType"), "Binding");
+	}
+
+	[Test]
+	public void DetectObjectiveCWithModulesDisabled ()
+	{
+		var tmpdir = Cache.CreateTemporaryDirectory ();
+		var header = Path.Combine (tmpdir, "Test.h");
+		File.WriteAllText (header, "@import Foundation;\n");
+		using var binder = CreateTool (Path.Combine (tmpdir, "output"), "--header=" + header);
+		binder.EnableModules = false;
+		var result = binder.Bind ();
+		result.AssertErrors ((5, "Compilation failed with error: use of '@import' when modules are disabled", header, 1));
+		result.AssertNoWarnings ();
 	}
 }

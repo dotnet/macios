@@ -111,6 +111,22 @@ namespace MonoTouchFixtures.CoreVideo {
 				displayLink.Stop ();
 			}
 		}
+
+		[Test]
+		public void VideoRefreshPeriodAndLatencyTest ()
+		{
+			TestRuntime.AssertNotVSTS ();
+			TestRuntime.IgnoreIfLockedScreen ();
+			using var displayLink = new CVDisplayLink ();
+			var refreshPeriod = displayLink.NominalOutputVideoRefreshPeriod;
+			var latency = displayLink.OutputVideoLatency;
+			Assert.Multiple (() => {
+				Assert.That (refreshPeriod.TimeScale, Is.InRange (0, int.MaxValue), "RefreshPeriod.TimeScale");
+				Assert.That (refreshPeriod.TimeFlags, Is.EqualTo ((CVTimeFlags) 0).Or.EqualTo (CVTimeFlags.IsIndefinite), "RefreshPeriod.TimeFlags");
+				Assert.That (latency.TimeScale, Is.InRange (0, int.MaxValue), "Latency.TimeScale");
+				Assert.That (latency.TimeFlags, Is.EqualTo ((CVTimeFlags) 0).Or.EqualTo (CVTimeFlags.IsIndefinite), "Latency.TimeFlags");
+			});
+		}
 	}
 }
 #endif

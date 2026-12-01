@@ -15,6 +15,7 @@ var tfm = string.Empty;
 var xcodeName = string.Empty;
 var xcodeVersion = string.Empty;
 var outputPath = string.Empty;
+var mlaunchVersion = "";
 var commitDistances = new Dictionary<string, int> ();
 var queue = new Queue<string> (args);
 
@@ -38,6 +39,9 @@ while (queue.Any ()) {
 		break;
 	case "--tfm":
 		tfm = queue.Dequeue ();
+		break;
+	case "--mlaunch-version":
+		mlaunchVersion = queue.Dequeue ();
 		break;
 	case "--xcode":
 		xcodeVersion = queue.Dequeue ();
@@ -137,6 +141,8 @@ using (TextWriter writer = new StreamWriter (outputPath)) {
 			writer.WriteLine ($"    <WorkloadPackages Include=\"$(NuGetPackagePath)\\Microsoft.NET.Sdk.{platform}.Manifest*.nupkg\" Version=\"{version}.0\" MsiVersion=\"{version}\" SupportsMachineArch=\"true\" />");
 		}
 	}
+	if (!string.IsNullOrEmpty (mlaunchVersion))
+		writer.WriteLine ($"    <WorkloadPackages Include=\"$(NuGetPackagePath)\\Microsoft.NET.Sdk.Apple.Manifest*.nupkg\" Version=\"{mlaunchVersion}.0\" MsiVersion=\"{mlaunchVersion}\" SupportsMachineArch=\"true\" />");
 	writer.WriteLine ("  </ItemGroup>");
 	writer.WriteLine ("</Project>");
 }

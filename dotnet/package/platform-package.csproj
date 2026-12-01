@@ -13,7 +13,9 @@
     <PackageId Condition="'$(PackageKind)' == 'Ref'">$(PackageId).Ref.$(AppleTargetPlatformVersion)</PackageId>
     <PackageId Condition="'$(PackageKind)' == 'Runtime'">$(PackageId).Runtime.$(AppleRuntimeIdentifier).$(AppleTargetPlatformVersion)</PackageId>
     <PackageId Condition="'$(PackageKind)' == 'Windows'">$(PackageId).Windows</PackageId>
+    <PackageId Condition="'$(PackageKind)' == 'ToolsManifest'">Microsoft.NET.Sdk.Apple.Manifest-$(WorkloadManifestFeatureBand)</PackageId>
     <PackageType>Dependency</PackageType>
+    <PackageType Condition="'$(PackageKind)' == 'ToolsManifest'">DotnetPlatform</PackageType>
     <Description>.NET for $(_PlatformName).</Description>
     <IncludePackageContent>false</IncludePackageContent>
     <EnableDefaultItems>false</EnableDefaultItems>
@@ -27,6 +29,7 @@
 
   <PropertyGroup>
     <PackageOutputPath>$(NupkgPath)</PackageOutputPath>
+    <PackageVersion Condition="'$(PackageKind)' == 'ToolsManifest'">$(MlaunchNuGetVersion)</PackageVersion>
   </PropertyGroup>
   <PropertyGroup Condition="'$(PackageKind)' == 'Platform'">
     <TargetFramework>$(_ApplePackageFramework)</TargetFramework>
@@ -73,6 +76,9 @@
   <ItemGroup Condition="'$(PackageKind)' == 'Windows'">
     <None Include="$(_AppleStagingRoot)Microsoft.$(_PlatformName).Windows.Sdk.$(_AppleStagingSuffix)/**"
           Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(PackageKind)' == 'ToolsManifest'">
+    <None Include="../Workloads/Microsoft.NET.Sdk.Apple/WorkloadManifest.*" Pack="true" PackagePath="data/" />
   </ItemGroup>
 
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />

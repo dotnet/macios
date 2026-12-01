@@ -93,6 +93,10 @@ simulator native libraries are not mixed by NuGet's RID fallback.
 It must also be published to nuget.org before iOS and tvOS packages can be
 consumed with only nuget.org configured. The transitional workload includes a
 copy in `library-packs` for offline restore.
+The shared `Microsoft.NET.Sdk.Apple` manifest declares this pack once; the iOS
+and tvOS manifests depend on it.
+The installer bundles include the library-pack feed and shared manifest, and
+the shared manifest is also listed in VS insertion and workload rollback files.
 
 `make -C dotnet platform-packages` packages the existing `_build` staging
 directories and writes the new packages to `_build/nupkgs`. The existing workload

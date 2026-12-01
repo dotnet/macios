@@ -65,14 +65,15 @@ if (useLibraryPacks) {
 		libraryPacks.Add ($"Microsoft.{platform}.{tfm}.Runtime.{rid}.{api}");
 	if (hasWindows)
 		libraryPacks.Add ($"Microsoft.{platform}.{tfm}.Windows");
-	if (platform == "iOS" || platform == "tvOS")
-		libraryPacks.Add ("Microsoft.Tools.Mlaunch");
 }
 
 var failed = false;
 using (TextWriter writer = new StreamWriter (outputPath)) {
 	writer.WriteLine ($"{{");
 	writer.WriteLine ($"	\"version\": \"{version}\",");
+	if (useLibraryPacks && (platform == "iOS" || platform == "tvOS")) {
+		writer.WriteLine ($"	\"depends-on\": {{ \"Microsoft.NET.Sdk.Apple\": \"{mlaunchVersion}\" }},");
+	}
 	writer.WriteLine ($"	\"workloads\": {{");
 	writer.WriteLine ($"		\"{platformLowerCase}\": {{");
 	writer.WriteLine ($"			\"description\": \".NET SDK Workload for building {platform} applications.\",");
@@ -97,6 +98,8 @@ using (TextWriter writer = new StreamWriter (outputPath)) {
 	writer.WriteLine ($"				\"Microsoft.{platform}.Templates.net9\"");
 	writer.WriteLine ($"			],");
 	writer.WriteLine ($"			\"extends\": [");
+	if (useLibraryPacks && (platform == "iOS" || platform == "tvOS"))
+		writer.WriteLine ($"				\"microsoft-net-sdk-apple-tools\",");
 	if (platform == "macOS") {
 		// Hopefully when https://github.com/dotnet/runtime/issues/122264 is done we can use the versioned workload for every version
 		writer.WriteLine ($"				\"microsoft-net-runtime-mono-tooling\",");
@@ -117,7 +120,7 @@ using (TextWriter writer = new StreamWriter (outputPath)) {
 	foreach (var package in libraryPacks) {
 		writer.WriteLine ($"		\"{package}\": {{");
 		writer.WriteLine ($"			\"kind\": \"library\",");
-		writer.WriteLine ($"			\"version\": \"{(package == "Microsoft.Tools.Mlaunch" ? mlaunchVersion : version)}\"");
+		writer.WriteLine ($"			\"version\": \"{version}\"");
 		writer.WriteLine ($"		}},");
 	}
 	foreach (var tfmVersion in sdkApiVersions) {

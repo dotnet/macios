@@ -1,0 +1,5 @@
+<Project>
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('windows'))">
+    <AfterTargetFrameworkInferenceTargets>$(AfterTargetFrameworkInferenceTargets);$(MSBuildThisFileDirectory)..\Sdk\Sdk.props</AfterTargetFrameworkInferenceTargets>
+  </PropertyGroup>
+</Project>

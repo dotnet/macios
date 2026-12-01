@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <UsingApplePackageSdk>true</UsingApplePackageSdk>
+    <AfterTargetFrameworkInferenceTargets>$(MSBuildThisFileDirectory)..\Sdk\Sdk.props;$(AfterTargetFrameworkInferenceTargets)</AfterTargetFrameworkInferenceTargets>
+    <_AppleMlaunchPackageVersion>@MLAUNCH_VERSION@</_AppleMlaunchPackageVersion>
+    <MlaunchPath Condition="'$(MlaunchPath)' == '' and $([MSBuild]::IsOSPlatform('osx')) and ('@PLATFORM_LOWER@' == 'ios' or '@PLATFORM_LOWER@' == 'tvos')">$(NuGetPackageRoot)/microsoft.tools.mlaunch/$(_AppleMlaunchPackageVersion)/mlaunch/bin/mlaunch</MlaunchPath>
+  </PropertyGroup>
+  <Import Project="..\Sdk\AutoImport.props" />
+</Project>

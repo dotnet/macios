@@ -17,4 +17,9 @@
     <ObjcBindingApiDefinition Include="ApiDefinition.cs" />
     <ObjcBindingCoreSource Include="StructsAndEnums.cs" />
   </ItemGroup>
+  <!--#if (Framework == "net12.0-maccatalyst") -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.MacCatalyst" Version="MICROSOFT_APPLE_PACKAGE_VERSION" />
+  </ItemGroup>
+  <!--#endif -->
 </Project>

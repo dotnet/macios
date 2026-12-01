@@ -260,265 +260,493 @@ static class C {
 				excludedStructs.AppendLine ($"\t\t\t{{ \"{ns}.{type}\", \"{reason}\" }},");
 		}
 
-		Add ("Foundation", [
-			"NSRange", "NSDecimal", "NSOperatingSystemVersion",
+		Add ("AVFoundation", [
+			"AVAudio3DAngularOrientation",
+			"AVAudio3DVectorOrientation",
+			"AVAudioConverterPrimeInfo",
+			"AVBeatRange",
+			"AVCaptureTimecode",
+			"AVEdgeWidths",
+			"AVPixelAspectRatio",
+			"AVPlannedVideoSegmentBoundaryGuidelines",
+			"AVSampleCursorStorageRange",
 		], StructPlatforms.All);
 		Add ("AVFoundation", [
-			"AVAudio3DAngularOrientation", "AVAudio3DVectorOrientation", "AVAudioConverterPrimeInfo",
-			"AVBeatRange", "AVEdgeWidths", "AVPixelAspectRatio",
-			"AVSampleCursorStorageRange", "AVCaptureTimecode", "AVPlannedVideoSegmentBoundaryGuidelines",
-		], StructPlatforms.All);
+			"AVAudioVoiceProcessingOtherAudioDuckingConfiguration",
+			"AVCaptionDimension",
+			"AVCaptionPoint",
+			"AVCaptionSize",
+		], StructPlatforms.iOS | StructPlatforms.macOS | StructPlatforms.MacCatalyst);
 		Add ("AVFoundation", [
-			"AVCaptureWhiteBalanceChromaticityValues", "AVCaptureWhiteBalanceGains", "AVCaptureWhiteBalanceTemperatureAndTintValues",
+			"AVCaptureWhiteBalanceChromaticityValues",
+			"AVCaptureWhiteBalanceGains",
+			"AVCaptureWhiteBalanceTemperatureAndTintValues",
 		], StructPlatforms.iOS | StructPlatforms.tvOS | StructPlatforms.MacCatalyst);
 		Add ("AVFoundation", [
-			"AVCaptionDimension", "AVCaptionPoint", "AVCaptionSize", "AVAudioVoiceProcessingOtherAudioDuckingConfiguration",
-		], StructPlatforms.iOS | StructPlatforms.macOS | StructPlatforms.MacCatalyst);
+			"AVSampleCursorAudioDependencyInfo",
+		], StructPlatforms.All);
+		Add ("AVFoundation", [
+			"AVSampleCursorAudioDependencyInfo_Blittable:AVSampleCursorAudioDependencyInfo",
+		], StructPlatforms.macOS | StructPlatforms.MacCatalyst, isInternal: true);
+		Add ("AVFoundation", [
+			"AVSampleCursorChunkInfo_Blittable:AVSampleCursorChunkInfo",
+			"AVSampleCursorDependencyInfo_Blittable:AVSampleCursorDependencyInfo",
+			"AVSampleCursorSyncInfo_Blittable:AVSampleCursorSyncInfo",
+		], StructPlatforms.All, isInternal: true);
 		Add ("AVKit", [
 			"AVLegibleMediaOptionsMenuState",
 		], StructPlatforms.iOS | StructPlatforms.macOS | StructPlatforms.MacCatalyst);
 		Add ("Accelerate", [
-			"vImageBuffer:vImage_Buffer", "vImageAffineTransformFloat:vImage_AffineTransform",
+			"Pixel8888:Pixel_8888",
+			"PixelARGB16S:Pixel_ARGB_16S",
+			"PixelARGB16U:Pixel_ARGB_16U",
+			"PixelFFFF:Pixel_FFFF",
 			"vImageAffineTransformDouble:vImage_AffineTransform_Double",
-			"PixelFFFF:Pixel_FFFF", "Pixel8888:Pixel_8888", "PixelARGB16S:Pixel_ARGB_16S", "PixelARGB16U:Pixel_ARGB_16U",
+			"vImageAffineTransformFloat:vImage_AffineTransform",
+			"vImageBuffer:vImage_Buffer",
 		], StructPlatforms.All);
-		Add ("CoreFoundation", [
-			"CFRange", "CFStreamClientContext", "CGAffineTransformComponents",
-		], StructPlatforms.All);
-		Add ("CoreGraphics", [
-			"CGPoint", "CGSize", "CGRect", "CGVector", "CGAffineTransform",
-			"CGBitmapParameters", "CGContentInfo", "CGContentToneMappingInfo",
-			"NVector3:vector_float3",
-			"NVector2i:vector_int2", "NVector3i:vector_int3", "NVector4i:vector_int4",
-			"NVector2d:vector_double2", "NVector3d:vector_double3", "NVector4d:vector_double4",
-			"NVector16b:vector_uchar16", "NQuaterniond:simd_quatd",
-			"NMatrix2:matrix_float2x2", "NMatrix3:matrix_float3x3", "NMatrix4:matrix_float4x4",
-			"NMatrix4x3:matrix_float4x3", "NMatrix4d:matrix_double4x4",
-			"RMatrix3:GLKMatrix3",
-		], StructPlatforms.All);
-		Add ("System.Numerics", [
-			"Vector2:vector_float2", "Vector4:vector_float4", "Quaternion:simd_quatf",
-		], StructPlatforms.All);
-		Add ("CoreGraphics", [
-			"CGEventTapInformation",
-		], StructPlatforms.macOS | StructPlatforms.MacCatalyst);
-		Add ("CoreAnimation", [
-			"CATransform3D", "CAFrameRateRange",
-		], StructPlatforms.All);
-		Add ("CoreMedia", [
-			"CMTime", "CMTimeRange", "CMTimeMapping", "CMSampleTimingInfo", "CMVideoDimensions", "CMTag",
-		], StructPlatforms.All);
-		Add ("CoreMidi", [
-			"Midi2DeviceManufacturer:MIDI2DeviceManufacturer", "Midi2DeviceRevisionLevel:MIDI2DeviceRevisionLevel",
-			"MidiCIDeviceIdentification:MIDICIDeviceIdentification", "MidiCIProfileId:MIDICIProfileID",
-			"MidiCIProfileIdStandard:MIDICIProfileIDStandard", "MidiCIProfileIdManufacturerSpecific:MIDICIProfileIDManufacturerSpecific",
-			"MidiControlTransform:MIDIControlTransform", "MidiThruConnectionEndpoint:MIDIThruConnectionEndpoint",
-			"MidiTransform:MIDITransform",
-		], StructPlatforms.iOS | StructPlatforms.macOS | StructPlatforms.MacCatalyst);
-		Add ("CoreVideo", [
-			"CVTime",
-		], StructPlatforms.All, ignoreReason: "CVTime.TimeScale is a long, but native timeScale is int32_t. Fixing the layout requires an API-breaking change.");
-		// CVPlanarPixelBufferInfo wraps a variable-length array, not a fixed native layout.
-		Add ("CoreVideo", [
-			"CVTimeStamp", "CVSMPTETime", "CVPlanarComponentInfo",
-			"CVPlanarPixelBufferInfo_YCbCrPlanar", "CVPlanarPixelBufferInfo_YCbCrBiPlanar",
-			"CVFillExtendedPixelsCallBackDataStruct:CVFillExtendedPixelsCallBackData",
-		], StructPlatforms.All);
-		Add ("CoreLocation", [
-			"CLLocationCoordinate2D",
-		], StructPlatforms.All);
-		Add ("CoreMotion", [
-			"CMAcceleration", "CMRotationRate", "CMRotationMatrix", "CMQuaternion",
-			"CMMagneticField", "CMCalibratedMagneticField",
-		], StructPlatforms.iOS | StructPlatforms.macOS | StructPlatforms.MacCatalyst);
-		Add ("MapKit", [
-			"MKCoordinateSpan", "MKCoordinateRegion", "MKMapPoint", "MKMapSize", "MKMapRect", "MKTileOverlayPath",
-		], StructPlatforms.All);
-		Add ("Metal", [
-			"MTLOrigin", "MTLSize", "MTLRegion", "MTLScissorRect", "MTLViewport", "MTLSamplePosition", "MTLClearColor",
-			"MTLDispatchThreadgroupsIndirectArguments", "MTLStageInRegionIndirectArguments",
-			"MTLDrawPrimitivesIndirectArguments", "MTLDrawIndexedPrimitivesIndirectArguments",
-			"MTLSizeAndAlign", "MTLDrawPatchIndirectArguments",
-			"MTLQuadTessellationFactorsHalf", "MTLTriangleTessellationFactorsHalf",
-			"MTLTextureSwizzleChannels",
-			"MTLVertexAmplificationViewMapping", "MTLCoordinate2D", "MTLAccelerationStructureSizes", "MTLResourceId:MTLResourceID",
-			"MTL4BufferRange",
-		], StructPlatforms.All);
-		Add ("Metal", [
-			"MTLIndirectCommandBufferExecutionRange",
+		Add ("AppKit", [
+			"NSDirectionalEdgeInsets",
 		], StructPlatforms.macOS);
-		// MPSAxisAlignedBoundingBox uses custom SIMD marshaling instead of matching the native layout.
-		Add ("MetalPerformanceShaders", [
-			"MPSOffset", "MPSOrigin", "MPSSize", "MPSDimensionSlice", "MPSRegion", "MPSScaleTransform",
-			"MPSImageCoordinate", "MPSImageRegion", "MPSImageHistogramInfo", "MPSMatrixCopyOffsets",
-			"MPSImageReadWriteParams", "MPSImageKeypointRangeInfo", "MPSStateTextureInfo",
-			"MPSMatrixOffset", "MPSNDArrayOffsets", "MPSNDArraySizes",
-			"MPSFunctionsAxisAlignedBoundingBox:MPSFunctions_AABB",
-		], StructPlatforms.All);
-		Add ("ModelIO", [
-			"MDLVoxelIndexExtent",
-		], StructPlatforms.All);
-		Add ("GameplayKit", [
-			"GKQuad",
-		], StructPlatforms.All);
-		Add ("SceneKit", [
-			"SCNVector3", "SCNVector4", "SCNQuaternion", "SCNMatrix4",
-		], StructPlatforms.All);
-		Add ("GameController", [
-			"GCAcceleration", "GCRotationRate", "GCQuaternion",
-			"GCDualSenseAdaptiveTriggerPositionalAmplitudes", "GCDualSenseAdaptiveTriggerPositionalResistiveStrengths",
-			"GCExtendedGamepadSnapShotDataV100", "GCGamepadSnapShotDataV100", "GCMicroGamepadSnapShotDataV100",
-			"GCMicroGamepadSnapshotData", "GCPoint2",
-		], StructPlatforms.All);
+		Add ("AppKit", [
+			"NSEdgeInsets",
+		], StructPlatforms.macOS | StructPlatforms.MacCatalyst);
 		Add ("AudioToolbox", [
-			"AudioStreamBasicDescription", "AudioStreamPacketDescription", "AudioChannelDescription",
-			"SmpteTime:SMPTETime", "AudioTimeStamp", "AudioBuffer", "AudioValueRange", "AudioClassDescription",
-			"AudioConverterPrimeInfo", "AudioQueueParameterEvent", "AudioQueueLevelMeterState", "AudioFilePacketTableInfo",
-			"AudioStreamPacketDependencyDescription", "AudioFileSmpteTime:AudioFile_SMPTE_Time", "AudioFileMarker",
-			"AudioPacketRangeByteCountTranslation", "AudioPacketRollDistanceTranslation", "AudioIndependentPacketTranslation",
-			"AudioPacketDependencyInfoTranslation", "AudioFormat:AudioFormatListItem", "AudioQueueBuffer", "AudioQueueChannelAssignment",
-			"CABarBeatTime", "MidiChannelMessage:MIDIChannelMessage", "MidiNoteMessage:MIDINoteMessage",
+			"AudioBuffer",
+			"AudioChannelDescription",
+			"AudioClassDescription",
+			"AudioConverterPrimeInfo",
+			"AudioFileMarker",
+			"AudioFilePacketTableInfo",
+			"AudioFileSmpteTime:AudioFile_SMPTE_Time",
+			"AudioFormat:AudioFormatListItem",
+			"AudioIndependentPacketTranslation",
+			"AudioPacketDependencyInfoTranslation",
+			"AudioPacketRangeByteCountTranslation",
+			"AudioPacketRollDistanceTranslation",
+			"AudioQueueBuffer",
+			"AudioQueueChannelAssignment",
+			"AudioQueueLevelMeterState",
+			"AudioQueueParameterEvent",
+			"AudioStreamBasicDescription",
+			"AudioStreamPacketDependencyDescription",
+			"AudioStreamPacketDescription",
+			"AudioTimeStamp",
+			"AudioValueRange",
+			"CABarBeatTime",
+			"MidiChannelMessage:MIDIChannelMessage",
+			"MidiNoteMessage:MIDINoteMessage",
+			"SmpteTime:SMPTETime",
 		], StructPlatforms.All);
 		Add ("AudioUnit", [
-			"AudioComponentDescription", "AudioUnitParameterEvent",
-			"AUParameterObserverToken", "AURecordedParameterEvent", "AUParameterAutomationEvent",
+			"AUParameterAutomationEvent",
+			"AUParameterObserverToken",
+			"AURecordedParameterEvent",
+			"AudioComponentDescription",
+			"AudioUnitParameterEvent",
 		], StructPlatforms.All);
 		Add ("AudioUnit", [
-			"AURenderEventHeader", "AUParameterEvent",
+			"AUParameterEvent",
+			"AURenderEventHeader",
 		], StructPlatforms.All, ignoreReason: "Native events use 4-byte packing, but the public managed structures use default packing. Changing the layout is API-breaking.");
 		Add ("AudioUnit", [
 			"AURenderEvent",
 		], StructPlatforms.All, ignoreReason: "The public managed union omits native MIDI event variants and uses different packing. Changing the layout is API-breaking.");
-		Add ("FileProvider", [
-			"NSFileProviderTypeAndCreator",
-		], StructPlatforms.iOS | StructPlatforms.macOS);
-		Add ("PrintCore", [
-			"PMPaperMargins", "PMRect", "PMResolution",
-		], StructPlatforms.macOS);
-		Add ("Security", [
-			"AuthorizationCallbacks", "SecKeychainSettings",
-		], StructPlatforms.macOS);
-		Add ("Darwin", [
-			"KernelEvent:struct kevent", "TimeSpec:struct timespec",
-		], StructPlatforms.macOS);
-		Add ("SensorKit", [
-			"SRAmbientLightChromaticity",
-		], StructPlatforms.iOS | StructPlatforms.MacCatalyst);
 		Add ("BrowserEngineKit", [
 			"BEDirectionalTextRange",
 		], StructPlatforms.iOS);
 		Add ("CarPlay", [
 			"CPLocationCoordinate3D",
 		], StructPlatforms.iOS);
-		Add ("UIKit", [
-			"UIEdgeInsets", "UIOffset", "UIFloatRange", "NSDirectionalEdgeInsets",
-		], StructPlatforms.iOS | StructPlatforms.tvOS | StructPlatforms.MacCatalyst);
-		Add ("AppKit", [
-			"NSEdgeInsets",
+		Add ("CoreAnimation", [
+			"CAFrameRateRange",
+			"CATransform3D",
+		], StructPlatforms.All);
+		Add ("CoreFoundation", [
+			"CFRange",
+			"CFStreamClientContext",
+			"CGAffineTransformComponents",
+		], StructPlatforms.All);
+		Add ("CoreGraphics", [
+			"CGAffineTransform",
+			"CGBitmapParameters",
+			"CGContentInfo",
+			"CGContentToneMappingInfo",
+			"CGPoint",
+			"CGRect",
+			"CGSize",
+			"CGVector",
+			"NMatrix2:matrix_float2x2",
+			"NMatrix3:matrix_float3x3",
+			"NMatrix4:matrix_float4x4",
+			"NMatrix4d:matrix_double4x4",
+			"NMatrix4x3:matrix_float4x3",
+			"NQuaterniond:simd_quatd",
+			"NVector16b:vector_uchar16",
+			"NVector2d:vector_double2",
+			"NVector2i:vector_int2",
+			"NVector3:vector_float3",
+			"NVector3d:vector_double3",
+			"NVector3i:vector_int3",
+			"NVector4d:vector_double4",
+			"NVector4i:vector_int4",
+			"RMatrix3:GLKMatrix3",
+		], StructPlatforms.All);
+		Add ("CoreGraphics", [
+			"CGEventTapInformation",
 		], StructPlatforms.macOS | StructPlatforms.MacCatalyst);
-		Add ("AppKit", [
-			"NSDirectionalEdgeInsets",
-		], StructPlatforms.macOS);
-
-		Exclude ("CoreVideo", ["CVPlanarPixelBufferInfo"], "Managed wrapper for a variable-length native array.");
-		Exclude ("MetalPerformanceShaders", ["MPSAxisAlignedBoundingBox"], "Uses custom SIMD marshaling.");
-		Exclude ("ModelIO", ["MDLAxisAlignedBoundingBox"], "Uses custom SIMD marshaling.");
-		Exclude ("GameplayKit", ["GKBox", "GKTriangle"], "Uses custom SIMD marshaling.");
-		Exclude ("Metal", ["MTLClearValue"], "Managed convenience union with no corresponding native SDK type.");
-		Exclude ("Metal", [
-			"MTL4CopySparseBufferMappingOperation", "MTL4CopySparseTextureMappingOperation",
-			"MTL4UpdateSparseBufferMappingOperation", "MTL4UpdateSparseTextureMappingOperation",
-		], "The SDK does not expose these sparse mapping operation structures.");
-		Exclude ("AVFoundation", [
-			"AVSampleCursorSyncInfo", "AVSampleCursorDependencyInfo", "AVSampleCursorChunkInfo",
-		], "Boolean fields use a separate blittable representation for native calls.");
-		Add ("AVFoundation", [
-			"AVSampleCursorSyncInfo_Blittable:AVSampleCursorSyncInfo",
-			"AVSampleCursorDependencyInfo_Blittable:AVSampleCursorDependencyInfo",
-			"AVSampleCursorChunkInfo_Blittable:AVSampleCursorChunkInfo",
-		], StructPlatforms.All, isInternal: true);
-		Add ("AVFoundation", [
-			"AVSampleCursorAudioDependencyInfo_Blittable:AVSampleCursorAudioDependencyInfo",
-		], StructPlatforms.macOS | StructPlatforms.MacCatalyst, isInternal: true);
-		Add ("AVFoundation", ["AVSampleCursorAudioDependencyInfo"], StructPlatforms.All);
+		Add ("CoreLocation", [
+			"CLLocationCoordinate2D",
+		], StructPlatforms.All);
+		Add ("CoreMedia", [
+			"CMSampleTimingInfo",
+			"CMTag",
+			"CMTime",
+			"CMTimeMapping",
+			"CMTimeRange",
+			"CMVideoDimensions",
+		], StructPlatforms.All);
+		Add ("CoreMidi", [
+			"Midi2DeviceManufacturer:MIDI2DeviceManufacturer",
+			"Midi2DeviceRevisionLevel:MIDI2DeviceRevisionLevel",
+			"MidiCIDeviceIdentification:MIDICIDeviceIdentification",
+			"MidiCIProfileId:MIDICIProfileID",
+			"MidiCIProfileIdManufacturerSpecific:MIDICIProfileIDManufacturerSpecific",
+			"MidiCIProfileIdStandard:MIDICIProfileIDStandard",
+			"MidiControlTransform:MIDIControlTransform",
+			"MidiThruConnectionEndpoint:MIDIThruConnectionEndpoint",
+			"MidiTransform:MIDITransform",
+		], StructPlatforms.iOS | StructPlatforms.macOS | StructPlatforms.MacCatalyst);
 		Add ("CoreMidi", [
 			"MidiCIDeviceIdentification_Blittable:MIDICIDeviceIdentification",
 			"MidiThruConnectionParamsStruct:MIDIThruConnectionParams",
 		], StructPlatforms.iOS | StructPlatforms.macOS | StructPlatforms.MacCatalyst, isInternal: true);
+		Add ("CoreMotion", [
+			"CMAcceleration",
+			"CMCalibratedMagneticField",
+			"CMMagneticField",
+			"CMQuaternion",
+			"CMRotationMatrix",
+			"CMRotationRate",
+		], StructPlatforms.iOS | StructPlatforms.macOS | StructPlatforms.MacCatalyst);
+		// CVPlanarPixelBufferInfo wraps a variable-length array, not a fixed native layout.
+		Add ("CoreVideo", [
+			"CVFillExtendedPixelsCallBackDataStruct:CVFillExtendedPixelsCallBackData",
+			"CVPlanarComponentInfo",
+			"CVPlanarPixelBufferInfo_YCbCrBiPlanar",
+			"CVPlanarPixelBufferInfo_YCbCrPlanar",
+			"CVSMPTETime",
+			"CVTimeStamp",
+		], StructPlatforms.All);
+		Add ("CoreVideo", [
+			"CVTime",
+		], StructPlatforms.All, ignoreReason: "CVTime.TimeScale is a long, but native timeScale is int32_t. Fixing the layout requires an API-breaking change.");
+		Add ("Darwin", [
+			"KernelEvent:struct kevent",
+			"TimeSpec:struct timespec",
+		], StructPlatforms.macOS);
+		Add ("FileProvider", [
+			"NSFileProviderTypeAndCreator",
+		], StructPlatforms.iOS | StructPlatforms.macOS);
+		Add ("Foundation", [
+			"NSDecimal",
+			"NSOperatingSystemVersion",
+			"NSRange",
+		], StructPlatforms.All);
+		Add ("GLKit", [
+			"GLKVertexAttributeParametersInternal:GLKVertexAttributeParameters",
+		], StructPlatforms.iOS | StructPlatforms.tvOS | StructPlatforms.macOS, isInternal: true);
+		Add ("GameController", [
+			"GCAcceleration",
+			"GCDualSenseAdaptiveTriggerPositionalAmplitudes",
+			"GCDualSenseAdaptiveTriggerPositionalResistiveStrengths",
+			"GCExtendedGamepadSnapShotDataV100",
+			"GCGamepadSnapShotDataV100",
+			"GCMicroGamepadSnapShotDataV100",
+			"GCMicroGamepadSnapshotData",
+			"GCPoint2",
+			"GCQuaternion",
+			"GCRotationRate",
+		], StructPlatforms.All);
 		Add ("GameController", [
 			"GCDualSenseAdaptiveTriggerPositionalAmplitudes_Blittable:GCDualSenseAdaptiveTriggerPositionalAmplitudes",
 			"GCDualSenseAdaptiveTriggerPositionalResistiveStrengths_Blittable:GCDualSenseAdaptiveTriggerPositionalResistiveStrengths",
 			"GCExtendedGamepadSnapshotData_Blittable:GCExtendedGamepadSnapshotData",
 		], StructPlatforms.All, isInternal: true);
-		Add ("GLKit", [
-			"GLKVertexAttributeParametersInternal:GLKVertexAttributeParameters",
-		], StructPlatforms.iOS | StructPlatforms.tvOS | StructPlatforms.macOS, isInternal: true);
-		Exclude ("AddressBook", ["ABMultiValueEntry`1"], "Generic managed entry wrapper, not a native structure.");
-		Exclude ("AudioToolbox", ["AudioBufferList", "AudioFileRegion"], "Managed view of a variable-length native structure.");
-		Exclude ("AudioToolbox", ["ExtendedNoteOnEvent"], "Represents the fixed header without the variable-length native controls array.");
-		Exclude ("CoreMidi", ["MidiValueMap"], "Managed array copied explicitly when marshaling MidiThruConnectionParams.");
+		Add ("GameplayKit", [
+			"GKQuad",
+		], StructPlatforms.All);
+		Add ("MapKit", [
+			"MKCoordinateRegion",
+			"MKCoordinateSpan",
+			"MKMapPoint",
+			"MKMapRect",
+			"MKMapSize",
+			"MKTileOverlayPath",
+		], StructPlatforms.All);
+		Add ("Metal", [
+			"MTL4BufferRange",
+			"MTLAccelerationStructureSizes",
+			"MTLClearColor",
+			"MTLCoordinate2D",
+			"MTLDispatchThreadgroupsIndirectArguments",
+			"MTLDrawIndexedPrimitivesIndirectArguments",
+			"MTLDrawPatchIndirectArguments",
+			"MTLDrawPrimitivesIndirectArguments",
+			"MTLOrigin",
+			"MTLQuadTessellationFactorsHalf",
+			"MTLRegion",
+			"MTLResourceId:MTLResourceID",
+			"MTLSamplePosition",
+			"MTLScissorRect",
+			"MTLSize",
+			"MTLSizeAndAlign",
+			"MTLStageInRegionIndirectArguments",
+			"MTLTextureSwizzleChannels",
+			"MTLTriangleTessellationFactorsHalf",
+			"MTLVertexAmplificationViewMapping",
+			"MTLViewport",
+		], StructPlatforms.All);
+		Add ("Metal", [
+			"MTLIndirectCommandBufferExecutionRange",
+		], StructPlatforms.macOS);
+		// MPSAxisAlignedBoundingBox uses custom SIMD marshaling instead of matching the native layout.
+		Add ("MetalPerformanceShaders", [
+			"MPSDimensionSlice",
+			"MPSFunctionsAxisAlignedBoundingBox:MPSFunctions_AABB",
+			"MPSImageCoordinate",
+			"MPSImageHistogramInfo",
+			"MPSImageKeypointRangeInfo",
+			"MPSImageReadWriteParams",
+			"MPSImageRegion",
+			"MPSMatrixCopyOffsets",
+			"MPSMatrixOffset",
+			"MPSNDArrayOffsets",
+			"MPSNDArraySizes",
+			"MPSOffset",
+			"MPSOrigin",
+			"MPSRegion",
+			"MPSScaleTransform",
+			"MPSSize",
+			"MPSStateTextureInfo",
+		], StructPlatforms.All);
+		Add ("ModelIO", [
+			"MDLVoxelIndexExtent",
+		], StructPlatforms.All);
+		Add ("PrintCore", [
+			"PMPaperMargins",
+			"PMRect",
+			"PMResolution",
+		], StructPlatforms.macOS);
+		Add ("SceneKit", [
+			"SCNMatrix4",
+			"SCNQuaternion",
+			"SCNVector3",
+			"SCNVector4",
+		], StructPlatforms.All);
+		Add ("Security", [
+			"AuthorizationCallbacks",
+			"SecKeychainSettings",
+		], StructPlatforms.macOS);
+		Add ("SensorKit", [
+			"SRAmbientLightChromaticity",
+		], StructPlatforms.iOS | StructPlatforms.MacCatalyst);
+		Add ("System.Numerics", [
+			"Quaternion:simd_quatf",
+			"Vector2:vector_float2",
+			"Vector4:vector_float4",
+		], StructPlatforms.All);
+		Add ("UIKit", [
+			"NSDirectionalEdgeInsets",
+			"UIEdgeInsets",
+			"UIFloatRange",
+			"UIOffset",
+		], StructPlatforms.iOS | StructPlatforms.tvOS | StructPlatforms.MacCatalyst);
+
+		Exclude ("AVFoundation", [
+			"AVSampleCursorChunkInfo",
+			"AVSampleCursorDependencyInfo",
+			"AVSampleCursorSyncInfo",
+		], "Boolean fields use a separate blittable representation for native calls.");
+		Exclude ("AddressBook", [
+			"ABMultiValueEntry`1",
+		], "Generic managed entry wrapper, not a native structure.");
+		Exclude ("AudioToolbox", [
+			"AudioBalanceFade+Layout",
+			"AudioBytePacketTranslation",
+			"AudioFileTypeAndFormatID",
+			"AudioFormatInfo",
+			"AudioFramePacketTranslation",
+			"AudioPanningInfo+Layout",
+		], "Internal native-call implementation detail.");
+		Exclude ("AudioToolbox", [
+			"AudioBufferList",
+			"AudioFileRegion",
+		], "Managed view of a variable-length native structure.");
+		Exclude ("AudioToolbox", [
+			"ExtendedNoteOnEvent",
+		], "Represents the fixed header without the variable-length native controls array.");
 		Exclude ("AudioUnit", [
-			"AudioUnitParameterEvent+EventValuesStruct", "AudioUnitParameterEvent+EventValuesStruct+ImmediateStruct",
+			"AURenderCallbackStruct",
+			"AUSamplerInstrumentData",
+			"AUScheduledAudioFileRegion+ScheduledAudioFileRegion",
+			"AudioObjectPropertyAddress",
+			"AudioUnitConnection",
+			"AudioUnitParameterInfoNative",
+		], "Internal native-call implementation detail.");
+		Exclude ("AudioUnit", [
+			"AudioUnitParameterEvent+EventValuesStruct",
+			"AudioUnitParameterEvent+EventValuesStruct+ImmediateStruct",
 			"AudioUnitParameterEvent+EventValuesStruct+RampStruct",
 		], "Anonymous native member layouts are covered by the enclosing AudioUnitParameterEvent size test.");
-		Exclude ("CoreFoundation", ["CFBundle+PackageInfo"], "Managed return value combining two native output parameters.");
-		Exclude ("CoreFoundation", ["CFSocketNativeHandle", "DispatchTime"], "Managed wrapper for a native scalar.");
-		Exclude ("CoreGraphics", ["CGColorConversionInfoTriple"], "Managed argument grouping for a variadic function, not a native structure.");
-		Exclude ("CoreGraphics", ["CGPathElement"], "Managed copy of native point data instead of a native pointer.");
-		Exclude ("CoreMedia", ["CMTimeScale"], "Managed wrapper for a native scalar.");
-		Exclude ("CoreMedia", ["TextMarkupColor"], "Managed color components converted to a CFArray.");
-		Exclude ("CoreServices", ["FSEvent"], "Managed event assembled from native callback arguments.");
-		Exclude ("CoreVideo", ["CVFillExtendedPixelsCallBackData"], "Managed callback converted to CVFillExtendedPixelsCallBackDataStruct.");
-		Exclude ("GameController", ["GCExtendedGamepadSnapshotData"], "Uses a separate blittable representation for native calls.");
-		Exclude ("GLKit", ["GLKVertexAttributeParameters"], "Uses a separate blittable representation for native calls.");
-		Exclude ("ObjCRuntime", ["NativeHandle"], "Managed wrapper for a native pointer.");
-		Exclude ("ObjCRuntime", [
-			"BlockDescriptor", "BlockLiteral", "Class+objc_attribute_prop", "IntPtrTypeValueTuple", "ObjCSuper",
-			"Runtime+Delegates", "Runtime+InitializationOptions", "Runtime+MTAssembly", "Runtime+MTClassMap",
-			"Runtime+MTFullTokenReference", "Runtime+MTManagedClassMap", "Runtime+MTProtocolMap", "Runtime+MTProtocolWrapperMap",
-			"Runtime+MTRegistrationMap", "Runtime+MonoMethodSignature", "Runtime+MonoObject", "Runtime+NXArchInfo",
-			"Runtime+Trampolines", "TransientCFObject", "TransientCFString", "TransientString", "XamarinBlockDescriptor",
-		], "Runtime implementation detail, not an Apple SDK structure binding.");
-		Exclude ("PassKit", ["PKMerchantCategoryCode"], "Managed wrapper for a native scalar.");
-		Exclude ("UIKit", ["UIPointerAccessoryPosition"], "Uses custom SIMD marshaling.");
-		Exclude ("VideoToolbox", ["VTDataRateLimit"], "Managed data-rate values converted to an NSArray.");
-
-		Exclude ("AudioToolbox", [
-			"AudioBalanceFade+Layout", "AudioBytePacketTranslation", "AudioFileTypeAndFormatID", "AudioFormatInfo",
-			"AudioFramePacketTranslation", "AudioPanningInfo+Layout",
+		Exclude ("CFNetwork", [
+			"CFHTTPMessage+CFStreamError",
 		], "Internal native-call implementation detail.");
-		Exclude ("AudioUnit", [
-			"AURenderCallbackStruct", "AUSamplerInstrumentData", "AUScheduledAudioFileRegion+ScheduledAudioFileRegion",
-			"AudioObjectPropertyAddress", "AudioUnitConnection", "AudioUnitParameterInfoNative",
+		Exclude ("Compression", [
+			"CompressionStreamStruct",
 		], "Internal native-call implementation detail.");
-		Exclude ("CFNetwork", ["CFHTTPMessage+CFStreamError"], "Internal native-call implementation detail.");
-		Exclude ("Compression", ["CompressionStreamStruct"], "Internal native-call implementation detail.");
 		Exclude ("CoreFoundation", [
-			"CFMessagePort+ContextProxy", "CFNetwork+PACProxyCallbackData", "CFRunLoopSourceContext", "CFSocketContext", "CFSocketSignature",
+			"CFBundle+PackageInfo",
+		], "Managed return value combining two native output parameters.");
+		Exclude ("CoreFoundation", [
+			"CFMessagePort+ContextProxy",
+			"CFNetwork+PACProxyCallbackData",
+			"CFRunLoopSourceContext",
+			"CFSocketContext",
+			"CFSocketSignature",
 		], "Internal native-call implementation detail.");
-		Exclude ("CoreGraphics", ["CGFunction+CGFunctionCallbacks", "CGPatternCallbacks"], "Internal callback representation.");
-		Exclude ("CoreMedia", [
-			"CMBufferQueue+CMBufferCallbacks", "CMBufferQueue+CMBufferCallbacks2", "CMCustomBlockAllocator+CMBlockBufferCustomBlockSource",
+		Exclude ("CoreFoundation", [
+			"CFSocketNativeHandle",
+			"DispatchTime",
+		], "Managed wrapper for a native scalar.");
+		Exclude ("CoreGraphics", [
+			"CGColorConversionInfoTriple",
+		], "Managed argument grouping for a variadic function, not a native structure.");
+		Exclude ("CoreGraphics", [
+			"CGFunction+CGFunctionCallbacks",
+			"CGPatternCallbacks",
 		], "Internal callback representation.");
+		Exclude ("CoreGraphics", [
+			"CGPathElement",
+		], "Managed copy of native point data instead of a native pointer.");
+		Exclude ("CoreMedia", [
+			"CMBufferQueue+CMBufferCallbacks",
+			"CMBufferQueue+CMBufferCallbacks2",
+			"CMCustomBlockAllocator+CMBlockBufferCustomBlockSource",
+		], "Internal callback representation.");
+		Exclude ("CoreMedia", [
+			"CMTimeScale",
+		], "Managed wrapper for a native scalar.");
+		Exclude ("CoreMedia", [
+			"TextMarkupColor",
+		], "Managed color components converted to a CFArray.");
 		Exclude ("CoreMidi", [
-			"MidiClient+MidiIOErrorNotification", "MidiClient+MidiObjectAddRemoveNotification",
+			"MidiClient+MidiIOErrorNotification",
+			"MidiClient+MidiObjectAddRemoveNotification",
 			"MidiClient+MidiObjectPropertyChangeNotification",
 		], "Internal native-call implementation detail.");
-		Exclude ("CoreServices", ["FSEventStreamContext"], "Internal callback representation.");
+		Exclude ("CoreMidi", [
+			"MidiValueMap",
+		], "Managed array copied explicitly when marshaling MidiThruConnectionParams.");
+		Exclude ("CoreServices", [
+			"FSEvent",
+		], "Managed event assembled from native callback arguments.");
+		Exclude ("CoreServices", [
+			"FSEventStreamContext",
+		], "Internal callback representation.");
 		Exclude ("CoreText", [
-			"CTParagraphStyleSetting", "CTParagraphStyleSettingValue", "CTRunDelegateCallbacks",
+			"CTParagraphStyleSetting",
+			"CTParagraphStyleSettingValue",
+			"CTRunDelegateCallbacks",
 		], "Internal native-call implementation detail.");
+		Exclude ("CoreVideo", [
+			"CVFillExtendedPixelsCallBackData",
+		], "Managed callback converted to CVFillExtendedPixelsCallBackDataStruct.");
+		Exclude ("CoreVideo", [
+			"CVPlanarPixelBufferInfo",
+		], "Managed wrapper for a variable-length native array.");
 		Exclude ("Foundation", [
-			"NSFastEnumerationState", "NSObject+objc_super", "NSObjectData",
+			"NSFastEnumerationState",
+			"NSObject+objc_super",
+			"NSObjectData",
 		], "Runtime implementation detail, not an Apple SDK structure binding.");
-		Exclude ("MediaToolbox", ["MTAudioProcessingTap+Callbacks"], "Internal callback representation.");
+		Exclude ("GLKit", [
+			"GLKVertexAttributeParameters",
+		], "Uses a separate blittable representation for native calls.");
+		Exclude ("GameController", [
+			"GCExtendedGamepadSnapshotData",
+		], "Uses a separate blittable representation for native calls.");
+		Exclude ("GameplayKit", [
+			"GKBox",
+			"GKTriangle",
+		], "Uses custom SIMD marshaling.");
+		Exclude ("MediaToolbox", [
+			"MTAudioProcessingTap+Callbacks",
+		], "Internal callback representation.");
+		Exclude ("Metal", [
+			"MTL4CopySparseBufferMappingOperation",
+			"MTL4CopySparseTextureMappingOperation",
+			"MTL4UpdateSparseBufferMappingOperation",
+			"MTL4UpdateSparseTextureMappingOperation",
+		], "The SDK does not expose these sparse mapping operation structures.");
+		Exclude ("Metal", [
+			"MTLClearValue",
+		], "Managed convenience union with no corresponding native SDK type.");
+		Exclude ("MetalPerformanceShaders", [
+			"MPSAxisAlignedBoundingBox",
+		], "Uses custom SIMD marshaling.");
+		Exclude ("ModelIO", [
+			"MDLAxisAlignedBoundingBox",
+		], "Uses custom SIMD marshaling.");
+		Exclude ("ObjCRuntime", [
+			"BlockDescriptor",
+			"BlockLiteral",
+			"Class+objc_attribute_prop",
+			"IntPtrTypeValueTuple",
+			"ObjCSuper",
+			"Runtime+Delegates",
+			"Runtime+InitializationOptions",
+			"Runtime+MTAssembly",
+			"Runtime+MTClassMap",
+			"Runtime+MTFullTokenReference",
+			"Runtime+MTManagedClassMap",
+			"Runtime+MTProtocolMap",
+			"Runtime+MTProtocolWrapperMap",
+			"Runtime+MTRegistrationMap",
+			"Runtime+MonoMethodSignature",
+			"Runtime+MonoObject",
+			"Runtime+NXArchInfo",
+			"Runtime+Trampolines",
+			"TransientCFObject",
+			"TransientCFString",
+			"TransientString",
+			"XamarinBlockDescriptor",
+		], "Runtime implementation detail, not an Apple SDK structure binding.");
+		Exclude ("ObjCRuntime", [
+			"NativeHandle",
+		], "Managed wrapper for a native pointer.");
+		Exclude ("PassKit", [
+			"PKMerchantCategoryCode",
+		], "Managed wrapper for a native scalar.");
 		Exclude ("Security", [
-			"AuthorizationItem", "AuthorizationItemNative", "AuthorizationItemSet", "AuthorizationRightsNative",
+			"AuthorizationItem",
+			"AuthorizationItemNative",
+			"AuthorizationItemSet",
+			"AuthorizationRightsNative",
 		], "Internal native-call implementation detail.");
 		Exclude ("SystemConfiguration", [
-			"NetworkReachability+SCNetworkReachabilityContext", "NetworkReachability+sockaddr_in",
+			"NetworkReachability+SCNetworkReachabilityContext",
+			"NetworkReachability+sockaddr_in",
 		], "Internal native-call implementation detail.");
-		Exclude ("VideoToolbox", ["VTDecompressionSession+VTDecompressionOutputCallbackRecord"], "Internal callback representation.");
+		Exclude ("UIKit", [
+			"UIPointerAccessoryPosition",
+		], "Uses custom SIMD marshaling.");
+		Exclude ("VideoToolbox", [
+			"VTDataRateLimit",
+		], "Managed data-rate values converted to an NSArray.");
+		Exclude ("VideoToolbox", [
+			"VTDecompressionSession+VTDecompressionOutputCallbackRecord",
+		], "Internal callback representation.");
 
 		testedStructs.AppendLine ("\t\t];");
 		testedInternalStructs.AppendLine ("\t\t];");

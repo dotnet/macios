@@ -212,6 +212,7 @@ namespace Xamarin.Tests {
 			BuildAndAssertPackage (true, "Removed empty bundle directory");
 			BuildAndAssertPackage (false, "Unchanged bundle after removing empty directory");
 			if (!OperatingSystem.IsWindows ()) {
+				ArgumentNullException.ThrowIfNull (appPath);
 				var bundleMode = File.GetUnixFileMode (appPath);
 				File.SetUnixFileMode (appPath, bundleMode ^ UnixFileMode.OtherWrite);
 				BuildAndAssertPackage (true, "Changed bundle root permissions");

@@ -11,6 +11,107 @@ namespace MonoTouchFixtures.ApplicationServices {
 	[TestFixture]
 	[Preserve (AllMembers = true)]
 	public class AXObserverTest {
+		[UnsafeAccessor (UnsafeAccessorKind.StaticMethod, Name = "GetNotificationCallback")]
+		static extern unsafe delegate* unmanaged<IntPtr, IntPtr, IntPtr, IntPtr, void> GetNotificationCallback (AXObserver? observer);
+
+		[UnsafeAccessor (UnsafeAccessorKind.StaticMethod, Name = "GetNotificationWithInfoCallback")]
+		static extern unsafe delegate* unmanaged<IntPtr, IntPtr, IntPtr, IntPtr, IntPtr, void> GetNotificationWithInfoCallback (AXObserver? observer);
+
+		[TestCase (false)]
+		[TestCase (true)]
+		public unsafe void CallbackTrampoline (bool withInfo)
+		{
+			using var element = AXUIElement.CreateApplication (Environment.ProcessId);
+			using var notification = new CFString ("AXValueChanged");
+			using var key = new NSString ("CallbackTest");
+			using var value = new NSString ("Notification information");
+			using var info = NSDictionary.FromObjectAndKey (value, key);
+			var refcon = (IntPtr) 0x1234;
+			var elementRetainCount = TestRuntime.CFGetRetainCount (element.Handle);
+			var infoRetainCount = TestRuntime.CFGetRetainCount (info.Handle);
+			var callbackCount = 0;
+			AXObserver? receivedObserver = null;
+			AXUIElement? receivedElement = null;
+			NSDictionary? receivedInfo = null;
+			string? receivedNotification = null;
+			string? receivedValue = null;
+			IntPtr receivedRefcon = IntPtr.Zero;
+			NativeHandle receivedElementHandle = NativeHandle.Zero;
+			NativeHandle receivedInfoHandle = NativeHandle.Zero;
+			nint callbackElementRetainCount = 0;
+			nint callbackInfoRetainCount = 0;
+
+			void Receive (AXObserver observer, AXUIElement source, string name, IntPtr context)
+			{
+				callbackCount++;
+				receivedObserver = observer;
+				receivedElement = source;
+				receivedElementHandle = source.Handle;
+				receivedNotification = name;
+				receivedRefcon = context;
+				callbackElementRetainCount = TestRuntime.CFGetRetainCount (source.Handle);
+			}
+
+			AXObserver? observer;
+			var error = withInfo
+				? AXObserver.CreateWithInfoCallback (Environment.ProcessId, (o, e, n, i, r) => {
+					Receive (o, e, n, r);
+					receivedInfo = i;
+					receivedInfoHandle = i.Handle;
+					receivedValue = i [key]?.ToString ();
+					callbackInfoRetainCount = TestRuntime.CFGetRetainCount (i.Handle);
+				}, out observer)
+				: AXObserver.Create (Environment.ProcessId, Receive, out observer);
+			using (observer) {
+				Assert.That (error, Is.EqualTo (AXError.Success), "Create result");
+				Assert.That (observer, Is.Not.Null, "Observer");
+				if (observer is null)
+					return;
+				var handle = observer.Handle;
+
+				// Invoke the same unmanaged entry point registered with AXObserverCreate,
+				// without depending on TCC permission or a notification from another process.
+				void Deliver ()
+				{
+					if (withInfo)
+						GetNotificationWithInfoCallback (null) (handle, element.Handle, notification.Handle, info.Handle, refcon);
+					else
+						GetNotificationCallback (null) (handle, element.Handle, notification.Handle, refcon);
+				}
+
+				Deliver ();
+				Assert.That (callbackCount, Is.EqualTo (1), "Callback count");
+				Assert.That (receivedObserver, Is.SameAs (observer), "Observer identity");
+				Assert.That (receivedElementHandle, Is.EqualTo (element.Handle), "Element handle");
+				Assert.That (receivedNotification, Is.EqualTo ("AXValueChanged"), "Notification");
+				Assert.That (receivedRefcon, Is.EqualTo (refcon), "Refcon");
+				Assert.That (callbackElementRetainCount, Is.EqualTo (elementRetainCount + 1), "Element retained during callback");
+				Assert.That (receivedElement, Is.Not.Null, "Borrowed element");
+				if (receivedElement is not null) {
+					Assert.That (receivedElement.Handle, Is.EqualTo (NativeHandle.Zero), "Borrowed element disposed");
+					Assert.Throws<ObjectDisposedException> (() => receivedElement.GetPid (out var pid), "Borrowed element access");
+				}
+				Assert.That (TestRuntime.CFGetRetainCount (element.Handle), Is.EqualTo (elementRetainCount), "Element retain balanced");
+				Assert.That (element.GetPid (out var pid), Is.EqualTo (AXError.Success), "Original element valid");
+				Assert.That (pid, Is.EqualTo (Environment.ProcessId), "Original element PID");
+				if (withInfo) {
+					Assert.That (receivedInfoHandle, Is.EqualTo (info.Handle), "Info handle");
+					Assert.That (receivedValue, Is.EqualTo ("Notification information"), "Info contents");
+					Assert.That (callbackInfoRetainCount, Is.EqualTo (infoRetainCount + 1), "Info retained during callback");
+					Assert.That (receivedInfo, Is.Not.Null, "Borrowed info");
+					if (receivedInfo is not null)
+						Assert.That (receivedInfo.Handle, Is.EqualTo (NativeHandle.Zero), "Borrowed info disposed");
+				}
+				Assert.That (TestRuntime.CFGetRetainCount (info.Handle), Is.EqualTo (infoRetainCount), "Info retain balanced");
+				Assert.That (info [key]?.ToString (), Is.EqualTo ("Notification information"), "Original info valid");
+
+				observer.Dispose ();
+				Deliver ();
+				Assert.That (callbackCount, Is.EqualTo (1), "Disposed observer not called");
+				GC.KeepAlive (notification);
+			}
+		}
+
 		[TestCase (false)]
 		[TestCase (true)]
 		public void Create (bool withInfo)

@@ -52,6 +52,8 @@ namespace ApplicationServices {
 		[DllImport (Constants.ApplicationServicesLibrary)]
 		unsafe extern static AXError AXObserverCreate (int application, delegate* unmanaged<IntPtr, IntPtr, IntPtr, IntPtr, void> callback, IntPtr* observer);
 
+		static unsafe delegate* unmanaged<IntPtr, IntPtr, IntPtr, IntPtr, void> GetNotificationCallback () => &NotificationCallback;
+
 		/// <summary>Creates an observer for an application.</summary>
 		/// <param name="pid">The application's process identifier.</param>
 		/// <param name="callback">The notification handler.</param>
@@ -63,7 +65,7 @@ namespace ApplicationServices {
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (callback));
 
 			var handle = IntPtr.Zero;
-			var error = AXObserverCreate (pid, &NotificationCallback, &handle);
+			var error = AXObserverCreate (pid, GetNotificationCallback (), &handle);
 			observer = null;
 			if (error == AXError.Success) {
 				observer = new AXObserver (handle, true) { callback = callback };
@@ -76,6 +78,8 @@ namespace ApplicationServices {
 		[DllImport (Constants.ApplicationServicesLibrary)]
 		unsafe extern static AXError AXObserverCreateWithInfoCallback (int application, delegate* unmanaged<IntPtr, IntPtr, IntPtr, IntPtr, IntPtr, void> callback, IntPtr* observer);
 
+		static unsafe delegate* unmanaged<IntPtr, IntPtr, IntPtr, IntPtr, IntPtr, void> GetNotificationWithInfoCallback () => &NotificationWithInfoCallback;
+
 		/// <summary>Creates an observer that receives notification information dictionaries.</summary>
 		/// <param name="pid">The application's process identifier.</param>
 		/// <param name="callback">The notification handler.</param>
@@ -87,7 +91,7 @@ namespace ApplicationServices {
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (callback));
 
 			var handle = IntPtr.Zero;
-			var error = AXObserverCreateWithInfoCallback (pid, &NotificationWithInfoCallback, &handle);
+			var error = AXObserverCreateWithInfoCallback (pid, GetNotificationWithInfoCallback (), &handle);
 			observer = null;
 			if (error == AXError.Success) {
 				observer = new AXObserver (handle, true) { infoCallback = callback };

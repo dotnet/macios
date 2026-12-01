@@ -72,23 +72,23 @@ namespace Extrospection {
 		{
 			if (!decl.IsExternC)
 				return;
-			if (decl.PresumedLoc?.FileName?.Contains (".framework") != true)
-				return;
 
 			if (!decl.IsAvailable ())
 				return;
+
+			var name = decl.Name;
+			// System headers can validate existing fields without expanding the missing framework API surface.
+			if (fields.ContainsKey (name)) {
+				matchedFields.Add (name);
+				return;
+			}
 
 			var framework = Helpers.GetFramework (decl);
 			if (framework is null)
 				return;
 
-			var name = decl.ToString ();
-			if (!fields.TryGetValue (name, out var mr)) {
-				if (!decl.IsDeprecated ())
-					Log.On (framework).Add ($"!missing-field! {name} not bound");
-			} else {
-				matchedFields.Add (name);
-			}
+			if (!decl.IsDeprecated ())
+				Log.On (framework).Add ($"!missing-field! {name} not bound");
 		}
 
 		public override void EndVisit ()

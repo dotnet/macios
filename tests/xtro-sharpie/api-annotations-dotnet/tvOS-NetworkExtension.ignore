@@ -1,3 +1,4 @@
+# The domain is unavailable on tvOS in the headers; preserve the shipped GetDomain extension.
 !unknown-field! NEAppProxyErrorDomain bound
 
 # headers are clear that NEURLFilter isn't available on tvOS, not sure why xtro thinks otherwise.

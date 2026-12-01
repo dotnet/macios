@@ -10,5 +10,5 @@
 ## the delegate is declared before the EAWiFiUnconfiguredAccessoryBrowser type, which is `NS_CLASS_AVAILABLE(NA, 8_0)`
 !missing-protocol! EAWiFiUnconfiguredAccessoryBrowserDelegate not bound
 
-## is says __MAC_NA but its already bound and intro says it's present (mistake?)
+## The headers mark this key __MAC_NA; preserve the shipped notification event-args property.
 !unknown-field! EAAccessorySelectedKey bound

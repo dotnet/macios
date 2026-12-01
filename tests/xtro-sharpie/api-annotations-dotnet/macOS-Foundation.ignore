@@ -528,7 +528,9 @@
 !missing-type! NSXMLDTDNode not bound
 !missing-type! NSXMLElement not bound
 !missing-type! NSXMLNode not bound
+# The headers mark this unavailable on macOS; preserve the shipped compatibility property.
 !unknown-field! NSExtensionJavaScriptFinalizeArgumentKey bound
+# Exported by Foundation on macOS, but not declared in the public headers.
 !unknown-field! NSMetadataQueryLocalDocumentsScope bound
 !unknown-native-enum! NSNotificationFlags bound
 

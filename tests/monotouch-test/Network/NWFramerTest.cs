@@ -62,12 +62,13 @@ namespace MonoTouchFixtures.Network {
 		{
 			TestRuntime.AssertXcodeVersion (11, 0);
 
-			var output = new TaskCompletionSource<(bool HasMessage, nuint Length, bool Complete)> (TaskCreationOptions.RunContinuationsAsynchronously);
+			var output = new TaskCompletionSource<(NWFramerMessage? Message, nuint Length, bool Complete)> (TaskCreationOptions.RunContinuationsAsynchronously);
+			var sendCompleted = new TaskCompletionSource<bool> (TaskCreationOptions.RunContinuationsAsynchronously);
 			var cancelled = new TaskCompletionSource<bool> (TaskCreationOptions.RunContinuationsAsynchronously);
 			using var definition = NWProtocolDefinition.CreateFramerDefinition ("OutputHandler", NWFramerCreateFlags.Default, framer => {
 				framer.InputHandler = inputFramer => 0;
 				framer.OutputHandler = (outputFramer, message, length, isComplete) => {
-					output.TrySetResult ((message is not null, length, isComplete));
+					output.TrySetResult ((message, length, isComplete));
 				};
 				return NWFramerStartResult.Ready;
 			});
@@ -84,20 +85,36 @@ namespace MonoTouchFixtures.Network {
 						using var message = NWFramerMessage.Create (definition);
 						using var context = new NWContentContext ("OutputHandler");
 						context.SetMetadata (message);
-						connection.Send (new byte [] { 1, 2, 3 }, context, true, sendError => { });
+						connection.Send (new byte [] { 1, 2, 3 }, context, true, sendError => {
+							if (sendError is null)
+								sendCompleted.TrySetResult (true);
+							else
+								sendCompleted.TrySetException (new InvalidOperationException ($"Send failed: {sendError}"));
+						});
 					} else {
-						connection.Send (new byte [] { 1, 2, 3 }, NWContentContext.DefaultMessage, true, sendError => { });
+						connection.Send (new byte [] { 1, 2, 3 }, NWContentContext.DefaultMessage, true, sendError => {
+							if (sendError is null)
+								sendCompleted.TrySetResult (true);
+							else
+								sendCompleted.TrySetException (new InvalidOperationException ($"Send failed: {sendError}"));
+						});
 					}
 				} else if (state == NWConnectionState.Cancelled)
 					cancelled.TrySetResult (true);
-				else if (state == NWConnectionState.Failed)
+				else if (state == NWConnectionState.Failed) {
 					output.TrySetException (new InvalidOperationException ($"Connection failed: {error}"));
+					sendCompleted.TrySetException (new InvalidOperationException ($"Connection failed: {error}"));
+				}
 			});
 			connection.Start ();
 
 			try {
 				Assert.That (output.Task.Wait (TimeSpan.FromSeconds (10)), Is.True, "Output timed out");
-				Assert.That (output.Task.Result.HasMessage, Is.EqualTo (hasMessage), "Message");
+				Assert.That (sendCompleted.Task.Wait (TimeSpan.FromSeconds (10)), Is.True, "Send timed out");
+				using var outputMessage = output.Task.Result.Message;
+				Assert.That (outputMessage is not null, Is.EqualTo (hasMessage), "Message");
+				if (outputMessage is not null)
+					Assert.That (outputMessage.IsFramerMessage, Is.True, "Framer message");
 				Assert.That (output.Task.Result.Length, Is.EqualTo ((nuint) 3), "Length");
 				Assert.That (output.Task.Result.Complete, Is.True, "Complete");
 			} finally {

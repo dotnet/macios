@@ -130,7 +130,7 @@ namespace Network {
 			var del = BlockLiteral.GetTarget<Action<NWFramer, NWFramerMessage?, nuint, bool>> (block);
 			if (del is not null) {
 				var nwFramer = new NWFramer (framer, owns: true);
-				var nwProtocolMetadata = message == IntPtr.Zero ? null : new NWFramerMessage (message, owns: true);
+				var nwProtocolMetadata = message == IntPtr.Zero ? null : new NWFramerMessage (message, owns: false);
 				del (nwFramer, nwProtocolMetadata, message_length, is_complete != 0);
 			}
 		}

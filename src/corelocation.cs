@@ -2095,7 +2095,7 @@ namespace CoreLocation {
 	[Native]
 	[TV (18, 0), Mac (26, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	public enum CLServiceSessionAuthorizationRequirement : long {
-		/// <summary>No location authorization is needed.</summary>
+		/// <summary>The session doesn't request authorization. It satisfies a service-session requirement if the app already has authorization.</summary>
 		None = 0,
 		/// <summary>The app needs authorization to use location when it's in use.</summary>
 		WhenInUse = 1,

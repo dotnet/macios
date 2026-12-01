@@ -92,7 +92,7 @@ namespace PencilKit {
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[Native]
 	enum PKCanvasViewDrawingPolicy : ulong {
-		/// <summary>The system picks the policy; Apple Pencil draws and fingers scroll, unless the user chose otherwise.</summary>
+		/// <summary>The system picks the policy. If the tool picker is visible, it follows the user's drawing preference; otherwise only Apple Pencil draws, even if the user enabled finger drawing.</summary>
 		Default,
 		/// <summary>Both Apple Pencil and fingers draw.</summary>
 		AnyInput,
@@ -115,7 +115,7 @@ namespace PencilKit {
 		/// <summary>The version with the reed pen.</summary>
 		[iOS (26, 0), Mac (26, 0), MacCatalyst (26, 0)]
 		Version4 = 4,
-		/// <summary>The version that follows <see cref="PKContentVersion.Version4" />, for content created on iOS 27 and later.</summary>
+		/// <summary>The version that adds support for stroke render state. Content that uses it can't be read by versions that don't support stroke render state.</summary>
 		[iOS (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 		Version5 = 5,
 	}

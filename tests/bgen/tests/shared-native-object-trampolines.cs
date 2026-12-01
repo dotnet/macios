@@ -18,6 +18,13 @@ namespace SharedNativeObjectTrampolines {
 	delegate void ValueCallback (int value);
 	delegate void NestedObjectCallback (NSUrl value);
 	delegate void NestedCallback ([BlockCallback] NestedObjectCallback callback);
+	delegate void ModelCallback (CallbackModel value);
+
+	[BaseType (typeof (NSObject))]
+	[Model]
+	[Protocol]
+	interface CallbackModel {
+	}
 
 	[BaseType (typeof (NSObject))]
 	interface Callbacks {
@@ -53,5 +60,8 @@ namespace SharedNativeObjectTrampolines {
 
 		[Export ("nestedCallback")]
 		NestedCallback NestedCallback { get; set; }
+
+		[Export ("modelCallback")]
+		ModelCallback ModelCallback { get; set; }
 	}
 }

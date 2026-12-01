@@ -1613,7 +1613,7 @@ public partial class Generator : IMemberGatherer {
 
 		var parameter = parameters [0];
 		var type = parameter.ParameterType;
-		return !type.IsByRef && !type.IsValueType && !HasBindAsAttribute (parameter) &&
+		return !type.IsByRef && !type.IsValueType && !IsModel (type) && !HasBindAsAttribute (parameter) &&
 			(TypeManager.IsWrappedType (type) || TypeCache.INativeObject.IsAssignableFrom (type));
 	}
 

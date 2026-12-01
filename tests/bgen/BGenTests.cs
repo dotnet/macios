@@ -1299,7 +1299,7 @@ namespace Test {
 				Assert.That (((TypeReference) attribute.ConstructorArguments [0].Value).Name, Is.EqualTo (name), name + " bridge metadata");
 			}
 
-			foreach (var name in new [] { "ReturningCallback", "RefCallback", "ArrayCallback", "StringCallback", "MultipleCallback", "ValueCallback", "NestedCallback" }) {
+			foreach (var name in new [] { "ReturningCallback", "RefCallback", "ArrayCallback", "StringCallback", "MultipleCallback", "ValueCallback", "NestedCallback", "ModelCallback" }) {
 				var invoker = types.Single (v => v.Name == "NID" + name);
 				Assert.That (invoker.BaseType.FullName, Is.EqualTo ("ObjCRuntime.TrampolineBlockBase"), name + " remains specialized");
 				Assert.That (invoker.Methods.Any (v => v.Name == "Invoke"), Is.True, name + " has specialized Invoke");

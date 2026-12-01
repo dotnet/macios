@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 #if BGENERATOR
 using ProductException = BindingException;
 #endif
@@ -9,6 +11,9 @@ namespace Xamarin.Bundler;
 public interface IToolLog {
 	int Verbosity { get; }
 	ApplePlatform Platform { get; }
+#if !BGENERATOR
+	Dictionary<int, ErrorHelper.WarningLevel>? WarningLevels { get; set; }
+#endif
 	void Log (string message);
 	void LogError (string message);
 	// Log an error we raise ourselves (through an exception)
@@ -56,6 +61,10 @@ public class ConsoleLog : IToolLog {
 	public int Verbosity { get => verbosity; }
 
 	public ApplePlatform Platform => ApplePlatform.None;
+
+#if !BGENERATOR
+	public Dictionary<int, ErrorHelper.WarningLevel>? WarningLevels { get; set; }
+#endif
 
 	public void Log (string message)
 	{

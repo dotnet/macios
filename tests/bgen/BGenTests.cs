@@ -2176,8 +2176,24 @@ namespace Test {
 			var bgen = BuildFile (profile, "release-attribute.cs");
 			bgen.AssertNoWarnings ();
 
-			var assertOwnership = new Action<MethodDefinition> ((method) => {
-				var owns = method.MethodReturnType.CustomAttributes.Any (v => v.AttributeType.Name == "ReleaseAttribute");
+			var expectedOwnership = new Dictionary<string, bool> {
+				{ "GetNSObject", true },
+				{ "GetNativeObject", true },
+				{ "GetINativeObject", true },
+				{ "CopyNSObjectArray", true },
+				{ "CopyNullableNSObjectArray", true },
+				{ "GetNSObjectArray", false },
+				{ "CopyNativeObjectArray", true },
+				{ "CopyNullableNativeObjectArray", true },
+				{ "GetNativeObjectArray", false },
+				{ "CopyStringArray", true },
+				{ "CopyNullableStringArray", true },
+				{ "GetStringArray", false },
+				{ "CopyIntArray", true },
+				{ "CopyNullableIntArray", true },
+				{ "GetIntArray", false },
+			};
+			var assertOwnership = new Action<MethodDefinition, bool> ((method, owns) => {
 				var expected = owns ? Code.Ldc_I4_1 : Code.Ldc_I4_0;
 				var conversionCount = 0;
 				foreach (var ins in method.Body.Instructions) {
@@ -2204,13 +2220,13 @@ namespace Test {
 				Assert.That (conversionCount, Is.GreaterThan (0), $"{method.Name}: conversion calls");
 			});
 
-			// The last argument in the call to GetNSObject, GetINativeObject or FromHandle (or any other object-creating methods) must be 'true'.
+			// The last conversion argument must match the ownership declared in the fixture.
 			var methods = bgen.ApiAssembly.MainModule.GetType ("NS", "ReleaseAttributeTest").Methods
 								.Where ((v) => !v.IsConstructor)
 								.Where (v => v.Name != "get_ClassHandle");
 			Assert.Multiple (() => {
 				foreach (var method in methods)
-					assertOwnership (method);
+					assertOwnership (method, expectedOwnership [method.Name]);
 			});
 		}
 

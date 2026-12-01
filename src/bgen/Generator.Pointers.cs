@@ -102,7 +102,7 @@ public partial class Generator {
 			case PropertyInfo property when property.GetMethod?.IsPublic == true && property.GetIndexParameters ().Length == 0 &&
 				!property.IsUnavailable (this) && !property.GetMethod.IsUnavailable (this) && !HasBindAsAttribute (property):
 				lengthType = property.PropertyType;
-				isStatic = property.GetMethod.IsStatic || AttributeManager.IsStatic (property);
+				isStatic = property.GetMethod.IsStatic || AttributeManager.IsStatic (property) || AttributeManager.HasAttribute<FieldAttribute> (property);
 				break;
 			case FieldInfo field:
 				lengthType = field.FieldType;

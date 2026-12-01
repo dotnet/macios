@@ -21,7 +21,7 @@ namespace GeneratorTests {
 		{
 			var bgen = BuildFile (profile, "pointer-parameters.cs");
 			var type = bgen.ApiAssembly.MainModule.GetType ("PointerParameters.PointerBindings");
-			foreach (var name in new [] { "Points", "Ranges", "Prefix", "Unsigned", "Three", "Result", "Point", "Empty", "Nullable", "Member", "StaticMember", "ConstantMember", "TwoArrays", "Keyword" }) {
+			foreach (var name in new [] { "Points", "Ranges", "Prefix", "Unsigned", "Three", "Result", "Point", "Empty", "Nullable", "Member", "StaticMember", "FieldMember", "StaticFieldMember", "ConstantMember", "TwoArrays", "Keyword" }) {
 				var method = type.Methods.Single (method => method.Name == name);
 				Assert.That (method.IsVirtual, Is.False, name + ": outgoing only");
 				Assert.That (method.CustomAttributes.Any (attribute => attribute.AttributeType.Name == "ExportAttribute"), Is.False, name + ": no callback export");
@@ -37,6 +37,10 @@ namespace GeneratorTests {
 			}
 
 			Assert.That (type.Methods.Single (method => method.Name == "Ranges").IsStatic, Is.True, "static array method");
+			Assert.That (type.Properties.Single (property => property.Name == "FieldCount").GetMethod.IsStatic, Is.True, "native field length is static without StaticAttribute");
+			var fieldConstructor = type.Methods.Single (method => method.IsConstructor && method.Parameters.Count == 1 && method.Parameters [0].ParameterType.IsArray);
+			Assert.That (fieldConstructor.Body.Instructions.Any (instruction => instruction.Operand is MethodReference called &&
+				called.Name == "get_FieldCount"), Is.True, "constructor uses native field length");
 			Assert.That (type.Methods.Single (method => method.Name == "Pointer").Parameters [0].ParameterType.IsPointer, Is.True, "raw pointer");
 			Assert.That (type.Methods.Single (method => method.Name == "Reference").Parameters [0].ParameterType.IsByReference, Is.True, "ref struct");
 			Assert.That (type.Methods.Single (method => method.Name == "Output").Parameters [0].IsOut, Is.True, "out struct");

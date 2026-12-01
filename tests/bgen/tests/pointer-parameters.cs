@@ -81,6 +81,19 @@ namespace PointerParameters {
 		[Static]
 		void StaticMember ([PointerAsArray (LengthFromMember = nameof (StaticCount))] CGPoint [] values);
 
+		[Field ("PointerArrayLength", "__Internal")]
+		int FieldCount { get; }
+
+		[Export ("fieldMember:")]
+		void FieldMember ([PointerAsArray (LengthFromMember = nameof (FieldCount))] CGPoint [] values);
+
+		[Static]
+		[Export ("staticFieldMember:")]
+		void StaticFieldMember ([PointerAsArray (LengthFromMember = nameof (FieldCount))] CGPoint [] values);
+
+		[Export ("initWithFieldPoints:")]
+		NativeHandle Constructor ([PointerAsArray (LengthFromMember = nameof (FieldCount))] CGPoint [] values);
+
 		const uint FixedCount = 2;
 
 		[Export ("constantMember:")]

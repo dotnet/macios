@@ -8,6 +8,7 @@
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="$(MicrosoftNETTestSdkPackageVersion)" />
     <PackageReference Include="NUnit" Version="$(NUnitPackageVersion)" />
     <PackageReference Include="NUnit3TestAdapter" Version="$(NUnit3TestAdapterPackageVersion)" />
+    <PackageReference Include="NUnitXml.TestLogger" Version="$(NUnitXmlTestLoggerPackageVersion)" />
     <PackageReference Include="NUnit.Analyzers" Version="$(NUnitAnalyzersPackageVersion)" PrivateAssets="all" />
     <ProjectReference Include="../../tools/analyzers/Microsoft.Macios.Analyzers.csproj" />
   </ItemGroup>

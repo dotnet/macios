@@ -4,9 +4,6 @@ using System.ComponentModel;
 
 namespace MLCompute {
 
-	// compilation helper for async custom types
-	interface MLCExecutionResult { }
-
 	[iOS (14, 0)]
 	[TV (14, 0)]
 	[MacCatalyst (14, 0)]

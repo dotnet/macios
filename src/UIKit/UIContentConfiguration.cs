@@ -4,6 +4,7 @@
 #nullable enable
 
 namespace UIKit {
+	/// <summary>Contains extension methods for creating views from content configurations.</summary>
 	public static partial class UIContentConfiguration_Extensions {
 		/// <summary>Creates a content view and exposes its underlying <see cref="UIView" />.</summary>
 		/// <param name="configuration">The configuration to create a content view from.</param>

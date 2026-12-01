@@ -453,6 +453,7 @@ namespace Xamarin.Tests {
 				}
 
 				static class UnusedConstructorDependency {
+					[System.Runtime.CompilerServices.MethodImpl (System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
 					public static void Run () => throw new Exception ("Unused constructor");
 				}
 

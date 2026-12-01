@@ -112,13 +112,21 @@ namespace MonoTouchFixtures.Network {
 				try {
 					var headers = new Dictionary<string, string> (StringComparer.OrdinalIgnoreCase);
 					request.EnumerateAdditionalHeaders ((name, value) => {
-						if (name is not null && value is not null)
-							headers.Add (name, value);
+						try {
+							if (name is not null && value is not null)
+								headers.Add (name, value);
+						} catch (Exception e) {
+							requestValues.TrySetException (e);
+						}
 					});
 					var subprotocols = new List<string> ();
 					request.EnumerateSubprotocols (subprotocol => {
-						if (subprotocol is not null)
-							subprotocols.Add (subprotocol);
+						try {
+							if (subprotocol is not null)
+								subprotocols.Add (subprotocol);
+						} catch (Exception e) {
+							requestValues.TrySetException (e);
+						}
 					});
 					requestValues.TrySetResult ((headers, subprotocols));
 				} catch (Exception e) {
@@ -172,7 +180,7 @@ namespace MonoTouchFixtures.Network {
 						$"GET / HTTP/1.1\r\nHost: 127.0.0.1:{listener.Port.ToString (CultureInfo.InvariantCulture)}\r\n" +
 						"Upgrade: websocket\r\nConnection: Upgrade\r\n" +
 						"Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n" +
-						"Sec-WebSocket-Protocol: accepted, second\r\n" +
+						"Sec-WebSocket-Protocol: accepted,second\r\n" +
 						"X-First: first\r\nX-Second: second\r\n\r\n");
 					stream.Write (request, 0, request.Length);
 					using var reader = new StreamReader (stream, Encoding.ASCII);

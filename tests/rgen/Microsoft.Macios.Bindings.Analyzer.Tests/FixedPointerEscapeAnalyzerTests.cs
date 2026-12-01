@@ -10,6 +10,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Xamarin.Tests;
+using Xamarin.Utils;
 using Xunit;
 
 namespace Microsoft.Macios.Bindings.Analyzer.Tests;
@@ -47,6 +48,21 @@ public class FixedPointerEscapeAnalyzerTests {
 	[InlineData ("long", "fixed (byte* p = bytes) return ((IntPtr) p).ToInt64 ();")]
 	[InlineData ("IntPtr", "fixed (byte* p = bytes) return IntPtr.Add ((IntPtr) p, 1);")]
 	[InlineData ("IntPtr", "fixed (byte* p = bytes) return IntPtr.Subtract ((IntPtr) p, 1);")]
+	[InlineData ("byte*", "fixed (byte* p = bytes) { byte* alias = p; return alias++; }")]
+	[InlineData ("byte*", "fixed (byte* p = bytes) { byte* alias = p; return ++alias; }")]
+	[InlineData ("byte*", "fixed (byte* p = bytes) { byte* alias = p; return alias--; }")]
+	[InlineData ("byte*", "fixed (byte* p = bytes) { byte* alias = p; return --alias; }")]
+	[InlineData ("nint", "fixed (byte* p = bytes) { nint alias = (nint) p; return alias++; }")]
+	[InlineData ("byte*", "fixed (byte* p = bytes) return p - (nint) p;")]
+	[InlineData ("IntPtr", "IntPtr alias = IntPtr.Zero; try { bytes[0] = 1; } finally { fixed (byte* p = bytes) alias = (IntPtr) p; } return alias;")]
+	[InlineData ("IntPtr", "IntPtr alias; fixed (byte* p = bytes) alias = (IntPtr) p; try { bytes[0] = 1; } catch { return alias; } return IntPtr.Zero;")]
+	[InlineData ("IntPtr", "IntPtr alias = IntPtr.Zero; try { fixed (byte* p = bytes) alias = (IntPtr) p; throw new Exception (); } catch { return alias; }")]
+	[InlineData ("IntPtr", "IntPtr alias = IntPtr.Zero; try { try { bytes[0] = 1; } finally { fixed (byte* p = bytes) alias = (IntPtr) p; } } catch { return alias; } return IntPtr.Zero;")]
+	[InlineData ("IntPtr", "IntPtr alias; fixed (byte* p = bytes) alias = (IntPtr) p; try { return alias; } finally { alias = IntPtr.Zero; }")]
+	[InlineData ("IntPtr", "IntPtr alias = IntPtr.Zero; try { bytes[0] = 1; } finally { nint offset = 1; fixed (byte* p = bytes) alias = (IntPtr) (p + offset); } return alias;")]
+	[InlineData ("IntPtr", "IntPtr alias = IntPtr.Zero; try { bytes[0] = 1; } finally { try { bytes[0] = 2; } finally { fixed (byte* p = bytes) alias = (IntPtr) p; } } return alias;")]
+	[InlineData ("IntPtr", "IntPtr alias; fixed (byte* p = bytes) alias = (IntPtr) p; try { throw new Exception (); } catch when (bytes.Length > 0) { return alias; } return IntPtr.Zero;")]
+	[InlineData ("IntPtr", "IntPtr alias; fixed (byte* p = bytes) alias = (IntPtr) p; int zero = 0; try { _ = 1 / zero; } catch { return alias; } return IntPtr.Zero;")]
 	public async Task ReturningFixedPointer (string returnType, string body)
 	{
 		var compilation = CreateCompilation ($"using System; unsafe class Test {{ byte[] bytes = new byte[4]; {returnType} Method () {{ {body} }} }}");
@@ -64,6 +80,13 @@ public class FixedPointerEscapeAnalyzerTests {
 	[InlineData ("int", "fixed (byte* p = bytes) return p[1];")]
 	[InlineData ("bool", "fixed (byte* p = bytes) return p is not null;")]
 	[InlineData ("long", "fixed (byte* p = bytes) return (p + 1) - p;")]
+	[InlineData ("nint", "fixed (byte* p = bytes) return (nint) (p + 1) - (nint) p;")]
+	[InlineData ("long", "fixed (byte* p = bytes) return (long) (nint) (p + 1) - (long) (nint) p;")]
+	[InlineData ("IntPtr", "IntPtr alias; fixed (byte* p = bytes) alias = (IntPtr) p; try { bytes[0] = 1; } finally { alias = IntPtr.Zero; } return alias;")]
+	[InlineData ("IntPtr", "IntPtr alias; fixed (byte* p = bytes) alias = (IntPtr) p; try { bytes[0] = 1; } finally { nint cleared = 0; alias = cleared; } return alias;")]
+	[InlineData ("IntPtr", "IntPtr alias; fixed (byte* p = bytes) alias = (IntPtr) p; try { try { bytes[0] = 1; } finally { alias = IntPtr.Zero; } } catch { return alias; } return IntPtr.Zero;")]
+	[InlineData ("IntPtr", "IntPtr alias; fixed (byte* p = bytes) alias = (IntPtr) p; try { bytes[0] = 1; } finally { try { bytes[0] = 2; } finally { alias = IntPtr.Zero; } } return alias;")]
+	[InlineData ("IntPtr", "IntPtr alias; fixed (byte* p = bytes) alias = (IntPtr) p; try { throw new Exception (); } catch when ((alias = IntPtr.Zero) == IntPtr.Zero) { return alias; } return IntPtr.Zero;")]
 	[InlineData ("IntPtr", "IntPtr alias; fixed (byte* p = bytes) alias = (IntPtr) p; alias = IntPtr.Zero; return alias;")]
 	[InlineData ("IntPtr", "fixed (byte* p = bytes) { var alias = (IntPtr) p; alias = IntPtr.Zero; return alias; }")]
 	[InlineData ("byte*", "return (byte*) 123;")]
@@ -83,6 +106,8 @@ public class FixedPointerEscapeAnalyzerTests {
 	[InlineData ("IntPtr Method () { Func<IntPtr> f = () => { fixed (byte* p = bytes) return (IntPtr) p; }; return f (); }")]
 	[InlineData ("Func<IntPtr> Method () => () => { fixed (byte* p = bytes) return (IntPtr) p; };")]
 	[InlineData ("Func<IntPtr> Property => () => { fixed (byte* p = bytes) return (IntPtr) p; };")]
+	[InlineData ("static Func<IntPtr> field = () => { var bytes = new byte[4]; fixed (byte* p = bytes) return (IntPtr) p; };")]
+	[InlineData ("static Func<IntPtr> Property { get; } = () => { var bytes = new byte[4]; fixed (byte* p = bytes) return (IntPtr) p; };")]
 	public async Task AccessorsAndNestedFunctions (string member)
 	{
 		var compilation = CreateCompilation ($"using System; unsafe class Test {{ byte[] bytes = new byte[4]; {member} }}");
@@ -91,26 +116,31 @@ public class FixedPointerEscapeAnalyzerTests {
 	}
 
 	[Theory]
-	[InlineData ("__IOS__", false)]
-	[InlineData ("__TVOS__", false)]
-	[InlineData ("__MACOS__", false)]
-	[InlineData ("__MACCATALYST__", false)]
-	[InlineData ("__IOS__", true)]
-	[InlineData ("__TVOS__", true)]
-	[InlineData ("__MACOS__", true)]
-	[InlineData ("__MACCATALYST__", true)]
-	public async Task RepositorySources (string platform, bool nextMajor)
+	[InlineData (ApplePlatform.iOS, false)]
+	[InlineData (ApplePlatform.TVOS, false)]
+	[InlineData (ApplePlatform.MacOSX, false)]
+	[InlineData (ApplePlatform.MacCatalyst, false)]
+	[InlineData (ApplePlatform.iOS, true)]
+	[InlineData (ApplePlatform.TVOS, true)]
+	[InlineData (ApplePlatform.MacOSX, true)]
+	[InlineData (ApplePlatform.MacCatalyst, true)]
+	public async Task RepositorySources (ApplePlatform platform, bool nextMajor)
 	{
+		var framework = TargetFramework.GetTargetFramework (platform);
+		Assert.True (Configuration.TryGetPlatformPreprocessorSymbolsRsp (framework, out var rspFile));
+		Assert.True (File.Exists (rspFile), $"Build the platform first to generate {rspFile}");
+		var arguments = CSharpCommandLineParser.Default.Parse ([$"@{rspFile}", "/target:library", "RepositoryScan.cs"], Path.Combine (Configuration.SourceRoot, "src"), null);
+		Assert.Empty (arguments.Errors);
 		var platformDefines = platform switch {
-			"__IOS__" => new [] { "IOS" },
-			"__TVOS__" => new [] { "TVOS" },
-			"__MACOS__" => new [] { "MONOMAC" },
-			"__MACCATALYST__" => new [] { "IOS", "__IOS__", "MACCATALYST" },
+			ApplePlatform.iOS => new [] { "IOS", "__IOS__" },
+			ApplePlatform.TVOS => new [] { "TVOS", "__TVOS__" },
+			ApplePlatform.MacOSX => new [] { "MONOMAC", "__MACOS__" },
+			ApplePlatform.MacCatalyst => new [] { "IOS", "__IOS__", "MACCATALYST", "__MACCATALYST__" },
 			_ => throw new ArgumentOutOfRangeException (nameof (platform)),
 		};
-		var defines = platformDefines.Concat (["NET", platform])
-			.Concat (Enumerable.Range (6, Environment.Version.Major - 5).Select (version => $"NET{version}_0_OR_GREATER"))
-			.ToArray ();
+		var defines = arguments.ParseOptions.PreprocessorSymbolNames.Concat (platformDefines).Append ("NET")
+			.Concat (Enumerable.Range (6, Configuration.DotNetVersion.Major - 5).Select (version => $"NET{version}_0_OR_GREATER"))
+			.Where (symbol => symbol != "XAMCORE_5_0").Distinct ().ToArray ();
 		if (nextMajor)
 			defines = defines.Append ("XAMCORE_5_0").ToArray ();
 		var files = new [] { "src", "msbuild", "tools", "tests", "runtime" }

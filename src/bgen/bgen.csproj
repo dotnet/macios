@@ -83,11 +83,33 @@
       <GenerateResource>true</GenerateResource>
       <PublicClass>false</PublicClass>
     </EmbeddedResource>
-    <EmbeddedResource Include="..\TranslatedAssemblies\Resources.*.resx">
+    <_BgenLocalizedResource Include="..\TranslatedAssemblies\Resources.*.resx" />
+    <EmbeddedResource Include="@(_BgenLocalizedResource)">
       <Link>TranslatedAssemblies/%(Filename)%(Extension)</Link>
       <ManifestResourceName>bgen.%(Filename)</ManifestResourceName>
     </EmbeddedResource>
   </ItemGroup>
+
+  <Target Name="FilterBgenLocalizedResources"
+      Inputs="@(_BgenLocalizedResource);$(MSBuildProjectFullPath);$(MSBuildThisFileDirectory)FilterLocalizedResources.xslt"
+      Outputs="@(_BgenLocalizedResource->'$(IntermediateOutputPath)TranslatedAssemblies/%(Filename)%(Extension)')">
+    <MakeDir Directories="$(IntermediateOutputPath)TranslatedAssemblies" />
+    <XslTransformation
+        OutputPaths="@(_BgenLocalizedResource->'$(IntermediateOutputPath)TranslatedAssemblies/%(Filename)%(Extension)')"
+        XmlInputPaths="@(_BgenLocalizedResource)"
+        XslInputPath="$(MSBuildThisFileDirectory)FilterLocalizedResources.xslt" />
+  </Target>
+
+  <Target Name="UseFilteredBgenLocalizedResources" BeforeTargets="AssignTargetPaths" DependsOnTargets="FilterBgenLocalizedResources">
+    <ItemGroup>
+      <EmbeddedResource Remove="@(_BgenLocalizedResource)" />
+      <EmbeddedResource Include="@(_BgenLocalizedResource->'$(IntermediateOutputPath)TranslatedAssemblies/%(Filename)%(Extension)')">
+        <Link>TranslatedAssemblies/%(Filename)%(Extension)</Link>
+        <ManifestResourceName>bgen.%(Filename)</ManifestResourceName>
+      </EmbeddedResource>
+      <FileWrites Include="@(_BgenLocalizedResource->'$(IntermediateOutputPath)TranslatedAssemblies/%(Filename)%(Extension)')" />
+    </ItemGroup>
+  </Target>
 
   <PropertyGroup Condition=" '$(RunConfiguration)' == 'Default' ">
     <StartAction>Project</StartAction>

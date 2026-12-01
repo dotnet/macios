@@ -7,6 +7,7 @@ using System.IO;
 using System.Linq;
 using System.Resources;
 using System.Xml.Linq;
+using System.Xml.Xsl;
 
 using Mono.Cecil;
 
@@ -32,8 +33,8 @@ namespace GeneratorTests {
 		{
 			var manager = new ResourceManager ("bgen.Resources", typeof (BindingTouch).Assembly);
 			var culture = CultureInfo.GetCultureInfo (cultureName);
-			var source = ReadResources (Path.Combine (Configuration.SourceRoot, "src", "Resources.resx"));
-			var entries = ReadResources (Path.Combine (Configuration.SourceRoot, "src", "TranslatedAssemblies", $"Resources.{language}.resx"));
+			var source = ReadResources (XDocument.Load (Path.Combine (Configuration.SourceRoot, "src", "Resources.resx")));
+			var entries = ReadResources (FilterLocalizedResources (XDocument.Load (Path.Combine (Configuration.SourceRoot, "src", "TranslatedAssemblies", $"Resources.{language}.resx"))));
 			foreach (var platform in Configuration.GetIncludedPlatforms ()) {
 				var satellite = Path.Combine (Configuration.GetSdkRoot (platform), "lib", "bgen", language, "bgen.resources.dll");
 				Assert.That (satellite, Does.Exist, $"Installed satellite: {platform}: {language}");
@@ -61,11 +62,39 @@ namespace GeneratorTests {
 			}
 		}
 
-		static Dictionary<string, string> ReadResources (string path)
+		[TestCase ("BI1027", "Support for ZeroCopy strings is not implemented. Strings will be marshalled as NSStrings.")]
+		[TestCase ("BI1050", "[BindAs] cannot be used inside Protocol or Model types. Type: {0}")]
+		[TestCase ("BI1075", "Unimplemented CoreImage property type {0}")]
+		[TestCase ("BI1088", "The backing field type '{0}' is invalid. Valid backing field types are: \"NSString\", \"NSNumber\", \"nint\" and \"nuint\".")]
+		public void StaleEnglishDiagnostics (string key, string obsolete)
 		{
-			return XDocument.Load (path).Descendants ("data").ToDictionary (
-				v => v.Attribute ("name")?.Value ?? throw new InvalidOperationException ($"Missing resource name in {path}."),
-				v => v.Element ("value")?.Value ?? throw new InvalidOperationException ($"Missing resource value in {path}."));
+			var source = ReadResources (XDocument.Load (Path.Combine (Configuration.SourceRoot, "src", "Resources.resx")));
+			foreach (var value in new [] { obsolete, source [key], "Updated translation: {0}" }) {
+				var document = new XDocument (new XElement ("root", new XElement ("data", new XAttribute ("name", key), new XElement ("value", value))));
+				var filtered = ReadResources (FilterLocalizedResources (document));
+				if (value == obsolete)
+					Assert.That (filtered, Is.Empty, key);
+				else
+					Assert.That (filtered [key], Is.EqualTo (value), key);
+			}
+		}
+
+		static XDocument FilterLocalizedResources (XDocument document)
+		{
+			var transform = new XslCompiledTransform ();
+			transform.Load (Path.Combine (Configuration.SourceRoot, "src", "bgen", "FilterLocalizedResources.xslt"));
+			var result = new XDocument ();
+			using (var reader = document.CreateReader ())
+			using (var writer = result.CreateWriter ())
+				transform.Transform (reader, writer);
+			return result;
+		}
+
+		static Dictionary<string, string> ReadResources (XDocument document)
+		{
+			return document.Descendants ("data").ToDictionary (
+				v => v.Attribute ("name")?.Value ?? throw new InvalidOperationException ("Missing resource name."),
+				v => v.Element ("value")?.Value ?? throw new InvalidOperationException ("Missing resource value."));
 		}
 	}
 }

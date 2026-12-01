@@ -844,9 +844,6 @@ namespace CoreFoundation {
 			extern static int open (IntPtr path, int flags);
 
 			[DllImport (Constants.libcLibrary)]
-			unsafe extern static int* __error ();
-
-			[DllImport (Constants.libcLibrary)]
 			internal extern static int close (int fd);
 
 			/// <param name="path">Path to a file to monitor.</param>
@@ -861,13 +858,8 @@ namespace CoreFoundation {
 
 				using var pathPtr = new TransientString (path);
 				fd = open (pathPtr, O_EVTONLY);
-				if (fd == -1) {
-					int error;
-					unsafe {
-						error = *__error ();
-					}
-					throw new IOException ("Failure to open the file", error);
-				}
+				if (fd == -1)
+					throw new IOException ("Failure to open the file", Marshal.GetLastSystemError ());
 				if (type_vnode == IntPtr.Zero)
 					type_vnode = Dlfcn.dlsym (Libraries.System.Handle, "_dispatch_source_type_vnode");
 				this.queue = queue;

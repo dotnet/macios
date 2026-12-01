@@ -26,6 +26,7 @@ namespace Network {
 		[DllImport (Constants.NetworkLibrary)]
 		unsafe static extern byte nw_ws_request_enumerate_additional_headers (OS_nw_ws_request request, BlockLiteral* enumerator);
 
+		[UserDelegateType (typeof (Func<IntPtr, IntPtr, bool>))]
 		[UnmanagedCallersOnly]
 		static byte TrampolineEnumerateHeaderHandler (IntPtr block, IntPtr headerPointer, IntPtr valuePointer)
 		{
@@ -53,12 +54,14 @@ namespace Network {
 				delegate* unmanaged<IntPtr, IntPtr, IntPtr, byte> trampoline = &TrampolineEnumerateHeaderHandler;
 				using var block = new BlockLiteral (trampoline, handler, typeof (NWWebSocketRequest), nameof (TrampolineEnumerateHeaderHandler));
 				nw_ws_request_enumerate_additional_headers (GetCheckedHandle (), &block);
+				GC.KeepAlive (this);
 			}
 		}
 
 		[DllImport (Constants.NetworkLibrary)]
 		unsafe static extern byte nw_ws_request_enumerate_subprotocols (OS_nw_ws_request request, BlockLiteral* enumerator);
 
+		[UserDelegateType (typeof (Func<IntPtr, bool>))]
 		[UnmanagedCallersOnly]
 		static byte TrampolineEnumerateSubprotocolHandler (IntPtr block, IntPtr subprotocolPointer)
 		{
@@ -85,6 +88,7 @@ namespace Network {
 				delegate* unmanaged<IntPtr, IntPtr, byte> trampoline = &TrampolineEnumerateSubprotocolHandler;
 				using var block = new BlockLiteral (trampoline, handler, typeof (NWWebSocketRequest), nameof (TrampolineEnumerateSubprotocolHandler));
 				nw_ws_request_enumerate_subprotocols (GetCheckedHandle (), &block);
+				GC.KeepAlive (this);
 			}
 		}
 	}

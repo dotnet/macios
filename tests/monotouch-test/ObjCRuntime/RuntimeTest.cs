@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Drawing;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -276,6 +277,29 @@ namespace MonoTouchFixtures.ObjCRuntime {
 		}
 
 		class Level1 : NSObject { } // we need two levels of subclassing, since the XI will override 'release' on the first one, and we need to override it as well.
+
+		class TestBaseWrapper : BaseWrapper {
+			public static int ReleaseThreadId;
+			public int ReleaseCount;
+
+			public TestBaseWrapper (NativeHandle handle, bool owns)
+				: base (handle, owns)
+			{
+			}
+
+			public void FinalizeWrapper ()
+			{
+				Dispose (false);
+			}
+
+			protected override void Release ()
+			{
+				Interlocked.Exchange (ref ReleaseThreadId, Thread.CurrentThread.ManagedThreadId);
+				Interlocked.Increment (ref ReleaseCount);
+				base.Release ();
+			}
+		}
+
 		class ReleaseNotifier : Level1 {
 			Action deallocated;
 			bool enabled;
@@ -305,6 +329,83 @@ namespace MonoTouchFixtures.ObjCRuntime {
 				obj.SetAssociatedObject (IntPtr.Zero, notifier, AssociatedObjects.AssociationPolicy.Retain);
 				notifier.Dispose (); // remove any managed references.
 				notifier.enabled = true; // notify on the next 'release' message.
+			}
+		}
+
+		[MethodImpl (MethodImplOptions.NoInlining)]
+		static WeakReference CreateAndForgetBaseWrapper (NativeHandle handle)
+		{
+			return new WeakReference (new TestBaseWrapper (handle, owns: false));
+		}
+
+		[Test]
+		public void BaseWrapperFinalizerReleasesOnMainThread ()
+		{
+			var obj = new NSObject ();
+			try {
+				var mainThreadId = Thread.CurrentThread.ManagedThreadId;
+				TestBaseWrapper.ReleaseThreadId = 0;
+				var wrapper = CreateAndForgetBaseWrapper (obj.Handle);
+
+				var watch = Stopwatch.StartNew ();
+				while (Interlocked.CompareExchange (ref TestBaseWrapper.ReleaseThreadId, 0, 0) == 0 && watch.Elapsed < TimeSpan.FromSeconds (5)) {
+					GC.Collect (GC.MaxGeneration, GCCollectionMode.Forced, true, true);
+					GC.WaitForPendingFinalizers ();
+					NSRunLoop.Main.RunUntil (NSDate.Now.AddSeconds (0.1));
+				}
+
+				Assert.That (wrapper.IsAlive, Is.False, "Wrapper was not collected");
+				Assert.That (Interlocked.CompareExchange (ref TestBaseWrapper.ReleaseThreadId, 0, 0), Is.EqualTo (mainThreadId));
+				GC.KeepAlive (obj);
+			} finally {
+				obj.Dispose ();
+			}
+		}
+
+		[Test]
+		public void BaseWrapperQueuedFinalizerAndDisposeReleaseOnlyOnce ()
+		{
+			var obj = new NSObject ();
+			var mainThreadId = Thread.CurrentThread.ManagedThreadId;
+			var wrapper = new TestBaseWrapper (obj.Handle, owns: false);
+			TestBaseWrapper.ReleaseThreadId = 0;
+			try {
+				wrapper.FinalizeWrapper ();
+				wrapper.Dispose ();
+				Assert.That (wrapper.ReleaseCount, Is.Zero, "Release ran before the main run loop drained the queue");
+
+				NSRunLoop.Main.RunUntil (NSDate.Now.AddSeconds (0.1));
+
+				Assert.That (wrapper.ReleaseCount, Is.EqualTo (1));
+				Assert.That (Interlocked.CompareExchange (ref TestBaseWrapper.ReleaseThreadId, 0, 0), Is.EqualTo (mainThreadId));
+			} finally {
+				wrapper.Dispose ();
+				obj.Dispose ();
+			}
+		}
+
+		[Test]
+		public void BaseWrapperDisposeReleasesSynchronously ()
+		{
+			var obj = new NSObject ();
+			TestBaseWrapper.ReleaseThreadId = 0;
+			var wrapper = new TestBaseWrapper (obj.Handle, owns: false);
+			try {
+				var workerThreadId = 0;
+				var releaseThreadId = 0;
+				var thread = new Thread (() => {
+					workerThreadId = Thread.CurrentThread.ManagedThreadId;
+					wrapper.Dispose ();
+					releaseThreadId = Interlocked.CompareExchange (ref TestBaseWrapper.ReleaseThreadId, 0, 0);
+				}) {
+					IsBackground = true,
+				};
+				thread.Start ();
+				Assert.That (thread.Join (TimeSpan.FromSeconds (5)), Is.True, "Thread.Join timed out");
+
+				Assert.That (releaseThreadId, Is.EqualTo (workerThreadId));
+			} finally {
+				obj.Dispose ();
 			}
 		}
 
@@ -543,6 +644,106 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			obj.Dispose ();
 		}
 
+		class ReRegisteredObject : NSObject {
+			public static ReRegisteredObject Instance;
+			public int FinalizationCount;
+			public bool LookupReusedInstance;
+			public bool GenericLookupReusedInstance;
+			public bool TryLookupReusedInstance;
+			public nuint InitialRetainCount;
+
+			public ReRegisteredObject ()
+			{
+				InitialRetainCount = RetainCount;
+			}
+
+			public ReRegisteredObject (NativeHandle handle) : base (handle)
+			{
+			}
+
+			protected override void Dispose (bool disposing)
+			{
+				if (disposing) {
+					base.Dispose (disposing);
+					return;
+				}
+
+				FinalizationCount++;
+				ReRegisterForFinalize ();
+				TryLookupReusedInstance = ReferenceEquals (Runtime.TryGetNSObject (Handle), this);
+				LookupReusedInstance = ReferenceEquals (Runtime.GetNSObject (Handle), this);
+				GenericLookupReusedInstance = ReferenceEquals (Runtime.GetNSObject<ReRegisteredObject> (Handle), this);
+				Instance = this;
+			}
+		}
+
+		[MethodImpl (MethodImplOptions.NoInlining)]
+		static void CreateReRegisteredObject ()
+		{
+			_ = new ReRegisteredObject ();
+		}
+
+		[MethodImpl (MethodImplOptions.NoInlining)]
+		static bool HasReRegisteredObject ()
+		{
+			return ReRegisteredObject.Instance is not null;
+		}
+
+		[MethodImpl (MethodImplOptions.NoInlining)]
+		static void VerifyReRegisteredObject (int finalizationCount)
+		{
+			var obj = ReRegisteredObject.Instance;
+			var verified = false;
+			try {
+				Assert.That (obj.FinalizationCount, Is.EqualTo (finalizationCount), "Finalization count");
+				Assert.That (obj.TryLookupReusedInstance, Is.True, "TryGetNSObject");
+				Assert.That (obj.LookupReusedInstance, Is.True, "GetNSObject");
+				Assert.That (obj.GenericLookupReusedInstance, Is.True, "GetNSObject<T>");
+				Assert.That (obj.RetainCount, Is.EqualTo (obj.InitialRetainCount), "Retain count");
+				verified = true;
+			} finally {
+				ReRegisteredObject.Instance = null;
+				if (!verified || finalizationCount == 2)
+					obj.Dispose ();
+			}
+			if (finalizationCount == 2)
+				Assert.That (obj.Handle, Is.EqualTo (NativeHandle.Zero), "Disposed handle");
+		}
+
+		[Test]
+		public void ReRegisterForFinalize ()
+		{
+			try {
+				var creator = new Thread (CreateReRegisteredObject);
+				creator.Start ();
+				Assert.That (creator.Join (TimeSpan.FromSeconds (5)), Is.True, "Creator thread");
+				for (var finalizationCount = 1; finalizationCount <= 2; finalizationCount++) {
+					for (var attempt = 0; attempt < 10 && !HasReRegisteredObject (); attempt++) {
+						GC.Collect ();
+						GC.WaitForPendingFinalizers ();
+					}
+					Assert.That (HasReRegisteredObject (), Is.True, $"Finalization #{finalizationCount}");
+					VerifyReRegisteredObject (finalizationCount);
+				}
+			} finally {
+				ReRegisteredObject.Instance?.Dispose ();
+				ReRegisteredObject.Instance = null;
+			}
+		}
+
+		[Test]
+		public void ReRegisterForFinalizeAfterDispose ()
+		{
+			var obj = new NSObject ();
+			obj.Dispose ();
+			try {
+				Assert.DoesNotThrow (() => obj.ReRegisterForFinalize ());
+				Assert.That (obj.Handle, Is.EqualTo (NativeHandle.Zero), "Disposed handle");
+			} finally {
+				GC.SuppressFinalize (obj);
+			}
+		}
+
 		class ResurrectedObjectsDisposedTestClass : NSObject {
 			[Export ("invokeMe:wait:")]
 			static bool InvokeMe (NSObject obj, int invokerWait)
@@ -670,20 +871,11 @@ namespace MonoTouchFixtures.ObjCRuntime {
 				}
 			} catch (RuntimeException re) {
 				Assert.That (re.Code, Is.EqualTo (8029), "Code");
-				string expectedExceptionMessage;
-				if (TestRuntime.IsCoreCLR) {
-					expectedExceptionMessage = @"Unable to marshal the array parameter #1 whose managed type is 'System.Int32[]' to managed.
+				var expectedExceptionMessage = @"Unable to marshal the array parameter #1 whose managed type is 'System.Int32[]' to managed.
 Additional information:
 	Selector: setIntArray:
 	Method: System.Void MonoTouchFixtures.ObjCRuntime.RuntimeTest+Dummy.SetIntArray (System.Int32[])
 ";
-				} else {
-					expectedExceptionMessage = @"Unable to marshal the array parameter #1 whose managed type is 'System.Int32[]' to managed.
-Additional information:
-	Selector: setIntArray:
-	Method: MonoTouchFixtures.ObjCRuntime.RuntimeTest/Dummy:SetIntArray (int[])
-";
-				}
 				Assert.That (re.Message, Is.EqualTo (expectedExceptionMessage), "Message");
 				var inner = (RuntimeException)re.InnerException;
 				Assert.That (inner.Code, Is.EqualTo (8031), "Inner Code");
@@ -699,20 +891,11 @@ Additional information:
 				Assert.Fail ("An exception should have been thrown");
 			} catch (RuntimeException re) {
 				Assert.That (re.Code, Is.EqualTo (8033), "Code");
-				string expectedExceptionMessage;
-				if (TestRuntime.IsCoreCLR) {
-					expectedExceptionMessage = @"Unable to marshal the return value of type 'System.Int32[]' to Objective-C.
+				var expectedExceptionMessage = @"Unable to marshal the return value of type 'System.Int32[]' to Objective-C.
 Additional information:
 	Selector: intArray
 	Method: System.Int32[] MonoTouchFixtures.ObjCRuntime.RuntimeTest+Dummy.GetIntArray ()
 ";
-				} else {
-					expectedExceptionMessage = @"Unable to marshal the return value of type 'System.Int32[]' to Objective-C.
-Additional information:
-	Selector: intArray
-	Method: MonoTouchFixtures.ObjCRuntime.RuntimeTest/Dummy:GetIntArray ()
-";
-				}
 				Assert.That (re.Message, Is.EqualTo (expectedExceptionMessage), "Message");
 				var inner = (RuntimeException) re.InnerException;
 				Assert.That (inner.Code, Is.EqualTo (8032), "Inner Code");

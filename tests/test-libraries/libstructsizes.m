@@ -37,7 +37,7 @@
 #import <CarPlay/CarPlay.h>
 #endif
 
-#if !TARGET_OS_TV && !TARGET_OS_OSX
+#if !TARGET_OS_OSX && !TARGET_OS_MACCATALYST
 #import <BrowserEngineKit/BrowserEngineKit.h>
 #endif
 

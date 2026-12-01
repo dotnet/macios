@@ -354,7 +354,7 @@ static class C {
 		], StructPlatforms.All, ignoreReason: "The public managed union omits native MIDI event variants and uses different packing. Changing the layout is API-breaking.");
 		Add ("BrowserEngineKit", [
 			"BEDirectionalTextRange",
-		], StructPlatforms.iOS);
+		], StructPlatforms.iOS | StructPlatforms.tvOS);
 		Add ("CarPlay", [
 			"CPLocationCoordinate3D",
 		], StructPlatforms.iOS);

@@ -3557,7 +3557,7 @@ missing directory. Correct the path, restore the directory, or remove the entry
 if it is no longer needed. Paths are relative to the project directory; linked
 `ImageAsset` items can also provide the directory through their virtual project paths.
 
-*MSBuild task: ACTool*
+*MSBuild task: ValidateAssetCatalogPaths*
 
 ## MT8xxx: Runtime error messages
 

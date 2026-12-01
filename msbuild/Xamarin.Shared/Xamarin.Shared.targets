@@ -106,6 +106,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.UnpackLibraryResources" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.Unzip" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.ValidateAppBundleTask" AssemblyFile="$(_TaskAssemblyName)" />
+	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.ValidateAssetCatalogPaths" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.WriteAppManifest" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.WriteAssetPackManifest" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.WriteItemsToFile" AssemblyFile="$(_TaskAssemblyName)" />
@@ -1096,8 +1097,22 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			_DetectSigningIdentity;
 			_ComputeTargetFrameworkMoniker;
 			_SetResourceMetadata;
+			_ValidateAssetCatalogPaths;
 		</_CoreCompileImageAssetsDependsOn>
 	</PropertyGroup>
+
+	<Target Name="_ValidateAssetCatalogPaths"
+		DependsOnTargets="_ReadAppManifest;_SetResourceMetadata;_RemoveProcessedImageAssets">
+		<ValidateAssetCatalogPaths
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true' And ('$(_XSAppIconAssets)' != '' Or '$(_XSLaunchImageAssets)' != '')"
+			ImageAssets="@(ImageAsset);@(_ProcessedImageAssets)"
+			ProjectDir="$(MSBuildProjectDirectory)"
+			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
+			XSAppIconAssets="$(_XSAppIconAssets)"
+			XSLaunchImageAssets="$(_XSLaunchImageAssets)"
+		/>
+	</Target>
 
 	<Target Name="_CoreCompileImageAssets"
 		Inputs="@(ImageAsset);$(_TemporaryAppManifest)"
@@ -1106,7 +1121,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 		<ACTool
 			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true' And ('@(ImageAsset->Count())' != '0' Or ('@(_ProcessedImageAssets->Count())' == '0' And ('$(_XSAppIconAssets)' != '' Or '$(_XSLaunchImageAssets)' != '')))"
+			Condition="'$(IsMacEnabled)' == 'true' And '@(ImageAsset->Count())' != '0'"
 			ToolPath="$(ACToolPath)"
 			AdditionalArguments="$(ACToolExtraArgs)"
 			AdditionalArgumentsPropertyName="ACToolExtraArgs"
@@ -1156,7 +1171,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<Target Name="_PostCompileImageAssets">
 		<!-- Write out the list of assets we've processed, so that an inner build in a multi-rid build can skip processing them -->
 		<!-- We need to do this even for incremental builds, when we don't need to run the ACTool task, so this is not in the _CoreCompileImageAssets target -->
-		<WriteItemsToFile Items="@(ImageAsset)" Condition="'$(_SaveProcessedItems)' == 'true'" ItemName="ImageAsset" File="$(_ProcessedImageAssetsPath)" Overwrite="true" IncludeMetadata="false" />
+		<WriteItemsToFile Condition="'$(_SaveProcessedItems)' == 'true'" File="$(_ProcessedImageAssetsPath)" IncludeMetadata="true" ItemName="ImageAsset" Items="@(ImageAsset)" Overwrite="true" />
 		<ItemGroup>
 			<FileWrites Include="$(_ProcessedImageAssetsPath)" />
 		</ItemGroup>

@@ -3,6 +3,8 @@ using System.IO;
 using System.Linq;
 using System.Collections.Generic;
 
+using Microsoft.Build.Construction;
+using Microsoft.Build.Evaluation;
 using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
 
@@ -52,7 +54,7 @@ namespace Xamarin.MacDev.Tasks {
 				File.WriteAllBytes (file, []);
 				imageAssets.Add (file + "|Resources/Images.xcassets/Existing.imageset/image.png");
 			}
-			var task = CreateACToolTask (ApplePlatform.iOS, projectDir, out var _, imageAssets.ToArray ());
+			var task = CreateValidationTask (projectDir, imageAssets.ToArray ());
 			if (key == "XSAppIconAssets")
 				task.XSAppIconAssets = value;
 			else
@@ -84,7 +86,7 @@ namespace Xamarin.MacDev.Tasks {
 				if (includeAssets)
 					imageAssets.Add (file + "|" + directory + "/image.png");
 			}
-			var task = CreateACToolTask (ApplePlatform.iOS, projectDir, out var _, imageAssets.ToArray ());
+			var task = CreateValidationTask (projectDir, imageAssets.ToArray ());
 			task.XSAppIconAssets = icon;
 			task.XSLaunchImageAssets = launch;
 
@@ -96,11 +98,154 @@ namespace Xamarin.MacDev.Tasks {
 		[Test]
 		public void EmptyAssetDirectories ()
 		{
-			var task = CreateACToolTask (ApplePlatform.iOS, Cache.CreateTemporaryDirectory (), out var _);
+			var task = CreateValidationTask (Cache.CreateTemporaryDirectory ());
 
 			ExecuteTask (task);
 
 			Assert.That (Engine.Logger.WarningsEvents, Is.Empty, "Warnings");
+		}
+
+		ValidateAssetCatalogPaths CreateValidationTask (string projectDir, params string [] imageAssets)
+		{
+			var task = CreateTask<ValidateAssetCatalogPaths> ();
+			task.ProjectDir = projectDir;
+			task.ImageAssets = imageAssets.Select (v => {
+				var parts = v.Split ('|');
+				var item = new TaskItem (parts [0]);
+				item.SetMetadata ("Link", parts [1]);
+				return item;
+			}).ToArray ();
+			return task;
+		}
+
+		class AssetBuildLogger : Microsoft.Build.Utilities.Logger {
+			public List<BuildWarningEventArgs> Warnings { get; } = [];
+			public IEnumerable<BuildWarningEventArgs> AssetWarnings => Warnings.Where (v => v.Code == "MT7239");
+			public List<BuildErrorEventArgs> Errors { get; } = [];
+			public int CompileCount { get; private set; }
+
+			public override void Initialize (IEventSource eventSource)
+			{
+				eventSource.WarningRaised += (sender, e) => Warnings.Add (e);
+				eventSource.ErrorRaised += (sender, e) => Errors.Add (e);
+				eventSource.TaskStarted += (sender, e) => {
+					if (e.TaskName == "ACTool")
+						CompileCount++;
+				};
+			}
+		}
+
+		ProjectRootElement CreateAssetProject (string projectDir)
+		{
+			var root = ProjectRootElement.Create ();
+			root.FullPath = Path.Combine (projectDir, "AssetValidation.proj");
+			var intermediate = Path.Combine (projectDir, "obj") + Path.DirectorySeparatorChar;
+			var properties = root.AddPropertyGroup ();
+			foreach (var pair in new Dictionary<string, string> {
+				{ "_TaskAssemblyName", typeof (ACTool).Assembly.Location },
+				{ "IsMacEnabled", "true" },
+				{ "_MinimumOSVersion", "15.0" },
+				{ "_ResourcePrefix", "Resources" },
+				{ "_SdkPlatform", "iPhoneOS" },
+				{ "_SdkVersion", "27.0" },
+				{ "_ComputedTargetFrameworkMoniker", TargetFramework.DotNet_iOS_String },
+				{ "OptimizePNGs", "false" },
+				{ "DeviceSpecificOutputPath", Path.Combine (projectDir, "bin") },
+				{ "DeviceSpecificIntermediateOutputPath", intermediate },
+				{ "_ACTool_PartialAppManifestCache", Path.Combine (intermediate, "actool", "manifest.items") },
+				{ "_ACTool_BundleResourceCache", Path.Combine (intermediate, "actool", "resources.items") },
+				{ "_ACToolExtraArgsInput", Path.Combine (intermediate, "actool-extra-args.txt") },
+				{ "_ProcessedImageAssetsPath", Path.Combine (projectDir, "processed.items") },
+				{ "_TemporaryAppManifest", Path.Combine (projectDir, "Info.plist") },
+				{ "_XSAppIconAssets", "Resources/Images.xcassets/Icon.appiconset" },
+				{ "_XSLaunchImageAssets", "Resources/Images.xcassets/Launch.launchimage" },
+			})
+				properties.AddProperty (pair.Key, pair.Value);
+			File.WriteAllText (Path.Combine (projectDir, "Info.plist"), "");
+			root.AddItem ("ImageAsset", Path.Combine (projectDir, "Resources", "**", "*.png"));
+			root.AddImport (Path.Combine (Configuration.RootPath, "msbuild", "Xamarin.Shared", "Xamarin.Shared.targets"));
+			foreach (var target in new [] { "_DetectAppManifest", "_DetectSdkLocations", "_ComputeTargetArchitectures", "_ReadAppManifest", "_DetectSigningIdentity", "_ComputeTargetFrameworkMoniker" })
+				root.AddTarget (target);
+			return root;
+		}
+
+		AssetBuildLogger BuildAssets (string projectPath)
+		{
+			using var collection = new ProjectCollection ();
+			var project = new Project (projectPath, null, null, collection);
+			var logger = new AssetBuildLogger ();
+			Assert.That (project.Build ("_CompileImageAssets", new [] { logger }), Is.True, string.Join ("\n", logger.Errors.Select (v => v.Message)));
+			foreach (var warning in logger.Warnings)
+				TestContext.Out.WriteLine ($"{warning.Code}: {warning.Message}");
+			return logger;
+		}
+
+		void CreateAssetFiles (string projectDir)
+		{
+			foreach (var path in new [] { "Icon.appiconset", "Launch.launchimage" }) {
+				var directory = Path.Combine (projectDir, "Resources", "Images.xcassets", path);
+				Directory.CreateDirectory (directory);
+				File.WriteAllBytes (Path.Combine (directory, "image.png"), []);
+			}
+		}
+
+		[TestCase (false)]
+		[TestCase (true)]
+		public void DeletedAssetDirectoriesOnIncrementalBuild (bool keepOtherCatalog)
+		{
+			var projectDir = Cache.CreateTemporaryDirectory ();
+			CreateAssetFiles (projectDir);
+			if (keepOtherCatalog) {
+				var otherCatalog = Path.Combine (projectDir, "Resources", "Other.xcassets");
+				Directory.CreateDirectory (otherCatalog);
+				File.WriteAllBytes (Path.Combine (otherCatalog, "image.png"), []);
+			}
+			var root = CreateAssetProject (projectDir);
+			root.Save ();
+
+			var first = BuildAssets (root.FullPath);
+			Assert.That (first.AssetWarnings, Is.Empty, "Initial build");
+			Assert.That (first.CompileCount, Is.EqualTo (1), "Initial asset compilation");
+
+			var cached = BuildAssets (root.FullPath);
+			Assert.That (cached.AssetWarnings, Is.Empty, "Cached build");
+			Assert.That (cached.CompileCount, Is.Zero, "Compilation is cached");
+
+			Directory.Delete (Path.Combine (projectDir, "Resources", "Images.xcassets"), true);
+
+			var deleted = BuildAssets (root.FullPath);
+			Assert.That (deleted.CompileCount, Is.Zero, "Compilation remains cached");
+			var warnings = deleted.AssetWarnings.ToArray ();
+			Assert.That (warnings, Has.Length.EqualTo (2), "Deleted directories");
+			Assert.That (warnings [0].Message, Does.Contain ("XSAppIconAssets"), "Icon warning");
+			Assert.That (warnings [1].Message, Does.Contain ("XSLaunchImageAssets"), "Launch image warning");
+		}
+
+		[Test]
+		public void ProcessedLinkedAssetsWithRidSpecificCatalog ()
+		{
+			var projectDir = Cache.CreateTemporaryDirectory ();
+			var sharedDir = Cache.CreateTemporaryDirectory ();
+			CreateAssetFiles (sharedDir);
+			var root = CreateAssetProject (projectDir);
+			root.AddPropertyGroup ().AddProperty ("_SaveProcessedItems", "true");
+			foreach (var file in Directory.GetFiles (sharedDir, "*.png", SearchOption.AllDirectories))
+				root.AddItem ("ImageAsset", file).AddMetadata ("Link", file.Substring (sharedDir.Length + 1));
+			root.Save ();
+
+			var outer = BuildAssets (root.FullPath);
+			Assert.That (outer.AssetWarnings, Is.Empty, "Outer build");
+			Assert.That (outer.CompileCount, Is.EqualTo (1), "Shared catalogs are processed");
+
+			var ridCatalog = Path.Combine (projectDir, "Resources", "RidSpecific.xcassets");
+			Directory.CreateDirectory (ridCatalog);
+			File.WriteAllBytes (Path.Combine (ridCatalog, "image.png"), []);
+			root.AddPropertyGroup ().AddProperty ("_SaveProcessedItems", "false");
+			root.Save ();
+
+			var inner = BuildAssets (root.FullPath);
+			Assert.That (inner.CompileCount, Is.EqualTo (1), "RID-specific catalog is processed");
+			Assert.That (inner.AssetWarnings, Is.Empty, "Processed linked assets remain valid");
 		}
 
 		[Test]

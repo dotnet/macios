@@ -91,14 +91,14 @@ namespace CoreMidi {
 		/// <summary>The timestamp for this packet.</summary>
 		/// <returns>The timestamp for this packet.</returns>
 		public ulong Timestamp {
-			get => timeStamp;
+			readonly get => timeStamp;
 			set => timeStamp = value;
 		}
 
 		/// <summary>The number of 32-bit Midi words in this packet.</summary>
 		/// <returns>The number of 32-bit Midi words in this packet.</returns>
 		public uint WordCount {
-			get => wordCount;
+			readonly get => wordCount;
 			set {
 				if (value > 64)
 					throw new ArgumentOutOfRangeException (nameof (value), "WordCount can't be higher than 64.");
@@ -109,7 +109,7 @@ namespace CoreMidi {
 		/// <summary>All the 32-bit Midi words in this packet.</summary>
 		/// <returns>All the 32-bit Midi words in this packet.</returns>
 		public uint [] Words {
-			get {
+			readonly get {
 				var wc = wordCount;
 				if (wc > 64)
 					throw new ArgumentOutOfRangeException (nameof (WordCount), "WordCount can't be higher than 64.");
@@ -144,7 +144,7 @@ namespace CoreMidi {
 		/// <param name="index">The index of the 32-bit Midi word to set or get.</param>
 		/// <returns>The 32-bit Midi words for specified index.</returns>
 		public uint this [int index] {
-			get {
+			readonly get {
 				if (index < 0)
 					throw new ArgumentOutOfRangeException (nameof (index), "index must be positive.");
 				if (index >= 64)
@@ -187,7 +187,7 @@ namespace CoreMidi {
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]
 		[UnsupportedOSPlatform ("tvos")]
-		public unsafe NSData? GetSysexBytes (byte groupIndex, out MidiError status)
+		public readonly unsafe NSData? GetSysexBytes (byte groupIndex, out MidiError status)
 		{
 			var handle = default (IntPtr);
 

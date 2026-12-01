@@ -170,7 +170,9 @@ namespace Xamarin.Tests {
 			// Isolate packaging from the bundle build so additions and removals in the finished bundle are preserved.
 			packageOnly = true;
 			properties ["_CreateInstallerDependsOn"] = "_GenerateBundleName;_CompileProductDefinition;_WriteAppManifest";
-			var resourcePath = Path.Combine (GetResourcesDirectory (platform, appPath!), "InstallerResource.txt");
+			var resourcesDirectory = GetResourcesDirectory (platform, appPath!);
+			Directory.CreateDirectory (resourcesDirectory);
+			var resourcePath = Path.Combine (resourcesDirectory, "InstallerResource.txt");
 			File.WriteAllText (resourcePath, "Initial");
 			BuildAndAssertPackage (true, "Added bundle resource");
 			File.WriteAllText (resourcePath, "Updated");
@@ -178,6 +180,14 @@ namespace Xamarin.Tests {
 			File.Delete (resourcePath);
 			BuildAndAssertPackage (true, "Removed bundle resource");
 			BuildAndAssertPackage (false, "Unchanged bundle after removing resource");
+
+			var emptyDirectory = Path.Combine (resourcesDirectory, "EmptyDirectory");
+			Directory.CreateDirectory (emptyDirectory);
+			BuildAndAssertPackage (true, "Added empty bundle directory");
+			BuildAndAssertPackage (false, "Unchanged bundle after adding empty directory");
+			Directory.Delete (emptyDirectory);
+			BuildAndAssertPackage (true, "Removed empty bundle directory");
+			BuildAndAssertPackage (false, "Unchanged bundle after removing empty directory");
 		}
 
 		[Test]

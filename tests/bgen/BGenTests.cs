@@ -717,7 +717,7 @@ namespace Test {
 		public void CategoryImplementingProtocol ()
 		{
 			var bgen = BuildFile (Profile.iOS, "category-implementing-protocol.cs");
-			foreach (var (typeName, methodName) in new [] { ("MyCategory", "CategoryMethod"), ("MyProtocolCategory", "ProtocolMethod") }) {
+			foreach (var (typeName, methodName) in new [] { ("MyCategory", "CategoryMethod"), ("MyCategory", "ShouldDismiss"), ("MyProtocolCategory", "ProtocolMethod") }) {
 				var type = bgen.ApiAssembly.MainModule.GetType ("Test", typeName);
 				Assert.That (type.Interfaces, Is.Empty, $"{typeName} interfaces");
 				var method = type.Methods.Single (v => v.Name == methodName);

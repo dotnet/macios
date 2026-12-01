@@ -225,6 +225,10 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			>
 			<Output TaskParameter="TouchedFiles" ItemName="FileWrites" />
 		</Touch>
+		<ItemGroup>
+			<FileWrites Include="$(BindingResourcePath).zip" Condition="Exists('$(BindingResourcePath).zip')" />
+			<FileWrites Include="$(BindingResourcePath)/**/*" />
+		</ItemGroup>
 	</Target>
 
 	<!--
@@ -3208,7 +3212,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 				<!-- Store where this item came from -->
 				<ItemSourcePath>%(Identity)</ItemSourcePath>
 				<!-- If the item in question came with a .dSYM directory, this would be the path to it: -->
-				<dSYMSourcePath>%(Identity).dSYM</dSYMSourcePath>
+				<dSYMSourcePath Condition="'%(_FileNativeReference.dSYMSourcePath)' == ''">%(Identity).dSYM</dSYMSourcePath>
 				<!-- This is the name of the dSYM that will be created (if that's the case) -->
 				<DSymName>%(Filename).dSYM</DSymName>
 			</_PostProcessingItem>
@@ -3217,7 +3221,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 				<!-- Store where this item came from -->
 				<ItemSourcePath>%(Identity)</ItemSourcePath>
 				<!-- If the item in question came with a .dSYM directory, this would be the path to it: -->
-				<dSYMSourcePath>%(Identity).dSYM</dSYMSourcePath>
+				<dSYMSourcePath Condition="'%(_FileNativeReference.dSYMSourcePath)' == ''">%(Identity).dSYM</dSYMSourcePath>
 				<!-- This is the name of the dSYM that will be created (if that's the case) -->
 				<DSymName>%(Filename).dSYM</DSymName>
 			</_PostProcessingItem>
@@ -3471,6 +3475,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			>
 			<Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
 		</Ditto>
+		<ItemGroup>
+			<FileWrites Include="@(_XCFrameworkDSymFilesToCopy->'$(_OutputDsymLocation)%(DSymName)/%(RecursiveDir)')" />
+		</ItemGroup>
 	</Target>
 
 	<!-- This target will execute strip on items in the _NativeStripItems item group -->

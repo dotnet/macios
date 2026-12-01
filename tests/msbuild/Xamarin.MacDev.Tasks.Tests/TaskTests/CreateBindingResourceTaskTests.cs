@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Text;
 
@@ -126,13 +127,31 @@ namespace Xamarin.MacDev.Tasks {
 			root.AddProperty ("IsMacEnabled", "true");
 			root.AddProperty ("_OutputDsymLocation", outputDirectory + Path.DirectorySeparatorChar);
 			root.AddImport (Path.Combine (Configuration.RootPath, "msbuild", "Xamarin.Shared", "Xamarin.Shared.targets"));
-			root.AddTarget ("_PreparePostProcessing");
+			var prepare = root.AddTarget ("_PreparePostProcessing");
 			root.AddItem ("NativeReference", framework);
 			var nativePath = dynamicLibrary ? "App.app/libTest.dylib" : "App.app/Frameworks/Test.framework/Test";
-			var item = root.AddItem ("_PostProcessingItem", nativePath);
-			item.AddMetadata ("ItemSourcePath", dynamicLibrary ? framework : Path.Combine (framework, "Test"));
-			item.AddMetadata ("dSYMSourcePath", framework + ".dSYM");
-			item.AddMetadata ("NoDSymUtil", "true");
+			if (dynamicLibrary) {
+				var sdkTargets = ProjectRootElement.Open (Path.Combine (Configuration.RootPath, "dotnet", "targets", "Xamarin.Shared.Sdk.targets"), Engine.ProjectCollection);
+				foreach (var target in sdkTargets.Targets.Where (v => v.Name == "_ComputeDynamicLibrariesToReidentify" || v.Name == "_UpdateWithReidentifiedDynamicLibraries"))
+					root.AddTarget (target.Name).DeepCopyFrom (target);
+				var properties = root.CreatePropertyGroupElement ();
+				root.AppendChild (properties);
+				properties.AddProperty ("SdkIsMobile", "true");
+				properties.AddProperty ("_IntermediateNativeLibraryDir", Path.Combine (tmpdir, "reidentified"));
+				properties.AddProperty ("_MtouchSymbolsList", Path.Combine (tmpdir, "symbols.list"));
+				properties.AddProperty ("_CollectItemsForPostProcessingDependsOn", "");
+				properties.AddProperty ("_AppBundleName", "App");
+				properties.AddProperty ("AppBundleExtension", ".app");
+				properties.AddProperty ("IsWatchApp", "true");
+				properties.AddProperty ("NoDSymUtil", "true");
+				root.AddItem ("_FileNativeReference", framework).AddMetadata ("Kind", "Dynamic");
+				prepare.DependsOnTargets = "_ComputeDynamicLibrariesToReidentify;_UpdateWithReidentifiedDynamicLibraries;_CollectItemsForPostProcessing";
+			} else {
+				var item = root.AddItem ("_PostProcessingItem", nativePath);
+				item.AddMetadata ("ItemSourcePath", Path.Combine (framework, "Test"));
+				item.AddMetadata ("dSYMSourcePath", framework + ".dSYM");
+				item.AddMetadata ("NoDSymUtil", "true");
+			}
 			var generated = root.AddItem ("_GenerateDSymItems", nativePath);
 			generated.AddMetadata ("DSymName", dynamicLibrary ? "libTest.dSYM" : symbolName);
 			generated.AddMetadata ("dSYMSourcePath", framework + ".dSYM");
@@ -147,12 +166,23 @@ namespace Xamarin.MacDev.Tasks {
 			error = verify.AddTask ("Error");
 			error.Condition = "'@(FileWrites)' == ''";
 			error.SetParameter ("Text", "Copied symbols must be tracked in FileWrites.");
+			var writesPath = Path.Combine (tmpdir, "file-writes.txt");
+			var writes = verify.AddTask ("WriteLinesToFile");
+			writes.SetParameter ("File", writesPath);
+			writes.SetParameter ("Lines", "@(FileWrites)");
+			writes.SetParameter ("Overwrite", "true");
 			var project = new Project (root);
 			var logger = new Microsoft.Build.Logging.ConsoleLogger (LoggerVerbosity.Minimal);
 
 			Assert.That (project.Build ("VerifySymbols", new [] { logger }), Is.True, "Copy vendor symbols");
 			Assert.That (File.ReadAllText (outputSymbol), Is.EqualTo ("vendor debug symbols"), "Copied vendor symbols with NoDSymUtil=true");
 			Assert.That (File.ReadAllText (Path.Combine (outputDirectory, symbolName, "Contents", "Info.plist")), Is.EqualTo ("vendor plist"), "Copied vendor plist");
+
+			var lastWrite = File.GetLastWriteTimeUtc (outputSymbol);
+			Assert.That (project.Build ("VerifySymbols", new [] { logger }), Is.True, "Unchanged copy");
+			Assert.That (File.GetLastWriteTimeUtc (outputSymbol), Is.EqualTo (lastWrite), "Unchanged symbols aren't copied again");
+			Assert.That (File.ReadAllLines (writesPath), Does.Contain (outputSymbol), "Unchanged DWARF FileWrites");
+			Assert.That (File.ReadAllLines (writesPath), Does.Contain (Path.Combine (outputDirectory, symbolName, "Contents", "Info.plist")), "Unchanged plist FileWrites");
 
 			File.WriteAllText (dwarf, "updated vendor debug symbols");
 			File.SetLastWriteTimeUtc (dwarf, File.GetLastWriteTimeUtc (outputSymbol).AddSeconds (2));
@@ -185,7 +215,7 @@ namespace Xamarin.MacDev.Tasks {
 		}
 
 		[Test]
-		public void CompressedFrameworkDebugSymbols ([Values] bool hasSymbols, [Values ("direct", "true", "false")] string compressPackage)
+		public void CompressedFrameworkDebugSymbols ([Values] bool hasSymbols, [Values ("direct", "true", "false")] string compressPackage, [Values] bool directoryEntries)
 		{
 			var tmpdir = Cache.CreateTemporaryDirectory ();
 			var framework = Path.Combine (tmpdir, "Test.framework");
@@ -201,6 +231,8 @@ namespace Xamarin.MacDev.Tasks {
 			var resolve = CreateTask<ResolveNativeReferences> ();
 			var zip = framework + ".zip";
 			Assert.That (CompressionHelper.TryCompress (resolve, zip, inputs, false, tmpdir), Is.True, "Compress framework");
+			if (!directoryEntries)
+				RemoveZipDirectoryEntries (zip);
 			resolve.Architectures = "arm64";
 			resolve.FrameworksDirectory = "Frameworks";
 			resolve.IntermediateOutputPath = Path.Combine (tmpdir, "resolved");
@@ -280,7 +312,7 @@ namespace Xamarin.MacDev.Tasks {
 		}
 
 		[Test]
-		public void XCFrameworkDebugSymbols ([Values] bool compressPackage, [Values] bool compressXCFramework, [Values] bool simulator)
+		public void XCFrameworkDebugSymbols ([Values] bool compressPackage, [Values] bool compressXCFramework, [Values] bool simulator, [Values] bool directoryEntries)
 		{
 			var tmpdir = Cache.CreateTemporaryDirectory ();
 			var xcframework = Path.Combine (tmpdir, "Test.xcframework");
@@ -323,9 +355,13 @@ namespace Xamarin.MacDev.Tasks {
 			if (compressXCFramework) {
 				Assert.That (CompressionHelper.TryCompress (package, xcframework + ".zip", new [] { xcframework }, false, tmpdir), Is.True, "Compress XCFramework");
 				xcframework += ".zip";
+				if (!directoryEntries)
+					RemoveZipDirectoryEntries (xcframework);
 			}
 			package.NativeReferences = new ITaskItem [] { new TaskItem (xcframework) };
 			ExecuteTask (package);
+			if (compressPackage && !directoryEntries)
+				RemoveZipDirectoryEntries (package.BindingResourcePath + ".zip");
 
 			var resolve = CreateTask<ResolveNativeReferences> ();
 			resolve.Architectures = "arm64";
@@ -345,6 +381,54 @@ namespace Xamarin.MacDev.Tasks {
 				var otherSlice = simulator ? "ios-arm64" : "ios-arm64-simulator";
 				Assert.That (Path.Combine (sliceDirectory, "..", otherSlice), Does.Not.Exist, "Don't extract other slices");
 			}
+		}
+
+		static void RemoveZipDirectoryEntries (string path)
+		{
+			using var archive = ZipFile.Open (path, ZipArchiveMode.Update);
+			foreach (var entry in archive.Entries.Where (v => v.FullName.EndsWith ("/", StringComparison.Ordinal)).ToArray ())
+				entry.Delete ();
+		}
+
+		[TestCase ("true")]
+		[TestCase ("false")]
+		public void PackageFileWrites (string compress)
+		{
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var native = Path.Combine (tmpdir, "libTest.dylib");
+			File.WriteAllText (native, "native binary");
+			var symbols = native + ".dSYM";
+			Directory.CreateDirectory (symbols);
+			File.WriteAllText (Path.Combine (symbols, "symbols"), "vendor debug symbols");
+			var resources = Path.Combine (tmpdir, "output", "Binding.resources");
+			var writesPath = Path.Combine (tmpdir, "file-writes.txt");
+			var root = ProjectRootElement.Create (Engine.ProjectCollection);
+			root.AddProperty ("_TaskAssemblyName", typeof (CreateBindingResourcePackage).Assembly.Location);
+			root.AddImport (Path.Combine (Configuration.RootPath, "msbuild", "Xamarin.Shared", "Xamarin.Shared.targets"));
+			var properties = root.CreatePropertyGroupElement ();
+			root.AppendChild (properties);
+			properties.AddProperty ("BindingResourcePath", resources);
+			properties.AddProperty ("DeviceSpecificIntermediateOutputPath", Path.Combine (tmpdir, "obj"));
+			properties.AddProperty ("NoBindingEmbedding", "true");
+			properties.AddProperty ("CompressBindingResourcePackage", compress);
+			root.AddItem ("NativeReference", native);
+			root.AddItem ("_FileNativeReference", native);
+			root.AddTarget ("_ExpandNativeReferences");
+			var verify = root.AddTarget ("VerifyPackage");
+			verify.DependsOnTargets = "_CreateBindingResourcePackage";
+			var writes = verify.AddTask ("WriteLinesToFile");
+			writes.SetParameter ("File", writesPath);
+			writes.SetParameter ("Lines", "@(FileWrites)");
+			writes.SetParameter ("Overwrite", "true");
+			root.Save (Path.Combine (tmpdir, "package.proj"));
+			var project = new Project (root);
+			var logger = new Microsoft.Build.Logging.ConsoleLogger (LoggerVerbosity.Minimal);
+			Assert.That (project.Build ("VerifyPackage", new [] { logger }), Is.True, "Create package");
+			var stamp = File.GetLastWriteTimeUtc (resources + ".stamp");
+			Assert.That (project.Build ("VerifyPackage", new [] { logger }), Is.True, "Unchanged package");
+			Assert.That (File.GetLastWriteTimeUtc (resources + ".stamp"), Is.EqualTo (stamp), "Package target is up to date");
+			var expectedWrites = compress == "true" ? new [] { resources + ".zip" } : Directory.GetFiles (resources, "*", SearchOption.AllDirectories);
+			Assert.That (File.ReadAllLines (writesPath), Is.SupersetOf (expectedWrites), "Unchanged package FileWrites");
 		}
 
 		void AssertResourceDirectory (string directory, bool symlinks)

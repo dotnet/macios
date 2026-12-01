@@ -161,19 +161,24 @@ namespace Xamarin.MacDev {
 				using var archive = ZipFile.OpenRead (zip);
 				resource = resource.Replace ('\\', zipDirectorySeparator);
 				var entry = GetCanonicalizedEntry (archive, resource);
-				if (entry is null) {
+				if (entry is null)
 					entry = GetCanonicalizedEntry (archive, resource + zipDirectorySeparator);
+				string zipPattern;
+				if (entry is null) {
+					var directoryPrefix = resource.TrimEnd (zipDirectorySeparator) + zipDirectorySeparator;
+					entry = archive.Entries.FirstOrDefault (v => CanonicalizeZipEntryPath (v.FullName).StartsWith (directoryPrefix, StringComparison.Ordinal));
 					if (entry is null) {
 						log.LogError (MSBStrings.E7112 /* Could not find the file or directory '{0}' in the zip file '{1}'. */, resource, zip);
 						return false;
 					}
-				}
-
-				var zipPattern = entry.FullName;
-				if (zipPattern.Length > 0) {
-					var last = zipPattern [zipPattern.Length - 1];
-					if (last == '\\' || last == '/')
-						zipPattern += "*";
+					zipPattern = entry.FullName.Substring (0, directoryPrefix.Length) + "*";
+				} else {
+					zipPattern = entry.FullName;
+					if (zipPattern.Length > 0) {
+						var last = zipPattern [zipPattern.Length - 1];
+						if (last == '\\' || last == '/')
+							zipPattern += "*";
+					}
 				}
 
 				args.Add (zipPattern);

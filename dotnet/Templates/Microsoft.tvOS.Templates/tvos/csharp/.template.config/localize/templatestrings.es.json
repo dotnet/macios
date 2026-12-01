@@ -2,11 +2,11 @@
   "author": "Microsoft",
   "name": "Aplicación tvOS",
   "description": "Proyecto para crear una aplicación tvOS de .NET",
-  "symbols/bundleId/displayName": "Bundle ID",
+  "symbols/bundleId/displayName": "Id. de agrupación",
   "symbols/bundleId/description": "Invalida CFBundleIdentifier en Info.plist",
-  "symbols/minOSVersion/displayName": "Minimum OS version",
+  "symbols/minOSVersion/displayName": "Versión mínima del sistema operativo",
   "symbols/minOSVersion/description": "Invalida SupportedOSPlatformVersion en el archivo de proyecto",
-  "symbols/Framework/description": "The target framework for the project.",
-  "symbols/Framework/choices/net12.0-tvos/description": "Target net12.0-tvos",
-  "symbols/Framework/choices/net11.0-tvos/description": "Target net11.0-tvos"
+  "symbols/Framework/description": "Marco de destino del proyecto.",
+  "symbols/Framework/choices/net12.0-tvos/description": "Destino net12.0-tvos",
+  "symbols/Framework/choices/net11.0-tvos/description": "Destino net11.0-tvos"
 }

@@ -171,6 +171,13 @@ namespace MonoTouchFixtures.Foundation {
 			Assert.That (result, Is.Not.SameAs (second), $"{message}: not second");
 			Assert.That (result.ToArray (), Is.EquivalentTo (expected), $"{message}: contents");
 
+			if (result is NSMutableSet || result is NSMutableOrderedSet) {
+				if (first is not null)
+					Assert.That (result.Handle, Is.Not.EqualTo (first.Handle), $"{message}: not first native set");
+				if (second is not null)
+					Assert.That (result.Handle, Is.Not.EqualTo (second.Handle), $"{message}: not second native set");
+			}
+
 			using var extra = new NSString ("5");
 			if (result is NSMutableSet mutableSet) {
 				mutableSet.Add (extra);

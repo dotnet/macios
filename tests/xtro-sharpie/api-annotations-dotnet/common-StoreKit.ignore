@@ -2,4 +2,4 @@
 !deprecated-attribute-missing! SKDownloadState missing a [Deprecated] attribute
 
 # This is one of our own types.
-!unknown-type! XamarinSwiftFunctions bound
+!unknown-type! XamarinStoreKitSwiftFunctions bound

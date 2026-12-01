@@ -604,6 +604,23 @@ public partial class Generator : IMemberGatherer {
 			returntype = TypeManager.FormatType (mi.DeclaringType, mi.ReturnType);
 		}
 
+		var rt = mi.ReturnType;
+		var rts = IsNativeEnum (rt) ? "var" : TypeManager.RenderType (rt);
+		var ti = new TrampolineInfo (userDelegate: TypeManager.FormatType (null, t),
+						 delegateName: "D" + Nomenclator.GetTrampolineName (t),
+						 pars: "", convert: "", invoke: "", returnType: returntype,
+						 delegateReturnType: rts, returnFormat: returnformat,
+						 clear: "", postConvert: "", type: t, functionPointerSignature: "");
+		var genericParameters = GetTrampolineGenericParameters (t).Distinct ().ToArray ();
+		if (genericParameters.Length > 0) {
+			ti.GenericArguments = "<" + string.Join (", ", genericParameters.Select (v => v.Name)) + ">";
+			ti.OpenGenericArguments = "<" + new string (',', genericParameters.Length - 1) + ">";
+			ti.GenericConstraints = GetGenericConstraints (genericParameters);
+		}
+		ti.UserDelegateTypeAttribute = TypeManager.FormatType (null, CloseTrampolineType (t));
+		// Nested block parameters can refer back to this delegate.
+		trampolines [t] = ti;
+
 		pars.Add (new TrampolineParameterInfo ("IntPtr", "block"));
 		var parameters = mi.GetParameters ();
 		foreach (var pi in parameters) {
@@ -773,33 +790,13 @@ public partial class Generator : IMemberGatherer {
 			exceptions.Add (ErrorHelper.CreateError (1001, pi.ParameterType.FullName));
 		}
 
-		var rt = mi.ReturnType;
-		var rts = IsNativeEnum (rt) ? "var" : TypeManager.RenderType (rt);
-		var trampoline_name = Nomenclator.GetTrampolineName (t);
-		var functionPointerSignature = string.Join (", ", pars.Select (v => v.Type)) + ", " + returntype;
-		var ti = new TrampolineInfo (userDelegate: TypeManager.FormatType (null, t),
-						 delegateName: "D" + trampoline_name,
-						 pars: string.Join (", ", pars.Select (v => v.Type + " " + v.ParameterName)),
-									 convert: convert.ToString (),
-						 invoke: invoke.ToString (),
-						 returnType: returntype,
-									 delegateReturnType: rts,
-						 returnFormat: returnformat,
-						 clear: clear.ToString (),
-									 postConvert: postConvert.ToString (),
-						 type: t,
-						 functionPointerSignature: functionPointerSignature);
-
-
-		var genericParameters = GetTrampolineGenericParameters (t).Distinct ().ToArray ();
-		if (genericParameters.Length > 0) {
-			ti.GenericArguments = "<" + string.Join (", ", genericParameters.Select (v => v.Name)) + ">";
-			ti.OpenGenericArguments = "<" + new string (',', genericParameters.Length - 1) + ">";
-			ti.GenericConstraints = GetGenericConstraints (genericParameters);
-			ti.NativeArguments = string.Join (", ", pars.Select (v => v.ParameterName));
-		}
-		ti.UserDelegateTypeAttribute = TypeManager.FormatType (null, CloseTrampolineType (t));
-		trampolines [t] = ti;
+		ti.Parameters = string.Join (", ", pars.Select (v => v.Type + " " + v.ParameterName));
+		ti.Convert = convert.ToString ();
+		ti.Invoke = invoke.ToString ();
+		ti.Clear = clear.ToString ();
+		ti.PostConvert = postConvert.ToString ();
+		ti.FunctionPointerSignature = string.Join (", ", pars.Select (v => v.Type)) + ", " + returntype;
+		ti.NativeArguments = string.Join (", ", pars.Select (v => v.ParameterName));
 
 		return ti;
 	}

@@ -694,6 +694,22 @@ static UltimateMachine *shared;
 }
 @end
 
+@implementation GenericBlockTester
+-(NSObject * (^)(NSObject *, NSObject *)) callback
+{
+	return ^NSObject * (NSObject *first, NSObject *second) {
+		return first;
+	};
+}
+
+-(NSArray * (^)(NSArray *, NSObject * (^)(NSObject *))) nestedCallback
+{
+	return ^NSArray * (NSArray *values, NSObject * (^transform) (NSObject *)) {
+		return [NSArray arrayWithObject:transform ([values objectAtIndex:0])];
+	};
+}
+@end
+
 static volatile int freed_blocks = 0;
 static volatile int called_blocks = 0;
 

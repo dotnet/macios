@@ -435,6 +435,18 @@ namespace Bindings.Test {
 	delegate void InnerBlock (int magic_number);
 	delegate void OuterBlock ([BlockCallback] InnerBlock callback);
 
+	delegate T GenericTransformBlock<T> (T value) where T : NSObject;
+	delegate NSArray<T> GenericArrayBlock<T> (NSArray<T> values, [BlockCallback] GenericTransformBlock<T> transform) where T : NSObject;
+
+	[BaseType (typeof (NSObject))]
+	interface GenericBlockTester<T> where T : NSObject {
+		[Export ("callback")]
+		Func<T, T, T> Callback { get; }
+
+		[Export ("nestedCallback")]
+		GenericArrayBlock<T> NestedCallback { get; }
+	}
+
 	[Protocol]
 	interface ConstructorProtocol {
 		[Abstract]

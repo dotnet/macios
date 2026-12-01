@@ -639,7 +639,7 @@ namespace ObjCRuntime {
 
 			object context = managedDelegate;
 			if (delegateProxyType.IsGenericTypeDefinition) {
-				delegateProxyType = Runtime.CloseGenericBlockProxy (delegateProxyType, managedDelegate.GetType (), "CreateContext", false);
+				delegateProxyType = Runtime.CloseGenericBlockProxy (delegateProxyType, minfo.ReturnType, "CreateContext", false);
 				var createContext = delegateProxyType.GetMethod ("CreateContext", BindingFlags.NonPublic | BindingFlags.Static);
 				var trampolineType = delegateProxyType.GetField ("TrampolineType", BindingFlags.NonPublic | BindingFlags.Static);
 				if (createContext is null || trampolineType is null)

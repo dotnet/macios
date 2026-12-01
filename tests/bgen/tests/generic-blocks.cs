@@ -6,6 +6,10 @@ using Foundation;
 using ObjCRuntime;
 
 namespace NS {
+	delegate void RecursiveBlock ([BlockCallback] RecursiveBlock next);
+	delegate void FirstBlock ([BlockCallback] SecondBlock next);
+	delegate void SecondBlock ([BlockCallback] FirstBlock next);
+	delegate void RecursiveGenericBlock<T> (T value, [BlockCallback] RecursiveGenericBlock<T> next) where T : NSObject;
 	delegate T GenericBlock<T> () where T : NSObject;
 	delegate T GenericTransform<T> (T value) where T : NSObject;
 	delegate T1 GenericPairBlock<T1, T2> (T1 first, T2 second) where T1 : NSObject where T2 : NSObject;
@@ -21,6 +25,9 @@ namespace NS {
 
 	[BaseType (typeof (NSObject))]
 	interface GenericBlocks<T> where T : NSObject {
+		[Export ("recursiveCallback")]
+		RecursiveGenericBlock<T> RecursiveCallback { get; set; }
+
 		[NullAllowed, Export ("predicate", ArgumentSemantic.Copy)]
 		Func<T, bool> Predicate { get; set; }
 
@@ -77,6 +84,12 @@ namespace NS {
 
 	[BaseType (typeof (NSObject))]
 	interface ClosedBlocks {
+		[Export ("recursiveCallback")]
+		RecursiveBlock RecursiveCallback { get; set; }
+
+		[Export ("mutualCallback")]
+		FirstBlock MutualCallback { get; set; }
+
 		[NullAllowed, Export ("transform", ArgumentSemantic.Copy)]
 		GenericTransform<NSString> Transform { get; set; }
 

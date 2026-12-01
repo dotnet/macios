@@ -65,7 +65,12 @@ public class DeprecatedEnumTests {
 			Assert.That (result, Is.EqualTo (CXErrorCode.CXError_Success), "Parsing synthetic header");
 			using var unit = TranslationUnit.GetOrCreate (handle);
 			Assert.That (unit, Is.Not.Null, "Translation unit");
-			Assert.That (unit.Handle.NumDiagnostics, Is.Zero, "Synthetic header diagnostics");
+			for (uint i = 0; i < unit.Handle.NumDiagnostics; i++) {
+				using var diagnostic = unit.Handle.GetDiagnostic (i);
+				// Like ObjectiveCBinder, allow only the pinned Clang's unknown anyAppleOS warning.
+				Assert.That (diagnostic.Severity, Is.EqualTo (CXDiagnosticSeverity.CXDiagnostic_Warning), diagnostic.Spelling.ToString ());
+				Assert.That (diagnostic.Spelling.ToString (), Does.Contain ("unknown platform 'anyAppleOS'"), "Synthetic header diagnostic");
+			}
 			inspect?.Invoke (unit.TranslationUnitDecl);
 			visitor.Visit (unit.TranslationUnitDecl);
 			visitor.EndVisit ();

@@ -512,7 +512,7 @@ namespace Xamarin.Tests {
 					var label = reader.GetAttribute ("Label");
 					if (label is null)
 						continue;
-					if (label.Contains ("NativeOnly..ctor", StringComparison.Ordinal))
+					if (label == "NativeOnlyConstructor_NativeOnly___ctor")
 						nativeConstructors.Add (label);
 					if (label.Contains ("UnusedConstructorDependency", StringComparison.Ordinal))
 						unusedDependencies.Add (label);

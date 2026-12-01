@@ -141,7 +141,10 @@ namespace Xamarin.Tests {
 			var properties = GetDefaultProperties (runtimeIdentifier);
 			properties ["Registrar"] = "dynamic";
 			properties ["MtouchLink"] = "None";
-			properties ["UseMonoRuntime"] = "false";
+			properties ["UseMonoRuntime"] = platform == ApplePlatform.MacCatalyst ? "true" : "false";
+			// Mono requires the interpreter for Reflection.Emit.
+			if (platform == ApplePlatform.MacCatalyst)
+				properties ["UseInterpreter"] = "true";
 			DotNet.AssertBuild (projectPath, properties);
 			ExecuteProjectWithMagicWordAndAssert (projectPath, platform, runtimeIdentifier);
 		}

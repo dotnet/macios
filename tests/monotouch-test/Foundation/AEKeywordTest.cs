@@ -106,6 +106,106 @@ namespace MonoTouchFixtures.Foundation {
 			Assert.That (record.DescriptorForKeyword (keyword), Is.Null, "missing field");
 		}
 
+#if !XAMCORE_5_0
+		class OverrideDescriptor : NSAppleEventDescriptor {
+			public readonly System.Collections.Generic.List<string> Calls = new ();
+			public readonly AEKeyword Keyword = "cust".ToAEKeyword ();
+
+			public OverrideDescriptor () : base (NSObjectFlag.Empty)
+			{
+			}
+
+			void RecordCall (string method, uint keyword)
+			{
+				Calls.Add (method);
+				Assert.That (keyword, Is.EqualTo ((uint) Keyword), method);
+			}
+
+			public override void SetParamDescriptorforKeyword (NSAppleEventDescriptor descriptor, uint keyword)
+			{
+				RecordCall (nameof (SetParamDescriptorforKeyword), keyword);
+				Assert.That (descriptor, Is.SameAs (this), nameof (SetParamDescriptorforKeyword));
+			}
+
+			public override NSAppleEventDescriptor? ParamDescriptorForKeyword (uint keyword)
+			{
+				RecordCall (nameof (ParamDescriptorForKeyword), keyword);
+				return this;
+			}
+
+			public override void RemoveParamDescriptorWithKeyword (uint keyword)
+			{
+				RecordCall (nameof (RemoveParamDescriptorWithKeyword), keyword);
+			}
+
+			public override void SetAttributeDescriptorforKeyword (NSAppleEventDescriptor descriptor, uint keyword)
+			{
+				RecordCall (nameof (SetAttributeDescriptorforKeyword), keyword);
+				Assert.That (descriptor, Is.SameAs (this), nameof (SetAttributeDescriptorforKeyword));
+			}
+
+			public override NSAppleEventDescriptor? AttributeDescriptorForKeyword (uint keyword)
+			{
+				RecordCall (nameof (AttributeDescriptorForKeyword), keyword);
+				return this;
+			}
+
+			public override void SetDescriptorforKeyword (NSAppleEventDescriptor descriptor, uint keyword)
+			{
+				RecordCall (nameof (SetDescriptorforKeyword), keyword);
+				Assert.That (descriptor, Is.SameAs (this), nameof (SetDescriptorforKeyword));
+			}
+
+			public override NSAppleEventDescriptor? DescriptorForKeyword (uint keyword)
+			{
+				RecordCall (nameof (DescriptorForKeyword), keyword);
+				return this;
+			}
+
+			public override void RemoveDescriptorWithKeyword (uint keyword)
+			{
+				RecordCall (nameof (RemoveDescriptorWithKeyword), keyword);
+			}
+
+			public override uint KeywordForDescriptorAtIndex (nint index)
+			{
+				Calls.Add (nameof (KeywordForDescriptorAtIndex));
+				Assert.That (index, Is.EqualTo ((nint) 7), nameof (KeywordForDescriptorAtIndex));
+				return (uint) Keyword;
+			}
+		}
+
+		[Test]
+		public void EnumWrappersDispatchToLegacyOverrides ()
+		{
+			using var descriptor = new OverrideDescriptor ();
+			NSAppleEventDescriptor receiver = descriptor;
+			var keyword = descriptor.Keyword;
+
+			receiver.SetParamDescriptor (descriptor, keyword);
+			Assert.That (receiver.ParamDescriptorForKeyword (keyword), Is.SameAs (descriptor), "parameter");
+			receiver.RemoveParamDescriptorWithKeyword (keyword);
+			receiver.SetAttributeDescriptor (descriptor, keyword);
+			Assert.That (receiver.AttributeDescriptorForKeyword (keyword), Is.SameAs (descriptor), "attribute");
+			receiver.SetDescriptor (descriptor, keyword);
+			Assert.That (receiver.DescriptorForKeyword (keyword), Is.SameAs (descriptor), "field");
+			receiver.RemoveDescriptorWithKeyword (keyword);
+			Assert.That (receiver.GetKeywordForDescriptorAtIndex (7), Is.EqualTo (keyword), "keyword");
+
+			Assert.That (descriptor.Calls, Is.EqualTo (new [] {
+				nameof (OverrideDescriptor.SetParamDescriptorforKeyword),
+				nameof (OverrideDescriptor.ParamDescriptorForKeyword),
+				nameof (OverrideDescriptor.RemoveParamDescriptorWithKeyword),
+				nameof (OverrideDescriptor.SetAttributeDescriptorforKeyword),
+				nameof (OverrideDescriptor.AttributeDescriptorForKeyword),
+				nameof (OverrideDescriptor.SetDescriptorforKeyword),
+				nameof (OverrideDescriptor.DescriptorForKeyword),
+				nameof (OverrideDescriptor.RemoveDescriptorWithKeyword),
+				nameof (OverrideDescriptor.KeywordForDescriptorAtIndex),
+			}), "legacy override dispatch");
+		}
+#endif
+
 		[DllImport (Constants.ObjectiveCLibrary, EntryPoint = "objc_msgSend")]
 		static extern IntPtr CreateAppleEvent (IntPtr receiver, IntPtr selector, AEEventClass eventClass, AEEventID eventId, IntPtr target, short returnId, int transactionId);
 

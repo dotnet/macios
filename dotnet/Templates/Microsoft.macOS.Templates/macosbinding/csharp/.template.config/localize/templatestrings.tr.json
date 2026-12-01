@@ -2,7 +2,7 @@
   "author": "Microsoft",
   "name": "macOS Bağlama Kitaplığı",
   "description": "Bir .NET macOS bağlama kitaplığı oluşturmaya yönelik proje",
-  "symbols/Framework/description": "The target framework for the project.",
-  "symbols/Framework/choices/net12.0-macos/description": "Target net12.0-macos",
-  "symbols/Framework/choices/net11.0-macos/description": "Target net11.0-macos"
+  "symbols/Framework/description": "Projenin hedef çerçevesi.",
+  "symbols/Framework/choices/net12.0-macos/description": "Hedef net12.0-macos",
+  "symbols/Framework/choices/net11.0-macos/description": "Hedef net11.0-macos"
 }

@@ -2646,6 +2646,8 @@ namespace Registrar {
 			var signature = new StringBuilder ();
 			if (mi is null)
 				mi = (member as ObjCMethod)?.Method;
+			if (member is null && mi?.DeclaringType is TType methodDeclaringType)
+				member = new ObjCMethod (this, new ObjCType (this, methodDeclaringType), mi);
 
 			if (is_ctor) {
 				signature.Append ('@');

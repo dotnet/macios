@@ -405,6 +405,46 @@ public class RegistrarTests : BaseClass {
 		}
 	}
 
+	[TestCase ("none")]
+	[TestCase ("method")]
+	[TestCase ("type")]
+	[TestCase ("assembly")]
+	public void BlockSignatureSuppression (string scope)
+	{
+		var code = """
+			using ObjCRuntime;
+
+			public abstract class NativeObject : INativeObject {
+				public NativeHandle Handle => default;
+			}
+
+			public delegate NativeObject Callback (NativeObject value);
+			""";
+		using var preparer = CreatePreparer (ApplePlatform.iOS, false, p => p.Registrar = RegistrarMode.Static, code, out _);
+		AssertPrepare (preparer);
+		var application = preparer.Configuration.Application;
+		var assembly = preparer.Configuration.DerivedLinkContext.GetAssemblies ().Single (v => v.Name.Name == "Test");
+		var callback = assembly.MainModule.GetType ("Callback");
+		var invoke = callback.Methods.Single (v => v.Name == "Invoke");
+		ICustomAttributeProvider provider = scope switch {
+			"type" => callback,
+			"assembly" => assembly,
+			_ => invoke,
+		};
+		if (scope != "none") {
+			provider.CustomAttributes.Add (CreateSuppression (assembly.MainModule, "MX4179"));
+			ErrorHelper.SetWarningLevel (application, ErrorHelper.WarningLevel.Error, 4179);
+		}
+
+		Assert.That (application.StaticRegistrar.TryComputeBlockSignature (invoke, callback, out var exception, out var signature), Is.True, exception?.ToString ());
+		Assert.That (signature, Is.EqualTo ("@@:@"), "Block trampoline signature");
+		var logger = (TestLogger) preparer.Configuration.Logger;
+		Assert.That (logger.Errors, Is.Empty, "Errors");
+		Assert.That (logger.Warnings.Count (v => v.Code == 4179), Is.EqualTo (scope == "none" ? 2 : 0), "Return and parameter warnings");
+		if (scope == "none")
+			Assert.That (logger.Warnings.Where (v => v.Code == 4179).Select (v => v.Message), Has.All.Contains ("Callback.Invoke"), "Warning method context");
+	}
+
 	[Test]
 	public void SuppressionAfterTrimming ()
 	{

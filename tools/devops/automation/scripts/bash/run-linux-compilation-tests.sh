@@ -3,7 +3,7 @@ set -euo pipefail
 
 cd "$BUILD_SOURCESDIRECTORY/$BUILD_REPOSITORY_TITLE"
 ./configure --enable-ios --enable-tvos --enable-maccatalyst --enable-macos --no-xcode
-MACIOS_UPLOAD_PREFIX="" bash tools/devops/automation/scripts/bash/install-workloads.sh
+MACIOS_UPLOAD_PREFIX="" tools/devops/automation/scripts/bash/install-workloads.sh
 make -C tests test.config
 dotnet_path=$(make --no-print-directory -s -C tools/devops print-variable VARIABLE=DOTNET)
 dotnet_path="${dotnet_path#*=}"

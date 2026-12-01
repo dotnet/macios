@@ -32,20 +32,21 @@ namespace MonoTouchFixtures.CoreGraphics {
 		{
 			var elements = new System.Collections.Generic.List<CGPathElement> ();
 			original.Apply (elements.Add);
-			var index = 0;
-			actual.Apply (element => {
-				Assert.That (index, Is.LessThan (elements.Count), "Element index");
-				var expected = elements [index++];
+			var actualElements = new System.Collections.Generic.List<CGPathElement> ();
+			actual.Apply (actualElements.Add);
+			Assert.That (actualElements.Count, Is.EqualTo (elements.Count), "Element count");
+			for (int index = 0; index < elements.Count; index++) {
+				var element = actualElements [index];
+				var expected = elements [index];
 				Assert.That (element.Type, Is.EqualTo (expected.Type), "Element type");
 				if (element.Type == CGPathElementType.CloseSubpath)
-					return;
+					continue;
 				AssertPoint (element.Point1, new CGPoint (expected.Point1.X + 11, expected.Point1.Y + 17), "Point1");
 				if (element.Type == CGPathElementType.AddQuadCurveToPoint || element.Type == CGPathElementType.AddCurveToPoint)
 					AssertPoint (element.Point2, new CGPoint (expected.Point2.X + 11, expected.Point2.Y + 17), "Point2");
 				if (element.Type == CGPathElementType.AddCurveToPoint)
 					AssertPoint (element.Point3, new CGPoint (expected.Point3.X + 11, expected.Point3.Y + 17), "Point3");
-			});
-			Assert.That (index, Is.EqualTo (elements.Count), "Element count");
+			}
 		}
 
 		[TestCase (0)]

@@ -1137,6 +1137,12 @@ namespace Test {
 			Assert.That (callback.Parameters [0].IsIn, Is.True, "Callback matrix");
 			Assert.That (callback.Parameters [1].IsIn, Is.True, "Callback enabled");
 			Assert.That (callback.Parameters [2].IsIn, Is.False, "Callback stop");
+
+			var trampolineSource = File.ReadAllText (Path.Combine (bgen.TmpDirectory!, "ObjCRuntime", "Trampolines.g.cs"));
+			Assert.That (trampolineSource, Does.Match (@"bool __xamarin_bool__1 = \*@?enabled != 0;"), "Read readonly boolean");
+			Assert.That (trampolineSource, Does.Contain ("in __xamarin_bool__1, ref __xamarin_bool__2"), "Callback argument directions");
+			Assert.That (trampolineSource, Does.Not.Match (@"\*\s*@?enabled\s*="), "No readonly boolean write-back");
+			Assert.That (trampolineSource, Does.Match (@"\*@?stop = __xamarin_bool__2 \? \(byte\) 1 : \(byte\) 0;"), "Mutable boolean write-back");
 		}
 
 		[Test]

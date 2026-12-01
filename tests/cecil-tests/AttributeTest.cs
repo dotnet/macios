@@ -34,7 +34,9 @@ namespace Cecil.Tests {
 				: new [] { (Legacy: "get_Name", Canonical: "get_FontName", Selector: "fontName") };
 			foreach (var member in members) {
 				var legacy = type.Methods.Single (method => method.Name == member.Legacy);
-				var canonical = type.Methods.Single (method => method.Name == member.Canonical);
+				var canonical = type.Methods.Single (method => method.Name == member.Canonical
+					&& method.Parameters.Select (parameter => parameter.ParameterType.FullName)
+						.SequenceEqual (legacy.Parameters.Select (parameter => parameter.ParameterType.FullName)));
 				var export = legacy.CustomAttributes.Single (attribute => attribute.AttributeType.Is ("Foundation", "ExportAttribute"));
 				Assert.That (export.ConstructorArguments [0].Value, Is.EqualTo (member.Selector), legacy.FullName);
 				Assert.That (legacy.IsVirtual, Is.True, legacy.FullName);

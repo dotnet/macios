@@ -6,6 +6,7 @@
 		<ApplicationTitle>EnsureUIThreadApp</ApplicationTitle>
 		<ApplicationId>com.xamarin.ensureuithreadapp</ApplicationId>
 		<ApplicationVersion>3.14</ApplicationVersion>
+		<DefineConstants Condition="'$(TestEventDelegateOptOut)' == 'true'">$(DefineConstants);TEST_EVENT_DELEGATE_OPT_OUT</DefineConstants>
 	</PropertyGroup>
 
 	<Import Project="../../common/shared-dotnet.csproj" />

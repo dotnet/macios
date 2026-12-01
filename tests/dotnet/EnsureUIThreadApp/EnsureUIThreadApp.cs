@@ -6,6 +6,14 @@ using System;
 using Foundation;
 using ObjCRuntime;
 
+#if TEST_EVENT_DELEGATE_OPT_OUT
+#if __MACOS__
+using Application = AppKit.NSApplication;
+#else
+using Application = UIKit.UIApplication;
+#endif
+#endif
+
 namespace EnsureUIThreadApp {
 	class GenericObject<T> : NSObject where T : NSObject {
 		protected GenericObject (NativeHandle handle)
@@ -17,6 +25,19 @@ namespace EnsureUIThreadApp {
 	public class Program {
 		static int Main (string [] args)
 		{
+#if TEST_EVENT_DELEGATE_OPT_OUT
+			if (!Application.CheckForEventAndDelegateMismatches)
+				throw new InvalidOperationException ("Mismatch checks were not enabled during runtime startup.");
+			Application.CheckForEventAndDelegateMismatches = false;
+#if __MACOS__
+			using var appDelegate = new OptOutDelegate ();
+			Application.SharedApplication.Delegate = appDelegate;
+			Application.Main (args);
+#else
+			Application.Main (args, null, typeof (OptOutDelegate));
+#endif
+			throw new InvalidOperationException ("The application exited without checking the runtime opt-out.");
+#else
 			// Reference [NS|UI]Application.EnsureUIThread so the linker keeps the method (this makes it
 			// possible to inspect the method body in the linked platform assembly). The call is guarded
 			// so that it never actually executes (which could otherwise throw when not on the UI thread) -
@@ -42,6 +63,28 @@ namespace EnsureUIThreadApp {
 			Console.WriteLine (Environment.GetEnvironmentVariable ("MAGIC_WORD"));
 
 			return args.Length;
+#endif
 		}
 	}
+
+#if TEST_EVENT_DELEGATE_OPT_OUT
+	[Register ("OptOutDelegate")]
+#if __MACOS__
+	class OptOutDelegate : AppKit.NSApplicationDelegate {
+		public override void DidFinishLaunching (NSNotification notification)
+#else
+	class OptOutDelegate : UIKit.UIApplicationDelegate {
+		public override bool FinishedLaunching (UIKit.UIApplication application, NSDictionary launchOptions)
+#endif
+		{
+			if (Application.CheckForEventAndDelegateMismatches)
+				throw new InvalidOperationException ("Application.Main re-enabled mismatch checks after a runtime opt-out.");
+			Console.WriteLine (Environment.GetEnvironmentVariable ("MAGIC_WORD"));
+			Environment.Exit (0);
+#if !__MACOS__
+			return true;
+#endif
+		}
+	}
+#endif
 }

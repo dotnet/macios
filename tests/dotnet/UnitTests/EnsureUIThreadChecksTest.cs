@@ -12,6 +12,23 @@ using Mono.Cecil.Cil;
 namespace Xamarin.Tests {
 	[TestFixture]
 	public class EnsureUIThreadChecksTest : TestBaseClass {
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64")]
+		public void RuntimeOptOutBeforeMain (ApplePlatform platform, string runtimeIdentifiers)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var projectPath = GetProjectPath ("EnsureUIThreadApp", runtimeIdentifiers: runtimeIdentifiers, platform: platform, out var appPath);
+			Clean (projectPath);
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["CheckForEventAndDelegateMismatches"] = "true";
+			properties ["TestEventDelegateOptOut"] = "true";
+			DotNet.AssertBuild (projectPath, properties);
+
+			ExecuteWithMagicWordAndAssert (platform, runtimeIdentifiers, GetNativeExecutable (platform, appPath));
+		}
+
 		[Test]
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "true", "CheckForIllegalCrossThreadCalls", "Debug")]
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "false", "CheckForIllegalCrossThreadCalls", "Debug")]

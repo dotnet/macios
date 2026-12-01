@@ -71,7 +71,7 @@ namespace AppKit {
 			if (Runtime.CheckForIllegalCrossThreadCalls)
 				CheckForIllegalCrossThreadCalls = true;
 
-			if (Runtime.CheckForEventAndDelegateMismatches)
+			if (Runtime.CheckForEventAndDelegateMismatches && !Runtime.Initialized)
 				CheckForEventAndDelegateMismatches = true;
 
 			SynchronizationContext.SetSynchronizationContext (new AppKitSynchronizationContext ());

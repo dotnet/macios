@@ -353,10 +353,9 @@ XCFrameworks may also be supplied as `.xcframework.zip` files.
 * `IsCxx`: Set to `true` if the native reference requires C++ support, so that
   the app is linked using the C++ compiler. The default is `false`.
 * `LinkWithSwiftSystemLibraries`: Set to `true` if the native reference requires
-  Swift system libraries. This enables automatic linking with those libraries
-  when the app's
-  [LinkWithSwiftSystemLibraries](build-properties.md#linkwithswiftsystemlibraries)
-  property has not been set explicitly. The default is `false`.
+  Swift system libraries. The metadata defaults to `false`. In .NET 11 and
+  later, the runtime requires Swift, so the build adds Swift library search
+  paths regardless of this metadata.
 * `NeedsGccExceptionHandling`: Set to `true` to link with the GCC exception
   handling library (`-lgcc_eh`). This is a legacy option and should only be used
   for libraries that require it. The default is `false`.

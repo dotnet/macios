@@ -1700,7 +1700,7 @@ namespace Foundation {
 		/// <param name="unit">The unit.</param>
 		/// <param name="datep">On return, the start date of the range.</param>
 		/// <param name="interval">On return, the interval, in seconds.</param>
-		/// <param name="date">On return, the start date of the weekend.</param>
+		/// <param name="date">The date whose containing calendar-unit range is requested.</param>
 		[Export ("rangeOfUnit:startDate:interval:forDate:")]
 		bool Range (NSCalendarUnit unit, [NullAllowed] out NSDate datep, out double /* NSTimeInterval */ interval, NSDate date);
 

@@ -2598,7 +2598,7 @@ namespace HomeKit {
 		[Export ("initWithDuration:")]
 		NativeHandle Constructor (double duration);
 
-		/// <summary>Gets or sets the duration.</summary>
+		/// <summary>Gets the duration.</summary>
 		/// <value>The duration, in seconds.</value>
 		[Export ("duration")]
 		double Duration { get; [NotImplemented] set; }

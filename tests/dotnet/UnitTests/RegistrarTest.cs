@@ -62,6 +62,7 @@ namespace Xamarin.Tests {
 					static void Main ()
 					{
 						var assembly = AssemblyBuilder.DefineDynamicAssembly (new AssemblyName ("RetainCountExports"), AssemblyBuilderAccess.Run);
+						AppDomain.CurrentDomain.AssemblyResolve += (sender, args) => args.Name == assembly.FullName ? assembly : null;
 						var module = assembly.DefineDynamicModule ("RetainCountExports");
 						var builder = module.DefineType ("RejectedRetainCount", TypeAttributes.Public, typeof (NSObject));
 						var method = builder.DefineMethod ("GetCount", MethodAttributes.Public, typeof (nuint), []);

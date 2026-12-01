@@ -497,8 +497,8 @@ namespace AudioUnit {
 		[DllImport (Constants.AudioUnitLibrary)]
 		static extern double AudioComponentGetLastActiveTime (IntPtr comp);
 
-		/// <summary>Gets the time at which the audio component was last active.</summary>
-		/// <value>The last active time, in seconds since January 1, 2001 at 00:00:00 UTC.</value>
+		/// <summary>Gets the time at which the application publishing the audio component was last active.</summary>
+		/// <value>The publishing application's last active time, in seconds since January 1, 2001 at 00:00:00 UTC, or zero if it has never been active.</value>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]

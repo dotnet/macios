@@ -164,7 +164,7 @@ namespace CoreServices {
 
 		/// <summary>Gets the last event identifier for a device before the specified time.</summary>
 		/// <param name="device">The device identifier.</param>
-		/// <param name="timeInSecondsSinceEpoch">The cutoff time, in seconds since January 1, 2001 at 00:00:00 UTC.</param>
+		/// <param name="timeInSecondsSinceEpoch">The cutoff time, in POSIX seconds since January 1, 1970 at 00:00:00 UTC.</param>
 		/// <returns>The last event identifier before the specified time.</returns>
 		public static ulong GetLastEventIdForDeviceBeforeTime (ulong device, double timeInSecondsSinceEpoch)
 		{

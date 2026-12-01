@@ -29,6 +29,7 @@ public class RegistrarTests : BaseClass {
 			}
 
 			class WrongConstructor : NSCell {
+				protected WrongConstructor (System.IntPtr handle) : base ((NativeHandle) handle) {}
 				protected WrongConstructor (NativeHandle handle, bool owns) : base (handle) {}
 				public override NSObject Copy (NSZone zone) => base.Copy (zone);
 			}

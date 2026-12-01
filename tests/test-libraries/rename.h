@@ -11,6 +11,9 @@
 	#define UltimateMachine   object_UltimateMachine
 	#define FrameworkTest     object_FrameworkTest
 	#define RefOutParameters  object_RefOutParameters
+	#define MatrixOutputTest object_MatrixOutputTest
+	#define MatrixOutputTestDerived object_MatrixOutputTestDerived
+	#define x_create_matrix_output_test object_x_create_matrix_output_test
 	#define TypeProvidingProtocolConstructors objecct_TypeProvidingProtocolConstructors
 	#define Sc                object_Sc
 	#define Scc               object_Scc
@@ -136,6 +139,9 @@
 	#define UltimateMachine   ar_UltimateMachine
 	#define FrameworkTest     ar_FrameworkTest
 	#define RefOutParameters  ar_RefOutParameters
+	#define MatrixOutputTest ar_MatrixOutputTest
+	#define MatrixOutputTestDerived ar_MatrixOutputTestDerived
+	#define x_create_matrix_output_test ar_x_create_matrix_output_test
 	#define TypeProvidingProtocolConstructors ar_TypeProvidingProtocolConstructors
 	#define Sc                ar_Sc
 	#define Scc               ar_Scc

@@ -89,8 +89,12 @@ namespace Xamarin.MacDev.Tasks {
 						.Where (v => !IsRemovedAfterCopy (v))
 						.Select (v => Path.Combine (destination, v)).ToArray ();
 					item.SetMetadata ("OutputFiles", string.Join (";", outputs));
+					var inputs = files.Concat (Directory.GetDirectories (item.ItemSpec, "*", SearchOption.AllDirectories)
+						.Where (v => PathUtils.IsSymlink (v))
+						.Select (v => v + " -> " + PathUtils.GetSymlinkTarget (v)))
+						.OrderBy (v => v, StringComparer.Ordinal).ToArray ();
 					var inputList = stampFile + ".inputs";
-					var inputsChanged = !File.Exists (inputList) || !File.ReadAllLines (inputList).SequenceEqual (files);
+					var inputsChanged = !File.Exists (inputList) || !File.ReadAllLines (inputList).SequenceEqual (inputs);
 					var stampTime = File.GetLastWriteTimeUtc (stampFile);
 					// Windows only has placeholders for remote outputs, so decide freshness here on the Mac.
 					var copyRequired = inputsChanged || !File.Exists (stampFile)
@@ -100,7 +104,7 @@ namespace Xamarin.MacDev.Tasks {
 					item.SetMetadata ("CopyRequired", copyRequired ? "true" : "false");
 					if (inputsChanged) {
 						Directory.CreateDirectory (Path.Combine (CopyStampDirectory, container));
-						File.WriteAllLines (inputList, files);
+						File.WriteAllLines (inputList, inputs);
 					}
 				}
 				resolved.Add (item);

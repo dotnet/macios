@@ -3061,7 +3061,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		</ItemGroup>
 	</Target>
 
-	<Target Name="_RegisterEmbeddedAppExtensionFileWrites" BeforeTargets="IncrementalClean;_CleanGetCurrentAndPriorFileWrites" DependsOnTargets="_GenerateBundleName">
+	<Target Name="_RegisterEmbeddedAppExtensionFileWrites" BeforeTargets="IncrementalClean;_CleanGetCurrentAndPriorFileWrites" DependsOnTargets="_GenerateBundleName" Condition="'$(_CanOutputAppBundle)' == 'true'">
 		<ItemGroup>
 			<FileWrites Include="$(DeviceSpecificIntermediateOutputPath)embedded-app-extensions.items" Condition="Exists('$(DeviceSpecificIntermediateOutputPath)embedded-app-extensions.items')" />
 			<FileWrites Include="$(DeviceSpecificIntermediateOutputPath)app-extensions/**/*" />

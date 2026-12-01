@@ -152,6 +152,9 @@ namespace Xamarin.MacDev.Tasks {
 				    <WriteItemsToFile File="$(MSBuildThisFileDirectory)signing.items" ItemName="Bundle" Items="@(_CodesignBundle)" IncludeMetadata="true" Overwrite="true" />
 				    <WriteItemsToFile File="$(MSBuildThisFileDirectory)writes.items" ItemName="File" Items="@(FileWrites)" Overwrite="true" />
 				  </Target>
+				  <Target Name="CheckLibrary" DependsOnTargets="_RegisterEmbeddedAppExtensionFileWrites">
+				    <WriteItemsToFile File="$(MSBuildThisFileDirectory)writes.items" ItemName="File" Items="@(FileWrites)" Overwrite="true" />
+				  </Target>
 				</Project>
 				""");
 			var sdkTargets = XElement.Load (Path.Combine (Configuration.SourceRoot, "dotnet", "targets", "Xamarin.Shared.Sdk.targets"));
@@ -171,6 +174,7 @@ namespace Xamarin.MacDev.Tasks {
 				{ "_TaskAssemblyName", typeof (ResolveAppExtensionReferences).Assembly.Location },
 				{ "_TaskRuntime", "NET" },
 				{ "IsMacEnabled", "true" },
+				{ "_CanOutputAppBundle", "true" },
 				{ "TestPlatform", platform == ApplePlatform.MacOSX ? "macos" : "ios" },
 				{ "_AppBundleName", "Container" },
 				{ "AppBundleExtension", ".app" },
@@ -256,6 +260,30 @@ namespace Xamarin.MacDev.Tasks {
 				File.Delete (sourcePayload);
 				Build ();
 				Assert.That (copiedPayload, Does.Not.Exist, "Removed source file cleaned");
+
+				var resources = Path.Combine (modern.ItemSpec, contents, "ResourceVersions");
+				foreach (var version in new [] { "first", "second" }) {
+					Directory.CreateDirectory (Path.Combine (resources, version));
+					var resource = Path.Combine (resources, version, "value");
+					File.WriteAllText (resource, version);
+					File.SetLastWriteTimeUtc (resource, DateTime.UtcNow.AddDays (-1));
+				}
+				var resourceLink = Path.Combine (modern.ItemSpec, contents, "CurrentResources");
+				Directory.CreateSymbolicLink (resourceLink, "ResourceVersions/first");
+				Build ();
+				var copiedLink = Path.Combine (modernCopy, contents, "CurrentResources");
+				Assert.That (File.ReadAllText (Path.Combine (copiedLink, "value")), Is.EqualTo ("first"));
+				Directory.Delete (resourceLink);
+				Directory.CreateSymbolicLink (resourceLink, "ResourceVersions/second");
+				Build ();
+				Assert.That (new DirectoryInfo (copiedLink).LinkTarget, Is.EqualTo ("ResourceVersions/second"), "Retargeted directory link recopied");
+				Assert.That (File.ReadAllText (Path.Combine (copiedLink, "value")), Is.EqualTo ("second"), "Retargeted resources copied");
+				timestamp = File.GetLastWriteTimeUtc (copiedManifest);
+				Build ();
+				Assert.That (File.GetLastWriteTimeUtc (copiedManifest), Is.EqualTo (timestamp), "Unchanged directory link does not recopy");
+				Directory.Delete (resourceLink);
+				Directory.Delete (resources, true);
+				Build ();
 			}
 
 			var signingStamp = Path.Combine (directory, "obj", "codesign", "Container.app", ".stampfile");
@@ -295,6 +323,17 @@ namespace Xamarin.MacDev.Tasks {
 				Assert.That (signingStamp, Does.Not.Exist, "Removing the last extension invalidates the signed app");
 				Sign ();
 			}
+			var sourceDirectory = Path.Combine (directory, "Extensions");
+			Directory.CreateDirectory (sourceDirectory);
+			var source = Path.Combine (sourceDirectory, "Helper.cs");
+			File.WriteAllText (source, "// Source file, not a build output.\n");
+			properties ["_CanOutputAppBundle"] = "false";
+			properties ["_AppExtensionRoot"] = "";
+			DotNet.AssertBuild (project, properties, target: "CheckLibrary");
+			reader.Items = [];
+			ExecuteTask (reader);
+			Assert.That (reader.Items, Is.Empty, "Library projects must not register extension file writes");
+			Assert.That (source, Does.Exist, "Library source preserved");
 		}
 
 		static ITaskItem CreateExtension (string directory, string name, string contents, string key)

@@ -168,7 +168,7 @@ namespace AudioToolbox {
 		ApplicableInputSampleRates = 0x69737261, // 'isra'
 		/// <summary>The output sample rates that can be used with the current settings.</summary>
 		ApplicableOutputSampleRates = 0x6f737261, // 'osra'
-		/// <summary>The number of zeros the codec padded at the start of the data.</summary>
+		/// <summary>The number of zeros appended to the end of the last input packet to complete its encoding.</summary>
 		PaddedZeros = 0x70616430, // 'pad0'
 		/// <summary>The method used to prime the codec.</summary>
 		PrimeMethod = 0x70726d6d, // 'prmm'
@@ -210,7 +210,7 @@ namespace AudioToolbox {
 		/// <summary>The content source of the audio.</summary>
 		[iOS (26, 0), TV (26, 0), Mac (26, 0), MacCatalyst (26, 0)]
 		ContentSource = 0x63737263, // 'csrc'
-		/// <summary>The frequency of the audio spatial processing (ASP).</summary>
+		/// <summary>The frequency of audio synchronization packets (ASP).</summary>
 		[iOS (26, 0), TV (26, 0), Mac (26, 0), MacCatalyst (26, 0)]
 		AspFrequency = 0x61737066, // 'aspf'
 	}

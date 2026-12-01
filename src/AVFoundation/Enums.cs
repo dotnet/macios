@@ -1800,7 +1800,7 @@ namespace AVFoundation {
 		None = 0,
 		/// <summary>The system temperature is elevated.</summary>
 		SystemTemperature = (1 << 0),
-		/// <summary>The peak power is elevated.</summary>
+		/// <summary>The peak power demand exceeds what the battery can currently supply (for example, with an aged battery), so capture may be throttled to prevent a shutdown.</summary>
 		PeakPower = (1 << 1),
 		/// <summary>The depth module temperature is elevated.</summary>
 		DepthModuleTemperature = (1 << 2),
@@ -2497,7 +2497,7 @@ namespace AVFoundation {
 		/// <summary>The voice is a Personal Voice.</summary>
 		IsPersonalVoice = 1uL << 1,
 	}
-	/// <summary>Enumerates how tracks in an alternate track group are handled when reading media.</summary>
+	/// <summary>Enumerates how alternate audio tracks are handled when exporting with an <see cref="AVAssetExportSession" />.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native, Flags]
 	public enum AVAssetTrackGroupOutputHandling : ulong {

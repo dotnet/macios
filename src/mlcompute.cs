@@ -287,7 +287,7 @@ namespace MLCompute {
 	[TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum MLCPaddingPolicy {
-		/// <summary>Pad so the output has the same size as the input.</summary>
+		/// <summary>Pad so the output has the same size as the input when the stride is one. With a larger stride, the output size is the input size divided by the stride, rounded up.</summary>
 		Same = 0,
 		/// <summary>Don't pad.</summary>
 		Valid = 1,

@@ -1563,7 +1563,7 @@ public partial class Generator : IMemberGatherer {
 		print ("{");
 		indent++;
 		var convertedTypes = new List<string> ();
-		foreach (var type in api.Types.Concat (TypeCache.NSObject.Assembly.GetTypes ()).Where (v => v.IsEnum).DistinctBy (v => v.FullName).OrderBy (v => v.FullName, StringComparer.Ordinal)) {
+		foreach (var type in api.Types.Concat (TypeCache.NSObject.Assembly.GetTypes ()).Where (v => v.IsEnum).GroupBy (v => v.FullName).Select (v => v.First ()).OrderBy (v => v.FullName, StringComparer.Ordinal)) {
 			if (type.IsUnavailable (this))
 				continue;
 			var native = AttributeManager.GetCustomAttribute<NativeAttribute> (type);

@@ -3594,6 +3594,38 @@ namespace Xamarin.Tests {
 			Assert.That (actual, Is.EqualTo (expected), "NoSymbolStrip");
 		}
 
+		[TestCase (ApplePlatform.iOS, "Debug", "false", null, null, "false")]
+		[TestCase (ApplePlatform.iOS, "Release", "true", null, null, "true")]
+		[TestCase (ApplePlatform.iOS, "Custom", "true", null, null, "true")]
+		[TestCase (ApplePlatform.iOS, "Release", null, "true", null, "true")]
+		[TestCase (ApplePlatform.iOS, "Debug", null, "false", null, "false")]
+		[TestCase (ApplePlatform.iOS, "Release", null, "true", "false", "false")]
+		[TestCase (ApplePlatform.iOS, "Debug", null, "false", "true", "true")]
+		[TestCase (ApplePlatform.TVOS, "Debug", "false", null, null, "false")]
+		[TestCase (ApplePlatform.TVOS, "Release", "true", null, null, "true")]
+		[TestCase (ApplePlatform.TVOS, "Custom", "true", null, null, "true")]
+		[TestCase (ApplePlatform.TVOS, "Release", null, "true", null, "true")]
+		[TestCase (ApplePlatform.TVOS, "Debug", null, "false", null, "false")]
+		[TestCase (ApplePlatform.TVOS, "Release", null, "true", "false", "false")]
+		[TestCase (ApplePlatform.TVOS, "Debug", null, "false", "true", "true")]
+		public void SymbolStripPublicProperties (ApplePlatform platform, string configuration, string? mtouchDebug, string? mtouchNoSymbolStrip, string? noSymbolStrip, string expected)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			var runtimeIdentifier = platform == ApplePlatform.iOS ? "iossimulator-arm64" : "tvossimulator-arm64";
+			var projectPath = GetProjectPath ("MySimpleApp", platform: platform);
+			var properties = GetDefaultProperties (runtimeIdentifier);
+			properties ["Configuration"] = configuration;
+			if (mtouchDebug is not null)
+				properties ["MtouchDebug"] = mtouchDebug;
+			if (mtouchNoSymbolStrip is not null)
+				properties ["MtouchNoSymbolStrip"] = mtouchNoSymbolStrip;
+			if (noSymbolStrip is not null)
+				properties ["NoSymbolStrip"] = noSymbolStrip;
+
+			var actual = DotNet.GetProperty (projectPath, "NoSymbolStrip", properties);
+			Assert.That (actual, Is.EqualTo (expected), "NoSymbolStrip");
+		}
+
 		[Test]
 		// The trailing semi-colon for single-arch platforms is significant:
 		// it means we'll use "RuntimeIdentifiers" (plural) instead of "RuntimeIdentifier" (singular)

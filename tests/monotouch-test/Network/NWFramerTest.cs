@@ -78,9 +78,12 @@ namespace MonoTouchFixtures.Network {
 			using var connection = new NWConnection (endpoint, parameters);
 			connection.SetQueue (DispatchQueue.DefaultGlobalQueue);
 			connection.SetStateChangeHandler ((state, error) => {
-				if (state == NWConnectionState.Ready)
-					connection.Send (new byte [] { 1, 2, 3 }, NWContentContext.DefaultMessage, true, sendError => { });
-				else if (state == NWConnectionState.Cancelled)
+				if (state == NWConnectionState.Ready) {
+					using var message = NWFramerMessage.Create (definition);
+					using var context = new NWContentContext ("OutputHandler");
+					context.SetMetadata (message);
+					connection.Send (new byte [] { 1, 2, 3 }, context, true, sendError => { });
+				} else if (state == NWConnectionState.Cancelled)
 					cancelled.TrySetResult (true);
 				else if (state == NWConnectionState.Failed)
 					output.TrySetException (new InvalidOperationException ($"Connection failed: {error}"));

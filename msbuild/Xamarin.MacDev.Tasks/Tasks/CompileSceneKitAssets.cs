@@ -192,7 +192,8 @@ namespace Xamarin.MacDev.Tasks {
 					Log.LogError (MSBStrings.E7197 /* The SceneKit asset '{0}' would be written to '{1}', which is outside the intermediate output directory '{2}'. */, asset.ItemSpec, outputPath, catalogOutput);
 					continue;
 				}
-				var output = new TaskItem (outputPath);
+				var outputItemSpec = Path.Combine (IntermediateOutputPath, ToolName, AppBundleName, normalizedLogicalName);
+				var output = new TaskItem (outputItemSpec);
 				if (selectedOutputOwners.TryGetValue (outputPath, out var existingOwner)) {
 					Log.LogError (MSBStrings.E7203 /* SceneKit asset files from catalogs '{0}' and '{1}' both map to output path '{2}'. */, existingOwner, scnassets, outputPath);
 				} else {
@@ -235,7 +236,7 @@ namespace Xamarin.MacDev.Tasks {
 					catalogItems.Add (scnassets, scnassetsItem);
 				}
 
-				if (!modified.Contains (scnassets) && (!File.Exists (output.ItemSpec) || File.GetLastWriteTimeUtc (asset.ItemSpec) > File.GetLastWriteTimeUtc (output.ItemSpec))) {
+				if (!modified.Contains (scnassets) && (!File.Exists (outputPath) || File.GetLastWriteTimeUtc (asset.ItemSpec) > File.GetLastWriteTimeUtc (outputPath))) {
 					modified.Add (scnassets);
 					modifiedTriggerOutputs.Add (scnassets, outputPath);
 				}
@@ -335,7 +336,7 @@ namespace Xamarin.MacDev.Tasks {
 					var stagedCatalog = stagedWork.First (item => string.Equals (item.Source, expectedOutput.Source, StringComparison.Ordinal));
 					var relativeOutput = PathUtils.AbsoluteToRelative (stagedCatalog.Output, expectedOutput.Output);
 					var stagedOutput = Path.Combine (stagedCatalog.TemporaryOutput, relativeOutput);
-					if (!File.Exists (stagedOutput) && !Directory.Exists (stagedOutput))
+					if (!ExistsOrIsSymlink (stagedCatalog.TemporaryOutput, stagedOutput))
 						Log.LogError (MSBStrings.E7206 /* The SceneKit asset tool did not produce the expected output '{0}' for catalog '{1}'. */, expectedOutput.Output, expectedOutput.Source);
 				}
 
@@ -519,6 +520,29 @@ namespace Xamarin.MacDev.Tasks {
 			var fullRoot = Path.GetFullPath (root).TrimEnd (Path.DirectorySeparatorChar);
 			var fullTarget = Path.GetFullPath (target).TrimEnd (Path.DirectorySeparatorChar);
 			return string.Equals (fullRoot, fullTarget, StringComparison.OrdinalIgnoreCase) || fullTarget.StartsWith (fullRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+		}
+
+		static bool ExistsOrIsSymlink (string root, string path)
+		{
+			var fullRoot = Path.GetFullPath (root);
+			var fullPath = Path.GetFullPath (path);
+			if (!IsLexicallyContainedOrEqual (fullRoot, fullPath))
+				return false;
+
+			var current = fullRoot;
+			if (PathUtils.TryIsSymlink (current, out var isSymlink) && isSymlink)
+				return true;
+
+			var relativePath = PathUtils.AbsoluteToRelative (fullRoot, fullPath);
+			foreach (var component in relativePath.Split (Path.DirectorySeparatorChar)) {
+				if (string.IsNullOrEmpty (component) || component == ".")
+					continue;
+				current = Path.Combine (current, component);
+				if (PathUtils.TryIsSymlink (current, out isSymlink) && isSymlink)
+					return true;
+			}
+
+			return File.Exists (fullPath) || Directory.Exists (fullPath);
 		}
 
 		static IEnumerable<(string Path, bool IsSymlink, bool IsDirectory)> EnumerateSceneKitAssets (string root)

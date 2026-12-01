@@ -765,6 +765,47 @@ namespace Xamarin.MacDev.Tasks {
 
 		[Test]
 		[NonParallelizable]
+		public void CompileSceneKitAssetsPreservesRelativeBundleResourcePaths ()
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires a Unix shell.");
+				return;
+			}
+
+			var directory = Cache.CreateTemporaryDirectory ();
+			var originalCurrentDirectory = Environment.CurrentDirectory;
+			try {
+				Environment.CurrentDirectory = directory;
+				var task = CreateTask<CompileSceneKitAssets> ();
+				task.CopySceneKitAssetsPath = CreateSceneKitCopyTool (directory, Path.Combine (directory, "events"));
+				task.AppBundleName = "Test.app";
+				task.IntermediateOutputPath = "obj";
+				task.ProjectDir = directory;
+				task.ResourcePrefix = "";
+				task.SdkPlatform = "iPhoneSimulator";
+				task.SdkRoot = directory;
+				task.SdkVersion = "18.0";
+				task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
+
+				var catalog = Path.Combine (directory, "scene.scnassets");
+				Directory.CreateDirectory (catalog);
+				var source = Path.Combine (catalog, "scene.scn");
+				File.WriteAllText (source, "scene contents");
+				var asset = new TaskItem (source);
+				asset.SetMetadata ("LogicalName", "shared.scnassets/scene.scn");
+				task.SceneKitAssets = [asset];
+
+				Assert.That (task.Execute (), Is.True, "catalog with a relative intermediate path builds successfully");
+				var expectedItemSpec = Path.Combine ("obj", "copySceneKitAssets", task.AppBundleName, "shared.scnassets", "scene.scn");
+				Assert.That (task.BundleResources.Single ().ItemSpec, Is.EqualTo (expectedItemSpec), "bundle resource path remains relative");
+				Assert.That (File.ReadAllText (Path.GetFullPath (task.BundleResources.Single ().ItemSpec)), Is.EqualTo ("scene contents"), "output was published");
+			} finally {
+				Environment.CurrentDirectory = originalCurrentDirectory;
+			}
+		}
+
+		[Test]
+		[NonParallelizable]
 		public void CompileSceneKitAssetsRejectsFileAndDirectoryOutputCollisions ()
 		{
 			if (OperatingSystem.IsWindows ()) {
@@ -855,6 +896,51 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (PathUtils.IsSymlink (linkedOutput), Is.False, "the stale symlink was replaced");
 			Assert.That (File.ReadAllText (Path.Combine (linkedOutput, "scene.scn")), Is.EqualTo ("scene contents"), "SceneKit asset was published");
 			Assert.That (File.ReadAllText (externalFile), Is.EqualTo ("preserve"), "external symlink target was not modified");
+		}
+
+		[Test]
+		[NonParallelizable]
+		public void CompileSceneKitAssetsAcceptsRelativeSymlinksWhoseTargetIsOutsideStagingDirectory ()
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires a Unix shell.");
+				return;
+			}
+
+			var directory = Cache.CreateTemporaryDirectory ();
+			var task = CreateTask<CompileSceneKitAssets> ();
+			task.CopySceneKitAssetsPath = CreateSceneKitCopyTool (directory, Path.Combine (directory, "events"));
+			task.AppBundleName = "Test.app";
+			task.IntermediateOutputPath = Path.Combine (directory, "obj");
+			task.ProjectDir = directory;
+			task.ResourcePrefix = "";
+			task.SdkPlatform = "iPhoneSimulator";
+			task.SdkRoot = directory;
+			task.SdkVersion = "18.0";
+			task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
+
+			var catalog = Path.Combine (directory, "scene.scnassets");
+			Directory.CreateDirectory (catalog);
+			var sharedDirectory = Path.Combine (directory, "shared");
+			Directory.CreateDirectory (sharedDirectory);
+			var sharedAsset = Path.Combine (sharedDirectory, "texture.png");
+			File.WriteAllText (sharedAsset, "texture");
+			var sourceSymlink = Path.Combine (catalog, "texture.png");
+			File.CreateSymbolicLink (sourceSymlink, Path.Combine ("..", "shared", "texture.png"));
+			var asset = new TaskItem (sourceSymlink);
+			asset.SetMetadata ("LogicalName", "shared.scnassets/texture.png");
+			task.SceneKitAssets = [asset];
+
+			var appBundle = Path.Combine (task.IntermediateOutputPath, "copySceneKitAssets", task.AppBundleName);
+			var outputTarget = Path.Combine (appBundle, "shared", "texture.png");
+			Directory.CreateDirectory (Path.GetDirectoryName (outputTarget)!);
+			File.WriteAllText (outputTarget, "published target");
+
+			Assert.That (task.Execute (), Is.True, "catalog with a relative symlink builds successfully");
+			var outputSymlink = Path.Combine (appBundle, "shared.scnassets", "texture.png");
+			Assert.That (PathUtils.IsSymlink (outputSymlink), Is.True, "relative symlink is preserved");
+			Assert.That (PathUtils.GetSymlinkTarget (outputSymlink), Is.EqualTo (Path.Combine ("..", "shared", "texture.png")), "symlink target remains relative");
+			Assert.That (File.ReadAllText (outputSymlink), Is.EqualTo ("published target"), "published relative link resolves");
 		}
 
 		[Test]

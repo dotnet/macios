@@ -7,15 +7,20 @@ namespace WebKit {
 	public partial class WKWebView {
 #if !COREBUILD
 		const int nativeMemoryPressure = 32 * 1024 * 1024;
-		int memoryPressure = AddMemoryPressure ();
+		bool memoryPressureInitialized;
+		int memoryPressure;
 
-		static int AddMemoryPressure ()
+		void AddMemoryPressure ()
 		{
+			if (memoryPressureInitialized)
+				return;
+			memoryPressureInitialized = true;
+
 			if (AppContext.TryGetSwitch ("WebKit.WKWebView.EnableMemoryPressure", out var enabled) && !enabled)
-				return 0;
+				return;
 
 			GC.AddMemoryPressure (nativeMemoryPressure);
-			return nativeMemoryPressure;
+			memoryPressure = nativeMemoryPressure;
 		}
 
 		void RemoveMemoryPressure ()

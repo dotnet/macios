@@ -5,6 +5,7 @@
 
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Threading;
 
 using CoreGraphics;
 using WebKit;
@@ -78,14 +79,20 @@ namespace MonoTouchFixtures.WebKit {
 
 		[TestCase (true)]
 		[TestCase (false)]
-		public void RepeatedInitialization (bool enabled)
+		public void ConstructorReentry (bool enabled)
 		{
 			AppContext.SetSwitch (switchName, enabled);
 			using var configuration = new WKWebViewConfiguration ();
 			using var view = new TestWebView (configuration);
 			AppContext.SetSwitch (switchName, !enabled);
-			view.InitializeAgain ();
-			Assert.That (GetMemoryPressure (view), Is.EqualTo (enabled ? expectedPressure : 0), "Original accounting and switch decision");
+			try {
+				var handle = SendIntPtr (view.Handle, Selector.GetHandle ("initForMemoryPressureTest"));
+				Assert.That (handle, Is.EqualTo ((IntPtr) view.Handle), "Native initializer result");
+				Assert.That (TestWebView.ReinitializedInstance, Is.SameAs (view), "Exported constructor reused peer");
+				Assert.That (GetMemoryPressure (view), Is.EqualTo (enabled ? expectedPressure : 0), "Original accounting and switch decision");
+			} finally {
+				TestWebView.ReinitializedInstance = null;
+			}
 		}
 
 		[Test]
@@ -102,29 +109,33 @@ namespace MonoTouchFixtures.WebKit {
 		}
 
 		[MethodImpl (MethodImplOptions.NoInlining)]
-		static WeakReference<WKWebView> CreateCollectibleView ()
+		static void CreateCollectibleView (Action<int> onFinalized)
 		{
 			using var configuration = new WKWebViewConfiguration ();
-			var view = new WKWebView (CGRect.Empty, configuration);
+			var view = new TestWebView (configuration) { OnFinalized = onFinalized };
 			Assert.That (GetMemoryPressure (view), Is.EqualTo (expectedPressure), "Before collection");
-			return new WeakReference<WKWebView> (view, trackResurrection: true);
 		}
 
 		[Test]
 		public void Finalization ()
 		{
 			AppContext.SetSwitch (switchName, true);
-			var reference = CreateCollectibleView ();
+			var pressure = -1;
+			CreateCollectibleView (value => Volatile.Write (ref pressure, value));
 			Assert.That (TestRuntime.RunAsync (TimeSpan.FromSeconds (10), () => {
 				GC.Collect ();
 				GC.WaitForPendingFinalizers ();
-				return !reference.TryGetTarget (out var view) || GetMemoryPressure (view) == 0;
-			}), Is.True, "Finalization releases memory pressure");
+				return Volatile.Read (ref pressure) != -1;
+			}), Is.True, "Finalization ran");
+			Assert.That (pressure, Is.Zero, "Pressure after base.Dispose (false)");
 		}
 
 		[Register ("MemoryPressureTestWebView")]
 		[Preserve (AllMembers = true)]
 		class TestWebView : WKWebView {
+			public static TestWebView ReinitializedInstance;
+			public Action<int> OnFinalized;
+
 			public TestWebView (WKWebViewConfiguration configuration) : base (CGRect.Empty, configuration)
 			{
 			}
@@ -133,9 +144,17 @@ namespace MonoTouchFixtures.WebKit {
 			{
 			}
 
-			public void InitializeAgain ()
+			[Export ("initForMemoryPressureTest")]
+			public TestWebView () : base (NSObjectFlag.Empty)
 			{
-				InitializeHandle (Handle);
+				ReinitializedInstance = this;
+			}
+
+			protected override void Dispose (bool disposing)
+			{
+				base.Dispose (disposing);
+				if (!disposing)
+					OnFinalized?.Invoke (GetMemoryPressure (this));
 			}
 
 			public void QueueRelease ()

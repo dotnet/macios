@@ -6231,7 +6231,8 @@ namespace WebKit {
 	///     <c>AppContext.SetSwitch ("WebKit.WKWebView.EnableMemoryPressure", false)</c> before creating any web views.
 	///     The switch is enabled by default and affects subsequently constructed managed peers, including peers for
 	///     views created by native code or loaded from storyboards. Changing the switch does not remove pressure
-	///     already registered by existing peers.
+	///     already registered by existing peers. Native initializer chaining on an existing peer preserves its
+	///     original switch decision and does not register additional pressure.
 	///   </para>
 	/// </remarks>
 	/// <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKWebView_Ref/index.html">Apple documentation for <c>WKWebView</c></related>
@@ -6245,6 +6246,7 @@ namespace WebKit {
 	)]
 	[DisableDefaultCtor ()] // Crashes during deallocation in Xcode 6 beta 2. radar 17377712.
 	[Dispose ("RemoveMemoryPressure ();")]
+	[ConstructorSnippet ("AddMemoryPressure ();")]
 	interface WKWebView
 #if MONOMAC
 		: NSUserInterfaceValidations

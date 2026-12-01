@@ -2932,6 +2932,42 @@
         </Str>
         <Disp Icon="Str" />
       </Item>
+      <Item ItemId=";E7199" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The app's Info.plist does not contain a UIApplicationSceneManifest dictionary. Apps built with the iOS or Mac Catalyst 27.0 SDK or later must use the UIKit scene lifecycle or they will crash at launch on iOS or macOS 27.0 or later. Add a scene manifest and scene delegate, and migrate custom lifecycle handlers as described at https://aka.ms/uiscene. To skip this build-time validation, set the MSBuild property ValidateSceneManifest to false; this does not disable the operating system's requirement.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Uygulamanın Info.plist dosyasında UIApplicationSceneManifest sözlüğü bulunmuyor. iOS veya Mac Catalyst 27.0 SDK'sı ya da sonraki bir sürümle oluşturulan uygulamalar UIKit sahne yaşam döngüsünü kullanmalıdır. Aksi takdirde iOS veya macOS 27.0 veya üzeri sürümlerde başlatma sırasında kilitlenir. https://aka.ms/uiscene adresinde açıklandığı gibi bir sahne bildirimi ve sahne temsilcisi ekleyin ve özel yaşam döngüsü işleyicilerini geçirin. Bu derleme zamanı doğrulamasını atlamak için ValidateSceneManifest MSBuild özelliğini false olarak ayarlayın. Bu işlem işletim sisteminin gereksinimini devre dışı bırakmaz.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";E7200" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[Failed to list physical devices with devicectl: {0}]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Fiziksel cihazlar devicectl ile listelenemedi: {0}]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";E7201" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The --aot option is not supported because Mono AOT compilation has been removed.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Mono AOT derlemesi kaldırıldığından --aot seçeneği desteklenmiyor.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";E7202" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The binding generator failed for unknown reasons. Please file an issue at https://github.com/dotnet/macios/issues/new/choose.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Bağlama oluşturucusu bilinmeyen nedenlerle başarısız oldu. Lütfen sorunu https://github.com/dotnet/macios/issues/new/choose adresinden bildirin.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
       <Item ItemId=";InvalidFramework" ItemType="0;.resx" PsrId="211" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[Invalid framework: {0}]]></Val>
@@ -3297,6 +3333,15 @@
           <Val><![CDATA[Hashed {0} of {1} R2R input files.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
             <Val><![CDATA[{0} / {1} R2R giriş dosyasının karması oluşturuldu.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";UseNativeHttpHandlerHasNoEffectOnMacOS" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The property 'UseNativeHttpHandler' has no effect on macOS. Pass an NSUrlSessionHandler instance directly to the HttpClient constructor to use the native HTTP handler.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA['UseNativeHttpHandler' özelliğinin macOS üzerinde hiçbir etkisi yoktur. Yerel HTTP işleyicisini kullanmak için bir NSUrlSessionHandler örneğini doğrudan HttpClient oluşturucusuna geçirin.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -3930,6 +3975,15 @@
           <Val><![CDATA[Ignoring invalid R2R input hash for '{0}' in cache '{1}'.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
             <Val><![CDATA[Önbellekteki '{0}' için geçersiz R2R giriş karması yoksayılıyor'{1}'.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";W7200" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The framework '{0}' has an incorrectly capitalized extension. Rename it to use the lowercase '.framework' extension to ensure it is linked and bundled correctly.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[‘{0}' çerçevesinin uzantısı yanlış büyük harfle yazılmış. Bağlanıp doğru şekilde paketlenmesini sağlamak için adını küçük harfli '.framework' uzantısını kullanacak şekilde yeniden adlandırın.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />

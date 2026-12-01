@@ -64,6 +64,7 @@ namespace CoreText {
 	// defined as uint32_t - /System/Library/Frameworks/CoreText.framework/Headers/CTFontManager.h
 	/// <summary>An enumeration whose values specify values for auto-activation of fonts.</summary>
 	///     <remarks>To be added.</remarks>
+	[NativeName ("CTFontManagerAutoActivationSetting")]
 	public enum CTFontManagerAutoActivation : uint {
 		/// <summary>To be added.</summary>
 		Default = 0,
@@ -192,6 +193,7 @@ namespace CoreText {
 
 		public delegate bool CTFontRegistrationHandler (NSError [] errors, bool done);
 
+		[UserDelegateType (typeof (CTFontRegistrationHandler))]
 		[UnmanagedCallersOnly]
 		static unsafe byte TrampolineRegistrationHandler (IntPtr block, /* NSArray */ IntPtr errors, byte done)
 		{
@@ -659,6 +661,7 @@ namespace CoreText {
 		[DllImport (Constants.CoreTextLibrary)]
 		static extern unsafe void CTFontManagerRequestFonts (/* CFArrayRef */ IntPtr fontDescriptors, BlockLiteral* completionHandler);
 
+		[UserDelegateType (typeof (CTFontManagerRequestFontsHandler))]
 		[UnmanagedCallersOnly]
 		static unsafe void TrampolineRequestFonts (IntPtr block, /* CFArray */ IntPtr fontDescriptors)
 		{

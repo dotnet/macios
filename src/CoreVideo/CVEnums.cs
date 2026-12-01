@@ -44,6 +44,7 @@ namespace CoreVideo {
 	/// <summary>An enumeration that flags whether a <see cref="CoreVideo.CVPixelBuffer" /> is read-only or not.</summary>
 	[Flags]
 	[MacCatalyst (13, 1)]
+	[NativeName ("CVPixelBufferLockFlags")]
 	public enum CVPixelBufferLock : ulong {
 		/// <summary>To be added.</summary>
 		None = 0x00000000,
@@ -177,10 +178,13 @@ namespace CoreVideo {
 		FlushExcessBuffers = 1,
 	}
 
+	/// <summary>Enumerates how the alpha channel of an image buffer relates to its color channels.</summary>
 	[MacCatalyst (13, 1)]
 	public enum CVImageBufferAlphaChannelMode {
+		/// <summary>The color channels are not multiplied by the alpha channel.</summary>
 		[Field ("kCVImageBufferAlphaChannelMode_StraightAlpha")]
 		Straight,
+		/// <summary>The color channels are already multiplied by the alpha channel.</summary>
 		[Field ("kCVImageBufferAlphaChannelMode_PremultipliedAlpha")]
 		Premultiplied,
 	}

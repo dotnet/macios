@@ -223,15 +223,6 @@ partial class TestRuntime {
 		NUnit.Framework.Assert.Ignore (message);
 	}
 
-	public static void AssertNotInterpreter (string message = "This test does not run when using the interpreter")
-	{
-		if (IsCoreCLR)
-			return;
-
-		if (RuntimeFeature.IsDynamicCodeSupported)
-			NUnit.Framework.Assert.Ignore (message);
-	}
-
 	public static void AssertXcodeVersion (int major, int minor, int build = 0)
 	{
 		if (CheckXcodeVersion (major, minor, build))
@@ -1349,7 +1340,14 @@ partial class TestRuntime {
 
 	public static bool IgnoreTestThatRequiresSystemPermissions ()
 	{
+#if __MACOS__ || __MACCATALYST__
+		// On macOS and Mac Catalyst we can't pre-populate the TCC database like we do for iOS/tvOS simulators,
+		// and launching via 'spawner' means the test app does not inherit TCC permissions from the parent process,
+		// so any test that requires system permissions will pop up a TCC dialog unless explicitly enabled.
+		return string.IsNullOrEmpty (Environment.GetEnvironmentVariable ("ENABLE_SYSTEM_PERMISSION_TESTS"));
+#else
 		return !string.IsNullOrEmpty (Environment.GetEnvironmentVariable ("DISABLE_SYSTEM_PERMISSION_TESTS"));
+#endif
 	}
 
 	public static void CheckBluetoothPermission (bool assert_granted = false)
@@ -1461,16 +1459,14 @@ partial class TestRuntime {
 
 	public static void RequestMicrophonePermission (bool assert_granted = false)
 	{
-#if MONOMAC
-		// It looks like macOS does not restrict access to the microphone.
-#elif __TVOS__
+#if __TVOS__
 		// tvOS doesn't have a (developer-accessible) microphone, but it seems to have API that requires developers 
 		// to request microphone access on other platforms (which means that it makes sense to both run those tests
 		// on tvOS (because the API's there) and to request microphone access (because that's required on other platforms).
-#elif __MACCATALYST__
-		// Microphone requires a hardened runtime entitlement for Mac Catalyst: com.apple.security.device.microphonee,
-		// so just ignore these tests for now.
-		NUnit.Framework.Assert.Ignore ("Requires a hardened runtime entitlement: com.apple.security.device.microphone");
+#elif __MACCATALYST__ || MONOMAC
+		// Microphone requires a hardened runtime entitlement for Mac Catalyst (com.apple.security.device.microphone)
+		// and macOS (com.apple.security.device.audio-input), so just ignore these tests for now.
+		NUnit.Framework.Assert.Ignore ("Requires a hardened runtime entitlement for microphone access.");
 #else
 		if (!CheckXcodeVersion (6, 0))
 			return; // The API to check/request permission isn't available in earlier versions, the dialog will just pop up.
@@ -1626,15 +1622,6 @@ partial class TestRuntime {
 #else
 			return false;
 #endif
-		}
-	}
-
-	// There's no official API yet for distinguishing between CoreCLR and MonoVM (https://github.com/dotnet/runtime/issues/49481)
-	// (checking for the Mono.Runtime type doesn't work, because the BCL is the same, so there's never a Mono.Runtime type).
-	// However, the System.__Canon type seems to be CoreCLR-only.
-	public static bool IsCoreCLR {
-		get {
-			return !(Type.GetType ("System.__Canon") is null);
 		}
 	}
 
@@ -1870,34 +1857,8 @@ partial class TestRuntime {
 			File.WriteAllText (env, "Launched!"); // content doesn't matter, the file just has to exist.
 	}
 
-	enum NXByteOrder /* unspecified in header, means most likely int */ {
-		Unknown,
-		LittleEndian,
-		BigEndian,
-	}
-
-	[StructLayout (LayoutKind.Sequential)]
-	struct NXArchInfo {
-		IntPtr name; // const char *
-		public int CpuType; // cpu_type_t -> integer_t -> int
-		public int CpuSubType; // cpu_subtype_t -> integer_t -> int
-		public NXByteOrder ByteOrder;
-		IntPtr description; // const char *
-
-		public string Name {
-			get { return Marshal.PtrToStringAuto (name)!; }
-		}
-
-		public string Description {
-			get { return Marshal.PtrToStringAuto (description)!; }
-		}
-	}
-
-	[DllImport (Constants.libSystemLibrary)]
-	static unsafe extern NXArchInfo* NXGetLocalArchInfo ();
-
-	public unsafe static bool IsARM64 {
-		get { return NXGetLocalArchInfo ()->Name.StartsWith ("arm64"); }
+	public static bool IsARM64 {
+		get { return RuntimeInformation.ProcessArchitecture == Architecture.Arm64; }
 	}
 
 	[DllImport ("__Internal")]

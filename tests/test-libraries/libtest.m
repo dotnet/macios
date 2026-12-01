@@ -1807,7 +1807,7 @@ static void create_thread_exit_object_key (void)
 
 	for (int column = 0; column < 4; column++)
 		for (int row = 0; row < 4; row++)
-			output->columns [column] [row] = 4 * column + row + 1;
+			output->columns [column] [row] = (float) (4 * column + row + 1);
 	*error = nil;
 	return YES;
 }

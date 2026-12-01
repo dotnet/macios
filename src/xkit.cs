@@ -4577,7 +4577,7 @@ namespace UIKit {
 		Character,
 		/// <summary>Moves to the next word.</summary>
 		Word,
-		/// <summary>Moves to the next line.</summary>
+		/// <summary>Moves to the next line boundary, which is the start or end of the line depending on the direction.</summary>
 		Line,
 		/// <summary>Moves to the next sentence.</summary>
 		Sentence,

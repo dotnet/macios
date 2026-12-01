@@ -4344,7 +4344,7 @@ namespace UIKit {
 	public enum UITextSearchMatchMethod : long {
 		/// <summary>Matches text that contains the search string.</summary>
 		Contains,
-		/// <summary>Matches text that starts with the search string.</summary>
+		/// <summary>Matches words that start with the search string. For example, "cat" matches "a cat", but not "bobcat".</summary>
 		StartsWith,
 		/// <summary>Matches only full words.</summary>
 		FullWord,
@@ -37461,7 +37461,7 @@ namespace UIKit {
 		Automatic = 0,
 		/// <summary>The tabs are shown in a tab bar.</summary>
 		TabBar = 1,
-		/// <summary>The tabs are shown in a sidebar.</summary>
+		/// <summary>The tabs are shown in an adaptive sidebar. On iPad, the system shows either the sidebar or the tab bar depending on context. On iPhone, it shows the regular tab bar.</summary>
 		[NoTV]
 		TabSidebar = 2,
 	}

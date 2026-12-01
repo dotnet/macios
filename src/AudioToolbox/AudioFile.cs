@@ -2779,11 +2779,7 @@ namespace AudioToolbox {
 		/// <summary>Constructor used when creating subclasses</summary>
 		/// <remarks>
 		///   This constructor is provided as a convenience for developers that need to decouple the creation of the <see cref="AudioSource" /> from starting the read and write process.
-#if XAMCORE_5_0
-		///   Once you have created this object, you need to invoke the <see cref="Initialize(AudioToolbox.AudioFileType,in AudioToolbox.AudioStreamBasicDescription)" /> method to complete the setup.
-#else
-		///   Once you have created this object, you need to invoke the <see cref="Initialize(AudioToolbox.AudioFileType,AudioToolbox.AudioStreamBasicDescription)" /> method to complete the setup.
-#endif
+		///   Once you have created this object, you need to invoke the <see cref="Initialize" /> method to complete the setup.
 		/// </remarks>
 		public AudioSource ()
 		{

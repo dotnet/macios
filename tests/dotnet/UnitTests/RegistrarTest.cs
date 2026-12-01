@@ -152,7 +152,8 @@ namespace Xamarin.Tests {
 			properties ["MtouchLink"] = "None";
 			properties ["UseMonoRuntime"] = "false";
 			DotNet.AssertBuild (projectPath, properties);
-			ExecuteProjectWithMagicWordAndAssert (projectPath, platform, runtimeIdentifier);
+			if (CanExecute (platform, runtimeIdentifier))
+				ExecuteProjectWithMagicWordAndAssert (projectPath, platform, runtimeIdentifier);
 		}
 
 		[TestCase (ApplePlatform.iOS, "None", "partial-static")]

@@ -38,6 +38,20 @@ public class DeprecatedEnumTests {
 		return type;
 	}
 
+	static void AddDeprecation (TypeDefinition type, Platforms platform, int major)
+	{
+		var module = type.Module;
+		var constructor = new MethodReference (".ctor", module.TypeSystem.Void, new TypeReference ("ObjCRuntime", "DeprecatedAttribute", module, module)) { HasThis = true };
+		var attribute = new CustomAttribute (constructor);
+		foreach (var value in new object [] { (byte) Helpers.GetPlatformManagedValue (platform), major, 0, (byte) 0, "" }) {
+			var argumentType = value is byte ? module.TypeSystem.Byte : value is int ? module.TypeSystem.Int32 : module.TypeSystem.String;
+			constructor.Parameters.Add (new ParameterDefinition (argumentType));
+			attribute.ConstructorArguments.Add (new CustomAttributeArgument (argumentType, value));
+		}
+		type.CustomAttributes.Add (attribute);
+		AddAttribute (type, "ObsoletedOSPlatformAttribute", platform.AsPlatformAttributeString () + major + ".0");
+	}
+
 	static string [] Check (string declarations, Platforms platform = Platforms.iOS, Action<ModuleDefinition, TypeDefinition>? prepare = null,
 		Action<TranslationUnitDecl>? inspect = null)
 	{
@@ -94,6 +108,47 @@ public class DeprecatedEnumTests {
 	public void MissingDeprecation (string declarations)
 	{
 		Assert.That (Check (declarations), Is.EqualTo (new [] { Missing }));
+	}
+
+	[TestCase ("CoreMidi", "NativeEnum")]
+	[TestCase ("CoreMIDI", "nativeenum")]
+	[TestCase ("CoreMidi", "nativeenum")]
+	public void CaseInsensitiveEnumLookup (string framework, string nativeName)
+	{
+		var messages = Check ($$"""
+			#line 1 "/native/CoreMIDI.framework/Headers/CoreMIDI.h"
+			enum {{Deprecated}} NativeEnum { Value };
+			""", prepare: (_, type) => {
+				type.Namespace = framework;
+				type.CustomAttributes.Clear ();
+				AddAttribute (type, "NativeNameAttribute", nativeName);
+			});
+		Assert.That (messages, Is.EqualTo (new [] { $"!deprecated-attribute-missing! {nativeName} missing a [Deprecated] attribute" }));
+	}
+
+	[TestCase ("DeprecatedEnumTests", "nativeenum")]
+	[TestCase ("deprecatedenumtests", "NativeEnum")]
+	[TestCase ("deprecatedenumtests", "nativeenum")]
+	public void CaseInsensitiveUnavailableLookup (string framework, string nativeName)
+	{
+		var messages = Check ($$"""
+			enum {{Deprecated}} NativeEnum { Value };
+			#line 1 "/native/{{framework}}.framework/Headers/Enums.h"
+			typedef enum NativeEnum {{nativeName}} __attribute__((availability(ios, unavailable)));
+			""");
+		Assert.That (messages, Is.Empty);
+	}
+
+	[TestCase (16, 18)]
+	[TestCase (18, 16)]
+	public void EarliestEnumAndTypedefDeprecation (int enumVersion, int typedefVersion)
+	{
+		var messages = Check ($$"""
+			typedef enum __attribute__((availability(ios, introduced=14.0, deprecated={{enumVersion}}.0))) NativeEnum {
+				Value
+			} NativeEnum __attribute__((availability(ios, introduced=14.0, deprecated={{typedefVersion}}.0)));
+			""", prepare: (_, type) => AddDeprecation (type, Platforms.iOS, 17));
+		Assert.That (messages, Is.EqualTo (new [] { "!deprecated-attribute-wrong! NativeEnum has 17.0 not 16.0 on [Deprecated] attribute" }));
 	}
 
 	[TestCase ("NS_ENUM")]
@@ -169,16 +224,7 @@ public class DeprecatedEnumTests {
 			(_, type) => {
 				if (!explicitPlatform)
 					return;
-				var module = type.Module;
-				var constructor = new MethodReference (".ctor", module.TypeSystem.Void, new TypeReference ("ObjCRuntime", "DeprecatedAttribute", module, module)) { HasThis = true };
-				var attribute = new CustomAttribute (constructor);
-				foreach (var value in new object [] { (byte) Helpers.GetPlatformManagedValue (platform), 27, 0, (byte) 0, "" }) {
-					var argumentType = value is byte ? module.TypeSystem.Byte : value is int ? module.TypeSystem.Int32 : module.TypeSystem.String;
-					constructor.Parameters.Add (new ParameterDefinition (argumentType));
-					attribute.ConstructorArguments.Add (new CustomAttributeArgument (argumentType, value));
-				}
-				type.CustomAttributes.Add (attribute);
-				AddAttribute (type, "ObsoletedOSPlatformAttribute", nativePlatform + "27.0");
+				AddDeprecation (type, platform, 27);
 			}, unit => {
 				var decl = unit.Decls.OfType<EnumDecl> ().Single ();
 				Assert.That (decl.Attrs.GetAvailabilityAttributes ().Any (v => v.AvailabilityAttributePlatformIdentifierName == "anyAppleOS"), Is.True, "Mixed-case native identifier");

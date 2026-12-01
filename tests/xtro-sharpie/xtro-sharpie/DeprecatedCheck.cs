@@ -3,8 +3,11 @@ namespace Extrospection {
 		Dictionary<string, VersionTuple> ObjCDeprecatedItems = new Dictionary<string, VersionTuple> ();
 		Dictionary<string, VersionTuple> ObjCDeprecatedSelectors = new Dictionary<string, VersionTuple> ();
 		Dictionary<string, VersionTuple> PlainCDeprecatedFunctions = new Dictionary<string, VersionTuple> ();
-		Dictionary<(string Framework, string Name), VersionTuple> DeprecatedEnums = new Dictionary<(string Framework, string Name), VersionTuple> ();
-		HashSet<(string Framework, string Name)> UnavailableEnums = new HashSet<(string Framework, string Name)> ();
+		static readonly IEqualityComparer<(string Framework, string Name)> EnumNamesComparer = EqualityComparer<(string Framework, string Name)>.Create (
+			(x, y) => StringComparer.OrdinalIgnoreCase.Equals (x.Framework, y.Framework) && StringComparer.OrdinalIgnoreCase.Equals (x.Name, y.Name),
+			x => HashCode.Combine (StringComparer.OrdinalIgnoreCase.GetHashCode (x.Framework), StringComparer.OrdinalIgnoreCase.GetHashCode (x.Name)));
+		Dictionary<(string Framework, string Name), VersionTuple> DeprecatedEnums = new Dictionary<(string Framework, string Name), VersionTuple> (EnumNamesComparer);
+		HashSet<(string Framework, string Name)> UnavailableEnums = new HashSet<(string Framework, string Name)> (EnumNamesComparer);
 
 		List<TypeDefinition> ManagedTypes = new List<TypeDefinition> ();
 		Dictionary<string, MethodDefinition> dllimports = new Dictionary<string, MethodDefinition> ();

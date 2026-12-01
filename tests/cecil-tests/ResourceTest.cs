@@ -3,6 +3,7 @@
 
 using System.IO;
 using System.Linq;
+using System.Reflection.PortableExecutable;
 
 using Mono.Cecil;
 using Mono.Cecil.Cil;
@@ -26,7 +27,13 @@ namespace Cecil.Tests {
 			var resourceManagers = 0;
 			Assert.Multiple (() => {
 				foreach (var path in Directory.GetFiles (toolsDirectory, "*.dll", SearchOption.AllDirectories).OrderBy (v => v, StringComparer.Ordinal)) {
-					using var assembly = AssemblyDefinition.ReadAssembly (path);
+					using var stream = File.OpenRead (path);
+					using var pe = new PEReader (stream);
+					if (pe.PEHeaders.CorHeader is null)
+						continue;
+
+					stream.Position = 0;
+					using var assembly = AssemblyDefinition.ReadAssembly (stream);
 					foreach (var module in assembly.Modules) {
 						foreach (var type in module.GetTypes ()) {
 							if (!type.CustomAttributes.Any (v => v.AttributeType.FullName == "System.CodeDom.Compiler.GeneratedCodeAttribute"

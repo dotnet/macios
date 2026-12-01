@@ -36,6 +36,7 @@ namespace MonoTouchFixtures.CoreText {
 		[TestCase (0, 0)]
 		[TestCase (1, 0)]
 		[TestCase (2, 0)]
+		[TestCase (3, 0)]
 		public void GetLineOrigins (int location, int length)
 		{
 			using var text = new NSAttributedString ("First line\nSecond line\nThird line");
@@ -62,8 +63,10 @@ namespace MonoTouchFixtures.CoreText {
 			for (var i = 0; i < count; i++)
 				Assert.That (origins [i], Is.EqualTo (allOrigins [location + i]), $"Origin {i}");
 
-			var tooSmall = Assert.Throws<ArgumentException> (() => frame.GetLineOrigins (new NSRange (location, length), new CGPoint [count - 1]));
-			Assert.That (tooSmall.ParamName, Is.EqualTo ("origins"), "Small buffer parameter");
+			if (count > 0) {
+				var tooSmall = Assert.Throws<ArgumentException> (() => frame.GetLineOrigins (new NSRange (location, length), new CGPoint [count - 1]));
+				Assert.That (tooSmall.ParamName, Is.EqualTo ("origins"), "Small buffer parameter");
+			}
 			var nullBuffer = Assert.Throws<ArgumentNullException> (() => frame.GetLineOrigins (new NSRange (location, length), null));
 			Assert.That (nullBuffer.ParamName, Is.EqualTo ("origins"), "Null buffer parameter");
 		}

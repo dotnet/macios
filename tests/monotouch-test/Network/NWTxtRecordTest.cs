@@ -1,5 +1,3 @@
-using System.Threading;
-
 using Network;
 
 namespace MonoTouchFixtures.Network {
@@ -24,14 +22,14 @@ namespace MonoTouchFixtures.Network {
 		public void TestFromBytes ()
 		{
 			// get the raw data from the dictionary create txt record, and recreate a new one
-			var e = new AutoResetEvent (false);
+			var called = false;
 			record.GetRawBytes (
 				(d) => {
 					Assert.That (d.Length, Is.Not.EqualTo (0), "Raw data length.");
-					e.Set ();
+					called = true;
 				}
 			);
-			e.WaitOne ();
+			Assert.That (called, Is.True, "Raw bytes callback invoked");
 		}
 
 		[TearDown]
@@ -144,14 +142,14 @@ namespace MonoTouchFixtures.Network {
 		[Test]
 		public void TestGetRaw ()
 		{
-			var e = new AutoResetEvent (false);
+			var called = false;
 			var result = record.GetRawBytes (
 				(d) => {
 					Assert.That (d.Length, Is.Not.EqualTo (0));
-					e.Set ();
+					called = true;
 				}
 			);
-			e.WaitOne ();
+			Assert.That (called, Is.True, "Raw bytes callback invoked");
 			Assert.That (result, Is.True, "Callback completed for raw bytes");
 
 		}

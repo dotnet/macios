@@ -406,7 +406,7 @@ namespace Xamarin.Utils {
 			return (GetFileMode (file) & S_IFLNK) == S_IFLNK;
 		}
 
-		internal static ushort GetFileMode (string file)
+		public static ushort GetFileMode (string file)
 		{
 			Stat buf;
 			var rv = lstat (file, out buf);

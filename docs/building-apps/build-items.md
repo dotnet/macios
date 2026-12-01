@@ -318,15 +318,19 @@ An item group that contains any native references that should be linked into
 or linked with when building the native executable.
 
 The `Include` attribute specifies the path to a native library (`.a` or
-`.dylib`), framework (`.framework`), or XCFramework (`.xcframework`). Frameworks
-and XCFrameworks may also be supplied as `.zip` files.
+`.dylib`), framework (`.framework`), or XCFramework (`.xcframework`).
+XCFrameworks may also be supplied as `.xcframework.zip` files.
 
 ### Linking metadata
 
 * `Kind`: The type of native reference: `Static`, `Dynamic`, or `Framework`.
-  Specify this metadata in binding projects. Use `Framework` for XCFrameworks;
-  when an app consumes an XCFramework, the build selects the library for the
-  target platform and architectures and determines its kind.
+  It is required for all native references in binding projects and for standalone
+  `.a` and `.dylib` references in app projects. Use `Static` for `.a` libraries,
+  `Dynamic` for `.dylib` libraries, and `Framework` for `.framework` bundles.
+  For XCFrameworks in binding projects, set `Kind` to match the contained library,
+  such as `Static` for a `.a` library. App projects infer `Kind` for framework and
+  XCFramework references. For an XCFramework, the build selects the library that
+  matches the target platform and architectures and infers `Kind` from it.
 * `ForceLoad`: Set to `true` to pass `-force_load` to the native linker for a
   static library, loading all of its object files instead of only those needed
   to resolve referenced symbols. The default is `false`. In binding projects,

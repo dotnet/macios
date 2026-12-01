@@ -107,8 +107,8 @@ namespace MonoTouchFixtures.Foundation {
 			var value = 1234567.875;
 			const nint float64Type = 6;
 			var handle = CFNumberCreate (IntPtr.Zero, float64Type, ref value);
+			Assert.That (handle, Is.Not.EqualTo (IntPtr.Zero), "Native number");
 			try {
-				Assert.That (handle, Is.Not.EqualTo (IntPtr.Zero), "Native number");
 				Assert.That (Runtime.TryGetNSObject (handle), Is.Null, "No wrapper before conversion");
 				var before = GC.GetAllocatedBytesForCurrentThread ();
 				var actual = NSNumber.ToDouble (handle);

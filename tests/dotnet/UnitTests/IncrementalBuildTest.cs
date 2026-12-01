@@ -178,11 +178,13 @@ namespace Xamarin.Tests {
 			File.WriteAllText (resourcePath, "Updated");
 			BuildAndAssertPackage (true, "Changed bundle resource");
 			var resourceTimestamp = File.GetLastWriteTimeUtc (resourcePath);
-			var resourceMode = File.GetUnixFileMode (resourcePath);
-			File.SetUnixFileMode (resourcePath, resourceMode ^ UnixFileMode.UserExecute);
-			Assert.That (File.GetLastWriteTimeUtc (resourcePath), Is.EqualTo (resourceTimestamp), "chmod preserves resource timestamp");
-			BuildAndAssertPackage (true, "Changed bundle resource permissions");
-			BuildAndAssertPackage (false, "Unchanged bundle resource permissions");
+			if (!OperatingSystem.IsWindows ()) {
+				var resourceMode = File.GetUnixFileMode (resourcePath);
+				File.SetUnixFileMode (resourcePath, resourceMode ^ UnixFileMode.UserExecute);
+				Assert.That (File.GetLastWriteTimeUtc (resourcePath), Is.EqualTo (resourceTimestamp), "chmod preserves resource timestamp");
+				BuildAndAssertPackage (true, "Changed bundle resource permissions");
+				BuildAndAssertPackage (false, "Unchanged bundle resource permissions");
+			}
 			File.Delete (resourcePath);
 			Directory.CreateDirectory (resourcePath);
 			BuildAndAssertPackage (true, "Replaced bundle file with empty directory");
@@ -200,10 +202,12 @@ namespace Xamarin.Tests {
 			Directory.CreateDirectory (emptyDirectory);
 			BuildAndAssertPackage (true, "Added empty bundle directory");
 			BuildAndAssertPackage (false, "Unchanged bundle after adding empty directory");
-			var directoryMode = File.GetUnixFileMode (emptyDirectory);
-			File.SetUnixFileMode (emptyDirectory, directoryMode ^ UnixFileMode.OtherExecute);
-			BuildAndAssertPackage (true, "Changed empty directory permissions");
-			BuildAndAssertPackage (false, "Unchanged empty directory permissions");
+			if (!OperatingSystem.IsWindows ()) {
+				var directoryMode = File.GetUnixFileMode (emptyDirectory);
+				File.SetUnixFileMode (emptyDirectory, directoryMode ^ UnixFileMode.OtherExecute);
+				BuildAndAssertPackage (true, "Changed empty directory permissions");
+				BuildAndAssertPackage (false, "Unchanged empty directory permissions");
+			}
 			Directory.Delete (emptyDirectory);
 			BuildAndAssertPackage (true, "Removed empty bundle directory");
 			BuildAndAssertPackage (false, "Unchanged bundle after removing empty directory");

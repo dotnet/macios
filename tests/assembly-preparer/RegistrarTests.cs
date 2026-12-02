@@ -25,7 +25,7 @@ public class RegistrarTests : BaseClass {
 		}
 		""";
 
-		using var preparer = CreatePreparer (ApplePlatform.MacOSX, true, p => p.Registrar = RegistrarMode.ManagedStatic, code, out _,
+		using var preparer = CreatePreparer (ApplePlatform.MacOSX, p => p.Registrar = RegistrarMode.ManagedStatic, code, out _,
 			extraConfig: $"UnmanagedCallersOnlyMapPath={Path.Combine (Xamarin.Cache.CreateTemporaryDirectory (), "uco.txt")}");
 		preparer.Prepare (out _);
 
@@ -60,7 +60,7 @@ public class RegistrarTests : BaseClass {
 		}
 		""";
 
-		using var preparer = CreatePreparer (ApplePlatform.MacOSX, true, p => p.Registrar = RegistrarMode.ManagedStatic, code, out _,
+		using var preparer = CreatePreparer (ApplePlatform.MacOSX, p => p.Registrar = RegistrarMode.ManagedStatic, code, out _,
 			extraConfig: $"UnmanagedCallersOnlyMapPath={Path.Combine (Xamarin.Cache.CreateTemporaryDirectory (), "uco.txt")}");
 		AssertPrepare (preparer);
 		var logger = (TestLogger) preparer.Configuration.Logger;
@@ -186,7 +186,7 @@ public class RegistrarTests : BaseClass {
 			}
 			""";
 
-		using var preparer = CreatePreparer (ApplePlatform.iOS, false, p => p.Registrar = registrar, code, out _,
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = registrar, code, out _,
 			extraConfig: $"UnmanagedCallersOnlyMapPath={Path.Combine (Xamarin.Cache.CreateTemporaryDirectory (), "uco.txt")}");
 		preparer.Prepare (out _);
 		if (registrar == RegistrarMode.Static)
@@ -232,7 +232,7 @@ public class RegistrarTests : BaseClass {
 			}
 			""";
 
-		using var preparer = CreatePreparer (ApplePlatform.iOS, false, p => p.Registrar = registrar, code, out _,
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = registrar, code, out _,
 			extraConfig: $"UnmanagedCallersOnlyMapPath={Path.Combine (Xamarin.Cache.CreateTemporaryDirectory (), "uco.txt")}");
 		AssertPrepare (preparer);
 		if (registrar == RegistrarMode.Static)
@@ -372,7 +372,7 @@ public class RegistrarTests : BaseClass {
 			public void Method (NativeObject value) {{ }}
 		}}
 		";
-		using var preparer = CreatePreparer (ApplePlatform.iOS, false, p => p.Registrar = RegistrarMode.ManagedStatic, code, out var testInfo, extraConfig: warnAsError ? "WarnAsError=4179" : "");
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = RegistrarMode.ManagedStatic, code, out var testInfo, extraConfig: warnAsError ? "WarnAsError=4179" : "");
 		AssertPrepare (preparer);
 		var logger = (TestLogger) preparer.Configuration.Logger;
 		Assert.That (logger.Errors, Is.Empty, "Preparation errors");
@@ -419,11 +419,23 @@ public class RegistrarTests : BaseClass {
 			}
 
 			public delegate NativeObject Callback (NativeObject value);
+
+			public class BlockFactory {
+				[BindingImpl (BindingImplOptions.Optimizable)]
+				public static void Create (Callback callback) {
+					var block = new BlockLiteral ();
+					block.SetupBlock (callback, callback);
+				}
+			}
 			""";
-		using var preparer = CreatePreparer (ApplePlatform.iOS, false, p => p.Registrar = RegistrarMode.Static, code, out _);
-		AssertPrepare (preparer);
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => {
+			p.Registrar = RegistrarMode.Static;
+			p.Optimizations.OptimizeBlockLiteralSetupBlock = true;
+		}, code, out _);
+		var context = preparer.Configuration.DerivedLinkContext;
+		new LoadAssembliesStep ().Process (context);
 		var application = preparer.Configuration.Application;
-		var assembly = preparer.Configuration.DerivedLinkContext.GetAssemblies ().Single (v => v.Name.Name == "Test");
+		var assembly = context.GetAssemblies ().Single (v => v.Name.Name == "Test");
 		var callback = assembly.MainModule.GetType ("Callback");
 		var invoke = callback.Methods.Single (v => v.Name == "Invoke");
 		ICustomAttributeProvider provider = scope switch {
@@ -436,8 +448,10 @@ public class RegistrarTests : BaseClass {
 			ErrorHelper.SetWarningLevel (application, ErrorHelper.WarningLevel.Error, 4179);
 		}
 
-		Assert.That (application.StaticRegistrar.TryComputeBlockSignature (invoke, callback, out var exception, out var signature), Is.True, exception?.ToString ());
-		Assert.That (signature, Is.EqualTo ("@@:@"), "Block trampoline signature");
+		new Xamarin.Linker.Steps.OptimizeGeneratedCodeStep ().Process (context);
+		var create = assembly.MainModule.GetType ("BlockFactory").Methods.Single (v => v.Name == "Create");
+		var signatures = create.Body.Instructions.Where (v => v.OpCode == Mono.Cecil.Cil.OpCodes.Ldstr).Select (v => (string) v.Operand);
+		Assert.That (signatures, Does.Contain ("@@:@"), "Block trampoline signature");
 		var logger = (TestLogger) preparer.Configuration.Logger;
 		Assert.That (logger.Errors, Is.Empty, "Errors");
 		Assert.That (logger.Warnings.Count (v => v.Code == 4179), Is.EqualTo (scope == "none" ? 2 : 0), "Return and parameter warnings");
@@ -471,7 +485,7 @@ public class RegistrarTests : BaseClass {
 		TargetArchitectures=ARM64
 		AssemblyName=Test.dll
 		";
-		using var preparer = CreatePreparer (ApplePlatform.iOS, false, p => p.Registrar = registrar, code, out var testInfo, extraConfig: config);
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = registrar, code, out var testInfo, extraConfig: config);
 		AssertPrepare (preparer);
 		var directory = Path.GetDirectoryName (testInfo.InputPath) ?? throw new InvalidOperationException ("Missing test assembly directory.");
 		var strippedPath = Path.Combine (directory, "stripped", "Test.dll");

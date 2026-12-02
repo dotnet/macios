@@ -5017,7 +5017,7 @@ namespace UIKit {
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum UISplitViewControllerStyle : long {
-		/// <summary>The style isn't specified.</summary>
+		/// <summary>The classic split view style. It doesn't support the column-based APIs, and can't be passed to the style constructor.</summary>
 		Unspecified,
 		/// <summary>A style with two columns.</summary>
 		DoubleColumn,

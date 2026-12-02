@@ -102,10 +102,11 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (rv.ExitCode, Is.EqualTo (0), "ExitCode\n" + rv.Output.MergedOutput);
 		}
 
-		[TestCase (true, false)]
-		[TestCase (false, false)]
-		[TestCase (false, true)]
-		public void CopiesDebugSymbols (bool xcframework, bool dynamicLibrary)
+		[TestCase (true, false, false)]
+		[TestCase (false, false, false)]
+		[TestCase (false, true, false)]
+		[TestCase (false, true, true)]
+		public void CopiesDebugSymbols (bool xcframework, bool dynamicLibrary, bool relativePath)
 		{
 			var tmpdir = Cache.CreateTemporaryDirectory ();
 			var slice = Path.Combine (tmpdir, "Test.xcframework", "ios-arm64");
@@ -144,7 +145,7 @@ namespace Xamarin.MacDev.Tasks {
 				properties.AddProperty ("AppBundleExtension", ".app");
 				properties.AddProperty ("IsWatchApp", "true");
 				properties.AddProperty ("NoDSymUtil", "true");
-				root.AddItem ("_FileNativeReference", framework).AddMetadata ("Kind", "Dynamic");
+				root.AddItem ("_FileNativeReference", relativePath ? nativeName : framework).AddMetadata ("Kind", "Dynamic");
 				prepare.DependsOnTargets = "_ComputeDynamicLibrariesToReidentify;_UpdateWithReidentifiedDynamicLibraries;_CollectItemsForPostProcessing";
 			} else {
 				var item = root.AddItem ("_PostProcessingItem", nativePath);
@@ -171,6 +172,7 @@ namespace Xamarin.MacDev.Tasks {
 			writes.SetParameter ("File", writesPath);
 			writes.SetParameter ("Lines", "@(FileWrites)");
 			writes.SetParameter ("Overwrite", "true");
+			root.Save (Path.Combine (tmpdir, "symbols.proj"));
 			var project = new Project (root);
 			var logger = new Microsoft.Build.Logging.ConsoleLogger (LoggerVerbosity.Minimal);
 
@@ -212,6 +214,49 @@ namespace Xamarin.MacDev.Tasks {
 			ExecuteTask (archive);
 			var archivedSymbol = Path.Combine (archive.ArchiveDir, "dSYMs", symbolName, "Contents", "Resources", "DWARF", "Test");
 			Assert.That (File.ReadAllText (archivedSymbol), Is.EqualTo ("updated vendor debug symbols"), "Archived vendor symbols");
+		}
+
+		[Test]
+		public void RelativeDylibWithoutDebugSymbols ()
+		{
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var root = ProjectRootElement.Create (Engine.ProjectCollection);
+			root.AddProperty ("_TaskAssemblyName", typeof (Ditto).Assembly.Location);
+			root.AddProperty ("_PostProcess", "true");
+			root.AddProperty ("IsMacEnabled", "true");
+			root.AddImport (Path.Combine (Configuration.RootPath, "msbuild", "Xamarin.Shared", "Xamarin.Shared.targets"));
+			root.AddTarget ("_PreparePostProcessing");
+			root.AddItem ("_PostProcessingItem", "App.app/libTest.dylib").AddMetadata ("dSYMSourcePath", "libTest.dylib.dSYM");
+			root.Save (Path.Combine (tmpdir, "symbols.proj"));
+			var project = new Project (root);
+			var logger = new Microsoft.Build.Logging.ConsoleLogger (LoggerVerbosity.Minimal);
+			Assert.That (project.Build ("_CopyXCFrameworkDSyms", new [] { logger }), Is.True, "Optional project-root dylib symbols");
+		}
+
+		[TestCase ("Test.framework")]
+		[TestCase ("Test.framework/Test")]
+		[TestCase ("Test.framework/.")]
+		[TestCase ("libTest.dylib")]
+		public void DirectDebugSymbolRemoteInputs (string nativeReference)
+		{
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var isDylib = nativeReference.EndsWith (".dylib", StringComparison.Ordinal);
+			var native = Path.Combine (tmpdir, nativeReference);
+			var symbols = Path.Combine (tmpdir, isDylib ? "libTest.dylib.dSYM" : "Test.framework.dSYM");
+			var dwarfDirectory = Path.Combine (symbols, "Contents", "Resources", "DWARF");
+			Directory.CreateDirectory (dwarfDirectory);
+			var dwarf = Path.Combine (dwarfDirectory, "Test");
+			File.WriteAllText (dwarf, "vendor debug symbols");
+			var plist = Path.Combine (symbols, "Contents", "Info.plist");
+			File.WriteAllText (plist, "vendor plist");
+			var task = CreateTask<ResolveNativeReferences> ();
+			if (isDylib)
+				task.NativeReferencesToValidate = new ITaskItem [] { new TaskItem (native) };
+			else
+				task.NativeReferences = new ITaskItem [] { new TaskItem (native) };
+			Assert.That (task.GetAdditionalItemsToBeCopied ().Select (v => v.ItemSpec), Is.SupersetOf (new [] { dwarf, plist }), "Upload adjacent symbols before resolution");
+			Directory.Delete (symbols, true);
+			Assert.That (task.GetAdditionalItemsToBeCopied (), Is.Empty, "No symbol upload when adjacent symbols are absent");
 		}
 
 		[Test]

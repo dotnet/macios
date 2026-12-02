@@ -3412,6 +3412,12 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			>
 				<DSymSourceDir>$([System.IO.Path]::GetDirectoryName($([System.IO.Path]::GetDirectoryName('%(_PostProcessingItem.ItemSourcePath)'))))/dSYMs</DSymSourceDir>
 			</_XCFrameworkDSymCandidate>
+			<_AdjacentDSymCandidate Include="@(_PostProcessingItem)" Condition="'%(_PostProcessingItem.dSYMSourcePath)' != ''">
+				<DSymSourceDir>$([System.IO.Path]::GetDirectoryName('%(_PostProcessingItem.dSYMSourcePath)'))</DSymSourceDir>
+			</_AdjacentDSymCandidate>
+			<_AdjacentDSymCandidate>
+				<DSymSourceDir Condition="'%(_AdjacentDSymCandidate.DSymSourceDir)' == ''">.</DSymSourceDir>
+			</_AdjacentDSymCandidate>
 		</ItemGroup>
 
 		<!-- Find which dSYMs actually exist using a task instead of the MSBuild Exists() function.
@@ -3430,9 +3436,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 		<GetDirectories
 			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true' And '%(_PostProcessingItem.dSYMSourcePath)' != ''"
-			Path="$([System.IO.Path]::GetDirectoryName('%(_PostProcessingItem.dSYMSourcePath)'))"
-			Pattern="$([System.IO.Path]::GetFileName('%(_PostProcessingItem.dSYMSourcePath)'))"
+			Condition="'$(IsMacEnabled)' == 'true' And '@(_AdjacentDSymCandidate)' != ''"
+			Path="%(_AdjacentDSymCandidate.DSymSourceDir)"
+			Pattern="$([System.IO.Path]::GetFileName('%(_AdjacentDSymCandidate.dSYMSourcePath)'))"
 			>
 			<Output TaskParameter="Directories" ItemName="_XCFrameworkDSymToCopy" />
 		</GetDirectories>

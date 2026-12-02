@@ -354,6 +354,7 @@ namespace Xamarin.MacDev.Tasks {
 			"ReidentifiedPath",
 			"ComputedRelativePath",
 			"DynamicLibraryId",
+			"dSYMSourcePath",
 			"PublishFolderType",
 			"TargetDirectory",
 			"SourceDirectory",
@@ -677,6 +678,17 @@ namespace Xamarin.MacDev.Tasks {
 		{
 			var rv = new List<ITaskItem> ();
 			rv.AddRange (CreateItemsForAllFilesRecursively (NativeReferences));
+			foreach (var reference in NativeReferences.Concat (NativeReferencesToValidate ?? [])) {
+				var path = reference.ItemSpec.Replace ('\\', Path.DirectorySeparatorChar).Replace ('/', Path.DirectorySeparatorChar).TrimEnd (Path.DirectorySeparatorChar);
+				if (Path.GetFileName (path) == ".")
+					path = Path.GetDirectoryName (path) ?? path;
+				var parent = Path.GetDirectoryName (path);
+				if (parent is not null && parent.EndsWith (".framework", StringComparison.OrdinalIgnoreCase) && Path.GetFileName (path) == Path.GetFileNameWithoutExtension (parent))
+					path = parent;
+				var symbols = path + ".dSYM";
+				if (Directory.Exists (symbols))
+					rv.AddRange (CreateItemsForAllFilesRecursively (symbols));
+			}
 			foreach (var reference in References) {
 				var resourcesPackage = Path.Combine (Path.GetDirectoryName (reference.ItemSpec)!, Path.GetFileNameWithoutExtension (reference.ItemSpec)) + ".resources";
 				if (Directory.Exists (resourcesPackage)) {

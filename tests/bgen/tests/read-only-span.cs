@@ -29,5 +29,12 @@ namespace SpanTests {
 		[MarshalNativeExceptions]
 		[Bind ("consumeThrowing:other:")]
 		int ConsumeThrowing (ReadOnlySpan<char> first, ReadOnlySpan<char> second);
+
+		[Bind ("consume:count:range:")]
+		void Consume (ReadOnlySpan<char> value, ref int count, out NSRange range);
+
+		[Sealed]
+		[Export ("value")]
+		ReadOnlySpan<char> Value { set; }
 	}
 }

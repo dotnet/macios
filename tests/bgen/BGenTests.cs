@@ -29,7 +29,7 @@ namespace GeneratorTests {
 			}
 			var type = bgen.ApiAssembly.MainModule.GetType ("SpanTests", "SpanConsumer");
 			var spanMethods = type.Methods.Where (v => v.HasBody && v.Parameters.Any (p => p.ParameterType.Name == "ReadOnlySpan`1")).ToArray ();
-			Assert.That (spanMethods.Length, Is.EqualTo (5), "Span members");
+			Assert.That (spanMethods.Length, Is.EqualTo (7), "Span members");
 			foreach (var method in spanMethods) {
 				Assert.That (method.CustomAttributes.Any (v => v.AttributeType.Name == "ExportAttribute"), Is.False, $"Span overloads must not be registered: {method}");
 				var calls = method.Body.Instructions

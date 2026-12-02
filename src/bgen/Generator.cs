@@ -3849,8 +3849,6 @@ public partial class Generator : IMemberGatherer {
 		}
 		if (minfo.is_ctor)
 			WriteMarkDirtyIfDerived (sw, mi.DeclaringType!);
-		if (post_return?.Length > 0)
-			print (post_return.ToString ());
 		if (spanParameters.Length > 0) {
 			indent--;
 			print ("} finally {");
@@ -3860,6 +3858,8 @@ public partial class Generator : IMemberGatherer {
 			indent--;
 			print ("}");
 		}
+		if (post_return?.Length > 0)
+			print (post_return.ToString ());
 		indent--;
 	}
 
@@ -4098,7 +4098,8 @@ public partial class Generator : IMemberGatherer {
 		Type? inlinedType = pi.DeclaringType == type ? null : type;
 		GetAccessorInfo (pi, out var getter, out var setter, out var generate_getter, out var generate_setter);
 
-		if (generate_setter && pi.PropertyType == TypeCache.System_ReadOnlySpan_Char && GetSetterExportAttribute (pi) is not null)
+		if (generate_setter && pi.PropertyType == TypeCache.System_ReadOnlySpan_Char && GetSetterExportAttribute (pi) is not null &&
+			(!minfo.is_sealed || !minfo.is_wrapper) && !AttributeManager.HasAttribute<NotImplementedAttribute> (setter))
 			throw new BindingException (1130, true, pi.DeclaringType?.FullName, setter!.Name);
 
 		var nullable = !pi.PropertyType.IsValueType && AttributeManager.IsNullable (pi);

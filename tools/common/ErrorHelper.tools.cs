@@ -3,7 +3,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
 
@@ -36,17 +35,6 @@ namespace Xamarin.Bundler {
 			Disable = 1,
 		}
 
-		static ConditionalWeakTable<IToolLog, Dictionary<int, WarningLevel>> warning_levels = new ();
-
-		sealed class MSBuildWarningConfiguration {
-			public HashSet<int> NoWarn = new ();
-			public HashSet<int> WarningsAsErrors = new ();
-			public HashSet<int> WarningsNotAsErrors = new ();
-			public bool TreatWarningsAsErrors;
-		}
-
-		static ConditionalWeakTable<IToolLog, MSBuildWarningConfiguration> msbuild_warning_configurations = new ();
-
 		public static void ConfigureMSBuildWarnings (IToolLog log, string prefix, string noWarn, bool treatWarningsAsErrors, string warningsAsErrors, string warningsNotAsErrors)
 		{
 			HashSet<int> ParseCodes (string value)
@@ -59,7 +47,7 @@ namespace Xamarin.Bundler {
 				return codes;
 			}
 
-			var configuration = msbuild_warning_configurations.GetValue (log, _ => new MSBuildWarningConfiguration ());
+			var configuration = log.MSBuildWarnings ??= new MSBuildWarningConfiguration ();
 			configuration.NoWarn = ParseCodes (noWarn);
 			configuration.TreatWarningsAsErrors = treatWarningsAsErrors;
 			configuration.WarningsAsErrors = ParseCodes (warningsAsErrors);
@@ -68,8 +56,7 @@ namespace Xamarin.Bundler {
 
 		public static Dictionary<int, WarningLevel>? GetWarningLevels (IToolLog log)
 		{
-			warning_levels.TryGetValue (log, out var log_warning_levels);
-			return log_warning_levels;
+			return log.WarningLevels;
 		}
 
 		public static bool TryGetWarningLevel (IToolLog log, int code, out WarningLevel warningLevel)
@@ -77,12 +64,14 @@ namespace Xamarin.Bundler {
 			warningLevel = default;
 
 			var hasWarningLevel = false;
-			if (warning_levels.TryGetValue (log, out var log_warning_levels)) {
+			var log_warning_levels = log.WarningLevels;
+			if (log_warning_levels is not null) {
 				// code -1: all codes
 				hasWarningLevel = log_warning_levels.TryGetValue (-1, out warningLevel) || log_warning_levels.TryGetValue (code, out warningLevel);
 			}
 
-			if (msbuild_warning_configurations.TryGetValue (log, out var configuration)) {
+			var configuration = log.MSBuildWarnings;
+			if (configuration is not null) {
 				if (configuration.NoWarn.Contains (code)) {
 					warningLevel = WarningLevel.Disable;
 					return true;
@@ -107,10 +96,7 @@ namespace Xamarin.Bundler {
 
 		public static void SetWarningLevel (IToolLog log, WarningLevel level, int? code = null /* if null, apply to all warnings */)
 		{
-			if (!warning_levels.TryGetValue (log, out var log_warning_levels)) {
-				log_warning_levels = new Dictionary<int, WarningLevel> ();
-				warning_levels.Add (log, log_warning_levels);
-			}
+			var log_warning_levels = log.WarningLevels ??= new Dictionary<int, WarningLevel> ();
 			if (code.HasValue) {
 				log_warning_levels [code.Value] = level;
 			} else {

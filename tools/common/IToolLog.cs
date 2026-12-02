@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 #if BGENERATOR
 using ProductException = BindingException;
 #endif
@@ -6,9 +8,22 @@ using Xamarin.Utils;
 
 namespace Xamarin.Bundler;
 
+#if !BGENERATOR
+public sealed class MSBuildWarningConfiguration {
+	public HashSet<int> NoWarn = new ();
+	public HashSet<int> WarningsAsErrors = new ();
+	public HashSet<int> WarningsNotAsErrors = new ();
+	public bool TreatWarningsAsErrors;
+}
+#endif
+
 public interface IToolLog {
 	int Verbosity { get; }
 	ApplePlatform Platform { get; }
+#if !BGENERATOR
+	Dictionary<int, ErrorHelper.WarningLevel>? WarningLevels { get; set; }
+	MSBuildWarningConfiguration? MSBuildWarnings { get; set; }
+#endif
 	void Log (string message);
 	void LogError (string message);
 	// Log an error we raise ourselves (through an exception)
@@ -63,6 +78,11 @@ public class ConsoleLog : IToolLog {
 	public int Verbosity { get => verbosity; }
 
 	public ApplePlatform Platform => diagnosticContext?.Platform ?? ApplePlatform.None;
+
+#if !BGENERATOR
+	public Dictionary<int, ErrorHelper.WarningLevel>? WarningLevels { get; set; }
+	public MSBuildWarningConfiguration? MSBuildWarnings { get; set; }
+#endif
 
 	public void Log (string message)
 	{

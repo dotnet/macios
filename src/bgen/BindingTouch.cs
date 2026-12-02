@@ -474,6 +474,9 @@ public class BindingTouch : IDisposable, IToolLog {
 	}
 
 #if MSBUILD_TASKS
+	Dictionary<int, Xamarin.Bundler.ErrorHelper.WarningLevel>? IToolLog.WarningLevels { get; set; }
+	Xamarin.Bundler.MSBuildWarningConfiguration? IToolLog.MSBuildWarnings { get; set; }
+
 	public void LogError (Xamarin.Bundler.ProductException exception)
 	{
 		log.LogError (exception);

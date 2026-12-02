@@ -399,6 +399,9 @@ namespace Xamarin.MacDev.Tasks {
 		#endregion
 
 		#region Xamarin.Bundler.IToolLog
+		Dictionary<int, Xamarin.Bundler.ErrorHelper.WarningLevel>? IToolLog.WarningLevels { get; set; }
+		MSBuildWarningConfiguration? IToolLog.MSBuildWarnings { get; set; }
+
 		void IToolLog.Log (string message)
 		{
 			((ICustomLogger) this).LogInfo (message);

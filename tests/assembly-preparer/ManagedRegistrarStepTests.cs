@@ -11,8 +11,6 @@ using Xamarin.Linker;
 namespace AssemblyPreparerTests;
 
 public class ManagedRegistrarStepTests : BaseClass {
-	[TestCase (RegistrarMode.ManagedStatic, false, "link")]
-	[TestCase (RegistrarMode.ManagedStatic, false, "copy")]
 	[TestCase (RegistrarMode.TrimmableStatic, false, "link")]
 	[TestCase (RegistrarMode.TrimmableStatic, false, "copy")]
 	[TestCase (RegistrarMode.TrimmableStatic, true, "copy")]

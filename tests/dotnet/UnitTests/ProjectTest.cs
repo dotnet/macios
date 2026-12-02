@@ -4638,6 +4638,8 @@ namespace Xamarin.Tests {
 			var testNativeOnlyConstructor = defines == "USE_SWIFT_WIDGETKIT" && (platform == ApplePlatform.MacOSX || publishAot);
 			if (testNativeOnlyConstructor) {
 				properties ["AdditionalDefineConstants"] += ";NATIVE_ONLY_CONSTRUCTOR";
+				properties ["ExcludeNUnitLiteReference"] = "true";
+				properties ["ExcludeTouchUnitReference"] = "true";
 				properties ["HotReloadCompatibleBuild"] = "false";
 				properties ["MonoBundlingExtraArgs"] = "--skip-marking-nsobjects-in-user-assemblies";
 				properties ["Registrar"] = "trimmable-static";

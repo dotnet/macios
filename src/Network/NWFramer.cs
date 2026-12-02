@@ -69,7 +69,7 @@ namespace Network {
 		{
 			var del = BlockLiteral.GetTarget<Action<NWFramer>> (block);
 			if (del is not null) {
-				var nwFramer = new NWFramer (framer, owns: true);
+				var nwFramer = new NWFramer (framer, owns: false);
 				del (nwFramer);
 			}
 		}
@@ -98,7 +98,7 @@ namespace Network {
 		{
 			var del = BlockLiteral.GetTarget<Action<NWFramer>> (block);
 			if (del is not null) {
-				var nwFramer = new NWFramer (framer, owns: true);
+				var nwFramer = new NWFramer (framer, owns: false);
 				del (nwFramer);
 			}
 			// Report the stop as complete when the Action callback returns.
@@ -129,7 +129,7 @@ namespace Network {
 		{
 			var del = BlockLiteral.GetTarget<Action<NWFramer, NWFramerMessage?, nuint, bool>> (block);
 			if (del is not null) {
-				var nwFramer = new NWFramer (framer, owns: true);
+				var nwFramer = new NWFramer (framer, owns: false);
 				var nwProtocolMetadata = message == IntPtr.Zero ? null : new NWFramerMessage (message, owns: false);
 				del (nwFramer, nwProtocolMetadata, message_length, is_complete != 0);
 			}
@@ -159,7 +159,7 @@ namespace Network {
 		{
 			var del = BlockLiteral.GetTarget<NWFramerInputDelegate> (block);
 			if (del is not null) {
-				var nwFramer = new NWFramer (framer, owns: true);
+				var nwFramer = new NWFramer (framer, owns: false);
 				return del (nwFramer);
 			}
 			return 0;
@@ -189,7 +189,7 @@ namespace Network {
 		{
 			var del = BlockLiteral.GetTarget<Action<NWFramer>> (block);
 			if (del is not null) {
-				var nwFramer = new NWFramer (framer, owns: true);
+				var nwFramer = new NWFramer (framer, owns: false);
 				del (nwFramer);
 			}
 		}

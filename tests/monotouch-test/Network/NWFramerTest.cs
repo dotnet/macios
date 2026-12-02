@@ -115,6 +115,8 @@ namespace MonoTouchFixtures.Network {
 				framer.OutputHandler = (outputFramer, message, length, isComplete) => {
 					output.TrySetResult ((message, length, isComplete));
 				};
+				// The framer is borrowed, so disposing our wrapper must not release the native framer.
+				framer.Dispose ();
 				return NWFramerStartResult.Ready;
 			});
 			using var options = NWFramer.CreateOptions<NWProtocolOptions> (definition);

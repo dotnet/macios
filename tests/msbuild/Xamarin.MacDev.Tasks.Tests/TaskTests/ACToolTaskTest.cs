@@ -133,9 +133,10 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (client.XSLaunchImageAssets, Is.EqualTo (launchExists ? "" : "Resources/Images.xcassets/Launch.launchimage"), "Launch image input");
 		}
 
-		ValidateAssetCatalogPaths CreateValidationTask (string projectDir, params string [] imageAssets)
+		ACTool CreateValidationTask (string projectDir, params string [] imageAssets)
 		{
-			var task = CreateTask<ValidateAssetCatalogPaths> ();
+			var task = CreateTask<ACTool> ();
+			task.ValidateOnly = true;
 			task.ProjectDir = projectDir;
 			task.ImageAssets = imageAssets.Select (v => {
 				var parts = v.Split ('|');
@@ -157,10 +158,16 @@ namespace Xamarin.MacDev.Tasks {
 				eventSource.WarningRaised += (sender, e) => Warnings.Add (e);
 				eventSource.ErrorRaised += (sender, e) => Errors.Add (e);
 				eventSource.TaskStarted += (sender, e) => {
-					if (e.TaskName == "ACTool")
+					if (e.TaskName == "ACTool" && e.BuildEventContext?.TargetId != validationTargetId)
 						CompileCount++;
 				};
+				eventSource.TargetStarted += (sender, e) => {
+					if (e.TargetName == "_ValidateAssetCatalogPaths")
+						validationTargetId = e.BuildEventContext?.TargetId ?? -1;
+				};
 			}
+
+			int validationTargetId = -1;
 		}
 
 		ProjectRootElement CreateAssetProject (string projectDir)

@@ -153,13 +153,14 @@ public static class ReflectionExtensions {
 		var properties = new List<PropertyInfo> (type.GetProperties (flags));
 
 		var propertyNames = new HashSet<string> (properties.Select (p => p.Name));
+		propertyNames.UnionWith (type.GetInterfaces ().Where (p => !p.IsUnavailable (generator)).SelectMany (p => p.GetProperties (flags)).Select (p => p.Name));
 		var declarations = new Dictionary<string, PropertyInfo> ();
 		foreach (var property in properties)
 			declarations.TryAdd (property.Name, property);
 		for (var parent = GetBaseType (type, generator); parent != generator.TypeCache.System_Object; parent = GetBaseType (parent, generator)) {
 			if (parent.IsUnavailable (generator))
 				continue;
-			foreach (var property in parent.GetProperties (flags).Concat (parent.GetInterfaces ().Where (p => !p.IsUnavailable (generator)).SelectMany (p => p.GetProperties (flags)))) {
+			foreach (var property in parent.GetProperties (flags).Concat (parent.GetInterfaces ().Where (p => !p.IsUnavailable (generator)).SelectMany (p => p.GetProperties (flags)).OrderByDescending (p => p.CanRead && p.CanWrite))) {
 				if (!declarations.TryGetValue (property.Name, out var nearest)) {
 					nearest = property;
 					declarations.Add (property.Name, property);
@@ -220,6 +221,7 @@ public static class ReflectionExtensions {
 	public static List<MethodInfo> GatherMethods (this Type type, BindingFlags flags, Generator generator)
 	{
 		var methods = new List<MethodInfo> (type.GetMethods (flags));
+		var protocolMethods = type.GetInterfaces ().Where (p => !p.IsUnavailable (generator)).SelectMany (p => p.GetMethods (flags)).ToArray ();
 		var declarations = new List<MethodInfo> ();
 
 		for (var parent = GetBaseType (type, generator); parent != generator.TypeCache.System_Object; parent = GetBaseType (parent, generator)) {
@@ -229,6 +231,8 @@ public static class ReflectionExtensions {
 		}
 		foreach (var method in declarations) {
 			if (!generator.AttributeManager.HasAttribute<PropagateToSubclassesAttribute> (method))
+				continue;
+			if (protocolMethods.Any (m => m.Name == method.Name && m.GetParameters ().Select (p => p.ParameterType).SequenceEqual (method.GetParameters ().Select (p => p.ParameterType))))
 				continue;
 			var nearest = methods.Concat (declarations).First (m => m.Name == method.Name && m.GetParameters ().Select (p => p.ParameterType).SequenceEqual (method.GetParameters ().Select (p => p.ParameterType)));
 			if (!methods.Contains (nearest))

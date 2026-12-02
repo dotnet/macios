@@ -72,6 +72,18 @@ namespace GeneratorTests {
 				.Select (i => ((MethodReference) i.Operand).DeclaringType.FullName);
 			Assert.That (modelCalls, Is.EqualTo (new [] { modelChild.FullName }), "Model wrapper uses the subclass property");
 
+			foreach (var name in new [] { "ProtocolOverride", "ProtocolOverrideChild" }) {
+				var type = bgen.ApiAssembly.MainModule.GetType ("Propagation", name);
+				var property = type.Properties.Single (p => p.Name == "Value");
+				Assert.That (property.SetMethod, Is.Not.Null, $"{name}.Value preserves the protocol setter");
+				Assert.That ((string) property.GetMethod.CustomAttributes.Single (a => a.AttributeType.Name == "ExportAttribute").ConstructorArguments [0].Value,
+					Is.EqualTo ("protocolValue"), $"{name}.Value selector");
+				var method = type.Methods.Single (m => m.Name == "SupportsValue" && m.Parameters [0].ParameterType.MetadataType == MetadataType.Int32);
+				Assert.That ((string) method.CustomAttributes.Single (a => a.AttributeType.Name == "ExportAttribute").ConstructorArguments [0].Value,
+					Is.EqualTo ("protocolSupportsValue:"), $"{name}.SupportsValue selector");
+				Assert.That (type.Methods.Count (m => m.Name == "SupportsValue"), Is.EqualTo (2), $"{name}.SupportsValue overloads");
+			}
+
 			foreach (var name in new [] { "ProtocolBase", "ProtocolChild", "ProtocolGrandchild", "ProtocolRedeclared", "ProtocolRedeclaredChild" }) {
 				var type = bgen.ApiAssembly.MainModule.GetType ("Propagation", name);
 				var specialized = name == "ProtocolRedeclared" || name == "ProtocolRedeclaredChild";

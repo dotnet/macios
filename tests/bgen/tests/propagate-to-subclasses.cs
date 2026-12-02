@@ -148,4 +148,30 @@ namespace Propagation {
 	[BaseType (typeof (ProtocolRedeclared))]
 	interface ProtocolRedeclaredChild {
 	}
+
+	[Protocol]
+	interface ValueProtocol {
+		[Static]
+		[Export ("protocolValue")]
+		int Value { get; }
+
+		[Static]
+		[Export ("protocolSupportsValue:")]
+		bool SupportsValue (int value);
+	}
+
+	[Protocol]
+	interface WritableValueProtocol {
+		[Static]
+		[Export ("protocolValue")]
+		int Value { get; set; }
+	}
+
+	[BaseType (typeof (Base))]
+	interface ProtocolOverride : ValueProtocol, WritableValueProtocol {
+	}
+
+	[BaseType (typeof (ProtocolOverride))]
+	interface ProtocolOverrideChild {
+	}
 }

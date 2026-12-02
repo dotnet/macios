@@ -90,7 +90,7 @@ namespace Xamarin.MacDev.Tasks {
 		public static void LogError (this TaskLoggingHelper log, int errorCode, string? fileName, int lineNumber, int columnNumber, int endLineNumber, int endColumnNumber, string message, params object? [] args)
 		{
 #pragma warning disable RS0030 // This helper supplies the SDK diagnostic code to MSBuild.
-			log.LogError (null, $"{ErrorPrefix}{errorCode:D4}", null, fileName ?? "MSBuild", lineNumber, columnNumber, endLineNumber, endColumnNumber, message, args);
+			log.LogError (null, $"{ErrorPrefix}{errorCode:D4}", null, fileName, lineNumber, columnNumber, endLineNumber, endColumnNumber, message, args);
 #pragma warning restore RS0030
 		}
 
@@ -114,7 +114,7 @@ namespace Xamarin.MacDev.Tasks {
 		public static void LogWarning (this TaskLoggingHelper log, int errorCode, string? fileName, int lineNumber, string message, params object? [] args)
 		{
 #pragma warning disable RS0030 // This helper supplies the SDK diagnostic code to MSBuild.
-			log.LogWarning (null, $"{ErrorPrefix}{errorCode:D4}", null, fileName ?? "MSBuild", lineNumber, 0, 0, 0, message, args);
+			log.LogWarning (null, $"{ErrorPrefix}{errorCode:D4}", null, fileName, lineNumber, 0, 0, 0, message, args);
 #pragma warning restore RS0030
 		}
 

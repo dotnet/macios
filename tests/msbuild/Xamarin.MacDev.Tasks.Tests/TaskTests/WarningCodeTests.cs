@@ -30,10 +30,30 @@ namespace Xamarin.MacDev.Tasks {
 			for (var i = 0; i < 2; i++) {
 				var warning = Engine.Logger.WarningsEvents [i];
 				Assert.That (warning.Code, Is.EqualTo (expectedCode), "Code");
-				Assert.That (warning.File, Is.EqualTo (file ?? "MSBuild"), "File");
+				Assert.That (warning.File, Is.EqualTo (file ?? Engine.ProjectFileOfTaskNode), "File");
 				Assert.That (warning.LineNumber, Is.EqualTo (i == 0 ? 0 : line), "Line");
 				Assert.That (warning.Message, Is.EqualTo (string.Format (MSBStrings.E0179, "TestTask")), "Message");
 			}
+		}
+
+		[Test]
+		public void InvocationLocation ()
+		{
+			Engine.ProjectFileOfTaskNode = "Imported.targets";
+			Engine.LineNumberOfTaskNode = 42;
+			Engine.ColumnNumberOfTaskNode = 7;
+			var task = CreateTask<CompileAppManifest> ();
+			task.Log.LogWarning (179, null, MSBStrings.E0179, "TestTask"); // There is no available connection to the Mac. Task '{0}' will not be executed
+			task.Log.LogError (179, null, MSBStrings.E0179, "TestTask"); // There is no available connection to the Mac. Task '{0}' will not be executed
+
+			var warning = Engine.Logger.WarningsEvents.Single ();
+			Assert.That (warning.File, Is.EqualTo ("Imported.targets"), "Warning file");
+			Assert.That (warning.LineNumber, Is.EqualTo (42), "Warning line");
+			Assert.That (warning.ColumnNumber, Is.EqualTo (7), "Warning column");
+			var error = Engine.Logger.ErrorEvents.Single ();
+			Assert.That (error.File, Is.EqualTo ("Imported.targets"), "Error file");
+			Assert.That (error.LineNumber, Is.EqualTo (42), "Error line");
+			Assert.That (error.ColumnNumber, Is.EqualTo (7), "Error column");
 		}
 
 		[Test]
@@ -173,7 +193,7 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (Engine.Logger.WarningsEvents.Count, Is.EqualTo (1), "Warning count");
 			var warning = Engine.Logger.WarningsEvents [0];
 			Assert.That (warning.Code, Is.EqualTo ("MT0106"), "Code");
-			Assert.That (warning.File, Is.EqualTo (file ?? "MSBuild"), "File");
+			Assert.That (warning.File, Is.EqualTo (file ?? Engine.ProjectFileOfTaskNode), "File");
 			Assert.That (warning.Message, Is.EqualTo (string.Format (MSBStrings.W0106, "CFBundleIdentifier")), "Message");
 		}
 
@@ -263,6 +283,11 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (exitCode, Is.EqualTo (0), output);
 			Assert.That (output, Does.Contain ("warning MT7263"), "Warning code");
 			Assert.That (output, Does.Contain (MSBStrings.W7263), "Warning message");
+			var document = XDocument.Load (project, LoadOptions.SetLineInfo);
+			var invocation = document.Descendants (ns + "MacDevMessage").Single ();
+			var location = (System.Xml.IXmlLineInfo) invocation;
+			// MSBuild points to '<', while LINQ to XML points to the element name.
+			Assert.That (output, Does.Contain ($"{project}({location.LineNumber},{location.LinePosition - 1}): warning MT7263"), "Invocation location");
 		}
 	}
 }

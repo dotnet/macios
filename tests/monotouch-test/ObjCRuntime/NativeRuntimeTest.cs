@@ -92,7 +92,7 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			Assert.That (x_test_error_description (error, buffer, (nuint) buffer.Capacity), Is.EqualTo (16), "Preserved errno");
 			Assert.That (buffer.ToString (), Is.Not.Empty, "Description");
 			if (error != 2)
-				Assert.That (buffer.ToString (), Does.Contain (error.ToString (System.Globalization.CultureInfo.InvariantCulture)), "Numeric fallback");
+				Assert.That (buffer.ToString (), Does.Contain (error.ToString (global::System.Globalization.CultureInfo.InvariantCulture)), "Numeric fallback");
 		}
 
 		[DllImport ("__Internal")]
@@ -107,6 +107,22 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			var exception_gchandle = IntPtr.Zero;
 			Assert.That (xamarin_objc_type_size (encoding, ref exception_gchandle), Is.EqualTo ((nuint) (pointerCount * IntPtr.Size)), encoding);
 			Assert.That (exception_gchandle, Is.EqualTo (IntPtr.Zero), "Exception");
+		}
+
+		[TestCase ("[i]")]
+		[TestCase ("[18446744073709551616i]")]
+		[TestCase ("[18446744073709551615i]")]
+		[TestCase ("[2[i]]")]
+		public void InvalidArrayTypeSize (string encoding)
+		{
+			var exception_gchandle = IntPtr.Zero;
+			try {
+				Assert.That (xamarin_objc_type_size (encoding, ref exception_gchandle), Is.EqualTo ((nuint) 0), "Size");
+				Assert.That (exception_gchandle, Is.Not.EqualTo (IntPtr.Zero), "Exception");
+			} finally {
+				if (exception_gchandle != IntPtr.Zero)
+					GCHandle.FromIntPtr (exception_gchandle).Free ();
+			}
 		}
 
 		// bool xamarin_collapse_struct_name (const char *type, char struct_name[], int max_char, GCHandle *exception_gchandle)

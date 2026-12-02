@@ -55,7 +55,14 @@ namespace GeneratorTests {
 				.Where (v => v.AttributeType.FullName == "Foundation.ProtocolMemberAttribute")
 				.Select (v => v.Properties.Single (p => p.Name == "Name").Argument.Value)
 				.ToArray ();
-			Assert.That (protocolMembers, Is.EquivalentTo (new [] { "Value", "OptionalValue", "WeakDelegate", "WeakAttributes", "Compute", "ComputeWithWrap" }), "Native protocol metadata");
+			Assert.That (protocolMembers, Is.EquivalentTo (new [] { "Value", "OptionalValue", "WeakDelegate", "WeakAttributes", "ExportedAlias", "OptionalExportedAlias", "Compute", "ComputeWithWrap" }), "Native protocol metadata");
+			foreach (var name in new [] { "ExportedAlias", "OptionalExportedAlias" }) {
+				var property = protocol.Properties.Single (v => v.Name == name);
+				var marker = name == "ExportedAlias" ? "Foundation.RequiredMemberAttribute" : "Foundation.OptionalMemberAttribute";
+				Assert.That (property.CustomAttributes.Select (v => v.AttributeType.FullName), Does.Contain (marker), property.FullName);
+				Assert.That (property.GetMethod.CustomAttributes.Select (v => v.AttributeType.FullName), Does.Contain ("Foundation.ExportAttribute"), property.GetMethod.FullName);
+				Assert.That (property.SetMethod.CustomAttributes.Select (v => v.AttributeType.FullName), Does.Contain ("Foundation.ExportAttribute"), property.SetMethod.FullName);
+			}
 			var exportedWrapper = protocol.Methods.Single (v => v.Name == "ComputeWithWrap");
 			Assert.That (exportedWrapper.CustomAttributes.Select (v => v.AttributeType.FullName), Does.Contain ("Foundation.RequiredMemberAttribute").And.Contain ("Foundation.ExportAttribute"), "Exported wrappers retain their native contract");
 			Assert.That (protocol.Properties.Select (v => v.Name), Does.Contain ("Attributes"), "Dictionary wrapper");

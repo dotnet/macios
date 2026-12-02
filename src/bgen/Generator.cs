@@ -5036,7 +5036,8 @@ public partial class Generator : IMemberGatherer {
 		var list = type.GetProperties (BindingFlags.Public | BindingFlags.Instance);
 
 		foreach (var p in list) {
-			if (wrapped != IsWrapped (p))
+			var isManagedWrapper = IsWrapped (p) && GetGetterExportAttribute (p) is null && GetSetterExportAttribute (p) is null;
+			if (wrapped != isManagedWrapper)
 				continue;
 
 			var attrs = AttributeManager.GetCustomAttributes<Attribute> (p);

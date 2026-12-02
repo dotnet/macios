@@ -41,6 +41,15 @@ namespace ProtocolWrap {
 		[Wrap ("Value")]
 		nint Alias { get; set; }
 
+		[Abstract]
+		[Export ("exportedAlias")]
+		[Wrap ("Value")]
+		nint ExportedAlias { get; set; }
+
+		[Export ("optionalExportedAlias")]
+		[Wrap ("Value")]
+		nint OptionalExportedAlias { get; set; }
+
 		int ConvertedValue {
 			[Wrap ("(int) Value")]
 			get;

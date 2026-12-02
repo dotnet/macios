@@ -36,16 +36,22 @@ namespace GeneratorTests {
 			var source = ReadResources (XDocument.Load (Path.Combine (Configuration.SourceRoot, "src", "Resources.resx")));
 			var entries = ReadResources (FilterLocalizedResources (XDocument.Load (Path.Combine (Configuration.SourceRoot, "src", "TranslatedAssemblies", $"Resources.{language}.resx"))));
 			foreach (var platform in Configuration.GetIncludedPlatforms ()) {
-				var satellite = Path.Combine (Configuration.GetSdkRoot (platform), "lib", "bgen", language, "bgen.resources.dll");
-				Assert.That (satellite, Does.Exist, $"Installed satellite: {platform}: {language}");
-				using var assembly = AssemblyDefinition.ReadAssembly (satellite);
-				var resource = assembly.MainModule.Resources.OfType<EmbeddedResource> ().Single (v => v.Name == $"bgen.Resources.{language}.resources");
-				using var stream = resource.GetResourceStream ();
-				using var reader = new ResourceReader (stream);
-				var installedEntries = reader.Cast<DictionaryEntry> ().ToDictionary (v => (string) v.Key, v => (string?) v.Value);
-				Assert.That (installedEntries.Keys, Is.EquivalentTo (entries.Keys), $"Installed resource keys: {platform}: {language}");
-				foreach (var entry in entries)
-					Assert.That (installedEntries [entry.Key], Is.EqualTo (entry.Value), $"Installed resource: {platform}: {language}: {entry.Key}");
+				var sdkRoot = Configuration.GetSdkRoot (platform);
+				foreach (var satellite in new [] {
+					Path.Combine (sdkRoot, "lib", "bgen", language, "bgen.resources.dll"),
+					Path.Combine (sdkRoot, "msbuild", "netstandard2.0", language, "Xamarin.MacDev.Tasks.resources.dll"),
+					Path.Combine (sdkRoot, "msbuild", Configuration.DotNetTfm, language, "Xamarin.MacDev.Tasks.resources.dll"),
+				}) {
+					Assert.That (satellite, Does.Exist, "Installed satellite");
+					using var assembly = AssemblyDefinition.ReadAssembly (satellite);
+					var resource = assembly.MainModule.Resources.OfType<EmbeddedResource> ().Single (v => v.Name == $"bgen.Resources.{language}.resources");
+					using var stream = resource.GetResourceStream ();
+					using var reader = new ResourceReader (stream);
+					var installedEntries = reader.Cast<DictionaryEntry> ().ToDictionary (v => (string) v.Key, v => (string?) v.Value);
+					Assert.That (installedEntries.Keys, Is.EquivalentTo (entries.Keys), $"Installed resource keys: {satellite}");
+					foreach (var entry in entries)
+						Assert.That (installedEntries [entry.Key], Is.EqualTo (entry.Value), $"Installed resource: {satellite}: {entry.Key}");
+				}
 			}
 
 			using var resources = manager.GetResourceSet (CultureInfo.GetCultureInfo (language), true, false)

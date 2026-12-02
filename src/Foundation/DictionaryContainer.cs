@@ -452,11 +452,17 @@ namespace Foundation {
 			where TKey : class, INativeObject
 			where TValue : class, INativeObject
 		{
+			if (!TryGetNativeValue (key, out var handle))
+				return null;
+			var existing = Runtime.TryGetNSObject (handle);
+			if (existing is null)
+				return Runtime.GetINativeObject<NSDictionary<TKey, TValue>> (handle, false);
+			if (existing is NSDictionary<TKey, TValue> typedDictionary)
+				return typedDictionary;
+
 			var dictionary = GetNSDictionary (key);
 			if (dictionary is null)
 				return null;
-			if (dictionary is NSDictionary<TKey, TValue> typedDictionary)
-				return typedDictionary;
 
 			using var pool = new NSAutoreleasePool ();
 			var keys = dictionary._AllKeys ();

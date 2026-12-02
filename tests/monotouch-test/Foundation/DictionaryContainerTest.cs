@@ -29,6 +29,10 @@ namespace MonoTouchFixtures.Foundation {
 		{
 		}
 
+		public DictionaryContainerPoker (NSDictionary dictionary) : base (dictionary)
+		{
+		}
+
 
 		public void SetArrayValue_ (NSString key, NSNumber [] values)
 		{
@@ -181,6 +185,25 @@ namespace MonoTouchFixtures.Foundation {
 			using var numberKey = new NSString ("number");
 			using var nested = result [nestedKey];
 			Assert.That (nested [numberKey].Int32Value, Is.EqualTo (42), "Nested value");
+		}
+
+		[TestCase (NSJsonReadingOptions.MutableContainers)]
+		[TestCase ((NSJsonReadingOptions) 0)]
+		public void GetGenericDictionary_Unwrapped (NSJsonReadingOptions options)
+		{
+			using var json = NSData.FromString ("{\"key\":{\"number\":42}}");
+			using var dictionary = (NSDictionary) NSJsonSerialization.Deserialize (json, options, out var error);
+			using (error)
+				Assert.That (error, Is.Null, "JSON error");
+			var dc = new DictionaryContainerPoker (dictionary);
+			Assert.That (CoreFoundation.CFDictionary.TryGetValue (dictionary.Handle, key.Handle, out var handle), Is.True, "Native dictionary");
+			Assert.That (Runtime.TryGetNSObject (handle), Is.Null, "Initially unwrapped");
+
+			using var result = dc.GetNSDictionary_<NSString, NSNumber> (key);
+			Assert.That ((IntPtr) result.Handle, Is.EqualTo (handle), "Original native dictionary");
+			Assert.That (dc.GetNSDictionary_<NSString, NSNumber> (key), Is.SameAs (result), "Reused wrapper");
+			using var numberKey = new NSString ("number");
+			Assert.That (result [numberKey].Int32Value, Is.EqualTo (42), "Value");
 		}
 
 		[Test]

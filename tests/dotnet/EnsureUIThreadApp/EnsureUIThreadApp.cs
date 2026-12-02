@@ -6,7 +6,7 @@ using System;
 using Foundation;
 using ObjCRuntime;
 
-#if TEST_EVENT_DELEGATE_OPT_OUT
+#if TEST_EVENT_DELEGATE_OPT_OUT || TEST_EVENT_DELEGATE_SWITCH
 #if __MACOS__
 using Application = AppKit.NSApplication;
 #else
@@ -25,7 +25,12 @@ namespace EnsureUIThreadApp {
 	public class Program {
 		static int Main (string [] args)
 		{
-#if TEST_EVENT_DELEGATE_OPT_OUT
+#if TEST_EVENT_DELEGATE_SWITCH
+			if (Application.CheckForEventAndDelegateMismatches)
+				throw new InvalidOperationException ("Mismatch checks were not disabled by the runtime configuration.");
+			Console.WriteLine (Environment.GetEnvironmentVariable ("MAGIC_WORD"));
+			return 0;
+#elif TEST_EVENT_DELEGATE_OPT_OUT
 			if (!Application.CheckForEventAndDelegateMismatches)
 				throw new InvalidOperationException ("Mismatch checks were not enabled during runtime startup.");
 			Application.CheckForEventAndDelegateMismatches = false;

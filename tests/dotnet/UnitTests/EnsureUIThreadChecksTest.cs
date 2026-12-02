@@ -12,6 +12,30 @@ using Mono.Cecil.Cil;
 namespace Xamarin.Tests {
 	[TestFixture]
 	public class EnsureUIThreadChecksTest : TestBaseClass {
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", "Debug", "false")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", "Release", null)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "Debug", "false")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "Release", null)]
+		public void UntrimmedMismatchChecksDisabled (ApplePlatform platform, string runtimeIdentifiers, string configuration, string? enabled)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var projectPath = GetProjectPath ("EnsureUIThreadApp", runtimeIdentifiers: runtimeIdentifiers, platform: platform, out var appPath, configuration: configuration);
+			Clean (projectPath);
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["Configuration"] = configuration;
+			properties ["MtouchLink"] = "None";
+			properties ["LinkMode"] = "None";
+			properties ["TestEventDelegateSwitch"] = "true";
+			if (enabled is not null)
+				properties ["CheckForEventAndDelegateMismatches"] = enabled;
+			var rv = DotNet.AssertBuild (projectPath, properties);
+			AssertTargetNotExecuted (BinLog.GetAllTargets (rv.BinLogPath), "ILLink", "The untrimmed runtime-switch test must not execute the trimmer.");
+
+			ExecuteWithMagicWordAndAssert (platform, runtimeIdentifiers, GetNativeExecutable (platform, appPath));
+		}
+
 		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64")]
 		public void RuntimeOptOutBeforeMain (ApplePlatform platform, string runtimeIdentifiers)

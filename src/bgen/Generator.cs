@@ -3023,7 +3023,8 @@ public partial class Generator : IMemberGatherer {
 	bool AlwaysReturnsNewInstance (MethodInfo mi, MemberInformation? minfo)
 	{
 		var alwaysReturnNewInstance = AttributeManager.HasAttribute<AlwaysReturnNewInstanceAttribute> (mi.ReturnParameter)
-			|| AttributeManager.HasAttribute<AlwaysReturnNewInstanceAttribute> (GetProperty (mi, getter: true, setter: false));
+			|| (mi.IsSpecialName && mi.Name.StartsWith ("get_", StringComparison.Ordinal)
+				&& AttributeManager.HasAttribute<AlwaysReturnNewInstanceAttribute> (minfo?.Property ?? GetProperty (mi, getter: true, setter: false)));
 		if (alwaysReturnNewInstance && (!TypeManager.IsWrappedType (mi.ReturnType) || IsProtocolInterface (mi.ReturnType)
 			|| AttributeManager.HasAttribute<AbstractAttribute> (mi.ReturnType)
 			|| TypeManager.IsDictionaryContainerType (mi.ReturnType) || minfo?.is_bindAs == true))

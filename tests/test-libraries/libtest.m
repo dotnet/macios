@@ -702,9 +702,9 @@ static UltimateMachine *shared;
 	};
 }
 
--(NSArray * (^)(NSArray *, NSObject * (^)(NSObject *))) nestedCallback
+-(NSArray<NSObject *> * (^)(NSArray<NSObject *> *, NSObject * (^)(NSObject *))) nestedCallback
 {
-	return ^NSArray * (NSArray *values, NSObject * (^transform) (NSObject *)) {
+	return ^NSArray<NSObject *> * (NSArray<NSObject *> *values, NSObject * (^transform) (NSObject *)) {
 		return [NSArray arrayWithObject:transform ([values objectAtIndex:0])];
 	};
 }

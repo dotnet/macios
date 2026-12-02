@@ -159,7 +159,7 @@ public static class ReflectionExtensions {
 		for (var parent = GetBaseType (type, generator); parent != generator.TypeCache.System_Object; parent = GetBaseType (parent, generator)) {
 			if (parent.IsUnavailable (generator))
 				continue;
-			foreach (var property in parent.GetProperties (flags)) {
+			foreach (var property in parent.GetProperties (flags).Concat (parent.GetInterfaces ().Where (p => !p.IsUnavailable (generator)).SelectMany (p => p.GetProperties (flags)))) {
 				if (!declarations.TryGetValue (property.Name, out var nearest)) {
 					nearest = property;
 					declarations.Add (property.Name, property);
@@ -225,7 +225,7 @@ public static class ReflectionExtensions {
 		for (var parent = GetBaseType (type, generator); parent != generator.TypeCache.System_Object; parent = GetBaseType (parent, generator)) {
 			if (parent.IsUnavailable (generator))
 				continue;
-			declarations.AddRange (parent.GetMethods (flags).Where (m => !m.IsSpecialName));
+			declarations.AddRange (parent.GetMethods (flags).Concat (parent.GetInterfaces ().Where (p => !p.IsUnavailable (generator)).SelectMany (p => p.GetMethods (flags))).Where (m => !m.IsSpecialName));
 		}
 		foreach (var method in declarations) {
 			if (!generator.AttributeManager.HasAttribute<PropagateToSubclassesAttribute> (method))

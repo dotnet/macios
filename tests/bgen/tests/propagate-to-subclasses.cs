@@ -101,4 +101,51 @@ namespace Propagation {
 	[BaseType (typeof (ModelBase))]
 	interface ModelChild {
 	}
+
+	[Protocol]
+	interface StaticProtocol {
+		[PropagateToSubclasses]
+		[Static]
+		[Export ("protocolValue")]
+		int ProtocolValue { get; }
+
+		[PropagateToSubclasses]
+		[Static]
+		[Export ("supportsProtocolValue:")]
+		bool SupportsProtocolValue (int value);
+
+		[PropagateToSubclasses]
+		[Static]
+		[Export ("supportsProtocolString:")]
+		bool SupportsProtocolValue (string value);
+	}
+
+	[BaseType (typeof (NSObject))]
+	interface ProtocolBase : StaticProtocol {
+	}
+
+	[BaseType (typeof (ProtocolBase))]
+	interface ProtocolChild {
+	}
+
+	[BaseType (typeof (ProtocolChild))]
+	interface ProtocolGrandchild {
+	}
+
+	[BaseType (typeof (ProtocolBase))]
+	interface ProtocolRedeclared {
+		[New]
+		[Static]
+		[Export ("specializedProtocolValue")]
+		long ProtocolValue { get; }
+
+		[New]
+		[Static]
+		[Export ("supportsSpecializedProtocolValue:")]
+		bool SupportsProtocolValue (int value);
+	}
+
+	[BaseType (typeof (ProtocolRedeclared))]
+	interface ProtocolRedeclaredChild {
+	}
 }

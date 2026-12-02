@@ -57,6 +57,36 @@ namespace Cecil.Tests {
 			Helper.AssertFailures (failures, knownFailuresTypeNamesDifferingOnlyByCase, nameof (knownFailuresTypeNamesDifferingOnlyByCase), "Type full names must not differ only by case across platforms");
 		}
 
+		[TestCaseSource (typeof (Helper), nameof (Helper.NetPlatformImplementationAssemblyDefinitions))]
+		public void Vision_StaticRevisionDispatch (AssemblyInfo info)
+		{
+			foreach (var name in new [] { "VNGeneratePersonSegmentationRequest", "VNTrackOpticalFlowRequest" }) {
+				var type = info.Assembly.MainModule.GetType ("Vision", name);
+				Assert.That (type, Is.Not.Null, name);
+				foreach (var propertyName in new [] { "CurrentRevision", "DefaultRevision", "WeakSupportedRevisions" }) {
+					var property = type.Properties.SingleOrDefault (p => p.Name == propertyName);
+					Assert.That (property, Is.Not.Null, $"{name}.{propertyName} must be declared on the subclass.");
+					if (property is null)
+						continue;
+					var getter = property.GetMethod;
+					Assert.That (getter.IsPublic && getter.IsStatic, Is.True, $"{name}.{propertyName} must be public and static.");
+					var receivers = getter.Body.Instructions
+						.Where (i => i.OpCode == OpCodes.Ldsfld && i.Operand is FieldReference f && f.Name == "class_ptr")
+						.Select (i => ((FieldReference) i.Operand).DeclaringType.FullName);
+					Assert.That (receivers, Is.EqualTo (new [] { type.FullName }), $"{name}.{propertyName} receiving class");
+				}
+				var wrapper = type.Properties.SingleOrDefault (p => p.Name == "SupportedRevisions");
+				Assert.That (wrapper, Is.Not.Null, $"{name}.SupportedRevisions must be declared on the subclass.");
+				if (wrapper is null)
+					continue;
+				Assert.That (wrapper.GetMethod.IsPublic && wrapper.GetMethod.IsStatic, Is.True, $"{name}.SupportedRevisions must be public and static.");
+				var calls = wrapper.GetMethod.Body.Instructions
+					.Where (i => i.Operand is MethodReference m && m.Name == "get_WeakSupportedRevisions")
+					.Select (i => ((MethodReference) i.Operand).DeclaringType.FullName);
+				Assert.That (calls, Is.EqualTo (new [] { type.FullName }), $"{name}.SupportedRevisions uses the subclass property");
+			}
+		}
+
 		[TestCaseSource (typeof (Helper), nameof (Helper.NetPlatformAssemblyDefinitions))]
 		public void ARConfiguration_GetSupportedVideoFormats (AssemblyInfo info)
 		{

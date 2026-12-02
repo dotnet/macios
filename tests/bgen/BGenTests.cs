@@ -71,6 +71,26 @@ namespace GeneratorTests {
 			var modelCalls = modelWrapper.Body.Instructions.Where (i => i.Operand is MethodReference m && m.Name == "get_Value")
 				.Select (i => ((MethodReference) i.Operand).DeclaringType.FullName);
 			Assert.That (modelCalls, Is.EqualTo (new [] { modelChild.FullName }), "Model wrapper uses the subclass property");
+
+			foreach (var name in new [] { "ProtocolBase", "ProtocolChild", "ProtocolGrandchild", "ProtocolRedeclared", "ProtocolRedeclaredChild" }) {
+				var type = bgen.ApiAssembly.MainModule.GetType ("Propagation", name);
+				var specialized = name == "ProtocolRedeclared" || name == "ProtocolRedeclaredChild";
+				var property = type.Properties.Single (p => p.Name == "ProtocolValue");
+				Assert.That (property.PropertyType.MetadataType, Is.EqualTo (specialized ? MetadataType.Int64 : MetadataType.Int32), $"{name}.ProtocolValue type");
+				Assert.That ((string) property.GetMethod.CustomAttributes.Single (a => a.AttributeType.Name == "ExportAttribute").ConstructorArguments [0].Value,
+					Is.EqualTo (specialized ? "specializedProtocolValue" : "protocolValue"), $"{name}.ProtocolValue selector");
+				var methods = type.Methods.Where (m => m.Name == "SupportsProtocolValue").ToArray ();
+				Assert.That (methods, Has.Length.EqualTo (2), $"{name}.SupportsProtocolValue overload count");
+				var intMethod = methods.Single (m => m.Parameters [0].ParameterType.MetadataType == MetadataType.Int32);
+				Assert.That ((string) intMethod.CustomAttributes.Single (a => a.AttributeType.Name == "ExportAttribute").ConstructorArguments [0].Value,
+					Is.EqualTo (specialized ? "supportsSpecializedProtocolValue:" : "supportsProtocolValue:"), $"{name}.SupportsProtocolValue selector");
+				foreach (var method in methods.Append (property.GetMethod)) {
+					Assert.That (method.IsStatic, Is.True, $"{name}.{method.Name} static");
+					var receivers = method.Body.Instructions.Where (i => i.OpCode == OpCodes.Ldsfld && i.Operand is FieldReference f && f.Name == "class_ptr")
+						.Select (i => ((FieldReference) i.Operand).DeclaringType.FullName);
+					Assert.That (receivers, Is.EqualTo (new [] { type.FullName }), $"{name}.{method.Name} receiving class");
+				}
+			}
 		}
 
 		[Test]

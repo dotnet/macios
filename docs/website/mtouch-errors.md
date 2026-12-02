@@ -2392,7 +2392,7 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt7044-main-infoplist-path-does-not-specify-a-uidevicefamily"></a>
 
-- [MT7044](https://learn.microsoft.com/dotnet/ios/messages/mt7044): Main Info.plist path does not specify a UIDeviceFamily.
+- [MT7044](https://learn.microsoft.com/dotnet/ios/messages/mt7044): {0} is invalid: the UIDeviceFamily key must contain a value for '{1}'.
 <a name="MT7045"></a>
 
 <a id="mt7045-unrecognized-format"></a>

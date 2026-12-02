@@ -1074,7 +1074,7 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT7041](mt7041.md): Main Info.plist path does not specify a CFBundleIdentifier.
 - [MT7042](mt7042.md): Main Info.plist path does not specify a CFBundleExecutable.
 - [MT7043](mt7043.md): Main Info.plist path does not specify a CFBundleSupportedPlatforms.
-- [MT7044](mt7044.md): Main Info.plist path does not specify a UIDeviceFamily.
+- [MT7044](mt7044.md): {0} is invalid: the UIDeviceFamily key must contain a value for '{1}'.
 - [MT7045](mt7045.md): Unrecognized Format: *.
 - [MT7046](mt7046.md): Add: Entry, *, Incorrectly Specified.
 - [MT7047](mt7047.md): Add: Entry, *, Contains Invalid Array Index.

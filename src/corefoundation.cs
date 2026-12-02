@@ -282,20 +282,30 @@ namespace CoreFoundation {
 		StripDiacritics,
 	}
 
+	/// <summary>Enumerates the levels of a log message.</summary>
 	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	public enum OSLogLevel : byte {
 		// These values must match the os_log_type_t enum in <os/log.h>.
+		/// <summary>The default level.</summary>
 		Default = 0x00,
+		/// <summary>An informational message.</summary>
 		Info = 0x01,
+		/// <summary>A debugging message.</summary>
 		Debug = 0x02,
+		/// <summary>An error.</summary>
 		Error = 0x10,
+		/// <summary>A fault.</summary>
 		Fault = 0x11,
 	}
 
+	/// <summary>Enumerates the byte orders.</summary>
 	[Native]
 	public enum CFByteOrder : long {
+		/// <summary>The byte order is unknown.</summary>
 		Unknown,
+		/// <summary>Little-endian byte order.</summary>
 		LittleEndian,
+		/// <summary>Big-endian byte order.</summary>
 		BigEndian,
 	}
 

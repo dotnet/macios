@@ -822,13 +822,18 @@ namespace PhotosUI {
 		void PresentLimitedLibraryPicker (UIViewController controller, Action<string []> completionHandler);
 	}
 
+	/// <summary>Enumerates the selection behaviors of a photo picker.</summary>
 	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PHPickerConfigurationSelection : long {
+		/// <summary>The default selection behavior.</summary>
 		Default = 0,
+		/// <summary>Selected items are numbered in the order they were selected.</summary>
 		Ordered = 1,
+		/// <summary>Selections are delivered as the user makes them.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0)]
 		Continuous = 2,
+		/// <summary>Selections are delivered as the user makes them, and selected items are numbered in order.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0)]
 		ContinuousAndOrdered = 3,
 	}

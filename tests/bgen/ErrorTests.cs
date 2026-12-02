@@ -159,10 +159,11 @@ namespace GeneratorTests {
 					Profile = Profile.iOS,
 					ProcessEnums = true,
 				};
-				bgen.CreateTemporaryBinding ($"using ObjCRuntime; using System.Runtime.Versioning;\nnamespace NS {{ {attributes} [Native] public enum Valid : long {{ Value }} }}");
+				bgen.CreateTemporaryBinding ($"using Foundation; using ObjCRuntime; using System.Runtime.Versioning;\nnamespace NS {{ {attributes} [Native] public enum Valid : long {{ Value }} [BaseType (typeof (NSObject))] interface ValidMethods {{ {attributes} [Export (\"method\")] void Method (); }} }}");
 				bgen.AssertExecute ("platform support range");
 				bgen.AssertNoWarnings ();
 				Assert.That (bgen.ApiAssembly.MainModule.GetType ("NS.Valid"), Is.Not.Null, "Range must not exclude the type");
+				Assert.That (bgen.ApiAssembly.MainModule.GetType ("NS.ValidMethods").Methods, Has.Some.Property ("Name").EqualTo ("Method"), "Range must not exclude the method");
 			}
 		}
 

@@ -295,7 +295,7 @@ public class AttributeManager {
 		return rv;
 	}
 
-	IEnumerable<System.Attribute> ConvertOldAttributes (CustomAttributeData attribute, ICustomAttributeProvider? provider)
+	IEnumerable<System.Attribute>? ConvertOldAttributes (CustomAttributeData attribute, ICustomAttributeProvider? provider)
 	{
 		switch (attribute.GetAttributeType ().Namespace) {
 		case null: // Root namespace such as PlatformAvailabilityShadow.cs
@@ -304,7 +304,7 @@ public class AttributeManager {
 		case "System.Runtime.Versioning":
 			break;
 		default:
-			return Enumerable.Empty<System.Attribute> ();
+			return null;
 		}
 
 		switch (attribute.GetAttributeType ().Name) {
@@ -368,7 +368,7 @@ public class AttributeManager {
 			else
 				return AttributeFactory.CreateNewAttribute<ObsoletedAttribute> (this, op, ov.Major, ov.Minor).Yield ();
 		default:
-			return Enumerable.Empty<System.Attribute> ();
+			return null;
 		}
 	}
 
@@ -416,7 +416,7 @@ public class AttributeManager {
 	IEnumerable<T> CreateAttributeInstance<T> (CustomAttributeData attribute, ICustomAttributeProvider? provider) where T : System.Attribute
 	{
 		var convertedAttributes = ConvertOldAttributes (attribute, provider);
-		if (convertedAttributes.Any ())
+		if (convertedAttributes is not null)
 			return convertedAttributes.OfType<T> ();
 
 		var expectedType = ConvertTypeToMeta (typeof (T));

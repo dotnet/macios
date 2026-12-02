@@ -260,17 +260,17 @@ namespace CarPlay {
 		StartCall,
 	}
 
-	/// <summary>Enumerates whether instrument cluster navigation is enabled.</summary>
+	/// <summary>Enumerates the settings of an instrument cluster feature, such as the speed limit or the compass.</summary>
 	[NoTV, NoMac, iOS (15, 4), MacCatalyst (15, 4)]
 	[Native]
 	public enum CPInstrumentClusterSetting : ulong {
 		/// <summary>The setting isn't specified.</summary>
 		Unspecified,
-		/// <summary>Instrument cluster navigation is enabled.</summary>
+		/// <summary>The feature is enabled in the instrument cluster.</summary>
 		Enabled,
-		/// <summary>Instrument cluster navigation is disabled.</summary>
+		/// <summary>The feature is disabled in the instrument cluster.</summary>
 		Disabled,
-		/// <summary>Instrument cluster navigation follows the user's preference.</summary>
+		/// <summary>The feature follows the user's preference.</summary>
 		UserPreference,
 	}
 

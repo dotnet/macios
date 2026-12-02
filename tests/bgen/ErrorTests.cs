@@ -100,8 +100,10 @@ namespace UnusedInterfaces {
 
 	interface Unused : Parent {}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage (""other-tool"", ""BI1130"")]
 	interface Standalone {}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage (""bgen"", ""BI1129"")]
 	interface IStandalone {}
 }");
 			const string message = "The interface 'UnusedInterfaces.{0}' is being ignored because it does not have a [BaseType], [Protocol], [Static], [Partial] or [StrongDictionary] attribute.";
@@ -132,10 +134,16 @@ namespace UnusedInterfaces {
 			var bgen = new BGenTool {
 				Profile = profile,
 				WarnAsError = "1130",
+				NoWarn = "1103",
 			};
 			bgen.CreateTemporaryBinding (@"
 using Foundation;
 using ObjCRuntime;
+
+interface IGlobalProtocol {}
+
+[Protocol]
+interface GlobalProtocol {}
 
 namespace RecognizedInterfaces {
 	[BaseType (typeof (NSObject))]
@@ -152,8 +160,24 @@ namespace RecognizedInterfaces {
 	[BaseType (typeof (NSObject))]
 	interface BoundModel {}
 
+	class Outer {
+		public interface INestedProtocol {}
+
+		[Protocol]
+		public interface NestedProtocol {}
+	}
+
+	interface NotificationArguments {
+		[Export (""value"")]
+		string Value { get; }
+	}
+
 	[Static]
-	interface Keys {}
+	interface Keys {
+		[Notification (typeof (NotificationArguments))]
+		[Field (""ChangedNotification"", LibraryName = ""__Internal"")]
+		NSString ChangedNotification { get; }
+	}
 
 	[Partial]
 	interface PartialClass {}
@@ -169,6 +193,40 @@ namespace RecognizedInterfaces {
 }");
 			bgen.AssertExecute ("recognized interfaces and non-interface types");
 			bgen.AssertNoWarnings ();
+		}
+
+		[TestCase (Profile.iOS)]
+		[TestCase (Profile.macOSMobile)]
+		public void BI1130_CoreSourceInterface (Profile profile)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
+			var bgen = new BGenTool {
+				Profile = profile,
+				WarnAsError = "1130",
+			};
+			bgen.CreateTemporaryBinding (@"
+using Foundation;
+
+namespace CoreSourceInterfaces {
+	[BaseType (typeof (NSObject))]
+	interface BoundClass {
+		[Wrap (""(IManaged) this"")]
+		IManaged AsManaged { get; }
+	}
+}");
+			var coreSource = Path.Combine (Xamarin.Cache.CreateTemporaryDirectory (), "CoreSource.cs");
+			File.WriteAllText (coreSource, @"
+using System.Diagnostics.CodeAnalysis;
+
+namespace CoreSourceInterfaces {
+	[UnconditionalSuppressMessage (""bgen"", ""BI1130"", Justification = ""Compiled into the binding as managed code."")]
+	public interface IManaged {}
+}
+");
+			bgen.Sources.Add (coreSource);
+			bgen.AssertExecute ("managed core-source interface");
+			bgen.AssertNoWarnings ();
+			bgen.AssertType ("CoreSourceInterfaces.IManaged");
 		}
 
 		[Test]

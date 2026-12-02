@@ -15,12 +15,19 @@ using MapKit;
 namespace CarPlay {
 
 	// Just to please the generator that at this point does not know the hierarchy
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitLength : NSUnit { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitAngle : NSUnit { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitElectricPotentialDifference : NSUnit { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitPower : NSUnit { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitVolume : NSUnit { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitEnergy : NSUnit { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitMass : NSUnit { }
 
 	[NoTV, NoMac, NoMacCatalyst, iOS (27, 0)]

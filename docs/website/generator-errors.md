@@ -361,10 +361,21 @@ Attributes on base interfaces do not apply to derived interfaces.
 
 Protocol placeholders such as `IFoo`, paired with a `[Protocol] Foo` definition
 in the same namespace and assembly, are recognized and do not produce this warning.
+This also applies to global and nested protocol pairs. Interfaces used by
+`[Notification (typeof (...))]` to generate event arguments are recognized too.
 
 To fix this warning, add the appropriate binding attribute to the interface. If
 the interface is managed code rather than a binding definition, move it to a
 source file compiled only into the final binding assembly.
+
+An intentional compilation placeholder or a managed interface in
+`ObjcBindingCoreSource` can remain in the API definition assembly. Suppress BI1130
+on that interface explicitly:
+
+```csharp
+[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compiled into the binding as managed code.")]
+public interface IManagedHelper {}
+```
 
 <!-- 2xxx: reserved -->
 <!-- 3xxx: reserved -->

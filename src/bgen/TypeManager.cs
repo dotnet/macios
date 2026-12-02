@@ -682,7 +682,17 @@ public class TypeManager {
 		if (AttributeManager.HasAttribute<ProtocolAttribute> (type))
 			return true;
 
-		protocol = type.Assembly.GetType (type.Namespace + "." + type.Name.Substring (1), false);
+		if (type.Name.Length == 1)
+			return false;
+
+		var protocolName = type.Name.Substring (1);
+		if (type.DeclaringType is not null) {
+			protocol = type.DeclaringType.GetNestedType (protocolName, BindingFlags.Public | BindingFlags.NonPublic);
+		} else {
+			if (!string.IsNullOrEmpty (type.Namespace))
+				protocolName = type.Namespace + "." + protocolName;
+			protocol = type.Assembly.GetType (protocolName, false);
+		}
 		if (protocol is null)
 			return false;
 
@@ -693,6 +703,7 @@ public class TypeManager {
 	{
 		var types = new List<Type> ();
 		var strongDictionaries = new List<Type> ();
+		var ignoredInterfaces = new List<Type> ();
 
 		foreach (var t in api.GetTypes ()) {
 			var isStrongDictionary = AttributeManager.HasAttribute<StrongDictionaryAttribute> (t);
@@ -704,10 +715,27 @@ public class TypeManager {
 				// skip those types that are not available
 				types.Add (t);
 			} else if (t.IsInterface && !isStrongDictionary && !IsProtocolInterface (t, true, out _)) {
-				ErrorHelper.Warning (BindingTouch, 1130, t.FullName);
+				ignoredInterfaces.Add (t);
 			}
 			if (isStrongDictionary)
 				strongDictionaries.Add (t);
+		}
+
+		var notificationTypes = new HashSet<Type> ();
+		foreach (var type in types) {
+			foreach (var property in type.GetProperties ()) {
+				foreach (var notification in AttributeManager.GetCustomAttributes<NotificationAttribute> (property)) {
+					if (notification.Type is not null)
+						notificationTypes.Add (notification.Type);
+				}
+			}
+		}
+		foreach (var type in ignoredInterfaces) {
+			if (notificationTypes.Contains (type))
+				continue;
+			if (AttributeManager.GetCustomAttributes<UnconditionalSuppressMessageAttribute> (type).Any (attribute => attribute.Category == "bgen" && attribute.CheckId == "BI1130"))
+				continue;
+			ErrorHelper.Warning (BindingTouch, 1130, type.FullName);
 		}
 
 		// we should sort the types based on the full name

@@ -208,6 +208,7 @@ namespace AppKit {
 	//
 	// Inlined, not really an object implementation
 	//
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Members are inlined into the implementing bindings.")]
 	interface NSAnimatablePropertyContainer {
 		[Export ("animator")]
 		NSObject Animator { [return: Proxy] get; }
@@ -12104,6 +12105,7 @@ namespace AppKit {
 		TouchBarRemoveTemplate,
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented type.")]
 	interface NSStringAttributes {
 
 	}
@@ -29707,6 +29709,7 @@ namespace AppKit {
 	}
 
 	interface INSAccessibility { };
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for a manually implemented protocol.")]
 	interface INSAccessibilityElement { };
 
 	[NoMacCatalyst]
@@ -32718,6 +32721,7 @@ namespace AppKit {
 	}
 
 	[NoMacCatalyst]
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Members are inlined into the implementing bindings.")]
 	interface NSObjectAccessibilityExtensions {
 		[Deprecated (PlatformName.MacOSX, 10, 10, message: "Use the NSAccessibility protocol methods instead.")]
 		[Export ("accessibilityAttributeNames")]
@@ -32780,6 +32784,7 @@ namespace AppKit {
 	}
 
 	[NoMacCatalyst]
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Members are inlined into the implementing bindings.")]
 	interface NSWorkspaceAccessibilityExtensions {
 		[Export ("accessibilityDisplayShouldIncreaseContrast")]
 		bool AccessibilityDisplayShouldIncreaseContrast { get; }

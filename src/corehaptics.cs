@@ -14,6 +14,7 @@ namespace CoreHaptics {
 
 	// we are not binding the API on Mac OS X yet due to an issue on Apples side: https://github.com/xamarin/maccore/issues/1951
 #if MONOMAC || TV
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for unavailable platform APIs.")]
 	interface AVAudioSession { }
 #endif
 

@@ -644,6 +644,7 @@ namespace GameplayKit {
 		GKGraphNode [] FindPath (GKGraphNode startNode, GKGraphNode endNode);
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented generic type.")]
 	interface GKObstacleGraph<NodeType> : GKObstacleGraph { }
 
 	/// <summary>A <see cref="GameplayKit.GKGraph" /> that generates a space-filling network for representation, allowing smooth, but inefficient, paths.</summary>

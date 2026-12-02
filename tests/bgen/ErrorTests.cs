@@ -318,12 +318,25 @@ namespace BindAsNullability {{
 			}
 		}
 
-		[TestCase ("NSNumber", "int", "System.Int32")]
-		[TestCase ("NSValue", "CoreGraphics.CGRect", "CoreGraphics.CGRect")]
-		public void BI1130_NullableContext (string nativeType, string bindAsType, string diagnosticType)
+		[TestCase ("NSNumber", "int", "System.Int32", false)]
+		[TestCase ("NSNumber", "int", "System.Int32", true)]
+		[TestCase ("NSValue", "CoreGraphics.CGRect", "CoreGraphics.CGRect", false)]
+		[TestCase ("NSValue", "CoreGraphics.CGRect", "CoreGraphics.CGRect", true)]
+		public void BI1130_NullableContext (string nativeType, string bindAsType, string diagnosticType, bool includeNonNullableMembers)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (Profile.iOS.AsPlatform ());
 			var bgen = new BGenTool { Profile = Profile.iOS };
+			var nonNullableMembers = includeNonNullableMembers ? $@"
+		[BindAs (typeof ({bindAsType})), Export (""requiredValue"")]
+		{nativeType} RequiredValue {{ get; set; }}
+
+		[return: BindAs (typeof ({bindAsType}))]
+		[Export (""getRequiredValue"")]
+		{nativeType} GetRequiredValue ();
+
+		[Export (""setRequiredValue:"")]
+		void SetRequiredValue ([BindAs (typeof ({bindAsType}))] {nativeType} value);
+" : "";
 			bgen.CreateTemporaryBinding ($@"
 #nullable enable
 using Foundation;
@@ -341,16 +354,7 @@ namespace BindAsNullability {{
 
 		[Export (""setValue:"")]
 		void SetValue ([BindAs (typeof ({bindAsType}))] {nativeType}? value);
-
-		[BindAs (typeof ({bindAsType})), Export (""requiredValue"")]
-		{nativeType} RequiredValue {{ get; set; }}
-
-		[return: BindAs (typeof ({bindAsType}))]
-		[Export (""getRequiredValue"")]
-		{nativeType} GetRequiredValue ();
-
-		[Export (""setRequiredValue:"")]
-		void SetRequiredValue ([BindAs (typeof ({bindAsType}))] {nativeType} value);
+		{nonNullableMembers}
 	}}
 }}");
 			bgen.AssertExecute ("nullable context");

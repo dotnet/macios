@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
+using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
@@ -59,31 +60,88 @@ public class FixedPointerEscapeAnalyzer : DiagnosticAnalyzer {
 
 		public void Assign (IOperation target, bool pinned)
 		{
-			if (target is ILocalReferenceOperation local) {
+			var symbol = target switch {
+				ILocalReferenceOperation local => (ISymbol) local.Local,
+				IParameterReferenceOperation parameter => parameter.Parameter,
+				_ => null,
+			};
+			if (symbol is not null) {
 				if (pinned)
-					Locals.Add (local.Local);
+					Locals.Add (symbol);
 				else
-					Locals.Remove (local.Local);
+					Locals.Remove (symbol);
 			}
 		}
 	}
 
-	static void AnalyzeGraph (ControlFlowGraph graph, OperationBlockAnalysisContext context)
+	static void AnalyzeGraph (ControlFlowGraph graph, OperationBlockAnalysisContext context, State? entry = null)
 	{
-		var flow = ComputeFlow (graph, graph.Root, new State (), context.CancellationToken);
+		var flow = ComputeFlow (graph, graph.Root, entry ?? new State (), context.CancellationToken);
+		var nested = new Dictionary<IMethodSymbol, State> (SymbolEqualityComparer.Default);
+		var anonymous = new Dictionary<IMethodSymbol, ControlFlowGraph> (SymbolEqualityComparer.Default);
+		var delegates = new HashSet<IMethodSymbol> (SymbolEqualityComparer.Default);
+		var delegateCalls = new State ();
+
+		void AddEntry (IMethodSymbol method, State state)
+		{
+			if (!nested.TryGetValue (method, out var captured)) {
+				captured = new State ();
+				nested.Add (method, captured);
+			}
+			captured.Locals.UnionWith (state.Locals);
+		}
+
+		void AddDelegateEntry (IMethodSymbol method, IOperation operation, State state)
+		{
+			var parent = operation.Parent;
+			while (parent is IConversionOperation or IDelegateCreationOperation)
+				parent = parent.Parent;
+			AddEntry (method, parent is ISimpleAssignmentOperation { Target: ILocalReferenceOperation } ? new State () : state);
+		}
+
+		void Observe (IOperation operation, State state)
+		{
+			switch (operation) {
+			case IFlowAnonymousFunctionOperation function:
+				anonymous [function.Symbol] = graph.GetAnonymousFunctionControlFlowGraph (function, context.CancellationToken);
+				AddDelegateEntry (function.Symbol, function, state);
+				break;
+			case IInvocationOperation invocation when invocation.TargetMethod.MethodKind == MethodKind.LocalFunction:
+				AddEntry (invocation.TargetMethod.OriginalDefinition, state);
+				break;
+			case IMethodReferenceOperation reference when reference.Method.MethodKind == MethodKind.LocalFunction:
+				AddDelegateEntry (reference.Method.OriginalDefinition, reference, state);
+				delegates.Add (reference.Method.OriginalDefinition);
+				break;
+			}
+			if (operation is IInvocationOperation call && (call.TargetMethod.MethodKind == MethodKind.DelegateInvoke
+				|| call.Arguments.Any (argument => argument.Value.Type?.TypeKind == TypeKind.Delegate)))
+				delegateCalls.Locals.UnionWith (state.Locals);
+		}
 
 		foreach (var block in graph.Blocks) {
-			var state = flow.Inputs [block.Ordinal];
-			var pinned = ProcessBlock (block, state);
+			var state = Copy (flow.Inputs [block.Ordinal]);
+			foreach (var operation in block.Operations)
+				Evaluate (operation, state, observe: Observe);
+			var pinned = block.BranchValue is { } branchValue && Evaluate (branchValue, state, observe: Observe);
 			if (pinned && block.FallThroughSuccessor?.Semantics == ControlFlowBranchSemantics.Return && block.BranchValue is { } value)
 				context.ReportDiagnostic (Diagnostic.Create (RBI0043, value.Syntax.GetLocation ()));
-
-			var operations = block.BranchValue is null ? block.Operations : block.Operations.Add (block.BranchValue);
-			foreach (var operation in operations.SelectMany (o => o.DescendantsAndSelf ()).OfType<IFlowAnonymousFunctionOperation> ())
-				AnalyzeGraph (graph.GetAnonymousFunctionControlFlowGraph (operation, context.CancellationToken), context);
 		}
-		foreach (var localFunction in graph.LocalFunctions)
-			AnalyzeGraph (graph.GetLocalFunctionControlFlowGraph (localFunction, context.CancellationToken), context);
+		foreach (var function in anonymous) {
+			var captured = nested [function.Key];
+			// Captured variables may change after delegate creation or escape to a caller.
+			captured.Locals.UnionWith (delegateCalls.Locals);
+			captured.Locals.UnionWith (flow.Inputs [graph.Blocks.Length - 1].Locals);
+			AnalyzeGraph (function.Value, context, captured);
+		}
+		foreach (var localFunction in graph.LocalFunctions) {
+			nested.TryGetValue (localFunction, out var captured);
+			if (captured is not null && delegates.Contains (localFunction)) {
+				captured.Locals.UnionWith (delegateCalls.Locals);
+				captured.Locals.UnionWith (flow.Inputs [graph.Blocks.Length - 1].Locals);
+			}
+			AnalyzeGraph (graph.GetLocalFunctionControlFlowGraph (localFunction, context.CancellationToken), context, captured);
+		}
 	}
 
 	sealed class Flow {
@@ -111,16 +169,10 @@ public class FixedPointerEscapeAnalyzer : DiagnosticAnalyzer {
 				var state = GetInput (graph, block, flow, scope, entry, cancellationToken);
 				flow.Inputs [i] = Copy (state);
 				var exceptions = new State ();
-				foreach (var operation in block.Operations) {
-					if (CanThrow (operation))
-						exceptions.UnionWith (state);
-					Evaluate (operation, state);
-				}
-				if (block.BranchValue is { } value) {
-					if (CanThrow (value))
-						exceptions.UnionWith (state);
-					Evaluate (value, state);
-				}
+				foreach (var operation in block.Operations)
+					Evaluate (operation, state, exceptions);
+				if (block.BranchValue is { } value)
+					Evaluate (value, state, exceptions);
 				if (block.FallThroughSuccessor?.Semantics is ControlFlowBranchSemantics.Throw or ControlFlowBranchSemantics.Rethrow)
 					exceptions.UnionWith (state);
 				if (!state.Equals (flow.Outputs [i]) || !exceptions.Equals (flow.Exceptions [i])) {
@@ -206,66 +258,87 @@ public class FixedPointerEscapeAnalyzer : DiagnosticAnalyzer {
 	}
 
 	static bool CanThrow (IOperation operation)
-		=> operation.DescendantsAndSelf ().Any (o => o is IInvocationOperation or IObjectCreationOperation
+		=> operation is IInvocationOperation or IObjectCreationOperation
 			or IArrayCreationOperation or IArrayElementReferenceOperation or IPropertyReferenceOperation or IThrowOperation
 			or IAwaitOperation or IFieldReferenceOperation { Instance: not null }
 			or IConversionOperation { IsChecked: true } or IConversionOperation { OperatorMethod: not null }
+			or IUnaryOperation { IsChecked: true } or IUnaryOperation { OperatorMethod: not null }
+			or IIncrementOrDecrementOperation { IsChecked: true } or IIncrementOrDecrementOperation { OperatorMethod: not null }
+			or ICompoundAssignmentOperation { IsChecked: true } or ICompoundAssignmentOperation { OperatorMethod: not null }
 			or IBinaryOperation { IsChecked: true } or IBinaryOperation { OperatorMethod: not null }
-			or IBinaryOperation { OperatorKind: BinaryOperatorKind.Divide or BinaryOperatorKind.Remainder });
+			or IBinaryOperation { OperatorKind: BinaryOperatorKind.Divide or BinaryOperatorKind.Remainder };
 
-	static bool ProcessBlock (BasicBlock block, State state)
+	static bool Evaluate (IOperation operation, State state, State? exceptions = null, Action<IOperation, State>? observe = null)
 	{
-		foreach (var operation in block.Operations)
-			Evaluate (operation, state);
-		return block.BranchValue is { } value && Evaluate (value, state);
+		var pinned = EvaluateCore (operation, state, exceptions, observe);
+		if (exceptions is not null && CanThrow (operation))
+			exceptions.UnionWith (state);
+		observe?.Invoke (operation, state);
+		return pinned;
 	}
 
-	static bool Evaluate (IOperation operation, State state)
+	static bool EvaluateCore (IOperation operation, State state, State? exceptions, Action<IOperation, State>? observe)
 	{
 		switch (operation) {
 		case ILocalReferenceOperation local:
 			return local.Local.IsFixed || state.Locals.Contains (local.Local);
+		case IParameterReferenceOperation parameter:
+			return state.Locals.Contains (parameter.Parameter);
 		case IFlowCaptureReferenceOperation capture:
 			return state.Captures.Contains (capture.Id);
 		case IFlowCaptureOperation capture:
-			var captured = Evaluate (capture.Value, state);
+			var captured = Evaluate (capture.Value, state, exceptions, observe);
 			if (captured)
 				state.Captures.Add (capture.Id);
 			else
 				state.Captures.Remove (capture.Id);
 			return captured;
 		case ISimpleAssignmentOperation assignment:
-			var assigned = Evaluate (assignment.Value, state);
+			Evaluate (assignment.Target, state, exceptions, observe);
+			var assigned = Evaluate (assignment.Value, state, exceptions, observe);
 			state.Assign (assignment.Target, assigned);
 			return assigned;
 		case ICompoundAssignmentOperation assignment:
-			var compound = Evaluate (assignment.Target, state) | Evaluate (assignment.Value, state);
+			var compound = Evaluate (assignment.Target, state, exceptions, observe) | Evaluate (assignment.Value, state, exceptions, observe);
 			state.Assign (assignment.Target, compound);
 			return compound;
 		case IIncrementOrDecrementOperation increment:
-			return Evaluate (increment.Target, state);
+			return Evaluate (increment.Target, state, exceptions, observe);
 		case IConversionOperation conversion:
-			return Evaluate (conversion.Operand, state);
+			return Evaluate (conversion.Operand, state, exceptions, observe);
+		case IUnaryOperation unary:
+			return Evaluate (unary.Operand, state, exceptions, observe) && unary.OperatorKind == UnaryOperatorKind.BitwiseNegation;
 		case IBinaryOperation binary:
-			var left = Evaluate (binary.LeftOperand, state);
-			var right = Evaluate (binary.RightOperand, state);
-			return (left || right) && (binary.OperatorKind is BinaryOperatorKind.Add or BinaryOperatorKind.Subtract)
+			var left = Evaluate (binary.LeftOperand, state, exceptions, observe);
+			var right = Evaluate (binary.RightOperand, state, exceptions, observe);
+			return (left || right) && (binary.OperatorKind is BinaryOperatorKind.Add or BinaryOperatorKind.Subtract
+				or BinaryOperatorKind.And or BinaryOperatorKind.Or or BinaryOperatorKind.ExclusiveOr
+				or BinaryOperatorKind.LeftShift or BinaryOperatorKind.RightShift or BinaryOperatorKind.UnsignedRightShift)
 				&& !(binary.OperatorKind == BinaryOperatorKind.Subtract && binary.Type is not IPointerTypeSymbol
 					&& IsConvertedPointer (binary.LeftOperand) && IsConvertedPointer (binary.RightOperand));
 		case IAddressOfOperation address:
 			// Dereferencing copies a value, but taking its address retains the pointer's origin.
-			return IsPinnedAddress (address.Reference, state);
+			return IsPinnedAddress (address.Reference, state, exceptions, observe);
 		case IObjectCreationOperation creation when IsNativeInteger (creation.Type):
-			return creation.Arguments.Any (a => Evaluate (a.Value, state));
+			var created = false;
+			foreach (var argument in creation.Arguments)
+				created |= Evaluate (argument.Value, state, exceptions, observe);
+			return created;
 		case IInvocationOperation invocation when invocation.Instance is { } receiver && IsNativeInteger (receiver.Type)
 			&& invocation.TargetMethod.Name is "ToPointer" or "ToInt32" or "ToInt64" or "ToUInt32" or "ToUInt64":
-			return Evaluate (receiver, state);
+			var converted = Evaluate (receiver, state, exceptions, observe);
+			foreach (var argument in invocation.Arguments)
+				Evaluate (argument.Value, state, exceptions, observe);
+			return converted;
 		case IInvocationOperation invocation when IsNativeInteger (invocation.TargetMethod.ContainingType)
 			&& invocation.TargetMethod.IsStatic && invocation.TargetMethod.Name is "Add" or "Subtract":
-			return invocation.Arguments.Any (a => Evaluate (a.Value, state));
+			var adjusted = false;
+			foreach (var argument in invocation.Arguments)
+				adjusted |= Evaluate (argument.Value, state, exceptions, observe);
+			return adjusted;
 		default:
 			foreach (var child in operation.ChildOperations)
-				Evaluate (child, state);
+				Evaluate (child, state, exceptions, observe);
 			return false;
 		}
 	}
@@ -277,16 +350,20 @@ public class FixedPointerEscapeAnalyzer : DiagnosticAnalyzer {
 		return operation.Type is IPointerTypeSymbol;
 	}
 
-	static bool IsPinnedAddress (IOperation operation, State state)
+	static bool IsPinnedAddress (IOperation operation, State state, State? exceptions, Action<IOperation, State>? observe)
 	{
 		if (operation is IFieldReferenceOperation field && field.Instance is { } instance)
-			return IsPinnedAddress (instance, state);
+			return IsPinnedAddress (instance, state, exceptions, observe);
 		if (operation is IArrayElementReferenceOperation array)
-			return Evaluate (array.ArrayReference, state);
+			return Evaluate (array.ArrayReference, state, exceptions, observe);
 		// Roslyn represents pointer indirection and pointer indexing with OperationKind.None.
-		if (operation.Kind == OperationKind.None)
-			return operation.ChildOperations.Any (child => Evaluate (child, state));
-		return Evaluate (operation, state);
+		if (operation.Kind == OperationKind.None) {
+			var pinned = false;
+			foreach (var child in operation.ChildOperations)
+				pinned |= Evaluate (child, state, exceptions, observe);
+			return pinned;
+		}
+		return Evaluate (operation, state, exceptions, observe);
 	}
 
 	static bool IsNativeInteger (ITypeSymbol? type)

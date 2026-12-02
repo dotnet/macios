@@ -2032,6 +2032,5 @@ namespace Xamarin.Linker {
 			allocationConstructors.Add (ctor.DeclaringType, allocationCtor);
 			return allocationCtor;
 		}
-
 	}
 }

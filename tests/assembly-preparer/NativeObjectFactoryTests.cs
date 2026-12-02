@@ -229,7 +229,9 @@ public class NativeObjectFactoryTests {
 			var cctor = factory.DeclaringType.Methods.Single (v => v.Name == ".cctor");
 			Assert.That (cctor.CustomAttributes.Select (v => v.AttributeType.FullName), Does.Contain ("System.Diagnostics.CodeAnalysis.DynamicDependencyAttribute"), "Factory dependency attribute");
 			var dependency = cctor.CustomAttributes.Single (v => v.AttributeType.Name == "DynamicDependencyAttribute");
-			Assert.That (dependency.ConstructorArguments.Select (v => v.Value), Is.EqualTo (new [] { DocumentationComments.GetSignature (factory) }), "Only the factory is kept, conditional on its own type");
+			Assert.That (dependency.ConstructorArguments, Has.Count.EqualTo (1), "Dependency stays on its own type");
+			var root = factory.DeclaringType.Methods.Single (v => v.Name == (string) dependency.ConstructorArguments [0].Value);
+			Assert.That (root.Body.Instructions.Where (v => v.OpCode == OpCodes.Ldtoken).Select (v => v.Operand), Is.EqualTo (new [] { factory }), "Only the factory is kept, conditional on its own type");
 		}
 	}
 
@@ -340,6 +342,41 @@ public class NativeObjectFactoryTests {
 		var factory = AddFactory (type, self, iface, explicitImplementation);
 
 		Assert.That (AppBundleRewriter.FindINativeObjectFactory (type), Is.SameAs (factory), "Self factory");
+	}
+
+	[Test]
+	public void InheritedFactoryDispatchUsesRequestedWrapper ()
+	{
+		using var module = CreateModule ();
+		using var corlib = CreateCorlib (module.AssemblyResolver);
+		var nativeObject = module.Types.Single (v => v.Name == "INativeObject");
+		var nativeHandle = module.Types.Single (v => v.Name == "NativeHandle");
+		AddMethod (nativeObject, "_Xamarin_ConstructINativeObject", nativeObject, MethodAttributes.Public | MethodAttributes.Static | MethodAttributes.Virtual, nativeHandle, module.TypeSystem.Boolean);
+		var contract = module.Types.Single (v => v.Name == "ICreatableNativeObject`1");
+		AddMethod (contract, "Create", contract.GenericParameters [0], MethodAttributes.Public | MethodAttributes.Static | MethodAttributes.Virtual | MethodAttributes.Abstract,
+			nativeHandle, module.TypeSystem.Boolean);
+		var baseType = AddType (module, "Test", "FactoryBase`1");
+		baseType.GenericParameters.Add (new GenericParameter ("T", baseType));
+		var factory = AddFactory (baseType, baseType.GenericParameters [0], AddInterface (baseType, baseType.GenericParameters [0]), true);
+		var middle = AddType (module, "Test", "Middle`1");
+		middle.GenericParameters.Add (new GenericParameter ("T", middle));
+		middle.BaseType = baseType.CreateGenericInstanceType (middle.GenericParameters [0]);
+		var type = AddType (module, "Test", "Wrapper");
+		type.BaseType = middle.CreateGenericInstanceType (type);
+		var config = CreateConfiguration (module, corlib);
+		var rewriter = config.AppBundleRewriter;
+		rewriter.SetCurrentAssembly (module.Assembly);
+
+		Assert.That (AppBundleRewriter.FindINativeObjectConstructor (type), Is.Null, "Factory-only wrapper");
+		var inherited = AppBundleRewriter.FindINativeObjectFactory (type);
+		Assert.That (inherited, Is.Not.Null, "Inherited self-typed factory");
+		Assert.That (inherited, Is.SameAs (factory), "Explicit base factory substituted through the intermediate base");
+		Assert.That (rewriter.ImplementConstructINativeObjectFactoryMethod (config.DerivedLinkContext, type, null), Is.True, "Generated");
+		var bridge = type.Methods.Single (v => v.Name == "_Xamarin_ConstructINativeObject");
+		var call = (MethodReference) bridge.Body.Instructions.Single (v => v.OpCode == OpCodes.Call).Operand;
+		Assert.That (factory.IsPrivate, Is.True, "Source visibility is unchanged");
+		Assert.That (call.DeclaringType.FullName, Is.EqualTo (contract.CreateGenericInstanceType (type).FullName), "Bridge dispatches through the closed factory contract");
+		Assert.That (((TypeReference) bridge.Body.Instructions.Single (v => v.OpCode == OpCodes.Constrained).Operand).FullName, Is.EqualTo (type.FullName), "Dispatch uses the requested wrapper");
 	}
 
 	[Test]

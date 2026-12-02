@@ -1436,6 +1436,7 @@ public sealed class MyCFObject : CoreFoundation.NativeObject, ICreatableNativeOb
 ```
 
 Use `Runtime.GetCreatableNativeObject<MyCFObject> (handle, owns)` to wrap a handle.
+This helper accepts wrapper classes, not structs.
 It returns `null` for a zero handle without invoking the factory, and otherwise
 passes ownership through unchanged. The explicit factory implementation does not
 add a public `Create` method to the wrapper. Its direct constructor call makes the
@@ -1443,7 +1444,8 @@ constructor reachable to trimming without a `[Preserve]` attribute.
 
 The interface is invariant. Each derived wrapper must implement the interface
 with its own type to use the constrained factory helper; inheriting
-`ICreatableNativeObject<BaseWrapper>` is not sufficient. Binding generators select
+`ICreatableNativeObject<BaseWrapper>` is not sufficient. An inherited implementation
+of `ICreatableNativeObject<DerivedWrapper>` is supported. Binding generators select
 this path only for concrete wrappers with the matching self-typed interface.
 Objective-C object wrappers, protocols, and unconstrained generic APIs continue to
 use `Runtime.GetNSObject` or `Runtime.GetINativeObject`, preserving their existing

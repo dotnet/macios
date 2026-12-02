@@ -417,7 +417,8 @@ namespace Xamarin.Linker {
 						MarkConstructorIfTrimmed (target);
 
 					if (!ManagedRegistrarStep.IsOpenType (type)) {
-						EnsureVisible (createInstanceMethod, target);
+						if (factoryRef is null || factoryRef.DeclaringType.Resolve () == type)
+							EnsureVisible (createInstanceMethod, target);
 
 						il.Emit (OpCodes.Ldarga_S, typeHandleParameter);
 						il.Emit (OpCodes.Ldtoken, type);
@@ -429,7 +430,10 @@ namespace Xamarin.Linker {
 						if (target.Parameters [0].ParameterType.Is ("System", "IntPtr"))
 							il.Emit (OpCodes.Call, abr.NativeObject_op_Implicit_IntPtr);
 						il.Emit (OpCodes.Ldarg, ownsParameter);
-						il.Emit (factoryRef is null ? OpCodes.Newobj : OpCodes.Call, target);
+						if (factoryRef is null)
+							il.Emit (OpCodes.Newobj, target);
+						else
+							abr.EmitINativeObjectFactoryCall (il, type, factoryRef);
 						il.Emit (OpCodes.Ret);
 
 						il.Append (falseTarget);

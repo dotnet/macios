@@ -2139,31 +2139,62 @@ namespace Xamarin.Linker {
 
 		internal static MethodDefinition? FindINativeObjectFactory (TypeDefinition type)
 		{
-			foreach (var implementation in type.Interfaces) {
-				if (implementation.InterfaceType is not GenericInstanceType iface
-					|| !iface.ElementType.Is ("ObjCRuntime", "ICreatableNativeObject`1")
-					|| iface.GenericArguments.Count != 1)
-					continue;
-
-				var self = iface.GenericArguments [0];
-				if (self.Resolve () != type)
-					continue;
-				if (type.HasGenericParameters) {
-					if (self is not GenericInstanceType genericSelf
-						|| !genericSelf.GenericArguments.SequenceEqual (type.GenericParameters))
+			for (TypeReference? current = type; current is not null;) {
+				var definition = current.Resolve ();
+				foreach (var implementation in definition.Interfaces) {
+					if (Inflate (current, implementation.InterfaceType) is not GenericInstanceType iface
+						|| !iface.ElementType.Is ("ObjCRuntime", "ICreatableNativeObject`1")
+						|| iface.GenericArguments.Count != 1)
 						continue;
-				}
 
-				var candidates = type.Methods.Where (method =>
-					method.IsStatic && !method.HasGenericParameters
-					&& method.Parameters.Count == 2
-					&& method.Parameters [0].ParameterType.Is ("ObjCRuntime", "NativeHandle")
-					&& method.Parameters [1].ParameterType.Is ("System", "Boolean")
-					&& method.ReturnType.FullName == self.FullName).ToArray ();
-				return candidates.SingleOrDefault (method => method.Overrides.Any (v => v.Name == "Create" && v.DeclaringType.FullName == iface.FullName))
-					?? candidates.SingleOrDefault (method => method.IsPublic && method.Name == "Create");
+					var self = iface.GenericArguments [0];
+					if (self.Resolve () != type)
+						continue;
+					if (type.HasGenericParameters) {
+						if (self is not GenericInstanceType genericSelf
+							|| !genericSelf.GenericArguments.SequenceEqual (type.GenericParameters))
+							continue;
+					}
+
+					for (TypeReference? declaringType = current; declaringType is not null;) {
+						var declaringDefinition = declaringType.Resolve ();
+						var candidates = declaringDefinition.Methods.Where (method =>
+							method.IsStatic && !method.HasGenericParameters
+							&& method.Parameters.Count == 2
+							&& method.Parameters [0].ParameterType.Is ("ObjCRuntime", "NativeHandle")
+							&& method.Parameters [1].ParameterType.Is ("System", "Boolean")
+							&& Inflate (declaringType, method.ReturnType).FullName == self.FullName).ToArray ();
+						var factory = candidates.SingleOrDefault (method => method.Overrides.Any (v =>
+							v.Name == "Create" && Inflate (declaringType, v.DeclaringType).FullName == iface.FullName))
+							?? candidates.SingleOrDefault (method => method.IsPublic && method.Name == "Create");
+						if (factory is not null)
+							return factory;
+						declaringType = declaringDefinition.BaseType is null ? null : Inflate (declaringType, declaringDefinition.BaseType);
+					}
+				}
+				current = definition.BaseType is null ? null : Inflate (current, definition.BaseType);
 			}
 			return null;
+
+			static TypeReference Inflate (TypeReference declaringType, TypeReference reference)
+				=> declaringType is GenericInstanceType genericType ? TypeReferenceExtensions.InflateGenericType (genericType, reference) : reference;
+		}
+
+		internal void EmitINativeObjectFactoryCall (ILProcessor il, TypeDefinition type, MethodReference sourceFactory)
+		{
+			if (sourceFactory.DeclaringType.Resolve () == type) {
+				if (type.HasGenericParameters)
+					sourceFactory = type.CreateMethodReferenceOnGenericType (sourceFactory, type.GenericParameters.ToArray ());
+				il.Emit (OpCodes.Call, CurrentAssembly.MainModule.ImportReference (sourceFactory));
+				return;
+			}
+
+			// Dispatch through the contract so an inherited private implementation remains accessible.
+			var contract = GetTypeReference (PlatformAssembly, "ObjCRuntime.ICreatableNativeObject`1", out _).Resolve ();
+			TypeReference self = type.HasGenericParameters ? type.CreateGenericInstanceType (type.GenericParameters.ToArray ()) : type;
+			var create = contract.CreateMethodReferenceOnGenericType (contract.Methods.Single (v => v.Name == "Create"), self);
+			il.Emit (OpCodes.Constrained, CurrentAssembly.MainModule.ImportReference (self));
+			il.Emit (OpCodes.Call, CurrentAssembly.MainModule.ImportReference (create));
 		}
 
 		internal void EmitINativeObjectProxyConstruction (ILProcessor il, TypeDefinition type)
@@ -2177,7 +2208,10 @@ namespace Xamarin.Linker {
 				if (target.Parameters [0].ParameterType.Is ("ObjCRuntime", "NativeHandle"))
 					il.Emit (OpCodes.Call, NativeObject_op_Implicit_NativeHandle);
 				il.Emit (OpCodes.Ldarg_2);
-				il.Emit (sourceFactory is null ? OpCodes.Newobj : OpCodes.Call, CurrentAssembly.MainModule.ImportReference (target));
+				if (sourceFactory is null)
+					il.Emit (OpCodes.Newobj, CurrentAssembly.MainModule.ImportReference (target));
+				else
+					EmitINativeObjectFactoryCall (il, type, sourceFactory);
 			}
 			il.Emit (OpCodes.Ret);
 		}
@@ -2283,11 +2317,9 @@ namespace Xamarin.Linker {
 
 				il.Emit (OpCodes.Ret);
 			} else if (sourceFactory is not null) {
-				if (type.HasGenericParameters)
-					sourceFactory = type.CreateMethodReferenceOnGenericType (sourceFactory, type.GenericParameters.ToArray ());
 				il.Emit (OpCodes.Ldarg, nativeHandleParameter);
 				il.Emit (OpCodes.Ldarg, ownsParameter);
-				il.Emit (OpCodes.Call, abr.CurrentAssembly.MainModule.ImportReference (sourceFactory));
+				EmitINativeObjectFactoryCall (il, type, sourceFactory);
 				il.Emit (OpCodes.Ret);
 			} else if (ctor is not null) {
 				// return new TypeA (nativeHandle, owns); // for NativeHandle ctor

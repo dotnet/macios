@@ -2193,12 +2193,12 @@ namespace ObjCRuntime {
 		}
 
 		/// <summary>Wraps a native handle using the specified type's factory without constructor reflection.</summary>
-		/// <typeparam name="T">A native wrapper implementing its own self-typed factory interface.</typeparam>
+		/// <typeparam name="T">A native wrapper class implementing its own self-typed factory interface.</typeparam>
 		/// <param name="ptr">The native handle to wrap.</param>
 		/// <param name="owns">Whether ownership of a native reference is transferred to the wrapper.</param>
 		/// <returns>A wrapper of type <typeparamref name="T"/>, or <see langword="null"/> for a zero handle.</returns>
 		/// <remarks>This method creates the requested managed type without looking up an Objective-C class. Use <see cref="GetINativeObject{T}(IntPtr, bool)"/> for Objective-C objects and protocol interfaces.</remarks>
-		public static T? GetCreatableNativeObject<T> (IntPtr ptr, bool owns) where T : INativeObject, ICreatableNativeObject<T>
+		public static T? GetCreatableNativeObject<T> (IntPtr ptr, bool owns) where T : class, INativeObject, ICreatableNativeObject<T>
 		{
 			if (ptr == IntPtr.Zero)
 				return default (T);

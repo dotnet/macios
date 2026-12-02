@@ -12,6 +12,101 @@ namespace Xamarin.Tests {
 			{ "MSBuildLogPropertyTracking", "1" },
 		};
 
+		[TestCase ("managed-static")]
+		[TestCase ("trimmable-static")]
+		public void ConstructorFreeNativeObjectFactories (string registrar)
+		{
+			const ApplePlatform platform = ApplePlatform.MacOSX;
+			const string runtimeIdentifier = "osx-arm64";
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
+
+			var projectPath = GenerateProject (platform, nameof (ConstructorFreeNativeObjectFactories), runtimeIdentifier, out _);
+			var projectDirectory = Path.GetDirectoryName (projectPath)!;
+			var libraryDirectory = Path.Combine (projectDirectory, "FactoryWrappers");
+			Directory.CreateDirectory (libraryDirectory);
+			var project = System.Xml.Linq.XDocument.Load (projectPath);
+			project.Root!.Add (new System.Xml.Linq.XElement ("ItemGroup",
+				new System.Xml.Linq.XElement ("Compile", new System.Xml.Linq.XAttribute ("Remove", "FactoryWrappers/**/*.cs")),
+				new System.Xml.Linq.XElement ("ProjectReference", new System.Xml.Linq.XAttribute ("Include", "FactoryWrappers/FactoryWrappers.csproj"))));
+			project.Save (projectPath);
+			File.WriteAllText (Path.Combine (libraryDirectory, "FactoryWrappers.csproj"), $"""
+				<Project Sdk="Microsoft.NET.Sdk">
+					<PropertyGroup>
+						<TargetFramework>{platform.ToFramework ()}</TargetFramework>
+						<IsTrimmable>true</IsTrimmable>
+					</PropertyGroup>
+				</Project>
+				""");
+			File.WriteAllText (Path.Combine (libraryDirectory, "Wrappers.cs"), """
+				// Copyright (c) Microsoft Corporation.
+				// Licensed under the MIT License.
+
+				using ObjCRuntime;
+
+				namespace FactoryWrappers {
+					public sealed class DirectWrapper : INativeObject, ICreatableNativeObject<DirectWrapper> {
+						public NativeHandle Handle { get; }
+						public bool Owns { get; }
+						private DirectWrapper (NativeHandle handle, bool owns, int marker)
+						{
+							Handle = handle;
+							Owns = owns;
+						}
+						static DirectWrapper ICreatableNativeObject<DirectWrapper>.Create (NativeHandle handle, bool owns)
+							=> new DirectWrapper (handle, owns, 1);
+					}
+
+					public abstract class FactoryBase<T> : INativeObject, ICreatableNativeObject<T> where T : FactoryBase<T>, new () {
+						public NativeHandle Handle { get; private set; }
+						public bool Owns { get; private set; }
+						static T ICreatableNativeObject<T>.Create (NativeHandle handle, bool owns)
+						{
+							var value = new T ();
+							value.Handle = handle;
+							value.Owns = owns;
+							return value;
+						}
+					}
+				}
+				""");
+			File.WriteAllText (Path.Combine (projectDirectory, "Main.cs"), """
+				// Copyright (c) Microsoft Corporation.
+				// Licensed under the MIT License.
+
+				using System;
+				using FactoryWrappers;
+				using ObjCRuntime;
+
+				public sealed class InheritedWrapper : FactoryBase<InheritedWrapper> { }
+
+				class Program {
+					static void Main ()
+					{
+						var handle = (IntPtr) 0x1234;
+						foreach (var owns in new [] { false, true }) {
+							var direct = Runtime.GetINativeObject<DirectWrapper> (handle, owns);
+							if (direct is null || direct.Handle != handle || direct.Owns != owns)
+								throw new InvalidOperationException ("The private cross-assembly factory was not called correctly.");
+							var inherited = Runtime.GetINativeObject<InheritedWrapper> (handle, owns);
+							if (inherited is null || inherited.Handle != handle || inherited.Owns != owns)
+								throw new InvalidOperationException ("The inherited cross-assembly factory was not called correctly.");
+						}
+						if (Runtime.GetCreatableNativeObject<DirectWrapper> (IntPtr.Zero, false) is not null)
+							throw new InvalidOperationException ("A zero handle must return null.");
+						Console.WriteLine (Environment.GetEnvironmentVariable ("MAGIC_WORD"));
+					}
+				}
+				""");
+			var properties = GetDefaultProperties (runtimeIdentifier);
+			properties ["Registrar"] = registrar;
+			properties ["UseMonoRuntime"] = "false";
+			properties ["LinkMode"] = "Full";
+			var result = DotNet.AssertBuild (projectPath, properties);
+			AssertThatLinkerExecuted (result);
+			ExecuteProjectWithMagicWordAndAssert (projectPath, platform, runtimeIdentifier);
+		}
+
 		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64")]
 		public void DynamicRetainCountExport (ApplePlatform platform, string runtimeIdentifier)

@@ -282,7 +282,7 @@ namespace ARKit {
 		ExistingPlaneGeometry,
 		/// <summary>A detected plane, extended infinitely in all directions.</summary>
 		ExistingPlaneInfinite,
-		/// <summary>A plane estimated from the feature points around the ray, not a detected plane.</summary>
+		/// <summary>A surface estimated from the feature points around the ray, which can be a plane or a nonplanar surface (including a mesh), and isn't necessarily a detected plane.</summary>
 		EstimatedPlane,
 	}
 

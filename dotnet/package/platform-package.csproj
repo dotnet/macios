@@ -48,8 +48,9 @@
                       Version="[$(_ShortPackageVersion)]" PrivateAssets="none" />
     <PackageReference Include="Microsoft.$(_PlatformName).$(AppleTargetFramework).Windows"
                       Version="[$(_ShortPackageVersion)]" PrivateAssets="none" Condition="'$(AppleHasWindows)' == 'true'" />
+    <!-- We only need the mlaunch executable from this package; don't let its assembly or build files flow into apps. -->
     <PackageReference Include="Microsoft.Tools.Mlaunch" Version="[$(MlaunchNuGetVersion)]"
-                      PrivateAssets="none" Condition="'$(ApplePlatformIdentifier)' == 'ios' or '$(ApplePlatformIdentifier)' == 'tvos'" />
+                      PrivateAssets="none" ExcludeAssets="compile;runtime;build;buildTransitive" Condition="'$(ApplePlatformIdentifier)' == 'ios' or '$(ApplePlatformIdentifier)' == 'tvos'" />
   </ItemGroup>
 
   <ItemGroup>

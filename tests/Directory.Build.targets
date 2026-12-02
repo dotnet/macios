@@ -11,6 +11,17 @@
 	<ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' And '$(TargetFrameworkVersion)' != '' And $([MSBuild]::VersionEquals('$(TargetFrameworkVersion)', '12.0')) And '$(TargetPlatformIdentifier)' == 'maccatalyst' And '@(PackageReference->WithMetadataValue('Identity', 'Microsoft.MacCatalyst'))' == ''">
 		<PackageReference Include="Microsoft.MacCatalyst" Version="$(MicrosoftMacCatalystPackageVersion)" />
 	</ItemGroup>
+	<!-- The platform packages define _PlatformName, but their build files aren't imported during restore, and test projects use _PlatformName in project references -->
+	<PropertyGroup Condition="'$(_PlatformName)' == ''">
+		<_PlatformName Condition="'$(TargetPlatformIdentifier)' == 'ios'">iOS</_PlatformName>
+		<_PlatformName Condition="'$(TargetPlatformIdentifier)' == 'tvos'">tvOS</_PlatformName>
+		<_PlatformName Condition="'$(TargetPlatformIdentifier)' == 'macos'">macOS</_PlatformName>
+		<_PlatformName Condition="'$(TargetPlatformIdentifier)' == 'maccatalyst'">MacCatalyst</_PlatformName>
+	</PropertyGroup>
+	<!-- The platform packages we test with are usually prerelease versions, which makes packing stable test libraries fail with NU5104 -->
+	<PropertyGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' And '$(TargetFrameworkVersion)' != '' And $([MSBuild]::VersionEquals('$(TargetFrameworkVersion)', '12.0')) And '$(TargetPlatformIdentifier)' != ''">
+		<NoWarn>$(NoWarn);NU5104</NoWarn>
+	</PropertyGroup>
 
 	<ItemGroup Condition="'$(CUSTOM_DOTNET_VERSION)' != ''">
 		<FrameworkReference Update="Microsoft.NETCore.App" RuntimeFrameworkVersion="$(CUSTOM_DOTNET_VERSION)" />

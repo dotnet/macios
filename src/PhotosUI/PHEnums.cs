@@ -80,7 +80,7 @@ namespace PhotosUI {
 	public enum PHPickerConfigurationAssetRepresentationMode : long {
 		/// <summary>The picker chooses the representation.</summary>
 		Automatic = 0,
-		/// <summary>The current representation of the asset is used, without transcoding.</summary>
+		/// <summary>The current representation of the asset is used, avoiding transcoding if possible.</summary>
 		Current = 1,
 		/// <summary>A representation that's compatible with most apps is used, which may require transcoding.</summary>
 		Compatible = 2,

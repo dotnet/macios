@@ -20860,7 +20860,6 @@ M:SceneKit.SCNPhysicsWorld.UpdateCollisionPairs
 M:SceneKit.SCNProgram.Create
 M:SceneKit.SCNProgram.GetSemantic(System.String)
 M:SceneKit.SCNProgram.HandleBinding(System.String,SceneKit.SCNBufferFrequency,SceneKit.SCNBufferBindingHandler)
-M:SceneKit.SCNQuaternion.#ctor(CoreGraphics.RMatrix3@)
 M:SceneKit.SCNQuaternion.#ctor(System.Numerics.Quaternion)
 M:SceneKit.SCNReferenceNode.#ctor(Foundation.NSUrl)
 M:SceneKit.SCNReferenceNode.CreateFromUrl(Foundation.NSUrl)
@@ -51464,7 +51463,6 @@ T:AVFoundation.AVAudioSessionRenderingMode
 T:AVFoundation.AVAudioSessionResumptionRecommendation
 T:AVFoundation.AVAudioSessionRouteSharingPolicy
 T:AVFoundation.AVAudioSinkNode
-T:AVFoundation.AVAudioSinkNodeReceiverHandler2
 T:AVFoundation.AVAudioSinkNodeReceiverHandlerRaw
 T:AVFoundation.AVAudioSourceNode
 T:AVFoundation.AVAudioSpatializationFormats

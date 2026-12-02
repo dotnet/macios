@@ -22,6 +22,10 @@ namespace Foundation {
 
 	/// <summary>Enumerates the objects in a native collection using the NSFastEnumeration protocol.</summary>
 	/// <typeparam name="T">The managed native object or protocol type of each element.</typeparam>
+	/// <remarks>
+	///   <para>Enumeration reads the native collection without copying its contents to a managed array.</para>
+	///   <para>Do not modify or dispose the collection while enumerating it. Dispose the enumerator to release its native state; this does not dispose the collection.</para>
+	/// </remarks>
 	public sealed class NSFastEnumerator<T> : IEnumerator<T>
 		where T : class, INativeObject {
 		unsafe NSFastEnumerationState* state;
@@ -87,6 +91,8 @@ namespace Foundation {
 
 		#region IEnumerator implementation
 		/// <inheritdoc />
+		/// <exception cref="InvalidOperationException">The collection was modified after enumeration started.</exception>
+		/// <exception cref="ObjectDisposedException">The enumerator or collection has been disposed.</exception>
 		public bool MoveNext ()
 		{
 			ThrowIfDisposed ();
@@ -108,6 +114,8 @@ namespace Foundation {
 		}
 
 		/// <inheritdoc />
+		/// <exception cref="ObjectDisposedException">The enumerator or collection has been disposed.</exception>
+		/// <remarks>Restarts enumeration over the collection's current contents on the next call to <see cref="MoveNext" />.</remarks>
 		public void Reset ()
 		{
 			ThrowIfDisposed ();
@@ -129,6 +137,7 @@ namespace Foundation {
 
 		#region IDisposable implementation
 		/// <inheritdoc />
+		/// <remarks>Releases the native enumeration state without disposing the collection. Calling this method more than once has no effect.</remarks>
 		public void Dispose ()
 		{
 			FreeState ();
@@ -153,6 +162,8 @@ namespace Foundation {
 
 		#region IEnumerator<T> implementation
 		/// <inheritdoc />
+		/// <exception cref="InvalidOperationException">Enumeration has not started, has finished, the collection was modified, or the native collection returned a null object.</exception>
+		/// <exception cref="ObjectDisposedException">The enumerator or collection has been disposed.</exception>
 		public unsafe T Current {
 			get {
 				ThrowIfDisposed ();

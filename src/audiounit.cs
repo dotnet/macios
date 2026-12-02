@@ -848,6 +848,7 @@ namespace AudioUnit {
 	}
 
 	/// <summary>A container that holds <see cref="AUAudioUnitBus" /> objects for an audio unit.</summary>
+	/// <remarks>Enumeration returns the buses in this array as <see cref="AUAudioUnitBus" /> objects.</remarks>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/AudioUnit/Reference/AUAudioUnitBusArray_ClassReference/index.html">Apple documentation for <c>AUAudioUnitBusArray</c></related>
 	[MacCatalyst (13, 1)]

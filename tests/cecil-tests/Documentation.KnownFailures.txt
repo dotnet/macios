@@ -54551,7 +54551,6 @@ T:GameController.GCMicroGamepadSnapshotDataVersion
 T:GameController.GCMouse
 T:GameController.GCMouseInput
 T:GameController.GCMouseMoved
-T:GameController.GCPhysicalInputElementCollection`2
 T:GameController.GCPhysicalInputProfile
 T:GameController.GCProductCategory
 T:GameController.GCQuaternion

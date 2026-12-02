@@ -2854,6 +2854,13 @@ namespace GameController {
 		float MaximumDegreesOfRotation { get; }
 	}
 
+	/// <summary>A collection of physical input elements indexed by their identifiers.</summary>
+	/// <typeparam name="KeyIdentifierType">The string type used for element identifiers.</typeparam>
+	/// <typeparam name="ElementIdentifierType">The type of physical input element in the collection.</typeparam>
+	/// <remarks>
+	///   <para>Enumeration returns the identifier keys, not the input elements.</para>
+	///   <para>Use <see cref="ElementEnumerator" /> to enumerate the input elements.</para>
+	/// </remarks>
 	[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]

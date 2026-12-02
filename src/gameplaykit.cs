@@ -172,6 +172,7 @@ namespace GameplayKit {
 	}
 
 	/// <summary>A collection of <see cref="GameplayKit.GKGoal" /> objects and weights, together defining a cohesive game behavior.</summary>
+	/// <remarks>Enumeration returns the behavior's goals. Use <see cref="GetWeight" /> to retrieve each goal's weight.</remarks>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/GameplayKit/Reference/GKBehavior_Class/index.html">Apple documentation for <c>GKBehavior</c></related>
 	[MacCatalyst (13, 1)]

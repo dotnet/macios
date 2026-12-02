@@ -23272,6 +23272,8 @@ namespace Foundation {
 
 	interface NSOrderedCollectionDifference <TKey> : NSOrderedCollectionDifference {}
 	
+	/// <summary>A collection of changes between two ordered collections.</summary>
+	/// <remarks>Enumeration returns the individual <see cref="NSOrderedCollectionChange" /> objects.</remarks>
 	[BaseType (typeof (NSObject))]
 	[NSFastEnumeration (typeof (NSOrderedCollectionChange))]
 	interface NSOrderedCollectionDifference

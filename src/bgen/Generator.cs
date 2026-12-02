@@ -5134,6 +5134,7 @@ public partial class Generator : IMemberGatherer {
 		if (!isInterface && BindingTouch.SupportsXmlDocumentation) {
 			print ("/// <summary>Returns an enumerator over the objects in this native collection.</summary>");
 			print ("/// <returns>An enumerator that uses the NSFastEnumeration protocol.</returns>");
+			print ("/// <remarks>Enumeration reads the native collection without copying it. Do not modify the collection while enumerating it.</remarks>");
 		}
 		print_generated_code ();
 		print ($"{modifiers}{enumerator} {methodName} ()");

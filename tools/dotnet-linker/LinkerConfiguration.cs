@@ -76,6 +76,7 @@ namespace Xamarin.Linker {
 		public Application Application { get; private set; }
 
 		public IToolLog Logger { get; private set; }
+		public bool HasReportedErrors { get; private set; }
 
 		public IList<string> RegistrationMethods { get; set; } = new List<string> ();
 		public List<string> NativeCodeToCompileAndLink { get; private set; } = new List<string> ();
@@ -1000,11 +1001,13 @@ namespace Xamarin.Linker {
 			foreach (var ex in list) {
 				if (ex is ProductException pe) {
 					if (pe.IsError (context.Configuration.Application)) {
+						context.Configuration.HasReportedErrors = true;
 						log.LogError (pe);
 					} else {
 						log.LogWarning (pe);
 					}
 				} else {
+					context.Configuration.HasReportedErrors = true;
 					log.LogException (ex);
 				}
 			}

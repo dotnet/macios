@@ -2,12 +2,11 @@
 // Licensed under the MIT License.
 
 using Mono.Cecil.Cil;
-using MonoTouch.Tuner;
 
 namespace AssemblyPreparerTests;
 
 [TestFixture]
-public class WarningConfigurationTests {
+public class WarningConfigurationTests : BaseClass {
 	[TestCase ("", false, "", "", ErrorHelper.WarningLevel.Warning)]
 	[TestCase ("MT1234", false, "", "", ErrorHelper.WarningLevel.Disable)]
 	[TestCase ("CS1234;IL1234,MT1234", true, "MT1234", "", ErrorHelper.WarningLevel.Disable)]
@@ -84,34 +83,26 @@ public class WarningConfigurationTests {
 		Assert.That (((ProductException) errors [0]).Code, Is.EqualTo (code), "Promoted diagnostic");
 	}
 
-	[Test]
-	public void PromotedStepWarning ()
+	[TestCase (false)]
+	[TestCase (true)]
+	public void PromotedStepWarning (bool promote)
 	{
-		var logger = new TestLogger { Platform = ApplePlatform.MacOSX };
-		var configuration = CreateConfiguration (logger, 2387);
-		configuration.Application.Optimizations.RemoveDynamicRegistrar = true;
-		var directory = Xamarin.Cache.CreateTemporaryDirectory ();
-		var assemblyPath = Path.Combine (directory, "Test.dll");
-		using (var assembly = AssemblyDefinition.CreateAssembly (new AssemblyNameDefinition ("Test", new Version (1, 0)), "Test", ModuleKind.Dll)) {
-			var module = assembly.MainModule;
-			var platformReference = new AssemblyNameReference ("Microsoft.macOS", new Version (1, 0));
-			module.AssemblyReferences.Add (platformReference);
-			var runtime = new TypeReference ("ObjCRuntime", "Runtime", module, platformReference);
-			var connectMethod = new MethodReference ("ConnectMethod", module.TypeSystem.Void, runtime);
-			var type = new TypeDefinition ("", "Test", TypeAttributes.Public, module.TypeSystem.Object);
-			module.Types.Add (type);
-			var method = new MethodDefinition ("M", MethodAttributes.Public | MethodAttributes.Static, module.TypeSystem.Void);
-			type.Methods.Add (method);
-			method.Body.Instructions.Add (Instruction.Create (OpCodes.Call, connectMethod));
-			method.Body.Instructions.Add (Instruction.Create (OpCodes.Ret));
-			assembly.Write (assemblyPath);
-		}
-		using var loaded = AssemblyDefinition.ReadAssembly (assemblyPath);
-		configuration.Assemblies.Add (loaded);
+		var code = """
+			public class Test {
+				public void M () {
+					ObjCRuntime.Runtime.ConnectMethod (null, new ObjCRuntime.Selector ("test"));
+				}
+			}
+			""";
+		using var preparer = CreatePreparer (ApplePlatform.MacOSX, p => {
+			p.Registrar = RegistrarMode.Dynamic;
+			p.Optimizations.RemoveDynamicRegistrar = true;
+		}, code, out _, extraConfig: promote ? "MSBuildWarningsAsErrors=MM2387" : "");
 
-		new DetectApiUsageStep ().Process (configuration.DerivedLinkContext);
-
-		Assert.That (logger.Errors.Select (v => v.Code), Does.Contain (2387), "Promoted step diagnostic");
+		Assert.That (preparer.Prepare (out var exceptions), Is.EqualTo (!promote), "Preparation result");
+		Assert.That (exceptions, Is.Empty, "Reported diagnostics must not be returned for logging again");
+		var logger = (TestLogger) preparer.Configuration.Logger;
+		Assert.That (logger.Errors.Count (v => v.Code == 2387), Is.EqualTo (promote ? 1 : 0), "Promoted diagnostic is logged once");
 	}
 
 	[Test]

@@ -235,7 +235,7 @@ namespace MLCompute {
 	enum MLCGraphCompilationOptions : ulong {
 		/// <summary>No options.</summary>
 		None = 0x0,
-		/// <summary>Keep the intermediate results of each layer, for debugging.</summary>
+		/// <summary>Keep the intermediate results of layers that have debugging enabled (the per-layer IsDebuggingEnabled property), for debugging.</summary>
 		DebugLayers = 0x1,
 		/// <summary>Don't fuse layers.</summary>
 		DisableLayerFusion = 0x2,

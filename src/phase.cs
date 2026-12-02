@@ -20,15 +20,15 @@ namespace Phase {
 		Manual = 1,
 	}
 
-	/// <summary>Enumerates the rendering states of a sound event.</summary>
+	/// <summary>Enumerates the rendering states of a sound event or an engine.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseRenderingState : long {
-		/// <summary>The sound event is stopped.</summary>
+		/// <summary>Rendering is stopped.</summary>
 		Stopped = 0,
-		/// <summary>The sound event is playing.</summary>
+		/// <summary>Rendering is started.</summary>
 		Started = 1,
-		/// <summary>The sound event is paused.</summary>
+		/// <summary>Rendering is paused.</summary>
 		Paused = 2,
 	}
 

@@ -1987,9 +1987,9 @@ namespace AVFoundation {
 		Portrait = 1,
 		/// <summary>The device is in portrait orientation, upside down.</summary>
 		PortraitUpsideDown = 2,
-		/// <summary>The device is in landscape orientation, rotated to the right.</summary>
+		/// <summary>The device is in landscape orientation, with the charging connector on the right.</summary>
 		LandscapeRight = 3,
-		/// <summary>The device is in landscape orientation, rotated to the left.</summary>
+		/// <summary>The device is in landscape orientation, with the charging connector on the left.</summary>
 		LandscapeLeft = 4,
 	}
 

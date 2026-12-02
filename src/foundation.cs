@@ -1170,113 +1170,163 @@ namespace Foundation {
 	}
 
 	// we follow the API found in swift
+	/// <summary>Enumerates the attribute names used by attributed strings for inflection, Markdown and presentation intents.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	public enum NSAttributedStringNameKey {
 
+		/// <summary>The alternate description of the text, such as the alt text of an image.</summary>
 		[Field ("NSAlternateDescriptionAttributeName")]
 		AlternateDescription,
 
+		/// <summary>The URL of the image for the text.</summary>
 		[Field ("NSImageURLAttributeName")]
 		ImageUrl,
 
+		/// <summary>The inflection rule applied to the text.</summary>
 		[Field ("NSInflectionRuleAttributeName")]
 		InflectionRule,
 
+		/// <summary>The alternative text to use if the text can't be inflected.</summary>
 		[Field ("NSInflectionAlternativeAttributeName")]
 		InflectionAlternative,
 
+		/// <summary>The inline presentation intent of the text.</summary>
 		[Field ("NSInlinePresentationIntentAttributeName")]
 		InlinePresentationIntent,
 
+		/// <summary>The language identifier of the text.</summary>
 		[Field ("NSLanguageIdentifierAttributeName")]
 		LanguageIdentifier,
 
+		/// <summary>The position in the Markdown source that the text came from.</summary>
 		[TV (16, 0), iOS (16, 0)]
 		[MacCatalyst (16, 0)]
 		[Field ("NSMarkdownSourcePositionAttributeName")]
 		MarkdownSourcePosition,
 
+		/// <summary>The morphology used to inflect the text.</summary>
 		[Field ("NSMorphologyAttributeName")]
 		Morphology,
 
+		/// <summary>The block-level presentation intent of the text.</summary>
 		[Field ("NSPresentationIntentAttributeName")]
 		PresentationIntentAttributeName,
 
+		/// <summary>The index of the replacement the text belongs to.</summary>
 		[Field ("NSReplacementIndexAttributeName")]
 		ReplacementIndex,
 
+		/// <summary>The argument the text must agree with when inflected.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("NSInflectionAgreementArgumentAttributeName")]
 		InflectionAgreementArgument,
 
+		/// <summary>The concept the text must agree with when inflected.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("NSInflectionAgreementConceptAttributeName")]
 		InflectionAgreementConcept,
 
+		/// <summary>The concept the text refers to when inflected.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("NSInflectionReferentConceptAttributeName")]
 		InflectionReferentConcept,
 
+		/// <summary>The localized number format applied to the text.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("NSLocalizedNumberFormatAttributeName")]
 		LocalizedNumberFormat,
 
+		/// <summary>The delimiter that separates the items of a list.</summary>
 		[TV (26, 0), Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 		[Field ("NSListItemDelimiterAttributeName")]
 		ListItemDelimiter,
 	}
 
+	/// <summary>Enumerates grammatical cases.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum NSGrammaticalCase : long {
+		/// <summary>The case isn't set.</summary>
 		NotSet = 0,
+		/// <summary>Nominative.</summary>
 		Nominative,
+		/// <summary>Accusative.</summary>
 		Accusative,
+		/// <summary>Dative.</summary>
 		Dative,
+		/// <summary>Genitive.</summary>
 		Genitive,
+		/// <summary>Prepositional.</summary>
 		Prepositional,
+		/// <summary>Ablative.</summary>
 		Ablative,
+		/// <summary>Adessive.</summary>
 		Adessive,
+		/// <summary>Allative.</summary>
 		Allative,
+		/// <summary>Elative.</summary>
 		Elative,
+		/// <summary>Illative.</summary>
 		Illative,
+		/// <summary>Essive.</summary>
 		Essive,
+		/// <summary>Inessive.</summary>
 		Inessive,
+		/// <summary>Locative.</summary>
 		Locative,
+		/// <summary>Translative.</summary>
 		Translative,
 	}
 
+	/// <summary>Enumerates grammatical pronoun types.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum NSGrammaticalPronounType : long {
+		/// <summary>The pronoun type isn't set.</summary>
 		NotSet = 0,
+		/// <summary>A personal pronoun.</summary>
 		Personal,
+		/// <summary>A reflexive pronoun.</summary>
 		Reflexive,
+		/// <summary>A possessive pronoun.</summary>
 		Possessive,
 	}
 
+	/// <summary>Enumerates grammatical definiteness.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum NSGrammaticalDefiniteness : long {
+		/// <summary>The definiteness isn't set.</summary>
 		NotSet = 0,
+		/// <summary>Indefinite.</summary>
 		Indefinite,
+		/// <summary>Definite.</summary>
 		Definite,
 	}
 
+	/// <summary>Enumerates grammatical determination.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum NSGrammaticalDetermination : long {
+		/// <summary>The determination isn't set.</summary>
 		NotSet = 0,
+		/// <summary>The word doesn't depend on another word for its form.</summary>
 		Independent,
+		/// <summary>The word depends on another word for its form.</summary>
 		Dependent,
 	}
 
+	/// <summary>Enumerates grammatical persons.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum NSGrammaticalPerson : long {
+		/// <summary>The person isn't set.</summary>
 		NotSet = 0,
+		/// <summary>First person.</summary>
 		First,
+		/// <summary>Second person.</summary>
 		Second,
+		/// <summary>Third person.</summary>
 		Third,
 	}
 
@@ -5840,12 +5890,17 @@ namespace Foundation {
 		bool Compress (NSDataCompressionAlgorithm algorithm, [NullAllowed] out NSError error);
 	}
 
+	/// <summary>Enumerates the algorithms for compressing data.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NSDataCompressionAlgorithm : long {
+		/// <summary>The LZFSE algorithm.</summary>
 		Lzfse = 0,
+		/// <summary>The LZ4 algorithm.</summary>
 		Lz4,
+		/// <summary>The LZMA algorithm.</summary>
 		Lzma,
+		/// <summary>The zlib algorithm.</summary>
 		Zlib,
 	}
 
@@ -22477,19 +22532,27 @@ namespace Foundation {
 		string GetString ([NullAllowed] NSObject obj);
 	}
 
+	/// <summary>Enumerates the styles of a relative date and time formatter.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NSRelativeDateTimeFormatterStyle : long {
+		/// <summary>Uses numbers, such as "1 day ago".</summary>
 		Numeric = 0,
+		/// <summary>Uses names where possible, such as "yesterday".</summary>
 		Named,
 	}
 
+	/// <summary>Enumerates the styles of the units in a relative date and time formatter.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NSRelativeDateTimeFormatterUnitsStyle : long {
+		/// <summary>Uses full unit names, such as "1 month ago".</summary>
 		Full = 0,
+		/// <summary>Spells out the numbers, such as "one month ago".</summary>
 		SpellOut,
+		/// <summary>Uses short unit names, such as "1 mo. ago".</summary>
 		Short,
+		/// <summary>Uses the shortest unit names, such as "1 mo. ago".</summary>
 		Abbreviated,
 	}
 
@@ -22526,18 +22589,25 @@ namespace Foundation {
 		string GetString ([NullAllowed] NSObject obj);
 	}
 
+	/// <summary>Enumerates the types of changes in a collection.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NSCollectionChangeType : long {
+		/// <summary>An object was inserted.</summary>
 		Insert,
+		/// <summary>An object was removed.</summary>
 		Remove,
 	}
 
+	/// <summary>Enumerates the options for calculating the difference between two ordered collections.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NSOrderedCollectionDifferenceCalculationOptions : ulong {
+		/// <summary>The difference doesn't include the inserted objects.</summary>
 		OmitInsertedObjects = (1uL << 0),
+		/// <summary>The difference doesn't include the removed objects.</summary>
 		OmitRemovedObjects = (1uL << 1),
+		/// <summary>Detects objects that were moved, by associating the matching removals and insertions through their associated index.</summary>
 		InferMoves = (1uL << 2),
 	}
 
@@ -22697,10 +22767,13 @@ namespace Foundation {
 		NSUnitInformationStorage Kibibits { get; }
 	}
 
+	/// <summary>Enumerates the types of WebSocket messages.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NSUrlSessionWebSocketMessageType : long {
+		/// <summary>A binary message.</summary>
 		Data = 0,
+		/// <summary>A text message.</summary>
 		String = 1,
 	}
 
@@ -22727,21 +22800,35 @@ namespace Foundation {
 		string String { get; }
 	}
 
+	/// <summary>Enumerates the close codes of a WebSocket connection.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NSUrlSessionWebSocketCloseCode : long {
+		/// <summary>The close code is invalid.</summary>
 		Invalid = 0,
+		/// <summary>The connection closed normally.</summary>
 		NormalClosure = 1000,
+		/// <summary>The endpoint is going away, for instance because the server is shutting down.</summary>
 		GoingAway = 1001,
+		/// <summary>The connection closed because of a protocol error.</summary>
 		ProtocolError = 1002,
+		/// <summary>The connection closed because the endpoint received data it can't accept.</summary>
 		UnsupportedData = 1003,
+		/// <summary>No close code was received.</summary>
 		NoStatusReceived = 1005,
+		/// <summary>The connection closed abnormally, without a close frame.</summary>
 		AbnormalClosure = 1006,
+		/// <summary>The connection closed because a message had invalid data.</summary>
 		InvalidFramePayloadData = 1007,
+		/// <summary>The connection closed because a message violated the endpoint's policy.</summary>
 		PolicyViolation = 1008,
+		/// <summary>The connection closed because a message was too big.</summary>
 		MessageTooBig = 1009,
+		/// <summary>The connection closed because the server didn't negotiate an extension the client requires.</summary>
 		MandatoryExtensionMissing = 1010,
+		/// <summary>The connection closed because of an unexpected error on the server.</summary>
 		InternalServerError = 1011,
+		/// <summary>The connection closed because the TLS handshake failed.</summary>
 		TlsHandshakeFailure = 1015,
 	}
 
@@ -22788,21 +22875,29 @@ namespace Foundation {
 		void DidClose (NSUrlSession session, NSUrlSessionWebSocketTask webSocketTask, NSUrlSessionWebSocketCloseCode closeCode, [NullAllowed] NSData reason);
 	}
 
+	/// <summary>Enumerates why the network is unavailable for a URL request.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NSUrlErrorNetworkUnavailableReason : long {
+		/// <summary>The request isn't allowed to use the cellular network.</summary>
 		Cellular = 0,
+		/// <summary>The request isn't allowed to use an expensive network.</summary>
 		Expensive = 1,
+		/// <summary>The request isn't allowed to use a network in Low Data Mode.</summary>
 		Constrained = 2,
+		/// <summary>The request isn't allowed to use an ultra-constrained network.</summary>
 		[TV (26, 1), Mac (26, 1), iOS (26, 1)]
 		UltraConstrained = 3,
 	}
 
+	/// <summary>Enumerates the results of a background activity.</summary>
 	[NoTV, NoiOS]
 	[NoMacCatalyst]
 	[Native]
 	public enum NSBackgroundActivityResult : long {
+		/// <summary>The activity finished.</summary>
 		Finished = 1,
+		/// <summary>The activity should be run again later.</summary>
 		Deferred = 2,
 	}
 
@@ -22844,14 +22939,20 @@ namespace Foundation {
 		bool ShouldDefer { get; }
 	}
 
+	/// <summary>Enumerates the protocols used to resolve a domain name.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum NSUrlSessionTaskMetricsDomainResolutionProtocol : long {
+		/// <summary>The protocol is unknown.</summary>
 		Unknown,
+		/// <summary>DNS over UDP.</summary>
 		Udp,
+		/// <summary>DNS over TCP.</summary>
 		Tcp,
+		/// <summary>DNS over TLS.</summary>
 		Tls,
+		/// <summary>DNS over HTTPS.</summary>
 		Https,
 	}
 
@@ -23473,25 +23574,35 @@ namespace Foundation {
 		NSLocalizedNumberFormatRule Automatic { get; }
 	}
 
+	/// <summary>Enumerates the synchronization controls a file provider supports.</summary>
 	[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum NSFileManagerSupportedSyncControls : ulong {
+		/// <summary>Synchronization can be paused.</summary>
 		PauseSync = 1uL << 0,
+		/// <summary>An upload can be made to fail if there's a conflict.</summary>
 		FailUploadOnConflict = 1uL << 1,
 	}
 
+	/// <summary>Enumerates what happens to local changes when synchronization is resumed.</summary>
 	[MacCatalyst (26, 0), NoTV, Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum NSFileManagerResumeSyncBehavior : long {
+		/// <summary>Keeps the local changes.</summary>
 		PreserveLocalChanges = 0,
+		/// <summary>Uploads the local changes first, and fails if there's a conflict.</summary>
 		AfterUploadWithFailOnConflict = 1,
+		/// <summary>Discards the local changes.</summary>
 		DropLocalChanges = 2,
 	}
 
+	/// <summary>Enumerates what happens when uploading a local version of a file that conflicts with the remote version.</summary>
 	[MacCatalyst (26, 0), NoTV, Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum NSFileManagerUploadLocalVersionConflictPolicy : long {
+		/// <summary>Uses the default conflict handling.</summary>
 		Default = 0,
+		/// <summary>The upload fails if there's a conflict.</summary>
 		FailOnConflict = 1,
 	}
 

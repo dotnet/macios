@@ -11,7 +11,6 @@ Native libraries and frameworks (`.xcframework`, `.framework`, `.a`, and `.dylib
    <ItemGroup>
      <NativeReference Include="path/to/MyLibrary.xcframework">
        <Kind>Framework</Kind>
-       <SmartLink>True</SmartLink>
      </NativeReference>
    </ItemGroup>
    ```

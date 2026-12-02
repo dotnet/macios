@@ -7,6 +7,66 @@ using Xamarin.Linker;
 namespace AssemblyPreparerTests;
 
 public class RegistrarTests : BaseClass {
+	[TestCase ("System.DayOfWeek", "System.DayOfWeek")]
+	[TestCase ("int", "System.Int32")]
+	[TestCase ("object", "System.Object")]
+	[TestCase ("Wrapper<int>", "System.Int32")]
+	public void NonNativeGenericArgument (string argumentType, string invalidType)
+	{
+		var code = $$"""
+		using Foundation;
+
+		class Wrapper<T> : NSObject {
+		}
+
+		class MyClass : NSObject {
+			[Export ("value")]
+			public Wrapper<{{argumentType}}> Value => null;
+		}
+		""";
+
+		using var preparer = CreatePreparer (ApplePlatform.MacOSX, p => p.Registrar = RegistrarMode.ManagedStatic, code, out _,
+			extraConfig: $"UnmanagedCallersOnlyMapPath={Path.Combine (Xamarin.Cache.CreateTemporaryDirectory (), "uco.txt")}");
+		preparer.Prepare (out _);
+
+		var logger = (TestLogger) preparer.Configuration.Logger;
+		var exception = logger.Errors.Single (v => v.Code == 4138);
+		var innerException = exception.InnerException as ProductException;
+		Assert.That (innerException?.Code, Is.EqualTo (4167), "Generic argument error");
+		Assert.That (innerException?.Message, Does.Contain ($"doesn't implement INativeObject ({invalidType})"), "Invalid generic argument");
+	}
+
+	[Test]
+	public void SupportedGenericSignatures ()
+	{
+		var code = """
+		using Foundation;
+
+		class Wrapper<T> : NSObject {
+		}
+
+		class EnumWrapper : Wrapper<System.DayOfWeek> {
+		}
+
+		class MyClass : NSObject {
+			[Export ("nativeObject")]
+			public Wrapper<NSObject> NativeObject => null;
+
+			[Export ("protocol")]
+			public Wrapper<INSFileManagerDelegate> Protocol => null;
+
+			[Export ("specialized")]
+			public EnumWrapper Specialized => null;
+		}
+		""";
+
+		using var preparer = CreatePreparer (ApplePlatform.MacOSX, p => p.Registrar = RegistrarMode.ManagedStatic, code, out _,
+			extraConfig: $"UnmanagedCallersOnlyMapPath={Path.Combine (Xamarin.Cache.CreateTemporaryDirectory (), "uco.txt")}");
+		AssertPrepare (preparer);
+		var logger = (TestLogger) preparer.Configuration.Logger;
+		Assert.That (logger.Errors, Is.Empty, "Registrar errors");
+	}
+
 	[TestCase (ApplePlatform.iOS)]
 	[TestCase (ApplePlatform.MacCatalyst)]
 	public void TrimmedModelProtocolConformance (ApplePlatform platform)
@@ -57,7 +117,7 @@ public class RegistrarTests : BaseClass {
 		TypeMapOutputDirectory={Path.Combine (tempDir, "typemaps")}
 		UnmanagedCallersOnlyMapPath={Path.Combine (tempDir, "uco.txt")}
 		";
-		using var preparer = CreatePreparer (platform, true, p => p.Registrar = RegistrarMode.TrimmableStatic,
+		using var preparer = CreatePreparer (platform, p => p.Registrar = RegistrarMode.TrimmableStatic,
 			code, out _, extraConfig: config, hotReloadCompatibleBuild: true);
 		AssertPrepare (preparer);
 
@@ -126,7 +186,7 @@ public class RegistrarTests : BaseClass {
 			}
 			""";
 
-		using var preparer = CreatePreparer (ApplePlatform.iOS, false, p => p.Registrar = registrar, code, out _,
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = registrar, code, out _,
 			extraConfig: $"UnmanagedCallersOnlyMapPath={Path.Combine (Xamarin.Cache.CreateTemporaryDirectory (), "uco.txt")}");
 		preparer.Prepare (out _);
 		if (registrar == RegistrarMode.Static)
@@ -172,7 +232,7 @@ public class RegistrarTests : BaseClass {
 			}
 			""";
 
-		using var preparer = CreatePreparer (ApplePlatform.iOS, false, p => p.Registrar = registrar, code, out _,
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = registrar, code, out _,
 			extraConfig: $"UnmanagedCallersOnlyMapPath={Path.Combine (Xamarin.Cache.CreateTemporaryDirectory (), "uco.txt")}");
 		AssertPrepare (preparer);
 		if (registrar == RegistrarMode.Static)
@@ -198,7 +258,7 @@ public class RegistrarTests : BaseClass {
 		}
 		";
 
-		using var preparer = CreatePreparer (ApplePlatform.iOS, false, p => p.Registrar = RegistrarMode.ManagedStatic, code, out _);
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = RegistrarMode.ManagedStatic, code, out _);
 		preparer.Prepare (out _);
 
 		var logger = (TestLogger) preparer.Configuration.Logger;
@@ -222,6 +282,6 @@ public class RegistrarTests : BaseClass {
 		}
 		";
 
-		AssertPrepare (ApplePlatform.iOS, false, RegistrarMode.ManagedStatic, code, out _);
+		AssertPrepare (ApplePlatform.iOS, RegistrarMode.ManagedStatic, code, out _);
 	}
 }

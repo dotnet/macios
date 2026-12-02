@@ -123,6 +123,9 @@ namespace CoreGraphics {
 			this = Transpose (this);
 		}
 
+		/// <summary>Returns the transpose of a matrix.</summary>
+		/// <param name="matrix">The matrix to transpose.</param>
+		/// <returns>The matrix with its rows and columns exchanged.</returns>
 #if XAMCORE_5_0
 		public static NMatrix3 Transpose (in NMatrix3 matrix)
 #else
@@ -138,6 +141,9 @@ namespace CoreGraphics {
 			return result;
 		}
 
+		/// <summary>Stores the transpose of a matrix in <paramref name="result"/>.</summary>
+		/// <param name="mat">The matrix to transpose.</param>
+		/// <param name="result">The matrix with its rows and columns exchanged.</param>
 #if XAMCORE_5_0
 		public static void Transpose (in NMatrix3 mat, out NMatrix3 result)
 #else
@@ -158,6 +164,10 @@ namespace CoreGraphics {
 			result.dummy2 = 0;
 		}
 
+		/// <summary>Multiplies two matrices in the order <paramref name="left"/> × <paramref name="right"/>.</summary>
+		/// <param name="left">The left matrix.</param>
+		/// <param name="right">The right matrix.</param>
+		/// <returns>The matrix product.</returns>
 #if XAMCORE_5_0
 		public static NMatrix3 Multiply (in NMatrix3 left, in NMatrix3 right)
 #else
@@ -173,6 +183,10 @@ namespace CoreGraphics {
 			return result;
 		}
 
+		/// <summary>Stores the matrix product <paramref name="left"/> × <paramref name="right"/> in <paramref name="result"/>.</summary>
+		/// <param name="left">The left matrix.</param>
+		/// <param name="right">The right matrix.</param>
+		/// <param name="result">The matrix product.</param>
 #if XAMCORE_5_0
 		public static void Multiply (in NMatrix3 left, in NMatrix3 right, out NMatrix3 result)
 #else

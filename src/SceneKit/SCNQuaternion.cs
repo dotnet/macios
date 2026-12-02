@@ -82,6 +82,8 @@ namespace SceneKit {
 			: this (new SCNVector3 (x, y, z), w)
 		{ }
 
+		/// <summary>Creates a quaternion from a rotation matrix.</summary>
+		/// <param name="matrix">The rotation matrix to convert.</param>
 #if XAMCORE_5_0
 		public SCNQuaternion (in Matrix3 matrix)
 #else

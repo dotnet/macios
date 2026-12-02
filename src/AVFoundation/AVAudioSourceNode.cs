@@ -24,12 +24,13 @@ namespace AVFoundation {
 	// Note: broken = made to work with a workaround, which makes this even messier.
 	//
 
-	/// <summary>The delegate that will be called in a callback from <see cref="AVAudioSourceNode" />.</summary>
-	/// <returns>An OSStatus result code. Return 0 to indicate success.</returns>
-	/// <param name="isSilence">Indicates whether the supplied audio data only contains silence.</param>
-	/// <param name="timestamp">The timestamp the audio renders (HAL time).</param>
+	/// <summary>Supplies audio data for an <see cref="AVAudioSourceNode" />.</summary>
+	/// <param name="isSilence">Set to <see langword="true" /> if the supplied audio contains only silence; otherwise, set to <see langword="false" />.</param>
+	/// <param name="timestamp">The time at which the supplied audio will be rendered.</param>
 	/// <param name="frameCount">The number of frames of audio to supply.</param>
-	/// <param name="outputData">The <see cref="AudioToolbox.AudioBuffers" /> that contains the supplied audio data when the callback returns.</param>
+	/// <param name="outputData">The buffers to fill with audio data. Use these buffers only during the callback.</param>
+	/// <returns>An OSStatus code: zero for success, or an error code.</returns>
+	/// <remarks>Treat the timestamp as read-only. When rendering in realtime, the callback must not block.</remarks>
 #if XAMCORE_5_0
 	public delegate /* OSStatus */ int AVAudioSourceNodeRenderHandler (ref bool isSilence, in AudioTimeStamp timestamp, uint frameCount, AudioBuffers outputData);
 #else
@@ -37,6 +38,13 @@ namespace AVFoundation {
 #endif
 
 #if !XAMCORE_5_0
+	/// <summary>Supplies audio data for an <see cref="AVAudioSourceNode" /> using the legacy callback signature.</summary>
+	/// <param name="isSilence">Set to <see langword="true" /> if the supplied audio contains only silence; otherwise, set to <see langword="false" />.</param>
+	/// <param name="timestamp">The time at which the supplied audio will be rendered.</param>
+	/// <param name="frameCount">The number of frames of audio to supply.</param>
+	/// <param name="outputData">The buffers to fill with audio data. Assigning a different <see cref="AudioBuffers" /> instance to this parameter has no effect.</param>
+	/// <returns>An OSStatus code: zero for success, or an error code.</returns>
+	/// <remarks>Treat the timestamp as read-only and use the buffers only during the callback. When rendering in realtime, the callback must not block.</remarks>
 	[EditorBrowsable (EditorBrowsableState.Never)]
 	public delegate /* OSStatus */ int AVAudioSourceNodeRenderHandler (ref bool isSilence, ref AudioTimeStamp timestamp, uint frameCount, ref AudioBuffers outputData);
 #endif // XAMCORE_5_0

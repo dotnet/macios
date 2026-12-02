@@ -817,10 +817,10 @@ namespace SceneKit {
 
 		#region Transform
 
-		/// <summary>Transform a Vector by the given Matrix</summary>
-		/// <param name="vec">The column vector to transform</param>
-		/// <param name="mat">The desired transformation</param>
-		/// <returns>The transformed vector</returns>
+		/// <summary>Multiplies a matrix by a four-dimensional column vector.</summary>
+		/// <param name="vec">The column vector to transform.</param>
+		/// <param name="mat">The transformation matrix.</param>
+		/// <returns>The transformed vector, without a perspective divide.</returns>
 #if XAMCORE_5_0
 		public static SCNVector4 Transform (SCNVector4 vec, in SCNMatrix4 mat)
 #else
@@ -835,10 +835,10 @@ namespace SceneKit {
 			return result;
 		}
 
-		/// <summary>Transform a Vector by the given Matrix.</summary>
-		/// <param name="vec">The column vector to transform</param>
-		/// <param name="mat">The desired transformation</param>
-		/// <param name="result">The transformed vector</param>
+		/// <summary>Multiplies a matrix by a four-dimensional column vector.</summary>
+		/// <param name="vec">The column vector to transform.</param>
+		/// <param name="mat">The transformation matrix.</param>
+		/// <param name="result">The transformed vector, without a perspective divide.</param>
 #if XAMCORE_5_0
 		public static void Transform (ref SCNVector4 vec, in SCNMatrix4 mat, out SCNVector4 result)
 #else

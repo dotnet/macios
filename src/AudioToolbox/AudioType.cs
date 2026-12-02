@@ -337,10 +337,9 @@ namespace AudioToolbox {
 			return desc;
 		}
 
-		/// <param name="format">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the channel layout tags supported for encoding the specified audio format.</summary>
+		/// <param name="format">The audio format to query.</param>
+		/// <returns>The supported channel layout tags, or <see langword="null" /> if the query fails.</returns>
 #if XAMCORE_5_0
 		public unsafe static AudioChannelLayoutTag []? GetAvailableEncodeChannelLayoutTags (in AudioStreamBasicDescription format)
 #else
@@ -369,10 +368,9 @@ namespace AudioToolbox {
 			}
 		}
 
-		/// <param name="format">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the channel counts supported for encoding the specified audio format.</summary>
+		/// <param name="format">The audio format to query.</param>
+		/// <returns>The supported channel counts, or <see langword="null" /> if the query fails.</returns>
 #if XAMCORE_5_0
 		public unsafe static int []? GetAvailableEncodeNumberChannels (in AudioStreamBasicDescription format)
 #else

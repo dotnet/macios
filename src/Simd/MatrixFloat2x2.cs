@@ -80,6 +80,9 @@ namespace CoreGraphics {
 			return new NMatrix2 (mat.M11, mat.M21, mat.M12, mat.M22);
 		}
 
+		/// <summary>Stores the transpose of a matrix in <paramref name="result"/>.</summary>
+		/// <param name="mat">The matrix to transpose.</param>
+		/// <param name="result">The matrix with its rows and columns exchanged.</param>
 #if XAMCORE_5_0
 		public static void Transpose (in NMatrix2 mat, out NMatrix2 result)
 #else
@@ -92,6 +95,10 @@ namespace CoreGraphics {
 			result.M22 = mat.M22;
 		}
 
+		/// <summary>Multiplies two matrices in the order <paramref name="left"/> × <paramref name="right"/>.</summary>
+		/// <param name="left">The left matrix.</param>
+		/// <param name="right">The right matrix.</param>
+		/// <returns>The matrix product.</returns>
 		public static NMatrix2 Multiply (NMatrix2 left, NMatrix2 right)
 		{
 			NMatrix2 result;
@@ -103,6 +110,10 @@ namespace CoreGraphics {
 			return result;
 		}
 
+		/// <summary>Stores the matrix product <paramref name="left"/> × <paramref name="right"/> in <paramref name="result"/>.</summary>
+		/// <param name="left">The left matrix.</param>
+		/// <param name="right">The right matrix.</param>
+		/// <param name="result">The matrix product.</param>
 #if XAMCORE_5_0
 		public static void Multiply (in NMatrix2 left, in NMatrix2 right, out NMatrix2 result)
 #else

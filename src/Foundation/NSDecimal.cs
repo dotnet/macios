@@ -88,7 +88,7 @@ namespace Foundation {
 		/// <summary>Rounds an <see cref="NSDecimal"/> value to the specified number of decimal places using the specified rounding mode.</summary>
 		/// <param name="result">The rounded result.</param>
 		/// <param name="number">The number to round.</param>
-		/// <param name="scale">The number of decimal places to round to.</param>
+		/// <param name="scale">The number of decimal places to keep. Negative values round to tens, hundreds, and so on. For example, -2 rounds to a multiple of 100.</param>
 		/// <param name="mode">The <see cref="NSRoundingMode"/> to use.</param>
 #if XAMCORE_5_0
 		public unsafe static void Round (out NSDecimal result, in NSDecimal number, nint scale, NSRoundingMode mode)
@@ -284,6 +284,7 @@ namespace Foundation {
 		/// <param name="left">The first value to add.</param>
 		/// <param name="right">The second value to add.</param>
 		/// <returns>The sum of the two values.</returns>
+		/// <remarks>Uses <see cref="NSRoundingMode.Plain"/> rounding and does not report calculation errors.</remarks>
 		public static NSDecimal operator + (NSDecimal left, NSDecimal right)
 		{
 			NSDecimal result;
@@ -300,6 +301,7 @@ namespace Foundation {
 		/// <param name="left">The value to subtract from.</param>
 		/// <param name="right">The value to subtract.</param>
 		/// <returns>The difference between the two values.</returns>
+		/// <remarks>Uses <see cref="NSRoundingMode.Plain"/> rounding and does not report calculation errors.</remarks>
 		public static NSDecimal operator - (NSDecimal left, NSDecimal right)
 		{
 			NSDecimal result;
@@ -316,6 +318,7 @@ namespace Foundation {
 		/// <param name="left">The first value to multiply.</param>
 		/// <param name="right">The second value to multiply.</param>
 		/// <returns>The product of the two values.</returns>
+		/// <remarks>Uses <see cref="NSRoundingMode.Plain"/> rounding and does not report calculation errors.</remarks>
 		public static NSDecimal operator * (NSDecimal left, NSDecimal right)
 		{
 			NSDecimal result;
@@ -332,6 +335,7 @@ namespace Foundation {
 		/// <param name="left">The dividend.</param>
 		/// <param name="right">The divisor.</param>
 		/// <returns>The quotient of the two values.</returns>
+		/// <remarks>Uses <see cref="NSRoundingMode.Plain"/> rounding and does not report calculation errors.</remarks>
 		public static NSDecimal operator / (NSDecimal left, NSDecimal right)
 		{
 			NSDecimal result;

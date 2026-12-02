@@ -359,10 +359,9 @@ namespace MetalPerformanceShaders {
 		//		[Export ("initWithDevice:")]
 		//		NativeHandle Constructor (IMTLDevice device);
 
-		/// <param name="device">The device on which the histogram filter will be run.</param>
-		/// <param name="histogramInfo">Configuration data for the histogram.</param>
 		/// <summary>Creates a new <c>MPSImageHistogram</c> for the specified <paramref name="device" />.</summary>
-		/// <remarks>To be added.</remarks>
+		/// <param name="device">The device on which the histogram filter will run.</param>
+		/// <param name="histogramInfo">The histogram configuration. This value is not modified.</param>
 		[Export ("initWithDevice:histogramInfo:")]
 		[DesignatedInitializer]
 		[MarshalDirective (NativePrefix = "xamarin_simd__", Library = "__Internal")]
@@ -408,10 +407,9 @@ namespace MetalPerformanceShaders {
 	[BaseType (typeof (MPSUnaryImageKernel))]
 	[DisableDefaultCtor]
 	interface MPSImageHistogramEqualization {
-		/// <param name="device">The device on which the histogram equalization will be run.</param>
-		/// <param name="histogramInfo">The histogram format.</param>
 		/// <summary>Creates a new <c>MPSImageHistogramEqualization</c> for the specified <paramref name="device" /> and <paramref name="histogramInfo" />.</summary>
-		/// <remarks>To be added.</remarks>
+		/// <param name="device">The device on which histogram equalization will run.</param>
+		/// <param name="histogramInfo">The histogram configuration. This value is not modified.</param>
 		[Export ("initWithDevice:histogramInfo:")]
 		[DesignatedInitializer]
 		[MarshalDirective (NativePrefix = "xamarin_simd__", Library = "__Internal")]
@@ -460,10 +458,9 @@ namespace MetalPerformanceShaders {
 	[BaseType (typeof (MPSUnaryImageKernel))]
 	[DisableDefaultCtor]
 	interface MPSImageHistogramSpecification {
-		/// <param name="device">The device on which the histogram specification will be run.</param>
-		/// <param name="histogramInfo">The histogram format.</param>
 		/// <summary>Creates a new <c>MPSImageHistogramSpecification</c> for the specified <paramref name="device" /> and <paramref name="histogramInfo" />.</summary>
-		/// <remarks>To be added.</remarks>
+		/// <param name="device">The device on which histogram matching will run.</param>
+		/// <param name="histogramInfo">The histogram configuration. This value is not modified.</param>
 		[Export ("initWithDevice:histogramInfo:")]
 		[DesignatedInitializer]
 		[MarshalDirective (NativePrefix = "xamarin_simd__", Library = "__Internal")]
@@ -12090,10 +12087,9 @@ namespace MetalPerformanceShaders {
 			get;
 		}
 
-		/// <param name="device">To be added.</param>
-		/// <param name="histogramInfo">To be added.</param>
-		/// <summary>To be added.</summary>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Creates a normalized histogram filter with the specified configuration.</summary>
+		/// <param name="device">The device on which the filter will run.</param>
+		/// <param name="histogramInfo">The histogram configuration. This value is not modified.</param>
 		[Export ("initWithDevice:histogramInfo:")]
 		[DesignatedInitializer]
 		[MarshalDirective (NativePrefix = "xamarin_simd__", Library = "__Internal")]

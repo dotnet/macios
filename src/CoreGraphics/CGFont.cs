@@ -349,6 +349,10 @@ namespace CoreGraphics {
 			return new CTFont (CTFontCreateWithGraphicsFont (Handle, size, null, IntPtr.Zero), true);
 		}
 
+		/// <summary>Creates a Core Text font from this graphics font with the specified size and transformation.</summary>
+		/// <param name="size">The font size, in points, or zero to use the default size of 12 points.</param>
+		/// <param name="matrix">The transformation matrix for the new font.</param>
+		/// <returns>A new Core Text font.</returns>
 #if XAMCORE_5_0
 		public unsafe CTFont ToCTFont (nfloat size, in CGAffineTransform matrix)
 #else

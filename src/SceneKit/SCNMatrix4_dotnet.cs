@@ -179,7 +179,7 @@ namespace SceneKit {
 		}
 
 		/// <summary>
-		/// The top row of this matrix
+		/// Gets or sets the top row of this matrix.
 		/// </summary>
 		public SCNVector4 Row0 {
 			readonly get { return new SCNVector4 (Column0.X, Column1.X, Column2.X, Column3.X); }
@@ -192,7 +192,7 @@ namespace SceneKit {
 		}
 
 		/// <summary>
-		/// The second row of this matrix
+		/// Gets or sets the second row of this matrix.
 		/// </summary>
 		public SCNVector4 Row1 {
 			readonly get { return new SCNVector4 (Column0.Y, Column1.Y, Column2.Y, Column3.Y); }
@@ -205,7 +205,7 @@ namespace SceneKit {
 		}
 
 		/// <summary>
-		/// The third row of this matrix
+		/// Gets or sets the third row of this matrix.
 		/// </summary>
 		public SCNVector4 Row2 {
 			readonly get { return new SCNVector4 (Column0.Z, Column1.Z, Column2.Z, Column3.Z); }
@@ -218,7 +218,7 @@ namespace SceneKit {
 		}
 
 		/// <summary>
-		/// The last row of this matrix
+		/// Gets or sets the bottom row of this matrix.
 		/// </summary>
 		public SCNVector4 Row3 {
 			readonly get { return new SCNVector4 (Column0.W, Column1.W, Column2.W, Column3.W); }
@@ -962,22 +962,18 @@ namespace SceneKit {
 		/// <summary>
 		/// Combines two transformation matrices.
 		/// </summary>
-		/// <remarks>
-		/// Combining two transformation matrices means using matrix multiplication to multiply them in the reverse order (secondTransformation * firstTransformation).
-		/// </remarks>
 		/// <param name="firstTransformation">The first transformation of the combination.</param>
 		/// <param name="secondTransformation">The second transformation of the combination.</param>
-		/// <returns>A new instance that is the result of the combination</returns>
+		/// <returns>The matrix that applies the first transformation followed by the second.</returns>
+		/// <remarks>The matrix product is <paramref name="secondTransformation"/> × <paramref name="firstTransformation"/>.</remarks>
 #else
 		/// <summary>
 		/// Combines two transformation matrices.
 		/// </summary>
-		/// <remarks>
-		/// Combining two transformation matrices means using matrix multiplication to multiply them in the reverse order (right * left).
-		/// </remarks>
 		/// <param name="left">The first transformation of the combination.</param>
 		/// <param name="right">The second transformation of the combination.</param>
-		/// <returns>A new instance that is the result of the combination</returns>
+		/// <returns>The matrix that applies the first transformation followed by the second.</returns>
+		/// <remarks>The matrix product is <paramref name="right"/> × <paramref name="left"/>.</remarks>
 #endif
 #if XAMCORE_5_0
 		public static SCNMatrix4 Mult (in SCNMatrix4 firstTransformation, in SCNMatrix4 secondTransformation)
@@ -999,22 +995,18 @@ namespace SceneKit {
 		/// <summary>
 		/// Combines two transformation matrices.
 		/// </summary>
-		/// <remarks>
-		/// Combining two transformation matrices means using matrix multiplication to multiply them in the reverse order (secondTransformation * firstTransformation).
-		/// </remarks>
 		/// <param name="firstTransformation">The first transformation of the combination.</param>
 		/// <param name="secondTransformation">The second transformation of the combination.</param>
-		/// <param name="result">A new instance that is the result of the combination</param>
+		/// <param name="result">The matrix that applies the first transformation followed by the second.</param>
+		/// <remarks>The matrix product is <paramref name="secondTransformation"/> × <paramref name="firstTransformation"/>.</remarks>
 #else
 		/// <summary>
 		/// Combines two transformation matrices.
 		/// </summary>
-		/// <remarks>
-		/// Combining two transformation matrices means using matrix multiplication to multiply them in the reverse order (right * left).
-		/// </remarks>
 		/// <param name="left">The first transformation of the combination.</param>
 		/// <param name="right">The second transformation of the combination.</param>
-		/// <param name="result">A new instance that is the result of the combination</param>
+		/// <param name="result">The matrix that applies the first transformation followed by the second.</param>
+		/// <remarks>The matrix product is <paramref name="right"/> × <paramref name="left"/>.</remarks>
 #endif
 #if XAMCORE_5_0
 		public static void Mult (in SCNMatrix4 firstTransformation, in SCNMatrix4 secondTransformation, out SCNMatrix4 result)
@@ -1137,11 +1129,11 @@ namespace SceneKit {
 		}
 
 		/// <summary>
-		/// Calculate the inverse of the given matrix
+		/// Calculates the inverse of a matrix.
 		/// </summary>
-		/// <param name="matrix">The matrix to invert</param>
-		/// <returns>The inverse of the given matrix if it has one.</returns>
-		/// <exception cref="InvalidOperationException">Thrown if the SCNMatrix4 is singular.</exception>
+		/// <param name="matrix">The matrix to invert.</param>
+		/// <returns>The inverse matrix.</returns>
+		/// <exception cref="InvalidOperationException">The matrix is singular and cannot be inverted.</exception>
 #if XAMCORE_5_0
 		public static SCNMatrix4 Invert (in SCNMatrix4 matrix)
 #else
@@ -1158,10 +1150,10 @@ namespace SceneKit {
 		#region Transpose
 
 		/// <summary>
-		/// Calculate the transpose of the given matrix
+		/// Calculates the transpose of a matrix.
 		/// </summary>
-		/// <param name="mat">The matrix to transpose</param>
-		/// <returns>The transpose of the given matrix</returns>
+		/// <param name="mat">The matrix to transpose.</param>
+		/// <returns>The matrix with its rows and columns exchanged.</returns>
 #if XAMCORE_5_0
 		public static SCNMatrix4 Transpose (in SCNMatrix4 mat)
 #else
@@ -1173,10 +1165,10 @@ namespace SceneKit {
 
 
 		/// <summary>
-		/// Calculate the transpose of the given matrix
+		/// Calculates the transpose of a matrix.
 		/// </summary>
-		/// <param name="mat">The matrix to transpose</param>
-		/// <param name="result">The result of the calculation</param>
+		/// <param name="mat">The matrix to transpose.</param>
+		/// <param name="result">The matrix with its rows and columns exchanged.</param>
 #if XAMCORE_5_0
 		public static void Transpose (in SCNMatrix4 mat, out SCNMatrix4 result)
 #else

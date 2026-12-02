@@ -2534,6 +2534,10 @@ namespace CoreText {
 			}
 		}
 
+		/// <summary>Creates a font with the specified name, size, and transformation matrix.</summary>
+		/// <param name="name">The font name, preferably its PostScript name.</param>
+		/// <param name="size">The font size in points, or zero to use the default size of 12 points.</param>
+		/// <param name="matrix">The transformation matrix to apply to the font. This value is not modified.</param>
 #if XAMCORE_5_0
 		public CTFont (string name, nfloat size, in CGAffineTransform matrix)
 #else
@@ -2545,8 +2549,8 @@ namespace CoreText {
 
 #if !XAMCORE_5_0
 		/// <summary>Creates a font with the specified name, size, and transformation matrix.</summary>
-		/// <param name="name">The font's PostScript or family name.</param>
-		/// <param name="size">The font size in points, or zero to use the default size.</param>
+		/// <param name="name">The font name, preferably its PostScript name.</param>
+		/// <param name="size">The font size in points, or zero to use the default size of 12 points.</param>
 		/// <param name="matrix">The transformation matrix to apply to the font.</param>
 		public CTFont (string name, nfloat size, CGAffineTransform matrix)
 			: this (name, size, ref matrix)
@@ -2592,6 +2596,10 @@ namespace CoreText {
 			return handle;
 		}
 
+		/// <summary>Creates a font from a descriptor with the specified size and transformation matrix.</summary>
+		/// <param name="descriptor">The descriptor that specifies the font's attributes.</param>
+		/// <param name="size">The font size in points. Zero uses the descriptor's size, or 12 points if the descriptor does not specify a size.</param>
+		/// <param name="matrix">The transformation matrix to apply to the font. This value is not modified.</param>
 #if XAMCORE_5_0
 		public CTFont (CTFontDescriptor descriptor, nfloat size, in CGAffineTransform matrix)
 #else
@@ -2604,7 +2612,7 @@ namespace CoreText {
 #if !XAMCORE_5_0
 		/// <summary>Creates a font from a descriptor with the specified size and transformation matrix.</summary>
 		/// <param name="descriptor">The descriptor that specifies the font's attributes.</param>
-		/// <param name="size">The font size in points, or zero to use the descriptor's size.</param>
+		/// <param name="size">The font size in points. Zero uses the descriptor's size, or 12 points if the descriptor does not specify a size.</param>
 		/// <param name="matrix">The transformation matrix to apply to the font.</param>
 		public CTFont (CTFontDescriptor descriptor, nfloat size, CGAffineTransform matrix)
 			: this (descriptor, size, ref matrix)
@@ -2666,6 +2674,11 @@ namespace CoreText {
 			}
 		}
 
+		/// <summary>Creates a font with the specified name, size, transformation matrix, and options.</summary>
+		/// <param name="name">The font name, preferably its PostScript name.</param>
+		/// <param name="size">The font size in points, or zero to use the default size of 12 points.</param>
+		/// <param name="matrix">The transformation matrix to apply to the font. This value is not modified.</param>
+		/// <param name="options">The font creation options.</param>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]
@@ -2681,8 +2694,8 @@ namespace CoreText {
 
 #if !XAMCORE_5_0
 		/// <summary>Creates a font with the specified name, size, transformation matrix, and options.</summary>
-		/// <param name="name">The font's PostScript or family name.</param>
-		/// <param name="size">The font size in points, or zero to use the default size.</param>
+		/// <param name="name">The font name, preferably its PostScript name.</param>
+		/// <param name="size">The font size in points, or zero to use the default size of 12 points.</param>
 		/// <param name="matrix">The transformation matrix to apply to the font.</param>
 		/// <param name="options">The font creation options.</param>
 		[SupportedOSPlatform ("ios")]
@@ -2741,6 +2754,11 @@ namespace CoreText {
 			return handle;
 		}
 
+		/// <summary>Creates a font from a descriptor with the specified size, options, and transformation matrix.</summary>
+		/// <param name="descriptor">The descriptor that specifies the font's attributes.</param>
+		/// <param name="size">The font size in points. Zero uses the descriptor's size, or 12 points if the descriptor does not specify a size.</param>
+		/// <param name="options">The font creation options.</param>
+		/// <param name="matrix">The transformation matrix to apply to the font. This value is not modified.</param>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]
@@ -2757,7 +2775,7 @@ namespace CoreText {
 #if !XAMCORE_5_0
 		/// <summary>Creates a font from a descriptor with the specified size, options, and transformation matrix.</summary>
 		/// <param name="descriptor">The descriptor that specifies the font's attributes.</param>
-		/// <param name="size">The font size in points, or zero to use the descriptor's size.</param>
+		/// <param name="size">The font size in points. Zero uses the descriptor's size, or 12 points if the descriptor does not specify a size.</param>
 		/// <param name="options">The font creation options.</param>
 		/// <param name="matrix">The transformation matrix to apply to the font.</param>
 		[SupportedOSPlatform ("ios")]
@@ -2876,6 +2894,11 @@ namespace CoreText {
 
 		[DllImport (Constants.CoreTextLibrary)]
 		unsafe static extern IntPtr CTFontCreateCopyWithAttributes (IntPtr font, nfloat size, CGAffineTransform* matrix, IntPtr attributes);
+		/// <summary>Creates a copy of the font with the specified size, attributes, and transformation matrix.</summary>
+		/// <param name="size">The font size in points, or zero to keep the current size.</param>
+		/// <param name="attributes">The attributes to apply, or <see langword="null" /> to keep the current attributes.</param>
+		/// <param name="matrix">The transformation matrix for the copy. This value is not modified.</param>
+		/// <returns>The new font, or <see langword="null" /> if it could not be created.</returns>
 #if XAMCORE_5_0
 		public CTFont? WithAttributes (nfloat size, CTFontDescriptor attributes, in CGAffineTransform matrix)
 #else
@@ -2900,6 +2923,12 @@ namespace CoreText {
 
 		[DllImport (Constants.CoreTextLibrary)]
 		unsafe static extern IntPtr CTFontCreateCopyWithSymbolicTraits (IntPtr font, nfloat size, CGAffineTransform* matrix, CTFontSymbolicTraits symTraitValue, CTFontSymbolicTraits symTraitMask);
+		/// <summary>Creates a copy of the font with the specified size, symbolic traits, and transformation matrix.</summary>
+		/// <param name="size">The font size in points, or zero to keep the current size.</param>
+		/// <param name="symTraitValue">The desired values of the traits selected by <paramref name="symTraitMask" />.</param>
+		/// <param name="symTraitMask">The traits to change.</param>
+		/// <param name="matrix">The transformation matrix for the copy. This value is not modified.</param>
+		/// <returns>A matching font, or <see langword="null" /> if no matching font is available.</returns>
 #if XAMCORE_5_0
 		public CTFont? WithSymbolicTraits (nfloat size, CTFontSymbolicTraits symTraitValue, CTFontSymbolicTraits symTraitMask, in CGAffineTransform matrix)
 #else
@@ -2929,6 +2958,11 @@ namespace CoreText {
 
 		[DllImport (Constants.CoreTextLibrary)]
 		unsafe static extern IntPtr CTFontCreateCopyWithFamily (IntPtr font, nfloat size, CGAffineTransform* matrix, IntPtr family);
+		/// <summary>Creates a copy of the font in the specified family, with the specified size and transformation matrix.</summary>
+		/// <param name="size">The font size in points, or zero to keep the current size.</param>
+		/// <param name="family">The desired font family name.</param>
+		/// <param name="matrix">The transformation matrix for the copy. This value is not modified.</param>
+		/// <returns>A matching font, or <see langword="null" /> if no matching font is available.</returns>
 #if XAMCORE_5_0
 		public CTFont? WithFamily (nfloat size, string family, in CGAffineTransform matrix)
 #else
@@ -3503,11 +3537,10 @@ namespace CoreText {
 
 		[DllImport (Constants.CoreTextLibrary)]
 		unsafe static extern IntPtr CTFontCreatePathForGlyph (IntPtr font, CGGlyph glyph, CGAffineTransform* transform);
-		/// <param name="glyph">To be added.</param>
-		///         <param name="transform">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Creates the outline path for a glyph, applying the specified transform.</summary>
+		/// <param name="glyph">The glyph whose outline to retrieve.</param>
+		/// <param name="transform">The transform to apply to the glyph path. This value is not modified.</param>
+		/// <returns>The transformed glyph outline, or <see langword="null" /> if the glyph does not exist or has no outline.</returns>
 #if XAMCORE_5_0
 		public CGPath? GetPathForGlyph (CGGlyph glyph, in CGAffineTransform transform)
 #else

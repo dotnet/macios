@@ -317,6 +317,10 @@ namespace CoreGraphics {
 			return 0;
 		}
 
+		/// <summary>Allocates the rendering buffer for an adaptive bitmap context.</summary>
+		/// <param name="contentInfo">Information about the content drawn to the context.</param>
+		/// <param name="bitmapParameters">The resolved bitmap dimensions and format to allocate.</param>
+		/// <returns>A provider for the allocated rendering buffer, or <see langword="null" /> if allocation fails.</returns>
 #if XAMCORE_5_0
 		public delegate CGRenderingBufferProvider /* CGRenderingBufferProviderRef */ OnAllocateCallback (ref CGContentInfo contentInfo, in CGBitmapParameters bitmapParameters);
 #else
@@ -343,6 +347,10 @@ namespace CoreGraphics {
 			return IntPtr.Zero;
 		}
 
+		/// <summary>Releases memory allocated for an adaptive bitmap context.</summary>
+		/// <param name="renderingBufferProvider">The provider for the rendering buffer to release.</param>
+		/// <param name="contentInfo">Information about the content drawn to the context.</param>
+		/// <param name="bitmapParameters">The dimensions and format of the allocated bitmap.</param>
 #if XAMCORE_5_0
 		public delegate void OnFreeCallback (CGRenderingBufferProvider /* CGRenderingBufferProviderRef */ renderingBufferProvider, ref CGContentInfo contentInfo, in CGBitmapParameters bitmapParameters);
 #else
@@ -368,6 +376,10 @@ namespace CoreGraphics {
 			}
 		}
 
+		/// <summary>Reports a failure to create a bitmap for an adaptive bitmap context.</summary>
+		/// <param name="error">The error describing the failure.</param>
+		/// <param name="contentInfo">Information about the content drawn to the context.</param>
+		/// <param name="bitmapParameters">The bitmap dimensions and format associated with the failure.</param>
 #if XAMCORE_5_0
 		public delegate void OnErrorCallback (NSError error, ref CGContentInfo contentInfo, in CGBitmapParameters bitmapParameters);
 #else

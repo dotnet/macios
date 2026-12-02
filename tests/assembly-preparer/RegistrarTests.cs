@@ -372,7 +372,10 @@ public class RegistrarTests : BaseClass {
 			public void Method (NativeObject value) {{ }}
 		}}
 		";
-		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = RegistrarMode.ManagedStatic, code, out var testInfo, extraConfig: warnAsError ? "WarnAsError=4179" : "");
+		var config = $"UnmanagedCallersOnlyMapPath={Path.Combine (Xamarin.Cache.CreateTemporaryDirectory (), "uco.txt")}";
+		if (warnAsError)
+			config += "\nWarnAsError=4179";
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = RegistrarMode.ManagedStatic, code, out var testInfo, extraConfig: config);
 		AssertPrepare (preparer);
 		var logger = (TestLogger) preparer.Configuration.Logger;
 		Assert.That (logger.Errors, Is.Empty, "Preparation errors");

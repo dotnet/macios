@@ -44,7 +44,7 @@ public partial class Generator {
 				throw InvalidPointerParameter (parameter, "PointerAsStruct requires a pointer, ref, or out parameter.");
 			if (parameter.IsIn)
 				throw InvalidPointerParameter (parameter, "PointerAsStruct does not support in parameters.");
-		} else if (!type.IsSZArray) {
+		} else if (!type.IsArray || type != type.GetElementType ()?.MakeArrayType ()) {
 			throw InvalidPointerParameter (parameter, "PointerAsArray requires a one-dimensional array passed by value.");
 		}
 

@@ -20262,7 +20262,7 @@ namespace AppKit {
 	public enum NSViewExclusiveGestureBehavior : long {
 		/// <summary>The view uses the behavior of its parent.</summary>
 		Inherit = 0,
-		/// <summary>The view's gestures take priority and block gestures of other views.</summary>
+		/// <summary>While a gesture recognizer in this view or its subviews is active, additional input can't activate recognizers outside that view hierarchy. Recognizers within it can still activate.</summary>
 		Exclusive = 1,
 		/// <summary>The view's gestures can be recognized together with gestures of other views.</summary>
 		NotExclusive = 2,

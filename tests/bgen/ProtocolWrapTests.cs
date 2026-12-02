@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
+using System.IO;
 using System.Linq;
 
 using Mono.Cecil;
@@ -54,7 +55,9 @@ namespace GeneratorTests {
 				.Where (v => v.AttributeType.FullName == "Foundation.ProtocolMemberAttribute")
 				.Select (v => v.Properties.Single (p => p.Name == "Name").Argument.Value)
 				.ToArray ();
-			Assert.That (protocolMembers, Is.EquivalentTo (new [] { "Value", "WeakDelegate", "WeakAttributes", "Compute" }), "Native protocol metadata");
+			Assert.That (protocolMembers, Is.EquivalentTo (new [] { "Value", "OptionalValue", "WeakDelegate", "WeakAttributes", "Compute", "ComputeWithWrap" }), "Native protocol metadata");
+			var exportedWrapper = protocol.Methods.Single (v => v.Name == "ComputeWithWrap");
+			Assert.That (exportedWrapper.CustomAttributes.Select (v => v.AttributeType.FullName), Does.Contain ("Foundation.RequiredMemberAttribute").And.Contain ("Foundation.ExportAttribute"), "Exported wrappers retain their native contract");
 			Assert.That (protocol.Properties.Select (v => v.Name), Does.Contain ("Attributes"), "Dictionary wrapper");
 			Assert.That (module.GetType ("ProtocolWrap.IDerivedProtocol").Methods.Select (v => v.Name).Intersect (wrapperNames), Is.Empty, "Inherited wrappers need not be redeclared");
 			foreach (var name in new [] { "get_Constant", "GetConstant" }) {
@@ -62,6 +65,44 @@ namespace GeneratorTests {
 				Assert.That (method.IsStatic, Is.True, method.FullName);
 				Assert.That (method.HasBody, Is.True, method.FullName);
 			}
+		}
+
+		[TestCase (Profile.iOS)]
+		[TestCase (Profile.tvOS)]
+		[TestCase (Profile.macOSMobile)]
+		[TestCase (Profile.MacCatalyst)]
+		public void CrossAssemblyInheritance (Profile profile)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
+			var parent = new BGenTool {
+				Profile = profile,
+				Defines = BGenTool.GetDefaultDefines (profile),
+			};
+			parent.AddTestApiDefinition ("protocol-wrap.cs");
+			parent.CreateTemporaryBinding ();
+			parent.Out = Path.ChangeExtension (parent.AssemblyPath, ".parent.dll");
+			parent.AssertExecute ("Build parent protocol assembly");
+			parent.AssertNoWarnings ();
+
+			var child = new BGenTool {
+				Profile = profile,
+				Defines = BGenTool.GetDefaultDefines (profile),
+			};
+			child.References.Add (parent.AssemblyPath);
+			child.CreateTemporaryBinding ("""
+				using Foundation;
+				using ProtocolWrap;
+				namespace ProtocolWrapChild {
+					[BaseType (typeof (NSObject))]
+					interface Adopter : IWrappedProtocol {
+					}
+				}
+				""");
+			child.AssertExecute ("Inherit a compiled protocol with wrapped properties");
+			child.AssertNoWarnings ();
+			var type = child.ApiAssembly.MainModule.GetType ("ProtocolWrapChild.Adopter");
+			Assert.That (type.Properties.Select (v => v.Name), Does.Contain ("Value").And.Contain ("OptionalValue").And.Contain ("WeakDelegate").And.Contain ("WeakAttributes"), "Native properties are still generated");
+			Assert.That (type.Properties.Select (v => v.Name), Does.Not.Contain ("Alias").And.Not.Contain ("ConvertedValue").And.Not.Contain ("WriteOnlyValue"), "Default interface wrappers are inherited, not rebound");
 		}
 
 		[TestCase (Profile.iOS)]
@@ -111,6 +152,12 @@ namespace GeneratorTests {
 				var property = type.Properties.FirstOrDefault (v => v.Name == member.Member);
 				if (property is not null) {
 					Assert.That (property.GetMethod?.HasBody, Is.True, property.FullName);
+					if (member.Member == "PreferredDynamicRange") {
+						Assert.That (property.SetMethod, Is.Not.Null, property.FullName);
+						Assert.That (property.SetMethod.HasBody, Is.True, property.SetMethod.FullName);
+						var calls = property.SetMethod.Body.Instructions.Select (v => v.Operand).OfType<MethodReference> ();
+						Assert.That (calls.Select (v => v.Name), Does.Contain ("set_WeakPreferredDynamicRange"), property.SetMethod.FullName);
+					}
 				} else {
 					var methods = type.Methods.Where (v => v.Name == member.Member && !v.CustomAttributes.Any (a => a.AttributeType.FullName == "Foundation.ExportAttribute")).ToArray ();
 					Assert.That (methods, Is.Not.Empty, member.ToString ());

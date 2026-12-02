@@ -3898,8 +3898,11 @@ public partial class Generator : IMemberGatherer {
 			// skip case where the interface implemented comes from an already built assembly (e.g. monotouch.dll)
 			// e.g. the Handle property won't have an [Export] since it's present to satisfyINativeObject
 			if (parent.Name != "INativeObject") {
-				foreach (var prop in parent.GatherProperties (this))
+				foreach (var prop in parent.GatherProperties (this)) {
+					if (prop.GetAccessors (true).All (v => !v.IsAbstract) && GetGetterExportAttribute (prop) is null && GetSetterExportAttribute (prop) is null)
+						continue;
 					yield return prop;
+				}
 			}
 		}
 	}
@@ -4052,7 +4055,7 @@ public partial class Generator : IMemberGatherer {
 
 	void PrintProtocolMemberAttributes (MemberInformation minfo)
 	{
-		if (!minfo.is_protocol_member || minfo.is_protocol_implementation_method || IsWrapped (minfo.mi))
+		if (!minfo.is_protocol_member || minfo.is_protocol_implementation_method || (IsWrapped (minfo.mi) && GetExportAttribute (minfo.mi) is null))
 			return;
 
 		if (minfo.is_protocol_member_required!.Value) {
@@ -5015,7 +5018,7 @@ public partial class Generator : IMemberGatherer {
 			if (availabilityAttribute is not null && m.IsUnavailable (this))
 				continue;
 
-			if (wrapped ? !IsWrapped (m) : !hasExportAttribute)
+			if (wrapped ? !IsWrapped (m) || hasExportAttribute : !hasExportAttribute)
 				continue;
 
 			if (@static.HasValue && @static.Value != hasStaticAttribute)

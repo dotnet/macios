@@ -27,6 +27,9 @@ namespace ProtocolWrap {
 		[Export ("value")]
 		nint Value { get; set; }
 
+		[Export ("optionalValue")]
+		nint OptionalValue { get; set; }
+
 		[Abstract]
 		[NullAllowed, Export ("delegate", ArgumentSemantic.Weak)]
 		NSObject WeakDelegate { get; set; }
@@ -75,6 +78,11 @@ namespace ProtocolWrap {
 
 		[Wrap ("Compute (value)")]
 		nint ComputeAlias (nint value);
+
+		[Abstract]
+		[Export ("computeWithWrap:")]
+		[Wrap ("Compute (value)")]
+		nint ComputeWithWrap (nint value);
 
 		[Abstract]
 		[Wrap ("Value = value")]

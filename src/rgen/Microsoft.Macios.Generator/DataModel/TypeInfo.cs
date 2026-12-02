@@ -680,6 +680,7 @@ readonly partial struct TypeInfo : IEquatable<TypeInfo> {
 		return this with {
 			IsArray = false,
 			SpecialType = ArrayElementType ?? SpecialType.None,
+			IsINativeObject = ArrayElementIsINativeObject,
 			IsCreatableNativeObject = ArrayElementIsCreatableNativeObject,
 		};
 	}

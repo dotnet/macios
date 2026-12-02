@@ -370,9 +370,11 @@ namespace BindAsNullability {{
 			Configuration.IgnoreIfIgnoredPlatform (Profile.iOS.AsPlatform ());
 			var bgen = new BGenTool {
 				Profile = Profile.iOS,
-				NoWarn = suppress ? "1130" : null,
+				NoWarn = suppress ? "1130" : "",
 				WarnAsError = suppress ? "" : "1130",
 			};
+			if (!suppress)
+				bgen.AddTestApiDefinition ("warnaserror.cs");
 			bgen.CreateTemporaryBinding (@"
 using Foundation;
 using ObjCRuntime;
@@ -391,6 +393,7 @@ namespace BindAsNullability {
 				bgen.AssertExecuteError ("warning as error");
 				bgen.AssertError (1130, "The nullable binding 'BindAsNullability.TestClass.Value' uses the non-nullable [BindAs] type 'System.Int32'. Use a nullable type in [BindAs] to preserve null values.");
 				bgen.AssertErrorCount (1);
+				bgen.AssertNoWarnings ();
 			}
 		}
 

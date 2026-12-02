@@ -317,8 +317,10 @@ namespace Xamarin.Bundler {
 			var grouped = exceptions.GroupBy ((v) => (v as ProductException)?.IsError (log) == false);
 
 			var warnings = grouped.SingleOrDefault ((v) => v.Key);
-			if (warnings?.Any () == true)
-				Show (log, warnings);
+			if (warnings?.Any () == true) {
+				foreach (var warning in warnings)
+					ShowInternal (log, warning);
+			}
 
 			var errors = grouped.SingleOrDefault ((v) => !v.Key);
 			if (errors?.Any () == true)
@@ -328,6 +330,9 @@ namespace Xamarin.Bundler {
 		public static void Show (IToolLog log, IEnumerable<Exception> list)
 		{
 			var exceptions = CollectExceptions (list);
+#if ASSEMBLY_PREPARER
+			ThrowIfErrors (log, exceptions);
+#else
 			bool error = false;
 
 			foreach (var ex in exceptions)
@@ -335,6 +340,7 @@ namespace Xamarin.Bundler {
 
 			if (error)
 				Exit (1);
+#endif
 		}
 
 		public static void Show (IToolLog log, Exception e)

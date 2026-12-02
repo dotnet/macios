@@ -1,6 +1,9 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
+using Mono.Cecil.Cil;
+using MonoTouch.Tuner;
+
 namespace AssemblyPreparerTests;
 
 [TestFixture]
@@ -79,6 +82,84 @@ public class WarningConfigurationTests {
 		Assert.That (errors, Has.Count.EqualTo (1), "Initialization errors");
 		Assert.That (errors [0], Is.InstanceOf<ProductException> ());
 		Assert.That (((ProductException) errors [0]).Code, Is.EqualTo (code), "Promoted diagnostic");
+	}
+
+	[Test]
+	public void PromotedStepWarning ()
+	{
+		var logger = new TestLogger { Platform = ApplePlatform.MacOSX };
+		var configuration = CreateConfiguration (logger, 2387);
+		configuration.Application.Optimizations.RemoveDynamicRegistrar = true;
+		var directory = Xamarin.Cache.CreateTemporaryDirectory ();
+		var assemblyPath = Path.Combine (directory, "Test.dll");
+		using (var assembly = AssemblyDefinition.CreateAssembly (new AssemblyNameDefinition ("Test", new Version (1, 0)), "Test", ModuleKind.Dll)) {
+			var module = assembly.MainModule;
+			var platformReference = new AssemblyNameReference ("Microsoft.macOS", new Version (1, 0));
+			module.AssemblyReferences.Add (platformReference);
+			var runtime = new TypeReference ("ObjCRuntime", "Runtime", module, platformReference);
+			var connectMethod = new MethodReference ("ConnectMethod", module.TypeSystem.Void, runtime);
+			var type = new TypeDefinition ("", "Test", TypeAttributes.Public, module.TypeSystem.Object);
+			module.Types.Add (type);
+			var method = new MethodDefinition ("M", MethodAttributes.Public | MethodAttributes.Static, module.TypeSystem.Void);
+			type.Methods.Add (method);
+			method.Body.Instructions.Add (Instruction.Create (OpCodes.Call, connectMethod));
+			method.Body.Instructions.Add (Instruction.Create (OpCodes.Ret));
+			assembly.Write (assemblyPath);
+		}
+		using var loaded = AssemblyDefinition.ReadAssembly (assemblyPath);
+		configuration.Assemblies.Add (loaded);
+
+		new DetectApiUsageStep ().Process (configuration.DerivedLinkContext);
+
+		Assert.That (logger.Errors.Select (v => v.Code), Does.Contain (2387), "Promoted step diagnostic");
+	}
+
+	[Test]
+	public void PromotedResolverWarning ()
+	{
+		var logger = new TestLogger { Platform = ApplePlatform.MacOSX };
+		var configuration = CreateConfiguration (logger, 129);
+		var directory = Xamarin.Cache.CreateTemporaryDirectory ();
+		var assemblyPath = Path.Combine (directory, "Test.dll");
+		var symbolsPath = Path.Combine (directory, "Other.dll");
+		WriteAssembly (assemblyPath);
+		WriteAssembly (symbolsPath);
+		File.Copy (Path.ChangeExtension (symbolsPath, ".pdb"), Path.ChangeExtension (assemblyPath, ".pdb"), true);
+
+		var exception = Assert.Throws<AggregateException> (() => configuration.AssemblyResolver.Load (configuration.Application, assemblyPath));
+		Assert.That (exception.InnerExceptions, Has.Count.EqualTo (1), "Resolver errors");
+		Assert.That (exception.InnerExceptions [0], Is.InstanceOf<ProductException> ());
+		Assert.That (((ProductException) exception.InnerExceptions [0]).Code, Is.EqualTo (129), "Promoted resolver diagnostic");
+
+		static void WriteAssembly (string path)
+		{
+			using var assembly = AssemblyDefinition.CreateAssembly (new AssemblyNameDefinition (Path.GetFileNameWithoutExtension (path), new Version (1, 0)), Path.GetFileName (path), ModuleKind.Dll);
+			var type = new TypeDefinition ("", "Test", TypeAttributes.Public, assembly.MainModule.TypeSystem.Object);
+			assembly.MainModule.Types.Add (type);
+			var method = new MethodDefinition ("M", MethodAttributes.Public | MethodAttributes.Static, assembly.MainModule.TypeSystem.Void);
+			type.Methods.Add (method);
+			var instruction = Instruction.Create (OpCodes.Ret);
+			method.Body.Instructions.Add (instruction);
+			method.DebugInformation.SequencePoints.Add (new SequencePoint (instruction, new Document (path + ".cs")) { StartLine = 1, StartColumn = 1, EndLine = 1, EndColumn = 2 });
+			assembly.Write (path, new WriterParameters { WriteSymbols = true, SymbolWriterProvider = new PortablePdbWriterProvider () });
+		}
+	}
+
+	static Xamarin.Linker.LinkerConfiguration CreateConfiguration (TestLogger logger, int warningCode)
+	{
+		const ApplePlatform platform = ApplePlatform.MacOSX;
+		Configuration.IgnoreIfIgnoredPlatform (platform);
+		var lines = new List<string> {
+			"AreAnyAssembliesTrimmed=true",
+			$"Platform={platform.AsString ()}",
+			"PlatformAssembly=Microsoft.macOS.dll",
+			$"TargetFramework={TargetFramework.GetTargetFramework (platform)}",
+			$"SdkDevPath={Configuration.XcodeLocation}",
+			$"SdkVersion={Configuration.GetSdkVersion (platform)}",
+			"Registrar=dynamic",
+			$"MSBuildWarningsAsErrors=MM{warningCode:0000}",
+		};
+		return new Xamarin.Linker.LinkerConfiguration (logger, lines, "warnings.txt") { AssemblyInfos = [] };
 	}
 
 	[TestCase (ApplePlatform.iOS, "MT")]

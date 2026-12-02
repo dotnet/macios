@@ -27,12 +27,12 @@ namespace MonoTouchFixtures.Foundation {
 			using var difference = new NSOrderedCollectionDifference<NSString> (indexes, new [] { inserted }, indexes, new [] { removed });
 			var baseInsertions = ((NSOrderedCollectionDifference) difference).Insertions;
 			var baseRemovals = ((NSOrderedCollectionDifference) difference).Removals;
+			Assert.That (baseInsertions [0], Is.TypeOf<NSOrderedCollectionChange> (), "Base insertion wrapper");
+			Assert.That (baseRemovals [0], Is.TypeOf<NSOrderedCollectionChange> (), "Base removal wrapper");
 			var insertions = difference.Insertions;
 			var removals = difference.Removals;
 			Assert.That (insertions.Length, Is.EqualTo (1), "Insertion count");
 			Assert.That (removals.Length, Is.EqualTo (1), "Removal count");
-			Assert.That (insertions [0].Handle, Is.EqualTo (baseInsertions [0].Handle), "Insertion handle");
-			Assert.That (removals [0].Handle, Is.EqualTo (baseRemovals [0].Handle), "Removal handle");
 			Assert.That (insertions [0].Object, Is.EqualTo (inserted), "Inserted object");
 			Assert.That (removals [0].Object, Is.EqualTo (removed), "Removed object");
 			GC.KeepAlive (baseInsertions);

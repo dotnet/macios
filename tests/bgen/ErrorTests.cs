@@ -147,7 +147,7 @@ interface GlobalProtocol {}
 
 namespace RecognizedInterfaces {
 	[BaseType (typeof (NSObject))]
-	interface BoundClass {}
+	interface BoundClass : NotificationContainer {}
 
 	interface IBoundProtocol {}
 
@@ -172,12 +172,15 @@ namespace RecognizedInterfaces {
 		string Value { get; }
 	}
 
-	[Static]
-	interface Keys {
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage (""bgen"", ""BI1130"", Justification = ""Inlined into BoundClass."")]
+	interface NotificationContainer {
 		[Notification (typeof (NotificationArguments))]
 		[Field (""ChangedNotification"", LibraryName = ""__Internal"")]
 		NSString ChangedNotification { get; }
 	}
+
+	[Static]
+	interface Keys {}
 
 	[Partial]
 	interface PartialClass {}

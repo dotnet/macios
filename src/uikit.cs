@@ -835,6 +835,7 @@ namespace UIKit {
 #pragma warning restore 618
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Members are inlined into the implementing bindings.")]
 	interface UIAccessibility {
 		[Export ("isAccessibilityElement")]
 		bool IsAccessibilityElement { get; set; }
@@ -1631,6 +1632,7 @@ namespace UIKit {
 	}
 
 	[MacCatalyst (13, 1)]
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Members are inlined into the implementing bindings.")]
 	interface UIAccessibilityFocus {
 		[Export ("accessibilityElementDidBecomeFocused")]
 		void AccessibilityElementDidBecomeFocused ();
@@ -1647,6 +1649,7 @@ namespace UIKit {
 	}
 
 	[MacCatalyst (13, 1)]
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Members are inlined into the implementing bindings.")]
 	interface UIAccessibilityAction {
 		[Export ("accessibilityIncrement")]
 		void AccessibilityIncrement ();
@@ -1672,6 +1675,7 @@ namespace UIKit {
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	// NSObject category inlined in UIResponder
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Members are inlined into the implementing bindings.")]
 	interface UIAccessibilityDragging {
 		[NullAllowed, Export ("accessibilityDragSourceDescriptors", ArgumentSemantic.Copy)]
 		UIAccessibilityLocationDescriptor [] AccessibilityDragSourceDescriptors { get; set; }

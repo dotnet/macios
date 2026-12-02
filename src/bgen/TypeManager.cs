@@ -704,8 +704,9 @@ public class TypeManager {
 		var types = new List<Type> ();
 		var strongDictionaries = new List<Type> ();
 		var ignoredInterfaces = new List<Type> ();
+		var apiTypes = api.GetTypes ();
 
-		foreach (var t in api.GetTypes ()) {
+		foreach (var t in apiTypes) {
 			var isStrongDictionary = AttributeManager.HasAttribute<StrongDictionaryAttribute> (t);
 			if ((processEnums && t.IsEnum) ||
 				AttributeManager.HasAttribute<BaseTypeAttribute> (t) ||
@@ -722,7 +723,7 @@ public class TypeManager {
 		}
 
 		var notificationTypes = new HashSet<Type> ();
-		foreach (var type in types) {
+		foreach (var type in apiTypes) {
 			foreach (var property in type.GetProperties ()) {
 				foreach (var notification in AttributeManager.GetCustomAttributes<NotificationAttribute> (property)) {
 					if (notification.Type is not null)

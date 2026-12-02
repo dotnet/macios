@@ -124,6 +124,8 @@
     </Compile>
   </ItemGroup>
 
+  <Import Project="../../src/bgen/LocalizedResources.targets" />
+
   <ItemGroup>
     <EmbeddedResource Include="../../src/Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

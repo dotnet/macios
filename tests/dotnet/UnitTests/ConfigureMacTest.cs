@@ -5,6 +5,8 @@
 
 using System.Text.RegularExpressions;
 
+using Microsoft.Build.Framework;
+
 namespace Xamarin.Tests {
 	[TestFixture]
 	public class ConfigureMacTest : TestBaseClass {
@@ -57,12 +59,20 @@ namespace Xamarin.Tests {
 			properties ["AppStoreConnectKeyFile"] = keyFile;
 			properties ["TeamId"] = "placeholder-team";
 			properties ["SaveSigningToFiles"] = "true";
+			properties ["ConfigureSigningDevices"] = "placeholder-udid-1;placeholder-udid-2";
 
 			// The request (including the bundle identifier from ApplicationId) is validated first, so this
 			// error shows that the target passed the inputs to the task. Nothing is sent to Apple.
 			var result = DotNet.AssertBuildFailure (project, properties, target: "ConfigureSigning");
 			var errors = BinLog.GetBuildLogErrors (result.BinLogPath).Select (v => v.Message).ToArray ();
 			Assert.That (errors, Is.EqualTo (new [] { "The 'SigningOutputDirectory' property is required when the signing identity is saved to files." }), "Errors");
+
+			var devices = BinLog.ReadBuildEvents (result.BinLogPath)
+				.OfType<TaskParameterEventArgs> ()
+				.Where (v => v.Kind == TaskParameterMessageKind.TaskInput && v.ItemType == "Devices")
+				.SelectMany (v => v.Items.Cast<ITaskItem> ())
+				.Select (v => v.ItemSpec);
+			Assert.That (devices, Is.EqualTo (new [] { "placeholder-udid-1", "placeholder-udid-2" }), "Devices");
 		}
 
 		[Test]

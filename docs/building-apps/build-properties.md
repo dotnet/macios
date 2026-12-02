@@ -384,6 +384,18 @@ This also applies to how native references are stored inside NuGets.
 > [!NOTE]
 > In some cases it can be beneficial to force a zip file on iOS as well, especially when there's a framework with files that have long names, because the zip file can sometimes work around MAX_PATH issues on Windows.
 
+## ConfigureSigningDevices
+
+A semicolon-separated list of device UDIDs that [`ConfigureSigning`](build-targets.md#configuresigning)
+registers with the team and adds to the provisioning profile. See also
+[ConfigureSigningDevice](build-items.md#configuresigningdevice).
+
+## ConfigureSigningIncludeAvailableDevices
+
+Set to `true` to let [`ConfigureSigning`](build-targets.md#configuresigning) register the devices returned
+by [`ComputeAvailableDevices`](build-targets.md#computeavailabledevices) with the
+team. Simulators are skipped. The default is `false`.
+
 ## CopyDSYMToPublishDirectory
 
 A boolean property that specifies whether any generated `*.dSYM` directories should be

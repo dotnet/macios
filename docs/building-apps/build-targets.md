@@ -162,11 +162,16 @@ These properties are required:
 | `AppStoreConnectKeyFile`  | The path to the key's `.p8` file on this machine.    |
 | `TeamId`                  | The ID of the Apple developer team.                  |
 
-To register devices, add them as `ConfigureSigningDevice` items. The item is
-the UDID, unless the item has `UDID` metadata. `Name` and `DeviceClass`
-metadata are optional. Items whose `Type` metadata is set to something other
-than `Device` are ignored, so the items returned by
-[ComputeAvailableDevices](#computeavailabledevices) can be passed as-is.
+To register devices with the team, use any of these:
+
+- `ConfigureSigningDevices`: a semicolon-separated list of UDIDs. On the
+  command line, quote the value, for example
+  `"-p:ConfigureSigningDevices=<udid1>;<udid2>"`.
+- `ConfigureSigningIncludeAvailableDevices=true`: registers the devices
+  returned by [ComputeAvailableDevices](#computeavailabledevices).
+  Simulators are skipped.
+- [ConfigureSigningDevice](build-items.md#configuresigningdevice) items, for
+  example in the project file.
 
 When `ServerAddress` is set, the signing identity is created on that Mac, so
 the private key never exists on this machine. The connection properties are

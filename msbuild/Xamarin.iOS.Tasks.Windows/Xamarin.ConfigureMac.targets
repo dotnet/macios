@@ -200,18 +200,28 @@
 	</Target>
 
 	<!-- Automatic provisioning with an App Store Connect API key. See docs/building-apps/build-targets.md. -->
-	<Target Name="ConfigureSigning">
+	<PropertyGroup>
+		<_ConfigureSigningDependsOn Condition="'$(ConfigureSigningIncludeAvailableDevices)' == 'true'">ComputeAvailableDevices</_ConfigureSigningDependsOn>
+	</PropertyGroup>
+
+	<Target Name="ConfigureSigning" DependsOnTargets="$(_ConfigureSigningDependsOn)">
 		<PropertyGroup>
 			<ServerSshPort Condition="'$(ServerSshPort)' == ''">22</ServerSshPort>
 			<SaveSigningToFiles Condition="'$(SaveSigningToFiles)' == ''">false</SaveSigningToFiles>
 		</PropertyGroup>
+		<ItemGroup>
+			<!-- ConfigureSigningDevices is easier to pass on the command line than items. Simulators in @(Devices) are ignored by the task. -->
+			<_ConfigureSigningDevice Include="@(ConfigureSigningDevice)" />
+			<_ConfigureSigningDevice Include="$(ConfigureSigningDevices)" />
+			<_ConfigureSigningDevice Include="@(Devices)" Condition="'$(ConfigureSigningIncludeAvailableDevices)' == 'true'" />
+		</ItemGroup>
 		<Xamarin.Messaging.Remote.Tasks.ConfigureSigning
 			AppStoreConnectIssuerId="$(AppStoreConnectIssuerId)"
 			AppStoreConnectKeyFile="$(AppStoreConnectKeyFile)"
 			AppStoreConnectKeyId="$(AppStoreConnectKeyId)"
 			BundleIdentifier="$(ApplicationId)"
 			CertificatePasswordFile="$(CertificatePasswordFile)"
-			Devices="@(ConfigureSigningDevice)"
+			Devices="@(_ConfigureSigningDevice)"
 			Entitlements="$(CodesignEntitlements)"
 			Keychain="$(CodesignKeychain)"
 			KeychainPasswordFile="$(KeychainPasswordFile)"

@@ -73,8 +73,8 @@ namespace MonoTouchFixtures.IOSurface {
 			if (surface is null)
 				return;
 			Assert.That (IOSurfaceGetID (surface.Handle), Is.EqualTo (surfaceId), "Id");
-			Assert.That (surface.Width, Is.EqualTo (16), "Width");
-			Assert.That (surface.Height, Is.EqualTo (16), "Height");
+			Assert.That (surface.Width, Is.EqualTo ((nint) 16), "Width");
+			Assert.That (surface.Height, Is.EqualTo ((nint) 16), "Height");
 			AssertContents (surface);
 		}
 

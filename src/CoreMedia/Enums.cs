@@ -52,7 +52,7 @@ namespace CoreMedia {
 		/// <summary>Whether the decoder should be drained after decoding the buffer.</summary>
 		[Field ("kCMSampleBufferAttachmentKey_DrainAfterDecoding")]
 		DrainAfterDecoding,
-		/// <summary>A notification to post when the buffer is consumed.</summary>
+		/// <summary>The <c>userInfo</c> dictionary for the notification that is posted when the buffer is consumed. Setting this attachment requests that notification.</summary>
 		[Field ("kCMSampleBufferAttachmentKey_PostNotificationWhenConsumed")]
 		PostNotificationWhenConsumed,
 		/// <summary>Whether output should resume after this buffer.</summary>
@@ -79,7 +79,7 @@ namespace CoreMedia {
 		/// <summary>Whether the buffer represents an empty media edit.</summary>
 		[Field ("kCMSampleBufferAttachmentKey_EmptyMedia")]
 		EmptyMedia,
-		/// <summary>Whether the buffer represents an empty media edit that is permanent.</summary>
+		/// <summary>Whether the buffer marks the end of the sample sequence, with no further samples expected. Used together with <see cref="EmptyMedia" />.</summary>
 		[Field ("kCMSampleBufferAttachmentKey_PermanentEmptyMedia")]
 		PermanentEmptyMedia,
 		/// <summary>Whether the empty media should be displayed immediately.</summary>

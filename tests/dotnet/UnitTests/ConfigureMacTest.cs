@@ -3,6 +3,8 @@
 
 #nullable enable
 
+using System.Text.RegularExpressions;
+
 namespace Xamarin.Tests {
 	[TestFixture]
 	public class ConfigureMacTest : TestBaseClass {
@@ -38,6 +40,64 @@ namespace Xamarin.Tests {
 			var result = DotNet.AssertBuildFailure (project, properties, target: target);
 			var errors = BinLog.GetBuildLogErrors (result.BinLogPath).Select (v => v.Message).ToArray ();
 			Assert.That (errors, Does.Contain (expectedError), "Missing pipe name");
+		}
+
+		[Test]
+		public void ComputeRemoteRunArguments ()
+		{
+			Configuration.IgnoreIfIgnoredPlatform (ApplePlatform.iOS);
+
+			var project = GetProjectPath ("MySimpleApp", "iossimulator-arm64", ApplePlatform.iOS, out _);
+			Clean (project);
+			// The proxy isn't run here, any existing file will do.
+			var proxyPath = project;
+			var properties = GetDefaultProperties (includeRemoteProperties: false);
+			properties ["ServerAddress"] = "127.0.0.1";
+			properties ["ServerUser"] = "placeholder";
+			properties ["RemoteDotNetRoot"] = "/placeholder/dotnet";
+			properties ["Device"] = "placeholder-udid";
+			properties ["XamarinDebugHosts"] = "10.0.0.1;10.0.0.2";
+			properties ["_RemoteRunProxyPath"] = proxyPath;
+
+			var rv = DotNet.AssertBuild (project, properties, target: "ComputeRunArguments");
+
+			var targets = BinLog.GetAllTargets (rv.BinLogPath).Where (v => !v.Skipped).Select (v => v.TargetName).ToArray ();
+			Assert.That (targets, Does.Not.Contain ("ComputeAvailableDevices"), "No device enumeration when Device is set");
+			Assert.That (targets, Does.Not.Contain ("_ComputeMlaunchRunArguments"), "No local mlaunch arguments");
+
+			Assert.That (BinLog.TryFindPropertyValue (rv.BinLogPath, "RunArguments", out var runArguments), Is.True, "RunArguments");
+			runArguments ??= "";
+			var match = Regex.Match (runArguments, "^\"(?<proxy>[^\"]+)\" \"@(?<rsp>[^\"]+remote-run\\.rsp)\"$");
+			Assert.That (match.Success, Is.True, $"RunArguments: {runArguments}");
+			Assert.That (match.Groups ["proxy"].Value, Is.EqualTo (proxyPath), "Proxy path");
+			var responseFile = match.Groups ["rsp"].Value;
+
+			var lines = File.ReadAllLines (responseFile);
+			Assert.That (lines, Does.Contain ("ServerAddress=127.0.0.1"), "ServerAddress");
+			Assert.That (lines, Does.Contain ("ServerSshPort=22"), "ServerSshPort");
+			Assert.That (lines, Does.Contain ("RemoteDotNetRoot=/placeholder/dotnet"), "RemoteDotNetRoot");
+			Assert.That (lines, Does.Contain ("Device=placeholder-udid"), "Device");
+			Assert.That (lines, Does.Contain ("SdkIsSimulator=true"), "SdkIsSimulator");
+			Assert.That (lines, Does.Contain ("WaitForExit=true"), "WaitForExit");
+			Assert.That (lines, Does.Contain ("EnvironmentVariable=__XAMARIN_DEBUG_HOSTS__=10.0.0.1;10.0.0.2"), "Debug hosts");
+			Assert.That (lines, Has.Some.StartsWith ("AppBundleRelativePath=bin/Debug/"), "AppBundleRelativePath");
+			Assert.That (lines, Has.None.StartsWith ("ServerPasswordFile="), "No empty values");
+		}
+
+		[Test]
+		public void ComputeRemoteRunArgumentsRequiresDevice ()
+		{
+			Configuration.IgnoreIfIgnoredPlatform (ApplePlatform.iOS);
+
+			var project = GetProjectPath ("MySimpleApp", "iossimulator-arm64", ApplePlatform.iOS, out _);
+			var properties = GetDefaultProperties (includeRemoteProperties: false);
+			properties ["ServerAddress"] = "127.0.0.1";
+			properties ["ServerUser"] = "placeholder";
+			properties ["RemoteDotNetRoot"] = "/placeholder/dotnet";
+
+			var rv = DotNet.AssertBuildFailure (project, properties, target: "ComputeRunArguments");
+			var errors = BinLog.GetBuildLogErrors (rv.BinLogPath).Select (v => v.Message).ToArray ();
+			Assert.That (errors, Does.Contain ("The 'Device' property must be set to the UDID or name of the device or simulator to run the app on when running the app on a remote Mac."), "Missing device");
 		}
 	}
 }

@@ -151,6 +151,9 @@ Hot Reload startup hooks are copied to a physical device when computing launch
 arguments, after deployment. Calling `DeployToDevice` alone does not prepare
 the startup hooks or the Hot Reload launch environment.
 
+For remote runs (see [Run](#run)), `DeployToDevice` does nothing; the app is
+installed on the Mac when it's launched.
+
 Added in .NET 11.
 
 ## GetApplicationArtifacts
@@ -191,6 +194,29 @@ on a default simulator/device. A specific deployment target can be set by using 
 ```dotnetcli
 dotnet build -t:Run project.csproj -p:Device=<udid>
 ```
+
+### Running on a remote Mac
+
+`dotnet run` also works when the app is built on a remote Mac (when the
+`ServerAddress` property is set). Run
+[`ConfigureMac`](#configuremac) first, and pass the connection properties,
+[`RemoteDotNetRoot`](build-properties.md#remotedotnetroot) and
+[`Device`](build-properties.md#device):
+
+```dotnetcli
+dotnet run --project project.csproj -p:ServerAddress=<mac> -p:ServerUser=<user> -p:RemoteDotNetRoot=<path> -p:Device=<udid>
+```
+
+`Device` is required for remote runs, and the available devices aren't
+enumerated. `RunCommand` runs a local proxy, which connects to the Mac over
+SSH, installs and launches the app with `mlaunch`, forwards the debugger
+ports, and shows the app's output. Press Ctrl+C to stop the app. The proxy
+exits with the app's exit code.
+
+Set `RemoteRunPipeName` to the name of a named pipe created by the caller to
+receive status messages and to stop the app.
+
+Hot Reload isn't supported for remote runs yet.
 
 ## StreamDeviceLog
 

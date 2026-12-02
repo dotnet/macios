@@ -439,6 +439,9 @@ accept for the device name; this is typically either the UDID or the name of
 the device. For example, for the device `My iOS Device` with UDID `00001111-012301230123ABCD`, use
 either `-p:Device="My iOS Device"` or `-p:Device=00001111-012301230123ABCD`.
 
+This property is required when running an app on a remote Mac; see
+[Running on a remote Mac](build-targets.md#running-on-a-remote-mac).
+
 For more information about device selection, see the
 [.NET SDK device selection specification](https://github.com/dotnet/sdk/blob/2b9fc02a265c735f2132e4e3626e94962e48bdf5/documentation/specs/dotnet-run-for-maui.md).
 
@@ -1526,6 +1529,13 @@ subsequent command-line builds.
 The path to a NuGet configuration file on the Mac. [`ConfigureMac`](build-targets.md#configuremac)
 uses this file when installing the remote iOS workload. It does not upload the
 file from the client.
+
+## RemoteRunPipeName
+
+The name of a named pipe created by the caller before running an app on a
+remote Mac. The run proxy sends status messages through the pipe, and stops
+the app when it receives a stop message or the pipe is closed. See
+[Running on a remote Mac](build-targets.md#running-on-a-remote-mac).
 
 ## RequireLinkWithAttributeForObjectiveCClassSearch
 

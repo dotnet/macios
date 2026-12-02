@@ -36,7 +36,9 @@ namespace Xamarin.Tests {
 		public void StructArrayNullAndEmpty ()
 		{
 			using var obj = new StructArrayTest ();
+#pragma warning disable CS8625
 			Assert.Throws<ArgumentNullException> (() => obj.RecordPoints (null, 0), "required null buffer");
+#pragma warning restore CS8625
 			Assert.Throws<ArgumentOutOfRangeException> (() => obj.RecordNullablePoints (null, 1), "null buffer with nonzero count");
 			Assert.Throws<ArgumentOutOfRangeException> (() => obj.RecordNullablePoints (null, -1), "null buffer with negative count");
 			Assert.That (obj.CallCount, Is.EqualTo ((nint) 0), "invalid buffers did not reach native code");

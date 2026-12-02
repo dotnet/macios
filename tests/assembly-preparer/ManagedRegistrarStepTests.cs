@@ -24,6 +24,7 @@ public class ManagedRegistrarStepTests : BaseClass {
 		Platform=iOS
 		TargetFramework={TargetFramework.GetTargetFramework (ApplePlatform.iOS)}
 		ItemsDirectory={itemsDirectory}
+		UnmanagedCallersOnlyMapPath={Path.Combine (itemsDirectory, "uco.txt")}
 		");
 		var logger = new TestLogger { Platform = ApplePlatform.iOS };
 		using var preparer = new AssemblyPreparer (logger, [], configurationPath) { Registrar = registrar };

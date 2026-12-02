@@ -51,6 +51,37 @@ namespace Xamarin.Tests {
 		}
 
 		[Test]
+		[TestCase ("0168", "CS0168", "class C { void M () { int unused; } }")]
+		[TestCase ("168", "CS0168", "class C { void M () { int unused; } }")]
+		[TestCase ("CS0168", "CS0168", "class C { void M () { int unused; } }")]
+		[TestCase ("nullable", "CS8603", "class C { string M () => null; }")]
+		public void CompilerWarningExemptions (string exemption, string diagnosticCode, string source)
+		{
+			var directory = Cache.CreateTemporaryDirectory ();
+			var projectPath = Path.Combine (directory, "Warnings.csproj");
+			var targetsPath = Path.Combine (Configuration.RootPath, "msbuild", "Xamarin.Shared", "Xamarin.Shared.targets");
+			File.WriteAllText (Path.Combine (directory, "Test.cs"), source);
+			File.WriteAllText (projectPath, $"""
+				<Project Sdk="Microsoft.NET.Sdk">
+					<PropertyGroup>
+						<TargetFramework>{Configuration.DotNetTfm}</TargetFramework>
+						<_TaskAssemblyName>$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll</_TaskAssemblyName>
+						<Nullable>enable</Nullable>
+						<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+						<WarningsNotAsErrors>{exemption};MT1234</WarningsNotAsErrors>
+					</PropertyGroup>
+					<Import Project="{targetsPath}" />
+					<Target Name="AppleWarning" BeforeTargets="CoreCompile">
+						<Warning Code="MT1234" Text="Exempt Apple warning" />
+					</Target>
+				</Project>
+				""");
+			var result = DotNet.AssertBuild (projectPath);
+			var warnings = BinLog.GetBuildLogWarnings (result.BinLogPath).ToArray ();
+			Assert.That (warnings.Select (v => v.Code), Is.EquivalentTo (new [] { diagnosticCode, "MT1234" }), "Exempt warnings");
+		}
+
+		[Test]
 		public void MultilineAssemblyPreparerOptions ()
 		{
 			var directory = Cache.CreateTemporaryDirectory ();

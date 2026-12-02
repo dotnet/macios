@@ -1751,6 +1751,8 @@ When `TreatWarningsAsErrors` is `true`, this exemption also applies to codes in
 [WarningsAsErrors](#warningsaserrors), matching MSBuild's warning handling.
 When `TreatWarningsAsErrors` is `false`, this property has no effect.
 
+C# warning numbers and the `nullable` alias keep their usual compiler meaning.
+
 ## WaitForExit
 
 If 'dotnet run' should wait for the app to exit before returning (defaults to

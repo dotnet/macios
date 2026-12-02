@@ -14,9 +14,9 @@ namespace UIKit {
 		/// <remarks>
 		///   <para>The return value and <paramref name="view" /> refer to the same native object, but may be different managed wrappers.</para>
 		/// </remarks>
-		[SupportedOSPlatform ("ios14.0")]
-		[SupportedOSPlatform ("tvos14.0")]
-		[SupportedOSPlatform ("maccatalyst14.0")]
+		[SupportedOSPlatform ("ios")]
+		[SupportedOSPlatform ("tvos")]
+		[SupportedOSPlatform ("maccatalyst")]
 		[UnsupportedOSPlatform ("macos")]
 		public static IUIContentView MakeContentView (this IUIContentConfiguration configuration, out UIView view)
 		{

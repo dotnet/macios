@@ -63,6 +63,24 @@ namespace MonoTouchFixtures.AudioToolbox {
 		}
 
 		[Test]
+		public void TranslateTimeStoppedQueue ()
+		{
+			using var queue = new OutputAudioQueue (AudioStreamBasicDescription.CreateLinearPCM ());
+			var time = new AudioTimeStamp {
+				SampleTime = 1234,
+				Flags = AudioTimeStamp.AtsFlags.SampleTimeValid,
+			};
+			var expected = time;
+#if XAMCORE_5_0
+			var exception = Assert.Throws<AudioQueueException> (() => queue.TranslateTime (in time), "Stopped queue");
+#else
+			var exception = Assert.Throws<AudioQueueException> (() => queue.TranslateTime (time), "Stopped queue");
+#endif
+			Assert.That (exception.ErrorCode, Is.EqualTo (AudioQueueStatus.QueueStopped), "Native error");
+			Assert.That (time, Is.EqualTo (expected), "Translate input");
+		}
+
+		[Test]
 		public unsafe void TimestampInputs ()
 		{
 			TestRuntime.AssertNotVirtualMachine ();

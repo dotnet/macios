@@ -74,7 +74,8 @@
 	<Target Name="_ComputeRemoteRunArguments" Condition="'$(_UseRemoteRun)' == 'true' And '$(Help)' != 'true'">
 		<Error Condition="'$(Device)' == ''" Text="The 'Device' property must be set to the UDID or name of the device or simulator to run the app on when running the app on a remote Mac." />
 		<Error Condition="'$(RemoteDotNetRoot)' == ''" Text="The 'RemoteDotNetRoot' property must be set to the remote .NET SDK directory returned by the ConfigureMac target." />
-		<Error Condition="'$(MacBuildPath)' == '' And !$([MSBuild]::IsOSPlatform('osx'))" Text="Could not determine where the app was built on the remote Mac. Make sure the connection to the Mac succeeds." />
+		<Error Condition="'$(MacBuildPath)' == '' And $([MSBuild]::IsOSPlatform('windows'))" Text="Could not determine where the app was built on the remote Mac. Make sure the connection to the Mac succeeds." />
+		<Error Condition="'$(MacBuildPath)' == '' And !$([MSBuild]::IsOSPlatform('windows')) And !$([MSBuild]::IsOSPlatform('osx'))" Text="Running an app on a remote Mac from this operating system isn't supported yet, because the app can't be built on the remote Mac from this operating system." />
 		<Error Condition="!Exists('$(_RemoteRunProxyPath)')" Text="Could not find the remote run proxy at '$(_RemoteRunProxyPath)'." />
 
 		<PropertyGroup>

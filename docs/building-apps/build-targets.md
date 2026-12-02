@@ -218,6 +218,9 @@ receive status messages and to stop the app.
 
 Hot Reload isn't supported for remote runs yet.
 
+Remote runs work from Windows, and from a Mac connecting to itself. Linux
+isn't supported yet, because apps can't be built on a remote Mac from Linux.
+
 ## StreamDeviceLog
 
 Streams the system log of an iOS device or simulator on a remote Mac to the

@@ -74,7 +74,7 @@ namespace EnsureUIThreadApp {
 		public override void DidFinishLaunching (NSNotification notification)
 #else
 	class OptOutDelegate : UIKit.UIApplicationDelegate {
-		public override bool FinishedLaunching (UIKit.UIApplication application, NSDictionary launchOptions)
+		public override bool FinishedLaunching (UIKit.UIApplication application, NSDictionary? launchOptions)
 #endif
 		{
 			if (Application.CheckForEventAndDelegateMismatches)

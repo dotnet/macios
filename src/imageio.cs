@@ -4549,51 +4549,59 @@ namespace ImageIO {
 		CGImagePropertyAstcBlockSize AstcBlockSize { get; set; }
 	}
 
+	/// <summary>Enumerates the types of auxiliary data that can be stored with an image.</summary>
 	[MacCatalyst (13, 1)]
 	enum CGImageAuxiliaryDataType {
-		/// <summary>To be added.</summary>
+		/// <summary>Depth data.</summary>
 		[Field ("kCGImageAuxiliaryDataTypeDepth")]
 		Depth,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Disparity data.</summary>
 		[Field ("kCGImageAuxiliaryDataTypeDisparity")]
 		Disparity,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A portrait effects matte.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("kCGImageAuxiliaryDataTypePortraitEffectsMatte")]
 		PortraitEffectsMatte,
 
+		/// <summary>A semantic segmentation matte for hair.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("kCGImageAuxiliaryDataTypeSemanticSegmentationHairMatte")]
 		SemanticSegmentationHairMatte,
 
+		/// <summary>A semantic segmentation matte for skin.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("kCGImageAuxiliaryDataTypeSemanticSegmentationSkinMatte")]
 		SemanticSegmentationSkinMatte,
 
+		/// <summary>A semantic segmentation matte for teeth.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("kCGImageAuxiliaryDataTypeSemanticSegmentationTeethMatte")]
 		SemanticSegmentationTeethMatte,
 
+		/// <summary>A semantic segmentation matte for glasses.</summary>
 		[iOS (14, 1)]
 		[TV (14, 2)]
 		[MacCatalyst (14, 1)]
 		[Field ("kCGImageAuxiliaryDataTypeSemanticSegmentationGlassesMatte")]
 		SemanticSegmentationGlassesMatte,
 
+		/// <summary>An HDR gain map.</summary>
 		[iOS (14, 1)]
 		[TV (14, 2)]
 		[MacCatalyst (14, 1)]
 		[Field ("kCGImageAuxiliaryDataTypeHDRGainMap")]
 		TypeHdrGainMap,
 
+		/// <summary>A semantic segmentation matte for the sky.</summary>
 		[iOS (14, 3)]
 		[TV (14, 3)]
 		[MacCatalyst (14, 3)]
 		[Field ("kCGImageAuxiliaryDataTypeSemanticSegmentationSkyMatte")]
 		SemanticSegmentationSkyMatte,
 
+		/// <summary>An ISO gain map.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("kCGImageAuxiliaryDataTypeISOGainMap")]
 		IsoGainMap,
@@ -4743,23 +4751,30 @@ namespace ImageIO {
 		NSString Center { get; }
 	}
 
+	/// <summary>Enumerates the encoders that can be used to encode a texture image.</summary>
 	enum CGImagePropertyEncoder {
 		// ASTC: Adaptive Scalable Texture Compression
+		/// <summary>The ASTC (Adaptive Scalable Texture Compression) encoder.</summary>
 		[Field ("kCGImagePropertyASTCEncoder")]
 		AstcEncoder,
 
+		/// <summary>The PVR encoder.</summary>
 		[Field ("kCGImagePropertyPVREncoder")]
 		PvrEncoder,
 
+		/// <summary>The BC (block compression) encoder.</summary>
 		[Field ("kCGImagePropertyBCEncoder")]
 		BCEncoder,
 	}
 
+	/// <summary>Enumerates the block sizes of an ASTC (Adaptive Scalable Texture Compression) image.</summary>
 	[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum CGImagePropertyAstcBlockSize {
+		/// <summary>Blocks of 4x4 pixels.</summary>
 		[Field ("kCGImagePropertyASTCBlockSize4x4")]
 		BlockSize4x4,
 
+		/// <summary>Blocks of 8x8 pixels.</summary>
 		[Field ("kCGImagePropertyASTCBlockSize8x8")]
 		BlockSize8x8,
 	}

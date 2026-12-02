@@ -196,7 +196,8 @@ namespace MonoTouchFixtures.Foundation {
 			using (error)
 				Assert.That (error, Is.Null, "JSON error");
 			var dc = new DictionaryContainerPoker (dictionary);
-			Assert.That (CoreFoundation.CFDictionary.TryGetValue (dictionary.Handle, key.Handle, out var handle), Is.True, "Native dictionary");
+			var handle = Messaging.IntPtr_objc_msgSend_IntPtr (dictionary.Handle, Selector.GetHandle ("objectForKey:"), key.Handle);
+			Assert.That (handle, Is.Not.EqualTo (IntPtr.Zero), "Native dictionary");
 			Assert.That (Runtime.TryGetNSObject (handle), Is.Null, "Initially unwrapped");
 
 			using var result = dc.GetNSDictionary_<NSString, NSNumber> (key);

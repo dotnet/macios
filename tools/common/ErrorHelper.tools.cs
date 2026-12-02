@@ -48,6 +48,7 @@ namespace Xamarin.Bundler {
 			}
 
 			var configuration = log.MSBuildWarnings ??= new MSBuildWarningConfiguration ();
+			configuration.Prefix = prefix;
 			configuration.NoWarn = ParseCodes (noWarn);
 			configuration.TreatWarningsAsErrors = treatWarningsAsErrors;
 			configuration.WarningsAsErrors = ParseCodes (warningsAsErrors);

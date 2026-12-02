@@ -10,6 +10,7 @@ namespace Xamarin.Bundler;
 
 #if !BGENERATOR
 public sealed class MSBuildWarningConfiguration {
+	public string Prefix = "MT";
 	public HashSet<int> NoWarn = new ();
 	public HashSet<int> WarningsAsErrors = new ();
 	public HashSet<int> WarningsNotAsErrors = new ();

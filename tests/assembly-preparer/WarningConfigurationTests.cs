@@ -75,7 +75,7 @@ public class WarningConfigurationTests {
 			$"MSBuildWarningsAsErrors=MM{code:0000}",
 		};
 		var exception = Assert.Throws<AggregateException> (() => new Xamarin.Linker.LinkerConfiguration (logger, lines, "warnings.txt") { AssemblyInfos = [] });
-		var errors = ErrorHelper.CollectExceptions (exception.InnerExceptions);
+		var errors = exception.Flatten ().InnerExceptions;
 		Assert.That (errors, Has.Count.EqualTo (1), "Initialization errors");
 		Assert.That (errors [0], Is.InstanceOf<ProductException> ());
 		Assert.That (((ProductException) errors [0]).Code, Is.EqualTo (code), "Promoted diagnostic");

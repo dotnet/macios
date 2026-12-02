@@ -186,7 +186,10 @@ typedef unsigned int (^RegistrarTestBlock) (unsigned int magic);
 @interface ObjCProtocolTestImpl : NSObject <ProtocolAssignerProtocol>
 @end
 
+#if !PREFIX
 void throw_uncaught_objc_exception (NSException *exception);
+void throw_uncaught_objc_exception_without_wrapper (Class exception_class);
+#endif
 
 /*
  * ObjC test class used for exception tests.

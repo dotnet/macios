@@ -460,7 +460,7 @@ namespace ObjCRuntime {
 			if (handler is null)
 				return;
 
-			var exception = GetNSObject<NSException> (exception_handle);
+			var exception = GetNSObject (exception_handle, MissingCtorResolution.Ignore) as NSException;
 			handler (null, new UncaughtObjectiveCExceptionEventArgs (exception));
 		}
 

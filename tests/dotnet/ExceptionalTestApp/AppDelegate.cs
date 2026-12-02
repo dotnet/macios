@@ -48,6 +48,7 @@ namespace MySimpleApp {
 			case 6:
 			case 7:
 			case 8:
+			case 9:
 				return RunUncaughtExceptionTest (testCase);
 			default:
 				Console.WriteLine ($"Unknown test case: {testCase}");
@@ -60,6 +61,9 @@ namespace MySimpleApp {
 		[DllImport ("__Internal")]
 		static extern void throw_uncaught_objc_exception (IntPtr exception);
 
+		[DllImport ("__Internal")]
+		static extern void throw_uncaught_objc_exception_without_wrapper (IntPtr exceptionClass);
+
 		static int RunUncaughtExceptionTest (int testCase)
 		{
 			// 3: Native-origin exception notifies the handler before termination.
@@ -68,7 +72,8 @@ namespace MySimpleApp {
 			// 6: A native-origin exception is handled normally without any subscribers.
 			// 7: A managed-origin exception notifies the handler before the original managed exception is reported.
 			// 8: A throwing handler is logged without replacing the managed-origin exception.
-			var managedOrigin = testCase >= 7;
+			// 9: An exception subclass without a NativeHandle constructor notifies the handler with null.
+			var managedOrigin = testCase == 7 || testCase == 8;
 			var throwsInHandler = testCase == 4 || testCase == 8;
 			using var exception = new NSException ("Uncaught test exception", "Uncaught test reason", null);
 			using var obj = new ThrowExceptionClass ();
@@ -76,8 +81,14 @@ namespace MySimpleApp {
 			UncaughtObjectiveCExceptionHandler handler = (sender, args) => {
 				if (sender is not null)
 					Console.WriteLine ("Unexpected sender");
-				if (!managedOrigin && !ReferenceEquals (args.Exception, exception))
+				if (testCase == 9) {
+					if (args.Exception is null)
+						Console.WriteLine ("Null exception wrapper");
+					else
+						Console.WriteLine ("Unexpected exception wrapper");
+				} else if (!managedOrigin && !ReferenceEquals (args.Exception, exception)) {
 					Console.WriteLine ("Unexpected native exception");
+				}
 				Console.WriteLine ($"Uncaught event: {args.Exception?.Name}: {args.Exception?.Reason}");
 				if (throwsInHandler)
 					throw new InvalidOperationException ("Uncaught handler failure");
@@ -101,6 +112,9 @@ namespace MySimpleApp {
 				using var thread = new NSThread (obj, new Selector ("throwException:"), null);
 				thread.Start ();
 				System.Threading.Thread.Sleep (10000);
+			} else if (testCase == 9) {
+				throw_uncaught_objc_exception_without_wrapper (Class.GetHandle (typeof (ExceptionWithoutNativeHandleConstructor)));
+				System.Threading.Thread.Sleep (10000);
 			} else {
 				throw_uncaught_objc_exception (exception.Handle);
 				System.Threading.Thread.Sleep (10000);
@@ -109,6 +123,14 @@ namespace MySimpleApp {
 			Console.WriteLine ("Uncaught exception did not terminate the process");
 			return 1;
 		}
+	}
+}
+
+[Register ("ExceptionWithoutNativeHandleConstructor")]
+[Preserve (AllMembers = true)]
+class ExceptionWithoutNativeHandleConstructor : NSException {
+	public ExceptionWithoutNativeHandleConstructor () : base ("Uncaught test exception", "Uncaught test reason", null)
+	{
 	}
 }
 

@@ -621,6 +621,7 @@ static UltimateMachine *shared;
 @implementation ObjCProtocolTestImpl
 @end
 
+#if !PREFIX
 void
 throw_uncaught_objc_exception (NSException *exception)
 {
@@ -628,6 +629,15 @@ throw_uncaught_objc_exception (NSException *exception)
 		@throw exception;
 	}];
 }
+
+void
+throw_uncaught_objc_exception_without_wrapper (Class exception_class)
+{
+	NSException *exception = [[exception_class alloc] initWithName: @"Uncaught test exception" reason: @"Uncaught test reason" userInfo: nil];
+	throw_uncaught_objc_exception (exception);
+	[exception release];
+}
+#endif
 
 @implementation ObjCExceptionTest
 {

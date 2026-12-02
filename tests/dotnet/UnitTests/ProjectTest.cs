@@ -3728,7 +3728,7 @@ namespace Xamarin.Tests {
 				return;
 
 			var executable = GetNativeExecutable (platform, appPath);
-			for (var testCase = 3; testCase <= 8; testCase++) {
+			for (var testCase = 3; testCase <= 9; testCase++) {
 				var env = new Dictionary<string, string?> {
 					{ "EXCEPTIONAL_TEST_CASE", testCase.ToString () },
 				};
@@ -3741,12 +3741,15 @@ namespace Xamarin.Tests {
 				Assert.That (output, Does.Not.Contain ("Unexpected"), message);
 				var expectsNotification = testCase != 5 && testCase != 6;
 				Assert.That (output.Split ("Uncaught event:").Length - 1, Is.EqualTo (expectsNotification ? 1 : 0), message);
-				Assert.That (output, Does.Contain (testCase >= 7 ? "Testing, testing" : "Uncaught test reason"), message);
-				if (testCase >= 7)
-					Assert.That (output, Does.Contain ("Original managed exception"), message);
+				var managedOrigin = testCase == 7 || testCase == 8;
+				var diagnostic = managedOrigin ? "Original managed exception" : "Objective-C exception thrown.  Name: Uncaught test exception Reason: Uncaught test reason";
+				Assert.That (output, Does.Contain (diagnostic), message);
+				if (testCase == 9)
+					Assert.That (output, Does.Contain ("Null exception wrapper"), message);
 				if (testCase == 4 || testCase == 8) {
 					Assert.That (output, Does.Contain ("UncaughtObjectiveCException event (this exception will be ignored)"), message);
 					Assert.That (output, Does.Contain ("Uncaught handler failure"), message);
+					Assert.That (output.IndexOf (diagnostic, StringComparison.Ordinal), Is.GreaterThan (output.IndexOf ("Uncaught handler failure", StringComparison.Ordinal)), message);
 				}
 			}
 		}

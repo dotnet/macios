@@ -198,7 +198,9 @@ namespace Xamarin.MacDev.Tasks {
 			if (!string.IsNullOrEmpty (workingDirectory)) {
 				log.LogMessage (MessageImportance.Low, "    Working directory: {0}", workingDirectory);
 			} else {
+#pragma warning disable MSBuildTask0002 // This reads the current directory only for diagnostic output.
 				log.LogMessage (MessageImportance.Low, "    Current directory: {0}", Environment.CurrentDirectory);
+#pragma warning restore MSBuildTask0002
 			}
 			if (launchEnvironment?.Any () == true) {
 				log.LogMessage (MessageImportance.Low, "    With environment:");
@@ -325,6 +327,8 @@ namespace Xamarin.MacDev.Tasks {
 			if (directories is null)
 				yield break;
 
+			// Multithreadable tasks don't call this method; this is verified by the MultiThreadableTaskTest cecil test.
+#pragma warning disable MSBuildTask0003
 			foreach (var dir in directories) {
 				// Don't try to find files if we don't have a directory in the first place (or it doesn't exist).
 				if (!Directory.Exists (dir))
@@ -333,6 +337,7 @@ namespace Xamarin.MacDev.Tasks {
 				foreach (var file in Directory.EnumerateFiles (dir, "*", SearchOption.AllDirectories))
 					yield return new TaskItem (file);
 			}
+#pragma warning restore MSBuildTask0003
 		}
 
 		protected internal static IEnumerable<ITaskItem> CreateItemsForAllFilesRecursively (IEnumerable<ITaskItem>? directories)
@@ -403,6 +408,8 @@ namespace Xamarin.MacDev.Tasks {
 		#endregion
 
 		#region Xamarin.Bundler.IToolLog
+		Dictionary<int, Xamarin.Bundler.ErrorHelper.WarningLevel>? IToolLog.WarningLevels { get; set; }
+
 		void IToolLog.Log (string message)
 		{
 			((ICustomLogger) this).LogInfo (message);
@@ -435,13 +442,13 @@ namespace Xamarin.MacDev.Tasks {
 		protected void LogDiagnostic (ProductException exception)
 		{
 			switch (exception.GetWarningLevel (this)) {
-			case ErrorHelper.WarningLevel.Warning:
+			case Xamarin.Bundler.ErrorHelper.WarningLevel.Warning:
 				Log.LogWarning (exception.Code, exception.FileName, exception.LineNumber, exception.Message);
 				break;
-			case ErrorHelper.WarningLevel.Error:
+			case Xamarin.Bundler.ErrorHelper.WarningLevel.Error:
 				Log.LogError (exception.Code, exception.FileName, exception.LineNumber, exception.Message);
 				break;
-			case ErrorHelper.WarningLevel.Disable:
+			case Xamarin.Bundler.ErrorHelper.WarningLevel.Disable:
 			default:
 				Log.LogMessage (MessageImportance.Low, exception.Code, exception.FileName, exception.LineNumber, exception.Message);
 				break;

@@ -179,7 +179,9 @@ and specify `FilePattern`:
 wildcards: `*`, `?`, and `**` for recursive directory matching. The search runs
 on the Mac after the bundle is created, including for remote builds. Do not
 put output-directory wildcards in `Include`: MSBuild expands those before
-signing, against the project directory.
+signing, against the project directory. Searches only enter directories that
+can match the pattern; `*` searches the included directory without entering
+its subdirectories.
 
 Discovery selects Mach-O executables, dynamic libraries, and loadable bundles,
 including universal binaries. It ignores other files, such as text files,

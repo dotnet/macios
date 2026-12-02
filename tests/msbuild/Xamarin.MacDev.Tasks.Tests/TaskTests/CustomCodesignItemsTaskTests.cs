@@ -75,6 +75,7 @@ namespace Xamarin.MacDev.Tasks {
 		[TestCase ("**/*", new [] { "ffmpeg", "libcodec.dylib", "plugin.so", "sub/ffprobe" })]
 		[TestCase ("**/ff*", new [] { "ffmpeg", "sub/ffprobe" })]
 		[TestCase ("sub/ffprob?", new [] { "sub/ffprobe" })]
+		[TestCase ("**/**/ff*", new [] { "ffmpeg", "sub/ffprobe" })]
 		[TestCase ("*", new [] { "ffmpeg", "libcodec.dylib", "plugin.so" }, true)]
 		[TestCase ("**/*", new [] { "ffmpeg", "libcodec.dylib", "plugin.so", "sub/ffprobe" }, true)]
 		[TestCase ("**/ff*", new [] { "ffmpeg", "sub/ffprobe" }, true)]
@@ -184,6 +185,24 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (task.OutputCodesignItems, Is.Empty, "No signing output");
 		}
 
+		[TestCase ("*", "tool", "unused/link")]
+		[TestCase ("used/*", "used/tool", "unused/link")]
+		[TestCase ("us?d/*", "used/tool", "unused/link")]
+		[TestCase ("**/*.dylib", "used/tool.dylib", "unused/link.txt")]
+		public void IgnoresExcludedSymlink (string pattern, string helperPath, string linkPath)
+		{
+			Configuration.IgnoreIfNotOnMacOS ();
+			var task = CreateComputeTask (CustomItem ("Contents/Helpers", pattern));
+			var directory = Path.Combine (task.AppBundleDir, "Contents/Helpers");
+			var helper = WriteMachO (directory, helperPath);
+			var outside = WriteMachO (Cache.CreateTemporaryDirectory (), "outside");
+			var link = Path.Combine (directory, linkPath);
+			Directory.CreateDirectory (Path.GetDirectoryName (link) ?? throw new InvalidOperationException ());
+			PathUtils.CreateSymlink (link, outside);
+			ExecuteTask (task);
+			Assert.That (task.OutputCodesignItems.Select (v => v.ItemSpec), Is.EqualTo (new [] { PathUtils.ResolveSymbolicLinks (helper) }), "Only matching code");
+		}
+
 		[TestCase ("missing", "", "file")]
 		[TestCase ("missing", "**/*", "search directory")]
 		[TestCase ("Contents", "", "file")]
@@ -239,10 +258,12 @@ namespace Xamarin.MacDev.Tasks {
 		[TestCase (false, false)]
 		[TestCase (true, false)]
 		[TestCase (true, true)]
-		public void RejectsSymlinkEscape (bool directoryLink, bool discovery)
+		[TestCase (false, true, "*")]
+		[TestCase (true, true, "link/*")]
+		public void RejectsSymlinkEscape (bool directoryLink, bool discovery, string pattern = "**/*")
 		{
 			Configuration.IgnoreIfNotOnMacOS ();
-			var task = CreateComputeTask (CustomItem (discovery ? "Contents" : directoryLink ? "Contents/link/ffmpeg" : "Contents/link", discovery ? "**/*" : ""));
+			var task = CreateComputeTask (CustomItem (discovery ? "Contents" : directoryLink ? "Contents/link/ffmpeg" : "Contents/link", discovery ? pattern : ""));
 			var outside = Path.Combine (Path.GetDirectoryName (task.AppBundleDir) ?? throw new InvalidOperationException (), "App.app-other");
 			var executable = WriteMachO (outside, "ffmpeg");
 			Directory.CreateDirectory (Path.Combine (task.AppBundleDir, "Contents"));

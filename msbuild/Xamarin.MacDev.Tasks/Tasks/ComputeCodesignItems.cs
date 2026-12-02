@@ -237,7 +237,8 @@ namespace Xamarin.MacDev.Tasks {
 						Log.LogError (MSBStrings.E7234, item.GetMetadata ("FilePattern"));
 						continue;
 					}
-					files = EnumerateCodesignFiles (ownerPath, path).Where (v => glob.IsMatch (Path.GetFullPath (v)));
+					var segments = pattern.Split ('/').Where (v => v.Length > 0 && v != ".").ToArray ();
+					files = EnumerateCodesignFiles (ownerPath, path, segments, 0).Distinct (StringComparer.Ordinal).Where (v => glob.IsMatch (Path.GetFullPath (v)));
 				}
 
 				foreach (var file in files) {
@@ -296,17 +297,32 @@ namespace Xamarin.MacDev.Tasks {
 			return false;
 		}
 
-		IEnumerable<string> EnumerateCodesignFiles (string ownerPath, string directory)
+		IEnumerable<string> EnumerateCodesignFiles (string ownerPath, string directory, string [] segments, int index)
 		{
+			if (index == segments.Length)
+				yield break;
+			var recursive = segments [index] == "**";
+			if (recursive) {
+				foreach (var file in EnumerateCodesignFiles (ownerPath, directory, segments, index + 1))
+					yield return file;
+			}
+			var segment = MSBuildGlob.Parse (Path.GetFullPath (directory), recursive ? "*" : segments [index]);
 			foreach (var entry in Directory.EnumerateFileSystemEntries (directory)) {
+				if (!segment.IsMatch (Path.GetFullPath (entry)))
+					continue;
+				var isDirectory = Directory.Exists (entry);
+				if (isDirectory && !recursive && index + 1 == segments.Length)
+					continue;
+				if (!isDirectory && index + 1 != segments.Length)
+					continue;
 				if (!ValidateCodesignPath (ownerPath, entry))
 					continue;
-				if (Directory.Exists (entry)) {
+				if (isDirectory) {
 					if (PathUtils.IsSymlink (entry))
 						continue;
-					foreach (var file in EnumerateCodesignFiles (ownerPath, entry))
+					foreach (var file in EnumerateCodesignFiles (ownerPath, entry, segments, recursive ? index : index + 1))
 						yield return file;
-				} else {
+				} else if (index + 1 == segments.Length) {
 					yield return entry;
 				}
 			}

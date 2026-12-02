@@ -5120,7 +5120,7 @@ public partial class Generator : IMemberGatherer {
 		}
 
 		var elementType = attribute.ElementType ?? TypeCache.NSObject;
-		if (elementType.IsValueType || (!IsNSObject (elementType) && !IsProtocolInterface (elementType, false) && !TypeCache.INativeObject.IsAssignableFrom (elementType)))
+		if (elementType.IsValueType || (!IsNSObject (elementType) && !IsProtocolInterface (elementType, false) && !(elementType.IsClass && TypeCache.INativeObject.IsAssignableFrom (elementType))))
 			throw new BindingException (1130, true, type.FullName, elementType.FullName);
 		return TypeManager.FormatType (type, elementType);
 	}

@@ -57,6 +57,8 @@ namespace GeneratorTests {
 		}
 
 		[TestCase ("typeof (int)", 1130)]
+		[TestCase ("typeof (ObjCRuntime.INativeObject)", 1130)]
+		[TestCase ("typeof (IUnboundNativeObject)", 1130)]
 		[TestCase ("\"MissingParameter\"", 1130)]
 		[TestCase ("typeof (NSString)", 1131, "[Static]")]
 		[TestCase ("typeof (NSString)", 1131, "[Category]")]
@@ -69,6 +71,8 @@ namespace GeneratorTests {
 			bgen.CreateTemporaryBinding ($@"
 using Foundation;
 namespace FastEnumeration {{
+	interface IUnboundNativeObject : ObjCRuntime.INativeObject {{}}
+
 	[BaseType (typeof (NSObject))]
 	[NSFastEnumeration ({elementType})]
 	{extraAttribute}

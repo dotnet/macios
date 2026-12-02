@@ -753,8 +753,16 @@ namespace Test {
 			Assert.That (floats.Body.Instructions.Any (v => v.Operand is MethodReference called && called.DeclaringType.FullName == "Foundation.NSNumber" && called.Name == "ToFloat"), Is.True, "Array conversion must use NSNumber.ToFloat");
 			foreach (var name in new [] { "CreateInt", "CreateNullableInt", "CreateNullableScroll" }) {
 				var method = type.Methods.Single (v => v.Name == name);
-				Assert.That (method.Body.ExceptionHandlers.Any (v => v.HandlerType == ExceptionHandlerType.Finally), Is.True, name + " must release its owned result in a finally block");
-				bgen.AssertApiCallsMethod (method, "void_objc_msgSend", name + " releases its owned result");
+				var handlers = method.Body.ExceptionHandlers.Where (v => v.HandlerType == ExceptionHandlerType.Finally).ToArray ();
+				Assert.That (handlers, Is.Not.Empty, name + " must release its owned result in a finally block");
+				foreach (var handler in handlers) {
+					var instructions = method.Body.Instructions.SkipWhile (v => v != handler.HandlerStart).TakeWhile (v => v != handler.HandlerEnd).ToArray ();
+					Assert.That (instructions.Any (v =>
+						v.OpCode == OpCodes.Ldstr && Equals (v.Operand, "release") &&
+						v.Next.Operand is MethodReference selector && selector.DeclaringType.FullName == "ObjCRuntime.Selector" && selector.Name == "GetHandle" &&
+						v.Next.Next.Operand is MethodReference send && send.Name == "void_objc_msgSend" &&
+						instructions.Contains (v.Next.Next)), Is.True, name + " must send release inside its finally handler");
+				}
 			}
 		}
 

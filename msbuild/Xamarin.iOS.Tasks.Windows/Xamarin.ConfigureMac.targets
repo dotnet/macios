@@ -96,10 +96,6 @@
 		<ItemGroup>
 			<_RemoteRunEnvironmentVariable Include="@(RuntimeEnvironmentVariable->'%(Identity)=%(Value)')" Condition="'%(RuntimeEnvironmentVariable.Value)' != ''" />
 			<_RemoteRunEnvironmentVariable Include="@(RuntimeEnvironmentVariable)" Condition="'%(RuntimeEnvironmentVariable.Value)' == ''" />
-			<_RemoteRunEnvironmentVariable Include="$([MSBuild]::Escape('__XAMARIN_DEBUG_MODE__=$(XamarinDebugMode)'))" Condition="'$(XamarinDebugMode)' != ''" />
-			<_RemoteRunEnvironmentVariable Include="$([MSBuild]::Escape('__XAMARIN_DEBUG_PORT__=$(XamarinDebugPort)'))" Condition="'$(XamarinDebugPort)' != ''" />
-			<_RemoteRunEnvironmentVariable Include="$([MSBuild]::Escape('__XAMARIN_DEBUG_HOSTS__=$(XamarinDebugHosts)'))" Condition="'$(XamarinDebugHosts)' != ''" />
-			<_RemoteRunEnvironmentVariable Include="$([MSBuild]::Escape('__XAMARIN_DEBUG_CONNECT_TIMEOUT__=$(XamarinDebugConnectTimeout)'))" Condition="'$(XamarinDebugConnectTimeout)' != ''" />
 			<_RemoteRunMlaunchArgument Include="@(MlaunchAdditionalArguments)" />
 			<_RemoteRunMlaunchArgument Include="$(MlaunchAdditionalArgumentsProperty)" Condition="'$(MlaunchAdditionalArgumentsProperty)' != ''" />
 
@@ -129,6 +125,7 @@
 			<_RemoteRunInput Include="WaitForExit" Value="$(_RemoteRunWaitForExit)" />
 			<_RemoteRunInput Include="StandardOutputPath" Value="$(StandardOutputPath)" />
 			<_RemoteRunInput Include="StandardErrorPath" Value="$(StandardErrorPath)" />
+			<!-- The proxy forwards this local port to the app's CoreCLR debugger on the Mac, and sets the CoreCLR debugger environment variables. -->
 			<_RemoteRunInput Include="DebugPort" Value="$(XamarinDebugPort)" />
 			<_RemoteRunInput Include="PipeName" Value="$(RemoteRunPipeName)" />
 

@@ -216,6 +216,10 @@ exits with the app's exit code.
 Set `RemoteRunPipeName` to the name of a named pipe created by the caller to
 receive status messages and to stop the app.
 
+To debug the app, set `XamarinDebugPort` to a local port. The app starts with
+the CoreCLR debugger enabled, and the proxy forwards `127.0.0.1:<port>` on
+this machine to the debugger in the app. Mono debugging isn't supported.
+
 Hot Reload isn't supported for remote runs yet.
 
 Remote runs work from Windows, and from a Mac connecting to itself. Linux

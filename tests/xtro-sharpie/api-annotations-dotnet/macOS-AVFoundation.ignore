@@ -23,14 +23,11 @@
 !missing-field! AVMetadataIdentifierQuickTimeMetadataSpatialOverCaptureQualityScoringVersion not bound
 
 
-# not applicable to macOS
+# These error codes are declared only under TARGET_OS_IPHONE in the native headers.
 !extra-enum-value! Managed value -11818 for AVError.SessionWasInterrupted not found in native headers
 !extra-enum-value! Managed value -11819 for AVError.MediaServicesWereReset not found in native headers
 !extra-enum-value! Managed value -11837 for AVError.DeviceIsNotAvailableInBackground not found in native headers
 !extra-enum-value! Managed value -11847 for AVError.OperationInterrupted not found in native headers
-
-# There are two enum values with the same value, one available on macOS and the other one isn't - xtro reports an error about the one that is available, because xtro incorrectly maps the value to the enum value that isn't.
-!extra-enum-value! Managed value 1 for AVAudioSessionRouteSharingPolicy.LongFormAudio is available for the current platform while the value in the native header is not
 
 !unknown-field! AVAudioSessionInterruptionNotification bound
 !unknown-field! AVAudioSessionInterruptionOptionKey bound

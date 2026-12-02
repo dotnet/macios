@@ -211,9 +211,10 @@ namespace Extrospection {
 				}
 
 				if (native_values.TryGetValue (nativeConstant, out var entry)) {
-					// the same constant might be used for multiple values - some deprecated and some not,
-					// only overwrite if the current value isn't deprecated
-					if (!value.IsDeprecated ())
+					// Prefer an alias available on the current platform, then one that isn't deprecated.
+					var available = value.IsAvailable ();
+					var previousAvailable = entry.Decl.IsAvailable ();
+					if ((available && !previousAvailable) || (available == previousAvailable && !value.IsDeprecated ()))
 						native_values [nativeConstant] = new (value.ToString (), value);
 				} else {
 					native_values [nativeConstant] = new (value.ToString (), value);

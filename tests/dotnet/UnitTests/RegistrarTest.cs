@@ -175,7 +175,6 @@ namespace Xamarin.Tests {
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
 
 			var projectPath = GetProjectPath ("MySimpleApp", platform: platform);
-			Clean (projectPath);
 
 			var properties = GetDefaultProperties (runtimeIdentifiers);
 			properties ["Configuration"] = configuration;
@@ -185,17 +184,11 @@ namespace Xamarin.Tests {
 				properties [platform == ApplePlatform.MacOSX ? "MmpDebug" : "MtouchDebug"] = debug;
 			properties ["UseMonoRuntime"] = "false";
 
-			var result = DotNet.AssertBuild (projectPath, properties, environmentVariables: EnablePropertyTracking);
-
-			Assert.That (BinLog.TryFindPropertyValue (result.BinLogPath, "Registrar", out var registrar), Is.True, "Could not find the 'Registrar' property in the binlog.");
+			var registrar = DotNet.GetProperty (projectPath, "Registrar", target: "_ComputePublishTrimmed;SelectRegistrar", properties: properties);
 			Assert.That (registrar, Is.EqualTo (expectedRegistrar), "Registrar");
 
-			var targets = BinLog.GetAllTargets (result.BinLogPath);
-			if (expectedRegistrar == "partial-static") {
-				AssertTargetNotExecuted (targets, "ILLink", "The trimmer should not have executed.");
-			} else {
-				AssertTargetExecuted (targets, "ILLink", "The trimmer should have executed.");
-			}
+			var publishTrimmed = DotNet.GetProperty (projectPath, "PublishTrimmed", target: "_ComputePublishTrimmed", properties: properties);
+			Assert.That (publishTrimmed, Is.EqualTo (expectedRegistrar == "partial-static" ? "false" : "true"), "PublishTrimmed");
 		}
 
 		[TestCase (ApplePlatform.iOS)]

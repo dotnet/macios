@@ -415,13 +415,16 @@ namespace Xamarin.Utils {
 			Stat buf;
 			var rv = lstat (file, out buf);
 			if (rv == 0) {
+				const int S_IFMT = 0xF000;
 				const int S_IFLNK = 40960;
-				isSymlink = (buf.st_mode & S_IFLNK) == S_IFLNK;
+				isSymlink = (buf.st_mode & S_IFMT) == S_IFLNK;
 				return true;
 			}
 
+			const int ENOENT = 2;
+			const int ENOTDIR = 20;
 			var error = Marshal.GetLastWin32Error ();
-			if (error == 2 || error == 20) {
+			if (error == ENOENT || error == ENOTDIR) {
 				isSymlink = false;
 				return false;
 			}

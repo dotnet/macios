@@ -118,15 +118,15 @@ namespace Xamarin.MacDev.Tasks {
 				return false;
 
 			var intermediateRoot = Path.GetFullPath (Path.Combine (IntermediateOutputPath, ToolName));
-			var intermediate = Path.GetFullPath (Path.Combine (intermediateRoot, AppBundleName));
+			var intermediate = Path.GetFullPath (Path.Combine (intermediateRoot, AppBundleName)).TrimEnd (Path.DirectorySeparatorChar);
 			if (Path.IsPathRooted (AppBundleName) || !PathUtils.IsPathContained (intermediateRoot, intermediate)) {
 				Log.LogError (MSBStrings.E7197 /* The SceneKit asset '{0}' would be written to '{1}', which is outside the intermediate output directory '{2}'. */, AppBundleName, intermediate, intermediateRoot);
 				return false;
 			}
 			var bundleResources = new List<ITaskItem> ();
-			var modified = new HashSet<string> ();
-			var modifiedTriggerOutputs = new Dictionary<string, string> ();
-			var catalogOutputs = new Dictionary<string, string> ();
+			var modified = new HashSet<string> (StringComparer.OrdinalIgnoreCase);
+			var modifiedTriggerOutputs = new Dictionary<string, string> (StringComparer.OrdinalIgnoreCase);
+			var catalogOutputs = new Dictionary<string, string> (StringComparer.OrdinalIgnoreCase);
 			var selectedOutputOwners = new Dictionary<string, string> (StringComparer.OrdinalIgnoreCase);
 			var ignoredOutputOwners = new Dictionary<string, HashSet<string>> (StringComparer.OrdinalIgnoreCase);
 			var expectedOutputs = new List<(string Source, string Output)> ();
@@ -146,7 +146,6 @@ namespace Xamarin.MacDev.Tasks {
 				if (!IsLexicallyContainedOrEqual (intermediate, outputPath))
 					continue;
 
-				outputPath = Path.GetFullPath (outputPath);
 				sourceCatalog = Path.GetFullPath (sourceCatalog);
 				if (!ignoredOutputOwners.TryGetValue (outputPath, out var owners))
 					ignoredOutputOwners.Add (outputPath, owners = new HashSet<string> (StringComparer.OrdinalIgnoreCase));
@@ -186,8 +185,8 @@ namespace Xamarin.MacDev.Tasks {
 				catalogOutputs [scnassets] = catalogOutput;
 
 				var outputPath = Path.GetFullPath (Path.Combine (intermediate, normalizedLogicalName));
-				var outputPathDirectory = GetDirectoryName (outputPath);
-				if (!IsLexicallyContainedOrEqual (intermediate, outputPathDirectory)) {
+				var outputPathDirectory = Path.GetDirectoryName (outputPath);
+				if (outputPathDirectory is null || !IsLexicallyContainedOrEqual (intermediate, outputPathDirectory)) {
 					Log.LogError (MSBStrings.E7197 /* The SceneKit asset '{0}' would be written to '{1}', which is outside the intermediate output directory '{2}'. */, asset.ItemSpec, outputPath, intermediate);
 					continue;
 				}
@@ -230,29 +229,22 @@ namespace Xamarin.MacDev.Tasks {
 				Directory.CreateDirectory (intermediate);
 
 			var modifiedOutputDirectories = new HashSet<string> (modified.Select (source => catalogOutputs [source]), StringComparer.OrdinalIgnoreCase);
+			// Visit ancestors first so included ancestors also pull in unchanged siblings.
+			foreach (var output in catalogOutputs.Values.OrderBy (output => output.Length)) {
+				if (modifiedOutputDirectories.Any (modifiedOutput => IsLexicallyContainedOrEqual (output, modifiedOutput) || IsLexicallyContainedOrEqual (modifiedOutput, output)))
+					modifiedOutputDirectories.Add (output);
+			}
 			var work = new List<(string Source, string Output, string RelativeOutput, string TriggerOutput)> ();
 			foreach (var catalog in catalogOutputs) {
 				var output = catalog.Value;
 				if (!modifiedOutputDirectories.Contains (output))
 					continue;
 
-				if (!PathUtils.IsPathContained (intermediate, output)) {
-					Log.LogError (MSBStrings.E7197 /* The SceneKit asset '{0}' would be written to '{1}', which is outside the intermediate output directory '{2}'. */, catalog.Key, output, intermediate);
-					continue;
-				}
-
 				var relativeOutput = PathUtils.AbsoluteToRelative (intermediate, output);
-				if (Path.IsPathRooted (relativeOutput)) {
-					Log.LogError (MSBStrings.E7197 /* The SceneKit asset '{0}' would be written to '{1}', which is outside the intermediate output directory '{2}'. */, catalog.Key, output, intermediate);
-					continue;
-				}
-
 				var triggerOutput = modifiedTriggerOutputs.TryGetValue (catalog.Key, out var modifiedOutput) ? modifiedOutput : "";
 				work.Add ((catalog.Key, output, relativeOutput, triggerOutput));
 			}
 			BundleResources = bundleResources.ToArray ();
-			if (Log.HasLoggedErrors)
-				return false;
 
 			var stagingRoots = new List<string> ();
 			var stagedWork = new List<(string Source, string Output, string TemporaryOutput, string TriggerOutput)> ();
@@ -270,11 +262,6 @@ namespace Xamarin.MacDev.Tasks {
 							stagingRoots.Add (stagingRoot);
 
 						try {
-							if (!PathUtils.IsPathContained (stagingRoot, stagingIntermediate)) {
-								Log.LogError (MSBStrings.E7197 /* The SceneKit asset '{0}' would be written to '{1}', which is outside the intermediate output directory '{2}'. */, item.Source, stagingIntermediate, stagingRoot);
-								return;
-							}
-
 							Directory.CreateDirectory (GetDirectoryName (temporaryOutput));
 							var result = CopySceneKitAssets (item.Source, temporaryOutput, stagingIntermediate, cancellationToken).GetAwaiter ().GetResult ();
 							if (result.ExitCode == 0 && !cancellationToken.IsCancellationRequested) {
@@ -287,8 +274,6 @@ namespace Xamarin.MacDev.Tasks {
 							}
 						} catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) {
 							// Cancellation is requested by MSBuild; don't report it as a tool failure.
-						} catch (AggregateException e) when (e.InnerException is OperationCanceledException && cancellationToken.IsCancellationRequested) {
-							// Cancellation is requested by MSBuild; don't report it as a tool failure.
 						}
 					}
 				});
@@ -296,11 +281,12 @@ namespace Xamarin.MacDev.Tasks {
 				if (cancellationToken.IsCancellationRequested || Log.HasLoggedErrors || stagedWork.Count != work.Count)
 					return false;
 
+				var stagedCatalogs = stagedWork.ToDictionary (item => item.Source, StringComparer.OrdinalIgnoreCase);
 				foreach (var expectedOutput in expectedOutputs) {
 					if (!modifiedOutputDirectories.Contains (catalogOutputs [expectedOutput.Source]))
 						continue;
 
-					var stagedCatalog = stagedWork.First (item => string.Equals (item.Source, expectedOutput.Source, StringComparison.Ordinal));
+					var stagedCatalog = stagedCatalogs [expectedOutput.Source];
 					var relativeOutput = PathUtils.AbsoluteToRelative (stagedCatalog.Output, expectedOutput.Output);
 					var stagedOutput = Path.Combine (stagedCatalog.TemporaryOutput, relativeOutput);
 					if (!ExistsOrIsSymlink (stagedCatalog.TemporaryOutput, stagedOutput))
@@ -315,18 +301,6 @@ namespace Xamarin.MacDev.Tasks {
 				var outputDirectoryOwners = new Dictionary<string, string> (StringComparer.OrdinalIgnoreCase);
 				foreach (var item in stagedWork) {
 					foreach (var (temporaryFile, isSymlink, isDirectory) in EnumerateSceneKitAssets (item.TemporaryOutput)) {
-						var temporaryFileDirectory = GetDirectoryName (temporaryFile);
-						var temporaryOutputPath = Path.GetFullPath (item.TemporaryOutput).TrimEnd (Path.DirectorySeparatorChar);
-						var temporaryFileDirectoryPath = Path.GetFullPath (temporaryFileDirectory).TrimEnd (Path.DirectorySeparatorChar);
-						if (!string.Equals (temporaryOutputPath, temporaryFileDirectoryPath, StringComparison.OrdinalIgnoreCase) && !PathUtils.IsPathContained (item.TemporaryOutput, temporaryFileDirectory)) {
-							Log.LogError (MSBStrings.E7197 /* The SceneKit asset '{0}' would be written to '{1}', which is outside the intermediate output directory '{2}'. */, item.Source, temporaryFile, item.TemporaryOutput);
-							continue;
-						}
-						if (!isSymlink && !PathUtils.IsPathContained (item.TemporaryOutput, temporaryFile)) {
-							Log.LogError (MSBStrings.E7197 /* The SceneKit asset '{0}' would be written to '{1}', which is outside the intermediate output directory '{2}'. */, item.Source, temporaryFile, item.TemporaryOutput);
-							continue;
-						}
-
 						var relativePath = PathUtils.AbsoluteToRelative (item.TemporaryOutput, temporaryFile);
 						var outputFile = Path.GetFullPath (Path.Combine (item.Output, relativePath));
 						var hasSelectedOwner = selectedOutputOwners.TryGetValue (outputFile, out var selectedCatalog);
@@ -535,7 +509,6 @@ namespace Xamarin.MacDev.Tasks {
 
 		protected virtual void PublishAsset (string source, string outputFile, bool isSymlink, bool isDirectory)
 		{
-			Directory.CreateDirectory (GetDirectoryName (outputFile));
 			var temporaryFileCopy = Path.Combine (GetDirectoryName (outputFile), Guid.NewGuid ().ToString ("N") + ".tmp");
 			try {
 				if (isSymlink)

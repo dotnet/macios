@@ -356,7 +356,7 @@ namespace Xamarin.MacDev.Tasks {
 			task.SdkVersion = "18.0";
 			task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
 
-			Assert.That (task.Execute (), Is.True, "metadata files omitted by the tool are not required outputs");
+			Assert.That (task.Execute (), Is.True, "metadata files omitted by the tool are not required outputs: " + string.Join ("\n", Engine.Logger.ErrorEvents.Select (error => error.Message)));
 			var output = Path.Combine (task.IntermediateOutputPath, "copySceneKitAssets", task.AppBundleName, "scene.scnassets");
 			Assert.That (File.Exists (Path.Combine (output, "scene.scn")), Is.True, "expected scene output");
 			Assert.That (File.Exists (Path.Combine (output, "Settings.json")), Is.EqualTo (emitMetadata), "settings metadata");
@@ -515,9 +515,10 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (task.BundleResources.All (resource => !File.Exists (resource.ItemSpec)), Is.True, "cancelled catalog files were not published");
 		}
 
-		[Test]
+		[TestCase ("../../../../outside.scnassets/scene.scn")]
+		[TestCase ("safe.scnassets/../../../../../../../../../../../../../../..")]
 		[NonParallelizable]
-		public void CompileSceneKitAssetsRejectsLogicalNameOutsideIntermediateOutput ()
+		public void CompileSceneKitAssetsRejectsLogicalNameOutsideIntermediateOutput (string logicalName)
 		{
 			if (OperatingSystem.IsWindows ()) {
 				Assert.Ignore ("This test requires local task execution.");
@@ -541,7 +542,7 @@ namespace Xamarin.MacDev.Tasks {
 			var scene = Path.Combine (scnassets, "scene.scn");
 			File.WriteAllText (scene, "");
 			var item = new TaskItem (scene);
-			item.SetMetadata ("LogicalName", "../../../../outside.scnassets/scene.scn");
+			item.SetMetadata ("LogicalName", logicalName);
 			var secondScnassets = Path.Combine (directory, "second.scnassets");
 			Directory.CreateDirectory (secondScnassets);
 			var secondScene = Path.Combine (secondScnassets, "scene.scn");
@@ -569,9 +570,10 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain ("outside the intermediate output directory"), "error explains invalid output path");
 		}
 
-		[Test]
+		[TestCase (false)]
+		[TestCase (true)]
 		[NonParallelizable]
-		public void CompileSceneKitAssetsRebuildsCatalogsSharingOutputDirectoryTogether ()
+		public void CompileSceneKitAssetsRebuildsCatalogsSharingOutputDirectoryTogether (bool alternateSourceCasing)
 		{
 			if (OperatingSystem.IsWindows ()) {
 				Assert.Ignore ("This test requires a Unix shell.");
@@ -614,7 +616,11 @@ namespace Xamarin.MacDev.Tasks {
 			var secondSource = Path.Combine (directory, "second.scnassets", "second.scn");
 			var firstAsset = CreateAsset ("first", "first.scn");
 			var secondAsset = CreateAsset ("second", "second.scn");
-			var firstLinkedAsset = CreateExistingAsset (Path.Combine (directory, "first.scnassets", "first-linked.png"), "shared.scnassets/first-linked.png");
+			var firstLinkedAsset = CreateExistingAsset (Path.Combine (directory, alternateSourceCasing ? "FIRST.scnassets" : "first.scnassets", "first-linked.png"), "shared.scnassets/first-linked.png");
+			if (alternateSourceCasing && !File.Exists (firstLinkedAsset.ItemSpec)) {
+				Assert.Ignore ("This case requires a case-insensitive file system.");
+				return;
+			}
 			var secondLinkedAsset = CreateExistingAsset (Path.Combine (directory, "second.scnassets", "second-linked.png"), "shared.scnassets/second-linked.png");
 			var linkedDirectoryAssetPath = Path.Combine (directory, "first.scnassets", "first-linked-assets", "asset.png");
 			var linkedDirectoryAsset = CreateExistingAsset (linkedDirectoryAssetPath, "shared.scnassets/first-linked-assets/asset.png");
@@ -766,9 +772,10 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (File.ReadAllText (Path.Combine (output, "second.png")), Is.EqualTo ("second.png"), "second library's unique resource is published");
 		}
 
-		[Test]
+		[TestCase ("Test.app")]
+		[TestCase ("Test.app/")]
 		[NonParallelizable]
-		public void CompileSceneKitAssetsPreservesRelativeBundleResourcePaths ()
+		public void CompileSceneKitAssetsPreservesRelativeBundleResourcePaths (string appBundleName)
 		{
 			if (OperatingSystem.IsWindows ()) {
 				Assert.Ignore ("This test requires a Unix shell.");
@@ -781,7 +788,7 @@ namespace Xamarin.MacDev.Tasks {
 				Environment.CurrentDirectory = directory;
 				var task = CreateTask<CompileSceneKitAssets> ();
 				task.CopySceneKitAssetsPath = CreateSceneKitCopyTool (directory, Path.Combine (directory, "events"));
-				task.AppBundleName = "Test.app";
+				task.AppBundleName = appBundleName;
 				task.IntermediateOutputPath = "obj";
 				task.ProjectDir = directory;
 				task.ResourcePrefix = "";
@@ -901,10 +908,12 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (File.ReadAllText (externalFile), Is.EqualTo ("preserve"), "external symlink target was not modified");
 		}
 
-		[TestCase (true)]
-		[TestCase (false)]
+		[TestCase (true, false)]
+		[TestCase (false, false)]
+		[TestCase (true, true)]
+		[TestCase (false, true)]
 		[NonParallelizable]
-		public void CompileSceneKitAssetsRejectsNestedCatalogBelowDirectorySymlink (bool outerCatalogFirst)
+		public void CompileSceneKitAssetsRejectsNestedCatalogBelowDirectorySymlink (bool outerCatalogFirst, bool incremental)
 		{
 			if (OperatingSystem.IsWindows ()) {
 				Assert.Ignore ("This test requires a Unix shell.");
@@ -930,7 +939,6 @@ namespace Xamarin.MacDev.Tasks {
 			Directory.CreateDirectory (outerCatalog);
 			var outerScene = Path.Combine (outerCatalog, "outer.scn");
 			File.WriteAllText (outerScene, "outer");
-			Directory.CreateSymbolicLink (Path.Combine (outerCatalog, "link"), externalDirectory);
 			var innerCatalog = Path.Combine (directory, "inner.scnassets");
 			Directory.CreateDirectory (innerCatalog);
 			var innerScene = Path.Combine (innerCatalog, "inner.scn");
@@ -942,11 +950,20 @@ namespace Xamarin.MacDev.Tasks {
 			innerItem.SetMetadata ("LogicalName", "outer.scnassets/link/inner.scnassets/inner.scn");
 			task.SceneKitAssets = outerCatalogFirst ? [outerItem, innerItem] : [innerItem, outerItem];
 
+			var output = Path.Combine (task.IntermediateOutputPath, "copySceneKitAssets", task.AppBundleName, "outer.scnassets");
+			if (incremental) {
+				Assert.That (task.Execute (), Is.True, "initial build without a symlink");
+				File.SetLastWriteTimeUtc (outerScene, DateTime.UtcNow.AddMinutes (2));
+			}
+			Directory.CreateSymbolicLink (Path.Combine (outerCatalog, "link"), externalDirectory);
+
 			Assert.That (task.Execute (), Is.False, "nested catalog below a directory symlink is rejected");
 			Assert.That (Engine.Logger.ErrorEvents, Has.Count.EqualTo (1), "one path collision error");
 			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain ("both map to output path"), "error explains the collision");
 			Assert.That (Directory.EnumerateFileSystemEntries (externalDirectory), Is.Empty, "nothing was written through the symlink");
-			Assert.That (Directory.Exists (Path.Combine (task.IntermediateOutputPath, "copySceneKitAssets", task.AppBundleName, "outer.scnassets")), Is.False, "conflicting catalogs were not published");
+			Assert.That (Directory.Exists (output), Is.EqualTo (incremental), "conflicting catalogs were not published");
+			if (incremental)
+				Assert.That (File.ReadAllText (Path.Combine (output, "link", "inner.scnassets", "inner.scn")), Is.EqualTo ("inner"), "unchanged nested output is preserved");
 		}
 
 		[Test]

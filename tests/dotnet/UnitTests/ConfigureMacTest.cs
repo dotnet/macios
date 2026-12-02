@@ -90,6 +90,7 @@ namespace Xamarin.Tests {
 			properties ["RemoteDotNetRoot"] = "/placeholder/dotnet";
 			properties ["Device"] = "placeholder-udid";
 			properties ["XamarinDebugPort"] = "10000";
+			properties ["IOSDebuggerPort"] = "10001";
 			properties ["_RemoteRunProxyPath"] = proxyPath;
 
 			var rv = DotNet.AssertBuild (project, properties, target: "ComputeRunArguments");
@@ -113,6 +114,7 @@ namespace Xamarin.Tests {
 			Assert.That (lines, Does.Contain ("SdkIsSimulator=true"), "SdkIsSimulator");
 			Assert.That (lines, Does.Contain ("WaitForExit=true"), "WaitForExit");
 			Assert.That (lines, Does.Contain ("DebugPort=10000"), "DebugPort");
+			Assert.That (lines, Does.Contain ("HotReloadPort=10001"), "HotReloadPort");
 			Assert.That (lines, Has.None.Contains ("__XAMARIN_DEBUG_"), "No Mono debug settings");
 			Assert.That (lines, Has.Some.StartsWith ("AppBundleRelativePath=bin/Debug/"), "AppBundleRelativePath");
 			Assert.That (lines, Has.None.StartsWith ("ServerPasswordFile="), "No empty values");

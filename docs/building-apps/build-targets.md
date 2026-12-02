@@ -291,16 +291,19 @@ dotnet run --project project.csproj -p:ServerAddress=<mac> -p:ServerUser=<user> 
 enumerated. `RunCommand` runs a local proxy, which connects to the Mac over
 SSH, installs and launches the app with `mlaunch`, forwards the debugger
 ports, and shows the app's output. Press Ctrl+C to stop the app. The proxy
-exits with the app's exit code.
+exits with `mlaunch`'s exit code, which is 0 even when the app exits with
+another exit code.
 
 Set `RemoteRunPipeName` to the name of a named pipe created by the caller to
 receive status messages and to stop the app.
 
 To debug the app, set `XamarinDebugPort` to a local port. The app starts with
 the CoreCLR debugger enabled, and the proxy forwards `127.0.0.1:<port>` on
-this machine to the debugger in the app. Mono debugging isn't supported.
+this machine to the debugger in the app. Only simulators can be debugged,
+and Mono debugging isn't supported.
 
-Hot Reload isn't supported for remote runs yet.
+Hot Reload isn't supported for remote runs yet. If `IOSDebuggerPort` is set,
+the proxy forwards that port on the Mac to the same port on this machine.
 
 Remote runs work from Windows, and from a Mac connecting to itself. Linux
 isn't supported yet, because apps can't be built on a remote Mac from Linux.

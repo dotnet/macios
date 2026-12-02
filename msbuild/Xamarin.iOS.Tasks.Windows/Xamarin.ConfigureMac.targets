@@ -128,6 +128,8 @@
 			<_RemoteRunInput Include="StandardErrorPath" Value="$(StandardErrorPath)" />
 			<!-- The proxy forwards this local port to the app's CoreCLR debugger on the Mac, and sets the CoreCLR debugger environment variables. -->
 			<_RemoteRunInput Include="DebugPort" Value="$(XamarinDebugPort)" />
+			<!-- The proxy forwards this port on the Mac to the same port on this machine, for hot reload. -->
+			<_RemoteRunInput Include="HotReloadPort" Value="$(IOSDebuggerPort)" />
 			<_RemoteRunInput Include="PipeName" Value="$(RemoteRunPipeName)" />
 
 			<_RemoteRunLine Include="@(_RemoteRunInput->'%(Identity)=%(Value)')" Condition="'%(_RemoteRunInput.Value)' != ''" />

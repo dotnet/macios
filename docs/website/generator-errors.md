@@ -359,6 +359,11 @@ Only static methods and properties can be propagated to subclasses. Add `[Static
 if the native member is a class method, or remove `[PropagateToSubclasses]` if it
 is an instance member.
 
+### <a name='BI1131'/>BI1131: The [PropagateToSubclasses] attribute on accessor '\*.\*' must be applied to the property instead.
+
+Move `[PropagateToSubclasses]` from the getter or setter to the property, and
+ensure the property has `[Static]`.
+
 <!-- 2xxx: reserved -->
 <!-- 3xxx: reserved -->
 <!-- 4xxx: reserved -->

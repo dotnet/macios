@@ -12,13 +12,17 @@ namespace GeneratorTests {
 	[TestFixture ()]
 	[Parallelizable (ParallelScope.All)]
 	public class BGenTests : BGenBase {
-		[TestCase (Profile.iOS)]
-		[TestCase (Profile.tvOS)]
-		[TestCase (Profile.macOSMobile)]
-		[TestCase (Profile.MacCatalyst)]
-		public void PropagateToSubclasses (Profile profile)
+		[TestCase (Profile.iOS, false)]
+		[TestCase (Profile.tvOS, false)]
+		[TestCase (Profile.macOSMobile, false)]
+		[TestCase (Profile.MacCatalyst, false)]
+		[TestCase (Profile.iOS, true)]
+		[TestCase (Profile.tvOS, true)]
+		[TestCase (Profile.macOSMobile, true)]
+		[TestCase (Profile.MacCatalyst, true)]
+		public void PropagateToSubclasses (Profile profile, bool privateMode)
 		{
-			var bgen = BuildFile (profile, "propagate-to-subclasses.cs");
+			var bgen = BuildFile (profile, tool => tool.PrivateMode = privateMode, "propagate-to-subclasses.cs");
 			foreach (var name in new [] { "Base", "Derived", "Grandchild", "Redeclared", "RedeclaredChild" }) {
 				var type = bgen.ApiAssembly.MainModule.GetType ("Propagation", name);
 				Assert.That (type.Properties.Count (p => p.Name == "IsSupported"), Is.EqualTo (1), $"{name}.IsSupported count");
@@ -31,6 +35,19 @@ namespace GeneratorTests {
 				var newValue = type.Properties.Single (p => p.Name == "NewValue");
 				var platform = profile.AsPlatform ().AsString ().ToLowerInvariant ();
 				Assert.That (newValue.CustomAttributes.Any (a => a.AttributeType.Name == "SupportedOSPlatformAttribute" && (string) a.ConstructorArguments [0].Value == $"{platform}26.0"), Is.True, $"{name}.NewValue availability");
+
+				var redeclared = name == "Redeclared" || name == "RedeclaredChild";
+				var support = type.Properties.Single (p => p.Name == "IsSupported");
+				Assert.That (support.PropertyType.MetadataType, Is.EqualTo (redeclared ? MetadataType.Int64 : MetadataType.Boolean), $"{name}.IsSupported type");
+				Assert.That ((string) support.GetMethod.CustomAttributes.Single (a => a.AttributeType.Name == "ExportAttribute").ConstructorArguments [0].Value,
+					Is.EqualTo (redeclared ? "specializedSupport" : "isSupported"), $"{name}.IsSupported selector");
+				var supportValue = type.Methods.Single (m => m.Name == "SupportsValue" && m.Parameters [0].ParameterType.MetadataType == MetadataType.Int32);
+				Assert.That ((string) supportValue.CustomAttributes.Single (a => a.AttributeType.Name == "ExportAttribute").ConstructorArguments [0].Value,
+					Is.EqualTo (redeclared ? "supportsSpecializedValue:" : "supportsValue:"), $"{name}.SupportsValue selector");
+				if (redeclared) {
+					foreach (var member in new ICustomAttributeProvider [] { support, supportValue })
+						Assert.That (member.CustomAttributes.Any (a => a.AttributeType.Name == "SupportedOSPlatformAttribute" && (string) a.ConstructorArguments [0].Value == $"{platform}26.0"), Is.True, $"{name} redeclaration availability");
+				}
 
 				var wrappedGetter = type.Methods.Single (m => m.Name == "get_WrappedValue");
 				Assert.That (wrappedGetter.IsStatic, Is.True, $"{name}.WrappedValue static");
@@ -49,6 +66,11 @@ namespace GeneratorTests {
 					Assert.That (method.Body.Instructions.Any (i => i.Operand is MethodReference m && m.Name.Contains ("objc_msgSend")), Is.True, $"{name}.{method.Name} native dispatch");
 				}
 			}
+			var modelChild = bgen.ApiAssembly.MainModule.GetType ("Propagation", "ModelChild");
+			var modelWrapper = modelChild.Methods.Single (m => m.Name == "get_WrappedValue");
+			var modelCalls = modelWrapper.Body.Instructions.Where (i => i.Operand is MethodReference m && m.Name == "get_Value")
+				.Select (i => ((MethodReference) i.Operand).DeclaringType.FullName);
+			Assert.That (modelCalls, Is.EqualTo (new [] { modelChild.FullName }), "Model wrapper uses the subclass property");
 		}
 
 		[Test]

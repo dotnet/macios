@@ -1901,10 +1901,13 @@ Both generated classes declare `IsSupported`; the subclass member uses `new stat
 Member attributes, including availability, are preserved. An explicit declaration
 in a subclass takes precedence over a propagated member with the same managed
 property name or method signature. Methods with different parameter types remain
-separate overloads. Unannotated static members are not propagated.
+separate overloads. Further descendants use that nearest redeclaration, even if
+it does not repeat `[PropagateToSubclasses]`. Static members without an annotated
+declaration anywhere in their ancestry are not propagated.
 
 The attribute is only valid on methods and properties. Applying it without
-`[Static]` produces error `BI1130`.
+`[Static]` produces error `BI1130`. Apply it to the property itself, not its getter
+or setter; accessor placement produces error `BI1131`.
 
 ### TransientAttribute
 

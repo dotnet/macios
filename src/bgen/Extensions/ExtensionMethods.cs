@@ -153,12 +153,19 @@ public static class ReflectionExtensions {
 		var properties = new List<PropertyInfo> (type.GetProperties (flags));
 
 		var propertyNames = new HashSet<string> (properties.Select (p => p.Name));
+		var declarations = new Dictionary<string, PropertyInfo> ();
+		foreach (var property in properties)
+			declarations.TryAdd (property.Name, property);
 		for (var parent = GetBaseType (type, generator); parent != generator.TypeCache.System_Object; parent = GetBaseType (parent, generator)) {
 			if (parent.IsUnavailable (generator))
 				continue;
 			foreach (var property in parent.GetProperties (flags)) {
+				if (!declarations.TryGetValue (property.Name, out var nearest)) {
+					nearest = property;
+					declarations.Add (property.Name, property);
+				}
 				if (generator.AttributeManager.HasAttribute<PropagateToSubclassesAttribute> (property) && propertyNames.Add (property.Name))
-					properties.Add (property);
+					properties.Add (nearest);
 			}
 		}
 
@@ -176,8 +183,8 @@ public static class ReflectionExtensions {
 						continue;
 
 					foreach (PropertyInfo exists in properties) {
-						var origea = generator.GetOneExportAttribute (exists);
-						if (origea.Selector == modelea.Selector)
+						var origea = generator.GetExportAttribute (exists, out _);
+						if (origea is not null && origea.Selector == modelea.Selector)
 							toadd = false;
 					}
 
@@ -213,17 +220,19 @@ public static class ReflectionExtensions {
 	public static List<MethodInfo> GatherMethods (this Type type, BindingFlags flags, Generator generator)
 	{
 		var methods = new List<MethodInfo> (type.GetMethods (flags));
+		var declarations = new List<MethodInfo> ();
 
 		for (var parent = GetBaseType (type, generator); parent != generator.TypeCache.System_Object; parent = GetBaseType (parent, generator)) {
 			if (parent.IsUnavailable (generator))
 				continue;
-			foreach (var method in parent.GetMethods (flags)) {
-				if (method.IsSpecialName)
-					continue;
-				if (generator.AttributeManager.HasAttribute<PropagateToSubclassesAttribute> (method) &&
-					!methods.Any (m => m.Name == method.Name && m.GetParameters ().Select (p => p.ParameterType).SequenceEqual (method.GetParameters ().Select (p => p.ParameterType))))
-					methods.Add (method);
-			}
+			declarations.AddRange (parent.GetMethods (flags).Where (m => !m.IsSpecialName));
+		}
+		foreach (var method in declarations) {
+			if (!generator.AttributeManager.HasAttribute<PropagateToSubclassesAttribute> (method))
+				continue;
+			var nearest = methods.Concat (declarations).First (m => m.Name == method.Name && m.GetParameters ().Select (p => p.ParameterType).SequenceEqual (method.GetParameters ().Select (p => p.ParameterType)));
+			if (!methods.Contains (nearest))
+				methods.Add (nearest);
 		}
 
 		if (generator.IsPublicMode)

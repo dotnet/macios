@@ -69,17 +69,36 @@ namespace Propagation {
 	interface Redeclared {
 		[New]
 		[Static]
-		[Export ("isSupported")]
-		bool IsSupported { get; }
+		[iOS (26, 0), TV (26, 0), Mac (26, 0), MacCatalyst (26, 0)]
+		[Export ("specializedSupport")]
+		long IsSupported { get; }
 
 		[New]
-		[PropagateToSubclasses]
 		[Static]
-		[Export ("supportsValue:")]
+		[iOS (26, 0), TV (26, 0), Mac (26, 0), MacCatalyst (26, 0)]
+		[Export ("supportsSpecializedValue:")]
 		bool SupportsValue (int value);
 	}
 
 	[BaseType (typeof (Redeclared))]
 	interface RedeclaredChild {
+	}
+
+	[Model]
+	[BaseType (typeof (NSObject))]
+	interface ModelBase {
+		[PropagateToSubclasses]
+		[Static]
+		[Export ("value")]
+		int Value { get; }
+
+		[PropagateToSubclasses]
+		[Static]
+		[Wrap ("Value")]
+		int WrappedValue { get; }
+	}
+
+	[BaseType (typeof (ModelBase))]
+	interface ModelChild {
 	}
 }

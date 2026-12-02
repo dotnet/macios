@@ -3867,6 +3867,12 @@ public partial class Generator : IMemberGatherer {
 
 	void ValidatePropagateToSubclasses (MemberInfo member)
 	{
+		if (member is PropertyInfo property) {
+			foreach (var accessor in property.GetAccessors ()) {
+				if (AttributeManager.HasAttribute<PropagateToSubclassesAttribute> (accessor))
+					throw new BindingException (1131, true, member.DeclaringType, accessor.Name);
+			}
+		}
 		if (AttributeManager.HasAttribute<PropagateToSubclassesAttribute> (member) && !AttributeManager.IsStatic (member))
 			throw new BindingException (1130, true, member.DeclaringType, member.Name);
 	}

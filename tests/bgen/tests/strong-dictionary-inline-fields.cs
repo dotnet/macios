@@ -49,16 +49,51 @@ namespace InlineStrongDictionary {
 		[SupportedSimulator ("tvos18.1")]
 		[Field ("NativeSimulatorVersion", "__Internal")]
 		int SimulatorVersion { get; set; }
+
+		[Field ("NativeDeviceOnlyWriteOnly", "__Internal")]
+		int DeviceOnlyWriteOnly {
+			[UnsupportedSimulator ("ios")]
+			[UnsupportedSimulator ("tvos")]
+			set;
+		}
+	}
+
+	[UnsupportedSimulator ("ios")]
+	[UnsupportedSimulator ("tvos")]
+	[StrongDictionary]
+	interface DeviceOnlyOptions {
+		[Field ("NativeValue", "__Internal")]
+		int Value { get; set; }
+	}
+
+	[SupportedSimulator ("ios18.1")]
+	[SupportedSimulator ("tvos18.1")]
+	[StrongDictionary]
+	interface SimulatorVersionOptions {
+		[Field ("NativeValue", "__Internal")]
+		int Value { get; set; }
 	}
 
 	[Static]
 	interface LegacyKeys {
 		[Field ("NativeLegacy", "__Internal")]
 		NSString LegacyKey { get; }
+
+		[Field ("NativeDefault", "__Internal")]
+		NSString DefaultKey { get; }
+
+		[Field ("NativeBlank", "__Internal")]
+		NSString BlankKey { get; }
 	}
 
 	[StrongDictionary ("LegacyKeys")]
 	interface MixedOptions {
+		[Export (null)]
+		int Default { get; set; }
+
+		[Export (" ")]
+		int Blank { get; set; }
+
 		int Legacy { get; set; }
 
 		[Export ("LegacyKey")]
@@ -109,14 +144,14 @@ namespace InlineStrongDictionary.Collisions {
 		NSString OtherKey { get; }
 	}
 
-	[StrongDictionary ("Keys")]
+	[StrongDictionary (" Keys ")]
 	interface MixedOptions {
 		int Value { get; set; }
 
 		[Export ("ValueKey")]
 		int Renamed { get; set; }
 
-		[Export ("_Keys.OtherKey")]
+		[Export (" _Keys .OtherKey")]
 		int Qualified { get; set; }
 
 		[Field ("NativeInlineValue", "__Internal")]
@@ -128,7 +163,7 @@ namespace InlineStrongDictionary.Collisions {
 
 	[StrongDictionary]
 	interface QualifiedOptions {
-		[Export ("Keys.ValueKey")]
+		[Export (" Keys .ValueKey")]
 		int Legacy { get; set; }
 
 		[Field ("NativeInlineValue", "__Internal")]

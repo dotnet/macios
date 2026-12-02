@@ -1944,12 +1944,12 @@ public partial class Generator : IMemberGatherer {
 				var inlineFields = properties.Where (pi => AttributeManager.HasAttribute<FieldAttribute> (pi)).ToArray ();
 				var keyMemberNames = new HashSet<string> (properties.Select (pi => pi.Name), StringComparer.Ordinal) { typeName };
 				if (!string.IsNullOrEmpty (keyContainerType))
-					keyMemberNames.Add (keyContainerType.Split ('.') [0].TrimStart ('@'));
+					keyMemberNames.Add (keyContainerType.Split ('.') [0].Trim ().TrimStart ('@'));
 				foreach (var pi in properties) {
 					foreach (var export in AttributeManager.GetCustomAttributes<ExportAttribute> (pi)) {
 						var selector = export.Selector;
 						if (selector?.IndexOf ('.') >= 0)
-							keyMemberNames.Add (selector.Split ('.') [0].TrimStart ('@'));
+							keyMemberNames.Add (selector.Split ('.') [0].Trim ().TrimStart ('@'));
 					}
 				}
 				var keysTypeName = "Keys";
@@ -1957,6 +1957,7 @@ public partial class Generator : IMemberGatherer {
 					keysTypeName = "_" + keysTypeName;
 				if (inlineFields.Length > 0) {
 					PrintPlatformAttributes (dictType);
+					PrintSimulatorAvailabilityAttributes (dictType);
 					print ("static class {0} {{", keysTypeName);
 					indent++;
 					foreach (var pi in inlineFields) {
@@ -1978,7 +1979,7 @@ public partial class Generator : IMemberGatherer {
 						print ("internal static NSString {0} {{", pi.Name);
 						indent++;
 						PrintSimulatorAvailabilityAttributes (pi);
-						PrintSimulatorAvailabilityAttributes (pi.GetGetMethod ());
+						PrintSimulatorAvailabilityAttributes (pi.GetGetMethod () ?? pi.GetSetMethod ());
 						print ("get {");
 						indent++;
 						print ("if ({0} is null)", cacheName);
@@ -2000,7 +2001,7 @@ public partial class Generator : IMemberGatherer {
 					var attrs = AttributeManager.GetCustomAttributes<ExportAttribute> (pi);
 					if (AttributeManager.HasAttribute<FieldAttribute> (pi))
 						keyname = keysTypeName + "." + pi.Name;
-					else if (attrs.Length == 0) {
+					else if (attrs.Length == 0 || string.IsNullOrWhiteSpace (attrs [0].Selector)) {
 						if (string.IsNullOrEmpty (keyContainerType))
 							throw ErrorHelper.CreateError (1130, dictType.FullName, pi.Name);
 						keyname = keyContainerType + "." + pi.Name + suffix + "!";

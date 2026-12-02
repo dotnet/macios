@@ -752,6 +752,8 @@ namespace Test {
 			Assert.That (mixed.Split ("GetInt32Value (LegacyKeys.LegacyKey!)").Length - 1, Is.EqualTo (2), "Legacy key selection");
 			Assert.That (mixed, Does.Contain ("GetInt32Value (LegacyKeys.LegacyKey)"), "Qualified legacy key");
 			Assert.That (mixed, Does.Contain ("GetInt32Value (Keys.Inline)"), "Inline key in legacy dictionary");
+			Assert.That (mixed, Does.Contain ("GetInt32Value (LegacyKeys.DefaultKey!)"), "Null export uses default key");
+			Assert.That (mixed, Does.Contain ("GetInt32Value (LegacyKeys.BlankKey!)"), "Blank export uses default key");
 
 			var collisions = bgen.ApiAssembly.MainModule.GetType ("InlineStrongDictionary.Collisions.MixedOptions");
 			Assert.That (collisions.NestedTypes.Single ().Name, Is.EqualTo ("__Keys"), "Reserve container and qualified export names");
@@ -788,6 +790,14 @@ namespace Test {
 						v.AttributeType.Name == "SupportedSimulatorAttribute" || v.AttributeType.Name == "UnsupportedSimulatorAttribute").ToArray ();
 					Assert.That (attributes.Select (v => v.AttributeType.Name), Is.All.EqualTo (attributeName), propertyName + " attribute type");
 					Assert.That (attributes.Select (v => (string) v.ConstructorArguments [0].Value), Is.EqualTo (expected), propertyName + " simulator availability");
+				}
+				var dictionaryKeys = bgen.ApiAssembly.MainModule.GetType ("InlineStrongDictionary." + propertyName + "Options").NestedTypes.Single ();
+				Assert.That (dictionaryKeys.CustomAttributes.Where (v => v.AttributeType.Name == attributeName)
+					.Select (v => (string) v.ConstructorArguments [0].Value), Is.EqualTo (expected), propertyName + " dictionary simulator availability");
+				if (propertyName == "DeviceOnly") {
+					var writeOnlyKey = keys.Properties.Single (v => v.Name == "DeviceOnlyWriteOnly");
+					Assert.That (writeOnlyKey.GetMethod.CustomAttributes.Where (v => v.AttributeType.Name == attributeName)
+						.Select (v => (string) v.ConstructorArguments [0].Value), Is.EqualTo (expected), "Write-only accessor simulator availability");
 				}
 			}
 		}

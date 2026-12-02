@@ -1084,6 +1084,8 @@ namespace BI1066Errors
 		}
 
 		[TestCase ("", 1130, "must specify a [Field] attribute or a key container in [StrongDictionary].")]
+		[TestCase ("[Export (null)]", 1130, "must specify a [Field] attribute or a key container in [StrongDictionary].")]
+		[TestCase ("[Export (\" \")]", 1130, "must specify a [Field] attribute or a key container in [StrongDictionary].")]
 		[TestCase ("[Export (\"ValueKey\")]", 1130, "must specify a [Field] attribute or a key container in [StrongDictionary].")]
 		[TestCase ("[Field (null, \"__Internal\")]", 1131, "must specify a non-empty symbol name and must not set SymbolAddress, because dictionary keys are NSString constants.")]
 		[TestCase ("[Field (\"\", \"__Internal\")]", 1131, "must specify a non-empty symbol name and must not set SymbolAddress, because dictionary keys are NSString constants.")]

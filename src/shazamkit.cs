@@ -76,11 +76,11 @@ namespace ShazamKit {
 		/// <summary>The frequency skew of the match.</summary>
 		[Field ("SHMediaItemFrequencySkew")]
 		FrequencySkew,
-		/// <summary>The time ranges of the match.</summary>
+		/// <summary>The time ranges of the reference signature that the item's metadata applies to.</summary>
 		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 		[Field ("SHMediaItemTimeRanges")]
 		TimeRanges,
-		/// <summary>The frequency skew ranges of the match.</summary>
+		/// <summary>The frequency skew ranges of the reference signature that the item's metadata applies to.</summary>
 		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 		[Field ("SHMediaItemFrequencySkewRanges")]
 		FrequencySkewRanges,

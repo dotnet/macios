@@ -94,99 +94,149 @@ namespace AuthenticationServices {
 		PresentationContextInvalid = 3,
 	}
 
+	/// <summary>Enumerates the options for an authorization controller request.</summary>
 	[Flags, NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum ASAuthorizationControllerRequestOptions : ulong {
+		/// <summary>Only shows credentials that are available right away, and fails if there aren't any.</summary>
 		ImmediatelyAvailableCredentials = 1uL << 0,
 	}
 
+	/// <summary>Enumerates the authentication methods of a Platform SSO extension.</summary>
 	[NoTV, NoiOS, NoMacCatalyst]
 	[Native]
 	public enum ASAuthorizationProviderExtensionAuthenticationMethod : long {
+		/// <summary>Authenticates with a password.</summary>
 		Password = 1,
+		/// <summary>Authenticates with a key stored in the Secure Enclave.</summary>
 		UserSecureEnclaveKey = 2,
+		/// <summary>Authenticates with a smart card.</summary>
 		SmartCard = 3,
+		/// <summary>Authenticates with OpenID.</summary>
 		[Mac (27, 0)]
 		OpenId = 5,
 	}
 
+	/// <summary>Enumerates the types of keys of a Platform SSO extension.</summary>
 	[NoTV, NoiOS, NoMacCatalyst]
 	[Native]
 	public enum ASAuthorizationProviderExtensionKeyType : long {
+		/// <summary>A key the device uses for signing.</summary>
 		DeviceSigning = 1,
+		/// <summary>A key the device uses for encryption.</summary>
 		DeviceEncryption = 2,
+		/// <summary>A key stored in the Secure Enclave.</summary>
 		SecureEnclaveKey = 3,
+		/// <summary>A signing key shared between users of the device.</summary>
 		SharedDeviceSigning = 4,
+		/// <summary>An encryption key shared between users of the device.</summary>
 		SharedDeviceEncryption = 5,
+		/// <summary>A signing key for the current device.</summary>
 		CurrentDeviceSigning = 10,
+		/// <summary>An encryption key for the current device.</summary>
 		CurrentDeviceEncryption = 11,
+		/// <summary>The user's smart card key.</summary>
 		UserSmartCard = 20,
 	}
 
+	/// <summary>Enumerates the results of a Platform SSO registration.</summary>
 	[NoTV, NoiOS, NoMacCatalyst]
 	[Native]
 	public enum ASAuthorizationProviderExtensionRegistrationResult : long {
+		/// <summary>The registration succeeded.</summary>
 		Success = 0,
+		/// <summary>The registration failed, and might be retried.</summary>
 		Failed = 1,
+		/// <summary>The registration needs user interaction.</summary>
 		UserInterfaceRequired = 2,
+		/// <summary>The registration failed, and shouldn't be retried.</summary>
 		FailedNoRetry = 3,
 	}
 
+	/// <summary>Enumerates the options for a Platform SSO request.</summary>
 	[NoTV, NoiOS, NoMacCatalyst]
 	[Flags]
 	[Native]
 	public enum ASAuthorizationProviderExtensionRequestOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>The extension can show user interface.</summary>
 		UserInteractionEnabled = 1uL << 0,
+		/// <summary>The request repairs the registration.</summary>
 		RegistrationRepair = 1uL << 1,
+		/// <summary>The request registers the shared device keys.</summary>
 		RegistrationSharedDeviceKeys = 1uL << 2,
+		/// <summary>The request migrates the device keys.</summary>
 		RegistrationDeviceKeyMigration = 1uL << 3,
+		/// <summary>A stronger key is available.</summary>
 		[Mac (15, 0)]
 		StrongerKeyAvailable = 1uL << 4,
+		/// <summary>The user's key is no longer valid.</summary>
 		[Mac (14, 4)]
 		UserKeyInvalid = 1uL << 5,
+		/// <summary>The request happens during Setup Assistant.</summary>
 		[Mac (26, 0)]
 		SetupAssistant = 1 << 6,
 	}
 
+	/// <summary>Enumerates whether a web browser may manage public key credentials.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (16, 4)]
 	[Native]
 	public enum ASAuthorizationWebBrowserPublicKeyCredentialManagerAuthorizationState : long {
+		/// <summary>The user authorized the browser.</summary>
 		Authorized,
+		/// <summary>The user denied the browser.</summary>
 		Denied,
+		/// <summary>The user hasn't decided yet.</summary>
 		NotDetermined,
 	}
 
+	/// <summary>Enumerates the types of credential requests.</summary>
 	[NoTV, iOS (17, 0), MacCatalyst (14, 0)]
 	[Native]
 	public enum ASCredentialRequestType : long {
+		/// <summary>A request for a password.</summary>
 		Password = 0,
+		/// <summary>A request for a passkey assertion (sign-in).</summary>
 		PasskeyAssertion,
+		/// <summary>A request to register a passkey.</summary>
 		[NoTV, Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		PasskeyRegistration,
+		/// <summary>A request for a one-time code.</summary>
 		[NoTV, Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		OneTimeCode,
 	}
 
+	/// <summary>Enumerates the types of credential identities.</summary>
 	[NoTV, Mac (14, 4), iOS (17, 4), MacCatalyst (17, 4)]
 	[Flags]
 	[Native]
 	public enum ASCredentialIdentityTypes : ulong {
+		/// <summary>All types of credential identities.</summary>
 		All = 0,
+		/// <summary>Password credential identities.</summary>
 		Password = 1,
+		/// <summary>Passkey credential identities.</summary>
 		Passkey = 1uL << 1,
+		/// <summary>One-time code credential identities.</summary>
 		[NoTV, Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		OneTimeCode = 1uL << 2,
 	}
 
+	/// <summary>Enumerates the biometric policies of a user's Secure Enclave key.</summary>
 	[NoTV, Mac (14, 4), NoiOS, NoMacCatalyst]
 	[Flags]
 	[Native]
 	public enum ASAuthorizationProviderExtensionUserSecureEnclaveKeyBiometricPolicy : ulong {
+		/// <summary>No biometric policy.</summary>
 		None = 0x0,
+		/// <summary>The key requires Touch ID or Apple Watch, and is invalidated if the set of enrolled fingerprints changes.</summary>
 		TouchIdOrWatchCurrentSet = 1uL << 0,
+		/// <summary>The key requires Touch ID or Apple Watch, and stays valid if the set of enrolled fingerprints changes.</summary>
 		TouchIdOrWatchAny = 1uL << 1,
+		/// <summary>The biometric authentication used to unlock the device can be reused.</summary>
 		ReuseDuringUnlock = 1uL << 2,
+		/// <summary>The user can fall back to a password.</summary>
 		PasswordFallback = 1uL << 3,
 	}
 
@@ -688,68 +738,98 @@ namespace AuthenticationServices {
 		IntPtr _Credential { get; }
 	}
 
+	/// <summary>Enumerates the information an app can request about the user.</summary>
 	[MacCatalyst (13, 1)]
 	enum ASAuthorizationScope {
+		/// <summary>The user's full name.</summary>
 		[Field ("ASAuthorizationScopeFullName")]
 		FullName,
+		/// <summary>The user's email address.</summary>
 		[Field ("ASAuthorizationScopeEmail")]
 		Email,
 	}
 
+	/// <summary>Enumerates whether a user is likely a real person.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum ASUserDetectionStatus : long {
+		/// <summary>The system doesn't support detecting this.</summary>
 		Unsupported,
+		/// <summary>The status is unknown.</summary>
 		Unknown,
+		/// <summary>The user is likely a real person.</summary>
 		LikelyReal,
 	}
 
+	/// <summary>Enumerates whether large blob support is required for a credential.</summary>
 	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum ASAuthorizationPublicKeyCredentialLargeBlobSupportRequirement : long {
+		/// <summary>Large blob support is required.</summary>
 		Required,
+		/// <summary>Large blob support is preferred, but not required.</summary>
 		Preferred,
 	}
 
+	/// <summary>Enumerates the large blob operations of an assertion request.</summary>
 	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum ASAuthorizationPublicKeyCredentialLargeBlobAssertionOperation : long {
+		/// <summary>Reads the large blob.</summary>
 		Read,
+		/// <summary>Writes the large blob.</summary>
 		Write,
 	}
 
+	/// <summary>Enumerates whether a credential request came from a different origin.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum ASPublicKeyCredentialClientDataCrossOriginValue : long {
+		/// <summary>The cross-origin value isn't set.</summary>
 		NotSet,
+		/// <summary>The request came from a different origin.</summary>
 		CrossOrigin,
+		/// <summary>The request came from the same origin as all of its ancestor frames.</summary>
 		SameOriginWithAncestors,
 	}
 
+	/// <summary>Enumerates the types of authenticator attachment for a public key credential.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum ASAuthorizationPublicKeyCredentialAttachment : long {
+		/// <summary>The authenticator is built into the device.</summary>
 		Platform,
+		/// <summary>The authenticator is a separate device, such as a security key.</summary>
 		CrossPlatform,
 	}
 
+	/// <summary>Enumerates the types of federation of a Platform SSO extension.</summary>
 	[NoTV, NoiOS, NoMacCatalyst]
 	[Native]
 	public enum ASAuthorizationProviderExtensionFederationType : long {
+		/// <summary>No federation.</summary>
 		None = 0,
+		/// <summary>WS-Trust federation.</summary>
 		WSTrust = 1,
+		/// <summary>Dynamic WS-Trust federation.</summary>
 		DynamicWSTrust = 2,
+		/// <summary>OpenID federation.</summary>
 		[Mac (27, 0)]
 		OpenId = 3,
+		/// <summary>Dynamic OpenID federation.</summary>
 		[Mac (27, 0)]
 		DynamicOpenId = 4,
 	}
 
+	/// <summary>Enumerates the age ranges of a user.</summary>
 	[TV (17, 4), Mac (14, 4), iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum ASUserAgeRange : long {
+		/// <summary>The age range is unknown.</summary>
 		Unknown,
+		/// <summary>The user is a child.</summary>
 		Child,
+		/// <summary>The user isn't a child.</summary>
 		NotChild,
 	}
 
@@ -788,12 +868,17 @@ namespace AuthenticationServices {
 		ASUserAgeRange UserAgeRange { get; }
 	}
 
+	/// <summary>Enumerates the states of an Apple ID credential.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum ASAuthorizationAppleIdProviderCredentialState : long {
+		/// <summary>The user revoked the authorization.</summary>
 		Revoked,
+		/// <summary>The user is authorized.</summary>
 		Authorized,
+		/// <summary>The credential wasn't found.</summary>
 		NotFound,
+		/// <summary>The app was transferred to a different developer team. The user's team-scoped identifier must be migrated.</summary>
 		Transferred,
 	}
 
@@ -903,34 +988,51 @@ namespace AuthenticationServices {
 	[Protocol]
 	interface ASAuthorizationCredential : NSCopying, NSSecureCoding { }
 
+	/// <summary>Enumerates the errors that can occur during an authorization request.</summary>
 	[MacCatalyst (13, 1)]
 	[ErrorDomain ("ASAuthorizationErrorDomain")]
 	[Native]
 	public enum ASAuthorizationError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1000,
+		/// <summary>The user canceled the request.</summary>
 		Canceled = 1001,
+		/// <summary>The authorization request got an invalid response.</summary>
 		InvalidResponse = 1002,
+		/// <summary>The authorization request wasn't handled.</summary>
 		NotHandled = 1003,
+		/// <summary>The authorization request failed.</summary>
 		Failed = 1004,
+		/// <summary>The authorization request needs user interaction, but it isn't allowed.</summary>
 		NotInteractive = 1005,
+		/// <summary>The request matched a credential that was excluded.</summary>
 		MatchedExcludedCredential = 1006,
+		/// <summary>An error occurred while importing credentials.</summary>
 		CredentialImport = 1007,
+		/// <summary>An error occurred while exporting credentials.</summary>
 		CredentialExport = 1008,
+		/// <summary>The app should use Sign in with Apple instead.</summary>
 		PreferSignInWithApple = 1009,
+		/// <summary>The device isn't set up to create passkeys.</summary>
 		DeviceNotConfiguredForPasskeyCreation = 1010,
 	}
 
+	/// <summary>Enumerates the operations of an authorization request.</summary>
 	[MacCatalyst (13, 1)]
 	enum ASAuthorizationOperation {
+		/// <summary>An implicit operation, where the system picks the operation.</summary>
 		[Field ("ASAuthorizationOperationImplicit")]
 		Implicit,
 
+		/// <summary>A login operation.</summary>
 		[Field ("ASAuthorizationOperationLogin")]
 		Login,
 
+		/// <summary>A refresh operation.</summary>
 		[Field ("ASAuthorizationOperationRefresh")]
 		Refresh,
 
+		/// <summary>A logout operation.</summary>
 		[Field ("ASAuthorizationOperationLogout")]
 		Logout,
 	}
@@ -988,19 +1090,23 @@ namespace AuthenticationServices {
 		void CancelAuthorization (ASAuthorizationProviderExtensionAuthorizationRequest request);
 	}
 
+	/// <summary>Enumerates the operations of an authorization provider.</summary>
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[NoTV]
 	enum ASAuthorizationProviderAuthorizationOperation {
 		// no value yet - but we must handle `nil` as a default value
+		/// <summary>No operation.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The configuration was removed.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		[Field ("ASAuthorizationProviderAuthorizationOperationConfigurationRemoved")]
 		ConfigurationRemoved,
 
+		/// <summary>A direct request.</summary>
 		[NoTV, iOS (16, 0)]
 		[MacCatalyst (16, 0)]
 		[Field ("ASAuthorizationProviderAuthorizationOperationDirectRequest")]
@@ -1169,22 +1275,31 @@ namespace AuthenticationServices {
 		bool UserInterfaceEnabled { [Bind ("isUserInterfaceEnabled")] get; set; }
 	}
 
+	/// <summary>Enumerates the types of the Sign in with Apple button, which determine its text.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum ASAuthorizationAppleIdButtonType : long {
+		/// <summary>The button says "Sign in with Apple".</summary>
 		SignIn,
+		/// <summary>The button says "Continue with Apple".</summary>
 		Continue,
+		/// <summary>The button says "Sign up with Apple".</summary>
 		[TV (13, 2), iOS (13, 2)]
 		[MacCatalyst (13, 1)]
 		SignUp,
+		/// <summary>The default button type. This is the same as <see cref="ASAuthorizationAppleIdButtonType.SignIn" />.</summary>
 		Default = SignIn,
 	}
 
+	/// <summary>Enumerates the styles of the Sign in with Apple button.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum ASAuthorizationAppleIdButtonStyle : long {
+		/// <summary>A white button with black text.</summary>
 		White = 0,
+		/// <summary>A white button with a black outline and black text.</summary>
 		WhiteOutline = 1,
+		/// <summary>A black button with white text.</summary>
 		Black = 2,
 	}
 
@@ -1508,45 +1623,59 @@ namespace AuthenticationServices {
 	}
 #endif
 
+	/// <summary>Enumerates whether user verification is wanted for a public key credential.</summary>
 	[iOS (15, 0), MacCatalyst (15, 0), TV (16, 0)]
 #if XAMCORE_5_0
 	enum ASAuthorizationPublicKeyCredentialUserVerificationPreference {
 #else
 	enum ASAuthorizationPublicKeyCredentialUserVerificationPreferenceEnum {
 #endif
+		/// <summary>User verification is preferred, but not required.</summary>
 		[Field ("ASAuthorizationPublicKeyCredentialUserVerificationPreferencePreferred")]
 		Preferred,
 
+		/// <summary>User verification is required.</summary>
 		[Field ("ASAuthorizationPublicKeyCredentialUserVerificationPreferenceRequired")]
 		Required,
 
+		/// <summary>User verification isn't wanted.</summary>
 		[Field ("ASAuthorizationPublicKeyCredentialUserVerificationPreferenceDiscouraged")]
 		Discouraged,
 	}
 
+	/// <summary>Enumerates whether a credential should be a resident key (stored on the authenticator).</summary>
 	[iOS (15, 0), MacCatalyst (15, 0), NoTV]
 	enum ASAuthorizationPublicKeyCredentialResidentKeyPreference {
+		/// <summary>A resident key isn't preferred.</summary>
 		[Field ("ASAuthorizationPublicKeyCredentialResidentKeyPreferenceDiscouraged")]
 		Discouraged,
+		/// <summary>A resident key is preferred, but not required.</summary>
 		[Field ("ASAuthorizationPublicKeyCredentialResidentKeyPreferencePreferred")]
 		Preferred,
+		/// <summary>A resident key is required.</summary>
 		[Field ("ASAuthorizationPublicKeyCredentialResidentKeyPreferenceRequired")]
 		Required,
 	}
 
+	/// <summary>Enumerates the transports a security key can use.</summary>
 	[iOS (15, 0), MacCatalyst (15, 0), NoTV]
 	enum ASAuthorizationSecurityKeyPublicKeyCredentialDescriptorTransport {
+		/// <summary>USB.</summary>
 		[Field ("ASAuthorizationSecurityKeyPublicKeyCredentialDescriptorTransportUSB")]
 		Usb,
+		/// <summary>NFC.</summary>
 		[Field ("ASAuthorizationSecurityKeyPublicKeyCredentialDescriptorTransportNFC")]
 		Nfc,
+		/// <summary>Bluetooth.</summary>
 		[Field ("ASAuthorizationSecurityKeyPublicKeyCredentialDescriptorTransportBluetooth")]
 		Bluetooth,
 	}
 
+	/// <summary>Enumerates the COSE algorithm identifiers.</summary>
 	[iOS (15, 0), MacCatalyst (15, 0), NoTV]
 	[Native]
 	enum ASCoseAlgorithmIdentifier : long {
+		/// <summary>ECDSA with P-256 and SHA-256.</summary>
 		ES256 = -7,
 	}
 
@@ -1558,22 +1687,32 @@ namespace AuthenticationServices {
 	// }
 	//
 
+	/// <summary>Enumerates the grant types a Platform SSO extension supports.</summary>
 	[Flags, NoTV, NoiOS, NoMacCatalyst]
 	[Native]
 	public enum ASAuthorizationProviderExtensionSupportedGrantTypes : long {
+		/// <summary>No grant types.</summary>
 		None = 0x0,
+		/// <summary>The password grant type.</summary>
 		Password = 1L << 0,
+		/// <summary>The JWT bearer grant type.</summary>
 		JwtBearer = 1L << 1,
+		/// <summary>The SAML 1.1 grant type.</summary>
 		Saml11 = 1L << 2,
+		/// <summary>The SAML 2.0 grant type.</summary>
 		Saml20 = 1L << 3,
+		/// <summary>The token exchange grant type.</summary>
 		[Mac (27, 0)]
 		TokenExchange = 1L << 4,
 	}
 
+	/// <summary>Enumerates the versions of the Platform SSO protocol.</summary>
 	[NoTV, NoiOS, NoMacCatalyst]
 	[Native]
 	public enum ASAuthorizationProviderExtensionPlatformSSOProtocolVersion : long {
+		/// <summary>Version 1.0.</summary>
 		Version1_0 = 0,
+		/// <summary>Version 2.0.</summary>
 		Version2_0 = 1,
 	}
 
@@ -2848,10 +2987,13 @@ namespace AuthenticationServices {
 		bool MatchesUrl (NSUrl url);
 	}
 
+	/// <summary>Enumerates the styles of a platform public key credential registration request.</summary>
 	[NoTV, Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum ASAuthorizationPlatformPublicKeyCredentialRegistrationRequestStyle : long {
+		/// <summary>The user is asked to confirm the registration.</summary>
 		Standard,
+		/// <summary>The credential is registered automatically after the user signs in, if the system allows it.</summary>
 		Conditional,
 	}
 
@@ -3000,31 +3142,40 @@ namespace AuthenticationServices {
 		ASAuthorizationPublicKeyCredentialLargeBlobRegistrationOutput LargeBlobRegistrationOutput { get; }
 	}
 
+	/// <summary>Enumerates the encryption algorithms of a Platform SSO extension.</summary>
 	[NoTV, Mac (15, 0), NoiOS, NoMacCatalyst]
 	[BackingFieldType (typeof (NSNumber))]
 	public enum ASAuthorizationProviderExtensionEncryptionAlgorithm {
+		/// <summary>ECDHE with AES-256-GCM.</summary>
 		[Field ("ASAuthorizationProviderExtensionEncryptionAlgorithmECDHE_A256GCM")]
 		EcdheA256Gcm,
 
+		/// <summary>HPKE with P-256, SHA-256 and AES-256-GCM.</summary>
 		[Field ("ASAuthorizationProviderExtensionEncryptionAlgorithmHPKE_P256_SHA256_AES_GCM_256")]
 		HpkeP256Sha256AesGcm256,
 
+		/// <summary>HPKE with P-384, SHA-384 and AES-256-GCM.</summary>
 		[Field ("ASAuthorizationProviderExtensionEncryptionAlgorithmHPKE_P384_SHA384_AES_GCM_256")]
 		HpkeP384Sha384AesGcm256,
 
+		/// <summary>HPKE with Curve25519, SHA-256 and ChaCha20-Poly1305.</summary>
 		[Field ("ASAuthorizationProviderExtensionEncryptionAlgorithmHPKE_Curve25519_SHA256_ChachaPoly")]
 		HpkeCurve25519Sha256ChachaPoly,
 	}
 
+	/// <summary>Enumerates the signing algorithms of a Platform SSO extension.</summary>
 	[NoTV, Mac (15, 0), NoiOS, NoMacCatalyst]
 	[BackingFieldType (typeof (NSNumber))]
 	public enum ASAuthorizationProviderExtensionSigningAlgorithm {
+		/// <summary>ECDSA with P-256 and SHA-256.</summary>
 		[Field ("ASAuthorizationProviderExtensionSigningAlgorithmES256")]
 		ES256,
 
+		/// <summary>ECDSA with P-384 and SHA-384.</summary>
 		[Field ("ASAuthorizationProviderExtensionSigningAlgorithmES384")]
 		ES384,
 
+		/// <summary>EdDSA with Curve25519.</summary>
 		[Field ("ASAuthorizationProviderExtensionSigningAlgorithmEd25519")]
 		Ed25519,
 	}
@@ -3058,21 +3209,29 @@ namespace AuthenticationServices {
 		NSNumber Ed25519 { get; }
 	}
 
+	/// <summary>Enumerates what triggered a request to save a password.</summary>
 	[NoTV, NoMac, iOS (26, 2), MacCatalyst (26, 2)]
 	[Native]
 	public enum ASSavePasswordRequestEvent : long {
+		/// <summary>The user asked to save the password.</summary>
 		UserInitiated,
+		/// <summary>The form the password was entered in disappeared.</summary>
 		FormDidDisappear,
+		/// <summary>A generated password was filled in.</summary>
 		GeneratedPasswordFilled
 	}
 
 
+	/// <summary>Enumerates the kinds of generated passwords.</summary>
 	[NoTV, NoMac, iOS (26, 2), MacCatalyst (26, 2)]
 	enum ASGeneratedPasswordKind {
+		/// <summary>A password made of letters and digits.</summary>
 		[Field ("ASGeneratedPasswordKindAlphanumeric")]
 		Alphanumeric,
+		/// <summary>A passphrase made of words.</summary>
 		[Field ("ASGeneratedPasswordKindPassphrase")]
 		Passphrase,
+		/// <summary>A strong password with a mix of character types.</summary>
 		[Field ("ASGeneratedPasswordKindStrong")]
 		Strong,
 	}

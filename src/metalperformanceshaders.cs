@@ -16555,11 +16555,15 @@ namespace MetalPerformanceShaders {
 		void _ReshapeWithMtl4CommandEncoder (IMTL4ComputeCommandEncoder encoder, MPSNDArray sourceArray, nuint numberOfDimensions, /* NSUInteger */ IntPtr dimensionSizes, MPSNDArray destinationArray);
 	}
 
+	/// <summary>Enumerates the quantization schemes of an N-dimensional array.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum MPSNDArrayQuantizationScheme : ulong {
+		/// <summary>The array isn't quantized.</summary>
 		None = 0,
+		/// <summary>Affine quantization.</summary>
 		Affine,
+		/// <summary>Quantization using a lookup table.</summary>
 		Lut,
 	}
 
@@ -16638,16 +16642,21 @@ namespace MetalPerformanceShaders {
 		NativeHandle Constructor (IMTLDevice device, MPSNDArrayAffineQuantizationDescriptor quantizationDescriptor);
 	}
 
+	/// <summary>Enumerates the layouts of convolution weights.</summary>
 	[MacCatalyst (13, 1)]
 	[NativeName ("MPSCNNConvolutionWeightsLayout")]
 	public enum MPSCnnConvolutionWeightsLayout : uint {
+		/// <summary>The weights are laid out as output channels, height, width, input channels.</summary>
 		Ohwi = 0,
 	}
 
+	/// <summary>Enumerates how samples are weighted over time when denoising.</summary>
 	[MacCatalyst (13, 0)]
 	[Native]
 	public enum MPSTemporalWeighting : ulong {
+		/// <summary>Samples are averaged equally.</summary>
 		Average = 0,
+		/// <summary>Samples are averaged with an exponential moving average, so recent samples have more weight.</summary>
 		ExponentialMovingAverage = 1,
 	}
 
@@ -16729,15 +16738,23 @@ namespace MetalPerformanceShaders {
 		void ReturnTexture (IMTLTexture texture);
 	}
 
+	/// <summary>Enumerates the bit masks of the sign, exponent and mantissa fields in the encoding of a floating-point data type.</summary>
 	public enum MPSFloatDataTypeBit : uint {
+		/// <summary>The mask for the sign field.</summary>
 		SignBit = 0x00800000,
+		/// <summary>The mask for the exponent field.</summary>
 		ExponentBit = 0x007C0000,
+		/// <summary>The mask for the mantissa field.</summary>
 		MantissaBit = 0x0003FC00,
 	}
 
+	/// <summary>Enumerates the bit shifts of the sign, exponent and mantissa fields in the encoding of a floating-point data type.</summary>
 	public enum MPSFloatDataTypeShift : uint {
+		/// <summary>The shift of the sign field.</summary>
 		SignShift = 23,
+		/// <summary>The shift of the exponent field.</summary>
 		ExponentShift = 18,
+		/// <summary>The shift of the mantissa field.</summary>
 		MantissaShift = 10,
 	}
 

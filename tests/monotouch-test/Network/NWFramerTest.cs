@@ -61,18 +61,17 @@ namespace MonoTouchFixtures.Network {
 		{
 			TestRuntime.AssertXcodeVersion (11, 0);
 
-			var parsed = new TaskCompletionSource<(bool Success, int Length, bool Complete)> (TaskCreationOptions.RunContinuationsAsynchronously);
+			var parsed = new TaskCompletionSource<(int Length, nuint MessageLength)> (TaskCreationOptions.RunContinuationsAsynchronously);
 			var cancelled = new TaskCompletionSource<bool> (TaskCreationOptions.RunContinuationsAsynchronously);
 			using var definition = NWProtocolDefinition.CreateFramerDefinition ("EmptyParseOutput", NWFramerCreateFlags.Default, framer => {
-				var length = -1;
-				var complete = true;
-				var success = framer.ParseOutput (1, 1, Memory<byte>.Empty, (buffer, isComplete) => {
-					length = buffer.Length;
-					complete = isComplete;
-				});
-				parsed.TrySetResult ((success, length, complete));
-				framer.PassThroughInput ();
-				framer.PassThroughOutput ();
+				framer.InputHandler = inputFramer => 0;
+				framer.OutputHandler = (outputFramer, message, messageLength, isComplete) => {
+					var length = -1;
+					outputFramer.ParseOutput (1, 1, Memory<byte>.Empty, (buffer, isComplete) => {
+						length = buffer.Length;
+					});
+					parsed.TrySetResult ((length, messageLength));
+				};
 				return NWFramerStartResult.Ready;
 			});
 			using var options = NWFramer.CreateOptions<NWProtocolOptions> (definition);
@@ -83,7 +82,9 @@ namespace MonoTouchFixtures.Network {
 			using var connection = new NWConnection (endpoint, parameters);
 			connection.SetQueue (DispatchQueue.DefaultGlobalQueue);
 			connection.SetStateChangeHandler ((state, error) => {
-				if (state == NWConnectionState.Cancelled)
+				if (state == NWConnectionState.Ready)
+					connection.Send (new byte [0], NWContentContext.DefaultMessage, true, sendError => { });
+				else if (state == NWConnectionState.Cancelled)
 					cancelled.TrySetResult (true);
 				else if (state == NWConnectionState.Failed)
 					parsed.TrySetException (new InvalidOperationException ($"Connection failed: {error}"));
@@ -92,8 +93,8 @@ namespace MonoTouchFixtures.Network {
 
 			try {
 				Assert.That (parsed.Task.Wait (TimeSpan.FromSeconds (10)), Is.True, "Parse timed out");
+				Assert.That (parsed.Task.Result.MessageLength, Is.EqualTo ((nuint) 0), "Message length");
 				Assert.That (parsed.Task.Result.Length, Is.EqualTo (0), "Empty buffer");
-				Assert.That (parsed.Task.Result.Complete, Is.False, "Output is not complete");
 			} finally {
 				connection.Cancel ();
 				Assert.That (cancelled.Task.Wait (TimeSpan.FromSeconds (5)), Is.True, "Cancellation timed out");

@@ -61,6 +61,7 @@ namespace Network {
 		[DllImport (Constants.NetworkLibrary)]
 		unsafe static extern void nw_group_descriptor_enumerate_endpoints (OS_nw_group_descriptor descriptor, BlockLiteral* enumerate_block);
 
+		[UserDelegateType (typeof (Func<NWEndpoint, bool>))]
 		[UnmanagedCallersOnly]
 		static byte TrampolineEnumerateEndpointsHandler (IntPtr block, OS_nw_endpoint endpoint)
 		{
@@ -82,6 +83,7 @@ namespace Network {
 				delegate* unmanaged<IntPtr, OS_nw_endpoint, byte> trampoline = &TrampolineEnumerateEndpointsHandler;
 				using var block = new BlockLiteral (trampoline, handler, typeof (NWMulticastGroup), nameof (TrampolineEnumerateEndpointsHandler));
 				nw_group_descriptor_enumerate_endpoints (GetCheckedHandle (), &block);
+				GC.KeepAlive (this);
 			}
 		}
 	}

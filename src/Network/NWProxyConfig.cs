@@ -150,6 +150,7 @@ namespace Network {
 		[DllImport (Constants.NetworkLibrary)]
 		static unsafe extern void nw_proxy_config_enumerate_match_domains (OS_nw_proxy_config config, /* nw_proxy_domain_enumerator_t */ BlockLiteral* enumerator);
 
+		[UserDelegateType (typeof (Action<IntPtr>))]
 		[UnmanagedCallersOnly]
 		static void TrampolineEnumerateMatchDomainHandler (IntPtr block, IntPtr domainPtr)
 		{
@@ -170,12 +171,14 @@ namespace Network {
 				delegate* unmanaged<IntPtr, IntPtr, void> trampoline = &TrampolineEnumerateMatchDomainHandler;
 				using var block = new BlockLiteral (trampoline, handler, typeof (NWProxyConfig), nameof (TrampolineEnumerateMatchDomainHandler));
 				nw_proxy_config_enumerate_match_domains (GetCheckedHandle (), &block);
+				GC.KeepAlive (this);
 			}
 		}
 
 		[DllImport (Constants.NetworkLibrary)]
 		static unsafe extern void nw_proxy_config_enumerate_excluded_domains (OS_nw_proxy_config config, BlockLiteral* enumerator);
 
+		[UserDelegateType (typeof (Action<IntPtr>))]
 		[UnmanagedCallersOnly]
 		static void TrampolineEnumerateExcludeDomainHandler (IntPtr block, IntPtr domainPtr)
 		{
@@ -196,6 +199,7 @@ namespace Network {
 				delegate* unmanaged<IntPtr, IntPtr, void> trampoline = &TrampolineEnumerateExcludeDomainHandler;
 				using var block = new BlockLiteral (trampoline, handler, typeof (NWProxyConfig), nameof (TrampolineEnumerateExcludeDomainHandler));
 				nw_proxy_config_enumerate_excluded_domains (GetCheckedHandle (), &block);
+				GC.KeepAlive (this);
 			}
 		}
 #endif // COREBUILD

@@ -2648,6 +2648,19 @@ third-party binding, please contact the vendor.
 
 ### MT4180: Cannot construct an instance of the type '*' from Objective-C because the type is abstract. [Runtime exception]
 
+### MT4199: Cannot export the instance selector 'retainCount' on the member '{type}.{member}' because the garbage collector must be able to call it without running managed code.
+
+The garbage collector calls `retainCount` while managed code cannot safely run.
+A managed implementation can cause hangs, crashes, or heap corruption.
+
+Remove the export of the instance selector `retainCount`, including exports on
+property getters or category methods. Bindings to the native `retainCount` method
+and class (static) selectors are not affected.
+
+`Runtime.ConnectMethod` also rejects instance `retainCount` callbacks, even on
+native wrappers. A type with a rejected `retainCount` method is not registered
+with Objective-C, and later attempts to register it report the same error.
+
 ## MT5xxx: GCC and toolchain error messages
 
 ### MT51xx: Compilation
@@ -3507,6 +3520,33 @@ Where * can be:
 ### MT7070: All Intents must have a Title
 
 *MSBuild task: IntentDefinitionCompilerTaskBase*
+
+<a name="MT7199"></a>
+
+### MT7199: The app's Info.plist does not contain a UIApplicationSceneManifest dictionary.
+
+Apps built against the iOS or Mac Catalyst 27.0 SDK or later must adopt the UIKit
+scene lifecycle to launch on iOS or macOS 27.0 or later. Add the scene manifest
+and delegate, and migrate custom lifecycle handlers by following the instructions
+at https://aka.ms/uiscene.
+
+The check examines the merged app manifest, including partial manifests. It
+does not verify the scene delegate implementation. If the check incorrectly
+rejects an app that configures scenes in code, set the MSBuild property
+`ValidateSceneManifest` to `false`. This only disables build-time validation;
+it does not bypass the operating system's requirement.
+
+*MSBuild task: CompileAppManifest*
+
+<a name="MT7200"></a>
+
+### MT7200: The framework '*' has an incorrectly capitalized extension. Rename it to use the lowercase '.framework' extension to ensure it is linked and bundled correctly.
+
+Native framework directory names must end in lowercase `.framework`. Other
+capitalization, such as `.Framework`, may prevent the framework from being linked
+or bundled correctly. Rename the directory and update the native reference.
+For frameworks inside an archive or binding resource package, correct the
+framework name in the package as well.
 
 ## MT8xxx: Runtime error messages
 

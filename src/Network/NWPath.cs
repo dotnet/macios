@@ -121,6 +121,7 @@ namespace Network {
 		}
 
 		// Returning 'byte' since 'bool' isn't blittable
+		[UserDelegateType (typeof (Func<NWInterface, bool>))]
 		[UnmanagedCallersOnly]
 		static byte TrampolineEnumerator (IntPtr block, IntPtr iface)
 		{
@@ -163,6 +164,7 @@ namespace Network {
 				delegate* unmanaged<IntPtr, IntPtr, byte> trampoline = &TrampolineEnumerator;
 				using var block = new BlockLiteral (trampoline, callback, typeof (NWPath), nameof (TrampolineEnumerator));
 				nw_path_enumerate_interfaces (GetCheckedHandle (), &block);
+				GC.KeepAlive (this);
 			}
 		}
 
@@ -187,6 +189,7 @@ namespace Network {
 		unsafe static extern void nw_path_enumerate_gateways (IntPtr path, BlockLiteral* enumerate_block);
 
 		// Returning 'byte' since 'bool' isn't blittable
+		[UserDelegateType (typeof (Func<NWEndpoint, bool>))]
 		[UnmanagedCallersOnly]
 		static byte TrampolineGatewaysHandler (IntPtr block, IntPtr endpoint)
 		{
@@ -229,6 +232,7 @@ namespace Network {
 				delegate* unmanaged<IntPtr, IntPtr, byte> trampoline = &TrampolineGatewaysHandler;
 				using var block = new BlockLiteral (trampoline, callback, typeof (NWPath), nameof (TrampolineGatewaysHandler));
 				nw_path_enumerate_gateways (GetCheckedHandle (), &block);
+				GC.KeepAlive (this);
 			}
 		}
 

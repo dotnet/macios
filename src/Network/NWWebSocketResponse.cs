@@ -55,6 +55,7 @@ namespace Network {
 		[DllImport (Constants.NetworkLibrary)]
 		unsafe static extern byte nw_ws_response_enumerate_additional_headers (OS_nw_ws_response response, BlockLiteral* enumerator);
 
+		[UserDelegateType (typeof (Func<IntPtr, IntPtr, bool>))]
 		[UnmanagedCallersOnly]
 		static byte TrampolineEnumerateHeadersHandler (IntPtr block, IntPtr headerPointer, IntPtr valuePointer)
 		{
@@ -82,7 +83,9 @@ namespace Network {
 			unsafe {
 				delegate* unmanaged<IntPtr, IntPtr, IntPtr, byte> trampoline = &TrampolineEnumerateHeadersHandler;
 				using var block = new BlockLiteral (trampoline, handler, typeof (NWWebSocketResponse), nameof (TrampolineEnumerateHeadersHandler));
-				return nw_ws_response_enumerate_additional_headers (GetCheckedHandle (), &block) != 0;
+				var result = nw_ws_response_enumerate_additional_headers (GetCheckedHandle (), &block) != 0;
+				GC.KeepAlive (this);
+				return result;
 			}
 		}
 

@@ -120,6 +120,8 @@ The issuer ID of the App Store Connect API key used by
 
 The path to the `.p8` file of the App Store Connect API key used by
 [`ConfigureSigning`](build-targets.md#configuresigning). The file must be on the machine running the build.
+On macOS and Linux, only the file's owner may have access to it (for
+example `chmod 600 <file>`); otherwise the build fails.
 
 ## AppStoreConnectKeyId
 
@@ -232,6 +234,8 @@ The default value of this property `false` in .NET 9, and `true` in .NET 10+.
 The path to a protected file with the password used to encrypt the `.p12`
 file that [`ConfigureSigning`](build-targets.md#configuresigning) creates when the signing identity is
 saved to files.
+On macOS and Linux, only the file's owner may have access to it (for
+example `chmod 600 <file>`); otherwise the build fails.
 
 ## CheckForIllegalCrossThreadCalls
 
@@ -1007,6 +1011,8 @@ Only applicable to macOS projects.
 The path to a protected file with the keychain password used by
 [`ConfigureSigning`](build-targets.md#configuresigning) to unlock the keychain. Defaults to the password
 in [ServerPasswordFile](#serverpasswordfile) for a remote Mac.
+On macOS and Linux, only the file's owner may have access to it (for
+example `chmod 600 <file>`); otherwise the build fails.
 
 ## LinkMode
 
@@ -1856,6 +1862,8 @@ Use this property to keep the password out of MSBuild properties, logs, and
 binlogs. Restrict access to the file and delete it when it is no longer needed.
 Don't also pass the password in `ServerPassword` or an environment variable
 when running MSBuild, because those values can be logged.
+On macOS and Linux, only the file's owner may have access to it (for
+example `chmod 600 <file>`); otherwise the build fails.
 
 ## ServerSshPort
 
@@ -1872,6 +1880,8 @@ the directory is on the Mac.
 The path on the client to a protected UTF-8 file containing the passphrase for an
 encrypted SSH key. This property takes precedence over `SSHPassPhrase`.
 Restrict access to the file and delete it when it is no longer needed.
+On macOS and Linux, only the file's owner may have access to it (for
+example `chmod 600 <file>`); otherwise the build fails.
 
 ## StripFrameworkHeaders
 

@@ -53,6 +53,8 @@ namespace Xamarin.Tests {
 			var project = GetProjectPath ("MySimpleApp", "iossimulator-arm64", ApplePlatform.iOS, out _);
 			var keyFile = Path.Combine (Cache.CreateTemporaryDirectory (), "AuthKey.p8");
 			File.WriteAllText (keyFile, "placeholder");
+			if (!OperatingSystem.IsWindows ())
+				File.SetUnixFileMode (keyFile, UnixFileMode.UserRead | UnixFileMode.UserWrite);
 			var properties = GetDefaultProperties (includeRemoteProperties: false);
 			properties ["AppStoreConnectIssuerId"] = "placeholder-issuer";
 			properties ["AppStoreConnectKeyId"] = "placeholder-key";

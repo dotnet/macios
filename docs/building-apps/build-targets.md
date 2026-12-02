@@ -78,6 +78,11 @@ keys work only with `ConfigureMac`; remote builds require a password or an
 encrypted key. On Windows, SSH-agent support requires the OpenSSH agent;
 Pageant is not supported.
 
+On macOS and Linux, the `SSHKey`, `ServerPasswordFile` and
+`SSHPassPhraseFile` files must be accessible only by their owner (for example
+`chmod 600 <file>`), like `ssh` requires for key files; otherwise the target
+fails with `RMAC1006`.
+
 The Mac's host key must be in the client's SSH known-hosts file. Alternatively,
 set `ServerFingerprint` to the expected SHA256 fingerprint. Use `ServerSshPort`
 if the Mac uses a port other than 22.

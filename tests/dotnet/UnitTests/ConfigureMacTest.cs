@@ -43,6 +43,29 @@ namespace Xamarin.Tests {
 		}
 
 		[Test]
+		[Category ("WindowsInclusive")]
+		public void ConfigureSigningRequiresOutputDirectoryForFiles ()
+		{
+			Configuration.IgnoreIfIgnoredPlatform (ApplePlatform.iOS);
+
+			var project = GetProjectPath ("MySimpleApp", "iossimulator-arm64", ApplePlatform.iOS, out _);
+			var keyFile = Path.Combine (Cache.CreateTemporaryDirectory (), "AuthKey.p8");
+			File.WriteAllText (keyFile, "placeholder");
+			var properties = GetDefaultProperties (includeRemoteProperties: false);
+			properties ["AppStoreConnectIssuerId"] = "placeholder-issuer";
+			properties ["AppStoreConnectKeyId"] = "placeholder-key";
+			properties ["AppStoreConnectKeyFile"] = keyFile;
+			properties ["TeamId"] = "placeholder-team";
+			properties ["SaveSigningToFiles"] = "true";
+
+			// The request (including the bundle identifier from ApplicationId) is validated first, so this
+			// error shows that the target passed the inputs to the task. Nothing is sent to Apple.
+			var result = DotNet.AssertBuildFailure (project, properties, target: "ConfigureSigning");
+			var errors = BinLog.GetBuildLogErrors (result.BinLogPath).Select (v => v.Message).ToArray ();
+			Assert.That (errors, Is.EqualTo (new [] { "The 'SigningOutputDirectory' property is required when the signing identity is saved to files." }), "Errors");
+		}
+
+		[Test]
 		public void ComputeRemoteRunArguments ()
 		{
 			Configuration.IgnoreIfIgnoredPlatform (ApplePlatform.iOS);

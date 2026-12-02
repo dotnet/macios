@@ -14,6 +14,7 @@
 
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.Messaging.GenerateBuildSessionId" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.Messaging.Remote.Tasks.ConfigureMac" AssemblyFile="$(MSBuildThisFileDirectory)ConfigureMac/$(_ConfigureMacTaskFramework)/Xamarin.Messaging.Remote.Tasks.dll" />
+	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.Messaging.Remote.Tasks.ConfigureSigning" AssemblyFile="$(MSBuildThisFileDirectory)ConfigureMac/$(_ConfigureMacTaskFramework)/Xamarin.Messaging.Remote.Tasks.dll" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.Messaging.Remote.Tasks.StreamDeviceLog" AssemblyFile="$(MSBuildThisFileDirectory)ConfigureMac/$(_ConfigureMacTaskFramework)/Xamarin.Messaging.Remote.Tasks.dll" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.Messaging.Remote.Tasks.SubscribeToDeviceUpdates" AssemblyFile="$(MSBuildThisFileDirectory)ConfigureMac/$(_ConfigureMacTaskFramework)/Xamarin.Messaging.Remote.Tasks.dll" />
 
@@ -196,5 +197,43 @@
 			SSHPassPhraseFile="$(SSHPassPhraseFile)"
 			XcodeLocation="$(XcodeLocation)"
 		/>
+	</Target>
+
+	<!-- Automatic provisioning with an App Store Connect API key. See docs/building-apps/build-targets.md. -->
+	<Target Name="ConfigureSigning">
+		<PropertyGroup>
+			<ServerSshPort Condition="'$(ServerSshPort)' == ''">22</ServerSshPort>
+			<SaveSigningToFiles Condition="'$(SaveSigningToFiles)' == ''">false</SaveSigningToFiles>
+		</PropertyGroup>
+		<Xamarin.Messaging.Remote.Tasks.ConfigureSigning
+			AppStoreConnectIssuerId="$(AppStoreConnectIssuerId)"
+			AppStoreConnectKeyFile="$(AppStoreConnectKeyFile)"
+			AppStoreConnectKeyId="$(AppStoreConnectKeyId)"
+			BundleIdentifier="$(ApplicationId)"
+			CertificatePasswordFile="$(CertificatePasswordFile)"
+			Devices="@(ConfigureSigningDevice)"
+			Entitlements="$(CodesignEntitlements)"
+			Keychain="$(CodesignKeychain)"
+			KeychainPasswordFile="$(KeychainPasswordFile)"
+			Platform="$(_PlatformName)"
+			SaveSigningToFiles="$(SaveSigningToFiles)"
+			ServerAddress="$(ServerAddress)"
+			ServerFingerprint="$(ServerFingerprint)"
+			ServerPasswordFile="$(ServerPasswordFile)"
+			ServerSshPort="$(ServerSshPort)"
+			ServerUser="$(ServerUser)"
+			SessionId="$(BuildSessionId)"
+			SigningOutputDirectory="$(SigningOutputDirectory)"
+			SSHKey="$(SSHKey)"
+			SSHPassPhraseFile="$(SSHPassPhraseFile)"
+			TeamId="$(TeamId)"
+			XcodeLocation="$(XcodeLocation)">
+			<Output TaskParameter="CertificateFile" PropertyName="SigningCertificateFile" />
+			<Output TaskParameter="CodesignKey" PropertyName="CodesignKey" />
+			<Output TaskParameter="CodesignKeyThumbprint" PropertyName="CodesignKeyThumbprint" />
+			<Output TaskParameter="CodesignProvision" PropertyName="CodesignProvision" />
+			<Output TaskParameter="ProvisioningProfileFile" PropertyName="ProvisioningProfileFile" />
+			<Output TaskParameter="ProvisioningProfileName" PropertyName="ProvisioningProfileName" />
+		</Xamarin.Messaging.Remote.Tasks.ConfigureSigning>
 	</Target>
 </Project>

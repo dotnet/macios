@@ -111,6 +111,21 @@ This is a property that supports .NET "Single Project".
 
 See [OneDotNetSingleProject](https://github.com/dotnet/android/blob/main/Documentation/guides/OneDotNetSingleProject.md) for more information.
 
+## AppStoreConnectIssuerId
+
+The issuer ID of the App Store Connect API key used by
+[`ConfigureSigning`](build-targets.md#configuresigning).
+
+## AppStoreConnectKeyFile
+
+The path to the `.p8` file of the App Store Connect API key used by
+[`ConfigureSigning`](build-targets.md#configuresigning). The file must be on the machine running the build.
+
+## AppStoreConnectKeyId
+
+The key ID of the App Store Connect API key used by
+[`ConfigureSigning`](build-targets.md#configuresigning).
+
 ## ArchiveBasePath
 
 The location where archives are stored on Windows for a remote build.
@@ -211,6 +226,12 @@ The default value of this property `false` in .NET 9, and `true` in .NET 10+.
 
 > [!NOTE]
 > File an issue if you find that you need to disable this feature, as it's possible that the option to disable it will be removed in future.
+
+## CertificatePasswordFile
+
+The path to a protected file with the password used to encrypt the `.p12`
+file that [`ConfigureSigning`](build-targets.md#configuresigning) creates when the signing identity is
+saved to files.
 
 ## CheckForIllegalCrossThreadCalls
 
@@ -969,6 +990,12 @@ If a macOS extension is an xpc service.
 
 Only applicable to macOS projects.
 
+## KeychainPasswordFile
+
+The path to a protected file with the keychain password used by
+[`ConfigureSigning`](build-targets.md#configuresigning) to unlock the keychain. Defaults to the password
+in [ServerPasswordFile](#serverpasswordfile) for a remote Mac.
+
 ## LinkMode
 
 Specifies the link mode for the project (`None`, `SdkOnly` or `Full`).
@@ -1723,6 +1750,14 @@ Example:
 $ dotnet run -p:WaitForExit=true
 ```
 
+## SaveSigningToFiles
+
+Set to `true` to let [`ConfigureSigning`](build-targets.md#configuresigning) save the signing identity
+and the provisioning profile to files in
+[SigningOutputDirectory](#signingoutputdirectory) instead of the keychain on a
+Mac. Signing is always saved to files on Windows and Linux when no Mac is used.
+The default is `false`.
+
 ## SdkIsDesktop
 
 This property is a read-only property (setting it will have no effect) that
@@ -1814,6 +1849,12 @@ when running MSBuild, because those values can be logged.
 
 The SSH port used to connect to the Mac. The default is `22`.
 
+## SigningOutputDirectory
+
+The directory where [`ConfigureSigning`](build-targets.md#configuresigning) saves the signing identity
+and the provisioning profile when they're saved to files. For a remote Mac,
+the directory is on the Mac.
+
 ## SSHPassPhraseFile
 
 The path on the client to a protected UTF-8 file containing the passphrase for an
@@ -1862,6 +1903,10 @@ It's also possible to use a platform-specific property:
 * [tvOSMinimumVersion](#tvosminimumversion)
 * [macOSMinimumVersion](#macosminimumversion)
 * [MacCatalystMinimumVersion](#maccatalystminimumversion)
+
+## TeamId
+
+The ID of the Apple developer team used by [`ConfigureSigning`](build-targets.md#configuresigning).
 
 ## TextureAtlasPath
 

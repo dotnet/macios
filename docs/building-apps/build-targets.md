@@ -134,6 +134,81 @@ with that feed and the repository's feeds, and passes the config to
 `ConfigureMac`. **This resets the local XMA cache** before installing the SDK,
 workload, and agents.
 
+## ConfigureSigning
+
+Sets up signing for running an iOS app on a device, as automatic provisioning
+in Visual Studio does. It uses an App Store Connect API key:
+
+1. It finds a valid Apple Development certificate with a private key, or
+   creates one.
+2. It finds or creates an App ID for `ApplicationId`, and enables the app
+   services the app's entitlements (`CodesignEntitlements`) need.
+3. It registers the `ConfigureSigningDevice` items with the team.
+4. It finds or creates a development provisioning profile that includes the
+   certificate and the devices.
+
+For example:
+
+```shell
+dotnet msbuild MyApp.csproj -t:ConfigureSigning -p:AppStoreConnectIssuerId=<issuer id> -p:AppStoreConnectKeyId=<key id> -p:AppStoreConnectKeyFile=C:\private\AuthKey.p8 -p:TeamId=<team id> -p:ServerAddress=mac.example.com -p:ServerUser=remote-user -p:ServerPasswordFile=C:\private\mac-password.txt
+```
+
+These properties are required:
+
+| Property                  | Description                                          |
+|---------------------------|------------------------------------------------------|
+| `AppStoreConnectIssuerId` | The issuer ID of the App Store Connect API key.      |
+| `AppStoreConnectKeyId`    | The key ID of the App Store Connect API key.         |
+| `AppStoreConnectKeyFile`  | The path to the key's `.p8` file on this machine.    |
+| `TeamId`                  | The ID of the Apple developer team.                  |
+
+To register devices, add them as `ConfigureSigningDevice` items. The item is
+the UDID, unless the item has `UDID` metadata. `Name` and `DeviceClass`
+metadata are optional. Items whose `Type` metadata is set to something other
+than `Device` are ignored, so the items returned by
+[ComputeAvailableDevices](#computeavailabledevices) can be passed as-is.
+
+When `ServerAddress` is set, the signing identity is created on that Mac, so
+the private key never exists on this machine. The connection properties are
+the same as for [ConfigureMac](#configuremac). Without `ServerAddress`, the
+signing identity is created on this machine.
+
+Where the signing identity and the provisioning profile are stored:
+
+| Where                             | Default                                  | With `SaveSigningToFiles=true` |
+|-----------------------------------|------------------------------------------|--------------------------------|
+| This Mac, or a remote Mac         | Keychain, and Xcode's profile directory  | Files                          |
+| Windows or Linux, without a Mac   | Files                                    | Files                          |
+
+- Keychain: the signing identity is added to `CodesignKeychain` (the login
+  keychain by default), and the profile to the directory the current Xcode
+  (or `XcodeLocation`) uses. The keychain is unlocked with the password in
+  `KeychainPasswordFile`, or with the password in `ServerPasswordFile` for a
+  remote Mac. Without a password, the target warns that codesign may ask for
+  access to the keychain, or fail over SSH.
+- Files: the signing identity is saved as a `.p12` file in
+  `SigningOutputDirectory`, encrypted with the password in
+  `CertificatePasswordFile`, and the profile is saved next to it. Both
+  properties are required. For a remote Mac the directory is on the Mac, and
+  `~` is the Mac user's home directory.
+
+Pass all passwords as files.
+
+After the target runs, these properties are set:
+
+| Property                  | Value                                                         |
+|---------------------------|---------------------------------------------------------------|
+| `CodesignKey`             | The name of the signing identity.                             |
+| `CodesignKeyThumbprint`   | The SHA-1 thumbprint of the signing certificate.              |
+| `CodesignProvision`       | The UUID of the provisioning profile.                         |
+| `ProvisioningProfileName` | The name of the provisioning profile.                         |
+| `ProvisioningProfileFile` | The path to the profile (on the Mac for a remote Mac).        |
+| `SigningCertificateFile`  | The path to the `.p12` file, when saved to files.             |
+
+To sign the app, print `CodesignKey` and `CodesignProvision` with
+`-getProperty:CodesignKey -getProperty:CodesignProvision`, and pass them to
+the build.
+
 ## DeployToDevice
 
 Deploys an already-built iOS or tvOS app to a device or simulator without

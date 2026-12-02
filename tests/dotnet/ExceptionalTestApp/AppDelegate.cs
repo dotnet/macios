@@ -101,7 +101,7 @@ namespace MySimpleApp {
 
 			AppDomain.CurrentDomain.UnhandledException += (sender, args) => {
 				if (ReferenceEquals (args.ExceptionObject, obj.Exception))
-					Console.WriteLine ("Original managed exception");
+					Console.Error.WriteLine ("Original managed exception");
 			};
 
 			Console.WriteLine (Environment.GetEnvironmentVariable ("MAGIC_WORD"));

@@ -353,6 +353,7 @@ _SizeTestApp.TypeMap.dll:System.Runtime.CompilerServices.IgnoresAccessChecksToAt
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSException ObjCRuntime.MarshalObjectiveCExceptionEventArgs::Exception()
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSException ObjCRuntime.ObjCException::native_exc
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSException ObjCRuntime.ObjCException::NSException()
+.xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSException ObjCRuntime.UncaughtObjectiveCExceptionEventArgs::<Exception>k__BackingField
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSException._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSException..cctor()
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSException..ctor(ObjCRuntime.NativeHandle)
@@ -2065,8 +2066,10 @@ _SizeTestApp.TypeMap.dll:System.Runtime.CompilerServices.IgnoresAccessChecksToAt
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.ObjectGetType(System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.on_marshal_managed_exception(System.IntPtr, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.on_marshal_objectivec_exception(System.IntPtr, System.SByte, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.on_uncaught_objectivec_exception(System.IntPtr, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.OnMarshalManagedException(System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.OnMarshalObjectiveCException(System.IntPtr, System.SByte)
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.OnUncaughtObjectiveCException(System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.print_all_exceptions_wrapper(System.IntPtr, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.PrintAllExceptions(System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.PrintException(System.Exception, System.Boolean, System.Text.StringBuilder)
@@ -2267,6 +2270,12 @@ _SizeTestApp.TypeMap.dll:System.Runtime.CompilerServices.IgnoresAccessChecksToAt
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.UInt64EqualityComparer..ctor()
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.UInt64EqualityComparer.Equals(System.UInt64, System.UInt64)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.UInt64EqualityComparer.GetHashCode(System.UInt64)
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionEventArgs
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionEventArgs..ctor(Foundation.NSException)
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionHandler
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionHandler ObjCRuntime.Runtime::UncaughtObjectiveCException
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionHandler..ctor(System.Object, System.IntPtr)
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionHandler.Invoke(System.Object, ObjCRuntime.UncaughtObjectiveCExceptionEventArgs)
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Action AppKit.NSGestureRecognizer/ParameterlessDispatch::action
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Action`1<AppKit.NSClickGestureRecognizer> AppKit.NSClickGestureRecognizer/Callback::action
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Action`1<AppKit.NSGestureRecognizer> AppKit.NSGestureRecognizer/ParametrizedDispatch::action
@@ -2430,6 +2439,7 @@ _SizeTestApp.TypeMap.dll:System.Runtime.CompilerServices.IgnoresAccessChecksToAt
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::lookup_unmanaged_function
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::on_marshal_managed_exception
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::on_marshal_objectivec_exception
+.xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::on_uncaught_objectivec_exception
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::print_all_exceptions_wrapper
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::reflection_type_get_full_name
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::register_assembly
@@ -24718,6 +24728,7 @@ _SizeTestApp.TypeMap.dll:System.Runtime.CompilerServices.IgnoresAccessChecksToAt
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSException ObjCRuntime.MarshalObjectiveCExceptionEventArgs::Exception()
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSException ObjCRuntime.ObjCException::native_exc
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSException ObjCRuntime.ObjCException::NSException()
+.xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSException ObjCRuntime.UncaughtObjectiveCExceptionEventArgs::<Exception>k__BackingField
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSException._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSException..cctor()
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSException..ctor(ObjCRuntime.NativeHandle)
@@ -26430,8 +26441,10 @@ _SizeTestApp.TypeMap.dll:System.Runtime.CompilerServices.IgnoresAccessChecksToAt
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.ObjectGetType(System.IntPtr)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.on_marshal_managed_exception(System.IntPtr, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.on_marshal_objectivec_exception(System.IntPtr, System.SByte, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.on_uncaught_objectivec_exception(System.IntPtr, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.OnMarshalManagedException(System.IntPtr)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.OnMarshalObjectiveCException(System.IntPtr, System.SByte)
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.OnUncaughtObjectiveCException(System.IntPtr)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.print_all_exceptions_wrapper(System.IntPtr, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.PrintAllExceptions(System.IntPtr)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.PrintException(System.Exception, System.Boolean, System.Text.StringBuilder)
@@ -26632,6 +26645,12 @@ _SizeTestApp.TypeMap.dll:System.Runtime.CompilerServices.IgnoresAccessChecksToAt
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.UInt64EqualityComparer..ctor()
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.UInt64EqualityComparer.Equals(System.UInt64, System.UInt64)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.UInt64EqualityComparer.GetHashCode(System.UInt64)
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionEventArgs
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionEventArgs..ctor(Foundation.NSException)
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionHandler
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionHandler ObjCRuntime.Runtime::UncaughtObjectiveCException
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionHandler..ctor(System.Object, System.IntPtr)
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionHandler.Invoke(System.Object, ObjCRuntime.UncaughtObjectiveCExceptionEventArgs)
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Action AppKit.NSGestureRecognizer/ParameterlessDispatch::action
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Action`1<AppKit.NSClickGestureRecognizer> AppKit.NSClickGestureRecognizer/Callback::action
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Action`1<AppKit.NSGestureRecognizer> AppKit.NSGestureRecognizer/ParametrizedDispatch::action
@@ -26795,6 +26814,7 @@ _SizeTestApp.TypeMap.dll:System.Runtime.CompilerServices.IgnoresAccessChecksToAt
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::lookup_unmanaged_function
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::on_marshal_managed_exception
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::on_marshal_objectivec_exception
+.xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::on_uncaught_objectivec_exception
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::print_all_exceptions_wrapper
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::reflection_type_get_full_name
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::register_assembly

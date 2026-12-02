@@ -1232,7 +1232,7 @@ namespace AVFoundation {
 	public enum AVPlayerViewControllerSkippingBehavior : long {
 		/// <summary>The default skipping behavior.</summary>
 		Default = 0,
-		/// <summary>Skipping moves to the next item.</summary>
+		/// <summary>Skipping moves to the next or previous item in the playlist, depending on the skip direction.</summary>
 		SkipItem,
 	}
 

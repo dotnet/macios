@@ -64,6 +64,7 @@ namespace GeneratorTests {
 			Assert.That (bgen.TmpDirectory, Is.Not.Null, "Generated source directory");
 			var source = File.ReadAllText (Path.Combine (bgen.TmpDirectory ?? throw new InvalidOperationException (), "IndexerTests", "WrappedIndexers.g.cs"));
 			Assert.That (source, Does.Contain ("this [string? @event]"), "Nullable escaped key");
+			Assert.That (source, Does.Contain ("this [params string?[] indices]"), "Nullable array elements");
 			Assert.That (source, Does.Contain ("NSObject? this"), "Nullable value");
 			Assert.That (source, Does.Contain ("NSObject? this [string key, int index]"), "Write-only nullable value with non-nullable key");
 			Assert.That (source, Does.Contain ("NSObject this [string? key, long index]"), "Write-only non-nullable value with nullable key");

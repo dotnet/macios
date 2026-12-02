@@ -232,8 +232,10 @@ public class MemberInformation {
 			if (wrap_method is not null && has_inner_wrap_attribute)
 				throw new BindingException (1063, true, pi.DeclaringType, pi.Name);
 
-			if (has_inner_wrap_attribute && pi.GetIndexParameters ().Length > 0)
+			if (has_inner_wrap_attribute && pi.GetIndexParameters ().Length > 0) {
+				is_abstract = false;
 				is_virtual_method = false;
+			}
 		}
 	}
 

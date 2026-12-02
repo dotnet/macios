@@ -17,6 +17,7 @@ namespace IndexerTests {
 
 		/// <summary>Gets or sets the value at the specified index.</summary>
 		/// <param name="index">The index of the value.</param>
+		[Abstract]
 		int this [int index] {
 			[Wrap ("GetValue (index)")]
 			get;
@@ -47,7 +48,7 @@ namespace IndexerTests {
 			get;
 		}
 
-		int this [params int [] indices] {
+		int this [params string? [] indices] {
 			[Wrap ("indices.Length")]
 			get;
 			[Wrap ("SetValue (value, indices.Length)")]

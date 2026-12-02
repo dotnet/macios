@@ -2948,7 +2948,7 @@ public partial class Generator : IMemberGatherer {
 	// Renders the parameters in @parameters in a format suitable for a method declaration.
 	// The result is place into the provided string builder 
 	// 
-	public void MakeSignatureFromParameterInfo (bool comma, StringBuilder sb, MemberInfo mi, Type? declaringType, ParameterInfo [] parameters)
+	public void MakeSignatureFromParameterInfo (bool comma, StringBuilder sb, MemberInfo mi, Type? declaringType, ParameterInfo [] parameters, bool isManagedIndexer = false)
 	{
 		int parCount = parameters.Length;
 		for (int pari = 0; pari < parCount; pari++) {
@@ -2994,7 +2994,9 @@ public partial class Generator : IMemberGatherer {
 				// Func<> types have a covariant TResult which creates a type mismatch with the
 				// trampoline's CreateNullableBlock signature.
 				byte []? nullabilityBytes = null;
-				if (parType.IsSubclassOf (TypeCache.System_Delegate)) {
+				if (isManagedIndexer) {
+					nullabilityBytes = AttributeManager.GetNullabilityBytes (pi);
+				} else if (parType.IsSubclassOf (TypeCache.System_Delegate)) {
 					var invokeMethod = parType.GetMethod ("Invoke");
 					if (invokeMethod is not null && invokeMethod.ReturnType == TypeCache.System_Void) {
 						nullabilityBytes = AttributeManager.GetNullabilityBytes (pi);
@@ -4089,7 +4091,7 @@ public partial class Generator : IMemberGatherer {
 		var propertyName = pi.Name.GetSafeParamName ();
 		if (indexParameters.Length > 0) {
 			var parameters = new StringBuilder ();
-			MakeSignatureFromParameterInfo (false, parameters, getter ?? setter ?? throw new BindingException (1130, true, pi.DeclaringType, pi.Name), type, indexParameters);
+			MakeSignatureFromParameterInfo (false, parameters, getter ?? setter ?? throw new BindingException (1130, true, pi.DeclaringType, pi.Name), type, indexParameters, isManagedIndexer: true);
 			propertyName = $"this [{parameters}]";
 		}
 

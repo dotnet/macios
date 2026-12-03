@@ -968,6 +968,8 @@
 				<TrimMode>copy</TrimMode> <!-- Don't use 'copyused', because that might still end up saving some assemblies, and if that's the platform assembly, it may break the partial static registrar -->
 			</ResolvedFileToPublish>
 		</ItemGroup>
+
+			<!-- The partial-static registrar contains metadata tokens from the original platform assembly, so disable trimming for the platform assembly when using the partial-static registrar. -->
 		<MacDevMessage
 			Condition="'$(Registrar)' == 'partial-static' And '$(PublishTrimmed)' == 'true' And '%(ResolvedFileToPublish.Filename)' == '$(_PlatformAssemblyName)' And '%(ResolvedFileToPublish.Extension)' == '.dll' And '%(ResolvedFileToPublish.TrimMode)' != 'copy' And ('%(ResolvedFileToPublish.TrimMode)' != '' Or '$(TrimMode)' != 'copy')"
 			FormatArguments="$(_PlatformAssemblyName).dll"
@@ -975,7 +977,6 @@
 			Warning="true"
 		/>
 		<ItemGroup>
-			<!-- The prebuilt registrar contains metadata tokens from the original platform assembly. -->
 			<ResolvedFileToPublish
 				Update="@(ResolvedFileToPublish)"
 				Condition="'$(Registrar)' == 'partial-static' And '%(ResolvedFileToPublish.Filename)' == '$(_PlatformAssemblyName)' And '%(ResolvedFileToPublish.Extension)' == '.dll'"

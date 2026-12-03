@@ -47946,7 +47946,6 @@ T:AVFoundation.AVPlayerItemAccessLogEvent
 T:AVFoundation.AVPlayerItemErrorLog
 T:AVFoundation.AVPlayerItemErrorLogEvent
 T:AVFoundation.AVPlayerItemIntegratedTimeline
-T:AVFoundation.AVPlayerItemIntegratedTimelineAddPeriodicTimeObserverCallback
 T:AVFoundation.AVPlayerItemIntegratedTimelineSeekCallback
 T:AVFoundation.AVPlayerItemIntegratedTimelineSnapshot
 T:AVFoundation.AVPlayerItemLegibleOutput

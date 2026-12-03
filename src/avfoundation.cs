@@ -27562,6 +27562,8 @@ namespace AVFoundation {
 	}
 
 	delegate void AVPlayerItemIntegratedTimelineSeekCallback (bool success);
+	/// <summary>Represents the callback that is called periodically by a periodic time observer added to an integrated timeline.</summary>
+	/// <param name="time">The current time of the timeline.</param>
 	delegate void AVPlayerItemIntegratedTimelineAddPeriodicTimeObserverCallback (CMTime time);
 	/// <summary>Represents the completion handler for adding a boundary time observer to an integrated timeline.</summary>
 	/// <param name="success"><see langword="true" /> if the observer was added, <see langword="false" /> otherwise.</param>

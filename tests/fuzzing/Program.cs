@@ -173,6 +173,16 @@ static class Program {
 			.Any (component => component == "..");
 	}
 
+	static string TrimEndingDirectorySeparators (string path)
+	{
+		while (true) {
+			var trimmedPath = Path.TrimEndingDirectorySeparator (path);
+			if (string.Equals (trimmedPath, path, StringComparison.Ordinal))
+				return path;
+			path = trimmedPath;
+		}
+	}
+
 	static void EnsureNoSymbolicLinks (string directoryPath)
 	{
 		var directory = new DirectoryInfo (directoryPath);
@@ -201,7 +211,7 @@ static class Program {
 			throw new ArgumentException ("The seed directory path must not contain '..'.", nameof (seedsDirectory));
 
 		var buildDirectory = ResolvePath (AppContext.BaseDirectory);
-		seedsDirectory = Path.TrimEndingDirectorySeparator (seedsDirectory);
+		seedsDirectory = TrimEndingDirectorySeparators (seedsDirectory);
 		var seedsDirectoryInfo = new DirectoryInfo (seedsDirectory);
 		EnsureNoSymbolicLink (seedsDirectoryInfo);
 		if (!seedsDirectoryInfo.Exists)

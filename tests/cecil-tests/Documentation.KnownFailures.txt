@@ -47766,7 +47766,6 @@ T:AVFoundation.AVCaptureControl
 T:AVFoundation.AVCaptureDeferredPhotoProxy
 T:AVFoundation.AVCaptureDeskViewApplication
 T:AVFoundation.AVCaptureDeskViewApplicationLaunchConfiguration
-T:AVFoundation.AVCaptureDeskViewApplicationPresentHandler
 T:AVFoundation.AVCaptureDeviceDiscoverySession
 T:AVFoundation.AVCaptureDeviceInputSource
 T:AVFoundation.AVCaptureDeviceRotationCoordinator

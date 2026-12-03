@@ -27958,6 +27958,8 @@ namespace AVFoundation {
 
 	interface IAVPlayerItemIntegratedTimelineObserver { }
 
+	/// <summary>Represents the completion handler for presenting the Desk View application.</summary>
+	/// <param name="error">The error if the application could not be presented, otherwise <see langword="null" />.</param>
 	delegate void AVCaptureDeskViewApplicationPresentHandler ([NullAllowed] NSError error);
 
 	[NoTV, NoiOS, MacCatalyst (16, 1)]

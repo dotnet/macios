@@ -2349,10 +2349,12 @@
 		<CompileNativeCode
 			SessionId="$(BuildSessionId)"
 			Condition="'$(IsMacEnabled)' == 'true'"
+			ClangPath="$(ClangPath)"
 			CompileInfo="@(_PostTrimmingSourceFiles)"
 			DotNetRoot="$(_DotNetRoot)"
-			MinimumOSVersion="$(_MinimumOSVersion)"
 			IncludeDirectories="@(_XamarinMainIncludeDirectory)"
+			MaxDegreeOfParallelism="$(ClangMaxDegreeOfParallelism)"
+			MinimumOSVersion="$(_MinimumOSVersion)"
 			SdkDevPath="$(_SdkDevPath)"
 			SdkIsSimulator="$(_SdkIsSimulator)"
 			SdkRoot="$(_SdkRoot)"
@@ -2395,14 +2397,16 @@
 
 		<CompileNativeCode
 			SessionId="$(BuildSessionId)"
+			ClangPath="$(ClangPath)"
 			CompileInfo="@(_CompileNativeExecutableFile)"
-			MinimumOSVersion="$(_MinimumOSVersion)"
+			DotNetRoot="$(_DotNetRoot)"
 			IncludeDirectories="@(_XamarinMainIncludeDirectory)"
+			MaxDegreeOfParallelism="$(ClangMaxDegreeOfParallelism)"
+			MinimumOSVersion="$(_MinimumOSVersion)"
 			SdkDevPath="$(_SdkDevPath)"
 			SdkIsSimulator="$(_SdkIsSimulator)"
 			SdkRoot="$(_SdkRoot)"
 			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
-			DotNetRoot="$(_DotNetRoot)"
 		>
 		</CompileNativeCode>
 
@@ -2672,7 +2676,9 @@
 			Condition="'$(IsMacEnabled)' == 'true'"
 			SessionId="$(BuildSessionId)"
 			DynamicLibrary="@(_DynamicLibraryToReidentify)"
+			InstallNameToolPath="$(InstallNameToolPath)"
 			IntermediateNativeLibraryDir="$(_IntermediateNativeLibraryDir)"
+			MaxDegreeOfParallelism="$(InstallNameToolMaxDegreeOfParallelism)"
 			SdkDevPath="$(_SdkDevPath)"
 		/>
 	</Target>

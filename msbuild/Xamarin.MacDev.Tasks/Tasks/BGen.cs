@@ -177,11 +177,11 @@ namespace Xamarin.MacDev.Tasks {
 		{
 			var compiledApiDefinitionAssembly = CompiledApiDefinitionAssembly;
 			if (compiledApiDefinitionAssembly is null || string.IsNullOrEmpty (compiledApiDefinitionAssembly.ItemSpec)) {
-				Log.LogError ("A compiled API definition assembly is required.");
+				Log.LogError (7244, null, MSBStrings.E7244); // A compiled API definition assembly is required.
 				return false;
 			}
 			if (string.IsNullOrEmpty (GeneratedSourcesDir) || string.IsNullOrEmpty (GeneratedSourcesFileList)) {
-				Log.LogError ("A generated sources directory and file list are required.");
+				Log.LogError (7245, null, MSBStrings.E7245); // A generated sources directory and file list are required.
 				return false;
 			}
 
@@ -237,7 +237,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			var exitCode = ExecuteBGen (args);
 			if (exitCode != 0 && !Log.HasLoggedErrors)
-				Log.LogError (MSBStrings.E7202 /* The binding generator failed for unknown reasons. Please file an issue at https://github.com/dotnet/macios/issues/new/choose. */);
+				Log.LogError (7202, null, MSBStrings.E7202 /* The binding generator failed for unknown reasons. Please file an issue at https://github.com/dotnet/macios/issues/new/choose. */);
 			return exitCode == 0 && !Log.HasLoggedErrors;
 		}
 

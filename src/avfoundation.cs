@@ -2179,6 +2179,8 @@ namespace AVFoundation {
 #endif
 	}
 
+	/// <summary>Represents the listener that is called when speech is detected while the audio input is muted.</summary>
+	/// <param name="event">The kind of speech activity that was detected.</param>
 	delegate void AVAudioInputNodeMutedSpeechEventListener (AVAudioVoiceProcessingSpeechActivityEvent @event);
 
 	/// <summary>A <see cref="AVFoundation.AVAudioBuffer" /> for use with PCM formats.</summary>

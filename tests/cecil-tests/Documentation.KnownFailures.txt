@@ -47724,7 +47724,6 @@ T:AVFoundation.AVAssetWritingPlannerProgress
 T:AVFoundation.AVAsynchronousCIImageFilteringRequest
 T:AVFoundation.AVAsynchronousVideoCompositionRequest
 T:AVFoundation.AVAudioApplication
-T:AVFoundation.AVAudioInputNodeMutedSpeechEventListener
 T:AVFoundation.AVAudioIONodeInputBlock
 T:AVFoundation.AVAudioMix
 T:AVFoundation.AVAudioMixInputParameters

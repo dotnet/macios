@@ -305,8 +305,7 @@
 
 	<!-- Used to extend the build process, .csproj files can declare <MaciOSPrepareForBuildDependsOn>SomeTarget</MaciOSPrepareForBuildDependsOn> to run a target at the beginning of the build -->
 	<Target Name="MaciOSPrepareForBuild"
-			DependsOnTargets="$(MaciOSPrepareForBuildDependsOn)"
-			BeforeTargets="_ParseBundlerArguments" >
+			DependsOnTargets="$(MaciOSPrepareForBuildDependsOn)" >
 		<MakeDir
 			Condition=" '$(_MaciOSStampDirectory)' != '' and !Exists('$(_MaciOSStampDirectory)') "
 			Directories="$(_MaciOSStampDirectory)"
@@ -1383,7 +1382,7 @@
 		<Error Text="The Mono runtime is no longer supported. Set 'UseMonoRuntime=false' to use CoreCLR or NativeAOT." Condition="'$(UseMonoRuntime)' != 'false'" />
 	</Target>
 
-	<Target Name="_VerifyAssemblyILStrippingProperties" DependsOnTargets="_ParseBundlerArguments">
+	<Target Name="_VerifyAssemblyILStrippingProperties" DependsOnTargets="MaciOSPrepareForBuild;_ParseBundlerArguments">
 		<MacDevMessage
 			Error="true"
 			ResourceName="E7205"

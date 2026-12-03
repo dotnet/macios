@@ -298,8 +298,19 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		</CleanDependsOn>
 	</PropertyGroup>
 
-	<Target Name="_CleanAppBundle" Condition="'$(_CanOutputAppBundle)' == 'true'" DependsOnTargets="_GenerateBundleName">
-		<RemoveDir SessionId="$(BuildSessionId)" Condition="'$(IsMacEnabled)' == 'true'" Directories="$(_AppBundlePath)" />
+	<Target Name="_ComputeCleanAppBundlePath" DependsOnTargets="_ComputeTargetArchitectures">
+		<PropertyGroup>
+			<_CleanAppBundleDir>$(AppBundleDir)</_CleanAppBundleDir>
+			<_CleanAppBundleDir Condition="'$(_CleanAppBundleDir)' == '' And '$(IsAppDistribution)' != 'true'">$(DeviceSpecificOutputPath)$(_AppBundleName)$(AppBundleExtension)</_CleanAppBundleDir>
+			<_CleanAppBundleDir Condition="'$(_CleanAppBundleDir)' == '' And '$(IsAppDistribution)' == 'true'">$(ArchivePath)\Products\Applications\$(_AppBundleName)$(AppBundleExtension)</_CleanAppBundleDir>
+			<_CleanAppBundlePath>$(_CleanAppBundleDir)</_CleanAppBundlePath>
+			<_CleanAppBundlePath Condition="$([System.IO.Path]::IsPathRooted('$(_CleanAppBundleDir)'))">$([MSBuild]::MakeRelative('$(MSBuildProjectDirectory)','$(_CleanAppBundleDir)'))</_CleanAppBundlePath>
+			<_CleanAppBundlePath>$([MSBuild]::EnsureTrailingSlash('$(_CleanAppBundlePath)'))</_CleanAppBundlePath>
+		</PropertyGroup>
+	</Target>
+
+	<Target Name="_CleanAppBundle" Condition="'$(_CanOutputAppBundle)' == 'true'" DependsOnTargets="_ComputeCleanAppBundlePath">
+		<RemoveDir SessionId="$(BuildSessionId)" Condition="'$(IsMacEnabled)' == 'true'" Directories="$(_CleanAppBundlePath)" />
 		<Delete SessionId="$(BuildSessionId)" Condition="'$(IsMacEnabled)' == 'true'" Files="$(DeviceSpecificOutputPath)bundler.stamp" />
 	</Target>
 
@@ -369,12 +380,12 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<RemoveDir Directories="$(BindingResourcePath);" />  
 	</Target>
 
-	<Target Name="_CleanDebugSymbols" Condition="'$(_CanOutputAppBundle)' == 'true'" DependsOnTargets="_GenerateBundleName">
+	<Target Name="_CleanDebugSymbols" Condition="'$(_CanOutputAppBundle)' == 'true'" DependsOnTargets="_ComputeCleanAppBundlePath">
 		<GetDirectories SessionId="$(BuildSessionId)" Condition="'$(IsMacEnabled)' == 'true'" Path="$(DeviceSpecificOutputPath)" Pattern="*.dSYM">
 			<Output TaskParameter="Directories" ItemName="_DebugSymbolDir" />
 		</GetDirectories>
 
-		<RemoveDir SessionId="$(BuildSessionId)" Condition="'$(IsMacEnabled)' == 'true'" Directories="$(AppBundleDir).mSYM;@(_DebugSymbolDir)" />
+		<RemoveDir SessionId="$(BuildSessionId)" Condition="'$(IsMacEnabled)' == 'true'" Directories="$(_CleanAppBundleDir).mSYM;@(_DebugSymbolDir)" />
 		<Delete SessionId="$(BuildSessionId)" Condition="'$(IsMacEnabled)' == 'true'" Files="$(DeviceSpecificOutputPath)*.bcsymbolmap" />
 		<Delete Files="$(DeviceSpecificOutputPath)postprocessing.items" />
 	</Target>

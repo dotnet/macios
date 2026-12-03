@@ -47986,7 +47986,6 @@ T:AVFoundation.AVSemanticSegmentationMatte
 T:AVFoundation.AVSpatialVideoConfiguration
 T:AVFoundation.AVSpeechSynthesisMarker
 T:AVFoundation.AVSpeechSynthesisProviderAudioUnit
-T:AVFoundation.AVSpeechSynthesisProviderOutputBlock
 T:AVFoundation.AVSpeechSynthesisProviderRequest
 T:AVFoundation.AVSpeechSynthesisProviderVoice
 T:AVFoundation.AVSpeechSynthesizerBufferCallback

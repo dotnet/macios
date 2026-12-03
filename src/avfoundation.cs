@@ -26965,6 +26965,9 @@ namespace AVFoundation {
 		NativeHandle _InitWithBookmarkName (string mark, nint byteSampleOffset);
 	}
 
+	/// <summary>Represents the block a speech synthesis provider calls to deliver the markers for a synthesis request.</summary>
+	/// <param name="markers">The markers for the synthesized speech.</param>
+	/// <param name="request">The synthesis request the markers belong to.</param>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	delegate void AVSpeechSynthesisProviderOutputBlock (AVSpeechSynthesisMarker [] markers, AVSpeechSynthesisProviderRequest request);
 

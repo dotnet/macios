@@ -1,29 +1,29 @@
 <Dependencies>
   <ProductDependencies>
-    <Dependency Name="Microsoft.NET.Sdk" Version="11.0.100-rtm.26514.118">
+    <Dependency Name="Microsoft.NET.Sdk" Version="11.0.102-servicing.26579.107">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>a586537b3872e4e2f69c0b1ce7017a97bc3bcd55</Sha>
+      <Sha>0306f968a89b65e12593712eb984c952934cc869</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.NET.ILLink" Version="11.0.0-rtm.26514.118">
+    <Dependency Name="Microsoft.NET.ILLink" Version="11.0.2-servicing.26579.107">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>a586537b3872e4e2f69c0b1ce7017a97bc3bcd55</Sha>
+      <Sha>0306f968a89b65e12593712eb984c952934cc869</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.NET.ILLink.Tasks" Version="11.0.0">
+    <Dependency Name="Microsoft.NET.ILLink.Tasks" Version="11.0.2">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>a586537b3872e4e2f69c0b1ce7017a97bc3bcd55</Sha>
+      <Sha>0306f968a89b65e12593712eb984c952934cc869</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.NET.Runtime.MonoTargets.Sdk" Version="11.0.0">
+    <Dependency Name="Microsoft.NET.Runtime.MonoTargets.Sdk" Version="11.0.2">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>a586537b3872e4e2f69c0b1ce7017a97bc3bcd55</Sha>
+      <Sha>0306f968a89b65e12593712eb984c952934cc869</Sha>
     </Dependency>
     <!-- Set TRACKING_DOTNET_RUNTIME_SEPARATELY to something in Make.config if changing the version outside of dependency flow -->
-    <Dependency Name="Microsoft.NETCore.App.Ref" Version="11.0.0">
+    <Dependency Name="Microsoft.NETCore.App.Ref" Version="11.0.2">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>a586537b3872e4e2f69c0b1ce7017a97bc3bcd55</Sha>
+      <Sha>0306f968a89b65e12593712eb984c952934cc869</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.DotNet.Cecil" Version="0.11.5-preview.26514.118">
+    <Dependency Name="Microsoft.DotNet.Cecil" Version="0.11.5-preview.26579.107">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>a586537b3872e4e2f69c0b1ce7017a97bc3bcd55</Sha>
+      <Sha>0306f968a89b65e12593712eb984c952934cc869</Sha>
     </Dependency>
     <!-- This is a subscription of the .NET 10/Xcode 26.0 versions of our packages -->
     <Dependency Name="Microsoft.MacCatalyst.Sdk.net10.0_26.0" Version="26.0.11017">
@@ -43,43 +43,43 @@
       <Sha>23eb1c2c9465fe76c810c8a69982c1254161f4b0</Sha>
     </Dependency>
     <!-- This is a subscription of the .NET 10/Xcode 27.2 versions of our packages -->
-    <Dependency Name="Microsoft.MacCatalyst.Sdk.net10.0_27.2" Version="27.2.10000">
+    <Dependency Name="Microsoft.MacCatalyst.Sdk.net10.0_27.2" Version="27.2.10032">
       <Uri>https://github.com/dotnet/macios</Uri>
-      <Sha>02b86507c260532764c2d9f216fd3a1515a1b6da</Sha>
+      <Sha>fe0f3005b379142510054ff75b924dee103c9879</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.macOS.Sdk.net10.0_27.2" Version="27.2.10000">
+    <Dependency Name="Microsoft.macOS.Sdk.net10.0_27.2" Version="27.2.10032">
       <Uri>https://github.com/dotnet/macios</Uri>
-      <Sha>02b86507c260532764c2d9f216fd3a1515a1b6da</Sha>
+      <Sha>fe0f3005b379142510054ff75b924dee103c9879</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.iOS.Sdk.net10.0_27.2" Version="27.2.10000">
+    <Dependency Name="Microsoft.iOS.Sdk.net10.0_27.2" Version="27.2.10032">
       <Uri>https://github.com/dotnet/macios</Uri>
-      <Sha>02b86507c260532764c2d9f216fd3a1515a1b6da</Sha>
+      <Sha>fe0f3005b379142510054ff75b924dee103c9879</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.tvOS.Sdk.net10.0_27.2" Version="27.2.10000">
+    <Dependency Name="Microsoft.tvOS.Sdk.net10.0_27.2" Version="27.2.10032">
       <Uri>https://github.com/dotnet/macios</Uri>
-      <Sha>02b86507c260532764c2d9f216fd3a1515a1b6da</Sha>
+      <Sha>fe0f3005b379142510054ff75b924dee103c9879</Sha>
     </Dependency>
   </ProductDependencies>
   <ToolsetDependencies>
-    <Dependency Name="Microsoft.DotNet.Build.Tasks.Feed" Version="11.0.0-beta.26514.118">
+    <Dependency Name="Microsoft.DotNet.Build.Tasks.Feed" Version="11.0.0-beta.26579.107">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>a586537b3872e4e2f69c0b1ce7017a97bc3bcd55</Sha>
+      <Sha>0306f968a89b65e12593712eb984c952934cc869</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.DotNet.SharedFramework.Sdk" Version="11.0.0-beta.26514.118">
+    <Dependency Name="Microsoft.DotNet.SharedFramework.Sdk" Version="11.0.0-beta.26579.107">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>a586537b3872e4e2f69c0b1ce7017a97bc3bcd55</Sha>
+      <Sha>0306f968a89b65e12593712eb984c952934cc869</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.TemplateEngine.Authoring.Tasks" Version="11.0.100">
+    <Dependency Name="Microsoft.TemplateEngine.Authoring.Tasks" Version="11.0.102">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>a586537b3872e4e2f69c0b1ce7017a97bc3bcd55</Sha>
+      <Sha>0306f968a89b65e12593712eb984c952934cc869</Sha>
     </Dependency>
     <Dependency Name="Microsoft.DotNet.XHarness.iOS.Shared" Version="11.0.0-prerelease.26451.1">
       <Uri>https://github.com/dotnet/xharness</Uri>
       <Sha>1fc9369e393e63fa8760afb30d2fcc596bb799bf</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.DotNet.Arcade.Sdk" Version="11.0.0-beta.26514.118">
+    <Dependency Name="Microsoft.DotNet.Arcade.Sdk" Version="11.0.0-beta.26579.107">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>a586537b3872e4e2f69c0b1ce7017a97bc3bcd55</Sha>
+      <Sha>0306f968a89b65e12593712eb984c952934cc869</Sha>
       <SourceBuild RepoName="arcade" ManagedOnly="true" />
     </Dependency>
   </ToolsetDependencies>

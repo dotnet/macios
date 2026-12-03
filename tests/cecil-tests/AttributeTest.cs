@@ -370,7 +370,10 @@ namespace Cecil.Tests {
 		static string GetMemberLookupKey (IMemberDefinition member)
 		{
 			var key = GetMemberLookupKeyInternal (member);
-			var ns = member is TypeDefinition type ? type.Namespace : member.DeclaringType.Namespace;
+			var declaringType = member as TypeDefinition ?? member.DeclaringType;
+			while (declaringType.DeclaringType is not null)
+				declaringType = declaringType.DeclaringType;
+			var ns = declaringType.Namespace;
 			if (ns == "AppKit" || ns == "UIKit")
 				return key;
 
@@ -397,6 +400,18 @@ namespace Cecil.Tests {
 			module.Types.Add (appKitType);
 			module.Types.Add (uiKitType);
 			Assert.That (GetMemberLookupKey (appKitType), Is.Not.EqualTo (GetMemberLookupKey (uiKitType)), "Distinct namespaces");
+
+			var appKitNestedType = new TypeDefinition ("", "Token", TypeAttributes.NestedPublic, module.TypeSystem.Object);
+			var uiKitNestedType = new TypeDefinition ("", "Token", TypeAttributes.NestedPublic, module.TypeSystem.Object);
+			appKitType.NestedTypes.Add (appKitNestedType);
+			uiKitType.NestedTypes.Add (uiKitNestedType);
+			Assert.That (GetMemberLookupKey (appKitNestedType), Is.Not.EqualTo (GetMemberLookupKey (uiKitNestedType)), "Distinct nested types");
+
+			var appKitNestedMethod = new MethodDefinition ("Method", MethodAttributes.Public, module.TypeSystem.Void);
+			var uiKitNestedMethod = new MethodDefinition ("Method", MethodAttributes.Public, module.TypeSystem.Void);
+			appKitNestedType.Methods.Add (appKitNestedMethod);
+			uiKitNestedType.Methods.Add (uiKitNestedMethod);
+			Assert.That (GetMemberLookupKey (appKitNestedMethod), Is.Not.EqualTo (GetMemberLookupKey (uiKitNestedMethod)), "Distinct nested members");
 
 			var method = new MethodDefinition ("Method", MethodAttributes.Public, module.TypeSystem.Void);
 			var genericMethod = new MethodDefinition ("Method", MethodAttributes.Public, module.TypeSystem.Void);

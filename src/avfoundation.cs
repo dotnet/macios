@@ -7072,6 +7072,9 @@ namespace AVFoundation {
 		void DidOutputSegmentData (AVAssetWriter writer, NSData segmentData, AVAssetSegmentType segmentType);
 	}
 
+	/// <summary>Represents the completion handler for replenishing the capacity of an <see cref="AVFoundation.AVProVideoStorage" />.</summary>
+	/// <param name="remainingCapacity">The capacity that remains after the operation.</param>
+	/// <param name="error">The error if the operation failed, otherwise <see langword="null" />.</param>
 	delegate void AVProVideoStorageReplenishCapacityCompletionHandler (nint remainingCapacity, [NullAllowed] NSError error);
 
 	[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]

@@ -47968,7 +47968,6 @@ T:AVFoundation.AVPlayerVideoOutput
 T:AVFoundation.AVPlayerVideoOutputConfiguration
 T:AVFoundation.AVPortraitEffectsMatte
 T:AVFoundation.AVProVideoStorage
-T:AVFoundation.AVProVideoStorageReplenishCapacityCompletionHandler
 T:AVFoundation.AVQueuePlayer
 T:AVFoundation.AVRenderedCaptionImage
 T:AVFoundation.AVRouteDetector

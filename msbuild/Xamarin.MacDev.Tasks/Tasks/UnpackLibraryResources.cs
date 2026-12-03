@@ -103,6 +103,7 @@ namespace Xamarin.MacDev.Tasks {
 				} else {
 					var perAssemblyOutputPath = Path.Combine (IntermediateOutputPath, "unpack", asm.GetMetadata ("Filename"));
 					var extracted = ExtractContentAssembly (asm.ItemSpec, perAssemblyOutputPath);
+					unpackedResources.AddRange (extracted.Select (v => v.Item));
 
 					foreach (var tuple in extracted) {
 						var resourceType = tuple.Type;
@@ -372,6 +373,7 @@ namespace Xamarin.MacDev.Tasks {
 
 					var item = new TaskItem (path);
 					item.SetMetadata ("LogicalName", rpath);
+					item.SetMetadata ("EmbeddedResourceName", resourceName);
 					item.SetMetadata ("Optimize", "false");
 					// Original BundleResource items are embedded without processing. Mark them so that
 					// the consuming app can apply its own optimization settings after unpacking them,
@@ -384,7 +386,6 @@ namespace Xamarin.MacDev.Tasks {
 						Log.LogMessage ($"    Up to date (contentType: {contentType} resourceType: {resourceType} resourceName: {resourceName}): {path}");
 					} else {
 						extractor.WriteResourceTo (embedded, path);
-						unpackedResources.Add (item);
 						Log.LogMessage ($"    Unpacked (contentType: {contentType} resourceType: {resourceType}  resourceName: {resourceName}): {path}");
 					}
 					rv.Add (new AssemblyContentResource (resourceType, item));

@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -52,6 +53,8 @@ public class AssemblyPreparer : IDisposable {
 	public Optimizations Optimizations => configuration.Application.Optimizations;
 
 	public List<AssemblyPreparerInfo> Assemblies { get; set; } = new List<AssemblyPreparerInfo> ();
+
+	public HashSet<(string AssemblyName, string ResourceName)> UnpackedResources { get; set; } = new ();
 
 	// The list of steps that were executed, along with how long each step took and whether it modified any assemblies.
 	public List<StepExecution> StepExecutions { get; } = new List<StepExecution> ();
@@ -165,7 +168,7 @@ public class AssemblyPreparer : IDisposable {
 		var steps = new List<ConfigurationAwareStep> {
 			// CollectAssembliesStep
 			new LoadAssembliesStep (),
-			new GenerateNativeAOTResourceSubstitutionsStep (),
+			new GenerateNativeAOTResourceSubstitutionsStep (UnpackedResources),
 		};
 		steps.Add (new ComputeMethodOverridesStep ());
 		steps.Add (new CoreTypeMapStep ());

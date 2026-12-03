@@ -89,6 +89,9 @@ namespace Xamarin.MacDev.Tasks {
 
 			var extractedPath = Path.Combine (tmpdir, "intermediate", "unpack", "TestValid", "content", "sub", "file.txt");
 			Assert.That (File.Exists (extractedPath), Is.True, $"File should have been extracted to {extractedPath}");
+			Assert.That (task.UnpackedResources, Has.Length.EqualTo (1), "Unpacked resource count");
+			Assert.That (task.UnpackedResources [0].GetMetadata ("EmbeddedResourceName"), Is.EqualTo ("__monotouch_content_sub_sfile.txt"), "Embedded resource name");
+			Assert.That (task.UnpackedResources [0].GetMetadata ("BundledInAssembly"), Is.EqualTo (assemblyPath), "Source assembly");
 		}
 
 		[Test]
@@ -138,6 +141,7 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (read.Items [0].ItemSpec, Is.EqualTo (task.BundleResourcesWithLogicalNames? [0].ItemSpec), "Resource path");
 			Assert.That (read.Items [0].GetMetadata ("LogicalName"), Is.EqualTo (Path.Combine ("sub", "file.txt")), "LogicalName");
 			Assert.That (read.Items [0].GetMetadata ("BundledInAssembly"), Is.EqualTo (assemblyPath), "BundledInAssembly");
+			Assert.That (read.Items [0].GetMetadata ("EmbeddedResourceName"), Is.EqualTo (resourceName), "EmbeddedResourceName");
 			Assert.That (read.Items [0].GetMetadata ("IsOriginalResource"), Is.EqualTo (original ? "true" : ""), "IsOriginalResource");
 		}
 
@@ -223,6 +227,14 @@ namespace Xamarin.MacDev.Tasks {
 				Assert.That (logger.UnpackExecutions, Is.EqualTo (unpackExpected ? 1 : 0), "Unpacking only runs when a cache is missing");
 				Assert.That (instance.GetItems ("ImageAsset").Select (v => v.GetMetadataValue ("LogicalName")), Is.EquivalentTo (new [] { Path.Combine ("A.xcassets", "Contents.json"), Path.Combine ("B.xcassets", "Contents.json") }), "Both libraries' image assets");
 				Assert.That (instance.GetItems ("PartialAppManifest").Select (v => v.GetMetadataValue ("LogicalName")), Is.EquivalentTo (new [] { "A.plist", "B.plist" }), "Both libraries' partial manifests");
+				Assert.That (instance.GetItems ("_UnpackedResources").Select (v => v.GetMetadataValue ("EmbeddedResourceName")), Is.EquivalentTo (new [] {
+					"__monotouch_item_BundleResource_A.txt",
+					"__monotouch_item_ImageAsset_A.xcassets_sContents.json",
+					"__monotouch_item_PartialAppManifest_A.plist",
+					"__monotouch_item_BundleResource_B.txt",
+					"__monotouch_item_ImageAsset_B.xcassets_sContents.json",
+					"__monotouch_item_PartialAppManifest_B.plist",
+				}), "Embedded resource names from both libraries");
 				Assert.That (File.ReadAllBytes (Path.Combine (appBundle, "A.txt")), Is.EqualTo (new byte [] { 0x41 }), "Library A bundle resource");
 				Assert.That (File.ReadAllBytes (Path.Combine (appBundle, "B.txt")), Is.EqualTo (new byte [] { 0x41 }), "Library B bundle resource");
 			}

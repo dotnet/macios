@@ -1,6 +1,8 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
+using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Xml.Linq;
@@ -9,6 +11,7 @@ using Mono.Cecil;
 
 using Xamarin.Bundler;
 using Xamarin.Linker;
+using Xamarin.Utils;
 
 #nullable enable
 
@@ -18,6 +21,12 @@ namespace Xamarin.Build {
 		protected override int ErrorCode { get; } = 2570;
 
 		readonly XElement linker = new XElement ("linker");
+		readonly HashSet<(string AssemblyName, string ResourceName)> unpackedResources;
+
+		public GenerateNativeAOTResourceSubstitutionsStep (HashSet<(string AssemblyName, string ResourceName)> unpackedResources)
+		{
+			this.unpackedResources = unpackedResources;
+		}
 
 		protected override bool IsActiveFor (AssemblyDefinition assembly)
 		{
@@ -29,7 +38,7 @@ namespace Xamarin.Build {
 		{
 			var libraries = Xamarin.Bundler.Assembly.GetNativeLibraryResourceNames (assembly);
 			var resources = assembly.MainModule.Resources.OfType<EmbeddedResource> ()
-				.Where (v => libraries.Contains (v.Name) || RemoveUserResourcesSubStep.IsMonoTouchResource (v.Name, Configuration.Platform, Configuration.IsSimulatorBuild, App.ProductName))
+				.Where (v => libraries.Contains (v.Name) || (!Configuration.IsSimulatorBuild && unpackedResources.Contains ((assembly.Name.Name, v.Name))))
 				.ToArray ();
 			if (resources.Length == 0)
 				return;

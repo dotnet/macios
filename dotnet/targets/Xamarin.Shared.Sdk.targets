@@ -556,6 +556,7 @@
 		<_PrepareAssembliesForPreparationDependsOnExtra>
 			$(_PrepareAssembliesForPreparationDependsOnExtra);
 			_GenerateLinkerDependencyCache;
+			_LoadUnpackedLibraryResources;
 		</_PrepareAssembliesForPreparationDependsOnExtra>
 		<_PrepareAssembliesForPostProcessingDependsOn>
 			$(_PrepareAssembliesForPostProcessingDependsOn);

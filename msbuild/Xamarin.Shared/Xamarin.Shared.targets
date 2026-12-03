@@ -1419,6 +1419,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<_UnpackedColladaCache>$(DeviceSpecificIntermediateOutputPath)resourcestamps\_UnpackedColladaAssets.items</_UnpackedColladaCache>
 			<_UnpackedCoreMLModelCache>$(DeviceSpecificIntermediateOutputPath)resourcestamps\_UnpackedCoreMLModels.items</_UnpackedCoreMLModelCache>
 			<_UnpackedSceneKitAssetCache>$(DeviceSpecificIntermediateOutputPath)resourcestamps\_UnpackedSceneKitAssets.items</_UnpackedSceneKitAssetCache>
+			<_UnpackedResourcesCache>$(DeviceSpecificIntermediateOutputPath)resourcestamps\_UnpackedResources.items</_UnpackedResourcesCache>
 
 			<!-- processed items -->
 			<_ProcessedBundleResourcesPath Condition="'$(_ProcessedBundleResourcesPath)' == ''">$(DeviceSpecificIntermediateOutputPath)\_ProcessedBundleResourcesPath.items</_ProcessedBundleResourcesPath>
@@ -2275,6 +2276,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<Target Name="_PrepareUnpackLibraryResources">
 		<PropertyGroup>
 			<_StampDirectory>$(DeviceSpecificIntermediateOutputPath)resourcestamps\</_StampDirectory>
+			<_UnpackedResourcesCache Condition="'$(_UnpackedResourcesCache)' == ''">$(DeviceSpecificIntermediateOutputPath)resourcestamps\_UnpackedResources.items</_UnpackedResourcesCache>
 		</PropertyGroup>
 		<ItemGroup>
 			<_UnpackLibraryResourceItems Include="@(ReferencePath)" Condition="'%(ReferencePath.FrameworkReferenceName)' != 'Microsoft.NETCore.App' And '%(ReferencePath.FrameworkReferenceName)' != 'Microsoft.$(_PlatformName)'" />
@@ -2286,7 +2288,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		</ItemGroup>
 		<PropertyGroup>
 			<!-- Shared resource caches must be regenerated from all references, not a partially built input list. -->
-			<_UnpackLibraryResourcesOutputs>@(_UnpackLibraryResourceItems->'%(StampFile)');@(_UnpackLibraryResourceItems->'%(ItemsFile)')</_UnpackLibraryResourcesOutputs>
+			<_UnpackLibraryResourcesOutputs>@(_UnpackLibraryResourceItems->'%(StampFile)');@(_UnpackLibraryResourceItems->'%(ItemsFile)');$(_UnpackedResourcesCache)</_UnpackLibraryResourcesOutputs>
 		</PropertyGroup>
 	</Target>
 
@@ -2300,6 +2302,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<ItemGroup>
 			<_UnpackLibraryResourceToDelete Include="@(_UnpackLibraryResourceItems->'%(StampFile)')" />
 			<_UnpackLibraryResourceToDelete Include="@(_UnpackLibraryResourceItems->'%(ItemsFile)')" />
+			<_UnpackLibraryResourceToDelete Include="$(_UnpackedResourcesCache)" />
 		</ItemGroup>
 
 		<Delete
@@ -2362,6 +2365,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<Output TaskParameter="CoreMLModels" ItemName="_UnpackedCoreMLModel" />
 			<Output TaskParameter="PartialAppManifests" ItemName="_UnpackedPartialAppManifest" />
 			<Output TaskParameter="SceneKitAssets" ItemName="_UnpackedSceneKitAsset" />
+			<Output TaskParameter="UnpackedResources" ItemName="_UnpackedResourcesToCache" />
 		</UnpackLibraryResources>
 
 		<Touch
@@ -2380,6 +2384,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<WriteItemsToFile Items="@(_UnpackedCollada)" ItemName="_UnpackedCollada" File="$(_UnpackedColladaCache)" Overwrite="true" IncludeMetadata="true" />
 		<WriteItemsToFile Items="@(_UnpackedCoreMLModel)" ItemName="_UnpackedCoreMLModel" File="$(_UnpackedCoreMLModelCache)" Overwrite="true" IncludeMetadata="true" />
 		<WriteItemsToFile Items="@(_UnpackedSceneKitAsset)" ItemName="_UnpackedSceneKitAsset" File="$(_UnpackedSceneKitAssetCache)" Overwrite="true" IncludeMetadata="true" />
+		<WriteItemsToFile Items="@(_UnpackedResourcesToCache)" ItemName="_UnpackedResource" File="$(_UnpackedResourcesCache)" Overwrite="true" IncludeMetadata="true" />
 
 		<ItemGroup>
 			<FileWrites Include="$(_UnpackedPartialAppManifestCache)" />
@@ -2389,6 +2394,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<FileWrites Include="$(_UnpackedColladaCache)" />
 			<FileWrites Include="$(_UnpackedCoreMLModelCache)" />
 			<FileWrites Include="$(_UnpackedSceneKitAssetCache)" />
+			<FileWrites Include="$(_UnpackedResourcesCache)" />
 			<FileWrites Include="@(_UnpackedBundleResourceWithLogicalName)" />
 		</ItemGroup>
 	</Target>
@@ -2408,6 +2414,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	     output (e.g. image assets into Assets.car) aren't lost when the output is regenerated. See https://github.com/dotnet/macios/issues/5755. -->
 	<Target Name="_LoadUnpackedLibraryResources"
 		DependsOnTargets="_UnpackLibraryResources">
+		<ReadItemsFromFile File="$(_UnpackedResourcesCache)" Condition="Exists('$(_UnpackedResourcesCache)')">
+			<Output TaskParameter="Items" ItemName="_UnpackedResources" />
+		</ReadItemsFromFile>
 		<ReadItemsFromFile File="$(_UnpackedAtlasTextureCache)" Condition="Exists('$(_UnpackedAtlasTextureCache)')">
 			<Output TaskParameter="Items" ItemName="_CachedUnpackedAtlasTexture" />
 		</ReadItemsFromFile>
@@ -3818,6 +3827,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		>
 		<PrepareAssemblies
 			InputAssemblies="@(_AssembliesToPrepare)"
+			UnpackedResources="@(_UnpackedResources)"
 			MakeReproPath="$(_PrepareAssembliesMakeReproPath)"
 			OptionsFile="$(_CustomLinkerOptionsFile)"
 			OutputDirectory="$(PreparedAssembliesDirectory)"

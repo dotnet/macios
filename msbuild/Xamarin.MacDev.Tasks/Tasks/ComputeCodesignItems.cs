@@ -211,7 +211,7 @@ namespace Xamarin.MacDev.Tasks {
 				if (!string.Equals (canonicalOwner, PathUtils.EnsureTrailingSlash (PathUtils.ResolveSymbolicLinks (appBundlePath)), StringComparison.Ordinal) && !ValidateCodesignPath (appBundlePath, ownerPath))
 					continue;
 				if (!IsRelativeCodesignPath (path) || (!string.IsNullOrEmpty (pattern) && !IsRelativeCodesignPath (pattern))) {
-					Log.LogError (MSBStrings.E7229, item.GetMetadata ("CodesignItemPath"), item.GetMetadata ("FilePattern"));
+					Log.LogError (MSBStrings.E7229, item.GetMetadata ("CodesignItemPath"), item.GetMetadata ("FilePattern")); // The CodesignItem path '{0}' and FilePattern '{1}' must be relative paths without '..' segments.
 					continue;
 				}
 
@@ -223,18 +223,18 @@ namespace Xamarin.MacDev.Tasks {
 				IEnumerable<string> files;
 				if (string.IsNullOrEmpty (pattern)) {
 					if (!File.Exists (path)) {
-						Log.LogError (MSBStrings.E7230, path);
+						Log.LogError (MSBStrings.E7230, path); // The CodesignItem file '{0}' does not exist. To search a directory, specify FilePattern metadata.
 						continue;
 					}
 					files = new [] { path };
 				} else {
 					if (!Directory.Exists (path)) {
-						Log.LogError (MSBStrings.E7231, path);
+						Log.LogError (MSBStrings.E7231, path); // The CodesignItem search directory '{0}' does not exist.
 						continue;
 					}
 					var glob = MSBuildGlob.Parse (Path.GetFullPath (path), pattern);
 					if (!glob.IsLegal) {
-						Log.LogError (MSBStrings.E7234, item.GetMetadata ("FilePattern"));
+						Log.LogError (MSBStrings.E7234, item.GetMetadata ("FilePattern")); // The CodesignItem FilePattern '{0}' is not a valid MSBuild wildcard pattern.
 						continue;
 					}
 					var segments = pattern.Split ('/').Where (v => v.Length > 0 && v != ".").ToArray ();
@@ -246,12 +246,12 @@ namespace Xamarin.MacDev.Tasks {
 					try {
 						slices = MachO.IsMachOFile (file) ? MachO.Read (file).ToArray () : [];
 					} catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is Xamarin.Bundler.ProductException) {
-						Log.LogError (MSBStrings.E7235, file, ex.Message);
+						Log.LogError (MSBStrings.E7235, file, ex.Message); // Could not read the CodesignItem file '{0}': {1}
 						continue;
 					}
 					if (slices.Length == 0 || !slices.All (v => v.IsExecutable || v.IsDynamicLibrary || v.IsBundle)) {
 						if (string.IsNullOrEmpty (pattern))
-							Log.LogError (MSBStrings.E7232, file);
+							Log.LogError (MSBStrings.E7232, file); // The CodesignItem file '{0}' is not a Mach-O executable, dynamic library, or loadable bundle.
 						continue;
 					}
 
@@ -293,7 +293,7 @@ namespace Xamarin.MacDev.Tasks {
 		{
 			if (PathUtils.IsPathContained (ownerPath, path))
 				return true;
-			Log.LogError (MSBStrings.E7233, path, ownerPath);
+			Log.LogError (MSBStrings.E7233, path, ownerPath); // The CodesignItem path '{0}' is outside its app bundle '{1}' and cannot be signed.
 			return false;
 		}
 

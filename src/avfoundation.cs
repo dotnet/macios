@@ -1120,6 +1120,11 @@ namespace AVFoundation {
 		nuint Bus { get; }
 	}
 
+	/// <summary>Represents the block that renders audio from an <see cref="AVFoundation.AVAudioEngine" /> in manual rendering mode.</summary>
+	/// <param name="numberOfFrames">The number of frames to render.</param>
+	/// <param name="outBuffer">The buffers the rendered audio is written to.</param>
+	/// <param name="outError">On return, the error code if rendering failed.</param>
+	/// <returns>The status of the rendering operation.</returns>
 	[MacCatalyst (13, 1)]
 	delegate AVAudioEngineManualRenderingStatus AVAudioEngineManualRenderingBlock (/* AVAudioFrameCount = uint */ uint numberOfFrames, AudioBuffers outBuffer, [NullAllowed] /* OSStatus */ ref int outError);
 

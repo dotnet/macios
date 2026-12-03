@@ -14,6 +14,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Foundation;
 using NUnit.Framework;
+using ObjCRuntime;
 using Xamarin.Utils;
 
 namespace MonoTests.System.Net.Http {
@@ -26,6 +27,101 @@ namespace MonoTests.System.Net.Http {
 		// in CI. Set this to true to restore the usual "ignore transient network failures in CI"
 		// behavior if these tests ever turn out to be flaky on the bots.
 		bool ignoreLocalOnlyCIFailures = false;
+
+		[TestCase (NSUrlError.CannotFindHost, "url", HttpRequestError.NameResolutionError)]
+		[TestCase (NSUrlError.DNSLookupFailed, "network", HttpRequestError.NameResolutionError)]
+		[TestCase (NSUrlError.CannotConnectToHost, "url", HttpRequestError.ConnectionError)]
+		[TestCase (NSUrlError.SecureConnectionFailed, "url", HttpRequestError.SecureConnectionError)]
+		[TestCase (NSUrlError.ServerCertificateUntrusted, "network", HttpRequestError.SecureConnectionError)]
+		[TestCase (NSUrlError.BadServerResponse, "url", HttpRequestError.Unknown)]
+		[TestCase (NSUrlError.CannotFindHost, "other", HttpRequestError.Unknown)]
+		public void NativeErrorHasHttpRequestError (NSUrlError code, string domain, HttpRequestError expected)
+		{
+			using var configuration = NSUrlSessionConfiguration.EphemeralSessionConfiguration;
+			using var protocolClasses = NSArray.FromNSObjects (new Class (typeof (FailingUrlProtocol)));
+			configuration.WeakProtocolClasses = protocolClasses;
+
+			var done = TestRuntime.TryRunAsync (TimeSpan.FromSeconds (30), async () => {
+				using var handler = new NSUrlSessionHandler (configuration);
+				using var client = new HttpClient (handler);
+				await client.GetAsync ($"https://{domain}.test/{(int) code}").ConfigureAwait (false);
+			}, out var exception);
+
+			Assert.That (done, Is.True, "Request timed out");
+			Assert.That (exception, Is.TypeOf<HttpRequestException> (), "Exception");
+			var requestException = (HttpRequestException) exception!;
+			Assert.That (requestException.HttpRequestError, Is.EqualTo (expected), "HttpRequestError");
+			Assert.That (requestException.InnerException, Is.TypeOf<NSErrorException> (), "Inner exception");
+			var innerException = (NSErrorException) requestException.InnerException!;
+			Assert.That (innerException.Code, Is.EqualTo ((nint) code), "Native error code");
+			Assert.That (requestException.Message, Is.EqualTo (innerException.Error.LocalizedDescription), "Message");
+		}
+
+		[Preserve (AllMembers = true)]
+		public class FailingUrlProtocol : NSUrlProtocol {
+			[Export ("canInitWithRequest:")]
+			public static new bool CanInitWithRequest (NSUrlRequest request) => true;
+
+			[Export ("canonicalRequestForRequest:")]
+			public static new NSUrlRequest GetCanonicalRequest (NSUrlRequest request) => request;
+
+			[Export ("initWithRequest:cachedResponse:client:")]
+			public FailingUrlProtocol (NSUrlRequest request, NSCachedUrlResponse cachedResponse, INSUrlProtocolClient client)
+				: base (request, cachedResponse, client)
+			{
+			}
+
+			[Export ("startLoading")]
+			public override void StartLoading ()
+			{
+				var url = Request.Url!;
+				var domain = url.Host switch {
+					"url.test" => NSError.NSUrlErrorDomain,
+					"network.test" => NSError.CFNetworkErrorDomain,
+					_ => NSError.CocoaErrorDomain,
+				};
+				using var error = new NSError (domain, int.Parse (url.LastPathComponent!));
+				Client.FailedWithError (this, error);
+			}
+
+			[Export ("stopLoading")]
+			public override void StopLoading ()
+			{
+			}
+		}
+
+		[TestCase (0)]
+		[TestCase (1)]
+		[TestCase (2)]
+		public void RejectedServerCertificateHasSecureConnectionError (int callback)
+		{
+			using var listener = TlsTestServer.CreateNWTlsListener (requireClientCert: false);
+			try {
+				var done = TestRuntime.TryRunAsync (TimeSpan.FromSeconds (30), async () => {
+					using var handler = new NSUrlSessionHandler { UseProxy = false };
+					if (callback == 1)
+						handler.TrustOverrideForUrl = (sender, url, trust) => false;
+					else if (callback == 2)
+						handler.ServerCertificateCustomValidationCallback = (request, certificate, chain, errors) => false;
+					using var client = new HttpClient (handler);
+					await client.GetAsync ($"https://localhost:{listener.Port}/").ConfigureAwait (false);
+				}, out var exception);
+
+				Assert.That (done, Is.True, "Request timed out");
+				Assert.That (exception, Is.TypeOf<HttpRequestException> (), "Exception");
+				var requestException = (HttpRequestException) exception!;
+				Assert.That (requestException.HttpRequestError, Is.EqualTo (HttpRequestError.SecureConnectionError), "HttpRequestError");
+				if (callback == 0) {
+					Assert.That (requestException.InnerException, Is.TypeOf<NSErrorException> (), "Inner exception");
+				} else {
+					Assert.That (requestException.Message, Is.EqualTo ("An error occurred while sending the request."), "Message");
+					Assert.That (requestException.InnerException, Is.TypeOf<WebException> (), "Inner exception");
+					Assert.That (requestException.InnerException!.Message, Is.EqualTo ("Error: TrustFailure"), "Inner exception message");
+				}
+			} finally {
+				listener.Cancel ();
+			}
+		}
 
 		[Test]
 		public void StreamReadAsyncWaitsForDataWithoutPolling ()

@@ -379,6 +379,7 @@ namespace Foundation {
 		static Exception createExceptionForNSError (NSError error)
 		{
 			var innerException = new NSErrorException (error);
+			var requestError = HttpRequestError.Unknown;
 
 			// errors that exists in both share the same error code, so we can use a single switch/case
 			// this also ease watchOS integration as if does not expose CFNetwork but (I would not be 
@@ -392,10 +393,28 @@ namespace Foundation {
 				case (NSUrlError) NSNetServicesStatus.CancelledError:
 					// No more processing is required so just return.
 					return new OperationCanceledException (error.LocalizedDescription, innerException);
+				case NSUrlError.CannotFindHost:
+				case NSUrlError.DNSLookupFailed:
+					requestError = HttpRequestError.NameResolutionError;
+					break;
+				case NSUrlError.CannotConnectToHost:
+				case NSUrlError.NetworkConnectionLost:
+				case NSUrlError.NotConnectedToInternet:
+					requestError = HttpRequestError.ConnectionError;
+					break;
+				case NSUrlError.SecureConnectionFailed:
+				case NSUrlError.ServerCertificateHasBadDate:
+				case NSUrlError.ServerCertificateUntrusted:
+				case NSUrlError.ServerCertificateHasUnknownRoot:
+				case NSUrlError.ServerCertificateNotYetValid:
+				case NSUrlError.ClientCertificateRejected:
+				case NSUrlError.ClientCertificateRequired:
+					requestError = HttpRequestError.SecureConnectionError;
+					break;
 				}
 			}
 
-			return new HttpRequestException (error.LocalizedDescription, innerException);
+			return new HttpRequestException (requestError, error.LocalizedDescription, innerException);
 		}
 
 		string GetHeaderSeparator (string name)
@@ -1257,7 +1276,7 @@ namespace Foundation {
 						// user callback rejected the certificate, we want to set the exception, else the user will
 						// see as if the request was cancelled.
 						lock (inflight.Lock) {
-							inflight.Exception = new HttpRequestException ("An error occurred while sending the request.", new WebException ("Error: TrustFailure"));
+							inflight.Exception = new HttpRequestException (HttpRequestError.SecureConnectionError, "An error occurred while sending the request.", new WebException ("Error: TrustFailure"));
 						}
 						completionHandler (NSUrlSessionAuthChallengeDisposition.CancelAuthenticationChallenge, null!);
 					}
@@ -1277,7 +1296,7 @@ namespace Foundation {
 						// that allows the developer to identify this, ask the user for a certificate, add it to the ClientCertificates collection
 						// and then re-try the request.
 						lock (inflight.Lock) {
-							inflight.Exception = new HttpRequestException ("An error occurred while sending the request.",
+							inflight.Exception = new HttpRequestException (HttpRequestError.SecureConnectionError, "An error occurred while sending the request.",
 								new WebException ("Error: Certificate Required",
 									new AuthenticationException ("Error: Certificate Required"),
 								WebExceptionStatus.SecureChannelFailure, null));

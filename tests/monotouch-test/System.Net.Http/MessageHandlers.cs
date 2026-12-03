@@ -833,6 +833,7 @@ namespace MonoTests.System.Net.Http {
 				Assert.That (done, Is.True, "Request to localhost timed out.");
 				Assert.That (ex, Is.Not.Null, "Exception was expected.");
 				Assert.That (ex, Is.InstanceOf (typeof (HttpRequestException)), "Exception");
+				Assert.That (((HttpRequestException) ex!).HttpRequestError, Is.EqualTo (HttpRequestError.SecureConnectionError), "HttpRequestError");
 				Assert.That (ex!.InnerException, Is.InstanceOf (typeof (WebException)), "InnerException Type");
 				Assert.That (((WebException) ex.InnerException!).Status, Is.EqualTo (WebExceptionStatus.SecureChannelFailure), "InnerException Status");
 				Assert.That (ex.InnerException.InnerException, Is.InstanceOf (typeof (AuthenticationException)), "InnerException.InnerException Type");

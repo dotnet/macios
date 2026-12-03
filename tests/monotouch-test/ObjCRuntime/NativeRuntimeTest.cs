@@ -113,7 +113,16 @@ namespace MonoTouchFixtures.ObjCRuntime {
 		[TestCase ("[18446744073709551616i]")]
 		[TestCase ("[18446744073709551615i]")]
 		[TestCase ("[2[i]]")]
-		public void InvalidArrayTypeSize (string encoding)
+		[TestCase ("?")]
+		[TestCase ("!")]
+		[TestCase ("%")]
+		[TestCase ("")]
+		[TestCase ("r?")]
+		[TestCase ("(Union")]
+		[TestCase ("(Union=i")]
+		[TestCase ("{Struct")]
+		[TestCase ("{Struct=i")]
+		public void InvalidTypeSize (string encoding)
 		{
 			var exception_gchandle = IntPtr.Zero;
 			try {

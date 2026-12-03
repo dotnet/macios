@@ -1251,8 +1251,8 @@ xamarin_objc_type_size (const char *type, GCHandle *exception_gchandle)
 		case _C_UNDEF:
 		case _C_ATOM:
 		case _C_VECTOR:
-			xamarin_assertion_message ("Unhandled type encoding: %s", type);
-			break;
+			error_message = "Unhandled type encoding";
+			goto invalid_type;
 		case _C_ARY_B: {
 			error_message = "Invalid array length in type encoding";
 			if (type [1] < '0' || type [1] > '9')
@@ -1280,19 +1280,20 @@ xamarin_objc_type_size (const char *type, GCHandle *exception_gchandle)
 		}
 		case _C_UNION_B: {
 			unsigned long size = 0;
+			error_message = "Unsupported union type";
 
 			do {
 				type++;
 
 				if (*type == 0)
-					xamarin_assertion_message ("Unsupported union type: %s", original_type);
+					goto invalid_type;
 			} while (*type != '=');
 
 			++type;
 
 			do {
 				if (*type == 0)
-					xamarin_assertion_message ("Unsupported union type: %s", original_type);
+					goto invalid_type;
 
 				unsigned long tsize = xamarin_objc_type_size (type, exception_gchandle);
 				if (*exception_gchandle != INVALID_GCHANDLE)
@@ -1307,19 +1308,20 @@ xamarin_objc_type_size (const char *type, GCHandle *exception_gchandle)
 		}
 		case _C_STRUCT_B: {
 			unsigned long size = 0;
+			error_message = "Unsupported struct type";
 
 			do {
 				type++;
 
 				if (*type == 0)
-					xamarin_assertion_message ("Unsupported struct type: %s", original_type);
+					goto invalid_type;
 			} while (*type != '=');
 
 			type++;
 
 			while (*type != _C_STRUCT_E) {
 				if (*type == 0)
-					xamarin_assertion_message ("Unsupported struct type: %s", original_type);
+					goto invalid_type;
 				unsigned long item_size = xamarin_objc_type_size (type, exception_gchandle);
 				if (*exception_gchandle != INVALID_GCHANDLE)
 					return 0;
@@ -1345,7 +1347,7 @@ xamarin_objc_type_size (const char *type, GCHandle *exception_gchandle)
 			return xamarin_objc_type_size (type + 1, exception_gchandle);
 	}
 	
-	xamarin_assertion_message ("Unsupported type encoding: %s", original_type);
+	error_message = "Unsupported type encoding";
 
 invalid_type:
 	;

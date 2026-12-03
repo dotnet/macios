@@ -26536,6 +26536,8 @@ namespace AVFoundation {
 		void Cancel ();
 	}
 
+	/// <summary>Represents the completion handler for making the data of a sample buffer generator batch ready.</summary>
+	/// <param name="error">The error if the data could not be made ready, otherwise <see langword="null" />.</param>
 	delegate void AVSampleBufferGeneratorBatchMakeReadyCallback ([NullAllowed] NSError error);
 
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]

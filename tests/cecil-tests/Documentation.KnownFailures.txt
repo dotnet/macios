@@ -47976,7 +47976,6 @@ T:AVFoundation.AVSampleBufferDisplayLayer
 T:AVFoundation.AVSampleBufferDisplayLayer_ProtectedContent
 T:AVFoundation.AVSampleBufferGenerator
 T:AVFoundation.AVSampleBufferGeneratorBatch
-T:AVFoundation.AVSampleBufferGeneratorBatchMakeReadyCallback
 T:AVFoundation.AVSampleBufferRenderSynchronizer
 T:AVFoundation.AVSampleBufferRequest
 T:AVFoundation.AVSampleBufferRequestDirection

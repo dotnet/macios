@@ -53,7 +53,7 @@ namespace Xamarin.Linker {
 		protected override string Name { get; } = "Removing User Resources";
 		protected override int ErrorCode { get; } = 2030;
 
-		static string [] GetPrefixes (ApplePlatform platform, string productName)
+		public string [] GetPrefixes (ApplePlatform platform)
 		{
 			switch (platform) {
 			case ApplePlatform.iOS:
@@ -63,8 +63,10 @@ namespace Xamarin.Linker {
 			case ApplePlatform.MacOSX:
 				return xammac_prefixes;
 			default:
-				throw ErrorHelper.CreateError (71, Errors.MX0071, platform, productName);
+				Report (ErrorHelper.CreateError (71, Errors.MX0071, platform, App.ProductName));
+				break;
 			}
+			return Array.Empty<string> ();
 		}
 
 #if ASSEMBLY_PREPARER
@@ -119,7 +121,7 @@ namespace Xamarin.Linker {
 					continue;
 
 				var name = resource.Name;
-				if (!IsMonoTouchResource (name, Platform, Simulator, App.ProductName) && !IsNativeLibrary (name, libraries))
+				if (!IsMonoTouchResource (name) && !IsNativeLibrary (name, libraries))
 					continue;
 
 				resources.RemoveAt (i--);
@@ -129,13 +131,13 @@ namespace Xamarin.Linker {
 			return found;
 		}
 
-		public static bool IsMonoTouchResource (string resourceName, ApplePlatform platform, bool simulator, string productName)
+		bool IsMonoTouchResource (string resourceName)
 		{
 			// Don't bother removing the resources if we're building for the simulator
-			if (simulator)
+			if (Simulator)
 				return false;
 
-			foreach (var prefix in GetPrefixes (platform, productName)) {
+			foreach (var prefix in GetPrefixes (Platform)) {
 				if (resourceName.StartsWith (prefix, StringComparison.OrdinalIgnoreCase))
 					return true;
 			}

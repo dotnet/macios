@@ -81,6 +81,18 @@ public class AssemblyPreparer : IDisposable {
 				}),
 				new LinkerConfiguration.SaveValue ((key, storage) => SaveAssemblies (key, storage, reproPath, Assemblies))
 			)},
+			{ "UnpackedResource", (
+				new LinkerConfiguration.LoadValue ((key, value) => {
+					var separator = value.IndexOf ('|');
+					if (separator < 0)
+						throw new InvalidOperationException ($"Invalid {key} value '{value}'.");
+					UnpackedResources.Add ((Uri.UnescapeDataString (value [..separator]), Uri.UnescapeDataString (value [(separator + 1)..])));
+				}),
+				new LinkerConfiguration.SaveValue ((key, storage) => {
+					foreach (var resource in UnpackedResources.OrderBy (v => v.AssemblyName).ThenBy (v => v.ResourceName))
+						storage.Add ($"{key}={Uri.EscapeDataString (resource.AssemblyName)}|{Uri.EscapeDataString (resource.ResourceName)}");
+				})
+			)},
 		};
 		return dict;
 	}

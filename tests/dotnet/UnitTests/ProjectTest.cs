@@ -600,7 +600,8 @@ namespace Xamarin.Tests {
 				.ToArray ();
 			Assert.That (bundleResources, Is.Not.Empty, "Embedded bundle resources");
 
-			var substitutionsPath = Path.Combine (GetObjDir (projectPath, platform, runtimeIdentifiers, "Release"), "nativeaot-resource-substitutions.xml");
+			var objDir = GetObjDir (projectPath, platform, runtimeIdentifiers, "Release");
+			var substitutionsPath = Path.Combine (objDir, "nativeaot-resource-substitutions.xml");
 			var substitutions = System.Xml.Linq.XDocument.Load (substitutionsPath);
 			var assemblySubstitutions = substitutions.Descendants ("assembly")
 				.Single (v => (string?) v.Attribute ("fullname") == "LibraryWithResources")
@@ -616,6 +617,16 @@ namespace Xamarin.Tests {
 			Assert.That (executable.AsSpan ().IndexOf (controlResource.GetResourceData ()), Is.GreaterThanOrEqualTo (0), "The referenced library's ordinary managed resource must remain embedded");
 			var imageResource = bundleResources.Single (v => v.Name.EndsWith ("library-image.png", StringComparison.OrdinalIgnoreCase));
 			Assert.That (executable.AsSpan ().IndexOf (imageResource.GetResourceData ()), Is.EqualTo (-1), "The executable must not embed the extracted image");
+
+			var unpackedResourcesCache = Path.Combine (objDir, "resourcestamps", "_UnpackedResources.items");
+			Assert.That (unpackedResourcesCache, Does.Exist, "Extracted resource cache");
+			File.Delete (unpackedResourcesCache);
+			var result = DotNet.AssertBuild (projectPath, properties);
+			AssertTargetExecuted (BinLog.GetAllTargets (result.BinLogPath), "_ExecutePrepareAssemblies", "Regenerated extraction cache");
+			Assert.That (unpackedResourcesCache, Does.Exist, "The extracted resource cache must be regenerated");
+
+			result = DotNet.AssertBuild (projectPath, properties);
+			AssertTargetNotExecuted (BinLog.GetAllTargets (result.BinLogPath), "_ExecutePrepareAssemblies", "Incremental preparation after cache regeneration");
 		}
 
 		[Test]

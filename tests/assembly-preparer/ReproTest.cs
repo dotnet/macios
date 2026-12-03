@@ -8,6 +8,7 @@ namespace AssemblyPreparerTests;
 
 public class ReproTest : BaseClass {
 	[TestCase (ApplePlatform.iOS)]
+	[TestCase (ApplePlatform.MacOSX)]
 	public void RoundTrip (ApplePlatform platform)
 	{
 		Configuration.IgnoreIfIgnoredPlatform (platform);
@@ -28,6 +29,7 @@ public class ReproTest : BaseClass {
 			AssertPrepareCode (platform, (preparer) => {
 				preparer.MakeReproPath = reproPath;
 				preparer.Registrar = RegistrarMode.Dynamic;
+				preparer.UnpackedResources.Add (("SomeLibrary", "__monotouch_item_BundleResource_image.png"));
 			}, code, out string _);
 		}
 

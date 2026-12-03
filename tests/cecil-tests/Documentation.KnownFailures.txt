@@ -47681,7 +47681,6 @@ T:AVFoundation.AVAssetDownloadOptions
 T:AVFoundation.AVAssetExportPresetApple
 T:AVFoundation.AVAssetExportSession
 T:AVFoundation.AVAssetExportSessionResumptionState
-T:AVFoundation.AVAssetImageGenerateAsynchronouslyForTimeCompletionHandler
 T:AVFoundation.AVAssetImageGenerator
 T:AVFoundation.AVAssetImageGeneratorCompletionHandler2
 T:AVFoundation.AVAssetLoadTrackCallback

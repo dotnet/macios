@@ -115,7 +115,8 @@
 			<_RemoteRunEnvironmentVariable Include="@(RuntimeEnvironmentVariable->'%(Identity)=%(Value)')" Condition="'%(RuntimeEnvironmentVariable.Value)' != ''" />
 			<_RemoteRunEnvironmentVariable Include="@(RuntimeEnvironmentVariable)" Condition="'%(RuntimeEnvironmentVariable.Value)' == ''" />
 			<_RemoteRunMlaunchArgument Include="@(MlaunchAdditionalArguments)" />
-			<_RemoteRunMlaunchArgument Include="$(MlaunchAdditionalArgumentsProperty)" Condition="'$(MlaunchAdditionalArgumentsProperty)' != ''" />
+			<!-- Unescape the list, so that callers that escape every property value (like Visual Studio) can pass several arguments. -->
+			<_RemoteRunMlaunchArgument Include="$([MSBuild]::Unescape('$(MlaunchAdditionalArgumentsProperty)'))" Condition="'$(MlaunchAdditionalArgumentsProperty)' != ''" />
 
 			<_RemoteRunInput Include="ServerAddress" Value="$(ServerAddress)" />
 			<_RemoteRunInput Include="ServerSshPort" Value="$(ServerSshPort)" />

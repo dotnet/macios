@@ -321,6 +321,10 @@ Reload) are forwarded to this machine, on devices also over the network.
 Set [`RemoteRunVerbose`](build-properties.md#remoterunverbose) to `true` to
 see what the proxy does.
 
+Arguments after `--` (`dotnet run -- <arguments>`) are passed to the app, and
+`MlaunchAdditionalArgumentsProperty` (a semicolon-separated list) adds
+arguments to the `mlaunch` command that launches the app on the Mac.
+
 Remote runs work from Windows, and from a Mac connecting to itself. Linux
 isn't supported yet, because apps can't be built on a remote Mac from Linux.
 

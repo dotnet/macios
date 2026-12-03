@@ -3001,17 +3001,22 @@ namespace AVFoundation {
 	/// <summary>The delegate for <see cref="AVFoundation.AVAudioSession.RequestRecordPermission(AVFoundation.AVPermissionGranted)" />.</summary>
 	delegate void AVPermissionGranted (bool granted);
 
+	/// <summary>Enumerates the reasons an audio session was interrupted.</summary>
 	[iOS (14, 5), TV (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Native]
 	public enum AVAudioSessionInterruptionReason : ulong {
+		/// <summary>The interruption was caused by another audio session.</summary>
 		Default = 0,
+		/// <summary>The app was suspended by the system. This reason is no longer reported.</summary>
 		[Deprecated (PlatformName.MacCatalyst, 16, 0, message: "Not reported anymore.")]
 		[Deprecated (PlatformName.iOS, 16, 0, message: "Not reported anymore.")]
 		[Deprecated (PlatformName.TvOS, 16, 0, message: "Not reported anymore.")]
 		[Deprecated (PlatformName.MacOSX, 11, 3, message: "Not reported anymore.")]
 		AppWasSuspended = 1,
+		/// <summary>The built-in microphone was muted.</summary>
 		BuiltInMicMuted = 2,
+		/// <summary>The audio route was disconnected.</summary>
 		// visionOS only // WasBackgrounded = 3,
 		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0), NoMac]
 		RouteDisconnected = 4,
@@ -4446,48 +4451,60 @@ namespace AVFoundation {
 		MultiRoute,
 	}
 
+	/// <summary>Enumerates the modes of an audio session, which customize it for a specific kind of app.</summary>
 	[NoMac] // Apple's documentation says the enum is available on macOS, but none of the individual values are, so just don't expose the enum on macOS.
 	enum AVAudioSessionMode {
+		/// <summary>The default mode.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAudioSessionModeDefault")]
 		Default,
 
+		/// <summary>Mode for voice over IP (VoIP) apps.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAudioSessionModeVoiceChat")]
 		VoiceChat,
 
+		/// <summary>Mode for apps that record video.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAudioSessionModeVideoRecording")]
 		VideoRecording,
 
+		/// <summary>Mode for apps that perform audio measurement, with minimal system-supplied signal processing.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAudioSessionModeMeasurement")]
 		Measurement,
 
+		/// <summary>Mode for game apps that have voice chat. Normally set by Game Kit.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAudioSessionModeGameChat")]
 		GameChat,
 
+		/// <summary>Mode for apps that play movies.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAudioSessionModeMoviePlayback")]
 		MoviePlayback,
 
+		/// <summary>Mode for video chat apps.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAudioSessionModeVideoChat")]
 		VideoChat,
 
+		/// <summary>Mode for apps that play spoken audio, such as podcasts or audiobooks.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAudioSessionModeSpokenAudio")]
 		SpokenAudio,
 
+		/// <summary>Mode for apps that play short voice prompts, such as navigation instructions.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAudioSessionModeVoicePrompt")]
 		VoicePrompt,
 
+		/// <summary>Mode for apps that play short form video.</summary>
 		[MacCatalyst (26, 0), NoTV, NoMac, iOS (26, 0)]
 		[Field ("AVAudioSessionModeShortFormVideo")]
 		ShortFormVideo,
 
+		/// <summary>Mode for apps that use two different audio routes at the same time.</summary>
 		[MacCatalyst (26, 2), NoTV, NoMac, iOS (26, 2)]
 		[Field ("AVAudioSessionModeDualRoute")]
 		DualRoute,
@@ -6539,11 +6556,14 @@ namespace AVFoundation {
 		NSString WeakDynamicRangePolicy { get; set; }
 	}
 
+	/// <summary>Enumerates how an image generator treats the dynamic range of the source video.</summary>
 	[TV (18, 0), MacCatalyst (18, 0), Mac (15, 0), iOS (18, 0)]
 	enum AVAssetImageGeneratorDynamicRangePolicy {
+		/// <summary>Always generate standard dynamic range (SDR) images.</summary>
 		[Field ("AVAssetImageGeneratorDynamicRangePolicyForceSDR")]
 		DynamicRangePolicyForceSdr,
 
+		/// <summary>Generate images with the same dynamic range as the source.</summary>
 		[Field ("AVAssetImageGeneratorDynamicRangePolicyMatchSource")]
 		DynamicRangePolicyMatchSource,
 	}
@@ -19659,17 +19679,23 @@ namespace AVFoundation {
 		bool AutomaticallyEnablesExposureSignals { get; set; }
 	}
 
+	/// <summary>Enumerates the focus modes of cinematic video.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum AVCaptureCinematicVideoFocusMode : long {
+		/// <summary>No focus mode is specified. Weak focus is used as the default.</summary>
 		None = 0,
+		/// <summary>The subject stays in focus until it exits the scene.</summary>
 		Strong = 1,
+		/// <summary>Focus is adjusted automatically, according to the prominence of the subjects in the scene.</summary>
 		Weak = 2,
 	}
 
+	/// <summary>Enumerates the statuses reported by scene monitoring.</summary>
 	[Flags]
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum AVCaptureSceneMonitoringStatus {
+		/// <summary>There isn't enough light in the scene.</summary>
 		[Field ("AVCaptureSceneMonitoringStatusNotEnoughLight")]
 		NotEnoughLight = 1,
 
@@ -20107,30 +20133,40 @@ namespace AVFoundation {
 		float DefaultLensAperture { get; }
 	}
 
+	/// <summary>Enumerates the results of camera lens smudge detection.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum AVCaptureCameraLensSmudgeDetectionStatus : long {
+		/// <summary>Smudge detection is disabled.</summary>
 		Disabled = 0,
+		/// <summary>The lens isn't smudged.</summary>
 		SmudgeNotDetected = 1,
+		/// <summary>The lens is smudged.</summary>
 		Smudged = 2,
+		/// <summary>The detection result hasn't settled yet, for example because of excessive camera movement.</summary>
 		Unknown = 3,
 	}
 
 	/// <summary>A delegate for the completion handler of <see cref="AVFoundation.AVCaptureStillImageOutput.CaptureStillImageAsynchronously(AVFoundation.AVCaptureConnection,AVFoundation.AVCaptureCompletionHandler)" />.</summary>
 	delegate void AVCaptureCompletionHandler (CMSampleBuffer imageDataSampleBuffer, [NullAllowed] NSError error);
 
+	/// <summary>Enumerates the reasons the playback rate of a player changed.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	enum AVPlayerRateDidChangeReason {
 
+		/// <summary>The app set the rate.</summary>
 		[Field ("AVPlayerRateDidChangeReasonSetRateCalled")]
 		SetRateCalled,
 
+		/// <summary>Setting the rate failed.</summary>
 		[Field ("AVPlayerRateDidChangeReasonSetRateFailed")]
 		SetRateFailed,
 
+		/// <summary>The audio session was interrupted.</summary>
 		[Field ("AVPlayerRateDidChangeReasonAudioSessionInterrupted")]
 		AudioSessionInterrupted,
 
+		/// <summary>The app moved to the background.</summary>
 		[Field ("AVPlayerRateDidChangeReasonAppBackgrounded")]
 		AppBackgrounded,
 
@@ -20146,15 +20182,19 @@ namespace AVFoundation {
 
 	}
 
+	/// <summary>Enumerates the dynamic ranges of video.</summary>
 	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 	enum AVVideoRange {
 
+		/// <summary>Standard dynamic range.</summary>
 		[Field ("AVVideoRangeSDR")]
 		Sdr,
 
+		/// <summary>High dynamic range using Hybrid Log-Gamma (HLG).</summary>
 		[Field ("AVVideoRangeHLG")]
 		Hlg,
 
+		/// <summary>High dynamic range using the Perceptual Quantizer (PQ).</summary>
 		[Field ("AVVideoRangePQ")]
 		PQ,
 	}
@@ -20169,24 +20209,30 @@ namespace AVFoundation {
 		NSString RateDidChangeOriginatingParticipant { get; }
 	}
 
+	/// <summary>Enumerates the reasons a player is waiting.</summary>
 	[MacCatalyst (14, 5)]
 	enum AVPlayerWaitingReason {
+		/// <summary>The player is waiting to minimize stalls.</summary>
 		[MacCatalyst (15, 0)]
 		[Field ("AVPlayerWaitingToMinimizeStallsReason")]
 		WaitingToMinimizeStalls,
 
+		/// <summary>The player is evaluating the buffering rate.</summary>
 		[MacCatalyst (15, 0)]
 		[Field ("AVPlayerWaitingWhileEvaluatingBufferingRateReason")]
 		WaitingWhileEvaluatingBufferingRate,
 
+		/// <summary>The player has no item to play.</summary>
 		[MacCatalyst (15, 0)]
 		[Field ("AVPlayerWaitingWithNoItemToPlayReason")]
 		WaitingWithNoItemToPlay,
 
+		/// <summary>The player is waiting during an interstitial event.</summary>
 		[iOS (14, 5), TV (14, 5), MacCatalyst (14, 5)]
 		[Field ("AVPlayerWaitingDuringInterstitialEventReason")]
 		WaitingDuringInterstitialEvent,
 
+		/// <summary>The player is waiting for coordinated playback.</summary>
 		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 		[Field ("AVPlayerWaitingForCoordinatedPlaybackReason")]
 		WaitingForCoordinatedPlayback,
@@ -21173,12 +21219,15 @@ namespace AVFoundation {
 		string InterstitialEventIdentifier { get; }
 	}
 
+	/// <summary>Enumerates the preferences for selecting a variant of an HLS stream.</summary>
 	[TV (14, 5), iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Flags]
 	[Native]
 	public enum AVVariantPreferences : ulong {
+		/// <summary>No preferences.</summary>
 		None = 0,
+		/// <summary>Prefer variants that scale to lossless audio.</summary>
 		ScalabilityToLosslessAudio = 1 << 0,
 	}
 
@@ -22219,14 +22268,19 @@ namespace AVFoundation {
 		string VideoFieldMode { get; set; }
 	}
 
+	/// <summary>Enumerates the playback restrictions of an interstitial event.</summary>
 	[iOS (14, 5), TV (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Flags]
 	[Native]
 	enum AVPlayerInterstitialEventRestrictions : ulong {
+		/// <summary>No restrictions.</summary>
 		None = 0,
+		/// <summary>Seeking in the primary content from before the event to after the event isn't allowed.</summary>
 		ConstrainsSeekingForwardInPrimaryContent = (1 << 0),
+		/// <summary>Advancing the current time in the interstitial item, either by seeking ahead or by playing faster than the preferred rate, isn't allowed.</summary>
 		RequiresPlaybackAtPreferredRateForAdvancement = (1 << 2),
+		/// <summary>The default restrictions. Same as <see cref="None"/>.</summary>
 		DefaultPolicy = None,
 	}
 
@@ -25130,17 +25184,23 @@ namespace AVFoundation {
 		bool ProvidesExpiredSessionReports { get; }
 	}
 
+	/// <summary>Enumerates the types of semantic segmentation matte.</summary>
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	enum AVSemanticSegmentationMatteType {
+		/// <summary>No matte.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
+		/// <summary>A matte for skin.</summary>
 		[Field ("AVSemanticSegmentationMatteTypeSkin")]
 		Skin,
+		/// <summary>A matte for hair.</summary>
 		[Field ("AVSemanticSegmentationMatteTypeHair")]
 		Hair,
+		/// <summary>A matte for teeth.</summary>
 		[Field ("AVSemanticSegmentationMatteTypeTeeth")]
 		Teeth,
+		/// <summary>A matte for glasses.</summary>
 		[Introduced (PlatformName.MacCatalyst, 14, 1)]
 		[iOS (14, 1)]
 		[TV (15, 0)]
@@ -25374,13 +25434,17 @@ namespace AVFoundation {
 		void LeaveArbitration ();
 	}
 
+	/// <summary>Enumerates who controls the Center Stage feature.</summary>
 	[TV (17, 0)]
 	[iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Native]
 	public enum AVCaptureCenterStageControlMode : long {
+		/// <summary>The user controls Center Stage.</summary>
 		User = 0,
+		/// <summary>The app controls Center Stage.</summary>
 		App = 1,
+		/// <summary>The user and the app share control of Center Stage.</summary>
 		Cooperative = 2,
 	}
 
@@ -26193,8 +26257,10 @@ namespace AVFoundation {
 		AVCaption GetConformedCaption (AVCaption caption, [NullAllowed] out NSError outError);
 	}
 
+	/// <summary>Enumerates the types of warnings a caption conversion can produce.</summary>
 	[NoTV, iOS (18, 0), MacCatalyst (15, 0)]
 	enum AVCaptionConversionWarningType {
+		/// <summary>The conversion produced more media data than the target format allows.</summary>
 		[Field ("AVCaptionConversionWarningTypeExcessMediaData")]
 		ExcessMediaData,
 	}
@@ -26254,8 +26320,10 @@ namespace AVFoundation {
 		CMTime DurationOffset { get; }
 	}
 
+	/// <summary>Enumerates the types of adjustments a caption conversion can make.</summary>
 	[iOS (18, 0), MacCatalyst (15, 0), NoTV]
 	enum AVCaptionConversionAdjustmentType {
+		/// <summary>The time range of a caption was adjusted.</summary>
 		[Field ("AVCaptionConversionAdjustmentTypeTimeRange")]
 		TimeRange,
 	}
@@ -26268,27 +26336,39 @@ namespace AVFoundation {
 		string AdjustmentType { get; }
 	}
 
+	/// <summary>Enumerates the modes for injecting audio into the microphone stream.</summary>
 	[iOS (18, 2), TV (18, 2), Mac (15, 2), MacCatalyst (18, 2)]
 	[Native]
 	enum AVAudioSessionMicrophoneInjectionMode : long {
+		/// <summary>Microphone injection isn't preferred. This is the default.</summary>
 		None = 0,
+		/// <summary>Spoken audio is injected into the microphone stream.</summary>
 		SpokenAudio = 1,
 	}
 
+	/// <summary>Enumerates the permission states for recording audio.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum AVAudioApplicationRecordPermission : long {
+		/// <summary>The user hasn't been asked for permission yet.</summary>
 		Undetermined = ('u' << 24) + ('n' << 16) + ('d' << 8) + 't', // 'undt'
+		/// <summary>The user denied permission to record.</summary>
 		Denied = ('d' << 24) + ('e' << 16) + ('n' << 8) + 'y', // 'deny'
+		/// <summary>The user granted permission to record.</summary>
 		Granted = ('g' << 24) + ('r' << 16) + ('n' << 8) + 't', // 'grnt'
 	}
 
+	/// <summary>Enumerates the permission states for injecting audio into the microphone stream.</summary>
 	[iOS (18, 2), TV (18, 2), Mac (15, 2), MacCatalyst (18, 2)]
 	[Native]
 	public enum AVAudioApplicationMicrophoneInjectionPermission : long {
+		/// <summary>The microphone injection service is disabled.</summary>
 		ServiceDisabled = ('s' << 24) + ('r' << 16) + ('d' << 8) + 's', // 'srds'
+		/// <summary>The user hasn't been asked for permission yet.</summary>
 		Undetermined = ('u' << 24) + ('n' << 16) + ('d' << 8) + 't', // 'undt'
+		/// <summary>The user denied permission.</summary>
 		Denied = ('d' << 24) + ('e' << 16) + ('n' << 8) + 'y', // 'deny'
+		/// <summary>The user granted permission.</summary>
 		Granted = ('g' << 24) + ('r' << 16) + ('n' << 8) + 't', // 'grnt'
 	}
 
@@ -27752,48 +27832,65 @@ namespace AVFoundation {
 
 	interface IAVMetricEventStreamSubscriber { }
 
+	/// <summary>Enumerates the types of segments of a player item.</summary>
 	[MacCatalyst (18, 0), TV (18, 0), Mac (15, 0), iOS (18, 0)]
 	[Native]
 	public enum AVPlayerItemSegmentType : long {
+		/// <summary>A segment of the primary content.</summary>
 		Primary = 0,
+		/// <summary>A segment of interstitial content.</summary>
 		Interstitial = 1,
 	}
 
+	/// <summary>Enumerates the multichannel audio modes of a capture device.</summary>
 	[TV (18, 0), MacCatalyst (18, 0), Mac (15, 0), iOS (18, 0)]
 	[Native]
 	public enum AVCaptureMultichannelAudioMode : long {
+		/// <summary>Capture mono audio.</summary>
 		None = 0,
+		/// <summary>Capture stereo audio.</summary>
 		Stereo = 1,
+		/// <summary>Capture first-order ambisonics audio.</summary>
 		FirstOrderAmbisonics = 2,
 	}
 
+	/// <summary>Enumerates the reasons a timeline snapshot is out of sync with the integrated timeline.</summary>
 	[MacCatalyst (18, 0), TV (18, 0), Mac (15, 0), iOS (18, 0)]
 	enum AVPlayerIntegratedTimelineSnapshotsOutOfSyncReason {
+		/// <summary>The segments of the timeline changed.</summary>
 		[Field ("AVPlayerIntegratedTimelineSnapshotsOutOfSyncReasonSegmentsChanged")]
 		SegmentsChanged,
 
+		/// <summary>The current segment changed.</summary>
 		[Field ("AVPlayerIntegratedTimelineSnapshotsOutOfSyncReasonCurrentSegmentChanged")]
 		CurrentSegmentChanged,
 
+		/// <summary>The loaded time ranges changed.</summary>
 		[Field ("AVPlayerIntegratedTimelineSnapshotsOutOfSyncReasonLoadedTimeRangesChanged")]
 		LoadedTimeRangesChanged,
 	}
 
+	/// <summary>Enumerates the reasons spatial capture may be uncomfortable to view.</summary>
 	[MacCatalyst (18, 0), TV (18, 0), Mac (15, 0), iOS (18, 0)]
 	enum AVSpatialCaptureDiscomfortReason {
+		/// <summary>There isn't enough light in the scene.</summary>
 		[Field ("AVSpatialCaptureDiscomfortReasonNotEnoughLight")]
 		NotEnoughLight,
 
+		/// <summary>The subject is too close to the camera.</summary>
 		[Field ("AVSpatialCaptureDiscomfortReasonSubjectTooClose")]
 		SubjectTooClose,
 	}
 
+	/// <summary>Enumerates how per-frame HDR display metadata is handled by a video composition.</summary>
 	[MacCatalyst (17, 0), NoTV, iOS (17, 0)]
 	[NativeName ("AVVideoCompositionPerFrameHDRDisplayMetadataPolicy")]
 	enum AVVideoCompositionPerFrameHdrDisplayMetadataPolicy {
+		/// <summary>Pass through the metadata from the source.</summary>
 		[Field ("AVVideoCompositionPerFrameHDRDisplayMetadataPolicyPropagate")]
 		Propagate,
 
+		/// <summary>Generate the metadata.</summary>
 		[Field ("AVVideoCompositionPerFrameHDRDisplayMetadataPolicyGenerate")]
 		Generate,
 	}

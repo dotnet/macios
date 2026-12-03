@@ -1124,7 +1124,8 @@ namespace Xamarin.Tests {
 			DotNet.AssertBuild (project_path, properties);
 			var generatedSwift = Directory.GetFiles (Path.Combine (Path.GetDirectoryName (project_path)!, "obj"), "fskit-extension.swift", SearchOption.AllDirectories);
 			Assert.That (generatedSwift, Has.Length.EqualTo (1), "Generated Swift code");
-			Assert.That (File.ReadAllText (generatedSwift [0]), Does.Contain ($"FSKitExtensionProject_{expectedClass}()"), "File system class");
+			// Depending on the registrar the class is either referenced directly, or looked up by name at runtime.
+			Assert.That (File.ReadAllText (generatedSwift [0]), Does.Contain ($"FSKitExtensionProject_{expectedClass}()").Or.Contain ($"NSClassFromString(\"FSKitExtensionProject_{expectedClass}\")"), "File system class");
 		}
 
 		[Test]

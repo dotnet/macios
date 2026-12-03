@@ -112,6 +112,43 @@ public partial class Generator : IMemberGatherer {
 
 	public bool BindThirdPartyLibrary { get { return BindingTouch.BindThirdPartyLibrary; } }
 	public bool InlineSelectors;
+
+	/// <summary>
+	/// Generate code for the C# compiler's 'updated-memory-safety-rules' feature.
+	/// Under those rules the 'unsafe' modifier has no effect on types and delegates,
+	/// and on members it no longer creates an unsafe context for the body (instead it
+	/// requires callers to be in an unsafe context). Generated members only need an
+	/// unsafe context to implement the binding (calling 'unsafe extern' P/Invokes,
+	/// creating blocks, taking pointers), which is not an obligation of the caller, so
+	/// in this mode the bodies are wrapped in 'unsafe { }' blocks instead.
+	/// </summary>
+	public bool UpdatedMemorySafetyRules;
+
+	// The 'unsafe ' modifier for types, delegates and members that only need an unsafe context for their implementation.
+	internal string UnsafeModifier => UpdatedMemorySafetyRules ? string.Empty : "unsafe ";
+
+	// Opens an unsafe context for a body that was declared without the 'unsafe' modifier (see UnsafeModifier).
+	void PrintUnsafeContextStart ()
+	{
+		if (!UpdatedMemorySafetyRules)
+			return;
+		print ("unsafe {");
+		indent++;
+	}
+
+	// Wraps a single generated statement in an unsafe context (see UnsafeModifier).
+	string InUnsafeContext (string statement)
+	{
+		return UpdatedMemorySafetyRules ? $"unsafe {{ {statement} }}" : statement;
+	}
+
+	void PrintUnsafeContextEnd ()
+	{
+		if (!UpdatedMemorySafetyRules)
+			return;
+		indent--;
+		print ("}");
+	}
 	public string BaseDir { get { return basedir; } set { basedir = value; } }
 	string basedir;
 	HashSet<string> generated_files = new HashSet<string> ();
@@ -1335,14 +1372,14 @@ public partial class Generator : IMemberGatherer {
 			print (m, "\t\tstatic internal System.Reflection.Assembly this_assembly = typeof (Messaging).Assembly;\n");
 			// IntPtr_objc_msgSend[Super]: for init
 			print (m, "\t\t[DllImport (LIBOBJC_DYLIB, EntryPoint=\"objc_msgSend\")]");
-			print (m, "\t\tpublic extern static IntPtr IntPtr_objc_msgSend (IntPtr receiever, IntPtr selector);");
+			print (m, "\t\tpublic unsafe extern static IntPtr IntPtr_objc_msgSend (IntPtr receiever, IntPtr selector);");
 			send_methods ["IntPtr_objc_msgSend"] = "IntPtr_objc_msgSend";
 			print (m, "\t\t[DllImport (LIBOBJC_DYLIB, EntryPoint=\"objc_msgSendSuper\")]");
 			print (m, "\t\tpublic unsafe extern static IntPtr IntPtr_objc_msgSendSuper (ObjCSuper* receiever, IntPtr selector);");
 			send_methods ["IntPtr_objc_msgSendSuper"] = "IntPtr_objc_msgSendSuper";
 			// IntPtr_objc_msgSendSuper_IntPtr: for initWithCoder:
 			print (m, "\t\t[DllImport (LIBOBJC_DYLIB, EntryPoint=\"objc_msgSend\")]");
-			print (m, "\t\tpublic extern static IntPtr IntPtr_objc_msgSend_IntPtr (IntPtr receiever, IntPtr selector, IntPtr arg1);");
+			print (m, "\t\tpublic unsafe extern static IntPtr IntPtr_objc_msgSend_IntPtr (IntPtr receiever, IntPtr selector, IntPtr arg1);");
 			send_methods ["IntPtr_objc_msgSend_IntPtr"] = "IntPtr_objc_msgSend_IntPtr";
 			print (m, "\t\t[DllImport (LIBOBJC_DYLIB, EntryPoint=\"objc_msgSendSuper\")]");
 			print (m, "\t\tpublic unsafe extern static IntPtr IntPtr_objc_msgSendSuper_IntPtr (ObjCSuper* receiever, IntPtr selector, IntPtr arg1);");
@@ -1620,15 +1657,16 @@ public partial class Generator : IMemberGatherer {
 			PrintExperimentalAttribute (ti.Type);
 			print ("[UnmanagedFunctionPointerAttribute (CallingConvention.Cdecl)]");
 			print ("[UserDelegateType (typeof ({0}))]", ti.UserDelegate);
-			print ("unsafe internal delegate {0} {1} ({2});", ti.ReturnType, ti.DelegateName, ti.Parameters);
+			print ("{3}internal delegate {0} {1} ({2});", ti.ReturnType, ti.DelegateName, ti.Parameters, UnsafeModifier);
 			print ("");
 			print ("//\n// This class bridges native block invocations that call into C#\n//");
 			PrintExperimentalAttribute (ti.Type);
 			print ("static internal class {0} {{", ti.StaticName); indent++;
 			print ("[UnmanagedCallersOnly]");
 			print ("[UserDelegateType (typeof ({0}))]", ti.UserDelegate);
-			print ("internal static unsafe {0} Invoke ({1}) {{", ti.ReturnType, ti.Parameters);
+			print ("internal static {2}{0} Invoke ({1}) {{", ti.ReturnType, ti.Parameters, UnsafeModifier);
 			indent++;
+			PrintUnsafeContextStart ();
 			print ("var del = BlockLiteral.GetTarget<{0}> (block);", ti.UserDelegate);
 			bool is_void = ti.ReturnType == "void";
 			// FIXME: right now we only support 'null' when the delegate does not return a value
@@ -1661,10 +1699,11 @@ public partial class Generator : IMemberGatherer {
 					print (ti.PostConvert);
 				print (ti.ReturnFormat, "retval");
 			}
+			PrintUnsafeContextEnd ();
 			indent--;
 			print ("}");
 			print ("");
-			print ("internal static unsafe BlockLiteral CreateNullableBlock ({0}? callback)", ti.UserDelegate);
+			print ("internal static {1}BlockLiteral CreateNullableBlock ({0}? callback)", ti.UserDelegate, UnsafeModifier);
 			print ("{");
 			indent++;
 			print ("if (callback is null)");
@@ -1676,11 +1715,13 @@ public partial class Generator : IMemberGatherer {
 			print ("}");
 			print ("");
 			print ("[BindingImpl (BindingImplOptions.GeneratedCode | BindingImplOptions.Optimizable)]");
-			print ("internal static unsafe BlockLiteral CreateBlock ({0} callback)", ti.UserDelegate);
+			print ("internal static {1}BlockLiteral CreateBlock ({0} callback)", ti.UserDelegate, UnsafeModifier);
 			print ("{");
 			indent++;
+			PrintUnsafeContextStart ();
 			print ("delegate* unmanaged<{0}> trampoline = &Invoke;", ti.FunctionPointerSignature);
 			print ("return new BlockLiteral (trampoline, callback, typeof ({0}), nameof (Invoke));", ti.StaticName);
+			PrintUnsafeContextEnd ();
 			indent--;
 			print ("}");
 			indent--;
@@ -1696,9 +1737,12 @@ public partial class Generator : IMemberGatherer {
 			print ("{0} invoker;", ti.DelegateName);
 			print ("");
 			print_generated_code ();
+			// This constructor dereferences the block pointer, so callers must pass a valid block: keep it 'unsafe' in all modes.
 			print ("public unsafe {0} (BlockLiteral *block) : base (block)", ti.NativeInvokerName);
 			print ("{"); indent++;
+			PrintUnsafeContextStart ();
 			print ("invoker = block->GetDelegateForBlock<{0}> ();", ti.DelegateName);
+			PrintUnsafeContextEnd ();
 			indent--; print ("}");
 			print ("");
 			print ("[DynamicDependency (nameof (Create))]");
@@ -1708,18 +1752,21 @@ public partial class Generator : IMemberGatherer {
 			print ("}");
 			print ("");
 			print_generated_code ();
-			print ("public unsafe static {0}? Create (IntPtr block)\n{{", ti.UserDelegate); indent++;
+			print ("public {1}static {0}? Create (IntPtr block)\n{{", ti.UserDelegate, UnsafeModifier); indent++;
+			PrintUnsafeContextStart ();
 			print ("if (block == IntPtr.Zero)"); indent++;
 			print ("return null;"); indent--;
 			print ($"var del = ({ti.UserDelegate}?) GetExistingManagedDelegate (block);");
 			print ($"return del ?? new {ti.NativeInvokerName} ((BlockLiteral *) block).Invoke;");
+			PrintUnsafeContextEnd ();
 			indent--; print ("}");
 			print ("");
 			var string_pars = new StringBuilder ();
 			MakeSignatureFromParameterInfo (false, string_pars, mi, declaringType: null, parameters: parameters);
 			print_generated_code ();
-			print ("unsafe {0} Invoke ({1})", TypeManager.FormatType (null, mi.ReturnType), string_pars.ToString ());
+			print ("{2}{0} Invoke ({1})", TypeManager.FormatType (null, mi.ReturnType), string_pars.ToString (), UnsafeModifier);
 			print ("{"); indent++;
+			PrintUnsafeContextStart ();
 			string? cast_a = "", cast_b = "";
 			bool use_temp_return;
 
@@ -1765,6 +1812,7 @@ public partial class Generator : IMemberGatherer {
 			}
 			if (post_return?.Length > 0)
 				print (sw, post_return.ToString ());
+			PrintUnsafeContextEnd ();
 			indent--; print ("}");
 			indent--;
 			print ("}} /* class {0} */", ti.NativeInvokerName);
@@ -3616,6 +3664,7 @@ public partial class Generator : IMemberGatherer {
 		}
 
 		indent++;
+		PrintUnsafeContextStart ();
 		// if the namespace/type needs it and if the member is NOT marked as safe (don't check)
 		// if the namespace/type does NOT need it and if the member is marked as NOT safe (do check)
 		if (type_needs_thread_checks ? (minfo.threadCheck != ThreadCheck.Off) : (minfo.threadCheck == ThreadCheck.On))
@@ -3835,6 +3884,7 @@ public partial class Generator : IMemberGatherer {
 			WriteMarkDirtyIfDerived (sw, mi.DeclaringType!);
 		if (post_return?.Length > 0)
 			print (post_return.ToString ());
+		PrintUnsafeContextEnd ();
 		indent--;
 	}
 
@@ -4963,7 +5013,7 @@ public partial class Generator : IMemberGatherer {
 					print ("[MonoNativeFunctionWrapper]\n");
 
 				var accessibility = mi.DeclaringType.IsInternal (this) ? "internal" : "public";
-				var isUnsafe = mi.GetParameters ().Any ((v => v.ParameterType.IsPointer)) || mi.ReturnType.IsPointer;
+				var isUnsafe = !UpdatedMemorySafetyRules && (mi.GetParameters ().Any ((v => v.ParameterType.IsPointer)) || mi.ReturnType.IsPointer);
 				print ("{3}{4} delegate {0} {1} ({2});",
 					   TypeManager.RenderType (mi.ReturnType, mi.ReturnTypeCustomAttributes),
 					   shortName,
@@ -5378,7 +5428,7 @@ public partial class Generator : IMemberGatherer {
 				print ($"/// </remarks>");
 			}
 			PrintAttributes (type, preserve: true, advice: true);
-			print ("{1} unsafe static partial class {0}_Extensions {{", TypeName, class_visibility);
+			print ("{1} {2}static partial class {0}_Extensions {{", TypeName, class_visibility, UnsafeModifier);
 			indent++;
 			foreach (var mi in extensionMethods)
 				GenerateMethod (type, mi, false, null, false, false, true);
@@ -5421,7 +5471,7 @@ public partial class Generator : IMemberGatherer {
 
 		PrintPreserveAttribute (type);
 		PrintExperimentalAttribute (type);
-		print ("internal unsafe sealed class {0}Wrapper : BaseWrapper, I{0} {{", TypeName);
+		print ("internal {1}sealed class {0}Wrapper : BaseWrapper, I{0} {{", TypeName, UnsafeModifier);
 		indent++;
 		// ctor (IntPtr, bool)
 		PrintExperimentalAttribute (type);
@@ -6265,12 +6315,13 @@ public partial class Generator : IMemberGatherer {
 					where_list += " ";
 			}
 
-			print ("{0} unsafe {1}partial class {2} {3} {4}{{",
+			print ("{0} {5}{1}partial class {2} {3} {4}{{",
 				   class_visibility,
 				   class_mod,
 				   class_name,
 				   implements_list.Count == 0 ? string.Empty : ": " + string.Join (", ", implements_list),
-				   where_list);
+				   where_list,
+				   UnsafeModifier);
 
 			indent++;
 
@@ -6383,7 +6434,7 @@ public partial class Generator : IMemberGatherer {
 							}
 							var indentation = 3;
 							WriteIsDirectBindingCondition (sw, ref indentation, is_direct_binding, is_direct_binding_value,
-														   () => string.Format ("InitializeHandle (global::{1}.IntPtr_objc_msgSend (this.Handle, global::ObjCRuntime.{0}), \"init\");", initSelector, NamespaceCache.Messaging),
+														   () => InUnsafeContext (string.Format ("InitializeHandle (global::{1}.IntPtr_objc_msgSend (this.Handle, global::ObjCRuntime.{0}), \"init\");", initSelector, NamespaceCache.Messaging)),
 														   () => string.Format ("unsafe {{\nvar __objc_super__ = new global::ObjCRuntime.ObjCSuper (this);\nInitializeHandle (global::{1}.IntPtr_objc_msgSendSuper (&__objc_super__, global::ObjCRuntime.{0}), \"init\");\nGC.KeepAlive (this);\n}}", initSelector, NamespaceCache.Messaging));
 
 							WriteMarkDirtyIfDerived (sw, type);
@@ -6416,7 +6467,7 @@ public partial class Generator : IMemberGatherer {
 								}
 								var indentation = 3;
 								WriteIsDirectBindingCondition (sw, ref indentation, is_direct_binding, is_direct_binding_value,
-															   () => string.Format ("InitializeHandle (global::{1}.IntPtr_objc_msgSend_IntPtr (this.Handle, {0}, coder.Handle), \"initWithCoder:\");", initWithCoderSelector, NamespaceCache.Messaging),
+															   () => InUnsafeContext (string.Format ("InitializeHandle (global::{1}.IntPtr_objc_msgSend_IntPtr (this.Handle, {0}, coder.Handle), \"initWithCoder:\");", initWithCoderSelector, NamespaceCache.Messaging)),
 															   () => string.Format ("unsafe {{\nvar __objc_super__ = new global::ObjCRuntime.ObjCSuper (this);\nInitializeHandle (global::{1}.IntPtr_objc_msgSendSuper_IntPtr (&__objc_super__, {0}, coder.Handle), \"initWithCoder:\");\nGC.KeepAlive (this);\n}}", initWithCoderSelector, NamespaceCache.Messaging));
 								WriteMarkDirtyIfDerived (sw, type);
 								sw.WriteLine ("\t\t\tGC.KeepAlive (coder);");

@@ -172,6 +172,7 @@ public class BindingTouch : IDisposable, IToolLog {
 					v => config.InlineSelectors = string.Equals ("true", v, StringComparison.OrdinalIgnoreCase) || string.IsNullOrEmpty (v)
 				},
 				{ "process-enums", "Process enums as bindings, not external, types.", v => config.ProcessEnums = true },
+				{ "updated-memory-safety-rules", "Generate code that compiles with the C# compiler's 'updated-memory-safety-rules' feature enabled.", v => config.UpdatedMemorySafetyRules = true },
 				{ "link-with=,", "Link with a native library {0:FILE} to the binding, embedded as a resource named {1:ID}",
 					(path, id) => {
 						if (path is null || path.Length == 0)
@@ -366,6 +367,7 @@ public class BindingTouch : IDisposable, IToolLog {
 			var g = new Generator (this, api, config.IsPublicMode, config.IsExternal, config.IsDebug) {
 				BaseDir = config.BindingFilesOutputDirectory ?? config.TemporaryFileDirectory!,
 				InlineSelectors = config.InlineSelectors ?? (CurrentPlatform != PlatformName.MacOSX),
+				UpdatedMemorySafetyRules = config.UpdatedMemorySafetyRules,
 			};
 
 			g.Go ();

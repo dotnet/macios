@@ -2150,6 +2150,26 @@ namespace Test {
 		}
 
 		[Test]
+		[TestCase (Profile.iOS, false)]
+		[TestCase (Profile.iOS, true)]
+		[TestCase (Profile.MacCatalyst, true)]
+		public void UpdatedMemorySafetyRules (Profile profile, bool updatedMemorySafetyRules)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
+			var bgen = BuildFile (profile, (tool) => {
+				tool.ProcessEnums = true;
+				tool.UpdatedMemorySafetyRules = updatedMemorySafetyRules;
+			}, "updated-memory-safety-rules.cs");
+
+			var generatedSources = string.Join ("\n", Directory.GetFiles (bgen.TmpDirectory!, "*.g.cs", SearchOption.AllDirectories).Select (File.ReadAllText));
+			Assert.That (generatedSources, Does.Contain ("public unsafe extern static IntPtr IntPtr_objc_msgSend ("), "Classified extern declaration");
+			if (updatedMemorySafetyRules) {
+				Assert.That (generatedSources, Does.Not.Match (@"\bunsafe\s+(?:[a-z]+\s+)*(?:class|struct|interface|delegate)\b"), "No unsafe types or delegates");
+				Assert.That (generatedSources, Does.Contain ("unsafe {"), "Unsafe contexts");
+			}
+		}
+
+		[Test]
 		[TestCase (Profile.MacCatalyst)]
 		public void ProtocolWithBaseTypeButNoModel (Profile profile)
 		{

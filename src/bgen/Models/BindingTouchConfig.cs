@@ -17,6 +17,7 @@ public class BindingTouchConfig {
 	public List<string> LinkWith = new ();
 	public string? GeneratedFileList = null;
 	public bool ProcessEnums = false;
+	public bool UpdatedMemorySafetyRules = false;
 	public string? TargetFramework = null;
 	public string? Baselibdll = null;
 	public string? Attributedll = null;

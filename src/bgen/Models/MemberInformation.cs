@@ -256,7 +256,7 @@ public class MemberInformation {
 	{
 		string mods = "";
 
-		mods += is_unsafe ? "unsafe " : null;
+		mods += is_unsafe && !Generator.UpdatedMemorySafetyRules ? "unsafe " : null;
 		mods += is_new ? "new " : "";
 
 		if (is_sealed) {

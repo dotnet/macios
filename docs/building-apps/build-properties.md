@@ -150,6 +150,15 @@ The default behavior is to use the `bgen` tool shipped with our workload.
 
 The directory to where the `bgen` ([BGenToolExe](#bgentoolexe)) is located.
 
+## BGenUpdatedMemorySafetyRules
+
+Whether the `bgen` tool (the binding generator) generates code that compiles
+with the C# compiler's updated memory-safety rules (the
+`updated-memory-safety-rules` compiler feature).
+
+The default behavior is `true` when the `Features` property contains
+`updated-memory-safety-rules`, and `false` otherwise.
+
 The default behavior is to use the `bgen` tool shipped with our workload.
 
 ## BuildIpa

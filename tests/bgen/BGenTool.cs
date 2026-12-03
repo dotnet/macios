@@ -20,6 +20,7 @@ namespace Xamarin.Tests {
 		public Profile Profile;
 		public bool InProcess = true; // if executed using an in-process bgen. Ignored if using the classic bgen (for XM/Classic), in which case we'll always use the out-of-process bgen.
 		public bool ProcessEnums;
+		public bool UpdatedMemorySafetyRules;
 
 		public List<string> ApiDefinitions = new List<string> ();
 		public List<string> Sources = new List<string> ();
@@ -134,6 +135,9 @@ namespace Xamarin.Tests {
 
 			if (ProcessEnums)
 				sb.Add ("--process-enums");
+
+			if (UpdatedMemorySafetyRules)
+				sb.Add ("--updated-memory-safety-rules");
 
 			if (WarnAsError is not null) {
 				var arg = "--warnaserror";
@@ -292,6 +296,11 @@ namespace Xamarin.Tests {
 			if (Defines is not null) {
 				foreach (var define in Defines)
 					arguments.Add ($"/define:{define}");
+			}
+
+			if (UpdatedMemorySafetyRules && !apiDefinitions) {
+				arguments.Add ("/langversion:preview");
+				arguments.Add ("/features:updated-memory-safety-rules");
 			}
 
 			if (apiDefinitions) {

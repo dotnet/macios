@@ -280,7 +280,7 @@ public partial class Generator {
 				// libPath could have a custom path i.e. CoreImage which in macOS is inside Quartz
 				// library_name contains the Framework constant name the Field is inside of, used as fallback.
 				print ("[Field (\"{0}\", \"{1}\")]", fa.SymbolName, libPath ?? libname);
-				print ("internal unsafe static {1} {0} {{", fa.SymbolName, isBackingFieldValueType ? backingFieldTypeName : "IntPtr");
+				print ("internal {2}static {1} {0} {{", fa.SymbolName, isBackingFieldValueType ? backingFieldTypeName : "IntPtr", UnsafeModifier);
 				indent++;
 				print ("get {");
 				indent++;
@@ -290,10 +290,12 @@ public partial class Generator {
 					print ($"return values [{n}]!.Value;"); // The ! is required due to https://github.com/dotnet/roslyn/issues/79004.
 					n++;
 				} else {
+					PrintUnsafeContextStart ();
 					print ("fixed (IntPtr *storage = &values [{0}])", n++);
 					indent++;
 					print ("return Dlfcn.CachePointer (Libraries.{0}.Handle, \"{1}\", storage);", libname, fa.SymbolName);
 					indent--;
+					PrintUnsafeContextEnd ();
 				}
 				indent--;
 				print ("}");
@@ -306,7 +308,7 @@ public partial class Generator {
 				print ($"/// <summary>Retrieves the <see cref=\"global::{backingFieldType.FullName}\" /> constant that describes <paramref name=\"self\" />.</summary>");
 				print ($"/// <param name=\"self\">The instance on which this method operates.</param>");
 			}
-			print ("public static {2}{1}? {3} (this {0} self)", type.Name, backingFieldTypeName, isBackingFieldValueType ? "unsafe " : string.Empty, getConstantMethodName);
+			print ("public static {2}{1}? {3} (this {0} self)", type.Name, backingFieldTypeName, isBackingFieldValueType ? UnsafeModifier : string.Empty, getConstantMethodName);
 			print ("{");
 			indent++;
 			if (!isBackingFieldValueType) {
@@ -348,7 +350,7 @@ public partial class Generator {
 				print ($"/// <summary>Retrieves the <see cref=\"global::{type.FullName}\" /> value named by <paramref name=\"constant\" />.</summary>");
 				print ($"/// <param name=\"constant\">The name of the constant to retrieve.</param>");
 			}
-			print ("public static {3}{0} GetValue ({2}{1} constant)", type.Name, nullable ? "?" : "", backingFieldTypeName, isBackingFieldValueType ? "unsafe " : string.Empty);
+			print ("public static {3}{0} GetValue ({2}{1} constant)", type.Name, nullable ? "?" : "", backingFieldTypeName, isBackingFieldValueType ? UnsafeModifier : string.Empty);
 			print ("{");
 			indent++;
 			if (!(isBackingFieldValueType && !nullable)) {

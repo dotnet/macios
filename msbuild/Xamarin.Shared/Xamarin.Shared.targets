@@ -2092,6 +2092,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<BGenEmitDebugInformation Condition="'$(BGenEmitDebugInformation)' == ''">false</BGenEmitDebugInformation>
 
 			<BGenExtraArgs Condition="'$(BGenExtraArgs)' == ''">$(BTouchExtraArgs)</BGenExtraArgs>
+
+			<!-- Generate code that compiles with the C# compiler's updated memory safety rules if the project opted into them. -->
+			<BGenUpdatedMemorySafetyRules Condition="'$(BGenUpdatedMemorySafetyRules)' == '' And $([System.String]::Copy(';$(Features);').Replace(',', ';').Replace(' ', '').Contains(';updated-memory-safety-rules;'))">true</BGenUpdatedMemorySafetyRules>
 		</PropertyGroup>
 
 		<ItemGroup>
@@ -2131,6 +2134,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			OutputAssembly="$(OutputAssembly)"
 			ProcessEnums="$(ProcessEnums)"
 			ProjectDir="$(MSBuildProjectDirectory)"
+			UpdatedMemorySafetyRules="$(BGenUpdatedMemorySafetyRules)"
 			References="@(ReferencePath);@(BGenReferencePath)"
 			ResponseFilePath="$(DeviceSpecificIntermediateOutputPath)response-file.rsp"
 			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"

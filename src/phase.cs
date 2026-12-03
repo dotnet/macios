@@ -523,7 +523,7 @@ namespace Phase {
 
 		/// <summary>Changes the parameter to the specified value over a duration.</summary>
 		/// <param name="value">The value.</param>
-		/// <param name="duration">The duration, in seconds.</param>
+		/// <param name="duration">The duration, in the engine's configured time units. These are seconds when <see cref="PhaseEngine.UnitsPerSecond" /> is 1 (the default).</param>
 		[Export ("fadeToValue:duration:")]
 		void Fade (double value, double duration);
 	}

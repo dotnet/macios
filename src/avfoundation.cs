@@ -23874,14 +23874,14 @@ namespace AVFoundation {
 		[Export ("dataWithSMPTEResolution:error:")]
 		NSData GetData (nint smpteResolution, out NSError outError);
 
-		/// <summary>Converts a position or duration in beats to seconds.</summary>
-		/// <param name="beats">The position or duration, in beats.</param>
-		/// <returns>The corresponding time, in seconds.</returns>
+		/// <summary>Converts a position in the sequence from beats to seconds.</summary>
+		/// <param name="beats">The position in the sequence, in beats.</param>
+		/// <returns>The corresponding position in the sequence, in seconds.</returns>
 		[Export ("secondsForBeats:")]
 		double GetSeconds (double beats);
 
-		/// <summary>Converts a position or duration in seconds to beats.</summary>
-		/// <param name="seconds">The position or duration, in seconds.</param>
+		/// <summary>Converts a position in the sequence from seconds to beats.</summary>
+		/// <param name="seconds">The position in the sequence, in seconds.</param>
 		[Export ("beatsForSeconds:")]
 		double GetBeats (double seconds);
 

@@ -135,11 +135,14 @@ namespace UniformTypeIdentifiers {
 		UTType SHSignatureContentType { get; }
 	}
 
+	/// <summary>Enumerates the classes of tags that can identify a type.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	enum UTTagClass {
+		/// <summary>A filename extension.</summary>
 		[Field ("UTTagClassFilenameExtension")]
 		FilenameExtension,
 
+		/// <summary>A MIME type.</summary>
 		[Field ("UTTagClassMIMEType")]
 		MimeType,
 	}

@@ -27563,6 +27563,8 @@ namespace AVFoundation {
 
 	delegate void AVPlayerItemIntegratedTimelineSeekCallback (bool success);
 	delegate void AVPlayerItemIntegratedTimelineAddPeriodicTimeObserverCallback (CMTime time);
+	/// <summary>Represents the completion handler for adding a boundary time observer to an integrated timeline.</summary>
+	/// <param name="success"><see langword="true" /> if the observer was added, <see langword="false" /> otherwise.</param>
 	delegate void AVPlayerItemIntegratedTimelineAddBoundaryTimeObserverCallback (bool success);
 
 	[MacCatalyst (18, 0), TV (18, 0), Mac (15, 0), iOS (18, 0)]

@@ -40,6 +40,9 @@ Build:
 dotnet build tests/fuzzing/macios-fuzzing.csproj
 ```
 
+If building with `--no-restore`, first run `dotnet restore` for the fuzzing
+project so the isolated `assembly-preparer` assets are available.
+
 Run a fuzzer with a file or a directory of files (for instance to reproduce a
 bug filed by OneFuzz):
 

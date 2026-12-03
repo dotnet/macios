@@ -205,6 +205,7 @@ static class Program {
 	// Creates the drop for OneFuzz. We only fuzz on Linux: the code we fuzz is platform-independent managed code.
 	static void Prepare (string dropDirectory, string seedsDirectory)
 	{
+		dropDirectory = TrimEndingDirectorySeparators (dropDirectory);
 		if (ContainsParentDirectoryComponent (dropDirectory))
 			throw new ArgumentException ("The drop directory path must not contain '..'.", nameof (dropDirectory));
 		if (ContainsParentDirectoryComponent (seedsDirectory))

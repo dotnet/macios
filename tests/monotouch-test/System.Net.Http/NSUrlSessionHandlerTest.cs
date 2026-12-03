@@ -10,6 +10,7 @@ using System.IO;
 using System.Net;
 using System.Net.Http;
 using System.Net.Sockets;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -95,6 +96,128 @@ namespace MonoTests.System.Net.Http {
 			public override void StopLoading ()
 			{
 			}
+		}
+
+		[TestCase ("connection", NSUrlError.CannotConnectToHost, HttpRequestError.ConnectionError)]
+		[TestCase ("redirect", NSUrlError.ServerCertificateUntrusted, HttpRequestError.SecureConnectionError)]
+		public void ClientCertificateErrorDoesNotMaskLaterNativeError (string scenario, NSUrlError expectedCode, HttpRequestError expectedError)
+		{
+			using var configuration = NSUrlSessionConfiguration.EphemeralSessionConfiguration;
+			using var protocolClasses = NSArray.FromNSObjects (new Class (typeof (ClientCertificateUrlProtocol)));
+			configuration.WeakProtocolClasses = protocolClasses;
+
+			var done = TestRuntime.TryRunAsync (TimeSpan.FromSeconds (30), async () => {
+				using var handler = new NSUrlSessionHandler (configuration) {
+					ClientCertificateOptions = ClientCertificateOption.Manual,
+					UseProxy = false,
+				};
+				using var client = new HttpClient (handler);
+				await client.GetAsync ($"https://client-certificate.test/{scenario}").ConfigureAwait (false);
+			}, out var exception);
+
+			Assert.That (done, Is.True, "Request timed out");
+			var requestException = exception as HttpRequestException;
+			Assert.That (requestException, Is.Not.Null, "Exception");
+			if (requestException is null)
+				return;
+			Assert.That (requestException.HttpRequestError, Is.EqualTo (expectedError), "HttpRequestError");
+			var innerException = requestException.InnerException as NSErrorException;
+			Assert.That (innerException, Is.Not.Null, "Inner exception");
+			if (innerException is null)
+				return;
+			Assert.That (innerException.Code, Is.EqualTo ((nint) expectedCode), "Native error code");
+		}
+
+		[Preserve (AllMembers = true)]
+		public class ClientCertificateUrlProtocol : NSUrlProtocol {
+			ClientCertificateChallengeSender? challengeSender;
+
+			[DllImport (Constants.ObjectiveCLibrary, EntryPoint = "objc_msgSend")]
+			static extern IntPtr InitChallenge (IntPtr receiver, IntPtr selector, IntPtr space, IntPtr credential, nint failureCount, IntPtr response, IntPtr error, IntPtr sender);
+
+			[Export ("canInitWithRequest:")]
+			public static new bool CanInitWithRequest (NSUrlRequest request) => true;
+
+			[Export ("canonicalRequestForRequest:")]
+			public static new NSUrlRequest GetCanonicalRequest (NSUrlRequest request) => request;
+
+			[Export ("initWithRequest:cachedResponse:client:")]
+			public ClientCertificateUrlProtocol (NSUrlRequest request, NSCachedUrlResponse? cachedResponse, INSUrlProtocolClient client)
+				: base (request, cachedResponse, client)
+			{
+			}
+
+			[Export ("startLoading")]
+			public override void StartLoading ()
+			{
+				var url = Request.Url ?? throw new InvalidOperationException ("The request must have a URL.");
+				if (url.LastPathComponent == "tls") {
+					Fail (NSUrlError.ServerCertificateUntrusted);
+					return;
+				}
+
+				challengeSender = new ClientCertificateChallengeSender (this);
+				using var space = new NSUrlProtectionSpace ("client-certificate.test", 443, NSUrlProtectionSpace.HTTPS, null, NSUrlProtectionSpace.AuthenticationMethodClientCertificate);
+				// The managed constructor requires a non-null credential and an NSUrlConnection sender.
+				var allocated = Messaging.IntPtr_objc_msgSend (Class.GetHandle (typeof (NSUrlAuthenticationChallenge)), Selector.GetHandle ("alloc"));
+				var handle = InitChallenge (allocated, Selector.GetHandle ("initWithProtectionSpace:proposedCredential:previousFailureCount:failureResponse:error:sender:"), space.Handle, IntPtr.Zero, 0, IntPtr.Zero, IntPtr.Zero, challengeSender.Handle);
+				using var challenge = Runtime.GetNSObject<NSUrlAuthenticationChallenge> (handle, owns: true) ?? throw new InvalidOperationException ("Could not create an authentication challenge.");
+				Client.ReceivedAuthenticationChallenge (this, challenge);
+			}
+
+			public void CompleteChallenge ()
+			{
+				var url = Request.Url ?? throw new InvalidOperationException ("The request must have a URL.");
+				if (url.LastPathComponent == "connection") {
+					Fail (NSUrlError.CannotConnectToHost);
+					return;
+				}
+				if (url.LastPathComponent != "redirect")
+					throw new InvalidOperationException ("Unexpected request URL.");
+
+				using var destination = new NSUrl ("https://client-certificate.test/tls");
+				using var request = new NSUrlRequest (destination);
+				using var headers = new NSDictionary ("Location", "https://client-certificate.test/tls");
+				using var response = new NSHttpUrlResponse (url, 302, "HTTP/1.1", headers);
+				Client.Redirected (this, request, response);
+			}
+
+			public void Fail (NSUrlError code)
+			{
+				using var error = new NSError (NSError.NSUrlErrorDomain, (nint) code);
+				Client.FailedWithError (this, error);
+			}
+
+			[Export ("stopLoading")]
+			public override void StopLoading ()
+			{
+				challengeSender = null;
+			}
+		}
+
+		[Preserve (AllMembers = true)]
+		public class ClientCertificateChallengeSender : NSObject, INSUrlAuthenticationChallengeSender {
+			readonly ClientCertificateUrlProtocol protocol;
+
+			public ClientCertificateChallengeSender (ClientCertificateUrlProtocol protocol)
+			{
+				this.protocol = protocol;
+			}
+
+			[Export ("useCredential:forAuthenticationChallenge:")]
+			public void UseCredential (NSUrlCredential credential, NSUrlAuthenticationChallenge challenge) => protocol.Fail (NSUrlError.ClientCertificateRejected);
+
+			[Export ("continueWithoutCredentialForAuthenticationChallenge:")]
+			public void ContinueWithoutCredential (NSUrlAuthenticationChallenge challenge) => protocol.CompleteChallenge ();
+
+			[Export ("cancelAuthenticationChallenge:")]
+			public void CancelAuthenticationChallenge (NSUrlAuthenticationChallenge challenge) => protocol.Fail (NSUrlError.UserCancelledAuthentication);
+
+			[Export ("performDefaultHandlingForAuthenticationChallenge:")]
+			public void PerformDefaultHandling (NSUrlAuthenticationChallenge challenge) => protocol.CompleteChallenge ();
+
+			[Export ("rejectProtectionSpaceAndContinueWithChallenge:")]
+			public void RejectProtectionSpaceAndContinue (NSUrlAuthenticationChallenge challenge) => protocol.Fail (NSUrlError.UserAuthenticationRequired);
 		}
 
 		[TestCase (0)]

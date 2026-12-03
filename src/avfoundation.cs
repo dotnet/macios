@@ -13356,6 +13356,9 @@ namespace AVFoundation {
 		int GetUnusedTrackId ();
 	}
 
+	/// <summary>Represents the completion handler for loading a single track from an <see cref="AVFoundation.AVMutableMovie" />.</summary>
+	/// <param name="track">The loaded track, or <see langword="null" /> if it could not be loaded.</param>
+	/// <param name="error">The error if the track could not be loaded, otherwise <see langword="null" />.</param>
 	delegate void AVMutableMovieLoadTrackCallback ([NullAllowed] AVMutableMovieTrack track, [NullAllowed] NSError error);
 	delegate void AVMutableMovieLoadTracksCallback ([NullAllowed] AVMutableMovieTrack [] tracks, [NullAllowed] NSError error);
 

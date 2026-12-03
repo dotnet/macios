@@ -176,19 +176,26 @@ namespace StoreKit {
 		FreeTrial,
 	}
 
+	/// <summary>Enumerates the positions of a StoreKit overlay.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	[Native]
 	public enum SKOverlayPosition : long {
+		/// <summary>The overlay is at the bottom of the screen.</summary>
 		SKOverlayPositionBottom = 0,
+		/// <summary>The overlay is raised above the bottom of the screen.</summary>
 		Raised = 1,
 	}
 
+	/// <summary>Enumerates the coarse conversion values of SKAdNetwork.</summary>
 	[NoMac, iOS (16, 1), NoTV]
 	public enum SKAdNetworkCoarseConversionValue {
+		/// <summary>High.</summary>
 		[Field ("SKAdNetworkCoarseConversionValueHigh")]
 		High,
+		/// <summary>Medium.</summary>
 		[Field ("SKAdNetworkCoarseConversionValueMedium")]
 		Medium,
+		/// <summary>Low.</summary>
 		[Field ("SKAdNetworkCoarseConversionValueLow")]
 		Low,
 	}

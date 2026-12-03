@@ -47738,7 +47738,6 @@ T:AVFoundation.AVAudioSessionPortExtensionBluetoothMicrophone
 T:AVFoundation.AVAudioSessionPromptStyle
 T:AVFoundation.AVAudioSessionResumptionRecommendation
 T:AVFoundation.AVAudioSinkNode
-T:AVFoundation.AVAudioSinkNodeReceiverHandler2
 T:AVFoundation.AVAudioSinkNodeReceiverHandlerRaw
 T:AVFoundation.AVAudioSourceNode
 T:AVFoundation.AVAudioUnitComponentFilter

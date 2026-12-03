@@ -4821,6 +4821,23 @@ namespace Xamarin.Tests {
 			AssertErrorMessages (BinLog.GetBuildLogErrors (result.BinLogPath).ToArray (), expectedError);
 		}
 
+		[TestCase ("true", "", "EnableAssemblyILStripping=true is not supported because assembly IL stripping has been removed.")]
+		[TestCase ("", "--nostrip:false", "--nostrip:false is not supported because assembly IL stripping has been removed.")]
+		public void AssemblyILStrippingLibraryBuild (string propertyValue, string extraArgs, string expectedError)
+		{
+			var platform = ApplePlatform.iOS;
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			var projectPath = GetProjectPath ("MyClassLibrary", platform: platform);
+			var properties = GetDefaultProperties ();
+			if (!string.IsNullOrEmpty (propertyValue))
+				properties ["EnableAssemblyILStripping"] = propertyValue;
+			if (!string.IsNullOrEmpty (extraArgs))
+				properties ["AppBundleExtraOptions"] = extraArgs;
+
+			var result = DotNet.AssertBuildFailure (projectPath, properties);
+			AssertErrorMessages (BinLog.GetBuildLogErrors (result.BinLogPath).ToArray (), expectedError);
+		}
+
 		// macOS doesn't support UseNativeHttpHandler / any of our native http handlers being the default http handler.
 		[Test]
 		[TestCase (ApplePlatform.MacCatalyst, "NSUrlSessionHandler", "true")]

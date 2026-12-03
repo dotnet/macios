@@ -1382,7 +1382,7 @@
 		<Error Text="The Mono runtime is no longer supported. Set 'UseMonoRuntime=false' to use CoreCLR or NativeAOT." Condition="'$(UseMonoRuntime)' != 'false'" />
 	</Target>
 
-	<Target Name="_VerifyValidProperties" DependsOnTargets="_ParseBundlerArguments">
+	<Target Name="_VerifyAssemblyILStrippingProperties" DependsOnTargets="_ParseBundlerArguments">
 		<MacDevMessage
 			Error="true"
 			ResourceName="E7203"
@@ -1393,6 +1393,9 @@
 			ResourceName="E7204"
 			Condition="'$(_BundlerAssemblyILStrippingRequested)' == 'true'"
 			/>
+	</Target>
+
+	<Target Name="_VerifyValidProperties" DependsOnTargets="_VerifyAssemblyILStrippingProperties">
 		<MacDevMessage
 			Warning="true"
 			ResourceName="UseNativeHttpHandlerHasNoEffectOnMacOS"
@@ -2640,6 +2643,7 @@
 		<BuildDependsOn>
 			_ValidateRuntimeIdentifiers;
 			_VerifyValidOutputType;
+			_VerifyAssemblyILStrippingProperties;
 			$(BuildDependsOn);
 		</BuildDependsOn>
 	</PropertyGroup>

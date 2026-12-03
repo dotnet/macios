@@ -138,8 +138,8 @@ xamarin_invoke_trampoline (enum TrampolineType trampoline_type, id self, SEL sel
 	// setup callstack
 	unsigned long frame_length;
 	unsigned long implicit_frame_length;
-	void **arg_frame;
-	void **arg_ptrs;
+	void **arg_frame = NULL;
+	void **arg_ptrs = NULL;
 	void **arg_copy = NULL; // used to detect if ref/out parameters were changed.
 	bool *writeback = NULL; // used to detect if a particular parameter is ref/out parameter.
 	void *iter = NULL;
@@ -202,7 +202,6 @@ xamarin_invoke_trampoline (enum TrampolineType trampoline_type, id self, SEL sel
 		exception = (MonoObject *) mono_get_exception_out_of_memory ();
 		goto exception_handling;
 	}
-	free_list = s_list_prepend (free_list, arg_frame);
 	managed_arg_count = num_arg + (isCategoryInstance ? 1 : 0);
 	if (managed_arg_count > SIZE_MAX / sizeof (void *)) {
 		exception = (MonoObject *) mono_get_exception_out_of_memory ();
@@ -213,7 +212,6 @@ xamarin_invoke_trampoline (enum TrampolineType trampoline_type, id self, SEL sel
 		exception = (MonoObject *) mono_get_exception_out_of_memory ();
 		goto exception_handling;
 	}
-	free_list = s_list_prepend (free_list, arg_ptrs);
 	
 #ifdef TRACE
 	memset (arg_ptrs, (int) 0xDEADF00D, num_arg * sizeof (void*));
@@ -787,6 +785,9 @@ exception_handling:
 		for (int i = 0; i < desc->bindas_count; i++)
 			xamarin_gchandle_free (desc->bindas [i].original_type_handle);
 	}
+
+	xamarin_free (arg_ptrs);
+	xamarin_free (arg_frame);
 
 	if (free_list) {
 		SList *list = free_list;

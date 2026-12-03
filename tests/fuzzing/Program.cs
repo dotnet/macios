@@ -38,8 +38,8 @@ static class Program {
 		case ["--prepare", var dropDirectory]:
 			Prepare (Path.GetFullPath (dropDirectory));
 			return 0;
-		case ["--instrument", var outputDirectory]:
-			Instrument (Path.GetFullPath (outputDirectory));
+		case ["--instrument"]:
+			Instrument ();
 			return 0;
 		case [var fuzzerName, .. var rest] when rest.Length <= 1:
 			var fuzzer = fuzzers.FirstOrDefault (f => string.Equals (f.Name, fuzzerName, StringComparison.OrdinalIgnoreCase));
@@ -63,8 +63,8 @@ static class Program {
 		Console.Error.WriteLine ("      Runs the fuzzer with the given inputs (without instrumentation), or under libFuzzer if no inputs are given.");
 		Console.Error.WriteLine ("  macios-fuzzing --prepare <directory>");
 		Console.Error.WriteLine ("      Creates the drop to submit to OneFuzz.");
-		Console.Error.WriteLine ("  macios-fuzzing --instrument <directory>");
-		Console.Error.WriteLine ("      Copies the build output and instruments it, to fuzz locally with libFuzzer.");
+		Console.Error.WriteLine ("  macios-fuzzing --instrument");
+		Console.Error.WriteLine ("      Creates an instrumented copy of the build output in a temporary directory.");
 		Console.Error.WriteLine ();
 		Console.Error.WriteLine ("Fuzzers:");
 		foreach (var fuzzer in fuzzers)
@@ -85,27 +85,30 @@ static class Program {
 		}
 	}
 
-	static void Instrument (string outputDirectory)
+	static void Instrument ()
 	{
 		var sourceDirectory = ResolveDirectoryPath (AppContext.BaseDirectory);
-		outputDirectory = ResolveDirectoryPath (outputDirectory);
+		EnsureNoSymbolicLinks (sourceDirectory);
+		var outputDirectory = Directory.CreateTempSubdirectory ("macios-fuzzing-");
+		var resolvedOutputDirectory = ResolveDirectoryPath (outputDirectory.FullName);
 		var comparison = OperatingSystem.IsWindows () || OperatingSystem.IsMacOS () ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
 		var sourcePrefix = Path.EndsInDirectorySeparator (sourceDirectory) ? sourceDirectory : sourceDirectory + Path.DirectorySeparatorChar;
-		if (string.Equals (sourceDirectory, outputDirectory, comparison) || outputDirectory.StartsWith (sourcePrefix, comparison))
-			throw new ArgumentException ("The instrumentation output directory must be outside the build output directory.", nameof (outputDirectory));
-		if (Directory.Exists (outputDirectory) || File.Exists (outputDirectory))
-			throw new IOException ($"The instrumentation output directory already exists: '{outputDirectory}'.");
-		EnsureNoSymbolicLinks (sourceDirectory);
+		if (string.Equals (sourceDirectory, resolvedOutputDirectory, comparison) || resolvedOutputDirectory.StartsWith (sourcePrefix, comparison)) {
+			outputDirectory.Delete ();
+			throw new IOException ("The temporary directory for instrumentation is inside the build output directory.");
+		}
 
-		CopyDirectory (sourceDirectory, outputDirectory);
+		CopyDirectory (sourceDirectory, resolvedOutputDirectory);
 		foreach (var assembly in targetAssemblies)
-			Fuzzer.Instrument (Path.Combine (outputDirectory, assembly), _ => true, Options.Value);
+			Fuzzer.Instrument (Path.Combine (resolvedOutputDirectory, assembly), _ => true, Options.Value);
+		Console.WriteLine (resolvedOutputDirectory);
 	}
 
 	static string ResolveDirectoryPath (string path)
 	{
-		path = Path.TrimEndingDirectorySeparator (Path.GetFullPath (path));
 		if (OperatingSystem.IsMacOS () || OperatingSystem.IsLinux ()) {
+			if (!Path.IsPathRooted (path))
+				path = Path.Combine (Environment.CurrentDirectory, path);
 			var isMacOS = OperatingSystem.IsMacOS ();
 			var resolvedPointer = isMacOS ? RealPathMacOS (path, IntPtr.Zero) : RealPathLinux (path, IntPtr.Zero);
 			if (resolvedPointer != IntPtr.Zero) {
@@ -119,16 +122,10 @@ static class Program {
 				}
 			}
 
-			var error = Marshal.GetLastPInvokeError ();
-			if (error != 2)
-				throw new IOException ($"Could not resolve path '{path}'.", new Win32Exception (error));
-			var parent = Path.GetDirectoryName (path);
-			if (string.IsNullOrEmpty (parent) || string.Equals (parent, path, StringComparison.Ordinal))
-				throw new IOException ($"Could not resolve path '{path}'.", new Win32Exception (error));
-			return Path.Combine (ResolveDirectoryPath (parent), Path.GetFileName (path));
+			throw new IOException ($"Could not resolve path '{path}'.", new Win32Exception (Marshal.GetLastPInvokeError ()));
 		}
 
-		return ResolveWindowsDirectoryPath (path);
+		return ResolveWindowsDirectoryPath (Path.GetFullPath (path));
 	}
 
 	static string ResolveWindowsDirectoryPath (string path)

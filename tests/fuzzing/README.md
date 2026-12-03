@@ -55,11 +55,11 @@ dotnet tests/fuzzing/bin/Debug/net10.0/macios-fuzzing.dll --prepare path/to/drop
 
 To fuzz locally you need Linux and
 [libfuzzer-dotnet](https://github.com/Metalnem/libfuzzer-dotnet) (it doesn't
-build on macOS). First create an instrumented copy of the harness in a new
-output directory:
+build on macOS). First create an instrumented copy of the harness in a
+temporary directory:
 
 ```shell
-dotnet tests/fuzzing/bin/Debug/net10.0/macios-fuzzing.dll --instrument /tmp/fuzzing
+fuzzing_dir=$(dotnet tests/fuzzing/bin/Debug/net10.0/macios-fuzzing.dll --instrument)
 ```
 
 The instrumented copy only works when run by libfuzzer-dotnet. Since
@@ -67,13 +67,13 @@ libfuzzer-dotnet passes a single argument to the target, use a small wrapper
 script:
 
 ```shell
-cat > /tmp/fuzzing/run.sh <<EOF
+cat > "$fuzzing_dir/run.sh" <<EOF
 #!/bin/bash
-exec dotnet /tmp/fuzzing/macios-fuzzing.dll "\$1"
+exec dotnet "$fuzzing_dir/macios-fuzzing.dll" "\$1"
 EOF
-chmod +x /tmp/fuzzing/run.sh
+chmod +x "$fuzzing_dir/run.sh"
 mkdir -p /tmp/corpus /tmp/findings
-libfuzzer-dotnet --target_path=/tmp/fuzzing/run.sh --target_arg=macho -timeout=30 -artifact_prefix=/tmp/findings/ /tmp/corpus tests/fuzzing/seeds/macho
+libfuzzer-dotnet --target_path="$fuzzing_dir/run.sh" --target_arg=macho -timeout=30 -artifact_prefix=/tmp/findings/ /tmp/corpus tests/fuzzing/seeds/macho
 ```
 
 ## Adding a fuzzer

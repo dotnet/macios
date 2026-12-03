@@ -2131,6 +2131,9 @@ namespace AVFoundation {
 
 	}
 
+	/// <summary>Represents the block that supplies input audio to an audio input/output node in manual rendering mode.</summary>
+	/// <param name="frameCount">The number of frames of input audio requested.</param>
+	/// <returns>The buffers containing the input audio.</returns>
 	[MacCatalyst (13, 1)]
 	delegate AudioBuffers AVAudioIONodeInputBlock (uint frameCount);
 

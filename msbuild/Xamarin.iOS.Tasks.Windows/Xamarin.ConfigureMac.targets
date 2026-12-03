@@ -8,7 +8,7 @@
 	<PropertyGroup>
 		<!-- 'dotnet run' with ServerAddress set runs the app on the remote Mac through a local proxy (see _ComputeRemoteRunArguments). -->
 		<_UseRemoteRun Condition="'$(_UseRemoteRun)' == '' And '$(ServerAddress)' != '' And '$(SdkIsMobile)' == 'true'">true</_UseRemoteRun>
-		<_ComputeRemoteRunArgumentsDependsOn Condition="'$(_UseRemoteRun)' == 'true'">_GenerateBundleName;_ComputeRemoteRunArguments</_ComputeRemoteRunArgumentsDependsOn>
+		<_ComputeRemoteRunArgumentsDependsOn Condition="'$(_UseRemoteRun)' == 'true'">_ComputeRemoteRunMacBuildPath;_GenerateBundleName;_ComputeRemoteRunArguments</_ComputeRemoteRunArgumentsDependsOn>
 		<_RemoteRunProxyPath>$(MSBuildThisFileDirectory)ConfigureMac/net12.0/Xamarin.Messaging.Remote.Run.dll</_RemoteRunProxyPath>
 	</PropertyGroup>
 
@@ -64,6 +64,23 @@
 		<Error Condition="!$(RemoteDotNetRoot.StartsWith('/'))" Text="ConfigureMac did not return an absolute remote .NET SDK directory." />
 		<PropertyGroup>
 			<_ConfiguredMacInCurrentInvocation>true</_ConfiguredMacInCurrentInvocation>
+		</PropertyGroup>
+	</Target>
+
+	<!--
+		'dotnet run' only needs to know where the app was built on the Mac, which SayHello computes as
+		$(BuildsPath)/$(BuildAppName)/$(BuildSessionId) (BuildsPath defaults to $(BasePath)/Builds, and BasePath to
+		RemoteBasePath). When that's an absolute path, compute it here, so that EnsureMacConnection doesn't connect to
+		the Mac (SayHello takes several seconds, on every run). Otherwise SayHello computes it as before.
+	-->
+	<Target Name="_ComputeRemoteRunMacBuildPath" Condition="'$(_UseRemoteRun)' == 'true' And '$(MacBuildPath)' == '' And $([MSBuild]::IsOSPlatform('windows'))" DependsOnTargets="_GenerateBuildSessionId">
+		<PropertyGroup>
+			<_RemoteRunBasePath>$(BasePath)</_RemoteRunBasePath>
+			<_RemoteRunBasePath Condition="'$(_RemoteRunBasePath)' == ''">$(RemoteBasePath)</_RemoteRunBasePath>
+			<_RemoteRunBuildsPath>$(BuildsPath)</_RemoteRunBuildsPath>
+			<_RemoteRunBuildsPath Condition="'$(_RemoteRunBuildsPath)' == '' And $(_RemoteRunBasePath.StartsWith('/'))">$(_RemoteRunBasePath.TrimEnd('/'))/Builds</_RemoteRunBuildsPath>
+			<MacBuildPath Condition="$(_RemoteRunBuildsPath.StartsWith('/')) And '$(BuildAppName)' != '' And '$(BuildSessionId)' != ''">$(_RemoteRunBuildsPath.TrimEnd('/'))/$(BuildAppName)/$(BuildSessionId)</MacBuildPath>
+			<_RequiresMacConnection Condition="'$(MacBuildPath)' != ''">false</_RequiresMacConnection>
 		</PropertyGroup>
 	</Target>
 

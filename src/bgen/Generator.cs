@@ -4226,7 +4226,9 @@ public partial class Generator : IMemberGatherer {
 			// Func<> types have a covariant TResult which creates a type mismatch with the
 			// trampoline's CreateNullableBlock signature.
 			byte []? nullabilityBytes = null;
-			if (pi.PropertyType.IsSubclassOf (TypeCache.System_Delegate)) {
+			if (indexParameters.Length > 0) {
+				nullabilityBytes = AttributeManager.GetNullabilityBytes (pi);
+			} else if (pi.PropertyType.IsSubclassOf (TypeCache.System_Delegate)) {
 				var invokeMethod = pi.PropertyType.GetMethod ("Invoke");
 				if (invokeMethod is not null && invokeMethod.ReturnType == TypeCache.System_Void) {
 					nullabilityBytes = AttributeManager.GetNullabilityBytes (pi);

@@ -166,6 +166,9 @@ public static class ReflectionExtensions {
 						continue;
 
 					foreach (PropertyInfo exists in properties) {
+						if (exists.GetIndexParameters ().Length > 0)
+							continue;
+
 						var origea = generator.GetOneExportAttribute (exists);
 						if (origea.Selector == modelea.Selector)
 							toadd = false;

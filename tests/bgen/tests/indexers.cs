@@ -82,6 +82,13 @@ namespace IndexerTests {
 			[Wrap ("SetObject (value, key)")]
 			set;
 		}
+
+		string? [] this [short index] {
+			[Wrap ("new string? [] { null }")]
+			get;
+			[NotImplemented]
+			set;
+		}
 	}
 
 	[BaseType (typeof (WrappedIndexers))]
@@ -123,6 +130,21 @@ namespace IndexerTests {
 	interface ProtocolIndexers : IndexedProtocol {
 		int this [char index] {
 			[Wrap ("index")]
+			get;
+		}
+	}
+
+	[Model]
+	[BaseType (typeof (NSObject))]
+	interface IndexerModel {
+		[Export ("value")]
+		int Value { get; set; }
+	}
+
+	[BaseType (typeof (IndexerModel))]
+	interface ModelIndexers {
+		int this [int index] {
+			[Wrap ("Value")]
 			get;
 		}
 	}

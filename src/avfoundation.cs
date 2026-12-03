@@ -24037,7 +24037,7 @@ namespace AVFoundation {
 
 	/// <summary>Represents the block that is called for each music event while enumerating the events of a track.</summary>
 	/// <param name="event">The event being enumerated.</param>
-	/// <param name="timeStamp">The position of the event in beats. Assign a different position to move the event.</param>
+	/// <param name="timeStamp">Output only. The callback must assign the position of the event in beats; assigning a different position moves the event.</param>
 	/// <param name="removeEvent">Set this to <see langword="true" /> to remove the event from the track.</param>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	delegate void AVMusicEventEnumerationBlock (AVMusicEvent @event, out double timeStamp, out bool removeEvent);

@@ -58,6 +58,10 @@ parameters:
     type: string
     default: "Unknown context"
 
+  - name: configureArguments
+    type: string
+    default: ''
+
 steps:
 
   - template: ../common/checkout.yml
@@ -119,9 +123,14 @@ steps:
       if [[ -n "$XCODE_PATH" && -d "$XCODE_PATH" ]]; then
         ARGS+=("--xcode=$XCODE_PATH")
       fi
+      if [[ -n "$CONFIGURE_ARGUMENTS" ]]; then
+        read -r -a EXTRA_ARGS <<< "$CONFIGURE_ARGUMENTS"
+        ARGS+=("${EXTRA_ARGS[@]}")
+      fi
 
       ./configure "${ARGS[@]}"
     env:
+      CONFIGURE_ARGUMENTS: ${{ parameters.configureArguments }}
       ${{ if eq(parameters.isPR, true) }}:
         IsPR: 'True'
       ${{ else }}:

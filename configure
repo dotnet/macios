@@ -22,6 +22,9 @@ Usage: configure [options]
     --enable-ccache
     --disable-ccache        Enable/disable ccache. Default: enabled if detected.
 
+    --enable-address-sanitizer
+                            Build the native runtime with Address Sanitizer (-fsanitize=address). Apps built with this SDK must also be linked with -fsanitize=address. Default: disabled.
+
     --enable-xamarin
     --disable-xamarin       Enable/disable additional Xamarin-specific parts of the build.
 
@@ -148,6 +151,11 @@ while test "x$1" != x; do
             echo "ENABLE_CCACHE=1" >> $CONFIGURED_FILE
             echo "cache enabled"
         fi
+        shift
+        ;;
+    --enable-address-sanitizer)
+        echo "ENABLE_ADDRESS_SANITIZER=1" >> $CONFIGURED_FILE
+        echo "Address Sanitizer enabled"
         shift
         ;;
     --enable-xamarin)

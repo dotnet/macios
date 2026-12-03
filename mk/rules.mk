@@ -57,6 +57,9 @@ CFLAGS=\
 	-Wreturn-stack-address \
 	-g \
 	-I.
+ifdef ENABLE_ADDRESS_SANITIZER
+CFLAGS += -fsanitize=address -fno-omit-frame-pointer
+endif
 SWIFTFLAGS=-g -emit-library
 
 SWIFT_TOOLCHAIN_iossimulator=iphonesimulator

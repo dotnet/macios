@@ -23255,6 +23255,8 @@ namespace AVFoundation {
 	/// <summary>Represents the callback that receives the synthesized audio when writing an utterance with an <see cref="AVFoundation.AVSpeechSynthesizer" />.</summary>
 	/// <param name="buffer">A buffer with a part of the synthesized audio.</param>
 	delegate void AVSpeechSynthesizerBufferCallback (AVAudioBuffer buffer);
+	/// <summary>Represents the callback that receives the speech markers when writing an utterance with an <see cref="AVFoundation.AVSpeechSynthesizer" />.</summary>
+	/// <param name="markers">The markers for the synthesized speech.</param>
 	delegate void AVSpeechSynthesizerMarkerCallback (AVSpeechSynthesisMarker [] markers);
 
 	[MacCatalyst (13, 1)]

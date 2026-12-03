@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading;
 
 using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
@@ -22,6 +23,8 @@ namespace Xamarin.MacDev.Tasks {
 	// For each module this also writes a '<OutputDirectory>/<ModuleName>.dependencies' file, which lists the files
 	// (such as headers included from the bridging header) the module depends on, one per line.
 	public class CompileSwift : XamarinTask, ICancelableTask, ITaskCallback {
+		readonly CancellationTokenSource cancellationTokenSource = new ();
+
 		#region Inputs
 		public bool IsAppExtension { get; set; }
 
@@ -65,6 +68,9 @@ namespace Xamarin.MacDev.Tasks {
 
 				return ExecuteRemotely ();
 			}
+
+			if (cancellationTokenSource.IsCancellationRequested)
+				return false;
 
 			if (!Enum.TryParse<TargetArchitecture> (TargetArchitectures, out var architectures)) {
 				Log.LogError (12, null, MSBStrings.E0012, TargetArchitectures);
@@ -156,12 +162,24 @@ namespace Xamarin.MacDev.Tasks {
 				arguments.Add (Path.GetFullPath (outputFile));
 				arguments.AddRange (module.Select (v => Path.GetFullPath (v.ItemSpec)));
 
-				processes.Add (ExecuteAsync ("xcrun", arguments));
+				processes.Add (ExecuteAsync ("xcrun", arguments, cancellationToken: cancellationTokenSource.Token, suppressErrorIfCancelled: true));
 				outputFiles.Add (new TaskItem (outputFile));
 				dependencyFiles.Add (dependencyFile);
 			}
 
-			System.Threading.Tasks.Task.WaitAll (processes.ToArray ());
+			try {
+				System.Threading.Tasks.Task.WaitAll (processes.ToArray ());
+			} catch (AggregateException e) when (cancellationTokenSource.IsCancellationRequested && e.InnerExceptions.All (v => v is OperationCanceledException)) {
+				// Cancellation is requested by MSBuild; don't report it as a tool failure.
+			}
+			if (cancellationTokenSource.IsCancellationRequested) {
+				// A killed compiler might leave partial object files behind, which would look up-to-date in the next build.
+				foreach (var outputFile in outputFiles) {
+					if (File.Exists (outputFile.ItemSpec))
+						File.Delete (outputFile.ItemSpec);
+				}
+				return false;
+			}
 
 			foreach (var dependencyFile in dependencyFiles)
 				WriteDependencyList (dependencyFile);
@@ -238,6 +256,8 @@ namespace Xamarin.MacDev.Tasks {
 		{
 			if (ShouldExecuteRemotely ())
 				BuildConnection.CancelAsync (BuildEngine4).Wait ();
+			else
+				cancellationTokenSource.Cancel ();
 		}
 	}
 }

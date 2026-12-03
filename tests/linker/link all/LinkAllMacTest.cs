@@ -13,6 +13,17 @@ namespace LinkAllTests {
 	[Preserve (AllMembers = true)]
 	public class LinkAllTest {
 		[Test]
+		public void ExtractedBundleResourcesAreNotEmbedded ()
+		{
+			var resourcePath = NSBundle.MainBundle.ResourcePath!;
+			foreach (var name in new [] { "basn3p08.png", "basn3p08_with_loc.png", "xamvideotest.mp4" })
+				Assert.That (File.Exists (Path.Combine (resourcePath, name)), Is.True, name);
+
+			var resources = typeof (BundledResources.ResourcesTest).Assembly.GetManifestResourceNames ();
+			Assert.That (resources, Has.None.StartsWith ("__xammac_item_BundleResource_"), "Embedded bundle resources");
+		}
+
+		[Test]
 		public void EnsureUIThreadException ()
 		{
 			// works on main/ui thread

@@ -28,7 +28,9 @@ namespace Xamarin.Build {
 		protected override void TryProcessAssembly (AssemblyDefinition assembly)
 		{
 			var libraries = Xamarin.Bundler.Assembly.GetNativeLibraryResourceNames (assembly);
-			var resources = assembly.MainModule.Resources.OfType<EmbeddedResource> ().Where (v => libraries.Contains (v.Name)).ToArray ();
+			var resources = assembly.MainModule.Resources.OfType<EmbeddedResource> ()
+				.Where (v => libraries.Contains (v.Name) || RemoveUserResourcesSubStep.IsMonoTouchResource (v.Name, Configuration.Platform, Configuration.IsSimulatorBuild, App.ProductName))
+				.ToArray ();
 			if (resources.Length == 0)
 				return;
 

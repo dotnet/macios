@@ -27289,6 +27289,8 @@ namespace AVFoundation {
 		NativeHandle Constructor (AVCaptureDevice device, AVCaptureSystemZoomSliderCallback action);
 	}
 
+	/// <summary>Represents the callback that is called when the exposure bias value of an <see cref="AVFoundation.AVCaptureSystemExposureBiasSlider" /> changes.</summary>
+	/// <param name="exposureTargetBias">The new exposure target bias.</param>
 	delegate void AVCaptureSystemExposureBiasSliderCallback (nfloat exposureTargetBias);
 
 	[TV (18, 0), MacCatalyst (18, 0), Mac (15, 0), iOS (18, 0)]

@@ -253,8 +253,8 @@ namespace Xamarin.Tests {
 			using var linkedAssembly = File.OpenRead (linkedAssemblyPath);
 			Assert.That (System.Security.Cryptography.SHA256.HashData (linkedAssembly), Is.EqualTo (System.Security.Cryptography.SHA256.HashData (originalAssembly)), "Untrimmed platform assembly");
 
-			var nativeExecutable = GetNativeExecutable (platform, appPath!);
-			var platformAssembly = Path.Combine (appPath!, GetRelativeAssemblyDirectory (platform), platformAssemblyName);
+			var nativeExecutable = GetNativeExecutable (platform, appPath);
+			var platformAssembly = Path.Combine (appPath, GetRelativeAssemblyDirectory (platform), platformAssemblyName);
 			using var module = ModuleDefinition.ReadModule (platformAssembly);
 			Assert.That (File.ReadAllBytes (nativeExecutable).AsSpan ().IndexOf (System.Text.Encoding.ASCII.GetBytes (module.Mvid.ToString ())), Is.GreaterThanOrEqualTo (0), "Platform registrar MVID");
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 
 using Microsoft.Build.Framework;
 
@@ -211,33 +212,56 @@ namespace Xamarin.MacDev.Tasks {
 			}
 
 			var rv = ExecuteAsync ("xcrun", arguments, showErrorIfFailure: false).Result;
-			if (rv.ExitCode != 0) {
-				var stderr = rv.Output.MergedOutput;
-#if NET
-				if (string.IsNullOrEmpty (stderr)) {
-#else
-				if (stderr is null || string.IsNullOrEmpty (stderr)) {
-#endif
-					Log.LogError (MSBStrings.E0117, /* {0} exited with code {1} */ linkerExecutable, rv.ExitCode);
-				} else {
-					// Don't show any lines with "ld: warning: " in the error message, they're typically confusing.
-					// Also show a max of 25 lines just to not overload the error output, the native linker can
-					// sometimes give a truly staggering amount of error output.
-					var stderrLines = stderr
-										.Split (new char [] { '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries)
-										.Where (v => !v.StartsWith ("ld: warning: ", StringComparison.Ordinal))
-										.Take (25);
-					var errorOutput = string.Join (Environment.NewLine, stderrLines);
-					if (string.IsNullOrEmpty (errorOutput)) {
-						// Show all lines after all if there's nothing left after removing the "ld: warning: " lines
-						errorOutput = stderr;
-					}
-
-					Log.LogError (MSBStrings.E0118, /* {0} exited with code {1}:\n{2} */ linkerExecutable, rv.ExitCode, errorOutput);
-				}
-			}
+			if (rv.ExitCode != 0)
+				LogLinkerErrors (linkerExecutable, rv.ExitCode, rv.Output.MergedOutput);
 
 			return !Log.HasLoggedErrors;
+		}
+
+		protected void LogLinkerErrors (string linkerExecutable, int exitCode, string stderr)
+		{
+#if NET
+			if (string.IsNullOrEmpty (stderr)) {
+#else
+			if (stderr is null || string.IsNullOrEmpty (stderr)) {
+#endif
+				Log.LogError (MSBStrings.E0117, /* {0} exited with code {1} */ linkerExecutable, exitCode);
+				return;
+			}
+
+			// Don't show any lines with "ld: warning: " in the error message, they're typically confusing.
+			// Also show a max of 25 lines just to not overload the error output, the native linker can
+			// sometimes give a truly staggering amount of error output.
+			var stderrLines = stderr
+								.Split (new char [] { '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries);
+			var errorOutput = string.Join (Environment.NewLine, stderrLines
+								.Where (v => !v.StartsWith ("ld: warning: ", StringComparison.Ordinal))
+								.Take (25));
+			if (string.IsNullOrEmpty (errorOutput)) {
+				// Show all lines after all if there's nothing left after removing the "ld: warning: " lines
+				errorOutput = stderr;
+			}
+
+			Log.LogError (MSBStrings.E0118, /* {0} exited with code {1}:\n{2} */ linkerExecutable, exitCode, errorOutput);
+
+			const string classPrefix = "\"_OBJC_CLASS_$_";
+			const string referenceSuffix = "\", referenced from:";
+			string objectiveCClassName = null;
+			var reportedClasses = new HashSet<string> (StringComparer.Ordinal);
+			foreach (var line in stderrLines) {
+				var trimmed = line.Trim ();
+				if (trimmed.EndsWith (", referenced from:", StringComparison.Ordinal)) {
+					objectiveCClassName = trimmed.StartsWith (classPrefix, StringComparison.Ordinal) && trimmed.EndsWith (referenceSuffix, StringComparison.Ordinal)
+						? trimmed.Substring (classPrefix.Length, trimmed.Length - classPrefix.Length - referenceSuffix.Length)
+						: null;
+				} else if (!char.IsWhiteSpace (line [0])) {
+					objectiveCClassName = null;
+				} else if (objectiveCClassName is not null &&
+					Regex.IsMatch (trimmed, @"(?:^|[\s/(])inlined-class-gethandle\.o(?:$|[\s)])") &&
+					reportedClasses.Add (objectiveCClassName)) {
+					Log.LogError (7203, null, MSBStrings.E7203, objectiveCClassName); // The Objective-C class '{0}' could not be linked. A call to Class.GetHandle was replaced with a direct reference to this class because InlineClassGetHandle is enabled. If the class should be looked up at runtime instead, see https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle for configuration options.
+				}
+			}
 		}
 
 		IEnumerable<string> GetEmbedEntitlementsWithDerInExecutableLinkerFlags (string entitlements)

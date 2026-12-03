@@ -76,6 +76,12 @@ namespace AVFoundation {
 	/// <summary>A delegate that defines the handler for <see cref="AVFoundation.AVAssetImageGenerator.GenerateCGImagesAsynchronously(Foundation.NSValue[],AVFoundation.AVAssetImageGeneratorCompletionHandler)" />.</summary>
 	/// <remarks>To be added.</remarks>
 	delegate void AVAssetImageGeneratorCompletionHandler (CMTime requestedTime, IntPtr imageRef, CMTime actualTime, AVAssetImageGeneratorResult result, [NullAllowed] NSError error);
+	/// <summary>Represents the completion handler for generating images asynchronously for multiple requested times with an <see cref="AVFoundation.AVAssetImageGenerator" />. It is called once for each requested time.</summary>
+	/// <param name="requestedTime">The time the image was requested for.</param>
+	/// <param name="imageRef">The generated image, or <see langword="null" /> if no image could be generated.</param>
+	/// <param name="actualTime">The time the image was actually generated for.</param>
+	/// <param name="result">Whether the image was generated, failed, or the request was canceled.</param>
+	/// <param name="error">The error if the image could not be generated, otherwise <see langword="null" />.</param>
 	delegate void AVAssetImageGeneratorCompletionHandler2 (CMTime requestedTime, [NullAllowed] CGImage imageRef, CMTime actualTime, AVAssetImageGeneratorResult result, [NullAllowed] NSError error);
 #endif
 	/// <summary>Represents the completion handler for generating a single image asynchronously with an <see cref="AVFoundation.AVAssetImageGenerator" />.</summary>

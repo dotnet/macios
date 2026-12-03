@@ -47721,7 +47721,6 @@ T:AVFoundation.AVAssetWriterInputPixelBufferAdaptor
 T:AVFoundation.AVAssetWriterInputTaggedPixelBufferGroupAdaptor
 T:AVFoundation.AVAssetWritingPlanner
 T:AVFoundation.AVAssetWritingPlannerProgress
-T:AVFoundation.AVAssetWritingPlannerSegmentCallback
 T:AVFoundation.AVAsynchronousCIImageFilteringRequest
 T:AVFoundation.AVAsynchronousVideoCompositionRequest
 T:AVFoundation.AVAudioApplication

@@ -7092,6 +7092,8 @@ namespace AVFoundation {
 		HashSet<AVProVideoStorageBusyReason> BusyReasons { get; }
 	}
 
+	/// <summary>Represents the callback that is called for each segment that an asset writing planner plans for a track.</summary>
+	/// <param name="segmentWriteRequest">The request describing the segment to write.</param>
 	delegate void AVAssetWritingPlannerSegmentCallback (AVPlannedSegmentWritingRequest segmentWriteRequest);
 
 	/// <summary>Represents the completion handler for executing an asset writing plan.</summary>

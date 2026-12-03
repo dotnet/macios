@@ -1661,9 +1661,9 @@ namespace FSKit {
 		PushInvalidate,
 		/// <summary>Discards the cached data.</summary>
 		Invalidate,
-		/// <summary>Updates the cached data.</summary>
+		/// <summary>Changes the coherency mode while keeping the existing cache valid; the cache isn't pushed or invalidated.</summary>
 		Update,
-		/// <summary>Revokes the kernel's access to the cached data.</summary>
+		/// <summary>Revokes all access to the item, invalidates all of its caches, and triggers the reclamation of its vnode.</summary>
 		Revoke,
 	}
 

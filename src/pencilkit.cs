@@ -105,7 +105,7 @@ namespace PencilKit {
 	[Introduced (PlatformName.MacCatalyst, 17, 0)]
 	[Native]
 	public enum PKContentVersion : long {
-		/// <summary>The version with the inks introduced in iOS 14: pen, pencil, and marker.</summary>
+		/// <summary>The version with the pen, pencil, and marker inks, which supports the inks available in iOS 14 and earlier.</summary>
 		Version1 = 1,
 		/// <summary>The version with the inks introduced in iOS 17: monoline, fountain pen, watercolor, and crayon, in addition to those of the first version.</summary>
 		Version2 = 2,

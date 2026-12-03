@@ -10,15 +10,15 @@ namespace Xamarin.Fuzzing;
 
 // Fuzzes the Mach-O, fat file and static library ('ar' archive) readers in tools/common/MachO.cs.
 //
-// Problems found here are reliability bugs, not security bugs:
+// The current build-task callers parse native files selected as project inputs. Findings are normally
+// build reliability bugs, but triage each one against its caller and input source:
 //
-// * The readers only run in the developer's own build (the PrepareAssemblies, CollectUnresolvedNativeSymbols,
-//   FilterStaticFrameworks and MergeAppBundles MSBuild tasks), on native libraries and frameworks the
-//   developer chose to build with, usually from NuGet packages.
-// * The input therefore never crosses a trust boundary: the same NuGet packages can already run arbitrary
-//   code in the build (with MSBuild targets or tasks, for instance), with the same privileges.
-// * The readers are fully managed code without any 'unsafe' code, so the worst a malformed file can do
-//   is to make the build hang, crash, or use too much memory.
+// * These readers are used during a developer's build by tasks such as PrepareAssemblies,
+//   CollectUnresolvedNativeSymbols, FilterStaticFrameworks and MergeAppBundles.
+// * They do not currently process network input or cross a privilege boundary. If a caller changes to
+//   process lower-trust input, reassess the security impact.
+// * The readers are fully managed code without any 'unsafe' code, so malformed files can make the build
+//   hang, crash, or use too much memory.
 //
 // These are still bugs worth fixing, which is why we fuzz.
 public sealed class MachOFuzzer : IFuzzer {

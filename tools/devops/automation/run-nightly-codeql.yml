@@ -9,7 +9,9 @@ schedules:
   branches:
     include:
     - main
-  always: true  # fuzzing explores new inputs every run, even if the code hasn't changed
+  # Required for weekly fuzzing when main hasn't changed. This also runs the
+  # CodeQL build job nightly; CodeQL applies its own 72-hour scan cadence.
+  always: true
 
 parameters:
 - name: macOSName  # comes from the build agent demand named macOS.Name
@@ -76,9 +78,9 @@ stages:
             artifact: not-signed-package
 
 # Builds the fuzzers in tests/fuzzing and submits them to OneFuzz, which fuzzes
-# them and files Azure DevOps bugs for any crashes or hangs it finds. The fuzzed
-# code doesn't process data that crosses a trust boundary, so any findings are
-# reliability bugs, not security bugs (see tests/fuzzing/README.md).
+# them and files Azure DevOps bugs for any crashes or hangs it finds. The current
+# targets are normally build reliability issues; see tests/fuzzing/README.md for
+# the scope and security triage guidance.
 #
 # Fuzzing only needs to run weekly, so scheduled builds skip it except on Sundays.
 # Manual builds always fuzz.
@@ -91,15 +93,10 @@ stages:
     pool:
       vmImage: ubuntu-latest
     steps:
-    - checkout: none
+    - checkout: self
+      clean: true
 
-    - bash: |
-        set -ex
-        if [[ "$BUILD_REASON" == "Manual" || "$(date -u +%u)" == "7" ]]; then
-          echo "##vso[task.setvariable variable=shouldFuzz;isOutput=true]true"
-        else
-          echo "Skipping fuzzing, because it only runs on Sundays (or in manual builds)."
-        fi
+    - bash: tools/devops/automation/scripts/bash/check-weekly-fuzzing-schedule.sh
       name: check
       displayName: Check whether to fuzz
 

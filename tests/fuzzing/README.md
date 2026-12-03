@@ -10,10 +10,12 @@ This directory contains fuzzers for some of our parsers. They use
 
 ## Why we fuzz
 
-Fuzzing isn't required by SDL here: the fuzzed code only reads files from the
-developer's own project and SDKs, so no data crosses a trust boundary. A crash
-or hang is a reliability bug, not a security bug. Each fuzzer explains this in
-a comment.
+Fuzzing isn't required by SDL for the current targets: these parsers run during
+a developer's build on native files selected as project inputs, and don't
+currently process network input or cross a privilege boundary. Findings are
+normally build reliability bugs, but should be triaged against the specific
+caller and input source. If a caller changes to process lower-trust input,
+reassess the security impact. Each fuzzer documents this scope in a comment.
 
 We fuzz anyway because it finds real bugs, and because having a working setup
 makes it easy to add fuzzers for code that does need it.

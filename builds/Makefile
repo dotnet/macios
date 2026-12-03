@@ -20,6 +20,8 @@ endif
 
 include $(TOP)/mk/colors.mk
 
+DOTNET_CLI_HOME?=$(HOME)
+
 DOTNET_FILENAME=$(DOTNET_VERSION).tar.gz
 DOTNET_CACHE_FILENAME=$(HOME)/Library/Caches/xamarin-macios/$(DOTNET_FILENAME)
 
@@ -127,9 +129,9 @@ package-download/all-package-references.csproj: $(GIT_DIRECTORY)/HEAD $(GIT_DIRE
 
 .stamp-install-t4: $(TOP)/.config/dotnet-tools.json .stamp-download-dotnet-packages
 	@# https://github.com/dotnet/sdk/issues/16165
-	$(Q) rm -f ~/.dotnet/toolResolverCache/*/dotnet-t4
-	$(Q) rm -f ~/.dotnet/toolResolverCache/*/dotnet-ilrepack
-	$(Q) rm -f ~/.dotnet/toolResolverCache/*/microsoft.dotnet.apicompat.tool
+	$(Q) rm -f "$(DOTNET_CLI_HOME)/.dotnet/toolResolverCache/"*/dotnet-t4
+	$(Q) rm -f "$(DOTNET_CLI_HOME)/.dotnet/toolResolverCache/"*/dotnet-ilrepack
+	$(Q) rm -f "$(DOTNET_CLI_HOME)/.dotnet/toolResolverCache/"*/microsoft.dotnet.apicompat.tool
 	$(DOTNET) tool restore
 	$(Q) touch $@
 

@@ -25306,6 +25306,11 @@ namespace AVFoundation {
 		IntPtr _InitWithFormatRealtimeSafeRenderBlock (AVAudioFormat format, AVAudioSourceNodeRenderHandlerRaw renderHandler);
 	}
 
+	/// <summary>Represents the callback that receives the audio captured by an <see cref="AVFoundation.AVAudioSinkNode" /> for the raw native handler.</summary>
+	/// <param name="timestamp">A pointer to the time stamp of the audio data.</param>
+	/// <param name="frameCount">The number of frames of audio data.</param>
+	/// <param name="inputData">A pointer to the buffers containing the audio data.</param>
+	/// <returns>A status code, where 0 indicates success.</returns>
 	delegate int AVAudioSinkNodeReceiverHandlerRaw (IntPtr timestamp, uint frameCount, IntPtr inputData);
 
 	[MacCatalyst (13, 1)]

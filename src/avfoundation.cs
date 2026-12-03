@@ -27561,6 +27561,8 @@ namespace AVFoundation {
 		NSString SnapshotsOutOfSyncReasonKey { get; }
 	}
 
+	/// <summary>Represents the completion handler for seeking in an integrated timeline.</summary>
+	/// <param name="success"><see langword="true" /> if the seek finished, <see langword="false" /> if it was interrupted or failed.</param>
 	delegate void AVPlayerItemIntegratedTimelineSeekCallback (bool success);
 	/// <summary>Represents the callback that is called periodically by a periodic time observer added to an integrated timeline.</summary>
 	/// <param name="time">The current time of the timeline.</param>

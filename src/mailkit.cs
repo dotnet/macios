@@ -3,41 +3,62 @@ using AVFoundation;
 using AppKit;
 
 namespace MailKit {
+	/// <summary>Enumerates the errors of a compose session.</summary>
 	[NoTV, NoiOS, NoMacCatalyst]
 	[Native]
 	[ErrorDomain ("MEComposeSessionErrorDomain")]
 	public enum MEComposeSessionErrorCode : long {
+		/// <summary>The recipients are invalid.</summary>
 		Recipients = 0,
+		/// <summary>The headers are invalid.</summary>
 		Headers = 1,
+		/// <summary>The body is invalid.</summary>
 		Body = 2,
 	}
 
+	/// <summary>Enumerates the colors that can be applied to a message.</summary>
 	[NoTV, NoiOS, NoMacCatalyst]
 	[Native]
 	public enum MEMessageActionMessageColor : long {
+		/// <summary>No color.</summary>
 		None,
+		/// <summary>Green.</summary>
 		Green,
+		/// <summary>Yellow.</summary>
 		Yellow,
+		/// <summary>Orange.</summary>
 		Orange,
+		/// <summary>Red.</summary>
 		Red,
+		/// <summary>Purple.</summary>
 		Purple,
+		/// <summary>Blue.</summary>
 		Blue,
+		/// <summary>Gray.</summary>
 		Gray,
 	}
 
+	/// <summary>Enumerates the states of a message.</summary>
 	[NoTV, NoiOS, NoMacCatalyst]
 	[Native]
 	public enum MEMessageState : long {
+		/// <summary>The message was received.</summary>
 		Received = 0,
+		/// <summary>The message is a draft.</summary>
 		Draft = 1,
+		/// <summary>The message is being sent.</summary>
 		Sending = 2,
 	}
 
+	/// <summary>Enumerates the encryption states of a message.</summary>
 	[NoTV, NoMacCatalyst, NoiOS]
 	[Native]
 	public enum MEMessageEncryptionState : long {
+		/// <summary>The encryption state isn't known.</summary>
 		Unknown = 0,
+		/// <summary>The message isn't encrypted.</summary>
 		NotEncrypted = 1,
+		/// <summary>The message is encrypted.</summary>
 		Encrypted = 2,
 	}
 
@@ -87,17 +108,27 @@ namespace MailKit {
 		NSData RawData { get; }
 	}
 
+	/// <summary>Enumerates the flag colors that can be applied to a message.</summary>
 	[NoTV, NoMacCatalyst, NoiOS]
 	[Native]
 	public enum MEMessageActionFlag : long {
+		/// <summary>No flag.</summary>
 		None,
+		/// <summary>A flag with the default color.</summary>
 		DefaultColor,
+		/// <summary>A red flag.</summary>
 		Red,
+		/// <summary>An orange flag.</summary>
 		Orange,
+		/// <summary>A yellow flag.</summary>
 		Yellow,
+		/// <summary>A green flag.</summary>
 		Green,
+		/// <summary>A blue flag.</summary>
 		Blue,
+		/// <summary>A purple flag.</summary>
 		Purple,
+		/// <summary>A gray flag.</summary>
 		Gray,
 	}
 
@@ -410,11 +441,14 @@ namespace MailKit {
 		void EncodeMessage (MEMessage message, MEComposeContext composeContext, Action<MEMessageEncodingResult> completionHandler);
 	}
 
+	/// <summary>Enumerates the errors of message security handlers.</summary>
 	[ErrorDomain ("MEMessageSecurityErrorDomain")]
 	[NoTV, NoMacCatalyst, NoiOS]
 	[Native]
 	public enum MEMessageSecurityErrorCode : long {
+		/// <summary>An error occurred while encoding the message.</summary>
 		EncodingError = 0,
+		/// <summary>An error occurred while decoding the message.</summary>
 		DecodingError = 1,
 	}
 
@@ -461,12 +495,17 @@ namespace MailKit {
 		void ReloadVisibleMessages ([NullAllowed] Action<NSError> completionHandler);
 	}
 
+	/// <summary>Enumerates the actions that started a compose session.</summary>
 	[NoTV, NoMacCatalyst, NoiOS]
 	[Native]
 	public enum MEComposeUserAction : long {
+		/// <summary>The user is writing a new message.</summary>
 		NewMessage = 1,
+		/// <summary>The user is replying to a message.</summary>
 		Reply = 2,
+		/// <summary>The user is replying to all the recipients of a message.</summary>
 		ReplyAll = 3,
+		/// <summary>The user is forwarding a message.</summary>
 		Forward = 4,
 	}
 

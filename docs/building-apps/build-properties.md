@@ -1575,6 +1575,18 @@ The path to a NuGet configuration file on the Mac. [`ConfigureMac`](build-target
 uses this file when installing the remote iOS workload. It does not upload the
 file from the client.
 
+## RemoteRunDebugAppExtension
+
+When debugging an app on a remote Mac (with `XamarinDebugPort`), debug an app
+extension in the app instead of the app itself. The extension must have the
+CoreCLR debugger profiler and its debugger settings (`CORECLR_REMOTE_DEBUGGER_*`,
+listening on `127.0.0.1` and the `XamarinDebugPort` port) built in, because the
+system launches it without the app's environment variables. The run proxy then
+doesn't set the debugger settings for the app, uses the same port in the
+simulator (on the Mac) or on the device, and doesn't wait for the debugger to
+be ready. Devices connected over the network aren't supported. The default is
+`false`. See [Running on a remote Mac](build-targets.md#running-on-a-remote-mac).
+
 ## RemoteRunPipeName
 
 The name of a named pipe created by the caller before running an app on a

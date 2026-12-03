@@ -312,6 +312,11 @@ connects to the app through the device's CoreDevice tunnel address instead
 to do that over USB as well). This requires a debugger whose CoreCLR profiler
 listens on the address in `CORECLR_REMOTE_DEBUGGER_IP` (`0.0.0.0` on a device).
 
+To debug an app extension instead of the app, also set
+[`RemoteRunDebugAppExtension`](build-properties.md#remoterundebugappextension)
+to `true`, and build the debugger settings into the extension: the system
+launches the extension, so it doesn't get the app's environment variables.
+
 `dotnet watch` (Hot Reload) works in the simulator and on devices connected
 over USB. If `IOSDebuggerPort` is set, the proxy forwards that port on the Mac
 to the same port on this machine. Local tunnels requested with

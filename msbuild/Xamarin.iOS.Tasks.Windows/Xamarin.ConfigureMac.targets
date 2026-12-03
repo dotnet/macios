@@ -150,6 +150,8 @@
 			<_RemoteRunInput Include="HotReloadPort" Value="$(IOSDebuggerPort)" />
 			<_RemoteRunInput Include="PipeName" Value="$(RemoteRunPipeName)" />
 			<_RemoteRunInput Include="UseDeviceTunnel" Value="$(RemoteRunUseDeviceTunnel)" />
+			<!-- The debugger connects to an app extension, which has its debugger settings built in and listens on DebugPort itself. -->
+			<_RemoteRunInput Include="DebugAppExtension" Value="$(RemoteRunDebugAppExtension)" />
 			<_RemoteRunInput Include="Verbose" Value="$(RemoteRunVerbose)" />
 
 			<_RemoteRunLine Include="@(_RemoteRunInput->'%(Identity)=%(Value)')" Condition="'%(_RemoteRunInput.Value)' != ''" />

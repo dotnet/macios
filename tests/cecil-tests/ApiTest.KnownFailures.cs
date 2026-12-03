@@ -18,7 +18,9 @@ namespace Cecil.Tests {
 
 	public partial class ApiTest {
 		static HashSet<string> knownFailuresTypeNamesDifferingOnlyByCase = new HashSet<string> {
+#if !XAMCORE_5_0
 			"Security.SecKeyChain, Security.SecKeychain",
+#endif
 		};
 
 		static HashSet<string> knownFailuresMustStartWithCapitalizationLetter = new HashSet<string> {

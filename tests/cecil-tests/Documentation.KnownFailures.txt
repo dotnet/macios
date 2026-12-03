@@ -47895,7 +47895,6 @@ T:AVFoundation.AVMidiSysexEvent
 T:AVFoundation.AVMovie
 T:AVFoundation.AVMovie_AVMovieMovieHeaderSupport
 T:AVFoundation.AVMovie_AVMovieTrackInspection
-T:AVFoundation.AVMovieLoadTracksCallback
 T:AVFoundation.AVMovieTrack
 T:AVFoundation.AVMovieWritingOptions
 T:AVFoundation.AVMusicEvent

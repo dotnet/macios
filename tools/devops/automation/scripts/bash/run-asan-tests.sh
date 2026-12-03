@@ -62,10 +62,10 @@ for test in "${TESTS[@]}"; do
 		rc=0
 		make -C "$dir" run-bare 2>&1 | tee "$log" || rc=$?
 
-		if ! grep -q "^Tests run:" "$log"; then
+		if ! grep -qE "(^|] )Tests run:" "$log"; then
 			echo "##vso[task.logissue type=error]$name didn't run to completion (exit code: $rc)."
 			FAILURES+=("$name: the test run didn't complete (exit code: $rc)")
-		elif grep -q "^Tests run:.* Failed: [1-9]" "$log"; then
+		elif grep -qE "(^|] )Tests run:.* Failed: [1-9]" "$log"; then
 			echo "##vso[task.logissue type=warning]$name had test failures."
 			TEST_FAILURES+=("$name")
 		fi

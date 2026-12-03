@@ -130,7 +130,7 @@ static class Program {
 			var parent = Path.GetDirectoryName (path);
 			if (string.IsNullOrEmpty (parent) || string.Equals (parent, path, StringComparison.Ordinal))
 				throw new IOException ($"Could not resolve path '{path}'.", new Win32Exception (error));
-			return Path.Combine (ResolvePath (parent), Path.GetFileName (path));
+			return Path.GetFullPath (Path.Combine (ResolvePath (parent), Path.GetFileName (path)));
 		}
 
 		return ResolveWindowsPath (Path.GetFullPath (path));
@@ -167,11 +167,11 @@ static class Program {
 	{
 		var directory = new DirectoryInfo (directoryPath);
 		if (directory.LinkTarget is not null)
-			throw new IOException ($"The instrumentation output directory contains a symbolic link: '{directoryPath}'.");
+			throw new IOException ($"The directory contains a symbolic link: '{directoryPath}'.");
 
 		foreach (var entry in directory.EnumerateFileSystemInfos ()) {
 			if (entry.LinkTarget is not null)
-				throw new IOException ($"The build output directory contains a symbolic link: '{entry.FullName}'.");
+				throw new IOException ($"The directory contains a symbolic link: '{entry.FullName}'.");
 			if (entry is DirectoryInfo subdirectory)
 				EnsureNoSymbolicLinks (subdirectory.FullName);
 		}
@@ -184,28 +184,41 @@ static class Program {
 		dropDirectory = ResolvePath (dropDirectory);
 		if (IsSameOrChildDirectory (buildDirectory, dropDirectory))
 			throw new ArgumentException ("The drop directory must be outside the build output directory.", nameof (dropDirectory));
-		Directory.CreateDirectory (dropDirectory);
+		if (Directory.Exists (dropDirectory) || File.Exists (dropDirectory))
+			throw new IOException ($"The drop directory already exists: '{dropDirectory}'.");
+		var seedsDirectory = Path.Combine (buildDirectory, "seeds");
+		EnsureNoSymbolicLinks (seedsDirectory);
 
-		foreach (var file in Directory.GetFiles (buildDirectory, "*.dll")) {
-			var name = Path.GetFileName (file);
-			if (excludedAssemblies.Contains (name))
-				continue;
-			File.Copy (file, Path.Combine (dropDirectory, name), true);
-			var pdb = Path.ChangeExtension (file, ".pdb");
-			if (File.Exists (pdb))
-				File.Copy (pdb, Path.Combine (dropDirectory, Path.GetFileName (pdb)), true);
+		var parentDirectory = Path.GetDirectoryName (dropDirectory) ?? throw new ArgumentException ("The drop directory must have a parent directory.", nameof (dropDirectory));
+		Directory.CreateDirectory (parentDirectory);
+		var stagedDrop = Path.Combine (parentDirectory, $".{Path.GetFileName (dropDirectory)}-{Guid.NewGuid ():N}");
+		Directory.CreateDirectory (stagedDrop);
+		try {
+			foreach (var file in Directory.GetFiles (buildDirectory, "*.dll")) {
+				var name = Path.GetFileName (file);
+				if (excludedAssemblies.Contains (name))
+					continue;
+				File.Copy (file, Path.Combine (stagedDrop, name));
+				var pdb = Path.ChangeExtension (file, ".pdb");
+				if (File.Exists (pdb))
+					File.Copy (pdb, Path.Combine (stagedDrop, Path.GetFileName (pdb)));
+			}
+			CopyDirectory (seedsDirectory, Path.Combine (stagedDrop, "seeds"));
+
+			var entries = new JsonArray ();
+			foreach (var fuzzer in fuzzers)
+				entries.Add (CreateOneFuzzEntry (fuzzer));
+
+			var config = new JsonObject {
+				["ConfigVersion"] = 3,
+				["Entries"] = entries,
+			};
+			File.WriteAllText (Path.Combine (stagedDrop, "OneFuzzConfig.json"), config.ToJsonString (new JsonSerializerOptions { WriteIndented = true }));
+			Directory.Move (stagedDrop, dropDirectory);
+		} catch {
+			Directory.Delete (stagedDrop, true);
+			throw;
 		}
-		CopyDirectory (Path.Combine (buildDirectory, "seeds"), Path.Combine (dropDirectory, "seeds"));
-
-		var entries = new JsonArray ();
-		foreach (var fuzzer in fuzzers)
-			entries.Add (CreateOneFuzzEntry (fuzzer));
-
-		var config = new JsonObject {
-			["ConfigVersion"] = 3,
-			["Entries"] = entries,
-		};
-		File.WriteAllText (Path.Combine (dropDirectory, "OneFuzzConfig.json"), config.ToJsonString (new JsonSerializerOptions { WriteIndented = true }));
 
 		Console.WriteLine ($"Created the OneFuzz drop in {dropDirectory}");
 	}

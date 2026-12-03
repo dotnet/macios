@@ -36,7 +36,7 @@ static class Program {
 	{
 		switch (args) {
 		case ["--prepare", var dropDirectory]:
-			Prepare (Path.GetFullPath (dropDirectory));
+			Prepare (dropDirectory);
 			return 0;
 		case ["--instrument"]:
 			Instrument ();
@@ -87,28 +87,30 @@ static class Program {
 
 	static void Instrument ()
 	{
-		var sourceDirectory = ResolveDirectoryPath (AppContext.BaseDirectory);
+		var sourceDirectory = ResolvePath (AppContext.BaseDirectory);
 		EnsureNoSymbolicLinks (sourceDirectory);
 		var outputDirectory = Directory.CreateTempSubdirectory ("macios-fuzzing-");
-		var resolvedOutputDirectory = ResolveDirectoryPath (outputDirectory.FullName);
-		var comparison = OperatingSystem.IsWindows () || OperatingSystem.IsMacOS () ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
-		var sourcePrefix = Path.EndsInDirectorySeparator (sourceDirectory) ? sourceDirectory : sourceDirectory + Path.DirectorySeparatorChar;
-		if (string.Equals (sourceDirectory, resolvedOutputDirectory, comparison) || resolvedOutputDirectory.StartsWith (sourcePrefix, comparison)) {
-			outputDirectory.Delete ();
-			throw new IOException ("The temporary directory for instrumentation is inside the build output directory.");
-		}
+		try {
+			var resolvedOutputDirectory = ResolvePath (outputDirectory.FullName);
+			if (IsSameOrChildDirectory (sourceDirectory, resolvedOutputDirectory))
+				throw new IOException ("The temporary directory for instrumentation is inside the build output directory.");
 
-		CopyDirectory (sourceDirectory, resolvedOutputDirectory);
-		foreach (var assembly in targetAssemblies)
-			Fuzzer.Instrument (Path.Combine (resolvedOutputDirectory, assembly), _ => true, Options.Value);
-		Console.WriteLine (resolvedOutputDirectory);
+			CopyDirectory (sourceDirectory, resolvedOutputDirectory);
+			foreach (var assembly in targetAssemblies)
+				Fuzzer.Instrument (Path.Combine (resolvedOutputDirectory, assembly), _ => true, Options.Value);
+			Console.WriteLine (resolvedOutputDirectory);
+		} catch {
+			Directory.Delete (outputDirectory.FullName, true);
+			throw;
+		}
 	}
 
-	static string ResolveDirectoryPath (string path)
+	static string ResolvePath (string path)
 	{
+		if (!Path.IsPathRooted (path))
+			path = Path.Combine (Environment.CurrentDirectory, path);
+		path = Path.TrimEndingDirectorySeparator (path);
 		if (OperatingSystem.IsMacOS () || OperatingSystem.IsLinux ()) {
-			if (!Path.IsPathRooted (path))
-				path = Path.Combine (Environment.CurrentDirectory, path);
 			var isMacOS = OperatingSystem.IsMacOS ();
 			var resolvedPointer = isMacOS ? RealPathMacOS (path, IntPtr.Zero) : RealPathLinux (path, IntPtr.Zero);
 			if (resolvedPointer != IntPtr.Zero) {
@@ -122,13 +124,19 @@ static class Program {
 				}
 			}
 
-			throw new IOException ($"Could not resolve path '{path}'.", new Win32Exception (Marshal.GetLastPInvokeError ()));
+			var error = Marshal.GetLastPInvokeError ();
+			if (error != 2)
+				throw new IOException ($"Could not resolve path '{path}'.", new Win32Exception (error));
+			var parent = Path.GetDirectoryName (path);
+			if (string.IsNullOrEmpty (parent) || string.Equals (parent, path, StringComparison.Ordinal))
+				throw new IOException ($"Could not resolve path '{path}'.", new Win32Exception (error));
+			return Path.Combine (ResolvePath (parent), Path.GetFileName (path));
 		}
 
-		return ResolveWindowsDirectoryPath (Path.GetFullPath (path));
+		return ResolveWindowsPath (Path.GetFullPath (path));
 	}
 
-	static string ResolveWindowsDirectoryPath (string path)
+	static string ResolveWindowsPath (string path)
 	{
 		var root = Path.GetPathRoot (path) ?? throw new ArgumentException ($"The path '{path}' has no root.", nameof (path));
 		var resolvedPath = root;
@@ -144,8 +152,15 @@ static class Program {
 		resolvedPath = Path.GetFullPath (resolvedPath);
 		var comparison = OperatingSystem.IsWindows () || OperatingSystem.IsMacOS () ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
 		if (!string.Equals (path, resolvedPath, comparison))
-			return ResolveDirectoryPath (resolvedPath);
+			return ResolvePath (resolvedPath);
 		return resolvedPath;
+	}
+
+	static bool IsSameOrChildDirectory (string parentDirectory, string path)
+	{
+		var comparison = OperatingSystem.IsWindows () || OperatingSystem.IsMacOS () ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+		var parentPrefix = Path.EndsInDirectorySeparator (parentDirectory) ? parentDirectory : parentDirectory + Path.DirectorySeparatorChar;
+		return string.Equals (parentDirectory, path, comparison) || path.StartsWith (parentPrefix, comparison);
 	}
 
 	static void EnsureNoSymbolicLinks (string directoryPath)
@@ -165,7 +180,10 @@ static class Program {
 	// Creates the drop for OneFuzz. We only fuzz on Linux: the code we fuzz is platform-independent managed code.
 	static void Prepare (string dropDirectory)
 	{
-		var buildDirectory = AppContext.BaseDirectory;
+		var buildDirectory = ResolvePath (AppContext.BaseDirectory);
+		dropDirectory = ResolvePath (dropDirectory);
+		if (IsSameOrChildDirectory (buildDirectory, dropDirectory))
+			throw new ArgumentException ("The drop directory must be outside the build output directory.", nameof (dropDirectory));
 		Directory.CreateDirectory (dropDirectory);
 
 		foreach (var file in Directory.GetFiles (buildDirectory, "*.dll")) {

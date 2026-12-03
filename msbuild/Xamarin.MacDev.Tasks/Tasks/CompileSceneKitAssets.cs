@@ -101,7 +101,7 @@ namespace Xamarin.MacDev.Tasks {
 
 		static string GetDirectoryName (string path)
 		{
-			return Path.GetDirectoryName (path) ?? throw new IOException (string.Format (MSBStrings.E7207, path));
+			return Path.GetDirectoryName (path) ?? throw new IOException (string.Format (MSBStrings.E7208, path));
 		}
 
 		public override bool Execute ()
@@ -179,7 +179,7 @@ namespace Xamarin.MacDev.Tasks {
 					continue;
 				}
 				if (catalogOutputs.TryGetValue (scnassets, out var existingCatalogOutput) && !string.Equals (existingCatalogOutput, catalogOutput, StringComparison.OrdinalIgnoreCase)) {
-					Log.LogError (MSBStrings.E7204 /* The SceneKit catalog '{0}' has inconsistent output paths '{1}' and '{2}'. */, scnassets, existingCatalogOutput, catalogOutput);
+					Log.LogError (MSBStrings.E7205 /* The SceneKit catalog '{0}' has inconsistent output paths '{1}' and '{2}'. */, scnassets, existingCatalogOutput, catalogOutput);
 					continue;
 				}
 				catalogOutputs [scnassets] = catalogOutput;
@@ -197,7 +197,7 @@ namespace Xamarin.MacDev.Tasks {
 				var outputItemSpec = Path.Combine (IntermediateOutputPath, ToolName, AppBundleName, normalizedLogicalName);
 				var output = new TaskItem (outputItemSpec);
 				if (selectedOutputOwners.TryGetValue (outputPath, out var existingOwner)) {
-					Log.LogError (MSBStrings.E7203 /* SceneKit asset files from catalogs '{0}' and '{1}' both map to output path '{2}'. */, existingOwner, scnassets, outputPath);
+					Log.LogError (MSBStrings.E7204 /* SceneKit asset files from catalogs '{0}' and '{1}' both map to output path '{2}'. */, existingOwner, scnassets, outputPath);
 				} else {
 					selectedOutputOwners.Add (outputPath, scnassets);
 				}
@@ -225,7 +225,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			foreach (var catalog in catalogOutputs.Keys) {
 				if (PathUtils.IsSymlinkOrContainsSymlinks (catalog))
-					Log.LogWarning (MSBStrings.W7209, catalog);
+					Log.LogWarning (MSBStrings.W7210, catalog);
 			}
 
 			if (modified.Count == 0) {
@@ -274,7 +274,7 @@ namespace Xamarin.MacDev.Tasks {
 							var result = CopySceneKitAssets (item.Source, temporaryOutput, stagingIntermediate, cancellationToken).GetAwaiter ().GetResult ();
 							if (result.ExitCode == 0 && !cancellationToken.IsCancellationRequested) {
 								if (!Directory.Exists (temporaryOutput)) {
-									Log.LogError (MSBStrings.E7205 /* The SceneKit asset tool did not create its expected output directory '{0}' for catalog '{1}'. */, temporaryOutput, item.Source);
+									Log.LogError (MSBStrings.E7206 /* The SceneKit asset tool did not create its expected output directory '{0}' for catalog '{1}'. */, temporaryOutput, item.Source);
 								} else {
 									lock (stagingLock)
 										stagedWork.Add ((item.Source, item.Output, temporaryOutput, item.TriggerOutput));
@@ -298,7 +298,7 @@ namespace Xamarin.MacDev.Tasks {
 					var relativeOutput = PathUtils.AbsoluteToRelative (stagedCatalog.Output, expectedOutput.Output);
 					var stagedOutput = Path.Combine (stagedCatalog.TemporaryOutput, relativeOutput);
 					if (!ExistsOrIsSymlink (stagedCatalog.TemporaryOutput, stagedOutput))
-						Log.LogError (MSBStrings.E7206 /* The SceneKit asset tool did not produce the expected output '{0}' for catalog '{1}'. */, expectedOutput.Output, expectedOutput.Source);
+						Log.LogError (MSBStrings.E7207 /* The SceneKit asset tool did not produce the expected output '{0}' for catalog '{1}'. */, expectedOutput.Output, expectedOutput.Source);
 				}
 
 				if (Log.HasLoggedErrors)
@@ -343,12 +343,12 @@ namespace Xamarin.MacDev.Tasks {
 						if (conflictingCatalog is null && outputDirectoryOwners.TryGetValue (outputFile, out var descendantCatalog))
 							conflictingCatalog = descendantCatalog;
 						if (conflictingCatalog is not null) {
-							Log.LogError (MSBStrings.E7203 /* SceneKit asset files from catalogs '{0}' and '{1}' both map to output path '{2}'. */, conflictingCatalog, item.Source, outputFile);
+							Log.LogError (MSBStrings.E7204 /* SceneKit asset files from catalogs '{0}' and '{1}' both map to output path '{2}'. */, conflictingCatalog, item.Source, outputFile);
 							continue;
 						}
 
 						if (outputOwners.TryGetValue (outputFile, out var otherCatalog) && !string.Equals (otherCatalog, item.Source, StringComparison.OrdinalIgnoreCase)) {
-							Log.LogError (MSBStrings.E7203 /* SceneKit asset files from catalogs '{0}' and '{1}' both map to output path '{2}'. */, otherCatalog, item.Source, outputFile);
+							Log.LogError (MSBStrings.E7204 /* SceneKit asset files from catalogs '{0}' and '{1}' both map to output path '{2}'. */, otherCatalog, item.Source, outputFile);
 							continue;
 						}
 
@@ -438,11 +438,11 @@ namespace Xamarin.MacDev.Tasks {
 			if (PathUtils.TryIsSymlink (path, out var isSymlink) && isSymlink) {
 				PathUtils.FileDelete (path);
 				if (PathUtils.TryIsSymlink (path, out isSymlink) && isSymlink)
-					throw new IOException (string.Format (MSBStrings.E7207, path));
+					throw new IOException (string.Format (MSBStrings.E7208, path));
 			} else if (File.Exists (path)) {
 				File.Delete (path);
 			} else if (Directory.Exists (path)) {
-				throw new IOException (string.Format (MSBStrings.E7207, path));
+				throw new IOException (string.Format (MSBStrings.E7208, path));
 			}
 		}
 
@@ -469,7 +469,7 @@ namespace Xamarin.MacDev.Tasks {
 			if (PathUtils.TryIsSymlink (path, out var isSymlink) && isSymlink) {
 				PathUtils.FileDelete (path);
 				if (PathUtils.TryIsSymlink (path, out isSymlink) && isSymlink)
-					throw new IOException (string.Format (MSBStrings.E7207, path));
+					throw new IOException (string.Format (MSBStrings.E7208, path));
 			}
 
 			if (File.Exists (path))
@@ -486,7 +486,7 @@ namespace Xamarin.MacDev.Tasks {
 					if (PathUtils.TryIsSymlink (directory, out var isSymlink) && isSymlink) {
 						PathUtils.FileDelete (directory);
 						if (PathUtils.TryIsSymlink (directory, out isSymlink) && isSymlink)
-							Log.LogError (MSBStrings.E7207, directory);
+							Log.LogError (MSBStrings.E7208, directory);
 						continue;
 					}
 
@@ -499,7 +499,7 @@ namespace Xamarin.MacDev.Tasks {
 						if (PathUtils.TryIsSymlink (directory, out isSymlink) && isSymlink) {
 							PathUtils.FileDelete (directory);
 							if (PathUtils.TryIsSymlink (directory, out isSymlink) && isSymlink)
-								Log.LogError (MSBStrings.E7207, directory);
+								Log.LogError (MSBStrings.E7208, directory);
 							containsSymlink = true;
 							break;
 						}
@@ -511,14 +511,14 @@ namespace Xamarin.MacDev.Tasks {
 					if (PathUtils.TryIsSymlink (item.TriggerOutput, out isSymlink) && isSymlink) {
 						PathUtils.FileDelete (item.TriggerOutput);
 						if (PathUtils.TryIsSymlink (item.TriggerOutput, out isSymlink) && isSymlink)
-							Log.LogError (MSBStrings.E7207, item.TriggerOutput);
+							Log.LogError (MSBStrings.E7208, item.TriggerOutput);
 					} else if (File.Exists (item.TriggerOutput)) {
 						File.Delete (item.TriggerOutput);
 					}
 				} catch (IOException e) {
-					Log.LogError (MSBStrings.E7208, item.TriggerOutput, e.Message);
+					Log.LogError (MSBStrings.E7209, item.TriggerOutput, e.Message);
 				} catch (UnauthorizedAccessException e) {
-					Log.LogError (MSBStrings.E7208, item.TriggerOutput, e.Message);
+					Log.LogError (MSBStrings.E7209, item.TriggerOutput, e.Message);
 				}
 			}
 		}

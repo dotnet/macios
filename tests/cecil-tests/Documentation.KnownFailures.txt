@@ -47980,7 +47980,6 @@ T:AVFoundation.AVSampleBufferRenderSynchronizer
 T:AVFoundation.AVSampleBufferRequest
 T:AVFoundation.AVSampleBufferRequestDirection
 T:AVFoundation.AVSampleBufferVideoRenderer
-T:AVFoundation.AVSampleBufferVideoRendererLoadVideoPerformanceMetricsCallback
 T:AVFoundation.AVSampleCursor
 T:AVFoundation.AVSampleCursorAudioDependencyInfo
 T:AVFoundation.AVSemanticSegmentationMatte

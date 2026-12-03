@@ -27186,6 +27186,8 @@ namespace AVFoundation {
 		void LoadVideoPerformanceMetrics (AVSampleBufferVideoRendererLoadVideoPerformanceMetricsCallback completionHandler);
 	}
 
+	/// <summary>Represents the completion handler for loading the video performance metrics of an <see cref="AVFoundation.AVSampleBufferVideoRenderer" />.</summary>
+	/// <param name="videoPerformanceMetrics">The video performance metrics, or <see langword="null" /> if they are not available.</param>
 	delegate void AVSampleBufferVideoRendererLoadVideoPerformanceMetricsCallback ([NullAllowed] AVVideoPerformanceMetrics videoPerformanceMetrics);
 
 	// the property types here are pure guesswork, Apple's documentation or headers don't say anything at all

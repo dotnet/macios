@@ -290,7 +290,7 @@ public partial class Generator {
 					print ($"return values [{n}]!.Value;"); // The ! is required due to https://github.com/dotnet/roslyn/issues/79004.
 					n++;
 				} else {
-					PrintUnsafeContextStart ();
+					PrintUnsafeContextStart ("The fixed array slot remains pinned while its address is passed to the native symbol cache.");
 					print ("fixed (IntPtr *storage = &values [{0}])", n++);
 					indent++;
 					print ("return Dlfcn.CachePointer (Libraries.{0}.Handle, \"{1}\", storage);", libname, fa.SymbolName);

@@ -119,13 +119,21 @@ public partial class Generator {
 		indent--;
 		print ("} else {");
 		indent++;
-		print ("unsafe {");
-		indent++;
+		if (UsesUpdatedMemorySafetyRules) {
+			PrintUnsafeContextStart ("The stack-local ObjCSuper and its address remain valid for this synchronous initWithCoder native call.");
+		} else {
+			print ("unsafe {");
+			indent++;
+		}
 		print ("var __objc_super__ = new global::ObjCRuntime.ObjCSuper (this);");
 		print ("h = global::ObjCRuntime.Messaging.{0}_objc_msgSendSuper_{0} (&__objc_super__, Selector.GetHandle (\"initWithCoder:\"), coder.Handle);", NativeHandleType);
 		print ("GC.KeepAlive (this);");
-		indent--;
-		print ("}");
+		if (UsesUpdatedMemorySafetyRules) {
+			PrintUnsafeContextEnd ();
+		} else {
+			indent--;
+			print ("}");
+		}
 		indent--;
 		print ("}");
 		print ("InitializeHandle (h, \"initWithCoder:\");");

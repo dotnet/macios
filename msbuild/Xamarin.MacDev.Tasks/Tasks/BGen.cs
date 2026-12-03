@@ -59,7 +59,7 @@ namespace Xamarin.MacDev.Tasks {
 
 		public bool ProcessEnums { get; set; }
 
-		public bool UpdatedMemorySafetyRules { get; set; }
+		public int MemorySafetyRulesVersion { get; set; }
 
 		public bool UseExternalProcess { get; set; }
 
@@ -111,8 +111,7 @@ namespace Xamarin.MacDev.Tasks {
 			if (ProcessEnums)
 				cmd.Add ("/process-enums");
 
-			if (UpdatedMemorySafetyRules)
-				cmd.Add ("/updated-memory-safety-rules");
+			cmd.Add ($"/memory-safety-rules-version:{MemorySafetyRulesVersion}");
 
 			if (EmitDebugInformation)
 				cmd.Add ("/debug");

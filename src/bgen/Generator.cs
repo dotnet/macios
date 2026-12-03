@@ -114,37 +114,40 @@ public partial class Generator : IMemberGatherer {
 	public bool InlineSelectors;
 
 	/// <summary>
-	/// Generate code for the C# compiler's 'updated-memory-safety-rules' feature.
+	/// Generate code for the C# compiler's updated memory-safety rules.
 	/// Under those rules the 'unsafe' modifier has no effect on types and delegates,
 	/// and on members it no longer creates an unsafe context for the body (instead it
-	/// requires callers to be in an unsafe context). Generated members only need an
-	/// unsafe context to implement the binding (calling 'unsafe extern' P/Invokes,
-	/// creating blocks, taking pointers), which is not an obligation of the caller, so
-	/// in this mode the bodies are wrapped in 'unsafe { }' blocks instead.
+	/// requires callers to be in an unsafe context). Generated bodies that need an
+	/// unsafe context to implement the binding are wrapped in 'unsafe { }' blocks.
 	/// </summary>
-	public bool UpdatedMemorySafetyRules;
+	public int MemorySafetyRulesVersion;
 
 	// The 'unsafe ' modifier for types, delegates and members that only need an unsafe context for their implementation.
-	internal string UnsafeModifier => UpdatedMemorySafetyRules ? string.Empty : "unsafe ";
+	internal bool UsesUpdatedMemorySafetyRules => MemorySafetyRulesVersion >= 2;
+	internal string UnsafeModifier => UsesUpdatedMemorySafetyRules ? string.Empty : "unsafe ";
 
 	// Opens an unsafe context for a body that was declared without the 'unsafe' modifier (see UnsafeModifier).
-	void PrintUnsafeContextStart ()
+	void PrintUnsafeContextStart (string safetyRationale)
 	{
-		if (!UpdatedMemorySafetyRules)
+		if (!UsesUpdatedMemorySafetyRules)
 			return;
+		print ("// SAFETY: {0}", safetyRationale);
 		print ("unsafe {");
 		indent++;
 	}
 
 	// Wraps a single generated statement in an unsafe context (see UnsafeModifier).
-	string InUnsafeContext (string statement)
+	string InUnsafeContext (string statement, string safetyRationale)
 	{
-		return UpdatedMemorySafetyRules ? $"unsafe {{ {statement} }}" : statement;
+		if (!UsesUpdatedMemorySafetyRules)
+			return statement;
+		var indentedStatement = string.Join ("\n\t", statement.Split ('\n'));
+		return $"// SAFETY: {safetyRationale}\nunsafe {{\n\t{indentedStatement}\n}}";
 	}
 
 	void PrintUnsafeContextEnd ()
 	{
-		if (!UpdatedMemorySafetyRules)
+		if (!UsesUpdatedMemorySafetyRules)
 			return;
 		indent--;
 		print ("}");
@@ -1115,6 +1118,7 @@ public partial class Generator : IMemberGatherer {
 			returnType = "ushort";
 
 		var receiverType = method_name.IndexOf ("objc_msgSendSuper", StringComparison.Ordinal) != -1 ? "ObjCSuper*" : "IntPtr";
+		print (m, "\t\t// SAFETY: The binding supplies runtime-owned handles and selector; pointer arguments must remain valid for this synchronous call under the caller-side unsafe contract.");
 		print (m, "\t\tpublic unsafe extern static {0} {1} ({3}{4} receiver, IntPtr selector{2});",
 			   returnType, method_name, b.ToString (),
 			   (need_stret && aligned) ? "IntPtr* retval, " : "",
@@ -1372,16 +1376,20 @@ public partial class Generator : IMemberGatherer {
 			print (m, "\t\tstatic internal System.Reflection.Assembly this_assembly = typeof (Messaging).Assembly;\n");
 			// IntPtr_objc_msgSend[Super]: for init
 			print (m, "\t\t[DllImport (LIBOBJC_DYLIB, EntryPoint=\"objc_msgSend\")]");
+			print (m, "\t\t// SAFETY: Generated bindings call this with a live Objective-C receiver handle and the runtime-provided init selector.");
 			print (m, "\t\tpublic unsafe extern static IntPtr IntPtr_objc_msgSend (IntPtr receiever, IntPtr selector);");
 			send_methods ["IntPtr_objc_msgSend"] = "IntPtr_objc_msgSend";
 			print (m, "\t\t[DllImport (LIBOBJC_DYLIB, EntryPoint=\"objc_msgSendSuper\")]");
+			print (m, "\t\t// SAFETY: Generated bindings pass a stack-local ObjCSuper receiver that remains valid for this synchronous native call.");
 			print (m, "\t\tpublic unsafe extern static IntPtr IntPtr_objc_msgSendSuper (ObjCSuper* receiever, IntPtr selector);");
 			send_methods ["IntPtr_objc_msgSendSuper"] = "IntPtr_objc_msgSendSuper";
 			// IntPtr_objc_msgSendSuper_IntPtr: for initWithCoder:
 			print (m, "\t\t[DllImport (LIBOBJC_DYLIB, EntryPoint=\"objc_msgSend\")]");
+			print (m, "\t\t// SAFETY: Generated bindings pass live receiver, selector, and coder handles to this synchronous initializer call.");
 			print (m, "\t\tpublic unsafe extern static IntPtr IntPtr_objc_msgSend_IntPtr (IntPtr receiever, IntPtr selector, IntPtr arg1);");
 			send_methods ["IntPtr_objc_msgSend_IntPtr"] = "IntPtr_objc_msgSend_IntPtr";
 			print (m, "\t\t[DllImport (LIBOBJC_DYLIB, EntryPoint=\"objc_msgSendSuper\")]");
+			print (m, "\t\t// SAFETY: Generated bindings pass a stack-local ObjCSuper receiver and live coder handle for this synchronous native call.");
 			print (m, "\t\tpublic unsafe extern static IntPtr IntPtr_objc_msgSendSuper_IntPtr (ObjCSuper* receiever, IntPtr selector, IntPtr arg1);");
 			send_methods ["IntPtr_objc_msgSendSuper_IntPtr"] = "IntPtr_objc_msgSendSuper_IntPtr";
 		}
@@ -1666,7 +1674,7 @@ public partial class Generator : IMemberGatherer {
 			print ("[UserDelegateType (typeof ({0}))]", ti.UserDelegate);
 			print ("internal static {2}{0} Invoke ({1}) {{", ti.ReturnType, ti.Parameters, UnsafeModifier);
 			indent++;
-			PrintUnsafeContextStart ();
+			PrintUnsafeContextStart ("The unmanaged ABI caller must keep the block and any pointer arguments valid for the duration of this callback.");
 			print ("var del = BlockLiteral.GetTarget<{0}> (block);", ti.UserDelegate);
 			bool is_void = ti.ReturnType == "void";
 			// FIXME: right now we only support 'null' when the delegate does not return a value
@@ -1718,7 +1726,7 @@ public partial class Generator : IMemberGatherer {
 			print ("internal static {1}BlockLiteral CreateBlock ({0} callback)", ti.UserDelegate, UnsafeModifier);
 			print ("{");
 			indent++;
-			PrintUnsafeContextStart ();
+			PrintUnsafeContextStart ("The function pointer targets the matching UnmanagedCallersOnly trampoline, and the BlockLiteral retains the callback.");
 			print ("delegate* unmanaged<{0}> trampoline = &Invoke;", ti.FunctionPointerSignature);
 			print ("return new BlockLiteral (trampoline, callback, typeof ({0}), nameof (Invoke));", ti.StaticName);
 			PrintUnsafeContextEnd ();
@@ -1740,7 +1748,7 @@ public partial class Generator : IMemberGatherer {
 			// This constructor dereferences the block pointer, so callers must pass a valid block: keep it 'unsafe' in all modes.
 			print ("public unsafe {0} (BlockLiteral *block) : base (block)", ti.NativeInvokerName);
 			print ("{"); indent++;
-			PrintUnsafeContextStart ();
+			PrintUnsafeContextStart ("The caller must pass a live BlockLiteral; this constructor dereferences it to recover the managed delegate.");
 			print ("invoker = block->GetDelegateForBlock<{0}> ();", ti.DelegateName);
 			PrintUnsafeContextEnd ();
 			indent--; print ("}");
@@ -1753,7 +1761,7 @@ public partial class Generator : IMemberGatherer {
 			print ("");
 			print_generated_code ();
 			print ("public {1}static {0}? Create (IntPtr block)\n{{", ti.UserDelegate, UnsafeModifier); indent++;
-			PrintUnsafeContextStart ();
+			PrintUnsafeContextStart ("The Objective-C runtime supplies this live block handle to the generated trampoline.");
 			print ("if (block == IntPtr.Zero)"); indent++;
 			print ("return null;"); indent--;
 			print ($"var del = ({ti.UserDelegate}?) GetExistingManagedDelegate (block);");
@@ -1766,7 +1774,7 @@ public partial class Generator : IMemberGatherer {
 			print_generated_code ();
 			print ("{2}{0} Invoke ({1})", TypeManager.FormatType (null, mi.ReturnType), string_pars.ToString (), UnsafeModifier);
 			print ("{"); indent++;
-			PrintUnsafeContextStart ();
+			PrintUnsafeContextStart ("The native invoker retains BlockPointer and uses it only for this synchronous callback invocation.");
 			string? cast_a = "", cast_b = "";
 			bool use_temp_return;
 
@@ -3171,8 +3179,12 @@ public partial class Generator : IMemberGatherer {
 
 		// For super calls on instance methods, emit a stack-allocated ObjCSuper and pass its address.
 		if (supercall && !minfo.is_static) {
-			print ("unsafe {");
-			indent++;
+			if (UsesUpdatedMemorySafetyRules) {
+				PrintUnsafeContextStart ("The stack-local ObjCSuper and its address remain valid for this synchronous Objective-C call.");
+			} else {
+				print ("unsafe {");
+				indent++;
+			}
 			print ("var __objc_super__ = new global::ObjCRuntime.ObjCSuper ({0});", target_name);
 			receiver = "&__objc_super__";
 		} else {
@@ -3270,8 +3282,12 @@ public partial class Generator : IMemberGatherer {
 		}
 
 		if (supercall && !minfo.is_static) {
-			indent--;
-			print ("}"); // close unsafe block
+			if (UsesUpdatedMemorySafetyRules) {
+				PrintUnsafeContextEnd ();
+			} else {
+				indent--;
+				print ("}"); // close unsafe block
+			}
 		}
 	}
 
@@ -3664,7 +3680,7 @@ public partial class Generator : IMemberGatherer {
 		}
 
 		indent++;
-		PrintUnsafeContextStart ();
+		PrintUnsafeContextStart ("Generated pointer/ref arguments remain subject to the caller's signature contract; runtime handles and temporary marshalling buffers stay valid through this synchronous native call.");
 		// if the namespace/type needs it and if the member is NOT marked as safe (don't check)
 		// if the namespace/type does NOT need it and if the member is marked as NOT safe (do check)
 		if (type_needs_thread_checks ? (minfo.threadCheck != ThreadCheck.Off) : (minfo.threadCheck == ThreadCheck.On))
@@ -3859,7 +3875,12 @@ public partial class Generator : IMemberGatherer {
 			} else if (align is not null) {
 				print ("if (aligned_assigned)");
 				indent++;
-				print ("unsafe {{ ret = *({0} *) aligned_ret; }}", TypeManager.FormatType (mi.DeclaringType, mi.ReturnType));
+				if (UsesUpdatedMemorySafetyRules) {
+					print ("// SAFETY: aligned_ret points into the return buffer allocated above and remains valid until this value is copied.");
+					print ("ret = *({0} *) aligned_ret;", TypeManager.FormatType (mi.DeclaringType, mi.ReturnType));
+				} else {
+					print ("unsafe {{ ret = *({0} *) aligned_ret; }}", TypeManager.FormatType (mi.DeclaringType, mi.ReturnType));
+				}
 				indent--;
 				print ("Marshal.FreeHGlobal (ret_alloced);");
 				print ("return ret;");
@@ -5013,7 +5034,7 @@ public partial class Generator : IMemberGatherer {
 					print ("[MonoNativeFunctionWrapper]\n");
 
 				var accessibility = mi.DeclaringType.IsInternal (this) ? "internal" : "public";
-				var isUnsafe = !UpdatedMemorySafetyRules && (mi.GetParameters ().Any ((v => v.ParameterType.IsPointer)) || mi.ReturnType.IsPointer);
+				var isUnsafe = !UsesUpdatedMemorySafetyRules && (mi.GetParameters ().Any ((v => v.ParameterType.IsPointer)) || mi.ReturnType.IsPointer);
 				print ("{3}{4} delegate {0} {1} ({2});",
 					   TypeManager.RenderType (mi.ReturnType, mi.ReturnTypeCustomAttributes),
 					   shortName,
@@ -6434,8 +6455,10 @@ public partial class Generator : IMemberGatherer {
 							}
 							var indentation = 3;
 							WriteIsDirectBindingCondition (sw, ref indentation, is_direct_binding, is_direct_binding_value,
-														   () => InUnsafeContext (string.Format ("InitializeHandle (global::{1}.IntPtr_objc_msgSend (this.Handle, global::ObjCRuntime.{0}), \"init\");", initSelector, NamespaceCache.Messaging)),
-														   () => string.Format ("unsafe {{\nvar __objc_super__ = new global::ObjCRuntime.ObjCSuper (this);\nInitializeHandle (global::{1}.IntPtr_objc_msgSendSuper (&__objc_super__, global::ObjCRuntime.{0}), \"init\");\nGC.KeepAlive (this);\n}}", initSelector, NamespaceCache.Messaging));
+														   () => InUnsafeContext (string.Format ("InitializeHandle (global::{1}.IntPtr_objc_msgSend (this.Handle, global::ObjCRuntime.{0}), \"init\");", initSelector, NamespaceCache.Messaging),
+															   "this.Handle and the init selector are runtime-issued and valid for this synchronous Objective-C initializer call."),
+														   () => InUnsafeContext (string.Format ("var __objc_super__ = new global::ObjCRuntime.ObjCSuper (this);\nInitializeHandle (global::{1}.IntPtr_objc_msgSendSuper (&__objc_super__, global::ObjCRuntime.{0}), \"init\");\nGC.KeepAlive (this);", initSelector, NamespaceCache.Messaging),
+															   "The stack-local ObjCSuper and its address remain valid for this synchronous native call."));
 
 							WriteMarkDirtyIfDerived (sw, type);
 							sw.WriteLine ("\t\t}");
@@ -6467,8 +6490,10 @@ public partial class Generator : IMemberGatherer {
 								}
 								var indentation = 3;
 								WriteIsDirectBindingCondition (sw, ref indentation, is_direct_binding, is_direct_binding_value,
-															   () => InUnsafeContext (string.Format ("InitializeHandle (global::{1}.IntPtr_objc_msgSend_IntPtr (this.Handle, {0}, coder.Handle), \"initWithCoder:\");", initWithCoderSelector, NamespaceCache.Messaging)),
-															   () => string.Format ("unsafe {{\nvar __objc_super__ = new global::ObjCRuntime.ObjCSuper (this);\nInitializeHandle (global::{1}.IntPtr_objc_msgSendSuper_IntPtr (&__objc_super__, {0}, coder.Handle), \"initWithCoder:\");\nGC.KeepAlive (this);\n}}", initWithCoderSelector, NamespaceCache.Messaging));
+															   () => InUnsafeContext (string.Format ("InitializeHandle (global::{1}.IntPtr_objc_msgSend_IntPtr (this.Handle, {0}, coder.Handle), \"initWithCoder:\");", initWithCoderSelector, NamespaceCache.Messaging),
+																   "this.Handle, coder.Handle, and the initWithCoder selector are runtime-issued and valid for this synchronous native call."),
+															   () => InUnsafeContext (string.Format ("var __objc_super__ = new global::ObjCRuntime.ObjCSuper (this);\nInitializeHandle (global::{1}.IntPtr_objc_msgSendSuper_IntPtr (&__objc_super__, {0}, coder.Handle), \"initWithCoder:\");\nGC.KeepAlive (this);", initWithCoderSelector, NamespaceCache.Messaging),
+																   "The stack-local ObjCSuper and its address remain valid for this synchronous native call."));
 								WriteMarkDirtyIfDerived (sw, type);
 								sw.WriteLine ("\t\t\tGC.KeepAlive (coder);");
 							} else {
@@ -7320,12 +7345,20 @@ public partial class Generator : IMemberGatherer {
 							print ("return {0} is not null;", mi.Name.PascalCase ());
 							--indent;
 						}
-						print ("unsafe {");
-						indent++;
+						if (UsesUpdatedMemorySafetyRules) {
+							PrintUnsafeContextStart ("The stack-local ObjCSuper receiver remains valid for this synchronous respondsToSelector native call.");
+						} else {
+							print ("unsafe {");
+							indent++;
+						}
 						print ("var __objc_super__ = new global::ObjCRuntime.ObjCSuper (this);");
 						print ("return global::" + NamespaceCache.Messaging + ".bool_objc_msgSendSuper_IntPtr (&__objc_super__, " + selRespondsToSelector + ", selHandle) != 0;");
-						indent--;
-						print ("}");
+						if (UsesUpdatedMemorySafetyRules) {
+							PrintUnsafeContextEnd ();
+						} else {
+							indent--;
+							print ("}");
+						}
 						--indent;
 						print ("}");
 
@@ -7333,6 +7366,7 @@ public partial class Generator : IMemberGatherer {
 						// bool_objc_msgSendSuper_IntPtr: for respondsToSelector:
 						if (!send_methods.ContainsKey ("bool_objc_msgSendSuper_IntPtr")) {
 							print (m, "[DllImport (LIBOBJC_DYLIB, EntryPoint=\"objc_msgSendSuper\")]");
+							print (m, "\t\t// SAFETY: The generated caller passes a stack-local ObjCSuper receiver and a live selector handle for this synchronous native call.");
 							print (m, "public unsafe extern static byte bool_objc_msgSendSuper_IntPtr (ObjCSuper* receiever, IntPtr selector, IntPtr arg1);");
 							RegisterMethodName ("bool_objc_msgSendSuper_IntPtr");
 						}

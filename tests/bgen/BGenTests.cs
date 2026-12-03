@@ -1,5 +1,6 @@
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 
 using Mono.Cecil;
 using Mono.Cecil.Cil;
@@ -2150,22 +2151,32 @@ namespace Test {
 		}
 
 		[Test]
-		[TestCase (Profile.iOS, false)]
-		[TestCase (Profile.iOS, true)]
-		[TestCase (Profile.MacCatalyst, true)]
-		public void UpdatedMemorySafetyRules (Profile profile, bool updatedMemorySafetyRules)
+		[TestCase (Profile.iOS, 0)]
+		[TestCase (Profile.iOS, 1)]
+		[TestCase (Profile.iOS, 2)]
+		[TestCase (Profile.iOS, 3)]
+		[TestCase (Profile.MacCatalyst, 2)]
+		public void MemorySafetyRulesVersion (Profile profile, int memorySafetyRulesVersion)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
 			var bgen = BuildFile (profile, (tool) => {
 				tool.ProcessEnums = true;
-				tool.UpdatedMemorySafetyRules = updatedMemorySafetyRules;
+				tool.MemorySafetyRulesVersion = memorySafetyRulesVersion;
 			}, "updated-memory-safety-rules.cs");
 
 			var generatedSources = string.Join ("\n", Directory.GetFiles (bgen.TmpDirectory!, "*.g.cs", SearchOption.AllDirectories).Select (File.ReadAllText));
 			Assert.That (generatedSources, Does.Contain ("public unsafe extern static IntPtr IntPtr_objc_msgSend ("), "Classified extern declaration");
-			if (updatedMemorySafetyRules) {
+			var unsafeExterns = Regex.Matches (generatedSources, @"(?m)^\s*public unsafe extern\b").Count;
+			var documentedUnsafeExterns = Regex.Matches (generatedSources, @"(?m)^\s*// SAFETY:[^\r\n]*\r?\n\s*public unsafe extern\b").Count;
+			Assert.That (documentedUnsafeExterns, Is.EqualTo (unsafeExterns), "Every unsafe extern declaration has a SAFETY rationale");
+
+			if (memorySafetyRulesVersion >= 2) {
 				Assert.That (generatedSources, Does.Not.Match (@"\bunsafe\s+(?:[a-z]+\s+)*(?:class|struct|interface|delegate)\b"), "No unsafe types or delegates");
 				Assert.That (generatedSources, Does.Contain ("unsafe {"), "Unsafe contexts");
+				var unsafeBlocks = Regex.Matches (generatedSources, @"(?m)^\s*unsafe\s*\{").Count;
+				var documentedUnsafeBlocks = Regex.Matches (generatedSources, @"(?m)^\s*// SAFETY:[^\r\n]*\r?\n\s*unsafe\s*\{").Count;
+				Assert.That (documentedUnsafeBlocks, Is.EqualTo (unsafeBlocks), "Every unsafe block has a SAFETY rationale");
+				Assert.That (generatedSources, Does.Match (@"\bpublic unsafe\b[^\r\n]*\bPointer\s*\("), "Raw pointer bindings retain their caller-side unsafe contract");
 			}
 		}
 

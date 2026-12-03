@@ -27,6 +27,7 @@ public class MemberInformation {
 	public readonly bool has_inner_wrap_attribute;
 	public readonly ThreadCheck threadCheck;
 	public bool is_unsafe;
+	public bool is_unsafe_signature;
 	public bool is_virtual_method;
 	public bool is_export;
 	public bool is_category_extension;
@@ -144,18 +145,20 @@ public class MemberInformation {
 	{
 		is_basewrapper_protocol_method = isBaseWrapperProtocolMethod;
 		foreach (ParameterInfo pi in mi.GetParameters ()) {
-			if (pi.ParameterType.IsSubclassOf (Generator.TypeCache.System_Delegate)) {
+			if (pi.ParameterType.IsPointer) {
 				is_unsafe = true;
-				break;
-			}
-			if (pi.ParameterType.IsByRef) {
+				is_unsafe_signature = true;
+			} else if (pi.ParameterType.IsByRef || pi.ParameterType.IsSubclassOf (Generator.TypeCache.System_Delegate)) {
 				is_unsafe = true;
-				break;
 			}
 		}
 
-		if (!is_unsafe && mi.ReturnType.IsSubclassOf (Generator.TypeCache.System_Delegate))
+		if (mi.ReturnType.IsPointer) {
 			is_unsafe = true;
+			is_unsafe_signature = true;
+		} else if (mi.ReturnType.IsByRef || mi.ReturnType.IsSubclassOf (Generator.TypeCache.System_Delegate)) {
+			is_unsafe = true;
+		}
 
 		var wrapAttribute = AttributeManager.GetCustomAttribute<WrapAttribute> (mi);
 		if (selector is not null) {
@@ -206,8 +209,12 @@ public class MemberInformation {
 	public MemberInformation (Generator generator, IMemberGatherer gather, PropertyInfo pi, Type type, bool is_interface_impl = false)
 		: this (generator, gather, pi, type, is_interface_impl, false, false, false)
 	{
-		if (pi.PropertyType.IsSubclassOf (Generator.TypeCache.System_Delegate))
+		if (pi.PropertyType.IsPointer) {
 			is_unsafe = true;
+			is_unsafe_signature = true;
+		} else if (pi.PropertyType.IsSubclassOf (Generator.TypeCache.System_Delegate)) {
+			is_unsafe = true;
+		}
 
 		var export = Generator.GetExportAttribute (pi, out wrap_method);
 		if (export is not null)
@@ -256,7 +263,7 @@ public class MemberInformation {
 	{
 		string mods = "";
 
-		mods += is_unsafe && !Generator.UpdatedMemorySafetyRules ? "unsafe " : null;
+		mods += is_unsafe && (!Generator.UsesUpdatedMemorySafetyRules || is_unsafe_signature) ? "unsafe " : null;
 		mods += is_new ? "new " : "";
 
 		if (is_sealed) {

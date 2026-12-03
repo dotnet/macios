@@ -222,6 +222,60 @@ namespace Xamarin.Tests {
 			Assert.That (File.ReadAllText (registrarItemsPath), Does.Not.Contain ("<_RegistrarFile Include="), "_RegistrarFile.items");
 		}
 
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "Full")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "SdkOnly")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "Full")]
+		public void PartialStaticWithTrimming (ApplePlatform platform, string runtimeIdentifier, string linkMode)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
+
+			var projectPath = GenerateProject (platform, nameof (PartialStaticWithTrimming), runtimeIdentifier, out var appPath);
+			File.WriteAllText (Path.Combine (Path.GetDirectoryName (projectPath)!, "Main.cs"), """
+				// Copyright (c) Microsoft Corporation.
+				// Licensed under the MIT License.
+
+				using System;
+				using Foundation;
+				using ObjCRuntime;
+
+				class Program {
+					static void Main ()
+					{
+						if (Class.Lookup (new Class (typeof (NSObject))) != typeof (NSObject))
+							throw new InvalidOperationException ("The platform registrar returned the wrong type.");
+						Console.WriteLine (Environment.GetEnvironmentVariable ("MAGIC_WORD"));
+					}
+				}
+				""");
+
+			var properties = GetDefaultProperties (runtimeIdentifier);
+			properties ["UseMonoRuntime"] = "false";
+			properties ["Registrar"] = "partial-static";
+			properties ["MtouchLink"] = linkMode;
+			if (platform == ApplePlatform.iOS)
+				properties ["EnableCodeSigning"] = "false";
+			DotNet.AssertBuild (projectPath, properties);
+
+			var platformAssemblyName = $"Microsoft.{platform.AsString ()}.dll";
+			var originalAssemblyPath = Path.Combine (GetBinDir (projectPath, platform, runtimeIdentifier), platformAssemblyName);
+			var linkedAssemblyPath = Path.Combine (GetObjDir (projectPath, platform, runtimeIdentifier), "linked", platformAssemblyName);
+			using var originalAssembly = File.OpenRead (originalAssemblyPath);
+			using var linkedAssembly = File.OpenRead (linkedAssemblyPath);
+			Assert.That (System.Security.Cryptography.SHA256.HashData (linkedAssembly), Is.EqualTo (System.Security.Cryptography.SHA256.HashData (originalAssembly)), "Untrimmed platform assembly");
+
+			var nativeExecutable = GetNativeExecutable (platform, appPath!);
+			var platformAssembly = Path.Combine (appPath!, GetRelativeAssemblyDirectory (platform), platformAssemblyName);
+			using var module = ModuleDefinition.ReadModule (platformAssembly);
+			Assert.That (File.ReadAllBytes (nativeExecutable).AsSpan ().IndexOf (System.Text.Encoding.ASCII.GetBytes (module.Mvid.ToString ())), Is.GreaterThanOrEqualTo (0), "Platform registrar MVID");
+
+			var environment = new Dictionary<string, string?> {
+				{ "XAMARIN_VALIDATE_STATIC_REGISTRAR_CODE", "1" },
+			};
+			ExecuteWithMagicWordAndAssert (platform, runtimeIdentifier, nativeExecutable, environment);
+		}
+
 		// This test does evil things that the AOT runtime complains about, so it only works when not running the AOT compiler (aka x64 when using Mono).
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-x64")]
 		[TestCase (ApplePlatform.MacOSX, "osx-x64")]

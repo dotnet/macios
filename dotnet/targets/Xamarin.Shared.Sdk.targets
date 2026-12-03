@@ -967,6 +967,13 @@
 			>
 				<TrimMode>copy</TrimMode> <!-- Don't use 'copyused', because that might still end up saving some assemblies, and if that's the platform assembly, it may break the partial static registrar -->
 			</ResolvedFileToPublish>
+			<!-- The prebuilt registrar contains metadata tokens from the original platform assembly. -->
+			<ResolvedFileToPublish
+				Update="@(ResolvedFileToPublish)"
+				Condition="'$(Registrar)' == 'partial-static' And '%(ResolvedFileToPublish.Filename)' == '$(_PlatformAssemblyName)' And '%(ResolvedFileToPublish.Extension)' == '.dll'"
+			>
+				<TrimMode>copy</TrimMode>
+			</ResolvedFileToPublish>
 		</ItemGroup>
 
 		<ItemGroup>

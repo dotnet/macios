@@ -45,7 +45,26 @@ variables:
 
 trigger: none
 
-pr: none  # DIAGNOSTIC: disabled while iterating on Windows -mt failures
+pr:
+  autoCancel: true
+  branches:
+    include:
+    - '*'  # yes, you do need the quote, * has meaning in yamls
+  paths:
+    exclude:
+    - .github
+    - docs
+    - CODEOWNERS
+    - ISSUE_TEMPLATE.md
+    - LICENSE
+    - NOTICE.txt
+    - SECURITY.MD
+    - README.md
+    - src/README.md
+    - tools/mtouch/README.md
+    - msbuild/Xamarin.Localization.MSBuild/README.md
+    - '**/TranslatedAssemblies/*.*.resx'
+    - 'macios/Localize/**'
 
 extends:
   template: azure-pipelines/MicroBuild.1ES.Official.yml@CustomPipelineTemplates

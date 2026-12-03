@@ -2,8 +2,10 @@
 // Licensed under the MIT License.
 
 using System;
+using System.ComponentModel;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using SharpFuzz;
@@ -91,8 +93,9 @@ static class Program {
 		var sourcePrefix = Path.EndsInDirectorySeparator (sourceDirectory) ? sourceDirectory : sourceDirectory + Path.DirectorySeparatorChar;
 		if (string.Equals (sourceDirectory, outputDirectory, comparison) || outputDirectory.StartsWith (sourcePrefix, comparison))
 			throw new ArgumentException ("The instrumentation output directory must be outside the build output directory.", nameof (outputDirectory));
-		if (Directory.Exists (outputDirectory))
-			EnsureNoSymbolicLinks (outputDirectory);
+		if (Directory.Exists (outputDirectory) || File.Exists (outputDirectory))
+			throw new IOException ($"The instrumentation output directory already exists: '{outputDirectory}'.");
+		EnsureNoSymbolicLinks (sourceDirectory);
 
 		CopyDirectory (sourceDirectory, outputDirectory);
 		foreach (var assembly in targetAssemblies)
@@ -101,7 +104,35 @@ static class Program {
 
 	static string ResolveDirectoryPath (string path)
 	{
-		path = Path.GetFullPath (path);
+		path = Path.TrimEndingDirectorySeparator (Path.GetFullPath (path));
+		if (OperatingSystem.IsMacOS () || OperatingSystem.IsLinux ()) {
+			var isMacOS = OperatingSystem.IsMacOS ();
+			var resolvedPointer = isMacOS ? RealPathMacOS (path, IntPtr.Zero) : RealPathLinux (path, IntPtr.Zero);
+			if (resolvedPointer != IntPtr.Zero) {
+				try {
+					return Marshal.PtrToStringUTF8 (resolvedPointer) ?? throw new IOException ($"Could not resolve path '{path}'.");
+				} finally {
+					if (isMacOS)
+						FreeMacOS (resolvedPointer);
+					else
+						FreeLinux (resolvedPointer);
+				}
+			}
+
+			var error = Marshal.GetLastPInvokeError ();
+			if (error != 2)
+				throw new IOException ($"Could not resolve path '{path}'.", new Win32Exception (error));
+			var parent = Path.GetDirectoryName (path);
+			if (string.IsNullOrEmpty (parent) || string.Equals (parent, path, StringComparison.Ordinal))
+				throw new IOException ($"Could not resolve path '{path}'.", new Win32Exception (error));
+			return Path.Combine (ResolveDirectoryPath (parent), Path.GetFileName (path));
+		}
+
+		return ResolveWindowsDirectoryPath (path);
+	}
+
+	static string ResolveWindowsDirectoryPath (string path)
+	{
 		var root = Path.GetPathRoot (path) ?? throw new ArgumentException ($"The path '{path}' has no root.", nameof (path));
 		var resolvedPath = root;
 		foreach (var component in path [root.Length..].Split (Path.DirectorySeparatorChar, StringSplitOptions.RemoveEmptyEntries)) {
@@ -128,7 +159,7 @@ static class Program {
 
 		foreach (var entry in directory.EnumerateFileSystemInfos ()) {
 			if (entry.LinkTarget is not null)
-				throw new IOException ($"The instrumentation output directory contains a symbolic link: '{entry.FullName}'.");
+				throw new IOException ($"The build output directory contains a symbolic link: '{entry.FullName}'.");
 			if (entry is DirectoryInfo subdirectory)
 				EnsureNoSymbolicLinks (subdirectory.FullName);
 		}
@@ -232,4 +263,16 @@ static class Program {
 		foreach (var subDirectory in Directory.GetDirectories (sourceDirectory))
 			CopyDirectory (subDirectory, Path.Combine (destinationDirectory, Path.GetFileName (subDirectory)));
 	}
+
+	[DllImport ("libSystem.B.dylib", EntryPoint = "realpath", SetLastError = true)]
+	static extern IntPtr RealPathMacOS ([MarshalAs (UnmanagedType.LPUTF8Str)] string path, IntPtr resolvedPath);
+
+	[DllImport ("libSystem.B.dylib", EntryPoint = "free")]
+	static extern void FreeMacOS (IntPtr pointer);
+
+	[DllImport ("libc.so.6", EntryPoint = "realpath", SetLastError = true)]
+	static extern IntPtr RealPathLinux ([MarshalAs (UnmanagedType.LPUTF8Str)] string path, IntPtr resolvedPath);
+
+	[DllImport ("libc.so.6", EntryPoint = "free")]
+	static extern void FreeLinux (IntPtr pointer);
 }

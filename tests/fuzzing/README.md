@@ -55,7 +55,8 @@ dotnet tests/fuzzing/bin/Debug/net10.0/macios-fuzzing.dll --prepare path/to/drop
 
 To fuzz locally you need Linux and
 [libfuzzer-dotnet](https://github.com/Metalnem/libfuzzer-dotnet) (it doesn't
-build on macOS). First create an instrumented copy of the harness:
+build on macOS). First create an instrumented copy of the harness in a new
+output directory:
 
 ```shell
 dotnet tests/fuzzing/bin/Debug/net10.0/macios-fuzzing.dll --instrument /tmp/fuzzing

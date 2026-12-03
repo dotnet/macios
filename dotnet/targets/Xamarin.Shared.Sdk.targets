@@ -968,9 +968,11 @@
 				<TrimMode>copy</TrimMode> <!-- Don't use 'copyused', because that might still end up saving some assemblies, and if that's the platform assembly, it may break the partial static registrar -->
 			</ResolvedFileToPublish>
 		</ItemGroup>
-		<Warning
+		<MacDevMessage
 			Condition="'$(Registrar)' == 'partial-static' And '$(PublishTrimmed)' == 'true' And '%(ResolvedFileToPublish.Filename)' == '$(_PlatformAssemblyName)' And '%(ResolvedFileToPublish.Extension)' == '.dll' And '%(ResolvedFileToPublish.TrimMode)' != 'copy' And ('%(ResolvedFileToPublish.TrimMode)' != '' Or '$(TrimMode)' != 'copy')"
-			Text="Trimming the assembly '$(_PlatformAssemblyName).dll' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly."
+			FormatArguments="$(_PlatformAssemblyName).dll"
+			ResourceName="PartialStaticTrimmingNotSupported"
+			Warning="true"
 		/>
 		<ItemGroup>
 			<!-- The prebuilt registrar contains metadata tokens from the original platform assembly. -->

@@ -3,7 +3,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
 
@@ -36,19 +35,17 @@ namespace Xamarin.Bundler {
 			Disable = 1,
 		}
 
-		static ConditionalWeakTable<IToolLog, Dictionary<int, WarningLevel>> warning_levels = new ();
-
 		public static Dictionary<int, WarningLevel>? GetWarningLevels (IToolLog log)
 		{
-			warning_levels.TryGetValue (log, out var log_warning_levels);
-			return log_warning_levels;
+			return log.WarningLevels;
 		}
 
 		public static bool TryGetWarningLevel (IToolLog log, int code, out WarningLevel warningLevel)
 		{
 			warningLevel = default;
 
-			if (warning_levels.TryGetValue (log, out var log_warning_levels)) {
+			var log_warning_levels = log.WarningLevels;
+			if (log_warning_levels is not null) {
 				// code -1: all codes
 				if (log_warning_levels.TryGetValue (-1, out warningLevel))
 					return true;
@@ -70,10 +67,7 @@ namespace Xamarin.Bundler {
 
 		public static void SetWarningLevel (IToolLog log, WarningLevel level, int? code = null /* if null, apply to all warnings */)
 		{
-			if (!warning_levels.TryGetValue (log, out var log_warning_levels)) {
-				log_warning_levels = new Dictionary<int, WarningLevel> ();
-				warning_levels.Add (log, log_warning_levels);
-			}
+			var log_warning_levels = log.WarningLevels ??= new Dictionary<int, WarningLevel> ();
 			if (code.HasValue) {
 				log_warning_levels [code.Value] = level;
 			} else {

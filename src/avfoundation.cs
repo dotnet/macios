@@ -24005,6 +24005,10 @@ namespace AVFoundation {
 		void ReverseEvents ();
 	}
 
+	/// <summary>Represents the block that is called for each music event while enumerating the events of a track.</summary>
+	/// <param name="event">The event being enumerated.</param>
+	/// <param name="timeStamp">On input, the position of the event in beats. Set it to move the event to a different position.</param>
+	/// <param name="removeEvent">Set this to <see langword="true" /> to remove the event from the track.</param>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	delegate void AVMusicEventEnumerationBlock (AVMusicEvent @event, out double timeStamp, out bool removeEvent);
 

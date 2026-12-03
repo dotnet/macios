@@ -1139,7 +1139,19 @@ namespace Foundation {
 						inflight.CancellationTokenSource.Cancel ();
 						inflight.Errored = true;
 
-						var exc = inflight.Exception ?? createExceptionForNSError (error ?? serverError!);  // client errors wont happen if we get server errors
+						var nativeException = createExceptionForNSError (error ?? serverError!);
+						var nativeExceptionIsSecureConnectionError = nativeException is HttpRequestException requestException &&
+							requestException.HttpRequestError == HttpRequestError.SecureConnectionError;
+						Exception? exception;
+						bool isClientCertificateException;
+						lock (inflight.Lock) {
+							exception = inflight.Exception;
+							isClientCertificateException = inflight.IsClientCertificateException;
+						}
+						if (isClientCertificateException && !nativeExceptionIsSecureConnectionError)
+							exception = null;
+
+						var exc = exception ?? nativeException;  // client errors wont happen if we get server errors
 						inflight.CompletionSource.TrySetException (exc);
 						inflight.Stream.TrySetException (exc);
 					} else {
@@ -1296,6 +1308,7 @@ namespace Foundation {
 						// that allows the developer to identify this, ask the user for a certificate, add it to the ClientCertificates collection
 						// and then re-try the request.
 						lock (inflight.Lock) {
+							inflight.IsClientCertificateException = true;
 							inflight.Exception = new HttpRequestException (HttpRequestError.SecureConnectionError, "An error occurred while sending the request.",
 								new WebException ("Error: Certificate Required",
 									new AuthenticationException ("Error: Certificate Required"),
@@ -1505,6 +1518,7 @@ namespace Foundation {
 			public HttpResponseMessage? Response { get; set; }
 
 			public Exception? Exception { get; set; }
+			public bool IsClientCertificateException { get; set; }
 			public bool ResponseSent { get; set; }
 			public bool Errored { get; set; }
 			public bool Disposed { get; set; }

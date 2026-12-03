@@ -5,6 +5,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Net;
 using System.Net.Http;
@@ -44,15 +45,19 @@ namespace MonoTests.System.Net.Http {
 			var done = TestRuntime.TryRunAsync (TimeSpan.FromSeconds (30), async () => {
 				using var handler = new NSUrlSessionHandler (configuration);
 				using var client = new HttpClient (handler);
-				await client.GetAsync ($"https://{domain}.test/{(int) code}").ConfigureAwait (false);
+				await client.GetAsync ($"https://{domain}.test/{((int) code).ToString (CultureInfo.InvariantCulture)}").ConfigureAwait (false);
 			}, out var exception);
 
 			Assert.That (done, Is.True, "Request timed out");
-			Assert.That (exception, Is.TypeOf<HttpRequestException> (), "Exception");
-			var requestException = (HttpRequestException) exception!;
+			var requestException = exception as HttpRequestException;
+			Assert.That (requestException, Is.Not.Null, "Exception");
+			if (requestException is null)
+				return;
 			Assert.That (requestException.HttpRequestError, Is.EqualTo (expected), "HttpRequestError");
-			Assert.That (requestException.InnerException, Is.TypeOf<NSErrorException> (), "Inner exception");
-			var innerException = (NSErrorException) requestException.InnerException!;
+			var innerException = requestException.InnerException as NSErrorException;
+			Assert.That (innerException, Is.Not.Null, "Inner exception");
+			if (innerException is null)
+				return;
 			Assert.That (innerException.Code, Is.EqualTo ((nint) code), "Native error code");
 			Assert.That (requestException.Message, Is.EqualTo (innerException.Error.LocalizedDescription), "Message");
 		}
@@ -66,7 +71,7 @@ namespace MonoTests.System.Net.Http {
 			public static new NSUrlRequest GetCanonicalRequest (NSUrlRequest request) => request;
 
 			[Export ("initWithRequest:cachedResponse:client:")]
-			public FailingUrlProtocol (NSUrlRequest request, NSCachedUrlResponse cachedResponse, INSUrlProtocolClient client)
+			public FailingUrlProtocol (NSUrlRequest request, NSCachedUrlResponse? cachedResponse, INSUrlProtocolClient client)
 				: base (request, cachedResponse, client)
 			{
 			}
@@ -74,13 +79,15 @@ namespace MonoTests.System.Net.Http {
 			[Export ("startLoading")]
 			public override void StartLoading ()
 			{
-				var url = Request.Url!;
+				var url = Request.Url;
+				if (url is null || !int.TryParse (url.LastPathComponent, NumberStyles.Integer, CultureInfo.InvariantCulture, out var errorCode))
+					throw new InvalidOperationException ("The URL must contain an error code in its last path component.");
 				var domain = url.Host switch {
 					"url.test" => NSError.NSUrlErrorDomain,
 					"network.test" => NSError.CFNetworkErrorDomain,
 					_ => NSError.CocoaErrorDomain,
 				};
-				using var error = new NSError (domain, int.Parse (url.LastPathComponent!));
+				using var error = new NSError (domain, errorCode);
 				Client.FailedWithError (this, error);
 			}
 
@@ -108,15 +115,20 @@ namespace MonoTests.System.Net.Http {
 				}, out var exception);
 
 				Assert.That (done, Is.True, "Request timed out");
-				Assert.That (exception, Is.TypeOf<HttpRequestException> (), "Exception");
-				var requestException = (HttpRequestException) exception!;
+				var requestException = exception as HttpRequestException;
+				Assert.That (requestException, Is.Not.Null, "Exception");
+				if (requestException is null)
+					return;
 				Assert.That (requestException.HttpRequestError, Is.EqualTo (HttpRequestError.SecureConnectionError), "HttpRequestError");
 				if (callback == 0) {
 					Assert.That (requestException.InnerException, Is.TypeOf<NSErrorException> (), "Inner exception");
 				} else {
 					Assert.That (requestException.Message, Is.EqualTo ("An error occurred while sending the request."), "Message");
-					Assert.That (requestException.InnerException, Is.TypeOf<WebException> (), "Inner exception");
-					Assert.That (requestException.InnerException!.Message, Is.EqualTo ("Error: TrustFailure"), "Inner exception message");
+					var innerException = requestException.InnerException as WebException;
+					Assert.That (innerException, Is.Not.Null, "Inner exception");
+					if (innerException is null)
+						return;
+					Assert.That (innerException.Message, Is.EqualTo ("Error: TrustFailure"), "Inner exception message");
 				}
 			} finally {
 				listener.Cancel ();

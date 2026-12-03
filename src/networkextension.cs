@@ -159,103 +159,156 @@ namespace NetworkExtension {
 		SystemDenied = 17,
 	}
 
+	/// <summary>Enumerates the grades of a content filter.</summary>
 	[NoTV]
 	[NoiOS]
 	[NoMacCatalyst]
 	[Native]
 	enum NEFilterManagerGrade : long {
+		/// <summary>The filter acts as a firewall and can block some network traffic. Firewall filters see traffic before other filters.</summary>
 		Firewall = 1,
+		/// <summary>The filter inspects network traffic. Inspector filters see traffic after firewall filters.</summary>
 		Inspector = 2,
 	}
 
+	/// <summary>Enumerates the directions of network traffic.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NETrafficDirection : long {
+		/// <summary>Any direction.</summary>
 		Any = 0,
+		/// <summary>Inbound traffic.</summary>
 		Inbound = 1,
+		/// <summary>Outbound traffic.</summary>
 		Outbound = 2,
 	}
 
+	/// <summary>Enumerates the protocols a network rule matches.</summary>
 	[NoTV]
 	[NoiOS]
 	[NoMacCatalyst]
 	[Native]
 	enum NENetworkRuleProtocol : long {
+		/// <summary>Matches TCP and UDP traffic.</summary>
 		Any = 0,
+		/// <summary>TCP.</summary>
 		Tcp = 1,
+		/// <summary>UDP.</summary>
 		Udp = 2,
 	}
 
+	/// <summary>Enumerates the verdicts a packet filter can give for a packet.</summary>
 	[NoTV]
 	[NoiOS]
 	[NoMacCatalyst]
 	[Native]
 	enum NEFilterPacketProviderVerdict : long {
+		/// <summary>Allows the packet.</summary>
 		Allow = 0,
+		/// <summary>Drops the packet.</summary>
 		Drop = 1,
+		/// <summary>Delays the packet until a later verdict.</summary>
 		Delay = 2,
 	}
 
+	/// <summary>Enumerates the events reported for a network flow.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NEFilterReportEvent : long {
+		/// <summary>A new flow.</summary>
 		NewFlow = 1,
+		/// <summary>A decision to allow or block, made after analyzing some of the flow's data.</summary>
 		DataDecision = 2,
+		/// <summary>The flow was closed.</summary>
 		FlowClosed = 3,
+		/// <summary>The latest statistics of the flow.</summary>
 		[NoiOS]
 		[NoMacCatalyst]
 		Statistics = 4,
 	}
 
+	/// <summary>Enumerates how often a content filter gets flow reports.</summary>
 	[NoTV, NoiOS, NoMacCatalyst]
 	[Native]
 	enum NEFilterReportFrequency : long {
+		/// <summary>No reports.</summary>
 		None,
+		/// <summary>Low frequency, about every 5 seconds.</summary>
 		Low,
+		/// <summary>Medium frequency, about every second.</summary>
 		Medium,
+		/// <summary>High frequency, about every half second.</summary>
 		High,
 	}
 
+	/// <summary>Enumerates the attributes of the data read by a content filter.</summary>
 	[NoTV, NoiOS, NoMacCatalyst]
 	[Native]
 	public enum NEFilterDataAttribute : long {
+		/// <summary>The data includes the IP header.</summary>
 		HasIpHeader = 1,
 	}
 
+	/// <summary>Enumerates the security types of a Wi-Fi hotspot network.</summary>
 	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	enum NEHotspotNetworkSecurityType : long {
+		/// <summary>An open network.</summary>
 		Open = 0,
+		/// <summary>A WEP network.</summary>
 		Wep = 1,
+		/// <summary>A WPA, WPA2 or WPA3 network that uses a pre-shared secret.</summary>
 		Personal = 2,
+		/// <summary>An enterprise network.</summary>
 		Enterprise = 3,
+		/// <summary>The security type isn't known.</summary>
 		Unknown = 4,
 	}
 
+	/// <summary>Enumerates the errors reported by a VPN connection.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (17, 0)]
 	[Native]
 	[ErrorDomain ("NEVPNConnectionErrorDomain")]
 	public enum NEVpnConnectionError : long {
+		/// <summary>The connection was terminated because the system slept for a long time.</summary>
 		Overslept = 1,
+		/// <summary>The connection couldn't be established because the system isn't connected to a network.</summary>
 		NoNetworkAvailable = 2,
+		/// <summary>The connection was terminated because the network conditions changed in a way that couldn't be recovered from.</summary>
 		UnrecoverableNetworkChange = 3,
+		/// <summary>The connection couldn't be established because the configuration is invalid.</summary>
 		ConfigurationFailed = 4,
+		/// <summary>The address of the VPN server couldn't be determined.</summary>
 		ServerAddressResolutionFailed = 5,
+		/// <summary>Network communication with the VPN server failed.</summary>
 		ServerNotResponding = 6,
+		/// <summary>The VPN server is no longer working.</summary>
 		ServerDead = 7,
+		/// <summary>The VPN server rejected the user credentials.</summary>
 		AuthenticationFailed = 8,
+		/// <summary>The client certificate is invalid.</summary>
 		ClientCertificateInvalid = 9,
+		/// <summary>The client certificate isn't valid yet.</summary>
 		ClientCertificateNotYetValid = 10,
+		/// <summary>The client certificate has expired.</summary>
 		ClientCertificateExpired = 11,
+		/// <summary>The VPN plug-in stopped unexpectedly.</summary>
 		PluginFailed = 12,
+		/// <summary>The VPN configuration couldn't be found.</summary>
 		ConfigurationNotFound = 13,
+		/// <summary>The VPN plug-in couldn't be found or needs to be updated.</summary>
 		PluginDisabled = 14,
+		/// <summary>The VPN protocol negotiation failed.</summary>
 		NegotiationFailed = 15,
+		/// <summary>The VPN server ended the connection.</summary>
 		ServerDisconnected = 16,
+		/// <summary>The server certificate is invalid.</summary>
 		ServerCertificateInvalid = 17,
+		/// <summary>The server certificate isn't valid yet.</summary>
 		ServerCertificateNotYetValid = 18,
+		/// <summary>The server certificate has expired.</summary>
 		ServerCertificateExpired = 19,
 	}
 
@@ -4995,12 +5048,16 @@ namespace NetworkExtension {
 	}
 
 
+	/// <summary>Enumerates the verdicts a URL filter can give for a URL.</summary>
 	[MacCatalyst (26, 0), NoTV, Mac (26, 0), iOS (26, 0)]
 	[Native]
 	[NativeName ("NEURLFilterVerdict")]
 	public enum NEUrlFilterVerdict : long {
+		/// <summary>The validation failed.</summary>
 		Unknown = 1,
+		/// <summary>The URL should be allowed.</summary>
 		Allow = 2,
+		/// <summary>The URL should be denied.</summary>
 		Deny = 3,
 	}
 
@@ -5014,12 +5071,16 @@ namespace NetworkExtension {
 		void GetVerdict (NSUrl url, Action<NEUrlFilterVerdict> completionHandler);
 	}
 
+	/// <summary>Enumerates the post-quantum key exchange methods of IKEv2.</summary>
 	[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	[NativeName ("NEVPNIKEv2PostQuantumKeyExchangeMethod")]
 	public enum NEVpnIkev2PostQuantumKeyExchangeMethod : long {
+		/// <summary>Doesn't perform a post-quantum key exchange.</summary>
 		None = 0,
+		/// <summary>Post-quantum key exchange method 36 (ML-KEM-768).</summary>
 		Method36 = 36,
+		/// <summary>Post-quantum key exchange method 37 (ML-KEM-1024).</summary>
 		Method37 = 37
 	}
 }

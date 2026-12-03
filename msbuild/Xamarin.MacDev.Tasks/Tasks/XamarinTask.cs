@@ -165,13 +165,13 @@ namespace Xamarin.MacDev.Tasks {
 			return PlatformFrameworkHelper.GetSdkPlatform (Platform, isSimulator);
 		}
 
-		internal protected System.Threading.Tasks.Task<Execution> ExecuteAsync (string fileName, IList<string> arguments, Dictionary<string, string?>? environment = null, bool showErrorIfFailure = true, string? workingDirectory = null, CancellationToken? cancellationToken = null)
+		internal protected System.Threading.Tasks.Task<Execution> ExecuteAsync (string fileName, IList<string> arguments, Dictionary<string, string?>? environment = null, bool showErrorIfFailure = true, string? workingDirectory = null, CancellationToken? cancellationToken = null, bool suppressErrorIfCancelled = false)
 		{
-			return ExecuteAsync (this, fileName, arguments, SdkDevPath, environment, showErrorIfFailure, workingDirectory, cancellationToken);
+			return ExecuteAsync (this, fileName, arguments, SdkDevPath, environment, showErrorIfFailure, workingDirectory, cancellationToken, suppressErrorIfCancelled);
 		}
 
 		static int executionCounter;
-		static async System.Threading.Tasks.Task<Execution> ExecuteAsync (Task task, string fileName, IList<string> arguments, string? sdkDevPath = null, Dictionary<string, string?>? environment = null, bool showErrorIfFailure = true, string? workingDirectory = null, CancellationToken? cancellationToken = null)
+		static async System.Threading.Tasks.Task<Execution> ExecuteAsync (Task task, string fileName, IList<string> arguments, string? sdkDevPath = null, Dictionary<string, string?>? environment = null, bool showErrorIfFailure = true, string? workingDirectory = null, CancellationToken? cancellationToken = null, bool suppressErrorIfCancelled = false)
 		{
 			var log = task.Log;
 			// Create a new dictionary if we're given one, to make sure we don't change the caller's dictionary.
@@ -189,7 +189,9 @@ namespace Xamarin.MacDev.Tasks {
 			if (!string.IsNullOrEmpty (workingDirectory)) {
 				log.LogMessage (MessageImportance.Low, "    Working directory: {0}", workingDirectory);
 			} else {
+#pragma warning disable MSBuildTask0002 // This reads the current directory only for diagnostic output.
 				log.LogMessage (MessageImportance.Low, "    Current directory: {0}", Environment.CurrentDirectory);
+#pragma warning restore MSBuildTask0002
 			}
 			if (launchEnvironment?.Any () == true) {
 				log.LogMessage (MessageImportance.Low, "    With environment:");
@@ -209,7 +211,7 @@ namespace Xamarin.MacDev.Tasks {
 				log.LogMessage (importance, output);
 			}
 
-			if (showErrorIfFailure && rv.ExitCode != 0) {
+			if (showErrorIfFailure && rv.ExitCode != 0 && (!suppressErrorIfCancelled || cancellationToken?.IsCancellationRequested != true)) {
 				var stderr = rv.Output.StandardError.Trim ();
 				if (stderr.Length > 1024)
 					stderr = stderr.Substring (0, 1024);
@@ -316,6 +318,8 @@ namespace Xamarin.MacDev.Tasks {
 			if (directories is null)
 				yield break;
 
+			// Multithreadable tasks don't call this method; this is verified by the MultiThreadableTaskTest cecil test.
+#pragma warning disable MSBuildTask0003
 			foreach (var dir in directories) {
 				// Don't try to find files if we don't have a directory in the first place (or it doesn't exist).
 				if (!Directory.Exists (dir))
@@ -324,6 +328,7 @@ namespace Xamarin.MacDev.Tasks {
 				foreach (var file in Directory.EnumerateFiles (dir, "*", SearchOption.AllDirectories))
 					yield return new TaskItem (file);
 			}
+#pragma warning restore MSBuildTask0003
 		}
 
 		protected internal static IEnumerable<ITaskItem> CreateItemsForAllFilesRecursively (IEnumerable<ITaskItem>? directories)
@@ -394,6 +399,8 @@ namespace Xamarin.MacDev.Tasks {
 		#endregion
 
 		#region Xamarin.Bundler.IToolLog
+		Dictionary<int, Xamarin.Bundler.ErrorHelper.WarningLevel>? IToolLog.WarningLevels { get; set; }
+
 		void IToolLog.Log (string message)
 		{
 			((ICustomLogger) this).LogInfo (message);

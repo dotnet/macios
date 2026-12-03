@@ -244,8 +244,9 @@ namespace Xamarin.Tests {
 			var result = DotNet.AssertBuild (projectPath, properties);
 
 			var platformAssemblyName = $"Microsoft.{platform.AsString ()}.dll";
-			var warnings = BinLog.GetBuildLogWarnings (result.BinLogPath).Select (v => v.Message);
-			Assert.That (warnings, Does.Contain ($"Trimming the assembly '{platformAssemblyName}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly."), "Trimming warning");
+			var warnings = BinLog.GetBuildLogWarnings (result.BinLogPath).Where (v => v.Code == "MT7203").ToArray ();
+			Assert.That (warnings.Length, Is.EqualTo (1), "Trimming warning count");
+			Assert.That (warnings [0].Message, Is.EqualTo ($"Trimming the assembly '{platformAssemblyName}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly."), "Trimming warning");
 			var originalAssemblyPath = Path.Combine (GetBinDir (projectPath, platform, runtimeIdentifier), platformAssemblyName);
 			var linkedAssemblyPath = Path.Combine (GetObjDir (projectPath, platform, runtimeIdentifier), "linked", platformAssemblyName);
 			using var originalAssembly = File.OpenRead (originalAssemblyPath);

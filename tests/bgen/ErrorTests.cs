@@ -110,7 +110,7 @@ namespace UnusedInterfaces {
 			if (warningLevel == "error") {
 				bgen.AssertExecuteError ("unused interfaces treated as errors");
 				bgen.AssertError (1130, string.Format (message, "Unused"));
-				// Warnings promoted to errors stop API parsing at the first ignored interface.
+				// Warnings promoted to errors stop at the first ignored interface.
 				bgen.AssertErrorCount (1);
 			} else {
 				bgen.AssertExecute ("unused interfaces");
@@ -172,6 +172,9 @@ namespace RecognizedInterfaces {
 		string Value { get; }
 	}
 
+	[NoiOS, NoMac]
+	interface UnavailableArgumentsDefinition {}
+
 	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage (""bgen"", ""BI1130"", Justification = ""Inlined into BoundClass."")]
 	interface NotificationContainer {
 		[Notification (typeof (NotificationArguments))]
@@ -230,6 +233,69 @@ namespace CoreSourceInterfaces {
 			bgen.AssertExecute ("managed core-source interface");
 			bgen.AssertNoWarnings ();
 			bgen.AssertType ("CoreSourceInterfaces.IManaged");
+		}
+
+		[TestCase (Profile.iOS, false)]
+		[TestCase (Profile.iOS, true)]
+		[TestCase (Profile.macOSMobile, false)]
+		[TestCase (Profile.macOSMobile, true)]
+		public void BI1130_UnusedNotificationReferences (Profile profile, bool disableWarning)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
+			var bgen = new BGenTool {
+				Profile = profile,
+				NoWarn = disableWarning ? "1130" : null,
+			};
+			bgen.CreateTemporaryBinding (@"
+using Foundation;
+using ObjCRuntime;
+
+namespace UnusedNotifications {
+	class ManagedHelper {
+		[System.Runtime.Versioning.UnsupportedOSPlatform (""windows"")]
+		public string Value { get; }
+	}
+
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage (""bgen"", ""BI1130"")]
+	interface UnusedHelper {
+		[Notification (typeof (UnusedArguments))]
+		[Field (""UnusedNotification"", LibraryName = ""__Internal"")]
+		NSString UnusedNotification { get; }
+	}
+
+	[BaseType (typeof (NSObject))]
+	interface BoundClass {
+		[Notification (typeof (NonFieldArguments))]
+		[Export (""value"")]
+		NSString Value { get; }
+
+		[NoiOS, NoMac]
+		[Notification (typeof (UnavailableArguments))]
+		[Field (""UnavailableNotification"", LibraryName = ""__Internal"")]
+		NSString UnavailableNotification { get; }
+	}
+
+	[NoiOS, NoMac]
+	[BaseType (typeof (NSObject))]
+	interface UnavailableClass {
+		[Notification (typeof (UnavailableTypeArguments))]
+		[Field (""UnavailableTypeNotification"", LibraryName = ""__Internal"")]
+		NSString UnavailableTypeNotification { get; }
+	}
+
+	interface UnusedArguments {}
+	interface NonFieldArguments {}
+	interface UnavailableArguments {}
+	interface UnavailableTypeArguments {}
+}");
+			bgen.AssertExecute ("notification references that do not generate event arguments");
+			if (disableWarning) {
+				bgen.AssertNoWarnings ();
+				return;
+			}
+			foreach (var name in new [] { "UnusedArguments", "NonFieldArguments", "UnavailableArguments", "UnavailableTypeArguments" })
+				bgen.AssertWarning (1130, $"The interface 'UnusedNotifications.{name}' is being ignored because it does not have a [BaseType], [Protocol], [Static], [Partial] or [StrongDictionary] attribute.");
+			bgen.AssertWarningCount (4);
 		}
 
 		[Test]

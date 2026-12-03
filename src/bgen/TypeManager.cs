@@ -722,27 +722,12 @@ public class TypeManager {
 				strongDictionaries.Add (t);
 		}
 
-		var notificationTypes = new HashSet<Type> ();
-		foreach (var type in apiTypes) {
-			foreach (var property in type.GetProperties ()) {
-				foreach (var notification in AttributeManager.GetCustomAttributes<NotificationAttribute> (property)) {
-					if (notification.Type is not null)
-						notificationTypes.Add (notification.Type);
-				}
-			}
-		}
-		foreach (var type in ignoredInterfaces) {
-			if (notificationTypes.Contains (type))
-				continue;
-			if (AttributeManager.GetCustomAttributes<UnconditionalSuppressMessageAttribute> (type).Any (attribute => attribute.Category == "bgen" && attribute.CheckId == "BI1130"))
-				continue;
-			ErrorHelper.Warning (BindingTouch, 1130, type.FullName);
-		}
-
 		// we should sort the types based on the full name
 		var typesArray = types.ToArray ();
 		Array.Sort (typesArray, (a, b) => string.CompareOrdinal (a.FullName, b.FullName));
 
-		return new (typesArray, strongDictionaries.ToArray (), api);
+		return new (typesArray, strongDictionaries.ToArray (), api) {
+			IgnoredInterfaces = ignoredInterfaces.ToArray (),
+		};
 	}
 }

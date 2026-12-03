@@ -1518,6 +1518,14 @@ public partial class Generator : IMemberGatherer {
 		print (m, "\t}\n}");
 		m.Close ();
 
+		foreach (var type in api.IgnoredInterfaces) {
+			if (type.IsUnavailable (this) || notification_event_arg_types.ContainsKey (type))
+				continue;
+			if (AttributeManager.GetCustomAttributes<System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessageAttribute> (type).Any (attribute => attribute.Category == "bgen" && attribute.CheckId == "BI1130"))
+				continue;
+			ErrorHelper.Warning (BindingTouch, 1130, type.FullName);
+		}
+
 		// Generate strong argument types
 		GenerateStrongDictionaryTypes ();
 

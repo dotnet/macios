@@ -47682,7 +47682,6 @@ T:AVFoundation.AVAssetExportPresetApple
 T:AVFoundation.AVAssetExportSession
 T:AVFoundation.AVAssetExportSessionResumptionState
 T:AVFoundation.AVAssetImageGenerator
-T:AVFoundation.AVAssetLoadTracksCallback
 T:AVFoundation.AVAssetPlaybackAssistant
 T:AVFoundation.AVAssetPlaybackAssistantLoadPlaybackConfigurationOptionsHandler
 T:AVFoundation.AVAssetReader

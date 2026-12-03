@@ -5918,6 +5918,9 @@ namespace AVFoundation {
 	/// <param name="track">The loaded track, or <see langword="null" /> if it could not be loaded.</param>
 	/// <param name="error">The error if the track could not be loaded, otherwise <see langword="null" />.</param>
 	delegate void AVAssetLoadTrackCallback ([NullAllowed] AVAssetTrack track, [NullAllowed] NSError error);
+	/// <summary>Represents the completion handler for loading multiple tracks from an <see cref="AVFoundation.AVAsset" />.</summary>
+	/// <param name="tracks">The loaded tracks, or <see langword="null" /> if they could not be loaded.</param>
+	/// <param name="error">The error if the tracks could not be loaded, otherwise <see langword="null" />.</param>
 	delegate void AVAssetLoadTracksCallback ([NullAllowed] AVAssetTrack [] tracks, [NullAllowed] NSError error);
 
 	interface IAVFragmentMinding { }

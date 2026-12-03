@@ -47831,7 +47831,6 @@ T:AVFoundation.AVFragmentedAssetMinder
 T:AVFoundation.AVFragmentedAssetTrack
 T:AVFoundation.AVFragmentedMovie
 T:AVFoundation.AVFragmentedMovie_AVFragmentedMovieTrackInspection
-T:AVFoundation.AVFragmentedMovieLoadTracksCallback
 T:AVFoundation.AVFragmentedMovieMinder
 T:AVFoundation.AVFragmentedMovieTrack
 T:AVFoundation.AVMediaDataStorage

@@ -26373,6 +26373,9 @@ namespace AVFoundation {
 		Granted = ('g' << 24) + ('r' << 16) + ('n' << 8) + 't', // 'grnt'
 	}
 
+	/// <summary>Represents the handler that is called when the system asks the app to change the audio input mute state.</summary>
+	/// <param name="inputShouldBeMuted"><see langword="true" /> if the input should be muted, <see langword="false" /> if it should be unmuted.</param>
+	/// <returns><see langword="true" /> if the app accepts the requested mute state, <see langword="false" /> otherwise.</returns>
 	delegate bool AVAudioApplicationSetInputMuteStateChangeHandler (bool inputShouldBeMuted);
 
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]

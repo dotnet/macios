@@ -991,6 +991,17 @@ namespace Foundation {
 					}
 			}
 
+			void ClearClientCertificateException (InflightData inflight)
+			{
+				lock (inflight.Lock) {
+					if (!inflight.IsClientCertificateException)
+						return;
+
+					inflight.Exception = null;
+					inflight.IsClientCertificateException = false;
+				}
+			}
+
 			[Preserve (Conditional = true)]
 			public override void DidReceiveResponse (NSUrlSession session, NSUrlSessionDataTask dataTask, NSUrlResponse response, Action<NSUrlSessionResponseDisposition> completionHandler)
 			{
@@ -1010,6 +1021,8 @@ namespace Foundation {
 					completionHandler (NSUrlSessionResponseDisposition.Cancel);
 					return;
 				}
+
+				ClearClientCertificateException (inflight);
 
 				try {
 					var urlResponse = (NSHttpUrlResponse) response;
@@ -1219,14 +1232,16 @@ namespace Foundation {
 			[Preserve (Conditional = true)]
 			public override void WillPerformHttpRedirection (NSUrlSession session, NSUrlSessionTask task, NSHttpUrlResponse response, NSUrlRequest newRequest, Action<NSUrlRequest?> completionHandler)
 			{
-				if (!sessionHandler.AllowAutoRedirect) {
+				var inflight = GetInflightData (task);
+
+				if (inflight is null) {
 					completionHandler (null);
 					return;
 				}
 
-				var inflight = GetInflightData (task);
+				ClearClientCertificateException (inflight);
 
-				if (inflight is null) {
+				if (!sessionHandler.AllowAutoRedirect) {
 					completionHandler (null);
 					return;
 				}
@@ -1288,6 +1303,7 @@ namespace Foundation {
 						// user callback rejected the certificate, we want to set the exception, else the user will
 						// see as if the request was cancelled.
 						lock (inflight.Lock) {
+							inflight.IsClientCertificateException = false;
 							inflight.Exception = new HttpRequestException (HttpRequestError.SecureConnectionError, "An error occurred while sending the request.", new WebException ("Error: TrustFailure"));
 						}
 						completionHandler (NSUrlSessionAuthChallengeDisposition.CancelAuthenticationChallenge, null!);

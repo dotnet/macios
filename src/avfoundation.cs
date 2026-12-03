@@ -27276,6 +27276,8 @@ namespace AVFoundation {
 		bool ContainsExposureBias (float exposureBias);
 	}
 
+	/// <summary>Represents the callback that is called when the zoom factor of an <see cref="AVFoundation.AVCaptureSystemZoomSlider" /> changes.</summary>
+	/// <param name="videoZoomFactor">The new video zoom factor.</param>
 	delegate void AVCaptureSystemZoomSliderCallback (nfloat videoZoomFactor);
 
 	[TV (18, 0), MacCatalyst (18, 0), Mac (15, 0), iOS (18, 0)]

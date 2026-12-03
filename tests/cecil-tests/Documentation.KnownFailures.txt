@@ -47785,7 +47785,6 @@ T:AVFoundation.AVCaptureSystemExposureBiasSlider
 T:AVFoundation.AVCaptureSystemPressureLevel
 T:AVFoundation.AVCaptureSystemPressureState
 T:AVFoundation.AVCaptureSystemZoomSlider
-T:AVFoundation.AVCaptureSystemZoomSliderCallback
 T:AVFoundation.AVCaptureTimecodeGenerator
 T:AVFoundation.AVCaptureTimecodeSource
 T:AVFoundation.AVComposition

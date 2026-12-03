@@ -3714,6 +3714,47 @@ namespace Xamarin.Tests {
 		}
 
 		[Test]
+		[TestCase (ApplePlatform.MacOSX)]
+		[TestCase (ApplePlatform.MacCatalyst)]
+		public void RaisesUncaughtObjectiveCExceptionEvent (ApplePlatform platform)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			var runtimeIdentifiers = GetDefaultRuntimeIdentifier (platform);
+			var projectPath = GetProjectPath ("ExceptionalTestApp", runtimeIdentifiers, platform, out var appPath);
+			Clean (projectPath);
+			DotNet.AssertBuild (projectPath, GetDefaultProperties ());
+
+			if (!CanExecute (platform, runtimeIdentifiers))
+				return;
+
+			var executable = GetNativeExecutable (platform, appPath);
+			for (var testCase = 3; testCase <= 9; testCase++) {
+				var env = new Dictionary<string, string?> {
+					{ "EXCEPTIONAL_TEST_CASE", testCase.ToString () },
+				};
+				var result = Execute (executable, out var output, out var magicWord, env);
+				var message = $"Test case {testCase}:\n{output}";
+				Assert.That (result.TimedOut, Is.False, message);
+				Assert.That (result.ExitCode, Is.Not.EqualTo (0), message);
+				Assert.That (output, Does.Contain (magicWord), message);
+				Assert.That (output, Does.Not.Contain ("did not terminate"), message);
+				Assert.That (output, Does.Not.Contain ("Unexpected"), message);
+				var expectsNotification = testCase != 5 && testCase != 6;
+				Assert.That (output.Split ("Uncaught event:").Length - 1, Is.EqualTo (expectsNotification ? 1 : 0), message);
+				var managedOrigin = testCase == 7 || testCase == 8;
+				var diagnostic = managedOrigin ? "Original managed exception" : "Objective-C exception thrown.  Name: Uncaught test exception Reason: Uncaught test reason";
+				Assert.That (output, Does.Contain (diagnostic), message);
+				if (testCase == 9)
+					Assert.That (output, Does.Contain ("Null exception wrapper"), message);
+				if (testCase == 4 || testCase == 8) {
+					Assert.That (output, Does.Contain ("UncaughtObjectiveCException event (this exception will be ignored)"), message);
+					Assert.That (output, Does.Contain ("Uncaught handler failure"), message);
+					Assert.That (output.IndexOf (diagnostic, StringComparison.Ordinal), Is.GreaterThan (output.IndexOf ("Uncaught handler failure", StringComparison.Ordinal)), message);
+				}
+			}
+		}
+
+		[Test]
 		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64")]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64")]
 		public void AppendRuntimeIdentifierToOutputPath_DisableCommandLine (ApplePlatform platform, string runtimeIdentifiers)

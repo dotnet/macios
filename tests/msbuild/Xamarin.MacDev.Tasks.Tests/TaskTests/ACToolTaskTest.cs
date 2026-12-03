@@ -95,6 +95,28 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (Engine.Logger.WarningsEvents, Is.Empty, "Warnings");
 		}
 
+		[TestCase ("XSAppIconAssets")]
+		[TestCase ("XSLaunchImageAssets")]
+		public void MissingAssetDirectoryWithUnpackedAssets (string key)
+		{
+			var projectDir = Cache.CreateTemporaryDirectory ();
+			var task = CreateValidationTask (projectDir);
+			var file = Path.Combine (projectDir, "library.png");
+			File.WriteAllBytes (file, []);
+			var asset = new TaskItem (file);
+			asset.SetMetadata ("LogicalName", "Library.xcassets/Image.imageset/image.png");
+			asset.SetMetadata ("BundledInAssembly", "Library");
+			task.ImageAssets = new [] { asset };
+			if (key == "XSAppIconAssets")
+				task.XSAppIconAssets = "Missing.xcassets/Icon.appiconset";
+			else
+				task.XSLaunchImageAssets = "Missing.xcassets/Launch.launchimage";
+
+			ExecuteTask (task);
+
+			Assert.That (Engine.Logger.WarningsEvents.Select (v => v.Code), Is.EqualTo (new [] { "MT7239" }), "Missing-directory warning");
+		}
+
 		[Test]
 		public void EmptyAssetDirectories ()
 		{
@@ -111,15 +133,21 @@ namespace Xamarin.MacDev.Tasks {
 		public void ClientAssetDirectories (bool iconExists, bool launchExists)
 		{
 			var projectDir = Cache.CreateTemporaryDirectory ();
-			var client = CreateValidationTask (projectDir);
+			var file = Path.Combine (projectDir, "other.png");
+			File.WriteAllBytes (file, []);
+			var client = CreateValidationTask (projectDir, file + "|Other.xcassets/Image.imageset/image.png");
 			client.XSAppIconAssets = "Resources/Images.xcassets/Icon.appiconset";
 			client.XSLaunchImageAssets = "Resources/Images.xcassets/Launch.launchimage";
 			if (iconExists)
 				Directory.CreateDirectory (Path.Combine (projectDir, client.XSAppIconAssets));
 			if (launchExists)
 				Directory.CreateDirectory (Path.Combine (projectDir, client.XSLaunchImageAssets));
+			var imageAssets = client.ImageAssets;
 
 			ExecuteTask (client);
+
+			if (iconExists && launchExists)
+				Assert.That (client.ImageAssets, Is.SameAs (imageAssets), "Confirmed paths skip asset filtering");
 
 			// Transfer the remaining inputs to a server with no copied directories.
 			var server = CreateValidationTask (Cache.CreateTemporaryDirectory ());

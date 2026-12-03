@@ -273,6 +273,9 @@ namespace Xamarin.MacDev.Tasks {
 			var directory = Path.GetFullPath (Path.Combine (ProjectDir, value.Replace ('\\', '/')));
 			var prefix = directory.TrimEnd (Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
 			foreach (var asset in ImageAssets) {
+				if (string.IsNullOrEmpty (asset.GetMetadata ("Link")) && string.IsNullOrEmpty (asset.GetMetadata ("LocalMSBuildProjectFullPath")))
+					continue;
+
 				var path = Path.GetFullPath (Path.Combine (ProjectDir, BundleResource.GetVirtualProjectPath (this, asset)));
 				if (path.StartsWith (prefix, StringComparison.Ordinal) && File.Exists (asset.GetMetadata ("FullPath")))
 					return;
@@ -289,6 +292,8 @@ namespace Xamarin.MacDev.Tasks {
 					XSAppIconAssets = "";
 				if (AssetDirectoryExists (XSLaunchImageAssets))
 					XSLaunchImageAssets = "";
+				if (string.IsNullOrEmpty (XSAppIconAssets) && string.IsNullOrEmpty (XSLaunchImageAssets))
+					return !Log.HasLoggedErrors;
 				ImageAssets = ImageAssets.Where (v => File.Exists (v.GetMetadata ("FullPath"))).ToArray ();
 			}
 

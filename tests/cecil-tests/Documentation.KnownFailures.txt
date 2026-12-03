@@ -18598,9 +18598,6 @@ M:Security.SslContext.Read(System.Byte[],System.IntPtr@)
 M:Security.SslContext.Write(System.Byte[],System.IntPtr@)
 M:Security.SslStreamConnection.Read(System.IntPtr,System.IntPtr@)
 M:Security.SslStreamConnection.Write(System.IntPtr,System.IntPtr@)
-M:SecurityInterface.SFKeychainSettingsPanel.BeginSheet(AppKit.NSWindow,Foundation.NSObject,ObjCRuntime.Selector,System.IntPtr,Security.SecKeychainSettings@,Security.SecKeychain)
-M:SecurityInterface.SFKeychainSettingsPanel.BeginSheet(AppKit.NSWindow,Security.SecKeychainSettings@,Security.SecKeychain,System.Action{AppKit.NSModalResponse})
-M:SecurityInterface.SFKeychainSettingsPanel.RunModal(Security.SecKeychainSettings@,Security.SecKeychain)
 M:SecurityUI.SFCertificatePresentation.#ctor(Security.SecTrust)
 M:SecurityUI.SFCertificatePresentation.DismissSheet
 M:SecurityUI.SFCertificatePresentation.PresentSheet(AppKit.NSWindow,System.Action)
@@ -41905,7 +41902,6 @@ P:Security.SecProtocolOptions.DefaultMinDtlsProtocolVersion
 P:Security.SecProtocolOptions.DefaultMinTlsProtocolVersion
 P:Security.SecRecord.UseDataProtectionKeychain
 P:Security.SecTrust.Item(System.IntPtr)
-P:SecurityInterface.SFKeychainSavePanel.Keychain
 P:SecurityUI.SFCertificatePresentation.HelpUrl
 P:SecurityUI.SFCertificatePresentation.Message
 P:SecurityUI.SFCertificatePresentation.Title

@@ -142,9 +142,7 @@ namespace Cecil.Tests {
 			string [] inactiveKnownFailures = [];
 			if (dllMembers.Contains (new AssemblyApi ("T:Security.SecKeychain2", null, false))) {
 				// These entries apply only before SecKeychain is renamed.
-				inactiveKnownFailures = knownfailures.Where (v =>
-					v == "P:SecurityInterface.SFKeychainSavePanel.Keychain" ||
-					Regex.IsMatch (v, @"\bSecurity\.SecKeychain\b")).ToArray ();
+				inactiveKnownFailures = knownfailures.Where (v => Regex.IsMatch (v, @"\bSecurity\.SecKeychain\b")).ToArray ();
 				knownfailures = knownfailures.Except (inactiveKnownFailures).ToArray ();
 			}
 

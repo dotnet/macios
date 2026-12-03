@@ -1419,7 +1419,8 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<_UnpackedColladaCache>$(DeviceSpecificIntermediateOutputPath)resourcestamps\_UnpackedColladaAssets.items</_UnpackedColladaCache>
 			<_UnpackedCoreMLModelCache>$(DeviceSpecificIntermediateOutputPath)resourcestamps\_UnpackedCoreMLModels.items</_UnpackedCoreMLModelCache>
 			<_UnpackedSceneKitAssetCache>$(DeviceSpecificIntermediateOutputPath)resourcestamps\_UnpackedSceneKitAssets.items</_UnpackedSceneKitAssetCache>
-			<_UnpackedResourcesCache>$(DeviceSpecificIntermediateOutputPath)resourcestamps\_UnpackedResources.items</_UnpackedResourcesCache>
+			<_UnpackedResourcesCacheDirectory Condition="'$(_UnpackedResourcesCacheDirectory)' == ''">$(DeviceSpecificIntermediateOutputPath)resourcestamps\cache\</_UnpackedResourcesCacheDirectory>
+			<_UnpackedResourcesCache Condition="'$(_UnpackedResourcesCache)' == ''">$(_UnpackedResourcesCacheDirectory)_UnpackedResources.items</_UnpackedResourcesCache>
 
 			<!-- processed items -->
 			<_ProcessedBundleResourcesPath Condition="'$(_ProcessedBundleResourcesPath)' == ''">$(DeviceSpecificIntermediateOutputPath)\_ProcessedBundleResourcesPath.items</_ProcessedBundleResourcesPath>
@@ -1431,7 +1432,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<_ProcessedTextureAtlasesPath Condition="'$(_ProcessedTextureAtlasesPath)' == ''">$(DeviceSpecificIntermediateOutputPath)atlas\_ProcessedTextureAtlasesPath.items</_ProcessedTextureAtlasesPath>
 			<_ProcessedCoreMLModelsPath Condition="'$(_ProcessedCoreMLModelsPath)' == ''">$(DeviceSpecificIntermediateOutputPath)coremlc\_ProcessedCoreMLModelsPath.items</_ProcessedCoreMLModelsPath>
 			<_CompiledEntitlementsPath Condition="'$(_CompiledEntitlementsPath)' == ''">$(DeviceSpecificIntermediateOutputPath)Entitlements.xcent</_CompiledEntitlementsPath>
-			<_SaveProcessedItems Condition="'$(RuntimeIdentifiers)' != ''">true</_SaveProcessedItems>
+			<_SaveProcessedItems Condition="'$(RuntimeIdentifiers)' != '' And '$(_CanOutputAppBundle)' == 'true'">true</_SaveProcessedItems>
 		</PropertyGroup>
 
 		<!-- Create an item group of all the paths that convey information from an outer (universal) build to its inner (rid-specific) builds (but not between (incremental) builds) -->
@@ -2276,7 +2277,8 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<Target Name="_PrepareUnpackLibraryResources">
 		<PropertyGroup>
 			<_StampDirectory>$(DeviceSpecificIntermediateOutputPath)resourcestamps\</_StampDirectory>
-			<_UnpackedResourcesCache Condition="'$(_UnpackedResourcesCache)' == ''">$(DeviceSpecificIntermediateOutputPath)resourcestamps\_UnpackedResources.items</_UnpackedResourcesCache>
+			<_UnpackedResourcesCacheDirectory Condition="'$(_UnpackedResourcesCacheDirectory)' == ''">$(DeviceSpecificIntermediateOutputPath)resourcestamps\cache\</_UnpackedResourcesCacheDirectory>
+			<_UnpackedResourcesCache Condition="'$(_UnpackedResourcesCache)' == ''">$(_UnpackedResourcesCacheDirectory)_UnpackedResources.items</_UnpackedResourcesCache>
 		</PropertyGroup>
 		<ItemGroup>
 			<_UnpackLibraryResourceItems Include="@(ReferencePath)" Condition="'%(ReferencePath.FrameworkReferenceName)' != 'Microsoft.NETCore.App' And '%(ReferencePath.FrameworkReferenceName)' != 'Microsoft.$(_PlatformName)'" />
@@ -2329,6 +2331,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<FileWrites Include="@(_PreviouslyUnpackedBundleResourceWithLogicalName)" />
 			<FileWrites Include="@(_UnpackLibraryResourceItems -> '%(ItemsFile)')" />
 			<FileWrites Include="@(_UnpackLibraryResourceItems -> '%(StampFile)')" />
+			<FileWrites Include="$(_UnpackedResourcesCache)" Condition="Exists('$(_UnpackedResourcesCache)')" />
 
 			<_BundleResourceWithLogicalName Include="@(_PreviouslyUnpackedBundleResourceWithLogicalName)" />
 			<_UnpackedBundleResourceWithLogicalName Include="@(_PreviouslyUnpackedBundleResourceWithLogicalName)" />
@@ -2339,7 +2342,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		Inputs="@(_UnpackLibraryResourceItems)"
 		Outputs="$(_UnpackLibraryResourcesOutputs)">
 
-		<MakeDir Directories="$(_StampDirectory)" />
+		<MakeDir Directories="$(_StampDirectory);$(_UnpackedResourcesCacheDirectory)" />
 
 		<!-- This task is executed locally on both macOS and Windows -->
 		<UnpackLibraryResources
@@ -2413,7 +2416,8 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	     '_UnpackLibraryResources' was skipped (incremental build), so that resources compiled/aggregated into a single
 	     output (e.g. image assets into Assets.car) aren't lost when the output is regenerated. See https://github.com/dotnet/macios/issues/5755. -->
 	<Target Name="_LoadUnpackedLibraryResources"
-		DependsOnTargets="_UnpackLibraryResources">
+		Condition="'$(_CanOutputAppBundle)' == 'true'"
+		DependsOnTargets="ResolveReferences;_PrepareUnpackLibraryResources;_UnpackLibraryResources">
 		<ReadItemsFromFile File="$(_UnpackedResourcesCache)" Condition="Exists('$(_UnpackedResourcesCache)')">
 			<Output TaskParameter="Items" ItemName="_CachedUnpackedResource" />
 		</ReadItemsFromFile>

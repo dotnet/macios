@@ -573,6 +573,7 @@ namespace Xamarin.Tests {
 
 		[TestCase (ApplePlatform.iOS, "ios-arm64")]
 		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64")]
 		public void NativeAotBundleResources (ApplePlatform platform, string runtimeIdentifiers)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (platform);
@@ -599,17 +600,16 @@ namespace Xamarin.Tests {
 				.Where (v => v.Name.StartsWith (resourcePrefix, StringComparison.OrdinalIgnoreCase))
 				.ToArray ();
 			Assert.That (bundleResources, Is.Not.Empty, "Embedded bundle resources");
+			var bundleResourceNames = bundleResources.Select (v => v.Name).ToArray ();
 
 			var objDir = GetObjDir (projectPath, platform, runtimeIdentifiers, "Release");
-			var substitutionsPath = Path.Combine (objDir, "nativeaot-resource-substitutions.xml");
-			var substitutions = System.Xml.Linq.XDocument.Load (substitutionsPath);
-			var assemblySubstitutions = substitutions.Descendants ("assembly")
-				.Single (v => (string?) v.Attribute ("fullname") == "LibraryWithResources")
-				.Elements ("resource")
-				.Select (v => (string?) v.Attribute ("name"));
-			Assert.That (assemblySubstitutions, Is.EquivalentTo (bundleResources.Select (v => v.Name)), "ILC bundle-resource exclusions");
+			var resourceRuntimeIdentifiers = runtimeIdentifiers.Split (';');
+			AssertResourceExclusions ();
 
 			var resourcesDirectory = GetResourcesDirectory (platform, appPath);
+			var assetsCar = Path.Combine (resourcesDirectory, "Assets.car");
+			Assert.That (AssetsTest.FindImageAssetNames (assetsCar, AssetsTest.GetFullSdkVersion (platform, runtimeIdentifiers)), Does.Contain ("AppImage"), "App-owned image asset");
+
 			var imagePath = Path.Combine (resourcesDirectory, "library-image.png");
 			Assert.That (imagePath, Does.Exist, "The library resource must be extracted into the app bundle");
 			var executable = File.ReadAllBytes (GetNativeExecutable (platform, appPath));
@@ -618,15 +618,37 @@ namespace Xamarin.Tests {
 			var imageResource = bundleResources.Single (v => v.Name.EndsWith ("library-image.png", StringComparison.OrdinalIgnoreCase));
 			Assert.That (executable.AsSpan ().IndexOf (imageResource.GetResourceData ()), Is.EqualTo (-1), "The executable must not embed the extracted image");
 
-			var unpackedResourcesCache = Path.Combine (objDir, "resourcestamps", "_UnpackedResources.items");
+			var unpackedResourcesCache = Path.Combine (objDir, "resourcestamps", "cache", "_UnpackedResources.items");
 			Assert.That (unpackedResourcesCache, Does.Exist, "Extracted resource cache");
 			File.Delete (unpackedResourcesCache);
 			var result = DotNet.AssertBuild (projectPath, properties);
 			AssertTargetExecuted (BinLog.GetAllTargets (result.BinLogPath), "_ExecutePrepareAssemblies", "Regenerated extraction cache");
-			Assert.That (unpackedResourcesCache, Does.Exist, "The extracted resource cache must be regenerated");
+			Assert.That (unpackedResourcesCache, Does.Exist, "The extracted resource cache must be preserved");
+			AssertResourceExclusions ();
 
 			result = DotNet.AssertBuild (projectPath, properties);
 			AssertTargetNotExecuted (BinLog.GetAllTargets (result.BinLogPath), "_ExecutePrepareAssemblies", "Incremental preparation after cache regeneration");
+			Assert.That (unpackedResourcesCache, Does.Exist, "IncrementalClean must preserve the extracted resource cache");
+
+			void AssertResourceExclusions ()
+			{
+				using var currentLibraryAssembly = AssemblyDefinition.ReadAssembly (libraryAssemblyPath);
+				var currentBundleResources = currentLibraryAssembly.MainModule.Resources.OfType<EmbeddedResource> ()
+					.Where (v => v.Name.StartsWith (resourcePrefix, StringComparison.OrdinalIgnoreCase))
+					.Select (v => v.Name)
+					.ToArray ();
+				Assert.That (currentBundleResources, Is.EquivalentTo (bundleResourceNames), "Building the app must not remove library bundle resources");
+
+				foreach (var runtimeIdentifier in resourceRuntimeIdentifiers) {
+					var substitutionsPath = Path.Combine (GetObjDir (projectPath, platform, runtimeIdentifier, "Release"), "nativeaot-resource-substitutions.xml");
+					var substitutions = System.Xml.Linq.XDocument.Load (substitutionsPath);
+					var assemblySubstitutions = substitutions.Descendants ("assembly")
+						.Single (v => (string?) v.Attribute ("fullname") == "LibraryWithResources")
+						.Elements ("resource")
+						.Select (v => (string?) v.Attribute ("name"));
+					Assert.That (assemblySubstitutions, Is.EquivalentTo (bundleResourceNames), $"ILC bundle-resource exclusions for {runtimeIdentifier}");
+				}
+			}
 		}
 
 		[Test]

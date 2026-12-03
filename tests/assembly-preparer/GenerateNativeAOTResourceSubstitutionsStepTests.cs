@@ -57,46 +57,29 @@ public class GenerateNativeAOTResourceSubstitutionsStepTests : BaseClass {
 		Assert.That (XDocument.Load (substitutionsPath).Descendants ("assembly"), Is.Empty, "Removed resources must not leave stale exclusions");
 	}
 
-	[TestCase (ApplePlatform.iOS, false, "link")]
-	[TestCase (ApplePlatform.TVOS, false, "copy")]
-	[TestCase (ApplePlatform.MacCatalyst, false, "link")]
-	[TestCase (ApplePlatform.MacOSX, false, "copy")]
-	[TestCase (ApplePlatform.iOS, true, "link")]
-	[TestCase (ApplePlatform.TVOS, true, "copy")]
-	[TestCase (ApplePlatform.MacOSX, true, "link")]
-	public void BundleResources (ApplePlatform platform, bool simulator, string trimMode)
+	[TestCase (ApplePlatform.iOS, false)]
+	[TestCase (ApplePlatform.iOS, true)]
+	[TestCase (ApplePlatform.MacOSX, false)]
+	public void BundleResources (ApplePlatform platform, bool simulator)
 	{
-		using var preparer = CreatePreparer (platform, null, "class MyClass {}", out _, extraConfig: $"XamarinRuntime=NativeAOT\nIsSimulatorBuild={simulator}\nAssemblyName=Microsoft.{platform.AsString ()}.dll", testAssemblyTrimMode: trimMode);
+		using var preparer = CreatePreparer (platform, null, "class MyClass {}", out _, extraConfig: $"XamarinRuntime=NativeAOT\nIsSimulatorBuild={simulator}");
 		var context = preparer.Configuration.DerivedLinkContext;
 		new LoadAssembliesStep ().Process (context);
 		var assembly = context.GetAssemblies ().Single (v => v.Name.Name == "Test");
-		var prefix = platform == ApplePlatform.MacOSX ? "__xammac_" : "__monotouch_";
-		var otherPrefix = platform == ApplePlatform.MacOSX ? "__monotouch_" : "__xammac_";
 		var bundleResources = new [] {
-			prefix + "content_image.png",
-			prefix + "page_index.html",
-			prefix + "item_AtlasTexture_video.png",
-			prefix + "item_BundleResource_video.mp4",
-			prefix + "item_Collada_scene.dae",
-			prefix + "item_CoreMLModel_model.mlmodel",
-			prefix + "item_ImageAsset_image.png",
-			prefix + "item_InterfaceDefinition_view.storyboard",
-			prefix + "item_PartialAppManifest_info.plist",
-			prefix + "item_SceneKitAsset_scene.scn",
-			prefix + "content_settings__v2.json",
+			"ExtractedImage.png",
+			"ExtractedVideo.mp4",
 		};
 		var otherResources = new [] {
-			otherPrefix + "item_BundleResource_image.png",
 			"Strings.resources",
-			prefix + "other_file",
-			prefix + "item_UnknownType_video.mp4",
-			prefix.ToUpperInvariant () + "item_BundleResource_video.mp4",
-			prefix + "content_settings_v2.json",
+			"AppImage.png",
+			"UnpackedFromAnotherAssembly.png",
 		};
 		foreach (var name in bundleResources.Concat (otherResources))
 			assembly.MainModule.Resources.Add (new EmbeddedResource (name, ManifestResourceAttributes.Public, new byte [] { 1 }));
 
 		var unpackedResources = bundleResources.Select (v => ("Test", v)).ToHashSet ();
+		unpackedResources.Add (("OtherAssembly", "UnpackedFromAnotherAssembly.png"));
 		new GenerateNativeAOTResourceSubstitutionsStep (unpackedResources).Process (context);
 		Assert.That (preparer.Configuration.Exceptions, Is.Empty, "Step exceptions");
 		var substitutionsPath = Path.Combine (preparer.IntermediateOutputPath, "nativeaot-resource-substitutions.xml");
@@ -107,16 +90,20 @@ public class GenerateNativeAOTResourceSubstitutionsStepTests : BaseClass {
 
 	[TestCase (ApplePlatform.iOS)]
 	[TestCase (ApplePlatform.MacOSX)]
-	public void ApplicationBundleResourcesAreNotExcluded (ApplePlatform platform)
+	public void ApplicationBundleResourcesAreNotExcludedWhenNotUnpacked (ApplePlatform platform)
 	{
-		using var preparer = CreatePreparer (platform, null, "class MyClass {}", out _, extraConfig: $"XamarinRuntime=NativeAOT\nAssemblyName=Test.dll");
+		using var preparer = CreatePreparer (platform, null, "class MyClass {}", out _, extraConfig: "XamarinRuntime=NativeAOT");
 		var context = preparer.Configuration.DerivedLinkContext;
 		new LoadAssembliesStep ().Process (context);
 		var assembly = context.GetAssemblies ().Single (v => v.Name.Name == "Test");
 		var prefix = platform == ApplePlatform.MacOSX ? "__xammac_" : "__monotouch_";
-		assembly.MainModule.Resources.Add (new EmbeddedResource (prefix + "content_image.png", ManifestResourceAttributes.Public, new byte [] { 1 }));
+		var resourceName = prefix + "content_image.png";
+		assembly.MainModule.Resources.Add (new EmbeddedResource (resourceName, ManifestResourceAttributes.Public, new byte [] { 1 }));
 
-		new GenerateNativeAOTResourceSubstitutionsStep (new HashSet<(string AssemblyName, string ResourceName)> ()).Process (context);
+		var unpackedResources = new HashSet<(string AssemblyName, string ResourceName)> () {
+			("OtherAssembly", resourceName),
+		};
+		new GenerateNativeAOTResourceSubstitutionsStep (unpackedResources).Process (context);
 		Assert.That (preparer.Configuration.Exceptions, Is.Empty, "Step exceptions");
 		var substitutionsPath = Path.Combine (preparer.IntermediateOutputPath, "nativeaot-resource-substitutions.xml");
 		Assert.That (XDocument.Load (substitutionsPath).Descendants ("assembly"), Is.Empty, "Resources from the application assembly are not unpacked");

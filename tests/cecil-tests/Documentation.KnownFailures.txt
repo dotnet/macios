@@ -47907,7 +47907,6 @@ T:AVFoundation.AVMutableCaption
 T:AVFoundation.AVMutableCaptionRegion
 T:AVFoundation.AVMutableComposition
 T:AVFoundation.AVMutableComposition_AVMutableCompositionTrackInspection
-T:AVFoundation.AVMutableCompositionInsertHandler
 T:AVFoundation.AVMutableCompositionTrack
 T:AVFoundation.AVMutableDateRangeMetadataGroup
 T:AVFoundation.AVMutableMediaSelection

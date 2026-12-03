@@ -14323,6 +14323,8 @@ namespace AVFoundation {
 		void Insert (CMTimeRange timeRange, AVAsset asset, CMTime startTime, AVMutableCompositionInsertHandler completionHandler);
 	}
 
+	/// <summary>Represents the completion handler for inserting a time range of an asset into an <see cref="AVFoundation.AVMutableComposition" />.</summary>
+	/// <param name="error">The error if the insertion failed, otherwise <see langword="null" />.</param>
 	delegate void AVMutableCompositionInsertHandler ([NullAllowed] NSError error);
 
 	[MacCatalyst (13, 1)]

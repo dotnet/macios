@@ -1,0 +1,191 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
+using System;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using SharpFuzz;
+
+namespace Xamarin.Fuzzing;
+
+static class Program {
+	static readonly FuzzerDescriptor [] fuzzers = [
+		FuzzerDescriptor.Create<MachOFuzzer> (),
+	];
+
+	// The assemblies with the code we fuzz. The fuzzer instruments these to collect code coverage.
+	static readonly string [] targetAssemblies = [
+		"assembly-preparer.dll",
+	];
+
+	// Instrumentation and the libFuzzer runner come from the OneFuzz worker, so the drop must not include
+	// SharpFuzz itself (or its dependencies): having two copies of SharpFuzz crashes the worker.
+	static readonly string [] excludedAssemblies = [
+		"SharpFuzz.dll",
+		"SharpFuzz.Common.dll",
+		"dnlib.dll",
+	];
+
+	const int TimeoutInSeconds = 30;
+
+	static int Main (string [] args)
+	{
+		switch (args) {
+		case ["--prepare", var dropDirectory]:
+			Prepare (Path.GetFullPath (dropDirectory));
+			return 0;
+		case ["--instrument", var outputDirectory]:
+			Instrument (Path.GetFullPath (outputDirectory));
+			return 0;
+		case [var fuzzerName, .. var rest] when rest.Length <= 1:
+			var fuzzer = fuzzers.FirstOrDefault (f => string.Equals (f.Name, fuzzerName, StringComparison.OrdinalIgnoreCase));
+			if (fuzzer is null) {
+				Console.Error.WriteLine ($"Unknown fuzzer: '{fuzzerName}'.");
+				PrintUsage ();
+				return 1;
+			}
+			Run (fuzzer, rest.FirstOrDefault ());
+			return 0;
+		default:
+			PrintUsage ();
+			return 1;
+		}
+	}
+
+	static void PrintUsage ()
+	{
+		Console.Error.WriteLine ("Usage:");
+		Console.Error.WriteLine ("  macios-fuzzing <fuzzer> [input file or directory]");
+		Console.Error.WriteLine ("      Runs the fuzzer with the given inputs (without instrumentation), or under libFuzzer if no inputs are given.");
+		Console.Error.WriteLine ("  macios-fuzzing --prepare <directory>");
+		Console.Error.WriteLine ("      Creates the drop to submit to OneFuzz.");
+		Console.Error.WriteLine ("  macios-fuzzing --instrument <directory>");
+		Console.Error.WriteLine ("      Copies the build output and instruments it, to fuzz locally with libFuzzer.");
+		Console.Error.WriteLine ();
+		Console.Error.WriteLine ("Fuzzers:");
+		foreach (var fuzzer in fuzzers)
+			Console.Error.WriteLine ($"  {fuzzer.Name}");
+	}
+
+	static void Run (FuzzerDescriptor fuzzer, string? inputPath)
+	{
+		if (string.IsNullOrEmpty (inputPath)) {
+			Fuzzer.LibFuzzer.Run (bytes => fuzzer.Target (bytes));
+			return;
+		}
+
+		var files = Directory.Exists (inputPath) ? Directory.GetFiles (inputPath) : [inputPath];
+		foreach (var file in files.Order (StringComparer.Ordinal)) {
+			Console.WriteLine ($"Running {fuzzer.Name} with {file}");
+			fuzzer.Target (File.ReadAllBytes (file));
+		}
+	}
+
+	static void Instrument (string outputDirectory)
+	{
+		CopyDirectory (AppContext.BaseDirectory, outputDirectory);
+		foreach (var assembly in targetAssemblies)
+			Fuzzer.Instrument (Path.Combine (outputDirectory, assembly), _ => true, Options.Value);
+	}
+
+	// Creates the drop for OneFuzz. We only fuzz on Linux: the code we fuzz is platform-independent managed code.
+	static void Prepare (string dropDirectory)
+	{
+		var buildDirectory = AppContext.BaseDirectory;
+		Directory.CreateDirectory (dropDirectory);
+
+		foreach (var file in Directory.GetFiles (buildDirectory, "*.dll")) {
+			var name = Path.GetFileName (file);
+			if (excludedAssemblies.Contains (name))
+				continue;
+			File.Copy (file, Path.Combine (dropDirectory, name), true);
+			var pdb = Path.ChangeExtension (file, ".pdb");
+			if (File.Exists (pdb))
+				File.Copy (pdb, Path.Combine (dropDirectory, Path.GetFileName (pdb)), true);
+		}
+		CopyDirectory (Path.Combine (buildDirectory, "seeds"), Path.Combine (dropDirectory, "seeds"));
+
+		var entries = new JsonArray ();
+		foreach (var fuzzer in fuzzers)
+			entries.Add (CreateOneFuzzEntry (fuzzer));
+
+		var config = new JsonObject {
+			["ConfigVersion"] = 3,
+			["Entries"] = entries,
+		};
+		File.WriteAllText (Path.Combine (dropDirectory, "OneFuzzConfig.json"), config.ToJsonString (new JsonSerializerOptions { WriteIndented = true }));
+
+		Console.WriteLine ($"Created the OneFuzz drop in {dropDirectory}");
+	}
+
+	static JsonObject CreateOneFuzzEntry (FuzzerDescriptor fuzzer)
+	{
+		return new JsonObject {
+			["JobNotificationEmail"] = "dotnet-maui-eng@microsoft.com",
+			["Skip"] = false,
+			["Fuzzer"] = new JsonObject {
+				["$type"] = "libfuzzerDotNet",
+				["Dll"] = Path.GetFileName (typeof (Program).Assembly.Location),
+				["Class"] = fuzzer.Type.FullName,
+				["Method"] = nameof (IFuzzer.FuzzTarget),
+				["FuzzingTargetBinaries"] = new JsonArray (targetAssemblies.Select (v => (JsonNode) v).ToArray ()),
+			},
+			["FuzzerTimeoutInSeconds"] = TimeoutInSeconds,
+			["MinAvailableMemoryMB"] = 100,
+			["OneFuzzJobs"] = new JsonArray (
+				new JsonObject {
+					["ProjectName"] = "macios",
+					["TargetName"] = $"{fuzzer.Name}-linux-x64",
+					["TargetOptions"] = new JsonArray ($"-timeout={TimeoutInSeconds}"),
+					["FuzzingTargetOptions"] = new JsonArray ($"-timeout={TimeoutInSeconds}"),
+				}),
+			["JobDependencies"] = new JsonArray ("./*"),
+			["PreservePathsJobDependencies"] = new JsonArray ("./seeds/**/*"),
+			// https://devdiv.visualstudio.com/DevDiv/_workitems/edit/3082346
+			["SdlWorkItemId"] = 3082346,
+			// OneFuzz files a bug for every distinct crash. If the same crash happens again, it updates
+			// the existing bug instead (and re-activates it, unless it was closed as "Won't Fix").
+			["AdoTemplate"] = new JsonObject {
+				["Org"] = "devdiv",
+				["Project"] = "DevDiv",
+				["AssignedTo"] = "rokvin@microsoft.com",
+				["AreaPath"] = @"DevDiv\.NET MAUI\iOS and Mac",
+				["IterationPath"] = "DevDiv",
+				["AdoFields"] = new JsonObject {
+					["System.Tags"] = "macios; fuzzing",
+					["System.Title"] = "[{{ job.project }} {{ job.name }}]: {{ report.crash_site }}",
+					// Use the full call stack to detect duplicates: the minimized stack is empty for .NET crashes.
+					["Microsoft.DevDiv.Custom01"] = "{{ job.name }}-{{ report.call_stack_sha256 }}",
+					["Microsoft.DevDiv.HitCount"] = "1",
+				},
+				["UniqueFields"] = new JsonArray ("Microsoft.DevDiv.Custom01"),
+				["OnDuplicate"] = new JsonObject {
+					["Increment"] = new JsonArray ("Microsoft.DevDiv.HitCount"),
+					["SetState"] = new JsonObject {
+						["Resolved"] = "Active",
+						["Closed"] = "Active",
+					},
+					// This must not be empty, otherwise OneFuzz doesn't comment on duplicate bugs.
+					["Unless"] = new JsonArray (
+						new JsonObject {
+							["System.State"] = "Closed",
+							["System.Reason"] = "Wont Fix",
+						}),
+				},
+			},
+		};
+	}
+
+	static void CopyDirectory (string sourceDirectory, string destinationDirectory)
+	{
+		Directory.CreateDirectory (destinationDirectory);
+
+		foreach (var file in Directory.GetFiles (sourceDirectory))
+			File.Copy (file, Path.Combine (destinationDirectory, Path.GetFileName (file)), true);
+
+		foreach (var subDirectory in Directory.GetDirectories (sourceDirectory))
+			CopyDirectory (subDirectory, Path.Combine (destinationDirectory, Path.GetFileName (subDirectory)));
+	}
+}

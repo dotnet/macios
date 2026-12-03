@@ -95,6 +95,10 @@ namespace AVFoundation {
 	delegate void AVCompletion (bool finished);
 	/// <summary>The delegate for <see cref="AVFoundation.AVCaptureDevice.RequestAccessForMediaTypeAsync(Foundation.NSString)" />.</summary>
 	delegate void AVRequestAccessStatus (bool accessGranted);
+	/// <summary>Represents the callback that supplies input data to an <see cref="AVFoundation.AVAudioConverter" /> during conversion.</summary>
+	/// <param name="inNumberOfPackets">The number of packets the converter needs.</param>
+	/// <param name="outStatus">Set this to indicate whether data is provided, no data is available right now, or the end of the stream was reached.</param>
+	/// <returns>A buffer containing the input data, or <see langword="null" /> if no data is provided.</returns>
 	delegate AVAudioBuffer AVAudioConverterInputHandler (uint inNumberOfPackets, out AVAudioConverterInputStatus outStatus);
 
 	[MacCatalyst (13, 1)]

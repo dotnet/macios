@@ -9,21 +9,7 @@ using Microsoft.Build.Utilities;
 namespace Xamarin.MacDev.Tasks {
 	public static class LoggingExtensions {
 		const MessageImportance TaskPropertyImportance = MessageImportance.Normal;
-		internal static readonly string ErrorPrefix;
-
-		static LoggingExtensions ()
-		{
-			var name = typeof (LoggingExtensions).Assembly.GetName ();
-
-			switch (name.Name) {
-			case "Xamarin.Mac.Tasks":
-				ErrorPrefix = "MM";
-				break;
-			default:
-				ErrorPrefix = "MT";
-				break;
-			}
-		}
+		internal const string ErrorPrefix = "MT";
 
 		public static void LogTaskProperty (this TaskLoggingHelper log, string propertyName, ITaskItem [] items)
 		{

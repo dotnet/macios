@@ -47739,7 +47739,6 @@ T:AVFoundation.AVAudioSessionPromptStyle
 T:AVFoundation.AVAudioSessionResumptionRecommendation
 T:AVFoundation.AVAudioSinkNode
 T:AVFoundation.AVAudioSourceNode
-T:AVFoundation.AVAudioUnitComponentFilter
 T:AVFoundation.AVAudioVoiceProcessingOtherAudioDuckingConfiguration
 T:AVFoundation.AVAUPresetEvent
 T:AVFoundation.AVAuthorizationMediaType

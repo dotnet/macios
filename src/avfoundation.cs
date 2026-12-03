@@ -24314,6 +24314,10 @@ namespace AVFoundation {
 		NSString TagsDidChangeNotification { get; }
 	}
 
+	/// <summary>Represents the filter used to select audio unit components.</summary>
+	/// <param name="comp">The component to test.</param>
+	/// <param name="stop">Set this to <see langword="true" /> to stop the enumeration of components.</param>
+	/// <returns><see langword="true" /> to include the component in the results, <see langword="false" /> to skip it.</returns>
 	delegate bool AVAudioUnitComponentFilter (AVAudioUnitComponent comp, ref bool stop);
 
 	/// <summary>Singleton that finds registered audio units, queries them wthout opening them, and supports user-defined audio unit tags.</summary>

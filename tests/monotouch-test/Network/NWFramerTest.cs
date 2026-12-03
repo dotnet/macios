@@ -208,10 +208,10 @@ namespace MonoTouchFixtures.Network {
 				Assert.That (ready.Task.Wait (TimeSpan.FromSeconds (10)), Is.True, "Ready timed out");
 			} finally {
 				connection.Cancel ();
+				Assert.That (cancelled.Task.Wait (TimeSpan.FromSeconds (5)), Is.True, "Cancellation timed out");
 			}
-			Assert.That (stopped.Task.Wait (TimeSpan.FromSeconds (10)), Is.True, "Stop handler timed out");
-			Assert.That (cleanedUp.Task.Wait (TimeSpan.FromSeconds (10)), Is.True, "Cleanup handler timed out");
-			Assert.That (cancelled.Task.Wait (TimeSpan.FromSeconds (10)), Is.True, "Cancellation timed out");
+			Assert.That (stopped.Task.Wait (TimeSpan.FromSeconds (5)), Is.True, "Stop handler timed out");
+			Assert.That (cleanedUp.Task.Wait (TimeSpan.FromSeconds (5)), Is.True, "Cleanup handler timed out");
 		}
 	}
 }

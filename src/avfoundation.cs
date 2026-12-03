@@ -15034,6 +15034,8 @@ namespace AVFoundation {
 	}
 
 	delegate void AVVideoCompositionDetermineValidityCallback (bool isValid, [NullAllowed] NSError error);
+	/// <summary>Represents the callback that applies filters to each frame while creating an <see cref="AVFoundation.AVVideoComposition" />.</summary>
+	/// <param name="applier">The request that provides the source image and receives the filtered image.</param>
 	delegate void AVVideoCompositionCreateApplier (AVAsynchronousCIImageFilteringRequest applier);
 	delegate void AVVideoCompositionCreateCallback ([NullAllowed] AVVideoComposition videoComposition, [NullAllowed] NSError error);
 

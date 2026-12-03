@@ -7094,6 +7094,9 @@ namespace AVFoundation {
 
 	delegate void AVAssetWritingPlannerSegmentCallback (AVPlannedSegmentWritingRequest segmentWriteRequest);
 
+	/// <summary>Represents the completion handler for executing an asset writing plan.</summary>
+	/// <param name="assemblyComposition">The composition that assembles the written segments, or <see langword="null" /> if the plan failed.</param>
+	/// <param name="error">The error if the plan could not be executed, otherwise <see langword="null" />.</param>
 	delegate void AVAssetWritingPlannerCompletionHandler ([NullAllowed] AVComposition assemblyComposition, [NullAllowed] NSError error);
 
 	[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]

@@ -2294,21 +2294,29 @@ namespace Foundation {
 		Cancel = 2,
 	}
 
+	/// <summary>Enumerates the options for an XPC connection.</summary>
 	[Native]
 	public enum NSXpcConnectionOptions : ulong {
+		/// <summary>The connection is to a privileged helper tool.</summary>
 		Privileged = (1 << 12),
 	}
 
+	/// <summary>Enumerates the data protection levels of a file.</summary>
 	[MacCatalyst (13, 1)]
 	public enum NSFileProtectionType {
+		/// <summary>The file is only accessible while the device is unlocked.</summary>
 		[Field ("NSFileProtectionComplete")]
 		Complete,
+		/// <summary>The file can be accessed after the device locks, if it was opened while the device was unlocked.</summary>
 		[Field ("NSFileProtectionCompleteUnlessOpen")]
 		CompleteUnlessOpen,
+		/// <summary>The file isn't accessible until the user has unlocked the device for the first time after it started.</summary>
 		[Field ("NSFileProtectionCompleteUntilFirstUserAuthentication")]
 		CompleteUntilFirstUserAuthentication,
+		/// <summary>The file has no special protection.</summary>
 		[Field ("NSFileProtectionNone")]
 		None,
+		/// <summary>The file is only accessible while the user is active on the device.</summary>
 		[TV (17, 0), NoMac, iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("NSFileProtectionCompleteWhenUserInactive")]
 		CompleteWhenUserInactive,

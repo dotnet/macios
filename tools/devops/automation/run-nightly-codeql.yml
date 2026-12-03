@@ -9,6 +9,7 @@ schedules:
   branches:
     include:
     - main
+  always: true  # fuzzing explores new inputs every run, even if the code hasn't changed
 
 parameters:
 - name: macOSName  # comes from the build agent demand named macOS.Name

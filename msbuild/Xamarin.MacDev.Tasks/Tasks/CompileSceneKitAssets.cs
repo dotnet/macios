@@ -61,6 +61,7 @@ namespace Xamarin.MacDev.Tasks {
 		#endregion
 
 		const string ToolName = "copySceneKitAssets";
+		const int MaxSymlinkDepth = 40;
 
 		protected virtual string OperatingSystem {
 			get {
@@ -282,27 +283,191 @@ namespace Xamarin.MacDev.Tasks {
 					return false;
 
 				var stagedCatalogs = stagedWork.ToDictionary (item => item.Source, StringComparer.OrdinalIgnoreCase);
+				string? ResolveSymlinkTarget (string link, string target, HashSet<string> visited)
+				{
+					var key = "\0" + link;
+					if (visited.Count >= MaxSymlinkDepth * 2 || !visited.Add (key))
+						return null;
+
+					try {
+						var current = Path.IsPathRooted (target) ? Path.GetPathRoot (target) ?? "" : GetDirectoryName (link);
+						var components = target.Split (Path.DirectorySeparatorChar);
+						for (var i = 0; i < components.Length; i++) {
+							var component = components [i];
+							if (string.IsNullOrEmpty (component) || component == ".")
+								continue;
+							if (component == "..") {
+								current = Path.GetDirectoryName (current) ?? current;
+								continue;
+							}
+
+							current = Path.Combine (current, component);
+							var candidates = FindPublishedOutputs (current, false, visited);
+							var symlink = candidates.FirstOrDefault (candidate => PathUtils.TryIsSymlink (candidate, out var isSymlink) && isSymlink);
+							if (symlink is not null) {
+								var resolved = ResolveSymlinkTarget (current, PathUtils.GetSymlinkTarget (symlink), visited);
+								if (resolved is null)
+									return null;
+								current = resolved;
+							} else if (candidates.Count == 0 && i < components.Length - 1 && !stagedWork.Any (item => IsLexicallyContainedOrEqual (current, item.Output))) {
+								return null;
+							}
+						}
+						return current;
+					} finally {
+						visited.Remove (key);
+					}
+				}
+
+				List<string> FindPublishedOutputs (string output, bool followSymlink, HashSet<string> visited)
+				{
+					var matchingCatalogs = stagedWork.Where (item => IsLexicallyContainedOrEqual (item.Output, output)).ToArray ();
+					if (matchingCatalogs.Length == 0) {
+						if (followSymlink ? File.Exists (output) || Directory.Exists (output) : ExistsOrIsSymlink (output))
+							return [output];
+						return [];
+					}
+
+					var paths = new List<string> ();
+					var hasSelectedOwner = selectedOutputOwners.TryGetValue (output, out var owner);
+					foreach (var candidate in matchingCatalogs) {
+						if (hasSelectedOwner && !string.Equals (owner, candidate.Source, StringComparison.OrdinalIgnoreCase))
+							continue;
+						if (ignoredOutputOwners.TryGetValue (output, out var ignored) && ignored.Contains (candidate.Source) && (!hasSelectedOwner || !string.Equals (owner, candidate.Source, StringComparison.OrdinalIgnoreCase)))
+							continue;
+						paths.AddRange (FindStagedOutputs (candidate.Source, output, followSymlink, visited));
+					}
+					return paths;
+				}
+
+				List<string> FindStagedOutputs (string source, string output, bool followSymlink, HashSet<string> visited)
+				{
+					var key = source + "\0" + output;
+					if (visited.Count >= MaxSymlinkDepth * 2 || !visited.Add (key))
+						return [];
+
+					try {
+						var catalog = stagedCatalogs [source];
+						var relativeOutput = PathUtils.AbsoluteToRelative (catalog.Output, output);
+						var components = relativeOutput.Split (Path.DirectorySeparatorChar);
+						var current = catalog.TemporaryOutput;
+						var published = catalog.Output;
+
+						List<string> ResolveLink (string remainder)
+						{
+							var target = PathUtils.GetSymlinkTarget (current);
+							var resolved = ResolveSymlinkTarget (published, target, visited);
+							return resolved is null ? [] : FindPublishedOutputs (Path.GetFullPath (Path.Combine (resolved, remainder)), followSymlink, visited);
+						}
+
+						if (PathUtils.TryIsSymlink (current, out var isSymlink) && isSymlink) {
+							if (relativeOutput == "." && !followSymlink)
+								return [current];
+							return ResolveLink (relativeOutput);
+						}
+
+						for (var i = 0; i < components.Length; i++) {
+							current = Path.Combine (current, components [i]);
+							published = Path.Combine (published, components [i]);
+							if (!PathUtils.TryIsSymlink (current, out isSymlink) || !isSymlink)
+								continue;
+							if (i == components.Length - 1)
+								return followSymlink ? ResolveLink ("") : [current];
+							return ResolveLink (Path.Combine (components.Skip (i + 1).ToArray ()));
+						}
+						return ExistsOrIsSymlink (current) ? [current] : [];
+					} finally {
+						visited.Remove (key);
+					}
+				}
+
+				bool StagedOutputExists (string source, string output)
+				{
+					return FindStagedOutputs (source, output, false, new HashSet<string> (StringComparer.OrdinalIgnoreCase)).Count > 0;
+				}
+
 				foreach (var expectedOutput in expectedOutputs) {
 					if (!modifiedOutputDirectories.Contains (catalogOutputs [expectedOutput.Source]))
 						continue;
 
-					var stagedCatalog = stagedCatalogs [expectedOutput.Source];
-					var relativeOutput = PathUtils.AbsoluteToRelative (stagedCatalog.Output, expectedOutput.Output);
-					var stagedOutput = Path.Combine (stagedCatalog.TemporaryOutput, relativeOutput);
-					if (!ExistsOrIsSymlink (stagedCatalog.TemporaryOutput, stagedOutput))
+					if (!StagedOutputExists (expectedOutput.Source, expectedOutput.Output))
 						Log.LogError (MSBStrings.E7206 /* The SceneKit asset tool did not produce the expected output '{0}' for catalog '{1}'. */, expectedOutput.Output, expectedOutput.Source);
 				}
 
 				if (Log.HasLoggedErrors)
 					return false;
 
-				var filesToPublish = new List<(string Source, string Catalog, string OutputDirectory, string OutputFile, bool IsSymlink, bool IsDirectory)> ();
+				var omittedMetadata = new HashSet<string> (StringComparer.OrdinalIgnoreCase);
+				foreach (var resource in bundleResources) {
+					var output = Path.GetFullPath (resource.ItemSpec);
+					if (!IsOptionalMetadata (output) || !selectedOutputOwners.TryGetValue (output, out var owner) || !stagedCatalogs.ContainsKey (owner))
+						continue;
+					if (!StagedOutputExists (owner, output))
+						omittedMetadata.Add (output);
+				}
+
+				var symlinksToExpand = new HashSet<string> (StringComparer.OrdinalIgnoreCase);
+				foreach (var ignored in ignoredOutputOwners) {
+					var hasSelectedOwner = selectedOutputOwners.TryGetValue (ignored.Key, out var selected);
+					foreach (var source in ignored.Value) {
+						if ((hasSelectedOwner && string.Equals (selected, source, StringComparison.OrdinalIgnoreCase)) || !catalogOutputs.TryGetValue (source, out var root) || !IsLexicallyContainedOrEqual (root, ignored.Key))
+							continue;
+						var directory = GetDirectoryName (ignored.Key);
+						while (IsLexicallyContainedOrEqual (root, directory)) {
+							symlinksToExpand.Add (source + "\0" + directory);
+							if (string.Equals (directory, root, StringComparison.OrdinalIgnoreCase))
+								break;
+							directory = GetDirectoryName (directory);
+						}
+					}
+				}
+
+				IEnumerable<(string Path, string Output, bool IsSymlink, bool IsDirectory, string? SymlinkTarget)> EnumerateForPublication (string source, string root, string output)
+				{
+					var directories = new Stack<(string Path, string OriginalOutput, string Output)> ();
+					directories.Push ((root, output, output));
+					while (directories.Count > 0) {
+						var directory = directories.Pop ();
+						foreach (var entry in Directory.EnumerateFileSystemEntries (directory.Path)) {
+							var name = Path.GetFileName (entry);
+							var originalOutput = Path.Combine (directory.OriginalOutput, name);
+							var outputFile = Path.Combine (directory.Output, name);
+							var isSymlink = PathUtils.IsSymlink (entry);
+							var isDirectory = Directory.Exists (entry);
+							if (isSymlink && symlinksToExpand.Contains (source + "\0" + outputFile)) {
+								var linkTarget = PathUtils.GetSymlinkTarget (entry);
+								var target = ResolveSymlinkTarget (originalOutput, linkTarget, new HashSet<string> (StringComparer.OrdinalIgnoreCase));
+								if (target is null) {
+									Log.LogError (MSBStrings.E7209 /* Cannot apply an override below SceneKit directory symlink '{0}' because its target '{1}' is not an available directory. */, outputFile, linkTarget);
+									continue;
+								}
+								var targets = FindPublishedOutputs (target, true, new HashSet<string> (StringComparer.OrdinalIgnoreCase)).Where (Directory.Exists).Distinct (StringComparer.OrdinalIgnoreCase).ToArray ();
+								if (targets.Length == 0) {
+									Log.LogError (MSBStrings.E7209 /* Cannot apply an override below SceneKit directory symlink '{0}' because its target '{1}' is not an available directory. */, outputFile, target);
+									continue;
+								}
+								foreach (var targetDirectory in targets)
+									directories.Push ((targetDirectory, target, outputFile));
+							} else if (isDirectory && !isSymlink) {
+								directories.Push ((entry, originalOutput, outputFile));
+							} else {
+								string? symlinkTarget = null;
+								if (isSymlink && !string.Equals (directory.OriginalOutput, directory.Output, StringComparison.OrdinalIgnoreCase)) {
+									var target = PathUtils.GetSymlinkTarget (entry);
+									if (!Path.IsPathRooted (target))
+										symlinkTarget = Path.Combine (PathUtils.AbsoluteToRelative (directory.Output, directory.OriginalOutput), target);
+								}
+								yield return (entry, outputFile, isSymlink, isDirectory, symlinkTarget);
+							}
+						}
+					}
+				}
+
+				var filesToPublish = new List<(string Source, string Catalog, string OutputDirectory, string OutputFile, bool IsSymlink, bool IsDirectory, string? SymlinkTarget)> ();
 				var outputOwners = new Dictionary<string, string> (StringComparer.OrdinalIgnoreCase);
 				var outputDirectoryOwners = new Dictionary<string, string> (StringComparer.OrdinalIgnoreCase);
 				foreach (var item in stagedWork) {
-					foreach (var (temporaryFile, isSymlink, isDirectory) in EnumerateSceneKitAssets (item.TemporaryOutput)) {
-						var relativePath = PathUtils.AbsoluteToRelative (item.TemporaryOutput, temporaryFile);
-						var outputFile = Path.GetFullPath (Path.Combine (item.Output, relativePath));
+					foreach (var (temporaryFile, outputFile, isSymlink, isDirectory, symlinkTarget) in EnumerateForPublication (item.Source, item.TemporaryOutput, item.Output)) {
 						var hasSelectedOwner = selectedOutputOwners.TryGetValue (outputFile, out var selectedCatalog);
 						if (ignoredOutputOwners.TryGetValue (outputFile, out var ignoredCatalogs) && ignoredCatalogs.Contains (item.Source) && (!hasSelectedOwner || !string.Equals (selectedCatalog, item.Source, StringComparison.OrdinalIgnoreCase)))
 							continue;
@@ -329,7 +494,7 @@ namespace Xamarin.MacDev.Tasks {
 							continue;
 						}
 
-						if (outputOwners.TryGetValue (outputFile, out var otherCatalog) && !string.Equals (otherCatalog, item.Source, StringComparison.OrdinalIgnoreCase)) {
+						if (outputOwners.TryGetValue (outputFile, out var otherCatalog)) {
 							Log.LogError (MSBStrings.E7203 /* SceneKit asset files from catalogs '{0}' and '{1}' both map to output path '{2}'. */, otherCatalog, item.Source, outputFile);
 							continue;
 						}
@@ -343,13 +508,14 @@ namespace Xamarin.MacDev.Tasks {
 								break;
 							ancestorDirectory = GetDirectoryName (ancestorDirectory);
 						}
-						filesToPublish.Add ((temporaryFile, item.Source, item.Output, outputFile, isSymlink, isDirectory));
+						filesToPublish.Add ((temporaryFile, item.Source, item.Output, outputFile, isSymlink, isDirectory, symlinkTarget));
 					}
 				}
 
 				if (Log.HasLoggedErrors)
 					return false;
 
+				string? rebasedLinksRoot = null;
 				foreach (var group in stagedWork.GroupBy (item => item.Output, StringComparer.OrdinalIgnoreCase)) {
 					try {
 						foreach (var file in filesToPublish.Where (file => string.Equals (file.OutputDirectory, group.Key, StringComparison.OrdinalIgnoreCase))) {
@@ -357,7 +523,24 @@ namespace Xamarin.MacDev.Tasks {
 								throw new OperationCanceledException (cancellationToken);
 
 							EnsurePublishDirectory (file.OutputDirectory, GetDirectoryName (file.OutputFile));
-							PublishAsset (file.Source, file.OutputFile, file.IsSymlink, file.IsDirectory);
+							var source = file.Source;
+							if (file.SymlinkTarget is not null) {
+								if (rebasedLinksRoot is null) {
+									rebasedLinksRoot = Path.Combine (intermediateRoot, ".tmp-" + Guid.NewGuid ().ToString ("N"));
+									stagingRoots.Add (rebasedLinksRoot);
+									Directory.CreateDirectory (rebasedLinksRoot);
+								}
+								source = Path.Combine (rebasedLinksRoot, Guid.NewGuid ().ToString ("N"));
+								PathUtils.CreateSymlink (source, file.SymlinkTarget);
+							}
+							PublishAsset (source, file.OutputFile, file.IsSymlink, file.IsDirectory);
+							if (cancellationToken.IsCancellationRequested)
+								throw new OperationCanceledException (cancellationToken);
+						}
+						foreach (var output in omittedMetadata.Where (output => group.Any (item => string.Equals (item.Source, selectedOutputOwners [output], StringComparison.OrdinalIgnoreCase)))) {
+							if (cancellationToken.IsCancellationRequested)
+								throw new OperationCanceledException (cancellationToken);
+							RemoveStaleOutput (intermediate, output);
 							if (cancellationToken.IsCancellationRequested)
 								throw new OperationCanceledException (cancellationToken);
 						}
@@ -369,6 +552,8 @@ namespace Xamarin.MacDev.Tasks {
 						throw;
 					}
 				}
+
+				BundleResources = bundleResources.Where (resource => !omittedMetadata.Contains (Path.GetFullPath (resource.ItemSpec))).ToArray ();
 			} finally {
 				foreach (var stagingRoot in stagingRoots) {
 					if (Directory.Exists (stagingRoot))
@@ -376,11 +561,40 @@ namespace Xamarin.MacDev.Tasks {
 				}
 			}
 
-			BundleResources = bundleResources.Where (resource => {
-				var fileName = Path.GetFileName (resource.ItemSpec);
-				return (!fileName.StartsWith (".", StringComparison.Ordinal) && !string.Equals (fileName, "Settings.json", StringComparison.OrdinalIgnoreCase)) || ExistsOrIsSymlink (intermediate, resource.ItemSpec);
-			}).ToArray ();
+			BundleResources = BundleResources.Where (resource => !IsOptionalMetadata (resource.ItemSpec) || ExistsOrIsSymlink (resource.ItemSpec)).ToArray ();
 			return !cancellationToken.IsCancellationRequested && !Log.HasLoggedErrors;
+		}
+
+		static bool IsOptionalMetadata (string path)
+		{
+			var fileName = Path.GetFileName (path);
+			return fileName.StartsWith (".", StringComparison.Ordinal) || string.Equals (fileName, "Settings.json", StringComparison.OrdinalIgnoreCase);
+		}
+
+		static void RemoveStaleOutput (string root, string path)
+		{
+			var directory = root;
+			if (PathUtils.TryIsSymlink (directory, out var isSymlink) && isSymlink)
+				return;
+
+			var relativeDirectory = PathUtils.AbsoluteToRelative (root, GetDirectoryName (path));
+			foreach (var component in relativeDirectory.Split (Path.DirectorySeparatorChar)) {
+				if (string.IsNullOrEmpty (component) || component == ".")
+					continue;
+				directory = Path.Combine (directory, component);
+				if (PathUtils.TryIsSymlink (directory, out isSymlink) && isSymlink)
+					return;
+			}
+
+			if (PathUtils.TryIsSymlink (path, out isSymlink) && isSymlink) {
+				PathUtils.FileDelete (path);
+				if (PathUtils.TryIsSymlink (path, out isSymlink) && isSymlink)
+					throw new IOException (string.Format (MSBStrings.E7207, path));
+			} else if (File.Exists (path)) {
+				File.Delete (path);
+			} else if (Directory.Exists (path)) {
+				throw new IOException (string.Format (MSBStrings.E7207, path));
+			}
 		}
 
 		void EnsurePublishDirectory (string root, string directory)
@@ -467,44 +681,9 @@ namespace Xamarin.MacDev.Tasks {
 			return string.Equals (fullRoot, fullTarget, StringComparison.OrdinalIgnoreCase) || fullTarget.StartsWith (fullRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
 		}
 
-		static bool ExistsOrIsSymlink (string root, string path)
+		static bool ExistsOrIsSymlink (string path)
 		{
-			var fullRoot = Path.GetFullPath (root);
-			var fullPath = Path.GetFullPath (path);
-			if (!IsLexicallyContainedOrEqual (fullRoot, fullPath))
-				return false;
-
-			var current = fullRoot;
-			if (PathUtils.TryIsSymlink (current, out var isSymlink) && isSymlink)
-				return true;
-
-			var relativePath = PathUtils.AbsoluteToRelative (fullRoot, fullPath);
-			foreach (var component in relativePath.Split (Path.DirectorySeparatorChar)) {
-				if (string.IsNullOrEmpty (component) || component == ".")
-					continue;
-				current = Path.Combine (current, component);
-				if (PathUtils.TryIsSymlink (current, out isSymlink) && isSymlink)
-					return true;
-			}
-
-			return File.Exists (fullPath) || Directory.Exists (fullPath);
-		}
-
-		static IEnumerable<(string Path, bool IsSymlink, bool IsDirectory)> EnumerateSceneKitAssets (string root)
-		{
-			var directories = new Stack<string> ();
-			directories.Push (root);
-			while (directories.Count > 0) {
-				var directory = directories.Pop ();
-				foreach (var entry in Directory.EnumerateFileSystemEntries (directory)) {
-					var isSymlink = PathUtils.IsSymlink (entry);
-					var isDirectory = Directory.Exists (entry);
-					if (isDirectory && !isSymlink)
-						directories.Push (entry);
-					else
-						yield return (entry, isSymlink, isDirectory);
-				}
-			}
+			return File.Exists (path) || Directory.Exists (path) || (PathUtils.TryIsSymlink (path, out var isSymlink) && isSymlink);
 		}
 
 		protected virtual void PublishAsset (string source, string outputFile, bool isSymlink, bool isDirectory)
@@ -521,7 +700,7 @@ namespace Xamarin.MacDev.Tasks {
 						Directory.Delete (outputFile, recursive: true);
 					else
 						PathUtils.FileDelete (outputFile);
-					if (isDirectory)
+					if (Directory.Exists (temporaryFileCopy))
 						Directory.Move (temporaryFileCopy, outputFile);
 					else
 						File.Move (temporaryFileCopy, outputFile);

@@ -3555,6 +3555,7 @@ namespace Xamarin.Tests {
 			var project_path = GetProjectPath ("TrimmerMetadata", platform: platform);
 			Clean (project_path);
 			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["MtouchLink"] = "SdkOnly";
 			properties ["UseMonoRuntime"] = "false";
 			properties ["_ExportSymbolsExplicitly"] = "true";
 			if (hasExportedSymbols)

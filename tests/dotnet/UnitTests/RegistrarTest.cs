@@ -155,25 +155,40 @@ namespace Xamarin.Tests {
 			ExecuteProjectWithMagicWordAndAssert (projectPath, platform, runtimeIdentifier);
 		}
 
-		[TestCase (ApplePlatform.iOS, "None", "partial-static")]
-		[TestCase (ApplePlatform.iOS, "SdkOnly", "trimmable-static")]
-		public void DefaultCoreCLRSimulatorRegistrar (ApplePlatform platform, string linkMode, string expectedRegistrar)
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "Debug", "None", null, "partial-static")]
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "Debug", "SdkOnly", null, "trimmable-static")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "Debug", null, null, "partial-static")]
+		[TestCase (ApplePlatform.TVOS, "tvos-arm64", "Debug", null, null, "partial-static")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "Release", null, null, "trimmable-static")]
+		[TestCase (ApplePlatform.TVOS, "tvos-arm64", "Release", null, null, "trimmable-static")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "Debug", null, "false", "trimmable-static")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "Release", null, "true", "partial-static")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", "Debug", null, null, "partial-static")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", "Release", null, null, "trimmable-static")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", "Debug", null, "false", "trimmable-static")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", "Release", null, "true", "partial-static")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "Debug", null, null, "partial-static")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "Release", null, null, "trimmable-static")]
+		public void DefaultCoreCLRRegistrar (ApplePlatform platform, string runtimeIdentifiers, string configuration, string? linkMode, string? debug, string expectedRegistrar)
 		{
-			var runtimeIdentifiers = "iossimulator-arm64";
-
 			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
 
 			var projectPath = GetProjectPath ("MySimpleApp", platform: platform);
-			Clean (projectPath);
 
 			var properties = GetDefaultProperties (runtimeIdentifiers);
-			properties ["MtouchLink"] = linkMode;
+			properties ["Configuration"] = configuration;
+			if (linkMode is not null)
+				properties [platform == ApplePlatform.MacOSX ? "LinkMode" : "MtouchLink"] = linkMode;
+			if (debug is not null)
+				properties [platform == ApplePlatform.MacOSX ? "MmpDebug" : "MtouchDebug"] = debug;
 			properties ["UseMonoRuntime"] = "false";
 
-			var result = DotNet.AssertBuild (projectPath, properties, environmentVariables: EnablePropertyTracking);
-
-			Assert.That (BinLog.TryFindPropertyValue (result.BinLogPath, "Registrar", out var registrar), Is.True, "Could not find the 'Registrar' property in the binlog.");
+			var registrar = DotNet.GetProperty (projectPath, "Registrar", target: "_ComputePublishTrimmed;SelectRegistrar", properties: properties);
 			Assert.That (registrar, Is.EqualTo (expectedRegistrar), "Registrar");
+
+			var publishTrimmed = DotNet.GetProperty (projectPath, "PublishTrimmed", target: "_ComputePublishTrimmed", properties: properties);
+			Assert.That (publishTrimmed, Is.EqualTo (expectedRegistrar == "partial-static" ? "false" : "true"), "PublishTrimmed");
 		}
 
 		[TestCase (ApplePlatform.iOS)]
@@ -253,7 +268,7 @@ namespace Xamarin.Tests {
 
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "26.0", true, true)]
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "27.0", false, false)]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "26.0", false, true)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "26.0", true, true)]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "27.0", false, false)]
 		public void UnavailablePlatformModelRegistrarOutput (ApplePlatform platform, string runtimeIdentifier, string deploymentTarget, bool expectNativeDeclaration, bool expectStaticProtocolLookup)
 		{

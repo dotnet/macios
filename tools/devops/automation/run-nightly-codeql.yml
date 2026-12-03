@@ -4,13 +4,18 @@ trigger: none
 pr: none
 
 schedules:
-- cron: "0 5 * * *"
-  displayName: Run daily at 5:00 UTC
+- cron: "0 5 * * 1-6"
+  displayName: Run CodeQL Monday-Saturday at 5:00 UTC
   branches:
     include:
     - main
-  # Required for weekly fuzzing when main hasn't changed. This also runs the
-  # CodeQL build job nightly; CodeQL applies its own 72-hour scan cadence.
+  # Required to run on unchanged commits; CodeQL applies its own 72-hour scan cadence.
+  always: true
+- cron: "0 5 * * 0"
+  displayName: Run CodeQL and fuzzing on Sunday at 5:00 UTC
+  branches:
+    include:
+    - main
   always: true
 
 parameters:
@@ -87,24 +92,14 @@ stages:
 - stage: fuzzing
   displayName: Fuzzing
   dependsOn: []
+  condition: >-
+    or(eq(variables['Build.Reason'], 'Manual'),
+       eq(variables['Build.CronSchedule.DisplayName'],
+          'Run CodeQL and fuzzing on Sunday at 5:00 UTC'))
   jobs:
-  - job: fuzzing_check
-    displayName: Check whether to fuzz
-    pool:
-      vmImage: ubuntu-latest
-    steps:
-    - checkout: self
-      clean: true
-
-    - bash: tools/devops/automation/scripts/bash/check-weekly-fuzzing-schedule.sh
-      name: check
-      displayName: Check whether to fuzz
-
   # Builds and publishes the drop. Nothing here talks to the fuzzing service.
   - job: fuzzing_prepare
     displayName: Prepare the fuzzing drop
-    dependsOn: fuzzing_check
-    condition: and(succeeded(), eq(dependencies.fuzzing_check.outputs['check.shouldFuzz'], 'true'))
     timeoutInMinutes: 60
     pool:
       vmImage: ubuntu-latest

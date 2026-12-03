@@ -73,3 +73,87 @@ stages:
           inputs:
             path: $(Build.SourcesDirectory)/package
             artifact: not-signed-package
+
+# Builds the fuzzers in tests/fuzzing and submits them to OneFuzz, which fuzzes
+# them and files Azure DevOps bugs for any crashes or hangs it finds. The fuzzed
+# code doesn't process data that crosses a trust boundary, so any findings are
+# reliability bugs, not security bugs (see tests/fuzzing/README.md).
+#
+# Fuzzing only needs to run weekly, so scheduled builds skip it except on Sundays.
+# Manual builds always fuzz.
+- stage: fuzzing
+  displayName: Fuzzing
+  dependsOn: []
+  jobs:
+  - job: fuzzing_check
+    displayName: Check whether to fuzz
+    pool:
+      vmImage: ubuntu-latest
+    steps:
+    - checkout: none
+
+    - bash: |
+        set -ex
+        if [[ "$BUILD_REASON" == "Manual" || "$(date -u +%u)" == "7" ]]; then
+          echo "##vso[task.setvariable variable=shouldFuzz;isOutput=true]true"
+        else
+          echo "Skipping fuzzing, because it only runs on Sundays (or in manual builds)."
+        fi
+      name: check
+      displayName: Check whether to fuzz
+
+  # Builds and publishes the drop. Nothing here talks to the fuzzing service.
+  - job: fuzzing_prepare
+    displayName: Prepare the fuzzing drop
+    dependsOn: fuzzing_check
+    condition: and(succeeded(), eq(dependencies.fuzzing_check.outputs['check.shouldFuzz'], 'true'))
+    timeoutInMinutes: 60
+    pool:
+      vmImage: ubuntu-latest
+    steps:
+    - checkout: self
+      clean: true
+
+    - bash: ./system-dependencies.sh
+      displayName: Check system dependencies
+
+    - bash: make -C builds dotnet
+      displayName: Download the .NET SDK
+
+    - bash: |
+        set -ex
+        DOTNET=$(Build.SourcesDirectory)/builds/downloads/dotnet/dotnet
+        $DOTNET build tests/fuzzing/macios-fuzzing.csproj
+        # The harness targets .NET 10 (which is what OneFuzz runs), while our SDK might only have a newer runtime.
+        DOTNET_ROLL_FORWARD=Major $DOTNET tests/fuzzing/bin/Debug/net10.0/macios-fuzzing.dll --prepare "$(Build.ArtifactStagingDirectory)/fuzzing"
+      displayName: Build the fuzzing drop
+
+    - task: PublishPipelineArtifact@1
+      displayName: Publish the fuzzing drop
+      inputs:
+        path: $(Build.ArtifactStagingDirectory)/fuzzing
+        artifact: fuzzing
+
+  # Runs on a fresh agent: it never builds anything, it only submits the published drop.
+  - job: fuzzing_submit
+    displayName: Submit the fuzzing drop
+    dependsOn: fuzzing_prepare
+    timeoutInMinutes: 120
+    pool:
+      vmImage: ubuntu-latest
+    workspace:
+      clean: all
+    steps:
+    - checkout: none
+
+    - download: current
+      artifact: fuzzing
+      displayName: Download the fuzzing drop
+
+    - task: onefuzz-task@0
+      displayName: Submit the Linux targets for fuzzing
+      inputs:
+        onefuzzOSes: azurelinux3
+      env:
+        onefuzzDropDirectory: $(Pipeline.Workspace)/fuzzing
+        SYSTEM_ACCESSTOKEN: $(System.AccessToken)

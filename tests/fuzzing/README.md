@@ -20,8 +20,9 @@ makes it easy to add fuzzers for code that does need it.
 
 ## CI
 
-`tools/devops/automation/run-weekly-fuzzing.yml` runs weekly (and can be run
-manually). It builds the drop and submits it to OneFuzz, which fuzzes the
+The `fuzzing` stage in `tools/devops/automation/run-nightly-codeql.yml` runs
+on Sundays, and in every manual build of that pipeline. It builds the drop and
+submits it to OneFuzz, which fuzzes the
 targets and files Azure DevOps bugs (assigned using the `AdoTemplate` in
 `Program.cs`) for every distinct crash or hang. If the same crash is found
 again, OneFuzz updates the existing bug instead of filing a new one.

@@ -36,5 +36,39 @@ namespace Xamarin.Tests {
 			AssertTargetExecuted (allTargets, "MyPrepareTarget", "MyPrepareTarget");
 		}
 
+		[TestCase ("ioslib", ApplePlatform.iOS, "", true)]
+		[TestCase ("ioslib", ApplePlatform.iOS, "", false)]
+		[TestCase ("ios", ApplePlatform.iOS, "iossimulator-arm64", false)]
+		[TestCase ("maccatalyst", ApplePlatform.MacCatalyst, "maccatalyst-x64;maccatalyst-arm64", false)]
+		public void AssemblyILStrippingFromPrepareTarget (string template, ApplePlatform platform, string runtimeIdentifiers, bool useProperty)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			if (!string.IsNullOrEmpty (runtimeIdentifiers))
+				Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var testDir = Cache.CreateTemporaryDirectory (TestName);
+			DotNet.AssertNew (testDir, template, TestName);
+			var projectPath = Path.Combine (testDir, TestName, $"{TestName}.csproj");
+			var setting = useProperty ? "<EnableAssemblyILStripping>true</EnableAssemblyILStripping>" : "<AppBundleExtraOptions>--nostrip:false</AppBundleExtraOptions>";
+			var prepareTargetContent = $"""
+			  <PropertyGroup>
+			    <MaciOSPrepareForBuildDependsOn>$(MaciOSPrepareForBuildDependsOn);SetAssemblyILStripping</MaciOSPrepareForBuildDependsOn>
+			  </PropertyGroup>
+			  <Target Name="SetAssemblyILStripping">
+			    <PropertyGroup>
+			      {setting}
+			    </PropertyGroup>
+			  </Target>
+			""";
+			File.WriteAllText (projectPath, File.ReadAllText (projectPath).Replace ("</Project>", prepareTargetContent + "\n</Project>"));
+
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			var result = DotNet.AssertBuildFailure (projectPath, properties);
+			var expectedError = useProperty
+				? "EnableAssemblyILStripping=true is not supported because assembly IL stripping has been removed."
+				: "--nostrip:false is not supported because assembly IL stripping has been removed.";
+			AssertErrorMessages (BinLog.GetBuildLogErrors (result.BinLogPath).ToArray (), expectedError);
+		}
+
 	}
 }

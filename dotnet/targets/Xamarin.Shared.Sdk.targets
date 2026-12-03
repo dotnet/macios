@@ -305,7 +305,8 @@
 
 	<!-- Used to extend the build process, .csproj files can declare <MaciOSPrepareForBuildDependsOn>SomeTarget</MaciOSPrepareForBuildDependsOn> to run a target at the beginning of the build -->
 	<Target Name="MaciOSPrepareForBuild"
-			DependsOnTargets="$(MaciOSPrepareForBuildDependsOn)" >
+			DependsOnTargets="$(MaciOSPrepareForBuildDependsOn)"
+			BeforeTargets="_ParseBundlerArguments" >
 		<MakeDir
 			Condition=" '$(_MaciOSStampDirectory)' != '' and !Exists('$(_MaciOSStampDirectory)') "
 			Directories="$(_MaciOSStampDirectory)"

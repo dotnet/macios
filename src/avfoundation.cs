@@ -27340,6 +27340,8 @@ namespace AVFoundation {
 		void SetActionQueue (DispatchQueue actionQueue, AVCaptureSliderCallback action);
 	}
 
+	/// <summary>Represents the callback that is called when the selected index of an <see cref="AVFoundation.AVCaptureIndexPicker" /> changes.</summary>
+	/// <param name="newValue">The newly selected index.</param>
 	delegate void AVCaptureIndexPickerCallback (nint newValue);
 	delegate string AVCaptureIndexPickerTitleTransform (nint index);
 

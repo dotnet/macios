@@ -47773,7 +47773,6 @@ T:AVFoundation.AVCaptureExternalDisplayConfiguration
 T:AVFoundation.AVCaptureExternalDisplayConfigurator
 T:AVFoundation.AVCaptureFraming
 T:AVFoundation.AVCaptureIndexPicker
-T:AVFoundation.AVCaptureIndexPickerCallback
 T:AVFoundation.AVCaptureIndexPickerTitleTransform
 T:AVFoundation.AVCaptureMultiCamSession
 T:AVFoundation.AVCapturePhotoOutputReadinessCoordinator

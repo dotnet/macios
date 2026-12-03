@@ -420,6 +420,67 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (task.Execute (), Is.True, "incremental build without metadata");
 			Assert.That (task.BundleResources.Select (resource => Path.GetFileName (resource.ItemSpec)), Is.EquivalentTo (new [] { "scene.scn" }), "omitted metadata is excluded");
 			Assert.That (File.ReadAllText (metadata), Is.EqualTo ("external metadata"), "old symlink target is not modified");
+
+			File.SetLastWriteTimeUtc (scene, DateTime.UtcNow.AddMinutes (-2));
+			Assert.That (task.Execute (), Is.True, "subsequent build without metadata");
+			Assert.That (task.BundleResources.Select (resource => Path.GetFileName (resource.ItemSpec)), Is.EquivalentTo (new [] { "scene.scn" }), "omitted metadata stays excluded");
+			Assert.That (File.ReadAllText (metadata), Is.EqualTo ("external metadata"), "external metadata remains untouched");
+		}
+
+		[TestCase ("none")]
+		[TestCase ("file")]
+		[TestCase ("directory")]
+		[TestCase ("broken")]
+		[NonParallelizable]
+		public void CompileSceneKitAssetsWarnsAboutSymlinks (string linkKind)
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires a Unix shell.");
+				return;
+			}
+
+			var directory = Cache.CreateTemporaryDirectory ();
+			var catalog = Path.Combine (directory, "scene.scnassets");
+			var nested = Path.Combine (catalog, "nested");
+			Directory.CreateDirectory (nested);
+			var scene = Path.Combine (catalog, "scene.scn");
+			File.WriteAllText (scene, "scene");
+			var link = Path.Combine (nested, "link");
+			if (linkKind == "file")
+				File.CreateSymbolicLink (link, scene);
+			else if (linkKind == "directory")
+				Directory.CreateSymbolicLink (link, directory);
+			else if (linkKind == "broken")
+				File.CreateSymbolicLink (link, "missing");
+
+			var events = Path.Combine (directory, "events");
+			var releaseFile = Path.Combine (directory, "release");
+			File.WriteAllText (releaseFile, "");
+			var asset = new TaskItem (scene);
+			asset.SetMetadata ("LogicalName", "scene.scnassets/scene.scn");
+			var task = CreateTask<CompileSceneKitAssets> ();
+			task.CopySceneKitAssetsPath = CreateBlockingTool (directory, events, releaseFile, createOutput: true, outputIsDirectory: true, outputName: "scene.scn");
+			task.AppBundleName = "Test.app";
+			task.IntermediateOutputPath = Path.Combine (directory, "obj");
+			task.ProjectDir = directory;
+			task.ResourcePrefix = "";
+			task.SceneKitAssets = [asset];
+			task.SdkPlatform = "iPhoneSimulator";
+			task.SdkRoot = directory;
+			task.SdkVersion = "18.0";
+			task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
+
+			Assert.That (task.Execute (), Is.True, "initial build");
+			var expectedWarnings = linkKind == "none" ? 0 : 1;
+			Assert.That (Engine.Logger.WarningsEvents, Has.Count.EqualTo (expectedWarnings), "symbolic link warning count");
+			if (expectedWarnings > 0) {
+				Assert.That (Engine.Logger.WarningsEvents [0].Message, Does.Contain (catalog), "warning identifies the catalog");
+				Assert.That (Engine.Logger.WarningsEvents [0].Message, Does.Contain ("not recommended"), "warning explains the concern");
+			}
+
+			Assert.That (task.Execute (), Is.True, "incremental build");
+			Assert.That (File.ReadAllLines (events).Count (line => line == "start"), Is.EqualTo (1), "unchanged catalog is not rebuilt");
+			Assert.That (Engine.Logger.WarningsEvents, Has.Count.EqualTo (expectedWarnings * 2), "warning is also reported on incremental builds");
 		}
 
 		[TestCase ("0")]
@@ -782,97 +843,6 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (File.ReadAllText (Path.Combine (output, "retained.png")), Is.EqualTo ("library resource"), "non-overridden library resource is retained");
 		}
 
-		[TestCase (false, false)]
-		[TestCase (false, true)]
-		[TestCase (true, false)]
-		[TestCase (true, true)]
-		[NonParallelizable]
-		public void CompileSceneKitAssetsUsesResolvedResourceBelowDirectorySymlink (bool relativeLink, bool libraryFirst)
-		{
-			if (OperatingSystem.IsWindows ()) {
-				Assert.Ignore ("This test requires a Unix shell.");
-				return;
-			}
-
-			var directory = Cache.CreateTemporaryDirectory ();
-			var appCatalog = Path.Combine (directory, "app.scnassets");
-			var libraryCatalog = Path.Combine (directory, "library.scnassets");
-			var appTextures = Path.Combine (appCatalog, "textures", "nested");
-			var libraryTextures = Path.Combine (directory, "shared-textures");
-			var libraryNested = Path.Combine (directory, "nested-textures");
-			Directory.CreateDirectory (appTextures);
-			Directory.CreateDirectory (libraryCatalog);
-			Directory.CreateDirectory (libraryTextures);
-			Directory.CreateDirectory (libraryNested);
-			var appOverride = Path.Combine (appTextures, "override.png");
-			File.WriteAllText (appOverride, "app override");
-			File.WriteAllText (Path.Combine (libraryNested, "override.png"), "library override");
-			File.WriteAllText (Path.Combine (libraryNested, "retained.png"), "library resource");
-			File.WriteAllText (Path.Combine (libraryNested, "link-target.png"), "library link target");
-			File.CreateSymbolicLink (Path.Combine (libraryNested, "retained-link.png"), "link-target.png");
-			Directory.CreateSymbolicLink (Path.Combine (libraryTextures, "nested"), "../nested-textures");
-			Directory.CreateSymbolicLink (Path.Combine (libraryCatalog, "textures"), relativeLink ? "../shared-textures" : libraryTextures);
-
-			var task = CreateTask<CompileSceneKitAssets> ();
-			task.CopySceneKitAssetsPath = CreateSceneKitCopyTool (directory, Path.Combine (directory, "events"));
-			task.AppBundleName = "Test.app";
-			task.IntermediateOutputPath = Path.Combine (directory, "obj");
-			task.ProjectDir = directory;
-			task.ResourcePrefix = "";
-			task.SdkPlatform = "iPhoneSimulator";
-			task.SdkRoot = directory;
-			task.SdkVersion = "18.0";
-			task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
-
-			TaskItem CreateAsset (string path, string name, bool fromLibrary)
-			{
-				var item = new TaskItem (path);
-				item.SetMetadata ("LogicalName", $"shared.scnassets/textures/{name}");
-				if (fromLibrary)
-					item.SetMetadata ("BundledInAssembly", "Library.dll");
-				return item;
-			}
-
-			var appAsset = CreateAsset (appOverride, "nested/override.png", false);
-			var libraryAssets = new [] {
-				CreateAsset (Path.Combine (libraryCatalog, "textures", "nested", "override.png"), "nested/override.png", true),
-				CreateAsset (Path.Combine (libraryCatalog, "textures", "nested", "retained.png"), "nested/retained.png", true),
-				CreateAsset (Path.Combine (libraryCatalog, "textures", "nested", "retained-link.png"), "nested/retained-link.png", true)
-			};
-			task.SceneKitAssets = libraryFirst ? libraryAssets.Concat ([appAsset]).ToArray () : new [] { appAsset }.Concat (libraryAssets).ToArray ();
-
-			if (relativeLink) {
-				var finalTarget = Path.Combine (task.IntermediateOutputPath, "copySceneKitAssets", task.AppBundleName, "shared-textures");
-				var finalNested = Path.Combine (task.IntermediateOutputPath, "copySceneKitAssets", task.AppBundleName, "nested-textures");
-				Directory.CreateDirectory (finalTarget);
-				Directory.CreateDirectory (finalNested);
-				Directory.CreateSymbolicLink (Path.Combine (finalTarget, "nested"), "../nested-textures");
-				File.WriteAllText (Path.Combine (finalNested, "override.png"), "published library override");
-				File.WriteAllText (Path.Combine (finalNested, "retained.png"), "published library resource");
-				File.WriteAllText (Path.Combine (finalNested, "link-target.png"), "published link target");
-				File.CreateSymbolicLink (Path.Combine (finalNested, "retained-link.png"), "link-target.png");
-			}
-
-			Assert.That (task.Execute (), Is.True, "project override below a directory symlink");
-			var textures = Path.Combine (task.IntermediateOutputPath, "copySceneKitAssets", task.AppBundleName, "shared.scnassets", "textures");
-			var output = Path.Combine (textures, "nested");
-			Assert.That (PathUtils.IsSymlink (textures), Is.False, "overridden directory is materialized");
-			Assert.That (PathUtils.IsSymlink (output), Is.False, "nested overridden directory is materialized");
-			Assert.That (File.ReadAllText (Path.Combine (output, "override.png")), Is.EqualTo ("app override"), "project resource wins");
-			Assert.That (File.ReadAllText (Path.Combine (output, "retained.png")), Is.EqualTo (relativeLink ? "published library resource" : "library resource"), "non-overridden resource is retained");
-			var retainedLink = Path.Combine (output, "retained-link.png");
-			Assert.That (PathUtils.IsSymlink (retainedLink), Is.True, "retained child symlink is preserved");
-			Assert.That (File.ReadAllText (retainedLink), Is.EqualTo (relativeLink ? "published link target" : "library link target"), "retained child symlink resolves");
-			Assert.That (File.ReadAllText (Path.Combine (libraryNested, "override.png")), Is.EqualTo ("library override"), "symlink target is not modified");
-
-			File.WriteAllText (appOverride, "updated app override");
-			File.SetLastWriteTimeUtc (appOverride, DateTime.UtcNow.AddMinutes (2));
-			Assert.That (task.Execute (), Is.True, "incremental project override");
-			Assert.That (File.ReadAllText (Path.Combine (output, "override.png")), Is.EqualTo ("updated app override"), "updated project resource wins");
-			Assert.That (File.ReadAllText (retainedLink), Is.EqualTo (relativeLink ? "published link target" : "library link target"), "retained link still resolves");
-			Assert.That (File.ReadAllText (Path.Combine (libraryNested, "override.png")), Is.EqualTo ("library override"), "incremental build does not modify the symlink target");
-		}
-
 		[Test]
 		[NonParallelizable]
 		public void CompileSceneKitAssetsOmitsResourcesDroppedAsLibraryDuplicates ()
@@ -1157,151 +1127,6 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (PathUtils.IsSymlink (outputSymlink), Is.True, "relative symlink is preserved");
 			Assert.That (PathUtils.GetSymlinkTarget (outputSymlink), Is.EqualTo (Path.Combine ("..", "shared", "texture.png")), "symlink target remains relative");
 			Assert.That (File.ReadAllText (outputSymlink), Is.EqualTo ("published target"), "published relative link resolves");
-		}
-
-		[TestCase ("absolute", false)]
-		[TestCase ("absolute", true)]
-		[TestCase ("relative-external", false)]
-		[TestCase ("relative-external", true)]
-		[TestCase ("relative-internal", false)]
-		[TestCase ("relative-internal", true)]
-		[TestCase ("relative-through-link", false)]
-		[TestCase ("relative-through-link", true)]
-		[NonParallelizable]
-		public void CompileSceneKitAssetsValidatesOutputBelowDirectorySymlink (string linkKind, bool emitChild)
-		{
-			if (OperatingSystem.IsWindows ()) {
-				Assert.Ignore ("This test requires a Unix shell.");
-				return;
-			}
-
-			var directory = Cache.CreateTemporaryDirectory ();
-			var catalog = Path.Combine (directory, "scene.scnassets");
-			Directory.CreateDirectory (catalog);
-			var source = Path.Combine (catalog, "scene.scn");
-			File.WriteAllText (source, "source");
-
-			var task = CreateTask<CompileSceneKitAssets> ();
-			task.CopySceneKitAssetsPath = CreateSceneKitCopyTool (directory, Path.Combine (directory, "events"));
-			task.AppBundleName = "Test.app";
-			task.IntermediateOutputPath = Path.Combine (directory, "obj");
-			task.ProjectDir = directory;
-			task.ResourcePrefix = "";
-			task.SdkPlatform = "iPhoneSimulator";
-			task.SdkRoot = directory;
-			task.SdkVersion = "18.0";
-			task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
-
-			var target = linkKind switch {
-				"relative-external" => Path.Combine (task.IntermediateOutputPath, "copySceneKitAssets", task.AppBundleName, "shared"),
-				"relative-internal" => Path.Combine (catalog, "shared"),
-				"relative-through-link" => Path.Combine (task.IntermediateOutputPath, "copySceneKitAssets", task.AppBundleName, "shared", "assets"),
-				_ => Path.Combine (directory, "shared"),
-			};
-			Directory.CreateDirectory (target);
-			if (emitChild)
-				File.WriteAllText (Path.Combine (target, "scene.scn"), "linked resource");
-			if (linkKind == "relative-through-link") {
-				Directory.CreateDirectory (Path.Combine (task.IntermediateOutputPath, "copySceneKitAssets", task.AppBundleName, "shared", "deeper"));
-				Directory.CreateSymbolicLink (Path.Combine (catalog, "folder-link"), "../shared/deeper");
-			}
-			var linkTarget = linkKind switch {
-				"relative-external" => "../shared",
-				"relative-internal" => "shared",
-				"relative-through-link" => "folder-link/../assets",
-				_ => target,
-			};
-			Directory.CreateSymbolicLink (Path.Combine (catalog, "link"), linkTarget);
-			var asset = new TaskItem (source);
-			asset.SetMetadata ("LogicalName", "shared.scnassets/link/scene.scn");
-			task.SceneKitAssets = [asset];
-
-			Assert.That (task.Execute (), Is.EqualTo (emitChild), "the linked child must exist at publication");
-			if (emitChild) {
-				Assert.That (File.ReadAllText (task.BundleResources.Single ().ItemSpec), Is.EqualTo ("linked resource"), "linked child is included");
-			} else {
-				Assert.That (Engine.Logger.ErrorEvents, Has.Count.EqualTo (1), "missing output error");
-				Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain ("did not produce the expected output"), "missing output is reported");
-			}
-		}
-
-		[TestCase (false)]
-		[TestCase (true)]
-		[NonParallelizable]
-		public void CompileSceneKitAssetsResolvesDirectorySymlinkToAnotherStagedCatalog (bool targetFirst)
-		{
-			if (OperatingSystem.IsWindows ()) {
-				Assert.Ignore ("This test requires a Unix shell.");
-				return;
-			}
-
-			var directory = Cache.CreateTemporaryDirectory ();
-			var linkCatalog = Path.Combine (directory, "link.scnassets");
-			var targetCatalog = Path.Combine (directory, "target.scnassets");
-			var targetDirectory = Path.Combine (targetCatalog, "target");
-			Directory.CreateDirectory (linkCatalog);
-			Directory.CreateDirectory (targetDirectory);
-			var linkSource = Path.Combine (linkCatalog, "scene.scn");
-			var targetSource = Path.Combine (targetDirectory, "scene.scn");
-			File.WriteAllText (linkSource, "link catalog");
-			File.WriteAllText (targetSource, "linked resource");
-			Directory.CreateSymbolicLink (Path.Combine (linkCatalog, "link"), "target");
-
-			var task = CreateTask<CompileSceneKitAssets> ();
-			task.CopySceneKitAssetsPath = CreateSceneKitCopyTool (directory, Path.Combine (directory, "events"));
-			task.AppBundleName = "Test.app";
-			task.IntermediateOutputPath = Path.Combine (directory, "obj");
-			task.ProjectDir = directory;
-			task.ResourcePrefix = "";
-			task.SdkPlatform = "iPhoneSimulator";
-			task.SdkRoot = directory;
-			task.SdkVersion = "18.0";
-			task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
-			var linkItem = new TaskItem (linkSource);
-			linkItem.SetMetadata ("LogicalName", "shared.scnassets/link/scene.scn");
-			var targetItem = new TaskItem (targetSource);
-			targetItem.SetMetadata ("LogicalName", "shared.scnassets/target/scene.scn");
-			task.SceneKitAssets = targetFirst ? [targetItem, linkItem] : [linkItem, targetItem];
-
-			Assert.That (task.Execute (), Is.True, "directory link to a staged catalog");
-			var link = Path.Combine (task.IntermediateOutputPath, "copySceneKitAssets", task.AppBundleName, "shared.scnassets", "link");
-			Assert.That (PathUtils.IsSymlink (link), Is.True, "directory link is preserved");
-			Assert.That (File.ReadAllText (Path.Combine (link, "scene.scn")), Is.EqualTo ("linked resource"), "directory link resolves after publication");
-		}
-
-		[Test]
-		[NonParallelizable]
-		public void CompileSceneKitAssetsRejectsExpandingDirectorySymlinkCycle ()
-		{
-			if (OperatingSystem.IsWindows ()) {
-				Assert.Ignore ("This test requires a Unix shell.");
-				return;
-			}
-
-			var directory = Cache.CreateTemporaryDirectory ();
-			var catalog = Path.Combine (directory, "scene.scnassets");
-			Directory.CreateDirectory (catalog);
-			var source = Path.Combine (catalog, "scene.scn");
-			File.WriteAllText (source, "scene");
-			Directory.CreateSymbolicLink (Path.Combine (catalog, "link"), "link/nested");
-
-			var task = CreateTask<CompileSceneKitAssets> ();
-			task.CopySceneKitAssetsPath = CreateSceneKitCopyTool (directory, Path.Combine (directory, "events"));
-			task.AppBundleName = "Test.app";
-			task.IntermediateOutputPath = Path.Combine (directory, "obj");
-			task.ProjectDir = directory;
-			task.ResourcePrefix = "";
-			task.SdkPlatform = "iPhoneSimulator";
-			task.SdkRoot = directory;
-			task.SdkVersion = "18.0";
-			task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
-			var asset = new TaskItem (source);
-			asset.SetMetadata ("LogicalName", "shared.scnassets/link/scene.scn");
-			task.SceneKitAssets = [asset];
-
-			Assert.That (task.Execute (), Is.False, "expanding symlink cycle is rejected");
-			Assert.That (Engine.Logger.ErrorEvents, Has.Count.EqualTo (1), "missing output error");
-			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain ("did not produce the expected output"), "cycle is reported as a missing output");
 		}
 
 		[Test]

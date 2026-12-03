@@ -21,9 +21,9 @@ namespace Xamarin.Build {
 		protected override int ErrorCode { get; } = 2570;
 
 		readonly XElement linker = new XElement ("linker");
-		readonly HashSet<(string AssemblyName, string ResourceName)> unpackedResources;
+		readonly HashSet<(Guid ModuleVersionId, string ResourceName)> unpackedResources;
 
-		public GenerateNativeAOTResourceSubstitutionsStep (HashSet<(string AssemblyName, string ResourceName)> unpackedResources)
+		public GenerateNativeAOTResourceSubstitutionsStep (HashSet<(Guid ModuleVersionId, string ResourceName)> unpackedResources)
 		{
 			this.unpackedResources = unpackedResources;
 		}
@@ -38,7 +38,7 @@ namespace Xamarin.Build {
 		{
 			var libraries = Xamarin.Bundler.Assembly.GetNativeLibraryResourceNames (assembly);
 			var resources = assembly.MainModule.Resources.OfType<EmbeddedResource> ()
-				.Where (v => libraries.Contains (v.Name) || (!Configuration.IsSimulatorBuild && unpackedResources.Contains ((assembly.Name.Name, v.Name))))
+				.Where (v => libraries.Contains (v.Name) || (!Configuration.IsSimulatorBuild && assembly.MainModule.Mvid != Guid.Empty && unpackedResources.Contains ((assembly.MainModule.Mvid, v.Name))))
 				.ToArray ();
 			if (resources.Length == 0)
 				return;

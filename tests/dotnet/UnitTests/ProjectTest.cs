@@ -618,7 +618,7 @@ namespace Xamarin.Tests {
 			var imageResource = bundleResources.Single (v => v.Name.EndsWith ("library-image.png", StringComparison.OrdinalIgnoreCase));
 			Assert.That (executable.AsSpan ().IndexOf (imageResource.GetResourceData ()), Is.EqualTo (-1), "The executable must not embed the extracted image");
 
-			var unpackedResourcesCache = Path.Combine (objDir, "resourcestamps", "cache", "_UnpackedResources.items");
+			var unpackedResourcesCache = Path.Combine (objDir, "resourcestamps", "cache", "_UnpackedResourcesWithModuleIds.items");
 			Assert.That (unpackedResourcesCache, Does.Exist, "Extracted resource cache");
 			File.Delete (unpackedResourcesCache);
 			var result = DotNet.AssertBuild (projectPath, properties);

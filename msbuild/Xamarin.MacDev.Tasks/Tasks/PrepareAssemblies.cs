@@ -85,8 +85,8 @@ namespace Xamarin.MacDev.Tasks {
 			try {
 				var infos = InputAssemblies.Select (GetAssemblyInfo).ToArray ();
 				using var preparer = new AssemblyPreparer (this, infos, OptionsFile?.ItemSpec ?? "");
-				preparer.UnpackedResources = new HashSet<(string AssemblyName, string ResourceName)> (
-					UnpackedResources.Select (v => (Path.GetFileNameWithoutExtension (v.GetMetadata ("BundledInAssembly")), v.GetMetadata ("EmbeddedResourceName"))));
+				preparer.UnpackedResources = new HashSet<(Guid ModuleVersionId, string ResourceName)> (
+					UnpackedResources.Select (v => (Guid.Parse (v.GetMetadata ("BundledInModule")), v.GetMetadata ("EmbeddedResourceName"))));
 				msbuildOutputFile = PostProcessing ? preparer.Configuration.MSBuildPostProcessOutputFile : preparer.Configuration.MSBuildOutputFile;
 				preparer.MakeReproPath = MakeReproPath;
 				preparer.PreTrimAssemblies.AddRange (PreTrimAssemblies.Select (v => v.ItemSpec));

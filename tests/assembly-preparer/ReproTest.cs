@@ -29,7 +29,7 @@ public class ReproTest : BaseClass {
 			AssertPrepareCode (platform, (preparer) => {
 				preparer.MakeReproPath = reproPath;
 				preparer.Registrar = RegistrarMode.Dynamic;
-				preparer.UnpackedResources.Add (("SomeLibrary", "__monotouch_item_BundleResource_image.png"));
+				preparer.UnpackedResources.Add ((Guid.Parse ("9e5e8082-6db3-4987-83ac-e57df94201a2"), "__monotouch_item_BundleResource_image.png"));
 			}, code, out string _);
 		}
 
@@ -46,6 +46,16 @@ public class ReproTest : BaseClass {
 		var normalizedLines = lines.Select (l => l.Replace (reproPath, "<REPRO>")).ToArray ();
 		var normalizedLines2 = lines2.Select (l => l.Replace (ap.MakeReproPath, "<REPRO>")).ToArray ();
 		Assert.That (normalizedLines, Is.EqualTo (normalizedLines2), "Repro arguments match");
+	}
+
+	[TestCase ("not-a-module-id|image.png")]
+	[TestCase ("missing-separator")]
+	public void InvalidUnpackedResource (string value)
+	{
+		var reproPath = Xamarin.Cache.CreateTemporaryDirectory ();
+		File.WriteAllText (Path.Combine (reproPath, "arguments.txt"), $"UnpackedResource={value}");
+		var exception = Assert.Throws<ProductException> (() => AssemblyPreparer.LoadFromReproPath (reproPath));
+		Assert.That (exception?.Message, Does.Contain ($"Invalid UnpackedResource value '{value}'."), "Localized configuration error");
 	}
 
 	[TestCase (ApplePlatform.iOS, false)]

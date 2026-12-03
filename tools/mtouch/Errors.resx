@@ -138,6 +138,10 @@
 		<value>Could not parse the command line argument '-{0}': {1}</value>
 	</data>
 
+	<data name="MX0026_A" xml:space="preserve">
+		<value>Invalid {0} value '{1}'.</value>
+	</data>
+
 	<data name="MT0027" xml:space="preserve">
 		<value>The options '\*' and '\*' are not compatible.</value>
 	</data>

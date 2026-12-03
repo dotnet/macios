@@ -39,7 +39,7 @@ public class GenerateNativeAOTResourceSubstitutionsStepTests : BaseClass {
 		AddLinkWith (assembly, "Unrelated.a", "Unrelated");
 		var originalBytes = File.ReadAllBytes (testInfo.InputPath);
 
-		var unpackedResources = new HashSet<(string AssemblyName, string ResourceName)> ();
+		var unpackedResources = new HashSet<(Guid ModuleVersionId, string ResourceName)> ();
 		new GenerateNativeAOTResourceSubstitutionsStep (unpackedResources).Process (context);
 		Assert.That (preparer.Configuration.Exceptions, Is.Empty, "Step exceptions");
 		var substitutionsPath = Path.Combine (preparer.IntermediateOutputPath, "nativeaot-resource-substitutions.xml");
@@ -78,8 +78,8 @@ public class GenerateNativeAOTResourceSubstitutionsStepTests : BaseClass {
 		foreach (var name in bundleResources.Concat (otherResources))
 			assembly.MainModule.Resources.Add (new EmbeddedResource (name, ManifestResourceAttributes.Public, new byte [] { 1 }));
 
-		var unpackedResources = bundleResources.Select (v => ("Test", v)).ToHashSet ();
-		unpackedResources.Add (("OtherAssembly", "UnpackedFromAnotherAssembly.png"));
+		var unpackedResources = bundleResources.Select (v => (assembly.MainModule.Mvid, v)).ToHashSet ();
+		unpackedResources.Add ((Guid.NewGuid (), "UnpackedFromAnotherAssembly.png"));
 		new GenerateNativeAOTResourceSubstitutionsStep (unpackedResources).Process (context);
 		Assert.That (preparer.Configuration.Exceptions, Is.Empty, "Step exceptions");
 		var substitutionsPath = Path.Combine (preparer.IntermediateOutputPath, "nativeaot-resource-substitutions.xml");
@@ -100,8 +100,8 @@ public class GenerateNativeAOTResourceSubstitutionsStepTests : BaseClass {
 		var resourceName = prefix + "content_image.png";
 		assembly.MainModule.Resources.Add (new EmbeddedResource (resourceName, ManifestResourceAttributes.Public, new byte [] { 1 }));
 
-		var unpackedResources = new HashSet<(string AssemblyName, string ResourceName)> () {
-			("OtherAssembly", resourceName),
+		var unpackedResources = new HashSet<(Guid ModuleVersionId, string ResourceName)> () {
+			(Guid.NewGuid (), resourceName),
 		};
 		new GenerateNativeAOTResourceSubstitutionsStep (unpackedResources).Process (context);
 		Assert.That (preparer.Configuration.Exceptions, Is.Empty, "Step exceptions");
@@ -118,7 +118,7 @@ public class GenerateNativeAOTResourceSubstitutionsStepTests : BaseClass {
 		new LoadAssembliesStep ().Process (context);
 		var assembly = context.GetAssemblies ().Single (v => v.Name.Name == "Test");
 		assembly.MainModule.Resources.Add (new EmbeddedResource ("Strings.resources", ManifestResourceAttributes.Public, new byte [] { 1 }));
-		new GenerateNativeAOTResourceSubstitutionsStep (new HashSet<(string AssemblyName, string ResourceName)> ()).Process (context);
+		new GenerateNativeAOTResourceSubstitutionsStep (new HashSet<(Guid ModuleVersionId, string ResourceName)> ()).Process (context);
 		Assert.That (preparer.Configuration.Exceptions, Is.Empty, "Step exceptions");
 		var substitutionsPath = Path.Combine (preparer.IntermediateOutputPath, "nativeaot-resource-substitutions.xml");
 		if (runtime == XamarinRuntime.NativeAOT) {

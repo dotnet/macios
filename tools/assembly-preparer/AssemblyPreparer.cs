@@ -54,7 +54,7 @@ public class AssemblyPreparer : IDisposable {
 
 	public List<AssemblyPreparerInfo> Assemblies { get; set; } = new List<AssemblyPreparerInfo> ();
 
-	public HashSet<(string AssemblyName, string ResourceName)> UnpackedResources { get; set; } = new ();
+	public HashSet<(Guid ModuleVersionId, string ResourceName)> UnpackedResources { get; set; } = new ();
 
 	// The list of steps that were executed, along with how long each step took and whether it modified any assemblies.
 	public List<StepExecution> StepExecutions { get; } = new List<StepExecution> ();
@@ -84,13 +84,13 @@ public class AssemblyPreparer : IDisposable {
 			{ "UnpackedResource", (
 				new LinkerConfiguration.LoadValue ((key, value) => {
 					var separator = value.IndexOf ('|');
-					if (separator < 0)
-						throw new InvalidOperationException ($"Invalid {key} value '{value}'.");
-					UnpackedResources.Add ((Uri.UnescapeDataString (value [..separator]), Uri.UnescapeDataString (value [(separator + 1)..])));
+					if (separator < 0 || !Guid.TryParse (value [..separator], out var moduleVersionId))
+						throw ErrorHelper.CreateError (26, Errors.MX0026_A, key, value);
+					UnpackedResources.Add ((moduleVersionId, Uri.UnescapeDataString (value [(separator + 1)..])));
 				}),
 				new LinkerConfiguration.SaveValue ((key, storage) => {
-					foreach (var resource in UnpackedResources.OrderBy (v => v.AssemblyName).ThenBy (v => v.ResourceName))
-						storage.Add ($"{key}={Uri.EscapeDataString (resource.AssemblyName)}|{Uri.EscapeDataString (resource.ResourceName)}");
+					foreach (var resource in UnpackedResources.OrderBy (v => v.ModuleVersionId).ThenBy (v => v.ResourceName))
+						storage.Add ($"{key}={resource.ModuleVersionId}|{Uri.EscapeDataString (resource.ResourceName)}");
 				})
 			)},
 		};

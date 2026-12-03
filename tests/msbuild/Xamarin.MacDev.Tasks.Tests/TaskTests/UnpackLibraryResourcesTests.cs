@@ -4,6 +4,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Xml.Linq;
 
 using Microsoft.Build.Construction;
 using Microsoft.Build.Evaluation;
@@ -14,7 +15,9 @@ using Mono.Cecil;
 
 using NUnit.Framework;
 
+using Xamarin;
 using Xamarin.Tests;
+using Xamarin.Utils;
 
 namespace Xamarin.MacDev.Tasks {
 	[TestFixture]
@@ -78,6 +81,10 @@ namespace Xamarin.MacDev.Tasks {
 			var tmpdir = Cache.CreateTemporaryDirectory ();
 			// Resource name "__monotouch_content_sub_sfile.txt" unmangles to "sub/file.txt" (valid path)
 			var assemblyPath = CreateAssemblyWithResource (tmpdir, "TestValid", "__monotouch_content_sub_sfile.txt", new byte [] { 0x41 });
+			var renamedPath = Path.Combine (tmpdir, "Renamed.dll");
+			File.Move (assemblyPath, renamedPath);
+			assemblyPath = renamedPath;
+			using var assembly = AssemblyDefinition.ReadAssembly (assemblyPath);
 
 			var task = CreateTask<UnpackLibraryResources> ();
 			task.Prefix = "monotouch";
@@ -87,11 +94,12 @@ namespace Xamarin.MacDev.Tasks {
 
 			ExecuteTask (task, expectedErrorCount: 0);
 
-			var extractedPath = Path.Combine (tmpdir, "intermediate", "unpack", "TestValid", "content", "sub", "file.txt");
+			var extractedPath = Path.Combine (tmpdir, "intermediate", "unpack", "Renamed", "content", "sub", "file.txt");
 			Assert.That (File.Exists (extractedPath), Is.True, $"File should have been extracted to {extractedPath}");
 			Assert.That (task.UnpackedResources, Has.Length.EqualTo (1), "Unpacked resource count");
 			Assert.That (task.UnpackedResources [0].GetMetadata ("EmbeddedResourceName"), Is.EqualTo ("__monotouch_content_sub_sfile.txt"), "Embedded resource name");
 			Assert.That (task.UnpackedResources [0].GetMetadata ("BundledInAssembly"), Is.EqualTo (assemblyPath), "Source assembly");
+			Assert.That (task.UnpackedResources [0].GetMetadata ("BundledInModule"), Is.EqualTo (assembly.MainModule.Mvid.ToString ()), "Source module identity");
 		}
 
 		[Test]
@@ -142,7 +150,76 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (read.Items [0].GetMetadata ("LogicalName"), Is.EqualTo (Path.Combine ("sub", "file.txt")), "LogicalName");
 			Assert.That (read.Items [0].GetMetadata ("BundledInAssembly"), Is.EqualTo (assemblyPath), "BundledInAssembly");
 			Assert.That (read.Items [0].GetMetadata ("EmbeddedResourceName"), Is.EqualTo (resourceName), "EmbeddedResourceName");
+			Assert.That (read.Items [0].GetMetadata ("BundledInModule"), Is.EqualTo (task.UnpackedResources [0].GetMetadata ("BundledInModule")), "BundledInModule");
 			Assert.That (read.Items [0].GetMetadata ("IsOriginalResource"), Is.EqualTo (original ? "true" : ""), "IsOriginalResource");
+		}
+
+		[TestCase (false)]
+		[TestCase (true)]
+		public void DifferentCompileAndRuntimeModules (bool renameCompileAssembly)
+		{
+			var platform = ApplePlatform.MacOSX;
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var compileDir = Path.Combine (tmpdir, "compile");
+			var runtimeDir = Path.Combine (tmpdir, "runtime");
+			var outputDir = Path.Combine (tmpdir, "output");
+			var intermediate = Path.Combine (tmpdir, "intermediate");
+			Directory.CreateDirectory (compileDir);
+			Directory.CreateDirectory (runtimeDir);
+			Directory.CreateDirectory (outputDir);
+			const string resourceName = "__xammac_item_BundleResource_image.png";
+			var compileAssembly = CreateAssemblyWithResource (compileDir, "Library", resourceName, new byte [] { 1 });
+			if (renameCompileAssembly) {
+				var renamedCompileAssembly = Path.Combine (compileDir, "Renamed.dll");
+				File.Move (compileAssembly, renamedCompileAssembly);
+				compileAssembly = renamedCompileAssembly;
+			}
+			var runtimeAssembly = CreateAssemblyWithResource (runtimeDir, "Library", resourceName, new byte [] { 2 });
+			var renamedRuntimeAssembly = Path.Combine (runtimeDir, "Renamed.dll");
+			File.Copy (runtimeAssembly, renamedRuntimeAssembly);
+			var options = Path.Combine (tmpdir, "options.txt");
+			var targetFramework = TargetFramework.GetTargetFramework (platform);
+			File.WriteAllText (options, $@"AreAnyAssembliesTrimmed=false
+PublishTrimmed=false
+AssemblyName=Microsoft.macOS.dll
+Registrar=dynamic
+IntermediateOutputPath={intermediate}
+Platform={platform.AsString ()}
+PlatformAssembly=Microsoft.macOS.dll
+SdkDevPath={Configuration.XcodeLocation}
+SdkVersion={Configuration.GetSdkVersion (platform)}
+TargetFramework={targetFramework}
+XamarinRuntime=NativeAOT
+");
+
+			var unpack = CreateTask<UnpackLibraryResources> ();
+			unpack.Prefix = "xammac";
+			unpack.IntermediateOutputPath = intermediate;
+			unpack.ReferencedLibraries = [new TaskItem (compileAssembly)];
+			unpack.TargetFrameworkDirectory = [];
+			ExecuteTask (unpack);
+
+			var prepare = CreateTask<PrepareAssemblies> ();
+			prepare.InputAssemblies = Configuration.GetImplementationAssemblies (platform).Append (runtimeAssembly).Select (v => (ITaskItem) new TaskItem (v)).ToArray ();
+			prepare.OptionsFile = new TaskItem (options);
+			prepare.OutputDirectory = outputDir;
+			prepare.TargetFrameworkMoniker = targetFramework.ToString ();
+			prepare.UnpackedResources = unpack.UnpackedResources;
+			ExecuteTask (prepare);
+
+			var substitutions = Path.Combine (intermediate, "nativeaot-resource-substitutions.xml");
+			Assert.That (XDocument.Load (substitutions).Descendants ("assembly").Where (v => (string?) v.Attribute ("fullname") == "Library"), Is.Empty, "A different runtime module must keep its resource");
+
+			unpack = CreateTask<UnpackLibraryResources> ();
+			unpack.Prefix = "xammac";
+			unpack.IntermediateOutputPath = intermediate;
+			unpack.ReferencedLibraries = [new TaskItem (renamedRuntimeAssembly)];
+			unpack.TargetFrameworkDirectory = [];
+			ExecuteTask (unpack);
+			prepare.UnpackedResources = unpack.UnpackedResources;
+			ExecuteTask (prepare);
+			Assert.That (XDocument.Load (substitutions).Descendants ("assembly").Single (v => (string?) v.Attribute ("fullname") == "Library").Elements ("resource").Select (v => (string?) v.Attribute ("name")), Is.EquivalentTo (new [] { resourceName }), "The extracted runtime module's resource must be excluded");
 		}
 
 		[TestCase (false)]

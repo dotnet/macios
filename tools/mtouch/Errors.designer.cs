@@ -3046,6 +3046,15 @@ namespace Xamarin.Bundler {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Invalid {0} value &apos;{1}&apos;..
+        /// </summary>
+        public static string MX0026_A {
+            get {
+                return ResourceManager.GetString("MX0026_A", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The Boehm garbage collector is not supported. The SGen garbage collector has been selected instead..
         /// </summary>
         public static string MX0043 {

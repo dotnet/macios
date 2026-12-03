@@ -177,11 +177,13 @@ namespace Xamarin.MacDev.Tasks {
 			ResourceExtractor Extractor;
 			public ManifestResource ManifestResource;
 			public string Name;
-			public AssemblyResource (ResourceExtractor extractor, ManifestResource manifestResource, string name)
+			public Guid ModuleVersionId;
+			public AssemblyResource (ResourceExtractor extractor, ManifestResource manifestResource, string name, Guid moduleVersionId)
 			{
 				Extractor = extractor;
 				ManifestResource = manifestResource;
 				Name = name;
+				ModuleVersionId = moduleVersionId;
 			}
 		}
 
@@ -264,7 +266,7 @@ namespace Xamarin.MacDev.Tasks {
 					if (string.IsNullOrEmpty (name))
 						continue;
 
-					yield return new AssemblyResource (this, manifestResource, name);
+					yield return new AssemblyResource (this, manifestResource, name, metadataReader.GetGuid (metadataReader.GetModuleDefinition ().Mvid));
 				}
 			}
 		}
@@ -374,6 +376,7 @@ namespace Xamarin.MacDev.Tasks {
 					var item = new TaskItem (path);
 					item.SetMetadata ("LogicalName", rpath);
 					item.SetMetadata ("EmbeddedResourceName", resourceName);
+					item.SetMetadata ("BundledInModule", embedded.ModuleVersionId.ToString ());
 					item.SetMetadata ("Optimize", "false");
 					// Original BundleResource items are embedded without processing. Mark them so that
 					// the consuming app can apply its own optimization settings after unpacking them,

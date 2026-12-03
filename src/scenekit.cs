@@ -3120,7 +3120,7 @@ namespace SceneKit {
 		[Export ("renderWithViewport:commandBuffer:passDescriptor:")]
 		void Render (CGRect viewport, IMTLCommandBuffer commandBuffer, MTLRenderPassDescriptor renderPassDescriptor);
 
-		/// <summary>Updates the scene at the specified time.</summary>
+		/// <summary>Updates the specified light probes at the specified time.</summary>
 		/// <param name="lightProbes">The light probes.</param>
 		/// <param name="time">The time, in seconds.</param>
 		[MacCatalyst (13, 1)]

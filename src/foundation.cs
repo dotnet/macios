@@ -5941,8 +5941,8 @@ namespace Foundation {
 		[Export ("timeIntervalSinceNow")]
 		double SecondsSinceNow { get; }
 
-		/// <summary>Gets the seconds since1970.</summary>
-		/// <value>The seconds since1970, in seconds.</value>
+		/// <summary>Gets the seconds since 1970.</summary>
+		/// <value>The seconds since 1970, in seconds.</value>
 		[Export ("timeIntervalSince1970")]
 		double SecondsSince1970 { get; }
 

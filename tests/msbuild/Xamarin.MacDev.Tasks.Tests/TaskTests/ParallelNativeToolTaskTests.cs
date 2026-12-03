@@ -33,6 +33,20 @@ namespace Xamarin.MacDev.Tasks {
 			}
 		}
 
+		sealed class CancelAfterFilePublication : CompileSceneKitAssets {
+			public string OutputFileToCancelAfter { get; set; } = "";
+			public bool PublishedFile { get; private set; }
+
+			protected override void PublishAsset (string source, string outputFile, bool isSymlink, bool isDirectory)
+			{
+				base.PublishAsset (source, outputFile, isSymlink, isDirectory);
+				if (!isSymlink && string.Equals (outputFile, OutputFileToCancelAfter, StringComparison.OrdinalIgnoreCase)) {
+					PublishedFile = true;
+					Cancel ();
+				}
+			}
+		}
+
 		static string CreateSlowTool (string directory, string events, string delay = "0.1", bool outputIsDirectory = false)
 		{
 			var tool = Path.Combine (directory, "custom native tool");
@@ -1176,6 +1190,72 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (Directory.Exists (linkedOutput), Is.False, "published directory symlink was unlinked");
 			Assert.That (PathUtils.IsSymlink (nestedLink), Is.True, "nested external symlink remains intact");
 			Assert.That (File.ReadAllText (externalScene), Is.EqualTo ("original scene"), "linked source asset remains intact");
+		}
+
+		[Test]
+		[NonParallelizable]
+		public void CompileSceneKitAssetsRebuildsCatalogAfterCancelledFilePublication ()
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires a Unix shell.");
+				return;
+			}
+
+			var directory = Cache.CreateTemporaryDirectory ();
+			var events = Path.Combine (directory, "events");
+			var copyTool = CreateSceneKitCopyTool (directory, events);
+			var intermediateOutputPath = Path.Combine (directory, "obj");
+			var catalog = Path.Combine (directory, "scene.scnassets");
+			Directory.CreateDirectory (catalog);
+			var first = Path.Combine (catalog, "first.scn");
+			var second = Path.Combine (catalog, "second.scn");
+			File.WriteAllText (first, "first v1");
+			File.WriteAllText (second, "second v1");
+			File.SetLastWriteTimeUtc (first, DateTime.UtcNow.AddMinutes (-10));
+			File.SetLastWriteTimeUtc (second, DateTime.UtcNow.AddMinutes (-10));
+			var outputDirectory = Path.Combine (intermediateOutputPath, "copySceneKitAssets", "Test.app", "scene.scnassets");
+			var firstOutput = Path.Combine (outputDirectory, "first.scn");
+			var secondOutput = Path.Combine (outputDirectory, "second.scn");
+
+			T Configure<T> () where T : CompileSceneKitAssets, new()
+			{
+				var task = CreateTask<T> ();
+				task.CopySceneKitAssetsPath = copyTool;
+				task.AppBundleName = "Test.app";
+				task.IntermediateOutputPath = intermediateOutputPath;
+				task.ProjectDir = directory;
+				task.ResourcePrefix = "";
+				task.SdkPlatform = "iPhoneSimulator";
+				task.SdkRoot = directory;
+				task.SdkVersion = "18.0";
+				task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
+				var firstItem = new TaskItem (first);
+				firstItem.SetMetadata ("LogicalName", "scene.scnassets/first.scn");
+				var secondItem = new TaskItem (second);
+				secondItem.SetMetadata ("LogicalName", "scene.scnassets/second.scn");
+				task.SceneKitAssets = [firstItem, secondItem];
+				return task;
+			}
+
+			int ToolRuns () => File.ReadAllLines (events).Count (line => line == "start");
+
+			Assert.That (Configure<CompileSceneKitAssets> ().Execute (), Is.True, "initial build");
+			Assert.That (ToolRuns (), Is.EqualTo (1), "initial tool runs");
+
+			File.WriteAllText (first, "first v2");
+			File.SetLastWriteTimeUtc (first, DateTime.UtcNow.AddMinutes (2));
+			var cancelled = Configure<CancelAfterFilePublication> ();
+			cancelled.OutputFileToCancelAfter = Path.GetFullPath (firstOutput);
+			Assert.That (cancelled.Execute (), Is.False, "cancelled build");
+			Assert.That (cancelled.PublishedFile, Is.True, "file was published before cancellation");
+			Assert.That (File.Exists (firstOutput), Is.False, "published trigger output was invalidated");
+
+			// Make the source older than any published copy, so only the invalidation can trigger a rebuild.
+			File.SetLastWriteTimeUtc (first, DateTime.UtcNow.AddMinutes (-5));
+			Assert.That (Configure<CompileSceneKitAssets> ().Execute (), Is.True, "rebuild");
+			Assert.That (ToolRuns (), Is.EqualTo (3), "the catalog was rebuilt");
+			Assert.That (File.ReadAllText (firstOutput), Is.EqualTo ("first v2"), "first output");
+			Assert.That (File.ReadAllText (secondOutput), Is.EqualTo ("second v1"), "second output");
 		}
 
 		[Test]

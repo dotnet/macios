@@ -2131,7 +2131,7 @@ namespace AVFoundation {
 
 	}
 
-	/// <summary>Represents the block that supplies input audio to an audio input/output node in manual rendering mode.</summary>
+	/// <summary>Represents the block that is called by the audio engine to get input audio for the input node in manual rendering mode.</summary>
 	/// <param name="frameCount">The number of frames of input audio requested.</param>
 	/// <returns>The buffers containing the input audio.</returns>
 	[MacCatalyst (13, 1)]
@@ -2182,8 +2182,8 @@ namespace AVFoundation {
 #endif
 	}
 
-	/// <summary>Represents the listener that is called when speech is detected while the audio input is muted.</summary>
-	/// <param name="event">The kind of speech activity that was detected.</param>
+	/// <summary>Represents the listener that is called when a speech activity event, such as speech starting or ending, occurs while the audio input is muted.</summary>
+	/// <param name="event">The speech activity event.</param>
 	delegate void AVAudioInputNodeMutedSpeechEventListener (AVAudioVoiceProcessingSpeechActivityEvent @event);
 
 	/// <summary>A <see cref="AVFoundation.AVAudioBuffer" /> for use with PCM formats.</summary>
@@ -15037,7 +15037,7 @@ namespace AVFoundation {
 	/// <param name="isValid"><see langword="true" /> if the video composition is valid, <see langword="false" /> otherwise.</param>
 	/// <param name="error">The error if the validity could not be determined, otherwise <see langword="null" />.</param>
 	delegate void AVVideoCompositionDetermineValidityCallback (bool isValid, [NullAllowed] NSError error);
-	/// <summary>Represents the callback that applies filters to each frame while creating an <see cref="AVFoundation.AVVideoComposition" />.</summary>
+	/// <summary>Represents the callback that filters each frame when an <see cref="AVFoundation.AVVideoComposition" /> is applied.</summary>
 	/// <param name="applier">The request that provides the source image and receives the filtered image.</param>
 	delegate void AVVideoCompositionCreateApplier (AVAsynchronousCIImageFilteringRequest applier);
 	/// <summary>Represents the completion handler for creating an <see cref="AVFoundation.AVVideoComposition" />.</summary>
@@ -15228,7 +15228,7 @@ namespace AVFoundation {
 		NSObject [] OutputBufferDescription { get; set; }
 	}
 
-	/// <summary>Represents the callback that applies filters to each frame while creating an <see cref="AVFoundation.AVMutableVideoComposition" />.</summary>
+	/// <summary>Represents the callback that filters each frame when an <see cref="AVFoundation.AVMutableVideoComposition" /> is applied.</summary>
 	/// <param name="request">The request that provides the source image and receives the filtered image.</param>
 	delegate void AVMutableVideoCompositionCreateApplier (AVAsynchronousCIImageFilteringRequest request);
 	/// <summary>Represents the completion handler for creating an <see cref="AVFoundation.AVMutableVideoComposition" />.</summary>
@@ -24037,7 +24037,7 @@ namespace AVFoundation {
 
 	/// <summary>Represents the block that is called for each music event while enumerating the events of a track.</summary>
 	/// <param name="event">The event being enumerated.</param>
-	/// <param name="timeStamp">On input, the position of the event in beats. Set it to move the event to a different position.</param>
+	/// <param name="timeStamp">The position of the event in beats. Assign a different position to move the event.</param>
 	/// <param name="removeEvent">Set this to <see langword="true" /> to remove the event from the track.</param>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	delegate void AVMusicEventEnumerationBlock (AVMusicEvent @event, out double timeStamp, out bool removeEvent);
@@ -25365,11 +25365,11 @@ namespace AVFoundation {
 		IntPtr _InitWithFormatRealtimeSafeRenderBlock (AVAudioFormat format, AVAudioSourceNodeRenderHandlerRaw renderHandler);
 	}
 
-	/// <summary>Represents the callback that receives the audio captured by an <see cref="AVFoundation.AVAudioSinkNode" /> for the raw native handler.</summary>
+	/// <summary>Represents the callback that receives the audio captured by an <see cref="AVFoundation.AVAudioSinkNode" /> as an unmanaged callback.</summary>
 	/// <param name="timestamp">A pointer to the time stamp of the audio data.</param>
 	/// <param name="frameCount">The number of frames of audio data.</param>
 	/// <param name="inputData">A pointer to the buffers containing the audio data.</param>
-	/// <returns>A status code, where 0 indicates success.</returns>
+	/// <returns>A status code. A non-zero value indicates that the input is invalid.</returns>
 	delegate int AVAudioSinkNodeReceiverHandlerRaw (IntPtr timestamp, uint frameCount, IntPtr inputData);
 
 	[MacCatalyst (13, 1)]
@@ -26455,9 +26455,9 @@ namespace AVFoundation {
 		Granted = ('g' << 24) + ('r' << 16) + ('n' << 8) + 't', // 'grnt'
 	}
 
-	/// <summary>Represents the handler that is called when the system asks the app to change the audio input mute state.</summary>
+	/// <summary>Represents the handler that is called when the audio input mute state changes.</summary>
 	/// <param name="inputShouldBeMuted"><see langword="true" /> if the input should be muted, <see langword="false" /> if it should be unmuted.</param>
-	/// <returns><see langword="true" /> if the app accepts the requested mute state, <see langword="false" /> otherwise.</returns>
+	/// <returns><see langword="true" /> if the app applied the requested mute state, <see langword="false" /> if it could not.</returns>
 	delegate bool AVAudioApplicationSetInputMuteStateChangeHandler (bool inputShouldBeMuted);
 
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
@@ -27586,13 +27586,13 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Represents the completion handler for seeking in an integrated timeline.</summary>
-	/// <param name="success"><see langword="true" /> if the seek finished, <see langword="false" /> if it was interrupted or failed.</param>
+	/// <param name="success"><see langword="true" /> if the playhead moved to the requested time or date, <see langword="false" /> otherwise.</param>
 	delegate void AVPlayerItemIntegratedTimelineSeekCallback (bool success);
 	/// <summary>Represents the callback that is called periodically by a periodic time observer added to an integrated timeline.</summary>
 	/// <param name="time">The current time of the timeline.</param>
 	delegate void AVPlayerItemIntegratedTimelineAddPeriodicTimeObserverCallback (CMTime time);
-	/// <summary>Represents the completion handler for adding a boundary time observer to an integrated timeline.</summary>
-	/// <param name="success"><see langword="true" /> if the observer was added, <see langword="false" /> otherwise.</param>
+	/// <summary>Represents the callback that is called when playback crosses a boundary of a boundary time observer added to an integrated timeline.</summary>
+	/// <param name="success"><see langword="false" /> if the segment was removed from the timeline, <see langword="true" /> otherwise.</param>
 	delegate void AVPlayerItemIntegratedTimelineAddBoundaryTimeObserverCallback (bool success);
 
 	[MacCatalyst (18, 0), TV (18, 0), Mac (15, 0), iOS (18, 0)]

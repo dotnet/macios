@@ -47789,7 +47789,6 @@ T:AVFoundation.AVCaptureTimecodeGenerator
 T:AVFoundation.AVCaptureTimecodeSource
 T:AVFoundation.AVComposition
 T:AVFoundation.AVComposition_AVCompositionTrackInspection
-T:AVFoundation.AVCompositionLoadTracksCallback
 T:AVFoundation.AVCompositionTrack
 T:AVFoundation.AVCompositionTrackFormatDescriptionReplacement
 T:AVFoundation.AVCompositionTrackSegment

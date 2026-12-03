@@ -90,8 +90,9 @@ static class Program {
 		var sourceDirectory = ResolvePath (AppContext.BaseDirectory);
 		EnsureNoSymbolicLinks (sourceDirectory);
 		var outputDirectory = Directory.CreateTempSubdirectory ("macios-fuzzing-");
+		string? resolvedOutputDirectory = null;
 		try {
-			var resolvedOutputDirectory = ResolvePath (outputDirectory.FullName);
+			resolvedOutputDirectory = ResolvePath (outputDirectory.FullName);
 			if (IsSameOrChildDirectory (sourceDirectory, resolvedOutputDirectory))
 				throw new IOException ("The temporary directory for instrumentation is inside the build output directory.");
 
@@ -100,7 +101,10 @@ static class Program {
 				Fuzzer.Instrument (Path.Combine (resolvedOutputDirectory, assembly), _ => true, Options.Value);
 			Console.WriteLine (resolvedOutputDirectory);
 		} catch {
-			Directory.Delete (outputDirectory.FullName, true);
+			if (resolvedOutputDirectory is null)
+				outputDirectory.Delete (true);
+			else
+				Directory.Delete (resolvedOutputDirectory, true);
 			throw;
 		}
 	}
@@ -170,11 +174,16 @@ static class Program {
 			throw new IOException ($"The directory contains a symbolic link: '{directoryPath}'.");
 
 		foreach (var entry in directory.EnumerateFileSystemInfos ()) {
-			if (entry.LinkTarget is not null)
-				throw new IOException ($"The directory contains a symbolic link: '{entry.FullName}'.");
+			EnsureNoSymbolicLink (entry);
 			if (entry is DirectoryInfo subdirectory)
 				EnsureNoSymbolicLinks (subdirectory.FullName);
 		}
+	}
+
+	static void EnsureNoSymbolicLink (FileSystemInfo entry)
+	{
+		if (entry.LinkTarget is not null)
+			throw new IOException ($"The path contains a symbolic link: '{entry.FullName}'.");
 	}
 
 	// Creates the drop for OneFuzz. We only fuzz on Linux: the code we fuzz is platform-independent managed code.
@@ -198,8 +207,10 @@ static class Program {
 				var name = Path.GetFileName (file);
 				if (excludedAssemblies.Contains (name))
 					continue;
+				EnsureNoSymbolicLink (new FileInfo (file));
 				File.Copy (file, Path.Combine (stagedDrop, name));
 				var pdb = Path.ChangeExtension (file, ".pdb");
+				EnsureNoSymbolicLink (new FileInfo (pdb));
 				if (File.Exists (pdb))
 					File.Copy (pdb, Path.Combine (stagedDrop, Path.GetFileName (pdb)));
 			}

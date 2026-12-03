@@ -20,7 +20,7 @@ namespace Xamarin.MacDev.Tasks {
 			var toolDirectory = Path.Combine (directory, "custom tools");
 			Directory.CreateDirectory (toolDirectory);
 			var tool = Path.Combine (toolDirectory, name);
-			File.WriteAllText (tool, $"#!/bin/sh\nprintf '%s\\n' \"$@\" > \"$0.arguments\"\nexit {exitCode}\n");
+			File.WriteAllText (tool, $"#!/bin/sh\nprintf '%s\\n' \"$@\" > \"$0.arguments\"\nwhile [ \"$#\" -gt 1 ]; do\n  if [ \"$1\" = '-o' ]; then\n    touch \"$2\"\n    break\n  fi\n  shift\ndone\nexit {exitCode}\n");
 			if (OperatingSystem.IsMacOS ())
 				File.SetUnixFileMode (tool, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
 			return tool;
@@ -52,7 +52,12 @@ namespace Xamarin.MacDev.Tasks {
 			var arguments = File.ReadAllLines (task.ClangPath + ".arguments");
 			Assert.That (arguments [0], Is.EqualTo ("-g"), "No xcrun tool-name argument");
 			Assert.That (arguments, Does.Contain (task.SdkRoot), "SDK path");
-			Assert.That (arguments [^4..], Is.EqualTo (new [] { "-o", output, "-c", source }), "Compiler arguments");
+			Assert.That (arguments [^4], Is.EqualTo ("-o"), "Compiler output flag");
+			Assert.That (Path.GetDirectoryName (arguments [^3]), Is.EqualTo (directory), "Temporary output directory");
+			Assert.That (arguments [^3], Does.EndWith (".tmp"), "Temporary output path");
+			Assert.That (arguments [^2..], Is.EqualTo (new [] { "-c", source }), "Compiler source");
+			Assert.That (output, Does.Exist, "Compiled output published");
+			Assert.That (arguments [^3], Does.Not.Exist, "Temporary output cleaned up");
 			Assert.That (task.CompiledOutputFiles, Has.Length.EqualTo (1), "Compiled outputs");
 			Assert.That (task.CompiledOutputFiles [0].ItemSpec, Is.EqualTo (output), "Output path");
 		}
@@ -128,10 +133,11 @@ namespace Xamarin.MacDev.Tasks {
 
 			ExecuteTask (task, exitCode);
 
-			Assert.That (File.ReadAllLines (task.InstallNameToolPath + ".arguments"), Is.EqualTo (new [] {
-				"-id", "@rpath/library.dylib", destination + ".tmp",
-			}), "Install name arguments");
-			Assert.That (destination + ".tmp", Does.Not.Exist, "Temporary file cleaned up");
+			var arguments = File.ReadAllLines (task.InstallNameToolPath + ".arguments");
+			Assert.That (arguments [..2], Is.EqualTo (new [] { "-id", "@rpath/library.dylib" }), "Install name arguments");
+			Assert.That (Path.GetDirectoryName (arguments [2]), Is.EqualTo (task.IntermediateNativeLibraryDir), "Temporary output directory");
+			Assert.That (arguments [2], Does.EndWith (".tmp"), "Temporary output path");
+			Assert.That (arguments [2], Does.Not.Exist, "Temporary file cleaned up");
 			if (exitCode == 0)
 				Assert.That (File.ReadAllText (destination), Is.EqualTo ("native library"), "Reidentified output");
 			else

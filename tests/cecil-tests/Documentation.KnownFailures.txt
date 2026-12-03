@@ -47996,7 +47996,6 @@ T:AVFoundation.AVUrlAsset
 T:AVFoundation.AVVideoApertureMode
 T:AVFoundation.AVVideoComposition
 T:AVFoundation.AVVideoCompositionCoreAnimationTool
-T:AVFoundation.AVVideoCompositionDetermineValidityCallback
 T:AVFoundation.AVVideoCompositionInstruction
 T:AVFoundation.AVVideoCompositionLayerInstruction
 T:AVFoundation.AVVideoCompositionRenderContext

@@ -15033,6 +15033,9 @@ namespace AVFoundation {
 		AVSpatialVideoConfiguration [] SpatialVideoConfigurations { get; }
 	}
 
+	/// <summary>Represents the completion handler for determining whether a video composition is valid.</summary>
+	/// <param name="isValid"><see langword="true" /> if the video composition is valid, <see langword="false" /> otherwise.</param>
+	/// <param name="error">The error if the validity could not be determined, otherwise <see langword="null" />.</param>
 	delegate void AVVideoCompositionDetermineValidityCallback (bool isValid, [NullAllowed] NSError error);
 	/// <summary>Represents the callback that applies filters to each frame while creating an <see cref="AVFoundation.AVVideoComposition" />.</summary>
 	/// <param name="applier">The request that provides the source image and receives the filtered image.</param>

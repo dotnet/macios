@@ -37,6 +37,9 @@ mkdir "$build_dir/corpus"
 "$dotnet" "$build_dir/publish/MachO.Fuzz.dll" --write-seeds "$build_dir/corpus"
 "$dotnet" "$build_dir/publish/MachO.Fuzz.dll" --smoke "$build_dir/corpus"
 
+# Keep an uninstrumented copy to replay findings with.
+cp -R "$build_dir/publish" "$build_dir/replay"
 DOTNET_ROLL_FORWARD=Major "$dotnet" tool run sharpfuzz -- "$build_dir/publish/assembly-preparer.dll"
 mkdir -p "$(dirname "$findings_dir")"
-AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 AFL_SKIP_BIN_CHECK=1 afl-fuzz -i "$build_dir/corpus" -o "$findings_dir" -m none -G 1048576 -t 2000 -V "$duration" -- "$dotnet" "$build_dir/publish/MachO.Fuzz.dll"
+AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 AFL_SKIP_BIN_CHECK=1 AFL_SKIP_CPUFREQ=1 afl-fuzz -i "$build_dir/corpus" -o "$findings_dir" -m none -G 1048576 -t 2000 -V "$duration" -- "$dotnet" "$build_dir/publish/MachO.Fuzz.dll"
+cp -R "$build_dir/replay" "$findings_dir/replay"

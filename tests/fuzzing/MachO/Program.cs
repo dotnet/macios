@@ -29,8 +29,14 @@ static class Program {
 			return 0;
 		}
 
+		if (args.Length == 2 && args [0] == "--replay") {
+			using var input = File.OpenRead (args [1]);
+			Fuzz (input);
+			return 0;
+		}
+
 		if (args.Length != 0) {
-			Console.Error.WriteLine ("Usage: MachO.Fuzz [--write-seeds directory | --smoke directory]");
+			Console.Error.WriteLine ("Usage: MachO.Fuzz [--write-seeds directory | --smoke directory | --replay file]");
 			return 2;
 		}
 

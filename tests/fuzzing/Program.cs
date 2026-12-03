@@ -85,15 +85,33 @@ static class Program {
 
 	static void Instrument (string outputDirectory)
 	{
-		var sourceDirectory = Path.GetFullPath (AppContext.BaseDirectory);
-		outputDirectory = Path.GetFullPath (outputDirectory);
-		var relativePath = Path.GetRelativePath (sourceDirectory, outputDirectory);
-		if (relativePath == "." || (!Path.IsPathRooted (relativePath) && relativePath != ".." && !relativePath.StartsWith (".." + Path.DirectorySeparatorChar, StringComparison.Ordinal)))
+		var sourceDirectory = ResolveDirectoryPath (AppContext.BaseDirectory);
+		outputDirectory = ResolveDirectoryPath (outputDirectory);
+		var comparison = OperatingSystem.IsWindows () || OperatingSystem.IsMacOS () ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+		var sourcePrefix = Path.EndsInDirectorySeparator (sourceDirectory) ? sourceDirectory : sourceDirectory + Path.DirectorySeparatorChar;
+		if (string.Equals (sourceDirectory, outputDirectory, comparison) || outputDirectory.StartsWith (sourcePrefix, comparison))
 			throw new ArgumentException ("The instrumentation output directory must be outside the build output directory.", nameof (outputDirectory));
 
 		CopyDirectory (sourceDirectory, outputDirectory);
 		foreach (var assembly in targetAssemblies)
 			Fuzzer.Instrument (Path.Combine (outputDirectory, assembly), _ => true, Options.Value);
+	}
+
+	static string ResolveDirectoryPath (string path)
+	{
+		path = Path.GetFullPath (path);
+		var root = Path.GetPathRoot (path) ?? throw new ArgumentException ($"The path '{path}' has no root.", nameof (path));
+		var resolvedPath = root;
+		foreach (var component in path [root.Length..].Split (Path.DirectorySeparatorChar, StringSplitOptions.RemoveEmptyEntries)) {
+			resolvedPath = Path.Combine (resolvedPath, component);
+			var directory = new DirectoryInfo (resolvedPath);
+			if (directory.Exists) {
+				var target = directory.ResolveLinkTarget (true);
+				if (target is not null)
+					resolvedPath = target.FullName;
+			}
+		}
+		return Path.GetFullPath (resolvedPath);
 	}
 
 	// Creates the drop for OneFuzz. We only fuzz on Linux: the code we fuzz is platform-independent managed code.

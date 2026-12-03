@@ -26595,6 +26595,8 @@ namespace AVFoundation {
 		void RequestAccess (AVExternalStorageDeviceRequestAccessCallback handler);
 	}
 
+	/// <summary>Represents the completion handler for requesting access to an <see cref="AVFoundation.AVExternalStorageDevice" />.</summary>
+	/// <param name="granted"><see langword="true" /> if access was granted, <see langword="false" /> otherwise.</param>
 	delegate void AVExternalStorageDeviceRequestAccessCallback (bool granted);
 
 	[TV (17, 2), Mac (14, 2), iOS (17, 2), MacCatalyst (17, 2)]

@@ -47823,7 +47823,6 @@ T:AVFoundation.AVExtendedNoteOnEvent
 T:AVFoundation.AVExtendedTempoEvent
 T:AVFoundation.AVExternalStorageDevice
 T:AVFoundation.AVExternalStorageDeviceDiscoverySession
-T:AVFoundation.AVExternalStorageDeviceRequestAccessCallback
 T:AVFoundation.AVExternalSyncDevice
 T:AVFoundation.AVExternalSyncDeviceDiscoverySession
 T:AVFoundation.AVFragmentedAsset

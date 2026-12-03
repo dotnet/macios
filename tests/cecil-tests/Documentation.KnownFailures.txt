@@ -47779,7 +47779,6 @@ T:AVFoundation.AVCaptureReactionEffectState
 T:AVFoundation.AVCaptureReactionType_Extensions
 T:AVFoundation.AVCaptureScreenInput
 T:AVFoundation.AVCaptureSlider
-T:AVFoundation.AVCaptureSliderCallback
 T:AVFoundation.AVCaptureSmartFramingMonitor
 T:AVFoundation.AVCaptureSpatialAudioMetadataSampleGenerator
 T:AVFoundation.AVCaptureSystemExposureBiasSlider

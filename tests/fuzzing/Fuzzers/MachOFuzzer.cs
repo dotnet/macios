@@ -32,9 +32,10 @@ public sealed class MachOFuzzer : IFuzzer {
 			return;
 
 		// The readers take a file path, so write the input to a file first.
-		var path = Path.Combine (Path.GetTempPath (), $"macios-fuzzing-macho-{Environment.ProcessId}.bin");
+		var path = Path.Combine (Path.GetTempPath (), $"macios-fuzzing-macho-{Guid.NewGuid ():N}.bin");
 		try {
-			File.WriteAllBytes (path, bytes);
+			using (var stream = new FileStream (path, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+				stream.Write (bytes);
 
 			IgnoreInvalidInput (() => MachO.Read (path).ToArray ());
 			IgnoreInvalidInput (() => MachO.IsDynamicFramework (path));

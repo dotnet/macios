@@ -85,7 +85,13 @@ static class Program {
 
 	static void Instrument (string outputDirectory)
 	{
-		CopyDirectory (AppContext.BaseDirectory, outputDirectory);
+		var sourceDirectory = Path.GetFullPath (AppContext.BaseDirectory);
+		outputDirectory = Path.GetFullPath (outputDirectory);
+		var relativePath = Path.GetRelativePath (sourceDirectory, outputDirectory);
+		if (relativePath == "." || (!Path.IsPathRooted (relativePath) && relativePath != ".." && !relativePath.StartsWith (".." + Path.DirectorySeparatorChar, StringComparison.Ordinal)))
+			throw new ArgumentException ("The instrumentation output directory must be outside the build output directory.", nameof (outputDirectory));
+
+		CopyDirectory (sourceDirectory, outputDirectory);
 		foreach (var assembly in targetAssemblies)
 			Fuzzer.Instrument (Path.Combine (outputDirectory, assembly), _ => true, Options.Value);
 	}

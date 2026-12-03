@@ -78,10 +78,16 @@ keys work only with `ConfigureMac`; remote builds require a password or an
 encrypted key. On Windows, SSH-agent support requires the OpenSSH agent;
 Pageant is not supported.
 
-On macOS and Linux, the `SSHKey`, `ServerPasswordFile` and
-`SSHPassPhraseFile` files must be accessible only by their owner (for example
-`chmod 600 <file>`), like `ssh` requires for key files; otherwise the target
-fails with `RMAC1006`.
+The `SSHKey`, `ServerPasswordFile` and `SSHPassPhraseFile` files must be
+accessible only by their owner, like `ssh` requires for key files; otherwise
+the target fails with `RMAC1006`:
+
+* On macOS and Linux, use for example `chmod 600 <file>`.
+* On Windows, the file's owner must be the current user, Administrators or
+  SYSTEM, and its permissions (including inherited ones) may only give access
+  to those accounts. Files in the user's profile directory usually pass; files
+  elsewhere often inherit access for other users. To fix a file, run
+  `icacls <file> /inheritance:r /grant:r "%USERNAME%:F"`.
 
 The Mac's host key must be in the client's SSH known-hosts file. Alternatively,
 set `ServerFingerprint` to the expected SHA256 fingerprint. Use `ServerSshPort`

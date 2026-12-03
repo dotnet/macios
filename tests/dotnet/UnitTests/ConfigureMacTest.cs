@@ -3,6 +3,8 @@
 
 #nullable enable
 
+using System.Security.AccessControl;
+using System.Security.Principal;
 using System.Text.RegularExpressions;
 
 using Microsoft.Build.Framework;
@@ -10,6 +12,21 @@ using Microsoft.Build.Framework;
 namespace Xamarin.Tests {
 	[TestFixture]
 	public class ConfigureMacTest : TestBaseClass {
+		// Secret files must be accessible only by their owner, otherwise the tasks fail with RMAC1006.
+		static void MakeFilePrivate (string path)
+		{
+			if (OperatingSystem.IsWindows ()) {
+				using var identity = WindowsIdentity.GetCurrent ();
+				var user = identity.User ?? throw new InvalidOperationException ("Unable to get the current user's SID.");
+				var security = new FileSecurity ();
+				security.SetAccessRuleProtection (true, false);
+				security.AddAccessRule (new FileSystemAccessRule (user, FileSystemRights.FullControl, AccessControlType.Allow));
+				new FileInfo (path).SetAccessControl (security);
+			} else {
+				File.SetUnixFileMode (path, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+			}
+		}
+
 		[Test]
 		[Category ("WindowsInclusive")]
 		public void RejectInvalidPort ()
@@ -53,8 +70,7 @@ namespace Xamarin.Tests {
 			var project = GetProjectPath ("MySimpleApp", "iossimulator-arm64", ApplePlatform.iOS, out _);
 			var keyFile = Path.Combine (Cache.CreateTemporaryDirectory (), "AuthKey.p8");
 			File.WriteAllText (keyFile, "placeholder");
-			if (!OperatingSystem.IsWindows ())
-				File.SetUnixFileMode (keyFile, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+			MakeFilePrivate (keyFile);
 			var properties = GetDefaultProperties (includeRemoteProperties: false);
 			properties ["AppStoreConnectIssuerId"] = "placeholder-issuer";
 			properties ["AppStoreConnectKeyId"] = "placeholder-key";

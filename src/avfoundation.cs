@@ -15217,6 +15217,8 @@ namespace AVFoundation {
 		NSObject [] OutputBufferDescription { get; set; }
 	}
 
+	/// <summary>Represents the callback that applies filters to each frame while creating an <see cref="AVFoundation.AVMutableVideoComposition" />.</summary>
+	/// <param name="request">The request that provides the source image and receives the filtered image.</param>
 	delegate void AVMutableVideoCompositionCreateApplier (AVAsynchronousCIImageFilteringRequest request);
 	delegate void AVMutableVideoCompositionCreateCallback ([NullAllowed] AVMutableVideoComposition videoComposition, [NullAllowed] NSError error);
 

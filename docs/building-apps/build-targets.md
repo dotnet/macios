@@ -304,11 +304,22 @@ receive status messages and to stop the app.
 
 To debug the app, set `XamarinDebugPort` to a local port. The app starts with
 the CoreCLR debugger enabled, and the proxy forwards `127.0.0.1:<port>` on
-this machine to the debugger in the app. Only simulators can be debugged,
-and Mono debugging isn't supported.
+this machine to the debugger in the app. Simulators and devices can be
+debugged; Mono debugging isn't supported. On a device connected over USB, the
+proxy uses `mlaunch`'s USB tunnel. On a device connected over the network, it
+connects to the app through the device's CoreDevice tunnel address instead
+(set [`RemoteRunUseDeviceTunnel`](build-properties.md#remoterunusedevicetunnel)
+to do that over USB as well). This requires a debugger whose CoreCLR profiler
+listens on the address in `CORECLR_REMOTE_DEBUGGER_IP` (`0.0.0.0` on a device).
 
-Hot Reload isn't supported for remote runs yet. If `IOSDebuggerPort` is set,
-the proxy forwards that port on the Mac to the same port on this machine.
+`dotnet watch` (Hot Reload) works in the simulator and on devices connected
+over USB. If `IOSDebuggerPort` is set, the proxy forwards that port on the Mac
+to the same port on this machine. Local tunnels requested with
+`LOCAL_TUNNEL_<name>=:<port>` environment variables (Visual Studio's Hot
+Reload) are forwarded to this machine, on devices also over the network.
+
+Set [`RemoteRunVerbose`](build-properties.md#remoterunverbose) to `true` to
+see what the proxy does.
 
 Remote runs work from Windows, and from a Mac connecting to itself. Linux
 isn't supported yet, because apps can't be built on a remote Mac from Linux.

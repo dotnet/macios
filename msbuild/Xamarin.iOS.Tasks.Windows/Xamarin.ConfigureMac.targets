@@ -148,6 +148,8 @@
 			<!-- The proxy forwards this port on the Mac to the same port on this machine, for hot reload. -->
 			<_RemoteRunInput Include="HotReloadPort" Value="$(IOSDebuggerPort)" />
 			<_RemoteRunInput Include="PipeName" Value="$(RemoteRunPipeName)" />
+			<_RemoteRunInput Include="UseDeviceTunnel" Value="$(RemoteRunUseDeviceTunnel)" />
+			<_RemoteRunInput Include="Verbose" Value="$(RemoteRunVerbose)" />
 
 			<_RemoteRunLine Include="@(_RemoteRunInput->'%(Identity)=%(Value)')" Condition="'%(_RemoteRunInput.Value)' != ''" />
 			<_RemoteRunLine Include="@(_RemoteRunEnvironmentVariable->'EnvironmentVariable=%(Identity)')" />

@@ -1582,6 +1582,19 @@ remote Mac. The run proxy sends status messages through the pipe, and stops
 the app when it receives a stop message or the pipe is closed. See
 [Running on a remote Mac](build-targets.md#running-on-a-remote-mac).
 
+## RemoteRunUseDeviceTunnel
+
+When running an app on a device on a remote Mac, connect to the app (for
+debugging and local tunnels) through the device's CoreDevice tunnel address
+instead of `mlaunch`'s USB tunnels. This is always done for devices connected
+over the network. The default is `false`. See
+[Running on a remote Mac](build-targets.md#running-on-a-remote-mac).
+
+## RemoteRunVerbose
+
+When running an app on a remote Mac, make the run proxy print what it does
+(and `mlaunch`'s output) to standard error. The default is `false`.
+
 ## RequireLinkWithAttributeForObjectiveCClassSearch
 
 We will automatically scan all libraries for managed classes that map to

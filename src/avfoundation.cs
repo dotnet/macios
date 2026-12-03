@@ -23359,6 +23359,8 @@ namespace AVFoundation {
 		AVSpeechSynthesisPersonalVoiceAuthorizationStatus PersonalVoiceAuthorizationStatus { get; }
 	}
 
+	/// <summary>Represents the completion handler for requesting authorization to use personal voices with an <see cref="AVFoundation.AVSpeechSynthesizer" />.</summary>
+	/// <param name="status">The resulting authorization status.</param>
 	delegate void AVSpeechSynthesizerRequestPersonalVoiceAuthorizationCallback (AVSpeechSynthesisPersonalVoiceAuthorizationStatus status);
 
 	interface IAVSpeechSynthesizerDelegate { }

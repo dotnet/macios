@@ -15220,6 +15220,9 @@ namespace AVFoundation {
 	/// <summary>Represents the callback that applies filters to each frame while creating an <see cref="AVFoundation.AVMutableVideoComposition" />.</summary>
 	/// <param name="request">The request that provides the source image and receives the filtered image.</param>
 	delegate void AVMutableVideoCompositionCreateApplier (AVAsynchronousCIImageFilteringRequest request);
+	/// <summary>Represents the completion handler for creating an <see cref="AVFoundation.AVMutableVideoComposition" />.</summary>
+	/// <param name="videoComposition">The created video composition, or <see langword="null" /> if it could not be created.</param>
+	/// <param name="error">The error if the video composition could not be created, otherwise <see langword="null" />.</param>
 	delegate void AVMutableVideoCompositionCreateCallback ([NullAllowed] AVMutableVideoComposition videoComposition, [NullAllowed] NSError error);
 
 	[MacCatalyst (13, 1)]

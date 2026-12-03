@@ -23825,6 +23825,10 @@ namespace AVFoundation {
 		void SelectMediaOption ([NullAllowed] AVMediaSelectionOption mediaSelectionOption, AVMediaSelectionGroup mediaSelectionGroup);
 	}
 
+	/// <summary>Represents the callback that is called when a sequencer reaches a user event.</summary>
+	/// <param name="track">The track that contains the user event.</param>
+	/// <param name="userData">The data attached to the user event.</param>
+	/// <param name="timeStamp">The position of the event in the track, in beats.</param>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	delegate void AVAudioSequencerUserCallback (AVMusicTrack track, NSData userData, double timeStamp);
 

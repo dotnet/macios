@@ -47730,7 +47730,6 @@ T:AVFoundation.AVAudioMixInputParametersTrackID
 T:AVFoundation.AVAudioPlayerNodeCompletionCallbackType
 T:AVFoundation.AVAudioRoutingArbiter
 T:AVFoundation.AVAudioSequencerInfoDictionary
-T:AVFoundation.AVAudioSequencerUserCallback
 T:AVFoundation.AVAudioSessionCapability
 T:AVFoundation.AVAudioSessionDeactivationOptions
 T:AVFoundation.AVAudioSessionDeactivationSource

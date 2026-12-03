@@ -201,6 +201,7 @@ static class Program {
 			throw new ArgumentException ("The seed directory path must not contain '..'.", nameof (seedsDirectory));
 
 		var buildDirectory = ResolvePath (AppContext.BaseDirectory);
+		seedsDirectory = Path.TrimEndingDirectorySeparator (seedsDirectory);
 		var seedsDirectoryInfo = new DirectoryInfo (seedsDirectory);
 		EnsureNoSymbolicLink (seedsDirectoryInfo);
 		if (!seedsDirectoryInfo.Exists)

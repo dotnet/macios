@@ -16,7 +16,7 @@
 	</ItemGroup>
 
 	<!-- Restore doesn't use the ProjectReference's AdditionalProperties, so restore assembly-preparer with those properties ourselves. -->
-	<Target Name="RestoreAssemblyPreparer" BeforeTargets="ResolveProjectReferences">
+	<Target Name="RestoreAssemblyPreparer" AfterTargets="Restore">
 		<MSBuild Projects="../../tools/assembly-preparer/assembly-preparer.csproj" Targets="Restore" Properties="$(AssemblyPreparerProperties);MSBuildRestoreSessionId=$([System.Guid]::NewGuid())" />
 	</Target>
 </Project>

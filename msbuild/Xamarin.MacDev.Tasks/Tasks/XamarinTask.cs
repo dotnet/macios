@@ -37,7 +37,7 @@ namespace Xamarin.MacDev.Tasks {
 
 		internal bool TryOpenPList (string path, [NotNullWhen (true)] out PDictionary? plist)
 		{
-			if (PDictionary.TryOpenFile (path, out plist, out Exception? exception))
+			if (PDictionary.TryOpenFile (GetFullPath (path), out plist, out Exception? exception))
 				return true;
 
 			Log.LogError (null, null, null, path, 0, 0, 0, 0, MSBStrings.E0010 /* Error loading '{0}': {1} */, path, exception.Message);
@@ -315,6 +315,18 @@ namespace Xamarin.MacDev.Tasks {
 				Log.LogError (MSBStrings.E7085 /* The "{0}" task was not given a value for the required parameter "{1}", nor was there a "{2}" metadata on the resource {3}. */, GetType ().Name, fallbackName ?? metadataName, metadataName, item.ItemSpec);
 			foundInMetadata = false;
 			return fallbackValue;
+		}
+
+		// Returns the full path for the specified path, resolving relative paths against the project directory.
+		// We can't use Path.GetFullPath, because it resolves against the process' current directory, which isn't
+		// the project directory in multithreaded builds. TaskItem's 'FullPath' metadata uses MSBuild's per-thread
+		// working directory instead, which is the project directory.
+		protected internal static string GetFullPath (string path)
+		{
+			if (string.IsNullOrEmpty (path))
+				return path;
+			// TaskItem expects an escaped item spec, so escape '%' to make sure nothing in the path is unescaped.
+			return new TaskItem (path.Replace ("%", "%25")).GetMetadata ("FullPath");
 		}
 
 		protected internal static IEnumerable<ITaskItem> CreateItemsForAllFilesRecursively (params string [] directories)

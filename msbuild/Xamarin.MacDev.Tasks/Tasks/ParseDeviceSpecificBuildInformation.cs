@@ -12,6 +12,7 @@ using Xamarin.Localization.MSBuild;
 #nullable enable
 
 namespace Xamarin.MacDev.Tasks {
+	[MSBuildMultiThreadableTask]
 	public class ParseDeviceSpecificBuildInformation : XamarinTask {
 		#region Inputs
 

@@ -8,12 +8,18 @@ using Microsoft.Build.Utilities;
 using Microsoft.Build.Tasks;
 using System.Xml.Linq;
 
-namespace Xamarin.MacDev.Tasks {
-	public class WriteItemsToFile : XamarinTask {
-		static readonly XNamespace XmlNs = XNamespace.Get ("http://schemas.microsoft.com/developer/msbuild/2003");
+// All file system access in this file uses absolute paths (from XamarinTask.GetFullPath or the 'FullPath' metadata),
+// but the analyzer doesn't know that XamarinTask.GetFullPath returns an absolute path.
+#pragma warning disable MSBuildTask0003
 
-		static readonly XName ProjectElementName = XmlNs + "Project";
-		static readonly XName ItemGroupElementName = XmlNs + "ItemGroup";
+namespace Xamarin.MacDev.Tasks {
+	[MSBuildMultiThreadableTask]
+	public class WriteItemsToFile : XamarinTask {
+		// These are computed properties instead of static fields, because static fields aren't allowed in multithreadable tasks.
+		static XNamespace XmlNs => XNamespace.Get ("http://schemas.microsoft.com/developer/msbuild/2003");
+
+		static XName ProjectElementName => XmlNs + "Project";
+		static XName ItemGroupElementName => XmlNs + "ItemGroup";
 		const string IncludeAttributeName = "Include";
 
 		#region Inputs
@@ -49,6 +55,8 @@ namespace Xamarin.MacDev.Tasks {
 				new XElement (ProjectElementName,
 					new XElement (ItemGroupElementName,
 						items.Select (item => CreateElementFromItem (item, itemName, includeMetadata)))));
+
+			file = GetFullPath (file);
 
 			if (overwrite && System.IO.File.Exists (file))
 				System.IO.File.Delete (file);

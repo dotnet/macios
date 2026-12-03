@@ -89,6 +89,7 @@ namespace Xamarin.MacDev.Tasks {
 			// Write the combined results only if contents changed (sorted for stability).
 			var sorted = unsortedSymbols.OrderBy (s => s).ToArray ();
 
+#pragma warning disable MSBuildTask0005 // Callers that are multithreadable tasks pass absolute paths.
 			if (File.Exists (file)) {
 				var existing = File.ReadAllLines (file);
 				if (existing.SequenceEqual (sorted)) {
@@ -99,6 +100,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			PathUtils.CreateDirectoryForFile (file);
 			File.WriteAllLines (file, sorted);
+#pragma warning restore MSBuildTask0005
 			task.Log.LogMessage (MessageImportance.Low, "Wrote {0} symbols to {1}", sorted.Length, file);
 		}
 

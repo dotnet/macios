@@ -9,6 +9,7 @@ using Xamarin.Localization.MSBuild;
 #nullable enable
 
 namespace Xamarin.MacDev.Tasks {
+	[MSBuildMultiThreadableTask]
 	public class GetPropertyListValue : XamarinTask {
 		#region Inputs
 

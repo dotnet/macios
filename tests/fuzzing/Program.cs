@@ -197,8 +197,14 @@ static class Program {
 	{
 		if (ContainsParentDirectoryComponent (dropDirectory))
 			throw new ArgumentException ("The drop directory path must not contain '..'.", nameof (dropDirectory));
+		if (ContainsParentDirectoryComponent (seedsDirectory))
+			throw new ArgumentException ("The seed directory path must not contain '..'.", nameof (seedsDirectory));
 
 		var buildDirectory = ResolvePath (AppContext.BaseDirectory);
+		var seedsDirectoryInfo = new DirectoryInfo (seedsDirectory);
+		EnsureNoSymbolicLink (seedsDirectoryInfo);
+		if (!seedsDirectoryInfo.Exists)
+			throw new DirectoryNotFoundException ($"The seed directory does not exist: '{seedsDirectory}'.");
 		seedsDirectory = ResolvePath (seedsDirectory);
 		dropDirectory = ResolvePath (dropDirectory);
 		if (IsSameOrChildDirectory (buildDirectory, dropDirectory))

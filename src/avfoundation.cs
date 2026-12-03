@@ -26444,6 +26444,8 @@ namespace AVFoundation {
 		void LoadPlaybackConfigurationOptions (AVAssetPlaybackAssistantLoadPlaybackConfigurationOptionsHandler completionHandler);
 	}
 
+	/// <summary>Represents the completion handler for loading the playback configuration options of an <see cref="AVFoundation.AVAssetPlaybackAssistant" />.</summary>
+	/// <param name="playbackConfigurationOptions">The playback configuration options that apply to the asset, as native string constants.</param>
 	delegate void AVAssetPlaybackAssistantLoadPlaybackConfigurationOptionsHandler (/* [BindAs (typeof (AVAssetPlaybackConfigurationOption[]))] - doesn't work in delegate */ string [] playbackConfigurationOptions);
 
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]

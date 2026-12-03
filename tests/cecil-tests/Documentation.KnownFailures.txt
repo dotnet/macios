@@ -47683,7 +47683,6 @@ T:AVFoundation.AVAssetExportSession
 T:AVFoundation.AVAssetExportSessionResumptionState
 T:AVFoundation.AVAssetImageGenerator
 T:AVFoundation.AVAssetPlaybackAssistant
-T:AVFoundation.AVAssetPlaybackAssistantLoadPlaybackConfigurationOptionsHandler
 T:AVFoundation.AVAssetReader
 T:AVFoundation.AVAssetReaderAudioMixOutput
 T:AVFoundation.AVAssetReaderOutput

@@ -4,6 +4,7 @@
 using System.IO;
 using System.Linq;
 using Mono.Cecil;
+using Xamarin;
 using Xamarin.Tests;
 
 #nullable enable
@@ -80,7 +81,7 @@ namespace GeneratorTests {
 		public void ModelIndexersInPrivateMode (Profile profile)
 		{
 			var bgen = BuildFile (profile, tool => {
-				tool.ResponseFile = Path.Combine (tool.EnsureTempDir (), "private.rsp");
+				tool.ResponseFile = Path.Combine (Cache.CreateTemporaryDirectory (), "private.rsp");
 				File.WriteAllText (tool.ResponseFile, "-p");
 			}, "indexers.cs");
 			bgen.AssertMethod ("IndexerTests.ModelIndexers", "get_Item",

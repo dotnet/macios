@@ -91,6 +91,8 @@ static class Program {
 		var sourcePrefix = Path.EndsInDirectorySeparator (sourceDirectory) ? sourceDirectory : sourceDirectory + Path.DirectorySeparatorChar;
 		if (string.Equals (sourceDirectory, outputDirectory, comparison) || outputDirectory.StartsWith (sourcePrefix, comparison))
 			throw new ArgumentException ("The instrumentation output directory must be outside the build output directory.", nameof (outputDirectory));
+		if (Directory.Exists (outputDirectory))
+			EnsureNoSymbolicLinks (outputDirectory);
 
 		CopyDirectory (sourceDirectory, outputDirectory);
 		foreach (var assembly in targetAssemblies)
@@ -111,7 +113,25 @@ static class Program {
 					resolvedPath = target.FullName;
 			}
 		}
-		return Path.GetFullPath (resolvedPath);
+		resolvedPath = Path.GetFullPath (resolvedPath);
+		var comparison = OperatingSystem.IsWindows () || OperatingSystem.IsMacOS () ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+		if (!string.Equals (path, resolvedPath, comparison))
+			return ResolveDirectoryPath (resolvedPath);
+		return resolvedPath;
+	}
+
+	static void EnsureNoSymbolicLinks (string directoryPath)
+	{
+		var directory = new DirectoryInfo (directoryPath);
+		if (directory.LinkTarget is not null)
+			throw new IOException ($"The instrumentation output directory contains a symbolic link: '{directoryPath}'.");
+
+		foreach (var entry in directory.EnumerateFileSystemInfos ()) {
+			if (entry.LinkTarget is not null)
+				throw new IOException ($"The instrumentation output directory contains a symbolic link: '{entry.FullName}'.");
+			if (entry is DirectoryInfo subdirectory)
+				EnsureNoSymbolicLinks (subdirectory.FullName);
+		}
 	}
 
 	// Creates the drop for OneFuzz. We only fuzz on Linux: the code we fuzz is platform-independent managed code.

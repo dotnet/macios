@@ -47988,7 +47988,6 @@ T:AVFoundation.AVSpeechSynthesisMarker
 T:AVFoundation.AVSpeechSynthesisProviderAudioUnit
 T:AVFoundation.AVSpeechSynthesisProviderRequest
 T:AVFoundation.AVSpeechSynthesisProviderVoice
-T:AVFoundation.AVSpeechSynthesizerBufferCallback
 T:AVFoundation.AVSpeechSynthesizerMarkerCallback
 T:AVFoundation.AVSpeechSynthesizerRequestPersonalVoiceAuthorizationCallback
 T:AVFoundation.AVStreamingKeyDelivery

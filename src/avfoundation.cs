@@ -23252,6 +23252,8 @@ namespace AVFoundation {
 		bool PrefersAssistiveTechnologySettings { get; set; }
 	}
 
+	/// <summary>Represents the callback that receives the synthesized audio when writing an utterance with an <see cref="AVFoundation.AVSpeechSynthesizer" />.</summary>
+	/// <param name="buffer">A buffer with a part of the synthesized audio.</param>
 	delegate void AVSpeechSynthesizerBufferCallback (AVAudioBuffer buffer);
 	delegate void AVSpeechSynthesizerMarkerCallback (AVSpeechSynthesisMarker [] markers);
 

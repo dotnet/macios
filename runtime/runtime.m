@@ -1350,7 +1350,6 @@ xamarin_objc_type_size (const char *type, GCHandle *exception_gchandle)
 	error_message = "Unsupported type encoding";
 
 invalid_type:
-	;
 	char *message = xamarin_strdup_printf ("%s: %s", error_message, original_type);
 	*exception_gchandle = xamarin_create_product_exception (8040, message);
 	xamarin_free (message);

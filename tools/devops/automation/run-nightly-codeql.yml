@@ -118,7 +118,7 @@ stages:
         DOTNET=$(Build.SourcesDirectory)/builds/downloads/dotnet/dotnet
         $DOTNET build tests/fuzzing/macios-fuzzing.csproj
         # The harness targets .NET 10 (which is what OneFuzz runs), while our SDK might only have a newer runtime.
-        DOTNET_ROLL_FORWARD=Major $DOTNET tests/fuzzing/bin/Debug/net10.0/macios-fuzzing.dll --prepare "$(Build.ArtifactStagingDirectory)/fuzzing"
+        DOTNET_ROLL_FORWARD=Major $DOTNET tests/fuzzing/bin/Debug/net10.0/macios-fuzzing.dll --prepare "$(Build.ArtifactStagingDirectory)/fuzzing" tests/fuzzing/seeds
       displayName: Build the fuzzing drop
 
     - task: PublishPipelineArtifact@1

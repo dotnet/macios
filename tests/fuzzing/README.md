@@ -50,10 +50,11 @@ dotnet tests/fuzzing/bin/Debug/net10.0/macios-fuzzing.dll macho path/to/input
 Create the drop that's submitted to OneFuzz:
 
 ```shell
-dotnet tests/fuzzing/bin/Debug/net10.0/macios-fuzzing.dll --prepare path/to/drop
+dotnet tests/fuzzing/bin/Debug/net10.0/macios-fuzzing.dll --prepare path/to/drop tests/fuzzing/seeds
 ```
 
-Keep the drop directory outside the harness build output.
+The seed directory is checked for symlinks before the drop is created. Keep the
+drop directory outside both the harness build output and the seed directory.
 
 To fuzz locally you need Linux and
 [libfuzzer-dotnet](https://github.com/Metalnem/libfuzzer-dotnet) (it doesn't

@@ -35,8 +35,8 @@ static class Program {
 	static int Main (string [] args)
 	{
 		switch (args) {
-		case ["--prepare", var dropDirectory]:
-			Prepare (dropDirectory);
+		case ["--prepare", var dropDirectory, var seedsDirectory]:
+			Prepare (dropDirectory, seedsDirectory);
 			return 0;
 		case ["--instrument"]:
 			Instrument ();
@@ -61,7 +61,7 @@ static class Program {
 		Console.Error.WriteLine ("Usage:");
 		Console.Error.WriteLine ("  macios-fuzzing <fuzzer> [input file or directory]");
 		Console.Error.WriteLine ("      Runs the fuzzer with the given inputs (without instrumentation), or under libFuzzer if no inputs are given.");
-		Console.Error.WriteLine ("  macios-fuzzing --prepare <directory>");
+		Console.Error.WriteLine ("  macios-fuzzing --prepare <directory> <seed directory>");
 		Console.Error.WriteLine ("      Creates the drop to submit to OneFuzz.");
 		Console.Error.WriteLine ("  macios-fuzzing --instrument");
 		Console.Error.WriteLine ("      Creates an instrumented copy of the build output in a temporary directory.");
@@ -167,6 +167,12 @@ static class Program {
 		return string.Equals (parentDirectory, path, comparison) || path.StartsWith (parentPrefix, comparison);
 	}
 
+	static bool ContainsParentDirectoryComponent (string path)
+	{
+		return path.Split ([Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar], StringSplitOptions.RemoveEmptyEntries)
+			.Any (component => component == "..");
+	}
+
 	static void EnsureNoSymbolicLinks (string directoryPath)
 	{
 		var directory = new DirectoryInfo (directoryPath);
@@ -187,15 +193,20 @@ static class Program {
 	}
 
 	// Creates the drop for OneFuzz. We only fuzz on Linux: the code we fuzz is platform-independent managed code.
-	static void Prepare (string dropDirectory)
+	static void Prepare (string dropDirectory, string seedsDirectory)
 	{
+		if (ContainsParentDirectoryComponent (dropDirectory))
+			throw new ArgumentException ("The drop directory path must not contain '..'.", nameof (dropDirectory));
+
 		var buildDirectory = ResolvePath (AppContext.BaseDirectory);
+		seedsDirectory = ResolvePath (seedsDirectory);
 		dropDirectory = ResolvePath (dropDirectory);
 		if (IsSameOrChildDirectory (buildDirectory, dropDirectory))
 			throw new ArgumentException ("The drop directory must be outside the build output directory.", nameof (dropDirectory));
+		if (IsSameOrChildDirectory (seedsDirectory, dropDirectory))
+			throw new ArgumentException ("The drop directory must be outside the seed directory.", nameof (dropDirectory));
 		if (Directory.Exists (dropDirectory) || File.Exists (dropDirectory))
 			throw new IOException ($"The drop directory already exists: '{dropDirectory}'.");
-		var seedsDirectory = Path.Combine (buildDirectory, "seeds");
 		EnsureNoSymbolicLinks (seedsDirectory);
 
 		var parentDirectory = Path.GetDirectoryName (dropDirectory) ?? throw new ArgumentException ("The drop directory must have a parent directory.", nameof (dropDirectory));

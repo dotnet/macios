@@ -4,6 +4,7 @@ using CoreGraphics;
 
 namespace Accessibility {
 
+	/// <summary>Enumerates the accessibility settings that an app can open.</summary>
 	[SupportedOSPlatform ("ios18.0")]
 	[SupportedOSPlatform ("maccatalyst18.0")]
 	[SupportedOSPlatform ("macos15.0")]
@@ -18,16 +19,19 @@ namespace Accessibility {
 		[SupportedOSPlatform ("macos15.2")]
 		[SupportedOSPlatform ("tvos18.2")]
 		AllowAppsToAddAudioToCalls,
+		/// <summary>Jump to the AssistiveTouch setting.</summary>
 		[SupportedOSPlatform ("ios26.0")]
 		[SupportedOSPlatform ("maccatalyst26.0")]
 		[SupportedOSPlatform ("macos26.0")]
 		[SupportedOSPlatform ("tvos26.0")]
 		AssistiveTouch,
+		/// <summary>Jump to the AssistiveTouch devices setting.</summary>
 		[SupportedOSPlatform ("ios26.0")]
 		[SupportedOSPlatform ("maccatalyst26.0")]
 		[SupportedOSPlatform ("macos26.0")]
 		[SupportedOSPlatform ("tvos26.0")]
 		AssistiveTouchDevices,
+		/// <summary>Jump to the Dwell Control setting.</summary>
 		[SupportedOSPlatform ("ios26.0")]
 		[SupportedOSPlatform ("maccatalyst26.0")]
 		[SupportedOSPlatform ("macos26.0")]
@@ -82,6 +86,7 @@ namespace Accessibility {
 			AXOpenSettingsFeature ((nint) (long) feature, &block);
 		}
 
+		[UserDelegateType (typeof (Action<NSError>))]
 		[UnmanagedCallersOnly]
 		static void OpenSettingsFeatureCompletionHandler (IntPtr block, IntPtr error)
 		{

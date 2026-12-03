@@ -63,6 +63,7 @@ namespace Xamarin.Bundler {
 	}
 
 	public partial class Application : IToolLog {
+		public Dictionary<int, ErrorHelper.WarningLevel>? WarningLevels { get; set; }
 		public Cache? Cache;
 		public string AppDirectory = ".";
 		public bool DeadStrip = true;
@@ -108,6 +109,13 @@ namespace Xamarin.Bundler {
 		// class, which wouldn't exist otherwise). This is set alongside SurvivingTrampolineSymbols.
 		// See docs/code/class-handles.md.
 		public HashSet<string>? ClassesReferencedByInlinedClassGetHandle;
+
+		// The P/Invoke fixup symbols and unresolved symbols that survived NativeAOT compilation.
+		// These are used to determine which frameworks are required after ILC has trimmed the app.
+		public HashSet<string>? NativeAOTSurvivingPInvokeSymbols;
+		public HashSet<string>? NativeAOTSurvivingPInvokeModules;
+		// The frameworks of category bindings whose inlined Class.GetHandle lookup survived NativeAOT compilation.
+		public HashSet<string>? NativeAOTCategoryFrameworks;
 
 		// Returns true if managed code that survived ILC looks up the class handle for the given
 		// Objective-C class name using the inlined Class.GetHandle optimization.

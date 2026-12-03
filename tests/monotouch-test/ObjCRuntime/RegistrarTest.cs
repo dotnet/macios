@@ -56,6 +56,52 @@ namespace MonoTouchFixtures.ObjCRuntime {
 		}
 
 		[Test]
+		public void ClosedGenericSignatures ()
+		{
+			if (!Runtime.DynamicRegistrationSupported)
+				Assert.Ignore ("This test requires support for dynamic registration.");
+
+			using var obj = new ClosedGenericSignatureClass ();
+			var invalid = new (Delegate Method, string Selector, string ArgumentType) [] {
+				(new Func<ClosedGenericWrapper<DayOfWeek>> (obj.GetEnum), "getEnum", "System.DayOfWeek"),
+				(new Action<ClosedGenericWrapper<int>> (obj.SetInt), "setInt:", "System.Int32"),
+				(new Func<ClosedGenericWrapper<object>> (obj.GetObject), "getObject", "System.Object"),
+				(new Func<ClosedGenericWrapper<ClosedGenericWrapper<int>>> (obj.GetNested), "getNested", "System.Int32"),
+			};
+			foreach (var entry in invalid) {
+				var exception = Assert.Throws<RuntimeException> (() => Runtime.ConnectMethod (entry.Method.Method, new Selector (entry.Selector)), entry.Selector);
+				Assert.That (exception.Code, Is.EqualTo (4167), entry.Selector);
+				Assert.That (exception.Message, Does.Contain ($"doesn't implement INativeObject ({entry.ArgumentType})"), entry.Selector);
+			}
+
+			var valid = new Func<ClosedGenericWrapper<NSObject>> (obj.GetNativeObject);
+			Assert.DoesNotThrow (() => Runtime.ConnectMethod (valid.Method, new Selector ("getNativeObject")), "Native-object argument");
+			var specialized = new Func<ClosedEnumWrapper> (obj.GetSpecialized);
+			Assert.DoesNotThrow (() => Runtime.ConnectMethod (specialized.Method, new Selector ("getSpecialized")), "Non-generic wrapper");
+			var native = new Func<ClosedNativeWrapper<string>> (obj.GetNativeWrapper);
+			Assert.DoesNotThrow (() => Runtime.ConnectMethod (native.Method, new Selector ("getNativeWrapper")), "Non-NSObject native wrapper");
+		}
+
+		class ClosedGenericWrapper<T> : NSObject {
+		}
+
+		class ClosedEnumWrapper : ClosedGenericWrapper<DayOfWeek> {
+		}
+
+		class ClosedNativeWrapper<T> : global::CoreFoundation.NativeObject {
+		}
+
+		class ClosedGenericSignatureClass : NSObject {
+			public ClosedGenericWrapper<DayOfWeek> GetEnum () => null;
+			public void SetInt (ClosedGenericWrapper<int> value) { }
+			public ClosedGenericWrapper<object> GetObject () => null;
+			public ClosedGenericWrapper<ClosedGenericWrapper<int>> GetNested () => null;
+			public ClosedGenericWrapper<NSObject> GetNativeObject () => null;
+			public ClosedEnumWrapper GetSpecialized () => null;
+			public ClosedNativeWrapper<string> GetNativeWrapper () => null;
+		}
+
+		[Test]
 		public void EventTestCustomType ()
 		{
 			var earthDestroyed = 0;
@@ -1317,42 +1363,30 @@ namespace MonoTouchFixtures.ObjCRuntime {
 
 		void ThrowsICEIfDebug (TestDelegate code, string message, bool execute_release_mode = true)
 		{
-			if (TestRuntime.IsCoreCLR ||
-				global::XamarinTests.ObjCRuntime.Registrar.CurrentRegistrar == Registrars.ManagedStatic ||
-				global::XamarinTests.ObjCRuntime.Registrar.CurrentRegistrar == Registrars.TrimmableStatic) {
-				if (execute_release_mode) {
-					// In CoreCLR will either throw an ArgumentException:
-					//     <System.ArgumentException: Object of type 'Foundation.NSObject' cannot be converted to type 'Foundation.NSSet'.
-					// or a RuntimeException:
-					//     <ObjCRuntime.RuntimeException: Failed to marshal the value at index 0.
-					// or an InvalidCastException
-					//    System.InvalidCastException: Unable to cast object of type 'Foundation.NSObject' to type 'Foundation.NSSet'.
-					var noException = false;
-					try {
-						code ();
-						noException = true;
-					} catch (ArgumentException) {
-						// OK
-					} catch (RuntimeException) {
-						// OK
-					} catch (InvalidCastException) {
-						// OK
-					} catch (Exception e) {
-						Assert.Fail ($"Unexpectedly failed with exception of type {e.GetType ()} - expected either ArgumentException or RuntimeException: {message}");
-					}
-					if (noException)
-						Assert.Fail ($"Unexpectedly no exception occured: {message}");
-				}
+			if (!execute_release_mode)
 				return;
-			}
 
-			// The type checks have been disabled for now.
-			//#if DEBUG
-			//			Assert.Throws<InvalidCastException> (code, message);
-			//#else
-			if (execute_release_mode)
-				Assert.DoesNotThrow (code, message);
-			//#endif
+			// In CoreCLR will either throw an ArgumentException:
+			//     <System.ArgumentException: Object of type 'Foundation.NSObject' cannot be converted to type 'Foundation.NSSet'.
+			// or a RuntimeException:
+			//     <ObjCRuntime.RuntimeException: Failed to marshal the value at index 0.
+			// or an InvalidCastException
+			//    System.InvalidCastException: Unable to cast object of type 'Foundation.NSObject' to type 'Foundation.NSSet'.
+			var noException = false;
+			try {
+				code ();
+				noException = true;
+			} catch (ArgumentException) {
+				// OK
+			} catch (RuntimeException) {
+				// OK
+			} catch (InvalidCastException) {
+				// OK
+			} catch (Exception e) {
+				Assert.Fail ($"Unexpectedly failed with exception of type {e.GetType ()} - expected either ArgumentException or RuntimeException: {message}");
+			}
+			if (noException)
+				Assert.Fail ($"Unexpectedly no exception occured: {message}");
 		}
 
 		[Test]
@@ -5575,10 +5609,9 @@ namespace MonoTouchFixtures.ObjCRuntime {
 		{
 			var members = type.GetMembers (BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance);
 #if NATIVEAOT && NET11_0_OR_GREATER
-			// ILLink isn't executed when using NativeAOT on .NET 11+ (ILC does all the trimming), and
-			// monotouch-test tells ILC to keep complete reflection metadata (NUnit requires
-			// $(IlcGenerateCompleteTypeMetadata)=true and $(IlcTrimMetadata)=false), so even though ILC
-			// trims away the code, the reflection metadata for the members is still there.
+			// ILLink isn't executed when using NativeAOT on .NET 11+, and monotouch-test tells ILC
+			// to keep complete reflection metadata (NUnit requires $(IlcGenerateCompleteTypeMetadata)=true
+			// and $(IlcTrimMetadata)=false), so the member metadata is still there.
 			var expectNoMembers = false;
 #elif OPTIMIZEALL || NATIVEAOT
 			var expectNoMembers = true;

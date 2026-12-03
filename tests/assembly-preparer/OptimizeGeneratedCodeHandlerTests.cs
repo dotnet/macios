@@ -7,12 +7,34 @@ using Mono.Cecil.Rocks;
 namespace AssemblyPreparerTests;
 
 public class OptimizeGeneratedCodeHandlerTests : BaseClass {
+	[TestCase ("CoreText.CTLine", "EnumerateCaretOffsets", "v@?dqB^B")]
+	[TestCase ("ImageIO.CGImageAnimation", "AnimateImage", "v@?Q@^B")]
+	[TestCase ("MetalPerformanceShaders.MPSImageBatch", "Iterate", "q@?@Q")]
+	[TestCase ("Network.NWFramer", "set_InputHandler", "Q@?@")]
+	public void NativeIntegerBlockSignatures (string typeName, string methodName, string expectedSignature)
+	{
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => {
+			p.Registrar = RegistrarMode.Static;
+			p.Optimizations.OptimizeBlockLiteralSetupBlock = true;
+		}, "class Test { }", out _);
+		var context = preparer.Configuration.DerivedLinkContext;
+		new MonoTouch.Tuner.LoadAssembliesStep ().Process (context);
+		new Xamarin.Linker.Steps.OptimizeGeneratedCodeStep ().Process (context);
+		var assembly = context.GetAssemblies ().Single (v => v.Name.Name == "Microsoft.iOS");
+		var methods = assembly.MainModule.GetType (typeName).Methods.Where (v => v.Name == methodName).ToArray ();
+		Assert.That (methods, Is.Not.Empty, "Block constructors");
+		foreach (var method in methods) {
+			var signatures = method.Body.Instructions.Where (v => v.OpCode == OpCodes.Ldstr).Select (v => (string) v.Operand);
+			Assert.That (signatures, Does.Contain (expectedSignature), method.FullName);
+		}
+	}
+
 	[Test]
-	[TestCase (ApplePlatform.MacCatalyst, false)]
-	[TestCase (ApplePlatform.iOS, false)]
-	[TestCase (ApplePlatform.TVOS, false)]
-	[TestCase (ApplePlatform.MacOSX, true)]
-	public void OptimizeProtocolInterfaceStaticConstructor (ApplePlatform platform, bool isCoreCLR)
+	[TestCase (ApplePlatform.MacCatalyst)]
+	[TestCase (ApplePlatform.iOS)]
+	[TestCase (ApplePlatform.TVOS)]
+	[TestCase (ApplePlatform.MacOSX)]
+	public void OptimizeProtocolInterfaceStaticConstructor (ApplePlatform platform)
 	{
 		var code = @"
 		using System;
@@ -30,7 +52,7 @@ public class OptimizeGeneratedCodeHandlerTests : BaseClass {
 		class MyClass : NSObject, IMyProtocol {
 		}";
 
-		AssertPrepareCode (platform, isCoreCLR, preparer => {
+		AssertPrepareCode (platform, preparer => {
 			preparer.Registrar = RegistrarMode.Dynamic;
 			preparer.Optimizations.RegisterProtocols = true;
 		}, code, out var outputPath);
@@ -64,7 +86,7 @@ public class OptimizeGeneratedCodeHandlerTests : BaseClass {
 		class MyClass : NSObject, IMyProtocol {
 		}";
 
-		AssertPrepareCode (ApplePlatform.MacOSX, true, preparer => {
+		AssertPrepareCode (ApplePlatform.MacOSX, preparer => {
 			preparer.Registrar = RegistrarMode.Dynamic;
 			preparer.Optimizations.RegisterProtocols = true;
 		}, code, out var outputPath, testAssemblyTrimMode: trimMode);
@@ -75,11 +97,11 @@ public class OptimizeGeneratedCodeHandlerTests : BaseClass {
 	}
 
 	[Test]
-	[TestCase (ApplePlatform.MacCatalyst, false)]
-	[TestCase (ApplePlatform.iOS, false)]
-	[TestCase (ApplePlatform.TVOS, false)]
-	[TestCase (ApplePlatform.MacOSX, true)]
-	public void KeepProtocolStaticConstructorWhenOptimizationDisabled (ApplePlatform platform, bool isCoreCLR)
+	[TestCase (ApplePlatform.MacCatalyst)]
+	[TestCase (ApplePlatform.iOS)]
+	[TestCase (ApplePlatform.TVOS)]
+	[TestCase (ApplePlatform.MacOSX)]
+	public void KeepProtocolStaticConstructorWhenOptimizationDisabled (ApplePlatform platform)
 	{
 		var code = @"
 		using System;
@@ -97,7 +119,7 @@ public class OptimizeGeneratedCodeHandlerTests : BaseClass {
 		class MyClass : NSObject, IMyProtocol {
 		}";
 
-		AssertPrepareCode (platform, isCoreCLR, preparer => {
+		AssertPrepareCode (platform, preparer => {
 			preparer.Registrar = RegistrarMode.Dynamic;
 			preparer.Optimizations.RegisterProtocols = false;
 		}, code, out var outputPath);
@@ -111,11 +133,11 @@ public class OptimizeGeneratedCodeHandlerTests : BaseClass {
 	}
 
 	[Test]
-	[TestCase (ApplePlatform.MacCatalyst, false)]
-	[TestCase (ApplePlatform.iOS, false)]
-	[TestCase (ApplePlatform.TVOS, false)]
-	[TestCase (ApplePlatform.MacOSX, true)]
-	public void NoOptimizationWithoutBindingAttributes (ApplePlatform platform, bool isCoreCLR)
+	[TestCase (ApplePlatform.MacCatalyst)]
+	[TestCase (ApplePlatform.iOS)]
+	[TestCase (ApplePlatform.TVOS)]
+	[TestCase (ApplePlatform.MacOSX)]
+	public void NoOptimizationWithoutBindingAttributes (ApplePlatform platform)
 	{
 		// The method deliberately has no [BindingImpl (BindingImplOptions.Optimizable)] attribute, so
 		// the optimizer must leave it untouched: the IsDirectBinding condition must not be inlined
@@ -135,7 +157,7 @@ public class OptimizeGeneratedCodeHandlerTests : BaseClass {
 			}
 		}";
 
-		AssertPrepareCode (platform, isCoreCLR, preparer => {
+		AssertPrepareCode (platform, preparer => {
 			preparer.Registrar = RegistrarMode.Dynamic;
 			preparer.Optimizations.DeadCodeElimination = true;
 			preparer.Optimizations.InlineIsDirectBinding = true;
@@ -151,11 +173,11 @@ public class OptimizeGeneratedCodeHandlerTests : BaseClass {
 	}
 
 	[Test]
-	[TestCase (ApplePlatform.MacCatalyst, false)]
-	[TestCase (ApplePlatform.iOS, false)]
-	[TestCase (ApplePlatform.TVOS, false)]
-	[TestCase (ApplePlatform.MacOSX, true)]
-	public void DeadCodeElimination (ApplePlatform platform, bool isCoreCLR)
+	[TestCase (ApplePlatform.MacCatalyst)]
+	[TestCase (ApplePlatform.iOS)]
+	[TestCase (ApplePlatform.TVOS)]
+	[TestCase (ApplePlatform.MacOSX)]
+	public void DeadCodeElimination (ApplePlatform platform)
 	{
 		// MyClass is a user type, so IsDirectBinding is inlined to a constant (false), after which the
 		// unreachable 'return 2' branch is eliminated (the method is optimizable via [BindingImpl]).
@@ -175,7 +197,7 @@ public class OptimizeGeneratedCodeHandlerTests : BaseClass {
 			}
 		}";
 
-		AssertPrepareCode (platform, isCoreCLR, preparer => {
+		AssertPrepareCode (platform, preparer => {
 			preparer.Registrar = RegistrarMode.Dynamic;
 			preparer.Optimizations.DeadCodeElimination = true;
 			preparer.Optimizations.InlineIsDirectBinding = true;

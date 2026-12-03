@@ -34191,7 +34191,7 @@ namespace AppKit {
 		Continuous,
 		/// <summary>The section scrolls orthogonally and comes to rest with the leading edge of a group aligned to the section's leading boundary.</summary>
 		ContinuousGroupLeadingBoundary,
-		/// <summary>The section scrolls orthogonally one page at a time, where a page is the width of the section's visible bounds.</summary>
+		/// <summary>The section scrolls orthogonally one page at a time, where a page is the extent of the section's visible bounds along the scrolling axis.</summary>
 		Paging,
 		/// <summary>The section scrolls orthogonally one group at a time, aligning the leading edge of a group to the section's leading boundary.</summary>
 		GroupPaging,

@@ -1385,7 +1385,7 @@ namespace FSKit {
 	[Mac (15, 4)]
 	[Native]
 	public enum FSSyncFlags : long {
-		/// <summary>Waits until the data and the metadata needed to read it back are written.</summary>
+		/// <summary>Waits until the data and all modified metadata are written.</summary>
 		Wait = 1,
 		/// <summary>Starts the I/O but doesn't wait for it to finish.</summary>
 		NoWait = 2,

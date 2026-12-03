@@ -1,9 +1,9 @@
-AppBundleSize: 37,438,635 bytes (36,561.2 KB = 35.7 MB)
+AppBundleSize: 37,456,371 bytes (36,578.5 KB = 35.7 MB)
 # The following list of files and their sizes is just informational / for review, and isn't used in the test:
 Contents/Info.plist:
-    763 bytes (0.7 KB = 0.0 MB)
+    739 bytes (0.7 KB = 0.0 MB)
 Contents/MacOS/SizeTestApp:
-    303,144 bytes (296.0 KB = 0.3 MB)
+    320,904 bytes (313.4 KB = 0.3 MB)
 Contents/MonoBundle/_Microsoft.macOS.TypeMap.dll:
     27,136 bytes (26.5 KB = 0.0 MB)
 Contents/MonoBundle/_Microsoft.macOS.TypeMaps.dll:

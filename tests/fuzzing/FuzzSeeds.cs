@@ -36,8 +36,18 @@ static class FuzzSeeds {
 		foreach (var seedFile in Directory.GetFiles (seedsDirectory)) {
 			// Copy to a temporary file first, so that the fuzzer never sees a partially written seed.
 			var tempFile = Path.Combine (Environment.CurrentDirectory, $".seed-{Guid.NewGuid ():N}.tmp");
-			File.Copy (seedFile, tempFile, true);
-			File.Move (tempFile, Path.Combine (inputsDirectory, Path.GetFileName (seedFile)), true);
+			var tempFileCreated = false;
+			try {
+				using (var source = File.OpenRead (seedFile))
+				using (var destination = new FileStream (tempFile, FileMode.CreateNew, FileAccess.Write, FileShare.None)) {
+					tempFileCreated = true;
+					source.CopyTo (destination);
+				}
+				File.Move (tempFile, Path.Combine (inputsDirectory, Path.GetFileName (seedFile)), true);
+			} finally {
+				if (tempFileCreated)
+					File.Delete (tempFile);
+			}
 		}
 	}
 }

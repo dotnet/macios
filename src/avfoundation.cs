@@ -13201,6 +13201,9 @@ namespace AVFoundation {
 		void LoadTracksWithMediaCharacteristic (string mediaCharacteristic, AVMovieLoadTracksCallback completionHandler);
 	}
 
+	/// <summary>Represents the completion handler for loading a single track from an <see cref="AVFoundation.AVMovie" />.</summary>
+	/// <param name="track">The loaded track, or <see langword="null" /> if it could not be loaded.</param>
+	/// <param name="error">The error if the track could not be loaded, otherwise <see langword="null" />.</param>
 	delegate void AVMovieLoadTrackCallback ([NullAllowed] AVMovieTrack track, [NullAllowed] NSError error);
 	delegate void AVMovieLoadTracksCallback ([NullAllowed] AVMovieTrack [] tracks, [NullAllowed] NSError error);
 

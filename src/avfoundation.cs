@@ -18401,6 +18401,9 @@ namespace AVFoundation {
 		Audio,
 	}
 
+	/// <summary>Represents the completion handler for changing the dynamic aspect ratio of an <see cref="AVFoundation.AVCaptureDevice" />.</summary>
+	/// <param name="syncTime">The time at which the new aspect ratio takes effect.</param>
+	/// <param name="error">The error if the aspect ratio could not be set, otherwise <see langword="null" />.</param>
 	delegate void AVCaptureDeviceSetDynamicAspectRatioCallback (CMTime syncTime, [NullAllowed] NSError error);
 
 	/// <summary>Support for accessing the audio and video capture hardware for AVCaptureSession.</summary>

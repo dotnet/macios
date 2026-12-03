@@ -36,6 +36,36 @@ namespace Xamarin.Tests {
 			AssertTargetExecuted (allTargets, "MyPrepareTarget", "MyPrepareTarget");
 		}
 
+		[Test]
+		public void PrepareTargetAfterBuildSettings ()
+		{
+			Configuration.IgnoreIfIgnoredPlatform (ApplePlatform.iOS);
+			Configuration.AssertRuntimeIdentifiersAvailable (ApplePlatform.iOS, "iossimulator-arm64");
+
+			var testDir = Cache.CreateTemporaryDirectory (TestName);
+			DotNet.AssertNew (testDir, "ios", TestName);
+			var projectPath = Path.Combine (testDir, TestName, $"{TestName}.csproj");
+			var prepareTargetContent = """
+			  <PropertyGroup>
+			    <MaciOSPrepareForBuildDependsOn>$(MaciOSPrepareForBuildDependsOn);CheckBuildSettings</MaciOSPrepareForBuildDependsOn>
+			  </PropertyGroup>
+			  <Target Name="_MarkBuildSettingsReady" AfterTargets="BuildOnlySettings">
+			    <PropertyGroup>
+			      <_BuildSettingsReady>true</_BuildSettingsReady>
+			    </PropertyGroup>
+			  </Target>
+			  <Target Name="CheckBuildSettings">
+			    <Error Text="Preparation ran before BuildOnlySettings" Condition="'$(_BuildSettingsReady)' != 'true'" />
+			    <Error Text="Preparation ran before PublishTrimmed was computed" Condition="'$(PublishTrimmed)' != 'true'" />
+			  </Target>
+			""";
+			File.WriteAllText (projectPath, File.ReadAllText (projectPath).Replace ("</Project>", prepareTargetContent + "\n</Project>"));
+
+			var properties = GetDefaultProperties ("iossimulator-arm64");
+			properties ["MtouchLink"] = "SdkOnly";
+			DotNet.AssertBuild (projectPath, properties);
+		}
+
 		[TestCase ("ioslib", ApplePlatform.iOS, "", true, false)]
 		[TestCase ("ioslib", ApplePlatform.iOS, "", false, false)]
 		[TestCase ("ios", ApplePlatform.iOS, "iossimulator-arm64", false, false)]

@@ -196,6 +196,7 @@
 		<BuildDependsOn>
 			BuildOnlySettings;
 			MaciOSPrepareForBuild;
+			_VerifyAssemblyILStrippingProperties;
 			_BuildXcodeProjects;
 			_CollectBundleResources;
 			_PackLibraryResources;
@@ -209,6 +210,7 @@
 			_ComputePublishTrimmed;
 			BuildOnlySettings;
 			MaciOSPrepareForBuild;
+			_VerifyAssemblyILStrippingProperties;
 			_BuildXcodeProjects;
 			_CollectBundleResources;
 			_PackLibraryResources;
@@ -227,6 +229,7 @@
 			_ComputePublishTrimmed;
 			BuildOnlySettings;
 			MaciOSPrepareForBuild;
+			_VerifyAssemblyILStrippingProperties;
 			_BuildXcodeProjects;
 			_CollectBundleResources;
 			_PackLibraryResources;
@@ -239,6 +242,7 @@
 		<BuildDependsOn Condition="'$(RuntimeIdentifiers)' != ''">
 			_ErrorRuntimeIdentifiersClash;
 			BuildOnlySettings;
+			_VerifyAssemblyILStrippingProperties;
 			_CollectBundleResources;
 			_RunRidSpecificBuild;
 			_DetectAppManifest;
@@ -2649,7 +2653,6 @@
 		<BuildDependsOn>
 			_ValidateRuntimeIdentifiers;
 			_VerifyValidOutputType;
-			_VerifyAssemblyILStrippingProperties;
 			$(BuildDependsOn);
 		</BuildDependsOn>
 	</PropertyGroup>

@@ -259,7 +259,7 @@ namespace Xamarin.MacDev.Tasks {
 				} else if (objectiveCClassName is not null &&
 					Regex.IsMatch (trimmed, @"(?:^|[\s/(])inlined-class-gethandle\.o(?:$|[\s)])") &&
 					reportedClasses.Add (objectiveCClassName)) {
-					Log.LogError (7203, null, MSBStrings.E7203, objectiveCClassName);
+					Log.LogError (7203, null, MSBStrings.E7203, objectiveCClassName); // The Objective-C class '{0}' could not be linked. A call to Class.GetHandle was replaced with a direct reference to this class because InlineClassGetHandle is enabled. If the class should be looked up at runtime instead, see https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle for configuration options.
 				}
 			}
 		}

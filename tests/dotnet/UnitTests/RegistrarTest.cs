@@ -157,6 +157,7 @@ namespace Xamarin.Tests {
 
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "Debug", "None", null, "partial-static")]
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "Debug", "SdkOnly", null, "trimmable-static")]
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "Debug", null, null, "partial-static")]
 		[TestCase (ApplePlatform.iOS, "ios-arm64", "Debug", null, null, "partial-static")]
 		[TestCase (ApplePlatform.TVOS, "tvos-arm64", "Debug", null, null, "partial-static")]
 		[TestCase (ApplePlatform.iOS, "ios-arm64", "Release", null, null, "trimmable-static")]
@@ -231,24 +232,8 @@ namespace Xamarin.Tests {
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
 
-			var projectPath = GenerateProject (platform, nameof (PartialStaticWithTrimming), runtimeIdentifier, out var appPath);
-			File.WriteAllText (Path.Combine (Path.GetDirectoryName (projectPath)!, "Main.cs"), """
-				// Copyright (c) Microsoft Corporation.
-				// Licensed under the MIT License.
-
-				using System;
-				using Foundation;
-				using ObjCRuntime;
-
-				class Program {
-					static void Main ()
-					{
-						if (Class.Lookup (new Class (typeof (NSObject))) != typeof (NSObject))
-							throw new InvalidOperationException ("The platform registrar returned the wrong type.");
-						Console.WriteLine (Environment.GetEnvironmentVariable ("MAGIC_WORD"));
-					}
-				}
-				""");
+			var projectPath = GetProjectPath ("ApiTestApp", runtimeIdentifiers: runtimeIdentifier, platform: platform, out var appPath);
+			Clean (projectPath);
 
 			var properties = GetDefaultProperties (runtimeIdentifier);
 			properties ["UseMonoRuntime"] = "false";
@@ -256,9 +241,11 @@ namespace Xamarin.Tests {
 			properties ["MtouchLink"] = linkMode;
 			if (platform == ApplePlatform.iOS)
 				properties ["EnableCodeSigning"] = "false";
-			DotNet.AssertBuild (projectPath, properties);
+			var result = DotNet.AssertBuild (projectPath, properties);
 
 			var platformAssemblyName = $"Microsoft.{platform.AsString ()}.dll";
+			var warnings = BinLog.GetBuildLogWarnings (result.BinLogPath).Select (v => v.Message);
+			Assert.That (warnings, Does.Contain ($"Trimming the assembly '{platformAssemblyName}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly."), "Trimming warning");
 			var originalAssemblyPath = Path.Combine (GetBinDir (projectPath, platform, runtimeIdentifier), platformAssemblyName);
 			var linkedAssemblyPath = Path.Combine (GetObjDir (projectPath, platform, runtimeIdentifier), "linked", platformAssemblyName);
 			using var originalAssembly = File.OpenRead (originalAssemblyPath);

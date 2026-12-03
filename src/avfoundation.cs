@@ -27343,6 +27343,9 @@ namespace AVFoundation {
 	/// <summary>Represents the callback that is called when the selected index of an <see cref="AVFoundation.AVCaptureIndexPicker" /> changes.</summary>
 	/// <param name="newValue">The newly selected index.</param>
 	delegate void AVCaptureIndexPickerCallback (nint newValue);
+	/// <summary>Represents the function that provides the localized title for an index of an <see cref="AVFoundation.AVCaptureIndexPicker" />.</summary>
+	/// <param name="index">The index to get the title for.</param>
+	/// <returns>The localized title to show for the index.</returns>
 	delegate string AVCaptureIndexPickerTitleTransform (nint index);
 
 	[TV (18, 0), MacCatalyst (18, 0), Mac (15, 0), iOS (18, 0)]

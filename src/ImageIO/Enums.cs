@@ -88,21 +88,31 @@ namespace ImageIO {
 		Paeth = 0x80,
 	}
 
+	/// <summary>Enumerates the status codes of an image animation.</summary>
 	[MacCatalyst (13, 1)]
 	public enum CGImageAnimationStatus {
+		/// <summary>The operation succeeded.</summary>
 		Ok = 0,
+		/// <summary>A parameter is invalid.</summary>
 		ParameterError = -22140,
+		/// <summary>The input image is corrupt.</summary>
 		CorruptInputImage = -22141,
+		/// <summary>The image format isn't supported.</summary>
 		UnsupportedFormat = -22142,
+		/// <summary>The input image is incomplete.</summary>
 		IncompleteInputImage = -22143,
+		/// <summary>Memory couldn't be allocated.</summary>
 		AllocationFailure = -22144,
 	}
 
 	// Yes, no [Native] here
+	/// <summary>Enumerates the compression methods of a TGA image.</summary>
 	[iOS (14, 1), TV (14, 2)]
 	[MacCatalyst (14, 1)]
 	public enum CGImagePropertyTgaCompression : uint {
+		/// <summary>The image isn't compressed.</summary>
 		None = 0,
+		/// <summary>The image is compressed using run-length encoding (RLE).</summary>
 		Rle,
 	}
 }

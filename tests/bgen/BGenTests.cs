@@ -1146,6 +1146,31 @@ namespace Test {
 			Assert.That (trampolineSource, Does.Contain ("in __xamarin_bool__1, ref __xamarin_bool__2"), "Callback argument directions");
 			Assert.That (trampolineSource, Does.Not.Match (@"\*\s*@?enabled\s*="), "No readonly boolean write-back");
 			Assert.That (trampolineSource, Does.Match (@"\*@?stop = __xamarin_bool__2 \? \(byte\) 1 : \(byte\) 0;"), "Mutable boolean write-back");
+
+			foreach (var typeName in new [] { "IReadonlyProtocol", "ReadonlyProtocolWrapper", "ReadonlyProtocolAdopter", "ReadonlyProtocol_Extensions" }) {
+				var protocolType = bgen.ApiAssembly.MainModule.GetType ("BI1064." + typeName);
+				foreach (var methodName in new [] { "RequiredMatrix", "OptionalMatrix" }) {
+					if (methodName == "OptionalMatrix" && (typeName == "ReadonlyProtocolWrapper" || typeName == "ReadonlyProtocolAdopter"))
+						continue;
+					var method = protocolType.Methods.Single (v => v.Name == methodName);
+					var parameter = method.Parameters.Single (v => v.Name == "matrix");
+					Assert.That (parameter.IsIn, Is.True, $"{typeName}.{methodName} readonly input");
+					var parameterType = parameter.ParameterType;
+					while (parameterType is IModifierType modifier)
+						parameterType = modifier.ElementType;
+					Assert.That (parameterType.IsByReference, Is.True, $"{typeName}.{methodName} by reference");
+					Assert.That (parameterType.GetElementType ().FullName, Is.EqualTo ("CoreGraphics.CGAffineTransform"), $"{typeName}.{methodName} element type");
+				}
+			}
+
+			var protocolSource = File.ReadAllText (Path.Combine (bgen.TmpDirectory!, "BI1064", "ReadonlyProtocol.g.cs"));
+			Assert.That (protocolSource, Does.Contain ("_OptionalMatrix (this, in matrix)"), "Optional readonly forwarding");
+			var protocol = bgen.ApiAssembly.MainModule.GetType ("BI1064.IReadonlyProtocol");
+			foreach (var methodName in new [] { "_RequiredMatrix", "_OptionalMatrix" }) {
+				var method = protocol.Methods.Single (v => v.Name == methodName);
+				Assert.That (method.Parameters.Single (v => v.Name == "matrix").IsIn, Is.True, methodName + " readonly helper input");
+				bgen.AssertApiCallsMethod (method, "void_objc_msgSend_ref_CGAffineTransform", methodName + " native forwarding");
+			}
 		}
 
 		[Test]

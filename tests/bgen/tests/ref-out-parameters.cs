@@ -57,4 +57,18 @@ namespace BI1064 {
 	}
 
 	delegate void MatrixCallback (in CGAffineTransform matrix, in bool enabled, ref bool stop);
+
+	[Protocol]
+	interface ReadonlyProtocol {
+		[Abstract (GenerateExtensionMethod = true)]
+		[Export ("requiredMatrix:")]
+		void RequiredMatrix (in CGAffineTransform matrix);
+
+		[Export ("optionalMatrix:")]
+		void OptionalMatrix (in CGAffineTransform matrix);
+	}
+
+	[BaseType (typeof (NSObject))]
+	interface ReadonlyProtocolAdopter : ReadonlyProtocol {
+	}
 }

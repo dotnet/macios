@@ -447,11 +447,29 @@ namespace Foundation {
 		/// <typeparam name="TValue">The type of values in the stored dictionary.</typeparam>
 		/// <param name="key">The identifier of the value to get.</param>
 		/// <returns>The stored <see cref="NSDictionary{TKey,TValue}" /> if present in the dictionary, <see langword="null" /> otherwise.</returns>
+		/// <remarks>If the stored dictionary has an incompatible managed wrapper type, its entries are copied into a new typed dictionary.</remarks>
 		protected NSDictionary<TKey, TValue>? GetNSDictionary<TKey, TValue> (NSString key)
 			where TKey : class, INativeObject
 			where TValue : class, INativeObject
 		{
-			return GetNativeValue<NSDictionary<TKey, TValue>> (key);
+			if (!TryGetNativeValue (key, out var handle))
+				return null;
+			var existing = Runtime.TryGetNSObject (handle);
+			if (existing is null)
+				return Runtime.GetINativeObject<NSDictionary<TKey, TValue>> (handle, false);
+			if (existing is NSDictionary<TKey, TValue> typedDictionary)
+				return typedDictionary;
+
+			var dictionary = GetNSDictionary (key);
+			if (dictionary is null)
+				return null;
+
+			using var pool = new NSAutoreleasePool ();
+			var keys = dictionary._AllKeys ();
+			var values = dictionary._ObjectsForKeys (keys, NSNull.Null.Handle);
+			var result = Runtime.GetNSObject<NSDictionary<TKey, TValue>> (NSDictionary._FromObjectsAndKeysInternal (values, keys));
+			GC.KeepAlive (dictionary);
+			return result;
 		}
 
 		/// <summary>Returns an <see cref="NSData" /> with the contents of a value type of type <typeparamref name="T" /> associated with <paramref name="key" />.</summary>

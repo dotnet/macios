@@ -396,6 +396,42 @@ namespace Xamarin.Utils {
 			}
 		}
 
+		public static bool TryIsSymlink (string file, out bool isSymlink)
+		{
+			if (Environment.OSVersion.Platform == PlatformID.Win32NT) {
+				try {
+					var attr = File.GetAttributes (file);
+					isSymlink = attr.HasFlag (FileAttributes.ReparsePoint);
+					return true;
+				} catch (FileNotFoundException) {
+					isSymlink = false;
+					return false;
+				} catch (DirectoryNotFoundException) {
+					isSymlink = false;
+					return false;
+				}
+			}
+
+			Stat buf;
+			var rv = lstat (file, out buf);
+			if (rv == 0) {
+				const int S_IFMT = 0xF000;
+				const int S_IFLNK = 40960;
+				isSymlink = (buf.st_mode & S_IFMT) == S_IFLNK;
+				return true;
+			}
+
+			const int ENOENT = 2;
+			const int ENOTDIR = 20;
+			var error = Marshal.GetLastWin32Error ();
+			if (error == ENOENT || error == ENOTDIR) {
+				isSymlink = false;
+				return false;
+			}
+
+			throw new IOException (string.Format ("Could not lstat '{0}': {1}", file, error));
+		}
+
 		public static bool IsSymlink (string file)
 		{
 			if (Environment.OSVersion.Platform == PlatformID.Win32NT) {

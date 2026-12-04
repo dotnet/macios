@@ -1807,6 +1807,14 @@
 {0} - The number of files hashed.
 {1} - The total number of input files.</comment>
     </data>
+    <data name="E7197" xml:space="preserve">
+        <value>The SceneKit asset '{0}' would be written to '{1}', which is outside the intermediate output directory '{2}'.</value>
+        <comment>
+            {0}: the SceneKit asset path.
+            {1}: the computed output path.
+            {2}: the intermediate output directory.
+        </comment>
+    </data>
     <data name="E7198" xml:space="preserve">
         <value>Codesign failed because '{0}' contains files with extended attributes such as 'com.apple.FinderInfo' or 'com.apple.ResourceFork' that are not allowed when signing. Run 'xattr -lr "{0}"' to locate the affected files. Remove the unwanted attributes from the original source files (for example, with 'xattr -cr "path/to/source/files"'), then clean and rebuild. See https://developer.apple.com/library/archive/qa/qa1940/_index.html for more information.</value>
         <comment>Shown when codesign fails with 'resource fork, Finder information, or similar detritus not allowed'.
@@ -1838,6 +1846,48 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
         <value>The Objective-C class '{0}' could not be linked. A call to Class.GetHandle was replaced with a direct reference to this class because InlineClassGetHandle is enabled. If the class should be looked up at runtime instead, see https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle for configuration options.</value>
         <comment>Shown when an undefined Objective-C class is referenced from inlined-class-gethandle.o.
 {0} - The Objective-C class name. Do not translate Class.GetHandle, InlineClassGetHandle, or the URL.</comment>
+    </data>
+    <data name="E7204" xml:space="preserve">
+        <value>SceneKit asset files from catalogs '{0}' and '{1}' both map to output path '{2}'.</value>
+        <comment>Shown when multiple SceneKit asset catalogs contain files that would be published to the same output path.
+{0} - The first source catalog.
+{1} - The second source catalog.
+{2} - The conflicting output path.</comment>
+    </data>
+    <data name="E7205" xml:space="preserve">
+        <value>The SceneKit catalog '{0}' has inconsistent output paths '{1}' and '{2}'.</value>
+        <comment>Shown when files from one SceneKit asset catalog map to different output directories.
+{0} - The source catalog.
+{1} - The first output directory.
+{2} - The second output directory.</comment>
+    </data>
+    <data name="E7206" xml:space="preserve">
+        <value>The SceneKit asset tool did not create its expected output directory '{0}' for catalog '{1}'.</value>
+        <comment>Shown when the SceneKit asset tool succeeds without creating the expected output directory.
+{0} - The expected output directory.
+{1} - The source catalog.</comment>
+    </data>
+    <data name="E7207" xml:space="preserve">
+        <value>The SceneKit asset tool did not produce the expected output '{0}' for catalog '{1}'.</value>
+        <comment>Shown when the SceneKit asset tool succeeds without producing an input asset that should be copied.
+{0} - The expected output file.
+{1} - The source catalog.</comment>
+    </data>
+    <data name="E7208" xml:space="preserve">
+        <value>Could not safely replace the SceneKit output path '{0}'.</value>
+        <comment>Shown when a symlink at a SceneKit output path could not be removed.
+{0} - The SceneKit output path.</comment>
+    </data>
+    <data name="E7209" xml:space="preserve">
+        <value>Could not invalidate the SceneKit output '{0}': {1}</value>
+        <comment>Shown when a SceneKit output could not be invalidated after a failed or cancelled publish.
+{0} - The SceneKit output path.
+{1} - The reason for the failure.</comment>
+    </data>
+    <data name="W7210" xml:space="preserve">
+        <value>The SceneKit asset catalog '{0}' uses symbolic links. Symbolic links in SceneKit asset catalogs are not recommended because they might not be copied correctly.</value>
+        <comment>Shown when a SceneKit asset catalog is or contains a symbolic link.
+{0} - The path to the catalog.</comment>
     </data>
     <data name="UseNativeHttpHandlerHasNoEffectOnMacOS" xml:space="preserve">
         <value>The property 'UseNativeHttpHandler' has no effect on macOS. Pass an NSUrlSessionHandler instance directly to the HttpClient constructor to use the native HTTP handler.</value>

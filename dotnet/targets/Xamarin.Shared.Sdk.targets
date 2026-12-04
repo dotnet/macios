@@ -208,6 +208,7 @@
 			_WarnRuntimeIdentifiersClash;
 			_ComputePublishTrimmed;
 			BuildOnlySettings;
+			_CleanAppBundleIfBuildPropertiesChanged;
 			MaciOSPrepareForBuild;
 			_BuildXcodeProjects;
 			_CollectBundleResources;
@@ -226,6 +227,7 @@
 			_ErrorRuntimeIdentifiersClash;
 			_ComputePublishTrimmed;
 			BuildOnlySettings;
+			_CleanAppBundleIfBuildPropertiesChanged;
 			MaciOSPrepareForBuild;
 			_BuildXcodeProjects;
 			_CollectBundleResources;
@@ -239,6 +241,7 @@
 		<BuildDependsOn Condition="'$(RuntimeIdentifiers)' != ''">
 			_ErrorRuntimeIdentifiersClash;
 			BuildOnlySettings;
+			_CleanAppBundleIfBuildPropertiesChanged;
 			_CollectBundleResources;
 			_RunRidSpecificBuild;
 			_DetectAppManifest;
@@ -310,6 +313,65 @@
 			Condition=" '$(_MaciOSStampDirectory)' != '' and !Exists('$(_MaciOSStampDirectory)') "
 			Directories="$(_MaciOSStampDirectory)"
 		/>
+	</Target>
+
+	<Target Name="_GetAppBundleBuildProperties" Returns="@(_AppBundleBuildProperties)">
+		<ItemGroup>
+			<_AppBundleBuildProperties Include="$(RuntimeIdentifier):LinkMode=$(LinkMode)" />
+			<_AppBundleBuildProperties Include="$(RuntimeIdentifier):MtouchLink=$(MtouchLink)" />
+			<_AppBundleBuildProperties Include="$(RuntimeIdentifier):OptimizePNGs=$(OptimizePNGs)" />
+			<_AppBundleBuildProperties Include="$(RuntimeIdentifier):OptimizePropertyLists=$(OptimizePropertyLists)" />
+			<_AppBundleBuildProperties Include="$(RuntimeIdentifier):PublishTrimmed=$(PublishTrimmed)" />
+			<_AppBundleBuildProperties Include="$(RuntimeIdentifier):TrimMode=$(TrimMode)" />
+		</ItemGroup>
+		<ItemGroup Condition="'$(RuntimeIdentifiers)' != '' And '$(RuntimeIdentifier)' == ''">
+			<_AppBundleBuildRuntimeIdentifier Include="$(RuntimeIdentifiers)" />
+		</ItemGroup>
+		<!-- Evaluate RID-conditioned properties before the outer build populates the merged bundle. -->
+		<MSBuild
+			Condition="'@(_AppBundleBuildRuntimeIdentifier)' != ''"
+			Projects="$(MSBuildProjectFile)"
+			Properties="RuntimeIdentifier=%(_AppBundleBuildRuntimeIdentifier.Identity);RuntimeIdentifiers=;_IsMultiRidBuild=true;AppendRuntimeIdentifierToOutputPath=true"
+			Targets="_ComputePublishTrimmed;_GetAppBundleBuildProperties"
+			>
+			<Output TaskParameter="TargetOutputs" ItemName="_InnerAppBundleBuildProperties" />
+		</MSBuild>
+		<ItemGroup>
+			<_AppBundleBuildProperties Include="@(_InnerAppBundleBuildProperties)" />
+		</ItemGroup>
+	</Target>
+
+	<Target Name="_CleanAppBundleIfBuildPropertiesChanged"
+		Condition="'$(_CanOutputAppBundle)' == 'true' And '$(IsMacEnabled)' == 'true' And '$(DesignTimeBuild)' != 'true' And '$(IsAppDistribution)' != 'true'"
+		DependsOnTargets="_GenerateBundleName;_GetAppBundleBuildProperties"
+		>
+		<PropertyGroup>
+			<_AppBundleBuildPropertiesFile>$(DeviceSpecificIntermediateOutputPath)app-bundle-build-properties.cache</_AppBundleBuildPropertiesFile>
+		</PropertyGroup>
+		<ReadLinesFromFile File="$(_AppBundleBuildPropertiesFile)">
+			<Output TaskParameter="Lines" ItemName="_PreviousAppBundleBuildProperties" />
+		</ReadLinesFromFile>
+		<!-- Recopied native files must be stripped and signed again, even if their source timestamps have not changed. -->
+		<RemoveDir
+			SessionId="$(BuildSessionId)"
+			Condition="'@(_AppBundleBuildProperties)' != '@(_PreviousAppBundleBuildProperties)'"
+			Directories="$(_AppBundlePath);$(DeviceSpecificIntermediateOutputPath)strip;$(DeviceSpecificIntermediateOutputPath)codesign;$(DeviceSpecificIntermediateOutputPath)mergeable-library-metadata"
+		/>
+		<!-- These copies use stamps outside the app bundle, so missing bundle files do not invalidate them. -->
+		<Delete
+			SessionId="$(BuildSessionId)"
+			Condition="'@(_AppBundleBuildProperties)' != '@(_PreviousAppBundleBuildProperties)'"
+			Files="$(DeviceSpecificIntermediateOutputPath)$(_AppBundleName).mergestamp;$(DeviceSpecificOutputPath)embed-ondemandresources.stamp"
+		/>
+		<WriteLinesToFile
+			File="$(_AppBundleBuildPropertiesFile)"
+			Lines="@(_AppBundleBuildProperties)"
+			Overwrite="true"
+			WriteOnlyWhenDifferent="true"
+		/>
+		<ItemGroup>
+			<FileWrites Include="$(_AppBundleBuildPropertiesFile)" />
+		</ItemGroup>
 	</Target>
 
 	<Target Name="_CreateAssetPackManifestMobile" Condition="'$(_PlatformName)' != 'macOS'" DependsOnTargets="_CreateAssetPackManifest;_EmbedOnDemandResources" />

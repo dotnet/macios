@@ -1,4 +1,4 @@
-# pipeline to run after a ci build that will execute the apiscan and other governance tests
+# pipeline to run after a main CI build that will execute the apiscan and other governance tests
 trigger: none
 pr: none
 
@@ -8,6 +8,9 @@ resources:
     - pipeline: macios
       source: \Xamarin\Mac-iOS\ci pipelines\xamarin-macios-ci
       trigger:
+        branches:
+          include:
+            - main
         stages:
           - build_packages
 

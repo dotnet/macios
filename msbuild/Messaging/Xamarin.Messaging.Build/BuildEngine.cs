@@ -30,32 +30,38 @@ namespace Xamarin.Messaging.Build {
 
 		public void LogErrorEvent (BuildErrorEventArgs e)
 		{
-			logEntries.Add (
-				new LogEntry {
-					MessageType = LogEntryType.Error,
-					Message = e.Message,
-					Code = e.Code
-				});
+			lock (logEntries) {
+				logEntries.Add (
+					new LogEntry {
+						MessageType = LogEntryType.Error,
+						Message = e.Message,
+						Code = e.Code
+					});
+			}
 		}
 
 		public void LogMessageEvent (BuildMessageEventArgs e)
 		{
-			logEntries.Add (
-				new LogEntry {
-					MessageType = LogEntryType.Message,
-					Message = e.Message,
-					Importance = e.Importance
-				});
+			lock (logEntries) {
+				logEntries.Add (
+					new LogEntry {
+						MessageType = LogEntryType.Message,
+						Message = e.Message,
+						Importance = e.Importance
+					});
+			}
 		}
 
 		public void LogWarningEvent (BuildWarningEventArgs e)
 		{
-			logEntries.Add (
-				new LogEntry {
-					MessageType = LogEntryType.Warning,
-					Message = e.Message,
-					Code = e.Code
-				});
+			lock (logEntries) {
+				logEntries.Add (
+					new LogEntry {
+						MessageType = LogEntryType.Warning,
+						Message = e.Message,
+						Code = e.Code
+					});
+			}
 		}
 
 		public bool BuildProjectFile (string projectFileName, string [] targetNames, System.Collections.IDictionary globalProperties, System.Collections.IDictionary targetOutputs, string toolsVersion)

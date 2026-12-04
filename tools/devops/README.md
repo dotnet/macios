@@ -205,6 +205,8 @@ Core variables used across all pipelines:
 - Environment: `xcodeChannel`, `minimumMacOSVersion`
 - Azure DevOps groups: `XamarinCompatLab`, `Xamarin-Secrets`, etc.
 
+`AGENT_USE_NODE20_1` runs Node-based pipeline tasks on the agent's Node.js 20 runner, including older extension tasks that still declare Node.js 16. This applies to PR and CI pipelines importing this template.
+
 For test pipelines, `useACES: true` selects `CIBuildPoolACES` (`AcesShared`) with `CIBuildPoolACESImage` for simulator tests, macOS test builds, and package builds when `buildPackages: true`. Set `useACES: false` to retain the traditional pool and demands.
 
 ### `api-scan.yml`

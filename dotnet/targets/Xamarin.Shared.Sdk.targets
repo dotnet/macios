@@ -1384,6 +1384,11 @@
 
 	<Target Name="_VerifyValidProperties">
 		<MacDevMessage
+			Error="true"
+			ResourceName="E7205"
+			Condition="'$(EnableAssemblyILStripping)' == 'true'"
+			/>
+		<MacDevMessage
 			Warning="true"
 			ResourceName="UseNativeHttpHandlerHasNoEffectOnMacOS"
 			Condition="'$(_PlatformName)' == 'macOS' And '$(UseNativeHttpHandler)' == 'true'"

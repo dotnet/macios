@@ -1839,6 +1839,14 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
         <comment>Shown when an undefined Objective-C class is referenced from inlined-class-gethandle.o.
 {0} - The Objective-C class name. Do not translate Class.GetHandle, InlineClassGetHandle, or the URL.</comment>
     </data>
+    <data name="E7205" xml:space="preserve">
+        <value>EnableAssemblyILStripping=true is not supported because support for assembly IL stripping has been removed.</value>
+        <comment>Shown when EnableAssemblyILStripping is set to true. Do not translate EnableAssemblyILStripping or true.</comment>
+    </data>
+    <data name="E7206" xml:space="preserve">
+        <value>--nostrip:false is not supported because assembly IL stripping has been removed.</value>
+        <comment>Shown when --nostrip:false (or equivalent) is passed in AppBundleExtraOptions. Do not translate --nostrip:false or AppBundleExtraOptions.</comment>
+    </data>
     <data name="UseNativeHttpHandlerHasNoEffectOnMacOS" xml:space="preserve">
         <value>The property 'UseNativeHttpHandler' has no effect on macOS. Pass an NSUrlSessionHandler instance directly to the HttpClient constructor to use the native HTTP handler.</value>
         <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>

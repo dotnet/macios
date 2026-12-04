@@ -4755,8 +4755,13 @@ namespace Xamarin.Tests {
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			var projectPath = Path.Combine (Configuration.SourceRoot, "dotnet", "targets", "Xamarin.Shared.Sdk.targets");
 			var properties = new Dictionary<string, string> ();
-			properties ["_TaskAssemblyName"] = Path.Combine (Configuration.GetSdkRoot (platform), "msbuild", Configuration.DotNetTfm, "Xamarin.MacDev.Tasks.dll");
+			var sdkRoot = Configuration.GetSdkRoot (platform);
+			properties ["_XamarinSdkRootDirectory"] = Path.GetDirectoryName (sdkRoot) ?? throw new InvalidOperationException ($"No parent directory for SDK tools path '{sdkRoot}'.");
+			properties ["_TaskAssemblyName"] = Path.Combine (sdkRoot, "msbuild", Configuration.DotNetTfm, "Xamarin.MacDev.Tasks.dll");
 			properties ["_PlatformName"] = platform.AsString ();
+			properties ["_TargetsDirectory"] = Path.Combine (Configuration.SourceRoot, "msbuild", "Xamarin.Shared") + Path.DirectorySeparatorChar;
+			properties ["OutputType"] = "Library";
+			properties ["TargetFrameworkVersion"] = Configuration.DotNetTfm.Replace ("net", "");
 			properties ["UseNativeHttpHandler"] = useNativeHttpHandler;
 			var rv = DotNet.AssertBuild (projectPath, properties, target: "_VerifyValidProperties");
 			var warnings = BinLog.GetBuildLogWarnings (rv.BinLogPath).ToArray ();
@@ -4764,6 +4769,51 @@ namespace Xamarin.Tests {
 				? ["The property 'UseNativeHttpHandler' has no effect on macOS. Pass an NSUrlSessionHandler instance directly to the HttpClient constructor to use the native HTTP handler."]
 				: [];
 			AssertWarningMessages (warnings, expectedWarnings);
+		}
+
+		[TestCase ("true", "EnableAssemblyILStripping=true is not supported because support for assembly IL stripping has been removed.")]
+		[TestCase ("false", null)]
+		public void AssemblyILStrippingProperties (string propertyValue, string? expectedError)
+		{
+			var platform = ApplePlatform.iOS;
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			var projectPath = Path.Combine (Configuration.SourceRoot, "dotnet", "targets", "Xamarin.Shared.Sdk.targets");
+			var properties = new Dictionary<string, string> ();
+			var sdkRoot = Configuration.GetSdkRoot (platform);
+			properties ["_XamarinSdkRootDirectory"] = Path.GetDirectoryName (sdkRoot) ?? throw new InvalidOperationException ($"No parent directory for SDK tools path '{sdkRoot}'.");
+			properties ["_TaskAssemblyName"] = Path.Combine (sdkRoot, "msbuild", Configuration.DotNetTfm, "Xamarin.MacDev.Tasks.dll");
+			properties ["_PlatformName"] = platform.AsString ();
+			properties ["_TargetsDirectory"] = Path.Combine (Configuration.SourceRoot, "msbuild", "Xamarin.Shared") + Path.DirectorySeparatorChar;
+			properties ["OutputType"] = "Library";
+			properties ["TargetFrameworkVersion"] = Configuration.DotNetTfm.Replace ("net", "");
+			properties ["EnableAssemblyILStripping"] = propertyValue;
+			var result = expectedError is null
+				? DotNet.AssertBuild (projectPath, properties, target: "_VerifyValidProperties")
+				: DotNet.AssertBuildFailure (projectPath, properties, target: "_VerifyValidProperties");
+			AssertErrorMessages (BinLog.GetBuildLogErrors (result.BinLogPath).ToArray (), expectedError is null ? [] : [expectedError]);
+		}
+
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", false, "true", "", "EnableAssemblyILStripping=true is not supported because support for assembly IL stripping has been removed.")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-x64;maccatalyst-arm64", false, "", "--nostrip:false", "--nostrip:false is not supported because assembly IL stripping has been removed.")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", true, "true", "", "EnableAssemblyILStripping=true is not supported because support for assembly IL stripping has been removed.")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", true, "", "-nostrip:0", "--nostrip:false is not supported because assembly IL stripping has been removed.")]
+		public void AssemblyILStrippingAppBuild (ApplePlatform platform, string runtimeIdentifiers, bool publishAot, string propertyValue, string extraArgs, string expectedError)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+			var projectPath = GetProjectPath ("ApiTestApp", platform: platform);
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			if (publishAot)
+				properties ["PublishAot"] = "true";
+			if (!string.IsNullOrEmpty (propertyValue))
+				properties ["EnableAssemblyILStripping"] = propertyValue;
+			if (!string.IsNullOrEmpty (extraArgs))
+				properties ["AppBundleExtraOptions"] = extraArgs;
+
+			var result = publishAot
+				? DotNet.AssertPublishFailure (projectPath, properties)
+				: DotNet.AssertBuildFailure (projectPath, properties);
+			AssertErrorMessages (BinLog.GetBuildLogErrors (result.BinLogPath).ToArray (), expectedError);
 		}
 
 		// macOS doesn't support UseNativeHttpHandler / any of our native http handlers being the default http handler.

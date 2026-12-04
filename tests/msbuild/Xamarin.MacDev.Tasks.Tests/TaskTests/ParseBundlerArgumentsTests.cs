@@ -36,6 +36,45 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (Engine.Logger.ErrorEvents [0].Message, Is.EqualTo ("The --aot option is not supported because Mono AOT compilation has been removed."));
 		}
 
+		[TestCase ("--nostrip", false)]
+		[TestCase ("-nostrip:true", false)]
+		[TestCase ("/nostrip=1", false)]
+		[TestCase ("--nostrip:false", true)]
+		[TestCase ("-nostrip:0", true)]
+		[TestCase ("/nostrip=no", true)]
+		public void LegacyAssemblyILStrippingOption (string option, bool rejected)
+		{
+			var task = CreateTask<CustomParseBundlerArguments> ();
+			task.ExtraArgs = option;
+			ExecuteTask (task, expectedErrorCount: rejected ? 1 : 0);
+			if (rejected)
+				Assert.That (Engine.Logger.ErrorEvents [0].Message, Is.EqualTo ("--nostrip:false is not supported because assembly IL stripping has been removed."));
+		}
+
+		[TestCase ("--custom_bundle_name --nostrip:false", "--nostrip:false")]
+		[TestCase ("--custom_bundle_name=--nostrip:false", "--nostrip:false")]
+		public void BundleNameDoesNotRequestAssemblyILStripping (string option, string expectedName)
+		{
+			var task = CreateTask<CustomParseBundlerArguments> ();
+			task.ExtraArgs = option;
+			ExecuteTask (task);
+			Assert.That (task.CustomBundleName, Is.EqualTo (expectedName));
+		}
+
+		[TestCase ("--marshal-managed-exceptions --nostrip:false")]
+		[TestCase ("--marshal-objectivec-exceptions --nostrip:false")]
+		[TestCase ("--registrar --nostrip:false")]
+		[TestCase ("--setenv --nostrip:false")]
+		[TestCase ("--xml --nostrip:false")]
+		[TestCase ("--gcc_flags --nostrip:false")]
+		[TestCase ("--link_flags --nostrip:false")]
+		public void RequiredValueDoesNotRequestAssemblyILStripping (string option)
+		{
+			var task = CreateTask<CustomParseBundlerArguments> ();
+			task.ExtraArgs = option;
+			ExecuteTask (task);
+		}
+
 		[Test]
 		public void NoSymbolStrip ()
 		{

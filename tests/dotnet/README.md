@@ -20,4 +20,7 @@ location (outside the repo) should work.
 
 ### Easier Analysis
 
-IL stripping is no longer performed by the Apple SDK build targets, so no additional options are needed.
+Assembly IL stripping is no longer performed by the Apple SDK build targets. The
+legacy `--nostrip` option and `EnableAssemblyILStripping=false` are harmless;
+`--nostrip:false` and `EnableAssemblyILStripping=true` are unsupported. Native
+symbol stripping and IL trimming are separate operations.

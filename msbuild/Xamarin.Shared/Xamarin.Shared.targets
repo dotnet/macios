@@ -252,7 +252,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	</PropertyGroup>
 	<Target Name="_ValidateNotPackingApp">
 		<MacDevMessage
-			Condition="'$(OutputType)' == 'Exe' Or '$(IsAppExtension)' == 'true'"
+			Condition="'$(_CanOutputAppBundle)' == 'true'"
 			Error="true"
 			ErrorCode="7204"
 			ResourceName="E7204"

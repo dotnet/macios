@@ -44,6 +44,8 @@ namespace Xamarin.MacDev.Tasks {
 		[Required]
 		public string OutputPath { get; set; } = string.Empty;
 
+		public bool ValidateOnly { get; set; }
+
 		#endregion
 
 		#region Outputs
@@ -260,10 +262,49 @@ namespace Xamarin.MacDev.Tasks {
 			}
 		}
 
+		bool AssetDirectoryExists (string value)
+			=> !string.IsNullOrEmpty (value) && Directory.Exists (Path.Combine (ProjectDir, value.Replace ('\\', '/')));
+
+		void ValidateAssetDirectory (string value, string key)
+		{
+			if (string.IsNullOrEmpty (value))
+				return;
+
+			var directory = Path.GetFullPath (Path.Combine (ProjectDir, value.Replace ('\\', '/')));
+			var prefix = directory.TrimEnd (Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+			foreach (var asset in ImageAssets) {
+				if (string.IsNullOrEmpty (asset.GetMetadata ("Link")) && string.IsNullOrEmpty (asset.GetMetadata ("LocalMSBuildProjectFullPath")))
+					continue;
+
+				var path = Path.GetFullPath (Path.Combine (ProjectDir, BundleResource.GetVirtualProjectPath (this, asset)));
+				if (path.StartsWith (prefix, StringComparison.Ordinal) && File.Exists (asset.GetMetadata ("FullPath")))
+					return;
+			}
+
+			Log.LogWarning (7239, null, MSBStrings.W7239, key, value);
+		}
+
 		public override bool Execute ()
 		{
+			if (ValidateOnly) {
+				// Empty directories aren't copied to the build server.
+				if (AssetDirectoryExists (XSAppIconAssets))
+					XSAppIconAssets = "";
+				if (AssetDirectoryExists (XSLaunchImageAssets))
+					XSLaunchImageAssets = "";
+				if (string.IsNullOrEmpty (XSAppIconAssets) && string.IsNullOrEmpty (XSLaunchImageAssets))
+					return !Log.HasLoggedErrors;
+				ImageAssets = ImageAssets.Where (v => File.Exists (v.GetMetadata ("FullPath"))).ToArray ();
+			}
+
 			if (ShouldExecuteRemotely ())
 				return ExecuteRemotely ();
+
+			if (ValidateOnly) {
+				ValidateAssetDirectory (XSAppIconAssets, "XSAppIconAssets");
+				ValidateAssetDirectory (XSLaunchImageAssets, "XSLaunchImageAssets");
+				return !Log.HasLoggedErrors;
+			}
 
 			var intermediate = Path.Combine (IntermediateOutputPath, ToolName);
 			var intermediateBundleDir = Path.Combine (intermediate, "bundle");

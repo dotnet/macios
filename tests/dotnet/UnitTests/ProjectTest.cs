@@ -571,10 +571,13 @@ namespace Xamarin.Tests {
 			Assert.That (substitutionsPath, Does.Exist, "Preparation must regenerate missing substitutions");
 		}
 
-		[TestCase (ApplePlatform.iOS, "ios-arm64")]
-		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
-		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64")]
-		public void NativeAotBundleResources (ApplePlatform platform, string runtimeIdentifiers)
+		[TestCase (ApplePlatform.iOS, "ios-arm64", false)]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", null)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", false)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", null)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64", false)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64", null)]
+		public void NativeAotBundleResources (ApplePlatform platform, string runtimeIdentifiers, bool? bundleOriginalResources)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
@@ -589,10 +592,12 @@ namespace Xamarin.Tests {
 			properties ["Configuration"] = "Release";
 			properties ["PublishAot"] = "true";
 			properties ["_IsPublishing"] = "true";
-			properties ["BundleOriginalResources"] = "false";
+			if (bundleOriginalResources.HasValue)
+				properties ["BundleOriginalResources"] = bundleOriginalResources.Value ? "true" : "false";
 			properties ["IncludeNativeAotResourceControl"] = "true";
 			DotNet.AssertBuild (projectPath, properties);
 
+			var usesOriginalResources = bundleOriginalResources ?? Version.Parse (Configuration.DotNetTfm.Replace ("net", "")).Major >= 10;
 			var resourcePrefix = platform == ApplePlatform.MacOSX ? "__xammac_" : "__monotouch_";
 			var libraryAssemblyPath = Path.Combine (GetBinDir (libraryProjectPath, platform, "", "Release"), "LibraryWithResources.dll");
 			using var libraryAssembly = AssemblyDefinition.ReadAssembly (libraryAssemblyPath);
@@ -601,6 +606,10 @@ namespace Xamarin.Tests {
 				.ToArray ();
 			Assert.That (bundleResources, Is.Not.Empty, "Embedded bundle resources");
 			var bundleResourceNames = bundleResources.Select (v => v.Name).ToArray ();
+			if (usesOriginalResources) {
+				Assert.That (bundleResourceNames, Has.Some.StartsWith ($"{resourcePrefix}item_ImageAsset_"), "Original library image assets");
+				Assert.That (bundleResourceNames, Has.Some.StartsWith ($"{resourcePrefix}item_InterfaceDefinition_"), "Original library storyboard");
+			}
 
 			var objDir = GetObjDir (projectPath, platform, runtimeIdentifiers, "Release");
 			var resourceRuntimeIdentifiers = runtimeIdentifiers.Split (';');
@@ -608,7 +617,7 @@ namespace Xamarin.Tests {
 
 			var resourcesDirectory = GetResourcesDirectory (platform, appPath);
 			var assetsCar = Path.Combine (resourcesDirectory, "Assets.car");
-			Assert.That (AssetsTest.FindImageAssetNames (assetsCar, AssetsTest.GetFullSdkVersion (platform, runtimeIdentifiers)), Does.Contain ("AppImage"), "App-owned image asset");
+			AssertBundledResources ();
 
 			var imagePath = Path.Combine (resourcesDirectory, "library-image.png");
 			Assert.That (imagePath, Does.Exist, "The library resource must be extracted into the app bundle");
@@ -625,10 +634,22 @@ namespace Xamarin.Tests {
 			AssertTargetExecuted (BinLog.GetAllTargets (result.BinLogPath), "_ExecutePrepareAssemblies", "Regenerated extraction cache");
 			Assert.That (unpackedResourcesCache, Does.Exist, "The extracted resource cache must be preserved");
 			AssertResourceExclusions ();
+			AssertBundledResources ();
 
 			result = DotNet.AssertBuild (projectPath, properties);
 			AssertTargetNotExecuted (BinLog.GetAllTargets (result.BinLogPath), "_ExecutePrepareAssemblies", "Incremental preparation after cache regeneration");
 			Assert.That (unpackedResourcesCache, Does.Exist, "IncrementalClean must preserve the extracted resource cache");
+			AssertResourceExclusions ();
+			AssertBundledResources ();
+
+			void AssertBundledResources ()
+			{
+				var imageAssets = AssetsTest.FindImageAssetNames (assetsCar, AssetsTest.GetFullSdkVersion (platform, runtimeIdentifiers));
+				Assert.That (imageAssets, Does.Contain ("AppImage"), "App-owned image asset");
+				if (usesOriginalResources)
+					Assert.That (imageAssets, Does.Contain ("Image"), "Library image asset");
+				Assert.That (Path.Combine (resourcesDirectory, "Main.storyboardc", "Info.plist"), Does.Exist, "Compiled library storyboard");
+			}
 
 			void AssertResourceExclusions ()
 			{

@@ -410,5 +410,44 @@ namespace MonoTouchFixtures.AVFoundation {
 		}
 
 		#endregion
+
+		[TestCase (false)]
+		[TestCase (true)]
+		public void AVMutableComposition_LoadTracksWithMediaType_Enum (bool useTaskHelper)
+		{
+			TestRuntime.AssertXcodeVersion (13, 0);
+
+			using var url = NSUrl.FromFilename (VideoPath);
+			using var asset = AVAsset.FromUrl (url);
+			using var composition = AVMutableComposition.Create ();
+			using var compositionTrack = composition.AddMutableTrack (AVMediaTypes.Video, 0)
+				?? throw new AssertionException ("Could not add a video track to the composition.");
+			var sourceTracks = asset.GetTracks (AVMediaTypes.Video);
+			Assert.That (sourceTracks, Is.Not.Empty, "Source video tracks");
+			Assert.That (compositionTrack.InsertTimeRange (new CMTimeRange { Start = CMTime.Zero, Duration = asset.Duration },
+				sourceTracks [0], CMTime.Zero, out var insertError), Is.True, "Insert source video");
+			using var insertionError = insertError;
+			Assert.That (insertError, Is.Null, "Insertion error");
+
+			Task<NSArray<AVMutableCompositionTrack>> task;
+			if (useTaskHelper) {
+				task = AVMutableComposition_AVMutableCompositionTrackInspection.LoadTracksWithMediaTypeAsync (composition, AVMediaTypes.Video);
+			} else {
+				var tcs = new TaskCompletionSource<NSArray<AVMutableCompositionTrack>> ();
+				AVMutableComposition_AVMutableCompositionTrackInspection.LoadTracksWithMediaType (composition, AVMediaTypes.Video, (tracks, error) => {
+					if (error is not null)
+						tcs.TrySetException (new NSErrorException (error));
+					else
+						tcs.TrySetResult (tracks);
+				});
+				task = tcs.Task;
+			}
+
+			Assert.That (task.Wait (TimeSpan.FromSeconds (10)), Is.True, "Timed out loading mutable tracks");
+			using var result = task.Result;
+			Assert.That (result.Count, Is.EqualTo ((nuint) 1), "Mutable track count");
+			Assert.That (result [0], Is.InstanceOf<AVMutableCompositionTrack> (), "Mutable track type");
+			Assert.That (result [0].TrackID, Is.EqualTo (compositionTrack.TrackID), "Mutable track identifier");
+		}
 	}
 }

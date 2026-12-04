@@ -3548,6 +3548,18 @@ or bundled correctly. Rename the directory and update the native reference.
 For frameworks inside an archive or binding resource package, correct the
 framework name in the package as well.
 
+<a name="MT7207"></a>
+
+### MT7207: Creating a NuGet package (for instance with 'dotnet pack') is not supported for app or app extension projects.
+
+Creating a NuGet package from an app project or an app extension project isn't
+supported. Only library projects (including binding projects) can be packed.
+
+If you need this feature, please [file an issue](https://github.com/dotnet/macios/issues/new/choose)
+describing your use case, and we'll consider implementing support for it.
+
+*MSBuild target: _ValidateNotPackingApp*
+
 ## MT8xxx: Runtime error messages
 
 <!--

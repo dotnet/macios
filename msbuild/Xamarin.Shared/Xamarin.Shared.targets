@@ -240,6 +240,26 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	</Target>
 
 	<!--
+		Creating a NuGet package from an app or app extension project isn't supported.
+
+		This target is added to TargetsForTfmSpecificContentInPackage so that it runs for every target framework,
+		both when the project has a single target framework and when it has multiple target frameworks.
+
+		Ref: https://github.com/dotnet/macios/issues/27625
+	-->
+	<PropertyGroup>
+		<TargetsForTfmSpecificContentInPackage>_ValidateNotPackingApp;$(TargetsForTfmSpecificContentInPackage)</TargetsForTfmSpecificContentInPackage>
+	</PropertyGroup>
+	<Target Name="_ValidateNotPackingApp">
+		<MacDevMessage
+			Condition="'$(_CanOutputAppBundle)' == 'true'"
+			Error="true"
+			ErrorCode="7207"
+			ResourceName="E7207"
+			/>
+	</Target>
+
+	<!--
 		Add any binding resource packages to the nupkg
 
 		Ref: https://github.com/dotnet/sdk/issues/14042#issuecomment-716868311

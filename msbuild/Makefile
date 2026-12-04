@@ -28,8 +28,8 @@ MSBUILD_DIRECTORIES          =
 
 ALL_SOURCES:= \
 	$(shell git ls-files | sed 's/ /\\ /g') \
-	$(wildcard $(XAMARIN_MACDEV_PATH)/Xamarin.MacDev/*.cs) \
-	$(wildcard $(XAMARIN_MACDEV_PATH)/Xamarin.MacDev/*.csproj) \
+	$(TOP)/Directory.Build.props \
+	$(TOP)/eng/Version.Details.props \
 	Versions.g.cs \
 	$(wildcard $(TOP)/tools/common/*.cs) \
 
@@ -178,7 +178,7 @@ ifneq ($(strip $(MESSAGING_REMOTE_REPO)),)
 	$(Q) touch obj/messaging-remote-repo
 	$(Q) MESSAGING_REMOTE_REPO="$(MESSAGING_REMOTE_REPO)" DOTNET="$(DOTNET)" MAKE="$(MAKE)" ./stage-local-messaging-remote.sh --build
 else
-	$(Q) $(DOTNET) build "/bl:$@.binlog" $(XBUILD_VERBOSITY) /p:NuGetPackageRoot=$(abspath $(TOP)/packages)/
+	$(Q) $(DOTNET) build "/bl:$@.binlog" $(XBUILD_VERBOSITY)
 	$(Q) rm -f obj/messaging-remote-repo
 endif
 	$(Q) touch $@
@@ -204,7 +204,6 @@ test run-test run-tests tests run-tests-msbuild:
 
 clean-local::
 	git clean -xfdq
-	cd $(XAMARIN_MACDEV_PATH) && git clean -xfdq
 
 Versions.g.cs: Makefile $(TOP)/Make.config.inc
 	$(Q) printf "internal static class VersionConstants {\\n" > $@.tmp

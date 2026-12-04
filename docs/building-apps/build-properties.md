@@ -15,9 +15,8 @@ an MSBuild PropertyGroup.
 > Runtime-specific Mono properties on this page apply to supported builds targeting
 > .NET 10 or earlier that use the Mono runtime. Starting with .NET 11, CoreCLR
 > is the default runtime for iOS, tvOS, and Mac Catalyst (NativeAOT remains a
-> separate option). Setting `UseMonoRuntime=true` on those platforms produces
-> `NETSDK1242`. On macOS, setting `UseMonoRuntime=true` instead produces the
-> existing `Only CoreCLR is supported on macOS` workload error.
+> separate option). Setting `UseMonoRuntime=true` is unsupported on all four
+> platforms. On iOS, tvOS, and Mac Catalyst, the .NET SDK reports `NETSDK1242`.
 
 ## AltoolPath
 
@@ -257,6 +256,20 @@ faster.
 
 If this value is not specified, the checks are kept in debug builds and removed
 in release builds.
+
+## ClangMaxDegreeOfParallelism
+
+The maximum number of `clang` processes to run in parallel per task. The default
+is half the number of processors, with a minimum of one. Set this to `-1` to
+remove the limit.
+
+## ClangPath
+
+The full path to the `clang` tool used to compile native code. The default
+behavior is to use `xcrun clang`.
+
+Clean the build when changing this property so that all affected object files
+are rebuilt.
 
 ## CodesignAllocate
 
@@ -611,8 +624,8 @@ needed, making the app smaller).
 
 Set this property to `true` or `false` to override the computed default.
 
-Removing the dynamic registrar requires a static registrar (`Registrar=static` or
-`Registrar=managed-static`) and trimming, so setting this property has no effect (and the
+Removing the dynamic registrar requires a static registrar (`Registrar=static`,
+`Registrar=managed-static`, or `Registrar=trimmable-static`; see [Registrar](#registrar)) and trimming, so setting this property has no effect (and the
 build warns) when those conditions aren't met.
 
 ## TrimExportAttributes
@@ -622,7 +635,7 @@ and `Foundation.OutletAttribute` instances are removed during trimming.
 
 If this property is not specified, the build automatically removes these
 attributes when assembly preparation and post-processing are enabled, the
-trimmable static registrar is selected, dynamic registration is not required,
+trimmable static registrar ([Registrar](#registrar)=`trimmable-static`) is selected, dynamic registration is not required,
 and no runtime fallback needs the attributes.
 
 Set this property to `false` to preserve the attributes. Set it to `true` to
@@ -820,7 +833,7 @@ Reload). This will disable a few minor optimizations, but will otherwies not
 affect anything.
 
 The default value is `true` for non-NativeAOT debug builds that don't use the
-managed static registrar, and `false` otherwise (the managed static registrar
+managed static registrar ([Registrar](#registrar)=`managed-static`), and `false` otherwise (the managed static registrar
 modifies user assemblies, which is incompatible with Hot Reload).
 
 ## IBToolExtraArgs
@@ -930,6 +943,20 @@ Custom behavior for specific symbols can be set using the [ReferenceNativeSymbol
 Specifies the minimum iOS version the app can run on.
 
 Applicable to iOS; setting this value will set [SupportedOSPlatformVersion](#supportedosplatformversion) for iOS projects (only).
+
+## InstallNameToolMaxDegreeOfParallelism
+
+The maximum number of `install_name_tool` processes to run in parallel per task.
+The default is half the number of processors, with a minimum of one. Set this to
+`-1` to remove the limit.
+
+## InstallNameToolPath
+
+The full path to the `install_name_tool` tool used to update native library
+install names and references. The default is to use `xcrun install_name_tool`.
+
+Clean the build when changing this property so that all affected libraries are
+updated.
 
 ## IosWorkloadManifestVersion
 
@@ -1556,6 +1583,78 @@ Note: the version number may contain more than 2 components ("26.6.1" for instan
 
 See [ReferenceNativeSymbol](build-items.md#referencenativesymbol)
 
+## Registrar
+
+Selects the registrar used to map managed types and methods to Objective-C and
+vice versa.
+
+Valid values:
+
+* `dynamic`: Registers managed types and methods with the Objective-C runtime at
+  runtime using reflection. Fastest at build time, but slowest at runtime and
+  adds a significant startup delay while everything is registered.
+* `partial-static`: Uses pre-generated static registration code for the platform
+  assembly (`Microsoft.<Platform>.dll`) and registers all other assemblies at
+  runtime using the dynamic registrar. Almost as fast as `dynamic` at build
+  time, and has almost no startup delay. Requires that the platform assembly is
+  not trimmed (for example when [TrimMode](#trimmode)=`copy`) and that
+  [MarshalManagedExceptionMode](#marshalmanagedexceptionmode) is `default` (or
+  unset).
+* `static`: Generates Objective-C registration code at build time for all
+  assemblies, using native marshalling trampolines. Not supported with
+  NativeAOT, and not supported in .NET 12+.
+* `managed-static`: Generates Objective-C registration code at build time, using
+  managed `[UnmanagedCallersOnly]` marshalling trampolines and per-assembly type
+  lookup tables. Modifies user assemblies, so it can't be used with Hot Reload
+  or `dotnet watch`. Not supported in .NET 12+.
+* `trimmable-static`: A variation of `managed-static` that uses trimmer-friendly
+  `TypeMap` attributes for type mapping instead of per-assembly lookup tables,
+  allowing the trimmer to remove unused Objective-C types and methods more
+  effectively. Slowest at build time, but has no startup delay. A number of
+  other optimizations are also only possible when using the `trimmable-static`
+  registrar.
+
+Leave this property unset to use the default registrar for the current build
+configuration.
+
+When using NativeAOT (`PublishAot=true`), only `managed-static` (in .NET 11 and
+earlier) and `trimmable-static` are supported.
+
+If this property is not set, the default value is selected as follows:
+
+* .NET 12+:
+  * `partial-static` for debug builds when no assemblies are trimmed and
+    [MarshalManagedExceptionMode](#marshalmanagedexceptionmode) is `default` (or
+    unset).
+  * `trimmable-static` otherwise (including release builds and NativeAOT builds).
+* .NET 11:
+  * `trimmable-static` when using NativeAOT (`PublishAot=true`).
+  * For CoreCLR builds (`UseMonoRuntime` is not `true`): `partial-static` for
+    simulator builds when no assemblies are trimmed and
+    [MarshalManagedExceptionMode](#marshalmanagedexceptionmode) is `default` (or
+    unset); `trimmable-static` otherwise.
+* .NET 10 and earlier (or when `UseMonoRuntime=true`):
+  * `managed-static` for NativeAOT builds, iOS and tvOS device builds, and
+    macOS and Mac Catalyst release builds.
+  * `partial-static` when no assemblies are trimmed and
+    [MarshalManagedExceptionMode](#marshalmanagedexceptionmode) is `default` (or
+    unset).
+  * `dynamic` otherwise.
+
+Example:
+
+```xml
+<PropertyGroup>
+  <Registrar>trimmable-static</Registrar>
+</PropertyGroup>
+```
+
+See also:
+
+* [DynamicRegistrationSupported](#dynamicregistrationsupported)
+* [HotReloadCompatibleBuild](#hotreloadcompatiblebuild)
+* [TrimExportAttributes](#trimexportattributes)
+
 ## RemoteBasePath
 
 The base directory on the Mac used for remote builds. Pass the same value to
@@ -1793,6 +1892,12 @@ Example:
 $ dotnet run -p:WaitForExit=true
 ```
 
+## SceneKitMaxDegreeOfParallelism
+
+The maximum number of `copySceneKitAssets` processes to run in parallel per task.
+The default is half the number of processors, with a minimum of one. Set this to
+`-1` to remove the limit.
+
 ## SaveSigningToFiles
 
 Set to `true` to let [`ConfigureSigning`](build-targets.md#configuresigning) save the signing identity
@@ -1974,12 +2079,10 @@ The valid options are:
 See [TrimMode](/dotnet/core/deploying/trimming/trimming-options) for a bit more information about the `TrimMode` property.
 
 > [!NOTE]
-> For technical reasons, the trimmer must run for all iOS, tvOS, macOS
-> and Mac Catalyst projects, even if no assemblies are to be trimmed. For this
-> reason, it's not valid to disable trimming by setting
+> Don't set
 > [PublishTrimmed](/dotnet/core/deploying/trimming/trimming-options?#enable-trimming)
-> to `false` - to disable trimming, set `TrimMode=copy` instead (a build error
-> will be raised if `PublishTrimmed` is set to `false`).
+> to any value; the build reports an error if it's set. To disable trimming,
+> set `TrimMode=copy` instead.
 
 > [!NOTE]
 > Due to [a known issue](https://github.com/dotnet/runtime/issues/108269), setting `PublishTrimmed`
@@ -2002,7 +2105,13 @@ Going forward, the `MtouchLink` and `LinkMode` properties will be deprecated, pl
 
 The default trim mode depends on numerous factors, and may also change in the future.
 
-The current (as of .NET 9) default values are:
+All platforms default to `copy` for debug builds and
+`partial` otherwise. A build is a debug build when [MmpDebug](#mmpdebug) is
+`true` on macOS, or [MtouchDebug](#mtouchdebug) is `true` on other platforms.
+If that property isn't set, builds using the `Debug` configuration are debug
+builds.
+
+In .NET 11 (and earlier), the default values were:
 
 * iOS and tvOS: `partial` when building for device, `copy` when building for the simulator.
 * macOS: always `copy`.

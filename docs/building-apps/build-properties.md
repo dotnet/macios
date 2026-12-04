@@ -130,6 +130,15 @@ If an Xcode archive should be created at the end of the build.
 
 Created archives are exposed in the [ApplicationArtifact](build-items.md#applicationartifact) item group.
 
+## AssemblyName
+
+The name of the output assembly, without its file extension.
+
+`AssemblyName` can't contain single quotes (`'`). To use a single quote in the
+app's display name, set `CFBundleDisplayName` directly in `Info.plist`. On macOS
+and Mac Catalyst with .NET 10 or later, keep [ApplicationTitle](#applicationtitle)
+free of single quotes too, because it also sets the app bundle name.
+
 ## BGenEmitDebugInformation
 
 Whether the `bgen` tool (the binding generator) should emit debug information or not.

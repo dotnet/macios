@@ -65,6 +65,9 @@ namespace Xamarin.MacDev.Tasks {
 			// Make sure AppBundleDir has a trailing slash
 			var appBundlePath = PathUtils.EnsureTrailingSlash (Path.GetFullPath (AppBundleDir)!);
 			var appBundleStampPath = Path.Combine (CodesignStampPath, Path.GetFileName (appBundlePath.TrimEnd (Path.DirectorySeparatorChar)));
+			var bundlePaths = CodesignBundle
+				.Select (v => PathUtils.ResolveSymbolicLinks (Path.GetFullPath (Path.Combine (appBundlePath, "..", v.ItemSpec))))
+				.ToArray ();
 
 			// Add the app bundles themselves
 			foreach (var bundle in CodesignBundle) {
@@ -113,8 +116,14 @@ namespace Xamarin.MacDev.Tasks {
 			//  - *.xpc directories
 			foreach (var bundle in CodesignBundle) {
 				var bundlePath = Path.Combine (Path.GetDirectoryName (Path.GetDirectoryName (appBundlePath)!)!, bundle.ItemSpec);
+				var canonicalBundlePath = PathUtils.ResolveSymbolicLinks (Path.GetFullPath (bundlePath));
+				var nestedBundlePaths = bundlePaths.Where (v => v.StartsWith (PathUtils.EnsureTrailingSlash (canonicalBundlePath), StringComparison.OrdinalIgnoreCase)).ToArray ();
 				var filesToSign = FindFilesToSign (bundlePath);
+				ValidateHardenedRuntime (bundle, bundlePath, filesToSign);
 				foreach (var lib in filesToSign) {
+					// Explicit nested bundles provide their own signing metadata, including for their libraries.
+					if (nestedBundlePaths.Any (v => string.Equals (v, lib, StringComparison.OrdinalIgnoreCase) || lib.StartsWith (PathUtils.EnsureTrailingSlash (v), StringComparison.OrdinalIgnoreCase)))
+						continue;
 					if (Array.Find (CodesignItems, (v) => string.Equals (v.ItemSpec, lib, StringComparison.OrdinalIgnoreCase)) is not null)
 						continue;
 					var pathInBundle = lib.Substring (appBundlePath.Length);
@@ -183,9 +192,61 @@ namespace Xamarin.MacDev.Tasks {
 				}
 			}
 
+			foreach (var item in output) {
+				if (!item.ItemSpec.EndsWith (".xpc", StringComparison.OrdinalIgnoreCase))
+					continue;
+				var path = PathUtils.ResolveSymbolicLinks (Path.GetFullPath (item.ItemSpec));
+				if (!bundlePaths.Contains (path, StringComparer.OrdinalIgnoreCase))
+					ValidateHardenedRuntime (item, path, FindFilesToSign (path));
+			}
+
 			OutputCodesignItems = output.ToArray ();
 
 			return !Log.HasLoggedErrors;
+		}
+
+		void ValidateHardenedRuntime (ITaskItem bundle, string bundlePath, IEnumerable<string> filesToSign)
+		{
+			if (Platform != ApplePlatform.MacOSX && Platform != ApplePlatform.MacCatalyst)
+				return;
+			if (!string.Equals (bundle.GetMetadata ("CodesignUseHardenedRuntime"), "true", StringComparison.OrdinalIgnoreCase) || bundle.GetMetadata ("CodesignSigningKey") != "-")
+				return;
+
+			bundlePath = PathUtils.ResolveSymbolicLinks (Path.GetFullPath (bundlePath));
+			var library = filesToSign.FirstOrDefault (v =>
+				(v.EndsWith (".dylib", StringComparison.OrdinalIgnoreCase) || v.EndsWith (".framework", StringComparison.OrdinalIgnoreCase)) &&
+				IsInBundle (v, bundlePath));
+			if (library is null)
+				return;
+
+			var entitlementsPath = ResolvePath (bundle, bundle.GetMetadata ("CodesignEntitlements"));
+			if (!string.IsNullOrEmpty (entitlementsPath)) {
+				PDictionary entitlements;
+				try {
+					entitlements = PDictionary.OpenFile (entitlementsPath);
+				} catch (Exception ex) {
+					Log.LogError (MSBStrings.E0113, entitlementsPath, ex.Message); // Error loading Entitlements.plist template '{0}': {1}
+					return;
+				}
+				if (entitlements.TryGetValue ("com.apple.security.cs.disable-library-validation", out PBoolean? disabled) && disabled.Value)
+					return;
+			}
+
+			Log.LogError (MSBStrings.E7239, bundle.ItemSpec, library); // The bundle '{0}' enables the hardened runtime with ad-hoc signing and contains bundled native code ('{1}'). Hardened-runtime library validation requires the app and bundled native code to have the same certificate-derived Team ID, which ad-hoc signatures do not provide. Set 'CodesignKey' to a valid Apple signing identity.
+		}
+
+		static bool IsInBundle (string path, string bundlePath)
+		{
+			for (var directory = Path.GetDirectoryName (path); directory is not null; directory = Path.GetDirectoryName (directory)) {
+				if (string.Equals (directory, bundlePath, StringComparison.OrdinalIgnoreCase))
+					return true;
+				// Nested executable bundles have their own library validation settings.
+				if (directory.EndsWith (".app", StringComparison.OrdinalIgnoreCase) ||
+					directory.EndsWith (".appex", StringComparison.OrdinalIgnoreCase) ||
+					directory.EndsWith (".xpc", StringComparison.OrdinalIgnoreCase))
+					return false;
+			}
+			return false;
 		}
 
 		string CodeSignatureRelativePath {

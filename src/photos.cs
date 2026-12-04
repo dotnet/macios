@@ -2156,12 +2156,17 @@ namespace Photos {
 		void Cancel ();
 	}
 
+	/// <summary>Enumerates the states of an asset resource upload job.</summary>
 	[NoTV, Mac (27, 0), iOS (26, 1), MacCatalyst (27, 0)]
 	[Native]
 	public enum PHAssetResourceUploadJobState : long {
+		/// <summary>The job is registered.</summary>
 		Registered = 1,
+		/// <summary>The job is waiting to start.</summary>
 		Pending = 2,
+		/// <summary>The job failed.</summary>
 		Failed = 3,
+		/// <summary>The job completed successfully.</summary>
 		Succeeded = 4,
 		/// <summary>The upload job has been cancelled.</summary>
 		[Mac (27, 0), iOS (26, 4), MacCatalyst (27, 0)]

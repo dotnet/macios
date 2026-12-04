@@ -223,11 +223,14 @@ namespace Xamarin.Tests {
 			Assert.That (File.ReadAllText (registrarItemsPath), Does.Not.Contain ("<_RegistrarFile Include="), "_RegistrarFile.items");
 		}
 
-		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly")]
-		[TestCase (ApplePlatform.iOS, "ios-arm64", "Full")]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "SdkOnly")]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "Full")]
-		public void PartialStaticWithTrimming (ApplePlatform platform, string runtimeIdentifier, string linkMode)
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly", "partial-static")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "Full", "partial-static")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "SdkOnly", "partial-static")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "Full", "partial-static")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly", "partial")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly", "PARTIALSTATIC")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly", "partial-static=trace")]
+		public void PartialStaticWithTrimming (ApplePlatform platform, string runtimeIdentifier, string linkMode, string registrar)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
@@ -237,7 +240,7 @@ namespace Xamarin.Tests {
 
 			var properties = GetDefaultProperties (runtimeIdentifier);
 			properties ["UseMonoRuntime"] = "false";
-			properties ["Registrar"] = "partial-static";
+			properties ["Registrar"] = registrar;
 			properties ["MtouchLink"] = linkMode;
 			if (platform == ApplePlatform.iOS)
 				properties ["EnableCodeSigning"] = "false";

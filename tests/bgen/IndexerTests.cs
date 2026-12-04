@@ -72,6 +72,11 @@ namespace GeneratorTests {
 			Assert.That (source, Does.Contain ("NSObject this [string? key, long index]"), "Write-only non-nullable value with nullable key");
 			Assert.That (source, Does.Contain ("throw new NotImplementedException (\"Read-only indexer\")"), "NotImplemented setter");
 			Assert.That (source, Does.Contain ("Gets or sets the value at the specified index."), "Indexer documentation");
+
+			var contextSource = File.ReadAllText (Path.Combine (bgen.TmpDirectory, "IndexerTests", "NullableContextIndexers.g.cs"));
+			Assert.That (contextSource, Does.Contain ("this [string? key]"), "Context-derived nullable key");
+			Assert.That (contextSource, Does.Contain ("this [string?[]? keys]"), "Context-derived nullable array and elements");
+			Assert.That (contextSource, Does.Contain ("this [string? key, string requiredKey]"), "Explicit non-nullable key overrides context");
 		}
 
 		[TestCase (Profile.iOS)]

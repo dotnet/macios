@@ -2995,7 +2995,7 @@ public partial class Generator : IMemberGatherer {
 				// trampoline's CreateNullableBlock signature.
 				byte []? nullabilityBytes = null;
 				if (isManagedIndexer) {
-					nullabilityBytes = AttributeManager.GetNullabilityBytes (pi);
+					nullabilityBytes = AttributeManager.GetNullabilityBytes (pi, includeContext: true);
 				} else if (parType.IsSubclassOf (TypeCache.System_Delegate)) {
 					var invokeMethod = parType.GetMethod ("Invoke");
 					if (invokeMethod is not null && invokeMethod.ReturnType == TypeCache.System_Void) {
@@ -3005,7 +3005,7 @@ public partial class Generator : IMemberGatherer {
 				sb.Append (TypeManager.FormatType (declaringType, parType, nullabilityBytes));
 				// some `IntPtr` are decorated with `[NullAttribute]`
 				if (!parType.IsValueType) {
-					if (AttributeManager.IsNullable (pi)) {
+					if (AttributeManager.IsNullable (pi) || (isManagedIndexer && nullabilityBytes is { Length: > 0 } && nullabilityBytes [0] == 2)) {
 						sb.Append ('?');
 					} else if (mi is MethodInfo minfo && pi.Position == minfo.GetParameters ().Length - 1) {
 						// only need to check for setter, since we wouldn't get here for a getter.

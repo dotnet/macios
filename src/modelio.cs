@@ -929,11 +929,13 @@ namespace ModelIO {
 	}
 
 	/// <summary>Defines how a surface should appear when rendered.</summary>
+	/// <remarks>Enumeration returns the material's <see cref="MDLMaterialProperty" /> objects.</remarks>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/ModelIO/Reference/MDLMaterial_Class/index.html">Apple documentation for <c>MDLMaterial</c></related>
 	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
-	interface MDLMaterial : MDLNamed, INSFastEnumeration {
+	[NSFastEnumeration (typeof (MDLMaterialProperty))]
+	interface MDLMaterial : MDLNamed {
 		/// <param name="name">To be added.</param>
 		/// <param name="scatteringFunction">To be added.</param>
 		/// <summary>Creates a new named material with the specified scattering function.</summary>
@@ -2238,7 +2240,8 @@ namespace ModelIO {
 		MDLObject FromNode (SCNNode node, [NullAllowed] IMDLMeshBufferAllocator bufferAllocator);
 	}
 
-	/// <summary>A default implementation of the abstract <see cref="ModelIO.IMDLObjectContainerComponent" /> class.</summary>
+	/// <summary>A default implementation of the <see cref="IMDLObjectContainerComponent" /> protocol.</summary>
+	/// <remarks>Enumeration returns the <see cref="MDLObject" /> objects in this container.</remarks>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/ModelIO/Reference/MDLObjectContainer_Class/index.html">Apple documentation for <c>MDLObjectContainer</c></related>
 	[MacCatalyst (13, 1)]
@@ -2248,9 +2251,12 @@ namespace ModelIO {
 
 	interface IMDLObjectContainerComponent { }
 
+	/// <summary>A protocol for a collection of Model I/O objects.</summary>
+	/// <remarks>Enumeration returns the <see cref="MDLObject" /> objects in the collection.</remarks>
 	[MacCatalyst (13, 1)]
 	[Protocol]
-	interface MDLObjectContainerComponent : MDLComponent, INSFastEnumeration {
+	[NSFastEnumeration (typeof (MDLObject))]
+	interface MDLObjectContainerComponent : MDLComponent {
 		/// <param name="object">To be added.</param>
 		/// <summary>Adds <paramref name="object" /> to the list of objects that are contained by this IMDLObjectContainerComponent.</summary>
 		/// <remarks>To be added.</remarks>

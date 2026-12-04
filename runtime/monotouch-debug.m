@@ -207,6 +207,7 @@ xamarin_track_finished_launching ()
 static char *captured_debug_mode = NULL;
 static char *captured_debug_port = NULL;
 static char *captured_debug_hosts = NULL;
+static char *captured_debug_connection_timeout = NULL;
 
 void xamarin_capture_debugging_settings ()
 {
@@ -233,6 +234,12 @@ void xamarin_capture_debugging_settings ()
 	if (evar != NULL) {
 		captured_debug_hosts = evar;
 		unsetenv ("__XAMARIN_DEBUG_HOSTS__");
+	}
+
+	evar = xamarin_copy_environment_variable ("__XAMARIN_DEBUG_CONNECTION_TIMEOUT__");
+	if (evar != NULL) {
+		captured_debug_connection_timeout = evar;
+		unsetenv ("__XAMARIN_DEBUG_CONNECTION_TIMEOUT__");
 	}
 
 	unsetenv ("__XAMARIN_DEBUG_CONNECT_TIMEOUT__");
@@ -288,6 +295,8 @@ void monotouch_configure_debugging ()
 		captured_debug_port = NULL;
 		free (captured_debug_hosts);
 		captured_debug_hosts = NULL;
+		free (captured_debug_connection_timeout);
+		captured_debug_connection_timeout = NULL;
 		return;
 	}
  
@@ -338,16 +347,15 @@ void monotouch_configure_debugging ()
 	free (captured_debug_hosts);
 	captured_debug_hosts = NULL;
 
-	char *evar = xamarin_copy_environment_variable ("__XAMARIN_DEBUG_CONNECTION_TIMEOUT__");
-	if (evar && *evar) {
-		int timeout = (int) strtol (evar, NULL, 10);
+	if (captured_debug_connection_timeout && *captured_debug_connection_timeout) {
+		int timeout = (int) strtol (captured_debug_connection_timeout, NULL, 10);
 		if (timeout > 0) {
 			connection_timeout = timeout;
 			LOG (PRODUCT ": Found connection timeout %i in environment variables\n", connection_timeout);
 		}
-		unsetenv ("__XAMARIN_DEBUG_CONNECTION_TIMEOUT__");
 	}
-	free (evar);
+	free (captured_debug_connection_timeout);
+	captured_debug_connection_timeout = NULL;
 
 #if MONOTOUCH && defined (__x86_64__)
 	// Try to read shared memory as well

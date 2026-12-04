@@ -1840,7 +1840,7 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
 {0} - The Objective-C class name. Do not translate Class.GetHandle, InlineClassGetHandle, or the URL.</comment>
     </data>
     <data name="E7205" xml:space="preserve">
-        <value>EnableAssemblyILStripping=true is not supported because assembly IL stripping has been removed.</value>
+        <value>EnableAssemblyILStripping=true is not supported because support for assembly IL stripping has been removed.</value>
         <comment>Shown when EnableAssemblyILStripping is set to true. Do not translate EnableAssemblyILStripping or true.</comment>
     </data>
     <data name="E7206" xml:space="preserve">

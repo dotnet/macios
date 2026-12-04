@@ -55,9 +55,6 @@ namespace Xamarin.MacDev.Tasks {
 		public string? RequirePInvokeWrappers { get; set; }
 
 		[Output]
-		public string? AssemblyILStrippingRequested { get; set; }
-
-		[Output]
 		public string? SkipMarkingNSObjectsInUserAssemblies { get; set; }
 
 		[Output]
@@ -204,7 +201,7 @@ namespace Xamarin.MacDev.Tasks {
 						break;
 					case "nostrip":
 						if (!ParseBool (value))
-							AssemblyILStrippingRequested = "true";
+							Log.LogError (MSBStrings.E7206 /* --nostrip:false is not supported because assembly IL stripping has been removed. */);
 						break;
 					case "gcc_flags": // mtouch uses gcc_flags
 					case "link_flags": // mmp uses link_flags

@@ -196,7 +196,6 @@
 		<BuildDependsOn>
 			BuildOnlySettings;
 			MaciOSPrepareForBuild;
-			_VerifyAssemblyILStrippingProperties;
 			_BuildXcodeProjects;
 			_CollectBundleResources;
 			_PackLibraryResources;
@@ -210,7 +209,6 @@
 			_ComputePublishTrimmed;
 			BuildOnlySettings;
 			MaciOSPrepareForBuild;
-			_VerifyAssemblyILStrippingProperties;
 			_BuildXcodeProjects;
 			_CollectBundleResources;
 			_PackLibraryResources;
@@ -229,7 +227,6 @@
 			_ComputePublishTrimmed;
 			BuildOnlySettings;
 			MaciOSPrepareForBuild;
-			_VerifyAssemblyILStrippingProperties;
 			_BuildXcodeProjects;
 			_CollectBundleResources;
 			_PackLibraryResources;
@@ -242,7 +239,6 @@
 		<BuildDependsOn Condition="'$(RuntimeIdentifiers)' != ''">
 			_ErrorRuntimeIdentifiersClash;
 			BuildOnlySettings;
-			_VerifyAssemblyILStrippingProperties;
 			_CollectBundleResources;
 			_RunRidSpecificBuild;
 			_DetectAppManifest;
@@ -1386,20 +1382,12 @@
 		<Error Text="The Mono runtime is no longer supported. Set 'UseMonoRuntime=false' to use CoreCLR or NativeAOT." Condition="'$(UseMonoRuntime)' != 'false'" />
 	</Target>
 
-	<Target Name="_VerifyAssemblyILStrippingProperties" DependsOnTargets="MaciOSPrepareForBuild;_ParseBundlerArguments">
+	<Target Name="_VerifyValidProperties">
 		<MacDevMessage
 			Error="true"
 			ResourceName="E7205"
 			Condition="'$(EnableAssemblyILStripping)' == 'true'"
 			/>
-		<MacDevMessage
-			Error="true"
-			ResourceName="E7206"
-			Condition="'$(_BundlerAssemblyILStrippingRequested)' == 'true'"
-			/>
-	</Target>
-
-	<Target Name="_VerifyValidProperties" DependsOnTargets="_VerifyAssemblyILStrippingProperties">
 		<MacDevMessage
 			Warning="true"
 			ResourceName="UseNativeHttpHandlerHasNoEffectOnMacOS"

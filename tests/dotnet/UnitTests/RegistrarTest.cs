@@ -12,6 +12,51 @@ namespace Xamarin.Tests {
 			{ "MSBuildLogPropertyTracking", "1" },
 		};
 
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", false)]
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", true)]
+		[TestCase (ApplePlatform.TVOS, "tvossimulator-arm64", false)]
+		[TestCase (ApplePlatform.TVOS, "tvossimulator-arm64", true)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", false)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", true)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", false)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", true)]
+		public void NativeAotWithoutAppleApiUsage (ApplePlatform platform, string runtimeIdentifier, bool useManagedStaticRegistrar)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
+
+			var projectPath = GenerateProject (platform, nameof (NativeAotWithoutAppleApiUsage), runtimeIdentifier, out _);
+			var projectDirectory = Path.GetDirectoryName (projectPath) ?? throw new InvalidOperationException ("The generated project path has no directory.");
+			var mainPath = Path.Combine (projectDirectory, "Main.cs");
+			File.WriteAllText (mainPath, """
+				class MainClass {
+					static void Main ()
+					{
+						System.Console.WriteLine ("Hello World!");
+					}
+				}
+				""");
+
+			var properties = GetDefaultProperties (runtimeIdentifier);
+			properties ["Configuration"] = "Release";
+			properties ["PublishAot"] = "true";
+			properties ["_IsPublishing"] = "true";
+			if (useManagedStaticRegistrar)
+				properties ["Registrar"] = "managed-static";
+			DotNet.AssertBuild (projectPath, properties);
+
+			File.WriteAllText (mainPath, """
+				class MainClass {
+					static void Main ()
+					{
+						System.Console.WriteLine ("Hello World!");
+						System.GC.KeepAlive (typeof (Foundation.NSObject));
+					}
+				}
+				""");
+			DotNet.AssertBuild (projectPath, properties);
+		}
+
 		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64")]
 		public void DynamicRetainCountExport (ApplePlatform platform, string runtimeIdentifier)

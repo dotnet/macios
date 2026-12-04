@@ -246,6 +246,15 @@ behavior is to use `xcrun clang`.
 Clean the build when changing this property so that all affected object files
 are rebuilt.
 
+## ClangPlusPlusPath
+
+The full path to the `clang++` tool used to link native code.
+
+The default behavior is to use `xcrun clang++`.
+
+Clean and rebuild the project after changing this property. Otherwise, an
+incremental build may keep outputs from the previously configured tool.
+
 ## CodesignAllocate
 
 The path to the `codesign_allocate` tool.
@@ -314,6 +323,15 @@ The keychain to use during code signing.
 Specifies the code signing key to use when signing the app bundle.
 
 Only applicable to macOS and Mac Catalyst apps, but it's recommended to use the [CodesignKey](#codesignkey) property instead (which works on all platforms).
+
+## CodesignPath
+
+The directory containing the `codesign` tool.
+
+The default behavior is to use `/usr/bin/codesign`, falling back to `codesign`
+on `PATH` if `/usr/bin/codesign` does not exist.
+
+Use `CodesignExe` to override the executable name (the default is `codesign`).
 
 ## CodesignProvision
 
@@ -442,6 +460,16 @@ Only applicable to macOS and Mac Catalyst projects.
 See [BuildIpa](#buildipa) for iOS and tvOS projects.
 
 Created PKG packages are exposed in the [ApplicationArtifact](build-items.md#applicationartifact) item group.
+
+## DerqPath
+
+The full path to the `derq` tool used to convert entitlements to DER format
+when embedding them in the native executable.
+
+The default behavior is to use `xcrun derq`.
+
+Clean and rebuild the project after changing this property. Otherwise, an
+incremental build may keep outputs from the previously configured tool.
 
 ## Device
 

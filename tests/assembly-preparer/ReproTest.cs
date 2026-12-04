@@ -55,6 +55,7 @@ public class ReproTest : BaseClass {
 		var reproPath = Xamarin.Cache.CreateTemporaryDirectory ();
 		File.WriteAllText (Path.Combine (reproPath, "arguments.txt"), $"UnpackedResource={value}");
 		var exception = Assert.Throws<ProductException> (() => AssemblyPreparer.LoadFromReproPath (reproPath));
+		Assert.That (exception?.Code, Is.EqualTo (187), "Error code");
 		Assert.That (exception?.Message, Does.Contain ($"Invalid UnpackedResource value '{value}'."), "Localized configuration error");
 	}
 

@@ -85,7 +85,7 @@ public class AssemblyPreparer : IDisposable {
 				new LinkerConfiguration.LoadValue ((key, value) => {
 					var separator = value.IndexOf ('|');
 					if (separator < 0 || !Guid.TryParse (value [..separator], out var moduleVersionId))
-						throw ErrorHelper.CreateError (26, Errors.MX0026_A, key, value);
+						throw ErrorHelper.CreateError (187, Errors.MX0187, key, value);
 					UnpackedResources.Add ((moduleVersionId, Uri.UnescapeDataString (value [(separator + 1)..])));
 				}),
 				new LinkerConfiguration.SaveValue ((key, storage) => {

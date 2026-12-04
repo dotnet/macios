@@ -13,6 +13,37 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
     
+    <data name="RunIPadAppOnMacRequiresMacOS" xml:space="preserve">
+        <value>RunIPadAppOnMac requires macOS on an Apple silicon Mac.</value>
+    </data>
+    <data name="RunIPadAppOnMacRequiresAppleSilicon" xml:space="preserve">
+        <value>RunIPadAppOnMac requires an Apple silicon Mac.</value>
+    </data>
+    <data name="RunIPadAppOnMacRequiresDeviceBuild" xml:space="preserve">
+        <value>RunIPadAppOnMac requires an iOS device build. Set RuntimeIdentifier to ios-arm64.</value>
+    </data>
+    <data name="RunIPadAppOnMacRequiresApplication" xml:space="preserve">
+        <value>RunIPadAppOnMac requires an iOS application project.</value>
+    </data>
+    <data name="RunIPadAppOnMacRequiresIPad" xml:space="preserve">
+        <value>RunIPadAppOnMac requires an app that supports iPad. Include 2 in the UIDeviceFamily array in Info.plist.</value>
+    </data>
+    <data name="RunProcessConflictingArguments" xml:space="preserve">
+        <value>RunProcess accepts either Arguments or ArgumentList, but not both.</value>
+    </data>
+    <data name="RunProcessCancelled" xml:space="preserve">
+        <value>Running '{0}' was cancelled.</value>
+        <comment>{0}: executable path.</comment>
+    </data>
+    <data name="RunProcessFailed" xml:space="preserve">
+        <value>Could not run '{0}': {1}</value>
+        <comment>{0}: executable path. {1}: exception message.</comment>
+    </data>
+    <data name="RunProcessCancelFailed" xml:space="preserve">
+        <value>Could not cancel '{0}': {1}</value>
+        <comment>{0}: executable path. {1}: exception message.</comment>
+    </data>
+
     <data name="M0001" xml:space="preserve">
         <value>Started external tool execution #{0}: {1} {2}</value>
     </data>

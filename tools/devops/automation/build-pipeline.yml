@@ -143,8 +143,11 @@ extends:
                 image: 1ESPT-Windows2022
                 os: windows
               CeapexServiceConnection: 'VSEng-AzureDevOps-ceapex-OneLocBuild'
-              # Generate the project during the build once dotnet/arcade#17847 reaches eng/common.
               SkipLocProjectJsonGeneration: true
+              preSteps:
+                - bash: make LocProject.json
+                  workingDirectory: $(System.DefaultWorkingDirectory)/tools/devops
+                  displayName: Generate LocProject.json
               ReusePr: false
               UseLfLineEndings: false
               xLocCustomPowerShellScript: '$(System.DefaultWorkingDirectory)/tools/devops/automation/scripts/localizationBomRemoval.ps1'

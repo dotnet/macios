@@ -5,9 +5,12 @@ using CoreGraphics;
 #nullable enable
 
 namespace AppKit {
+	/// <summary>Enumerates how the offset of a collection layout anchor is interpreted.</summary>
 	[SupportedOSPlatform ("macos")]
 	public enum NSCollectionLayoutAnchorOffsetType {
+		/// <summary>The offset is measured in points.</summary>
 		Absolute,
+		/// <summary>The offset is a fraction of the size of the anchored item.</summary>
 		Fractional,
 	}
 

@@ -258,8 +258,12 @@ namespace Xamarin.Linker.Steps {
 					addPInvokeSymbol = true;
 
 				switch (pinfo.Module.Name) {
-				case "__Internal":
+				case var library when Configuration.PInvokeStaticLibraryTargets.Contains (library):
 					if (Configuration.Application.XamarinRuntime == XamarinRuntime.NativeAOT) {
+						// Only ILC knows which imports survived. Don't root imports before compilation.
+						if (app.NativeAOTSurvivingPInvokeSymbols?.Contains (pinfo.EntryPoint) != true)
+							break;
+
 						// For NativeAOT builds, don't add inlined dlfcn P/Invoke wrappers as
 						// required symbols: only the surviving ones will have native code generated,
 						// so force-referencing all of them causes linker errors for symbols that

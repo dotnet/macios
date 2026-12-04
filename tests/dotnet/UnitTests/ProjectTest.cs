@@ -2765,7 +2765,7 @@ namespace Xamarin.Tests {
 			} else {
 				var rv = DotNet.AssertBuildFailure (project_path, properties);
 				var errors = BinLog.GetBuildLogErrors (rv.BinLogPath).ToList ();
-				Assert.That (errors [0].Message, Does.Contain ("Error loading Entitlements.plist template 'Entitlements.plist'"), "Message");
+				Assert.That (errors [0].Message, Does.StartWith ("Error loading '").And.Contain ("Entitlements.plist"), "Message");
 			}
 		}
 
@@ -3555,6 +3555,7 @@ namespace Xamarin.Tests {
 			var project_path = GetProjectPath ("TrimmerMetadata", platform: platform);
 			Clean (project_path);
 			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["MtouchLink"] = "SdkOnly";
 			properties ["UseMonoRuntime"] = "false";
 			properties ["_ExportSymbolsExplicitly"] = "true";
 			if (hasExportedSymbols)

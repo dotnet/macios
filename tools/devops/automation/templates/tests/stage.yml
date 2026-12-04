@@ -91,10 +91,6 @@ stages:
       # set the branch variable name, this is required by jenkins and we have a lot of scripts that depend on it
       BRANCH_NAME: $[ replace(variables['Build.SourceBranch'], 'refs/heads/', '') ]
       DOTNET_PLATFORMS: $[ stageDependencies.configure_build.configure.outputs['configure_platforms.DOTNET_PLATFORMS'] ]
-      # The ACES pool is a virtual-machine pool; expose VM_VENDOR so tests
-      # gated by TestRuntime.AssertNotVirtualMachine get ignored there.
-      ${{ if parameters.useACES }}:
-        VM_VENDOR: ACES
     ${{ if parameters.useACES }}:
       pool:
         name: $(CIBuildPoolACES)

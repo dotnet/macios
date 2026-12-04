@@ -1844,7 +1844,7 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
         <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>
     </data>
     <data name="E7239" xml:space="preserve">
-        <value>The native library manifest '{0}' must contain a BindingAssembly element with a NativeReference named '{1}'.</value>
+        <value>The native library manifest '{0}' must have a BindingAssembly root element that contains exactly one NativeReference named '{1}'.</value>
         <comment>{0} - The path to the native library manifest.
 {1} - The filename of the native library.</comment>
     </data>

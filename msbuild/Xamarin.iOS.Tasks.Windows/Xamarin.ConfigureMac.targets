@@ -146,11 +146,6 @@
 			<_RemoteRunInput Include="StandardErrorPath" Value="$(StandardErrorPath)" />
 			<!-- The proxy forwards this local port to the app's CoreCLR debugger on the Mac, and sets the CoreCLR debugger environment variables. -->
 			<_RemoteRunInput Include="DebugPort" Value="$(XamarinDebugPort)" />
-			<!-- Disabled: this made the proxy forward IOSDebuggerPort (10000 by default) on the Mac to the same port on this
-			     machine for every run, but it's not known what uses it ('dotnet watch' and Visual Studio's Hot Reload get
-			     their own forwards). This code will be removed at some point in the future.
-			<_RemoteRunInput Include="HotReloadPort" Value="$(IOSDebuggerPort)" />
-			-->
 			<_RemoteRunInput Include="PipeName" Value="$(RemoteRunPipeName)" />
 			<_RemoteRunInput Include="UseDeviceTunnel" Value="$(RemoteRunUseDeviceTunnel)" />
 			<!-- The debugger connects to an app extension, which has its debugger settings built in and listens on DebugPort itself. -->

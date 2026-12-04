@@ -236,37 +236,53 @@ namespace UIKit {
 		GrayscaleDisplay = 1uL << 4,
 	}
 
+	/// <summary>Enumerates the rendering qualities used when printing.</summary>
 	[NoTV, iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Native]
 	public enum UIPrintRenderingQuality : long {
+		/// <summary>Renders with the best quality.</summary>
 		Best,
+		/// <summary>Renders quickly to keep the interface responsive.</summary>
 		Responsive,
 	}
 
+	/// <summary>Enumerates the visibility of the display mode button of a split view controller.</summary>
 	[TV (14, 5), iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Native]
 	public enum UISplitViewControllerDisplayModeButtonVisibility : long {
+		/// <summary>The system decides when to show the button.</summary>
 		Automatic,
+		/// <summary>The button is never shown.</summary>
 		Never,
+		/// <summary>The button is always shown.</summary>
 		Always,
 	}
 
+	/// <summary>Enumerates the indicators a button configuration can show.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UIButtonConfigurationIndicator : long {
+		/// <summary>The system picks the indicator.</summary>
 		Automatic,
+		/// <summary>No indicator.</summary>
 		None,
+		/// <summary>A pop-up indicator.</summary>
 		Popup,
 	}
 
+	/// <summary>Enumerates when the scope bar of a search controller is shown.</summary>
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UISearchControllerScopeBarActivation : long {
+		/// <summary>The system picks the behavior.</summary>
 		Automatic,
+		/// <summary>The app shows the scope bar.</summary>
 		Manual,
+		/// <summary>The scope bar is shown when the user enters text.</summary>
 		OnTextEntry,
+		/// <summary>The scope bar is shown when the search is activated.</summary>
 		OnSearchActivation,
 	}
 
@@ -4098,115 +4114,173 @@ namespace UIKit {
 		AccessibilityExtraExtraExtraLarge,
 	}
 
+	/// <summary>Enumerates the severity levels of an alert controller.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	public enum UIAlertControllerSeverity : long {
+		/// <summary>The alert has the default severity.</summary>
 		Default = 0,
+		/// <summary>The alert is critical.</summary>
 		Critical,
 	}
 
+	/// <summary>Enumerates the sizes of a decoration in a calendar view.</summary>
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UICalendarViewDecorationSize : long {
+		/// <summary>A small decoration.</summary>
 		Small = 0,
+		/// <summary>A medium decoration.</summary>
 		Medium = 1,
+		/// <summary>A large decoration.</summary>
 		Large = 2,
 	}
 
+	/// <summary>Enumerates how a collection view reacts when a self-sizing cell changes size.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UICollectionViewSelfSizingInvalidation : long {
+		/// <summary>Self-sizing invalidation is disabled.</summary>
 		Disabled,
+		/// <summary>The layout is invalidated when the cell's preferred size changes.</summary>
 		Enabled,
+		/// <summary>The layout is invalidated when the cell's preferred size or its constraints change.</summary>
 		EnabledIncludingConstraints,
 	}
 
+	/// <summary>Enumerates how the elements of a context menu are ordered.</summary>
 	[TV (17, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UIContextMenuConfigurationElementOrder : long {
+		/// <summary>The system picks the order.</summary>
 		Automatic = 0,
+		/// <summary>The most important elements are placed closest to the user's finger.</summary>
 		Priority,
+		/// <summary>The elements are shown in the order they were added.</summary>
 		Fixed,
 	}
 
+	/// <summary>Enumerates the directions of the arrow of an edit menu.</summary>
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UIEditMenuArrowDirection : long {
+		/// <summary>The system picks the direction.</summary>
 		Automatic = 0,
+		/// <summary>The arrow points up.</summary>
 		Up = 1,
+		/// <summary>The arrow points down.</summary>
 		Down = 2,
+		/// <summary>The arrow points left.</summary>
 		Left = 3,
+		/// <summary>The arrow points right.</summary>
 		Right = 4,
 	}
 
+	/// <summary>Enumerates how the search results of a find session are displayed.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UIFindSessionSearchResultDisplayStyle : long {
+		/// <summary>Shows the current result and the total number of results.</summary>
 		CurrentAndTotal,
+		/// <summary>Shows only the total number of results.</summary>
 		Total,
+		/// <summary>Shows no result count.</summary>
 		None,
 	}
 
+	/// <summary>Enumerates the sizes of a menu element.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UIMenuElementSize : long {
+		/// <summary>A small element.</summary>
 		Small = 0,
+		/// <summary>A medium element.</summary>
 		Medium,
+		/// <summary>A large element.</summary>
 		Large,
+		/// <summary>The system picks the size.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		Automatic = -1,
 	}
 
+	/// <summary>Enumerates the toolbar sections a navigation bar can be shown in.</summary>
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UINavigationBarNSToolbarSection : long {
+		/// <summary>No section.</summary>
 		None,
+		/// <summary>The sidebar section.</summary>
 		Sidebar,
+		/// <summary>The supplementary section.</summary>
 		Supplementary,
+		/// <summary>The content section.</summary>
 		Content,
 	}
 
+	/// <summary>Enumerates where the search bar of a navigation item is placed.</summary>
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UINavigationItemSearchBarPlacement : long {
+		/// <summary>The system picks the placement.</summary>
 		Automatic,
+		/// <summary>The search bar is placed inline in the navigation bar.</summary>
 		Inline,
+		/// <summary>The search bar is stacked below the title.</summary>
 		Stacked,
+		/// <summary>The search bar is integrated into the bar and centered.</summary>
 		[iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		IntegratedCentered = 3,
+		/// <summary>The search bar is integrated into the bar as a button.</summary>
 		[iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		IntegratedButton = 4,
+		/// <summary>The search bar is integrated into the bar. This is an alias for <see cref="UINavigationItemSearchBarPlacement.Inline"/>.</summary>
 		[iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		Integrated = Inline,
 	}
 
+	/// <summary>Enumerates the styles of a navigation item.</summary>
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UINavigationItemStyle : long {
+		/// <summary>The style for navigating through content.</summary>
 		Navigator,
+		/// <summary>The style for browsing content.</summary>
 		Browser,
+		/// <summary>The style for editing content.</summary>
 		Editor,
 	}
 
+	/// <summary>Enumerates the presentation sizes of a toolbar item.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UINSToolbarItemPresentationSize : long {
+		/// <summary>The size isn't specified.</summary>
 		Unspecified = -1,
+		/// <summary>The regular size.</summary>
 		Regular = 0,
+		/// <summary>The small size.</summary>
 		Small = 1,
+		/// <summary>The large size.</summary>
 		Large = 3,
 	}
 
+	/// <summary>Enumerates the directions in which a page control shows its pages.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UIPageControlDirection : long {
+		/// <summary>The direction follows the layout direction of the user interface.</summary>
 		Natural = 0,
+		/// <summary>The pages are shown from left to right.</summary>
 		LeftToRight = 1,
+		/// <summary>The pages are shown from right to left.</summary>
 		RightToLeft = 2,
+		/// <summary>The pages are shown from top to bottom.</summary>
 		TopToBottom = 3,
+		/// <summary>The pages are shown from bottom to top.</summary>
 		BottomToTop = 4,
 	}
 
+	/// <summary>Enumerates the display modes of a paste control.</summary>
 #if XAMCORE_5_0
 	[TV (16, 0), iOS (16, 0), NoMacCatalyst]
 #else
@@ -4215,43 +4289,64 @@ namespace UIKit {
 #endif
 	[Native]
 	public enum UIPasteControlDisplayMode : ulong {
+		/// <summary>Shows an icon and a label.</summary>
 		IconAndLabel,
+		/// <summary>Shows only an icon.</summary>
 		IconOnly,
+		/// <summary>Shows only a label.</summary>
 		LabelOnly,
+		/// <summary>Shows an arrow and a label.</summary>
 		[TV (18, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		ArrowAndLabel,
 	}
 
+	/// <summary>Enumerates the status of the reference display mode of a screen.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UIScreenReferenceDisplayModeStatus : long {
+		/// <summary>The screen doesn't support the reference display mode.</summary>
 		NotSupported,
+		/// <summary>The screen supports the reference display mode, but it isn't enabled.</summary>
 		NotEnabled,
+		/// <summary>The reference display mode is enabled, with limitations.</summary>
 		Limited,
+		/// <summary>The reference display mode is enabled.</summary>
 		Enabled,
 	}
 
+	/// <summary>Enumerates how a table view reacts when a self-sizing cell changes size.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UITableViewSelfSizingInvalidation : long {
+		/// <summary>Self-sizing invalidation is disabled.</summary>
 		Disabled,
+		/// <summary>The layout is invalidated when the cell's preferred size changes.</summary>
 		Enabled,
+		/// <summary>The layout is invalidated when the cell's preferred size or its constraints change.</summary>
 		EnabledIncludingConstraints,
 	}
 
+	/// <summary>Enumerates the styles of text found by a text search.</summary>
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UITextSearchFoundTextStyle : long {
+		/// <summary>The text isn't a search result.</summary>
 		Normal,
+		/// <summary>The text is a search result.</summary>
 		Found,
+		/// <summary>The text is the currently highlighted search result.</summary>
 		Highlighted,
 	}
 
+	/// <summary>Enumerates how a text search matches the search string.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum UITextSearchMatchMethod : long {
+		/// <summary>Matches text that contains the search string.</summary>
 		Contains,
+		/// <summary>Matches words that start with the search string. For example, "cat" matches "a cat", but not "bobcat".</summary>
 		StartsWith,
+		/// <summary>Matches only full words.</summary>
 		FullWord,
 	}
 
@@ -5499,7 +5594,7 @@ namespace UIKit {
 		[Export ("paddingRemoved")]
 		bool PaddingRemoved { [Bind ("isPaddingRemoved")] get; [Bind ("setPaddingRemoved:")] set; }
 
-		[NoTV, NoMacCatalyst, iOS (27, 1)]
+		[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 		[Export ("axisBehavior", ArgumentSemantic.Assign)]
 		UIBarButtonItemAxisBehavior AxisBehavior { get; set; }
 	}
@@ -10608,15 +10703,31 @@ namespace UIKit {
 		[Export ("readableContentLayoutRegionWithCornerAdaptation:")]
 		UIViewLayoutRegion CreateReadableContentLayoutRegion (UIViewLayoutRegionAdaptivityAxis cornerAdaptivityAxis);
 
-		[NoTV, NoMacCatalyst, iOS (27, 1)]
+		[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 		[Static]
 		[Export ("layoutRegionForBarOnEdge:extent:")]
 		UIViewLayoutRegion CreateBarLayoutRegion (UIRectEdge edge, nfloat extent);
 
-		[NoTV, NoMacCatalyst, iOS (27, 1)]
+		[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 		[Static]
 		[Export ("layoutRegionForBarOnDirectionalEdge:extent:")]
 		UIViewLayoutRegion CreateBarLayoutRegion (NSDirectionalRectEdge edge, nfloat extent);
+
+		/// <summary>Creates a bar layout region on a single edge using the system's default bar extent.</summary>
+		/// <param name="edge">The single edge on which to place the region.</param>
+		/// <returns>The bar layout region.</returns>
+		[NoTV, NoMacCatalyst, iOS (27, 2)]
+		[Static]
+		[Export ("layoutRegionForBarOnEdge:")]
+		UIViewLayoutRegion CreateBarLayoutRegion (UIRectEdge edge);
+
+		/// <summary>Creates a bar layout region on a single directional edge using the system's default bar extent.</summary>
+		/// <param name="edge">The single directional edge on which to place the region.</param>
+		/// <returns>The bar layout region.</returns>
+		[NoTV, NoMacCatalyst, iOS (27, 2)]
+		[Static]
+		[Export ("layoutRegionForBarOnDirectionalEdge:")]
+		UIViewLayoutRegion CreateBarLayoutRegion (NSDirectionalRectEdge edge);
 	}
 
 	[iOS (26, 0), TV (26, 0), MacCatalyst (26, 0)]
@@ -11888,6 +11999,17 @@ namespace UIKit {
 		[MacCatalyst (14, 0)]
 		[Export ("menuAttachmentPointForConfiguration:")]
 		CGPoint GetMenuAttachmentPoint (UIContextMenuConfiguration configuration);
+
+		// Redeclare the inlined protocol methods because only UIControl requires super.
+		[TV (17, 0), iOS (14, 0), MacCatalyst (14, 0)]
+		[RequiresSuper]
+		[Export ("contextMenuInteraction:willDisplayMenuForConfiguration:animator:")]
+		new void WillDisplayMenu (UIContextMenuInteraction interaction, UIContextMenuConfiguration configuration, [NullAllowed] IUIContextMenuInteractionAnimating animator);
+
+		[TV (17, 0), iOS (14, 0), MacCatalyst (14, 0)]
+		[RequiresSuper]
+		[Export ("contextMenuInteraction:willEndForConfiguration:animator:")]
+		new void WillEnd (UIContextMenuInteraction interaction, UIContextMenuConfiguration configuration, [NullAllowed] IUIContextMenuInteractionAnimating animator);
 
 		[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
 		[NullAllowed, Export ("toolTip")]
@@ -13794,7 +13916,13 @@ namespace UIKit {
 		[Export ("title", ArgumentSemantic.Copy)]
 		string Title { get; set; }
 
-		[NoTV, NoMacCatalyst, iOS (27, 1)]
+		/// <summary>Gets or sets the preferred alignment of the navigation bar's title.</summary>
+		/// <value>The preferred alignment. The default is <see cref="UINavigationItemTitleAlignment.Automatic" />.</value>
+		[NoTV, iOS (27, 2), MacCatalyst (27, 2)]
+		[Export ("titleAlignment", ArgumentSemantic.Assign)]
+		UINavigationItemTitleAlignment TitleAlignment { get; set; }
+
+		[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 		[Export ("verticalBarCompressionBehavior", ArgumentSemantic.Assign)]
 		UIVerticalBarCompressionBehavior VerticalBarCompressionBehavior { get; set; }
 
@@ -15863,6 +15991,9 @@ namespace UIKit {
 		[Export ("applicationFrame")]
 		CGRect ApplicationFrame { get; }
 
+		[Deprecated (PlatformName.iOS, 26, 0, message: "Use a 'UIScreen' instance obtained through context (such as 'view.Window.WindowScene.Screen'), or a 'UITraitCollection' obtained through context for properties with trait equivalents (such as 'DisplayScale').")]
+		[Deprecated (PlatformName.TvOS, 26, 0, message: "Use a 'UIScreen' instance obtained through context (such as 'view.Window.WindowScene.Screen'), or a 'UITraitCollection' obtained through context for properties with trait equivalents (such as 'DisplayScale').")]
+		[Deprecated (PlatformName.MacCatalyst, 26, 0, message: "Use a 'UIScreen' instance obtained through context (such as 'view.Window.WindowScene.Screen'), or a 'UITraitCollection' obtained through context for properties with trait equivalents (such as 'DisplayScale').")]
 		[Export ("mainScreen")]
 		[Static]
 		UIScreen MainScreen { get; }
@@ -21718,6 +21849,18 @@ namespace UIKit {
 		[Export ("sizeToFit")]
 		void SizeToFit ();
 
+		/// <summary>Gets the view that contains this view.</summary>
+		/// <value>The parent view, or <see langword="null" /> if this view has no parent.</value>
+		/// <remarks>
+		///   <para>
+		///     Do not read this property from <see cref="WillMoveToSuperview(UIView)" /> when the new parent
+		///     is <see langword="null" />. UIKit also makes that call while the parent view is being
+		///     deallocated, and the native <c>superview</c> property still returns the parent. Reading this
+		///     property can create a managed wrapper that retains the parent, but the retain does not stop
+		///     deallocation. The app can then crash later, when the wrapper is released, not when the property is read.
+		///   </para>
+		///   <para>Store what you need from the parent earlier, for example when this view is added to it.</para>
+		/// </remarks>
 		[NullAllowed]
 		[Export ("superview")]
 		UIView Superview { get; }
@@ -21784,6 +21927,19 @@ namespace UIKit {
 		[Export ("willRemoveSubview:")]
 		void WillRemoveSubview (UIView uiview);
 
+		/// <summary>Notifies this view before its parent view changes.</summary>
+		/// <param name="newsuper">The new parent view, or <see langword="null" /> if this view is being removed.</param>
+		/// <remarks>
+		///   <para>
+		///     If <paramref name="newsuper" /> is <see langword="null" />, do not read <see cref="Superview" />
+		///     in an override. UIKit also calls this method with <see langword="null" /> while it deallocates
+		///     the current parent, and an override can't tell that apart from a normal removal. During that
+		///     call, <see cref="Superview" /> still returns the parent being deallocated. Reading it can create
+		///     a managed wrapper that retains the parent, but the retain does not stop deallocation. The app
+		///     can then crash later, when the wrapper is released, so catching exceptions around the read does not help.
+		///   </para>
+		///   <para>Store what you need from the old parent earlier, for example when this view is added to it.</para>
+		/// </remarks>
 		[Export ("willMoveToSuperview:")]
 		void WillMoveToSuperview ([NullAllowed] UIView newsuper);
 
@@ -22572,11 +22728,11 @@ namespace UIKit {
 		[Export ("layoutGuideForLayoutRegion:")]
 		UILayoutGuide GetLayoutGuide (UIViewLayoutRegion layoutRegion);
 
-		[NoTV, NoMacCatalyst, iOS (27, 1)]
+		[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 		[Export ("reservedRegionsOfKind:")]
 		UIViewReservedRegion [] GetReservedRegions (UIViewReservedRegionKind kind);
 
-		[NoTV, NoMacCatalyst, iOS (27, 1)]
+		[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 		[Export ("reservedRegionsOfKind:options:")]
 		UIViewReservedRegion [] GetReservedRegions (UIViewReservedRegionKind kind, UIViewReservedRegionQueryOptions options);
 
@@ -23545,19 +23701,19 @@ namespace UIKit {
 		[Export ("unregisterSceneAccessory:")]
 		void UnregisterSceneAccessory (UISceneAccessoryRegistration registration);
 
-		[NoTV, NoMacCatalyst, iOS (27, 1)]
+		[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 		[NullAllowed, Export ("arrangementViewController")]
 		UIArrangementViewController ArrangementViewController { get; }
 
-		[NoTV, NoMacCatalyst, iOS (27, 1)]
+		[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 		[Export ("preferredVerticalBarBehavior")]
 		UIVerticalBarBehavior PreferredVerticalBarBehavior { get; }
 
-		[NoTV, NoMacCatalyst, iOS (27, 1)]
+		[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 		[NullAllowed, Export ("childViewControllerForPreferredVerticalBarBehavior")]
 		UIViewController ChildViewControllerForPreferredVerticalBarBehavior { get; }
 
-		[NoTV, NoMacCatalyst, iOS (27, 1)]
+		[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 		[Export ("setNeedsUpdateOfVerticalBarConfiguration")]
 		void SetNeedsUpdateOfVerticalBarConfiguration ();
 	}
@@ -23989,14 +24145,19 @@ namespace UIKit {
 		Class [] SystemTraitsAffectingImageLookup2 { get; }
 #endif
 
-		[NoTV, NoMacCatalyst, iOS (27, 1)]
+		[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 		[Static]
 		[Export ("systemTraitsAffectingVerticalBarEdge")]
 		Class [] SystemTraitsAffectingVerticalBarEdge { get; }
 
-		[NoTV, NoMacCatalyst, iOS (27, 1)]
+		[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 		[Export ("verticalBarEdge")]
 		UIVerticalBarEdge VerticalBarEdge { get; }
+
+		/// <summary>Gets the title alignment resolved by the navigation bar, or Automatic if it has not yet been resolved.</summary>
+		[TV (27, 2), MacCatalyst (27, 2), iOS (27, 2)]
+		[Export ("navigationTitleAlignment", ArgumentSemantic.Assign)]
+		UINavigationItemTitleAlignment NavigationTitleAlignment { get; }
 
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		[Export ("typesettingLanguage")]
@@ -28224,7 +28385,7 @@ namespace UIKit {
 		IUIFocusDebuggerOutput SimulateFocusUpdateRequest (IUIFocusEnvironment environment);
 
 		// Removed from headers in Xcode 14
-		[Wrap ("true ? throw new InvalidOperationException (Constants.ApiRemovedGeneral) : false", IsVirtual = true)]
+		[Wrap ("true ? throw new InvalidOperationException (Constants.ApiRemovedGeneral) : \"\"", IsVirtual = true)]
 		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 		[Static]
 		[Export ("checkFocusGroupTreeForEnvironment:")]
@@ -28382,13 +28543,16 @@ namespace UIKit {
 		NSIndexPath NextFocusedIndexPath { get; }
 	}
 
+	/// <summary>Enumerates the sounds played when focus changes.</summary>
 	[NoiOS]
 	[NoMacCatalyst]
 	public enum UIFocusSoundIdentifier {
 
+		/// <summary>No sound.</summary>
 		[Field ("UIFocusSoundIdentifierNone")]
 		None,
 
+		/// <summary>The default focus sound.</summary>
 		[Field ("UIFocusSoundIdentifierDefault")]
 		Default,
 	}
@@ -30749,32 +30913,41 @@ namespace UIKit {
 		nfloat GetScaledValue (nfloat value, [NullAllowed] UITraitCollection traitCollection);
 	}
 
+	/// <summary>Enumerates the actions the user prefers for an Apple Pencil gesture.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIPencilPreferredAction : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No action, or the user disabled pencil interactions in the Accessibility settings.</summary>
 		Ignore = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Switches between the current tool and the eraser.</summary>
 		SwitchEraser,
-		/// <summary>To be added.</summary>
+		/// <summary>Switches between the current tool and the previously used tool.</summary>
 		SwitchPrevious,
-		/// <summary>To be added.</summary>
+		/// <summary>Shows and hides the color palette.</summary>
 		ShowColorPalette,
+		/// <summary>Shows the ink attributes.</summary>
 		[iOS (16, 0), MacCatalyst (16, 0)]
 		ShowInkAttributes,
+		/// <summary>Shows a contextual palette.</summary>
 		[iOS (17, 5), MacCatalyst (17, 5)]
 		ShowContextualPalette,
+		/// <summary>Runs a system shortcut.</summary>
 		[iOS (17, 5), MacCatalyst (17, 5)]
 		RunSystemShortcut,
 	}
 
+	/// <summary>Enumerates the phases of an Apple Pencil interaction.</summary>
 	[NoTV, iOS (17, 5), MacCatalyst (17, 5)]
 	[Native]
 	public enum UIPencilInteractionPhase : ulong {
+		/// <summary>The interaction began.</summary>
 		Began,
+		/// <summary>The interaction changed.</summary>
 		Changed,
+		/// <summary>The interaction ended.</summary>
 		Ended,
+		/// <summary>The interaction was cancelled.</summary>
 		Cancelled,
 	}
 
@@ -31227,17 +31400,22 @@ namespace UIKit {
 		NSDictionary<NSString, NSObject> UserInfo { get; set; }
 	}
 
+	/// <summary>Enumerates the designs of the system font.</summary>
 	[MacCatalyst (13, 1)]
 	/* NS_TYPED_ENUM */
 	enum UIFontDescriptorSystemDesign {
+		/// <summary>The default design.</summary>
 		[DefaultEnumValue]
 		[Field ("UIFontDescriptorSystemDesignDefault")]
 		Default,
+		/// <summary>A design with rounded letterforms.</summary>
 		[Field ("UIFontDescriptorSystemDesignRounded")]
 		Rounded,
+		/// <summary>A serif design.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("UIFontDescriptorSystemDesignSerif")]
 		Serif,
+		/// <summary>A monospaced design.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("UIFontDescriptorSystemDesignMonospaced")]
 		Monospaced,
@@ -34300,13 +34478,18 @@ namespace UIKit {
 		// Action<NSDiffableDataSourceTransaction<SectionType, ItemType>> DidReorderHandler { get; set; }
 	}
 
+	/// <summary>Enumerates the transformations applied to the text of a list content configuration.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum UIListContentTextTransform : long {
+		/// <summary>The text isn't transformed.</summary>
 		None,
+		/// <summary>The text is shown in uppercase.</summary>
 		Uppercase,
+		/// <summary>The text is shown in lowercase.</summary>
 		Lowercase,
+		/// <summary>The first letter of each word is capitalized.</summary>
 		Capitalized,
 	}
 
@@ -34344,12 +34527,16 @@ namespace UIKit {
 		NativeHandle Constructor (CGRect frame);
 	}
 
+	/// <summary>Enumerates the visibility of list separators.</summary>
 	[NoTV, iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Native]
 	public enum UIListSeparatorVisibility : long {
+		/// <summary>The system picks the visibility.</summary>
 		Automatic,
+		/// <summary>The separator is visible.</summary>
 		Visible,
+		/// <summary>The separator is hidden.</summary>
 		Hidden,
 	}
 
@@ -34906,24 +35093,33 @@ namespace UIKit {
 		UIPointerAccessory CreateArrow (UIPointerAccessoryPosition position);
 	}
 
+	/// <summary>Enumerates the visibility of a title bar's title.</summary>
 	[NoiOS]
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UITitlebarTitleVisibility : long {
+		/// <summary>The title is visible.</summary>
 		Visible,
+		/// <summary>The title is hidden.</summary>
 		Hidden,
 	}
 
+	/// <summary>Enumerates the styles of a toolbar in a title bar.</summary>
 	[MacCatalyst (14, 0)]
 	[NoiOS]
 	[NoTV]
 	[Native]
 	public enum UITitlebarToolbarStyle : long {
+		/// <summary>The system picks the style.</summary>
 		Automatic,
+		/// <summary>The toolbar is shown below the title.</summary>
 		Expanded,
+		/// <summary>The toolbar is shown in the style of a preferences window.</summary>
 		Preference,
+		/// <summary>The toolbar is shown next to the title.</summary>
 		Unified,
+		/// <summary>The toolbar is shown next to the title in a compact style.</summary>
 		UnifiedCompact,
 	}
 
@@ -35760,89 +35956,130 @@ namespace UIKit {
 		UITextInputContext Current { get; }
 	}
 
+	/// <summary>Enumerates the bounce behaviors of an orthogonally scrolling section.</summary>
 	[TV (17, 0), iOS (17, 0)]
 	[Native]
 	public enum UICollectionLayoutSectionOrthogonalScrollingBounce : long {
+		/// <summary>The system picks the behavior.</summary>
 		Automatic,
+		/// <summary>The section always bounces.</summary>
 		Always,
+		/// <summary>The section never bounces.</summary>
 		Never,
 	}
 
+	/// <summary>Enumerates the alignments of a content unavailable view.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum UIContentUnavailableAlignment : long {
+		/// <summary>The content is centered.</summary>
 		Center,
+		/// <summary>The content uses its natural alignment.</summary>
 		Natural,
 	}
 
+	/// <summary>Enumerates the capture states of a scene.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum UISceneCaptureState : long {
+		/// <summary>The capture state isn't specified.</summary>
 		Unspecified = -1,
+		/// <summary>The scene isn't being captured.</summary>
 		Inactive = 0,
+		/// <summary>The scene is being captured.</summary>
 		Active = 1,
 	}
 
+	/// <summary>Enumerates the options for a direct touch area.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Flags]
 	[Native]
 	public enum UIAccessibilityDirectTouchOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>VoiceOver doesn't speak when the user touches the area.</summary>
 		SilentOnTouch = 1uL << 0,
+		/// <summary>The user must activate the element before direct touch is enabled.</summary>
 		RequiresActivation = 1uL << 1,
 	}
 
+	/// <summary>Enumerates the curve styles of a rounded corner.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum UICornerCurve : long {
+		/// <summary>The system picks the curve.</summary>
 		Automatic,
+		/// <summary>The corner follows a circular arc.</summary>
 		Circular,
+		/// <summary>The corner follows a continuous curve that blends smoothly into the edges.</summary>
 		Continuous,
 	}
 
+	/// <summary>Enumerates the dynamic ranges of an image.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum UIImageDynamicRange : long {
+		/// <summary>The dynamic range isn't specified.</summary>
 		Unspecified = -1,
+		/// <summary>Standard dynamic range.</summary>
 		Standard = 0,
+		/// <summary>High dynamic range, constrained to a limited amount of headroom.</summary>
 		ConstrainedHigh = 1,
+		/// <summary>High dynamic range.</summary>
 		High = 2,
 	}
 
+	/// <summary>Enumerates the vibrancy options of a label.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum UILabelVibrancy : long {
+		/// <summary>The label has no vibrancy.</summary>
 		None,
+		/// <summary>The system picks the vibrancy.</summary>
 		Automatic,
 	}
 
+	/// <summary>Enumerates the rules used to size text based on its letterforms.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum UILetterformAwareSizingRule : long {
+		/// <summary>Sizes the text using typographic metrics.</summary>
 		Typographic,
+		/// <summary>Sizes the text so it also fits letterforms that extend beyond the typographic metrics.</summary>
 		Oversize,
 	}
 
+	/// <summary>Enumerates whether inline predictions are enabled for a text input.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum UITextInlinePredictionType : long {
+		/// <summary>Uses the default behavior.</summary>
 		Default,
+		/// <summary>Inline predictions are disabled.</summary>
 		No,
+		/// <summary>Inline predictions are enabled.</summary>
 		Yes,
 	}
 
+	/// <summary>Enumerates the types of content of a text item.</summary>
 	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum UITextItemContentType : long {
+		/// <summary>A link.</summary>
 		Link = 0,
+		/// <summary>A text attachment.</summary>
 		TextAttachment = 1,
+		/// <summary>A tag.</summary>
 		Tag = 2,
 	}
 
+	/// <summary>Enumerates the border styles of a text view.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum UITextViewBorderStyle : long {
+		/// <summary>No border.</summary>
 		None,
+		/// <summary>A rounded rectangle border.</summary>
 		[NoTV, NoiOS, NoMacCatalyst]
 		RoundedRect,
 	}
@@ -36889,12 +37126,16 @@ namespace UIKit {
 #endif
 	}
 
+	/// <summary>Enumerates the priorities of an accessibility announcement.</summary>
 	[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 	public enum UIAccessibilityPriority {
+		/// <summary>The announcement has a high priority.</summary>
 		[Field ("UIAccessibilityPriorityHigh")]
 		High,
+		/// <summary>The announcement has the default priority.</summary>
 		[Field ("UIAccessibilityPriorityDefault")]
 		Default,
+		/// <summary>The announcement has a low priority.</summary>
 		[Field ("UIAccessibilityPriorityLow")]
 		Low,
 	}
@@ -36914,71 +37155,92 @@ namespace UIKit {
 		double Fast { get; }
 	}
 
+	/// <summary>Enumerates the traits that describe the behavior and characteristics of an accessibility element.</summary>
 #if XAMCORE_5_0
 	[BackingFieldType (typeof (ulong))]
 #else
 	[BackingFieldType (typeof (ulong), GetConstantMethodName = "GetConstantValue")]
 #endif
 	public enum UIAccessibilityTraits : long {
+		/// <summary>The element has no traits.</summary>
 		[Field ("UIAccessibilityTraitNone")]
 		None,
 
+		/// <summary>The element behaves like a button.</summary>
 		[Field ("UIAccessibilityTraitButton")]
 		Button,
 
+		/// <summary>The element behaves like a link.</summary>
 		[Field ("UIAccessibilityTraitLink")]
 		Link,
 
+		/// <summary>The element is a header that divides content into sections.</summary>
 		[Field ("UIAccessibilityTraitHeader")]
 		Header,
 
+		/// <summary>The element is a search field.</summary>
 		[Field ("UIAccessibilityTraitSearchField")]
 		SearchField,
 
+		/// <summary>The element is an image.</summary>
 		[Field ("UIAccessibilityTraitImage")]
 		Image,
 
+		/// <summary>The element is selected.</summary>
 		[Field ("UIAccessibilityTraitSelected")]
 		Selected,
 
+		/// <summary>The element plays its own sound when activated.</summary>
 		[Field ("UIAccessibilityTraitPlaysSound")]
 		PlaysSound,
 
+		/// <summary>The element behaves like a keyboard key.</summary>
 		[Field ("UIAccessibilityTraitKeyboardKey")]
 		KeyboardKey,
 
+		/// <summary>The element's text can't be changed.</summary>
 		[Field ("UIAccessibilityTraitStaticText")]
 		StaticText,
 
+		/// <summary>The element provides a summary of the current conditions in the app.</summary>
 		[Field ("UIAccessibilityTraitSummaryElement")]
 		SummaryElement,
 
+		/// <summary>The element is disabled and doesn't respond to user interaction.</summary>
 		[Field ("UIAccessibilityTraitNotEnabled")]
 		NotEnabled,
 
+		/// <summary>The element's label or value changes often.</summary>
 		[Field ("UIAccessibilityTraitUpdatesFrequently")]
 		UpdatesFrequently,
 
+		/// <summary>Activating the element starts a media session, so VoiceOver stays silent.</summary>
 		[Field ("UIAccessibilityTraitStartsMediaSession")]
 		StartsMediaSession,
 
+		/// <summary>The element can be adjusted by incrementing or decrementing its value.</summary>
 		[Field ("UIAccessibilityTraitAdjustable")]
 		Adjustable,
 
+		/// <summary>The element allows direct touch interaction for VoiceOver users.</summary>
 		[Field ("UIAccessibilityTraitAllowsDirectInteraction")]
 		AllowsDirectInteraction,
 
+		/// <summary>VoiceOver turns the page after it finishes reading the element.</summary>
 		[Field ("UIAccessibilityTraitCausesPageTurn")]
 		CausesPageTurn,
 
+		/// <summary>The element is a tab bar.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("UIAccessibilityTraitTabBar")]
 		TabBar,
 
+		/// <summary>The element supports zooming in on its content.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
 		[Field ("UIAccessibilityTraitSupportsZoom")]
 		SupportsZoom,
 
+		/// <summary>The element is a button that can be toggled on and off.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
 		[Field ("UIAccessibilityTraitToggleButton")]
 		ToggleButton,
@@ -36993,19 +37255,59 @@ namespace UIKit {
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Protocol]
 	interface UITraitChangeObservable {
+		/// <summary>Registers a callback handler that runs when any of the specified traits changes.</summary>
+		/// <param name="traits">The traits to observe.</param>
+		/// <param name="handler">The callback to execute when a trait changes.</param>
+		/// <returns>A token that keeps this object alive until the token is disposed or passed to <see cref="UnregisterForTraitChanges" />.</returns>
+		/// <remarks>
+		///   <para>
+		///     Keep the returned managed token reachable for as long as callbacks are needed. Dispose the token (for example with a <c>using</c> statement)
+		///     or pass it to <see cref="UnregisterForTraitChanges" /> when observation is no longer needed.
+		///   </para>
+		///   <para>The returned token cannot be copied. Calling <c>Copy</c> on an active token throws <see cref="NotSupportedException" />.</para>
+		/// </remarks>
 		[Abstract (GenerateExtensionMethod = true)]
+		[Wrap ("IUITraitChangeObservable.RegisterForTraitChangesCore (this, traits, handler)", IsVirtual = true)]
 		[Export ("registerForTraitChanges:withHandler:")]
 		IUITraitChangeRegistration RegisterForTraitChanges (Class [] traits, Action<IUITraitEnvironment, UITraitCollection> handler);
 
+		/// <summary>Registers a selector on the specified target to be called when any of the specified traits changes.</summary>
+		/// <param name="traits">The traits to observe.</param>
+		/// <param name="target">The object on which to invoke the selector.</param>
+		/// <param name="action">The selector to invoke.</param>
+		/// <returns>A token that keeps this object and <paramref name="target" /> alive until the token is disposed or passed to <see cref="UnregisterForTraitChanges" />.</returns>
+		/// <remarks>
+		///   <para>
+		///     Keep the returned managed token reachable for as long as callbacks are needed. Dispose the token (for example with a <c>using</c> statement)
+		///     or pass it to <see cref="UnregisterForTraitChanges" /> when observation is no longer needed.
+		///   </para>
+		///   <para>The returned token cannot be copied. Calling <c>Copy</c> on an active token throws <see cref="NotSupportedException" />.</para>
+		/// </remarks>
 		[Abstract (GenerateExtensionMethod = true)]
+		[Wrap ("IUITraitChangeObservable.RegisterForTraitChangesCore (this, traits, target, action)", IsVirtual = true)]
 		[Export ("registerForTraitChanges:withTarget:action:")]
 		IUITraitChangeRegistration RegisterForTraitChanges (Class [] traits, NSObject target, Selector action);
 
+		/// <summary>Registers a selector on this observable to be called when any of the specified traits changes.</summary>
+		/// <param name="traits">The traits to observe.</param>
+		/// <param name="action">The selector to invoke.</param>
+		/// <returns>A token that keeps this object alive until the token is disposed or passed to <see cref="UnregisterForTraitChanges" />.</returns>
+		/// <remarks>
+		///   <para>
+		///     Keep the returned managed token reachable for as long as callbacks are needed. Dispose the token (for example with a <c>using</c> statement)
+		///     or pass it to <see cref="UnregisterForTraitChanges" /> when observation is no longer needed.
+		///   </para>
+		///   <para>The returned token cannot be copied. Calling <c>Copy</c> on an active token throws <see cref="NotSupportedException" />.</para>
+		/// </remarks>
 		[Abstract (GenerateExtensionMethod = true)]
+		[Wrap ("IUITraitChangeObservable.RegisterForTraitChangesCore (this, traits, action)", IsVirtual = true)]
 		[Export ("registerForTraitChanges:withAction:")]
 		IUITraitChangeRegistration RegisterForTraitChanges (Class [] traits, Selector action);
 
+		/// <summary>Unregisters a trait-change callback and releases the registration's reference to this observable.</summary>
+		/// <param name="registration">The token returned when the callback was registered.</param>
 		[Abstract]
+		[Wrap ("IUITraitChangeObservable.UnregisterForTraitChangesInternal (this, registration)", IsVirtual = true)]
 		[Export ("unregisterForTraitChanges:")]
 		void UnregisterForTraitChanges (IUITraitChangeRegistration registration);
 	}
@@ -37089,136 +37391,203 @@ namespace UIKit {
 		UICanvasFeedbackGenerator GetFeedbackGenerator (UIView forView);
 	}
 
+	/// <summary>Enumerates the modes for sharing an item with an activity view controller.</summary>
 	[Native]
 	[NoTV, NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UIActivityCollaborationMode : long {
+		/// <summary>Sends a copy of the item.</summary>
 		SendCopy,
+		/// <summary>Shares the item so that the recipients can collaborate on it.</summary>
 		Collaborate,
 	}
 
+	/// <summary>Enumerates the sections that can be shown in an activity view controller.</summary>
 	[Native]
 	[NoTV, NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UIActivitySectionTypes : ulong {
+		/// <summary>No section.</summary>
 		None = 0,
+		/// <summary>The section with suggested people to share with.</summary>
 		PeopleSuggestions,
 	}
 
+	/// <summary>Enumerates the elements of a list section that the content can hug.</summary>
 	[Native]
 	[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UICollectionLayoutListContentHuggingElements : ulong {
+		/// <summary>No elements.</summary>
 		None = 0,
+		/// <summary>The supplementary header.</summary>
 		SupplementaryHeader = 1 << 0,
 	}
 
+	/// <summary>Enumerates the prominence levels of a color.</summary>
 	[Native]
 	[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UIColorProminence : long {
+		/// <summary>The primary, most prominent level.</summary>
 		Primary,
+		/// <summary>The secondary level.</summary>
 		Secondary,
+		/// <summary>The tertiary level.</summary>
 		Tertiary,
+		/// <summary>The quaternary, least prominent level.</summary>
 		Quaternary,
 	}
 
+	/// <summary>Enumerates the intents for creating a document.</summary>
 	[NoTV, NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UIDocumentCreationIntent {
+		/// <summary>The default intent.</summary>
 		[DefaultEnumValue]
 		[Field ("UIDocumentCreationIntentDefault")]
 		Default,
 	}
 
+	/// <summary>Enumerates where a tab is placed.</summary>
 	[Native]
 	[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UITabPlacement : long {
+		/// <summary>The system picks the placement.</summary>
 		Automatic = 0,
+		/// <summary>The tab has the default placement.</summary>
 		Default = 1,
+		/// <summary>The tab is optional, and the user can choose to show or hide it.</summary>
 		Optional = 2,
+		/// <summary>The user can move the tab.</summary>
 		Movable = 3,
+		/// <summary>The tab is pinned.</summary>
 		Pinned = 4,
+		/// <summary>The tab is fixed in its position.</summary>
 		Fixed = 5,
+		/// <summary>The tab is only shown in the sidebar.</summary>
 		SidebarOnly = 6,
 	}
 
+	/// <summary>Enumerates the modes of a tab bar controller.</summary>
 	[Native]
 	[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UITabBarControllerMode : long {
+		/// <summary>The system picks the mode.</summary>
 		Automatic = 0,
+		/// <summary>The tabs are shown in a tab bar.</summary>
 		TabBar = 1,
+		/// <summary>The tabs are shown in an adaptive sidebar. On iPad, the system shows either the sidebar or the tab bar depending on context. On iPhone, it shows the regular tab bar.</summary>
 		[NoTV]
 		TabSidebar = 2,
 	}
 
+	/// <summary>Enumerates the layouts of the sidebar of a tab bar controller.</summary>
 	[Native]
 	[NoTV, NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UITabBarControllerSidebarLayout : long {
+		/// <summary>The system picks the layout.</summary>
 		Automatic = 0,
+		/// <summary>The sidebar overlaps the content.</summary>
 		Overlap = 1,
+		/// <summary>The sidebar is tiled next to the content.</summary>
 		Tile = 2,
 	}
 
+	/// <summary>Enumerates the appearances of a tab group in a sidebar.</summary>
 	[Native]
 	[NoTV, NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UITabGroupSidebarAppearance : ulong {
+		/// <summary>The system picks the appearance.</summary>
 		Automatic = 0,
+		/// <summary>The group is shown inline.</summary>
 		Inline = 1,
+		/// <summary>The group is shown as a root section.</summary>
 		RootSection = 2,
 	}
 
+	/// <summary>Enumerates the elements of a table view that the content can hug.</summary>
 	[Native]
 	[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UITableViewContentHuggingElements : long {
+		/// <summary>No elements.</summary>
 		None = 0,
+		/// <summary>The section headers.</summary>
 		SectionHeaders = 1 << 0,
 	}
 
+	/// <summary>Enumerates whether math expression completion is enabled for a text input.</summary>
 	[Native]
 	[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UITextMathExpressionCompletionType : long {
+		/// <summary>Uses the default behavior.</summary>
 		Default,
+		/// <summary>Math expression completion is disabled.</summary>
 		No,
+		/// <summary>Math expression completion is enabled.</summary>
 		Yes,
 	}
 
+	/// <summary>Enumerates whether grammar checking is enabled for a text input.</summary>
 	[Native]
 	[TV (27, 0), NoMac, iOS (27, 0), MacCatalyst (27, 0)]
 	enum UITextGrammarCheckingType : long {
+		/// <summary>Uses the default behavior.</summary>
 		Default,
+		/// <summary>Grammar checking is disabled.</summary>
 		No,
+		/// <summary>Grammar checking is enabled.</summary>
 		Yes,
 	}
 
+	/// <summary>Enumerates the Writing Tools behaviors of a text input.</summary>
 	[Native]
 	[NoTV, NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UIWritingToolsBehavior : long {
+		/// <summary>Writing Tools is disabled.</summary>
 		None = -1,
+		/// <summary>Uses the default behavior.</summary>
 		Default = 0,
+		/// <summary>Writing Tools offers its complete experience.</summary>
 		Complete,
+		/// <summary>Writing Tools offers a limited experience.</summary>
 		Limited,
 	}
 
+	/// <summary>Enumerates the kinds of results Writing Tools can produce.</summary>
 	[Flags]
 	[Native]
 	[NoTV, NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UIWritingToolsResultOptions : ulong {
+		/// <summary>The default result.</summary>
 		Default = 0,
+		/// <summary>Plain text.</summary>
 		PlainText = 1 << 0,
+		/// <summary>Rich text.</summary>
 		RichText = 1 << 1,
+		/// <summary>A list.</summary>
 		List = 1 << 2,
+		/// <summary>A table.</summary>
 		Table = 1 << 3,
+		/// <summary>Text with presentation intents, such as headings and lists.</summary>
 		[iOS (26, 0), MacCatalyst (26, 0)]
 		PresentationIntent = 1 << 4,
 	}
 
+	/// <summary>Enumerates the list environments that a view can be shown in.</summary>
 	[Native]
 	[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	enum UIListEnvironment : long {
+		/// <summary>The environment isn't specified.</summary>
 		Unspecified = 0,
+		/// <summary>The view isn't in a list.</summary>
 		None = 1,
+		/// <summary>A plain list.</summary>
 		Plain = 2,
+		/// <summary>A grouped list.</summary>
 		Grouped = 3,
+		/// <summary>A grouped list with insets.</summary>
 		[NoTV]
 		InsetGrouped = 4,
+		/// <summary>A sidebar list.</summary>
 		[NoTV]
 		Sidebar = 5,
+		/// <summary>A plain sidebar list.</summary>
 		[NoTV]
 		SidebarPlain = 6,
 	}
@@ -37926,11 +38295,15 @@ namespace UIKit {
 	[return: NullAllowed]
 	delegate NSObject AXObjectReturnBlock ();
 
+	/// <summary>Enumerates the expanded states of an accessibility element.</summary>
 	[Native]
 	[TV (18, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum UIAccessibilityExpandedStatus : long {
+		/// <summary>The element can't be expanded or collapsed.</summary>
 		Unsupported = 0,
+		/// <summary>The element is expanded.</summary>
 		Expanded,
+		/// <summary>The element is collapsed.</summary>
 		Collapsed,
 	}
 
@@ -37998,69 +38371,91 @@ namespace UIKit {
 		NativeHandle Constructor (UITextFormattingViewControllerConfiguration configuration);
 	}
 
+	/// <summary>Enumerates the types of changes a text formatting view controller can make.</summary>
 	[NoTV, NoMacCatalyst, iOS (18, 0)]
 	enum UITextFormattingViewControllerChangeType {
+		/// <summary>The change type isn't defined.</summary>
 		[DefaultEnumValue]
 		[Field ("UITextFormattingViewControllerUndefinedChangeType")]
 		Undefined,
 
+		/// <summary>Makes the text bold.</summary>
 		[Field ("UITextFormattingViewControllerSetBoldChangeType")]
 		SetBold,
 
+		/// <summary>Removes the bold style.</summary>
 		[Field ("UITextFormattingViewControllerRemoveBoldChangeType")]
 		RemoveBold,
 
+		/// <summary>Makes the text italic.</summary>
 		[Field ("UITextFormattingViewControllerSetItalicChangeType")]
 		SetItalic,
 
+		/// <summary>Removes the italic style.</summary>
 		[Field ("UITextFormattingViewControllerRemoveItalicChangeType")]
 		RemoveItalic,
 
+		/// <summary>Underlines the text.</summary>
 		[Field ("UITextFormattingViewControllerSetUnderlineChangeType")]
 		SetUnderline,
 
+		/// <summary>Removes the underline.</summary>
 		[Field ("UITextFormattingViewControllerRemoveUnderlineChangeType")]
 		RemoveUnderline,
 
+		/// <summary>Strikes through the text.</summary>
 		[Field ("UITextFormattingViewControllerSetStrikethroughChangeType")]
 		SetStrikethrough,
 
+		/// <summary>Removes the strikethrough.</summary>
 		[Field ("UITextFormattingViewControllerRemoveStrikethroughChangeType")]
 		RemoveStrikethrough,
 
+		/// <summary>Changes the font.</summary>
 		[Field ("UITextFormattingViewControllerFontChangeType")]
 		Font,
 
+		/// <summary>Changes the font size.</summary>
 		[Field ("UITextFormattingViewControllerFontSizeChangeType")]
 		FontSize,
 
+		/// <summary>Increases the font size.</summary>
 		[Field ("UITextFormattingViewControllerIncreaseFontSizeChangeType")]
 		IncreaseFontSize,
 
+		/// <summary>Decreases the font size.</summary>
 		[Field ("UITextFormattingViewControllerDecreaseFontSizeChangeType")]
 		DecreaseFontSize,
 
+		/// <summary>Changes the text color.</summary>
 		[Field ("UITextFormattingViewControllerTextColorChangeType")]
 		TextColor,
 
+		/// <summary>Changes the line height, in points.</summary>
 		[Field ("UITextFormattingViewControllerLineHeightPointSizeChangeType")]
 		LineHeightPointSize,
 
+		/// <summary>Increases the indentation.</summary>
 		[Field ("UITextFormattingViewControllerIncreaseIndentationChangeType")]
 		IncreaseIndentation,
 
+		/// <summary>Decreases the indentation.</summary>
 		[Field ("UITextFormattingViewControllerDecreaseIndentationChangeType")]
 		DecreaseIndentation,
 
+		/// <summary>Changes the formatting style.</summary>
 		[Field ("UITextFormattingViewControllerFormattingStyleChangeType")]
 		FormattingStyle,
 
+		/// <summary>Changes the text list.</summary>
 		[Field ("UITextFormattingViewControllerTextListChangeType")]
 		TextList,
 
+		/// <summary>Changes the text alignment.</summary>
 		[Field ("UITextFormattingViewControllerTextAlignmentChangeType")]
 		TextAlignment,
 
+		/// <summary>Changes the highlight.</summary>
 		[Field ("UITextFormattingViewControllerHighlightChangeType")]
 		Highlight,
 	}
@@ -38100,56 +38495,77 @@ namespace UIKit {
 		NSString Highlight { get; }
 	}
 
+	/// <summary>Enumerates the components of a text formatting view controller.</summary>
 	[NoTV, NoMacCatalyst, iOS (18, 0)]
 	enum UITextFormattingViewControllerComponentKey {
+		/// <summary>The formatting styles component.</summary>
 		[Field ("UITextFormattingViewControllerFormattingStylesComponentKey")]
 		FormattingStyles,
 
+		/// <summary>The font attributes component.</summary>
 		[Field ("UITextFormattingViewControllerFontAttributesComponentKey")]
 		FontAttributes,
 
+		/// <summary>The font picker component.</summary>
 		[Field ("UITextFormattingViewControllerFontPickerComponentKey")]
 		FontPicker,
 
+		/// <summary>The font size component.</summary>
 		[Field ("UITextFormattingViewControllerFontSizeComponentKey")]
 		FontSize,
 
+		/// <summary>The font point size component.</summary>
 		[Field ("UITextFormattingViewControllerFontPointSizeComponentKey")]
 		FontPointSize,
 
+		/// <summary>The text alignment component.</summary>
 		[Field ("UITextFormattingViewControllerTextAlignmentComponentKey")]
 		TextAlignment,
 
+		/// <summary>The text alignment and justification component.</summary>
 		[Field ("UITextFormattingViewControllerTextAlignmentAndJustificationComponentKey")]
 		TextAlignmentAndJustification,
 
+		/// <summary>The text indentation component.</summary>
 		[Field ("UITextFormattingViewControllerTextIndentationComponentKey")]
 		TextIndentation,
 
+		/// <summary>The line height component.</summary>
 		[Field ("UITextFormattingViewControllerLineHeightComponentKey")]
 		LineHeight,
 
+		/// <summary>The list styles component.</summary>
 		[Field ("UITextFormattingViewControllerListStylesComponentKey")]
 		ListStyles,
 
+		/// <summary>The text color component.</summary>
 		[Field ("UITextFormattingViewControllerTextColorComponentKey")]
 		TextColor,
 
+		/// <summary>The highlight component.</summary>
 		[Field ("UITextFormattingViewControllerHighlightComponentKey")]
 		Highlight,
 
+		/// <summary>The highlight picker component.</summary>
 		[Field ("UITextFormattingViewControllerHighlightPickerComponentKey")]
 		HighlightPicker,
 	}
 
+	/// <summary>Enumerates the sizes of a component of a text formatting view controller.</summary>
 	[NoTV, NoMacCatalyst, iOS (18, 0)]
 	[Native]
 	public enum UITextFormattingViewControllerComponentSize : long {
+		/// <summary>The system picks the size.</summary>
 		Automatic = 0,
+		/// <summary>A mini component.</summary>
 		Mini = 1,
+		/// <summary>A small component.</summary>
 		Small = 2,
+		/// <summary>A regular component.</summary>
 		Regular = 3,
+		/// <summary>A large component.</summary>
 		Large = 4,
+		/// <summary>An extra large component.</summary>
 		ExtraLarge = 5,
 	}
 
@@ -38202,60 +38618,78 @@ namespace UIKit {
 		NativeHandle Constructor (UITextFormattingViewControllerComponentGroup [] groups);
 	}
 
+	/// <summary>Enumerates the text alignments a text formatting view controller offers.</summary>
 	[Flags]
 	[NoTV, NoMacCatalyst, iOS (18, 0)]
 	enum UITextFormattingViewControllerTextAlignment {
+		/// <summary>Aligns the text to the left.</summary>
 		[Field ("UITextFormattingViewControllerTextAlignmentLeft")]
 		Left = 1,
 
+		/// <summary>Centers the text.</summary>
 		[Field ("UITextFormattingViewControllerTextAlignmentCenter")]
 		Center = 2,
 
+		/// <summary>Aligns the text to the right.</summary>
 		[Field ("UITextFormattingViewControllerTextAlignmentRight")]
 		Right = 4,
 
+		/// <summary>Justifies the text.</summary>
 		[Field ("UITextFormattingViewControllerTextAlignmentJustified")]
 		Justified = 8,
 
+		/// <summary>Uses the natural alignment of the text.</summary>
 		[Field ("UITextFormattingViewControllerTextAlignmentNatural")]
 		Natural = 16,
 	}
 
+	/// <summary>Enumerates the text list styles a text formatting view controller offers.</summary>
 	[Flags]
 	[NoTV, NoMacCatalyst, iOS (18, 0)]
 	enum UITextFormattingViewControllerTextList {
+		/// <summary>A list with disc markers.</summary>
 		[Field ("UITextFormattingViewControllerTextListDisc")]
 		Disc = 1,
 
+		/// <summary>A list with hyphen markers.</summary>
 		[Field ("UITextFormattingViewControllerTextListHyphen")]
 		Hyphen = 2,
 
+		/// <summary>A list with decimal numbers.</summary>
 		[Field ("UITextFormattingViewControllerTextListDecimal")]
 		Decimal = 4,
 
+		/// <summary>Another list style.</summary>
 		[Field ("UITextFormattingViewControllerTextListOther")]
 		Other = 8,
 	}
 
+	/// <summary>Enumerates the highlight colors a text formatting view controller offers.</summary>
 	[Flags]
 	[NoTV, NoMacCatalyst, iOS (18, 0)]
 	enum UITextFormattingViewControllerHighlight {
+		/// <summary>The default highlight.</summary>
 		[DefaultEnumValue]
 		[Field ("UITextFormattingViewControllerHighlightDefault")]
 		Default = 1,
 
+		/// <summary>A purple highlight.</summary>
 		[Field ("UITextFormattingViewControllerHighlightPurple")]
 		Purple = 2,
 
+		/// <summary>A pink highlight.</summary>
 		[Field ("UITextFormattingViewControllerHighlightPink")]
 		Pink = 4,
 
+		/// <summary>An orange highlight.</summary>
 		[Field ("UITextFormattingViewControllerHighlightOrange")]
 		Orange = 8,
 
+		/// <summary>A mint highlight.</summary>
 		[Field ("UITextFormattingViewControllerHighlightMint")]
 		Mint = 16,
 
+		/// <summary>A blue highlight.</summary>
 		[Field ("UITextFormattingViewControllerHighlightBlue")]
 		Blue = 32,
 	}
@@ -38362,11 +38796,15 @@ namespace UIKit {
 
 	interface IUITabBarControllerSidebarAnimating { }
 
+	/// <summary>Enumerates when focus is deferred to an item.</summary>
 	[TV (18, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum UIFocusItemDeferralMode : long {
+		/// <summary>The system decides when to defer focus.</summary>
 		Automatic,
+		/// <summary>Focus is always deferred.</summary>
 		Always,
+		/// <summary>Focus is never deferred.</summary>
 		Never,
 	}
 
@@ -38414,24 +38852,32 @@ namespace UIKit {
 		void SetAccessibilityTextInputResponderHandler ([NullAllowed] UITextInputReturnHandler handler);
 	}
 
+	/// <summary>Enumerates the app categories the user can set a default app for.</summary>
 	[NoTV, NoMacCatalyst, iOS (18, 2)]
 	[Native]
 	public enum UIApplicationCategory : long {
+		/// <summary>The web browser category.</summary>
 		UIApplicationCategoryWebBrowser = 1,
 	}
 
+	/// <summary>Enumerates whether an app is the default app for a category.</summary>
 	[NoTV, NoMacCatalyst, iOS (18, 2)]
 	[Native]
 	public enum UIApplicationCategoryDefaultStatus : long {
+		/// <summary>The status isn't available.</summary>
 		Unavailable,
+		/// <summary>The app is the default app for the category.</summary>
 		IsDefault,
+		/// <summary>The app isn't the default app for the category.</summary>
 		NotDefault,
 	}
 
+	/// <summary>Enumerates the error codes for requests about the default app of a category.</summary>
 	[NoTV, NoMacCatalyst, iOS (18, 2)]
 	[ErrorDomain ("UIApplicationCategoryDefaultErrorDomain")]
 	[Native]
 	public enum UIApplicationCategoryDefaultErrorCode : long {
+		/// <summary>The app has made too many requests and was rate limited.</summary>
 		RateLimited = 1,
 	}
 
@@ -38519,14 +38965,21 @@ namespace UIKit {
 		NSSet<NSString> ResponseSecondaryRecipientIdentifiers { get; set; }
 	}
 
+	/// <summary>Enumerates the kinds of mail conversation entries.</summary>
 	[NoTV, NoMacCatalyst, iOS (18, 4)]
 	[Native]
 	public enum UIMailConversationEntryKind : long {
+		/// <summary>No kind.</summary>
 		None = 0,
+		/// <summary>A personal message.</summary>
 		Personal = 1,
+		/// <summary>A promotional message.</summary>
 		Promotion = 2,
+		/// <summary>A message from a social network.</summary>
 		Social = 3,
+		/// <summary>A message about a transaction.</summary>
 		Transaction = 4,
+		/// <summary>A news message.</summary>
 		News = 5,
 	}
 
@@ -38547,11 +39000,15 @@ namespace UIKit {
 		bool IsJunk { get; set; }
 	}
 
+	/// <summary>Enumerates the kinds of data in a message conversation entry.</summary>
 	[NoTV, NoMacCatalyst, iOS (18, 4)]
 	[Native]
 	public enum UIMessageConversationEntryDataKind : long {
+		/// <summary>The entry contains text.</summary>
 		Text = 0,
+		/// <summary>The entry contains an attachment.</summary>
 		Attachment = 1,
+		/// <summary>The entry contains another kind of data.</summary>
 		Other = 2,
 	}
 
@@ -38582,6 +39039,12 @@ namespace UIKit {
 	[BaseType (typeof (NSObject))]
 	interface UITraitSystemPrefersReducedResourceUsage : UINSIntegerTraitDefinition {
 
+	}
+
+	/// <summary>A trait that reports the navigation bar's resolved title alignment.</summary>
+	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 2)]
+	[BaseType (typeof (NSObject))]
+	interface UITraitNavigationTitleAlignment : UINSIntegerTraitDefinition {
 	}
 
 	[TV (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
@@ -38708,7 +39171,7 @@ namespace UIKit {
 		UIColorEffect Create ([NullAllowed] UIColor color);
 	}
 
-	[NoTV, NoMacCatalyst, iOS (27, 1)]
+	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface UIArrangementViewState : NSCopying {
@@ -38722,12 +39185,12 @@ namespace UIKit {
 		bool Hidden { [Bind ("isHidden")] get; }
 	}
 
-	[NoTV, NoMacCatalyst, iOS (27, 1)]
+	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface UIArrangement : NSCopying { }
 
-	[NoTV, NoMacCatalyst, iOS (27, 1)]
+	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 	[BaseType (typeof (UIViewController))]
 	[DisableDefaultCtor]
 	interface UIArrangementViewController {
@@ -38759,7 +39222,7 @@ namespace UIKit {
 		void SetViewController ([NullAllowed] UIViewController viewController, UIArrangementViewControllerViewPlacement placement, bool animated);
 	}
 
-	[NoTV, NoMacCatalyst, iOS (27, 1)]
+	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface UIOverlayArrangementViewProperties : NSCopying {
@@ -38771,7 +39234,7 @@ namespace UIKit {
 		NSDirectionalRectEdge Edge { get; set; }
 	}
 
-	[NoTV, NoMacCatalyst, iOS (27, 1)]
+	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 	[BaseType (typeof (UIArrangement))]
 	[DisableDefaultCtor]
 	interface UIOverlayArrangement {
@@ -38789,7 +39252,7 @@ namespace UIKit {
 		void SetViewProperties (UIOverlayArrangementViewProperties viewProperties, UIArrangementViewControllerViewPlacement placement);
 	}
 
-	[NoTV, NoMacCatalyst, iOS (27, 1)]
+	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface UISplitArrangementDimension : NSCopying {
@@ -38810,7 +39273,7 @@ namespace UIKit {
 		UISplitArrangementDimension CreateAbsolute (nfloat absoluteValue);
 	}
 
-	[NoTV, NoMacCatalyst, iOS (27, 1)]
+	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface UISplitArrangementDimensionRange : NSCopying {
@@ -38828,7 +39291,7 @@ namespace UIKit {
 		UISplitArrangementDimension Maximum { get; set; }
 	}
 
-	[NoTV, NoMacCatalyst, iOS (27, 1)]
+	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface UISplitArrangementViewProperties : NSCopying {
@@ -38846,7 +39309,7 @@ namespace UIKit {
 		nfloat LayoutPriority { get; set; }
 	}
 
-	[NoTV, NoMacCatalyst, iOS (27, 1)]
+	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 	[BaseType (typeof (UIArrangement))]
 	[DisableDefaultCtor]
 	interface UISplitArrangement {
@@ -38864,7 +39327,7 @@ namespace UIKit {
 		void SetViewProperties (UISplitArrangementViewProperties viewProperties, UIArrangementViewControllerViewPlacement placement);
 	}
 
-	[NoTV, NoMacCatalyst, iOS (27, 1)]
+	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface UIHinge : NSCopying {
@@ -38875,7 +39338,7 @@ namespace UIKit {
 		nfloat Angle { get; }
 	}
 
-	[NoTV, NoMacCatalyst, iOS (27, 1)]
+	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface UIHingeInteractionUpdate : NSCopying {
@@ -38883,10 +39346,10 @@ namespace UIKit {
 		UIHinge Hinge { get; }
 	}
 
-	[NoTV, NoMacCatalyst, iOS (27, 1)]
+	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 	delegate void UIHingeInteractionUpdateHandler (UIHingeInteraction interaction, UIHingeInteractionUpdate update);
 
-	[NoTV, NoMacCatalyst, iOS (27, 1)]
+	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface UIHingeInteraction : UIInteraction {
@@ -38898,7 +39361,7 @@ namespace UIKit {
 		bool Enabled { [Bind ("isEnabled")] get; set; }
 	}
 
-	[NoTV, NoMacCatalyst, iOS (27, 1)]
+	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	[Sealed]
@@ -38919,13 +39382,13 @@ namespace UIKit {
 		bool Active { [Bind ("isActive")] get; }
 	}
 
-	[NoTV, NoMacCatalyst, iOS (27, 1)]
+	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	[Sealed]
 	interface UIViewReservedRegionIdentifier : NSCopying { }
 
-	[NoTV, NoMacCatalyst, iOS (27, 1)]
+	[TV (27, 2), MacCatalyst (27, 2), iOS (27, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	[Sealed]

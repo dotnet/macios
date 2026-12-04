@@ -18,7 +18,9 @@ namespace Cecil.Tests {
 
 	public partial class ApiTest {
 		static HashSet<string> knownFailuresTypeNamesDifferingOnlyByCase = new HashSet<string> {
+#if !XAMCORE_5_0
 			"Security.SecKeyChain, Security.SecKeychain",
+#endif
 		};
 
 		static HashSet<string> knownFailuresMustStartWithCapitalizationLetter = new HashSet<string> {
@@ -590,7 +592,11 @@ namespace Cecil.Tests {
 			"Security.SecIdentity..ctor(ObjCRuntime.NativeHandle, System.Boolean)",
 			"Security.SecIdentity2..ctor(ObjCRuntime.NativeHandle, System.Boolean)",
 			"Security.SecKey..ctor(ObjCRuntime.NativeHandle, System.Boolean)",
+#if XAMCORE_5_0
+			"Security.SecKeychain2..ctor(ObjCRuntime.NativeHandle, System.Boolean)",
+#else
 			"Security.SecKeychain..ctor(ObjCRuntime.NativeHandle, System.Boolean)",
+#endif
 			"Security.SecPolicy..ctor(ObjCRuntime.NativeHandle, System.Boolean)",
 			"Security.SecProtocolMetadata..ctor(ObjCRuntime.NativeHandle, System.Boolean)",
 			"Security.SecProtocolOptions..ctor(ObjCRuntime.NativeHandle, System.Boolean)",

@@ -321,29 +321,43 @@ namespace Photos {
 		UserPick = (1 << 1),
 	}
 
+	/// <summary>Enumerates which original resource to use for an asset that has both a compressed and a raw version.</summary>
 	[TV (27, 0), Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum PHOriginalResourceChoice : long {
+		/// <summary>The compressed version, such as a JPEG image.</summary>
 		Compressed = 0,
+		/// <summary>The raw version.</summary>
 		Raw = 1,
 	}
 
+	/// <summary>Enumerates how an asset has been adjusted.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum PHAssetAdjustmentsState : long {
+		/// <summary>The asset hasn't been adjusted.</summary>
 		None = 0,
+		/// <summary>The user adjusted the asset.</summary>
 		UserAdjusted = 2,
+		/// <summary>The camera automatically adjusted the asset.</summary>
 		CameraAutoAdjusted = 3,
 	}
 
+	/// <summary>Enumerates the star ratings that can be given to an asset.</summary>
 	[TV (27, 0), Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum PHAssetRating : long {
+		/// <summary>The asset has no rating.</summary>
 		Unset = 0,
+		/// <summary>A rating of one star.</summary>
 		One,
+		/// <summary>A rating of two stars.</summary>
 		Two,
+		/// <summary>A rating of three stars.</summary>
 		Three,
+		/// <summary>A rating of four stars.</summary>
 		Four,
+		/// <summary>A rating of five stars.</summary>
 		Five,
 	}
 
@@ -441,12 +455,17 @@ namespace Photos {
 		VideoLooping = 5,
 	}
 
+	/// <summary>Enumerates the playback variations of an asset.</summary>
 	[TV (11, 0), Mac (10, 15), iOS (11, 0), MacCatalyst (13, 1)]
 	[Native]
 	public enum PHAssetPlaybackVariation : long {
+		/// <summary>The asset has no playback variation.</summary>
 		None = 0,
+		/// <summary>The asset plays as a loop.</summary>
 		AutoLoop = 1,
+		/// <summary>The asset plays forward and then backward, in a loop.</summary>
 		Mirror = 2,
+		/// <summary>The asset shows a long exposure effect.</summary>
 		LongExposure = 3,
 	}
 
@@ -547,47 +566,76 @@ namespace Photos {
 		SdofPlusOriginal_OriginalImage = 9,
 	}
 
+	/// <summary>Enumerates the error codes reported by the Photos framework.</summary>
 	[ErrorDomain ("PHPhotosErrorDomain")]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHPhotosError : long {
+		/// <summary>An internal error occurred.</summary>
 		InternalError = -1,
+		/// <summary>The user cancelled the operation.</summary>
 		UserCancelled = 3072,
+		/// <summary>The volume that contains the photo library is offline.</summary>
 		LibraryVolumeOffline = 3114,
+		/// <summary>The photo library is unavailable because the user moved, renamed, or deleted the system photo library.</summary>
 		RelinquishingLibraryBundleToWriter = 3142,
+		/// <summary>The system photo library is being switched.</summary>
 		SwitchingSystemPhotoLibrary = 3143,
+		/// <summary>The request needs network access, and network access wasn't enabled.</summary>
 		NetworkAccessRequired = 3164,
+		/// <summary>A network error occurred.</summary>
 		NetworkError = 3169,
+		/// <summary>No object was found for the identifier.</summary>
 		IdentifierNotFound = 3201,
+		/// <summary>More than one object was found for the identifier.</summary>
 		MultipleIdentifiersFound = 3202,
+		/// <summary>The requested change isn't supported.</summary>
 		ChangeNotSupported = 3300,
+		/// <summary>The operation was interrupted.</summary>
 		OperationInterrupted = 3301,
+		/// <summary>The resource is invalid.</summary>
 		InvalidResource = 3302,
+		/// <summary>A required resource is missing.</summary>
 		MissingResource = 3303,
+		/// <summary>There isn't enough space to complete the operation.</summary>
 		NotEnoughSpace = 3305,
+		/// <summary>The request isn't supported for this asset.</summary>
 		RequestNotSupportedForAsset = 3306,
+		/// <summary>A limit was exceeded.</summary>
 		LimitExceeded = 3307,
+		/// <summary>Access to the photo library is restricted.</summary>
 		AccessRestricted = 3310,
+		/// <summary>The user denied access to the photo library.</summary>
 		AccessUserDenied = 3311,
+		/// <summary>The photo library is inside a File Provider sync root, which isn't supported.</summary>
 		LibraryInFileProviderSyncRoot = 5423,
+		/// <summary>The persistent change token has expired.</summary>
 		PersistentChangeTokenExpired = 3105,
+		/// <summary>The details of the persistent changes aren't available.</summary>
 		PersistentChangeDetailsUnavailable = 3210,
 	}
 
+	/// <summary>Enumerates the levels of access an app can request to the photo library.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum PHAccessLevel : long {
+		/// <summary>The app can only add items to the photo library.</summary>
 		AddOnly = 1,
+		/// <summary>The app can read from and write to the photo library.</summary>
 		ReadWrite = 2,
 	}
 
+	/// <summary>Enumerates the types of objects in the photo library.</summary>
 	[TV (16, 0), iOS (16, 0)]
 	[MacCatalyst (16, 0)]
 	[Native]
 	public enum PHObjectType : long {
+		/// <summary>An asset, such as a photo or video.</summary>
 		Asset = 1,
+		/// <summary>A collection of assets, such as an album or moment.</summary>
 		AssetCollection = 2,
+		/// <summary>A list of collections.</summary>
 		CollectionList = 3,
 	}
 }

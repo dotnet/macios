@@ -91,6 +91,10 @@ variables:
 - name: system.debug
   value: false
 
+# Work around a possible ACES bug that leaves ~/.dotnet unwritable; see https://github.com/dotnet/macios/issues/27230.
+- name: DOTNET_CLI_HOME
+  value: $(Agent.TempDirectory)/dotnet-cli-home
+
 # Tighten the needed network calls to comply with restrictions
 # See https://devdiv.visualstudio.com/DevDiv/_git/Xamarin.yaml-templates/pullrequest/749941
 - name: DOTNET_CLI_TELEMETRY_OPTOUT

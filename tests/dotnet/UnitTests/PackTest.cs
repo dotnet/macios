@@ -590,8 +590,10 @@ namespace Xamarin.Tests {
 
 			var properties = GetDefaultProperties ();
 			var rv = DotNet.AssertPackFailure (project_path, properties);
-			AssertErrorMessages (BinLog.GetBuildLogErrors (rv.BinLogPath).ToArray (),
+			var errors = BinLog.GetBuildLogErrors (rv.BinLogPath).ToArray ();
+			AssertErrorMessages (errors,
 				"Creating a NuGet package (for instance with 'dotnet pack') is not supported for app or app extension projects.");
+			Assert.That (errors [0].Code, Is.EqualTo ("MT7204"), "Error code");
 		}
 	}
 }

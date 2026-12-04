@@ -240,7 +240,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	</Target>
 
 	<!--
-		Creating a NuGet package from an app project isn't supported.
+		Creating a NuGet package from an app or app extension project isn't supported.
 
 		This target is added to TargetsForTfmSpecificContentInPackage so that it runs for every target framework,
 		both when the project has a single target framework and when it has multiple target frameworks.
@@ -251,7 +251,12 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<TargetsForTfmSpecificContentInPackage>_ValidateNotPackingApp;$(TargetsForTfmSpecificContentInPackage)</TargetsForTfmSpecificContentInPackage>
 	</PropertyGroup>
 	<Target Name="_ValidateNotPackingApp">
-		<Error Condition="'$(OutputType)' == 'Exe'" Text="Creating a NuGet package (for instance with 'dotnet pack') is not supported for app projects." />
+		<MacDevMessage
+			Condition="'$(OutputType)' == 'Exe' Or '$(IsAppExtension)' == 'true'"
+			Error="true"
+			ErrorCode="7204"
+			ResourceName="E7204"
+			/>
 	</Target>
 
 	<!--

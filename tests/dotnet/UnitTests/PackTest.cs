@@ -575,13 +575,14 @@ namespace Xamarin.Tests {
 		}
 
 		[Test]
-		[TestCase (ApplePlatform.iOS)]
-		[TestCase (ApplePlatform.MacCatalyst)]
-		[TestCase (ApplePlatform.TVOS)]
-		[TestCase (ApplePlatform.MacOSX)]
-		public void AppProject (ApplePlatform platform)
+		[TestCase (ApplePlatform.iOS, "MySimpleApp")]
+		[TestCase (ApplePlatform.MacCatalyst, "MySimpleApp")]
+		[TestCase (ApplePlatform.TVOS, "MySimpleApp")]
+		[TestCase (ApplePlatform.MacOSX, "MySimpleApp")]
+		[TestCase (ApplePlatform.iOS, "ExtensionProject")]
+		[TestCase (ApplePlatform.MacOSX, "ExtensionProject")]
+		public void AppProject (ApplePlatform platform, string project)
 		{
-			var project = "MySimpleApp";
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 
 			var project_path = GetProjectPath (project, platform: platform);
@@ -590,7 +591,7 @@ namespace Xamarin.Tests {
 			var properties = GetDefaultProperties ();
 			var rv = DotNet.AssertPackFailure (project_path, properties);
 			AssertErrorMessages (BinLog.GetBuildLogErrors (rv.BinLogPath).ToArray (),
-				"Creating a NuGet package (for instance with 'dotnet pack') is not supported for app projects.");
+				"Creating a NuGet package (for instance with 'dotnet pack') is not supported for app or app extension projects.");
 		}
 	}
 }

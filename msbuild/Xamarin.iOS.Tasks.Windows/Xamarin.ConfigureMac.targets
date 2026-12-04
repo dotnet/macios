@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<PropertyGroup>
+		<_ConfigureMacTaskFramework Condition="'$(_UseDesktopTaskAssemblies)' == 'true'">netstandard2.0</_ConfigureMacTaskFramework>
+		<_ConfigureMacTaskFramework Condition="'$(_UseDesktopTaskAssemblies)' != 'true'">net12.0</_ConfigureMacTaskFramework>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<!-- 'dotnet run' with ServerAddress set runs the app on the remote Mac through a local proxy (see _ComputeRemoteRunArguments). -->
+		<_UseRemoteRun Condition="'$(_UseRemoteRun)' == '' And '$(ServerAddress)' != '' And '$(SdkIsMobile)' == 'true'">true</_UseRemoteRun>
+		<_ComputeRemoteRunArgumentsDependsOn Condition="'$(_UseRemoteRun)' == 'true'">_ComputeRemoteRunMacBuildPath;_GenerateBundleName;_ComputeRemoteRunArguments</_ComputeRemoteRunArgumentsDependsOn>
+		<_RemoteRunProxyPath>$(MSBuildThisFileDirectory)ConfigureMac/net12.0/Xamarin.Messaging.Remote.Run.dll</_RemoteRunProxyPath>
+	</PropertyGroup>
+
+	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.Messaging.GenerateBuildSessionId" AssemblyFile="$(_TaskAssemblyName)" />
+	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.Messaging.Remote.Tasks.ConfigureMac" AssemblyFile="$(MSBuildThisFileDirectory)ConfigureMac/$(_ConfigureMacTaskFramework)/Xamarin.Messaging.Remote.Tasks.dll" />
+	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.Messaging.Remote.Tasks.ConfigureSigning" AssemblyFile="$(MSBuildThisFileDirectory)ConfigureMac/$(_ConfigureMacTaskFramework)/Xamarin.Messaging.Remote.Tasks.dll" />
+	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.Messaging.Remote.Tasks.StreamDeviceLog" AssemblyFile="$(MSBuildThisFileDirectory)ConfigureMac/$(_ConfigureMacTaskFramework)/Xamarin.Messaging.Remote.Tasks.dll" />
+	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.Messaging.Remote.Tasks.SubscribeToDeviceUpdates" AssemblyFile="$(MSBuildThisFileDirectory)ConfigureMac/$(_ConfigureMacTaskFramework)/Xamarin.Messaging.Remote.Tasks.dll" />
+
+	<Target Name="ConfigureMac" Returns="$(RemoteDotNetRoot)">
+		<PropertyGroup>
+			<ServerSshPort Condition="'$(ServerSshPort)' == ''">22</ServerSshPort>
+			<ResetRemoteCache Condition="'$(ResetRemoteCache)' == ''">false</ResetRemoteCache>
+			<OverwriteRemoteNuGetConfig Condition="'$(OverwriteRemoteNuGetConfig)' == ''">false</OverwriteRemoteNuGetConfig>
+		</PropertyGroup>
+
+		<GenerateBuildSessionId
+			MessagingVersion="$(MessagingVersion)"
+			ProjectFullPath="$(MSBuildProjectFullPath)"
+			ProjectName="$(MSBuildProjectName)"
+			TargetFramework="$(TargetFramework)"
+			VisualStudioProcessId="$(VisualStudioProcessId)">
+			<Output TaskParameter="AgentVersion" PropertyName="_ConfigureMacAgentVersion" />
+		</GenerateBuildSessionId>
+
+		<Xamarin.Messaging.Remote.Tasks.ConfigureMac
+			BrokerAgentZip="$(MSBuildThisFileDirectory)Broker.zip"
+			BuildAgentZip="$(MSBuildThisFileDirectory)Build.zip"
+			DotNetSdkFeed="$(DotNetSdkFeed)"
+			DotNetSdkVersion="$(NETCoreSdkVersion)"
+			IosWorkloadManifestVersion="$(IosWorkloadManifestVersion)"
+			LocalDotNetRoot="$(NetCoreRoot)"
+			MessagingVersion="$(_ConfigureMacAgentVersion)"
+			OverwriteRemoteNuGetConfig="$(OverwriteRemoteNuGetConfig)"
+			ProjectFile="$(MSBuildProjectFullPath)"
+			RemoteBasePath="$(RemoteBasePath)"
+			RemoteNuGetConfigFile="$(RemoteNuGetConfigFile)"
+			ResetRemoteCache="$(ResetRemoteCache)"
+			ServerAddress="$(ServerAddress)"
+			ServerFingerprint="$(ServerFingerprint)"
+			ServerPasswordFile="$(ServerPasswordFile)"
+			ServerSshPort="$(ServerSshPort)"
+			ServerUser="$(ServerUser)"
+			SSHKey="$(SSHKey)"
+			SSHPassPhraseFile="$(SSHPassPhraseFile)"
+			XcodeLocation="$(XcodeLocation)">
+			<Output TaskParameter="RemoteArchitecture" PropertyName="RemoteArchitecture" />
+			<Output TaskParameter="RemoteBasePath" PropertyName="ConfiguredRemoteBasePath" />
+			<Output TaskParameter="RemoteDotNetRoot" PropertyName="RemoteDotNetRoot" />
+			<Output TaskParameter="RemoteHomeDirectory" PropertyName="RemoteHomeDirectory" />
+		</Xamarin.Messaging.Remote.Tasks.ConfigureMac>
+
+		<Error Condition="!$(RemoteDotNetRoot.StartsWith('/'))" Text="ConfigureMac did not return an absolute remote .NET SDK directory." />
+		<PropertyGroup>
+			<_ConfiguredMacInCurrentInvocation>true</_ConfiguredMacInCurrentInvocation>
+		</PropertyGroup>
+	</Target>
+
+	<!--
+		'dotnet run' only needs to know where the app was built on the Mac, which SayHello computes as
+		$(BuildsPath)/$(BuildAppName)/$(BuildSessionId) (BuildsPath defaults to $(BasePath)/Builds, and BasePath to
+		RemoteBasePath). When that's an absolute path, compute it here, so that EnsureMacConnection doesn't connect to
+		the Mac (SayHello takes several seconds, on every run). Otherwise SayHello computes it as before.
+	-->
+	<Target Name="_ComputeRemoteRunMacBuildPath" Condition="'$(_UseRemoteRun)' == 'true' And '$(MacBuildPath)' == '' And $([MSBuild]::IsOSPlatform('windows'))" DependsOnTargets="_GenerateBuildSessionId">
+		<PropertyGroup>
+			<_RemoteRunBasePath>$(BasePath)</_RemoteRunBasePath>
+			<_RemoteRunBasePath Condition="'$(_RemoteRunBasePath)' == ''">$(RemoteBasePath)</_RemoteRunBasePath>
+			<_RemoteRunBuildsPath>$(BuildsPath)</_RemoteRunBuildsPath>
+			<_RemoteRunBuildsPath Condition="'$(_RemoteRunBuildsPath)' == '' And $(_RemoteRunBasePath.StartsWith('/'))">$(_RemoteRunBasePath.TrimEnd('/'))/Builds</_RemoteRunBuildsPath>
+			<MacBuildPath Condition="$(_RemoteRunBuildsPath.StartsWith('/')) And '$(BuildAppName)' != '' And '$(BuildSessionId)' != ''">$(_RemoteRunBuildsPath.TrimEnd('/'))/$(BuildAppName)/$(BuildSessionId)</MacBuildPath>
+			<_RequiresMacConnection Condition="'$(MacBuildPath)' != ''">false</_RequiresMacConnection>
+		</PropertyGroup>
+	</Target>
+
+	<!--
+		Computes RunCommand/RunArguments for 'dotnet run' when building remotely. The proxy runs on this
+		machine, connects to the Mac, installs and launches the app there, and forwards its output.
+		All the inputs are written to a response file, one 'Name=Value' per line. See docs/building-apps/build-targets.md.
+	-->
+	<Target Name="_ComputeRemoteRunArguments" Condition="'$(_UseRemoteRun)' == 'true' And '$(Help)' != 'true'">
+		<Error Condition="'$(Device)' == ''" Text="The 'Device' property must be set to the UDID or name of the device or simulator to run the app on when running the app on a remote Mac." />
+		<Error Condition="'$(RemoteDotNetRoot)' == ''" Text="The 'RemoteDotNetRoot' property must be set to the remote .NET SDK directory returned by the ConfigureMac target." />
+		<Error Condition="'$(MacBuildPath)' == '' And $([MSBuild]::IsOSPlatform('windows'))" Text="Could not determine where the app was built on the remote Mac. Make sure the connection to the Mac succeeds." />
+		<Error Condition="'$(MacBuildPath)' == '' And !$([MSBuild]::IsOSPlatform('windows')) And !$([MSBuild]::IsOSPlatform('osx'))" Text="Running an app on a remote Mac from this operating system isn't supported yet, because the app can't be built on the remote Mac from this operating system." />
+		<Error Condition="!Exists('$(_RemoteRunProxyPath)')" Text="Could not find the remote run proxy at '$(_RemoteRunProxyPath)'." />
+
+		<PropertyGroup>
+			<ServerSshPort Condition="'$(ServerSshPort)' == ''">22</ServerSshPort>
+			<_RemoteRunResponseFile>$(MSBuildProjectDirectory)/$(IntermediateOutputPath)remote-run.rsp</_RemoteRunResponseFile>
+			<_RemoteRunAppBundleRelativePath>$(_AppBundlePath.Replace('\', '/').TrimEnd('/'))</_RemoteRunAppBundleRelativePath>
+			<!-- On Windows the app is built in the remote build directory returned by SayHello; on a Mac the proxy uses AppBundlePath. -->
+			<_RemoteRunRemoteAppBundlePath Condition="'$(MacBuildPath)' != ''">$(MacBuildPath.TrimEnd('/'))/$(_RemoteRunAppBundleRelativePath)</_RemoteRunRemoteAppBundlePath>
+			<!-- Make the Mac use the same iOS pack version as this machine. -->
+			<_RemoteRunMlaunchRelativePath Condition="'$(NetCoreRoot)' != '' And $([System.String]::Copy('$(MlaunchPath)').StartsWith('$(NetCoreRoot)'))">$([MSBuild]::MakeRelative('$(NetCoreRoot)', '$(MlaunchPath)').Replace('\', '/'))</_RemoteRunMlaunchRelativePath>
+			<_RemoteRunWaitForExit>$(WaitForExit)</_RemoteRunWaitForExit>
+			<_RemoteRunWaitForExit Condition="'$(_RemoteRunWaitForExit)' == ''">true</_RemoteRunWaitForExit>
+			<_RemoteRunDotNetHost>$(DOTNET_HOST_PATH)</_RemoteRunDotNetHost>
+			<_RemoteRunDotNetHost Condition="'$(_RemoteRunDotNetHost)' == '' And $([MSBuild]::IsOSPlatform('windows'))">$(NetCoreRoot)dotnet.exe</_RemoteRunDotNetHost>
+			<_RemoteRunDotNetHost Condition="'$(_RemoteRunDotNetHost)' == ''">$(NetCoreRoot)dotnet</_RemoteRunDotNetHost>
+		</PropertyGroup>
+
+		<ItemGroup>
+			<_RemoteRunEnvironmentVariable Include="@(RuntimeEnvironmentVariable->'%(Identity)=%(Value)')" Condition="'%(RuntimeEnvironmentVariable.Value)' != ''" />
+			<_RemoteRunEnvironmentVariable Include="@(RuntimeEnvironmentVariable)" Condition="'%(RuntimeEnvironmentVariable.Value)' == ''" />
+			<_RemoteRunMlaunchArgument Include="@(MlaunchAdditionalArguments)" />
+			<!-- Unescape the list, so that callers that escape every property value (like Visual Studio) can pass several arguments. -->
+			<_RemoteRunMlaunchArgument Include="$([MSBuild]::Unescape('$(MlaunchAdditionalArgumentsProperty)'))" Condition="'$(MlaunchAdditionalArgumentsProperty)' != ''" />
+
+			<_RemoteRunInput Include="ServerAddress" Value="$(ServerAddress)" />
+			<_RemoteRunInput Include="ServerSshPort" Value="$(ServerSshPort)" />
+			<_RemoteRunInput Include="ServerUser" Value="$(ServerUser)" />
+			<_RemoteRunInput Include="ServerFingerprint" Value="$(ServerFingerprint)" />
+			<_RemoteRunInput Include="ServerPasswordFile" Value="$(ServerPasswordFile)" />
+			<_RemoteRunInput Include="SSHKey" Value="$(SSHKey)" />
+			<_RemoteRunInput Include="SSHPassPhraseFile" Value="$(SSHPassPhraseFile)" />
+			<_RemoteRunInput Include="RemoteBasePath" Value="$(RemoteBasePath)" />
+			<_RemoteRunInput Include="RemoteDotNetRoot" Value="$(RemoteDotNetRoot)" />
+			<_RemoteRunInput Include="XcodeLocation" Value="$(XcodeLocation)" />
+			<_RemoteRunInput Include="ProjectFile" Value="$(MSBuildProjectFullPath)" />
+			<_RemoteRunInput Include="ProjectDirectory" Value="$(MSBuildProjectDirectory)" />
+			<_RemoteRunInput Include="AppBundlePath" Value="$(MSBuildProjectDirectory)/$(_RemoteRunAppBundleRelativePath)" />
+			<_RemoteRunInput Include="AppBundleRelativePath" Value="$(_RemoteRunAppBundleRelativePath)" />
+			<_RemoteRunInput Include="RemoteAppBundlePath" Value="$(_RemoteRunRemoteAppBundlePath)" />
+			<_RemoteRunInput Include="MlaunchRelativePath" Value="$(_RemoteRunMlaunchRelativePath)" />
+			<_RemoteRunInput Include="BuildSessionId" Value="$(BuildSessionId)" />
+			<_RemoteRunInput Include="BuildAppName" Value="$(BuildAppName)" />
+			<_RemoteRunInput Include="Configuration" Value="$(Configuration)" />
+			<_RemoteRunInput Include="TargetFramework" Value="$(TargetFramework)" />
+			<_RemoteRunInput Include="RuntimeIdentifier" Value="$(RuntimeIdentifier)" />
+			<_RemoteRunInput Include="SdkIsSimulator" Value="$(_SdkIsSimulator)" />
+			<_RemoteRunInput Include="Device" Value="$(Device)" />
+			<_RemoteRunInput Include="WaitForExit" Value="$(_RemoteRunWaitForExit)" />
+			<_RemoteRunInput Include="StandardOutputPath" Value="$(StandardOutputPath)" />
+			<_RemoteRunInput Include="StandardErrorPath" Value="$(StandardErrorPath)" />
+			<!-- The proxy forwards this local port to the app's CoreCLR debugger on the Mac, and sets the CoreCLR debugger environment variables. -->
+			<_RemoteRunInput Include="DebugPort" Value="$(XamarinDebugPort)" />
+			<_RemoteRunInput Include="PipeName" Value="$(RemoteRunPipeName)" />
+			<_RemoteRunInput Include="UseDeviceTunnel" Value="$(RemoteRunUseDeviceTunnel)" />
+			<!-- The debugger connects to an app extension, which has its debugger settings built in and listens on DebugPort itself. -->
+			<_RemoteRunInput Include="DebugAppExtension" Value="$(RemoteRunDebugAppExtension)" />
+			<_RemoteRunInput Include="Verbose" Value="$(RemoteRunVerbose)" />
+
+			<_RemoteRunLine Include="@(_RemoteRunInput->'%(Identity)=%(Value)')" Condition="'%(_RemoteRunInput.Value)' != ''" />
+			<_RemoteRunLine Include="@(_RemoteRunEnvironmentVariable->'EnvironmentVariable=%(Identity)')" />
+			<_RemoteRunLine Include="@(_RemoteRunMlaunchArgument->'MlaunchArgument=%(Identity)')" />
+		</ItemGroup>
+
+		<WriteLinesToFile File="$(_RemoteRunResponseFile)" Lines="@(_RemoteRunLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+
+		<ItemGroup>
+			<FileWrites Include="$(_RemoteRunResponseFile)" />
+		</ItemGroup>
+
+		<PropertyGroup>
+			<RunCommand>$(_RemoteRunDotNetHost)</RunCommand>
+			<RunArguments>"$(_RemoteRunProxyPath)" "@$(_RemoteRunResponseFile)"</RunArguments>
+		</PropertyGroup>
+	</Target>
+
+	<!-- Long-running target: it only returns once the caller sends Stop or closes the pipe. See docs/building-apps/build-targets.md. -->
+	<Target Name="SubscribeToDeviceUpdates">
+		<Error Condition="'$(DeviceUpdatesPipeName)' == ''" Text="The 'DeviceUpdatesPipeName' property must be set to the name of a named pipe created by the caller." />
+		<PropertyGroup>
+			<ServerSshPort Condition="'$(ServerSshPort)' == ''">22</ServerSshPort>
+			<!-- Only pass the RuntimeIdentifier if the user set it, so that the snapshots match what ComputeAvailableDevices returns. -->
+			<_DeviceUpdatesRuntimeIdentifier Condition="'$(_XamarinUsingDefaultRuntimeIdentifier)' != 'true'">$(RuntimeIdentifier)</_DeviceUpdatesRuntimeIdentifier>
+		</PropertyGroup>
+		<Xamarin.Messaging.Remote.Tasks.SubscribeToDeviceUpdates
+			Configuration="$(Configuration)"
+			PipeName="$(DeviceUpdatesPipeName)"
+			ProjectFile="$(MSBuildProjectFullPath)"
+			RemoteBasePath="$(RemoteBasePath)"
+			RemoteDotNetRoot="$(RemoteDotNetRoot)"
+			RuntimeIdentifier="$(_DeviceUpdatesRuntimeIdentifier)"
+			ServerAddress="$(ServerAddress)"
+			ServerFingerprint="$(ServerFingerprint)"
+			ServerPasswordFile="$(ServerPasswordFile)"
+			ServerSshPort="$(ServerSshPort)"
+			ServerUser="$(ServerUser)"
+			SessionId="$(BuildSessionId)"
+			SSHKey="$(SSHKey)"
+			SSHPassPhraseFile="$(SSHPassPhraseFile)"
+			TargetFramework="$(TargetFramework)"
+			XcodeLocation="$(XcodeLocation)"
+		/>
+	</Target>
+
+	<!-- Long-running target: it only returns once the caller sends Stop or closes the pipe. See docs/building-apps/build-targets.md. -->
+	<Target Name="StreamDeviceLog">
+		<Error Condition="'$(DeviceLogPipeName)' == ''" Text="The 'DeviceLogPipeName' property must be set to the name of a named pipe created by the caller." />
+		<Error Condition="'$(Device)' == ''" Text="The 'Device' property must be set to the UDID or name of the device or simulator to stream the log from." />
+		<PropertyGroup>
+			<ServerSshPort Condition="'$(ServerSshPort)' == ''">22</ServerSshPort>
+		</PropertyGroup>
+		<Xamarin.Messaging.Remote.Tasks.StreamDeviceLog
+			Device="$(Device)"
+			PipeName="$(DeviceLogPipeName)"
+			RemoteBasePath="$(RemoteBasePath)"
+			RemoteDotNetRoot="$(RemoteDotNetRoot)"
+			ServerAddress="$(ServerAddress)"
+			ServerFingerprint="$(ServerFingerprint)"
+			ServerPasswordFile="$(ServerPasswordFile)"
+			ServerSshPort="$(ServerSshPort)"
+			ServerUser="$(ServerUser)"
+			SessionId="$(BuildSessionId)"
+			SSHKey="$(SSHKey)"
+			SSHPassPhraseFile="$(SSHPassPhraseFile)"
+			XcodeLocation="$(XcodeLocation)"
+		/>
+	</Target>
+
+	<!-- Automatic provisioning with an App Store Connect API key. See docs/building-apps/build-targets.md. -->
+	<PropertyGroup>
+		<_ConfigureSigningDependsOn Condition="'$(ConfigureSigningIncludeAvailableDevices)' == 'true'">ComputeAvailableDevices</_ConfigureSigningDependsOn>
+	</PropertyGroup>
+
+	<Target Name="ConfigureSigning" DependsOnTargets="$(_ConfigureSigningDependsOn)">
+		<PropertyGroup>
+			<ServerSshPort Condition="'$(ServerSshPort)' == ''">22</ServerSshPort>
+			<SaveSigningToFiles Condition="'$(SaveSigningToFiles)' == ''">false</SaveSigningToFiles>
+		</PropertyGroup>
+		<ItemGroup>
+			<!-- ConfigureSigningDevices is easier to pass on the command line than items. Simulators in @(Devices) are ignored by the task. -->
+			<_ConfigureSigningDevice Include="@(ConfigureSigningDevice)" />
+			<_ConfigureSigningDevice Include="$(ConfigureSigningDevices)" />
+			<_ConfigureSigningDevice Include="@(Devices)" Condition="'$(ConfigureSigningIncludeAvailableDevices)' == 'true'" />
+		</ItemGroup>
+		<Xamarin.Messaging.Remote.Tasks.ConfigureSigning
+			AppStoreConnectIssuerId="$(AppStoreConnectIssuerId)"
+			AppStoreConnectKeyFile="$(AppStoreConnectKeyFile)"
+			AppStoreConnectKeyId="$(AppStoreConnectKeyId)"
+			BundleIdentifier="$(ApplicationId)"
+			CertificatePasswordFile="$(CertificatePasswordFile)"
+			Devices="@(_ConfigureSigningDevice)"
+			Entitlements="$(CodesignEntitlements)"
+			Keychain="$(CodesignKeychain)"
+			KeychainPasswordFile="$(KeychainPasswordFile)"
+			Platform="$(_PlatformName)"
+			SaveSigningToFiles="$(SaveSigningToFiles)"
+			ServerAddress="$(ServerAddress)"
+			ServerFingerprint="$(ServerFingerprint)"
+			ServerPasswordFile="$(ServerPasswordFile)"
+			ServerSshPort="$(ServerSshPort)"
+			ServerUser="$(ServerUser)"
+			SessionId="$(BuildSessionId)"
+			SigningOutputDirectory="$(SigningOutputDirectory)"
+			SSHKey="$(SSHKey)"
+			SSHPassPhraseFile="$(SSHPassPhraseFile)"
+			TeamId="$(TeamId)"
+			XcodeLocation="$(XcodeLocation)">
+			<Output TaskParameter="CertificateFile" PropertyName="SigningCertificateFile" />
+			<Output TaskParameter="CodesignKey" PropertyName="CodesignKey" />
+			<Output TaskParameter="CodesignKeyThumbprint" PropertyName="CodesignKeyThumbprint" />
+			<Output TaskParameter="CodesignProvision" PropertyName="CodesignProvision" />
+			<Output TaskParameter="ProvisioningProfileFile" PropertyName="ProvisioningProfileFile" />
+			<Output TaskParameter="ProvisioningProfileName" PropertyName="ProvisioningProfileName" />
+		</Xamarin.Messaging.Remote.Tasks.ConfigureSigning>
+	</Target>
+</Project>

@@ -455,7 +455,6 @@ build-pipeline.yml (Entry Point - CI)
     │   │           └─► templates/build/build.yml
     │   │               ├─► templates/common/checkout.yml
     │   │               ├─► templates/common/setup.yml
-    │   │               │   └─► agent-cleanser/v1.yml@yaml-templates
     │   │               ├─► install-certificates.yml@yaml-templates
     │   │               ├─► scripts/bash/build-macios.sh
     │   │               ├─► scripts/bash/build-nugets.sh
@@ -592,7 +591,6 @@ build-pull-request.yml (Entry Point - PR)
                             ├─► templates/common/checkout.yml
                             │
                             ├─► templates/common/setup.yml
-                            │   ├─► agent-cleanser/v1.yml@yaml-templates
                             │   ├─► scripts/disable-codeql-arm64.sh
                             │   ├─► scripts/bash/fix-github-ssh-key.sh
                             │   ├─► scripts/show_bot_info.ps1

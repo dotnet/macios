@@ -116,7 +116,7 @@ namespace Xamarin.Tests {
 			Assert.That (lines, Does.Contain ("SdkIsSimulator=true"), "SdkIsSimulator");
 			Assert.That (lines, Does.Contain ("WaitForExit=true"), "WaitForExit");
 			Assert.That (lines, Does.Contain ("DebugPort=10000"), "DebugPort");
-			Assert.That (lines, Does.Contain ("HotReloadPort=10001"), "HotReloadPort");
+			Assert.That (lines, Has.None.StartsWith ("HotReloadPort="), "HotReloadPort (disabled)");
 			Assert.That (lines, Has.None.Contains ("__XAMARIN_DEBUG_"), "No Mono debug settings");
 			Assert.That (lines, Has.Some.StartsWith ("AppBundleRelativePath=bin/Debug/"), "AppBundleRelativePath");
 			Assert.That (lines, Has.None.StartsWith ("ServerPasswordFile="), "No empty values");

@@ -318,8 +318,7 @@ to `true`, and build the debugger settings into the extension: the system
 launches the extension, so it doesn't get the app's environment variables.
 
 `dotnet watch` (Hot Reload) works in the simulator and on devices connected
-over USB. If `IOSDebuggerPort` is set, the proxy forwards that port on the Mac
-to the same port on this machine. Local tunnels requested with
+over USB. Local tunnels requested with
 `LOCAL_TUNNEL_<name>=:<port>` environment variables (Visual Studio's Hot
 Reload) are forwarded to this machine, on devices also over the network.
 

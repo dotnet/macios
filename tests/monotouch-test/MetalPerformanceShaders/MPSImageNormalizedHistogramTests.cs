@@ -8,6 +8,7 @@
 // Copyright 2019 Microsoft Corporation.
 //
 
+using System.Numerics;
 using Metal;
 using MetalPerformanceShaders;
 
@@ -32,12 +33,18 @@ namespace MonoTouchFixtures.MetalPerformanceShaders {
 				Assert.Inconclusive ("Metal is not supported.");
 		}
 
-		[Test]
-		public void Constructors ()
+		[TestCase (false)]
+		[TestCase (true)]
+		public void Constructors (bool histogramForAlpha)
 		{
-			var info = new MPSImageHistogramInfo { NumberOfHistogramEntries = 256 };
+			var info = new MPSImageHistogramInfo {
+				NumberOfHistogramEntries = 256,
+				HistogramForAlpha = histogramForAlpha,
+				MinPixelValue = new Vector4 (0.1f, 0.2f, 0.3f, 0.4f),
+				MaxPixelValue = new Vector4 (0.6f, 0.7f, 0.8f, 0.9f),
+			};
 #if !__MACOS__
-			var obj = new MPSImageNormalizedHistogram (MTLDevice.SystemDefault, ref info);
+			using var obj = new MPSImageNormalizedHistogram (MTLDevice.SystemDefault, ref info);
 #else
 			MPSImageNormalizedHistogram obj = null;
 			try {
@@ -45,13 +52,14 @@ namespace MonoTouchFixtures.MetalPerformanceShaders {
 			} catch (Exception ex) {
 				Assert.Fail (ex.Message);
 			}
+			using var _ = obj;
 #endif
 			Assert.That (obj, Is.Not.Null, "MPSImageNormalizedHistogram obj");
 			var rv = obj.HistogramInfo;
 			Asserts.AreEqual (info, rv, "HistogramInfo");
 
 			Assert.That (obj.ZeroHistogram, Is.True, "ZeroHistogram");
-			Assert.That (obj.GetHistogramSize (MTLPixelFormat.RGBA16Sint), Is.EqualTo ((nuint) 3072), "HistogramSizeForSourceFormat");
+			Assert.That (obj.GetHistogramSize (MTLPixelFormat.RGBA16Sint), Is.EqualTo ((nuint) (histogramForAlpha ? 4096 : 3072)), "HistogramSizeForSourceFormat");
 
 			var crs = obj.ClipRectSource;
 			Assert.That (crs.Origin.X, Is.EqualTo ((nint) 0), "ClipRectSource.Origin.X");

@@ -1,5 +1,6 @@
 // Copyright 2017 Microsoft Inc. All rights reserved.
 
+using System.Numerics;
 using Metal;
 using MetalPerformanceShaders;
 
@@ -29,11 +30,16 @@ namespace MonoTouchFixtures.MetalPerformanceShaders {
 				Assert.Inconclusive ("Metal is not supported");
 		}
 
-		[Test]
-		public void Constructors ()
+		[TestCase (false)]
+		[TestCase (true)]
+		public void Constructors (bool histogramForAlpha)
 		{
-			MPSImageHistogramInfo info = new MPSImageHistogramInfo ();
-			info.NumberOfHistogramEntries = 256;
+			var info = new MPSImageHistogramInfo {
+				NumberOfHistogramEntries = 256,
+				HistogramForAlpha = histogramForAlpha,
+				MinPixelValue = new Vector4 (0.1f, 0.2f, 0.3f, 0.4f),
+				MaxPixelValue = new Vector4 (0.6f, 0.7f, 0.8f, 0.9f),
+			};
 			using (var obj = new MPSImageHistogram (MTLDevice.SystemDefault, ref info)) {
 				var rv = obj.HistogramInfo;
 				Asserts.AreEqual (info, rv, "HistogramForAlpha");
@@ -45,7 +51,7 @@ namespace MonoTouchFixtures.MetalPerformanceShaders {
 					// > /BuildRoot/Library/Caches/com.apple.xbs/Sources/MetalImage/MetalImage-39.3/MetalImage/Filters/MIHistogram.mm:103: failed assertion `[MPSImageHistogram histogramSizeForSourceFormat:] unsupported texture format: 114'
 					// I made sure the MTLPixelFormat values I tested with were also added in iOS 9, so that's not the problem.
 					// Conclusion: just avoid executing HistogramSizeForSourceFormat on anything below iOS 10.rm 
-					Assert.That (obj.GetHistogramSize (MTLPixelFormat.RGBA16Sint), Is.EqualTo ((nuint) 3072), "HistogramSizeForSourceFormat");
+					Assert.That (obj.GetHistogramSize (MTLPixelFormat.RGBA16Sint), Is.EqualTo ((nuint) (histogramForAlpha ? 4096 : 3072)), "HistogramSizeForSourceFormat");
 				}
 				var crs = obj.ClipRectSource;
 				Assert.That (crs.Origin.X, Is.EqualTo ((nint) 0), "ClipRectSource.Origin.X");

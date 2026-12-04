@@ -1839,6 +1839,21 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
         <comment>Shown when an undefined Objective-C class is referenced from inlined-class-gethandle.o.
 {0} - The Objective-C class name. Do not translate Class.GetHandle, InlineClassGetHandle, or the URL.</comment>
     </data>
+    <data name="E7239" xml:space="preserve">
+        <value>The Swift source files in the module '{0}' must all have the same '{1}' metadata, but found different values: '{2}' and '{3}'.</value>
+        <comment>Shown when SwiftSource items in the same Swift module have conflicting metadata.
+{0} - The name of the Swift module.
+{1} - The name of the metadata (for instance 'BridgingHeader').
+{2} - One of the values.
+{3} - Another value.</comment>
+    </data>
+    <data name="E7240" xml:space="preserve">
+        <value>Unable to parse the additional Swift compiler arguments '{0}' for the Swift module '{1}': {2}</value>
+        <comment>Shown when the 'AdditionalArguments' metadata on SwiftSource items can't be parsed.
+{0} - The arguments.
+{1} - The name of the Swift module.
+{2} - The reason the arguments couldn't be parsed.</comment>
+    </data>
     <data name="UseNativeHttpHandlerHasNoEffectOnMacOS" xml:space="preserve">
         <value>The property 'UseNativeHttpHandler' has no effect on macOS. Pass an NSUrlSessionHandler instance directly to the HttpClient constructor to use the native HTTP handler.</value>
         <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>

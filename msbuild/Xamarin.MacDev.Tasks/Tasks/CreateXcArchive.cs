@@ -1,13 +1,17 @@
 using System;
 using System.IO;
 using System.Collections.Generic;
+using System.Linq;
 
 using Microsoft.Build.Framework;
+using Microsoft.Build.Utilities;
 
 using Xamarin.Localization.MSBuild;
+using Xamarin.Messaging.Build.Client;
+using Xamarin.Utils;
 
 namespace Xamarin.MacDev.Tasks {
-	public class CreateXcArchive : XcodeBuildTask {
+	public class CreateXcArchive : XcodeBuildTask, ITaskCallback {
 
 		// Task input parameters
 		public string ProjectPath { get; set; } = string.Empty;
@@ -21,6 +25,8 @@ namespace Xamarin.MacDev.Tasks {
 		public string DerivedDataPath { get; set; } = string.Empty;
 
 		public string PackageCachePath { get; set; } = string.Empty;
+
+		public string [] InputExcludeDirectories { get; set; } = [];
 
 
 		readonly string [] archive_args = new string [] {
@@ -37,7 +43,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			if (!string.IsNullOrEmpty (ProjectPath)) {
 				args.Add ("-project");
-				args.Add (ProjectPath);
+				args.Add (Path.GetFullPath (ProjectPath));
 			}
 
 			if (!string.IsNullOrEmpty (SchemeName)) {
@@ -77,6 +83,13 @@ namespace Xamarin.MacDev.Tasks {
 
 		public override bool Execute ()
 		{
+			if (ShouldExecuteRemotely ()) {
+				ProjectPath = GetRemotePath (ProjectPath);
+				DerivedDataPath = GetRemotePath (DerivedDataPath);
+				PackageCachePath = GetRemotePath (PackageCachePath);
+				return base.Execute ();
+			}
+
 			if (!Directory.Exists (ProjectPath)) {
 				Log.LogError (MSBStrings.XcodeBuild_InvalidItem, ProjectPath);
 				return false;
@@ -84,6 +97,37 @@ namespace Xamarin.MacDev.Tasks {
 
 			return base.Execute ();
 		}
+
+		public IEnumerable<ITaskItem> GetAdditionalItemsToBeCopied ()
+		{
+			if (!Directory.Exists (WorkingDirectory))
+				yield break;
+
+			foreach (var item in GetSourceFiles (WorkingDirectory))
+				yield return item;
+		}
+
+		IEnumerable<ITaskItem> GetSourceFiles (string directory)
+		{
+			var fullPath = Path.GetFullPath (directory).TrimEnd (Path.DirectorySeparatorChar);
+			var comparison = Path.DirectorySeparatorChar == '\\' ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+			if (InputExcludeDirectories.Any (excluded => !string.IsNullOrEmpty (excluded) &&
+				(string.Equals (Path.GetFullPath (excluded).TrimEnd (Path.DirectorySeparatorChar), fullPath, comparison) ||
+				PathUtils.IsPathContained (excluded, directory))))
+				yield break;
+
+			foreach (var file in Directory.EnumerateFiles (directory))
+				yield return new TaskItem (file);
+
+			foreach (var subdirectory in Directory.EnumerateDirectories (directory)) {
+				foreach (var item in GetSourceFiles (subdirectory))
+					yield return item;
+			}
+		}
+
+		public bool ShouldCopyToBuildServer (ITaskItem item) => true;
+
+		public bool ShouldCreateOutputFile (ITaskItem item) => false;
 
 	}
 }

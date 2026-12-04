@@ -27,7 +27,7 @@ namespace Xamarin.MacDev.Tasks {
 		public ITaskItem [] FormatArguments { get; set; } = Array.Empty<ITaskItem> ();
 
 		/// <summary>
-		/// An optional numeric error/warning code (for example 7204, which is shown as 'MT7204').
+		/// An optional numeric error/warning code (for example 7207, which is shown as 'MT7207').
 		/// </summary>
 		public int ErrorCode { get; set; }
 

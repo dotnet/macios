@@ -1839,7 +1839,7 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
         <comment>Shown when an undefined Objective-C class is referenced from inlined-class-gethandle.o.
 {0} - The Objective-C class name. Do not translate Class.GetHandle, InlineClassGetHandle, or the URL.</comment>
     </data>
-    <data name="E7204" xml:space="preserve">
+    <data name="E7207" xml:space="preserve">
         <value>Creating a NuGet package (for instance with 'dotnet pack') is not supported for app or app extension projects.</value>
         <comment>Shown when trying to create a NuGet package from an app or app extension project. Do not translate 'dotnet pack' or NuGet.</comment>
     </data>

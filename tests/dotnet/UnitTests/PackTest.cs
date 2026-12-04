@@ -593,7 +593,35 @@ namespace Xamarin.Tests {
 			var errors = BinLog.GetBuildLogErrors (rv.BinLogPath).ToArray ();
 			AssertErrorMessages (errors,
 				"Creating a NuGet package (for instance with 'dotnet pack') is not supported for app or app extension projects.");
-			Assert.That (errors [0].Code, Is.EqualTo ("MT7204"), "Error code");
+			Assert.That (errors [0].Code, Is.EqualTo ("MT7207"), "Error code");
+		}
+
+		[Test]
+		[Category ("Multiplatform")]
+		public void MultiTargetAppProject ()
+		{
+			Configuration.IgnoreIfIgnoredPlatform (ApplePlatform.iOS);
+			Configuration.IgnoreIfIgnoredPlatform (ApplePlatform.MacCatalyst);
+
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var project_path = Path.Combine (tmpdir, "MultiTargetApp.csproj");
+			File.WriteAllText (project_path, $"""
+				<Project Sdk="Microsoft.NET.Sdk">
+					<PropertyGroup>
+						<TargetFrameworks>{ApplePlatform.iOS.ToFramework ()};{ApplePlatform.MacCatalyst.ToFramework ()}</TargetFrameworks>
+						<OutputType>Exe</OutputType>
+					</PropertyGroup>
+				</Project>
+				""");
+
+			var properties = GetDefaultProperties ();
+			properties ["NoBuild"] = "true";
+			var rv = DotNet.AssertPackFailure (project_path, properties, msbuildParallelism: false);
+			var errors = BinLog.GetBuildLogErrors (rv.BinLogPath).ToArray ();
+			Assert.That (errors.Select (v => v.Code).Distinct (), Is.EquivalentTo (new [] { "MT7207" }), "Error codes");
+			Assert.That (errors.Select (v => v.Message).Distinct (), Is.EquivalentTo (new [] {
+				"Creating a NuGet package (for instance with 'dotnet pack') is not supported for app or app extension projects.",
+			}), "Error messages");
 		}
 	}
 }

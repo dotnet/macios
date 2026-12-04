@@ -254,8 +254,8 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<MacDevMessage
 			Condition="'$(_CanOutputAppBundle)' == 'true'"
 			Error="true"
-			ErrorCode="7204"
-			ResourceName="E7204"
+			ErrorCode="7207"
+			ResourceName="E7207"
 			/>
 	</Target>
 

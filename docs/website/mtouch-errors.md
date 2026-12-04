@@ -3548,9 +3548,9 @@ or bundled correctly. Rename the directory and update the native reference.
 For frameworks inside an archive or binding resource package, correct the
 framework name in the package as well.
 
-<a name="MT7204"></a>
+<a name="MT7207"></a>
 
-### MT7204: Creating a NuGet package (for instance with 'dotnet pack') is not supported for app or app extension projects.
+### MT7207: Creating a NuGet package (for instance with 'dotnet pack') is not supported for app or app extension projects.
 
 Creating a NuGet package from an app project or an app extension project isn't
 supported. Only library projects (including binding projects) can be packed.

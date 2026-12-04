@@ -205,7 +205,7 @@ Core variables used across all pipelines:
 - Environment: `xcodeChannel`, `minimumMacOSVersion`
 - Azure DevOps groups: `XamarinCompatLab`, `Xamarin-Secrets`, etc.
 
-For test pipelines, `useACES: true` selects `CIBuildPoolACES` (`AcesShared`) with `CIBuildPoolACESImage` for simulator tests, macOS test builds, and package builds when `buildPackages: true`. Set `useACES: false` to retain the traditional pool and demands.
+For test pipelines, `useACES: true` selects `CIBuildPoolACES` (`AcesShared`) with `CIBuildPoolACESImage` for simulator tests, macOS test builds, and package builds when `buildPackages: true`. Set `useACES: false` to retain the traditional pool and demands. These jobs skip `agent-cleanser` on ACES and retain it on traditional pools.
 
 ### `api-scan.yml`
 APIScan-specific variables:
@@ -455,6 +455,7 @@ build-pipeline.yml (Entry Point - CI)
     │   │           └─► templates/build/build.yml
     │   │               ├─► templates/common/checkout.yml
     │   │               ├─► templates/common/setup.yml
+    │   │               │   └─► agent-cleanser/v1.yml@yaml-templates (non-ACES only)
     │   │               ├─► install-certificates.yml@yaml-templates
     │   │               ├─► scripts/bash/build-macios.sh
     │   │               ├─► scripts/bash/build-nugets.sh
@@ -591,6 +592,7 @@ build-pull-request.yml (Entry Point - PR)
                             ├─► templates/common/checkout.yml
                             │
                             ├─► templates/common/setup.yml
+                            │   ├─► agent-cleanser/v1.yml@yaml-templates (non-ACES only)
                             │   ├─► scripts/disable-codeql-arm64.sh
                             │   ├─► scripts/bash/fix-github-ssh-key.sh
                             │   ├─► scripts/show_bot_info.ps1

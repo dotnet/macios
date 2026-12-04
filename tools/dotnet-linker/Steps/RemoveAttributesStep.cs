@@ -28,16 +28,20 @@ namespace Xamarin.Linker.Steps {
 
 		protected override void ProcessAttribute (ICustomAttributeProvider provider, CustomAttribute attribute, out bool remove)
 		{
-			remove = IsRemovedAttribute (attribute);
+			remove = IsRemovedAttribute (provider, attribute);
 
 			if (remove)
 				LinkContext.StoreCustomAttribute (provider, attribute);
 		}
 
-		bool IsRemovedAttribute (CustomAttribute attribute)
+		bool IsRemovedAttribute (ICustomAttributeProvider provider, CustomAttribute attribute)
 		{
 			// this avoids calling FullName (which allocates a string)
 			var attr_type = attribute.Constructor.DeclaringType;
+			var preparing = !LinkContext.App.IsPostProcessingAssemblies;
+			if (preparing && (attr_type.Namespace != Namespaces.Foundation || attr_type.Name != "RegisterAttribute"))
+				return false;
+
 			if (attr_type.Name == "PreserveAttribute")
 				return true;
 
@@ -52,6 +56,14 @@ namespace Xamarin.Linker.Steps {
 				goto default;
 			case Namespaces.Foundation:
 				switch (attr_type.Name) {
+				case "RegisterAttribute":
+					return preparing
+						&& LinkContext.App.Optimizations.TrimRegisterAttributes == true
+						&& LinkContext.App.Registrar == Xamarin.Bundler.RegistrarMode.TrimmableStatic
+						&& !LinkContext.App.DynamicRegistrationSupported
+						&& provider is TypeDefinition type
+						&& LinkContext.IsDirectBindingValue?.TryGetValue (type, out var isDirectBinding) == true
+						&& isDirectBinding == true;
 				case "ProtocolAttribute":
 				case "ProtocolMemberAttribute":
 					return LinkContext.App.Optimizations.RegisterProtocols == true;

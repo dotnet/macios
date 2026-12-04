@@ -102,6 +102,7 @@ namespace Xamarin.Linker {
 		public HashSet<AssemblyDefinition> ModifiedAssemblies = new ();
 
 		string? user_optimize_flags;
+		bool? trimRegisterAttributes;
 
 		Dictionary<string, List<MSBuildItem>> msbuild_items = new Dictionary<string, List<MSBuildItem>> ();
 
@@ -605,6 +606,16 @@ namespace Xamarin.Linker {
 					}),
 					new SaveValue ((key, storage) => saveNullableBool (key, Application.TrimExportAttributes, storage))
 				)},
+				{ "TrimRegisterAttributes", (
+					new LoadValue ((key, value) => {
+						if (string.IsNullOrEmpty (value)) {
+							trimRegisterAttributes = null;
+						} else {
+							loadNullableBool (key, value, out trimRegisterAttributes);
+						}
+					}),
+					new SaveValue ((key, storage) => saveNullableBool (key, trimRegisterAttributes, storage))
+				)},
 				{ "TypeMapAssemblyName", (
 					new LoadValue ((key, value) => Application.TypeMapAssemblyName = value),
 					new SaveValue ((key, storage) => saveNonEmpty (key, Application.TypeMapAssemblyName, storage))
@@ -731,6 +742,9 @@ namespace Xamarin.Linker {
 				Application.Optimizations.Parse (Application.Platform, user_optimize_flags, messages);
 				ErrorHelper.Show (Application, messages);
 			}
+
+			if (trimRegisterAttributes.HasValue)
+				Application.Optimizations.TrimRegisterAttributes = trimRegisterAttributes.Value;
 
 			Application.CreateCache (significantLines.ToArray ());
 			if (Application.Cache is not null && !string.IsNullOrEmpty (CacheDirectory))

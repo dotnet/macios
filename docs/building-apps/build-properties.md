@@ -584,6 +584,29 @@ Set this property to `false` to preserve the attributes. Set it to `true` to
 require their removal; the build will fail if it detects that the attributes
 are needed at runtime.
 
+`TrimExportAttributes` does not control removal of `Foundation.RegisterAttribute`;
+use [`TrimRegisterAttributes`](#trimregisterattributes) instead.
+
+## TrimRegisterAttributes
+
+Controls whether assembly preparation can remove `Foundation.RegisterAttribute`
+instances when it is safe to do so.
+
+When this property is unset, the `trim-register-attributes` optimization applies,
+and that optimization is enabled by default. Set this property to `false` to keep
+these attributes, including when using NativeAOT.
+
+When `Registrar=trimmable-static` and dynamic registration is disabled, assembly
+preparation removes `Foundation.RegisterAttribute` from each binding type
+in a trimmed assembly when that type's `IsDirectBinding` value is known to be
+`true`. Other types keep the attribute. Runtime reflection will not find removed
+attributes.
+
+When set, this property takes precedence over the `trim-register-attributes`
+optimization in [`AppBundleExtraOptions`](#appbundleextraoptions). Setting either
+one to `true` does not force removal: attributes are only removed under the
+conditions above, and the build does not fail if they cannot be removed.
+
 ## EmbedOnDemandResources
 
 Controls where on-demand resource asset packs are placed, so that the on-demand

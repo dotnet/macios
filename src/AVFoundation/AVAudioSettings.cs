@@ -315,7 +315,15 @@ namespace AVFoundation {
 		///         <value>
 		///         </value>
 		///         <remarks>The property uses constant AVChannelLayoutKey value to access the underlying dictionary.</remarks>
-		public AudioChannelLayout ChannelLayout {
+		public AudioChannelLayout? ChannelLayout {
+			get {
+				var data = GetNativeValue<NSData> (AVAudioSettings.AVChannelLayoutKey);
+				if (data is null)
+					return null;
+				var layout = AudioChannelLayout.FromHandle (data.Bytes);
+				GC.KeepAlive (data);
+				return layout;
+			}
 			set {
 				SetNativeValue (AVAudioSettings.AVChannelLayoutKey, value is null ? null : value.AsData ());
 			}

@@ -3117,12 +3117,14 @@ namespace Registrar {
 					map_init.AppendLine ("[{0} class];", EncodeNonAsciiCharacters (@class.ExportedName));
 				}
 
-				if (App.Registrar != RegistrarMode.TrimmableStatic && @class.IsProtocol && @class.ProtocolWrapperType is not null) {
+				if (App.Registrar != RegistrarMode.TrimmableStatic && @class.IsProtocol) {
 					if (token_ref == INVALID_TOKEN_REF && !TryCreateTokenReference (@class.Type, TokenType.TypeDef, out token_ref, exceptions))
 						continue;
-					if (!TryCreateTokenReference (@class.ProtocolWrapperType, TokenType.TypeDef, out var protocol_wrapper_type_ref, exceptions))
-						continue;
-					protocol_wrapper_map.Add (token_ref, new Tuple<ObjCType, uint> (@class, protocol_wrapper_type_ref));
+					if (@class.ProtocolWrapperType is not null) {
+						if (!TryCreateTokenReference (@class.ProtocolWrapperType, TokenType.TypeDef, out var protocol_wrapper_type_ref, exceptions))
+							continue;
+						protocol_wrapper_map.Add (token_ref, new Tuple<ObjCType, uint> (@class, protocol_wrapper_type_ref));
+					}
 					if (needs_protocol_map || TryGetAttribute (@class.Type, "Foundation", "XpcInterfaceAttribute", out var xpcAttr)) {
 						protocols.Add (new ProtocolInfo (token_ref, @class));
 						CheckNamespace (@class, exceptions);

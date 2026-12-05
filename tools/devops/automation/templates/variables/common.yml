@@ -87,6 +87,10 @@ variables:
 - name: MaciosUploadPrefix
   value: ''
 
+# Run older extension tasks with the agent's Node.js 20 runner.
+- name: AGENT_USE_NODE20_1
+  value: true
+
 # set the pipeline to debug mode or not
 - name: system.debug
   value: false

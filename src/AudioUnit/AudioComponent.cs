@@ -290,12 +290,15 @@ namespace AudioUnit {
 			return new AudioUnit (this);
 		}
 
-		/// <param name="cmp">To be added.</param>
-		///         <param name="cd">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Finds the next registered audio component matching the specified description.</summary>
+		/// <param name="cmp">The component after which to search, or <see langword="null" /> to start at the first component.</param>
+		/// <param name="cd">The description used to match components.</param>
+		/// <returns>The next matching component, or <see langword="null" /> if no matching component is found.</returns>
+#if XAMCORE_5_0
+		public static AudioComponent? FindNextComponent (AudioComponent? cmp, in AudioComponentDescription cd)
+#else
 		public static AudioComponent? FindNextComponent (AudioComponent? cmp, ref AudioComponentDescription cd)
+#endif
 		{
 			var handle = cmp.GetHandle ();
 			unsafe {
@@ -308,83 +311,111 @@ namespace AudioUnit {
 			return result;
 		}
 
-		/// <param name="cd">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Finds the first registered audio component matching the specified description.</summary>
+		/// <param name="cd">The description used to match components.</param>
+		/// <returns>The first matching component, or <see langword="null" /> if no matching component is found.</returns>
+#if XAMCORE_5_0
+		public static AudioComponent? FindComponent (in AudioComponentDescription cd)
+#else
 		public static AudioComponent? FindComponent (ref AudioComponentDescription cd)
+#endif
 		{
+#if XAMCORE_5_0
+			return FindNextComponent (null, in cd);
+#else
 			return FindNextComponent (null, ref cd);
+#endif
 		}
 
-		/// <param name="output">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Finds the first registered output audio component of the specified subtype.</summary>
+		/// <param name="output">The output component subtype to find.</param>
+		/// <returns>The first matching component, or <see langword="null" /> if no matching component is found.</returns>
 		public static AudioComponent? FindComponent (AudioTypeOutput output)
 		{
 			var cd = AudioComponentDescription.CreateOutput (output);
+#if XAMCORE_5_0
+			return FindComponent (in cd);
+#else
 			return FindComponent (ref cd);
+#endif
 		}
 
-		/// <param name="musicDevice">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Finds the first registered music device audio component of the specified subtype.</summary>
+		/// <param name="musicDevice">The music device component subtype to find.</param>
+		/// <returns>The first matching component, or <see langword="null" /> if no matching component is found.</returns>
 		public static AudioComponent? FindComponent (AudioTypeMusicDevice musicDevice)
 		{
 			var cd = AudioComponentDescription.CreateMusicDevice (musicDevice);
+#if XAMCORE_5_0
+			return FindComponent (in cd);
+#else
 			return FindComponent (ref cd);
+#endif
 		}
 
-		/// <param name="conveter">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Finds the first registered converter audio component of the specified subtype.</summary>
+		/// <param name="conveter">The converter component subtype to find.</param>
+		/// <returns>The first matching component, or <see langword="null" /> if no matching component is found.</returns>
 		public static AudioComponent? FindComponent (AudioTypeConverter conveter)
 		{
 			var cd = AudioComponentDescription.CreateConverter (conveter);
+#if XAMCORE_5_0
+			return FindComponent (in cd);
+#else
 			return FindComponent (ref cd);
+#endif
 		}
 
-		/// <param name="effect">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Finds the first registered effect audio component of the specified subtype.</summary>
+		/// <param name="effect">The effect component subtype to find.</param>
+		/// <returns>The first matching component, or <see langword="null" /> if no matching component is found.</returns>
 		public static AudioComponent? FindComponent (AudioTypeEffect effect)
 		{
 			var cd = AudioComponentDescription.CreateEffect (effect);
+#if XAMCORE_5_0
+			return FindComponent (in cd);
+#else
 			return FindComponent (ref cd);
+#endif
 		}
 
-		/// <param name="mixer">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Finds the first registered mixer audio component of the specified subtype.</summary>
+		/// <param name="mixer">The mixer component subtype to find.</param>
+		/// <returns>The first matching component, or <see langword="null" /> if no matching component is found.</returns>
 		public static AudioComponent? FindComponent (AudioTypeMixer mixer)
 		{
 			var cd = AudioComponentDescription.CreateMixer (mixer);
+#if XAMCORE_5_0
+			return FindComponent (in cd);
+#else
 			return FindComponent (ref cd);
+#endif
 		}
 
-		/// <param name="panner">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Finds the first registered panner audio component of the specified subtype.</summary>
+		/// <param name="panner">The panner component subtype to find.</param>
+		/// <returns>The first matching component, or <see langword="null" /> if no matching component is found.</returns>
 		public static AudioComponent? FindComponent (AudioTypePanner panner)
 		{
 			var cd = AudioComponentDescription.CreatePanner (panner);
+#if XAMCORE_5_0
+			return FindComponent (in cd);
+#else
 			return FindComponent (ref cd);
+#endif
 		}
 
-		/// <param name="generator">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Finds the first registered generator audio component of the specified subtype.</summary>
+		/// <param name="generator">The generator component subtype to find.</param>
+		/// <returns>The first matching component, or <see langword="null" /> if no matching component is found.</returns>
 		public static AudioComponent? FindComponent (AudioTypeGenerator generator)
 		{
 			var cd = AudioComponentDescription.CreateGenerator (generator);
+#if XAMCORE_5_0
+			return FindComponent (in cd);
+#else
 			return FindComponent (ref cd);
+#endif
 		}
 
 		[DllImport (Constants.AudioUnitLibrary)]

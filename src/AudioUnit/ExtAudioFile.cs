@@ -323,15 +323,19 @@ namespace AudioUnit {
 		// to the actual error code from the native API and we are not allowed to make Breaking Changes
 		// lets reimplement the method in a way to return the actual native value if any
 		// also we can share the underliying implementation so we so not break api and reduce code suplication
-		/// <param name="url">To be added.</param>
-		///         <param name="fileType">To be added.</param>
-		///         <param name="inStreamDesc">To be added.</param>
-		///         <param name="fileFlags">To be added.</param>
-		///         <param name="error">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Creates an audio file at the specified URL and reports any error.</summary>
+		/// <param name="url">The URL of the file to create.</param>
+		/// <param name="fileType">The file type for the created file.</param>
+		/// <param name="inStreamDesc">The format of the audio data stored in the file.</param>
+		/// <param name="fileFlags">The file creation flags.</param>
+		/// <param name="error">On return, <see cref="ExtAudioFileError.OK" /> if creation succeeded, or an error code otherwise.</param>
+		/// <returns>The created file, or <see langword="null" /> if creation fails.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="url" /> is <see langword="null" />.</exception>
+#if XAMCORE_5_0
+		public static ExtAudioFile? CreateWithUrl (NSUrl url, AudioFileType fileType, in AudioStreamBasicDescription inStreamDesc, AudioFileFlags fileFlags, out ExtAudioFileError error)
+#else
 		public static ExtAudioFile? CreateWithUrl (NSUrl url, AudioFileType fileType, AudioStreamBasicDescription inStreamDesc, AudioFileFlags fileFlags, out ExtAudioFileError error)
+#endif
 		{
 			if (url is null)
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (url));
@@ -341,15 +345,19 @@ namespace AudioUnit {
 			return audioFile;
 		}
 
-		/// <param name="url">To be added.</param>
-		///         <param name="fileType">To be added.</param>
-		///         <param name="inStreamDesc">To be added.</param>
-		///         <param name="flag">To be added.</param>
-		///         <param name="error">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Creates an audio file at the specified URL and reports any error.</summary>
+		/// <param name="url">The URL of the file to create.</param>
+		/// <param name="fileType">The file type for the created file.</param>
+		/// <param name="inStreamDesc">The format of the audio data stored in the file.</param>
+		/// <param name="flag">The file creation flags.</param>
+		/// <param name="error">On return, <see cref="ExtAudioFileError.OK" /> if creation succeeded, or an error code otherwise.</param>
+		/// <returns>The created file, or <see langword="null" /> if creation fails.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="url" /> is <see langword="null" />.</exception>
+#if XAMCORE_5_0
+		public static ExtAudioFile? CreateWithUrl (CFUrl url, AudioFileType fileType, in AudioStreamBasicDescription inStreamDesc, AudioFileFlags flag, out ExtAudioFileError error)
+#else
 		public static ExtAudioFile? CreateWithUrl (CFUrl url, AudioFileType fileType, AudioStreamBasicDescription inStreamDesc, AudioFileFlags flag, out ExtAudioFileError error)
+#endif
 		{
 			if (url is null)
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (url));
@@ -359,16 +367,22 @@ namespace AudioUnit {
 			return audioFile;
 		}
 
-		/// <param name="url">To be added.</param>
-		///         <param name="fileType">To be added.</param>
-		///         <param name="inStreamDesc">To be added.</param>
-		///         <param name="flag">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Creates an audio file at the specified URL.</summary>
+		/// <param name="url">The URL of the file to create.</param>
+		/// <param name="fileType">The file type for the created file.</param>
+		/// <param name="inStreamDesc">The format of the audio data stored in the file.</param>
+		/// <param name="flag">The file creation flags.</param>
+		/// <returns>The created audio file.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="url" /> is <see langword="null" />.</exception>
+		/// <exception cref="ArgumentException">The native API returned an error while creating the file.</exception>
+		/// <exception cref="InvalidOperationException">The native API succeeded but did not return a file handle.</exception>
 		public static ExtAudioFile CreateWithUrl (CFUrl url,
 			AudioFileType fileType,
+#if XAMCORE_5_0
+			in AudioStreamBasicDescription inStreamDesc,
+#else
 			AudioStreamBasicDescription inStreamDesc,
+#endif
 			//AudioChannelLayout channelLayout, 
 			AudioFileFlags flag)
 		{
@@ -387,11 +401,12 @@ namespace AudioUnit {
 			return audioFile;
 		}
 
-		static ExtAudioFile? CreateWithUrl (IntPtr urlHandle, AudioFileType fileType, AudioStreamBasicDescription inStreamDesc, AudioFileFlags flag, out ExtAudioFileError error)
+		static ExtAudioFile? CreateWithUrl (IntPtr urlHandle, AudioFileType fileType, in AudioStreamBasicDescription inStreamDesc, AudioFileFlags flag, out ExtAudioFileError error)
 		{
 			IntPtr ptr;
 			unsafe {
-				error = (ExtAudioFileError) ExtAudioFileCreateWithUrl (urlHandle, fileType, &inStreamDesc, IntPtr.Zero, (uint) flag, &ptr);
+				fixed (AudioStreamBasicDescription* streamDescPtr = &inStreamDesc)
+					error = (ExtAudioFileError) ExtAudioFileCreateWithUrl (urlHandle, fileType, streamDescPtr, IntPtr.Zero, (uint) flag, &ptr);
 			}
 			if (error != ExtAudioFileError.OK || ptr == IntPtr.Zero)
 				return null;

@@ -408,7 +408,25 @@ namespace Accelerate {
 
 		[DllImport (Constants.AccelerateImageLibrary)]
 		extern static nint vImageConvolve_Planar8 (vImageBuffer* src, vImageBuffer* dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, short* kernel, uint kernel_height, uint kernel_width, int divisor, Pixel8 backgroundColor, vImageFlags flags);
+		/// <summary>Convolves an 8-bit planar image with an integer kernel.</summary>
+		/// <param name="src">The descriptor for the source pixel memory to read.</param>
+		/// <param name="dest">The descriptor for preallocated destination pixel memory to write. Its dimensions define the output region.</param>
+		/// <param name="tempBuffer">Scratch memory, or <see cref="IntPtr.Zero" /> to allocate and free scratch memory during the call.</param>
+		/// <param name="srcOffsetToROI_X">The horizontal offset of the output region within the source image, in pixels.</param>
+		/// <param name="srcOffsetToROI_Y">The vertical offset of the output region within the source image, in pixels.</param>
+		/// <param name="kernel">The kernel weights stored row by row.</param>
+		/// <param name="kernel_height">The number of kernel rows, which must be odd.</param>
+		/// <param name="kernel_width">The number of kernel columns, which must be odd.</param>
+		/// <param name="divisor">The divisor applied to the weighted sum. Zero is treated as one.</param>
+		/// <param name="backgroundColor">The value for pixels outside the source when <see cref="vImageFlags.BackgroundColorFill" /> is set.</param>
+		/// <param name="flags">Options controlling edge handling and execution.</param>
+		/// <returns><see cref="vImageError.NoError" /> on success, an error code on failure, or the required scratch buffer size in bytes when <see cref="vImageFlags.GetTempBufferSize" /> is set.</returns>
+		/// <remarks>The buffer descriptors are not changed, but destination pixel memory is written. Source and destination pixel memory must not overlap.</remarks>
+#if XAMCORE_5_0
+		public static vImageError ConvolvePlanar8 (in vImageBuffer src, in vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, short* kernel, uint kernel_height, uint kernel_width, int divisor, Pixel8 backgroundColor, vImageFlags flags)
+#else
 		public static vImageError ConvolvePlanar8 (ref vImageBuffer src, ref vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, short* kernel, uint kernel_height, uint kernel_width, int divisor, Pixel8 backgroundColor, vImageFlags flags)
+#endif
 		{
 			fixed (vImageBuffer* srcPtr = &src, destPtr = &dest) {
 				return (vImageError) (long) vImageConvolve_Planar8 (
@@ -420,7 +438,24 @@ namespace Accelerate {
 
 		[DllImport (Constants.AccelerateImageLibrary)]
 		extern static nint vImageConvolve_PlanarF (vImageBuffer* src, vImageBuffer* dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, float* kernel, uint kernel_height, uint kernel_width, PixelF backgroundColor, vImageFlags flags);
+		/// <summary>Convolves a single-precision planar image with a floating-point kernel.</summary>
+		/// <param name="src">The descriptor for the source pixel memory to read.</param>
+		/// <param name="dest">The descriptor for preallocated destination pixel memory to write. Its dimensions define the output region.</param>
+		/// <param name="tempBuffer">Scratch memory, or <see cref="IntPtr.Zero" /> to allocate and free scratch memory during the call.</param>
+		/// <param name="srcOffsetToROI_X">The horizontal offset of the output region within the source image, in pixels.</param>
+		/// <param name="srcOffsetToROI_Y">The vertical offset of the output region within the source image, in pixels.</param>
+		/// <param name="kernel">The kernel weights stored row by row.</param>
+		/// <param name="kernel_height">The number of kernel rows, which must be odd.</param>
+		/// <param name="kernel_width">The number of kernel columns, which must be odd.</param>
+		/// <param name="backgroundColor">The value for pixels outside the source when <see cref="vImageFlags.BackgroundColorFill" /> is set.</param>
+		/// <param name="flags">Options controlling edge handling and execution.</param>
+		/// <returns><see cref="vImageError.NoError" /> on success, an error code on failure, or the required scratch buffer size in bytes when <see cref="vImageFlags.GetTempBufferSize" /> is set.</returns>
+		/// <remarks>The buffer descriptors are not changed, but destination pixel memory is written. Source and destination pixel memory must not overlap.</remarks>
+#if XAMCORE_5_0
+		public static vImageError ConvolvePlanarF (in vImageBuffer src, in vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, float* kernel, uint kernel_height, uint kernel_width, PixelF backgroundColor, vImageFlags flags)
+#else
 		public static vImageError ConvolvePlanarF (ref vImageBuffer src, ref vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, float* kernel, uint kernel_height, uint kernel_width, PixelF backgroundColor, vImageFlags flags)
+#endif
 		{
 			fixed (vImageBuffer* srcPtr = &src, destPtr = &dest) {
 				return (vImageError) (long) vImageConvolve_PlanarF (
@@ -432,7 +467,25 @@ namespace Accelerate {
 
 		[DllImport (Constants.AccelerateImageLibrary)]
 		extern static nint vImageConvolve_ARGB8888 (vImageBuffer* src, vImageBuffer* dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, short* kernel, uint kernel_height, uint kernel_width, int divisor, Pixel8888* backgroundColor, vImageFlags flags);
+		/// <summary>Convolves an interleaved image with 8-bit ARGB components using an integer kernel.</summary>
+		/// <param name="src">The descriptor for the source pixel memory to read.</param>
+		/// <param name="dest">The descriptor for preallocated destination pixel memory to write. Its dimensions define the output region.</param>
+		/// <param name="tempBuffer">Scratch memory, or <see cref="IntPtr.Zero" /> to allocate and free scratch memory during the call.</param>
+		/// <param name="srcOffsetToROI_X">The horizontal offset of the output region within the source image, in pixels.</param>
+		/// <param name="srcOffsetToROI_Y">The vertical offset of the output region within the source image, in pixels.</param>
+		/// <param name="kernel">The kernel weights stored row by row.</param>
+		/// <param name="kernel_height">The number of kernel rows, which must be odd.</param>
+		/// <param name="kernel_width">The number of kernel columns, which must be odd.</param>
+		/// <param name="divisor">The divisor applied to the weighted sum. Zero is treated as one.</param>
+		/// <param name="backgroundColor">A pointer to the ARGB pixel used outside the source when <see cref="vImageFlags.BackgroundColorFill" /> is set.</param>
+		/// <param name="flags">Options controlling edge handling and execution.</param>
+		/// <returns><see cref="vImageError.NoError" /> on success, an error code on failure, or the required scratch buffer size in bytes when <see cref="vImageFlags.GetTempBufferSize" /> is set.</returns>
+		/// <remarks>The buffer descriptors are not changed, but destination pixel memory is written. Source and destination pixel memory must not overlap.</remarks>
+#if XAMCORE_5_0
+		public static vImageError ConvolveARGB8888 (in vImageBuffer src, in vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, short* kernel, uint kernel_height, uint kernel_width, int divisor, Pixel8888* backgroundColor, vImageFlags flags)
+#else
 		public static vImageError ConvolveARGB8888 (ref vImageBuffer src, ref vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, short* kernel, uint kernel_height, uint kernel_width, int divisor, Pixel8888* backgroundColor, vImageFlags flags)
+#endif
 		{
 			fixed (vImageBuffer* srcPtr = &src, destPtr = &dest) {
 				return (vImageError) (long) vImageConvolve_ARGB8888 (
@@ -444,7 +497,24 @@ namespace Accelerate {
 
 		[DllImport (Constants.AccelerateImageLibrary)]
 		extern static nint vImageConvolve_ARGBFFFF (vImageBuffer* src, vImageBuffer* dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, float* kernel, uint kernel_height, uint kernel_width, PixelFFFF backgroundColor, vImageFlags flags);
+		/// <summary>Convolves an interleaved image with single-precision ARGB components using a floating-point kernel.</summary>
+		/// <param name="src">The descriptor for the source pixel memory to read.</param>
+		/// <param name="dest">The descriptor for preallocated destination pixel memory to write. Its dimensions define the output region.</param>
+		/// <param name="tempBuffer">Scratch memory, or <see cref="IntPtr.Zero" /> to allocate and free scratch memory during the call.</param>
+		/// <param name="srcOffsetToROI_X">The horizontal offset of the output region within the source image, in pixels.</param>
+		/// <param name="srcOffsetToROI_Y">The vertical offset of the output region within the source image, in pixels.</param>
+		/// <param name="kernel">The kernel weights stored row by row.</param>
+		/// <param name="kernel_height">The number of kernel rows, which must be odd.</param>
+		/// <param name="kernel_width">The number of kernel columns, which must be odd.</param>
+		/// <param name="backgroundColor">The ARGB pixel used outside the source when <see cref="vImageFlags.BackgroundColorFill" /> is set.</param>
+		/// <param name="flags">Options controlling edge handling and execution.</param>
+		/// <returns><see cref="vImageError.NoError" /> on success, an error code on failure, or the required scratch buffer size in bytes when <see cref="vImageFlags.GetTempBufferSize" /> is set.</returns>
+		/// <remarks>The buffer descriptors are not changed, but destination pixel memory is written. Source and destination pixel memory must not overlap.</remarks>
+#if XAMCORE_5_0
+		public static vImageError ConvolveARGBFFFF (in vImageBuffer src, in vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, float* kernel, uint kernel_height, uint kernel_width, PixelFFFF backgroundColor, vImageFlags flags)
+#else
 		public static vImageError ConvolveARGBFFFF (ref vImageBuffer src, ref vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, float* kernel, uint kernel_height, uint kernel_width, PixelFFFF backgroundColor, vImageFlags flags)
+#endif
 		{
 			fixed (vImageBuffer* srcPtr = &src, destPtr = &dest) {
 				return (vImageError) (long) vImageConvolve_ARGBFFFF (
@@ -456,7 +526,29 @@ namespace Accelerate {
 
 		[DllImport (Constants.AccelerateImageLibrary)]
 		extern static nint vImageConvolveWithBias_Planar8 (vImageBuffer* src, vImageBuffer* dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, short* kernel, uint kernel_height, uint kernel_width, int divisor, int bias, Pixel8 backgroundColor, vImageFlags flags);
+		/// <summary>Convolves an 8-bit planar image and adds a bias to each weighted sum before division.</summary>
+		/// <param name="src">The descriptor for the source pixel memory to read.</param>
+		/// <param name="dest">The descriptor for preallocated destination pixel memory to write. Its dimensions define the output region.</param>
+		/// <param name="tempBuffer">Scratch memory, or <see cref="IntPtr.Zero" /> to allocate and free scratch memory during the call.</param>
+		/// <param name="srcOffsetToROI_X">The horizontal offset of the output region within the source image, in pixels.</param>
+		/// <param name="srcOffsetToROI_Y">The vertical offset of the output region within the source image, in pixels.</param>
+		/// <param name="kernel">The kernel weights stored row by row.</param>
+		/// <param name="kernel_height">The kernel height, which must be odd. See the remarks about native dimension order.</param>
+		/// <param name="kernel_width">The kernel width, which must be odd. See the remarks about native dimension order.</param>
+		/// <param name="divisor">The divisor applied after adding <paramref name="bias" />. Zero is treated as one.</param>
+		/// <param name="bias">The value added to each weighted sum before division.</param>
+		/// <param name="backgroundColor">The value for pixels outside the source when <see cref="vImageFlags.BackgroundColorFill" /> is set.</param>
+		/// <param name="flags">Options controlling edge handling and execution.</param>
+		/// <returns><see cref="vImageError.NoError" /> on success, an error code on failure, or the required scratch buffer size in bytes when <see cref="vImageFlags.GetTempBufferSize" /> is set.</returns>
+		/// <remarks>
+		///   <para>The buffer descriptors are not changed, but destination pixel memory is written. Source and destination pixel memory must not overlap.</para>
+		///   <para>This overload passes <paramref name="kernel_width" /> as the native kernel height and <paramref name="kernel_height" /> as the native kernel width. For a non-square kernel, pass its row count as <paramref name="kernel_width" /> and its column count as <paramref name="kernel_height" />.</para>
+		/// </remarks>
+#if XAMCORE_5_0
+		public static vImageError ConvolveWithBiasPlanar8 (in vImageBuffer src, in vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, short* kernel, uint kernel_height, uint kernel_width, int divisor, int bias, Pixel8 backgroundColor, vImageFlags flags)
+#else
 		public static vImageError ConvolveWithBiasPlanar8 (ref vImageBuffer src, ref vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, short* kernel, uint kernel_height, uint kernel_width, int divisor, int bias, Pixel8 backgroundColor, vImageFlags flags)
+#endif
 		{
 			fixed (vImageBuffer* srcPtr = &src, destPtr = &dest) {
 				return (vImageError) (long) vImageConvolveWithBias_Planar8 (
@@ -468,7 +560,25 @@ namespace Accelerate {
 
 		[DllImport (Constants.AccelerateImageLibrary)]
 		extern static nint vImageConvolveWithBias_PlanarF (vImageBuffer* src, vImageBuffer* dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, /* defined as float*/ float* kernel, uint kernel_height, uint kernel_width, float bias, PixelF backgroundColor, vImageFlags flags);
+		/// <summary>Convolves a single-precision planar image and adds a bias to each result.</summary>
+		/// <param name="src">The descriptor for the source pixel memory to read.</param>
+		/// <param name="dest">The descriptor for preallocated destination pixel memory to write. Its dimensions define the output region.</param>
+		/// <param name="tempBuffer">Scratch memory, or <see cref="IntPtr.Zero" /> to allocate and free scratch memory during the call.</param>
+		/// <param name="srcOffsetToROI_X">The horizontal offset of the output region within the source image, in pixels.</param>
+		/// <param name="srcOffsetToROI_Y">The vertical offset of the output region within the source image, in pixels.</param>
+		/// <param name="kernel">The kernel weights stored row by row.</param>
+		/// <param name="kernel_height">The number of kernel rows, which must be odd.</param>
+		/// <param name="kernel_width">The number of kernel columns, which must be odd.</param>
+		/// <param name="bias">The value added to each weighted sum.</param>
+		/// <param name="backgroundColor">The value for pixels outside the source when <see cref="vImageFlags.BackgroundColorFill" /> is set.</param>
+		/// <param name="flags">Options controlling edge handling and execution.</param>
+		/// <returns><see cref="vImageError.NoError" /> on success, an error code on failure, or the required scratch buffer size in bytes when <see cref="vImageFlags.GetTempBufferSize" /> is set.</returns>
+		/// <remarks>The buffer descriptors are not changed, but destination pixel memory is written. Source and destination pixel memory must not overlap.</remarks>
+#if XAMCORE_5_0
+		public static vImageError ConvolveWithBiasPlanarF (in vImageBuffer src, in vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, float* kernel, uint kernel_height, uint kernel_width, float bias, PixelF backgroundColor, vImageFlags flags)
+#else
 		public static vImageError ConvolveWithBiasPlanarF (ref vImageBuffer src, ref vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, float* kernel, uint kernel_height, uint kernel_width, float bias, PixelF backgroundColor, vImageFlags flags)
+#endif
 		{
 			fixed (vImageBuffer* srcPtr = &src, destPtr = &dest) {
 				return (vImageError) (long) vImageConvolveWithBias_PlanarF (
@@ -480,7 +590,26 @@ namespace Accelerate {
 
 		[DllImport (Constants.AccelerateImageLibrary, EntryPoint = "vImageConvolveWithBias_ARGB8888")]
 		extern static nint vImageConvolveWithBias_ARGB8888 (vImageBuffer* src, vImageBuffer* dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, short* kernel, uint kernel_height, uint kernel_width, int divisor, int bias, Pixel8888 backgroundColor, vImageFlags flags);
+		/// <summary>Convolves an image with 8-bit ARGB components and adds a bias before division.</summary>
+		/// <param name="src">The descriptor for the source pixel memory to read.</param>
+		/// <param name="dest">The descriptor for preallocated destination pixel memory to write. Its dimensions define the output region.</param>
+		/// <param name="tempBuffer">Scratch memory, or <see cref="IntPtr.Zero" /> to allocate and free scratch memory during the call.</param>
+		/// <param name="srcOffsetToROI_X">The horizontal offset of the output region within the source image, in pixels.</param>
+		/// <param name="srcOffsetToROI_Y">The vertical offset of the output region within the source image, in pixels.</param>
+		/// <param name="kernel">The kernel weights stored row by row.</param>
+		/// <param name="kernel_height">The number of kernel rows, which must be odd.</param>
+		/// <param name="kernel_width">The number of kernel columns, which must be odd.</param>
+		/// <param name="divisor">The divisor applied after adding <paramref name="bias" />. Zero is treated as one.</param>
+		/// <param name="bias">The value added to each component's weighted sum before division.</param>
+		/// <param name="backgroundColor">The ARGB pixel used outside the source when <see cref="vImageFlags.BackgroundColorFill" /> is set.</param>
+		/// <param name="flags">Options controlling edge handling and execution.</param>
+		/// <returns><see cref="vImageError.NoError" /> on success, an error code on failure, or the required scratch buffer size in bytes when <see cref="vImageFlags.GetTempBufferSize" /> is set.</returns>
+		/// <remarks>The buffer descriptors are not changed, but destination pixel memory is written. Source and destination pixel memory must not overlap.</remarks>
+#if XAMCORE_5_0
+		public static vImageError ConvolveWithBiasARGB8888 (in vImageBuffer src, in vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, short* kernel, uint kernel_height, uint kernel_width, int divisor, int bias, Pixel8888 backgroundColor, vImageFlags flags)
+#else
 		public static vImageError ConvolveWithBiasARGB8888 (ref vImageBuffer src, ref vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, short* kernel, uint kernel_height, uint kernel_width, int divisor, int bias, Pixel8888 backgroundColor, vImageFlags flags)
+#endif
 		{
 			fixed (vImageBuffer* srcPtr = &src, destPtr = &dest) {
 				return (vImageError) (long) vImageConvolveWithBias_ARGB8888 (
@@ -492,7 +621,25 @@ namespace Accelerate {
 
 		[DllImport (Constants.AccelerateImageLibrary, EntryPoint = "vImageConvolveWithBias_ARGBFFFF")]
 		extern static nint vImageConvolveWithBias_ARGBFFFF (vImageBuffer* src, vImageBuffer* dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, float* kernel, uint kernel_height, uint kernel_width, float bias, PixelFFFF backgroundColor, vImageFlags flags);
+		/// <summary>Convolves an image with single-precision ARGB components and adds a bias to each result.</summary>
+		/// <param name="src">The descriptor for the source pixel memory to read.</param>
+		/// <param name="dest">The descriptor for preallocated destination pixel memory to write. Its dimensions define the output region.</param>
+		/// <param name="tempBuffer">Scratch memory, or <see cref="IntPtr.Zero" /> to allocate and free scratch memory during the call.</param>
+		/// <param name="srcOffsetToROI_X">The horizontal offset of the output region within the source image, in pixels.</param>
+		/// <param name="srcOffsetToROI_Y">The vertical offset of the output region within the source image, in pixels.</param>
+		/// <param name="kernel">The kernel weights stored row by row.</param>
+		/// <param name="kernel_height">The number of kernel rows, which must be odd.</param>
+		/// <param name="kernel_width">The number of kernel columns, which must be odd.</param>
+		/// <param name="bias">The value added to each component's weighted sum.</param>
+		/// <param name="backgroundColor">The ARGB pixel used outside the source when <see cref="vImageFlags.BackgroundColorFill" /> is set.</param>
+		/// <param name="flags">Options controlling edge handling and execution.</param>
+		/// <returns><see cref="vImageError.NoError" /> on success, an error code on failure, or the required scratch buffer size in bytes when <see cref="vImageFlags.GetTempBufferSize" /> is set.</returns>
+		/// <remarks>The buffer descriptors are not changed, but destination pixel memory is written. Source and destination pixel memory must not overlap.</remarks>
+#if XAMCORE_5_0
+		public static vImageError ConvolveWithBiasARGBFFFF (in vImageBuffer src, in vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, float* kernel, uint kernel_height, uint kernel_width, float bias, PixelFFFF backgroundColor, vImageFlags flags)
+#else
 		public static vImageError ConvolveWithBiasARGBFFFF (ref vImageBuffer src, ref vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, float* kernel, uint kernel_height, uint kernel_width, float bias, PixelFFFF backgroundColor, vImageFlags flags)
+#endif
 		{
 			fixed (vImageBuffer* srcPtr = &src, destPtr = &dest) {
 				return (vImageError) (long) vImageConvolveWithBias_ARGBFFFF (
@@ -516,6 +663,37 @@ namespace Accelerate {
 										 Pixel8888 backgroundColor,
 										 vImageFlags flags);
 
+		/// <summary>Convolves an image with 8-bit ARGB components using a separate integer kernel for each component.</summary>
+		/// <param name="src">The descriptor for the source pixel memory to read.</param>
+		/// <param name="dest">The descriptor for preallocated destination pixel memory to write. Its dimensions define the output region.</param>
+		/// <param name="tempBuffer">Scratch memory, or <see cref="IntPtr.Zero" /> to allocate and free scratch memory during the call.</param>
+		/// <param name="srcOffsetToROI_X">The horizontal offset of the output region within the source image, in pixels.</param>
+		/// <param name="srcOffsetToROI_Y">The vertical offset of the output region within the source image, in pixels.</param>
+		/// <param name="kernels">At least four arrays of kernel weights in ARGB order. Each kernel contains <paramref name="kernel_height" /> times <paramref name="kernel_width" /> weights stored row by row.</param>
+		/// <param name="kernel_height">The number of rows in each kernel, which must be odd.</param>
+		/// <param name="kernel_width">The number of columns in each kernel, which must be odd.</param>
+		/// <param name="divisors">At least four divisors in ARGB order, applied after the biases. A zero divisor is treated as one.</param>
+		/// <param name="biases">At least four values in ARGB order, added to the component sums before division.</param>
+		/// <param name="backgroundColor">The ARGB pixel used outside the source when <see cref="vImageFlags.BackgroundColorFill" /> is set.</param>
+		/// <param name="flags">Options controlling edge handling and execution.</param>
+		/// <returns><see cref="vImageError.NoError" /> on success, an error code on failure, or the required scratch buffer size in bytes when <see cref="vImageFlags.GetTempBufferSize" /> is set.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="kernels" />, <paramref name="divisors" />, or <paramref name="biases" /> is <see langword="null" />.</exception>
+		/// <exception cref="ArgumentException"><paramref name="kernels" />, <paramref name="divisors" />, or <paramref name="biases" /> contains fewer than four elements.</exception>
+		/// <remarks>The buffer descriptors are not changed, but destination pixel memory is written. Source and destination pixel memory must not overlap. Only the first four entries in each array are used.</remarks>
+#if XAMCORE_5_0
+		public static vImageError ConvolveMultiKernelARGB8888 (in vImageBuffer src,
+									in vImageBuffer dest,
+									IntPtr tempBuffer,
+									vImagePixelCount srcOffsetToROI_X,
+									vImagePixelCount srcOffsetToROI_Y,
+									short [] [] kernels,        // must be 4
+									uint kernel_height,
+									uint kernel_width,
+									int [] divisors,        // must be 4
+									int [] biases,      // must be 4
+									Pixel8888 backgroundColor,
+									vImageFlags flags)
+#else
 		public static vImageError ConvolveMultiKernelARGB8888 (ref vImageBuffer src,
 									ref vImageBuffer dest,
 									IntPtr tempBuffer,
@@ -528,6 +706,7 @@ namespace Accelerate {
 									int [] biases,      // must be 4
 									Pixel8888 backgroundColor,
 									vImageFlags flags)
+#endif
 		{
 			if (kernels is null)
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (kernels));
@@ -578,6 +757,35 @@ namespace Accelerate {
 										 PixelFFFF backgroundColor,
 										 vImageFlags flags);
 
+		/// <summary>Convolves an image with single-precision ARGB components using a separate floating-point kernel for each component.</summary>
+		/// <param name="src">The descriptor for the source pixel memory to read.</param>
+		/// <param name="dest">The descriptor for preallocated destination pixel memory to write. Its dimensions define the output region.</param>
+		/// <param name="tempBuffer">Scratch memory, or <see cref="IntPtr.Zero" /> to allocate and free scratch memory during the call.</param>
+		/// <param name="srcOffsetToROI_X">The horizontal offset of the output region within the source image, in pixels.</param>
+		/// <param name="srcOffsetToROI_Y">The vertical offset of the output region within the source image, in pixels.</param>
+		/// <param name="kernels">At least four arrays of kernel weights in ARGB order. Each kernel contains <paramref name="kernel_height" /> times <paramref name="kernel_width" /> weights stored row by row.</param>
+		/// <param name="kernel_height">The number of rows in each kernel, which must be odd.</param>
+		/// <param name="kernel_width">The number of columns in each kernel, which must be odd.</param>
+		/// <param name="biases">At least four values in ARGB order, added to the component sums.</param>
+		/// <param name="backgroundColor">The ARGB pixel used outside the source when <see cref="vImageFlags.BackgroundColorFill" /> is set.</param>
+		/// <param name="flags">Options controlling edge handling and execution.</param>
+		/// <returns><see cref="vImageError.NoError" /> on success, an error code on failure, or the required scratch buffer size in bytes when <see cref="vImageFlags.GetTempBufferSize" /> is set.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="kernels" /> or <paramref name="biases" /> is <see langword="null" />.</exception>
+		/// <exception cref="ArgumentException"><paramref name="kernels" /> or <paramref name="biases" /> contains fewer than four elements.</exception>
+		/// <remarks>The buffer descriptors are not changed, but destination pixel memory is written. Source and destination pixel memory must not overlap. Only the first four entries in each array are used.</remarks>
+#if XAMCORE_5_0
+		public static vImageError ConvolveMultiKernelARGBFFFF (in vImageBuffer src,
+									   in vImageBuffer dest,
+									   IntPtr tempBuffer,
+									   vImagePixelCount srcOffsetToROI_X,
+									   vImagePixelCount srcOffsetToROI_Y,
+									   float [] [] kernels,   //must be 4
+									   uint kernel_height,
+									   uint kernel_width,
+									   float [] biases,    // must be 4
+									   PixelFFFF backgroundColor,
+									   vImageFlags flags)
+#else
 		public static vImageError ConvolveMultiKernelARGBFFFF (ref vImageBuffer src,
 									   ref vImageBuffer dest,
 									   IntPtr tempBuffer,
@@ -589,6 +797,7 @@ namespace Accelerate {
 									   float [] biases,    // must be 4
 									   PixelFFFF backgroundColor,
 									   vImageFlags flags)
+#endif
 		{
 			if (kernels is null)
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (kernels));
@@ -624,7 +833,30 @@ namespace Accelerate {
 
 		[DllImport (Constants.AccelerateImageLibrary)]
 		extern static nint vImageRichardsonLucyDeConvolve_Planar8 (vImageBuffer* src, vImageBuffer* dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, short* kernel, short* kernel2, uint kernel_height, uint kernel_width, uint kernel_height2, uint kernel_width2, int divisor, int divisor2, Pixel8 backgroundColor, uint iterationCount, vImageFlags flags);
+		/// <summary>Applies Richardson-Lucy deconvolution to an 8-bit planar image.</summary>
+		/// <param name="src">The descriptor for the source pixel memory to read.</param>
+		/// <param name="dest">The descriptor for preallocated destination pixel memory to write. Its dimensions define the output region.</param>
+		/// <param name="tempBuffer">Scratch memory, or <see cref="IntPtr.Zero" /> to allocate and free scratch memory during the call.</param>
+		/// <param name="srcOffsetToROI_X">The horizontal offset of the output region within the source image, in pixels.</param>
+		/// <param name="srcOffsetToROI_Y">The vertical offset of the output region within the source image, in pixels.</param>
+		/// <param name="kernel">The first point-spread kernel, with weights stored row by row.</param>
+		/// <param name="kernel2">The second point-spread kernel, with weights stored row by row.</param>
+		/// <param name="kernel_height">The number of rows in the first kernel, which must be odd.</param>
+		/// <param name="kernel_width">The number of columns in the first kernel, which must be odd.</param>
+		/// <param name="kernel_height2">The number of rows in the second kernel, which must be odd.</param>
+		/// <param name="kernel_width2">The number of columns in the second kernel, which must be odd.</param>
+		/// <param name="divisor">The divisor used to normalize the first kernel.</param>
+		/// <param name="divisor2">The divisor used to normalize the second kernel.</param>
+		/// <param name="backgroundColor">The value for pixels outside the source when <see cref="vImageFlags.BackgroundColorFill" /> is set.</param>
+		/// <param name="iterationCount">The number of deconvolution iterations. Zero copies the source region to the destination.</param>
+		/// <param name="flags">Options controlling edge handling and execution.</param>
+		/// <returns><see cref="vImageError.NoError" /> on success, an error code on failure, or the required scratch buffer size in bytes when <see cref="vImageFlags.GetTempBufferSize" /> is set.</returns>
+		/// <remarks>The buffer descriptors are not changed, but destination pixel memory is written. Source and destination pixel memory must not overlap.</remarks>
+#if XAMCORE_5_0
+		public static vImageError RichardsonLucyDeConvolvePlanar8 (in vImageBuffer src, in vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, short* kernel, short* kernel2, uint kernel_height, uint kernel_width, uint kernel_height2, uint kernel_width2, int divisor, int divisor2, Pixel8 backgroundColor, uint iterationCount, vImageFlags flags)
+#else
 		public static vImageError RichardsonLucyDeConvolvePlanar8 (ref vImageBuffer src, ref vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, short* kernel, short* kernel2, uint kernel_height, uint kernel_width, uint kernel_height2, uint kernel_width2, int divisor, int divisor2, Pixel8 backgroundColor, uint iterationCount, vImageFlags flags)
+#endif
 		{
 			fixed (vImageBuffer* srcPtr = &src, destPtr = &dest) {
 				return (vImageError) (long) vImageRichardsonLucyDeConvolve_Planar8 (
@@ -636,7 +868,28 @@ namespace Accelerate {
 
 		[DllImport (Constants.AccelerateImageLibrary)]
 		extern static nint vImageRichardsonLucyDeConvolve_PlanarF (vImageBuffer* src, vImageBuffer* dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, float* kernel, float* kernel2, uint kernel_height, uint kernel_width, uint kernel_height2, uint kernel_width2, PixelF backgroundColor, uint iterationCount, vImageFlags flags);
+		/// <summary>Applies Richardson-Lucy deconvolution to a single-precision planar image.</summary>
+		/// <param name="src">The descriptor for the source pixel memory to read.</param>
+		/// <param name="dest">The descriptor for preallocated destination pixel memory to write. Its dimensions define the output region.</param>
+		/// <param name="tempBuffer">Scratch memory, or <see cref="IntPtr.Zero" /> to allocate and free scratch memory during the call.</param>
+		/// <param name="srcOffsetToROI_X">The horizontal offset of the output region within the source image, in pixels.</param>
+		/// <param name="srcOffsetToROI_Y">The vertical offset of the output region within the source image, in pixels.</param>
+		/// <param name="kernel">The first point-spread kernel, with weights stored row by row.</param>
+		/// <param name="kernel2">The second point-spread kernel, with weights stored row by row.</param>
+		/// <param name="kernel_height">The number of rows in the first kernel, which must be odd.</param>
+		/// <param name="kernel_width">The number of columns in the first kernel, which must be odd.</param>
+		/// <param name="kernel_height2">The number of rows in the second kernel, which must be odd.</param>
+		/// <param name="kernel_width2">The number of columns in the second kernel, which must be odd.</param>
+		/// <param name="backgroundColor">The value for pixels outside the source when <see cref="vImageFlags.BackgroundColorFill" /> is set.</param>
+		/// <param name="iterationCount">The number of deconvolution iterations. Zero copies the source region to the destination.</param>
+		/// <param name="flags">Options controlling edge handling and execution.</param>
+		/// <returns><see cref="vImageError.NoError" /> on success, an error code on failure, or the required scratch buffer size in bytes when <see cref="vImageFlags.GetTempBufferSize" /> is set.</returns>
+		/// <remarks>The buffer descriptors are not changed, but destination pixel memory is written. Source and destination pixel memory must not overlap.</remarks>
+#if XAMCORE_5_0
+		public static vImageError RichardsonLucyDeConvolvePlanarF (in vImageBuffer src, in vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, float* kernel, float* kernel2, uint kernel_height, uint kernel_width, uint kernel_height2, uint kernel_width2, PixelF backgroundColor, uint iterationCount, vImageFlags flags)
+#else
 		public static vImageError RichardsonLucyDeConvolvePlanarF (ref vImageBuffer src, ref vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, float* kernel, float* kernel2, uint kernel_height, uint kernel_width, uint kernel_height2, uint kernel_width2, PixelF backgroundColor, uint iterationCount, vImageFlags flags)
+#endif
 		{
 			fixed (vImageBuffer* srcPtr = &src, destPtr = &dest) {
 				return (vImageError) (long) vImageRichardsonLucyDeConvolve_PlanarF (
@@ -648,7 +901,30 @@ namespace Accelerate {
 
 		[DllImport (Constants.AccelerateImageLibrary)]
 		extern static nint vImageRichardsonLucyDeConvolve_ARGB8888 (vImageBuffer* src, vImageBuffer* dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, short* kernel, short* kernel2, uint kernel_height, uint kernel_width, uint kernel_height2, uint kernel_width2, int divisor, int divisor2, Pixel8888 backgroundColor, uint iterationCount, vImageFlags flags);
+		/// <summary>Applies Richardson-Lucy deconvolution to an image with 8-bit ARGB components.</summary>
+		/// <param name="src">The descriptor for the source pixel memory to read.</param>
+		/// <param name="dest">The descriptor for preallocated destination pixel memory to write. Its dimensions define the output region.</param>
+		/// <param name="tempBuffer">Scratch memory, or <see cref="IntPtr.Zero" /> to allocate and free scratch memory during the call.</param>
+		/// <param name="srcOffsetToROI_X">The horizontal offset of the output region within the source image, in pixels.</param>
+		/// <param name="srcOffsetToROI_Y">The vertical offset of the output region within the source image, in pixels.</param>
+		/// <param name="kernel">The first point-spread kernel, with weights stored row by row.</param>
+		/// <param name="kernel2">The second point-spread kernel, with weights stored row by row.</param>
+		/// <param name="kernel_height">The number of rows in the first kernel, which must be odd.</param>
+		/// <param name="kernel_width">The number of columns in the first kernel, which must be odd.</param>
+		/// <param name="kernel_height2">The number of rows in the second kernel, which must be odd.</param>
+		/// <param name="kernel_width2">The number of columns in the second kernel, which must be odd.</param>
+		/// <param name="divisor">The divisor used to normalize the first kernel.</param>
+		/// <param name="divisor2">The divisor used to normalize the second kernel.</param>
+		/// <param name="backgroundColor">The ARGB pixel used outside the source when <see cref="vImageFlags.BackgroundColorFill" /> is set.</param>
+		/// <param name="iterationCount">The number of deconvolution iterations. Zero copies the source region to the destination.</param>
+		/// <param name="flags">Options controlling edge handling and execution.</param>
+		/// <returns><see cref="vImageError.NoError" /> on success, an error code on failure, or the required scratch buffer size in bytes when <see cref="vImageFlags.GetTempBufferSize" /> is set.</returns>
+		/// <remarks>The buffer descriptors are not changed, but destination pixel memory is written. Source and destination pixel memory must not overlap.</remarks>
+#if XAMCORE_5_0
+		public static vImageError RichardsonLucyDeConvolveARGB8888 (in vImageBuffer src, in vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, short* kernel, short* kernel2, uint kernel_height, uint kernel_width, uint kernel_height2, uint kernel_width2, int divisor, int divisor2, Pixel8888 backgroundColor, uint iterationCount, vImageFlags flags)
+#else
 		public static vImageError RichardsonLucyDeConvolveARGB8888 (ref vImageBuffer src, ref vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, short* kernel, short* kernel2, uint kernel_height, uint kernel_width, uint kernel_height2, uint kernel_width2, int divisor, int divisor2, Pixel8888 backgroundColor, uint iterationCount, vImageFlags flags)
+#endif
 		{
 			fixed (vImageBuffer* srcPtr = &src, destPtr = &dest) {
 				return (vImageError) (long) vImageRichardsonLucyDeConvolve_ARGB8888 (
@@ -660,7 +936,28 @@ namespace Accelerate {
 
 		[DllImport (Constants.AccelerateImageLibrary)]
 		extern static nint vImageRichardsonLucyDeConvolve_ARGBFFFF (vImageBuffer* src, vImageBuffer* dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, float* kernel, float* kernel2, uint kernel_height, uint kernel_width, uint kernel_height2, uint kernel_width2, PixelFFFF backgroundColor, uint iterationCount, vImageFlags flags);
+		/// <summary>Applies Richardson-Lucy deconvolution to an image with single-precision ARGB components.</summary>
+		/// <param name="src">The descriptor for the source pixel memory to read.</param>
+		/// <param name="dest">The descriptor for preallocated destination pixel memory to write. Its dimensions define the output region.</param>
+		/// <param name="tempBuffer">Scratch memory, or <see cref="IntPtr.Zero" /> to allocate and free scratch memory during the call.</param>
+		/// <param name="srcOffsetToROI_X">The horizontal offset of the output region within the source image, in pixels.</param>
+		/// <param name="srcOffsetToROI_Y">The vertical offset of the output region within the source image, in pixels.</param>
+		/// <param name="kernel">The first point-spread kernel, with weights stored row by row.</param>
+		/// <param name="kernel2">The second point-spread kernel, with weights stored row by row.</param>
+		/// <param name="kernel_height">The number of rows in the first kernel, which must be odd.</param>
+		/// <param name="kernel_width">The number of columns in the first kernel, which must be odd.</param>
+		/// <param name="kernel_height2">The number of rows in the second kernel, which must be odd.</param>
+		/// <param name="kernel_width2">The number of columns in the second kernel, which must be odd.</param>
+		/// <param name="backgroundColor">The ARGB pixel used outside the source when <see cref="vImageFlags.BackgroundColorFill" /> is set.</param>
+		/// <param name="iterationCount">The number of deconvolution iterations. Zero copies the source region to the destination.</param>
+		/// <param name="flags">Options controlling edge handling and execution.</param>
+		/// <returns><see cref="vImageError.NoError" /> on success, an error code on failure, or the required scratch buffer size in bytes when <see cref="vImageFlags.GetTempBufferSize" /> is set.</returns>
+		/// <remarks>The buffer descriptors are not changed, but destination pixel memory is written. Source and destination pixel memory must not overlap.</remarks>
+#if XAMCORE_5_0
+		public static vImageError RichardsonLucyDeConvolveARGBFFFF (in vImageBuffer src, in vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, float* kernel, float* kernel2, uint kernel_height, uint kernel_width, uint kernel_height2, uint kernel_width2, PixelFFFF backgroundColor, uint iterationCount, vImageFlags flags)
+#else
 		public static vImageError RichardsonLucyDeConvolveARGBFFFF (ref vImageBuffer src, ref vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, float* kernel, float* kernel2, uint kernel_height, uint kernel_width, uint kernel_height2, uint kernel_width2, PixelFFFF backgroundColor, uint iterationCount, vImageFlags flags)
+#endif
 		{
 			fixed (vImageBuffer* srcPtr = &src, destPtr = &dest) {
 				return (vImageError) (long) vImageRichardsonLucyDeConvolve_ARGBFFFF (
@@ -672,7 +969,23 @@ namespace Accelerate {
 
 		[DllImport (Constants.AccelerateImageLibrary)]
 		extern static nint vImageBoxConvolve_Planar8 (vImageBuffer* src, vImageBuffer* dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, uint kernel_height, uint kernel_width, Pixel8 backgroundColor, vImageFlags flags);
+		/// <summary>Applies a box filter to an 8-bit planar image.</summary>
+		/// <param name="src">The descriptor for the source pixel memory to read.</param>
+		/// <param name="dest">The descriptor for preallocated destination pixel memory to write. Its dimensions define the output region.</param>
+		/// <param name="tempBuffer">Scratch memory, or <see cref="IntPtr.Zero" /> to allocate and free scratch memory during the call.</param>
+		/// <param name="srcOffsetToROI_X">The horizontal offset of the output region within the source image, in pixels.</param>
+		/// <param name="srcOffsetToROI_Y">The vertical offset of the output region within the source image, in pixels.</param>
+		/// <param name="kernel_height">The height of the box filter in pixels, which must be odd.</param>
+		/// <param name="kernel_width">The width of the box filter in pixels, which must be odd.</param>
+		/// <param name="backgroundColor">The value for pixels outside the source when <see cref="vImageFlags.BackgroundColorFill" /> is set.</param>
+		/// <param name="flags">Options controlling edge handling and execution.</param>
+		/// <returns><see cref="vImageError.NoError" /> on success, an error code on failure, or the required scratch buffer size in bytes when <see cref="vImageFlags.GetTempBufferSize" /> is set.</returns>
+		/// <remarks>The buffer descriptors are not changed, but destination pixel memory is written. Source and destination pixel memory must not overlap.</remarks>
+#if XAMCORE_5_0
+		public static vImageError BoxConvolvePlanar8 (in vImageBuffer src, in vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, uint kernel_height, uint kernel_width, Pixel8 backgroundColor, vImageFlags flags)
+#else
 		public static vImageError BoxConvolvePlanar8 (ref vImageBuffer src, ref vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, uint kernel_height, uint kernel_width, Pixel8 backgroundColor, vImageFlags flags)
+#endif
 		{
 			fixed (vImageBuffer* srcPtr = &src, destPtr = &dest) {
 				return (vImageError) (long) vImageBoxConvolve_Planar8 (
@@ -684,7 +997,23 @@ namespace Accelerate {
 
 		[DllImport (Constants.AccelerateImageLibrary)]
 		extern static nint vImageBoxConvolve_ARGB8888 (vImageBuffer* src, vImageBuffer* dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, uint kernel_height, uint kernel_width, Pixel8888 backgroundColor, vImageFlags flags);
+		/// <summary>Applies a box filter to an image with 8-bit ARGB components.</summary>
+		/// <param name="src">The descriptor for the source pixel memory to read.</param>
+		/// <param name="dest">The descriptor for preallocated destination pixel memory to write. Its dimensions define the output region.</param>
+		/// <param name="tempBuffer">Scratch memory, or <see cref="IntPtr.Zero" /> to allocate and free scratch memory during the call.</param>
+		/// <param name="srcOffsetToROI_X">The horizontal offset of the output region within the source image, in pixels.</param>
+		/// <param name="srcOffsetToROI_Y">The vertical offset of the output region within the source image, in pixels.</param>
+		/// <param name="kernel_height">The height of the box filter in pixels, which must be odd.</param>
+		/// <param name="kernel_width">The width of the box filter in pixels, which must be odd.</param>
+		/// <param name="backgroundColor">The ARGB pixel used outside the source when <see cref="vImageFlags.BackgroundColorFill" /> is set.</param>
+		/// <param name="flags">Options controlling edge handling and execution.</param>
+		/// <returns><see cref="vImageError.NoError" /> on success, an error code on failure, or the required scratch buffer size in bytes when <see cref="vImageFlags.GetTempBufferSize" /> is set.</returns>
+		/// <remarks>The buffer descriptors are not changed, but destination pixel memory is written. Source and destination pixel memory must not overlap.</remarks>
+#if XAMCORE_5_0
+		public static vImageError BoxConvolveARGB8888 (in vImageBuffer src, in vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, uint kernel_height, uint kernel_width, Pixel8888 backgroundColor, vImageFlags flags)
+#else
 		public static vImageError BoxConvolveARGB8888 (ref vImageBuffer src, ref vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, uint kernel_height, uint kernel_width, Pixel8888 backgroundColor, vImageFlags flags)
+#endif
 		{
 			fixed (vImageBuffer* srcPtr = &src, destPtr = &dest) {
 				return (vImageError) (long) vImageBoxConvolve_ARGB8888 (
@@ -696,7 +1025,23 @@ namespace Accelerate {
 
 		[DllImport (Constants.AccelerateImageLibrary)]
 		extern static nint vImageBoxConvolve_ARGB8888 (vImageBuffer* src, vImageBuffer* dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, uint kernel_height, uint kernel_width, Pixel8888* backgroundColor, vImageFlags flags);
+		/// <summary>Applies a box filter to an image with 8-bit ARGB components using a background pixel pointer.</summary>
+		/// <param name="src">The descriptor for the source pixel memory to read.</param>
+		/// <param name="dest">The descriptor for preallocated destination pixel memory to write. Its dimensions define the output region.</param>
+		/// <param name="tempBuffer">Scratch memory, or <see cref="IntPtr.Zero" /> to allocate and free scratch memory during the call.</param>
+		/// <param name="srcOffsetToROI_X">The horizontal offset of the output region within the source image, in pixels.</param>
+		/// <param name="srcOffsetToROI_Y">The vertical offset of the output region within the source image, in pixels.</param>
+		/// <param name="kernel_height">The height of the box filter in pixels, which must be odd.</param>
+		/// <param name="kernel_width">The width of the box filter in pixels, which must be odd.</param>
+		/// <param name="backgroundColor">A pointer to the ARGB pixel used outside the source when <see cref="vImageFlags.BackgroundColorFill" /> is set.</param>
+		/// <param name="flags">Options controlling edge handling and execution.</param>
+		/// <returns><see cref="vImageError.NoError" /> on success, an error code on failure, or the required scratch buffer size in bytes when <see cref="vImageFlags.GetTempBufferSize" /> is set.</returns>
+		/// <remarks>The buffer descriptors are not changed, but destination pixel memory is written. Source and destination pixel memory must not overlap.</remarks>
+#if XAMCORE_5_0
+		public static vImageError BoxConvolveARGB8888 (in vImageBuffer src, in vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, uint kernel_height, uint kernel_width, Pixel8888* backgroundColor, vImageFlags flags)
+#else
 		public static vImageError BoxConvolveARGB8888 (ref vImageBuffer src, ref vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, uint kernel_height, uint kernel_width, Pixel8888* backgroundColor, vImageFlags flags)
+#endif
 		{
 			fixed (vImageBuffer* srcPtr = &src, destPtr = &dest) {
 				return (vImageError) (long) vImageBoxConvolve_ARGB8888 (
@@ -708,7 +1053,23 @@ namespace Accelerate {
 
 		[DllImport (Constants.AccelerateImageLibrary)]
 		extern static nint vImageTentConvolve_Planar8 (vImageBuffer* src, vImageBuffer* dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, uint kernel_height, uint kernel_width, Pixel8 backgroundColor, vImageFlags flags);
+		/// <summary>Applies a tent filter to an 8-bit planar image.</summary>
+		/// <param name="src">The descriptor for the source pixel memory to read.</param>
+		/// <param name="dest">The descriptor for preallocated destination pixel memory to write. Its dimensions define the output region.</param>
+		/// <param name="tempBuffer">Scratch memory, or <see cref="IntPtr.Zero" /> to allocate and free scratch memory during the call.</param>
+		/// <param name="srcOffsetToROI_X">The horizontal offset of the output region within the source image, in pixels.</param>
+		/// <param name="srcOffsetToROI_Y">The vertical offset of the output region within the source image, in pixels.</param>
+		/// <param name="kernel_height">The height of the tent filter in pixels, which must be odd.</param>
+		/// <param name="kernel_width">The width of the tent filter in pixels, which must be odd.</param>
+		/// <param name="backgroundColor">The value for pixels outside the source when <see cref="vImageFlags.BackgroundColorFill" /> is set.</param>
+		/// <param name="flags">Options controlling edge handling and execution.</param>
+		/// <returns><see cref="vImageError.NoError" /> on success, an error code on failure, or the required scratch buffer size in bytes when <see cref="vImageFlags.GetTempBufferSize" /> is set.</returns>
+		/// <remarks>The buffer descriptors are not changed, but destination pixel memory is written. Source and destination pixel memory must not overlap.</remarks>
+#if XAMCORE_5_0
+		public static vImageError TentConvolvePlanar8 (in vImageBuffer src, in vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, uint kernel_height, uint kernel_width, Pixel8 backgroundColor, vImageFlags flags)
+#else
 		public static vImageError TentConvolvePlanar8 (ref vImageBuffer src, ref vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, uint kernel_height, uint kernel_width, Pixel8 backgroundColor, vImageFlags flags)
+#endif
 		{
 			fixed (vImageBuffer* srcPtr = &src, destPtr = &dest) {
 				return (vImageError) (long) vImageTentConvolve_Planar8 (
@@ -720,7 +1081,23 @@ namespace Accelerate {
 
 		[DllImport (Constants.AccelerateImageLibrary)]
 		extern static nint vImageTentConvolve_ARGB8888 (vImageBuffer* src, vImageBuffer* dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, uint kernel_height, uint kernel_width, Pixel8888 backgroundColor, vImageFlags flags);
+		/// <summary>Applies a tent filter to an image with 8-bit ARGB components.</summary>
+		/// <param name="src">The descriptor for the source pixel memory to read.</param>
+		/// <param name="dest">The descriptor for preallocated destination pixel memory to write. Its dimensions define the output region.</param>
+		/// <param name="tempBuffer">Scratch memory, or <see cref="IntPtr.Zero" /> to allocate and free scratch memory during the call.</param>
+		/// <param name="srcOffsetToROI_X">The horizontal offset of the output region within the source image, in pixels.</param>
+		/// <param name="srcOffsetToROI_Y">The vertical offset of the output region within the source image, in pixels.</param>
+		/// <param name="kernel_height">The height of the tent filter in pixels, which must be odd.</param>
+		/// <param name="kernel_width">The width of the tent filter in pixels, which must be odd.</param>
+		/// <param name="backgroundColor">The ARGB pixel used outside the source when <see cref="vImageFlags.BackgroundColorFill" /> is set.</param>
+		/// <param name="flags">Options controlling edge handling and execution.</param>
+		/// <returns><see cref="vImageError.NoError" /> on success, an error code on failure, or the required scratch buffer size in bytes when <see cref="vImageFlags.GetTempBufferSize" /> is set.</returns>
+		/// <remarks>The buffer descriptors are not changed, but destination pixel memory is written. Source and destination pixel memory must not overlap.</remarks>
+#if XAMCORE_5_0
+		public static vImageError TentConvolveARGB8888 (in vImageBuffer src, in vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, uint kernel_height, uint kernel_width, Pixel8888 backgroundColor, vImageFlags flags)
+#else
 		public static vImageError TentConvolveARGB8888 (ref vImageBuffer src, ref vImageBuffer dest, IntPtr tempBuffer, vImagePixelCount srcOffsetToROI_X, vImagePixelCount srcOffsetToROI_Y, uint kernel_height, uint kernel_width, Pixel8888 backgroundColor, vImageFlags flags)
+#endif
 		{
 			fixed (vImageBuffer* srcPtr = &src, destPtr = &dest) {
 				return (vImageError) (long) vImageTentConvolve_ARGB8888 (
@@ -742,16 +1119,27 @@ namespace Accelerate {
 									int []? post_bias,     //Must be an array of 4 int32_t's. NULL is okay.
 									vImageFlags flags);
 
-		/// <param name="src">Source image data..</param>
-		///         <param name="dest">Target image data.</param>
-		///         <param name="matrix">To be added.</param>
-		///         <param name="divisor">To be added.</param>
-		///         <param name="pre_bias">To be added.</param>
-		///         <param name="post_bias">To be added.</param>
-		///         <param name="flags">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Transforms the components of each 8-bit ARGB pixel using a 4-by-4 integer matrix.</summary>
+		/// <param name="src">The descriptor for the source pixel memory to read.</param>
+		/// <param name="dest">The descriptor for preallocated destination pixel memory to write.</param>
+		/// <param name="matrix">The 16 matrix coefficients stored row by row.</param>
+		/// <param name="divisor">The divisor applied to the matrix product.</param>
+		/// <param name="pre_bias">Four biases added to the input components before multiplication, or <see langword="null" /> for no input bias.</param>
+		/// <param name="post_bias">Four biases added to the matrix product before division, or <see langword="null" /> to use half of <paramref name="divisor" /> for normal rounding.</param>
+		/// <param name="flags">Options controlling the matrix operation.</param>
+		/// <returns><see cref="vImageError.NoError" /> on success, or an error code on failure.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="matrix" /> is <see langword="null" />.</exception>
+		/// <exception cref="ArgumentException">A non-null <paramref name="pre_bias" /> or <paramref name="post_bias" /> does not contain exactly four elements.</exception>
+		/// <remarks>The buffer descriptors are not changed, but destination pixel memory is written. In-place operation is supported when the source and destination pixel buffers overlap exactly; partial overlap is not supported.</remarks>
+#if XAMCORE_5_0
+		public static vImageError MatrixMultiplyARGB8888 (in vImageBuffer src,
+								   in vImageBuffer dest,
+								   short [] matrix, // matrix is [4*4],
+								   int divisor,
+								   short [] pre_bias,      //Must be an array of 4 int16_t's. NULL is okay. 
+								   int [] post_bias,     //Must be an array of 4 int32_t's. NULL is okay. 
+								   vImageFlags flags)
+#else
 		public static vImageError MatrixMultiplyARGB8888 (ref vImageBuffer src,
 								   ref vImageBuffer dest,
 								   short [] matrix, // matrix is [4*4],
@@ -759,6 +1147,7 @@ namespace Accelerate {
 								   short [] pre_bias,      //Must be an array of 4 int16_t's. NULL is okay. 
 								   int [] post_bias,     //Must be an array of 4 int32_t's. NULL is okay. 
 								   vImageFlags flags)
+#endif
 		{
 			if (matrix is null)
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (matrix));

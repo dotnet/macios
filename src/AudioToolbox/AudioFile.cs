@@ -789,8 +789,18 @@ namespace AudioToolbox {
 		[DllImport (Constants.AudioToolboxLibrary)]
 		unsafe extern static AudioFileError AudioFileCreateWithURL (IntPtr cfurlref_infile, AudioFileType inFileType, AudioStreamBasicDescription* inFormat, AudioFileFlags inFlags, AudioFileID* file_id);
 
-		/// <inheritdoc cref="Create(CFUrl,AudioFileType,AudioStreamBasicDescription,AudioFileFlags)" />
+		/// <summary>Creates an audio file at the specified URL.</summary>
+		/// <param name="url">The URL string of the file to create.</param>
+		/// <param name="fileType">The file type for the created file.</param>
+		/// <param name="format">The format of the audio data to store in the file.</param>
+		/// <param name="inFlags">The file creation flags.</param>
+		/// <returns>The initialized audio file, or <see langword="null" /> if creation fails.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="url" /> is <see langword="null" />.</exception>
+#if XAMCORE_5_0
+		public static AudioFile? Create (string url, AudioFileType fileType, in AudioStreamBasicDescription format, AudioFileFlags inFlags)
+#else
 		public static AudioFile? Create (string url, AudioFileType fileType, AudioStreamBasicDescription format, AudioFileFlags inFlags)
+#endif
 		{
 			if (url is null)
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (url));
@@ -799,51 +809,83 @@ namespace AudioToolbox {
 				return Create (cfurl, fileType, format, inFlags);
 		}
 
-		/// <summary>Create a new audio file.</summary>
-		/// <param name="url">The url of the file to create.</param>
+		/// <summary>Creates an audio file at the specified URL.</summary>
+		/// <param name="url">The URL of the file to create.</param>
 		/// <param name="fileType">The file type for the created file.</param>
 		/// <param name="format">Description of the data that is going to be passed to the <see cref="AudioFile" /> object.</param>
 		/// <param name="inFlags">Creation flags.</param>
 		/// <returns>The initialized audio file, or <see langword="null" /> if there is an error creating the file.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="url" /> is <see langword="null" />.</exception>
+#if XAMCORE_5_0
+		public static AudioFile? Create (CFUrl url, AudioFileType fileType, in AudioStreamBasicDescription format, AudioFileFlags inFlags)
+#else
 		public static AudioFile? Create (CFUrl url, AudioFileType fileType, AudioStreamBasicDescription format, AudioFileFlags inFlags)
+#endif
 		{
 			return Create (url, fileType, format, inFlags, out var _);
 		}
 
-		/// <summary>Create a new audio file.</summary>
-		/// <param name="url">The url of the file to create.</param>
+		/// <summary>Creates an audio file at the specified URL and reports any error.</summary>
+		/// <param name="url">The URL of the file to create.</param>
 		/// <param name="fileType">The file type for the created file.</param>
 		/// <param name="format">Description of the data that is going to be passed to the <see cref="AudioFile" /> object.</param>
 		/// <param name="inFlags">Creation flags.</param>
 		/// <param name="status"><see cref="AudioFileError.Success" /> if successful, or an error code otherwise.</param>
 		/// <returns>The initialized audio file, or <see langword="null" /> if there is an error creating the file.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="url" /> is <see langword="null" />.</exception>
+#if XAMCORE_5_0
+		public static AudioFile? Create (CFUrl url, AudioFileType fileType, in AudioStreamBasicDescription format, AudioFileFlags inFlags, out AudioFileError status)
+#else
 		public static AudioFile? Create (CFUrl url, AudioFileType fileType, AudioStreamBasicDescription format, AudioFileFlags inFlags, out AudioFileError status)
+#endif
 		{
 			var rv = Create (url.GetNonNullHandle (nameof (url)), fileType, format, inFlags, out status);
 			GC.KeepAlive (url);
 			return rv;
 		}
 
-		/// <inheritdoc cref="Create(CFUrl,AudioFileType,AudioStreamBasicDescription,AudioFileFlags)" />
+		/// <summary>Creates an audio file at the specified URL.</summary>
+		/// <param name="url">The URL of the file to create.</param>
+		/// <param name="fileType">The file type for the created file.</param>
+		/// <param name="format">The format of the audio data to store in the file.</param>
+		/// <param name="inFlags">The file creation flags.</param>
+		/// <returns>The initialized audio file, or <see langword="null" /> if creation fails.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="url" /> is <see langword="null" />.</exception>
+#if XAMCORE_5_0
+		public static AudioFile? Create (NSUrl url, AudioFileType fileType, in AudioStreamBasicDescription format, AudioFileFlags inFlags)
+#else
 		public static AudioFile? Create (NSUrl url, AudioFileType fileType, AudioStreamBasicDescription format, AudioFileFlags inFlags)
+#endif
 		{
 			return Create (url, fileType, format, inFlags, out var _);
 		}
 
-		/// <inheritdoc cref="Create(CFUrl,AudioFileType,AudioStreamBasicDescription,AudioFileFlags, out AudioFileError)" />
+		/// <summary>Creates an audio file at the specified URL and reports any error.</summary>
+		/// <param name="url">The URL of the file to create.</param>
+		/// <param name="fileType">The file type for the created file.</param>
+		/// <param name="format">The format of the audio data to store in the file.</param>
+		/// <param name="inFlags">The file creation flags.</param>
+		/// <param name="status">On return, <see cref="AudioFileError.Success" /> if creation succeeded, or an error code otherwise.</param>
+		/// <returns>The initialized audio file, or <see langword="null" /> if creation fails.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="url" /> is <see langword="null" />.</exception>
+#if XAMCORE_5_0
+		public static AudioFile? Create (NSUrl url, AudioFileType fileType, in AudioStreamBasicDescription format, AudioFileFlags inFlags, out AudioFileError status)
+#else
 		public static AudioFile? Create (NSUrl url, AudioFileType fileType, AudioStreamBasicDescription format, AudioFileFlags inFlags, out AudioFileError status)
+#endif
 		{
 			var rv = Create (url.GetNonNullHandle (nameof (url)), fileType, format, inFlags, out status);
 			GC.KeepAlive (url);
 			return rv;
 		}
 
-		static AudioFile? Create (IntPtr url, AudioFileType fileType, AudioStreamBasicDescription format, AudioFileFlags inFlags, out AudioFileError status)
+		static AudioFile? Create (IntPtr url, AudioFileType fileType, in AudioStreamBasicDescription format, AudioFileFlags inFlags, out AudioFileError status)
 		{
 			var h = default (IntPtr);
 
 			unsafe {
-				status = AudioFileCreateWithURL (url, fileType, &format, inFlags, &h);
+				fixed (AudioStreamBasicDescription* formatPtr = &format)
+					status = AudioFileCreateWithURL (url, fileType, formatPtr, inFlags, &h);
 			}
 
 			if (status == AudioFileError.Success && h != IntPtr.Zero)
@@ -2740,33 +2782,50 @@ namespace AudioToolbox {
 			delegate* unmanaged<IntPtr, long, int> inSetSizeFunc,
 			AudioFileType inFileType, AudioStreamBasicDescription* format, uint flags, IntPtr* id);
 
-		/// <summary>Create a new <see cref="AudioSource" /> instance, with the specified file type and format.</summary>
+		/// <summary>Creates an audio source with the specified file type and format.</summary>
 		/// <param name="inFileType">The file type for the new audio source.</param>
 		/// <param name="format">The audio format for the new audio source.</param>
+		/// <exception cref="Exception">The native audio source could not be initialized.</exception>
+#if XAMCORE_5_0
+		public AudioSource (AudioFileType inFileType, in AudioStreamBasicDescription format)
+#else
 		public AudioSource (AudioFileType inFileType, AudioStreamBasicDescription format)
+#endif
 		{
 			Initialize (inFileType, format);
 		}
 
-		/// <summary>Constructor used when creating subclasses</summary>
+		/// <summary>Creates an uninitialized audio source for use by subclasses.</summary>
 		/// <remarks>
 		///   This constructor is provided as a convenience for developers that need to decouple the creation of the <see cref="AudioSource" /> from starting the read and write process.
-		///   Once you have created this object, you need to invoke the <see cref="Initialize(AudioToolbox.AudioFileType,AudioToolbox.AudioStreamBasicDescription)" /> method to complete the setup.
+		///   Once you have created this object, you need to invoke the <see cref="Initialize" /> method to complete the setup.
 		/// </remarks>
 		public AudioSource ()
 		{
 		}
 
-		/// <summary>Initialize the audio source with the specified file type and format.</summary>
+		/// <summary>Initializes the audio source with the specified file type and format and registers its read and write callbacks.</summary>
 		/// <param name="inFileType">The file type for the new audio source.</param>
 		/// <param name="format">The audio format for the new audio source.</param>
+		/// <exception cref="Exception">The native audio source could not be initialized.</exception>
+#if XAMCORE_5_0
+		protected void Initialize (AudioFileType inFileType, in AudioStreamBasicDescription format)
+#else
 		protected void Initialize (AudioFileType inFileType, AudioStreamBasicDescription format)
+#endif
 		{
 			gch = GCHandle.Alloc (this);
 			AudioFileError code;
 			IntPtr handle = IntPtr.Zero;
 			unsafe {
-				code = AudioFileInitializeWithCallbacks (GCHandle.ToIntPtr (gch), &SourceRead, &SourceWrite, &SourceGetSize, &SourceSetSize, inFileType, &format, 0, &handle);
+#if XAMCORE_5_0
+				fixed (AudioStreamBasicDescription* formatPtr = &format)
+#else
+				AudioStreamBasicDescription* formatPtr = &format;
+#endif
+				{
+					code = AudioFileInitializeWithCallbacks (GCHandle.ToIntPtr (gch), &SourceRead, &SourceWrite, &SourceGetSize, &SourceSetSize, inFileType, formatPtr, 0, &handle);
+				}
 			}
 			if (code == 0) {
 				InitializeHandle (handle);

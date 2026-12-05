@@ -75,34 +75,6 @@ class MyInputQueue : InputAudioQueue {
       <para>  For more information on how to override this method and on the Dispose/IDisposable pattern, read the ``Implementing a Dispose Method'' document at https://msdn.microsoft.com/en-us/library/fs2xkftw.aspx</para>
     </remarks>
   </Docs>
-  <Docs DocId="M:AudioToolbox.AudioQueue.EnqueueBuffer(System.IntPtr,System.Int32,AudioToolbox.AudioStreamPacketDescription[],System.Int32,System.Int32,AudioToolbox.AudioQueueParameterEvent[],AudioToolbox.AudioTimeStamp@,AudioToolbox.AudioTimeStamp@)">
-    <param name="audioQueueBuffer">The audio queue buffer to add to the buffer queue.</param>
-    <param name="bytes">The number of bytes from the queue buffer to add to the buffer queue. The audioQueueBuffer parameter will be updated with this value.</param>
-    <param name="desc">An array of packet descriptors for the packets that will be added to the queue.</param>
-    <param name="trimFramesAtStart">The number of frames to skip at the start of the buffer. This value is ignored if startTime is specified.</param>
-    <param name="trimFramesAtEnd">The number of frames to skip at the end of the buffer.</param>
-    <param name="parameterEvents">An array of parameter events for the buffer.</param>
-    <param name="startTime">The time when the buffer should start playing.</param>
-    <param name="actualStartTime">The time when the buffer will start playing.</param>
-    <summary>Adds a buffer to the buffer queue of a playback audio queue, specifying start time and parameters.</summary>
-    <returns>AudioQueueStatus.Ok on success, otherwise the error.</returns>
-    <remarks>
-    </remarks>
-  </Docs>
-  <Docs DocId="M:AudioToolbox.AudioQueue.EnqueueBuffer(AudioToolbox.AudioQueueBuffer*,System.Int32,AudioToolbox.AudioStreamPacketDescription[],System.Int32,System.Int32,AudioToolbox.AudioQueueParameterEvent[],AudioToolbox.AudioTimeStamp@,AudioToolbox.AudioTimeStamp@)">
-    <param name="audioQueueBuffer">The audio queue buffer to add to the buffer queue.</param>
-    <param name="bytes">The number of bytes from the queue buffer to add to the buffer queue. The audioQueueBuffer parameter will be updated with this value.</param>
-    <param name="desc">An array of packet descriptors for the packets that will be added to the queue.</param>
-    <param name="trimFramesAtStart">The number of frames to skip at the start of the buffer. This value is ignored if startTime is specified.</param>
-    <param name="trimFramesAtEnd">The number of frames to skip at the end of the buffer.</param>
-    <param name="parameterEvents">An array of parameter events for the buffer.</param>
-    <param name="startTime">The time when the buffer should start playing.</param>
-    <param name="actualStartTime">The time when the buffer will start playing.</param>
-    <summary>Adds a buffer to the buffer queue of a playback audio queue, specifying start time and parameters.</summary>
-    <returns>AudioQueueStatus.Ok on success, otherwise the error.</returns>
-    <remarks>
-    </remarks>
-  </Docs>
   <Docs DocId="M:AudioToolbox.AudioQueue.CreateProcessingTap(AudioToolbox.AudioQueueProcessingTapDelegate,AudioToolbox.AudioQueueProcessingTapFlags,AudioToolbox.AudioQueueStatus@)">
     <param name="processingCallback">Tap handler to invoke.</param>
     <param name="flags">Determines the kind of processing that this tap does (pre-process, post-process or siphon).</param>

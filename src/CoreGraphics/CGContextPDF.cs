@@ -214,22 +214,34 @@ namespace CoreGraphics {
 		{
 		}
 
-		/// <param name="dataConsumer">To be added.</param>
-		///         <param name="mediaBox">To be added.</param>
-		///         <param name="info">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <remarks>To be added.</remarks>
+		unsafe static IntPtr Create (CGDataConsumer dataConsumer, in CGRect mediaBox, CGPDFInfo? info)
+		{
+			fixed (CGRect* mediaBoxPtr = &mediaBox)
+				return Create (dataConsumer, mediaBoxPtr, info);
+		}
+
+		/// <summary>Creates a PDF drawing context that writes to a data consumer.</summary>
+		/// <param name="dataConsumer">The consumer that receives the PDF data.</param>
+		/// <param name="mediaBox">The default page bounds, in points.</param>
+		/// <param name="info">PDF document options, or <see langword="null" /> to use the defaults.</param>
+#if XAMCORE_5_0
+		public unsafe CGContextPDF (CGDataConsumer dataConsumer, in CGRect mediaBox, CGPDFInfo? info) :
+#else
 		public unsafe CGContextPDF (CGDataConsumer dataConsumer, CGRect mediaBox, CGPDFInfo? info) :
-			this (dataConsumer, &mediaBox, info)
+#endif
+			base (Create (dataConsumer, in mediaBox, info), true)
 		{
 		}
 
-		/// <param name="dataConsumer">To be added.</param>
-		///         <param name="mediaBox">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Creates a PDF drawing context that writes to a data consumer using default document options.</summary>
+		/// <param name="dataConsumer">The consumer that receives the PDF data.</param>
+		/// <param name="mediaBox">The default page bounds, in points.</param>
+#if XAMCORE_5_0
+		public unsafe CGContextPDF (CGDataConsumer dataConsumer, in CGRect mediaBox) :
+#else
 		public unsafe CGContextPDF (CGDataConsumer dataConsumer, CGRect mediaBox) :
-			this (dataConsumer, &mediaBox, null)
+#endif
+			base (Create (dataConsumer, in mediaBox, null), true)
 		{
 		}
 
@@ -263,23 +275,34 @@ namespace CoreGraphics {
 		{
 		}
 
-		/// <param name="url">To be added.</param>
-		///         <param name="mediaBox">To be added.</param>
-		///         <param name="info">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <remarks>To be added.</remarks>
+		unsafe static IntPtr Create (NSUrl url, in CGRect mediaBox, CGPDFInfo? info)
+		{
+			fixed (CGRect* mediaBoxPtr = &mediaBox)
+				return Create (url, mediaBoxPtr, info);
+		}
+
+		/// <summary>Creates a PDF drawing context that writes to a URL.</summary>
+		/// <param name="url">The URL of the file that receives the PDF data.</param>
+		/// <param name="mediaBox">The default page bounds, in points.</param>
+		/// <param name="info">PDF document options, or <see langword="null" /> to use the defaults.</param>
+#if XAMCORE_5_0
+		public unsafe CGContextPDF (NSUrl url, in CGRect mediaBox, CGPDFInfo? info) :
+#else
 		public unsafe CGContextPDF (NSUrl url, CGRect mediaBox, CGPDFInfo? info) :
-			this (url, &mediaBox, info)
+#endif
+			base (Create (url, in mediaBox, info), true)
 		{
 		}
 
-		/// <param name="url">The PDF file will be stored in this url</param>
-		///         <param name="mediaBox">The size of the media box to generate, specified in points.</param>
-		///         <summary>Creates a new CGContext that records its commands into a PDF file with the mediaBox dimensions stored in the specified url.</summary>
-		///         <remarks>
-		///         </remarks>
+		/// <summary>Creates a PDF drawing context that writes to a URL using default document options.</summary>
+		/// <param name="url">The URL of the file that receives the PDF data.</param>
+		/// <param name="mediaBox">The default page bounds, in points.</param>
+#if XAMCORE_5_0
+		public unsafe CGContextPDF (NSUrl url, in CGRect mediaBox) :
+#else
 		public unsafe CGContextPDF (NSUrl url, CGRect mediaBox) :
-			this (url, &mediaBox, null)
+#endif
+			base (Create (url, in mediaBox, null), true)
 		{
 		}
 

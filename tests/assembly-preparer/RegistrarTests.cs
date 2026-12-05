@@ -2,11 +2,60 @@
 // Licensed under the MIT License.
 
 using MonoTouch.Tuner;
+using Mono.Cecil.Cil;
 using Xamarin.Linker;
 
 namespace AssemblyPreparerTests;
 
 public class RegistrarTests : BaseClass {
+	[TestCase (RegistrarMode.Static)]
+	[TestCase (RegistrarMode.ManagedStatic)]
+	public void ReadonlyStructOverride (RegistrarMode registrar)
+	{
+		var code = """
+			using CoreGraphics;
+			using Foundation;
+
+			class ReadonlyBase : NSObject {
+				[Export ("inspectRect:writable:")]
+				public virtual void Inspect (in CGRect rectangle, ref CGRect writable) { }
+			}
+
+			class ReadonlyDerived : ReadonlyBase {
+				public override void Inspect (in CGRect rectangle, ref CGRect writable) { writable = rectangle; }
+			}
+			""";
+
+		using var preparer = CreatePreparer (ApplePlatform.MacOSX, p => p.Registrar = registrar, code, out _,
+			extraConfig: $"UnmanagedCallersOnlyMapPath={Path.Combine (Xamarin.Cache.CreateTemporaryDirectory (), "uco.txt")}");
+		AssertPrepare (preparer);
+		var context = preparer.Configuration.DerivedLinkContext;
+		if (registrar == RegistrarMode.Static)
+			new RegistrarStep ().Process (context);
+
+		var logger = (TestLogger) preparer.Configuration.Logger;
+		Assert.That (logger.Errors, Is.Empty, "Registrar errors");
+		var assembly = context.GetAssemblies ().Single (v => v.Name.Name == "Test");
+		var derived = assembly.MainModule.Types.Single (v => v.Name == "ReadonlyDerived");
+		var method = derived.Methods.Single (v => v.Name == "Inspect");
+		Assert.That (method.Parameters [0].IsIn, Is.True, "Readonly parameter");
+		Assert.That (method.Parameters [0].ParameterType, Is.TypeOf<RequiredModifierType> (), "Managed signature retains modifier");
+		Assert.That (((RequiredModifierType) method.Parameters [0].ParameterType).ElementType.IsByReference, Is.True, "Managed byref signature");
+
+		if (registrar == RegistrarMode.Static) {
+			var source = File.ReadAllText (Path.Combine (preparer.Configuration.CacheDirectory, "registrar.mm"));
+			Assert.That (source, Does.Match (@"inspectRect:\s*\([^)]*\*[^)]*\)\s*\w+\s+writable:\s*\([^)]*\*[^)]*\)"), "Native pointer parameters");
+		} else {
+			var callbacks = derived.NestedTypes.Single (v => v.Name == "__Registrar_Callbacks__");
+			var callback = callbacks.Methods.Single (v => v.Name.EndsWith ("_Inspect", StringComparison.Ordinal));
+			Assert.That (callback.Parameters.Count (v => v.ParameterType is PointerType pointer && pointer.ElementType.FullName == "CoreGraphics.CGRect"), Is.EqualTo (2), "Native pointer parameters");
+			var asRefCalls = callback.Body.Instructions
+				.Where (v => v.OpCode == OpCodes.Call && v.Operand is GenericInstanceMethod called && called.Name == "AsRef")
+				.Select (v => ((GenericInstanceMethod) v.Operand).GenericArguments.Single ().FullName);
+			Assert.That (asRefCalls, Is.EqualTo (new [] { "CoreGraphics.CGRect", "CoreGraphics.CGRect" }), "Native pointers converted to managed references");
+		}
+	}
+
 	[TestCase ("", "", true)]
 	[TestCase ("", ".0", true)]
 	[TestCase ("", ".0.0", true)]

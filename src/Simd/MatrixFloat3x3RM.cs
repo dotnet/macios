@@ -185,7 +185,14 @@ namespace CoreGraphics {
 				M13 * (M21 * M32 - M22 * M31);
 		}
 
+		/// <summary>Returns the transpose of a matrix.</summary>
+		/// <param name="matrix">The matrix to transpose.</param>
+		/// <returns>The matrix with its rows and columns exchanged.</returns>
+#if XAMCORE_5_0
+		public static RMatrix3 Transpose (in RMatrix3 matrix)
+#else
 		public static RMatrix3 Transpose (RMatrix3 matrix)
+#endif
 		{
 			RMatrix3 result = new RMatrix3 ();
 			result.M11 = matrix.M11;
@@ -200,7 +207,15 @@ namespace CoreGraphics {
 			return result;
 		}
 
+		/// <summary>Multiplies two matrices in the order <paramref name="value1"/> × <paramref name="value2"/>.</summary>
+		/// <param name="value1">The left matrix.</param>
+		/// <param name="value2">The right matrix.</param>
+		/// <returns>The matrix product.</returns>
+#if XAMCORE_5_0
+		public static RMatrix3 Multiply (in RMatrix3 value1, in RMatrix3 value2)
+#else
 		public static RMatrix3 Multiply (RMatrix3 value1, RMatrix3 value2)
+#endif
 		{
 			RMatrix3 result;
 			result.M11 = value1.M11 * value2.M11 + value1.M12 * value2.M21 + value1.M13 * value2.M31;
@@ -217,7 +232,15 @@ namespace CoreGraphics {
 			return result;
 		}
 
+		/// <summary>Multiplies every element of a matrix by a scalar.</summary>
+		/// <param name="value1">The matrix to scale.</param>
+		/// <param name="value2">The scalar multiplier.</param>
+		/// <returns>The scaled matrix.</returns>
+#if XAMCORE_5_0
+		public static RMatrix3 Multiply (in RMatrix3 value1, float value2)
+#else
 		public static RMatrix3 Multiply (RMatrix3 value1, float value2)
+#endif
 		{
 			var result = new RMatrix3 ();
 			result.M11 = value2 * value1.M11;
@@ -232,7 +255,15 @@ namespace CoreGraphics {
 			return result;
 		}
 
+		/// <summary>Adds the corresponding elements of two matrices.</summary>
+		/// <param name="value1">The first matrix to add.</param>
+		/// <param name="value2">The second matrix to add.</param>
+		/// <returns>The element-by-element sum.</returns>
+#if XAMCORE_5_0
+		public static RMatrix3 Add (in RMatrix3 value1, in RMatrix3 value2)
+#else
 		public static RMatrix3 Add (RMatrix3 value1, RMatrix3 value2)
+#endif
 		{
 			var result = new RMatrix3 ();
 			result.M11 = value1.M11 + value2.M11;
@@ -247,7 +278,15 @@ namespace CoreGraphics {
 			return result;
 		}
 
+		/// <summary>Subtracts the corresponding elements of one matrix from another.</summary>
+		/// <param name="value1">The matrix to subtract from.</param>
+		/// <param name="value2">The matrix to subtract.</param>
+		/// <returns>The element-by-element difference.</returns>
+#if XAMCORE_5_0
+		public static RMatrix3 Subtract (in RMatrix3 value1, in RMatrix3 value2)
+#else
 		public static RMatrix3 Subtract (RMatrix3 value1, RMatrix3 value2)
+#endif
 		{
 			var result = new RMatrix3 ();
 			result.M11 = value1.M11 - value2.M11;

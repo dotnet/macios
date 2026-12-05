@@ -23,6 +23,7 @@ namespace MonoTouchFixtures.Foundation {
 		public void FromStrings_Null ()
 		{
 			Assert.Throws<ArgumentNullException> (() => NSArray.FromStrings (null), "null");
+			Assert.Throws<ArgumentNullException> (() => NSArray.FromStrings ((IReadOnlyList<string?>) null), "null list");
 
 			using (var a = NSArray.FromStrings (new string [1])) {
 				Assert.That (a.Count, Is.EqualTo ((nuint) 1), "null item");

@@ -40,6 +40,7 @@ using RectangleF = CoreGraphics.CGRect;
 using SizeF = CoreGraphics.CGSize;
 using PointF = CoreGraphics.CGPoint;
 using CategoryAttribute = ObjCRuntime.CategoryAttribute;
+using CFArrayTest = MonoTouchFixtures.CoreFoundation.ArrayTest;
 
 using XamarinTests.ObjCRuntime;
 using Xamarin.Utils;
@@ -4371,6 +4372,25 @@ namespace MonoTouchFixtures.ObjCRuntime {
 		delegate void TestMethod<T> (int action, ref T refObj, out T outObj);
 
 		[Test]
+		public void RefArrayReplacementOwnership ()
+		{
+			using var obj = new BI1064.RefOutParameters ();
+			using var first = new NSObject ();
+			using var second = new NSObject ();
+			var values = new [] { first, second };
+			obj.ReplaceArray (ref values, out var original, out var replacement, out var originalRetainCount, out var replacementRetainCount);
+			try {
+				Assert.That (original, Is.Not.EqualTo (replacement), "Native call replaces the array");
+				Assert.That (CFArrayTest.CFGetRetainCount (original), Is.EqualTo (originalRetainCount - 1), "Holder releases the original exactly once");
+				Assert.That (CFArrayTest.CFGetRetainCount (replacement), Is.EqualTo (replacementRetainCount), "Holder does not release the replacement");
+				Assert.That (values, Is.EqualTo (new [] { second, first }), "Replacement contents");
+			} finally {
+				CFArrayTest.CFRelease (original);
+				CFArrayTest.CFRelease (replacement);
+			}
+		}
+
+		[Test]
 		public unsafe void RefOutTest_NSObjectArray ()
 		{
 			IntPtr refValue = IntPtr.Zero;
@@ -4418,6 +4438,11 @@ namespace MonoTouchFixtures.ObjCRuntime {
 
 				/// 2: verify that refValue points to something
 				action = 2;
+
+				refObj = null;
+				test (action, ref refObj, out outObj);
+				Assert.That (refObj, Is.Null, "Null ref value remains unchanged when native code leaves the empty array alone");
+				Assert.That (outObj, Is.Null, "Null ref array output");
 
 				// native
 				refObj = dummyObj; // set to non-null

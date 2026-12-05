@@ -12,6 +12,19 @@
 
 NSString *x_GlobalString = @"There's nothing cruvus here!";
 
+@implementation StructArrayTest
+-(void) recordPoints: (CGPoint *) points count: (NSInteger) count
+{
+	_callCount++;
+	_lastCount = count;
+	_lastBufferWasNull = points == NULL;
+}
+-(void) recordNullablePoints: (CGPoint *) points count: (NSInteger) count
+{
+	[self recordPoints: points count: count];
+}
+@end
+
 // Strong enum
 NSString *StrongEnumA = @"A";
 NSString *StrongEnumB = @"B";

@@ -7130,6 +7130,7 @@ namespace Metal {
 	interface IMTLFunctionStitchingAttribute { }
 
 	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented type.")]
 	interface MTLFunctionStitchingAttributeAlwaysInline : MTLFunctionStitchingAttribute { }
 
 	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]

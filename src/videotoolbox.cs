@@ -17,7 +17,9 @@ using Metal;
 
 namespace VideoToolbox {
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented native type.")]
 	interface VTSession : INativeObject { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented native type.")]
 	interface VTDecompressionSession : VTSession { }
 
 	/// <summary>A class that encapsulates keys necessary for compression sessions. Used by <see cref="VideoToolbox.VTCompressionProperties" /></summary>

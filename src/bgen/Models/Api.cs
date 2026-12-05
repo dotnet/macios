@@ -13,4 +13,5 @@ public record Api (Type [] Types, Type [] StrongDictionaries, Assembly Assembly)
 	public Type [] Types { get; } = Types;
 	public Type [] StrongDictionaries { get; } = StrongDictionaries;
 	public Assembly Assembly { get; } = Assembly;
+	public Type [] IgnoredInterfaces { get; init; } = [];
 }

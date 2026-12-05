@@ -169,6 +169,8 @@ public class AttributeManager {
 			return typeof (ObjCRuntime.UnsupportedSimulatorAttribute);
 		case "UnavailableAttribute":
 			return typeof (UnavailableAttribute);
+		case "System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessageAttribute":
+			return typeof (UnconditionalSuppressMessageAttribute);
 		case "OptionalImplementationAttribute":
 			return typeof (OptionalImplementationAttribute);
 		case "OverrideAttribute":

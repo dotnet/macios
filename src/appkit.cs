@@ -244,6 +244,7 @@ namespace AppKit {
 	//
 	// Inlined, not really an object implementation
 	//
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Members are inlined into the implementing bindings.")]
 	interface NSAnimatablePropertyContainer {
 		[Export ("animator")]
 		NSObject Animator { [return: Proxy] get; }
@@ -258,6 +259,7 @@ namespace AppKit {
 		NSObject DefaultAnimationFor (NSString key);
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Notification argument definition is also compiled on platforms where its notification is unavailable.")]
 	interface NSAnimationProgressMarkEventArgs {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
@@ -12171,6 +12173,7 @@ namespace AppKit {
 		TouchBarRemoveTemplate,
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented type.")]
 	interface NSStringAttributes {
 
 	}
@@ -14550,6 +14553,7 @@ namespace AppKit {
 		bool HasFullSizeContent { get; set; }
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Notification argument definition is also compiled on platforms where its notification is unavailable.")]
 	partial interface NSPopoverCloseEventArgs {
 		[Internal, Export ("NSPopoverCloseReasonKey")]
 		NSString _Reason { get; }
@@ -28782,14 +28786,17 @@ namespace AppKit {
 			bool displayDocument, OpenDocumentCompletionHandler completionHandler);
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Notification argument definition is also compiled on platforms where its notification is unavailable.")]
 	partial interface NSViewColumnMoveEventArgs {
 		// The 'OldColumn' and 'NewColumn' properties have manual bindings.
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Notification argument definition is also compiled on platforms where its notification is unavailable.")]
 	partial interface NSViewColumnResizeEventArgs {
 		// The 'Column' and 'OldWidth' properties have manual bindings.
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Notification argument definition is also compiled on platforms where its notification is unavailable.")]
 	partial interface NSOutlineViewItemEventArgs {
 		// The 'Item' property has manual bindings.
 	}
@@ -28882,6 +28889,7 @@ namespace AppKit {
 		void UpdateDraggingItemsForDrag (NSOutlineView outlineView, INSDraggingInfo draggingInfo);
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Notification argument definition is also compiled on platforms where its notification is unavailable.")]
 	interface NSWindowExposeEventArgs {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
@@ -28890,6 +28898,7 @@ namespace AppKit {
 		CGRect ExposedRect { get; }
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Notification argument definition is also compiled on platforms where its notification is unavailable.")]
 	interface NSWindowBackingPropertiesEventArgs {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
@@ -29193,10 +29202,12 @@ namespace AppKit {
 		NSString TextCheckingWaitForAllGrammarCheckingResultsKey { get; }
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Notification argument definition is also compiled on platforms where its notification is unavailable.")]
 	partial interface NSTextViewDidChangeSelectionEventArgs {
 		// The 'OldSelectedCharacterRange' property has manual bindings.
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Notification argument definition is also compiled on platforms where its notification is unavailable.")]
 	partial interface NSTextViewWillChangeNotifyingTextViewEventArgs {
 		// The 'OldView' and 'NewView' properties have manual bindings.
 	}
@@ -29259,6 +29270,7 @@ namespace AppKit {
 		CGRect RectForSmartMagnificationAtPoint (CGPoint atPoint, CGRect inRect);
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Notification argument definition is also compiled on platforms where its notification is unavailable.")]
 	partial interface NSControlTextEditingEventArgs {
 		// The 'FieldEditor' property has manual bindings.
 	}
@@ -29447,6 +29459,7 @@ namespace AppKit {
 		NSImage ImageWithSize (CGSize size, bool flipped, NSCustomImageRepDrawingHandler drawingHandler);
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Notification argument definition is also compiled on platforms where its notification is unavailable.")]
 	partial interface NSSplitViewDividerIndexEventArgs {
 		// FIXME: The generator can't handle Nullable<int>, and
 		// the key may or may not exist; if it doesn't exist, then
@@ -29572,6 +29585,7 @@ namespace AppKit {
 			NSSharingServicePicker servicePicker, NSArray forItems);
 	}*/
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Notification argument definition is also compiled on platforms where its notification is unavailable.")]
 	interface NSTextAlternativesSelectedAlternativeStringEventArgs {
 		// The 'AlternativeString' property has manual bindings.
 	}
@@ -29703,10 +29717,12 @@ namespace AppKit {
 		NSString DidCloseNotification { get; }
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Notification argument definition is also compiled on platforms where its notification is unavailable.")]
 	partial interface NSMenuItemIndexEventArgs {
 		// The 'MenuItemIndex' property has manual bindings.
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Notification argument definition is also compiled on platforms where its notification is unavailable.")]
 	partial interface NSMenuItemEventArgs {
 		// The 'MenuItem' property has manual bindings.
 	}
@@ -29832,6 +29848,7 @@ namespace AppKit {
 	}
 
 	interface INSAccessibility { };
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for a manually implemented protocol.")]
 	interface INSAccessibilityElement { };
 
 	[NoMacCatalyst]
@@ -32843,6 +32860,7 @@ namespace AppKit {
 	}
 
 	[NoMacCatalyst]
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Members are inlined into the implementing bindings.")]
 	interface NSObjectAccessibilityExtensions {
 		[Deprecated (PlatformName.MacOSX, 10, 10, message: "Use the NSAccessibility protocol methods instead.")]
 		[Export ("accessibilityAttributeNames")]
@@ -32905,6 +32923,7 @@ namespace AppKit {
 	}
 
 	[NoMacCatalyst]
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Members are inlined into the implementing bindings.")]
 	interface NSWorkspaceAccessibilityExtensions {
 		[Export ("accessibilityDisplayShouldIncreaseContrast")]
 		bool AccessibilityDisplayShouldIncreaseContrast { get; }

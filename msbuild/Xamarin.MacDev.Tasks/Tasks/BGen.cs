@@ -231,7 +231,9 @@ namespace Xamarin.MacDev.Tasks {
 				var executable = this.GetDotNetPath ();
 
 				cancellationTokenSource = new CancellationTokenSource ();
-				ExecuteAsync (executable, args, environment: env, cancellationToken: cancellationTokenSource.Token).Wait ();
+				var execution = ExecuteAsync (executable, args, environment: env, cancellationToken: cancellationTokenSource.Token).Result;
+				using (var output = new StringReader (execution.Output.MergedOutput))
+					Log.LogMessagesFromStream (output, MessageImportance.Low);
 				return !Log.HasLoggedErrors;
 			}
 

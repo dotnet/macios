@@ -21,7 +21,6 @@ namespace LinkPresentation {
 	/// <summary>Enumerates the errors that can occur when fetching link metadata.</summary>
 	[ErrorDomain ("LPErrorDomain")]
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum LPErrorCode : long {
 		/// <summary>An unknown error occurred.</summary>
@@ -37,7 +36,6 @@ namespace LinkPresentation {
 	}
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface LPLinkMetadata : NSCopying, NSSecureCoding {
 
@@ -64,7 +62,6 @@ namespace LinkPresentation {
 	}
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (UIView))]
 	interface LPLinkView {
 
@@ -83,7 +80,6 @@ namespace LinkPresentation {
 	}
 
 	[TV (18, 0)]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface LPMetadataProvider {
 
@@ -92,7 +88,7 @@ namespace LinkPresentation {
 		void StartFetchingMetadata (NSUrl url, Action<LPLinkMetadata, NSError> completionHandler);
 
 		[Async]
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("startFetchingMetadataForRequest:completionHandler:")]
 		void StartFetchingMetadata (NSUrlRequest request, Action<LPLinkMetadata, NSError> completionHandler);
 

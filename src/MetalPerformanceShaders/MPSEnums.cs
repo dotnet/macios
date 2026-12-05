@@ -4,7 +4,6 @@ using Metal;
 namespace MetalPerformanceShaders {
 
 	/// <summary>Enumerates ORable kernel options that improve performance in certain cases.</summary>
-	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	[Native] // NSUInteger
 	[Flags] // NS_OPTIONS
 	public enum MPSKernelOptions : ulong {
@@ -15,18 +14,14 @@ namespace MetalPerformanceShaders {
 		/// <summary>Allow the use of reduced-precision types in calculations.</summary>
 		AllowReducedPrecision = 1 << 1,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		DisableInternalTiling = 1 << 2,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		InsertDebugGroups = 1 << 3,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		Verbose = 1 << 4,
 	}
 
 	/// <summary>Enumerates shader behavior at the edges of regions and images.</summary>
-	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	[Native] // NSUInteger
 	public enum MPSImageEdgeMode : ulong {
 		/// <summary>Pixels outside the region of interest are set to zero. (The alpha channel is set to 0.0 for pixels with an alpha channel, and to 1.0 for those without.)</summary>
@@ -34,18 +29,14 @@ namespace MetalPerformanceShaders {
 		/// <summary>Pixels outside the region of interest are clamped to the values at the edge of the region.</summary>
 		Clamp = 1,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		Mirror,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		MirrorWithEdge,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		Constant,
 	}
 
 	/// <summary>Enumerates values that indicate if and what kind of color premultiplication will be applied to color values.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSAlphaType : ulong {
 		/// <summary>Indicates that the image will not be premultiplied, and the alpha channel will not be guaranteed to be 1.</summary>
@@ -57,7 +48,6 @@ namespace MetalPerformanceShaders {
 	}
 
 	/// <summary>Enumerates values that specify floating point data types.</summary>
-	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	public enum MPSDataType : uint { // uint32_t
 		/// <summary>To be added.</summary>
 		Invalid = 0,
@@ -81,11 +71,11 @@ namespace MetalPerformanceShaders {
 		[TV (27, 0), Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 		Float8E8M0 = FloatBit | 0x800000 | 8,
 
-		[iOS (16, 2), MacCatalyst (16, 2), TV (16, 2)]
+		[iOS (16, 2), TV (16, 2)]
 		ComplexBit = 0x01000000,
-		[iOS (16, 2), MacCatalyst (16, 2), TV (16, 2)]
+		[iOS (16, 2), TV (16, 2)]
 		ComplexFloat32 = FloatBit | ComplexBit | 64,
-		[iOS (16, 2), MacCatalyst (16, 2), TV (16, 2)]
+		[iOS (16, 2), TV (16, 2)]
 		ComplexFloat16 = FloatBit | ComplexBit | 32,
 		[iOS (26, 4), MacCatalyst (26, 4), TV (26, 4)]
 		ComplexBFloat16 = AlternateEncodingBit | FloatBit | ComplexBit | 32,
@@ -103,7 +93,6 @@ namespace MetalPerformanceShaders {
 		Int32 = SignedBit | 32,
 		[iOS (14, 1)]
 		[TV (14, 2)]
-		[MacCatalyst (14, 1)]
 		Int64 = SignedBit | 64,
 
 		[TV (18, 4), Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4)]
@@ -118,31 +107,26 @@ namespace MetalPerformanceShaders {
 		UInt32 = 32,
 		[iOS (14, 1)]
 		[TV (14, 2)]
-		[MacCatalyst (14, 1)]
 		UInt64 = 64,
 
-		[iOS (15, 0), MacCatalyst (15, 0), TV (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		AlternateEncodingBit = 0x80000000,
-		[iOS (15, 0), MacCatalyst (15, 0), TV (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		Bool = AlternateEncodingBit | 8,
-		[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+		[iOS (16, 0), TV (16, 0)]
 		BFloat16 = AlternateEncodingBit | Float16,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		NormalizedBit = 0x40000000,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		Unorm1 = NormalizedBit | 1,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		Unorm8 = NormalizedBit | 8,
 	}
 
 	/// <summary>Enumerates whether a view of a data object should alias the original or be a copy, and what kind of memory it should use. Values can be combined.</summary>
 	[Flags]
 	[Native]
-	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	public enum MPSAliasingStrategy : ulong {
 		/// <summary>The view aliases the original if possible, otherwise it's a copy.</summary>
 		Default = 0x0,
@@ -161,7 +145,6 @@ namespace MetalPerformanceShaders {
 	}
 
 	/// <summary>Enumerates image channel descriptions.</summary>
-	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	[Native]
 	public enum MPSImageFeatureChannelFormat : ulong {
 		/// <summary>Indicates an invalid format.</summary>
@@ -174,14 +157,12 @@ namespace MetalPerformanceShaders {
 		Float16 = 3,
 		/// <summary>Indicates a single-precision floating point format.</summary>
 		Float32 = 4,
-		[MacCatalyst (13, 1)]
 		Reserved0 = 5,
 
 		//Count, // must always be last, and because of this it will cause breaking changes.
 	}
 
 	/// <summary>Enumerates the result forms of a matrix decomposition.</summary>
-	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	public enum MPSMatrixDecompositionStatus {
 		/// <summary>To be added.</summary>
 		Success = 0,
@@ -194,7 +175,6 @@ namespace MetalPerformanceShaders {
 	}
 
 	/// <summary>Enumerates the distributions of random matrix values.</summary>
-	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	[Flags]
 	[Native]
 	public enum MPSMatrixRandomDistribution : ulong {
@@ -204,12 +184,10 @@ namespace MetalPerformanceShaders {
 		Uniform = 0x2,
 		/// <summary>A normal distribution.</summary>
 		[iOS (14, 0), TV (14, 0)]
-		[Introduced (PlatformName.MacCatalyst, 14, 0)]
 		Normal = Default | Uniform,
 	}
 
 	/// <summary>Enumerates the propagation direction in a layer in a recurrent neural net.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSRnnSequenceDirection : ulong {
 		/// <summary>To be added.</summary>
@@ -219,7 +197,6 @@ namespace MetalPerformanceShaders {
 	}
 
 	/// <summary>Enumerates how input matrices or images should be combined in a recurrent neural net.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSRnnBidirectionalCombineMode : ulong {
 		/// <summary>To be added.</summary>
@@ -231,7 +208,6 @@ namespace MetalPerformanceShaders {
 	}
 
 	/// <summary>Enumerates the available activation functions of a neuron.</summary>
-	[MacCatalyst (13, 1)]
 	public enum MPSCnnNeuronType {
 		/// <summary>To be added.</summary>
 		None = 0,
@@ -258,20 +234,15 @@ namespace MetalPerformanceShaders {
 		/// <summary>To be added.</summary>
 		ReLun,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		Power,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		Exponential,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		Logarithm,
-		[MacCatalyst (13, 1)]
 		GeLU,
 	}
 
 	/// <summary>Flagging enumeration for options available to binary convolution kernels.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags]
 	public enum MPSCnnBinaryConvolutionFlags : ulong {
@@ -282,7 +253,6 @@ namespace MetalPerformanceShaders {
 	}
 
 	/// <summary>Enumerates the operation used in a binary convolution.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSCnnBinaryConvolutionType : ulong {
 		/// <summary>To be added.</summary>
@@ -294,7 +264,6 @@ namespace MetalPerformanceShaders {
 	}
 
 	/// <summary>Options for how a neural network graph will pad results.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSNNPaddingMethod : ulong {
 		/// <summary>To be added.</summary>
@@ -332,7 +301,6 @@ namespace MetalPerformanceShaders {
 	}
 
 	/// <summary>Enumerates whether a data buffer is row- or column-major</summary>
-	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	[Native]
 	public enum MPSDataLayout : ulong {
 		/// <summary>To be added.</summary>
@@ -341,7 +309,6 @@ namespace MetalPerformanceShaders {
 		FeatureChannelsPerHeightPerWidth = 1,
 	}
 
-	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	[Native]
 	public enum MPSStateResourceType : ulong {
 		/// <summary>To be added.</summary>
@@ -352,7 +319,6 @@ namespace MetalPerformanceShaders {
 		Texture = 2,
 	}
 
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSIntersectionType : ulong {
 		/// <summary>To be added.</summary>
@@ -361,7 +327,6 @@ namespace MetalPerformanceShaders {
 		Any = 1,
 	}
 
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSTriangleIntersectionTestType : ulong {
 		/// <summary>To be added.</summary>
@@ -371,7 +336,6 @@ namespace MetalPerformanceShaders {
 	}
 
 	/// <summary>Enumerates the types of ray and bounding box intersection tests.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSBoundingBoxIntersectionTestType : ulong {
 		/// <summary>The default test, which is the same as <see cref="F:MetalPerformanceShaders.MPSBoundingBoxIntersectionTestType.AxisAligned" />.</summary>
@@ -379,11 +343,9 @@ namespace MetalPerformanceShaders {
 		/// <summary>A test that handles axis-aligned rays correctly, but can be slower.</summary>
 		AxisAligned = 1,
 		/// <summary>A faster test that can miss intersections for axis-aligned rays. This value is deprecated.</summary>
-		[MacCatalyst (13, 1)]
 		Fast = 2,
 	}
 
-	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	public enum MPSRayMaskOptions : ulong {
@@ -396,7 +358,6 @@ namespace MetalPerformanceShaders {
 	}
 
 	/// <summary>Enumerates the data layouts of a ray.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSRayDataType : ulong {
 		/// <summary>The origin and the direction.</summary>
@@ -406,12 +367,10 @@ namespace MetalPerformanceShaders {
 		/// <summary>The origin, the mask, the direction and the maximum distance.</summary>
 		OriginMaskDirectionMaxDistance = 2,
 		/// <summary>The origin and the direction, stored as packed values.</summary>
-		[MacCatalyst (13, 1)]
 		PackedOriginDirection = 3,
 	}
 
 	/// <summary>Enumerates the data an intersection test returns for each intersection.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSIntersectionDataType : ulong {
 		/// <summary>The distance to the intersection.</summary>
@@ -426,23 +385,22 @@ namespace MetalPerformanceShaders {
 		PrimitiveIndexInstanceIndexCoordinates = 4,
 
 		/// <summary>The distance, the primitive index and the buffer index.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		PrimitiveIndexBufferIndex = 5,
 
 		/// <summary>The distance, the primitive index, the buffer index and the barycentric coordinates.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		PrimitiveIndexBufferIndexCoordinates = 6,
 
 		/// <summary>The distance, the primitive index, the buffer index and the instance index.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		PrimitiveIndexBufferIndexInstanceIndex = 7,
 
 		/// <summary>The distance, the primitive index, the buffer index, the instance index and the barycentric coordinates.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		PrimitiveIndexBufferIndexInstanceIndexCoordinates = 8,
 	}
 
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSTransformType : ulong {
 		/// <summary>To be added.</summary>
@@ -452,7 +410,6 @@ namespace MetalPerformanceShaders {
 	}
 
 	/// <summary>Enumerates the usage options of an acceleration structure. Values can be combined.</summary>
-	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	public enum MPSAccelerationStructureUsage : ulong {
@@ -463,14 +420,11 @@ namespace MetalPerformanceShaders {
 		/// <summary>The acceleration structure is expected to be rebuilt frequently.</summary>
 		FrequentRebuild = 2,
 		/// <summary>Prefer building the acceleration structure on the GPU.</summary>
-		[MacCatalyst (13, 1)]
 		PreferGpuBuild = 4,
 		/// <summary>Prefer building the acceleration structure on the CPU.</summary>
-		[MacCatalyst (13, 1)]
 		PreferCpuBuild = 8,
 	}
 
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSAccelerationStructureStatus : ulong {
 		/// <summary>To be added.</summary>
@@ -479,7 +433,6 @@ namespace MetalPerformanceShaders {
 		Built = 1,
 	}
 
-	[MacCatalyst (13, 1)]
 	public enum MPSCnnWeightsQuantizationType : uint {
 		/// <summary>To be added.</summary>
 		None = 0,
@@ -491,7 +444,6 @@ namespace MetalPerformanceShaders {
 
 	[Flags]
 	[Native]
-	[MacCatalyst (13, 1)]
 	public enum MPSCnnConvolutionGradientOption : ulong {
 		/// <summary>To be added.</summary>
 		GradientWithData = 0x1,
@@ -503,7 +455,6 @@ namespace MetalPerformanceShaders {
 
 	[Flags]
 	[Native]
-	[MacCatalyst (13, 1)]
 	public enum MPSNNComparisonType : ulong {
 		/// <summary>To be added.</summary>
 		Equal,
@@ -519,7 +470,6 @@ namespace MetalPerformanceShaders {
 		GreaterOrEqual,
 	}
 
-	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	public enum MPSCnnLossType : uint {
 		/// <summary>To be added.</summary>
 		MeanAbsoluteError = 0,
@@ -544,7 +494,6 @@ namespace MetalPerformanceShaders {
 		//Count, // must always be last, and because of this it will cause breaking changes.
 	}
 
-	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	public enum MPSCnnReductionType {
 		/// <summary>To be added.</summary>
 		None = 0,
@@ -559,7 +508,6 @@ namespace MetalPerformanceShaders {
 
 	[Flags]
 	[Native]
-	[MacCatalyst (13, 1)]
 	public enum MPSNNConvolutionAccumulatorPrecisionOption : ulong {
 		/// <summary>To be added.</summary>
 		Half = 0x0,
@@ -569,7 +517,6 @@ namespace MetalPerformanceShaders {
 
 	[Flags]
 	[Native]
-	[MacCatalyst (13, 1)]
 	public enum MPSCnnBatchNormalizationFlags : ulong {
 		/// <summary>To be added.</summary>
 		Default = 0x0,
@@ -583,7 +530,6 @@ namespace MetalPerformanceShaders {
 		CalculateStatisticsMask = 0x3,
 	}
 
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSNNRegularizationType : ulong {
 		/// <summary>To be added.</summary>
@@ -594,7 +540,6 @@ namespace MetalPerformanceShaders {
 		L2 = 2,
 	}
 
-	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	public enum MPSNNTrainingStyle : ulong {
@@ -607,7 +552,6 @@ namespace MetalPerformanceShaders {
 	}
 
 	[Native]
-	[MacCatalyst (13, 1)]
 	public enum MPSRnnMatrixId : ulong {
 		/// <summary>To be added.</summary>
 		SingleGateInputWeights = 0,
@@ -671,7 +615,6 @@ namespace MetalPerformanceShaders {
 	}
 
 	/// <summary>Enumerates the indices used by custom kernels for buffers and textures.</summary>
-	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	public enum MPSCustomKernelIndex : uint {
 		/// <summary>The index of the destination.</summary>
 		DestIndex = 0,
@@ -690,7 +633,6 @@ namespace MetalPerformanceShaders {
 	}
 
 	/// <summary>Enumerates the texture types and related masks used by image kernels.</summary>
-	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	public enum MPSImageType : uint {
 		/// <summary>A 2D texture.</summary>
 		Type2d = 0,
@@ -751,7 +693,6 @@ namespace MetalPerformanceShaders {
 	/// <summary>Enumerates the options for choosing a Metal device. Values can be combined.</summary>
 	[Flags]
 	[Native]
-	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	public enum MPSDeviceOptions : ulong {
 		/// <summary>The default device options.</summary>
 		Default = 0x0,

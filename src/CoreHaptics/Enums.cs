@@ -13,7 +13,6 @@ namespace CoreHaptics {
 
 	/// <summary>Enumerates the identifiers of the parameters of a haptic or audio event.</summary>
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	public enum CHHapticEventParameterId {
 		/// <summary>The intensity of a haptic event.</summary>
 		[Field ("CHHapticEventParameterIDHapticIntensity")]
@@ -58,7 +57,6 @@ namespace CoreHaptics {
 
 	/// <summary>Enumerates the identifiers of parameters that can change while a haptic pattern plays.</summary>
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	public enum CHHapticDynamicParameterId {
 		/// <summary>Scales the intensity of haptic events.</summary>
 		[Field ("CHHapticDynamicParameterIDHapticIntensityControl")]
@@ -111,7 +109,6 @@ namespace CoreHaptics {
 
 	/// <summary>Enumerates the types of haptic and audio events.</summary>
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	public enum CHHapticEventType {
 		/// <summary>A short haptic event, such as a tap.</summary>
 		[Field ("CHHapticEventTypeHapticTransient")]
@@ -132,7 +129,6 @@ namespace CoreHaptics {
 
 	/// <summary>Enumerates the errors reported by Core Haptics.</summary>
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum CHHapticErrorCode : long {
 		/// <summary>The engine isn't running.</summary>
@@ -187,7 +183,6 @@ namespace CoreHaptics {
 
 	/// <summary>Enumerates what the engine should do when it finishes playing.</summary>
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum CHHapticEngineFinishedAction : long {
 		/// <summary>Stop the engine.</summary>
@@ -198,7 +193,6 @@ namespace CoreHaptics {
 
 	/// <summary>Enumerates the reasons why a haptic engine stopped.</summary>
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum CHHapticEngineStoppedReason : long {
 		/// <summary>The audio session was interrupted.</summary>
@@ -212,12 +206,10 @@ namespace CoreHaptics {
 		/// <summary>The engine was destroyed.</summary>
 		[iOS (14, 0)]
 		[NoMac]
-		[MacCatalyst (14, 0)]
 		EngineDestroyed = 5,
 		/// <summary>The game controller disconnected.</summary>
 		[iOS (14, 0)]
 		[NoMac]
-		[MacCatalyst (14, 0)]
 		GameControllerDisconnect = 6,
 		/// <summary>A system error occurred.</summary>
 		SystemError = -1,

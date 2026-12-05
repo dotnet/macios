@@ -14,7 +14,7 @@ using UIKit;
 namespace PushToTalk {
 
 	/// <summary>Enumerates why a channel was joined.</summary>
-	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
+	[NoTV, NoMac, iOS (16, 0)]
 	[Native]
 	public enum PTChannelJoinReason : long {
 		/// <summary>The app requested to join the channel.</summary>
@@ -24,7 +24,7 @@ namespace PushToTalk {
 	}
 
 	/// <summary>Enumerates why a channel was left.</summary>
-	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
+	[NoTV, NoMac, iOS (16, 0)]
 	[Native]
 	public enum PTChannelLeaveReason : long {
 		/// <summary>The reason is unknown.</summary>
@@ -38,7 +38,7 @@ namespace PushToTalk {
 	}
 
 	/// <summary>Enumerates what requested a transmission on a channel.</summary>
-	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
+	[NoTV, NoMac, iOS (16, 0)]
 	[Native]
 	public enum PTChannelTransmitRequestSource : long {
 		/// <summary>The source is unknown.</summary>
@@ -52,7 +52,7 @@ namespace PushToTalk {
 	}
 
 	/// <summary>Enumerates the status of the push-to-talk service.</summary>
-	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
+	[NoTV, NoMac, iOS (16, 0)]
 	[Native]
 	public enum PTServiceStatus : long {
 		/// <summary>The service is ready.</summary>
@@ -64,7 +64,7 @@ namespace PushToTalk {
 	}
 
 	/// <summary>Enumerates the transmission modes of a channel.</summary>
-	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
+	[NoTV, NoMac, iOS (16, 0)]
 	[Native]
 	public enum PTTransmissionMode : long {
 		/// <summary>Participants can send and receive at the same time.</summary>
@@ -76,7 +76,7 @@ namespace PushToTalk {
 	}
 
 	/// <summary>Enumerates the errors that can occur when creating a push-to-talk channel manager.</summary>
-	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
+	[NoTV, NoMac, iOS (16, 0)]
 	[Native]
 	[ErrorDomain ("PTInstantiationErrorDomain")]
 	public enum PTInstantiationError : long {
@@ -95,7 +95,7 @@ namespace PushToTalk {
 	}
 
 	/// <summary>Enumerates the errors that can occur with a push-to-talk channel.</summary>
-	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
+	[NoTV, NoMac, iOS (16, 0)]
 	[Native]
 	[ErrorDomain ("PTChannelErrorDomain")]
 	public enum PTChannelError : long {
@@ -121,7 +121,7 @@ namespace PushToTalk {
 		TransmissionNotAllowed = 9,
 	}
 
-	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
+	[NoTV, NoMac, iOS (16, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface PTParticipant {
@@ -136,7 +136,7 @@ namespace PushToTalk {
 		NativeHandle Constructor (string name, [NullAllowed] UIImage image);
 	}
 
-	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
+	[NoTV, NoMac, iOS (16, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface PTPushResult {
@@ -149,7 +149,7 @@ namespace PushToTalk {
 		PTPushResult Create (PTParticipant participant);
 	}
 
-	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
+	[NoTV, NoMac, iOS (16, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface PTChannelDescriptor {
@@ -166,7 +166,7 @@ namespace PushToTalk {
 
 	interface IPTChannelManagerDelegate { }
 
-	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
+	[NoTV, NoMac, iOS (16, 0)]
 	[Protocol]
 	[Model]
 #if !XAMCORE_5_0
@@ -227,7 +227,7 @@ namespace PushToTalk {
 
 	interface IPTChannelRestorationDelegate { }
 
-	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
+	[NoTV, NoMac, iOS (16, 0)]
 	[Protocol]
 	[Model]
 #if !XAMCORE_5_0
@@ -240,7 +240,7 @@ namespace PushToTalk {
 		PTChannelDescriptor Create (NSUuid channelUuid);
 	}
 
-	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
+	[NoTV, NoMac, iOS (16, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface PTChannelManager {

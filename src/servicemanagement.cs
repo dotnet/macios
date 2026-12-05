@@ -2,7 +2,7 @@
 namespace ServiceManagement {
 	/// <summary>Enumerates the registration status of a service.</summary>
 	[Native]
-	[NoTV, NoiOS, MacCatalyst (16, 0)]
+	[NoTV, NoiOS]
 	public enum SMAppServiceStatus : long {
 		/// <summary>The service hasn't been registered, or the app unregistered it.</summary>
 		NotRegistered,
@@ -15,7 +15,7 @@ namespace ServiceManagement {
 	}
 
 	// @interface SMAppService : NSObject
-	[NoTV, NoiOS, MacCatalyst (16, 0)]
+	[NoTV, NoiOS]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SMAppService {

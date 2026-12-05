@@ -1255,6 +1255,26 @@ namespace Test {
 		}
 
 		[Test]
+		[TestCase (Profile.macOSMobile)]
+		[TestCase (Profile.iOS)]
+		public void ConstructorSnippets (Profile profile)
+		{
+			var bgen = BuildFile (profile, "snippet-attributes.cs");
+			var resolver = (BaseAssemblyResolver) bgen.ApiAssembly.MainModule.AssemblyResolver;
+			resolver.AddSearchDirectory (Configuration.GetRefDirectory (profile.AsPlatform ()));
+
+			foreach (var optimizable in new [] { false, true }) {
+				var type = bgen.ApiAssembly.MainModule.GetType ("NS", optimizable ? "ConstructorOptimizable" : "ConstructorNotOptimizable");
+				var constructors = type.Methods.Where (v => v.IsConstructor && !v.IsStatic).ToArray ();
+				Assert.That (constructors.Length, Is.EqualTo (5), type.Name);
+				foreach (var constructor in constructors) {
+					Assert.That (constructor.Body.Instructions.Count (v => v.OpCode == OpCodes.Ldstr && Equals (v.Operand, "Constructor!")), Is.EqualTo (1), constructor.FullName);
+					Assert.That (IsOptimizable (constructor), Is.EqualTo (optimizable), constructor.FullName + "/Optimizable");
+				}
+			}
+		}
+
+		[Test]
 		[TestCase (Profile.iOS)]
 		public void NativeEnum (Profile profile)
 		{

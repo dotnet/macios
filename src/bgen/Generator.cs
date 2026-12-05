@@ -222,6 +222,9 @@ public partial class Generator : IMemberGatherer {
 		if (TypeManager.IsNativeType (mai.Type))
 			return PrimitiveType (mai.Type, formatted);
 
+		if (mai.Type == TypeCache.System_ReadOnlySpan_Char)
+			return NativeHandleType;
+
 		if (mai.Type == TypeCache.System_String) {
 			if (mai.PlainString)
 				return "string";
@@ -831,6 +834,9 @@ public partial class Generator : IMemberGatherer {
 
 		if (TypeManager.IsNativeType (pi.ParameterType))
 			return safe_name;
+
+		if (pi.ParameterType == TypeCache.System_ReadOnlySpan_Char)
+			return "ns" + pi.Name;
 
 		if (pi.ParameterType == TypeCache.System_String) {
 			var mai = new MarshalInfo (this, mi, pi);
@@ -3342,7 +3348,7 @@ public partial class Generator : IMemberGatherer {
 	// @convs: conversions to perform before the invocation
 	// @disposes: dispose operations to perform after the invocation
 	// @by_ref_processing
-	void GenerateTypeLowering (MethodInfo mi, bool null_allowed_override, out StringBuilder args, out StringBuilder convs, out StringBuilder disposes, out StringBuilder by_ref_processing, out StringBuilder by_ref_init, out StringBuilder post_return, PropertyInfo? propInfo = null, bool castEnum = true)
+	void GenerateTypeLowering (MethodInfo mi, bool null_allowed_override, out StringBuilder args, out StringBuilder convs, out StringBuilder disposes, out StringBuilder by_ref_processing, out StringBuilder by_ref_init, out StringBuilder post_return, PropertyInfo? propInfo = null, bool castEnum = true, bool exceptionSafeSpans = false)
 	{
 		args = new StringBuilder ();
 		convs = new StringBuilder ();
@@ -3378,7 +3384,9 @@ public partial class Generator : IMemberGatherer {
 			}
 
 			// Construct conversions
-			if (mai.Type == TypeCache.System_String && !mai.PlainString) {
+			if (mai.Type == TypeCache.System_ReadOnlySpan_Char && exceptionSafeSpans) {
+				convs.AppendFormat ("ns{0} = CFString.CreateNative ({1});\n", pi.Name, safe_name);
+			} else if ((mai.Type == TypeCache.System_String && !mai.PlainString) || mai.Type == TypeCache.System_ReadOnlySpan_Char) {
 				bool probe_null = null_allowed_override || AttributeManager.IsNullable (pi);
 
 				convs.AppendFormat (GenerateMarshalString (probe_null), pi.Name, pi.Name.GetSafeParamName ());
@@ -3625,7 +3633,7 @@ public partial class Generator : IMemberGatherer {
 
 		GenerateArgumentChecks (mi, false, propInfo, out bool needsGCKeepAlives);
 
-		GenerateTypeLowering (mi, null_allowed_override, out var args, out var convs, out var disposes, out var by_ref_processing, out var by_ref_init, out var post_return, propInfo);
+		GenerateTypeLowering (mi, null_allowed_override, out var args, out var convs, out var disposes, out var by_ref_processing, out var by_ref_init, out var post_return, propInfo, exceptionSafeSpans: true);
 
 		if (minfo.is_protocol_member && minfo.is_static) {
 			print ("var class_ptr = Class.GetHandle (typeof (T));");
@@ -3635,6 +3643,14 @@ public partial class Generator : IMemberGatherer {
 
 		if (by_ref_init.Length > 0)
 			print (by_ref_init.ToString ());
+
+		var spanParameters = mi.GetParameters ().Where (pi => pi.ParameterType == TypeCache.System_ReadOnlySpan_Char).ToArray ();
+		foreach (var parameter in spanParameters)
+			print ($"{NativeHandleType} ns{parameter.Name} = {NativeHandleType}.Zero;");
+		if (spanParameters.Length > 0) {
+			print ("try {");
+			indent++;
+		}
 
 		if (propInfo is not null && IsSetter (mi) && HasBindAsAttribute (propInfo)) {
 			convs.AppendFormat ("using var nsb_{0} = {1}\n", propInfo.Name, GetToBindAsWrapper (mi, minfo, null));
@@ -3833,6 +3849,15 @@ public partial class Generator : IMemberGatherer {
 		}
 		if (minfo.is_ctor)
 			WriteMarkDirtyIfDerived (sw, mi.DeclaringType!);
+		if (spanParameters.Length > 0) {
+			indent--;
+			print ("} finally {");
+			indent++;
+			foreach (var parameter in spanParameters)
+				print ($"CFString.ReleaseNative (ns{parameter.Name});");
+			indent--;
+			print ("}");
+		}
 		if (post_return?.Length > 0)
 			print (post_return.ToString ());
 		indent--;
@@ -4072,6 +4097,10 @@ public partial class Generator : IMemberGatherer {
 		var mod = minfo.GetVisibility ();
 		Type? inlinedType = pi.DeclaringType == type ? null : type;
 		GetAccessorInfo (pi, out var getter, out var setter, out var generate_getter, out var generate_setter);
+
+		if (generate_setter && pi.PropertyType == TypeCache.System_ReadOnlySpan_Char && GetSetterExportAttribute (pi) is not null &&
+			(!minfo.is_sealed || !minfo.is_wrapper) && !AttributeManager.HasAttribute<NotImplementedAttribute> (setter))
+			throw new BindingException (1130, true, pi.DeclaringType?.FullName, setter!.Name);
 
 		var nullable = !pi.PropertyType.IsValueType && AttributeManager.IsNullable (pi);
 
@@ -4650,6 +4679,9 @@ public partial class Generator : IMemberGatherer {
 		// skip if we provide a manual implementation that would conflict with the generated code
 		if (AttributeManager.HasAttribute<ManualAttribute> (mi))
 			return;
+
+		if (minfo.is_export && mi.GetParameters ().Any (pi => pi.ParameterType == TypeCache.System_ReadOnlySpan_Char))
+			throw new BindingException (1130, true, mi.DeclaringType?.FullName, mi.Name);
 
 		foreach (var pi in mi.GetParameters ())
 			if (AttributeManager.HasAttribute<RetainAttribute> (pi)) {

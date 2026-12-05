@@ -12,6 +12,99 @@ namespace GeneratorTests {
 	[TestFixture ()]
 	[Parallelizable (ParallelScope.All)]
 	public class BGenTests : BGenBase {
+		[TestCase (Profile.iOS, false)]
+		[TestCase (Profile.tvOS, false)]
+		[TestCase (Profile.macOSMobile, false)]
+		[TestCase (Profile.MacCatalyst, false)]
+		[TestCase (Profile.iOS, true)]
+		[TestCase (Profile.tvOS, true)]
+		[TestCase (Profile.macOSMobile, true)]
+		[TestCase (Profile.MacCatalyst, true)]
+		public void PropagateToSubclasses (Profile profile, bool privateMode)
+		{
+			var bgen = BuildFile (profile, tool => tool.PrivateMode = privateMode, "propagate-to-subclasses.cs");
+			foreach (var name in new [] { "Base", "Derived", "Grandchild", "Redeclared", "RedeclaredChild" }) {
+				var type = bgen.ApiAssembly.MainModule.GetType ("Propagation", name);
+				Assert.That (type.Properties.Count (p => p.Name == "IsSupported"), Is.EqualTo (1), $"{name}.IsSupported count");
+				Assert.That (type.Properties.Count (p => p.Name == "Value"), Is.EqualTo (1), $"{name}.Value count");
+				Assert.That (type.Methods.Count (m => m.Name == "SupportsValue"), Is.EqualTo (2), $"{name}.SupportsValue overload count");
+				Assert.That (type.Properties.Count (p => p.Name == "NotOnTV"), Is.EqualTo (profile == Profile.tvOS ? 0 : 1), $"{name}.NotOnTV count");
+				Assert.That (type.Properties.Count (p => p.Name == "NotPropagated"), Is.EqualTo (name == "Base" ? 1 : 0), $"{name}.NotPropagated count");
+				Assert.That (type.Methods.Count (m => m.Name == "NotPropagatedMethod"), Is.EqualTo (name == "Base" ? 1 : 0), $"{name}.NotPropagatedMethod count");
+
+				var newValue = type.Properties.Single (p => p.Name == "NewValue");
+				var platform = profile.AsPlatform ().AsString ().ToLowerInvariant ();
+				Assert.That (newValue.CustomAttributes.Any (a => a.AttributeType.Name == "SupportedOSPlatformAttribute" && (string) a.ConstructorArguments [0].Value == $"{platform}26.0"), Is.True, $"{name}.NewValue availability");
+
+				var redeclared = name == "Redeclared" || name == "RedeclaredChild";
+				var support = type.Properties.Single (p => p.Name == "IsSupported");
+				Assert.That (support.PropertyType.MetadataType, Is.EqualTo (redeclared ? MetadataType.Int64 : MetadataType.Boolean), $"{name}.IsSupported type");
+				Assert.That ((string) support.GetMethod.CustomAttributes.Single (a => a.AttributeType.Name == "ExportAttribute").ConstructorArguments [0].Value,
+					Is.EqualTo (redeclared ? "specializedSupport" : "isSupported"), $"{name}.IsSupported selector");
+				var supportValue = type.Methods.Single (m => m.Name == "SupportsValue" && m.Parameters [0].ParameterType.MetadataType == MetadataType.Int32);
+				Assert.That ((string) supportValue.CustomAttributes.Single (a => a.AttributeType.Name == "ExportAttribute").ConstructorArguments [0].Value,
+					Is.EqualTo (redeclared ? "supportsSpecializedValue:" : "supportsValue:"), $"{name}.SupportsValue selector");
+				if (redeclared) {
+					foreach (var member in new ICustomAttributeProvider [] { support, supportValue })
+						Assert.That (member.CustomAttributes.Any (a => a.AttributeType.Name == "SupportedOSPlatformAttribute" && (string) a.ConstructorArguments [0].Value == $"{platform}26.0"), Is.True, $"{name} redeclaration availability");
+				}
+
+				var wrappedGetter = type.Methods.Single (m => m.Name == "get_WrappedValue");
+				Assert.That (wrappedGetter.IsStatic, Is.True, $"{name}.WrappedValue static");
+				var wrappedCalls = wrappedGetter.Body.Instructions
+					.Where (i => i.Operand is MethodReference m && m.Name == "get_Value")
+					.Select (i => ((MethodReference) i.Operand).DeclaringType.FullName);
+				Assert.That (wrappedCalls, Is.EqualTo (new [] { type.FullName }), $"{name}.WrappedValue uses the subclass property");
+
+				var dispatchedMethods = type.Methods.Where (m => m.Name == "get_IsSupported" || m.Name == "get_Value" || m.Name == "set_Value" || m.Name == "SupportsValue").ToArray ();
+				Assert.That (dispatchedMethods, Is.Not.Empty, $"{name} dispatched members");
+				foreach (var method in dispatchedMethods) {
+					Assert.That (method.IsStatic, Is.True, $"{name}.{method.Name} static");
+					var classLoads = method.Body.Instructions.Where (i => i.OpCode == OpCodes.Ldsfld && i.Operand is FieldReference f && f.Name == "class_ptr").ToArray ();
+					Assert.That (classLoads, Has.Length.EqualTo (1), $"{name}.{method.Name} class handle load");
+					Assert.That (((FieldReference) classLoads [0].Operand).DeclaringType.FullName, Is.EqualTo (type.FullName), $"{name}.{method.Name} receiving class");
+					Assert.That (method.Body.Instructions.Any (i => i.Operand is MethodReference m && m.Name.Contains ("objc_msgSend")), Is.True, $"{name}.{method.Name} native dispatch");
+				}
+			}
+			var modelChild = bgen.ApiAssembly.MainModule.GetType ("Propagation", "ModelChild");
+			var modelWrapper = modelChild.Methods.Single (m => m.Name == "get_WrappedValue");
+			var modelCalls = modelWrapper.Body.Instructions.Where (i => i.Operand is MethodReference m && m.Name == "get_Value")
+				.Select (i => ((MethodReference) i.Operand).DeclaringType.FullName);
+			Assert.That (modelCalls, Is.EqualTo (new [] { modelChild.FullName }), "Model wrapper uses the subclass property");
+
+			foreach (var name in new [] { "ProtocolOverride", "ProtocolOverrideChild" }) {
+				var type = bgen.ApiAssembly.MainModule.GetType ("Propagation", name);
+				var property = type.Properties.Single (p => p.Name == "Value");
+				Assert.That (property.SetMethod, Is.Not.Null, $"{name}.Value preserves the protocol setter");
+				Assert.That ((string) property.GetMethod.CustomAttributes.Single (a => a.AttributeType.Name == "ExportAttribute").ConstructorArguments [0].Value,
+					Is.EqualTo ("protocolValue"), $"{name}.Value selector");
+				var method = type.Methods.Single (m => m.Name == "SupportsValue" && m.Parameters [0].ParameterType.MetadataType == MetadataType.Int32);
+				Assert.That ((string) method.CustomAttributes.Single (a => a.AttributeType.Name == "ExportAttribute").ConstructorArguments [0].Value,
+					Is.EqualTo ("protocolSupportsValue:"), $"{name}.SupportsValue selector");
+				Assert.That (type.Methods.Count (m => m.Name == "SupportsValue"), Is.EqualTo (2), $"{name}.SupportsValue overloads");
+			}
+
+			foreach (var name in new [] { "ProtocolBase", "ProtocolChild", "ProtocolGrandchild", "ProtocolRedeclared", "ProtocolRedeclaredChild" }) {
+				var type = bgen.ApiAssembly.MainModule.GetType ("Propagation", name);
+				var specialized = name == "ProtocolRedeclared" || name == "ProtocolRedeclaredChild";
+				var property = type.Properties.Single (p => p.Name == "ProtocolValue");
+				Assert.That (property.PropertyType.MetadataType, Is.EqualTo (specialized ? MetadataType.Int64 : MetadataType.Int32), $"{name}.ProtocolValue type");
+				Assert.That ((string) property.GetMethod.CustomAttributes.Single (a => a.AttributeType.Name == "ExportAttribute").ConstructorArguments [0].Value,
+					Is.EqualTo (specialized ? "specializedProtocolValue" : "protocolValue"), $"{name}.ProtocolValue selector");
+				var methods = type.Methods.Where (m => m.Name == "SupportsProtocolValue").ToArray ();
+				Assert.That (methods, Has.Length.EqualTo (2), $"{name}.SupportsProtocolValue overload count");
+				var intMethod = methods.Single (m => m.Parameters [0].ParameterType.MetadataType == MetadataType.Int32);
+				Assert.That ((string) intMethod.CustomAttributes.Single (a => a.AttributeType.Name == "ExportAttribute").ConstructorArguments [0].Value,
+					Is.EqualTo (specialized ? "supportsSpecializedProtocolValue:" : "supportsProtocolValue:"), $"{name}.SupportsProtocolValue selector");
+				foreach (var method in methods.Append (property.GetMethod)) {
+					Assert.That (method.IsStatic, Is.True, $"{name}.{method.Name} static");
+					var receivers = method.Body.Instructions.Where (i => i.OpCode == OpCodes.Ldsfld && i.Operand is FieldReference f && f.Name == "class_ptr")
+						.Select (i => ((FieldReference) i.Operand).DeclaringType.FullName);
+					Assert.That (receivers, Is.EqualTo (new [] { type.FullName }), $"{name}.{method.Name} receiving class");
+				}
+			}
+		}
+
 		[Test]
 		public void PrecompiledApiAssemblyWithoutSources ()
 		{

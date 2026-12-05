@@ -106,6 +106,133 @@ namespace Xamarin.Tests {
 			}
 		}
 
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", false)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", true)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", false)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", true)]
+		public void InstallerPackage (ApplePlatform platform, string runtimeIdentifiers, bool customPackagePath)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var projectPath = GenerateProject (platform, TestName, runtimeIdentifiers, out var appPath);
+			var projectDirectory = Path.GetDirectoryName (projectPath)!;
+			File.WriteAllText (Path.Combine (projectDirectory, "Main.cs"), "class MainClass { static int Main () => 0; }");
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["CreatePackage"] = "true";
+			// ReadyToRun refreshes the Mac Catalyst app bundle on incremental builds, which correctly requires repackaging.
+			properties ["PublishReadyToRun"] = "false";
+			properties ["ApplicationDisplayVersion"] = "1.0";
+			properties ["ProductDefinition"] = Path.Combine (projectDirectory, "Product.plist");
+			var packagePath = customPackagePath ?
+				Path.Combine (projectDirectory, "packages", "Custom.pkg") :
+				Path.Combine (Path.GetDirectoryName (appPath)!, $"{TestName}-1.0.pkg");
+			if (customPackagePath)
+				properties ["PkgPackagePath"] = packagePath;
+			var packageOnly = false;
+
+			void BuildAndAssertPackage (bool expectedExecution, string message)
+			{
+				var result = DotNet.AssertBuild (projectPath, properties, target: packageOnly ? "_CreateInstaller" : null);
+				var targets = BinLog.GetAllTargets (result.BinLogPath);
+				if (expectedExecution)
+					AssertTargetExecuted (targets, "_CreateInstaller", message);
+				else
+					AssertTargetNotExecuted (targets, "_CreateInstaller", message);
+				Assert.That (packagePath, Does.Exist, message);
+			}
+
+			BuildAndAssertPackage (true, "Initial build");
+			var packageTimestamp = File.GetLastWriteTimeUtc (packagePath);
+			BuildAndAssertPackage (false, "Unchanged build");
+			Assert.That (File.GetLastWriteTimeUtc (packagePath), Is.EqualTo (packageTimestamp), "Unchanged package");
+
+			properties ["PackagingExtraArgs"] = "--quiet";
+			BuildAndAssertPackage (true, "Changed packaging arguments");
+			BuildAndAssertPackage (false, "Unchanged packaging arguments");
+
+			var product = new PDictionary {
+				{ "os", new PArray { new PString ("15.0") } },
+			};
+			product.Save (properties ["ProductDefinition"]);
+			BuildAndAssertPackage (true, "Changed product definition");
+			BuildAndAssertPackage (false, "Unchanged product definition");
+
+			File.Delete (packagePath);
+			BuildAndAssertPackage (true, "Deleted package");
+
+			properties ["ApplicationDisplayVersion"] = "2.0";
+			if (!customPackagePath)
+				packagePath = Path.Combine (Path.GetDirectoryName (appPath)!, $"{TestName}-2.0.pkg");
+			BuildAndAssertPackage (true, "Changed application version");
+			BuildAndAssertPackage (false, "Unchanged application version");
+
+			// Isolate packaging from the bundle build so additions and removals in the finished bundle are preserved.
+			packageOnly = true;
+			properties ["_CreateInstallerDependsOn"] = "_GenerateBundleName;_CompileProductDefinition;_WriteAppManifest";
+			var resourcesDirectory = GetResourcesDirectory (platform, appPath!);
+			Directory.CreateDirectory (resourcesDirectory);
+			var resourcePath = Path.Combine (resourcesDirectory, "InstallerResource.txt");
+			File.WriteAllText (resourcePath, "Initial");
+			BuildAndAssertPackage (true, "Added bundle resource");
+			File.WriteAllText (resourcePath, "Updated");
+			BuildAndAssertPackage (true, "Changed bundle resource");
+			var resourceTimestamp = File.GetLastWriteTimeUtc (resourcePath);
+			if (!OperatingSystem.IsWindows ()) {
+				var resourceMode = File.GetUnixFileMode (resourcePath);
+				File.SetUnixFileMode (resourcePath, resourceMode ^ UnixFileMode.UserExecute);
+				Assert.That (File.GetLastWriteTimeUtc (resourcePath), Is.EqualTo (resourceTimestamp), "chmod preserves resource timestamp");
+				BuildAndAssertPackage (true, "Changed bundle resource permissions");
+				BuildAndAssertPackage (false, "Unchanged bundle resource permissions");
+			}
+			File.Delete (resourcePath);
+			Directory.CreateDirectory (resourcePath);
+			BuildAndAssertPackage (true, "Replaced bundle file with empty directory");
+			BuildAndAssertPackage (false, "Unchanged replacement directory");
+			Directory.Delete (resourcePath);
+			File.WriteAllText (resourcePath, "Replacement");
+			File.SetLastWriteTimeUtc (resourcePath, resourceTimestamp);
+			BuildAndAssertPackage (true, "Replaced bundle directory with older file");
+			BuildAndAssertPackage (false, "Unchanged replacement file");
+			File.Delete (resourcePath);
+			BuildAndAssertPackage (true, "Removed bundle resource");
+			BuildAndAssertPackage (false, "Unchanged bundle after removing resource");
+
+			var emptyDirectory = Path.Combine (resourcesDirectory, "EmptyDirectory");
+			Directory.CreateDirectory (emptyDirectory);
+			BuildAndAssertPackage (true, "Added empty bundle directory");
+			BuildAndAssertPackage (false, "Unchanged bundle after adding empty directory");
+			if (!OperatingSystem.IsWindows ()) {
+				var directoryMode = File.GetUnixFileMode (emptyDirectory);
+				File.SetUnixFileMode (emptyDirectory, directoryMode ^ UnixFileMode.OtherExecute);
+				BuildAndAssertPackage (true, "Changed empty directory permissions");
+				BuildAndAssertPackage (false, "Unchanged empty directory permissions");
+			}
+			Directory.Delete (emptyDirectory);
+			BuildAndAssertPackage (true, "Removed empty bundle directory");
+			BuildAndAssertPackage (false, "Unchanged bundle after removing empty directory");
+			if (!OperatingSystem.IsWindows ()) {
+				ArgumentNullException.ThrowIfNull (appPath);
+				var bundleMode = File.GetUnixFileMode (appPath);
+				File.SetUnixFileMode (appPath, bundleMode ^ UnixFileMode.OtherWrite);
+				BuildAndAssertPackage (true, "Changed bundle root permissions");
+				BuildAndAssertPackage (false, "Unchanged bundle root permissions");
+
+				var firstTarget = Path.Combine (resourcesDirectory, "FirstTarget");
+				var secondTarget = Path.Combine (resourcesDirectory, "SecondTarget");
+				var directoryLink = Path.Combine (resourcesDirectory, "DirectoryLink");
+				Directory.CreateDirectory (firstTarget);
+				Directory.CreateDirectory (secondTarget);
+				Directory.CreateSymbolicLink (directoryLink, "FirstTarget");
+				BuildAndAssertPackage (true, "Added directory symlink");
+				BuildAndAssertPackage (false, "Unchanged directory symlink");
+				Directory.Delete (directoryLink);
+				Directory.CreateSymbolicLink (directoryLink, "SecondTarget");
+				BuildAndAssertPackage (true, "Retargeted directory symlink");
+				BuildAndAssertPackage (false, "Unchanged retargeted directory symlink");
+			}
+		}
+
 		[Test]
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]
 		public void AppManifest (ApplePlatform platform, string runtimeIdentifiers)

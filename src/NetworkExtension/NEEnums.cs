@@ -487,43 +487,62 @@ namespace NetworkExtension {
 	}
 #endif
 
+	/// <summary>Enumerates the errors reported by an app push manager.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	[ErrorDomain ("NEAppPushErrorDomain")]
 	public enum NEAppPushManagerError : long {
+		/// <summary>The configuration is invalid.</summary>
 		ConfigurationInvalid = 1,
+		/// <summary>The configuration needs to be loaded.</summary>
 		ConfigurationNotLoaded = 2,
+		/// <summary>An internal error occurred.</summary>
 		InternalError = 3,
+		/// <summary>The session isn't active.</summary>
 		InactiveSession = 4,
 	}
 
+	/// <summary>Enumerates the protocols used to send DNS queries.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native ("NEDNSProtocol")]
 	public enum NEDnsProtocol : long {
+		/// <summary>Unencrypted DNS.</summary>
 		Cleartext = 1,
+		/// <summary>DNS over TLS.</summary>
 		Tls = 2,
+		/// <summary>DNS over HTTPS.</summary>
 		Https = 3,
 	}
 
+	/// <summary>Enumerates the errors reported by a DNS settings manager.</summary>
 	[NoTV, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native ("NEDNSSettingsManagerError")]
 	[ErrorDomain ("NEDNSSettingsErrorDomain")]
 	public enum NEDnsSettingsManagerError : long {
+		/// <summary>The DNS settings manager is invalid.</summary>
 		Invalid = 1,
+		/// <summary>The DNS settings manager isn't enabled.</summary>
 		Disabled = 2,
+		/// <summary>The DNS settings manager needs to be loaded.</summary>
 		Stale = 3,
+		/// <summary>The DNS settings manager can't be removed.</summary>
 		CannotBeRemoved = 4,
 	}
 
+	/// <summary>Enumerates the errors reported by a relay manager.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum NERelayManagerError : long {
+		/// <summary>The relay manager is invalid.</summary>
 		Invalid = 1,
+		/// <summary>The relay manager isn't enabled.</summary>
 		Disabled = 2,
+		/// <summary>The relay manager needs to be loaded.</summary>
 		Stale = 3,
+		/// <summary>The relay manager can't be removed.</summary>
 		CannotBeRemoved = 4,
 	}
 

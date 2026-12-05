@@ -678,10 +678,8 @@ namespace CoreLocation {
 		[Export ("deferredLocationUpdatesAvailable")]
 		bool DeferredLocationUpdatesAvailable { get; }
 
-		/// <summary>Represents the value associated with the constant CLTimeInternalMax</summary>
-		///         <value>
-		///         </value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the value that requests deferred location updates without a time limit.</summary>
+		/// <value>A sentinel that disables the deferred location update timeout; finite timeouts are measured in seconds.</value>
 		[MacCatalyst (13, 1)]
 		[Field ("CLTimeIntervalMax")]
 		double MaxTimeInterval { get; }

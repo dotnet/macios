@@ -2903,19 +2903,6 @@ namespace UIKit {
 		Black,
 	}
 
-	/// <summary>Enumerates the widths of a font.</summary>
-	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
-	public enum UIFontWidth {
-		/// <summary>A condensed width.</summary>
-		Condensed,
-		/// <summary>The standard width.</summary>
-		Standard,
-		/// <summary>An expanded width.</summary>
-		Expanded,
-		/// <summary>A compressed width.</summary>
-		Compressed,
-	}
-
 	/// <summary>How the views in a <see cref="UIKit.UIStackView" /> are distributed along the view's alignment axis.</summary>
 	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]

@@ -159,6 +159,12 @@ namespace Xharness {
 				return false;
 			}
 
+			// In .NET 12+ mlaunch isn't in the SDK pack anymore, it ships in the Microsoft.Tools.Mlaunch NuGet package instead.
+			if (DotNetVersion.Major >= 12) {
+				value = GetVariable ("MLAUNCH_PATH") ?? throw new Exception ("Could not get the path to mlaunch from the environment variable MLAUNCH_PATH");
+				return true;
+			}
+
 			var sdkPlatform = platform.AsString ().ToUpperInvariant ();
 			var sdkName = GetVariable ($"{sdkPlatform}_NUGET_SDK_NAME") ?? throw new Exception ($"Could not get the SDK name for {sdkPlatform} from the environment variable {sdkPlatform}_NUGET_SDK_NAME");
 			// there is a diff between getting the path for the current platform when running on CI or off CI. The config files in the CI do not 

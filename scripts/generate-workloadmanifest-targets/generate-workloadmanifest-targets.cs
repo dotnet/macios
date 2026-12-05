@@ -3,7 +3,7 @@
 using System.IO;
 using System.Xml;
 
-var expectedArgumentCount = 6;
+var expectedArgumentCount = 8;
 if (args.Length != expectedArgumentCount) {
 	Console.WriteLine ($"Need {expectedArgumentCount} arguments, got {args.Length}");
 	return 1;
@@ -17,6 +17,8 @@ var hasWindows = Array.IndexOf (windowsPlatforms, platform) >= 0;
 var currentApiVersion = args [argumentIndex++];
 var supportedApiVersions = args [argumentIndex++].Split (' ', StringSplitOptions.RemoveEmptyEntries);
 var betaApiVersions = args [argumentIndex++].Split (' ', StringSplitOptions.RemoveEmptyEntries);
+var packageVersion = args [argumentIndex++];
+var runtimeIdentifiers = args [argumentIndex++].Replace (' ', ';');
 
 var platformLowerCase = platform.ToLowerInvariant ();
 
@@ -80,6 +82,8 @@ using (var writer = new StreamWriter (outputPath)) {
 		var tpv = parsed.Tpv;
 		supportedTFVs.Add (tfv);
 		var workloadVersion = tfm;
+		if (Version.Parse (tfv).Major >= 12)
+			continue;
 		if (int.Parse (tfv.Split ('.') [0]) >= 10 && lowestTpvPerMajorDotNet.TryGetValue (tfm, out var lowest) && lowest.Split ('_') [1] == tpv) {
 			writer.WriteLine ($"	<ImportGroup Condition=\" '$(TargetPlatformIdentifier)' == '{platform}' And '$(UsingAppleNETSdk)' != 'true' And $([MSBuild]::VersionEquals($(TargetFrameworkVersion), '{tfv}')) And ('$(TargetPlatformVersion)' == '{tpv}' Or ('$(TargetPlatformVersion)' == '' And '$(OutputType)' == 'Library' And '$(IsAppExtension)' != 'true' And '$(UseFloatingTargetPlatformVersion)' != 'true' And '$(BundleOriginalResources)' != 'false'))\">");
 		} else {
@@ -99,6 +103,25 @@ using (var writer = new StreamWriter (outputPath)) {
 		var tpv = parsed.Tpv;
 		var workloadVersion = tfm;
 
+		if (Version.Parse (tfv).Major >= 12) {
+			writer.WriteLine ($"	<PropertyGroup Condition=\" '$(TargetPlatformIdentifier)' == '{platform}' And $([MSBuild]::VersionEquals($(TargetFrameworkVersion), '{tfv}')) \">");
+			writer.WriteLine ($"		<Microsoft{platform}PackageVersion>{packageVersion}</Microsoft{platform}PackageVersion>");
+			writer.WriteLine ($"		<TargetPlatformSupported>true</TargetPlatformSupported>");
+			writer.WriteLine ($"		<TargetPlatformVersion Condition=\" '$(TargetPlatformVersion)' == '' \">{tpv}</TargetPlatformVersion>");
+			writer.WriteLine ($"		<EffectiveTargetPlatformVersion Condition=\" '$(EffectiveTargetPlatformVersion)' == '' \">$(TargetPlatformVersion)</EffectiveTargetPlatformVersion>");
+			writer.WriteLine ($"		<RuntimeIdentifiers Condition=\" '$(ExcludeRestorePackageImports)' == 'true' And '$(RuntimeIdentifier)' == '' And '$(RuntimeIdentifiers)' == '' And ('$(OutputType)' == 'Exe' Or '$(IsAppExtension)' == 'true') \">{runtimeIdentifiers}</RuntimeIdentifiers>");
+			writer.WriteLine ($"		<_RequiresILLinkPack Condition=\" '$(_RequiresILLinkPack)' == '' \">true</_RequiresILLinkPack>");
+			writer.WriteLine ($"		<PublishAotUsingRuntimePack Condition=\" '$(PublishAot)' == 'true' \">true</PublishAotUsingRuntimePack>");
+			if (platform != "macOS")
+				writer.WriteLine ($"		<PublishReadyToRun Condition=\" '$(PublishReadyToRun)' == '' And '$(PublishAot)' != 'true' \">true</PublishReadyToRun>");
+			writer.WriteLine ($"	</PropertyGroup>");
+			writer.WriteLine ($"	<Target Name=\"_Check{platform}PackageReference\" BeforeTargets=\"_CheckForInvalidTargetPlatformVersion;_CheckForInvalidConfigurationAndPlatform\" Condition=\" '$(TargetPlatformIdentifier)' == '{platform}' And $([MSBuild]::VersionEquals($(TargetFrameworkVersion), '{tfv}')) And '$(UsingApplePackageSdk)' != 'true' \">");
+			writer.WriteLine ($"		<Error Text=\"A PackageReference to Microsoft.{platform} is required for .NET {tfv}. Add a reference to Microsoft.{platform} version $(Microsoft{platform}PackageVersion).\" />");
+			writer.WriteLine ($"	</Target>");
+			writer.WriteLine ();
+			continue;
+		}
+
 		writer.WriteLine ($"	<ImportGroup Condition=\" '$(TargetPlatformIdentifier)' == '{platform}' And '$(UsingAppleNETSdk)' != 'true' And $([MSBuild]::VersionEquals($(TargetFrameworkVersion), '{tfv}'))\">");
 		writer.WriteLine ($"		<Import Project=\"Sdk.props\" Sdk=\"Microsoft.{platform}.Sdk.{workloadVersion}\" />");
 		if (hasWindows)
@@ -110,9 +133,10 @@ using (var writer = new StreamWriter (outputPath)) {
 	writer.WriteLine ($"	<!-- Detect if the target framework version is outside our supported range, and show the corresponding error -->");
 	var earliestSupportedTFV = supportedTFVs.Select (v => Version.Parse (v)).OrderBy (v => v).First ();
 	var latestSupportedTFV = supportedTFVs.Select (v => Version.Parse (v)).OrderBy (v => v).Last ();
+	var legacyApiVersion = supportedTFMs.LastOrDefault (v => Version.Parse (tfmToTpvAndTfv (v).Tfv).Major < 12) ?? currentApiVersion;
 	writer.WriteLine ($"	<ImportGroup Condition=\" '$(TargetPlatformIdentifier)' == '{platform}' And '$(UsingAppleNETSdk)' != 'true'\">");
-	writer.WriteLine ($"		<Import Project=\"Sdk-eol.props\" Sdk=\"Microsoft.{platform}.Sdk.{currentApiVersion}\" Condition=\" $([MSBuild]::VersionLessThan($(TargetFrameworkVersion), '{earliestSupportedTFV}'))\" />");
-	writer.WriteLine ($"		<Import Project=\"Sdk.props\" Sdk=\"Microsoft.{platform}.Sdk.{currentApiVersion}\" Condition=\" $([MSBuild]::VersionGreaterThan($(TargetFrameworkVersion), '{latestSupportedTFV}'))\" />");
+	writer.WriteLine ($"		<Import Project=\"Sdk-eol.props\" Sdk=\"Microsoft.{platform}.Sdk.{legacyApiVersion}\" Condition=\" $([MSBuild]::VersionLessThan($(TargetFrameworkVersion), '{earliestSupportedTFV}'))\" />");
+	writer.WriteLine ($"		<Import Project=\"Sdk.props\" Sdk=\"Microsoft.{platform}.Sdk.{legacyApiVersion}\" Condition=\" $([MSBuild]::VersionGreaterThan($(TargetFrameworkVersion), '{latestSupportedTFV}'))\" />");
 	writer.WriteLine ($"	</ImportGroup>");
 	writer.WriteLine ();
 	writer.WriteLine ($"	<ItemGroup Condition=\" '$(TargetFrameworkIdentifier)' == '.NETCoreApp' and $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '6.0')) \">");

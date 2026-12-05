@@ -16,4 +16,9 @@
     <CustomEntitlements Include="aps-environment" Type="String" Value="development" Condition="'$(Configuration)' != 'Release'" />
     <CustomEntitlements Include="aps-environment" Type="String" Value="production" Condition="'$(Configuration)' == 'Release'" />
   </ItemGroup>
+  <!--#if (Framework == "net12.0-ios") -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.iOS" Version="MICROSOFT_APPLE_PACKAGE_VERSION" />
+  </ItemGroup>
+  <!--#endif -->
 </Project>

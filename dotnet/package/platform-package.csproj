@@ -1,0 +1,86 @@
+<Project>
+  <PropertyGroup>
+    <MSBuildEnableWorkloadResolver>false</MSBuildEnableWorkloadResolver>
+    <ImportProjectExtensionProps Condition="'$(PackageKind)' == 'Platform'">false</ImportProjectExtensionProps>
+    <ImportProjectExtensionTargets Condition="'$(PackageKind)' == 'Platform'">false</ImportProjectExtensionTargets>
+  </PropertyGroup>
+
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+
+  <PropertyGroup>
+    <PackageId>Microsoft.$(_PlatformName).$(AppleTargetFramework)</PackageId>
+    <PackageId Condition="'$(PackageKind)' == 'Platform'">Microsoft.$(_PlatformName)</PackageId>
+    <PackageId Condition="'$(PackageKind)' == 'Ref'">$(PackageId).Ref.$(AppleTargetPlatformVersion)</PackageId>
+    <PackageId Condition="'$(PackageKind)' == 'Runtime'">$(PackageId).Runtime.$(AppleRuntimeIdentifier).$(AppleTargetPlatformVersion)</PackageId>
+    <PackageId Condition="'$(PackageKind)' == 'Windows'">$(PackageId).Windows</PackageId>
+    <PackageId Condition="'$(PackageKind)' == 'ToolsManifest'">Microsoft.NET.Sdk.Apple.Manifest-$(WorkloadManifestFeatureBand)</PackageId>
+    <PackageType>Dependency</PackageType>
+    <PackageType Condition="'$(PackageKind)' == 'ToolsManifest'">DotnetPlatform</PackageType>
+    <Description>.NET for $(_PlatformName).</Description>
+    <IncludePackageContent>false</IncludePackageContent>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <NoBuild>true</NoBuild>
+    <_ApplePackageFramework>$(AppleTargetFramework)-$(ApplePlatformIdentifier)$(AppleTargetPlatformVersion)</_ApplePackageFramework>
+    <_AppleStagingRoot>$(MSBuildThisFileDirectory)../../_build/</_AppleStagingRoot>
+    <_AppleStagingSuffix>$(AppleTargetFramework)_$(AppleTargetPlatformVersion)</_AppleStagingSuffix>
+  </PropertyGroup>
+
+  <Import Project="common.csproj" />
+
+  <PropertyGroup>
+    <PackageOutputPath>$(NupkgPath)</PackageOutputPath>
+    <PackageVersion Condition="'$(PackageKind)' == 'ToolsManifest'">$(MlaunchNuGetVersion)</PackageVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PackageKind)' == 'Platform'">
+    <TargetFramework>$(_ApplePackageFramework)</TargetFramework>
+    <TargetPlatformSupported>true</TargetPlatformSupported>
+    <SuppressDependenciesWhenPacking>false</SuppressDependenciesWhenPacking>
+    <RestoreAdditionalProjectSources>$(RestoreAdditionalProjectSources);$(NupkgPath)</RestoreAdditionalProjectSources>
+  </PropertyGroup>
+  <ItemGroup>
+    <AppleRuntimeIdentifiers Include="$(AppleRuntimeIdentifiers.Split(' '))" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(PackageKind)' == 'Platform'">
+    <SdkSupportedTargetPlatformVersion Include="$(AppleTargetPlatformVersion)" />
+    <PackageReference Include="Microsoft.$(_PlatformName).$(AppleTargetFramework);Microsoft.$(_PlatformName).$(AppleTargetFramework).Ref.$(AppleTargetPlatformVersion)"
+                      Version="[$(_ShortPackageVersion)]" PrivateAssets="none" />
+    <PackageReference Include="@(AppleRuntimeIdentifiers->'Microsoft.$(_PlatformName).$(AppleTargetFramework).Runtime.%(Identity).$(AppleTargetPlatformVersion)')"
+                      Version="[$(_ShortPackageVersion)]" PrivateAssets="none" />
+    <PackageReference Include="Microsoft.$(_PlatformName).$(AppleTargetFramework).Windows"
+                      Version="[$(_ShortPackageVersion)]" PrivateAssets="none" Condition="'$(AppleHasWindows)' == 'true'" />
+    <!-- We only need the mlaunch executable from this package; don't let its assembly or build files flow into apps. -->
+    <PackageReference Include="Microsoft.Tools.Mlaunch" Version="[$(MlaunchNuGetVersion)]"
+                      PrivateAssets="none" ExcludeAssets="compile;runtime;build;buildTransitive" Condition="'$(ApplePlatformIdentifier)' == 'ios' or '$(ApplePlatformIdentifier)' == 'tvos'" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../LICENSE;Icon.png" Pack="true" PackagePath="/" />
+    <None Include="$(_AppleStagingRoot)package-buildTransitive/$(PackageId)/*" Pack="true" PackagePath="buildTransitive/" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(PackageKind)' == 'Sdk'">
+    <None Include="$(_AppleStagingRoot)Microsoft.$(_PlatformName).Sdk.$(_AppleStagingSuffix)/**"
+          Exclude="$(_AppleStagingRoot)Microsoft.$(_PlatformName).Sdk.$(_AppleStagingSuffix)/tools/bin/mlaunch;$(_AppleStagingRoot)Microsoft.$(_PlatformName).Sdk.$(_AppleStagingSuffix)/tools/lib/mlaunch/**"
+          Pack="true" PackagePath="/" />
+    <None Include="$(_AppleStagingRoot)Microsoft.$(_PlatformName).Ref.$(_AppleStagingSuffix)/analyzers/**"
+          Pack="true" PackagePath="analyzers/" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(PackageKind)' == 'Ref'">
+    <None Include="$(_AppleStagingRoot)Microsoft.$(_PlatformName).Ref.$(_AppleStagingSuffix)/ref/$(AppleTargetFramework)/**"
+          Pack="true" PackagePath="ref/$(_ApplePackageFramework)/" />
+    <None Include="$(_AppleStagingRoot)Microsoft.$(_PlatformName).Runtime.$(AppleManagedRuntimeIdentifier).$(_AppleStagingSuffix)/runtimes/$(AppleManagedRuntimeIdentifier)/lib/$(AppleTargetFramework)/**"
+          Pack="true" PackagePath="lib/$(_ApplePackageFramework)/" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(PackageKind)' == 'Runtime'">
+    <None Include="$(_AppleStagingRoot)Microsoft.$(_PlatformName).Runtime.$(AppleRuntimeIdentifier).$(_AppleStagingSuffix)/runtimes/$(AppleRuntimeIdentifier)/native/**"
+          Pack="true" PackagePath="runtimes/$(AppleRuntimeIdentifier)/native/" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(PackageKind)' == 'Windows'">
+    <None Include="$(_AppleStagingRoot)Microsoft.$(_PlatformName).Windows.Sdk.$(_AppleStagingSuffix)/**"
+          Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(PackageKind)' == 'ToolsManifest'">
+    <None Include="../Workloads/Microsoft.NET.Sdk.Apple/WorkloadManifest.*" Pack="true" PackagePath="data/" />
+  </ItemGroup>
+
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

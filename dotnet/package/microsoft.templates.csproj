@@ -13,4 +13,28 @@
     <PackageReference Include="Microsoft.TemplateEngine.Authoring.Tasks" Version="$(MicrosoftTemplateEngineAuthoringTasksPackageVersion)" PrivateAssets="all" IsImplicitlyDefined="true" />
   </ItemGroup>
   <Import Project="common.csproj" />
+
+  <ItemGroup>
+    <_TemplateProject Include="$(_packagePath)**/*.*proj">
+      <GeneratedPath>$(IntermediateOutputPath)templates/$(_ShortPackageVersion)/%(RecursiveDir)%(Filename)%(Extension)</GeneratedPath>
+    </_TemplateProject>
+  </ItemGroup>
+  <Target Name="_PrepareTemplateProjects"
+          BeforeTargets="_GetPackageFiles"
+          Inputs="@(_TemplateProject)"
+          Outputs="%(_TemplateProject.GeneratedPath)">
+    <WriteLinesToFile
+        File="%(_TemplateProject.GeneratedPath)"
+        Lines="$([MSBuild]::Escape($([System.IO.File]::ReadAllText('%(_TemplateProject.FullPath)').Replace('MICROSOFT_APPLE_PACKAGE_VERSION', '$(_ShortPackageVersion)'))))"
+        Overwrite="true" />
+    <ItemGroup>
+      <FileWrites Include="%(_TemplateProject.GeneratedPath)" />
+    </ItemGroup>
+  </Target>
+  <Target Name="_IncludeTemplateProjects" BeforeTargets="_GetPackageFiles" DependsOnTargets="_PrepareTemplateProjects">
+    <ItemGroup>
+      <Content Remove="@(_TemplateProject)" />
+      <Content Include="@(_TemplateProject->'%(GeneratedPath)')" Pack="true" PackagePath="%(_TemplateProject.RecursiveDir)" />
+    </ItemGroup>
+  </Target>
 </Project>

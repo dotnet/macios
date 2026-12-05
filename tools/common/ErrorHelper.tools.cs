@@ -35,6 +35,26 @@ namespace Xamarin.Bundler {
 			Disable = 1,
 		}
 
+		public static void ConfigureMSBuildWarnings (IToolLog log, string prefix, string noWarn, bool treatWarningsAsErrors, string warningsAsErrors, string warningsNotAsErrors)
+		{
+			HashSet<int> ParseCodes (string value)
+			{
+				var codes = new HashSet<int> ();
+				foreach (var entry in value.Split (new char [] { ';', ',', ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)) {
+					if (entry.StartsWith (prefix, StringComparison.OrdinalIgnoreCase) && int.TryParse (entry.Substring (prefix.Length), out var code))
+						codes.Add (code);
+				}
+				return codes;
+			}
+
+			var configuration = log.MSBuildWarnings ??= new MSBuildWarningConfiguration ();
+			configuration.Prefix = prefix;
+			configuration.NoWarn = ParseCodes (noWarn);
+			configuration.TreatWarningsAsErrors = treatWarningsAsErrors;
+			configuration.WarningsAsErrors = ParseCodes (warningsAsErrors);
+			configuration.WarningsNotAsErrors = ParseCodes (warningsNotAsErrors);
+		}
+
 		public static Dictionary<int, WarningLevel>? GetWarningLevels (IToolLog log)
 		{
 			return log.WarningLevels;
@@ -44,17 +64,27 @@ namespace Xamarin.Bundler {
 		{
 			warningLevel = default;
 
+			var hasWarningLevel = false;
 			var log_warning_levels = log.WarningLevels;
 			if (log_warning_levels is not null) {
 				// code -1: all codes
-				if (log_warning_levels.TryGetValue (-1, out warningLevel))
-					return true;
-
-				if (log_warning_levels.TryGetValue (code, out warningLevel))
-					return true;
+				hasWarningLevel = log_warning_levels.TryGetValue (-1, out warningLevel) || log_warning_levels.TryGetValue (code, out warningLevel);
 			}
 
-			return false;
+			var configuration = log.MSBuildWarnings;
+			if (configuration is not null) {
+				if (configuration.NoWarn.Contains (code)) {
+					warningLevel = WarningLevel.Disable;
+					return true;
+				}
+				var asError = configuration.TreatWarningsAsErrors ? !configuration.WarningsNotAsErrors.Contains (code) : configuration.WarningsAsErrors.Contains (code);
+				if (warningLevel != WarningLevel.Disable && asError) {
+					warningLevel = WarningLevel.Error;
+					return true;
+				}
+			}
+
+			return hasWarningLevel;
 		}
 
 		public static WarningLevel GetWarningLevel (IToolLog log, int code)
@@ -265,7 +295,7 @@ namespace Xamarin.Bundler {
 		}
 
 		// Shows any warnings, and if there are any errors, throws an AggregateException.
-		public static void ThrowIfErrors (IToolLog log, IList<Exception> exceptions)
+		public static void ThrowIfErrors (IToolLog log, IEnumerable<Exception> exceptions)
 		{
 			if (exceptions?.Any () != true)
 				return;
@@ -274,8 +304,10 @@ namespace Xamarin.Bundler {
 			var grouped = exceptions.GroupBy ((v) => (v as ProductException)?.IsError (log) == false);
 
 			var warnings = grouped.SingleOrDefault ((v) => v.Key);
-			if (warnings?.Any () == true)
-				Show (log, warnings);
+			if (warnings?.Any () == true) {
+				foreach (var warning in warnings)
+					ShowInternal (log, warning);
+			}
 
 			var errors = grouped.SingleOrDefault ((v) => !v.Key);
 			if (errors?.Any () == true)
@@ -285,6 +317,9 @@ namespace Xamarin.Bundler {
 		public static void Show (IToolLog log, IEnumerable<Exception> list)
 		{
 			var exceptions = CollectExceptions (list);
+#if ASSEMBLY_PREPARER
+			ThrowIfErrors (log, exceptions);
+#else
 			bool error = false;
 
 			foreach (var ex in exceptions)
@@ -292,6 +327,7 @@ namespace Xamarin.Bundler {
 
 			if (error)
 				Exit (1);
+#endif
 		}
 
 		public static void Show (IToolLog log, Exception e)

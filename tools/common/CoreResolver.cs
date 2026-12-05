@@ -117,7 +117,7 @@ namespace Xamarin.Bundler {
 					// only report the warning (on symbols) if we can actually load the assembly itself (otherwise it's more confusing than helpful)
 					ErrorHelper.Show (log, ErrorHelper.CreateWarning (129, Errors.MX0129, fileName));
 				}
-			} catch (Exception e) {
+			} catch (Exception e) when (e is not AggregateException && e is not ProductException) {
 				throw new ProductException (9, true, e, Errors.MX0009, fileName);
 			}
 

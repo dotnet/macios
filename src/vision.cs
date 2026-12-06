@@ -3847,7 +3847,7 @@ namespace Vision {
 
 		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
-		VNRecognizedTextObservation [] Results { get; }
+		VNSaliencyImageObservation [] Results { get; }
 
 		// We must inline the following 5 properties
 		// ('Revision', 'WeakSupportedRevisions', 'SupportedRevisions', 'DefaultRevision' and 'CurrentRevision')

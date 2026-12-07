@@ -560,7 +560,7 @@ aea_signing_public_key ()
 		exit 1
 	fi
 
-	if ! /usr/bin/openssl x509 -in "${certificates[0]}" -noout -subject -nameopt multiline 2>/dev/null | grep -q -x '[[:space:]]*organizationName[[:space:]]*= Apple Inc[.]'; then
+	if ! grep -q -x '[[:space:]]*organizationName[[:space:]]*= Apple Inc[.]' < <(/usr/bin/openssl x509 -in "${certificates[0]}" -noout -subject -nameopt multiline 2>/dev/null); then
 		error "The Xcode archive was not signed by Apple Inc.: '$archive'."
 		exit 1
 	fi

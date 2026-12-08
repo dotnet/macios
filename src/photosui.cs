@@ -838,6 +838,12 @@ namespace PhotosUI {
 		[Export ("landscapeAspectRatioFilter")]
 		PHPickerFilter LandscapeAspectRatioFilter { get; }
 
+		/// <summary>Gets a filter for media with a portrait aspect ratio.</summary>
+		[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		[Static]
+		[Export ("portraitAspectRatioFilter")]
+		PHPickerFilter PortraitAspectRatioFilter { get; }
+
 		[NoTV, Mac (13, 0), iOS (15, 0)]
 		[MacCatalyst (15, 0)]
 		[Static]
@@ -881,7 +887,7 @@ namespace PhotosUI {
 		/// <remarks>The thumbnail file is removed when the result handler returns. Copy the file synchronously before returning or awaiting an asynchronous operation.</remarks>
 		[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
 		[Export ("requestThumbnailImageURLForPreferredSize:resultHandler:")]
-		void RequestThumbnailImageUrl (PHPickerResultThumbnailSize preferredSize, PHPickerResultThumbnailImageUrlHandler resultHandler);
+		void RequestThumbnailImageUrl (PHPickerThumbnailSize preferredSize, PHPickerResultThumbnailImageUrlHandler resultHandler);
 	}
 
 	[NoTV, NoMac, iOS (14, 0)]

@@ -98,7 +98,7 @@ namespace PhotosUI {
 		SensitivityAnalysisIntervention = 1uL << 4,
 		/// <summary>Automatically updates whether the picker can be dismissed interactively.</summary>
 		[Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
-		AutomaticModalInPresentation = 1uL << 5,
+		AutomaticInteractiveDismissal = 1uL << 5,
 		/// <summary>Automatically updates the picker's preferred content size.</summary>
 		[Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
 		AutomaticPreferredContentSize = 1uL << 6,
@@ -124,7 +124,7 @@ namespace PhotosUI {
 	/// <summary>Specifies the recommended minimum dimension of a picker result thumbnail.</summary>
 	[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
 	[Native]
-	public enum PHPickerResultThumbnailSize : long {
+	public enum PHPickerThumbnailSize : long {
 		/// <summary>A minimum dimension of approximately 100 pixels.</summary>
 		Small = 1,
 		/// <summary>A minimum dimension of approximately 360 pixels.</summary>
@@ -138,7 +138,7 @@ namespace PhotosUI {
 		/// <summary>The system chooses the button based on context.</summary>
 		Automatic = 0,
 		/// <summary>No primary button is displayed.</summary>
-		None = 1,
+		Hidden = 1,
 		/// <summary>An Add button.</summary>
 		Add = 2,
 		/// <summary>A Done button.</summary>
@@ -162,7 +162,7 @@ namespace PhotosUI {
 		/// <summary>The system chooses the button based on context.</summary>
 		Automatic = 0,
 		/// <summary>No secondary button is displayed.</summary>
-		None = 1,
+		Hidden = 1,
 		/// <summary>A Cancel button.</summary>
 		Cancel = 2,
 		/// <summary>A Back button.</summary>

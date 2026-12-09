@@ -107,23 +107,23 @@ namespace CoreVideo {
 		CV422YpCbCr10 = ('v' << 24) + ('2' << 16) + ('1' << 8) + '0', // 'v210'
 		/// <summary>Component Y'CbCr 10-bit 4:4:4.</summary>
 		CV444YpCbCr10 = ('v' << 24) + ('4' << 16) + ('1' << 8) + '0', // 'v410'
-		/// <summary>Planar component Y'CbCr 8-bit 4:2:0. The base address points to a big-endian <c>CVPlanarPixelBufferInfo_YCbCrPlanar</c> structure.</summary>
+		/// <summary>Planar component Y'CbCr 8-bit 4:2:0. If the buffer has a plane descriptor, the base address points to a big-endian <see cref="CVPlanarPixelBufferInfo_YCbCrPlanar" /> structure. Use <see cref="CVPixelBuffer.GetBaseAddress(System.nint)" /> to get the pixel data of each plane.</summary>
 		CV420YpCbCr8Planar = ('y' << 24) + ('4' << 16) + ('2' << 8) + '0', // 'y420'
-		/// <summary>Planar component Y'CbCr 8-bit 4:2:0, full range. The base address points to a big-endian <c>CVPlanarPixelBufferInfo_YCbCrPlanar</c> structure.</summary>
+		/// <summary>Planar component Y'CbCr 8-bit 4:2:0, full range. If the buffer has a plane descriptor, the base address points to a big-endian <see cref="CVPlanarPixelBufferInfo_YCbCrPlanar" /> structure. Use <see cref="CVPixelBuffer.GetBaseAddress(System.nint)" /> to get the pixel data of each plane.</summary>
 		CV420YpCbCr8PlanarFullRange = ('f' << 24) + ('4' << 16) + ('2' << 8) + '0', // 'f420'
 		/// <summary>Two planes: the first has video-range component Y'CbCr 8-bit 4:2:2, ordered Cb Y'0 Cr Y'1, and the second has 8-bit alpha (0-255).</summary>
 		CV422YpCbCr_4A_8BiPlanar = ('a' << 24) + ('2' << 16) + ('v' << 8) + 'y', // 'a2vy'
-		/// <summary>Bi-planar component Y'CbCr 8-bit 4:2:0, video range (luma 16-235, chroma 16-240). The base address points to a big-endian <c>CVPlanarPixelBufferInfo_YCbCrBiPlanar</c> structure.</summary>
+		/// <summary>Bi-planar component Y'CbCr 8-bit 4:2:0, video range (luma 16-235, chroma 16-240). If the buffer has a plane descriptor, the base address points to a big-endian <see cref="CVPlanarPixelBufferInfo_YCbCrBiPlanar" /> structure. Use <see cref="CVPixelBuffer.GetBaseAddress(System.nint)" /> to get the pixel data of each plane.</summary>
 		CV420YpCbCr8BiPlanarVideoRange = ('4' << 24) + ('2' << 16) + ('0' << 8) + 'v', // '420v'
-		/// <summary>Bi-planar component Y'CbCr 8-bit 4:2:0, full range (luma 0-255, chroma 1-255). The base address points to a big-endian <c>CVPlanarPixelBufferInfo_YCbCrBiPlanar</c> structure.</summary>
+		/// <summary>Bi-planar component Y'CbCr 8-bit 4:2:0, full range (luma 0-255, chroma 1-255). If the buffer has a plane descriptor, the base address points to a big-endian <see cref="CVPlanarPixelBufferInfo_YCbCrBiPlanar" /> structure. Use <see cref="CVPixelBuffer.GetBaseAddress(System.nint)" /> to get the pixel data of each plane.</summary>
 		CV420YpCbCr8BiPlanarFullRange = ('4' << 24) + ('2' << 16) + ('0' << 8) + 'f', // '420f'
-		/// <summary>Bi-planar component Y'CbCr 8-bit 4:2:2, video range (luma 16-235, chroma 16-240). The base address points to a big-endian <c>CVPlanarPixelBufferInfo_YCbCrBiPlanar</c> structure.</summary>
+		/// <summary>Bi-planar component Y'CbCr 8-bit 4:2:2, video range (luma 16-235, chroma 16-240). If the buffer has a plane descriptor, the base address points to a big-endian <see cref="CVPlanarPixelBufferInfo_YCbCrBiPlanar" /> structure. Use <see cref="CVPixelBuffer.GetBaseAddress(System.nint)" /> to get the pixel data of each plane.</summary>
 		CV422YpCbCr8BiPlanarVideoRange = ('4' << 24) + ('2' << 16) + ('2' << 8) + 'v', // '422v'
-		/// <summary>Bi-planar component Y'CbCr 8-bit 4:2:2, full range (luma 0-255, chroma 1-255). The base address points to a big-endian <c>CVPlanarPixelBufferInfo_YCbCrBiPlanar</c> structure.</summary>
+		/// <summary>Bi-planar component Y'CbCr 8-bit 4:2:2, full range (luma 0-255, chroma 1-255). If the buffer has a plane descriptor, the base address points to a big-endian <see cref="CVPlanarPixelBufferInfo_YCbCrBiPlanar" /> structure. Use <see cref="CVPixelBuffer.GetBaseAddress(System.nint)" /> to get the pixel data of each plane.</summary>
 		CV422YpCbCr8BiPlanarFullRange = ('4' << 24) + ('2' << 16) + ('2' << 8) + 'f', // '422f'
-		/// <summary>Bi-planar component Y'CbCr 8-bit 4:4:4, video range (luma 16-235, chroma 16-240). The base address points to a big-endian <c>CVPlanarPixelBufferInfo_YCbCrBiPlanar</c> structure.</summary>
+		/// <summary>Bi-planar component Y'CbCr 8-bit 4:4:4, video range (luma 16-235, chroma 16-240). If the buffer has a plane descriptor, the base address points to a big-endian <see cref="CVPlanarPixelBufferInfo_YCbCrBiPlanar" /> structure. Use <see cref="CVPixelBuffer.GetBaseAddress(System.nint)" /> to get the pixel data of each plane.</summary>
 		CV444YpCbCr8BiPlanarVideoRange = ('4' << 24) + ('4' << 16) + ('4' << 8) + 'v', // '444v'
-		/// <summary>Bi-planar component Y'CbCr 8-bit 4:4:4, full range (luma 0-255, chroma 1-255). The base address points to a big-endian <c>CVPlanarPixelBufferInfo_YCbCrBiPlanar</c> structure.</summary>
+		/// <summary>Bi-planar component Y'CbCr 8-bit 4:4:4, full range (luma 0-255, chroma 1-255). If the buffer has a plane descriptor, the base address points to a big-endian <see cref="CVPlanarPixelBufferInfo_YCbCrBiPlanar" /> structure. Use <see cref="CVPixelBuffer.GetBaseAddress(System.nint)" /> to get the pixel data of each plane.</summary>
 		CV444YpCbCr8BiPlanarFullRange = ('4' << 24) + ('4' << 16) + ('4' << 8) + 'f', // '444f'
 		/// <summary>Component Y'CbCr 8-bit 4:2:2, ordered Y'0 Cb Y'1 Cr.</summary>
 		CV422YpCbCr8_yuvs = ('y' << 24) + ('u' << 16) + ('v' << 8) + 's', // 'yuvs'
@@ -131,7 +131,7 @@ namespace CoreVideo {
 		CV422YpCbCr8FullRange = ('y' << 24) + ('u' << 16) + ('v' << 8) + 'f', // 'yuvf'
 		/// <summary>8-bit single component, where black is zero.</summary>
 		OneComponent8 = ('L' << 24) + ('0' << 16) + ('0' << 8) + '8', // 'L008'
-		/// <summary>8-bit two components, where black is zero.</summary>
+		/// <summary>Two components, 8 bits each, where black is zero.</summary>
 		TwoComponent8 = ('2' << 24) + ('C' << 16) + ('0' << 8) + '8', // '2C08'
 		/// <summary>Little-endian RGB 10-10-10, where the 2 most significant bits are ignored, wide gamut (384-895).</summary>
 		CV30RgbLePackedWideGamut = ('w' << 24) + ('3' << 16) + ('0' << 8) + 'r', // 'w30r'
@@ -147,15 +147,15 @@ namespace CoreVideo {
 		OneComponent12 = ('L' << 24) + ('0' << 16) + ('1' << 8) + '2', // 'L012'
 		/// <summary>16-bit little-endian single component, where black is zero.</summary>
 		OneComponent16 = ('L' << 24) + ('0' << 16) + ('1' << 8) + '6', // 'L016'
-		/// <summary>16-bit little-endian two components, where black is zero.</summary>
+		/// <summary>Two components, each a 16-bit little-endian value, where black is zero.</summary>
 		TwoComponent16 = ('2' << 24) + ('C' << 16) + ('1' << 8) + '6', // '2C16'
-		/// <summary>16-bit single component IEEE half-precision float, with 16-bit little-endian samples.</summary>
+		/// <summary>One component, a 16-bit little-endian IEEE half-precision float.</summary>
 		OneComponent16Half = ('L' << 24) + ('0' << 16) + ('0' << 8) + 'h', // 'L00h'
-		/// <summary>32-bit single component IEEE float, with 32-bit little-endian samples.</summary>
+		/// <summary>One component, a 32-bit little-endian IEEE float.</summary>
 		OneComponent32Float = ('L' << 24) + ('0' << 16) + ('0' << 8) + 'f', // 'L00f'
-		/// <summary>16-bit two components IEEE half-precision float, with 16-bit little-endian samples.</summary>
+		/// <summary>Two components, each a 16-bit little-endian IEEE half-precision float.</summary>
 		TwoComponent16Half = ('2' << 24) + ('C' << 16) + ('0' << 8) + 'h', // '2C0h'
-		/// <summary>32-bit two components IEEE float, with 32-bit little-endian samples.</summary>
+		/// <summary>Two components, each a 32-bit little-endian IEEE float.</summary>
 		TwoComponent32Float = ('2' << 24) + ('C' << 16) + ('0' << 8) + 'f', // '2C0f'
 		/// <summary>64-bit RGBA IEEE half-precision float, with 16-bit little-endian samples.</summary>
 		CV64RGBAHalf = ('R' << 24) + ('G' << 16) + ('h' << 8) + 'A', // 'RGhA'
@@ -189,7 +189,7 @@ namespace CoreVideo {
 		CV422YpCbCr10BiPlanarFullRange = ('x' << 24) + ('f' << 16) + ('2' << 8) + '2', // 'xf22'
 		/// <summary>Bi-planar Y'CbCr 10-bit 4:4:4, with each 10-bit sample in the most significant bits of 16 bits, full range (luma 0-1023).</summary>
 		CV444YpCbCr10BiPlanarFullRange = ('x' << 24) + ('f' << 16) + ('4' << 8) + '4', // 'xf44'
-		/// <summary>Three planes: the first two are the same as in <see cref="CV420YpCbCr8BiPlanarVideoRange" />, and the third has full-range 8-bit alpha. The base address does not point to a <c>CVPlanarPixelBufferInfo</c> structure.</summary>
+		/// <summary>Three planes: the first two are the same as in <see cref="CV420YpCbCr8BiPlanarVideoRange" />, and the third has full-range 8-bit alpha. The base address does not point to a <see cref="CVPlanarPixelBufferInfo" /> structure.</summary>
 		CV420YpCbCr8VideoRange_8A_TriPlanar = ('v' << 24) + ('0' << 16) + ('a' << 8) + '8', // 'v0a8'
 		/// <summary>Single-plane Bayer 16-bit little-endian sensor element (sensel) samples from full-size decoding of ProRes RAW images. Buffer attachments describe the Bayer pattern and other raw conversion information.</summary>
 		CV16VersatileBayer = ('b' << 24) + ('p' << 16) + ('1' << 8) + '6', // 'bp16'
@@ -201,7 +201,7 @@ namespace CoreVideo {
 		CV422YpCbCr16BiPlanarVideoRange = ('s' << 24) + ('v' << 16) + ('2' << 8) + '2', // 'sv22'
 		/// <summary>Bi-planar Y'CbCr 16-bit 4:4:4, video range (luma 4096-60160, chroma 4096-61440).</summary>
 		CV444YpCbCr16BiPlanarVideoRange = ('s' << 24) + ('v' << 16) + ('4' << 8) + '4', // 'sv44'
-		/// <summary>Three planes with video-range Y'CbCr 16-bit 4:4:4 and 16-bit full-range alpha (luma 4096-60160, chroma 4096-61440, alpha 0-65535). The base address does not point to a <c>CVPlanarPixelBufferInfo</c> structure.</summary>
+		/// <summary>Three planes with video-range Y'CbCr 16-bit 4:4:4 and 16-bit full-range alpha (luma 4096-60160, chroma 4096-61440, alpha 0-65535). The base address does not point to a <see cref="CVPlanarPixelBufferInfo" /> structure.</summary>
 		CV444YpCbCr16VideoRange_16A_TriPlanar = ('s' << 24) + ('4' << 16) + ('a' << 8) + 's', // 's4as'
 		/// <summary>Two planes: the first has little-endian wide-gamut RGB X-10-10-10, where the 2 most significant bits are zero, and the second has full-range 8-bit alpha.</summary>
 		CV30RGBLE_8A_BiPlanar = ('b' << 24) + ('3' << 16) + ('a' << 8) + '8', // 'b3a8'
@@ -211,44 +211,44 @@ namespace CoreVideo {
 		/// <summary>Lossless-compressed form of <see cref="CV32BGRA" />.</summary>
 		Lossless_32BGRA = ('&' << 24) + ('B' << 16) + ('G' << 8) + 'A', // '&BGA'
 
-		/// <summary>Lossless-compressed form of <see cref="CV64RGBAHalf" />. The base address does not point to a <c>CVPlanarPixelBufferInfo</c> structure.</summary>
+		/// <summary>Lossless-compressed form of <see cref="CV64RGBAHalf" />. The base address does not point to a <see cref="CVPlanarPixelBufferInfo" /> structure.</summary>
 		Lossless_64RGBAHalf = ('&' << 24) + ('R' << 16) + ('h' << 8) + 'A', // '&RhA'
 
-		/// <summary>Lossless-compressed form of <see cref="CV420YpCbCr8BiPlanarVideoRange" />. The base address does not point to a <c>CVPlanarPixelBufferInfo</c> structure.</summary>
+		/// <summary>Lossless-compressed form of <see cref="CV420YpCbCr8BiPlanarVideoRange" />. The base address does not point to a <see cref="CVPlanarPixelBufferInfo" /> structure.</summary>
 		Lossless_420YpCbCr8BiPlanarVideoRange = ('&' << 24) + ('8' << 16) + ('v' << 8) + '0', // '&8v0'
 
-		/// <summary>Lossless-compressed form of <see cref="CV420YpCbCr8BiPlanarFullRange" />. The base address does not point to a <c>CVPlanarPixelBufferInfo</c> structure.</summary>
+		/// <summary>Lossless-compressed form of <see cref="CV420YpCbCr8BiPlanarFullRange" />. The base address does not point to a <see cref="CVPlanarPixelBufferInfo" /> structure.</summary>
 		Lossless_420YpCbCr8BiPlanarFullRange = ('&' << 24) + ('8' << 16) + ('f' << 8) + '0', // '&8f0'
 
-		/// <summary>Lossless-compressed form of <see cref="CV420YpCbCr10BiPlanarVideoRange" />. The base address does not point to a <c>CVPlanarPixelBufferInfo</c> structure. The format is compressed-packed with no padding bits between pixels.</summary>
+		/// <summary>Lossless-compressed form of <see cref="CV420YpCbCr10BiPlanarVideoRange" />. The base address does not point to a <see cref="CVPlanarPixelBufferInfo" /> structure. The format is compressed-packed with no padding bits between pixels.</summary>
 		Lossless_420YpCbCr10PackedBiPlanarVideoRange = ('&' << 24) + ('x' << 16) + ('v' << 8) + '0', // '&xv0'
 
-		/// <summary>Lossless-compressed form of <see cref="CV422YpCbCr10BiPlanarVideoRange" />. The base address does not point to a <c>CVPlanarPixelBufferInfo</c> structure. The format is compressed-packed with no padding bits between pixels.</summary>
+		/// <summary>Lossless-compressed form of <see cref="CV422YpCbCr10BiPlanarVideoRange" />. The base address does not point to a <see cref="CVPlanarPixelBufferInfo" /> structure. The format is compressed-packed with no padding bits between pixels.</summary>
 		Lossless_422YpCbCr10PackedBiPlanarVideoRange = ('&' << 24) + ('x' << 16) + ('v' << 8) + '2', // '&xv2'
 
-		/// <summary>Lossless-compressed form of <see cref="CV420YpCbCr10BiPlanarFullRange" />. The base address does not point to a <c>CVPlanarPixelBufferInfo</c> structure. The format is compressed-packed with no padding bits between pixels.</summary>
+		/// <summary>Lossless-compressed form of <see cref="CV420YpCbCr10BiPlanarFullRange" />. The base address does not point to a <see cref="CVPlanarPixelBufferInfo" /> structure. The format is compressed-packed with no padding bits between pixels.</summary>
 		Lossless_420YpCbCr10PackedBiPlanarFullRange = ('&' << 24) + ('x' << 16) + ('f' << 8) + '0', // '&xf0'
 
-		/// <summary>Lossless-compressed form of <see cref="CV30RGBLE_8A_BiPlanar" />. The base address does not point to a <c>CVPlanarPixelBufferInfo</c> structure.</summary>
+		/// <summary>Lossless-compressed form of <see cref="CV30RGBLE_8A_BiPlanar" />. The base address does not point to a <see cref="CVPlanarPixelBufferInfo" /> structure.</summary>
 		Lossless_30RGBLE_8A_BiPlanar = ('&' << 24) + ('b' << 16) + ('3' << 8) + '8', // '&b38'
-		/// <summary>Lossless-compressed form of <see cref="CV30RgbLePackedWideGamut" />. The base address does not point to a <c>CVPlanarPixelBufferInfo</c> structure.</summary>
+		/// <summary>Lossless-compressed form of <see cref="CV30RgbLePackedWideGamut" />. The base address does not point to a <see cref="CVPlanarPixelBufferInfo" /> structure.</summary>
 		Lossless_30RGBLEPackedWideGamut = ('&' << 24) + ('w' << 16) + ('3' << 8) + 'r', // '&w3r'
 
 		/* Lossy pixel formats */
 
-		/// <summary>Lossy-compressed form of <see cref="CV32BGRA" />. The base address does not point to a <c>CVPlanarPixelBufferInfo</c> structure.</summary>
+		/// <summary>Lossy-compressed form of <see cref="CV32BGRA" />. The base address does not point to a <see cref="CVPlanarPixelBufferInfo" /> structure.</summary>
 		Lossy_32BGRA = ('-' << 24) + ('B' << 16) + ('G' << 8) + 'A', // '-BGA'
 
-		/// <summary>Lossy-compressed form of <see cref="CV420YpCbCr8BiPlanarVideoRange" />. The base address does not point to a <c>CVPlanarPixelBufferInfo</c> structure.</summary>
+		/// <summary>Lossy-compressed form of <see cref="CV420YpCbCr8BiPlanarVideoRange" />. The base address does not point to a <see cref="CVPlanarPixelBufferInfo" /> structure.</summary>
 		Lossy_420YpCbCr8BiPlanarVideoRange = ('-' << 24) + ('8' << 16) + ('v' << 8) + '0', // '-8v0'
 
-		/// <summary>Lossy-compressed form of <see cref="CV420YpCbCr8BiPlanarFullRange" />. The base address does not point to a <c>CVPlanarPixelBufferInfo</c> structure.</summary>
+		/// <summary>Lossy-compressed form of <see cref="CV420YpCbCr8BiPlanarFullRange" />. The base address does not point to a <see cref="CVPlanarPixelBufferInfo" /> structure.</summary>
 		Lossy_420YpCbCr8BiPlanarFullRange = ('-' << 24) + ('8' << 16) + ('f' << 8) + '0', // '-8f0'
 
-		/// <summary>Lossy-compressed form of <see cref="CV420YpCbCr10BiPlanarVideoRange" />. The base address does not point to a <c>CVPlanarPixelBufferInfo</c> structure. The format is compressed-packed with no padding bits between pixels.</summary>
+		/// <summary>Lossy-compressed form of <see cref="CV420YpCbCr10BiPlanarVideoRange" />. The base address does not point to a <see cref="CVPlanarPixelBufferInfo" /> structure. The format is compressed-packed with no padding bits between pixels.</summary>
 		Lossy_420YpCbCr10PackedBiPlanarVideoRange = ('-' << 24) + ('x' << 16) + ('v' << 8) + '0', // '-xv0'
 
-		/// <summary>Lossy-compressed form of <see cref="CV422YpCbCr10BiPlanarVideoRange" />. The base address does not point to a <c>CVPlanarPixelBufferInfo</c> structure. The format is compressed-packed with no padding bits between pixels.</summary>
+		/// <summary>Lossy-compressed form of <see cref="CV422YpCbCr10BiPlanarVideoRange" />. The base address does not point to a <see cref="CVPlanarPixelBufferInfo" /> structure. The format is compressed-packed with no padding bits between pixels.</summary>
 		Lossy_422YpCbCr10PackedBiPlanarVideoRange = ('-' << 24) + ('x' << 16) + ('v' << 8) + '2', // '-xv2'
 	}
 

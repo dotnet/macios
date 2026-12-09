@@ -178,15 +178,15 @@ namespace CoreFoundation {
 		NetServiceUnknown = -72000,
 		/// <summary>The net service name is already in use.</summary>
 		NetServiceCollision = -72001,
-		/// <summary>The net service couldn't be found when it was resolved.</summary>
+		/// <summary>The net service couldn't be found when it was resolved. CFNetServices doesn't use this error.</summary>
 		NetServiceNotFound = -72002,
 		/// <summary>The net service operation is already in progress.</summary>
 		NetServiceInProgress = -72003,
-		/// <summary>A required argument wasn't provided.</summary>
+		/// <summary>A required argument is missing or invalid. CFNetServices doesn't use this error.</summary>
 		NetServiceBadArgument = -72004,
 		/// <summary>The net service operation was canceled.</summary>
 		NetServiceCancel = -72005,
-		/// <summary>The net service browser or monitor has already been invalidated and can't be used anymore.</summary>
+		/// <summary>Invalid data was passed to a net service function, or the net service browser or monitor has already been invalidated.</summary>
 		NetServiceInvalid = -72006,
 		/// <summary>The net service operation timed out.</summary>
 		NetServiceTimeout = -72007,

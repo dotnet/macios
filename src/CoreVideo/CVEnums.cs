@@ -136,7 +136,7 @@ namespace CoreVideo {
 		BottomField = (1 << 17),
 		/// <summary>A combination of <see cref="VideoTimeValid" /> and <see cref="HostTimeValid" />: both the video time and the host time are valid.</summary>
 		VideoHostTimeValid = (VideoTimeValid | HostTimeValid),
-		/// <summary>A combination of <see cref="TopField" /> and <see cref="BottomField" />, used to detect interlaced output.</summary>
+		/// <summary>A combination of <see cref="TopField" /> and <see cref="BottomField" />, used to detect interlaced output. The output is interlaced if either flag is set, so test it with <c>(flags &amp; CVTimeStampFlags.IsInterlaced) != 0</c> instead of <c>HasFlag</c>.</summary>
 		IsInterlaced = (TopField | BottomField),
 	}
 

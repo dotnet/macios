@@ -159,6 +159,12 @@ namespace Xamarin.Tests {
 			AssertTargetNotExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_BuildXcodeProjects", "Unchanged Xcode project");
 			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName);
 
+			var copiedFramework = Directory.GetFiles (Path.Combine (testDir, "obj"), $"{xcodeProjName}{ApplePlatform.iOS.AsString ()}.xcframework.zip", SearchOption.AllDirectories).Single ();
+			File.Delete (copiedFramework);
+			rv = DotNet.AssertBuild (proj, properties);
+			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_BuildXcodeProjects", "Missing copied XCFramework");
+			Assert.That (copiedFramework, Does.Exist, "Copied XCFramework restored");
+
 			File.AppendAllText (Path.Combine (testDir, "ApiDefinition.cs"), "\n");
 			rv = DotNet.AssertBuild (proj, properties);
 			var bindingTargets = BinLog.GetAllTargets (rv.BinLogPath);

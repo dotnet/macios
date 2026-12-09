@@ -62,6 +62,8 @@ This file contains MSBuild targets that support building Xcode framework project
       <XcodeProject>
         <SourceFileList>$(BaseIntermediateOutputPath)xcode-source-files/%(SchemeName)-$(_XcodeProjectHash).items</SourceFileList>
       </XcodeProject>
+      <_XcodeProjectZipOutputs Include="%(XcodeProject.OutputPath)xcframeworks/%(XcodeProject.SchemeName)$(TargetPlatformIdentifier).xcframework.zip"
+          Condition="$([MSBuild]::IsOSPlatform('windows'))" />
     </ItemGroup>
   </Target>
 
@@ -80,7 +82,7 @@ This file contains MSBuild targets that support building Xcode framework project
       Condition=" '@(XcodeProject->Count())' != '0' "
       DependsOnTargets="_PrepareXcodeProjects;_GetBuildXcodeProjectsInputs;_CalculateXcodeProjectOutputPaths"
       Inputs="@(_XcbInputs)"
-      Outputs="$(_BuildXcodeProjectsStamp)" >
+      Outputs="$(_BuildXcodeProjectsStamp);@(_XcodeProjectZipOutputs)" >
     <RemoveDir SessionId="$(BuildSessionId)" Directories="@(XcodeProject->'%(OutputPath)archives')" />
     <RemoveDir SessionId="$(BuildSessionId)" Directories="@(XcodeProject->'%(OutputPath)xcframeworks')" />
 
@@ -162,8 +164,7 @@ This file contains MSBuild targets that support building Xcode framework project
       <FileWrites Include="$(_BuildXcodeProjectsStamp)" />
       <_XcodeProjectBuildStamp Include="$(_BuildXcodeProjectsStamp)" />
       <FileWrites Include="%(XcodeProject.SourceFileList)" />
-      <FileWrites Include="%(XcodeProject.OutputPath)xcframeworks/%(XcodeProject.SchemeName)$(TargetPlatformIdentifier).xcframework.zip"
-          Condition="$([MSBuild]::IsOSPlatform('windows'))" />
+      <FileWrites Include="@(_XcodeProjectZipOutputs)" />
       <!-- Automatically add XCFRAMEWORK outputs to be bound or otherwise processed later in the build -->
       <NativeReference Include="@(_XcodeProjectXcFrameworkOutputs)" Kind="%(Kind)" ForceLoad="%(ForceLoad)" Frameworks="%(Frameworks)" SmartLink="%(SmartLink)" Visible="%(Visible)" />
     </ItemGroup>

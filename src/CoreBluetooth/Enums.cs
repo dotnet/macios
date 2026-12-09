@@ -196,7 +196,7 @@ namespace CoreBluetooth {
 		PrepareQueueFull,
 		/// <summary>No attribute was found in the specified range of attribute handles.</summary>
 		AttributeNotFound,
-		/// <summary>The attribute can't be read or written with a read blob request.</summary>
+		/// <summary>The attribute can't be read with a read blob request.</summary>
 		AttributeNotLong,
 		/// <summary>The encryption key size used to encrypt the link is too small.</summary>
 		InsufficientEncryptionKeySize,

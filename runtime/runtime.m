@@ -2125,6 +2125,12 @@ xamarin_create_product_exception_with_inner_exception (int code, GCHandle inner_
 	return handle;
 }
 
+static NSString *
+xamarin_get_rid_specific_bundle_directory (NSString *bundle_directory)
+{
+	return [bundle_directory stringByAppendingPathComponent: @".xamarin/" RUNTIMEIDENTIFIER];
+}
+
 // List all the assemblies that we can find in the app bundle in:
 // - The bundle directory
 // - The runtimeidentifier-specific subdirectory
@@ -2132,13 +2138,11 @@ xamarin_create_product_exception_with_inner_exception (int code, GCHandle inner_
 char *
 xamarin_compute_trusted_platform_assemblies_at_runtime ()
 {
-	const char *bundle_path = xamarin_get_bundle_path ();
+	NSString *bundle_directory = [NSString stringWithUTF8String: xamarin_get_bundle_path ()];
 
 	NSMutableArray<NSString *> *files = [NSMutableArray array];
 	NSMutableArray<NSString *> *exes = [NSMutableArray array];
-	NSMutableArray<NSString *> *directories = [NSMutableArray array];
-	[directories addObject: [NSString stringWithUTF8String: bundle_path]];
-	[directories addObject: [NSString stringWithFormat: @"%s/.xamarin/%s", bundle_path, RUNTIMEIDENTIFIER]];
+	NSArray<NSString *> *directories = @[bundle_directory, xamarin_get_rid_specific_bundle_directory (bundle_directory)];
 
 	NSFileManager *manager = [NSFileManager defaultManager];
 	for (NSString *dir in directories) {
@@ -2184,17 +2188,19 @@ xamarin_compute_trusted_platform_assemblies ()
 	if (xamarin_trusted_platform_assembly_names == NULL || xamarin_trusted_platform_assembly_names [0] == NULL)
 		return xamarin_compute_trusted_platform_assemblies_at_runtime ();
 
-	const char *bundle_path = xamarin_get_bundle_path ();
+	NSString *bundle_directory = [NSString stringWithUTF8String: xamarin_get_bundle_path ()];
 	NSMutableArray<NSString *> *files = [NSMutableArray array];
 #if defined (SUPPORTS_UNIVERSAL_BUILDS)
 	NSFileManager *manager = xamarin_is_multi_rid_build ? [NSFileManager defaultManager] : nil;
+	NSString *rid_directory = xamarin_is_multi_rid_build ? xamarin_get_rid_specific_bundle_directory (bundle_directory) : nil;
 #endif
 
 	for (const char * const *assembly = xamarin_trusted_platform_assembly_names; *assembly != NULL; assembly++) {
-		NSString *path = [NSString stringWithFormat: @"%s/%s", bundle_path, *assembly];
+		NSString *name = [NSString stringWithUTF8String: *assembly];
+		NSString *path = [bundle_directory stringByAppendingPathComponent: name];
 #if defined (SUPPORTS_UNIVERSAL_BUILDS)
 		if (xamarin_is_multi_rid_build && ![manager fileExistsAtPath: path])
-			path = [NSString stringWithFormat: @"%s/.xamarin/%s/%s", bundle_path, RUNTIMEIDENTIFIER, *assembly];
+			path = [rid_directory stringByAppendingPathComponent: name];
 #endif
 		[files addObject: path];
 	}
@@ -2206,26 +2212,27 @@ xamarin_compute_trusted_platform_assemblies ()
 // Find the directory that contains System.Private.CoreLib.dll, looking in:
 // - The bundle directory
 // - The runtimeidentifier-specific subdirectory
-// Returns an empty string if the file can't be found in any of those directories
-// (an empty value is treated by the runtime as if the property wasn't set).
-// Caller must free the return value using xamarin_free.
-char *
-xamarin_compute_system_corelib_directory ()
+static NSString *
+xamarin_find_system_corelib_directory ()
 {
-	const char *bundle_path = xamarin_get_bundle_path ();
-
-	NSMutableArray<NSString *> *directories = [NSMutableArray array];
-	[directories addObject: [NSString stringWithUTF8String: bundle_path]];
-	[directories addObject: [NSString stringWithFormat: @"%s/.xamarin/%s", bundle_path, RUNTIMEIDENTIFIER]];
+	NSString *bundle_directory = [NSString stringWithUTF8String: xamarin_get_bundle_path ()];
+	NSArray<NSString *> *directories = @[bundle_directory, xamarin_get_rid_specific_bundle_directory (bundle_directory)];
 
 	NSFileManager *manager = [NSFileManager defaultManager];
 	for (NSString *dir in directories) {
 		NSString *corelib = [dir stringByAppendingPathComponent: @"System.Private.CoreLib.dll"];
 		if ([manager fileExistsAtPath: corelib])
-			return xamarin_strdup_printf ("%s", [dir UTF8String]);
+			return dir;
 	}
 
-	return xamarin_strdup_printf ("%s", "");
+	return nil;
+}
+
+char *
+xamarin_compute_system_corelib_directory ()
+{
+	// CoreCLR treats an empty value as if the property wasn't set.
+	return xamarin_strdup_printf ("%s", [xamarin_find_system_corelib_directory () UTF8String] ?: "");
 }
 
 char *
@@ -2341,19 +2348,9 @@ static const char *xamarin_compute_corelib_directory (void)
 	if (cached)
 		return cached;
 
-	const char *bundle_path = xamarin_get_bundle_path ();
-	NSFileManager *manager = [NSFileManager defaultManager];
-	NSString *candidates [] = {
-		[NSString stringWithUTF8String: bundle_path],
-		[NSString stringWithFormat: @"%s/.xamarin/%s", bundle_path, RUNTIMEIDENTIFIER],
-	};
-	for (size_t i = 0; i < sizeof (candidates) / sizeof (candidates [0]); i++) {
-		NSString *probe = [candidates [i] stringByAppendingPathComponent: @"System.Private.CoreLib.dll"];
-		if ([manager fileExistsAtPath: probe]) {
-			cached = strdup ([candidates [i] UTF8String]);
-			break;
-		}
-	}
+	const char *dir = [xamarin_find_system_corelib_directory () UTF8String];
+	if (dir != NULL)
+		cached = strdup (dir);
 
 	return cached;
 }

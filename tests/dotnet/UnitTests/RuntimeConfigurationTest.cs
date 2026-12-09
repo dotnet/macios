@@ -9,6 +9,37 @@ using System.Linq;
 namespace Xamarin.Tests {
 	[TestFixture]
 	public class RuntimeConfigurationTest : TestBaseClass {
+		[Test]
+		public void UniversalCoreClrNonAsciiBundlePath ()
+		{
+			const ApplePlatform platform = ApplePlatform.MacCatalyst;
+			const string runtimeIdentifiers = "maccatalyst-x64;maccatalyst-arm64";
+			const string configuration = "Debug";
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+			if (!CanExecute (platform, runtimeIdentifiers))
+				Assert.Ignore ("This test requires running a Mac Catalyst app.");
+
+			var projectPath = GenerateProject (platform, nameof (UniversalCoreClrNonAsciiBundlePath), runtimeIdentifiers, out _);
+			File.WriteAllText (Path.Combine (Path.GetDirectoryName (projectPath)!, "Program.cs"), """
+				// Copyright (c) Microsoft Corporation.
+				// Licensed under the MIT License.
+
+				System.Console.WriteLine (System.Environment.GetEnvironmentVariable ("MAGIC_WORD"));
+				""");
+
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["Configuration"] = configuration;
+			properties ["UseMonoRuntime"] = "false";
+			DotNet.AssertBuild (projectPath, properties);
+
+			var appPath = GetAppPath (projectPath, platform, runtimeIdentifiers, configuration);
+			var nonAsciiDirectory = Directory.CreateDirectory (Path.Combine (Path.GetDirectoryName (appPath)!, "\u00D6rdner"));
+			var movedAppPath = Path.Combine (nonAsciiDirectory.FullName, Path.GetFileName (appPath));
+			Directory.Move (appPath, movedAppPath);
+			ExecuteWithMagicWordAndAssert (GetNativeExecutable (platform, movedAppPath));
+		}
+
 		[TestCase (ApplePlatform.iOS, "ios-arm64", true)]
 		[TestCase (ApplePlatform.iOS, "ios-arm64", false)]
 		[TestCase (ApplePlatform.TVOS, "tvossimulator-arm64", true)]

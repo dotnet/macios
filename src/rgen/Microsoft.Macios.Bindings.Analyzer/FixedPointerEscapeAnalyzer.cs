@@ -49,38 +49,66 @@ public class FixedPointerEscapeAnalyzer : DiagnosticAnalyzer {
 	sealed class State {
 		public readonly HashSet<ISymbol> Locals = new (SymbolEqualityComparer.Default);
 		public readonly HashSet<CaptureId> Captures = new ();
+		public readonly Dictionary<ISymbol, HashSet<ISymbol>> References = new (SymbolEqualityComparer.Default);
 
 		public void UnionWith (State other)
 		{
 			Locals.UnionWith (other.Locals);
 			Captures.UnionWith (other.Captures);
+			foreach (var reference in other.References) {
+				if (!References.TryGetValue (reference.Key, out var targets)) {
+					targets = new HashSet<ISymbol> (SymbolEqualityComparer.Default);
+					References.Add (reference.Key, targets);
+				}
+				targets.UnionWith (reference.Value);
+			}
 		}
 
-		public bool Equals (State other) => Locals.SetEquals (other.Locals) && Captures.SetEquals (other.Captures);
+		public bool Equals (State other) => Locals.SetEquals (other.Locals) && Captures.SetEquals (other.Captures)
+			&& References.Count == other.References.Count
+			&& References.All (reference => other.References.TryGetValue (reference.Key, out var targets) && targets.SetEquals (reference.Value));
 
-		public void Assign (IOperation target, bool pinned)
-		{
-			var symbol = target switch {
-				ILocalReferenceOperation local => (ISymbol) local.Local,
+		public static ISymbol? GetSymbol (IOperation target)
+			=> target switch {
+				ILocalReferenceOperation local => local.Local,
 				IParameterReferenceOperation parameter => parameter.Parameter,
 				_ => null,
 			};
+
+		public IEnumerable<ISymbol> Storage (ISymbol symbol)
+			=> References.TryGetValue (symbol, out var targets) ? targets : new [] { symbol };
+
+		public void Bind (IOperation target, IOperation value)
+		{
+			if (GetSymbol (target) is { } symbol && GetSymbol (value) is { } source)
+				References [symbol] = new HashSet<ISymbol> (Storage (source), SymbolEqualityComparer.Default);
+		}
+
+		public void Assign (IOperation target, bool pinned)
+		{
+			var symbol = GetSymbol (target);
 			if (symbol is not null) {
-				if (pinned)
-					Locals.Add (symbol);
-				else
-					Locals.Remove (symbol);
+				var targets = Storage (symbol).ToArray ();
+				foreach (var storage in targets) {
+					if (pinned)
+						Locals.Add (storage);
+					else if (targets.Length == 1)
+						Locals.Remove (storage);
+				}
 			}
 		}
 	}
 
 	static void AnalyzeGraph (ControlFlowGraph graph, OperationBlockAnalysisContext context, State? entry = null)
 	{
-		var flow = ComputeFlow (graph, graph.Root, entry ?? new State (), context.CancellationToken);
+		var active = new HashSet<IMethodSymbol> (SymbolEqualityComparer.Default);
+		void ApplyWrites (IOperation operation, State state, State? exceptions)
+			=> ApplyLocalWrites (graph, operation, state, exceptions, active, context.CancellationToken);
+		var flow = ComputeFlow (graph, graph.Root, entry ?? new State (), context.CancellationToken, ApplyWrites);
 		var nested = new Dictionary<IMethodSymbol, State> (SymbolEqualityComparer.Default);
 		var anonymous = new Dictionary<IMethodSymbol, ControlFlowGraph> (SymbolEqualityComparer.Default);
-		var delegates = new HashSet<IMethodSymbol> (SymbolEqualityComparer.Default);
-		var delegateCalls = new State ();
+		var escaped = new HashSet<IMethodSymbol> (SymbolEqualityComparer.Default);
+		var delegateLocals = new Dictionary<ILocalSymbol, HashSet<IMethodSymbol>> (SymbolEqualityComparer.Default);
 
 		void AddEntry (IMethodSymbol method, State state)
 		{
@@ -97,9 +125,28 @@ public class FixedPointerEscapeAnalyzer : DiagnosticAnalyzer {
 			while (parent is IConversionOperation or IDelegateCreationOperation)
 				parent = parent.Parent;
 			AddEntry (method, parent is ISimpleAssignmentOperation { Target: ILocalReferenceOperation } ? new State () : state);
+			if (parent is ISimpleAssignmentOperation { Target: ILocalReferenceOperation local }) {
+				if (!delegateLocals.TryGetValue (local.Local, out var methods)) {
+					methods = new HashSet<IMethodSymbol> (SymbolEqualityComparer.Default);
+					delegateLocals.Add (local.Local, methods);
+				}
+				methods.Add (method);
+			} else {
+				escaped.Add (method);
+			}
 		}
 
-		void Observe (IOperation operation, State state)
+		void VisitDelegates (IOperation operation, Action<IMethodSymbol> visit)
+		{
+			foreach (var local in operation.DescendantsAndSelf ().OfType<ILocalReferenceOperation> ()) {
+				if (delegateLocals.TryGetValue (local.Local, out var methods)) {
+					foreach (var method in methods)
+						visit (method);
+				}
+			}
+		}
+
+		void Observe (IOperation operation, State state, State? exceptions)
 		{
 			switch (operation) {
 			case IFlowAnonymousFunctionOperation function:
@@ -111,12 +158,33 @@ public class FixedPointerEscapeAnalyzer : DiagnosticAnalyzer {
 				break;
 			case IMethodReferenceOperation reference when reference.Method.MethodKind == MethodKind.LocalFunction:
 				AddDelegateEntry (reference.Method.OriginalDefinition, reference, state);
-				delegates.Add (reference.Method.OriginalDefinition);
+				break;
+			case ISimpleAssignmentOperation { Target: ILocalReferenceOperation target, Value: ILocalReferenceOperation source }
+				when delegateLocals.TryGetValue (source.Local, out var methods):
+				if (!delegateLocals.TryGetValue (target.Local, out var aliases)) {
+					aliases = new HashSet<IMethodSymbol> (SymbolEqualityComparer.Default);
+					delegateLocals.Add (target.Local, aliases);
+				}
+				aliases.UnionWith (methods);
+				break;
+			case ISimpleAssignmentOperation { Target: not ILocalReferenceOperation } assignment:
+				VisitDelegates (assignment.Value, method => {
+					escaped.Add (method);
+					AddEntry (method, state);
+				});
 				break;
 			}
-			if (operation is IInvocationOperation call && (call.TargetMethod.MethodKind == MethodKind.DelegateInvoke
-				|| call.Arguments.Any (argument => argument.Value.Type?.TypeKind == TypeKind.Delegate)))
-				delegateCalls.Locals.UnionWith (state.Locals);
+			if (operation is IInvocationOperation { TargetMethod.MethodKind: MethodKind.DelegateInvoke, Instance: { } instance })
+				VisitDelegates (instance, method => AddEntry (method, state));
+			if (operation is IInvocationOperation called) {
+				foreach (var argument in called.Arguments) {
+					VisitDelegates (argument.Value, method => {
+						escaped.Add (method);
+						AddEntry (method, state);
+					});
+				}
+			}
+			ApplyWrites (operation, state, exceptions);
 		}
 
 		foreach (var block in graph.Blocks) {
@@ -126,21 +194,57 @@ public class FixedPointerEscapeAnalyzer : DiagnosticAnalyzer {
 			var pinned = block.BranchValue is { } branchValue && Evaluate (branchValue, state, observe: Observe);
 			if (pinned && block.FallThroughSuccessor?.Semantics == ControlFlowBranchSemantics.Return && block.BranchValue is { } value)
 				context.ReportDiagnostic (Diagnostic.Create (RBI0043, value.Syntax.GetLocation ()));
+			if (block.FallThroughSuccessor?.Semantics == ControlFlowBranchSemantics.Return && block.BranchValue is { } returned)
+				VisitDelegates (returned, method => escaped.Add (method));
 		}
 		foreach (var function in anonymous) {
 			var captured = nested [function.Key];
-			// Captured variables may change after delegate creation or escape to a caller.
-			captured.Locals.UnionWith (delegateCalls.Locals);
-			captured.Locals.UnionWith (flow.Inputs [graph.Blocks.Length - 1].Locals);
+			// Escaping delegates may observe writes made after their creation.
+			if (escaped.Contains (function.Key))
+				captured.Locals.UnionWith (flow.Inputs [graph.Blocks.Length - 1].Locals);
 			AnalyzeGraph (function.Value, context, captured);
 		}
 		foreach (var localFunction in graph.LocalFunctions) {
 			nested.TryGetValue (localFunction, out var captured);
-			if (captured is not null && delegates.Contains (localFunction)) {
-				captured.Locals.UnionWith (delegateCalls.Locals);
+			if (captured is not null && escaped.Contains (localFunction))
 				captured.Locals.UnionWith (flow.Inputs [graph.Blocks.Length - 1].Locals);
-			}
 			AnalyzeGraph (graph.GetLocalFunctionControlFlowGraph (localFunction, context.CancellationToken), context, captured);
+		}
+	}
+
+	static void ApplyLocalWrites (ControlFlowGraph graph, IOperation operation, State state, State? exceptions, HashSet<IMethodSymbol> active, CancellationToken cancellationToken)
+	{
+		if (operation is not IInvocationOperation { TargetMethod.MethodKind: MethodKind.LocalFunction } invocation)
+			return;
+		var method = invocation.TargetMethod.OriginalDefinition;
+		if (!active.Add (method))
+			return;
+		try {
+			for (var owner = graph; owner is not null; owner = owner.Parent) {
+				if (!owner.LocalFunctions.Contains (method, SymbolEqualityComparer.Default))
+					continue;
+				var nested = owner.GetLocalFunctionControlFlowGraph (method, cancellationToken);
+				var input = Copy (state);
+				input.Captures.Clear ();
+				var flow = ComputeFlow (nested, nested.Root, input, cancellationToken,
+					(child, current, thrown) => ApplyLocalWrites (nested, child, current, thrown, active, cancellationToken));
+				if (exceptions is not null) {
+					foreach (var thrown in flow.Exceptions)
+						exceptions.Locals.UnionWith (thrown.Locals.Where (symbol => !SymbolEqualityComparer.Default.Equals (symbol.ContainingSymbol, method)));
+				}
+				var output = flow.Inputs [nested.Blocks.Length - 1];
+				foreach (var symbol in input.Locals.Concat (output.Locals).Distinct (SymbolEqualityComparer.Default)) {
+					if (SymbolEqualityComparer.Default.Equals (symbol.ContainingSymbol, method))
+						continue;
+					if (output.Locals.Contains (symbol))
+						state.Locals.Add (symbol);
+					else
+						state.Locals.Remove (symbol);
+				}
+				break;
+			}
+		} finally {
+			active.Remove (method);
 		}
 	}
 
@@ -157,7 +261,7 @@ public class FixedPointerEscapeAnalyzer : DiagnosticAnalyzer {
 		}
 	}
 
-	static Flow ComputeFlow (ControlFlowGraph graph, ControlFlowRegion scope, State entry, CancellationToken cancellationToken)
+	static Flow ComputeFlow (ControlFlowGraph graph, ControlFlowRegion scope, State entry, CancellationToken cancellationToken, Action<IOperation, State, State?>? observe = null)
 	{
 		var flow = new Flow (graph.Blocks.Length);
 		bool changed;
@@ -166,13 +270,13 @@ public class FixedPointerEscapeAnalyzer : DiagnosticAnalyzer {
 			for (var i = scope.FirstBlockOrdinal; i <= scope.LastBlockOrdinal; i++) {
 				cancellationToken.ThrowIfCancellationRequested ();
 				var block = graph.Blocks [i];
-				var state = GetInput (graph, block, flow, scope, entry, cancellationToken);
+				var state = GetInput (graph, block, flow, scope, entry, cancellationToken, observe);
 				flow.Inputs [i] = Copy (state);
 				var exceptions = new State ();
 				foreach (var operation in block.Operations)
-					Evaluate (operation, state, exceptions);
+					Evaluate (operation, state, exceptions, observe);
 				if (block.BranchValue is { } value)
-					Evaluate (value, state, exceptions);
+					Evaluate (value, state, exceptions, observe);
 				if (block.FallThroughSuccessor?.Semantics is ControlFlowBranchSemantics.Throw or ControlFlowBranchSemantics.Rethrow)
 					exceptions.UnionWith (state);
 				if (!state.Equals (flow.Outputs [i]) || !exceptions.Equals (flow.Exceptions [i])) {
@@ -195,7 +299,7 @@ public class FixedPointerEscapeAnalyzer : DiagnosticAnalyzer {
 	static bool Contains (ControlFlowRegion region, int ordinal)
 		=> ordinal >= region.FirstBlockOrdinal && ordinal <= region.LastBlockOrdinal;
 
-	static State GetInput (ControlFlowGraph graph, BasicBlock block, Flow flow, ControlFlowRegion scope, State entry, CancellationToken cancellationToken)
+	static State GetInput (ControlFlowGraph graph, BasicBlock block, Flow flow, ControlFlowRegion scope, State entry, CancellationToken cancellationToken, Action<IOperation, State, State?>? observe)
 	{
 		var state = new State ();
 		if (block.Ordinal == scope.FirstBlockOrdinal)
@@ -205,7 +309,7 @@ public class FixedPointerEscapeAnalyzer : DiagnosticAnalyzer {
 				continue;
 			var incoming = Copy (flow.Outputs [predecessor.Source.Ordinal]);
 			foreach (var finalizer in predecessor.FinallyRegions)
-				incoming = RunFinally (graph, finalizer, incoming, cancellationToken);
+				incoming = RunFinally (graph, finalizer, incoming, cancellationToken, observe);
 			state.UnionWith (incoming);
 		}
 
@@ -221,7 +325,7 @@ public class FixedPointerEscapeAnalyzer : DiagnosticAnalyzer {
 				var incoming = Copy (flow.Exceptions [i]);
 				for (var exited = graph.Blocks [i].EnclosingRegion; exited is not null && exited != protectedRegion; exited = exited.EnclosingRegion) {
 					if (exited.Kind == ControlFlowRegionKind.Try && exited.EnclosingRegion is { Kind: ControlFlowRegionKind.TryAndFinally } tryFinally)
-						incoming = RunFinally (graph, tryFinally.NestedRegions.Last (), incoming, cancellationToken);
+						incoming = RunFinally (graph, tryFinally.NestedRegions.Last (), incoming, cancellationToken, observe);
 				}
 				state.UnionWith (incoming);
 			}
@@ -234,7 +338,7 @@ public class FixedPointerEscapeAnalyzer : DiagnosticAnalyzer {
 						foreach (var finalizer in branch.FinallyRegions) {
 							if (finalizer == region)
 								break;
-							incoming = RunFinally (graph, finalizer, incoming, cancellationToken);
+							incoming = RunFinally (graph, finalizer, incoming, cancellationToken, observe);
 						}
 						state.UnionWith (incoming);
 					}
@@ -244,9 +348,9 @@ public class FixedPointerEscapeAnalyzer : DiagnosticAnalyzer {
 		return state;
 	}
 
-	static State RunFinally (ControlFlowGraph graph, ControlFlowRegion region, State input, CancellationToken cancellationToken)
+	static State RunFinally (ControlFlowGraph graph, ControlFlowRegion region, State input, CancellationToken cancellationToken, Action<IOperation, State, State?>? observe)
 	{
-		var flow = ComputeFlow (graph, region, input, cancellationToken);
+		var flow = ComputeFlow (graph, region, input, cancellationToken, observe);
 		var output = new State ();
 		for (var i = region.FirstBlockOrdinal; i <= region.LastBlockOrdinal; i++) {
 			var block = graph.Blocks [i];
@@ -268,22 +372,22 @@ public class FixedPointerEscapeAnalyzer : DiagnosticAnalyzer {
 			or IBinaryOperation { IsChecked: true } or IBinaryOperation { OperatorMethod: not null }
 			or IBinaryOperation { OperatorKind: BinaryOperatorKind.Divide or BinaryOperatorKind.Remainder };
 
-	static bool Evaluate (IOperation operation, State state, State? exceptions = null, Action<IOperation, State>? observe = null)
+	static bool Evaluate (IOperation operation, State state, State? exceptions = null, Action<IOperation, State, State?>? observe = null)
 	{
 		var pinned = EvaluateCore (operation, state, exceptions, observe);
 		if (exceptions is not null && CanThrow (operation))
 			exceptions.UnionWith (state);
-		observe?.Invoke (operation, state);
+		observe?.Invoke (operation, state, exceptions);
 		return pinned;
 	}
 
-	static bool EvaluateCore (IOperation operation, State state, State? exceptions, Action<IOperation, State>? observe)
+	static bool EvaluateCore (IOperation operation, State state, State? exceptions, Action<IOperation, State, State?>? observe)
 	{
 		switch (operation) {
 		case ILocalReferenceOperation local:
-			return local.Local.IsFixed || state.Locals.Contains (local.Local);
+			return local.Local.IsFixed || state.Storage (local.Local).Any (state.Locals.Contains);
 		case IParameterReferenceOperation parameter:
-			return state.Locals.Contains (parameter.Parameter);
+			return state.Storage (parameter.Parameter).Any (state.Locals.Contains);
 		case IFlowCaptureReferenceOperation capture:
 			return state.Captures.Contains (capture.Id);
 		case IFlowCaptureOperation capture:
@@ -296,8 +400,30 @@ public class FixedPointerEscapeAnalyzer : DiagnosticAnalyzer {
 		case ISimpleAssignmentOperation assignment:
 			Evaluate (assignment.Target, state, exceptions, observe);
 			var assigned = Evaluate (assignment.Value, state, exceptions, observe);
-			state.Assign (assignment.Target, assigned);
+			if (assignment.IsRef)
+				state.Bind (assignment.Target, assignment.Value);
+			else
+				state.Assign (assignment.Target, assigned);
 			return assigned;
+		case IDeconstructionAssignmentOperation assignment:
+			var assignments = new List<(IOperation Target, bool Pinned)> ();
+			ReadElements (assignment.Target, assignment.Value);
+			foreach (var element in assignments)
+				state.Assign (element.Target, element.Pinned);
+			return assignments.Any (element => element.Pinned);
+
+			void ReadElements (IOperation target, IOperation value)
+			{
+				var elements = value;
+				while (elements is IConversionOperation conversion)
+					elements = conversion.Operand;
+				if (target is ITupleOperation targets && elements is ITupleOperation values) {
+					for (var i = 0; i < targets.Elements.Length; i++)
+						ReadElements (targets.Elements [i], values.Elements [i]);
+				} else {
+					assignments.Add ((target, Evaluate (value, state, exceptions, observe)));
+				}
+			}
 		case ICompoundAssignmentOperation assignment:
 			var compound = Evaluate (assignment.Target, state, exceptions, observe) | Evaluate (assignment.Value, state, exceptions, observe);
 			state.Assign (assignment.Target, compound);
@@ -307,7 +433,8 @@ public class FixedPointerEscapeAnalyzer : DiagnosticAnalyzer {
 		case IConversionOperation conversion:
 			return Evaluate (conversion.Operand, state, exceptions, observe);
 		case IUnaryOperation unary:
-			return Evaluate (unary.Operand, state, exceptions, observe) && unary.OperatorKind == UnaryOperatorKind.BitwiseNegation;
+			return Evaluate (unary.Operand, state, exceptions, observe)
+				&& unary.OperatorKind is UnaryOperatorKind.BitwiseNegation or UnaryOperatorKind.Plus or UnaryOperatorKind.Minus;
 		case IBinaryOperation binary:
 			var left = Evaluate (binary.LeftOperand, state, exceptions, observe);
 			var right = Evaluate (binary.RightOperand, state, exceptions, observe);
@@ -347,10 +474,12 @@ public class FixedPointerEscapeAnalyzer : DiagnosticAnalyzer {
 	{
 		while (operation is IConversionOperation conversion)
 			operation = conversion.Operand;
-		return operation.Type is IPointerTypeSymbol;
+		return operation is ILocalReferenceOperation { Local.IsFixed: true }
+			|| operation is IBinaryOperation { Type: IPointerTypeSymbol } binary
+			&& (IsConvertedPointer (binary.LeftOperand) || IsConvertedPointer (binary.RightOperand));
 	}
 
-	static bool IsPinnedAddress (IOperation operation, State state, State? exceptions, Action<IOperation, State>? observe)
+	static bool IsPinnedAddress (IOperation operation, State state, State? exceptions, Action<IOperation, State, State?>? observe)
 	{
 		if (operation is IFieldReferenceOperation field && field.Instance is { } instance)
 			return IsPinnedAddress (instance, state, exceptions, observe);

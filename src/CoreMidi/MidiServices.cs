@@ -907,6 +907,9 @@ namespace CoreMidi {
 		protected virtual void Dispose (bool disposing)
 		{
 #if !XAMCORE_5_0
+			// A delegating constructor can throw before field initializers run.
+			if (bytesLock is null)
+				return;
 			lock (bytesLock) {
 				disposed = true;
 				if (pinnedBytes.IsAllocated)

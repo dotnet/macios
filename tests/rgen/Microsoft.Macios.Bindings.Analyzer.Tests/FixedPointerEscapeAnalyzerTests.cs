@@ -70,6 +70,16 @@ public class FixedPointerEscapeAnalyzerTests {
 	[InlineData ("nuint", "fixed (byte* p = bytes) return (nuint) p | 3;")]
 	[InlineData ("nuint", "fixed (byte* p = bytes) return ((nuint) p ^ 3) >> 1;")]
 	[InlineData ("nuint", "fixed (byte* p = bytes) return ~((nuint) p << 1);")]
+	[InlineData ("byte*", "fixed (byte* p = bytes) return (byte*) (+(nint) p);")]
+	[InlineData ("nint", "fixed (byte* p = bytes) return -(nint) p;")]
+	[InlineData ("byte*", "byte* origin = null; fixed (byte* p = bytes) return (byte*) ((nint) p - (nint) origin);")]
+	[InlineData ("IntPtr", "IntPtr alias = IntPtr.Zero; ref IntPtr r = ref alias; fixed (byte* p = bytes) alias = (IntPtr) p; return r;")]
+	[InlineData ("IntPtr", "IntPtr alias = IntPtr.Zero; ref IntPtr r = ref alias; fixed (byte* p = bytes) r = (IntPtr) p; return alias;")]
+	[InlineData ("IntPtr", "IntPtr alias = IntPtr.Zero; fixed (byte* p = bytes) (alias, _) = ((IntPtr) p, 0); return alias;")]
+	[InlineData ("IntPtr", "IntPtr first = IntPtr.Zero, second; fixed (byte* p = bytes) second = (IntPtr) p; (first, second) = (second, first); return first;")]
+	[InlineData ("IntPtr", "IntPtr alias = IntPtr.Zero; void Set () { fixed (byte* p = bytes) alias = (IntPtr) p; } Set (); return alias;")]
+	[InlineData ("IntPtr", "IntPtr alias = IntPtr.Zero; void Set () { fixed (byte* p = bytes) alias = (IntPtr) p; } void Forward () { Set (); } Forward (); return alias;")]
+	[InlineData ("IntPtr", "IntPtr alias = IntPtr.Zero; void Set () { fixed (byte* p = bytes) alias = (IntPtr) p; throw new Exception (); } try { Set (); } catch { return alias; } return IntPtr.Zero;")]
 	public async Task ReturningFixedPointer (string returnType, string body)
 	{
 		var compilation = CreateCompilation ($"using System; unsafe class Test {{ byte[] bytes = new byte[4]; static IntPtr Native (IntPtr value) => throw new Exception (); {returnType} Method (IntPtr parameter = default) {{ {body} }} }}");
@@ -108,6 +118,14 @@ public class FixedPointerEscapeAnalyzerTests {
 	[InlineData ("IntPtr", "IntPtr alias; fixed (byte* p = bytes) alias = (IntPtr) p; alias = IntPtr.Zero; Func<IntPtr> f = () => alias; return f ();")]
 	[InlineData ("IntPtr", "IntPtr alias; fixed (byte* p = bytes) alias = (IntPtr) p; Func<IntPtr> f = () => alias; alias = IntPtr.Zero; return f ();")]
 	[InlineData ("bool", "fixed (byte* p = bytes) return ((nuint) p & 3) == 0;")]
+	[InlineData ("IntPtr", "IntPtr alias = IntPtr.Zero; Func<IntPtr> f = () => alias; var result = f (); fixed (byte* p = bytes) alias = (IntPtr) p; return result;")]
+	[InlineData ("IntPtr", "IntPtr alias = IntPtr.Zero; IntPtr Local () => alias; Func<IntPtr> f = Local; var result = f (); fixed (byte* p = bytes) alias = (IntPtr) p; return result;")]
+	[InlineData ("IntPtr", "IntPtr alias = IntPtr.Zero; Func<IntPtr> f = () => alias; var result = f (); fixed (byte* p = bytes) alias = (IntPtr) p; Func<IntPtr> other = () => IntPtr.Zero; other (); return result;")]
+	[InlineData ("IntPtr", "IntPtr alias; fixed (byte* p = bytes) alias = (IntPtr) p; ref IntPtr r = ref alias; r = IntPtr.Zero; return alias;")]
+	[InlineData ("IntPtr", "IntPtr alias; fixed (byte* p = bytes) alias = (IntPtr) p; ref IntPtr r = ref alias; alias = IntPtr.Zero; return r;")]
+	[InlineData ("IntPtr", "IntPtr alias; fixed (byte* p = bytes) alias = (IntPtr) p; (alias, _) = (IntPtr.Zero, 0); return alias;")]
+	[InlineData ("IntPtr", "IntPtr first = IntPtr.Zero, second; fixed (byte* p = bytes) second = (IntPtr) p; (first, second) = (second, first); return second;")]
+	[InlineData ("IntPtr", "IntPtr alias; fixed (byte* p = bytes) alias = (IntPtr) p; void Clear () { alias = IntPtr.Zero; } Clear (); return alias;")]
 	public async Task NoEscape (string returnType, string body)
 	{
 		var compilation = CreateCompilation ($"using System; unsafe class Test {{ byte[] bytes = new byte[4]; static IntPtr Native (byte* p) => IntPtr.Zero; static IntPtr Native (IntPtr value) => throw new Exception (); {returnType} Method (IntPtr parameter = default) {{ {body} }} }}");
@@ -127,6 +145,9 @@ public class FixedPointerEscapeAnalyzerTests {
 	[InlineData ("IntPtr Method () { IntPtr alias; fixed (byte* p = bytes) alias = (IntPtr) p; Func<IntPtr> f = () => alias; return f (); }")]
 	[InlineData ("IntPtr Method () { IntPtr alias = IntPtr.Zero; Func<IntPtr> f = () => alias; fixed (byte* p = bytes) alias = (IntPtr) p; return f (); }")]
 	[InlineData ("IntPtr Method () { IntPtr alias = IntPtr.Zero; IntPtr Local () => alias; Func<IntPtr> f = Local; fixed (byte* p = bytes) alias = (IntPtr) p; return f (); }")]
+	[InlineData ("Func<IntPtr> Method () { IntPtr alias = IntPtr.Zero; Func<IntPtr> f = () => alias; fixed (byte* p = bytes) alias = (IntPtr) p; return f; }")]
+	[InlineData ("IntPtr Method () { IntPtr alias = IntPtr.Zero; Func<IntPtr> f = () => alias; var copy = f; fixed (byte* p = bytes) alias = (IntPtr) p; return copy (); }")]
+	[InlineData ("IntPtr Method () { IntPtr alias; fixed (byte* p = bytes) alias = (IntPtr) p; IntPtr Local () { var result = alias; alias = IntPtr.Zero; return result; } return Local (); }")]
 	public async Task AccessorsAndNestedFunctions (string member)
 	{
 		var compilation = CreateCompilation ($"using System; unsafe class Test {{ byte[] bytes = new byte[4]; {member} }}");

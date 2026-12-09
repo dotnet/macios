@@ -75,6 +75,14 @@ namespace MonoTouchFixtures.CoreMidi {
 			GC.Collect ();
 			Assert.That (bytes.IsAlive, Is.False, "Array unpinned by finalizer");
 		}
+
+		[Test]
+		public void PacketFailedConstruction ()
+		{
+			Assert.Throws<NullReferenceException> (() => new MidiPacket (0, (byte []) null), "Null array");
+			GC.Collect ();
+			GC.WaitForPendingFinalizers ();
+		}
 #pragma warning restore CS0618
 #endif
 

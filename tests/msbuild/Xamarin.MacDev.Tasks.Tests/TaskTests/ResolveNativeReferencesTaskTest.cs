@@ -148,6 +148,72 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Assert.That (task.NativeFrameworks?.Select (v => v.ItemSpec), Is.EqualTo (new [] { Path.Combine (tmpdir, "obj", name + ".zip", name, "XTest") }), "Resolved framework");
 		}
 
+		[Test]
+		public void CompressedBindingResourcePackageVersionChange ()
+		{
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var plist = Path.Combine (TestContext.CurrentContext.TestDirectory, "Resources", "xcf-xcode12.2.plist");
+			const string framework = "Universal.xcframework/ios-arm64_x86_64-simulator/Universal.framework";
+			var oldDate = new DateTimeOffset (2020, 1, 1, 0, 0, 0, TimeSpan.Zero);
+			var newDate = oldDate.AddDays (1);
+			var oldBinding = CreatePackage ("1.0", oldDate, "old binary", false);
+			var newBinding = CreatePackage ("2.0", newDate, "longer new binary", true);
+
+			Resolve (oldBinding, "old binary");
+			var binary = Resolve (newBinding, "longer new binary");
+			var header = Path.Combine (Path.GetDirectoryName (binary)!, "Removed.h");
+			Assert.That (File.Exists (header), Is.True, "New version's header");
+			binary = Resolve (oldBinding, "old binary");
+			Assert.That (File.Exists (Path.Combine (Path.GetDirectoryName (binary)!, "Removed.h")), Is.False, "Removed header is not left behind");
+			Assert.That (File.GetLastWriteTimeUtc (binary), Is.GreaterThan (newDate.UtcDateTime), "Extraction time is visible to downstream build steps");
+
+			var previousExtractionTime = newDate.AddDays (1).UtcDateTime;
+			File.SetLastWriteTimeUtc (binary, previousExtractionTime);
+			binary = Resolve (oldBinding, "old binary");
+			Assert.That (File.GetLastWriteTimeUtc (binary), Is.EqualTo (previousExtractionTime), "Unchanged package is not re-extracted");
+
+			string CreatePackage (string version, DateTimeOffset date, string contents, bool includeHeader)
+			{
+				var package = Directory.CreateDirectory (Path.Combine (tmpdir, version)).FullName;
+				var archive = Path.Combine (package, "Binding.resources.zip");
+				using (var zip = ZipFile.Open (archive, ZipArchiveMode.Create)) {
+					AddEntry ("manifest", "<BindingAssembly><NativeReference Name=\"Universal.xcframework\" /></BindingAssembly>");
+					AddEntry ("Universal.xcframework/Info.plist", File.ReadAllText (plist));
+					zip.CreateEntry (framework + "/");
+					AddEntry (framework + "/Universal", contents);
+					if (includeHeader)
+						AddEntry (framework + "/Removed.h", "new version only");
+
+					void AddEntry (string path, string text)
+					{
+						var entry = zip.CreateEntry (path);
+						entry.LastWriteTime = date;
+						using var writer = new StreamWriter (entry.Open ());
+						writer.Write (text);
+					}
+				}
+				File.SetLastWriteTimeUtc (archive, date.UtcDateTime);
+				return Path.Combine (package, "Binding.dll");
+			}
+
+			string Resolve (string binding, string expected)
+			{
+				var task = CreateTask<ResolveNativeReferences> ();
+				task.Architectures = "arm64";
+				task.FrameworksDirectory = "Frameworks";
+				task.IntermediateOutputPath = Path.Combine (tmpdir, "obj");
+				task.References = [new TaskItem (binding)];
+				task.SdkIsSimulator = true;
+				task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
+
+				ExecuteTask (task);
+
+				var path = task.NativeFrameworks?.Single ().ItemSpec ?? throw new InvalidOperationException ("No native framework was resolved.");
+				Assert.That (File.ReadAllText (path), Is.EqualTo (expected), binding);
+				return path;
+			}
+		}
+
 		[TestCase (".framework", false)]
 		[TestCase (".Framework", true)]
 		[TestCase (".FRAMEWORK", true)]

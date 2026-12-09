@@ -100,16 +100,40 @@ namespace Xamarin.MacDev {
 		/// <param name="cancellationToken">The cancellation token (if any)</param>
 		/// <param name="decompressedResource">The location on disk to the extracted resource</param>
 		/// <returns>True if successfully decompressed, false otherwise.</returns>
-		public static bool TryDecompress (XamarinTask task, string zip, string resource, string decompressionDir, List<string> createdFiles, CancellationToken? cancellationToken, [NotNullWhen (true)] out string? decompressedResource)
+		public static bool TryDecompress (XamarinTask task, string zip, string resource, string decompressionDir, List<string> createdFiles, CancellationToken? cancellationToken, [NotNullWhen (true)] out string? decompressedResource, bool forNativeReference = false)
 		{
 			var log = task.Log;
 
+			if (forNativeReference)
+				resource = CanonicalizeZipEntryPath (resource).Replace (zipDirectorySeparator, Path.DirectorySeparatorChar);
 			decompressedResource = Path.Combine (decompressionDir, resource);
 
 			var stampFile = decompressedResource.TrimEnd ('\\', '/') + ".stamp";
 
-			if (FileCopier.IsUptodate (task, zip, stampFile, check_stamp: false))
+			var archiveIdentity = "";
+			if (forNativeReference) {
+				// The resource name can come from the archive. Only replace files in the extraction directory.
+				if (!PathUtils.IsPathContained (decompressionDir, decompressedResource) || !PathUtils.IsPathContained (decompressionDir, stampFile)) {
+					log.LogError (MSBStrings.E7204, resource, zip, decompressionDir);
+					return false;
+				}
+
+				// NuGet preserves package timestamps, so a different archive can be older than the stamp.
+				var archive = new FileInfo (zip);
+				archiveIdentity = FormattableString.Invariant ($"{archive.Length}\n{archive.LastWriteTimeUtc.Ticks}\n{archive.FullName}");
+				if (File.Exists (stampFile)) {
+					if (File.ReadAllText (stampFile) == archiveIdentity && (File.Exists (decompressedResource) || Directory.Exists (decompressedResource)))
+						return true;
+					File.Delete (stampFile);
+				}
+
+				if (Directory.Exists (decompressedResource))
+					Directory.Delete (decompressedResource, recursive: true);
+				else if (File.Exists (decompressedResource))
+					File.Delete (decompressedResource);
+			} else if (FileCopier.IsUptodate (task, zip, stampFile, check_stamp: false)) {
 				return true;
+			}
 
 			// We use 'unzip' to extract on !Windows, and System.IO.Compression to extract on Windows.
 			// This is because System.IO.Compression doesn't handle symlinks correctly, so we can only use
@@ -124,12 +148,12 @@ namespace Xamarin.MacDev {
 			} else if (!string.IsNullOrEmpty (Environment.GetEnvironmentVariable ("XAMARIN_USE_SYSTEM_IO_COMPRESSION"))) {
 				rv = TryDecompressUsingSystemIOCompression (task, zip, resource, decompressionDir, cancellationToken);
 			} else {
-				rv = TryDecompressUsingUnzip (task, zip, resource, decompressionDir, cancellationToken);
+				rv = TryDecompressUsingUnzip (task, zip, resource, decompressionDir, cancellationToken, forNativeReference);
 			}
 
 			if (rv) {
 				Directory.CreateDirectory (Path.GetDirectoryName (stampFile)!);
-				using var touched = new FileStream (stampFile, FileMode.Create, FileAccess.Write);
+				File.WriteAllText (stampFile, archiveIdentity);
 				createdFiles.Add (stampFile);
 			}
 
@@ -147,12 +171,14 @@ namespace Xamarin.MacDev {
 		// The dir separator character in zip files is always "/", even on Windows
 		const char zipDirectorySeparator = '/';
 
-		static bool TryDecompressUsingUnzip (XamarinTask task, string zip, string resource, string decompressionDir, CancellationToken? cancellationToken)
+		static bool TryDecompressUsingUnzip (XamarinTask task, string zip, string resource, string decompressionDir, CancellationToken? cancellationToken, bool forNativeReference)
 		{
 			var log = task.Log;
 			Directory.CreateDirectory (decompressionDir);
 			var args = new List<string> {
-				"-u", "-o",
+				// Keep the extraction time for native references so downstream targets notice older packages too.
+				forNativeReference ? "-DD" : "-u",
+				"-o",
 				"-d", decompressionDir,
 				zip,
 			};
@@ -231,8 +257,8 @@ namespace Xamarin.MacDev {
 				targetPath = Path.GetFullPath (targetPath);
 
 				// validate that the unzipped file is inside the target directory
-				var decompressionDirectoryPath = decompressionDir.Trim (Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
-				if (!targetPath.StartsWith (decompressionDirectoryPath)) {
+				var decompressionDirectoryPath = decompressionDir.TrimEnd (Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+				if (!targetPath.StartsWith (decompressionDirectoryPath, StringComparison.Ordinal)) {
 					log.LogWarning (7144, null, MSBStrings.W7144 /* Did not extract {0} because it would write outside the target directory. */, entryPath);
 					continue;
 				}

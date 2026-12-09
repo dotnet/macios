@@ -75,7 +75,7 @@ namespace MapKit {
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum MKDistanceFormatterUnitStyle : ulong {
-		/// <summary>The units are abbreviated or spelled out depending on the locale.</summary>
+		/// <summary>Whether the units are abbreviated depends on the units, the locale and the user interface language.</summary>
 		Default = 0,
 		/// <summary>The units are abbreviated, for example "km".</summary>
 		Abbreviated,

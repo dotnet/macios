@@ -443,16 +443,22 @@ namespace Xamarin.MacDev.Tasks {
 				entry.Delete ();
 		}
 
-		[TestCase ("true")]
-		[TestCase ("false")]
-		public void PackageFileWrites (string compress)
+		[TestCase ("true", false)]
+		[TestCase ("false", false)]
+		[TestCase ("true", true)]
+		[TestCase ("false", true)]
+		public void PackageFileWrites (string compress, bool xcframework)
 		{
 			var tmpdir = Cache.CreateTemporaryDirectory ();
-			var native = Path.Combine (tmpdir, "libTest.dylib");
-			File.WriteAllText (native, "native binary");
-			var symbols = native + ".dSYM";
+			var native = Path.Combine (tmpdir, xcframework ? "Test.xcframework" : "libTest.dylib");
+			var nativeBinary = xcframework ? Path.Combine (native, "ios-arm64", "Test.framework", "Test") : native;
+			if (xcframework)
+				Directory.CreateDirectory (Path.Combine (native, "ios-arm64", "Test.framework"));
+			File.WriteAllText (nativeBinary, "native binary");
+			var symbols = xcframework ? Path.Combine (native, "ios-arm64", "dSYMs", "Test.framework.dSYM", "Contents", "Resources", "DWARF") : native + ".dSYM";
 			Directory.CreateDirectory (symbols);
-			File.WriteAllText (Path.Combine (symbols, "symbols"), "vendor debug symbols");
+			var symbol = Path.Combine (symbols, "symbols");
+			File.WriteAllText (symbol, "vendor debug symbols");
 			var resources = Path.Combine (tmpdir, "output", "Binding.resources");
 			var writesPath = Path.Combine (tmpdir, "file-writes.txt");
 			var root = ProjectRootElement.Create (Engine.ProjectCollection);
@@ -465,7 +471,7 @@ namespace Xamarin.MacDev.Tasks {
 			properties.AddProperty ("NoBindingEmbedding", "true");
 			properties.AddProperty ("CompressBindingResourcePackage", compress);
 			root.AddItem ("NativeReference", native);
-			root.AddItem ("_FileNativeReference", native);
+			root.AddItem (xcframework ? "_FrameworkNativeReference" : "_FileNativeReference", nativeBinary);
 			root.AddTarget ("_ExpandNativeReferences");
 			var verify = root.AddTarget ("VerifyPackage");
 			verify.DependsOnTargets = "_CreateBindingResourcePackage";
@@ -482,6 +488,17 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (File.GetLastWriteTimeUtc (resources + ".stamp"), Is.EqualTo (stamp), "Package target is up to date");
 			var expectedWrites = compress == "true" ? new [] { resources + ".zip" } : Directory.GetFiles (resources, "*", SearchOption.AllDirectories);
 			Assert.That (File.ReadAllLines (writesPath), Is.SupersetOf (expectedWrites), "Unchanged package FileWrites");
+
+			File.WriteAllText (symbol, "updated vendor debug symbols");
+			File.SetLastWriteTimeUtc (symbol, stamp.AddSeconds (2));
+			Assert.That (project.Build ("VerifyPackage", new [] { logger }), Is.True, "Changed vendor symbols");
+			var packagedDirectory = resources;
+			if (compress == "true") {
+				packagedDirectory = Path.Combine (tmpdir, "extracted");
+				Extract (resources + ".zip", packagedDirectory);
+			}
+			var packagedSymbol = Path.Combine (packagedDirectory, Path.GetRelativePath (tmpdir, symbol));
+			Assert.That (File.ReadAllText (packagedSymbol), Is.EqualTo ("updated vendor debug symbols"), "Repackaged vendor symbols");
 		}
 
 		void AssertResourceDirectory (string directory, bool symlinks)

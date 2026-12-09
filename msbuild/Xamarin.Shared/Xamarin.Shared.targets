@@ -187,6 +187,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<Target Name="_CollectBindingResourceDebugSymbols">
 		<ItemGroup>
 			<_BindingResourceDebugSymbols Include="%(NativeReference.Identity).dSYM/**/*" Condition="'@(NativeReference)' != ''" />
+			<_BindingResourceDebugSymbols Include="%(NativeReference.Identity)/**/*.dSYM/**/*" Condition="'@(NativeReference)' != ''" />
 		</ItemGroup>
 	</Target>
 

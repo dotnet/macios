@@ -672,7 +672,10 @@ namespace Xamarin.Tests {
 			// For a dylib at /path/to/libfoo.dylib, the dSYMSourcePath should be /path/to/libfoo.dylib.dSYM
 			var dSYMSourcePath = dylibItem.GetMetadata ("dSYMSourcePath");
 			var itemSourcePath = dylibItem.GetMetadata ("ItemSourcePath");
-			Assert.That (dSYMSourcePath, Is.EqualTo (itemSourcePath + ".dSYM"), "dSYMSourcePath for dylib");
+			var originalDylib = GetItems (result.BinLogPath, "_DynamicLibraryToReidentify").Single (i => Path.GetFileName (i.ItemSpec) == "libframework.dylib");
+			Assert.That (dSYMSourcePath, Is.EqualTo (originalDylib.ItemSpec + ".dSYM"), "Original dSYMSourcePath for dylib");
+			Assert.That (itemSourcePath, Is.EqualTo (originalDylib.GetMetadata ("ReidentifiedPath")), "Reidentified dylib source");
+			Assert.That (dSYMSourcePath, Is.Not.EqualTo (itemSourcePath + ".dSYM"), "Symbol source survives reidentification");
 
 			// Debug builds don't generate dSYMs, verify none exist
 			var appContainerDir = Path.GetDirectoryName (appPath)!;

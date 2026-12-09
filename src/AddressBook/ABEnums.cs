@@ -209,7 +209,7 @@ namespace AddressBook {
 		///           multi-value property.
 		///         </summary>
 		Url,
-		/// <summary>To be added.</summary>
+		/// <summary>The social profiles multi-value property, where each value is a dictionary.</summary>
 		SocialProfile,
 	}
 

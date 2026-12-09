@@ -49139,7 +49139,6 @@ T:GameController.GCKeyboard
 T:GameController.GCKeyboardInput
 T:GameController.GCKeyboardValueChangedHandler
 T:GameController.GCKeyCode
-T:GameController.GCMicroGamepadSnapshotDataVersion
 T:GameController.GCMouse
 T:GameController.GCMouseInput
 T:GameController.GCMouseMoved

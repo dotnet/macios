@@ -21,6 +21,7 @@ namespace GameController {
 		Version2 = 0x0101,
 	}
 
+	/// <summary>Enumerates the versions of the micro gamepad snapshot data format.</summary>
 	[Native]
 	public enum GCMicroGamepadSnapshotDataVersion : long {
 		/// <summary>Indicates version 1.</summary>

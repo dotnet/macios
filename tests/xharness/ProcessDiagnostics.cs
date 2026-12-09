@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
@@ -184,6 +185,65 @@ namespace Xharness {
 				await Task.Delay (TimeSpan.FromSeconds (1));
 			}
 			log.WriteLine ($"No crash report for test app PID {pid} was found within 30 seconds.");
+		}
+
+		public static List<(int Pid, DateTime StartTime)> GetDescendants (int pid, ILog log)
+		{
+			var rv = new List<(int Pid, DateTime StartTime)> ();
+			try {
+				var children = new Dictionary<int, List<int>> ();
+				using var ps = new Process ();
+				ps.StartInfo.FileName = "/bin/ps";
+				ps.StartInfo.ArgumentList.Add ("-A");
+				ps.StartInfo.ArgumentList.Add ("-o");
+				ps.StartInfo.ArgumentList.Add ("pid=,ppid=");
+				ps.StartInfo.RedirectStandardOutput = true;
+				ps.Start ();
+				var output = ps.StandardOutput.ReadToEnd ();
+				ps.WaitForExit ();
+				foreach (var line in output.Split ('\n', StringSplitOptions.RemoveEmptyEntries)) {
+					var fields = line.Split (' ', StringSplitOptions.RemoveEmptyEntries);
+					if (fields.Length != 2 || !int.TryParse (fields [0], out var child) || !int.TryParse (fields [1], out var parent))
+						continue;
+					if (!children.TryGetValue (parent, out var list))
+						children [parent] = list = new List<int> ();
+					list.Add (child);
+				}
+
+				var pending = new Queue<int> ();
+				pending.Enqueue (pid);
+				while (pending.Count > 0) {
+					if (!children.TryGetValue (pending.Dequeue (), out var list))
+						continue;
+					foreach (var child in list) {
+						pending.Enqueue (child);
+						try {
+							using var process = Process.GetProcessById (child);
+							rv.Add ((child, process.StartTime.ToUniversalTime ()));
+						} catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or Win32Exception) {
+							// The process already exited.
+						}
+					}
+				}
+			} catch (Exception ex) when (ex is InvalidOperationException or Win32Exception) {
+				log.WriteLine ($"Could not list the child processes of PID {pid}: {ex.Message}");
+			}
+			return rv;
+		}
+
+		public static void KillProcesses (List<(int Pid, DateTime StartTime)> processes, ILog log)
+		{
+			foreach (var (pid, startTime) in processes) {
+				try {
+					using var process = Process.GetProcessById (pid);
+					if (process.StartTime.ToUniversalTime () != startTime)
+						continue;
+					log.WriteLine ($"Killing child process {pid} of the timed out test app.");
+					process.Kill ();
+				} catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or Win32Exception) {
+					// The process already exited.
+				}
+			}
 		}
 
 		static bool IsSameProcess (int pid, string path, DateTime startTime)

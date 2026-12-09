@@ -40,6 +40,16 @@ steps:
         echo "Writable: no"
       fi
     done
+
+    echo "ACES diagnostics"
+    echo "$ date -u"
+    date -u
+    echo "$ uptime"
+    uptime
+    echo "$ sudo ls -laRT /Users/cloudtest/.dotnet"
+    sudo ls -laRT /Users/cloudtest/.dotnet || true
+    echo "$ sudo grep -o 'Microsoft.NETCore.App.Runtime.osx-arm64/[0-9.]*' /Users/cloudtest/CloudTestWorker/CloudTest.Hosted.Worker.deps.json"
+    sudo grep -o 'Microsoft.NETCore.App.Runtime.osx-arm64/[0-9.]*' /Users/cloudtest/CloudTestWorker/CloudTest.Hosted.Worker.deps.json | head -1 || true
   displayName: 'Collect .NET profile diagnostics'
   workingDirectory: "$(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)"
   condition: failed()

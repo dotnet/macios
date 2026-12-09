@@ -180,9 +180,33 @@ namespace Xamarin.Tests {
 			AssertTargetExecuted (targets, "_CreateBindingResourcePackage", "Changed binding resources");
 			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName);
 
-			File.Move (synchronizedSource, Path.Combine (synchronizedDirectory, "Renamed.swift"));
-			DotNet.AssertBuild (proj, properties, target: "Rebuild");
+			var renamedSource = Path.Combine (synchronizedDirectory, "Renamed.swift");
+			File.Move (synchronizedSource, renamedSource);
+			rv = DotNet.AssertBuild (proj, properties);
+			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_BuildXcodeProjects", "Renamed synchronized source");
 			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName);
+
+			File.Delete (renamedSource);
+			rv = DotNet.AssertBuild (proj, properties);
+			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_BuildXcodeProjects", "Deleted synchronized source");
+			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName);
+
+			var appDir = Cache.CreateTemporaryDirectory ($"{TestName}App");
+			DotNet.AssertNew (appDir, "ios", name: "Consumer");
+			var appProject = Path.Combine (appDir, "Consumer.csproj");
+			var assembly = Path.Combine (testDir, "bin", "Debug", ApplePlatform.iOS.ToFramework (), $"{TestName}.dll");
+			File.WriteAllText (appProject, File.ReadAllText (appProject).Replace ("</Project>", $"""
+				<ItemGroup>
+				  <Reference Include="{TestName}">
+				    <HintPath>{assembly}</HintPath>
+				  </Reference>
+				</ItemGroup>
+				</Project>
+				"""));
+			var appProperties = GetDefaultProperties (runtimeIdentifiers: "iossimulator-arm64", includeRemoteProperties: true);
+			DotNet.AssertBuild (appProject, appProperties);
+			var appFramework = Path.Combine (appDir, "bin", "Debug", ApplePlatform.iOS.ToFramework (), "iossimulator-arm64", "Consumer.app", "Frameworks", $"{xcodeProjName}.framework", xcodeProjName);
+			Assert.That (appFramework, Does.Exist, "Consumer app includes the framework from the nested binding resource ZIP");
 
 			rv = DotNet.AssertBuild (proj, properties, target: "Clean");
 			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_CleanXcodeProjects", "Clean Xcode project");

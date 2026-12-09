@@ -16,6 +16,7 @@ This file contains MSBuild targets that support building Xcode framework project
   <PropertyGroup>
     <_XcodeProjectDefaultOutputPathRoot>$(IntermediateOutputPath)xcode/</_XcodeProjectDefaultOutputPathRoot>
     <_BuildXcodeProjectsStamp>$(_MaciOSStampDirectory)_BuildXcodeProjects.stamp</_BuildXcodeProjectsStamp>
+    <_XcodeProjectInputFileList>$(_XcodeProjectDefaultOutputPathRoot)inputs.items</_XcodeProjectInputFileList>
   </PropertyGroup>
 
   <ItemDefinitionGroup>
@@ -44,6 +45,16 @@ This file contains MSBuild targets that support building Xcode framework project
                     or '%(Extension)' == '.pbxproj'
                     or '%(Extension)' == '.xcworkspace' " />
       <_XcbInputs Include="$(MSBuildProjectFullPath)" />
+    </ItemGroup>
+    <MakeDir Directories="$(_XcodeProjectDefaultOutputPathRoot)" />
+    <WriteLinesToFile
+        File="$(_XcodeProjectInputFileList)"
+        Lines="@(_XcbInputs)"
+        Overwrite="true"
+        WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <_XcbInputs Include="$(_XcodeProjectInputFileList)" />
+      <FileWrites Include="$(_XcodeProjectInputFileList)" />
     </ItemGroup>
   </Target>
 

@@ -6,24 +6,32 @@ using UniformTypeIdentifiers;
 
 namespace AVSystemRouting {
 
+	/// <summary>Enumerates how an app is launched for a system route.</summary>
 	[iOS (27, 0)]
 	[Native]
 	public enum AVSystemRouteLaunchMode : long {
+		/// <summary>The app is launched in the foreground.</summary>
 		Application,
+		/// <summary>The app is launched as a player.</summary>
 		Player,
 	}
 
+	/// <summary>Enumerates the reasons for a system route event.</summary>
 	[iOS (27, 0)]
 	[Native]
 	public enum AVSystemRouteEventReason : long {
+		/// <summary>The route was activated.</summary>
 		Activate,
+		/// <summary>The route was deactivated.</summary>
 		Deactivate,
 	}
 
+	/// <summary>Enumerates the error codes reported by the system routing framework.</summary>
 	[iOS (27, 0)]
 	[ErrorDomain ("AVSystemRoutingErrorDomain")]
 	[Native]
 	public enum AVSystemRoutingError : long {
+		/// <summary>The connection failed.</summary>
 		ConnectionFailed = -73985,
 	}
 

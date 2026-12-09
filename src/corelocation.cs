@@ -56,34 +56,51 @@ namespace CoreLocation {
 		Far,
 	}
 
+	/// <summary>Enumerates the error codes reported by the location push service.</summary>
 	[ErrorDomain ("CLLocationPushServiceErrorDomain")]
 	[iOS (15, 0), NoTV, NoMacCatalyst, NoMac]
 	[Native]
 	public enum CLLocationPushServiceError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 0,
+		/// <summary>The app doesn't have a location push service extension.</summary>
 		MissingPushExtension = 1,
+		/// <summary>The push server environment isn't specified.</summary>
 		MissingPushServerEnvironment = 2,
+		/// <summary>The app is missing a required entitlement.</summary>
 		MissingEntitlement = 3,
+		/// <summary>The platform doesn't support location push.</summary>
 		UnsupportedPlatform = 4,
 	}
 
+	/// <summary>Enumerates the states of a condition that is being monitored.</summary>
 	[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
 	[Native]
 	public enum CLMonitoringState : ulong {
+		/// <summary>The state of the condition isn't known.</summary>
 		Unknown,
+		/// <summary>The condition is satisfied.</summary>
 		Satisfied,
+		/// <summary>The condition isn't satisfied.</summary>
 		Unsatisfied,
+		/// <summary>The condition isn't being monitored.</summary>
 		[Mac (14, 2), iOS (17, 2), MacCatalyst (17, 2), NoTV]
 		Unmonitored,
 	}
 
+	/// <summary>Enumerates the configurations that optimize live location updates for an activity.</summary>
 	[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
 	[Native]
 	public enum CLLiveUpdateConfiguration : long {
+		/// <summary>The default configuration.</summary>
 		Default = 0,
+		/// <summary>Optimized for navigation in a car.</summary>
 		AutomotiveNavigation,
+		/// <summary>Optimized for navigation by other means than a car, such as by foot or on a bike.</summary>
 		OtherNavigation,
+		/// <summary>Optimized for fitness activities.</summary>
 		Fitness,
+		/// <summary>Optimized for flying.</summary>
 		Airborne,
 		/// <summary>Configures location updates for vehicular maritime navigation.</summary>
 		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
@@ -2074,11 +2091,15 @@ namespace CoreLocation {
 		bool AuthorizationRequestInProgress { get; }
 	}
 
+	/// <summary>Enumerates the location authorization an app needs for a service session.</summary>
 	[Native]
 	[TV (18, 0), Mac (26, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	public enum CLServiceSessionAuthorizationRequirement : long {
+		/// <summary>The session doesn't request authorization. It satisfies a service-session requirement if the app already has authorization.</summary>
 		None = 0,
+		/// <summary>The app needs authorization to use location when it's in use.</summary>
 		WhenInUse = 1,
+		/// <summary>The app needs authorization to always use location.</summary>
 		[NoTV, NoMac]
 		Always = 2,
 	}

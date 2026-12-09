@@ -154,11 +154,14 @@ namespace CoreLocation {
 		Maritime = 6,
 	}
 
+	/// <summary>Enumerates the accuracy of the location data the user authorized an app to receive.</summary>
 	[Native]
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	public enum CLAccuracyAuthorization : long {
+		/// <summary>The app can receive location data with full accuracy.</summary>
 		FullAccuracy,
+		/// <summary>The app can only receive location data with reduced accuracy.</summary>
 		ReducedAccuracy,
 	}
 

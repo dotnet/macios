@@ -55,6 +55,22 @@ if ($IsMacOS) {
     Write-Host "## Xcode Components"
     Write-Host ""
     xcrun xcodebuild -showComponent MetalToolchain
+
+    Write-Host ""
+    Write-Host "## User identity"
+    Write-Host ""
+    id
+
+    Write-Host ""
+    Write-Host "## Home"
+    Write-Host ""
+
+    $items = @(Get-Item -Force $HOME) + @(Get-ChildItem -Force $HOME)
+    $metas = /usr/bin/stat -f "%Su:%Sg %Sp" $items.FullName
+    for ($i = 0; $i -lt $items.Count; $i++) {
+        $utc = [System.IO.File]::GetLastWriteTimeUtc($items[$i].FullName).ToString("yyyy-MM-dd HH:mm:ss.fffffff'Z'")
+        "{0}  {1}  {2}" -f $utc, $metas[$i], $items[$i].FullName
+    }
 }
 
 exit 0

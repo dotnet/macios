@@ -61,269 +61,427 @@ namespace CoreMidi {
 		Anyone,
 	}
 
+	/// <summary>Enumerates the MIDI protocol versions.</summary>
 	[iOS (14, 0), TV (15, 0)]
 	[MacCatalyst (14, 0)]
 	[NativeName ("MIDIProtocolID")]
 	public enum MidiProtocolId {
+		/// <summary>MIDI 1.0.</summary>
 		Protocol_1_0 = 1,
+		/// <summary>MIDI 2.0.</summary>
 		Protocol_2_0 = 2,
 	}
 
+	/// <summary>Enumerates the status values of MIDI channel voice messages.</summary>
 	[iOS (14, 0), TV (15, 0)]
 	[MacCatalyst (14, 0)]
 	[NativeName ("MIDICVStatus")]
 	public enum MidiCVStatus : uint {
+		/// <summary>A registered per-note controller message.</summary>
 		RegisteredPnc = 0,
+		/// <summary>An assignable per-note controller message.</summary>
 		AssignablePnc = 1,
+		/// <summary>A registered parameter number message.</summary>
 		RegisteredControl = 2,
+		/// <summary>An assignable (non-registered) parameter number message.</summary>
 		AssignableControl = 3,
+		/// <summary>A relative registered parameter number controller message.</summary>
 		RelRegisteredControl = 4,
+		/// <summary>A relative assignable parameter number controller message.</summary>
 		RelAssignableControl = 5,
+		/// <summary>A per-note pitch bend message.</summary>
 		PerNotePitchBend = 6,
 		// 7 is not present in the headers..
+		/// <summary>A note off message.</summary>
 		NoteOff = 8,
+		/// <summary>A note on message.</summary>
 		NoteOn = 9,
+		/// <summary>A polyphonic key pressure message.</summary>
 		PolyPressure = 10,
+		/// <summary>A control change message.</summary>
 		ControlChange = 11,
+		/// <summary>A program change message.</summary>
 		ProgramChange = 12,
+		/// <summary>A channel pressure message.</summary>
 		ChannelPressure = 13,
+		/// <summary>A pitch bend message.</summary>
 		PitchBend = 14,
+		/// <summary>A per-note management message.</summary>
 		PerNoteMgmt = 15,
 	}
 
+	/// <summary>Enumerates the message types of a Universal MIDI Packet (UMP).</summary>
 	[iOS (14, 0), TV (15, 0)]
 	[MacCatalyst (14, 0)]
 	[NativeName ("MIDIMessageType")]
 	public enum MidiMessageType : uint {
+		/// <summary>A utility message.</summary>
 		Utility = 0,
+		/// <summary>A system common or system real-time message.</summary>
 		System = 1,
+		/// <summary>A MIDI 1.0 channel voice message.</summary>
 		ChannelVoice1 = 2,
+		/// <summary>A 7-bit system exclusive message.</summary>
 		SysEx = 3,
+		/// <summary>A MIDI 2.0 channel voice message.</summary>
 		ChannelVoice2 = 4,
+		/// <summary>A 128-bit data message.</summary>
 		Data128 = 5,
+		/// <summary>A flex data message.</summary>
 		FlexData = 0xD,
 #if !XAMCORE_5_0
+		/// <summary>An alias for <see cref="Stream" />.</summary>
 		[Deprecated (PlatformName.iOS, 18, 0, message: "Use 'Stream' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 18, 0, message: "Use 'Stream' instead.")]
 		[Deprecated (PlatformName.TvOS, 18, 0, message: "Use 'Stream' instead.")]
 		[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'Stream' instead.")]
 		UnknownF = Stream,
 #endif
+		/// <summary>A UMP stream message.</summary>
 		Stream = 0xF,
+		/// <summary>An invalid message type.</summary>
 		Invalid = 0xFF,
 	}
 
+	/// <summary>Enumerates the status values of system exclusive messages.</summary>
 	[iOS (14, 0), TV (15, 0)]
 	[MacCatalyst (14, 0)]
 	[NativeName ("MIDISysExStatus")]
 	public enum MidiSysExStatus : uint {
+		/// <summary>The message contains the complete system exclusive data.</summary>
 		Complete = 0,
+		/// <summary>The message contains the start of the system exclusive data.</summary>
 		Start = 1,
+		/// <summary>The message contains a continuation of the system exclusive data.</summary>
 		Continue = 2,
+		/// <summary>The message contains the end of the system exclusive data.</summary>
 		End = 3,
+		/// <summary>The message is the header of a mixed data set.</summary>
 		MixedDataSetHeader = 8,
+		/// <summary>The message is the payload of a mixed data set.</summary>
 		MixedDataSetPayload = 9,
 	}
 
+	/// <summary>Enumerates the status values of MIDI system messages.</summary>
 	[iOS (14, 0), TV (15, 0)]
 	[MacCatalyst (14, 0)]
 	[NativeName ("MIDISystemStatus")]
 	public enum MidiSystemStatus : uint {
+		/// <summary>Marks the start of a system exclusive message.</summary>
 		StartOfExclusive = 240,
+		/// <summary>Marks the end of a system exclusive message.</summary>
 		EndOfExclusive = 247,
+		/// <summary>A MIDI time code quarter frame message.</summary>
 		Mtc = 241,
+		/// <summary>A song position pointer message.</summary>
 		SongPosPointer = 242,
+		/// <summary>A song select message.</summary>
 		SongSelect = 243,
+		/// <summary>A tune request message.</summary>
 		TuneRequest = 246,
+		/// <summary>A timing clock message.</summary>
 		TimingClock = 248,
+		/// <summary>A message that starts playback.</summary>
 		Start = 250,
+		/// <summary>A message that continues playback.</summary>
 		Continue = 251,
+		/// <summary>A message that stops playback.</summary>
 		Stop = 252,
+		/// <summary>An active sensing message.</summary>
 		ActiveSending = 254,
+		/// <summary>A system reset message.</summary>
 		SystemReset = 255,
 	}
 
+	/// <summary>Enumerates the kinds of attributes that can be attached to a MIDI 2.0 note.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (15, 0)]
 	[NativeName ("MIDINoteAttribute")]
 	public enum MidiNoteAttribute : byte {
+		/// <summary>The note has no attribute.</summary>
 		None = 0,
+		/// <summary>The attribute is defined by the device manufacturer.</summary>
 		ManufacturerSpecific = 1,
+		/// <summary>The attribute is defined by a MIDI-CI profile.</summary>
 		ProfileSpecific = 2,
+		/// <summary>The attribute is a pitch.</summary>
 		Pitch = 3,
 	}
 
+	/// <summary>Enumerates the options of a per-note management message.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (15, 0)]
 	[NativeName ("MIDIPerNoteManagementOptions")]
 	[Flags]
 	public enum MidiPerNoteManagementOptions : byte {
+		/// <summary>Reset the per-note controllers to their default values.</summary>
 		Reset = 1 << 0,
+		/// <summary>Detach the per-note controllers from the note.</summary>
 		Detach = 1 << 1,
 	}
 
+	/// <summary>Enumerates the options of a program change message.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (15, 0)]
 	[NativeName ("MIDIProgramChangeOptions")]
 	[Flags]
 	public enum MidiProgramChangeOptions : byte {
+		/// <summary>The bank value in the message is valid.</summary>
 		BankValid = 1 << 0,
 	}
 
+	/// <summary>Enumerates the status values of MIDI utility messages.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (15, 0)]
 	[NativeName ("MIDIUtilityStatus")]
 	public enum MidiUtilityStatus : uint {
+		/// <summary>A message that does nothing.</summary>
 		Noop = 0,
+		/// <summary>A jitter reduction clock message.</summary>
 		JitterReductionClock = 1,
+		/// <summary>A jitter reduction timestamp message.</summary>
 		JitterReductionTimestamp = 2,
+		/// <summary>A message that sets the number of delta clockstamp ticks per quarter note.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		DeltaClockstampTicksPerQuarterNote = 0x3,
+		/// <summary>A message that gives the number of ticks since the last event.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		TicksSinceLastEvent = 0x4,
 	}
 
+	/// <summary>Enumerates the status values of UMP stream messages.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("UMPStreamMessageStatus")]
 	public enum UmpStreamMessageStatus : uint {
+		/// <summary>A message that asks for information about an endpoint.</summary>
 		EndpointDiscovery = 0x00,
+		/// <summary>A message that provides information about an endpoint.</summary>
 		EndpointInfoNotification = 0x01,
+		/// <summary>A message that provides the identity of a device.</summary>
 		DeviceIdentityNotification = 0x02,
+		/// <summary>A message that provides the name of an endpoint.</summary>
 		EndpointNameNotification = 0x03,
+		/// <summary>A message that provides the product instance identifier of an endpoint.</summary>
 		ProductInstanceIDNotification = 0x04,
+		/// <summary>A message that requests a stream configuration.</summary>
 		StreamConfigurationRequest = 0x05,
+		/// <summary>A message that provides the stream configuration.</summary>
 		StreamConfigurationNotification = 0x06,
+		/// <summary>A message that asks for information about function blocks.</summary>
 		FunctionBlockDiscovery = 0x10,
+		/// <summary>A message that provides information about a function block.</summary>
 		FunctionBlockInfoNotification = 0x11,
+		/// <summary>A message that provides the name of a function block.</summary>
 		FunctionBlockNameNotification = 0x12,
+		/// <summary>A message that marks the start of a clip.</summary>
 		StartOfClip = 0x20,
+		/// <summary>A message that marks the end of a clip.</summary>
 		EndOfClip = 0x21,
 	}
 
+	/// <summary>Enumerates whether a function block works as a MIDI 1.0 port, and its bandwidth limits.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDIUMPFunctionBlockMIDI1Info")]
 	public enum MidiUmpFunctionBlockMidi1Info {
+		/// <summary>The function block isn't a MIDI 1.0 port.</summary>
 		NotMidi1 = 0,
+		/// <summary>The function block is a MIDI 1.0 port without a bandwidth limit.</summary>
 		UnrestrictedBandwidth = 1,
+		/// <summary>The function block is a MIDI 1.0 port limited to the bandwidth of a MIDI 1.0 connection.</summary>
 		RestrictedBandwidth = 2,
 	}
 
+	/// <summary>Enumerates the hints a function block gives about how a user interface should present it.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDIUMPFunctionBlockUIHint")]
 	public enum MidiUmpFunctionBlockUIHint {
+		/// <summary>There's no hint.</summary>
 		Unknown = 0,
+		/// <summary>The function block mainly receives data.</summary>
 		Receiver = 1,
+		/// <summary>The function block mainly sends data.</summary>
 		Sender = 2,
+		/// <summary>The function block both sends and receives data.</summary>
 		SenderReceiver = 3,
 	}
 
+	/// <summary>Enumerates the data directions of a function block.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDIUMPFunctionBlockDirection")]
 	public enum MidiUmpFunctionBlockDirection {
+		/// <summary>The direction is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The function block receives data.</summary>
 		Input = 1,
+		/// <summary>The function block sends data.</summary>
 		Output = 2,
+		/// <summary>The function block both sends and receives data.</summary>
 		Bidirectional = 3,
 	}
 
+	/// <summary>Enumerates how a UMP stream message is split across packets.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("UMPStreamMessageFormat")]
 	public enum UmpStreamMessageFormat : byte {
+		/// <summary>The message is contained in a single packet.</summary>
 		Complete = 0x00,
+		/// <summary>The packet contains the start of the message.</summary>
 		Start = 0x01,
+		/// <summary>The packet contains a continuation of the message.</summary>
 		Continuing = 0x02,
+		/// <summary>The packet contains the end of the message.</summary>
 		End = 0x03,
 	}
 
+	/// <summary>Enumerates the MIDI Capability Inquiry (MIDI-CI) categories a device supports.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDICICategoryOptions")]
 	public enum MidiCICategoryOptions : byte /* MIDIUInteger7 = typedef UInt8 MIDIUInteger7;   //! 7  bits usable; allowed values 0x0~0x7F */ {
+		/// <summary>The device supports protocol negotiation.</summary>
 		ProtocolNegotiation = (1 << 1),
+		/// <summary>The device supports profile configuration.</summary>
 		ProfileConfigurationSupported = (1 << 2),
+		/// <summary>The device supports property exchange.</summary>
 		PropertyExchangeSupported = (1 << 3),
+		/// <summary>The device supports process inquiry.</summary>
 		ProcessInquirySupported = (1 << 4),
 	}
 
+	/// <summary>Enumerates the kinds of devices that a MIDI-CI device can be.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDICIDeviceType")]
 	public enum MidiCIDeviceType : byte /* UInt8 */ {
+		/// <summary>The device type is unknown.</summary>
 		Unknown = 0,
+		/// <summary>A device that uses the legacy MIDI 1.0 protocol.</summary>
 		LegacyMidi1,
+		/// <summary>A virtual device.</summary>
 		Virtual,
+		/// <summary>A USB MIDI device.</summary>
 		UsbMidi,
 	}
 
+	/// <summary>Enumerates the MIDI-CI profile message types.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDICIProfileMessageType")]
 	public enum MidiCIProfileMessageType : byte /* MIDIUInteger7 = typedef UInt8 MIDIUInteger7;   //! 7  bits usable; allowed values 0x0~0x7F */ {
+		/// <summary>A message that asks which profiles a device has.</summary>
 		ProfileInquiry = 0x20,
+		/// <summary>A reply to a profile inquiry.</summary>
 		ReplyToProfileInquiry = 0x21,
+		/// <summary>A message that turns a profile on.</summary>
 		SetProfileOn = 0x22,
+		/// <summary>A message that turns a profile off.</summary>
 		SetProfileOff = 0x23,
+		/// <summary>A message that reports that a profile was turned on.</summary>
 		ProfileEnabledReport = 0x24,
+		/// <summary>A message that reports that a profile was turned off.</summary>
 		ProfileDisabledReport = 0x25,
+		/// <summary>A message that reports that a profile was added.</summary>
 		ProfileAdded = 0x26,
+		/// <summary>A message that reports that a profile was removed.</summary>
 		ProfileRemoved = 0x27,
+		/// <summary>A message that asks for details about a profile.</summary>
 		DetailsInquiry = 0x28,
+		/// <summary>A reply to a profile details inquiry.</summary>
 		ReplyToDetailsInquiry = 0x29,
+		/// <summary>A message that carries data specific to a profile.</summary>
 		ProfileSpecificData = 0x2F,
 	}
 
+	/// <summary>Enumerates the MIDI-CI property exchange message types.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDICIPropertyExchangeMessageType")]
 	public enum MidiCIPropertyExchangeMessageType : byte /* MIDIUInteger7 = typedef UInt8 MIDIUInteger7;   //! 7  bits usable; allowed values 0x0~0x7F */ {
+		/// <summary>A message that asks which property exchange capabilities a device has.</summary>
 		InquiryPropertyExchangeCapabilities = 0x30,
+		/// <summary>A reply to a property exchange capabilities inquiry.</summary>
 		ReplyToPropertyExchangeCapabilities = 0x31,
+		/// <summary>Reserved for a message that asks whether property data is available.</summary>
 		InquiryHasPropertyData_Reserved = 0x32,
+		/// <summary>Reserved for a reply to the message that asks whether property data is available.</summary>
 		InquiryReplyToHasPropertyData_Reserved = 0x33,
+		/// <summary>A message that asks for property data.</summary>
 		InquiryGetPropertyData = 0x34,
+		/// <summary>A reply to a message that asks for property data.</summary>
 		ReplyToGetProperty = 0x35,
+		/// <summary>A message that sets property data.</summary>
 		InquirySetPropertyData = 0x36,
+		/// <summary>A reply to a message that sets property data.</summary>
 		ReplyToSetPropertyData = 0x37,
+		/// <summary>A message that starts or ends a subscription to property changes.</summary>
 		Subscription = 0x38,
+		/// <summary>A reply to a subscription message.</summary>
 		ReplyToSubscription = 0x39,
+		/// <summary>A message that notifies another device about an event.</summary>
 		Notify = 0x3F,
 	}
 
+	/// <summary>Enumerates the MIDI-CI process inquiry message types.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDICIProcessInquiryMessageType")]
 	public enum MidiCIProcessInquiryMessageType : byte /* MIDIUInteger7 = typedef UInt8 MIDIUInteger7;   //! 7  bits usable; allowed values 0x0~0x7F */ {
+		/// <summary>A message that asks which process inquiry capabilities a device has.</summary>
 		InquiryProcessInquiryCapabilities = 0x40,
+		/// <summary>A reply to a process inquiry capabilities message.</summary>
 		ReplyToProcessInquiryCapabilities = 0x41,
+		/// <summary>A message that asks for a report of the current MIDI messages.</summary>
 		InquiryMidiMessageReport = 0x42,
+		/// <summary>A reply to a MIDI message report inquiry.</summary>
 		ReplyToMidiMessageReport = 0x43,
+		/// <summary>A message that marks the end of a MIDI message report.</summary>
 		EndOfMidiMessageReport = 0x44,
 	}
 
+	/// <summary>Enumerates the MIDI-CI management message types.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDICIManagementMessageType")]
 	public enum MidiCIManagementMessageType : byte /* MIDIUInteger7 = typedef UInt8 MIDIUInteger7;   //! 7  bits usable; allowed values 0x0~0x7F */ {
+		/// <summary>A message that discovers other MIDI-CI devices.</summary>
 		Discovery = 0x70,
+		/// <summary>A reply to a discovery message.</summary>
 		ReplyToDiscovery = 0x71,
+		/// <summary>A message that asks for information about an endpoint.</summary>
 		InquiryEndpointInformation = 0x72,
+		/// <summary>A reply to an endpoint information inquiry.</summary>
 		ReplyToEndpointInformation = 0x73,
+		/// <summary>A message that acknowledges a previous message.</summary>
 		MIDICIACK = 0x7D,
+		/// <summary>A message that invalidates a MIDI-CI unique identifier (MUID).</summary>
 		InvalidateMUID = 0x7E,
+		/// <summary>A message that rejects a previous message.</summary>
 		MIDICINAK = 0x7F,
 	}
 
+	/// <summary>Enumerates the scopes a MIDI-CI profile can apply to.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDICIProfileType")]
 	public enum MidiCIProfileType : byte /* UInt8  */ {
+		/// <summary>The profile applies to a single channel.</summary>
 		SingleChannel = 1,
+		/// <summary>The profile applies to a group.</summary>
 		Group = 2,
+		/// <summary>The profile applies to a function block.</summary>
 		FunctionBlock = 3,
+		/// <summary>The profile applies to multiple channels.</summary>
 		Multichannel = 4,
 	}
 
+	/// <summary>Enumerates what backs a MIDI-CI object.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDIUMPCIObjectBackingType")]
 	public enum MidiUmpCIObjectBackingType : byte /* UInt8  */ {
+		/// <summary>The backing is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The object is backed by a virtual device.</summary>
 		Virtual,
+		/// <summary>The object is backed by a driver device.</summary>
 		DriverDevice,
+		/// <summary>The object is backed by a USB MIDI device.</summary>
 		UsbMidi,
 	}
 
+	/// <summary>Enumerates the special request identifiers used in MIDI-CI property exchange.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDICIPropertyExchangeRequestID")]
 	public enum MidiCIPropertyExchangeRequestID : byte /* UInt8  */ {
+		/// <summary>The identifier of a request that couldn't be processed.</summary>
 		BadRequest = 0xFF,
 	}
 
@@ -1209,11 +1367,14 @@ namespace CoreMidi {
 		NativeHandle Constructor (Midi2DeviceManufacturer manufacturerId, ushort family, ushort modelNumber, Midi2DeviceRevisionLevel revisionLevel);
 	}
 
+	/// <summary>Enumerates the protocols supported by a Universal MIDI Packet (UMP) endpoint.</summary>
 	[Flags]
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[NativeName ("MIDIUMPProtocolOptions")]
 	public enum MidiUmpProtocolOptions : byte /* MIDIUInteger4 */ {
+		/// <summary>The endpoint supports MIDI 1.0.</summary>
 		SupportedProtocolMidi1 = 1,
+		/// <summary>The endpoint supports MIDI 2.0.</summary>
 		SupportedProtocolMidi2 = 1 << 1,
 	}
 

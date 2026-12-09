@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
+using System.Threading;
 
 using Microsoft.Build.Framework;
 
@@ -12,7 +12,11 @@ using Xamarin.Utils;
 #nullable enable
 
 namespace Xamarin.MacDev.Tasks {
-	public class InstallNameTool : XamarinTask, ITaskCallback {
+	public class InstallNameTool : XamarinParallelTask, ITaskCallback, ICancelableTask {
+		readonly CancellationTokenSource cancellationTokenSource = new ();
+
+		protected override string MaxDegreeOfParallelismPropertyName => "InstallNameToolMaxDegreeOfParallelism";
+
 		[Required]
 		public ITaskItem [] DynamicLibrary { get; set; } = [];
 
@@ -30,12 +34,18 @@ namespace Xamarin.MacDev.Tasks {
 		// Whether references between libraries in the list of dynamic libraries should be updated.
 		public bool FixupLibraryReferences { get; set; }
 
+		public string InstallNameToolPath { get; set; } = "";
+
 		public override bool Execute ()
 		{
 			if (ShouldExecuteRemotely ())
 				return ExecuteRemotely ();
 
-			var processes = new List<Task> ();
+			var cancellationToken = cancellationTokenSource.Token;
+			if (cancellationToken.IsCancellationRequested)
+				return false;
+
+			var work = new List<(string Executable, string Source, string Target, List<string> Arguments, string StampFile, string StampContents)> ();
 			var reidentified = new List<ITaskItem> ();
 
 			var changes = new List<string> ();
@@ -49,8 +59,7 @@ namespace Xamarin.MacDev.Tasks {
 				}
 			}
 
-			for (var i = 0; i < DynamicLibrary.Length; i++) {
-				var input = DynamicLibrary [i];
+			foreach (var input in DynamicLibrary) {
 				var src = Path.GetFullPath (input.ItemSpec);
 				// Make sure we use the correct path separator, these are relative paths, so it doesn't look
 				// like MSBuild does the conversion automatically.
@@ -65,58 +74,81 @@ namespace Xamarin.MacDev.Tasks {
 					continue;
 				}
 
-				var temporaryTarget = target + ".tmp";
-
 				var arguments = new List<string> ();
-				arguments.Add ("install_name_tool");
 				arguments.Add ("-id");
 				arguments.Add (input.GetMetadata ("UpdatedId"));
 				arguments.AddRange (changes);
-
-				arguments.Add (temporaryTarget);
+				arguments.Add (target + ".tmp");
+				var executable = GetExecutable (arguments, "install_name_tool", InstallNameToolPath);
 
 				var stampFile = input.GetMetadata ("StampFile").Replace ('\\', Path.DirectorySeparatorChar);
 				var stampContents = "";
-				if (!string.IsNullOrEmpty (stampFile) && IsUpToDate (src, target, arguments, stampFile, out stampContents))
+				if (!string.IsNullOrEmpty (stampFile) && IsUpToDate (src, target, executable, arguments, stampFile, out stampContents))
 					continue;
 
-				// install_name_tool modifies the file in-place, so copy it to a temporary file first.
-				Directory.CreateDirectory (Path.GetDirectoryName (temporaryTarget)!);
-				File.Copy (src, temporaryTarget, true);
-				processes.Add (ExecuteAsync ("xcrun", arguments).ContinueWith ((v) => {
-					if (v.IsFaulted) {
-						// install_name_tool faulted; don't leave the temporary copy behind.
-						File.Delete (temporaryTarget);
-						throw v.Exception;
-					}
-					if (v.Status == TaskStatus.RanToCompletion && v.Result.ExitCode == 0) {
-						File.Delete (target);
-						File.Move (temporaryTarget, target);
-
-						if (!string.IsNullOrEmpty (stampFile)) {
-							Directory.CreateDirectory (Path.GetDirectoryName (stampFile)!);
-							File.WriteAllText (stampFile, stampContents);
-						}
-					} else {
-						// install_name_tool failed; don't leave the temporary copy behind.
-						File.Delete (temporaryTarget);
-					}
-				}));
-
+				work.Add ((executable, src, target, arguments, stampFile, stampContents));
 				reidentified.Add (new Microsoft.Build.Utilities.TaskItem (target));
 			}
 
-			if (processes.Count > 0)
-				Task.WaitAll (processes.ToArray ());
+			ForEach (work, (item) => {
+				if (cancellationToken.IsCancellationRequested)
+					return;
+				Reidentify (item.Executable, item.Source, item.Target, item.Arguments, item.StampFile, item.StampContents, cancellationToken);
+			});
 
 			ReidentifiedDynamicLibrary = reidentified.ToArray ();
 
-			return !Log.HasLoggedErrors;
+			return !cancellationToken.IsCancellationRequested && !Log.HasLoggedErrors;
 		}
 
-		bool IsUpToDate (string sourceLibrary, string destinationLibrary, List<string> arguments, string stampFile, out string stampFileContents)
+		void Reidentify (string executable, string source, string target, List<string> arguments, string stampFile, string stampContents, CancellationToken cancellationToken)
+		{
+			var temporaryTarget = Path.Combine (Path.GetDirectoryName (target)!, Guid.NewGuid ().ToString ("N") + ".tmp");
+			Directory.CreateDirectory (Path.GetDirectoryName (temporaryTarget)!);
+			try {
+				File.Copy (source, temporaryTarget);
+				if (cancellationToken.IsCancellationRequested)
+					return;
+
+				var actualArguments = new List<string> (arguments);
+				actualArguments [actualArguments.Count - 1] = temporaryTarget;
+				var result = ExecuteAsync (executable, actualArguments, cancellationToken: cancellationToken, suppressErrorIfCancelled: true).GetAwaiter ().GetResult ();
+				if (result.ExitCode != 0 || cancellationToken.IsCancellationRequested)
+					return;
+
+				if (File.Exists (target))
+					File.Replace (temporaryTarget, target, null);
+				else
+					File.Move (temporaryTarget, target);
+
+				if (!string.IsNullOrEmpty (stampFile)) {
+					Directory.CreateDirectory (Path.GetDirectoryName (stampFile)!);
+					File.WriteAllText (stampFile, stampContents);
+				}
+			} catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) {
+				// Cancellation is requested by MSBuild; don't report it as a tool failure.
+			} catch (AggregateException e) when (e.InnerException is OperationCanceledException && cancellationToken.IsCancellationRequested) {
+				// Cancellation is requested by MSBuild; don't report it as a tool failure.
+			} finally {
+				if (File.Exists (temporaryTarget))
+					File.Delete (temporaryTarget);
+			}
+		}
+
+		public void Cancel ()
+		{
+			if (ShouldExecuteRemotely ())
+				BuildConnection.CancelAsync (BuildEngine4).Wait ();
+			else
+				cancellationTokenSource.Cancel ();
+		}
+
+		bool IsUpToDate (string sourceLibrary, string destinationLibrary, string executable, List<string> arguments, string stampFile, out string stampFileContents)
 		{
 			stampFileContents = string.Join ("\n", arguments);
+			// Preserve existing stamps when using xcrun.
+			if (!string.IsNullOrEmpty (InstallNameToolPath))
+				stampFileContents = "tool-path: " + executable + "\n" + stampFileContents;
 
 			if (!File.Exists (destinationLibrary)) {
 				Log.LogMessage (MessageImportance.Low, "The destination library '{0}' is not up-to-date, because it doesn't exist.", destinationLibrary);

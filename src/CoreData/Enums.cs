@@ -174,11 +174,11 @@ namespace CoreData {
 	/// <summary>Enumerates the kind of results that can be returned from a batched update request.</summary>
 	[Native]
 	public enum NSBatchUpdateRequestResultType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The result is a Boolean that indicates whether the request succeeded.</summary>
 		StatusOnly = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The result contains the object IDs of the updated rows.</summary>
 		UpdatedObjectIDs = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The result is the number of updated rows.</summary>
 		UpdatedObjectsCount = 2,
 	}
 

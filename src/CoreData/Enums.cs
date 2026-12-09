@@ -120,7 +120,7 @@ namespace CoreData {
 		Fetch = 1,
 		/// <summary>Indicates that the fetch request was to save managed objects.</summary>
 		Save,
-		/// <summary>Indicates that the fetch request was for a batch insert.</summary>
+		/// <summary>Indicates that the persistent store request inserts objects in a batch.</summary>
 		[MacCatalyst (13, 1)]
 		BatchInsert = 5,
 		/// <summary>Indicates that the fetch request was for a batch update.</summary>

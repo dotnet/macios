@@ -90,13 +90,12 @@ namespace ImageKit {
 	};
 
 	//used as a value for the IKImageBrowserGroupStyleKey in the NSDictionary that defines a group in IKImageBrowserView
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the styles of a group in an <see cref="ImageKit.IKImageBrowserView" />.</summary>
 	[Native]
 	public enum IKGroupStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The group is shown with a bezel.</summary>
 		Bezel = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The group is shown with a disclosure triangle, so it can be collapsed and expanded.</summary>
 		Disclosure = 1,
 	};
 

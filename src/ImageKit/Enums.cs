@@ -128,13 +128,12 @@ namespace ImageKit {
 		Advanced = 1,
 	};
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the window styles of an <see cref="ImageKit.IKFilterBrowserPanel" />.</summary>
 	[Flags]
 	public enum IKFilterBrowserPanelStyleMask : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The panel uses the normal window style.</summary>
 		Normal = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The panel uses the textured window style.</summary>
 		Textured = 1 << 8,
 		// Other NSWindow Style Mask bit settings do not apply to this panel
 	}

@@ -1,9 +1,9 @@
-AppBundleSize: 37,386,133 bytes (36,509.9 KB = 35.7 MB)
+AppBundleSize: 37,456,371 bytes (36,578.5 KB = 35.7 MB)
 # The following list of files and their sizes is just informational / for review, and isn't used in the test:
 Contents/Info.plist:
-    741 bytes (0.7 KB = 0.0 MB)
+    739 bytes (0.7 KB = 0.0 MB)
 Contents/MacOS/SizeTestApp:
-    302,904 bytes (295.8 KB = 0.3 MB)
+    320,904 bytes (313.4 KB = 0.3 MB)
 Contents/MonoBundle/_Microsoft.macOS.TypeMap.dll:
     27,136 bytes (26.5 KB = 0.0 MB)
 Contents/MonoBundle/_Microsoft.macOS.TypeMaps.dll:
@@ -27,7 +27,7 @@ Contents/MonoBundle/libclrgc.dylib:
 Contents/MonoBundle/libclrgcexp.dylib:
     1,798,976 bytes (1,756.8 KB = 1.7 MB)
 Contents/MonoBundle/libclrjit.dylib:
-    6,182,720 bytes (6,037.8 KB = 5.9 MB)
+    6,234,960 bytes (6,088.8 KB = 5.9 MB)
 Contents/MonoBundle/libcoreclr.dylib:
     10,618,288 bytes (10,369.4 KB = 10.1 MB)
 Contents/MonoBundle/libhostfxr.dylib:

@@ -36,7 +36,7 @@
 static void
 dump_state (const char *prefix, struct XamarinCallState *state)
 {
-	fprintf (stderr, "DUMP %s type: %llu is_stret: %i self: %p SEL: %s\n" 
+	xamarin_write_formatted (STDERR_FILENO, "DUMP %s type: %llu is_stret: %i self: %p SEL: %s\n" 
 		"    rdi:     0x%llx = %lld = (double) %f = (float, float) (%f, %f)\n"
 		"    rsi:     0x%llx = %lld = (double) %f = (float, float) (%f, %f)\n"
 		"    rdx:     0x%llx = %lld = (double) %f = (float, float) (%f, %f)\n"
@@ -338,7 +338,7 @@ param_iter_next (enum IteratorAction action, void *context, const char *type, si
 		LOGZ ("    output buffer of size %i:", (int) size);
 		if (size > 8)
 				LOGZ ("\n     ");
-		for (int i = 0; i < size; i++) {
+		for (size_t i = 0; i < size; i++) {
 			if (i > 0 && i % 8 == 0)
 				LOGZ ("\n         ");
 			LOGZ (" 0x%.2x", ((uint8_t *) target) [i]);
@@ -424,9 +424,9 @@ marshal_return_value (void *context, const char *type, size_t size, void *vvalue
 		}
 
 		if (size > 8 && size <= 16) {
-			uint64_t *i_ptr = &it->state->rax;
-			uint64_t *f_ptr = (uint64_t *) &it->state->xmm0;
-			uint64_t *reg_ptr = f_ptr;
+			void *i_ptr = &it->state->rax;
+			void *f_ptr = &it->state->xmm0;
+			void *reg_ptr = f_ptr;
 
 			void *unboxed = mono_object_unbox (value);
 
@@ -447,7 +447,7 @@ marshal_return_value (void *context, const char *type, size_t size, void *vvalue
 						*exception_gchandle = xamarin_create_mt_exception (xamarin_strdup_printf ("Xamarin.iOS: Cannot marshal return type %s (size: %i): more than 2 64-bit values found.\n", type, (int) size));
 						return;
 					} else if (stores < 2) {
-						*reg_ptr = v [stores];
+						memcpy (reg_ptr, &v [stores], sizeof (v [stores]));
 					}
 					break;
 				}
@@ -486,11 +486,11 @@ marshal_return_value (void *context, const char *type, size_t size, void *vvalue
 
 				// Write the current value to the correct register.
 				LOGZ ("   store #%i to %p\n", stores, reg_ptr);
-				*reg_ptr = v [stores++];
+				memcpy (reg_ptr, &v [stores++], sizeof (v [0]));
 				if (reg_ptr == f_ptr) {
-					f_ptr += 2; // xmm0/xmm1 are 128-bit wide (long double).
+					f_ptr = &it->state->xmm1;
 				} else {
-					i_ptr++;
+					i_ptr = &it->state->rdx_out;
 				}
 
 				if (acc == s) {

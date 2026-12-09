@@ -167,7 +167,7 @@ namespace Xamarin.Tests {
 		}
 
 		// Returns the set of image asset (imageset) names in the given compiled Assets.car.
-		static HashSet<string> FindImageAssetNames (string assetsCar, string sdkVersion)
+		public static HashSet<string> FindImageAssetNames (string assetsCar, string sdkVersion)
 		{
 			var doc = ProcessAssets (assetsCar, sdkVersion);
 			Assert.That (doc, Is.Not.Null, "There was an issue processing the asset binary.");

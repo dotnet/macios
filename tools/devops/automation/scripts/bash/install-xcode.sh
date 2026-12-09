@@ -616,7 +616,7 @@ install_command_line_tools ()
 		return
 	fi
 
-	if ! sed -n 's/^[[:space:]]*\* Label: //p' <<< "$catalog" | sed 's/[[:space:]]*$//' | grep -q -x -F "$label"; then
+	if ! grep -q -x -F "$label" < <(sed -n 's/^[[:space:]]*\* Label: //p' <<< "$catalog" | sed 's/[[:space:]]*$//'); then
 		log "Apple does not currently offer '$label'; keeping the command line tools that are already installed."
 		return
 	fi

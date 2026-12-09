@@ -209,11 +209,15 @@ namespace Vision {
 		MsiPlessey,
 	}
 
+	/// <summary>Enumerates the chirality (handedness) of a detected hand.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum VNChirality : long {
+		/// <summary>The chirality couldn't be determined.</summary>
 		Unknown = 0,
+		/// <summary>A left hand.</summary>
 		Left = -1,
+		/// <summary>A right hand.</summary>
 		Right = 1,
 	}
 
@@ -237,17 +241,19 @@ namespace Vision {
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to detect barcodes.</summary>
 	[MacCatalyst (15, 0)]
 	[Native]
 	enum VNDetectBarcodesRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request. This revision is deprecated, use <see cref="VNDetectBarcodesRequestRevision.Three" /> instead.</summary>
 		[Deprecated (PlatformName.MacOSX, 14, 0, message: "Use 'Three' instead.")]
 		[Deprecated (PlatformName.iOS, 17, 0, message: "Use 'Three' instead.")]
 		[Deprecated (PlatformName.TvOS, 17, 0, message: "Use 'Three' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 17, 0, message: "Use 'Three' instead.")]
 		One = 1,
+		/// <summary>Revision 2 of the request. This revision is deprecated, use <see cref="VNDetectBarcodesRequestRevision.Three" /> instead.</summary>
 		[TV (15, 0), iOS (15, 0)]
 		[MacCatalyst (15, 0)]
 		[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'Three' instead.")]
@@ -255,34 +261,40 @@ namespace Vision {
 		[Deprecated (PlatformName.TvOS, 18, 0, message: "Use 'Three' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 18, 0, message: "Use 'Three' instead.")]
 		Two = 2,
+		/// <summary>Revision 3 of the request.</summary>
 		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 		Three = 3,
+		/// <summary>Revision 4 of the request.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		Four = 4,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to detect face landmarks.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum VNDetectFaceLandmarksRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 2 of the request.</summary>
 		Two = 2,
+		/// <summary>Revision 3 of the request.</summary>
 		[MacCatalyst (13, 1)]
 		Three = 3,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to detect face rectangles.</summary>
 	[MacCatalyst (15, 0)]
 	[Native]
 	enum VNDetectFaceRectanglesRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 2 of the request.</summary>
 		Two = 2,
+		/// <summary>Revision 3 of the request.</summary>
 		[TV (15, 0), iOS (15, 0)]
 		[MacCatalyst (15, 0)]
 		Three = 3,
@@ -333,13 +345,15 @@ namespace Vision {
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to track objects.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum VNTrackObjectRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
+		/// <summary>Revision 2 of the request.</summary>
 		[MacCatalyst (13, 1)]
 		Two = 2,
 	}
@@ -419,647 +433,887 @@ namespace Vision {
 		Two = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to classify images.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum VNClassifyImageRequestRevision : ulong {
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
+		/// <summary>Revision 2 of the request.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		Two = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to detect document segments.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	enum VNDetectDocumentSegmentationRequestRevision : ulong {
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to estimate face capture quality.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum VNDetectFaceCaptureQualityRequestRevision : ulong {
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
+		/// <summary>Revision 2 of the request.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Two = 2,
+		/// <summary>Revision 3 of the request.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		Three = 3,
 	}
 
+	/// <summary>Enumerates the sets of face landmark points that can be detected.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum VNRequestFaceLandmarksConstellation : ulong {
+		/// <summary>No constellation is defined.</summary>
 		NotDefined = 0,
+		/// <summary>A constellation of 65 landmark points.</summary>
 		SixtyFivePoints,
+		/// <summary>A constellation of 76 landmark points.</summary>
 		SeventySixPoints,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to detect human rectangles.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum VNDetectHumanRectanglesRequestRevision : ulong {
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
+		/// <summary>Revision 2 of the request.</summary>
 		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 		Two = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to generate attention-based saliency images.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum VNGenerateAttentionBasedSaliencyImageRequestRevision : ulong {
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
+		/// <summary>Revision 2 of the request.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		Two = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to generate foreground instance masks.</summary>
+	[Mac (14, 0), TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[Native]
+	enum VNGenerateForegroundInstanceMaskRequestRevision : ulong {
+		/// <summary>Revision 1 of the request.</summary>
+		One = 1,
+	}
+
+	/// <summary>Enumerates the revisions of the algorithm used to generate image feature prints.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum VNGenerateImageFeaturePrintRequestRevision : ulong {
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
+		/// <summary>Revision 2 of the request.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		Two = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to generate objectness-based saliency images.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum VNGenerateObjectnessBasedSaliencyImageRequestRevision : ulong {
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
+		/// <summary>Revision 2 of the request.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		Two = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to recognize animals.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum VNRecognizeAnimalsRequestRevision : ulong {
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
+		/// <summary>Revision 2 of the request.</summary>
 		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 		Two = 2,
 	}
 
+	/// <summary>Enumerates the trade-offs between speed and accuracy when recognizing text.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum VNRequestTextRecognitionLevel : long {
+		/// <summary>Favors accuracy over speed.</summary>
 		Accurate = 0,
+		/// <summary>Favors speed over accuracy.</summary>
 		Fast,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to recognize text.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum VNRecognizeTextRequestRevision : ulong {
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request. This revision is deprecated, use <see cref="VNRecognizeTextRequestRevision.Two" /> or <see cref="VNRecognizeTextRequestRevision.Three" /> instead.</summary>
 		[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'Two' or 'Three' instead.")]
 		[Deprecated (PlatformName.iOS, 18, 0, message: "Use 'Two' or 'Three' instead.")]
 		[Deprecated (PlatformName.TvOS, 18, 0, message: "Use 'Two' or 'Three' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 18, 0, message: "Use 'Two' or 'Three' instead.")]
 		One = 1,
+		/// <summary>Revision 2 of the request.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Two = 2,
+		/// <summary>Revision 3 of the request.</summary>
 		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 		Three = 3,
 	}
 
+	/// <summary>Enumerates the element types of the values in a feature print.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum VNElementType : ulong {
+		/// <summary>The element type is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The elements are single-precision floating-point numbers.</summary>
 		Float = 1,
+		/// <summary>The elements are double-precision floating-point numbers.</summary>
 		Double = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to detect contours.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	enum VNDetectContourRequestRevision : ulong {
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to detect human body poses.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	enum VNDetectHumanBodyPoseRequestRevision : ulong {
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to detect human hand poses.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	enum VNDetectHumanHandPoseRequestRevision : ulong {
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to detect trajectories.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	enum VNDetectTrajectoriesRequestRevision : ulong {
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the accuracy levels of an optical flow computation.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum VNGenerateOpticalFlowRequestComputationAccuracy : ulong {
+		/// <summary>Low accuracy; this is the fastest option.</summary>
 		Low = 0,
+		/// <summary>Medium accuracy.</summary>
 		Medium,
+		/// <summary>High accuracy.</summary>
 		High,
+		/// <summary>Very high accuracy; this is the slowest option.</summary>
 		VeryHigh,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to generate optical flow.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	enum VNGenerateOpticalFlowRequestRevision : ulong {
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to generate person segmentation masks.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	enum VNGeneratePersonSegmentationRequestRevision : ulong {
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used by stateful requests.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	enum VNStatefulRequestRevision : ulong {
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to detect 3D human body poses.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	enum VNDetectHumanBodyPose3DRequestRevision : ulong {
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to track homographic image registration.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	enum VNTrackHomographicImageRegistrationRequestRevision : ulong {
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to track translational image registration.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	enum VNTrackTranslationalImageRegistrationRequestRevision : ulong {
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to track optical flow.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	enum VNTrackOpticalFlowRequestRevision : ulong {
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to calculate image aesthetics scores.</summary>
 	[Native]
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum VNCalculateImageAestheticsScoresRequestRevision : ulong {
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the joints that can be detected in a human body pose.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum VNHumanBodyPoseObservationJointName {
+		/// <summary>No joint.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The nose.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameNose")]
 		Nose,
 
+		/// <summary>The left eye.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftEye")]
 		LeftEye,
 
+		/// <summary>The right eye.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightEye")]
 		RightEye,
 
+		/// <summary>The left ear.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftEar")]
 		LeftEar,
 
+		/// <summary>The right ear.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightEar")]
 		RightEar,
 
+		/// <summary>The left shoulder.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftShoulder")]
 		LeftShoulder,
 
+		/// <summary>The right shoulder.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightShoulder")]
 		RightShoulder,
 
+		/// <summary>The neck.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameNeck")]
 		Neck,
 
+		/// <summary>The left elbow.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftElbow")]
 		LeftElbow,
 
+		/// <summary>The right elbow.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightElbow")]
 		RightElbow,
 
+		/// <summary>The left wrist.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftWrist")]
 		LeftWrist,
 
+		/// <summary>The right wrist.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightWrist")]
 		RightWrist,
 
+		/// <summary>The left hip.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftHip")]
 		LeftHip,
 
+		/// <summary>The right hip.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightHip")]
 		RightHip,
 
+		/// <summary>The root joint, at the center of the hips.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRoot")]
 		Root,
 
+		/// <summary>The left knee.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftKnee")]
 		LeftKnee,
 
+		/// <summary>The right knee.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightKnee")]
 		RightKnee,
 
+		/// <summary>The left ankle.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftAnkle")]
 		LeftAnkle,
 
+		/// <summary>The right ankle.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightAnkle")]
 		RightAnkle,
 	}
 
+	/// <summary>Enumerates the groups of joints in a human body pose.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum VNHumanBodyPoseObservationJointsGroupName {
+		/// <summary>No group.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The joints of the face.</summary>
 		[Field ("VNHumanBodyPoseObservationJointsGroupNameFace")]
 		Face,
 
+		/// <summary>The joints of the torso.</summary>
 		[Field ("VNHumanBodyPoseObservationJointsGroupNameTorso")]
 		Torso,
 
+		/// <summary>The joints of the left arm.</summary>
 		[Field ("VNHumanBodyPoseObservationJointsGroupNameLeftArm")]
 		LeftArm,
 
+		/// <summary>The joints of the right arm.</summary>
 		[Field ("VNHumanBodyPoseObservationJointsGroupNameRightArm")]
 		RightArm,
 
+		/// <summary>The joints of the left leg.</summary>
 		[Field ("VNHumanBodyPoseObservationJointsGroupNameLeftLeg")]
 		LeftLeg,
 
+		/// <summary>The joints of the right leg.</summary>
 		[Field ("VNHumanBodyPoseObservationJointsGroupNameRightLeg")]
 		RightLeg,
 
+		/// <summary>All the joints.</summary>
 		[Field ("VNHumanBodyPoseObservationJointsGroupNameAll")]
 		All,
 	}
 
+	/// <summary>Enumerates the joints that can be detected in a human hand pose.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum VNHumanHandPoseObservationJointName {
+		/// <summary>No joint.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The wrist.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameWrist")]
 		Wrist,
 
+		/// <summary>The carpometacarpal joint of the thumb, at its base.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameThumbCMC")]
 		ThumbCmc,
 
+		/// <summary>The metacarpophalangeal joint of the thumb.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameThumbMP")]
 		ThumbMP,
 
+		/// <summary>The interphalangeal joint of the thumb.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameThumbIP")]
 		ThumbIP,
 
+		/// <summary>The tip of the thumb.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameThumbTip")]
 		ThumbTip,
 
+		/// <summary>The metacarpophalangeal joint of the index finger, at its base.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameIndexMCP")]
 		IndexMcp,
 
+		/// <summary>The proximal interphalangeal joint of the index finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameIndexPIP")]
 		IndexPip,
 
+		/// <summary>The distal interphalangeal joint of the index finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameIndexDIP")]
 		IndexDip,
 
+		/// <summary>The tip of the index finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameIndexTip")]
 		IndexTip,
 
+		/// <summary>The metacarpophalangeal joint of the middle finger, at its base.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameMiddleMCP")]
 		MiddleMcp,
 
+		/// <summary>The proximal interphalangeal joint of the middle finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameMiddlePIP")]
 		MiddlePip,
 
+		/// <summary>The distal interphalangeal joint of the middle finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameMiddleDIP")]
 		MiddleDip,
 
+		/// <summary>The tip of the middle finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameMiddleTip")]
 		MiddleTip,
 
+		/// <summary>The metacarpophalangeal joint of the ring finger, at its base.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameRingMCP")]
 		RingMcp,
 
+		/// <summary>The proximal interphalangeal joint of the ring finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameRingPIP")]
 		RingPip,
 
+		/// <summary>The distal interphalangeal joint of the ring finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameRingDIP")]
 		RingDip,
 
+		/// <summary>The tip of the ring finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameRingTip")]
 		RingTip,
 
+		/// <summary>The metacarpophalangeal joint of the little finger, at its base.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameLittleMCP")]
 		LittleMcp,
 
+		/// <summary>The proximal interphalangeal joint of the little finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameLittlePIP")]
 		LittlePip,
 
+		/// <summary>The distal interphalangeal joint of the little finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameLittleDIP")]
 		LittleDip,
 
+		/// <summary>The tip of the little finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameLittleTip")]
 		LittleTip,
 	}
 
+	/// <summary>Enumerates the groups of joints in a human hand pose.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum VNHumanHandPoseObservationJointsGroupName {
+		/// <summary>No group.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The joints of the thumb.</summary>
 		[Field ("VNHumanHandPoseObservationJointsGroupNameThumb")]
 		Thumb,
 
+		/// <summary>The joints of the index finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointsGroupNameIndexFinger")]
 		IndexFinger,
 
+		/// <summary>The joints of the middle finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointsGroupNameMiddleFinger")]
 		MiddleFinger,
 
+		/// <summary>The joints of the ring finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointsGroupNameRingFinger")]
 		RingFinger,
 
+		/// <summary>The joints of the little finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointsGroupNameLittleFinger")]
 		LittleFinger,
 
+		/// <summary>All the joints.</summary>
 		[Field ("VNHumanHandPoseObservationJointsGroupNameAll")]
 		All,
 	}
 
+	/// <summary>Enumerates the quality levels of a person segmentation request.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum VNGeneratePersonSegmentationRequestQualityLevel : ulong {
+		/// <summary>The most accurate (and slowest) quality level.</summary>
 		Accurate = 0,
+		/// <summary>A balance between accuracy and speed.</summary>
 		Balanced,
+		/// <summary>The fastest (and least accurate) quality level.</summary>
 		Fast,
 	}
 
+	/// <summary>Enumerates how a set of points is connected.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum VNPointsClassification : long {
+		/// <summary>The points aren't connected to each other.</summary>
 		Disconnected = 0,
+		/// <summary>The points form an open path.</summary>
 		OpenPath,
+		/// <summary>The points form a closed path.</summary>
 		ClosedPath,
 	}
 
+	/// <summary>Enumerates the joints that can be detected in an animal body pose.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	public enum VNAnimalBodyPoseObservationJointName {
+		/// <summary>No joint.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The top of the left ear.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftEarTop")]
 		LeftEarTop,
 
+		/// <summary>The top of the right ear.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightEarTop")]
 		RightEarTop,
 
+		/// <summary>The middle of the left ear.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftEarMiddle")]
 		LeftEarMiddle,
 
+		/// <summary>The middle of the right ear.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightEarMiddle")]
 		RightEarMiddle,
 
+		/// <summary>The bottom of the left ear.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftEarBottom")]
 		LeftEarBottom,
 
+		/// <summary>The bottom of the right ear.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightEarBottom")]
 		RightEarBottom,
 
+		/// <summary>The left eye.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftEye")]
 		LeftEye,
 
+		/// <summary>The right eye.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightEye")]
 		RightEye,
 
+		/// <summary>The nose.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameNose")]
 		Nose,
 
+		/// <summary>The neck.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameNeck")]
 		Neck,
 
+		/// <summary>The left front elbow.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftFrontElbow")]
 		LeftFrontElbow,
 
+		/// <summary>The right front elbow.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightFrontElbow")]
 		RightFrontElbow,
 
+		/// <summary>The left front knee.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftFrontKnee")]
 		LeftFrontKnee,
 
+		/// <summary>The right front knee.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightFrontKnee")]
 		RightFrontKnee,
 
+		/// <summary>The left front paw.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftFrontPaw")]
 		LeftFrontPaw,
 
+		/// <summary>The right front paw.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightFrontPaw")]
 		RightFrontPaw,
 
+		/// <summary>The left back elbow.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftBackElbow")]
 		LeftBackElbow,
 
+		/// <summary>The right back elbow.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightBackElbow")]
 		RightBackElbow,
 
+		/// <summary>The left back knee.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftBackKnee")]
 		LeftBackKnee,
 
+		/// <summary>The right back knee.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightBackKnee")]
 		RightBackKnee,
 
+		/// <summary>The left back paw.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftBackPaw")]
 		LeftBackPaw,
 
+		/// <summary>The right back paw.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightBackPaw")]
 		RightBackPaw,
 
+		/// <summary>The top of the tail, near the body.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameTailTop")]
 		TailTop,
 
+		/// <summary>The middle of the tail.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameTailMiddle")]
 		TailMiddle,
 
+		/// <summary>The bottom of the tail, farthest from the body.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameTailBottom")]
 		TailBottom,
 	}
 
+	/// <summary>Enumerates the groups of joints in an animal body pose.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	public enum VNAnimalBodyPoseObservationJointsGroupName {
+		/// <summary>No group.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The joints of the head.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointsGroupNameHead")]
 		Head,
 
+		/// <summary>The joints of the trunk.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointsGroupNameTrunk")]
 		Trunk,
 
+		/// <summary>The joints of the front legs.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointsGroupNameForelegs")]
 		Forelegs,
 
+		/// <summary>The joints of the back legs.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointsGroupNameHindlegs")]
 		Hindlegs,
 
+		/// <summary>The joints of the tail.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointsGroupNameTail")]
 		Tail,
 
+		/// <summary>All the joints.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointsGroupNameAll")]
 		All,
 	}
 
+	/// <summary>Enumerates the joints that can be detected in a 3D human body pose.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	public enum VNHumanBodyPose3DObservationJointName {
+		/// <summary>No joint.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The root joint, at the center of the hips.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameRoot")]
 		Root,
 
+		/// <summary>The right hip.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameRightHip")]
 		RightHip,
 
+		/// <summary>The right knee.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameRightKnee")]
 		RightKnee,
 
+		/// <summary>The right ankle.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameRightAnkle")]
 		RightAnkle,
 
+		/// <summary>The right shoulder.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameRightShoulder")]
 		RightShoulder,
 
+		/// <summary>The left hip.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameLeftHip")]
 		LeftHip,
 
+		/// <summary>The left knee.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameLeftKnee")]
 		LeftKnee,
 
+		/// <summary>The left ankle.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameLeftAnkle")]
 		LeftAnkle,
 
+		/// <summary>The spine.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameSpine")]
 		Spine,
 
+		/// <summary>The point between the shoulders.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameCenterShoulder")]
 		CenterShoulder,
 
+		/// <summary>The center of the head.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameCenterHead")]
 		CenterHead,
 
+		/// <summary>The top of the head.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameTopHead")]
 		TopHead,
 
+		/// <summary>The left shoulder.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameLeftShoulder")]
 		LeftShoulder,
 
+		/// <summary>The left elbow.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameLeftElbow")]
 		LeftElbow,
 
+		/// <summary>The left wrist.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameLeftWrist")]
 		LeftWrist,
 
+		/// <summary>The right elbow.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameRightElbow")]
 		RightElbow,
 
+		/// <summary>The right wrist.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameRightWrist")]
 		RightWrist,
 	}
 
+	/// <summary>Enumerates the groups of joints in a 3D human body pose.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	public enum VNHumanBodyPose3DObservationJointsGroupName {
+		/// <summary>No group.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The joints of the head.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointsGroupNameHead")]
 		Head,
 
+		/// <summary>The joints of the torso.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointsGroupNameTorso")]
 		Torso,
 
+		/// <summary>The joints of the left arm.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointsGroupNameLeftArm")]
 		LeftArm,
 
+		/// <summary>The joints of the right arm.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointsGroupNameRightArm")]
 		RightArm,
 
+		/// <summary>The joints of the left leg.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointsGroupNameLeftLeg")]
 		LeftLeg,
 
+		/// <summary>The joints of the right leg.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointsGroupNameRightLeg")]
 		RightLeg,
 
+		/// <summary>All the joints.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointsGroupNameAll")]
 		All,
 	}
 
+	/// <summary>Enumerates the stages of a request's computation.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	public enum VNComputeStage {
+		/// <summary>No stage.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The main stage of the computation.</summary>
 		[Field ("VNComputeStageMain")]
 		Main,
 
+		/// <summary>The post-processing stage of the computation.</summary>
 		[Field ("VNComputeStagePostProcessing")]
 		PostProcessing,
 	}
 
+	/// <summary>Enumerates the composite types of a barcode.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum VNBarcodeCompositeType : long {
+		/// <summary>The barcode isn't a composite barcode.</summary>
 		None = 0,
+		/// <summary>A linked composite barcode.</summary>
 		Linked,
+		/// <summary>A GS1 composite barcode of type A.</summary>
 		Gs1TypeA,
+		/// <summary>A GS1 composite barcode of type B.</summary>
 		Gs1TypeB,
+		/// <summary>A GS1 composite barcode of type C.</summary>
 		Gs1TypeC,
 	}
 
+	/// <summary>Enumerates how the height of a detected 3D human body is estimated.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum VNHumanBodyPose3DObservationHeightEstimation : long {
+		/// <summary>The height is a reference value that doesn't depend on the measured person.</summary>
 		Reference = 0,
+		/// <summary>The height is measured from the depth data of the image.</summary>
 		Measured,
 	}
 
+	/// <summary>Enumerates the accuracy levels of an optical flow tracking request.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum VNTrackOpticalFlowRequestComputationAccuracy : ulong {
+		/// <summary>Low accuracy; this is the fastest option.</summary>
 		Low = 0,
+		/// <summary>Medium accuracy.</summary>
 		Medium,
+		/// <summary>High accuracy.</summary>
 		High,
+		/// <summary>Very high accuracy; this is the slowest option.</summary>
 		VeryHigh,
 	}
 
@@ -3599,9 +3853,38 @@ namespace Vision {
 		[DesignatedInitializer]
 		NativeHandle Constructor ([NullAllowed] VNRequestCompletionHandler completionHandler);
 
+#if XAMCORE_5_0
+		/// <summary>Gets the observations that identify the parts of the image most likely to attract attention.</summary>
+		/// <value>The saliency observations, or <see langword="null" /> if the request failed.</value>
+		/// <remarks>Read this property after the request has been processed.</remarks>
+		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
+		VNSaliencyImageObservation [] Results { get; }
+
+#if !XAMCORE_6_0
+		[Obsolete ("Use 'Results' instead.")]
+		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[Sealed]
+		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
+		VNSaliencyImageObservation [] SaliencyResults { get; }
+#endif
+#else
+		/// <summary>Gets the observations returned by the request, with the wrong element type.</summary>
+		/// <value>The observations are actually <see cref="VNSaliencyImageObservation" /> instances, not <see cref="VNRecognizedTextObservation" /> instances.</value>
+		/// <remarks>Use <see cref="SaliencyResults" /> instead. Calling this property can prevent <see cref="SaliencyResults" /> from returning the observations correctly.</remarks>
+		[Obsolete ("Use 'SaliencyResults' instead.")]
 		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNRecognizedTextObservation [] Results { get; }
+
+		/// <summary>Gets the observations that identify the parts of the image most likely to attract attention.</summary>
+		/// <value>The saliency observations, or <see langword="null" /> if the request failed.</value>
+		/// <remarks>Read this property after the request has been processed. Don't call the obsolete <see cref="Results" /> property, because it can prevent this property from working correctly.</remarks>
+		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[Sealed]
+		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
+		VNSaliencyImageObservation [] SaliencyResults { get; }
+#endif
 
 		// We must inline the following 5 properties
 		// ('Revision', 'WeakSupportedRevisions', 'SupportedRevisions', 'DefaultRevision' and 'CurrentRevision')
@@ -3761,16 +4044,20 @@ namespace Vision {
 		bool _ComputeDistance (IntPtr outDistance, VNFeaturePrintObservation featurePrint, [NullAllowed] out NSError error);
 	}
 
+	/// <summary>Enumerates the kinds of animals that can be recognized.</summary>
 	[MacCatalyst (13, 1)]
 	enum VNAnimalIdentifier {
 
+		/// <summary>The animal isn't recognized.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		Unknown = -1,
 
+		/// <summary>A dog.</summary>
 		[Field ("VNAnimalIdentifierDog")]
 		Dog,
 
+		/// <summary>A cat.</summary>
 		[Field ("VNAnimalIdentifierCat")]
 		Cat,
 	}
@@ -4842,6 +5129,30 @@ namespace Vision {
 
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNInstanceMaskObservation [] Results { get; }
+
+		/// <summary>Gets or sets the revision of the algorithm used to generate foreground instance masks.</summary>
+		[Export ("revision")]
+		VNGenerateForegroundInstanceMaskRequestRevision Revision { get; set; }
+
+		/// <summary>Gets the supported algorithm revisions as an index set.</summary>
+		[Static]
+		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
+		NSIndexSet WeakSupportedRevisions { get; }
+
+		/// <summary>Gets the supported algorithm revisions.</summary>
+		[Static]
+		[Wrap ("GetSupportedVersions<VNGenerateForegroundInstanceMaskRequestRevision> (WeakSupportedRevisions)")]
+		VNGenerateForegroundInstanceMaskRequestRevision [] SupportedRevisions { get; }
+
+		/// <summary>Gets the revision used when no revision is specified.</summary>
+		[Static]
+		[Export ("defaultRevision")]
+		VNGenerateForegroundInstanceMaskRequestRevision DefaultRevision { get; }
+
+		/// <summary>Gets the latest revision supported by the operating system.</summary>
+		[Static]
+		[Export ("currentRevision")]
+		VNGenerateForegroundInstanceMaskRequestRevision CurrentRevision { get; }
 	}
 
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]

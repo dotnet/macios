@@ -96,21 +96,21 @@ namespace MapKit {
 
 	// NSUInteger -> MKTypes.h
 	/// <summary>An enumeration whose values represent various errors that can occur with <see cref="MapKit.MKDirections.CalculateDirections" /> and <see cref="MapKit.MKDirections.CalculateETA(MapKit.MKETAHandler)" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	[ErrorDomain ("MKErrorDomain")]
 	public enum MKErrorCode : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The request to the server failed.</summary>
 		ServerFailure,
-		/// <summary>To be added.</summary>
+		/// <summary>The request was throttled because too many requests were made.</summary>
 		LoadingThrottled,
-		/// <summary>To be added.</summary>
+		/// <summary>The placemark couldn't be found.</summary>
 		PlacemarkNotFound,
-		/// <summary>To be added.</summary>
+		/// <summary>No directions could be found for the request.</summary>
 		DirectionsNotFound,
+		/// <summary>The data couldn't be decoded.</summary>
 		DecodingFailed,
 	}
 

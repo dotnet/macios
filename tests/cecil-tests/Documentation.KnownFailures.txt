@@ -808,7 +808,6 @@ F:LocalAuthentication.LAStatus.CompanionNotAvailable
 F:LocalAuthentication.LAStatus.InvalidDimension
 F:LocalAuthentication.LAStatus.WatchNotAvailable
 F:MapKit.MKAnnotationViewCollisionMode.None
-F:MapKit.MKErrorCode.DecodingFailed
 F:Metal.MTLAccelerationStructureSizes.AccelerationStructureSize
 F:Metal.MTLAccelerationStructureSizes.BuildScratchBufferSize
 F:Metal.MTLAccelerationStructureSizes.RefitScratchBufferSize

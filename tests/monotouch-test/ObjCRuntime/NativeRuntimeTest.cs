@@ -17,6 +17,25 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			AssertCollapsed ("^q", "^", "3");
 			AssertCollapsed ("@?", "@", "4");
 			AssertCollapsed ("^{CGRect={CGPoint=dd}{CGSize=dd}}", "^", "5");
+			AssertCollapsed ("^{CGRect={CGPoint=dd}{CGSize=dd}}i", "^i", "6");
+		}
+
+		[TestCase ("^{")]
+		[TestCase ("^{Outer={Inner=i")]
+		[TestCase ("^{Outer={Inner=i}")]
+		public void XamarinCollapseStructNameUnbalancedBraces (string input)
+		{
+			var sb = new StringBuilder (255);
+			var exception_gchandle = IntPtr.Zero;
+			try {
+				var rv = xamarin_collapse_struct_name (input, sb, sb.Capacity - 1, ref exception_gchandle);
+				Assert.That (rv, Is.EqualTo (0), "rv");
+				Assert.That (exception_gchandle, Is.Not.EqualTo (IntPtr.Zero), "exc");
+				Assert.That (sb.ToString (), Is.Empty, "actual");
+			} finally {
+				if (exception_gchandle != IntPtr.Zero)
+					GCHandle.FromIntPtr (exception_gchandle).Free ();
+			}
 		}
 
 		void AssertCollapsed (string input, string expected, string message)

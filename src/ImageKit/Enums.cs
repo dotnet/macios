@@ -63,14 +63,13 @@ namespace ImageKit {
 	};
 
 	// Untyped enum in ObjC
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the states of the image in an <see cref="ImageKit.IKImageBrowserCell" />.</summary>
 	public enum IKImageBrowserCellState : int {
-		/// <summary>To be added.</summary>
+		/// <summary>The cell has no image.</summary>
 		NoImage = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The cell's image is invalid.</summary>
 		Invalid = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The cell's image is ready to be displayed.</summary>
 		Ready = 2,
 	};
 

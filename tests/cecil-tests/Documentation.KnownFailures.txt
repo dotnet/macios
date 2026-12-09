@@ -48042,7 +48042,6 @@ T:BrowserEngineKit.BEWebContentProcess
 T:BrowserEngineKit.BEWebContentProcessCreateCallback
 T:BrowserEngineKit.NSObject_BEAccessibility
 T:BusinessChat.BCChatButton
-T:BusinessChat.BCChatButtonStyle
 T:BusinessChat.BCParameterName
 T:CallKit.CXSetTranslatingCallAction
 T:CarPlay.CPActionSheetTemplate

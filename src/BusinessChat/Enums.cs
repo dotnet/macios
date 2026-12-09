@@ -3,6 +3,7 @@
 
 namespace BusinessChat {
 
+	/// <summary>Enumerates the visual styles of a <see cref="BusinessChat.BCChatButton" />.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum BCChatButtonStyle : long {

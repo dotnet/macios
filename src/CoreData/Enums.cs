@@ -104,7 +104,7 @@ namespace CoreData {
 	public enum NSDeleteRule : ulong {
 		/// <summary>Nothing happens to the related objects.</summary>
 		NoAction,
-		/// <summary>The inverse relationship of the related objects is set to null.</summary>
+		/// <summary>The related objects stop referencing the deleted object in their inverse relationship.</summary>
 		Nullify,
 		/// <summary>The related objects are deleted too.</summary>
 		Cascade,

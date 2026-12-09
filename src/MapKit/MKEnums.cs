@@ -211,7 +211,6 @@ namespace MapKit {
 	}
 
 	/// <summary>Enumerates visibility behavior for marker titles.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MKFeatureVisibility : long {

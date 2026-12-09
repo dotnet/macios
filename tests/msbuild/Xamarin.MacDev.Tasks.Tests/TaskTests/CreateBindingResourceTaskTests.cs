@@ -102,11 +102,12 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (rv.ExitCode, Is.EqualTo (0), "ExitCode\n" + rv.Output.MergedOutput);
 		}
 
-		[TestCase (true, false, false)]
-		[TestCase (false, false, false)]
-		[TestCase (false, true, false)]
-		[TestCase (false, true, true)]
-		public void CopiesDebugSymbols (bool xcframework, bool dynamicLibrary, bool relativePath)
+		[TestCase (true, false, false, false)]
+		[TestCase (false, false, false, false)]
+		[TestCase (false, true, false, false)]
+		[TestCase (false, true, true, false)]
+		[TestCase (false, true, false, true)]
+		public void CopiesDebugSymbols (bool xcframework, bool dynamicLibrary, bool relativePath, bool subdirectory)
 		{
 			var tmpdir = Cache.CreateTemporaryDirectory ();
 			var slice = Path.Combine (tmpdir, "Test.xcframework", "ios-arm64");
@@ -130,7 +131,8 @@ namespace Xamarin.MacDev.Tasks {
 			root.AddImport (Path.Combine (Configuration.RootPath, "msbuild", "Xamarin.Shared", "Xamarin.Shared.targets"));
 			var prepare = root.AddTarget ("_PreparePostProcessing");
 			root.AddItem ("NativeReference", framework);
-			var nativePath = dynamicLibrary ? "App.app/libTest.dylib" : "App.app/Frameworks/Test.framework/Test";
+			var bundledLibraryPath = subdirectory ? "subdir/libTest.dylib" : "libTest.dylib";
+			var nativePath = dynamicLibrary ? "App.app/" + bundledLibraryPath : "App.app/Frameworks/Test.framework/Test";
 			if (dynamicLibrary) {
 				var sdkTargets = ProjectRootElement.Open (Path.Combine (Configuration.RootPath, "dotnet", "targets", "Xamarin.Shared.Sdk.targets"), Engine.ProjectCollection);
 				foreach (var target in sdkTargets.Targets.Where (v => v.Name == "_ComputeDynamicLibrariesToReidentify" || v.Name == "_UpdateWithReidentifiedDynamicLibraries"))
@@ -145,7 +147,10 @@ namespace Xamarin.MacDev.Tasks {
 				properties.AddProperty ("AppBundleExtension", ".app");
 				properties.AddProperty ("IsWatchApp", "true");
 				properties.AddProperty ("NoDSymUtil", "true");
-				root.AddItem ("_FileNativeReference", relativePath ? nativeName : framework).AddMetadata ("Kind", "Dynamic");
+				var nativeReference = root.AddItem ("_FileNativeReference", relativePath ? nativeName : framework);
+				nativeReference.AddMetadata ("Kind", "Dynamic");
+				if (subdirectory)
+					nativeReference.AddMetadata ("RelativePath", bundledLibraryPath);
 				prepare.DependsOnTargets = "_ComputeDynamicLibrariesToReidentify;_UpdateWithReidentifiedDynamicLibraries;_CollectItemsForPostProcessing";
 			} else {
 				var item = root.AddItem ("_PostProcessingItem", nativePath);
@@ -197,8 +202,11 @@ namespace Xamarin.MacDev.Tasks {
 
 			var app = Path.Combine (outputDirectory, "App.app");
 			Directory.CreateDirectory (Path.Combine (app, "Frameworks", "Test.framework"));
-			if (dynamicLibrary)
-				File.WriteAllText (Path.Combine (app, nativeName), "native binary");
+			if (dynamicLibrary) {
+				if (subdirectory)
+					Directory.CreateDirectory (Path.Combine (app, "subdir"));
+				File.WriteAllText (Path.Combine (app, bundledLibraryPath), "native binary");
+			}
 			File.WriteAllText (Path.Combine (app, "Info.plist"), @"<plist version=""1.0""><dict>
 	<key>CFBundleIdentifier</key><string>com.example.test</string>
 	<key>CFBundleName</key><string>App</string>

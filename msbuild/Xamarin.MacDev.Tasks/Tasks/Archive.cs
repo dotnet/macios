@@ -146,7 +146,7 @@ namespace Xamarin.MacDev.Tasks {
 				ArchiveDSym (DSYMDir, archiveDir);
 
 				// for each `.dylib` (file) inside `MonoBundle` there could be a corresponding `.dSYM` - e.g. when using an AOT mode
-				foreach (var dylib in Directory.GetFiles (UserDylibPath, "*.dylib")) {
+				foreach (var dylib in Directory.GetFiles (UserDylibPath, "*.dylib", SearchOption.AllDirectories)) {
 					var dsym = Path.Combine (AppBundleDir.ItemSpec, "..", Path.GetFileName (dylib) + ".dSYM");
 					ArchiveDSym (dsym, archiveDir);
 				}

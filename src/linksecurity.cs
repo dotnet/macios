@@ -13,7 +13,15 @@ namespace LinkSecurity {
 	/// <summary>Stores URLs that require additional security considerations and checks whether URLs are flagged.</summary>
 	[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 	[BaseType (typeof (NSObject))]
+	[DisableDefaultCtor]
 	interface LSLinkSecurityManager {
+#if !XAMCORE_5_0
+		/// <summary>Initializes a new Link Security manager. Use <see cref="SharedManager" /> instead.</summary>
+		[Obsolete ("Use 'SharedManager' instead.")]
+		[Export ("init")]
+		NativeHandle Constructor ();
+#endif
+
 		/// <summary>Gets the shared Link Security manager.</summary>
 		[Static]
 		[Export ("sharedManager", ArgumentSemantic.Strong)]

@@ -179,7 +179,7 @@ xamarin_track_finished_launching ()
 	NSNotificationName didFinishLaunchingNotification = NSApplicationDidFinishLaunchingNotification;
 #endif
 	NSNotificationCenter *center = NSNotificationCenter.defaultCenter;
-	id token = nil;
+	__block id token = nil;
 	token = [center addObserverForName: didFinishLaunchingNotification
 			object: nil
 			queue: nil

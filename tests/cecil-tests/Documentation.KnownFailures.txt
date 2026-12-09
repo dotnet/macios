@@ -50800,7 +50800,6 @@ T:QuickLookUI.QLPreviewView
 T:QuickLookUI.QLPreviewViewStyle
 T:ReplayKit.NSExtensionContext_RPBroadcastExtension
 T:ReplayKit.RPBroadcastActivityController
-T:ReplayKit.RPSampleBufferType
 T:ReplayKit.RPSystemBroadcastPickerView
 T:SafariServices.SFAddToHomeScreenActivityItemGetHomeScreenWebAppInfoCallback
 T:SafariServices.SFAddToHomeScreenActivityItemGetWebAppManifestCallback

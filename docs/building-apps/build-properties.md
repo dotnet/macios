@@ -723,20 +723,17 @@ for `Release` builds), unless `$(EnableDiagnostics)` is enabled.
 
 Controls which assemblies are compiled with ReadyToRun when using CoreCLR.
 
-When `true`, user assemblies are excluded from ReadyToRun so they remain
-debuggable. User assemblies are assemblies that do not come from a NuGet
-package. By default, only `System.Private.CoreLib` is a composite root;
-other framework and package code may run interpreted. This reduces build
-time and app size, but can reduce runtime performance.
+* `true`: Enables filtering. Currently, only `System.Private.CoreLib.dll`
+  is a ReadyToRun composite root. This keeps builds faster and apps smaller,
+  but more code may run interpreted. To compile all framework and NuGet
+  package assemblies while keeping user assemblies debuggable, leave
+  filtering enabled and set
+  [MauiReadyToRunNonUserAssemblies](#mauireadytorunnonuserassemblies) to `true`.
+* `false`: Disables filtering so all assemblies are compiled with ReadyToRun.
 
-Set this property to `false` to include user assemblies in ReadyToRun
-compilation too. To compile all non-user assemblies while keeping user
-assemblies debuggable, use
-[MauiReadyToRunNonUserAssemblies](#mauireadytorunnonuserassemblies) instead.
-
-The default is `true` when [MtouchDebug](#mtouchdebug) or
-[MmpDebug](#mmpdebug) is enabled, and otherwise filtering is disabled.
-This property only has an effect when ReadyToRun compilation is enabled.
+Filtering is enabled by default when [MtouchDebug](#mtouchdebug) or
+[MmpDebug](#mmpdebug) is enabled, and disabled otherwise. This property only
+has an effect when ReadyToRun compilation is enabled.
 
 ## GenerateApplicationManifest
 
@@ -1101,7 +1098,7 @@ recompilation.
 
 The default is `false`. This property only has an effect when using CoreCLR
 with ReadyToRun compilation and assembly filtering enabled. Despite its
-name, it can also be used in apps that do not use .NET MAUI.
+name, it can also be used in mobile apps that do not use .NET MAUI.
 
 ## MdimportPath
 

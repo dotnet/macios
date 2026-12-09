@@ -141,11 +141,11 @@ namespace MapKit {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'MKPinAnnotationView.PinTintColor' instead.")]
 	[Deprecated (PlatformName.MacOSX, 10, 11, message: "Use 'MKPinAnnotationView.PinTintColor' instead.")]
 	public enum MKPinAnnotationColor : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>A red pin.</summary>
 		Red,
-		/// <summary>To be added.</summary>
+		/// <summary>A green pin.</summary>
 		Green,
-		/// <summary>To be added.</summary>
+		/// <summary>A purple pin.</summary>
 		Purple,
 	}
 

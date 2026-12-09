@@ -50805,7 +50805,6 @@ T:SafariServices.SFAddToHomeScreenActivityItemGetHomeScreenWebAppInfoCallback
 T:SafariServices.SFAddToHomeScreenActivityItemGetWebAppManifestCallback
 T:SafariServices.SFAddToHomeScreenInfo
 T:SafariServices.SFAuthenticationError
-T:SafariServices.SFContentBlockerErrorCode
 T:SafariServices.SFExtension
 T:SafariServices.SFExtensionValidationHandler
 T:SafariServices.SFSafariApplication

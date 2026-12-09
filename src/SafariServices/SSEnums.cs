@@ -21,6 +21,7 @@ namespace SafariServices {
 		UrlSchemeNotAllowed = 1,
 	}
 
+	/// <summary>Enumerates errors that can occur when working with content blockers.</summary>
 	[NoMac]
 	[Deprecated (PlatformName.iOS, 10, 0, message: "Use 'SFErrorCode' enum.")]
 	[MacCatalyst (13, 4)]
@@ -28,13 +29,13 @@ namespace SafariServices {
 	[Native]
 	[ErrorDomain ("SFContentBlockerErrorDomain")]
 	public enum SFContentBlockerErrorCode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No error occurred.</summary>
 		Ok = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>No content blocker was found for the specified bundle ID.</summary>
 		NoExtensionFound = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The content blocker returned an extension item that didn't contain an attachment.</summary>
 		NoAttachmentFound = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>An error occurred that prevented the content blocker from loading.</summary>
 		LoadingInterrupted = 3,
 	}
 

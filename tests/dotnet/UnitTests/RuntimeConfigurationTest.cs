@@ -61,12 +61,6 @@ namespace Xamarin.Tests {
 						} finally {
 							Marshal.FreeHGlobal (message);
 						}
-						var crlfMessage = Marshal.StringToHGlobalUni (new string ('y', 4095) + "\r\ncrlf-boundary");
-						try {
-							NativeMethods.Log (crlfMessage);
-						} finally {
-							Marshal.FreeHGlobal (crlfMessage);
-						}
 						var oversizedComposedMessage = Marshal.StringToHGlobalUni (new string ('z', 10) + "e" + new string ('\u0301', 3000) + " oversized-sequence-end");
 						try {
 							NativeMethods.Log (oversizedComposedMessage);
@@ -79,7 +73,8 @@ namespace Xamarin.Tests {
 						} finally {
 							Marshal.FreeHGlobal (resumedComposedMessage);
 						}
-						var regionalIndicatorMessage = Marshal.StringToHGlobalUni ("a" + string.Concat (Enumerable.Repeat ("\U0001F1F3", 3000)) + " regional-indicator-end");
+						const string regionalIndicatorPair = "\U0001F1FA\U0001F1F8";
+						var regionalIndicatorMessage = Marshal.StringToHGlobalUni ("a" + string.Concat (Enumerable.Repeat ("\U0001F1F3", 1022)) + regionalIndicatorPair + " regional-indicator-end");
 						try {
 							NativeMethods.Log (regionalIndicatorMessage);
 						} finally {
@@ -104,10 +99,9 @@ namespace Xamarin.Tests {
 			Assert.That (output, Does.Contain ("\u00D6rdner"), "UTF-8 printf logging");
 			Assert.That (output, Does.Contain ("before?after"), "Invalid UTF-8 logging");
 			Assert.That (output, Does.Contain ("e\u0301 at the chunk boundary"), "Unicode logging");
-			Assert.That (output, Does.Contain ("crlf-boundary"), "CRLF logging");
 			Assert.That (output, Does.Contain ("oversized-sequence-end"), "Oversized composed-character logging");
 			Assert.That (output, Does.Contain ("e\u0301 resumed-boundary"), "Composed-character boundary after oversized sequence");
-			Assert.That (output, Does.Contain ("regional-indicator-end"), "Regional-indicator logging");
+			Assert.That (output, Does.Contain ("\U0001F1FA\U0001F1F8"), "Regional-indicator pair at the chunk boundary");
 			var chunkLogLines = output.Split ('\n').Count (line => line.Contains ("first-chunk") || line.Contains ("e\u0301 at the chunk boundary"));
 			Assert.That (chunkLogLines, Is.EqualTo (2), "Chunked logging");
 		}

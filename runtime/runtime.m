@@ -2628,9 +2628,10 @@ xamarin_format_uses_objc_string (const char *format)
 		}
 
 		while (*format != '\0') {
-			if (*format == '@')
+			// %S is NSString's UTF-16 conversion for legacy callers.
+			if (*format == '@' || *format == 'S')
 				return true;
-			if (strchr ("diouxXfFeEgGaAcspnCSDUO", *format) != NULL) {
+			if (strchr ("diouxXfFeEgGaAcspnCDUO", *format) != NULL) {
 				format++;
 				break;
 			}
@@ -2798,7 +2799,7 @@ xamarin_copy_path (NSString *candidate, char *path, size_t capacity)
 	}
 	if (candidate == nil || ![candidate getFileSystemRepresentation: path maxLength: capacity]) {
 		path [0] = 0;
-		LOG (PRODUCT ": Could not encode resource path without truncation: %@", candidate);
+		LOG_OBJC (PRODUCT ": Could not encode resource path without truncation: %@", candidate);
 		errno = candidate == nil ? EILSEQ : ENAMETOOLONG;
 		return false;
 	}
@@ -2825,20 +2826,25 @@ xamarin_locate_assembly_resource_for_root (const char *root, const char *culture
 	}
 
 	// arch-specific extension
-	if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/%@.%s", root_path, resource_name, xamarin_arch_name], path, pathlen)) {
-		LOG (PRODUCT ": Failed to construct path for resource: %s (4): %s", resource, xamarin_error_description (errno).text);
-		return false;
-	} else if (xamarin_file_exists (path)) {
-		return true;
+	NSString *architecture_name = xamarin_arch_name != NULL ? [NSString stringWithUTF8String: xamarin_arch_name] : nil;
+	if (architecture_name != nil) {
+		if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/%@.%@", root_path, resource_name, architecture_name], path, pathlen)) {
+			LOG (PRODUCT ": Failed to construct path for resource: %s (4): %s", resource, xamarin_error_description (errno).text);
+			return false;
+		} else if (xamarin_file_exists (path)) {
+			return true;
+		}
 	}
 
 #if !MONOMAC
 	// pointer-size subdirectory with arch-specific extension
-	if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/%@/%@.%s", root_path, @ARCH_SUBDIR, resource_name, xamarin_arch_name], path, pathlen)) {
-		LOG (PRODUCT ": Failed to construct path for resource: %s (5): %s", resource, xamarin_error_description (errno).text);
-		return false;
-	} else if (xamarin_file_exists (path)) {
-		return true;
+	if (architecture_name != nil) {
+		if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/%@/%@.%@", root_path, @ARCH_SUBDIR, resource_name, architecture_name], path, pathlen)) {
+			LOG (PRODUCT ": Failed to construct path for resource: %s (5): %s", resource, xamarin_error_description (errno).text);
+			return false;
+		} else if (xamarin_file_exists (path)) {
+			return true;
+		}
 	}
 
 	// pointer-size subdirectory

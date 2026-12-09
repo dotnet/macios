@@ -204,8 +204,9 @@ namespace Xamarin.Tests {
 				</Project>
 				"""));
 			var appProperties = GetDefaultProperties (runtimeIdentifiers: "iossimulator-arm64", includeRemoteProperties: true);
+			appProperties ["CopyAppBundle"] = "true";
 			DotNet.AssertBuild (appProject, appProperties);
-			var appFramework = Path.Combine (appDir, "bin", "Debug", ApplePlatform.iOS.ToFramework (), "iossimulator-arm64", "Consumer.app", "Frameworks", $"{xcodeProjName}.framework", xcodeProjName);
+			var appFramework = Path.Combine (appDir, "bin", "Debug", ApplePlatform.iOS.ToFramework (), "iossimulator-arm64", "AppBundle", "Consumer.app", "Frameworks", $"{xcodeProjName}.framework", xcodeProjName);
 			Assert.That (appFramework, Does.Exist, "Consumer app includes the framework from the nested binding resource ZIP");
 
 			rv = DotNet.AssertBuild (proj, properties, target: "Clean");

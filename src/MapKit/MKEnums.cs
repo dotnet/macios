@@ -57,17 +57,16 @@ namespace MapKit {
 
 	// NSUInteger -> MKDistanceFormatter.h
 	/// <summary>An enumeration whose values specify the units used with <see cref="MapKit.MKDistanceFormatter" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum MKDistanceFormatterUnits : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The units depend on the locale.</summary>
 		Default,
-		/// <summary>To be added.</summary>
+		/// <summary>Metric units are used.</summary>
 		Metric,
-		/// <summary>To be added.</summary>
+		/// <summary>Imperial units are used, with distances in feet and miles.</summary>
 		Imperial,
-		/// <summary>To be added.</summary>
+		/// <summary>Imperial units are used, with distances in yards and miles.</summary>
 		ImperialWithYards,
 	}
 

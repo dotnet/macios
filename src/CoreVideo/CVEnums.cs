@@ -120,23 +120,23 @@ namespace CoreVideo {
 	[Flags]
 	[MacCatalyst (13, 1)]
 	public enum CVTimeStampFlags : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The <see cref="CoreVideo.CVTimeStamp.VideoTime" /> field is valid.</summary>
 		VideoTimeValid = (1 << 0),
-		/// <summary>To be added.</summary>
+		/// <summary>The <see cref="CoreVideo.CVTimeStamp.HostTime" /> field is valid.</summary>
 		HostTimeValid = (1 << 1),
-		/// <summary>To be added.</summary>
+		/// <summary>The <see cref="CoreVideo.CVTimeStamp.SMPTETime" /> field is valid.</summary>
 		SMPTETimeValid = (1 << 2),
-		/// <summary>To be added.</summary>
+		/// <summary>The <see cref="CoreVideo.CVTimeStamp.VideoRefreshPeriod" /> field is valid.</summary>
 		VideoRefreshPeriodValid = (1 << 3),
-		/// <summary>To be added.</summary>
+		/// <summary>The <see cref="CoreVideo.CVTimeStamp.RateScalar" /> field is valid.</summary>
 		RateScalarValid = (1 << 4),
-		/// <summary>To be added.</summary>
+		/// <summary>The timestamp refers to the top field of an interlaced frame.</summary>
 		TopField = (1 << 16),
-		/// <summary>To be added.</summary>
+		/// <summary>The timestamp refers to the bottom field of an interlaced frame.</summary>
 		BottomField = (1 << 17),
-		/// <summary>To be added.</summary>
+		/// <summary>A combination of <see cref="VideoTimeValid" /> and <see cref="HostTimeValid" />: both the video time and the host time are valid.</summary>
 		VideoHostTimeValid = (VideoTimeValid | HostTimeValid),
-		/// <summary>To be added.</summary>
+		/// <summary>A combination of <see cref="TopField" /> and <see cref="BottomField" />, used to detect interlaced output.</summary>
 		IsInterlaced = (TopField | BottomField),
 	}
 

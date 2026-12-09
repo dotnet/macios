@@ -509,6 +509,14 @@ namespace Vision {
 		Two = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to generate foreground instance masks.</summary>
+	[Mac (14, 0), TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[Native]
+	enum VNGenerateForegroundInstanceMaskRequestRevision : ulong {
+		/// <summary>Revision 1 of the request.</summary>
+		One = 1,
+	}
+
 	/// <summary>Enumerates the revisions of the algorithm used to generate image feature prints.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
@@ -3845,9 +3853,24 @@ namespace Vision {
 		[DesignatedInitializer]
 		NativeHandle Constructor ([NullAllowed] VNRequestCompletionHandler completionHandler);
 
+#if XAMCORE_5_0
+		/// <inheritdoc cref="SaliencyResults" />
+		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
+		VNSaliencyImageObservation [] Results { get; }
+#else
+		[Obsolete ("Use 'SaliencyResults' instead. This property has the wrong result type.")]
 		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNRecognizedTextObservation [] Results { get; }
+#endif
+
+		/// <summary>Gets the observations that identify the parts of the image most likely to attract attention.</summary>
+		/// <value>The saliency observations, or <see langword="null" /> if the request has not run successfully.</value>
+		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[Sealed]
+		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
+		VNSaliencyImageObservation [] SaliencyResults { get; }
 
 		// We must inline the following 5 properties
 		// ('Revision', 'WeakSupportedRevisions', 'SupportedRevisions', 'DefaultRevision' and 'CurrentRevision')
@@ -5092,6 +5115,10 @@ namespace Vision {
 
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNInstanceMaskObservation [] Results { get; }
+
+		/// <summary>Gets or sets the revision of the algorithm used to generate foreground instance masks.</summary>
+		[Export ("revision")]
+		VNGenerateForegroundInstanceMaskRequestRevision Revision { get; set; }
 	}
 
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]

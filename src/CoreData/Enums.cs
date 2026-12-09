@@ -43,14 +43,14 @@ namespace CoreData {
 	}
 
 	// NUInteger -> NSAttributeDescription.h
-	/// <summary>An enumeration whose values define the valid types for <see cref="CoreData.NSAttributeType" /> objects.</summary>
+	/// <summary>Enumerates the value types of a <see cref="CoreData.NSAttributeDescription" />.</summary>
 	[Native]
 	public enum NSAttributeType : ulong {
 		/// <summary>Indicates an undefined type.</summary>
 		Undefined = 0,
 		/// <summary>Indicates a signed 16-bit integer.</summary>
 		Integer16 = 100,
-		/// <summary>Indicates a signed 32-bit integer..</summary>
+		/// <summary>Indicates a signed 32-bit integer.</summary>
 		Integer32 = 200,
 		/// <summary>Indicates a signed 64-bit integer.</summary>
 		Integer64 = 300,
@@ -62,7 +62,7 @@ namespace CoreData {
 		Float = 600,
 		/// <summary>Indicates an NSString.</summary>
 		String = 700,
-		/// <summary>Indicates a Boolean value</summary>
+		/// <summary>Indicates a Boolean value.</summary>
 		Boolean = 800,
 		/// <summary>Indicates an NSDate.</summary>
 		Date = 900,
@@ -78,6 +78,7 @@ namespace CoreData {
 		Transformable = 1800,
 		/// <summary>Indicates an Object ID.</summary>
 		ObjectID = 2000,
+		/// <summary>Indicates a composite attribute, which groups other attributes.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		CompositeAttributeType = 2100,
 	}

@@ -277,7 +277,6 @@ F:CoreAnimation.CATransform3D.M41
 F:CoreAnimation.CATransform3D.M42
 F:CoreAnimation.CATransform3D.M43
 F:CoreAnimation.CATransform3D.M44
-F:CoreData.NSAttributeType.CompositeAttributeType
 F:CoreData.NSPersistentStoreRequestType.BatchInsert
 F:CoreFoundation.CFNetworkErrors.NetServiceMissingRequiredConfiguration
 F:CoreFoundation.CGAffineTransformComponents.HorizontalShear

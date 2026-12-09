@@ -41,14 +41,15 @@ namespace CoreVideo {
 		ShouldPropagate = 1,
 	}
 
-	/// <summary>An enumeration that flags whether a <see cref="CoreVideo.CVPixelBuffer" /> is read-only or not.</summary>
+	/// <summary>Flags that specify how the base address of a <see cref="CoreVideo.CVPixelBuffer" /> is locked and unlocked.</summary>
+	/// <remarks>Pass the same flags to <see cref="CoreVideo.CVPixelBuffer.Lock(CoreVideo.CVPixelBufferLock)" /> and <see cref="CoreVideo.CVPixelBuffer.Unlock(CoreVideo.CVPixelBufferLock)" />; using different flags for the lock and the unlock results in undefined behavior.</remarks>
 	[Flags]
 	[MacCatalyst (13, 1)]
 	[NativeName ("CVPixelBufferLockFlags")]
 	public enum CVPixelBufferLock : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The pixel data might be modified while the buffer is locked.</summary>
 		None = 0x00000000,
-		/// <summary>To be added.</summary>
+		/// <summary>The pixel data will not be modified while the buffer is locked, which avoids invalidating any existing caches of the buffer contents.</summary>
 		ReadOnly = 0x00000001,
 	}
 

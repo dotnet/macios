@@ -1,29 +1,29 @@
 <Dependencies>
   <ProductDependencies>
-    <Dependency Name="Microsoft.NET.Sdk" Version="12.0.100-alpha.1.26607.102">
+    <Dependency Name="Microsoft.NET.Sdk" Version="12.0.100-alpha.1.26608.101">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>f93b171880af79d855aa4279b75c97be7f86627e</Sha>
+      <Sha>89bf6a9de2a5f017cda702e7d0f92b6d333e8861</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.NET.ILLink" Version="12.0.0-alpha.1.26607.102">
+    <Dependency Name="Microsoft.NET.ILLink" Version="12.0.0-alpha.1.26608.101">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>f93b171880af79d855aa4279b75c97be7f86627e</Sha>
+      <Sha>89bf6a9de2a5f017cda702e7d0f92b6d333e8861</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.NET.ILLink.Tasks" Version="12.0.0-alpha.1.26607.102">
+    <Dependency Name="Microsoft.NET.ILLink.Tasks" Version="12.0.0-alpha.1.26608.101">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>f93b171880af79d855aa4279b75c97be7f86627e</Sha>
+      <Sha>89bf6a9de2a5f017cda702e7d0f92b6d333e8861</Sha>
     </Dependency>
     <!-- Set TRACKING_DOTNET_RUNTIME_SEPARATELY to something in Make.config if changing the version outside of dependency flow -->
-    <Dependency Name="Microsoft.NETCore.App.Ref" Version="12.0.0-alpha.1.26607.102">
+    <Dependency Name="Microsoft.NETCore.App.Ref" Version="12.0.0-alpha.1.26608.101">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>f93b171880af79d855aa4279b75c97be7f86627e</Sha>
+      <Sha>89bf6a9de2a5f017cda702e7d0f92b6d333e8861</Sha>
     </Dependency>
     <Dependency Name="Microsoft.Apple.Tools.MaciOS" Version="1.0.0-preview.1.26576.1">
       <Uri>https://github.com/dotnet/macios-devtools</Uri>
       <Sha>4aec2a75386539a7d4edd859774456d99a1142e8</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.DotNet.Cecil" Version="0.11.5-preview.26607.102">
+    <Dependency Name="Microsoft.DotNet.Cecil" Version="0.11.5-preview.26608.101">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>f93b171880af79d855aa4279b75c97be7f86627e</Sha>
+      <Sha>89bf6a9de2a5f017cda702e7d0f92b6d333e8861</Sha>
     </Dependency>
     <!-- This is a subscription of the .NET 11/Xcode 27.2 versions of our packages -->
     <Dependency Name="Microsoft.MacCatalyst.Sdk.net11.0_27.2" Version="27.2.11084">
@@ -44,25 +44,25 @@
     </Dependency>
   </ProductDependencies>
   <ToolsetDependencies>
-    <Dependency Name="Microsoft.DotNet.Build.Tasks.Feed" Version="12.0.0-beta.26607.102">
+    <Dependency Name="Microsoft.DotNet.Build.Tasks.Feed" Version="12.0.0-beta.26608.101">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>f93b171880af79d855aa4279b75c97be7f86627e</Sha>
+      <Sha>89bf6a9de2a5f017cda702e7d0f92b6d333e8861</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.DotNet.SharedFramework.Sdk" Version="12.0.0-beta.26607.102">
+    <Dependency Name="Microsoft.DotNet.SharedFramework.Sdk" Version="12.0.0-beta.26608.101">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>f93b171880af79d855aa4279b75c97be7f86627e</Sha>
+      <Sha>89bf6a9de2a5f017cda702e7d0f92b6d333e8861</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.TemplateEngine.Authoring.Tasks" Version="12.0.100-alpha.1.26607.102">
+    <Dependency Name="Microsoft.TemplateEngine.Authoring.Tasks" Version="12.0.100-alpha.1.26608.101">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>f93b171880af79d855aa4279b75c97be7f86627e</Sha>
+      <Sha>89bf6a9de2a5f017cda702e7d0f92b6d333e8861</Sha>
     </Dependency>
     <Dependency Name="Microsoft.DotNet.XHarness.iOS.Shared" Version="11.0.0-prerelease.26569.1">
       <Uri>https://github.com/dotnet/xharness</Uri>
       <Sha>3aef03a84ca48d693e99157858c6d5d1f0b9ee57</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.DotNet.Arcade.Sdk" Version="12.0.0-beta.26607.102">
+    <Dependency Name="Microsoft.DotNet.Arcade.Sdk" Version="12.0.0-beta.26608.101">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>f93b171880af79d855aa4279b75c97be7f86627e</Sha>
+      <Sha>89bf6a9de2a5f017cda702e7d0f92b6d333e8861</Sha>
       <SourceBuild RepoName="arcade" ManagedOnly="true" />
     </Dependency>
   </ToolsetDependencies>

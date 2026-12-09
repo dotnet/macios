@@ -57,45 +57,45 @@ namespace CoreVideo {
 	/// <summary>Possible status codes for CoreVideo functions.</summary>
 	[MacCatalyst (13, 1)]
 	public enum CVReturn : int {
-		/// <summary>The method executed successfully.</summary>
+		/// <summary>The function completed successfully.</summary>
 		Success = 0,
-		/// <summary>Internal marker</summary>
+		/// <summary>Marks the beginning of the range of Core Video status codes.</summary>
 		First = -6660,
-		/// <summary>Generic error message.</summary>
+		/// <summary>An unspecified error occurred.</summary>
 		Error = First,
-		/// <summary>Caller passed an invalid argument.</summary>
+		/// <summary>At least one argument is invalid, either because it is out of range or because it has the wrong type.</summary>
 		InvalidArgument = -6661,
-		/// <summary>Allocation failed.</summary>
+		/// <summary>A buffer or buffer pool could not be allocated, most likely because of a lack of resources.</summary>
 		AllocationFailed = -6662,
 		/// <summary>The operation is not supported.</summary>
 		Unsupported = -6663,
-		/// <summary>The specified display is invalid</summary>
+		/// <summary>A display link cannot be created for the specified display.</summary>
 		InvalidDisplay = -6670,
-		/// <summary>The displauy link is already running.</summary>
+		/// <summary>The display link has already been started and is running.</summary>
 		DisplayLinkAlreadyRunning = -6671,
-		/// <summary>The display link is not running</summary>
+		/// <summary>The display link has not been started.</summary>
 		DisplayLinkNotRunning = -6672,
-		/// <summary>There are no callbacks registered for the specified display link.</summary>
+		/// <summary>The display link's output callback has not been set.</summary>
 		DisplayLinkCallbacksNotSet = -6673,
-		/// <summary>The specified pixel format is not valid.</summary>
+		/// <summary>The requested pixel format is not supported for this buffer type.</summary>
 		InvalidPixelFormat = -6680,
-		/// <summary>Invalid buffer size.</summary>
+		/// <summary>The requested size, most likely too large, is not supported for this buffer type.</summary>
 		InvalidSize = -6681,
-		/// <summary>The specified pixel buffer attributes are not valid.</summary>
+		/// <summary>A buffer cannot be created with the specified attributes.</summary>
 		InvalidPixelBufferAttributes = -6682,
-		/// <summary>The pixel format is not compatible with OpenGL.</summary>
+		/// <summary>The buffer cannot be used with OpenGL because OpenGL does not support its size, pixel format, or attributes.</summary>
 		PixelBufferNotOpenGLCompatible = -6683,
-		/// <summary>The pixel buffer is not compatible with Metal.</summary>
+		/// <summary>The buffer cannot be used with Metal because Metal does not support its size, pixel format, or attributes.</summary>
 		PixelBufferNotMetalCompatible = -6684,
-		/// <summary>Performing this operation would exceed the allocation threshold.</summary>
+		/// <summary>The allocation failed because it would have exceeded the pool's allocation threshold.</summary>
 		WouldExceedAllocationThreshold = -6689,
-		/// <summary>Failure to allocate the pool.</summary>
+		/// <summary>The allocation for the buffer pool failed, most likely because of a lack of resources or out-of-range parameters.</summary>
 		PoolAllocationFailed = -6690,
-		/// <summary>It is not possible to create a buffer pool with the specified attributes.</summary>
+		/// <summary>A buffer pool cannot be created with the specified attributes.</summary>
 		InvalidPoolAttributes = -6691,
-		/// <summary>The method will retry.</summary>
+		/// <summary>A scan of the buffer pool did not complete because of a concurrent operation; the scan can be retried.</summary>
 		Retry = -6692,
-		/// <summary>Internal marker.</summary>
+		/// <summary>Marks the end of the range of Core Video status codes.</summary>
 		Last = -6699,
 	}
 

@@ -528,7 +528,7 @@ monotouch_connect_wifi (NSMutableArray *ips)
 				family = sin->sin_family = AF_INET;
 				sin->sin_port = htons (listen_port);
 				family_str = "IPv4";
-			} else if (rv == 0 && (rv = inet_pton (AF_INET6, ip, &sin6->sin6_addr)) == 1) {
+			} else if (rv == 0 && inet_pton (AF_INET6, ip, &sin6->sin6_addr) == 1) {
 				len = sin6->sin6_len = sizeof (struct sockaddr_in6);
 				family = sin6->sin6_family = AF_INET6;
 				sin6->sin6_port = htons (listen_port);
@@ -585,9 +585,9 @@ monotouch_connect_wifi (NSMutableArray *ips)
 			tv.tv_sec = connection_timeout;
 			tv.tv_usec = 0;
 			
-			FD_ZERO (&rset);
-			FD_ZERO (&wset);
-			FD_ZERO (&xset);
+			FD_ZERO (&rset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
+			FD_ZERO (&wset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
+			FD_ZERO (&xset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
 			
 			for (i = 0; i < ip_count; i++) {
 				if (sockets[i] < 0)
@@ -737,7 +737,7 @@ monotouch_connect_usb ()
 	start.tv_sec = 0;
 	start.tv_usec = 0;
 	do {
-		FD_ZERO (&rset);
+		FD_ZERO (&rset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
 		FD_SET (listen_socket, &rset);
 
 		do {
@@ -877,7 +877,7 @@ port_forward_thread (void *arg)
 			// tearing down the connection. Rebuild the fd_set on each select attempt, since
 			// select modifies it (and leaves it unspecified on EINTR).
 			do {
-				FD_ZERO (&rset);
+				FD_ZERO (&rset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
 				FD_SET (src_fd, &rset);
 				FD_SET (dst_fd, &rset);
 				int maxfd = (src_fd > dst_fd ? src_fd : dst_fd) + 1;
@@ -1131,7 +1131,7 @@ int monotouch_debug_connect (NSMutableArray *ips, int debug_port, int output_por
 			family = sin->sin_family = AF_INET;
 			sin->sin_port = htons (output_port);
 			family_str = "IPv4";
-		} else if (rv == 0 && (rv = inet_pton (AF_INET6, ip, &sin6->sin6_addr)) == 1) {
+		} else if (rv == 0 && inet_pton (AF_INET6, ip, &sin6->sin6_addr) == 1) {
 			len = sin6->sin6_len = sizeof (struct sockaddr_in6);
 			family = sin6->sin6_family = AF_INET6;
 			sin6->sin6_port = htons (output_port);
@@ -1188,9 +1188,9 @@ int monotouch_debug_connect (NSMutableArray *ips, int debug_port, int output_por
 		tv.tv_sec = 2;
 		tv.tv_usec = 0;
 		
-		FD_ZERO (&rset);
-		FD_ZERO (&wset);
-		FD_ZERO (&xset);
+		FD_ZERO (&rset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
+		FD_ZERO (&wset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
+		FD_ZERO (&xset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
 		
 		for (i = 0; i < ip_count; i++) {
 			if (sockets[i] < 0)

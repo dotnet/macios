@@ -84,6 +84,7 @@ namespace SafariServices {
 		Cancel,
 	}
 
+	/// <summary>Enumerates the errors that an authentication session can report.</summary>
 	[NoMac]
 	[Native]
 	[ErrorDomain ("SFAuthenticationErrorDomain")]
@@ -91,7 +92,7 @@ namespace SafariServices {
 	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'ASWebAuthenticationSessionErrorCode' instead.")]
 	public enum SFAuthenticationError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The user canceled the login, either by canceling the permission alert or by dismissing the authentication web page.</summary>
 		CanceledLogin = 1,
 	}
 }

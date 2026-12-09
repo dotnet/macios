@@ -50804,7 +50804,6 @@ T:ReplayKit.RPSystemBroadcastPickerView
 T:SafariServices.SFAddToHomeScreenActivityItemGetHomeScreenWebAppInfoCallback
 T:SafariServices.SFAddToHomeScreenActivityItemGetWebAppManifestCallback
 T:SafariServices.SFAddToHomeScreenInfo
-T:SafariServices.SFAuthenticationError
 T:SafariServices.SFExtension
 T:SafariServices.SFExtensionValidationHandler
 T:SafariServices.SFSafariApplication

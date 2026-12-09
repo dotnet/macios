@@ -76,8 +76,18 @@ namespace AVFoundation {
 	/// <summary>A delegate that defines the handler for <see cref="AVFoundation.AVAssetImageGenerator.GenerateCGImagesAsynchronously(Foundation.NSValue[],AVFoundation.AVAssetImageGeneratorCompletionHandler)" />.</summary>
 	/// <remarks>To be added.</remarks>
 	delegate void AVAssetImageGeneratorCompletionHandler (CMTime requestedTime, IntPtr imageRef, CMTime actualTime, AVAssetImageGeneratorResult result, [NullAllowed] NSError error);
+	/// <summary>Represents the completion handler for generating images asynchronously for multiple requested times with an <see cref="AVFoundation.AVAssetImageGenerator" />. It is called once for each requested time.</summary>
+	/// <param name="requestedTime">The time the image was requested for.</param>
+	/// <param name="imageRef">The generated image, or <see langword="null" /> if no image could be generated.</param>
+	/// <param name="actualTime">The time the image was actually generated for.</param>
+	/// <param name="result">Whether the image was generated, failed, or the request was canceled.</param>
+	/// <param name="error">The error if the image could not be generated, otherwise <see langword="null" />.</param>
 	delegate void AVAssetImageGeneratorCompletionHandler2 (CMTime requestedTime, [NullAllowed] CGImage imageRef, CMTime actualTime, AVAssetImageGeneratorResult result, [NullAllowed] NSError error);
 #endif
+	/// <summary>Represents the completion handler for generating a single image asynchronously with an <see cref="AVFoundation.AVAssetImageGenerator" />.</summary>
+	/// <param name="imageRef">The generated image, or <see langword="null" /> if no image could be generated.</param>
+	/// <param name="actualTime">The time the image was actually generated for.</param>
+	/// <param name="error">The error if the image could not be generated, otherwise <see langword="null" />.</param>
 	delegate void AVAssetImageGenerateAsynchronouslyForTimeCompletionHandler ([NullAllowed] CGImage imageRef, CMTime actualTime, [NullAllowed] NSError error);
 	/// <param name="finished">To be added.</param>
 	/// <summary>A delegate that defines the completion handler for various methods in <see cref="AVFoundation.AVPlayer" /> and <see cref="AVFoundation.AVPlayerItem" /></summary>
@@ -85,6 +95,10 @@ namespace AVFoundation {
 	delegate void AVCompletion (bool finished);
 	/// <summary>The delegate for <see cref="AVFoundation.AVCaptureDevice.RequestAccessForMediaTypeAsync(Foundation.NSString)" />.</summary>
 	delegate void AVRequestAccessStatus (bool accessGranted);
+	/// <summary>Represents the callback that supplies input data to an <see cref="AVFoundation.AVAudioConverter" /> during conversion.</summary>
+	/// <param name="inNumberOfPackets">The number of packets the converter needs.</param>
+	/// <param name="outStatus">Set this to indicate whether data is provided, no data is available right now, or the end of the stream was reached.</param>
+	/// <returns>A buffer containing the input data, or <see langword="null" /> if no data is provided.</returns>
 	delegate AVAudioBuffer AVAudioConverterInputHandler (uint inNumberOfPackets, out AVAudioConverterInputStatus outStatus);
 
 	[MacCatalyst (13, 1)]
@@ -1106,6 +1120,11 @@ namespace AVFoundation {
 		nuint Bus { get; }
 	}
 
+	/// <summary>Represents the block that renders audio from an <see cref="AVFoundation.AVAudioEngine" /> in manual rendering mode.</summary>
+	/// <param name="numberOfFrames">The number of frames to render.</param>
+	/// <param name="outBuffer">The buffers the rendered audio is written to.</param>
+	/// <param name="outError">On return, the error code if rendering failed.</param>
+	/// <returns>The status of the rendering operation.</returns>
 	[MacCatalyst (13, 1)]
 	delegate AVAudioEngineManualRenderingStatus AVAudioEngineManualRenderingBlock (/* AVAudioFrameCount = uint */ uint numberOfFrames, AudioBuffers outBuffer, [NullAllowed] /* OSStatus */ ref int outError);
 
@@ -2112,6 +2131,9 @@ namespace AVFoundation {
 
 	}
 
+	/// <summary>Represents the block that is called by the audio engine to get input audio for the input node in manual rendering mode.</summary>
+	/// <param name="frameCount">The number of frames of input audio requested.</param>
+	/// <returns>The buffers containing the input audio.</returns>
 	[MacCatalyst (13, 1)]
 	delegate AudioBuffers AVAudioIONodeInputBlock (uint frameCount);
 
@@ -2160,6 +2182,8 @@ namespace AVFoundation {
 #endif
 	}
 
+	/// <summary>Represents the listener that is called when a speech activity event, such as speech starting or ending, occurs while the audio input is muted.</summary>
+	/// <param name="event">The speech activity event.</param>
 	delegate void AVAudioInputNodeMutedSpeechEventListener (AVAudioVoiceProcessingSpeechActivityEvent @event);
 
 	/// <summary>A <see cref="AVFoundation.AVAudioBuffer" /> for use with PCM formats.</summary>
@@ -5904,7 +5928,13 @@ namespace AVFoundation {
 		void LoadTracksWithMediaType (AVMediaTypes mediaType, AVAssetLoadTracksCallback completionHandler);
 	}
 
+	/// <summary>Represents the completion handler for loading a single track from an <see cref="AVFoundation.AVAsset" />.</summary>
+	/// <param name="track">The loaded track, or <see langword="null" /> if it could not be loaded.</param>
+	/// <param name="error">The error if the track could not be loaded, otherwise <see langword="null" />.</param>
 	delegate void AVAssetLoadTrackCallback ([NullAllowed] AVAssetTrack track, [NullAllowed] NSError error);
+	/// <summary>Represents the completion handler for loading multiple tracks from an <see cref="AVFoundation.AVAsset" />.</summary>
+	/// <param name="tracks">The loaded tracks, or <see langword="null" /> if they could not be loaded.</param>
+	/// <param name="error">The error if the tracks could not be loaded, otherwise <see langword="null" />.</param>
 	delegate void AVAssetLoadTracksCallback ([NullAllowed] AVAssetTrack [] tracks, [NullAllowed] NSError error);
 
 	interface IAVFragmentMinding { }
@@ -7042,6 +7072,9 @@ namespace AVFoundation {
 		void DidOutputSegmentData (AVAssetWriter writer, NSData segmentData, AVAssetSegmentType segmentType);
 	}
 
+	/// <summary>Represents the completion handler for replenishing the capacity of an <see cref="AVFoundation.AVProVideoStorage" />.</summary>
+	/// <param name="remainingCapacity">The capacity that remains after the operation.</param>
+	/// <param name="error">The error if the operation failed, otherwise <see langword="null" />.</param>
 	delegate void AVProVideoStorageReplenishCapacityCompletionHandler (nint remainingCapacity, [NullAllowed] NSError error);
 
 	[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
@@ -7076,8 +7109,13 @@ namespace AVFoundation {
 		HashSet<AVProVideoStorageBusyReason> BusyReasons { get; }
 	}
 
+	/// <summary>Represents the callback that is called for each segment that an asset writing planner plans for a track.</summary>
+	/// <param name="segmentWriteRequest">The request describing the segment to write.</param>
 	delegate void AVAssetWritingPlannerSegmentCallback (AVPlannedSegmentWritingRequest segmentWriteRequest);
 
+	/// <summary>Represents the completion handler for executing an asset writing plan.</summary>
+	/// <param name="assemblyComposition">The composition that assembles the written segments, or <see langword="null" /> if the plan failed.</param>
+	/// <param name="error">The error if the plan could not be executed, otherwise <see langword="null" />.</param>
 	delegate void AVAssetWritingPlannerCompletionHandler ([NullAllowed] AVComposition assemblyComposition, [NullAllowed] NSError error);
 
 	[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
@@ -13166,7 +13204,13 @@ namespace AVFoundation {
 		void LoadTracksWithMediaCharacteristic (string mediaCharacteristic, AVMovieLoadTracksCallback completionHandler);
 	}
 
+	/// <summary>Represents the completion handler for loading a single track from an <see cref="AVFoundation.AVMovie" />.</summary>
+	/// <param name="track">The loaded track, or <see langword="null" /> if it could not be loaded.</param>
+	/// <param name="error">The error if the track could not be loaded, otherwise <see langword="null" />.</param>
 	delegate void AVMovieLoadTrackCallback ([NullAllowed] AVMovieTrack track, [NullAllowed] NSError error);
+	/// <summary>Represents the completion handler for loading multiple tracks from an <see cref="AVFoundation.AVMovie" />.</summary>
+	/// <param name="tracks">The loaded tracks, or <see langword="null" /> if they could not be loaded.</param>
+	/// <param name="error">The error if the tracks could not be loaded, otherwise <see langword="null" />.</param>
 	delegate void AVMovieLoadTracksCallback ([NullAllowed] AVMovieTrack [] tracks, [NullAllowed] NSError error);
 
 	[NoTV]
@@ -13315,7 +13359,13 @@ namespace AVFoundation {
 		int GetUnusedTrackId ();
 	}
 
+	/// <summary>Represents the completion handler for loading a single track from an <see cref="AVFoundation.AVMutableMovie" />.</summary>
+	/// <param name="track">The loaded track, or <see langword="null" /> if it could not be loaded.</param>
+	/// <param name="error">The error if the track could not be loaded, otherwise <see langword="null" />.</param>
 	delegate void AVMutableMovieLoadTrackCallback ([NullAllowed] AVMutableMovieTrack track, [NullAllowed] NSError error);
+	/// <summary>Represents the completion handler for loading multiple tracks from an <see cref="AVFoundation.AVMutableMovie" />.</summary>
+	/// <param name="tracks">The loaded tracks, or <see langword="null" /> if they could not be loaded.</param>
+	/// <param name="error">The error if the tracks could not be loaded, otherwise <see langword="null" />.</param>
 	delegate void AVMutableMovieLoadTracksCallback ([NullAllowed] AVMutableMovieTrack [] tracks, [NullAllowed] NSError error);
 
 	[NoTV]
@@ -13578,7 +13628,13 @@ namespace AVFoundation {
 		void LoadTracksWithMediaCharacteristic (string mediaCharacteristic, AVFragmentedMovieLoadTracksCallback completionHandler);
 	}
 
+	/// <summary>Represents the completion handler for loading a single track from an <see cref="AVFoundation.AVFragmentedMovie" />.</summary>
+	/// <param name="track">The loaded track, or <see langword="null" /> if it could not be loaded.</param>
+	/// <param name="error">The error if the track could not be loaded, otherwise <see langword="null" />.</param>
 	delegate void AVFragmentedMovieLoadTrackCallback ([NullAllowed] AVFragmentedMovieTrack track, [NullAllowed] NSError error);
+	/// <summary>Represents the completion handler for loading multiple tracks from an <see cref="AVFoundation.AVFragmentedMovie" />.</summary>
+	/// <param name="tracks">The loaded tracks, or <see langword="null" /> if they could not be loaded.</param>
+	/// <param name="error">The error if the tracks could not be loaded, otherwise <see langword="null" />.</param>
 	delegate void AVFragmentedMovieLoadTracksCallback ([NullAllowed] AVFragmentedMovieTrack [] tracks, [NullAllowed] NSError error);
 
 	[NoTV]
@@ -14212,7 +14268,13 @@ namespace AVFoundation {
 		void LoadTracksWithMediaCharacteristic (string mediaCharacteristic, AVCompositionLoadTracksCallback completionHandler);
 	}
 
+	/// <summary>Represents the completion handler for loading a single track from an <see cref="AVFoundation.AVComposition" />.</summary>
+	/// <param name="track">The loaded track, or <see langword="null" /> if it could not be loaded.</param>
+	/// <param name="error">The error if the track could not be loaded, otherwise <see langword="null" />.</param>
 	delegate void AVCompositionLoadTrackCallback ([NullAllowed] AVCompositionTrack track, [NullAllowed] NSError error);
+	/// <summary>Represents the completion handler for loading multiple tracks from an <see cref="AVFoundation.AVComposition" />.</summary>
+	/// <param name="tracks">The loaded tracks, or <see langword="null" /> if they could not be loaded.</param>
+	/// <param name="error">The error if the tracks could not be loaded, otherwise <see langword="null" />.</param>
 	delegate void AVCompositionLoadTracksCallback ([NullAllowed] AVCompositionTrack [] tracks, [NullAllowed] NSError error);
 
 	[MacCatalyst (13, 1)]
@@ -14270,6 +14332,8 @@ namespace AVFoundation {
 		void Insert (CMTimeRange timeRange, AVAsset asset, CMTime startTime, AVMutableCompositionInsertHandler completionHandler);
 	}
 
+	/// <summary>Represents the completion handler for inserting a time range of an asset into an <see cref="AVFoundation.AVMutableComposition" />.</summary>
+	/// <param name="error">The error if the insertion failed, otherwise <see langword="null" />.</param>
 	delegate void AVMutableCompositionInsertHandler ([NullAllowed] NSError error);
 
 	[MacCatalyst (13, 1)]
@@ -14969,8 +15033,16 @@ namespace AVFoundation {
 		AVSpatialVideoConfiguration [] SpatialVideoConfigurations { get; }
 	}
 
+	/// <summary>Represents the completion handler for determining whether a video composition is valid.</summary>
+	/// <param name="isValid"><see langword="true" /> if the video composition is valid, <see langword="false" /> otherwise.</param>
+	/// <param name="error">The error if the validity could not be determined, otherwise <see langword="null" />.</param>
 	delegate void AVVideoCompositionDetermineValidityCallback (bool isValid, [NullAllowed] NSError error);
+	/// <summary>Represents the callback that filters each frame when an <see cref="AVFoundation.AVVideoComposition" /> is applied.</summary>
+	/// <param name="applier">The request that provides the source image and receives the filtered image.</param>
 	delegate void AVVideoCompositionCreateApplier (AVAsynchronousCIImageFilteringRequest applier);
+	/// <summary>Represents the completion handler for creating an <see cref="AVFoundation.AVVideoComposition" />.</summary>
+	/// <param name="videoComposition">The created video composition, or <see langword="null" /> if it could not be created.</param>
+	/// <param name="error">The error if the video composition could not be created, otherwise <see langword="null" />.</param>
 	delegate void AVVideoCompositionCreateCallback ([NullAllowed] AVVideoComposition videoComposition, [NullAllowed] NSError error);
 
 	[MacCatalyst (13, 1)]
@@ -15156,7 +15228,12 @@ namespace AVFoundation {
 		NSObject [] OutputBufferDescription { get; set; }
 	}
 
+	/// <summary>Represents the callback that filters each frame when an <see cref="AVFoundation.AVMutableVideoComposition" /> is applied.</summary>
+	/// <param name="request">The request that provides the source image and receives the filtered image.</param>
 	delegate void AVMutableVideoCompositionCreateApplier (AVAsynchronousCIImageFilteringRequest request);
+	/// <summary>Represents the completion handler for creating an <see cref="AVFoundation.AVMutableVideoComposition" />.</summary>
+	/// <param name="videoComposition">The created video composition, or <see langword="null" /> if it could not be created.</param>
+	/// <param name="error">The error if the video composition could not be created, otherwise <see langword="null" />.</param>
 	delegate void AVMutableVideoCompositionCreateCallback ([NullAllowed] AVMutableVideoComposition videoComposition, [NullAllowed] NSError error);
 
 	[MacCatalyst (13, 1)]
@@ -18366,6 +18443,9 @@ namespace AVFoundation {
 		Audio,
 	}
 
+	/// <summary>Represents the completion handler for changing the dynamic aspect ratio of an <see cref="AVFoundation.AVCaptureDevice" />.</summary>
+	/// <param name="syncTime">The time at which the new aspect ratio takes effect.</param>
+	/// <param name="error">The error if the aspect ratio could not be set, otherwise <see langword="null" />.</param>
 	delegate void AVCaptureDeviceSetDynamicAspectRatioCallback (CMTime syncTime, [NullAllowed] NSError error);
 
 	/// <summary>Support for accessing the audio and video capture hardware for AVCaptureSession.</summary>
@@ -23180,7 +23260,11 @@ namespace AVFoundation {
 		bool PrefersAssistiveTechnologySettings { get; set; }
 	}
 
+	/// <summary>Represents the callback that receives the synthesized audio when writing an utterance with an <see cref="AVFoundation.AVSpeechSynthesizer" />.</summary>
+	/// <param name="buffer">A buffer with a part of the synthesized audio.</param>
 	delegate void AVSpeechSynthesizerBufferCallback (AVAudioBuffer buffer);
+	/// <summary>Represents the callback that receives the speech markers when writing an utterance with an <see cref="AVFoundation.AVSpeechSynthesizer" />.</summary>
+	/// <param name="markers">The markers for the synthesized speech.</param>
 	delegate void AVSpeechSynthesizerMarkerCallback (AVSpeechSynthesisMarker [] markers);
 
 	[MacCatalyst (13, 1)]
@@ -23283,6 +23367,8 @@ namespace AVFoundation {
 		AVSpeechSynthesisPersonalVoiceAuthorizationStatus PersonalVoiceAuthorizationStatus { get; }
 	}
 
+	/// <summary>Represents the completion handler for requesting authorization to use personal voices with an <see cref="AVFoundation.AVSpeechSynthesizer" />.</summary>
+	/// <param name="status">The resulting authorization status.</param>
 	delegate void AVSpeechSynthesizerRequestPersonalVoiceAuthorizationCallback (AVSpeechSynthesisPersonalVoiceAuthorizationStatus status);
 
 	interface IAVSpeechSynthesizerDelegate { }
@@ -23790,6 +23876,10 @@ namespace AVFoundation {
 		void SelectMediaOption ([NullAllowed] AVMediaSelectionOption mediaSelectionOption, AVMediaSelectionGroup mediaSelectionGroup);
 	}
 
+	/// <summary>Represents the callback that is called when a sequencer reaches a user event.</summary>
+	/// <param name="track">The track that contains the user event.</param>
+	/// <param name="userData">The data attached to the user event.</param>
+	/// <param name="timeStamp">The position of the event in the track, in beats.</param>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	delegate void AVAudioSequencerUserCallback (AVMusicTrack track, NSData userData, double timeStamp);
 
@@ -23945,6 +24035,10 @@ namespace AVFoundation {
 		void ReverseEvents ();
 	}
 
+	/// <summary>Represents the block that is called for each music event while enumerating the events of a track.</summary>
+	/// <param name="event">The event being enumerated.</param>
+	/// <param name="timeStamp">Output only. The callback must assign the position of the event in beats; assigning a different position moves the event.</param>
+	/// <param name="removeEvent">Set this to <see langword="true" /> to remove the event from the track.</param>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	delegate void AVMusicEventEnumerationBlock (AVMusicEvent @event, out double timeStamp, out bool removeEvent);
 
@@ -24275,6 +24369,10 @@ namespace AVFoundation {
 		NSString TagsDidChangeNotification { get; }
 	}
 
+	/// <summary>Represents the filter used to select audio unit components.</summary>
+	/// <param name="comp">The component to test.</param>
+	/// <param name="stop">Set this to <see langword="true" /> to stop the enumeration of components.</param>
+	/// <returns><see langword="true" /> to include the component in the results, <see langword="false" /> to skip it.</returns>
 	delegate bool AVAudioUnitComponentFilter (AVAudioUnitComponent comp, ref bool stop);
 
 	/// <summary>Singleton that finds registered audio units, queries them wthout opening them, and supports user-defined audio unit tags.</summary>
@@ -25267,6 +25365,11 @@ namespace AVFoundation {
 		IntPtr _InitWithFormatRealtimeSafeRenderBlock (AVAudioFormat format, AVAudioSourceNodeRenderHandlerRaw renderHandler);
 	}
 
+	/// <summary>Represents the callback that receives the audio captured by an <see cref="AVFoundation.AVAudioSinkNode" /> as an unmanaged callback.</summary>
+	/// <param name="timestamp">A pointer to the time stamp of the audio data.</param>
+	/// <param name="frameCount">The number of frames of audio data.</param>
+	/// <param name="inputData">A pointer to the buffers containing the audio data.</param>
+	/// <returns>A status code. A non-zero value indicates that the input is invalid.</returns>
 	delegate int AVAudioSinkNodeReceiverHandlerRaw (IntPtr timestamp, uint frameCount, IntPtr inputData);
 
 	[MacCatalyst (13, 1)]
@@ -26352,6 +26455,9 @@ namespace AVFoundation {
 		Granted = ('g' << 24) + ('r' << 16) + ('n' << 8) + 't', // 'grnt'
 	}
 
+	/// <summary>Represents the handler that is called when the audio input mute state changes.</summary>
+	/// <param name="inputShouldBeMuted"><see langword="true" /> if the input should be muted, <see langword="false" /> if it should be unmuted.</param>
+	/// <returns><see langword="true" /> if the app applied the requested mute state, <see langword="false" /> if it could not.</returns>
 	delegate bool AVAudioApplicationSetInputMuteStateChangeHandler (bool inputShouldBeMuted);
 
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
@@ -26428,6 +26534,8 @@ namespace AVFoundation {
 		void LoadPlaybackConfigurationOptions (AVAssetPlaybackAssistantLoadPlaybackConfigurationOptionsHandler completionHandler);
 	}
 
+	/// <summary>Represents the completion handler for loading the playback configuration options of an <see cref="AVFoundation.AVAssetPlaybackAssistant" />.</summary>
+	/// <param name="playbackConfigurationOptions">The playback configuration options that apply to the asset, as native string constants.</param>
 	delegate void AVAssetPlaybackAssistantLoadPlaybackConfigurationOptionsHandler (/* [BindAs (typeof (AVAssetPlaybackConfigurationOption[]))] - doesn't work in delegate */ string [] playbackConfigurationOptions);
 
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
@@ -26442,6 +26550,8 @@ namespace AVFoundation {
 		void Cancel ();
 	}
 
+	/// <summary>Represents the completion handler for making the data of a sample buffer generator batch ready.</summary>
+	/// <param name="error">The error if the data could not be made ready, otherwise <see langword="null" />.</param>
 	delegate void AVSampleBufferGeneratorBatchMakeReadyCallback ([NullAllowed] NSError error);
 
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
@@ -26533,6 +26643,8 @@ namespace AVFoundation {
 		void RequestAccess (AVExternalStorageDeviceRequestAccessCallback handler);
 	}
 
+	/// <summary>Represents the completion handler for requesting access to an <see cref="AVFoundation.AVExternalStorageDevice" />.</summary>
+	/// <param name="granted"><see langword="true" /> if access was granted, <see langword="false" /> otherwise.</param>
 	delegate void AVExternalStorageDeviceRequestAccessCallback (bool granted);
 
 	[TV (17, 2), Mac (14, 2), iOS (17, 2), MacCatalyst (17, 2)]
@@ -26867,6 +26979,9 @@ namespace AVFoundation {
 		NativeHandle _InitWithBookmarkName (string mark, nint byteSampleOffset);
 	}
 
+	/// <summary>Represents the block a speech synthesis provider calls to deliver the markers for a synthesis request.</summary>
+	/// <param name="markers">The markers for the synthesized speech.</param>
+	/// <param name="request">The synthesis request the markers belong to.</param>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	delegate void AVSpeechSynthesisProviderOutputBlock (AVSpeechSynthesisMarker [] markers, AVSpeechSynthesisProviderRequest request);
 
@@ -27088,6 +27203,8 @@ namespace AVFoundation {
 		void LoadVideoPerformanceMetrics (AVSampleBufferVideoRendererLoadVideoPerformanceMetricsCallback completionHandler);
 	}
 
+	/// <summary>Represents the completion handler for loading the video performance metrics of an <see cref="AVFoundation.AVSampleBufferVideoRenderer" />.</summary>
+	/// <param name="videoPerformanceMetrics">The video performance metrics, or <see langword="null" /> if they are not available.</param>
 	delegate void AVSampleBufferVideoRendererLoadVideoPerformanceMetricsCallback ([NullAllowed] AVVideoPerformanceMetrics videoPerformanceMetrics);
 
 	// the property types here are pure guesswork, Apple's documentation or headers don't say anything at all
@@ -27220,6 +27337,8 @@ namespace AVFoundation {
 		bool ContainsExposureBias (float exposureBias);
 	}
 
+	/// <summary>Represents the callback that is called when the zoom factor of an <see cref="AVFoundation.AVCaptureSystemZoomSlider" /> changes.</summary>
+	/// <param name="videoZoomFactor">The new video zoom factor.</param>
 	delegate void AVCaptureSystemZoomSliderCallback (nfloat videoZoomFactor);
 
 	[TV (18, 0), MacCatalyst (18, 0), Mac (15, 0), iOS (18, 0)]
@@ -27233,6 +27352,8 @@ namespace AVFoundation {
 		NativeHandle Constructor (AVCaptureDevice device, AVCaptureSystemZoomSliderCallback action);
 	}
 
+	/// <summary>Represents the callback that is called when the exposure bias value of an <see cref="AVFoundation.AVCaptureSystemExposureBiasSlider" /> changes.</summary>
+	/// <param name="exposureTargetBias">The new exposure target bias.</param>
 	delegate void AVCaptureSystemExposureBiasSliderCallback (nfloat exposureTargetBias);
 
 	[TV (18, 0), MacCatalyst (18, 0), Mac (15, 0), iOS (18, 0)]
@@ -27246,6 +27367,8 @@ namespace AVFoundation {
 		NativeHandle Constructor (AVCaptureDevice device, AVCaptureSystemExposureBiasSliderCallback action);
 	}
 
+	/// <summary>Represents the callback that is called when the value of an <see cref="AVFoundation.AVCaptureSlider" /> changes.</summary>
+	/// <param name="newValue">The new value of the slider.</param>
 	delegate void AVCaptureSliderCallback (float newValue);
 
 	[TV (18, 0), MacCatalyst (18, 0), Mac (15, 0), iOS (18, 0)]
@@ -27284,7 +27407,12 @@ namespace AVFoundation {
 		void SetActionQueue (DispatchQueue actionQueue, AVCaptureSliderCallback action);
 	}
 
+	/// <summary>Represents the callback that is called when the selected index of an <see cref="AVFoundation.AVCaptureIndexPicker" /> changes.</summary>
+	/// <param name="newValue">The newly selected index.</param>
 	delegate void AVCaptureIndexPickerCallback (nint newValue);
+	/// <summary>Represents the function that provides the localized title for an index of an <see cref="AVFoundation.AVCaptureIndexPicker" />.</summary>
+	/// <param name="index">The index to get the title for.</param>
+	/// <returns>The localized title to show for the index.</returns>
 	delegate string AVCaptureIndexPickerTitleTransform (nint index);
 
 	[TV (18, 0), MacCatalyst (18, 0), Mac (15, 0), iOS (18, 0)]
@@ -27457,8 +27585,14 @@ namespace AVFoundation {
 		NSString SnapshotsOutOfSyncReasonKey { get; }
 	}
 
+	/// <summary>Represents the completion handler for seeking in an integrated timeline.</summary>
+	/// <param name="success"><see langword="true" /> if the playhead moved to the requested time or date, <see langword="false" /> otherwise.</param>
 	delegate void AVPlayerItemIntegratedTimelineSeekCallback (bool success);
+	/// <summary>Represents the callback that is called periodically by a periodic time observer added to an integrated timeline.</summary>
+	/// <param name="time">The current time of the timeline.</param>
 	delegate void AVPlayerItemIntegratedTimelineAddPeriodicTimeObserverCallback (CMTime time);
+	/// <summary>Represents the callback that is called when playback crosses a boundary of a boundary time observer added to an integrated timeline.</summary>
+	/// <param name="success"><see langword="false" /> if the segment was removed from the timeline, <see langword="true" /> otherwise.</param>
 	delegate void AVPlayerItemIntegratedTimelineAddBoundaryTimeObserverCallback (bool success);
 
 	[MacCatalyst (18, 0), TV (18, 0), Mac (15, 0), iOS (18, 0)]
@@ -27905,6 +28039,8 @@ namespace AVFoundation {
 
 	interface IAVPlayerItemIntegratedTimelineObserver { }
 
+	/// <summary>Represents the completion handler for presenting the Desk View application.</summary>
+	/// <param name="error">The error if the application could not be presented, otherwise <see langword="null" />.</param>
 	delegate void AVCaptureDeskViewApplicationPresentHandler ([NullAllowed] NSError error);
 
 	[NoTV, NoiOS, MacCatalyst (16, 1)]

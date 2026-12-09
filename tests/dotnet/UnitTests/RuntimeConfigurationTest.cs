@@ -36,8 +36,7 @@ namespace Xamarin.Tests {
 				class Program {
 					static void Main ()
 					{
-						const string unicodeMessage = "\u00D6rdner";
-						var longMessage = unicodeMessage + new string ('x', 4200);
+						var longMessage = new string ('x', 4095) + "e\u0301 at the chunk boundary";
 						var message = Marshal.StringToHGlobalUni (longMessage);
 						try {
 							NativeMethods.Log (message);
@@ -59,7 +58,7 @@ namespace Xamarin.Tests {
 			var movedAppPath = Path.Combine (nonAsciiDirectory.FullName, Path.GetFileName (appPath));
 			Directory.Move (appPath, movedAppPath);
 			var output = ExecuteWithMagicWordAndAssert (GetNativeExecutable (platform, movedAppPath));
-			Assert.That (output, Does.Contain ("\u00D6rdner"), "Unicode logging");
+			Assert.That (output, Does.Contain ("e\u0301 at the chunk boundary"), "Unicode logging");
 		}
 
 		[TestCase (ApplePlatform.iOS, "ios-arm64", true)]

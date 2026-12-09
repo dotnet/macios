@@ -43,18 +43,29 @@ xamarin_log (const unsigned short *unicodeMessage)
 		length += sizeof (unsigned short);
 	NSString *msg = [[NSString alloc] initWithBytes: unicodeMessage length: length encoding: NSUTF16LittleEndianStringEncoding];
 
-	if (length > 4096) {
+	const NSUInteger max_chunk_bytes = 4096;
+	if ([msg lengthOfBytesUsingEncoding: NSUTF8StringEncoding] > max_chunk_bytes) {
 		// Write in chunks because older versions of iOS may hang when NSLog receives long strings.
 		// https://github.com/xamarin/maccore/issues/1014
+		char buffer [max_chunk_bytes];
+		NSUInteger message_length = [msg length];
 		NSUInteger start = 0;
-		while (start < [msg length]) {
-			NSUInteger end = MIN (start + 1024, [msg length]);
-			if (end < [msg length]) {
-				unichar last = [msg characterAtIndex: end - 1];
-				if (last >= 0xd800 && last <= 0xdbff)
-					end--;
+		while (start < message_length) {
+			NSRange remaining;
+			NSRange range = NSMakeRange (start, message_length - start);
+			if (![msg getBytes: buffer maxLength: sizeof (buffer) usedLength: NULL encoding: NSUTF8StringEncoding options: 0 range: range remainingRange: &remaining]) {
+				NSLog (@"Failed to encode a log message chunk as UTF-8");
+				break;
 			}
 
+			// The UTF-8 conversion stops at a code point boundary. Back up to the
+			// start of the composed character unless it alone exceeds the byte limit.
+			NSUInteger end = remaining.location;
+			if (end < message_length) {
+				NSUInteger composed_start = [msg rangeOfComposedCharacterSequenceAtIndex: end].location;
+				if (composed_start > start)
+					end = composed_start;
+			}
 			NSRange chunk = NSMakeRange (start, end - start);
 			NSRange newline = [msg rangeOfString: @"\n" options: NSBackwardsSearch range: chunk];
 			if (newline.location != NSNotFound)

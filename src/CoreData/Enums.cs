@@ -291,7 +291,7 @@ namespace CoreData {
 		InferredMappingModel = 134190,
 		/// <summary>An error occurred while importing an external record.</summary>
 		ExternalRecordImport = 134200,
-		/// <summary>To be added.</summary>
+		/// <summary>The history token passed to a persistent history request is invalid.</summary>
 		[MacCatalyst (13, 1)]
 		HistoryTokenExpired = 134301,
 	}

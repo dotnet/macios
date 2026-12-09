@@ -29,6 +29,8 @@ namespace Xamarin.MacDev.Tasks {
 		public bool Error { get; set; }
 		public bool Warning { get; set; }
 
+		public string Code { get; set; } = "";
+
 		public override bool Execute ()
 		{
 			var msg = MSBStrings.ResourceManager.GetString (ResourceName, MSBStrings.Culture) ?? $"Could not find the resource '{ResourceName}'.";
@@ -37,7 +39,7 @@ namespace Xamarin.MacDev.Tasks {
 			if (Error) {
 				Log.LogError (message);
 			} else if (Warning) {
-				Log.LogWarning (message);
+				Log.LogWarning (null, Code, null, null, 0, 0, 0, 0, message);
 			} else {
 				Log.LogMessage (message);
 			}

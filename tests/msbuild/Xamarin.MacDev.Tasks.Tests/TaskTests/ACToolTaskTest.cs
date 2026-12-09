@@ -37,142 +37,37 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (arguments, Is.EqualTo (new [] { "--foo", "quoted value" }), "Arguments");
 		}
 
-		[TestCase ("XSAppIconAssets", "Resources/Images.xcassets/Missing.appiconset", false)]
-		[TestCase ("XSLaunchImageAssets", "Resources/Images.xcassets/Missing.launchimage", false)]
-		[TestCase ("XSAppIconAssets", "Missing.xcassets/Icon.appiconset", false)]
-		[TestCase ("XSLaunchImageAssets", "Missing.xcassets/Launch.launchimage", false)]
-		[TestCase ("XSAppIconAssets", "Resources/Images.xcassets/Missing.appiconset", true)]
-		[TestCase ("XSLaunchImageAssets", "Resources/Images.xcassets/Missing.launchimage", true)]
-		public void MissingAssetDirectory (string key, string value, bool includeAssets)
-		{
-			var projectDir = Cache.CreateTemporaryDirectory ();
-			var imageAssets = new List<string> ();
-			if (includeAssets) {
-				var directory = Path.Combine (projectDir, "Resources/Images.xcassets/Existing.imageset");
-				Directory.CreateDirectory (directory);
-				var file = Path.Combine (directory, "image.png");
-				File.WriteAllBytes (file, []);
-				imageAssets.Add (file + "|Resources/Images.xcassets/Existing.imageset/image.png");
-			}
-			var task = CreateValidationTask (projectDir, imageAssets.ToArray ());
-			if (key == "XSAppIconAssets")
-				task.XSAppIconAssets = value;
-			else
-				task.XSLaunchImageAssets = value;
-
-			ExecuteTask (task);
-
-			Assert.That (Engine.Logger.WarningsEvents.Select (v => v.Message), Is.EqualTo (new [] {
-				$"The '{key}' value '{value}' in Info.plist refers to a directory that does not exist.",
-			}), "Warnings");
-			Assert.That (Engine.Logger.WarningsEvents.Single ().Code, Is.EqualTo ("MT7239"), "Warning code");
-		}
-
 		[TestCase (false, false)]
-		[TestCase (false, true)]
-		[TestCase (true, true)]
-		public void ExistingAssetDirectories (bool linked, bool includeAssets)
-		{
-			var projectDir = Cache.CreateTemporaryDirectory ();
-			var assetRoot = linked ? Cache.CreateTemporaryDirectory () : projectDir;
-			var icon = "Resources/Images.xcassets/Icon.appiconset";
-			var launch = "Resources/Images.xcassets/Launch.launchimage";
-			var imageAssets = new List<string> ();
-			foreach (var directory in new [] { icon, launch }) {
-				var fullPath = Path.Combine (assetRoot, directory);
-				Directory.CreateDirectory (fullPath);
-				var file = Path.Combine (fullPath, "image.png");
-				File.WriteAllBytes (file, []);
-				if (includeAssets)
-					imageAssets.Add (file + "|" + directory + "/image.png");
-			}
-			var task = CreateValidationTask (projectDir, imageAssets.ToArray ());
-			task.XSAppIconAssets = icon;
-			task.XSLaunchImageAssets = launch;
-
-			ExecuteTask (task);
-
-			Assert.That (Engine.Logger.WarningsEvents, Is.Empty, "Warnings");
-		}
-
-		[TestCase ("XSAppIconAssets")]
-		[TestCase ("XSLaunchImageAssets")]
-		public void MissingAssetDirectoryWithUnpackedAssets (string key)
-		{
-			var projectDir = Cache.CreateTemporaryDirectory ();
-			var task = CreateValidationTask (projectDir);
-			var file = Path.Combine (projectDir, "library.png");
-			File.WriteAllBytes (file, []);
-			var asset = new TaskItem (file);
-			asset.SetMetadata ("LogicalName", "Library.xcassets/Image.imageset/image.png");
-			asset.SetMetadata ("BundledInAssembly", "Library");
-			task.ImageAssets = new [] { asset };
-			if (key == "XSAppIconAssets")
-				task.XSAppIconAssets = "Missing.xcassets/Icon.appiconset";
-			else
-				task.XSLaunchImageAssets = "Missing.xcassets/Launch.launchimage";
-
-			ExecuteTask (task);
-
-			Assert.That (Engine.Logger.WarningsEvents.Select (v => v.Code), Is.EqualTo (new [] { "MT7239" }), "Missing-directory warning");
-		}
-
-		[Test]
-		public void EmptyAssetDirectories ()
-		{
-			var task = CreateValidationTask (Cache.CreateTemporaryDirectory ());
-
-			ExecuteTask (task);
-
-			Assert.That (Engine.Logger.WarningsEvents, Is.Empty, "Warnings");
-		}
-
 		[TestCase (true, true)]
 		[TestCase (true, false)]
 		[TestCase (false, true)]
 		public void ClientAssetDirectories (bool iconExists, bool launchExists)
 		{
 			var projectDir = Cache.CreateTemporaryDirectory ();
-			var file = Path.Combine (projectDir, "other.png");
-			File.WriteAllBytes (file, []);
-			var client = CreateValidationTask (projectDir, file + "|Other.xcassets/Image.imageset/image.png");
-			client.XSAppIconAssets = "Resources/Images.xcassets/Icon.appiconset";
-			client.XSLaunchImageAssets = "Resources/Images.xcassets/Launch.launchimage";
+			var root = CreateAssetProject (projectDir);
+			root.AddPropertyGroup ().AddProperty ("BuildSessionId", "asset-validation");
 			if (iconExists)
-				Directory.CreateDirectory (Path.Combine (projectDir, client.XSAppIconAssets));
+				Directory.CreateDirectory (Path.Combine (projectDir, "Resources/Images.xcassets/Icon.appiconset"));
 			if (launchExists)
-				Directory.CreateDirectory (Path.Combine (projectDir, client.XSLaunchImageAssets));
-			var imageAssets = client.ImageAssets;
-
-			ExecuteTask (client);
-
-			if (iconExists && launchExists)
-				Assert.That (client.ImageAssets, Is.SameAs (imageAssets), "Confirmed paths skip asset filtering");
-
-			// Transfer the remaining inputs to a server with no copied directories.
-			var server = CreateValidationTask (Cache.CreateTemporaryDirectory ());
-			server.XSAppIconAssets = client.XSAppIconAssets;
-			server.XSLaunchImageAssets = client.XSLaunchImageAssets;
-			ExecuteTask (server);
-
-			var missing = (iconExists ? 0 : 1) + (launchExists ? 0 : 1);
-			Assert.That (Engine.Logger.WarningsEvents, Has.Count.EqualTo (2 * missing), "Only missing directories warn on either machine");
-			Assert.That (client.XSAppIconAssets, Is.EqualTo (iconExists ? "" : "Resources/Images.xcassets/Icon.appiconset"), "Icon input");
-			Assert.That (client.XSLaunchImageAssets, Is.EqualTo (launchExists ? "" : "Resources/Images.xcassets/Launch.launchimage"), "Launch image input");
+				Directory.CreateDirectory (Path.Combine (projectDir, "Resources/Images.xcassets/Launch.launchimage"));
+			root.Save ();
+			var result = BuildAssets (root.FullPath, "_ValidateAssetCatalogPaths");
+			var warnings = new List<string> ();
+			if (!iconExists)
+				warnings.Add ("The 'XSAppIconAssets' value 'Resources/Images.xcassets/Icon.appiconset' in Info.plist refers to a directory that does not exist.");
+			if (!launchExists)
+				warnings.Add ("The 'XSLaunchImageAssets' value 'Resources/Images.xcassets/Launch.launchimage' in Info.plist refers to a directory that does not exist.");
+			Assert.That (result.AssetWarnings.Select (v => v.Message), Is.EqualTo (warnings), "Warnings");
 		}
 
-		ACTool CreateValidationTask (string projectDir, params string [] imageAssets)
+		[Test]
+		public void UnsetAssetDirectories ()
 		{
-			var task = CreateTask<ACTool> ();
-			task.ValidateOnly = true;
-			task.ProjectDir = projectDir;
-			task.ImageAssets = imageAssets.Select (v => {
-				var parts = v.Split ('|');
-				var item = new TaskItem (parts [0]);
-				item.SetMetadata ("Link", parts [1]);
-				return item;
-			}).ToArray ();
-			return task;
+			var root = CreateAssetProject (Cache.CreateTemporaryDirectory ());
+			root.AddPropertyGroup ().AddProperty ("_XSAppIconAssets", "");
+			root.AddPropertyGroup ().AddProperty ("_XSLaunchImageAssets", "");
+			root.Save ();
+			Assert.That (BuildAssets (root.FullPath, "_ValidateAssetCatalogPaths").AssetWarnings, Is.Empty, "Unset paths");
 		}
 
 		class AssetBuildLogger : Microsoft.Build.Utilities.Logger {
@@ -186,16 +81,10 @@ namespace Xamarin.MacDev.Tasks {
 				eventSource.WarningRaised += (sender, e) => Warnings.Add (e);
 				eventSource.ErrorRaised += (sender, e) => Errors.Add (e);
 				eventSource.TaskStarted += (sender, e) => {
-					if (e.TaskName == "ACTool" && e.BuildEventContext?.TargetId != validationTargetId)
+					if (e.TaskName == "ACTool")
 						CompileCount++;
 				};
-				eventSource.TargetStarted += (sender, e) => {
-					if (e.TargetName == "_ValidateAssetCatalogPaths")
-						validationTargetId = e.BuildEventContext?.TargetId ?? -1;
-				};
 			}
-
-			int validationTargetId = -1;
 		}
 
 		ProjectRootElement CreateAssetProject (string projectDir)
@@ -227,17 +116,18 @@ namespace Xamarin.MacDev.Tasks {
 			File.WriteAllText (Path.Combine (projectDir, "Info.plist"), "");
 			root.AddItem ("ImageAsset", Path.Combine (projectDir, "Resources", "**", "*.png"));
 			root.AddImport (Path.Combine (Configuration.RootPath, "msbuild", "Xamarin.Shared", "Xamarin.Shared.targets"));
+			root.AddUsingTask ("MacDevMessage", typeof (MacDevMessage).Assembly.Location, null);
 			foreach (var target in new [] { "_DetectAppManifest", "_DetectSdkLocations", "_ComputeTargetArchitectures", "_ReadAppManifest", "_DetectSigningIdentity", "_ComputeTargetFrameworkMoniker" })
 				root.AddTarget (target);
 			return root;
 		}
 
-		AssetBuildLogger BuildAssets (string projectPath)
+		AssetBuildLogger BuildAssets (string projectPath, string target = "_CompileImageAssets")
 		{
 			using var collection = new ProjectCollection ();
 			var project = new Project (projectPath, null, null, collection);
 			var logger = new AssetBuildLogger ();
-			Assert.That (project.Build ("_CompileImageAssets", new [] { logger }), Is.True, string.Join ("\n", logger.Errors.Select (v => v.Message)));
+			Assert.That (project.Build (target, new [] { logger }), Is.True, string.Join ("\n", logger.Errors.Select (v => v.Message)));
 			foreach (var warning in logger.Warnings)
 				TestContext.Out.WriteLine ($"{warning.Code}: {warning.Message}");
 			return logger;
@@ -291,6 +181,9 @@ namespace Xamarin.MacDev.Tasks {
 			var sharedDir = Cache.CreateTemporaryDirectory ();
 			CreateAssetFiles (sharedDir);
 			var root = CreateAssetProject (projectDir);
+			var properties = root.AddPropertyGroup ();
+			properties.AddProperty ("_XSAppIconAssets", Path.Combine (sharedDir, "Resources/Images.xcassets/Icon.appiconset"));
+			properties.AddProperty ("_XSLaunchImageAssets", Path.Combine (sharedDir, "Resources/Images.xcassets/Launch.launchimage"));
 			root.AddPropertyGroup ().AddProperty ("_SaveProcessedItems", "true");
 			foreach (var file in Directory.GetFiles (sharedDir, "*.png", SearchOption.AllDirectories))
 				root.AddItem ("ImageAsset", file).AddMetadata ("Link", file.Substring (sharedDir.Length + 1));

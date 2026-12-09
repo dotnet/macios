@@ -1101,23 +1101,20 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	</PropertyGroup>
 
 	<Target Name="_ValidateAssetCatalogPaths"
-		DependsOnTargets="_ReadAppManifest;_SetResourceMetadata;_RemoveProcessedImageAssets">
-		<ACTool
-			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true' And ('$(_XSAppIconAssets)' != '' Or '$(_XSLaunchImageAssets)' != '')"
-			ImageAssets="@(ImageAsset);@(_ProcessedImageAssets)"
-			IntermediateOutputPath="$(DeviceSpecificIntermediateOutputPath)"
-			MinimumOSVersion="$(_MinimumOSVersion)"
-			OptimizePNGs="$(OptimizePNGs)"
-			OutputPath="$(DeviceSpecificOutputPath)"
-			ProjectDir="$(MSBuildProjectDirectory)"
-			ResourcePrefix="$(_ResourcePrefix)"
-			SdkPlatform="$(_SdkPlatform)"
-			SdkVersion="$(_SdkVersion)"
-			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
-			ValidateOnly="true"
-			XSAppIconAssets="$(_XSAppIconAssets)"
-			XSLaunchImageAssets="$(_XSLaunchImageAssets)"
+		DependsOnTargets="_ReadAppManifest">
+		<MacDevMessage
+			Condition="'$(IsMacEnabled)' == 'true' And '$(_XSAppIconAssets)' != '' And !Exists('$(_XSAppIconAssets)')"
+			Code="MT7239"
+			FormatArguments="XSAppIconAssets;$(_XSAppIconAssets)"
+			ResourceName="W7239"
+			Warning="true"
+		/>
+		<MacDevMessage
+			Condition="'$(IsMacEnabled)' == 'true' And '$(_XSLaunchImageAssets)' != '' And !Exists('$(_XSLaunchImageAssets)')"
+			Code="MT7239"
+			FormatArguments="XSLaunchImageAssets;$(_XSLaunchImageAssets)"
+			ResourceName="W7239"
+			Warning="true"
 		/>
 	</Target>
 
@@ -1178,7 +1175,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<Target Name="_PostCompileImageAssets">
 		<!-- Write out the list of assets we've processed, so that an inner build in a multi-rid build can skip processing them -->
 		<!-- We need to do this even for incremental builds, when we don't need to run the ACTool task, so this is not in the _CoreCompileImageAssets target -->
-		<WriteItemsToFile Condition="'$(_SaveProcessedItems)' == 'true'" File="$(_ProcessedImageAssetsPath)" IncludeMetadata="true" ItemName="ImageAsset" Items="@(ImageAsset)" Overwrite="true" />
+		<WriteItemsToFile Items="@(ImageAsset)" Condition="'$(_SaveProcessedItems)' == 'true'" ItemName="ImageAsset" File="$(_ProcessedImageAssetsPath)" Overwrite="true" IncludeMetadata="false" />
 		<ItemGroup>
 			<FileWrites Include="$(_ProcessedImageAssetsPath)" />
 		</ItemGroup>

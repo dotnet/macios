@@ -3554,10 +3554,9 @@ framework name in the package as well.
 
 The `XSAppIconAssets` or `XSLaunchImageAssets` entry in Info.plist refers to a
 missing directory. Correct the path, restore the directory, or remove the entry
-if it is no longer needed. Paths are relative to the project directory; linked
-`ImageAsset` items can also provide the directory through their virtual project paths.
+if it is no longer needed. Paths are relative to the project directory.
 
-*MSBuild task: ACTool*
+*MSBuild task: MacDevMessage*
 
 ## MT8xxx: Runtime error messages
 

@@ -214,8 +214,7 @@ An item group that contains image assets, including files inside asset catalogs
 
 If `XSAppIconAssets` or `XSLaunchImageAssets` in Info.plist refers to a missing
 directory, the build emits warning MT7239, including on incremental builds.
-These paths are relative to the project directory, or use the virtual project
-paths specified by linked `ImageAsset` items.
+These paths are relative to the project directory.
 
 ## InterfaceDefinition
 

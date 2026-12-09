@@ -186,11 +186,11 @@ namespace CoreData {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSBatchDeleteRequestResultType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The result is a Boolean that indicates whether the request succeeded.</summary>
 		StatusOnly = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The result contains the object IDs of the deleted rows.</summary>
 		ObjectIDs = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The result is the number of deleted rows.</summary>
 		Count = 2,
 	}
 

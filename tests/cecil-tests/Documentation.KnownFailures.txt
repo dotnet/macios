@@ -230,10 +230,6 @@ F:AVFoundation.AVVideoCodecType.AppleProResRaw
 F:AVFoundation.AVVideoCodecType.AppleProResRawHQ
 F:AVFoundation.AVVideoCodecType.HevcWithAlpha
 F:AVFoundation.AVVideoCodecType.JpegXl
-F:AVKit.AVKitError.ContentDisallowedByPasscode
-F:AVKit.AVKitError.ContentDisallowedByProfile
-F:AVKit.AVKitError.ContentRatingUnknown
-F:AVKit.AVKitError.RecordingFailed
 F:BrowserEngineKit.BEDirectionalTextRange.Length
 F:BrowserEngineKit.BEDirectionalTextRange.Offset
 F:CallKit.CXErrorCode.InvalidArgument

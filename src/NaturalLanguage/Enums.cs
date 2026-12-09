@@ -289,6 +289,7 @@ namespace NaturalLanguage {
 		/// <summary>Indicates that tokens will be tagged with the script in which they were written.</summary>
 		[Field ("NLTagSchemeScript")]
 		Script,
+		/// <summary>Indicates that sentences or paragraphs will be tagged with a sentiment score, from -1.0 (negative) to 1.0 (positive).</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NLTagSchemeSentimentScore")]
 		SentimentScore,

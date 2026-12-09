@@ -168,6 +168,7 @@ namespace ModelIO {
 		Vertex = 1,
 		/// <summary>Indicates an index buffer for vertex attributes.</summary>
 		Index = 2,
+		/// <summary>Indicates a buffer that holds custom data.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		Custom = 3,
 	}

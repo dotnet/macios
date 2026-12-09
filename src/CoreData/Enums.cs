@@ -158,7 +158,7 @@ namespace CoreData {
 	}
 
 	// NUInteger -> NSFetchedResultsController.h
-	/// <summary>Enumerates the kinds of changes that a <see cref="CoreData.NSFetchedResultsController" /> reports.</summary>
+	/// <summary>Enumerates the kinds of changes that an <c>NSFetchedResultsController</c> reports.</summary>
 	[Native]
 	public enum NSFetchedResultsChangeType : ulong {
 		/// <summary>An object was inserted.</summary>

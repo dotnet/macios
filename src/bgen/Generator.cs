@@ -4091,7 +4091,8 @@ public partial class Generator : IMemberGatherer {
 		var propertyName = pi.Name.GetSafeParamName ();
 		if (indexParameters.Length > 0) {
 			var parameters = new StringBuilder ();
-			MakeSignatureFromParameterInfo (false, parameters, getter ?? setter ?? throw new BindingException (1130, true, pi.DeclaringType, pi.Name), type, indexParameters, isManagedIndexer: true);
+			var accessor = getter ?? setter ?? throw new BindingException (1130, true, pi.DeclaringType, pi.Name);
+			MakeSignatureFromParameterInfo (false, parameters, accessor, type, accessor.GetParameters ().Take (indexParameters.Length).ToArray (), isManagedIndexer: true);
 			propertyName = $"this [{parameters}]";
 		}
 

@@ -99,30 +99,30 @@ namespace IndexerTests {
 			get;
 		}
 
-		[BaseType (typeof (NSObject))]
-		interface NullableContextIndexers {
-			string? this [string? key] {
-				[Wrap ("key")]
-				get;
-				[NotImplemented]
-				set;
-			}
-
-			string? []? this [string? []? keys] {
-				[Wrap ("keys")]
-				get;
-				[NotImplemented]
-				set;
-			}
-
-			int this [string? key, string requiredKey] {
-				[Wrap ("requiredKey.Length")]
-				get;
-			}
-		}
-
 		string this [nuint index] {
 			[Wrap ("GetCell ((int) index, 0)")]
+			get;
+		}
+	}
+
+	[BaseType (typeof (NSObject))]
+	interface NullableContextIndexers {
+		int this [string? key] {
+			[Wrap ("key?.Length ?? 0")]
+			get;
+			[NotImplemented]
+			set;
+		}
+
+		int this [string? []? keys] {
+			[Wrap ("keys?.Length ?? 0")]
+			get;
+			[NotImplemented]
+			set;
+		}
+
+		int this [string? key, string requiredKey] {
+			[Wrap ("requiredKey.Length")]
 			get;
 		}
 	}

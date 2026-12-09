@@ -349,9 +349,9 @@ namespace AddressBook {
 	[Deprecated (PlatformName.iOS, 9, 0, message: "Use the 'Contacts' API instead.")]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use the 'Contacts' API instead.")]
 	public enum ABSourceProperty {
-		/// <summary>To be added.</summary>
+		/// <summary>The name of the source.</summary>
 		Name,
-		/// <summary>To be added.</summary>
+		/// <summary>The type of the source.</summary>
 		Type,
 	}
 

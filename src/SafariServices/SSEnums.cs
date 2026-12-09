@@ -31,7 +31,7 @@ namespace SafariServices {
 	public enum SFContentBlockerErrorCode : long {
 		/// <summary>No error occurred.</summary>
 		Ok = 0,
-		/// <summary>No content blocker was found for the specified bundle ID.</summary>
+		/// <summary>No content blocker was found for the specified bundle ID, or the content blocker belongs to another app.</summary>
 		NoExtensionFound = 1,
 		/// <summary>The content blocker returned an extension item that didn't contain an attachment.</summary>
 		NoAttachmentFound = 2,

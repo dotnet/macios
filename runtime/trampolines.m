@@ -464,9 +464,11 @@ skip_nested_brace (const char *type)
 		switch (*type) {
 		case '{':
 			type = skip_nested_brace (type);
+			if (type == NULL)
+				return NULL;
 			break;
 		case '}':
-			return type++;
+			return type;
 		default:
 			break;
 		}
@@ -521,9 +523,14 @@ xamarin_collapse_struct_name (const char *type, char struct_name[], int max_char
 			while (*type == _C_PTR)
 				type++;
 			// it might be a pointer to some nested stuff. skip that.
-			if (*type == '{')
+			if (*type == '{') {
 				type = skip_nested_brace (type);
-			else
+				if (type == NULL) {
+					struct_name [0] = 0;
+					*exception_gchandle = xamarin_create_mt_exception (xamarin_strdup_printf (PRODUCT ": Cannot marshal type %s (unbalanced braces)\n", input));
+					return false;
+				}
+			} else
 				type++;
 			continue;
 		case _C_ID:

@@ -47,7 +47,7 @@ namespace Xamarin.Tests {
 						const string firstChunkMarker = "first-chunk";
 						const string secondChunkMarker = "e\u0301 at the chunk boundary";
 						var longMessage = new string ('x', 4095 - firstChunkMarker.Length) + firstChunkMarker + secondChunkMarker;
-						NativeMethods.Print ("\u00D6rdner");
+						NativeMethods.Print ("caf\u00E9-logging");
 						var invalidUtf8 = Marshal.AllocHGlobal (13);
 						try {
 							Marshal.Copy (new byte [] { 98, 101, 102, 111, 114, 101, 255, 97, 102, 116, 101, 114, 0 }, 0, invalidUtf8, 13);
@@ -96,7 +96,7 @@ namespace Xamarin.Tests {
 			var movedAppPath = Path.Combine (nonAsciiDirectory.FullName, Path.GetFileName (appPath));
 			Directory.Move (appPath, movedAppPath);
 			var output = ExecuteWithMagicWordAndAssert (GetNativeExecutable (platform, movedAppPath));
-			Assert.That (output, Does.Contain ("\u00D6rdner"), "UTF-8 printf logging");
+			Assert.That (output, Does.Contain ("caf\u00E9-logging"), "UTF-8 printf logging");
 			Assert.That (output, Does.Contain ("before?after"), "Invalid UTF-8 logging");
 			Assert.That (output, Does.Contain ("e\u0301 at the chunk boundary"), "Unicode logging");
 			Assert.That (output, Does.Contain ("oversized-sequence-end"), "Oversized composed-character logging");

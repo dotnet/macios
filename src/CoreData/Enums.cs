@@ -306,7 +306,7 @@ namespace CoreData {
 		RTree,
 	}
 
-	/// <summary>Enumerates the kinds of a <see cref="CoreData.NSPersistentHistoryChange" />.</summary>
+	/// <summary>Enumerates the kinds of changes that a <see cref="CoreData.NSPersistentHistoryChange" /> can represent.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSPersistentHistoryChangeType : long {

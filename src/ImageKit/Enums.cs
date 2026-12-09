@@ -108,13 +108,12 @@ namespace ImageKit {
 		Before = 1,
 	};
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the ways an <see cref="ImageKit.IKScannerDeviceView" /> can transfer scanned images.</summary>
 	[Native]
 	public enum IKScannerDeviceViewTransferMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Scanned images are saved to files.</summary>
 		File = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Scanned images are kept in memory.</summary>
 		Memory = 1,
 	};
 

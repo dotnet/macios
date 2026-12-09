@@ -12,15 +12,17 @@ namespace Xamarin.Tests {
 			{ "MSBuildLogPropertyTracking", "1" },
 		};
 
-		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", false)]
-		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", true)]
-		[TestCase (ApplePlatform.TVOS, "tvossimulator-arm64", false)]
-		[TestCase (ApplePlatform.TVOS, "tvossimulator-arm64", true)]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", false)]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", true)]
-		[TestCase (ApplePlatform.MacOSX, "osx-arm64", false)]
-		[TestCase (ApplePlatform.MacOSX, "osx-arm64", true)]
-		public void WithoutAppleApiUsage (ApplePlatform platform, string runtimeIdentifier, bool useNativeAot)
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", false, true)]
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", true, true)]
+		[TestCase (ApplePlatform.TVOS, "tvossimulator-arm64", false, true)]
+		[TestCase (ApplePlatform.TVOS, "tvossimulator-arm64", true, true)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", false, true)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", true, true)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", false, true)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", true, true)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", false, false)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", true, false)]
+		public void WithoutAppleApiUsage (ApplePlatform platform, string runtimeIdentifier, bool useNativeAot, bool useManagedStaticRegistrar)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
@@ -43,7 +45,8 @@ namespace Xamarin.Tests {
 			properties ["PublishAot"] = useNativeAot.ToString ();
 			properties ["_IsPublishing"] = "true";
 			properties ["TrimMode"] = "full";
-			properties ["Registrar"] = "managed-static";
+			if (useManagedStaticRegistrar)
+				properties ["Registrar"] = "managed-static";
 			DotNet.AssertBuild (projectPath, properties);
 
 			var appPath = GetAppPath (projectPath, platform, runtimeIdentifier, "Release");

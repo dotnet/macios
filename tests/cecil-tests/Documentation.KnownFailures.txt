@@ -924,7 +924,6 @@ F:MetalPerformanceShaders.MPSDimensionSlice.Start
 F:MetalPerformanceShaders.MPSImageFeatureChannelFormat.Reserved0
 F:MetalPerformanceShaders.MPSMatrixOffset.ColumnOffset
 F:MetalPerformanceShaders.MPSMatrixOffset.RowOffset
-F:ModelIO.MDLMaterialPropertyType.Buffer
 F:NaturalLanguage.NLLanguage.Kazakh
 F:NaturalLanguage.NLTagScheme.SentimentScore
 F:NetworkExtension.NEFilterManagerError.ConfigurationInternalError

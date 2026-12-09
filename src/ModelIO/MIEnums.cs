@@ -283,6 +283,7 @@ namespace ModelIO {
 		Float4,
 		/// <summary>Indicates a property that contains a 4x4 matrix of floating-point values.</summary>
 		Matrix44,
+		/// <summary>Indicates that the property value is a buffer.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		Buffer,
 	}

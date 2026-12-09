@@ -254,7 +254,7 @@ namespace AddressBook {
 		Person = 0,
 		/// <summary>A <see cref="AddressBook.ABGroup" /> record.</summary>
 		Group = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A <see cref="AddressBook.ABSource" /> record.</summary>
 		Source = 2,
 	}
 

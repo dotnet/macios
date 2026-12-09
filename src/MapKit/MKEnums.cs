@@ -126,9 +126,9 @@ namespace MapKit {
 		Starting,
 		/// <summary>The view is being dragged.</summary>
 		Dragging,
-		/// <summary>Dragging was canceled.</summary>
+		/// <summary>Dragging was canceled, and the view should return to its starting position.</summary>
 		Canceling,
-		/// <summary>Dragging ended.</summary>
+		/// <summary>Dragging ended, the new coordinate has been set, and the view should return to its resting state.</summary>
 		Ending,
 	}
 

@@ -324,22 +324,22 @@ namespace AddressBook {
 	[Deprecated (PlatformName.iOS, 9, 0, message: "Use the 'Contacts' API instead.")]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use the 'Contacts' API instead.")]
 	public enum ABSourceType : int /* typedef int */ {
-		/// <summary>To be added.</summary>
+		/// <summary>A source stored locally on the device.</summary>
 		Local = 0x0,
-		/// <summary>To be added.</summary>
+		/// <summary>A Microsoft Exchange source.</summary>
 		Exchange = 0x1,
-		/// <summary>To be added.</summary>
+		/// <summary>A searchable Microsoft Exchange Global Address List (GAL) source.</summary>
 		ExchangeGAL = Exchange | SearchableMask,
-		/// <summary>To be added.</summary>
+		/// <summary>A MobileMe source.</summary>
 		MobileMe = 0x2,
-		/// <summary>To be added.</summary>
+		/// <summary>A searchable LDAP source.</summary>
 		LDAP = 0x3 | SearchableMask,
-		/// <summary>To be added.</summary>
+		/// <summary>A CardDAV source.</summary>
 		CardDAV = 0x4,
-		/// <summary>To be added.</summary>
+		/// <summary>A searchable CardDAV source.</summary>
 		DAVSearch = CardDAV | SearchableMask,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The bit that's set for searchable source types.</summary>
 		SearchableMask = 0x01000000,
 	};
 

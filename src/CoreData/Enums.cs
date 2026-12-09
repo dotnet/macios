@@ -151,7 +151,7 @@ namespace CoreData {
 		PropertyStoreTrump,
 		/// <summary>Merges conflicts property by property, and in-memory changes win over changes in the persistent store.</summary>
 		PropertyObjectTrump,
-		/// <summary>The in-memory state of the objects overwrites the persistent store.</summary>
+		/// <summary>For each conflicting object, the whole in-memory state replaces the state in the persistent store.</summary>
 		Overwrite,
 		/// <summary>In-memory changes to conflicting objects are discarded, and the persistent store version is kept.</summary>
 		RollbackMerge,

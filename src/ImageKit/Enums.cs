@@ -100,12 +100,11 @@ namespace ImageKit {
 	};
 
 	// Untyped enum in ObjC
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates where a drop happens in an <see cref="ImageKit.IKImageBrowserView" />.</summary>
 	public enum IKImageBrowserDropOperation : int {
-		/// <summary>To be added.</summary>
+		/// <summary>The drop is on an item.</summary>
 		On = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The drop is before an item.</summary>
 		Before = 1,
 	};
 

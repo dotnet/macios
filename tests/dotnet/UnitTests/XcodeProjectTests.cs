@@ -131,7 +131,7 @@ namespace Xamarin.Tests {
 			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName);
 			var resourcePackage = Path.Combine (testDir, "bin", "Debug", ApplePlatform.iOS.ToFramework (), $"{TestName}.resources.zip");
 			using (var archive = System.IO.Compression.ZipFile.OpenRead (resourcePackage)) {
-				var binary = archive.GetEntry ($"{xcodeProjName}ios.xcframework/ios-arm64/{xcodeProjName}.framework/{xcodeProjName}");
+				var binary = archive.GetEntry ($"{xcodeProjName}{ApplePlatform.iOS.AsString ()}.xcframework/ios-arm64/{xcodeProjName}.framework/{xcodeProjName}");
 				Assert.That (binary, Is.Not.Null, "Framework binary copied back to Windows");
 				Assert.That (binary?.Length, Is.GreaterThan (0), "Framework binary must not be an empty placeholder");
 			}

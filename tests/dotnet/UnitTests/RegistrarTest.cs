@@ -33,6 +33,7 @@ namespace Xamarin.Tests {
 					static void Main ()
 					{
 						System.Console.WriteLine ("Hello World!");
+						System.Console.WriteLine (System.Environment.GetEnvironmentVariable ("MAGIC_WORD"));
 					}
 				}
 				""");
@@ -45,14 +46,16 @@ namespace Xamarin.Tests {
 			properties ["Registrar"] = "managed-static";
 			DotNet.AssertBuild (projectPath, properties);
 
+			var appPath = GetAppPath (projectPath, platform, runtimeIdentifier, "Release");
 			if (!useNativeAot) {
-				var appPath = GetAppPath (projectPath, platform, runtimeIdentifier, "Release");
 				var assemblyPath = Path.Combine (appPath, GetRelativeAssemblyDirectory (platform), Configuration.GetBaseLibraryName (platform));
+				Assert.That (assemblyPath, Does.Exist, "Platform assembly");
 				using var assembly = AssemblyDefinition.ReadAssembly (assemblyPath);
 				var runtime = assembly.MainModule.GetType ("ObjCRuntime.Runtime");
 				Assert.That (runtime, Is.Not.Null, "Runtime type");
 				Assert.That (runtime.Methods.Select (v => v.Name), Does.Contain ("SafeInitialize"), "Native initialization entry point");
 			}
+			ExecuteWithMagicWordAndAssert (platform, runtimeIdentifier, GetNativeExecutable (platform, appPath));
 		}
 
 		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]

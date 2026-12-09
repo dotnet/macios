@@ -145,15 +145,15 @@ namespace CoreData {
 	/// <summary>Enumerates policies for merging.</summary>
 	[Native]
 	public enum NSMergePolicyType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Saving fails if there are merge conflicts.</summary>
 		Error,
-		/// <summary>To be added.</summary>
+		/// <summary>Merges conflicts property by property, and changes in the persistent store win over in-memory changes.</summary>
 		PropertyStoreTrump,
-		/// <summary>To be added.</summary>
+		/// <summary>Merges conflicts property by property, and in-memory changes win over changes in the persistent store.</summary>
 		PropertyObjectTrump,
-		/// <summary>To be added.</summary>
+		/// <summary>The in-memory state of the objects overwrites the persistent store.</summary>
 		Overwrite,
-		/// <summary>To be added.</summary>
+		/// <summary>In-memory changes to conflicting objects are discarded, and the persistent store version is kept.</summary>
 		RollbackMerge,
 	}
 

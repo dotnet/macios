@@ -252,11 +252,11 @@ namespace CoreBluetooth {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum CBPeripheralManagerConnectionLatency : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Prioritizes rapid communication over battery life.</summary>
 		Low = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Balances communication frequency and battery life.</summary>
 		Medium,
-		/// <summary>To be added.</summary>
+		/// <summary>Prioritizes battery life over rapid communication.</summary>
 		High,
 	}
 

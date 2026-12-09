@@ -62,7 +62,7 @@ public class RemoveAttributesStepTests : BaseClass {
 			TypeMapOutputDirectory={Path.Combine (directory, "typemaps")}
 			UnmanagedCallersOnlyMapPath={Path.Combine (directory, "uco.txt")}
 			""";
-		using var preparer = CreatePreparer (ApplePlatform.iOS, false, p => {
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => {
 			p.Registrar = registrar;
 			p.TrimExportAttributes = false;
 			p.Optimizations.RemoveDynamicRegistrar = !dynamicRegistrationSupported;
@@ -102,7 +102,7 @@ public class RemoveAttributesStepTests : BaseClass {
 			TypeMapOutputDirectory={Path.Combine (directory, "typemaps")}
 			UnmanagedCallersOnlyMapPath={Path.Combine (directory, "uco.txt")}
 			""";
-		using var preparer = CreatePreparer (ApplePlatform.iOS, false, p => {
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => {
 			p.Registrar = RegistrarMode.TrimmableStatic;
 			p.TrimExportAttributes = false;
 		}, Code, out _, extraConfig: config);

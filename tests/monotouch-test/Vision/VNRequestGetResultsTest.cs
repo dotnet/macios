@@ -71,13 +71,13 @@ namespace MonoTouchFixtures.Vision {
 #pragma warning disable CS0618
 			using var legacyFirst = request.Results?.FirstOrDefault ();
 			using var observation = request.SaliencyResults?.FirstOrDefault ();
-			using var legacyLast = request.Results?.FirstOrDefault ();
-#pragma warning restore CS0618
-			Assert.That (legacyFirst?.Handle, Is.EqualTo (observation?.Handle), "Legacy result before the typed getter");
-			Assert.That (legacyLast?.Handle, Is.EqualTo (observation?.Handle), "Legacy result after the typed getter");
-			Assert.That (request.GetResults<VNSaliencyImageObservation> ()?.FirstOrDefault (), Is.SameAs (observation), "The legacy getter does not replace the cached observation");
-#endif
 			Assert.That (observation, Is.Not.Null, "Saliency observation");
+			Assert.That (legacyFirst?.Handle, Is.EqualTo (observation?.Handle), "Legacy result before the typed getter");
+			using (var legacyLast = request.Results?.FirstOrDefault ())
+				Assert.That (legacyLast?.Handle, Is.EqualTo (observation?.Handle), "Legacy result after the typed getter");
+#pragma warning restore CS0618
+			Assert.That (request.GetResults<VNSaliencyImageObservation> ()?.FirstOrDefault (), Is.SameAs (observation), "Disposing the legacy wrapper leaves the typed observation cached");
+#endif
 			using var pixelBuffer = observation?.PixelBuffer;
 			Assert.That (pixelBuffer, Is.Not.Null, "Saliency map");
 		}

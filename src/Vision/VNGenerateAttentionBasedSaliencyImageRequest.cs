@@ -15,7 +15,7 @@ namespace Vision {
 			get {
 				// The legacy type is wrong. Keep it out of the runtime's wrapper cache
 				// so both SaliencyResults and GetResults<T> can return the correct type.
-				var results = NSArray.ArrayFromHandleDropNullElements (_Results, static handle => new VNRecognizedTextObservation (handle, register: false));
+				var results = NSArray.ArrayFromHandleDropNullElements (_Results, static handle => new VNRecognizedTextObservation (handle, default (UnregisteredNativeWrapper)));
 				GC.KeepAlive (this);
 				return results;
 			}
@@ -28,25 +28,25 @@ namespace Vision {
 	}
 
 	public partial class VNRecognizedTextObservation {
-		internal VNRecognizedTextObservation (NativeHandle handle, bool register) : base (handle, register)
+		internal VNRecognizedTextObservation (NativeHandle handle, UnregisteredNativeWrapper wrapper) : base (handle, wrapper)
 		{
 		}
 	}
 
 	public partial class VNRectangleObservation {
-		internal VNRectangleObservation (NativeHandle handle, bool register) : base (handle, register)
+		internal VNRectangleObservation (NativeHandle handle, UnregisteredNativeWrapper wrapper) : base (handle, wrapper)
 		{
 		}
 	}
 
 	public partial class VNDetectedObjectObservation {
-		internal VNDetectedObjectObservation (NativeHandle handle, bool register) : base (handle, register)
+		internal VNDetectedObjectObservation (NativeHandle handle, UnregisteredNativeWrapper wrapper) : base (handle, wrapper)
 		{
 		}
 	}
 
 	public partial class VNObservation {
-		internal VNObservation (NativeHandle handle, bool register) : base (handle, alloced: false, register: register)
+		internal VNObservation (NativeHandle handle, UnregisteredNativeWrapper wrapper) : base (handle, wrapper)
 		{
 		}
 	}

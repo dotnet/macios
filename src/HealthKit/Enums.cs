@@ -522,13 +522,19 @@ namespace HealthKit {
 		None,
 	}
 
+	/// <summary>Enumerates the amounts of vaginal bleeding.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum HKCategoryValueVaginalBleeding : long {
+		/// <summary>The amount wasn't specified.</summary>
 		Unspecified = 1,
+		/// <summary>Light bleeding.</summary>
 		Light = 2,
+		/// <summary>Medium bleeding.</summary>
 		Medium = 3,
+		/// <summary>Heavy bleeding.</summary>
 		Heavy = 4,
+		/// <summary>No bleeding.</summary>
 		None = 5,
 	}
 
@@ -562,9 +568,11 @@ namespace HealthKit {
 		Idle,
 	}
 
+	/// <summary>Enumerates the types of audio exposure events.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKCategoryValueAudioExposureEvent : long {
+		/// <summary>The user was in a loud environment.</summary>
 		LoudEnvironment = 1,
 	}
 
@@ -673,21 +681,23 @@ namespace HealthKit {
 		OpenWater,
 	}
 
+	/// <summary>Enumerates the swimming stroke styles.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKSwimmingStrokeStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The stroke style is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A mix of stroke styles.</summary>
 		Mixed,
-		/// <summary>To be added.</summary>
+		/// <summary>Freestyle.</summary>
 		Freestyle,
-		/// <summary>To be added.</summary>
+		/// <summary>Backstroke.</summary>
 		Backstroke,
-		/// <summary>To be added.</summary>
+		/// <summary>Breaststroke.</summary>
 		Breaststroke,
-		/// <summary>To be added.</summary>
+		/// <summary>Butterfly.</summary>
 		Butterfly,
+		/// <summary>Swimming with a kickboard.</summary>
 		[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 		Kickboard = 6,
 	}
@@ -816,171 +826,248 @@ namespace HealthKit {
 		Unnecessary,
 	}
 
+	/// <summary>Enumerates the values for appetite changes.</summary>
 	[iOS (13, 6)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKCategoryValueAppetiteChanges : long {
+		/// <summary>No change was specified.</summary>
 		Unspecified = 0,
+		/// <summary>The appetite didn't change.</summary>
 		NoChange,
+		/// <summary>The appetite decreased.</summary>
 		Decreased,
+		/// <summary>The appetite increased.</summary>
 		Increased,
 	}
 
+	/// <summary>Enumerates the versions of the algorithm used to classify an electrocardiogram.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HKAppleEcgAlgorithmVersion : long {
+		/// <summary>Version 1 of the algorithm.</summary>
 		Version1 = 1,
+		/// <summary>Version 2 of the algorithm.</summary>
 		Version2 = 2,
 	}
 
+	/// <summary>Enumerates the types of environmental audio exposure events.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HKCategoryValueEnvironmentalAudioExposureEvent : long {
+		/// <summary>The momentary audio exposure limit was exceeded.</summary>
 		MomentaryLimit = 1,
 	}
 
+	/// <summary>Enumerates whether a symptom or condition is present.</summary>
 	[iOS (13, 6)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKCategoryValuePresence : long {
+		/// <summary>It's present.</summary>
 		Present = 0,
+		/// <summary>It's not present.</summary>
 		NotPresent,
 	}
 
+	/// <summary>Enumerates the severity of a symptom.</summary>
 	[iOS (13, 6)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKCategoryValueSeverity : long {
+		/// <summary>The severity wasn't specified.</summary>
 		Unspecified = 0,
+		/// <summary>The symptom isn't present.</summary>
 		NotPresent,
+		/// <summary>The symptom is mild.</summary>
 		Mild,
+		/// <summary>The symptom is moderate.</summary>
 		Moderate,
+		/// <summary>The symptom is severe.</summary>
 		Severe,
 	}
 
+	/// <summary>Enumerates the sides of the body where a device was placed.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HKDevicePlacementSide : long {
+		/// <summary>The side is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The left side.</summary>
 		Left,
+		/// <summary>The right side.</summary>
 		Right,
+		/// <summary>The center.</summary>
 		Central,
 	}
 
+	/// <summary>Enumerates the classifications of an electrocardiogram.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HKElectrocardiogramClassification : long {
+		/// <summary>No classification was set.</summary>
 		NotSet = 0,
+		/// <summary>A sinus rhythm.</summary>
 		SinusRhythm,
+		/// <summary>Atrial fibrillation.</summary>
 		AtrialFibrillation,
+		/// <summary>Inconclusive because of a low heart rate.</summary>
 		InconclusiveLowHeartRate,
+		/// <summary>Inconclusive because of a high heart rate.</summary>
 		InconclusiveHighHeartRate,
+		/// <summary>Inconclusive because of a poor reading.</summary>
 		InconclusivePoorReading,
+		/// <summary>Inconclusive for another reason.</summary>
 		InconclusiveOther,
+		/// <summary>The classification wasn't recognized.</summary>
 		Unrecognized = 100,
 	}
 
+	/// <summary>Enumerates the leads of an electrocardiogram.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HKElectrocardiogramLead : long {
+		/// <summary>The lead recorded by an Apple Watch, which is similar to lead I.</summary>
 		AppleWatchSimilarToLeadI = 1,
 	}
 
+	/// <summary>Enumerates whether the user reported symptoms during an electrocardiogram.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HKElectrocardiogramSymptomsStatus : long {
+		/// <summary>The symptom status wasn't set.</summary>
 		NotSet = 0,
+		/// <summary>The user reported no symptoms.</summary>
 		None = 1,
+		/// <summary>The user reported symptoms.</summary>
 		Present = 2,
 	}
 
+	/// <summary>Enumerates the releases of the FHIR (Fast Healthcare Interoperability Resources) standard.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	public enum HKFhirRelease {
+		/// <summary>The DSTU2 release.</summary>
 		[Field ("HKFHIRReleaseDSTU2")]
 		Dstu2,
+		/// <summary>The R4 release.</summary>
 		[Field ("HKFHIRReleaseR4")]
 		R4,
+		/// <summary>The release is unknown.</summary>
 		[Field ("HKFHIRReleaseUnknown")]
 		Unknown,
 	}
 
+	/// <summary>Enumerates the types of tests used to measure heart rate recovery.</summary>
 	[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 	[Native]
 	public enum HKHeartRateRecoveryTestType : long {
+		/// <summary>A maximum-effort exercise.</summary>
 		MaxExercise = 1,
+		/// <summary>A prediction based on a sub-maximal exercise.</summary>
 		PredictionSubMaxExercise,
+		/// <summary>A prediction that doesn't involve exercise.</summary>
 		PredictionNonExercise,
 		/// <summary>Identifies a step-test protocol used to predict heart rate recovery.</summary>
 		[iOS (27, 2), Mac (27, 2), MacCatalyst (27, 2)]
 		StepTest = 4,
 	}
 
+	/// <summary>Enumerates the directions of the base of a prism in a vision prescription.</summary>
 	[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 	[Native]
 	public enum HKPrismBase : long {
+		/// <summary>No prism base.</summary>
 		None = 0,
+		/// <summary>The base points up.</summary>
 		Up,
+		/// <summary>The base points down.</summary>
 		Down,
+		/// <summary>The base points in, toward the nose.</summary>
 		In,
+		/// <summary>The base points out, away from the nose.</summary>
 		Out,
 	}
 
+	/// <summary>Enumerates the motion contexts of the user.</summary>
 	[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 	[Native]
 	public enum HKUserMotionContext : long {
+		/// <summary>No motion context was set.</summary>
 		NotSet = 0,
+		/// <summary>The user is stationary.</summary>
 		Stationary,
+		/// <summary>The user is active.</summary>
 		Active,
 	}
 
+	/// <summary>Enumerates the eyes a vision prescription applies to.</summary>
 	[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 	[Native]
 	public enum HKVisionEye : long {
+		/// <summary>The left eye.</summary>
 		Left = 1,
+		/// <summary>The right eye.</summary>
 		Right,
 	}
 
+	/// <summary>Enumerates the types of vision prescriptions.</summary>
 	[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 	[Native]
 	public enum HKVisionPrescriptionType : ulong {
+		/// <summary>A prescription for glasses.</summary>
 		Glasses = 1,
+		/// <summary>A prescription for contact lenses.</summary>
 		Contacts,
 	}
 
+	/// <summary>Enumerates the types of tests used to determine cycling functional threshold power.</summary>
 	[MacCatalyst (17, 0), iOS (17, 0)]
 	[Native]
 	public enum HKCyclingFunctionalThresholdPowerTestType : long {
+		/// <summary>A maximum-effort exercise lasting 60 minutes.</summary>
 		MaxExercise60Minute = 1,
+		/// <summary>A maximum-effort exercise lasting 20 minutes.</summary>
 		MaxExercise20Minute,
+		/// <summary>A ramp test.</summary>
 		RampTest,
+		/// <summary>The value was predicted from an exercise.</summary>
 		PredictionExercise,
 	}
 
+	/// <summary>Enumerates how physical effort was estimated.</summary>
 	[MacCatalyst (17, 0), iOS (17, 0)]
 	[Native]
 	public enum HKPhysicalEffortEstimationType : long {
+		/// <summary>The effort was estimated from an external standard, such as a stationary bike.</summary>
 		ActivityLookup = 1,
+		/// <summary>The effort was estimated from device sensor data.</summary>
 		DeviceSensed,
 	}
 
+	/// <summary>Enumerates the salinity of the water in which a workout took place.</summary>
 	[MacCatalyst (17, 0), iOS (17, 0)]
 	[Native]
 	public enum HKWaterSalinity : long {
+		/// <summary>Fresh water.</summary>
 		FreshWater = 1,
+		/// <summary>Salt water.</summary>
 		SaltWater,
 	}
 
+	/// <summary>Enumerates the types of workout sessions.</summary>
 	[iOS (17, 0)]
 	[Native]
 	public enum HKWorkoutSessionType : long {
+		/// <summary>The primary session, which runs on the device that started it.</summary>
 		Primary = 0,
+		/// <summary>A mirrored session, which reflects a primary session running on another device.</summary>
 		Mirrored,
 	}
 }

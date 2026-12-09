@@ -179,7 +179,7 @@ xamarin_track_finished_launching ()
 	NSNotificationName didFinishLaunchingNotification = NSApplicationDidFinishLaunchingNotification;
 #endif
 	NSNotificationCenter *center = NSNotificationCenter.defaultCenter;
-	id token = nil;
+	static id token = nil;
 	token = [center addObserverForName: didFinishLaunchingNotification
 			object: nil
 			queue: nil
@@ -416,6 +416,10 @@ void monotouch_configure_debugging ()
 				} else if (!strncmp ("Port: ", line, 6) && monodevelop_port == -1) {
 					monodevelop_port = strtol (line + 6, NULL, 10);
 				}
+			} else {
+				if (ferror (debug_conf))
+					LOG (PRODUCT ": Could not read debug configuration: %s\n", strerror (errno));
+				break;
 			}
 		}
 		
@@ -474,6 +478,13 @@ static ssize_t recv_uninterrupted (int fd, void *buf, size_t len)
 	return total;
 }
 
+// FD_SET/FD_ISSET can only represent file descriptors less than FD_SETSIZE.
+static bool
+is_fd_too_large_for_select (int fd)
+{
+	return fd >= FD_SETSIZE;
+}
+
 void
 monotouch_connect_wifi (NSMutableArray *ips)
 {
@@ -517,7 +528,7 @@ monotouch_connect_wifi (NSMutableArray *ips)
 				family = sin->sin_family = AF_INET;
 				sin->sin_port = htons (listen_port);
 				family_str = "IPv4";
-			} else if (rv == 0 && (rv = inet_pton (AF_INET6, ip, &sin6->sin6_addr)) == 1) {
+			} else if (rv == 0 && inet_pton (AF_INET6, ip, &sin6->sin6_addr) == 1) {
 				len = sin6->sin6_len = sizeof (struct sockaddr_in6);
 				family = sin6->sin6_family = AF_INET6;
 				sin6->sin6_port = htons (listen_port);
@@ -530,6 +541,13 @@ monotouch_connect_wifi (NSMutableArray *ips)
 			
 			if ((sockets[i] = socket (family, SOCK_STREAM, IPPROTO_TCP)) == -1) {
 				PRINT (PRODUCT ": Failed to create %s socket: %s", family_str, strerror (errno));
+				continue;
+			}
+
+			if (is_fd_too_large_for_select (sockets[i])) {
+				PRINT (PRODUCT ": Cannot use %s socket: file descriptor %d is not less than FD_SETSIZE (%d)", family_str, sockets[i], FD_SETSIZE);
+				close (sockets[i]);
+				sockets[i] = -1;
 				continue;
 			}
 			
@@ -567,9 +585,9 @@ monotouch_connect_wifi (NSMutableArray *ips)
 			tv.tv_sec = connection_timeout;
 			tv.tv_usec = 0;
 			
-			FD_ZERO (&rset);
-			FD_ZERO (&wset);
-			FD_ZERO (&xset);
+			FD_ZERO (&rset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
+			FD_ZERO (&wset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
+			FD_ZERO (&xset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
 			
 			for (i = 0; i < ip_count; i++) {
 				if (sockets[i] < 0)
@@ -681,6 +699,11 @@ monotouch_connect_usb ()
 		PRINT (PRODUCT ": Could not create socket for the IDE to connect to: %s", strerror (errno));
 		return;
 	}
+
+	if (is_fd_too_large_for_select (listen_socket)) {
+		PRINT (PRODUCT ": Cannot use socket for the IDE to connect to: file descriptor %d is not less than FD_SETSIZE (%d)", listen_socket, FD_SETSIZE);
+		goto cleanup;
+	}
 	
 	flags = 1;
 	if (setsockopt (listen_socket, SOL_SOCKET, SO_REUSEADDR, &flags, sizeof (flags)) == -1) {
@@ -714,7 +737,7 @@ monotouch_connect_usb ()
 	start.tv_sec = 0;
 	start.tv_usec = 0;
 	do {
-		FD_ZERO (&rset);
+		FD_ZERO (&rset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
 		FD_SET (listen_socket, &rset);
 
 		do {
@@ -835,6 +858,13 @@ port_forward_thread (void *arg)
 
 		LOG (PRODUCT ": Port forwarding: accepted connection (src_fd=%d)\n", src_fd);
 
+		if (is_fd_too_large_for_select (src_fd)) {
+			// Reject this connection, but keep the listener open for the next connection.
+			LOG (PRODUCT ": Port forwarding: rejecting connection: file descriptor %d is not less than FD_SETSIZE (%d)\n", src_fd, FD_SETSIZE);
+			close (src_fd);
+			continue;
+		}
+
 		int flags = 1;
 		setsockopt (src_fd, IPPROTO_TCP, TCP_NODELAY, (char *) &flags, sizeof (flags));
 
@@ -847,7 +877,7 @@ port_forward_thread (void *arg)
 			// tearing down the connection. Rebuild the fd_set on each select attempt, since
 			// select modifies it (and leaves it unspecified on EINTR).
 			do {
-				FD_ZERO (&rset);
+				FD_ZERO (&rset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
 				FD_SET (src_fd, &rset);
 				FD_SET (dst_fd, &rset);
 				int maxfd = (src_fd > dst_fd ? src_fd : dst_fd) + 1;
@@ -977,9 +1007,12 @@ monotouch_process_connection (int fd)
 			// connection (which relays the data onwards).
 			LOG (PRODUCT ": Setting up port forwarding\n");
 
-			// Create a listening socket on a randomly assigned port
-			int listen_fd = socket (AF_INET, SOCK_STREAM, IPPROTO_TCP);
-			if (listen_fd == -1) {
+			// Create a listening socket on a randomly assigned port.
+			// listen_fd is only used with accept (), never with select (), so it isn't limited by FD_SETSIZE.
+			int listen_fd = -1;
+			if (is_fd_too_large_for_select (fd)) {
+				LOG (PRODUCT ": Port forwarding: the connection's file descriptor %d is not less than FD_SETSIZE (%d)\n", fd, FD_SETSIZE);
+			} else if ((listen_fd = socket (AF_INET, SOCK_STREAM, IPPROTO_TCP)) == -1) {
 				LOG (PRODUCT ": Port forwarding: failed to create listen socket: %s\n", strerror (errno));
 			} else {
 				int flags = 1;
@@ -1098,7 +1131,7 @@ int monotouch_debug_connect (NSMutableArray *ips, int debug_port, int output_por
 			family = sin->sin_family = AF_INET;
 			sin->sin_port = htons (output_port);
 			family_str = "IPv4";
-		} else if (rv == 0 && (rv = inet_pton (AF_INET6, ip, &sin6->sin6_addr)) == 1) {
+		} else if (rv == 0 && inet_pton (AF_INET6, ip, &sin6->sin6_addr) == 1) {
 			len = sin6->sin6_len = sizeof (struct sockaddr_in6);
 			family = sin6->sin6_family = AF_INET6;
 			sin6->sin6_port = htons (output_port);
@@ -1111,6 +1144,13 @@ int monotouch_debug_connect (NSMutableArray *ips, int debug_port, int output_por
 		
 		if ((sockets[i] = socket (family, SOCK_STREAM, IPPROTO_TCP)) == -1) {
 			PRINT (PRODUCT ": Failed to create %s socket: %s", family_str, strerror (errno));
+			continue;
+		}
+
+		if (is_fd_too_large_for_select (sockets[i])) {
+			PRINT (PRODUCT ": Cannot use %s socket: file descriptor %d is not less than FD_SETSIZE (%d)", family_str, sockets[i], FD_SETSIZE);
+			close (sockets[i]);
+			sockets[i] = -1;
 			continue;
 		}
 		
@@ -1148,9 +1188,9 @@ int monotouch_debug_connect (NSMutableArray *ips, int debug_port, int output_por
 		tv.tv_sec = 2;
 		tv.tv_usec = 0;
 		
-		FD_ZERO (&rset);
-		FD_ZERO (&wset);
-		FD_ZERO (&xset);
+		FD_ZERO (&rset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
+		FD_ZERO (&wset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
+		FD_ZERO (&xset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
 		
 		for (i = 0; i < ip_count; i++) {
 			if (sockets[i] < 0)

@@ -1,4 +1,5 @@
 Versions.g.cs
+Xamarin.Shared/Xamarin.Shared.WarningCodes.props
 .failed-stamp
 .build-stamp
 .copy-stamp-*

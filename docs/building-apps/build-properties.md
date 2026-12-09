@@ -1779,7 +1779,7 @@ When `TreatWarningsAsErrors` is `true`, this exemption also applies to codes in
 [WarningsAsErrors](#warningsaserrors), matching MSBuild's warning handling.
 When `TreatWarningsAsErrors` is `false`, this property has no effect.
 
-C# warning numbers and the `nullable` alias keep their usual compiler meaning.
+Compiler warning numbers and the C# `nullable` alias keep their usual compiler meaning.
 
 ## WaitForExit
 
@@ -1925,8 +1925,9 @@ The default behavior is to use `xcrun TextureAtlas`.
 
 ## TreatWarningsAsErrors
 
-Set to `true` to report warnings as errors, including warnings from MSBuild
-tasks and the assembly preparer.
+Set to `true` to report warnings as errors, including coded Apple MSBuild
+task warnings and warnings from the assembly preparer. This does not override
+other tools' warning settings, such as `ILLinkTreatWarningsAsErrors=false`.
 
 Use [WarningsNotAsErrors](#warningsnotaserrors) to exempt individual warning
 codes, or [NoWarn](#nowarn) to suppress them. Warnings already disabled by

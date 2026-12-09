@@ -159,9 +159,9 @@ namespace CoreBluetooth {
 		EncryptionTimedOut,
 		/// <summary>The device is already paired with the maximum number of Bluetooth Low Energy devices.</summary>
 		TooManyLEPairedDevices = 16,
-		/// <summary>The app exceeded the number of GATT notifications it can receive while in the background.</summary>
+		/// <summary>The app exceeded its budget for Bluetooth alerts while in the background.</summary>
 		LEGattExceededBackgroundNotificationLimit = 17,
-		/// <summary>The app is close to exceeding the number of GATT notifications it can receive while in the background.</summary>
+		/// <summary>The app is close to exceeding its budget for Bluetooth alerts while in the background.</summary>
 		LEGattNearBackgroundNotificationLimit = 18,
 		/// <summary>The channel sounding session configuration failed.</summary>
 		ChannelSoundingConfigurationFailed = 19,

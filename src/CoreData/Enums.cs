@@ -306,14 +306,15 @@ namespace CoreData {
 		RTree,
 	}
 
+	/// <summary>Enumerates the kinds of a <see cref="CoreData.NSPersistentHistoryChange" />.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSPersistentHistoryChangeType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>An object was inserted.</summary>
 		Insert,
-		/// <summary>To be added.</summary>
+		/// <summary>An object was updated.</summary>
 		Update,
-		/// <summary>To be added.</summary>
+		/// <summary>An object was deleted.</summary>
 		Delete,
 	}
 

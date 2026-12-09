@@ -48318,7 +48318,6 @@ T:CoreData.NSPersistentCloudKitContainerPurgeObjectsAndRecordsInZoneHandler
 T:CoreData.NSPersistentCloudKitContainerShareManagedObjectsHandler
 T:CoreData.NSPersistentHistoryChange
 T:CoreData.NSPersistentHistoryChangeRequest
-T:CoreData.NSPersistentHistoryChangeType
 T:CoreData.NSPersistentHistoryResult
 T:CoreData.NSPersistentHistoryResultType
 T:CoreData.NSPersistentHistoryToken

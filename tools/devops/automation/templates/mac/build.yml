@@ -179,6 +179,7 @@ steps:
     -TestSummaryPath "$(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/tests/TestSummary.md"
     -HtmlReportPath "$(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/jenkins-results/tests/vsdrops_index.html"
   displayName: 'Run tests'
+  condition: false # Diagnostics for #27230: the failure happens before tests run, so skip them.
   name: runTests
   timeoutInMinutes: 90
   ${{ if not(parameters.isPR) }}:

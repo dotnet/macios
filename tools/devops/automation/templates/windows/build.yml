@@ -275,6 +275,7 @@ steps:
 
 - pwsh: $(Build.SourcesDirectory)\$(BUILD_REPOSITORY_TITLE)\tools\devops\automation\scripts\run-local-windows-tests.ps1
   displayName: 'Run .NET tests locally'
+  condition: false # Diagnostics for #27230: the failure happens before tests run, so skip them.
   timeoutInMinutes: 30
   continueOnError: true
   ${{ if not(parameters.isPR) }}:
@@ -282,6 +283,7 @@ steps:
 
 - pwsh: $(Build.SourcesDirectory)\$(BUILD_REPOSITORY_TITLE)\tools\devops\automation\scripts\run-remote-windows-tests.ps1
   displayName: 'Run .NET tests remotely'
+  condition: false # Diagnostics for #27230: the failure happens before tests run, so skip them.
   timeoutInMinutes: 120
   continueOnError: true
   ${{ if not(parameters.isPR) }}:
@@ -300,6 +302,7 @@ steps:
 
 - pwsh: $(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/run-generator-tests-on-windows.ps1
   displayName: 'Run generator tests'
+  condition: false # Diagnostics for #27230: the failure happens before tests run, so skip them.
 
 - pwsh: |
     Write-Host "There are test failures, so failing the build"

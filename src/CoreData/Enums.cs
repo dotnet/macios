@@ -88,13 +88,13 @@ namespace CoreData {
 	[Flags]
 	[Native]
 	public enum NSFetchRequestResultType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The fetch request returns managed objects.</summary>
 		ManagedObject = 0x00,
-		/// <summary>To be added.</summary>
+		/// <summary>The fetch request returns managed object IDs.</summary>
 		ManagedObjectID = 0x01,
-		/// <summary>To be added.</summary>
+		/// <summary>The fetch request returns dictionaries.</summary>
 		DictionaryResultType = 0x02,
-		/// <summary>To be added.</summary>
+		/// <summary>The fetch request returns the number of objects that match the request.</summary>
 		NSCountResultType = 0x04,
 	}
 

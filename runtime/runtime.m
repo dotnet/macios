@@ -2628,10 +2628,10 @@ xamarin_format_uses_objc_string (const char *format)
 		}
 
 		while (*format != '\0') {
-			// %S is NSString's UTF-16 conversion for legacy callers.
-			if (*format == '@' || *format == 'S')
+			// %C and %S use NSString's UTF-16 conversions for legacy callers.
+			if (*format == '@' || *format == 'C' || *format == 'S')
 				return true;
-			if (strchr ("diouxXfFeEgGaAcspnCDUO", *format) != NULL) {
+			if (strchr ("diouxXfFeEgGaAcspnDUO", *format) != NULL) {
 				format++;
 				break;
 			}

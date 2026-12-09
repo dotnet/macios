@@ -110,7 +110,7 @@ namespace MapKit {
 		PlacemarkNotFound,
 		/// <summary>No directions could be found for the request.</summary>
 		DirectionsNotFound,
-		/// <summary>The data couldn't be decoded.</summary>
+		/// <summary>The GeoJSON data couldn't be decoded.</summary>
 		DecodingFailed,
 	}
 

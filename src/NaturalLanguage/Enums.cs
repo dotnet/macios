@@ -259,6 +259,7 @@ namespace NaturalLanguage {
 		[Field ("NLLanguageVietnamese")]
 		Vietnamese,
 
+		/// <summary>Indicates the Kazakh language.</summary>
 		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
 		[Field ("NLLanguageKazakh")]
 		Kazakh,

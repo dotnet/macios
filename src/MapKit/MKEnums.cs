@@ -159,6 +159,7 @@ namespace MapKit {
 		/// <summary>The map follows the user's location.</summary>
 		Follow,
 #if !XAMCORE_5_0 && !(IOS || MACCATALYST)
+		/// <summary>The map follows the user's location and heading. This value is only available on iOS and Mac Catalyst.</summary>
 		[Obsolete ("This is only available on iOS and MacCatalyst.")]
 		FollowWithHeading,
 #elif IOS || MACCATALYST

@@ -123,7 +123,7 @@ namespace CoreBluetooth {
 	[ErrorDomain ("CBErrorDomain")]
 	[Native] // NSInteger -> CBError.h
 	public enum CBError : long {
-		/// <summary>No error occurred.</summary>
+		/// <summary>The same value as <see cref="CoreBluetooth.CBError.Unknown" />: an unknown error occurred.</summary>
 		None = 0,
 		/// <summary>An unknown error occurred.</summary>
 		Unknown = 0,

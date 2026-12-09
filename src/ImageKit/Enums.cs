@@ -51,15 +51,14 @@ namespace ImageKit {
 		Memory = 1,
 	};
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the ways an <see cref="ImageKit.IKDeviceBrowserView" /> can display devices.</summary>
 	[Native]
 	public enum IKDeviceBrowserViewDisplayMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Devices are shown in a table.</summary>
 		Table = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Devices are shown in an outline.</summary>
 		Outline = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Devices are shown as icons.</summary>
 		Icon = 2,
 	};
 

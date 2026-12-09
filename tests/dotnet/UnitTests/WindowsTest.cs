@@ -336,6 +336,7 @@ namespace Xamarin.Tests {
 
 			var properties = GetDefaultProperties (runtimeIdentifiers);
 			properties ["Configuration"] = "Debug";
+			properties ["MtouchLink"] = "SdkOnly";
 			properties ["UseMonoRuntime"] = "false";
 			properties ["_CopyLinkerOutputToWindows"] = "true";
 

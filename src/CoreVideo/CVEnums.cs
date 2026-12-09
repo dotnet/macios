@@ -35,9 +35,9 @@ namespace CoreVideo {
 	/// <summary>An enumeration whose values specify whether a buffer attachment should or should not propagate.</summary>
 	[MacCatalyst (13, 1)]
 	public enum CVAttachmentMode : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The attachment is not copied when attachments are propagated to another buffer.</summary>
 		ShouldNotPropagate = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The attachment is copied when attachments are propagated to another buffer, for example with <see cref="CoreVideo.CVBuffer.PropagateAttachments(CoreVideo.CVBuffer)" />.</summary>
 		ShouldPropagate = 1,
 	}
 

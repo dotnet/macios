@@ -121,14 +121,15 @@ namespace Xharness.Jenkins.TestTasks {
 							timeoutCancellation.Cancel ();
 							if (timedOut) {
 								// Remember the app's child processes, because they're no longer the app's children once the app is gone.
+								// CollectAndTerminateAsync adds the child processes it finds right before terminating the app.
 								var descendants = ProcessDiagnostics.GetDescendants (proc.Id, log);
 								if (started.HasValue)
-									await ProcessDiagnostics.CollectAndTerminateAsync (ProcessManager, Logs, log, proc.Id, appInformation.BundleExecutable, started.Value);
+									await ProcessDiagnostics.CollectAndTerminateAsync (ProcessManager, Logs, log, proc.Id, appInformation.BundleExecutable, started.Value, descendants);
 								else
 									log.WriteLine ("Cannot collect hang diagnostics without the test app's start time.");
 								if (!proc.HasExited)
 									await ProcessManager.KillTreeAsync (proc, log, diagnostics: false);
-								ProcessDiagnostics.KillProcesses (descendants, log);
+								ProcessDiagnostics.KillProcessTrees (descendants, log);
 							}
 							result = await execution;
 							result.TimedOut |= timedOut;

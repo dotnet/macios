@@ -53,7 +53,7 @@ namespace Xharness {
 			return int.TryParse (line, out pid) && pid > 0;
 		}
 
-		public static async Task CollectAndTerminateAsync (IProcessManager processManager, ILogs logs, ILog log, int pid, string? executable, DateTime started)
+		public static async Task CollectAndTerminateAsync (IProcessManager processManager, ILogs logs, ILog log, int pid, string? executable, DateTime started, List<(int Pid, DateTime StartTime)>? descendants = null)
 		{
 			if (pid <= 0 || string.IsNullOrEmpty (executable)) {
 				log.WriteLine ("Cannot collect hang diagnostics without a test app PID and executable.");
@@ -69,19 +69,18 @@ namespace Xharness {
 					return;
 				}
 
+				// Watch for the app to exit before collecting diagnostics, so that we still wait for its crash report if it exits in the meantime.
+				var exitTask = process.WaitForExitAsync ();
 				try {
 					using var diagnosticLog = logs.Create ($"hang-diagnostics-{pid}.log", "Hang diagnostic collection");
 					await RunToolAsync (processManager, diagnosticLog, "/bin/ps", "-p", pid.ToString (), "-o", "pid,ppid,state,etime,command");
 					var samplePath = logs.CreateFile ($"native-stacks-{pid}.txt", "Native stacks of hung test app");
 					await RunToolAsync (processManager, diagnosticLog, "/usr/bin/sample", pid.ToString (), "3", "10", "-file", samplePath);
 
-					if (!IsSameProcess (pid, path, startTime)) {
-						log.WriteLine ($"Skipping further diagnostics for PID {pid}: process identity changed.");
-						return;
-					}
-
 					var stackTool = FindTool ("dotnet-stack");
-					if (stackTool is not null) {
+					if (exitTask.IsCompleted || !IsSameProcess (pid, path, startTime)) {
+						log.WriteLine ($"Skipping further diagnostics for PID {pid}: the test app exited or its identity changed.");
+					} else if (stackTool is not null) {
 						using var stackLog = logs.Create ($"managed-stacks-{pid}.txt", "Managed stacks of hung test app");
 						await RunToolAsync (processManager, stackLog, stackTool, "report", "--process-id", pid.ToString ());
 					} else {
@@ -93,36 +92,42 @@ namespace Xharness {
 					log.WriteLine ($"Could not write hang diagnostics for PID {pid}: {ex.Message}");
 				}
 
-				// Recheck identity after collection: the app may have exited and its PID may have been reused.
-				using var current = Process.GetProcessById (pid);
-				if (current.StartTime.ToUniversalTime () != startTime || current.MainModule?.FileName != path) {
-					log.WriteLine ($"Skipping termination of PID {pid}: process identity changed during diagnostic collection.");
-					return;
-				}
-
-				var exitTask = current.WaitForExitAsync ();
-				log.WriteLine ($"Sending SIGABRT to test app PID {pid} to request a crash report.");
-				await RunToolAsync (processManager, log, "/bin/kill", "-ABRT", pid.ToString ());
 				try {
+					// Recheck identity after collection: the app may have exited and its PID may have been reused.
+					if (exitTask.IsCompleted || !IsSameProcess (pid, path, startTime)) {
+						if (await HasExitedAsync (exitTask)) {
+							log.WriteLine ($"Test app PID {pid} exited during diagnostic collection.");
+							await WaitForCrashReportAsync (pid, executable, startTime, log);
+						} else {
+							log.WriteLine ($"Skipping termination of PID {pid}: process identity changed during diagnostic collection.");
+						}
+						return;
+					}
+
+					// The app's child processes are reparented once the app exits, so record them right before terminating it.
+					descendants?.AddRange (GetDescendants (pid, log));
+
+					log.WriteLine ($"Sending SIGABRT to test app PID {pid} to request a crash report.");
+					await RunToolAsync (processManager, log, "/bin/kill", "-ABRT", pid.ToString ());
 					if (!exitTask.IsCompleted && IsSameProcess (pid, path, startTime)) {
 						// A stopped app cannot handle SIGABRT until it is resumed. Its original state was captured above.
 						await RunToolAsync (processManager, log, "/bin/kill", "-CONT", pid.ToString ());
 					}
 					if (!await exitTask.TimeoutAfter (TimeSpan.FromSeconds (5))) {
 						if (!IsSameProcess (pid, path, startTime)) {
-							if (await Task.WhenAny (exitTask, Task.Delay (TimeSpan.FromSeconds (1))) == exitTask && exitTask.IsCompletedSuccessfully)
+							if (await HasExitedAsync (exitTask))
 								await WaitForCrashReportAsync (pid, executable, startTime, log);
 							else
 								log.WriteLine ($"Skipping SIGKILL for PID {pid}: process identity changed.");
 							return;
 						}
 						log.WriteLine ($"Test app PID {pid} did not exit after SIGABRT; sending SIGKILL.");
-						current.Kill ();
+						process.Kill ();
 					} else {
 						await WaitForCrashReportAsync (pid, executable, startTime, log);
 					}
 				} catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or Win32Exception) {
-					if (await Task.WhenAny (exitTask, Task.Delay (TimeSpan.FromSeconds (1))) == exitTask && exitTask.IsCompletedSuccessfully)
+					if (await HasExitedAsync (exitTask))
 						await WaitForCrashReportAsync (pid, executable, startTime, log);
 					else
 						log.WriteLine ($"Could not inspect or terminate test app PID {pid}: {ex.Message}");
@@ -231,9 +236,21 @@ namespace Xharness {
 			return rv;
 		}
 
-		public static void KillProcesses (List<(int Pid, DateTime StartTime)> processes, ILog log)
+		// Kills the given processes and all their current descendants, skipping processes whose PID was reused.
+		public static void KillProcessTrees (List<(int Pid, DateTime StartTime)> processes, ILog log)
 		{
-			foreach (var (pid, startTime) in processes) {
+			var targets = new List<(int Pid, DateTime StartTime)> ();
+			foreach (var entry in processes) {
+				if (!IsRunning (entry))
+					continue;
+				targets.Add (entry);
+				targets.AddRange (GetDescendants (entry.Pid, log));
+			}
+
+			var killed = new HashSet<int> ();
+			foreach (var (pid, startTime) in targets) {
+				if (!killed.Add (pid))
+					continue;
 				try {
 					using var process = Process.GetProcessById (pid);
 					if (process.StartTime.ToUniversalTime () != startTime)
@@ -246,10 +263,30 @@ namespace Xharness {
 			}
 		}
 
+		static bool IsRunning ((int Pid, DateTime StartTime) entry)
+		{
+			try {
+				using var process = Process.GetProcessById (entry.Pid);
+				return process.StartTime.ToUniversalTime () == entry.StartTime;
+			} catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or Win32Exception) {
+				return false;
+			}
+		}
+
 		static bool IsSameProcess (int pid, string path, DateTime startTime)
 		{
-			using var process = Process.GetProcessById (pid);
-			return process.StartTime.ToUniversalTime () == startTime && process.MainModule?.FileName == path;
+			try {
+				using var process = Process.GetProcessById (pid);
+				return process.StartTime.ToUniversalTime () == startTime && process.MainModule?.FileName == path;
+			} catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or Win32Exception) {
+				// The process exited.
+				return false;
+			}
+		}
+
+		static async Task<bool> HasExitedAsync (Task exitTask)
+		{
+			return await Task.WhenAny (exitTask, Task.Delay (TimeSpan.FromSeconds (1))) == exitTask && exitTask.IsCompletedSuccessfully;
 		}
 
 		static string? FindTool (string tool)

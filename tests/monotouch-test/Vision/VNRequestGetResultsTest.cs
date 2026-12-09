@@ -51,6 +51,7 @@ namespace MonoTouchFixtures.Vision {
 		public void AttentionBasedSaliencyResults ()
 		{
 			TestRuntime.AssertXcodeVersion (13, 0);
+			TestRuntime.AssertNotSimulator ("Vision cannot initialize attention-based saliency on the simulator.");
 
 			using var request = new VNGenerateAttentionBasedSaliencyImageRequest (null);
 

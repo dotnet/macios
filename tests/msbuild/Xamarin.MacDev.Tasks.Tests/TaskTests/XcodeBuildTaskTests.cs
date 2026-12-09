@@ -14,6 +14,8 @@ namespace Xamarin.MacDev.Tasks {
 			public static string RemotePath (string path) => GetRemotePath (path);
 
 			public string [] Arguments () => GenerateCommandLineCommands ().ToArray ();
+
+			public void Synchronize () => SynchronizeSourceFiles ();
 		}
 
 		[Test]
@@ -65,6 +67,34 @@ namespace Xamarin.MacDev.Tasks {
 			}
 			task.InputExcludeDirectories = new [] { directory };
 			Assert.That (task.GetAdditionalItemsToBeCopied (), Is.Empty, "Excluded source root");
+		}
+
+		[Test]
+		public void RemovesStaleRemoteSources ()
+		{
+			var directory = Cache.CreateTemporaryDirectory ();
+			var project = Path.Combine (directory, "TemplateFx.xcodeproj");
+			Directory.CreateDirectory (project);
+			var original = Path.Combine (directory, "Original.swift");
+			var renamed = Path.Combine (directory, "Renamed.swift");
+			var unrelated = Path.Combine (directory, "Unrelated.swift");
+			var outside = Path.Combine (Cache.CreateTemporaryDirectory (), "Outside.swift");
+			foreach (var path in new [] { original, renamed, unrelated, outside })
+				File.WriteAllText (path, "source");
+			var task = new ArchiveTask {
+				WorkingDirectory = directory,
+				ProjectPath = project,
+				CopiedSourceFiles = new [] { original, outside },
+			};
+			task.Synchronize ();
+			task.CopiedSourceFiles = new [] { renamed };
+			task.Synchronize ();
+			Assert.That (File.Exists (original), Is.False, "Old uploaded source removed");
+			Assert.That (File.Exists (renamed), Is.True, "Renamed uploaded source retained");
+			Assert.That (File.Exists (unrelated), Is.True, "Untracked source retained");
+			Assert.That (File.Exists (outside), Is.True, "Source outside working directory retained");
+			task.Synchronize ();
+			Assert.That (File.Exists (renamed), Is.True, "Repeated synchronization");
 		}
 
 		[Test]

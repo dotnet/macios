@@ -119,6 +119,16 @@ namespace Xamarin.Tests {
 			var xcodeProjName = "TemplateFx";
 			var xcodeProjDir = Path.Combine (testDir, "Xcode project");
 			FileHelpers.CopyDirectory (Path.Combine (XCodeTestProjectDir, xcodeProjName), xcodeProjDir);
+			var synchronizedDirectory = Path.Combine (xcodeProjDir, "SynchronizedSources");
+			Directory.CreateDirectory (synchronizedDirectory);
+			var synchronizedSource = Path.Combine (synchronizedDirectory, "Original.swift");
+			File.WriteAllText (synchronizedSource, "enum RemoteSourceRename { case value }\n");
+			var projectFile = Path.Combine (xcodeProjDir, $"{xcodeProjName}.xcodeproj", "project.pbxproj");
+			var projectContents = File.ReadAllText (projectFile)
+				.Replace ("/* Begin PBXGroup section */", "ABCDEF012345678901234567 = { isa = PBXFileSystemSynchronizedRootGroup; path = SynchronizedSources; sourceTree = \"<group>\"; };\n/* Begin PBXGroup section */")
+				.Replace ("D01A22F02C9CBF9C0090773D /* Products */,", "ABCDEF012345678901234567,\nD01A22F02C9CBF9C0090773D /* Products */,")
+				.Replace ("buildRules = (", "fileSystemSynchronizedGroups = (ABCDEF012345678901234567);\nbuildRules = (");
+			File.WriteAllText (projectFile, projectContents);
 			AddXcodeProjectItem (proj, Path.Combine ("Xcode project", $"{xcodeProjName}.xcodeproj"),
 				new Dictionary<string, string> {
 					{ "SchemeName", xcodeProjName },
@@ -153,6 +163,10 @@ namespace Xamarin.Tests {
 			var targets = BinLog.GetAllTargets (rv.BinLogPath);
 			AssertTargetExecuted (targets, "_BuildXcodeProjects", "Changed Xcode source");
 			AssertTargetExecuted (targets, "_CreateBindingResourcePackage", "Changed binding resources");
+			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName);
+
+			File.Move (synchronizedSource, Path.Combine (synchronizedDirectory, "Renamed.swift"));
+			DotNet.AssertBuild (proj, properties, target: "Rebuild");
 			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName);
 
 			rv = DotNet.AssertBuild (proj, properties, target: "Clean");

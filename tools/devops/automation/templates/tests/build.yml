@@ -66,6 +66,10 @@ parameters:
 - name: XcodeChannel
   type: string
 
+- name: useACES
+  type: boolean
+  default: false
+
 steps:
 
 - template: ../common/checkout.yml
@@ -79,6 +83,7 @@ steps:
     keyringPass: ${{ parameters.keyringPass }}
     requiredDiskSpace: 20
     statusContext: ${{ parameters.statusContext }}
+    useACES: ${{ parameters.useACES }}
 
 # if we got to this point, it means that we do have at least 20 Gb to run the test, should
 # be more than enough, else the above script would have stopped the pipeline

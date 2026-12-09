@@ -207,7 +207,7 @@ Core variables used across all pipelines:
 
 `AGENT_USE_NODE20_1` makes the agent run all Node-based tasks on Node.js 20, so older extension tasks that only support Node.js 16 (such as "Show keychains") can still run. Agent 5.283+ no longer includes Node.js 20, so `AGENT_USE_NODE24` is also set; it takes precedence and runs all Node-based tasks on Node.js 24 (otherwise Node 24 tasks, such as AzureKeyVault in the signing job, fail). This is a temporary workaround.
 
-For test pipelines, `useACES: true` selects `CIBuildPoolACES` (`AcesShared`) with `CIBuildPoolACESImage` for simulator tests, macOS test builds, and package builds when `buildPackages: true`. Set `useACES: false` to retain the traditional pool and demands.
+For test pipelines, `useACES: true` selects `CIBuildPoolACES` (`AcesShared`) with `CIBuildPoolACESImage` for simulator tests, macOS test builds, and package builds when `buildPackages: true`. Set `useACES: false` to retain the traditional pool and demands. These jobs skip `agent-cleanser` on ACES and retain it on traditional pools.
 
 ### `api-scan.yml`
 APIScan-specific variables:
@@ -457,7 +457,7 @@ build-pipeline.yml (Entry Point - CI)
     │   │           └─► templates/build/build.yml
     │   │               ├─► templates/common/checkout.yml
     │   │               ├─► templates/common/setup.yml
-    │   │               │   └─► agent-cleanser/v1.yml@yaml-templates
+    │   │               │   └─► agent-cleanser/v1.yml@yaml-templates (non-ACES only)
     │   │               ├─► install-certificates.yml@yaml-templates
     │   │               ├─► scripts/bash/build-macios.sh
     │   │               ├─► scripts/bash/build-nugets.sh
@@ -594,7 +594,7 @@ build-pull-request.yml (Entry Point - PR)
                             ├─► templates/common/checkout.yml
                             │
                             ├─► templates/common/setup.yml
-                            │   ├─► agent-cleanser/v1.yml@yaml-templates
+                            │   ├─► agent-cleanser/v1.yml@yaml-templates (non-ACES only)
                             │   ├─► scripts/disable-codeql-arm64.sh
                             │   ├─► scripts/bash/fix-github-ssh-key.sh
                             │   ├─► scripts/show_bot_info.ps1

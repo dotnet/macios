@@ -11,36 +11,57 @@ using ARKit;
 
 namespace SensorKit {
 
+	/// <summary>Enumerates how long audio exposure samples are kept.</summary>
 	[iOS (26, 0)]
 	[MacCatalyst (26, 0)]
 	[Native]
 	public enum SRAcousticSettingsSampleLifetime : long {
+		/// <summary>The samples are kept for eight days.</summary>
 		EightDays = 1,
+		/// <summary>The samples are kept until the user deletes them.</summary>
 		UntilUserDeletes,
 	}
 
+	/// <summary>Enumerates the names of the Background Sounds that can be played by the accessibility feature.</summary>
 	[iOS (26, 0)]
 	[MacCatalyst (26, 0)]
 	[Native]
 	public enum SRAcousticSettingsAccessibilityBackgroundSoundsName : long {
+		/// <summary>Balanced noise.</summary>
 		BalancedNoise = 1,
+		/// <summary>Bright noise.</summary>
 		BrightNoise,
+		/// <summary>Dark noise.</summary>
 		DarkNoise,
+		/// <summary>Ocean sounds.</summary>
 		Ocean,
+		/// <summary>Rain sounds.</summary>
 		Rain,
+		/// <summary>Stream sounds.</summary>
 		Stream,
+		/// <summary>Night sounds.</summary>
 		Night,
+		/// <summary>Fire sounds.</summary>
 		Fire,
+		/// <summary>Babble sounds.</summary>
 		Babble,
+		/// <summary>Steam sounds.</summary>
 		Steam,
+		/// <summary>Airplane sounds.</summary>
 		Airplane,
+		/// <summary>Boat sounds.</summary>
 		Boat,
+		/// <summary>Bus sounds.</summary>
 		Bus,
+		/// <summary>Train sounds.</summary>
 		Train,
+		/// <summary>Rain on a roof.</summary>
 		RainOnRoof,
+		/// <summary>A quiet night.</summary>
 		QuietNight,
 	}
 
+	/// <summary>Enumerates the tuning of the Headphone Accommodations media enhancement.</summary>
 	[iOS (26, 0)]
 	[MacCatalyst (26, 0)]
 	[Native]
@@ -48,11 +69,15 @@ namespace SensorKit {
 		/// <summary>No tuning is applied to the Custom Audio Setup tone.</summary>
 		[iOS (26, 4), MacCatalyst (26, 4)]
 		None = 0,
+		/// <summary>The tone is balanced.</summary>
 		BalancedTone = 1,
+		/// <summary>The vocal range is emphasized.</summary>
 		VocalRange,
+		/// <summary>Brightness is emphasized.</summary>
 		Brightness,
 	}
 
+	/// <summary>Enumerates how much soft sounds are boosted by the Headphone Accommodations media enhancement.</summary>
 	[iOS (26, 0)]
 	[MacCatalyst (26, 0)]
 	[Native]
@@ -60,45 +85,66 @@ namespace SensorKit {
 		/// <summary>No boosting is applied to soft sounds.</summary>
 		[iOS (26, 4), MacCatalyst (26, 4)]
 		None = 0,
+		/// <summary>Soft sounds are boosted slightly.</summary>
 		Slight = 1,
+		/// <summary>Soft sounds are boosted moderately.</summary>
 		Moderate,
+		/// <summary>Soft sounds are boosted strongly.</summary>
 		Strong,
 	}
 
+	/// <summary>Enumerates what the Headphone Accommodations media enhancement is applied to.</summary>
 	[iOS (26, 0)]
 	[MacCatalyst (26, 0)]
 	[Native]
 	public enum SRAcousticSettingsAccessibilityHeadphoneAccommodationsMediaEnhanceApplication : long {
+		/// <summary>It isn't applied to anything.</summary>
 		None = 1,
+		/// <summary>It's applied to phone calls.</summary>
 		Phone,
+		/// <summary>It's applied to media.</summary>
 		Media,
+		/// <summary>It's applied to both phone calls and media.</summary>
 		PhoneAndMedia,
 	}
 
+	/// <summary>Enumerates whether a headphone setting is supported and enabled.</summary>
 	[iOS (27, 0)]
 	[MacCatalyst (27, 0)]
 	[Native]
 	public enum SRHeadphoneSettingsSettingEnablement : long {
+		/// <summary>The setting isn't supported.</summary>
 		Unsupported = 0,
+		/// <summary>The setting is enabled.</summary>
 		Enabled,
+		/// <summary>The setting is disabled.</summary>
 		Disabled,
 	}
 
+	/// <summary>Enumerates the listening modes of headphones.</summary>
 	[iOS (27, 0)]
 	[MacCatalyst (27, 0)]
 	[Native]
 	public enum SRHeadphoneSettingsListeningMode : long {
+		/// <summary>Normal listening mode.</summary>
 		Normal = 1,
+		/// <summary>Active noise cancelling.</summary>
 		ActiveNoiseCancelling,
+		/// <summary>Transparency mode, which lets outside sound through.</summary>
 		Transparency,
+		/// <summary>Active noise cancelling that's enabled automatically.</summary>
 		AutoActiveNoiseCancelling,
 	}
 
+	/// <summary>Enumerates the strengths of the Adaptive Audio setting of headphones.</summary>
 	[iOS (27, 0)]
 	[MacCatalyst (27, 0)]
 	public enum SRHeadphoneSettingsAdaptiveAudioStrength : uint {
+		/// <summary>Low strength.</summary>
 		Low = 1,
+		/// <summary>Medium strength.</summary>
 		Medium,
+		/// <summary>High strength.</summary>
 		High,
 	}
 
@@ -111,283 +157,413 @@ namespace SensorKit {
 	interface NSUnitAcceleration : NSUnit { }
 	interface NSUnitTemperature : NSUnit { }
 
+	/// <summary>Enumerates the placements of the ambient light sensor on the device.</summary>
 	[NoTV, NoMac]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	enum SRAmbientLightSensorPlacement : long {
+		/// <summary>The placement is unknown.</summary>
 		Unknown,
+		/// <summary>At the top of the front.</summary>
 		FrontTop,
+		/// <summary>At the bottom of the front.</summary>
 		FrontBottom,
+		/// <summary>At the right of the front.</summary>
 		FrontRight,
+		/// <summary>At the left of the front.</summary>
 		FrontLeft,
+		/// <summary>At the top right of the front.</summary>
 		FrontTopRight,
+		/// <summary>At the top left of the front.</summary>
 		FrontTopLeft,
+		/// <summary>At the bottom right of the front.</summary>
 		FrontBottomRight,
+		/// <summary>At the bottom left of the front.</summary>
 		FrontBottomLeft,
 	}
 
+	/// <summary>Enumerates the authorization states for a sensor.</summary>
 	[NoTV, NoMac]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum SRAuthorizationStatus : long {
+		/// <summary>The user hasn't yet decided whether to allow access.</summary>
 		NotDetermined = 0,
+		/// <summary>The user granted access.</summary>
 		Authorized,
+		/// <summary>The user denied access.</summary>
 		Denied,
 	}
 
+	/// <summary>Enumerates the sides of the watch where the crown is worn.</summary>
 	[NoTV, NoMac]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	enum SRCrownOrientation : long {
+		/// <summary>The crown is on the left.</summary>
 		Left,
+		/// <summary>The crown is on the right.</summary>
 		Right,
 	}
 
+	/// <summary>Enumerates the reasons why sensor data was deleted.</summary>
 	[NoTV, NoMac]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	enum SRDeletionReason : long {
+		/// <summary>The user deleted the data.</summary>
 		UserInitiated,
+		/// <summary>The data was deleted because the device is low on disk space.</summary>
 		LowDiskSpace,
+		/// <summary>The data was deleted because it reached its age limit.</summary>
 		AgeLimit,
+		/// <summary>The data was deleted because no clients were interested in it.</summary>
 		NoInterestedClients,
+		/// <summary>The system deleted the data because it was in an invalid state.</summary>
 		SystemInitiated,
 	}
 
+	/// <summary>Enumerates the error codes reported by SensorKit.</summary>
 	[NoTV, NoMac]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	[ErrorDomain ("SRErrorDomain")]
 	enum SRErrorCode : long {
+		/// <summary>The app doesn't have the required entitlement.</summary>
 		InvalidEntitlement,
+		/// <summary>The user hasn't authorized access to the sensor.</summary>
 		NoAuthorization,
+		/// <summary>The data can't be accessed, for instance because the device is locked.</summary>
 		DataInaccessible,
+		/// <summary>The fetch request is invalid.</summary>
 		FetchRequestInvalid,
+		/// <summary>The user declined the authorization prompt.</summary>
 		PromptDeclined,
 	}
 
+	/// <summary>Enumerates the categories of a location.</summary>
 	[NoTV, NoMac]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	enum SRLocationCategory : long {
+		/// <summary>The category is unknown.</summary>
 		Unknown,
+		/// <summary>A home.</summary>
 		Home,
+		/// <summary>A workplace.</summary>
 		Work,
+		/// <summary>A school.</summary>
 		School,
+		/// <summary>A gym.</summary>
 		Gym,
 	}
 
+	/// <summary>Enumerates the types of notification events.</summary>
 	[NoTV, NoMac]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	enum SRNotificationEvent : long {
+		/// <summary>The event is unknown.</summary>
 		Unknown,
+		/// <summary>The notification was received.</summary>
 		Received,
+		/// <summary>The user performed the default action.</summary>
 		DefaultAction,
+		/// <summary>The user performed a supplementary action.</summary>
 		SupplementaryAction,
+		/// <summary>The user cleared the notification.</summary>
 		Clear,
+		/// <summary>The user cleared all notifications in Notification Center.</summary>
 		NotificationCenterClearAll,
+		/// <summary>The notification was removed.</summary>
 		Removed,
+		/// <summary>The notification was hidden.</summary>
 		Hide,
+		/// <summary>The user performed a long look at the notification.</summary>
 		LongLook,
+		/// <summary>The notification was silenced.</summary>
 		Silence,
+		/// <summary>The notification launched the app.</summary>
 		AppLaunch,
+		/// <summary>The notification expired.</summary>
 		Expired,
+		/// <summary>The user pulled down the notification banner.</summary>
 		BannerPulldown,
+		/// <summary>Multiple taps were coalesced into one.</summary>
 		TapCoalesce,
+		/// <summary>The notification was removed as a duplicate.</summary>
 		Deduped,
+		/// <summary>The device was activated.</summary>
 		DeviceActivated,
+		/// <summary>The device was unlocked.</summary>
 		DeviceUnlocked,
 	}
 
+	/// <summary>Enumerates the wrists a watch can be worn on.</summary>
 	[NoTV, NoMac]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	enum SRWristLocation : long {
+		/// <summary>The left wrist.</summary>
 		Left,
+		/// <summary>The right wrist.</summary>
 		Right,
 	}
 
+	/// <summary>Enumerates the categories of sentiment detected in keyboard input.</summary>
 	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum SRKeyboardMetricsSentimentCategory : long {
+		/// <summary>Absolutist language.</summary>
 		Absolutist,
+		/// <summary>Language that indicates feeling down.</summary>
 		Down,
+		/// <summary>Language related to death.</summary>
 		Death,
+		/// <summary>Language that indicates anxiety.</summary>
 		Anxiety,
+		/// <summary>Language that indicates anger.</summary>
 		Anger,
+		/// <summary>Language related to health.</summary>
 		Health,
+		/// <summary>Positive language.</summary>
 		Positive,
+		/// <summary>Language that indicates sadness.</summary>
 		Sad,
+		/// <summary>Language that indicates low energy.</summary>
 		LowEnergy,
+		/// <summary>Language that indicates confusion.</summary>
 		Confused,
 	}
 
+	/// <summary>Enumerates the types of text input sessions.</summary>
 	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum SRTextInputSessionType : long {
+		/// <summary>Input using the system keyboard.</summary>
 		Keyboard = 1,
+		/// <summary>Input using a third-party keyboard.</summary>
 		ThirdPartyKeyboard,
+		/// <summary>Input using Apple Pencil.</summary>
 		Pencil,
+		/// <summary>Input using dictation.</summary>
 		Dictation,
 	}
 
+	/// <summary>Enumerates the types of media events.</summary>
 	[NoTV, NoMac, iOS (16, 4), MacCatalyst (16, 4)]
 	[Native]
 	public enum SRMediaEventType : long {
+		/// <summary>The media appeared on screen.</summary>
 		OnScreen = 1,
+		/// <summary>The media went off screen.</summary>
 		OffScreen,
 	}
 
+	/// <summary>Enumerates flags that describe electrocardiogram data. Values can be combined.</summary>
 	[Flags, NoTV, NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum SRElectrocardiogramDataFlags : ulong {
+		/// <summary>No flags are set.</summary>
 		None = 0x0,
+		/// <summary>The signal is invalid.</summary>
 		SignalInvalid = 1uL << 0,
+		/// <summary>The crown was touched.</summary>
 		CrownTouched = 1uL << 1,
 	}
 
+	/// <summary>Enumerates the leads of an electrocardiogram.</summary>
 	[NoTV, NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum SRElectrocardiogramLead : long {
+		/// <summary>The right arm minus the left arm.</summary>
 		RightArmMinusLeftArm = 1,
+		/// <summary>The left arm minus the right arm.</summary>
 		LeftArmMinusRightArm,
 	}
 
+	/// <summary>Enumerates the states of an electrocardiogram session.</summary>
 	[NoTV, NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum SRElectrocardiogramSessionState : long {
+		/// <summary>The session is beginning.</summary>
 		Begin = 1,
+		/// <summary>The session is active.</summary>
 		Active,
+		/// <summary>The session is ending.</summary>
 		End,
 	}
 
+	/// <summary>Enumerates whether an electrocardiogram session was guided.</summary>
 	[NoTV, NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum SRElectrocardiogramSessionGuidance : long {
+		/// <summary>The session was guided.</summary>
 		Guided = 1,
+		/// <summary>The session wasn't guided.</summary>
 		Unguided,
 	}
 
+	/// <summary>Enumerates the contexts in which face metrics were collected. Values can be combined.</summary>
 	[Flags, NoTV, NoMac, iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum SRFaceMetricsContext : ulong {
+		/// <summary>The metrics were collected while the device was being unlocked.</summary>
 		DeviceUnlock = 1uL << 0,
+		/// <summary>The metrics were collected while a messaging app was in use.</summary>
 		MessagingAppUsage = 1uL << 1,
 	}
 
+	/// <summary>Enumerates flags that describe a speech metrics session. Values can be combined.</summary>
 	[Flags, NoTV, NoMac, iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum SRSpeechMetricsSessionFlags : ulong {
+		/// <summary>No flags are set.</summary>
 		Default = 0x0,
+		/// <summary>Voice processing was bypassed.</summary>
 		BypassVoiceProcessing = (1uL << 0),
 	}
 
+	/// <summary>Enumerates conditions that can affect a wrist temperature sample. Values can be combined.</summary>
 	[Flags, NoTV, NoMac, iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum SRWristTemperatureCondition : ulong {
+		/// <summary>No conditions apply.</summary>
 		None = 0x0,
+		/// <summary>The device was off the wrist.</summary>
 		OffWrist = 1uL << 0,
+		/// <summary>The device was on the charger.</summary>
 		OnCharger = 1uL << 1,
+		/// <summary>The device was in motion.</summary>
 		InMotion = 1uL << 2,
 	}
 
+	/// <summary>Enumerates the categories of apps in device usage reports.</summary>
 	[NoTV, NoMac]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum SRDeviceUsageCategory {
+		/// <summary>Games.</summary>
 		[Field ("SRDeviceUsageCategoryGames")]
 		Games,
 
+		/// <summary>Business.</summary>
 		[Field ("SRDeviceUsageCategoryBusiness")]
 		Business,
 
+		/// <summary>Weather.</summary>
 		[Field ("SRDeviceUsageCategoryWeather")]
 		Weather,
 
+		/// <summary>Utilities.</summary>
 		[Field ("SRDeviceUsageCategoryUtilities")]
 		Utilities,
 
+		/// <summary>Travel.</summary>
 		[Field ("SRDeviceUsageCategoryTravel")]
 		Travel,
 
+		/// <summary>Sports.</summary>
 		[Field ("SRDeviceUsageCategorySports")]
 		Sports,
 
+		/// <summary>Social networking.</summary>
 		[Field ("SRDeviceUsageCategorySocialNetworking")]
 		SocialNetworking,
 
+		/// <summary>Reference.</summary>
 		[Field ("SRDeviceUsageCategoryReference")]
 		Reference,
 
+		/// <summary>Productivity.</summary>
 		[Field ("SRDeviceUsageCategoryProductivity")]
 		Productivity,
 
+		/// <summary>Photo and video.</summary>
 		[Field ("SRDeviceUsageCategoryPhotoAndVideo")]
 		PhotoAndVideo,
 
+		/// <summary>News.</summary>
 		[Field ("SRDeviceUsageCategoryNews")]
 		News,
 
+		/// <summary>Navigation.</summary>
 		[Field ("SRDeviceUsageCategoryNavigation")]
 		Navigation,
 
+		/// <summary>Music.</summary>
 		[Field ("SRDeviceUsageCategoryMusic")]
 		Music,
 
+		/// <summary>Lifestyle.</summary>
 		[Field ("SRDeviceUsageCategoryLifestyle")]
 		Lifestyle,
 
+		/// <summary>Health and fitness.</summary>
 		[Field ("SRDeviceUsageCategoryHealthAndFitness")]
 		HealthAndFitness,
 
+		/// <summary>Finance.</summary>
 		[Field ("SRDeviceUsageCategoryFinance")]
 		Finance,
 
+		/// <summary>Entertainment.</summary>
 		[Field ("SRDeviceUsageCategoryEntertainment")]
 		Entertainment,
 
+		/// <summary>Education.</summary>
 		[Field ("SRDeviceUsageCategoryEducation")]
 		Education,
 
+		/// <summary>Books.</summary>
 		[Field ("SRDeviceUsageCategoryBooks")]
 		Books,
 
+		/// <summary>Medical.</summary>
 		[Field ("SRDeviceUsageCategoryMedical")]
 		Medical,
 
+		/// <summary>Newsstand.</summary>
 		[Field ("SRDeviceUsageCategoryNewsstand")]
 		Newsstand,
 
+		/// <summary>Catalogs.</summary>
 		[Field ("SRDeviceUsageCategoryCatalogs")]
 		Catalogs,
 
+		/// <summary>Kids.</summary>
 		[Field ("SRDeviceUsageCategoryKids")]
 		Kids,
 
+		/// <summary>Miscellaneous.</summary>
 		[Field ("SRDeviceUsageCategoryMiscellaneous")]
 		Miscellaneous,
 
+		/// <summary>Food and drink.</summary>
 		[Field ("SRDeviceUsageCategoryFoodAndDrink")]
 		FoodAndDrink,
 
+		/// <summary>Developer tools.</summary>
 		[Field ("SRDeviceUsageCategoryDeveloperTools")]
 		DeveloperTools,
 
+		/// <summary>Graphics and design.</summary>
 		[Field ("SRDeviceUsageCategoryGraphicsAndDesign")]
 		GraphicsAndDesign,
 
+		/// <summary>Shopping.</summary>
 		[Field ("SRDeviceUsageCategoryShopping")]
 		Shopping,
 
+		/// <summary>Stickers.</summary>
 		[Field ("SRDeviceUsageCategoryStickers")]
 		Stickers,
 	}
@@ -925,95 +1101,121 @@ namespace SensorKit {
 		void FetchDevicesFailed (SRSensorReader reader, NSError error);
 	}
 
+	/// <summary>Enumerates the sensors that SensorKit can read from.</summary>
 	[NoTV, NoMac]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	enum SRSensor {
+		/// <summary>An invalid sensor.</summary>
 		[Field (null)]
 		Invalid = -1,
 
+		/// <summary>The ambient light sensor.</summary>
 		[Field ("SRSensorAmbientLightSensor")]
 		AmbientLightSensor,
 
+		/// <summary>The accelerometer.</summary>
 		[Field ("SRSensorAccelerometer")]
 		Accelerometer,
 
+		/// <summary>The rotation rate.</summary>
 		[Field ("SRSensorRotationRate")]
 		RotationRate,
 
+		/// <summary>Visits to locations.</summary>
 		[Field ("SRSensorVisits")]
 		Visits,
 
+		/// <summary>Pedometer data.</summary>
 		[Field ("SRSensorPedometerData")]
 		PedometerData,
 
+		/// <summary>The device usage report.</summary>
 		[Field ("SRSensorDeviceUsageReport")]
 		DeviceUsageReport,
 
+		/// <summary>The messages usage report.</summary>
 		[Field ("SRSensorMessagesUsageReport")]
 		MessagesUsageReport,
 
+		/// <summary>The phone usage report.</summary>
 		[Field ("SRSensorPhoneUsageReport")]
 		PhoneUsageReport,
 
+		/// <summary>Whether the device is on the user's wrist.</summary>
 		[Field ("SRSensorOnWristState")]
 		OnWristState,
 
+		/// <summary>Keyboard metrics.</summary>
 		[Field ("SRSensorKeyboardMetrics")]
 		KeyboardMetrics,
 
+		/// <summary>Siri speech metrics.</summary>
 		[iOS (15, 0), MacCatalyst (15, 0)]
 		[Field ("SRSensorSiriSpeechMetrics")]
 		SiriSpeechMetrics,
 
+		/// <summary>Telephony speech metrics.</summary>
 		[iOS (15, 0), MacCatalyst (15, 0)]
 		[Field ("SRSensorTelephonySpeechMetrics")]
 		TelephonySpeechMetrics,
 
+		/// <summary>The ambient pressure.</summary>
 		[iOS (15, 4), MacCatalyst (15, 4)]
 		[Field ("SRSensorAmbientPressure")]
 		AmbientPressure,
 
+		/// <summary>Media events.</summary>
 		[iOS (16, 4), MacCatalyst (16, 4)]
 		[Field ("SRSensorMediaEvents")]
 		MediaEvents,
 
+		/// <summary>Face metrics.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("SRSensorFaceMetrics")]
 		FaceMetrics,
 
+		/// <summary>The heart rate.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("SRSensorHeartRate")]
 		HeartRate,
 
+		/// <summary>The odometer.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("SRSensorOdometer")]
 		Odometer,
 
+		/// <summary>The wrist temperature.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("SRSensorWristTemperature")]
 		WristTemperature,
 
+		/// <summary>The electrocardiogram.</summary>
 		[iOS (17, 4), MacCatalyst (17, 4)]
 		[Field ("SRSensorElectrocardiogram")]
 		Electrocardiogram,
 
+		/// <summary>The photoplethysmogram.</summary>
 		[iOS (17, 4), MacCatalyst (17, 4)]
 		[Field ("SRSensorPhotoplethysmogram")]
 		Photoplethysmogram,
 
+		/// <summary>Acoustic settings.</summary>
 		[iOS (26, 0), MacCatalyst (26, 0)]
 		[Field ("SRSensorAcousticSettings")]
 		AcousticSettings,
 
+		/// <summary>Sleep sessions.</summary>
 		[iOS (26, 0), MacCatalyst (26, 0)]
 		[Field ("SRSensorSleepSessions")]
 		SleepSessions,
 
+		/// <summary>Headphone motion.</summary>
 		[iOS (27, 0), MacCatalyst (27, 0)]
 		[Field ("SRSensorHeadphoneMotion")]
 		HeadphoneMotion,
 
+		/// <summary>Headphone settings.</summary>
 		[iOS (27, 0), MacCatalyst (27, 0)]
 		[Field ("SRSensorHeadphoneSettings")]
 		HeadphoneSettings,
@@ -1367,10 +1569,13 @@ namespace SensorKit {
 		string Identifier { get; }
 	}
 
+	/// <summary>Enumerates the conditions that can affect a photoplethysmogram optical sample.</summary>
 	[NoTV, NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	public enum SRPhotoplethysmogramOpticalSampleCondition {
+		/// <summary>The signal is saturated.</summary>
 		[Field ("SRPhotoplethysmogramOpticalSampleConditionSignalSaturation")]
 		SignalSaturation,
+		/// <summary>The sample is unreliable because of noise.</summary>
 		[Field ("SRPhotoplethysmogramOpticalSampleConditionUnreliableNoise")]
 		UnreliableNoise,
 	}
@@ -1451,14 +1656,19 @@ namespace SensorKit {
 		NSMeasurement<NSUnitAcceleration> Z { get; }
 	}
 
+	/// <summary>Enumerates what a photoplethysmogram sample was used for.</summary>
 	[NoTV, NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	public enum SRPhotoplethysmogramSampleUsage {
+		/// <summary>Measuring heart rate in the foreground.</summary>
 		[Field ("SRPhotoplethysmogramSampleUsageForegroundHeartRate")]
 		ForegroundHeartRate,
+		/// <summary>A deep breathing session.</summary>
 		[Field ("SRPhotoplethysmogramSampleUsageDeepBreathing")]
 		DeepBreathing,
+		/// <summary>Measuring blood oxygen in the foreground.</summary>
 		[Field ("SRPhotoplethysmogramSampleUsageForegroundBloodOxygen")]
 		ForegroundBloodOxygen,
+		/// <summary>Background measurements made by the system.</summary>
 		[Field ("SRPhotoplethysmogramSampleUsageBackgroundSystem")]
 		BackgroundSystem,
 	}

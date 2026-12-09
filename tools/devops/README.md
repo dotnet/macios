@@ -59,6 +59,8 @@ The primary CI pipeline that triggers on commits to main and release branches.
 3. **Prepare Release** (conditional) - Sign NuGets, convert to MSI, push to feeds
 4. **Localization** (main branch only) - Handle localization updates
 
+The localization job generates `eng/Localize/LocProject.json` before running OneLocBuild. To generate it locally, run `make -C tools/devops LocProject.json`.
+
 ### 2. PR Build Pipeline (`build-pull-request.yml`)
 
 Triggered on pull requests to validate changes before merge.
@@ -588,7 +590,7 @@ build-pipeline.yml (Entry Point - CI)
     │           ├─► nuget-msi-convert/job/v4.yml@yaml-templates
     │           └─► templates/common/publish-pipeline-artifact.yml
     │
-    └─► localization/v1.yml@yaml-templates (main branch only)
+    └─► eng/common/templates-official/job/onelocbuild.yml (main branch only)
 
                     ┌──────────────────────────────────────┐
                     │     TRIGGERED PIPELINES (CI)         │

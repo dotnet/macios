@@ -49,7 +49,7 @@ namespace CoreFoundation {
 		HttpParseFailure = 303,
 		/// <summary>A redirection loop was detected.</summary>
 		HttpRedirectionLoopDetected = 304,
-		/// <summary>The URL is invalid.</summary>
+		/// <summary>The requested URL couldn't be retrieved.</summary>
 		HttpBadURL = 305,
 		/// <summary>The connection to the HTTP proxy failed.</summary>
 		HttpProxyConnectionFailure = 306,
@@ -182,7 +182,7 @@ namespace CoreFoundation {
 		NetServiceNotFound = -72002,
 		/// <summary>The net service operation is already in progress.</summary>
 		NetServiceInProgress = -72003,
-		/// <summary>This error isn't used.</summary>
+		/// <summary>A required argument is missing or invalid.</summary>
 		NetServiceBadArgument = -72004,
 		/// <summary>The net service operation was canceled.</summary>
 		NetServiceCancel = -72005,

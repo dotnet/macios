@@ -168,7 +168,6 @@ namespace MapKit {
 	}
 
 	/// <summary>Enumerates values that control whether search queries, in addition to place results, are included in completion lists.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Deprecated (PlatformName.iOS, 13, 0, message: "Use 'MKLocalSearchCompleterResultType' instead.")]
 	[Deprecated (PlatformName.MacOSX, 10, 15, message: "Use 'MKLocalSearchCompleterResultType' instead.")]

@@ -831,6 +831,13 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 				if (CollectSymbolWithoutInlining (symbolName))
 					continue;
 
+				// Inlined setters for NSObject values call the internal Runtime.RetainNSObject method, which would have to be
+				// made public, thus modifying the platform assembly. The partial static registrar needs it unmodified.
+				if (App.Registrar == RegistrarMode.PartialStatic && mr.Parameters.Count == 3 && IsNSObjectSubclass (mr.Parameters [2].ParameterType)) {
+					DerivedLinkContext.RequiredSymbols.AddField (symbolName);
+					continue;
+				}
+
 				switch (mr.Name) {
 				// primitive types
 				case "SetSByte":

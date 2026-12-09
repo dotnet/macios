@@ -244,8 +244,11 @@ namespace Xamarin.Tests {
 			properties ["UseMonoRuntime"] = "false";
 			properties ["Registrar"] = registrar;
 			properties ["MtouchLink"] = linkMode;
-			if (inlineDlfcnMethods is not null)
+			if (inlineDlfcnMethods is not null) {
 				properties ["InlineDlfcnMethods"] = inlineDlfcnMethods;
+				// Inlining this setter in user code would modify the platform assembly.
+				properties ["AdditionalDefineConstants"] = "USE_DLFCN_SETOBJECT";
+			}
 			if (platform == ApplePlatform.iOS)
 				properties ["EnableCodeSigning"] = "false";
 			var result = DotNet.AssertBuild (projectPath, properties);

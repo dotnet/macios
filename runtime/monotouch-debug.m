@@ -416,6 +416,10 @@ void monotouch_configure_debugging ()
 				} else if (!strncmp ("Port: ", line, 6) && monodevelop_port == -1) {
 					monodevelop_port = strtol (line + 6, NULL, 10);
 				}
+			} else {
+				if (ferror (debug_conf))
+					LOG (PRODUCT ": Could not read debug configuration: %s\n", strerror (errno));
+				break;
 			}
 		}
 		

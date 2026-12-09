@@ -71,6 +71,10 @@ namespace Xamarin.MacDev.Tasks {
 						log.LogWarning (null, null, null, "input", 1, 2, 3, 4, "warning");
 				#line 400 "Probe.cs"
 						log.LogError (null, "MT0010", null, "input", 1, 2, 3, 4, "error");
+				#line 500 "Probe.cs"
+						log.LogWarning (null, null, null, "https://example.com", "input", 1, 2, 3, 4, "warning");
+				#line 600 "Probe.cs"
+						log.LogError (null, null, null, "https://example.com", "input", 1, 2, 3, 4, "error");
 					}
 				}
 				""");
@@ -78,7 +82,7 @@ namespace Xamarin.MacDev.Tasks {
 				["build", project, "--no-restore", "--nologo", "-v:quiet"],
 				out output, TimeSpan.FromMinutes (2));
 			Assert.That (result, Is.Not.EqualTo (0), output);
-			foreach (var line in new [] { 100, 200, 300, 400 })
+			foreach (var line in new [] { 100, 200, 300, 400, 500, 600 })
 				Assert.That (Regex.IsMatch (output ?? "", $@"Probe.cs\({line},\d+\): error RS0030:"), Is.True, $"Missing banned API error at line {line}:\n{output}");
 		}
 	}

@@ -51,11 +51,6 @@
 
 // permanent connection variables
 static long monodevelop_port = -1;
-static int sdb_fd = -1;
-static long sdb_timeout_time = -1;
-static int heapshot_fd = -1; // this is the socket to write 'heapshot' to to requests heapshots from the profiler
-static long heapshot_port = -1;
-static char *profiler_description = NULL;
 // old variables
 static char *debug_host = NULL;
 
@@ -77,11 +72,7 @@ enum DebuggingMode
 
 static pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t cond = PTHREAD_COND_INITIALIZER;
-static bool debugging_configured = false;
-static bool profiler_configured = false;
 static bool port_forwarding_configured = false;
-static bool config_timedout = false;
-static bool connection_failed = false;
 static DebuggingMode debugging_mode = DebuggingModeWifi;
 static const char *connection_mode = "default"; // this is set from the cmd line, can be either 'usb', 'wifi', 'http' or 'none'
 static int connection_timeout = 2; // seconds to wait for the debugging/hot-reload connection; tunable via __XAMARIN_DEBUG_CONNECTION_TIMEOUT__
@@ -92,14 +83,9 @@ void monotouch_connect_wifi (NSMutableArray *hosts);
 void xamarin_connect_http (NSMutableArray *hosts);
 int monotouch_debug_connect (NSMutableArray *hosts, int debug_port, int output_port);
 void monotouch_configure_debugging ();
-void monotouch_load_profiler ();
-void monotouch_load_debugger ();
 bool monotouch_process_connection (int fd);
 void monotouch_dump_objc_api (Class klass);
 }
-
-static struct timeval wait_tv;
-static struct timespec wait_ts;
 
 void
 monotouch_set_connection_mode (const char *mode)
@@ -111,61 +97,6 @@ void
 monotouch_set_monodevelop_port (int port)
 {
 	monodevelop_port = (long) port;
-}
-
-void
-monotouch_start_debugging ()
-{
-	bool debug_enabled = strcmp (connection_mode, "none");
-	if (xamarin_debug_mode) {
-		if (debug_enabled) {
-			// wait for debug configuration to finish
-			gettimeofday(&wait_tv, NULL);
-
-			int timeout;
-			int iterations = 1;
-			timeout = 2;
-			wait_ts.tv_sec = wait_tv.tv_sec + timeout;
-			wait_ts.tv_nsec = wait_tv.tv_usec * 1000;
-			
-			pthread_mutex_lock (&mutex);
-			while (!debugging_configured && !config_timedout && !connection_failed) {
-				if (pthread_cond_timedwait (&cond, &mutex, &wait_ts) == ETIMEDOUT) {
-					iterations--;
-					if (iterations <= 0) {
-						config_timedout = true;
-					} else {
-						LOG (PRODUCT ": Waiting for connection to the IDE...")
-						// Try again
-						gettimeofday(&wait_tv, NULL);
-						wait_ts.tv_sec = wait_tv.tv_sec + timeout;
-						wait_ts.tv_nsec = wait_tv.tv_usec * 1000;
-					}
-				}
-			}
-			pthread_mutex_unlock (&mutex);
-			
-			if (connection_failed) {
-				LOG (PRODUCT ": Debugger not loaded (failed to connect to the IDE).\n");
-			} else if (config_timedout) {
-				LOG (PRODUCT ": Debugger not loaded (timed out while trying to connect to the IDE).\n");
-			} else {
-				monotouch_load_debugger ();
-			}
-		} else {
-			LOG (PRODUCT ": Not connecting to the IDE, debug has been disabled\n");
-		}
-	
-#if !defined (CORECLR_RUNTIME)
-		char *trace = getenv ("MONO_TRACE");
-		if (trace && *trace) {
-			if (!strncmp (trace, "--trace=", 8))
-				trace += 8;
-
-			mono_jit_set_trace_options (trace);
-		}
-#endif // !defined (CORECLR_RUNTIME)
-	}
 }
 
 // When 'dotnet watch' launches an app on a device, mlaunch sets up port forwarding by
@@ -196,24 +127,6 @@ monotouch_wait_for_port_forwarding ()
 		}
 	}
 	pthread_mutex_unlock (&mutex);
-}
-
-void
-monotouch_start_profiling ()
-{
-	bool debug_enabled = strcmp (connection_mode, "none");
-	if (xamarin_debug_mode && debug_enabled) {
-		// wait for profiler configuration to finish
-		pthread_mutex_lock (&mutex);
-		while (!profiler_configured && !config_timedout) {
-			if (pthread_cond_timedwait (&cond, &mutex, &wait_ts) == ETIMEDOUT)
-				config_timedout = true;
-		}
-		pthread_mutex_unlock (&mutex);
-	
-		if (!config_timedout)
-			monotouch_load_profiler ();
-	}
 }
 
 static NSString *
@@ -266,7 +179,7 @@ xamarin_track_finished_launching ()
 	NSNotificationName didFinishLaunchingNotification = NSApplicationDidFinishLaunchingNotification;
 #endif
 	NSNotificationCenter *center = NSNotificationCenter.defaultCenter;
-	id token = nil;
+	static id token = nil;
 	token = [center addObserverForName: didFinishLaunchingNotification
 			object: nil
 			queue: nil
@@ -289,7 +202,6 @@ xamarin_track_finished_launching ()
 static char *captured_debug_mode = NULL;
 static char *captured_debug_port = NULL;
 static char *captured_debug_hosts = NULL;
-static char *captured_debug_connect_timeout = NULL;
 
 void xamarin_capture_debugging_settings ()
 {
@@ -318,11 +230,7 @@ void xamarin_capture_debugging_settings ()
 		unsetenv ("__XAMARIN_DEBUG_HOSTS__");
 	}
 
-	evar = getenv ("__XAMARIN_DEBUG_CONNECT_TIMEOUT__");
-	if (evar != NULL) {
-		captured_debug_connect_timeout = strdup (evar);
-		unsetenv ("__XAMARIN_DEBUG_CONNECT_TIMEOUT__");
-	}
+	unsetenv ("__XAMARIN_DEBUG_CONNECT_TIMEOUT__");
 }
 
 void monotouch_configure_debugging ()
@@ -359,8 +267,6 @@ void monotouch_configure_debugging ()
 		captured_debug_port = NULL;
 		free (captured_debug_hosts);
 		captured_debug_hosts = NULL;
-		free (captured_debug_connect_timeout);
-		captured_debug_connect_timeout = NULL;
 		return;
 	}
  
@@ -410,15 +316,6 @@ void monotouch_configure_debugging ()
 	}
 	free (captured_debug_hosts);
 	captured_debug_hosts = NULL;
-
-	if (captured_debug_connect_timeout && *captured_debug_connect_timeout) {
-		if (sdb_timeout_time == -1) {
-			sdb_timeout_time = strtol (captured_debug_connect_timeout, NULL, 10);
-			LOG (PRODUCT ": Found connect timeout %i in environment variables\n", (int) sdb_timeout_time);
-		}
-	}
-	free (captured_debug_connect_timeout);
-	captured_debug_connect_timeout = NULL;
 
 	const char *evar = getenv ("__XAMARIN_DEBUG_CONNECTION_TIMEOUT__");
 	if (evar && *evar) {
@@ -518,9 +415,11 @@ void monotouch_configure_debugging ()
 #endif
 				} else if (!strncmp ("Port: ", line, 6) && monodevelop_port == -1) {
 					monodevelop_port = strtol (line + 6, NULL, 10);
-				} else  if (!strncmp ("Connect Timeout: ", line, 17) && sdb_timeout_time == -1) {
-					sdb_timeout_time = strtol (line + 17, NULL, 10);
 				}
+			} else {
+				if (ferror (debug_conf))
+					LOG (PRODUCT ": Could not read debug configuration: %s\n", strerror (errno));
+				break;
 			}
 		}
 		
@@ -542,7 +441,7 @@ void monotouch_configure_debugging ()
 		if (monodevelop_port <= 0) {
 			LOG (PRODUCT ": Invalid IDE Port: %i\n", (int) monodevelop_port);
 		} else {
-			LOG (PRODUCT ": IDE Port: %i Transport: %s Connect Timeout: %i\n", (int) monodevelop_port, debugging_mode == DebuggingModeHttp ? "HTTP" : (debugging_mode == DebuggingModeUsb ? "USB" : "WiFi"), (int) sdb_timeout_time);
+			LOG (PRODUCT ": IDE Port: %i Transport: %s\n", (int) monodevelop_port, debugging_mode == DebuggingModeHttp ? "HTTP" : (debugging_mode == DebuggingModeUsb ? "USB" : "WiFi"));
 			if (debugging_mode == DebuggingModeUsb) {
 				monotouch_connect_usb ();
 			} else if (debugging_mode == DebuggingModeWifi) {
@@ -551,36 +450,7 @@ void monotouch_configure_debugging ()
 		}
 	}
 
-	profiler_configured = true;
-	debugging_configured = true;
-	pthread_mutex_lock (&mutex);
-	pthread_cond_signal (&cond);
-	pthread_mutex_unlock (&mutex);
 }
-
-#if !defined (CORECLR_RUNTIME)
-static void sdb_connect (const char *address)
-{
-	gboolean shaked;
-
-	shaked = mono_debugger_agent_transport_handshake ();
-	
-	if (!shaked)
-		PRINT (PRODUCT ": Handshake error with IDE.");
-
-	return;
-}
-
-static void sdb_close1 (void)
-{
-	shutdown (sdb_fd, SHUT_RD);
-}
-
-static void sdb_close2 (void)
-{
-	shutdown (sdb_fd, SHUT_RDWR);
-}
-#endif // !defined (CORECLR_RUNTIME)
 
 static gboolean send_uninterrupted (int fd, const void *buf, size_t len)
 {
@@ -599,8 +469,8 @@ static ssize_t recv_uninterrupted (int fd, void *buf, size_t len)
 	ssize_t total = 0;
 	int flags = 0;
 
-	do { 
-		res = recv (fd, (char *) buf + total, len - (size_t) total, flags); 
+	do {
+		res = recv (fd, (char *) buf + total, len - (size_t) total, flags);
 		if (res > 0)
 			total += res;
 	} while ((res > 0 && (size_t) total < len) || (res == -1 && errno == EINTR));
@@ -608,34 +478,12 @@ static ssize_t recv_uninterrupted (int fd, void *buf, size_t len)
 	return total;
 }
 
-#if !defined (CORECLR_RUNTIME)
-static gboolean sdb_send (void *buf, size_t len)
+// FD_SET/FD_ISSET can only represent file descriptors less than FD_SETSIZE.
+static bool
+is_fd_too_large_for_select (int fd)
 {
-	gboolean rv;
-
-	if (debugging_configured) {
-		rv = send_uninterrupted (sdb_fd, buf, len);
-	} else {
-		rv = send_uninterrupted (sdb_fd, buf, len);
-	}
-
-	return rv;
+	return fd >= FD_SETSIZE;
 }
-
-
-static ssize_t sdb_recv (void *buf, size_t len)
-{
-	ssize_t rv;
-
-	if (debugging_configured) {
-		rv = recv_uninterrupted (sdb_fd, buf, len);
-	} else {
-		rv = recv_uninterrupted (sdb_fd, buf, len);
-	}
-
-	return rv;
-}
-#endif // !defined (CORECLR_RUNTIME)
 
 void
 monotouch_connect_wifi (NSMutableArray *ips)
@@ -680,7 +528,7 @@ monotouch_connect_wifi (NSMutableArray *ips)
 				family = sin->sin_family = AF_INET;
 				sin->sin_port = htons (listen_port);
 				family_str = "IPv4";
-			} else if (rv == 0 && (rv = inet_pton (AF_INET6, ip, &sin6->sin6_addr)) == 1) {
+			} else if (rv == 0 && inet_pton (AF_INET6, ip, &sin6->sin6_addr) == 1) {
 				len = sin6->sin6_len = sizeof (struct sockaddr_in6);
 				family = sin6->sin6_family = AF_INET6;
 				sin6->sin6_port = htons (listen_port);
@@ -693,6 +541,13 @@ monotouch_connect_wifi (NSMutableArray *ips)
 			
 			if ((sockets[i] = socket (family, SOCK_STREAM, IPPROTO_TCP)) == -1) {
 				PRINT (PRODUCT ": Failed to create %s socket: %s", family_str, strerror (errno));
+				continue;
+			}
+
+			if (is_fd_too_large_for_select (sockets[i])) {
+				PRINT (PRODUCT ": Cannot use %s socket: file descriptor %d is not less than FD_SETSIZE (%d)", family_str, sockets[i], FD_SETSIZE);
+				close (sockets[i]);
+				sockets[i] = -1;
 				continue;
 			}
 			
@@ -730,9 +585,9 @@ monotouch_connect_wifi (NSMutableArray *ips)
 			tv.tv_sec = connection_timeout;
 			tv.tv_usec = 0;
 			
-			FD_ZERO (&rset);
-			FD_ZERO (&wset);
-			FD_ZERO (&xset);
+			FD_ZERO (&rset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
+			FD_ZERO (&wset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
+			FD_ZERO (&xset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
 			
 			for (i = 0; i < ip_count; i++) {
 				if (sockets[i] < 0)
@@ -844,6 +699,11 @@ monotouch_connect_usb ()
 		PRINT (PRODUCT ": Could not create socket for the IDE to connect to: %s", strerror (errno));
 		return;
 	}
+
+	if (is_fd_too_large_for_select (listen_socket)) {
+		PRINT (PRODUCT ": Cannot use socket for the IDE to connect to: file descriptor %d is not less than FD_SETSIZE (%d)", listen_socket, FD_SETSIZE);
+		goto cleanup;
+	}
 	
 	flags = 1;
 	if (setsockopt (listen_socket, SOL_SOCKET, SO_REUSEADDR, &flags, sizeof (flags)) == -1) {
@@ -877,7 +737,7 @@ monotouch_connect_usb ()
 	start.tv_sec = 0;
 	start.tv_usec = 0;
 	do {
-		FD_ZERO (&rset);
+		FD_ZERO (&rset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
 		FD_SET (listen_socket, &rset);
 
 		do {
@@ -968,60 +828,6 @@ monotouch_dump_objc_api (Class klass)
 	fflush (stdout);
 }
 
-void
-monotouch_load_debugger ()
-{
-	// main thread only 
-	if (sdb_fd != -1) {
-#if !defined (CORECLR_RUNTIME)
-		DebuggerTransport transport;
-		transport.name = "custom_transport";
-		transport.connect = sdb_connect;
-		transport.close1 = sdb_close1;
-		transport.close2 = sdb_close2;
-		transport.send = sdb_send;
-		transport.recv = sdb_recv;
-
-		mono_debugger_agent_register_transport (&transport);
-
-		char *options;
-		if (sdb_timeout_time != -1) {
-			options = xamarin_strdup_printf ("transport=custom_transport,address=dummy,embedding=1,timeout=%d", (int) sdb_timeout_time);
-		} else {
-			options = xamarin_strdup_printf ("transport=custom_transport,address=dummy,embedding=1");
-		}
-		mono_debugger_agent_parse_options (options);
-		// Can't free the 'options' variable, because mono_debugger_agent_parse_option stores the pointer instead of creating a copy :/
-
-		LOG (PRODUCT ": Debugger loaded with custom transport (fd: %i)\n", sdb_fd);
-#else
-		LOG (PRODUCT ": Debugger not loaded (debugger loading not implemented for CoreCLR).\n");
-#endif
-	} else {
-		LOG (PRODUCT ": Debugger not loaded (disabled).\n");
-	}
-}
-
-void
-monotouch_load_profiler ()
-{
-	// TODO: make this generic enough for other profilers to work too
-	// Main thread only
-	if (profiler_description != NULL) {
-#if !defined (CORECLR_RUNTIME)
-		mono_profiler_load (profiler_description);
-
-		LOG (PRODUCT ": Profiler loaded: %s\n", profiler_description);
-#else
-		LOG (PRODUCT ": Profiler not loaded (profiler loading not implemented for CoreCLR): %s\n", profiler_description);
-#endif
-		free (profiler_description);
-		profiler_description = NULL;
-	} else {
-		LOG (PRODUCT ": Profiler not loaded (disabled)\n");
-	}
-}
-
 struct PortForwardData {
 	int listen_fd; // the local listening socket
 	int dst_fd; // the connection to forward the data to (which relays it onwards)
@@ -1052,6 +858,13 @@ port_forward_thread (void *arg)
 
 		LOG (PRODUCT ": Port forwarding: accepted connection (src_fd=%d)\n", src_fd);
 
+		if (is_fd_too_large_for_select (src_fd)) {
+			// Reject this connection, but keep the listener open for the next connection.
+			LOG (PRODUCT ": Port forwarding: rejecting connection: file descriptor %d is not less than FD_SETSIZE (%d)\n", src_fd, FD_SETSIZE);
+			close (src_fd);
+			continue;
+		}
+
 		int flags = 1;
 		setsockopt (src_fd, IPPROTO_TCP, TCP_NODELAY, (char *) &flags, sizeof (flags));
 
@@ -1064,7 +877,7 @@ port_forward_thread (void *arg)
 			// tearing down the connection. Rebuild the fd_set on each select attempt, since
 			// select modifies it (and leaves it unspecified on EINTR).
 			do {
-				FD_ZERO (&rset);
+				FD_ZERO (&rset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
 				FD_SET (src_fd, &rset);
 				FD_SET (dst_fd, &rset);
 				int maxfd = (src_fd > dst_fd ? src_fd : dst_fd) + 1;
@@ -1172,72 +985,6 @@ monotouch_process_connection (int fd)
 			LOG (PRODUCT ": The IDE requested an exit, will exit immediately.\n");
 			fflush (stderr);
 			exit (0);
-		} else if (!strncmp (command, "start debugger: ", 16)) {
-			const char *debugger = command + 16;
-			bool use_fd = false;
-			if (!strcmp (debugger, "no")) {
-				/* disabled */
-			} else if (!strcmp (debugger, "sdb")) {
-				sdb_fd = fd;
-				use_fd = true;
-			}
-			debugging_configured = true;
-			pthread_mutex_lock (&mutex);
-			pthread_cond_signal (&cond);
-			pthread_mutex_unlock (&mutex);
-			if (use_fd)
-				return true;
-		} else if (!strncmp (command, "start profiler: ", 16)) {
-			// initialize the log profiler if we're debugging
-			const char *prof = command + 16;
-			bool use_fd = false;
-			
-			if (!strcmp (prof, "no")) {
-				/* disabled */
-			} else if (!strncmp (prof, "log:", 4)) {
-#if defined (__x86_64__)
-				profiler_description = strdup (prof);
-#else
-				use_fd = true;
-				profiler_description = xamarin_strdup_printf ("%s,output=#%i", prof, fd);
-#endif
-			} else {
-				LOG (PRODUCT ": Unknown profiler, expect unexpected behavior (%s)\n", prof);
-				profiler_description = strdup (prof);
-			}
-			profiler_configured = true;
-			pthread_mutex_lock (&mutex);
-			pthread_cond_signal (&cond);
-			pthread_mutex_unlock (&mutex);
-			if (use_fd)
-				return true;
-		} else if (!strncmp (command, "set heapshot port: ", 19)) {
-			heapshot_port = strtol (command + 19, NULL, 0);
-			LOG (PRODUCT ": HeapShot port is now: %i\n", (int) heapshot_port);
-		} else if (!strcmp (command, "heapshot")) {
-			if (heapshot_fd == -1) {
-				struct sockaddr_in heapshot_addr;
-
-				memset (&heapshot_addr, 0, sizeof (heapshot_addr));
-				heapshot_addr.sin_len = sizeof (heapshot_addr);
-				heapshot_addr.sin_port = htons (heapshot_port);
-				heapshot_addr.sin_addr.s_addr = htonl (INADDR_LOOPBACK);
-				heapshot_addr.sin_family = AF_INET;
-
-				if ((heapshot_fd = socket (AF_INET, SOCK_STREAM, IPPROTO_TCP)) == -1) {
-					LOG (PRODUCT ": Failed to create socket to connect to profiler: %s\n", strerror (errno));
-				} else if (connect (heapshot_fd, (struct sockaddr *) &heapshot_addr, sizeof (heapshot_addr)) != 0) {
-					LOG (PRODUCT ": Failed to connect to profiler to request a heapshot: %s\n", strerror (errno));
-					close (heapshot_fd);
-					heapshot_fd = -1;
-				} else {
-					// Success!
-				}
-			}
-			if (heapshot_fd != -1) {
-				if (!send_uninterrupted (heapshot_fd, "heapshot\n", 9))
-					LOG (PRODUCT ": Failed to request heapshot: %s\n", strerror (errno));
-			}
 		} else if (!strncmp (command, "set environment variable with port replacement: ", 48)) {
 			// Store an environment variable that will be set when the 'forward port' command is processed.
 			// The value may contain %FORWARD_PORT% which will be replaced with the actual listening port.
@@ -1260,9 +1007,12 @@ monotouch_process_connection (int fd)
 			// connection (which relays the data onwards).
 			LOG (PRODUCT ": Setting up port forwarding\n");
 
-			// Create a listening socket on a randomly assigned port
-			int listen_fd = socket (AF_INET, SOCK_STREAM, IPPROTO_TCP);
-			if (listen_fd == -1) {
+			// Create a listening socket on a randomly assigned port.
+			// listen_fd is only used with accept (), never with select (), so it isn't limited by FD_SETSIZE.
+			int listen_fd = -1;
+			if (is_fd_too_large_for_select (fd)) {
+				LOG (PRODUCT ": Port forwarding: the connection's file descriptor %d is not less than FD_SETSIZE (%d)\n", fd, FD_SETSIZE);
+			} else if ((listen_fd = socket (AF_INET, SOCK_STREAM, IPPROTO_TCP)) == -1) {
 				LOG (PRODUCT ": Port forwarding: failed to create listen socket: %s\n", strerror (errno));
 			} else {
 				int flags = 1;
@@ -1322,9 +1072,6 @@ monotouch_process_connection (int fd)
 					pthread_create (&fwd_thread, NULL, port_forward_thread, fwd_data);
 					pthread_detach (fwd_thread);
 
-					// Signal that debugging is configured so the app startup continues
-					debugging_configured = true;
-					profiler_configured = true;
 					// Signal that port forwarding has been configured (and the
 					// environment variables have been set). The app startup may be
 					// waiting for this in monotouch_wait_for_port_forwarding ().
@@ -1384,7 +1131,7 @@ int monotouch_debug_connect (NSMutableArray *ips, int debug_port, int output_por
 			family = sin->sin_family = AF_INET;
 			sin->sin_port = htons (output_port);
 			family_str = "IPv4";
-		} else if (rv == 0 && (rv = inet_pton (AF_INET6, ip, &sin6->sin6_addr)) == 1) {
+		} else if (rv == 0 && inet_pton (AF_INET6, ip, &sin6->sin6_addr) == 1) {
 			len = sin6->sin6_len = sizeof (struct sockaddr_in6);
 			family = sin6->sin6_family = AF_INET6;
 			sin6->sin6_port = htons (output_port);
@@ -1397,6 +1144,13 @@ int monotouch_debug_connect (NSMutableArray *ips, int debug_port, int output_por
 		
 		if ((sockets[i] = socket (family, SOCK_STREAM, IPPROTO_TCP)) == -1) {
 			PRINT (PRODUCT ": Failed to create %s socket: %s", family_str, strerror (errno));
+			continue;
+		}
+
+		if (is_fd_too_large_for_select (sockets[i])) {
+			PRINT (PRODUCT ": Cannot use %s socket: file descriptor %d is not less than FD_SETSIZE (%d)", family_str, sockets[i], FD_SETSIZE);
+			close (sockets[i]);
+			sockets[i] = -1;
 			continue;
 		}
 		
@@ -1434,9 +1188,9 @@ int monotouch_debug_connect (NSMutableArray *ips, int debug_port, int output_por
 		tv.tv_sec = 2;
 		tv.tv_usec = 0;
 		
-		FD_ZERO (&rset);
-		FD_ZERO (&wset);
-		FD_ZERO (&xset);
+		FD_ZERO (&rset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
+		FD_ZERO (&wset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
+		FD_ZERO (&xset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
 		
 		for (i = 0; i < ip_count; i++) {
 			if (sockets[i] < 0)

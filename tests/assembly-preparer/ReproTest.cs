@@ -7,8 +7,9 @@ using Microsoft.Build.Logging.StructuredLogger;
 namespace AssemblyPreparerTests;
 
 public class ReproTest : BaseClass {
-	[TestCase (ApplePlatform.iOS, false)]
-	public void RoundTrip (ApplePlatform platform, bool isCoreCLR)
+	[TestCase (ApplePlatform.iOS)]
+	[TestCase (ApplePlatform.MacOSX)]
+	public void RoundTrip (ApplePlatform platform)
 	{
 		Configuration.IgnoreIfIgnoredPlatform (platform);
 
@@ -19,15 +20,16 @@ public class ReproTest : BaseClass {
 		// this test can also be repurposed to run an existing repro by setting the _PrepareAssembliesMakeReproPath variable
 
 		var reproPath = Environment.GetEnvironmentVariable ("_PrepareAssembliesMakeReproPath");
-		var referenceAssemblies = Configuration.GetReferenceAssemblies (platform, false);
+		var referenceAssemblies = Configuration.GetReferenceAssemblies (platform);
 		if (string.IsNullOrEmpty (reproPath)) {
 			var code = @"public class SomeLibrary {}";
 
 			reproPath = Xamarin.Cache.CreateTemporaryDirectory ();
 			Directory.Delete (reproPath); // the repro path can't exist prior to Prepare
-			AssertPrepareCode (platform, isCoreCLR, (preparer) => {
+			AssertPrepareCode (platform, (preparer) => {
 				preparer.MakeReproPath = reproPath;
 				preparer.Registrar = RegistrarMode.Dynamic;
+				preparer.UnpackedResources.Add ((Guid.Parse ("9e5e8082-6db3-4987-83ac-e57df94201a2"), "__monotouch_item_BundleResource_image.png"));
 			}, code, out string _);
 		}
 
@@ -46,12 +48,23 @@ public class ReproTest : BaseClass {
 		Assert.That (normalizedLines, Is.EqualTo (normalizedLines2), "Repro arguments match");
 	}
 
-	[TestCase (ApplePlatform.iOS, false, false)]
-	[TestCase (ApplePlatform.iOS, false, true)]
-	public void BindingResourcePackageRoundTrip (ApplePlatform platform, bool isCoreCLR, bool zipped)
+	[TestCase ("not-a-module-id|image.png")]
+	[TestCase ("missing-separator")]
+	public void InvalidUnpackedResource (string value)
+	{
+		var reproPath = Xamarin.Cache.CreateTemporaryDirectory ();
+		File.WriteAllText (Path.Combine (reproPath, "arguments.txt"), $"UnpackedResource={value}");
+		var exception = Assert.Throws<ProductException> (() => AssemblyPreparer.LoadFromReproPath (reproPath));
+		Assert.That (exception?.Code, Is.EqualTo (187), "Error code");
+		Assert.That (exception?.Message, Does.Contain ($"Invalid UnpackedResource value '{value}'."), "Localized configuration error");
+	}
+
+	[TestCase (ApplePlatform.iOS, false)]
+	[TestCase (ApplePlatform.iOS, true)]
+	public void BindingResourcePackageRoundTrip (ApplePlatform platform, bool zipped)
 	{
 		var code = @"public class SomeLibrary {}";
-		using var preparer = CreatePreparer (platform, isCoreCLR, p => p.Registrar = RegistrarMode.Dynamic, code, out var testInfo, testAssemblyHasOriginalInputPath: true);
+		using var preparer = CreatePreparer (platform, p => p.Registrar = RegistrarMode.Dynamic, code, out var testInfo, testAssemblyHasOriginalInputPath: true);
 		var originalInputPath = testInfo.OriginalInputPath;
 		if (originalInputPath is null) {
 			Assert.Fail ("Original input path is null.");
@@ -202,6 +215,7 @@ public class ReproTest : BaseClass {
 class TestLogger : IToolLog {
 	public int Verbosity => 0;
 	public required ApplePlatform Platform { get; set; }
+	public Dictionary<int, ErrorHelper.WarningLevel>? WarningLevels { get; set; }
 	public List<ProductException> Errors { get; } = [];
 
 	public void Log (string value)

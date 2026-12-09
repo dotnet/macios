@@ -78,6 +78,8 @@ namespace Xamarin.MacDev.Tasks {
 		public string TargetArchitectures { get; set; } = String.Empty;
 
 		public bool Validate { get; set; }
+
+		public bool ValidateSceneManifest { get; set; } = true;
 		#endregion
 
 		protected TargetArchitecture architectures;
@@ -105,12 +107,9 @@ namespace Xamarin.MacDev.Tasks {
 			if (appManifest is null || string.IsNullOrEmpty (appManifest)) {
 				plist = new PDictionary ();
 			} else if (File.Exists (appManifest)) {
-				try {
-					plist = PDictionary.OpenFile (appManifest);
-				} catch (Exception ex) {
-					LogAppManifestError (MSBStrings.E0010, appManifest, ex.Message);
+				if (!TryOpenPList (appManifest, out var openedPlist))
 					return false;
-				}
+				plist = openedPlist;
 			} else {
 				LogAppManifestWarning (MSBStrings.W7108 /* The file '{0}' does not exist. */, appManifest);
 				plist = new PDictionary ();
@@ -164,6 +163,8 @@ namespace Xamarin.MacDev.Tasks {
 			AddAppManifestEntries (plist);
 
 			Validation (plist);
+			if (Log.HasLoggedErrors)
+				return false;
 
 			// write the resulting app manifest
 			plist.Save (CompiledAppManifest!.ItemSpec, true, true);
@@ -420,21 +421,16 @@ namespace Xamarin.MacDev.Tasks {
 			}
 		}
 
-		public static void MergePartialPLists (Task task, PDictionary plist, IEnumerable<ITaskItem> partialLists)
+		public static void MergePartialPLists (XamarinTask task, PDictionary plist, IEnumerable<ITaskItem> partialLists)
 		{
 			if (partialLists is null)
 				return;
 
 			foreach (var template in partialLists) {
-				PDictionary partial;
 				var overwrite = !string.Equals (template.GetMetadata ("Overwrite"), "false", StringComparison.OrdinalIgnoreCase);
 
-				try {
-					partial = PDictionary.OpenFile (template.ItemSpec);
-				} catch (Exception ex) {
-					task.Log.LogError (MSBStrings.E0107, template.ItemSpec, ex.Message);
+				if (!task.TryOpenPList (template.ItemSpec, out var partial))
 					continue;
-				}
 
 				MergePartialPlistDictionary (plist, partial, overwrite);
 			}
@@ -449,6 +445,8 @@ namespace Xamarin.MacDev.Tasks {
 		{
 			if (!Validate)
 				return;
+
+			ValidateSceneLifecycle (plist, sdkVersion);
 
 			var supportedDevices = plist.GetUIDeviceFamily ();
 			var macCatalystOptimizedForMac = (supportedDevices & IPhoneDeviceType.MacCatalystOptimizedForMac) == IPhoneDeviceType.MacCatalystOptimizedForMac;
@@ -496,6 +494,22 @@ namespace Xamarin.MacDev.Tasks {
 				}
 				break;
 			}
+		}
+
+		protected void ValidateSceneLifecycle (PDictionary plist, AppleSdkVersion sdkVersion)
+		{
+			if (!ValidateSceneManifest || IsAppExtension || IsFramework)
+				return;
+			if (Platform != ApplePlatform.iOS && Platform != ApplePlatform.MacCatalyst)
+				return;
+			if (sdkVersion < new AppleSdkVersion (27, 0))
+				return;
+
+			// An empty dictionary is valid when the app delegate supplies scene configurations dynamically.
+			if (plist.Get<PDictionary> ("UIApplicationSceneManifest") is not null)
+				return;
+
+			Log.LogError (7199, AppManifest?.ItemSpec, MSBStrings.E7199);
 		}
 
 		bool CompileMac (PDictionary plist)

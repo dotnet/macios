@@ -111,86 +111,6 @@ Describe 'New-GitHubComment' {
     }
 }
 
-Describe 'Get-GitHubPRInfo' {
-    Context 'with all env variables present' -Skip {
-
-        BeforeAll {
-            $Script:envVariables = @{
-                "GITHUB_TOKEN" = "GITHUB_TOKEN";
-            }
-
-            $Script:envVariables.GetEnumerator() | ForEach-Object { 
-                $key = $_.Key
-                Set-Item -Path "Env:$key" -Value $_.Value
-            }
-        }
-
-        It 'calls the method succesfully' {
-            Mock Invoke-RestMethod {
-                return @{"status"=200;}
-            }
-            $changeId = "ChangeId"
-
-            Get-GitHubPRInfo -ChangeId $changeId
-
-            # assert the call and compare the expected parameters to the received ones
-            Assert-MockCalled -CommandName Invoke-RestMethod -Times 1 -Scope It -ParameterFilter {
-                # validate each of the params and the payload
-                if ($Uri -ne "https://api.github.com/repos/$Env:BUILD_REPOSITORY_NAME/pulls/$changeId") {
-                    return $False
-                }
-                if ($Headers.Authorization -ne ("token {0}" -f $envVariables["GITHUB_TOKEN"])) {
-                    return $False
-                }
-                if ($Method -ne "POST") {
-                    return $False
-                }
-                if ($ContentType -ne "application/json") {
-                    return $False
-                }
-
-                return $True
-            }
-
-        }
-
-        It 'calls the method with an error and throws' {
-            Mock Invoke-RestMethod {
-                throw [System.Exception]::("Test")
-            }
-
-            $changeId = "ChangeId"
-
-            { Get-GitHubPRInfo -ChangeId $changeId } | Should -Throw
-        }
-
-    }
-    Context 'without an env variable' -Skip {
-        BeforeAll {
-            # clear the env vars
-            $envVariables = @{
-                "GITHUB_TOKEN" = "GITHUB_TOKEN";
-            }
-            $envVariables.GetEnumerator() | ForEach-Object { 
-                $key = $_.Key
-                Remove-Item -Path "Env:$key"
-            }
-        }
-        It 'throws and error' {
-
-            Mock Invoke-RestMethod {
-                return @{"status"=200;}
-            }
-
-            $changeId = "ChangeId"
-
-            { Get-GitHubPRInfo -ChangeId $changeId } | Should -Throw
-            Assert-MockCalled -CommandName Invoke-RestMethod -Times 0 -Scope It 
-        }
-    }
-}
-
-
 Describe 'Convert-Markdown' {
     Context 'with all env variables present' {
         BeforeAll {
@@ -408,6 +328,47 @@ Describe 'IsCurrentCommitLatestInPR' {
 
             $result = Get-IsCurrentCommitLatestInPR -Org "testorg" -Repo "testrepo" -Token "test-token" -Hash "mergecommit456" -PrIDs @("123")
             $result | Should -Be $false
+        }
+    }
+}
+
+Describe 'HideComments' {
+    It 'hides matching CI comments from both bot accounts but leaves other comments alone' {
+        $githubComments = New-GitHubCommentsObject -Org "testorg" -Repo "testrepo" -Token "test-token"
+        $githubComments.PRIds = @("123")
+        $identifier = $githubComments.GetCommentIdentifier("test-results")
+
+        $comments = @(
+            @{ id = "old-bot"; author = @{ login = "vs-mobiletools-engineering-service2" }; body = $identifier; isMinimized = $false },
+            @{ id = "new-bot"; author = @{ login = "MauiBot" }; body = $identifier; isMinimized = $false },
+            @{ id = "other-author"; author = @{ login = "contributor" }; body = $identifier; isMinimized = $false },
+            @{ id = "other-comment"; author = @{ login = "MauiBot" }; body = $githubComments.GetCommentIdentifier("other-results"); isMinimized = $false }
+        )
+        $edges = @($comments | ForEach-Object { @{ node = $_ } })
+
+        Mock Invoke-RestMethod {
+            return @{
+                data = @{
+                    repository = @{
+                        pullRequest = @{
+                            comments = @{ edges = $edges }
+                            commits = @{ edges = @() }
+                        }
+                    }
+                }
+            }
+        } -ModuleName 'GitHub'
+
+        $githubComments.HideComments("test-results")
+
+        Assert-MockCalled -CommandName Invoke-RestMethod -ModuleName 'GitHub' -Times 2 -Exactly -Scope It -ParameterFilter {
+            ($Body | ConvertFrom-Json).query -match 'minimizeComment\('
+        }
+        Assert-MockCalled -CommandName Invoke-RestMethod -ModuleName 'GitHub' -Times 1 -Exactly -Scope It -ParameterFilter {
+            ($Body | ConvertFrom-Json).query -match 'subjectId: "old-bot"'
+        }
+        Assert-MockCalled -CommandName Invoke-RestMethod -ModuleName 'GitHub' -Times 1 -Exactly -Scope It -ParameterFilter {
+            ($Body | ConvertFrom-Json).query -match 'subjectId: "new-bot"'
         }
     }
 }

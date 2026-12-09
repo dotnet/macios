@@ -205,6 +205,8 @@ Core variables used across all pipelines:
 - Environment: `xcodeChannel`, `minimumMacOSVersion`
 - Azure DevOps groups: `XamarinCompatLab`, `Xamarin-Secrets`, etc.
 
+`AGENT_USE_NODE20_1` makes the agent run all Node-based tasks on Node.js 20, so older extension tasks that only support Node.js 16 (such as "Show keychains") can still run. Agent 5.283+ no longer includes Node.js 20, so `AGENT_USE_NODE24` is also set; it takes precedence and runs all Node-based tasks on Node.js 24 (otherwise Node 24 tasks, such as AzureKeyVault in the signing job, fail). This is a temporary workaround.
+
 For test pipelines, `useACES: true` selects `CIBuildPoolACES` (`AcesShared`) with `CIBuildPoolACESImage` for simulator tests, macOS test builds, and package builds when `buildPackages: true`. Set `useACES: false` to retain the traditional pool and demands.
 
 ### `api-scan.yml`
@@ -276,23 +278,8 @@ Pool: `AzurePipelines-EO` with `1ESPT-Windows2022` image
 
 The configure stage dynamically generates test matrices based on:
 
-1. **PR Labels** - Control which tests run
-2. **Enabled Platforms** - iOS, macOS, tvOS, Mac Catalyst
-3. **Test Categories** - cecil, dotnettests, fsharp, generator, introspection, etc.
-
-### Supported Test Labels
-
-| Label | Effect |
-|-------|--------|
-| `skip-all-tests` | Skip all test execution |
-| `run-ios-tests` | Run iOS tests |
-| `run-tvos-tests` | Run tvOS tests |
-| `run-mac-tests` | Run macOS tests |
-| `run-maccatalyst-tests` | Run Mac Catalyst tests |
-| `skip-packages` | Skip package creation |
-| `skip-nugets` | Skip NuGet creation |
-| `skip-signing` | Skip signing |
-| `skip-api-comparison` | Skip API diff |
+1. **Enabled Platforms** - iOS, macOS, tvOS, Mac Catalyst
+2. **Test Categories** - cecil, dotnettests, fsharp, generator, introspection, etc.
 
 ### Test Configurations
 
@@ -592,7 +579,7 @@ build-pull-request.yml (Entry Point - PR)
         │       │   ├─► scripts/undo_github_merge.ps1
         │       ├─► scripts/bash/configure-platforms.sh
         │       ├─► scripts/bash/validate-xcode-channel.sh
-        │       ├─► scripts/parse_pr_labels.ps1 (via MaciosCI.psd1)
+        │       ├─► scripts/VSTS.psm1 (via MaciosCI.psd1)
         │       ├─► scripts/bash/configure-decisions.sh
         │       └─► templates/common/publish-pipeline-artifact.yml
         │
@@ -622,7 +609,7 @@ build-pull-request.yml (Entry Point - PR)
                             │   └─► system-dependencies.sh
                             │       └─► scripts/bash/install-xcode.sh
                             │
-                            ├─► scripts/parse_pr_labels.ps1
+                            ├─► Set build directory
                             │
                             ├─► scripts/bash/configure-build.sh
                             │
@@ -703,9 +690,8 @@ run-post-pr-build-tests.yml ─────────────────�
         │                                                                    │
         └─► Stage: publish_test_results                                      │
             └─► templates/tests/publish-results.yml                          │
-                ├─► Job: publish_test_results                                │
-                │   └─► templates/tests/publish-html.yml                     │
-                └─► Job: publish_skipped_tests (if skip-all-tests label)     │
+                └─► Job: publish_test_results                                │
+                    └─► templates/tests/publish-html.yml                     │
                                                                              │
 run-pr-api-diff.yml ─────────────────────────────────────────────────────────┤
 │                                                                            │
@@ -807,7 +793,7 @@ Symbol  Meaning
    - Verify `macOSName` and `XcodeChannel` values
 
 2. **Test matrix empty**
-   - Check PR labels are set correctly
+   - Check enabled platforms and test configurations
    - Verify `configure` stage completed successfully
 
 3. **Signing failures**

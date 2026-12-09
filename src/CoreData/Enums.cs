@@ -28,17 +28,17 @@ namespace CoreData {
 	/// <summary>Enumerates specific types of entity mapping.</summary>
 	[Native]
 	public enum NSEntityMappingType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The mapping type is undefined.</summary>
 		Undefined = 0x00,
-		/// <summary>To be added.</summary>
+		/// <summary>The developer handles the creation of destination instances.</summary>
 		Custom = 0x01,
-		/// <summary>To be added.</summary>
+		/// <summary>The entity is new in the destination.</summary>
 		Add = 0x02,
-		/// <summary>To be added.</summary>
+		/// <summary>The source instances aren't mapped to the destination.</summary>
 		Remove = 0x03,
-		/// <summary>To be added.</summary>
+		/// <summary>The instances are migrated as-is.</summary>
 		Copy = 0x04,
-		/// <summary>To be added.</summary>
+		/// <summary>The entity exists in both the source and the destination, and is mapped.</summary>
 		Transform = 0x05,
 	}
 

@@ -30,14 +30,8 @@ namespace Xamarin.MacDev.Tasks {
 			if (ShouldExecuteRemotely ())
 				return ExecuteRemotely ();
 
-			PDictionary plist;
-
-			try {
-				plist = PDictionary.OpenFile (AppManifest);
-			} catch (Exception ex) {
-				Log.LogError (55, null, MSBStrings.E0055, ex.Message); // Could not load Info.plist: {0}
+			if (!TryOpenPList (AppManifest, out var plist))
 				return false;
-			}
 
 			ExecutableName = plist.GetCFBundleExecutable ();
 

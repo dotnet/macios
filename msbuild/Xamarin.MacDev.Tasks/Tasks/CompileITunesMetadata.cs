@@ -45,12 +45,9 @@ namespace Xamarin.MacDev.Tasks {
 
 				var path = ITunesMetadata [0].GetMetadata ("FullPath");
 
-				try {
-					metadata = PDictionary.OpenFile (path);
-				} catch (Exception ex) {
-					Log.LogError (10, path, MSBStrings.E0010, path, ex.Message); // Error loading '{0}': {1}
+				if (!TryOpenPList (path, out var openedMetadata))
 					return false;
-				}
+				metadata = openedMetadata;
 			} else {
 				var displayName = BundleDisplayName;
 				var bundleVersion = BundleVersion;

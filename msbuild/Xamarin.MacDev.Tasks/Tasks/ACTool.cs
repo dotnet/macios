@@ -515,9 +515,10 @@ namespace Xamarin.MacDev.Tasks {
 			if (!File.Exists (Path.GetFullPath (partialAppManifestPath)))
 				Log.LogError (93, null, MSBStrings.E0093, Path.GetFullPath (partialAppManifestPath)); // Partial Info.plist file was not generated: {0}
 
-			try {
-				var manifestOutput = PDictionary.OpenFile (manifest.ItemSpec);
+			if (!TryOpenPList (manifest.ItemSpec, out var manifestOutput))
+				return false;
 
+			try {
 				LogWarningsAndErrors (manifestOutput, catalogs [0]);
 
 				bundleResources.AddRange (GetCompiledBundleResources (manifestOutput, intermediateBundleDir));

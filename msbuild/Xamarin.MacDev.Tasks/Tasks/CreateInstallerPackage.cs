@@ -59,14 +59,8 @@ namespace Xamarin.MacDev.Tasks {
 
 		string? GetProjectVersion ()
 		{
-			PDictionary plist;
-
-			try {
-				plist = PDictionary.OpenFile (AppManifest);
-			} catch (Exception ex) {
-				Log.LogError (10, AppManifest, MSBStrings.E0010, AppManifest, ex.Message); // Error loading '{0}': {1}
+			if (!TryOpenPList (AppManifest, out var plist))
 				return null;
-			}
 
 			return plist.GetCFBundleShortVersionString ();
 		}

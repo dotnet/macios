@@ -33,15 +33,9 @@ namespace Xamarin.MacDev.Tasks {
 				return false;
 			}
 
-			PDictionary plist;
-
 			var firstManifest = AppManifests! [0].ItemSpec;
-			try {
-				plist = PDictionary.OpenFile (firstManifest);
-			} catch (Exception ex) {
-				Log.LogError (10, firstManifest, MSBStrings.E0010, firstManifest, ex.Message); // Error loading '{0}': {1}
+			if (!TryOpenPList (firstManifest, out var plist))
 				return false;
-			}
 
 			if (AppManifests.Length > 1)
 				CompileAppManifest.MergePartialPLists (this, plist, AppManifests.Skip (1));

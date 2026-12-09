@@ -232,12 +232,9 @@ namespace Xamarin.MacDev.Tasks {
 					Log.LogMessage (MessageImportance.Low, MSBStrings.M0119, item.ItemSpec, manifest.ItemSpec);
 				}
 
-				try {
-					var dict = PDictionary.OpenFile (manifest.ItemSpec);
-
+				if (TryOpenPList (manifest.ItemSpec, out var dict)) {
 					LogWarningsAndErrors (dict, item);
-				} catch (Exception ex) {
-					Log.LogError (94, null, MSBStrings.E0094, ToolName, manifest.ItemSpec, ex.Message); // Failed to load {0} log file `{1}`: {2}
+				} else {
 					if (File.Exists (manifest.ItemSpec))
 #pragma warning disable RS0030 // Forward ibtool's diagnostic log without assigning an SDK code.
 						Log.LogError ("ibtool log: {0}", File.ReadAllText (manifest.ItemSpec));

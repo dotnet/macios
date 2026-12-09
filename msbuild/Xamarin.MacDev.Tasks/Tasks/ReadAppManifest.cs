@@ -63,12 +63,8 @@ namespace Xamarin.MacDev.Tasks {
 			PDictionary? plist = null;
 
 			if (!string.IsNullOrEmpty (AppManifest?.ItemSpec)) {
-				try {
-					plist = PDictionary.OpenFile (AppManifest!.ItemSpec);
-				} catch (Exception ex) {
-					Log.LogError (10, AppManifest!.ItemSpec, MSBStrings.E0010, AppManifest.ItemSpec, ex.Message); // Error loading '{0}': {1}
+				if (!TryOpenPList (AppManifest!.ItemSpec, out plist))
 					return false;
-				}
 			}
 
 			CFBundleExecutable = plist?.GetCFBundleExecutable ();

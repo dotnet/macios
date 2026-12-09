@@ -34,12 +34,9 @@ namespace Xamarin.MacDev.Tasks {
 			var path = Path.Combine (AppBundleDir, "Settings.bundle", "Root.plist");
 
 			if (File.Exists (path)) {
-				try {
-					plist = PDictionary.OpenFile (path);
-				} catch (Exception ex) {
-					Log.LogError (24, null, MSBStrings.E0024, Path.GetFileName (AppBundleDir), ex.Message); // Error loading Settings plist file '{0}/Settings.bundle/Root.plist': {1}.
+				if (!TryOpenPList (path, out var openedPlist))
 					return false;
-				}
+				plist = openedPlist;
 			} else {
 				plist = new PDictionary ();
 			}

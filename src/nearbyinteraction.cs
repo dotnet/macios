@@ -206,17 +206,22 @@ namespace NearbyInteraction {
 		NativeHandle Constructor (NSUuid bluetoothIdentifier, [NullAllowed] NSUuid previousBluetoothIdentifier);
 	}
 
+	/// <summary>Enumerates the reasons why the algorithm hasn't converged.</summary>
 	[iOS (16, 0), NoMac, NoTV, MacCatalyst (16, 0)]
 	public enum NIAlgorithmConvergenceStatusReason {
+		/// <summary>The device needs to be moved more horizontally.</summary>
 		[Field ("NIAlgorithmConvergenceStatusReasonInsufficientHorizontalSweep")]
 		InsufficientHorizontalSweep,
 
+		/// <summary>The device needs to be moved more vertically.</summary>
 		[Field ("NIAlgorithmConvergenceStatusReasonInsufficientVerticalSweep")]
 		InsufficientVerticalSweep,
 
+		/// <summary>The device needs to be moved more.</summary>
 		[Field ("NIAlgorithmConvergenceStatusReasonInsufficientMovement")]
 		InsufficientMovement,
 
+		/// <summary>There isn't enough light.</summary>
 		[Field ("NIAlgorithmConvergenceStatusReasonInsufficientLighting")]
 		InsufficientLighting,
 	}
@@ -285,31 +290,41 @@ namespace NearbyInteraction {
 		NativeHandle Constructor (nint networkIdentifier, NIDlTdoaDiscoveryMethod discoveryMethod);
 	}
 
+	/// <summary>Enumerates how DL-TDOA (downlink time difference of arrival) anchors are discovered.</summary>
 	[NoTV, NoMacCatalyst, NoMac, iOS (27, 0)]
 	[Native]
 	[NativeName ("NIDLTDOADiscoveryMethod")]
 	// DLTDOA = Down Link Time Difference of Arrival(DL-TDoA)
 	public enum NIDlTdoaDiscoveryMethod : long {
+		/// <summary>Discovery over Wi-Fi.</summary>
 		WiFi = 0,
+		/// <summary>Discovery over Bluetooth Low Energy.</summary>
 		BluetoothLowEnergy = 1,
 	}
 
+	/// <summary>Enumerates the coordinate systems of a DL-TDOA (downlink time difference of arrival) anchor.</summary>
 	[NoTV, NoMacCatalyst, NoMac, iOS (26, 0)]
 	[Native]
 	[NativeName ("NIDLTDOACoordinatesType")]
 	// DLTDOA = Down Link Time Difference of Arrival(DL-TDoA)
 	public enum NIDlTdoaCoordinatesType : long {
+		/// <summary>Geodetic coordinates (latitude, longitude and altitude).</summary>
 		Geodetic = 0,
+		/// <summary>Coordinates relative to a reference point.</summary>
 		Relative = 1,
 	}
 
+	/// <summary>Enumerates the types of DL-TDOA (downlink time difference of arrival) measurements.</summary>
 	[NoTV, NoMacCatalyst, NoMac, iOS (26, 0)]
 	[Native]
 	[NativeName ("NIDLTDOAMeasurementType")]
 	// DLTDOA = Down Link Time Difference of Arrival(DL-TDoA)
 	public enum NIDlTdoaMeasurementType : long {
+		/// <summary>A poll measurement.</summary>
 		Poll = 0,
+		/// <summary>A response measurement.</summary>
 		Response = 1,
+		/// <summary>A final measurement.</summary>
 		Final = 2,
 	}
 

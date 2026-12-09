@@ -2686,6 +2686,15 @@ namespace Xamarin.Bundler {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cannot export the instance selector &apos;retainCount&apos; on the member &apos;{0}.{1}&apos; because the garbage collector must be able to call it without running managed code..
+        /// </summary>
+        public static string MT4199 {
+            get {
+                return ResourceManager.GetString("MT4199", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Missing &apos;{0}&apos; compiler. Please install Xcode &apos;Command-Line Tools&apos; component.
         /// </summary>
         public static string MT5101 {
@@ -3190,6 +3199,15 @@ namespace Xamarin.Bundler {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The optimization &apos;{0}&apos; is no longer supported..
+        /// </summary>
+        public static string MX0134 {
+            get {
+                return ResourceManager.GetString("MX0134", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Did not link system framework &apos;{0}&apos; (referenced by assembly &apos;{1}&apos;) because it was introduced in {2} {3}, and we&apos;re using the {2} {4} SDK..
         /// </summary>
         public static string MX0135 {
@@ -3305,6 +3323,15 @@ namespace Xamarin.Bundler {
         public static string MX0186 {
             get {
                 return ResourceManager.GetString("MX0186", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid {0} value &apos;{1}&apos;..
+        /// </summary>
+        public static string MX0187 {
+            get {
+                return ResourceManager.GetString("MX0187", resourceCulture);
             }
         }
         

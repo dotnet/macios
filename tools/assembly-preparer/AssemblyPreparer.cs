@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -30,8 +31,8 @@ public class AssemblyPreparer : IDisposable {
 
 	public string MakeReproPath { get; set; } = "";
 
-	// The original assemblies from before preparation and trimming. Used during post-processing with the
-	// trimmable static registrar to read selected registrar attributes that were removed during trimming.
+	// The original assemblies from before preparation and trimming. Used during post-processing by
+	// static registrars to read metadata removed during trimming.
 	// This is a complete metadata universe separate from the post-trim assemblies.
 	public List<string> PreTrimAssemblies { get; } = new List<string> ();
 
@@ -52,6 +53,8 @@ public class AssemblyPreparer : IDisposable {
 	public Optimizations Optimizations => configuration.Application.Optimizations;
 
 	public List<AssemblyPreparerInfo> Assemblies { get; set; } = new List<AssemblyPreparerInfo> ();
+
+	public HashSet<(Guid ModuleVersionId, string ResourceName)> UnpackedResources { get; set; } = new ();
 
 	// The list of steps that were executed, along with how long each step took and whether it modified any assemblies.
 	public List<StepExecution> StepExecutions { get; } = new List<StepExecution> ();
@@ -77,6 +80,18 @@ public class AssemblyPreparer : IDisposable {
 					Assemblies.Add (apinfo);
 				}),
 				new LinkerConfiguration.SaveValue ((key, storage) => SaveAssemblies (key, storage, reproPath, Assemblies))
+			)},
+			{ "UnpackedResource", (
+				new LinkerConfiguration.LoadValue ((key, value) => {
+					var separator = value.IndexOf ('|');
+					if (separator < 0 || !Guid.TryParse (value [..separator], out var moduleVersionId))
+						throw ErrorHelper.CreateError (187, Errors.MX0187, key, value);
+					UnpackedResources.Add ((moduleVersionId, Uri.UnescapeDataString (value [(separator + 1)..])));
+				}),
+				new LinkerConfiguration.SaveValue ((key, storage) => {
+					foreach (var resource in UnpackedResources.OrderBy (v => v.ModuleVersionId).ThenBy (v => v.ResourceName))
+						storage.Add ($"{key}={resource.ModuleVersionId}|{Uri.EscapeDataString (resource.ResourceName)}");
+				})
 			)},
 		};
 		return dict;
@@ -165,6 +180,7 @@ public class AssemblyPreparer : IDisposable {
 		var steps = new List<ConfigurationAwareStep> {
 			// CollectAssembliesStep
 			new LoadAssembliesStep (),
+			new GenerateNativeAOTResourceSubstitutionsStep (UnpackedResources),
 		};
 		steps.Add (new ComputeMethodOverridesStep ());
 		steps.Add (new CoreTypeMapStep ());
@@ -173,6 +189,7 @@ public class AssemblyPreparer : IDisposable {
 		// These steps only do anything for assemblies that are being trimmed (their IsActiveFor requires
 		// AssemblyAction.Link), so don't even add them to the list when nothing's being trimmed.
 		if (configuration.Application.AreAnyAssembliesTrimmed) {
+			steps.Add (new SetBeforeFieldInitStep ());
 			steps.Add (new PreserveProtocolsStep ());
 			steps.Add (new PreserveSmartEnumConversionsStep ());
 			steps.Add (new PreserveBlockCodeStep ());
@@ -203,8 +220,9 @@ public class AssemblyPreparer : IDisposable {
 		return RunSteps (steps, out exceptions);
 	}
 
-	// Load the original assemblies so the trimmable static registrar can read selected attributes removed
-	// during trimming. The assemblies are loaded into their own resolver (a separate, self-contained
+	// Load the original assemblies so the static registrars can find protocol methods removed
+	// during trimming (and the trimmable static registrar can read selected removed attributes).
+	// The assemblies are loaded into their own resolver (a separate, self-contained
 	// metadata universe from the post-trim assemblies), and stored on the Application for the registrar to
 	// consult. There's no fallback to the post-trim resolver: the original set is complete, and falling back
 	// would mix the two universes and resolve trimmed-away references incorrectly.
@@ -213,7 +231,7 @@ public class AssemblyPreparer : IDisposable {
 		if (PreTrimAssemblies.Count == 0)
 			return;
 
-		if (configuration.Application.Registrar != RegistrarMode.TrimmableStatic)
+		if (configuration.Application.Registrar != RegistrarMode.Static && configuration.Application.Registrar != RegistrarMode.TrimmableStatic && configuration.Application.Registrar != RegistrarMode.ManagedStatic)
 			return;
 
 		var resolver = new PreTrimAssemblyResolver (configuration.Logger, PreTrimAssemblies);
@@ -251,7 +269,6 @@ public class AssemblyPreparer : IDisposable {
 			// The ListExportedSymbols must run after ExtractBindingLibrariesStep, otherwise we won't properly list exported Objective-C classes from binding libraries
 			new ListExportedSymbols (),
 			new RemoveUserResourcesSubStep (), // from PreOutputDispatcher.
-			// We're not doing ClassHandleRewriterStep, that's replaced by InlineClassGetHandleStep, which is run in Prepare().
 
 			// ManagedRegistrarStep/TrimmableRegistrarStep/ManagedRegistrarLookupTablesStep
 			// must run before SaveAssembliesStep because they modify assemblies (adding
@@ -275,7 +292,6 @@ public class AssemblyPreparer : IDisposable {
 			new GenerateReferencesStep (),
 			new GatherFrameworksStep (),
 			new ComputeNativeBuildFlagsStep (),
-			new ComputeAOTArguments (),
 
 			// Must be the last step.
 			new DoneStep (),

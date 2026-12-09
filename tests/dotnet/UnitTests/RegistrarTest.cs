@@ -230,28 +230,32 @@ namespace Xamarin.Tests {
 		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly", "partial")]
 		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly", "PARTIALSTATIC")]
 		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly", "partial-static=trace")]
-		public void PartialStaticWithTrimming (ApplePlatform platform, string runtimeIdentifier, string linkMode, string registrar)
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly", "partial-static", "Release", "strict")]
+		public void PartialStaticWithTrimming (ApplePlatform platform, string runtimeIdentifier, string linkMode, string registrar, string configuration = "Debug", string? inlineDlfcnMethods = null)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
 
-			var projectPath = GetProjectPath ("ApiTestApp", runtimeIdentifiers: runtimeIdentifier, platform: platform, out var appPath);
+			var projectPath = GetProjectPath ("ApiTestApp", runtimeIdentifiers: runtimeIdentifier, platform: platform, out var appPath, configuration: configuration);
 			Clean (projectPath);
 
 			var properties = GetDefaultProperties (runtimeIdentifier);
+			properties ["Configuration"] = configuration;
 			properties ["UseMonoRuntime"] = "false";
 			properties ["Registrar"] = registrar;
 			properties ["MtouchLink"] = linkMode;
+			if (inlineDlfcnMethods is not null)
+				properties ["InlineDlfcnMethods"] = inlineDlfcnMethods;
 			if (platform == ApplePlatform.iOS)
 				properties ["EnableCodeSigning"] = "false";
 			var result = DotNet.AssertBuild (projectPath, properties);
 
 			var platformAssemblyName = $"Microsoft.{platform.AsString ()}.dll";
-			var warnings = BinLog.GetBuildLogWarnings (result.BinLogPath).Where (v => v.Code == "MT7203").ToArray ();
+			var warnings = BinLog.GetBuildLogWarnings (result.BinLogPath).Where (v => v.Code == "MT7204").ToArray ();
 			Assert.That (warnings.Length, Is.EqualTo (1), "Trimming warning count");
 			Assert.That (warnings [0].Message, Is.EqualTo ($"Trimming the assembly '{platformAssemblyName}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly."), "Trimming warning");
-			var originalAssemblyPath = Path.Combine (GetBinDir (projectPath, platform, runtimeIdentifier), platformAssemblyName);
-			var linkedAssemblyPath = Path.Combine (GetObjDir (projectPath, platform, runtimeIdentifier), "linked", platformAssemblyName);
+			var originalAssemblyPath = Path.Combine (GetBinDir (projectPath, platform, runtimeIdentifier, configuration), platformAssemblyName);
+			var linkedAssemblyPath = Path.Combine (GetObjDir (projectPath, platform, runtimeIdentifier, configuration), "linked", platformAssemblyName);
 			using var originalAssembly = File.OpenRead (originalAssemblyPath);
 			using var linkedAssembly = File.OpenRead (linkedAssemblyPath);
 			Assert.That (System.Security.Cryptography.SHA256.HashData (linkedAssembly), Is.EqualTo (System.Security.Cryptography.SHA256.HashData (originalAssembly)), "Untrimmed platform assembly");

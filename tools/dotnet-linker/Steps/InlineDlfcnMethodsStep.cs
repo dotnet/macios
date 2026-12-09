@@ -58,6 +58,9 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 		// (even non-trimmed assemblies) for the optimization. NativeAOT is not compatible with Hot Reload,
 		// so we don't have to worry about the post-NativeAOT native symbol collection here.
 		inlining_enabled = !(Configuration.HotReloadCompatibleBuild && Annotations.GetAction (assembly) != AssemblyAction.Link);
+		// The partial static registrar is prebuilt against the original platform assembly, so it must not be modified.
+		if (App.Registrar == RegistrarMode.PartialStatic && Configuration.Profile.IsProductAssembly (assembly))
+			inlining_enabled = false;
 
 #if ASSEMBLY_PREPARER
 		// If we're not inlining anything, this task's only other purpose is to collect some information about native symbols.

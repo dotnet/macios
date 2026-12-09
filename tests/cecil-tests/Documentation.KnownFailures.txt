@@ -48319,7 +48319,6 @@ T:CoreData.NSPersistentCloudKitContainerShareManagedObjectsHandler
 T:CoreData.NSPersistentHistoryChange
 T:CoreData.NSPersistentHistoryChangeRequest
 T:CoreData.NSPersistentHistoryResult
-T:CoreData.NSPersistentHistoryResultType
 T:CoreData.NSPersistentHistoryToken
 T:CoreData.NSPersistentHistoryTransaction
 T:CoreData.NSStagedMigrationManager

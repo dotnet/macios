@@ -318,20 +318,21 @@ namespace CoreData {
 		Delete,
 	}
 
+	/// <summary>Enumerates the kinds of results that a <see cref="CoreData.NSPersistentHistoryChangeRequest" /> returns.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSPersistentHistoryResultType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The result is a Boolean that indicates whether the request succeeded.</summary>
 		StatusOnly = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The result contains the object IDs of the changed objects.</summary>
 		ObjectIds = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The result is the number of transactions.</summary>
 		Count = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The result contains the persistent history transactions.</summary>
 		TransactionsOnly = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The result contains the persistent history changes.</summary>
 		ChangesOnly = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The result contains the persistent history transactions, together with their changes.</summary>
 		TransactionsAndChanges = 5,
 	}
 

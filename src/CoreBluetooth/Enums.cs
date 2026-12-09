@@ -123,40 +123,45 @@ namespace CoreBluetooth {
 	[ErrorDomain ("CBErrorDomain")]
 	[Native] // NSInteger -> CBError.h
 	public enum CBError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No error occurred.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The specified parameters are invalid.</summary>
 		InvalidParameters,
-		/// <summary>To be added.</summary>
+		/// <summary>The specified attribute handle is invalid.</summary>
 		InvalidHandle,
-		/// <summary>To be added.</summary>
+		/// <summary>The device isn't connected.</summary>
 		NotConnected,
-		/// <summary>To be added.</summary>
+		/// <summary>The device ran out of space.</summary>
 		OutOfSpace,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation was canceled.</summary>
 		OperationCancelled,
-		/// <summary>To be added.</summary>
+		/// <summary>The connection timed out.</summary>
 		ConnectionTimeout,
-		/// <summary>To be added.</summary>
+		/// <summary>The peripheral disconnected.</summary>
 		PeripheralDisconnected,
-		/// <summary>To be added.</summary>
+		/// <summary>The specified UUID isn't allowed.</summary>
 		UUIDNotAllowed,
-		/// <summary>To be added.</summary>
+		/// <summary>The peripheral is already advertising.</summary>
 		AlreadyAdvertising,
-		/// <summary>To be added.</summary>
+		/// <summary>The connection failed.</summary>
 		ConnectionFailed,
-		/// <summary>To be added.</summary>
+		/// <summary>The device has reached the maximum number of connections.</summary>
 		ConnectionLimitReached,
-		/// <summary>To be added.</summary>
+		/// <summary>The device is unknown.</summary>
 		UnknownDevice,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation isn't supported.</summary>
 		OperationNotSupported,
+		/// <summary>The remote device removed its pairing information.</summary>
 		PeerRemovedPairingInformation,
+		/// <summary>Encrypting the connection timed out.</summary>
 		EncryptionTimedOut,
+		/// <summary>The device is already paired with the maximum number of Bluetooth Low Energy devices.</summary>
 		TooManyLEPairedDevices = 16,
+		/// <summary>The app exceeded the number of GATT notifications it can receive while in the background.</summary>
 		LEGattExceededBackgroundNotificationLimit = 17,
+		/// <summary>The app is close to exceeding the number of GATT notifications it can receive while in the background.</summary>
 		LEGattNearBackgroundNotificationLimit = 18,
 		/// <summary>The channel sounding session configuration failed.</summary>
 		ChannelSoundingConfigurationFailed = 19,

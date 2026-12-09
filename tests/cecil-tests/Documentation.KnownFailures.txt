@@ -277,11 +277,6 @@ F:CoreAnimation.CATransform3D.M41
 F:CoreAnimation.CATransform3D.M42
 F:CoreAnimation.CATransform3D.M43
 F:CoreAnimation.CATransform3D.M44
-F:CoreBluetooth.CBError.EncryptionTimedOut
-F:CoreBluetooth.CBError.LEGattExceededBackgroundNotificationLimit
-F:CoreBluetooth.CBError.LEGattNearBackgroundNotificationLimit
-F:CoreBluetooth.CBError.PeerRemovedPairingInformation
-F:CoreBluetooth.CBError.TooManyLEPairedDevices
 F:CoreData.NSAttributeType.CompositeAttributeType
 F:CoreData.NSPersistentStoreRequestType.BatchInsert
 F:CoreFoundation.CFNetworkErrors.NetServiceMissingRequiredConfiguration

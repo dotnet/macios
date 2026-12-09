@@ -538,6 +538,30 @@ public class AttributeManager {
 		return result;
 	}
 
+	public T [] GetIgnoredInterfaceAttributes<T> (Type type) where T : System.Attribute
+	{
+		var attributes = GetAttributes (type).Where (attribute => {
+			var attributeType = attribute.GetAttributeType ();
+			if (attributeType.Namespace != "System.Runtime.Versioning")
+				return true;
+			switch (attributeType.Name) {
+			case "SupportedOSPlatformAttribute":
+			case "UnsupportedOSPlatformAttribute":
+			case "ObsoletedOSPlatformAttribute":
+				var platform = attribute.ConstructorArguments [0].Value as string;
+				return platform is not null && (
+					platform.StartsWith ("ios", StringComparison.Ordinal) ||
+					platform.StartsWith ("tvos", StringComparison.Ordinal) ||
+					platform.StartsWith ("watchos", StringComparison.Ordinal) ||
+					platform.StartsWith ("macos", StringComparison.Ordinal) ||
+					platform.StartsWith ("maccatalyst", StringComparison.Ordinal));
+			default:
+				return true;
+			}
+		}).ToArray ();
+		return FilterAttributes<T> (attributes, type);
+	}
+
 	[return: NotNullIfNotNull (nameof (provider))]
 	IList<CustomAttributeData>? GetAttributes (ICustomAttributeProvider? provider)
 	{

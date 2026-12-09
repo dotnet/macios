@@ -1519,9 +1519,11 @@ public partial class Generator : IMemberGatherer {
 		m.Close ();
 
 		foreach (var type in api.IgnoredInterfaces) {
-			if (type.IsUnavailable (this) || notification_event_arg_types.ContainsKey (type))
+			if (notification_event_arg_types.ContainsKey (type))
 				continue;
-			if (AttributeManager.GetCustomAttributes<System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessageAttribute> (type).Any (attribute => attribute.Category == "bgen" && attribute.CheckId == "BI1130"))
+			if (AttributeManager.GetIgnoredInterfaceAttributes<System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessageAttribute> (type).Any (attribute => attribute.Category == "bgen" && attribute.CheckId == "BI1130"))
+				continue;
+			if (ReflectionExtensions.IsUnavailable (AttributeManager.GetIgnoredInterfaceAttributes<AvailabilityBaseAttribute> (type), CurrentPlatform))
 				continue;
 			ErrorHelper.Warning (BindingTouch, 1130, type.FullName);
 		}

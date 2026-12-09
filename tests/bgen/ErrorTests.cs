@@ -101,6 +101,7 @@ namespace UnusedInterfaces {
 	interface Unused : Parent {}
 
 	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage (""other-tool"", ""BI1130"")]
+	[System.Runtime.Versioning.UnsupportedOSPlatform (""windows"")]
 	interface Standalone {}
 
 	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage (""bgen"", ""BI1129"")]
@@ -173,7 +174,13 @@ namespace RecognizedInterfaces {
 	}
 
 	[NoiOS, NoMac]
+	[System.Runtime.Versioning.UnsupportedOSPlatform (""windows"")]
 	interface UnavailableArgumentsDefinition {}
+
+	[System.Runtime.Versioning.UnsupportedOSPlatform (""ios"")]
+	[System.Runtime.Versioning.UnsupportedOSPlatform (""macos"")]
+	[System.Runtime.Versioning.UnsupportedOSPlatform (""windows"")]
+	interface UnavailableManagedInterface {}
 
 	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage (""bgen"", ""BI1130"", Justification = ""Inlined into BoundClass."")]
 	interface NotificationContainer {
@@ -201,14 +208,17 @@ namespace RecognizedInterfaces {
 			bgen.AssertNoWarnings ();
 		}
 
-		[TestCase (Profile.iOS)]
-		[TestCase (Profile.macOSMobile)]
-		public void BI1130_CoreSourceInterface (Profile profile)
+		[TestCase (Profile.iOS, false)]
+		[TestCase (Profile.iOS, true)]
+		[TestCase (Profile.macOSMobile, false)]
+		[TestCase (Profile.macOSMobile, true)]
+		public void BI1130_CoreSourceInterface (Profile profile, bool disableWarning)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
 			var bgen = new BGenTool {
 				Profile = profile,
 				WarnAsError = "1130",
+				NoWarn = disableWarning ? "1130" : null,
 			};
 			bgen.CreateTemporaryBinding (@"
 using Foundation;
@@ -221,13 +231,16 @@ namespace CoreSourceInterfaces {
 	}
 }");
 			var coreSource = Path.Combine (Xamarin.Cache.CreateTemporaryDirectory (), "CoreSource.cs");
-			File.WriteAllText (coreSource, @"
+			var suppression = disableWarning ? "" : "[UnconditionalSuppressMessage (\"bgen\", \"BI1130\", Justification = \"Compiled into the binding as managed code.\")]";
+			File.WriteAllText (coreSource, $@"
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.Versioning;
 
-namespace CoreSourceInterfaces {
-	[UnconditionalSuppressMessage (""bgen"", ""BI1130"", Justification = ""Compiled into the binding as managed code."")]
-	public interface IManaged {}
-}
+namespace CoreSourceInterfaces {{
+	{suppression}
+	[UnsupportedOSPlatform (""windows"")]
+	public interface IManaged {{}}
+}}
 ");
 			bgen.Sources.Add (coreSource);
 			bgen.AssertExecute ("managed core-source interface");

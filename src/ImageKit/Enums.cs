@@ -102,9 +102,9 @@ namespace ImageKit {
 	// Untyped enum in ObjC
 	/// <summary>Enumerates where a drop happens in an <see cref="ImageKit.IKImageBrowserView" />.</summary>
 	public enum IKImageBrowserDropOperation : int {
-		/// <summary>The drop is on an item.</summary>
+		/// <summary>The drop is on the item at the drop index, or on the whole view if the drop index is -1.</summary>
 		On = 0,
-		/// <summary>The drop is before an item.</summary>
+		/// <summary>The drop is before the item at the drop index, or after the last item if the drop index is the number of items.</summary>
 		Before = 1,
 	};
 

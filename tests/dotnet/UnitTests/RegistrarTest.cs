@@ -53,6 +53,7 @@ namespace Xamarin.Tests {
 					static void Main ()
 					{
 						var assembly = AssemblyBuilder.DefineDynamicAssembly (new AssemblyName ("RetainCountExports"), AssemblyBuilderAccess.Run);
+						AppDomain.CurrentDomain.AssemblyResolve += (sender, args) => args.Name == assembly.FullName ? assembly : null;
 						var module = assembly.DefineDynamicModule ("RetainCountExports");
 						var builder = module.DefineType ("RejectedRetainCount", TypeAttributes.Public, typeof (NSObject));
 						var method = builder.DefineMethod ("GetCount", MethodAttributes.Public, typeof (nuint), []);
@@ -63,6 +64,18 @@ namespace Xamarin.Tests {
 						il.Emit (OpCodes.Conv_U);
 						il.Emit (OpCodes.Ret);
 						var type = builder.CreateType () ?? throw new InvalidOperationException ("Could not create the test type.");
+						var categoryConstructor = typeof (CategoryAttribute).GetConstructor ([typeof (Type)]) ?? throw new InvalidOperationException ("Missing CategoryAttribute constructor.");
+						var extensionConstructor = typeof (System.Runtime.CompilerServices.ExtensionAttribute).GetConstructor ([]) ?? throw new InvalidOperationException ("Missing ExtensionAttribute constructor.");
+						var rejectedTargetCategory = module.DefineType ("RejectedRetainCountTargetCategory", TypeAttributes.Public | TypeAttributes.Abstract | TypeAttributes.Sealed);
+						rejectedTargetCategory.SetCustomAttribute (new CustomAttributeBuilder (categoryConstructor, [type]));
+						var rejectedTargetMethod = rejectedTargetCategory.DefineMethod ("ValidExport", MethodAttributes.Public | MethodAttributes.Static, typeof (nuint), [type]);
+						rejectedTargetMethod.SetCustomAttribute (new CustomAttributeBuilder (exportConstructor, ["retainCountTargetCategoryRegression"]));
+						rejectedTargetMethod.SetCustomAttribute (new CustomAttributeBuilder (extensionConstructor, []));
+						il = rejectedTargetMethod.GetILGenerator ();
+						il.Emit (OpCodes.Ldc_I4_0);
+						il.Emit (OpCodes.Conv_U);
+						il.Emit (OpCodes.Ret);
+						AssertRejected (rejectedTargetCategory.CreateType () ?? throw new InvalidOperationException ("Could not create the rejected target category test type."));
 						AssertRejected (type);
 						var derived = module.DefineType ("RejectedDerivedRetainCount", TypeAttributes.Public, type).CreateType () ?? throw new InvalidOperationException ("Could not create the derived test type.");
 						AssertRejected (derived);
@@ -85,9 +98,7 @@ namespace Xamarin.Tests {
 						var categoryClass = Class.GetHandle (typeof (NSFormatter));
 						var categoryImplementation = method_getImplementation (class_getInstanceMethod (categoryClass, selector));
 						var category = module.DefineType ("RejectedRetainCountCategory", TypeAttributes.Public | TypeAttributes.Abstract | TypeAttributes.Sealed);
-						var categoryConstructor = typeof (CategoryAttribute).GetConstructor ([typeof (Type)]) ?? throw new InvalidOperationException ("Missing CategoryAttribute constructor.");
 						category.SetCustomAttribute (new CustomAttributeBuilder (categoryConstructor, [typeof (NSFormatter)]));
-						var extensionConstructor = typeof (System.Runtime.CompilerServices.ExtensionAttribute).GetConstructor ([]) ?? throw new InvalidOperationException ("Missing ExtensionAttribute constructor.");
 						var validSelector = Selector.GetHandle ("retainCountCategoryRegression");
 						if (class_getInstanceMethod (categoryClass, validSelector) != IntPtr.Zero)
 							throw new InvalidOperationException ("The category test selector already exists.");

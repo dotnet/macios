@@ -27,12 +27,17 @@ namespace Xamarin.Tests {
 
 		void AssertXcFrameworkOutput (ApplePlatform platform, string testDir, string xcodeProjName, string config = "Debug")
 		{
+			var frameworkName = $"{xcodeProjName}{platform.AsString ()}.xcframework";
 			if (!UsesCompressedBindingResourcePackage (platform)) {
-				var expectedXcodeFxOutput = Path.Combine (testDir, "bin", config, platform.ToFramework (), $"{TestName}.resources", $"{xcodeProjName}{platform.AsString ()}.xcframework");
+				var expectedXcodeFxOutput = Path.Combine (testDir, "bin", config, platform.ToFramework (), $"{TestName}.resources", frameworkName + (OperatingSystem.IsWindows () ? ".zip" : ""));
 				Assert.That (expectedXcodeFxOutput, Does.Exist, $"Expected xcframework output '{expectedXcodeFxOutput}' did not exist.");
 			} else {
 				var resourcesZip = Path.Combine (testDir, "bin", config, platform.ToFramework (), $"{TestName}.resources.zip");
-				Assert.That (ZipHelpers.List (resourcesZip, '/'), Does.Contain ($"{xcodeProjName}{platform.AsString ()}.xcframework/Info.plist"), $"Expected xcframework output was not found in '{resourcesZip}'.");
+				if (OperatingSystem.IsWindows ()) {
+					Assert.That (ZipHelpers.ListInnerZip (resourcesZip, frameworkName + ".zip"), Does.Contain (Path.Combine (frameworkName, "Info.plist")), $"Expected zipped xcframework output was not found in '{resourcesZip}'.");
+				} else {
+					Assert.That (ZipHelpers.List (resourcesZip, '/'), Does.Contain ($"{frameworkName}/Info.plist"), $"Expected xcframework output was not found in '{resourcesZip}'.");
+				}
 			}
 		}
 
@@ -141,7 +146,11 @@ namespace Xamarin.Tests {
 			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName);
 			var resourcePackage = Path.Combine (testDir, "bin", "Debug", ApplePlatform.iOS.ToFramework (), $"{TestName}.resources.zip");
 			using (var archive = System.IO.Compression.ZipFile.OpenRead (resourcePackage)) {
-				var binary = archive.GetEntry ($"{xcodeProjName}{ApplePlatform.iOS.AsString ()}.xcframework/ios-arm64/{xcodeProjName}.framework/{xcodeProjName}");
+				var frameworkZip = archive.GetEntry ($"{xcodeProjName}{ApplePlatform.iOS.AsString ()}.xcframework.zip");
+				Assert.That (frameworkZip, Is.Not.Null, "Zipped XCFramework packaged on Windows");
+				using var frameworkStream = frameworkZip.Open ();
+				using var framework = new System.IO.Compression.ZipArchive (frameworkStream, System.IO.Compression.ZipArchiveMode.Read);
+				var binary = framework.GetEntry ($"{xcodeProjName}{ApplePlatform.iOS.AsString ()}.xcframework/ios-arm64/{xcodeProjName}.framework/{xcodeProjName}");
 				Assert.That (binary, Is.Not.Null, "Framework binary copied back to Windows");
 				Assert.That (binary?.Length, Is.GreaterThan (0), "Framework binary must not be an empty placeholder");
 			}

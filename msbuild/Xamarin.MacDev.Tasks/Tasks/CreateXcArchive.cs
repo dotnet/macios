@@ -30,6 +30,8 @@ namespace Xamarin.MacDev.Tasks {
 
 		public string [] CopiedSourceFiles { get; set; } = [];
 
+		public string SourceFileList { get; set; } = "";
+
 
 		readonly string [] archive_args = new string [] {
 			"BUILD_LIBRARY_FOR_DISTRIBUTION=YES", "ENABLE_BITCODE=NO", "OBJC_CFLAGS=\"-fno-objc-msgsend-selector-stubs -ObjC\"",
@@ -90,6 +92,7 @@ namespace Xamarin.MacDev.Tasks {
 				ProjectPath = GetRemotePath (ProjectPath);
 				DerivedDataPath = GetRemotePath (DerivedDataPath);
 				PackageCachePath = GetRemotePath (PackageCachePath);
+				SourceFileList = GetRemotePath (SourceFileList);
 				return base.Execute ();
 			}
 
@@ -106,17 +109,16 @@ namespace Xamarin.MacDev.Tasks {
 
 		protected void SynchronizeSourceFiles ()
 		{
-			// Keep the remote upload inventory with the project so Clean does not lose it.
-			var inventoryPath = Path.Combine (ProjectPath, ".dotnet-source-files");
 			var currentFiles = new HashSet<string> (CopiedSourceFiles.Select (path => PathUtils.ResolveSymbolicLinks (Path.GetFullPath (path))), StringComparer.Ordinal);
-			if (File.Exists (inventoryPath)) {
-				foreach (var previousFile in File.ReadAllLines (inventoryPath)) {
+			if (File.Exists (SourceFileList)) {
+				foreach (var previousFile in File.ReadAllLines (SourceFileList)) {
 					var resolvedPath = PathUtils.ResolveSymbolicLinks (Path.GetFullPath (previousFile));
 					if (!currentFiles.Contains (resolvedPath) && PathUtils.IsPathContained (WorkingDirectory, previousFile))
 						File.Delete (previousFile);
 				}
 			}
-			File.WriteAllLines (inventoryPath, CopiedSourceFiles);
+			Directory.CreateDirectory (Path.GetDirectoryName (Path.GetFullPath (SourceFileList)));
+			File.WriteAllLines (SourceFileList, CopiedSourceFiles);
 		}
 
 		public IEnumerable<ITaskItem> GetAdditionalItemsToBeCopied ()

@@ -84,9 +84,12 @@ namespace Xamarin.MacDev.Tasks {
 			var task = new ArchiveTask {
 				WorkingDirectory = directory,
 				ProjectPath = project,
+				SourceFileList = Path.Combine (directory, "obj", "xcode-source-files", "TemplateFx.items"),
 				CopiedSourceFiles = new [] { original, outside },
 			};
 			task.Synchronize ();
+			Assert.That (Directory.GetFiles (project), Is.Empty, "Synchronization does not write into the Xcode project");
+			Assert.That (File.ReadAllLines (task.SourceFileList), Is.EqualTo (task.CopiedSourceFiles), "Inventory stored in obj");
 			task.CopiedSourceFiles = new [] { renamed };
 			task.Synchronize ();
 			Assert.That (File.Exists (original), Is.False, "Old uploaded source removed");
@@ -113,6 +116,7 @@ namespace Xamarin.MacDev.Tasks {
 			var task = new ArchiveTask {
 				WorkingDirectory = directory,
 				ProjectPath = project,
+				SourceFileList = Path.Combine (directory, "obj", "xcode-source-files", "TemplateFx.items"),
 				CopiedSourceFiles = new [] { original },
 			};
 			task.Synchronize ();

@@ -441,7 +441,8 @@ of Xcode framework projects created in Xcode or elsewehere.
 
 Building these items from Windows requires a connection to a Mac. For iOS binding
 projects built using Pair to Mac, the Xcode project sources are copied to the
-Mac and built there, and binding resource packages are copied back to Windows.
+Mac and built there. The resulting XCFrameworks are copied back as `.xcframework.zip`
+files, and binding resource packages are created on Windows.
 
 The `Include` metadata should point to the path of the XCODEPROJ file to be built.
 

@@ -169,5 +169,49 @@ namespace MonoTouchFixtures.Network {
 				Assert.That (cancelled.Task.Wait (TimeSpan.FromSeconds (5)), Is.True, "Cancellation timed out");
 			}
 		}
+
+		[Test]
+		public void StopHandler ()
+		{
+			TestRuntime.AssertXcodeVersion (11, 0);
+
+			var ready = new TaskCompletionSource<bool> (TaskCreationOptions.RunContinuationsAsynchronously);
+			var stopped = new TaskCompletionSource<bool> (TaskCreationOptions.RunContinuationsAsynchronously);
+			var cleanedUp = new TaskCompletionSource<bool> (TaskCreationOptions.RunContinuationsAsynchronously);
+			var cancelled = new TaskCompletionSource<bool> (TaskCreationOptions.RunContinuationsAsynchronously);
+			using var definition = NWProtocolDefinition.CreateFramerDefinition ("StopHandler", NWFramerCreateFlags.Default, framer => {
+				framer.InputHandler = inputFramer => 0;
+				framer.OutputHandler = (outputFramer, message, length, isComplete) => { };
+				// The handler doesn't mark the framer as stopped, so the stop must complete when it returns.
+				framer.StopHandler = stopFramer => stopped.TrySetResult (true);
+				framer.CleanupHandler = cleanupFramer => cleanedUp.TrySetResult (true);
+				return NWFramerStartResult.Ready;
+			});
+			using var options = NWFramer.CreateOptions<NWProtocolOptions> (definition);
+			using var parameters = NWParameters.CreateUdp ();
+			using (var stack = parameters.ProtocolStack)
+				stack.PrependApplicationProtocol (options);
+			using var endpoint = NWEndpoint.Create ("127.0.0.1", "9");
+			using var connection = new NWConnection (endpoint, parameters);
+			connection.SetQueue (DispatchQueue.DefaultGlobalQueue);
+			connection.SetStateChangeHandler ((state, error) => {
+				if (state == NWConnectionState.Ready)
+					ready.TrySetResult (true);
+				else if (state == NWConnectionState.Cancelled)
+					cancelled.TrySetResult (true);
+				else if (state == NWConnectionState.Failed)
+					ready.TrySetException (new InvalidOperationException ($"Connection failed: {error}"));
+			});
+			connection.Start ();
+
+			try {
+				Assert.That (ready.Task.Wait (TimeSpan.FromSeconds (10)), Is.True, "Ready timed out");
+			} finally {
+				connection.Cancel ();
+				Assert.That (cancelled.Task.Wait (TimeSpan.FromSeconds (5)), Is.True, "Cancellation timed out");
+			}
+			Assert.That (stopped.Task.Wait (TimeSpan.FromSeconds (5)), Is.True, "Stop handler timed out");
+			Assert.That (cleanedUp.Task.Wait (TimeSpan.FromSeconds (5)), Is.True, "Cleanup handler timed out");
+		}
 	}
 }

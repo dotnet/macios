@@ -49129,7 +49129,6 @@ T:GameController.GCDualSenseAdaptiveTriggerPositionalResistiveStrengths
 T:GameController.GCDualSenseGamepad
 T:GameController.GCDualShockGamepad
 T:GameController.GCEventInteraction
-T:GameController.GCExtendedGamepadSnapshotDataVersion
 T:GameController.GCGameControllerActivationContext
 T:GameController.GCGearShifterElement
 T:GameController.GCHapticsLocality

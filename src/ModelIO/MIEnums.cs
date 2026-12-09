@@ -330,7 +330,7 @@ namespace ModelIO {
 		UInt32 = 4,
 		/// <summary>Indicates that each channel is a 16-bit floating-point number.</summary>
 		Float16 = 258,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that each channel is a 16-bit floating-point number, in a variant of the encoding that Apple doesn't document.</summary>
 		Float16SR = 770,
 		/// <summary>Indicates that each channel is a 32-bit floating-point number.</summary>
 		Float32 = 260,

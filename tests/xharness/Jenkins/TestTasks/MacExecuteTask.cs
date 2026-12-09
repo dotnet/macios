@@ -99,17 +99,40 @@ namespace Xharness.Jenkins.TestTasks {
 					Jenkins.MainLog.WriteLine ("Executing {0} ({1})", TestName, Mode);
 					var log = Logs.Create ($"execute-{Platform}-{Timestamp}.txt", LogType.ExecutionLog.ToString ());
 					ICrashSnapshotReporter? snapshot = null;
+					ProcessExecutionResult? result = null;
+					var timeout = TimeSpan.FromMinutes (20);
 					if (!Jenkins.Harness.DryRun) {
 						ExecutionResult = TestExecutingResult.Running;
 
 						snapshot = CrashReportSnapshotFactory.Create (log, Logs, isDevice: false, deviceName: null, appInformation);
 						await snapshot.StartCaptureAsync ();
 
-						ProcessExecutionResult? result = null;
 						try {
-							var timeout = TimeSpan.FromMinutes (20);
-
-							result = await ProcessManager.RunAsync (proc, log, timeout);
+							var execution = ProcessManager.RunAsync (proc, log, timeout + TimeSpan.FromMinutes (3), diagnostics: false);
+							DateTime? started = null;
+							try {
+								started = proc.StartTime.ToUniversalTime ();
+							} catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception) {
+								// The app may already have exited; the execution result below reports that.
+								log.WriteLine ($"Could not get the start time of the test app: {ex.Message}");
+							}
+							using var timeoutCancellation = new System.Threading.CancellationTokenSource ();
+							var timedOut = await Task.WhenAny (execution, Task.Delay (timeout, timeoutCancellation.Token)) != execution;
+							timeoutCancellation.Cancel ();
+							if (timedOut) {
+								// Remember the app's child processes, because they're no longer the app's children once the app is gone.
+								// CollectAndTerminateAsync adds the child processes it finds right before terminating the app.
+								var descendants = ProcessDiagnostics.GetDescendants (proc.Id, log);
+								if (started.HasValue)
+									await ProcessDiagnostics.CollectAndTerminateAsync (ProcessManager, Logs, log, proc.Id, appInformation.BundleExecutable, started.Value, descendants);
+								else
+									log.WriteLine ("Cannot collect hang diagnostics without the test app's start time.");
+								if (!proc.HasExited)
+									await ProcessManager.KillTreeAsync (proc, log, diagnostics: false);
+								ProcessDiagnostics.KillProcessTrees (descendants, log);
+							}
+							result = await execution;
+							result.TimedOut |= timedOut;
 							if (result.TimedOut) {
 								FailureMessage = $"Execution timed out after {timeout.TotalSeconds} seconds.";
 								log.WriteLine (FailureMessage);
@@ -130,7 +153,9 @@ namespace Xharness.Jenkins.TestTasks {
 					if (IsUnitTest) {
 						var reporterFactory = new TestReporterFactory (ProcessManager);
 						var listener = new Microsoft.DotNet.XHarness.iOS.Shared.Listeners.SimpleFileListener (xmlLog!.FullPath, log, xmlLog, useXmlOutput);
-						var reporter = reporterFactory.Create (Harness.HarnessLog!, log, Logs, snapshot!, listener, Harness.ResultParser, appInformation, RunMode.MacOS, Harness.XmlJargon, "no device here", TimeSpan.Zero);
+						var reporter = reporterFactory.Create (Harness.HarnessLog!, log, Logs, snapshot!, listener, Harness.ResultParser, appInformation, RunMode.MacOS, Harness.XmlJargon, "no device here", timeout);
+						if (result?.TimedOut == true)
+							await reporter.CollectDeviceResult (result);
 						var rv = await reporter.ParseResult ();
 
 						if (ExecutionResult == TestExecutingResult.Succeeded) {

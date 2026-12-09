@@ -1111,8 +1111,6 @@ F:Vision.VNErrorCode.UnsupportedComputeStage
 F:Vision.VNErrorCode.UnsupportedRequest
 F:Vision.VNImageCropAndScaleOption.ScaleFillRotate90Ccw
 F:Vision.VNImageCropAndScaleOption.ScaleFitRotate90Ccw
-F:WatchConnectivity.WCErrorCode.CompanionAppNotInstalled
-F:WatchConnectivity.WCErrorCode.WatchOnlyApp
 F:WebKit.WKErrorCode.AttributedStringContentFailedToLoad
 F:WebKit.WKErrorCode.AttributedStringContentLoadTimedOut
 F:WebKit.WKErrorCode.CredentialNotFound

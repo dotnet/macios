@@ -153,21 +153,21 @@ namespace CoreVideo {
 	/// <summary>An enumeration whose values specify SMPTE timecode types.</summary>
 	[MacCatalyst (13, 1)]
 	public enum CVSMPTETimeType : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>24 frames per second.</summary>
 		Type24 = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>25 frames per second.</summary>
 		Type25 = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>30 frames per second, drop frame.</summary>
 		Type30Drop = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>30 frames per second.</summary>
 		Type30 = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>29.97 frames per second.</summary>
 		Type2997 = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>29.97 frames per second, drop frame.</summary>
 		Type2997Drop = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>60 frames per second.</summary>
 		Type60 = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>59.94 frames per second.</summary>
 		Type5994 = 7,
 	}
 

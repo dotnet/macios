@@ -466,7 +466,7 @@ skip_nested_brace (const char *type)
 			type = skip_nested_brace (type);
 			break;
 		case '}':
-			return type++;
+			return type;
 		default:
 			break;
 		}

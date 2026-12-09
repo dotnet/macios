@@ -85,9 +85,11 @@ namespace CoreLocation {
 		RangingUnavailable,
 
 		// ios14
+		/// <summary>The authorization request wasn't presented to the user.</summary>
 		PromptDeclined = 18,
 
 		// ios16
+		/// <summary>An error occurred while setting up historical locations.</summary>
 		HistoricalLocationError,
 	}
 

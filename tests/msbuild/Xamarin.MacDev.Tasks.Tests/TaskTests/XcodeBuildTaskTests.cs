@@ -98,6 +98,32 @@ namespace Xamarin.MacDev.Tasks {
 		}
 
 		[Test]
+		public void PreservesCaseRenamedRemoteSource ()
+		{
+			if (OperatingSystem.IsWindows ())
+				Assert.Ignore ("Source synchronization runs on the Mac.");
+
+			var directory = Cache.CreateTemporaryDirectory ();
+			var project = Path.Combine (directory, "TemplateFx.xcodeproj");
+			Directory.CreateDirectory (project);
+			var original = Path.Combine (directory, "Original.swift");
+			var renamed = Path.Combine (directory, "original.swift");
+			File.WriteAllText (original, "source");
+			var aliasesOriginal = File.Exists (renamed);
+			var task = new ArchiveTask {
+				WorkingDirectory = directory,
+				ProjectPath = project,
+				CopiedSourceFiles = new [] { original },
+			};
+			task.Synchronize ();
+			File.WriteAllText (renamed, "renamed source");
+			task.CopiedSourceFiles = new [] { renamed };
+			task.Synchronize ();
+			Assert.That (File.ReadAllText (renamed), Is.EqualTo ("renamed source"), "Current source survives a case-only rename");
+			Assert.That (File.Exists (original), Is.EqualTo (aliasesOriginal), "Old spelling survives only when the filesystem aliases it");
+		}
+
+		[Test]
 		public void ProjectPathIsAbsolute ()
 		{
 			var task = new ArchiveTask {

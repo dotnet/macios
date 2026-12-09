@@ -108,10 +108,11 @@ namespace Xamarin.MacDev.Tasks {
 		{
 			// Keep the remote upload inventory with the project so Clean does not lose it.
 			var inventoryPath = Path.Combine (ProjectPath, ".dotnet-source-files");
-			var currentFiles = new HashSet<string> (CopiedSourceFiles, StringComparer.Ordinal);
+			var currentFiles = new HashSet<string> (CopiedSourceFiles.Select (path => PathUtils.ResolveSymbolicLinks (Path.GetFullPath (path))), StringComparer.Ordinal);
 			if (File.Exists (inventoryPath)) {
 				foreach (var previousFile in File.ReadAllLines (inventoryPath)) {
-					if (!currentFiles.Contains (previousFile) && PathUtils.IsPathContained (WorkingDirectory, previousFile))
+					var resolvedPath = PathUtils.ResolveSymbolicLinks (Path.GetFullPath (previousFile));
+					if (!currentFiles.Contains (resolvedPath) && PathUtils.IsPathContained (WorkingDirectory, previousFile))
 						File.Delete (previousFile);
 				}
 			}

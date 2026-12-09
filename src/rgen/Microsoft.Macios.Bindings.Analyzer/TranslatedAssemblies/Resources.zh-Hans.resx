@@ -16,158 +16,472 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <!-- RBI0000 -->
+  <data name="RBI0000Description" xml:space="preserve">
+        <value>生成代码时发生了意外错误。不会将任何代码添加到编译中。</value>
+        <comment>An optional longer localizable description of the diagnostic.</comment>
+    </data>
+  <data name="RBI0000MessageFormat" xml:space="preserve">
+        <value>处理“{0}”时出现了意外错误。请访问 https://github.com/dotnet/macios/issues/new，填写 bug 报告。</value>
+        <comment>The format-able message the diagnostic displays.</comment>
+    </data>
+  <data name="RBI0000Title" xml:space="preserve">
+        <value>意外错误</value>
+        <comment>The title of the diagnostic.</comment>
+    </data>
   <!-- RBI0001 -->
   <data name="RBI0001Description" xml:space="preserve">
-        <value>In order for the code to be generated all binding types have to be declared as partial classes.</value>
+        <value>为了生成代码，必须将所有绑定类型声明为分部类。</value>
     </data>
   <data name="RBI0001MessageFormat" xml:space="preserve">
-        <value>The binding type '{0}' must be declared partial</value>
+        <value>绑定类型“{0}”必须声明为部分</value>
         <comment>'{0}' is the name of the class.</comment>
     </data>
   <data name="RBI0001Title" xml:space="preserve">
-        <value>Binding type declaration must be partial</value>
+        <value>绑定类型声明必须是部分</value>
     </data>
   <!-- RBI0002 -->
   <data name="RBI0002Description" xml:space="preserve">
-        <value>BindingType&lt;Class&gt; can only decorate partial classes.</value>
+        <value>BindingType&lt;Class&gt; 只能修饰分部类。</value>
     </data>
   <data name="RBI0002MessageFormat" xml:space="preserve">
-        <value>BindingType&lt;Class&gt; can only be used to decorate a class but was found on '{0}' which is not a class</value>
+        <value>BindingType&lt;Class&gt; 只能用于修饰类，但在不是类的“{0}”上找到了它</value>
         <comment>'{0}' is the name of type.</comment>
     </data>
   <data name="RBI0002Title" xml:space="preserve">
-        <value>BindingType&lt;Class&gt; must be on a class</value>
+        <value>BindingType&lt;Class&gt; 必须位于类上</value>
     </data>
   <!-- RBI0003 -->
   <data name="RBI0003Description" xml:space="preserve">
-        <value>BindingType&lt;Category&gt; can only decorate partial classes.</value>
+        <value>BindingType&lt;Category&gt; 只能修饰部分类。</value>
     </data>
   <data name="RBI0003MessageFormat" xml:space="preserve">
-        <value>BindingType&lt;Category&gt; can only be used to decorate a class but was found on '{0}' which is not a class</value>
+        <value>BindingType&lt;Category&gt; 只能用于修饰类，但在不是类的“{0}”上找到了它</value>
         <comment>'{0}' is the name of type.</comment>
     </data>
   <data name="RBI0003Title" xml:space="preserve">
-        <value>BindingType&lt;Category&gt; must be on a class</value>
+        <value>BindingType&lt;Category&gt; 必须位于类上</value>
     </data>
   <!-- RBI0004 -->
   <data name="RBI0004Description" xml:space="preserve">
-        <value>BindingType&lt;Category&gt; can only decorate static classes.</value>
+        <value>BindingType&lt;Category&gt; 只能修饰静态类。</value>
     </data>
   <data name="RBI0004MessageFormat" xml:space="preserve">
-        <value>BindingType&lt;Category&gt; can only be used to decorate a static class but was found on '{0}' which is not static</value>
+        <value>BindingType&lt;Category&gt; 只能用于修饰静态类，但在不是静态的“{0}”上找到了它</value>
         <comment>'{0}' is the name of type.</comment>
     </data>
   <data name="RBI0004Title" xml:space="preserve">
-        <value>BindingType&lt;Category&gt; must be on a static class</value>
+        <value>BindingType&lt;Category&gt; 必须位于静态类上</value>
     </data>
   <!-- RBI0005 -->
   <data name="RBI0005Description" xml:space="preserve">
-        <value>BindingType&lt;Protocol&gt; can only decorate interfaces.</value>
+        <value>BindingType&lt;Protocol&gt; 只能修饰接口。</value>
     </data>
   <data name="RBI0005MessageFormat" xml:space="preserve">
-        <value>BindingType&lt;Protocol&gt; can only be used to decorate an interface but was found on '{0}' which is not an interface</value>
+        <value>BindingType&lt;Protocol&gt; 只能用于修饰接口，但在不是接口的“{0}”上找到了它</value>
         <comment>'{0}' is the name of type.</comment>
     </data>
   <data name="RBI0005Title" xml:space="preserve">
-        <value>BindingType&lt;Protocol&gt; must be on an interface</value>
+        <value>BindingType&lt;Protocol&gt; 必须位于接口上</value>
     </data>
   <!-- RBI0006 -->
   <data name="RBI0006Description" xml:space="preserve">
-        <value>BindingType can only decorate enumerators.</value>
+        <value>BindingType 只能修饰枚举器。</value>
     </data>
   <data name="RBI0006MessageFormat" xml:space="preserve">
-        <value>BindingType can only be used to decorate an enumerator but was found on '{0}' which is not an enumerator</value>
+        <value>BindingType 只能用于修饰枚举器，但在不是枚举器的“{0}”上找到了它</value>
         <comment>'{0}' is the name of type.</comment>
     </data>
   <data name="RBI0006Title" xml:space="preserve">
-        <value>BindingType must be on an enumerator</value>
+        <value>BindingType 必须位于枚举器上</value>
     </data>
   <!-- RBI0007 -->
   <data name="RBI0007Description" xml:space="preserve">
-        <value>BindingType&lt;StrongDictionary&gt; can only decorate classes.</value>
+        <value>BindingType&lt;StrongDictionary&gt; 只能修饰类。</value>
     </data>
   <data name="RBI0007MessageFormat" xml:space="preserve">
-        <value>BindingType&lt;StrongDictionary&gt; can only be used to decorate a class but was found on '{0}' which is not a class</value>
+        <value>BindingType&lt;StrongDictionary&gt; 只能用于修饰类，但在不是类的“{0}”上找到了它</value>
         <comment>'{0}' is the name of type.</comment>
     </data>
   <data name="RBI0007Title" xml:space="preserve">
-        <value>BindingType&lt;StrongDictionary&gt; must be on a class</value>
+        <value>BindingType&lt;StrongDictionary&gt; 必须位于类上</value>
     </data>
   <!-- RBI0008 -->
   <data name="RBI0008Description" xml:space="preserve">
-        <value>In order for the code to be generated a smart enum value has to have a backing field.</value>
+        <value>为了生成代码，智能枚举值必须具有后备字段。</value>
     </data>
   <data name="RBI0008MessageFormat" xml:space="preserve">
-        <value>The enum value '{0}' must be tagged with a Field&lt;EnumValue&gt; attribute</value>
-        <comment>'{0}' is the name of the enumerator value.</comment>
+        <value>枚举 ‘{0}’ 必须至少具有一个使用 Field&lt;EnumValue&gt; 属性标记的成员</value>
+        <comment>'{0}' is the name of the enumerator.</comment>
     </data>
   <data name="RBI0008Title" xml:space="preserve">
-        <value>Smart enum values must be tagged with an Field&lt;EnumValue&gt; attribute</value>
+        <value>智能枚举值必须具有使用 Field&lt;EnumValue&gt; 属性标记的值</value>
     </data>
   <!-- RBI0009 -->
   <data name="RBI0009Description" xml:space="preserve">
-        <value>Smart enum backing field cannot appear more than once.</value>
+        <value>智能枚举后备字段不能重复出现。</value>
     </data>
   <data name="RBI0009MessageFormat" xml:space="preserve">
-        <value>The backing field '{0}' for the enum value '{1}' is already in use for the enum value '{2}'</value>
+        <value>枚举值“{1}”的后备字段“{0}”已用于枚举值“{2}”</value>
         <comment>'{0}' is the name of the enum value. '{1}' is the name of a native field. '{2}' is the previous enum value</comment>
     </data>
   <data name="RBI0009Title" xml:space="preserve">
-        <value>Smart enum backing field cannot appear more than once</value>
+        <value>智能枚举后备字段不能重复出现</value>
     </data>
   <!-- RBI0010 -->
   <data name="RBI0010Description" xml:space="preserve">
-        <value>Smart enum backing field must be a valid identifier.</value>
+        <value>智能枚举后备字段必须是有效的标识符。</value>
     </data>
   <data name="RBI0010MessageFormat" xml:space="preserve">
-        <value>The enum value '{0}' backing field '{1}' is not a valid identifier</value>
+        <value>枚举值“{0}”后备字段“{1}”不是有效的标识符</value>
         <comment>'{0}' is the name of the enum value. '{1}' is the name of a native field.</comment>
     </data>
   <data name="RBI0010Title" xml:space="preserve">
-        <value>Smart enum backing field must represent a valid C# identifier to be used</value>
+        <value>智能枚举后备字段必须表示要使用的有效 C# 标识符</value>
     </data>
   <!-- RBI0011 -->
   <data name="RBI0011Description" xml:space="preserve">
-        <value>Smart enum backing field for a non Apple framework must provide a library name.</value>
+        <value>非 Apple 框架的智能枚举后备字段必须提供库名称。</value>
     </data>
   <data name="RBI0011MessageFormat" xml:space="preserve">
-        <value>The field attribute for the enum value '{0}' must set the property 'LibraryName'</value>
+        <value>枚举值“{0}”的字段属性必须设置属性 ‘LibraryName’</value>
         <comment>'{0}' is the name of the enumerator value.</comment>
     </data>
   <data name="RBI0011Title" xml:space="preserve">
-        <value>Non Apple framework bindings must provide a library name</value>
+        <value>非 Apple 框架绑定必须提供库名称</value>
     </data>
   <!-- RBI0012 -->
   <data name="RBI0012Description" xml:space="preserve">
-        <value>Fields of known Apple frameworks should not provide a LibraryName.</value>
+        <value>已知 Apple 框架的字段不应提供 LibraryName。</value>
     </data>
   <data name="RBI0012MessageFormat" xml:space="preserve">
-        <value>The Field attribute for the enum value '{0}' must not provide a value for 'LibraryName'</value>
+        <value>枚举值“{0}”的 Field 属性不得为 ‘LibraryName’ 提供值</value>
         <comment>'{0}' is the name of the native field.</comment>
     </data>
   <data name="RBI0012Title" xml:space="preserve">
-        <value>Do not provide the LibraryName for known Apple frameworks</value>
+        <value>请不要为已知 Apple 框架提供 LibraryName</value>
     </data>
   <!-- RBI0013 -->
   <data name="RBI0013Description" xml:space="preserve">
-        <value>Wrong flags were used in the FieldAttribute when applying it on an enum value.</value>
+        <value>在枚举值上应用 FieldAttribute 时，在 FieldAttribute 中使用了错误的标志。</value>
     </data>
   <data name="RBI0013MessageFormat" xml:space="preserve">
-        <value>Used attribute '{0}' on enum value '{1}' when 'ObjCBindings.FieldAttribute&lt;ObjCBindings.EnumValue&gt;' was expected</value>
+        <value>在枚举值“{1}”上使用了“{0}”，但需要的是 'ObjCBindings.FieldAttribute&lt;ObjCBindings.EnumValue&gt;'</value>
         <comment>'{0}' is the name of an attribute. '{1}' is the name of the enumerator value.</comment>
     </data>
   <data name="RBI0013Title" xml:space="preserve">
-        <value>Enum values must be tagged with Field&lt;EnumValue&gt;</value>
+        <value>枚举值必须使用 Field&lt;EnumValue&gt; 标记</value>
     </data>
   <!-- RBI0014 -->
   <data name="RBI0014Description" xml:space="preserve">
-        <value>Native object accessed by handle must be kept alive, either implicitly by access or through GC.KeepAlive.</value>
+        <value>通过句柄访问的本机对象必须保持存活状态，这可以通过访问来隐式保持，也可以通过 GC.KeepAlive 来实现。</value>
     </data>
   <data name="RBI0014MessageFormat" xml:space="preserve">
-        <value>Variable '{0}' has its Handle property accessed but is not kept alive later in the method</value>
+        <value>变量“{0}”已访问其 Handle 属性，但稍后在方法中不会保持活动状态</value>
         <comment>'{0}' is the name of the variable.</comment>
     </data>
   <data name="RBI0014Title" xml:space="preserve">
-        <value>INativeObject not kept alive after Handle access</value>
+        <value>在句柄访问后，INativeObject 未保持存活状态</value>
+    </data>
+  <!-- RBI0015 -->
+  <data name="RBI0015Description" xml:space="preserve">
+        <value>使用导出方法中提供的绑定标志，提及的字段不能为 null。</value>
+    </data>
+  <data name="RBI0015MessageFormat" xml:space="preserve">
+        <value>设置以下标志之一时，需要字段 ‘{0}’: ‘{1}’</value>
+        <comment>'{0}' is the name of the field and '{1}' is a comma separated list of flags</comment>
+    </data>
+  <data name="RBI0015Title" xml:space="preserve">
+        <value>字段值不能为 null</value>
+    </data>
+  <!-- RBI0016 -->
+  <data name="RBI0016Description" xml:space="preserve">
+        <value>字段是互斥的，这意味着最多可以设置其中一个。</value>
+    </data>
+  <data name="RBI0016MessageFormat" xml:space="preserve">
+        <value>字段 ‘{0}’ 必须是互斥的，即最多可以设置一个字段</value>
+        <comment>'{0}' is the name of the fields.</comment>
+    </data>
+  <data name="RBI0016Title" xml:space="preserve">
+        <value>字段是互斥的</value>
+    </data>
+  <!-- RBI0017 -->
+  <data name="RBI0017Description" xml:space="preserve">
+        <value>仅当使用特定标志时才允许该字段。</value>
+    </data>
+  <data name="RBI0017MessageFormat" xml:space="preserve">
+        <value>已使用标志 {1} 设置字段 ‘{0}’，但此时仅允许使用标志 {2}</value>
+        <comment>'{0}' is the name of the field, {1} is the flag type found and {2} is the flag we should have</comment>
+    </data>
+  <data name="RBI0017Title" xml:space="preserve">
+        <value>与错误标志一起使用的字段</value>
+    </data>
+  <!-- RBI0018 -->
+  <data name="RBI0018Description" xml:space="preserve">
+        <value>导出属性必须具有非 null 选择器。</value>
+    </data>
+  <data name="RBI0018MessageFormat" xml:space="preserve">
+        <value>导出属性选择器不得包含任何空格</value>
+    </data>
+  <data name="RBI0018Title" xml:space="preserve">
+        <value>Null 选择器</value>
+    </data>
+  <!-- RBI0019 -->
+  <data name="RBI0019Description" xml:space="preserve">
+        <value>选择器字符串不能包含任何空格字符。</value>
+    </data>
+  <data name="RBI0019MessageFormat" xml:space="preserve">
+        <value>导出属性选择器不得包含任何空格</value>
+    </data>
+  <data name="RBI0019Title" xml:space="preserve">
+        <value>选择器格式错误</value>
+    </data>
+  <!-- RBI0020 -->
+  <data name="RBI0020Description" xml:space="preserve">
+        <value>仅允许使用带有特定标志的命名参数。</value>
+    </data>
+  <data name="RBI0020MessageFormat" xml:space="preserve">
+        <value>只能在已设置 ‘{0}’ 的情况下使用 ‘{1}’ 命名参数</value>
+        <comment>'{0}' is the name of the field and {1} is the name of the flag.</comment>
+    </data>
+  <data name="RBI0020Title" xml:space="preserve">
+        <value>命名参数无效</value>
+    </data>
+  <!-- RBI0021 -->
+  <data name="RBI0021Description" xml:space="preserve">
+        <value>不允许使用标志组合。</value>
+    </data>
+  <data name="RBI0021MessageFormat" xml:space="preserve">
+        <value>不允许组合使用标志 {0}</value>
+        <comment>'{0}' is the list of flags that cannot be combined.</comment>
+    </data>
+  <data name="RBI0021Title" xml:space="preserve">
+        <value>标志无效</value>
+    </data>
+  <!-- RBI0022 -->
+  <data name="RBI0022Description" xml:space="preserve">
+        <value>导出属性必须具有非 null 选择器。</value>
+    </data>
+  <data name="RBI0022MessageFormat" xml:space="preserve">
+        <value>导出方法选择器不得包含任何空格</value>
+    </data>
+  <data name="RBI0022Title" xml:space="preserve">
+        <value>Null 选择器</value>
+    </data>
+  <!-- RBI0023 -->
+  <data name="RBI0023Description" xml:space="preserve">
+        <value>选择器字符串不能包含任何空格字符。</value>
+    </data>
+  <data name="RBI0023MessageFormat" xml:space="preserve">
+        <value>导出方法选择器不得包含任何空格</value>
+    </data>
+  <data name="RBI0023Title" xml:space="preserve">
+        <value>选择器格式错误</value>
+    </data>
+  <!-- RBI0024 -->
+  <data name="RBI0024Description" xml:space="preserve">
+        <value>本机前缀/后缀不能包含空格。</value>
+    </data>
+  <data name="RBI0024MessageFormat" xml:space="preserve">
+        <value>{0} 字符串不得包含任何空格</value>
+        <comment>The {0} is the name of the field.</comment>
+    </data>
+  <data name="RBI0024Title" xml:space="preserve">
+        <value>本机前缀/后缀错误</value>
+    </data>
+  <!-- RBI0025 -->
+  <data name="RBI0025Description" xml:space="preserve">
+        <value>要生成的类型的名称不能包含空格。</value>
+    </data>
+  <data name="RBI0025MessageFormat" xml:space="preserve">
+        <value>{0} 类型名称不得包含任何空格</value>
+        <comment>The {0} is the name of the field.</comment>
+    </data>
+  <data name="RBI0025Title" xml:space="preserve">
+        <value>类型名称错误</value>
+    </data>
+  <!-- RBI0026 -->
+  <data name="RBI0026Description" xml:space="preserve">
+        <value>异步方法名称不能包含空格。</value>
+    </data>
+  <data name="RBI0026MessageFormat" xml:space="preserve">
+        <value>异步方法名称不得包含任何空格</value>
+    </data>
+  <data name="RBI0026Title" xml:space="preserve">
+        <value>方法名称错误</value>
+    </data>
+  <!-- RBI0027 -->
+  <data name="RBI0027Description" xml:space="preserve">
+        <value>该符号可在不支持它的平台中访问。</value>
+    </data>
+  <data name="RBI0027MessageFormat" xml:space="preserve">
+        <value>以其他方式标记符号 ‘{0}’ 时，可在平台 ‘{1}’ 上访问它</value>
+        <comment>The {0} is the name of the enum, property or method, {1} is the name of the platform.</comment>
+    </data>
+  <data name="RBI0027Title" xml:space="preserve">
+        <value>方法名称错误</value>
+    </data>
+  <!-- RBI0028 -->
+  <data name="RBI0028Description" xml:space="preserve">
+        <value>标志值用于不支持它的属性，将被忽略。</value>
+    </data>
+  <data name="RBI0028MessageFormat" xml:space="preserve">
+        <value>‘{1}’ 不支持标志 ‘{0}’，将被忽略</value>
+        <comment>The {0} is the name of the flag, {1} is the name of the attribute.</comment>
+    </data>
+  <data name="RBI0028Title" xml:space="preserve">
+        <value>忽略的标志</value>
+    </data>
+  <!-- RBI0029 -->
+  <data name="RBI0029Description" xml:space="preserve">
+        <value>方法/属性的参数与选择器中 ‘:’ 的数目不匹配。</value>
+    </data>
+  <data name="RBI0029MessageFormat" xml:space="preserve">
+        <value>‘{0}’ 的参数(找到 {1} 个)和 ‘{2}’ 选择器的参数(找到 {3} 个)不匹配</value>
+        <comment>The {0} is the name of the method or property, {1} is the argument count. {2} is the selector and {3} is its argument count</comment>
+    </data>
+  <data name="RBI0029Title" xml:space="preserve">
+        <value>选择器参数不匹配</value>
+    </data>
+  <!-- RBI0030 -->
+  <data name="RBI0030Description" xml:space="preserve">
+        <value>字段属性必须声明为静态。</value>
+    </data>
+  <data name="RBI0030MessageFormat" xml:space="preserve">
+        <value>字段属性必须声明为静态</value>
+    </data>
+  <data name="RBI0030Title" xml:space="preserve">
+        <value>字段声明错误</value>
+    </data>
+  <!-- RBI0031 -->
+  <data name="RBI0031Description" xml:space="preserve">
+        <value>导出的属性必须声明为分部。</value>
+    </data>
+  <data name="RBI0031MessageFormat" xml:space="preserve">
+        <value>导出的属性必须声明为分布</value>
+    </data>
+  <data name="RBI0031Title" xml:space="preserve">
+        <value>属性声明错误</value>
+    </data>
+  <!-- RBI0032 -->
+  <data name="RBI0032Description" xml:space="preserve">
+        <value>如果弱委托开头不是 ‘Weak’，则它必须具有强委托名称。</value>
+    </data>
+  <data name="RBI0032MessageFormat" xml:space="preserve">
+        <value>弱委托 ‘{0}’ 缺少强委托名称、请提供一个或使用 ‘Weak’ 前缀</value>
+        <comment>{0} is the name of the property that does not start with 'Weak'.</comment>
+    </data>
+  <data name="RBI0032Title" xml:space="preserve">
+        <value>弱委托错误</value>
+    </data>
+  <!-- RBI0033 -->
+  <data name="RBI0033Description" xml:space="preserve">
+        <value>弱委托具有与强委托重复的名称。</value>
+    </data>
+  <data name="RBI0033MessageFormat" xml:space="preserve">
+        <value>弱委托“{0}”强委托“{1}”已被“{2}”使用</value>
+        <comment>{0} is the name of the property {1} is the name of the strong delegate and {2} is the name of the other property.</comment>
+    </data>
+  <data name="RBI0033Title" xml:space="preserve">
+        <value>强委托名称错误</value>
+    </data>
+  <!-- RBI0034 -->
+  <data name="RBI0034Description" xml:space="preserve">
+        <value>一个选择器用于多个符号中。</value>
+    </data>
+  <data name="RBI0034MessageFormat" xml:space="preserve">
+        <value>“{1}”使用的选择器“{0}”已被“{2}”使用</value>
+        <comment>{0} is the selector {1} is the name of the duplicate symbol and {2} is the name of the first user of the selector.</comment>
+    </data>
+  <data name="RBI0034Title" xml:space="preserve">
+        <value>选择器重复</value>
+    </data>
+  <!-- RBI0035 -->
+  <data name="RBI0035Description" xml:space="preserve">
+        <value>标记为异步方法的方法应具有 void 作为其返回类型。</value>
+    </data>
+  <data name="RBI0035MessageFormat" xml:space="preserve">
+        <value>方法“{0}”已标记为“异步”，但其返回类型不是 void</value>
+        <comment>{0} is the name of the method.</comment>
+    </data>
+  <data name="RBI0035Title" xml:space="preserve">
+        <value>异步方法未返回 void</value>
+    </data>
+  <!-- RBI0036 -->
+  <data name="RBI0036Description" xml:space="preserve">
+        <value>标记为异步方法的方法应至少有一个参数是委托。</value>
+    </data>
+  <data name="RBI0036MessageFormat" xml:space="preserve">
+        <value>方法“{0}”已标记为“异步”，但在至少需要一个委托参数时却具有 0 个参数</value>
+        <comment>{0} is the name of the method.</comment>
+    </data>
+  <data name="RBI0036Title" xml:space="preserve">
+        <value>异步方法中没有参数</value>
+    </data>
+  <!-- RBI0037 -->
+  <data name="RBI0037Description" xml:space="preserve">
+        <value>标记为异步方法的方法的最后一个参数应为委托。</value>
+    </data>
+  <data name="RBI0037MessageFormat" xml:space="preserve">
+        <value>方法“{0}”已标记为“异步”，但其最后一个参数不是委托</value>
+        <comment>{0} is the name of the method.</comment>
+    </data>
+  <data name="RBI0037Title" xml:space="preserve">
+        <value>最后一个参数不是委托</value>
+    </data>
+  <!-- RBI0038 -->
+  <data name="RBI0038Description" xml:space="preserve">
+        <value>可能为异步的方法未标记为“异步”。</value>
+    </data>
+  <data name="RBI0038MessageFormat" xml:space="preserve">
+        <value>方法“{0}”未标记为“异步”，但可标记为“异步”</value>
+        <comment>{0} is the name of the method.</comment>
+    </data>
+  <data name="RBI0038Title" xml:space="preserve">
+        <value>可能有异步方法缺少“异步”标志</value>
+    </data>
+  <!-- RBI0039 -->
+  <data name="RBI0039Description" xml:space="preserve">
+        <value>标记为“异步”的两个方法将产生相同的异步名称。</value>
+    </data>
+  <data name="RBI0039MessageFormat" xml:space="preserve">
+        <value>“{1}”使用的异步名称“{0}”已被“{2}”使用</value>
+        <comment>{0} is the name of the async method, {1} is the name of the sync method and {2} is the name of the first ocurrance.</comment>
+    </data>
+  <data name="RBI0039Title" xml:space="preserve">
+        <value>异步名称重复</value>
+    </data>
+  <!-- RBI0040 -->
+  <data name="RBI0040Description" xml:space="preserve">
+        <value>没有为异步方法提供结果类型或结果类型名称。</value>
+    </data>
+  <data name="RBI0040MessageFormat" xml:space="preserve">
+        <value>方法 "{0}" 标记为异步且具有多个参数，但未提供返回类型名称，将为该异步方法生成无名称元组</value>
+        <comment>{0} is the name of the async method.</comment>
+    </data>
+  <data name="RBI0040Title" xml:space="preserve">
+        <value>未指定返回类型</value>
+    </data>
+  <!-- RBI0040 -->
+  <data name="RBI0041Description" xml:space="preserve">
+        <value>协议内联构造函数处于隐藏状态。</value>
+    </data>
+  <data name="RBI0041MessageFormat" xml:space="preserve">
+        <value>类 ‘{0}’ 包含具有选择器 ‘{1}’ 的构造函数，该选择器会隐藏协议 ‘{2}’ 中的内联构造函数</value>
+        <comment>{0} is the name of the class, {1} is the selector, {2} is the name of the protocol</comment>
+    </data>
+  <data name="RBI0041Title" xml:space="preserve">
+        <value>协议构造函数重叠:</value>
+    </data>
+  <!-- RBI0042 -->
+  <data name="RBI0042Description" xml:space="preserve">
+        <value>临时类型(TransientString、TransientCFString、TransientCFObject)会分配本机内存，必须进行释放。请使用 "using" 关键字确保正确清理。</value>
+    </data>
+  <data name="RBI0042MessageFormat" xml:space="preserve">
+        <value>类型为“{1}”的变量“{0}”必须使用 "using" 关键字声明，以确保正确释放本机资源</value>
+        <comment>{0} is the name of the variable, {1} is the type name.</comment>
+    </data>
+  <data name="RBI0042Title" xml:space="preserve">
+        <value>未使用 "using" 声明的临时可释放类型</value>
     </data>
 </root>

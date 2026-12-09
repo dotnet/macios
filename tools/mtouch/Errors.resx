@@ -742,6 +742,10 @@
 		<value>Bitcode is enabled, but bitcode is not supported in Xcode 14+ and has been disabled. Please disable bitcode by removing the 'MtouchEnableBitcode' property from the project file.</value>
 	</data>
 
+	<data name="MX0187" xml:space="preserve">
+		<value>Invalid {0} value '{1}'.</value>
+	</data>
+
 	<data name="MX1009" xml:space="preserve">
 		<value>Could not copy the assembly '{0}' to '{1}': {2}</value>
 	</data>

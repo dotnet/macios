@@ -863,7 +863,8 @@ xamarin_process_fatal_exception_gchandle (GCHandle gchandle, const char *message
 	if (gchandle == INVALID_GCHANDLE)
 		return;
 
-	NSString *fatal_message = [NSString stringWithFormat:@"%@\n%@", [NSString stringWithUTF8String: message], xamarin_print_all_exceptions (gchandle)];
+	NSString *message_string = message == NULL ? @"(null)" : [NSString stringWithUTF8String: message];
+	NSString *fatal_message = [NSString stringWithFormat:@"%@\n%@", message_string, xamarin_print_all_exceptions (gchandle)];
 	NSLog (@PRODUCT ": %@", fatal_message);
 	xamarin_assertion_message ("%s", [fatal_message UTF8String]);
 }
@@ -2586,31 +2587,132 @@ xamarin_printf (const char *format, ...)
 }
 
 void
+xamarin_printf_string (const char *message)
+{
+	xamarin_printf ("%s", message == NULL ? "(null)" : message);
+}
+
+static NSString *xamarin_string_with_objc_format (NSString *format, va_list args);
+
+void
 xamarin_objc_printf (const char *format, ...)
 {
 	va_list list;
 	va_start (list, format);
-	NSString *message = [[NSString alloc] initWithFormat: [NSString stringWithUTF8String: format] arguments: list];
+	NSString *message = xamarin_string_with_objc_format ([NSString stringWithUTF8String: format], list);
 	va_end (list);
 
 	NSLog (@"%@", message);
 	objc_release (message);
 }
 
+static NSString *
+xamarin_string_with_objc_format (NSString *format, va_list args)
+{
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wformat-nonliteral"
+	NSString *message = [[NSString alloc] initWithFormat: format arguments: args];
+#pragma clang diagnostic pop
+	return message;
+}
+
+static bool
+xamarin_format_uses_objc_string (const char *format)
+{
+	while (*format != '\0') {
+		if (*format++ != '%')
+			continue;
+		if (*format == '%') {
+			format++;
+			continue;
+		}
+
+		while (*format != '\0') {
+			if (*format == '@')
+				return true;
+			if (strchr ("diouxXfFeEgGaAcspnCSDUO", *format) != NULL) {
+				format++;
+				break;
+			}
+			if (*format == '%')
+				break;
+			format++;
+		}
+	}
+
+	return false;
+}
+
+static NSUInteger
+xamarin_utf8_sequence_length (const uint8_t *bytes, NSUInteger length)
+{
+	uint8_t first = bytes [0];
+	NSUInteger sequence_length;
+	if (first >= 0xc2 && first <= 0xdf)
+		sequence_length = 2;
+	else if (first >= 0xe0 && first <= 0xef)
+		sequence_length = 3;
+	else if (first >= 0xf0 && first <= 0xf4)
+		sequence_length = 4;
+	else
+		return 0;
+
+	if (length < sequence_length)
+		return 0;
+	for (NSUInteger i = 1; i < sequence_length; i++) {
+		if ((bytes [i] & 0xc0) != 0x80)
+			return 0;
+	}
+
+	if ((first == 0xe0 && bytes [1] < 0xa0) || (first == 0xed && bytes [1] >= 0xa0) ||
+		(first == 0xf0 && bytes [1] < 0x90) || (first == 0xf4 && bytes [1] >= 0x90))
+		return 0;
+
+	return sequence_length;
+}
+
+static void
+xamarin_replace_invalid_utf8 (char *bytes, NSUInteger length)
+{
+	NSUInteger offset = 0;
+	while (offset < length) {
+		uint8_t first = (uint8_t) bytes [offset];
+		if (first < 0x80) {
+			offset++;
+			continue;
+		}
+
+		NSUInteger sequence_length = xamarin_utf8_sequence_length ((const uint8_t *) &bytes [offset], length - offset);
+		if (sequence_length == 0) {
+			bytes [offset++] = '?';
+		} else {
+			offset += sequence_length;
+		}
+	}
+}
+
 void
 xamarin_vprintf (const char *format, va_list args)
 {
+	if (xamarin_format_uses_objc_string (format)) {
+		// Preserve NSString formatting for callers compiled against older headers.
+		NSString *message = xamarin_string_with_objc_format ([NSString stringWithUTF8String: format], args);
+		NSLog (@"%@", message);
+		objc_release (message);
+		return;
+	}
+
 	char *formatted = NULL;
 	va_list args_copy;
 	va_copy (args_copy, args);
-	int (*vasprintf_fn) (char **, const char *, va_list) = vasprintf;
-	int length = vasprintf_fn (&formatted, format, args_copy);
+	int length = vasprintf (&formatted, format, args_copy);
 	va_end (args_copy);
 	if (length < 0) {
 		fprintf (stderr, PRODUCT ": Failed to format a log message: %s\n", strerror (errno));
 		return;
 	}
 
+	xamarin_replace_invalid_utf8 (formatted, (NSUInteger) length);
 	NSString *message = [[NSString alloc] initWithBytes: formatted length: (NSUInteger) length encoding: NSUTF8StringEncoding];
 	free (formatted);
 	if (message == nil) {
@@ -2642,7 +2744,8 @@ xamarin_registrar_dlsym (void **function_pointer, const char *assembly, const ch
 		xamarin_process_managed_exception_gchandle (exception_gchandle);
 
 	// This shouldn't really happen
-	NSString *msg = [NSString stringWithFormat: @"Unable to load the symbol '%@' to call managed code: %@", [NSString stringWithUTF8String: symbol], xamarin_print_all_exceptions (exception_gchandle)];
+	NSString *symbol_name = symbol == NULL ? @"(null)" : [NSString stringWithUTF8String: symbol];
+	NSString *msg = [NSString stringWithFormat: @"Unable to load the symbol '%@' to call managed code: %@", symbol_name, xamarin_print_all_exceptions (exception_gchandle)];
 	NSLog (@"%@", msg);
 	@throw [[NSException alloc] initWithName: @"SymbolNotFoundException" reason: msg userInfo: NULL];
 }

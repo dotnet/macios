@@ -34,6 +34,16 @@ xamarin_get_locale_country_code ()
 	return strdup ([cc UTF8String]);
 }
 
+static bool
+xamarin_is_regional_indicator_at_index (NSString *message, NSUInteger index)
+{
+	if (index + 1 >= [message length])
+		return false;
+	unichar high = [message characterAtIndex: index];
+	unichar low = [message characterAtIndex: index + 1];
+	return high == 0xd83c && low >= 0xdde6 && low <= 0xddff;
+}
+
 void
 xamarin_log (const unsigned short *unicodeMessage)
 {
@@ -50,6 +60,8 @@ xamarin_log (const unsigned short *unicodeMessage)
 		char buffer [max_chunk_bytes];
 		NSUInteger message_length = [msg length];
 		NSUInteger start = 0;
+		NSUInteger oversized_composed_sequence_end = 0;
+		// Avoid rescanning the rest of an oversized composed sequence at every chunk boundary.
 		while (start < message_length) {
 			NSRange remaining;
 			NSRange range = NSMakeRange (start, message_length - start);
@@ -61,15 +73,34 @@ xamarin_log (const unsigned short *unicodeMessage)
 			// The UTF-8 conversion stops at a code point boundary. Back up to the
 			// start of the composed character unless it alone exceeds the byte limit.
 			NSUInteger end = remaining.location;
-			if (end < message_length) {
-				NSUInteger composed_start = [msg rangeOfComposedCharacterSequenceAtIndex: end].location;
-				if (composed_start > start)
-					end = composed_start;
+			if (end < message_length && end >= oversized_composed_sequence_end) {
+				if (end >= start + 2 && xamarin_is_regional_indicator_at_index (msg, end - 2) && xamarin_is_regional_indicator_at_index (msg, end)) {
+					NSUInteger regional_indicator_count = 0;
+					NSUInteger cursor = end;
+					while (cursor >= start + 2 && xamarin_is_regional_indicator_at_index (msg, cursor - 2)) {
+						regional_indicator_count++;
+						cursor -= 2;
+					}
+					if (regional_indicator_count % 2 != 0 && end > start + 2)
+						end -= 2;
+				} else {
+					NSRange composed = [msg rangeOfComposedCharacterSequenceAtIndex: end];
+					if (composed.location > start) {
+						end = composed.location;
+					} else if (NSMaxRange (composed) > end) {
+						oversized_composed_sequence_end = NSMaxRange (composed);
+					}
+				}
 			}
-			NSRange chunk = NSMakeRange (start, end - start);
-			NSRange newline = [msg rangeOfString: @"\n" options: NSBackwardsSearch range: chunk];
-			if (newline.location != NSNotFound)
-				end = NSMaxRange (newline);
+			if (end > start + 1 && end < message_length && [msg characterAtIndex: end - 1] == '\r' && [msg characterAtIndex: end] == '\n')
+				end--;
+
+			if (end < message_length) {
+				NSRange chunk = NSMakeRange (start, end - start);
+				NSRange newline = [msg rangeOfString: @"\n" options: NSBackwardsSearch range: chunk];
+				if (newline.location != NSNotFound)
+					end = NSMaxRange (newline);
+			}
 
 			NSLog (@"%@", [msg substringWithRange: NSMakeRange (start, end - start)]);
 			start = end;

@@ -292,6 +292,7 @@ bool			xamarin_locate_app_resource (const char *resource, char *path, size_t pat
 
 // xamarin_printf uses C printf-style format specifiers; xamarin_objc_printf uses NSString-style specifiers.
 void			xamarin_printf (const char *format, ...) __attribute__((format(__printf__, 1, 2)));
+void			xamarin_printf_string (const char *message);
 void			xamarin_objc_printf (const char *format, ...) __attribute__((format(__NSString__, 1, 2)));
 void			xamarin_vprintf (const char *format, va_list args) __attribute__((format(__printf__, 1, 0)));
 

@@ -84,8 +84,7 @@ namespace MapKit {
 	}
 
 	// NSInteger -> MKMapView.h
-	/// <summary>An enumeration whose value specify whether the overlay should render above roads, but beneath labels, etc..</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Enumerates the levels at which an overlay can be drawn on a map.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MKOverlayLevel : long {

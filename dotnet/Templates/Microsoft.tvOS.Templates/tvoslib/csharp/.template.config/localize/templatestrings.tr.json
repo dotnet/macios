@@ -2,7 +2,7 @@
   "author": "Microsoft",
   "name": "tvOS Sınıf Kitaplığı",
   "description": "Bir .NET tvOS sınıf kitaplığı oluşturmak için proje",
-  "symbols/Framework/description": "The target framework for the project.",
-  "symbols/Framework/choices/net12.0-tvos/description": "Target net12.0-tvos",
-  "symbols/Framework/choices/net11.0-tvos/description": "Target net11.0-tvos"
+  "symbols/Framework/description": "Projenin hedef çerçevesi.",
+  "symbols/Framework/choices/net12.0-tvos/description": "Hedef net12.0-tvos",
+  "symbols/Framework/choices/net11.0-tvos/description": "Hedef net11.0-tvos"
 }

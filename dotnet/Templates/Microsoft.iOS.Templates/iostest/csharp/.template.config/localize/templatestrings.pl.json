@@ -1,10 +1,10 @@
 {
   "author": "Microsoft",
-  "name": "iOS Test Project",
-  "description": "A project for creating a .NET iOS test project using MSTest",
-  "symbols/Framework/description": "The target framework for the project.",
-  "symbols/bundleId/description": "Overrides the ApplicationId in the project file",
-  "symbols/minOSVersion/description": "Overrides SupportedOSPlatformVersion in the project file",
-  "symbols/Framework/choices/net12.0-ios/description": "Target net12.0-ios",
-  "symbols/Framework/choices/net11.0-ios/description": "Target net11.0-ios"
+  "name": "Projekt testowy systemu iOS",
+  "description": "Projekt służący do tworzenia projektu testowego platformy .NET dla systemu iOS przy użyciu narzędzia MSTest",
+  "symbols/Framework/description": "Platforma docelowa dla tego projektu.",
+  "symbols/bundleId/description": "Zastępuje ApplicationId w pliku projektu",
+  "symbols/minOSVersion/description": "Nadpisuje element SupportedOSPlatformVersion w pliku projektu",
+  "symbols/Framework/choices/net12.0-ios/description": "Element docelowy net12.0-ios",
+  "symbols/Framework/choices/net11.0-ios/description": "Docelowe net11.0-ios"
 }

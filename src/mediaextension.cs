@@ -6,37 +6,58 @@ using CoreVideo;
 using UniformTypeIdentifiers;
 
 namespace MediaExtension {
+	/// <summary>Enumerates the errors of media extensions.</summary>
 	[NoTV, NoiOS, Mac (15, 0), NoMacCatalyst]
 	[Native]
 	[ErrorDomain ("MediaExtensionErrorDomain")]
 	public enum MEError : long {
+		/// <summary>The feature isn't supported.</summary>
 		UnsupportedFeature = -19320,
+		/// <summary>Memory allocation failed.</summary>
 		AllocationFailure = -19321,
+		/// <summary>A parameter is invalid.</summary>
 		InvalidParameter = -19322,
+		/// <summary>Parsing failed.</summary>
 		ParsingFailure = -19323,
+		/// <summary>An internal error occurred.</summary>
 		InternalFailure = -19324,
+		/// <summary>The property isn't supported.</summary>
 		PropertyNotSupported = -19325,
+		/// <summary>The edit doesn't exist.</summary>
 		NoSuchEdit = -19326,
+		/// <summary>There are no samples.</summary>
 		NoSamples = -19327,
+		/// <summary>The sample can't be read directly from the file, for example because it isn't contiguous or spans more than one file.</summary>
 		LocationNotAvailable = -19328,
+		/// <summary>The end of the stream was reached.</summary>
 		EndOfStream = -19329,
+		/// <summary>The client requested an invalid operation on a byte source.</summary>
 		PermissionDenied = -19330,
+		/// <summary>A reference is missing.</summary>
 		ReferenceMissing = -19331,
 	}
 
+	/// <summary>Enumerates whether a file contains fragments.</summary>
 	[NoTV, NoiOS, Mac (15, 0), NoMacCatalyst]
 	[Native]
 	public enum MEFileInfoFragmentsStatus : long {
+		/// <summary>The file can't contain fragments.</summary>
 		CouldNotContainFragments = 0,
+		/// <summary>The file contains fragments.</summary>
 		ContainsFragments = 1,
+		/// <summary>The file could contain fragments, but doesn't.</summary>
 		CouldContainButDoesNotContainFragments = 2,
 	}
 
+	/// <summary>Enumerates the results of parsing additional fragments.</summary>
 	[Flags, NoTV, NoiOS, Mac (15, 0), NoMacCatalyst]
 	[Native]
 	public enum MEFormatReaderParseAdditionalFragmentsStatus : ulong {
+		/// <summary>The size of the media increased.</summary>
 		SizeIncreased = 1uL << 0,
+		/// <summary>A fragment was added.</summary>
 		FragmentAdded = 1uL << 1,
+		/// <summary>There are no more fragments.</summary>
 		FragmentsComplete = 1uL << 2,
 	}
 
@@ -440,11 +461,14 @@ namespace MediaExtension {
 		MEByteSource GetByteSource (string relatedFileName, [NullAllowed] out NSError error);
 	}
 
+	/// <summary>Enumerates the status of a decoded frame.</summary>
 	[Flags]
 	[NoTV, NoiOS, Mac (15, 0), NoMacCatalyst]
 	[Native]
 	public enum MEDecodeFrameStatus : ulong {
+		/// <summary>No status.</summary>
 		NoStatus = 0,
+		/// <summary>The frame was dropped.</summary>
 		FrameDropped = 1uL << 0,
 	}
 

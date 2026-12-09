@@ -23,7 +23,8 @@
     <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
     <!-- Ignore TargetFramework reference group related warnings, these are workload packs not functional NuGets. -->
     <!-- NU5105: The package version '#.#.#-alpha.##+hash' uses SemVer 2.0.0 or components of SemVer 1.0.0 that are not supported on legacy clients. Change the package version to a SemVer 1.0.0 string. If the version contains a release label it must start with a letter. This message can be ignored if the package is not intended for older clients. -->
-    <NoWarn>$(NoWarn);NU5105;NU5128;NU5131</NoWarn>
+    <!-- NU5123: The file path, name, or both are too long. The package might not work without long file path support. -->
+    <NoWarn>$(NoWarn);NU5105;NU5123;NU5128;NU5131</NoWarn>
     <!-- Properties to control ref, runtime, and tool pack creation managed by https://github.com/dotnet/arcade/blob/2b1931c05dd6ceb89120131a8b39eaa81735179a/src/Microsoft.DotNet.SharedFramework.Sdk/targets/sharedfx.targets -->
     <SharedFrameworkName>Microsoft.$(_PlatformName)</SharedFrameworkName>
     <SharedFrameworkFriendlyName>.NET $(BundledNETCoreAppTargetFrameworkVersion) - $(SharedFrameworkName)</SharedFrameworkFriendlyName>
@@ -158,14 +159,14 @@
         PublishingVersion="3" />
 
     <MSBuild
-        Targets="Restore"
         Projects="$(PkgMicrosoft_DotNet_Arcade_Sdk)\toolset\PublishBuildAssets.proj"
-        Properties="Configuration=$(Configuration);RepoRoot=$(_RepositoryPath);VersionPrefix=$(_PackageVersion)"
+        Properties="Configuration=$(Configuration);NuGetPackageRoot=$(NuGetPackageRoot);RepoRoot=$(_RepositoryPath);VersionPrefix=$(_PackageVersion)"
+        Targets="Restore"
     />
 
     <MSBuild
         Projects="$(PkgMicrosoft_DotNet_Arcade_Sdk)\toolset\PublishBuildAssets.proj"
-        Properties="Configuration=$(Configuration);RepoRoot=$(_RepositoryPath);VersionPrefix=$(_PackageVersion);ManifestsPath=$(ArtifactsLogDir)AssetManifest;MaestroApiEndpoint=https://maestro.dot.net"
+        Properties="Configuration=$(Configuration);RepoRoot=$(_RepositoryPath);VersionPrefix=$(_PackageVersion);ManifestsPath=$(ArtifactsLogDir)AssetManifest;MaestroApiEndpoint=https://maestro.dot.net;NuGetPackageRoot=$(NuGetPackageRoot)"
     />
   </Target>
 

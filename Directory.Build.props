@@ -4,6 +4,8 @@
 		<DisableTransitiveFrameworkReferenceDownloads>true</DisableTransitiveFrameworkReferenceDownloads>
 		<MSBuildStructuredLoggerPackageVersion>2.2.243</MSBuildStructuredLoggerPackageVersion>
 		<MicrosoftBuildPackageVersion>17.13.26</MicrosoftBuildPackageVersion>
+		<!-- The standalone Mac agent ships its own MSBuild runtime; VS tasks must support older hosts. -->
+		<MicrosoftBuildPackageVersion Condition="'$(MSBuildProjectName)' == 'Xamarin.Messaging.Build'">18.7.1</MicrosoftBuildPackageVersion>
 		<MicrosoftBuildFrameworkPackageVersion>$(MicrosoftBuildPackageVersion)</MicrosoftBuildFrameworkPackageVersion>
 		<MicrosoftBuildTasksCorePackageVersion>$(MicrosoftBuildPackageVersion)</MicrosoftBuildTasksCorePackageVersion>
 		<MicrosoftBuildUtilitiesCorePackageVersion>$(MicrosoftBuildPackageVersion)</MicrosoftBuildUtilitiesCorePackageVersion>
@@ -14,6 +16,8 @@
 		<SystemDrawingCommonPackageVersion>4.7.2</SystemDrawingCommonPackageVersion>
 		<!-- Fix transient dependency issue found by component governance 4.7.0 -> 4.7.1 brought by Microsoft.Build.Tasks.Core package -->
 		<SystemSecurityCryptographyXmlPackageVersion>8.0.5</SystemSecurityCryptographyXmlPackageVersion>
+		<!-- Use the serviced version of the Mac agent's MSBuild dependency. -->
+		<SystemSecurityCryptographyXmlPackageVersion Condition="'$(MSBuildProjectName)' == 'Xamarin.Messaging.Build'">10.0.15</SystemSecurityCryptographyXmlPackageVersion>
 
 		<ClangSharpPackageVersion>21.1.8.3</ClangSharpPackageVersion>
 		<ICSharpCodeNRefactoryPackageVersion>5.5.1</ICSharpCodeNRefactoryPackageVersion>

@@ -13,100 +13,73 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="M0001" xml:space="preserve">
-        <value>Spouštění nástroje {0} začalo s těmito argumenty: {1}
-        </value>
+        <value>Spuštění externího nástroje #{0}: {1} {2} bylo zahájeno.</value>
     </data>
   <data name="M0002" xml:space="preserve">
-        <value>Spouštění nástroje {0} se dokončilo (ukončovací kód = {1}).
-        </value>
-    </data>
-  <data name="E0003" xml:space="preserve">
-        <value>Při spouštění nástroje {0} došlo k chybě: {1}
-        </value>
+        <value>Spuštění externího nástroje #{0} v {1} a s ukončovacím kódem {2} bylo dokončeno.</value>
     </data>
   <data name="E0004" xml:space="preserve">
-        <value>Nepovedlo se podepsat kód {0}: {1}
-        </value>
+        <value>Nepovedlo se podepsat kód {0}: {1}</value>
     </data>
   <data name="E0005" xml:space="preserve">
-        <value>Nepovedlo se podepsat kód {0}.
-        </value>
+        <value>Nepovedlo se podepsat kód {0}.</value>
     </data>
   <data name="E0006" xml:space="preserve">
-        <value>  {0} se nepovedlo najít.
-        </value>
+        <value>  {0} nebyl nalezen.</value>
     </data>
   <data name="E0007" xml:space="preserve">
-        <value>Při načítání {0} došlo k chybě: neznámý formát image
-        </value>
+        <value>Při načítání {0} došlo k chybě: neznámý formát image.</value>
     </data>
   <data name="E0008" xml:space="preserve">
-        <value>Neplatné rozměry iTunesArtwork ({0} × {1}) pro {2}
-        </value>
+        <value>Neplatné rozměry iTunesArtwork ({0} × {1}) pro {2}.</value>
     </data>
   <data name="E0009" xml:space="preserve">
-        <value>Pro {2} se zjistilo několik souborů iTunesArtwork se stejnými rozměry ({0} × {1}).
-        </value>
+        <value>Pro {0} se zjistilo několik souborů iTunesArtwork se stejnými rozměry ({1} × {2}).</value>
     </data>
   <data name="E0010" xml:space="preserve">
-        <value>Chyba při načítání {0}: {1}
-        </value>
+        <value>Chyba při načítání {0}: {1}</value>
     </data>
   <data name="E0011" xml:space="preserve">
-        <value>Nepovedlo se parsovat hodnotu MinimumOSVersion {0}.
-        </value>
+        <value>Nepovedlo se parsovat hodnotu MinimumOSVersion {0}.</value>
     </data>
   <data name="E0012" xml:space="preserve">
-        <value>Nepodařilo se parsovat TargetArchitectures {0}.
-        </value>
+        <value>Nepodařilo se parsovat TargetArchitectures {0}.</value>
     </data>
   <data name="E0013" xml:space="preserve">
-        <value>Sada SDK {0} pro {1} není nainstalovaná.
-        </value>
+        <value>Sada SDK {0} pro {1} není nainstalovaná.</value>
     </data>
   <data name="E0014" xml:space="preserve">
-        <value>Název spustitelného souboru (CFBundleExecutable) ({0}) nemůže končit na .app, protože iOSu se nemusí podařit aplikaci spustit.
-        </value>
+        <value>Název spustitelného souboru (CFBundleExecutable) ({0}) nemůže končit na .app, protože iOSu se nemusí podařit aplikaci spustit.</value>
     </data>
   <data name="W0016" xml:space="preserve">
-        <value>Sada watchOS 4.3 SDK se dá imitovat jen při vytváření pro watchOS.
-        </value>
+        <value>Sada watchOS 4.3 SDK se dá imitovat jen při vytváření pro watchOS.</value>
     </data>
   <data name="M0017" xml:space="preserve">
-        <value>Všechna načtení protokolu HTTP jsou už povolená.
-        </value>
+        <value>Všechna načtení protokolu HTTP jsou už povolená.</value>
     </data>
   <data name="M0018" xml:space="preserve">
-        <value>Povolila se libovolná načtení protokolu HTTP, aby se podporovalo ladění.
-        </value>
+        <value>Povolila se libovolná načtení protokolu HTTP, aby se podporovalo ladění.</value>
     </data>
   <data name="W0019" xml:space="preserve">
-        <value>Nenastavily se podporované orientace iPhonu.
-        </value>
+        <value>Nenastavily se podporované orientace iPhonu.</value>
     </data>
   <data name="W0020" xml:space="preserve">
-        <value>Podporované orientace iPhonu nejsou odpovídající dvojice.
-        </value>
+        <value>Podporované orientace iPhonu nejsou odpovídající dvojice.</value>
     </data>
   <data name="W0021" xml:space="preserve">
-        <value>Nenastavily se podporované orientace iPadu.
-        </value>
+        <value>Nenastavily se podporované orientace iPadu.</value>
     </data>
   <data name="W0022" xml:space="preserve">
-        <value>Podporované orientace iPadu nejsou odpovídající dvojice.
-        </value>
+        <value>Podporované orientace iPadu nejsou odpovídající dvojice.</value>
     </data>
   <data name="E0023" xml:space="preserve">
-        <value>Není možné mít více než 1 soubor iTunesMetadata.plist.
-        </value>
+        <value>Není možné mít více než 1 soubor iTunesMetadata.plist.</value>
     </data>
   <data name="E0024" xml:space="preserve">
-        <value>Při načítání souboru plist nastavení {0}/Settings.bundle/Root.plist došlo k chybě: {1}
-        </value>
+        <value>Při načítání souboru plist nastavení {0}/Settings.bundle/Root.plist došlo k chybě: {1}.</value>
     </data>
   <data name="E0025" xml:space="preserve">
-        <value>Nepovedlo se parsovat verzi sady SDK {0}.
-        </value>
+        <value>Nepovedlo se parsovat verzi sady SDK {0}.</value>
     </data>
   <!-- E0026: not used anymore -->
   <!-- E0027: not used anymore -->
@@ -114,10 +87,7 @@
   <!-- E0029: not used anymore -->
   <!-- E0030: not used anymore -->
   <!-- E0031: not used anymore -->
-  <data name="E0032" xml:space="preserve">
-        <value>Nepovedlo se najít adresář bin sady SDK.
-        </value>
-    </data>
+  <!-- E0032: not used anymore -->
   <!-- E0033: not used anymore -->
   <!-- E0034: not used anymore -->
   <!-- E0035: not used anymore -->
@@ -130,564 +100,443 @@
   <!-- E0042: not used anymore -->
   <!-- E0043: not used anymore -->
   <data name="E0044" xml:space="preserve">
-        <value>Na cestě {0} se nepovedlo najít platnou sadu prostředků aplikace Xcode. Aktualizujte prosím v předvolbách sady Visual Studio {1} umístění sady Apple SDK.
-        </value>
+        <value>V {0} se nepovedlo najít platnou sadu prostředků aplikace Xcode. Aktualizujte prosím v předvolbách sady Visual Studio umístění sady Apple SDK {1}.</value>
         <comment>The following are literal names and should not be translated: Xcode, Apple SDK, Visual Studio
 {0} - The selected Xcode / Apple SDK directory.</comment>
     </data>
   <data name="E0044v2" xml:space="preserve">
-        <value>Could not find a valid Xcode app bundle at '{0}'. Please verify that 'xcode-select -p' points to your Xcode installation. For more information see https://aka.ms/macios-missing-xcode.
-        </value>
+        <value>V {0} se nepovedlo najít platnou sadu prostředků aplikace Xcode. Ověřte prosím, že xcode-select -p odkazuje na vaši instalaci Xcode. Další informace najdete na https://aka.ms/macios-missing-xcode.</value>
         <comment>The following are literal names and should not be translated: Xcode</comment>
     </data>
   <data name="E0045" xml:space="preserve">
-        <value>Nepovedlo se najít platnou a použitelnou cestu vývojáře v Xcode.
-        </value>
+        <value>Nepovedlo se najít platnou a použitelnou cestu vývojáře v Xcode.</value>
     </data>
   <data name="E0046" xml:space="preserve">
-        <value>Nepovedlo se najít {0}.
-        </value>
+        <value>Nepovedlo se najít {0}.</value>
     </data>
   <data name="M0047" xml:space="preserve">
-        <value>Hledá se {0} v {1}.
-        </value>
+        <value>Hledá se {0} v {1}.</value>
     </data>
   <data name="E0048" xml:space="preserve">
-        <value>Neznámá platforma sady SDK: {0}
-        </value>
+        <value>Neznámá platforma sady SDK: {0}</value>
     </data>
   <data name="E0049" xml:space="preserve">
-        <value>Nepovedlo se najít zřizovací profil s názvem nebo UUID {0}.
-        </value>
+        <value>Nepovedlo se najít zřizovací profil s názvem nebo UUID {0}.</value>
     </data>
   <data name="E0050" xml:space="preserve">
-        <value>Neznámé možnosti hledání: {0}
-        </value>
+        <value>Neznámé možnosti hledání: {0}</value>
     </data>
   <data name="W0051" xml:space="preserve">
-        <value>Neznámý typ nativního odkazu pro {0}
-        </value>
+        <value>Neznámý typ nativního odkazu pro {0}.</value>
     </data>
   <data name="W0052" xml:space="preserve">
-        <value>Dynamické nativní odkazy se nepodporují: {0}
-        </value>
+        <value>Dynamické nativní odkazy se nepodporují: {0}</value>
     </data>
   <data name="E0053" xml:space="preserve">
-        <value>Target architecture ARMv6 is no longer supported. Please select a supported architecture.
-        </value>
+        <value>Cílová architektura ARMv6 se už nepodporuje. Vyberte prosím podporovanou architekturu.</value>
     </data>
   <data name="W0054" xml:space="preserve">
-        <value>Nepovedlo se vytvořit soubor odpovědi {0}: {1}
-        </value>
+        <value>Nepovedlo se vytvořit soubor odpovědi {0}: {1}</value>
     </data>
   <data name="E0055" xml:space="preserve">
-        <value>Nepovedlo se načíst soubor Info.plist: {0}
-        </value>
+        <value>Nepovedlo se načíst soubor Info.plist: {0}</value>
     </data>
   <data name="E0057" xml:space="preserve">
-        <value>Neplatné architektury: {0}
-        </value>
+        <value>Neplatné architektury: {0}.</value>
     </data>
   <data name="E0058" xml:space="preserve">
-        <value>Nepovedlo se parsovat informace o cílovém zařízení.
-        </value>
+        <value>Nepovedlo se parsovat informace o cílovém zařízení.</value>
     </data>
   <data name="E0059" xml:space="preserve">
-        <value>Nenašlo se žádné cílové zařízení.
-        </value>
+        <value>Nenašlo se žádné cílové zařízení.</value>
     </data>
   <data name="E0060" xml:space="preserve">
-        <value>Nenašly se žádné informace o architektuře zařízení.
-        </value>
+        <value>Nenašly se žádné informace o architektuře zařízení.</value>
     </data>
   <data name="E0061" xml:space="preserve">
-        <value>Neplatná cílová architektura: {0}
-        </value>
+        <value>Neplatná cílová architektura: {0}</value>
     </data>
   <data name="E0062" xml:space="preserve">
-        <value>Nenašly se žádné informace o operačním systému zařízení.
-        </value>
+        <value>Nenašly se žádné informace o operačním systému zařízení.</value>
     </data>
   <data name="E0063" xml:space="preserve">
-        <value>Nenašly se žádné informace o modelu zařízení.
-        </value>
+        <value>Nenašly se žádné informace o modelu zařízení.</value>
     </data>
   <data name="E0064" xml:space="preserve">
-        <value>Nenašly se žádné informace o verzi iOSu.
-        </value>
+        <value>Nenašly se žádné informace o verzi iOSu.</value>
     </data>
   <data name="E0065" xml:space="preserve">
-        <value>Soubor pravidel prostředků {0} se nenašel.
-        </value>
+        <value>Soubor pravidel prostředků {0} se nenašel.</value>
     </data>
   <data name="E0066" xml:space="preserve">
-        <value>Nepovedlo se parsovat SdkVersion {0}.
-        </value>
+        <value>Nepovedlo se parsovat SdkVersion {0}.</value>
     </data>
   <data name="E0067" xml:space="preserve">
         <value>Xcode 10 nepodporuje aplikace watchOS 1. Buď upgradujte na aplikace watchOS 2, nebo použijte starší verzi Xcode.</value>
     </data>
   <data name="E0068" xml:space="preserve">
-        <value>Aby bylo možné vytvářet aplikace WatchKitu, vyžaduje se instalace Xcode &gt;= 6.2.
-        </value>
+        <value>Aby bylo možné vytvářet aplikace WatchKitu, vyžaduje se instalace Xcode &gt;= 6.2.</value>
     </data>
   <data name="E0069" xml:space="preserve">
-        <value>iOS {0} nepodporuje WatchKit.
-        </value>
+        <value>iOS {0} nepodporuje WatchKit.</value>
     </data>
   <data name="E0070" xml:space="preserve">
-        <value>V sadě prostředků aplikace Xcode se nepovedlo najít spouštěč WatchKitu.
-        </value>
+        <value>V sadě prostředků aplikace Xcode se nepovedlo najít spouštěč WatchKitu.</value>
     </data>
   <data name="W0071" xml:space="preserve">
-        <value>Rozšíření aplikace {0} má hodnotu CFBundleShortVersionString ({1}), která neodpovídá hodnotě CFBundleShortVersionString ({2}) hlavní sady prostředků aplikace.
-        </value>
+        <value>Rozšíření aplikace {0} má hodnotu CFBundleShortVersionString ({1}), která neodpovídá hodnotě CFBundleShortVersionString ({2}) hlavní sady prostředků aplikace.</value>
     </data>
   <data name="W0072" xml:space="preserve">
-        <value>Rozšíření aplikace {0} neurčuje CFBundleVersion.
-        </value>
+        <value>Rozšíření aplikace {0} neurčuje CFBundleVersion.</value>
     </data>
   <data name="W0073" xml:space="preserve">
-        <value>Rozšíření aplikace {0} má hodnotu CFBundleVersion ({1}), která neodpovídá hodnotě CFBundleVersion ({2}) hlavní sady prostředků aplikace.
-        </value>
+        <value>Rozšíření aplikace {0} má hodnotu CFBundleVersion ({1}), která neodpovídá hodnotě CFBundleVersion ({2}) hlavní sady prostředků aplikace.</value>
     </data>
   <data name="W0074" xml:space="preserve">
-        <value>Rozšíření aplikace {0} má nerozpoznanou hodnotu NSExtensionPointIdentifier ({1}).
-        </value>
+        <value>Rozšíření aplikace {0} má nerozpoznanou hodnotu NSExtensionPointIdentifier ({1}).</value>
     </data>
   <data name="W0075" xml:space="preserve">
-        <value>Aplikace Watch {0} neurčuje CFBundleShortVersionString.
-        </value>
+        <value>Aplikace Watch {0} neurčuje CFBundleShortVersionString.</value>
     </data>
   <data name="W0076" xml:space="preserve">
-        <value>Aplikace Watch {0} má hodnotu CFBundleShortVersionString ({1}), která neodpovídá hodnotě CFBundleShortVersionString ({2}) hlavní sady prostředků aplikace.
-        </value>
+        <value>Aplikace Watch {0} má hodnotu CFBundleShortVersionString ({1}), která neodpovídá hodnotě CFBundleShortVersionString ({2}) hlavní sady prostředků aplikace.</value>
     </data>
   <data name="W0077" xml:space="preserve">
-        <value>Aplikace Watch {0} neurčuje CFBundleVersion.
-        </value>
+        <value>Aplikace Watch {0} neurčuje CFBundleVersion.</value>
     </data>
   <data name="W0078" xml:space="preserve">
-        <value>Aplikace Watch {0} má hodnotu CFBundleVersion ({1}), která neodpovídá hodnotě CFBundleVersion ({2}) hlavní sady prostředků aplikace.
-        </value>
+        <value>Aplikace Watch {0} má hodnotu CFBundleVersion ({1}), která neodpovídá hodnotě CFBundleVersion ({2}) hlavní sady prostředků aplikace.</value>
     </data>
   <data name="W0079" xml:space="preserve">
-        <value>Rozšíření Watch {0} neurčuje CFBundleShortVersionString.
-        </value>
+        <value>Rozšíření Watch {0} neurčuje CFBundleShortVersionString.</value>
     </data>
   <data name="W0080" xml:space="preserve">
-        <value>Rozšíření Watch {0} má hodnotu CFBundleShortVersionString ({1}), která neodpovídá hodnotě CFBundleShortVersionString ({2}) hlavní sady prostředků aplikace.
-        </value>
+        <value>Rozšíření Watch {0} má hodnotu CFBundleShortVersionString ({1}), která neodpovídá hodnotě CFBundleShortVersionString ({2}) hlavní sady prostředků aplikace.</value>
     </data>
   <data name="W0081" xml:space="preserve">
-        <value>Rozšíření Watch {0} neurčuje CFBundleVersion.
-        </value>
+        <value>Rozšíření Watch {0} neurčuje CFBundleVersion.</value>
     </data>
   <data name="W0082" xml:space="preserve">
-        <value>Rozšíření Watch {0} má hodnotu CFBundleVersion ({1}), která neodpovídá hodnotě CFBundleVersion ({2}) hlavní sady prostředků aplikace.
-        </value>
+        <value>Rozšíření Watch {0} má hodnotu CFBundleVersion ({1}), která neodpovídá hodnotě CFBundleVersion ({2}) hlavní sady prostředků aplikace.</value>
     </data>
   <!-- E0083: not used anymore -->
   <data name="E0084" xml:space="preserve">
-        <value>Nepovedlo se najít sadu {0} SDK {1} na cestě {}.
-        </value>
+        <value>Nepovedlo se najít sadu {0} SDK {1} na cestě {}.</value>
     </data>
-  <data name="E0085" xml:space="preserve">
-        <value>Nepovedlo se najít cestu usr sady {0} SDK {1} na cestě {2}.
-        </value>
-        <comment>The provided SDK path is missing a 'usr' directory. The following are literal names and should not be translated: SDK, usr
-{0} - The platform name, such as 'iOS'.
-{1} - The version number of the SDK.
-{2} - The file path of the SDK.</comment>
-    </data>
+  <!-- E0085: not used anymore -->
   <data name="E0086" xml:space="preserve">
-        <value>Nepovedlo se najít platnou cestu vývojáře v Xcode.
-        </value>
+        <value>Nepovedlo se najít platnou cestu vývojáře v Xcode.</value>
     </data>
   <!-- E0087: not used anymore -->
   <!-- E0088: not used anymore -->
   <data name="E0089" xml:space="preserve">
-        <value>Nerozpoznaná platforma: {0}
-        </value>
+        <value>Nerozpoznaná platforma: {0}</value>
     </data>
   <data name="W0090" xml:space="preserve">
-        <value>Prostředek se nenachází v katalogu prostředků: {0}
-        </value>
+        <value>Prostředek se nenachází v katalogu prostředků: {0}</value>
     </data>
   <data name="E0091" xml:space="preserve">
-        <value>Nepovedlo se najít soubor: {0}
-        </value>
+        <value>Soubor nebyl nalezen: {0}</value>
     </data>
   <data name="E0092" xml:space="preserve">
-        <value>Neplatný formát JSON {0}
-        </value>
+        <value>Neplatný JSON: {0}</value>
     </data>
   <data name="E0093" xml:space="preserve">
-        <value>Částečný soubor Info.plist se nevygeneroval: {0}
-        </value>
+        <value>Částečný soubor Info.plist se nevygeneroval: {0}</value>
     </data>
   <data name="E0094" xml:space="preserve">
-        <value>Nepovedlo se načíst soubor protokolu {1} nástroje {0}: {2}
-        </value>
+        <value>Nepovedlo se načíst soubor protokolu {0} nástroje {1}: {2}</value>
         <comment>A general failure message if a log file wasn't able to be loaded.
 {0} - The command-line tool that generated the log.
 {1} - The file path to the log.
 {2} - Further detail about the failure.</comment>
     </data>
   <data name="W0095" xml:space="preserve">
-        <value>Nepovedlo se parsovat výstup altool: {0}
-            Výstup: {1}
-        </value>
+        <value>Nepovedlo se parsovat výstup altool: {0}.
+            Výstup: {1}</value>
     </data>
   <!-- E0096: not used anymore -->
   <data name="E0097" xml:space="preserve">
-        <value>Nezadal se žádný soubor definice rozhraní API.
-        </value>
+        <value>Nezadal se žádný soubor definice rozhraní API.</value>
     </data>
   <data name="E0098" xml:space="preserve">
-        <value>Nástroj {0} nebyl úspěšný.
-        </value>
+        <value>Akce {0} se nezdařila.</value>
         <comment>A general error message that a command-line tool failed.
 {0} - The file path to the command-line tool.</comment>
     </data>
   <data name="E0099" xml:space="preserve">
-        <value>  Na disku se nenašel prostředek sady {0} (měl by se nacházet v {1}).
-        </value>
+        <value>  Na disku se nenašel prostředek sady {0} (měl by se nacházet v {1}).</value>
     </data>
   <data name="E0100" xml:space="preserve">
-        <value>Cesta {0} by vedla na soubor mimo sadu prostředků aplikace a nedá se použít.
-        </value>
+        <value>Cesta {0} by vedla na soubor mimo sadu prostředků aplikace a nedá se použít.</value>
     </data>
   <data name="E0101" xml:space="preserve">
-        <value>Soubory Info.plist by měly mít akci sestavení None.
-        </value>
+        <value>Soubory Info.plist by měly mít akci sestavení None.</value>
     </data>
   <data name="E0102" xml:space="preserve">
-        <value>Název {0} je rezervovaný a nedá se použít.
-        </value>
+        <value>Název {0} je rezervovaný a nedá se použít.</value>
     </data>
   <data name="W0103" xml:space="preserve">
-        <value>V adresáři Frameworks se našel adresář, který není architektura: {0}
-        </value>
+        <value>V adresáři Frameworks se našel adresář, který není architektura: {0}</value>
     </data>
   <data name="W0104" xml:space="preserve">
-        <value>Architektura {0} neobsahuje binární soubor s názvem {1}.
-        </value>
+        <value>Architektura {0} neobsahuje binární soubor s názvem {1}.</value>
     </data>
   <data name="M0105" xml:space="preserve">
-        <value>Nenašel se žádný adresář Frameworks.
-        </value>
+        <value>Nenašel se žádný adresář Frameworks.</value>
     </data>
   <data name="W0106" xml:space="preserve">
-        <value>Nepovedlo se určit hodnotu pro klíč manifestu {0}.
-        </value>
+        <value>Nepovedlo se určit hodnotu pro klíč manifestu {0}.</value>
     </data>
   <data name="E0107" xml:space="preserve">
-        <value>Při načítání částečného souboru šablony Info.plist {0} došlo k chybě: {1}
-        </value>
+        <value>Při načítání částečného souboru šablony Info.plist {0} došlo k chybě: {1}</value>
     </data>
   <data name="W0108b" xml:space="preserve">
-        <value>Cannot expand $(TeamIdentifierPrefix) in Entitlements.plist without a provisioning profile for key '{0}' with value '{1}'.</value>
+        <value>Nejde rozbalit $(TeamIdentifierPrefix) v Entitlements.plist bez zřizovacího profilu pro klíč {0} s hodnotou {1}.</value>
     </data>
   <data name="W0109b" xml:space="preserve">
-        <value>Cannot expand $(AppIdentifierPrefix) in Entitlements.plist without a provisioning profile for key '{0}' with value '{1}'.</value>
-    </data>
-  <data name="W0110" xml:space="preserve">
-        <value>Nároky iCloudu, třeba {0}, vyžadují zřizovací profil.
-        </value>
-    </data>
-  <data name="W0111" xml:space="preserve">
-        <value>Zřizovací profil nepodporuje nárok iCloudu {0}.
-        </value>
+        <value>Nejde rozbalit $(AppIdentifierPrefix) v Entitlements.plist bez zřizovacího profilu pro klíč {0} s hodnotou {1}.</value>
     </data>
   <data name="E0112" xml:space="preserve">
-        <value>Šablona Entitlements.plist {0} se nenašla.
-        </value>
+        <value>Šablona Entitlements.plist {0} se nenašla.</value>
     </data>
   <data name="E0113" xml:space="preserve">
-        <value>Při načítání šablony Entitlements.plist {0} došlo k chybě: {1}
-        </value>
+        <value>Při načítání šablony Entitlements.plist {0} došlo k chybě: {1}</value>
     </data>
   <data name="E0114" xml:space="preserve">
-        <value>Při zápisu do souboru xcent {0} došlo k chybě: {1}
-        </value>
+        <value>Při zápisu do souboru xcent {0} došlo k chybě: {1}</value>
     </data>
   <data name="E0115" xml:space="preserve">
-        <value>Při zápisu do souboru archived-expanded-entitlements.xcent došlo k chybě: {0}
-        </value>
-    </data>
-  <data name="M0116" xml:space="preserve">
-        <value>Spouštění nástroje {0} se dokončilo.
-        </value>
+        <value>Při zápisu do souboru archived-expanded-entitlements.xcent došlo k chybě: {0}</value>
     </data>
   <data name="E0117" xml:space="preserve">
-        <value>{0} skončilo s kódem {1}.
-        </value>
+        <value>Program {0} se ukončil s kódem {1}.</value>
     </data>
   <data name="E0118" xml:space="preserve">
-        <value>Program {0} se ukončil s kódem {1}:
+        <value>Proces {0} se ukončil s kódem {1}:
 {2}</value>
     </data>
   <data name="M0119" xml:space="preserve">
-        <value>Přeskakuje se {0}, protože výstupní soubor {1} je novější.
-        </value>
+        <value>Přeskakuje se {0}, protože výstupní soubor {1} je novější.</value>
         <comment>Skipping a build operation, since the destination file is newer than the source file.
 {0} - The destination file.
 {1} - The source file.</comment>
     </data>
   <data name="E0120" xml:space="preserve">
-        <value>Chyba při ukládání {0}: {1}
-        </value>
+        <value>Chyba při ukládání {0}: {1}</value>
     </data>
   <data name="M0121" xml:space="preserve">
-        <value>Vytváří se balíček prostředků vazby: {0}
-        </value>
+        <value>Vytváří se balíček prostředků vazby: {0}</value>
     </data>
   <data name="E0122" xml:space="preserve">
-        <value>Chyba při načítání {0}
-        </value>
+        <value>Chyba při načítání {0}</value>
     </data>
   <data name="E0123" xml:space="preserve">
-        <value>Vytvoření balíčku neproběhlo úspěšně. Další argumenty se nedají parsovat.
-        </value>
+        <value>Vytvoření balíčku se nezdařilo. Další argumenty se nedají analyzovat.</value>
     </data>
   <data name="E0124" xml:space="preserve">
-        <value>Identita {0} neodpovídá žádné platné dvojici certifikátu a privátního klíče ve výchozí klíčence.
-        </value>
+        <value>Identita „{0}“ neodpovídá žádné platné dvojici certifikátu a privátního klíče ve výchozí klíčence.</value>
         <comment>A failure to sign the iOS application, due to a missing certificate/private key. Xcode has an identical error message, see: https://developer.apple.com/library/archive/technotes/tn2250/_index.html#//apple_ref/doc/uid/DTS40009933-CH1-TNTAG40-WHAT_DOES__VALID_SIGNING_IDENTITY_NOT_FOUND__MEAN_AND_HOW_DO_I_RESOLVE_IT_
 {0} - The name of the identity, such as 'iPhone Developer'.</comment>
     </data>
   <data name="M0125" xml:space="preserve">
-        <value>Zjistila se podpisová identita:
-        </value>
+        <value>Zjištěná podpisová identita:</value>
     </data>
   <data name="M0126" xml:space="preserve">
-        <value>Certifikát {0} neodpovídá žádné předponě {1}.
-        </value>
+        <value>Certifikát {0} neodpovídá žádné předponě {1}.</value>
     </data>
   <data name="M0127" xml:space="preserve">
-        <value>Platnost certifikátu {0} vypršela ({1}).
-        </value>
+        <value>Platnost certifikátu {0} vypršela ({1}).</value>
     </data>
   <data name="E0128" xml:space="preserve">
-        <value>V klíčence se nenašly žádné platné klíče pro podepisování kódu {0}. Je nutné požádat o certifikát pro podepisování kódu na adrese https://developer.apple.com.
-        </value>
+        <value>V klíčence se nenašly žádné platné klíče pro podepisování kódu {0}. Je nutné požádat o certifikát pro podepisování kódu na adrese https://developer.apple.com.</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.</comment>
     </data>
   <data name="M0129" xml:space="preserve">
-        <value>Certifikát {0} neodpovídá {1}.
-        </value>
+        <value>Certifikát {0} neodpovídá {1}.</value>
     </data>
   <data name="E0130" xml:space="preserve">
-        <value>V klíčence se nenašel klíč pro podepisování kódu {1} pro {0}.
-        </value>
+        <value>V klíčence se nenašel klíč pro podepisování kódu {0} pro {1}.</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.
 {1} - The name of the code signing key, such as 'Apple Development'.</comment>
     </data>
   <data name="E0131" xml:space="preserve">
-        <value>V {1} se nepovedlo najít žádný dostupný zřizovací profil pro {0}.
-        </value>
+        <value>V {0} se nepovedlo najít žádný dostupný zřizovací profil pro {1}.</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The app bundle name, such as 'YouriOSApp.app'
 {1} - The platform name, such as 'iOS'.</comment>
     </data>
   <data name="M0132" xml:space="preserve">
-        <value>{0} neodpovídá {1}.
-        </value>
+        <value>Certifikát {0} ({1}), který povolil zřizovací profil {2}, neodpovídá certifikátu {3} ({4}).</value>
     </data>
   <data name="E0133" xml:space="preserve">
-        <value>Žádný nainstalovaný zřizovací profil neodpovídá nainstalovaným podpisovým identitám {1} pro {0}.
-        </value>
+        <value>Žádný nainstalovaný zřizovací profil neodpovídá nainstalovaným podpisovým identitám {0} pro {1}.</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.
 {1} - The app bundle name, such as 'YouriOSApp.app'</comment>
     </data>
   <data name="M0134" xml:space="preserve">
-        <value>Hledají se odpovídající zřizovací profily s kompatibilním AppID a zachovávají se jen ty s nejdelším odpovídajícím ID (zástupné znaky).
-        </value>
+        <value>Hledají se odpovídající zřizovací profily s kompatibilním AppID a zachovávají se jen ty s nejdelším odpovídajícím ID (zástupné znaky).</value>
     </data>
   <data name="M0135" xml:space="preserve">
-        <value>AppID: {0} se vyloučilo, protože jsme našli lepší shodu: {1}
-        </value>
+        <value>Profil {0} s AppId {0} byl vyloučen, protože jsme našli lepší shodu: {2} (s AppId {3}).</value>
     </data>
   <data name="M0136" xml:space="preserve">
-        <value>AppID: {0} se vyloučilo, protože jsme už našli lepší shody: {1}
-        </value>
+        <value>AppID: {0} se vyloučilo, protože jsme už našli lepší shody: {1}.</value>
     </data>
   <data name="W0137" xml:space="preserve">
-        <value>Identifikátoru sady prostředků neodpovídají žádné zřizovací profily.
-        </value>
+        <value>Identifikátoru sady prostředků neodpovídají žádné zřizovací profily.</value>
     </data>
   <data name="M0138" xml:space="preserve">
-        <value>Identifikátoru sady prostředků odpovídá více zřizovacích profilů. Použije se první shoda.
-        </value>
+        <value>Identifikátoru sady prostředků odpovídá víc zřizovacích profilů; použije se první odpovídající.</value>
     </data>
   <data name="E0139" xml:space="preserve">
-        <value>{0} nedefinuje CFBundleIdentifier.
-        </value>
+        <value>{0} nedefinuje CFBundleIdentifier.</value>
     </data>
   <data name="E0140" xml:space="preserve">
-        <value>Zadaný zřizovací profil {1} pro {0} se nenašel.
-        </value>
+        <value>Zadaný {0} zřizovací profil {1} se nenašel.</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.
 {1} - The provisioning profile ID. A string such as: 'f35b0040-2be5-4b1c-a1d6-59ae85047fad'</comment>
     </data>
   <data name="E0141" xml:space="preserve">
-        <value>Identifikátor sady prostředků projektu {0} neodpovídá zadanému zřizovacímu profilu {1}.
-        </value>
+        <value>Identifikátor sady prostředků projektu {0} neodpovídá zadanému zřizovacímu profilu {1}.</value>
     </data>
   <data name="M0142" xml:space="preserve">
-        <value>S {0} se shoduje několik podpisových identit. Použije se první shoda.
-        </value>
+        <value>S {0} se shoduje několik podpisových identit. Použije se první shoda.</value>
     </data>
   <data name="M0143" xml:space="preserve">
-        <value>Našlo se několik podpisových identit. Použije se ta první.
-        </value>
+        <value>Našlo se několik podpisových identit. Použije se ta první.</value>
     </data>
   <data name="E0144" xml:space="preserve">
-        <value>Zadaný zřizovací profil {0} {1} se nenašel.
-        </value>
+        <value>Zadaný {0} zřizovací profil {1} se nenašel.</value>
     </data>
   <data name="E0145" xml:space="preserve">
-        <value>Zadanému zřizovacímu profilu {1} neodpovídají žádné podpisové identity {0}.
-        </value>
+        <value>Zadanému zřizovacímu profilu {0} neodpovídají žádné podpisové identity {1}.</value>
     </data>
   <data name="E0146" xml:space="preserve">
-        <value>Identifikátor sady prostředků {0} neodpovídá žádnému nainstalovanému zřizovacímu profilu pro vybranou identitu podepisování {0}.
-        </value>
+        <value>Identifikátor sady prostředků '{0}' neodpovídá žádnému nainstalovanému zřizovacímu profilu pro vybranou identitu podepisování '{0}'.</value>
     </data>
   <data name="E0147" xml:space="preserve">
-        <value>Identifikátor sady prostředků {0} neodpovídá žádnému nainstalovanému zřizovacímu profilu pro vybranou identitu podepisování {0}.
-        </value>
+        <value>Identifikátor sady prostředků '{0}' neodpovídá žádnému nainstalovanému zřizovacímu profilu pro vybranou identitu podepisování '{0}'.</value>
     </data>
   <data name="E0148" xml:space="preserve">
-        <value>Identifikátor sady prostředků {0} neodpovídá žádnému nainstalovanému zřizovacímu profilu.
-        </value>
+        <value>Identifikátor sady prostředků '{0}' neodpovídá žádnému nainstalovanému zřizovacímu profilu.</value>
     </data>
   <data name="M0149" xml:space="preserve">
-        <value>  Soubor {0} se našel v {1}.
-        </value>
+        <value>  {0} nalezeno v: {1}</value>
         <comment>A file was found at a location.
 {0} - The '%(LogicalName)' of the file, or a relative path.
 {1} - The location the file was found.</comment>
     </data>
   <data name="M0149b" xml:space="preserve">
-        <value>Discarded '{0}' with logical name '{1}' because the logical name does not match '{2}'</value>
+        <value>Byl zahozen {0} s logickým názvem {1}, protože logický název neodpovídá {2}.</value>
         <comment>{0} - A path to a file.</comment>
     </data>
   <data name="E0150" xml:space="preserve">
-        <value>  Cesta AssemblyPath nemůže být null ani prázdná.
-        </value>
+        <value>  Cesta AssemblyPath nemůže být null ani prázdná.</value>
     </data>
   <data name="M0151" xml:space="preserve">
-        <value>Vygenerovaný název sady: {0}
-        </value>
+        <value>Vygenerovaný název sady: {0}</value>
     </data>
   <data name="E0152" xml:space="preserve">
-        <value>Nezadala se žádná vlastnost.
-        </value>
+        <value>Nebyla zadána žádná vlastnost.</value>
     </data>
   <data name="E0153" xml:space="preserve">
-        <value>Slovník v {0} neobsahoval klíč: {1}
-        </value>
+        <value>Slovník v {0} neobsahoval klíč: {1}</value>
     </data>
   <data name="E0154" xml:space="preserve">
-        <value>Nepovedlo se parsovat index pole: {0}
-        </value>
+        <value>Nepovedlo se parsovat index pole: {0}</value>
     </data>
   <data name="E0155" xml:space="preserve">
-        <value>Index pole je pro položku {0} mimo rozsah.
-        </value>
+        <value>Index pole je pro položku {0} mimo rozsah.</value>
     </data>
   <data name="E0156" xml:space="preserve">
-        <value>Hodnoty {0} nepodporují podřízené vlastnosti.
-        </value>
+        <value>Hodnoty {0} nepodporují podřízené vlastnosti.</value>
         <comment>The type of value in a '.plist' file (see: https://en.wikipedia.org/wiki/Property_list), such as a number or string cannot contain child values.
 {0} - The value type, such as 'NSString'.</comment>
     </data>
   <data name="E0157" xml:space="preserve">
-        <value>Získávání hodnot {0} se nepodporuje.
-        </value>
+        <value>Získávání hodnot {0} se nepodporuje.</value>
     </data>
   <data name="E0158" xml:space="preserve">
-        <value>Soubor {0} neexistuje.
-        </value>
+        <value>Soubor {0} neexistuje.</value>
     </data>
   <data name="E0159" xml:space="preserve">
-        <value>Soubor {0} je v konfliktu s {1}.
-        </value>
+        <value>Soubor {0} je v konfliktu s {1}.</value>
     </data>
   <data name="E0160" xml:space="preserve">
-        <value>Aplikace a rozšíření pro hodinky Watch vyžadují Xcode 6.2 nebo novější. Aktuální verze Xcode je {0}.
-        </value>
+        <value>Aplikace a rozšíření pro hodinky Watch vyžadují Xcode 6.2 nebo novější. Aktuální verze Xcode je {0}.</value>
     </data>
   <data name="E0161" xml:space="preserve">
-        <value>Položky musí mít vypočítané logické názvy.
-        </value>
+        <value>Položky musí mít vypočítané logické názvy.</value>
     </data>
   <data name="M0162" xml:space="preserve">
-        <value>Přeskočila se duplicitní položka: {0}
-        </value>
+        <value>Přeskočila se duplicitní položka: {0}</value>
     </data>
   <data name="M0163" xml:space="preserve">
-        <value>Soubor neexistuje, vytvoří se: {0}
-        </value>
+        <value>Soubor neexistuje, vytvoří se: {0}</value>
     </data>
   <data name="M0164" xml:space="preserve">
-        <value>Vytváří se adresář {0}.
-        </value>
+        <value>Vytváří se adresář {0}.</value>
     </data>
   <data name="M0165" xml:space="preserve">
-        <value>Kopíruje se soubor z {0} do {1}.
-        </value>
+        <value>Kopíruje se soubor z {0} do {1}.</value>
     </data>
   <data name="E0166" xml:space="preserve">
-        <value>Musíte zadat buď DestinationFolder, nebo DestinationFiles, ale ne obojí.
-        </value>
+        <value>Musíte zadat buď DestinationFolder, nebo DestinationFiles, ale ne obojí.</value>
     </data>
   <data name="E0167" xml:space="preserve">
-        <value>Počet DestinationFiles musí odpovídat počtu SourceFiles.
-        </value>
+        <value>Počet DestinationFiles musí odpovídat počtu SourceFiles.</value>
     </data>
   <data name="M0168" xml:space="preserve">
-        <value>  Přeskakuje se sestavení architektury: {0}
+        <value>  Přeskakuje se sestavení architektury: {0}</value>
+    </data>
+  <data name="M0169" xml:space="preserve">
+        <value>Upravená cesta z {0} na {1}
         </value>
     </data>
   <data name="E0169" xml:space="preserve">
-        <value>Neznámý identifikátor cílové architektury: {0}
-        </value>
+        <value>Neznámý identifikátor cílové architektury: {0}.</value>
     </data>
   <data name="E0170" xml:space="preserve">
-        <value>Nenašel se {0} v {1}.
-        </value>
+        <value>Nepovedlo se najít {0} v {1}.</value>
+    </data>
+  <data name="M0170" xml:space="preserve">
+        <value>Simulátor nepodporuje arm64.</value>
+        <comment>Shown when a simulator only supports architectures that are no longer supported by the iOS or tvOS workloads.</comment>
     </data>
   <data name="E0171" xml:space="preserve">
-        <value>Sada SDK {0} není nainstalovaná.
-        </value>
+        <value>Sada SDK {0} není nainstalovaná.</value>
     </data>
   <data name="E0172" xml:space="preserve">
-        <value>Sada {0} SDK verze {1} není nainstalovaná a nenašla se žádná novější verze.
-        </value>
+        <value>Sada {0} SDK verze {1} není nainstalovaná a nenašla se žádná novější verze.</value>
     </data>
   <data name="E0173" xml:space="preserve">
-        <value>Verze sady {0} SDK {1} není nainstalovaná. Používá se místo ní novější verze {2}.
-        </value>
+        <value>Verze sady {0} SDK {1} není nainstalovaná. Používá se místo ní novější verze {2}.</value>
     </data>
   <data name="E0174" xml:space="preserve">
-        <value>Standard xcframework {0} má nesprávný nebo neznámý formát a nedá se zpracovat.</value>
+        <value>Nepovedlo se přeložit xcframework {0} v {1} b důsledku neočekávané chyby: {2}</value>
+    </data>
+  <data name="E0174a" xml:space="preserve">
+        <value>xcframework {0} má nesprávný nebo neznámý formát a nelze jej zpracovat: očekávalo se, že hodnota CFBundlePackageType v souboru Info.plist xcframework bude XFWK, ale je {1}.</value>
+    </data>
+  <data name="E0174b" xml:space="preserve">
+        <value>xcframework {0} má nesprávný nebo neznámý formát a nelze jej zpracovat: v souboru Info.plist pro xcframework není žádná položka AvailableLibraries.</value>
+    </data>
+  <data name="E0174c" xml:space="preserve">
+        <value>xcframework {0} má nesprávný nebo neznámý formát a nelze jej zpracovat: v souboru Info.plist pro xcframework byly očekávány některé položky AvailableLibraries, ale bylo nalezeno 0 položek.</value>
     </data>
   <data name="E0175" xml:space="preserve">
-        <value>Uvnitř {0} nebyl nalezen žádný odpovídající standard zásad. SupportedPlatform: {0}, SupportedPlatformVariant: {1}, SupportedArchitectures: {2}.</value>
+        <value>Uvnitř {0} nebyla nalezena žádná odpovídající architektura. SupportedPlatform: {1}, SupportedPlatformVariant: {2}, SupportedArchitectures: {3}.</value>
         <comment>
             Do not translate: 'SupportedPlatform', 'SupportedPlatformVariant', 'SupportedArchitectures' (they're keys inside a file with key/value pairs))
         </comment>
     </data>
   <data name="W0176" xml:space="preserve">
-        <value>Konfliktní možnosti {0} a {1}. {1} se bude ignorovat.
-        </value>
+        <value>Konfliktní možnosti {0} a {1}. {1} se bude ignorovat.</value>
     </data>
   <data name="E0177" xml:space="preserve">
         <value>Nepovedlo se získat instanci ISshCommands. Zkontrolujte prosím, že se navázalo platné připojení k Macu.</value>
@@ -725,279 +574,224 @@
             NativeResource: do not translate (this is the name of an item in the project file).
         </comment>
     </data>
+  <data name="E0191" xml:space="preserve">
+        <value>Tato verze rozhraní .NET pro {0} ({1}) vyžaduje Xcode {2}. Aktuální verze Xcode je {3}. Buď nainstalujte Xcode {2}, nebo použijte jinou verzi .NET pro {0}. Další informace najdete na https://aka.ms/xcode-requirement.</value>
+        <comments>
+            0: platform (iOS, tvOS, macOS or Mac Catalyst)
+            1: version
+            2: version
+            3: version
+        </comments>
+    </data>
+  <data name="E0192" xml:space="preserve">
+        <value>Úloha PrepareAssemblies se nezdařila, aniž by byla nahlášena konkrétní chyba. Pokud chcete získat další podrobnosti, proveďte sestavení znovu se zvýšenou úrovní podrobností.</value>
+    </data>
   <data name="E7001" xml:space="preserve">
-        <value>Nepovedlo se přeložit IP adresy hostitele pro nastavení ladicího programu Wi-Fi.
-        </value>
+        <value>Nepovedlo se přeložit IP adresy hostitele pro nastavení ladicího programu Wi-Fi.</value>
     </data>
   <data name="E7002" xml:space="preserve">
-        <value>Tento počítač nemá žádné síťové adaptéry. Při ladění nebo profilování na zařízení přes Wi-Fi se ale vyžadují.
-        </value>
+        <value>Tento počítač nemá žádné síťové adaptéry. Při ladění nebo profilování na zařízení přes Wi-Fi se ale vyžadují.</value>
     </data>
   <data name="E7003" xml:space="preserve">
-        <value>Rozšíření aplikace {0} neobsahuje soubor Info.plist.
-        </value>
+        <value>Rozšíření aplikace {0} neobsahuje soubor Info.plist.</value>
     </data>
   <data name="E7004" xml:space="preserve">
-        <value>Rozšíření aplikace {0} neurčuje CFBundleIdentifier.
-        </value>
+        <value>Rozšíření aplikace {0} neurčuje CFBundleIdentifier.</value>
     </data>
   <data name="E7005" xml:space="preserve">
-        <value>Rozšíření aplikace {0} neurčuje CFBundleExecutable.
-        </value>
+        <value>Rozšíření aplikace {0} neurčuje CFBundleExecutable.</value>
     </data>
   <data name="E7006" xml:space="preserve">
-        <value>Rozšíření aplikace {0} má neplatný identifikátor CFBundleIdentifier ({1}), nezačíná identifikátorem CFBundleIdentifier hlavní sady prostředků aplikace ({2}).
-        </value>
+        <value>Rozšíření aplikace {0} má neplatný identifikátor CFBundleIdentifier ({1}), nezačíná identifikátorem CFBundleIdentifier hlavní sady prostředků aplikace ({2}).</value>
     </data>
   <data name="E7007" xml:space="preserve">
-        <value>Rozšíření aplikace {0} má CFBundleIdentifier ({1}), který končí neplatnou příponou .key.
-        </value>
+        <value>Rozšíření aplikace {0} má CFBundleIdentifier ({1}), který končí neplatnou příponou .key.</value>
     </data>
   <data name="E7008" xml:space="preserve">
-        <value>Rozšíření aplikace {0} neurčuje CFBundleShortVersionString.
-        </value>
+        <value>Rozšíření aplikace {0} neurčuje CFBundleShortVersionString.</value>
     </data>
   <data name="E7009" xml:space="preserve">
-        <value>Rozšíření aplikace {0} má neplatný soubor Info.plist: neobsahuje slovník NSExtension.
-        </value>
+        <value>Rozšíření aplikace {0} má neplatný soubor Info.plist: neobsahuje slovník NSExtension.</value>
     </data>
   <data name="E7010" xml:space="preserve">
-        <value>Rozšíření aplikace {0} má neplatný soubor Info.plist: slovník NSExtension neobsahuje hodnotu NSExtensionPointIdentifier.
-        </value>
+        <value>Rozšíření aplikace {0} má neplatný soubor Info.plist: slovník NSExtension neobsahuje hodnotu NSExtensionPointIdentifier.</value>
     </data>
   <!-- E7011: not used anymore -->
   <!-- E7012: not used anymore -->
   <!-- E7013: not used anymore -->
   <data name="E7014" xml:space="preserve">
-        <value>Aplikace Watch {0} neobsahuje soubor Info.plist.
-        </value>
+        <value>Aplikace Watch {0} neobsahuje soubor Info.plist.</value>
     </data>
   <data name="E7015" xml:space="preserve">
-        <value>Aplikace Watch {0} neurčuje CFBundleIdentifier.
-        </value>
+        <value>Aplikace Watch {0} neurčuje CFBundleIdentifier.</value>
     </data>
   <data name="E7016" xml:space="preserve">
-        <value>Aplikace Watch {0} má neplatný identifikátor CFBundleIdentifier ({1}), nezačíná identifikátorem CFBundleIdentifier hlavní sady prostředků aplikace ({2}).
-        </value>
+        <value>Aplikace Watch {0} má neplatný identifikátor CFBundleIdentifier ({1}), nezačíná identifikátorem CFBundleIdentifier hlavní sady prostředků aplikace ({2}).</value>
     </data>
   <data name="E7017" xml:space="preserve">
-        <value>Aplikace Watch {0} nemá platnou hodnotu UIDeviceFamily. Očekává se Watch (4), ale našla se hodnota {1} ({2}).
-        </value>
+        <value>Aplikace Watcher {0} nemá platnou hodnotu UIDeviceFamily. Očekává se Watch (4), ale našla se hodnota {1} ({2}).</value>
     </data>
   <data name="E7018" xml:space="preserve">
-        <value>Aplikace Watch {name} neurčuje CFBundleExecutable.
-        </value>
+        <value>Aplikace Watch {name} neurčuje CFBundleExecutable.</value>
     </data>
   <data name="E7019" xml:space="preserve">
-        <value>Aplikace Watch {0} má neplatnou hodnotu WKCompanionAppBundleIdentifier ({1}), neodpovídá identifikátoru CFBundleIdentifier hlavní sady prostředků aplikace ({2}).
-        </value>
+        <value>Aplikace Watch {0} má neplatnou hodnotu WKCompanionAppBundleIdentifier ({1}), neodpovídá identifikátoru CFBundleIdentifier hlavní sady prostředků aplikace ({2}).</value>
     </data>
   <data name="E7020" xml:space="preserve">
-        <value>Aplikace Watch {0} má neplatný soubor Info.plist: musí být k dispozici klíč WKWatchKitApp, který má hodnotu true.
-        </value>
+        <value>Aplikace Watch {0} má neplatný soubor Info.plist: musí být k dispozici klíč WKWatchKitApp, který má hodnotu true.</value>
     </data>
   <data name="E7021" xml:space="preserve">
-        <value>Aplikace Watch {0} má neplatný soubor Info.plist: nesmí být k dispozici klíč LSRequiresIPhoneOS.
-        </value>
+        <value>Aplikace Watch {0} má neplatný soubor Info.plist: nesmí být k dispozici klíč LSRequiresIPhoneOS.</value>
     </data>
   <data name="E7022" xml:space="preserve">
-        <value>Aplikace Watch {0} neobsahuje žádná rozšíření Watch.
-        </value>
+        <value>Aplikace Watch {0} neobsahuje žádná rozšíření Watch.</value>
     </data>
   <data name="E7022_A" xml:space="preserve">
-        <value>Aplikace Watch {0} neobsahuje rozšíření Watch.
-        </value>
+        <value>Aplikace Watch {0} neobsahuje rozšíření Watch.</value>
         <comment>The watchOS Application does not contain a watchOS extension, see: https://developer.apple.com/documentation/watchkit
 {0} - The app bundle name, such as 'YourWatchOSApp.app'</comment>
     </data>
   <data name="E7023" xml:space="preserve">
-        <value>Rozšíření Watch {0} neobsahuje soubor Info.plist.
-        </value>
+        <value>Rozšíření Watch {0} neobsahuje soubor Info.plist.</value>
     </data>
   <data name="E7024" xml:space="preserve">
-        <value>Rozšíření Watch {0} neurčuje CFBundleIdentifier.
-        </value>
+        <value>Rozšíření Watch {0} neurčuje CFBundleIdentifier.</value>
     </data>
   <data name="E7025" xml:space="preserve">
-        <value>Rozšíření Watch {0} neurčuje CFBundleExecutable.
-        </value>
+        <value>Rozšíření Watch {0} neurčuje CFBundleExecutable.</value>
     </data>
   <data name="E7026" xml:space="preserve">
-        <value>Rozšíření Watch {0} má neplatný identifikátor CFBundleIdentifier ({1}), nezačíná identifikátorem CFBundleIdentifier hlavní sady prostředků aplikace ({2}).
-        </value>
+        <value>Rozšíření Watch {0} má neplatný identifikátor CFBundleIdentifier ({1}), nezačíná identifikátorem CFBundleIdentifier hlavní sady prostředků aplikace ({2}).</value>
     </data>
   <data name="E7027" xml:space="preserve">
-        <value>Rozšíření Watch {0} má identifikátor CFBundleIdentifier ({1}), který končí neplatnou příponou .key.
-        </value>
+        <value>Rozšíření Watch {0} má identifikátor CFBundleIdentifier ({1}), který končí neplatnou příponou .key.</value>
     </data>
   <data name="E7028" xml:space="preserve">
-        <value>Rozšíření Watch {0} má neplatný soubor Info.plist: neobsahuje slovník NSExtension.
-        </value>
+        <value>Rozšíření Watch {0} má neplatný soubor Info.plist: neobsahuje slovník NSExtension.</value>
     </data>
   <data name="E7029" xml:space="preserve">
-        <value>Rozšíření Watch {0} má neplatný soubor Info.plist: NSExtensionPointIdentifier musí být com.apple.watchkit.
-        </value>
+        <value>Rozšíření Watch {0} má neplatný soubor Info.plist: NSExtensionPointIdentifier musí být com.apple.watchkit.</value>
     </data>
   <data name="E7029_A" xml:space="preserve">
-        <value>Rozšíření Watch {0} má neplatný soubor Info.plist: slovník NSExtension musí obsahovat NSExtensionPointIdentifier.
-        </value>
+        <value>Rozšíření Watch {0} má neplatný soubor Info.plist: slovník NSExtension musí obsahovat NSExtensionPointIdentifier.</value>
     </data>
   <data name="E7030" xml:space="preserve">
-        <value>Rozšíření Watch {0} má neplatný soubor Info.plist: slovník NSExtension musí obsahovat NSExtensionAttributes.
-        </value>
+        <value>Rozšíření Watch {0} má neplatný soubor Info.plist: slovník NSExtension musí obsahovat NSExtensionAttributes.</value>
     </data>
   <data name="E7031" xml:space="preserve">
-        <value>Rozšíření Watch {0} má neplatnou hodnotu WKAppBundleIdentifier ({1}), neodpovídá hodnotě CFBundleIdentifier ({2}) nadřazené sady prostředků aplikace Watch.
-        </value>
+        <value>Rozšíření Watch {0} má neplatnou hodnotu WKAppBundleIdentifier ({1}), neodpovídá hodnotě CFBundleIdentifier ({2}) nadřazené sady prostředků aplikace Watch.</value>
     </data>
   <data name="E7031_A" xml:space="preserve">
-        <value>Rozšíření Watch {0} má neplatný soubor Info.plist: slovník NSExtensionAttributes musí obsahovat WKAppBundleIdentifier.
-        </value>
+        <value>Rozšíření Watch {0} má neplatný soubor Info.plist: slovník NSExtensionAttributes musí obsahovat WKAppBundleIdentifier.</value>
     </data>
   <data name="E7032" xml:space="preserve">
-        <value>Rozšíření Watch {0} má neplatný soubor Info.plist: slovník UIRequiredDeviceCapabilities by neměl obsahovat funkci watch-companion.
-        </value>
+        <value>Rozšíření Watch {0} má neplatný soubor Info.plist: slovník UIRequiredDeviceCapabilities by neměl obsahovat funkci watch-companion.</value>
     </data>
   <data name="E7032_A" xml:space="preserve">
-        <value>Rozšíření Watch {0} má neplatný soubor Info.plist: pole UIRequiredDeviceCapabilities by nemělo obsahovat funkci watch-companion.
-        </value>
+        <value>Rozšíření Watch {0} má neplatný soubor Info.plist: pole UIRequiredDeviceCapabilities by nemělo obsahovat funkci watch-companion.</value>
     </data>
   <data name="E7033" xml:space="preserve">
-        <value>Aplikace Watch {0} neobsahuje soubor Info.plist.
-        </value>
+        <value>Aplikace Watch {0} neobsahuje soubor Info.plist.</value>
     </data>
   <data name="E7034" xml:space="preserve">
-        <value>Aplikace Watch {0} neurčuje CFBundleIdentifier.
-        </value>
+        <value>Aplikace Watch {0} neurčuje CFBundleIdentifier.</value>
     </data>
   <data name="E7035" xml:space="preserve">
-        <value>Aplikace Watcher {0} nemá platnou hodnotu UIDeviceFamily. Očekávalo se {1}, ale našlo se {2} ({3}).
-        </value>
+        <value>Aplikace Watcher {0} nemá platnou hodnotu UIDeviceFamily. Očekávalo se {1}, ale našlo se {2} ({3}).</value>
     </data>
   <data name="E7036" xml:space="preserve">
-        <value>Aplikace Watch {0} neurčuje CFBundleExecutable.
-        </value>
+        <value>Aplikace Watch {0} neurčuje CFBundleExecutable.</value>
     </data>
   <data name="E7037" xml:space="preserve">
-        <value>Rozšíření WatchKitu {0} má neplatnou hodnotu WKAppBundleIdentifier ({1}), která neodpovídá hodnotě CFBundleIdentifier ({2}) aplikace Watch.
-        </value>
+        <value>Rozšíření WatchKitu {0} má neplatnou hodnotu WKAppBundleIdentifier ({1}), která neodpovídá hodnotě CFBundleIdentifier ({2}) aplikace Watch.</value>
     </data>
   <data name="E7038" xml:space="preserve">
-        <value>Aplikace Watch {0} má neplatnou hodnotu WKCompanionAppBundleIdentifier ({1}), neodpovídá identifikátoru CFBundleIdentifier hlavní sady prostředků aplikace ({2}).
-        </value>
+        <value>Aplikace Watch {0} má neplatnou hodnotu WKCompanionAppBundleIdentifier ({1}), neodpovídá identifikátoru CFBundleIdentifier hlavní sady prostředků aplikace ({2}).</value>
     </data>
   <data name="E7038_A" xml:space="preserve">
-        <value>Aplikace Watch {0} má neplatný soubor Info.plist: WKCompanionAppBundleIdentifier musí existovat a musí odpovídat identifikátoru CFBundleIdentifier hlavní sady prostředků aplikace.
-        </value>
+        <value>Aplikace Watch {0} má neplatný soubor Info.plist: WKCompanionAppBundleIdentifier musí existovat a musí odpovídat identifikátoru CFBundleIdentifier hlavní sady prostředků aplikace.</value>
     </data>
   <data name="E7039" xml:space="preserve">
-        <value>Aplikace Watch {0} má neplatný soubor Info.plist: nesmí být k dispozici klíč LSRequiresIPhoneOS.
-        </value>
+        <value>Aplikace Watch {0} má neplatný soubor Info.plist: nesmí být k dispozici klíč LSRequiresIPhoneOS.</value>
     </data>
   <data name="E7040" xml:space="preserve">
-        <value>Sada prostředků aplikace {0} neobsahuje soubor Info.plist.
-        </value>
+        <value>Sada prostředků aplikace {0} neobsahuje soubor Info.plist.</value>
     </data>
   <data name="E7041" xml:space="preserve">
-        <value>{0} neurčuje CFBundleIdentifier.
-        </value>
+        <value>{0} neurčuje CFBundleIdentifier.</value>
     </data>
   <data name="E7042" xml:space="preserve">
-        <value>{0} neurčuje CFBundleExecutable.
-        </value>
+        <value>{0} neurčuje CFBundleExecutable.</value>
     </data>
   <data name="E7043" xml:space="preserve">
-        <value>{0} neurčuje CFBundleSupportedPlatforms.
-        </value>
+        <value>{0} neurčuje CFBundleSupportedPlatforms.</value>
     </data>
   <data name="E7044" xml:space="preserve">
-        <value>{0} neurčuje UIDeviceFamily.
-        </value>
+        <value>{0} neurčuje UIDeviceFamily.</value>
     </data>
   <data name="E7044_A" xml:space="preserve">
-        <value>{0} je neplatné: klíč UIDeviceFamily musí obsahovat hodnotu pro {1}.
-        </value>
+        <value>{0} je neplatné: klíč UIDeviceFamily musí obsahovat hodnotu pro {1}.</value>
     </data>
   <data name="E7045" xml:space="preserve">
-        <value>Nerozpoznaný typ: {Type}
-        </value>
+        <value>Nerozpoznaný typ: {Type}</value>
     </data>
   <data name="E7046" xml:space="preserve">
-        <value>Přidání: Položka {0} se nezadala správně.
-        </value>
+        <value>Přidání: Položka {0} se nezadala správně.</value>
     </data>
   <data name="E7047" xml:space="preserve">
-        <value>Přidání: Položka {0} obsahuje neplatný index pole.
-        </value>
+        <value>Přidání: Položka {0} obsahuje neplatný index pole.</value>
     </data>
   <data name="E7048" xml:space="preserve">
-        <value>Přidání: Položka {0} už existuje.
-        </value>
+        <value>Přidání: Položka {0} už existuje.</value>
     </data>
   <data name="E7049" xml:space="preserve">
-        <value>Přidání: Do nadřazeného prvku se nepovedlo přidat položku {0}.
-        </value>
+        <value>Přidání: Do nadřazeného prvku se nepovedlo přidat položku {0}.</value>
     </data>
   <data name="E7050" xml:space="preserve">
-        <value>Odstranění: Z nadřazeného prvku se nedala odstranit položka {0}.
-        </value>
+        <value>Odstranění: Z nadřazeného prvku se nedala odstranit položka {0}.</value>
     </data>
   <data name="E7051" xml:space="preserve">
-        <value>Odstranění: Položka {0} obsahuje neplatný index pole.
-        </value>
+        <value>Odstranění: Položka {0} obsahuje neplatný index pole.</value>
     </data>
   <data name="E7052" xml:space="preserve">
-        <value>Odstranění: Položka {0} neexistuje.
-        </value>
+        <value>Odstranění: Položka {0} neexistuje.</value>
     </data>
   <data name="E7053" xml:space="preserve">
-        <value>Import: Položka {0} se nezadala správně.
-        </value>
+        <value>Import: Položka {0} se nezadala správně.</value>
     </data>
   <data name="E7054" xml:space="preserve">
-        <value>Import: Položka {0} obsahuje neplatný index pole.
-        </value>
+        <value>Import: Položka {0} obsahuje neplatný index pole.</value>
     </data>
   <data name="E7055" xml:space="preserve">
-        <value>Import: Při čtení souboru došlo k chybě: {0}
-        </value>
+        <value>Import: Při čtení souboru došlo k chybě: {0}</value>
     </data>
   <data name="E7056" xml:space="preserve">
-        <value>Import: Do nadřazeného prvku se nepovedlo přidat položku {0}.
-        </value>
+        <value>Import: Do nadřazeného prvku se nepovedlo přidat položku {0}.</value>
     </data>
   <data name="E7057" xml:space="preserve">
-        <value>Sloučení: Do slovníku se nedají přidat položky pole.
-        </value>
+        <value>Sloučení: Do slovníku se nedají přidat položky pole.</value>
         <comment>Array entries in a '.plist' file (see: https://en.wikipedia.org/wiki/Property_list), cannot be added to a dictionary.</comment>
     </data>
   <data name="E7058" xml:space="preserve">
-        <value>Sloučení: Zadaná položka musí být kontejner.
-        </value>
+        <value>Sloučení: Zadaná položka musí být kontejner.</value>
     </data>
   <data name="E7059" xml:space="preserve">
-        <value>Sloučení: Položka {0} obsahuje neplatný index pole.
-        </value>
+        <value>Sloučení: Položka {0} obsahuje neplatný index pole.</value>
     </data>
   <data name="E7060" xml:space="preserve">
-        <value>Sloučení: Položka {0} neexistuje.
-        </value>
+        <value>Sloučení: Položka {0} neexistuje.</value>
     </data>
   <data name="E7061" xml:space="preserve">
-        <value>Sloučení: Při čtení souboru došlo k chybě: {0}
-        </value>
+        <value>Sloučení: Při čtení souboru došlo k chybě: {0}</value>
     </data>
   <data name="E7062" xml:space="preserve">
-        <value>Nastavení: Položka {0} se nezadala správně.
-        </value>
+        <value>Nastavení: Položka {0} se nezadala správně.</value>
     </data>
   <data name="E7063" xml:space="preserve">
-        <value>Nastavení: Položka {0} obsahuje neplatný index pole.
-        </value>
+        <value>Nastavení: Položka {0} obsahuje neplatný index pole.</value>
     </data>
   <data name="E7064" xml:space="preserve">
-        <value>Nastavení: Položka {0} neexistuje.
-        </value>
+        <value>Nastavení: Položka {0} neexistuje.</value>
     </data>
   <!-- E7068: not in use anymore -->
   <!-- legacy only error -->
@@ -1234,46 +1028,53 @@
         </comment>
     </data>
   <data name="E7119" xml:space="preserve">
-        <value>Task execution was cancelled.</value>
+        <value>Provádění úlohy bylo zrušeno.</value>
         <comment></comment>
     </data>
   <data name="E7120" xml:space="preserve">
-        <value>Unable to compute the remote generator properties. Please file an issue at https://github.com/dotnet/macios/issues/new and attach the following file: {0}</value>
+        <value>Nepovedlo se vypočítat vlastnosti vzdáleného generátoru. Nahlaste prosím problém na https://github.com/dotnet/macios/issues/new a připojte následující soubor: {0}</value>
         <comment>
             {0}: the path to a file
         </comment>
     </data>
   <data name="W7121" xml:space="preserve">
-        <value>Unable to parse the value '{0}' for the property 'MaxDegreeOfParallelism'. Falling back to the default value (number of processors / 2).</value>
+        <value>Unable to parse the value '{0}' for the property '{1}'. Falling back to the default value (number of processors / 2).</value>
         <comment>
             {0}: a developer-supplied property value.
-            MaxDegreeOfParallelism: name of the property (do not translate)
+            {1}: name of the property (do not translate)
+        </comment>
+    </data>
+  <data name="W7122" xml:space="preserve">
+        <value>The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2).</value>
+        <comment>
+            {0}: a developer-supplied property value.
+            {1}: name of the property (do not translate)
         </comment>
     </data>
   <data name="E7122" xml:space="preserve">
-        <value>A path exceeding max path was detected. Enabling long paths in Windows may help. For more information see https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation.</value>
+        <value>Bylo zjištěno překročení maximální délky cesty. Tento problém můžete zkusit vyřešit povolením dlouhých cest ve Windows. Další informace najdete na https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation.</value>
     </data>
   <data name="E7123" xml:space="preserve">
-        <value>The app bundle '{0}' contains a subdirectory named 'Resources'. This is not allowed on this platform. Typically resource files should be in the root directory of the app bundle (or a custom subdirectory, but named anything other than 'Resources').</value>
+        <value>Sada prostředků aplikace {0} obsahuje podadresář s názvem Resources. To není na této platformě povoleno. Soubory prostředků by se měly obvykle nacházet v kořenovém adresáři sady prostředků aplikace (nebo ve vlastním podadresáři, ale pojmenovaném jinak než Resources).</value>
         <comment>0: a path</comment>
     </data>
   <data name="E7124" xml:space="preserve">
-        <value>Can't compute the architecture for the archive for the RuntimeIdentifier '{0}' (unknown value)</value>
+        <value>Nelze vypočítat architekturu archivu pro RuntimeIdentifier {0} (neznámá hodnota).</value>
         <comment>RuntimeIdentifier: don't translate (it's the name of a MSBuild property)</comment>
     </data>
   <data name="E7125" xml:space="preserve">
-        <value>Unable to parse the value '{0}' for the property '{1}.</value>
+        <value>Nelze analyzovat hodnotu {0} pro vlastnost {1}.</value>
         <comment>
             {0}: user-provided value
             {1}: name of an MSBuild property
         </comment>
     </data>
   <data name="E7126" xml:space="preserve">
-        <value>The SupportedOSPlatformVersion value '{0}' in the project file is lower than the minimum value '{1}'.</value>
+        <value>Hodnota SupportedOSPlatformVersion {0} v souboru projektu je nižší než minimální hodnota {1}.</value>
         <comment>SupportedOSPlatformVersion: don't translate (it's the name of an MSBuild property)</comment>
     </data>
   <data name="E7127" xml:space="preserve">
-        <value>Can't find the AlternateAppIcon '{0}' among the image resources. There are {1} app icons in the image resources: {2}.</value>
+        <value>Mezi prostředky obrázků se nepovedlo najít AlternateAppIcon {0}. V prostředcích obrázků je tento počet ikon aplikací: {1} – {2}.</value>
         <comment>
             * AlternateAppIcon: don't translate (it's the name of an MSBuild property)
             * {1}: count of image resources
@@ -1281,21 +1082,21 @@
         </comment>
     </data>
   <data name="E7128" xml:space="preserve">
-        <value>The image resource '{0}' is specified as both 'AppIcon' and 'AlternateAppIcon'.</value>
+        <value>Prostředek obrázku {0} se zadal jak jako AppIcon, tak jako AlternateAppIcon.</value>
         <comment>
             * AppIcon: don't translate (it's the name of an MSBuild property)
             * AlternateAppIcon: don't translate (it's the name of an MSBuild property)
         </comment>
     </data>
   <data name="E7129" xml:space="preserve">
-        <value>Can't specify both 'XSAppIconAssets' in the Info.plist and 'AppIcon' in the project file. Please select one or the other.</value>
+        <value>Nelze zadat jak XSAppIconAssets v souboru Info.plist, tak AppIcon v souboru projektu. Vyberte prosím jen jednu z těchto možností.</value>
         <comment>
             * XSAppIconAssets: don't translate (it's the name of an MSBuild property)
             * AppIcon: don't translate (it's the name of an MSBuild property)
         </comment>
     </data>
   <data name="E7130" xml:space="preserve">
-        <value>Can't find the AppIcon '{0}' among the image resources. There are {1} app icons in the image resources: {2}.</value>
+        <value>Mezi prostředky obrázků se nepovedlo najít AppIcon {0}. V prostředcích obrázků je tento počet ikon aplikací: {1} – {2}.</value>
         <comment>
             * AppIcon: don't translate (it's the name of an MSBuild property)
             * {1}: count of image resources
@@ -1303,124 +1104,396 @@
         </comment>
     </data>
   <data name="E7131" xml:space="preserve">
-        <value>The source '{0}' does not exist.</value>
+        <value>Zdroj {0} neexistuje.</value>
         <comment>{0}: path to a file or a directory</comment>
     </data>
   <data name="E7132" xml:space="preserve">
-        <value>Unable to parse the 'AdditionalArguments' value: {0}</value>
+        <value>Nelze analyzovat hodnotu AdditionalArguments: {0}</value>
         <comment>
             AdditionalArguments: don't translate (it's the name of an MSBuild property)
             {0}: additional arguments passed to the task
         </comment>
     </data>
   <data name="E7133" xml:space="preserve">
-        <value>The item '{0}' does not have a '{1}' value set.</value>
+        <value>Položka {0} nemá nastavenou hodnotu {1}.</value>
         <comment>
             {0}: a path to a file
             {1}: the name of a MSBuild metadata
         </comment>
     </data>
   <data name="XcodeBuild_CreateNativeRef" xml:space="preserve">
-        <value>Adding reference to Xcode project output: '{0}'. The '%(CreateNativeReference)' metadata can be set to 'false' to opt out of this behavior.</value>
+        <value>Přidává se odkaz na výstup projektu Xcode: {0}. Pokud chcete toto chování zrušit, můžete metadata %(CreateNativeReference) nastavit na hodnotu false.</value>
         <comment>
             The following are literal names and should not be translated: Xcode, '%(CreateNativeReference)', metadata, 'false'
             {0}: The path to the XCFramework output that will be referenced
         </comment>
     </data>
   <data name="XcodeBuild_InvalidItem" xml:space="preserve">
-        <value>The Xcode project item: '{0}' could not be found. Please update the 'Include' value to a path containing a valid '.xcodeproj' file.</value>
+        <value>Položka projektu Xcode {0} nebyla nalezena. Aktualizujte prosím hodnotu Include na cestu obsahující platný soubor .xcodeproj.</value>
         <comment>
             The following are literal names and should not be translated: Xcode, 'Include', '.xcodeproj'
             {0}: An invalid path to an Xcode project file
         </comment>
     </data>
   <data name="E7134" xml:space="preserve">
-        <value>Failed to optimize the image {0}, pngcrush exited with code {1}.</value>
+        <value>Nepovedlo se optimalizovat obrázek {0}. Pngcrush se ukončil s kódem {1}.</value>
         <comment>
             {0}: the path to an image
             {1}: the exit code of a process
         </comment>
     </data>
   <data name="E7135" xml:space="preserve">
-        <value>Unknown resource type: {1}.</value>
+        <value>Neznámý typ prostředku: {1}</value>
     </data>
   <data name="E7136" xml:space="preserve">
-        <value>Unknown resource type: {1}.</value>
+        <value>Neznámý typ prostředku: {1}</value>
     </data>
   <data name="E7137" xml:space="preserve">
-        <value>The app requests the entitlement '{0}' with the value '{1}', but the provisioning profile '{2}' grants it for the value '{3}'.</value>
+        <value>Aplikace požaduje nárok {0} s hodnotou {1}, ale zřizovací profil {2} ho uděluje pro hodnotu {3}.</value>
         <comment>
             This may be either a warning or an error, depending on build configuration.
         </comment>
     </data>
   <data name="E7138" xml:space="preserve">
-        <value>Invalid value '{0}' for the 'ValidateEntitlements' property. Valid values are: 'disable', 'warn' or 'error'.</value>
+        <value>Neplatná hodnota {0} pro vlastnost ValidateEntitlements. Platné hodnoty jsou: disable, warn nebo error.</value>
         <comment>
             The following are literal names and should not be translated: ValidateEntitlements, disable, warn, error
         </comment>
     </data>
   <data name="E7139" xml:space="preserve">
-        <value>The app requests the entitlement '{0}', but no provisioning profile has been specified. Please specify the name of the provisioning profile to use with the 'CodesignProvision' property in the project file.</value>
+        <value>Aplikace požaduje nárok {0}, ale nezadal se žádný zřizovací profil. Zadejte název zřizovacího profilu, který se má použít s vlastností CodesignProvision v souboru projektu.</value>
         <comment>
             This may be either a warning or an error, depending on build configuration.
             The following are literal names and should not be translated: CodesignProvision
         </comment>
     </data>
   <data name="E7140" xml:space="preserve">
-        <value>The app requests the entitlement '{0}', but the provisioning profile '{1}' does not contain this entitlement.</value>
+        <value>Aplikace požaduje nárok {0}, ale zřizovací profil {1} tento nárok neobsahuje.</value>
         <comment>
             This may be either a warning or an error, depending on build configuration.
         </comment>
     </data>
-  <data name="E7141" xml:space="preserve">
-        <value>The library {0} is a static library, and static libraries are not supported with Hot Restart. Set 'SkipStaticLibraryValidation=true' in the project file to ignore this error.</value>
-        <comment>
-            The following are literal names and should not be translated: SkipStaticLibraryValidation, true
-            {0}: the path to a file
-        </comment>
-    </data>
   <data name="E7142" xml:space="preserve">
-        <value>Unknown value for 'SkipStaticLibraryValidation': {0}. Valid values are: 'true', 'false', 'warn'.</value>
+        <value>Neznámá hodnota pro SkipStaticLibraryValidation: {0} Platné hodnoty jsou: true, false, warn.</value>
         <comment>
             The following are literal names and should not be translated: SkipStaticLibraryValidation
         </comment>
     </data>
-  <data name="E7143" xml:space="preserve">
-        <value>The file {0} is an object file, and object files are not supported with Hot Restart. Set 'SkipStaticLibraryValidation=true' in the project file to ignore this error.</value>
-        <comment>
-            The following are literal names and should not be translated: SkipStaticLibraryValidation, true
-            {0}: the path to a file
-        </comment>
-    </data>
   <data name="W7144" xml:space="preserve">
-        <value>Did not extract {0} because it would write outside the target directory.</value>
+        <value>Nebyl extrahován {0}, protože by zapisoval mimo cílový adresář.</value>
     </data>
   <data name="E7145" xml:space="preserve">
-        <value>Can't process the native reference '{0}' on this platform because it is or contains a symlink.</value>
-    </data>
-  <data name="E7149" xml:space="preserve">
-        <value>Unable to calculate the assemblies report from '{0}'. Directory not found.</value>
-        <comment>{0}: path from where to calculate assemblies report</comment>
+        <value>Nativní odkaz {0} na této platformě nelze zpracovat, protože se jedná o symlink nebo ho obsahuje.</value>
     </data>
   <data name="W7145" xml:space="preserve">
-        <value>Unable to retrieve information from '{0}'. The file may not be a valid PE file.</value>
+        <value>Nelze načíst informace z {0}. Soubor pravděpodobně není platným souborem PE.</value>
         <comment>{0}: path of the file that failed the VMID calculation</comment>
     </data>
-  <data name="E7150" xml:space="preserve">
-        <value>Unable to calculate assemblies report from '{0}'. An unexpected error occurred.</value>
-        <comment>{0}: path from where to calculate assemblies report</comment>
-    </data>
   <data name="E7146" xml:space="preserve">
-        <value>Unable to analyze file changes in '{0}'. Directory not found.</value>
+        <value>Nelze analyzovat změny souborů v {0}. Adresář nejde najít.</value>
         <comment>{0}: path to use for file changes calculation</comment>
     </data>
   <data name="E7147" xml:space="preserve">
-        <value>Unable to analyze file changes in '{0}'. The report file '{1}' does not exist.</value>
+        <value>Nelze analyzovat změny souborů v {0}. Soubor sestavy {1} neexistuje.</value>
         <comment>{0}: path to use for file changes calculation
     {1}: path of the assemblies report file</comment>
     </data>
   <data name="E7148" xml:space="preserve">
-        <value>Unable to analyze file changes in '{0}'. An unexpected error occurred.</value>
+        <value>Nelze analyzovat změny souborů v {0}. Došlo k neočekávané chybě.</value>
         <comment>{0}: path to use for file changes calculation</comment>
+    </data>
+  <data name="E7149" xml:space="preserve">
+        <value>Nelze vypočítat sestavu sestavení z {0}. Adresář nejde najít.</value>
+        <comment>{0}: path from where to calculate assemblies report</comment>
+    </data>
+  <data name="E7150" xml:space="preserve">
+        <value>Nelze vypočítat sestavu sestavení z {0}. Došlo k neočekávané chybě.</value>
+        <comment>{0}: path from where to calculate assemblies report</comment>
+    </data>
+  <data name="E7151" xml:space="preserve">
+        <value>Aplikace požaduje nárok {0}, ale tento nárok není povolen na aktuální platformě ({1}). Je povolený pouze na: {2}.</value>
+        <comment>
+            This may be either a warning or an error, depending on build configuration.
+        </comment>
+    </data>
+  <data name="E7152" xml:space="preserve">
+        <value>Aplikace požaduje nárok {0} s hodnotou {1}, ale zřizovací profil {2} ho uděluje pro hodnoty {3}.</value>
+        <comment>
+            This may be either a warning or an error, depending on build configuration.
+        </comment>
+    </data>
+  <data name="E7152_InvalidMtouchHttpClientHandler" xml:space="preserve">
+        <value>Neplatná hodnota pro MtouchHttpClientHandler ({0}), musí být buď NSUrlSessionHandler, nebo CFNetworkHandler (nebo vůbec nenastavená).</value>
+    </data>
+  <data name="E7153" xml:space="preserve">
+        <value>Aplikace požaduje nárok {0} s hodnotou {1} typu {2}, ale tento nárok musí být typu {3}.</value>
+        <comment>
+            This may be either a warning or an error, depending on build configuration.
+        </comment>
+    </data>
+  <data name="W7154" xml:space="preserve">
+        <value>Položka {0} {1} importovaná z {2} byla ignorována, protože v aktuálním projektu už existuje položka se stejným LogicalName ({3}).</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of an item)
+            {2}: path to an assembly
+            {3}: value of the LogicalName metadata of the item
+        </comment>
+    </data>
+  <data name="W7155" xml:space="preserve">
+        <value>Položka {0} {1} importovaná z {2} byla ignorována, protože už existuje jiná položka z jiného sestavení ({4}) se stejným LogicalName ({3}).</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+            {2}: path to an assembly
+            {3}: value of the LogicalName metadata.
+            {4}: comma-separated list of assemblies.
+        </comment>
+    </data>
+  <data name="W7156" xml:space="preserve">
+        <value>Položka {0} {1} byla ignorována, protože existuje jiná položka se stejným LogicalName ({2}).</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+            {2}: value of the LogicalName metadata.
+        </comment>
+    </data>
+  <data name="E7157" xml:space="preserve">
+        <value>Položka {0} {1} nemá metadata 'LogicalName'.</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+        </comment>
+    </data>
+  <data name="E7158" xml:space="preserve">
+        <value>Položka {0}{1} byla zahrnuta více než jednou s různými metadaty LogicalName: {2}, {3}.</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+            {2} and {3}: the different LogicalName metadata
+        </comment>
+    </data>
+  <data name="M7159" xml:space="preserve">
+        <value>Přeskakuje se úloha {0} – vlastnost {1} je prázdná.</value>
+        <comment>
+            {0}: the name of the MSBuild task that's being skipped (Copy, GetFullPaths, FilterStaticFrameworks, etc.).
+            {1}: the name of the property that is empty (SourceFiles, Items, FrameworkToPublish, etc.).
+        </comment>
+    </data>
+  <data name="W7160" xml:space="preserve">
+        <value>Vytváří se komprimovaný balíček prostředků vazby, aby se zabránilo problémům s MAX_PATH ve Windows.</value>
+    </data>
+  <data name="W7161" xml:space="preserve">
+        <value>Nevytváří se komprimovaný balíček prostředků vazby, protože všechny nativní odkazy jsou už komprimované.</value>
+    </data>
+  <data name="E7162" xml:space="preserve">
+        <value>Tuto úlohu nelze z neznámých důvodů spustit vzdáleně. Další informace mohou být uvedeny v protokolu sestavení.</value>
+    </data>
+  <data name="E7163" xml:space="preserve">
+        <value>Vstupy do této úlohy nelze z neznámých důvodů zkopírovat na vzdálený sestavovací server. Další informace mohou být uvedeny v protokolu sestavení.</value>
+    </data>
+  <data name="E7164" xml:space="preserve">
+        <value>Úloha {0} se pokouší volat externí proces, ale nebyla zadána cesta k Xcode. Nahlaste prosím problém na https://github.com/dotnet/macios/issues/new/choose.</value>
+    </data>
+  <data name="E7165" xml:space="preserve">
+        <value>Neplatná hodnota DotNetRuntime: {0}</value>
+    </data>
+  <data name="E7166" xml:space="preserve">
+        <value>Neočekávaná hodnota RuntimeLibLinkMode pro NativeAOT: {0}</value>
+    </data>
+  <data name="E7169" xml:space="preserve">
+        <value>Úloha {0} vyžaduje nastavení vlastnosti {1}. Nahlaste prosím problém na https://github.com/dotnet/macios/issues/new/choose.</value>
+    </data>
+  <data name="E7170" xml:space="preserve">
+        <value>Neplatná hodnota RuntimeLibLinkMode: {0}</value>
+    </data>
+  <data name="W7171" xml:space="preserve">
+        <value>Proměnná prostředí '{0}' je zastaralá a v .NET 11+ se bude ignorovat. Pomocí proměnné prostředí DEVELOPER_DIR nebo vlastnosti MSBuildu XcodeLocation můžete použít jiný než aktuální výchozí Xcode systému.</value>
+    </data>
+  <data name="W7172" xml:space="preserve">
+        <value>Proměnná prostředí '{0}' je zastaralá a bude se ignorovat. Pomocí proměnné prostředí DEVELOPER_DIR nebo vlastnosti MSBuildu XcodeLocation můžete použít jiný než aktuální výchozí Xcode systému.</value>
+    </data>
+  <data name="W7173" xml:space="preserve">
+        <value>Soubor nastavení '{0}' je zastaralý a v .NET 11+ se bude ignorovat. Pomocí proměnné prostředí DEVELOPER_DIR nebo vlastnosti MSBuildu XcodeLocation můžete použít jiný než aktuální výchozí Xcode systému.</value>
+    </data>
+  <data name="W7174" xml:space="preserve">
+        <value>Soubor nastavení '{0}' je zastaralý a bude se ignorovat. Pomocí proměnné prostředí DEVELOPER_DIR nebo vlastnosti MSBuildu XcodeLocation můžete použít jiný než aktuální výchozí Xcode systému.</value>
+    </data>
+  <data name="E7175" xml:space="preserve">
+        <value>Modul runtime simulátoru {0} není nainstalován. Vyžadují ho vývojové nástroje společnosti Apple (i při sestavování pro fyzická zařízení). Nainstalujte ho spuštěním příkazu xcodebuild -downloadPlatform {0} z příkazového řádku nebo v Xcode (Nastavení &gt; Komponenty).</value>
+        <comment>Shown when the required simulator runtime is not installed.
+{0} - The platform name (e.g. "iOS" or "tvOS").</comment>
+    </data>
+  <data name="W7176" xml:space="preserve">
+        <value>Nelze určit, zda je nainstalován modul runtime simulátoru {0}. Pokud sestavení selže nebo přestane reagovat, nainstalujte modul runtime simulátoru {0} spuštěním příkazu xcodebuild -downloadPlatform {0} z příkazového řádku.</value>
+        <comment>Shown when we're unable to check for simulator runtime availability.
+{0} - The platform name (e.g. "iOS" or "tvOS").</comment>
+    </data>
+  <data name="E7177" xml:space="preserve">
+        <value>Nainstalovaný modul runtime simulátoru {0} není kompatibilní s aktuální verzí Xcode. Aktualizujte modul runtime simulátoru spuštěním příkazu xcodebuild -downloadPlatform {0} z příkazového řádku nebo v Xcode (Nastavení &gt; Komponenty).</value>
+        <comment>Shown when the tool reports a simulator runtime version mismatch.
+{0} - The platform name (e.g. "iOS" or "tvOS").</comment>
+    </data>
+  <data name="E7178" xml:space="preserve">
+        <value>Během úlohy sestavení se přistupovalo k Console.StandardOutput nebo Console.StandardError. Nemělo by k tomu dojít, použijte místo toho infrastrukturu protokolování MSBuild. Trasování zásobníku: {0}</value>
+        <comment>Shown when an MSBuild task writes to the console instead of using MSBuild logging.
+{0} - The stack trace of the offending call.</comment>
+    </data>
+  <data name="W7179" xml:space="preserve">
+        <value>Metadata {0} pro nativní odkaz {1} v balíčku prostředků vazby {2} se ignorují: tato metadata se vypočítávají při sestavení a nelze je nastavit v manifestu balíčku prostředků vazby.</value>
+        <comment>Shown when a binding resource package's manifest contains build-controlled path/layout/identity metadata that isn't allowed to be set from a manifest.
+{0} - The name of the metadata (e.g. "RelativePath").
+{1} - The name of the native reference (e.g. "libfoo.dylib").
+{2} - The path to the binding resource package.</comment>
+    </data>
+  <data name="E7180" xml:space="preserve">
+        <value>Nativní odkaz {0} v balíčku prostředků vazby {1} je neplatný: název musí být relativní cesta bez segmentů ..</value>
+        <comment>Shown when a binding resource package's manifest contains a native reference whose name is an absolute path or contains '..' traversal segments.
+{0} - The invalid native reference name.
+{1} - The path to the binding resource package.</comment>
+    </data>
+  <data name="E7181" xml:space="preserve">
+        <value>Nativní knihovnu nelze znovu identifikovat jako {0}, protože tato cesta se nachází mimo určený výstupní adresář {1}.</value>
+        <comment>Shown when the computed reidentified path for a native library would write outside the intended intermediate output directory.
+{0} - The computed (out-of-bounds) reidentified path.
+{1} - The intended output directory.</comment>
+    </data>
+  <data name="W7182" xml:space="preserve">
+        <value>Nativní odkaz bez názvu v balíčku prostředků vazby {0} se ignoruje.</value>
+        <comment>Shown when a binding resource package's manifest contains a native reference whose 'Name' attribute is missing or empty.
+{0} - The path to the binding resource package.</comment>
+    </data>
+  <data name="E7183" xml:space="preserve">
+        <value>Prostředek '{0}' v '{1}' sestavení by se extrahoval do '{2}', který je mimo '{3}' cílového adresáře.</value>
+        <comment>Shown when an embedded resource would be extracted to a path outside the intended output directory.
+{0} - The resource name.
+{1} - The assembly path.
+{2} - The computed extraction path.
+{3} - The intended output directory.</comment>
+    </data>
+  <data name="E7184" xml:space="preserve">
+        <value>Podepisování kódu se nezdařilo s chybou errSecInternalComponent. Obvykle to znamená, že je klíčenka uzamčená, což je při sestavování přes SSH běžné. Nejprve odemkněte klíčenku, například spuštěním příkazu security unlock-keychain ~/Library/Keychains/login.keychain-db.</value>
+        <comment>Shown when codesign fails with the 'errSecInternalComponent' error, which typically indicates a locked keychain.</comment>
+    </data>
+  <data name="E7185" xml:space="preserve">
+        <value>Po zkopírování '{0}' do zařízení se nepovedlo určit cílovou cestu na zařízení. Výstup JSON xcrun devicectl byl: {1}</value>
+        <comment>Shown when the DeviceCtl task copied a file to a device, but the on-device destination path could not be extracted from devicectl's JSON output.
+{0} - The path of the file that was copied to the device.
+{1} - The JSON output from 'xcrun devicectl'.</comment>
+    </data>
+  <data name="E7186" xml:space="preserve">
+        <value>Nelze číst konfigurační soubor modulu runtime '{0}': {1}</value>
+        <comment>Shown when a runtime configuration file (*.runtimeconfig.json or *.runtimeconfig.dev.json) can't be read or parsed.
+{0} - The path to the runtime configuration file.
+{1} - The error message.</comment>
+    </data>
+  <data name="E7187" xml:space="preserve">
+        <value>Hodnota {0} vlastnosti {1} není platné číslo verze, protože obsahuje prázdné znaky.</value>
+        <comment>
+            {0}: user-provided value
+            {1}: name of an MSBuild property (SupportedOSPlatformVersion or MinSupportedOSPlatformVersion): don't translate
+        </comment>
+    </data>
+  <data name="E7188" xml:space="preserve">
+        <value>Konfigurační soubor modulu runtime {0} není platný objekt JSON.</value>
+        <comment>Shown when the main runtime configuration file (*.runtimeconfig.json) does not contain a valid JSON object at its root.
+{0} - The path to the runtime configuration file.</comment>
+    </data>
+  <data name="E7189" xml:space="preserve">
+        <value>Pro položku manifestu aplikace {1} zadanou ve skupině položek AppManifestEntry byl zadán neznámý typ {0}. Očekávala se hodnota Remove, Boolean, String nebo StringArray.</value>
+        <comment>Shown when an AppManifestEntry item has an unknown type.
+{0} - The unknown type.
+{1} - The app manifest entry name.</comment>
+    </data>
+  <data name="E7190" xml:space="preserve">
+        <value>Neplatná hodnota '{0}' pro '{1}' položky manifestu aplikace typu '{2}' zadaná ve skupině položek AppManifestEntry. Neočekávala se vůbec žádná hodnota.</value>
+        <comment>Shown when an AppManifestEntry item of type Remove has a value.
+{0} - The invalid value.
+{1} - The app manifest entry name.
+{2} - The app manifest entry type.</comment>
+    </data>
+  <data name="E7191" xml:space="preserve">
+        <value>Neplatná hodnota '{0}' pro '{1}' položky manifestu aplikace typu '{2}' zadaná ve skupině položek AppManifestEntry. Očekávala se hodnota true nebo false.</value>
+        <comment>Shown when an AppManifestEntry item of type Boolean has an invalid value.
+{0} - The invalid value.
+{1} - The app manifest entry name.
+{2} - The app manifest entry type.</comment>
+    </data>
+  <data name="E7192" xml:space="preserve">
+        <value>Nepovedlo se analyzovat hodnotu vlastnosti {0}: {1}</value>
+        <comment>
+            {0}: name of an MSBuild property (IBToolExtraArgs or ACToolExtraArgs): don't translate
+            {1}: user-provided value
+        </comment>
+    </data>
+  <data name="E7193" xml:space="preserve">
+        <value>Mezipaměť neobsahuje žádné položky.</value>
+        <comment>Shown when an R2R input hash cache contains JSON null instead of a cache object.</comment>
+    </data>
+  <data name="W7194" xml:space="preserve">
+        <value>Ignoruje se neplatná vstupní mezipaměť hodnot hash R2R {0}: {1}</value>
+        <comment>Shown when the R2R input hash cache cannot be parsed.
+{0} - The path to the cache file.
+{1} - The parsing error.</comment>
+    </data>
+  <data name="E7195" xml:space="preserve">
+        <value>Vstupní soubor R2R {0} neexistuje.</value>
+        <comment>Shown when an assembly to be hashed for ReadyToRun compilation is missing.
+{0} - The path to the missing file.</comment>
+    </data>
+  <data name="W7196" xml:space="preserve">
+        <value>Ignoruje se neplatná vstupní hodnota hash R2R pro {0} v mezipaměti {1}.</value>
+        <comment>Shown when a cached R2R input hash is missing or malformed.
+{0} - The path to the assembly being hashed.
+{1} - The path to the cache file.</comment>
+    </data>
+  <data name="M7197" xml:space="preserve">
+        <value>Hashované vstupní soubory R2R: {0} z(e) {1}.</value>
+        <comment>Reports how many R2R input files needed to be hashed in this build.
+{0} - The number of files hashed.
+{1} - The total number of input files.</comment>
+    </data>
+  <data name="E7198" xml:space="preserve">
+        <value>Podepisování kódu se nezdařilo, protože soubor „{0}“ obsahuje soubory s rozšířenými atributy, jako jsou „com.apple.FinderInfo“ nebo „com.apple.ResourceFork“, které nejsou při podepisování povolené. Spuštěním příkazu „xattr -lr "{0}"“ vyhledejte soubory, kterých se to týká. Odeberte nežádoucí atributy z původních zdrojových souborů, například pomocí příkazu „xattr -cr "path/to/source/files"“, a potom projekt vyčistěte a znovu sestavte. Další informace najdete na https://developer.apple.com/library/archive/qa/qa1940/_index.html.</value>
+        <comment>Shown when codesign fails with 'resource fork, Finder information, or similar detritus not allowed'.
+{0} - The path of the file or bundle being signed. Do not translate the attribute names, shell commands, or URL.</comment>
+    </data>
+  <data name="E7199" xml:space="preserve">
+        <value>Soubor Info.plist aplikace neobsahuje slovník UIApplicationSceneManifest. Aplikace vytvořené pomocí sady iOS nebo Mac Catalyst 27.0 SDK nebo novější musí používat životní cyklus scény UIKit, jinak se při spuštění v iOSu nebo macOS 27.0 nebo novějším chybově ukončí. Přidejte manifest scény a delegáta scény a migrujte vlastní obslužné rutiny životního cyklu, jak je popsáno na https://aka.ms/uiscene. Pokud chcete toto ověření v době sestavení přeskočit, nastavte vlastnost MSBuild ValidateSceneManifest na false; Tato akce nezakáže požadavek operačního systému.</value>
+        <comment>Shown when an iOS or Mac Catalyst app built against SDK 27.0 or later does not declare a scene manifest.
+Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/uiscene, ValidateSceneManifest, or false.</comment>
+    </data>
+  <data name="W7200" xml:space="preserve">
+        <value>Architektura {0} má v příponě nesprávně použitá velká písmena. Přejmenujte ji tak, aby používala příponu .framework s malými písmeny a mohla se správně propojit a zahrnout do balíčku.</value>
+        <comment>Shown when a native framework's extension contains uppercase letters.
+{0} - The path to the framework. Do not translate '.framework'.</comment>
+    </data>
+  <data name="E7200" xml:space="preserve">
+        <value>Nepodařilo se vypsat fyzická zařízení pomocí devicectl: {0}</value>
+        <comment>Shown when listing the physical devices with 'devicectl' fails, times out, or devicectl can't be run.
+{0} - The reason for the failure, as reported by devicectl or by the device discovery. Do not translate 'devicectl'.</comment>
+    </data>
+  <data name="E7201" xml:space="preserve">
+        <value>Možnost --aot není podporována, protože kompilace Mono AOT byla odebrána.</value>
+        <comment>Shown when the --aot option is passed in AppBundleExtraOptions. Do not translate --aot, AppBundleExtraOptions, or Mono AOT.</comment>
+    </data>
+  <data name="E7202" xml:space="preserve">
+        <value>Generátor vazeb selhal z neznámých důvodů. Nahlaste prosím problém na https://github.com/dotnet/macios/issues/new/choose.</value>
+    </data>
+  <data name="E7203" xml:space="preserve">
+        <value>The Objective-C class '{0}' could not be linked. A call to Class.GetHandle was replaced with a direct reference to this class because InlineClassGetHandle is enabled. If the class should be looked up at runtime instead, see https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle for configuration options.</value>
+        <comment>Shown when an undefined Objective-C class is referenced from inlined-class-gethandle.o.
+{0} - The Objective-C class name. Do not translate Class.GetHandle, InlineClassGetHandle, or the URL.</comment>
+    </data>
+  <data name="UseNativeHttpHandlerHasNoEffectOnMacOS" xml:space="preserve">
+        <value>Vlastnost UseNativeHttpHandler nemá žádný vliv na macOS. Předejte NSUrlSessionHandler instanci přímo do HttpClient konstruktoru pro použití nativní obslužné rutiny HTTP.</value>
+        <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>
+    </data>
+  <data name="E7238" xml:space="preserve">
+        <value>Could not copy the file '{0}' to '{1}': {2}</value>
+        <comment>Shown when copying an asset catalog file fails.
+{0} - The source file path.
+{1} - The destination file path.
+{2} - The error message.</comment>
     </data>
 </root>

@@ -25,9 +25,9 @@ namespace CoreFoundation {
 		Socks4IdConflict = 112,
 		/// <summary>The SOCKS4 server returned an unknown status code.</summary>
 		Socks4UnknownStatusCode = 113,
-		/// <summary>The SOCKS5 server is in an invalid state.</summary>
+		/// <summary>The stream is in a state that doesn't allow the SOCKS5 operation.</summary>
 		Socks5BadState = 120,
-		/// <summary>The SOCKS5 server returned an invalid address.</summary>
+		/// <summary>The SOCKS5 server returned an address type that isn't supported.</summary>
 		Socks5BadResponseAddr = 121,
 		/// <summary>The SOCKS5 server rejected the credentials.</summary>
 		Socks5BadCredentials = 122,
@@ -57,7 +57,7 @@ namespace CoreFoundation {
 		HttpBadProxyCredentials = 307,
 		/// <summary>An error occurred in the proxy auto-configuration (PAC) file.</summary>
 		PacFileError = 308,
-		/// <summary>Authentication is required to download the proxy auto-configuration (PAC) file.</summary>
+		/// <summary>The credentials provided by the proxy auto-configuration (PAC) file were rejected.</summary>
 		PacFileAuth = 309,
 		/// <summary>The connection to the HTTPS proxy failed.</summary>
 		HttpsProxyConnectionFailure = 310,
@@ -107,9 +107,9 @@ namespace CoreFoundation {
 		UserAuthenticationRequired = -1013,
 		/// <summary>The server returned a resource with no data.</summary>
 		ZeroByteResource = -1014,
-		/// <summary>The response data couldn't be decoded.</summary>
+		/// <summary>The response data has a known content encoding, but couldn't be decoded.</summary>
 		CannotDecodeRawData = -1015,
-		/// <summary>The response content couldn't be decoded using its content encoding.</summary>
+		/// <summary>The response data has an unknown content encoding and couldn't be decoded.</summary>
 		CannotDecodeContentData = -1016,
 		/// <summary>The response couldn't be parsed.</summary>
 		CannotParseResponse = -1017,
@@ -137,7 +137,7 @@ namespace CoreFoundation {
 
 		/// <summary>The secure connection failed.</summary>
 		SecureConnectionFailed = -1200,
-		/// <summary>The server certificate has expired.</summary>
+		/// <summary>The server certificate has an invalid date, for example because it has expired or isn't valid yet.</summary>
 		ServerCertificateHasBadDate = -1201,
 		/// <summary>The server certificate is signed by an untrusted root certificate.</summary>
 		ServerCertificateUntrusted = -1202,
@@ -178,11 +178,11 @@ namespace CoreFoundation {
 		NetServiceUnknown = -72000,
 		/// <summary>The net service name is already in use.</summary>
 		NetServiceCollision = -72001,
-		/// <summary>The net service couldn't be found.</summary>
+		/// <summary>This error isn't used.</summary>
 		NetServiceNotFound = -72002,
 		/// <summary>The net service operation is already in progress.</summary>
 		NetServiceInProgress = -72003,
-		/// <summary>An invalid argument was passed to a net service function.</summary>
+		/// <summary>This error isn't used.</summary>
 		NetServiceBadArgument = -72004,
 		/// <summary>The net service operation was canceled.</summary>
 		NetServiceCancel = -72005,

@@ -58,17 +58,17 @@ namespace CoreBluetooth {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'CBManagerState' instead.")]
 	[Native]
 	public enum CBPeripheralManagerState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The state is unknown; an update is imminent.</summary>
 		Unknown = CBManagerState.Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The connection to the system Bluetooth service was momentarily lost; an update is imminent.</summary>
 		Resetting = CBManagerState.Resetting,
-		/// <summary>To be added.</summary>
+		/// <summary>The platform doesn't support the Bluetooth Low Energy role of the manager.</summary>
 		Unsupported = CBManagerState.Unsupported,
-		/// <summary>To be added.</summary>
+		/// <summary>The app isn't authorized to use the Bluetooth Low Energy role.</summary>
 		Unauthorized = CBManagerState.Unauthorized,
-		/// <summary>To be added.</summary>
+		/// <summary>Bluetooth is powered off.</summary>
 		PoweredOff = CBManagerState.PoweredOff,
-		/// <summary>To be added.</summary>
+		/// <summary>Bluetooth is powered on and available to use.</summary>
 		PoweredOn = CBManagerState.PoweredOn,
 	}
 

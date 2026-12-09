@@ -719,6 +719,25 @@ for `Release` builds), unless `$(EnableDiagnostics)` is enabled.
 
 [eventsource]: /dotnet/core/diagnostics/eventsource
 
+## FilterReadyToRunAssemblies
+
+Controls which assemblies are compiled with ReadyToRun when using CoreCLR.
+
+When `true`, user assemblies are excluded from ReadyToRun so they remain
+debuggable. User assemblies are assemblies that do not come from a NuGet
+package. By default, only `System.Private.CoreLib` is a composite root;
+other framework and package code may run interpreted. This reduces build
+time and app size, but can reduce runtime performance.
+
+Set this property to `false` to include user assemblies in ReadyToRun
+compilation too. To compile all non-user assemblies while keeping user
+assemblies debuggable, use
+[MauiReadyToRunNonUserAssemblies](#mauireadytorunnonuserassemblies) instead.
+
+The default is `true` when [MtouchDebug](#mtouchdebug) or
+[MmpDebug](#mmpdebug) is enabled, and otherwise filtering is disabled.
+This property only has an effect when ReadyToRun compilation is enabled.
+
 ## GenerateApplicationManifest
 
 If an application manifest (`Info.plist`) should be generated.
@@ -1061,6 +1080,28 @@ Valid values:
 * `disable`: Disable intercepting any Objective-C exceptions.
 
 For more information, see [Exception marshaling](/dotnet/ios/advanced-concepts/exception-marshaling) and [MarshalManagedExceptionMode](#marshalmanagedexceptionmode).
+
+## MauiReadyToRunNonUserAssemblies
+
+A boolean property that roots all framework and NuGet package assemblies
+in the ReadyToRun composite when
+[FilterReadyToRunAssemblies](#filterreadytorunassemblies) is `true`.
+User assemblies remain excluded from ReadyToRun so they stay debuggable.
+
+```xml
+<PropertyGroup>
+  <MauiReadyToRunNonUserAssemblies>true</MauiReadyToRunNonUserAssemblies>
+</PropertyGroup>
+```
+
+This can improve runtime performance at the cost of longer initial builds
+and larger apps. Changes to user assemblies alone still skip ReadyToRun
+compilation; changes to non-user assemblies or the composite roots require
+recompilation.
+
+The default is `false`. This property only has an effect when using CoreCLR
+with ReadyToRun compilation and assembly filtering enabled. Despite its
+name, it can also be used in apps that do not use .NET MAUI.
 
 ## MdimportPath
 

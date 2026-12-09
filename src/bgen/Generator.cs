@@ -1926,6 +1926,7 @@ public partial class Generator : IMemberGatherer {
 				indent++;
 				WriteDocumentation (dictType);
 				PrintPlatformAttributes (dictType);
+				PrintSimulatorAvailabilityAttributes (dictType);
 				PrintExperimentalAttribute (dictType);
 				print ("public partial class {0} : DictionaryContainer {{", typeName);
 				indent++;
@@ -1973,13 +1974,12 @@ public partial class Generator : IMemberGatherer {
 						while (!keyMemberNames.Add (cacheName))
 							cacheName = "_" + cacheName;
 						print ("static NSString? {0};", cacheName);
-						print ("[Field (\"{0}\", \"{1}\")]", field.SymbolName, libraryPath ?? libraryName);
+						print ("[Field (\"{0}\", \"{1}\")]", field.SymbolName, field.LibraryName == "+PDFKit" ? libraryName : libraryPath ?? libraryName);
 						PrintPlatformAttributes (pi);
-						PrintSimulatorAvailabilityAttributes (pi);
+						PrintSimulatorAvailabilityAttributes (pi.GetGetMethod () ?? pi.GetSetMethod (), pi);
 						print ("internal static NSString {0} {{", pi.Name);
 						indent++;
-						PrintSimulatorAvailabilityAttributes (pi);
-						PrintSimulatorAvailabilityAttributes (pi.GetGetMethod () ?? pi.GetSetMethod ());
+						PrintSimulatorAvailabilityAttributes (pi.GetGetMethod () ?? pi.GetSetMethod (), pi);
 						print ("get {");
 						indent++;
 						print ("if ({0} is null)", cacheName);
@@ -2016,6 +2016,7 @@ public partial class Generator : IMemberGatherer {
 
 					WriteDocumentation (pi);
 					PrintPlatformAttributes (pi);
+					PrintSimulatorAvailabilityAttributes (pi);
 					string modifier = pi.IsInternal (this) ? "internal" : "public";
 
 					print ("{0} {1}? {2} {{",
@@ -2175,6 +2176,7 @@ public partial class Generator : IMemberGatherer {
 					setter = String.Format (setter, keyname, castToUnderlying);
 					if (pi.TryCanRead (out var getMethod)) {
 						indent++;
+						PrintSimulatorAvailabilityAttributes (getMethod);
 						print ("get {"); indent++;
 						Inject<PreSnippetAttribute> (getMethod);
 						print ("return {0};", getter);
@@ -2185,6 +2187,7 @@ public partial class Generator : IMemberGatherer {
 						if (setter is null)
 							throw new BindingException (1032, true, pi.PropertyType, dictType, pi.Name);
 						indent++;
+						PrintSimulatorAvailabilityAttributes (setMethod);
 						print ("set {"); indent++;
 						Inject<PreSnippetAttribute> (setMethod);
 						print ("{0};", setter);
@@ -5880,10 +5883,15 @@ public partial class Generator : IMemberGatherer {
 		print ($"[ObjectiveCFramework (\"{attrib.Framework}\")]");
 	}
 
-	public void PrintSimulatorAvailabilityAttributes (ICustomAttributeProvider? provider)
+	public void PrintSimulatorAvailabilityAttributes (ICustomAttributeProvider? provider, ICustomAttributeProvider? fallback = null)
 	{
 		if (!TryGetSimulatorAvailabilityPlatformName (out var platformName))
 			return;
+
+		if (fallback is not null &&
+			!AttributeManager.GetCustomAttributes<SupportedSimulatorAttribute> (provider).Any (v => v.PlatformName.StartsWith (platformName, StringComparison.OrdinalIgnoreCase)) &&
+			!AttributeManager.GetCustomAttributes<UnsupportedSimulatorAttribute> (provider).Any (v => v.PlatformName.StartsWith (platformName, StringComparison.OrdinalIgnoreCase)))
+			provider = fallback;
 
 		PrintSupportedSimulatorAttribute (provider, platformName);
 		PrintUnsupportedSimulatorAttribute (provider, platformName);

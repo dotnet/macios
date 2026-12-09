@@ -32,6 +32,9 @@ namespace InlineStrongDictionary {
 		[Field ("NativeWriteOnly", "__Internal")]
 		int WriteOnly { set; }
 
+		[Field ("PDFDocumentTitleAttribute", "+PDFKit")]
+		string PdfTitle { get; set; }
+
 		[iOS (18, 1), TV (18, 1), Mac (15, 1), MacCatalyst (18, 1)]
 		[Field ("NativeNewer", "__Internal")]
 		double Newer { get; set; }
@@ -48,7 +51,12 @@ namespace InlineStrongDictionary {
 		[SupportedSimulator ("ios18.1")]
 		[SupportedSimulator ("tvos18.1")]
 		[Field ("NativeSimulatorVersion", "__Internal")]
-		int SimulatorVersion { get; set; }
+		int SimulatorVersion {
+			[SupportedSimulator ("ios18.2")]
+			[SupportedSimulator ("tvos18.2")]
+			get;
+			set;
+		}
 
 		[Field ("NativeDeviceOnlyWriteOnly", "__Internal")]
 		int DeviceOnlyWriteOnly {

@@ -5,6 +5,34 @@ namespace Xamarin.Tests {
 	[TestFixture]
 	public class PublishTrimmedTest : TestBaseClass {
 		[Test]
+		public void NativeAOTPdfDictionary ()
+		{
+			var platform = ApplePlatform.MacOSX;
+			var runtimeIdentifier = "osx-arm64";
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
+
+			var projectPath = GetProjectPath ("ApiTestApp", runtimeIdentifiers: runtimeIdentifier, platform: platform, out var appPath, configuration: "Release");
+			Clean (projectPath);
+			var properties = GetDefaultProperties (runtimeIdentifier);
+			properties ["Configuration"] = "Release";
+			properties ["PublishAot"] = "true";
+			properties ["_IsPublishing"] = "true";
+			properties ["LinkMode"] = "Full";
+			properties ["AdditionalDefineConstants"] = "USE_PDF_DICTIONARY";
+			DotNet.AssertBuild (projectPath, properties);
+
+			if (Configuration.IsBuildingRemotely)
+				return;
+
+			var executable = GetNativeExecutable (platform, appPath);
+			var libraries = MachO.Read (executable).SelectMany (v => v.load_commands).OfType<DylibLoadCommand> ().Select (v => v.name);
+			Assert.That (libraries, Has.Some.Contains ("/Quartz.framework/"), "PDFKit dictionary retains Quartz");
+			if (CanExecute (platform, runtimeIdentifier))
+				ExecuteWithMagicWordAndAssert (platform, runtimeIdentifier, executable);
+		}
+
+		[Test]
 		[TestCase (ApplePlatform.iOS, "ios-arm64", "false")]
 		[TestCase (ApplePlatform.TVOS, "tvos-arm64", "false")]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "false")]

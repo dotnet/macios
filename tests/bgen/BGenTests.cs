@@ -729,6 +729,8 @@ namespace Test {
 			Assert.That (field.ConstructorArguments [1].Value, Is.EqualTo ("__Internal"), "Native library");
 			Assert.That (cropRect.GetMethod.Body.Instructions.Any (v => v.Operand is MethodReference method && method.Name == "GetStringConstant"), Is.True, "Native key lookup");
 			Assert.That (cropRect.GetMethod.Body.Instructions.Any (v => v.OpCode == OpCodes.Stsfld), Is.True, "Key caching");
+			var pdfTitle = keys.Properties.Single (v => v.Name == "PdfTitle");
+			Assert.That (pdfTitle.CustomAttributes.Single (v => v.AttributeType.Name == "FieldAttribute").ConstructorArguments [1].Value, Is.EqualTo ("PdfKit"), "Unambiguous PDFKit framework metadata");
 			foreach (var propertyName in new [] { "CropRect", "CropAndScale", "Name", "Enabled", "Values", "ReadOnly", "WriteOnly", "Newer" }) {
 				var property = options.Properties.Single (v => v.Name == propertyName);
 				foreach (var accessor in new [] { property.GetMethod, property.SetMethod }.Where (v => v is not null))
@@ -748,6 +750,7 @@ namespace Test {
 			var contents = File.ReadAllText (Path.Combine (bgen.TmpDirectory!, "InlineStrongDictionary", "Options.g.cs"));
 			Assert.That (contents, Does.Contain ("[Field (\"NativeName\", \"/tmp/libInline.dylib\")]"), "Explicit library path");
 			Assert.That (contents, Does.Contain ("Dlfcn.GetStringConstant (Libraries.libInlinedylib.Handle, \"NativeName\")"), "Explicit library handle");
+			Assert.That (contents, Does.Contain ("Dlfcn.GetStringConstant (Libraries.PdfKit.Handle, \"PDFDocumentTitleAttribute\")"), "PDFKit runtime library handle");
 			var mixed = File.ReadAllText (Path.Combine (bgen.TmpDirectory!, "InlineStrongDictionary", "MixedOptions.g.cs"));
 			Assert.That (mixed.Split ("GetInt32Value (LegacyKeys.LegacyKey!)").Length - 1, Is.EqualTo (2), "Legacy key selection");
 			Assert.That (mixed, Does.Contain ("GetInt32Value (LegacyKeys.LegacyKey)"), "Qualified legacy key");
@@ -779,7 +782,7 @@ namespace Test {
 			foreach (var propertyName in new [] { "DeviceOnly", "SimulatorVersion" }) {
 				var key = keys.Properties.Single (v => v.Name == propertyName);
 				var attributeName = propertyName == "DeviceOnly" ? "UnsupportedSimulatorAttribute" : "SupportedSimulatorAttribute";
-				var version = propertyName == "DeviceOnly" ? "" : "18.1";
+				var version = propertyName == "DeviceOnly" ? "" : "18.2";
 				string [] expected = profile switch {
 					Profile.iOS => new [] { "ios" + version },
 					Profile.tvOS => new [] { "tvos" + version },
@@ -791,13 +794,20 @@ namespace Test {
 					Assert.That (attributes.Select (v => v.AttributeType.Name), Is.All.EqualTo (attributeName), propertyName + " attribute type");
 					Assert.That (attributes.Select (v => (string) v.ConstructorArguments [0].Value), Is.EqualTo (expected), propertyName + " simulator availability");
 				}
-				var dictionaryKeys = bgen.ApiAssembly.MainModule.GetType ("InlineStrongDictionary." + propertyName + "Options").NestedTypes.Single ();
-				Assert.That (dictionaryKeys.CustomAttributes.Where (v => v.AttributeType.Name == attributeName)
-					.Select (v => (string) v.ConstructorArguments [0].Value), Is.EqualTo (expected), propertyName + " dictionary simulator availability");
+				var dictionary = bgen.ApiAssembly.MainModule.GetType ("InlineStrongDictionary." + propertyName + "Options");
+				var propertyExpected = expected.Select (v => v.Replace ("18.2", "18.1")).ToArray ();
+				foreach (var provider in new ICustomAttributeProvider [] { dictionary, dictionary.NestedTypes.Single (), options.Properties.Single (v => v.Name == propertyName) })
+					Assert.That (provider.CustomAttributes.Where (v => v.AttributeType.Name == attributeName)
+						.Select (v => (string) v.ConstructorArguments [0].Value), Is.EqualTo (propertyExpected), propertyName + " public and nested simulator availability");
+				if (propertyName == "SimulatorVersion")
+					Assert.That (options.Properties.Single (v => v.Name == propertyName).GetMethod.CustomAttributes.Where (v => v.AttributeType.Name == attributeName)
+						.Select (v => (string) v.ConstructorArguments [0].Value), Is.EqualTo (expected), "Public getter simulator availability");
 				if (propertyName == "DeviceOnly") {
 					var writeOnlyKey = keys.Properties.Single (v => v.Name == "DeviceOnlyWriteOnly");
-					Assert.That (writeOnlyKey.GetMethod.CustomAttributes.Where (v => v.AttributeType.Name == attributeName)
-						.Select (v => (string) v.ConstructorArguments [0].Value), Is.EqualTo (expected), "Write-only accessor simulator availability");
+					var writeOnly = options.Properties.Single (v => v.Name == "DeviceOnlyWriteOnly");
+					foreach (var provider in new ICustomAttributeProvider [] { writeOnlyKey, writeOnlyKey.GetMethod, writeOnly.SetMethod })
+						Assert.That (provider.CustomAttributes.Where (v => v.AttributeType.Name == attributeName)
+							.Select (v => (string) v.ConstructorArguments [0].Value), Is.EqualTo (expected), "Write-only simulator availability");
 				}
 			}
 		}

@@ -120,15 +120,15 @@ namespace MapKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MKAnnotationViewDragState : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The view isn't being dragged.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Dragging is about to start.</summary>
 		Starting,
-		/// <summary>To be added.</summary>
+		/// <summary>The view is being dragged.</summary>
 		Dragging,
-		/// <summary>To be added.</summary>
+		/// <summary>Dragging was canceled.</summary>
 		Canceling,
-		/// <summary>To be added.</summary>
+		/// <summary>Dragging ended.</summary>
 		Ending,
 	}
 

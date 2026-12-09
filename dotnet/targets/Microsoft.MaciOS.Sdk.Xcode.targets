@@ -35,9 +35,12 @@ This file contains MSBuild targets that support building Xcode framework project
 
 
   <Target Name="_GetBuildXcodeProjectsInputs"
-      Condition=" '@(XcodeProject->Count())' != '0' " >
+      Condition=" '@(XcodeProject->Count())' != '0' "
+      DependsOnTargets="_CalculateXcodeProjectOutputPaths" >
     <ItemGroup>
+      <_XcbOutputDirectories Include="$(BaseIntermediateOutputPath);$(IntermediateOutputPath);$(BaseOutputPath);$(OutputPath);@(XcodeProject->'%(OutputPath)')" />
       <_AllXcbFiles Include="%(XcodeProject.RootDir)%(XcodeProject.Directory)/**/*"
+          Exclude="@(_XcbOutputDirectories->'%(FullPath)/**/*')"
           Condition= " Exists('%(XcodeProject.RootDir)%(XcodeProject.Directory)') "/>
       <_XcbInputs Include="@(_AllXcbFiles)"
           Condition="  '%(Extension)' == '.swift'
@@ -91,7 +94,7 @@ This file contains MSBuild targets that support building Xcode framework project
 
   <Target Name="_BuildXcodeProjects"
       Condition=" '@(XcodeProject->Count())' != '0' "
-      DependsOnTargets="_PrepareXcodeProjects;_GetBuildXcodeProjectsInputs;_CalculateXcodeProjectOutputPaths"
+      DependsOnTargets="_PrepareXcodeProjects;_GetBuildXcodeProjectsInputs"
       Inputs="@(_XcbInputs)"
       Outputs="$(_BuildXcodeProjectsStamp);@(_XcodeProjectZipOutputs)" >
     <RemoveDir SessionId="$(BuildSessionId)" Directories="@(XcodeProject->'%(OutputPath)archives')" />
@@ -192,7 +195,7 @@ This file contains MSBuild targets that support building Xcode framework project
 
   <Target Name="_CleanXcodeProjects"
       Condition=" '@(XcodeProject->Count())' != '0' "
-      DependsOnTargets="_GetBuildXcodeProjectsInputs;_CalculateXcodeProjectOutputPaths" >
+      DependsOnTargets="_GetBuildXcodeProjectsInputs" >
     <RemoveDir SessionId="$(BuildSessionId)" Directories="@(XcodeProject->'%(OutputPath)')" />
   </Target>
 

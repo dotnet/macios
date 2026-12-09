@@ -73,7 +73,7 @@ namespace CoreVideo {
 		InvalidDisplay = -6670,
 		/// <summary>The display link has already been started and is running.</summary>
 		DisplayLinkAlreadyRunning = -6671,
-		/// <summary>The display link has not been started.</summary>
+		/// <summary>The display link is not running.</summary>
 		DisplayLinkNotRunning = -6672,
 		/// <summary>The display link's output callback has not been set.</summary>
 		DisplayLinkCallbacksNotSet = -6673,

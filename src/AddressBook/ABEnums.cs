@@ -46,7 +46,7 @@ namespace AddressBook {
 	public enum ABAddressBookError {
 		/// <summary>The operation is not permitted.</summary>
 		OperationNotPermittedByStore = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The user hasn't granted the app access to the address book.</summary>
 		OperationNotPermittedByUserError,
 	}
 

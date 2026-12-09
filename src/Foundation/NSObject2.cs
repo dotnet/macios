@@ -348,9 +348,14 @@ namespace Foundation {
 
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		protected NSObject (NativeHandle handle, bool alloced)
+			: this (handle, alloced, register: true)
+		{
+		}
+
+		internal NSObject (NativeHandle handle, bool alloced, bool register)
 		{
 			this.handle = handle;
-			InitializeObject (alloced);
+			InitializeObject (alloced, register);
 		}
 
 		~NSObject ()
@@ -513,7 +518,7 @@ namespace Foundation {
 			Runtime.RegisterToggleReferenceCoreCLR (this, Handle, allowCustomTypes);
 		}
 
-		private void InitializeObject (bool alloced)
+		private void InitializeObject (bool alloced, bool register = true)
 		{
 			if (alloced && handle == NativeHandle.Zero && Class.ThrowOnInitFailure) {
 				if (ClassHandle == NativeHandle.Zero)
@@ -541,6 +546,9 @@ namespace Foundation {
 			if (!Runtime.TryGetIsUserType (handle, out var isUserType, out var error_message))
 				throw new InvalidOperationException ($"Unable to create a managed reference for the pointer {handle} whose managed type is {GetType ().FullName} because it wasn't possible to get the class of the pointer: {error_message}");
 
+			if (!register && (alloced || isUserType))
+				throw new InvalidOperationException ("Only existing native objects can be wrapped without registering a managed peer.");
+
 			// Issue #25861: when we've just alloc'd a user type, defer adding it to the
 			// object_map until 'init' has completed. A native 'init' may free this handle
 			// and return a different one; we don't want a pointer to freed memory lingering
@@ -552,7 +560,7 @@ namespace Foundation {
 			// 'init'). Direct bindings have no ivar, so they must remain registered throughout
 			// 'init' (e.g. so a native 'init' that surfaces 'self' to managed code resolves to
 			// the wrapper being constructed) and are registered eagerly here.
-			if (!alloced || !isUserType || Runtime.RegisterObjectsBeforeInit)
+			if (register && (!alloced || !isUserType || Runtime.RegisterObjectsBeforeInit))
 				Runtime.RegisterNSObject (this, handle);
 
 			CreateManagedRef (isUserType, !alloced || native_ref);

@@ -68,13 +68,14 @@ namespace MonoTouchFixtures.Vision {
 #if XAMCORE_5_0
 			using var observation = request.Results?.FirstOrDefault ();
 #else
-			using var initial = request.SaliencyResults?.FirstOrDefault ();
-			Assert.That (initial, Is.Not.Null, "Initial saliency observation");
 #pragma warning disable CS0618
-			using var legacy = request.Results?.FirstOrDefault ();
-#pragma warning restore CS0618
-			Assert.That (legacy?.Handle, Is.EqualTo (initial?.Handle), "Legacy getter returns the same native observation");
+			using var legacyFirst = request.Results?.FirstOrDefault ();
 			using var observation = request.SaliencyResults?.FirstOrDefault ();
+			using var legacyLast = request.Results?.FirstOrDefault ();
+#pragma warning restore CS0618
+			Assert.That (legacyFirst?.Handle, Is.EqualTo (observation?.Handle), "Legacy result before the typed getter");
+			Assert.That (legacyLast?.Handle, Is.EqualTo (observation?.Handle), "Legacy result after the typed getter");
+			Assert.That (request.GetResults<VNSaliencyImageObservation> ()?.FirstOrDefault (), Is.SameAs (observation), "The legacy getter does not replace the cached observation");
 #endif
 			Assert.That (observation, Is.Not.Null, "Saliency observation");
 			using var pixelBuffer = observation?.PixelBuffer;

@@ -405,7 +405,9 @@ xamarin_bridge_compute_properties (int inputCount, const char **inputKeys, const
 			(*outputKeys) [i + runtimeConfigCount] = strdup (inputKeys [i]);
 			(*outputValues) [i + runtimeConfigCount] = strdup (inputValues [i]);
 		} else {
-			NSLog (@PRODUCT ": No name/value specified for runtime property %s=%s", inputKeys [i], inputValues [i]);
+			NSString *key = inputKeys [i] == NULL ? @"(null)" : [NSString stringWithUTF8String: inputKeys [i]];
+			NSString *value = inputValues [i] == NULL ? @"(null)" : [NSString stringWithUTF8String: inputValues [i]];
+			NSLog (@PRODUCT ": No name/value specified for runtime property %@=%@", key, value);
 		}
 	}
 }

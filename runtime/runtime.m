@@ -863,7 +863,7 @@ xamarin_process_fatal_exception_gchandle (GCHandle gchandle, const char *message
 	if (gchandle == INVALID_GCHANDLE)
 		return;
 
-	NSString *fatal_message = [NSString stringWithFormat:@"%s\n%@", message, xamarin_print_all_exceptions (gchandle)];
+	NSString *fatal_message = [NSString stringWithFormat:@"%@\n%@", [NSString stringWithUTF8String: message], xamarin_print_all_exceptions (gchandle)];
 	NSLog (@PRODUCT ": %@", fatal_message);
 	xamarin_assertion_message ("%s", [fatal_message UTF8String]);
 }
@@ -2588,8 +2588,30 @@ xamarin_printf (const char *format, ...)
 void
 xamarin_vprintf (const char *format, va_list args)
 {
-	NSString *message = [[NSString alloc] initWithFormat: [NSString stringWithUTF8String: format] arguments: args];
-	
+	NSString *message = nil;
+	if (strstr (format, "%@") == NULL) {
+		// Use C formatting for C-only format strings so %s preserves UTF-8 bytes.
+		char *formatted = NULL;
+		va_list args_copy;
+		va_copy (args_copy, args);
+		int (*vasprintf_fn) (char **, const char *, va_list) = vasprintf;
+		int length = vasprintf_fn (&formatted, format, args_copy);
+		va_end (args_copy);
+		if (length < 0) {
+			fprintf (stderr, PRODUCT ": Failed to format a log message: %s\n", strerror (errno));
+			return;
+		}
+		message = [[NSString alloc] initWithBytes: formatted length: (NSUInteger) length encoding: NSUTF8StringEncoding];
+		free (formatted);
+	} else {
+		message = [[NSString alloc] initWithFormat: [NSString stringWithUTF8String: format] arguments: args];
+	}
+
+	if (message == nil) {
+		fprintf (stderr, PRODUCT ": Failed to decode a log message as UTF-8\n");
+		return;
+	}
+
 	NSLog (@"%@", message);	
 
 	objc_release (message);
@@ -2614,7 +2636,7 @@ xamarin_registrar_dlsym (void **function_pointer, const char *assembly, const ch
 		xamarin_process_managed_exception_gchandle (exception_gchandle);
 
 	// This shouldn't really happen
-	NSString *msg = [NSString stringWithFormat: @"Unable to load the symbol '%s' to call managed code: %@", symbol, xamarin_print_all_exceptions (exception_gchandle)];
+	NSString *msg = [NSString stringWithFormat: @"Unable to load the symbol '%@' to call managed code: %@", [NSString stringWithUTF8String: symbol], xamarin_print_all_exceptions (exception_gchandle)];
 	NSLog (@"%@", msg);
 	@throw [[NSException alloc] initWithName: @"SymbolNotFoundException" reason: msg userInfo: NULL];
 }

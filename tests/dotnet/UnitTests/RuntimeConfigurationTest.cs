@@ -25,7 +25,28 @@ namespace Xamarin.Tests {
 				// Copyright (c) Microsoft Corporation.
 				// Licensed under the MIT License.
 
-				System.Console.WriteLine (System.Environment.GetEnvironmentVariable ("MAGIC_WORD"));
+				using System;
+				using System.Runtime.InteropServices;
+
+				static class NativeMethods {
+					[DllImport ("__Internal", EntryPoint = "xamarin_log")]
+					internal static extern void Log (IntPtr message);
+				}
+
+				class Program {
+					static void Main ()
+					{
+						const string unicodeMessage = "\u00D6rdner";
+						var longMessage = unicodeMessage + new string ('x', 4200);
+						var message = Marshal.StringToHGlobalUni (longMessage);
+						try {
+							NativeMethods.Log (message);
+						} finally {
+							Marshal.FreeHGlobal (message);
+						}
+						Console.WriteLine (Environment.GetEnvironmentVariable ("MAGIC_WORD"));
+					}
+				}
 				""");
 
 			var properties = GetDefaultProperties (runtimeIdentifiers);
@@ -37,7 +58,8 @@ namespace Xamarin.Tests {
 			var nonAsciiDirectory = Directory.CreateDirectory (Path.Combine (Path.GetDirectoryName (appPath)!, "\u00D6rdner"));
 			var movedAppPath = Path.Combine (nonAsciiDirectory.FullName, Path.GetFileName (appPath));
 			Directory.Move (appPath, movedAppPath);
-			ExecuteWithMagicWordAndAssert (GetNativeExecutable (platform, movedAppPath));
+			var output = ExecuteWithMagicWordAndAssert (GetNativeExecutable (platform, movedAppPath));
+			Assert.That (output, Does.Contain ("\u00D6rdner"), "Unicode logging");
 		}
 
 		[TestCase (ApplePlatform.iOS, "ios-arm64", true)]

@@ -44,25 +44,24 @@ xamarin_log (const unsigned short *unicodeMessage)
 	NSString *msg = [[NSString alloc] initWithBytes: unicodeMessage length: length encoding: NSUTF16LittleEndianStringEncoding];
 
 	if (length > 4096) {
-		// Write in chunks of max 4096 characters; older versions of iOS seems to have a bug where NSLog may hang with long strings (!).
+		// Write in chunks because older versions of iOS may hang when NSLog receives long strings.
 		// https://github.com/xamarin/maccore/issues/1014
-		const char *utf8 = [msg UTF8String];
-		NSUInteger len = [msg lengthOfBytesUsingEncoding:NSUTF8StringEncoding] + 1; // does not include NULL
-		const size_t max_size = 4096;
-		while (len > 0) {
-			size_t chunk_size = len > max_size ? max_size : len;
-
-			// Try to not break in the middle of a line, by looking backwards for a newline
-			while (chunk_size > 0 && utf8 [chunk_size] != 0 && utf8 [chunk_size] != '\n')
-				chunk_size--;
-			if (chunk_size == 0) {
-				// No newline found, break in the middle.
-				chunk_size = len > max_size ? max_size : len;
+		NSUInteger start = 0;
+		while (start < [msg length]) {
+			NSUInteger end = MIN (start + 1024, [msg length]);
+			if (end < [msg length]) {
+				unichar last = [msg characterAtIndex: end - 1];
+				if (last >= 0xd800 && last <= 0xdbff)
+					end--;
 			}
-			NSLog (@"%.*s", (int) chunk_size, utf8);
 
-			len -= chunk_size;
-			utf8 += chunk_size;
+			NSRange chunk = NSMakeRange (start, end - start);
+			NSRange newline = [msg rangeOfString: @"\n" options: NSBackwardsSearch range: chunk];
+			if (newline.location != NSNotFound)
+				end = NSMaxRange (newline);
+
+			NSLog (@"%@", [msg substringWithRange: NSMakeRange (start, end - start)]);
+			start = end;
 		}
 	} else {
 		NSLog (@"%@", msg);

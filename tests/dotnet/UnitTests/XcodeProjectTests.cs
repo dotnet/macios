@@ -120,6 +120,15 @@ namespace Xamarin.Tests {
 			var testDir = Cache.CreateTemporaryDirectory (TestName);
 			var proj = Path.Combine (testDir, $"{TestName}.csproj");
 			DotNet.AssertNew (testDir, "iosbinding");
+			File.WriteAllText (Path.Combine (testDir, "ApiDefinition.cs"), """
+				using Foundation;
+				namespace RemoteXcodeBinding;
+				[BaseType (typeof (NSObject))]
+				interface SwiftBindTest {
+					[Static, Export ("getStringWithMyString:")]
+					string GetString (string myString);
+				}
+				""");
 
 			var xcodeProjName = "TemplateFx";
 			var xcodeProjDir = Path.Combine (testDir, "Xcode project");
@@ -204,10 +213,19 @@ namespace Xamarin.Tests {
 				</Project>
 				"""));
 			var appProperties = GetDefaultProperties (runtimeIdentifiers: "iossimulator-arm64", includeRemoteProperties: true);
-			appProperties ["CopyAppBundle"] = "true";
+			var appDelegate = Path.Combine (appDir, "AppDelegate.cs");
+			File.WriteAllText (appDelegate, File.ReadAllText (appDelegate).Replace ("return true;", """
+				Console.WriteLine (RemoteXcodeBinding.SwiftBindTest.GetString ("Nested XCFramework"));
+						return true;
+				"""));
+			appProperties ["CopyAppBundleToWindows"] = "true";
 			DotNet.AssertBuild (appProject, appProperties);
-			var appFramework = Path.Combine (appDir, "bin", "Debug", ApplePlatform.iOS.ToFramework (), "iossimulator-arm64", "AppBundle", "Consumer.app", "Frameworks", $"{xcodeProjName}.framework", xcodeProjName);
-			Assert.That (appFramework, Does.Exist, "Consumer app includes the framework from the nested binding resource ZIP");
+			var appBundle = Path.Combine (GetObjDir (appProject, ApplePlatform.iOS, "iossimulator-arm64"), "AppBundle.zip");
+			using (var archive = System.IO.Compression.ZipFile.OpenRead (appBundle)) {
+				var binary = archive.GetEntry ($"Frameworks/{xcodeProjName}.framework/{xcodeProjName}");
+				Assert.That (binary, Is.Not.Null, "Consumer app includes the framework from the nested binding resource ZIP");
+				Assert.That (binary?.Length, Is.GreaterThan (0), "Consumer framework binary is not an empty placeholder");
+			}
 
 			rv = DotNet.AssertBuild (proj, properties, target: "Clean");
 			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_CleanXcodeProjects", "Clean Xcode project");

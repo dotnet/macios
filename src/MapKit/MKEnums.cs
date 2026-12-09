@@ -182,7 +182,6 @@ namespace MapKit {
 	}
 
 	/// <summary>Enumerates collision detection modes.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MKAnnotationViewCollisionMode : long {
@@ -190,6 +189,7 @@ namespace MapKit {
 		Rectangle,
 		/// <summary>Indicates that a circle inscribed within the frame rectangle should be used for collision detection.</summary>
 		Circle,
+		/// <summary>Indicates that no collision detection is done.</summary>
 		[TV (14, 0)]
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]

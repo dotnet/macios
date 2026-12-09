@@ -138,8 +138,12 @@
 			Condition="'$(FilterReadyToRunAssemblies)' == 'true' And '$(_R2RInputHashChanged)' == 'false'"
 			AfterTargets="_PrepareForReadyToRunCompilation"
 			BeforeTargets="_CreateR2RImages">
-		<Touch Files="%(_ReadyToRunCompileList.OutputR2RImage)"
-			Condition="Exists('%(_ReadyToRunCompileList.OutputR2RImage)')" />
+		<!-- These are the outputs of _CreateR2RImages, AdditionalOutputs lists the component assemblies of a composite image. -->
+		<ItemGroup>
+			<_R2ROutputsToTouch Include="%(_ReadyToRunCompileList.OutputR2RImage);%(_ReadyToRunCompileList.OutputPDBImage);%(_ReadyToRunCompileList.AdditionalOutputs)" />
+		</ItemGroup>
+		<Touch Files="@(_R2ROutputsToTouch)"
+			Condition="Exists('%(_R2ROutputsToTouch.Identity)')" />
 	</Target>
 
 	<Target Name="_DedupUnrootedReadyToRunPublish"

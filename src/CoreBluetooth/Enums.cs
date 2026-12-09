@@ -174,41 +174,41 @@ namespace CoreBluetooth {
 	[ErrorDomain ("CBATTErrorDomain")]
 	[Native] // NSInteger -> CBError.h
 	public enum CBATTError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The ATT request succeeded.</summary>
 		Success = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The attribute handle is invalid.</summary>
 		InvalidHandle,
-		/// <summary>To be added.</summary>
+		/// <summary>The value of the attribute can't be read.</summary>
 		ReadNotPermitted,
-		/// <summary>To be added.</summary>
+		/// <summary>The value of the attribute can't be written.</summary>
 		WriteNotPermitted,
-		/// <summary>To be added.</summary>
+		/// <summary>The attribute protocol data unit (PDU) is invalid.</summary>
 		InvalidPdu,
-		/// <summary>To be added.</summary>
+		/// <summary>Reading or writing the value of the attribute requires authentication.</summary>
 		InsufficientAuthentication,
-		/// <summary>To be added.</summary>
+		/// <summary>The attribute server doesn't support the request.</summary>
 		RequestNotSupported,
-		/// <summary>To be added.</summary>
+		/// <summary>The specified offset is past the end of the value of the attribute.</summary>
 		InvalidOffset,
-		/// <summary>To be added.</summary>
+		/// <summary>Reading or writing the value of the attribute requires authorization.</summary>
 		InsufficientAuthorization,
-		/// <summary>To be added.</summary>
+		/// <summary>The prepare queue is full, because too many prepare write requests are queued.</summary>
 		PrepareQueueFull,
-		/// <summary>To be added.</summary>
+		/// <summary>No attribute was found in the specified range of attribute handles.</summary>
 		AttributeNotFound,
-		/// <summary>To be added.</summary>
+		/// <summary>The attribute can't be read or written with a read blob request.</summary>
 		AttributeNotLong,
-		/// <summary>To be added.</summary>
+		/// <summary>The encryption key size used to encrypt the link is too small.</summary>
 		InsufficientEncryptionKeySize,
-		/// <summary>To be added.</summary>
+		/// <summary>The length of the value of the attribute is invalid for the operation.</summary>
 		InvalidAttributeValueLength,
-		/// <summary>To be added.</summary>
+		/// <summary>The ATT request ran into an unlikely error and didn't complete.</summary>
 		UnlikelyError,
-		/// <summary>To be added.</summary>
+		/// <summary>Reading or writing the value of the attribute requires encryption.</summary>
 		InsufficientEncryption,
-		/// <summary>To be added.</summary>
+		/// <summary>The attribute type isn't a supported grouping attribute.</summary>
 		UnsupportedGroupType,
-		/// <summary>To be added.</summary>
+		/// <summary>There aren't enough resources to complete the ATT request.</summary>
 		InsufficientResources,
 	}
 

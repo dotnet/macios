@@ -42,13 +42,12 @@ namespace ImageKit {
 		Icon = 1,
 	};
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the ways an <see cref="ImageKit.IKCameraDeviceView" /> can transfer images from the camera.</summary>
 	[Native]
 	public enum IKCameraDeviceViewTransferMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Images are downloaded to files.</summary>
 		File = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Images are downloaded into memory.</summary>
 		Memory = 1,
 	};
 

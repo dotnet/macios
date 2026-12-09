@@ -109,12 +109,28 @@ namespace Xharness.Jenkins.TestTasks {
 
 						try {
 							var execution = ProcessManager.RunAsync (proc, log, timeout + TimeSpan.FromMinutes (3), diagnostics: false);
-							var started = proc.StartTime.ToUniversalTime ();
+							DateTime? started = null;
+							try {
+								started = proc.StartTime.ToUniversalTime ();
+							} catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception) {
+								// The app may already have exited; the execution result below reports that.
+								log.WriteLine ($"Could not get the start time of the test app: {ex.Message}");
+							}
 							using var timeoutCancellation = new System.Threading.CancellationTokenSource ();
 							var timedOut = await Task.WhenAny (execution, Task.Delay (timeout, timeoutCancellation.Token)) != execution;
 							timeoutCancellation.Cancel ();
-							if (timedOut)
-								await ProcessDiagnostics.CollectAndTerminateAsync (ProcessManager, Logs, log, proc.Id, appInformation.BundleExecutable, started);
+							if (timedOut) {
+								// Remember the app's child processes, because they're no longer the app's children once the app is gone.
+								// CollectAndTerminateAsync adds the child processes it finds right before terminating the app.
+								var descendants = ProcessDiagnostics.GetDescendants (proc.Id, log);
+								if (started.HasValue)
+									await ProcessDiagnostics.CollectAndTerminateAsync (ProcessManager, Logs, log, proc.Id, appInformation.BundleExecutable, started.Value, descendants);
+								else
+									log.WriteLine ("Cannot collect hang diagnostics without the test app's start time.");
+								if (!proc.HasExited)
+									await ProcessManager.KillTreeAsync (proc, log, diagnostics: false);
+								ProcessDiagnostics.KillProcessTrees (descendants, log);
+							}
 							result = await execution;
 							result.TimedOut |= timedOut;
 							if (result.TimedOut) {

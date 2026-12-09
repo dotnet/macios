@@ -14,4 +14,9 @@ namespace MySimpleApp {
 			return args.Length;
 		}
 	}
+
+	namespace LibraryWithResources {
+		public class AssemblyReference {
+		}
+	}
 }

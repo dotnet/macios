@@ -10,15 +10,21 @@
 
 namespace AutomaticAssessmentConfiguration {
 
+	/// <summary>Enumerates the errors reported by an assessment session.</summary>
 	[ErrorDomain ("AEAssessmentErrorDomain")]
 	[iOS (13, 4)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum AEAssessmentErrorCode : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
+		/// <summary>The platform doesn't support this assessment session.</summary>
 		UnsupportedPlatform = 2,
+		/// <summary>Multiple participants aren't supported.</summary>
 		MultipleParticipantsNotSupported = 3,
+		/// <summary>Updating the configuration of a running session isn't supported.</summary>
 		ConfigurationUpdatesNotSupported = 4,
+		/// <summary>The required participants aren't available.</summary>
 		RequiredParticipantsNotAvailable = 5,
 	}
 
@@ -31,83 +37,112 @@ namespace AutomaticAssessmentConfiguration {
 		NSString RestrictedSystemParticipants { get; set; }
 	}
 
+	/// <summary>Enumerates the autocorrect modes that can be allowed during an assessment.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (18, 0)]
 	[Mac (15, 0)]
 	[Native]
 	enum AEAutocorrectMode : long {
+		/// <summary>No autocorrection.</summary>
 		None = 0,
+		/// <summary>Spelling autocorrection.</summary>
 		Spelling = 1 << 0,
+		/// <summary>Punctuation autocorrection.</summary>
 		Punctuation = 1 << 1,
 	}
 
+	/// <summary>Enumerates the types of user accounts.</summary>
 	[NoiOS, MacCatalyst (27, 0), Mac (27, 0)]
 	[Native]
 	enum AEUserAccountType : long {
+		/// <summary>Any type of account.</summary>
 		Any = 0,
+		/// <summary>A standard account.</summary>
 		Standard = 1,
+		/// <summary>A guest account.</summary>
 		Guest = 2,
 	}
 
+	/// <summary>Enumerates the items of the Apple menu.</summary>
 	[NoiOS, MacCatalyst (27, 0), Mac (27, 0)]
 	enum AEAppleMenuItem {
+		/// <summary>The About This Mac item.</summary>
 		[Field ("AEAppleMenuItemAboutThisMac")]
 		AboutThisMac,
 
+		/// <summary>The App Store item.</summary>
 		[Field ("AEAppleMenuItemAppStore")]
 		AppStore,
 
+		/// <summary>The Force Quit item.</summary>
 		[Field ("AEAppleMenuItemForceQuit")]
 		ForceQuit,
 
+		/// <summary>The Location item.</summary>
 		[Field ("AEAppleMenuItemLocation")]
 		Location,
 
+		/// <summary>The Lock Screen item.</summary>
 		[Field ("AEAppleMenuItemLockScreen")]
 		LockScreen,
 
+		/// <summary>The Log Out item.</summary>
 		[Field ("AEAppleMenuItemLogout")]
 		Logout,
 
+		/// <summary>The Recent Items item.</summary>
 		[Field ("AEAppleMenuItemRecent")]
 		Recent,
 
+		/// <summary>The Restart item.</summary>
 		[Field ("AEAppleMenuItemRestart")]
 		Restart,
 
+		/// <summary>The Shut Down item.</summary>
 		[Field ("AEAppleMenuItemShutDown")]
 		ShutDown,
 
+		/// <summary>The Sleep item.</summary>
 		[Field ("AEAppleMenuItemSleep")]
 		Sleep,
 
+		/// <summary>The System Information item.</summary>
 		[Field ("AEAppleMenuItemSystemInformation")]
 		SystemInformation,
 
+		/// <summary>The System Settings item.</summary>
 		[Field ("AEAppleMenuItemSystemSettings")]
 		SystemSettings,
 	}
 
+	/// <summary>Enumerates the items of the menu bar.</summary>
 	[NoiOS, MacCatalyst (27, 0), Mac (27, 0)]
 	enum AEMenuBarItem {
+		/// <summary>The battery item.</summary>
 		[Field ("AEMenuBarItemBattery")]
 		Battery,
 
+		/// <summary>The Bluetooth item.</summary>
 		[Field ("AEMenuBarItemBluetooth")]
 		Bluetooth,
 
+		/// <summary>The clock item.</summary>
 		[Field ("AEMenuBarItemClock")]
 		Clock,
 
+		/// <summary>The displays item.</summary>
 		[Field ("AEMenuBarItemDisplays")]
 		Displays,
 
+		/// <summary>The keyboard item.</summary>
 		[Field ("AEMenuBarItemKeyboard")]
 		Keyboard,
 
+		/// <summary>The volume item.</summary>
 		[Field ("AEMenuBarItemVolume")]
 		Volume,
 
+		/// <summary>The Wi-Fi item.</summary>
 		[Field ("AEMenuBarItemWifi")]
 		Wifi,
 	}

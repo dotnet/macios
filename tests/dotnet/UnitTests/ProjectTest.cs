@@ -571,6 +571,107 @@ namespace Xamarin.Tests {
 			Assert.That (substitutionsPath, Does.Exist, "Preparation must regenerate missing substitutions");
 		}
 
+		[TestCase (ApplePlatform.iOS, "ios-arm64", false)]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", null)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", false)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", null)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64", false)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64", null)]
+		public void NativeAotBundleResources (ApplePlatform platform, string runtimeIdentifiers, bool? bundleOriginalResources)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var project = "AppWithLibraryWithResourcesReference";
+			var libraryProjectPath = GetProjectPath ("LibraryWithResources", platform: platform);
+			var projectPath = GetProjectPath (project, runtimeIdentifiers: runtimeIdentifiers, platform: platform, out var appPath, configuration: "Release");
+			Clean (libraryProjectPath);
+			Clean (projectPath);
+
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["Configuration"] = "Release";
+			properties ["PublishAot"] = "true";
+			properties ["_IsPublishing"] = "true";
+			if (bundleOriginalResources.HasValue)
+				properties ["BundleOriginalResources"] = bundleOriginalResources.Value ? "true" : "false";
+			properties ["IncludeNativeAotResourceControl"] = "true";
+			DotNet.AssertBuild (projectPath, properties);
+
+			var usesOriginalResources = bundleOriginalResources ?? Version.Parse (Configuration.DotNetTfm.Replace ("net", "")).Major >= 10;
+			var resourcePrefix = platform == ApplePlatform.MacOSX ? "__xammac_" : "__monotouch_";
+			var libraryAssemblyPath = Path.Combine (GetBinDir (libraryProjectPath, platform, "", "Release"), "LibraryWithResources.dll");
+			using var libraryAssembly = AssemblyDefinition.ReadAssembly (libraryAssemblyPath);
+			var bundleResources = libraryAssembly.MainModule.Resources.OfType<EmbeddedResource> ()
+				.Where (v => v.Name.StartsWith (resourcePrefix, StringComparison.OrdinalIgnoreCase))
+				.ToArray ();
+			Assert.That (bundleResources, Is.Not.Empty, "Embedded bundle resources");
+			var bundleResourceNames = bundleResources.Select (v => v.Name).ToArray ();
+			if (usesOriginalResources) {
+				Assert.That (bundleResourceNames, Has.Some.StartsWith ($"{resourcePrefix}item_ImageAsset_"), "Original library image assets");
+				Assert.That (bundleResourceNames, Has.Some.StartsWith ($"{resourcePrefix}item_InterfaceDefinition_"), "Original library storyboard");
+			}
+
+			var objDir = GetObjDir (projectPath, platform, runtimeIdentifiers, "Release");
+			var resourceRuntimeIdentifiers = runtimeIdentifiers.Split (';');
+			AssertResourceExclusions ();
+
+			var resourcesDirectory = GetResourcesDirectory (platform, appPath);
+			var assetsCar = Path.Combine (resourcesDirectory, "Assets.car");
+			AssertBundledResources ();
+
+			var imagePath = Path.Combine (resourcesDirectory, "library-image.png");
+			Assert.That (imagePath, Does.Exist, "The library resource must be extracted into the app bundle");
+			var executable = File.ReadAllBytes (GetNativeExecutable (platform, appPath));
+			var controlResource = libraryAssembly.MainModule.Resources.OfType<EmbeddedResource> ().Single (v => v.Name == "LibraryWithResources.ResourceControl.txt");
+			Assert.That (executable.AsSpan ().IndexOf (controlResource.GetResourceData ()), Is.GreaterThanOrEqualTo (0), "The referenced library's ordinary managed resource must remain embedded");
+			var imageResource = bundleResources.Single (v => v.Name.EndsWith ("library-image.png", StringComparison.OrdinalIgnoreCase));
+			Assert.That (executable.AsSpan ().IndexOf (imageResource.GetResourceData ()), Is.EqualTo (-1), "The executable must not embed the extracted image");
+
+			var unpackedResourcesCache = Path.Combine (objDir, "resourcestamps", "cache", "_UnpackedResourcesWithModuleIds.items");
+			Assert.That (unpackedResourcesCache, Does.Exist, "Extracted resource cache");
+			File.Delete (unpackedResourcesCache);
+			var result = DotNet.AssertBuild (projectPath, properties);
+			AssertTargetExecuted (BinLog.GetAllTargets (result.BinLogPath), "_ExecutePrepareAssemblies", "Regenerated extraction cache");
+			Assert.That (unpackedResourcesCache, Does.Exist, "The extracted resource cache must be preserved");
+			AssertResourceExclusions ();
+			AssertBundledResources ();
+
+			result = DotNet.AssertBuild (projectPath, properties);
+			AssertTargetNotExecuted (BinLog.GetAllTargets (result.BinLogPath), "_ExecutePrepareAssemblies", "Incremental preparation after cache regeneration");
+			Assert.That (unpackedResourcesCache, Does.Exist, "IncrementalClean must preserve the extracted resource cache");
+			AssertResourceExclusions ();
+			AssertBundledResources ();
+
+			void AssertBundledResources ()
+			{
+				var imageAssets = AssetsTest.FindImageAssetNames (assetsCar, AssetsTest.GetFullSdkVersion (platform, runtimeIdentifiers));
+				Assert.That (imageAssets, Does.Contain ("AppImage"), "App-owned image asset");
+				if (usesOriginalResources)
+					Assert.That (imageAssets, Does.Contain ("Image"), "Library image asset");
+				Assert.That (Path.Combine (resourcesDirectory, "Main.storyboardc", "Info.plist"), Does.Exist, "Compiled library storyboard");
+			}
+
+			void AssertResourceExclusions ()
+			{
+				using var currentLibraryAssembly = AssemblyDefinition.ReadAssembly (libraryAssemblyPath);
+				var currentBundleResources = currentLibraryAssembly.MainModule.Resources.OfType<EmbeddedResource> ()
+					.Where (v => v.Name.StartsWith (resourcePrefix, StringComparison.OrdinalIgnoreCase))
+					.Select (v => v.Name)
+					.ToArray ();
+				Assert.That (currentBundleResources, Is.EquivalentTo (bundleResourceNames), "Building the app must not remove library bundle resources");
+
+				foreach (var runtimeIdentifier in resourceRuntimeIdentifiers) {
+					var substitutionsPath = Path.Combine (GetObjDir (projectPath, platform, runtimeIdentifier, "Release"), "nativeaot-resource-substitutions.xml");
+					var substitutions = System.Xml.Linq.XDocument.Load (substitutionsPath);
+					var assemblySubstitutions = substitutions.Descendants ("assembly")
+						.Single (v => (string?) v.Attribute ("fullname") == "LibraryWithResources")
+						.Elements ("resource")
+						.Select (v => (string?) v.Attribute ("name"));
+					Assert.That (assemblySubstitutions, Is.EquivalentTo (bundleResourceNames), $"ILC bundle-resource exclusions for {runtimeIdentifier}");
+				}
+			}
+		}
+
 		[Test]
 		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64")]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64")]
@@ -1098,6 +1199,38 @@ namespace Xamarin.Tests {
 			var appExecutable = GetNativeExecutable (platform, appPath);
 			Assert.That (appExecutable, Does.Exist, "There is an executable");
 			ExecuteWithMagicWordAndAssert (platform, runtimeIdentifiers, appExecutable);
+		}
+
+		[Test]
+		[TestCase (ApplePlatform.iOS)]
+		[TestCase (ApplePlatform.TVOS)]
+		[TestCase (ApplePlatform.MacCatalyst)]
+		[TestCase (ApplePlatform.MacOSX)]
+		public void BindingWithObsoleteNativeLibrary (ApplePlatform platform)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+
+			var project_path = GetProjectPath ("BindingOldStyle", platform: platform);
+			Clean (project_path);
+
+			var properties = GetDefaultProperties ();
+			properties ["NoBindingEmbedding"] = "true";
+			DotNet.AssertRestore (project_path, properties);
+
+			foreach (var version in new [] { "12.0", "13.0" }) {
+				properties ["TargetFrameworkVersion"] = version;
+				var expectError = version != "12.0";
+				var rv = DotNet.Execute ("build", project_path, properties, assert_success: !expectError, target: "_PrepareNativeReferences", extraArguments: ["--no-restore"]);
+				var errors = BinLog.GetBuildLogErrors (rv.BinLogPath).ToArray ();
+				var warnings = BinLog.GetBuildLogWarnings (rv.BinLogPath).FilterWarnings (platform).ToArray ();
+				Assert.That (rv.ExitCode, expectError ? Is.Not.EqualTo (0) : Is.EqualTo (0), $"Exit code (.NET {version})");
+				Assert.That (errors.Length, Is.EqualTo (expectError ? 1 : 0), $"Error count (.NET {version})");
+				Assert.That (warnings.Length, Is.EqualTo (expectError ? 0 : 1), $"Warning count (.NET {version})");
+				if (expectError)
+					Assert.That (errors [0].Message, Is.EqualTo ("The ObjcBindingNativeLibrary item group is not supported in .NET 13+. Use NativeReference instead."), $"Error message (.NET {version})");
+				else
+					Assert.That (warnings [0].Message, Is.EqualTo ("The ObjcBindingNativeLibrary item group is deprecated and will not be supported in .NET 13+. Use NativeReference instead."), $"Warning message (.NET {version})");
+			}
 		}
 
 		[Test]
@@ -2733,7 +2866,7 @@ namespace Xamarin.Tests {
 			} else {
 				var rv = DotNet.AssertBuildFailure (project_path, properties);
 				var errors = BinLog.GetBuildLogErrors (rv.BinLogPath).ToList ();
-				Assert.That (errors [0].Message, Does.Contain ("Error loading Entitlements.plist template 'Entitlements.plist'"), "Message");
+				Assert.That (errors [0].Message, Does.StartWith ("Error loading '").And.Contain ("Entitlements.plist"), "Message");
 			}
 		}
 
@@ -3523,6 +3656,7 @@ namespace Xamarin.Tests {
 			var project_path = GetProjectPath ("TrimmerMetadata", platform: platform);
 			Clean (project_path);
 			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["MtouchLink"] = "SdkOnly";
 			properties ["UseMonoRuntime"] = "false";
 			properties ["_ExportSymbolsExplicitly"] = "true";
 			if (hasExportedSymbols)

@@ -769,7 +769,6 @@ F:HomeKit.HMServiceType.WiFiRouter
 F:HomeKit.HMServiceType.WiFiSatellite
 F:IdentityLookup.ILMessageFilterAction.Promotion
 F:IdentityLookup.ILMessageFilterAction.Transaction
-F:ImageKit.IKCameraDeviceViewDisplayMode.None
 F:ImageKit.IKScannerDeviceViewDisplayMode.None
 F:Intents.INCallDestinationType.CallBack
 F:Intents.INCallRecordType.InProgress

@@ -31,14 +31,14 @@
 
 namespace ImageKit {
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the ways an <see cref="ImageKit.IKCameraDeviceView" /> can display the camera contents.</summary>
 	[Native]
 	public enum IKCameraDeviceViewDisplayMode : long {
+		/// <summary>No display mode.</summary>
 		None = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>The contents are shown in a table.</summary>
 		Table = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The contents are shown as icons.</summary>
 		Icon = 1,
 	};
 

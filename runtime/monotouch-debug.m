@@ -567,9 +567,9 @@ monotouch_connect_wifi (NSMutableArray *ips)
 			tv.tv_sec = connection_timeout;
 			tv.tv_usec = 0;
 			
-			memset (&rset, 0, sizeof (rset));
-			memset (&wset, 0, sizeof (wset));
-			memset (&xset, 0, sizeof (xset));
+			FD_ZERO (&rset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
+			FD_ZERO (&wset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
+			FD_ZERO (&xset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
 			
 			for (i = 0; i < ip_count; i++) {
 				if (sockets[i] < 0)
@@ -714,7 +714,7 @@ monotouch_connect_usb ()
 	start.tv_sec = 0;
 	start.tv_usec = 0;
 	do {
-		memset (&rset, 0, sizeof (rset));
+		FD_ZERO (&rset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
 		FD_SET (listen_socket, &rset);
 
 		do {
@@ -847,7 +847,7 @@ port_forward_thread (void *arg)
 			// tearing down the connection. Rebuild the fd_set on each select attempt, since
 			// select modifies it (and leaves it unspecified on EINTR).
 			do {
-				memset (&rset, 0, sizeof (rset));
+				FD_ZERO (&rset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
 				FD_SET (src_fd, &rset);
 				FD_SET (dst_fd, &rset);
 				int maxfd = (src_fd > dst_fd ? src_fd : dst_fd) + 1;
@@ -1148,9 +1148,9 @@ int monotouch_debug_connect (NSMutableArray *ips, int debug_port, int output_por
 		tv.tv_sec = 2;
 		tv.tv_usec = 0;
 		
-		memset (&rset, 0, sizeof (rset));
-		memset (&wset, 0, sizeof (wset));
-		memset (&xset, 0, sizeof (xset));
+		FD_ZERO (&rset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
+		FD_ZERO (&wset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
+		FD_ZERO (&xset); // NOLINT(clang-analyzer-security.insecureAPI.bzero)
 		
 		for (i = 0; i < ip_count; i++) {
 			if (sockets[i] < 0)

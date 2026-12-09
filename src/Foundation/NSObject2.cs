@@ -353,20 +353,6 @@ namespace Foundation {
 			InitializeObject (alloced);
 		}
 
-		internal readonly struct UnregisteredNativeWrapper { }
-
-		internal NSObject (NativeHandle handle, UnregisteredNativeWrapper _)
-		{
-			if (!Runtime.TryGetIsUserType (handle, out var isUserType, out var errorMessage))
-				throw new InvalidOperationException ($"Could not inspect the native object to wrap: {errorMessage}");
-			if (isUserType)
-				throw new InvalidOperationException ("A native object backed by a managed type cannot be wrapped without registration.");
-
-			IsDirectBinding = true;
-			this.handle = handle;
-			CreateManagedRef (isUserType: false, retain: true);
-		}
-
 		~NSObject ()
 		{
 			Dispose (false);

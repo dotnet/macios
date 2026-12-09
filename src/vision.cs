@@ -3868,6 +3868,22 @@ namespace Vision {
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNSaliencyImageObservation [] SaliencyResults { get; }
 #endif
+#else
+		/// <summary>Gets the observations returned by the request, with the wrong element type.</summary>
+		/// <value>The observations are actually <see cref="VNSaliencyImageObservation" /> instances, not <see cref="VNRecognizedTextObservation" /> instances.</value>
+		/// <remarks>Use <see cref="SaliencyResults" /> instead. Calling this property can prevent <see cref="SaliencyResults" /> from returning the observations correctly.</remarks>
+		[Obsolete ("Use 'SaliencyResults' instead.")]
+		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
+		VNRecognizedTextObservation [] Results { get; }
+
+		/// <summary>Gets the observations that identify the parts of the image most likely to attract attention.</summary>
+		/// <value>The saliency observations, or <see langword="null" /> if the request failed.</value>
+		/// <remarks>Read this property after the request has been processed. Don't call the obsolete <see cref="Results" /> property, because it can prevent this property from working correctly.</remarks>
+		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[Sealed]
+		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
+		VNSaliencyImageObservation [] SaliencyResults { get; }
 #endif
 
 		// We must inline the following 5 properties

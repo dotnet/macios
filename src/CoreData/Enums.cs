@@ -130,14 +130,14 @@ namespace CoreData {
 	}
 
 	// NUInteger -> NSManagedObjectContext.h
-	/// <summary>Enumerates types of concurrenty patterns that can be used by a <see cref="CoreData.NSManagedObjectContext" />.</summary>
+	/// <summary>Enumerates types of concurrency patterns that can be used by a <see cref="CoreData.NSManagedObjectContext" />.</summary>
 	[Native]
 	public enum NSManagedObjectContextConcurrencyType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The context can only be used from the thread that created it. This type is deprecated.</summary>
 		Confinement,
-		/// <summary>To be added.</summary>
+		/// <summary>The context creates and manages a private queue.</summary>
 		PrivateQueue,
-		/// <summary>To be added.</summary>
+		/// <summary>The context is associated with the main queue.</summary>
 		MainQueue,
 	}
 

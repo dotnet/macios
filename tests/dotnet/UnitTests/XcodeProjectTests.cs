@@ -146,8 +146,8 @@ namespace Xamarin.Tests {
 			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName);
 			var resourcePackage = Path.Combine (testDir, "bin", "Debug", ApplePlatform.iOS.ToFramework (), $"{TestName}.resources.zip");
 			using (var archive = System.IO.Compression.ZipFile.OpenRead (resourcePackage)) {
-				var frameworkZip = archive.GetEntry ($"{xcodeProjName}{ApplePlatform.iOS.AsString ()}.xcframework.zip");
-				Assert.That (frameworkZip, Is.Not.Null, "Zipped XCFramework packaged on Windows");
+				var frameworkZip = archive.GetEntry ($"{xcodeProjName}{ApplePlatform.iOS.AsString ()}.xcframework.zip")
+					?? throw new AssertionException ("Zipped XCFramework was not packaged on Windows.");
 				using var frameworkStream = frameworkZip.Open ();
 				using var framework = new System.IO.Compression.ZipArchive (frameworkStream, System.IO.Compression.ZipArchiveMode.Read);
 				var binary = framework.GetEntry ($"{xcodeProjName}{ApplePlatform.iOS.AsString ()}.xcframework/ios-arm64/{xcodeProjName}.framework/{xcodeProjName}");

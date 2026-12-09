@@ -225,7 +225,7 @@ namespace CoreData {
 		StringTooShort = 1670,
 		/// <summary>Indicates that a pattern failed to match a string.</summary>
 		StringPatternMatching = 1680,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that a URI value can't be represented as a string.</summary>
 		[MacCatalyst (13, 1)]
 		InvalidUri = 1690,
 	}

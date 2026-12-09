@@ -887,20 +887,20 @@ extern "C" {
 static void
 exception_handler (NSException *exc)
 {
-	LOG (PRODUCT ": Received unhandled ObjectiveC exception: %@ %@", [exc name], [exc reason]);
+	LOG_OBJC (PRODUCT ": Received unhandled ObjectiveC exception: %@ %@", [exc name], [exc reason]);
 
 	XamarinGCHandle* exc_handle = [[exc userInfo] objectForKey: @"XamarinManagedExceptionHandle"];
 	if (exc_handle != NULL) {
 		GCHandle exception_gchandle = [exc_handle getHandle];
 		if (exception_gchandle != INVALID_GCHANDLE) {
 			xamarin_bridge_raise_unhandled_exception_event (exception_gchandle);
-			PRINT ("Received unhandled Objective-C exception that was marshalled from a managed exception: %@", exc);
+			PRINT_OBJC ("Received unhandled Objective-C exception that was marshalled from a managed exception: %@", exc);
 			abort ();
 		}
 	}
 
 	if (xamarin_handling_unhandled_exceptions == 1) {
-		PRINT ("Detected recursion when handling uncaught Objective-C exception: %@", exc);
+		PRINT_OBJC ("Detected recursion when handling uncaught Objective-C exception: %@", exc);
 		abort ();
 	}
 
@@ -1938,7 +1938,7 @@ xamarin_process_nsexception_using_mode (NSException *ns_exception, bool throwMan
 
 	if (exception_gchandle != INVALID_GCHANDLE) {
 		PRINT (PRODUCT ": Got an exception while executing the MarshalObjectiveCException event (this exception will be ignored):");
-		PRINT ("%@", xamarin_print_all_exceptions (exception_gchandle));
+		PRINT_OBJC ("%@", xamarin_print_all_exceptions (exception_gchandle));
 		xamarin_gchandle_free (exception_gchandle);
 		exception_gchandle = INVALID_GCHANDLE;
 	}
@@ -1984,7 +1984,7 @@ xamarin_process_nsexception_using_mode (NSException *ns_exception, bool throwMan
 			handle = xamarin_create_ns_exception (ns_exception, &exception_gchandle);
 			if (exception_gchandle != INVALID_GCHANDLE) {
 				PRINT (PRODUCT ": Got an exception while creating a managed NSException wrapper (will throw this exception instead):");
-				PRINT ("%@", xamarin_print_all_exceptions (exception_gchandle));
+				PRINT_OBJC ("%@", xamarin_print_all_exceptions (exception_gchandle));
 				handle = exception_gchandle;
 				exception_gchandle = INVALID_GCHANDLE;
 			}
@@ -2024,7 +2024,7 @@ xamarin_process_managed_exception (MonoObject *exception)
 
 	if (exception_gchandle != INVALID_GCHANDLE) {
 		PRINT (PRODUCT ": Got an exception while executing the MarshalManagedException event (this exception will be ignored):");
-		PRINT ("%@", xamarin_print_all_exceptions (exception_gchandle));
+		PRINT_OBJC ("%@", xamarin_print_all_exceptions (exception_gchandle));
 		xamarin_gchandle_free (exception_gchandle);
 		exception_gchandle = INVALID_GCHANDLE;
 		mode = MarshalManagedExceptionModeDefault;
@@ -2043,7 +2043,7 @@ xamarin_process_managed_exception (MonoObject *exception)
 		
 		if (exception_gchandle != INVALID_GCHANDLE) {
 			PRINT (PRODUCT ": Got an exception while unwrapping a managed NSException wrapper (this exception will be ignored):");
-			PRINT ("%@", xamarin_print_all_exceptions (exception_gchandle));
+			PRINT_OBJC ("%@", xamarin_print_all_exceptions (exception_gchandle));
 			xamarin_gchandle_free (exception_gchandle);
 			exception_gchandle = INVALID_GCHANDLE;
 			ns_exc = NULL;
@@ -2061,7 +2061,7 @@ xamarin_process_managed_exception (MonoObject *exception)
 			fullname = xamarin_get_object_type_fullname (handle, &exception_gchandle);
 			if (exception_gchandle != INVALID_GCHANDLE) {
 				PRINT (PRODUCT ": Got an exception when trying to get the typename for an exception (this exception will be ignored):");
-				PRINT ("%@", xamarin_print_all_exceptions (exception_gchandle));
+				PRINT_OBJC ("%@", xamarin_print_all_exceptions (exception_gchandle));
 				xamarin_gchandle_free (exception_gchandle);
 				exception_gchandle = INVALID_GCHANDLE;
 				name = @"Unknown type";
@@ -2073,7 +2073,7 @@ xamarin_process_managed_exception (MonoObject *exception)
 			reason = xamarin_print_all_exceptions (handle);
 			if (exception_gchandle != INVALID_GCHANDLE) {
 				PRINT (PRODUCT ": Got an exception when trying to get the message for an exception (this exception will be ignored):");
-				PRINT ("%@", xamarin_print_all_exceptions (exception_gchandle));
+				PRINT_OBJC ("%@", xamarin_print_all_exceptions (exception_gchandle));
 				xamarin_gchandle_free (exception_gchandle);
 				exception_gchandle = INVALID_GCHANDLE;
 				reason = @"Unknown message";
@@ -2586,27 +2586,33 @@ xamarin_printf (const char *format, ...)
 }
 
 void
+xamarin_objc_printf (const char *format, ...)
+{
+	va_list list;
+	va_start (list, format);
+	NSString *message = [[NSString alloc] initWithFormat: [NSString stringWithUTF8String: format] arguments: list];
+	va_end (list);
+
+	NSLog (@"%@", message);
+	objc_release (message);
+}
+
+void
 xamarin_vprintf (const char *format, va_list args)
 {
-	NSString *message = nil;
-	if (strstr (format, "%@") == NULL) {
-		// Use C formatting for C-only format strings so %s preserves UTF-8 bytes.
-		char *formatted = NULL;
-		va_list args_copy;
-		va_copy (args_copy, args);
-		int (*vasprintf_fn) (char **, const char *, va_list) = vasprintf;
-		int length = vasprintf_fn (&formatted, format, args_copy);
-		va_end (args_copy);
-		if (length < 0) {
-			fprintf (stderr, PRODUCT ": Failed to format a log message: %s\n", strerror (errno));
-			return;
-		}
-		message = [[NSString alloc] initWithBytes: formatted length: (NSUInteger) length encoding: NSUTF8StringEncoding];
-		free (formatted);
-	} else {
-		message = [[NSString alloc] initWithFormat: [NSString stringWithUTF8String: format] arguments: args];
+	char *formatted = NULL;
+	va_list args_copy;
+	va_copy (args_copy, args);
+	int (*vasprintf_fn) (char **, const char *, va_list) = vasprintf;
+	int length = vasprintf_fn (&formatted, format, args_copy);
+	va_end (args_copy);
+	if (length < 0) {
+		fprintf (stderr, PRODUCT ": Failed to format a log message: %s\n", strerror (errno));
+		return;
 	}
 
+	NSString *message = [[NSString alloc] initWithBytes: formatted length: (NSUInteger) length encoding: NSUTF8StringEncoding];
+	free (formatted);
 	if (message == nil) {
 		fprintf (stderr, PRODUCT ": Failed to decode a log message as UTF-8\n");
 		return;

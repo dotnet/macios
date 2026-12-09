@@ -117,14 +117,14 @@ namespace ImageKit {
 		Memory = 1,
 	};
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the ways an <see cref="ImageKit.IKScannerDeviceView" /> can display the scanner controls.</summary>
 	[Native]
 	public enum IKScannerDeviceViewDisplayMode : long {
+		/// <summary>No display mode.</summary>
 		None = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>A simple set of scanner controls is shown.</summary>
 		Simple = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>An advanced set of scanner controls is shown.</summary>
 		Advanced = 1,
 	};
 

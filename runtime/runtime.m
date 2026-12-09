@@ -2589,21 +2589,27 @@ xamarin_printf (const char *format, ...)
 void
 xamarin_printf_string (const char *message)
 {
-	xamarin_printf ("%s", message == NULL ? "(null)" : message);
+	xamarin_c_printf ("%s", message == NULL ? "(null)" : message);
 }
 
 static NSString *xamarin_string_with_objc_format (NSString *format, va_list args);
+
+void
+xamarin_c_printf (const char *format, ...)
+{
+	va_list list;
+	va_start (list, format);
+	xamarin_c_vprintf (format, list);
+	va_end (list);
+}
 
 void
 xamarin_objc_printf (const char *format, ...)
 {
 	va_list list;
 	va_start (list, format);
-	NSString *message = xamarin_string_with_objc_format ([NSString stringWithUTF8String: format], list);
+	xamarin_vprintf (format, list);
 	va_end (list);
-
-	NSLog (@"%@", message);
-	objc_release (message);
 }
 
 static NSString *
@@ -2616,32 +2622,12 @@ xamarin_string_with_objc_format (NSString *format, va_list args)
 	return message;
 }
 
-static bool
-xamarin_format_uses_objc_string (const char *format)
+void
+xamarin_vprintf (const char *format, va_list args)
 {
-	while (*format != '\0') {
-		if (*format++ != '%')
-			continue;
-		if (*format == '%') {
-			format++;
-			continue;
-		}
-
-		while (*format != '\0') {
-			// %C and %S use NSString's UTF-16 conversions for legacy callers.
-			if (*format == '@' || *format == 'C' || *format == 'S')
-				return true;
-			if (strchr ("diouxXfFeEgGaAcspnDUO", *format) != NULL) {
-				format++;
-				break;
-			}
-			if (*format == '%')
-				break;
-			format++;
-		}
-	}
-
-	return false;
+	NSString *message = xamarin_string_with_objc_format ([NSString stringWithUTF8String: format], args);
+	NSLog (@"%@", message);
+	objc_release (message);
 }
 
 static NSUInteger
@@ -2693,16 +2679,8 @@ xamarin_replace_invalid_utf8 (char *bytes, NSUInteger length)
 }
 
 void
-xamarin_vprintf (const char *format, va_list args)
+xamarin_c_vprintf (const char *format, va_list args)
 {
-	if (xamarin_format_uses_objc_string (format)) {
-		// Preserve NSString formatting for callers compiled against older headers.
-		NSString *message = xamarin_string_with_objc_format ([NSString stringWithUTF8String: format], args);
-		NSLog (@"%@", message);
-		objc_release (message);
-		return;
-	}
-
 	char *formatted = NULL;
 	va_list args_copy;
 	va_copy (args_copy, args);

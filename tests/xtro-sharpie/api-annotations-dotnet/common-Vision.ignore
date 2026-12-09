@@ -27,6 +27,7 @@
 !unknown-native-enum! VNDetectFaceCaptureQualityRequestRevision bound
 !unknown-native-enum! VNDetectHumanRectanglesRequestRevision bound
 !unknown-native-enum! VNGenerateAttentionBasedSaliencyImageRequestRevision bound
+!unknown-native-enum! VNGenerateForegroundInstanceMaskRequestRevision bound
 !unknown-native-enum! VNGenerateImageFeaturePrintRequestRevision bound
 !unknown-native-enum! VNGenerateObjectnessBasedSaliencyImageRequestRevision bound
 !unknown-native-enum! VNRecognizeAnimalsRequestRevision bound

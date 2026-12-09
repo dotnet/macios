@@ -128,6 +128,8 @@ extends:
             enabled: false
             justificationForDisabling: CodeQL only runs on main
     stages:
+      - template: templates/governance/devskim.yml
+
       - template: templates/main-stage.yml
         parameters:
           xcodeChannel: $(xcodeChannel)

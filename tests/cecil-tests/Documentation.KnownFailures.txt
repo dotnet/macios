@@ -439,7 +439,6 @@ F:CoreServices.FSEventStreamCreateFlags.UseExtendedData
 F:CoreServices.FSEventStreamCreateFlags.WithDocId
 F:CoreServices.FSEventStreamEventFlags.ItemCloned
 F:CoreServices.LSResult.MalformedLocErr
-F:CoreSpotlight.CSIndexErrorCode.MismatchedClientState
 F:CoreSpotlight.CSSearchQuerySourceOptions.AllowMail
 F:CoreSpotlight.CSSearchQuerySourceOptions.Default
 F:CoreText.CTFontManagerError.AssetNotFound

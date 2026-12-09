@@ -48620,7 +48620,6 @@ T:CoreVideo.CVPixelFormatComponentRangeKeys
 T:CoreVideo.CVPixelFormatKeys
 T:CoreVideo.CVPixelFormatTypeExtensions
 T:CoreWlan.CWChannel
-T:CoreWlan.CWIbssModeSecurity
 T:CoreWlan.CWKeychain
 T:CoreWlan.CWMutableConfiguration
 T:CoreWlan.CWMutableNetworkProfile

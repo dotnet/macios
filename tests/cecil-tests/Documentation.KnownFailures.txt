@@ -1,4 +1,3 @@
-F:AddressBook.ABPropertyType.MultiMask
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
 F:ARKit.ARErrorCode.GeoTrackingFailed
 F:ARKit.ARErrorCode.GeoTrackingNotAvailableAtLocation

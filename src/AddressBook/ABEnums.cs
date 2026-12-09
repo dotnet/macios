@@ -315,6 +315,7 @@ namespace AddressBook {
 		///         </summary>
 		MultiDictionary = MultiMask | Dictionary,
 
+		/// <summary>The bit that's set for multi-value property types.</summary>
 		MultiMask = (1 << 8),
 	}
 

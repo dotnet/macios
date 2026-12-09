@@ -3854,23 +3854,21 @@ namespace Vision {
 		NativeHandle Constructor ([NullAllowed] VNRequestCompletionHandler completionHandler);
 
 #if XAMCORE_5_0
-		/// <inheritdoc cref="SaliencyResults" />
+		/// <summary>Gets the observations that identify the parts of the image most likely to attract attention.</summary>
+		/// <value>The saliency observations, or <see langword="null" /> if the request failed.</value>
+		/// <remarks>Read this property after the request has been processed.</remarks>
 		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNSaliencyImageObservation [] Results { get; }
-#else
-		[Obsolete ("Use 'SaliencyResults' instead. This property has the wrong result type.")]
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
-		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
-		VNRecognizedTextObservation [] Results { get; }
-#endif
 
-		/// <summary>Gets the observations that identify the parts of the image most likely to attract attention.</summary>
-		/// <value>The saliency observations, or <see langword="null" /> if the request has not run successfully.</value>
+#if !XAMCORE_6_0
+		[Obsolete ("Use 'Results' instead.")]
 		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 		[Sealed]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNSaliencyImageObservation [] SaliencyResults { get; }
+#endif
+#endif
 
 		// We must inline the following 5 properties
 		// ('Revision', 'WeakSupportedRevisions', 'SupportedRevisions', 'DefaultRevision' and 'CurrentRevision')
@@ -5119,6 +5117,26 @@ namespace Vision {
 		/// <summary>Gets or sets the revision of the algorithm used to generate foreground instance masks.</summary>
 		[Export ("revision")]
 		VNGenerateForegroundInstanceMaskRequestRevision Revision { get; set; }
+
+		/// <summary>Gets the supported algorithm revisions as an index set.</summary>
+		[Static]
+		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
+		NSIndexSet WeakSupportedRevisions { get; }
+
+		/// <summary>Gets the supported algorithm revisions.</summary>
+		[Static]
+		[Wrap ("GetSupportedVersions<VNGenerateForegroundInstanceMaskRequestRevision> (WeakSupportedRevisions)")]
+		VNGenerateForegroundInstanceMaskRequestRevision [] SupportedRevisions { get; }
+
+		/// <summary>Gets the revision used when no revision is specified.</summary>
+		[Static]
+		[Export ("defaultRevision")]
+		VNGenerateForegroundInstanceMaskRequestRevision DefaultRevision { get; }
+
+		/// <summary>Gets the latest revision supported by the operating system.</summary>
+		[Static]
+		[Export ("currentRevision")]
+		VNGenerateForegroundInstanceMaskRequestRevision CurrentRevision { get; }
 	}
 
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]

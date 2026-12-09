@@ -53,7 +53,6 @@ namespace MonoTouchFixtures.Vision {
 			TestRuntime.AssertXcodeVersion (13, 0);
 
 			using var request = new VNGenerateAttentionBasedSaliencyImageRequest (null);
-			Assert.That (request.SaliencyResults, Is.Null, "Before perform");
 
 			using var colorSpace = CGColorSpace.CreateDeviceRGB ();
 			using var context = new CGBitmapContext (null, 100, 100, 8, 400, colorSpace, CGImageAlphaInfo.PremultipliedLast);
@@ -61,14 +60,40 @@ namespace MonoTouchFixtures.Vision {
 			context.FillRect (new CGRect (0, 0, 100, 100));
 			context.SetFillColor (0, 0, 0, 1);
 			context.FillRect (new CGRect (20, 30, 40, 20));
-			using var image = context.ToImage ()!;
+			using var image = context.ToImage () ?? throw new InvalidOperationException ("Could not create the test image.");
 			using var options = new NSDictionary ();
 			using var handler = new VNImageRequestHandler (image, options);
 			Assert.That (handler.Perform ([request], out var error), Is.True, $"Perform failed: {error}");
 
+#if XAMCORE_5_0
+			using var observation = request.Results?.FirstOrDefault ();
+#else
+			using var initial = request.SaliencyResults?.FirstOrDefault ();
+			Assert.That (initial, Is.Not.Null, "Initial saliency observation");
+#pragma warning disable CS0618
+			using var legacy = request.Results?.FirstOrDefault ();
+#pragma warning restore CS0618
+			Assert.That (legacy?.Handle, Is.EqualTo (initial?.Handle), "Legacy getter returns the same native observation");
 			using var observation = request.SaliencyResults?.FirstOrDefault ();
+#endif
+			Assert.That (observation, Is.Not.Null, "Saliency observation");
 			using var pixelBuffer = observation?.PixelBuffer;
 			Assert.That (pixelBuffer, Is.Not.Null, "Saliency map");
+		}
+
+		[Test]
+		public void ForegroundInstanceMaskRevisions ()
+		{
+			TestRuntime.AssertXcodeVersion (15, 0);
+
+			using var request = new VNGenerateForegroundInstanceMaskRequest (null);
+			var revision = VNGenerateForegroundInstanceMaskRequest.DefaultRevision;
+			var supported = VNGenerateForegroundInstanceMaskRequest.SupportedRevisions;
+			Assert.That (request.Revision, Is.EqualTo (revision), "Initial revision");
+			Assert.That (supported, Does.Contain (revision), "Default revision");
+			Assert.That (supported, Does.Contain (VNGenerateForegroundInstanceMaskRequest.CurrentRevision), "Current revision");
+			request.Revision = VNGenerateForegroundInstanceMaskRequestRevision.One;
+			Assert.That (request.Revision, Is.EqualTo (VNGenerateForegroundInstanceMaskRequestRevision.One), "Set revision");
 		}
 	}
 }

@@ -1856,6 +1856,7 @@ VISION_SOURCES = \
 	Vision/VNDetectBarcodesRequest.cs \
 	Vision/VNFaceLandmarkRegion2D.cs \
 	Vision/VNFeaturePrintObservation.cs \
+	Vision/VNGenerateAttentionBasedSaliencyImageRequest.cs \
 	Vision/VNRecognizedPointsObservation.cs \
 	Vision/VNRequest.cs \
 	Vision/VNRequestRevision.cs \

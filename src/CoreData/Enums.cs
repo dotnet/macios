@@ -102,13 +102,13 @@ namespace CoreData {
 	/// <summary>An enumeration whose values specify cascade options after deletion of an object.</summary>
 	[Native]
 	public enum NSDeleteRule : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Nothing happens to the related objects.</summary>
 		NoAction,
-		/// <summary>To be added.</summary>
+		/// <summary>The inverse relationship of the related objects is set to null.</summary>
 		Nullify,
-		/// <summary>To be added.</summary>
+		/// <summary>The related objects are deleted too.</summary>
 		Cascade,
-		/// <summary>To be added.</summary>
+		/// <summary>The object isn't deleted if it has any related objects.</summary>
 		Deny,
 	}
 

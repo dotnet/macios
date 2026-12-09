@@ -42,6 +42,23 @@
       <Uri>https://github.com/dotnet/macios</Uri>
       <Sha>a0e85724fd2ccef3b832a11aab9c21a89633390e</Sha>
     </Dependency>
+    <!-- This is a subscription of the .NET 10/Xcode 27.2 versions of our packages -->
+    <Dependency Name="Microsoft.MacCatalyst.Sdk.net10.0_27.2" Version="27.2.10029">
+      <Uri>https://github.com/dotnet/macios</Uri>
+      <Sha>7aa2db995bd46d32f1f3f3d8b82cd6c384ef81e1</Sha>
+    </Dependency>
+    <Dependency Name="Microsoft.macOS.Sdk.net10.0_27.2" Version="27.2.10029">
+      <Uri>https://github.com/dotnet/macios</Uri>
+      <Sha>7aa2db995bd46d32f1f3f3d8b82cd6c384ef81e1</Sha>
+    </Dependency>
+    <Dependency Name="Microsoft.iOS.Sdk.net10.0_27.2" Version="27.2.10029">
+      <Uri>https://github.com/dotnet/macios</Uri>
+      <Sha>7aa2db995bd46d32f1f3f3d8b82cd6c384ef81e1</Sha>
+    </Dependency>
+    <Dependency Name="Microsoft.tvOS.Sdk.net10.0_27.2" Version="27.2.10029">
+      <Uri>https://github.com/dotnet/macios</Uri>
+      <Sha>7aa2db995bd46d32f1f3f3d8b82cd6c384ef81e1</Sha>
+    </Dependency>
   </ProductDependencies>
   <ToolsetDependencies>
     <Dependency Name="Microsoft.DotNet.Build.Tasks.Feed" Version="12.0.0-beta.26578.109">

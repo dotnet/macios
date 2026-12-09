@@ -493,13 +493,6 @@ Consider using `lipo` to remove the unnecessary architectures permanently from t
 
 #### MM2109: Xamarin.Mac 'Partial Static' registrar does not support linking. Disable linking or use another registrar mode.
 
-<a name="MM2113"></a>
-
-#### MM2113: The platform assembly '*' could not be found.
-
-Trimming can remove `Microsoft.macOS.dll` if the app does not use any Apple APIs.
-See [MT2113](mtouch-errors.md#MT2113) for an example of how to keep the assembly.
-
 ## MM3xxx: AOT
 
 ### MM30xx: AOT (general) errors

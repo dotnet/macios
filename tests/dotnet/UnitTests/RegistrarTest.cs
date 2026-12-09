@@ -20,12 +20,12 @@ namespace Xamarin.Tests {
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", true)]
 		[TestCase (ApplePlatform.MacOSX, "osx-arm64", false)]
 		[TestCase (ApplePlatform.MacOSX, "osx-arm64", true)]
-		public void NativeAotWithoutAppleApiUsage (ApplePlatform platform, string runtimeIdentifier, bool useManagedStaticRegistrar)
+		public void WithoutAppleApiUsage (ApplePlatform platform, string runtimeIdentifier, bool useNativeAot)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
 
-			var projectPath = GenerateProject (platform, nameof (NativeAotWithoutAppleApiUsage), runtimeIdentifier, out _);
+			var projectPath = GenerateProject (platform, nameof (WithoutAppleApiUsage), runtimeIdentifier, out _);
 			var projectDirectory = Path.GetDirectoryName (projectPath) ?? throw new InvalidOperationException ("The generated project path has no directory.");
 			var mainPath = Path.Combine (projectDirectory, "Main.cs");
 			File.WriteAllText (mainPath, """
@@ -39,22 +39,20 @@ namespace Xamarin.Tests {
 
 			var properties = GetDefaultProperties (runtimeIdentifier);
 			properties ["Configuration"] = "Release";
-			properties ["PublishAot"] = "true";
+			properties ["PublishAot"] = useNativeAot.ToString ();
 			properties ["_IsPublishing"] = "true";
-			if (useManagedStaticRegistrar)
-				properties ["Registrar"] = "managed-static";
+			properties ["TrimMode"] = "full";
+			properties ["Registrar"] = "managed-static";
 			DotNet.AssertBuild (projectPath, properties);
 
-			File.WriteAllText (mainPath, """
-				class MainClass {
-					static void Main ()
-					{
-						System.Console.WriteLine ("Hello World!");
-						System.GC.KeepAlive (typeof (Foundation.NSObject));
-					}
-				}
-				""");
-			DotNet.AssertBuild (projectPath, properties);
+			if (!useNativeAot) {
+				var appPath = GetAppPath (projectPath, platform, runtimeIdentifier, "Release");
+				var assemblyPath = Path.Combine (appPath, GetRelativeAssemblyDirectory (platform), Configuration.GetBaseLibraryName (platform));
+				using var assembly = AssemblyDefinition.ReadAssembly (assemblyPath);
+				var runtime = assembly.MainModule.GetType ("ObjCRuntime.Runtime");
+				Assert.That (runtime, Is.Not.Null, "Runtime type");
+				Assert.That (runtime.Methods.Select (v => v.Name), Does.Contain ("SafeInitialize"), "Native initialization entry point");
+			}
 		}
 
 		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]

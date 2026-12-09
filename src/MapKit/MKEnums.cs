@@ -151,19 +151,18 @@ namespace MapKit {
 
 	// NSUInteger -> MKTypes.h
 	/// <summary>An enumeration of valid tracking modes.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MKUserTrackingMode : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The map doesn't follow the user's location.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>The map follows the user's location.</summary>
 		Follow,
 #if !XAMCORE_5_0 && !(IOS || MACCATALYST)
 		[Obsolete ("This is only available on iOS and MacCatalyst.")]
 		FollowWithHeading,
 #elif IOS || MACCATALYST
-		/// <summary>To be added.</summary>
+		/// <summary>The map follows the user's location and heading.</summary>
 		FollowWithHeading,
 #endif
 	}

@@ -97,7 +97,7 @@ namespace CoreFoundation {
 		ResourceUnavailable = -1008,
 		/// <summary>There's no internet connection.</summary>
 		NotConnectedToInternet = -1009,
-		/// <summary>The request was redirected to a location that doesn't exist.</summary>
+		/// <summary>The server returned a redirect response without a redirect location.</summary>
 		RedirectToNonExistentLocation = -1010,
 		/// <summary>The server returned an invalid response.</summary>
 		BadServerResponse = -1011,
@@ -117,9 +117,9 @@ namespace CoreFoundation {
 		InternationalRoamingOff = -1018,
 		/// <summary>The connection failed because a phone call is active on a network that doesn't support simultaneous voice and data.</summary>
 		CallIsActive = -1019,
-		/// <summary>The cellular network doesn't allow a data connection.</summary>
+		/// <summary>The connection failed because cellular data isn't allowed on the device.</summary>
 		DataNotAllowed = -1020,
-		/// <summary>The request body stream was exhausted and couldn't be read again.</summary>
+		/// <summary>The request needed a body stream, but none was provided.</summary>
 		RequestBodyStreamExhausted = -1021,
 		/// <summary>App Transport Security blocked the request because it doesn't use a secure connection.</summary>
 		AppTransportSecurityRequiresSecureConnection = -1022,
@@ -178,11 +178,11 @@ namespace CoreFoundation {
 		NetServiceUnknown = -72000,
 		/// <summary>The net service name is already in use.</summary>
 		NetServiceCollision = -72001,
-		/// <summary>This error isn't used.</summary>
+		/// <summary>The net service couldn't be found when it was resolved.</summary>
 		NetServiceNotFound = -72002,
 		/// <summary>The net service operation is already in progress.</summary>
 		NetServiceInProgress = -72003,
-		/// <summary>A required argument is missing or invalid.</summary>
+		/// <summary>A required argument wasn't provided.</summary>
 		NetServiceBadArgument = -72004,
 		/// <summary>The net service operation was canceled.</summary>
 		NetServiceCancel = -72005,

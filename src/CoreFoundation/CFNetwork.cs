@@ -186,7 +186,7 @@ namespace CoreFoundation {
 		NetServiceBadArgument = -72004,
 		/// <summary>The net service operation was canceled.</summary>
 		NetServiceCancel = -72005,
-		/// <summary>The net service is invalid.</summary>
+		/// <summary>The net service browser or monitor has already been invalidated and can't be used anymore.</summary>
 		NetServiceInvalid = -72006,
 		/// <summary>The net service operation timed out.</summary>
 		NetServiceTimeout = -72007,

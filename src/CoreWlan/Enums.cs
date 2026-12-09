@@ -168,7 +168,7 @@ namespace CoreWlan {
 		None = 0,
 		/// <summary>The network uses 40-bit WEP security.</summary>
 		WEP40 = 1,
-		/// <summary>The network uses 104-bit WEP security.</summary>
+		/// <summary>The network uses 104-bit WEP security. Apple's documentation describes this value as WPA Personal authentication.</summary>
 		WEP104 = 2,
 	}
 

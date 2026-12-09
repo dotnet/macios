@@ -72,15 +72,14 @@ namespace MapKit {
 
 	// NSUInteger -> MKDistanceFormatter.h
 	/// <summary>An enumeration whose values specify the length of a <see cref="MapKit.MKDistanceFormatter" /> string.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum MKDistanceFormatterUnitStyle : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The units are abbreviated or spelled out depending on the locale.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The units are abbreviated, for example "km".</summary>
 		Abbreviated,
-		/// <summary>To be added.</summary>
+		/// <summary>The units are spelled out, for example "kilometers".</summary>
 		Full,
 	}
 

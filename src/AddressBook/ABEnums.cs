@@ -217,9 +217,9 @@ namespace AddressBook {
 	[Deprecated (PlatformName.iOS, 9, 0, message: "Use the 'Contacts' API instead.")]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use the 'Contacts' API instead.")]
 	public enum ABPersonImageFormat {
-		/// <summary>To be added.</summary>
+		/// <summary>A thumbnail version of the image.</summary>
 		Thumbnail = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The image in its original size.</summary>
 		OriginalSize = 2,
 	}
 

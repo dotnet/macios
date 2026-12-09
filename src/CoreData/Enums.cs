@@ -158,16 +158,16 @@ namespace CoreData {
 	}
 
 	// NUInteger -> NSFetchedResultsController.h
-	/// <summary>Enumerates kinds of batch requests.</summary>
+	/// <summary>Enumerates the kinds of changes that a <see cref="CoreData.NSFetchedResultsController" /> reports.</summary>
 	[Native]
 	public enum NSFetchedResultsChangeType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>An object was inserted.</summary>
 		Insert = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>An object was deleted.</summary>
 		Delete = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>An object was moved.</summary>
 		Move = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>An object was updated.</summary>
 		Update = 4,
 	}
 

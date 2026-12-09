@@ -73,20 +73,19 @@ namespace ImageKit {
 		Ready = 2,
 	};
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the appearance styles of the cells in an <see cref="ImageKit.IKImageBrowserView" />.</summary>
 	[Flags]
 	[Native]
 	public enum IKCellsStyle : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The cells have no special style.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The cells have a shadow.</summary>
 		Shadowed = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The cells have an outline.</summary>
 		Outlined = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The cells show a title.</summary>
 		Titled = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The cells show a subtitle.</summary>
 		Subtitled = 1 << 3,
 	};
 

@@ -39,7 +39,6 @@ namespace NetworkExtension {
 	}
 
 	/// <summary>Enumerates supported techniques for authenticating Internet Key Exchange.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NEVpnIkeAuthenticationMethod : long {

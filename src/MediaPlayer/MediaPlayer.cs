@@ -247,9 +247,9 @@ namespace MediaPlayer {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPMediaPredicateComparison : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The property value must be equal to the predicate value.</summary>
 		EqualsTo,
-		/// <summary>To be added.</summary>
+		/// <summary>The property value must contain the predicate value.</summary>
 		Contains,
 	}
 

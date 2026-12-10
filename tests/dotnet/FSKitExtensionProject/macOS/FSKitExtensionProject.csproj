@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net$(BundledNETCoreAppTargetFrameworkVersion)-macos</TargetFramework>
+		<SupportedOSPlatformVersion>15.4</SupportedOSPlatformVersion>
+		<IsAppExtension>true</IsAppExtension>
+		<ApplicationId>com.xamarin.fskitextensionproject</ApplicationId>
+		<!-- Selects which set of file system classes to compile, see FileSystems.cs -->
+		<DefineConstants>$(DefineConstants);$(FSKitTestCase)</DefineConstants>
+	</PropertyGroup>
+	<Import Project="../../../common/shared-dotnet.csproj" />
+	<ItemGroup>
+		<Compile Include="../*.cs" />
+	</ItemGroup>
+</Project>

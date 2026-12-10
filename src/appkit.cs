@@ -22700,7 +22700,7 @@ namespace AppKit {
 		[Export ("resolvesNaturalAlignmentWithBaseWritingDirection")]
 		bool ResolvesNaturalAlignmentWithBaseWritingDirection { get; set; }
 
-		[Mac (26, 0)]
+		[Mac (26, 1)]
 		[Export ("borderShape", ArgumentSemantic.Assign)]
 		NSControlBorderShape BorderShape { get; set; }
 	}

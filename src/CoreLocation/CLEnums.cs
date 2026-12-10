@@ -88,16 +88,16 @@ namespace CoreLocation {
 		RangingFailure = 17,
 #else
 		/// <summary>The legacy value for a ranging failure. It does not match the native error code.</summary>
-		[Obsolete ("This value is incorrect. Use 'RangingFailureCorrected' instead.")]
+		[Obsolete ("This value is incorrect. Use 'RangingFailure2' instead.")]
 		RangingFailure = 16,
 		/// <summary>The legacy value for unavailable ranging. It does not match the native error code.</summary>
-		[Obsolete ("This value is incorrect. Use 'RangingUnavailableCorrected' instead.")]
+		[Obsolete ("This value is incorrect. Use 'RangingUnavailable2' instead.")]
 		RangingUnavailable = 17,
 
 		/// <summary>Ranging is not available.</summary>
-		RangingUnavailableCorrected = 16,
+		RangingUnavailable2 = 16,
 		/// <summary>An error occurred during ranging.</summary>
-		RangingFailureCorrected = 17,
+		RangingFailure2 = 17,
 #endif
 
 		// ios14

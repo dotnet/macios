@@ -115,11 +115,11 @@ namespace MediaPlayer {
 	[Native ("MPMovieMediaTypeMask")]
 	[Flags]
 	public enum MPMovieMediaType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The movie has no media.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The movie has video.</summary>
 		Video = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The movie has audio.</summary>
 		Audio = 1 << 1,
 	}
 

@@ -1219,7 +1219,7 @@
 				<DestinationPath>%(OutputPath)</DestinationPath>
 			</_FilesToRestoreToFrameworks>
 			<_FilesToRestoreToFrameworks Include="@(ResolvedFileToPublish)" Condition="$([MSBuild]::ValueOrDefault('%(RelativePath)', '').Contains('.framework'))">
-				<DestinationPath>$(PublishDir)%(RelativePath)</DestinationPath>
+				<DestinationPath>$(_RelativePublishDir)%(RelativePath)</DestinationPath>
 			</_FilesToRestoreToFrameworks>
 		</ItemGroup>
 		<SmartCopy

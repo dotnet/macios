@@ -883,7 +883,6 @@ F:MetalPerformanceShaders.MPSMatrixOffset.RowOffset
 F:NetworkExtension.NEHotspotConfigurationError.InvalidSsidPrefix
 F:NetworkExtension.NEHotspotConfigurationError.SystemDenied
 F:NetworkExtension.NEHotspotConfigurationError.UserUnauthorized
-F:NetworkExtension.NETunnelProviderRoutingMethod.NetworkRule
 F:ObjCRuntime.NativeHandle.Zero
 F:ObjCRuntime.NMath.E
 F:ObjCRuntime.NMath.PI

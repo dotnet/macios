@@ -317,6 +317,11 @@ read_debug_configuration_override (const char *path)
 			return nil;
 		}
 		[data appendBytes: buffer length: (NSUInteger) count];
+		if ([data length] > 64 * 1024) {
+			xamarin_write_formatted (STDOUT_FILENO, PRODUCT ": Ignoring debugger configuration override '%s': it is larger than 64 KB. The one-shot file has been deleted; using bundled configuration.\n", path);
+			close (fd);
+			return nil;
+		}
 	}
 	close (fd);
 

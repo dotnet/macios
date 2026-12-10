@@ -84,15 +84,14 @@ The file uses the same format as the bundled configuration, for example:
 IP: 192.0.2.1
 Port: 10000
 USB Debugging: 0
-Connect Timeout: 30
 ```
 
 Replace the example IP address and port with the debugger listener's address
 and port. For USB debugging, set `USB Debugging: 1` and arrange port forwarding
-before the app or extension starts. `Connect Timeout` is the existing debugger
-connection setting, not the override file's lifetime.
+before the app or extension starts.
 
-The runtime accepts only regular files modified within the last five minutes.
+The runtime accepts only regular files of at most 64 KB that were modified
+within the last five minutes.
 It deletes the file immediately after opening it, before parsing or connecting,
 so a crash or automatic extension restart does not reuse the configuration.
 Expired files and files dated in the future are also deleted and ignored.
@@ -127,32 +126,25 @@ On a simulator, use `simctl get_app_container` for an application:
 container=$(xcrun simctl get_app_container "$SIMULATOR" "$BUNDLE_ID" data)
 ```
 
-`simctl get_app_container` does not resolve an extension's data container.
-For an installed extension, find its container by the bundle identifier in the
-simulator's container metadata:
+Extensions on a simulator may not get their own data container. With Xcode
+27.2, a Quick Look thumbnail extension used the simulator's data directory as
+its home directory:
 
 ```sh
-data_root=$(xcrun simctl getenv "$SIMULATOR" HOME)
-container=""
-for metadata in "$data_root"/Containers/Data/PluginKitPlugin/*/.com.apple.mobile_container_manager.metadata.plist; do
-  identifier=$(/usr/libexec/PlistBuddy -c 'Print MCMMetadataIdentifier' "$metadata" 2>/dev/null) || continue
-  if [ "$identifier" = "$BUNDLE_ID" ]; then
-    container=$(dirname "$metadata")
-    break
-  fi
-done
+container=$(xcrun simctl getenv "$SIMULATOR" HOME)
 ```
 
-After resolving the application's or extension's container, copy the file:
+If an extension doesn't pick up the file, check the `HOME` environment variable
+of its running process (for example with `ps -E -p "$PID"`).
+
+After finding the home directory, copy the file:
 
 ```sh
-test -n "$container" && test -d "$container" &&
+test -n "$container" && mkdir -p "$container/Documents" &&
 cp MonoTouchDebugConfiguration.txt "$container/Documents/MonoTouchDebugConfiguration.txt"
 ```
 
-Plain `cp` gives the copied file a fresh modification time;
-do not use `cp -p`. The extension-container lookup relies on the simulator's
-current on-disk layout and may need updating for future Xcode versions.
+Plain `cp` gives the copied file a fresh modification time; do not use `cp -p`.
 
 Finish writing the file before launching the app or triggering the extension.
 Write a new file for each debugging session or relaunch that needs the override.

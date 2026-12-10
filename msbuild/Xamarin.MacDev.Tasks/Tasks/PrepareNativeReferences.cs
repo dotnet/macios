@@ -81,7 +81,7 @@ namespace Xamarin.MacDev.Tasks {
 				return;
 
 			if (!Enum.TryParse<ObjCRuntime.DlsymOption> (value, true, out var option) || !Enum.IsDefined (typeof (ObjCRuntime.DlsymOption), option)) {
-				Log.LogError (MSBStrings.E7204, value, item.ItemSpec);
+				Log.LogError (MSBStrings.E7205, value, item.ItemSpec);
 				return;
 			}
 

@@ -321,6 +321,11 @@ The `Include` attribute specifies the path to a native library (`.a` or
 `.dylib`), framework (`.framework`), or XCFramework (`.xcframework`).
 XCFrameworks may also be supplied as `.xcframework.zip` files.
 
+For frameworks, set the `Kind` metadata to `Framework` and specify the path to
+the `.framework` directory or the library inside it. To link a system framework
+by name instead, use [LinkerArgument](#linkerargument) items with `-framework`
+followed by the framework name.
+
 ### Linking metadata
 
 * `Kind`: The type of native reference: `Static`, `Dynamic`, or `Framework`.

@@ -325,19 +325,18 @@ namespace MediaPlayer {
 
 	// NSInteger -> /MPMusicPlayerController.h
 	/// <summary>An enumeration of shuffle modes for use with the <see cref="MediaPlayer.MPMusicPlayerController.ShuffleMode" /> property.</summary>
-	/// <remarks>To be added.</remarks>
 	[NoMac]
 	[TV (14, 0)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPMusicShuffleMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Use the user's preferred shuffle mode.</summary>
 		Default,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't shuffle.</summary>
 		Off,
-		/// <summary>To be added.</summary>
+		/// <summary>Shuffle songs.</summary>
 		Songs,
-		/// <summary>To be added.</summary>
+		/// <summary>Shuffle albums.</summary>
 		Albums,
 	}
 

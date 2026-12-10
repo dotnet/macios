@@ -250,11 +250,11 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleBirthDirection : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are emitted in the emitter's emitting direction.</summary>
 		Constant,
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are emitted in the direction of the emitter shape's surface normal.</summary>
 		SurfaceNormal,
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are emitted in random directions.</summary>
 		Random,
 	}
 

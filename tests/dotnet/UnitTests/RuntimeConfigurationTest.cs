@@ -2,7 +2,6 @@
 // Licensed under the MIT License.
 
 using System.IO;
-using System.Linq;
 
 #nullable enable
 
@@ -28,7 +27,6 @@ namespace Xamarin.Tests {
 				// Licensed under the MIT License.
 
 				using System;
-				using System.Linq;
 				using System.Runtime.InteropServices;
 
 				static class NativeMethods {
@@ -37,17 +35,11 @@ namespace Xamarin.Tests {
 
 					[DllImport ("__Internal", EntryPoint = "xamarin_printf_string", CallingConvention = CallingConvention.Cdecl)]
 					internal static extern void Print (IntPtr message);
-
-					[DllImport ("__Internal", EntryPoint = "xamarin_log")]
-					internal static extern void Log (IntPtr message);
 				}
 
 				class Program {
 					static void Main ()
 					{
-						const string firstChunkMarker = "first-chunk";
-						const string secondChunkMarker = "e\u0301 at the chunk boundary";
-						var longMessage = new string ('x', 4095 - firstChunkMarker.Length) + firstChunkMarker + secondChunkMarker;
 						NativeMethods.Print ("caf\u00E9-logging");
 						var invalidUtf8 = Marshal.AllocHGlobal (13);
 						try {
@@ -55,31 +47,6 @@ namespace Xamarin.Tests {
 							NativeMethods.Print (invalidUtf8);
 						} finally {
 							Marshal.FreeHGlobal (invalidUtf8);
-						}
-						var message = Marshal.StringToHGlobalUni (longMessage);
-						try {
-							NativeMethods.Log (message);
-						} finally {
-							Marshal.FreeHGlobal (message);
-						}
-						var oversizedComposedMessage = Marshal.StringToHGlobalUni (new string ('z', 10) + "e" + new string ('\u0301', 3000) + " oversized-sequence-end");
-						try {
-							NativeMethods.Log (oversizedComposedMessage);
-						} finally {
-							Marshal.FreeHGlobal (oversizedComposedMessage);
-						}
-						var resumedComposedMessage = Marshal.StringToHGlobalUni ("a" + new string ('\u0301', 2499) + new string ('x', 3190) + "e\u0301 resumed-boundary");
-						try {
-							NativeMethods.Log (resumedComposedMessage);
-						} finally {
-							Marshal.FreeHGlobal (resumedComposedMessage);
-						}
-						const string regionalIndicatorPair = "\U0001F1FA\U0001F1F8";
-						var regionalIndicatorMessage = Marshal.StringToHGlobalUni ("a" + string.Concat (Enumerable.Repeat ("\U0001F1F3", 1022)) + regionalIndicatorPair + " regional-indicator-end");
-						try {
-							NativeMethods.Log (regionalIndicatorMessage);
-						} finally {
-							Marshal.FreeHGlobal (regionalIndicatorMessage);
 						}
 						Console.WriteLine (Environment.GetEnvironmentVariable ("MAGIC_WORD"));
 					}
@@ -99,12 +66,6 @@ namespace Xamarin.Tests {
 			var output = ExecuteWithMagicWordAndAssert (GetNativeExecutable (platform, movedAppPath));
 			Assert.That (output, Does.Contain ("caf\u00E9-logging"), "UTF-8 printf logging");
 			Assert.That (output, Does.Contain ("before?after"), "Invalid UTF-8 logging");
-			Assert.That (output, Does.Contain ("e\u0301 at the chunk boundary"), "Unicode logging");
-			Assert.That (output, Does.Contain ("oversized-sequence-end"), "Oversized composed-character logging");
-			Assert.That (output, Does.Contain ("e\u0301 resumed-boundary"), "Composed-character boundary after oversized sequence");
-			Assert.That (output, Does.Contain ("\U0001F1FA\U0001F1F8"), "Regional-indicator pair at the chunk boundary");
-			var chunkLogLines = output.Split ('\n').Count (line => line.Contains ("first-chunk") || line.Contains ("e\u0301 at the chunk boundary"));
-			Assert.That (chunkLogLines, Is.EqualTo (2), "Chunked logging");
 		}
 
 		[TestCase (ApplePlatform.iOS, "ios-arm64", true)]

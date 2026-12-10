@@ -15,6 +15,7 @@ namespace Xamarin.Tests {
 			const ApplePlatform platform = ApplePlatform.MacCatalyst;
 			const string runtimeIdentifiers = "maccatalyst-x64;maccatalyst-arm64";
 			const string configuration = "Debug";
+			Configuration.IgnoreIfNotOnMacOS ();
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
 			if (!CanExecute (platform, runtimeIdentifiers))

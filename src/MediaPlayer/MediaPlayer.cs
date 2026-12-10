@@ -274,15 +274,14 @@ namespace MediaPlayer {
 
 	// untyped enum -> MPMoviePlayerController.h
 	/// <summary>Application developers should not use this deprecated class, but instead use <see cref="MediaPlayer.MPMovieControlStyle" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[NoMac]
 	[MacCatalyst (13, 1)]
 	public enum MPMovieControlMode {
-		/// <summary>To be added.</summary>
+		/// <summary>Show the standard playback controls.</summary>
 		Default,
-		/// <summary>To be added.</summary>
+		/// <summary>Show only the volume control.</summary>
 		VolumeOnly,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't show any controls.</summary>
 		Hidden,
 	}
 

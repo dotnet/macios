@@ -17,7 +17,7 @@ namespace Xamarin.Tests {
 			var project = GetProjectPath ("AnalyzerTest");
 			Clean (project);
 			var properties = GetDefaultProperties (runtimeIdentifier);
-			properties ["TargetFramework"] = platform.ToFramework ();
+			properties ["TestTargetFramework"] = platform.ToFramework ();
 			var result = DotNet.AssertBuild (project, properties);
 
 			var warnings = BinLog.GetBuildLogWarnings (result.BinLogPath).ToArray ();

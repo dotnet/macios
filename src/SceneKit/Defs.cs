@@ -238,11 +238,11 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleBirthLocation : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are emitted on the surface of the emitter shape.</summary>
 		Surface,
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are emitted inside the volume of the emitter shape.</summary>
 		Volume,
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are emitted on the vertices of the emitter shape.</summary>
 		Vertex,
 	}
 

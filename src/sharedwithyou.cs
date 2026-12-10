@@ -29,60 +29,88 @@ using NSMenuItem = Foundation.NSObject;
 
 namespace SharedWithYou {
 
+	/// <summary>Enumerates the background styles of an attribution view.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum SWAttributionViewBackgroundStyle : long {
+		/// <summary>The default background.</summary>
 		Default = 0,
+		/// <summary>A solid color background.</summary>
 		Color,
+		/// <summary>A material background.</summary>
 		Material,
 	}
 
+	/// <summary>Enumerates the contexts in which an attribution view is displayed.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum SWAttributionViewDisplayContext : long {
+		/// <summary>The view is displayed in a summary, such as a list.</summary>
 		Summary = 0,
+		/// <summary>The view is displayed in a detailed view.</summary>
 		Detail,
 	}
 
+	/// <summary>Enumerates the horizontal alignments of an attribution view.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum SWAttributionViewHorizontalAlignment : long {
+		/// <summary>The default alignment.</summary>
 		Default = 0,
+		/// <summary>Aligned to the leading edge.</summary>
 		Leading,
+		/// <summary>Aligned to the center.</summary>
 		Center,
+		/// <summary>Aligned to the trailing edge.</summary>
 		Trailing,
 	}
 
+	/// <summary>Enumerates the errors reported by the highlight center.</summary>
 	[TV (16, 0), iOS (16, 0)]
 	[MacCatalyst (16, 0)]
 	[Native]
 	public enum SWHighlightCenterErrorCode : long {
+		/// <summary>There's no error.</summary>
 		NoError = 0,
+		/// <summary>An internal error occurred.</summary>
 		InternalError,
+		/// <summary>The URL is invalid.</summary>
 		InvalidURL,
+		/// <summary>Access was denied.</summary>
 		AccessDenied,
 	}
 
+	/// <summary>Enumerates what triggered a highlight change event.</summary>
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum SWHighlightChangeEventTrigger : long {
+		/// <summary>The content was edited.</summary>
 		Edit = 1,
+		/// <summary>A comment was added.</summary>
 		Comment = 2,
 	}
 
+	/// <summary>Enumerates what triggered a highlight membership event.</summary>
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum SWHighlightMembershipEventTrigger : long {
+		/// <summary>A collaborator was added.</summary>
 		AddedCollaborator = 1,
+		/// <summary>A collaborator was removed.</summary>
 		RemovedCollaborator = 2,
 	}
 
+	/// <summary>Enumerates what triggered a highlight persistence event.</summary>
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum SWHighlightPersistenceEventTrigger : long {
+		/// <summary>The content was created.</summary>
 		Created = 1,
+		/// <summary>The content was deleted.</summary>
 		Deleted = 2,
+		/// <summary>The content was renamed.</summary>
 		Renamed = 3,
+		/// <summary>The content was moved.</summary>
 		Moved = 4,
 	}
 

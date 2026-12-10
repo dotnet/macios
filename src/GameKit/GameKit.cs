@@ -532,48 +532,66 @@ namespace GameKit {
 		NoAnswer = 5,
 	}
 
+	/// <summary>Enumerates the locations of the Game Center access point on the screen.</summary>
 	[TV (14, 0)]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum GKAccessPointLocation : long {
+		/// <summary>The top leading corner.</summary>
 		TopLeading,
+		/// <summary>The top trailing corner.</summary>
 		TopTrailing,
+		/// <summary>The bottom leading corner.</summary>
 		BottomLeading,
+		/// <summary>The bottom trailing corner.</summary>
 		BottomTrailing,
 	}
 
+	/// <summary>Enumerates the types of a leaderboard.</summary>
 	[TV (14, 0)]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum GKLeaderboardType : long {
+		/// <summary>A leaderboard that doesn't reset.</summary>
 		Classic,
+		/// <summary>A leaderboard that resets on a regular schedule.</summary>
 		Recurring,
 	}
 
+	/// <summary>Enumerates the modes used to find players for a match.</summary>
 	[TV (14, 0)]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum GKMatchmakingMode : long {
+		/// <summary>Finds players using all available methods.</summary>
 		Default = 0,
+		/// <summary>Finds nearby players only.</summary>
 		NearbyOnly = 1,
+		/// <summary>Finds players using automatch only.</summary>
 		AutomatchOnly = 2,
+		/// <summary>Finds players using invitations only.</summary>
 		[TV (15, 0)]
 		[iOS (15, 0)]
 		[MacCatalyst (15, 0)]
 		InviteOnly = 3,
 	}
 
+	/// <summary>Enumerates the status of the authorization to access the friends of the local player.</summary>
 	[TV (14, 5)]
 	[iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Native]
 	public enum GKFriendsAuthorizationStatus : long {
+		/// <summary>The user hasn't been asked yet.</summary>
 		NotDetermined = 0,
+		/// <summary>Access is restricted, for example by parental controls.</summary>
 		Restricted,
+		/// <summary>The user denied access.</summary>
 		Denied,
+		/// <summary>The user authorized access.</summary>
 		Authorized,
 	}
 }

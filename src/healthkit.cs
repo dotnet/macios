@@ -78,17 +78,24 @@ namespace HealthKit {
 		Outdoor,
 	}
 
+	/// <summary>Enumerates the states of a workout session.</summary>
 	[iOS (17, 0)]
 	[MacCatalyst (17, 0)]
 	[Native]
 	public enum HKWorkoutSessionState : long {
+		/// <summary>The session hasn't started.</summary>
 		NotStarted = 1,
+		/// <summary>The session is running.</summary>
 		Running,
+		/// <summary>The session has ended.</summary>
 		Ended,
+		/// <summary>The session is paused.</summary>
 		[NoMacCatalyst]
 		Paused,
+		/// <summary>The session is prepared and ready to start.</summary>
 		[NoMacCatalyst]
 		Prepared,
+		/// <summary>The session is stopped.</summary>
 		[NoMacCatalyst]
 		Stopped,
 	}
@@ -105,120 +112,167 @@ namespace HealthKit {
 		Active,
 	}
 
+	/// <summary>Enumerates the ways the Move ring of the user's activity summary is measured.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HKActivityMoveMode : long {
+		/// <summary>The Move ring is based on active energy burned.</summary>
 		ActiveEnergy = 1,
+		/// <summary>The Move ring is based on Apple Move Time.</summary>
 		AppleMoveTime = 2,
 	}
 
+	/// <summary>Enumerates the types of headphone audio exposure events.</summary>
 	[iOS (14, 2)]
 	[MacCatalyst (14, 2)]
 	[Native]
 	public enum HKCategoryValueHeadphoneAudioExposureEvent : long {
+		/// <summary>The seven-day headphone audio exposure limit was exceeded.</summary>
 		SevenDayLimit = 1,
 	}
 
+	/// <summary>Enumerates the classifications of walking steadiness.</summary>
 	[iOS (15, 0)]
 	[MacCatalyst (15, 0)]
 	[Native]
 	public enum HKAppleWalkingSteadinessClassification : long {
+		/// <summary>Walking steadiness is OK.</summary>
 		Ok = 1,
+		/// <summary>Walking steadiness is low.</summary>
 		Low,
+		/// <summary>Walking steadiness is very low.</summary>
 		VeryLow,
 	}
 
+	/// <summary>Enumerates the types of walking steadiness events.</summary>
 	[iOS (15, 0)]
 	[MacCatalyst (15, 0)]
 	[Native]
 	public enum HKCategoryValueAppleWalkingSteadinessEvent : long {
+		/// <summary>The walking steadiness was low for the first time.</summary>
 		InitialLow = 1,
+		/// <summary>The walking steadiness was very low for the first time.</summary>
 		InitialVeryLow = 2,
+		/// <summary>Walking steadiness stayed low for a long time.</summary>
 		RepeatLow = 3,
+		/// <summary>Walking steadiness stayed very low for a long time.</summary>
 		RepeatVeryLow = 4,
 	}
 
+	/// <summary>Enumerates the results of a pregnancy test.</summary>
 	[iOS (15, 0)]
 	[MacCatalyst (15, 0)]
 	[Native]
 	public enum HKCategoryValuePregnancyTestResult : long {
+		/// <summary>The result is negative.</summary>
 		Negative = 1,
+		/// <summary>The result is positive.</summary>
 		Positive,
+		/// <summary>The result is indeterminate.</summary>
 		Indeterminate,
 	}
 
+	/// <summary>Enumerates the results of a progesterone test.</summary>
 	[iOS (15, 0)]
 	[MacCatalyst (15, 0)]
 	[Native]
 	public enum HKCategoryValueProgesteroneTestResult : long {
+		/// <summary>The result is negative.</summary>
 		Negative = 1,
+		/// <summary>The result is positive.</summary>
 		Positive,
+		/// <summary>The result is indeterminate.</summary>
 		Indeterminate,
 	}
 
+	/// <summary>Enumerates the source types of a verifiable clinical record.</summary>
 	[iOS (15, 4), MacCatalyst (15, 4)]
 	public enum HKVerifiableClinicalRecordSourceType {
+		/// <summary>No source type.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>A SMART Health Card.</summary>
 		[Field ("HKVerifiableClinicalRecordSourceTypeSMARTHealthCard")]
 		SmartHealthCard,
 
+		/// <summary>An EU Digital COVID Certificate.</summary>
 		[Field ("HKVerifiableClinicalRecordSourceTypeEUDigitalCOVIDCertificate")]
 		EuDigitalCovidCertificate,
 	}
 
+	/// <summary>Enumerates the credential types of a verifiable clinical record.</summary>
 	[iOS (15, 4), MacCatalyst (15, 4)]
 	public enum HKVerifiableClinicalRecordCredentialType {
+		/// <summary>No credential type.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>A COVID-19 credential.</summary>
 		[Field ("HKVerifiableClinicalRecordCredentialTypeCOVID19")]
 		Covid19,
 
+		/// <summary>An immunization credential.</summary>
 		[Field ("HKVerifiableClinicalRecordCredentialTypeImmunization")]
 		Immunization,
 
+		/// <summary>A laboratory result credential.</summary>
 		[Field ("HKVerifiableClinicalRecordCredentialTypeLaboratory")]
 		Laboratory,
 
+		/// <summary>A recovery credential.</summary>
 		[Field ("HKVerifiableClinicalRecordCredentialTypeRecovery")]
 		Recovery,
 	}
 
+	/// <summary>Enumerates the risk levels of a GAD-7 anxiety assessment.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	[NativeName ("HKGAD7AssessmentRisk")]
 	public enum HKGad7AssessmentRisk : long {
+		/// <summary>None to minimal anxiety.</summary>
 		NoneToMinimal = 1,
+		/// <summary>Mild anxiety.</summary>
 		Mild,
+		/// <summary>Moderate anxiety.</summary>
 		Moderate,
+		/// <summary>Severe anxiety.</summary>
 		Severe,
 	}
 
+	/// <summary>Enumerates the answers to a question in the GAD-7 anxiety assessment.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	[NativeName ("HKGAD7AssessmentAnswer")]
 	public enum HKGad7AssessmentAnswer : long {
+		/// <summary>Not at all.</summary>
 		NotAtAll = 0,
+		/// <summary>Several days.</summary>
 		SeveralDays,
+		/// <summary>More than half the days.</summary>
 		MoreThanHalfTheDays,
+		/// <summary>Nearly every day.</summary>
 		NearlyEveryDay,
 	}
 
+	/// <summary>Enumerates the ways sound is conducted to the ear during an audiogram test.</summary>
 	[MacCatalyst (18, 1), Mac (15, 1), iOS (18, 1)]
 	[Native]
 	public enum HKAudiogramConductionType : long {
+		/// <summary>The sound is conducted through the air.</summary>
 		Air = 0,
 	}
 
+	/// <summary>Enumerates the ear that was tested in an audiogram sensitivity test.</summary>
 	[MacCatalyst (18, 1), Mac (15, 1), iOS (18, 1)]
 	[Native]
 	public enum HKAudiogramSensitivityTestSide : long {
+		/// <summary>The left ear.</summary>
 		Left = 0,
+		/// <summary>The right ear.</summary>
 		Right = 1,
 	}
 
@@ -3372,15 +3426,19 @@ namespace HealthKit {
 		Food,
 	}
 
+	/// <summary>Enumerates the identifiers of some HealthKit data types.</summary>
 	[MacCatalyst (13, 1)]
 	enum HKDataTypeIdentifier {
+		/// <summary>The heartbeat series data type.</summary>
 		[Field ("HKDataTypeIdentifierHeartbeatSeries")]
 		HeartbeatSeries,
 
+		/// <summary>The state-of-mind data type.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HKDataTypeIdentifierStateOfMind")]
 		StateOfMind,
 
+		/// <summary>The user-annotated medication concept data type.</summary>
 		[MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("HKDataTypeIdentifierUserAnnotatedMedicationConcept")]
 		UserAnnotatedMedicationConcept,
@@ -5649,23 +5707,33 @@ namespace HealthKit {
 		HKActivityMoveMode ActivityMoveMode { get; }
 	}
 
+	/// <summary>Enumerates the types of contraceptives.</summary>
 	[iOS (14, 3)]
 	[MacCatalyst (14, 3)]
 	[Native]
 	enum HKCategoryValueContraceptive : long {
+		/// <summary>The type of contraceptive wasn't specified.</summary>
 		Unspecified = 1,
+		/// <summary>An implant.</summary>
 		Implant,
+		/// <summary>An injection.</summary>
 		Injection,
+		/// <summary>An intrauterine device.</summary>
 		IntrauterineDevice,
+		/// <summary>An intravaginal ring.</summary>
 		IntravaginalRing,
+		/// <summary>An oral contraceptive.</summary>
 		Oral,
+		/// <summary>A patch.</summary>
 		Patch,
 	}
 
+	/// <summary>Enumerates the types of low cardio fitness events.</summary>
 	[iOS (14, 3)]
 	[MacCatalyst (14, 3)]
 	[Native]
 	enum HKCategoryValueLowCardioFitnessEvent : long {
+		/// <summary>The user's cardio fitness is low.</summary>
 		LowFitness = 1,
 	}
 
@@ -6039,25 +6107,37 @@ namespace HealthKit {
 	interface HKStateOfMindType {
 	}
 
+	/// <summary>Enumerates the risk levels of a PHQ-9 depression assessment.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	[NativeName ("HKPHQ9AssessmentRisk")]
 	public enum HKPhq9AssessmentRisk : long {
+		/// <summary>None to minimal depression.</summary>
 		NoneToMinimal = 1,
+		/// <summary>Mild depression.</summary>
 		Mild,
+		/// <summary>Moderate depression.</summary>
 		Moderate,
+		/// <summary>Moderately severe depression.</summary>
 		ModeratelySevere,
+		/// <summary>Severe depression.</summary>
 		Severe,
 	}
 
+	/// <summary>Enumerates the answers to a question in the PHQ-9 depression assessment.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	[NativeName ("HKPHQ9AssessmentAnswer")]
 	public enum HKPhq9AssessmentAnswer : long {
+		/// <summary>Not at all.</summary>
 		NotAtAll = 0,
+		/// <summary>Several days.</summary>
 		SeveralDays,
+		/// <summary>More than half the days.</summary>
 		MoreThanHalfTheDays,
+		/// <summary>Nearly every day.</summary>
 		NearlyEveryDay,
+		/// <summary>The user preferred not to answer.</summary>
 		PreferNotToAnswer,
 	}
 
@@ -6089,88 +6169,157 @@ namespace HealthKit {
 		nint Score { get; }
 	}
 
+	/// <summary>Enumerates how pleasant a state of mind is.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum HKStateOfMindValenceClassification : long {
+		/// <summary>Very unpleasant.</summary>
 		VeryUnpleasant = 1,
+		/// <summary>Unpleasant.</summary>
 		Unpleasant,
+		/// <summary>Slightly unpleasant.</summary>
 		SlightlyUnpleasant,
+		/// <summary>Neutral.</summary>
 		Neutral,
+		/// <summary>Slightly pleasant.</summary>
 		SlightlyPleasant,
+		/// <summary>Pleasant.</summary>
 		Pleasant,
+		/// <summary>Very pleasant.</summary>
 		VeryPleasant,
 	}
 
+	/// <summary>Enumerates the labels that describe a state of mind.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum HKStateOfMindLabel : long {
+		/// <summary>Amazed.</summary>
 		Amazed = 1,
+		/// <summary>Amused.</summary>
 		Amused,
+		/// <summary>Angry.</summary>
 		Angry,
+		/// <summary>Anxious.</summary>
 		Anxious,
+		/// <summary>Ashamed.</summary>
 		Ashamed,
+		/// <summary>Brave.</summary>
 		Brave,
+		/// <summary>Calm.</summary>
 		Calm,
+		/// <summary>Content.</summary>
 		Content,
+		/// <summary>Disappointed.</summary>
 		Disappointed,
+		/// <summary>Discouraged.</summary>
 		Discouraged,
+		/// <summary>Disgusted.</summary>
 		Disgusted,
+		/// <summary>Embarrassed.</summary>
 		Embarrassed,
+		/// <summary>Excited.</summary>
 		Excited,
+		/// <summary>Frustrated.</summary>
 		Frustrated,
+		/// <summary>Grateful.</summary>
 		Grateful,
+		/// <summary>Guilty.</summary>
 		Guilty,
+		/// <summary>Happy.</summary>
 		Happy,
+		/// <summary>Hopeless.</summary>
 		Hopeless,
+		/// <summary>Irritated.</summary>
 		Irritated,
+		/// <summary>Jealous.</summary>
 		Jealous,
+		/// <summary>Joyful.</summary>
 		Joyful,
+		/// <summary>Lonely.</summary>
 		Lonely,
+		/// <summary>Passionate.</summary>
 		Passionate,
+		/// <summary>Peaceful.</summary>
 		Peaceful,
+		/// <summary>Proud.</summary>
 		Proud,
+		/// <summary>Relieved.</summary>
 		Relieved,
+		/// <summary>Sad.</summary>
 		Sad,
+		/// <summary>Scared.</summary>
 		Scared,
+		/// <summary>Stressed.</summary>
 		Stressed,
+		/// <summary>Surprised.</summary>
 		Surprised,
+		/// <summary>Worried.</summary>
 		Worried,
+		/// <summary>Annoyed.</summary>
 		Annoyed,
+		/// <summary>Confident.</summary>
 		Confident,
+		/// <summary>Drained.</summary>
 		Drained,
+		/// <summary>Hopeful.</summary>
 		Hopeful,
+		/// <summary>Indifferent.</summary>
 		Indifferent,
+		/// <summary>Overwhelmed.</summary>
 		Overwhelmed,
+		/// <summary>Satisfied.</summary>
 		Satisfied,
 	}
 
+	/// <summary>Enumerates the areas of life a state of mind can be associated with.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum HKStateOfMindAssociation : long {
+		/// <summary>Community.</summary>
 		Community = 1,
+		/// <summary>Current events.</summary>
 		CurrentEvents,
+		/// <summary>Dating.</summary>
 		Dating,
+		/// <summary>Education.</summary>
 		Education,
+		/// <summary>Family.</summary>
 		Family,
+		/// <summary>Fitness.</summary>
 		Fitness,
+		/// <summary>Friends.</summary>
 		Friends,
+		/// <summary>Health.</summary>
 		Health,
+		/// <summary>Hobbies.</summary>
 		Hobbies,
+		/// <summary>Identity.</summary>
 		Identity,
+		/// <summary>Money.</summary>
 		Money,
+		/// <summary>A partner.</summary>
 		Partner,
+		/// <summary>Self-care.</summary>
 		SelfCare,
+		/// <summary>Spirituality.</summary>
 		Spirituality,
+		/// <summary>Tasks.</summary>
 		Tasks,
+		/// <summary>Travel.</summary>
 		Travel,
+		/// <summary>Work.</summary>
 		Work,
+		/// <summary>The weather.</summary>
 		Weather,
 	}
 
+	/// <summary>Enumerates the kinds of state-of-mind logs.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum HKStateOfMindKind : long {
+		/// <summary>An emotion felt at a moment in time.</summary>
 		MomentaryEmotion = 1,
+		/// <summary>The mood for the whole day.</summary>
 		DailyMood = 2,
 	}
 
@@ -6204,10 +6353,13 @@ namespace HealthKit {
 		HKStateOfMind Create (NSDate date, HKStateOfMindKind kind, double valence, [BindAs (typeof (HKStateOfMindLabel []))] NSNumber [] labels, [BindAs (typeof (HKStateOfMindAssociation []))] NSNumber [] associations, [NullAllowed] NSDictionary<NSString, NSObject> metadata);
 	}
 
+	/// <summary>Enumerates the identifiers of scored assessment types.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum HKScoredAssessmentTypeIdentifier {
+		/// <summary>The GAD-7 anxiety assessment.</summary>
 		[Field ("HKScoredAssessmentTypeIdentifierGAD7")]
 		Gad7,
+		/// <summary>The PHQ-9 depression assessment.</summary>
 		[Field ("HKScoredAssessmentTypeIdentifierPHQ9")]
 		Phq9,
 	}
@@ -6226,10 +6378,13 @@ namespace HealthKit {
 		HKSample [] Samples { get; }
 	}
 
+	/// <summary>Enumerates the options for querying effort relationships of a workout.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum HKWorkoutEffortRelationshipQueryOptions : long {
+		/// <summary>The default behavior.</summary>
 		Default = 0,
+		/// <summary>Return only the most relevant relationship.</summary>
 		MostRelevant = 1 << 0,
 	}
 
@@ -6243,10 +6398,13 @@ namespace HealthKit {
 		NativeHandle Constructor ([NullAllowed] NSPredicate predicate, [NullAllowed] HKQueryAnchor anchor, HKWorkoutEffortRelationshipQueryOptions options, HKWorkoutEffortRelationshipQueryResultsHandler resultsHandler);
 	}
 
+	/// <summary>Enumerates the classifications of breathing disturbances during sleep.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum HKAppleSleepingBreathingDisturbancesClassification : long {
+		/// <summary>Breathing disturbances aren't elevated.</summary>
 		NotElevated,
+		/// <summary>Breathing disturbances are elevated.</summary>
 		Elevated,
 	}
 
@@ -6308,8 +6466,10 @@ namespace HealthKit {
 		NativeHandle Constructor (string system, [NullAllowed] string version, string code);
 	}
 
+	/// <summary>Enumerates the domains of health concepts.</summary>
 	[MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum HKHealthConceptDomain {
+		/// <summary>The medication domain.</summary>
 		[Field ("HKHealthConceptDomainMedication")]
 		Medication,
 	}
@@ -6325,59 +6485,78 @@ namespace HealthKit {
 		HKHealthConceptDomain Domain { get; }
 	}
 
+	/// <summary>Enumerates the general forms of a medication.</summary>
 	[MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum HKMedicationGeneralForm {
+		/// <summary>A capsule.</summary>
 		[Field ("HKMedicationGeneralFormCapsule")]
 		Capsule,
 
+		/// <summary>A cream.</summary>
 		[Field ("HKMedicationGeneralFormCream")]
 		Cream,
 
+		/// <summary>A device.</summary>
 		[Field ("HKMedicationGeneralFormDevice")]
 		Device,
 
+		/// <summary>Drops.</summary>
 		[Field ("HKMedicationGeneralFormDrops")]
 		Drops,
 
+		/// <summary>Foam.</summary>
 		[Field ("HKMedicationGeneralFormFoam")]
 		Foam,
 
+		/// <summary>A gel.</summary>
 		[Field ("HKMedicationGeneralFormGel")]
 		Gel,
 
+		/// <summary>An inhaler.</summary>
 		[Field ("HKMedicationGeneralFormInhaler")]
 		Inhaler,
 
+		/// <summary>An injection.</summary>
 		[Field ("HKMedicationGeneralFormInjection")]
 		Injection,
 
+		/// <summary>A liquid.</summary>
 		[Field ("HKMedicationGeneralFormLiquid")]
 		Liquid,
 
+		/// <summary>A lotion.</summary>
 		[Field ("HKMedicationGeneralFormLotion")]
 		Lotion,
 
+		/// <summary>An ointment.</summary>
 		[Field ("HKMedicationGeneralFormOintment")]
 		Ointment,
 
+		/// <summary>A patch.</summary>
 		[Field ("HKMedicationGeneralFormPatch")]
 		Patch,
 
+		/// <summary>A powder.</summary>
 		[Field ("HKMedicationGeneralFormPowder")]
 		Powder,
 
+		/// <summary>A spray.</summary>
 		[Field ("HKMedicationGeneralFormSpray")]
 		Spray,
 
+		/// <summary>A suppository.</summary>
 		[Field ("HKMedicationGeneralFormSuppository")]
 		Suppository,
 
+		/// <summary>A tablet.</summary>
 		[Field ("HKMedicationGeneralFormTablet")]
 		Tablet,
 
+		/// <summary>A topical medication.</summary>
 		[Field ("HKMedicationGeneralFormTopical")]
 		Topical,
 
+		/// <summary>The form is unknown.</summary>
 		[Field ("HKMedicationGeneralFormUnknown")]
 		Unknown,
 	}
@@ -6402,21 +6581,31 @@ namespace HealthKit {
 		NSSet<HKClinicalCoding> RelatedCodings { get; }
 	}
 
+	/// <summary>Enumerates the statuses of a logged medication dose.</summary>
 	[MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum HKMedicationDoseEventLogStatus : long {
+		/// <summary>The user hasn't interacted with the dose.</summary>
 		NotInteracted = 1,
+		/// <summary>The reminder notification wasn't sent.</summary>
 		NotificationNotSent,
+		/// <summary>The user snoozed the reminder.</summary>
 		Snoozed,
+		/// <summary>The user took the dose.</summary>
 		Taken,
+		/// <summary>The user skipped the dose.</summary>
 		Skipped,
+		/// <summary>The user undid a status they logged earlier.</summary>
 		NotLogged,
 	}
 
+	/// <summary>Enumerates whether a logged dose was scheduled or logged as needed.</summary>
 	[MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum HKMedicationDoseEventScheduleType : long {
+		/// <summary>The dose was logged outside a scheduled reminder.</summary>
 		AsNeeded = 1,
+		/// <summary>The dose was logged from a scheduled reminder.</summary>
 		Schedule,
 	}
 
@@ -6471,11 +6660,14 @@ namespace HealthKit {
 		HKMedicationConcept Medication { get; }
 	}
 
+	/// <summary>Enumerates the key paths that can be used in predicates for user-annotated medications.</summary>
 	[MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum HKUserAnnotatedMedicationPredicateKeyPath {
+		/// <summary>The key path for whether the medication is archived.</summary>
 		[Field ("HKUserAnnotatedMedicationPredicateKeyPathIsArchived")]
 		IsArchived,
 
+		/// <summary>The key path for whether the medication has a schedule.</summary>
 		[Field ("HKUserAnnotatedMedicationPredicateKeyPathHasSchedule")]
 		HasSchedule,
 	}

@@ -254,7 +254,7 @@ namespace Xamarin.MacDev.Tasks {
 
 				Log.LogMessage (MessageImportance.Low, $"Copying the single input directory {sourceDirectory} to {targetDirectory}");
 				FileCopier.UpdateDirectory (this, sourceDirectory, targetDirectory);
-				if (CleanOutputAppBundle)
+				if (CleanOutputAppBundle && !Log.HasLoggedErrors && Directory.Exists (OutputAppBundle))
 					TouchOutputBinaries ();
 				return !Log.HasLoggedErrors;
 			}

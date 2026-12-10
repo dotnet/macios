@@ -114,7 +114,7 @@ namespace Xamarin.MacDev {
 			if (forNativeReference) {
 				// Reject archive paths that would escape the extraction directory.
 				if (!PathUtils.IsPathContained (decompressionDir, decompressedResource) || !PathUtils.IsPathContained (decompressionDir, stampFile)) {
-					log.LogError (MSBStrings.E7204, resource, zip, decompressionDir); // Cannot extract '{0}' from '{1}' because it would write outside the extraction directory '{2}'.
+					log.LogError (MSBStrings.E7239, resource, zip, decompressionDir); // Cannot extract '{0}' from '{1}' because it would write outside the extraction directory '{2}'.
 					return false;
 				}
 

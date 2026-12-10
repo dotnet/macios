@@ -1848,6 +1848,12 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
 {0} - The Objective-C class name. Do not translate Class.GetHandle, InlineClassGetHandle, or the URL.</comment>
     </data>
     <data name="E7204" xml:space="preserve">
+        <value>The native framework reference '{0}' must be a path to a .framework directory or its library. To link a system framework, use LinkerArgument items instead: '-framework' followed by the framework name.</value>
+        <comment>Shown when a NativeReference with Kind=Framework does not point to a framework.
+{0} - The invalid native reference.
+Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
+    </data>
+    <data name="E7239" xml:space="preserve">
         <value>Cannot extract '{0}' from '{1}' because it would write outside the extraction directory '{2}'.</value>
         <comment>{0} - The resource name inside the archive.
 {1} - The archive path.

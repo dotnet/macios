@@ -8,6 +8,7 @@
 // Copyright 2019, 2020 Microsoft Corporation
 
 namespace GameController {
+	/// <summary>Enumerates the versions of the extended gamepad snapshot data format.</summary>
 	[Deprecated (PlatformName.MacOSX, 10, 15, message: "Use 'GCController.GetMicroGamepadController()' instead.")]
 	[Deprecated (PlatformName.iOS, 13, 0, message: "Use 'GCController.GetMicroGamepadController()' instead.")]
 	[Deprecated (PlatformName.TvOS, 13, 0, message: "Use 'GCController.GetMicroGamepadController()' instead.")]
@@ -20,6 +21,7 @@ namespace GameController {
 		Version2 = 0x0101,
 	}
 
+	/// <summary>Enumerates the versions of the micro gamepad snapshot data format.</summary>
 	[Native]
 	public enum GCMicroGamepadSnapshotDataVersion : long {
 		/// <summary>Indicates version 1.</summary>

@@ -274,11 +274,11 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleInputMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The input is how long the particle has existed.</summary>
 		OverLife,
-		/// <summary>To be added.</summary>
+		/// <summary>The input is the distance from the input origin node.</summary>
 		OverDistance,
-		/// <summary>To be added.</summary>
+		/// <summary>The input is the current value of another particle property.</summary>
 		OverOtherProperty,
 	}
 

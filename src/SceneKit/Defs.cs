@@ -262,11 +262,11 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleImageSequenceAnimationMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The animation loops.</summary>
 		Repeat,
-		/// <summary>To be added.</summary>
+		/// <summary>The animation stops at the last image.</summary>
 		Clamp,
-		/// <summary>To be added.</summary>
+		/// <summary>The animation reverses direction when it reaches either end.</summary>
 		AutoReverse,
 	}
 

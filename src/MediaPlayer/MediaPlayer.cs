@@ -157,44 +157,43 @@ namespace MediaPlayer {
 
 	// NSUInteger -> MPMediaItem.h
 	/// <summary>An enumeration whose values specify various types of media.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags]
 	public enum MPMediaType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Music.</summary>
 		Music = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio podcasts.</summary>
 		Podcast = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Audiobooks.</summary>
 		AudioBook = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio content from iTunes U.</summary>
 		AudioITunesU = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Any type of audio.</summary>
 		AnyAudio = 0x00ff,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Movies.</summary>
 		[MacCatalyst (13, 1)]
 		Movie = 1 << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>TV shows.</summary>
 		[MacCatalyst (13, 1)]
 		TVShow = 1 << 9,
-		/// <summary>To be added.</summary>
+		/// <summary>Video podcasts.</summary>
 		[MacCatalyst (13, 1)]
 		VideoPodcast = 1 << 10,
-		/// <summary>To be added.</summary>
+		/// <summary>Music videos.</summary>
 		[MacCatalyst (13, 1)]
 		MusicVideo = 1 << 11,
-		/// <summary>To be added.</summary>
+		/// <summary>Video content from iTunes U.</summary>
 		[MacCatalyst (13, 1)]
 		VideoITunesU = 1 << 12,
-		/// <summary>To be added.</summary>
+		/// <summary>Home videos.</summary>
 		[MacCatalyst (13, 1)]
 		HomeVideo = 1 << 13,
-		/// <summary>To be added.</summary>
+		/// <summary>Any type of video.</summary>
 		[MacCatalyst (13, 1)]
 		TypeAnyVideo = 0xff00,
-		/// <summary>To be added.</summary>
+		/// <summary>Any type of media.</summary>
 		Any = 0xFFFFFFFFFFFFFFFF,
 	}
 

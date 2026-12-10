@@ -332,6 +332,47 @@ Describe 'IsCurrentCommitLatestInPR' {
     }
 }
 
+Describe 'HideComments' {
+    It 'hides matching CI comments from both bot accounts but leaves other comments alone' {
+        $githubComments = New-GitHubCommentsObject -Org "testorg" -Repo "testrepo" -Token "test-token"
+        $githubComments.PRIds = @("123")
+        $identifier = $githubComments.GetCommentIdentifier("test-results")
+
+        $comments = @(
+            @{ id = "old-bot"; author = @{ login = "vs-mobiletools-engineering-service2" }; body = $identifier; isMinimized = $false },
+            @{ id = "new-bot"; author = @{ login = "MauiBot" }; body = $identifier; isMinimized = $false },
+            @{ id = "other-author"; author = @{ login = "contributor" }; body = $identifier; isMinimized = $false },
+            @{ id = "other-comment"; author = @{ login = "MauiBot" }; body = $githubComments.GetCommentIdentifier("other-results"); isMinimized = $false }
+        )
+        $edges = @($comments | ForEach-Object { @{ node = $_ } })
+
+        Mock Invoke-RestMethod {
+            return @{
+                data = @{
+                    repository = @{
+                        pullRequest = @{
+                            comments = @{ edges = $edges }
+                            commits = @{ edges = @() }
+                        }
+                    }
+                }
+            }
+        } -ModuleName 'GitHub'
+
+        $githubComments.HideComments("test-results")
+
+        Assert-MockCalled -CommandName Invoke-RestMethod -ModuleName 'GitHub' -Times 2 -Exactly -Scope It -ParameterFilter {
+            ($Body | ConvertFrom-Json).query -match 'minimizeComment\('
+        }
+        Assert-MockCalled -CommandName Invoke-RestMethod -ModuleName 'GitHub' -Times 1 -Exactly -Scope It -ParameterFilter {
+            ($Body | ConvertFrom-Json).query -match 'subjectId: "old-bot"'
+        }
+        Assert-MockCalled -CommandName Invoke-RestMethod -ModuleName 'GitHub' -Times 1 -Exactly -Scope It -ParameterFilter {
+            ($Body | ConvertFrom-Json).query -match 'subjectId: "new-bot"'
+        }
+    }
+}
+
 Describe 'IsPR' {
     It 'returns true for manual builds that use a PR merge ref' {
         Set-Item -Path "Env:BUILD_REASON" -Value "Manual"

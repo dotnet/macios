@@ -47,11 +47,11 @@
   </ItemGroup>
 
   <ItemGroup Condition="!$(TargetFramework.EndsWith('-macos'))">
-    <Compile Include="$(ThisTestDirectory)\..\AppDelegate.cs" />
     <Compile Include="$(RootTestsDirectory)\common\AppDelegate.cs" />
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Include="$(ThisTestDirectory)\..\AppDelegate.cs" />
     <Compile Include="$(ThisTestDirectory)\*.cs" />
     <Compile Include="$(ThisTestDirectory)\..\BaseOptimizeGeneratedCodeTest.cs" />
     <Compile Include="$(ThisTestDirectory)\..\link sdk\OptimizeGeneratedCodeTest.cs">

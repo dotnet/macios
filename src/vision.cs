@@ -509,6 +509,14 @@ namespace Vision {
 		Two = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to generate foreground instance masks.</summary>
+	[Mac (14, 0), TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[Native]
+	enum VNGenerateForegroundInstanceMaskRequestRevision : ulong {
+		/// <summary>Revision 1 of the request.</summary>
+		One = 1,
+	}
+
 	/// <summary>Enumerates the revisions of the algorithm used to generate image feature prints.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
@@ -3845,9 +3853,38 @@ namespace Vision {
 		[DesignatedInitializer]
 		NativeHandle Constructor ([NullAllowed] VNRequestCompletionHandler completionHandler);
 
+#if XAMCORE_5_0
+		/// <summary>Gets the observations that identify the parts of the image most likely to attract attention.</summary>
+		/// <value>The saliency observations, or <see langword="null" /> if the request failed.</value>
+		/// <remarks>Read this property after the request has been processed.</remarks>
+		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
+		VNSaliencyImageObservation [] Results { get; }
+
+#if !XAMCORE_6_0
+		[Obsolete ("Use 'Results' instead.")]
+		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[Sealed]
+		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
+		VNSaliencyImageObservation [] SaliencyResults { get; }
+#endif
+#else
+		/// <summary>Gets the observations returned by the request, with the wrong element type.</summary>
+		/// <value>The observations are actually <see cref="VNSaliencyImageObservation" /> instances, not <see cref="VNRecognizedTextObservation" /> instances.</value>
+		/// <remarks>Use <see cref="SaliencyResults" /> instead. Calling this property can prevent <see cref="SaliencyResults" /> from returning the observations correctly.</remarks>
+		[Obsolete ("Use 'SaliencyResults' instead.")]
 		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNRecognizedTextObservation [] Results { get; }
+
+		/// <summary>Gets the observations that identify the parts of the image most likely to attract attention.</summary>
+		/// <value>The saliency observations, or <see langword="null" /> if the request failed.</value>
+		/// <remarks>Read this property after the request has been processed. Don't call the obsolete <see cref="Results" /> property, because it can prevent this property from working correctly.</remarks>
+		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[Sealed]
+		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
+		VNSaliencyImageObservation [] SaliencyResults { get; }
+#endif
 
 		// We must inline the following 5 properties
 		// ('Revision', 'WeakSupportedRevisions', 'SupportedRevisions', 'DefaultRevision' and 'CurrentRevision')
@@ -5092,6 +5129,30 @@ namespace Vision {
 
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNInstanceMaskObservation [] Results { get; }
+
+		/// <summary>Gets or sets the revision of the algorithm used to generate foreground instance masks.</summary>
+		[Export ("revision")]
+		VNGenerateForegroundInstanceMaskRequestRevision Revision { get; set; }
+
+		/// <summary>Gets the supported algorithm revisions as an index set.</summary>
+		[Static]
+		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
+		NSIndexSet WeakSupportedRevisions { get; }
+
+		/// <summary>Gets the supported algorithm revisions.</summary>
+		[Static]
+		[Wrap ("GetSupportedVersions<VNGenerateForegroundInstanceMaskRequestRevision> (WeakSupportedRevisions)")]
+		VNGenerateForegroundInstanceMaskRequestRevision [] SupportedRevisions { get; }
+
+		/// <summary>Gets the revision used when no revision is specified.</summary>
+		[Static]
+		[Export ("defaultRevision")]
+		VNGenerateForegroundInstanceMaskRequestRevision DefaultRevision { get; }
+
+		/// <summary>Gets the latest revision supported by the operating system.</summary>
+		[Static]
+		[Export ("currentRevision")]
+		VNGenerateForegroundInstanceMaskRequestRevision CurrentRevision { get; }
 	}
 
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]

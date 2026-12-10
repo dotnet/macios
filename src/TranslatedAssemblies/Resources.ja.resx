@@ -117,158 +117,145 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="default" xml:space="preserve">
-		<value>The error message for code {0} could not be found. Please report this missing message on GitHub at https://github.com/dotnet/macios/issues/new</value>
+		<value>コード {0} のエラー メッセージが見つかりませんでした。見つからなかったメッセージを https://github.com/dotnet/macios/issues/new の GitHub に報告してください</value>
 		<comment>
 			This is the default message when an error code can not be found.
 		</comment>
 	</data>
   <data name="BI0000" xml:space="preserve">
-		<value>Unexpected error - Please fill a bug report at https://github.com/dotnet/macios/issues/new</value>
+		<value>予期しないエラー - https://github.com/dotnet/macios/issues/new でバグ レポートを入力してください</value>
 	</data>
   <data name="BI0001" xml:space="preserve">
-		<value>The .NET runtime could not load the {0} type. Message: {1}</value>
-	</data>
-  <data name="BI0002" xml:space="preserve">
-		<value>Could not compile the API bindings.
-		{0}
-		</value>
+		<value>.NET ランタイムで {0} 型を読み込むことができませんでした。メッセージ: {1}</value>
 	</data>
   <data name="BI0003" xml:space="preserve">
-		<value>Frameworks were not loaded for platform {0}.</value>
+		<value>プラットフォーム {0} に対して、フレームワークが読み込まれていませんでした。</value>
 	</data>
   <data name="BI0004" xml:space="preserve">
-		<value>Universe was not loaded for platform {0}.</value>
+		<value>プラットフォーム {0} に対して Universe が読み込まれていませんでした。</value>
 	</data>
   <data name="BI0026" xml:space="preserve">
-		<value>Could not parse the command line argument '--warnaserror': {0}</value>
+		<value>コマンド ライン引数 '--warnaserror' を解析できませんでした: {0}</value>
 	</data>
   <data name="BI0027" xml:space="preserve">
-		<value>Could not parse the command line argument '{0}': {1}</value>
-	</data>
-  <data name="BI0028" xml:space="preserve">
-		<value>No C# compiler has been specified (using --compiler or --compile-command).</value>
+		<value>コマンド ライン引数 '{0}' を解析できませんでした: {1}</value>
 	</data>
   <data name="BI0068" xml:space="preserve">
-		<value>Invalid value for target framework: {0}.</value>
+		<value>ターゲット フレームワークの値が無効です: {0}。</value>
 	</data>
   <data name="BI0070" xml:space="preserve">
-		<value>Invalid target framework: {0}. Valid target frameworks are: {1}.</value>
+		<value>ターゲット フレームワークが無効です: {0}。有効なターゲット フレームワークは次のとおりです: {1}。</value>
 	</data>
   <data name="BI0086" xml:space="preserve">
-		<value>A target framework (--target-framework) must be specified.</value>
+		<value>ターゲット フレームワーク (--target-framework) を指定する必要があります。</value>
 	</data>
   <data name="BI0088" xml:space="preserve">
-		<value>Internal error: don't know how to create ref/out (input) code for {0} in {1}. Please file a bug report with a test case (https://github.com/dotnet/macios/issues/new).</value>
+		<value>内部エラー: {1} で {0} の ref/out (入力) コードを作成する方法が不明です。テスト ケースを添えて、バグ レポートを提出してください (https://github.com/dotnet/macios/issues/new)。</value>
 	</data>
   <data name="BI0089" xml:space="preserve">
-		<value>Internal error: property {0} doesn't have neither a getter nor a setter.</value>
+		<value>内部エラー: プロパティ {0} にゲッターとセッターがどちらも指定されていません。</value>
 	</data>
   <data name="BI0099" xml:space="preserve">
-		<value>Internal error {0}. Please file a bug report with a test case (https://github.com/dotnet/macios/issues/new).</value>
-	</data>
-  <data name="BI1000" xml:space="preserve">
-		<value>Could not compile the generated API bindings.	
-		{0}
-		</value>
+		<value>内部エラー {0}。テスト ケースを添えて、バグ レポートを提出してください (https://github.com/dotnet/macios/issues/new)。</value>
 	</data>
   <data name="BI1001" xml:space="preserve">
-		<value>Do not know how to make a trampoline for {0}</value>
+		<value>{0} のトランポリンを作成する方法が不明です</value>
 	</data>
   <data name="BI1002" xml:space="preserve">
-		<value>Unknown kind {0} in method '{1}.{2}'</value>
+		<value>メソッド '{1}.{2}' の種類 {0} が不明です</value>
 	</data>
   <data name="BI1003" xml:space="preserve">
-		<value>The delegate method {0}.{1} needs to take at least one parameter</value>
+		<value>デリゲート メソッド {0}.{1} には少なくとも 1 つのパラメーターを指定する必要があります</value>
 	</data>
   <data name="BI1004" xml:space="preserve">
-		<value>The delegate method {0}.{1} is missing the [EventArgs] attribute (has {2} parameters)</value>
+		<value>デリゲート メソッド {0}.{1} に [EventArgs] 属性がありません ({2} 個のパラメーターがあります)</value>
 	</data>
   <data name="BI1005" xml:space="preserve">
-		<value>EventArgs in {0}.{1} attribute should not include the text `EventArgs' at the end</value>
+		<value>{0}.{1} 属性の EventArgs の最後に 'EventArgs' というテキストを含めることはできません</value>
 	</data>
   <data name="BI1006" xml:space="preserve">
-		<value>The delegate method {0}.{1} is missing the [DelegateName] attribute (or EventArgs)</value>
+		<value>デリゲート メソッド {0}.{1} に [DelegateName] 属性 (または EventArgs) がありません</value>
 	</data>
   <data name="BI1007" xml:space="preserve">
-		<value>Unknown attribute {0} on {1}.{2}</value>
+		<value>{1}.{2} の属性 {0} が不明です</value>
 	</data>
   <data name="BI1008" xml:space="preserve">
-		<value>[IsThreadStatic] is only valid on properties that are also [Static]</value>
+		<value>[IsThreadStatic] は、同時に [Static] でもあるプロパティに対してのみ有効です</value>
 	</data>
   <data name="BI1009" xml:space="preserve">
-		<value>No selector specified for method `{0}.{1}'</value>
+		<value>メソッド '{0}.{1}' にセレクターが指定されていません</value>
 	</data>
   <data name="BI1010" xml:space="preserve">
-		<value>No Export attribute on {0}.{1} property</value>
+		<value>{0}.{1} プロパティにエクスポート属性がありません</value>
 	</data>
   <data name="BI1011" xml:space="preserve">
-		<value>Do not know how to extract type {0}/{1} from an NSDictionary</value>
+		<value>型 {0}/{1} を NSDictionary から抽出する方法が不明です</value>
 	</data>
   <data name="BI1012" xml:space="preserve">
-		<value>No Export or Bind attribute defined on {0}.{1}</value>
+		<value>{0}.{1} でエクスポートまたはバインド属性が定義されていません</value>
 	</data>
   <data name="BI1013" xml:space="preserve">
-		<value>Unsupported type for Fields (string), you probably meant NSString</value>
+		<value>フィールドの型 (string) がサポートされていません。NSString を意意図していた可能性があります</value>
 	</data>
   <data name="BI1014" xml:space="preserve">
-		<value>Unsupported type for Fields: {0} for '{1}'.</value>
+		<value>フィールドの型がサポートされていません: '{1}' の {0}。</value>
 	</data>
   <data name="BI1015" xml:space="preserve">
-		<value>In class {0} You specified the Events property, but did not bind those to names with Delegates</value>
+		<value>クラス {0} で Events プロパティを指定しましたが、Delegates を含む名前にバインドしませんでした</value>
 	</data>
   <data name="BI1016" xml:space="preserve">
-		<value>The delegate method {0}.{1} is missing the [DefaultValue] attribute</value>
+		<value>デリゲート メソッド {0}.{1} に [DefaultValue] 属性がありません</value>
 	</data>
   <data name="BI1017" xml:space="preserve">
-		<value>Do not know how to make a signature for {0}</value>
+		<value>{0} のシグネチャを作成する方法が不明です</value>
 	</data>
   <data name="BI1018" xml:space="preserve">
-		<value>No [Export] attribute on property {0}.{1}</value>
+		<value>プロパティ {0}.{1} に [Export] 属性がありません</value>
 	</data>
   <data name="BI1019" xml:space="preserve">
-		<value>Invalid [NoDefaultValue] attribute on method '{0}.{1}'</value>
+		<value>メソッド '{0}.{1}' の [NoDefaultValue] 属性が無効です</value>
 	</data>
   <data name="BI1020" xml:space="preserve">
-		<value>Unsupported type {0} used on exported method {1}.{2} -&gt; {3}</value>
+		<value>エクスポートされたメソッド {1}.{2} -&gt; {3} で、サポートされていない型 {0} が使用されています</value>
 	</data>
   <data name="BI1021" xml:space="preserve">
-		<value>Unsupported type for read/write Fields: {0} for {1}.{2}</value>
+		<value>読み取り/書き込みフィールドでサポートされていない型です: {1}.{2} の {0}</value>
 	</data>
   <data name="BI1022" xml:space="preserve">
-		<value>Model classes can not be categories</value>
+		<value>モデル クラスをカテゴリにすることはできません</value>
 	</data>
   <data name="BI1023" xml:space="preserve">
-		<value>The number of Events (Type) and Delegates (string) must match for `{0}`</value>
+		<value>Events (種類) と Delegates (文字列) の数が `{0}` に対して一致する必要があります</value>
 	</data>
   <data name="BI1024" xml:space="preserve">
-		<value>No selector specified for property '{0}.{1}'</value>
+		<value>プロパティ '{0}.{1}' にセレクターが指定されていません</value>
 	</data>
   <data name="BI1025" xml:space="preserve">
-		<value>[Static] and [Protocol] are mutually exclusive ({0})</value>
+		<value>[Static] と [Protocol] を同時に指定することはできません ({0})</value>
 	</data>
   <data name="BI1026" xml:space="preserve">
-		<value>`{0}`: Enums attributed with [{1}] must have an underlying type of `long` or `ulong`</value>
+		<value>`{0}`: [{1}] 属性が指定された列挙型は、基になる型が `long` または `ulong` である必要があります</value>
 	</data>
   <data name="BI1027" xml:space="preserve">
-		<value>Support for ZeroCopy strings is not implemented. Strings will be marshalled as NSStrings.</value>
+		<value>--use-zero-copy オプションはサポートされていないため、無視されます。</value>
 	</data>
   <data name="BI1028" xml:space="preserve">
-		<value>Internal sanity check failed, please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>内部サニティ チェックに失敗しました。テスト ケースを添えて、バグ レポートを提出してください (https://github.com/dotnet/macios/issues/new)。</value>
 	</data>
   <data name="BI1029" xml:space="preserve">
-		<value>Internal error: invalid enum mode for type '{0}'</value>
+		<value>内部エラー: 型 '{0}' の列挙型モードが無効です</value>
 	</data>
   <data name="BI1030" xml:space="preserve">
-		<value>{0} cannot have [BaseType(typeof({1}))] as it creates a circular dependency</value>
+		<value>循環依存の関係が生成されるため、{0} に [BaseType(typeof({1}))] を設定することはできません</value>
 	</data>
   <data name="BI1031" xml:space="preserve">
-		<value>The [Target] attribute is not supported for the Unified API (found on the member '{0}.{1}'). For Objective-C categories, create an api definition interface with the [Category] attribute instead.</value>
+		<value>Unified API では [Target] 属性はサポートされていません (メンバー '{0}.{1}' 上で見つかりました)。Objective-C カテゴリの場合は、代わりに [Category] 属性を持つ API 定義インターフェイスを作成してください。</value>
 	</data>
   <data name="BI1032" xml:space="preserve">
-		<value>No support for setters in StrongDictionary classes for type {0} in {1}.{2}</value>
+		<value>{1}.{2} の型 {0} に対しては StrongDictionary クラスのセッターはサポートされていません</value>
 	</data>
   <data name="BI1033" xml:space="preserve">
-		<value>Limitation: can not automatically create strongly typed dictionary for ({0}) the value type of the {1}.{2} property</value>
+		<value>制限: {1}.{2} プロパティの値の型について、厳密に型指定されたディクショナリ ({0}) を自動的に作成することはできません</value>
 		<comment>Generating a strongly typed dictionary for type '{0}' is not supported.
 {0} - the property type.
 {1} - the dictionary type.
@@ -277,226 +264,253 @@
 	</data>
   <!-- BI1034 (no longer used): The [Protocolize] attribute is set on the member {0}.{1}, but the member's type ({2}) is not a protocol. -->
   <data name="BI1035" xml:space="preserve">
-		<value>The property {0} on class {1} is hiding a property from a parent class {2} but the selectors do not match.</value>
+		<value>クラス {1} のプロパティ {0} では親クラス {2} からのプロパティが非表示になっていますが、セレクターが一致しません。</value>
 	</data>
   <data name="BI1036" xml:space="preserve">
-		<value>The last parameter in the method '{0}.{1}' must be a delegate (it's '{2}').</value>
+		<value>メソッド '{0}.{1}' の最後のパラメーターはデリゲート ('{2}') である必要があります。</value>
 	</data>
   <data name="BI1037" xml:space="preserve">
-		<value>The selector {0} on type {1} is found multiple times with both read only and write only versions, with no read/write version.</value>
+		<value>型 {1} のセレクター {0} が、読み取り専用と書き込み専用の両方のバージョンで複数回見つかりましたが、読み取り/書き込みのバージョンにはありませんでした。</value>
 	</data>
   <data name="BI1038" xml:space="preserve">
-		<value>The selector {0} on type {1} is found multiple times with different return types.</value>
+		<value>型 {1} のセレクター {0} で、戻り値の型が異なるものが複数回見つかりました。</value>
 	</data>
   <data name="BI1039" xml:space="preserve">
-		<value>The selector {0} on type {1} is found multiple times with different argument length {2} : {3}.</value>
+		<value>型 {1} のセレクター {0} で、引数の長さが異なるものが複数回見つかりました ({2} : {3})。</value>
 	</data>
   <data name="BI1040" xml:space="preserve">
-		<value>The selector {0} on type {1} is found multiple times with different argument out states on argument {2}.</value>
+		<value>型 {1} のセレクター {0} で、引数 {2} について引数の出力状態が異なるものが複数回見つかりました。</value>
 	</data>
   <data name="BI1041" xml:space="preserve">
-		<value>The selector {0} on type {1} is found multiple times with different argument types on argument {2} - {3} : {4}.		</value>
+		<value>型 {1} のセレクター {0} で、引数 {2} について引数の型が異なるものが複数回見つかりました - {3} : {4}。		</value>
 	</data>
   <data name="BI1042" xml:space="preserve">
-		<value>Missing '[Field (LibraryName=value)]' for {0} (e.g."__Internal")</value>
+		<value>{0} の '[Field (LibraryName=value)]' がありません (例: "__Internal")</value>
 	</data>
   <data name="BI1043" xml:space="preserve">
-		<value>Repeated overload {0} and no [DelegateApiNameAttribute] provided to generate property name on host class.</value>
+		<value>{0} のオーバーロードが繰り返され、ホスト クラスでプロパティ名を生成するために [DelegateApiNameAttribute] が指定されませんでした。</value>
 	</data>
   <data name="BI1044" xml:space="preserve">
-		<value>Repeated name '{0}' provided in [DelegateApiNameAttribute].</value>
+		<value>[DelegateApiNameAttribute] で名前 '{0}' が繰り返し指定されました。</value>
 	</data>
   <data name="BI1045" xml:space="preserve">
-		<value>Only a single [DefaultEnumValue] attribute can be used inside enum {0}.</value>
+		<value>列挙型 {0} 内で使用できる [DefaultEnumValue] 属性は 1 つだけです。</value>
 	</data>
   <data name="BI1046" xml:space="preserve">
-		<value>The [Field] constant {0} cannot only be used once inside enum {1}.</value>
+		<value>[Field] 定数 {0} は列挙型 {1} 内では 1 回しか使用することができません。</value>
 	</data>
   <data name="BI1047" xml:space="preserve">
-		<value>Unsupported platform: {0}. Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>サポートされていないプラットフォームです: {0}。テスト ケースを添えて、バグ レポートを提出してください (https://github.com/dotnet/macios/issues/new)。</value>
 	</data>
   <data name="BI1048" xml:space="preserve">
-		<value>Unsupported type {0} decorated with [BindAs]</value>
+		<value>サポートされていない型 {0} が [BindAs] で修飾されています</value>
 	</data>
   <data name="BI1049" xml:space="preserve">
-		<value>Could not {0} type {1} from {2} {3} used on member {4} decorated with [BindAs].</value>
+		<value>[BindAs] で修飾されたメンバー {4} で使用されている {2} {3} から型 {1} を {0} できませんでした。</value>
 	</data>
   <data name="BI1050" xml:space="preserve">
-		<value>[BindAs] cannot be used inside Protocol or Model types. Type: {0}</value>
+		<value>[BindAs] は、Protocol 型または Model 型内のプロパティまたは戻り値では使用できません。種類: {0}</value>
 	</data>
   <data name="BI1051" xml:space="preserve">
-		<value>Internal error: Don't know how to get attributes for {0}. Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>内部エラー: {0} の属性を取得する方法が不明です。テスト ケースを添えて、バグ レポートを提出してください (https://github.com/dotnet/macios/issues/new)。</value>
 	</data>
   <data name="BI1052" xml:space="preserve">
-		<value>Internal error: Could not find the type {0} in the assembly {1}. Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>内部エラー: アセンブリ {1} に型 {0} が見つかりませんでした。テスト ケースを添えて、バグ レポートを提出してください (https://github.com/dotnet/macios/issues/new)。</value>
 	</data>
   <data name="BI1053" xml:space="preserve">
-		<value>Internal error: unknown target framework '{0}'.</value>
+		<value>内部エラー: ターゲット フレームワーク '{0}' が不明です。</value>
 	</data>
   <data name="BI1054" xml:space="preserve">
-		<value>Internal error: can't convert type '{0}' (unknown assembly). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>内部エラー: 型 '{0}' を変換できません (不明なアセンブリ)。テスト ケースを添えて、バグ レポートを提出してください (https://github.com/dotnet/macios/issues/new)。</value>
 	</data>
   <data name="BI1055" xml:space="preserve">
-		<value>Internal error: failed to convert type '{0}'. Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>内部エラー: 型 '{0}' を変換できませんでした。テスト ケースを添えて、バグ レポートを提出してください (https://github.com/dotnet/macios/issues/new)。</value>
 	</data>
   <data name="BI1056" xml:space="preserve">
-		<value>Internal error: failed to instantiate mock attribute '{0}' (could not convert type constructor argument #{1}). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>内部エラー: モック属性 '{0}' のインスタンスを作成できませんでした (型コンストラクター引数 #{1} を変換できませんでした)。テスト ケースを添えて、バグ レポートを提出してください (https://github.com/dotnet/macios/issues/new)。</value>
 	</data>
   <data name="BI1057" xml:space="preserve">
-		<value>Internal error: failed to instantiate mock attribute '{0}' (could not convert constructor type #{1} ({2})). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>内部エラー: モック属性 '{0}' のインスタンスを作成できませんでした (コンストラクター型 #{1} ({2}) を変換できませんでした)。テスト ケースを添えて、バグ レポートを提出してください (https://github.com/dotnet/macios/issues/new)。</value>
 	</data>
   <data name="BI1058" xml:space="preserve">
-		<value>Internal error: could not find a constructor for the mock attribute '{0}'. Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>内部エラー: モック属性 '{0}' のコンストラクターが見つかりませんでした。テスト ケースを添えて、バグ レポートを提出してください (https://github.com/dotnet/macios/issues/new)。</value>
 	</data>
   <data name="BI1059" xml:space="preserve">
-		<value>Found {0} {1} attributes on the member {2}. At most one was expected.</value>
+		<value>メンバー {2} で {0} 個の {1} 属性が見つかりました。1 個以下である必要があります。</value>
 	</data>
   <data name="BI1060" xml:space="preserve">
-		<value>The {0} protocol is decorated with [Model], but not [BaseType]. Please verify that [Model] is relevant for this protocol; if so, add [BaseType] as well, otherwise remove [Model].</value>
+		<value>{0} プロトコルが [Model] で修飾されていますが、[BaseType] では修飾されてません。[Model] がこのプロトコルに関連していることを確認してください。関連している場合は [BaseType] も追加し、そうでない場合は [Model] を削除してください。</value>
 	</data>
   <data name="BI1061" xml:space="preserve">
-		<value>The attribute '{0}' found on '{1}' is not a valid binding attribute. Please remove this attribute.</value>
+		<value>'{1}' で見つかった属性 '{0}' は、有効なバインド属性ではありません。この属性を削除してください。</value>
 	</data>
   <data name="BI1062" xml:space="preserve">
-		<value>The member '{0}.{1}' contains ref/out parameters and must not be decorated with [Async].</value>
+		<value>メンバー '{0}.{1}' には ref/out パラメーターが含まれているため、[Async] で修飾することはできません。</value>
 	</data>
   <data name="BI1063" xml:space="preserve">
-		<value>The 'WrapAttribute' can only be used at the property or at getter/setter level at a given time. Property: '{0}.{1}'</value>
+		<value>'WrapAttribute' は、特定の時点でプロパティ レベルでのみ、またはゲッター/セッター レベルでのみ使用できます。プロパティ: '{0}.{1}'</value>
 	</data>
   <data name="BI1064" xml:space="preserve">
-		<value>Unsupported ref/out parameter type '{0}' for the parameter '{1}' in {2}.{3}.</value>
+		<value>{2}.{3} のパラメーター '{1}' に対してはサポートされていない ref/out パラメーター型 '{0}' です。</value>
 	</data>
   <data name="BI1065" xml:space="preserve">
-		<value>Unsupported parameter type '{0}' for the parameter '{1}' in {2}.{3}.</value>
+		<value>{2}.{3} のパラメーター '{1}' に対してはサポートされていないパラメーター型 '{0}' です。</value>
 	</data>
   <data name="BI1066" xml:space="preserve">
-		<value>Unsupported return type '{0}' in {1}.{2}.</value>
+		<value>{1}.{2} でサポートされていない戻り値の型 '{0}' です。</value>
 	</data>
   <data name="BI1067" xml:space="preserve">
-		<value>The type '{0}' is trying to inline the property '{1}' from the protocols '{2}' and '{3}', but the inlined properties don't share the same accessors ('{4}' is read-only, while '${5}' is write-only).</value>
+		<value>型 '{0}' で、プロパティ '{1}' をプロトコル '{2}' および '{3}' からインライン展開しようとしていますが、インライン展開したプロパティで同じアクセサーが共有されていません ('{4}' は読み取り専用ですが、'${5}' は書き込み専用です)。</value>
 	</data>
   <data name="BI1068" xml:space="preserve">
-		<value>The type '{0}' is trying to inline the property '{1}' from the protocols '{2}' and '{3}', and the inlined properties use different selectors ({4}.{5} uses '{6}', and {7}.{8} uses '{9}'.</value>
+		<value>型 '{0}' で、プロパティ '{1}' をプロトコル '{2}' および '{3}' からインライン展開しようとしていますが、インライン展開したプロパティで異なるセレクターが使用されています ({4}.{5} では '{6}' が使用され、{7}.{8} では '{9}' が使用されています)。</value>
 	</data>
   <data name="BI1069" xml:space="preserve">
-		<value>The type '{0}' is trying to inline the methods binding the selector '{1}' from the protocols '{2}' and '{3}', using methods with different signatures ('{4}' vs '{5}').</value>
+		<value>型 '{0}' で、セレクター '{1}' をバインドしているメソッドをプロトコル '{2}' および '{3}' からインライン展開しようとしていますが、シグネチャの異なるメソッドが使用されています ('{4}' と '{5}')。</value>
 	</data>
   <data name="BI1070" xml:space="preserve">
-		<value>The type '{0}' is trying to inline the property '{1}' from the protocols '{2}' and '{3}', but the inlined properties are of different types ('{4}' is {5}, while '{6}' is {7}).</value>
+		<value>型 '{0}' で、プロパティ '{1}' をプロトコル '{2}' および '{3}' からインライン展開しようとしていますが、インライン展開したプロパティの型が異なっています ('{4}' は {5}、'{6}' は {7})。</value>
 	</data>
   <data name="BI1071" xml:space="preserve">
-		<value>The BindAs type for the member "{0}.{1}" must be an array when the member's type is an array.</value>
+		<value>メンバー "{0}.{1}" の BindAs 型は、メンバーの型が配列の場合、配列である必要があります。</value>
 	</data>
   <data name="BI1072" xml:space="preserve">
-		<value>The BindAs type for the parameter "{0}" in the method "{1}.{2}" must be an array when the parameter's type is an array.</value>
+		<value>メソッド "{1}.{2}" のパラメーター "{0}" の BindAs 型は、パラメーターの型が配列の場合は配列である必要があります。</value>
 	</data>
   <data name="BI1073" xml:space="preserve">
-		<value>Internal error: failed to instantiate mock attribute '{0}' (unknown type for the named argument #{1} ({2}). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>内部エラー: モック属性 '{0}' のインスタンスを作成できませんでした (名前付き引数 #{1} ({2}) の型が不明です)。テスト ケースを添えて、バグ レポートを提出してください (https://github.com/dotnet/macios/issues/new)。</value>
 	</data>
   <data name="BI1074" xml:space="preserve">
-		<value> Missing [CoreImageFilterProperty] attribute on {0} property {1}</value>
+		<value> {0} プロパティ {1} の [CoreImageFilterProperty] 属性がありません</value>
 	</data>
   <data name="BI1075" xml:space="preserve">
-		<value>Unimplemented CoreImage property type {0}</value>
+		<value>プロパティ {1} の CoreImage プロパティ型 {0} が実装されていません。{2}。</value>
 	</data>
   <data name="BI1076" xml:space="preserve">
-		<value>Unable to find selector for {0} on {1} on self or base class</value>
+		<value>自クラスまたは基底クラスの {1} で {0} のセレクターが見つかりません</value>
 	</data>
   <data name="BI1077" xml:space="preserve">
-		<value>Async method {0} with more than one result parameter in the callback by neither ResultTypeName or ResultType</value>
+		<value>非同期メソッド {0} で、ResultTypeName または ResultType のいずれにもよらないコールバックに複数の結果パラメーターが含まれています</value>
 		<comment>A message for an asynchronous method with more than one result parameter. The following are literal names and should not be translated: ResultTypeName, ResultType
 {0} - The method name.
 		</comment>
 	</data>
   <data name="BI1078" xml:space="preserve">
-		<value>{0} in method `{1}'</value>
+		<value>メソッド '{1}' の {0}</value>
 	</data>
   <data name="BI1079" xml:space="preserve">
-		<value>{0} in parameter `{1}' from {2}.{3}</value>
+		<value>{2}.{3} からのパラメーター '{1}' の {0}</value>
 	</data>
   <data name="BI1080" xml:space="preserve">
-		<value>Unsupported type 'ref/out {0}' decorated with [BindAs]</value>
+		<value>サポートされていない型 'ref/out {0}' が [BindAs] で修飾されています</value>
 	</data>
   <data name="BI1081" xml:space="preserve">
-		<value>Unable to find the assembly '{0}'. Add it as a reference using its full path.</value>
+		<value>アセンブリ '{0}' が見つかりません。その完全パスを使用して、参照としてそれを追加してください。</value>
 	</data>
   <data name="BI1082" xml:space="preserve">
-		<value>Selector name missing in [CoreImageFilterProperty] attribute on {0} property {1}</value>
+		<value>{0} プロパティ {1} の [CoreImageFilterProperty] 属性にセレクター名がありません</value>
 	</data>
   <data name="BI1083" xml:space="preserve">
-		<value>Found {0} {1} attributes on the method {2}'s parameter #{3} ({4}). At most one was expected.</value>
+		<value>メソッド {2} のパラメーター #{3} ({4}) で {0} 個の {1} 属性が見つかりました。1 個以下である必要があります。</value>
 	</data>
   <data name="BI1084" xml:space="preserve">
-		<value>Found {0} {1} attributes on the type {2}. At most one was expected.</value>
+		<value>型 {2} で {0} 個の {1} 属性が見つかりました。1 個以下である必要があります。</value>
 	</data>
   <data name="BI1085" xml:space="preserve">
-		<value>Found {0} {1} attributes on the assembly {2}. At most one was expected.</value>
+		<value>アセンブリ {2} で {0} 個の {1} 属性が見つかりました。1 個以下である必要があります。</value>
 	</data>
   <data name="BI1086" xml:space="preserve">
-		<value>Found {0} {1} attributes on the module {2}. At most one was expected.</value>
+		<value>モジュール {2} で {0} 個の {1} 属性が見つかりました。1 個以下である必要があります。</value>
 	</data>
   <data name="BI1087" xml:space="preserve">
-		<value>Missing value for the 'LibraryName' property for the '[ErrorDomain]' attribute for {0} (e.g. '[ErrorDomain ("MyDomain", LibraryName = "__Internal")]')</value>
+		<value>{0} の '[ErrorDomain]' 属性の 'LibraryName' プロパティに値がありません (例: '[ErrorDomain ("MyDomain", LibraryName = "__Internal")]')</value>
 	</data>
   <data name="BI1088" xml:space="preserve">
-		<value>The backing field type '{0}' is invalid. Valid backing field types are: "NSString", "NSNumber", "nint" and "nuint".</value>
+		<value>バッキング フィールドの型 '{0}' が無効です。有効なバッキング フィールドの型は、"NSString"、"NSNumber"、blittable 値の型です。</value>
 	</data>
   <data name="BI1101" xml:space="preserve">
-		<value>Trying to use a string as a [Target]</value>
+		<value>文字列を [Target] として使用しようとしています</value>
 	</data>
   <data name="BI1102" xml:space="preserve">
-		<value>Using the deprecated 'EventArgs' for a delegate signature in {0}.{1}, please use 'DelegateName' instead.</value>
+		<value>非推奨の 'EventArgs' を {0}.{1} のデリゲート シグネチャに使用しています。代わりに、'DelegateName' を使用してください。</value>
 	</data>
   <data name="BI1103" xml:space="preserve">
-		<value>'{0}' does not live under a namespace; namespaces are a highly recommended .NET best practice</value>
+		<value>'{0}' は名前空間の下にありません。.NET のベスト プラクティスとして、名前空間を強くお勧めします</value>
 	</data>
   <data name="BI1104" xml:space="preserve">
-		<value>Could not load the referenced library '{0}': {1}.</value>
+		<value>参照されているライブラリ '{0}' を読み込むことができませんでした: {1}。</value>
 	</data>
   <data name="BI1105" xml:space="preserve">
-		<value>Potential selector/argument mismatch [Export ("{0}")] has {1} arguments and {2} has {3} arguments</value>
+		<value>セレクターまたは引数の不一致がある可能性があります。[Export ("{0}")] には引数が {1} 個、{2} には引数が {3} 個含まれています</value>
 	</data>
   <data name="BI1106" xml:space="preserve">
-		<value>The parameter {2} in the method {0}.{1} exposes a model ({3}). Please expose the corresponding protocol type instead ({4}.I{5}).</value>
+		<value>メソッド {0}.{1} のパラメーター {2} はモデル ({3}) を公開しています。代わりに、対応するプロトコルの種類 ({4}.I{5}) を公開してください。</value>
 	</data>
   <data name="BI1107" xml:space="preserve">
-		<value>The return type of the method {0}.{1} exposes a model ({2}). Please expose the corresponding protocol type instead ({3}.I{4}).</value>
+		<value>メソッド {0}.{1} の戻り値の型はモデルを公開します ({2})。代わりに、対応するプロトコルの種類 ({3}.I{4}) を公開してください。</value>
 	</data>
   <!-- BI1108 (no longer used): The [Protocolize] attribute is applied to the return type of the method {0}.{1}, but the return type ({2}) isn't a model and can thus not be protocolized. Please remove the [Protocolize] attribute. -->
   <data name="BI1109" xml:space="preserve">
-		<value>The return type of the method {0}.{1} exposes a model ({2}). Please expose the corresponding protocol type instead ({3}.I{4}).</value>
+		<value>メソッド {0}.{1} の戻り値の型はモデルを公開します ({2})。代わりに、対応するプロトコルの種類 ({3}.I{4}) を公開してください。</value>
 	</data>
   <data name="BI1110" xml:space="preserve">
-		<value>The property {0}.{1} exposes a model ({2}). Please expose the corresponding protocol type instead ({3}.I{4}).</value>
+		<value>プロパティ {0}.{1} はモデル ({2}) を公開しています。代わりに、対応するプロトコルの種類 ({3}.I{4}) を公開してください。</value>
 	</data>
   <data name="BI1111" xml:space="preserve">
-		<value>Interface '{0}' on '{1}' is being ignored as it is not a protocol. Did you mean '{2}' instead?</value>
+		<value>'{1}' のインターフェイス '{0}' はプロトコルではないため、無視されます。'{2}' を意図していましたか?</value>
 	</data>
   <data name="BI1112" xml:space="preserve">
-		<value>Property {0} should be renamed to 'Delegate' for BaseType.Events and BaseType.Delegates to work.</value>
+		<value>BaseType.Events と BaseType.Delegates を機能させるには、プロパティ {0} の名前を 'Delegate' に変更する必要があります。</value>
 	</data>
   <data name="BI1113" xml:space="preserve">
-		<value>BaseType.Delegates were set but no properties could be found. Do ensure that the WrapAttribute is used on the right properties.</value>
+		<value>BaseType.Delegates が設定されましたが、プロパティが見つかりませんでした。適切なプロパティで WrapAttribute が使用されていることを確認してください。</value>
 	</data>
   <data name="BI1114" xml:space="preserve">
-		<value>Binding error: test unable to find property: {0} on {1}</value>
+		<value>バインド エラー: テストでプロパティを見つけることができません: {0} 上の {1}</value>
 	</data>
   <data name="BI1115" xml:space="preserve">
-		<value>The parameter '{0}' in the delegate '{1}' does not have a [CCallback] or [BlockCallback] attribute. Defaulting to [CCallback].</value>
+		<value>デリゲート '{1}' のパラメーター '{0}' に [CCallback] または [BlockCallback] 属性がありません。既定で [CCallback] が使用されます。</value>
 	</data>
   <data name="BI1116" xml:space="preserve">
-		<value>The parameter '{0}' in the delegate '{1}' does not have a [CCallback] or [BlockCallback] attribute. Defaulting to [CCallback]. Declare a custom delegate instead of using System.Action / System.Func and add the attribute on the corresponding parameter.</value>
+		<value>デリゲート '{1}' のパラメーター '{0}' に [CCallback] または [BlockCallback] 属性がありません。既定で [CCallback] が使用されます。System.Action または System.Func を使用する代わりにカスタム デリゲートを宣言し、この属性を対応するパラメーターに追加してください。</value>
 	</data>
   <data name="BI1117" xml:space="preserve">
-		<value>The member '{0}' is decorated with [Static] and its container class {1} is decorated with [Category] this leads to hard to use code. Please inline {0} into {2} class.</value>
+		<value>メンバー '{0}' は [Static] で修飾されており、そのコンテナー クラス {1} は [Category] で修飾されているため、コードを使用するのが困難になります。{0} を {2} クラスにインライン展開してください。</value>
 	</data>
   <data name="BI1118" xml:space="preserve">
-		<value>[NullAllowed] should not be used on methods, like '{0}', but only on properties, parameters and return values.</value>
+		<value>[NullAllowed] は、'{0}' のようなメソッドでは使用できません。プロパティ、パラメーター、戻り値に対してのみ使用してください。</value>
 	</data>
   <data name="BI1119" xml:space="preserve">
-		<value>Internal error: found the same type ({0}) in multiple assemblies ({1} and {2}). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>内部エラー: 複数のアセンブリ ({1} と {2}) で同じ型 ({0}) が見つかりました。テスト ケースを添えて、バグ レポートを提出してください (https://github.com/dotnet/macios/issues/new)。</value>
 	</data>
   <data name="BI1120" xml:space="preserve">
-		<value>The type '{0}' is trying to inline the methods binding the selector '{1}' from the protocols '{2}' and '{3}', using methods with different signatures ('{4}' vs '{5}'). These methods will be ignored.</value>
+		<value>型 '{0}' で、セレクター '{1}' をバインドしているメソッドをプロトコル '{2}' および '{3}' からインライン展開しようとしていますが、シグネチャの異なるメソッドが使用されています ('{4}' と '{5}')。これらのメソッドは無視されます。</value>
+	</data>
+  <data name="BI1121" xml:space="preserve">
+		<value>厳密な列挙型 '{0}' は、プロパティ '{1}.{2}' の有効で強力な辞書フィールドではありません。そのバッキング型が '{3}' であるからです。強力な辞書でサポートされているのは、バッキング型が 'NSString'、'NSNumber'、または 'System.Int32' の列挙型のみです。</value>
+	</data>
+  <data name="BI1122" xml:space="preserve">
+		<value>{1}.{2} の型 {0} に対応する NSNumber プロパティが見つかりません</value>
+	</data>
+  <data name="BI1123" xml:space="preserve">
+		<value>型 {0} には [Protocol] 属性と [BaseType] 属性がありますが、[Model] 属性がありません。これは正しくない可能性があります。[BaseType] 属性を削除するか、[Model] 属性を追加してください。</value>
+	</data>
+  <data name="BI1124" xml:space="preserve">
+		<value>{0} で [Preserve] 属性が見つかりました: [Preserve] は非推奨です。代わりに [DynamicDependency] を使用してください。</value>
+	</data>
+  <data name="BI1125" xml:space="preserve">
+		<value>[FactoryMethod] バインド メソッド '{0}.{1}' には 'out NSError' パラメーターがありますが、その戻り値は Null 許容ではありません。バインド メソッドに [return: NullAllowed] を追加して、ネイティブ初期化子が失敗した場合に、生成されたファクトリ メソッドが null 値を返せるようにします。</value>
+	</data>
+  <data name="BI1126" xml:space="preserve">
+		<value>'{0}.{1}' の [FactoryMethod] 属性は、Objective-C の 'init' セレクターでのみ使用できますが (セレクターは 'init' であるか、'init' で始まり、その後に大文字が続く必要があります)、セレクターは '{2}' です。</value>
+	</data>
+  <data name="BI1127" xml:space="preserve">
+		<value>'{0}.{1}' の [FactoryMethod] 属性は、コンストラクターではないメソッドに適用される場合、メソッド名を指定できません。[FactoryMethod] 属性からメソッド名を削除してください。代わりに、バインド メソッドの名前が使用されます。</value>
+	</data>
+  <data name="BI1128" xml:space="preserve">
+		<value>[Field] メンバー '{0}.{1}' は SymbolAddress を設定していますが、その型は '{2}' です。サポートされているのは System.IntPtr のみです。</value>
+	</data>
+  <data name="BI1129" xml:space="preserve">
+		<value>'{1}' のセレクター '{0}' に無効な文字が含まれています。</value>
 	</data>
 </root>

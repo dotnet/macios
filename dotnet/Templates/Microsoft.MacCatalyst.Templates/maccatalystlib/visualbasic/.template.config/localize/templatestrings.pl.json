@@ -2,7 +2,7 @@
   "author": "Microsoft",
   "name": "Biblioteka klas systemu Mac Catalyst",
   "description": "Projekt służący do tworzenia biblioteki klas platformy .NET dla zystemy Mac Catalyst",
-  "symbols/Framework/description": "The target framework for the project.",
-  "symbols/Framework/choices/net12.0-maccatalyst/description": "Target net12.0-maccatalyst",
-  "symbols/Framework/choices/net11.0-maccatalyst/description": "Target net11.0-maccatalyst"
+  "symbols/Framework/description": "Platforma docelowa dla tego projektu.",
+  "symbols/Framework/choices/net12.0-maccatalyst/description": "Docelowy net12.0-maccatalyst",
+  "symbols/Framework/choices/net11.0-maccatalyst/description": "Docelowy net11.0-maccatalyst"
 }

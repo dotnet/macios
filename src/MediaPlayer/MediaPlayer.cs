@@ -287,23 +287,22 @@ namespace MediaPlayer {
 
 	// NSInteger -> /MPMusicPlayerController.h
 	/// <summary>An enumeration of states in which the <see cref="MediaPlayer.MPMusicPlayerController" /> may be. Used with the <see cref="MediaPlayer.MPMusicPlayerController.PlaybackState" /> property.</summary>
-	/// <remarks>To be added.</remarks>
 	[NoMac]
 	[TV (14, 0)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPMusicPlaybackState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Playback is stopped.</summary>
 		Stopped,
-		/// <summary>To be added.</summary>
+		/// <summary>Music is playing.</summary>
 		Playing,
-		/// <summary>To be added.</summary>
+		/// <summary>Playback is paused.</summary>
 		Paused,
-		/// <summary>To be added.</summary>
+		/// <summary>Playback was interrupted.</summary>
 		Interrupted,
-		/// <summary>To be added.</summary>
+		/// <summary>The player is seeking forward.</summary>
 		SeekingForward,
-		/// <summary>To be added.</summary>
+		/// <summary>The player is seeking backward.</summary>
 		SeekingBackward,
 	}
 

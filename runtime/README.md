@@ -135,7 +135,9 @@ container=$(xcrun simctl getenv "$SIMULATOR" HOME)
 ```
 
 If an extension doesn't pick up the file, check the `HOME` environment variable
-of its running process (for example with `ps -E -p "$PID"`).
+of its running process (for example with `ps -E -p "$PID"`). Extensions that
+share this directory also share the override: the first .NET extension built
+for debugging that starts afterward uses and deletes it.
 
 After finding the home directory, copy the file:
 

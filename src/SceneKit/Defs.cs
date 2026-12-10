@@ -465,19 +465,19 @@ namespace SceneKit {
 		ShowPhysicsFields = 1 << 4,
 		/// <summary>Indicates that scene geometry will be rendered as wireframes.</summary>
 		ShowWireframe = 1 << 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that objects will be rendered as wireframes.</summary>
 		[MacCatalyst (13, 1)]
 		RenderAsWireframe = 1 << 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that skinning bones will be shown.</summary>
 		[MacCatalyst (13, 1)]
 		ShowSkeletons = 1 << 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that subdivision creases will be shown.</summary>
 		[MacCatalyst (13, 1)]
 		ShowCreases = 1 << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that slider constraints will be shown.</summary>
 		[MacCatalyst (13, 1)]
 		ShowConstraints = 1 << 9,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that cameras will be shown.</summary>
 		[MacCatalyst (13, 1)]
 		ShowCameras = 1 << 10,
 	}

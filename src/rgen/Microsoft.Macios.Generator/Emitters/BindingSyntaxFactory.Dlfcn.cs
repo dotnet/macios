@@ -608,11 +608,7 @@ static partial class BindingSyntaxFactory {
 					])),
 					BoolArgument (false)
 				], suppressNullableWarning: !returnType.IsNullable),
-				Setter: (libraryName, fieldName, variableName) => MemberInvocationExpression (Dlfcn, "SetIntPtr", [
-					GetLibraryArgument (libraryName),
-					GetLiteralExpressionArgument (SyntaxKind.StringLiteralExpression, fieldName),
-					Argument (MemberInvocationExpression (IdentifierName (variableName), "GetHandle", []))
-				]));
+				Setter: WrapThrow ());
 		}
 
 		if (property.ReturnType.IsNSObject) {

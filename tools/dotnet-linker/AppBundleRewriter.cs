@@ -2145,39 +2145,69 @@ namespace Xamarin.Linker {
 			for (TypeReference? current = type; current is not null;) {
 				var definition = current.Resolve ();
 				foreach (var implementation in definition.Interfaces) {
-					if (Inflate (current, implementation.InterfaceType) is not GenericInstanceType iface
-						|| !iface.ElementType.Is ("ObjCRuntime", "ICreatableNativeObject`1")
-						|| iface.GenericArguments.Count != 1)
-						continue;
-
-					var self = iface.GenericArguments [0];
-					if (self.Resolve () != type)
-						continue;
-					if (type.HasGenericParameters) {
-						if (self is not GenericInstanceType genericSelf
-							|| !genericSelf.GenericArguments.SequenceEqual (type.GenericParameters))
+					var inflatedInterface = Inflate (current, implementation.InterfaceType);
+					foreach (var contractReference in EnumerateInterfaces (inflatedInterface)) {
+						if (contractReference is not GenericInstanceType iface
+							|| !iface.ElementType.Is ("ObjCRuntime", "ICreatableNativeObject`1")
+							|| iface.GenericArguments.Count != 1)
 							continue;
-					}
 
-					for (TypeReference? declaringType = current; declaringType is not null;) {
-						var declaringDefinition = declaringType.Resolve ();
-						var candidates = declaringDefinition.Methods.Where (method =>
-							method.IsStatic && !method.HasGenericParameters
-							&& method.Parameters.Count == 2
-							&& method.Parameters [0].ParameterType.Is ("ObjCRuntime", "NativeHandle")
-							&& method.Parameters [1].ParameterType.Is ("System", "Boolean")
-							&& Inflate (declaringType, method.ReturnType).FullName == self.FullName).ToArray ();
-						var factory = candidates.SingleOrDefault (method => method.Overrides.Any (v =>
-							v.Name == "Create" && Inflate (declaringType, v.DeclaringType).FullName == iface.FullName))
-							?? candidates.SingleOrDefault (method => method.IsPublic && method.Name == "Create");
-						if (factory is not null)
-							return factory;
-						declaringType = declaringDefinition.BaseType is null ? null : Inflate (declaringType, declaringDefinition.BaseType);
+						var self = iface.GenericArguments [0];
+						if (self.Resolve () != type)
+							continue;
+						if (type.HasGenericParameters) {
+							if (self is not GenericInstanceType genericSelf
+								|| !genericSelf.GenericArguments.SequenceEqual (type.GenericParameters))
+								continue;
+						}
+
+						for (TypeReference? declaringType = current; declaringType is not null;) {
+							var declaringDefinition = declaringType.Resolve ();
+							var factory = FindFactory (declaringType, iface, self);
+							if (factory is not null)
+								return factory;
+							declaringType = declaringDefinition.BaseType is null ? null : Inflate (declaringType, declaringDefinition.BaseType);
+						}
+
+						foreach (var interfaceReference in EnumerateInterfaces (inflatedInterface)) {
+							var factory = FindFactory (interfaceReference, iface, self);
+							if (factory is not null)
+								return factory;
+						}
 					}
 				}
 				current = definition.BaseType is null ? null : Inflate (current, definition.BaseType);
 			}
 			return null;
+
+			static MethodDefinition? FindFactory (TypeReference declaringType, TypeReference contract, TypeReference self)
+			{
+				var declaringDefinition = declaringType.Resolve ();
+				var candidates = declaringDefinition.Methods.Where (method =>
+					method.IsStatic && !method.IsAbstract && !method.HasGenericParameters
+					&& method.Parameters.Count == 2
+					&& method.Parameters [0].ParameterType.Is ("ObjCRuntime", "NativeHandle")
+					&& method.Parameters [1].ParameterType.Is ("System", "Boolean")
+					&& Inflate (declaringType, method.ReturnType).FullName == self.FullName).ToArray ();
+				return candidates.SingleOrDefault (method => method.Overrides.Any (v =>
+					v.Name == "Create" && Inflate (declaringType, v.DeclaringType).FullName == contract.FullName))
+					?? candidates.SingleOrDefault (method => method.IsPublic && method.Name == "Create");
+			}
+
+			static IEnumerable<TypeReference> EnumerateInterfaces (TypeReference reference)
+			{
+				var pending = new Queue<TypeReference> ();
+				var seen = new HashSet<string> ();
+				pending.Enqueue (reference);
+				while (pending.Count > 0) {
+					var current = pending.Dequeue ();
+					if (!seen.Add (current.FullName))
+						continue;
+					yield return current;
+					foreach (var implementation in current.Resolve ().Interfaces)
+						pending.Enqueue (Inflate (current, implementation.InterfaceType));
+				}
+			}
 
 			static TypeReference Inflate (TypeReference declaringType, TypeReference reference)
 				=> declaringType is GenericInstanceType genericType ? TypeReferenceExtensions.InflateGenericType (genericType, reference) : reference;

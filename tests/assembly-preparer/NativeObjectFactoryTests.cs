@@ -410,6 +410,21 @@ public class NativeObjectFactoryTests {
 	}
 
 	[Test]
+	public void FindsFactoryOnImplementedInterfaceHierarchy ()
+	{
+		using var module = CreateModule ();
+		var type = AddType (module, "Test", "Wrapper");
+		var provider = AddType (module, "Test", "IWrapperFactory", TypeAttributes.Public | TypeAttributes.Interface | TypeAttributes.Abstract);
+		var contract = new GenericInstanceType (module.Types.Single (v => v.Name == "ICreatableNativeObject`1"));
+		contract.GenericArguments.Add (type);
+		provider.Interfaces.Add (new InterfaceImplementation (contract));
+		var factory = AddFactory (provider, type, contract, true);
+		type.Interfaces.Add (new InterfaceImplementation (provider));
+
+		Assert.That (AppBundleRewriter.FindINativeObjectFactory (type), Is.SameAs (factory), "Factory discovered through implemented interface hierarchy");
+	}
+
+	[Test]
 	public void DoesNotMatchDifferentClosedSelfType ()
 	{
 		using var module = CreateModule ();

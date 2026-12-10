@@ -117,11 +117,11 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNChamferMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Chamfer both the front and the back of the shape.</summary>
 		Both,
-		/// <summary>To be added.</summary>
+		/// <summary>Chamfer only the front of the shape.</summary>
 		Front,
-		/// <summary>To be added.</summary>
+		/// <summary>Chamfer only the back of the shape.</summary>
 		Back,
 	}
 

@@ -365,14 +365,15 @@ namespace MediaPlayer {
 		Collections,
 	}
 
+	/// <summary>Specifies how the items in the queue are repeated during playback.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPRepeatType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Nothing is repeated.</summary>
 		Off,
-		/// <summary>To be added.</summary>
+		/// <summary>The current item is repeated.</summary>
 		One,
-		/// <summary>To be added.</summary>
+		/// <summary>All the items in the queue are repeated.</summary>
 		All,
 	}
 

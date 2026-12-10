@@ -49712,7 +49712,6 @@ T:MediaPlayer.MPNowPlayingInfoLanguageOptionType
 T:MediaPlayer.MPNowPlayingInfoMediaType
 T:MediaPlayer.MPNowPlayingPlaybackState
 T:MediaPlayer.MPNowPlayingSession
-T:MediaPlayer.MPRepeatType
 T:MediaPlayer.NSUserActivity_MediaPlayerAdditions
 T:MediaSetup.MSServiceAccount
 T:MediaSetup.MSSetupSession

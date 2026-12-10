@@ -47,56 +47,56 @@ namespace CoreServices {
 	}
 
 	// FSEvents.h: typedef UInt32                          FSEventStreamEventFlags;
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies the kind of change that an <see cref="FSEvent" /> describes. These flags are only hints about what happened at the event path.</summary>
 	[Flags]
 	public enum FSEventStreamEventFlags : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Something changed in the directory at the event path.</summary>
 		None = 0x00000000,
-		/// <summary>To be added.</summary>
+		/// <summary>The directory at the event path and all its subdirectories must be rescanned, because events were combined.</summary>
 		MustScanSubDirs = 0x00000001,
-		/// <summary>To be added.</summary>
+		/// <summary>Events were dropped in the client process, so the monitored directories must be rescanned.</summary>
 		UserDropped = 0x00000002,
-		/// <summary>To be added.</summary>
+		/// <summary>Events were dropped in the kernel, so the monitored directories must be rescanned.</summary>
 		KernelDropped = 0x00000004,
-		/// <summary>To be added.</summary>
+		/// <summary>The 64-bit event ID counter wrapped around, so previously returned event IDs are no longer valid starting points.</summary>
 		EventIdsWrapped = 0x00000008,
-		/// <summary>To be added.</summary>
+		/// <summary>Marks the end of the historical events. The event path should be ignored.</summary>
 		HistoryDone = 0x00000010,
-		/// <summary>To be added.</summary>
+		/// <summary>One of the directories along the path to a watched path changed. This flag is only set if the stream was created with <see cref="FSEventStreamCreateFlags.WatchRoot" />.</summary>
 		RootChanged = 0x00000020,
-		/// <summary>To be added.</summary>
+		/// <summary>A volume was mounted underneath one of the watched paths.</summary>
 		Mount = 0x00000040,
-		/// <summary>To be added.</summary>
+		/// <summary>A volume was unmounted from underneath one of the watched paths.</summary>
 		Unmount = 0x00000080,
-		/// <summary>To be added.</summary>
+		/// <summary>A file system object was created at the event path. This flag is only set if the stream was created with <see cref="FSEventStreamCreateFlags.FileEvents" />.</summary>
 		ItemCreated = 0x00000100,
-		/// <summary>To be added.</summary>
+		/// <summary>A file system object was removed at the event path. This flag is only set if the stream was created with <see cref="FSEventStreamCreateFlags.FileEvents" />.</summary>
 		ItemRemoved = 0x00000200,
-		/// <summary>To be added.</summary>
+		/// <summary>The metadata of the file system object at the event path was modified. This flag is only set if the stream was created with <see cref="FSEventStreamCreateFlags.FileEvents" />.</summary>
 		ItemInodeMetaMod = 0x00000400,
-		/// <summary>To be added.</summary>
+		/// <summary>A file system object was renamed at the event path. This flag is only set if the stream was created with <see cref="FSEventStreamCreateFlags.FileEvents" />.</summary>
 		ItemRenamed = 0x00000800,
-		/// <summary>To be added.</summary>
+		/// <summary>The data of the file system object at the event path was modified. This flag is only set if the stream was created with <see cref="FSEventStreamCreateFlags.FileEvents" />.</summary>
 		ItemModified = 0x00001000,
-		/// <summary>To be added.</summary>
+		/// <summary>The Finder information of the file system object at the event path was modified. This flag is only set if the stream was created with <see cref="FSEventStreamCreateFlags.FileEvents" />.</summary>
 		ItemFinderInfoMod = 0x00002000,
-		/// <summary>To be added.</summary>
+		/// <summary>The owner of the file system object at the event path changed. This flag is only set if the stream was created with <see cref="FSEventStreamCreateFlags.FileEvents" />.</summary>
 		ItemChangeOwner = 0x00004000,
-		/// <summary>To be added.</summary>
+		/// <summary>The extended attributes of the file system object at the event path were modified. This flag is only set if the stream was created with <see cref="FSEventStreamCreateFlags.FileEvents" />.</summary>
 		ItemXattrMod = 0x00008000,
-		/// <summary>To be added.</summary>
+		/// <summary>The file system object at the event path is a regular file. This flag is only set if the stream was created with <see cref="FSEventStreamCreateFlags.FileEvents" />.</summary>
 		ItemIsFile = 0x00010000,
-		/// <summary>To be added.</summary>
+		/// <summary>The file system object at the event path is a directory. This flag is only set if the stream was created with <see cref="FSEventStreamCreateFlags.FileEvents" />.</summary>
 		ItemIsDir = 0x00020000,
-		/// <summary>To be added.</summary>
+		/// <summary>The file system object at the event path is a symbolic link. This flag is only set if the stream was created with <see cref="FSEventStreamCreateFlags.FileEvents" />.</summary>
 		ItemIsSymlink = 0x00040000,
-		/// <summary>To be added.</summary>
+		/// <summary>The event was triggered by the current process. This flag is only set if the stream was created with <see cref="FSEventStreamCreateFlags.MarkSelf" />.</summary>
 		OwnEvent = 0x00080000,
-		/// <summary>To be added.</summary>
+		/// <summary>The file system object at the event path is a hard link. This flag is only set if the stream was created with <see cref="FSEventStreamCreateFlags.FileEvents" />.</summary>
 		ItemIsHardlink = 0x00100000,
-		/// <summary>To be added.</summary>
+		/// <summary>The file system object at the event path was the last hard link. This flag is only set if the stream was created with <see cref="FSEventStreamCreateFlags.FileEvents" />.</summary>
 		ItemIsLastHardlink = 0x00200000,
+		/// <summary>The file system object at the event path is a clone or was cloned. This flag is only set if the stream was created with <see cref="FSEventStreamCreateFlags.FileEvents" />.</summary>
 		[SupportedOSPlatform ("macos")]
 		ItemCloned = 0x00400000,
 	}

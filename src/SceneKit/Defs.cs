@@ -553,22 +553,23 @@ namespace SceneKit {
 		All = 15,
 	}
 
+	/// <summary>Specifies how a camera controller responds to user interaction.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNInteractionMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Moves the camera relative to the up vector, like flying.</summary>
 		Fly,
-		/// <summary>To be added.</summary>
+		/// <summary>Rotates the camera around the target, using an absolute orientation calculated from accumulated angles. Uses the up vector.</summary>
 		OrbitTurntable,
-		/// <summary>To be added.</summary>
+		/// <summary>Rotates the camera around the target by mapping 2D screen coordinates to spherical coordinates. Doesn't use the up vector.</summary>
 		OrbitAngleMapping,
-		/// <summary>To be added.</summary>
+		/// <summary>Rotates the camera around the target like an arcball centered in the view. Doesn't use the up vector.</summary>
 		OrbitCenteredArcball,
-		/// <summary>To be added.</summary>
+		/// <summary>Rotates the camera around the target by mapping 2D screen coordinates to a half sphere. Doesn't use the up vector.</summary>
 		OrbitArcball,
-		/// <summary>To be added.</summary>
+		/// <summary>Moves the camera along its X and Y axes.</summary>
 		Pan,
-		/// <summary>To be added.</summary>
+		/// <summary>Moves the camera along its X and Z axes.</summary>
 		Truck,
 	}
 

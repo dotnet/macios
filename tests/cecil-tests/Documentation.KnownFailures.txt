@@ -50766,7 +50766,6 @@ T:SceneKit.SCNDistanceConstraint
 T:SceneKit.SCNFillMode
 T:SceneKit.SCNGeometryTessellator
 T:SceneKit.SCNHitTestSearchMode
-T:SceneKit.SCNInteractionMode
 T:SceneKit.SCNLayer
 T:SceneKit.SCNLightAttribute
 T:SceneKit.SCNNodeHandler

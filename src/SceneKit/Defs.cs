@@ -620,11 +620,11 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNNodeFocusBehavior : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The node isn't focusable, and doesn't affect other nodes that can be focused.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The node isn't focusable, but it prevents focusable nodes that it visually hides from being focusable.</summary>
 		Occluding,
-		/// <summary>To be added.</summary>
+		/// <summary>The node is focusable, and prevents focusable nodes that it visually hides from being focusable.</summary>
 		Focusable,
 	}
 

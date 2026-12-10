@@ -573,12 +573,13 @@ namespace SceneKit {
 		Truck,
 	}
 
+	/// <summary>Specifies how the primitives of a material are rasterized.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNFillMode : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Fill the primitives.</summary>
 		Fill = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Draw only the edges of the primitives, as lines.</summary>
 		Lines = 1,
 	}
 

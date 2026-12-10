@@ -50763,7 +50763,6 @@ T:SceneKit.SCNBufferBindingHandler
 T:SceneKit.SCNCameraController
 T:SceneKit.SCNCameraProjectionDirection
 T:SceneKit.SCNDistanceConstraint
-T:SceneKit.SCNFillMode
 T:SceneKit.SCNGeometryTessellator
 T:SceneKit.SCNHitTestSearchMode
 T:SceneKit.SCNLayer

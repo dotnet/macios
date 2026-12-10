@@ -114,16 +114,24 @@ namespace Xamarin.MacDev {
 			if (forNativeReference) {
 				// The resource name can come from the archive. Only replace files in the extraction directory.
 				if (!PathUtils.IsPathContained (decompressionDir, decompressedResource) || !PathUtils.IsPathContained (decompressionDir, stampFile)) {
-					log.LogError (MSBStrings.E7204, resource, zip, decompressionDir);
+					log.LogError (MSBStrings.E7204, resource, zip, decompressionDir); // Cannot extract '{0}' from '{1}' because it would write outside the extraction directory '{2}'.
 					return false;
 				}
 
 				// NuGet preserves package timestamps, so a different archive can be older than the stamp.
 				var archive = new FileInfo (zip);
 				archiveIdentity = FormattableString.Invariant ($"{archive.Length}\n{archive.LastWriteTimeUtc.Ticks}\n{archive.FullName}");
-				if (File.Exists (stampFile)) {
-					if (File.ReadAllText (stampFile) == archiveIdentity && (File.Exists (decompressedResource) || Directory.Exists (decompressedResource)))
+				if (!File.Exists (stampFile)) {
+					log.LogMessage (MessageImportance.Low, MSBStrings.M7205, decompressedResource, stampFile);
+				} else {
+					if (File.ReadAllText (stampFile) != archiveIdentity) {
+						log.LogMessage (MessageImportance.Low, MSBStrings.M7206, decompressedResource, archive.FullName, stampFile);
+					} else if (!File.Exists (decompressedResource) && !Directory.Exists (decompressedResource)) {
+						log.LogMessage (MessageImportance.Low, MSBStrings.M7207, decompressedResource);
+					} else {
+						log.LogMessage (MessageImportance.Low, MSBStrings.M7208, decompressedResource, archive.FullName);
 						return true;
+					}
 					File.Delete (stampFile);
 				}
 

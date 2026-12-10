@@ -1845,6 +1845,26 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
 {1} - The archive path.
 {2} - The extraction directory.</comment>
     </data>
+    <data name="M7205" xml:space="preserve">
+        <value>Target '{0}' is not up-to-date: extraction stamp '{1}' is missing.</value>
+        <comment>{0} - The extracted file or directory.
+{1} - The extraction stamp path.</comment>
+    </data>
+    <data name="M7206" xml:space="preserve">
+        <value>Target '{0}' is not up-to-date: archive '{1}' does not match extraction stamp '{2}'.</value>
+        <comment>{0} - The extracted file or directory.
+{1} - The archive path.
+{2} - The extraction stamp path.</comment>
+    </data>
+    <data name="M7207" xml:space="preserve">
+        <value>Target '{0}' is not up-to-date: the extracted file or directory is missing.</value>
+        <comment>{0} - The extracted file or directory.</comment>
+    </data>
+    <data name="M7208" xml:space="preserve">
+        <value>Target '{0}' is up-to-date: it was extracted from the current archive '{1}'.</value>
+        <comment>{0} - The extracted file or directory.
+{1} - The archive path.</comment>
+    </data>
     <data name="UseNativeHttpHandlerHasNoEffectOnMacOS" xml:space="preserve">
         <value>The property 'UseNativeHttpHandler' has no effect on macOS. Pass an NSUrlSessionHandler instance directly to the HttpClient constructor to use the native HTTP handler.</value>
         <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>

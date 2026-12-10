@@ -430,7 +430,6 @@ namespace MediaPlayer {
 	}
 
 	/// <summary>Enumerates error codes in the Media Player domain.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	[ErrorDomain ("MPErrorDomain")]

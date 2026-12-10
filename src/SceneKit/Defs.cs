@@ -25,15 +25,15 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNGeometryPrimitiveType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Each set of three vertices forms a separate triangle.</summary>
 		Triangles,
-		/// <summary>To be added.</summary>
+		/// <summary>Each vertex after the first two forms a triangle with the two vertices before it.</summary>
 		TriangleStrip,
-		/// <summary>To be added.</summary>
+		/// <summary>Each pair of vertices forms a separate line segment.</summary>
 		Line,
-		/// <summary>To be added.</summary>
+		/// <summary>Each vertex is a separate point.</summary>
 		Point,
-		/// <summary>To be added.</summary>
+		/// <summary>Each set of vertices forms a polygon. The number of vertices in each polygon is specified in the element data.</summary>
 		[MacCatalyst (13, 1)]
 		Polygon,
 	}

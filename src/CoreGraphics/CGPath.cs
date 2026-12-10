@@ -158,8 +158,11 @@ namespace CoreGraphics {
 
 		static unsafe IntPtr CreateMutableCopy (CGPath reference, in CGAffineTransform transform)
 		{
+			IntPtr result;
 			fixed (CGAffineTransform* transformPtr = &transform)
-				return CGPathCreateMutableCopyByTransformingPath (reference.GetNonNullHandle (nameof (reference)), transformPtr);
+				result = CGPathCreateMutableCopyByTransformingPath (reference.GetNonNullHandle (nameof (reference)), transformPtr);
+			GC.KeepAlive (reference);
+			return result;
 		}
 
 		[DllImport (Constants.CoreGraphicsLibrary)]

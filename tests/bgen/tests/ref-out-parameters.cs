@@ -68,7 +68,9 @@ namespace BI1064 {
 		void OptionalMatrix (in CGAffineTransform matrix);
 	}
 
+#if !BINDINGS_TEST
 	[BaseType (typeof (NSObject))]
 	interface ReadonlyProtocolAdopter : ReadonlyProtocol {
 	}
+#endif
 }

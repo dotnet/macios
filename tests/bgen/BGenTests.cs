@@ -1166,6 +1166,12 @@ namespace Test {
 			var protocolSource = File.ReadAllText (Path.Combine (bgen.TmpDirectory!, "BI1064", "ReadonlyProtocol.g.cs"));
 			Assert.That (protocolSource, Does.Contain ("_OptionalMatrix (this, in matrix)"), "Optional readonly forwarding");
 			var protocol = bgen.ApiAssembly.MainModule.GetType ("BI1064.IReadonlyProtocol");
+			var dependencies = protocol.Methods.Single (v => v.IsConstructor && v.IsStatic).CustomAttributes
+				.Where (v => v.AttributeType.FullName == "System.Diagnostics.CodeAnalysis.DynamicDependencyAttribute")
+				.Select (v => v.ConstructorArguments [0].Value)
+				.ToArray ();
+			Assert.That (dependencies, Does.Contain ("RequiredMatrix"), "Required readonly dependency");
+			Assert.That (dependencies, Does.Contain ("OptionalMatrix"), "Optional readonly dependency");
 			foreach (var methodName in new [] { "_RequiredMatrix", "_OptionalMatrix" }) {
 				var method = protocol.Methods.Single (v => v.Name == methodName);
 				Assert.That (method.Parameters.Single (v => v.Name == "matrix").IsIn, Is.True, methodName + " readonly helper input");

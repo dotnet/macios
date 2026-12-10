@@ -7,6 +7,7 @@
 // Copyright 2014 Xamarin Inc. All rights reserved.
 //
 
+using System.IO;
 using CoreGraphics;
 
 namespace MonoTouchFixtures.CoreGraphics {
@@ -23,7 +24,7 @@ namespace MonoTouchFixtures.CoreGraphics {
 		{
 			var mediaBox = new CGRect (10, 20, 200, 300);
 			var saved = mediaBox;
-			var path = System.IO.Path.Combine (Environment.GetFolderPath (Environment.SpecialFolder.CommonDocuments), Guid.NewGuid () + ".pdf");
+			var path = Path.Combine (Environment.GetFolderPath (Environment.SpecialFolder.CommonDocuments), Guid.NewGuid () + ".pdf");
 			using var url = NSUrl.FromFilename (path);
 			using var data = new NSMutableData ();
 			using var consumer = new CGDataConsumer (data);
@@ -53,8 +54,8 @@ namespace MonoTouchFixtures.CoreGraphics {
 				}
 				Assert.That (mediaBox, Is.EqualTo (saved), "Input unchanged");
 			} finally {
-				if (System.IO.File.Exists (path))
-					System.IO.File.Delete (path);
+				if (File.Exists (path))
+					File.Delete (path);
 			}
 		}
 
@@ -64,7 +65,7 @@ namespace MonoTouchFixtures.CoreGraphics {
 		[TestCase (true, true)]
 		public void DefaultMediaBox (bool useUrl, bool withInfo)
 		{
-			var path = System.IO.Path.Combine (Environment.GetFolderPath (Environment.SpecialFolder.CommonDocuments), Guid.NewGuid () + ".pdf");
+			var path = Path.Combine (Environment.GetFolderPath (Environment.SpecialFolder.CommonDocuments), Guid.NewGuid () + ".pdf");
 			using var url = NSUrl.FromFilename (path);
 			using var data = new NSMutableData ();
 			using var consumer = new CGDataConsumer (data);
@@ -87,8 +88,8 @@ namespace MonoTouchFixtures.CoreGraphics {
 					Assert.That (title, Is.EqualTo (info.Title), "Title");
 				}
 			} finally {
-				if (System.IO.File.Exists (path))
-					System.IO.File.Delete (path);
+				if (File.Exists (path))
+					File.Delete (path);
 			}
 		}
 

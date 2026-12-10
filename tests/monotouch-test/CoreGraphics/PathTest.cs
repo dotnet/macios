@@ -7,6 +7,7 @@
 // Copyright 2013-2014 Xamarin Inc. All rights reserved.
 //
 
+using System.Collections.Generic;
 using CoreGraphics;
 
 namespace MonoTouchFixtures.CoreGraphics {
@@ -30,9 +31,9 @@ namespace MonoTouchFixtures.CoreGraphics {
 
 		static void AssertTranslatedPath (CGPath actual, CGPath original)
 		{
-			var elements = new System.Collections.Generic.List<CGPathElement> ();
+			var elements = new List<CGPathElement> ();
 			original.Apply (elements.Add);
-			var actualElements = new System.Collections.Generic.List<CGPathElement> ();
+			var actualElements = new List<CGPathElement> ();
 			actual.Apply (actualElements.Add);
 			Assert.That (actualElements.Count, Is.EqualTo (elements.Count), "Element count");
 			for (int index = 0; index < elements.Count; index++) {
@@ -235,7 +236,7 @@ namespace MonoTouchFixtures.CoreGraphics {
 			AssertTranslatedPath (actual, original);
 			AssertTranslatedPath (actualPhase, originalPhase);
 			AssertTranslatedPath (actualStroke, originalStroke);
-			var endpoints = new System.Collections.Generic.List<nfloat> ();
+			var endpoints = new List<nfloat> ();
 			original.Apply (element => endpoints.Add (element.Point1.X));
 			Assert.That (endpoints, Is.EqualTo (new nfloat [] { 0, 2, 4, 6, 8, 10 }), "Dash endpoints");
 			endpoints.Clear ();

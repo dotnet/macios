@@ -5312,7 +5312,12 @@ public partial class Generator : IMemberGatherer {
 			// linker description file (which supports conditional preservation better).
 			// Ref: https://github.com/dotnet/runtime/issues/37352#issuecomment-644385807
 			var docIds = instanceMethods
-				.Select (mi => DocumentationManager.GetDocId (mi, includeDeclaringType: false, alwaysIncludeParenthesis: true, parameterTypeProvider: p => AttributeManager.GetCustomAttribute<BindAsAttribute> (p)?.Type ?? p.ParameterType))
+				.Select (mi => {
+					// The trimmer's signature parser cannot match the required modifiers on virtual 'in' parameters.
+					if (mi.GetParameters ().Any (p => p.IsIn && p.ParameterType.IsByRef))
+						return mi.Name;
+					return DocumentationManager.GetDocId (mi, includeDeclaringType: false, alwaysIncludeParenthesis: true, parameterTypeProvider: p => AttributeManager.GetCustomAttribute<BindAsAttribute> (p)?.Type ?? p.ParameterType);
+				})
 				.Concat (instanceProperties.Select (v => v.Name))
 				.Select (v => $"\"{v}\"");
 			dynamicDependencies.AddRange (docIds);

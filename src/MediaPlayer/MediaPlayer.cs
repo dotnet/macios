@@ -472,7 +472,7 @@ namespace MediaPlayer {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPNowPlayingInfoMediaType : ulong {
-		/// <summary>No media is playing.</summary>
+		/// <summary>There is no Now Playing item.</summary>
 		None = 0,
 		/// <summary>Audio is playing.</summary>
 		Audio,

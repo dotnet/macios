@@ -1,4 +1,3 @@
-F:AddressBook.ABPropertyType.MultiMask
 F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
 F:ARKit.ARErrorCode.GeoTrackingFailed
 F:ARKit.ARErrorCode.GeoTrackingNotAvailableAtLocation
@@ -230,10 +229,6 @@ F:AVFoundation.AVVideoCodecType.AppleProResRaw
 F:AVFoundation.AVVideoCodecType.AppleProResRawHQ
 F:AVFoundation.AVVideoCodecType.HevcWithAlpha
 F:AVFoundation.AVVideoCodecType.JpegXl
-F:AVKit.AVKitError.ContentDisallowedByPasscode
-F:AVKit.AVKitError.ContentDisallowedByProfile
-F:AVKit.AVKitError.ContentRatingUnknown
-F:AVKit.AVKitError.RecordingFailed
 F:BrowserEngineKit.BEDirectionalTextRange.Length
 F:BrowserEngineKit.BEDirectionalTextRange.Offset
 F:CallKit.CXErrorCode.InvalidArgument
@@ -282,14 +277,6 @@ F:CoreAnimation.CATransform3D.M41
 F:CoreAnimation.CATransform3D.M42
 F:CoreAnimation.CATransform3D.M43
 F:CoreAnimation.CATransform3D.M44
-F:CoreBluetooth.CBError.EncryptionTimedOut
-F:CoreBluetooth.CBError.LEGattExceededBackgroundNotificationLimit
-F:CoreBluetooth.CBError.LEGattNearBackgroundNotificationLimit
-F:CoreBluetooth.CBError.PeerRemovedPairingInformation
-F:CoreBluetooth.CBError.TooManyLEPairedDevices
-F:CoreData.NSAttributeType.CompositeAttributeType
-F:CoreData.NSPersistentStoreRequestType.BatchInsert
-F:CoreFoundation.CFNetworkErrors.NetServiceMissingRequiredConfiguration
 F:CoreFoundation.CGAffineTransformComponents.HorizontalShear
 F:CoreFoundation.CGAffineTransformComponents.Rotation
 F:CoreFoundation.CGAffineTransformComponents.Scale
@@ -396,8 +383,6 @@ F:CoreGraphics.RMatrix3.M23
 F:CoreGraphics.RMatrix3.M31
 F:CoreGraphics.RMatrix3.M32
 F:CoreGraphics.RMatrix3.M33
-F:CoreLocation.CLError.HistoricalLocationError
-F:CoreLocation.CLError.PromptDeclined
 F:CoreMedia.CMMediaType.TaggedBufferGroup
 F:CoreMedia.CMMuxedStreamType.EmbeddedDeviceScreenRecording
 F:CoreMedia.CMVideoCodecType.AppleProRes4444XQ
@@ -454,7 +439,6 @@ F:CoreServices.FSEventStreamCreateFlags.UseExtendedData
 F:CoreServices.FSEventStreamCreateFlags.WithDocId
 F:CoreServices.FSEventStreamEventFlags.ItemCloned
 F:CoreServices.LSResult.MalformedLocErr
-F:CoreSpotlight.CSIndexErrorCode.MismatchedClientState
 F:CoreSpotlight.CSSearchQuerySourceOptions.AllowMail
 F:CoreSpotlight.CSSearchQuerySourceOptions.Default
 F:CoreText.CTFontManagerError.AssetNotFound
@@ -785,8 +769,6 @@ F:HomeKit.HMServiceType.WiFiRouter
 F:HomeKit.HMServiceType.WiFiSatellite
 F:IdentityLookup.ILMessageFilterAction.Promotion
 F:IdentityLookup.ILMessageFilterAction.Transaction
-F:ImageKit.IKCameraDeviceViewDisplayMode.None
-F:ImageKit.IKScannerDeviceViewDisplayMode.None
 F:Intents.INCallDestinationType.CallBack
 F:Intents.INCallRecordType.InProgress
 F:Intents.INCallRecordType.OnHold
@@ -825,8 +807,6 @@ F:LocalAuthentication.LAStatus.BiometryNotPaired
 F:LocalAuthentication.LAStatus.CompanionNotAvailable
 F:LocalAuthentication.LAStatus.InvalidDimension
 F:LocalAuthentication.LAStatus.WatchNotAvailable
-F:MapKit.MKAnnotationViewCollisionMode.None
-F:MapKit.MKErrorCode.DecodingFailed
 F:Metal.MTLAccelerationStructureSizes.AccelerationStructureSize
 F:Metal.MTLAccelerationStructureSizes.BuildScratchBufferSize
 F:Metal.MTLAccelerationStructureSizes.RefitScratchBufferSize
@@ -940,10 +920,6 @@ F:MetalPerformanceShaders.MPSDimensionSlice.Start
 F:MetalPerformanceShaders.MPSImageFeatureChannelFormat.Reserved0
 F:MetalPerformanceShaders.MPSMatrixOffset.ColumnOffset
 F:MetalPerformanceShaders.MPSMatrixOffset.RowOffset
-F:ModelIO.MDLMaterialPropertyType.Buffer
-F:ModelIO.MDLMeshBufferType.Custom
-F:NaturalLanguage.NLLanguage.Kazakh
-F:NaturalLanguage.NLTagScheme.SentimentScore
 F:NetworkExtension.NEFilterManagerError.ConfigurationInternalError
 F:NetworkExtension.NEFilterManagerError.ConfigurationPermissionDenied
 F:NetworkExtension.NEHotspotConfigurationError.InvalidSsidPrefix
@@ -1131,8 +1107,6 @@ F:Vision.VNErrorCode.UnsupportedComputeStage
 F:Vision.VNErrorCode.UnsupportedRequest
 F:Vision.VNImageCropAndScaleOption.ScaleFillRotate90Ccw
 F:Vision.VNImageCropAndScaleOption.ScaleFitRotate90Ccw
-F:WatchConnectivity.WCErrorCode.CompanionAppNotInstalled
-F:WatchConnectivity.WCErrorCode.WatchOnlyApp
 F:WebKit.WKErrorCode.AttributedStringContentFailedToLoad
 F:WebKit.WKErrorCode.AttributedStringContentLoadTimedOut
 F:WebKit.WKErrorCode.CredentialNotFound
@@ -48047,8 +48021,6 @@ T:BrowserEngineKit.BEWebContentProcess
 T:BrowserEngineKit.BEWebContentProcessCreateCallback
 T:BrowserEngineKit.NSObject_BEAccessibility
 T:BusinessChat.BCChatButton
-T:BusinessChat.BCChatButtonStyle
-T:BusinessChat.BCParameterName
 T:CallKit.CXSetTranslatingCallAction
 T:CarPlay.CPActionSheetTemplate
 T:CarPlay.CPAlertTemplate
@@ -48332,9 +48304,7 @@ T:CoreData.NSPersistentCloudKitContainerPurgeObjectsAndRecordsInZoneHandler
 T:CoreData.NSPersistentCloudKitContainerShareManagedObjectsHandler
 T:CoreData.NSPersistentHistoryChange
 T:CoreData.NSPersistentHistoryChangeRequest
-T:CoreData.NSPersistentHistoryChangeType
 T:CoreData.NSPersistentHistoryResult
-T:CoreData.NSPersistentHistoryResultType
 T:CoreData.NSPersistentHistoryToken
 T:CoreData.NSPersistentHistoryTransaction
 T:CoreData.NSStagedMigrationManager
@@ -48640,7 +48610,6 @@ T:CoreVideo.CVPixelFormatComponentRangeKeys
 T:CoreVideo.CVPixelFormatKeys
 T:CoreVideo.CVPixelFormatTypeExtensions
 T:CoreWlan.CWChannel
-T:CoreWlan.CWIbssModeSecurity
 T:CoreWlan.CWKeychain
 T:CoreWlan.CWMutableConfiguration
 T:CoreWlan.CWMutableNetworkProfile
@@ -49150,7 +49119,6 @@ T:GameController.GCDualSenseAdaptiveTriggerPositionalResistiveStrengths
 T:GameController.GCDualSenseGamepad
 T:GameController.GCDualShockGamepad
 T:GameController.GCEventInteraction
-T:GameController.GCExtendedGamepadSnapshotDataVersion
 T:GameController.GCGameControllerActivationContext
 T:GameController.GCGearShifterElement
 T:GameController.GCHapticsLocality
@@ -49161,7 +49129,6 @@ T:GameController.GCKeyboard
 T:GameController.GCKeyboardInput
 T:GameController.GCKeyboardValueChangedHandler
 T:GameController.GCKeyCode
-T:GameController.GCMicroGamepadSnapshotDataVersion
 T:GameController.GCMouse
 T:GameController.GCMouseInput
 T:GameController.GCMouseMoved
@@ -50827,13 +50794,10 @@ T:QuickLookUI.QLPreviewView
 T:QuickLookUI.QLPreviewViewStyle
 T:ReplayKit.NSExtensionContext_RPBroadcastExtension
 T:ReplayKit.RPBroadcastActivityController
-T:ReplayKit.RPSampleBufferType
 T:ReplayKit.RPSystemBroadcastPickerView
 T:SafariServices.SFAddToHomeScreenActivityItemGetHomeScreenWebAppInfoCallback
 T:SafariServices.SFAddToHomeScreenActivityItemGetWebAppManifestCallback
 T:SafariServices.SFAddToHomeScreenInfo
-T:SafariServices.SFAuthenticationError
-T:SafariServices.SFContentBlockerErrorCode
 T:SafariServices.SFExtension
 T:SafariServices.SFExtensionValidationHandler
 T:SafariServices.SFSafariApplication

@@ -1045,6 +1045,9 @@
 	</PropertyGroup>
 
 	<ItemDefinitionGroup>
+		<_DirectoriesToPublish>
+			<ReplaceDestinationDirectory>false</ReplaceDestinationDirectory>
+		</_DirectoriesToPublish>
 		<_FilteredFrameworkToPublish>
 			<NoSymbolStrip></NoSymbolStrip>
 			<NoDSymUtil></NoDSymUtil>
@@ -1110,8 +1113,8 @@
 		</ItemGroup>
 
 		<ItemGroup>
-			<_DirectoriesToPublish Include="@(_FrameworksFromAppExtensions)" Condition="'$(IsAppExtension)' != 'true'" />
-			<_DirectoriesToPublish Include="@(_FilteredFrameworkToPublish)" Condition="'$(IsAppExtension)' != 'true'" />
+			<_DirectoriesToPublish Include="@(_FrameworksFromAppExtensions)" Condition="'$(IsAppExtension)' != 'true'" ReplaceDestinationDirectory="true" />
+			<_DirectoriesToPublish Include="@(_FilteredFrameworkToPublish)" Condition="'$(IsAppExtension)' != 'true'" ReplaceDestinationDirectory="true" />
 		</ItemGroup>
 	</Target>
 
@@ -1192,6 +1195,7 @@
 			DittoPath="$(DittoPath)"
 			Source="%(_DirectoriesToPublish.SourceDirectory)"
 			Destination="%(_DirectoriesToPublish.TargetDirectory)"
+			ReplaceDestinationDirectory="%(_DirectoriesToPublish.ReplaceDestinationDirectory)"
 			TouchDestinationFiles="true"
 			StampFile="%(_DirectoriesToPublish.StampLocation)"
 			CreateOutputFiles="false"

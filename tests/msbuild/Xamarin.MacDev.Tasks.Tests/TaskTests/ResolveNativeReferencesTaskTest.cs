@@ -161,10 +161,11 @@ namespace Xamarin.MacDev.Tasks.Tests {
 
 			Resolve (oldBinding, "old binary");
 			var binary = Resolve (newBinding, "longer new binary");
-			var header = Path.Combine (Path.GetDirectoryName (binary)!, "Removed.h");
+			var frameworkDirectory = Path.GetDirectoryName (binary) ?? throw new InvalidOperationException ("The extracted framework binary has no directory.");
+			var header = Path.Combine (frameworkDirectory, "Removed.h");
 			Assert.That (File.Exists (header), Is.True, "New version's header");
 			binary = Resolve (oldBinding, "old binary");
-			Assert.That (File.Exists (Path.Combine (Path.GetDirectoryName (binary)!, "Removed.h")), Is.False, "Removed header is not left behind");
+			Assert.That (File.Exists (Path.Combine (frameworkDirectory, "Removed.h")), Is.False, "Removed header is not left behind");
 			Assert.That (File.GetLastWriteTimeUtc (binary), Is.GreaterThan (newDate.UtcDateTime), "Extraction time is visible to downstream build steps");
 
 			var previousExtractionTime = newDate.AddDays (1).UtcDateTime;
@@ -172,10 +173,26 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			binary = Resolve (oldBinding, "old binary");
 			Assert.That (File.GetLastWriteTimeUtc (binary), Is.EqualTo (previousExtractionTime), "Unchanged package is not re-extracted");
 
+			var oldArchive = Path.Combine (tmpdir, "1.0", "Binding.resources.zip");
+			var archiveLength = new FileInfo (oldArchive).Length;
+			var archiveLastWriteTime = File.GetLastWriteTimeUtc (oldArchive);
+			CreateArchive (oldArchive, oldDate, "new binary", false);
+			File.SetLastWriteTimeUtc (oldArchive, archiveLastWriteTime);
+			Assert.That (new FileInfo (oldArchive).Length, Is.EqualTo (archiveLength), "Replacement archive has the same length");
+			binary = Resolve (oldBinding, "new binary");
+
 			string CreatePackage (string version, DateTimeOffset date, string contents, bool includeHeader)
 			{
 				var package = Directory.CreateDirectory (Path.Combine (tmpdir, version)).FullName;
 				var archive = Path.Combine (package, "Binding.resources.zip");
+				CreateArchive (archive, date, contents, includeHeader);
+				return Path.Combine (package, "Binding.dll");
+			}
+
+			void CreateArchive (string archive, DateTimeOffset date, string contents, bool includeHeader)
+			{
+				if (File.Exists (archive))
+					File.Delete (archive);
 				using (var zip = ZipFile.Open (archive, ZipArchiveMode.Create)) {
 					AddEntry ("manifest", "<BindingAssembly><NativeReference Name=\"Universal.xcframework\" /></BindingAssembly>");
 					AddEntry ("Universal.xcframework/Info.plist", File.ReadAllText (plist));
@@ -193,7 +210,6 @@ namespace Xamarin.MacDev.Tasks.Tests {
 					}
 				}
 				File.SetLastWriteTimeUtc (archive, date.UtcDateTime);
-				return Path.Combine (package, "Binding.dll");
 			}
 
 			string Resolve (string binding, string expected)

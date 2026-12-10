@@ -5,6 +5,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Reflection;
+using System.Security.Cryptography;
 using System.Threading;
 
 using Microsoft.Build.Framework;
@@ -120,7 +121,9 @@ namespace Xamarin.MacDev {
 
 				// NuGet preserves package timestamps, so a different archive can be older than the stamp.
 				var archive = new FileInfo (zip);
-				archiveIdentity = FormattableString.Invariant ($"{archive.Length}\n{archive.LastWriteTimeUtc.Ticks}\n{archive.FullName}");
+				using var stream = File.OpenRead (zip);
+				using var sha256 = SHA256.Create ();
+				archiveIdentity = FormattableString.Invariant ($"{archive.Length}\n{archive.LastWriteTimeUtc.Ticks}\n{archive.FullName}\n{Convert.ToBase64String (sha256.ComputeHash (stream))}");
 				if (!File.Exists (stampFile)) {
 					log.LogMessage (MessageImportance.Low, MSBStrings.M7205, decompressedResource, stampFile); // Target '{0}' is not up-to-date: extraction stamp '{1}' is missing.
 				} else {

@@ -44,6 +44,8 @@ namespace Xamarin.MacDev.Tasks {
 
 		public bool TouchDestinationFiles { get; set; }
 
+		public bool ReplaceDestinationDirectory { get; set; }
+
 		// Whether output files should be created on Windows when executing remotely
 		public bool CreateOutputFiles { get; set; } = true;
 
@@ -88,7 +90,14 @@ namespace Xamarin.MacDev.Tasks {
 			var executable = string.IsNullOrEmpty (DittoPath) ? "/usr/bin/ditto" : DittoPath!;
 			var args = new List<string> ();
 			args.Add (Path.GetFullPath (Source!.ItemSpec));
-			args.Add (Path.GetFullPath (Destination!.ItemSpec));
+			var destinationPath = Destination!.ItemSpec;
+			if (ReplaceDestinationDirectory) {
+				if (Directory.Exists (destinationPath))
+					Directory.Delete (destinationPath, recursive: true);
+				else if (File.Exists (destinationPath))
+					File.Delete (destinationPath);
+			}
+			args.Add (Path.GetFullPath (destinationPath));
 #if NET
 			if (!string.IsNullOrEmpty (AdditionalArguments)) {
 #else

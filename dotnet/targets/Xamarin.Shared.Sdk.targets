@@ -2095,7 +2095,9 @@
 		<CompileNativeCode
 			SessionId="$(BuildSessionId)"
 			Condition="'$(IsMacEnabled)' == 'true'"
+			ClangPath="$(ClangPath)"
 			CompileInfo="@(_AOTAssemblyFiles)"
+			MaxDegreeOfParallelism="$(ClangMaxDegreeOfParallelism)"
 			MinimumOSVersion="$(_MinimumOSVersion)"
 			SdkDevPath="$(_SdkDevPath)"
 			SdkIsSimulator="$(_SdkIsSimulator)"

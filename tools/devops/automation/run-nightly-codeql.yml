@@ -93,12 +93,7 @@ stages:
     - bash: make -C builds dotnet
       displayName: Download the .NET SDK
 
-    - bash: |
-        set -ex
-        DOTNET=$(Build.SourcesDirectory)/builds/downloads/dotnet/dotnet
-        $DOTNET build tests/fuzzing/macios-fuzzing.csproj
-        # The harness targets .NET 10 (which is what OneFuzz runs), while our SDK might only have a newer runtime.
-        DOTNET_ROLL_FORWARD=Major $DOTNET tests/fuzzing/bin/Debug/net10.0/macios-fuzzing.dll --prepare "$(Build.ArtifactStagingDirectory)/fuzzing" tests/fuzzing/seeds
+    - bash: make -C tests/fuzzing weekly-fuzz FUZZING_DROP_DIR="$(Build.ArtifactStagingDirectory)/fuzzing"
       displayName: Build the fuzzing drop
 
     - task: PublishPipelineArtifact@1

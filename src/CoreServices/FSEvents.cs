@@ -26,11 +26,11 @@ namespace CoreServices {
 		NoDefer = 0x00000002,
 		/// <summary>Also watch the directories along the path to each watched path, and send a <see cref="FSEventStreamEventFlags.RootChanged" /> event if any of them change.</summary>
 		WatchRoot = 0x00000004,
-		/// <summary>Don't send events triggered by the current process.</summary>
+		/// <summary>Don't send events triggered by the current process. This doesn't apply to historical events or to <see cref="FSEventStreamEventFlags.RootChanged" /> events.</summary>
 		IgnoreSelf = 0x00000008,
 		/// <summary>Send events for individual files, instead of only for directories.</summary>
 		FileEvents = 0x00000010,
-		/// <summary>Mark events triggered by the current process with the <see cref="FSEventStreamEventFlags.OwnEvent" /> flag.</summary>
+		/// <summary>Mark events triggered by the current process with the <see cref="FSEventStreamEventFlags.OwnEvent" /> flag. This doesn't apply to historical events.</summary>
 		[SupportedOSPlatform ("macos")]
 		MarkSelf = 0x00000020,
 		/// <summary>Include extended data, such as the file ID, with each event.</summary>
@@ -39,7 +39,7 @@ namespace CoreServices {
 		/// <summary>When sending historical events, send every event in the first chunk of history that contains the starting event ID, so that no events are skipped.</summary>
 		[SupportedOSPlatform ("macos")]
 		FullHistory = 0x00000080,
-		/// <summary>Include the document ID with each event. This requires <see cref="UseExtendedData" />.</summary>
+		/// <summary>Ask the system to include the document ID with each event. This requires <see cref="UseExtendedData" />. The document ID isn't currently available in <see cref="FSEvent" />.</summary>
 		WithDocId = 0x00000100,
 		/// <summary>Return the file system events archive information for the device. This only applies to streams created for a specific device.</summary>
 		[SupportedOSPlatform ("macos26.0")]

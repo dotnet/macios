@@ -415,11 +415,6 @@ F:CoreNFC.NFCReaderError.ReaderTransceiveErrorTagNotConnected
 F:CoreNFC.NFCTagType.FeliCa
 F:CoreNFC.NFCTagType.Iso7816Compatible
 F:CoreNFC.NFCTagType.MiFare
-F:CoreServices.FSEventStreamCreateFlags.DeviceState
-F:CoreServices.FSEventStreamCreateFlags.FullHistory
-F:CoreServices.FSEventStreamCreateFlags.MarkSelf
-F:CoreServices.FSEventStreamCreateFlags.UseExtendedData
-F:CoreServices.FSEventStreamCreateFlags.WithDocId
 F:CoreServices.FSEventStreamEventFlags.ItemCloned
 F:CoreServices.LSResult.MalformedLocErr
 F:CoreSpotlight.CSSearchQuerySourceOptions.AllowMail

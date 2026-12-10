@@ -16,28 +16,32 @@ using CoreFoundation;
 
 namespace CoreServices {
 	// FSEvents.h: typedef UInt32                          FSEventStreamCreateFlags;
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies options for creating an <see cref="FSEventStream" />.</summary>
 	[Flags]
 	public enum FSEventStreamCreateFlags : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>No options.</summary>
 		None = 0x00000000,
 		/*UseCFTypes = 0x00000001,*/
-		/// <summary>To be added.</summary>
+		/// <summary>If no events happened during the latency period, deliver the next event immediately instead of waiting for the latency period to expire.</summary>
 		NoDefer = 0x00000002,
-		/// <summary>To be added.</summary>
+		/// <summary>Also watch the directories along the path to each watched path, and send a <see cref="FSEventStreamEventFlags.RootChanged" /> event if any of them change.</summary>
 		WatchRoot = 0x00000004,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't send events triggered by the current process.</summary>
 		IgnoreSelf = 0x00000008,
-		/// <summary>To be added.</summary>
+		/// <summary>Send events for individual files, instead of only for directories.</summary>
 		FileEvents = 0x00000010,
+		/// <summary>Mark events triggered by the current process with the <see cref="FSEventStreamEventFlags.OwnEvent" /> flag.</summary>
 		[SupportedOSPlatform ("macos")]
 		MarkSelf = 0x00000020,
+		/// <summary>Include extended data, such as the file ID, with each event.</summary>
 		[SupportedOSPlatform ("macos")]
 		UseExtendedData = 0x00000040,
+		/// <summary>When sending historical events, send every event in the first chunk of history that contains the starting event ID, so that no events are skipped.</summary>
 		[SupportedOSPlatform ("macos")]
 		FullHistory = 0x00000080,
+		/// <summary>Include the document ID with each event. This requires <see cref="UseExtendedData" />.</summary>
 		WithDocId = 0x00000100,
+		/// <summary>Return the file system events archive information for the device. This only applies to streams created for a specific device.</summary>
 		[SupportedOSPlatform ("macos26.0")]
 		DeviceState = 0x00000200,
 	}

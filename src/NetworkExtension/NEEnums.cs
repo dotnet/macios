@@ -120,50 +120,51 @@ namespace NetworkExtension {
 	}
 
 	/// <summary>Enumeration of Diffie Hellman groups, which determine encryption strength.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native ("NEVPNIKEv2DiffieHellmanGroup")]
 	public enum NEVpnIke2DiffieHellman : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Group 0, which isn't a valid Diffie-Hellman group.</summary>
 		Invalid = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Group 0, which isn't a valid Diffie-Hellman group. This is the same as <see cref="Invalid" />.</summary>
 		Group0 = Invalid,
-		/// <summary>To be added.</summary>
+		/// <summary>Diffie-Hellman group 1 (768-bit MODP).</summary>
 		[NoTV]
 		[Deprecated (PlatformName.iOS, 26, 0, "Groups less than 14 are not supported anymore.")]
 		[Deprecated (PlatformName.MacOSX, 26, 0, "Groups less than 14 are not supported anymore.")]
 		[Deprecated (PlatformName.MacCatalyst, 26, 0, "Groups less than 14 are not supported anymore.")]
 		Group1 = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Diffie-Hellman group 2 (1024-bit MODP).</summary>
 		[NoTV]
 		[Deprecated (PlatformName.iOS, 26, 0, "Groups less than 14 are not supported anymore.")]
 		[Deprecated (PlatformName.MacOSX, 26, 0, "Groups less than 14 are not supported anymore.")]
 		[Deprecated (PlatformName.MacCatalyst, 26, 0, "Groups less than 14 are not supported anymore.")]
 		Group2 = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Diffie-Hellman group 5 (1536-bit MODP).</summary>
 		[NoTV]
 		[Deprecated (PlatformName.iOS, 26, 0, "Groups less than 14 are not supported anymore.")]
 		[Deprecated (PlatformName.MacOSX, 26, 0, "Groups less than 14 are not supported anymore.")]
 		[Deprecated (PlatformName.MacCatalyst, 26, 0, "Groups less than 14 are not supported anymore.")]
 		Group5 = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Diffie-Hellman group 14 (2048-bit MODP).</summary>
 		Group14 = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>Diffie-Hellman group 15 (3072-bit MODP).</summary>
 		Group15 = 15,
-		/// <summary>To be added.</summary>
+		/// <summary>Diffie-Hellman group 16 (4096-bit MODP).</summary>
 		Group16 = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>Diffie-Hellman group 17 (6144-bit MODP).</summary>
 		Group17 = 17,
-		/// <summary>To be added.</summary>
+		/// <summary>Diffie-Hellman group 18 (8192-bit MODP).</summary>
 		Group18 = 18,
-		/// <summary>To be added.</summary>
+		/// <summary>Diffie-Hellman group 19 (256-bit random ECP).</summary>
 		Group19 = 19,
-		/// <summary>To be added.</summary>
+		/// <summary>Diffie-Hellman group 20 (384-bit random ECP).</summary>
 		Group20 = 20,
-		/// <summary>To be added.</summary>
+		/// <summary>Diffie-Hellman group 21 (521-bit random ECP).</summary>
 		Group21 = 21,
+		/// <summary>Diffie-Hellman group 31 (Curve25519).</summary>
 		[MacCatalyst (13, 1)]
 		Group31 = 31,
+		/// <summary>Diffie-Hellman group 32 (Curve448).</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		Group32 = 32,
 	}

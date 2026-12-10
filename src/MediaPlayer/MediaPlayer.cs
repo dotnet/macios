@@ -222,21 +222,21 @@ namespace MediaPlayer {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPMediaGrouping : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Group by title.</summary>
 		Title,
-		/// <summary>To be added.</summary>
+		/// <summary>Group by album.</summary>
 		Album,
-		/// <summary>To be added.</summary>
+		/// <summary>Group by artist.</summary>
 		Artist,
-		/// <summary>To be added.</summary>
+		/// <summary>Group by album artist.</summary>
 		AlbumArtist,
-		/// <summary>To be added.</summary>
+		/// <summary>Group by composer.</summary>
 		Composer,
-		/// <summary>To be added.</summary>
+		/// <summary>Group by genre.</summary>
 		Genre,
-		/// <summary>To be added.</summary>
+		/// <summary>Group by playlist.</summary>
 		Playlist,
-		/// <summary>To be added.</summary>
+		/// <summary>Group by podcast title.</summary>
 		PodcastTitle,
 	}
 

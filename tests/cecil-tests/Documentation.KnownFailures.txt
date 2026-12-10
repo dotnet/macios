@@ -49488,7 +49488,6 @@ T:IOSurface.IOSurfaceOptions
 T:iTunesLibrary.ITLibAlbum
 T:iTunesLibrary.ITLibArtist
 T:iTunesLibrary.ITLibArtwork
-T:iTunesLibrary.ITLibArtworkFormat
 T:iTunesLibrary.ITLibDistinguishedPlaylistKind
 T:iTunesLibrary.ITLibExportFeature
 T:iTunesLibrary.ITLibInitOptions

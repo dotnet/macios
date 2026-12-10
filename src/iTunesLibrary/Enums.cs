@@ -23,25 +23,26 @@
 
 namespace iTunesLibrary {
 
+	/// <summary>Specifies the format of the image data of an <see cref="ITLibArtwork" />.</summary>
 	[Native]
 	public enum ITLibArtworkFormat : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The image data format is unknown.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The image data is a bitmap.</summary>
 		Bitmap = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The image data is a JPEG image.</summary>
 		Jpeg = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The image data is a JPEG 2000 image.</summary>
 		Jpeg2000 = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The image data is a GIF image.</summary>
 		Gif = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The image data is a PNG image.</summary>
 		Png = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The image data is a BMP image.</summary>
 		Bmp = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The image data is a TIFF image.</summary>
 		Tiff = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The image data is a PICT image.</summary>
 		Pict = 8,
 	}
 

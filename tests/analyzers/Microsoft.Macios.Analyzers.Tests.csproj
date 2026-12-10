@@ -12,7 +12,4 @@
     <PackageReference Include="NUnit.Analyzers" Version="$(NUnitAnalyzersPackageVersion)" PrivateAssets="all" />
     <ProjectReference Include="../../tools/analyzers/Microsoft.Macios.Analyzers.csproj" />
   </ItemGroup>
-  <ItemGroup>
-    <None Include="../../dotnet/targets/Microsoft.MaciOS.Analyzers.targets" Link="Microsoft.MaciOS.Analyzers.targets" CopyToOutputDirectory="PreserveNewest" />
-  </ItemGroup>
 </Project>

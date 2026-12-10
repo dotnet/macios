@@ -64,7 +64,7 @@ namespace StoreKit {
 		MissingOfferParams,
 		/// <summary>Indicates that the offer price is invalid.</summary>
 		InvalidOfferPrice,
-		/// <summary>The user dismissed the overlay.</summary>
+		/// <summary>The overlay was canceled.</summary>
 		OverlayCancelled = 15,
 
 		// iOS 14

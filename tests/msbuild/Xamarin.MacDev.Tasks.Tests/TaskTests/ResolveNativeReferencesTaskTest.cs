@@ -158,6 +158,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			var newDate = oldDate.AddDays (1);
 			var oldBinding = CreatePackage ("1.0", oldDate, "old binary", false);
 			var newBinding = CreatePackage ("2.0", newDate, "longer new binary", true);
+			string? nativeReferenceIdentity = null;
 
 			Resolve (oldBinding, "old binary");
 			var binary = Resolve (newBinding, "longer new binary");
@@ -176,10 +177,12 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			var oldArchive = Path.Combine (tmpdir, "1.0", "Binding.resources.zip");
 			var archiveLength = new FileInfo (oldArchive).Length;
 			var archiveLastWriteTime = File.GetLastWriteTimeUtc (oldArchive);
+			var previousArchiveIdentity = nativeReferenceIdentity ?? throw new InvalidOperationException ("The native reference identity was not computed.");
 			CreateArchive (oldArchive, oldDate, "new binary", false);
 			File.SetLastWriteTimeUtc (oldArchive, archiveLastWriteTime);
 			Assert.That (new FileInfo (oldArchive).Length, Is.EqualTo (archiveLength), "Replacement archive has the same length");
 			binary = Resolve (oldBinding, "new binary");
+			Assert.That (nativeReferenceIdentity, Is.Not.EqualTo (previousArchiveIdentity), "Changed archive content updates the native reference identity");
 
 			string CreatePackage (string version, DateTimeOffset date, string contents, bool includeHeader)
 			{
@@ -224,6 +227,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 
 				ExecuteTask (task);
 
+				nativeReferenceIdentity = task.NativeReferenceIdentity ?? throw new InvalidOperationException ("No native reference identity was computed.");
 				var path = task.NativeFrameworks?.Single ().ItemSpec ?? throw new InvalidOperationException ("No native framework was resolved.");
 				Assert.That (File.ReadAllText (path), Is.EqualTo (expected), binding);
 				return path;

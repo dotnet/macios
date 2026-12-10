@@ -101,7 +101,7 @@ namespace Xamarin.MacDev {
 		/// <param name="cancellationToken">The cancellation token (if any)</param>
 		/// <param name="decompressedResource">The location on disk to the extracted resource</param>
 		/// <returns>True if successfully decompressed, false otherwise.</returns>
-		public static bool TryDecompress (XamarinTask task, string zip, string resource, string decompressionDir, List<string> createdFiles, CancellationToken? cancellationToken, [NotNullWhen (true)] out string? decompressedResource, bool forNativeReference = false)
+		public static bool TryDecompress (XamarinTask task, string zip, string resource, string decompressionDir, List<string> createdFiles, CancellationToken? cancellationToken, [NotNullWhen (true)] out string? decompressedResource, bool forNativeReference = false, Dictionary<string, string>? archiveIdentityCache = null)
 		{
 			var log = task.Log;
 
@@ -121,9 +121,15 @@ namespace Xamarin.MacDev {
 
 				// NuGet preserves package timestamps, so a different archive can be older than the stamp.
 				var archive = new FileInfo (zip);
-				using var stream = File.OpenRead (zip);
-				using var sha256 = SHA256.Create ();
-				archiveIdentity = FormattableString.Invariant ($"{archive.Length}\n{archive.LastWriteTimeUtc.Ticks}\n{archive.FullName}\n{Convert.ToBase64String (sha256.ComputeHash (stream))}");
+				if (archiveIdentityCache is not null && archiveIdentityCache.TryGetValue (archive.FullName, out var cachedIdentity)) {
+					archiveIdentity = cachedIdentity;
+				} else {
+					using var stream = File.OpenRead (zip);
+					using var sha256 = SHA256.Create ();
+					var contentHash = Convert.ToBase64String (sha256.ComputeHash (stream));
+					archiveIdentity = FormattableString.Invariant ($"{archive.Length}\n{archive.LastWriteTimeUtc.Ticks}\n{archive.FullName}\n{contentHash}");
+					archiveIdentityCache?.Add (archive.FullName, archiveIdentity);
+				}
 				if (!File.Exists (stampFile)) {
 					log.LogMessage (MessageImportance.Low, MSBStrings.M7205, decompressedResource, stampFile); // Target '{0}' is not up-to-date: extraction stamp '{1}' is missing.
 				} else {

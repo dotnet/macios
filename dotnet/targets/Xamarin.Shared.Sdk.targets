@@ -2034,6 +2034,7 @@
 			<_LinkNativeExecutableInputs Include="@(_XamarinMainLibraries)" />
 			<_LinkNativeExecutableInputs Include="@(_FileNativeReference)" />
 			<_LinkNativeExecutableInputs Include="@(_FrameworkNativeReference)" Condition="'$(IsRemoteBuild)' != 'true'" />
+			<_LinkNativeExecutableInputs Include="$(_NativeReferenceIdentityFile)" Condition="Exists('$(_NativeReferenceIdentityFile)')" />
 
 			<_LinkNativeExecutableOutputs Include="$(_IntermediateNativeLibraryDir)$(_NativeExecutableName)" />
 			<_LinkNativeExecutableOutputs Include="$(_MtouchSymbolsList)" />
@@ -2500,6 +2501,10 @@
 		<ItemGroup>
 			<_NativeReferencesToResolve Include="@(_UnresolvedXCFrameworks);@(_AppleBindingResourcePackage);@(_CompressedAppleFrameworks);@(_CompressedAppleBindingResourcePackage)" />
 		</ItemGroup>
+		<PropertyGroup>
+			<_NativeReferenceIdentityFile>$(DeviceSpecificIntermediateOutputPath)NativeReferenceIdentity.cache</_NativeReferenceIdentityFile>
+			<_NativeReferenceIdentity></_NativeReferenceIdentity>
+		</PropertyGroup>
 		<ResolveNativeReferences
 			SessionId="$(BuildSessionId)"
 			Condition="'$(IsMacEnabled)' == 'true' And @(_NativeReferencesToResolve->Count()) &gt; 0"
@@ -2512,7 +2517,13 @@
 			>
 			<Output TaskParameter="NativeFrameworks" ItemName="_FrameworkNativeReference" />
 			<Output TaskParameter="TouchedFiles" ItemName="FileWrites" />
+			<Output TaskParameter="NativeReferenceIdentity" PropertyName="_NativeReferenceIdentity" />
 		</ResolveNativeReferences>
+		<MakeDir Directories="$(DeviceSpecificIntermediateOutputPath)" />
+		<WriteLinesToFile File="$(_NativeReferenceIdentityFile)" Lines="$(_NativeReferenceIdentity)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+		<ItemGroup>
+			<FileWrites Include="$(_NativeReferenceIdentityFile)" />
+		</ItemGroup>
 	</Target>
 
 	<Target Name="_ComputeCodesignItems"

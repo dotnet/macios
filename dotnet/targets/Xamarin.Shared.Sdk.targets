@@ -1139,7 +1139,9 @@
 	<Target Name="_CreateStampLocationForCopyDirectoriesToBundle">
 		<PropertyGroup>
 			<_DirectoriesCopiedToBundle>false</_DirectoriesCopiedToBundle>
+			<_FrameworkDirectoriesRemoved>false</_FrameworkDirectoriesRemoved>
 			<_CopyDirectoriesToBundleInputFile>$(DeviceSpecificIntermediateOutputPath)CopyDirectoriesToBundleInputs.cache</_CopyDirectoriesToBundleInputFile>
+			<_PublishedFrameworkDirectoriesFile>$(DeviceSpecificIntermediateOutputPath)PublishedFrameworkDirectories.cache</_PublishedFrameworkDirectoriesFile>
 		</PropertyGroup>
 		<ItemGroup>
 			<_CopyDirectoriesToBundleInput Include="StripFrameworkHeaders=$(StripFrameworkHeaders)" />
@@ -1167,26 +1169,56 @@
 			<_DirectoriesToPublish Include="@(_DirectoriesToPublishWithStampHash)">
 				<StampLocation>$(DeviceSpecificIntermediateOutputPath)copieddirectories\%(_DirectoriesToPublishWithStampHash.StampHash)</StampLocation>
 			</_DirectoriesToPublish>
+			<_FrameworkDirectoriesToPublish Include="@(_DirectoriesToPublish)" Condition="'%(_DirectoriesToPublish.ReplaceDestinationDirectory)' == 'true'">
+				<TargetDirectory>%(_DirectoriesToPublish.TargetDirectory)</TargetDirectory>
+			</_FrameworkDirectoriesToPublish>
+		</ItemGroup>
+		<ReadLinesFromFile File="$(_PublishedFrameworkDirectoriesFile)" Condition="Exists('$(_PublishedFrameworkDirectoriesFile)')">
+			<Output TaskParameter="Lines" ItemName="_PreviouslyPublishedFrameworkDirectories" />
+		</ReadLinesFromFile>
+		<ItemGroup>
+			<_StaleFrameworkDirectories Include="@(_PreviouslyPublishedFrameworkDirectories)" Condition="$([System.String]::Copy('%(_PreviouslyPublishedFrameworkDirectories.Identity)').EndsWith('.framework'))" />
+			<_StaleFrameworkDirectories Remove="@(_FrameworkDirectoriesToPublish->'%(TargetDirectory)')" />
+			<_StaleFrameworkDirectoriesForRestore Include="@(_StaleFrameworkDirectories)">
+				<TargetDirectory>%(_StaleFrameworkDirectories.Identity)</TargetDirectory>
+				<ReplaceDestinationDirectory>true</ReplaceDestinationDirectory>
+			</_StaleFrameworkDirectoriesForRestore>
 
 			<_DirectoriesToCheck Include="@(_DirectoriesToPublish->'%(TargetDirectory)')" Condition="Exists('%(_DirectoriesToPublish.StampLocation)')">
 				<StampLocation>%(_DirectoriesToPublish.StampLocation)</StampLocation>
+				<ExpectedFile Condition="'%(_DirectoriesToPublish.ReplaceDestinationDirectory)' == 'true'">%(_DirectoriesToPublish.TargetDirectory)\%(_DirectoriesToPublish.Filename)%(Extension)</ExpectedFile>
 			</_DirectoriesToCheck>
 
 			<!-- Also collect Info.plist files from framework directories as additional inputs for the copy target -->
 			<_DirectoriesToPublishInfoPlist Include="@(_DirectoriesToPublish->'%(SourceDirectory)/Info.plist')" Condition="Exists('%(_DirectoriesToPublish.SourceDirectory)/Info.plist')" />
 			<FileWrites Include="@(_DirectoriesToPublish->'%(StampLocation)')" />
+			<FileWrites Include="$(_PublishedFrameworkDirectoriesFile)" />
 		</ItemGroup>
 
+		<PropertyGroup Condition="'@(_StaleFrameworkDirectories)' != ''">
+			<_FrameworkDirectoriesRemoved>true</_FrameworkDirectoriesRemoved>
+		</PropertyGroup>
+		<RemoveDir
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true' And '@(_StaleFrameworkDirectories)' != ''"
+			Directories="@(_StaleFrameworkDirectories)"
+		/>
+		<WriteLinesToFile
+			File="$(_PublishedFrameworkDirectoriesFile)"
+			Lines="@(_FrameworkDirectoriesToPublish->'%(TargetDirectory)')"
+			Overwrite="true"
+			WriteOnlyWhenDifferent="true"
+		/>
 		<CheckDirectories
 			SessionId="$(BuildSessionId)"
 			Condition="'$(IsMacEnabled)' == 'true' And '@(_DirectoriesToCheck)' != ''"
 			Directories="@(_DirectoriesToCheck)"
 		>
-			<Output TaskParameter="MissingDirectories" ItemName="_MissingDirectories" />
+			<Output TaskParameter="InvalidDirectories" ItemName="_InvalidDirectories" />
 		</CheckDirectories>
 		<Delete
 			SessionId="$(BuildSessionId)"
-			Files="@(_MissingDirectories->'%(StampLocation)')"
+			Files="@(_InvalidDirectories->'%(StampLocation)')"
 		/>
 	</Target>
 
@@ -1195,10 +1227,6 @@
 		Inputs="@(_DirectoriesToPublish);@(_DirectoriesToPublishInfoPlist);$(_CopyDirectoriesToBundleInputFile);$(_NativeReferenceIdentityFile)"
 		Outputs="@(_DirectoriesToPublish -> '%(StampLocation)')"
 		>
-		<PropertyGroup>
-			<_DirectoriesCopiedToBundle>true</_DirectoriesCopiedToBundle>
-		</PropertyGroup>
-
 		<!-- Ask ditto to not copy architectures we don't care about. This can be overridden by passing 'SkipLibraryThinning=true' -->
 		<PropertyGroup Condition="'$(TargetArchitectures)' != '' And '$(SkipLibraryThinning)' != 'true'">
 			<_DittoArchitectures>--arch $([System.String]::Join('--arch ',$(TargetArchitectures.ToLowerInvariant().Split(','))))</_DittoArchitectures>
@@ -1220,23 +1248,28 @@
 			TouchDestinationFiles="true"
 			StampFile="%(_DirectoriesToPublish.StampLocation)"
 			CreateOutputFiles="false"
-		/>
+		>
+			<Output TaskParameter="DidCopy" PropertyName="_DirectoriesCopiedToBundle" />
+		</Ditto>
 	</Target>
 
 	<!-- Re-copy files targeting frameworks after replacing them, since bundle resources or content can live inside frameworks. -->
-	<Target Name="_RestoreBundleResourcesToBundle" DependsOnTargets="_ComputeBundleResourceOutputPaths" Condition="'$(_CanOutputAppBundle)' == 'true' And '$(_DirectoriesCopiedToBundle)' == 'true'">
+	<Target Name="_RestoreBundleResourcesToBundle" DependsOnTargets="_ComputeBundleResourceOutputPaths" Condition="'$(_CanOutputAppBundle)' == 'true' And ('$(_DirectoriesCopiedToBundle)' == 'true' Or '$(_FrameworkDirectoriesRemoved)' == 'true')">
 		<ItemGroup>
 			<_FilesToRestore Include="@(_BundleResourceWithOutputPath)">
 				<DestinationPath>%(OutputPath)</DestinationPath>
 			</_FilesToRestore>
-			<_FilesToRestore Include="@(ResolvedFileToPublish)">
+			<_FilesToRestore Include="@(_ResolvedFileToPublishPreserveNewest);@(_ResolvedFileToPublishAlways);@(_ResolvedFileToPublishIfDifferent)">
 				<DestinationPath>$(_RelativePublishDir)%(RelativePath)</DestinationPath>
 			</_FilesToRestore>
+		</ItemGroup>
+		<ItemGroup>
+			<_DirectoriesToRestoreFrom Include="@(_DirectoriesToPublish);@(_StaleFrameworkDirectoriesForRestore)" />
 		</ItemGroup>
 		<FilterFilesInDirectories
 			SessionId="$(BuildSessionId)"
 			Condition="'$(IsMacEnabled)' == 'true' And '@(_FilesToRestore)' != ''"
-			Directories="@(_DirectoriesToPublish)"
+			Directories="@(_DirectoriesToRestoreFrom)"
 			Files="@(_FilesToRestore)"
 		>
 			<Output TaskParameter="FilteredFiles" ItemName="_FilesToRestoreToFrameworks" />

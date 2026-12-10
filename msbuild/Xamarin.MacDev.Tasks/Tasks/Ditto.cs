@@ -53,11 +53,16 @@ namespace Xamarin.MacDev.Tasks {
 		[Output]
 		public ITaskItem [] CopiedFiles { get; set; } = Array.Empty<ITaskItem> ();
 
+		[Output]
+		public bool DidCopy { get; set; }
+
 		#endregion
 
 		public override bool Execute ()
 		{
+			DidCopy = false;
 			var rv = ExecuteImpl ();
+			DidCopy = rv;
 
 			if (rv) {
 				// This is executed directly on Windows for remote builds

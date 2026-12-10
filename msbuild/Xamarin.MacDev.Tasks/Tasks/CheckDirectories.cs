@@ -19,7 +19,7 @@ namespace Xamarin.MacDev.Tasks {
 		public ITaskItem [] Directories { get; set; } = [];
 
 		[Output]
-		public ITaskItem [] MissingDirectories { get; set; } = [];
+		public ITaskItem [] InvalidDirectories { get; set; } = [];
 
 		public override bool Execute ()
 		{
@@ -29,7 +29,10 @@ namespace Xamarin.MacDev.Tasks {
 				});
 			}
 
-			MissingDirectories = Directories.Where (directory => !Directory.Exists (directory.ItemSpec)).ToArray ();
+			InvalidDirectories = Directories
+				.Where (directory => !Directory.Exists (directory.ItemSpec) ||
+					(!string.IsNullOrEmpty (directory.GetMetadata ("ExpectedFile")) && !File.Exists (directory.GetMetadata ("ExpectedFile").Replace ('\\', Path.DirectorySeparatorChar))))
+				.ToArray ();
 
 			return !Log.HasLoggedErrors;
 		}

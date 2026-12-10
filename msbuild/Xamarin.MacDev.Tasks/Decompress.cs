@@ -5,7 +5,6 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Reflection;
-using System.Security.Cryptography;
 using System.Threading;
 
 using Microsoft.Build.Framework;
@@ -124,10 +123,7 @@ namespace Xamarin.MacDev {
 				if (archiveIdentityCache is not null && archiveIdentityCache.TryGetValue (archive.FullName, out var cachedIdentity)) {
 					archiveIdentity = cachedIdentity;
 				} else {
-					using var stream = File.OpenRead (zip);
-					using var sha256 = SHA256.Create ();
-					var contentHash = Convert.ToBase64String (sha256.ComputeHash (stream));
-					archiveIdentity = FormattableString.Invariant ($"{archive.Length}\n{archive.LastWriteTimeUtc.Ticks}\n{archive.FullName}\n{contentHash}");
+					archiveIdentity = FormattableString.Invariant ($"{archive.Length}\n{archive.LastWriteTimeUtc.Ticks}\n{archive.FullName}");
 					archiveIdentityCache?.Add (archive.FullName, archiveIdentity);
 				}
 				if (!File.Exists (stampFile)) {

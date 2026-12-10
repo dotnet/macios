@@ -193,10 +193,12 @@ namespace Xamarin.MacDev.Tasks.Tests {
 
 			Resolve (oldBinding, "old binary");
 			var binary = Resolve (newBinding, "longer new binary");
+			var newReferenceIdentity = nativeReferenceIdentity ?? throw new InvalidOperationException ("The native reference identity was not computed.");
 			var frameworkDirectory = Path.GetDirectoryName (binary) ?? throw new InvalidOperationException ("The extracted framework binary has no directory.");
 			var header = Path.Combine (frameworkDirectory, "Removed.h");
 			Assert.That (File.Exists (header), Is.True, "New version's header");
 			binary = Resolve (oldBinding, "old binary");
+			Assert.That (nativeReferenceIdentity, Is.Not.EqualTo (newReferenceIdentity), "Native reference identity updates when the package version changes");
 			Assert.That (File.Exists (Path.Combine (frameworkDirectory, "Removed.h")), Is.False, "Removed header is not left behind");
 			Assert.That (File.GetLastWriteTimeUtc (binary), Is.GreaterThan (newDate.UtcDateTime), "Extraction time is visible to downstream build steps");
 
@@ -204,16 +206,6 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			File.SetLastWriteTimeUtc (binary, previousExtractionTime);
 			binary = Resolve (oldBinding, "old binary");
 			Assert.That (File.GetLastWriteTimeUtc (binary), Is.EqualTo (previousExtractionTime), "Unchanged package is not re-extracted");
-
-			var oldArchive = Path.Combine (tmpdir, "1.0", "Binding.resources.zip");
-			var archiveLength = new FileInfo (oldArchive).Length;
-			var archiveLastWriteTime = File.GetLastWriteTimeUtc (oldArchive);
-			var previousArchiveIdentity = nativeReferenceIdentity ?? throw new InvalidOperationException ("The native reference identity was not computed.");
-			CreateArchive (oldArchive, oldDate, "new binary", false);
-			File.SetLastWriteTimeUtc (oldArchive, archiveLastWriteTime);
-			Assert.That (new FileInfo (oldArchive).Length, Is.EqualTo (archiveLength), "Replacement archive has the same length");
-			binary = Resolve (oldBinding, "new binary");
-			Assert.That (nativeReferenceIdentity, Is.Not.EqualTo (previousArchiveIdentity), "Changed archive content updates the native reference identity");
 
 			string CreatePackage (string version, DateTimeOffset date, string contents, bool includeHeader)
 			{

@@ -55,6 +55,8 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			}
 		}
 
+		// The NSObject protocol declares 'self' as returning id, so the dynamic registrar
+		// must marshal these pointer return values as objects instead of ordinary pointers.
 		[TestCase (false)]
 		[TestCase (true)]
 		public void IntPtrReturnForId (bool returnNull)
@@ -79,7 +81,6 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			Assert.That (Messaging.IntPtr_objc_msgSend (obj.Handle, Selector.GetHandle ("self")), Is.EqualTo ((IntPtr) expected), "Return value");
 		}
 
-		// NSObject's 'self' selector returns id, even though these managed implementations return pointers.
 		class IntPtrReturnForIdClass : NSObject {
 			public IntPtr ReturnValue;
 

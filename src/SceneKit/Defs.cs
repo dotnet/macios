@@ -206,17 +206,17 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleBlendMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The particle colors are added to the colors behind them.</summary>
 		Additive,
-		/// <summary>To be added.</summary>
+		/// <summary>The particle colors are subtracted from the colors behind them.</summary>
 		Subtract,
-		/// <summary>To be added.</summary>
+		/// <summary>The particle colors are multiplied by the colors behind them.</summary>
 		Multiply,
-		/// <summary>To be added.</summary>
+		/// <summary>The particle colors are blended with the colors behind them using a screen blend.</summary>
 		Screen,
-		/// <summary>To be added.</summary>
+		/// <summary>The particle colors are blended with the colors behind them using the particles' alpha values.</summary>
 		Alpha,
-		/// <summary>To be added.</summary>
+		/// <summary>The particle colors replace the colors behind them, ignoring alpha.</summary>
 		Replace,
 	}
 

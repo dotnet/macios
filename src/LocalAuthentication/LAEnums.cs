@@ -10,11 +10,13 @@ namespace LocalAuthentication {
 		DeviceOwnerAuthenticationWithBiometrics = 1,
 		/// <summary>Use the Touch ID sensor or the device password to authenticate the user.</summary>
 		DeviceOwnerAuthentication = 2,
+		/// <summary>Authenticate the user with a paired Apple Watch.</summary>
 		[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'DeviceOwnerAuthenticationWithCompanion' instead.")]
 		[NoiOS]
 		[NoMacCatalyst]
 		DeviceOwnerAuthenticationWithWatch = 3,
 
+		/// <summary>Authenticate the user with a paired companion device, such as an Apple Watch.</summary>
 #if XAMCORE_5_0
 		[NoiOS]
 #else
@@ -26,11 +28,13 @@ namespace LocalAuthentication {
 		[NoTV, MacCatalyst (18, 0), Mac (15, 0)]
 		DeviceOwnerAuthenticationWithCompanion = 3,
 
+		/// <summary>Authenticate the user with biometry or with a paired Apple Watch. If one of them isn't available, the other one is used.</summary>
 		[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'DeviceOwnerAuthenticationWithBiometricsOrCompanion' instead.")]
 		[NoiOS]
 		[NoMacCatalyst]
 		DeviceOwnerAuthenticationWithBiometricsOrWatch = 4,
 
+		/// <summary>Authenticate the user with biometry or with a paired companion device. If one of them isn't available, the other one is used.</summary>
 #if XAMCORE_5_0
 		[NoiOS]
 #else
@@ -42,10 +46,12 @@ namespace LocalAuthentication {
 		[NoTV, MacCatalyst (18, 0), Mac (15, 0)]
 		DeviceOwnerAuthenticationWithBiometricsOrCompanion = 4,
 
+		/// <summary>Use <see cref="DeviceOwnerAuthenticationWithBiometricsOrWatch" /> instead.</summary>
 		[Obsolete ("Use DeviceOwnerAuthenticationWithBiometricsOrWatch enum value instead.")]
 		[NoiOS]
 		[NoMacCatalyst]
 		OwnerAuthenticationWithBiometricsOrWatch = DeviceOwnerAuthenticationWithBiometricsOrWatch,
+		/// <summary>Authenticate the user with the device passcode. Authentication also succeeds if wrist detection is enabled, and the watch has stayed on the wrist since the correct passcode was last entered.</summary>
 		[NoMac, NoiOS, NoMacCatalyst]
 		DeviceOwnerAuthenticationWithWristDetection = 5,
 	}

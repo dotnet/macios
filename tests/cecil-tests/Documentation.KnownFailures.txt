@@ -768,9 +768,6 @@ F:Intents.INVocabularyStringType.MediaPlaylistTitle
 F:Intents.INVocabularyStringType.MediaShowTitle
 F:LocalAuthentication.LABiometryType.OpticId
 F:LocalAuthentication.LACredentialType.SmartCardPin
-F:LocalAuthentication.LAPolicy.DeviceOwnerAuthenticationWithBiometricsOrWatch
-F:LocalAuthentication.LAPolicy.DeviceOwnerAuthenticationWithWatch
-F:LocalAuthentication.LAPolicy.DeviceOwnerAuthenticationWithWristDetection
 F:LocalAuthentication.LAStatus.BiometryDisconnected
 F:LocalAuthentication.LAStatus.BiometryNotPaired
 F:LocalAuthentication.LAStatus.CompanionNotAvailable

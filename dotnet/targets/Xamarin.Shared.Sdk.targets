@@ -519,6 +519,7 @@
 			_WriteAppManifest;
 			SelectRegistrar;
 			_ComputeLinkerInputs;
+			_RootRuntimeInitialization;
 			_GenerateLinkerDependencyCache;
 			_ForceLinkerRerun;
 		</_ComputeLinkerArgumentsDependsOn>
@@ -987,6 +988,25 @@
 			File="$(_CustomLinkerOptionsFile)"
 			Lines="$(_CustomLinkerOptions)"
 			Overwrite="true" />
+	</Target>
+
+	<Target Name="_RootRuntimeInitialization">
+		<PropertyGroup>
+			<_RuntimeRootDescriptor>$(DeviceSpecificIntermediateOutputPath)runtime-root-descriptor.xml</_RuntimeRootDescriptor>
+		</PropertyGroup>
+		<!-- Native code calls SafeInitialize even when the app has no managed references to the platform assembly. -->
+		<WriteLinesToFile
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true'"
+			CopyToWindows="true"
+			File="$(_RuntimeRootDescriptor)"
+			Lines="&lt;linker&gt;&lt;assembly fullname=&quot;$(_PlatformAssemblyName)&quot;&gt;&lt;type fullname=&quot;ObjCRuntime.Runtime&quot; preserve=&quot;nothing&quot;&gt;&lt;method name=&quot;SafeInitialize&quot; /&gt;&lt;/type&gt;&lt;/assembly&gt;&lt;/linker&gt;"
+			Overwrite="true"
+			WriteOnlyWhenDifferent="true" />
+		<ItemGroup>
+			<TrimmerRootDescriptor Include="$(_RuntimeRootDescriptor)" />
+			<FileWrites Include="$(_RuntimeRootDescriptor)" />
+		</ItemGroup>
 	</Target>
 
 	<!--

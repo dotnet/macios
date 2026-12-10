@@ -270,28 +270,27 @@ namespace NetworkExtension {
 	}
 
 	/// <summary>Enumerates <see cref="NetworkExtension.NEAppProxyFlow" /> error codes.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[ErrorDomain ("NEAppProxyErrorDomain")]
 	[Native]
 	public enum NEAppProxyFlowError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No error occurred.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The flow isn't fully open.</summary>
 		NotConnected = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The remote peer reset the flow.</summary>
 		PeerReset = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The remote peer can't be reached.</summary>
 		HostUnreachable = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>An invalid argument was passed to a <see cref="NetworkExtension.NEAppProxyFlow" /> method.</summary>
 		InvalidArgument = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The flow was aborted.</summary>
 		Aborted = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The flow was refused.</summary>
 		Refused = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The flow timed out.</summary>
 		TimedOut = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>An internal error occurred.</summary>
 		Internal = 8,
 		// iOS 9.3
 		/// <summary>The datagram was too large.</summary>

@@ -122,14 +122,14 @@ namespace Xamarin.MacDev {
 				var archive = new FileInfo (zip);
 				archiveIdentity = FormattableString.Invariant ($"{archive.Length}\n{archive.LastWriteTimeUtc.Ticks}\n{archive.FullName}");
 				if (!File.Exists (stampFile)) {
-					log.LogMessage (MessageImportance.Low, MSBStrings.M7205, decompressedResource, stampFile);
+					log.LogMessage (MessageImportance.Low, MSBStrings.M7205, decompressedResource, stampFile); // Target '{0}' is not up-to-date: extraction stamp '{1}' is missing.
 				} else {
 					if (File.ReadAllText (stampFile) != archiveIdentity) {
-						log.LogMessage (MessageImportance.Low, MSBStrings.M7206, decompressedResource, archive.FullName, stampFile);
+						log.LogMessage (MessageImportance.Low, MSBStrings.M7206, decompressedResource, archive.FullName, stampFile); // Target '{0}' is not up-to-date: archive '{1}' does not match extraction stamp '{2}'.
 					} else if (!File.Exists (decompressedResource) && !Directory.Exists (decompressedResource)) {
-						log.LogMessage (MessageImportance.Low, MSBStrings.M7207, decompressedResource);
+						log.LogMessage (MessageImportance.Low, MSBStrings.M7207, decompressedResource); // Target '{0}' is not up-to-date: the extracted file or directory is missing.
 					} else {
-						log.LogMessage (MessageImportance.Low, MSBStrings.M7208, decompressedResource, archive.FullName);
+						log.LogMessage (MessageImportance.Low, MSBStrings.M7208, decompressedResource, archive.FullName); // Target '{0}' is up-to-date: it was extracted from the current archive '{1}'.
 						return true;
 					}
 					File.Delete (stampFile);

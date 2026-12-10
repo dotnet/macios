@@ -13,100 +13,73 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="M0001" xml:space="preserve">
-        <value>从以下参数开始执行工具 {0}: {1}
-</value>
+        <value>已开始外部工具执行 #{0}: {1} {2}</value>
     </data>
   <data name="M0002" xml:space="preserve">
-        <value>工具 {0} 执行已完成(退出代码 = {1})。
-</value>
-    </data>
-  <data name="E0003" xml:space="preserve">
-        <value>执行工具“{0}”时出错: {1}
-</value>
+        <value>已在 {1} 中完成外部工具执行 #{0}，退出代码为 {2}。</value>
     </data>
   <data name="E0004" xml:space="preserve">
-        <value>未能 codesign“{0}”: {1}
-</value>
+        <value>未能对 ‘{0}’ 进行代码签名: {1}</value>
     </data>
   <data name="E0005" xml:space="preserve">
-        <value>未能对 “{0}” 进行代码签名
-</value>
+        <value>未能对 ‘{0}’ 进行代码签名</value>
     </data>
   <data name="E0006" xml:space="preserve">
-        <value>  找不到“{0}”。
-</value>
+        <value>  未找到 '{0}'。</value>
     </data>
   <data name="E0007" xml:space="preserve">
-        <value>加载“{0}”时出错: 未知图像格式。
-</value>
+        <value>加载 ‘{0}’ 时出错: 未知图像格式。</value>
     </data>
   <data name="E0008" xml:space="preserve">
-        <value>“{2}”的 iTunesArtwork 维度({0}x{1})无效。
-</value>
+        <value>‘{2}’ 的 iTunesArtwork 维度数({0}x{1})无效。</value>
     </data>
   <data name="E0009" xml:space="preserve">
-        <value>针对“{2}”检测到多个具有相同的维数的 iTunesArtwork 文件({0}x{1})。
-        </value>
+        <value>针对 ‘{2}’ 检测到多个具有相同的维数的 iTunesArtwork 文件({0}x{1})。</value>
     </data>
   <data name="E0010" xml:space="preserve">
-        <value>加载“{0}”时出错: {1}
-</value>
+        <value>加载 '{0}' 时出错: {1}</value>
     </data>
   <data name="E0011" xml:space="preserve">
-        <value>无法分析 MinimumOSVersion 值“{0}”
-</value>
+        <value>无法分析 MinimumOSVersion 值 ‘{0}’</value>
     </data>
   <data name="E0012" xml:space="preserve">
-        <value>无法分析 TargetArchitectures“{0}”
-        </value>
+        <value>无法分析 TargetArchitectures '{0}'</value>
     </data>
   <data name="E0013" xml:space="preserve">
-        <value>未安装“{1}”的 {0} SDK。
-</value>
+        <value>未安装 '{1}' 的 {0} SDK。</value>
     </data>
   <data name="E0014" xml:space="preserve">
-        <value>可执行文件(CFBundleExecutable)名称({0})不能以 ".app" 结尾，因为 iOS 可能无法启动应用。
-</value>
+        <value>可执行文件(CFBundleExecutable)名称({0})不能以 ‘.app’ 结尾，因为 iOS 可能无法启动应用。</value>
     </data>
   <data name="W0016" xml:space="preserve">
-        <value>针对 watchOS 进行生成时，只能虚设 watchOS 4.3 SDK。
-</value>
+        <value>针对 watchOS 进行生成时，只能模拟 watchOS 4.3 SDK。</value>
     </data>
   <data name="M0017" xml:space="preserve">
-        <value>已允许所有 http 加载。
-</value>
+        <value>已允许所有 http 加载。</value>
     </data>
   <data name="M0018" xml:space="preserve">
-        <value>已允许任意 HTTP 加载以支持调试。
-</value>
+        <value>已允许任意 HTTP 加载以支持调试。</value>
     </data>
   <data name="W0019" xml:space="preserve">
-        <value>尚未设置受支持的 iPhone 方向
-</value>
+        <value>尚未设置受支持的 iPhone 方向</value>
     </data>
   <data name="W0020" xml:space="preserve">
-        <value>受支持的 iPhone 方向不匹配
-</value>
+        <value>受支持的 iPhone 方向不是匹配的成对设置</value>
     </data>
   <data name="W0021" xml:space="preserve">
-        <value>尚未设置受支持的 iPad 方向
-</value>
+        <value>尚未设置支持的 iPad 方向</value>
     </data>
   <data name="W0022" xml:space="preserve">
-        <value>受支持的 iPad 方向不匹配
-</value>
+        <value>受支持的 iPad 方向不是匹配的成对设置</value>
     </data>
   <data name="E0023" xml:space="preserve">
-        <value>iTunesMetadata.plist 数量不能超过 1 个。
-        </value>
+        <value>iTunesMetadata.plist 数量不能超过 1 个。</value>
     </data>
   <data name="E0024" xml:space="preserve">
-        <value>加载设置 plist 文件“{0}/Settings.bundle/Root.plist”时出错: {1}。
-</value>
+        <value>加载设置 plist 文件 ‘{0}/Settings.bundle/Root.plist’ 时出错: {1}。</value>
     </data>
   <data name="E0025" xml:space="preserve">
-        <value>无法分析 SDK 版本“{0}”
-</value>
+        <value>无法分析 SDK 版本 ‘{0}’</value>
     </data>
   <!-- E0026: not used anymore -->
   <!-- E0027: not used anymore -->
@@ -114,10 +87,7 @@
   <!-- E0029: not used anymore -->
   <!-- E0030: not used anymore -->
   <!-- E0031: not used anymore -->
-  <data name="E0032" xml:space="preserve">
-        <value>无法找到 SDK bin 目录
-</value>
-    </data>
+  <!-- E0032: not used anymore -->
   <!-- E0033: not used anymore -->
   <!-- E0034: not used anymore -->
   <!-- E0035: not used anymore -->
@@ -130,205 +100,152 @@
   <!-- E0042: not used anymore -->
   <!-- E0043: not used anymore -->
   <data name="E0044" xml:space="preserve">
-        <value>在“{0}”中找不到有效的 Xcode 应用捆绑包。请在 Visual Studio 的首选项 {1} 中更新 Apple SDK 位置。
-</value>
+        <value>在 '{0}' 中找不到有效的 Xcode 应用捆绑包。请在 Visual Studio 的首选项 {1} 中更新 Apple SDK 位置。</value>
         <comment>The following are literal names and should not be translated: Xcode, Apple SDK, Visual Studio
 {0} - The selected Xcode / Apple SDK directory.</comment>
     </data>
   <data name="E0044v2" xml:space="preserve">
-        <value>Could not find a valid Xcode app bundle at '{0}'. Please verify that 'xcode-select -p' points to your Xcode installation. For more information see https://aka.ms/macios-missing-xcode.
-        </value>
+        <value>在 '{0}' 中找不到有效的 Xcode 应用捆绑包。请验证 'xcode-select -p' 是否指向 Xcode 安装。有关详细信息，请参阅 https://aka.ms/macios-missing-xcode。</value>
         <comment>The following are literal names and should not be translated: Xcode</comment>
     </data>
   <data name="E0045" xml:space="preserve">
-        <value>找不到有效的可用 Xcode 开发人员路径
-</value>
+        <value>找不到有效的可用 Xcode 开发人员路径</value>
     </data>
   <data name="E0046" xml:space="preserve">
-        <value>找不到“{0}”
-        </value>
+        <value>找不到 ‘{0}’</value>
     </data>
   <data name="M0047" xml:space="preserve">
-        <value>正在“{1}”中搜索“{0}”
-</value>
+        <value>正在 ‘{1}’ 中搜索 ‘{0}’</value>
     </data>
   <data name="E0048" xml:space="preserve">
-        <value>未知的 SQL 平台: {0}
-</value>
+        <value>未知的 SDK 平台: {0}</value>
     </data>
   <data name="E0049" xml:space="preserve">
-        <value>找不到具有名称或 UUID {0} 的预配配置文件。
-</value>
+        <value>找不到具有名称或 UUID 为 {0} 的预配配置文件。</value>
     </data>
   <data name="E0050" xml:space="preserve">
-        <value>未知的搜索选项: {0}
-</value>
+        <value>未知的搜索选项: {0}</value>
     </data>
   <data name="W0051" xml:space="preserve">
-        <value>“{0}”的本机引用类型未知。
-</value>
+        <value>‘{0}’ 的本机引用类型未知。</value>
     </data>
   <data name="W0052" xml:space="preserve">
-        <value>不支持动态本机引用:“{0}”
-</value>
+        <value>不支持动态本机引用: ‘{0}’</value>
     </data>
   <data name="E0053" xml:space="preserve">
-        <value>Target architecture ARMv6 is no longer supported. Please select a supported architecture.
-        </value>
+        <value>目标体系结构 ARMv6 已不再受支持。请选择支持的体系结构。</value>
     </data>
   <data name="W0054" xml:space="preserve">
-        <value>无法创建响应文件“{0}”: {1}
-</value>
+        <value>无法创建响应文件 ‘{0}’: {1}</value>
     </data>
   <data name="E0055" xml:space="preserve">
-        <value>无法加载 Info.plist: {0}
-</value>
+        <value>无法加载 Info.plist: {0}</value>
     </data>
   <data name="E0057" xml:space="preserve">
-        <value>无效的体系结构:“{0}”。
-</value>
+        <value>无效的体系结构: ‘{0}’。</value>
     </data>
   <data name="E0058" xml:space="preserve">
-        <value>无法分析目标设备信息。
-</value>
+        <value>无法分析目标设备信息。</value>
     </data>
   <data name="E0059" xml:space="preserve">
-        <value>找不到目标设备。
-</value>
+        <value>找不到目标设备。</value>
     </data>
   <data name="E0060" xml:space="preserve">
-        <value>找不到设备体系结构信息。
-</value>
+        <value>找不到设备体系结构信息。</value>
     </data>
   <data name="E0061" xml:space="preserve">
-        <value>无效的目标体系结构:“{0}”
-</value>
+        <value>无效的目标体系结构: ‘{0}’</value>
     </data>
   <data name="E0062" xml:space="preserve">
-        <value>找不到设备操作系统信息。
-</value>
+        <value>找不到设备操作系统信息。</value>
     </data>
   <data name="E0063" xml:space="preserve">
-        <value>找不到设备模型信息。
-</value>
+        <value>找不到设备型号信息。</value>
     </data>
   <data name="E0064" xml:space="preserve">
-        <value>找不到 iOS 版本信息。
-</value>
+        <value>找不到 iOS 版本信息。</value>
     </data>
   <data name="E0065" xml:space="preserve">
-        <value>找不到资源规则文件“{0}”。
-</value>
+        <value>找不到资源规则文件 '{0}'。</value>
     </data>
   <data name="E0066" xml:space="preserve">
-        <value>未能分析 SdkVersion“{0}”。
-</value>
+        <value>未能分析 SdkVersion ‘{0}’。</value>
     </data>
   <data name="E0067" xml:space="preserve">
         <value>Xcode 10 不支持 watchOS 1 应用。请升级到 watchOS 2 应用，或使用较旧版本的 Xcode。</value>
     </data>
   <data name="E0068" xml:space="preserve">
-        <value>需要安装 Xcode &gt;= 6.2 才能生成 WatchKit 应用程序。
-</value>
+        <value>需要安装 Xcode &gt;= 6.2 才能生成 WatchKit 应用程序。</value>
     </data>
   <data name="E0069" xml:space="preserve">
-        <value>iOS {0} 不支持 WatchKit。
-</value>
+        <value>iOS {0} 不支持 WatchKit。</value>
     </data>
   <data name="E0070" xml:space="preserve">
-        <value>在 Xcode 应用捆绑包中找不到 WatchKit 启动程序。
-</value>
+        <value>在 Xcode 应用捆绑包中找不到 WatchKit 启动程序。</value>
     </data>
   <data name="W0071" xml:space="preserve">
-        <value>应用扩展“{0}”的 CFBundleShortVersionString ({1})与主应用捆绑包的 CFBundleShortVersionString ({2})不匹配
-</value>
+        <value>应用扩展 ‘{0}’ 的 CFBundleShortVersionString ({1})与主应用捆绑包的 CFBundleShortVersionString ({2})不匹配</value>
     </data>
   <data name="W0072" xml:space="preserve">
-        <value>应用扩展“{0}”未指定任何 CFBundleVersion
-</value>
+        <value>应用扩展 ‘{0}’ 未指定 CFBundleVersion</value>
     </data>
   <data name="W0073" xml:space="preserve">
-        <value>应用扩展“{0}”的 CFBundleVersion ({1})与主应用捆绑包的 CFBundleVersion ({2})不匹配
-</value>
+        <value>应用扩展 ‘{0}’ 的 CFBundleVersion ({1})与主应用捆绑包的 CFBundleVersion ({2})不匹配</value>
     </data>
   <data name="W0074" xml:space="preserve">
-        <value>应用扩展“{0}”的 NSExtensionPointIdentifier 值(“{1}”)无法识别。
-</value>
+        <value>应用扩展 ‘{0}’ 的 NSExtensionPointIdentifier 值(‘{1}’)无法识别。</value>
     </data>
   <data name="W0075" xml:space="preserve">
-        <value>Watch 应用“{0}”未指定任何 CFBundleShortVersionString
-</value>
+        <value>手表应用 ‘{0}’ 未指定 CFBundleShortVersionString</value>
     </data>
   <data name="W0076" xml:space="preserve">
-        <value>Watch 应用“{0}”的 CFBundleShortVersionString ({1})与主应用捆绑包的 CFBundleShortVersionString ({2})不匹配
-</value>
+        <value>手表应用 ‘{0} 的 CFBundleShortVersionString ({1})与主应用捆绑包的 CFBundleShortVersionString ({2})不匹配</value>
     </data>
   <data name="W0077" xml:space="preserve">
-        <value>Watch 应用“{0}”未指定任何 CFBundleVersion
-</value>
+        <value>手表应用 ‘{0}’ 未指定 CFBundleVersion</value>
     </data>
   <data name="W0078" xml:space="preserve">
-        <value>Watch 应用“{0}”的 CFBundleVersion ({1})与主应用捆绑包的 CFBundleVersion ({2})不匹配
-</value>
+        <value>手表应用 ‘{0}’ 的 CFBundleVersion ({1})与主应用捆绑包的 CFBundleVersion ({2})不匹配</value>
     </data>
   <data name="W0079" xml:space="preserve">
-        <value>Watch 扩展 “{0}”未指定任何 CFBundleShortVersionString)
-</value>
+        <value>Watch 扩展 ‘{0}’ 未指定 CFBundleShortVersionString)</value>
     </data>
   <data name="W0080" xml:space="preserve">
-        <value>Watch 扩展 “{0}”的 CFBundleShortVersionString ({1})与主应用捆绑包的 CFBundleShortVersionString ({2})不匹配
-</value>
+        <value>Watch 扩展 ‘{0}’ 的 CFBundleShortVersionString ({1})与主应用捆绑包的 CFBundleShortVersionString ({2})不匹配</value>
     </data>
   <data name="W0081" xml:space="preserve">
-        <value>Watch 扩展 “{0}”未指定任何 CFBundleVersion
-</value>
+        <value>Watch 扩展 ‘{0}’ 未指定 CFBundleVersion</value>
     </data>
   <data name="W0082" xml:space="preserve">
-        <value>Watch 扩展 “{0}”的 CFBundleVersion ({1})与主应用捆绑包的 CFBundleVersion ({2})不匹配
-</value>
+        <value>Watch 扩展 ‘{0}’ 的 CFBundleVersion ({1})与主应用捆绑包的 CFBundleVersion ({2})不匹配</value>
     </data>
   <!-- E0083: not used anymore -->
   <data name="E0084" xml:space="preserve">
-        <value>在路径“{}”中找不到 {0}“{1}”SDK
-        </value>
+        <value>在路径 ‘{}’ 中找不到 {0} ‘{1}’ SDK</value>
     </data>
-  <data name="E0085" xml:space="preserve">
-        <value>在“{2}”中找不到 {0}“{1}”SDK usr 路径
-        </value>
-        <comment>The provided SDK path is missing a 'usr' directory. The following are literal names and should not be translated: SDK, usr
-{0} - The platform name, such as 'iOS'.
-{1} - The version number of the SDK.
-{2} - The file path of the SDK.</comment>
-    </data>
+  <!-- E0085: not used anymore -->
   <data name="E0086" xml:space="preserve">
-        <value>找不到有效的 Xcode 开发人员路径
-</value>
+        <value>找不到有效的 Xcode 开发人员路径</value>
     </data>
   <!-- E0087: not used anymore -->
   <!-- E0088: not used anymore -->
   <data name="E0089" xml:space="preserve">
-        <value>无法识别的平台: {0}
-</value>
+        <value>无法识别的平台: {0}</value>
     </data>
   <data name="W0090" xml:space="preserve">
-        <value>资产不属于资产目录: {0}
-</value>
+        <value>资产不属于资产目录: {0}</value>
     </data>
   <data name="E0091" xml:space="preserve">
-        <value>找不到文件: {0}
-</value>
+        <value>找不到文件: {0}</value>
     </data>
   <data name="E0092" xml:space="preserve">
-        <value>无效的 JSON: {0}
-</value>
+        <value>JSON 无效: {0}</value>
     </data>
   <data name="E0093" xml:space="preserve">
-        <value>未生成部分 Info.plist 文件: {0}
-</value>
+        <value>未生成部分 Info.plist 文件: {0}</value>
     </data>
   <data name="E0094" xml:space="preserve">
-        <value>未能加载 {0} 日志文件“{1}”: {2}
-        </value>
+        <value>未能加载 {0} 日志文件 `{1}`: {2}</value>
         <comment>A general failure message if a log file wasn't able to be loaded.
 {0} - The command-line tool that generated the log.
 {1} - The file path to the log.
@@ -336,358 +253,290 @@
     </data>
   <data name="W0095" xml:space="preserve">
         <value>无法分析 altool 输出: {0}。
-            输出: {1}
-        </value>
+            输出: {1}</value>
     </data>
   <!-- E0096: not used anymore -->
   <data name="E0097" xml:space="preserve">
-        <value>未指定 API 定义文件。
-</value>
+        <value>未指定 API 定义文件。</value>
     </data>
   <data name="E0098" xml:space="preserve">
-        <value>{0} 已失败。
-        </value>
+        <value>{0} 失败。</value>
         <comment>A general error message that a command-line tool failed.
 {0} - The file path to the command-line tool.</comment>
     </data>
   <data name="E0099" xml:space="preserve">
-        <value>  在磁盘上找不到捆绑资源“{0}”(应位于“{1}”中)
-</value>
+        <value>  在磁盘上找不到捆绑资源 ‘{0}’ (应位于 ‘{1}’ 中)</value>
     </data>
   <data name="E0100" xml:space="preserve">
-        <value>路径“{0}”将导致应用捆绑包外的文件无法使用。
-</value>
+        <value>路径 ‘{0}’ 将在应用捆绑包外生成文件，并且无法使用。</value>
     </data>
   <data name="E0101" xml:space="preserve">
-        <value>Info.plist 文件应具有生成操作 "None"。
-</value>
+        <value>Info.plist 文件应具有生成操作 ‘None’。</value>
     </data>
   <data name="E0102" xml:space="preserve">
-        <value>名称“{0}”是预留名称，不能使用。
-</value>
+        <value>名称 '{0}' 是保留名称，不能使用。</value>
     </data>
   <data name="W0103" xml:space="preserve">
-        <value>在“框架”目录中找到了一个非框架目录: {0}
-</value>
+        <value>在 Frameworks 目录中找到一个非框架目录: {0}</value>
     </data>
   <data name="W0104" xml:space="preserve">
-        <value>框架 {0} 不包含名为 {1} 的二进制文件
-</value>
+        <value>框架 {0} 不包含名为 {1} 的二进制文件</value>
     </data>
   <data name="M0105" xml:space="preserve">
-        <value>未找到 Frameworks 目录。
-</value>
+        <value>未找到 Frameworks 目录。</value>
     </data>
   <data name="W0106" xml:space="preserve">
-        <value>无法确定清单密钥“{0}”的值
-</value>
+        <value>无法确定清单键 ‘{0}’ 的值</value>
     </data>
   <data name="E0107" xml:space="preserve">
-        <value>加载部分 Info.plist 模板文件“{0}”时出错: {1}
-</value>
+        <value>加载部分 Info.plist 模板文件 ‘{0}’ 时出错: {1}</value>
     </data>
   <data name="W0108b" xml:space="preserve">
-        <value>Cannot expand $(TeamIdentifierPrefix) in Entitlements.plist without a provisioning profile for key '{0}' with value '{1}'.</value>
+        <value>如果没有值为“{1}”的密钥“{0}”的预配配置文件，则无法在 Entitlements.plist 中展开 $(TeamIdentifierPrefix)。</value>
     </data>
   <data name="W0109b" xml:space="preserve">
-        <value>Cannot expand $(AppIdentifierPrefix) in Entitlements.plist without a provisioning profile for key '{0}' with value '{1}'.</value>
-    </data>
-  <data name="W0110" xml:space="preserve">
-        <value>iCloud 权利(如“{0}”)需要预配配置文件。
-</value>
-    </data>
-  <data name="W0111" xml:space="preserve">
-        <value>iCloud 权利“{0}”不受预配配置文件支持。
-        </value>
+        <value>如果没有值为“{1}”的密钥“{0}”的预配配置文件，则无法在 Entitlements.plist 中展开 $(AppIdentifierPrefix)。</value>
     </data>
   <data name="E0112" xml:space="preserve">
-        <value>未找到 Entitlements.plist 模板“{0}”。
-</value>
+        <value>找不到 Entitlements.plist 模板 ‘{0}’。</value>
     </data>
   <data name="E0113" xml:space="preserve">
-        <value>加载 Entitlements.plist 模板“{0}”时出错: {1}
-</value>
+        <value>加载 Entitlements.plist 模板 ‘{0}’ 时出错: {1}</value>
     </data>
   <data name="E0114" xml:space="preserve">
-        <value>写入 xcent 文件“{0}”时出错: {1}
-</value>
+        <value>写入 xcent 文件 '{0}' 时出错: {1}</value>
     </data>
   <data name="E0115" xml:space="preserve">
-        <value>写入 archived-expanded-entitlements.xcent 文件时出错: {0}
-</value>
-    </data>
-  <data name="M0116" xml:space="preserve">
-        <value>工具 {0} 执行已完成。
-</value>
+        <value>写入 archived-expanded-entitlements.xcent 文件时出错: {0}</value>
     </data>
   <data name="E0117" xml:space="preserve">
-        <value>{0} 已退出，代码为 {1}
-</value>
+        <value>{0} 已退出，代码为 {1}</value>
     </data>
   <data name="E0118" xml:space="preserve">
-        <value>{0} 已退出，代码为 {1}:
+        <value>{0} 已退出，出现代码 {1}: 
 {2}</value>
     </data>
   <data name="M0119" xml:space="preserve">
-        <value>即将跳过“{0}”，因为输出文件“{1}”较新。
-</value>
+        <value>正在跳过 `{0}’，因为输出文件 `{1}’ 较新。</value>
         <comment>Skipping a build operation, since the destination file is newer than the source file.
 {0} - The destination file.
 {1} - The source file.</comment>
     </data>
   <data name="E0120" xml:space="preserve">
-        <value>保存“{0}”时出错: {1}
-</value>
+        <value>保存 `{0}' 时出错: {1}</value>
     </data>
   <data name="M0121" xml:space="preserve">
-        <value>正在创建绑定资源包: {0}
-</value>
+        <value>正在创建绑定资源包: {0}</value>
     </data>
   <data name="E0122" xml:space="preserve">
-        <value>加载“{0}”时出错
-</value>
+        <value>加载 '{0}' 时出错</value>
     </data>
   <data name="E0123" xml:space="preserve">
-        <value>创建包失败。无法分析其他参数。
-</value>
+        <value>创建包失败。无法分析其他参数。</value>
     </data>
   <data name="E0124" xml:space="preserve">
-        <value>标识“{0}”与默认密钥链中的任何有效证书/私钥对都不匹配。
-        </value>
+        <value>标识“{0}”与默认密钥链中的任何有效证书/私钥对都不匹配。</value>
         <comment>A failure to sign the iOS application, due to a missing certificate/private key. Xcode has an identical error message, see: https://developer.apple.com/library/archive/technotes/tn2250/_index.html#//apple_ref/doc/uid/DTS40009933-CH1-TNTAG40-WHAT_DOES__VALID_SIGNING_IDENTITY_NOT_FOUND__MEAN_AND_HOW_DO_I_RESOLVE_IT_
 {0} - The name of the identity, such as 'iPhone Developer'.</comment>
     </data>
   <data name="M0125" xml:space="preserve">
-        <value>检测到的签名标识:
-</value>
+        <value>检测到的签名标识:</value>
     </data>
   <data name="M0126" xml:space="preserve">
-        <value>证书“{0}”与所有前缀“{1}”都不匹配。
-</value>
+        <value>证书 ‘{0}’ 与所有前缀 ‘{1}’ 均不匹配。</value>
     </data>
   <data name="M0127" xml:space="preserve">
-        <value>证书“{0}”已过期 ({1})
-</value>
+        <value>证书 ‘{0}’ 已过期({1})</value>
     </data>
   <data name="E0128" xml:space="preserve">
-        <value>在密钥链中找不到有效的 {0} 代码签名密钥。需要从 https://developer.apple.com 请求代码签名证书。
-</value>
+        <value>在密钥链中找不到有效的 {0} 代码签名密钥。需要从 https://developer.apple.com 请求代码签名证书。</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.</comment>
     </data>
   <data name="M0129" xml:space="preserve">
-        <value>证书“{0}”与“{1}”不匹配。
-        </value>
+        <value>证书 ‘{0}’ 与 ‘{1}’ 不匹配。</value>
     </data>
   <data name="E0130" xml:space="preserve">
-        <value>密钥链中找不到 {0} 代码签名密钥“{1}”。
-</value>
+        <value>密钥链中找不到 {0} 代码签名密钥 '{1}'。</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.
 {1} - The name of the code signing key, such as 'Apple Development'.</comment>
     </data>
   <data name="E0131" xml:space="preserve">
-        <value>在 {1} 上找不到 {0} 的任何可用预配配置文件。
-</value>
+        <value>在 {1} 上找不到 {0} 的任何可用预配配置文件。</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The app bundle name, such as 'YouriOSApp.app'
 {1} - The platform name, such as 'iOS'.</comment>
     </data>
   <data name="M0132" xml:space="preserve">
-        <value>“{0}”与“{1}”不匹配。
-</value>
+        <value>预配配置文件 '{2}' 允许的证书 '{0}' ({1}) 与证书 '{3}' ({4}) 不匹配。</value>
     </data>
   <data name="E0133" xml:space="preserve">
-        <value>已安装的预配配置文件均与已安装 {0} {1} 签名标识不匹配。
-</value>
+        <value>已安装的预配配置文件与已安装的 {0} {1} 签名标识均不匹配。</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.
 {1} - The app bundle name, such as 'YouriOSApp.app'</comment>
     </data>
   <data name="M0134" xml:space="preserve">
-        <value>查找具有兼容 AppID 的匹配预配配置文件，仅保留那些具有最长的匹配(通配符) ID 的配置文件。
-</value>
+        <value>正在查找具有兼容 AppID 的匹配预配配置文件，仅保留那些具有最长的匹配(通配符) ID 的配置文件。</value>
     </data>
   <data name="M0135" xml:space="preserve">
-        <value>AppID: 已排除 {0}，因为我们找到了更好的匹配项: {1}。
-</value>
+        <value>配置文件 {0} (AppId {0}) 被排除，因为我们找到了更匹配的: {2} (AppId {3})。</value>
     </data>
   <data name="M0136" xml:space="preserve">
-        <value>AppID: 已排除 {0}，因为我们找到了更好的匹配项: {1}。
-</value>
+        <value>AppID: 已排除 {0}，因为我们找到了更好的匹配项: {1}。</value>
     </data>
   <data name="W0137" xml:space="preserve">
-        <value>没有与捆绑包标识符匹配的已安装的预配配置文件。
-</value>
+        <value>没有与捆绑包标识符匹配的已安装预配配置文件。</value>
     </data>
   <data name="M0138" xml:space="preserve">
-        <value>多个预配配置文件与捆绑包标识符匹配。请使用第一个匹配项。
-</value>
+        <value>多个预配配置文件与捆绑包标识符匹配；使用第一个匹配项。</value>
     </data>
   <data name="E0139" xml:space="preserve">
-        <value>{0} 未定义 CFBundleIdentifier
-</value>
+        <value>{0} 未定义 CFBundleIdentifier</value>
     </data>
   <data name="E0140" xml:space="preserve">
-        <value>找不到指定的 {0} 预配配置文件“{1}”
-</value>
+        <value>找不到指定的 {0} 预配配置文件 ‘{1}’</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.
 {1} - The provisioning profile ID. A string such as: 'f35b0040-2be5-4b1c-a1d6-59ae85047fad'</comment>
     </data>
   <data name="E0141" xml:space="preserve">
-        <value>项目捆绑包标识符“{0}”与指定的预配配置文件“{1}”不匹配
-</value>
+        <value>项目捆绑包标识符 ‘{0}’ 与指定的预配配置文件 ‘{1}’ 不匹配</value>
     </data>
   <data name="M0142" xml:space="preserve">
-        <value>多个签名标识与“{0}”匹配。请使用第一个匹配项。
-</value>
+        <value>多个签名标识与 ‘{0}’ 匹配；使用第一个匹配项。</value>
     </data>
   <data name="M0143" xml:space="preserve">
-        <value>找到了多个签名标识。请使用第一个标识。
-</value>
+        <value>找到多个签名标识；使用第一个标识。</value>
     </data>
   <data name="E0144" xml:space="preserve">
-        <value>找不到指定的 {0} 预配配置文件“{1}”
-</value>
+        <value>找不到指定的 {0} 预配配置文件 ‘{1}’</value>
     </data>
   <data name="E0145" xml:space="preserve">
-        <value>没有与指定的预配配置文件“{1}”匹配的 {0} 签名标识。
-</value>
+        <value>没有与指定的预配配置文件 '{1}' 匹配的 {0} 签名标识。</value>
     </data>
   <data name="E0146" xml:space="preserve">
-        <value>捆绑包标识符“{0}”与所选签名标识“{0}”的任何已安装的预配配置文件都不匹配。
-</value>
+        <value>捆绑包标识符“{0}”与所选签名标识“{0}”的任何已安装预配配置文件都不匹配。</value>
     </data>
   <data name="E0147" xml:space="preserve">
-        <value>捆绑包标识符“{0}”与所选签名标识“{0}”的任何已安装的预配配置文件都不匹配。
-</value>
+        <value>捆绑包标识符“{0}”与所选签名标识“{0}”的任何已安装预配配置文件都不匹配。</value>
     </data>
   <data name="E0148" xml:space="preserve">
-        <value>捆绑包标识符“{0}”与任何已安装的预配配置文件都不匹配。
-</value>
+        <value>捆绑包标识符“{0}”与任何已安装预配配置文件都不匹配。</value>
     </data>
   <data name="M0149" xml:space="preserve">
-        <value>  在 {1} 中找到 {0}
-</value>
+        <value>  {0} 发现位置: {1}</value>
         <comment>A file was found at a location.
 {0} - The '%(LogicalName)' of the file, or a relative path.
 {1} - The location the file was found.</comment>
     </data>
   <data name="M0149b" xml:space="preserve">
-        <value>Discarded '{0}' with logical name '{1}' because the logical name does not match '{2}'</value>
+        <value>已放弃逻辑名称为“{1}”的“{0}”，因为逻辑名称与“{2}”不匹配</value>
         <comment>{0} - A path to a file.</comment>
     </data>
   <data name="E0150" xml:space="preserve">
-        <value>  AssemblyPath 不能为 null 或空
-</value>
+        <value>  AssemblyPath 不能为 null 或空</value>
     </data>
   <data name="M0151" xml:space="preserve">
-        <value>生成的捆绑包名称: {0}
-</value>
+        <value>生成的捆绑包名称: {0}</value>
     </data>
   <data name="E0152" xml:space="preserve">
-        <value>未指定任何属性。
-</value>
+        <value>未指定任何属性。</value>
     </data>
   <data name="E0153" xml:space="preserve">
-        <value>“{0}”中的字典不包含该密钥: {1}
-</value>
+        <value>‘{0}’ 中的字典不包含该密钥: {1}</value>
     </data>
   <data name="E0154" xml:space="preserve">
-        <value>无法分析数组索引: {0}
-</value>
+        <value>无法分析数组索引: {0}</value>
     </data>
   <data name="E0155" xml:space="preserve">
-        <value>数组索引超出项“{0}”的范围
-</value>
+        <value>数组索引超出项 ‘{0}’ 的范围</value>
     </data>
   <data name="E0156" xml:space="preserve">
-        <value>{0} 值不支持子属性。
-</value>
+        <value>{0} 值不支持子属性。</value>
         <comment>The type of value in a '.plist' file (see: https://en.wikipedia.org/wiki/Property_list), such as a number or string cannot contain child values.
 {0} - The value type, such as 'NSString'.</comment>
     </data>
   <data name="E0157" xml:space="preserve">
-        <value>不支持获取 {0} 值。
-</value>
+        <value>不支持获取 {0} 值。</value>
     </data>
   <data name="E0158" xml:space="preserve">
-        <value>文件“{0}”不存在。
-</value>
+        <value>文件“{0}”不存在。</value>
     </data>
   <data name="E0159" xml:space="preserve">
-        <value>文件“{0}”与“{1}”冲突。
-</value>
+        <value>文件 ‘{0}’ 与 ‘{1}’冲突。</value>
     </data>
   <data name="E0160" xml:space="preserve">
-        <value>Watch 应用/扩展需要 Xcode 6.2 或更高版本。当前的 Xcode 版本为 {0}
-</value>
+        <value>手表应用/扩展需要 Xcode 6.2 或更高版本。当前 Xcode 版本为 {0}</value>
     </data>
   <data name="E0161" xml:space="preserve">
-        <value>项必须具有计算出的逻辑名称。
-</value>
+        <value>项必须具有计算出的逻辑名称。</value>
     </data>
   <data name="M0162" xml:space="preserve">
-        <value>已跳过重复条目: {0}
-</value>
+        <value>已跳过重复条目: {0}</value>
     </data>
   <data name="M0163" xml:space="preserve">
-        <value>文件不存在，将创建: {0}
-</value>
+        <value>文件不存在，将创建: {0}</value>
     </data>
   <data name="M0164" xml:space="preserve">
-        <value>正在创建目录“{0}”
-</value>
+        <value>正在创建目录 ‘{0}’</value>
     </data>
   <data name="M0165" xml:space="preserve">
-        <value>正在将文件从“{0}”复制到“{1}”
-</value>
+        <value>正在将文件从 ‘{0}’ 复制到 ‘{1}’</value>
     </data>
   <data name="E0166" xml:space="preserve">
-        <value>必须指定 DestinationFolder 或 DestinationFiles，但不能同时指定这两者。
-</value>
+        <value>必须指定 DestinationFolder 或 DestinationFiles，但不能同时指定这两者。</value>
     </data>
   <data name="E0167" xml:space="preserve">
-        <value>DestinationFiles 数目必须与 SourceFiles 数目匹配。
-</value>
+        <value>DestinationFiles 数目必须与 SourceFiles 数目匹配。</value>
     </data>
   <data name="M0168" xml:space="preserve">
-        <value>  正在跳过框架程序集: {0}
-</value>
+        <value>  正在跳过框架程序集: {0}</value>
+    </data>
+  <data name="M0169" xml:space="preserve">
+        <value>已将路径从 "{0}" 调整为 "{1}"
+        </value>
     </data>
   <data name="E0169" xml:space="preserve">
-        <value>未知的目标框架标识符: {0}。
-        </value>
+        <value>目标框架标识符未知: {0}。</value>
     </data>
   <data name="E0170" xml:space="preserve">
-        <value>在 {1} 中找不到 {0}。
-        </value>
+        <value>在 {1} 中找不到 {0}。</value>
+    </data>
+  <data name="M0170" xml:space="preserve">
+        <value>模拟器不支持 arm64。</value>
+        <comment>Shown when a simulator only supports architectures that are no longer supported by the iOS or tvOS workloads.</comment>
     </data>
   <data name="E0171" xml:space="preserve">
-        <value>未安装 {0} SDK。
-        </value>
+        <value>未安装 {0} SDK。</value>
     </data>
   <data name="E0172" xml:space="preserve">
-        <value>未安装 {0} SDK 版本“{1}”，找不到更新的版本。
-        </value>
+        <value>未安装 {0} SDK 版本 ‘{1}’，找不到更新的版本。</value>
     </data>
   <data name="E0173" xml:space="preserve">
-        <value>未安装 {0} SDK 版本“{1}”。请改用更新的版本“{2}”。
-        </value>
+        <value>未安装 {0} SDK 版本‘{1}’。请改用更新的版本 ‘{2}’。</value>
     </data>
   <data name="E0174" xml:space="preserve">
-        <value>xcframework“{0}”的格式不正确或未知，无法处理。</value>
+        <value>由于意外错误，无法解析 {1} 中的 xcframework {0}: {2}</value>
+    </data>
+  <data name="E0174a" xml:space="preserve">
+        <value>xcframework {0} 的格式不正确或未知，且无法处理: 在 xcframework 的 Info.plist 中，"CFBundlePackageType" 的值应为 "XFWK"，但它为 "{1}"。</value>
+    </data>
+  <data name="E0174b" xml:space="preserve">
+        <value>xcframework {0} 的格式不正确或未知，且无法处理: 在 xcframework 的 Info.plist 中没有 "AvailableLibraries" 条目。</value>
+    </data>
+  <data name="E0174c" xml:space="preserve">
+        <value>xcframework {0} 的格式不正确或未知，且无法处理: 在 xcframework 的 Info.plist 中应有一些 "AvailableLibraries" 条目，但发现了 0 个条目。</value>
     </data>
   <data name="E0175" xml:space="preserve">
-        <value>在“{0}”中找不到匹配的框架。SupportedPlatform: “{0}”，SupportedPlatformVariant: “{1}”，SupportedArchitectures: “{2}”。</value>
+        <value>在“{0}”中找不到匹配的框架。SupportedPlatform:“{1}”，SupportedPlatformVariant:“{2}”，SupportedArchitectures:“{3}”。</value>
         <comment>
             Do not translate: 'SupportedPlatform', 'SupportedPlatformVariant', 'SupportedArchitectures' (they're keys inside a file with key/value pairs))
         </comment>
     </data>
   <data name="W0176" xml:space="preserve">
-        <value>“{0}”和“{1}”选项冲突。将忽略“{1}”。
-        </value>
+        <value>‘{0}’ 和 ‘{1}’ 选项冲突。将忽略 ‘{1}’。</value>
     </data>
   <data name="E0177" xml:space="preserve">
         <value>无法获取 ISshCommands 实例。请检查是否已建立到 Mac 的有效连接。</value>
@@ -725,279 +574,224 @@
             NativeResource: do not translate (this is the name of an item in the project file).
         </comment>
     </data>
+  <data name="E0191" xml:space="preserve">
+        <value>适用于 {0} 的此版本的 .NET ({1}) 需要 Xcode {2}。当前的 Xcode 版本是 {3}。请安装 Xcode {2}，或使用适用于 {0} 的其他版本的 .NET。有关更多信息，请访问 https://aka.ms/xcode-requirement。</value>
+        <comments>
+            0: platform (iOS, tvOS, macOS or Mac Catalyst)
+            1: version
+            2: version
+            3: version
+        </comments>
+    </data>
+  <data name="E0192" xml:space="preserve">
+        <value>PrepareAssemblies 任务失败，没有报告特定错误。有关更多详细信息，请提高详细程度重新生成。</value>
+    </data>
   <data name="E7001" xml:space="preserve">
-        <value>无法解析 WiFi 调试程序设置的主机 IP。
-</value>
+        <value>无法解析 WiFi 调试程序设置的主机 IP。</value>
     </data>
   <data name="E7002" xml:space="preserve">
-        <value>此计算机没有任何网络适配器。在通过 WiFi 对设备进行调试或分析时需要此适配器。
-</value>
+        <value>此计算机没有任何网络适配器。在通过 WiFi 对设备进行调试或分析时需要此适配器。</value>
     </data>
   <data name="E7003" xml:space="preserve">
-        <value>应用扩展“{0}”不包含 Info.plist。
-</value>
+        <value>应用扩展 ‘{0}’ 不包含 Info.plist。</value>
     </data>
   <data name="E7004" xml:space="preserve">
-        <value>应用扩展“{0}”未指定 CFBundleIdentifier。
-</value>
+        <value>应用扩展 ‘{0}’ 未指定 CFBundleIdentifier。</value>
     </data>
   <data name="E7005" xml:space="preserve">
-        <value>应用扩展“{0}”未指定 CFBundleExecutable。
-</value>
+        <value>应用扩展 ‘{0}’ 未指定 CFBundleExecutable。</value>
     </data>
   <data name="E7006" xml:space="preserve">
-        <value>应用扩展“{0}”的 CFBundleIdentifier ({1})无效，它不以主应用捆绑包的 CFBundleIdentifier ({2})开头。
-</value>
+        <value>应用扩展 ‘{0}’ 的 CFBundleIdentifier ({1})无效，它不以主应用捆绑包的 CFBundleIdentifier ({2})开头。</value>
     </data>
   <data name="E7007" xml:space="preserve">
-        <value>应用扩展“{0}”有一个以非法后缀 ".key" 结尾的 CFBundleIdentifier ({1})。
-</value>
+        <value>应用扩展 ‘{0}’ 有一个以非法后缀 ".key" 结尾的 CFBundleIdentifier ({1})。</value>
     </data>
   <data name="E7008" xml:space="preserve">
-        <value>应用扩展“{0}”未指定 CFBundleShortVersionString。
-</value>
+        <value>应用扩展 ‘{0}’ 未指定 CFBundleShortVersionString。</value>
     </data>
   <data name="E7009" xml:space="preserve">
-        <value>应用扩展“{0}”包含无效的 Info.plist: 它不包含 NSExtension 字典。
-</value>
+        <value>应用扩展 ‘{0}’ 包含无效的 Info.plist: 它不包含 NSExtension 字典。</value>
     </data>
   <data name="E7010" xml:space="preserve">
-        <value>应用扩展“{0}”包含无效的 Info.plist: NSExtension 字典不包含 NSExtensionPointIdentifier 值。
-</value>
+        <value>应用扩展 ‘{0}’ 包含无效的 Info.plist: NSExtension 字典不包含 NSExtensionPointIdentifier 值。</value>
     </data>
   <!-- E7011: not used anymore -->
   <!-- E7012: not used anymore -->
   <!-- E7013: not used anymore -->
   <data name="E7014" xml:space="preserve">
-        <value>Watch 应用“{0}”不包含 Info.plist。
-</value>
+        <value>手表应用 ‘{0}’ 不包含 Info.plist。</value>
     </data>
   <data name="E7015" xml:space="preserve">
-        <value>Watch 应用“{0}”未指定 CFBundleIdentifier。
-</value>
+        <value>手表应用 ‘{0}’ 未指定 CFBundleIdentifier。</value>
     </data>
   <data name="E7016" xml:space="preserve">
-        <value>Watch 应用“{0}”具有无效的 CFBundleIdentifier ({1})，它不以主应用捆绑包的 CFBundleIdentifier ({2})开头。
-</value>
+        <value>手表应用 ‘{0}’ 具有无效的 CFBundleIdentifier ({1})，它不以主应用捆绑包的 CFBundleIdentifier ({2})开头。</value>
     </data>
   <data name="E7017" xml:space="preserve">
-        <value>Watch 应用“{0}”没有有效的 UIDeviceFamily 值。期望查找 "Watch (4)"，但找到“{1} ({2})”。
-</value>
+        <value>手表应用 ‘{0}’ 没有有效的 UIDeviceFamily 值。预期为“手表(4)”，但找到 ‘{1} ({2})’。</value>
     </data>
   <data name="E7018" xml:space="preserve">
-        <value>Watch 应用 "{name}" 未指定 CFBundleExecutable
-</value>
+        <value>手表应用 ‘{name}’ 未指定 CFBundleExecutable</value>
     </data>
   <data name="E7019" xml:space="preserve">
-        <value>Watch 应用“{0}”具有无效的 WKCompanionAppBundleIdentifier 值 ("{1}")，它与主应用捆绑包的 CFBundleIdentifier  ("{2}") 不匹配。
-</value>
+        <value>手表应用 ‘{0}’ 具有无效的 WKCompanionAppBundleIdentifier 值(‘{1}’)，它与主应用捆绑包的 CFBundleIdentifier (‘{2}’)不匹配。</value>
     </data>
   <data name="E7020" xml:space="preserve">
-        <value>Watch 应用“{0}”具有无效的 Info.plist: WKWatchKitApp 密钥必须存在，并且值为 "true"。
-</value>
+        <value>手表应用 ‘{0}’ 具有无效的 Info.plist: WKWatchKitApp 键必须存在，并且值为 ‘true’。</value>
     </data>
   <data name="E7021" xml:space="preserve">
-        <value>Watch 应用“{0}”具有无效的 Info.plist: 不得包含 LSRequiresIPhoneOS 密钥。
-</value>
+        <value>手表应用 ‘{0}’ 具有无效的 Info.plist: 不得显示 LSRequiresIPhoneOS 键。</value>
     </data>
   <data name="E7022" xml:space="preserve">
-        <value>Watch 应用“{0}”不包含任何 Watch 扩展。
-</value>
+        <value>手表应用 ‘{0}’ 不包含任何 Watch 扩展。</value>
     </data>
   <data name="E7022_A" xml:space="preserve">
-        <value>Watch 应用“{0}”不包含 Watch 扩展。
-</value>
+        <value>手表应用 ‘{0}’ 不包含 Watch 扩展。</value>
         <comment>The watchOS Application does not contain a watchOS extension, see: https://developer.apple.com/documentation/watchkit
 {0} - The app bundle name, such as 'YourWatchOSApp.app'</comment>
     </data>
   <data name="E7023" xml:space="preserve">
-        <value>Watch 应用“{0}”不包含 Info.plist。
-</value>
+        <value>Watch 扩展 ‘{0}’ 不包含 Info.plist。</value>
     </data>
   <data name="E7024" xml:space="preserve">
-        <value>Watch 应用“{0}”未指定任何 CFBundleIdentifier。
-</value>
+        <value>手表应用 ‘{0}’ 未指定任何 CFBundleIdentifier。</value>
     </data>
   <data name="E7025" xml:space="preserve">
-        <value>Watch 应用“{0}”未指定任何 CFBundleExecutable。
-</value>
+        <value>Watch 扩展 ‘{0}’ 未指定 CFBundleExecutable。</value>
     </data>
   <data name="E7026" xml:space="preserve">
-        <value>Watch 应用“{0}”具有无效的 CFBundleIdentifier ({1})，它不以主应用捆绑包的 CFBundleIdentifier ({2})开头。
-</value>
+        <value>Watch 扩展 ‘{0}’ 具有无效的 CFBundleIdentifier ({1})，它不以主应用捆绑包的 CFBundleIdentifier ({2})开头。</value>
     </data>
   <data name="E7027" xml:space="preserve">
-        <value>Watch 应用“{0}”具有以非法后缀 "key" 结尾的 CFBundleIdentifier ({1})。
-</value>
+        <value>手表应用 ‘{0}’ 具有以非法后缀 "key" 结尾的 CFBundleIdentifier ({1})。</value>
     </data>
   <data name="E7028" xml:space="preserve">
-        <value>Watch 应用“{0}”具有无效的 Info.plist: 它不包含 NSExtension 字典。
-</value>
+        <value>手表应用 ‘{0}’ 具有无效的 Info.plist: 它不包含 NSExtension 字典。</value>
     </data>
   <data name="E7029" xml:space="preserve">
-        <value>Watch 应用“{0}”具有无效的 Info.plist: NSExtensionPointIdentifier 必须为 "com.apple.watchkit"。
-</value>
+        <value>手表应用 ‘{0}’ 具有无效的 Info.plist: NSExtensionPointIdentifier 必须为 "com.apple.watchkit"。</value>
     </data>
   <data name="E7029_A" xml:space="preserve">
-        <value>Watch 应用“{0}”具有无效的 Info.plist: NSExtension 字典必须包含 NSExtensionPointIdentifier。
-</value>
+        <value>手表应用 ‘{0}’ 具有无效的 Info.plist: NSExtension 字典必须包含 NSExtensionPointIdentifier。</value>
     </data>
   <data name="E7030" xml:space="preserve">
-        <value>Watch 应用“{0}”具有无效的 Info.plist: NSExtension 字典必须包含 NSExtensionAttributes。
-</value>
+        <value>手表应用 ‘{0}’ 具有无效的 Info.plist: NSExtension 字典必须包含 NSExtensionAttributes。</value>
     </data>
   <data name="E7031" xml:space="preserve">
-        <value>Watch 应用“{0}”具有无效的 WKAppBundleIdentifier 值(“{1}”)，它与父 Watch 应用捆绑包的 CFBundleIdentifier  (“{2}”)不匹配。
-</value>
+        <value>Watch 扩展 ‘{0}’ 具有无效的 WKAppBundleIdentifier 值(‘{1}’)，它与父级手表应用捆绑包的 CFBundleIdentifier (‘{2}’)不匹配。</value>
     </data>
   <data name="E7031_A" xml:space="preserve">
-        <value>Watch 应用“{0}”具有无效的 Info.plist: NSExtensionAttributes 字典必须包含 WKAppBundleIdentifier。
-</value>
+        <value>手表应用 ‘{0}’ 具有无效的 Info.plist: NSExtensionAttributes 字典必须包含 WKAppBundleIdentifier。</value>
     </data>
   <data name="E7032" xml:space="preserve">
-        <value>WatchKit 扩展“{0}”具有无效的 Info.plist: UIRequiredDeviceCapabilities 字典不应包含 "watch-companion" 功能。
-</value>
+        <value>WatchKit 扩展 ‘{0}’ 具有无效的 Info.plist: UIRequiredDeviceCapabilities 字典不应包含 ‘watch-companion’ 功能。</value>
     </data>
   <data name="E7032_A" xml:space="preserve">
-        <value>WatchKit 扩展“{0}”具有无效的 Info.plist: UIRequiredDeviceCapabilities 数组不应包含 "watch-companion" 功能。
-</value>
+        <value>WatchKit 扩展‘{0}’具有无效的 Info.plist: UIRequiredDeviceCapabilities 数组不应包含 "watch-companion" 功能。</value>
     </data>
   <data name="E7033" xml:space="preserve">
-        <value>Watch 应用“{0}”不包含 Info.plist。
-</value>
+        <value>手表应用 ‘{0}’ 不包含 Info.plist。</value>
     </data>
   <data name="E7034" xml:space="preserve">
-        <value>Watch 应用“{0}”未指定 CFBundleIdentifier。
-</value>
+        <value>手表应用 ‘{0}’ 未指定 CFBundleIdentifier。</value>
     </data>
   <data name="E7035" xml:space="preserve">
-        <value>Watch 应用“{0}”没有有效的 UIDeviceFamily 值。期望查找“{1}”，但找到“{2} ({3})”。
-</value>
+        <value>手表应用 ‘{0}’ 没有有效的 UIDeviceFamily 值。应为 ‘{1}’，但找到‘{2} ({3})’。</value>
     </data>
   <data name="E7036" xml:space="preserve">
-        <value>Watch 应用“{0}”未指定任何 CFBundleExecutable。
-</value>
+        <value>手表应用 ‘{0}’ 未指定 CFBundleExecutable。</value>
     </data>
   <data name="E7037" xml:space="preserve">
-        <value>WatchKit 扩展“{0}”具有无效的 WKAppBundleIdentifier 值(“{1}”)，它与 Watch 应用的 CFBundleIdentifier (“{2}”)不匹配。
-</value>
+        <value>WatchKit 扩展 ‘{0}’ 具有无效的 WKAppBundleIdentifier 值(‘{1}’)，它与手表应用的 CFBundleIdentifier (‘{2}’)不匹配。</value>
     </data>
   <data name="E7038" xml:space="preserve">
-        <value>Watch 应用“{0}”具有无效的 WKCompanionAppBundleIdentifier 值 ("{1}")，它与主应用捆绑包的 CFBundleIdentifier  ("{2}") 不匹配。
-</value>
+        <value>手表应用 ‘{0}’ 具有无效的 WKCompanionAppBundleIdentifier 值(‘{1}’)，它与主应用捆绑包的 CFBundleIdentifier (‘{2}’)不匹配。</value>
     </data>
   <data name="E7038_A" xml:space="preserve">
-        <value>Watch 应用“{0}”具有无效的 Info.plist: WKCompanionAppBundleIdentifier 必须存在，并且必须与主应用捆绑包的 CFBundleIdentifier 匹配。
-</value>
+        <value>手表应用 ‘{0}’ 具有无效的 Info.plist: WKCompanionAppBundleIdentifier 必须存在，并且必须与主应用捆绑包的 CFBundleIdentifier 匹配。</value>
     </data>
   <data name="E7039" xml:space="preserve">
-        <value>Watch 应用“{0}”具有无效的 Info.plist: 不得包含 LSRequiresIPhoneOS 密钥。
-</value>
+        <value>手表应用 ‘{0}’ 具有无效的 Info.plist: 不得显示 LSRequiresIPhoneOS 键。</value>
     </data>
   <data name="E7040" xml:space="preserve">
-        <value>应用捆绑包 {0} 不包含 Info.plist。
-</value>
+        <value>应用捆绑包 {0} 不包含 Info.plist。</value>
     </data>
   <data name="E7041" xml:space="preserve">
-        <value>{0} 未指定任何 CFBundleIdentifier。
-</value>
+        <value>{0} 未指定 CFBundleIdentifier。</value>
     </data>
   <data name="E7042" xml:space="preserve">
-        <value>{0} 未指定任何 CFBundleExecutable。
-</value>
+        <value>{0} 未指定 CFBundleExecutable。</value>
     </data>
   <data name="E7043" xml:space="preserve">
-        <value>{0} 未指定任何 CFBundleSupportedPlatforms。
-</value>
+        <value>{0} 未指定 CFBundleSupportedPlatforms。</value>
     </data>
   <data name="E7044" xml:space="preserve">
-        <value>{0} 未指定任何 UIDeviceFamily。
-</value>
+        <value>{0} 未指定 UIDeviceFamily。</value>
     </data>
   <data name="E7044_A" xml:space="preserve">
-        <value>{0} 无效: UIDeviceFamily 密钥必须包含“{1}”的值。
-</value>
+        <value>{0} 无效: UIDeviceFamily 键必须包含 ‘{1}’ 的值。</value>
     </data>
   <data name="E7045" xml:space="preserve">
-        <value>无法识别的类型: {Type}
-</value>
+        <value>无法识别的类型: {Type}</value>
     </data>
   <data name="E7046" xml:space="preserve">
-        <value>添加: 未正确指定的条目“{0}”
-</value>
+        <value>添加: 未正确指定条目 “{0}”</value>
     </data>
   <data name="E7047" xml:space="preserve">
-        <value>添加: 包含无效数组索引的条目“{0}”
-</value>
+        <value>添加: 条目 “{0}” 包含无效数组索引</value>
     </data>
   <data name="E7048" xml:space="preserve">
-        <value>添加: 已存在的条目“{0}”
-</value>
+        <value>添加: 条目 ‘{0}’ 已存在</value>
     </data>
   <data name="E7049" xml:space="preserve">
-        <value>添加: 无法向父项添加条目“{0}”
-</value>
+        <value>添加: 无法向父级添加条目 ‘{0}’</value>
     </data>
   <data name="E7050" xml:space="preserve">
-        <value>删除: 无法从父项中删除条目“{0}”
-</value>
+        <value>删除: 无法从父项中删除条目 “{0}”</value>
     </data>
   <data name="E7051" xml:space="preserve">
-        <value>删除: 包含无效数组索引的条目“{0}”
-</value>
+        <value>删除: 条目 “{0}” 包含无效的数组索引</value>
     </data>
   <data name="E7052" xml:space="preserve">
-        <value>删除: 不存在条目“{0}”
-</value>
+        <value>删除: 条目 “{0}” 不存在</value>
     </data>
   <data name="E7053" xml:space="preserve">
-        <value>导入: 未正确指定的条目“{0}”
-</value>
+        <value>导入: 未正确指定条目 “{0}”</value>
     </data>
   <data name="E7054" xml:space="preserve">
-        <value>导入: 包含无效数组索引的条目“{0}”
-</value>
+        <value>导入: 条目 “{0}” 包含无效的数组索引</value>
     </data>
   <data name="E7055" xml:space="preserve">
-        <value>导入: 读取文件时出错: {0}
-</value>
+        <value>导入: 读取文件时出错: {0}</value>
     </data>
   <data name="E7056" xml:space="preserve">
-        <value>导入: 无法向父项添加条目“{0}”
-</value>
+        <value>导入: 无法向父项添加条目 “{0}”</value>
     </data>
   <data name="E7057" xml:space="preserve">
-        <value>合并: 无法将数组条目添加到字典
-</value>
+        <value>合并: 无法将数组条目添加到字典</value>
         <comment>Array entries in a '.plist' file (see: https://en.wikipedia.org/wiki/Property_list), cannot be added to a dictionary.</comment>
     </data>
   <data name="E7058" xml:space="preserve">
-        <value>合并: 指定的条目必须是容器
-</value>
+        <value>合并: 指定的条目必须是容器</value>
     </data>
   <data name="E7059" xml:space="preserve">
-        <value>合并: 包含无效数组索引的条目“{0}”
-</value>
+        <value>合并: 条目 “{0}” 包含无效的数组索引</value>
     </data>
   <data name="E7060" xml:space="preserve">
-        <value>合并: 不存在条目“{0}”
-</value>
+        <value>合并: 条目 “{0}” 不存在</value>
     </data>
   <data name="E7061" xml:space="preserve">
-        <value>合并: 读取文件时出错: {0}
-</value>
+        <value>合并: 读取文件时出错: {0}</value>
     </data>
   <data name="E7062" xml:space="preserve">
-        <value>设置: 未正确指定的条目“{0}”
-</value>
+        <value>设置: 未正确指定的条目 “{0}”</value>
     </data>
   <data name="E7063" xml:space="preserve">
-        <value>设置: 包含无效数组索引的条目“{0}”
-</value>
+        <value>设置: 条目 “{0}” 包含无效数组索引</value>
     </data>
   <data name="E7064" xml:space="preserve">
-        <value>设置: 不存在条目“{0}”
-</value>
+        <value>设置: 条目 ‘{0}’ 不存在</value>
     </data>
   <!-- E7068: not in use anymore -->
   <!-- legacy only error -->
@@ -1234,46 +1028,53 @@
         </comment>
     </data>
   <data name="E7119" xml:space="preserve">
-        <value>Task execution was cancelled.</value>
+        <value>已取消任务执行。</value>
         <comment></comment>
     </data>
   <data name="E7120" xml:space="preserve">
-        <value>Unable to compute the remote generator properties. Please file an issue at https://github.com/dotnet/macios/issues/new and attach the following file: {0}</value>
+        <value>无法计算远程生成器属性。请在 https://github.com/dotnet/macios/issues/new 提交问题并附加以下文件: {0}</value>
         <comment>
             {0}: the path to a file
         </comment>
     </data>
   <data name="W7121" xml:space="preserve">
-        <value>Unable to parse the value '{0}' for the property 'MaxDegreeOfParallelism'. Falling back to the default value (number of processors / 2).</value>
+        <value>Unable to parse the value '{0}' for the property '{1}'. Falling back to the default value (number of processors / 2).</value>
         <comment>
             {0}: a developer-supplied property value.
-            MaxDegreeOfParallelism: name of the property (do not translate)
+            {1}: name of the property (do not translate)
+        </comment>
+    </data>
+  <data name="W7122" xml:space="preserve">
+        <value>The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2).</value>
+        <comment>
+            {0}: a developer-supplied property value.
+            {1}: name of the property (do not translate)
         </comment>
     </data>
   <data name="E7122" xml:space="preserve">
-        <value>A path exceeding max path was detected. Enabling long paths in Windows may help. For more information see https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation.</value>
+        <value>检测路径超过最大路径长度。在 Windows 中启用长路径可能会有所帮助。有关详细信息，请参阅 https://learn.microsoft.com/zh-cn/windows/win32/fileio/maximum-file-path-limitation。</value>
     </data>
   <data name="E7123" xml:space="preserve">
-        <value>The app bundle '{0}' contains a subdirectory named 'Resources'. This is not allowed on this platform. Typically resource files should be in the root directory of the app bundle (or a custom subdirectory, but named anything other than 'Resources').</value>
+        <value>应用捆绑包“{0}”包含名为 'Resources' 的子目录。此平台上不允许此设置。通常，资源文件应位于应用捆绑包的根目录中(或自定义子目录，但不能命名为 'Resources')。</value>
         <comment>0: a path</comment>
     </data>
   <data name="E7124" xml:space="preserve">
-        <value>Can't compute the architecture for the archive for the RuntimeIdentifier '{0}' (unknown value)</value>
+        <value>无法计算 RuntimeIdentifier“{0}”的存档的体系结构(未知值)</value>
         <comment>RuntimeIdentifier: don't translate (it's the name of a MSBuild property)</comment>
     </data>
   <data name="E7125" xml:space="preserve">
-        <value>Unable to parse the value '{0}' for the property '{1}.</value>
+        <value>无法分析属性“{1}”的值“{0}”。</value>
         <comment>
             {0}: user-provided value
             {1}: name of an MSBuild property
         </comment>
     </data>
   <data name="E7126" xml:space="preserve">
-        <value>The SupportedOSPlatformVersion value '{0}' in the project file is lower than the minimum value '{1}'.</value>
+        <value>项目文件中的 SupportedOSPlatformVersion 值“{0}”低于最小值“{1}”。</value>
         <comment>SupportedOSPlatformVersion: don't translate (it's the name of an MSBuild property)</comment>
     </data>
   <data name="E7127" xml:space="preserve">
-        <value>Can't find the AlternateAppIcon '{0}' among the image resources. There are {1} app icons in the image resources: {2}.</value>
+        <value>在映像资源中找不到 AlternateAppIcon“{0}”。映像资源 {2} 中存在 {1} 个应用图标。</value>
         <comment>
             * AlternateAppIcon: don't translate (it's the name of an MSBuild property)
             * {1}: count of image resources
@@ -1281,21 +1082,21 @@
         </comment>
     </data>
   <data name="E7128" xml:space="preserve">
-        <value>The image resource '{0}' is specified as both 'AppIcon' and 'AlternateAppIcon'.</value>
+        <value>映像资源“{0}”同时指定为 ‘AppIcon” 和 ‘AlternateAppIcon’。</value>
         <comment>
             * AppIcon: don't translate (it's the name of an MSBuild property)
             * AlternateAppIcon: don't translate (it's the name of an MSBuild property)
         </comment>
     </data>
   <data name="E7129" xml:space="preserve">
-        <value>Can't specify both 'XSAppIconAssets' in the Info.plist and 'AppIcon' in the project file. Please select one or the other.</value>
+        <value>无法同时指定 Info.plist 中的 'XSAppIconAssets' 和项目文件中的 'AppIcon'。请选择两者之一。</value>
         <comment>
             * XSAppIconAssets: don't translate (it's the name of an MSBuild property)
             * AppIcon: don't translate (it's the name of an MSBuild property)
         </comment>
     </data>
   <data name="E7130" xml:space="preserve">
-        <value>Can't find the AppIcon '{0}' among the image resources. There are {1} app icons in the image resources: {2}.</value>
+        <value>在映像资源中找不到 AppIcon“{0}”。映像资源 {2} 中存在 {1} 个应用图标。</value>
         <comment>
             * AppIcon: don't translate (it's the name of an MSBuild property)
             * {1}: count of image resources
@@ -1303,124 +1104,402 @@
         </comment>
     </data>
   <data name="E7131" xml:space="preserve">
-        <value>The source '{0}' does not exist.</value>
+        <value>源“{0}”不存在。</value>
         <comment>{0}: path to a file or a directory</comment>
     </data>
   <data name="E7132" xml:space="preserve">
-        <value>Unable to parse the 'AdditionalArguments' value: {0}</value>
+        <value>无法分析 'AdditionalArguments' 值: {0}</value>
         <comment>
             AdditionalArguments: don't translate (it's the name of an MSBuild property)
             {0}: additional arguments passed to the task
         </comment>
     </data>
   <data name="E7133" xml:space="preserve">
-        <value>The item '{0}' does not have a '{1}' value set.</value>
+        <value>项“{0}”未设置“{1}”值。</value>
         <comment>
             {0}: a path to a file
             {1}: the name of a MSBuild metadata
         </comment>
     </data>
   <data name="XcodeBuild_CreateNativeRef" xml:space="preserve">
-        <value>Adding reference to Xcode project output: '{0}'. The '%(CreateNativeReference)' metadata can be set to 'false' to opt out of this behavior.</value>
+        <value>正在添加对 Xcode 项目输出的引用:“{0}”。可以将 '%(CreateNativeReference)' 元数据设置为 'false' 以选择退出此行为。</value>
         <comment>
             The following are literal names and should not be translated: Xcode, '%(CreateNativeReference)', metadata, 'false'
             {0}: The path to the XCFramework output that will be referenced
         </comment>
     </data>
   <data name="XcodeBuild_InvalidItem" xml:space="preserve">
-        <value>The Xcode project item: '{0}' could not be found. Please update the 'Include' value to a path containing a valid '.xcodeproj' file.</value>
+        <value>找不到 Xcode 项目项“{0}”。请将 'Include' 值更新为包含有效 '.xcodeproj’ 文件的路径。</value>
         <comment>
             The following are literal names and should not be translated: Xcode, 'Include', '.xcodeproj'
             {0}: An invalid path to an Xcode project file
         </comment>
     </data>
   <data name="E7134" xml:space="preserve">
-        <value>Failed to optimize the image {0}, pngcrush exited with code {1}.</value>
+        <value>无法优化映像 {0}，pngcrush 已退出，代码为 {1}。</value>
         <comment>
             {0}: the path to an image
             {1}: the exit code of a process
         </comment>
     </data>
   <data name="E7135" xml:space="preserve">
-        <value>Unknown resource type: {1}.</value>
+        <value>未知资源类型: {1}。</value>
     </data>
   <data name="E7136" xml:space="preserve">
-        <value>Unknown resource type: {1}.</value>
+        <value>未知资源类型: {1}。</value>
     </data>
   <data name="E7137" xml:space="preserve">
-        <value>The app requests the entitlement '{0}' with the value '{1}', but the provisioning profile '{2}' grants it for the value '{3}'.</value>
+        <value>应用请求值为“{1}”的权利“{0}”，但预配配置文件“{2}”向其授权的值为“{3}”。</value>
         <comment>
             This may be either a warning or an error, depending on build configuration.
         </comment>
     </data>
   <data name="E7138" xml:space="preserve">
-        <value>Invalid value '{0}' for the 'ValidateEntitlements' property. Valid values are: 'disable', 'warn' or 'error'.</value>
+        <value>'ValidateEntitlements' 属性的值“{0}”无效。有效值为: 'disable'、'warn' 或 'error'。</value>
         <comment>
             The following are literal names and should not be translated: ValidateEntitlements, disable, warn, error
         </comment>
     </data>
   <data name="E7139" xml:space="preserve">
-        <value>The app requests the entitlement '{0}', but no provisioning profile has been specified. Please specify the name of the provisioning profile to use with the 'CodesignProvision' property in the project file.</value>
+        <value>应用请求权利“{0}”，但尚未指定预配配置文件。请指定要与项目文件中的 'CodesignProvision' 属性一起使用的预配配置文件的名称。</value>
         <comment>
             This may be either a warning or an error, depending on build configuration.
             The following are literal names and should not be translated: CodesignProvision
         </comment>
     </data>
   <data name="E7140" xml:space="preserve">
-        <value>The app requests the entitlement '{0}', but the provisioning profile '{1}' does not contain this entitlement.</value>
+        <value>应用请求权利“{0}”，但预配配置文件“{1}”不包含此权利。</value>
         <comment>
             This may be either a warning or an error, depending on build configuration.
         </comment>
     </data>
-  <data name="E7141" xml:space="preserve">
-        <value>The library {0} is a static library, and static libraries are not supported with Hot Restart. Set 'SkipStaticLibraryValidation=true' in the project file to ignore this error.</value>
-        <comment>
-            The following are literal names and should not be translated: SkipStaticLibraryValidation, true
-            {0}: the path to a file
-        </comment>
-    </data>
   <data name="E7142" xml:space="preserve">
-        <value>Unknown value for 'SkipStaticLibraryValidation': {0}. Valid values are: 'true', 'false', 'warn'.</value>
+        <value>'SkipStaticLibraryValidation' 的未知值: {0}。有效值为: 'true'、'false'、'warn'。</value>
         <comment>
             The following are literal names and should not be translated: SkipStaticLibraryValidation
         </comment>
     </data>
-  <data name="E7143" xml:space="preserve">
-        <value>The file {0} is an object file, and object files are not supported with Hot Restart. Set 'SkipStaticLibraryValidation=true' in the project file to ignore this error.</value>
-        <comment>
-            The following are literal names and should not be translated: SkipStaticLibraryValidation, true
-            {0}: the path to a file
-        </comment>
-    </data>
   <data name="W7144" xml:space="preserve">
-        <value>Did not extract {0} because it would write outside the target directory.</value>
+        <value>未提取 {0}，因为它会在目标目录外部写入。</value>
     </data>
   <data name="E7145" xml:space="preserve">
-        <value>Can't process the native reference '{0}' on this platform because it is or contains a symlink.</value>
-    </data>
-  <data name="E7149" xml:space="preserve">
-        <value>Unable to calculate the assemblies report from '{0}'. Directory not found.</value>
-        <comment>{0}: path from where to calculate assemblies report</comment>
+        <value>无法处理此平台上的本机引用“{0}”，因为它是符号链接或包含符号链接。</value>
     </data>
   <data name="W7145" xml:space="preserve">
-        <value>Unable to retrieve information from '{0}'. The file may not be a valid PE file.</value>
+        <value>无法从“{0}”检索信息。该文件可能不是有效的 PE 文件。</value>
         <comment>{0}: path of the file that failed the VMID calculation</comment>
     </data>
-  <data name="E7150" xml:space="preserve">
-        <value>Unable to calculate assemblies report from '{0}'. An unexpected error occurred.</value>
-        <comment>{0}: path from where to calculate assemblies report</comment>
-    </data>
   <data name="E7146" xml:space="preserve">
-        <value>Unable to analyze file changes in '{0}'. Directory not found.</value>
+        <value>无法分析“{0}”中的文件更改。找不到目录。</value>
         <comment>{0}: path to use for file changes calculation</comment>
     </data>
   <data name="E7147" xml:space="preserve">
-        <value>Unable to analyze file changes in '{0}'. The report file '{1}' does not exist.</value>
+        <value>无法分析“{0}”中的文件更改。报表文件“{1}”不存在。</value>
         <comment>{0}: path to use for file changes calculation
     {1}: path of the assemblies report file</comment>
     </data>
   <data name="E7148" xml:space="preserve">
-        <value>Unable to analyze file changes in '{0}'. An unexpected error occurred.</value>
+        <value>无法分析“{0}”中的文件更改。发生意外错误。</value>
         <comment>{0}: path to use for file changes calculation</comment>
+    </data>
+  <data name="E7149" xml:space="preserve">
+        <value>无法从“{0}”计算程序集报表。找不到目录。</value>
+        <comment>{0}: path from where to calculate assemblies report</comment>
+    </data>
+  <data name="E7150" xml:space="preserve">
+        <value>无法从“{0}”计算程序集报表。发生意外错误。</value>
+        <comment>{0}: path from where to calculate assemblies report</comment>
+    </data>
+  <data name="E7151" xml:space="preserve">
+        <value>应用请求权利“{0}”，但当前平台({1})不允许使用此权利。它只允许在: {2}。</value>
+        <comment>
+            This may be either a warning or an error, depending on build configuration.
+        </comment>
+    </data>
+  <data name="E7152" xml:space="preserve">
+        <value>应用请求值为“{1}”的权利“{0}”，但预配配置文件“{2}”向其授权的值为“{3}”。</value>
+        <comment>
+            This may be either a warning or an error, depending on build configuration.
+        </comment>
+    </data>
+  <data name="E7152_InvalidMtouchHttpClientHandler" xml:space="preserve">
+        <value>'MtouchHttpClientHandler' 的值无效('{0}'，必须是 'NSUrlSessionHandler' 或 'CFNetworkHandler' (或者根本不设置))。</value>
+    </data>
+  <data name="E7153" xml:space="preserve">
+        <value>应用请求值为“{1}”类型为“{2}”的权利“{0}”，但此权利的类型必须为“{3}”。</value>
+        <comment>
+            This may be either a warning or an error, depending on build configuration.
+        </comment>
+    </data>
+  <data name="W7154" xml:space="preserve">
+        <value>已忽略从 "{2}" 导入的 {0} 项 "{1}"，因为当前项目中已有一个具有相同 LogicalName ("{3}") 的现有项</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of an item)
+            {2}: path to an assembly
+            {3}: value of the LogicalName metadata of the item
+        </comment>
+    </data>
+  <data name="W7155" xml:space="preserve">
+        <value>已忽略从 "{2}" 导入的 {0} 项 "{1}"，因为存在来自不同程序集 ({4}) 的具有相同 LogicalName ("{3}") 的另一个项</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+            {2}: path to an assembly
+            {3}: value of the LogicalName metadata.
+            {4}: comma-separated list of assemblies.
+        </comment>
+    </data>
+  <data name="W7156" xml:space="preserve">
+        <value>已忽略 {0} 项 "{1}"，因为存在另一个具有相同 LogicalName ('{2}') 的项</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+            {2}: value of the LogicalName metadata.
+        </comment>
+    </data>
+  <data name="E7157" xml:space="preserve">
+        <value>{0} 项 "{1}" 没有 "LogicalName" 元数据。</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+        </comment>
+    </data>
+  <data name="E7158" xml:space="preserve">
+        <value>{0} 项 ‘{1}’ 已被包含多次，但 ‘LogicalName’ 元数据不同: {2}，{3}。</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+            {2} and {3}: the different LogicalName metadata
+        </comment>
+    </data>
+  <data name="M7159" xml:space="preserve">
+        <value>跳过 {0} - {1} 为空。</value>
+        <comment>
+            {0}: the name of the MSBuild task that's being skipped (Copy, GetFullPaths, FilterStaticFrameworks, etc.).
+            {1}: the name of the property that is empty (SourceFiles, Items, FrameworkToPublish, etc.).
+        </comment>
+    </data>
+  <data name="W7160" xml:space="preserve">
+        <value>创建压缩绑定资源包，以避免在 Windows 上出现 MAX_PATH 问题。</value>
+    </data>
+  <data name="W7161" xml:space="preserve">
+        <value>未创建压缩绑定资源包，因为所有本机引用均已被压缩。</value>
+    </data>
+  <data name="E7162" xml:space="preserve">
+        <value>由于未知原因，无法远程执行此任务。生成日志可能包含详细信息。</value>
+    </data>
+  <data name="E7163" xml:space="preserve">
+        <value>由于未知原因，无法将此任务的输入复制到远程生成服务器。生成日志可能包含详细信息。</value>
+    </data>
+  <data name="E7164" xml:space="preserve">
+        <value>任务 "{0}" 正在尝试调用外部进程，但 Xcode 的路径尚未提供。请通过 https://github.com/dotnet/macios/issues/new/choose 提交问题。</value>
+    </data>
+  <data name="E7165" xml:space="preserve">
+        <value>DotNetRuntime 值无效:“{0}”</value>
+    </data>
+  <data name="E7166" xml:space="preserve">
+        <value>"NativeAOT" 的 RuntimeLibLinkMode 值意外:“{0}”</value>
+    </data>
+  <data name="E7169" xml:space="preserve">
+        <value>任务“{0}”要求设置属性“{1}”。请通过 https://github.com/dotnet/macios/issues/new/choose 提交问题。</value>
+    </data>
+  <data name="E7170" xml:space="preserve">
+        <value>RuntimeLibLinkMode 值无效:“{0}”</value>
+    </data>
+  <data name="W7171" xml:space="preserve">
+        <value>环境变量“{0}”已弃用，将在 .NET 11+ 中忽略。使用 "DEVELOPER_DIR" 环境变量或 "XcodeLocation" MSBuild 属性来使用系统当前默认 Xcode 以外的 Xcode。</value>
+    </data>
+  <data name="W7172" xml:space="preserve">
+        <value>环境变量“{0}”已弃用，将被忽略。使用 "DEVELOPER_DIR" 环境变量或 "XcodeLocation" MSBuild 属性来使用系统当前默认 Xcode 以外的 Xcode。</value>
+    </data>
+  <data name="W7173" xml:space="preserve">
+        <value>设置文件“{0}”已弃用，将在 .NET 11+ 中忽略。使用 "DEVELOPER_DIR" 环境变量或 "XcodeLocation" MSBuild 属性来使用系统当前默认 Xcode 以外的 Xcode。</value>
+    </data>
+  <data name="W7174" xml:space="preserve">
+        <value>设置文件“{0}”已弃用，将被忽略。使用 "DEVELOPER_DIR" 环境变量或 "XcodeLocation" MSBuild 属性来使用系统当前默认 Xcode 以外的 Xcode。</value>
+    </data>
+  <data name="E7175" xml:space="preserve">
+        <value>未安装 {0} 模拟器运行时。这是 Apple 开发工具所必需的(即使是在为物理设备构建的情况下)。通过从命令行或从 Xcode（“设置”&gt;“组件”）运行 ‘xcodebuild -downloadPlatform {0}’ 来安装它。</value>
+        <comment>Shown when the required simulator runtime is not installed.
+{0} - The platform name (e.g. "iOS" or "tvOS").</comment>
+    </data>
+  <data name="W7176" xml:space="preserve">
+        <value>无法确定是否安装了 {0} 模拟器运行时。如果生成失败或挂起，请通过从命令行运行 ‘xcodebuild -downloadPlatform {0}’来安装 {0} 模拟器运行时。</value>
+        <comment>Shown when we're unable to check for simulator runtime availability.
+{0} - The platform name (e.g. "iOS" or "tvOS").</comment>
+    </data>
+  <data name="E7177" xml:space="preserve">
+        <value>已安装的 {0} 模拟器运行时与当前 Xcode 版本不兼容。通过从命令行或从 Xcode(“设置”&gt;“组件”)运行 ‘xcodebuild -downloadPlatform {0}’ 来更新模拟器运行时。</value>
+        <comment>Shown when the tool reports a simulator runtime version mismatch.
+{0} - The platform name (e.g. "iOS" or "tvOS").</comment>
+    </data>
+  <data name="E7178" xml:space="preserve">
+        <value>在构建任务期间访问了 Console.StandardOutput 或 Console.StandardError。这不应该发生，请改用 MSBuild 日志记录基础结构。堆栈跟踪: {0}</value>
+        <comment>Shown when an MSBuild task writes to the console instead of using MSBuild logging.
+{0} - The stack trace of the offending call.</comment>
+    </data>
+  <data name="W7179" xml:space="preserve">
+        <value>正在忽略绑定资源包“{2}”中本机引用“{1}”的元数据“{0}”: 此元数据由生成计算，无法在绑定资源包清单中设置。</value>
+        <comment>Shown when a binding resource package's manifest contains build-controlled path/layout/identity metadata that isn't allowed to be set from a manifest.
+{0} - The name of the metadata (e.g. "RelativePath").
+{1} - The name of the native reference (e.g. "libfoo.dylib").
+{2} - The path to the binding resource package.</comment>
+    </data>
+  <data name="E7180" xml:space="preserve">
+        <value>绑定资源包“{1}”中的本机引用“{0}”无效: 名称必须是不含 ".." 段的相对路径。</value>
+        <comment>Shown when a binding resource package's manifest contains a native reference whose name is an absolute path or contains '..' traversal segments.
+{0} - The invalid native reference name.
+{1} - The path to the binding resource package.</comment>
+    </data>
+  <data name="E7181" xml:space="preserve">
+        <value>无法将本机库重新标识为“{0}”，因为该路径位于预期输出目录“{1}”之外。</value>
+        <comment>Shown when the computed reidentified path for a native library would write outside the intended intermediate output directory.
+{0} - The computed (out-of-bounds) reidentified path.
+{1} - The intended output directory.</comment>
+    </data>
+  <data name="W7182" xml:space="preserve">
+        <value>正在忽略绑定资源包“{0}”中未命名的本机引用。</value>
+        <comment>Shown when a binding resource package's manifest contains a native reference whose 'Name' attribute is missing or empty.
+{0} - The path to the binding resource package.</comment>
+    </data>
+  <data name="E7183" xml:space="preserve">
+        <value>程序集“{1}”中的资源“{0}”会提取到“{2}”，而该位置位于目标目录“{3}”之外。</value>
+        <comment>Shown when an embedded resource would be extracted to a path outside the intended output directory.
+{0} - The resource name.
+{1} - The assembly path.
+{2} - The computed extraction path.
+{3} - The intended output directory.</comment>
+    </data>
+  <data name="E7184" xml:space="preserve">
+        <value>代码签名失败，显示 "errSecInternalComponent"。这通常意味着密钥链已锁定，在通过 SSH 构建时很常见。请先解锁密钥链，例如运行 "security unlock-keychain ~/Library/Keychains/login.keychain-db"。</value>
+        <comment>Shown when codesign fails with the 'errSecInternalComponent' error, which typically indicates a locked keychain.</comment>
+    </data>
+  <data name="E7185" xml:space="preserve">
+        <value>将“{0}”复制到设备后，无法确定设备上的目标路径。"xcrun devicectl" JSON 输出为: {1}</value>
+        <comment>Shown when the DeviceCtl task copied a file to a device, but the on-device destination path could not be extracted from devicectl's JSON output.
+{0} - The path of the file that was copied to the device.
+{1} - The JSON output from 'xcrun devicectl'.</comment>
+    </data>
+  <data name="E7186" xml:space="preserve">
+        <value>无法读取运行时配置文件“{0}”: {1}</value>
+        <comment>Shown when a runtime configuration file (*.runtimeconfig.json or *.runtimeconfig.dev.json) can't be read or parsed.
+{0} - The path to the runtime configuration file.
+{1} - The error message.</comment>
+    </data>
+  <data name="E7187" xml:space="preserve">
+        <value>属性“{1}”的值“{0}”不是有效版本号，因为它包含空格。</value>
+        <comment>
+            {0}: user-provided value
+            {1}: name of an MSBuild property (SupportedOSPlatformVersion or MinSupportedOSPlatformVersion): don't translate
+        </comment>
+    </data>
+  <data name="E7188" xml:space="preserve">
+        <value>运行时配置文件“{0}”不是有效的 JSON 对象。</value>
+        <comment>Shown when the main runtime configuration file (*.runtimeconfig.json) does not contain a valid JSON object at its root.
+{0} - The path to the runtime configuration file.</comment>
+    </data>
+  <data name="E7189" xml:space="preserve">
+        <value>AppManifestEntry 项组中指定的应用清单项“{1}”的类型“{0}”未知。应为 "Remove"、"Boolean"、"String" 或 "StringArray"。</value>
+        <comment>Shown when an AppManifestEntry item has an unknown type.
+{0} - The unknown type.
+{1} - The app manifest entry name.</comment>
+    </data>
+  <data name="E7190" xml:space="preserve">
+        <value>AppManifestEntry 项组中指定的类型为“{2}”的应用清单项“{1}”的值“{0}”无效。根本不应为任何值。</value>
+        <comment>Shown when an AppManifestEntry item of type Remove has a value.
+{0} - The invalid value.
+{1} - The app manifest entry name.
+{2} - The app manifest entry type.</comment>
+    </data>
+  <data name="E7191" xml:space="preserve">
+        <value>AppManifestEntry 项组中指定的类型为“{2}”的应用清单项“{1}”的值“{0}”无效。应为 "true" 或 "false"。</value>
+        <comment>Shown when an AppManifestEntry item of type Boolean has an invalid value.
+{0} - The invalid value.
+{1} - The app manifest entry name.
+{2} - The app manifest entry type.</comment>
+    </data>
+  <data name="E7192" xml:space="preserve">
+        <value>无法分析 '{0}' 值: {1}</value>
+        <comment>
+            {0}: name of an MSBuild property (IBToolExtraArgs or ACToolExtraArgs): don't translate
+            {1}: user-provided value
+        </comment>
+    </data>
+  <data name="E7193" xml:space="preserve">
+        <value>缓存中不包含任何条目。</value>
+        <comment>Shown when an R2R input hash cache contains JSON null instead of a cache object.</comment>
+    </data>
+  <data name="W7194" xml:space="preserve">
+        <value>正在忽略无效的 R2R 输入哈希缓存 '{0}': {1}</value>
+        <comment>Shown when the R2R input hash cache cannot be parsed.
+{0} - The path to the cache file.
+{1} - The parsing error.</comment>
+    </data>
+  <data name="E7195" xml:space="preserve">
+        <value>R2R 输入文件 '{0}' 不存在。</value>
+        <comment>Shown when an assembly to be hashed for ReadyToRun compilation is missing.
+{0} - The path to the missing file.</comment>
+    </data>
+  <data name="W7196" xml:space="preserve">
+        <value>正在忽略缓存 '{1}' 中 '{0}' 的无效 R2R 输入哈希。</value>
+        <comment>Shown when a cached R2R input hash is missing or malformed.
+{0} - The path to the assembly being hashed.
+{1} - The path to the cache file.</comment>
+    </data>
+  <data name="M7197" xml:space="preserve">
+        <value>已对 {0} 个 R2R 输入文件进行哈希处理(共 {1} 个)。</value>
+        <comment>Reports how many R2R input files needed to be hashed in this build.
+{0} - The number of files hashed.
+{1} - The total number of input files.</comment>
+    </data>
+  <data name="E7198" xml:space="preserve">
+        <value>Codesign 失败，因为“{0}”包含具有扩展属性的文件，例如 "com.apple.FinderInfo" 或 "com.apple.ResourceFork"，而签名时不允许使用这些属性。运行 'xattr -lr "{0}"' 以定位受影响的文件。从原始源文件中移除不需要的属性(例如，使用 'xattr -cr "path/to/source/files"')，然后清理并重新生成。有关详细信息，请参阅 https://developer.apple.com/library/archive/qa/qa1940/_index.html。</value>
+        <comment>Shown when codesign fails with 'resource fork, Finder information, or similar detritus not allowed'.
+{0} - The path of the file or bundle being signed. Do not translate the attribute names, shell commands, or URL.</comment>
+    </data>
+  <data name="E7199" xml:space="preserve">
+        <value>应用的 Info.plist 不包含 UIApplicationSceneManifest 字典。使用 iOS 或 Mac Catalyst 27.0 SDK 或更高版本构建的应用必须使用 UIKit 场景生命周期，否则它们会在 iOS 或 macOS 27.0 或更高版本上启动时崩溃。请添加场景清单和场景委托，并按照 https://aka.ms/uiscene 中的说明迁移自定义生命周期处理程序。若要跳过此构建时验证，请将 MSBuild 属性 ValidateSceneManifest 设置为 false；但这不会禁用操作系统的相关要求。</value>
+        <comment>Shown when an iOS or Mac Catalyst app built against SDK 27.0 or later does not declare a scene manifest.
+Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/uiscene, ValidateSceneManifest, or false.</comment>
+    </data>
+  <data name="W7200" xml:space="preserve">
+        <value>框架“{0}”的扩展名大小写不正确。请将其重命名为使用小写 ".framework" 扩展名，以确保正确链接和打包。</value>
+        <comment>Shown when a native framework's extension contains uppercase letters.
+{0} - The path to the framework. Do not translate '.framework'.</comment>
+    </data>
+  <data name="E7200" xml:space="preserve">
+        <value>未能使用 devicectl 列出物理设备: {0}</value>
+        <comment>Shown when listing the physical devices with 'devicectl' fails, times out, or devicectl can't be run.
+{0} - The reason for the failure, as reported by devicectl or by the device discovery. Do not translate 'devicectl'.</comment>
+    </data>
+  <data name="E7201" xml:space="preserve">
+        <value>由于已移除 Mono AOT 编译，不支持 --aot 选项。</value>
+        <comment>Shown when the --aot option is passed in AppBundleExtraOptions. Do not translate --aot, AppBundleExtraOptions, or Mono AOT.</comment>
+    </data>
+  <data name="E7202" xml:space="preserve">
+        <value>绑定生成器因未知原因失败。请通过 https://github.com/dotnet/macios/issues/new/choose 提交问题。</value>
+    </data>
+  <data name="E7203" xml:space="preserve">
+        <value>The Objective-C class '{0}' could not be linked. A call to Class.GetHandle was replaced with a direct reference to this class because InlineClassGetHandle is enabled. If the class should be looked up at runtime instead, see https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle for configuration options.</value>
+        <comment>Shown when an undefined Objective-C class is referenced from inlined-class-gethandle.o.
+{0} - The Objective-C class name. Do not translate Class.GetHandle, InlineClassGetHandle, or the URL.</comment>
+    </data>
+  <data name="E7204" xml:space="preserve">
+        <value>The native framework reference '{0}' must be a path to a .framework directory or its library. To link a system framework, use LinkerArgument items instead: '-framework' followed by the framework name.</value>
+        <comment>Shown when a NativeReference with Kind=Framework does not point to a framework.
+{0} - The invalid native reference.
+Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
+    </data>
+  <data name="UseNativeHttpHandlerHasNoEffectOnMacOS" xml:space="preserve">
+        <value>属性 “UseNativeHttpHandler” 在 macOS 上无效。将 NSUrlSessionHandler 实例直接传递给 HttpClient 构造函数以使用本机 HTTP 处理程序。</value>
+        <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>
+    </data>
+  <data name="E7238" xml:space="preserve">
+        <value>Could not copy the file '{0}' to '{1}': {2}</value>
+        <comment>Shown when copying an asset catalog file fails.
+{0} - The source file path.
+{1} - The destination file path.
+{2} - The error message.</comment>
     </data>
 </root>

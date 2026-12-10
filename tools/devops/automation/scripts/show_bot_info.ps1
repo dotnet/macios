@@ -71,6 +71,11 @@ if ($IsMacOS) {
         $utc = [System.IO.File]::GetLastWriteTimeUtc($items[$i].FullName).ToString("yyyy-MM-dd HH:mm:ss.fffffff'Z'")
         "{0}  {1}  {2}" -f $utc, $metas[$i], $items[$i].FullName
     }
+
+    Write-Host ""
+    Write-Host "## .NET profile directory (~/.dotnet)"
+    Write-Host ""
+    sudo -n ls -laRT "$HOME/.dotnet"
 }
 
 exit 0

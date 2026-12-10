@@ -85,6 +85,7 @@ trigger:
       - tools/mtouch/README.md
       - msbuild/Xamarin.Localization.MSBuild/README.md
       - '**/TranslatedAssemblies/*.*.resx'
+      - 'dotnet/Templates/**/.template.config/localize/templatestrings.*.json'
       - 'macios/Localize/**'
 
 extends:
@@ -118,7 +119,18 @@ extends:
           - repository: self
         exclude:
           - repository: yaml-templates
+      # CodeQL only runs on main (and in the nightly pipeline). The 1ES templates are supposed to skip it on
+      # other branches, but for a GitHub repository they can't look up the default branch (the request fails
+      # with a 404), so they treat the branch being built as the default one and always run it.
+      # See https://dev.azure.com/mseng/1ES/_workitems/edit/2479329
+      ${{ if ne(variables['Build.SourceBranch'], 'refs/heads/main') }}:
+        codeql:
+          compiled:
+            enabled: false
+            justificationForDisabling: CodeQL only runs on main
     stages:
+      - template: templates/governance/devskim.yml
+
       - template: templates/main-stage.yml
         parameters:
           xcodeChannel: $(xcodeChannel)
@@ -131,31 +143,23 @@ extends:
           pushNugetsToMaestro: ${{ parameters.pushNugetsToMaestro }}
           useACES: true  # see templates/variables/common.yml
 
-      - template: localization/v1.yml@yaml-templates
-        parameters:
-          condition: endsWith(coalesce(variables['System.PullRequest.SourceBranch'], variables['Build.SourceBranch'], 'refs/heads/main'), 'main')
-          preSteps:
-            - template: ../sdk-unified/steps/checkout/v1.yml@yaml-templates
-              parameters:
-                resource: self
-                commit: HEAD
-                clean: true
-                submodules: recursive
-                path: s/$(BUILD_REPOSITORY_TITLE)
-                fetchTags: false
-              
-            - bash: |
-                make LocProject.json              
-              workingDirectory: $(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops
-              displayName: 'Generate LocProject.json'
-                
-          settings:
-            locProjectPath: '$(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/Localize/LocProject.json'
-            outputPath: '$(Build.ArtifactStagingDirectory)'
-            createPr: true
-            autoCompletePr: false
-            deletePrSourceBranch: false
-            prSourceBranchPrefix: 'locfiles'
-            repoType: gitHub
-            gitHubPatVariable: '$(GitHub.Token)'
-            postLocPowerShellScript: '$(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/localizationBomRemoval.ps1'
+      - stage: localize
+        displayName: Localization
+        dependsOn: []
+        condition: endsWith(coalesce(variables['System.PullRequest.SourceBranch'], variables['Build.SourceBranch'], 'refs/heads/main'), 'main')
+        jobs:
+          - template: /eng/common/templates-official/job/onelocbuild.yml@self
+            parameters:
+              pool:
+                name: AzurePipelines-EO
+                image: 1ESPT-Windows2022
+                os: windows
+              CeapexServiceConnection: 'VSEng-AzureDevOps-ceapex-OneLocBuild'
+              SkipLocProjectJsonGeneration: true
+              preSteps:
+                - bash: make LocProject.json
+                  workingDirectory: $(System.DefaultWorkingDirectory)/tools/devops
+                  displayName: Generate LocProject.json
+              ReusePr: false
+              UseLfLineEndings: false
+              xLocCustomPowerShellScript: '$(System.DefaultWorkingDirectory)/tools/devops/automation/scripts/localizationBomRemoval.ps1'

@@ -326,7 +326,7 @@ namespace CoreData {
 		StatusOnly = 0,
 		/// <summary>The result contains the object IDs of the changed objects.</summary>
 		ObjectIds = 1,
-		/// <summary>The result is the number of transactions.</summary>
+		/// <summary>The result is a count. The Core Data headers describe it as the number of transactions, while Apple's documentation describes it as the number of persistent history changes.</summary>
 		Count = 2,
 		/// <summary>The result contains the persistent history transactions.</summary>
 		TransactionsOnly = 3,

@@ -286,13 +286,13 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleModifierStage : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The modifier runs before the particle system updates particle positions and velocities.</summary>
 		PreDynamics,
-		/// <summary>To be added.</summary>
+		/// <summary>The modifier runs after the particle system updates particle positions and velocities.</summary>
 		PostDynamics,
-		/// <summary>To be added.</summary>
+		/// <summary>The modifier runs before the particle system checks for collisions.</summary>
 		PreCollision,
-		/// <summary>To be added.</summary>
+		/// <summary>The modifier runs after the particle system checks for collisions.</summary>
 		PostCollision,
 	}
 

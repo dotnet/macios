@@ -308,19 +308,18 @@ namespace MediaPlayer {
 
 	// NSInteger -> /MPMusicPlayerController.h
 	/// <summary>An enumeration of music repeat modes. Used with the <see cref="MediaPlayer.MPMusicPlayerController.RepeatMode" /> property.</summary>
-	/// <remarks>To be added.</remarks>
 	[NoMac]
 	[TV (14, 0)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPMusicRepeatMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Use the user's preferred repeat mode.</summary>
 		Default,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't repeat.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Repeat the current item.</summary>
 		One,
-		/// <summary>To be added.</summary>
+		/// <summary>Repeat the current playlist.</summary>
 		All,
 	}
 

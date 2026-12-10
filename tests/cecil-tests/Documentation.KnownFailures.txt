@@ -889,8 +889,6 @@ F:NetworkExtension.NEProviderStopReason.AppUpdate
 F:NetworkExtension.NEProviderStopReason.InternalError
 F:NetworkExtension.NEProviderStopReason.Sleep
 F:NetworkExtension.NETunnelProviderRoutingMethod.NetworkRule
-F:NetworkExtension.NEVpnIke2CertificateType.Ed25519
-F:NetworkExtension.NEVpnIke2CertificateType.Rsapss
 F:ObjCRuntime.NativeHandle.Zero
 F:ObjCRuntime.NMath.E
 F:ObjCRuntime.NMath.PI

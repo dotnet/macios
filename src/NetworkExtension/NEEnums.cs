@@ -211,21 +211,22 @@ namespace NetworkExtension {
 	}
 
 	/// <summary>Enumerates the cryptographic algorithm associated with the certificate.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native ("NEVPNIKEv2CertificateType")] // NSInteger
 	public enum NEVpnIke2CertificateType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>RSA.</summary>
 		RSA = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>ECDSA with the P-256 curve.</summary>
 		ECDSA256 = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>ECDSA with the P-384 curve.</summary>
 		ECDSA384 = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>ECDSA with the P-521 curve.</summary>
 		ECDSA521 = 4,
+		/// <summary>EdDSA with the Curve25519 Edwards curve (Ed25519).</summary>
 		[NoTV]
 		[MacCatalyst (13, 1)]
 		Ed25519 = 5,
+		/// <summary>RSA-PSS.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		Rsapss = 6,
 	}

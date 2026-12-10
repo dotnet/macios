@@ -262,13 +262,13 @@ namespace MediaPlayer {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 	[Native]
 	public enum MPMovieScalingMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The movie isn't scaled.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Scale the movie uniformly until one dimension fits the view.</summary>
 		AspectFit,
-		/// <summary>To be added.</summary>
+		/// <summary>Scale the movie uniformly until it fills the view. Part of the movie might be clipped.</summary>
 		AspectFill,
-		/// <summary>To be added.</summary>
+		/// <summary>Scale the movie non-uniformly so that both dimensions exactly match the view.</summary>
 		Fill,
 	}
 

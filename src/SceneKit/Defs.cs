@@ -534,21 +534,22 @@ namespace SceneKit {
 		Movable,
 	}
 
+	/// <summary>Specifies which color channels are written to or sampled.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags]
 	public enum SCNColorMask : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No color channels.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The red channel.</summary>
 		Red = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The green channel.</summary>
 		Green = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The blue channel.</summary>
 		Blue = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The alpha channel.</summary>
 		Alpha = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>All color channels.</summary>
 		All = 15,
 	}
 

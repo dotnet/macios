@@ -50762,7 +50762,6 @@ T:SceneKit.SCNAvoidOccluderConstraint
 T:SceneKit.SCNBufferBindingHandler
 T:SceneKit.SCNCameraController
 T:SceneKit.SCNCameraProjectionDirection
-T:SceneKit.SCNColorMask
 T:SceneKit.SCNDistanceConstraint
 T:SceneKit.SCNFillMode
 T:SceneKit.SCNGeometryTessellator

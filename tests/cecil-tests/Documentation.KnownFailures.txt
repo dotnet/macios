@@ -49496,7 +49496,6 @@ T:iTunesLibrary.ITLibMediaEntityProperty
 T:iTunesLibrary.ITLibMediaItem
 T:iTunesLibrary.ITLibMediaItemVideoInfo
 T:iTunesLibrary.ITLibPlaylist
-T:iTunesLibrary.ITLibPlaylistKind
 T:iTunesLibrary.ITLibrary
 T:iTunesLibrary.ITLibraryNotifications
 T:iTunesLibrary.MediaItemProperty

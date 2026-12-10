@@ -173,17 +173,18 @@ namespace iTunesLibrary {
 		MusicShowsAndMovies = 53,
 	}
 
+	/// <summary>Specifies the kind of an <see cref="ITLibPlaylist" />.</summary>
 	[Native]
 	public enum ITLibPlaylistKind : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>A normal playlist, created by the user or by iTunes.</summary>
 		Regular,
-		/// <summary>To be added.</summary>
+		/// <summary>A smart playlist, whose contents are generated from a set of rules.</summary>
 		Smart,
-		/// <summary>To be added.</summary>
+		/// <summary>A saved Genius playlist.</summary>
 		Genius,
-		/// <summary>To be added.</summary>
+		/// <summary>A playlist folder, created by the user or by iTunes.</summary>
 		Folder,
-		/// <summary>To be added.</summary>
+		/// <summary>A Genius Mix playlist.</summary>
 		GeniusMix,
 	}
 

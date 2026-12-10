@@ -190,15 +190,15 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleSortingMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Particles aren't sorted.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are sorted by depth, and the farthest particles are rendered first.</summary>
 		ProjectedDepth,
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are sorted by distance from the point of view.</summary>
 		Distance,
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are sorted by age, oldest first.</summary>
 		OldestFirst,
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are sorted by age, youngest first.</summary>
 		YoungestFirst,
 	}
 

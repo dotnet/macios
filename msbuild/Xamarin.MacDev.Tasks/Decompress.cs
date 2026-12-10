@@ -112,13 +112,13 @@ namespace Xamarin.MacDev {
 
 			var archiveIdentity = "";
 			if (forNativeReference) {
-				// The resource name can come from the archive. Only replace files in the extraction directory.
+				// Reject archive paths that would escape the extraction directory.
 				if (!PathUtils.IsPathContained (decompressionDir, decompressedResource) || !PathUtils.IsPathContained (decompressionDir, stampFile)) {
 					log.LogError (MSBStrings.E7204, resource, zip, decompressionDir); // Cannot extract '{0}' from '{1}' because it would write outside the extraction directory '{2}'.
 					return false;
 				}
 
-				// NuGet preserves package timestamps, so a different archive can be older than the stamp.
+				// Include the path because versioned NuGet packages can have timestamps older than the extraction stamp.
 				var archive = new FileInfo (zip);
 				if (archiveIdentityCache is not null && archiveIdentityCache.TryGetValue (archive.FullName, out var cachedIdentity)) {
 					archiveIdentity = cachedIdentity;
@@ -189,7 +189,7 @@ namespace Xamarin.MacDev {
 			var log = task.Log;
 			Directory.CreateDirectory (decompressionDir);
 			var args = new List<string> {
-				// Keep the extraction time for native references so downstream targets notice older packages too.
+				// Use extraction time so a package downgrade still invalidates timestamp-based build inputs.
 				forNativeReference ? "-DD" : "-u",
 				"-o",
 				"-d", decompressionDir,

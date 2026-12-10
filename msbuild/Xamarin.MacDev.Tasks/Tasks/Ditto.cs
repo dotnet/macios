@@ -97,6 +97,11 @@ namespace Xamarin.MacDev.Tasks {
 			args.Add (Path.GetFullPath (Source!.ItemSpec));
 			var destinationPath = Destination!.ItemSpec;
 			if (ReplaceDestinationDirectory) {
+				if (PathUtils.PathsOverlap (src, destinationPath)) {
+					Log.LogError (MSBStrings.E7143, src, destinationPath);
+					return false;
+				}
+
 				if (Directory.Exists (destinationPath))
 					Directory.Delete (destinationPath, recursive: true);
 				else if (File.Exists (destinationPath))

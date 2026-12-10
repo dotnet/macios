@@ -84,17 +84,16 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Assert.That (project.Build ("BuildFrameworkAndRestore", [logger]), Is.True, string.Join ("\n", logger.Errors));
 			Assert.That (File.ReadAllText (destinationResource), Is.EqualTo ("overlay!"), "The overlay replaces the copied framework resource");
 
-			Directory.Delete (source, recursive: true);
+			Assert.That (project.Build ("BuildFrameworkAndRestore", [logger]), Is.True, string.Join ("\n", logger.Errors));
+			Assert.That (File.ReadAllText (destinationResource), Is.EqualTo ("overlay!"), "An ordinary no-op build leaves the overlay unchanged");
+
 			File.Delete (destinationResource);
 			Assert.That (project.Build ("BuildFrameworkAndRestore", [logger]), Is.True, string.Join ("\n", logger.Errors));
-			Assert.That (File.Exists (destinationResource), Is.False, "A no-op remote build skips restoration when the source binary is not local");
+			Assert.That (File.Exists (destinationResource), Is.False, "A no-op build skips restoration");
 
-			Directory.CreateDirectory (sourceResources);
-			File.WriteAllText (sourceBinary, "native binary");
-			File.WriteAllText (sourceResource, "framework");
 			File.Delete (Path.Combine (destination, "Example.Binary"));
 			Assert.That (project.Build ("BuildFrameworkAndRestore", [logger]), Is.True, string.Join ("\n", logger.Errors));
-			Assert.That (File.Exists (Path.Combine (destination, "Example.Binary")), Is.True, "A missing framework binary invalidates its copy stamp");
+			Assert.That (File.Exists (Path.Combine (destination, "Example.Binary")), Is.True, "The framework binary is recopied after its stamp is invalidated");
 			Assert.That (File.ReadAllText (destinationResource), Is.EqualTo ("overlay!"), "Resources are restored after framework replacement");
 		}
 
@@ -182,7 +181,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Assert.That (Directory.Exists (oldFramework), Is.False, "Frameworks removed from the current publish set are deleted");
 			Assert.That (Directory.Exists (oldPlugins), Is.True, "PlugIns directories are not removed as stale frameworks");
 			var publishedDirectories = File.ReadAllLines (publishedFrameworksFile);
-			Assert.That (publishedDirectories, Does.Contain (currentFramework));
+			Assert.That (publishedDirectories, Is.EqualTo ([currentFramework]));
 			Assert.That (publishedDirectories, Does.Not.Contain (oldPlugins));
 
 			BuildStampTarget (CreateProject (secondApp, otherAppFramework));

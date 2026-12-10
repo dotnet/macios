@@ -1493,11 +1493,19 @@
         </comment>
     </data>
 
+    <data name="E7141" xml:space="preserve">
+        <value>The output app bundle '{0}' cannot be cleaned because it overlaps the input app bundle '{1}'.</value>
+    </data>
+
     <data name="E7142" xml:space="preserve">
         <value>Unknown value for 'SkipStaticLibraryValidation': {0}. Valid values are: 'true', 'false', 'warn'.</value>
         <comment>
             The following are literal names and should not be translated: SkipStaticLibraryValidation
         </comment>
+    </data>
+
+    <data name="E7143" xml:space="preserve">
+        <value>The source '{0}' cannot be copied to the destination '{1}' because the paths overlap.</value>
     </data>
 
     <data name="W7144" xml:space="preserve">

@@ -81,5 +81,24 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Assert.That (File.ReadAllText (frameworkResource), Is.EqualTo ("overlay"), "Bundle resource replaced framework file content");
 			Assert.That (File.ReadAllText (Path.Combine (destination, "PrivacyInfo.xcprivacy")), Is.EqualTo ("content"), "Separately published content was restored");
 		}
+
+		[Test]
+		public void ReplaceDestinationDirectoryDoesNotDeleteOverlappingSource ()
+		{
+			var destination = Path.Combine (Cache.CreateTemporaryDirectory (), "bundle");
+			var source = Path.Combine (destination, "Frameworks", "Example.framework");
+			Directory.CreateDirectory (source);
+			var sourceFile = Path.Combine (source, "Example");
+			File.WriteAllText (sourceFile, "framework");
+
+			var task = CreateTask<Ditto> ();
+			task.Source = new TaskItem (source);
+			task.Destination = new TaskItem (destination);
+			task.ReplaceDestinationDirectory = true;
+
+			ExecuteTask (task, 1);
+
+			Assert.That (File.ReadAllText (sourceFile), Is.EqualTo ("framework"), "Source framework is preserved");
+		}
 	}
 }

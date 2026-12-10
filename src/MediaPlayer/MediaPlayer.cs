@@ -468,14 +468,15 @@ namespace MediaPlayer {
 		Authorized,
 	}
 
+	/// <summary>Specifies the type of media that's currently playing.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPNowPlayingInfoMediaType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No media is playing.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio is playing.</summary>
 		Audio,
-		/// <summary>To be added.</summary>
+		/// <summary>Video is playing.</summary>
 		Video,
 	}
 

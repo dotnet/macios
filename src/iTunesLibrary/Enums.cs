@@ -122,53 +122,54 @@ namespace iTunesLibrary {
 		Unplayed = 2,
 	}
 
+	/// <summary>Specifies the kind of a distinguished playlist, such as the built-in Music or Movies playlists.</summary>
 	[Native]
 	public enum ITLibDistinguishedPlaylistKind : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist isn't a distinguished playlist.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains all the movies in the library.</summary>
 		Movies = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains all the TV shows in the library.</summary>
 		TVShows = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains all the music in the library.</summary>
 		Music = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains all the audiobooks in the library.</summary>
 		Audiobooks = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains all the books in the library. This is the same value as <see cref="Audiobooks" />.</summary>
 		Books = Audiobooks,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains all the ringtones in the library.</summary>
 		Ringtones = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains all the podcasts in the library.</summary>
 		Podcasts = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains all the voice memos in the library.</summary>
 		VoiceMemos = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains all the user's purchases from the iTunes Store.</summary>
 		Purchases = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains the user's iTunes U items.</summary>
 		iTunesU = 26,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist is the default 90s music playlist.</summary>
 		NightiesMusic = 42,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist is the default Top Rated smart playlist.</summary>
 		MyTopRated = 43,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist is the default 25 Most Played smart playlist.</summary>
 		Top25MostPlayed = 44,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist is the default Recently Played smart playlist.</summary>
 		RecentlyPlayed = 45,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist is the default Recently Added smart playlist.</summary>
 		RecentlyAdded = 46,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist is the default Music Videos smart playlist.</summary>
 		MusicVideos = 47,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist is the default Classical Music smart playlist.</summary>
 		ClassicalMusic = 48,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains all the music videos in the library. This isn't the same as the default Music Videos smart playlist.</summary>
 		LibraryMusicVideos = 49,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains all the home videos in the library.</summary>
 		HomeVideos = 50,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains all the user's iOS apps.</summary>
 		Applications = 51,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains the user's loved songs.</summary>
 		LovedSongs = 52,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist is the default Music Shows and Movies smart playlist.</summary>
 		MusicShowsAndMovies = 53,
 	}
 

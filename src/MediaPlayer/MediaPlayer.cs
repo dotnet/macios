@@ -377,14 +377,15 @@ namespace MediaPlayer {
 		All,
 	}
 
+	/// <summary>Specifies how long a change to a language option lasts.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPChangeLanguageOptionSetting : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The language option isn't changed.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>The change applies only to the item that's currently playing.</summary>
 		NowPlayingItemOnly,
-		/// <summary>To be added.</summary>
+		/// <summary>The change applies to all future playback.</summary>
 		Permanent,
 	}
 

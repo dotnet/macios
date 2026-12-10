@@ -2,11 +2,11 @@
   "author": "Microsoft",
   "name": "macOS 應用程式",
   "description": "用於建立 .NET 6 macOS 應用程式的專案",
-  "symbols/bundleId/displayName": "Bundle ID",
+  "symbols/bundleId/displayName": "套件組合識別碼",
   "symbols/bundleId/description": "覆寫 Info.plist 中的 CFBundleIdentifier",
-  "symbols/minOSVersion/displayName": "Minimum OS version",
+  "symbols/minOSVersion/displayName": "最小作業系統版本",
   "symbols/minOSVersion/description": "覆寫專案檔中的 SupportedOSPlatformVersion",
-  "symbols/Framework/description": "The target framework for the project.",
+  "symbols/Framework/description": "專案的目標架構。",
   "symbols/Framework/choices/net12.0-macos/description": "Target net12.0-macos",
-  "symbols/Framework/choices/net11.0-macos/description": "Target net11.0-macos"
+  "symbols/Framework/choices/net11.0-macos/description": "目標 net11.0-macos"
 }

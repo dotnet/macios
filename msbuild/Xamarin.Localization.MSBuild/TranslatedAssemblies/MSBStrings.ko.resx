@@ -13,100 +13,73 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="M0001" xml:space="preserve">
-        <value>{0} 도구 실행이 인수로 시작됨: {1}
-        </value>
+        <value>외부 도구 실행 시작 #{0}: {1} {2}</value>
     </data>
   <data name="M0002" xml:space="preserve">
-        <value>{0} 도구 실행이 완료되었습니다(종료 코드 = {1}).
-        </value>
-    </data>
-  <data name="E0003" xml:space="preserve">
-        <value>'{0}' 도구를 실행하는 동안 오류 발생: {1}
-        </value>
+        <value>{1}에서 #{0} 외부 도구 실행을 마쳤으며 종료 코드 {2}(으)로 완료되었습니다.</value>
     </data>
   <data name="E0004" xml:space="preserve">
-        <value>'{0}'을(를) 코드 서명하지 못함: {1}
-        </value>
+        <value>'{0}'을(를) 코드 서명하지 못함: {1}</value>
     </data>
   <data name="E0005" xml:space="preserve">
-        <value>'{0}'을(를) 코드 서명하지 못함
-        </value>
+        <value>'{0}'을(를) 코드 서명하지 못함</value>
     </data>
   <data name="E0006" xml:space="preserve">
-        <value>  '{0}'이(가) 없습니다.
-        </value>
+        <value>  '{0}'을(를) 찾을 수 없습니다.</value>
     </data>
   <data name="E0007" xml:space="preserve">
-        <value>'{0}'을(를) 로드하는 동안 오류 발생: 알 수 없는 이미지 형식입니다.
-        </value>
+        <value>'{0}'을(를) 로드하는 동안 오류 발생: 알 수 없는 이미지 형식입니다.</value>
     </data>
   <data name="E0008" xml:space="preserve">
-        <value>'{2}'의 iTunesArtwork 크기({0}x{1})가 잘못되었습니다.
-        </value>
+        <value>'{0}'의 iTunesArtwork 크기({1}x{2})가 잘못되었습니다.</value>
     </data>
   <data name="E0009" xml:space="preserve">
-        <value>'{2}'에 대해 동일한 크기({0}x{1})의 여러 iTunesArtwork 파일이 검색되었습니다.
-        </value>
+        <value>'{2}'에 대해 동일한 크기({0}x{1})의 여러 iTunesArtwork 파일이 검색되었습니다.</value>
     </data>
   <data name="E0010" xml:space="preserve">
-        <value>'{0}'을(를) 로드하는 동안 오류 발생: {1}
-        </value>
+        <value>'{0}' 로드 오류: {1}</value>
     </data>
   <data name="E0011" xml:space="preserve">
-        <value>MinimumOSVersion 값 '{0}'을(를) 구문 분석할 수 없음
-        </value>
+        <value>MinimumOSVersion 값 '{0}'을(를) 구문 분석할 수 없음</value>
     </data>
   <data name="E0012" xml:space="preserve">
-        <value>TargetArchitectures '{0}'을(를) 구문 분석할 수 없음
-        </value>
+        <value>TargetArchitectures '{0}'을(를) 구문 분석할 수 없음</value>
     </data>
   <data name="E0013" xml:space="preserve">
-        <value>'{1}'의 {0} SDK가 설치되지 않았습니다.
-        </value>
+        <value>'{0}'의 {1} SDK가 설치되지 않았습니다.</value>
     </data>
   <data name="E0014" xml:space="preserve">
-        <value>iOS에서 앱을 실행하지 못할 수 있으므로 실행 파일(CFBundleExecutable) 이름({0})은 '.app'으로 끝날 수 없습니다.
-        </value>
+        <value>iOS에서 앱을 실행하지 못할 수 있으므로 실행 파일(CFBundleExecutable) 이름({0})은 '.app'으로 끝날 수 없습니다.</value>
     </data>
   <data name="W0016" xml:space="preserve">
-        <value>watchOS용으로 빌드할 때만 watchOS 4.3 SDK를 가짜로 만들 수 있습니다.
-        </value>
+        <value>watchOS용으로 빌드할 때만 watchOS 4.3 SDK를 가짜로 만들 수 있습니다.</value>
     </data>
   <data name="M0017" xml:space="preserve">
-        <value>모든 http 로드가 이미 허용되었습니다.
-        </value>
+        <value>모든 http 로드가 이미 허용되었습니다.</value>
     </data>
   <data name="M0018" xml:space="preserve">
-        <value>디버깅을 지원하기 위해 임의의 HTTP 로드가 허용되었습니다.
-        </value>
+        <value>디버깅을 지원하기 위해 임의의 HTTP 로드가 허용되었습니다.</value>
     </data>
   <data name="W0019" xml:space="preserve">
-        <value>지원되는 iPhone 방향이 설정되지 않음
-        </value>
+        <value>지원되는 iPhone 방향이 설정되지 않음</value>
     </data>
   <data name="W0020" xml:space="preserve">
-        <value>지원되는 iPhone 방향이 일치하는 쌍이 아님
-        </value>
+        <value>지원되는 iPhone 방향이 일치하는 쌍이 아님</value>
     </data>
   <data name="W0021" xml:space="preserve">
-        <value>지원되는 iPad 방향이 설정되지 않음
-        </value>
+        <value>지원되는 iPad 방향이 설정되지 않음</value>
     </data>
   <data name="W0022" xml:space="preserve">
-        <value>지원되는 iPad 방향이 일치하는 쌍이 아님
-        </value>
+        <value>지원되는 iPad 방향이 일치하는 쌍이 아님</value>
     </data>
   <data name="E0023" xml:space="preserve">
-        <value>iTunesMetadata.plist가 2개 이상 있으면 안 됩니다.
-        </value>
+        <value>iTunesMetadata.plist가 2개 이상 있으면 안 됩니다.</value>
     </data>
   <data name="E0024" xml:space="preserve">
-        <value>설정 plist 파일 '{0}/Settings.bundle/Root.plist'를 로드하는 동안 오류 발생: {1}
-        </value>
+        <value>설정 plist 파일 '{0}/Settings.bundle/Root.plist'를 로드하는 동안 오류 발생: {1}</value>
     </data>
   <data name="E0025" xml:space="preserve">
-        <value>SDK 버전 '{0}'을(를) 구문 분석할 수 없음
-        </value>
+        <value>SDK 버전 '{0}'을(를) 구문 분석할 수 없음</value>
     </data>
   <!-- E0026: not used anymore -->
   <!-- E0027: not used anymore -->
@@ -114,10 +87,7 @@
   <!-- E0029: not used anymore -->
   <!-- E0030: not used anymore -->
   <!-- E0031: not used anymore -->
-  <data name="E0032" xml:space="preserve">
-        <value>SDK bin 디렉터리를 찾을 수 없음
-        </value>
-    </data>
+  <!-- E0032: not used anymore -->
   <!-- E0033: not used anymore -->
   <!-- E0034: not used anymore -->
   <!-- E0035: not used anymore -->
@@ -130,205 +100,152 @@
   <!-- E0042: not used anymore -->
   <!-- E0043: not used anymore -->
   <data name="E0044" xml:space="preserve">
-        <value>'{0}'에서 유효한 Xcode 앱 번들을 찾을 수 없습니다. Visual Studio의 기본 설정 {1}에서 Apple SDK 위치를 업데이트하세요.
-        </value>
+        <value>'{0}'에서 유효한 Xcode 앱 번들을 찾을 수 없습니다. Visual Studio의 기본 설정 {1}에서 Apple SDK 위치를 업데이트하세요.</value>
         <comment>The following are literal names and should not be translated: Xcode, Apple SDK, Visual Studio
 {0} - The selected Xcode / Apple SDK directory.</comment>
     </data>
   <data name="E0044v2" xml:space="preserve">
-        <value>Could not find a valid Xcode app bundle at '{0}'. Please verify that 'xcode-select -p' points to your Xcode installation. For more information see https://aka.ms/macios-missing-xcode.
-        </value>
+        <value>'{0}'에서 유효한 Xcode 앱 번들을 찾을 수 없습니다. 'xcode-select -p'가 Xcode 설치를 가리키는지 확인하세요. 자세한 내용은 https://aka.ms/macios-missing-xcode를 참조하세요.</value>
         <comment>The following are literal names and should not be translated: Xcode</comment>
     </data>
   <data name="E0045" xml:space="preserve">
-        <value>유효하고 사용 가능한 Xcode 개발자 경로를 찾을 수 없음
-        </value>
+        <value>유효하고 사용 가능한 Xcode 개발자 경로를 찾을 수 없음</value>
     </data>
   <data name="E0046" xml:space="preserve">
-        <value>'{0}'을(를) 찾을 수 없습니다.
-        </value>
+        <value>'{0}'을(를) 찾을 수 없습니다.</value>
     </data>
   <data name="M0047" xml:space="preserve">
-        <value>'{1}'에서 '{0}'을(를) 검색하는 중
-        </value>
+        <value>'{0}'에서 '{1}'을(를) 검색하는 중</value>
     </data>
   <data name="E0048" xml:space="preserve">
-        <value>알 수 없는 SDK 플랫폼: {0}
-        </value>
+        <value>알 수 없는 SDK 플랫폼: {0}</value>
     </data>
   <data name="E0049" xml:space="preserve">
-        <value>이름 또는 UUID가 {0}인 프로비저닝 프로필을 찾을 수 없음
-        </value>
+        <value>이름 또는 UUID가 {0}인 프로비저닝 프로필을 찾을 수 없음</value>
     </data>
   <data name="E0050" xml:space="preserve">
-        <value>알 수 없는 검색 옵션: {0}
-        </value>
+        <value>알 수 없는 검색 옵션: {0}</value>
     </data>
   <data name="W0051" xml:space="preserve">
-        <value>'{0}'에 대한 알 수 없는 네이티브 참조 형식입니다.
-        </value>
+        <value>'{0}'에 대한 알 수 없는 네이티브 참조 형식입니다.</value>
     </data>
   <data name="W0052" xml:space="preserve">
-        <value>동적 네이티브 참조('{0}')가 지원되지 않음
-        </value>
+        <value>동적 네이티브 참조('{0}')가 지원되지 않음</value>
     </data>
   <data name="E0053" xml:space="preserve">
-        <value>Target architecture ARMv6 is no longer supported. Please select a supported architecture.
-        </value>
+        <value>대상 아키텍처 ARMv6는 더 이상 지원되지 않습니다. 지원되는 아키텍처를 선택하세요.</value>
     </data>
   <data name="W0054" xml:space="preserve">
-        <value>지시 파일 '{0}'을(를) 생성하지 못함: {1}
-        </value>
+        <value>지시 파일 '{0}'을(를) 생성하지 못함: {1}</value>
     </data>
   <data name="E0055" xml:space="preserve">
-        <value>Info.plist({0})를 로드할 수 없음
-        </value>
+        <value>Info.plist({0})를 로드할 수 없음</value>
     </data>
   <data name="E0057" xml:space="preserve">
-        <value>잘못된 아키텍처: '{0}'.
-        </value>
+        <value>잘못된 아키텍처: '{0}'.</value>
     </data>
   <data name="E0058" xml:space="preserve">
-        <value>대상 디바이스 정보를 구문 분석하지 못했습니다.
-        </value>
+        <value>대상 디바이스 정보를 구문 분석하지 못했습니다.</value>
     </data>
   <data name="E0059" xml:space="preserve">
-        <value>대상 디바이스를 찾을 수 없습니다.
-        </value>
+        <value>대상 디바이스를 찾을 수 없습니다.</value>
     </data>
   <data name="E0060" xml:space="preserve">
-        <value>디바이스 아키텍처 정보를 찾을 수 없습니다.
-        </value>
+        <value>디바이스 아키텍처 정보를 찾을 수 없습니다.</value>
     </data>
   <data name="E0061" xml:space="preserve">
-        <value>잘못된 대상 아키텍처: '{0}'
-        </value>
+        <value>잘못된 대상 아키텍처: '{0}'</value>
     </data>
   <data name="E0062" xml:space="preserve">
-        <value>디바이스 운영 체제 정보를 찾을 수 없습니다.
-        </value>
+        <value>디바이스 운영 체제 정보를 찾을 수 없습니다.</value>
     </data>
   <data name="E0063" xml:space="preserve">
-        <value>디바이스 모델 정보를 찾을 수 없습니다.
-        </value>
+        <value>디바이스 모델 정보를 찾을 수 없습니다.</value>
     </data>
   <data name="E0064" xml:space="preserve">
-        <value>iOS 버전 정보를 찾을 수 없습니다.
-        </value>
+        <value>iOS 버전 정보를 찾을 수 없습니다.</value>
     </data>
   <data name="E0065" xml:space="preserve">
-        <value>리소스 규칙 파일 '{0}'을(를) 찾을 수 없습니다.
-        </value>
+        <value>리소스 규칙 파일 '{0}'을(를) 찾을 수 없습니다.</value>
     </data>
   <data name="E0066" xml:space="preserve">
-        <value>SdkVersion '{0}'을(를) 구문 분석하지 못했습니다.
-        </value>
+        <value>SdkVersion '{0}'을(를) 구문 분석하지 못했습니다.</value>
     </data>
   <data name="E0067" xml:space="preserve">
         <value>Xcode 10에서는 watchOS 1 앱을 지원하지 않습니다. watchOS 2 앱으로 업그레이드하거나 이전 버전의 Xcode를 사용하세요.</value>
     </data>
   <data name="E0068" xml:space="preserve">
-        <value>WatchKit 애플리케이션을 빌드하려면 6.2 이상의 Xcode가 설치되어 있어야 합니다.
-        </value>
+        <value>WatchKit 애플리케이션을 빌드하려면 6.2 이상의 Xcode가 설치되어 있어야 합니다.</value>
     </data>
   <data name="E0069" xml:space="preserve">
-        <value>iOS {0}은(는) WatchKit를 지원하지 않습니다.
-        </value>
+        <value>iOS {0}은(는) WatchKit를 지원하지 않습니다.</value>
     </data>
   <data name="E0070" xml:space="preserve">
-        <value>Xcode 앱 번들에서 WatchKit 시작 관리자를 찾지 못했습니다.
-        </value>
+        <value>Xcode 앱 번들에서 WatchKit 시작 관리자를 찾지 못했습니다.</value>
     </data>
   <data name="W0071" xml:space="preserve">
-        <value>앱 확장 '{0}'에 기본 앱 번들의 CFBundleShortVersionString({2})과 일치하지 않는 CFBundleShortVersionString({1})이 있습니다.
-        </value>
+        <value>앱 확장 '{0}'에 기본 앱 번들의 CFBundleShortVersionString({1})과 일치하지 않는 CFBundleShortVersionString({2})이 있습니다.</value>
     </data>
   <data name="W0072" xml:space="preserve">
-        <value>앱 확장 '{0}'에서 CFBundleVersion을 지정하지 않았습니다.
-        </value>
+        <value>앱 확장 '{0}'에서 CFBundleVersion을 지정하지 않았습니다.</value>
     </data>
   <data name="W0073" xml:space="preserve">
-        <value>앱 확장 '{0}'에 기본 앱 번들의 CFBundleVersion({2})과 일치하지 않는 CFBundleVersion({1})이 있습니다.
-        </value>
+        <value>앱 확장 '{0}'에 기본 앱 번들의 CFBundleVersion({1})과 일치하지 않는 CFBundleVersion({2})이 있습니다.</value>
     </data>
   <data name="W0074" xml:space="preserve">
-        <value>앱 확장 '{0}'에 인식할 수 없는 NSExtensionPointIdentifier 값('{1}')이 있습니다.
-        </value>
+        <value>앱 확장 '{0}'에 인식할 수 없는 NSExtensionPointIdentifier 값('{1}')이 있습니다.</value>
     </data>
   <data name="W0075" xml:space="preserve">
-        <value>Watch 앱 '{0}'에서 CFBundleShortVersionString을 지정하지 않았습니다.
-        </value>
+        <value>Watch 앱 '{0}'에서 CFBundleShortVersionString을 지정하지 않았습니다.</value>
     </data>
   <data name="W0076" xml:space="preserve">
-        <value>Watch 앱 '{0}'에 기본 앱 번들의 CFBundleShortVersionString({2})과 일치하지 않는 CFBundleShortVersionString({1})이 있습니다.
-        </value>
+        <value>Watch 앱 '{0}'에 기본 앱 번들의 CFBundleShortVersionString({1})과 일치하지 않는 CFBundleShortVersionString({2})이 있습니다.</value>
     </data>
   <data name="W0077" xml:space="preserve">
-        <value>Watch 앱 '{0}'에서 CFBundleVersion을 지정하지 않았습니다.
-        </value>
+        <value>Watch 앱 '{0}'에서 CFBundleVersion을 지정하지 않았습니다.</value>
     </data>
   <data name="W0078" xml:space="preserve">
-        <value>Watch 앱 '{0}'에 기본 앱 번들의 CFBundleVersion({2})과 일치하지 않는 CFBundleVersion({1})이 있습니다.
-        </value>
+        <value>Watch 앱 '{0}'에 기본 앱 번들의 CFBundleVersion({1})과 일치하지 않는 CFBundleVersion({2})이 있습니다.</value>
     </data>
   <data name="W0079" xml:space="preserve">
-        <value>Watch 확장 '{0}'에서 CFBundleShortVersionString을 지정하지 않았습니다.
-        </value>
+        <value>Watch 확장 '{0}'에서 CFBundleShortVersionString을 지정하지 않았습니다.</value>
     </data>
   <data name="W0080" xml:space="preserve">
-        <value>Watch 확장 '{0}'에 기본 앱 번들의 CFBundleShortVersionString({2})과 일치하지 않는 CFBundleShortVersionString({1})이 있습니다.
-        </value>
+        <value>Watch 확장 '{0}'에 기본 앱 번들의 CFBundleShortVersionString({1})과 일치하지 않는 CFBundleShortVersionString({2})이 있습니다.</value>
     </data>
   <data name="W0081" xml:space="preserve">
-        <value>Watch 확장 '{0}'에서 CFBundleVersion을 지정하지 않았습니다.
-        </value>
+        <value>Watch 확장 '{0}'에서 CFBundleVersion을 지정하지 않았습니다.</value>
     </data>
   <data name="W0082" xml:space="preserve">
-        <value>Watch 확장 '{0}'에 기본 앱 번들의 CFBundleVersion({2})과 일치하지 않는 CFBundleVersion({1})이 있습니다.
-        </value>
+        <value>Watch 확장 '{0}'에 기본 앱 번들의 CFBundleVersion({1})과 일치하지 않는 CFBundleVersion({2})이 있습니다.</value>
     </data>
   <!-- E0083: not used anymore -->
   <data name="E0084" xml:space="preserve">
-        <value>경로 '{}'에서 {0} '{1}' SDK를 찾을 수 없습니다.
-        </value>
+        <value>경로 '{}'에서 {0} '{1}' SDK를 찾을 수 없습니다.</value>
     </data>
-  <data name="E0085" xml:space="preserve">
-        <value>'{2}'에서 {0} '{1}' SDK usr 경로를 찾을 수 없습니다.
-        </value>
-        <comment>The provided SDK path is missing a 'usr' directory. The following are literal names and should not be translated: SDK, usr
-{0} - The platform name, such as 'iOS'.
-{1} - The version number of the SDK.
-{2} - The file path of the SDK.</comment>
-    </data>
+  <!-- E0085: not used anymore -->
   <data name="E0086" xml:space="preserve">
-        <value>유효한 Xcode 개발자 경로를 찾을 수 없음
-        </value>
+        <value>유효한 Xcode 개발자 경로를 찾을 수 없음</value>
     </data>
   <!-- E0087: not used anymore -->
   <!-- E0088: not used anymore -->
   <data name="E0089" xml:space="preserve">
-        <value>인식할 수 없는 플랫폼: {0}
-        </value>
+        <value>인식할 수 없는 플랫폼: {0}</value>
     </data>
   <data name="W0090" xml:space="preserve">
-        <value>자산 카탈로그에 포함되지 않은 자산: {0}
-        </value>
+        <value>자산 카탈로그에 포함되지 않은 자산: {0}</value>
     </data>
   <data name="E0091" xml:space="preserve">
-        <value>파일을 찾을 수 없음: {0}
-        </value>
+        <value>파일이 없습니다. {0}</value>
     </data>
   <data name="E0092" xml:space="preserve">
-        <value>잘못된 json: {0}
-        </value>
+        <value>{0}은(는) 잘못된 JSON입니다.</value>
     </data>
   <data name="E0093" xml:space="preserve">
-        <value>부분 Info.plist 파일이 생성되지 않음: {0}
-        </value>
+        <value>부분 Info.plist 파일이 생성되지 않음: {0}</value>
     </data>
   <data name="E0094" xml:space="preserve">
-        <value>{0} 로그 파일 '{1}'을(를) 로드하지 못함: {2}
-        </value>
+        <value>{0} 로그 파일 '{1}'을(를) 로드하지 못함: {2}</value>
         <comment>A general failure message if a log file wasn't able to be loaded.
 {0} - The command-line tool that generated the log.
 {1} - The file path to the log.
@@ -336,358 +253,290 @@
     </data>
   <data name="W0095" xml:space="preserve">
         <value>altool 출력을 구문 분석하지 못함: {0}.
-            출력: {1}
-        </value>
+            출력: {1}</value>
     </data>
   <!-- E0096: not used anymore -->
   <data name="E0097" xml:space="preserve">
-        <value>지정된 API 정의 파일이 없습니다.
-        </value>
+        <value>지정된 API 정의 파일이 없습니다.</value>
     </data>
   <data name="E0098" xml:space="preserve">
-        <value>{0}이(가) 실패했습니다.
-        </value>
+        <value>{0}이(가) 실패했습니다.</value>
         <comment>A general error message that a command-line tool failed.
 {0} - The file path to the command-line tool.</comment>
     </data>
   <data name="E0099" xml:space="preserve">
-        <value>  디스크에서 번들 리소스 '{0}'을(를) 찾을 수 없음('{1}'에 있어야 함)
-        </value>
+        <value>  디스크에서 번들 리소스 '{0}'을(를) 찾을 수 없음('{1}'에 있어야 함)</value>
     </data>
   <data name="E0100" xml:space="preserve">
-        <value>'{0}' 경로는 앱 번들 외부의 파일로 이어지므로 사용할 수 없습니다.
-        </value>
+        <value>'{0}' 경로는 앱 번들 외부의 파일로 이어지므로 사용할 수 없습니다.</value>
     </data>
   <data name="E0101" xml:space="preserve">
-        <value>Info.plist 파일에는 'None' 빌드 작업이 있어야 합니다.
-        </value>
+        <value>Info.plist 파일에는 'None' 빌드 작업이 있어야 합니다.</value>
     </data>
   <data name="E0102" xml:space="preserve">
-        <value>'{0}' 이름은 예약되어 있으므로 사용할 수 없습니다.
-        </value>
+        <value>'{0}' 이름은 예약되어 있으므로 사용할 수 없습니다.</value>
     </data>
   <data name="W0103" xml:space="preserve">
-        <value>Frameworks 디렉터리 내에서 프레임워크가 아닌 디렉터리를 찾음: {0}
-        </value>
+        <value>Frameworks 디렉터리 내에서 프레임워크가 아닌 디렉터리를 찾음: {0}</value>
     </data>
   <data name="W0104" xml:space="preserve">
-        <value>프레임워크 {0}에 {1}(이)라는 이진이 포함되어 있지 않음
-        </value>
+        <value>프레임워크 {0}에 {1}(이)라는 이진이 포함되어 있지 않음</value>
     </data>
   <data name="M0105" xml:space="preserve">
-        <value>Frameworks 디렉터리를 찾을 수 없습니다.
-        </value>
+        <value>Frameworks 디렉터리를 찾을 수 없습니다.</value>
     </data>
   <data name="W0106" xml:space="preserve">
-        <value>매니페스트 키 '{0}'의 값을 확인할 수 없음
-        </value>
+        <value>매니페스트 키 '{0}'의 값을 확인할 수 없음</value>
     </data>
   <data name="E0107" xml:space="preserve">
-        <value>부분 Info.plist 템플릿 파일 '{0}'을(를) 로드하는 동안 오류 발생: {1}
-        </value>
+        <value>부분 Info.plist 템플릿 파일 '{0}'을(를) 로드하는 동안 오류 발생: {1}</value>
     </data>
   <data name="W0108b" xml:space="preserve">
-        <value>Cannot expand $(TeamIdentifierPrefix) in Entitlements.plist without a provisioning profile for key '{0}' with value '{1}'.</value>
+        <value>값이 '{1}'인 '{0}' 키에 대한 프로비저닝 프로필이 없으면 Entitlements.plist에서 $(TeamIdentifierPrefix)를 확장할 수 없습니다.</value>
     </data>
   <data name="W0109b" xml:space="preserve">
-        <value>Cannot expand $(AppIdentifierPrefix) in Entitlements.plist without a provisioning profile for key '{0}' with value '{1}'.</value>
-    </data>
-  <data name="W0110" xml:space="preserve">
-        <value>'{0}'과(와) 같은 iCloud 자격에는 프로비저닝 프로필이 필요합니다.
-        </value>
-    </data>
-  <data name="W0111" xml:space="preserve">
-        <value>iCloud 자격 '{{0}}'은(는) 프로비저닝 프로필에서 지원되지 않습니다.
-        </value>
+        <value>값이 '{1}'인 '{0}' 키에 대한 프로비저닝 프로필이 없으면 Entitlements.plist에서 $(AppIdentifierPrefix)를 확장할 수 없습니다.</value>
     </data>
   <data name="E0112" xml:space="preserve">
-        <value>Entitlements.plist 템플릿 '{0}'을(를) 찾을 수 없습니다.
-        </value>
+        <value>Entitlements.plist 템플릿 '{0}'을(를) 찾을 수 없습니다.</value>
     </data>
   <data name="E0113" xml:space="preserve">
-        <value>Entitlements.plist 템플릿 '{0}'을(를) 로드하는 동안 오류 발생: {1}
-        </value>
+        <value>Entitlements.plist 템플릿 '{0}'을(를) 로드하는 동안 오류 발생: {1}</value>
     </data>
   <data name="E0114" xml:space="preserve">
-        <value>xcent 파일 '{0}'을(를) 쓰는 동안 오류 발생: {1}
-        </value>
+        <value>xcent 파일 '{0}'을(를) 쓰는 동안 오류 발생: {1}</value>
     </data>
   <data name="E0115" xml:space="preserve">
-        <value>archived-expanded-entitlements.xcent 파일을 쓰는 동안 오류 발생: {0}
-        </value>
-    </data>
-  <data name="M0116" xml:space="preserve">
-        <value>{0} 도구 실행이 완료되었습니다.
-        </value>
+        <value>archived-expanded-entitlements.xcent 파일을 쓰는 동안 오류 발생: {0}</value>
     </data>
   <data name="E0117" xml:space="preserve">
-        <value>{0}이(가) 코드 {1}(으)로 종료됨
-        </value>
+        <value>{0}이(가) {1} 코드로 종료되었습니다.</value>
     </data>
   <data name="E0118" xml:space="preserve">
-        <value>{0} 다음 코드로 종료됨 {1}:
+        <value>{0}이(가) 코드 {1}와 함께 종료됨:
 {2}</value>
     </data>
   <data name="M0119" xml:space="preserve">
-        <value>출력 파일로 '{0}'을(를) 건너뜁니다. '{1}'이(가) 더 최신입니다.
-        </value>
+        <value>출력 파일로 '{0}'을(를) 건너뜁니다. '{1}'이(가) 더 최신입니다.</value>
         <comment>Skipping a build operation, since the destination file is newer than the source file.
 {0} - The destination file.
 {1} - The source file.</comment>
     </data>
   <data name="E0120" xml:space="preserve">
-        <value>'{0}'을(를) 저장하는 동안 오류 발생: {1}
-        </value>
+        <value>'{0}'을(를) 저장하는 동안 오류 발생: {1}</value>
     </data>
   <data name="M0121" xml:space="preserve">
-        <value>바인딩 리소스 패키지({0})를 생성하는 중
-        </value>
+        <value>바인딩 리소스 패키지({0})를 생성하는 중</value>
     </data>
   <data name="E0122" xml:space="preserve">
-        <value>'{0}'을(를) 로드하는 동안 오류 발생
-        </value>
+        <value>'{0}' 로드 오류</value>
     </data>
   <data name="E0123" xml:space="preserve">
-        <value>패키지 생성에 실패했습니다. 추가 인수를 구문 분석할 수 없습니다.
-        </value>
+        <value>패키지를 만들지 못했습니다. 추가 인수를 구문 분석할 수 없습니다.</value>
     </data>
   <data name="E0124" xml:space="preserve">
-        <value>ID '{0}'이(가) 기본 키 집합의 유효한 인증서/프라이빗 키 쌍과 일치하지 않습니다.
-        </value>
+        <value>{0}' ID가 기본 키 집합의 어느 유효한 인증서/프라이빗 키 쌍과도 일치하지 않습니다.</value>
         <comment>A failure to sign the iOS application, due to a missing certificate/private key. Xcode has an identical error message, see: https://developer.apple.com/library/archive/technotes/tn2250/_index.html#//apple_ref/doc/uid/DTS40009933-CH1-TNTAG40-WHAT_DOES__VALID_SIGNING_IDENTITY_NOT_FOUND__MEAN_AND_HOW_DO_I_RESOLVE_IT_
 {0} - The name of the identity, such as 'iPhone Developer'.</comment>
     </data>
   <data name="M0125" xml:space="preserve">
-        <value>검색된 서명 ID:
-        </value>
+        <value>검색된 서명 ID:</value>
     </data>
   <data name="M0126" xml:space="preserve">
-        <value>'{0}' 인증서가 '{1}' 접두사와 일치하지 않습니다.
-        </value>
+        <value>'{0}' 인증서가 '{1}' 접두사와 일치하지 않습니다.</value>
     </data>
   <data name="M0127" xml:space="preserve">
-        <value>'{0}' 인증서가 만료되었음({1})
-        </value>
+        <value>'{0}' 인증서가 만료되었음({1})</value>
     </data>
   <data name="E0128" xml:space="preserve">
-        <value>키 집합에서 유효한 {0} 코드 서명 키를 찾을 수 없습니다. https://developer.apple.com에서 코드 서명 인증서를 요청해야 합니다.
-        </value>
+        <value>키 집합에서 유효한 {0} 코드 서명 키를 찾을 수 없습니다. https://developer.apple.com에서 코드 서명 인증서를 요청해야 합니다.</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.</comment>
     </data>
   <data name="M0129" xml:space="preserve">
-        <value>'{0}' 인증서가 '{1}'과(와) 일치하지 않습니다.
-        </value>
+        <value>'{0}' 인증서가 '{1}'과(와) 일치하지 않습니다.</value>
     </data>
   <data name="E0130" xml:space="preserve">
-        <value>{0} 코드 서명 키 '{1}'을(를) 키 집합에서 찾을 수 없습니다.
-        </value>
+        <value>{0} 코드 서명 키 '{1}'을(를) 키 집합에서 찾을 수 없습니다.</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.
 {1} - The name of the code signing key, such as 'Apple Development'.</comment>
     </data>
   <data name="E0131" xml:space="preserve">
-        <value>{1}에서 {0}에 대해 사용 가능한 프로비저닝 프로필을 찾을 수 없습니다.
-        </value>
+        <value>{0}에서 {1}에 대해 사용 가능한 프로비저닝 프로필을 찾을 수 없습니다.</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The app bundle name, such as 'YouriOSApp.app'
 {1} - The platform name, such as 'iOS'.</comment>
     </data>
   <data name="M0132" xml:space="preserve">
-        <value>'{0}'이(가) '{1}'과(와) 일치하지 않습니다.
-        </value>
+        <value>'{0}' 프로비저닝 프로필에서 '{1}'({2}) 허용한 인증서가 '{3}'({4}) 인증서와 일치하지 않습니다.</value>
     </data>
   <data name="E0133" xml:space="preserve">
-        <value>설치된 프로비저닝 프로필이 설치된 {0} {1} 서명 ID와 일치하지 않습니다.
-        </value>
+        <value>설치된 프로비저닝 프로필이 설치된 {0} {1} 서명 ID와 일치하지 않습니다.</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.
 {1} - The app bundle name, such as 'YouriOSApp.app'</comment>
     </data>
   <data name="M0134" xml:space="preserve">
-        <value>호환 가능한 AppID와 일치하는 프로비저닝 프로필을 찾고, 일치하는(와일드카드) ID가 가장 긴 프로필만 유지합니다.
-        </value>
+        <value>호환 가능한 AppID와 일치하는 프로비저닝 프로필을 찾고, 일치하는(와일드카드) ID가 가장 긴 프로필만 유지합니다.</value>
     </data>
   <data name="M0135" xml:space="preserve">
-        <value>AppID: 더 일치하는 항목({1})이 있으므로 {0}은(는) 제외되었습니다.
-        </value>
+        <value>더 적합한 일치 항목인 {2}(AppId {3} 사용)을(를) 발견하여 {0} AppId를 사용하는 {0} 프로필은 제외했습니다.</value>
     </data>
   <data name="M0136" xml:space="preserve">
-        <value>AppID: 이미 더 일치하는 항목({1})이 있으므로 {0}은(는) 제외되었습니다.
-        </value>
+        <value>AppID: 이미 더 일치하는 항목({0})이 있으므로 {1}은(는) 제외되었습니다.</value>
     </data>
   <data name="W0137" xml:space="preserve">
-        <value>설치된 프로비저닝 프로필이 번들 식별자와 일치하지 않습니다.
-        </value>
+        <value>설치된 프로비전 프로필 중에 번들 식별자와 일치하는 것이 없습니다.</value>
     </data>
   <data name="M0138" xml:space="preserve">
-        <value>여러 프로비저닝 프로필이 번들 식별자와 일치하므로 처음 일치를 사용합니다.
-        </value>
+        <value>여러 프로비전 프로필이 번들 식별자와 일치합니다. 일치하는 첫 번째 항목을 사용합니다.</value>
     </data>
   <data name="E0139" xml:space="preserve">
-        <value>{0}은(는) CFBundleIdentifier를 정의하지 않음
-        </value>
+        <value>{0}은(는) CFBundleIdentifier를 정의하지 않음</value>
     </data>
   <data name="E0140" xml:space="preserve">
-        <value>지정한 {0} 프로비저닝 프로필 '{1}'을(를) 찾을 수 없음
-        </value>
+        <value>{0}지정한 프로비저닝 프로필 '{1}'을(를) 찾을 수 없습니다.</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.
 {1} - The provisioning profile ID. A string such as: 'f35b0040-2be5-4b1c-a1d6-59ae85047fad'</comment>
     </data>
   <data name="E0141" xml:space="preserve">
-        <value>프로젝트 번들 ID '{0}'이(가) 지정한 프로비저닝 프로필 '{1}'과(와) 일치하지 않음
-        </value>
+        <value>프로젝트 번들 ID '{0}'이(가) 지정한 프로비저닝 프로필 '{1}'과(와) 일치하지 않음</value>
     </data>
   <data name="M0142" xml:space="preserve">
-        <value>여러 서명 ID가 '{0}'과(와) 일치하므로 처음 일치를 사용합니다.
-        </value>
+        <value>여러 서명 ID가 '{0}'과(와) 일치하므로 처음 일치를 사용합니다.</value>
     </data>
   <data name="M0143" xml:space="preserve">
-        <value>여러 서명 ID를 찾았습니다. 첫 번째 ID를 사용합니다.
-        </value>
+        <value>여러 서명 ID를 찾았습니다. 첫 번째 ID를 사용합니다.</value>
     </data>
   <data name="E0144" xml:space="preserve">
-        <value>지정한 {0} 프로비저닝 프로필 '{1}'을(를) 찾을 수 없음
-        </value>
+        <value>{0}지정한 프로비저닝 프로필 '{1}'을(를) 찾을 수 없습니다.</value>
     </data>
   <data name="E0145" xml:space="preserve">
-        <value>지정한 프로비저닝 프로필 '{1}'과(와) 일치하는 {0} 서명 ID가 없습니다.
-        </value>
+        <value>지정한 프로비저닝 프로필 '{0}'과(와) 일치하는 {1} 서명 ID가 없습니다.</value>
     </data>
   <data name="E0146" xml:space="preserve">
-        <value>번들 식별자 '{0}'이(가) 선택한 서명 ID '{0}'에 대해 설치된 프로비저닝 프로필과 일치하지 않습니다.
-        </value>
+        <value>번들 식별자 '{0}'이(가) 선택한 서명 ID '{0}'에 대한 설치된 프로비저닝 프로필과 일치하지 않습니다.</value>
     </data>
   <data name="E0147" xml:space="preserve">
-        <value>번들 식별자 '{0}'이(가) 선택한 서명 ID '{0}'에 대해 설치된 프로비저닝 프로필과 일치하지 않습니다.
-        </value>
+        <value>번들 식별자 '{0}'이(가) 선택한 서명 ID '{0}'에 대한 설치된 프로비저닝 프로필과 일치하지 않습니다.</value>
     </data>
   <data name="E0148" xml:space="preserve">
-        <value>번들 식별자 '{0}'이(가) 설치된 프로비저닝 프로필과 일치하지 않습니다.
-        </value>
+        <value>번들 식별자 '{0}'이(가) 설치된 프로비저닝 프로필과 일치하지 않습니다.</value>
     </data>
   <data name="M0149" xml:space="preserve">
-        <value>  {0}은(는) {1}에 있습니다.
-        </value>
+        <value>  {0} 발견 위치: {1}</value>
         <comment>A file was found at a location.
 {0} - The '%(LogicalName)' of the file, or a relative path.
 {1} - The location the file was found.</comment>
     </data>
   <data name="M0149b" xml:space="preserve">
-        <value>Discarded '{0}' with logical name '{1}' because the logical name does not match '{2}'</value>
+        <value>논리 이름이 '{2}'과(와) 일치하지 않으므로 논리 이름이 '{1}'인 '{0}'이(가) 삭제되었습니다.</value>
         <comment>{0} - A path to a file.</comment>
     </data>
   <data name="E0150" xml:space="preserve">
-        <value>  AssemblyPath는 null이거나 비워 둘 수 없음
-        </value>
+        <value>  AssemblyPath는 null이거나 비워 둘 수 없음</value>
     </data>
   <data name="M0151" xml:space="preserve">
-        <value>생성된 번들 이름: {0}
-        </value>
+        <value>생성된 번들 이름: {0}</value>
     </data>
   <data name="E0152" xml:space="preserve">
-        <value>지정된 속성이 없습니다.
-        </value>
+        <value>지정된 속성이 없습니다.</value>
     </data>
   <data name="E0153" xml:space="preserve">
-        <value>'{0}'의 사전에 키가 포함되어 있지 않음: {1}
-        </value>
+        <value>'{0}'의 사전에 키가 포함되어 있지 않음: {1}</value>
     </data>
   <data name="E0154" xml:space="preserve">
-        <value>배열 인덱스({0})를 구문 분석할 수 없음
-        </value>
+        <value>배열 인덱스({0})를 구문 분석할 수 없음</value>
     </data>
   <data name="E0155" xml:space="preserve">
-        <value>배열 인덱스가 '{0}' 항목의 범위를 벗어남
-        </value>
+        <value>배열 인덱스가 '{0}' 항목의 범위를 벗어남</value>
     </data>
   <data name="E0156" xml:space="preserve">
-        <value>{0} 값은 자식 속성을 지원하지 않습니다.
-        </value>
+        <value>{0} 값은 자식 속성을 지원하지 않습니다.</value>
         <comment>The type of value in a '.plist' file (see: https://en.wikipedia.org/wiki/Property_list), such as a number or string cannot contain child values.
 {0} - The value type, such as 'NSString'.</comment>
     </data>
   <data name="E0157" xml:space="preserve">
-        <value>{0} 값 가져오기는 지원되지 않습니다.
-        </value>
+        <value>{0} 값 가져오기는 지원되지 않습니다.</value>
     </data>
   <data name="E0158" xml:space="preserve">
-        <value>'{0}' 파일이 없습니다.
-        </value>
+        <value>'{0}' 파일이 없습니다.</value>
     </data>
   <data name="E0159" xml:space="preserve">
-        <value>'{0}' 파일이 '{1}'과(와) 충돌합니다.
-        </value>
+        <value>'{0}' 파일이 '{1}'과(와) 충돌합니다.</value>
     </data>
   <data name="E0160" xml:space="preserve">
-        <value>Watch 앱/확장에는 Xcode 6.2 이상이 필요합니다. 현재 Xcode 버전은 {0}입니다.
-        </value>
+        <value>Watch 앱/확장에는 Xcode 6.2 이상이 필요합니다. 현재 Xcode 버전은 {0}입니다.</value>
     </data>
   <data name="E0161" xml:space="preserve">
-        <value>항목에는 계산된 논리 이름이 있어야 합니다.
-        </value>
+        <value>항목에는 계산된 논리 이름이 있어야 합니다.</value>
     </data>
   <data name="M0162" xml:space="preserve">
-        <value>중복된 항목({0})을 건너뛰었음
-        </value>
+        <value>중복된 항목({0})을 건너뛰었음</value>
     </data>
   <data name="M0163" xml:space="preserve">
-        <value>파일이 없음, 생성 예정: {0}
-        </value>
+        <value>{0} 파일이 없어서 생성 예정입니다.</value>
     </data>
   <data name="M0164" xml:space="preserve">
-        <value>'{0}' 디렉터리를 생성하는 중
-        </value>
+        <value>'{0}' 디렉터리를 만드는 중</value>
     </data>
   <data name="M0165" xml:space="preserve">
-        <value>'{0}'에서 '{1}'(으)로 파일 복사 중
-        </value>
+        <value>'{0}'에서 '{1}'(으)로 파일 복사 중</value>
     </data>
   <data name="E0166" xml:space="preserve">
-        <value>DestinationFolder 또는 DestinationFiles 중 하나만 지정해야 합니다.
-        </value>
+        <value>DestinationFolder 또는 DestinationFiles 중 하나만 지정해야 합니다.</value>
     </data>
   <data name="E0167" xml:space="preserve">
-        <value>DestinationFiles의 수는 SourceFiles의 수와 일치해야 합니다.
-        </value>
+        <value>DestinationFiles의 수는 SourceFiles의 수와 일치해야 합니다.</value>
     </data>
   <data name="M0168" xml:space="preserve">
-        <value>  프레임워크 어셈블리({0})를 건너뛰는 중
+        <value>  프레임워크 어셈블리({0})를 건너뛰는 중</value>
+    </data>
+  <data name="M0169" xml:space="preserve">
+        <value>'{0}'에서 '{1}'로 경로가 조정됨
         </value>
     </data>
   <data name="E0169" xml:space="preserve">
-        <value>알 수 없는 대상 프레임워크 식별자({0})입니다.
-        </value>
+        <value>알 수 없는 대상 프레임워크 식별자({0})입니다.</value>
     </data>
   <data name="E0170" xml:space="preserve">
-        <value>{1}에서 {0}을(를) 찾을 수 없습니다.
-        </value>
+        <value>{1}에서 '{0}'을(를) 찾을 수 없습니다.</value>
+    </data>
+  <data name="M0170" xml:space="preserve">
+        <value>시뮬레이터가 arm64를 지원하지 않습니다.</value>
+        <comment>Shown when a simulator only supports architectures that are no longer supported by the iOS or tvOS workloads.</comment>
     </data>
   <data name="E0171" xml:space="preserve">
-        <value>{0} SDK가 설치되지 않았습니다.
-        </value>
+        <value>{0} SDK가 설치되지 않았습니다.</value>
     </data>
   <data name="E0172" xml:space="preserve">
-        <value>{0} SDK 버전 '{1}'이(가) 설치되지 않았으며 최신 버전을 찾을 수 없습니다.
-        </value>
+        <value>{0} SDK 버전 '{1}'이(가) 설치되지 않았으며 최신 버전을 찾을 수 없습니다.</value>
     </data>
   <data name="E0173" xml:space="preserve">
-        <value>{0} SDK 버전 '{1}'이(가) 설치되지 않았습니다. 대신 최신 버전 '{2}'을(를) 사용합니다.
-        </value>
+        <value>{0} SDK 버전 '{1}'이(가) 설치되지 않았습니다. 대신 최신 버전 '{2}'을(를) 사용합니다.</value>
     </data>
   <data name="E0174" xml:space="preserve">
-        <value>xcframework {0}의 형식이 잘못되었거나 알 수 없어 처리할 수 없습니다.</value>
+        <value>예기치 않은 오류 {2}(으)로 인해 {1}의 xcframework {0}을(를) 해결할 수 없습니다.</value>
+    </data>
+  <data name="E0174a" xml:space="preserve">
+        <value>xcframework {0}은(는) 형식이 잘못되었거나 알 수 없는 형식이어서 처리할 수 없습니다. xcframework의 Info.plist의 'CFBundlePackageType'의 값이 'XFWK'여야 하는데, 현재 값은 '{1}'입니다.</value>
+    </data>
+  <data name="E0174b" xml:space="preserve">
+        <value>xcframework {0}은(는) 형식이 잘못되었거나 알 수 없는 형식이어서 처리할 수 없습니다. xcframework의 Info.plist에 'AvailableLibraries' 항목이 하나도 없습니다.</value>
+    </data>
+  <data name="E0174c" xml:space="preserve">
+        <value>xcframework {0}은(는) 형식이 잘못되었거나 알 수 없는 형식이어서 처리할 수 없습니다. xcframework의 Info.plist에 몇몇 'AvailableLibraries' 항목이 있어야 하는데, 항목이 하나도 없습니다.</value>
     </data>
   <data name="E0175" xml:space="preserve">
-        <value>내부 '{0}'에 일치하는 프레임워크가 없습니다. SupportedPlatform: '{0}', SupportedPlatformVariant: '{1}', SupportedArchitectures: '{2}'.</value>
+        <value>내부 '{0}'에 일치하는 프레임워크가 없습니다. SupportedPlatform: '{1}', SupportedPlatformVariant: '{2}', SupportedArchitectures: '{3}'.</value>
         <comment>
             Do not translate: 'SupportedPlatform', 'SupportedPlatformVariant', 'SupportedArchitectures' (they're keys inside a file with key/value pairs))
         </comment>
     </data>
   <data name="W0176" xml:space="preserve">
-        <value>'{0}' 옵션과 '{1}' 옵션이 충돌합니다. '{1}'은(는) 무시됩니다.
-        </value>
+        <value>'{0}' 옵션과 '{1}' 옵션이 충돌합니다. '{1}'은(는) 무시됩니다.</value>
     </data>
   <data name="E0177" xml:space="preserve">
         <value>ISshCommands 인스턴스를 가져올 수 없습니다. Mac과의 연결이 유효한지 확인하세요.</value>
@@ -725,279 +574,224 @@
             NativeResource: do not translate (this is the name of an item in the project file).
         </comment>
     </data>
+  <data name="E0191" xml:space="preserve">
+        <value>이 버전의 {0}용 .NET({1})에는 Xcode {2}이(가) 필요합니다. 현재 Xcode 버전은 {3}입니다. Xcode {2}을(를) 설치하거나 {0}의 다른 버전의 .NET을 사용하세요. 자세한 내용은 https://aka.ms/xcode-requirement를 참조하세요.</value>
+        <comments>
+            0: platform (iOS, tvOS, macOS or Mac Catalyst)
+            1: version
+            2: version
+            3: version
+        </comments>
+    </data>
+  <data name="E0192" xml:space="preserve">
+        <value>PrepareAssemblies 작업이 특정 오류를 보고하지 않고 실패했습니다. 자세한 내용을 보려면 세부 정보 표시를 높여 다시 빌드하세요.</value>
+    </data>
   <data name="E7001" xml:space="preserve">
-        <value>WiFi 디버거 설정의 호스트 IP를 확인할 수 없습니다.
-        </value>
+        <value>WiFi 디버거 설정의 호스트 IP를 확인할 수 없습니다.</value>
     </data>
   <data name="E7002" xml:space="preserve">
-        <value>이 머신에 네트워크 어댑터가 없습니다. 네트워크 어댑터는 WiFi를 통해 디바이스에서 디버깅 또는 프로파일링할 때 필요합니다.
-        </value>
+        <value>이 머신에 네트워크 어댑터가 없습니다. 네트워크 어댑터는 WiFi를 통해 디바이스에서 디버깅 또는 프로파일링할 때 필요합니다.</value>
     </data>
   <data name="E7003" xml:space="preserve">
-        <value>앱 확장 '{0}'에 Info.plist가 포함되어 있지 않습니다.
-        </value>
+        <value>앱 확장 '{0}'에 Info.plist가 포함되어 있지 않습니다.</value>
     </data>
   <data name="E7004" xml:space="preserve">
-        <value>앱 확장 '{0}'에서 CFBundleIdentifier를 지정하지 않았습니다.
-        </value>
+        <value>앱 확장 '{0}'에서 CFBundleIdentifier를 지정하지 않았습니다.</value>
     </data>
   <data name="E7005" xml:space="preserve">
-        <value>앱 확장 '{0}'에서 CFBundleExecutable을 지정하지 않았습니다.
-        </value>
+        <value>앱 확장 '{0}'에서 CFBundleExecutable을 지정하지 않았습니다.</value>
     </data>
   <data name="E7006" xml:space="preserve">
-        <value>앱 확장 '{0}'에 잘못된 CFBundleIdentifier({1})가 있는데, 이는 기본 앱 번들의 CFBundleIdentifier({2})로 시작되지 않습니다.
-        </value>
+        <value>앱 확장 '{0}'에 잘못된 CFBundleIdentifier({1})가 있는데, 이는 기본 앱 번들의 CFBundleIdentifier({2})로 시작되지 않습니다.</value>
     </data>
   <data name="E7007" xml:space="preserve">
-        <value>앱 확장 '{0}'에 적합하지 않은 접미사인 ".key"로 끝나는 CFBundleIdentifier({1})가 있습니다.
-        </value>
+        <value>앱 확장 '{0}'에 적합하지 않은 접미사인 ".key"로 끝나는 CFBundleIdentifier({1})가 있습니다.</value>
     </data>
   <data name="E7008" xml:space="preserve">
-        <value>앱 확장 '{0}'에서 CFBundleShortVersionString을 지정하지 않았습니다.
-        </value>
+        <value>앱 확장 '{0}'에서 CFBundleShortVersionString을 지정하지 않았습니다.</value>
     </data>
   <data name="E7009" xml:space="preserve">
-        <value>앱 확장 '{0}'에 잘못된 Info.plist가 있으며, NSExtension 사전이 포함되어 있지 않습니다.
-        </value>
+        <value>앱 확장 '{0}'에 잘못된 Info.plist가 있으며, NSExtension 사전이 포함되어 있지 않습니다.</value>
     </data>
   <data name="E7010" xml:space="preserve">
-        <value>앱 확장 '{0}'에 잘못된 Info.plist가 있으며, NSExtension 사전에 NSExtensionPointIdentifier 값이 포함되어 있지 않습니다.
-        </value>
+        <value>앱 확장 '{0}'에 잘못된 Info.plist가 있으며, NSExtension 사전에 NSExtensionPointIdentifier 값이 포함되어 있지 않습니다.</value>
     </data>
   <!-- E7011: not used anymore -->
   <!-- E7012: not used anymore -->
   <!-- E7013: not used anymore -->
   <data name="E7014" xml:space="preserve">
-        <value>Watch 앱 '{0}'에 Info.plist가 포함되어 있지 않습니다.
-        </value>
+        <value>Watch 앱 '{0}'에 Info.plist가 포함되어 있지 않습니다.</value>
     </data>
   <data name="E7015" xml:space="preserve">
-        <value>Watch 앱 '{0}'에서 CFBundleIdentifier를 지정하지 않았습니다.
-        </value>
+        <value>Watch 앱 '{0}'에서 CFBundleIdentifier를 지정하지 않았습니다.</value>
     </data>
   <data name="E7016" xml:space="preserve">
-        <value>Watch 앱 '{0}'에 잘못된 CFBundleIdentifier({1})가 있는데, 이는 기본 앱 번들의 CFBundleIdentifier({2})로 시작되지 않습니다.
-        </value>
+        <value>Watch 앱 '{0}'에 잘못된 CFBundleIdentifier({1})가 있는데, 이는 기본 앱 번들의 CFBundleIdentifier({2})로 시작되지 않습니다.</value>
     </data>
   <data name="E7017" xml:space="preserve">
-        <value>Watch 앱 '{0}'에 유효한 UIDeviceFamily 값이 없습니다. 'Watch(4)'를 예상했지만 '{1}({2})'이(가) 검색되었습니다.
-        </value>
+        <value>Watch 앱 '{0}'에 유효한 UIDeviceFamily 값이 없습니다. 'Watch(4)'를 예상했지만 '{1}({2})'이(가) 검색되었습니다.</value>
     </data>
   <data name="E7018" xml:space="preserve">
-        <value>Watch 앱 '{name}'에서 CFBundleExecutable을 지정하지 않았습니다.
-        </value>
+        <value>Watch 앱 '{name}'에서 CFBundleExecutable을 지정하지 않았습니다.</value>
     </data>
   <data name="E7019" xml:space="preserve">
-        <value>Watch 앱 '{0}'에 잘못된 WKCompanionAppBundleIdentifier 값('{1}')이 있으며, 기본 앱 번들의 CFBundleIdentifier('{2}')와 일치하지 않습니다.
-        </value>
+        <value>Watch 앱 '{0}'에 잘못된 WKCompanionAppBundleIdentifier 값('{1}')이 있으며, 기본 앱 번들의 CFBundleIdentifier('{2}')와 일치하지 않습니다.</value>
     </data>
   <data name="E7020" xml:space="preserve">
-        <value>Watch 앱 '{0}'에 잘못된 Info.plist가 있습니다. WKWatchKitApp 키가 있어야 하며 값이 'true'여야 합니다.
-        </value>
+        <value>Watch 앱 '{0}'에 잘못된 Info.plist가 있습니다. WKWatchKitApp 키가 있어야 하며 값이 'true'여야 합니다.</value>
     </data>
   <data name="E7021" xml:space="preserve">
-        <value>Watch 앱 '{0}'에 잘못된 Info.plist가 있습니다. LSRequiresIPhoneOS 키가 없어야 합니다.
-        </value>
+        <value>Watch 앱 '{0}'에 잘못된 Info.plist가 있습니다. LSRequiresIPhoneOS 키가 없어야 합니다.</value>
     </data>
   <data name="E7022" xml:space="preserve">
-        <value>Watch 앱 '{0}'에 어떤 Watch 확장도 포함되어 있지 않습니다.
-        </value>
+        <value>Watch 앱 '{0}'에 어떤 Watch 확장도 포함되어 있지 않습니다.</value>
     </data>
   <data name="E7022_A" xml:space="preserve">
-        <value>Watch 앱 '{0}'에 Watch 확장이 포함되어 있지 않습니다.
-        </value>
+        <value>Watch 앱 '{0}'에 Watch 확장이 포함되어 있지 않습니다.</value>
         <comment>The watchOS Application does not contain a watchOS extension, see: https://developer.apple.com/documentation/watchkit
 {0} - The app bundle name, such as 'YourWatchOSApp.app'</comment>
     </data>
   <data name="E7023" xml:space="preserve">
-        <value>Watch 확장 '{0}'에 Info.plist가 포함되어 있지 않습니다.
-        </value>
+        <value>Watch 확장 '{0}'에 Info.plist가 포함되어 있지 않습니다.</value>
     </data>
   <data name="E7024" xml:space="preserve">
-        <value>Watch 확장 '{0}'에서 CFBundleIdentifier를 지정하지 않았습니다.
-        </value>
+        <value>Watch 확장 '{0}'에서 CFBundleIdentifier를 지정하지 않았습니다.</value>
     </data>
   <data name="E7025" xml:space="preserve">
-        <value>Watch 확장 '{0}'에서 CFBundleExecutable을 지정하지 않았습니다.
-        </value>
+        <value>Watch 확장 '{0}'에서 CFBundleExecutable을 지정하지 않았습니다.</value>
     </data>
   <data name="E7026" xml:space="preserve">
-        <value>Watch 확장 '{0}'에 잘못된 CFBundleIdentifier({1})가 있는데, 이는 기본 앱 번들의 CFBundleIdentifier({2})로 시작되지 않습니다.
-        </value>
+        <value>Watch 확장 '{0}'에 잘못된 CFBundleIdentifier({1})가 있는데, 이는 기본 앱 번들의 CFBundleIdentifier({2})로 시작되지 않습니다.</value>
     </data>
   <data name="E7027" xml:space="preserve">
-        <value>Watch 확장 '{0}'에 적합하지 않은 접미사인 ".key"로 끝나는 CFBundleIdentifier({1})가 있습니다.
-        </value>
+        <value>Watch 확장 '{0}'에 적합하지 않은 접미사인 ".key"로 끝나는 CFBundleIdentifier({1})가 있습니다.</value>
     </data>
   <data name="E7028" xml:space="preserve">
-        <value>Watch 확장 '{0}'에 잘못된 Info.plist가 있으며, NSExtension 사전이 포함되어 있지 않습니다.
-        </value>
+        <value>Watch 확장 '{0}'에 잘못된 Info.plist가 있으며, NSExtension 사전이 포함되어 있지 않습니다.</value>
     </data>
   <data name="E7029" xml:space="preserve">
-        <value>Watch 확장 '{0}'에 잘못된 Info.plist가 있으며, NSExtensionPointIdentifier는 'com.apple.watchkit'여야 합니다.
-        </value>
+        <value>Watch 확장 '{0}'에 잘못된 Info.plist가 있으며, NSExtensionPointIdentifier는 'com.apple.watchkit'여야 합니다.</value>
     </data>
   <data name="E7029_A" xml:space="preserve">
-        <value>Watch 확장 '{0}'에 잘못된 Info.plist가 있으며, NSExtension 사전에 NSExtensionPointIdentifier가 포함되어 있어야 합니다.
-        </value>
+        <value>Watch 확장 '{0}'에 잘못된 Info.plist가 있으며, NSExtension 사전에 NSExtensionPointIdentifier가 포함되어 있어야 합니다.</value>
     </data>
   <data name="E7030" xml:space="preserve">
-        <value>Watch 확장 '{0}'에 잘못된 Info.plist가 있으며, NSExtension 사전에 NSExtensionAttributes가 포함되어 있어야 합니다.
-        </value>
+        <value>Watch 확장 '{0}'에 잘못된 Info.plist가 있으며, NSExtension 사전에 NSExtensionAttributes가 포함되어 있어야 합니다.</value>
     </data>
   <data name="E7031" xml:space="preserve">
-        <value>Watch 확장 '{0}'에 잘못된 WKAppBundleIdentifier 값('{1}')이 있는데, 이는 상위 Watch 앱 번들의 CFBundleIdentifier('{2}')와 일치하지 않습니다.
-        </value>
+        <value>Watch 확장 '{0}'에 잘못된 WKAppBundleIdentifier 값('{1}')이 있는데, 이는 상위 Watch 앱 번들의 CFBundleIdentifier('{2}')와 일치하지 않습니다.</value>
     </data>
   <data name="E7031_A" xml:space="preserve">
-        <value>Watch 확장 '{0}'에 잘못된 Info.plist가 있으며, NSExtensionAttributes 사전에 WKAppBundleIdentifier가 포함되어 있어야 합니다.
-        </value>
+        <value>Watch 확장 '{0}'에 잘못된 Info.plist가 있으며, NSExtensionAttributes 사전에 WKAppBundleIdentifier가 포함되어 있어야 합니다.</value>
     </data>
   <data name="E7032" xml:space="preserve">
-        <value>WatchKit 확장 '{0}'에 잘못된 Info.plist가 있으며, UIRequiredDeviceCapabilities 사전에 'watch-companion' 기능이 포함되어 있지 않아야 합니다.
-        </value>
+        <value>WatchKit 확장 '{0}'에 잘못된 Info.plist가 있으며, UIRequiredDeviceCapabilities 사전에 'watch-companion' 기능이 포함되어 있지 않아야 합니다.</value>
     </data>
   <data name="E7032_A" xml:space="preserve">
-        <value>WatchKit 확장 '{0}'에 잘못된 Info.plist가 있으며, UIRequiredDeviceCapabilities 배열에 'watch-companion' 기능이 포함되어 있지 않아야 합니다.
-        </value>
+        <value>WatchKit 확장 '{0}'에 잘못된 Info.plist가 있으며, UIRequiredDeviceCapabilities 배열에 'watch-companion' 기능이 포함되어 있지 않아야 합니다.</value>
     </data>
   <data name="E7033" xml:space="preserve">
-        <value>Watch 앱 '{0}'에 Info.plist가 포함되어 있지 않습니다.
-        </value>
+        <value>Watch 앱 '{0}'에 Info.plist가 포함되어 있지 않습니다.</value>
     </data>
   <data name="E7034" xml:space="preserve">
-        <value>Watch 앱 '{0}'에서 CFBundleIdentifier를 지정하지 않았습니다.
-        </value>
+        <value>Watch 앱 '{0}'에서 CFBundleIdentifier를 지정하지 않았습니다.</value>
     </data>
   <data name="E7035" xml:space="preserve">
-        <value>Watch 앱 '{0}'에 유효한 UIDeviceFamily 값이 없습니다. '{1}'을(를) 예상했지만 '{2}({3})'이(가) 검색되었습니다.
-        </value>
+        <value>Watch 앱 '{0}'에 유효한 UIDeviceFamily 값이 없습니다. '{1}'을(를) 예상했지만 '{2}({3})'이(가) 검색되었습니다.</value>
     </data>
   <data name="E7036" xml:space="preserve">
-        <value>Watch 앱 '{0}'에서 CFBundleExecutable을 지정하지 않았습니다.
-        </value>
+        <value>Watch 앱 '{0}'에서 CFBundleExecutable을 지정하지 않았습니다.</value>
     </data>
   <data name="E7037" xml:space="preserve">
-        <value>WatchKit 확장 '{0}'에 잘못된 WKAppBundleIdentifier 값('{1}')이 있는데, 이는 Watch 앱의 CFBundleIdentifier('{2}')와 일치하지 않습니다.
-        </value>
+        <value>WatchKit 확장 '{0}'에 잘못된 WKAppBundleIdentifier 값('{1}')이 있는데, 이는 Watch 앱의 CFBundleIdentifier('{2}')와 일치하지 않습니다.</value>
     </data>
   <data name="E7038" xml:space="preserve">
-        <value>Watch 앱 '{0}'에 잘못된 WKCompanionAppBundleIdentifier 값('{1}')이 있으며, 기본 앱 번들의 CFBundleIdentifier('{2}')와 일치하지 않습니다.
-        </value>
+        <value>Watch 앱 '{0}'에 잘못된 WKCompanionAppBundleIdentifier 값('{1}')이 있으며, 기본 앱 번들의 CFBundleIdentifier('{2}')와 일치하지 않습니다.</value>
     </data>
   <data name="E7038_A" xml:space="preserve">
-        <value>Watch 앱 '{0}'에 잘못된 Info.plist가 있습니다. WKCompanionAppBundleIdentifier가 있어야 하며 기본 앱 번들의 CFBundleIdentifier와 일치해야 합니다.
-        </value>
+        <value>Watch 앱 '{0}'에 잘못된 Info.plist가 있습니다. WKCompanionAppBundleIdentifier가 있어야 하며 기본 앱 번들의 CFBundleIdentifier와 일치해야 합니다.</value>
     </data>
   <data name="E7039" xml:space="preserve">
-        <value>Watch 앱 '{0}'에 잘못된 Info.plist가 있습니다. LSRequiresIPhoneOS 키가 없어야 합니다.
-        </value>
+        <value>Watch 앱 '{0}'에 잘못된 Info.plist가 있습니다. LSRequiresIPhoneOS 키가 없어야 합니다.</value>
     </data>
   <data name="E7040" xml:space="preserve">
-        <value>앱 번들 {0}에 Info.plist가 포함되어 있지 않습니다.
-        </value>
+        <value>앱 번들 {0}에 Info.plist가 포함되어 있지 않습니다.</value>
     </data>
   <data name="E7041" xml:space="preserve">
-        <value>{0}에서 CFBundleIdentifier를 지정하지 않습니다.
-        </value>
+        <value>{0}에서 CFBundleIdentifier를 지정하지 않습니다.</value>
     </data>
   <data name="E7042" xml:space="preserve">
-        <value>{0}에서 CFBundleExecutable을 지정하지 않습니다.
-        </value>
+        <value>{0}에서 CFBundleExecutable을 지정하지 않습니다.</value>
     </data>
   <data name="E7043" xml:space="preserve">
-        <value>{0}에서 CFBundleSupportedPlatforms를 지정하지 않습니다.
-        </value>
+        <value>{0}에서 CFBundleSupportedPlatforms를 지정하지 않습니다.</value>
     </data>
   <data name="E7044" xml:space="preserve">
-        <value>{0}에서 UIDeviceFamily를 지정하지 않습니다.
-        </value>
+        <value>{0}에서 UIDeviceFamily를 지정하지 않습니다.</value>
     </data>
   <data name="E7044_A" xml:space="preserve">
-        <value>{0}이(가) 잘못되었습니다. UIDeviceFamily 키에 '{1}'에 대한 값이 포함되어 있어야 합니다.
-        </value>
+        <value>{0}이(가) 잘못되었습니다. UIDeviceFamily 키에 '{1}'에 대한 값이 포함되어 있어야 합니다.</value>
     </data>
   <data name="E7045" xml:space="preserve">
-        <value>인식할 수 없는 형식: {Type}
-        </value>
+        <value>인식할 수 없는 형식: {Type}</value>
     </data>
   <data name="E7046" xml:space="preserve">
-        <value>추가: '{0}' 항목이 잘못 지정됨
-        </value>
+        <value>추가: '{0}' 항목이 잘못 지정됨</value>
     </data>
   <data name="E7047" xml:space="preserve">
-        <value>추가: '{0}' 항목에 잘못된 배열 인덱스가 포함되어 있음
-        </value>
+        <value>추가: '{0}' 항목에 잘못된 배열 인덱스가 포함되어 있음</value>
     </data>
   <data name="E7048" xml:space="preserve">
-        <value>추가: '{0}' 항목이 이미 있음
-        </value>
+        <value>추가: '{0}' 항목이 이미 있음</value>
     </data>
   <data name="E7049" xml:space="preserve">
-        <value>추가: '{0}' 항목을 상위에 추가할 수 없음
-        </value>
+        <value>추가: '{0}' 항목을 상위에 추가할 수 없음</value>
     </data>
   <data name="E7050" xml:space="preserve">
-        <value>삭제: 상위에서 '{0}' 항목을 삭제할 수 없음
-        </value>
+        <value>삭제: 상위에서 '{0}' 항목을 삭제할 수 없음</value>
     </data>
   <data name="E7051" xml:space="preserve">
-        <value>삭제: '{0}' 항목에 잘못된 배열 인덱스가 포함되어 있음
-        </value>
+        <value>삭제: '{0}' 항목에 잘못된 배열 인덱스가 포함되어 있음</value>
     </data>
   <data name="E7052" xml:space="preserve">
-        <value>삭제: '{0}' 항목이 없음
-        </value>
+        <value>삭제: '{0}' 항목이 없음</value>
     </data>
   <data name="E7053" xml:space="preserve">
-        <value>가져오기: '{0}' 항목이 잘못 지정됨
-        </value>
+        <value>가져오기: '{0}' 항목이 잘못 지정됨</value>
     </data>
   <data name="E7054" xml:space="preserve">
-        <value>가져오기: '{0}' 항목에 잘못된 배열 인덱스가 포함되어 있음
-        </value>
+        <value>가져오기: '{0}' 항목에 잘못된 배열 인덱스가 포함되어 있음</value>
     </data>
   <data name="E7055" xml:space="preserve">
-        <value>가져오기: 파일을 읽는 동안 오류 발생: {0}
-        </value>
+        <value>가져오기: 파일을 읽는 동안 오류 발생: {0}</value>
     </data>
   <data name="E7056" xml:space="preserve">
-        <value>가져오기: '{0}' 항목을 상위에 추가할 수 없음
-        </value>
+        <value>가져오기: '{0}' 항목을 상위에 추가할 수 없음</value>
     </data>
   <data name="E7057" xml:space="preserve">
-        <value>병합: 사전에 배열 항목을 추가할 수 없음
-        </value>
+        <value>병합: 사전에 배열 항목을 추가할 수 없음</value>
         <comment>Array entries in a '.plist' file (see: https://en.wikipedia.org/wiki/Property_list), cannot be added to a dictionary.</comment>
     </data>
   <data name="E7058" xml:space="preserve">
-        <value>병합: 지정한 항목은 컨테이너여야 함
-        </value>
+        <value>병합: 지정한 항목은 컨테이너여야 함</value>
     </data>
   <data name="E7059" xml:space="preserve">
-        <value>병합: '{0}' 항목에 잘못된 배열 인덱스가 포함되어 있음
-        </value>
+        <value>병합: '{0}' 항목에 잘못된 배열 인덱스가 포함되어 있음</value>
     </data>
   <data name="E7060" xml:space="preserve">
-        <value>병합: '{0}' 항목이 없음
-        </value>
+        <value>병합: '{0}' 항목이 없음</value>
     </data>
   <data name="E7061" xml:space="preserve">
-        <value>병합: 파일을 읽는 동안 오류 발생: {0}
-        </value>
+        <value>병합: 파일을 읽는 동안 오류 발생: {0}</value>
     </data>
   <data name="E7062" xml:space="preserve">
-        <value>설정: '{0}' 항목이 잘못 지정됨
-        </value>
+        <value>설정: '{0}' 항목이 잘못 지정됨</value>
     </data>
   <data name="E7063" xml:space="preserve">
-        <value>설정: '{0}' 항목에 잘못된 배열 인덱스가 포함되어 있음
-        </value>
+        <value>설정: '{0}' 항목에 잘못된 배열 인덱스가 포함되어 있음</value>
     </data>
   <data name="E7064" xml:space="preserve">
-        <value>설정: '{0}' 항목이 없음
-        </value>
+        <value>설정: '{0}' 항목이 없음</value>
     </data>
   <!-- E7068: not in use anymore -->
   <!-- legacy only error -->
@@ -1142,7 +936,7 @@
         <value>UIDeviceFamily 값 '6'은 이 플랫폼에 유효하지 않습니다. Mac Catalyst에만 유효합니다.</value>
     </data>
   <data name="E7099" xml:space="preserve">
-        <value>UIDeviceFamily 값 '6'에는 macOS 11.0이 필요합니다. 프로젝트 파일의 'SupportedOSPlatformVersion'을 최소 14.0(macOS 11.0에 해당하는 Mac Catalyst 버전)으로 설정하세요. 현재 값은 {0}(macOS {1}와 동일)입니다.</value>
+        <value>UIDeviceFamily 값 '6'에는 macOS 11.0이 필요합니다. 프로젝트 파일의 'SupportedOSPlatformVersion'을 최소 14.0(macOS 11.0에 해당하는 Mac Catalyst 버전)으로 설정하세요. 현재 값은 {0}(macOS {1}과(와) 동일)입니다.</value>
     </data>
   <data name="W7100" xml:space="preserve">
         <value>바인딩 리소스 패키지를 찾을 수 없습니다. {0}</value>
@@ -1196,7 +990,7 @@
         <value>xcframework '{1}'에서 Info.plist '{0}'을(를) 로드할 수 없습니다.</value>
     </data>
   <data name="W7111" xml:space="preserve">
-        <value>'{0}' 디렉터리가 없습니다.</value>
+        <value>디렉터리 '{0}'이(가) 없습니다.</value>
     </data>
   <data name="E7112" xml:space="preserve">
         <value>zip 파일 '{1}'에서 파일 또는 디렉터리 '{0}'을(를) 찾을 수 없습니다.</value>
@@ -1234,46 +1028,53 @@
         </comment>
     </data>
   <data name="E7119" xml:space="preserve">
-        <value>Task execution was cancelled.</value>
+        <value>작업 실행이 취소되었습니다.</value>
         <comment></comment>
     </data>
   <data name="E7120" xml:space="preserve">
-        <value>Unable to compute the remote generator properties. Please file an issue at https://github.com/dotnet/macios/issues/new and attach the following file: {0}</value>
+        <value>원격 생성기 속성을 계산할 수 없습니다. https://github.com/dotnet/macios/issues/new에 문제를 제출하고 다음 파일을 첨부하세요. {0}</value>
         <comment>
             {0}: the path to a file
         </comment>
     </data>
   <data name="W7121" xml:space="preserve">
-        <value>Unable to parse the value '{0}' for the property 'MaxDegreeOfParallelism'. Falling back to the default value (number of processors / 2).</value>
+        <value>Unable to parse the value '{0}' for the property '{1}'. Falling back to the default value (number of processors / 2).</value>
         <comment>
             {0}: a developer-supplied property value.
-            MaxDegreeOfParallelism: name of the property (do not translate)
+            {1}: name of the property (do not translate)
+        </comment>
+    </data>
+  <data name="W7122" xml:space="preserve">
+        <value>The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2).</value>
+        <comment>
+            {0}: a developer-supplied property value.
+            {1}: name of the property (do not translate)
         </comment>
     </data>
   <data name="E7122" xml:space="preserve">
-        <value>A path exceeding max path was detected. Enabling long paths in Windows may help. For more information see https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation.</value>
+        <value>최대 경로를 초과하는 경로가 검색되었습니다. Windows에서 긴 경로를 사용하도록 설정하면 도움이 될 수 있습니다. 자세한 내용은 https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation을 참조하세요.</value>
     </data>
   <data name="E7123" xml:space="preserve">
-        <value>The app bundle '{0}' contains a subdirectory named 'Resources'. This is not allowed on this platform. Typically resource files should be in the root directory of the app bundle (or a custom subdirectory, but named anything other than 'Resources').</value>
+        <value>앱 번들 '{0}'에는 'Resources'라는 하위 디렉터리가 포함되어 있습니다. 이는 이 플랫폼에서는 허용되지 않습니다. 일반적으로 리소스 파일은 앱 번들의 루트 디렉터리(또는 'Resources'가 아닌 다른 이름의 사용자 지정 하위 디렉터리)에 있어야 합니다.</value>
         <comment>0: a path</comment>
     </data>
   <data name="E7124" xml:space="preserve">
-        <value>Can't compute the architecture for the archive for the RuntimeIdentifier '{0}' (unknown value)</value>
+        <value>RuntimeIdentifier '{0}'(알 수 없는 값)에 대해 보관의 아키텍처를 계산할 수 없습니다.</value>
         <comment>RuntimeIdentifier: don't translate (it's the name of a MSBuild property)</comment>
     </data>
   <data name="E7125" xml:space="preserve">
-        <value>Unable to parse the value '{0}' for the property '{1}.</value>
+        <value>'{1} 속성에 대한 '{0}' 값을 구문 분석할 수 없습니다.</value>
         <comment>
             {0}: user-provided value
             {1}: name of an MSBuild property
         </comment>
     </data>
   <data name="E7126" xml:space="preserve">
-        <value>The SupportedOSPlatformVersion value '{0}' in the project file is lower than the minimum value '{1}'.</value>
+        <value>프로젝트 파일의 SupportedOSPlatformVersion 값 '{0}'이(가) 최소값 '{1}'보다 낮습니다.</value>
         <comment>SupportedOSPlatformVersion: don't translate (it's the name of an MSBuild property)</comment>
     </data>
   <data name="E7127" xml:space="preserve">
-        <value>Can't find the AlternateAppIcon '{0}' among the image resources. There are {1} app icons in the image resources: {2}.</value>
+        <value>이미지 리소스에서 AlternateAppIcon '{0}'을(를) 찾을 수 없습니다. 이미지 리소스 {2}에 {1}개의 앱 아이콘이 있습니다.</value>
         <comment>
             * AlternateAppIcon: don't translate (it's the name of an MSBuild property)
             * {1}: count of image resources
@@ -1281,21 +1082,21 @@
         </comment>
     </data>
   <data name="E7128" xml:space="preserve">
-        <value>The image resource '{0}' is specified as both 'AppIcon' and 'AlternateAppIcon'.</value>
+        <value>이미지 리소스 '{0}'이(가) 'AppIcon'과 'AlternateAppIcon'으로 중복 지정되었습니다.</value>
         <comment>
             * AppIcon: don't translate (it's the name of an MSBuild property)
             * AlternateAppIcon: don't translate (it's the name of an MSBuild property)
         </comment>
     </data>
   <data name="E7129" xml:space="preserve">
-        <value>Can't specify both 'XSAppIconAssets' in the Info.plist and 'AppIcon' in the project file. Please select one or the other.</value>
+        <value>Info.plist의 'XSAppIconAssets'와 프로젝트 파일의 'AppIcon' 둘 다를 지정할 수는 없습니다. 둘 중 하나를 선택하세요.</value>
         <comment>
             * XSAppIconAssets: don't translate (it's the name of an MSBuild property)
             * AppIcon: don't translate (it's the name of an MSBuild property)
         </comment>
     </data>
   <data name="E7130" xml:space="preserve">
-        <value>Can't find the AppIcon '{0}' among the image resources. There are {1} app icons in the image resources: {2}.</value>
+        <value>이미지 리소스에서 AppIcon '{0}'을(를) 찾을 수 없습니다. 이미지 리소스 {2}에 {1}개의 앱 아이콘이 있습니다.</value>
         <comment>
             * AppIcon: don't translate (it's the name of an MSBuild property)
             * {1}: count of image resources
@@ -1303,124 +1104,396 @@
         </comment>
     </data>
   <data name="E7131" xml:space="preserve">
-        <value>The source '{0}' does not exist.</value>
+        <value>원본 '{0}'이(가) 없습니다.</value>
         <comment>{0}: path to a file or a directory</comment>
     </data>
   <data name="E7132" xml:space="preserve">
-        <value>Unable to parse the 'AdditionalArguments' value: {0}</value>
+        <value>'AdditionalArguments' 값 {0}을(를) 구문 분석할 수 없습니다.</value>
         <comment>
             AdditionalArguments: don't translate (it's the name of an MSBuild property)
             {0}: additional arguments passed to the task
         </comment>
     </data>
   <data name="E7133" xml:space="preserve">
-        <value>The item '{0}' does not have a '{1}' value set.</value>
+        <value>'{0}' 항목에 '{1}' 값 집합이 없습니다.</value>
         <comment>
             {0}: a path to a file
             {1}: the name of a MSBuild metadata
         </comment>
     </data>
   <data name="XcodeBuild_CreateNativeRef" xml:space="preserve">
-        <value>Adding reference to Xcode project output: '{0}'. The '%(CreateNativeReference)' metadata can be set to 'false' to opt out of this behavior.</value>
+        <value>Xcode 프로젝트 출력 '{0}'에 참조를 추가하는 중입니다. 이 동작을 옵트아웃하려면 '%(CreateNativeReference)' 메타데이터를 'false'로 설정할 수 있습니다.</value>
         <comment>
             The following are literal names and should not be translated: Xcode, '%(CreateNativeReference)', metadata, 'false'
             {0}: The path to the XCFramework output that will be referenced
         </comment>
     </data>
   <data name="XcodeBuild_InvalidItem" xml:space="preserve">
-        <value>The Xcode project item: '{0}' could not be found. Please update the 'Include' value to a path containing a valid '.xcodeproj' file.</value>
+        <value>Xcode 프로젝트 항목 '{0}'을(를) 찾을 수 없습니다. 'Include' 값을 올바른 '.xcodeproj' 파일이 포함된 경로로 업데이트하세요.</value>
         <comment>
             The following are literal names and should not be translated: Xcode, 'Include', '.xcodeproj'
             {0}: An invalid path to an Xcode project file
         </comment>
     </data>
   <data name="E7134" xml:space="preserve">
-        <value>Failed to optimize the image {0}, pngcrush exited with code {1}.</value>
+        <value>이미지 {0}을(를) 최적화하지 못했습니다. pngcrush가 코드 {1}(으)로 종료되었습니다.</value>
         <comment>
             {0}: the path to an image
             {1}: the exit code of a process
         </comment>
     </data>
   <data name="E7135" xml:space="preserve">
-        <value>Unknown resource type: {1}.</value>
+        <value>알 수 없는 리소스 종류: {1}.</value>
     </data>
   <data name="E7136" xml:space="preserve">
-        <value>Unknown resource type: {1}.</value>
+        <value>알 수 없는 리소스 종류: {1}.</value>
     </data>
   <data name="E7137" xml:space="preserve">
-        <value>The app requests the entitlement '{0}' with the value '{1}', but the provisioning profile '{2}' grants it for the value '{3}'.</value>
+        <value>앱이 '{1}' 값을 가진 '{0}' 권한을 요청하고 있지만, 프로비저닝 프로필 '{2}'이(가) 해당 권한을 '{3}' 값으로 부여하고 있습니다.</value>
         <comment>
             This may be either a warning or an error, depending on build configuration.
         </comment>
     </data>
   <data name="E7138" xml:space="preserve">
-        <value>Invalid value '{0}' for the 'ValidateEntitlements' property. Valid values are: 'disable', 'warn' or 'error'.</value>
+        <value>'ValidateEntitlements' 속성에 잘못된 값 '{0}'이(가) 지정되었습니다. 유효한 값은 'disable', 'warn' 또는 'error'입니다.</value>
         <comment>
             The following are literal names and should not be translated: ValidateEntitlements, disable, warn, error
         </comment>
     </data>
   <data name="E7139" xml:space="preserve">
-        <value>The app requests the entitlement '{0}', but no provisioning profile has been specified. Please specify the name of the provisioning profile to use with the 'CodesignProvision' property in the project file.</value>
+        <value>앱이 '{0}' 권한을 요청하고 있지만, 아직 프로비저닝 프로필이 지정되지 않았습니다. 프로젝트 파일에서 'CodesignProvision' 속성과 함께 사용할 프로비저닝 프로필의 이름을 지정하세요.</value>
         <comment>
             This may be either a warning or an error, depending on build configuration.
             The following are literal names and should not be translated: CodesignProvision
         </comment>
     </data>
   <data name="E7140" xml:space="preserve">
-        <value>The app requests the entitlement '{0}', but the provisioning profile '{1}' does not contain this entitlement.</value>
+        <value>앱이 '{0}' 권한을 요청하고 있지만, 프로비저닝 프로필 '{1}'에 이 권한이 없습니다.</value>
         <comment>
             This may be either a warning or an error, depending on build configuration.
         </comment>
     </data>
-  <data name="E7141" xml:space="preserve">
-        <value>The library {0} is a static library, and static libraries are not supported with Hot Restart. Set 'SkipStaticLibraryValidation=true' in the project file to ignore this error.</value>
-        <comment>
-            The following are literal names and should not be translated: SkipStaticLibraryValidation, true
-            {0}: the path to a file
-        </comment>
-    </data>
   <data name="E7142" xml:space="preserve">
-        <value>Unknown value for 'SkipStaticLibraryValidation': {0}. Valid values are: 'true', 'false', 'warn'.</value>
+        <value>'SkipStaticLibraryValidation'에 알 수 없는 값 {0}이(가) 지정되었습니다. 유효한 값은 'true', 'false', 'warn'입니다.</value>
         <comment>
             The following are literal names and should not be translated: SkipStaticLibraryValidation
         </comment>
     </data>
-  <data name="E7143" xml:space="preserve">
-        <value>The file {0} is an object file, and object files are not supported with Hot Restart. Set 'SkipStaticLibraryValidation=true' in the project file to ignore this error.</value>
-        <comment>
-            The following are literal names and should not be translated: SkipStaticLibraryValidation, true
-            {0}: the path to a file
-        </comment>
-    </data>
   <data name="W7144" xml:space="preserve">
-        <value>Did not extract {0} because it would write outside the target directory.</value>
+        <value>대상 디렉터리 외부에 쓰기 때문에 {0}을(를) 추출하지 못했습니다.</value>
     </data>
   <data name="E7145" xml:space="preserve">
-        <value>Can't process the native reference '{0}' on this platform because it is or contains a symlink.</value>
-    </data>
-  <data name="E7149" xml:space="preserve">
-        <value>Unable to calculate the assemblies report from '{0}'. Directory not found.</value>
-        <comment>{0}: path from where to calculate assemblies report</comment>
+        <value>네이티브 참조 '{0}'은(는) symlink이거나 symlink를 포함하고 있어 이 플랫폼에서는 처리할 수 없습니다.</value>
     </data>
   <data name="W7145" xml:space="preserve">
-        <value>Unable to retrieve information from '{0}'. The file may not be a valid PE file.</value>
+        <value>'{0}'에서 정보를 검색할 수 없습니다. 파일이 올바른 PE 파일이 아닐 수 있습니다.</value>
         <comment>{0}: path of the file that failed the VMID calculation</comment>
     </data>
-  <data name="E7150" xml:space="preserve">
-        <value>Unable to calculate assemblies report from '{0}'. An unexpected error occurred.</value>
-        <comment>{0}: path from where to calculate assemblies report</comment>
-    </data>
   <data name="E7146" xml:space="preserve">
-        <value>Unable to analyze file changes in '{0}'. Directory not found.</value>
+        <value>'{0}'의 파일 변경 내용을 분석할 수 없습니다. 디렉터리를 찾을 수 없습니다.</value>
         <comment>{0}: path to use for file changes calculation</comment>
     </data>
   <data name="E7147" xml:space="preserve">
-        <value>Unable to analyze file changes in '{0}'. The report file '{1}' does not exist.</value>
+        <value>'{0}'의 파일 변경 내용을 분석할 수 없습니다. 보고서 파일 '{1}'이(가) 없습니다.</value>
         <comment>{0}: path to use for file changes calculation
     {1}: path of the assemblies report file</comment>
     </data>
   <data name="E7148" xml:space="preserve">
-        <value>Unable to analyze file changes in '{0}'. An unexpected error occurred.</value>
+        <value>'{0}'의 파일 변경 내용을 분석할 수 없습니다. 예기치 않은 오류가 발생했습니다.</value>
         <comment>{0}: path to use for file changes calculation</comment>
+    </data>
+  <data name="E7149" xml:space="preserve">
+        <value>'{0}'에서 어셈블리 보고서를 계산할 수 없습니다. 디렉터리를 찾을 수 없습니다.</value>
+        <comment>{0}: path from where to calculate assemblies report</comment>
+    </data>
+  <data name="E7150" xml:space="preserve">
+        <value>'{0}'에서 어셈블리 보고서를 계산할 수 없습니다. 예기치 않은 오류가 발생했습니다.</value>
+        <comment>{0}: path from where to calculate assemblies report</comment>
+    </data>
+  <data name="E7151" xml:space="preserve">
+        <value>앱에서 '{0}' 권한을 요청하고 있지만, 이 권한은 현재 플랫폼({1})에서 허용되지 않습니다. {2}에서만 허용됩니다.</value>
+        <comment>
+            This may be either a warning or an error, depending on build configuration.
+        </comment>
+    </data>
+  <data name="E7152" xml:space="preserve">
+        <value>앱이 '{1}' 값으로 '{0}' 자격을 요청하지만 프로비저닝 프로필 '{2}'이(가) 값 '{3}' 값으로 부여하고 있습니다.</value>
+        <comment>
+            This may be either a warning or an error, depending on build configuration.
+        </comment>
+    </data>
+  <data name="E7152_InvalidMtouchHttpClientHandler" xml:space="preserve">
+        <value>'MtouchHttpClientHandler'의 '{0}' 값이 잘못되었습니다. 'NSUrlSessionHandler' 또는 'CFNetworkHandler'여야 하며, 설정하지 않을 수도 있습니다.</value>
+    </data>
+  <data name="E7153" xml:space="preserve">
+        <value>앱에서 '{0}'의 '{1}' 값이 '{2}' 유형으로 요청되었지만, 이 자격은 '{3}' 유형이어야 합니다.</value>
+        <comment>
+            This may be either a warning or an error, depending on build configuration.
+        </comment>
+    </data>
+  <data name="W7154" xml:space="preserve">
+        <value>'{2}'에서 가져온 {0} 항목 '{1}'이(가) 무시되었습니다. 동일한 LogicalName('{3}')을 가진 현재 프로젝트의 기존 항목이 이미 있기 때문입니다.</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of an item)
+            {2}: path to an assembly
+            {3}: value of the LogicalName metadata of the item
+        </comment>
+    </data>
+  <data name="W7155" xml:space="preserve">
+        <value>'{2}'에서 가져온 {0} 항목 '{1}'이(가) 무시되었습니다. 동일한 LogicalName('{3}')이 있는 다른 어셈블리({4})의 다른 항목이 있기 때문입니다.</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+            {2}: path to an assembly
+            {3}: value of the LogicalName metadata.
+            {4}: comma-separated list of assemblies.
+        </comment>
+    </data>
+  <data name="W7156" xml:space="preserve">
+        <value>{0} 항목 ‘{1}’이(가) 무시되었습니다. 동일한 LogicalName('{2}')을 가진 다른 항목이 있기 때문입니다.</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+            {2}: value of the LogicalName metadata.
+        </comment>
+    </data>
+  <data name="E7157" xml:space="preserve">
+        <value>{0} 항목 '{1}'에 'LogicalName' 메타데이터가 없습니다.</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+        </comment>
+    </data>
+  <data name="E7158" xml:space="preserve">
+        <value>{0} 항목 '{1}'이(가) 서로 다른 'LogicalName' 메타데이터({2}, {3})로 두 번 이상 포함되었습니다.</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+            {2} and {3}: the different LogicalName metadata
+        </comment>
+    </data>
+  <data name="M7159" xml:space="preserve">
+        <value>{0} 건너뛰는 중 - {1}이(가) 비어 있습니다.</value>
+        <comment>
+            {0}: the name of the MSBuild task that's being skipped (Copy, GetFullPaths, FilterStaticFrameworks, etc.).
+            {1}: the name of the property that is empty (SourceFiles, Items, FrameworkToPublish, etc.).
+        </comment>
+    </data>
+  <data name="W7160" xml:space="preserve">
+        <value>Windows에서 MAX_PATH 문제를 방지하기 위해 압축된 바인딩 리소스 패키지를 만듭니다.</value>
+    </data>
+  <data name="W7161" xml:space="preserve">
+        <value>모든 네이티브 참조가 이미 압축되어 있으므로 압축된 바인딩 리소스 패키지를 만들지 않습니다.</value>
+    </data>
+  <data name="E7162" xml:space="preserve">
+        <value>알 수 없는 이유로 이 작업을 원격으로 실행할 수 없습니다. 빌드 로그에서 자세한 정보를 확인할 수 있습니다.</value>
+    </data>
+  <data name="E7163" xml:space="preserve">
+        <value>알 수 없는 이유로 이 작업의 입력을 원격 빌드 서버에 복사하지 못했습니다. 빌드 로그에서 자세한 정보를 확인할 수 있습니다.</value>
+    </data>
+  <data name="E7164" xml:space="preserve">
+        <value>작업 '{0}'이(가) 외부 프로세스를 호출하려고 하지만 Xcode 경로가 제공되지 않았습니다. https://github.com/dotnet/macios/issues/new/choose에서 문제를 제기하세요.</value>
+    </data>
+  <data name="E7165" xml:space="preserve">
+        <value>유효하지 않은 DotNetRuntime 값입니다. '{0}'</value>
+    </data>
+  <data name="E7166" xml:space="preserve">
+        <value>'NativeAOT'에 대해 예상하지 못한 RuntimeLibLinkMode 값입니다. '{0}'</value>
+    </data>
+  <data name="E7169" xml:space="preserve">
+        <value>'{0}' 작업을 수행하려면 속성 '{1}'을(를) 설정해야 합니다. https://github.com/dotnet/macios/issues/new/choose에서 문제를 제기하세요.</value>
+    </data>
+  <data name="E7170" xml:space="preserve">
+        <value>유효하지 않은 RuntimeLibLinkMode 값입니다. '{0}'</value>
+    </data>
+  <data name="W7171" xml:space="preserve">
+        <value>환경 변수 '{0}'은(는) 더 이상 사용되지 않으며 .NET 11+에서 무시됩니다. 시스템의 현재 기본 Xcode가 아닌 Xcode를 사용하려면 'DEVELOPER_DIR' 환경 변수 또는 'XcodeLocation' MSBuild 속성을 사용하세요.</value>
+    </data>
+  <data name="W7172" xml:space="preserve">
+        <value>환경 변수 '{0}'은(는) 더 이상 사용되지 않으며 무시됩니다. 시스템의 현재 기본 Xcode가 아닌 Xcode를 사용하려면 'DEVELOPER_DIR' 환경 변수 또는 'XcodeLocation' MSBuild 속성을 사용하세요.</value>
+    </data>
+  <data name="W7173" xml:space="preserve">
+        <value>설정 파일 '{0}'은(는) 더 이상 사용되지 않으며 .NET 11+에서 무시됩니다. 시스템의 현재 기본 Xcode가 아닌 Xcode를 사용하려면 'DEVELOPER_DIR' 환경 변수 또는 'XcodeLocation' MSBuild 속성을 사용하세요.</value>
+    </data>
+  <data name="W7174" xml:space="preserve">
+        <value>설정 파일 '{0}'은(는) 더 이상 사용되지 않으며 무시됩니다. 시스템의 현재 기본 Xcode가 아닌 Xcode를 사용하려면 'DEVELOPER_DIR' 환경 변수 또는 'XcodeLocation' MSBuild 속성을 사용하세요.</value>
+    </data>
+  <data name="E7175" xml:space="preserve">
+        <value>{0} 시뮬레이터 런타임이 설치되어 있지 않습니다. 이 런타임은 Apple의 개발 도구에 필요합니다. 실제 장치용으로 빌드할 때도 필요합니다. 명령줄 또는 Xcode(설정 &gt; 구성 요소)에서 'xcodebuild -downloadPlatform {0}'을 실행하여 설치합니다.</value>
+        <comment>Shown when the required simulator runtime is not installed.
+{0} - The platform name (e.g. "iOS" or "tvOS").</comment>
+    </data>
+  <data name="W7176" xml:space="preserve">
+        <value>{0} 시뮬레이터 런타임이 설치되어 있는지 확인할 수 없습니다. 빌드가 실패하거나 멈추면 명령줄에서 'xcodebuild -downloadPlatform {0}'을 실행하여 {0} 시뮬레이터 런타임을 설치하세요.</value>
+        <comment>Shown when we're unable to check for simulator runtime availability.
+{0} - The platform name (e.g. "iOS" or "tvOS").</comment>
+    </data>
+  <data name="E7177" xml:space="preserve">
+        <value>설치된 {0} 시뮬레이터 런타임이 현재 Xcode 버전과 호환되지 않습니다. 명령줄 또는 Xcode(설정 &gt; 구성 요소)에서 'xcodebuild -downloadPlatform {0}'을 실행하여 시뮬레이터 런타임을 업데이트합니다.</value>
+        <comment>Shown when the tool reports a simulator runtime version mismatch.
+{0} - The platform name (e.g. "iOS" or "tvOS").</comment>
+    </data>
+  <data name="E7178" xml:space="preserve">
+        <value>빌드 작업 중에 Console.StandardOutput 또는 Console.StandardError에 액세스했습니다. 이런 상황은 발생하면 안 됩니다. 대신 MSBuild 로깅 인프라를 사용하세요. 스택 추적: {0}</value>
+        <comment>Shown when an MSBuild task writes to the console instead of using MSBuild logging.
+{0} - The stack trace of the offending call.</comment>
+    </data>
+  <data name="W7179" xml:space="preserve">
+        <value>바인딩 리소스 패키지 '{2}'의 네이티브 참조 '{1}'에 대한 메타데이터 '{0}'은(는) 무시합니다. 이 메타데이터는 빌드에서 계산되며 바인딩 리소스 패키지 매니페스트에 설정할 수 없습니다.</value>
+        <comment>Shown when a binding resource package's manifest contains build-controlled path/layout/identity metadata that isn't allowed to be set from a manifest.
+{0} - The name of the metadata (e.g. "RelativePath").
+{1} - The name of the native reference (e.g. "libfoo.dylib").
+{2} - The path to the binding resource package.</comment>
+    </data>
+  <data name="E7180" xml:space="preserve">
+        <value>바인딩 리소스 패키지 '{1}'의 네이티브 참조 '{0}'이(가) 잘못되었습니다. 이름은 '..' 세그먼트가 없는 상대 경로여야 합니다.</value>
+        <comment>Shown when a binding resource package's manifest contains a native reference whose name is an absolute path or contains '..' traversal segments.
+{0} - The invalid native reference name.
+{1} - The path to the binding resource package.</comment>
+    </data>
+  <data name="E7181" xml:space="preserve">
+        <value>해당 경로가 의도된 출력 디렉터리 '{1}' 밖에 있으므로 네이티브 라이브러리를 '{0}'(으)로 다시 식별할 수 없습니다.</value>
+        <comment>Shown when the computed reidentified path for a native library would write outside the intended intermediate output directory.
+{0} - The computed (out-of-bounds) reidentified path.
+{1} - The intended output directory.</comment>
+    </data>
+  <data name="W7182" xml:space="preserve">
+        <value>바인딩 리소스 패키지 '{0}'에서 이름이 없는 네이티브 참조는 무시합니다.</value>
+        <comment>Shown when a binding resource package's manifest contains a native reference whose 'Name' attribute is missing or empty.
+{0} - The path to the binding resource package.</comment>
+    </data>
+  <data name="E7183" xml:space="preserve">
+        <value>어셈블리 '{1}'의 리소스 '{0}' 대상 디렉터리 '{3}' 외부에 있는 '{2}'로 추출됩니다.</value>
+        <comment>Shown when an embedded resource would be extracted to a path outside the intended output directory.
+{0} - The resource name.
+{1} - The assembly path.
+{2} - The computed extraction path.
+{3} - The intended output directory.</comment>
+    </data>
+  <data name="E7184" xml:space="preserve">
+        <value>코드 서명이 'errSecInternalComponent' 오류로 실패했습니다. 일반적으로 키체인이 잠겨 있다는 뜻이며, SSH를 통해 빌드할 때 자주 발생합니다. 먼저 키체인을 잠금 해제하세요. 예를 들어 'security unlock-keychain ~/Library/Keychains/login.keychain-db'를 실행하면 됩니다.</value>
+        <comment>Shown when codesign fails with the 'errSecInternalComponent' error, which typically indicates a locked keychain.</comment>
+    </data>
+  <data name="E7185" xml:space="preserve">
+        <value>장치에 '{0}' 복사한 후 장치의 대상 경로를 확인할 수 없습니다. 'xcrun devicectl' JSON 출력: {1}</value>
+        <comment>Shown when the DeviceCtl task copied a file to a device, but the on-device destination path could not be extracted from devicectl's JSON output.
+{0} - The path of the file that was copied to the device.
+{1} - The JSON output from 'xcrun devicectl'.</comment>
+    </data>
+  <data name="E7186" xml:space="preserve">
+        <value>런타임 구성 파일 '{0}'을(를) 읽을 수 없습니다. {1}</value>
+        <comment>Shown when a runtime configuration file (*.runtimeconfig.json or *.runtimeconfig.dev.json) can't be read or parsed.
+{0} - The path to the runtime configuration file.
+{1} - The error message.</comment>
+    </data>
+  <data name="E7187" xml:space="preserve">
+        <value>'{1}' 속성의 '{0}' 값은 공백을 포함하므로 올바른 버전 번호가 아닙니다.</value>
+        <comment>
+            {0}: user-provided value
+            {1}: name of an MSBuild property (SupportedOSPlatformVersion or MinSupportedOSPlatformVersion): don't translate
+        </comment>
+    </data>
+  <data name="E7188" xml:space="preserve">
+        <value>'{0}' 런타임 구성 파일이 유효한 JSON 개체가 아닙니다.</value>
+        <comment>Shown when the main runtime configuration file (*.runtimeconfig.json) does not contain a valid JSON object at its root.
+{0} - The path to the runtime configuration file.</comment>
+    </data>
+  <data name="E7189" xml:space="preserve">
+        <value>AppManifestEntry 항목 그룹에 지정된 앱 매니페스트 항목 '{1}'의 알 수 없는 유형 '{0}'입니다. 'Remove', 'Boolean', 'String' 또는 'StringArray'가 필요합니다.</value>
+        <comment>Shown when an AppManifestEntry item has an unknown type.
+{0} - The unknown type.
+{1} - The app manifest entry name.</comment>
+    </data>
+  <data name="E7190" xml:space="preserve">
+        <value>AppManifestEntry 항목 그룹에 지정된 '{2}' 유형의 앱 매니페스트 항목 '{1}'에 대한 값 '{0}'이(가) 잘못되었습니다. 값이 전혀 필요되지 않습니다.</value>
+        <comment>Shown when an AppManifestEntry item of type Remove has a value.
+{0} - The invalid value.
+{1} - The app manifest entry name.
+{2} - The app manifest entry type.</comment>
+    </data>
+  <data name="E7191" xml:space="preserve">
+        <value>AppManifestEntry 항목 그룹에 지정된 '{2}' 형식의 앱 매니페스트 항목 '{1}'에 대한 값이 잘못 '{0}'되었습니다. 'true' 또는 'false'가 필요합니다.</value>
+        <comment>Shown when an AppManifestEntry item of type Boolean has an invalid value.
+{0} - The invalid value.
+{1} - The app manifest entry name.
+{2} - The app manifest entry type.</comment>
+    </data>
+  <data name="E7192" xml:space="preserve">
+        <value>'{0}' 값을 구문 분석할 수 없음: {1}</value>
+        <comment>
+            {0}: name of an MSBuild property (IBToolExtraArgs or ACToolExtraArgs): don't translate
+            {1}: user-provided value
+        </comment>
+    </data>
+  <data name="E7193" xml:space="preserve">
+        <value>캐시에 항목이 없습니다.</value>
+        <comment>Shown when an R2R input hash cache contains JSON null instead of a cache object.</comment>
+    </data>
+  <data name="W7194" xml:space="preserve">
+        <value>유효하지 않은 R2R 입력 해시 캐시 '{0}'을(를) 무시합니다. {1}</value>
+        <comment>Shown when the R2R input hash cache cannot be parsed.
+{0} - The path to the cache file.
+{1} - The parsing error.</comment>
+    </data>
+  <data name="E7195" xml:space="preserve">
+        <value>R2R 입력 파일 '{0}'이(가) 없습니다.</value>
+        <comment>Shown when an assembly to be hashed for ReadyToRun compilation is missing.
+{0} - The path to the missing file.</comment>
+    </data>
+  <data name="W7196" xml:space="preserve">
+        <value>캐시 '{1}'에서 '{0}'에 대한 유효하지 않은 R2R 입력 해시를 무시합니다.</value>
+        <comment>Shown when a cached R2R input hash is missing or malformed.
+{0} - The path to the assembly being hashed.
+{1} - The path to the cache file.</comment>
+    </data>
+  <data name="M7197" xml:space="preserve">
+        <value>R2R 입력 파일 {1}개 중 {0}개를 해시했습니다.</value>
+        <comment>Reports how many R2R input files needed to be hashed in this build.
+{0} - The number of files hashed.
+{1} - The total number of input files.</comment>
+    </data>
+  <data name="E7198" xml:space="preserve">
+        <value>'{0}'에 서명할 때 허용되지 않는 'com.apple.FinderInfo' 또는 'com.apple.ResourceFork'와 같은 확장 특성이 있는 파일이 포함되어 있어 코드 서명에 실패했습니다. 영향을 받는 파일을 찾으려면 'xattr -lr "{0}"'을(를) 실행하세요. 원본 소스 파일에서 불필요한 특성을 제거하세요. 예를 들어 'xattr -cr "path/to/source/files"'를 실행하면 됩니다. 그런 다음 정리하고 다시 빌드하세요. 자세한 내용은 https://developer.apple.com/library/archive/qa/qa1940/_index.html을 참조하세요.</value>
+        <comment>Shown when codesign fails with 'resource fork, Finder information, or similar detritus not allowed'.
+{0} - The path of the file or bundle being signed. Do not translate the attribute names, shell commands, or URL.</comment>
+    </data>
+  <data name="E7199" xml:space="preserve">
+        <value>앱의 Info.plist에 UIApplicationSceneManifest 사전이 포함되어 있지 않습니다. iOS 또는 Mac Catalyst 27.0 SDK 이상으로 빌드한 앱은 UIKit 장면 수명 주기를 사용해야 합니다. 그렇지 않으면 iOS 또는 macOS 27.0 이상에서 앱을 시작할 때 충돌합니다. https://aka.ms/uiscene에 설명된 대로 장면 매니페스트와 장면 대리자를 추가하고 사용자 지정 수명 주기 처리기를 마이그레이션하세요. 이 빌드 시 유효성 검사를 건너뛰려면 MSBuild 속성 ValidateSceneManifest를 false로 설정하세요. 이렇게 설정해도 운영 체제의 요구 사항이 비활성화되지는 않습니다.</value>
+        <comment>Shown when an iOS or Mac Catalyst app built against SDK 27.0 or later does not declare a scene manifest.
+Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/uiscene, ValidateSceneManifest, or false.</comment>
+    </data>
+  <data name="W7200" xml:space="preserve">
+        <value>프레임워크 '{0}'의 확장명에 대문자가 포함되어 있습니다. 올바르게 연결되고 번들로 포함되도록 소문자 '.framework' 확장명을 사용하도록 이름을 변경하세요.</value>
+        <comment>Shown when a native framework's extension contains uppercase letters.
+{0} - The path to the framework. Do not translate '.framework'.</comment>
+    </data>
+  <data name="E7200" xml:space="preserve">
+        <value>devicectl로 물리적 디바이스 목록을 가져오지 못했습니다. {0}</value>
+        <comment>Shown when listing the physical devices with 'devicectl' fails, times out, or devicectl can't be run.
+{0} - The reason for the failure, as reported by devicectl or by the device discovery. Do not translate 'devicectl'.</comment>
+    </data>
+  <data name="E7201" xml:space="preserve">
+        <value>Mono AOT 컴파일이 제거되어 --aot 옵션은 지원되지 않습니다.</value>
+        <comment>Shown when the --aot option is passed in AppBundleExtraOptions. Do not translate --aot, AppBundleExtraOptions, or Mono AOT.</comment>
+    </data>
+  <data name="E7202" xml:space="preserve">
+        <value>알 수 없는 이유로 바인딩 생성기에 오류가 발생했습니다. https://github.com/dotnet/macios/issues/new/choose에서 문제를 제기하세요.</value>
+    </data>
+  <data name="E7203" xml:space="preserve">
+        <value>The Objective-C class '{0}' could not be linked. A call to Class.GetHandle was replaced with a direct reference to this class because InlineClassGetHandle is enabled. If the class should be looked up at runtime instead, see https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle for configuration options.</value>
+        <comment>Shown when an undefined Objective-C class is referenced from inlined-class-gethandle.o.
+{0} - The Objective-C class name. Do not translate Class.GetHandle, InlineClassGetHandle, or the URL.</comment>
+    </data>
+  <data name="UseNativeHttpHandlerHasNoEffectOnMacOS" xml:space="preserve">
+        <value>macOS에서는 'UseNativeHttpHandler' 속성이 적용되지 않습니다. 네이티브 HTTP 처리기를 사용하려면 NSUrlSessionHandler 인스턴스를 HttpClient 생성자에 직접 전달하세요.</value>
+        <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>
+    </data>
+  <data name="E7238" xml:space="preserve">
+        <value>Could not copy the file '{0}' to '{1}': {2}</value>
+        <comment>Shown when copying an asset catalog file fails.
+{0} - The source file path.
+{1} - The destination file path.
+{2} - The error message.</comment>
     </data>
 </root>

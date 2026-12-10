@@ -74,11 +74,11 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNFilterMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No filtering is done.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Use the color of the nearest texel.</summary>
 		Nearest,
-		/// <summary>To be added.</summary>
+		/// <summary>Use a linear interpolation of the nearest texels.</summary>
 		Linear,
 	}
 

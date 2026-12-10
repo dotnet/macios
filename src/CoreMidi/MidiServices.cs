@@ -785,6 +785,7 @@ namespace CoreMidi {
 			return new MidiEndpoint (handle, name, true);
 		}
 
+		[UserDelegateType (typeof (MidiReceiveBlock))]
 		[UnmanagedCallersOnly]
 		static unsafe void ReceiveBlockTrampoline (IntPtr block, IntPtr eventList, IntPtr srcConnRefCon)
 		{

@@ -49495,7 +49495,6 @@ T:iTunesLibrary.ITLibMediaEntity
 T:iTunesLibrary.ITLibMediaEntityEnumerateValuesHandler
 T:iTunesLibrary.ITLibMediaEntityProperty
 T:iTunesLibrary.ITLibMediaItem
-T:iTunesLibrary.ITLibMediaItemPlayStatus
 T:iTunesLibrary.ITLibMediaItemVideoInfo
 T:iTunesLibrary.ITLibPlaylist
 T:iTunesLibrary.ITLibPlaylistKind

@@ -111,13 +111,14 @@ namespace iTunesLibrary {
 		Remote = 3,
 	}
 
+	/// <summary>Specifies the play status of an <see cref="ITLibMediaItem" />.</summary>
 	[Native]
 	public enum ITLibMediaItemPlayStatus : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The media item has been played, or its play status isn't tracked.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item has been partially played.</summary>
 		PartiallyPlayed = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item hasn't been played. The user can also set this status manually.</summary>
 		Unplayed = 2,
 	}
 

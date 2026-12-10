@@ -159,6 +159,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<_NativeReferencesToExpand Include="@(_XCFrameworkNativeReference);@(_FrameworkNativeReference)" />
 			<_NativeReferencesToValidate Include="@(NativeReference)" Condition="'%(Extension)' != '.framework' And '%(Extension)' != '.xcframework'" />
 		</ItemGroup>
+		<PropertyGroup>
+			<_ExpandedNativeReferenceIdentity></_ExpandedNativeReferenceIdentity>
+		</PropertyGroup>
 		<ResolveNativeReferences
 			SessionId="$(BuildSessionId)"
 			Condition="'$(IsMacEnabled)' == 'true' And '$(IsBindingProject)' != 'true' And ((@(_ReferencesWithNativeReferencesToExpand->Count()) &gt; 0) Or (@(_NativeReferencesToExpand->Count()) &gt; 0) Or (@(_NativeReferencesToValidate->Count()) &gt; 0))"
@@ -172,6 +175,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
 			>
 			<Output TaskParameter="NativeFrameworks" ItemName="_ResolvedNativeReference" />
+			<Output TaskParameter="NativeReferenceIdentity" PropertyName="_ExpandedNativeReferenceIdentity" />
 		</ResolveNativeReferences>
 
 		<ItemGroup>

@@ -89,7 +89,8 @@
 				Condition="'%(_ResolvedAssembliesToPublish.NuGetPackageId)' != ''" />
 			<_UserAssemblies Include="@(_ResolvedAssembliesToPublish)" Exclude="@(_NonUserAssemblies)" />
 			<PublishReadyToRunExclude Include="@(_UserAssemblies -> '%(Filename)%(Extension)')" />
-			<PublishReadyToRunCompositeRoots Include="System.Private.CoreLib.dll" KeepDuplicates="false" />
+			<PublishReadyToRunCompositeRoots Include="System.Private.CoreLib.dll" Condition="'$(MauiReadyToRunNonUserAssemblies)' != 'true'" KeepDuplicates="false" />
+			<PublishReadyToRunCompositeRoots Include="@(_NonUserAssemblies->'%(Filename)%(Extension)')" Condition="'$(MauiReadyToRunNonUserAssemblies)' == 'true'" KeepDuplicates="false" />
 		</ItemGroup>
 
 		<PropertyGroup>
@@ -105,7 +106,7 @@
 			<Output TaskParameter="Items" ItemName="_NonUserAssembliesWithHash" />
 			<Output TaskParameter="FilesHashed" PropertyName="_R2RInputFilesHashed" />
 		</GetCachedFileHash>
-		<Hash ItemsToHash="@(_NonUserAssembliesWithHash->'%(FileHash)')" IgnoreCase="false">
+		<Hash ItemsToHash="@(_NonUserAssembliesWithHash->'%(FileHash)');@(PublishReadyToRunCompositeRoots)" IgnoreCase="false">
 			<Output TaskParameter="HashResult" PropertyName="_R2RInputHash" />
 		</Hash>
 
@@ -118,6 +119,7 @@
 		<WriteLinesToFile Lines="$(_R2RInputHash)" File="$(_R2RInputHashFile)" Overwrite="true" WriteOnlyWhenDifferent="true" />
 
 		<ItemGroup>
+			<_ReadyToRunCompilerInputs Include="$(_R2RInputHashFile)" Condition="'$(_R2RInputHashChanged)' == 'true'" />
 			<FileWrites Include="$(_R2RInputHashFile)" />
 			<FileWrites Include="$(_R2RInputHashesCacheFile)" />
 		</ItemGroup>

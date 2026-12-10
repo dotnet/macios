@@ -64,14 +64,20 @@ namespace StoreKit {
 		MissingOfferParams,
 		/// <summary>Indicates that the offer price is invalid.</summary>
 		InvalidOfferPrice,
+		/// <summary>The user dismissed the overlay.</summary>
 		OverlayCancelled = 15,
 
 		// iOS 14
+		/// <summary>The overlay configuration is invalid.</summary>
 		OverlayInvalidConfiguration = 16,
+		/// <summary>The overlay timed out while loading.</summary>
 		OverlayTimeout = 17,
+		/// <summary>The user isn't eligible for the subscription offer.</summary>
 		IneligibleForOffer = 18,
+		/// <summary>The operation isn't supported on the current platform.</summary>
 		UnsupportedPlatform = 19,
 		// iOS 14.5
+		/// <summary>The app tried to present an overlay in a window scene that isn't in the foreground.</summary>
 		OverlayPresentedInBackgroundScene = 20,
 		// Xcode 26.5
 		/// <summary>Indicates that the payment method binding configuration is required.</summary>

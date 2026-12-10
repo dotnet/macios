@@ -952,12 +952,6 @@ F:Security.SslStatus.SslAtsViolation
 F:Security.SslStatus.SslEarlyDataRejected
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:StoreKit.SKError.IneligibleForOffer
-F:StoreKit.SKError.OverlayCancelled
-F:StoreKit.SKError.OverlayInvalidConfiguration
-F:StoreKit.SKError.OverlayPresentedInBackgroundScene
-F:StoreKit.SKError.OverlayTimeout
-F:StoreKit.SKError.UnsupportedPlatform
 F:UIKit.UIAccessibilityContainerType.SemanticGroup
 F:UIKit.UIActivityIndicatorViewStyle.Large
 F:UIKit.UIActivityIndicatorViewStyle.Medium

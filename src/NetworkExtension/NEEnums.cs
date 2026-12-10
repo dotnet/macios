@@ -106,17 +106,16 @@ namespace NetworkExtension {
 	}
 
 	/// <summary>Enumerates the frequencies with which the connection attempts to detect dead peers.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native ("NEVPNIKEv2DeadPeerDetectionRate")]
 	public enum NEVpnIke2DeadPeerDetectionRate : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Don't run dead peer detection.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Run dead peer detection every 30 minutes. If the peer doesn't respond, retry 5 times at 1-second intervals before considering the peer dead.</summary>
 		Low = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Run dead peer detection every 10 minutes. If the peer doesn't respond, retry 5 times at 1-second intervals before considering the peer dead.</summary>
 		Medium = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Run dead peer detection every minute. If the peer doesn't respond, retry 5 times at 1-second intervals before considering the peer dead.</summary>
 		High = 3,
 	}
 

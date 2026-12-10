@@ -205,13 +205,13 @@ namespace MediaPlayer {
 	[Native]
 	[Flags]
 	public enum MPMediaPlaylistAttribute : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist has no special attributes.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist was created on the device, instead of being synced from a computer.</summary>
 		OnTheGo = (1 << 0), // if set, the playlist was created on a device rather than synced from iTunes
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist is a smart playlist, whose contents are chosen by rules.</summary>
 		Smart = (1 << 1),
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist is a Genius playlist.</summary>
 		Genius = (1 << 2),
 	};
 

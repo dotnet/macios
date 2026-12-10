@@ -343,20 +343,27 @@ Copyright (C) 2011-2013 Xamarin. All rights reserved.
 		<!--
 		Using SkipUnchangedFiles="true" because we want only differing files.
 		-->
-		<Copy Condition="'$(IsMacEnabled)' == 'true'"
+		<Copy
 			SessionId="$(BuildSessionId)"
-			SourceFiles = "@(_ResolvedFileToPublishIfDifferent)"
+			Condition="'$(IsMacEnabled)' == 'true'"
 			DestinationFiles="@(_ResolvedFileToPublishIfDifferent->'$(PublishDir)%(RelativePath)')"
-			SkipUnchangedFiles="true"
 			OverwriteReadOnlyFiles="$(OverwriteReadOnlyFiles)"
 			Retries="$(CopyRetryCount)"
 			RetryDelayMilliseconds="$(CopyRetryDelayMilliseconds)"
+			SkipUnchangedFiles="true"
+			SourceFiles="@(_ResolvedFileToPublishIfDifferent)"
 			UseHardlinksIfPossible="$(CreateHardLinksForPublishFilesIfPossible)"
 			UseSymboliclinksIfPossible="$(CreateSymbolicLinksForPublishFilesIfPossible)">
 
-			<Output TaskParameter="DestinationFiles" ItemName="FileWrites"/>
+			<Output TaskParameter="DestinationFiles" ItemName="FileWrites" />
+			<Output TaskParameter="CopiedFiles" ItemName="_CopiedResolvedFilesToPublishIfDifferent" />
 
 		</Copy>
+
+		<Delete
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true' And '@(_CopiedResolvedFilesToPublishIfDifferent)' != ''"
+			Files="$(DeviceSpecificIntermediateOutputPath)codesign\$(_AppBundleName)$(AppBundleExtension)\.stampfile" />
 	</Target>
 
 	<Target Name="_UpdateDebugType" BeforeTargets="CoreCompile">

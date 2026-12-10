@@ -20,16 +20,16 @@ namespace Xamarin.MacDev.Tasks {
 		[TestCase ("de-DE", "Unbekanntes Imageformat.")]
 		[TestCase ("en-US", "Unknown image format.")]
 		[TestCase ("es-ES", "formato de imagen desconocido.")]
-		[TestCase ("fr-FR", "format d'image inconnu.")]
+		[TestCase ("fr-FR", "format d’image inconnu.")]
 		[TestCase ("it-IT", "Formato immagine sconosciuto.")]
 		[TestCase ("ja-JP", "の読み込みでエラーが発生しました: 画像の形式が不明です。")]
 		[TestCase ("ko-KR", "을(를) 로드하는 동안 오류 발생: 알 수 없는 이미지 형식입니다.")]
 		[TestCase ("pl-PL", "nieznany format obrazu.")]
-		[TestCase ("pt-BR", "formato de imagem desconhecido.")]
+		[TestCase ("pt-BR", "Formato de imagem desconhecido.")]
 		[TestCase ("ru-RU", "неизвестный формат изображения.")]
 		[TestCase ("tr-TR", "yüklenirken hata oluştu: Görüntü biçimi bilinmiyor.")]
 		[TestCase ("zh-CN", "时出错: 未知图像格式")]
-		[TestCase ("zh-TW", "時發生錯誤: 未知的映像格式。")]
+		[TestCase ("zh-TW", "時發生錯誤: 未知的影像格式。")]
 		public void AllSupportedTranslations (string culture, string errorMessage)
 		{
 			CultureInfo originalUICulture = Thread.CurrentThread.CurrentUICulture;

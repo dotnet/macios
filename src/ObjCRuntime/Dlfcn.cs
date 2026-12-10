@@ -71,15 +71,24 @@ namespace ObjCRuntime {
 			MainOnly = -5,
 		}
 
+		/// <summary>Enumerates the modes for opening a library.</summary>
 		[Flags]
 		public enum Mode : int {
+			/// <summary>No mode.</summary>
 			None = 0x0,
+			/// <summary>Resolves symbols when they're first used.</summary>
 			Lazy = 0x1,
+			/// <summary>Resolves all symbols when the library is opened.</summary>
 			Now = 0x2,
+			/// <summary>The library's symbols aren't available to libraries loaded later.</summary>
 			Local = 0x4,
+			/// <summary>The library's symbols are available to libraries loaded later.</summary>
 			Global = 0x8,
+			/// <summary>Doesn't load the library; only returns a handle if it's already loaded.</summary>
 			NoLoad = 0x10,
+			/// <summary>Doesn't unload the library when it's closed.</summary>
 			NoDelete = 0x80,
+			/// <summary>Only looks up symbols in the library itself, not in its dependencies.</summary>
 			First = 0x100,
 		}
 

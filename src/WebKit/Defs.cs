@@ -157,27 +157,39 @@ namespace WebKit {
 		All = UInt64.MaxValue,
 	}
 
+	/// <summary>Enumerates the states of media capture in a web view.</summary>
 	[iOS (15, 0), NoTV, MacCatalyst (15, 0)]
 	[Native]
 	public enum WKMediaCaptureState : long {
+		/// <summary>No media is being captured.</summary>
 		None,
+		/// <summary>Media is being captured.</summary>
 		Active,
+		/// <summary>Media capture is muted.</summary>
 		Muted,
 	}
 
+	/// <summary>Enumerates the types of media capture requested by a web page.</summary>
 	[iOS (15, 0), NoTV, MacCatalyst (15, 0)]
 	[Native]
 	public enum WKMediaCaptureType : long {
+		/// <summary>Capture from the camera.</summary>
 		Camera,
+		/// <summary>Capture from the microphone.</summary>
 		Microphone,
+		/// <summary>Capture from both the camera and the microphone.</summary>
 		CameraAndMicrophone,
 	}
 
+	/// <summary>Enumerates the decisions for a permission request.</summary>
 	[iOS (15, 0), NoTV, MacCatalyst (15, 0)]
 	[Native]
 	public enum WKPermissionDecision : long {
+		/// <summary>Ask the user.</summary>
 		Prompt,
+		/// <summary>Grant the permission.</summary>
 		Grant,
+		/// <summary>Deny the permission.</summary>
 		Deny,
 	}
 

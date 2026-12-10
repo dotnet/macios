@@ -1849,18 +1849,22 @@ namespace Metal {
 		ThreadPositionInGridYIndexed = 8,
 	}
 
+	/// <summary>Enumerates the stages of a render pass.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLRenderStages : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The vertex stage.</summary>
 		Vertex = (1 << 0),
-		/// <summary>To be added.</summary>
+		/// <summary>The fragment stage.</summary>
 		Fragment = (1 << 1),
+		/// <summary>The tile stage.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		Tile = (1uL << 2),
 
+		/// <summary>The object stage of a mesh shader pipeline.</summary>
 		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
 		Object = (1uL << 3),
+		/// <summary>The mesh stage of a mesh shader pipeline.</summary>
 		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
 		Mesh = (1uL << 4),
 	}
@@ -1943,28 +1947,33 @@ namespace Metal {
 		RenderTargets = 1 << 2,
 	}
 
+	/// <summary>Enumerates the types of commands that an indirect command buffer can contain.</summary>
 	[Flags]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLIndirectCommandType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Draw commands.</summary>
 		Draw = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Indexed draw commands.</summary>
 		DrawIndexed = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Tessellated patch draw commands.</summary>
 		[TV (14, 5)]
 		[MacCatalyst (13, 1)]
 		DrawPatches = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Indexed tessellated patch draw commands.</summary>
 		[TV (14, 5)]
 		[MacCatalyst (13, 1)]
 		DrawIndexedPatches = 1 << 3,
+		/// <summary>Concurrent compute dispatch commands, specified using threadgroups.</summary>
 		[MacCatalyst (13, 1)]
 		ConcurrentDispatch = 1 << 5,
+		/// <summary>Concurrent compute dispatch commands, specified using threads.</summary>
 		[MacCatalyst (13, 1)]
 		ConcurrentDispatchThreads = 1 << 6,
+		/// <summary>Mesh draw commands, specified using threadgroups.</summary>
 		[NoMac, iOS (17, 0), TV (18, 1), MacCatalyst (17, 0)]
 		DrawMeshThreadgroups = (1uL << 7),
+		/// <summary>Mesh draw commands, specified using threads.</summary>
 		[NoMac, iOS (17, 0), TV (18, 1), MacCatalyst (17, 0)]
 		DrawMeshThreads = (1uL << 8),
 	}
@@ -1980,700 +1989,1031 @@ namespace Metal {
 	}
 
 
+	/// <summary>Enumerates how a sparse texture region is aligned to tile boundaries.</summary>
 	[Flags, TV (17, 0)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLSparseTextureRegionAlignmentMode : ulong {
+		/// <summary>The region is expanded to the nearest tile boundaries.</summary>
 		Outward = 0x0,
+		/// <summary>The region is shrunk to the nearest tile boundaries.</summary>
 		Inward = 0x1,
 	}
 
+	/// <summary>Enumerates whether a sparse texture region is mapped or unmapped.</summary>
 	[Flags, TV (17, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum MTLSparseTextureMappingMode : ulong {
+		/// <summary>Maps the region to memory.</summary>
 		Map = 0x0,
+		/// <summary>Unmaps the region from memory.</summary>
 		Unmap = 0x1,
 	}
 
+	/// <summary>Enumerates how Metal tracks hazards for a resource.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLHazardTrackingMode : ulong {
+		/// <summary>Uses the default hazard tracking mode of the resource type.</summary>
 		Default = 0,
+		/// <summary>Metal doesn't track hazards; the app is responsible for synchronization.</summary>
 		Untracked = 1,
+		/// <summary>Metal tracks hazards and synchronizes access to the resource.</summary>
 		Tracked = 2,
 	}
 
+	/// <summary>Enumerates the errors that can occur when starting a GPU capture.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	[ErrorDomain ("MTLCaptureErrorDomain")]
 	public enum MTLCaptureError : long {
+		/// <summary>The requested capture destination isn't supported.</summary>
 		NotSupported = 1,
+		/// <summary>A capture is already in progress.</summary>
 		AlreadyCapturing,
+		/// <summary>The capture descriptor is invalid.</summary>
 		InvalidDescriptor,
 	}
 
+	/// <summary>Enumerates the families of GPUs that Metal supports.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLGpuFamily : long {
+		/// <summary>The Apple1 GPU family.</summary>
 		Apple1 = 1001,
+		/// <summary>The Apple2 GPU family.</summary>
 		Apple2 = 1002,
+		/// <summary>The Apple3 GPU family.</summary>
 		Apple3 = 1003,
+		/// <summary>The Apple4 GPU family.</summary>
 		Apple4 = 1004,
+		/// <summary>The Apple5 GPU family.</summary>
 		Apple5 = 1005,
+		/// <summary>The Apple6 GPU family.</summary>
 		[NoTV, iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Apple6 = 1006,
+		/// <summary>The Apple7 GPU family.</summary>
 		[NoTV, iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Apple7 = 1007,
+		/// <summary>The Apple8 GPU family.</summary>
 		Apple8 = 1008,
+		/// <summary>The Apple9 GPU family.</summary>
 		[NoTV]
 		Apple9 = 1009,
+		/// <summary>The Apple10 GPU family.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		Apple10 = 1010,
 		/// <summary>The Apple11 GPU family.</summary>
 		Apple11 = 1011,
+		/// <summary>The Mac1 GPU family. Deprecated; use <see cref="MTLGpuFamily.Mac2" /> instead.</summary>
 		Mac1 = 2001,
+		/// <summary>The Mac2 GPU family.</summary>
 		Mac2 = 2002,
+		/// <summary>The Common1 GPU family, with the base set of features shared by all Metal GPUs.</summary>
 		Common1 = 3001,
+		/// <summary>The Common2 GPU family, which adds features to <see cref="MTLGpuFamily.Common1" />.</summary>
 		Common2 = 3002,
+		/// <summary>The Common3 GPU family, which adds features to <see cref="MTLGpuFamily.Common2" />.</summary>
 		Common3 = 3003,
+		/// <summary>The iOSMac1 GPU family, for Mac Catalyst apps. Deprecated; use <see cref="MTLGpuFamily.Mac2" /> instead.</summary>
 		iOSMac1 = 4001,
+		/// <summary>The iOSMac2 GPU family, for Mac Catalyst apps. Deprecated; use <see cref="MTLGpuFamily.Mac2" /> instead.</summary>
 		iOSMac2 = 4002,
 
+		/// <summary>The Metal 3 GPU family.</summary>
 		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
 		Metal3 = 5001,
+		/// <summary>The Metal 4 GPU family.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		Metal4 = 5002,
 	}
 
+	/// <summary>Enumerates how a heap allocates resources.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLHeapType : long {
+		/// <summary>Metal chooses the placement of resources in the heap.</summary>
 		Automatic = 0,
+		/// <summary>The app chooses where resources are placed in the heap.</summary>
 		Placement = 1,
+		/// <summary>The heap is for sparse textures and buffers.</summary>
 		[TV (16, 0)]
 		[MacCatalyst (13, 1)]
 		Sparse = 2,
 	}
 
+	/// <summary>Enumerates where a GPU capture is stored.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLCaptureDestination : long {
+		/// <summary>The capture is sent to Xcode's developer tools.</summary>
 		DeveloperTools = 1,
+		/// <summary>The capture is saved to a GPU trace document file.</summary>
 		GpuTraceDocument,
 	}
 
+	/// <summary>Enumerates where a Metal device is physically located.</summary>
 	[NoiOS, NoTV]
 	[NoMacCatalyst]
 	[Native]
 	public enum MTLDeviceLocation : ulong {
+		/// <summary>The device is built into the computer.</summary>
 		BuiltIn = 0,
+		/// <summary>The device is in an expansion slot.</summary>
 		Slot = 1,
+		/// <summary>The device is connected externally.</summary>
 		External = 2,
+		/// <summary>The location of the device isn't specified.</summary>
 		Unspecified = ulong.MaxValue,
 	}
 
+	/// <summary>Enumerates the errors that can occur when creating a counter sample buffer.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	[ErrorDomain ("MTLCounterErrorDomain")]
 	public enum MTLCounterSampleBufferError : long {
+		/// <summary>There isn't enough memory to create the buffer.</summary>
 		OutOfMemory,
+		/// <summary>The buffer descriptor is invalid.</summary>
 		Invalid = 1,
+		/// <summary>An internal error occurred.</summary>
 		Internal = 2,
 	}
 
+	/// <summary>Enumerates the names of the counters and counter sets that are commonly available on Metal devices.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	public enum MTLCommonCounter {
+		/// <summary>The GPU timestamp.</summary>
 		[Field ("MTLCommonCounterTimestamp")]
 		Timestamp,
 
+		/// <summary>The number of patches processed by the tessellator.</summary>
 		[Field ("MTLCommonCounterTessellationInputPatches")]
 		TessellationInputPatches,
 
+		/// <summary>The number of times the vertex function is invoked.</summary>
 		[Field ("MTLCommonCounterVertexInvocations")]
 		VertexInvocations,
 
+		/// <summary>The number of times the post-tessellation vertex function is invoked.</summary>
 		[Field ("MTLCommonCounterPostTessellationVertexInvocations")]
 		PostTessellationVertexInvocations,
 
+		/// <summary>The number of primitives sent to the clipper.</summary>
 		[Field ("MTLCommonCounterClipperInvocations")]
 		ClipperInvocations,
 
+		/// <summary>The number of primitives the clipper outputs.</summary>
 		[Field ("MTLCommonCounterClipperPrimitivesOut")]
 		ClipperPrimitivesOut,
 
+		/// <summary>The number of times the fragment function is invoked.</summary>
 		[Field ("MTLCommonCounterFragmentInvocations")]
 		FragmentInvocations,
 
+		/// <summary>The number of fragments that pass the depth and stencil tests.</summary>
 		[Field ("MTLCommonCounterFragmentsPassed")]
 		FragmentsPassed,
 
+		/// <summary>The number of times the compute kernel is invoked.</summary>
 		[Field ("MTLCommonCounterComputeKernelInvocations")]
 		ComputeKernelInvocations,
 
+		/// <summary>The total number of GPU cycles.</summary>
 		[Field ("MTLCommonCounterTotalCycles")]
 		TotalCycles,
 
+		/// <summary>The number of GPU cycles spent in vertex shading.</summary>
 		[Field ("MTLCommonCounterVertexCycles")]
 		VertexCycles,
 
+		/// <summary>The number of GPU cycles spent in tessellation.</summary>
 		[Field ("MTLCommonCounterTessellationCycles")]
 		TessellationCycles,
 
+		/// <summary>The number of GPU cycles spent in post-tessellation vertex shading.</summary>
 		[Field ("MTLCommonCounterPostTessellationVertexCycles")]
 		PostTessellationVertexCycles,
 
+		/// <summary>The number of GPU cycles spent in fragment shading.</summary>
 		[Field ("MTLCommonCounterFragmentCycles")]
 		FragmentCycles,
 
+		/// <summary>The number of GPU cycles spent writing to render targets.</summary>
 		[Field ("MTLCommonCounterRenderTargetWriteCycles")]
 		RenderTargetWriteCycles,
 
+		/// <summary>The counter set that contains timestamp counters.</summary>
 		[Field ("MTLCommonCounterSetTimestamp")]
 		SetTimestamp,
 
+		/// <summary>The counter set that contains stage utilization counters.</summary>
 		[Field ("MTLCommonCounterSetStageUtilization")]
 		SetStageUtilization,
 
+		/// <summary>The counter set that contains statistic counters.</summary>
 		[Field ("MTLCommonCounterSetStatistic")]
 		SetStatistic,
 	}
 
+	/// <summary>Enumerates the options for an instance in an acceleration structure.</summary>
 	[Flags, iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	public enum MTLAccelerationStructureInstanceOptions : uint {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>Disables triangle culling for this instance.</summary>
 		DisableTriangleCulling = (1u << 0),
+		/// <summary>Triangles with a counter-clockwise winding are front-facing.</summary>
 		TriangleFrontFacingWindingCounterClockwise = (1u << 1),
+		/// <summary>Treats all geometry in this instance as opaque.</summary>
 		Opaque = (1u << 2),
+		/// <summary>Treats all geometry in this instance as non-opaque.</summary>
 		NonOpaque = (1u << 3),
 	}
 
+	/// <summary>Enumerates how an acceleration structure will be used, so Metal can optimize it.</summary>
 	[iOS (14, 0), TV (16, 0)]
 	[MacCatalyst (14, 0)]
 	[Flags]
 	[Native]
 	public enum MTLAccelerationStructureUsage : ulong {
+		/// <summary>No specific usage. This is the default.</summary>
 		None = 0x0,
+		/// <summary>The structure can be refit after it's built.</summary>
 		Refit = (1uL << 0),
+		/// <summary>Prefers a faster build over faster ray intersection.</summary>
 		PreferFastBuild = (1uL << 1),
+		/// <summary>Allows larger limits on the number of geometries and instances.</summary>
 		[iOS (15, 0), MacCatalyst (15, 0), TV (16, 0)]
 		ExtendedLimits = (1uL << 2),
+		/// <summary>Prefers faster ray intersection over a faster build.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		PreferFastIntersection = (1uL << 4),
+		/// <summary>Prefers a smaller memory footprint, possibly at the cost of build or intersection performance.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		MinimizeMemory = (1uL << 5),
 	}
 
+	/// <summary>Enumerates the errors that can occur when using a binary archive.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	[ErrorDomain ("MTLBinaryArchiveDomain")]
 	[Native]
 	public enum MTLBinaryArchiveError : ulong {
+		/// <summary>No error occurred.</summary>
 		None = 0,
+		/// <summary>The archive file is invalid.</summary>
 		InvalidFile = 1,
+		/// <summary>The archive contains an unexpected element.</summary>
 		UnexpectedElement = 2,
+		/// <summary>Compiling a function for the archive failed.</summary>
 		CompilationFailure = 3,
+		/// <summary>An internal error occurred.</summary>
 		InternalError = 4,
 	}
 
+	/// <summary>Enumerates the options for reporting errors from a command buffer.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Flags]
 	[Native]
 	public enum MTLCommandBufferErrorOption : ulong {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>Records the execution status of each command encoder, so error information is available for them.</summary>
 		EncoderExecutionStatus = 1uL << 0,
 	}
 
+	/// <summary>Enumerates the execution state of a command encoder after an error.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum MTLCommandEncoderErrorState : long {
+		/// <summary>The state of the encoder is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The encoder finished running.</summary>
 		Completed = 1,
+		/// <summary>The encoder was running when the error happened, but it wasn't the cause.</summary>
 		Affected = 2,
+		/// <summary>The encoder hadn't started running.</summary>
 		Pending = 3,
+		/// <summary>The encoder caused the error.</summary>
 		Faulted = 4,
 	}
 
+	/// <summary>Enumerates the points in a command encoder where counters can be sampled.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum MTLCounterSamplingPoint : ulong {
+		/// <summary>Counters can be sampled at the start and end of a pass stage.</summary>
 		StageBoundary,
+		/// <summary>Counters can be sampled around draw commands.</summary>
 		DrawBoundary,
+		/// <summary>Counters can be sampled around compute dispatch commands.</summary>
 		DispatchBoundary,
+		/// <summary>Counters can be sampled around tile shader dispatch commands.</summary>
 		TileDispatchBoundary,
+		/// <summary>Counters can be sampled around blit commands.</summary>
 		BlitBoundary,
 	}
 
+	/// <summary>Enumerates the errors that can occur when using a Metal dynamic library.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	[ErrorDomain ("MTLDynamicLibraryDomain")]
 	[Native]
 	public enum MTLDynamicLibraryError : ulong {
+		/// <summary>No error occurred.</summary>
 		None = 0,
+		/// <summary>The library file is invalid.</summary>
 		InvalidFile = 1,
+		/// <summary>Compiling the library failed.</summary>
 		CompilationFailure = 2,
+		/// <summary>The library's install name couldn't be resolved.</summary>
 		UnresolvedInstallName = 3,
+		/// <summary>A library that this library depends on couldn't be loaded.</summary>
 		DependencyLoadFailure = 4,
+		/// <summary>The operation isn't supported.</summary>
 		Unsupported = 5,
 	}
 
+	/// <summary>Enumerates the types of messages that a Metal function can log.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum MTLFunctionLogType : ulong {
+		/// <summary>A message produced by shader validation.</summary>
 		Validation = 0,
 	}
 
+	/// <summary>Enumerates the options for compiling a Metal function.</summary>
 	[Flags, iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum MTLFunctionOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>Compiles the function to a binary.</summary>
 		[TV (16, 0)]
 		[MacCatalyst (14, 0)]
 		CompileToBinary = 1uL << 0,
+		/// <summary>Stores the function in a Metal pipelines script. Deprecated; use <see cref="MTLFunctionOptions.StoreFunctionInMetalPipelinesScript" /> instead.</summary>
 		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 		[Deprecated (PlatformName.MacCatalyst, 18, 0, message: "Use 'StoreFunctionInMetalPipelinesScript' instead.")]
 		[Deprecated (PlatformName.iOS, 18, 0, message: "Use 'StoreFunctionInMetalPipelinesScript' instead.")]
 		[Deprecated (PlatformName.TvOS, 18, 0, message: "Use 'StoreFunctionInMetalPipelinesScript' instead.")]
 		[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'StoreFunctionInMetalPipelinesScript' instead.")]
 		StoreFunctionInMetalScript = 1uL << 1,
+		/// <summary>Stores the function in a Metal pipelines script.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		StoreFunctionInMetalPipelinesScript = 1 << 1,
+		/// <summary>Compilation fails if the function isn't found in the binary archive.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		FailOnBinaryArchiveMiss = 1 << 2,
+		/// <summary>Compiles the function so it doesn't depend on a specific pipeline state.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		PipelineIndependent = 1uL << 3,
 	}
 
+	/// <summary>Enumerates the capabilities that an intersection function uses, which determine its signature.</summary>
 	[Flags, iOS (14, 0), TV (16, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum MTLIntersectionFunctionSignature : ulong {
+		/// <summary>No capabilities.</summary>
 		None = 0x0,
+		/// <summary>The function uses instance data.</summary>
 		Instancing = (1uL << 0),
+		/// <summary>The function uses triangle barycentric coordinates and front-facing information.</summary>
 		TriangleData = (1uL << 1),
+		/// <summary>The function uses world-space origin and direction.</summary>
 		WorldSpaceData = (1uL << 2),
+		/// <summary>The function supports motion in instances.</summary>
 		[iOS (15, 0), MacCatalyst (15, 0)]
 		InstanceMotion = (1uL << 3),
+		/// <summary>The function supports motion in primitives.</summary>
 		[iOS (15, 0), MacCatalyst (15, 0)]
 		PrimitiveMotion = (1uL << 4),
+		/// <summary>The function uses the extended limits for geometries and instances.</summary>
 		[iOS (15, 0), MacCatalyst (15, 0)]
 		ExtendedLimits = (1uL << 5),
+		/// <summary>The function uses the maximum number of acceleration structure levels.</summary>
 		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 		MaxLevels = (1uL << 6),
+		/// <summary>The function uses curve data.</summary>
 		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 		CurveData = (1uL << 7),
+		/// <summary>The function uses an intersection function buffer.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		IntersectionFunctionBuffer = (1uL << 8),
+		/// <summary>The function uses user data.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		UserData = (1uL << 9),
 	}
 
+	/// <summary>Enumerates the types of Metal libraries.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum MTLLibraryType : long {
+		/// <summary>A library that can be loaded and used directly.</summary>
 		Executable = 0,
+		/// <summary>A library that can be linked to by other libraries.</summary>
 		Dynamic = 1,
 	}
 
+	/// <summary>Enumerates the values a texture channel can be mapped to when reading a texture.</summary>
 	[MacCatalyst (13, 1)]
 	public enum MTLTextureSwizzle : byte {
+		/// <summary>The channel reads as 0.</summary>
 		Zero = 0,
+		/// <summary>The channel reads as 1.</summary>
 		One = 1,
+		/// <summary>The channel reads the red component.</summary>
 		Red = 2,
+		/// <summary>The channel reads the green component.</summary>
 		Green = 3,
+		/// <summary>The channel reads the blue component.</summary>
 		Blue = 4,
+		/// <summary>The channel reads the alpha component.</summary>
 		Alpha = 5,
 	}
 
+	/// <summary>Enumerates what happens to a motion path outside its time range.</summary>
 	[iOS (15, 0), MacCatalyst (15, 0), TV (17, 0)]
 	public enum MTLMotionBorderMode : uint {
+		/// <summary>The motion is clamped to the first or last keyframe.</summary>
 		Clamp = 0,
+		/// <summary>The instance vanishes outside the time range.</summary>
 		Vanish = 1,
 	}
 
+	/// <summary>Enumerates the layouts of instance descriptors in an instance acceleration structure.</summary>
 	[iOS (15, 0), MacCatalyst (15, 0), TV (16, 0)]
 	[Native]
 	public enum MTLAccelerationStructureInstanceDescriptorType : ulong {
+		/// <summary>The default instance descriptor layout.</summary>
 		Default = 0,
+		/// <summary>The descriptor includes a user-provided ID for each instance.</summary>
 		UserID = 1,
+		/// <summary>The descriptor supports motion (animated) instances.</summary>
 		Motion = 2,
+		/// <summary>The descriptor refers to its acceleration structure indirectly, using a resource ID.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
 		Indirect = 3,
+		/// <summary>The descriptor supports motion and refers to its acceleration structure indirectly.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
 		IndirectMotion = 4,
 	}
 
+	/// <summary>Enumerates the types of texture compression.</summary>
 	[iOS (15, 0), MacCatalyst (15, 0), TV (17, 0)]
 	[Native]
 	public enum MTLTextureCompressionType : long {
+		/// <summary>Lossless compression, which preserves the texture's contents.</summary>
 		Lossless = 0,
+		/// <summary>Lossy compression, which might change the texture's contents to save memory.</summary>
 		Lossy = 1,
 	}
 
+	/// <summary>Enumerates the data that can be updated when refitting an acceleration structure.</summary>
 	[Flags, iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLAccelerationStructureRefitOptions : ulong {
+		/// <summary>Refits the structure using updated vertex data.</summary>
 		VertexData = (1uL << 0),
+		/// <summary>Refits the structure using updated per-primitive data.</summary>
 		PerPrimitiveData = (1uL << 1),
 	}
 
+	/// <summary>Enumerates the types of resources that can be bound to a shader.</summary>
 	[iOS (14, 0), MacCatalyst (14, 0), TV (14, 0)]
 	[Native]
 	public enum MTLBindingType : long {
+		/// <summary>A buffer.</summary>
 		Buffer = 0,
+		/// <summary>Threadgroup memory.</summary>
 		ThreadgroupMemory = 1,
+		/// <summary>A texture.</summary>
 		Texture = 2,
+		/// <summary>A sampler state.</summary>
 		Sampler = 3,
+		/// <summary>Imageblock data.</summary>
 		ImageblockData = 16,
+		/// <summary>An imageblock.</summary>
 		Imageblock = 17,
+		/// <summary>A visible function table.</summary>
 		VisibleFunctionTable = 24,
+		/// <summary>A primitive acceleration structure.</summary>
 		PrimitiveAccelerationStructure = 25,
+		/// <summary>An instance acceleration structure.</summary>
 		InstanceAccelerationStructure = 26,
+		/// <summary>An intersection function table.</summary>
 		IntersectionFunctionTable = 27,
+		/// <summary>An object payload, used between the object and mesh stages of a mesh shader pipeline.</summary>
 		ObjectPayload = 34,
+		/// <summary>A tensor.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		Tensor = 37,
 	}
 
+	/// <summary>Enumerates how an I/O command queue runs its command buffers.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLIOCommandQueueType : long {
+		/// <summary>Command buffers can run at the same time.</summary>
 		Concurrent = 0,
+		/// <summary>Command buffers run one after another.</summary>
 		Serial = 1,
 	}
 
+	/// <summary>Enumerates the compression methods supported for I/O file handles.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLIOCompressionMethod : long {
+		/// <summary>Zlib compression.</summary>
 		Zlib = 0,
+		/// <summary>LZFSE compression.</summary>
 		Lzfse = 1,
+		/// <summary>LZ4 compression.</summary>
 		Lz4 = 2,
+		/// <summary>LZMA compression.</summary>
 		Lzma = 3,
+		/// <summary>LZBitmap compression.</summary>
 		LzBitmap = 4,
 	}
 
+	/// <summary>Enumerates the status of a compression operation.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLIOCompressionStatus : long {
+		/// <summary>The compression finished successfully.</summary>
 		Complete = 0,
+		/// <summary>The compression failed.</summary>
 		Error = 1,
 	}
 
+	/// <summary>Enumerates the errors that can occur with Metal I/O.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	[ErrorDomain ("MTLIOErrorDomain")]
 	[UnsupportedSimulator ("ios")]
 	[UnsupportedSimulator ("tvos")]
 	public enum MTLIOError : long {
+		/// <summary>The URL is invalid.</summary>
 		UrlInvalid = 1,
+		/// <summary>An internal error occurred.</summary>
 		Internal = 2,
 	}
 
+	/// <summary>Enumerates the priorities of an I/O command queue.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLIOPriority : long {
+		/// <summary>High priority.</summary>
 		High = 0,
+		/// <summary>Normal priority.</summary>
 		Normal = 1,
+		/// <summary>Low priority.</summary>
 		Low = 2,
 	}
 
+	/// <summary>Enumerates the status of an I/O command buffer.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLIOStatus : long {
+		/// <summary>The commands haven't finished yet.</summary>
 		Pending = 0,
+		/// <summary>The commands were cancelled.</summary>
 		Cancelled = 1,
+		/// <summary>The commands failed with an error.</summary>
 		Error = 2,
+		/// <summary>The commands finished successfully.</summary>
 		Complete = 3,
 	}
 
+	/// <summary>Enumerates the optimization levels for compiling a Metal library.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLLibraryOptimizationLevel : long {
+		/// <summary>Optimizes for performance.</summary>
 		Default = 0,
+		/// <summary>Optimizes for a smaller code size.</summary>
 		Size = 1,
 	}
 
+	/// <summary>Enumerates the page sizes of sparse resources.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLSparsePageSize : long {
+		/// <summary>Pages are 16 KB.</summary>
 		Size16 = 101,
+		/// <summary>Pages are 64 KB.</summary>
 		Size64 = 102,
+		/// <summary>Pages are 256 KB.</summary>
 		Size256 = 103,
 	}
 
+	/// <summary>Enumerates how a shader accesses a bound resource.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLBindingAccess : long {
+		/// <summary>The shader can only read the resource.</summary>
 		ReadOnly = 0,
+		/// <summary>The shader can read and write the resource.</summary>
 		ReadWrite = 1,
+		/// <summary>The shader can only write the resource.</summary>
 		WriteOnly = 2,
 	}
 
+	/// <summary>Enumerates the cross-section types of a curve.</summary>
 	[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
 	[Native]
 	public enum MTLCurveType : long {
+		/// <summary>The curve has a round cross-section.</summary>
 		Round = 0,
+		/// <summary>The curve has a flat cross-section that faces the ray.</summary>
 		Flat = 1,
 	}
 
+	/// <summary>Enumerates the basis functions used to define curves in ray tracing.</summary>
 	[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
 	[Native]
 	public enum MTLCurveBasis : long {
+		/// <summary>A B-spline curve.</summary>
 		BSpline = 0,
+		/// <summary>A Catmull-Rom spline curve.</summary>
 		CatmullRom = 1,
+		/// <summary>A linear curve.</summary>
 		Linear = 2,
+		/// <summary>A Bezier curve.</summary>
 		Bezier = 3,
 	}
 
+	/// <summary>Enumerates the shapes at the ends of a curve.</summary>
 	[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
 	[Native]
 	public enum MTLCurveEndCaps : long {
+		/// <summary>The curve ends have no caps.</summary>
 		None = 0,
+		/// <summary>The curve ends have flat disk caps.</summary>
 		Disk = 1,
+		/// <summary>The curve ends have spherical caps.</summary>
 		Sphere = 2,
 	}
 
+	/// <summary>Enumerates the visibility of symbols in a compiled Metal library.</summary>
 	[iOS (16, 4), MacCatalyst (16, 4), TV (16, 4)]
 	[Native]
 	public enum MTLCompileSymbolVisibility : long {
+		/// <summary>Symbols have the default visibility.</summary>
 		Default = 0,
+		/// <summary>Symbols are hidden, so they aren't exported from the library.</summary>
 		Hidden = 1,
 	}
 
+	/// <summary>Enumerates whether alpha-to-coverage is enabled for a render pipeline.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTL4AlphaToCoverageState : long {
+		/// <summary>Alpha-to-coverage is disabled.</summary>
 		Disabled = 0,
+		/// <summary>Alpha-to-coverage is enabled.</summary>
 		Enabled = 1,
 	}
 
+	/// <summary>Enumerates whether alpha-to-one is enabled for a render pipeline.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTL4AlphaToOneState : long {
+		/// <summary>Alpha-to-one is disabled.</summary>
 		Disabled = 0,
+		/// <summary>Alpha-to-one is enabled.</summary>
 		Enabled = 1,
 	}
 
+	/// <summary>Enumerates the options for creating binary functions.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTL4BinaryFunctionOptions : ulong {
+		/// <summary>No options. This is the default.</summary>
 		None = 0x0,
+		/// <summary>Compiles the function so its function handles return the same resource ID in all pipeline states. The function must be linked to the pipeline that uses it.</summary>
 		PipelineIndependent = 1uL << 1,
 	}
 
+	/// <summary>Enumerates whether blending is enabled for a color attachment.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTL4BlendState : long {
+		/// <summary>Blending is disabled.</summary>
 		Disabled = 0,
+		/// <summary>Blending is enabled.</summary>
 		Enabled = 1,
+		/// <summary>The blend state isn't fixed when the pipeline is created, so it can be specialized later.</summary>
 		Unspecialized = 2,
 	}
 
+	/// <summary>Enumerates the errors a Metal 4 command queue can report.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	[ErrorDomain ("MTL4CommandQueueErrorDomain")]
 	[UnsupportedSimulator ("ios")]
 	[UnsupportedSimulator ("tvos")]
 	public enum MTL4CommandQueueError : long {
+		/// <summary>No error occurred.</summary>
 		None = 0,
+		/// <summary>The operation took too long and timed out.</summary>
 		Timeout = 1,
+		/// <summary>The process isn't permitted to use the GPU for this operation.</summary>
 		NotPermitted = 2,
+		/// <summary>The GPU ran out of memory.</summary>
 		OutOfMemory = 3,
+		/// <summary>The GPU was removed while the command was running.</summary>
 		DeviceRemoved = 4,
+		/// <summary>The process's access to the GPU was revoked.</summary>
 		AccessRevoked = 5,
+		/// <summary>An internal error occurred.</summary>
 		Internal = 6,
 	}
 
+	/// <summary>Enumerates the status of a Metal 4 compiler task.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTL4CompilerTaskStatus : long {
+		/// <summary>The task has no status; it hasn't been created or has been cancelled.</summary>
 		None = 0,
+		/// <summary>The task is scheduled but hasn't started compiling.</summary>
 		Scheduled = 1,
+		/// <summary>The task is compiling.</summary>
 		Compiling = 2,
+		/// <summary>The task has finished.</summary>
 		Finished = 3,
 	}
 
+	/// <summary>Enumerates the types of counter heaps.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTL4CounterHeapType : long {
+		/// <summary>The heap type is invalid.</summary>
 		Invalid,
+		/// <summary>The heap stores GPU timestamps.</summary>
 		Timestamp,
 	}
 
+	/// <summary>Enumerates whether a pipeline supports indirect command buffers.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTL4IndirectCommandBufferSupportState : long {
+		/// <summary>The pipeline doesn't support indirect command buffers.</summary>
 		Disabled = 0,
+		/// <summary>The pipeline supports indirect command buffers.</summary>
 		Enabled = 1,
 	}
 
+	/// <summary>Enumerates how logical color attachments are mapped to physical color attachments.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTL4LogicalToPhysicalColorAttachmentMappingState : long {
+		/// <summary>Each logical color attachment maps to the physical color attachment with the same index.</summary>
 		Identity = 0,
+		/// <summary>The mapping is inherited from the render pass.</summary>
 		Inherited = 1,
 	}
 
+	/// <summary>Enumerates what a pipeline data set serializer captures.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Flags]
 	[Native]
 	public enum MTL4PipelineDataSetSerializerConfiguration : ulong {
+		/// <summary>Captures pipeline descriptors, so they can be serialized as a pipelines script. This is the default.</summary>
 		Descriptors = (1 << 0),
+		/// <summary>Captures compiled pipeline binary functions, so they can be serialized as an archive.</summary>
 		Binaries = (1 << 1),
 	}
 
+	/// <summary>Enumerates the options for a Metal 4 render command encoder.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTL4RenderEncoderOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>The render pass is suspended at the end of this encoder, so it can be resumed later.</summary>
 		Suspending = (1uL << 0),
+		/// <summary>The render pass resumes a previously suspended render pass.</summary>
 		Resuming = (1uL << 1),
 	}
 
+	/// <summary>Enumerates the kinds of shader reflection information to create.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTL4ShaderReflection : ulong {
+		/// <summary>No reflection information.</summary>
 		None = 0x0,
+		/// <summary>Creates information about the shader's resource bindings.</summary>
 		BindingInfo = 1uL << 0,
+		/// <summary>Creates information about the types of the buffers the shader uses.</summary>
 		BufferTypeInfo = 1uL << 1,
 	}
 
+	/// <summary>Enumerates the accuracy of GPU timestamps.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTL4TimestampGranularity : long {
+		/// <summary>Timestamps are less precise, but cheaper to collect.</summary>
 		Relaxed = 0,
+		/// <summary>Timestamps are as precise as possible, which might cost more performance.</summary>
 		Precise = 1,
 	}
 
+	/// <summary>Enumerates the visibility of memory operations to other GPU work.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	[Flags]
 	public enum MTL4VisibilityOptions : ulong {
+		/// <summary>Memory operations aren't made visible outside the command.</summary>
 		None = 0,
+		/// <summary>Memory operations are made visible to the whole device.</summary>
 		Device = 1 << 0,
+		/// <summary>Memory operations are made visible to resources that alias the same memory.</summary>
 		ResourceAlias = 1 << 1,
 	}
 
+	/// <summary>Enumerates the levels of sparse buffer support.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTLBufferSparseTier : long {
+		/// <summary>Sparse buffers aren't supported.</summary>
 		None = 0,
+		/// <summary>Sparse buffers are supported at tier 1.</summary>
 		MTLBufferSparseTier1 = 1,
 	}
 
+	/// <summary>Enumerates the stages of GPU work.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTLStages : ulong {
+		/// <summary>The vertex stage.</summary>
 		Vertex = 1uL << 0,
+		/// <summary>The fragment stage.</summary>
 		Fragment = 1uL << 1,
+		/// <summary>The tile stage.</summary>
 		Tile = 1uL << 2,
+		/// <summary>The object stage of a mesh shader pipeline.</summary>
 		Object = 1uL << 3,
+		/// <summary>The mesh stage of a mesh shader pipeline.</summary>
 		Mesh = 1uL << 4,
+		/// <summary>The stage that updates resource state.</summary>
 		ResourceState = 1uL << 26,
+		/// <summary>The compute dispatch stage.</summary>
 		Dispatch = 1uL << 27,
+		/// <summary>The blit stage.</summary>
 		Blit = 1uL << 28,
+		/// <summary>The acceleration structure build stage.</summary>
 		AccelerationStructure = 1uL << 29,
+		/// <summary>The machine learning stage.</summary>
 		MachineLearning = 1uL << 30,
+		/// <summary>All stages.</summary>
 		All = 0x7fffffffffffffffL,
 	}
 
+	/// <summary>Enumerates the data types of the elements in a tensor.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTLTensorDataType : long {
+		/// <summary>No data type.</summary>
 		None = (long) MTLDataType.None,
+		/// <summary>32-bit floating point.</summary>
 		Float32 = (long) MTLDataType.Float,
+		/// <summary>16-bit floating point.</summary>
 		Float16 = (long) MTLDataType.Half,
+		/// <summary>16-bit brain floating point.</summary>
 		BFloat16 = (long) MTLDataType.BFloat,
+		/// <summary>Signed 8-bit integer.</summary>
 		Int8 = (long) MTLDataType.Char,
+		/// <summary>Unsigned 8-bit integer.</summary>
 		UInt8 = (long) MTLDataType.UChar,
+		/// <summary>Signed 16-bit integer.</summary>
 		Int16 = (long) MTLDataType.Short,
+		/// <summary>Unsigned 16-bit integer.</summary>
 		UInt16 = (long) MTLDataType.UShort,
+		/// <summary>Signed 32-bit integer.</summary>
 		Int32 = (long) MTLDataType.Int,
+		/// <summary>Unsigned 32-bit integer.</summary>
 		UInt32 = (long) MTLDataType.UInt,
+		/// <summary>Signed 4-bit integer.</summary>
 		[iOS (26, 4), TV (26, 4), Mac (26, 4), MacCatalyst (26, 4)]
 		Int4 = 143,
+		/// <summary>Unsigned 4-bit integer.</summary>
 		[iOS (26, 4), TV (26, 4), Mac (26, 4), MacCatalyst (26, 4)]
 		UInt4 = 144,
+		/// <summary>Unsigned 8-bit floating point with 8 exponent bits and no mantissa bits.</summary>
 		[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 		MetalFloat8UE8M0 = 145,
+		/// <summary>Unsigned 2-bit integer.</summary>
 		[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 		UInt2 = 149,
+		/// <summary>Signed 2-bit integer.</summary>
 		[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 		Int2 = 150,
+		/// <summary>8-bit floating point with 5 exponent bits and 2 mantissa bits.</summary>
 		[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 		MetalFloat8E5M2 = 141,
+		/// <summary>8-bit floating point with 4 exponent bits and 3 mantissa bits.</summary>
 		[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 		MetalFloat8E4M3 = 142,
+		/// <summary>4-bit floating point with 2 exponent bits and 1 mantissa bit.</summary>
 		[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 		MetalFloat4E2M1 = 148,
 	}
 
+	/// <summary>Enumerates the errors that can occur when using a Metal device.</summary>
 	[iOS (26, 4), TV (26, 4), Mac (26, 4), MacCatalyst (26, 4)]
 	[Native]
 	[ErrorDomain ("MTLDeviceErrorDomain")]
 	public enum MTLDeviceError : long {
+		/// <summary>No error occurred.</summary>
 		None = 0,
+		/// <summary>The operation isn't supported on this device.</summary>
 		NotSupported = 1,
 	}
 
+	/// <summary>Enumerates the errors that can occur when creating a tensor.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	[ErrorDomain ("MTLTensorDomain")]
 	[UnsupportedSimulator ("ios")]
 	[UnsupportedSimulator ("tvos")]
 	public enum MTLTensorError : long {
+		/// <summary>No error occurred.</summary>
 		None = 0,
+		/// <summary>An internal error occurred.</summary>
 		InternalError = 1,
+		/// <summary>The tensor descriptor is invalid.</summary>
 		InvalidDescriptor = 2,
 	}
 
+	/// <summary>Enumerates how a tensor is used.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	[Flags]
 	public enum MTLTensorUsage : ulong {
+		/// <summary>The tensor is used in compute commands.</summary>
 		Compute = 1L << 0,
+		/// <summary>The tensor is used in render commands.</summary>
 		Render = 1L << 1,
+		/// <summary>The tensor is used in machine learning commands.</summary>
 		MachineLearning = 1L << 2,
 	}
 
+	/// <summary>Enumerates the planes of a tensor.</summary>
 	[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
 	[Native]
 	public enum MTLTensorPlaneType : long {
+		/// <summary>The plane that contains the tensor's data.</summary>
 		Data = 0,
+		/// <summary>The plane that contains the scale values for the tensor's data.</summary>
 		Scales = 1,
 	}
 
+	/// <summary>Enumerates the levels of sparse texture support.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTLTextureSparseTier : long {
+		/// <summary>Sparse textures aren't supported.</summary>
 		None = 0,
+		/// <summary>Sparse textures are supported at tier 1.</summary>
 		Tier1 = 1,
+		/// <summary>Sparse textures are supported at tier 2.</summary>
 		Tier2 = 2,
 	}
 
+	/// <summary>Enumerates how a visibility test result is stored in the visibility result buffer.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTLVisibilityResultType : long {
+		/// <summary>The result is reset, so it overwrites the previous value in the buffer.</summary>
 		Reset = 0,
+		/// <summary>The result is added to the previous value in the buffer.</summary>
 		Accumulate = 1,
 	}
 
+	/// <summary>Enumerates how a sampler combines the texels it reads.</summary>
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 	[Native]
 	public enum MTLSamplerReductionMode : ulong {
+		/// <summary>Returns the weighted average of the texels.</summary>
 		WeightedAverage = 0,
+		/// <summary>Returns the minimum of the texels.</summary>
 		Minimum = 1,
+		/// <summary>Returns the maximum of the texels.</summary>
 		Maximum = 2,
 	}
 

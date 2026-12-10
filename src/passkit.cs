@@ -2893,31 +2893,41 @@ namespace PassKit {
 		string PairedTerminalIdentifier { get; }
 	}
 
+	/// <summary>Enumerates the primary actions of a shareable pass configuration.</summary>
 	[NoTV]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum PKAddShareablePassConfigurationPrimaryAction : ulong {
+		/// <summary>The primary action is to add the pass.</summary>
 		Add,
+		/// <summary>The primary action is to share the pass.</summary>
 		Share,
 	}
 
+	/// <summary>Enumerates the types of data in a barcode event configuration.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[NoTV]
 	[Native]
 	public enum PKBarcodeEventConfigurationDataType : long {
+		/// <summary>The data type is unknown.</summary>
 		Unknown,
+		/// <summary>Signing key material.</summary>
 		SigningKeyMaterial,
+		/// <summary>A signing certificate.</summary>
 		SigningCertificate,
 	}
 
+	/// <summary>Enumerates the results of authorization in an issuer provisioning extension.</summary>
 	[NoTV, NoMac]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum PKIssuerProvisioningExtensionAuthorizationResult : long {
+		/// <summary>The user canceled authorization.</summary>
 		Canceled,
+		/// <summary>The user was authorized.</summary>
 		Authorized,
 	}
 
@@ -3396,13 +3406,17 @@ namespace PassKit {
 	interface PKPaymentInformationEventExtension {
 	}
 
+	/// <summary>Enumerates the radio technologies a pass can use. Values can be combined.</summary>
 	[iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Flags]
 	[Native]
 	enum PKRadioTechnology : ulong {
+		/// <summary>No radio technology.</summary>
 		None = 0,
+		/// <summary>Near-field communication (NFC).</summary>
 		Nfc = 1 << 0,
+		/// <summary>Bluetooth.</summary>
 		Bluetooth = 1 << 1,
 	}
 
@@ -3429,10 +3443,13 @@ namespace PassKit {
 		NSDate DeferredDate { get; set; }
 	}
 
+	/// <summary>Enumerates the modes for editing the shipping contact.</summary>
 	[iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PKShippingContactEditingMode : ulong {
+		/// <summary>The user can edit the shipping contact.</summary>
 		Enabled = 1,
+		/// <summary>The user picks up the order from a store.</summary>
 		StorePickup,
 	}
 
@@ -3453,10 +3470,13 @@ namespace PassKit {
 		NSDate EndDate { get; set; }
 	}
 
+	/// <summary>Enumerates the balance types of a stored value pass.</summary>
 	[iOS (15, 0), MacCatalyst (15, 0)]
 	public enum PKStoredValuePassBalanceType {
+		/// <summary>A cash balance.</summary>
 		[Field ("PKStoredValuePassBalanceTypeCash")]
 		Cash,
+		/// <summary>A loyalty points balance.</summary>
 		[Field ("PKStoredValuePassBalanceTypeLoyaltyPoints")]
 		LoyaltyPoints,
 	}

@@ -432,7 +432,6 @@ F:CoreText.CTFrameProgression.LeftToRight
 F:CoreVideo.CVFillExtendedPixelsCallBackDataStruct.FillCallBack
 F:CoreVideo.CVFillExtendedPixelsCallBackDataStruct.UserInfo
 F:CoreVideo.CVFillExtendedPixelsCallBackDataStruct.Version
-F:EventKit.EKAuthorizationStatus.WriteOnly
 F:FileProvider.NSFileProviderError.ApplicationExtensionNotFound
 F:FileProvider.NSFileProviderError.CannotSynchronize
 F:FileProvider.NSFileProviderError.DirectoryNotEmpty

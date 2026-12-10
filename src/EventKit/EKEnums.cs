@@ -365,6 +365,7 @@ namespace EventKit {
 		Denied,
 		/// <summary>The user has granted access.</summary>
 		Authorized,
+		/// <summary>The app can add new items, but it can't read existing items.</summary>
 		WriteOnly,
 	}
 

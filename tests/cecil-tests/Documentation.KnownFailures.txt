@@ -49496,7 +49496,6 @@ T:iTunesLibrary.ITLibMediaEntityEnumerateValuesHandler
 T:iTunesLibrary.ITLibMediaEntityProperty
 T:iTunesLibrary.ITLibMediaItem
 T:iTunesLibrary.ITLibMediaItemLocationType
-T:iTunesLibrary.ITLibMediaItemLyricsContentRating
 T:iTunesLibrary.ITLibMediaItemPlayStatus
 T:iTunesLibrary.ITLibMediaItemVideoInfo
 T:iTunesLibrary.ITLibPlaylist

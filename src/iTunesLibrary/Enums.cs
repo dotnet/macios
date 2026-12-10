@@ -87,13 +87,14 @@ namespace iTunesLibrary {
 		AlertTone = 21,
 	}
 
+	/// <summary>Specifies the content rating of the lyrics of an <see cref="ITLibMediaItem" />.</summary>
 	[Native]
 	public enum ITLibMediaItemLyricsContentRating : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The lyrics have no rating.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The lyrics contain explicit language.</summary>
 		Explicit = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The lyrics don't contain explicit language.</summary>
 		Clean = 2,
 	}
 

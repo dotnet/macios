@@ -27,13 +27,19 @@ using BezierPath = UIKit.UIBezierPath;
 
 namespace GameController {
 
+	/// <summary>Enumerates the directions of a physical input source.</summary>
 	[Flags]
 	[Native]
 	public enum GCPhysicalInputSourceDirection : ulong {
+		/// <summary>The input source has no direction.</summary>
 		NotApplicable = 0x0,
+		/// <summary>Up.</summary>
 		Up = (1uL << 0),
+		/// <summary>Right.</summary>
 		Right = (1uL << 1),
+		/// <summary>Down.</summary>
 		Down = (1uL << 2),
+		/// <summary>Left.</summary>
 		Left = (1uL << 3),
 	}
 
@@ -1473,96 +1479,125 @@ namespace GameController {
 		GCControllerButtonInput ButtonShare { get; }
 	}
 
+	/// <summary>Enumerates the names of other input elements of a physical input profile.</summary>
 	[NoiOS, NoTV, MacCatalyst (16, 0)]
 	public enum GCInputElementName {
+		/// <summary>The gear shifter.</summary>
 		[Field ("GCInputShifter")]
 		Shifter,
 	}
 
+	/// <summary>Enumerates the names of the button inputs of a physical input profile.</summary>
 	[TV (14, 0), iOS (14, 0), MacCatalyst (14, 0)]
 	public enum GCInputButtonName {
+		/// <summary>The A button.</summary>
 		[Field ("GCInputButtonA")]
 		ButtonA,
 
+		/// <summary>The B button.</summary>
 		[Field ("GCInputButtonB")]
 		ButtonB,
 
+		/// <summary>The X button.</summary>
 		[Field ("GCInputButtonX")]
 		ButtonX,
 
+		/// <summary>The Y button.</summary>
 		[Field ("GCInputButtonY")]
 		ButtonY,
 
+		/// <summary>The button under the left thumbstick.</summary>
 		[Field ("GCInputLeftThumbstickButton")]
 		LeftThumbstickButton,
 
+		/// <summary>The button under the right thumbstick.</summary>
 		[Field ("GCInputRightThumbstickButton")]
 		RightThumbstickButton,
 
+		/// <summary>The left shoulder button.</summary>
 		[Field ("GCInputLeftShoulder")]
 		LeftShoulder,
 
+		/// <summary>The right shoulder button.</summary>
 		[Field ("GCInputRightShoulder")]
 		RightShoulder,
 
+		/// <summary>The left bumper.</summary>
 		[TV (17, 4), Mac (14, 4), iOS (17, 4), MacCatalyst (17, 4)]
 		[Field ("GCInputLeftBumper")]
 		LeftBumper,
 
+		/// <summary>The right bumper.</summary>
 		[TV (17, 4), Mac (14, 4), iOS (17, 4), MacCatalyst (17, 4)]
 		[Field ("GCInputRightBumper")]
 		RightBumper,
 
+		/// <summary>The left trigger.</summary>
 		[Field ("GCInputLeftTrigger")]
 		LeftTrigger,
 
+		/// <summary>The right trigger.</summary>
 		[Field ("GCInputRightTrigger")]
 		RightTrigger,
 
+		/// <summary>The Home button.</summary>
 		[Field ("GCInputButtonHome")]
 		ButtonHome,
 
+		/// <summary>The Menu button.</summary>
 		[Field ("GCInputButtonMenu")]
 		ButtonMenu,
 
+		/// <summary>The Options button.</summary>
 		[Field ("GCInputButtonOptions")]
 		ButtonOptions,
 
+		/// <summary>The Share button.</summary>
 		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 		[Field ("GCInputButtonShare")]
 		ButtonShare,
 
+		/// <summary>The first Xbox paddle.</summary>
 		[Field ("GCInputXboxPaddleOne")]
 		PaddleOne,
 
+		/// <summary>The second Xbox paddle.</summary>
 		[Field ("GCInputXboxPaddleTwo")]
 		PaddleTwo,
 
+		/// <summary>The third Xbox paddle.</summary>
 		[Field ("GCInputXboxPaddleThree")]
 		PaddleThree,
 
+		/// <summary>The fourth Xbox paddle.</summary>
 		[Field ("GCInputXboxPaddleFour")]
 		PaddleFour,
 
+		/// <summary>The button of the DualShock touchpad.</summary>
 		[Field ("GCInputDualShockTouchpadButton")]
 		DualShockTouchpadButton,
 
+		/// <summary>The left paddle of a racing wheel.</summary>
 		[NoiOS, NoTV, MacCatalyst (16, 0)]
 		[Field ("GCInputLeftPaddle")]
 		LeftPaddle,
 
+		/// <summary>The accelerator pedal.</summary>
 		[NoiOS, NoTV, MacCatalyst (16, 0)]
 		[Field ("GCInputPedalAccelerator")]
 		PedalAccelerator,
 
+		/// <summary>The brake pedal.</summary>
 		[NoiOS, NoTV, MacCatalyst (16, 0)]
 		[Field ("GCInputPedalBrake")]
 		PedalBrake,
 
+		/// <summary>The clutch pedal.</summary>
 		[NoiOS, NoTV, MacCatalyst (16, 0)]
 		[Field ("GCInputPedalClutch")]
 		PedalClutch,
 
+		/// <summary>The right paddle of a racing wheel.</summary>
 		[NoiOS, NoTV, MacCatalyst (16, 0)]
 		[Field ("GCInputRightPaddle")]
 		RightPaddle,
@@ -1578,26 +1613,34 @@ namespace GameController {
 		RightSideButton,
 	}
 
+	/// <summary>Enumerates the names of the axis inputs of a physical input profile.</summary>
 	[NoiOS, NoTV, MacCatalyst (16, 0)]
 	public enum GCInputAxisName {
+		/// <summary>The steering wheel.</summary>
 		[Field ("GCInputSteeringWheel")]
 		SteeringWheel,
 	}
 
+	/// <summary>Enumerates the names of the directional pad inputs of a physical input profile.</summary>
 	[TV (14, 0), iOS (14, 0), MacCatalyst (14, 0)]
 	public enum GCInputDirectionPadName {
+		/// <summary>The directional pad.</summary>
 		[Field ("GCInputDirectionPad")]
 		DirectionPad,
 
+		/// <summary>The left thumbstick.</summary>
 		[Field ("GCInputLeftThumbstick")]
 		LeftThumbstick,
 
+		/// <summary>The right thumbstick.</summary>
 		[Field ("GCInputRightThumbstick")]
 		RightThumbstick,
 
+		/// <summary>The first touch on the DualShock touchpad.</summary>
 		[Field ("GCInputDualShockTouchpadOne")]
 		DualShockTouchpadOne,
 
+		/// <summary>The second touch on the DualShock touchpad.</summary>
 		[Field ("GCInputDualShockTouchpadTwo")]
 		DualShockTouchpadTwo,
 	}
@@ -2440,36 +2483,54 @@ namespace GameController {
 	interface GCDirectionalGamepad {
 	}
 
+	/// <summary>Enumerates the modes of a DualSense adaptive trigger.</summary>
 	[TV (14, 5)]
 	[iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Native]
 	enum GCDualSenseAdaptiveTriggerMode : long {
+		/// <summary>The trigger has no resistance or effect.</summary>
 		Off = 0,
+		/// <summary>The trigger resists movement from a given position.</summary>
 		Feedback = 1,
+		/// <summary>The trigger simulates the click of a weapon trigger.</summary>
 		Weapon = 2,
+		/// <summary>The trigger vibrates.</summary>
 		Vibration = 3,
+		/// <summary>The trigger resists movement, with a resistance that varies between the configured start and end strengths.</summary>
 		[TV (15, 4), iOS (15, 4), MacCatalyst (15, 4)]
 		SlopeFeedback = 4,
 	}
 
+	/// <summary>Enumerates the states of a DualSense adaptive trigger.</summary>
 	[TV (14, 5)]
 	[iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Native]
 	enum GCDualSenseAdaptiveTriggerStatus : long {
+		/// <summary>The state is unknown.</summary>
 		Unknown = -1,
+		/// <summary>The trigger is in feedback mode, and no load is applied.</summary>
 		FeedbackNoLoad,
+		/// <summary>The trigger is in feedback mode, and a load is applied.</summary>
 		FeedbackLoadApplied,
+		/// <summary>The trigger is in weapon mode, and ready to fire.</summary>
 		WeaponReady,
+		/// <summary>The trigger is in weapon mode, and firing.</summary>
 		WeaponFiring,
+		/// <summary>The trigger is in weapon mode, and has fired.</summary>
 		WeaponFired,
+		/// <summary>The trigger is in vibration mode, and not vibrating.</summary>
 		VibrationNotVibrating,
+		/// <summary>The trigger is in vibration mode, and vibrating.</summary>
 		VibrationIsVibrating,
+		/// <summary>The trigger is in slope feedback mode, and ready.</summary>
 		[TV (15, 4), iOS (15, 4), MacCatalyst (15, 4)]
 		SlopeFeedbackReady,
+		/// <summary>The trigger is in slope feedback mode, and applying a load.</summary>
 		[TV (15, 4), iOS (15, 4), MacCatalyst (15, 4)]
 		SlopeFeedbackApplyingLoad,
+		/// <summary>The trigger is in slope feedback mode, and finished applying the load.</summary>
 		[TV (15, 4), iOS (15, 4), MacCatalyst (15, 4)]
 		SlopeFeedbackFinished,
 	}
@@ -2560,36 +2621,46 @@ namespace GameController {
 		GCDualSenseAdaptiveTrigger RightTrigger { get; }
 	}
 
+	/// <summary>Enumerates the names of the directional inputs of a physical input profile.</summary>
 	[TV (14, 5)]
 	[iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	enum GCInputDirectional {
+		/// <summary>The directional pad.</summary>
 		[Field ("GCInputDirectionalDpad")]
 		Dpad,
 
+		/// <summary>The directional pad, limited to the four cardinal directions.</summary>
 		[Field ("GCInputDirectionalCardinalDpad")]
 		CardinalDpad,
 
+		/// <summary>The button in the center of the directional pad.</summary>
 		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 		[Field ("GCInputDirectionalCenterButton")]
 		CenterButton,
 
+		/// <summary>The button of the touch surface.</summary>
 		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 		[Field ("GCInputDirectionalTouchSurfaceButton")]
 		TouchSurfaceButton,
 	}
 
+	/// <summary>Enumerates the names of the inputs of a micro gamepad.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	enum GCInputMicroGamepad {
+		/// <summary>The directional pad.</summary>
 		[Field ("GCInputMicroGamepadDpad")]
 		Dpad,
 
+		/// <summary>The A button.</summary>
 		[Field ("GCInputMicroGamepadButtonA")]
 		ButtonA,
 
+		/// <summary>The X button.</summary>
 		[Field ("GCInputMicroGamepadButtonX")]
 		ButtonX,
 
+		/// <summary>The Menu button.</summary>
 		[Field ("GCInputMicroGamepadButtonMenu")]
 		ButtonMenu,
 	}
@@ -3328,6 +3399,7 @@ namespace GameController {
 		NSString DidChangeNotification { get; }
 	}
 
+	/// <summary>Enumerates the types of UI events that a game controller can generate.</summary>
 #if !XAMCORE_5_0
 	[TV (18, 0)]
 #if __TVOS__
@@ -3337,7 +3409,9 @@ namespace GameController {
 	[NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	enum GCUIEventTypes : ulong {
+		/// <summary>No events.</summary>
 		None = 0U,
+		/// <summary>Gamepad events.</summary>
 		Gamepad = (1U << 0),
 	}
 

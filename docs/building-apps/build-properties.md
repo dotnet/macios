@@ -232,6 +232,20 @@ faster.
 If this value is not specified, the checks are kept in debug builds and removed
 in release builds.
 
+## ClangMaxDegreeOfParallelism
+
+The maximum number of `clang` processes to run in parallel per task. The default
+is half the number of processors, with a minimum of one. Set this to `-1` to
+remove the limit.
+
+## ClangPath
+
+The full path to the `clang` tool used to compile native code. The default
+behavior is to use `xcrun clang`.
+
+Clean the build when changing this property so that all affected object files
+are rebuilt.
+
 ## CodesignAllocate
 
 The path to the `codesign_allocate` tool.
@@ -871,6 +885,20 @@ Custom behavior for specific symbols can be set using the [ReferenceNativeSymbol
 Specifies the minimum iOS version the app can run on.
 
 Applicable to iOS; setting this value will set [SupportedOSPlatformVersion](#supportedosplatformversion) for iOS projects (only).
+
+## InstallNameToolMaxDegreeOfParallelism
+
+The maximum number of `install_name_tool` processes to run in parallel per task.
+The default is half the number of processors, with a minimum of one. Set this to
+`-1` to remove the limit.
+
+## InstallNameToolPath
+
+The full path to the `install_name_tool` tool used to update native library
+install names and references. The default is to use `xcrun install_name_tool`.
+
+Clean the build when changing this property so that all affected libraries are
+updated.
 
 ## IPhoneResourcePrefix
 
@@ -1729,6 +1757,12 @@ Example:
 $ dotnet run -p:WaitForExit=true
 ```
 
+## SceneKitMaxDegreeOfParallelism
+
+The maximum number of `copySceneKitAssets` processes to run in parallel per task.
+The default is half the number of processors, with a minimum of one. Set this to
+`-1` to remove the limit.
+
 ## SdkIsDesktop
 
 This property is a read-only property (setting it will have no effect) that
@@ -1862,12 +1896,10 @@ The valid options are:
 See [TrimMode](/dotnet/core/deploying/trimming/trimming-options) for a bit more information about the `TrimMode` property.
 
 > [!NOTE]
-> For technical reasons, the trimmer must run for all iOS, tvOS, macOS
-> and Mac Catalyst projects, even if no assemblies are to be trimmed. For this
-> reason, it's not valid to disable trimming by setting
+> Don't set
 > [PublishTrimmed](/dotnet/core/deploying/trimming/trimming-options?#enable-trimming)
-> to `false` - to disable trimming, set `TrimMode=copy` instead (a build error
-> will be raised if `PublishTrimmed` is set to `false`).
+> to any value; the build reports an error if it's set. To disable trimming,
+> set `TrimMode=copy` instead.
 
 > [!NOTE]
 > Due to [a known issue](https://github.com/dotnet/runtime/issues/108269), setting `PublishTrimmed`
@@ -1890,7 +1922,13 @@ Going forward, the `MtouchLink` and `LinkMode` properties will be deprecated, pl
 
 The default trim mode depends on numerous factors, and may also change in the future.
 
-The current (as of .NET 9) default values are:
+All platforms default to `copy` for debug builds and
+`partial` otherwise. A build is a debug build when [MmpDebug](#mmpdebug) is
+`true` on macOS, or [MtouchDebug](#mtouchdebug) is `true` on other platforms.
+If that property isn't set, builds using the `Debug` configuration are debug
+builds.
+
+In .NET 11 (and earlier), the default values were:
 
 * iOS and tvOS: `partial` when building for device, `copy` when building for the simulator.
 * macOS: always `copy`.

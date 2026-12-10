@@ -415,7 +415,7 @@ namespace NetworkExtension {
 		DestinationIP = 1,
 		/// <summary>Indicates that network traffic should be routed according to the source application IP version.</summary>
 		SourceApplication = 2,
-		/// <summary>Route network traffic to the tunnel or proxy based on the <see cref="NetworkExtension.NENetworkRule" /> objects that the provider specifies.</summary>
+		/// <summary>Route network traffic to the tunnel or proxy based on the <c>NENetworkRule</c> objects that the provider specifies.</summary>
 		[NoiOS]
 		[NoMacCatalyst]
 		NetworkRule = 3,

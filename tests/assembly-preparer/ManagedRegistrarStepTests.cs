@@ -30,10 +30,16 @@ public class ManagedRegistrarStepTests : BaseClass {
 			}
 
 			public sealed class InheritedWrapper : FactoryBase<InheritedWrapper> { }
+			public sealed class GenericWrapper<T> : INativeObject, ICreatableNativeObject<GenericWrapper<T>> {
+				public NativeHandle Handle => NativeHandle.Zero;
+				static GenericWrapper<T> ICreatableNativeObject<GenericWrapper<T>>.Create (NativeHandle handle, bool owns) => new GenericWrapper<T> ();
+			}
 
 			public class Receiver : NSObject {
 				[Export ("scalar:inherited:")]
 				public void Scalar (Wrapper value, InheritedWrapper inherited) { }
+				[Export ("generic:")]
+				public void Generic (GenericWrapper<int> value) { }
 				[Export ("reference:inherited:")]
 				public void Reference (ref Wrapper value, ref InheritedWrapper inherited) { }
 				[Export ("output:inherited:")]
@@ -45,10 +51,13 @@ public class ManagedRegistrarStepTests : BaseClass {
 
 		var assembly = preparer.Configuration.DerivedLinkContext.GetAssemblies ().Single (v => v.Name.Name == "Test");
 		var callbacks = preparer.Configuration.AssemblyTrampolineInfos [assembly];
-		Assert.That (callbacks.Select (v => v.Target.Name), Does.Contain ("Scalar").And.Contain ("Reference").And.Contain ("Output"), "All exported conversion paths");
+		Assert.That (callbacks.Select (v => v.Target.Name), Does.Contain ("Scalar").And.Contain ("Generic").And.Contain ("Reference").And.Contain ("Output"), "All exported conversion paths");
 		var scalar = callbacks.Single (v => v.Target.Name == "Scalar").Trampoline;
 		Assert.That (scalar.Body.Instructions.Where (v => v.OpCode == OpCodes.Call).Select (v => ((MethodReference) v.Operand).Name),
 			Does.Contain ("ObjCRuntime.ICreatableNativeObject<Wrapper>.Create").And.Contain ("Create"), "Direct and inherited source factory calls");
+		var generic = callbacks.Single (v => v.Target.Name == "Generic").Trampoline;
+		Assert.That (generic.Body.Instructions.Where (v => v.OpCode == OpCodes.Call).Select (v => ((MethodReference) v.Operand).DeclaringType.FullName).Any (v => v.Contains ("GenericWrapper`1<System.Int32>")),
+			Is.True, "Closed generic exported parameter keeps concrete factory type arguments");
 	}
 
 	[TestCase (false, false)]

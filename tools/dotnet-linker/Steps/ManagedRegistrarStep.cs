@@ -1579,7 +1579,7 @@ namespace Xamarin.Linker {
 							il.Emit (OpCodes.Call, abr.NativeObject_op_Implicit_NativeHandle);
 						il.Emit (OpCodes.Ldc_I4_0); // false
 						if (sourceFactory is not null)
-							abr.EmitINativeObjectFactoryCall (il, type.Resolve (), sourceFactory);
+							abr.EmitINativeObjectFactoryCall (il, type, sourceFactory);
 						else
 							il.Emit (OpCodes.Newobj, method.Module.ImportReference (constructionMethod));
 						il.Emit (OpCodes.Stloc, objectVariable);

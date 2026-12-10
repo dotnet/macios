@@ -2183,18 +2183,24 @@ namespace Xamarin.Linker {
 				=> declaringType is GenericInstanceType genericType ? TypeReferenceExtensions.InflateGenericType (genericType, reference) : reference;
 		}
 
-		internal void EmitINativeObjectFactoryCall (ILProcessor il, TypeDefinition type, MethodReference sourceFactory)
+		internal void EmitINativeObjectFactoryCall (ILProcessor il, TypeReference type, MethodReference sourceFactory)
 		{
-			if (sourceFactory.DeclaringType.Resolve () == type) {
-				if (type.HasGenericParameters)
-					sourceFactory = type.CreateMethodReferenceOnGenericType (sourceFactory, type.GenericParameters.ToArray ());
+			var definition = type.Resolve ();
+			if (sourceFactory.DeclaringType.Resolve () == definition) {
+				if (type is GenericInstanceType genericType) {
+					sourceFactory = definition.CreateMethodReferenceOnGenericType (sourceFactory, genericType.GenericArguments.ToArray ());
+				} else if (definition.HasGenericParameters) {
+					sourceFactory = definition.CreateMethodReferenceOnGenericType (sourceFactory, definition.GenericParameters.ToArray ());
+				}
 				il.Emit (OpCodes.Call, CurrentAssembly.MainModule.ImportReference (sourceFactory));
 				return;
 			}
 
 			// Dispatch through the contract so an inherited private implementation remains accessible.
 			var contract = GetTypeReference (PlatformAssembly, "ObjCRuntime.ICreatableNativeObject`1", out _).Resolve ();
-			TypeReference self = type.HasGenericParameters ? type.CreateGenericInstanceType (type.GenericParameters.ToArray ()) : type;
+			TypeReference self = type;
+			if (type is TypeDefinition && definition.HasGenericParameters)
+				self = definition.CreateGenericInstanceType (definition.GenericParameters.ToArray ());
 			var create = contract.CreateMethodReferenceOnGenericType (contract.Methods.Single (v => v.Name == "Create"), self);
 			il.Emit (OpCodes.Constrained, CurrentAssembly.MainModule.ImportReference (self));
 			il.Emit (OpCodes.Call, CurrentAssembly.MainModule.ImportReference (create));

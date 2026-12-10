@@ -709,7 +709,7 @@ public class TypeManager {
 
 		foreach (var t in apiTypes) {
 			if (t.IsInterface)
-				referencedInterfaces.UnionWith (t.GetInterfaces ());
+				referencedInterfaces.UnionWith (t.GetInterfaces ().Select (type => type.IsConstructedGenericType ? type.GetGenericTypeDefinition () : type));
 			foreach (var property in t.GetProperties ()) {
 				foreach (var notification in AttributeManager.GetNotificationAttributes (property)) {
 					if (notification.Type is not null)

@@ -542,7 +542,7 @@ public class AttributeManager {
 	{
 		var notificationType = ConvertTypeToMeta (typeof (NotificationAttribute));
 		var attributes = GetAttributes (property).Where (attribute => {
-			var attributeType = ConvertTypeToMeta (attribute.GetAttributeType ());
+			var attributeType = attribute.GetAttributeType ();
 			return attributeType == notificationType || attributeType.IsSubclassOf (notificationType);
 		}).ToArray ();
 		return FilterAttributes<NotificationAttribute> (attributes, property);

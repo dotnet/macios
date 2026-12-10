@@ -148,7 +148,12 @@ interface GlobalProtocol {}
 
 namespace RecognizedInterfaces {
 	[BaseType (typeof (NSObject))]
-	interface BoundClass : NotificationContainer {}
+	interface BoundClass : NotificationContainer, SharedMembers<NSObject> {}
+
+	interface SharedMembers<T> {
+		[Export (""sharedValue"")]
+		string SharedValue { get; }
+	}
 
 	interface IBoundProtocol {}
 
@@ -236,6 +241,15 @@ using System.Diagnostics.CodeAnalysis;
 using System.Runtime.Versioning;
 
 namespace CoreSourceInterfaces {{
+	public static class Helpers {{
+		public sealed class MarkerAttribute : System.Attribute {{}}
+	}}
+
+	public class ManagedHelper {{
+		[Helpers.Marker]
+		public string Value {{ get; }} = """";
+	}}
+
 	{suppression}
 	[UnsupportedOSPlatform (""windows"")]
 	public interface IManaged {{}}

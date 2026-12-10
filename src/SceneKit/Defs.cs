@@ -373,13 +373,13 @@ namespace SceneKit {
 		Multisampling2X,
 		/// <summary>Use four samples for each pixel..</summary>
 		Multisampling4X,
+		/// <summary>Use eight samples for each pixel.</summary>
 #if MONOMAC || __MACCATALYST__
-		/// <summary>To be added.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
 		Multisampling8X,
-		/// <summary>To be added.</summary>
+		/// <summary>Use sixteen samples for each pixel.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]

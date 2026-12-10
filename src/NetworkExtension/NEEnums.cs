@@ -184,7 +184,6 @@ namespace NetworkExtension {
 	}
 
 	/// <summary>Enumerates the valid network interface types.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[TV (17, 0)]
 	[Native]

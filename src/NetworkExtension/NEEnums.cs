@@ -201,7 +201,6 @@ namespace NetworkExtension {
 	}
 
 	/// <summary>Enumerates behavior if the matching host name cannot be resolved.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NEEvaluateConnectionRuleAction : long {

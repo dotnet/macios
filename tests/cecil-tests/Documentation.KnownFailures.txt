@@ -893,7 +893,6 @@ F:NetworkExtension.NEVpnIke2CertificateType.Ed25519
 F:NetworkExtension.NEVpnIke2CertificateType.Rsapss
 F:NetworkExtension.NEVpnIke2DiffieHellman.Group31
 F:NetworkExtension.NEVpnIke2DiffieHellman.Group32
-F:NetworkExtension.NEVpnIke2EncryptionAlgorithm.ChaCha20Poly1305
 F:ObjCRuntime.NativeHandle.Zero
 F:ObjCRuntime.NMath.E
 F:ObjCRuntime.NMath.PI

@@ -51,32 +51,32 @@ namespace NetworkExtension {
 	}
 
 	/// <summary>Enumerates the algorithms that can be used for <see cref="NetworkExtension.NEVpnIke2SecurityAssociationParameters.EncryptionAlgorithm" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native ("NEVPNIKEv2EncryptionAlgorithm")]
 	public enum NEVpnIke2EncryptionAlgorithm : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Data Encryption Standard (DES).</summary>
 		[NoTV]
 		[Deprecated (PlatformName.iOS, 26, 0, "Not supported anymore.")]
 		[Deprecated (PlatformName.MacOSX, 26, 0, "Not supported anymore.")]
 		[Deprecated (PlatformName.MacCatalyst, 26, 0, "Not supported anymore.")]
 		DES = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Triple Data Encryption Algorithm (3DES).</summary>
 		[NoTV]
 		[Deprecated (PlatformName.iOS, 26, 0, "Not supported anymore.")]
 		[Deprecated (PlatformName.MacOSX, 26, 0, "Not supported anymore.")]
 		[Deprecated (PlatformName.MacCatalyst, 26, 0, "Not supported anymore.")]
 		TripleDES = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Advanced Encryption Standard with a 128-bit key (AES-128).</summary>
 		AES128 = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Advanced Encryption Standard with a 256-bit key (AES-256).</summary>
 		AES256 = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>AES-128 in Galois/Counter Mode (AES-128-GCM).</summary>
 		[MacCatalyst (13, 1)]
 		AES128GCM = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>AES-256 in Galois/Counter Mode (AES-256-GCM).</summary>
 		[MacCatalyst (13, 1)]
 		AES256GCM = 6,
+		/// <summary>ChaCha20 with Poly1305 authentication (ChaCha20-Poly1305).</summary>
 		[MacCatalyst (13, 1)]
 		ChaCha20Poly1305 = 7,
 	}

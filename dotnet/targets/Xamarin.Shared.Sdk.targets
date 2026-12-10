@@ -1138,6 +1138,7 @@
 	-->
 	<Target Name="_CreateStampLocationForCopyDirectoriesToBundle">
 		<PropertyGroup>
+			<_DirectoriesCopiedToBundle>false</_DirectoriesCopiedToBundle>
 			<_CopyDirectoriesToBundleInputFile>$(DeviceSpecificIntermediateOutputPath)CopyDirectoriesToBundleInputs.cache</_CopyDirectoriesToBundleInputFile>
 		</PropertyGroup>
 		<ItemGroup>
@@ -1167,26 +1168,36 @@
 				<StampLocation>$(DeviceSpecificIntermediateOutputPath)copieddirectories\%(_DirectoriesToPublishWithStampHash.StampHash)</StampLocation>
 			</_DirectoriesToPublish>
 
-			<_StampFilesToDelete Include="@(_DirectoriesToPublish -> '%(StampLocation)')" Condition="!Exists('%(_DirectoriesToPublish.TargetDirectory)')">
-				<SourceDirectory>%(_DirectoriesToPublish.SourceDirectory)</SourceDirectory>
-				<TargetDirectory>%(_DirectoriesToPublish.TargetDirectory)</TargetDirectory>
-			</_StampFilesToDelete>
+			<_DirectoriesToCheck Include="@(_DirectoriesToPublish->'%(TargetDirectory)')" Condition="Exists('%(_DirectoriesToPublish.StampLocation)')">
+				<StampLocation>%(_DirectoriesToPublish.StampLocation)</StampLocation>
+			</_DirectoriesToCheck>
 
 			<!-- Also collect Info.plist files from framework directories as additional inputs for the copy target -->
 			<_DirectoriesToPublishInfoPlist Include="@(_DirectoriesToPublish->'%(SourceDirectory)/Info.plist')" Condition="Exists('%(_DirectoriesToPublish.SourceDirectory)/Info.plist')" />
+			<FileWrites Include="@(_DirectoriesToPublish->'%(StampLocation)')" />
 		</ItemGroup>
 
+		<CheckDirectories
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true' And '@(_DirectoriesToCheck)' != ''"
+			Directories="@(_DirectoriesToCheck)"
+		>
+			<Output TaskParameter="MissingDirectories" ItemName="_MissingDirectories" />
+		</CheckDirectories>
 		<Delete
 			SessionId="$(BuildSessionId)"
-			Files="@(_StampFilesToDelete)"
+			Files="@(_MissingDirectories->'%(StampLocation)')"
 		/>
 	</Target>
 
 	<Target Name="_CopyDirectoriesToBundle"
 		DependsOnTargets="_CollectDecompressedPlugins;_ComputeFrameworkFilesToPublish;_CollectDecompressedXpcServices;_CreateStampLocationForCopyDirectoriesToBundle"
-		Inputs="@(_DirectoriesToPublish);@(_DirectoriesToPublishInfoPlist);$(_CopyDirectoriesToBundleInputFile)"
+		Inputs="@(_DirectoriesToPublish);@(_DirectoriesToPublishInfoPlist);$(_CopyDirectoriesToBundleInputFile);$(_NativeReferenceIdentityFile)"
 		Outputs="@(_DirectoriesToPublish -> '%(StampLocation)')"
 		>
+		<PropertyGroup>
+			<_DirectoriesCopiedToBundle>true</_DirectoriesCopiedToBundle>
+		</PropertyGroup>
 
 		<!-- Ask ditto to not copy architectures we don't care about. This can be overridden by passing 'SkipLibraryThinning=true' -->
 		<PropertyGroup Condition="'$(TargetArchitectures)' != '' And '$(SkipLibraryThinning)' != 'true'">
@@ -1213,23 +1224,30 @@
 	</Target>
 
 	<!-- Re-copy files targeting frameworks after replacing them, since bundle resources or content can live inside frameworks. -->
-	<Target Name="_RestoreBundleResourcesToBundle" DependsOnTargets="_ComputeBundleResourceOutputPaths" Condition="'$(_CanOutputAppBundle)' == 'true'">
+	<Target Name="_RestoreBundleResourcesToBundle" DependsOnTargets="_ComputeBundleResourceOutputPaths" Condition="'$(_CanOutputAppBundle)' == 'true' And '$(_DirectoriesCopiedToBundle)' == 'true'">
 		<ItemGroup>
-			<_FilesToRestoreToFrameworks Include="@(_BundleResourceWithOutputPath)" Condition="$([MSBuild]::ValueOrDefault('%(OutputPath)', '').Contains('.framework'))">
+			<_FilesToRestore Include="@(_BundleResourceWithOutputPath)">
 				<DestinationPath>%(OutputPath)</DestinationPath>
-			</_FilesToRestoreToFrameworks>
-			<_FilesToRestoreToFrameworks Include="@(ResolvedFileToPublish)" Condition="$([MSBuild]::ValueOrDefault('%(RelativePath)', '').Contains('.framework'))">
+			</_FilesToRestore>
+			<_FilesToRestore Include="@(ResolvedFileToPublish)">
 				<DestinationPath>$(_RelativePublishDir)%(RelativePath)</DestinationPath>
-			</_FilesToRestoreToFrameworks>
+			</_FilesToRestore>
 		</ItemGroup>
+		<FilterFilesInDirectories
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true' And '@(_FilesToRestore)' != ''"
+			Directories="@(_DirectoriesToPublish)"
+			Files="@(_FilesToRestore)"
+		>
+			<Output TaskParameter="FilteredFiles" ItemName="_FilesToRestoreToFrameworks" />
+		</FilterFilesInDirectories>
 		<SmartCopy
 			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true'"
+			Condition="'$(IsMacEnabled)' == 'true' And '@(_FilesToRestoreToFrameworks)' != ''"
+			AlwaysCopy="true"
 			DestinationFiles="@(_FilesToRestoreToFrameworks -> '%(DestinationPath)')"
 			SourceFiles="@(_FilesToRestoreToFrameworks)"
-		>
-			<Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
-		</SmartCopy>
+		/>
 	</Target>
 
 	<!-- Look in the NativeReference items for dylibs that need to be added to the app bundle, and add all those frameworks to ResolvedFileToPublish (as separate files) -->

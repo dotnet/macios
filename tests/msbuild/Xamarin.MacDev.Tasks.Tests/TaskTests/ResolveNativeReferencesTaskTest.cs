@@ -11,6 +11,7 @@ using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
 using NUnit.Framework;
 
+using Xamarin.MacDev;
 using Xamarin.Utils;
 using Xamarin.Tests;
 
@@ -146,6 +147,36 @@ namespace Xamarin.MacDev.Tasks.Tests {
 
 			Assert.That (Engine.Logger.WarningsEvents.Count, Is.EqualTo (expectWarning ? 1 : 0), "Warning count");
 			Assert.That (task.NativeFrameworks?.Select (v => v.ItemSpec), Is.EqualTo (new [] { Path.Combine (tmpdir, "obj", name + ".zip", name, "XTest") }), "Resolved framework");
+		}
+
+		[Test]
+		public void CompressedNativeReferenceRejectsExtractionOutsideIntermediateDirectory ()
+		{
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var archive = Path.Combine (tmpdir, "Reference.zip");
+			using (var zip = ZipFile.Open (archive, ZipArchiveMode.Create)) {
+				using var writer = new StreamWriter (zip.CreateEntry ("../outside.dylib").Open ());
+				writer.Write ("must not be extracted");
+			}
+
+			var extractionDirectory = Path.Combine (tmpdir, "obj");
+			var outsideFile = Path.Combine (tmpdir, "outside.dylib");
+			var task = CreateTask<ResolveNativeReferences> ();
+
+			var success = CompressionHelper.TryDecompress (
+				task,
+				archive,
+				"../outside.dylib",
+				extractionDirectory,
+				[],
+				null,
+				out _,
+				forNativeReference: true
+			);
+
+			Assert.That (success, Is.False, "Extraction is rejected");
+			Assert.That (File.Exists (outsideFile), Is.False, "No file is written outside the extraction directory");
+			Assert.That (Engine.Logger.ErrorEvents, Has.Count.EqualTo (1), "Path-containment error is logged");
 		}
 
 		[Test]

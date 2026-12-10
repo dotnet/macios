@@ -410,13 +410,12 @@ namespace MediaPlayer {
 
 	// NSUInteger -> MPRemoteCommandEvent.h
 	/// <summary>Enumerates values that indicate whether the command began or ended a seek operation.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSeekCommandEventType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The command started a seek operation.</summary>
 		BeginSeeking,
-		/// <summary>To be added.</summary>
+		/// <summary>The command ended a seek operation.</summary>
 		EndSeeking,
 	}
 

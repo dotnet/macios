@@ -493,8 +493,8 @@ namespace SceneKit {
 		[Unavailable (PlatformName.MacCatalyst)]
 		[NoMac]
 		OpenGLES2,
-		/// <summary>Indicates that the legacy OpenGL API is used for rendering.</summary>
 #else
+		/// <summary>Indicates that the legacy OpenGL API is used for rendering.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]

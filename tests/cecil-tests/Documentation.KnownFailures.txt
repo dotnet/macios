@@ -50764,7 +50764,6 @@ T:SceneKit.SCNCameraController
 T:SceneKit.SCNCameraProjectionDirection
 T:SceneKit.SCNDistanceConstraint
 T:SceneKit.SCNGeometryTessellator
-T:SceneKit.SCNHitTestSearchMode
 T:SceneKit.SCNLayer
 T:SceneKit.SCNLightAttribute
 T:SceneKit.SCNNodeHandler

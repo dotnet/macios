@@ -594,14 +594,15 @@ namespace SceneKit {
 		/// <summary>Smooth the surface using Phong tessellation.</summary>
 		Phong,
 	}
+	/// <summary>Specifies which results a hit test returns.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNHitTestSearchMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Return only the closest object found.</summary>
 		Closest = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Return all objects found, sorted from nearest to farthest.</summary>
 		All = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Return the first object found, which might not be the nearest one.</summary>
 		Any = 2,
 	}
 

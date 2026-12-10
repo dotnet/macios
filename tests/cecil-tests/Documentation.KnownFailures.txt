@@ -47168,7 +47168,6 @@ T:AppKit.NSPrinter
 T:AppKit.NSPrintInfo
 T:AppKit.NSPrintOperation
 T:AppKit.NSPrintPanel
-T:AppKit.NSPrintRenderingQuality
 T:AppKit.NSProgressIndicator
 T:AppKit.NSRefreshController
 T:AppKit.NSResponder

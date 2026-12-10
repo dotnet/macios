@@ -10,12 +10,13 @@
 
 namespace AppKit {
 
+	/// <summary>Specifies the rendering quality to use for printing.</summary>
 	[NoMacCatalyst]
 	[Native]
 	public enum NSPrintRenderingQuality : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Render at the best possible quality, no matter how slow that is.</summary>
 		Best,
-		/// <summary>To be added.</summary>
+		/// <summary>Give up as little rendering quality as possible to keep the user interface responsive.</summary>
 		Responsive,
 	}
 

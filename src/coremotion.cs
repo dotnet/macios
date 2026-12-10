@@ -973,11 +973,15 @@ namespace CoreMotion {
 		Authorized,
 	}
 
+	/// <summary>Enumerates which device an odometer measurement came from.</summary>
 	[iOS (15, 4), MacCatalyst (15, 4), TV (15, 4)]
 	[Native]
 	public enum CMOdometerOriginDevice : long {
+		/// <summary>The device is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The measurement came from this device.</summary>
 		Local,
+		/// <summary>The measurement came from another device, such as a paired Apple Watch.</summary>
 		Remote,
 	}
 
@@ -1265,21 +1269,30 @@ namespace CoreMotion {
 		High,
 	}
 
+	/// <summary>Enumerates the locations of the sensors that provide device motion data.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum CMDeviceMotionSensorLocation : long {
+		/// <summary>The sensors of the device itself.</summary>
 		Default,
+		/// <summary>The sensors in the left headphone.</summary>
 		HeadphoneLeft,
+		/// <summary>The sensors in the right headphone.</summary>
 		HeadphoneRight,
 	}
 
+	/// <summary>Enumerates the confidence in a high-frequency heart rate measurement.</summary>
 	[NoTV, NoMac, iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum CMHighFrequencyHeartRateDataConfidence : long {
+		/// <summary>Low confidence.</summary>
 		Low = 0,
+		/// <summary>Medium confidence.</summary>
 		Medium,
+		/// <summary>High confidence.</summary>
 		High,
+		/// <summary>The highest confidence.</summary>
 		Highest,
 	}
 
@@ -1474,23 +1487,35 @@ namespace CoreMotion {
 		NSDate StartDate { get; }
 	}
 
+	/// <summary>Enumerates whether a device is submerged in water.</summary>
 	[iOS (16, 0), NoMacCatalyst, NoTV]
 	[Native]
 	public enum CMWaterSubmersionState : long {
+		/// <summary>It isn't known whether the device is submerged.</summary>
 		Unknown = 0,
+		/// <summary>The device isn't submerged.</summary>
 		NotSubmerged,
+		/// <summary>The device is submerged.</summary>
 		Submerged,
 	}
 
+	/// <summary>Enumerates the depth states of a device that's submerged in water.</summary>
 	[iOS (16, 0), NoMacCatalyst, NoTV]
 	[Native]
 	public enum CMWaterSubmersionDepthState : long {
+		/// <summary>The depth state is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The device isn't submerged.</summary>
 		NotSubmerged = 100,
+		/// <summary>The device is submerged at a shallow depth.</summary>
 		SubmergedShallow = 200,
+		/// <summary>The device is submerged at a deeper depth.</summary>
 		SubmergedDeep = 300,
+		/// <summary>The device is approaching its maximum depth.</summary>
 		ApproachingMaxDepth = 400,
+		/// <summary>The device is past its maximum depth.</summary>
 		PastMaxDepth = 500,
+		/// <summary>The depth sensor reported an error.</summary>
 		SensorDepthError = 600,
 	}
 
@@ -1698,10 +1723,13 @@ namespace CoreMotion {
 		NSDate Date { get; }
 	}
 
+	/// <summary>Enumerates the connection status of headphones that provide motion data.</summary>
 	[Native]
 	[NoTV, Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum CMHeadphoneActivityStatus : long {
+		/// <summary>The headphones are disconnected.</summary>
 		Disconnected = 0,
+		/// <summary>The headphones are connected.</summary>
 		Connected,
 	}
 

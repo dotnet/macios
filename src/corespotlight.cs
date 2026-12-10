@@ -2780,14 +2780,19 @@ namespace CoreSpotlight {
 		AllowMail = 1 << 0,
 	}
 
+	/// <summary>Enumerates the kinds of search suggestions.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum CSSuggestionKind : long {
+		/// <summary>The suggestion has no specific kind.</summary>
 		None,
+		/// <summary>Custom suggestions are grouped together when suggestions are sorted.</summary>
 		Custom,
+		/// <summary>The suggestion is displayed normally.</summary>
 		Default,
 	}
 
+	/// <summary>Enumerates the attribute updates that Spotlight can report for a searchable item.</summary>
 #if XAMCORE_5_0
 	[NoTV]
 #else
@@ -2801,8 +2806,11 @@ namespace CoreSpotlight {
 	[Native]
 	[iOS (18, 4), MacCatalyst (18, 4), Mac (15, 4)]
 	public enum CSSearchableItemUpdateListenerOptions : ulong {
+		/// <summary>Do not listen for any attribute updates.</summary>
 		Default = 0,
+		/// <summary>Listen for updates to the item's text content summary.</summary>
 		Summarization = 1 << 1,
+		/// <summary>Listen for updates to whether the item is a priority item.</summary>
 		Priority = 1 << 2,
 	}
 }

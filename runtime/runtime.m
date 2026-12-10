@@ -7,6 +7,7 @@
 */
 
 #include <pthread.h>
+#include <limits.h>
 #include <objc/runtime.h>
 #include <sys/stat.h>
 #include <dlfcn.h>
@@ -21,12 +22,8 @@
 #include "runtime-internal.h"
 #include "xamarin/xamarin.h"
 
-#if !defined (CORECLR_RUNTIME)
-#include "xamarin/monovm-bridge.h"
-#else
 #include "xamarin/coreclr-bridge.h"
 #include "host_runtime_contract.h"
-#endif
 
 #if defined (DEBUG)
 //extern BOOL NSZombieEnabled;
@@ -50,11 +47,6 @@ bool xamarin_debug_mode = false;
 #endif
 bool xamarin_disable_lldb_attach = false;
 bool xamarin_disable_omit_fp = false;
-#if DEBUG
-bool xamarin_init_mono_debug = true;
-#else
-bool xamarin_init_mono_debug = false;
-#endif
 int xamarin_log_level = 0;
 const char *xamarin_executable_name = NULL;
 #if MONOMAC || TARGET_OS_MACCATALYST
@@ -77,7 +69,6 @@ enum XamarinLaunchMode xamarin_launch_mode = XamarinLaunchModeApp;
 #if SUPPORTS_DYNAMIC_REGISTRATION
 bool xamarin_supports_dynamic_registration = true;
 #endif
-const char *xamarin_runtime_configuration_name = NULL;
 
 // The runtimeconfig.json 'configProperties' baked into the app as C arrays (CoreCLR only).
 // These are set from the generated main (xamarin_setup_impl) and consumed by
@@ -98,8 +89,6 @@ bool xamarin_is_multi_rid_build = false;
 /* Callbacks */
 
 xamarin_setup_callback xamarin_setup = NULL;
-xamarin_register_module_callback xamarin_register_modules = NULL;
-xamarin_register_assemblies_callback xamarin_register_assemblies = NULL;
 xamarin_extension_main_callback xamarin_extension_main = NULL;
 
 /* Local variable */
@@ -152,7 +141,7 @@ enum InitializationFlags : int {
 	InitializationFlagsIsTrimmableStaticRegistrar = 0x04,
 	/* unused									= 0x08,*/
 	InitializationFlagsIsSimulator				= 0x10,
-	InitializationFlagsIsCoreCLR                = 0x20,
+	/* unused									= 0x20,*/
 	InitializationFlagsIsNativeAOT              = 0x40,
 };
 
@@ -165,8 +154,7 @@ struct InitializationOptions {
 	enum MarshalObjectiveCExceptionMode MarshalObjectiveCExceptionMode;
 	enum MarshalManagedExceptionMode MarshalManagedExceptionMode;
 	struct AssemblyLocations* AssemblyLocations;
-	// This struct must be kept in sync with the corresponding struct in Runtime.cs, and since we use the same managed code for both MonoVM and CoreCLR,
-	// we can't restrict the following fields to CORECLR_RUNTIME only, we can only exclude it from legacy Xamarin.
+	// These fields are shared with the managed Runtime.cs structure by CoreCLR and NativeAOT.
 	void *xamarin_objc_msgsend;
 	void *xamarin_objc_msgsend_super;
 	void *xamarin_objc_msgsend_stret;
@@ -205,49 +193,24 @@ static struct Trampolines trampolines = {
 
 static struct InitializationOptions options = { };
 
-#if !defined (CORECLR_RUNTIME)
-void
-xamarin_add_internal_call (const char *name, const void *method)
-{
-	mono_add_internal_call (name, method);
-}
-#endif // !CORECLR_RUNTIME
-
 id
 xamarin_get_nsobject_handle (MonoObject *obj)
 {
-#if defined (CORECLR_RUNTIME)
 	id rv = xamarin_get_handle_for_inativeobject (obj);
 	LOG_CORECLR (stderr, "xamarin_get_nsobject_handle (%p) => %p\n", obj, rv);
 	return rv;
-#else
-	struct Managed_NSObject *mobj = (struct Managed_NSObject *) obj;
-	return mobj->data->handle;
-#endif
 }
 
 uint32_t
 xamarin_get_nsobject_flags (MonoObject *obj)
 {
-#if defined (CORECLR_RUNTIME)
 	return xamarin_get_flags_for_nsobject (obj->gchandle);
-#else
-	struct Managed_NSObject *mobj = (struct Managed_NSObject *) obj;
-	if (mobj->data)
-		return mobj->data->flags;
-	return NSObjectFlagsDisposed;
-#endif
 }
 
 void
 xamarin_set_nsobject_flags (MonoObject *obj, uint32_t flags)
 {
-#if defined (CORECLR_RUNTIME)
 	xamarin_set_flags_for_nsobject (obj->gchandle, flags);
-#else
-	struct Managed_NSObject *mobj = (struct Managed_NSObject *) obj;
-	mobj->data->flags = flags;
-#endif
 }
 
 uint32_t
@@ -375,43 +338,6 @@ xamarin_new_nsobject (id self, MonoClass *klass, GCHandle *exception_gchandle)
 bool
 xamarin_is_class_nullable (MonoClass *cls, MonoClass **element_type, GCHandle *exception_gchandle)
 {
-#ifdef DYNAMIC_MONO_RUNTIME
-	// mono_class_is_nullable/mono_class_get_nullable_param are private
-	// functions, and as such we can't call find them in libmono.dylib. In
-	// this case we manually call a managed function to do the work for us (we
-	// don't use the normal delegate mechanism, because how it's currently
-	// implemented it would inflict size costs on all platforms, not just
-	// Xamarin.Mac).
-	if (!mono_class_is_nullable_exists () || !mono_class_get_nullable_param_exists ()) {
-		static MonoMethod *get_nullable_type = NULL;
-
-		if (get_nullable_type == NULL)
-			get_nullable_type = mono_class_get_method_from_name (xamarin_get_runtime_class (), "GetNullableType", 1);
-
-		GCHandle type_handle = xamarin_gchandle_new ((MonoObject *) mono_type_get_object (mono_domain_get (), mono_class_get_type (cls)), false);
-		void *args [1] { type_handle };
-		MonoObject *exc = NULL;
-		MonoObject *nullable_type_handle = mono_runtime_invoke (get_nullable_type, NULL, args, &exc);
-		xamarin_gchandle_free (type_handle);
-		if (exc != NULL) {
-			*exception_gchandle = xamarin_gchandle_new (exc, FALSE);
-			return false;
-		}
-
-		MonoReflectionType *nullable_type = (MonoReflectionType *) xamarin_gchandle_unwrap (nullable_type_handle);
-
-		if (element_type != NULL && nullable_type != NULL) {
-			MonoType *mono_type = mono_reflection_type_get_type (nullable_type);
-			*element_type = mono_class_from_mono_type (mono_type);
-			xamarin_mono_object_release (&mono_type);
-		}
-
-		bool is_nullable = nullable_type != NULL;
-		xamarin_mono_object_release (&nullable_type);
-		return is_nullable;
-	}
-#endif
-
 	bool rv = mono_class_is_nullable (cls);
 	if (rv && element_type)
 		*element_type = mono_class_get_nullable_param (cls);
@@ -745,6 +671,11 @@ xamarin_gc_toggleref_callback (uint32_t flags, id handle, xamarin_get_handle_fun
 		if (handle == NULL) { /* This shouldn't really happen */
 			res = MONO_TOGGLE_REF_DROP;
 		} else {
+			// This runs during the GC, so -retainCount must not run managed code. Managed
+			// implementations of -retainCount are not supported (see the comment above
+			// NSObject.CreateManagedRef). We don't bypass an override with objc_msgSendSuper,
+			// because native classes (such as toll-free bridged classes) can implement
+			// -retainCount themselves, and their superclass would report the wrong count.
 			if ([handle retainCount] == 1)
 				res = MONO_TOGGLE_REF_WEAK;
 			else
@@ -790,21 +721,6 @@ xamarin_gc_event (MonoGCEvent event)
 	}
 }
 
-#if !defined (CORECLR_RUNTIME)
-struct _MonoProfiler {
-	int dummy;
-};
-
-static void
-xamarin_install_mono_profiler ()
-{
-	static _MonoProfiler profiler = { 0 };
-	// This must be done before any other mono_profiler_install_* functions are called
-	// (currently xamarin_enable_new_refcount and xamarin_install_nsautoreleasepool_hooks).
-	mono_profiler_install (&profiler, NULL);
-}
-#endif
-
 bool
 xamarin_file_exists (const char *path)
 {
@@ -836,20 +752,6 @@ xamarin_open_assembly (const char *name)
 
 	exists = xamarin_locate_assembly_resource (name, NULL, name, path, sizeof (path));
 
-#if MONOMAC && DYLIB
-	if (!exists) {
-		// Check if we already have the assembly in memory
-		xamarin_get_assembly_name_without_extension (name, path, sizeof (path));
-		MonoAssemblyName *aname = mono_assembly_name_new (path);
-		MonoAssembly *assembly = mono_assembly_loaded (aname);
-		mono_assembly_name_free (aname);
-		if (assembly)
-			return assembly;
-
-		xamarin_assertion_message ("Could not find the assembly '%s' in the app nor as an already loaded assembly. This is usually fixed by cleaning and rebuilding your project; if that doesn't work, please file a bug report: https://github.com/dotnet/macios/issues/new", name);
-	}
-#endif
-
 	if (!exists)
 		xamarin_assertion_message ("Could not find the assembly '%s' in the app. This is usually fixed by cleaning and rebuilding your project; if that doesn't work, please file a bug report: https://github.com/dotnet/macios/issues/new", name);
 
@@ -862,7 +764,6 @@ xamarin_register_monoassembly (MonoAssembly *assembly, GCHandle *exception_gchan
 #if SUPPORTS_DYNAMIC_REGISTRATION
 	if (!xamarin_supports_dynamic_registration) {
 #endif
-#if defined (CORECLR_RUNTIME)
 		if (xamarin_log_level > 0) {
 			MonoReflectionAssembly *rassembly = mono_assembly_get_object (mono_domain_get (), assembly);
 			GCHandle assembly_gchandle = xamarin_gchandle_new ((MonoObject *) rassembly, false);
@@ -874,9 +775,6 @@ xamarin_register_monoassembly (MonoAssembly *assembly, GCHandle *exception_gchan
 			LOG (PRODUCT ": Skipping assembly registration for %s since it's not needed (dynamic registration is not supported)", assembly_name);
 			mono_free (assembly_name);
 		}
-#else
-		LOG (PRODUCT ": Skipping assembly registration for %s since it's not needed (dynamic registration is not supported)", mono_assembly_name_get_name (mono_assembly_get_name (assembly)));
-#endif
 		return true;
 #if SUPPORTS_DYNAMIC_REGISTRATION
 	}
@@ -903,35 +801,6 @@ xamarin_open_and_register (const char *aname, GCHandle *exception_gchandle)
 	return assembly;
 }
 
-#if !defined (CORECLR_RUNTIME)
-static gboolean 
-is_class_finalization_aware (MonoClass *cls)
-{
-	gboolean rv = false;
-
-	MonoClass *nsobject_class = xamarin_get_nsobject_class (true);
-	if (nsobject_class)
-		rv = cls == nsobject_class || mono_class_is_assignable_from (nsobject_class, cls);
-
-	//PRINT ("IsClass %s.%s finalization aware: %i\n", mono_class_get_namespace (cls), mono_class_get_name (cls), rv);
-
-	return rv;
-}
-
-static void 
-object_queued_for_finalization (MonoObject *object)
-{
-	/* This is called with the GC lock held, so it can only use signal-safe code */
-	struct Managed_NSObject *obj = (struct Managed_NSObject *) object;
-#if defined(DEBUG_REF_COUNTING)
-	// Don't use PRINT/NSLog/os_log here, because the process can end up aborting due to recursive locks inside the ObjC runtime. Luckily fprintf works fine.
-	fprintf (stderr, "object_queued_for_finalization (%p): data=%p flags=%x handle=%p\n", object, obj->data, (unsigned int) (obj->data ? obj->data->flags : 0), obj->data ? obj->data->handle : NULL);
-#endif
-	if (obj->data)
-		obj->data->flags |= NSObjectFlagsInFinalizerQueue;
-}
-#endif // !defined (CORECLR_RUNTIME)
-
 /*
  * Registration map
  */ 
@@ -939,29 +808,31 @@ object_queued_for_finalization (MonoObject *object)
 static int
 compare_mtclassmap (const void *a, const void *b)
 {
-	MTClassMap *mapa = (MTClassMap *) a;
-	MTClassMap *mapb = (MTClassMap *) b;
-
-	intptr_t diff = (intptr_t)mapa->handle - (intptr_t)mapb->handle;
-	const int shift = (sizeof(intptr_t) * 8) - 1;
-
-	return (diff >> shift) | !!diff;
+	const MTClassMap *mapa = (const MTClassMap *) a;
+	const MTClassMap *mapb = (const MTClassMap *) b;
+	intptr_t left = (intptr_t) mapa->handle;
+	intptr_t right = (intptr_t) mapb->handle;
+	return (left > right) - (left < right);
 }
 
 void
 xamarin_add_registration_map (struct MTRegistrationMap *map, bool partial)
 {
 	if (strcmp (map->product_hash, PRODUCT_HASH) != 0) {
-		fprintf (stderr, PRODUCT ": The static registrar map for %s (and %i other assemblies) is invalid. It was built using a runtime with hash %s, but the current runtime was built with hash %s.\n", map->assemblies [0].name, map->assembly_count - 1, map->product_hash, PRODUCT_HASH);
+		xamarin_write_formatted (STDERR_FILENO, PRODUCT ": The static registrar map for %s (and %i other assemblies) is invalid. It was built using a runtime with hash %s, but the current runtime was built with hash %s.\n", map->assemblies [0].name, map->assembly_count - 1, map->product_hash, PRODUCT_HASH);
 		return;
 	}
+
+	if (map->map_count < 0 || (size_t) map->map_count > SIZE_MAX / sizeof (MTClassMap) || (map->map_count > 0 && map->map == NULL))
+		xamarin_assertion_message ("Invalid registration class map.");
+
+	// Sort the type map according to Class
+	if (map->map_count > 1 && heapsort (map->map, (size_t) map->map_count, sizeof (MTClassMap), compare_mtclassmap) != 0)
+		xamarin_assertion_message ("Failed to sort the registration class map (error %i).", errno);
 
 	options.RegistrationData = map;
 	if (partial)
 		options.flags = (InitializationFlags) (options.flags | InitializationFlagsIsPartialStaticRegistrar);
-
-	// Sort the type map according to Class
-	qsort (map->map, (size_t) map->map_count, sizeof (MTClassMap), compare_mtclassmap);
 }
 
 /*
@@ -987,12 +858,6 @@ xamarin_print_all_exceptions (GCHandle gchandle)
 }
 
 void
-xamarin_ftnptr_exception_handler (GCHandle gchandle)
-{
-	xamarin_process_managed_exception_gchandle (gchandle);
-}
-
-void
 xamarin_process_fatal_exception_gchandle (GCHandle gchandle, const char *message)
 {
 	if (gchandle == INVALID_GCHANDLE)
@@ -1013,16 +878,6 @@ xamarin_process_managed_exception_gchandle (GCHandle gchandle)
 	MonoObject *exc = xamarin_gchandle_get_target (gchandle);
 	xamarin_gchandle_free (gchandle);
 	xamarin_process_managed_exception (exc);	
-}
-
-void
-xamarin_unhandled_exception_handler (MonoObject *exc, gpointer user_data)
-{
-	GCHandle exception_gchandle = xamarin_gchandle_new (exc, false);
-	PRINT ("Unhandled managed exception: %@", xamarin_print_all_exceptions (exception_gchandle));
-	xamarin_gchandle_free (exception_gchandle);
-
-	abort ();
 }
 
 extern "C" {
@@ -1054,54 +909,32 @@ exception_handler (NSException *exc)
 	xamarin_handling_unhandled_exceptions = 0;
 }
 
-#if !defined (CORECLR_RUNTIME)
-static void
-log_callback (const char *log_domain, const char *log_level, const char *message, mono_bool fatal, void *user_data)
-{
-	PRINT ("%s: %s", log_level, message);
-
-	if (fatal)
-		abort ();
-}
-
-static void
-print_callback (const char *string, mono_bool is_stdout)
-{
-	PRINT ("%s", string);
-}
-#endif // !defined (CORECLR_RUNTIME)
-
-static int
-xamarin_compare_ints (const void *a, const void *b)
-{
-	uint32_t x = *(uint32_t *) a;
-	uint32_t y = *(uint32_t *) b;
-	return x < y ? -1 : (x == y ? 0 : 1);
-}
-
 uint32_t
 xamarin_find_protocol_wrapper_type (uint32_t token_ref)
 {
-	if (options.RegistrationData == NULL || options.RegistrationData->protocol_wrappers == NULL)
+	if (options.RegistrationData == NULL)
 		return INVALID_TOKEN_REF;
 
-	void* ptr = bsearch (&token_ref, options.RegistrationData->protocol_wrappers, (size_t) options.RegistrationData->protocol_wrapper_count, sizeof (MTProtocolWrapperMap), xamarin_compare_ints);
-	if (ptr == NULL)
+	const MTProtocolWrapperMap *entries = options.RegistrationData->protocol_wrappers;
+	int count = options.RegistrationData->protocol_wrapper_count;
+	if (count < 0 || (size_t) count > SIZE_MAX / sizeof (*entries) || (count > 0 && entries == NULL)) {
+		xamarin_throw_product_exception (8018, "Invalid protocol wrapper map.");
 		return INVALID_TOKEN_REF;
+	}
 
-	MTProtocolWrapperMap *entry = (MTProtocolWrapperMap *) ptr;
-	return entry->wrapper_token;
-}
-
-/* Installs g_print/g_error handlers that will redirect output to the system Console */
-void
-xamarin_install_log_callbacks ()
-{
-#if !defined (CORECLR_RUNTIME)
-	mono_trace_set_log_handler (log_callback, NULL);
-	mono_trace_set_print_handler (print_callback);
-	mono_trace_set_printerr_handler (print_callback);
-#endif
+	size_t low = 0;
+	size_t high = (size_t) count;
+	while (low < high) {
+		size_t middle = low + (high - low) / 2;
+		if (token_ref < entries [middle].protocol_token) {
+			high = middle;
+		} else if (token_ref > entries [middle].protocol_token) {
+			low = middle + 1;
+		} else {
+			return entries [middle].wrapper_token;
+		}
+	}
+	return INVALID_TOKEN_REF;
 }
 
 void
@@ -1117,22 +950,6 @@ xamarin_initialize ()
 
 	initialize_started = TRUE;
 
-#ifdef DYNAMIC_MONO_RUNTIME
-	// We might be called from the managed Runtime.EnsureInitialized method,
-	// in which case xamarin_initialize_dynamic_runtime has not been called yet.
-	xamarin_initialize_dynamic_runtime (NULL);
-#endif
-
-	xamarin_install_log_callbacks ();
-
-#if !defined (CORECLR_RUNTIME)
-	MonoGCFinalizerCallbacks gc_callbacks;
-	gc_callbacks.version = MONO_GC_FINALIZER_EXTENSION_VERSION;
-	gc_callbacks.is_class_finalization_aware = is_class_finalization_aware;
-	gc_callbacks.object_queued_for_finalization = object_queued_for_finalization;
-	mono_gc_register_finalizer_callbacks (&gc_callbacks);
-#endif
-
 	NSSetUncaughtExceptionHandler (exception_handler);
 
 	options.size = sizeof (options);
@@ -1140,9 +957,6 @@ xamarin_initialize ()
 	options.flags = (enum InitializationFlags) (options.flags | InitializationFlagsIsSimulator);
 #endif
 
-#if defined (CORECLR_RUNTIME)
-	options.flags = (enum InitializationFlags) (options.flags | InitializationFlagsIsCoreCLR);
-#endif
 #if defined (NATIVEAOT)
 	options.flags = (enum InitializationFlags) (options.flags | InitializationFlagsIsNativeAOT);
 #endif
@@ -1169,10 +983,6 @@ xamarin_initialize ()
 
 	xamarin_bridge_register_product_assembly (&exception_gchandle);
 	xamarin_process_fatal_exception_gchandle (exception_gchandle, "An exception occurred while registering the product assembly");
-
-#if !defined (CORECLR_RUNTIME)
-	xamarin_install_mono_profiler (); // must be called before xamarin_install_nsautoreleasepool_hooks or xamarin_enable_new_refcount
-#endif
 
 	xamarin_install_nsautoreleasepool_hooks ();
 
@@ -1247,6 +1057,24 @@ xamarin_free (void *ptr)
 	// which means we have to use the free function mono expects.
 	if (ptr)
 		free (ptr);
+}
+
+char *
+xamarin_copy_environment_variable (const char *name)
+{
+	@autoreleasepool {
+		// Read a fresh snapshot because startup and port forwarding change the environment.
+		NSString *value = [[[NSProcessInfo processInfo] environment] objectForKey: [NSString stringWithUTF8String: name]];
+		if (value == nil)
+			return NULL;
+		const char *utf8 = [value UTF8String];
+		if (utf8 == NULL)
+			xamarin_assertion_message ("Could not encode environment variable '%s' as UTF-8.", name);
+		char *copy = strdup (utf8);
+		if (copy == NULL)
+			xamarin_assertion_message ("Could not copy environment variable '%s'.", name);
+		return copy;
+	}
 }
 
 char *
@@ -1383,9 +1211,10 @@ objc_skip_type (const char *type)
 }
 
 unsigned long
-xamarin_objc_type_size (const char *type)
+xamarin_objc_type_size (const char *type, GCHandle *exception_gchandle)
 {
 	const char *original_type = type;
+	const char *error_message = NULL;
 
 	switch (type [0]) {
 		case _C_ID: return sizeof (id);
@@ -1422,38 +1251,53 @@ xamarin_objc_type_size (const char *type)
 		case _C_UNDEF:
 		case _C_ATOM:
 		case _C_VECTOR:
-			xamarin_assertion_message ("Unhandled type encoding: %s", type);
-			break;
+			error_message = "Unhandled type encoding";
+			goto invalid_type;
 		case _C_ARY_B: {
-			unsigned long size = 0;
-			unsigned long len = (unsigned long) atol (type+1);
-			do {
-				type++;
-			} while (isdigit (*type));
+			error_message = "Invalid array length in type encoding";
+			if (type [1] < '0' || type [1] > '9')
+				goto invalid_type;
+			char *element_type = NULL;
+			errno = 0;
+			unsigned long len = strtoul (type + 1, &element_type, 10);
+			if (errno == ERANGE || *element_type == 0)
+				goto invalid_type;
+			type = element_type;
 
-			size = xamarin_objc_type_size (type);
+			unsigned long size = xamarin_objc_type_size (type, exception_gchandle);
+			if (*exception_gchandle != INVALID_GCHANDLE)
+				return 0;
+			error_message = "Array element size overflow in type encoding";
+			if (size > ULONG_MAX - (sizeof (void *) - 1))
+				goto invalid_type;
 
 			size = (size + (sizeof (void *) - 1)) & ~((sizeof (void *) - 1));
+			error_message = "Array size overflow in type encoding";
+			if (size != 0 && len > ULONG_MAX / size)
+				goto invalid_type;
 
 			return len * size;
 		}
 		case _C_UNION_B: {
 			unsigned long size = 0;
+			error_message = "Unsupported union type";
 
 			do {
 				type++;
 
 				if (*type == 0)
-					xamarin_assertion_message ("Unsupported union type: %s", original_type);
+					goto invalid_type;
 			} while (*type != '=');
 
 			++type;
 
 			do {
 				if (*type == 0)
-					xamarin_assertion_message ("Unsupported union type: %s", original_type);
+					goto invalid_type;
 
-				unsigned long tsize = xamarin_objc_type_size (type);
+				unsigned long tsize = xamarin_objc_type_size (type, exception_gchandle);
+				if (*exception_gchandle != INVALID_GCHANDLE)
+					return 0;
 				type = objc_skip_type (type);
 
 				tsize = (tsize + (sizeof (void *) - 1)) & ~((sizeof (void *) - 1));
@@ -1464,20 +1308,23 @@ xamarin_objc_type_size (const char *type)
 		}
 		case _C_STRUCT_B: {
 			unsigned long size = 0;
+			error_message = "Unsupported struct type";
 
 			do {
 				type++;
 
 				if (*type == 0)
-					xamarin_assertion_message ("Unsupported struct type: %s", original_type);
+					goto invalid_type;
 			} while (*type != '=');
 
 			type++;
 
 			while (*type != _C_STRUCT_E) {
 				if (*type == 0)
-					xamarin_assertion_message ("Unsupported struct type: %s", original_type);
-				unsigned long item_size = xamarin_objc_type_size (type);
+					goto invalid_type;
+				unsigned long item_size = xamarin_objc_type_size (type, exception_gchandle);
+				if (*exception_gchandle != INVALID_GCHANDLE)
+					return 0;
 				
 				// first align the accumulated size to the current item's size (this would be any padding between struct elements)
 				size = align_ulong (size, item_size);
@@ -1497,10 +1344,16 @@ xamarin_objc_type_size (const char *type)
 		case 'O':
 		case 'R':
 		case 'V':
-			return xamarin_objc_type_size (type + 1);
+			return xamarin_objc_type_size (type + 1, exception_gchandle);
 	}
 	
-	xamarin_assertion_message ("Unsupported type encoding: %s", original_type);
+	error_message = "Unsupported type encoding";
+
+invalid_type:
+	char *message = xamarin_strdup_printf ("%s: %s", error_message, original_type);
+	*exception_gchandle = xamarin_create_product_exception (8040, message);
+	xamarin_free (message);
+	return 0;
 }
 
 /*
@@ -1553,8 +1406,10 @@ xamarin_objc_type_size (const char *type)
  * Managed code releases its ref when either of the following conditions occur:
  *  - Dispose is called (manually) on the object.
  *  - The Handle property on the managed object changes.
- *  - The GC frees the object. This can only happen if refCount == 1 and that ref is a managed ref 
- *    (since otherwise there will be a strong gchandle to the managed object preventing the GC from freeing it).
+ *  - The GC frees the object. On CoreCLR/NativeAOT, user-type peers can be implicit toggle refs when
+ *    their GCHandle is stored in the native object. The GC then checks the native retain count even
+ *    when ownership bypasses the retain trampoline. See NSObject.CreateManagedRef for the conditions
+ *    and limitations.
  * 
  * Objects are removed from the native<->managed dictionary when either of the following conditions occur:
  *  - The native object is dealloc'ed (refcount reaches 0).
@@ -1660,7 +1515,7 @@ xamarin_switch_gchandle (id self, bool to_weak)
 		managed_object = xamarin_gchandle_get_target (old_gchandle);
 		if (managed_object) {
 			if (create_strong_gchandle (self, managed_object)) {
-				xamarin_set_nsobject_flags (managed_object, xamarin_get_nsobject_flags (managed_object) | NSObjectFlagsHasManagedRef);
+				xamarin_set_nsobject_flags (managed_object, NSObjectFlagsHasManagedRef);
 			}
 		}
 
@@ -1758,76 +1613,79 @@ xamarin_release_managed_ref (id self, bool user_type)
 	if (user_type) {
 		/* clear MANAGED_REF_BIT */
 		set_gchandle_flags_safe (self, (enum XamarinGCHandleFlags) (get_flags_safe (self) & ~XamarinGCHandleFlags_HasManagedRef));
-	} else {
-		//
-		// This waypoint (lock+unlock) is needed so that we can safely call retainCount in the
-		// toggleref callback.
-		//
-		// The race is between the following actions (given a managed object Z):
-		//
-		//   a1) Thread A nulls out the handle for Z
-		//   a2) Thread A calls release on Z's original handle
-		//   b1) Thread B fetches the handle for Z
-		//   b2) Thread B calls retainCount on Z's handle
-		//
-		// Possible execution orders:
-		//
-		//   1) a1-*: all such orders are safe, because b1 will read NULL and
-		//      b2 won't do anything
-		//   2) b1-b2-a1-a2: retainCount before release is safe.
-		//   3) b1-a1-b2-a2: retainCount before release is safe.
-		//   4) b1-a1-a2-b2: unsafe; this tries to call retainCount after
-		//      release.
-		//
-		// Order 4 would look like this:
-		//
-		//   * Thread B runs a GC, and starts calling toggleref callbacks.
-		//   * Thread B fetches the handle (H) for object Z in a toggleref
-		//     callback.
-		//   * Thread A calls xamarin_release_managed_ref for object Z, and
-		//     calls release on H, deallocating it.
-		//   * Thread B tries to call retainCount on H, which is now a
-		//     deallocated object.
-		//
-		// Solution: lock/unlock the framework peer lock here. This looks
-		// weird (since nothing happens inside the lock), but it works:
-		//
-		//   * Thread B runs a GC, locks the framework peer lock, and starts
-		//     calling toggleref callbacks.
-		//   * Thread B fetches the handle (H) for object Z in a toggleref
-		//     callback.
-		//   * Thread A calls xamarin_release_managed_ref for object Z (and
-		//     also nulls out the handle for Z)
-		//   * Thread A tries to lock the framework peer lock, and blocks
-		//     (before calling release on H)
-		//   * Thread B successfully calls retainCount on H
-		//   * Thread B finishes processing all toggleref callbacks, completes
-		//     the GC, and unlocks the framework peer lock.
-		//   * Thread A wakes up, and calls release on H.
-		//
-		// An alternative phrasing would be to say that the lock prevents both
-		// a1 and a2 from happening between b1 and b2 from above, thus making
-		// order 4 impossible.
-		//
-		// Q) Why not just unlock after calling release, to avoid the strange-
-		//    looking empty lock?
-		// A) Because calling release on an object might end up calling
-		//    managed code (the native object can override dealloc and do all
-		//    sorts of strange things, any of which may end up invoking
-		//    managed code), and we can deadlock:
-		//    1) Thread T calls release on a native object.
-		//    2) Thread T executes managed code, which blocks on something
-		//       that's supposed to happen on another thread U.
-		//    3) Thread U causes a garbage collection.
-		//    4) Thread U tries to lock the framework peer lock before running
-		//       the GC, and deadlocks because thread T already has the
-		//       framework peer lock.
-		//
-		//    This is https://github.com/dotnet/macios/issues/3943
-		//
-		// See also comment in xamarin_marshal_return_value_impl
-		xamarin_framework_peer_waypoint_safe ();
 	}
+
+	//
+	// This waypoint (lock+unlock) is needed so that we can safely call retainCount in the
+	// toggleref callback.
+	//
+	// The race is between the following actions (given a managed object Z):
+	//
+	//   a1) Thread A nulls out the handle for Z (framework peers), or clears Z's
+	//       managed HasManagedRef flag (user types)
+	//   a2) Thread A calls release on Z's original handle
+	//   b1) Thread B reads Z's managed HasManagedRef flag (user types) or its handle
+	//       (framework peers)
+	//   b2) Thread B calls retainCount on Z's handle
+	//
+	// Possible execution orders:
+	//
+	//   1) a1-*: all such orders are safe, because b1 will see that Z no longer
+	//      has a managed ref (user types) or will read NULL (framework peers), so
+	//      b2 won't call retainCount.
+	//   2) b1-b2-a1-a2: retainCount before release is safe.
+	//   3) b1-a1-b2-a2: retainCount before release is safe.
+	//   4) b1-a1-a2-b2: unsafe; this tries to call retainCount after
+	//      release.
+	//
+	// Order 4 would look like this:
+	//
+	//   * Thread B runs a GC, and starts calling toggleref callbacks.
+	//   * Thread B reads Z's flags and fetches its handle (H) in a toggleref
+	//     callback.
+	//   * Thread A calls xamarin_release_managed_ref for object Z, and
+	//     calls release on H, deallocating it.
+	//   * Thread B tries to call retainCount on H, which is now a
+	//     deallocated object.
+	//
+	// Solution: lock/unlock the framework peer lock here. This looks
+	// weird (since nothing happens inside the lock), but it works:
+	//
+	//   * Thread B runs a GC, locks the framework peer lock, and starts
+	//     calling toggleref callbacks.
+	//   * Thread B reads Z's flags and fetches its handle (H) in a toggleref
+	//     callback.
+	//   * Thread A calls xamarin_release_managed_ref for object Z (after nulling out
+	//     the handle for Z, or clearing its managed HasManagedRef flag)
+	//   * Thread A tries to lock the framework peer lock, and blocks
+	//     (before calling release on H)
+	//   * Thread B successfully calls retainCount on H
+	//   * Thread B finishes processing all toggleref callbacks, completes
+	//     the GC, and unlocks the framework peer lock.
+	//   * Thread A wakes up, and calls release on H.
+	//
+	// An alternative phrasing would be to say that the lock prevents a2
+	// from happening between b1 and b2 from above, thus making order 4
+	// impossible.
+	//
+	// Q) Why not just unlock after calling release, to avoid the strange-
+	//    looking empty lock?
+	// A) Because calling release on an object might end up calling
+	//    managed code (the native object can override dealloc and do all
+	//    sorts of strange things, any of which may end up invoking
+	//    managed code), and we can deadlock:
+	//    1) Thread T calls release on a native object.
+	//    2) Thread T executes managed code, which blocks on something
+	//       that's supposed to happen on another thread U.
+	//    3) Thread U causes a garbage collection.
+	//    4) Thread U tries to lock the framework peer lock before running
+	//       the GC, and deadlocks because thread T already has the
+	//       framework peer lock.
+	//
+	//    This is https://github.com/dotnet/macios/issues/3943
+	//
+	// See also comment in xamarin_marshal_return_value_impl
+	xamarin_framework_peer_waypoint_safe ();
 
 	xamarin_handle_to_be_released = self;
 
@@ -2036,8 +1894,9 @@ bool
 xamarin_log_marshalled_exceptions ()
 {
 	if (xamarin_log_exceptions == XamarinTriStateNone) {
-		const char *var = getenv ("XAMARIN_LOG_MARSHALLED_EXCEPTIONS");
+		char *var = xamarin_copy_environment_variable ("XAMARIN_LOG_MARSHALLED_EXCEPTIONS");
 		xamarin_log_exceptions = (var && *var) ? XamarinTriStateEnabled : XamarinTriStateDisabled;
+		free (var);
 	}
 	return xamarin_log_exceptions == XamarinTriStateEnabled;
 }
@@ -2154,11 +2013,6 @@ xamarin_process_managed_exception (MonoObject *exception)
 	if (exception == NULL)
 		return;
 
-#if !defined (CORECLR_RUNTIME)
-	if (mono_is_debugger_attached ())
-		mono_debugger_agent_unhandled_exception ((MonoException *) exception);
-#endif
-
 	MarshalManagedExceptionMode mode;
 	GCHandle exception_gchandle = INVALID_GCHANDLE;
 
@@ -2183,45 +2037,6 @@ xamarin_process_managed_exception (MonoObject *exception)
 	xamarin_log_managed_exception (exception, mode);
 
 	switch (mode) {
-#if !defined (CORECLR_RUNTIME) // CoreCLR won't unwind through native frames, so we'll have to abort (in the default case statement)
-	case MarshalManagedExceptionModeDisable:
-	case MarshalManagedExceptionModeUnwindNativeCode: {
-		//
-		// We want to maintain the original stack trace of the exception, but unfortunately
-		// calling mono_raise_exception directly with the original exception will overwrite
-		// the original stack trace.
-		//
-		// The good news is that the managed ExceptionDispatchInfo class is able to capture
-		// a stack trace for an exception and show it later.
-		//
-		// The xamarin_rethrow_managed_exception method will use ExceptionDispatchInfo
-		// to throw an exception that contains the original stack trace.
-		//
-
-		GCHandle handle = xamarin_gchandle_new (exception, false);
-		xamarin_rethrow_managed_exception (handle, &exception_gchandle);
-		xamarin_gchandle_free (handle);
-
-		if (exception_gchandle == INVALID_GCHANDLE) {
-			PRINT (PRODUCT ": Did not get a rethrow exception, will throw the original exception. The original stack trace will be lost.");
-		} else {
-			xamarin_mono_object_release (&exception);
-			exception = xamarin_gchandle_get_target (exception_gchandle);
-			xamarin_gchandle_free (exception_gchandle);
-		}
-
-		// If we end up here as part of an unhandled Objective-C exception, we're also trying to detect an infinite loop by
-		// setting the xamarin_handling_unhandled_exceptions variable to 1 before processing the unhandled Objective-C exception,
-		// and clearing it afterwards. However, the clearing of the variable will never happen if Mono unwinds native
-		// stack frames, and then on the next unhandled Objective-C exception we'll think we're recursing when we're really not.
-		// (FWIW this is yet another reason why letting Mono unhandled native frames is a really bad idea).
-		// So here we work around that by clearing the variable before letting Mono unwind native frames.
-		xamarin_handling_unhandled_exceptions = 0;
-
-		mono_raise_exception ((MonoException *) exception);
-		break;
-	}
-#endif
 	case MarshalManagedExceptionModeThrowObjectiveCException: {
 		GCHandle handle = xamarin_gchandle_new (exception, false);
 		NSException *ns_exc = xamarin_unwrap_ns_exception (handle, &exception_gchandle);
@@ -2237,10 +2052,6 @@ xamarin_process_managed_exception (MonoObject *exception)
 		if (ns_exc != NULL) {
 			xamarin_gchandle_free (handle);
 		} else {
-			// Strangely enough the thread might be detached, if xamarin_process_managed_exception was called from
-			// xamarin_ftnptr_exception_handler for an exception that occurred in a reverse delegate that
-			// was called on a detached thread, since in that case the native-to-managed wrapper will have
-			// returned the thread to a detached state after calling the managed function.
 			NSString *name;
 			NSString *reason;
 			NSDictionary *userInfo;
@@ -2279,10 +2090,8 @@ xamarin_process_managed_exception (MonoObject *exception)
 
 		@throw ns_exc;
 	}
-#if defined (CORECLR_RUNTIME)
 	case MarshalManagedExceptionModeDisable:
 	case MarshalManagedExceptionModeUnwindNativeCode:
-#endif
 	case MarshalManagedExceptionModeAbort:
 	default: {
 		GCHandle handle = xamarin_gchandle_new (exception, false);
@@ -2602,13 +2411,18 @@ xamarin_initialize_crash_report_directory ()
 
 	// Only do this if crash reports are enabled (DOTNET_EnableCrashReport=1),
 	// otherwise there's no point in setting the crash report directory.
-	const char *enableCrashReport = getenv ("DOTNET_EnableCrashReport");
-	if (enableCrashReport == NULL || strcmp (enableCrashReport, "1") != 0)
+	char *enableCrashReport = xamarin_copy_environment_variable ("DOTNET_EnableCrashReport");
+	bool enabled = enableCrashReport != NULL && strcmp (enableCrashReport, "1") == 0;
+	free (enableCrashReport);
+	if (!enabled)
 		return;
 
 	// If DOTNET_CrashReportRootPath is already set, respect it and don't override it
 	// (nor create any directory), since the caller is then responsible for the location.
-	if (getenv ("DOTNET_CrashReportRootPath") != NULL)
+	char *crashReportRootPath = xamarin_copy_environment_variable ("DOTNET_CrashReportRootPath");
+	bool hasRootPath = crashReportRootPath != NULL;
+	free (crashReportRootPath);
+	if (hasRootPath)
 		return;
 
 	NSArray *paths = NSSearchPathForDirectoriesInDomains (NSCachesDirectory, NSUserDomainMask, YES);
@@ -2646,7 +2460,6 @@ xamarin_vm_initialize ()
 {
 	xamarin_initialize_crash_report_directory ();
 
-#if defined (CORECLR_RUNTIME)
 	struct host_runtime_contract host_contract = {
 		.size = sizeof (struct host_runtime_contract),
 		.get_runtime_property = &xamarin_coreclr_get_runtime_property,
@@ -2656,26 +2469,21 @@ xamarin_vm_initialize ()
 	};
 
 	char contract_str [19]; // 0x + 16 hex digits + '\0'
-	snprintf (contract_str, sizeof (contract_str), "0x%zx", (size_t) (&host_contract));
-#else
-	char *pinvokeOverride = xamarin_strdup_printf ("%p", &xamarin_pinvoke_override);
-#endif
+	NSString *contract = [NSString stringWithFormat: @"0x%zx", (size_t) (&host_contract)];
+	if (![contract getCString: contract_str maxLength: sizeof (contract_str) encoding: NSUTF8StringEncoding])
+		xamarin_assertion_message ("Could not format the host runtime contract address.");
 
 	char *trusted_platform_assemblies = xamarin_compute_trusted_platform_assemblies ();
 	char *native_dll_search_directories = xamarin_compute_native_dll_search_directories ();
 	char *system_corelib_directory = xamarin_compute_system_corelib_directory ();
-	const char *startupHooks = getenv ("DOTNET_STARTUP_HOOKS");
+	char *startupHooks = xamarin_copy_environment_variable ("DOTNET_STARTUP_HOOKS");
 
-	// All the properties we pass here must also be listed in the _RuntimeConfigReservedProperties item group
-	// for the _CreateRuntimeConfiguration target in dotnet/targets/Xamarin.Shared.Sdk.targets.
+	// Properties supplied here must not also come from runtimeconfig.json; keep the reserved
+	// properties in tools/dotnet-linker/Steps/GenerateMainStep.cs in sync.
 	const char *propertyKeys[] = {
 		"APP_CONTEXT_BASE_DIRECTORY", // path to where the managed assemblies are (usually at least - RID-specific assemblies will be in subfolders)
 		"APP_PATHS",
-#if defined (CORECLR_RUNTIME)
 		"HOST_RUNTIME_CONTRACT",
-#else
-		"PINVOKE_OVERRIDE",
-#endif
 		"TRUSTED_PLATFORM_ASSEMBLIES",
 		"NATIVE_DLL_SEARCH_DIRECTORIES",
 		"RUNTIME_IDENTIFIER",
@@ -2685,11 +2493,7 @@ xamarin_vm_initialize ()
 	const char *propertyValues[] = {
 		xamarin_get_bundle_path (),
 		xamarin_get_bundle_path (),
-#if defined (CORECLR_RUNTIME)
 		contract_str,
-#else
-		pinvokeOverride,
-#endif
 		trusted_platform_assemblies,
 		native_dll_search_directories,
 		RUNTIMEIDENTIFIER,
@@ -2704,12 +2508,10 @@ xamarin_vm_initialize ()
 
 	bool rv = xamarin_bridge_vm_initialize (propertyCount, propertyKeys, propertyValues);
 
-#if !defined (CORECLR_RUNTIME)
-	xamarin_free (pinvokeOverride);
-#endif
 	xamarin_free (trusted_platform_assemblies);
 	xamarin_free (native_dll_search_directories);
 	xamarin_free (system_corelib_directory);
+	free (startupHooks);
 
 	if (!rv)
 		xamarin_assertion_message ("Failed to initialize the VM");
@@ -2751,28 +2553,6 @@ xamarin_pinvoke_override (const char *libraryName, const char *entrypointName)
 
 	if (!strcmp (libraryName, "__Internal")) {
 		symbol = dlsym (RTLD_DEFAULT, entrypointName);
-#if !defined (CORECLR_RUNTIME) // we're intercepting objc_msgSend calls using the managed System.Runtime.InteropServices.ObjectiveC.Bridge.SetMessageSendCallback instead.
-#if defined (__x86_64__) || defined (__arm64__)
-	} else if (!strcmp (libraryName, "/usr/lib/libobjc.dylib")) {
-		if (xamarin_marshal_objectivec_exception_mode != MarshalObjectiveCExceptionModeDisable) {
-			if (!strcmp (entrypointName, "objc_msgSend")) {
-				symbol = (void *) &xamarin_dyn_objc_msgSend;
-			} else if (!strcmp (entrypointName, "objc_msgSendSuper")) {
-				symbol = (void *) &xamarin_dyn_objc_msgSendSuper;
-#if !defined (__arm64__)
-			} else if (!strcmp (entrypointName, "objc_msgSend_stret")) {
-				symbol = (void *) &xamarin_dyn_objc_msgSend_stret;
-			} else if (!strcmp (entrypointName, "objc_msgSendSuper_stret")) {
-				symbol = (void *) &xamarin_dyn_objc_msgSendSuper_stret;
-#endif // !defined (__arm64__)
-			} else {
-				return NULL;
-			}
-		} else {
-			return NULL;
-		}
-#endif // defined (__x86_64__) || defined (__arm64__)
-#endif // !defined (CORECLR_RUNTIME)
 	} else if (xamarin_is_native_library (libraryName)) {
 		switch (xamarin_libmono_native_link_mode) {
 		case XamarinNativeLinkModeStaticObject:
@@ -2880,13 +2660,36 @@ xamarin_locate_app_resource (const char *resource, char *path, size_t pathlen)
 	return xamarin_locate_assembly_resource_for_root (app_path, NULL, resource, path, pathlen);
 }
 
+bool
+xamarin_copy_path (NSString *candidate, char *path, size_t capacity)
+{
+	if (path == NULL || capacity == 0) {
+		LOG (PRODUCT ": Invalid output buffer for resource path.");
+		errno = EINVAL;
+		return false;
+	}
+	if (candidate == nil || ![candidate getFileSystemRepresentation: path maxLength: capacity]) {
+		path [0] = 0;
+		LOG (PRODUCT ": Could not encode resource path without truncation: %@", candidate);
+		errno = candidate == nil ? EILSEQ : ENAMETOOLONG;
+		return false;
+	}
+	return true;
+}
+
 static bool
 xamarin_locate_assembly_resource_for_root (const char *root, const char *culture, const char *resource, char *path, size_t pathlen)
 {
+	NSString *root_path = [NSString stringWithUTF8String: root];
+	NSString *resource_name = [NSString stringWithUTF8String: resource];
+	NSString *culture_name = culture != NULL ? [NSString stringWithUTF8String: culture] : nil;
+	if (root_path == nil || resource_name == nil || (culture != NULL && culture_name == nil))
+		return xamarin_copy_path (nil, path, pathlen);
+
 	if (culture != NULL && *culture != 0) {
 		// culture-specific directory
-		if (snprintf (path, pathlen, "%s/%s/%s", root, culture, resource) < 0) {
-			LOG (PRODUCT ": Failed to construct path for assembly resource (root directory: '%s', culture: '%s', resource: '%s'): %s", root, culture, resource, strerror (errno));
+		if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/%@/%@", root_path, culture_name, resource_name], path, pathlen)) {
+			LOG (PRODUCT ": Failed to construct path for assembly resource (root directory: '%s', culture: '%s', resource: '%s'): %s", root, culture, resource, xamarin_error_description (errno).text);
 			return false;
 		} else if (xamarin_file_exists (path)) {
 			return true;
@@ -2894,8 +2697,8 @@ xamarin_locate_assembly_resource_for_root (const char *root, const char *culture
 	}
 
 	// arch-specific extension
-	if (snprintf (path, pathlen, "%s/%s.%s", root, resource, xamarin_arch_name) < 0) {
-		LOG (PRODUCT ": Failed to construct path for resource: %s (4): %s", resource, strerror (errno));
+	if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/%@.%s", root_path, resource_name, xamarin_arch_name], path, pathlen)) {
+		LOG (PRODUCT ": Failed to construct path for resource: %s (4): %s", resource, xamarin_error_description (errno).text);
 		return false;
 	} else if (xamarin_file_exists (path)) {
 		return true;
@@ -2903,16 +2706,16 @@ xamarin_locate_assembly_resource_for_root (const char *root, const char *culture
 
 #if !MONOMAC
 	// pointer-size subdirectory with arch-specific extension
-	if (snprintf (path, pathlen, "%s/%s/%s.%s", root, ARCH_SUBDIR, resource, xamarin_arch_name) < 0) {
-		LOG (PRODUCT ": Failed to construct path for resource: %s (5): %s", resource, strerror (errno));
+	if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/%@/%@.%s", root_path, @ARCH_SUBDIR, resource_name, xamarin_arch_name], path, pathlen)) {
+		LOG (PRODUCT ": Failed to construct path for resource: %s (5): %s", resource, xamarin_error_description (errno).text);
 		return false;
 	} else if (xamarin_file_exists (path)) {
 		return true;
 	}
 
 	// pointer-size subdirectory
-	if (snprintf (path, pathlen, "%s/%s/%s", root, ARCH_SUBDIR, resource) < 0) {
-		LOG (PRODUCT ": Failed to construct path for resource: %s (5): %s", resource, strerror (errno));
+	if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/%@/%@", root_path, @ARCH_SUBDIR, resource_name], path, pathlen)) {
+		LOG (PRODUCT ": Failed to construct path for resource: %s (5): %s", resource, xamarin_error_description (errno).text);
 		return false;
 	} else if (xamarin_file_exists (path)) {
 		return true;
@@ -2920,8 +2723,8 @@ xamarin_locate_assembly_resource_for_root (const char *root, const char *culture
 #endif // !MONOMAC
 
 	// RID-specific subdirectory
-	if (snprintf (path, pathlen, "%s/.xamarin/%s/%s", root, RUNTIMEIDENTIFIER, resource) < 0) {
-		LOG (PRODUCT ": Failed to construct path for resource: %s (5): %s", resource, strerror (errno));
+	if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/.xamarin/%@/%@", root_path, @RUNTIMEIDENTIFIER, resource_name], path, pathlen)) {
+		LOG (PRODUCT ": Failed to construct path for resource: %s (5): %s", resource, xamarin_error_description (errno).text);
 		return false;
 	} else if (xamarin_file_exists (path)) {
 		return true;
@@ -2929,8 +2732,8 @@ xamarin_locate_assembly_resource_for_root (const char *root, const char *culture
 
 	if (culture != NULL && *culture != 0) {
 		// culture-specific directory
-		if (snprintf (path, pathlen, "%s/%s/.xamarin/%s/%s", root, culture, RUNTIMEIDENTIFIER, resource) < 0) {
-			LOG (PRODUCT ": Failed to construct path for assembly resource (root directory: '%s', culture: '%s', resource: '%s', runtimeidentifier: %s): %s", root, culture, resource, RUNTIMEIDENTIFIER, strerror (errno));
+		if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/%@/.xamarin/%@/%@", root_path, culture_name, @RUNTIMEIDENTIFIER, resource_name], path, pathlen)) {
+			LOG (PRODUCT ": Failed to construct path for assembly resource (root directory: '%s', culture: '%s', resource: '%s', runtimeidentifier: %s): %s", root, culture, resource, RUNTIMEIDENTIFIER, xamarin_error_description (errno).text);
 			return false;
 		} else if (xamarin_file_exists (path)) {
 			return true;
@@ -2938,8 +2741,8 @@ xamarin_locate_assembly_resource_for_root (const char *root, const char *culture
 	}
 
 	// just the file, no extensions, etc.
-	if (snprintf (path, pathlen, "%s/%s", root, resource) < 0) {
-		LOG (PRODUCT ": Failed to construct path for resource: %s (6): %s", resource, strerror (errno));
+	if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/%@", root_path, resource_name], path, pathlen)) {
+		LOG (PRODUCT ": Failed to construct path for resource: %s (6): %s", resource, xamarin_error_description (errno).text);
 		return false;
 	} else if (xamarin_file_exists (path)) {
 		return true;
@@ -2947,16 +2750,6 @@ xamarin_locate_assembly_resource_for_root (const char *root, const char *culture
 
 	return false;
 }
-
-#if !defined (CORECLR_RUNTIME)
-bool
-xamarin_locate_assembly_resource_for_name (MonoAssemblyName *assembly_name, const char *resource, char *path, size_t pathlen)
-{
-	const char *culture = mono_assembly_name_get_culture (assembly_name);
-	const char *aname = mono_assembly_name_get_name (assembly_name);
-	return xamarin_locate_assembly_resource (aname, culture, resource, path, pathlen);
-}
-#endif
 
 // #define LOG_RESOURCELOOKUP(...) do { NSLog (@ __VA_ARGS__); } while (0);
 #define LOG_RESOURCELOOKUP(...)
@@ -2972,6 +2765,9 @@ xamarin_locate_assembly_resource (const char *assembly_name, const char *culture
 	LOG_RESOURCELOOKUP (PRODUCT ": Locating the resource '%s' for the assembly '%s' (culture: '%s').", resource, assembly_name, culture);
 
 	app_path = xamarin_get_bundle_path ();
+	NSString *app_directory = [NSString stringWithUTF8String: app_path];
+	if (app_directory == nil)
+		return xamarin_copy_path (nil, path, pathlen);
 
 	xamarin_get_assembly_name_without_extension (assembly_name, aname, sizeof (aname));
 
@@ -2979,7 +2775,11 @@ xamarin_locate_assembly_resource (const char *assembly_name, const char *culture
 	// For extensions this might be a relative path that points to container app (../../Frameworks/...).
 	const char *explicit_location = xamarin_find_assembly_directory (aname);
 	if (explicit_location) {
-		snprintf (root, sizeof (root), "%s/%s", app_path, explicit_location);
+		NSString *location = [NSString stringWithUTF8String: explicit_location];
+		if (location == nil)
+			return xamarin_copy_path (nil, path, pathlen);
+		if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/%@", app_directory, location], root, sizeof (root)))
+			return false;
 		if (xamarin_locate_assembly_resource_for_root (root, culture, resource, path, pathlen)) {
 			LOG_RESOURCELOOKUP (PRODUCT ": Located resource '%s' from explicit path '%s': %s\n", resource, explicit_location, path);
 			return true;
@@ -2995,12 +2795,17 @@ xamarin_locate_assembly_resource (const char *assembly_name, const char *culture
 		return true;
 	}
 
+	NSString *assembly = [NSString stringWithUTF8String: aname];
+	if (assembly == nil)
+		return xamarin_copy_path (nil, path, pathlen);
+
 #if !MONOMAC && defined (__x86_64__)
 	// In the simulator we also check in a 'simulator' subdirectory. This is
 	// so that we can create a framework that works for both simulator and
 	// device, without affecting device builds in any way (device-specific
 	// files just go in the MonoBundle directory)
-	snprintf (root, sizeof (root), "%s/Frameworks/%s.framework/MonoBundle/simulator", app_path, aname);
+	if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/Frameworks/%@.framework/MonoBundle/simulator", app_directory, assembly], root, sizeof (root)))
+		return false;
 	if (xamarin_locate_assembly_resource_for_root (root, culture, resource, path, pathlen)) {
 		LOG_RESOURCELOOKUP (PRODUCT ": Located resource '%s' from framework '%s': %s\n", resource, aname, path);
 		return true;
@@ -3008,7 +2813,8 @@ xamarin_locate_assembly_resource (const char *assembly_name, const char *culture
 #endif // !MONOMAC
 
 	// Then in a framework named as the assembly
-	snprintf (root, sizeof (root), "%s/Frameworks/%s.framework/MonoBundle", app_path, aname);
+	if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/Frameworks/%@.framework/MonoBundle", app_directory, assembly], root, sizeof (root)))
+		return false;
 	if (xamarin_locate_assembly_resource_for_root (root, culture, resource, path, pathlen)) {
 		LOG_RESOURCELOOKUP (PRODUCT ": Located resource '%s' from framework '%s': %s\n", resource, aname, path);
 		return true;
@@ -3016,7 +2822,8 @@ xamarin_locate_assembly_resource (const char *assembly_name, const char *culture
 
 	// Then in the container app's root directory (for extensions)
 	if (xamarin_launch_mode == XamarinLaunchModeExtension) {
-		snprintf (root, sizeof (root), "../..");
+		if (!xamarin_copy_path (@"../..", root, sizeof (root)))
+			return false;
 		if (xamarin_locate_assembly_resource_for_root (root, culture, resource, path, pathlen)) {
 			LOG_RESOURCELOOKUP (PRODUCT ": Located resource '%s' from container app bundle '%s': %s\n", resource, aname, path);
 			return true;
@@ -3024,7 +2831,8 @@ xamarin_locate_assembly_resource (const char *assembly_name, const char *culture
 	}
 
 #if TARGET_OS_MACCATALYST
-	snprintf (root, sizeof (root), "%s/Contents/%s", app_path, [xamarin_custom_bundle_name UTF8String]);
+	if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/Contents/%@", app_directory, xamarin_custom_bundle_name], root, sizeof (root)))
+		return false;
 	if (xamarin_locate_assembly_resource_for_root (root, culture, resource, path, pathlen)) {
 		LOG_RESOURCELOOKUP (PRODUCT ": Located resource '%s' from macOS content bundle '%s': %s\n", resource, aname, path);
 		return true;
@@ -3043,23 +2851,29 @@ xamarin_set_assembly_directories (struct AssemblyLocations *directories)
 	options.AssemblyLocations = directories;
 }
 
-static int
-compare_assembly_location (const void *key, const void *value)
-{
-	return strcmp ((const char *) key, ((struct AssemblyLocation *) value)->assembly_name);
-}
-
 const char *
 xamarin_find_assembly_directory (const char *assembly_name)
 {
 	if (options.AssemblyLocations == NULL)
 		return NULL;
 
-	struct AssemblyLocation *entry;
-
-	entry = (struct AssemblyLocation *) bsearch (assembly_name, options.AssemblyLocations->locations, options.AssemblyLocations->length, sizeof (struct AssemblyLocation), compare_assembly_location);
-
-	return entry ? entry->location : NULL;
+	const struct AssemblyLocation *entries = options.AssemblyLocations->locations;
+	size_t low = 0;
+	size_t high = options.AssemblyLocations->length;
+	if (high > SIZE_MAX / sizeof (*entries) || (high > 0 && entries == NULL))
+		xamarin_assertion_message ("Invalid assembly location map.");
+	while (low < high) {
+		size_t middle = low + (high - low) / 2;
+		int comparison = strcmp (assembly_name, entries [middle].assembly_name);
+		if (comparison < 0) {
+			high = middle;
+		} else if (comparison > 0) {
+			low = middle + 1;
+		} else {
+			return entries [middle].location;
+		}
+	}
+	return NULL;
 }
 
 MonoMethod *
@@ -3078,21 +2892,13 @@ xamarin_get_managed_method_for_token (guint32 token_ref, GCHandle *exception_gch
 GCHandle
 xamarin_gchandle_new (MonoObject *obj, bool pinned)
 {
-#if defined (CORECLR_RUNTIME)
 	return xamarin_bridge_create_gchandle (obj == NULL ? INVALID_GCHANDLE : obj->gchandle, pinned ? XamarinGCHandleTypePinned : XamarinGCHandleTypeNormal);
-#else
-	return mono_gchandle_new_v2 (obj, pinned);
-#endif
 }
 
 GCHandle
 xamarin_gchandle_new_weakref (MonoObject *obj, bool track_resurrection)
 {
-#if defined (CORECLR_RUNTIME)
 	return xamarin_bridge_create_gchandle (obj == NULL ? INVALID_GCHANDLE : obj->gchandle, track_resurrection ? XamarinGCHandleTypeWeakTrackResurrection : XamarinGCHandleTypeWeak);
-#else
-	return mono_gchandle_new_weakref_v2 (obj, track_resurrection);
-#endif
 }
 
 MonoObject *
@@ -3101,11 +2907,7 @@ xamarin_gchandle_get_target (GCHandle handle)
 	if (handle == INVALID_GCHANDLE)
 		return NULL;
 
-#if defined (CORECLR_RUNTIME)
 	return xamarin_bridge_get_monoobject (handle);
-#else
-	return mono_gchandle_get_target_v2 (handle);
-#endif
 }
 
 void
@@ -3113,11 +2915,7 @@ xamarin_gchandle_free (GCHandle handle)
 {
 	if (handle == INVALID_GCHANDLE)
 		return;
-#if defined (CORECLR_RUNTIME)
 	xamarin_bridge_free_gchandle (handle);
-#else
-	mono_gchandle_free_v2 (handle);
-#endif
 }
 
 MonoObject *
@@ -3332,25 +3130,7 @@ xamarin_set_is_trimmable_static_registrar (bool value)
 bool
 xamarin_is_managed_exception_marshaling_disabled ()
 {
-#if defined (CORECLR_RUNTIME)
-	return false; // never disable exception marshalling for CoreCLR.
-#elif DEBUG
-	switch (xamarin_marshal_managed_exception_mode) {
-	case MarshalManagedExceptionModeDefault:
-		// If all of the following are true:
-		// * In debug mode
-		// * Using the default exception marshaling mode
-		// * The debugger is attached
-		// Then disable managed exception marshaling.
-		return mono_is_debugger_attached ();
-	case MarshalManagedExceptionModeDisable:
-		return true;
-	default:
-		return false;
-	}
-#else
-	return false;
-#endif
+	return false; // Never disable exception marshalling for CoreCLR or NativeAOT.
 }
 
 /* This is a function to validate that a pointer is pointing to an actual object (id). It's used for providing better diagnostics/crashes */

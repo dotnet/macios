@@ -46,13 +46,19 @@ references for managed references that survive trimming.
 
 So we do the following:
 
-1. During trimming, two custom linker steps execute:
+1. During assembly preparation:
 
 	* `InlineClassGetHandleStep`: for every call `Class.GetHandle` we've
 	  collected, this step creates a P/Invoke to a native method that will
 	  return the Objective-C class for that symbol (using a direct native
 	  reference), and modifies the code that fetches that symbol to call said
 	  P/Invoke.
+	  Category bindings use `xamarin_Category_GetHandle_<framework>_<class>_Native`
+	  instead, so that NativeAOT builds also know which framework provides the
+	  category (see [native-symbols.md](native-symbols.md)).
+	  The native static registrar registers types before this step collects
+	  class metadata, rather than waiting until postprocessing. This preserves
+	  Swift stub-class annotations required by the generated native lookups.
 
 2. After trimming, we figure out which of those symbols survived:
 
@@ -67,6 +73,11 @@ So we do the following:
 3. The `_PostTrimmingProcessing` MSBuild target takes the surviving symbols
    from either path, generates the corresponding native Objective-C code, and
    adds it to the list of files to compile and link into the final executable.
+
+If native linking fails with an undefined Objective-C class referenced from
+`inlined-class-gethandle.o`, `LinkNativeCode` reports an additional error naming
+the class and linking to the `InlineClassGetHandle` configuration documentation.
+Other undefined symbols retain their existing diagnostics.
 
 Note that the generated native code contains a direct reference to each surviving
 Objective-C class, so the native registrar must register any such class, even when

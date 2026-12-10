@@ -1,6 +1,7 @@
 <Project>
   <!-- Do not sign files that already have a signature -->
   <ItemGroup>
+    <Skip Include="Microsoft.Apple.Tools.MaciOS.dll" />
     <Skip Include="System.Reflection.MetadataLoadContext.dll" />
     <!-- Microsoft.iOS.Windows.Sdk content -->
     <Skip Include="tools\msbuild\iOS\Microsoft.Win32.Registry.dll" />
@@ -28,6 +29,7 @@
     <Skip Include="Build\Microsoft.VisualStudio.SolutionPersistence.dll" />
     <Skip Include="Build\System.Buffers.dll" />
     <Skip Include="Build\System.Collections.Immutable.dll" />
+    <Skip Include="Build\System.Formats.Nrbf.dll" />
     <Skip Include="Build\System.Memory.dll" />
     <Skip Include="Build\System.Numerics.Vectors.dll" />
     <Skip Include="Build\System.Reflection.Metadata.dll" />
@@ -77,7 +79,6 @@
 
   <ItemGroup>
     <FirstParty Include="bgen.dll" />
-    <FirstParty Include="dotnet-linker.dll" />
     <!-- assembly-preparer tool (replaces pre-mark custom linker steps) + localized satellites -->
     <FirstParty Include="assembly-preparer.dll" />
     <FirstParty Include="assembly-preparer.resources.dll" />
@@ -154,17 +155,17 @@
     <!-- Build.zip -->
     <FirstParty Include="Build.dll" />
     <!-- The net12.0 SDK packs ship these task assemblies unsigned, so we sign them here. -->
-    <FirstParty Include="tools\msbuild\net12.0\AssemblyStripper.dll" />
     <FirstParty Include="tools\msbuild\net12.0\ILLink.Tasks.dll" />
-    <FirstParty Include="tools\msbuild\net12.0\MonoTargetsTasks.dll" />
     <FirstParty Include="Microsoft.Build*.dll" />
     <FirstParty Include="Microsoft.NET.StringTools.dll" />
     <FirstParty Include="System.IO.Abstractions.dll" />
     <!-- Our new Microsoft.* product dlls -->
+    <FirstParty Include="Microsoft.Apple.Tools.MaciOS.dll" />
     <FirstParty Include="Microsoft.iOS.dll" />
     <FirstParty Include="Microsoft.MacCatalyst.dll" />
     <FirstParty Include="Microsoft.macOS.dll" />
     <FirstParty Include="Microsoft.tvOS.dll" />
+    <FirstParty Include="Sharpie.Bind.resources.dll" />
     <!-- Sign dylibs -->
     <MacDeveloperSign Include="native\*.dylib" />
     <MacDeveloperSign Include="libclang.dylib" />

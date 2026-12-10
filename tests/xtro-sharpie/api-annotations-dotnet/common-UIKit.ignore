@@ -17,9 +17,6 @@
 ## https://bugzilla.xamarin.com/show_bug.cgi?id=43788
 !missing-selector! +UIView::layerClass not bound
 
-## internal (xamarin) type
-!unknown-type! UIControlEventProxy bound
-
 ## typedef is used (no value) in UITextInput.h: typedef NSInteger UITextDirection
 !unknown-native-enum! UITextDirection bound
 
@@ -67,57 +64,16 @@
 
 ## UIAccessibility
 ## We can't expose them as categories of NSObject so we have custom types instead
-!missing-selector! NSObject::accessibilityActivationPoint not bound
-!missing-selector! NSObject::accessibilityAttributedHint not bound
-!missing-selector! NSObject::accessibilityAttributedLabel not bound
-!missing-selector! NSObject::accessibilityAttributedValue not bound
 !missing-selector! NSObject::accessibilityContainerType not bound
-!missing-selector! NSObject::accessibilityCustomActions not bound
-!missing-selector! NSObject::accessibilityElementsHidden not bound
-!missing-selector! NSObject::accessibilityExpandedStatus not bound
-!missing-selector! NSObject::accessibilityExpandedStatusBlock not bound
-!missing-selector! NSObject::accessibilityFrame not bound
-!missing-selector! NSObject::accessibilityHint not bound
-!missing-selector! NSObject::accessibilityLabel not bound
-!missing-selector! NSObject::accessibilityLanguage not bound
-!missing-selector! NSObject::accessibilityNavigationStyle not bound
-!missing-selector! NSObject::accessibilityPath not bound
-!missing-selector! NSObject::accessibilityScroll: not bound
-!missing-selector! NSObject::accessibilityTraits not bound
-!missing-selector! NSObject::accessibilityValue not bound
-!missing-selector! NSObject::accessibilityViewIsModal not bound
-!missing-selector! NSObject::accessibilityActivate not bound
+!missing-selector! UIView::accessibilityExpandedStatusBlock not bound
+!missing-selector! UIResponder::accessibilityActivate not bound
 !missing-selector! NSObject::accessibilityAssistiveTechnologyFocusedIdentifiers not bound
-!missing-selector! NSObject::accessibilityDecrement not bound
 !missing-selector! NSObject::accessibilityElementCount not bound
 !missing-selector! NSObject::accessibilityElementDidBecomeFocused not bound
 !missing-selector! NSObject::accessibilityElementDidLoseFocus not bound
 !missing-selector! NSObject::accessibilityElementIsFocused not bound
-!missing-selector! NSObject::accessibilityIncrement not bound
-!missing-selector! NSObject::accessibilityPerformEscape not bound
-!missing-selector! NSObject::accessibilityPerformMagicTap not bound
-!missing-selector! NSObject::isAccessibilityElement not bound
-!missing-selector! NSObject::setAccessibilityActivationPoint: not bound
-!missing-selector! NSObject::setAccessibilityAttributedHint: not bound
-!missing-selector! NSObject::setAccessibilityAttributedLabel: not bound
-!missing-selector! NSObject::setAccessibilityAttributedValue: not bound
 !missing-selector! NSObject::setAccessibilityContainerType: not bound
-!missing-selector! NSObject::setAccessibilityCustomActions: not bound
-!missing-selector! NSObject::setAccessibilityElementsHidden: not bound
-!missing-selector! NSObject::setAccessibilityExpandedStatus: not bound
-!missing-selector! NSObject::setAccessibilityExpandedStatusBlock: not bound
-!missing-selector! NSObject::setAccessibilityFrame: not bound
-!missing-selector! NSObject::setAccessibilityHint: not bound
-!missing-selector! NSObject::setAccessibilityLabel: not bound
-!missing-selector! NSObject::setAccessibilityLanguage: not bound
-!missing-selector! NSObject::setAccessibilityNavigationStyle: not bound
-!missing-selector! NSObject::setAccessibilityPath: not bound
-!missing-selector! NSObject::setAccessibilityTraits: not bound
-!missing-selector! NSObject::setAccessibilityValue: not bound
-!missing-selector! NSObject::setAccessibilityViewIsModal: not bound
-!missing-selector! NSObject::setIsAccessibilityElement: not bound
-!missing-selector! NSObject::setShouldGroupAccessibilityChildren: not bound
-!missing-selector! NSObject::shouldGroupAccessibilityChildren not bound
+!missing-selector! UIView::setAccessibilityExpandedStatusBlock: not bound
 
 ## there's no UI_APPEARANCE_SELECTOR in headers - but they can (unofficially) work, YYMV
 !extra-ui-appearance-support! UIKit.UIColor UIKit.UIBarButtonItem::get_TintColor() should NOT be decorated with [Appearance]

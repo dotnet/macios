@@ -78,13 +78,13 @@ namespace MediaPlayer {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 	[Native]
 	public enum MPMovieControlStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No playback controls are shown.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Shows playback controls for a movie in an embedded view.</summary>
 		Embedded,
-		/// <summary>To be added.</summary>
+		/// <summary>Shows playback controls for a movie played in full screen.</summary>
 		Fullscreen,
-		/// <summary>To be added.</summary>
+		/// <summary>The default style, which is the same as <see cref="Embedded" />.</summary>
 		Default = Embedded,
 	}
 

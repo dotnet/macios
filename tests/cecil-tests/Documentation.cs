@@ -134,9 +134,10 @@ namespace Cecil.Tests {
 											.Where (v => v.PubliclyVisible == true && v.DocsRequired)
 											.Select (v => v.DocId)
 #if !XAMCORE_5_0
-											// Security.SecKeychain is the only type whose name differs from another type (Security.SecKeyChain) only by case.
-											// Documentation is published as one file per type on a case-insensitive file system, so the two clash.
-											// SecKeychain is therefore only documented once it's renamed to SecKeychain2 in XAMCORE_5_0.
+											// Security.SecKeychain is unique: it's the only class present in two different namespaces
+											// (Security.SecKeychain and Security.SecKeyChain differ only by case). Their documentation
+											// files clash on case-insensitive file systems, so SecKeychain is only documented once it's
+											// renamed to SecKeychain2 in XAMCORE_5_0, and needs this special case until then.
 											.Where (v => !Regex.IsMatch (v, @"^[A-Z]:Security\.SecKeychain(\.|$)"))
 #endif
 											.OrderBy (v => v)

@@ -373,7 +373,7 @@ namespace MediaPlayer {
 		Off,
 		/// <summary>The current item is repeated.</summary>
 		One,
-		/// <summary>All the items in the queue are repeated.</summary>
+		/// <summary>The current container or playlist is repeated.</summary>
 		All,
 	}
 

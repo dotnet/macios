@@ -177,9 +177,9 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNPhysicsFieldScope : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The field affects objects inside its extent.</summary>
 		InsideExtent,
-		/// <summary>To be added.</summary>
+		/// <summary>The field affects objects outside its extent.</summary>
 		OutsideExtent,
 	}
 

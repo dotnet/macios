@@ -20,14 +20,15 @@ namespace AppKit {
 		Responsive,
 	}
 
+	/// <summary>Specifies the kind of correction indicator to show.</summary>
 	[NoMacCatalyst]
 	[Native]
 	public enum NSCorrectionIndicatorType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The indicator shows a proposed correction.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The indicator offers to revert to the original text after a correction was made.</summary>
 		Reversion,
-		/// <summary>To be added.</summary>
+		/// <summary>The indicator shows multiple alternatives the user can choose from.</summary>
 		Guesses,
 	}
 

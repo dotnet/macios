@@ -47046,7 +47046,6 @@ T:AppKit.NSControlText
 T:AppKit.NSControlTextError
 T:AppKit.NSControlTextFilter
 T:AppKit.NSControlTextValidation
-T:AppKit.NSCorrectionIndicatorType
 T:AppKit.NSCorrectionResponse
 T:AppKit.NSCursor
 T:AppKit.NSCustomImageRep

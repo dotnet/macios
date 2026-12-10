@@ -94,7 +94,7 @@ namespace Network {
 			// get and call, this is internal and we are trying to do all the magic in the call
 			var del = BlockLiteral.GetTarget<Func<NWFramer, NWFramerStartResult>> (block);
 			if (del is not null) {
-				var nwFramer = new NWFramer (framer, owns: true);
+				var nwFramer = new NWFramer (framer, owns: false);
 				return del (nwFramer);
 			}
 			return NWFramerStartResult.Unknown;

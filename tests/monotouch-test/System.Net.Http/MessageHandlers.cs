@@ -30,6 +30,8 @@ namespace MonoTests.System.Net.Http {
 	public class MessageHandlerTest {
 		const string AllowSameOriginRedirectCredentialsSwitch = "Foundation.NSUrlSessionHandler.AllowSameOriginRedirectCredentials";
 		const string UseSharedCredentialStorageSwitch = "Foundation.NSUrlSessionHandler.UseSharedCredentialStorage";
+		static readonly object RedirectAppContextSwitchesLock = new object ();
+		static int redirectAppContextSwitchTestsBlocked;
 
 		public MessageHandlerTest ()
 		{
@@ -299,9 +301,10 @@ namespace MonoTests.System.Net.Http {
 
 			// Use a TcpListener instead of an HttpListener, because adding a prefix to an HttpListener does a DNS lookup
 			// of the machine's host name (System.Net.ServiceNameStore.BuildServiceNames), which takes 5 seconds on the CI bots.
-			var serverCancellationTokenSource = new CancellationTokenSource ();
+			using var serverCancellationTokenSource = new CancellationTokenSource ();
 			var serverCancellationToken = serverCancellationTokenSource.Token;
 			var listener = new TcpListener (IPAddress.Loopback, 0);
+			var listenerLock = new object ();
 			listener.Start ();
 			var port = ((IPEndPoint) listener.LocalEndpoint).Port;
 
@@ -309,15 +312,25 @@ namespace MonoTests.System.Net.Http {
 			var config = NSUrlSessionConfiguration.DefaultSessionConfiguration;
 			config.TimeoutIntervalForResource = 3;
 
-			Task.Run (async () => {
+			var serverReady = new TaskCompletionSource<bool> (TaskCreationOptions.RunContinuationsAsynchronously);
+			var serverTask = Task.Run (async () => {
+				serverReady.SetResult (true);
 				try {
 					while (true) {
-						using var client = await listener.AcceptTcpClientAsync (serverCancellationToken);
+						ValueTask<TcpClient> acceptTask;
+						lock (listenerLock)
+							acceptTask = listener.AcceptTcpClientAsync (serverCancellationToken);
+						using var client = await acceptTask;
 						using var stream = client.GetStream ();
 						using (var reader = new StreamReader (stream, Encoding.ASCII, false, 1024, leaveOpen: true)) {
-							while (!string.IsNullOrEmpty (await reader.ReadLineAsync (serverCancellationToken))) {
-								// Skip the request line and headers.
+							var requestLine = await reader.ReadLineAsync (serverCancellationToken);
+							if (string.IsNullOrEmpty (requestLine))
+								continue;
+							string? line;
+							while ((line = await reader.ReadLineAsync (serverCancellationToken)) is not null && line.Length > 0) {
 							}
+							if (line is null)
+								continue;
 						}
 
 						var headers = $"HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nContent-Length: {expectedHttpResponseContentLength}\r\nConnection: close\r\n\r\n";
@@ -332,6 +345,8 @@ namespace MonoTests.System.Net.Http {
 					}
 				} catch (Exception e) when (e is OperationCanceledException || e is IOException || e is SocketException || e is ObjectDisposedException) {
 					// The test is done, or the client closed the connection.
+				} catch (InvalidOperationException) when (serverCancellationToken.IsCancellationRequested) {
+					// The listener was stopped before the worker started.
 				}
 			});
 
@@ -343,12 +358,13 @@ namespace MonoTests.System.Net.Http {
 			try {
 				done = TestRuntime.TryRunAsync (TimeSpan.FromSeconds (30), async () => {
 					HttpClient client = new HttpClient (new NSUrlSessionHandler (config));
+					await serverReady.Task;
+
+					var responseMessage = await client.GetAsync (
+													$"http://127.0.0.1:{port}/",
+													HttpCompletionOption.ResponseHeadersRead);
 
 					try {
-						var responseMessage = await client.GetAsync (
-														$"http://127.0.0.1:{port}/",
-														HttpCompletionOption.ResponseHeadersRead);
-
 						using (var contentStream = await responseMessage.Content.ReadAsStreamAsync ())
 						using (var outputStream = new global::System.IO.MemoryStream ()) {
 							await contentStream.CopyToAsync (outputStream);
@@ -363,7 +379,9 @@ namespace MonoTests.System.Net.Http {
 				}, out ex);
 			} finally {
 				serverCancellationTokenSource.Cancel ();
-				listener.Stop ();
+				lock (listenerLock)
+					listener.Stop ();
+				Assert.That (serverTask.Wait (TimeSpan.FromSeconds (5)), Is.True, "Server did not stop.");
 			}
 
 			if (!done) {
@@ -421,8 +439,8 @@ namespace MonoTests.System.Net.Http {
 		[TestCase (false, false, HttpStatusCode.Unauthorized, false, TestName = "NSUrlSessionHandlerNetworkCredentialNotSentToCrossOriginRedirectTarget")]
 		public void NSUrlSessionHandlerCredentialsCrossOriginRedirectTarget (bool useCredentialCache, bool cacheRedirectTarget, HttpStatusCode expectedStatusCode, bool expectAuthorizationHeader)
 		{
-			var (statusCode, targetRequestCount, targetAuthorizationHeaderCount) = RunRedirectTestOnBackgroundThread (log => {
-				using var server = new RedirectBasicAuthServer (log, crossOrigin: true);
+			var (statusCode, targetRequestCount, targetAuthorizationHeaderCount) = RunRedirectTestOnBackgroundThread ((log, cancellationToken) => {
+				using var server = new RedirectBasicAuthServer (log, crossOrigin: true, cancellationToken: cancellationToken);
 				using var handler = new NSUrlSessionHandler ();
 				var username = "origin-user";
 				var password = "origin-password";
@@ -437,7 +455,7 @@ namespace MonoTests.System.Net.Http {
 				}
 
 				using var client = new HttpClient (handler);
-				using var response = GetResponseWithTimeout (log, client, new Uri (server.OriginUri, "start"));
+				using var response = GetResponseWithTimeout (log, client, new Uri (server.OriginUri, "start"), cancellationToken);
 				return (response.StatusCode, server.TargetRequestCount, server.TargetAuthorizationHeaders.Length);
 			});
 
@@ -450,26 +468,30 @@ namespace MonoTests.System.Net.Http {
 		[TestCase (true, HttpStatusCode.OK, TestName = "NSUrlSessionHandlerNetworkCredentialSentAfterSameOriginRedirectWithAppContextSwitch")]
 		public void NSUrlSessionHandlerNetworkCredentialSameOriginRedirectCredentials (bool allowSameOriginRedirectCredentials, HttpStatusCode expectedStatusCode)
 		{
-			AppContext.TryGetSwitch (AllowSameOriginRedirectCredentialsSwitch, out var originalValue);
-			try {
-				AppContext.SetSwitch (AllowSameOriginRedirectCredentialsSwitch, allowSameOriginRedirectCredentials);
+			lock (RedirectAppContextSwitchesLock) {
+				if (Volatile.Read (ref redirectAppContextSwitchTestsBlocked) != 0)
+					Assert.Inconclusive ("A previous redirect test timed out without stopping its background worker.");
+				AppContext.TryGetSwitch (AllowSameOriginRedirectCredentialsSwitch, out var originalValue);
+				try {
+					AppContext.SetSwitch (AllowSameOriginRedirectCredentialsSwitch, allowSameOriginRedirectCredentials);
 
-				var (statusCode, targetRequestCount, targetAuthorizationHeaderCount) = RunRedirectTestOnBackgroundThread (log => {
-					using var server = new RedirectBasicAuthServer (log, crossOrigin: false);
-					using var handler = new NSUrlSessionHandler {
-						Credentials = new NetworkCredential ("origin-user", "origin-password"),
-					};
+					var (statusCode, targetRequestCount, targetAuthorizationHeaderCount) = RunRedirectTestOnBackgroundThread ((log, cancellationToken) => {
+						using var server = new RedirectBasicAuthServer (log, crossOrigin: false, cancellationToken: cancellationToken);
+						using var handler = new NSUrlSessionHandler {
+							Credentials = new NetworkCredential ("origin-user", "origin-password"),
+						};
 
-					using var client = new HttpClient (handler);
-					using var response = GetResponseWithTimeout (log, client, new Uri (server.OriginUri, "start"));
-					return (response.StatusCode, server.TargetRequestCount, server.TargetAuthorizationHeaders.Length);
-				});
+						using var client = new HttpClient (handler);
+						using var response = GetResponseWithTimeout (log, client, new Uri (server.OriginUri, "start"), cancellationToken);
+						return (response.StatusCode, server.TargetRequestCount, server.TargetAuthorizationHeaders.Length);
+					});
 
-				Assert.That (statusCode, Is.EqualTo (expectedStatusCode), "StatusCode");
-				Assert.That (targetRequestCount, Is.GreaterThanOrEqualTo (1), "Target request count");
-				Assert.That (targetAuthorizationHeaderCount > 0, Is.EqualTo (allowSameOriginRedirectCredentials), "Authorization header presence.");
-			} finally {
-				AppContext.SetSwitch (AllowSameOriginRedirectCredentialsSwitch, originalValue);
+					Assert.That (statusCode, Is.EqualTo (expectedStatusCode), "StatusCode");
+					Assert.That (targetRequestCount, Is.GreaterThanOrEqualTo (1), "Target request count");
+					Assert.That (targetAuthorizationHeaderCount > 0, Is.EqualTo (allowSameOriginRedirectCredentials), "Authorization header presence.");
+				} finally {
+					AppContext.SetSwitch (AllowSameOriginRedirectCredentialsSwitch, originalValue);
+				}
 			}
 		}
 
@@ -477,46 +499,50 @@ namespace MonoTests.System.Net.Http {
 		[TestCase (true, HttpStatusCode.OK, true, TestName = "NSUrlSessionHandlerNetworkCredentialSentToCrossOriginRedirectWithSharedCredentialStorage")]
 		public void NSUrlSessionHandlerUseSharedCredentialStorage (bool useSharedCredentialStorage, HttpStatusCode expectedStatusCode, bool expectSecondRequestAuthorizationHeader)
 		{
-			AppContext.TryGetSwitch (UseSharedCredentialStorageSwitch, out var originalValue);
-			try {
-				AppContext.SetSwitch (UseSharedCredentialStorageSwitch, useSharedCredentialStorage);
+			lock (RedirectAppContextSwitchesLock) {
+				if (Volatile.Read (ref redirectAppContextSwitchTestsBlocked) != 0)
+					Assert.Inconclusive ("A previous redirect test timed out without stopping its background worker.");
+				AppContext.TryGetSwitch (UseSharedCredentialStorageSwitch, out var originalValue);
+				try {
+					AppContext.SetSwitch (UseSharedCredentialStorageSwitch, useSharedCredentialStorage);
 
-				var (statusCode, authHeadersFromSecondRequest) = RunRedirectTestOnBackgroundThread (log => {
-					using var server = new RedirectBasicAuthServer (log, crossOrigin: true);
+					var (statusCode, authHeadersFromSecondRequest) = RunRedirectTestOnBackgroundThread ((log, cancellationToken) => {
+						using var server = new RedirectBasicAuthServer (log, crossOrigin: true, cancellationToken: cancellationToken);
 
-					// First, prime the shared credential storage by making a successful auth request
-					// using a CredentialCache with the target URI. When shared storage is enabled,
-					// NSUrlSession stores the credential with ForSession persistence in SharedCredentialStorage,
-					// making it available to subsequent handlers targeting the same host:port.
-					var cache = new CredentialCache ();
-					cache.Add (new Uri (server.TargetUri, "protected"), "basic", new NetworkCredential ("origin-user", "origin-password"));
+						// First, prime the shared credential storage by making a successful auth request
+						// using a CredentialCache with the target URI. When shared storage is enabled,
+						// NSUrlSession stores the credential with ForSession persistence in SharedCredentialStorage,
+						// making it available to subsequent handlers targeting the same host:port.
+						var cache = new CredentialCache ();
+						cache.Add (new Uri (server.TargetUri, "protected"), "basic", new NetworkCredential ("origin-user", "origin-password"));
 
-					using (var primingHandler = new NSUrlSessionHandler { Credentials = cache }) {
-						using var primingClient = new HttpClient (primingHandler);
-						using var primingResponse = GetResponseWithTimeout (log, primingClient, new Uri (server.OriginUri, "start"));
-					}
+						using (var primingHandler = new NSUrlSessionHandler { Credentials = cache }) {
+							using var primingClient = new HttpClient (primingHandler);
+							using var primingResponse = GetResponseWithTimeout (log, primingClient, new Uri (server.OriginUri, "start"), cancellationToken);
+						}
 
-					// Record how many auth headers the server received from the priming request
-					var authHeadersAfterPriming = server.TargetAuthorizationHeaders.Length;
+						// Record how many auth headers the server received from the priming request
+						var authHeadersAfterPriming = server.TargetAuthorizationHeaders.Length;
 
-					// Now make a second request with a NetworkCredential (not CredentialCache) to the same server.
-					// With shared storage enabled, NSUrlSession finds cached credentials in SharedCredentialStorage
-					// and pre-emptively authenticates the redirect target without calling DidReceiveChallenge.
-					// With shared storage disabled (default), no stored credentials exist, and the
-					// DidReceiveChallenge delegate blocks the NetworkCredential after the cross-origin redirect.
-					using var handler = new NSUrlSessionHandler {
-						Credentials = new NetworkCredential ("origin-user", "origin-password"),
-					};
+						// Now make a second request with a NetworkCredential (not CredentialCache) to the same server.
+						// With shared storage enabled, NSUrlSession finds cached credentials in SharedCredentialStorage
+						// and pre-emptively authenticates the redirect target without calling DidReceiveChallenge.
+						// With shared storage disabled (default), no stored credentials exist, and the
+						// DidReceiveChallenge delegate blocks the NetworkCredential after the cross-origin redirect.
+						using var handler = new NSUrlSessionHandler {
+							Credentials = new NetworkCredential ("origin-user", "origin-password"),
+						};
 
-					using var client = new HttpClient (handler);
-					using var response = GetResponseWithTimeout (log, client, new Uri (server.OriginUri, "start"));
-					return (response.StatusCode, server.TargetAuthorizationHeaders.Length - authHeadersAfterPriming);
-				});
+						using var client = new HttpClient (handler);
+						using var response = GetResponseWithTimeout (log, client, new Uri (server.OriginUri, "start"), cancellationToken);
+						return (response.StatusCode, server.TargetAuthorizationHeaders.Length - authHeadersAfterPriming);
+					});
 
-				Assert.That (statusCode, Is.EqualTo (expectedStatusCode), "StatusCode");
-				Assert.That (authHeadersFromSecondRequest > 0, Is.EqualTo (expectSecondRequestAuthorizationHeader), "Authorization header on second request.");
-			} finally {
-				AppContext.SetSwitch (UseSharedCredentialStorageSwitch, originalValue);
+					Assert.That (statusCode, Is.EqualTo (expectedStatusCode), "StatusCode");
+					Assert.That (authHeadersFromSecondRequest > 0, Is.EqualTo (expectSecondRequestAuthorizationHeader), "Authorization header on second request.");
+				} finally {
+					AppContext.SetSwitch (UseSharedCredentialStorageSwitch, originalValue);
+				}
 			}
 		}
 
@@ -860,31 +886,139 @@ namespace MonoTests.System.Net.Http {
 		// Run the networking part of a test on a background thread, and wait for it with a timeout.
 		// Nothing here needs the main thread, and this way a hang anywhere (listener startup, the request, or disposal)
 		// fails the test instead of blocking the main thread (and thus the entire test run) indefinitely.
-		static T RunRedirectTestOnBackgroundThread<T> (Func<StringBuilder, T> func)
+		static T RunRedirectTestOnBackgroundThread<T> (Func<StringBuilder, CancellationToken, T> func, TimeSpan? testTimeout = null, TimeSpan? cleanupTimeout = null)
 		{
 			var log = new StringBuilder ();
+			var cancellationTokenSource = new CancellationTokenSource ();
+			var cancellationToken = cancellationTokenSource.Token;
+			var disposeTokenSource = true;
+			var timeout = testTimeout ?? RedirectTestTimeout;
 
-			var task = Task.Factory.StartNew (() => func (log), CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
-			using var waitHandle = ((IAsyncResult) task).AsyncWaitHandle;
-			if (!waitHandle.WaitOne (RedirectTestTimeout)) {
-				string progress;
-				lock (log)
-					progress = log.ToString ();
-				Assert.Fail ($"The test did not complete within {RedirectTestTimeout.TotalSeconds} seconds. Progress:\n{progress}");
+			try {
+				var task = Task.Factory.StartNew (() => func (log, cancellationToken), CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+				using var waitHandle = ((IAsyncResult) task).AsyncWaitHandle;
+				if (!waitHandle.WaitOne (timeout)) {
+					// Cancellation callbacks can also block, so keep them off the test thread.
+					var cancellationTask = Task.Run (() => cancellationTokenSource.Cancel ());
+					var cleanupTask = Task.WhenAll (task, cancellationTask);
+					_ = cleanupTask.ContinueWith (completed => {
+						if (completed.IsFaulted)
+							Console.WriteLine ($"Redirect test cleanup failed: {completed.Exception}");
+						cancellationTokenSource.Dispose ();
+					}, CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
+					disposeTokenSource = false;
+					using var cleanupWaitHandle = ((IAsyncResult) cleanupTask).AsyncWaitHandle;
+					var stopped = cleanupWaitHandle.WaitOne (cleanupTimeout ?? TimeSpan.FromSeconds (5));
+					if (!stopped)
+						Interlocked.Exchange (ref redirectAppContextSwitchTestsBlocked, 1);
+					string progress;
+					lock (log)
+						progress = log.ToString ();
+					Assert.Fail ($"The test did not complete within {timeout.TotalSeconds} seconds. Cleanup {(stopped ? "completed" : "did not complete")}. Progress:\n{progress}");
+				}
+				return task.GetAwaiter ().GetResult ();
+			} finally {
+				if (disposeTokenSource)
+					cancellationTokenSource.Dispose ();
 			}
-			return task.GetAwaiter ().GetResult ();
 		}
 
-		static HttpResponseMessage GetResponseWithTimeout (StringBuilder log, HttpClient client, Uri uri)
+		static bool IsCancellationTokenSourceDisposed (CancellationToken token)
+		{
+			try {
+				_ = token.WaitHandle;
+				return false;
+			} catch (ObjectDisposedException) {
+				return true;
+			}
+		}
+
+		[TestCase (false, false, TestName = "RedirectTimeoutCleanupCompletes")]
+		[TestCase (true, false, TestName = "RedirectTimeoutCleanupWaitsForWorker")]
+		[TestCase (false, true, TestName = "RedirectTimeoutCleanupWaitsForCallback")]
+		[NonParallelizable]
+		public void RedirectTimeoutCleanup (bool blockWorker, bool blockCallback)
+		{
+			lock (RedirectAppContextSwitchesLock) {
+				if (Volatile.Read (ref redirectAppContextSwitchTestsBlocked) != 0)
+					Assert.Inconclusive ("A previous redirect test timed out without stopping its background worker.");
+
+				var tokenReady = new TaskCompletionSource<CancellationToken> (TaskCreationOptions.RunContinuationsAsynchronously);
+				var callbackStarted = new TaskCompletionSource<bool> (TaskCreationOptions.RunContinuationsAsynchronously);
+				var callbackCompleted = new TaskCompletionSource<bool> (TaskCreationOptions.RunContinuationsAsynchronously);
+				var workerCompleted = new TaskCompletionSource<bool> (TaskCreationOptions.RunContinuationsAsynchronously);
+				var release = new TaskCompletionSource<bool> (TaskCreationOptions.RunContinuationsAsynchronously);
+
+				Task<int> run;
+				// Keep the expected Assert.Fail from recording a failure against this test.
+				using (ExecutionContext.SuppressFlow ()) {
+					run = Task.Factory.StartNew (() => RunRedirectTestOnBackgroundThread ((log, token) => {
+						token.Register (() => {
+							callbackStarted.TrySetResult (true);
+							try {
+								if (blockCallback)
+									release.Task.GetAwaiter ().GetResult ();
+							} finally {
+								callbackCompleted.TrySetResult (true);
+							}
+						});
+						tokenReady.TrySetResult (token);
+						try {
+							token.WaitHandle.WaitOne ();
+							if (blockWorker)
+								release.Task.GetAwaiter ().GetResult ();
+							return 0;
+						} finally {
+							workerCompleted.TrySetResult (true);
+						}
+					}, TimeSpan.FromSeconds (2), TimeSpan.FromMilliseconds (300)), CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+				}
+
+				using var finished = ((IAsyncResult) run).AsyncWaitHandle;
+				try {
+					Assert.That (tokenReady.Task.Wait (TimeSpan.FromSeconds (5)), Is.True, "Worker started");
+					Assert.That (callbackStarted.Task.Wait (TimeSpan.FromSeconds (5)), Is.True, "Cancellation started");
+					if (blockCallback)
+						Assert.That (workerCompleted.Task.Wait (TimeSpan.FromSeconds (5)), Is.True, "Worker completed");
+					if (blockWorker)
+						Assert.That (callbackCompleted.Task.Wait (TimeSpan.FromSeconds (5)), Is.True, "Callback completed");
+					Assert.That (finished.WaitOne (TimeSpan.FromSeconds (4)), Is.True, "Helper returned within the cleanup bound");
+
+					var failure = Assert.Throws<AssertionException> (() => run.GetAwaiter ().GetResult ());
+					var blocked = blockWorker || blockCallback;
+					Assert.That (failure?.Message, Does.Contain (blocked ? "Cleanup did not complete" : "Cleanup completed"), "Timeout message");
+					Assert.That (Volatile.Read (ref redirectAppContextSwitchTestsBlocked), Is.EqualTo (blocked ? 1 : 0), "Switch tests blocked");
+					var token = tokenReady.Task.Result;
+					if (blocked)
+						Assert.That (IsCancellationTokenSourceDisposed (token), Is.False, "Token source remains alive");
+
+					release.TrySetResult (true);
+					Assert.That (workerCompleted.Task.Wait (TimeSpan.FromSeconds (5)), Is.True, "Worker stopped");
+					Assert.That (callbackCompleted.Task.Wait (TimeSpan.FromSeconds (5)), Is.True, "Callback stopped");
+					Assert.That (SpinWait.SpinUntil (() => IsCancellationTokenSourceDisposed (token), TimeSpan.FromSeconds (5)), Is.True, "Token source disposed");
+				} finally {
+					release.TrySetResult (true);
+					var stopped = finished.WaitOne (TimeSpan.FromSeconds (5))
+						&& workerCompleted.Task.Wait (TimeSpan.FromSeconds (5))
+						&& callbackCompleted.Task.Wait (TimeSpan.FromSeconds (5))
+						&& tokenReady.Task.IsCompletedSuccessfully
+						&& SpinWait.SpinUntil (() => IsCancellationTokenSourceDisposed (tokenReady.Task.Result), TimeSpan.FromSeconds (5));
+					Interlocked.Exchange (ref redirectAppContextSwitchTestsBlocked, stopped ? 0 : 1);
+				}
+			}
+		}
+
+		static HttpResponseMessage GetResponseWithTimeout (StringBuilder log, HttpClient client, Uri uri, CancellationToken cancellationToken)
 		{
 			var stopwatch = Stopwatch.StartNew ();
-			using var cts = new CancellationTokenSource (RedirectRequestTimeout);
+			using var timeoutCts = new CancellationTokenSource (RedirectRequestTimeout);
+			using var cts = CancellationTokenSource.CreateLinkedTokenSource (cancellationToken, timeoutCts.Token);
 			LogRedirectTest (log, $"RedirectBasicAuthServer starting HttpClient.GetAsync for {uri}.");
 			try {
 				var response = client.GetAsync (uri, cts.Token).GetAwaiter ().GetResult ();
 				LogRedirectTest (log, $"RedirectBasicAuthServer completed HttpClient.GetAsync for {uri} with status {(int) response.StatusCode} after {stopwatch.ElapsedMilliseconds} ms.");
 				return response;
-			} catch (OperationCanceledException e) when (cts.IsCancellationRequested) {
+			} catch (OperationCanceledException e) when (timeoutCts.IsCancellationRequested && !cancellationToken.IsCancellationRequested) {
 				throw new TimeoutException ($"Request to {uri} timed out after {stopwatch.ElapsedMilliseconds} ms.", e);
 			}
 		}
@@ -898,10 +1032,12 @@ namespace MonoTests.System.Net.Http {
 			readonly TcpListener? targetListener;
 			readonly Task originTask;
 			readonly Task? targetTask;
+			readonly HashSet<TcpClient> clients = new HashSet<TcpClient> ();
 			readonly object targetAuthorizationHeadersLock = new object ();
 			readonly List<string> targetAuthorizationHeaders = new List<string> ();
 			readonly string expectedBasicAuth;
 			int targetRequestCount;
+			bool disposed;
 
 			public Uri OriginUri { get; }
 			public Uri TargetUri { get; }
@@ -914,7 +1050,7 @@ namespace MonoTests.System.Net.Http {
 				}
 			}
 
-			public RedirectBasicAuthServer (StringBuilder log, bool crossOrigin, string username = "origin-user", string password = "origin-password")
+			public RedirectBasicAuthServer (StringBuilder log, bool crossOrigin, string username = "origin-user", string password = "origin-password", CancellationToken cancellationToken = default)
 			{
 				this.log = log;
 				this.crossOrigin = crossOrigin;
@@ -932,6 +1068,7 @@ namespace MonoTests.System.Net.Http {
 				originTask = AcceptLoopAsync (originListener, isTarget: false);
 				if (targetListener is not null)
 					targetTask = AcceptLoopAsync (targetListener, isTarget: true);
+				_ = cancellationToken.Register (Stop);
 			}
 
 			TcpListener StartListener (out Uri uri)
@@ -948,13 +1085,26 @@ namespace MonoTests.System.Net.Http {
 				while (true) {
 					TcpClient client;
 					try {
-						client = await listener.AcceptTcpClientAsync ().ConfigureAwait (false);
+						Task<TcpClient> acceptTask;
+						lock (clients) {
+							if (disposed)
+								return;
+							acceptTask = listener.AcceptTcpClientAsync ();
+						}
+						client = await acceptTask.ConfigureAwait (false);
 					} catch (SocketException) {
 						return;
 					} catch (ObjectDisposedException) {
 						return;
 					} catch (InvalidOperationException) {
 						return;
+					}
+					lock (clients) {
+						if (disposed) {
+							client.Dispose ();
+							return;
+						}
+						clients.Add (client);
 					}
 					_ = Task.Run (() => HandleClient (client, isTarget));
 				}
@@ -964,21 +1114,34 @@ namespace MonoTests.System.Net.Http {
 			{
 				try {
 					using (client) {
-						client.ReceiveTimeout = (int) RedirectRequestTimeout.TotalMilliseconds;
-						client.SendTimeout = (int) RedirectRequestTimeout.TotalMilliseconds;
-						using var stream = client.GetStream ();
-						using var reader = new StreamReader (stream, Encoding.ASCII, false, 1024, leaveOpen: true);
+						NetworkStream clientStream;
+						StreamReader clientReader;
+						lock (clients) {
+							if (disposed)
+								return;
+							client.ReceiveTimeout = (int) RedirectRequestTimeout.TotalMilliseconds;
+							client.SendTimeout = (int) RedirectRequestTimeout.TotalMilliseconds;
+							clientStream = client.GetStream ();
+							clientReader = new StreamReader (clientStream, Encoding.ASCII, false, 1024, leaveOpen: true);
+						}
+						using var stream = clientStream;
+						using var reader = clientReader;
 
 						// Request line: "GET /path HTTP/1.1"
 						var requestLine = reader.ReadLine ();
-						if (requestLine is null)
+						if (string.IsNullOrEmpty (requestLine))
 							return;
 						var requestLineParts = requestLine.Split (' ');
 						var path = requestLineParts.Length > 1 ? requestLineParts [1] : "";
 
 						string? authorization = null;
 						string? line;
-						while (!string.IsNullOrEmpty (line = reader.ReadLine ())) {
+						while (true) {
+							line = reader.ReadLine ();
+							if (line is null)
+								return;
+							if (line.Length == 0)
+								break;
 							var colon = line.IndexOf (':');
 							if (colon > 0 && string.Equals (line.Substring (0, colon).Trim (), "Authorization", StringComparison.OrdinalIgnoreCase))
 								authorization = line.Substring (colon + 1).Trim ();
@@ -994,6 +1157,9 @@ namespace MonoTests.System.Net.Http {
 					}
 				} catch (Exception e) when (e is IOException || e is SocketException || e is ObjectDisposedException) {
 					LogRedirectTest (log, $"RedirectBasicAuthServer failed to handle a request: {e.Message}");
+				} finally {
+					lock (clients)
+						clients.Remove (client);
 				}
 			}
 
@@ -1011,20 +1177,29 @@ namespace MonoTests.System.Net.Http {
 				return "HTTP/1.1 401 Unauthorized\r\nWWW-Authenticate: Basic realm=\"redirect-target\"\r\n";
 			}
 
+			void Stop ()
+			{
+				lock (clients) {
+					if (disposed)
+						return;
+					disposed = true;
+					originListener.Stop ();
+					targetListener?.Stop ();
+					foreach (var client in clients)
+						client.Dispose ();
+					clients.Clear ();
+				}
+			}
+
 			public void Dispose ()
 			{
 				LogRedirectTest (log, $"RedirectBasicAuthServer stopping origin {OriginUri} and target {TargetUri}.");
-				originListener.Stop ();
-				targetListener?.Stop ();
-
-				try {
-					if (targetTask is null)
-						Task.WaitAll (new [] { originTask }, TimeSpan.FromSeconds (1));
-					else
-						Task.WaitAll (new [] { originTask, targetTask }, TimeSpan.FromSeconds (1));
-				} catch {
-					// Stopping the listeners wakes the accept loops.
-				}
+				Stop ();
+				var stopped = targetTask is null
+					? Task.WaitAll (new [] { originTask }, TimeSpan.FromSeconds (1))
+					: Task.WaitAll (new [] { originTask, targetTask }, TimeSpan.FromSeconds (1));
+				if (!stopped)
+					throw new TimeoutException ("RedirectBasicAuthServer did not stop.");
 				LogRedirectTest (log, $"RedirectBasicAuthServer stopped origin {OriginUri} and target {TargetUri}.");
 			}
 		}

@@ -525,10 +525,13 @@ namespace VideoToolbox {
 		NSDictionary ConsistentQuality { get; }
 	}
 
+	/// <summary>Enumerates how the alpha channel is stored in video.</summary>
 	[MacCatalyst (13, 1)]
 	enum VTAlphaChannelMode {
+		/// <summary>The color values aren't premultiplied by the alpha value.</summary>
 		[Field ("kVTAlphaChannelMode_StraightAlpha")]
 		StraightAlpha,
+		/// <summary>The color values are premultiplied by the alpha value.</summary>
 		[DefaultEnumValue]
 		[Field ("kVTAlphaChannelMode_PremultipliedAlpha")]
 		PremultipliedAlpha,
@@ -959,32 +962,42 @@ namespace VideoToolbox {
 		CMFormatDescriptionLogTransferFunction LogTransferFunction { get; set; }
 	}
 
+	/// <summary>Enumerates the lens algorithms used in camera calibration data.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum VTCameraCalibrationLensAlgorithmKind {
+		/// <summary>A parametric lens model.</summary>
 		[Field ("kVTCameraCalibrationLensAlgorithmKind_ParametricLens")]
 		ParametricLens,
 	}
 
+	/// <summary>Enumerates the lens domains used in camera calibration data.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum VTCameraCalibrationLensDomain {
+		/// <summary>The color domain.</summary>
 		[Field ("kVTCameraCalibrationLensDomain_Color")]
 		Color,
 	}
 
+	/// <summary>Enumerates the roles of a lens in camera calibration data.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum VTCameraCalibrationLensRole {
+		/// <summary>The lens is the only lens of a single-lens camera.</summary>
 		[Field ("kVTCameraCalibrationLensRole_Mono")]
 		Mono,
 
+		/// <summary>The lens is the left lens of a stereo camera.</summary>
 		[Field ("kVTCameraCalibrationLensRole_Left")]
 		Left,
 
+		/// <summary>The lens is the right lens of a stereo camera.</summary>
 		[Field ("kVTCameraCalibrationLensRole_Right")]
 		Right,
 	}
 
+	/// <summary>Enumerates the origins of the extrinsic parameters in camera calibration data.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum VTCameraCalibrationExtrinsicOriginSource {
+		/// <summary>The origin is the baseline of a stereo camera system.</summary>
 		[Field ("kVTCameraCalibrationExtrinsicOriginSource_StereoCameraSystemBaseline")]
 		StereoCameraSystemBaseline,
 	}
@@ -1060,46 +1073,61 @@ namespace VideoToolbox {
 		// which should probably be updated if this class is updated.
 	}
 
+	/// <summary>Enumerates the hero eye of stereoscopic video, the eye whose view is used for monoscopic display.</summary>
 	[NoTV, MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum VTHeroEye {
+		/// <summary>The left eye.</summary>
 		[Field ("kVTHeroEye_Left")]
 		Left,
 
+		/// <summary>The right eye.</summary>
 		[Field ("kVTHeroEye_Right")]
 		Right,
 	}
 
+	/// <summary>Enumerates the projections of video.</summary>
 	[NoTV, MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum VTProjectionKind {
+		/// <summary>Standard rectilinear (flat) projection.</summary>
 		[Field ("kVTProjectionKind_Rectilinear")]
 		Rectilinear,
 
+		/// <summary>Equirectangular projection, covering 360 degrees.</summary>
 		[Field ("kVTProjectionKind_Equirectangular")]
 		Equirectangular,
 
+		/// <summary>Half equirectangular projection, covering 180 degrees.</summary>
 		[Field ("kVTProjectionKind_HalfEquirectangular")]
 		HalfEquirectangular,
 
+		/// <summary>A parametric immersive projection.</summary>
 		[Field ("kVTProjectionKind_ParametricImmersive")]
 		ParametricImmersive,
 
+		/// <summary>The Apple Immersive Video projection.</summary>
 		[NoTV, MacCatalyst (27, 0), Mac (27, 0), iOS (27, 0)]
 		[Field ("kVTProjectionKind_AppleImmersiveVideo")]
 		AppleImmersiveVideo,
 	}
 
+	/// <summary>Enumerates how the views of stereoscopic video are packed into a single frame.</summary>
 	[NoTV, MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum VTViewPackingKind {
+		/// <summary>The views are packed side by side.</summary>
 		[Field ("kVTViewPackingKind_SideBySide")]
 		SideBySide,
 
+		/// <summary>The views are packed one over the other.</summary>
 		[Field ("kVTViewPackingKind_OverUnder")]
 		OverUnder,
 	}
 
+	/// <summary>Enumerates the levels of quantization parameter (QP) modulation of an encoder.</summary>
 	[NoTV, Mac (15, 0), NoiOS, NoMacCatalyst]
 	public enum VTQPModulationLevel {
+		/// <summary>The encoder decides whether to use QP modulation.</summary>
 		Default = -1,
+		/// <summary>QP modulation is disabled.</summary>
 		Disable = 0,
 	}
 
@@ -2509,8 +2537,10 @@ namespace VideoToolbox {
 		NSString FlipVerticalOrientation { get; }
 	}
 
+	/// <summary>Enumerates the HDR formats for which per-frame metadata can be generated.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	public enum VTHdrPerFrameMetadataGenerationHdrFormatType {
+		/// <summary>Dolby Vision.</summary>
 		[Field ("kVTHDRPerFrameMetadataGenerationHDRFormatType_DolbyVision")]
 		DolbyVision,
 	}
@@ -2852,23 +2882,38 @@ namespace VideoToolbox {
 
 	interface IVTFrameProcessorConfiguration { }
 
+	/// <summary>Enumerates the errors of a frame processor.</summary>
 	[MacCatalyst (18, 4), TV (26, 0), iOS (26, 0), Mac (15, 4)]
 	[ErrorDomain ("VTFrameProcessorErrorDomain")] // this field is only available in Mac Catalyst for Mac Catalyst 26+
 	[Native]
 	public enum VTFrameProcessorError : long {
+		/// <summary>An unknown error occurred.</summary>
 		UnknownError = -19730,
+		/// <summary>The resolution isn't supported.</summary>
 		UnsupportedResolution = -19731,
+		/// <summary>The session hasn't been started.</summary>
 		SessionNotStarted = -19732,
+		/// <summary>The session is already active.</summary>
 		SessionAlreadyActive = -19733,
+		/// <summary>A fatal error occurred.</summary>
 		FatalError = -19734,
+		/// <summary>An error occurred in the session.</summary>
 		SessionLevelError = -19735,
+		/// <summary>Initialization failed.</summary>
 		InitializationFailed = -19736,
+		/// <summary>The input isn't supported.</summary>
 		UnsupportedInput = -19737,
+		/// <summary>Memory allocation failed.</summary>
 		MemoryAllocationFailure = -19738,
+		/// <summary>The revision isn't supported.</summary>
 		RevisionNotSupported = -19739,
+		/// <summary>An error occurred while processing a frame.</summary>
 		ProcessingError = -19740,
+		/// <summary>A parameter is invalid.</summary>
 		InvalidParameterError = -19741,
+		/// <summary>The frame timing is invalid.</summary>
 		InvalidFrameTiming = -19742,
+		/// <summary>Downloading an asset failed.</summary>
 		AssetDownloadFailed = -19743,
 	}
 
@@ -2918,24 +2963,33 @@ namespace VideoToolbox {
 
 	interface IVTFrameProcessorParameters { }
 
+	/// <summary>Enumerates the quality priorities of frame rate conversion.</summary>
 	[MacCatalyst (18, 4), NoTV, iOS (26, 0), Mac (15, 4)]
 	[Native]
 	public enum VTFrameRateConversionConfigurationQualityPrioritization : long {
+		/// <summary>A balance between speed and quality.</summary>
 		Normal = 1,
+		/// <summary>Prioritize quality.</summary>
 		Quality = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the frame rate conversion algorithm.</summary>
 	[MacCatalyst (18, 4), NoTV, iOS (26, 0), Mac (15, 4)]
 	[Native]
 	public enum VTFrameRateConversionConfigurationRevision : long {
+		/// <summary>The first revision.</summary>
 		Revision1 = 1,
 	}
 
+	/// <summary>Enumerates the order in which frames are submitted for frame rate conversion.</summary>
 	[MacCatalyst (18, 4), NoTV, iOS (26, 0), Mac (15, 4)]
 	[Native]
 	public enum VTFrameRateConversionParametersSubmissionMode : long {
+		/// <summary>Frames are submitted in any order.</summary>
 		Random = 1,
+		/// <summary>Frames are submitted in sequential order.</summary>
 		Sequential = 2,
+		/// <summary>Frames are submitted in sequential order, and the reference frames don't change.</summary>
 		SequentialReferencesUnchanged = 3,
 	}
 
@@ -3004,23 +3058,31 @@ namespace VideoToolbox {
 		VTFrameRateConversionParametersSubmissionMode SubmissionMode { get; }
 	}
 
+	/// <summary>Enumerates the quality priorities of motion blur.</summary>
 	[MacCatalyst (18, 4), NoTV, iOS (26, 0), Mac (15, 4)]
 	[Native]
 	public enum VTMotionBlurConfigurationQualityPrioritization : long {
+		/// <summary>A balance between speed and quality.</summary>
 		Normal = 1,
+		/// <summary>Prioritize quality.</summary>
 		Quality = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the motion blur algorithm.</summary>
 	[MacCatalyst (18, 4), NoTV, iOS (26, 0), Mac (15, 4)]
 	[Native]
 	public enum VTMotionBlurConfigurationRevision : long {
+		/// <summary>The first revision.</summary>
 		Revision1 = 1,
 	}
 
+	/// <summary>Enumerates the order in which frames are submitted for motion blur.</summary>
 	[MacCatalyst (18, 4), NoTV, iOS (26, 0), Mac (15, 4)]
 	[Native]
 	public enum VTMotionBlurParametersSubmissionMode : long {
+		/// <summary>Frames are submitted in any order.</summary>
 		Random = 1,
+		/// <summary>Frames are submitted in sequential order.</summary>
 		Sequential = 2,
 	}
 
@@ -3094,23 +3156,31 @@ namespace VideoToolbox {
 		VTMotionBlurParametersSubmissionMode SubmissionMode { get; }
 	}
 
+	/// <summary>Enumerates the quality priorities of optical flow.</summary>
 	[MacCatalyst (18, 4), NoTV, iOS (26, 0), Mac (15, 4)]
 	[Native]
 	public enum VTOpticalFlowConfigurationQualityPrioritization : long {
+		/// <summary>A balance between speed and quality.</summary>
 		Normal = 1,
+		/// <summary>Prioritize quality.</summary>
 		Quality = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the optical flow algorithm.</summary>
 	[MacCatalyst (18, 4), NoTV, iOS (26, 0), Mac (15, 4)]
 	[Native]
 	public enum VTOpticalFlowConfigurationRevision : long {
+		/// <summary>The first revision.</summary>
 		Revision1 = 1,
 	}
 
+	/// <summary>Enumerates the order in which frames are submitted for optical flow.</summary>
 	[MacCatalyst (18, 4), NoTV, iOS (26, 0), Mac (15, 4)]
 	[Native]
 	public enum VTOpticalFlowParametersSubmissionMode : long {
+		/// <summary>Frames are submitted in any order.</summary>
 		Random = 1,
+		/// <summary>Frames are submitted in sequential order.</summary>
 		Sequential = 2,
 	}
 
@@ -3471,17 +3541,23 @@ namespace VideoToolbox {
 		bool HasDiscontinuity { get; set; }
 	}
 
+	/// <summary>Enumerates the flags of a frame submitted for motion estimation.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Flags]
 	public enum VTMotionEstimationFrameFlags : uint {
+		/// <summary>No flags.</summary>
 		None = 0,
+		/// <summary>The current buffer will be the reference buffer for the next frame.</summary>
 		CurrentBufferWillBeNextReferenceBuffer = 1u << 0,
 	}
 
+	/// <summary>Enumerates the flags of motion estimation results.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Flags]
 	public enum VTMotionEstimationInfoFlags : uint {
+		/// <summary>No flags.</summary>
 		None = 0,
+		/// <summary>Reserved.</summary>
 		Reserved0 = 1u << 0,
 	}
 
@@ -3538,37 +3614,51 @@ namespace VideoToolbox {
 		CGRectDictionary ContentAnalyzerCropRectangle { get; set; }
 	}
 
+	/// <summary>Enumerates the quality priorities of the super resolution scaler.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum VTSuperResolutionScalerConfigurationQualityPrioritization : long {
+		/// <summary>A balance between speed and quality.</summary>
 		Normal = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the super resolution scaler algorithm.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum VTSuperResolutionScalerConfigurationRevision : long {
+		/// <summary>The first revision.</summary>
 		Revision1 = 1,
 	}
 
+	/// <summary>Enumerates the types of input of the super resolution scaler.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum VTSuperResolutionScalerConfigurationInputType : long {
+		/// <summary>The input is video.</summary>
 		Video = 1,
+		/// <summary>The input is a still image.</summary>
 		Image = 2,
 	}
 
+	/// <summary>Enumerates the statuses of the machine learning model of the super resolution scaler.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum VTSuperResolutionScalerConfigurationModelStatus : long {
+		/// <summary>The model must be downloaded.</summary>
 		DownloadRequired = 0,
+		/// <summary>The model is being downloaded.</summary>
 		Downloading = 1,
+		/// <summary>The model is ready to use.</summary>
 		Ready = 2,
 	}
 
+	/// <summary>Enumerates the order in which frames are submitted to the super resolution scaler.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum VTSuperResolutionScalerParametersSubmissionMode : long {
+		/// <summary>Frames are submitted in any order.</summary>
 		Random = 1,
+		/// <summary>Frames are submitted in sequential order.</summary>
 		Sequential = 2,
 	}
 }

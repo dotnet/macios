@@ -293,90 +293,130 @@ namespace NaturalLanguage {
 		SentimentScore,
 	}
 
+	/// <summary>Enumerates the writing scripts that can be recognized in text.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	public enum NLScript {
+		/// <summary>The script couldn't be determined.</summary>
 		[Field ("NLScriptUndetermined")]
 		Undetermined,
+		/// <summary>The Arabic script.</summary>
 		[Field ("NLScriptArabic")]
 		Arabic,
+		/// <summary>The Armenian script.</summary>
 		[Field ("NLScriptArmenian")]
 		Armenian,
+		/// <summary>The Bengali script.</summary>
 		[Field ("NLScriptBengali")]
 		Bengali,
+		/// <summary>The Canadian Aboriginal syllabics script.</summary>
 		[Field ("NLScriptCanadianAboriginalSyllabics")]
 		CanadianAboriginalSyllabics,
+		/// <summary>The Cherokee script.</summary>
 		[Field ("NLScriptCherokee")]
 		Cherokee,
+		/// <summary>The Cyrillic script.</summary>
 		[Field ("NLScriptCyrillic")]
 		Cyrillic,
+		/// <summary>The Devanagari script.</summary>
 		[Field ("NLScriptDevanagari")]
 		Devanagari,
+		/// <summary>The Ethiopic script.</summary>
 		[Field ("NLScriptEthiopic")]
 		Ethiopic,
+		/// <summary>The Georgian script.</summary>
 		[Field ("NLScriptGeorgian")]
 		Georgian,
+		/// <summary>The Greek script.</summary>
 		[Field ("NLScriptGreek")]
 		Greek,
+		/// <summary>The Gujarati script.</summary>
 		[Field ("NLScriptGujarati")]
 		Gujarati,
+		/// <summary>The Gurmukhi script.</summary>
 		[Field ("NLScriptGurmukhi")]
 		Gurmukhi,
+		/// <summary>The Hebrew script.</summary>
 		[Field ("NLScriptHebrew")]
 		Hebrew,
+		/// <summary>The Japanese script, which combines several writing systems.</summary>
 		[Field ("NLScriptJapanese")]
 		Japanese,
+		/// <summary>The Kannada script.</summary>
 		[Field ("NLScriptKannada")]
 		Kannada,
+		/// <summary>The Khmer script.</summary>
 		[Field ("NLScriptKhmer")]
 		Khmer,
+		/// <summary>The Korean script.</summary>
 		[Field ("NLScriptKorean")]
 		Korean,
+		/// <summary>The Lao script.</summary>
 		[Field ("NLScriptLao")]
 		Lao,
+		/// <summary>The Latin script.</summary>
 		[Field ("NLScriptLatin")]
 		Latin,
+		/// <summary>The Malayalam script.</summary>
 		[Field ("NLScriptMalayalam")]
 		Malayalam,
+		/// <summary>The Mongolian script.</summary>
 		[Field ("NLScriptMongolian")]
 		Mongolian,
+		/// <summary>The Myanmar script.</summary>
 		[Field ("NLScriptMyanmar")]
 		Myanmar,
+		/// <summary>The Oriya script.</summary>
 		[Field ("NLScriptOriya")]
 		Oriya,
+		/// <summary>The Simplified Chinese script.</summary>
 		[Field ("NLScriptSimplifiedChinese")]
 		SimplifiedChinese,
+		/// <summary>The Sinhala script.</summary>
 		[Field ("NLScriptSinhala")]
 		Sinhala,
+		/// <summary>The Tamil script.</summary>
 		[Field ("NLScriptTamil")]
 		Tamil,
+		/// <summary>The Telugu script.</summary>
 		[Field ("NLScriptTelugu")]
 		Telugu,
+		/// <summary>The Thai script.</summary>
 		[Field ("NLScriptThai")]
 		Thai,
+		/// <summary>The Tibetan script.</summary>
 		[Field ("NLScriptTibetan")]
 		Tibetan,
+		/// <summary>The Traditional Chinese script.</summary>
 		[Field ("NLScriptTraditionalChinese")]
 		TraditionalChinese,
 	}
 
+	/// <summary>Enumerates the results of a request for the assets of a contextual embedding.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum NLContextualEmbeddingAssetsResult : long {
+		/// <summary>The assets are available.</summary>
 		Available,
+		/// <summary>The assets aren't available.</summary>
 		NotAvailable,
+		/// <summary>An error occurred.</summary>
 		Error,
 	}
 
+	/// <summary>Enumerates the keys used to describe a contextual embedding.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 #if XAMCORE_5_0
 	public enum NLContextualEmbeddingKey {
 #else
 	public enum NLContextualEmebeddingKey {
 #endif
+		/// <summary>The languages the embedding supports.</summary>
 		[Field ("NLContextualEmbeddingKeyLanguages")]
 		Languages,
+		/// <summary>The scripts the embedding supports.</summary>
 		[Field ("NLContextualEmbeddingKeyScripts")]
 		Scripts,
+		/// <summary>The revision of the embedding.</summary>
 		[Field ("NLContextualEmbeddingKeyRevision")]
 		Revision,
 	}

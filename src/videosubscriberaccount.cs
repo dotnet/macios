@@ -16,11 +16,15 @@ using UIKit;
 #endif
 
 namespace VideoSubscriberAccount {
+	/// <summary>Enumerates the states of the user's consent to automatic sign in.</summary>
 	[TV (26, 0), NoMacCatalyst, Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum VSAutoSignInAuthorization : long {
+		/// <summary>The user has neither granted nor denied consent to automatic sign in.</summary>
 		NotDetermined = 0,
+		/// <summary>The app can store and use automatic sign in tokens.</summary>
 		Granted,
+		/// <summary>The user has denied consent to automatic sign in.</summary>
 		Denied,
 	}
 
@@ -70,25 +74,34 @@ namespace VideoSubscriberAccount {
 	}
 #endif // !XAMCORE_5_0
 
+	/// <summary>Enumerates the options for querying user accounts.</summary>
 	[TV (16, 0), NoMacCatalyst, iOS (16, 0)]
 	[Flags]
 	[Native]
 	public enum VSUserAccountQueryOptions : long {
+		/// <summary>Return only the accounts registered on this device.</summary>
 		None = 0x0,
+		/// <summary>Also return the accounts registered on other devices in the user's iCloud account.</summary>
 		AllDevices,
 	}
 
+	/// <summary>Enumerates the kinds of content access a user account has.</summary>
 	[TV (16, 0), NoMacCatalyst, iOS (16, 0)]
 	[Native]
 	public enum VSUserAccountType : long {
+		/// <summary>The user has access to free content only. This is the default.</summary>
 		Free,
+		/// <summary>The user has access to content offered to paid subscriptions.</summary>
 		Paid,
 	}
 
+	/// <summary>Enumerates the categories of the device that registered a user account.</summary>
 	[TV (16, 0), NoMacCatalyst, iOS (16, 0)]
 	[Native]
 	public enum VSOriginatingDeviceCategory : long {
+		/// <summary>The account was registered on a mobile device.</summary>
 		Mobile,
+		/// <summary>The account was registered on another kind of device.</summary>
 		Other,
 	}
 
@@ -451,12 +464,14 @@ namespace VideoSubscriberAccount {
 		string Body { get; }
 	}
 
+	/// <summary>Enumerates the protocols an account provider can use to authenticate a user.</summary>
 	[NoMacCatalyst]
 	enum VSAccountProviderAuthenticationScheme {
-		/// <summary>To be added.</summary>
+		/// <summary>The SAML protocol.</summary>
 		[Field ("VSAccountProviderAuthenticationSchemeSAML")]
 		Saml,
 
+		/// <summary>Any authentication protocol.</summary>
 		[Field ("VSAccountProviderAuthenticationSchemeAPI")]
 		Api,
 	}

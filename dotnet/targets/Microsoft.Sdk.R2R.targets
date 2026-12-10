@@ -92,7 +92,8 @@
 				Condition="'%(_ResolvedAssembliesToPublish.NuGetPackageId)' != ''" />
 			<_UserAssemblies Include="@(_ResolvedAssembliesToPublish)" Exclude="@(_NonUserAssemblies)" />
 			<PublishReadyToRunExclude Condition="'$(FilterReadyToRunAssemblies)' == 'true'" Include="@(_UserAssemblies -> '%(Filename)%(Extension)')" />
-			<PublishReadyToRunCompositeRoots Condition="'$(FilterReadyToRunAssemblies)' == 'true'" Include="System.Private.CoreLib.dll" KeepDuplicates="false" />
+			<PublishReadyToRunCompositeRoots Include="System.Private.CoreLib.dll" Condition="'$(FilterReadyToRunAssemblies)' == 'true' And '$(MauiReadyToRunNonUserAssemblies)' != 'true'" KeepDuplicates="false" />
+			<PublishReadyToRunCompositeRoots Include="@(_NonUserAssemblies->'%(Filename)%(Extension)')" Condition="'$(FilterReadyToRunAssemblies)' == 'true' And '$(MauiReadyToRunNonUserAssemblies)' == 'true'" KeepDuplicates="false" />
 			<_R2RHashInputAssemblies Condition="'$(FilterReadyToRunAssemblies)' == 'true'" Include="@(_NonUserAssemblies)" />
 			<_R2RHashInputAssemblies Condition="'$(FilterReadyToRunAssemblies)' != 'true'" Include="@(_ResolvedAssembliesToPublish)" />
 		</ItemGroup>
@@ -110,7 +111,7 @@
 			<Output TaskParameter="Items" ItemName="_R2RHashInputAssembliesWithHash" />
 			<Output TaskParameter="FilesHashed" PropertyName="_R2RInputFilesHashed" />
 		</GetCachedFileHash>
-		<Hash ItemsToHash="@(_R2RHashInputAssembliesWithHash->'%(FileHash)')" IgnoreCase="false">
+		<Hash ItemsToHash="@(_R2RHashInputAssembliesWithHash->'%(FileHash)');@(PublishReadyToRunCompositeRoots)" IgnoreCase="false">
 			<Output TaskParameter="HashResult" PropertyName="_R2RInputHash" />
 		</Hash>
 
@@ -123,6 +124,7 @@
 		<WriteLinesToFile Lines="$(_R2RInputHash)" File="$(_R2RInputHashFile)" Overwrite="true" WriteOnlyWhenDifferent="true" />
 
 		<ItemGroup>
+			<_ReadyToRunCompilerInputs Include="$(_R2RInputHashFile)" Condition="'$(_R2RInputHashChanged)' == 'true'" />
 			<FileWrites Include="$(_R2RInputHashFile)" />
 			<FileWrites Include="$(_R2RInputHashesCacheFile)" />
 		</ItemGroup>
@@ -538,7 +540,9 @@
 			SessionId="$(BuildSessionId)"
 			DynamicLibrary="@(_CreatedFrameworkExecutableFromDylibs)"
 			FixupLibraryReferences="true"
+			InstallNameToolPath="$(InstallNameToolPath)"
 			IntermediateNativeLibraryDir="$(_ComputeFrameworksForDylibsIntermediatePath)"
+			MaxDegreeOfParallelism="$(InstallNameToolMaxDegreeOfParallelism)"
 			SdkDevPath="$(_SdkDevPath)"
 		/>
 	</Target>

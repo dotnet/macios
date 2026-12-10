@@ -5,6 +5,8 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using Microsoft.Build.Utilities;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using Xamarin.Messaging.Build.Contracts;
 using Xamarin.Messaging.Build.Properties;
 using Xamarin.Messaging.Build.Serialization;
@@ -38,7 +40,7 @@ namespace Xamarin.Messaging.Build {
 				throw new ArgumentException (string.Format (Resources.TaskRunner_Execute_Error, taskName), nameof (taskName));
 			}
 
-			var task = (Task) serializer.Deserialize (inputs, taskType);
+			var task = (Task) serializer.Deserialize (RemoveTaskEnvironment (inputs), taskType);
 			var buildEngine = new BuildEngine ();
 
 			task.BuildEngine = buildEngine;
@@ -50,6 +52,22 @@ namespace Xamarin.Messaging.Build {
 			result.LogEntries = buildEngine.LogEntries;
 
 			return result;
+		}
+
+		// Newer MSBuild versions add a 'TaskEnvironment' property to built-in tasks such as MakeDir.
+		// The serialized value describes the Windows machine and can't be deserialized, so remove it
+		// and let the task use its default value, which uses the current process' environment.
+		static string RemoveTaskEnvironment (string inputs)
+		{
+			if (!inputs.Contains ("\"TaskEnvironment\"", StringComparison.Ordinal))
+				return inputs;
+
+			using var reader = new JsonTextReader (new StringReader (inputs)) { DateParseHandling = DateParseHandling.None };
+			var json = JObject.Load (reader);
+			if (!json.Remove ("TaskEnvironment"))
+				return inputs;
+
+			return json.ToString (Formatting.None);
 		}
 
 		void SetDotNetVariables ()

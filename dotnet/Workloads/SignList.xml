@@ -29,6 +29,7 @@
     <Skip Include="Build\Microsoft.VisualStudio.SolutionPersistence.dll" />
     <Skip Include="Build\System.Buffers.dll" />
     <Skip Include="Build\System.Collections.Immutable.dll" />
+    <Skip Include="Build\System.Formats.Nrbf.dll" />
     <Skip Include="Build\System.Memory.dll" />
     <Skip Include="Build\System.Numerics.Vectors.dll" />
     <Skip Include="Build\System.Reflection.Metadata.dll" />
@@ -164,6 +165,7 @@
     <FirstParty Include="Microsoft.MacCatalyst.dll" />
     <FirstParty Include="Microsoft.macOS.dll" />
     <FirstParty Include="Microsoft.tvOS.dll" />
+    <FirstParty Include="Sharpie.Bind.resources.dll" />
     <!-- Sign dylibs -->
     <MacDeveloperSign Include="native\*.dylib" />
     <MacDeveloperSign Include="libclang.dylib" />

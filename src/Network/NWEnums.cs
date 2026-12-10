@@ -8,6 +8,7 @@
 //
 #nullable enable
 
+using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using CoreFoundation;
 
@@ -183,10 +184,20 @@ namespace Network {
 	public enum NWIPVersion {
 		/// <summary>Allow either IP version.</summary>
 		Any = 0,
+#if !XAMCORE_5_0
 		/// <summary>Use IPv4.</summary>
+		[Obsolete ("Use 'IPv4' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		Version4 = 1,
 		/// <summary>Use IPv6.</summary>
+		[Obsolete ("Use 'IPv6' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		Version6 = 2,
+#endif
+		/// <summary>Use IPv4.</summary>
+		IPv4 = 4,
+		/// <summary>Use IPv6.</summary>
+		IPv6 = 6,
 	}
 
 	/// <summary>Identifies the underlying media of a network interface.</summary>
@@ -493,15 +504,20 @@ namespace Network {
 		Datagram = 3,
 	}
 
+	/// <summary>Enumerates the quality levels of a network link.</summary>
 	[NativeName ("nw_link_quality_t")]
 #if XAMCORE_5_0
 	public enum NWLinkQuality : byte {
 #else
 	public enum NWLinkQuality : uint {
 #endif
+		/// <summary>No link quality measurement is available.</summary>
 		Unknown = 0,
+		/// <summary>The link quality is minimal.</summary>
 		Minimal = 10,
+		/// <summary>The link quality is moderate.</summary>
 		Moderate = 20,
+		/// <summary>The link quality is good.</summary>
 		Good = 30,
 	}
 }

@@ -606,12 +606,13 @@ namespace SceneKit {
 		Any = 2,
 	}
 
+	/// <summary>Specifies which axis a camera's field of view applies to.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNCameraProjectionDirection : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The field of view is measured along the vertical axis.</summary>
 		Vertical = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The field of view is measured along the horizontal axis.</summary>
 		Horizontal = 1,
 	}
 

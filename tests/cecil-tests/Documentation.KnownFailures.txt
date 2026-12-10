@@ -50761,7 +50761,6 @@ T:SceneKit.SCNAnimationPlayer
 T:SceneKit.SCNAvoidOccluderConstraint
 T:SceneKit.SCNBufferBindingHandler
 T:SceneKit.SCNCameraController
-T:SceneKit.SCNCameraProjectionDirection
 T:SceneKit.SCNDistanceConstraint
 T:SceneKit.SCNGeometryTessellator
 T:SceneKit.SCNLayer

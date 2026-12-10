@@ -98,15 +98,16 @@ namespace iTunesLibrary {
 		Clean = 2,
 	}
 
+	/// <summary>Specifies the location type of an <see cref="ITLibMediaItem" />.</summary>
 	[Native]
 	public enum ITLibMediaItemLocationType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The location type is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The location is a local file.</summary>
 		File = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The location is a URL, for example for a podcast.</summary>
 		Url = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The location is a remote file.</summary>
 		Remote = 3,
 	}
 

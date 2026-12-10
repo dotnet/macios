@@ -768,11 +768,6 @@ F:Intents.INVocabularyStringType.MediaPlaylistTitle
 F:Intents.INVocabularyStringType.MediaShowTitle
 F:LocalAuthentication.LABiometryType.OpticId
 F:LocalAuthentication.LACredentialType.SmartCardPin
-F:LocalAuthentication.LAStatus.BiometryDisconnected
-F:LocalAuthentication.LAStatus.BiometryNotPaired
-F:LocalAuthentication.LAStatus.CompanionNotAvailable
-F:LocalAuthentication.LAStatus.InvalidDimension
-F:LocalAuthentication.LAStatus.WatchNotAvailable
 F:Metal.MTLAccelerationStructureSizes.AccelerationStructureSize
 F:Metal.MTLAccelerationStructureSizes.BuildScratchBufferSize
 F:Metal.MTLAccelerationStructureSizes.RefitScratchBufferSize

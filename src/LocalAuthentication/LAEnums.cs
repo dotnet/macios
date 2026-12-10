@@ -78,13 +78,17 @@ namespace LocalAuthentication {
 		AppCancel = -9,
 		/// <summary>The authentication context was invalidated.</summary>
 		InvalidContext = -10,
+		/// <summary>Authentication couldn't start because there was no paired Apple Watch nearby.</summary>
 		[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'CompanionNotAvailable' instead.")]
 		[NoiOS, NoMacCatalyst]
 		WatchNotAvailable = -11,
+		/// <summary>Authentication couldn't start because the device only supports biometry through removable accessories, and no accessory has been paired.</summary>
 		[NoiOS, NoMacCatalyst]
 		BiometryNotPaired = -12,
+		/// <summary>Authentication couldn't start because the device only supports biometry through removable accessories, and the paired accessory isn't connected.</summary>
 		[NoiOS, NoMacCatalyst]
 		BiometryDisconnected = -13,
+		/// <summary>Authentication couldn't start because the dimensions of the embedded user interface are invalid.</summary>
 		[NoiOS, NoMacCatalyst]
 		InvalidDimension = -14,
 		/// <summary>Indicates that biometric authentication is not supported on the device.</summary>
@@ -98,6 +102,7 @@ namespace LocalAuthentication {
 		BiometryLockout = -8,
 		/// <summary>Authentication failed because the user interface was not allowed to be presented.</summary>
 		NotInteractive = -1004,
+		/// <summary>Authentication couldn't start because there was no paired companion device nearby.</summary>
 		CompanionNotAvailable = -11,
 	}
 

@@ -369,6 +369,7 @@ namespace EventKit {
 		WriteOnly,
 	}
 
+	/// <summary>Specifies the delivery status of a scheduling message sent to an event participant.</summary>
 	[Native]
 	public enum EKParticipantScheduleStatus : long {
 		/// <summary>No scheduling status.</summary>

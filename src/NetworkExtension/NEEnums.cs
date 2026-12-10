@@ -248,7 +248,9 @@ namespace NetworkExtension {
 		Stale = 3,
 		/// <summary>The configuration could not be removed.</summary>
 		CannotBeRemoved = 4,
+		/// <summary>The app doesn't have permission to perform the operation.</summary>
 		ConfigurationPermissionDenied = 5,
+		/// <summary>An internal configuration error occurred.</summary>
 		ConfigurationInternalError = 6,
 	}
 

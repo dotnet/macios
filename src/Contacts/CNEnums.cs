@@ -180,59 +180,59 @@ namespace Contacts {
 	[MacCatalyst (13, 1)]
 	[Flags]
 	public enum CNContactOptions : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No keys.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The nickname key (<see cref="Contacts.CNContactKey.Nickname" />).</summary>
 		Nickname = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The phonetic given name key (<see cref="Contacts.CNContactKey.PhoneticGivenName" />).</summary>
 		PhoneticGivenName = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The phonetic middle name key (<see cref="Contacts.CNContactKey.PhoneticMiddleName" />).</summary>
 		PhoneticMiddleName = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The phonetic family name key (<see cref="Contacts.CNContactKey.PhoneticFamilyName" />).</summary>
 		PhoneticFamilyName = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The organization name key (<see cref="Contacts.CNContactKey.OrganizationName" />).</summary>
 		OrganizationName = 1 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The department name key (<see cref="Contacts.CNContactKey.DepartmentName" />).</summary>
 		DepartmentName = 1 << 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The job title key (<see cref="Contacts.CNContactKey.JobTitle" />).</summary>
 		JobTitle = 1 << 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The birthday key (<see cref="Contacts.CNContactKey.Birthday" />).</summary>
 		Birthday = 1 << 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The non-Gregorian birthday key (<see cref="Contacts.CNContactKey.NonGregorianBirthday" />).</summary>
 		NonGregorianBirthday = 1 << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The note key (<see cref="Contacts.CNContactKey.Note" />).</summary>
 		Note = 1 << 9,
 #if !MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>The image data key (<see cref="Contacts.CNContactKey.ImageData" />).</summary>
 		[NoMac]
 		[MacCatalyst (13, 1)]
 		ImageData = 1 << 10,
 #endif
-		/// <summary>To be added.</summary>
+		/// <summary>The thumbnail image data key (<see cref="Contacts.CNContactKey.ThumbnailImageData" />).</summary>
 		ThumbnailImageData = 1 << 11,
 #if !MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>The image data availability key (<see cref="Contacts.CNContactKey.ImageDataAvailable" />).</summary>
 		[NoMac]
 		[MacCatalyst (13, 1)]
 		ImageDataAvailable = 1 << 12,
 #endif
-		/// <summary>To be added.</summary>
+		/// <summary>The contact type key (<see cref="Contacts.CNContactKey.Type" />).</summary>
 		Type = 1 << 13,
-		/// <summary>To be added.</summary>
+		/// <summary>The phone numbers key (<see cref="Contacts.CNContactKey.PhoneNumbers" />).</summary>
 		PhoneNumbers = 1 << 14,
-		/// <summary>To be added.</summary>
+		/// <summary>The email addresses key (<see cref="Contacts.CNContactKey.EmailAddresses" />).</summary>
 		EmailAddresses = 1 << 15,
-		/// <summary>To be added.</summary>
+		/// <summary>The postal addresses key (<see cref="Contacts.CNContactKey.PostalAddresses" />).</summary>
 		PostalAddresses = 1 << 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The dates key (<see cref="Contacts.CNContactKey.Dates" />).</summary>
 		Dates = 1 << 17,
-		/// <summary>To be added.</summary>
+		/// <summary>The URL addresses key (<see cref="Contacts.CNContactKey.UrlAddresses" />).</summary>
 		UrlAddresses = 1 << 18,
-		/// <summary>To be added.</summary>
+		/// <summary>The relations key (<see cref="Contacts.CNContactKey.Relations" />).</summary>
 		Relations = 1 << 19,
-		/// <summary>To be added.</summary>
+		/// <summary>The social profiles key (<see cref="Contacts.CNContactKey.SocialProfiles" />).</summary>
 		SocialProfiles = 1 << 20,
-		/// <summary>To be added.</summary>
+		/// <summary>The instant message addresses key (<see cref="Contacts.CNContactKey.InstantMessageAddresses" />).</summary>
 		InstantMessageAddresses = 1 << 21,
 	}
 }

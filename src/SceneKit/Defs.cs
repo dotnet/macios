@@ -224,13 +224,13 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleOrientationMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are aligned with the screen.</summary>
 		BillboardScreenAligned,
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are perpendicular to the vector from the point of view to the particle.</summary>
 		BillboardViewAligned,
-		/// <summary>To be added.</summary>
+		/// <summary>Particles can rotate freely on all axes.</summary>
 		Free,
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are fixed on the Y axis.</summary>
 		BillboardYAligned,
 	}
 

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
-using System.Text.RegularExpressions;
 using System.Xml;
 
 using NUnit.Framework;
@@ -139,22 +138,12 @@ namespace Cecil.Tests {
 			var knownfailuresPath = Path.Combine (Configuration.SourceRoot, "tests", "cecil-tests", knownfailuresFilename);
 			var knownfailures = File.Exists (knownfailuresPath) ? File.ReadAllLines (knownfailuresPath) : Array.Empty<string> ();
 
-			string [] inactiveKnownFailures = [];
-			if (dllMembers.Contains (new AssemblyApi ("T:Security.SecKeychain2", null, false))) {
-				// These entries apply only before SecKeychain is renamed.
-				inactiveKnownFailures = knownfailures.Where (v => Regex.IsMatch (v, @"\bSecurity\.SecKeychain\b")).ToArray ();
-				knownfailures = knownfailures.Except (inactiveKnownFailures).ToArray ();
-			}
-
 			var unknownFailures = shouldHaveBeenDocumented.Except (knownfailures).ToList ();
 			var fixedFailures = knownfailures.Except (shouldHaveBeenDocumented).ToList ();
 
 			if (unknownFailures.Any () || fixedFailures.Any ()) {
 				if (!string.IsNullOrEmpty (Environment.GetEnvironmentVariable ("WRITE_KNOWN_FAILURES"))) {
-					var conflictingFailures = shouldHaveBeenDocumented.Intersect (inactiveKnownFailures).ToArray ();
-					if (conflictingFailures.Length > 0)
-						Assert.Fail ($"Cannot update the shared baseline for APIs undocumented in both configurations: {string.Join (", ", conflictingFailures)}");
-					File.WriteAllLines (knownfailuresPath, shouldHaveBeenDocumented.Union (inactiveKnownFailures).OrderBy (v => v));
+					File.WriteAllLines (knownfailuresPath, shouldHaveBeenDocumented);
 					Assert.Fail ($"Found {unknownFailures.Count} undocumented APIs (not known failures) and {fixedFailures.Count} APIs that were marked as known failures but are now documented. The known failures have been updated, so please commit the results. Re-running the test should now succeed.");
 				} else {
 					if (unknownFailures.Any ()) {

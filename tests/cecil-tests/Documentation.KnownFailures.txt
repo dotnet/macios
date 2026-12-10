@@ -17374,10 +17374,6 @@ M:Security.SecIdentity2.AccessCertificates(System.Action{Security.SecCertificate
 M:Security.SecImportExport.#ctor
 M:Security.SecKey.Decrypt(Security.SecPadding,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr@)
 M:Security.SecKey.Encrypt(Security.SecPadding,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr@)
-M:Security.SecKeychain.GetDefault(System.Int32@)
-M:Security.SecKeychain.GetPath(System.Int32@)
-M:Security.SecKeychain.GetTypeId
-M:Security.SecKeychain.TryOpen(System.String,System.Int32@,Security.SecKeychain@)
 M:Security.SecProtocolMetadata.AccessPreSharedKeys(Security.SecProtocolMetadata.SecAccessPreSharedKeysHandler)
 M:Security.SecProtocolMetadata.CreateSecret(System.String,System.Byte[],System.UIntPtr)
 M:Security.SecProtocolMetadata.CreateSecret(System.String,System.UIntPtr)
@@ -50922,7 +50918,6 @@ T:ScriptingBridge.SBElementArray
 T:ScriptingBridge.SBObject
 T:SearchKit.SKTextAnalysis
 T:SearchKit.SKTextAnalysisKeys
-T:Security.SecKeychain
 T:Security.SecKeyKeyExchangeParameter
 T:Security.SecKeyOperationType
 T:Security.SecProtocolChallenge

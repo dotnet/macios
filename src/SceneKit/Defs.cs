@@ -338,15 +338,15 @@ namespace SceneKit {
 	// Utility enum
 	/// <summary>Enumerates animation import policies.</summary>
 	public enum SCNAnimationImportPolicy {
-		/// <summary>To be added.</summary>
+		/// <summary>The policy is unknown or not set.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>Add the animations to the scene and play them once.</summary>
 		Play,
-		/// <summary>To be added.</summary>
+		/// <summary>Add the animations to the scene and play them repeatedly.</summary>
 		PlayRepeatedly,
-		/// <summary>To be added.</summary>
+		/// <summary>Keep the animations only in the scene source, and don't add them to the scene.</summary>
 		DoNotPlay,
-		/// <summary>To be added.</summary>
+		/// <summary>Add the animations to the scene and play them using the scene time of the view or renderer.</summary>
 		PlayUsingSceneTimeBase,
 	}
 

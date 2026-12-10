@@ -42,14 +42,13 @@ namespace CoreServices {
 		All = 0xffffffff,
 	}
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies options for checking whether an app can accept an item, for example in a drag and drop operation.</summary>
 	[Flags]
 	public enum LSAcceptanceFlags : uint /* always 32-bit uint */
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>The default behavior.</summary>
 		Default = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Show a login user interface if needed.</summary>
 		AllowLoginUI = 2,
 	}
 

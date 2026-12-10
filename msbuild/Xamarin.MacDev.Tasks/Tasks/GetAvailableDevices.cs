@@ -14,7 +14,7 @@ using Xamarin.Utils;
 
 namespace Xamarin.MacDev.Tasks;
 
-public class GetAvailableDevices : XamarinTask, ICancelableTask {
+public class GetAvailableDevices : XamarinTask, ICancelableTask, ITaskCallback {
 	// The app manifest is optional, we won't compile it if it hasn't already been compiled,
 	// but we'll read it if it exist (in the app bundle).
 	public string AppBundleManifestPath { get; set; } = string.Empty;
@@ -409,6 +409,13 @@ public class GetAvailableDevices : XamarinTask, ICancelableTask {
 
 		cancellationTokenSource?.Cancel ();
 	}
+
+	// The output items are devices (their item specs are UDIDs), not files, so don't create them locally when running remotely.
+	public IEnumerable<ITaskItem> GetAdditionalItemsToBeCopied () => Enumerable.Empty<ITaskItem> ();
+
+	public bool ShouldCopyToBuildServer (ITaskItem item) => false;
+
+	public bool ShouldCreateOutputFile (ITaskItem item) => false;
 
 	// Return true if the current machine can run ARM64 binaries.
 	static bool? canRunArm64;

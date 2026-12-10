@@ -428,6 +428,8 @@
 				_IsMultiRidBuild=true;
 				_IsUniversalBuild=$(_IsUniversalBuild);
 				RuntimeIdentifiers=;
+				_UnpackedResourcesCache=$(_UnpackedResourcesCache);
+				_UnpackedResourcesCacheDirectory=$(_UnpackedResourcesCacheDirectory);
 				_ProcessedBundleResourcesPath=$(_ProcessedBundleResourcesPath);
 				_ProcessedContentPath=$(_ProcessedContentPath);
 				_ProcessedImageAssetsPath=$(_ProcessedImageAssetsPath);
@@ -557,6 +559,7 @@
 		<_PrepareAssembliesForPreparationDependsOnExtra>
 			$(_PrepareAssembliesForPreparationDependsOnExtra);
 			_GenerateLinkerDependencyCache;
+			_LoadUnpackedLibraryResources;
 		</_PrepareAssembliesForPreparationDependsOnExtra>
 		<_PrepareAssembliesForPostProcessingDependsOn>
 			$(_PrepareAssembliesForPostProcessingDependsOn);
@@ -1826,10 +1829,12 @@
 		<CompileNativeCode
 			SessionId="$(BuildSessionId)"
 			Condition="'$(IsMacEnabled)' == 'true'"
+			ClangPath="$(ClangPath)"
 			CompileInfo="@(_PostTrimmingSourceFiles)"
 			DotNetRoot="$(_DotNetRoot)"
-			MinimumOSVersion="$(_MinimumOSVersion)"
 			IncludeDirectories="@(_XamarinMainIncludeDirectory)"
+			MaxDegreeOfParallelism="$(ClangMaxDegreeOfParallelism)"
+			MinimumOSVersion="$(_MinimumOSVersion)"
 			SdkDevPath="$(_SdkDevPath)"
 			SdkIsSimulator="$(_SdkIsSimulator)"
 			SdkRoot="$(_SdkRoot)"
@@ -1871,14 +1876,16 @@
 
 		<CompileNativeCode
 			SessionId="$(BuildSessionId)"
+			ClangPath="$(ClangPath)"
 			CompileInfo="@(_CompileNativeExecutableFile)"
-			MinimumOSVersion="$(_MinimumOSVersion)"
+			DotNetRoot="$(_DotNetRoot)"
 			IncludeDirectories="@(_XamarinMainIncludeDirectory)"
+			MaxDegreeOfParallelism="$(ClangMaxDegreeOfParallelism)"
+			MinimumOSVersion="$(_MinimumOSVersion)"
 			SdkDevPath="$(_SdkDevPath)"
 			SdkIsSimulator="$(_SdkIsSimulator)"
 			SdkRoot="$(_SdkRoot)"
 			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
-			DotNetRoot="$(_DotNetRoot)"
 		>
 		</CompileNativeCode>
 
@@ -2010,7 +2017,7 @@
 			<!-- Mono requires zlib, iconv, icucore, and the "Compression framework" -->
 			<_MainLinkerFlags Include="-lz" />
 			<_MainLinkerFlags Include="-liconv" />
-			<_MainLinkerFlags Include="-lcompression" />
+			<_MainLinkerFlags Include="-lcompression" Exclude="@(_AssemblyLinkerFlags)" />
 			<_MainLinkerFlags Include="-licucore" />
 
 			<!-- In some cases ld may crash if -lobjc isn't passed -->
@@ -2148,7 +2155,9 @@
 			Condition="'$(IsMacEnabled)' == 'true'"
 			SessionId="$(BuildSessionId)"
 			DynamicLibrary="@(_DynamicLibraryToReidentify)"
+			InstallNameToolPath="$(InstallNameToolPath)"
 			IntermediateNativeLibraryDir="$(_IntermediateNativeLibraryDir)"
+			MaxDegreeOfParallelism="$(InstallNameToolMaxDegreeOfParallelism)"
 			SdkDevPath="$(_SdkDevPath)"
 		/>
 	</Target>

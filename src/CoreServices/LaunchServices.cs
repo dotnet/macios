@@ -52,64 +52,64 @@ namespace CoreServices {
 		AllowLoginUI = 2,
 	}
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Result codes returned by Launch Services functions.</summary>
 	public enum LSResult {
-		/// <summary>To be added.</summary>
+		/// <summary>The operation succeeded.</summary>
 		Success = 0,
+		/// <summary>An internet location file is malformed.</summary>
 		[SupportedOSPlatform ("macos")]
 		MalformedLocErr = -10400,
-		/// <summary>To be added.</summary>
+		/// <summary>The app can't run because it's in a Trash folder.</summary>
 		AppInTrash = -10660,
-		/// <summary>To be added.</summary>
+		/// <summary>No compatible executable was found.</summary>
 		ExecutableIncorrectFormat = -10661,
-		/// <summary>To be added.</summary>
+		/// <summary>An item attribute with the specified name couldn't be found.</summary>
 		AttributeNotFound = -10662,
-		/// <summary>To be added.</summary>
+		/// <summary>The attribute can't be set.</summary>
 		AttributeNotSettable = -10663,
-		/// <summary>To be added.</summary>
+		/// <summary>The app isn't compatible with the current version of the operating system.</summary>
 		IncompatibleApplicationVersion = -10664,
-		/// <summary>To be added.</summary>
+		/// <summary>The app is a PowerPC app, which is no longer supported.</summary>
 		NoRosettaEnvironment = -10665,
-		/// <summary>To be added.</summary>
+		/// <summary>An unexpected internal error occurred.</summary>
 		Unknown = -10810,
-		/// <summary>To be added.</summary>
+		/// <summary>The item must be an app, but it isn't.</summary>
 		NotAnApplication = -10811,
-		/// <summary>To be added.</summary>
+		/// <summary>Not used in macOS 10.2 and later.</summary>
 		NotInitialized = -10812,
-		/// <summary>To be added.</summary>
+		/// <summary>The requested data isn't available, for example there is no kind string.</summary>
 		DataUnavailable = -10813,
-		/// <summary>To be added.</summary>
+		/// <summary>No app was found, for example because no app claims the file.</summary>
 		ApplicationNotFound = -10814,
-		/// <summary>To be added.</summary>
+		/// <summary>The type of the item is unknown.</summary>
 		UnknownType = -10815,
-		/// <summary>To be added.</summary>
+		/// <summary>Not used in macOS 10.3 and later.</summary>
 		DataTooOld = -10816,
-		/// <summary>To be added.</summary>
+		/// <summary>Not used in macOS 10.4 and later.</summary>
 		Data = -10817,
-		/// <summary>To be added.</summary>
+		/// <summary>The app is already being launched.</summary>
 		LaunchInProgress = -10818,
-		/// <summary>To be added.</summary>
+		/// <summary>Not used in macOS 10.3 and later.</summary>
 		NotRegistered = -10819,
-		/// <summary>To be added.</summary>
+		/// <summary>The app doesn't support the type of one or more documents, or the scheme of one or more URLs.</summary>
 		AppDoesNotClaimType = -10820,
-		/// <summary>To be added.</summary>
+		/// <summary>Not used in macOS 10.2 and later.</summary>
 		AppDoesNotSupportSchemeWarning = -10821,
-		/// <summary>To be added.</summary>
+		/// <summary>The Launch Services server process isn't available.</summary>
 		ServerCommunication = -10822,
-		/// <summary>To be added.</summary>
+		/// <summary>The extension visibility of the item can't be changed.</summary>
 		CannotSetInfo = -10823,
-		/// <summary>To be added.</summary>
+		/// <summary>The item doesn't contain any registration information.</summary>
 		NoRegistrationInfo = -10824,
-		/// <summary>To be added.</summary>
+		/// <summary>The app can't run on the current version of the operating system.</summary>
 		IncompatibleSystemVersion = -10825,
-		/// <summary>To be added.</summary>
+		/// <summary>The user doesn't have permission to launch the app.</summary>
 		NoLaunchPermission = -10826,
-		/// <summary>To be added.</summary>
+		/// <summary>The executable is missing.</summary>
 		NoExecutable = -10827,
-		/// <summary>To be added.</summary>
+		/// <summary>The Classic environment is required but isn't available.</summary>
 		NoClassicEnvironment = -10828,
-		/// <summary>To be added.</summary>
+		/// <summary>The app can't run in two different sessions at the same time.</summary>
 		MultipleSessionsNotSupported = -10829,
 	}
 

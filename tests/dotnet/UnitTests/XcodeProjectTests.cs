@@ -25,10 +25,17 @@ namespace Xamarin.Tests {
 			File.WriteAllText (project, newProjContent);
 		}
 
-		void AssertXcFrameworkOutput (ApplePlatform platform, string testDir, string xcodeProjName, string config = "Debug")
+		bool UsesCompressedXcodeBindingResourcePackage (ApplePlatform platform, string mode = "auto")
+		{
+			if (OperatingSystem.IsWindows () && string.Equals (mode, "auto", StringComparison.OrdinalIgnoreCase))
+				return false;
+			return UsesCompressedBindingResourcePackage (platform, mode);
+		}
+
+		void AssertXcFrameworkOutput (ApplePlatform platform, string testDir, string xcodeProjName, string config = "Debug", string mode = "auto")
 		{
 			var frameworkName = $"{xcodeProjName}{platform.AsString ()}.xcframework";
-			if (!UsesCompressedBindingResourcePackage (platform)) {
+			if (!UsesCompressedXcodeBindingResourcePackage (platform, mode)) {
 				var expectedXcodeFxOutput = Path.Combine (testDir, "bin", config, platform.ToFramework (), $"{TestName}.resources", frameworkName + (OperatingSystem.IsWindows () ? ".zip" : ""));
 				Assert.That (expectedXcodeFxOutput, Does.Exist, $"Expected xcframework output '{expectedXcodeFxOutput}' did not exist.");
 			} else {
@@ -102,10 +109,10 @@ namespace Xamarin.Tests {
 			projProps ["Configuration"] = projConfig;
 			DotNet.AssertBuild (proj, properties: projProps);
 			string expectedXcodeFxOutput;
-			if (UsesCompressedBindingResourcePackage (platform)) {
+			if (UsesCompressedXcodeBindingResourcePackage (platform)) {
 				expectedXcodeFxOutput = Path.Combine (testDir, "bin", projConfig, platform.ToFramework (), $"{TestName}.resources.zip");
 			} else {
-				expectedXcodeFxOutput = Path.Combine (testDir, "bin", projConfig, platform.ToFramework (), $"{TestName}.resources", $"{xcodeProjName}{platform.AsString ()}.xcframework");
+				expectedXcodeFxOutput = Path.Combine (testDir, "bin", projConfig, platform.ToFramework (), $"{TestName}.resources", $"{xcodeProjName}{platform.AsString ()}.xcframework" + (OperatingSystem.IsWindows () ? ".zip" : ""));
 			}
 			Assert.That (expectedXcodeFxOutput, createNativeReference ? Does.Exist : Does.Not.Exist, $"Expected xcframework output '{expectedXcodeFxOutput}' to exist when CreateNativeReference=true.");
 		}
@@ -135,8 +142,8 @@ namespace Xamarin.Tests {
 			FileHelpers.CopyDirectory (Path.Combine (XCodeTestProjectDir, xcodeProjName), xcodeProjDir);
 			var synchronizedDirectory = Path.Combine (xcodeProjDir, "SynchronizedSources");
 			Directory.CreateDirectory (synchronizedDirectory);
-			var synchronizedSource = Path.Combine (synchronizedDirectory, "Original.swift");
-			File.WriteAllText (synchronizedSource, "enum RemoteSourceRename { case value }\n");
+			var synchronizedSource = Path.Combine (synchronizedDirectory, "Original.m");
+			File.WriteAllText (synchronizedSource, "void RemoteNativeSource (void) {}\n");
 			var projectFile = Path.Combine (xcodeProjDir, $"{xcodeProjName}.xcodeproj", "project.pbxproj");
 			var projectContents = File.ReadAllText (projectFile)
 				.Replace ("/* Begin PBXGroup section */", "ABCDEF012345678901234567 = { isa = PBXFileSystemSynchronizedRootGroup; path = SynchronizedSources; sourceTree = \"<group>\"; };\n/* Begin PBXGroup section */")
@@ -152,7 +159,7 @@ namespace Xamarin.Tests {
 			properties ["CompressBindingResourcePackage"] = "true";
 			var rv = DotNet.AssertBuild (proj, properties);
 			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_BuildXcodeProjects", "Initial Xcode build");
-			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName);
+			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName, mode: "true");
 			var resourcePackage = Path.Combine (testDir, "bin", "Debug", ApplePlatform.iOS.ToFramework (), $"{TestName}.resources.zip");
 			using (var archive = System.IO.Compression.ZipFile.OpenRead (resourcePackage)) {
 				var frameworkZip = archive.GetEntry ($"{xcodeProjName}{ApplePlatform.iOS.AsString ()}.xcframework.zip")
@@ -166,7 +173,7 @@ namespace Xamarin.Tests {
 
 			rv = DotNet.AssertBuild (proj, properties);
 			AssertTargetNotExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_BuildXcodeProjects", "Unchanged Xcode project");
-			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName);
+			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName, mode: "true");
 
 			var copiedFramework = Directory.GetFiles (Path.Combine (testDir, "obj"), $"{xcodeProjName}{ApplePlatform.iOS.AsString ()}.xcframework.zip", SearchOption.AllDirectories).Single ();
 			File.Delete (copiedFramework);
@@ -179,7 +186,7 @@ namespace Xamarin.Tests {
 			var bindingTargets = BinLog.GetAllTargets (rv.BinLogPath);
 			AssertTargetNotExecuted (bindingTargets, "_BuildXcodeProjects", "Changed binding source");
 			AssertTargetExecuted (bindingTargets, "_CreateBindingResourcePackage", "Changed binding source resources");
-			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName);
+			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName, mode: "true");
 
 			var source = Directory.GetFiles (xcodeProjDir, "*.swift", SearchOption.AllDirectories).First ();
 			File.AppendAllText (source, "\n");
@@ -187,18 +194,22 @@ namespace Xamarin.Tests {
 			var targets = BinLog.GetAllTargets (rv.BinLogPath);
 			AssertTargetExecuted (targets, "_BuildXcodeProjects", "Changed Xcode source");
 			AssertTargetExecuted (targets, "_CreateBindingResourcePackage", "Changed binding resources");
-			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName);
+			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName, mode: "true");
 
-			var renamedSource = Path.Combine (synchronizedDirectory, "Renamed.swift");
+			File.AppendAllText (synchronizedSource, "\n");
+			rv = DotNet.AssertBuild (proj, properties);
+			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_BuildXcodeProjects", "Changed Objective-C source");
+
+			var renamedSource = Path.Combine (synchronizedDirectory, "Renamed.m");
 			File.Move (synchronizedSource, renamedSource);
 			rv = DotNet.AssertBuild (proj, properties);
 			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_BuildXcodeProjects", "Renamed synchronized source");
-			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName);
+			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName, mode: "true");
 
 			File.Delete (renamedSource);
 			rv = DotNet.AssertBuild (proj, properties);
 			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_BuildXcodeProjects", "Deleted synchronized source");
-			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName);
+			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName, mode: "true");
 
 			var appDir = Cache.CreateTemporaryDirectory ($"{TestName}App");
 			DotNet.AssertNew (appDir, "ios", name: "Consumer");
@@ -210,6 +221,15 @@ namespace Xamarin.Tests {
 				    <HintPath>{assembly}</HintPath>
 				  </Reference>
 				</ItemGroup>
+				<Target Name="CopyConsumerBundle" AfterTargets="Codesign" Condition="'$(IsMacEnabled)' == 'true'">
+				  <Zip
+				      SessionId="$(BuildSessionId)"
+				      OutputFile="$(DeviceSpecificIntermediateOutputPath)AppBundle.zip"
+				      Sources="$(_AppBundlePath)"
+				      WorkingDirectory="$(_AppBundlePath)">
+				    <Output TaskParameter="OutputFile" ItemName="FileWrites" />
+				  </Zip>
+				</Target>
 				</Project>
 				"""));
 			var appProperties = GetDefaultProperties (runtimeIdentifiers: "iossimulator-arm64", includeRemoteProperties: true);
@@ -218,7 +238,6 @@ namespace Xamarin.Tests {
 				Console.WriteLine (RemoteXcodeBinding.SwiftBindTest.GetString ("Nested XCFramework"));
 						return true;
 				"""));
-			appProperties ["CopyAppBundleToWindows"] = "true";
 			DotNet.AssertBuild (appProject, appProperties);
 			var appBundle = Path.Combine (GetObjDir (appProject, ApplePlatform.iOS, "iossimulator-arm64"), "AppBundle.zip");
 			using (var archive = System.IO.Compression.ZipFile.OpenRead (appBundle)) {
@@ -232,7 +251,7 @@ namespace Xamarin.Tests {
 			Assert.That (resourcePackage, Does.Not.Exist, "Clean binding resources");
 
 			DotNet.AssertBuild (proj, properties);
-			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName);
+			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName, mode: "true");
 		}
 
 		[Test]
@@ -314,9 +333,11 @@ public class Binding
 			List<string> zipContent = ZipHelpers.List (expectedNupkgOutput);
 			var tfm = platform.ToFrameworkWithPlatformVersion (isExecutable: false);
 			var expectedFxPath = $"lib/{tfm}/{TestName}.resources/{xcodeProjName}{platform.AsString ()}.xcframework/Info.plist";
-			if (UsesCompressedBindingResourcePackage (platform)) {
+			if (UsesCompressedXcodeBindingResourcePackage (platform)) {
 				zipContent = ZipHelpers.ListInnerZip (expectedNupkgOutput, $"lib/{tfm}/{TestName}.resources.zip");
 				expectedFxPath = $"{xcodeProjName}{platform.AsString ()}.xcframework/Info.plist";
+			} else if (OperatingSystem.IsWindows ()) {
+				expectedFxPath = Path.Combine ("lib", tfm, $"{TestName}.resources", $"{xcodeProjName}{platform.AsString ()}.xcframework.zip");
 			}
 			Assert.That (zipContent, Does.Contain (expectedFxPath), $"Expected xcframework output was not found in '{expectedNupkgOutput}'.");
 		}
@@ -349,8 +370,8 @@ public class Binding
 			var rv = DotNet.AssertBuild (proj, properties);
 			var allTargets = BinLog.GetAllTargets (rv.BinLogPath);
 			AssertTargetExecuted (allTargets, "_BuildXcodeProjects", "First _BuildXcodeProjects");
-			var expectedXcodeFxOutput = Path.Combine (testDir, "bin", "Debug", platform.ToFramework (), $"{TestName}.resources", $"{xcodeProjName}{platform.AsString ().ToLower ()}.xcframework");
-			if (UsesCompressedBindingResourcePackage (platform))
+			var expectedXcodeFxOutput = Path.Combine (testDir, "bin", "Debug", platform.ToFramework (), $"{TestName}.resources", $"{xcodeProjName}{platform.AsString ()}.xcframework" + (OperatingSystem.IsWindows () ? ".zip" : ""));
+			if (UsesCompressedXcodeBindingResourcePackage (platform))
 				expectedXcodeFxOutput = Path.Combine (testDir, "bin", "Debug", platform.ToFramework (), $"{TestName}.resources.zip");
 			Assert.That (expectedXcodeFxOutput, Does.Exist, $"Expected xcframework output '{expectedXcodeFxOutput}' did not exist.");
 			var outputFxFirstWriteTime = File.GetLastWriteTime (expectedXcodeFxOutput);

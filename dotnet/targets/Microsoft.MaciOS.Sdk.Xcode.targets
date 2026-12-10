@@ -42,11 +42,7 @@ This file contains MSBuild targets that support building Xcode framework project
       <_AllXcbFiles Include="%(XcodeProject.RootDir)%(XcodeProject.Directory)/**/*"
           Exclude="@(_XcbOutputDirectories->'%(FullPath)/**/*')"
           Condition= " Exists('%(XcodeProject.RootDir)%(XcodeProject.Directory)') "/>
-      <_XcbInputs Include="@(_AllXcbFiles)"
-          Condition="  '%(Extension)' == '.swift'
-                    or '%(Extension)' == '.h'
-                    or '%(Extension)' == '.pbxproj'
-                    or '%(Extension)' == '.xcworkspace' " />
+      <_XcbInputs Include="@(_AllXcbFiles)" />
       <_XcbInputs Include="$(MSBuildProjectFullPath)" />
     </ItemGroup>
     <MakeDir Directories="$(_XcodeProjectDefaultOutputPathRoot)" />

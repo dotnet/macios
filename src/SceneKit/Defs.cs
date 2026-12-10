@@ -157,7 +157,7 @@ namespace SceneKit {
 		Forward,
 		/// <summary>Shadows are calculated during post-processing.</summary>
 		Deferred,
-		/// <summary>To be added.</summary>
+		/// <summary>The light doesn't illuminate the scene, it only casts shadows. In this mode, gobos act as shadow projectors.</summary>
 		Modulated,
 	}
 

@@ -1519,8 +1519,6 @@ public partial class Generator : IMemberGatherer {
 		m.Close ();
 
 		foreach (var type in api.IgnoredInterfaces) {
-			if (notification_event_arg_types.ContainsKey (type))
-				continue;
 			if (AttributeManager.GetIgnoredInterfaceAttributes<System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessageAttribute> (type).Any (attribute => attribute.Category == "bgen" && attribute.CheckId == "BI1130"))
 				continue;
 			if (ReflectionExtensions.IsUnavailable (AttributeManager.GetIgnoredInterfaceAttributes<AvailabilityBaseAttribute> (type), CurrentPlatform))

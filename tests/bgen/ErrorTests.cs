@@ -182,7 +182,6 @@ namespace RecognizedInterfaces {
 	[System.Runtime.Versioning.UnsupportedOSPlatform (""windows"")]
 	interface UnavailableManagedInterface {}
 
-	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage (""bgen"", ""BI1130"", Justification = ""Inlined into BoundClass."")]
 	interface NotificationContainer {
 		[Notification (typeof (NotificationArguments))]
 		[Field (""ChangedNotification"", LibraryName = ""__Internal"")]
@@ -248,22 +247,25 @@ namespace CoreSourceInterfaces {{
 			bgen.AssertType ("CoreSourceInterfaces.IManaged");
 		}
 
-		[TestCase (Profile.iOS, false)]
-		[TestCase (Profile.iOS, true)]
-		[TestCase (Profile.macOSMobile, false)]
-		[TestCase (Profile.macOSMobile, true)]
-		public void BI1130_UnusedNotificationReferences (Profile profile, bool disableWarning)
+		[TestCase (Profile.iOS)]
+		[TestCase (Profile.macOSMobile)]
+		public void BI1130_ReferencedInterfaces (Profile profile)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
 			var bgen = new BGenTool {
 				Profile = profile,
-				NoWarn = disableWarning ? "1130" : null,
+				WarnAsError = "1130",
 			};
 			bgen.CreateTemporaryBinding (@"
 using Foundation;
 using ObjCRuntime;
 
 namespace UnusedNotifications {
+	interface BaseHelper {}
+
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage (""bgen"", ""BI1130"")]
+	interface UnusedDerivedHelper : BaseHelper {}
+
 	class ManagedHelper {
 		[System.Runtime.Versioning.UnsupportedOSPlatform (""windows"")]
 		public string Value { get; }
@@ -271,6 +273,7 @@ namespace UnusedNotifications {
 
 	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage (""bgen"", ""BI1130"")]
 	interface UnusedHelper {
+		[System.Runtime.Versioning.UnsupportedOSPlatform (""windows"")]
 		[Notification (typeof (UnusedArguments))]
 		[Field (""UnusedNotification"", LibraryName = ""__Internal"")]
 		NSString UnusedNotification { get; }
@@ -301,14 +304,8 @@ namespace UnusedNotifications {
 	interface UnavailableArguments {}
 	interface UnavailableTypeArguments {}
 }");
-			bgen.AssertExecute ("notification references that do not generate event arguments");
-			if (disableWarning) {
-				bgen.AssertNoWarnings ();
-				return;
-			}
-			foreach (var name in new [] { "UnusedArguments", "NonFieldArguments", "UnavailableArguments", "UnavailableTypeArguments" })
-				bgen.AssertWarning (1130, $"The interface 'UnusedNotifications.{name}' is being ignored because it does not have a [BaseType], [Protocol], [Static], [Partial] or [StrongDictionary] attribute.");
-			bgen.AssertWarningCount (4);
+			bgen.AssertExecute ("base interfaces and notification arguments referenced by unused or unavailable definitions");
+			bgen.AssertNoWarnings ();
 		}
 
 		[Test]

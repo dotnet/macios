@@ -361,8 +361,10 @@ Attributes on base interfaces do not apply to derived interfaces.
 
 Protocol placeholders such as `IFoo`, paired with a `[Protocol] Foo` definition
 in the same namespace and assembly, are recognized and do not produce this warning.
-This also applies to global and nested protocol pairs. Interfaces used by
-`[Notification (typeof (...))]` to generate event arguments are recognized too.
+This also applies to global and nested protocol pairs. Interfaces inherited by
+other interfaces do not produce this warning, even if the derived interface is
+not generated. Interfaces referenced by `[Notification (typeof (...))]` are also
+exempt, even if the notification is not generated.
 
 To fix this warning, add the appropriate binding attribute to the interface. If
 the interface is managed code rather than a binding definition, move it to a

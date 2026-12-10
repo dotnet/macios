@@ -1365,7 +1365,6 @@ namespace MediaPlayer {
 	[Deprecated (PlatformName.iOS, 9, 0)]
 	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
-	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Notification argument definition is also compiled on platforms where its notification is unavailable.")]
 	interface MPMoviePlayerFinishedEventArgs {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
@@ -1379,7 +1378,6 @@ namespace MediaPlayer {
 	[Deprecated (PlatformName.iOS, 9, 0)]
 	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
-	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Notification argument definition is also compiled on platforms where its notification is unavailable.")]
 	interface MPMoviePlayerFullScreenEventArgs {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
@@ -1399,7 +1397,6 @@ namespace MediaPlayer {
 	[Deprecated (PlatformName.iOS, 9, 0)]
 	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
-	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Notification argument definition is also compiled on platforms where its notification is unavailable.")]
 	interface MPMoviePlayerThumbnailEventArgs {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
@@ -1425,7 +1422,6 @@ namespace MediaPlayer {
 	[Deprecated (PlatformName.iOS, 9, 0)]
 	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
-	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Notification argument definition is also compiled on platforms where its notification is unavailable.")]
 	interface MPMoviePlayerTimedMetadataEventArgs {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>

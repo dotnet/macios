@@ -538,6 +538,16 @@ public class AttributeManager {
 		return result;
 	}
 
+	public NotificationAttribute [] GetNotificationAttributes (PropertyInfo property)
+	{
+		var notificationType = ConvertTypeToMeta (typeof (NotificationAttribute));
+		var attributes = GetAttributes (property).Where (attribute => {
+			var attributeType = ConvertTypeToMeta (attribute.GetAttributeType ());
+			return attributeType == notificationType || attributeType.IsSubclassOf (notificationType);
+		}).ToArray ();
+		return FilterAttributes<NotificationAttribute> (attributes, property);
+	}
+
 	public T [] GetIgnoredInterfaceAttributes<T> (Type type) where T : System.Attribute
 	{
 		var attributes = GetAttributes (type).Where (attribute => {

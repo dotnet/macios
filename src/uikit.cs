@@ -851,7 +851,6 @@ namespace UIKit {
 #pragma warning restore 618
 	}
 
-	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Members are inlined into the implementing bindings.")]
 	interface UIAccessibility {
 		[Export ("isAccessibilityElement")]
 		bool IsAccessibilityElement { get; set; }
@@ -1648,7 +1647,6 @@ namespace UIKit {
 	}
 
 	[MacCatalyst (13, 1)]
-	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Members are inlined into the implementing bindings.")]
 	interface UIAccessibilityFocus {
 		[Export ("accessibilityElementDidBecomeFocused")]
 		void AccessibilityElementDidBecomeFocused ();
@@ -1665,7 +1663,6 @@ namespace UIKit {
 	}
 
 	[MacCatalyst (13, 1)]
-	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Members are inlined into the implementing bindings.")]
 	interface UIAccessibilityAction {
 		[Export ("accessibilityIncrement")]
 		void AccessibilityIncrement ();
@@ -1691,7 +1688,6 @@ namespace UIKit {
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	// NSObject category inlined in UIResponder
-	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Members are inlined into the implementing bindings.")]
 	interface UIAccessibilityDragging {
 		[NullAllowed, Export ("accessibilityDragSourceDescriptors", ArgumentSemantic.Copy)]
 		UIAccessibilityLocationDescriptor [] AccessibilityDragSourceDescriptors { get; set; }
@@ -2937,7 +2933,6 @@ namespace UIKit {
 
 	/// <summary>Provides data for the  event.</summary>
 	[MacCatalyst (13, 1)]
-	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Notification argument definition is also compiled on platforms where its notification is unavailable.")]
 	interface UIStatusBarFrameChangeEventArgs {
 		/// <summary>The RectangleF defining the Frame of the UIStatusBar.</summary>
 		///         <value>To be added.</value>
@@ -2948,7 +2943,6 @@ namespace UIKit {
 
 	/// <summary>Provides data for the  event.</summary>
 	[MacCatalyst (13, 1)]
-	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Notification argument definition is also compiled on platforms where its notification is unavailable.")]
 	interface UIStatusBarOrientationChangeEventArgs {
 		/// <summary>The new orientation of the status bar.</summary>
 		/// <value>The <see cref="UIKit.UIInterfaceOrientation" /> that the status bar changed to.</value>
@@ -9410,7 +9404,6 @@ namespace UIKit {
 
 	/// <summary>Provides data for the  event.</summary>
 	[MacCatalyst (13, 1)]
-	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Notification argument definition is also compiled on platforms where its notification is unavailable.")]
 	interface UIKeyboardEventArgs {
 		/// <summary>The initial frame for the keyboard and accessory input view before the animation starts.</summary>
 		///         <value>
@@ -34209,7 +34202,6 @@ namespace UIKit {
 		bool ShowsExpansionTextWhenTruncated { get; set; }
 	}
 
-	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Notification argument definition is also compiled on platforms where its notification is unavailable.")]
 	interface UIPointerLockStateDidChangeEventArgs {
 		[NoTV, iOS (14, 0)]
 		[MacCatalyst (14, 0)]

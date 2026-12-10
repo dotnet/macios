@@ -704,9 +704,18 @@ public class TypeManager {
 		var types = new List<Type> ();
 		var strongDictionaries = new List<Type> ();
 		var ignoredInterfaces = new List<Type> ();
+		var referencedInterfaces = new HashSet<Type> ();
 		var apiTypes = api.GetTypes ();
 
 		foreach (var t in apiTypes) {
+			if (t.IsInterface)
+				referencedInterfaces.UnionWith (t.GetInterfaces ());
+			foreach (var property in t.GetProperties ()) {
+				foreach (var notification in AttributeManager.GetNotificationAttributes (property)) {
+					if (notification.Type is not null)
+						referencedInterfaces.Add (notification.Type);
+				}
+			}
 			var isStrongDictionary = AttributeManager.HasAttribute<StrongDictionaryAttribute> (t);
 			if ((processEnums && t.IsEnum) ||
 				AttributeManager.HasAttribute<BaseTypeAttribute> (t) ||
@@ -727,7 +736,7 @@ public class TypeManager {
 		Array.Sort (typesArray, (a, b) => string.CompareOrdinal (a.FullName, b.FullName));
 
 		return new (typesArray, strongDictionaries.ToArray (), api) {
-			IgnoredInterfaces = ignoredInterfaces.ToArray (),
+			IgnoredInterfaces = ignoredInterfaces.Where (type => !referencedInterfaces.Contains (type)).ToArray (),
 		};
 	}
 }

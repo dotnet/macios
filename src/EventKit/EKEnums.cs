@@ -340,6 +340,7 @@ namespace EventKit {
 #if MONOMAC
 	// untyped enum -> EKTypes.h (but not in the iOS SDK, only OSX)
 	// turned into a typed (NSInteger) enum in El Capitan (and also an NSInteger in watchOS)
+	/// <summary>Specifies the kind of action an alarm takes when it fires.</summary>
 	[Native]
 	public enum EKAlarmType : long {
 		/// <summary>A display alarm that shows a visual notification.</summary>

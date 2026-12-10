@@ -525,7 +525,9 @@
 			SessionId="$(BuildSessionId)"
 			DynamicLibrary="@(_CreatedFrameworkExecutableFromDylibs)"
 			FixupLibraryReferences="true"
+			InstallNameToolPath="$(InstallNameToolPath)"
 			IntermediateNativeLibraryDir="$(_ComputeFrameworksForDylibsIntermediatePath)"
+			MaxDegreeOfParallelism="$(InstallNameToolMaxDegreeOfParallelism)"
 			SdkDevPath="$(_SdkDevPath)"
 		/>
 	</Target>

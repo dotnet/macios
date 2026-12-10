@@ -64,6 +64,7 @@ pr:
     - tools/mtouch/README.md
     - msbuild/Xamarin.Localization.MSBuild/README.md
     - '**/TranslatedAssemblies/*.*.resx'
+    - 'dotnet/Templates/**/.template.config/localize/templatestrings.*.json'
     - 'macios/Localize/**'
 
 extends:
@@ -100,6 +101,8 @@ extends:
         exclude:
         - repository: yaml-templates
     stages:
+    - template: templates/governance/devskim.yml
+
     - template: templates/main-stage.yml
       parameters:
         xcodeChannel: $(xcodeChannel)

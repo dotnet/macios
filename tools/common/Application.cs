@@ -63,6 +63,7 @@ namespace Xamarin.Bundler {
 	}
 
 	public partial class Application : IToolLog {
+		public Dictionary<int, ErrorHelper.WarningLevel>? WarningLevels { get; set; }
 		public Cache? Cache;
 		public string AppDirectory = ".";
 		public bool DeadStrip = true;

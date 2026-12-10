@@ -64,25 +64,26 @@ namespace AppKit {
 		EndsWith = 3,
 	}
 
+	/// <summary>Enumerates the character collections that map character identifiers (CIDs) to glyphs.</summary>
 	[NoMacCatalyst]
 	[Native]
 	public enum NSCharacterCollection : ulong {
-		/// <summary>Identity mapping (CID == NSGlyph)</summary>
+		/// <summary>The identity mapping, where the character identifier is the glyph.</summary>
 		IdentityMapping = 0,
 
-		/// <summary>Adobe-CNS1</summary>
+		/// <summary>The Adobe-CNS1 character collection (traditional Chinese).</summary>
 		AdobeCns1 = 1,
 
-		/// <summary>Adobe-GB1</summary>
+		/// <summary>The Adobe-GB1 character collection (simplified Chinese).</summary>
 		AdobeGb1 = 2,
 
-		/// <summary>Adobe-Japan1</summary>
+		/// <summary>The Adobe-Japan1 character collection.</summary>
 		AdobeJapan1 = 3,
 
-		/// <summary>Adobe-Japan2</summary>
+		/// <summary>The Adobe-Japan2 character collection.</summary>
 		AdobeJapan2 = 4,
 
-		/// <summary>Adobe-Korea1</summary>
+		/// <summary>The Adobe-Korea1 character collection.</summary>
 		AdobeKorea1 = 5,
 	}
 

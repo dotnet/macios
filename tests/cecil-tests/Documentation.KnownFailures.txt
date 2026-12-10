@@ -46995,7 +46995,6 @@ T:AppKit.NSButtonTouchBarItem
 T:AppKit.NSCachedImageRep
 T:AppKit.NSCandidateListTouchBarItem
 T:AppKit.NSCell
-T:AppKit.NSCharacterCollection
 T:AppKit.NSCIImageRep
 T:AppKit.NSClickGestureRecognizer
 T:AppKit.NSClipView

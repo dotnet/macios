@@ -1,4 +1,3 @@
-F:AppKit.NSApplicationPresentationOptions.DisableScreenCornerInteractions
 F:ARKit.ARErrorCode.GeoTrackingFailed
 F:ARKit.ARErrorCode.GeoTrackingNotAvailableAtLocation
 F:ARKit.ARErrorCode.HighResolutionFrameCaptureFailed

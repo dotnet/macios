@@ -296,7 +296,7 @@ namespace UIKit {
 		/// <remarks>
 		///   <para tool="threads">This can be used from a background thread.</para>
 		/// </remarks>
-		public static UIFont? SystemFontOfSize (nfloat size, UIFontWeight weight)
+		public static UIFont SystemFontOfSize (nfloat size, UIFontWeight weight)
 		{
 			return SystemFontOfSize (size, weight.GetWeight ());
 		}
@@ -304,24 +304,23 @@ namespace UIKit {
 		/// <summary>Returns the system monospaced font specialized for digits, in the specified size and weight.</summary>
 		/// <param name="size">The size of the font in points.</param>
 		/// <param name="weight">The weight of the font.</param>
-		/// <returns>The monospaced digit system font, or <see langword="null" /> if the font could not be created.</returns>
+		/// <returns>The monospaced digit system font.</returns>
 		/// <remarks>
 		///   <para tool="threads">This can be used from a background thread.</para>
 		/// </remarks>
-		public static UIFont? MonospacedDigitSystemFontOfSize (nfloat size, nfloat weight)
+		public static UIFont MonospacedDigitSystemFontOfSize (nfloat size, nfloat weight)
 		{
-			var ptr = _MonospacedDigitSystemFontOfSize (size, weight);
-			return ptr == IntPtr.Zero ? null : new UIFont (ptr);
+			return CreateSystemFont (_MonospacedDigitSystemFontOfSize (size, weight));
 		}
 
 		/// <summary>Gets the monospaced <see cref="UIFont" /> preferred by the system for displaying digits, of the specified <paramref name="fontSize" /> and <paramref name="weight" />.</summary>
 		/// <param name="fontSize">The size of the font in points.</param>
 		/// <param name="weight">The weight of the font.</param>
-		/// <returns>The monospaced digit system font, or <see langword="null" /> if the font could not be created.</returns>
+		/// <returns>The monospaced digit system font.</returns>
 		/// <remarks>
 		///   <para tool="threads">This can be used from a background thread.</para>
 		/// </remarks>
-		public static UIFont? MonospacedDigitSystemFontOfSize (nfloat fontSize, UIFontWeight weight)
+		public static UIFont MonospacedDigitSystemFontOfSize (nfloat fontSize, UIFontWeight weight)
 		{
 			return MonospacedDigitSystemFontOfSize (fontSize, weight.GetWeight ());
 		}
@@ -329,24 +328,32 @@ namespace UIKit {
 		/// <summary>Gets the monospaced system font of the specified size and weight.</summary>
 		/// <param name="size">The size of the font in points.</param>
 		/// <param name="weight">The weight of the font.</param>
-		/// <returns>The monospaced system font, or <see langword="null" /> if the font could not be created.</returns>
+		/// <returns>The monospaced system font.</returns>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("tvos")]
 		[SupportedOSPlatform ("maccatalyst")]
-		public static UIFont? GetMonospacedSystemFont (nfloat size, nfloat weight)
+		public static UIFont GetMonospacedSystemFont (nfloat size, nfloat weight)
 		{
-			var ptr = _MonospacedSystemFontOfSize (size, weight);
-			return ptr == IntPtr.Zero ? null : new UIFont (ptr);
+			return CreateSystemFont (_MonospacedSystemFontOfSize (size, weight));
 		}
 
 		/// <summary>Gets the monospaced system font of the specified size and weight.</summary>
 		/// <param name="size">The size of the font in points.</param>
 		/// <param name="weight">The weight of the font.</param>
-		/// <returns>The monospaced system font, or <see langword="null" /> if the font could not be created.</returns>
+		/// <returns>The monospaced system font.</returns>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("tvos")]
 		[SupportedOSPlatform ("maccatalyst")]
-		public static UIFont? GetMonospacedSystemFont (nfloat size, UIFontWeight weight) => GetMonospacedSystemFont (size, weight.GetWeight ());
+		public static UIFont GetMonospacedSystemFont (nfloat size, UIFontWeight weight) => GetMonospacedSystemFont (size, weight.GetWeight ());
+
+		static UIFont CreateSystemFont (IntPtr handle)
+		{
+			if (handle == IntPtr.Zero)
+				throw new InvalidOperationException ("UIKit did not return a system font.");
+
+			// Keep a separate managed wrapper for each caller, even when UIKit caches the font.
+			return new UIFont (handle);
+		}
 
 		// In this case we want to _always_ return a different managed instance
 		// so one can be disposed without affecting others
@@ -445,65 +452,60 @@ namespace UIKit {
 
 		/// <summary>Creates a system font of the specified size.</summary>
 		/// <param name="size">The size of the font in points.</param>
-		/// <returns>A new system <see cref="UIFont" /> of the specified size, or <see langword="null" /> if the font could not be created.</returns>
+		/// <returns>A new system <see cref="UIFont" /> of the specified size.</returns>
 		/// <remarks>
 		///   <para tool="threads">This can be used from a background thread.</para>
 		/// </remarks>
-		public static UIFont? SystemFontOfSize (nfloat size)
+		public static UIFont SystemFontOfSize (nfloat size)
 		{
-			var ptr = _SystemFontOfSize (size);
-			return ptr == IntPtr.Zero ? null : new UIFont (ptr);
+			return CreateSystemFont (_SystemFontOfSize (size));
 		}
 
 		/// <summary>Creates a system font of the specified size, weight, and width.</summary>
 		/// <param name="fontSize">The size of the font in points.</param>
 		/// <param name="weight">The weight of the font.</param>
 		/// <param name="width">The width of the font.</param>
-		/// <returns>A new system <see cref="UIFont" /> of the specified size, weight, and width, or <see langword="null" /> if the font could not be created.</returns>
+		/// <returns>A new system <see cref="UIFont" /> of the specified size, weight, and width.</returns>
 		[SupportedOSPlatform ("ios16.0")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos16.0")]
-		public static UIFont? SystemFontOfSize (nfloat fontSize, UIFontWeight weight, UIFontWidth width)
+		public static UIFont SystemFontOfSize (nfloat fontSize, UIFontWeight weight, UIFontWidth width)
 		{
-			var ptr = _SystemFontOfSize (fontSize, weight.GetWeight (), GetFontWidth (width));
-			return ptr == IntPtr.Zero ? null : new UIFont (ptr);
+			return CreateSystemFont (_SystemFontOfSize (fontSize, weight.GetWeight (), GetFontWidth (width)));
 		}
 
 		/// <summary>Returns the default system font in the specified <paramref name="size" /> and <paramref name="weight" />.</summary>
 		/// <param name="size">The size of the font in points.</param>
 		/// <param name="weight">The weight of the font.</param>
-		/// <returns>A new system <see cref="UIFont" /> of the specified size and weight, or <see langword="null" /> if the font could not be created.</returns>
+		/// <returns>A new system <see cref="UIFont" /> of the specified size and weight.</returns>
 		/// <remarks>
 		///   <para tool="threads">This can be used from a background thread.</para>
 		/// </remarks>
-		public static UIFont? SystemFontOfSize (nfloat size, nfloat weight)
+		public static UIFont SystemFontOfSize (nfloat size, nfloat weight)
 		{
-			var ptr = _SystemFontOfSize (size, weight);
-			return ptr == IntPtr.Zero ? null : new UIFont (ptr);
+			return CreateSystemFont (_SystemFontOfSize (size, weight));
 		}
 
 		/// <summary>Returns a bold system font of the specified size.</summary>
 		/// <param name="size">The size of the font in points.</param>
-		/// <returns>A new bold system <see cref="UIFont" /> of the specified size, or <see langword="null" /> if the font could not be created.</returns>
+		/// <returns>A new bold system <see cref="UIFont" /> of the specified size.</returns>
 		/// <remarks>
 		///   <para tool="threads">This can be used from a background thread.</para>
 		/// </remarks>
-		public static UIFont? BoldSystemFontOfSize (nfloat size)
+		public static UIFont BoldSystemFontOfSize (nfloat size)
 		{
-			var ptr = _BoldSystemFontOfSize (size);
-			return ptr == IntPtr.Zero ? null : new UIFont (ptr);
+			return CreateSystemFont (_BoldSystemFontOfSize (size));
 		}
 
 		/// <summary>Creates an italicized system font of the specified size.</summary>
 		/// <param name="size">The size of the font in points.</param>
-		/// <returns>A new italic system <see cref="UIFont" /> of the specified size, or <see langword="null" /> if the font could not be created.</returns>
+		/// <returns>A new italic system <see cref="UIFont" /> of the specified size.</returns>
 		/// <remarks>
 		///   <para tool="threads">This can be used from a background thread.</para>
 		/// </remarks>
-		public static UIFont? ItalicSystemFontOfSize (nfloat size)
+		public static UIFont ItalicSystemFontOfSize (nfloat size)
 		{
-			var ptr = _ItalicSystemFontOfSize (size);
-			return ptr == IntPtr.Zero ? null : new UIFont (ptr);
+			return CreateSystemFont (_ItalicSystemFontOfSize (size));
 		}
 
 		/// <summary>Returns a new font based on the current one, with the specified size.</summary>

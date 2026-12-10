@@ -237,12 +237,6 @@ F:CallKit.CXErrorCodeIncomingCallError.CallIsProtected
 F:CallKit.CXErrorCodeIncomingCallError.FilteredBySensitiveParticipants
 F:CallKit.CXErrorCodeIncomingCallError.FilteredDuringRestrictedSharingMode
 F:CallKit.CXErrorCodeRequestTransactionError.CallIsProtected
-F:CFNetwork.CFHTTPMessage.AuthenticationScheme.Basic
-F:CFNetwork.CFHTTPMessage.AuthenticationScheme.Default
-F:CFNetwork.CFHTTPMessage.AuthenticationScheme.Digest
-F:CFNetwork.CFHTTPMessage.AuthenticationScheme.Negotiate
-F:CFNetwork.CFHTTPMessage.AuthenticationScheme.NTLM
-F:CFNetwork.CFHTTPMessage.AuthenticationScheme.OAuth1
 F:ClassKit.CLSContextTopic.None
 F:ClassKit.CLSContextType.Course
 F:ClassKit.CLSContextType.Custom

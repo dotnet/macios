@@ -583,14 +583,15 @@ namespace SceneKit {
 		Lines = 1,
 	}
 
+	/// <summary>Specifies how a geometry tessellator smooths the tessellated surface.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNTessellationSmoothingMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No smoothing is done.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Smooth the surface using point-normal (PN) triangles.</summary>
 		PNTriangles,
-		/// <summary>To be added.</summary>
+		/// <summary>Smooth the surface using Phong tessellation.</summary>
 		Phong,
 	}
 	[MacCatalyst (13, 1)]

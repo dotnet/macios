@@ -50772,7 +50772,6 @@ T:SceneKit.SCNParticleProperty
 T:SceneKit.SCNPhysicsConeTwistJoint
 T:SceneKit.SCNReplicatorConstraint
 T:SceneKit.SCNSliderConstraint
-T:SceneKit.SCNTessellationSmoothingMode
 T:SceneKit.SCNTimingFunction
 T:ScreenCaptureKit.SCClipBufferingOutput
 T:ScreenCaptureKit.SCClipBufferingOutputExportCompletionHandler

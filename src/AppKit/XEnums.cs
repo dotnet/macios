@@ -50,16 +50,17 @@ namespace AppKit {
 		Reverted,
 	}
 
+	/// <summary>Specifies how the search text is matched by a <see cref="NSTextFinder" />.</summary>
 	[NoMacCatalyst]
 	[Native]
 	public enum NSTextFinderMatchingType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Matches text that contains the search text.</summary>
 		Contains = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Matches text that starts with the search text.</summary>
 		StartsWith = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Matches text that is the search text as a full word.</summary>
 		FullWord = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Matches text that ends with the search text.</summary>
 		EndsWith = 3,
 	}
 

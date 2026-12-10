@@ -47298,7 +47298,6 @@ T:AppKit.NSTextFieldGetCandidates
 T:AppKit.NSTextFieldSelectCandidate
 T:AppKit.NSTextFieldTextCheckingResults
 T:AppKit.NSTextFinder
-T:AppKit.NSTextFinderMatchingType
 T:AppKit.NSTextFinderSupport
 T:AppKit.NSTextInputContext
 T:AppKit.NSTextInsertionIndicator

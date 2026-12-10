@@ -441,7 +441,7 @@ namespace SceneKit {
 		Screen = 4,
 		/// <summary>Indicates that colors will be blended by replacing the destination with the source and ignoring the alpha channel.</summary>
 		Replace = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that colors will be blended by using the maximum of the source and destination values, ignoring the alpha channel.</summary>
 		[MacCatalyst (13, 1)]
 		Max = 6,
 	}

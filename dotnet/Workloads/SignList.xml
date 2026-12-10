@@ -167,6 +167,7 @@
     <FirstParty Include="Microsoft.MacCatalyst.dll" />
     <FirstParty Include="Microsoft.macOS.dll" />
     <FirstParty Include="Microsoft.tvOS.dll" />
+    <FirstParty Include="Sharpie.Bind.resources.dll" />
     <!-- Sign dylibs -->
     <MacDeveloperSign Include="native\*.dylib" />
     <MacDeveloperSign Include="libclang.dylib" />

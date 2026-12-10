@@ -317,21 +317,21 @@ namespace SceneKit {
 	// Utility enum
 	/// <summary>Enumerates semantics for geometry data.</summary>
 	public enum SCNGeometrySourceSemantics {
-		/// <summary>To be added.</summary>
+		/// <summary>Vertex positions.</summary>
 		Vertex,
-		/// <summary>To be added.</summary>
+		/// <summary>Surface normals.</summary>
 		Normal,
-		/// <summary>To be added.</summary>
+		/// <summary>Vertex colors.</summary>
 		Color,
-		/// <summary>To be added.</summary>
+		/// <summary>Texture coordinates.</summary>
 		Texcoord,
-		/// <summary>To be added.</summary>
+		/// <summary>Vertex crease values, used for subdivision surfaces.</summary>
 		VertexCrease,
-		/// <summary>To be added.</summary>
+		/// <summary>Edge crease values, used for subdivision surfaces.</summary>
 		EdgeCrease,
-		/// <summary>To be added.</summary>
+		/// <summary>Bone weights, used for skeletal animation.</summary>
 		BoneWeights,
-		/// <summary>To be added.</summary>
+		/// <summary>Bone indices, used for skeletal animation.</summary>
 		BoneIndices,
 	}
 

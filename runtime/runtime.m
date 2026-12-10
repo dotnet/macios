@@ -2687,7 +2687,7 @@ xamarin_c_vprintf (const char *format, va_list args)
 	int length = vasprintf (&formatted, format, args_copy);
 	va_end (args_copy);
 	if (length < 0) {
-		fprintf (stderr, PRODUCT ": Failed to format a log message: %s\n", strerror (errno));
+		xamarin_write_formatted (STDERR_FILENO, PRODUCT ": Failed to format a log message: %s\n", xamarin_error_description (errno).text);
 		return;
 	}
 
@@ -2695,7 +2695,7 @@ xamarin_c_vprintf (const char *format, va_list args)
 	NSString *message = [[NSString alloc] initWithBytes: formatted length: (NSUInteger) length encoding: NSUTF8StringEncoding];
 	free (formatted);
 	if (message == nil) {
-		fprintf (stderr, PRODUCT ": Failed to decode a log message as UTF-8\n");
+		xamarin_write_formatted (STDERR_FILENO, PRODUCT ": Failed to decode a log message as UTF-8\n");
 		return;
 	}
 

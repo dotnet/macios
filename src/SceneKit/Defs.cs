@@ -46,13 +46,13 @@ namespace SceneKit {
 		AOne,
 		/// <summary>Uses the luminance of colors. A luminance of 0.0 is opaque.</summary>
 		RgbZero,
-		/// <summary>To be added.</summary>
+		/// <summary>Ensures that one layer of transparency is drawn correctly.</summary>
 		[MacCatalyst (13, 1)]
 		SingleLayer = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Ensures that two layers of transparency are ordered and drawn correctly. Use this for transparent convex objects, such as cubes and spheres, when you want to see both their front and back faces.</summary>
 		[MacCatalyst (13, 1)]
 		DualLayer = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The default mode, which is the same as <see cref="AOne" />.</summary>
 		[MacCatalyst (13, 1)]
 		Default = AOne,
 	}

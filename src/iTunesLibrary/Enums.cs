@@ -46,43 +46,44 @@ namespace iTunesLibrary {
 		Pict = 8,
 	}
 
+	/// <summary>Specifies the media kind of an <see cref="ITLibMediaItem" />.</summary>
 	[Native]
 	public enum ITLibMediaItemMediaKind : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The media kind is unknown.</summary>
 		Unknown = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is a song.</summary>
 		Song = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is a movie.</summary>
 		Movie = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is an audio or video podcast.</summary>
 		Podcast = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is an audiobook.</summary>
 		Audiobook = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is a PDF file that is part of a music album.</summary>
 		PdfBooklet = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is a music video.</summary>
 		MusicVideo = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is a TV show.</summary>
 		TVShow = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is a QuickTime movie with embedded Flash. This value is deprecated.</summary>
 		InteractiveBooklet = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is a movie that isn't from the iTunes Store.</summary>
 		HomeVideo = 12,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is an iOS ringtone.</summary>
 		Ringtone = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is an iTunes Extra or an iTunes LP.</summary>
 		DigitalBooklet = 15,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is an iPhone or iPod touch app.</summary>
 		iOSApplication = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is a voice memo recorded on an iPod or iPhone.</summary>
 		VoiceMemo = 17,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is an iTunes U audio or video file.</summary>
 		iTunesU = 18,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is an EPUB or iBooks Author book.</summary>
 		Book = 19,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is a PDF file that is treated as a book, unless the user changes it.</summary>
 		PdfBook = 20,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is an iOS alert tone that isn't a protected ringtone.</summary>
 		AlertTone = 21,
 	}
 

@@ -241,8 +241,6 @@ void xamarin_capture_debugging_settings ()
 		captured_debug_connection_timeout = evar;
 		unsetenv ("__XAMARIN_DEBUG_CONNECTION_TIMEOUT__");
 	}
-
-	unsetenv ("__XAMARIN_DEBUG_CONNECT_TIMEOUT__");
 }
 
 static bool

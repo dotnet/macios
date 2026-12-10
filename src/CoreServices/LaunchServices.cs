@@ -26,20 +26,19 @@
 using CoreFoundation;
 
 namespace CoreServices {
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies the roles an app can claim for a document type or URL scheme.</summary>
 	[Flags]
 	public enum LSRoles/*Mask*/ : uint /* always 32-bit uint */
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>The app makes no claim about supporting the type or scheme.</summary>
 		None = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The app can view items of the type.</summary>
 		Viewer = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The app can edit items of the type or scheme.</summary>
 		Editor = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The app can run items of the type.</summary>
 		Shell = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Any role. Use this value when the role doesn't matter.</summary>
 		All = 0xffffffff,
 	}
 

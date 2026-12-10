@@ -898,6 +898,15 @@ namespace Xamarin.Tests {
 			DotNet.AssertBuild (extensionProjectPath, extensionProperties);
 			result = DotNet.AssertBuild (projectPath, properties);
 			AssertExtensionFrameworks (result.BinLogPath, true, "Extension opts out");
+
+			// Check that opting back in clears the previous opt-out without repeating the rebuilds for every case.
+			if (!nestedExtension && extensionRuntimeIdentifier is null) {
+				extensionProperties ["NoSymbolStrip"] = "false";
+				extensionProperties ["NoDSymUtil"] = "false";
+				DotNet.AssertBuild (extensionProjectPath, extensionProperties);
+				result = DotNet.AssertBuild (projectPath, properties);
+				AssertExtensionFrameworks (result.BinLogPath, false, "Extension opts back in");
+			}
 		}
 
 		[Test]

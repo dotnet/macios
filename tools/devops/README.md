@@ -116,11 +116,11 @@ Both `build-pipeline.yml` and `build-pull-request.yml` include the independent
 `templates/governance/devskim.yml` stage. It runs without Xcode or a product build,
 using `Microsoft.CST.DevSkim.CLI` **1.0.100** on a Linux agent with .NET 10.
 It follows the existing pipelines' branch and path triggers.
-The test pipelines include the same scan stage, and the simulator tests stage
-depends on it. A failed scan prevents simulator tests from running and fails the
-test pipeline, blocking PRs until the DevSkim issues are fixed. Test-pipeline
-scans retain their reports in pipeline artifacts; VSDrops and GitHub publication
-remain in the main CI and PR build pipelines.
+The test pipelines include the same scan stage. It runs in parallel with build
+and test stages. A failed scan still fails the pipeline and blocks PRs without
+preventing simulator tests from running. Test-pipeline scans retain their reports
+in pipeline artifacts; VSDrops and GitHub publication remain in the main CI and
+PR build pipelines.
 Installation explicitly uses the repository's top-level `NuGet.config`, which
 includes the `dotnet-public` Azure Artifacts mirror and clears inherited sources.
 This avoids direct nuget.org access on network-isolated agents.

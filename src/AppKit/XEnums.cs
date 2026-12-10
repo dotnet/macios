@@ -32,20 +32,21 @@ namespace AppKit {
 		Guesses,
 	}
 
+	/// <summary>Specifies how the user responded to an automatic correction.</summary>
 	[NoMacCatalyst]
 	[Native]
 	public enum NSCorrectionResponse : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The user didn't respond.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>The user accepted the correction.</summary>
 		Accepted,
-		/// <summary>To be added.</summary>
+		/// <summary>The user rejected the correction.</summary>
 		Rejected,
-		/// <summary>To be added.</summary>
+		/// <summary>The user ignored the correction and kept going.</summary>
 		Ignored,
-		/// <summary>To be added.</summary>
+		/// <summary>The user accepted the correction, and then changed the corrected word to something other than the original word.</summary>
 		Edited,
-		/// <summary>To be added.</summary>
+		/// <summary>The user accepted the correction, and then reverted it back to the original word.</summary>
 		Reverted,
 	}
 

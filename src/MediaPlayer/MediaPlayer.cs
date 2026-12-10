@@ -132,11 +132,11 @@ namespace MediaPlayer {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 	[Native]
 	public enum MPMovieSourceType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The source type is unknown.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The movie is loaded from a file.</summary>
 		File,
-		/// <summary>To be added.</summary>
+		/// <summary>The movie is streamed.</summary>
 		Streaming,
 	}
 

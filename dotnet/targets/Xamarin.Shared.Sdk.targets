@@ -290,7 +290,6 @@
 		<!-- not inner build for multi-rid build (single-rid build or outer build for multi-rid build) -->
 		<CreateAppBundleDependsOn Condition="'$(_IsMultiRidBuild)' != 'true'">
 			_CreateDebugSettings;
-			_CreateDebugConfiguration;
 			_CompileEntitlements;
 			$(CreateAppBundleDependsOn);
 		</CreateAppBundleDependsOn>

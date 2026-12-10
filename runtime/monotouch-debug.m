@@ -238,22 +238,6 @@ void xamarin_capture_debugging_settings ()
 	unsetenv ("__XAMARIN_DEBUG_CONNECT_TIMEOUT__");
 }
 
-static bool
-parse_debug_configuration_number (const char *text, long maximum, long *value)
-{
-	char *end = NULL;
-	errno = 0;
-	long parsed = strtol (text, &end, 10);
-	if (end == text || errno == ERANGE || parsed < 0 || parsed > maximum)
-		return false;
-	while (isspace ((unsigned char) *end))
-		end++;
-	if (*end != 0)
-		return false;
-	*value = parsed;
-	return true;
-}
-
 void monotouch_configure_debugging ()
 {
 	xamarin_track_finished_launching ();
@@ -402,38 +386,6 @@ void monotouch_configure_debugging ()
 		}
 	}
 #endif
-
-	// Finally, fall back to loading values from MonoTouchDebugConfiguration.txt
-	NSString *conf_path = [bundle_path stringByAppendingPathComponent:@"MonoTouchDebugConfiguration.txt"];
-	NSError *read_error = nil;
-	NSString *debug_conf = [NSString stringWithContentsOfFile: conf_path encoding: NSUTF8StringEncoding error: &read_error];
-	if (debug_conf != nil) {
-		bool add_hosts = [hosts count] == 0;
-		for (NSString *configuration_line in [debug_conf componentsSeparatedByCharactersInSet: [NSCharacterSet newlineCharacterSet]]) {
-			const char *line = [configuration_line UTF8String];
-			if (!strncmp ("IP: ", line, 4)) {
-				if (add_hosts) {
-					NSString *ip = [NSString stringWithUTF8String: line + 4];
-					if (![hosts containsObject: ip]) {
-						[hosts addObject: ip];
-						LOG (PRODUCT ": Added IP to look for the IDE: %s\n", [ip UTF8String]);
-					}
-				}
-			} else if (!strncmp ("USB Debugging: ", line, 15) && (connection_mode == NULL || !strcmp (connection_mode, "default"))) {
-#if defined(__aarch64__)
-				debugging_mode = !strncmp ("USB Debugging: 1", line, 16) ? DebuggingModeUsb : DebuggingModeWifi;
-#endif
-			} else if (!strncmp ("Port: ", line, 6) && monodevelop_port == -1) {
-				long port;
-				if (parse_debug_configuration_number (line + 6, UINT16_MAX, &port) && port > 0)
-					monodevelop_port = port;
-				else
-					PRINT (PRODUCT ": Invalid port in debugger configuration: %s", line + 6);
-			}
-		}
-	} else if (![[read_error domain] isEqualToString: NSCocoaErrorDomain] || [read_error code] != NSFileReadNoSuchFileError) {
-		PRINT (PRODUCT ": Could not read debugger configuration '%s': %s", [conf_path UTF8String], [[read_error description] UTF8String]);
-	}
 
 	if (debug_enabled) {
 		// connection_mode is set from the command line, and will override any other setting

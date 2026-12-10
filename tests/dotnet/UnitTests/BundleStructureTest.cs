@@ -348,8 +348,6 @@ namespace Xamarin.Tests {
 			case ApplePlatform.TVOS:
 				expectedFiles.Add ("BundleStructure");
 				expectedFiles.Add ("Info.plist");
-				if (!isReleaseBuild)
-					expectedFiles.Add ("MonoTouchDebugConfiguration.txt");
 				expectedFiles.Add ("PkgInfo");
 				if (!isReleaseBuild) {
 					expectedFiles.Add ("Settings.bundle");
@@ -357,9 +355,6 @@ namespace Xamarin.Tests {
 				}
 				break;
 			case ApplePlatform.MacCatalyst:
-				if (!isReleaseBuild)
-					expectedFiles.Add (Path.Combine ("Contents", "Resources", "MonoTouchDebugConfiguration.txt"));
-				goto case ApplePlatform.MacOSX;
 			case ApplePlatform.MacOSX:
 				expectedFiles.Add ("Contents");
 				expectedFiles.Add (Path.Combine ("Contents", "Info.plist"));

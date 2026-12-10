@@ -3082,24 +3082,8 @@ A security error occurred while stripping debugging symbols from the application
  MT7xxx msbuild errors
   -->
 
-<a name="MT7001"></a>
-
-### MT7001: Could not resolve host IPs for WiFi debugger settings.
-
-*MSBuild task: DetectDebugNetworkConfigurationTaskBase*
-
-Troubleshooting steps:
-
-- try to run `csharp -e 'System.Net.Dns.GetHostEntry (System.Net.Dns.GetHostName ()).AddressList'` (that should give you an IP address and not an error obviously).
-- try to run "ping \`hostname\`" which might give you more information, like: `cannot resolve MyHost.local: Unknown host`
-
-In some cases, it's a "local network" issue and it can be addressed by adding the unknown host `127.0.0.1    MyHost.local` in `/etc/hosts`.
-
-<a name="MT7002"></a>
-
-### MT7002: This machine does not have any network adapters. This is required when debugging or profiling on device over WiFi.
-
-*MSBuild task: DetectDebugNetworkConfigurationTaskBase*
+<!-- MT7001 is not reported anymore -->
+<!-- MT7002 is not reported anymore -->
 
 <a name="MT7003"></a>
 

@@ -8,6 +8,7 @@ namespace AssemblyPreparerTests;
 
 public class ReproTest : BaseClass {
 	[TestCase (ApplePlatform.iOS, false)]
+	[TestCase (ApplePlatform.MacOSX, true)]
 	public void RoundTrip (ApplePlatform platform, bool isCoreCLR)
 	{
 		Configuration.IgnoreIfIgnoredPlatform (platform);
@@ -19,7 +20,7 @@ public class ReproTest : BaseClass {
 		// this test can also be repurposed to run an existing repro by setting the _PrepareAssembliesMakeReproPath variable
 
 		var reproPath = Environment.GetEnvironmentVariable ("_PrepareAssembliesMakeReproPath");
-		var referenceAssemblies = Configuration.GetReferenceAssemblies (platform, false);
+		var referenceAssemblies = Configuration.GetReferenceAssemblies (platform, isCoreCLR);
 		if (string.IsNullOrEmpty (reproPath)) {
 			var code = @"public class SomeLibrary {}";
 
@@ -28,6 +29,7 @@ public class ReproTest : BaseClass {
 			AssertPrepareCode (platform, isCoreCLR, (preparer) => {
 				preparer.MakeReproPath = reproPath;
 				preparer.Registrar = RegistrarMode.Dynamic;
+				preparer.UnpackedResources.Add ((Guid.Parse ("9e5e8082-6db3-4987-83ac-e57df94201a2"), "__monotouch_item_BundleResource_image.png"));
 			}, code, out string _);
 		}
 
@@ -44,6 +46,17 @@ public class ReproTest : BaseClass {
 		var normalizedLines = lines.Select (l => l.Replace (reproPath, "<REPRO>")).ToArray ();
 		var normalizedLines2 = lines2.Select (l => l.Replace (ap.MakeReproPath, "<REPRO>")).ToArray ();
 		Assert.That (normalizedLines, Is.EqualTo (normalizedLines2), "Repro arguments match");
+	}
+
+	[TestCase ("not-a-module-id|image.png")]
+	[TestCase ("missing-separator")]
+	public void InvalidUnpackedResource (string value)
+	{
+		var reproPath = Xamarin.Cache.CreateTemporaryDirectory ();
+		File.WriteAllText (Path.Combine (reproPath, "arguments.txt"), $"UnpackedResource={value}");
+		var exception = Assert.Throws<ProductException> (() => AssemblyPreparer.LoadFromReproPath (reproPath));
+		Assert.That (exception?.Code, Is.EqualTo (187), "Error code");
+		Assert.That (exception?.Message, Does.Contain ($"Invalid UnpackedResource value '{value}'."), "Localized configuration error");
 	}
 
 	[TestCase (ApplePlatform.iOS, false, false)]

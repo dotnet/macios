@@ -203,6 +203,7 @@
 			<_R2RModule Update="@(_R2RModule)">
 				<SymbolName>RTR_HEADER_%(SanitizedName)</SymbolName>
 				<ObjectFile>%(NativeLinkerInputPath)</ObjectFile>
+				<BundleIdentifierSuffix>$([System.Text.RegularExpressions.Regex]::Replace ('%(ShortName)', '[^A-Za-z0-9.-]', '-'))</BundleIdentifierSuffix>
 				<FrameworkName>%(ShortName).r2r</FrameworkName>
 				<FrameworkPath>$(_R2RModuleIntermediateOutputPath)%(ShortName).r2r.framework</FrameworkPath>
 				<FrameworkOutput>$(_R2RModuleIntermediateOutputPath)%(ShortName).r2r.framework$(_R2RFrameworkBinaryInfix)/%(ShortName).r2r</FrameworkOutput>
@@ -259,7 +260,7 @@
 		<CompileAppManifest
 			SessionId="$(BuildSessionId)"
 			AppBundleName="%(_R2RModule.FrameworkName)"
-			ApplicationId="$(_BundleIdentifier).r2r.%(_R2RModule.ShortName)"
+			ApplicationId="$(_BundleIdentifier).r2r.%(_R2RModule.BundleIdentifierSuffix)"
 			BundleExecutable="%(_R2RModule.FrameworkName)"
 			CompiledAppManifest="%(_R2RModule.InfoPlistPath)"
 			DefaultSdkVersion="$(_SdkVersion)"

@@ -392,6 +392,7 @@ namespace EventKit {
 		RecipientNotAllowed,
 	}
 
+	/// <summary>Specifies the priority of a reminder.</summary>
 	[Native]
 	public enum EKReminderPriority : ulong {
 		/// <summary>No priority set.</summary>

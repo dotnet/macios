@@ -48634,7 +48634,6 @@ T:DeviceDiscoveryExtension.DDDeviceProtocolStrings
 T:DeviceDiscoveryExtension.DDDiscoverySession
 T:DeviceDiscoveryUI.DDDevicePickerViewController
 T:EventKit.EKEventStoreRequestAccessCompletionHandler
-T:EventKit.EKReminderPriority
 T:EventKit.EKVirtualConferenceDescriptor
 T:EventKit.EKVirtualConferenceProvider
 T:EventKit.EKVirtualConferenceRoomTypeDescriptor

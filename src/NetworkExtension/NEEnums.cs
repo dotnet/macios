@@ -21,7 +21,6 @@ namespace NetworkExtension {
 	}
 
 	/// <summary>Enumerates the state of a VPN connection.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NEVpnStatus : long {

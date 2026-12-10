@@ -33,6 +33,8 @@ namespace Xamarin.MacDev.Tasks {
 		// default is `MonoBundle` but that can be changed with `_CustomBundleName`
 		public string CustomBundleName { get; set; } = "";
 
+		public ITaskItem [] DebugSymbols { get; set; } = [];
+
 		public string InsightsApiKey { get; set; } = "";
 
 		public ITaskItem [] ITunesSourceFiles { get; set; } = [];
@@ -144,9 +146,11 @@ namespace Xamarin.MacDev.Tasks {
 
 				// Archive the main dSYM...
 				ArchiveDSym (DSYMDir, archiveDir);
+				foreach (var symbols in DebugSymbols)
+					ArchiveDSym (symbols.ItemSpec, archiveDir);
 
 				// for each `.dylib` (file) inside `MonoBundle` there could be a corresponding `.dSYM` - e.g. when using an AOT mode
-				foreach (var dylib in Directory.GetFiles (UserDylibPath, "*.dylib", SearchOption.AllDirectories)) {
+				foreach (var dylib in Directory.GetFiles (UserDylibPath, "*", SearchOption.AllDirectories).Where (v => v.EndsWith (".dylib", StringComparison.Ordinal) || v.EndsWith (".so", StringComparison.Ordinal))) {
 					var dsym = Path.Combine (AppBundleDir.ItemSpec, "..", Path.GetFileName (dylib) + ".dSYM");
 					ArchiveDSym (dsym, archiveDir);
 				}

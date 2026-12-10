@@ -3609,6 +3609,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			AppExtensionReferences="@(_ResolvedAppExtensionReferences)"
 			ArchiveDir="$(ArchiveDir)"
 			CustomBundleName="$(_CustomBundleName)"
+			DebugSymbols="@(_XCFrameworkDSymToCopy->'$(_OutputDsymLocation)%(DSymName)')"
 			InsightsApiKey="$(XamarinInsightsApiKey)"
 			ITunesSourceFiles="@(_ITunesSourceFile)"
 			OutputPath="$(DeviceSpecificOutputPath)"

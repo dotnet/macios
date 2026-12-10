@@ -102,16 +102,18 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (rv.ExitCode, Is.EqualTo (0), "ExitCode\n" + rv.Output.MergedOutput);
 		}
 
-		[TestCase (true, false, false, false)]
-		[TestCase (false, false, false, false)]
-		[TestCase (false, true, false, false)]
-		[TestCase (false, true, true, false)]
-		[TestCase (false, true, false, true)]
-		public void CopiesDebugSymbols (bool xcframework, bool dynamicLibrary, bool relativePath, bool subdirectory)
+		[TestCase (true, false, false, false, false, false)]
+		[TestCase (false, false, false, false, false, false)]
+		[TestCase (false, true, false, false, false, false)]
+		[TestCase (false, true, true, false, false, false)]
+		[TestCase (false, true, false, true, false, false)]
+		[TestCase (false, true, false, true, true, false)]
+		[TestCase (false, true, false, true, false, true)]
+		public void CopiesDebugSymbols (bool xcframework, bool dynamicLibrary, bool relativePath, bool subdirectory, bool renamed, bool sharedObject)
 		{
 			var tmpdir = Cache.CreateTemporaryDirectory ();
 			var slice = Path.Combine (tmpdir, "Test.xcframework", "ios-arm64");
-			var nativeName = dynamicLibrary ? "libTest.dylib" : "Test.framework";
+			var nativeName = dynamicLibrary ? (sharedObject ? "libTest.so" : "libTest.dylib") : "Test.framework";
 			var symbolName = nativeName + ".dSYM";
 			var framework = Path.Combine (xcframework ? slice : tmpdir, nativeName);
 			var symbols = xcframework ? Path.Combine (slice, "dSYMs", "Test.framework.dSYM") : framework + ".dSYM";
@@ -131,7 +133,7 @@ namespace Xamarin.MacDev.Tasks {
 			root.AddImport (Path.Combine (Configuration.RootPath, "msbuild", "Xamarin.Shared", "Xamarin.Shared.targets"));
 			var prepare = root.AddTarget ("_PreparePostProcessing");
 			root.AddItem ("NativeReference", framework);
-			var bundledLibraryPath = subdirectory ? "subdir/libTest.dylib" : "libTest.dylib";
+			var bundledLibraryPath = (subdirectory ? "subdir/" : "") + (renamed ? "libRenamed.dylib" : nativeName);
 			var nativePath = dynamicLibrary ? "App.app/" + bundledLibraryPath : "App.app/Frameworks/Test.framework/Test";
 			if (dynamicLibrary) {
 				var sdkTargets = ProjectRootElement.Open (Path.Combine (Configuration.RootPath, "dotnet", "targets", "Xamarin.Shared.Sdk.targets"), Engine.ProjectCollection);
@@ -177,6 +179,13 @@ namespace Xamarin.MacDev.Tasks {
 			writes.SetParameter ("File", writesPath);
 			writes.SetParameter ("Lines", "@(FileWrites)");
 			writes.SetParameter ("Overwrite", "true");
+			var symbolsPath = Path.Combine (tmpdir, "debug-symbols.txt");
+			var symbolWrites = verify.AddTask ("WriteLinesToFile");
+			symbolWrites.SetParameter ("File", symbolsPath);
+			var sharedTargets = ProjectRootElement.Open (Path.Combine (Configuration.RootPath, "msbuild", "Xamarin.Shared", "Xamarin.Shared.targets"), Engine.ProjectCollection);
+			var archiveTask = sharedTargets.Targets.Single (v => v.Name == "_CoreArchive").Tasks.Single (v => v.Name == "Archive");
+			symbolWrites.SetParameter ("Lines", archiveTask.GetParameter ("DebugSymbols"));
+			symbolWrites.SetParameter ("Overwrite", "true");
 			root.Save (Path.Combine (tmpdir, "symbols.proj"));
 			var project = new Project (root);
 			var logger = new Microsoft.Build.Logging.ConsoleLogger (LoggerVerbosity.Minimal);
@@ -219,6 +228,8 @@ namespace Xamarin.MacDev.Tasks {
 			archive.OutputPath = outputDirectory;
 			archive.ProjectName = "App";
 			archive.ArchiveDir = Path.Combine (tmpdir, "App.xcarchive");
+			if (renamed)
+				archive.DebugSymbols = File.ReadAllLines (symbolsPath).Select (v => new TaskItem (v)).ToArray ();
 			ExecuteTask (archive);
 			var archivedSymbol = Path.Combine (archive.ArchiveDir, "dSYMs", symbolName, "Contents", "Resources", "DWARF", "Test");
 			Assert.That (File.ReadAllText (archivedSymbol), Is.EqualTo ("updated vendor debug symbols"), "Archived vendor symbols");

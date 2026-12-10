@@ -222,7 +222,9 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			package.BindingResourcePath = Path.Combine (tmpdir, "Binding.resources");
 			package.Compress = "true";
 			package.IntermediateOutputPath = Path.Combine (tmpdir, "package-obj");
-			package.NativeReferences = new ITaskItem [] { new TaskItem (zipPath) };
+			var nativeReference = new TaskItem (zipPath);
+			nativeReference.SetMetadata ("Kind", "Framework");
+			package.NativeReferences = new ITaskItem [] { nativeReference };
 			ExecuteTask (package);
 
 			var task = CreateTask<ResolveNativeReferences> ();

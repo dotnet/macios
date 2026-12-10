@@ -1212,13 +1212,21 @@
 		/>
 	</Target>
 
-	<!-- Re-copy resources after frameworks are replaced, since some bundle resources can target paths within frameworks. -->
+	<!-- Re-copy files targeting frameworks after replacing them, since bundle resources or content can live inside frameworks. -->
 	<Target Name="_RestoreBundleResourcesToBundle" DependsOnTargets="_ComputeBundleResourceOutputPaths" Condition="'$(_CanOutputAppBundle)' == 'true'">
+		<ItemGroup>
+			<_FilesToRestoreToFrameworks Include="@(_BundleResourceWithOutputPath)" Condition="$([MSBuild]::ValueOrDefault('%(OutputPath)', '').Contains('.framework'))">
+				<DestinationPath>%(OutputPath)</DestinationPath>
+			</_FilesToRestoreToFrameworks>
+			<_FilesToRestoreToFrameworks Include="@(ResolvedFileToPublish)" Condition="$([MSBuild]::ValueOrDefault('%(RelativePath)', '').Contains('.framework'))">
+				<DestinationPath>$(PublishDir)%(RelativePath)</DestinationPath>
+			</_FilesToRestoreToFrameworks>
+		</ItemGroup>
 		<SmartCopy
 			SessionId="$(BuildSessionId)"
 			Condition="'$(IsMacEnabled)' == 'true'"
-			DestinationFiles="@(_BundleResourceWithOutputPath -> '%(OutputPath)')"
-			SourceFiles="@(_BundleResourceWithOutputPath)"
+			DestinationFiles="@(_FilesToRestoreToFrameworks -> '%(DestinationPath)')"
+			SourceFiles="@(_FilesToRestoreToFrameworks)"
 		>
 			<Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
 		</SmartCopy>

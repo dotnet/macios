@@ -135,7 +135,7 @@ namespace iTunesLibrary {
 		Music = 3,
 		/// <summary>The playlist contains all the audiobooks in the library.</summary>
 		Audiobooks = 4,
-		/// <summary>The playlist contains all the books in the library. This is the same value as <see cref="Audiobooks" />.</summary>
+		/// <summary>Another name for <see cref="Audiobooks" />.</summary>
 		Books = Audiobooks,
 		/// <summary>The playlist contains all the ringtones in the library.</summary>
 		Ringtones = 5,

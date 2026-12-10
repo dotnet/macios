@@ -63,9 +63,9 @@ namespace MediaPlayer {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 	[Native]
 	public enum MPMovieRepeatMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The movie doesn't repeat.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>The movie repeats when it reaches the end.</summary>
 		One,
 	}
 

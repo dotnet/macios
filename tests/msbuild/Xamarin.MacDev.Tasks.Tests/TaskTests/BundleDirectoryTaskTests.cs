@@ -30,59 +30,72 @@ namespace Xamarin.MacDev.Tasks.Tests {
 		}
 
 		[Test]
-		public void CopyMarkerIsNotInferredWhenCopyTargetIsSkipped ()
+		public void CopyTargetsRestoreBundleResourcesOnlyWhenFrameworkIsCopied ()
 		{
 			if (!File.Exists ("/usr/bin/ditto"))
 				Assert.Ignore ("The Ditto task requires macOS.");
 
 			var tmpdir = Cache.CreateTemporaryDirectory ();
-			if (Directory.Exists (tmpdir))
-				Directory.Delete (tmpdir, recursive: true);
-			Directory.CreateDirectory (tmpdir);
 			var source = Path.Combine (tmpdir, "source");
-			var destination = Path.Combine (tmpdir, "destination");
+			var appBundle = Path.Combine (tmpdir, "app");
+			var destination = Path.Combine (appBundle, "Frameworks", "Example.framework");
+			var sourceBinary = Path.Combine (source, "Example.Binary");
 			Directory.CreateDirectory (source);
-			File.WriteAllText (Path.Combine (source, "Current.txt"), "current");
-			var stamp = Path.Combine (tmpdir, "copy.stamp");
+			Directory.CreateDirectory (destination);
+			var sourceResources = Path.Combine (source, "Resources");
+			Directory.CreateDirectory (sourceResources);
+			File.WriteAllText (sourceBinary, "native binary");
+			var sourceResource = Path.Combine (sourceResources, "PrivacyInfo.xcprivacy");
+			File.WriteAllText (sourceResource, "framework");
+			var bundleResource = Path.Combine (tmpdir, "PrivacyInfo.xcprivacy");
+			File.WriteAllText (bundleResource, "overlay!");
+			var destinationResource = Path.Combine (destination, "Resources", "PrivacyInfo.xcprivacy");
+			var intermediate = Path.Combine (tmpdir, "obj");
+			Directory.CreateDirectory (intermediate);
+			var nativeReferenceIdentity = Path.Combine (intermediate, "NativeReferenceIdentity.cache");
+			File.WriteAllText (nativeReferenceIdentity, "reference identity");
 			var root = ProjectRootElement.Create (Engine.ProjectCollection);
 			var properties = root.AddPropertyGroup ();
-			properties.AddProperty ("Source", source);
-			properties.AddProperty ("Destination", destination);
-			properties.AddProperty ("Stamp", stamp);
-			var marker = Path.Combine (tmpdir, "restored.txt");
-			properties.AddProperty ("Marker", marker);
 			properties.AddProperty ("_TaskAssemblyName", typeof (Ditto).Assembly.Location);
+			properties.AddProperty ("AppBundleDir", appBundle);
+			properties.AddProperty ("DeviceSpecificIntermediateOutputPath", intermediate + Path.DirectorySeparatorChar);
+			properties.AddProperty ("IsMacEnabled", "true");
+			properties.AddProperty ("_CanOutputAppBundle", "true");
+			properties.AddProperty ("_RelativePublishDir", appBundle + Path.DirectorySeparatorChar);
+			properties.AddProperty ("_NativeReferenceIdentityFile", nativeReferenceIdentity);
+			var tasksAssembly = typeof (Microsoft.Build.Tasks.ReadLinesFromFile).Assembly.Location;
+			root.AddUsingTask ("ReadLinesFromFile", tasksAssembly, "");
 			root.AddImport (Path.Combine (Configuration.RootPath, "msbuild", "Xamarin.Shared", "Xamarin.Shared.targets"));
+			root.AddImport (Path.Combine (Configuration.RootPath, "dotnet", "targets", "Xamarin.Shared.Sdk.targets"));
+			root.AddTarget ("_CollectDecompressedPlugins");
+			root.AddTarget ("_ComputeFrameworkFilesToPublish");
+			root.AddTarget ("_CollectDecompressedXpcServices");
+			root.AddTarget ("_ComputeBundleResourceOutputPaths");
+			root.AddTarget ("BuildFrameworkAndRestore").DependsOnTargets = "_CopyDirectoriesToBundle;_RestoreBundleResourcesToBundle";
+			var framework = root.AddItem ("_DirectoriesToPublish", sourceBinary);
+			framework.AddMetadata ("SourceDirectory", source);
+			framework.AddMetadata ("TargetDirectory", destination);
+			framework.AddMetadata ("ReplaceDestinationDirectory", "true");
+			var resource = root.AddItem ("_ResolvedFileToPublishAlways", bundleResource);
+			resource.AddMetadata ("RelativePath", Path.GetRelativePath (appBundle, destinationResource));
 
-			var reset = root.AddTarget ("ResetCopyMarker");
-			reset.AddPropertyGroup ().AddProperty ("DidCopy", "false");
-
-			var copy = root.AddTarget ("CopyFramework");
-			copy.DependsOnTargets = "ResetCopyMarker";
-			copy.Inputs = "$(Source)/Current.txt";
-			copy.Outputs = "$(Stamp)";
-			var ditto = copy.AddTask ("Xamarin.MacDev.Tasks.Ditto");
-			ditto.SetParameter ("Source", "$(Source)");
-			ditto.SetParameter ("Destination", "$(Destination)");
-			ditto.SetParameter ("StampFile", "$(Stamp)");
-			ditto.SetParameter ("CreateOutputFiles", "false");
-			ditto.AddOutputProperty ("DidCopy", "DidCopy");
-
-			var restore = root.AddTarget ("RestoreBundleResources");
-			restore.Condition = "'$(DidCopy)' == 'true'";
-			var writeMarker = restore.AddTask ("Microsoft.Build.Tasks.WriteLinesToFile");
-			writeMarker.SetParameter ("File", "$(Marker)");
-			writeMarker.SetParameter ("Lines", "restored");
-			writeMarker.SetParameter ("Overwrite", "true");
-
-			root.AddTarget ("Build").DependsOnTargets = "CopyFramework;RestoreBundleResources";
 			var project = new Project (root, null, null, Engine.ProjectCollection);
-			Assert.That (project.Build ("Build"), Is.True);
-			Assert.That (File.Exists (marker), Is.True, "Restoration runs after a framework copy");
+			var logger = new ErrorLogger ();
+			Assert.That (project.Build ("BuildFrameworkAndRestore", [logger]), Is.True, string.Join ("\n", logger.Errors));
+			Assert.That (File.ReadAllText (destinationResource), Is.EqualTo ("overlay!"), "The overlay replaces the copied framework resource");
 
-			File.Delete (marker);
-			Assert.That (project.Build ("Build"), Is.True);
-			Assert.That (File.Exists (marker), Is.False, "A no-op build skips restoration");
+			Directory.Delete (source, recursive: true);
+			File.Delete (destinationResource);
+			Assert.That (project.Build ("BuildFrameworkAndRestore", [logger]), Is.True, string.Join ("\n", logger.Errors));
+			Assert.That (File.Exists (destinationResource), Is.False, "A no-op remote build skips restoration when the source binary is not local");
+
+			Directory.CreateDirectory (sourceResources);
+			File.WriteAllText (sourceBinary, "native binary");
+			File.WriteAllText (sourceResource, "framework");
+			File.Delete (Path.Combine (destination, "Example.Binary"));
+			Assert.That (project.Build ("BuildFrameworkAndRestore", [logger]), Is.True, string.Join ("\n", logger.Errors));
+			Assert.That (File.Exists (Path.Combine (destination, "Example.Binary")), Is.True, "A missing framework binary invalidates its copy stamp");
+			Assert.That (File.ReadAllText (destinationResource), Is.EqualTo ("overlay!"), "Resources are restored after framework replacement");
 		}
 
 		[Test]
@@ -92,15 +105,15 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			var incomplete = Directory.CreateDirectory (Path.Combine (tmpdir, "incomplete")).FullName;
 			var valid = Directory.CreateDirectory (Path.Combine (tmpdir, "valid")).FullName;
 			var validWithFile = Directory.CreateDirectory (Path.Combine (tmpdir, "valid-with-file")).FullName;
-			var expectedFile = Path.Combine (validWithFile, "Framework.framework");
+			var expectedFile = Path.Combine (validWithFile, "Framework.Bar");
 			File.WriteAllText (expectedFile, "");
 			var missing = Path.Combine (tmpdir, "missing");
 			var missingStamp = Path.Combine (tmpdir, "missing.stamp");
 			var incompleteItem = new TaskItem (incomplete);
-			incompleteItem.SetMetadata ("ExpectedFile", Path.Combine (incomplete, "Framework"));
+			incompleteItem.SetMetadata ("ExpectedFile", "Framework.Bar");
 			var validItem = new TaskItem (valid);
 			var validWithFileItem = new TaskItem (validWithFile);
-			validWithFileItem.SetMetadata ("ExpectedFile", expectedFile.Replace (Path.DirectorySeparatorChar, '\\'));
+			validWithFileItem.SetMetadata ("ExpectedFile", "Framework.Bar");
 			var missingItem = new TaskItem (missing);
 			missingItem.SetMetadata ("StampLocation", missingStamp);
 
@@ -117,55 +130,63 @@ namespace Xamarin.MacDev.Tasks.Tests {
 		public void CreateStampLocationRemovesFrameworksNoLongerPublished ()
 		{
 			var tmpdir = Cache.CreateTemporaryDirectory ();
-			if (Directory.Exists (tmpdir))
-				Directory.Delete (tmpdir, recursive: true);
-			Directory.CreateDirectory (tmpdir);
 			var intermediate = Path.Combine (tmpdir, "obj");
 			Directory.CreateDirectory (intermediate);
-			var oldFramework = Path.Combine (tmpdir, "Frameworks", "Old.framework");
-			var currentFramework = Path.Combine (tmpdir, "Frameworks", "Current.framework");
+			var firstApp = Path.Combine (tmpdir, "first.app");
+			var secondApp = Path.Combine (tmpdir, "second.app");
+			var oldFramework = Path.Combine (firstApp, "Frameworks", "Old.framework");
+			var currentFramework = Path.Combine (firstApp, "Frameworks", "Current.framework");
+			var otherAppFramework = Path.Combine (secondApp, "Frameworks", "Other.framework");
+			var oldPlugins = Path.Combine (firstApp, "PlugIns");
 			Directory.CreateDirectory (oldFramework);
-			var publishedFrameworksFile = Path.Combine (intermediate, "PublishedFrameworkDirectories.cache");
-			var oldPlugins = Path.Combine (tmpdir, "PlugIns");
 			Directory.CreateDirectory (oldPlugins);
-			File.WriteAllLines (publishedFrameworksFile, [oldFramework, oldPlugins]);
-			var frameworkRemovedMarker = Path.Combine (tmpdir, "framework-removed.marker");
+			Directory.CreateDirectory (currentFramework);
+			Directory.CreateDirectory (otherAppFramework);
 
-			var root = ProjectRootElement.Create (Engine.ProjectCollection);
-			var properties = root.AddPropertyGroup ();
-			properties.AddProperty ("_TaskAssemblyName", typeof (Ditto).Assembly.Location);
-			properties.AddProperty ("IsMacEnabled", "true");
-			properties.AddProperty ("DeviceSpecificIntermediateOutputPath", intermediate + Path.DirectorySeparatorChar);
-			properties.AddProperty ("FrameworkRemovedMarker", frameworkRemovedMarker);
-			var tasksAssembly = typeof (Microsoft.Build.Tasks.ReadLinesFromFile).Assembly.Location;
-			root.AddUsingTask ("ReadLinesFromFile", tasksAssembly, "");
-			root.AddImport (Path.Combine (Configuration.RootPath, "msbuild", "Xamarin.Shared", "Xamarin.Shared.targets"));
-			root.AddImport (Path.Combine (Configuration.RootPath, "dotnet", "targets", "Xamarin.Shared.Sdk.targets"));
-			var framework = root.AddItem ("_DirectoriesToPublish", currentFramework);
-			framework.AddMetadata ("TargetDirectory", currentFramework);
-			framework.AddMetadata ("SourceDirectory", currentFramework);
-			framework.AddMetadata ("ReplaceDestinationDirectory", "true");
-			var plugin = root.AddItem ("_DirectoriesToPublish", oldPlugins);
-			plugin.AddMetadata ("TargetDirectory", oldPlugins);
-			plugin.AddMetadata ("SourceDirectory", oldPlugins);
-			var verifyFrameworkRemoval = root.AddTarget ("VerifyFrameworkRemoval");
-			verifyFrameworkRemoval.DependsOnTargets = "_CreateStampLocationForCopyDirectoriesToBundle";
-			var writeMarker = verifyFrameworkRemoval.AddTask ("Microsoft.Build.Tasks.WriteLinesToFile");
-			writeMarker.Condition = "'$(_FrameworkDirectoriesRemoved)' == 'true'";
-			writeMarker.SetParameter ("File", "$(FrameworkRemovedMarker)");
-			writeMarker.SetParameter ("Lines", "framework removed");
-			writeMarker.SetParameter ("Overwrite", "true");
+			Project CreateProject (string appBundle, string framework, string? plugin = null)
+			{
+				var root = ProjectRootElement.Create (Engine.ProjectCollection);
+				var properties = root.AddPropertyGroup ();
+				properties.AddProperty ("_TaskAssemblyName", typeof (Ditto).Assembly.Location);
+				properties.AddProperty ("AppBundleDir", appBundle);
+				properties.AddProperty ("IsMacEnabled", "true");
+				properties.AddProperty ("DeviceSpecificIntermediateOutputPath", intermediate + Path.DirectorySeparatorChar);
+				root.AddUsingTask ("ReadLinesFromFile", typeof (Microsoft.Build.Tasks.ReadLinesFromFile).Assembly.Location, "");
+				root.AddImport (Path.Combine (Configuration.RootPath, "msbuild", "Xamarin.Shared", "Xamarin.Shared.targets"));
+				root.AddImport (Path.Combine (Configuration.RootPath, "dotnet", "targets", "Xamarin.Shared.Sdk.targets"));
+				var frameworkItem = root.AddItem ("_DirectoriesToPublish", Path.Combine (tmpdir, "native", Path.GetFileNameWithoutExtension (framework)));
+				frameworkItem.AddMetadata ("TargetDirectory", framework);
+				frameworkItem.AddMetadata ("SourceDirectory", Path.Combine (tmpdir, "native"));
+				frameworkItem.AddMetadata ("ReplaceDestinationDirectory", "true");
+				if (plugin is not null) {
+					var pluginItem = root.AddItem ("_DirectoriesToPublish", plugin);
+					pluginItem.AddMetadata ("TargetDirectory", plugin);
+					pluginItem.AddMetadata ("SourceDirectory", plugin);
+				}
+				return new Project (root, null, null, Engine.ProjectCollection);
+			}
 
-			var project = new Project (root, null, null, Engine.ProjectCollection);
-			var logger = new ErrorLogger ();
-			Assert.That (project.Build ("VerifyFrameworkRemoval", [logger]), Is.True, string.Join ("\n", logger.Errors));
+			void BuildStampTarget (Project project, string target = "_CreateStampLocationForCopyDirectoriesToBundle")
+			{
+				var logger = new ErrorLogger ();
+				Assert.That (project.Build (target, [logger]), Is.True, string.Join ("\n", logger.Errors));
+			}
 
+			var firstProject = CreateProject (firstApp, oldFramework);
+			BuildStampTarget (firstProject);
+			var publishedFrameworksFile = Directory.GetFiles (intermediate, "PublishedFrameworkDirectories.*.cache").Single ();
+			File.AppendAllLines (publishedFrameworksFile, [oldPlugins]);
+
+			var updatedProject = CreateProject (firstApp, currentFramework, oldPlugins);
+			BuildStampTarget (updatedProject);
 			Assert.That (Directory.Exists (oldFramework), Is.False, "Frameworks removed from the current publish set are deleted");
 			Assert.That (Directory.Exists (oldPlugins), Is.True, "PlugIns directories are not removed as stale frameworks");
 			var publishedDirectories = File.ReadAllLines (publishedFrameworksFile);
 			Assert.That (publishedDirectories, Does.Contain (currentFramework));
 			Assert.That (publishedDirectories, Does.Not.Contain (oldPlugins));
-			Assert.That (File.Exists (frameworkRemovedMarker), Is.True, "The restore target sees that stale frameworks were removed");
+
+			BuildStampTarget (CreateProject (secondApp, otherAppFramework));
+			Assert.That (Directory.Exists (currentFramework), Is.True, "Building to another app bundle does not delete the first app's frameworks");
 		}
 
 		[Test]
@@ -186,10 +207,12 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			frameworkDirectory.SetMetadata ("ReplaceDestinationDirectory", "true");
 			var nonReplacingFrameworkDirectory = new TaskItem (Path.Combine (app, "PlugIns", "Example.framework"));
 			nonReplacingFrameworkDirectory.SetMetadata ("TargetDirectory", nonReplacingFrameworkDirectory.ItemSpec);
+			var nonReplacingResource = new TaskItem (Path.Combine (tmpdir, "non-replacing-resource.dat"));
+			nonReplacingResource.SetMetadata ("DestinationPath", Path.Combine (nonReplacingFrameworkDirectory.ItemSpec, "resource.dat"));
 
 			var task = CreateTask<FilterFilesInDirectories> ();
 			task.Directories = [frameworkDirectory, nonReplacingFrameworkDirectory];
-			task.Files = [resource, content, settings];
+			task.Files = [resource, content, settings, nonReplacingResource];
 
 			ExecuteTask (task);
 

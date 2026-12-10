@@ -1141,8 +1141,21 @@
 			<_DirectoriesCopiedToBundle>false</_DirectoriesCopiedToBundle>
 			<_FrameworkDirectoriesRemoved>false</_FrameworkDirectoriesRemoved>
 			<_CopyDirectoriesToBundleInputFile>$(DeviceSpecificIntermediateOutputPath)CopyDirectoriesToBundleInputs.cache</_CopyDirectoriesToBundleInputFile>
-			<_PublishedFrameworkDirectoriesFile>$(DeviceSpecificIntermediateOutputPath)PublishedFrameworkDirectories.cache</_PublishedFrameworkDirectoriesFile>
 		</PropertyGroup>
+		<ItemGroup>
+			<_CopyDirectoriesToBundleInput Remove="@(_CopyDirectoriesToBundleInput)" />
+			<_DirectoriesToPublishWithStampHash Remove="@(_DirectoriesToPublishWithStampHash)" />
+			<_DirectoriesToPublishInputs Remove="@(_DirectoriesToPublishInputs)" />
+			<_FrameworkDirectoriesToPublish Remove="@(_FrameworkDirectoriesToPublish)" />
+			<_AppBundleDirectoryForHash Remove="@(_AppBundleDirectoryForHash)" />
+			<_AppBundleDirectoryWithHash Remove="@(_AppBundleDirectoryWithHash)" />
+			<_PreviouslyPublishedFrameworkDirectories Remove="@(_PreviouslyPublishedFrameworkDirectories)" />
+			<_StaleFrameworkDirectories Remove="@(_StaleFrameworkDirectories)" />
+			<_StaleFrameworkDirectoriesForRestore Remove="@(_StaleFrameworkDirectoriesForRestore)" />
+			<_DirectoriesToCheck Remove="@(_DirectoriesToCheck)" />
+			<_InvalidDirectories Remove="@(_InvalidDirectories)" />
+			<_DirectoriesToPublishInfoPlist Remove="@(_DirectoriesToPublishInfoPlist)" />
+		</ItemGroup>
 		<ItemGroup>
 			<_CopyDirectoriesToBundleInput Include="StripFrameworkHeaders=$(StripFrameworkHeaders)" />
 			<_CopyDirectoriesToBundleInput
@@ -1169,10 +1182,24 @@
 			<_DirectoriesToPublish Include="@(_DirectoriesToPublishWithStampHash)">
 				<StampLocation>$(DeviceSpecificIntermediateOutputPath)copieddirectories\%(_DirectoriesToPublishWithStampHash.StampHash)</StampLocation>
 			</_DirectoriesToPublish>
+			<_DirectoriesToPublishInputs Include="@(_DirectoriesToPublish)" Condition="Exists('%(_DirectoriesToPublish.Identity)')" />
 			<_FrameworkDirectoriesToPublish Include="@(_DirectoriesToPublish)" Condition="'%(_DirectoriesToPublish.ReplaceDestinationDirectory)' == 'true'">
 				<TargetDirectory>%(_DirectoriesToPublish.TargetDirectory)</TargetDirectory>
 			</_FrameworkDirectoriesToPublish>
 		</ItemGroup>
+		<ItemGroup>
+			<_AppBundleDirectoryForHash Include="$(AppBundleDir)" />
+		</ItemGroup>
+		<ComputeHashForItems
+			Input="@(_AppBundleDirectoryForHash)"
+			InputMetadata="Identity"
+			OutputMetadata="StampHash"
+		>
+			<Output TaskParameter="Output" ItemName="_AppBundleDirectoryWithHash" />
+		</ComputeHashForItems>
+		<PropertyGroup>
+			<_PublishedFrameworkDirectoriesFile>$(DeviceSpecificIntermediateOutputPath)PublishedFrameworkDirectories.@(_AppBundleDirectoryWithHash->'%(StampHash)').cache</_PublishedFrameworkDirectoriesFile>
+		</PropertyGroup>
 		<ReadLinesFromFile File="$(_PublishedFrameworkDirectoriesFile)" Condition="Exists('$(_PublishedFrameworkDirectoriesFile)')">
 			<Output TaskParameter="Lines" ItemName="_PreviouslyPublishedFrameworkDirectories" />
 		</ReadLinesFromFile>
@@ -1186,7 +1213,7 @@
 
 			<_DirectoriesToCheck Include="@(_DirectoriesToPublish->'%(TargetDirectory)')" Condition="Exists('%(_DirectoriesToPublish.StampLocation)')">
 				<StampLocation>%(_DirectoriesToPublish.StampLocation)</StampLocation>
-				<ExpectedFile Condition="'%(_DirectoriesToPublish.ReplaceDestinationDirectory)' == 'true'">%(_DirectoriesToPublish.TargetDirectory)\%(_DirectoriesToPublish.Filename)%(Extension)</ExpectedFile>
+				<ExpectedFile Condition="'%(_DirectoriesToPublish.ReplaceDestinationDirectory)' == 'true'">%(_DirectoriesToPublish.Filename)%(_DirectoriesToPublish.Extension)</ExpectedFile>
 			</_DirectoriesToCheck>
 
 			<!-- Also collect Info.plist files from framework directories as additional inputs for the copy target -->
@@ -1224,7 +1251,7 @@
 
 	<Target Name="_CopyDirectoriesToBundle"
 		DependsOnTargets="_CollectDecompressedPlugins;_ComputeFrameworkFilesToPublish;_CollectDecompressedXpcServices;_CreateStampLocationForCopyDirectoriesToBundle"
-		Inputs="@(_DirectoriesToPublish);@(_DirectoriesToPublishInfoPlist);$(_CopyDirectoriesToBundleInputFile);$(_NativeReferenceIdentityFile)"
+		Inputs="@(_DirectoriesToPublishInputs);@(_DirectoriesToPublishInfoPlist);$(_CopyDirectoriesToBundleInputFile);$(_NativeReferenceIdentityFile)"
 		Outputs="@(_DirectoriesToPublish -> '%(StampLocation)')"
 		>
 		<!-- Ask ditto to not copy architectures we don't care about. This can be overridden by passing 'SkipLibraryThinning=true' -->

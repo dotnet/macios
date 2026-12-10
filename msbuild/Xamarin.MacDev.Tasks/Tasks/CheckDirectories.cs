@@ -31,7 +31,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			InvalidDirectories = Directories
 				.Where (directory => !Directory.Exists (directory.ItemSpec) ||
-					(!string.IsNullOrEmpty (directory.GetMetadata ("ExpectedFile")) && !File.Exists (directory.GetMetadata ("ExpectedFile").Replace ('\\', Path.DirectorySeparatorChar))))
+					(!string.IsNullOrEmpty (directory.GetMetadata ("ExpectedFile")) && !File.Exists (Path.Combine (directory.ItemSpec, directory.GetMetadata ("ExpectedFile")))))
 				.ToArray ();
 
 			return !Log.HasLoggedErrors;

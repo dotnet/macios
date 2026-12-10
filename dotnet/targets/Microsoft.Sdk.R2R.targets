@@ -158,7 +158,7 @@
 			Condition="'$(_R2RInputHashChanged)' == 'true'"
 			AfterTargets="_PrepareForReadyToRunCompilation"
 			BeforeTargets="_CreateR2RImages">
-		<Delete Files="%(_ReadyToRunCompileList.OutputR2RImage);%(_ReadyToRunCompileList.OutputPDBImage)" />
+		<Delete Files="%(_ReadyToRunCompileList.OutputR2RImage);%(_ReadyToRunCompileList.OutputPDBImage);%(_ReadyToRunCompileList.AdditionalOutputs)" />
 	</Target>
 
 	<Target Name="_DedupUnrootedReadyToRunPublish"

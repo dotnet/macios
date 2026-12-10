@@ -2522,7 +2522,7 @@
 		</ResolveNativeReferences>
 	</Target>
 
-	<!-- Override the .NET SDK target so we can track which files were actually copied and invalidate the codesign stamp when a file is replaced with an older timestamp (e.g. a NuGet package downgrade). -->
+	<!-- Override the .NET SDK target so we can track whether any files were actually copied and invalidate the codesign stamp when a file is replaced with an older timestamp (e.g. a NuGet package downgrade). -->
 	<Target Name="_CopyResolvedFilesToPublishIfDifferent" DependsOnTargets="_ComputeResolvedFilesToPublishTypes">
 		<Copy
 			SessionId="$(BuildSessionId)"
@@ -2536,12 +2536,12 @@
 			UseHardlinksIfPossible="$(CreateHardLinksForPublishFilesIfPossible)"
 			UseSymboliclinksIfPossible="$(CreateSymbolicLinksForPublishFilesIfPossible)">
 			<Output TaskParameter="DestinationFiles" ItemName="FileWrites" />
-			<Output TaskParameter="CopiedFiles" ItemName="_CopiedResolvedFilesToPublishIfDifferent" />
+			<Output TaskParameter="WroteAtLeastOneFile" PropertyName="_WroteAtLeastOneFileToPublishIfDifferent" />
 		</Copy>
 
 		<Delete
 			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true' And '@(_CopiedResolvedFilesToPublishIfDifferent)' != ''"
+			Condition="'$(IsMacEnabled)' == 'true' And '$(_WroteAtLeastOneFileToPublishIfDifferent)' == 'true'"
 			Files="$(DeviceSpecificIntermediateOutputPath)codesign\$(_AppBundleName)$(AppBundleExtension)\.stampfile" />
 	</Target>
 

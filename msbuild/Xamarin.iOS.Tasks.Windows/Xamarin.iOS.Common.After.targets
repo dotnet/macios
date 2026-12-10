@@ -356,13 +356,13 @@ Copyright (C) 2011-2013 Xamarin. All rights reserved.
 			UseSymboliclinksIfPossible="$(CreateSymbolicLinksForPublishFilesIfPossible)">
 
 			<Output TaskParameter="DestinationFiles" ItemName="FileWrites" />
-			<Output TaskParameter="CopiedFiles" ItemName="_CopiedResolvedFilesToPublishIfDifferent" />
+			<Output TaskParameter="WroteAtLeastOneFile" PropertyName="_WroteAtLeastOneFileToPublishIfDifferent" />
 
 		</Copy>
 
 		<Delete
 			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true' And '@(_CopiedResolvedFilesToPublishIfDifferent)' != ''"
+			Condition="'$(IsMacEnabled)' == 'true' And '$(_WroteAtLeastOneFileToPublishIfDifferent)' == 'true'"
 			Files="$(DeviceSpecificIntermediateOutputPath)codesign\$(_AppBundleName)$(AppBundleExtension)\.stampfile" />
 	</Target>
 

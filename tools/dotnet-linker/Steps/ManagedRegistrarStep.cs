@@ -1393,7 +1393,9 @@ namespace Xamarin.Linker {
 						managed_to_native = abr.RegistrarHelper_NSObject_managed_to_native;
 						nativeType = new PointerType (abr.System_IntPtr);
 					} else if (StaticRegistrar.IsNativeObject (DerivedLinkContext, elementType)) {
-						var nativeObjType = StaticRegistrar.GetInstantiableType (type.Resolve (), exceptions, GetMethodSignature (method));
+						var nativeObjType = elementType.Resolve ();
+						if (AppBundleRewriter.FindINativeObjectFactory (nativeObjType) is null)
+							nativeObjType = StaticRegistrar.GetInstantiableType (nativeObjType, exceptions, GetMethodSignature (method));
 						addBeforeNativeToManagedCall = il.Create (OpCodes.Ldtoken, method.Module.ImportReference (nativeObjType)); // implementation type
 						native_to_managed = abr.RegistrarHelper_INativeObject_native_to_managed.CreateGenericInstanceMethod (elementType);
 						managed_to_native = abr.RegistrarHelper_INativeObject_managed_to_native;
@@ -1538,8 +1540,15 @@ namespace Xamarin.Linker {
 						// cast to the generic type to verify that the item is actually of the correct type
 						il.Emit (OpCodes.Unbox_Any, type);
 					} else {
-						StaticRegistrar.GetInstantiableType (type.Resolve (), exceptions, GetMethodSignature (method), out var ctor);
-						EnsureVisible (method, ctor);
+						var sourceFactory = AppBundleRewriter.FindINativeObjectFactory (type.Resolve ());
+						MethodDefinition constructionMethod;
+						if (sourceFactory is null) {
+							StaticRegistrar.GetInstantiableType (type.Resolve (), exceptions, GetMethodSignature (method), out constructionMethod);
+						} else {
+							constructionMethod = sourceFactory;
+						}
+						if (sourceFactory is null || sourceFactory.DeclaringType == type.Resolve ())
+							EnsureVisible (method, constructionMethod);
 						var targetType = method.Module.ImportReference (type);
 						var handleVariable = il.Body.AddVariable (abr.System_IntPtr);
 						var objectVariable = il.Body.AddVariable (targetType);
@@ -1566,10 +1575,13 @@ namespace Xamarin.Linker {
 						il.Emit (OpCodes.Brfalse, loadHandle);
 						il.Emit (OpCodes.Br, loadObjectVariable);
 						il.Append (loadHandle);
-						if (ctor.Parameters [0].ParameterType.Is ("ObjCRuntime", "NativeHandle"))
+						if (constructionMethod.Parameters [0].ParameterType.Is ("ObjCRuntime", "NativeHandle"))
 							il.Emit (OpCodes.Call, abr.NativeObject_op_Implicit_NativeHandle);
 						il.Emit (OpCodes.Ldc_I4_0); // false
-						il.Emit (OpCodes.Newobj, method.Module.ImportReference (ctor));
+						if (sourceFactory is not null)
+							abr.EmitINativeObjectFactoryCall (il, type.Resolve (), sourceFactory);
+						else
+							il.Emit (OpCodes.Newobj, method.Module.ImportReference (constructionMethod));
 						il.Emit (OpCodes.Stloc, objectVariable);
 						// done:
 						// (load objectVariable on the stack)

@@ -2139,6 +2139,9 @@ namespace Xamarin.Linker {
 
 		internal static MethodDefinition? FindINativeObjectFactory (TypeDefinition type)
 		{
+			if (type.IsValueType)
+				return null;
+
 			for (TypeReference? current = type; current is not null;) {
 				var definition = current.Resolve ();
 				foreach (var implementation in definition.Interfaces) {

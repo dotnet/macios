@@ -117,6 +117,18 @@ public class NativeObjectFactoryTests {
 	}
 
 	[Test]
+	public void ValueTypeFactoryIsNotUsedByRegistrar ()
+	{
+		using var module = CreateModule ();
+		var type = AddType (module, "Test", "Wrapper");
+		type.BaseType = AddType (module, "System", "ValueType");
+		AddFactory (type, type, AddInterface (type, type), true);
+
+		Assert.That (AppBundleRewriter.FindINativeObjectFactory (type), Is.Null, "Registrar factories return reference types");
+		Assert.That (TrimmableRegistrarStep.GetAssembliesWithTypeMaps ([], [module.Assembly]), Is.Empty, "No invalid value-type proxy");
+	}
+
+	[Test]
 	public void ExplicitFactoryTakesPrecedenceOverPublicCreate ()
 	{
 		using var module = CreateModule ();

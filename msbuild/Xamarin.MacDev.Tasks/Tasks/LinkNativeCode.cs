@@ -151,7 +151,9 @@ namespace Xamarin.MacDev.Tasks {
 						var libName = Path.GetFileNameWithoutExtension (lib);
 						if (libName.StartsWith ("lib", StringComparison.Ordinal)) {
 							arguments.Add ("-L" + Path.GetDirectoryName (lib));
-							arguments.Add ("-l" + libName.Substring (3));
+							var flag = "-l" + libName.Substring (3);
+							if (!arguments.Contains (flag))
+								arguments.Add (flag);
 						} else {
 							arguments.Add (libSpec.ItemSpec);
 						}
@@ -278,7 +280,7 @@ namespace Xamarin.MacDev.Tasks {
 			return rv;
 		}
 
-		public static string [] GetEmbedEntitlementsInExecutableLinkerFlags (string entitlements)
+		public string [] GetEmbedEntitlementsInExecutableLinkerFlags (string entitlements)
 		{
 			if (string.IsNullOrEmpty (entitlements))
 				return Array.Empty<string> ();
@@ -309,9 +311,9 @@ namespace Xamarin.MacDev.Tasks {
 			return derEntitlements;
 		}
 
-		static bool EntitlementsRequireLinkerFlags (string path)
+		bool EntitlementsRequireLinkerFlags (string path)
 		{
-			if (!PDictionary.TryOpenFile (path, out var plist))
+			if (!TryOpenPList (path, out var plist))
 				return false;
 
 			// FIXME: most keys do not require linking in the entitlements file, so we

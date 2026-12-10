@@ -18,6 +18,9 @@
       <Item ItemId=";description" ItemType="0" PsrId="306" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[An iOS Storyboard]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[iOS Storyboard]]></Val>
+          </Tgt>
         </Str>
         <Disp Icon="Str" />
       </Item>

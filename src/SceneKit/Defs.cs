@@ -493,18 +493,18 @@ namespace SceneKit {
 		[Unavailable (PlatformName.MacCatalyst)]
 		[NoMac]
 		OpenGLES2,
+		/// <summary>Indicates that the legacy OpenGL API is used for rendering.</summary>
 #else
-		/// <summary>To be added.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
 		OpenGLLegacy,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that the OpenGL 3.2 Core Profile API is used for rendering.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
 		OpenGLCore32,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that the OpenGL 4.1 Core Profile API is used for rendering.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]

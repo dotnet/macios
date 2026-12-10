@@ -661,11 +661,11 @@ namespace SceneKit {
 	/// <summary>Enumeration of categories for <see cref="SceneKit.SCNPhysicsShape" />s.</summary>
 	[MacCatalyst (13, 1)]
 	public enum SCNPhysicsShapeType {
-		/// <summary>To be added.</summary>
+		/// <summary>The shape is a convex hull around the geometry.</summary>
 		ConvexHull,
-		/// <summary>To be added.</summary>
+		/// <summary>The shape is a box that encloses the geometry.</summary>
 		BoundingBox,
-		/// <summary>To be added.</summary>
+		/// <summary>The shape is a concave polyhedron that matches the geometry. Only static bodies can use this shape type.</summary>
 		ConcavePolyhedron,
 	}
 }

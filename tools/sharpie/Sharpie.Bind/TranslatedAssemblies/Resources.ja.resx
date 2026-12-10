@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ErrorMessageNotFound" xml:space="preserve">
+		<value>コード {0} のエラー メッセージが見つかりませんでした。見つからなかったメッセージを https://github.com/dotnet/macios/issues/new の GitHub に報告してください</value>
+		<comment>
+			This is the default message when an error code can not be found.
+		</comment>
+	</data>
+  <data name="SHARPIE0000" xml:space="preserve">
+		<value>予期しないエラーが発生しました: {0}。https://github.com/dotnet/macios/issues でバグ レポートを入力してください。</value>
+	</data>
+  <data name="SHARPIE0001" xml:space="preserve">
+		<value>サポートされていないコンストラクトです: {0}。生成されたバインドが不完全である可能性があります。https://github.com/dotnet/macios/issues で問題を報告してください。</value>
+	</data>
+  <data name="SHARPIE0002" xml:space="preserve">
+		<value>出力ディレクトリを指定する必要があります。</value>
+	</data>
+  <data name="SHARPIE0003" xml:space="preserve">
+		<value>翻訳単位を解析できませんでした (エラー: {0})。</value>
+	</data>
+  <data name="SHARPIE0004" xml:space="preserve">
+		<value>不明な理由で翻訳単位を作成できませんでした。https://github.com/dotnet/macios/issues で問題を報告してください。</value>
+	</data>
+  <data name="SHARPIE0005" xml:space="preserve">
+		<value>コンパイルに失敗しました。エラー: {0}</value>
+	</data>
+  <data name="SHARPIE0006" xml:space="preserve">
+		<value>プラットフォーム {0} のプラットフォーム アセンブリの場所を計算できませんでした: {1}</value>
+	</data>
+  <data name="SHARPIE0007" xml:space="preserve">
+		<value>プラットフォーム {0} には計算されたプラットフォーム アセンブリ パスが存在しません: {1}</value>
+	</data>
+  <data name="SHARPIE0008" xml:space="preserve">
+		<value>プラットフォーム '{0}' のツールチェーン パスを計算できませんでした: {1}</value>
+	</data>
+  <data name="SHARPIE0009" xml:space="preserve">
+		<value>SDK パスに対して失敗しました ('xcrun --show-sdk-path' が失敗しました): {0}</value>
+	</data>
+  <data name="SHARPIE0010" xml:space="preserve">
+		<value>Clang リソース ディレクトリへのパスが必要です。</value>
+	</data>
+  <data name="SHARPIE0011" xml:space="preserve">
+		<value>指定された Clang リソース ディレクトリが存在しません: {0}</value>
+	</data>
+  <data name="SHARPIE0012" xml:space="preserve">
+		<value>NuGet 内から実行しているように見えないため、Clang リソース ディレクトリが見つかりませんでした。</value>
+	</data>
+  <data name="SHARPIE0013" xml:space="preserve">
+		<value>ディレクトリ {0} が存在しないため、Clang リソース ディレクトリが見つかりませんでした。</value>
+	</data>
+  <data name="SHARPIE0014" xml:space="preserve">
+		<value>フレームワーク '{0}' が除外されたフレームワークの一覧に指定されましたが、SDK 内に見つかりませんでした。</value>
+	</data>
+  <data name="SHARPIE0015" xml:space="preserve">
+		<value>不明な引数です: {0}</value>
+	</data>
+  <data name="SHARPIE0016" xml:space="preserve">
+		<value>ソース フレームワークとソース ファイルの両方を指定することはできません。</value>
+	</data>
+  <data name="SHARPIE0017" xml:space="preserve">
+		<value>フレームワーク '{0}' は存在しません。</value>
+	</data>
+  <data name="SHARPIE0018" xml:space="preserve">
+		<value>フレームワーク '{0}' には、アンブレラ ヘッダーまたはモジュール マップがありません。</value>
+	</data>
+  <data name="SHARPIE0099" xml:space="preserve">
+		<value>内部エラー: {0}。https://github.com/dotnet/macios/issues で問題を報告してください。</value>
+	</data>
+  <data name="SHARPIE1000" xml:space="preserve">
+		<value>コンパイル中に警告が発生しました: {0}</value>
+	</data>
+</root>

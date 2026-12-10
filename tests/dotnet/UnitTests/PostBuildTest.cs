@@ -79,7 +79,7 @@ namespace Xamarin.Tests {
 			var project_path = GetProjectPath (project, runtimeIdentifiers: runtimeIdentifiers, platform: platform, out var appPath, configuration: configuration, applicationTitle: assemblyName);
 			Clean (project_path);
 			var properties = GetDefaultProperties (runtimeIdentifiers);
-			properties ["AssemblyName"] = assemblyName;
+			properties ["file:AssemblyName"] = assemblyName;
 			properties ["BuildIpa"] = "true";
 			properties ["Configuration"] = configuration;
 			properties ["UseMonoRuntime"] = "false";

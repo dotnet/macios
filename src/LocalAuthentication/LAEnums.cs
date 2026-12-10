@@ -113,6 +113,7 @@ namespace LocalAuthentication {
 	public enum LACredentialType : long {
 		/// <summary>Indicates that an application provided a password.</summary>
 		ApplicationPassword = 0,
+		/// <summary>Indicates that an application provided a smart card PIN.</summary>
 		[iOS (13, 4), NoTV]
 		[MacCatalyst (13, 1)]
 		SmartCardPin = -3,

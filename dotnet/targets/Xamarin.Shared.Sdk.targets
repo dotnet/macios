@@ -196,6 +196,7 @@
 		<BuildDependsOn>
 			BuildOnlySettings;
 			MaciOSPrepareForBuild;
+			_ParseBundlerArguments;
 			_VerifyValidProperties;
 			_BuildXcodeProjects;
 			_CollectBundleResources;

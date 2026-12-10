@@ -97,11 +97,11 @@ namespace MediaPlayer {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 	[Native]
 	public enum MPMovieFinishReason : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The movie reached its end.</summary>
 		PlaybackEnded,
-		/// <summary>To be added.</summary>
+		/// <summary>An error occurred during playback.</summary>
 		PlaybackError,
-		/// <summary>To be added.</summary>
+		/// <summary>The user stopped playback.</summary>
 		UserExited,
 	}
 

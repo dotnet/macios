@@ -353,7 +353,7 @@ namespace SceneKit {
 	// Utility enum
 	/// <summary>Enumerates values that control which physics search results are returned.</summary>
 	public enum SCNPhysicsSearchMode {
-		/// <summary>To be added.</summary>
+		/// <summary>The search mode is unknown or not set.</summary>
 		Unknown = -1,
 		/// <summary>Return the first matching result.</summary>
 		Any,

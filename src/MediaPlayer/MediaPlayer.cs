@@ -149,9 +149,9 @@ namespace MediaPlayer {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 	[Native]
 	public enum MPMovieTimeOption : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Use the key frame nearest to the requested time.</summary>
 		NearestKeyFrame,
-		/// <summary>To be added.</summary>
+		/// <summary>Use the frame at the exact requested time.</summary>
 		Exact,
 	}
 

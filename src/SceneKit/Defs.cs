@@ -264,7 +264,7 @@ namespace SceneKit {
 	public enum SCNParticleImageSequenceAnimationMode : long {
 		/// <summary>The animation loops.</summary>
 		Repeat,
-		/// <summary>The animation stops at the last image.</summary>
+		/// <summary>The animation stops when it reaches either end.</summary>
 		Clamp,
 		/// <summary>The animation reverses direction when it reaches either end.</summary>
 		AutoReverse,

@@ -391,7 +391,6 @@ namespace MediaPlayer {
 
 	// NSInteger -> MPRemoteCommand.h
 	/// <summary>Enumerates values that indicate whether a command succeeded, failed, or cannot play the kind of media requested.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPRemoteCommandHandlerStatus : long {
@@ -402,7 +401,7 @@ namespace MediaPlayer {
 		/// <summary>Indicates that no item was playing, so the command could not be meaningfuly received.</summary>
 		[MacCatalyst (13, 1)]
 		NoActionableNowPlayingItem = 110,
-		/// <summary>To be added.</summary>
+		/// <summary>The command couldn't run because a required device, such as headphones, isn't available.</summary>
 		[MacCatalyst (13, 1)]
 		DeviceNotFound = 120,
 		/// <summary>Indicates that the command failed.</summary>

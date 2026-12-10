@@ -44,13 +44,13 @@ namespace MediaPlayer {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 	[Native]
 	public enum MPMovieLoadState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The load state is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Enough data has been loaded to start playback.</summary>
 		Playable = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Enough data has been loaded to play through to the end without stopping. Playback starts automatically in this state if autoplay is enabled.</summary>
 		PlaythroughOK = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Data loading has stalled. Playback is paused automatically in this state if it had started.</summary>
 		Stalled = 1 << 2,
 	}
 

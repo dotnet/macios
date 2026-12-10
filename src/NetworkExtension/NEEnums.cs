@@ -2,7 +2,6 @@
 namespace NetworkExtension {
 
 	/// <summary>Enumeration of error conditions relating to the VPN configuration.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[ErrorDomain ("NEVPNErrorDomain")]
 	[Native]

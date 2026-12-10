@@ -43,6 +43,10 @@ parameters:
   - name: use1ES
     type: boolean
 
+  - name: useACES
+    type: boolean
+    default: false
+
   - name: disableCodeQL
     type: boolean
     default: true
@@ -72,6 +76,7 @@ steps:
       keyringPass: ${{ parameters.keyringPass }}
       requiredDiskSpace: ${{ parameters.requiredDiskSpace }}
       statusContext: ${{ parameters.statusContext }}
+      useACES: ${{ parameters.useACES }}
 
   - template: install-certificates.yml@yaml-templates
     parameters:

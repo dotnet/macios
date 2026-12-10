@@ -1,9 +1,9 @@
-AppBundleSize: 9,677,984 bytes (9,451.2 KB = 9.2 MB)
+AppBundleSize: 9,480,093 bytes (9,257.9 KB = 9.0 MB)
 # The following list of files and their sizes is just informational / for review, and isn't used in the test:
 Contents/Info.plist:
-    1,040 bytes (1.0 KB = 0.0 MB)
+    1,085 bytes (1.1 KB = 0.0 MB)
 Contents/MacOS/SizeTestApp:
-    149,912 bytes (146.4 KB = 0.1 MB)
+    150,600 bytes (147.1 KB = 0.1 MB)
 Contents/MonoBundle/_Microsoft.MacCatalyst.TypeMap.dll:
     19,968 bytes (19.5 KB = 0.0 MB)
 Contents/MonoBundle/_Microsoft.MacCatalyst.TypeMaps.dll:
@@ -11,17 +11,17 @@ Contents/MonoBundle/_Microsoft.MacCatalyst.TypeMaps.dll:
 Contents/MonoBundle/_SizeTestApp.TypeMap.dll:
     3,584 bytes (3.5 KB = 0.0 MB)
 Contents/MonoBundle/libcoreclr.dylib:
-    5,285,760 bytes (5,161.9 KB = 5.0 MB)
+    5,252,584 bytes (5,129.5 KB = 5.0 MB)
 Contents/MonoBundle/libSystem.Globalization.Native.dylib:
-    126,112 bytes (123.2 KB = 0.1 MB)
+    93,064 bytes (90.9 KB = 0.1 MB)
 Contents/MonoBundle/libSystem.IO.Compression.Native.dylib:
-    1,479,152 bytes (1,444.5 KB = 1.4 MB)
+    1,446,104 bytes (1,412.2 KB = 1.4 MB)
 Contents/MonoBundle/libSystem.Native.dylib:
-    165,056 bytes (161.2 KB = 0.2 MB)
+    131,816 bytes (128.7 KB = 0.1 MB)
 Contents/MonoBundle/libSystem.Net.Security.Native.dylib:
-    86,784 bytes (84.8 KB = 0.1 MB)
+    53,736 bytes (52.5 KB = 0.1 MB)
 Contents/MonoBundle/libSystem.Security.Cryptography.Native.Apple.dylib:
-    228,640 bytes (223.3 KB = 0.2 MB)
+    195,576 bytes (191.0 KB = 0.2 MB)
 Contents/MonoBundle/Microsoft.MacCatalyst.dll:
     99,328 bytes (97.0 KB = 0.1 MB)
 Contents/MonoBundle/SizeTestApp.dll:

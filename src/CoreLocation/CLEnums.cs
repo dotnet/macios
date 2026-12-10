@@ -33,6 +33,7 @@
 #nullable enable
 
 using System;
+using System.ComponentModel;
 
 namespace CoreLocation {
 
@@ -89,9 +90,11 @@ namespace CoreLocation {
 #else
 		/// <summary>The legacy value for a ranging failure. It does not match the native error code.</summary>
 		[Obsolete ("This value is incorrect. Use 'RangingFailure2' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		RangingFailure = 16,
 		/// <summary>The legacy value for unavailable ranging. It does not match the native error code.</summary>
 		[Obsolete ("This value is incorrect. Use 'RangingUnavailable2' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		RangingUnavailable = 17,
 
 		/// <summary>Ranging is not available.</summary>

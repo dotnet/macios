@@ -255,18 +255,17 @@ namespace NetworkExtension {
 	}
 
 	/// <summary>Enumerates network tunnel errors.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[ErrorDomain ("NETunnelProviderErrorDomain")]
 	[Native]
 	public enum NETunnelProviderError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No error occurred.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The tunnel network settings are invalid.</summary>
 		Invalid = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The request to set or clear the tunnel network settings was canceled.</summary>
 		Canceled = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The request to set or clear the tunnel network settings failed.</summary>
 		Failed = 3,
 	}
 

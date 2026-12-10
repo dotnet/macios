@@ -170,17 +170,16 @@ namespace NetworkExtension {
 	}
 
 	/// <summary>Enumerates the <see cref="NetworkExtension.NEOnDemandRule.Action" /> values of a <see cref="NetworkExtension.NEOnDemandRule" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NEOnDemandRuleAction : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Start the VPN connection.</summary>
 		Connect = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't start the VPN connection, and disconnect it if it's connected.</summary>
 		Disconnect = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Start the VPN connection after evaluating the destination host against the rule's connection rules.</summary>
 		EvaluateConnection = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't start the VPN connection, and leave it in its current state.</summary>
 		Ignore = 4,
 	}
 

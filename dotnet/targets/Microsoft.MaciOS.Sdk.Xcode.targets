@@ -191,7 +191,7 @@ This file contains MSBuild targets that support building Xcode framework project
 
   <Target Name="_CleanXcodeProjects"
       Condition=" '@(XcodeProject->Count())' != '0' "
-      DependsOnTargets="_GetBuildXcodeProjectsInputs" >
+      DependsOnTargets="_CalculateXcodeProjectOutputPaths" >
     <RemoveDir SessionId="$(BuildSessionId)" Directories="@(XcodeProject->'%(OutputPath)')" />
   </Target>
 

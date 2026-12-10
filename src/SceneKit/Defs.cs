@@ -165,11 +165,11 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNPhysicsBodyType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The body isn't affected by forces or collisions, and can't move.</summary>
 		Static,
-		/// <summary>To be added.</summary>
+		/// <summary>The body is moved by the physics simulation, and is affected by forces and collisions.</summary>
 		Dynamic,
-		/// <summary>To be added.</summary>
+		/// <summary>The body isn't affected by forces or collisions, but it can be moved by changing its node's transform, and it can move other bodies.</summary>
 		Kinematic,
 	}
 

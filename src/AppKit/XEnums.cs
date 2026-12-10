@@ -87,15 +87,16 @@ namespace AppKit {
 		AdobeKorea1 = 5,
 	}
 
+	/// <summary>Specifies which spelling and grammar indicators to show for text with the spelling state attribute.</summary>
 	[NoMacCatalyst]
 	[Flags]
 	[Native]
 	public enum NSSpellingState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No indicator is shown.</summary>
 		None = 0x0,
-		/// <summary>To be added.</summary>
+		/// <summary>The spelling indicator is shown.</summary>
 		Spelling = 0x1,
-		/// <summary>To be added.</summary>
+		/// <summary>The grammar indicator is shown.</summary>
 		Grammar = 0x2,
 	}
 }

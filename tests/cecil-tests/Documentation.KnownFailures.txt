@@ -47227,7 +47227,6 @@ T:AppKit.NSSound
 T:AppKit.NSSpeechRecognizer
 T:AppKit.NSSpeechSynthesizer
 T:AppKit.NSSpellChecker
-T:AppKit.NSSpellingState
 T:AppKit.NSSplitView
 T:AppKit.NSSplitViewController
 T:AppKit.NSSplitViewItem

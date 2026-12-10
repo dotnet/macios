@@ -300,7 +300,6 @@ namespace NetworkExtension {
 	}
 
 	/// <summary>Enumerates reasons that a provider extension has stopped.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NEProviderStopReason : long {
@@ -334,10 +333,13 @@ namespace NetworkExtension {
 		UserSwitch = 13,
 		/// <summary>The network connection failed.</summary>
 		ConnectionFailed = 14,
+		/// <summary>The device went to sleep, and the configuration disconnects on sleep.</summary>
 		[MacCatalyst (13, 1)]
 		Sleep = 15,
+		/// <summary>The provider is being updated.</summary>
 		[MacCatalyst (13, 1)]
 		AppUpdate = 16,
+		/// <summary>An internal error occurred in the NetworkExtension framework.</summary>
 		[iOS (18, 1), MacCatalyst (18, 1), TV (18, 1), Mac (15, 1)]
 		InternalError = 17,
 	}

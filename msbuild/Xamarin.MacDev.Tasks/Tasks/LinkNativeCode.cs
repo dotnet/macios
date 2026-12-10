@@ -246,7 +246,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			const string classPrefix = "\"_OBJC_CLASS_$_";
 			const string referenceSuffix = "\", referenced from:";
-			string objectiveCClassName = null;
+			string? objectiveCClassName = null;
 			var reportedClasses = new HashSet<string> (StringComparer.Ordinal);
 			foreach (var line in stderrLines) {
 				var trimmed = line.Trim ();

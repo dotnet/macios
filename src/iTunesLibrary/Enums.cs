@@ -450,8 +450,9 @@ namespace iTunesLibrary {
 		Kind,
 	}
 
+	/// <summary>Identifies the properties of an <see cref="ITLibMediaEntity" />.</summary>
 	public enum ITLibMediaEntityProperty {
-		/// <summary>To be added.</summary>
+		/// <summary>The persistent identifier of the media entity.</summary>
 		[Field ("ITLibMediaEntityPropertyPersistentID")]
 		PersistentId,
 	}

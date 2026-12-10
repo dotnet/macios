@@ -49490,7 +49490,6 @@ T:iTunesLibrary.ITLibArtist
 T:iTunesLibrary.ITLibArtwork
 T:iTunesLibrary.ITLibMediaEntity
 T:iTunesLibrary.ITLibMediaEntityEnumerateValuesHandler
-T:iTunesLibrary.ITLibMediaEntityProperty
 T:iTunesLibrary.ITLibMediaItem
 T:iTunesLibrary.ITLibMediaItemVideoInfo
 T:iTunesLibrary.ITLibPlaylist

@@ -204,215 +204,216 @@ namespace iTunesLibrary {
 		LazyLoadData = 1,
 	}
 
+	/// <summary>Identifies the properties of an <see cref="ITLibMediaItem" />.</summary>
 	public enum MediaItemProperty {
-		/// <summary>To be added.</summary>
+		/// <summary>The title of the album.</summary>
 		[Field ("ITLibMediaItemPropertyAlbumTitle")]
 		AlbumTitle,
-		/// <summary>To be added.</summary>
+		/// <summary>The title of the album that should be used for sorting.</summary>
 		[Field ("ITLibMediaItemPropertySortAlbumTitle")]
 		SortAlbumTitle,
-		/// <summary>To be added.</summary>
+		/// <summary>The artist associated with the album.</summary>
 		[Field ("ITLibMediaItemPropertyAlbumArtist")]
 		AlbumArtist,
-		/// <summary>To be added.</summary>
+		/// <summary>The rating of the album.</summary>
 		[Field ("ITLibMediaItemPropertyAlbumRating")]
 		AlbumRating,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the rating of the album is computed.</summary>
 		[Field ("ITLibMediaItemPropertyAlbumRatingComputed")]
 		AlbumRatingComputed,
-		/// <summary>To be added.</summary>
+		/// <summary>The artist associated with the album that should be used for sorting.</summary>
 		[Field ("ITLibMediaItemPropertySortAlbumArtist")]
 		SortAlbumArtist,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the album is gapless.</summary>
 		[Field ("ITLibMediaItemPropertyAlbumIsGapless")]
 		AlbumIsGapless,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the album is a compilation.</summary>
 		[Field ("ITLibMediaItemPropertyAlbumIsCompilation")]
 		AlbumIsCompilation,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of discs in the album.</summary>
 		[Field ("ITLibMediaItemPropertyAlbumDiscCount")]
 		AlbumDiscCount,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of the disc that contains the media item.</summary>
 		[Field ("ITLibMediaItemPropertyAlbumDiscNumber")]
 		AlbumDiscNumber,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of tracks in the album.</summary>
 		[Field ("ITLibMediaItemPropertyAlbumTrackCount")]
 		AlbumTrackCount,
-		/// <summary>To be added.</summary>
+		/// <summary>The name of the artist.</summary>
 		[Field ("ITLibMediaItemPropertyArtistName")]
 		ArtistName,
-		/// <summary>To be added.</summary>
+		/// <summary>The name of the artist that should be used for sorting.</summary>
 		[Field ("ITLibMediaItemPropertySortArtistName")]
 		SortArtistName,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the video is high definition.</summary>
 		[Field ("ITLibMediaItemPropertyVideoIsHD")]
 		VideoIsHD,
-		/// <summary>To be added.</summary>
+		/// <summary>The width of the video.</summary>
 		[Field ("ITLibMediaItemPropertyVideoWidth")]
 		VideoWidth,
-		/// <summary>To be added.</summary>
+		/// <summary>The height of the video.</summary>
 		[Field ("ITLibMediaItemPropertyVideoHeight")]
 		VideoHeight,
-		/// <summary>To be added.</summary>
+		/// <summary>The name of the TV series that the video belongs to.</summary>
 		[Field ("ITLibMediaItemPropertyVideoSeries")]
 		VideoSeries,
-		/// <summary>To be added.</summary>
+		/// <summary>The name of the TV series that the video belongs to, for sorting.</summary>
 		[Field ("ITLibMediaItemPropertyVideoSortSeries")]
 		VideoSortSeries,
-		/// <summary>To be added.</summary>
+		/// <summary>The TV season that the video belongs to.</summary>
 		[Field ("ITLibMediaItemPropertyVideoSeason")]
 		VideoSeason,
-		/// <summary>To be added.</summary>
+		/// <summary>The TV episode of the video.</summary>
 		[Field ("ITLibMediaItemPropertyVideoEpisode")]
 		VideoEpisode,
-		/// <summary>To be added.</summary>
+		/// <summary>The order of the TV episode of the video.</summary>
 		[Field ("ITLibMediaItemPropertyVideoEpisodeOrder")]
 		VideoEpisodeOrder,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the media item has artwork.</summary>
 		[Field ("ITLibMediaItemPropertyHasArtwork")]
 		HasArtwork,
-		/// <summary>To be added.</summary>
+		/// <summary>The bit rate of the media item, in kbps.</summary>
 		[Field ("ITLibMediaItemPropertyBitRate")]
 		BitRate,
-		/// <summary>To be added.</summary>
+		/// <summary>The tempo of the media item, in beats per minute.</summary>
 		[Field ("ITLibMediaItemPropertyBeatsPerMinute")]
 		BeatsPerMinute,
-		/// <summary>To be added.</summary>
+		/// <summary>The podcast category of the media item.</summary>
 		[Field ("ITLibMediaItemPropertyCategory")]
 		Category,
-		/// <summary>To be added.</summary>
+		/// <summary>The comments associated with the media item.</summary>
 		[Field ("ITLibMediaItemPropertyComments")]
 		Comments,
-		/// <summary>To be added.</summary>
+		/// <summary>The name of the composer.</summary>
 		[Field ("ITLibMediaItemPropertyComposer")]
 		Composer,
-		/// <summary>To be added.</summary>
+		/// <summary>The name of the composer that should be used for sorting.</summary>
 		[Field ("ITLibMediaItemPropertySortComposer")]
 		SortComposer,
-		/// <summary>To be added.</summary>
+		/// <summary>The extended content rating of the media item.</summary>
 		[Field ("ITLibMediaItemPropertyContentRating")]
 		ContentRating,
-		/// <summary>To be added.</summary>
+		/// <summary>The content rating of the lyrics, as an <see cref="ITLibMediaItemLyricsContentRating" /> value.</summary>
 		[Field ("ITLibMediaItemPropertyLyricsContentRating")]
 		LyricsContentRating,
-		/// <summary>To be added.</summary>
+		/// <summary>The date and time the media item was added to the library.</summary>
 		[Field ("ITLibMediaItemPropertyAddedDate")]
 		AddedDate,
-		/// <summary>To be added.</summary>
+		/// <summary>The date and time the media item was last modified.</summary>
 		[Field ("ITLibMediaItemPropertyModifiedDate")]
 		ModifiedDate,
-		/// <summary>To be added.</summary>
+		/// <summary>The podcast description of the media item.</summary>
 		[Field ("ITLibMediaItemPropertyDescription")]
 		Description,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the user has disabled the media item.</summary>
 		[Field ("ITLibMediaItemPropertyIsUserDisabled")]
 		IsUserDisabled,
-		/// <summary>To be added.</summary>
+		/// <summary>The type of the file that the media item refers to.</summary>
 		[Field ("ITLibMediaItemPropertyFileType")]
 		FileType,
-		/// <summary>To be added.</summary>
+		/// <summary>The genre of the media item.</summary>
 		[Field ("ITLibMediaItemPropertyGenre")]
 		Genre,
-		/// <summary>To be added.</summary>
+		/// <summary>The grouping of the media item.</summary>
 		[Field ("ITLibMediaItemPropertyGrouping")]
 		Grouping,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the media item is a video.</summary>
 		[Field ("ITLibMediaItemPropertyIsVideo")]
 		IsVideo,
-		/// <summary>To be added.</summary>
+		/// <summary>The file kind of the media item, such as MPEG audio file.</summary>
 		[Field ("ITLibMediaItemPropertyKind")]
 		Kind,
-		/// <summary>To be added.</summary>
+		/// <summary>The title of the media item.</summary>
 		[Field ("ITLibMediaItemPropertyTitle")]
 		Title,
-		/// <summary>To be added.</summary>
+		/// <summary>The title of the media item that should be used for sorting.</summary>
 		[Field ("ITLibMediaItemPropertySortTitle")]
 		SortTitle,
-		/// <summary>To be added.</summary>
+		/// <summary>The volume normalization energy applied to the media item.</summary>
 		[Field ("ITLibMediaItemPropertyVolumeNormalizationEnergy")]
 		VolumeNormalizationEnergy,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of times the media item has been played.</summary>
 		[Field ("ITLibMediaItemPropertyPlayCount")]
 		PlayCount,
-		/// <summary>To be added.</summary>
+		/// <summary>The date and time the media item was last played.</summary>
 		[Field ("ITLibMediaItemPropertyLastPlayDate")]
 		LastPlayDate,
-		/// <summary>To be added.</summary>
+		/// <summary>The play status of the media item, as an <see cref="ITLibMediaItemPlayStatus" /> value.</summary>
 		[Field ("ITLibMediaItemPropertyPlayStatus")]
 		PlayStatus,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the media item is DRM protected.</summary>
 		[Field ("ITLibMediaItemPropertyIsDRMProtected")]
 		IsDrmProtected,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the media item was purchased.</summary>
 		[Field ("ITLibMediaItemPropertyIsPurchased")]
 		IsPurchased,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of movements in the work.</summary>
 		[Field ("ITLibMediaItemPropertyMovementCount")]
 		MovementCount,
-		/// <summary>To be added.</summary>
+		/// <summary>The name of the movement.</summary>
 		[Field ("ITLibMediaItemPropertyMovementName")]
 		MovementName,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of the movement in the work.</summary>
 		[Field ("ITLibMediaItemPropertyMovementNumber")]
 		MovementNumber,
-		/// <summary>To be added.</summary>
+		/// <summary>The rating of the media item.</summary>
 		[Field ("ITLibMediaItemPropertyRating")]
 		Rating,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the rating of the media item is computed.</summary>
 		[Field ("ITLibMediaItemPropertyRatingComputed")]
 		RatingComputed,
-		/// <summary>To be added.</summary>
+		/// <summary>The date the media item was released.</summary>
 		[Field ("ITLibMediaItemPropertyReleaseDate")]
 		ReleaseDate,
-		/// <summary>To be added.</summary>
+		/// <summary>The sample rate of the media item, in samples per second.</summary>
 		[Field ("ITLibMediaItemPropertySampleRate")]
 		SampleRate,
-		/// <summary>To be added.</summary>
+		/// <summary>The size of the media item on disk, in bytes. Use <see cref="FileSize" /> instead.</summary>
 		[Field ("ITLibMediaItemPropertySize")]
 		Size,
-		/// <summary>To be added.</summary>
+		/// <summary>The size of the media item on disk, in bytes.</summary>
 		[Field ("ITLibMediaItemPropertyFileSize")]
 		FileSize,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of times the media item has been skipped.</summary>
 		[Field ("ITLibMediaItemPropertyUserSkipCount")]
 		UserSkipCount,
-		/// <summary>To be added.</summary>
+		/// <summary>The date and time the media item was last skipped.</summary>
 		[Field ("ITLibMediaItemPropertySkipDate")]
 		SkipDate,
-		/// <summary>To be added.</summary>
+		/// <summary>The time where playback starts, in milliseconds.</summary>
 		[Field ("ITLibMediaItemPropertyStartTime")]
 		StartTime,
-		/// <summary>To be added.</summary>
+		/// <summary>The time where playback stops, in milliseconds.</summary>
 		[Field ("ITLibMediaItemPropertyStopTime")]
 		StopTime,
-		/// <summary>To be added.</summary>
+		/// <summary>The length of the media item, in milliseconds.</summary>
 		[Field ("ITLibMediaItemPropertyTotalTime")]
 		TotalTime,
-		/// <summary>To be added.</summary>
+		/// <summary>The position of the media item in its album.</summary>
 		[Field ("ITLibMediaItemPropertyTrackNumber")]
 		TrackNumber,
-		/// <summary>To be added.</summary>
+		/// <summary>The location type of the media item, as an <see cref="ITLibMediaItemLocationType" /> value.</summary>
 		[Field ("ITLibMediaItemPropertyLocationType")]
 		LocationType,
-		/// <summary>To be added.</summary>
+		/// <summary>The voice-over language of the media item.</summary>
 		[Field ("ITLibMediaItemPropertyVoiceOverLanguage")]
 		VoiceOverLanguage,
-		/// <summary>To be added.</summary>
+		/// <summary>The volume adjustment used for the media item.</summary>
 		[Field ("ITLibMediaItemPropertyVolumeAdjustment")]
 		VolumeAdjustment,
-		/// <summary>To be added.</summary>
+		/// <summary>The name of the work.</summary>
 		[Field ("ITLibMediaItemPropertyWork")]
 		Work,
-		/// <summary>To be added.</summary>
+		/// <summary>The year the media item was released.</summary>
 		[Field ("ITLibMediaItemPropertyYear")]
 		Year,
-		/// <summary>To be added.</summary>
+		/// <summary>The media kind of the media item, as an <see cref="ITLibMediaItemMediaKind" /> value.</summary>
 		[Field ("ITLibMediaItemPropertyMediaKind")]
 		MediaKind,
-		/// <summary>To be added.</summary>
+		/// <summary>The location of the media item on disk.</summary>
 		[Field ("ITLibMediaItemPropertyLocation")]
 		Location,
-		/// <summary>To be added.</summary>
+		/// <summary>The artwork of the media item.</summary>
 		[Field ("ITLibMediaItemPropertyArtwork")]
 		Artwork,
 	}

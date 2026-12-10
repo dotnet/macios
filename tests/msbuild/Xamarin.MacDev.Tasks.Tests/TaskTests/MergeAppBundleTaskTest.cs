@@ -306,10 +306,13 @@ namespace Xamarin.MacDev.Tasks {
 
 			var task = CreateTask (outputBundle, bundles);
 			task.CleanOutputAppBundle = true;
+			task.PreserveFiles = [new TaskItem ("archived-expanded-entitlements.xcent")];
+			File.WriteAllText (Path.Combine (outputBundle, "archived-expanded-entitlements.xcent"), "entitlements");
 			ExecuteTask (task);
 
 			Assert.That (Path.Combine (outputBundle, "Frameworks", "Stale.framework"), Does.Not.Exist, "Stale framework");
 			Assert.That (Path.Combine (outputBundle, "Current.txt"), Does.Exist, "Current file");
+			Assert.That (File.ReadAllText (Path.Combine (outputBundle, "archived-expanded-entitlements.xcent")), Is.EqualTo ("entitlements"), "Preserved file");
 		}
 
 		[Test]

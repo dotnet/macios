@@ -98,6 +98,7 @@ namespace Xamarin.MacDev.Tasks {
 			var alias = Path.Combine (tmp, "alias");
 			Directory.CreateDirectory (root);
 			PathUtils.CreateSymlink (alias, root);
+			PathUtils.CreateSymlink (Path.Combine (root, "path-overlap-check-placeholder"), Directory.CreateDirectory (Path.Combine (tmp, "outside")).FullName);
 
 			Assert.That (PathUtils.PathsOverlap (root, alias), Is.True, "symlink alias");
 		}

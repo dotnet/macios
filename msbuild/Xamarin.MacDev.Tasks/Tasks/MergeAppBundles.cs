@@ -48,7 +48,13 @@ namespace Xamarin.MacDev.Tasks {
 
 		public bool CleanOutputAppBundle { get; set; }
 
+		// Files (relative to the output app bundle) created by the outer build before merging.
+		public ITaskItem [] PreserveFiles { get; set; } = [];
+
 		#endregion
+
+		readonly List<(string Source, string Destination)> preservedFiles = new ();
+		string? preservedFilesDirectory;
 
 		enum FileType {
 			MachO,
@@ -253,14 +259,22 @@ namespace Xamarin.MacDev.Tasks {
 					sourceDirectory += Path.DirectorySeparatorChar;
 
 				Log.LogMessage (MessageImportance.Low, $"Copying the single input directory {sourceDirectory} to {targetDirectory}");
-				FileCopier.UpdateDirectory (this, sourceDirectory, targetDirectory);
+				try {
+					FileCopier.UpdateDirectory (this, sourceDirectory, targetDirectory);
+				} finally {
+					RestorePreservedFiles ();
+				}
 				if (CleanOutputAppBundle && !Log.HasLoggedErrors && Directory.Exists (OutputAppBundle))
 					TouchOutputBinaries ();
 				return !Log.HasLoggedErrors;
 			}
 
-			if (!Merge ())
-				return false;
+			try {
+				if (!Merge ())
+					return false;
+			} finally {
+				RestorePreservedFiles ();
+			}
 
 			if (CleanOutputAppBundle)
 				TouchOutputBinaries ();
@@ -453,8 +467,35 @@ namespace Xamarin.MacDev.Tasks {
 			if (!Directory.Exists (outputDirectory))
 				return true;
 
+			foreach (var item in PreserveFiles) {
+				var source = Path.Combine (outputDirectory, item.ItemSpec.Replace ('\\', Path.DirectorySeparatorChar));
+				if (!PathUtils.IsPathContained (outputDirectory, source) || !File.Exists (source))
+					continue;
+
+				preservedFilesDirectory ??= Path.Combine (Path.GetTempPath (), Path.GetRandomFileName ());
+				var destination = Path.Combine (preservedFilesDirectory, preservedFiles.Count.ToString ());
+				Directory.CreateDirectory (preservedFilesDirectory);
+				File.Copy (source, destination);
+				preservedFiles.Add ((destination, source));
+			}
+
 			Directory.Delete (OutputAppBundle, recursive: true);
 			return true;
+		}
+
+		void RestorePreservedFiles ()
+		{
+			try {
+				foreach (var file in preservedFiles) {
+					Directory.CreateDirectory (Path.GetDirectoryName (file.Destination)!);
+					File.Copy (file.Source, file.Destination, true);
+				}
+			} finally {
+				preservedFiles.Clear ();
+				if (preservedFilesDirectory is not null && Directory.Exists (preservedFilesDirectory))
+					Directory.Delete (preservedFilesDirectory, recursive: true);
+				preservedFilesDirectory = null;
+			}
 		}
 
 		void ListFiles (List<Entry> entries)

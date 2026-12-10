@@ -489,6 +489,7 @@
 			IgnoreFiles="$(_AppBundleManifestRelativePath)Info.plist"
 			InputAppBundles="@(_AssemblyPublishDirectories)"
 			OutputAppBundle="$(_AppBundlePath)"
+			PreserveFiles="$(_AppResourcesRelativePath)archived-expanded-entitlements.xcent"
 			SdkDevPath="$(_SdkDevPath)"
 			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
 		/>
@@ -1200,7 +1201,7 @@
 			<_DirectoriesToPublish Include="@(_DirectoriesToPublishWithStampHash)">
 				<StampLocation>$(DeviceSpecificIntermediateOutputPath)copieddirectories\%(_DirectoriesToPublishWithStampHash.StampHash)</StampLocation>
 			</_DirectoriesToPublish>
-			<_DirectoriesToPublishInputs Include="@(_DirectoriesToPublish)" Condition="Exists('%(_DirectoriesToPublish.Identity)') Or '%(_DirectoriesToPublish.ReplaceDestinationDirectory)' != 'true' Or '$(BuildSessionId)' == ''" />
+			<_DirectoriesToPublishInputs Include="@(_DirectoriesToPublish)" />
 			<_FrameworkDirectoriesToPublish Include="@(_DirectoriesToPublish)" Condition="'%(_DirectoriesToPublish.ReplaceDestinationDirectory)' == 'true'">
 				<TargetDirectory>%(_DirectoriesToPublish.TargetDirectory)</TargetDirectory>
 			</_FrameworkDirectoriesToPublish>

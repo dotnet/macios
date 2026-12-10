@@ -104,16 +104,19 @@ namespace Xamarin.Utils {
 			path1 = NormalizePathForOverlap (path1);
 			path2 = NormalizePathForOverlap (path2);
 			var comparison = Path.DirectorySeparatorChar == '\\' ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
-
-			if (string.Equals (path1, path2, comparison) ||
-				IsLexicallyContained (path1, path2, comparison) ||
-				IsLexicallyContained (path2, path1, comparison) ||
-				IsPathContained (path1, path2) ||
-				IsPathContained (path2, path1))
+			if (PathsOverlap (path1, path2, comparison))
 				return true;
 
-			return IsPathContained (path1, Path.Combine (path2, "path-overlap-check-placeholder")) ||
-				IsPathContained (path2, Path.Combine (path1, "path-overlap-check-placeholder"));
+			var canonical1 = NormalizePathForOverlap (CanonicalizeForContainment (path1));
+			var canonical2 = NormalizePathForOverlap (CanonicalizeForContainment (path2));
+			return PathsOverlap (canonical1, canonical2, comparison);
+		}
+
+		static bool PathsOverlap (string path1, string path2, StringComparison comparison)
+		{
+			return string.Equals (path1, path2, comparison) ||
+				IsLexicallyContained (path1, path2, comparison) ||
+				IsLexicallyContained (path2, path1, comparison);
 		}
 
 		static string NormalizePathForOverlap (string path)

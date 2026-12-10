@@ -30,6 +30,20 @@ namespace Xamarin.MacDev.Tasks {
 		}
 
 		[Test]
+		public void MissingProjectWithRemoteSession ()
+		{
+			var directory = Cache.CreateTemporaryDirectory ();
+			var task = CreateTask<CreateXcArchive> ();
+			task.SessionId = "missing-xcode-project";
+			task.WorkingDirectory = directory;
+			task.ProjectPath = Path.Combine (directory, "Missing.xcodeproj");
+
+			Assert.That (task.Execute (), Is.False, "Missing local project fails before remote dispatch");
+			Assert.That (Engine.Logger.ErrorEvents.Single ().Message, Does.Contain (task.ProjectPath), "Error identifies the missing local project");
+			Assert.That (task.CopiedSourceFiles, Is.Empty, "No sources prepared for remote dispatch");
+		}
+
+		[Test]
 		public void CopiesEntireProjectDirectory ()
 		{
 			var directory = Cache.CreateTemporaryDirectory ();

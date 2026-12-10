@@ -87,6 +87,11 @@ namespace Xamarin.MacDev.Tasks {
 
 		public override bool Execute ()
 		{
+			if (!Directory.Exists (ProjectPath)) {
+				Log.LogError (MSBStrings.XcodeBuild_InvalidItem, ProjectPath);
+				return false;
+			}
+
 			if (ShouldExecuteRemotely ()) {
 				CopiedSourceFiles = GetAdditionalItemsToBeCopied ().Select (item => GetRemotePath (item.ItemSpec)).ToArray ();
 				ProjectPath = GetRemotePath (ProjectPath);
@@ -94,11 +99,6 @@ namespace Xamarin.MacDev.Tasks {
 				PackageCachePath = GetRemotePath (PackageCachePath);
 				SourceFileList = GetRemotePath (SourceFileList);
 				return base.Execute ();
-			}
-
-			if (!Directory.Exists (ProjectPath)) {
-				Log.LogError (MSBStrings.XcodeBuild_InvalidItem, ProjectPath);
-				return false;
 			}
 
 			if (CopiedSourceFiles.Length > 0)

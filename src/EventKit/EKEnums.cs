@@ -149,11 +149,17 @@ namespace EventKit {
 		EventStoreNotAuthorized,
 		/// <summary>The operating system does not support this operation.</summary>
 		OSNotSupported,
+		/// <summary>The calendar used to reply to an invitation is invalid.</summary>
 		InvalidInviteReplyCalendar,
+		/// <summary>The notification collection doesn't have the notifications collection flag set.</summary>
 		NotificationsCollectionFlagNotSet,
+		/// <summary>The source of an object doesn't match the source of its container.</summary>
 		SourceMismatch,
+		/// <summary>The notification collection that contains a notification doesn't match the collection being saved.</summary>
 		NotificationCollectionMismatch,
+		/// <summary>The notification was saved without first adding it to a notification collection and saving that collection.</summary>
 		NotificationSavedWithoutCollection,
+		/// <summary>A reminder alarm can't have an email address or a URL.</summary>
 		ReminderAlarmContainsEmailOrUrl,
 	}
 

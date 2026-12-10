@@ -433,12 +433,6 @@ F:CoreVideo.CVFillExtendedPixelsCallBackDataStruct.FillCallBack
 F:CoreVideo.CVFillExtendedPixelsCallBackDataStruct.UserInfo
 F:CoreVideo.CVFillExtendedPixelsCallBackDataStruct.Version
 F:EventKit.EKAuthorizationStatus.WriteOnly
-F:EventKit.EKErrorCode.InvalidInviteReplyCalendar
-F:EventKit.EKErrorCode.NotificationCollectionMismatch
-F:EventKit.EKErrorCode.NotificationSavedWithoutCollection
-F:EventKit.EKErrorCode.NotificationsCollectionFlagNotSet
-F:EventKit.EKErrorCode.ReminderAlarmContainsEmailOrUrl
-F:EventKit.EKErrorCode.SourceMismatch
 F:FileProvider.NSFileProviderError.ApplicationExtensionNotFound
 F:FileProvider.NSFileProviderError.CannotSynchronize
 F:FileProvider.NSFileProviderError.DirectoryNotEmpty

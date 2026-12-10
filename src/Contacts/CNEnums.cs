@@ -115,10 +115,13 @@ namespace Contacts {
 		DataAccessError = 2,
 		/// <summary>The user has denied the app access to their contacts.</summary>
 		AuthorizationDenied = 100,
-		/// <summary>To be added.</summary>
+		/// <summary>There are no containers the app can write to.</summary>
 		NoAccessibleWritableContainers = 101,
+		/// <summary>The app isn't authorized to access one or more of the requested keys.</summary>
 		UnauthorizedKeys = 102,
+		/// <summary>The user disabled the feature.</summary>
 		FeatureDisabledByUser = 103,
+		/// <summary>The feature isn't available.</summary>
 		FeatureNotAvailable = 104,
 		/// <summary>The <see cref="Contacts.CNContact" /> does not exist.</summary>
 		RecordDoesNotExist = 200,
@@ -128,11 +131,13 @@ namespace Contacts {
 		ContainmentCycle = 202,
 		/// <summary>Code containment scope error.</summary>
 		ContainmentScope = 203,
-		/// <summary>The <see cref="Contacts.CNContact" /> does not exist.</summary>
+		/// <summary>The parent record does not exist.</summary>
 		ParentRecordDoesNotExist = 204,
-		/// <summary>To be added.</summary>
+		/// <summary>The record identifier is invalid.</summary>
 		RecordIdentifierInvalid = 205,
+		/// <summary>The record can't be written to.</summary>
 		RecordNotWritable = 206,
+		/// <summary>The parent container can't be written to.</summary>
 		ParentContainerNotWritable = 207,
 		/// <summary>Multiple errors occurred relating to validation.</summary>
 		ValidationMultipleErrors = 300,
@@ -144,17 +149,21 @@ namespace Contacts {
 		PredicateInvalid = 400,
 		/// <summary>A policy validation error.</summary>
 		PolicyViolation = 500,
-		/// <summary>To be added.</summary>
+		/// <summary>The client identifier is invalid.</summary>
 		ClientIdentifierInvalid = 600,
-		/// <summary>To be added.</summary>
+		/// <summary>The client identifier does not exist.</summary>
 		ClientIdentifierDoesNotExist = 601,
+		/// <summary>The client identifier is already in use.</summary>
 		ClientIdentifierCollision = 602,
+		/// <summary>The change history has expired.</summary>
 		ChangeHistoryExpired = 603,
+		/// <summary>The change history anchor is invalid.</summary>
 		ChangeHistoryInvalidAnchor = 604,
+		/// <summary>The change history fetch request is invalid.</summary>
 		ChangeHistoryInvalidFetchRequest = 605,
-		/// <summary>To be added.</summary>
+		/// <summary>The vCard data is malformed.</summary>
 		VCardMalformed = 700,
-		/// <summary>To be added.</summary>
+		/// <summary>An error occurred while summarizing the vCard data.</summary>
 		VCardSummarizationError = 701,
 	}
 

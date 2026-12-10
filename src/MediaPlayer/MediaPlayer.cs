@@ -419,12 +419,13 @@ namespace MediaPlayer {
 		EndSeeking,
 	}
 
+	/// <summary>Specifies the kind of a language option for the item that's currently playing.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPNowPlayingInfoLanguageOptionType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>An audio language option.</summary>
 		Audible,
-		/// <summary>To be added.</summary>
+		/// <summary>A text language option, such as subtitles.</summary>
 		Legible,
 	}
 

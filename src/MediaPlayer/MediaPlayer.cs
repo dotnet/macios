@@ -21,17 +21,17 @@ namespace MediaPlayer {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 	[Native]
 	public enum MPMoviePlaybackState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Playback is stopped.</summary>
 		Stopped,
-		/// <summary>To be added.</summary>
+		/// <summary>The movie is playing.</summary>
 		Playing,
-		/// <summary>To be added.</summary>
+		/// <summary>Playback is paused.</summary>
 		Paused,
-		/// <summary>To be added.</summary>
+		/// <summary>Playback was interrupted.</summary>
 		Interrupted,
-		/// <summary>To be added.</summary>
+		/// <summary>The player is seeking forward.</summary>
 		SeekingForward,
-		/// <summary>To be added.</summary>
+		/// <summary>The player is seeking backward.</summary>
 		SeekingBackward,
 	}
 

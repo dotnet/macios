@@ -83,6 +83,7 @@ namespace Contacts {
 		Denied,
 		/// <summary>The app is authorized to access the Contacts database.</summary>
 		Authorized,
+		/// <summary>The app is authorized to access some of the contact data.</summary>
 		[iOS (18, 0), NoMacCatalyst, NoMac]
 		Limited,
 	}

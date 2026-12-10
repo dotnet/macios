@@ -353,14 +353,15 @@ namespace MediaPlayer {
 #endif
 	public delegate void MPMediaItemEnumerator (string property, NSObject value, ref bool stop);
 
+	/// <summary>Specifies how the items in the queue are shuffled during playback.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPShuffleType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Nothing is shuffled.</summary>
 		Off,
-		/// <summary>To be added.</summary>
+		/// <summary>Individual items are shuffled.</summary>
 		Items,
-		/// <summary>To be added.</summary>
+		/// <summary>Collections, such as albums, are shuffled.</summary>
 		Collections,
 	}
 

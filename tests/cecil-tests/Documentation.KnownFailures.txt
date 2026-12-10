@@ -49713,7 +49713,6 @@ T:MediaPlayer.MPNowPlayingInfoMediaType
 T:MediaPlayer.MPNowPlayingPlaybackState
 T:MediaPlayer.MPNowPlayingSession
 T:MediaPlayer.MPRepeatType
-T:MediaPlayer.MPShuffleType
 T:MediaPlayer.NSUserActivity_MediaPlayerAdditions
 T:MediaSetup.MSServiceAccount
 T:MediaSetup.MSSetupSession

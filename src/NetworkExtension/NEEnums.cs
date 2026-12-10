@@ -269,7 +269,7 @@ namespace NetworkExtension {
 		Failed = 3,
 	}
 
-	/// <summary>Enumerates <see cref="NetworkExtension.NEAppProxyFlow" /> error codes.</summary>
+	/// <summary>Enumerates <c>NEAppProxyFlow</c> error codes.</summary>
 	[MacCatalyst (13, 1)]
 	[ErrorDomain ("NEAppProxyErrorDomain")]
 	[Native]
@@ -282,7 +282,7 @@ namespace NetworkExtension {
 		PeerReset = 2,
 		/// <summary>The remote peer can't be reached.</summary>
 		HostUnreachable = 3,
-		/// <summary>An invalid argument was passed to a <see cref="NetworkExtension.NEAppProxyFlow" /> method.</summary>
+		/// <summary>An invalid argument was passed to a <c>NEAppProxyFlow</c> method.</summary>
 		InvalidArgument = 4,
 		/// <summary>The flow was aborted.</summary>
 		Aborted = 5,

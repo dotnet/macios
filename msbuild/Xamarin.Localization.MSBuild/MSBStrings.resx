@@ -1839,6 +1839,12 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
         <comment>Shown when an undefined Objective-C class is referenced from inlined-class-gethandle.o.
 {0} - The Objective-C class name. Do not translate Class.GetHandle, InlineClassGetHandle, or the URL.</comment>
     </data>
+    <data name="E7204" xml:space="preserve">
+        <value>The native framework reference '{0}' must be a path to a .framework directory or its library. To link a system framework, use LinkerArgument items instead: '-framework' followed by the framework name.</value>
+        <comment>Shown when a NativeReference with Kind=Framework does not point to a framework.
+{0} - The invalid native reference.
+Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
+    </data>
     <data name="E7238" xml:space="preserve">
         <value>Could not copy the file '{0}' to '{1}': {2}</value>
         <comment>Shown when copying an asset catalog file fails.
@@ -1895,10 +1901,6 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
     <data name="E7251" xml:space="preserve">
         <value>Duplicate class '{0}' found in the type map file '{1}'.</value>
         <comment>{0}: class name; {1}: type map path.</comment>
-    </data>
-    <data name="E7252" xml:space="preserve">
-        <value>Unknown link target: {0}</value>
-        <comment>{0}: link target value.</comment>
     </data>
     <data name="E7253" xml:space="preserve">
         <value>Could not parse the property list '{0}'.</value>

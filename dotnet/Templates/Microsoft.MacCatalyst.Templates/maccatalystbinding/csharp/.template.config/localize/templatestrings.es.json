@@ -2,7 +2,7 @@
   "author": "Microsoft",
   "name": "Biblioteca de enlace de Mac Catalyst",
   "description": "Proyecto para crear una biblioteca de enlace de Mac Catalyst de .NET",
-  "symbols/Framework/description": "The target framework for the project.",
+  "symbols/Framework/description": "Marco de destino del proyecto.",
   "symbols/Framework/choices/net12.0-maccatalyst/description": "Target net12.0-maccatalyst",
-  "symbols/Framework/choices/net11.0-maccatalyst/description": "Target net11.0-maccatalyst"
+  "symbols/Framework/choices/net11.0-maccatalyst/description": "Destino neto 11.0 maccatalyst"
 }

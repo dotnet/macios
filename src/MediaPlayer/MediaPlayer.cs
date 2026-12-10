@@ -480,18 +480,19 @@ namespace MediaPlayer {
 		Video,
 	}
 
+	/// <summary>Specifies the playback state of the app that's currently playing media.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPNowPlayingPlaybackState : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The playback state is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Media is playing.</summary>
 		Playing,
-		/// <summary>To be added.</summary>
+		/// <summary>Playback is paused.</summary>
 		Paused,
-		/// <summary>To be added.</summary>
+		/// <summary>Playback is stopped.</summary>
 		Stopped,
-		/// <summary>To be added.</summary>
+		/// <summary>Playback was interrupted.</summary>
 		Interrupted,
 	}
 }

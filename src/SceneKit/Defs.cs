@@ -139,13 +139,13 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNActionTimingMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The action runs at a constant speed.</summary>
 		Linear,
-		/// <summary>To be added.</summary>
+		/// <summary>The action starts slowly and then speeds up.</summary>
 		EaseIn,
-		/// <summary>To be added.</summary>
+		/// <summary>The action starts quickly and then slows down.</summary>
 		EaseOut,
-		/// <summary>To be added.</summary>
+		/// <summary>The action starts slowly, speeds up in the middle, and then slows down at the end.</summary>
 		EaseInEaseOut,
 	}
 

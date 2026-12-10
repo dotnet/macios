@@ -36,10 +36,11 @@ namespace Xamarin.Tests {
 			Assert.That (output, Does.Not.Contain ("MissingManifestResourceException"), "Error resource lookup");
 		}
 
-		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64")]
-		public void DynamicRetainCountExport (ApplePlatform platform, string runtimeIdentifier)
+		[TestCase (ApplePlatform.MacOSX)]
+		[TestCase (ApplePlatform.MacCatalyst)]
+		public void DynamicRetainCountExport (ApplePlatform platform)
 		{
+			var runtimeIdentifier = GetDefaultRuntimeIdentifier (platform);
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
 
@@ -86,6 +87,7 @@ namespace Xamarin.Tests {
 					static void Main ()
 					{
 						var assembly = AssemblyBuilder.DefineDynamicAssembly (new AssemblyName ("RetainCountExports"), AssemblyBuilderAccess.Run);
+						AppDomain.CurrentDomain.AssemblyResolve += (sender, args) => args.Name == assembly.FullName ? assembly : null;
 						var module = assembly.DefineDynamicModule ("RetainCountExports");
 						var builder = module.DefineType ("RejectedRetainCount", TypeAttributes.Public, typeof (NSObject));
 						var method = builder.DefineMethod ("GetCount", MethodAttributes.Public, typeof (nuint), []);
@@ -96,6 +98,18 @@ namespace Xamarin.Tests {
 						il.Emit (OpCodes.Conv_U);
 						il.Emit (OpCodes.Ret);
 						var type = builder.CreateType () ?? throw new InvalidOperationException ("Could not create the test type.");
+						var categoryConstructor = typeof (CategoryAttribute).GetConstructor ([typeof (Type)]) ?? throw new InvalidOperationException ("Missing CategoryAttribute constructor.");
+						var extensionConstructor = typeof (System.Runtime.CompilerServices.ExtensionAttribute).GetConstructor ([]) ?? throw new InvalidOperationException ("Missing ExtensionAttribute constructor.");
+						var rejectedTargetCategory = module.DefineType ("RejectedRetainCountTargetCategory", TypeAttributes.Public | TypeAttributes.Abstract | TypeAttributes.Sealed);
+						rejectedTargetCategory.SetCustomAttribute (new CustomAttributeBuilder (categoryConstructor, [type]));
+						var rejectedTargetMethod = rejectedTargetCategory.DefineMethod ("ValidExport", MethodAttributes.Public | MethodAttributes.Static, typeof (nuint), [type]);
+						rejectedTargetMethod.SetCustomAttribute (new CustomAttributeBuilder (exportConstructor, ["retainCountTargetCategoryRegression"]));
+						rejectedTargetMethod.SetCustomAttribute (new CustomAttributeBuilder (extensionConstructor, []));
+						il = rejectedTargetMethod.GetILGenerator ();
+						il.Emit (OpCodes.Ldc_I4_0);
+						il.Emit (OpCodes.Conv_U);
+						il.Emit (OpCodes.Ret);
+						AssertRejected (rejectedTargetCategory.CreateType () ?? throw new InvalidOperationException ("Could not create the rejected target category test type."));
 						AssertRejected (type);
 						var derived = module.DefineType ("RejectedDerivedRetainCount", TypeAttributes.Public, type).CreateType () ?? throw new InvalidOperationException ("Could not create the derived test type.");
 						AssertRejected (derived);
@@ -118,9 +132,7 @@ namespace Xamarin.Tests {
 						var categoryClass = Class.GetHandle (typeof (NSFormatter));
 						var categoryImplementation = method_getImplementation (class_getInstanceMethod (categoryClass, selector));
 						var category = module.DefineType ("RejectedRetainCountCategory", TypeAttributes.Public | TypeAttributes.Abstract | TypeAttributes.Sealed);
-						var categoryConstructor = typeof (CategoryAttribute).GetConstructor ([typeof (Type)]) ?? throw new InvalidOperationException ("Missing CategoryAttribute constructor.");
 						category.SetCustomAttribute (new CustomAttributeBuilder (categoryConstructor, [typeof (NSFormatter)]));
-						var extensionConstructor = typeof (System.Runtime.CompilerServices.ExtensionAttribute).GetConstructor ([]) ?? throw new InvalidOperationException ("Missing ExtensionAttribute constructor.");
 						var validSelector = Selector.GetHandle ("retainCountCategoryRegression");
 						if (class_getInstanceMethod (categoryClass, validSelector) != IntPtr.Zero)
 							throw new InvalidOperationException ("The category test selector already exists.");
@@ -179,25 +191,40 @@ namespace Xamarin.Tests {
 			ExecuteProjectWithMagicWordAndAssert (projectPath, platform, runtimeIdentifier);
 		}
 
-		[TestCase (ApplePlatform.iOS, "None", "partial-static")]
-		[TestCase (ApplePlatform.iOS, "SdkOnly", "trimmable-static")]
-		public void DefaultCoreCLRSimulatorRegistrar (ApplePlatform platform, string linkMode, string expectedRegistrar)
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "Debug", "None", null, "partial-static")]
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "Debug", "SdkOnly", null, "trimmable-static")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "Debug", null, null, "partial-static")]
+		[TestCase (ApplePlatform.TVOS, "tvos-arm64", "Debug", null, null, "partial-static")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "Release", null, null, "trimmable-static")]
+		[TestCase (ApplePlatform.TVOS, "tvos-arm64", "Release", null, null, "trimmable-static")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "Debug", null, "false", "trimmable-static")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "Release", null, "true", "partial-static")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", "Debug", null, null, "partial-static")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", "Release", null, null, "trimmable-static")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", "Debug", null, "false", "trimmable-static")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", "Release", null, "true", "partial-static")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "Debug", null, null, "partial-static")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "Release", null, null, "trimmable-static")]
+		public void DefaultCoreCLRRegistrar (ApplePlatform platform, string runtimeIdentifiers, string configuration, string? linkMode, string? debug, string expectedRegistrar)
 		{
-			var runtimeIdentifiers = "iossimulator-arm64";
-
 			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
 
 			var projectPath = GetProjectPath ("MySimpleApp", platform: platform);
-			Clean (projectPath);
 
 			var properties = GetDefaultProperties (runtimeIdentifiers);
-			properties ["MtouchLink"] = linkMode;
+			properties ["Configuration"] = configuration;
+			if (linkMode is not null)
+				properties [platform == ApplePlatform.MacOSX ? "LinkMode" : "MtouchLink"] = linkMode;
+			if (debug is not null)
+				properties [platform == ApplePlatform.MacOSX ? "MmpDebug" : "MtouchDebug"] = debug;
 			properties ["UseMonoRuntime"] = "false";
 
-			var result = DotNet.AssertBuild (projectPath, properties, environmentVariables: EnablePropertyTracking);
-
-			Assert.That (BinLog.TryFindPropertyValue (result.BinLogPath, "Registrar", out var registrar), Is.True, "Could not find the 'Registrar' property in the binlog.");
+			var registrar = DotNet.GetProperty (projectPath, "Registrar", target: "_ComputePublishTrimmed;SelectRegistrar", properties: properties);
 			Assert.That (registrar, Is.EqualTo (expectedRegistrar), "Registrar");
+
+			var publishTrimmed = DotNet.GetProperty (projectPath, "PublishTrimmed", target: "_ComputePublishTrimmed", properties: properties);
+			Assert.That (publishTrimmed, Is.EqualTo (expectedRegistrar == "partial-static" ? "false" : "true"), "PublishTrimmed");
 		}
 
 		[TestCase (ApplePlatform.iOS)]
@@ -277,7 +304,7 @@ namespace Xamarin.Tests {
 
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "26.0", true, true)]
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "27.0", false, false)]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "26.0", false, true)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "26.0", true, true)]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "27.0", false, false)]
 		public void UnavailablePlatformModelRegistrarOutput (ApplePlatform platform, string runtimeIdentifier, string deploymentTarget, bool expectNativeDeclaration, bool expectStaticProtocolLookup)
 		{

@@ -152,15 +152,22 @@ namespace UIKit {
 		ContainerBreak = (1 << 5),
 	}
 
+	/// <summary>Enumerates the edges of a rectangle, using leading and trailing instead of left and right.</summary>
 	[MacCatalyst (13, 0)]
 	[Flags]
 	[Native]
 	public enum NSDirectionalRectEdge : ulong {
+		/// <summary>No edge.</summary>
 		None = 0x0,
+		/// <summary>The top edge.</summary>
 		Top = 1uL << 0,
+		/// <summary>The leading edge (the left edge in a left-to-right layout, the right edge in a right-to-left layout).</summary>
 		Leading = 1uL << 1,
+		/// <summary>The bottom edge.</summary>
 		Bottom = 1uL << 2,
+		/// <summary>The trailing edge (the right edge in a left-to-right layout, the left edge in a right-to-left layout).</summary>
 		Trailing = 1uL << 3,
+		/// <summary>All four edges.</summary>
 		All = Top | Leading | Bottom | Trailing,
 	}
 
@@ -334,37 +341,55 @@ namespace UIKit {
 		GreaterThanOrEqual = 1,
 	}
 
+	/// <summary>Enumerates the strategies the system can use when it breaks text into lines.</summary>
 	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	public enum NSLineBreakStrategy : ulong {
+		/// <summary>No line break strategy is used.</summary>
 		[iOS (14, 0), TV (14, 0), MacCatalyst (14, 0)]
 		None = 0x0,
+		/// <summary>Pushes out the last line of a paragraph by a word, to avoid leaving a single word alone on that line.</summary>
 		PushOut = 1uL << 0,
+		/// <summary>Breaks Korean text at word boundaries instead of at characters.</summary>
 		[iOS (14, 0), TV (14, 0), MacCatalyst (14, 0)]
 		HangulWordPriority = 1uL << 1,
+		/// <summary>Uses the standard line break strategy for the system.</summary>
 		[iOS (14, 0), TV (14, 0), MacCatalyst (14, 0)]
 		Standard = 0xffff,
 	}
 
+	/// <summary>Enumerates the ways a rectangle can be aligned relative to another rectangle.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSRectAlignment : long {
+		/// <summary>No alignment.</summary>
 		None = 0,
+		/// <summary>Aligned to the top.</summary>
 		Top,
+		/// <summary>Aligned to the top leading corner.</summary>
 		TopLeading,
+		/// <summary>Aligned to the leading edge.</summary>
 		Leading,
+		/// <summary>Aligned to the bottom leading corner.</summary>
 		BottomLeading,
+		/// <summary>Aligned to the bottom.</summary>
 		Bottom,
+		/// <summary>Aligned to the bottom trailing corner.</summary>
 		BottomTrailing,
+		/// <summary>Aligned to the trailing edge.</summary>
 		Trailing,
+		/// <summary>Aligned to the top trailing corner.</summary>
 		TopTrailing,
 	}
 
+	/// <summary>Enumerates the ways text can be scaled.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSTextScalingType : long {
+		/// <summary>Standard text scaling.</summary>
 		Standard = 0,
+		/// <summary>Text scaling that matches the way text is scaled on iOS.</summary>
 		iOS,
 	}
 
@@ -3772,34 +3797,51 @@ namespace UIKit {
 		NSTextAttachmentViewProvider GetCachedTextAttachmentViewProvider (NSTextLayoutManager textLayoutManager, NSTextAttachment attachment);
 	}
 
+	/// <summary>Enumerates the types of text segments in a text layout manager.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSTextLayoutManagerSegmentType : long {
+		/// <summary>A standard text segment.</summary>
 		Standard = 0,
+		/// <summary>A segment used to draw a selection.</summary>
 		Selection = 1,
+		/// <summary>A segment used to draw a highlight.</summary>
 		Highlight = 2,
 	}
 
+	/// <summary>Enumerates the options for enumerating the text segments of a text layout manager.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Flags]
 	[Native]
 	public enum NSTextLayoutManagerSegmentOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>The text range of each segment isn't required.</summary>
 		RangeNotRequired = (1uL << 0),
+		/// <summary>Excludes the segments of fragments in the middle of the range.</summary>
 		MiddleFragmentsExcluded = (1uL << 1),
+		/// <summary>Extends the first segment to the edge of its layout fragment.</summary>
 		HeadSegmentExtended = (1uL << 2),
+		/// <summary>Extends the last segment to the edge of its layout fragment.</summary>
 		TailSegmentExtended = (1uL << 3),
+		/// <summary>Uses upstream affinity when finding the segments.</summary>
 		UpstreamAffinity = (1uL << 4),
 	}
 
+	/// <summary>Enumerates the options for enumerating the layout fragments of a text layout manager.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Flags]
 	[Native]
 	public enum NSTextLayoutFragmentEnumerationOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>Enumerates the layout fragments in reverse order.</summary>
 		Reverse = (1uL << 0),
+		/// <summary>Enumerates using estimated sizes for fragments that aren't laid out yet.</summary>
 		EstimatesSize = (1uL << 1),
+		/// <summary>Makes sure each fragment is laid out before it's returned.</summary>
 		EnsuresLayout = (1uL << 2),
+		/// <summary>Makes sure the extra line fragment at the end of the document is included.</summary>
 		EnsuresExtraLineFragment = (1uL << 3),
 	}
 
@@ -3915,11 +3957,14 @@ namespace UIKit {
 		bool ResolvesNaturalAlignmentWithBaseWritingDirection { get; set; }
 	}
 
+	/// <summary>Enumerates the options for enumerating the text elements of a text content manager.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Flags]
 	[Native]
 	public enum NSTextContentManagerEnumerationOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>Enumerates the text elements in reverse order.</summary>
 		Reverse = (1uL << 0),
 	}
 
@@ -4125,12 +4170,17 @@ namespace UIKit {
 		nfloat GetFractionOfDistanceThroughGlyph (CGPoint point);
 	}
 
+	/// <summary>Enumerates the layout states of a text layout fragment.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSTextLayoutFragmentState : ulong {
+		/// <summary>The fragment has no layout information.</summary>
 		None = 0,
+		/// <summary>The usage bounds of the fragment are estimated.</summary>
 		EstimatedUsageBounds = 1,
+		/// <summary>The usage bounds of the fragment have been calculated.</summary>
 		CalculatedUsageBounds = 2,
+		/// <summary>The layout of the fragment is complete.</summary>
 		LayoutAvailable = 3,
 	}
 
@@ -4353,20 +4403,29 @@ namespace UIKit {
 		void AdjustViewport (nfloat verticalOffset);
 	}
 
+	/// <summary>Enumerates the granularities of a text selection.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSTextSelectionGranularity : long {
+		/// <summary>Selects by character.</summary>
 		Character,
+		/// <summary>Selects by word.</summary>
 		Word,
+		/// <summary>Selects by paragraph.</summary>
 		Paragraph,
+		/// <summary>Selects by line.</summary>
 		Line,
+		/// <summary>Selects by sentence.</summary>
 		Sentence,
 	}
 
+	/// <summary>Enumerates the affinities of a text selection at a line boundary.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSTextSelectionAffinity : long {
+		/// <summary>The selection is associated with the text before the boundary.</summary>
 		Upstream = 0,
+		/// <summary>The selection is associated with the text after the boundary.</summary>
 		Downstream = 1,
 	}
 
@@ -4422,17 +4481,23 @@ namespace UIKit {
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	delegate void NSTextSelectionDataSourceEnumerateContainerBoundariesDelegate (INSTextLocation location, out bool stop);
 
+	/// <summary>Enumerates the layout orientations used when moving a text selection.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSTextSelectionNavigationLayoutOrientation : long {
+		/// <summary>The text is laid out horizontally.</summary>
 		Horizontal = 0,
+		/// <summary>The text is laid out vertically.</summary>
 		Vertical = 1,
 	}
 
+	/// <summary>Enumerates the writing directions used when moving a text selection.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSTextSelectionNavigationWritingDirection : long {
+		/// <summary>The text is written from left to right.</summary>
 		LeftToRight = 0,
+		/// <summary>The text is written from right to left.</summary>
 		RightToLeft = 1,
 	}
 
@@ -4486,35 +4551,54 @@ namespace UIKit {
 		CGPoint ConvertInteractionPoint (CGPoint point, INSTextLocation containerLocation);
 	}
 
+	/// <summary>Enumerates the directions in which a text selection can move.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSTextSelectionNavigationDirection : long {
+		/// <summary>Moves forward in the logical order of the text.</summary>
 		Forward,
+		/// <summary>Moves backward in the logical order of the text.</summary>
 		Backward,
+		/// <summary>Moves to the right.</summary>
 		Right,
+		/// <summary>Moves to the left.</summary>
 		Left,
+		/// <summary>Moves up.</summary>
 		Up,
+		/// <summary>Moves down.</summary>
 		Down,
 	}
 
+	/// <summary>Enumerates the destinations that a text selection can move to.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSTextSelectionNavigationDestination : long {
+		/// <summary>Moves to the next character.</summary>
 		Character,
+		/// <summary>Moves to the next word.</summary>
 		Word,
+		/// <summary>Moves to the next line boundary, which is the start or end of the line depending on the direction.</summary>
 		Line,
+		/// <summary>Moves to the next sentence.</summary>
 		Sentence,
+		/// <summary>Moves to the next paragraph.</summary>
 		Paragraph,
+		/// <summary>Moves to the next text container.</summary>
 		Container,
+		/// <summary>Moves to the start or end of the document.</summary>
 		Document,
 	}
 
+	/// <summary>Enumerates the modifiers that change how a text selection moves.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Flags]
 	[Native]
 	public enum NSTextSelectionNavigationModifier : ulong {
+		/// <summary>Extends the selection instead of moving it.</summary>
 		Extend = (1uL << 0),
+		/// <summary>Extends the selection inside the rectangular area defined by the anchor and dragged positions.</summary>
 		Visual = (1uL << 1),
+		/// <summary>Extends the selection inside the rectangular area defined by the anchor and dragged positions, and produces one selection per line.</summary>
 		Multiple = (1uL << 2),
 	}
 
@@ -4595,104 +4679,108 @@ namespace UIKit {
 		void PerformEditingTransaction (NSTextStorage textStorage, Action transaction);
 	}
 
+	/// <summary>Enumerates the marker formats of a text list.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	enum NSTextListMarkerFormats {
+		/// <summary>A custom marker format.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		CustomString = -1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An empty box marker.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerBox")]
 		Box,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A check mark marker.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerCheck")]
 		Check,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An empty circle marker.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerCircle")]
 		Circle,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A diamond marker.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerDiamond")]
 		Diamond,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A filled circle marker.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerDisc")]
 		Disc,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A hyphen marker.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerHyphen")]
 		Hyphen,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A filled square marker.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerSquare")]
 		Square,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lowercase hexadecimal numbers.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerLowercaseHexadecimal")]
 		LowercaseHexadecimal,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Uppercase hexadecimal numbers.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerUppercaseHexadecimal")]
 		UppercaseHexadecimal,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Octal numbers.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerOctal")]
 		Octal,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lowercase letters.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerLowercaseAlpha")]
 		LowercaseAlpha,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Uppercase letters.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerUppercaseAlpha")]
 		UppercaseAlpha,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lowercase Latin letters.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerLowercaseLatin")]
 		LowercaseLatin,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Uppercase Latin letters.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerUppercaseLatin")]
 		UppercaseLatin,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lowercase Roman numerals.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerLowercaseRoman")]
 		LowercaseRoman,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Uppercase Roman numerals.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerUppercaseRoman")]
 		UppercaseRoman,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Decimal numbers.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("NSTextListMarkerDecimal")]
 		Decimal,
 	}
 
+	/// <summary>Enumerates the options for a text list.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Flags]
 	[Native]
 	public enum NSTextListOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Prepends the marker of the enclosing list to the marker of a nested list.</summary>
 		PrependEnclosingMarker = 1,
 	}
 
@@ -4974,43 +5062,55 @@ namespace UIKit {
 		NSTextListElement ParentElement { get; }
 	}
 
+	/// <summary>Enumerates the document formats that can be used to read or write attributed strings.</summary>
 	enum NSAttributedStringDocumentType {
+		/// <summary>The document format is unknown.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		Unknown = NSDocumentType.Unknown,
 
+		/// <summary>Plain text.</summary>
 		[Field ("NSPlainTextDocumentType")]
 		Plain = NSDocumentType.PlainText,
 
+		/// <summary>Rich Text Format with attachments (RTFD).</summary>
 		[Field ("NSRTFDTextDocumentType")]
 		Rtfd = NSDocumentType.RTFD,
 
+		/// <summary>Rich Text Format (RTF).</summary>
 		[Field ("NSRTFTextDocumentType")]
 		Rtf = NSDocumentType.RTF,
 
+		/// <summary>HTML.</summary>
 		[Field ("NSHTMLTextDocumentType")]
 		Html = NSDocumentType.HTML,
 
+		/// <summary>The legacy Mac SimpleText format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Field ("NSMacSimpleTextDocumentType")]
 		MacSimple = NSDocumentType.MacSimpleText,
 
+		/// <summary>The Microsoft Word 97-2004 (.doc) format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Field ("NSDocFormatTextDocumentType")]
 		DocFormat = NSDocumentType.DocFormat,
 
+		/// <summary>The Microsoft Word XML (WordML) format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Field ("NSWordMLTextDocumentType")]
 		WordML = NSDocumentType.WordML,
 
+		/// <summary>The WebKit web archive format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Field ("NSWebArchiveTextDocumentType")]
 		WebArchive = NSDocumentType.WebArchive,
 
+		/// <summary>The Office Open XML (.docx) format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Field ("NSOfficeOpenXMLTextDocumentType")]
 		OfficeOpenXml = NSDocumentType.OfficeOpenXml,
 
+		/// <summary>The OpenDocument text (.odt) format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Field ("NSOpenDocumentTextDocumentType")]
 		OpenDocument = NSDocumentType.OpenDocument,
@@ -5283,31 +5383,41 @@ namespace UIKit {
 		UTType ContentType { get; }
 	}
 
+	/// <summary>Enumerates the styles that can be used to highlight text.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum NSTextHighlightStyle {
+		/// <summary>The default highlight style.</summary>
 		[DefaultEnumValue]
 		[Field ("NSTextHighlightStyleDefault")]
 		Default,
 	}
 
+	/// <summary>Enumerates the color schemes that can be used to highlight text.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum NSTextHighlightColorScheme {
+		/// <summary>The default highlight color scheme.</summary>
 		[DefaultEnumValue]
 		[Field ("NSTextHighlightColorSchemeDefault")]
 		Default,
+		/// <summary>A purple highlight color scheme.</summary>
 		[Field ("NSTextHighlightColorSchemePurple")]
 		Purple,
+		/// <summary>A pink highlight color scheme.</summary>
 		[Field ("NSTextHighlightColorSchemePink")]
 		Pink,
+		/// <summary>An orange highlight color scheme.</summary>
 		[Field ("NSTextHighlightColorSchemeOrange")]
 		Orange,
+		/// <summary>A mint highlight color scheme.</summary>
 		[Field ("NSTextHighlightColorSchemeMint")]
 		Mint,
+		/// <summary>A blue highlight color scheme.</summary>
 		[Field ("NSTextHighlightColorSchemeBlue")]
 		Blue,
 
 	}
 
+	/// <summary>Enumerates the reasons the text changed while Writing Tools is active.</summary>
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
 	[Native]
 #if MONOMAC
@@ -5316,10 +5426,13 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorTextUpdateReason : long
 #endif
 	{
+		/// <summary>The user typed.</summary>
 		Typing,
+		/// <summary>The user performed an undo or redo.</summary>
 		UndoRedo,
 	}
 
+	/// <summary>Enumerates the states of a Writing Tools coordinator.</summary>
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
 	[Native]
 #if MONOMAC
@@ -5328,12 +5441,17 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorState : long
 #endif
 	{
+		/// <summary>Writing Tools isn't active.</summary>
 		Inactive,
+		/// <summary>Writing Tools handles the interaction in the system UI, not in the text view.</summary>
 		Noninteractive,
+		/// <summary>The user is interacting with Writing Tools, and it's waiting for input.</summary>
 		InteractiveResting,
+		/// <summary>The user is interacting with Writing Tools, and it's streaming a result.</summary>
 		InteractiveStreaming,
 	}
 
+	/// <summary>Enumerates the reasons Writing Tools replaces text.</summary>
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
 	[Native]
 #if MONOMAC
@@ -5342,16 +5460,22 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorTextReplacementReason : long
 #endif
 	{
+		/// <summary>The replacement is animated.</summary>
 		Interactive,
+		/// <summary>The text is replaced without animating the change.</summary>
 		Noninteractive,
+		/// <summary>The user accepted a suggestion.</summary>
 		[MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 		Accepted = 2,
+		/// <summary>The user rejected a suggestion.</summary>
 		[MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 		Rejected = 3,
+		/// <summary>The replacement is temporary.</summary>
 		[MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 		Temporary = 4,
 	}
 
+	/// <summary>Enumerates the scopes of the text that Writing Tools gets as context.</summary>
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
 	[Native]
 #if MONOMAC
@@ -5360,11 +5484,15 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorContextScope : long
 #endif
 	{
+		/// <summary>The text the user selected.</summary>
 		UserSelection,
+		/// <summary>The whole document.</summary>
 		FullDocument,
+		/// <summary>The visible area of the document.</summary>
 		VisibleArea,
 	}
 
+	/// <summary>Enumerates the animations Writing Tools applies to text.</summary>
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
 	[Native]
 #if MONOMAC
@@ -5373,17 +5501,24 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorTextAnimation : long
 #endif
 	{
+		/// <summary>Animates the text to show that a change is coming.</summary>
 		Anticipate,
+		/// <summary>Animates the removal of text.</summary>
 		Remove,
+		/// <summary>Animates the insertion of text.</summary>
 		Insert,
+		/// <summary>Animates the text to show that a change is coming, while Writing Tools is inactive.</summary>
 		[NoiOS, NoMacCatalyst]
 		AnticipateInactive = 8,
+		/// <summary>Animates the movement of the trailing text during a replacement animation.</summary>
 		[NoiOS, NoMacCatalyst]
 		Translate = 9,
+		/// <summary>Animates the text to indicate a grammar issue.</summary>
 		[MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 		IndicateGrammar = 10,
 	}
 
+	/// <summary>Enumerates the decorations Writing Tools applies to text.</summary>
 	[TV (27, 0), MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 	[Native]
 #if MONOMAC
@@ -5392,7 +5527,9 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorTextDecoration : long
 #endif
 	{
+		/// <summary>No decoration.</summary>
 		None,
+		/// <summary>Underlines text with a grammar issue.</summary>
 		GrammarUnderline,
 	}
 

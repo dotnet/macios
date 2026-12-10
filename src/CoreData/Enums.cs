@@ -332,37 +332,52 @@ namespace CoreData {
 		TransactionsAndChanges = 5,
 	}
 
+	/// <summary>Enumerates the kinds of result that a batch insert request returns.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSBatchInsertRequestResultType : ulong {
+		/// <summary>The result is a Boolean that indicates whether the request succeeded.</summary>
 		StatusOnly = 0,
+		/// <summary>The result is the object IDs of the rows that were inserted or updated.</summary>
 		ObjectIds = 1,
+		/// <summary>The result is the number of rows that were inserted or updated.</summary>
 		Count = 2,
 	}
 
+	/// <summary>Enumerates the options for initializing the CloudKit schema of a persistent container.</summary>
 	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	public enum NSPersistentCloudKitContainerSchemaInitializationOptions : ulong {
+		/// <summary>Use the default behavior.</summary>
 		None = 0x0,
+		/// <summary>Validate the model and generate the records, but do not upload them to CloudKit. This is useful in unit tests to check that the model works with CloudKit.</summary>
 		DryRun = 1 << 1,
+		/// <summary>Log the generated records to the console.</summary>
 		PrintSchema = 1 << 2,
 	}
 
+	/// <summary>Enumerates the kinds of result that a CloudKit container event request returns.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum NSPersistentCloudKitContainerEventResultType : long {
+		/// <summary>The result is an array of <see cref="NSPersistentCloudKitContainerEvent" /> objects.</summary>
 		Events = 0,
+		/// <summary>The result is an array of counts of the matching events.</summary>
 		CountEvents,
 	}
 
+	/// <summary>Enumerates the kinds of event that a persistent CloudKit container reports.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum NSPersistentCloudKitContainerEventType : long {
+		/// <summary>The container is setting up.</summary>
 		Setup,
+		/// <summary>The container is importing data from CloudKit.</summary>
 		Import,
+		/// <summary>The container is exporting data to CloudKit.</summary>
 		Export,
 	}
 

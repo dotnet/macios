@@ -1568,10 +1568,6 @@ System.IO.Compression.dll:System.Buffers.MemoryHandle System.IO.Compression.Infl
 System.IO.Compression.dll:System.Byte[] System.IO.Compression.DeflateStream::_buffer
 System.IO.Compression.dll:System.Byte* System.IO.Compression.ZLibNative/ZStream::msg
 System.IO.Compression.dll:System.Int32 System.IO.Compression.CompressionMode::value__
-System.IO.Compression.dll:System.Int32 System.IO.Compression.DeflateStream/<<ReadAsyncMemory>g__Core|55_0>d::<>1__state
-System.IO.Compression.dll:System.Int32 System.IO.Compression.DeflateStream/<<ReadAsyncMemory>g__Core|55_0>d::<bytesRead>5__2
-System.IO.Compression.dll:System.Int32 System.IO.Compression.DeflateStream/<<WriteAsyncMemory>g__Core|71_0>d::<>1__state
-System.IO.Compression.dll:System.Int32 System.IO.Compression.DeflateStream/<WriteDeflaterOutputAsync>d__72::<>1__state
 System.IO.Compression.dll:System.Int32 System.IO.Compression.Inflater::_gzipConcatProbeBytes
 System.IO.Compression.dll:System.Int32 System.IO.Compression.Inflater::_windowBits
 System.IO.Compression.dll:System.Int32 System.IO.Compression.Inflater::UnconfirmedGZipProbeBytes()
@@ -1615,9 +1611,6 @@ System.IO.Compression.dll:System.IO.Compression.Deflater.SetInput(System.Byte*, 
 System.IO.Compression.dll:System.IO.Compression.Deflater.SetInput(System.ReadOnlyMemory`1<System.Byte>)
 System.IO.Compression.dll:System.IO.Compression.Deflater.UnsetInput()
 System.IO.Compression.dll:System.IO.Compression.DeflateStream
-System.IO.Compression.dll:System.IO.Compression.DeflateStream System.IO.Compression.DeflateStream/<<ReadAsyncMemory>g__Core|55_0>d::<>4__this
-System.IO.Compression.dll:System.IO.Compression.DeflateStream System.IO.Compression.DeflateStream/<<WriteAsyncMemory>g__Core|71_0>d::<>4__this
-System.IO.Compression.dll:System.IO.Compression.DeflateStream System.IO.Compression.DeflateStream/<WriteDeflaterOutputAsync>d__72::<>4__this
 System.IO.Compression.dll:System.IO.Compression.DeflateStream..cctor()
 System.IO.Compression.dll:System.IO.Compression.DeflateStream..ctor(System.IO.Stream, System.IO.Compression.CompressionMode, System.Boolean, System.Int32, System.Int64)
 System.IO.Compression.dll:System.IO.Compression.DeflateStream..ctor(System.IO.Stream, System.IO.Compression.CompressionMode, System.Boolean)
@@ -1669,12 +1662,6 @@ System.IO.Compression.dll:System.IO.Compression.DeflateStream.WriteAsyncMemory(S
 System.IO.Compression.dll:System.IO.Compression.DeflateStream.WriteCore(System.ReadOnlySpan`1<System.Byte>)
 System.IO.Compression.dll:System.IO.Compression.DeflateStream.WriteDeflaterOutput()
 System.IO.Compression.dll:System.IO.Compression.DeflateStream.WriteDeflaterOutputAsync(System.Threading.CancellationToken)
-System.IO.Compression.dll:System.IO.Compression.DeflateStream/<<ReadAsyncMemory>g__Core|55_0>d
-System.IO.Compression.dll:System.IO.Compression.DeflateStream/<<ReadAsyncMemory>g__Core|55_0>d.MoveNext()
-System.IO.Compression.dll:System.IO.Compression.DeflateStream/<<WriteAsyncMemory>g__Core|71_0>d
-System.IO.Compression.dll:System.IO.Compression.DeflateStream/<<WriteAsyncMemory>g__Core|71_0>d.MoveNext()
-System.IO.Compression.dll:System.IO.Compression.DeflateStream/<WriteDeflaterOutputAsync>d__72
-System.IO.Compression.dll:System.IO.Compression.DeflateStream/<WriteDeflaterOutputAsync>d__72.MoveNext()
 System.IO.Compression.dll:System.IO.Compression.Inflater
 System.IO.Compression.dll:System.IO.Compression.Inflater System.IO.Compression.DeflateStream::_inflater
 System.IO.Compression.dll:System.IO.Compression.Inflater..ctor(System.Int32, System.Int64, System.IO.Compression.ZLibNative/ZLibStreamHandle)
@@ -1771,23 +1758,12 @@ System.IO.Compression.dll:System.IO.Compression.ZLibNative/ZLibStreamHandle/Stat
 System.IO.Compression.dll:System.IO.Compression.ZLibNative/ZStream
 System.IO.Compression.dll:System.IO.Compression.ZLibNative/ZStream System.IO.Compression.ZLibNative/ZLibStreamHandle::_zStream
 System.IO.Compression.dll:System.IO.Stream System.IO.Compression.DeflateStream::_stream
-System.IO.Compression.dll:System.Memory`1<System.Byte> System.IO.Compression.DeflateStream/<<ReadAsyncMemory>g__Core|55_0>d::buffer
 System.IO.Compression.dll:System.Object System.IO.Compression.Deflater::SyncLock()
 System.IO.Compression.dll:System.Object System.IO.Compression.Inflater::SyncLock()
-System.IO.Compression.dll:System.ReadOnlyMemory`1<System.Byte> System.IO.Compression.DeflateStream/<<WriteAsyncMemory>g__Core|71_0>d::buffer
-System.IO.Compression.dll:System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder System.IO.Compression.DeflateStream/<<WriteAsyncMemory>g__Core|71_0>d::<>t__builder
-System.IO.Compression.dll:System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder System.IO.Compression.DeflateStream/<WriteDeflaterOutputAsync>d__72::<>t__builder
-System.IO.Compression.dll:System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1<System.Int32> System.IO.Compression.DeflateStream/<<ReadAsyncMemory>g__Core|55_0>d::<>t__builder
-System.IO.Compression.dll:System.Runtime.CompilerServices.ConfiguredValueTaskAwaitable/ConfiguredValueTaskAwaiter System.IO.Compression.DeflateStream/<<WriteAsyncMemory>g__Core|71_0>d::<>u__1
-System.IO.Compression.dll:System.Runtime.CompilerServices.ConfiguredValueTaskAwaitable/ConfiguredValueTaskAwaiter System.IO.Compression.DeflateStream/<WriteDeflaterOutputAsync>d__72::<>u__1
-System.IO.Compression.dll:System.Runtime.CompilerServices.ConfiguredValueTaskAwaitable`1/ConfiguredValueTaskAwaiter<System.Int32> System.IO.Compression.DeflateStream/<<ReadAsyncMemory>g__Core|55_0>d::<>u__1
 System.IO.Compression.dll:System.SR
 System.IO.Compression.dll:System.SR.Format(System.String, System.Object)
 System.IO.Compression.dll:System.String System.IO.Compression.ZLibException::_zlibErrorContext
 System.IO.Compression.dll:System.String System.IO.Compression.ZLibException::_zlibErrorMessage
-System.IO.Compression.dll:System.Threading.CancellationToken System.IO.Compression.DeflateStream/<<ReadAsyncMemory>g__Core|55_0>d::cancellationToken
-System.IO.Compression.dll:System.Threading.CancellationToken System.IO.Compression.DeflateStream/<<WriteAsyncMemory>g__Core|71_0>d::cancellationToken
-System.IO.Compression.dll:System.Threading.CancellationToken System.IO.Compression.DeflateStream/<WriteDeflaterOutputAsync>d__72::cancellationToken
 System.IO.Compression.dll:System.UInt32 System.IO.Compression.ZLibNative/ZLibStreamHandle::AvailIn()
 System.IO.Compression.dll:System.UInt32 System.IO.Compression.ZLibNative/ZLibStreamHandle::AvailOut()
 System.IO.Compression.dll:System.UInt32 System.IO.Compression.ZLibNative/ZStream::availIn
@@ -2692,7 +2668,6 @@ System.Private.CoreLib.dll:System.AccessViolationException..ctor(System.Runtime.
 System.Private.CoreLib.dll:System.AccessViolationException..ctor(System.String, System.Exception)
 System.Private.CoreLib.dll:System.AccessViolationException..ctor(System.String)
 System.Private.CoreLib.dll:System.Action
-System.Private.CoreLib.dll:System.Action System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1/AsyncStateMachineBox`1::MoveNextAction()
 System.Private.CoreLib.dll:System.Action System.Runtime.CompilerServices.IAsyncStateMachineBox::MoveNextAction()
 System.Private.CoreLib.dll:System.Action System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1/StateMachineBox::_moveNextAction
 System.Private.CoreLib.dll:System.Action System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1/StateMachineBox`1::MoveNextAction()
@@ -15809,22 +15784,6 @@ System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncHelpers/ValueTas
 System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncHelpers/ValueTaskSourceContinuation/ValueTaskSourceContinuationResume
 System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncHelpers/ValueTaskSourceContinuation/ValueTaskSourceContinuationResume..cctor()
 System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncHelpers/ValueTaskSourceContinuation/ValueTaskSourceContinuationResume.ResumeValueTaskSourceContinuation(System.Runtime.CompilerServices.Continuation, System.Byte&)
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncInstrumentation
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncInstrumentation/Flags
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncInstrumentation/Flags System.Runtime.CompilerServices.AsyncInstrumentation/Flags::AsyncDebugger
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncInstrumentation/Flags System.Runtime.CompilerServices.AsyncInstrumentation/Flags::AsyncProfiler
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncInstrumentation/Flags System.Runtime.CompilerServices.AsyncInstrumentation/Flags::CompleteAsyncContext
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncInstrumentation/Flags System.Runtime.CompilerServices.AsyncInstrumentation/Flags::CompleteAsyncMethod
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncInstrumentation/Flags System.Runtime.CompilerServices.AsyncInstrumentation/Flags::CreateAsyncContext
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncInstrumentation/Flags System.Runtime.CompilerServices.AsyncInstrumentation/Flags::Disabled
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncInstrumentation/Flags System.Runtime.CompilerServices.AsyncInstrumentation/Flags::ResumeAsyncContext
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncInstrumentation/Flags System.Runtime.CompilerServices.AsyncInstrumentation/Flags::ResumeAsyncMethod
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncInstrumentation/Flags System.Runtime.CompilerServices.AsyncInstrumentation/Flags::SuspendAsyncContext
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncInstrumentation/Flags System.Runtime.CompilerServices.AsyncInstrumentation/Flags::Synchronize
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncInstrumentation/Flags System.Runtime.CompilerServices.AsyncInstrumentation/Flags::Tpl
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncInstrumentation/Flags System.Runtime.CompilerServices.AsyncInstrumentation/Flags::UnwindAsyncException
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncInstrumentation/IsEnabled
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncInstrumentation/IsEnabled.Tpl(System.Runtime.CompilerServices.AsyncInstrumentation/Flags)
 System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncIteratorStateMachineAttribute
 System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncMethodBuilderCore
 System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncMethodBuilderCore.SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine, System.Threading.Tasks.Task)
@@ -15836,39 +15795,6 @@ System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncStateMachineAttr
 System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncStateMachineAttribute..ctor(System.Type)
 System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1
 System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AwaitUnsafeOnCompleted`1(TAwaiter&, System.Runtime.CompilerServices.IAsyncStateMachineBox)
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AwaitUnsafeOnCompleted`2(TAwaiter&, TStateMachine&, System.Threading.Tasks.Task`1<TResult>&)
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.GetStateMachineBox`1(TStateMachine&, System.Threading.Tasks.Task`1<TResult>&)
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.SetException(System.Exception, System.Threading.Tasks.Task`1<TResult>&)
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.SetExistingTaskResult(System.Threading.Tasks.Task`1<TResult>, TResult)
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1/AsyncStateMachineBox`1
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1/AsyncStateMachineBox`1..cctor()
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1/AsyncStateMachineBox`1..ctor()
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1/AsyncStateMachineBox`1.ClearStateUponCompletion()
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1/AsyncStateMachineBox`1.ExecuteDirectly(System.Threading.Thread)
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1/AsyncStateMachineBox`1.ExecutionContextCallback(System.Object)
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1/AsyncStateMachineBox`1.get_Context()
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1/AsyncStateMachineBox`1.get_MoveNextAction()
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1/AsyncStateMachineBox`1.MoveNext()
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1/AsyncStateMachineBox`1.MoveNext(System.Threading.Thread, System.Runtime.CompilerServices.AsyncInstrumentation/Flags)
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1/AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder..cctor()
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder.AwaitUnsafeOnCompleted`2(TAwaiter&, TStateMachine&)
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder.Create()
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder.get_Task()
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder.SetException(System.Exception)
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder.SetResult()
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder.SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder.Start`1(TStateMachine&)
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1..cctor()
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1.AwaitUnsafeOnCompleted`2(TAwaiter&, TStateMachine&)
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1.Create()
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1.get_Task()
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1.SetException(System.Exception)
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1.SetResult(TResult)
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1.SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1.Start`1(TStateMachine&)
 System.Private.CoreLib.dll:System.Runtime.CompilerServices.ByteRef
 System.Private.CoreLib.dll:System.Runtime.CompilerServices.ByteRef.get_Value()
 System.Private.CoreLib.dll:System.Runtime.CompilerServices.ByteRefOnStack
@@ -20781,7 +20707,6 @@ System.Private.CoreLib.dll:System.Threading.Condition/Waiter..ctor()
 System.Private.CoreLib.dll:System.Threading.ContextCallback
 System.Private.CoreLib.dll:System.Threading.ContextCallback System.IO.Stream/ReadWriteTask::s_invokeAsyncCallback
 System.Private.CoreLib.dll:System.Threading.ContextCallback System.IO.Stream/ReadWriteTask/<>O::<0>__InvokeAsyncCallback
-System.Private.CoreLib.dll:System.Threading.ContextCallback System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1/AsyncStateMachineBox`1::s_callback
 System.Private.CoreLib.dll:System.Threading.ContextCallback System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1/StateMachineBox`1::s_callback
 System.Private.CoreLib.dll:System.Threading.ContextCallback System.Threading.CancellationTokenSource/CallbackNode/<>c::<>9__9_0
 System.Private.CoreLib.dll:System.Threading.ContextCallback System.Threading.Tasks.AwaitTaskContinuation::s_invokeContextCallback
@@ -20846,7 +20771,6 @@ System.Private.CoreLib.dll:System.Threading.ExecutionContext.SetLocalValue(Syste
 System.Private.CoreLib.dll:System.Threading.ExecutionContext.ShallowClone(System.Boolean)
 System.Private.CoreLib.dll:System.Threading.ExecutionContext.SuppressFlow()
 System.Private.CoreLib.dll:System.Threading.ExecutionContext.ThrowNullContext()
-System.Private.CoreLib.dll:System.Threading.ExecutionContext& System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1/AsyncStateMachineBox`1::Context()
 System.Private.CoreLib.dll:System.Threading.IAsyncLocal
 System.Private.CoreLib.dll:System.Threading.IAsyncLocal.OnValueChanged(System.Object, System.Object, System.Boolean)
 System.Private.CoreLib.dll:System.Threading.IAsyncLocal[] System.Threading.ExecutionContext::m_localChangeNotifications
@@ -21695,13 +21619,9 @@ System.Private.CoreLib.dll:System.Threading.Tasks.Task`1<System.Boolean> System.
 System.Private.CoreLib.dll:System.Threading.Tasks.Task`1<System.Boolean> System.Threading.Tasks.TaskCache::s_trueTask
 System.Private.CoreLib.dll:System.Threading.Tasks.Task`1<System.Int32> System.Threading.Tasks.CachedCompletedInt32Task::_task
 System.Private.CoreLib.dll:System.Threading.Tasks.Task`1<System.Int32>[] System.Threading.Tasks.TaskCache::s_int32Tasks
-System.Private.CoreLib.dll:System.Threading.Tasks.Task`1<System.Threading.Tasks.VoidTaskResult> System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder::m_task
-System.Private.CoreLib.dll:System.Threading.Tasks.Task`1<System.Threading.Tasks.VoidTaskResult> System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder::s_syncSuccessSentinel
 System.Private.CoreLib.dll:System.Threading.Tasks.Task`1<System.Threading.Tasks.VoidTaskResult> System.Threading.Tasks.Task::s_cachedCompleted
 System.Private.CoreLib.dll:System.Threading.Tasks.Task`1<TResult> modreq(System.Runtime.CompilerServices.IsVolatile) System.Threading.Tasks.ValueTask`1::s_canceledTask
 System.Private.CoreLib.dll:System.Threading.Tasks.Task`1<TResult> System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1::m_task
-System.Private.CoreLib.dll:System.Threading.Tasks.Task`1<TResult> System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1::m_task
-System.Private.CoreLib.dll:System.Threading.Tasks.Task`1<TResult> System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1::s_syncSuccessSentinel
 System.Private.CoreLib.dll:System.Threading.Tasks.Task`1<TResult> System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1/ConfiguredTaskAwaiter::m_task
 System.Private.CoreLib.dll:System.Threading.Tasks.Task`1<TResult> System.Runtime.CompilerServices.TaskAwaiter`1::m_task
 System.Private.CoreLib.dll:System.Threading.Tasks.Task`1<TResult> System.Threading.Tasks.Task`1::s_defaultResultTask
@@ -21853,7 +21773,6 @@ System.Private.CoreLib.dll:System.Threading.Tasks.TplEventSource/TaskWaitBehavio
 System.Private.CoreLib.dll:System.Threading.Tasks.UnobservedTaskExceptionEventArgs
 System.Private.CoreLib.dll:System.Threading.Tasks.UnobservedTaskExceptionEventArgs..ctor(System.AggregateException)
 System.Private.CoreLib.dll:System.Threading.Tasks.ValueTask
-System.Private.CoreLib.dll:System.Threading.Tasks.ValueTask System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder::Task()
 System.Private.CoreLib.dll:System.Threading.Tasks.ValueTask System.Runtime.CompilerServices.ConfiguredValueTaskAwaitable::_value
 System.Private.CoreLib.dll:System.Threading.Tasks.ValueTask System.Runtime.CompilerServices.ConfiguredValueTaskAwaitable/ConfiguredValueTaskAwaiter::_value
 System.Private.CoreLib.dll:System.Threading.Tasks.ValueTask System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder::Task()
@@ -21909,7 +21828,6 @@ System.Private.CoreLib.dll:System.Threading.Tasks.ValueTask`1/ValueTaskSourceAsT
 System.Private.CoreLib.dll:System.Threading.Tasks.ValueTask`1/ValueTaskSourceAsTask/<>c..ctor()
 System.Private.CoreLib.dll:System.Threading.Tasks.ValueTask`1/ValueTaskSourceAsTask/<>c.<.cctor>b__4_0(System.Object)
 System.Private.CoreLib.dll:System.Threading.Tasks.ValueTask`1/ValueTaskSourceAsTask/<>c<TResult> System.Threading.Tasks.ValueTask`1/ValueTaskSourceAsTask/<>c::<>9
-System.Private.CoreLib.dll:System.Threading.Tasks.ValueTask`1<TResult> System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1::Task()
 System.Private.CoreLib.dll:System.Threading.Tasks.ValueTask`1<TResult> System.Runtime.CompilerServices.ConfiguredValueTaskAwaitable`1::_value
 System.Private.CoreLib.dll:System.Threading.Tasks.ValueTask`1<TResult> System.Runtime.CompilerServices.ConfiguredValueTaskAwaitable`1/ConfiguredValueTaskAwaiter::_value
 System.Private.CoreLib.dll:System.Threading.Tasks.ValueTask`1<TResult> System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1::Task()
@@ -23457,7 +23375,6 @@ System.Private.CoreLib.dll:System.UInt32 System.Numerics.Decimal32::System.IDeci
 System.Private.CoreLib.dll:System.UInt32 System.Numerics.Decimal32::System.IDecimalIeee754ParseAndFormatInfo<System.Numerics.Decimal32,System.UInt32>.SignMask()
 System.Private.CoreLib.dll:System.UInt32 System.Numerics.Decimal32::System.IDecimalIeee754ParseAndFormatInfo<System.Numerics.Decimal32,System.UInt32>.Zero()
 System.Private.CoreLib.dll:System.UInt32 System.Reflection.InvocationFlags::value__
-System.Private.CoreLib.dll:System.UInt32 System.Runtime.CompilerServices.AsyncInstrumentation/Flags::value__
 System.Private.CoreLib.dll:System.UInt32 System.Runtime.CompilerServices.AsyncProfiler/Info::ContinuationIndex
 System.Private.CoreLib.dll:System.UInt32 System.Runtime.CompilerServices.CastCache/CastCacheEntry::_version
 System.Private.CoreLib.dll:System.UInt32 System.Runtime.CompilerServices.EntryInfo::_version
@@ -24086,7 +24003,6 @@ System.Private.CoreLib.dll:TKey System.Runtime.CompilerServices.GenericCache`2/E
 System.Private.CoreLib.dll:TResult System.Buffers.IndexOfAnyAsciiSearcher/IResultMapper`2::NotFound()
 System.Private.CoreLib.dll:TResult System.IO.Enumeration.FileSystemEnumerator`1::_current
 System.Private.CoreLib.dll:TResult System.IO.Enumeration.FileSystemEnumerator`1::Current()
-System.Private.CoreLib.dll:TResult System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1::_result
 System.Private.CoreLib.dll:TResult System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1::_result
 System.Private.CoreLib.dll:TResult System.Threading.Tasks.Sources.ManualResetValueTaskSourceCore`1::_result
 System.Private.CoreLib.dll:TResult System.Threading.Tasks.Task`1::m_result
@@ -24108,7 +24024,6 @@ System.Private.CoreLib.dll:TSignificand System.Number/DecodedDecimalIeee754`1::<
 System.Private.CoreLib.dll:TSignificand System.Number/DecodedDecimalIeee754`1::Significand()
 System.Private.CoreLib.dll:TState System.Threading.QueueUserWorkItemCallback`1::_state
 System.Private.CoreLib.dll:TState System.Threading.QueueUserWorkItemCallbackDefaultContext`1::_state
-System.Private.CoreLib.dll:TStateMachine System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1/AsyncStateMachineBox`1::StateMachine
 System.Private.CoreLib.dll:TStateMachine System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1/StateMachineBox`1::StateMachine
 System.Private.CoreLib.dll:TStorage[] System.Enum/EnumInfo`1::Values
 System.Private.CoreLib.dll:TUnmanagedElement* System.Runtime.InteropServices.Marshalling.ArrayMarshaller`2/ManagedToUnmanagedIn::_allocatedMemory

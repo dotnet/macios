@@ -64,9 +64,9 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNCullMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Back-facing surfaces aren't rendered.</summary>
 		Back,
-		/// <summary>To be added.</summary>
+		/// <summary>Front-facing surfaces aren't rendered.</summary>
 		Front,
 	}
 

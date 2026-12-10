@@ -188,9 +188,10 @@ namespace iTunesLibrary {
 		GeniusMix,
 	}
 
+	/// <summary>Specifies the features that an iTunes library supports.</summary>
 	[Native]
 	public enum ITLibExportFeature : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No features are supported.</summary>
 		ITLibExportFeatureNone = 0,
 	}
 

@@ -195,11 +195,12 @@ namespace iTunesLibrary {
 		ITLibExportFeatureNone = 0,
 	}
 
+	/// <summary>Specifies options for loading an <see cref="ITLibrary" />.</summary>
 	[Native]
 	public enum ITLibInitOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Load the library immediately when the <see cref="ITLibrary" /> instance is created.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't load the library until data is requested for the first time.</summary>
 		LazyLoadData = 1,
 	}
 

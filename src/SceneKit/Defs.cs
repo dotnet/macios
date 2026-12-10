@@ -129,9 +129,9 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNMorpherCalculationMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The weights are normalized: the result is <c>(1 - w0 - w1 - ...) * BaseMesh + w0 * Target0 + w1 * Target1 + ...</c>.</summary>
 		Normalized,
-		/// <summary>To be added.</summary>
+		/// <summary>The weights are added to the base mesh: the result is <c>BaseMesh + w0 * Target0 + w1 * Target1 + ...</c>.</summary>
 		Additive,
 	}
 

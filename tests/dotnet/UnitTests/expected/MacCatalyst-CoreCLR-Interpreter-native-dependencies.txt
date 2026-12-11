@@ -7,11 +7,8 @@ Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /System/Library/Frameworks/Securit
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /System/iOSSupport/System/Library/Frameworks/UIKit.framework/Versions/A/UIKit
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/libSystem.B.dylib
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/libc++.1.dylib
-Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/libcompression.dylib
-Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/libiconv.2.dylib
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/libicucore.A.dylib
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/libobjc.A.dylib
-Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/libz.1.dylib
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib @executable_path/../../Contents/MonoBundle/libSystem.Globalization.Native.dylib
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib @executable_path/../../Contents/MonoBundle/libSystem.IO.Compression.Native.dylib
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib @executable_path/../../Contents/MonoBundle/libSystem.Native.dylib

@@ -40,11 +40,8 @@ SizeTestApp [ARM64]: LoadDylib /System/Library/Frameworks/Security.framework/Sec
 SizeTestApp [ARM64]: LoadDylib /System/Library/Frameworks/UIKit.framework/UIKit
 SizeTestApp [ARM64]: LoadDylib /usr/lib/libSystem.B.dylib
 SizeTestApp [ARM64]: LoadDylib /usr/lib/libc++.1.dylib
-SizeTestApp [ARM64]: LoadDylib /usr/lib/libcompression.dylib
-SizeTestApp [ARM64]: LoadDylib /usr/lib/libiconv.2.dylib
 SizeTestApp [ARM64]: LoadDylib /usr/lib/libicucore.A.dylib
 SizeTestApp [ARM64]: LoadDylib /usr/lib/libobjc.A.dylib
-SizeTestApp [ARM64]: LoadDylib /usr/lib/libz.1.dylib
 SizeTestApp [ARM64]: LoadDylib @rpath/libSystem.Globalization.Native.framework/libSystem.Globalization.Native
 SizeTestApp [ARM64]: LoadDylib @rpath/libSystem.IO.Compression.Native.framework/libSystem.IO.Compression.Native
 SizeTestApp [ARM64]: LoadDylib @rpath/libSystem.Native.framework/libSystem.Native

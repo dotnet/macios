@@ -205,7 +205,10 @@ stages:
             -Token "$Env:GITHUB_TOKEN"
             -ReportDirectory "$(Build.ArtifactStagingDirectory)/asan-reports"
           displayName: File an issue about the failure
-          # A job that times out is canceled, so report that too.
-          condition: and(or(failed(), canceled()), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+          # A job that times out is canceled, so report that too (but only for scheduled runs:
+          # if someone started the run manually, they're watching it, and may have canceled it).
+          condition: >-
+            and(eq(variables['Build.SourceBranch'], 'refs/heads/main'),
+                or(failed(), and(canceled(), eq(variables['Build.Reason'], 'Schedule'))))
           env:
             GITHUB_TOKEN: $(Github.Token)

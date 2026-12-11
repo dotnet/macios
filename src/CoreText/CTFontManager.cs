@@ -47,7 +47,7 @@ namespace CoreText {
 		None = 0,
 		/// <summary>The font is available to the current process until the process exits or the font is unregistered.</summary>
 		Process = 1,
-		/// <summary>The font is available to all processes for the current user, including in later sessions, until it's unregistered.</summary>
+		/// <summary>The font is available to all processes for the current user, including in later sessions, until it's unregistered. On iOS, other apps must request access to the font with <c>CTFontManager.RequestFonts</c>.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("tvos")]
 		[SupportedOSPlatform ("maccatalyst")]

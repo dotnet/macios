@@ -151,7 +151,6 @@ namespace GameKit {
 
 	// NSInteger -> GKError.h
 	/// <summary>An enumeration whose values specify Game Kit errors.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native ("GKErrorCode")]
 	[ErrorDomain ("GKErrorDomain")]
 	public enum GKError : long {
@@ -215,18 +214,31 @@ namespace GameKit {
 		MatchNotConnected = 28,
 		/// <summary>The session request was not valid.</summary>
 		GameSessionRequestInvalid = 29,
+		/// <summary>The operation is restricted to automatch only.</summary>
 		RestrictedToAutomatch = 30,
+		/// <summary>The API isn't available.</summary>
 		ApiNotAvailable = 31,
+		/// <summary>The operation isn't authorized.</summary>
 		NotAuthorized = 32,
+		/// <summary>The connection timed out.</summary>
 		ConnectionTimeout = 33,
+		/// <summary>The API is obsolete.</summary>
 		ApiObsolete = 34,
+		/// <summary>iCloud is unavailable.</summary>
 		ICloudUnavailable = 35,
+		/// <summary>Game Center is unavailable because the device is in Lockdown Mode.</summary>
 		LockdownMode = 36,
+		/// <summary>The operation isn't available because the app is unlisted.</summary>
 		AppUnlisted = 37,
+		/// <summary>The operation isn't available in debug mode.</summary>
 		DebugMode = 38,
+		/// <summary>The app's <c>Info.plist</c> doesn't have the <c>NSGKFriendListUsageDescription</c> key, which is required to access the friends list.</summary>
 		FriendListDescriptionMissing = 100,
+		/// <summary>Access to the friends list is restricted, for example by parental controls.</summary>
 		FriendListRestricted = 101,
+		/// <summary>The player denied access to the friends list.</summary>
 		FriendListDenied = 102,
+		/// <summary>Friend requests aren't available.</summary>
 		FriendRequestNotAvailable = 103,
 	}
 

@@ -8,7 +8,6 @@ using System.Text;
 using NUnit.Framework;
 
 using Mono.Cecil;
-using Mono.Cecil.Cil;
 
 using Xamarin.Utils;
 using Xamarin.Tests;
@@ -19,33 +18,6 @@ namespace Cecil.Tests {
 
 	[TestFixture]
 	public class AttributeTest {
-		[TestCaseSource (typeof (Helper), nameof (Helper.NetPlatformImplementationAssemblyDefinitions))]
-		public void FontVirtualExports (AssemblyInfo info)
-		{
-			var isMac = info.Platform == ApplePlatform.MacOSX;
-			var type = info.Assembly.MainModule.GetType (isMac ? "AppKit.NSFont" : "UIKit.UIFont");
-			var members = isMac
-				? new [] {
-					(Legacy: "GetFont", Canonical: "CreateWithSize", Selector: "fontWithSize:"),
-					(Legacy: "GlyphWithName", Canonical: "GetGlyphWithName", Selector: "glyphWithName:"),
-					(Legacy: "BoundingRectForGlyph", Canonical: "GetBoundingRect", Selector: "boundingRectForGlyph:"),
-					(Legacy: "AdvancementForGlyph", Canonical: "GetAdvancement", Selector: "advancementForGlyph:"),
-				}
-				: new [] { (Legacy: "get_Name", Canonical: "get_FontName", Selector: "fontName") };
-			foreach (var member in members) {
-				var legacy = type.Methods.Single (method => method.Name == member.Legacy);
-				var canonical = type.Methods.Single (method => method.Name == member.Canonical
-					&& method.Parameters.Select (parameter => parameter.ParameterType.FullName)
-						.SequenceEqual (legacy.Parameters.Select (parameter => parameter.ParameterType.FullName)));
-				var export = legacy.CustomAttributes.Single (attribute => attribute.AttributeType.Is ("Foundation", "ExportAttribute"));
-				Assert.That (export.ConstructorArguments [0].Value, Is.EqualTo (member.Selector), legacy.FullName);
-				Assert.That (legacy.IsVirtual, Is.True, legacy.FullName);
-				Assert.That (canonical.Body.Instructions.Any (instruction => instruction.OpCode == OpCodes.Callvirt
-					&& instruction.Operand is MethodReference called && called.FullName == legacy.FullName),
-					Is.True, $"{canonical.FullName} must dispatch to existing overrides of {legacy.FullName}");
-			}
-		}
-
 		// https://github.com/dotnet/macios/issues/10170
 		// Every binding class that has net6 availability attributes on a method/property
 		// must have one matching every platform listed on the availabilities of the class

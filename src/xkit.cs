@@ -135,8 +135,6 @@ namespace AppKit {
 namespace UIKit {
 #endif
 
-#nullable enable
-
 	[BaseType (typeof (NSObject))]
 	[ThreadSafe]
 	[DisableDefaultCtor]
@@ -156,15 +154,17 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance]
 		NSFont CreateSystemFont (nfloat size);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a system font. Use <see cref="CreateSystemFont(nfloat)" /> instead.</summary>
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
-#if __MACOS__ && !XAMCORE_5_0
+#if __MACOS__
 		[Wrap ("CreateSystemFont (fontSize)")]
 		NSFont SystemFontOfSize (nfloat fontSize);
 #else
 		[Wrap ("CreateSystemFont (size)")]
 		NSFont SystemFontOfSize (nfloat size);
+#endif
 #endif
 
 		/// <summary>Creates the default system font in the specified size and weight.</summary>
@@ -180,15 +180,17 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance]
 		NSFont CreateSystemFont (nfloat size, nfloat weight);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a weighted system font. Use <see cref="CreateSystemFont(nfloat, nfloat)" /> instead.</summary>
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
-#if __MACOS__ && !XAMCORE_5_0
+#if __MACOS__
 		[Wrap ("CreateSystemFont (fontSize, weight)")]
 		NSFont SystemFontOfSize (nfloat fontSize, nfloat weight);
 #else
 		[Wrap ("CreateSystemFont (size, weight)")]
 		NSFont SystemFontOfSize (nfloat size, nfloat weight);
+#endif
 #endif
 
 		/// <summary>Creates a system font with the specified size and weight.</summary>
@@ -200,12 +202,14 @@ namespace UIKit {
 		[Wrap ("CreateSystemFont (size, weight.GetWeight ())")]
 		NSFont CreateSystemFont (nfloat size, UIFontWeight weight);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a weighted system font. Use <see cref="CreateSystemFont(nfloat, UIFontWeight)" /> instead.</summary>
 		[NoMac]
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreateSystemFont (size, weight)")]
 		NSFont SystemFontOfSize (nfloat size, UIFontWeight weight);
+#endif
 
 		/// <summary>Creates the system monospaced font specialized for digits, in the specified size and weight.</summary>
 		/// <param name="size">The font size in points.</param>
@@ -220,15 +224,17 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance]
 		NSFont CreateMonospacedDigitSystemFont (nfloat size, nfloat weight);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a monospaced digit font. Use <see cref="CreateMonospacedDigitSystemFont(nfloat, nfloat)" /> instead.</summary>
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
-#if __MACOS__ && !XAMCORE_5_0
+#if __MACOS__
 		[Wrap ("CreateMonospacedDigitSystemFont (fontSize, weight)")]
 		NSFont MonospacedDigitSystemFontOfSize (nfloat fontSize, nfloat weight);
 #else
 		[Wrap ("CreateMonospacedDigitSystemFont (size, weight)")]
 		NSFont MonospacedDigitSystemFontOfSize (nfloat size, nfloat weight);
+#endif
 #endif
 
 		/// <summary>Creates a monospaced digit font with the specified size and weight.</summary>
@@ -240,16 +246,13 @@ namespace UIKit {
 		[Wrap ("CreateMonospacedDigitSystemFont (size, weight.GetWeight ())")]
 		NSFont CreateMonospacedDigitSystemFont (nfloat size, UIFontWeight weight);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a monospaced digit font. Use <see cref="CreateMonospacedDigitSystemFont(nfloat, UIFontWeight)" /> instead.</summary>
 		[NoMac]
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
-#if !XAMCORE_5_0
 		[Wrap ("CreateMonospacedDigitSystemFont (fontSize, weight)")]
 		NSFont MonospacedDigitSystemFontOfSize (nfloat fontSize, UIFontWeight weight);
-#else
-		[Wrap ("CreateMonospacedDigitSystemFont (size, weight)")]
-		NSFont MonospacedDigitSystemFontOfSize (nfloat size, UIFontWeight weight);
 #endif
 
 		/// <summary>Creates a bold system font of the specified size.</summary>
@@ -263,15 +266,17 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance]
 		NSFont CreateBoldSystemFont (nfloat size);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a bold system font. Use <see cref="CreateBoldSystemFont(nfloat)" /> instead.</summary>
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
-#if __MACOS__ && !XAMCORE_5_0
+#if __MACOS__
 		[Wrap ("CreateBoldSystemFont (fontSize)")]
 		NSFont BoldSystemFontOfSize (nfloat fontSize);
 #else
 		[Wrap ("CreateBoldSystemFont (size)")]
 		NSFont BoldSystemFontOfSize (nfloat size);
+#endif
 #endif
 
 		/// <summary>Creates a font with the specified name and size.</summary>
@@ -286,6 +291,7 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance, NullAllowed]
 		NSFont CreateFromName (string name, nfloat size);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a named font. Use <see cref="CreateFromName(string, nfloat)" /> instead.</summary>
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
@@ -299,6 +305,7 @@ namespace UIKit {
 		[Wrap ("CreateFromName (fontName ?? throw new ArgumentNullException (nameof (fontName)), fontSize)")]
 		[return: NullAllowed]
 		NSFont FromFontName (string fontName, nfloat fontSize);
+#endif
 
 		/// <summary>Gets the monospaced system font of the specified size and weight.</summary>
 		/// <param name="size">The size of the font in points.</param>
@@ -310,6 +317,7 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance]
 		NSFont CreateMonospacedSystemFont (nfloat size, nfloat weight);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a monospaced system font. Use <see cref="CreateMonospacedSystemFont(nfloat, nfloat)" /> instead.</summary>
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
@@ -321,6 +329,7 @@ namespace UIKit {
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreateMonospacedSystemFont (fontSize, weight)")]
 		NSFont MonospacedSystemFont (nfloat fontSize, nfloat weight);
+#endif
 
 		/// <summary>Creates a monospaced system font with the specified size and weight.</summary>
 		/// <param name="size">The font size in points.</param>
@@ -331,12 +340,14 @@ namespace UIKit {
 		[Wrap ("CreateMonospacedSystemFont (size, weight.GetWeight ())")]
 		NSFont CreateMonospacedSystemFont (nfloat size, UIFontWeight weight);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a monospaced system font. Use <see cref="CreateMonospacedSystemFont(nfloat, UIFontWeight)" /> instead.</summary>
 		[NoMac]
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreateMonospacedSystemFont (size, weight)")]
 		NSFont GetMonospacedSystemFont (nfloat size, UIFontWeight weight);
+#endif
 
 		/// <summary>Creates a font with the same characteristics and a different size.</summary>
 		/// <param name="size">The new size in points.</param>
@@ -349,6 +360,7 @@ namespace UIKit {
 #endif
 		NSFont CreateWithSize (nfloat size);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a resized font. Use <see cref="CreateWithSize(nfloat)" /> instead.</summary>
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreateWithSize (size)", IsVirtual = true)]
@@ -356,13 +368,14 @@ namespace UIKit {
 
 		/// <summary>Creates a resized font. Use <see cref="CreateWithSize(nfloat)" /> instead.</summary>
 		[EditorBrowsable (EditorBrowsableState.Never)]
-#if __MACOS__ && !XAMCORE_5_0
+#if __MACOS__
 		[Export ("fontWithSize:")]
 		[return: AlwaysReturnNewInstance]
 		NSFont GetFont (nfloat fontSize);
 #else
 		[Wrap ("CreateWithSize (size)", IsVirtual = true)]
 		NSFont GetFont (nfloat size);
+#endif
 #endif
 
 		/// <summary>Gets the font size in points.</summary>
@@ -410,6 +423,7 @@ namespace UIKit {
 		[return: NullAllowed]
 		NSFont CreateFromDescriptor (XFontDescriptor descriptor, nfloat pointSize);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a font from a descriptor. Use <see cref="CreateFromDescriptor(XFontDescriptor, nfloat)" /> instead.</summary>
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
@@ -423,6 +437,7 @@ namespace UIKit {
 		[Wrap ("CreateFromDescriptor (fontDescriptor ?? throw new ArgumentNullException (nameof (fontDescriptor)), fontSize)")]
 		[return: NullAllowed]
 		NSFont FromDescription (XFontDescriptor fontDescriptor, nfloat fontSize);
+#endif
 
 		/// <summary>Creates a system font with the specified size, weight, and width.</summary>
 		/// <param name="fontSize">The font size in points.</param>
@@ -435,12 +450,14 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance]
 		NSFont CreateSystemFont (nfloat fontSize, nfloat weight, nfloat width);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a system font with a weight and width. Use <see cref="CreateSystemFont(nfloat, nfloat, nfloat)" /> instead.</summary>
 		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0), Mac (13, 0)]
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreateSystemFont (fontSize, weight, width)")]
 		NSFont SystemFontOfSize (nfloat fontSize, nfloat weight, nfloat width);
+#endif
 
 		/// <summary>Creates a system font with the specified size, weight, and width.</summary>
 		/// <param name="fontSize">The font size in points.</param>
@@ -452,12 +469,14 @@ namespace UIKit {
 		[Wrap ("CreateSystemFont (fontSize, weight.GetWeight (), width.GetConstant () ?? throw new ArgumentException (width.ToString ()))")]
 		NSFont CreateSystemFont (nfloat fontSize, UIFontWeight weight, UIFontWidth width);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a system font with a weight and width. Use <see cref="CreateSystemFont(nfloat, UIFontWeight, UIFontWidth)" /> instead.</summary>
 		[NoMac, iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreateSystemFont (fontSize, weight, width)")]
 		NSFont SystemFontOfSize (nfloat fontSize, UIFontWeight weight, UIFontWidth width);
+#endif
 
 		/// <summary>Gets the PostScript name of the font.</summary>
 #if !__MACOS__ && !XAMCORE_5_0
@@ -467,19 +486,19 @@ namespace UIKit {
 #endif
 		string FontName { get; }
 
+#if !XAMCORE_5_0
 		/// <summary>Gets the font name. Use <see cref="FontName" /> instead.</summary>
 		[EditorBrowsable (EditorBrowsableState.Never)]
-#if __MACOS__ || XAMCORE_5_0
+#if __MACOS__
 		[Wrap ("FontName")]
 #else
 		[Export ("fontName", ArgumentSemantic.Retain)]
 #endif
 		string Name { get; }
+#endif
 
 		/// <summary>Gets the font family name.</summary>
-#if __MACOS__ || XAMCORE_5_0
 		[NullAllowed]
-#endif
 		[Export ("familyName")]
 		string FamilyName { get; }
 
@@ -518,6 +537,7 @@ namespace UIKit {
 		[Field ("NSFontIdentityMatrix")]
 		IntPtr _IdentityMatrix { get; }
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a font from a Core Text font. Use <see cref="CreateFromCTFont(CoreText.CTFont)" /> instead.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Static]
@@ -525,6 +545,7 @@ namespace UIKit {
 		[Wrap ("CreateFromCTFont (font)")]
 		[return: NullAllowed]
 		NSFont FromCTFont ([NullAllowed] CTFont font);
+#endif
 
 		/// <summary>Creates a font matching a descriptor and an optional text transform.</summary>
 		/// <param name="fontDescriptor">The font descriptor to match.</param>
@@ -536,6 +557,7 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance, NullAllowed]
 		NSFont CreateFromDescriptor (XFontDescriptor fontDescriptor, [NullAllowed] NSAffineTransform textTransform);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a font from a descriptor and transform. Use <see cref="CreateFromDescriptor(XFontDescriptor, NSAffineTransform)" /> instead.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Static]
@@ -543,6 +565,7 @@ namespace UIKit {
 		[Wrap ("CreateFromDescriptor (fontDescriptor, textTransform)")]
 		[return: NullAllowed]
 		NSFont FromDescription (XFontDescriptor fontDescriptor, [NullAllowed] NSAffineTransform textTransform);
+#endif
 
 		/// <summary>Creates the user's preferred application font at the specified size.</summary>
 		/// <param name="fontSize">The font size in points.</param>
@@ -553,6 +576,7 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance, NullAllowed]
 		NSFont CreateUserFont (nfloat fontSize);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates the user's preferred font. Use <see cref="CreateUserFont(nfloat)" /> instead.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Static]
@@ -560,6 +584,7 @@ namespace UIKit {
 		[Wrap ("CreateUserFont (fontSize)")]
 		[return: NullAllowed]
 		NSFont UserFontOfSize (nfloat fontSize);
+#endif
 
 		/// <summary>Creates the user's preferred fixed-pitch font at the specified size.</summary>
 		/// <param name="fontSize">The font size in points.</param>
@@ -570,6 +595,7 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance, NullAllowed]
 		NSFont CreateUserFixedPitchFont (nfloat fontSize);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates the user's fixed-pitch font. Use <see cref="CreateUserFixedPitchFont(nfloat)" /> instead.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Static]
@@ -577,6 +603,7 @@ namespace UIKit {
 		[Wrap ("CreateUserFixedPitchFont (fontSize)")]
 		[return: NullAllowed]
 		NSFont UserFixedPitchFontOfSize (nfloat fontSize);
+#endif
 
 		/// <summary>Sets the user's preferred application font.</summary>
 		/// <param name="aFont">The font to use, or null to restore the default font.</param>
@@ -601,12 +628,14 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance]
 		NSFont CreateLabelFont (nfloat fontSize);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a label font. Use <see cref="CreateLabelFont(nfloat)" /> instead.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreateLabelFont (fontSize)")]
 		NSFont LabelFontOfSize (nfloat fontSize);
+#endif
 
 		/// <summary>Creates the system title-bar font.</summary>
 		/// <param name="fontSize">The font size in points.</param>
@@ -617,12 +646,14 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance]
 		NSFont CreateTitleBarFont (nfloat fontSize);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a title-bar font. Use <see cref="CreateTitleBarFont(nfloat)" /> instead.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreateTitleBarFont (fontSize)")]
 		NSFont TitleBarFontOfSize (nfloat fontSize);
+#endif
 
 		/// <summary>Creates the system menu font.</summary>
 		/// <param name="fontSize">The font size in points.</param>
@@ -633,12 +664,14 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance]
 		NSFont CreateMenuFont (nfloat fontSize);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a menu font. Use <see cref="CreateMenuFont(nfloat)" /> instead.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreateMenuFont (fontSize)")]
 		NSFont MenuFontOfSize (nfloat fontSize);
+#endif
 
 		/// <summary>Creates the system menu-bar font.</summary>
 		/// <param name="fontSize">The font size in points.</param>
@@ -649,12 +682,14 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance]
 		NSFont CreateMenuBarFont (nfloat fontSize);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a menu-bar font. Use <see cref="CreateMenuBarFont(nfloat)" /> instead.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreateMenuBarFont (fontSize)")]
 		NSFont MenuBarFontOfSize (nfloat fontSize);
+#endif
 
 		/// <summary>Creates the system message font.</summary>
 		/// <param name="fontSize">The font size in points.</param>
@@ -665,12 +700,14 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance]
 		NSFont CreateMessageFont (nfloat fontSize);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a message font. Use <see cref="CreateMessageFont(nfloat)" /> instead.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreateMessageFont (fontSize)")]
 		NSFont MessageFontOfSize (nfloat fontSize);
+#endif
 
 		/// <summary>Creates the system palette font.</summary>
 		/// <param name="fontSize">The font size in points.</param>
@@ -681,12 +718,14 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance]
 		NSFont CreatePaletteFont (nfloat fontSize);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a palette font. Use <see cref="CreatePaletteFont(nfloat)" /> instead.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreatePaletteFont (fontSize)")]
 		NSFont PaletteFontOfSize (nfloat fontSize);
+#endif
 
 		/// <summary>Creates the system tooltip font.</summary>
 		/// <param name="fontSize">The font size in points.</param>
@@ -697,12 +736,14 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance]
 		NSFont CreateToolTipsFont (nfloat fontSize);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a tooltip font. Use <see cref="CreateToolTipsFont(nfloat)" /> instead.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreateToolTipsFont (fontSize)")]
 		NSFont ToolTipsFontOfSize (nfloat fontSize);
+#endif
 
 		/// <summary>Creates the system control-content font.</summary>
 		/// <param name="fontSize">The font size in points.</param>
@@ -713,12 +754,14 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance]
 		NSFont CreateControlContentFont (nfloat fontSize);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a control-content font. Use <see cref="CreateControlContentFont(nfloat)" /> instead.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreateControlContentFont (fontSize)")]
 		NSFont ControlContentFontOfSize (nfloat fontSize);
+#endif
 
 		/// <summary>Gets the system font size for the specified control size.</summary>
 		/// <param name="controlSize">The control size.</param>
@@ -728,12 +771,14 @@ namespace UIKit {
 		[Export ("systemFontSizeForControlSize:")]
 		nfloat GetSystemFontSize (NSControlSize controlSize);
 
+#if !XAMCORE_5_0
 		/// <summary>Gets a control's font size. Use <see cref="GetSystemFontSize(NSControlSize)" /> instead.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("GetSystemFontSize (controlSize)")]
 		nfloat SystemFontSizeForControlSize (NSControlSize controlSize);
+#endif
 
 		/// <summary>Gets the localized display name, or null if unavailable.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
@@ -768,16 +813,14 @@ namespace UIKit {
 		[Deprecated (PlatformName.MacOSX, 10, 13, message: "Use the 'CGGlyph' APIs instead.")]
 		uint GetGlyphWithName (string aName); /* NSGlyph = unsigned int */
 
+#if !XAMCORE_5_0
 		/// <summary>Gets a glyph identifier. Use <see cref="GetGlyphWithName(string)" /> instead.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Deprecated (PlatformName.MacOSX, 10, 13, message: "Use the 'CGGlyph' APIs instead.")]
-#if XAMCORE_5_0
-		[Wrap ("GetGlyphWithName (aName)", IsVirtual = true)]
-#else
 		[Export ("glyphWithName:")]
-#endif
 		uint GlyphWithName (string aName);
+#endif
 
 		/// <summary>Gets the character set supported by the font.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
@@ -826,16 +869,14 @@ namespace UIKit {
 		[Deprecated (PlatformName.MacOSX, 10, 13, message: "Use the 'CGGlyph' APIs instead.")]
 		CGRect GetBoundingRect (uint /* NSGlyph = unsigned int */ aGlyph);
 
+#if !XAMCORE_5_0
 		/// <summary>Gets a glyph's bounding rectangle. Use <see cref="GetBoundingRect(uint)" /> instead.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Deprecated (PlatformName.MacOSX, 10, 13, message: "Use the 'CGGlyph' APIs instead.")]
-#if XAMCORE_5_0
-		[Wrap ("GetBoundingRect (aGlyph)", IsVirtual = true)]
-#else
 		[Export ("boundingRectForGlyph:")]
-#endif
 		CGRect BoundingRectForGlyph (uint aGlyph);
+#endif
 
 		/// <summary>Gets the advancement of a legacy glyph.</summary>
 		/// <param name="aGlyph">The legacy glyph identifier.</param>
@@ -849,16 +890,14 @@ namespace UIKit {
 		[Deprecated (PlatformName.MacOSX, 10, 13, message: "Use the 'CGGlyph' APIs instead.")]
 		CGSize GetAdvancement (uint /* NSGlyph = unsigned int */ aGlyph);
 
+#if !XAMCORE_5_0
 		/// <summary>Gets a glyph's advancement. Use <see cref="GetAdvancement(uint)" /> instead.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Deprecated (PlatformName.MacOSX, 10, 13, message: "Use the 'CGGlyph' APIs instead.")]
-#if XAMCORE_5_0
-		[Wrap ("GetAdvancement (aGlyph)", IsVirtual = true)]
-#else
 		[Export ("advancementForGlyph:")]
-#endif
 		CGSize AdvancementForGlyph (uint aGlyph);
+#endif
 
 		/// <summary>Sets this font in the current graphics context.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
@@ -894,12 +933,14 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance]
 		NSFont CreateScreenFont (NSFontRenderingMode renderingMode);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a screen font. Use <see cref="CreateScreenFont(NSFontRenderingMode)" /> instead.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Deprecated (PlatformName.MacOSX, 10, 13)]
 		[Wrap ("CreateScreenFont (renderingMode)", IsVirtual = true)]
 		NSFont ScreenFontWithRenderingMode (NSFontRenderingMode renderingMode);
+#endif
 
 		/// <summary>Gets the rendering mode used by the font.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
@@ -919,11 +960,13 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance]
 		NSFont CreateVerticalFont ();
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a vertical font. Use <see cref="CreateVerticalFont" /> instead.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreateVerticalFont ()", IsVirtual = true)]
 		NSFont GetVerticalFont ();
+#endif
 
 		/// <summary>Gets the dictionary key for the font family.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
@@ -1093,12 +1136,14 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance]
 		NSFont CreatePreferredFont (string textStyle, NSDictionary options);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a preferred font. Use <see cref="CreatePreferredFont(string, NSDictionary)" /> instead.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreatePreferredFont (textStyle, options)")]
 		NSFont GetPreferredFont (string textStyle, NSDictionary options);
+#endif
 
 		/// <summary>Gets the notification posted when the user changes the font antialiasing threshold.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
@@ -1122,12 +1167,14 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance]
 		NSFont CreateItalicSystemFont (nfloat size);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates an italic system font. Use <see cref="CreateItalicSystemFont(nfloat)" /> instead.</summary>
 		[NoMac]
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreateItalicSystemFont (size)")]
 		NSFont ItalicSystemFontOfSize (nfloat size);
+#endif
 
 		/// <summary>Gets the standard button font size, in points.</summary>
 		[NoMac]
@@ -1136,10 +1183,6 @@ namespace UIKit {
 		[Static]
 		[Export ("buttonFontSize")]
 		nfloat ButtonFontSize { get; }
-
-
-
-
 
 #if !XAMCORE_5_0
 		/// <summary>Gets the lowercase x-height. Use <see cref="XHeight" /> instead.</summary>
@@ -1172,18 +1215,20 @@ namespace UIKit {
 		[Export ("fontNamesForFamilyName:")]
 		string [] GetFontNames (string familyName);
 
+#if !XAMCORE_5_0
 		/// <summary>Gets a family's font names. Use <see cref="GetFontNames(string)" /> instead.</summary>
 		[NoMac]
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("GetFontNames (familyName)")]
 		string [] FontNamesForFamilyName (string familyName);
+#endif
 
 		/// <summary>Gets the preferred font for the specified text style.</summary>
 		/// <param name="uiFontTextStyle">Name of one of the built-in system text styles.</param>
 		/// <returns>The preferred <see cref="UIFont" /> for the specified text style.</returns>
 		/// <remarks>
-		///   <para>You can instead use the <see cref="PreferredBody" />, <see cref="PreferredCaption1" />, <see cref="PreferredCaption2" />, <see cref="PreferredHeadline" />, <see cref="PreferredSubheadline" /> properties to get this information.</para>
+		///   <para>Use <see cref="CreatePreferredFont(UIFontTextStyle)" /> to select a built-in system text style.</para>
 		///   <para>Using these methods to obtain an initial font during view initialization is not sufficient to implement dynamic type. After the application user has set the "Text Size Property" in Settings, the application will receive a notification via <see cref="UIApplication.Notifications.ObserveContentSizeCategoryChanged(EventHandler{UIContentSizeCategoryChangedEventArgs})" />. It is the application developer's responsibility, at that point, to invalidate the layout in all view elements that should be resized. The simplest way to do that is to have a method that re-sets the font in all components that support Dynamic Type:</para>
 		///   <example>
 		///     <code lang="csharp lang-csharp"><![CDATA[
@@ -1194,8 +1239,8 @@ namespace UIKit {
 		/// //Call this when initializing, and also in response to ObserveContentSizeCategoryChanged notifications
 		/// private void SetDynamicTypeFonts()
 		/// {
-		/// 	headlineLabel.Font = UIFont.GetPreferredFontForTextStyle(UIFontTextStyle.Headline);
-		/// 	bodyText.Font = UIFont.GetPreferredFontForTextStyle(UIFontTextStyle.Body);
+		/// 	headlineLabel.Font = UIFont.CreatePreferredFont(UIFontTextStyle.Headline);
+		/// 	bodyText.Font = UIFont.CreatePreferredFont(UIFontTextStyle.Body);
 		///   //...etc...
 		/// }
 		///     ]]></code>
@@ -1207,12 +1252,14 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance]
 		NSFont CreatePreferredFont (NSString uiFontTextStyle);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a preferred font. Use <see cref="CreatePreferredFont(NSString)" /> instead.</summary>
 		[NoMac]
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreatePreferredFont (uiFontTextStyle)")]
 		NSFont GetPreferredFontForTextStyle (NSString uiFontTextStyle);
+#endif
 
 		/// <summary>Creates the preferred font for a built-in text style.</summary>
 		/// <param name="uiFontTextStyle">The text style.</param>
@@ -1222,12 +1269,14 @@ namespace UIKit {
 		[Wrap ("CreatePreferredFont (uiFontTextStyle.GetConstant () ?? throw new ArgumentOutOfRangeException (nameof (uiFontTextStyle)))")]
 		NSFont CreatePreferredFont (UIFontTextStyle uiFontTextStyle);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a preferred font. Use <see cref="CreatePreferredFont(UIFontTextStyle)" /> instead.</summary>
 		[NoMac]
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreatePreferredFont (uiFontTextStyle)")]
 		NSFont GetPreferredFontForTextStyle (UIFontTextStyle uiFontTextStyle);
+#endif
 
 		/// <summary>Gets the preferred font for the specified text style and trait collection.</summary>
 		/// <param name="uiFontTextStyle">The style for which to get the preferred font.</param>
@@ -1243,12 +1292,14 @@ namespace UIKit {
 		[return: AlwaysReturnNewInstance]
 		NSFont CreatePreferredFont (NSString uiFontTextStyle, [NullAllowed] UITraitCollection traitCollection);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a preferred font. Use <see cref="CreatePreferredFont(NSString, UITraitCollection)" /> instead.</summary>
 		[NoMac]
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreatePreferredFont (uiFontTextStyle, traitCollection)")]
 		NSFont GetPreferredFontForTextStyle (NSString uiFontTextStyle, [NullAllowed] UITraitCollection traitCollection);
+#endif
 
 		/// <summary>Creates the preferred font for a built-in text style and trait collection.</summary>
 		/// <param name="uiFontTextStyle">The text style.</param>
@@ -1259,6 +1310,7 @@ namespace UIKit {
 		[Wrap ("CreatePreferredFont (uiFontTextStyle.GetConstant () ?? throw new ArgumentOutOfRangeException (nameof (uiFontTextStyle)), traitCollection)")]
 		NSFont CreatePreferredFont (UIFontTextStyle uiFontTextStyle, [NullAllowed] UITraitCollection traitCollection);
 
+#if !XAMCORE_5_0
 		/// <summary>Creates a preferred font. Use <see cref="CreatePreferredFont(UIFontTextStyle, UITraitCollection)" /> instead.</summary>
 		[NoMac]
 		[Static]
@@ -1381,8 +1433,8 @@ namespace UIKit {
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreatePreferredFont (UIFontTextStyle.Callout)")]
 		NSFont PreferredCallout { get; }
+#endif
 	}
-#nullable restore
 
 	/// <summary>A delegate used as the callback in <see cref="NSLayoutManager.EnumerateLineFragments(NSRange,NSTextLayoutEnumerateLineFragments)" />.</summary>
 	delegate void NSTextLayoutEnumerateLineFragments (CGRect rect, CGRect usedRectangle, NSTextContainer textContainer, NSRange glyphRange, out bool stop);

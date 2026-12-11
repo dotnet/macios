@@ -55,12 +55,7 @@ namespace UIKit {
 	/// <remarks>
 	///   <para>
 	///     <see cref="UIFont" /> objects are not instantiated directly, but instead are created from static methods on this class.
-	///     You can use the
-	///        <see cref="UIKit.UIFont.PreferredBody" />,
-	///        <see cref="UIKit.UIFont.PreferredCaption1" />,
-	///        <see cref="UIKit.UIFont.PreferredCaption2" />,
-	///        <see cref="UIKit.UIFont.PreferredHeadline" />,
-	///        <see cref="UIKit.UIFont.PreferredSubheadline" /> properties to get the preferred system fonts for the corresponding use case.
+	///     Use <see cref="UIKit.UIFont.CreatePreferredFont(UIKit.UIFontTextStyle)" /> to get the preferred system font for a built-in text style.
 	///   </para>
 	///   <para>
 	///     Use the static <see cref="UIKit.UIFont.CreateFromName(System.String,nfloat)" /> method to create a named font.
@@ -68,7 +63,7 @@ namespace UIKit {
 	///   </para>
 	///   <para>
 	///     You can use the <see cref="UIKit.UIFont.FamilyNames" /> property to get a
-	///     list of all family names available and then the <see cref="UIKit.UIFont.FontNamesForFamilyName(System.String)" />
+	///     list of all family names available and then the <see cref="UIKit.UIFont.GetFontNames(System.String)" />
 	///     method to get a list of the fonts available in a particular font family.
 	///   </para>
 	///   <format type="text/html">
@@ -176,10 +171,6 @@ namespace UIKit {
 	/// </remarks>
 	public partial class NSFont {
 #endif
-		// In this case we want to _always_ return a different managed instance
-		// so one can be disposed without affecting others
-		// ref: https://bugzilla.xamarin.com/show_bug.cgi?id=25511
-
 		/// <summary>Returns a string representation of the value of the current instance.</summary>
 		/// <returns>A string containing the font name and point size.</returns>
 		public override string ToString ()

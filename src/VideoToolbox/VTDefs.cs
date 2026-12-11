@@ -296,15 +296,15 @@ namespace VideoToolbox {
 	// Strongly Typed kVTCompressionPropertyKey_FieldDetail
 	/// <summary>Field ordering options.</summary>
 	public enum VTFieldDetail {
-		/// <summary>To be added.</summary>
+		/// <summary>The field ordering isn't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>The fields are stored separately, and the top field is displayed first.</summary>
 		TemporalTopFirst,
-		/// <summary>To be added.</summary>
+		/// <summary>The fields are stored separately, and the bottom field is displayed first.</summary>
 		TemporalBottomFirst,
-		/// <summary>To be added.</summary>
+		/// <summary>The fields are interleaved, and the field that contains the first line is displayed first.</summary>
 		SpatialFirstLineEarly,
-		/// <summary>To be added.</summary>
+		/// <summary>The fields are interleaved, and the field that contains the first line is displayed last.</summary>
 		SpatialFirstLineLate,
 	}
 

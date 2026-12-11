@@ -33,23 +33,22 @@ using CoreGraphics;
 
 namespace CoreText {
 
-	/// <summary>An enumeration whose values can be used as flags with the <see cref="CoreText.CTFrameAttributes.Progression" /> property.</summary>
-	///     <remarks>Specifies the line-stacking behavior of a frame. <see cref="CoreText.CTFrameProgression.RightToLeft" /> stacks lines left-to-right when used with vertical text, <see cref="CoreText.CTFrameProgression.TopToBottom" /> stacks lines top-to-bottom for horizontal text.</remarks>
+	/// <summary>An enumeration whose values specify how lines are stacked in a frame. Used with the <see cref="CoreText.CTFrameAttributes.Progression" /> property.</summary>
 	[Flags]
 	public enum CTFrameProgression : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Lines are stacked from top to bottom, for horizontal text.</summary>
 		TopToBottom = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Lines are stacked from right to left, for vertical text.</summary>
 		RightToLeft = 1,
+		/// <summary>Lines are stacked from left to right, for vertical text.</summary>
 		LeftToRight = 2,
 	}
 
 	/// <summary>An enumeration whose values specify the fill rule used by a <see cref="CoreText.CTFrame" />.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum CTFramePathFillRule {
-		/// <summary>To be added.</summary>
+		/// <summary>Text is filled in the area that would be painted using the even-odd fill rule.</summary>
 		EvenOdd,
-		/// <summary>To be added.</summary>
+		/// <summary>Text is filled in the area that would be painted using the nonzero winding number fill rule.</summary>
 		WindingNumber,
 	}
 

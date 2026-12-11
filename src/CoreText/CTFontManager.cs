@@ -42,18 +42,18 @@ namespace CoreText {
 
 	// defined as uint32_t - /System/Library/Frameworks/CoreText.framework/Headers/CTFontManager.h
 	/// <summary>An enumeration whose values specify the scope for font registration.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum CTFontManagerScope : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The font isn't registered and doesn't participate in font descriptor matching. This isn't a valid scope when registering fonts.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The font is available to the current process until the process exits or the font is unregistered.</summary>
 		Process = 1,
+		/// <summary>The font is available to all processes for the current user, including in later sessions, until it's unregistered. On iOS, other apps must request access to the font with <c>CTFontManager.RequestFonts</c>.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("tvos")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]
 		Persistent = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The font is available to the current user session, but not in later sessions. This scope is only available on macOS.</summary>
 		[UnsupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]
 		[UnsupportedOSPlatform ("ios")]
@@ -63,16 +63,15 @@ namespace CoreText {
 
 	// defined as uint32_t - /System/Library/Frameworks/CoreText.framework/Headers/CTFontManager.h
 	/// <summary>An enumeration whose values specify values for auto-activation of fonts.</summary>
-	///     <remarks>To be added.</remarks>
 	[NativeName ("CTFontManagerAutoActivationSetting")]
 	public enum CTFontManagerAutoActivation : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Use the global auto-activation setting.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Auto-activation is disabled.</summary>
 		Disabled = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Auto-activation is enabled.</summary>
 		Enabled = 2,
-		/// <summary>Developers should not use this deprecated field. It's now treated as 'Default'.</summary>
+		/// <summary>Ask the user before activating a font. This value is deprecated, and is treated as <see cref="Default" />.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]

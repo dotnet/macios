@@ -16,7 +16,7 @@ using CoreFoundation;
 namespace GameKit {
 
 	// NSUInteger -> GKPeerPickerController.h
-	/// <summary>An enumeration whose values specify acceptable ping for peer-to-peer connections.</summary>
+	/// <summary>An enumeration whose values specify the types of peer-to-peer connections the peer picker can offer.</summary>
 	[NoMac]
 	[NoTV]
 	[Deprecated (PlatformName.iOS, 7, 0)]
@@ -24,15 +24,14 @@ namespace GameKit {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 	[Native]
 	public enum GKPeerPickerConnectionType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>An online (internet) connection.</summary>
 		Online = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A nearby (Bluetooth) connection.</summary>
 		Nearby = 1 << 1,
 	}
 
 	// untyped enum -> GKPublicConstants.h
 	/// <summary>Errors returned by the GKVoiceChatService.</summary>
-	/// <remarks>To be added.</remarks>
 	[NoMac]
 	[Deprecated (PlatformName.iOS, 7, 0)]
 	[Deprecated (PlatformName.TvOS, 9, 0)]
@@ -78,8 +77,7 @@ namespace GameKit {
 
 	// untyped enum -> GKPublicConstants.h
 	/// <summary>An enumeration that allows data transmission to trade off speed for reliability.</summary>
-	/// <remarks>To be added.</remarks>
-	/// <altmember cref="GameKit.GKMatchSendDataMode" />
+	/// <seealso cref="GameKit.GKMatchSendDataMode" />
 	[Deprecated (PlatformName.iOS, 7, 0)]
 	[Deprecated (PlatformName.TvOS, 9, 0)]
 	[Deprecated (PlatformName.MacOSX, 10, 10)]
@@ -93,7 +91,6 @@ namespace GameKit {
 
 	// untyped enum -> GKPublicConstants.h
 	/// <summary>The session mode.</summary>
-	/// <remarks>To be added.</remarks>
 	[Deprecated (PlatformName.iOS, 7, 0)]
 	[Deprecated (PlatformName.TvOS, 9, 0)]
 	[Deprecated (PlatformName.MacOSX, 10, 10)]
@@ -109,54 +106,49 @@ namespace GameKit {
 
 	// untyped enum -> GKPublicConstants.h
 	/// <summary>An enumeration whose values specify the state of a peer-to-peer connection.</summary>
-	/// <remarks>To be added.</remarks>
-	/// <altmember cref="GameKit.GKSession.PeersWithConnectionState" />
-	/// <altmember cref="GameKit.GKSessionDelegate.PeerChangedState" />
 	[Deprecated (PlatformName.iOS, 7, 0)]
 	[Deprecated (PlatformName.TvOS, 9, 0)]
 	[Deprecated (PlatformName.MacOSX, 10, 10)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 	public enum GKPeerConnectionState {
-		/// <summary>To be added.</summary>
+		/// <summary>The peer isn't connected to the session, but is available to connect to.</summary>
 		Available,
-		/// <summary>To be added.</summary>
+		/// <summary>The peer is no longer available.</summary>
 		Unavailable,
-		/// <summary>To be added.</summary>
+		/// <summary>The peer is connected to the session.</summary>
 		Connected,
-		/// <summary>To be added.</summary>
+		/// <summary>The peer disconnected from the session.</summary>
 		Disconnected,
-		/// <summary>To be added.</summary>
+		/// <summary>The peer is waiting for the connection request to be accepted or denied.</summary>
 		Connecting,
+		/// <summary>The peer is connected to the session through a relay.</summary>
 		ConnectedRelay = 5,
 	}
 
 	// NSInteger -> GKLeaderboard.h
 	/// <summary>An enumeration whose values specify the amount of time to which a player's best score is restricted.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum GKLeaderboardTimeScope : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Only scores from the past 24 hours.</summary>
 		Today,
-		/// <summary>To be added.</summary>
+		/// <summary>Only scores from the past week.</summary>
 		Week,
-		/// <summary>To be added.</summary>
+		/// <summary>All scores.</summary>
 		AllTime,
 	}
 
 	// NSInteger -> GKLeaderboard.h
 	/// <summary>An enumeration whose values specify whether a <see cref="GameKit.GKLeaderboard" /> should display global results or only for friends.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum GKLeaderboardPlayerScope : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Scores from all players.</summary>
 		Global,
-		/// <summary>To be added.</summary>
+		/// <summary>Only scores from the local player's friends.</summary>
 		FriendsOnly,
 	}
 
 	// NSInteger -> GKError.h
 	/// <summary>An enumeration whose values specify Game Kit errors.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native ("GKErrorCode")]
 	[ErrorDomain ("GKErrorDomain")]
 	public enum GKError : long {
@@ -220,39 +212,55 @@ namespace GameKit {
 		MatchNotConnected = 28,
 		/// <summary>The session request was not valid.</summary>
 		GameSessionRequestInvalid = 29,
+		/// <summary>The operation is restricted to automatch only.</summary>
 		RestrictedToAutomatch = 30,
+		/// <summary>The API isn't available.</summary>
 		ApiNotAvailable = 31,
+		/// <summary>The operation isn't authorized.</summary>
 		NotAuthorized = 32,
+		/// <summary>The connection timed out.</summary>
 		ConnectionTimeout = 33,
+		/// <summary>The API is obsolete.</summary>
 		ApiObsolete = 34,
+		/// <summary>iCloud is unavailable.</summary>
 		ICloudUnavailable = 35,
+		/// <summary>The operation failed because the device is in Lockdown Mode.</summary>
 		LockdownMode = 36,
+		/// <summary>The operation failed because the game isn't available on the App Store.</summary>
 		AppUnlisted = 37,
+		/// <summary>The operation isn't available in debug mode.</summary>
 		DebugMode = 38,
+		/// <summary>The app's <c>Info.plist</c> doesn't have the <c>NSGKFriendListUsageDescription</c> key, which is required to access the friends list.</summary>
 		FriendListDescriptionMissing = 100,
+		/// <summary>Access to the friends list is restricted, for example by parental controls.</summary>
 		FriendListRestricted = 101,
+		/// <summary>The player denied access to the friends list.</summary>
 		FriendListDenied = 102,
+		/// <summary>Friend requests aren't available.</summary>
 		FriendRequestNotAvailable = 103,
 	}
 
+	/// <summary>An enumeration whose values specify whether a player is connected to a <see cref="GameKit.GKGameSession" />.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum GKConnectionState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The player isn't connected.</summary>
 		NotConnected,
-		/// <summary>To be added.</summary>
+		/// <summary>The player is connected.</summary>
 		Connected,
 	}
 
+	/// <summary>An enumeration whose values specify how data is sent to the players of a <see cref="GameKit.GKGameSession" />.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum GKTransportType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The data is sent quickly, but may not arrive, or may arrive out of order.</summary>
 		Unreliable,
-		/// <summary>To be added.</summary>
+		/// <summary>The data is resent until it's received, or until the connection times out.</summary>
 		Reliable,
 	}
 
+	/// <summary>An enumeration whose values specify errors relating to <see cref="GameKit.GKGameSession" />.</summary>
 	[Deprecated (PlatformName.MacOSX, 10, 14)]
 	[Deprecated (PlatformName.TvOS, 12, 0)]
 	[Deprecated (PlatformName.iOS, 12, 0)]
@@ -260,43 +268,43 @@ namespace GameKit {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 	[ErrorDomain ("GKGameSessionErrorDomain")]
 	public enum GKGameSessionErrorCode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The player isn't authenticated.</summary>
 		NotAuthenticated = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The session was changed by another player at the same time.</summary>
 		SessionConflict = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The session isn't shared.</summary>
 		SessionNotShared = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The user cancelled the connection.</summary>
 		ConnectionCancelledByUser = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The connection failed.</summary>
 		ConnectionFailed = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The session already has the maximum number of connected players.</summary>
 		SessionHasMaxConnectedPlayers = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The data couldn't be sent because the player isn't connected.</summary>
 		SendDataNotConnected = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The data couldn't be sent because there are no recipients.</summary>
 		SendDataNoRecipients = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The data couldn't be sent because the recipients aren't reachable.</summary>
 		SendDataNotReachable = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>The data couldn't be sent because the send rate limit was reached.</summary>
 		SendRateLimitReached = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>The iCloud container is invalid.</summary>
 		BadContainer = 12,
-		/// <summary>To be added.</summary>
+		/// <summary>The iCloud storage quota was exceeded.</summary>
 		CloudQuotaExceeded = 13,
-		/// <summary>To be added.</summary>
+		/// <summary>A network error occurred.</summary>
 		NetworkFailure = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>iCloud Drive is disabled.</summary>
 		CloudDriveDisabled = 15,
-		/// <summary>To be added.</summary>
+		/// <summary>The session is invalid.</summary>
 		InvalidSession = 16,
 	}
 
 	// NSInteger -> GKMatch.h
 	/// <summary>An enumeration that allows data transmission to trade off speed for reliability.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <seealso cref="GameKit.GKSendDataMode" />
 	[Deprecated (PlatformName.iOS, 7, 0)]
 	[Deprecated (PlatformName.TvOS, 9, 0)]
 	[Deprecated (PlatformName.MacOSX, 10, 10)]
@@ -304,7 +312,6 @@ namespace GameKit {
 	[Native]
 	public enum GKMatchSendDataMode : long {
 		/// <summary>Slower, but rebroadcast until received. Reliable data is guaranteed to arrive in order of transmission.</summary>
-		///         <altmember cref="GameKit.GKSendDataMode" />
 		Reliable,
 		/// <summary>Fast, but not guaranteed to arrive and may arrive out of order.</summary>
 		Unreliable,
@@ -312,150 +319,145 @@ namespace GameKit {
 
 	// NSInteger -> GKMatch.h
 	/// <summary>An enumeration whose values specify the connection state of a <see cref="GameKit.GKPlayer" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum GKPlayerConnectionState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The connection state is unknown.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The player is connected to the match.</summary>
 		Connected,
-		/// <summary>To be added.</summary>
+		/// <summary>The player disconnected from the match.</summary>
 		Disconnected,
 	}
 
 	// NSInteger -> GKVoiceChat.h
 	/// <summary>An enumeration whose values specify the state of a <see cref="GameKit.GKVoiceChat" /> channel. (See <see cref="GameKit.GKPlayerStateUpdateHandler" />.)</summary>
-	/// <remarks>To be added.</remarks>
 	[Deprecated (PlatformName.iOS, 18, 0, message: "No longer supported.")]
 	[Deprecated (PlatformName.MacCatalyst, 18, 0, message: "No longer supported.")]
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "No longer supported.")]
 	[Deprecated (PlatformName.MacOSX, 15, 0, message: "No longer supported.")]
 	[Native]
 	public enum GKVoiceChatPlayerState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The player connected to the voice chat.</summary>
 		Connected,
-		/// <summary>To be added.</summary>
+		/// <summary>The player disconnected from the voice chat.</summary>
 		Disconnected,
-		/// <summary>To be added.</summary>
+		/// <summary>The player started speaking.</summary>
 		Speaking,
-		/// <summary>To be added.</summary>
+		/// <summary>The player stopped speaking.</summary>
 		Silent,
-		/// <summary>To be added.</summary>
+		/// <summary>The player is connecting to the voice chat.</summary>
 		Connecting,
 	}
 
 	// NSInteger -> GKPlayer.h
 	/// <summary>An enumeration whose values specify the size of a photo being loaded by <see cref="GameKit.GKPlayer.LoadPhoto(GameKit.GKPhotoSize,GameKit.GKPlayerPhotoLoaded)" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum GKPhotoSize : long {
-		/// <summary>To be added.</summary>
+		/// <summary>A small photo, suitable for a thumbnail.</summary>
 		Small,
-		/// <summary>To be added.</summary>
+		/// <summary>A normal-sized photo.</summary>
 		Normal,
 	}
 
 	// NSInteger -> GKTurnBasedMatch.h
-	/// <summary>An eumeration whose values specify the status of a turn-based match. (See <see cref="GameKit.GKTurnBasedMatch.Status" />.)</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>An enumeration whose values specify the status of a turn-based match. (See <see cref="GameKit.GKTurnBasedMatch.Status" />.)</summary>
 	[Native]
 	public enum GKTurnBasedMatchStatus : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The status is unknown.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The match is in progress.</summary>
 		Open,
-		/// <summary>To be added.</summary>
+		/// <summary>The match has ended.</summary>
 		Ended,
-		/// <summary>To be added.</summary>
+		/// <summary>The match is still looking for players.</summary>
 		Matching,
 	}
 
 	// NSInteger -> GKTurnBasedMatch.h
 	/// <summary>An enumeration whose values specify the status of turn-based participants. (See <see cref="GameKit.GKTurnBasedParticipant.Status" />.)</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum GKTurnBasedParticipantStatus : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The status is unknown.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant was invited, but hasn't responded yet.</summary>
 		Invited,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant declined the invitation.</summary>
 		Declined,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant is waiting to be matched.</summary>
 		Matching,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant is active in the match.</summary>
 		Active,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant is done with the match.</summary>
 		Done,
 	}
 
 	// NSInteger -> GKTurnBasedMatch.h
 	/// <summary>An enumeration whose values specify valid outcomes of turn-based matches.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum GKTurnBasedMatchOutcome : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The participant isn't done with the match yet.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant quit.</summary>
 		Quit,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant won.</summary>
 		Won,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant lost.</summary>
 		Lost,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant tied.</summary>
 		Tied,
-		/// <summary>To be added.</summary>
+		/// <summary>The match ended because the time ran out.</summary>
 		TimeExpired,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant finished first.</summary>
 		First,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant finished second.</summary>
 		Second,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant finished third.</summary>
 		Third,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant finished fourth.</summary>
 		Fourth,
-		/// <summary>To be added.</summary>
+		/// <summary>A mask for the range of values the app can use for custom outcomes.</summary>
 		CustomRange = 0xff0000,
 	}
 
 	// NSInteger -> GKChallenge.h
 	/// <summary>An enumeration whose values specify the states of a <see cref="GameKit.GKChallenge" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum GKChallengeState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The challenge is invalid.</summary>
 		Invalid = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The challenge was issued, but it hasn't been completed or declined yet.</summary>
 		Pending,
-		/// <summary>To be added.</summary>
+		/// <summary>The receiving player completed the challenge.</summary>
 		Completed,
-		/// <summary>To be added.</summary>
+		/// <summary>The receiving player declined the challenge.</summary>
 		Declined,
 	}
 
 	// NSInteger -> GKGameCenterViewController.h
 	/// <summary>An enumeration whose values specify the current <see cref="GameKit.GKGameCenterViewController.ViewState" /> of a <see cref="GameKit.GKGameCenterViewController" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum GKGameCenterViewControllerState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Show the default content.</summary>
 		Default = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>Show the leaderboards.</summary>
 		Leaderboards,
-		/// <summary>To be added.</summary>
+		/// <summary>Show the achievements.</summary>
 		Achievements,
-		/// <summary>To be added.</summary>
+		/// <summary>Show the challenges.</summary>
 		Challenges,
+		/// <summary>Show the local player's profile.</summary>
 		[iOS (14, 0)]
 		[TV (14, 0)]
 		[MacCatalyst (14, 0)]
 		LocalPlayerProfile = 3,
+		/// <summary>Show the Game Center dashboard.</summary>
 		[iOS (14, 0)]
 		[TV (14, 0)]
 		[MacCatalyst (14, 0)]
 		Dashboard = 4,
+		/// <summary>Show the local player's friends list.</summary>
 		[iOS (15, 0)]
 		[MacCatalyst (15, 0)]
 		[TV (15, 0)]
@@ -464,58 +466,54 @@ namespace GameKit {
 
 	// NSInteger -> GKMatchmaker.h
 	/// <summary>An enumeration whose values specify the possible responses of a remote player to a <see cref="GameKit.GKInvite" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Deprecated (PlatformName.iOS, 18, 4, message: "Use 'GKInviteRecipientResponse' instead.")]
 	[Deprecated (PlatformName.MacOSX, 15, 4, message: "Use 'GKInviteRecipientResponse' instead.")]
 	[Deprecated (PlatformName.TvOS, 18, 4, message: "Use 'GKInviteRecipientResponse' instead.")]
 	[Deprecated (PlatformName.MacCatalyst, 18, 4, message: "Use 'GKInviteRecipientResponse' instead.")]
 	public enum GKInviteeResponse : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The player accepted the invitation.</summary>
 		Accepted = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The player declined the invitation.</summary>
 		Declined = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The invitation failed.</summary>
 		Failed = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The player's version of the game isn't compatible with the host's version.</summary>
 		Incompatible = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The player couldn't be reached.</summary>
 		UnableToConnect = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The player didn't respond to the invitation.</summary>
 		NoAnswer = 5,
 	}
 
 	// NSUInteger -> GKMatchmaker.h
 	/// <summary>An enumeration whose values specify the form of a match.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum GKMatchType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>A real-time match where the players connect directly to each other.</summary>
 		PeerToPeer,
-		/// <summary>To be added.</summary>
+		/// <summary>A real-time match where the players connect to the game's own server.</summary>
 		Hosted,
-		/// <summary>To be added.</summary>
+		/// <summary>A turn-based match.</summary>
 		TurnBased,
 	}
 
 	// uint8_t -> GKTurnBasedMatch.h
-	/// <summary>Enumerates turn status information.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Enumerates the status of an exchange in a turn-based match.</summary>
 	public enum GKTurnBasedExchangeStatus : sbyte {
-		/// <summary>To be added.</summary>
+		/// <summary>The status is unknown.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The exchange is in progress.</summary>
 		Active,
-		/// <summary>To be added.</summary>
+		/// <summary>All the recipients responded to the exchange, or the exchange timed out.</summary>
 		Complete,
-		/// <summary>To be added.</summary>
+		/// <summary>The exchange was resolved and its data was saved to the match.</summary>
 		Resolved,
-		/// <summary>To be added.</summary>
+		/// <summary>The exchange was canceled.</summary>
 		Canceled,
 	}
 
 	/// <summary>Enumerates responses to game play invitations.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum GKInviteRecipientResponse : long {
 		/// <summary>The recipient accepted.</summary>
@@ -526,7 +524,7 @@ namespace GameKit {
 		Failed = 2,
 		/// <summary>The versions of the game that are owned by the host and recipient are incompatible.</summary>
 		Incompatible = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The recipient couldn't be reached.</summary>
 		UnableToConnect = 4,
 		/// <summary>The recipient did not answer.</summary>
 		NoAnswer = 5,

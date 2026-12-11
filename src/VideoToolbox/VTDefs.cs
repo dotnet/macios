@@ -13,103 +13,117 @@ namespace VideoToolbox {
 	// untyped enum -> VTErrors.h
 	/// <summary>Possible VideoToolbox API errors.</summary>
 	public enum VTStatus {
-		/// <summary>To be added.</summary>
+		/// <summary>No error.</summary>
 		Ok,
-		/// <summary>To be added.</summary>
+		/// <summary>The property isn't supported.</summary>
 		PropertyNotSupported = -12900,
-		/// <summary>To be added.</summary>
+		/// <summary>The property is read-only.</summary>
 		PropertyReadOnly = -12901,
-		/// <summary>To be added.</summary>
+		/// <summary>A parameter is invalid.</summary>
 		Parameter = -12902,
-		/// <summary>To be added.</summary>
+		/// <summary>The session is invalid, for example because it was invalidated.</summary>
 		InvalidSession = -12903,
-		/// <summary>To be added.</summary>
+		/// <summary>A memory allocation failed.</summary>
 		AllocationFailed = -12904,
-		/// <summary>To be added.</summary>
+		/// <summary>The pixel transfer isn't supported.</summary>
 		PixelTransferNotSupported = -12905,
-		/// <summary>To be added.</summary>
+		/// <summary>A suitable video decoder couldn't be found.</summary>
 		CouldNotFindVideoDecoder = -12906,
-		/// <summary>To be added.</summary>
+		/// <summary>The video decoder or encoder instance couldn't be created.</summary>
 		CouldNotCreateInstance = -12907,
-		/// <summary>To be added.</summary>
+		/// <summary>A suitable video encoder couldn't be found.</summary>
 		CouldNotFindVideoEncoder = -12908,
-		/// <summary>To be added.</summary>
+		/// <summary>The video decoder received bad data.</summary>
 		VideoDecoderBadData = -12909,
-		/// <summary>To be added.</summary>
+		/// <summary>The video decoder doesn't support the data format.</summary>
 		VideoDecoderUnsupportedDataFormat = -12910,
-		/// <summary>To be added.</summary>
+		/// <summary>The video decoder malfunctioned.</summary>
 		VideoDecoderMalfunction = -12911,
-		/// <summary>To be added.</summary>
+		/// <summary>The video encoder malfunctioned.</summary>
 		VideoEncoderMalfunction = -12912,
-		/// <summary>To be added.</summary>
+		/// <summary>The video decoder isn't available right now.</summary>
 		VideoDecoderNotAvailableNow = -12913,
-		/// <summary>To be added.</summary>
+		/// <summary>Pixel rotation isn't supported. Use <see cref="PixelRotationNotSupported" /> instead.</summary>
 		[Obsolete ("Use PixelRotationNotSupported enum value instead.")]
 		ImageRotationNotSupported = -12914,
+		/// <summary>Pixel rotation isn't supported.</summary>
 		PixelRotationNotSupported = -12914,
-		/// <summary>To be added.</summary>
+		/// <summary>The video encoder isn't available right now.</summary>
 		VideoEncoderNotAvailableNow = -12915,
-		/// <summary>To be added.</summary>
+		/// <summary>Changing the format description isn't supported.</summary>
 		FormatDescriptionChangeNotSupported = -12916,
-		/// <summary>To be added.</summary>
+		/// <summary>The source doesn't have enough color data.</summary>
 		InsufficientSourceColorData = -12917,
-		/// <summary>To be added.</summary>
+		/// <summary>The color correction data couldn't be created.</summary>
 		CouldNotCreateColorCorrectionData = -12918,
-		/// <summary>To be added.</summary>
+		/// <summary>The ColorSync transform conversion failed.</summary>
 		ColorSyncTransformConvertFailed = -12919,
-		/// <summary>To be added.</summary>
+		/// <summary>The video decoder isn't authorized to decode the content.</summary>
 		VideoDecoderAuthorization = -12210,
-		/// <summary>To be added.</summary>
+		/// <summary>The video encoder isn't authorized to encode the content.</summary>
 		VideoEncoderAuthorization = -12211,
-		/// <summary>To be added.</summary>
+		/// <summary>The pixel transfer for color correction failed.</summary>
 		ColorCorrectionPixelTransferFailed = -12212,
-		/// <summary>To be added.</summary>
+		/// <summary>The identifier of the multi-pass storage doesn't match.</summary>
 		MultiPassStorageIdentifierMismatch = -12913,
-		/// <summary>To be added.</summary>
+		/// <summary>The multi-pass storage is invalid.</summary>
 		MultiPassStorageInvalid = -12214,
-		/// <summary>To be added.</summary>
+		/// <summary>The frame silo received a frame with an invalid timestamp.</summary>
 		FrameSiloInvalidTimeStamp = -12215,
-		/// <summary>To be added.</summary>
+		/// <summary>The time range for the frame silo is invalid.</summary>
 		FrameSiloInvalidTimeRange = -12216,
-		/// <summary>To be added.</summary>
+		/// <summary>A suitable temporal filter couldn't be found.</summary>
 		CouldNotFindTemporalFilter = -12217,
-		/// <summary>To be added.</summary>
+		/// <summary>The pixel transfer isn't permitted.</summary>
 		PixelTransferNotPermitted = -12218,
-		/// <summary>To be added.</summary>
+		/// <summary>The image rotation for color correction failed.</summary>
 		ColorCorrectionImageRotationFailed = -12219,
-		/// <summary>To be added.</summary>
+		/// <summary>The video decoder was removed.</summary>
 		VideoDecoderRemoved = -17690,
+		/// <summary>The session malfunctioned.</summary>
 		SessionMalfunction = -17691,
+		/// <summary>The video decoder requires Rosetta to run.</summary>
 		[MacCatalyst (13, 1)]
 		DecoderNeedsRosetta = -17692,
+		/// <summary>The video encoder requires Rosetta to run.</summary>
 		[MacCatalyst (13, 1)]
 		EncoderNeedsRosetta = -17693,
+		/// <summary>The video decoder is missing a reference frame needed to decode the frame.</summary>
 		[iOS (15, 0), MacCatalyst (15, 0), TV (15, 0)]
 		VideoDecoderReferenceMissing = -17694,
+		/// <summary>The video decoder couldn't send a message to the output callback.</summary>
 		[iOS (15, 0), MacCatalyst (15, 0), TV (15, 0)]
 		VideoDecoderCallbackMessaging = -17695,
+		/// <summary>The video decoder failed with an unknown error.</summary>
 		[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 		VideoDecoderUnknownErr = -17696,
+		/// <summary>The video decoder or encoder extension is disabled.</summary>
 		ExtensionDisabledErr = -17697,
+		/// <summary>The video layer identifiers for the MV-HEVC (multiview HEVC) video encoder don't match.</summary>
 		VideoEncoderMVHEVCVideoLayerIDsMismatchErr = -17698,
+		/// <summary>The tagged buffer group couldn't be output.</summary>
 		CouldNotOutputTaggedBufferGroupErr = -17699,
+		/// <summary>A suitable video decoder or encoder extension couldn't be found.</summary>
 		CouldNotFindExtensionErr = -19510,
+		/// <summary>A video decoder or encoder extension conflicts with another extension.</summary>
 		ExtensionConflictErr = -19511,
+		/// <summary>The video encoder requires the auto white balance to be locked, but it isn't.</summary>
 		VideoEncoderAutoWhiteBalanceNotLockedErr = -19512,
 	}
 
 	// uint32_t -> VTErrors.h
-	/// <summary>Flags to control encoder in a decompression session</summary>
+	/// <summary>Flags to control the decoder in a decompression session.</summary>
 	[Flags]
 	public enum VTDecodeFrameFlags : uint {
+		/// <summary>No flags.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Allow the video decoder to decode frames asynchronously.</summary>
 		EnableAsynchronousDecompression = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A hint that no image buffer should be emitted for this frame.</summary>
 		DoNotOutputFrame = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A hint that the video decoder can use a low-power mode that can't decode faster than real time.</summary>
 		OneTimeRealTimePlayback = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Allow the video decoder to delay frames indefinitely, until delayed frames are flushed or the session is invalidated. If this flag isn't set, the video decoder must emit every frame once it's decoded.</summary>
 		EnableTemporalProcessing = 1 << 3,
 	}
 
@@ -117,14 +131,17 @@ namespace VideoToolbox {
 	/// <summary>Flags for status reporting in decoding sessions.</summary>
 	[Flags]
 	public enum VTDecodeInfoFlags : uint {
+		/// <summary>No flags.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The frame was decoded asynchronously.</summary>
 		Asynchronous = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The frame was dropped.</summary>
 		FrameDropped = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The image buffer can safely be modified.</summary>
 		ImageBufferModifiable = 1 << 2,
+		/// <summary>A leading frame after a sync frame was dropped because it couldn't be decoded, for example after a seek. When this flag is set, <see cref="FrameDropped" /> is set too.</summary>
 		SkippedLeadingFrameDropped = 1 << 3,
+		/// <summary>The frame was decoded successfully, but the decoded content wasn't provided to the output callback. The image buffer may be null or contain only black pixels.</summary>
 		[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 		FrameInterrupted = 1 << 4,
 	}
@@ -133,9 +150,9 @@ namespace VideoToolbox {
 	/// <summary>Encoding status flags.</summary>
 	[Flags]
 	public enum VTEncodeInfoFlags : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The frame was encoded asynchronously.</summary>
 		Asynchronous = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The frame was dropped.</summary>
 		FrameDropped = 1 << 1,
 	}
 
@@ -248,10 +265,10 @@ namespace VideoToolbox {
 		H263Profile0Level45,
 		/// <summary>The H.263 compression format, profile 3, level 4.5.</summary>
 		H263Profile3Level45,
-		/// <summary>To be added.</summary>
+		/// <summary>The HEVC compression format, main profile. Determine the level automatically.</summary>
 		[MacCatalyst (13, 1)]
 		HevcMainAutoLevel,
-		/// <summary>To be added.</summary>
+		/// <summary>The HEVC compression format, main 10 profile. Determine the level automatically.</summary>
 		[MacCatalyst (13, 1)]
 		HevcMain10AutoLevel,
 	}
@@ -259,143 +276,143 @@ namespace VideoToolbox {
 	// Strongly Typed VTH264EntropyModeKeys
 	/// <summary>Strongly typed set of options used by <see cref="VideoToolbox.VTCompressionProperties.H264EntropyMode" />.</summary>
 	public enum VTH264EntropyMode {
-		/// <summary>To be added.</summary>
+		/// <summary>The entropy mode isn't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>Context-adaptive variable-length coding (CAVLC).</summary>
 		Cavlc,
-		/// <summary>To be added.</summary>
+		/// <summary>Context-adaptive binary arithmetic coding (CABAC).</summary>
 		Cabac,
 	}
 
 	// Strongly Typed kVTCompressionPropertyKey_FieldCount
 	/// <summary>Frame encoding options.</summary>
 	public enum VTFieldCount {
-		/// <summary>To be added.</summary>
+		/// <summary>Progressive frames, with a single field per frame.</summary>
 		Progressive = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Interlaced frames, with two fields per frame.</summary>
 		Interlaced = 2,
 	}
 
 	// Strongly Typed kVTCompressionPropertyKey_FieldDetail
 	/// <summary>Field ordering options.</summary>
 	public enum VTFieldDetail {
-		/// <summary>To be added.</summary>
+		/// <summary>The field ordering isn't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>The fields are stored separately, and the top field is displayed first.</summary>
 		TemporalTopFirst,
-		/// <summary>To be added.</summary>
+		/// <summary>The fields are stored separately, and the bottom field is displayed first.</summary>
 		TemporalBottomFirst,
-		/// <summary>To be added.</summary>
+		/// <summary>The fields are interleaved, and the field that contains the first line is displayed first.</summary>
 		SpatialFirstLineEarly,
-		/// <summary>To be added.</summary>
+		/// <summary>The fields are interleaved, and the field that contains the first line is displayed last.</summary>
 		SpatialFirstLineLate,
 	}
 
 	// Strongly Typed kVTCompressionPropertyKey_ColorPrimaries
 	/// <summary>Represents color primaries in compressed sample buffers</summary>
 	public enum VTColorPrimaries {
-		/// <summary>To be added.</summary>
+		/// <summary>The color primaries aren't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.709-2 color primaries.</summary>
 		ItuR7092,
-		/// <summary>To be added.</summary>
+		/// <summary>The EBU Tech. 3213 color primaries.</summary>
 		Ebu3213,
-		/// <summary>To be added.</summary>
+		/// <summary>The SMPTE C color primaries.</summary>
 		SmpteC,
-		/// <summary>To be added.</summary>
+		/// <summary>The P22 phosphor color primaries.</summary>
 		P22,
 	}
 
 	// Strongly Typed kVTCompressionPropertyKey_TransferFunction
 	/// <summary>Strongly typed set of options used by <see cref="VideoToolbox.VTCompressionProperties.TransferFunction" />.</summary>
 	public enum VTTransferFunction {
-		/// <summary>To be added.</summary>
+		/// <summary>The transfer function isn't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.709-2 transfer function.</summary>
 		ItuR7092,
-		/// <summary>To be added.</summary>
+		/// <summary>The SMPTE 240M-1995 transfer function.</summary>
 		Smpte240M1955,
-		/// <summary>To be added.</summary>
+		/// <summary>A transfer function described by a gamma value.</summary>
 		UseGamma,
 	}
 
 	// Strongly Typed kVTCompressionPropertyKey_YCbCrMatrix
 	/// <summary>Colorimetry for compressed content.</summary>
 	public enum VTYCbCrMatrix {
-		/// <summary>To be added.</summary>
+		/// <summary>The YCbCr matrix isn't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.709-2 YCbCr matrix.</summary>
 		ItuR7092,
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.601-4 YCbCr matrix.</summary>
 		ItuR6014,
-		/// <summary>To be added.</summary>
+		/// <summary>The SMPTE 240M-1995 YCbCr matrix.</summary>
 		Smpte240M1955,
 	}
 
 	// Strongly Typed kVTDecompressionPropertyKey_FieldMode
 	/// <summary>Decoder field mode options.</summary>
 	public enum VTFieldMode {
-		/// <summary>To be added.</summary>
+		/// <summary>The field mode isn't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>Output both fields.</summary>
 		BothFields,
-		/// <summary>To be added.</summary>
+		/// <summary>Output only the top field.</summary>
 		TopFieldOnly,
-		/// <summary>To be added.</summary>
+		/// <summary>Output only the bottom field.</summary>
 		BottomFieldOnly,
-		/// <summary>To be added.</summary>
+		/// <summary>Output a single field, either the top or the bottom one, whichever is most appropriate.</summary>
 		SingleField,
-		/// <summary>To be added.</summary>
+		/// <summary>Deinterlace the fields, using the mode specified by <see cref="VTDeinterlaceMode" />.</summary>
 		DeinterlaceFields,
 	}
 
 	// Strongly Typed kVTDecompressionPropertyKey_DeinterlaceMode
 	/// <summary>Deinterlacing techniques.</summary>
 	public enum VTDeinterlaceMode {
-		/// <summary>To be added.</summary>
+		/// <summary>The deinterlace mode isn't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>Apply a vertical filter to each interlaced frame. This is the default mode.</summary>
 		VerticalFilter,
-		/// <summary>To be added.</summary>
+		/// <summary>Apply a filter that uses multiple frames, which gives better results at the cost of a pipeline delay. This mode requires <see cref="VTDecodeFrameFlags.EnableTemporalProcessing" />; otherwise a non-temporal mode is used.</summary>
 		Temporal,
 	}
 
 	// Strongly Typed kVTDecompressionPropertyKey_OnlyTheseFrames
 	/// <summary>Strongly typed set of options used by <see cref="VideoToolbox.VTDecompressionProperties.OnlyTheseFrames" />.</summary>
 	public enum VTOnlyTheseFrames {
-		/// <summary>To be added.</summary>
+		/// <summary>The frame filter isn't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>Deliver all frames.</summary>
 		AllFrames,
-		/// <summary>To be added.</summary>
+		/// <summary>Deliver only frames that can't be dropped.</summary>
 		NonDroppableFrames,
-		/// <summary>To be added.</summary>
+		/// <summary>Deliver only I-frames.</summary>
 		IFrames,
-		/// <summary>To be added.</summary>
+		/// <summary>Deliver only key frames.</summary>
 		KeyFrames,
 	}
 
 	// Strongly Typed kVTPropertyTypeKey
 	/// <summary>Strongly typed set of options.</summary>
 	public enum VTPropertyType {
-		/// <summary>To be added.</summary>
+		/// <summary>The property type isn't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>The property value is one of a list of strings.</summary>
 		Enumeration,
-		/// <summary>To be added.</summary>
+		/// <summary>The property value is a Boolean.</summary>
 		Boolean,
-		/// <summary>To be added.</summary>
+		/// <summary>The property value is a number.</summary>
 		Number,
 	}
 
 	// Strongly Typed kVTPropertyReadWriteStatusKey
 	/// <summary>Strongly typed set of options used by <see cref="VideoToolbox.VTPropertyOptions.ReadWriteStatus" />.</summary>
 	public enum VTReadWriteStatus {
-		/// <summary>To be added.</summary>
+		/// <summary>The read-write status isn't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>The property is read-only.</summary>
 		ReadOnly,
-		/// <summary>To be added.</summary>
+		/// <summary>The property can be read and written.</summary>
 		ReadWrite,
 	}
 
@@ -413,26 +430,26 @@ namespace VideoToolbox {
 	/// <summary>Image scaling options.</summary>
 	[MacCatalyst (13, 1)]
 	public enum VTScalingMode {
-		/// <summary>To be added.</summary>
+		/// <summary>The scaling mode isn't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>Stretch the full source image to the full destination image.</summary>
 		Normal,
-		/// <summary>To be added.</summary>
+		/// <summary>Scale the clean aperture of the source image to the clean aperture of the destination image.</summary>
 		CropSourceToCleanAperture,
-		/// <summary>To be added.</summary>
+		/// <summary>Scale the clean aperture of the source image to fit inside the clean aperture of the destination image, preserving the aspect ratio. The rest of the destination image is filled with black.</summary>
 		Letterbox,
-		/// <summary>To be added.</summary>
+		/// <summary>Scale the clean aperture of the source image to completely fill the clean aperture of the destination image, preserving the aspect ratio and cropping anything that doesn't fit.</summary>
 		Trim,
 	}
 
 	/// <summary>Chroma downsampling techniques.</summary>
 	[MacCatalyst (13, 1)]
 	public enum VTDownsamplingMode {
-		/// <summary>To be added.</summary>
+		/// <summary>The downsampling mode isn't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>Drop the extra samples. This is the default mode.</summary>
 		Decimate,
-		/// <summary>To be added.</summary>
+		/// <summary>Average the samples.</summary>
 		Average,
 	}
 

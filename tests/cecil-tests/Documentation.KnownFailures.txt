@@ -992,9 +992,6 @@ F:VideoSubscriberAccount.VSErrorCode.Rejected
 F:VideoSubscriberAccount.VSErrorCode.Unsupported
 F:VideoSubscriberAccount.VSUserAccountQueryOption.AllDevices
 F:VideoSubscriberAccount.VSUserAccountQueryOption.None
-F:VideoToolbox.VTDecodeInfoFlags.FrameInterrupted
-F:VideoToolbox.VTDecodeInfoFlags.None
-F:VideoToolbox.VTDecodeInfoFlags.SkippedLeadingFrameDropped
 F:Vision.VNBarcodeSymbology.Codabar
 F:Vision.VNBarcodeSymbology.GS1DataBar
 F:Vision.VNBarcodeSymbology.GS1DataBarExpanded

@@ -131,14 +131,17 @@ namespace VideoToolbox {
 	/// <summary>Flags for status reporting in decoding sessions.</summary>
 	[Flags]
 	public enum VTDecodeInfoFlags : uint {
+		/// <summary>No flags.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The frame was decoded asynchronously.</summary>
 		Asynchronous = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The frame was dropped.</summary>
 		FrameDropped = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The image buffer can safely be modified.</summary>
 		ImageBufferModifiable = 1 << 2,
+		/// <summary>A leading frame after a sync frame was dropped because it couldn't be decoded, for example after a seek. When this flag is set, <see cref="FrameDropped" /> is set too.</summary>
 		SkippedLeadingFrameDropped = 1 << 3,
+		/// <summary>The frame was decoded successfully, but the decoded content wasn't provided to the output callback. The image buffer may be null or contain only black pixels.</summary>
 		[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 		FrameInterrupted = 1 << 4,
 	}

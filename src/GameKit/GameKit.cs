@@ -297,10 +297,6 @@ namespace GameKit {
 	// NSInteger -> GKMatch.h
 	/// <summary>An enumeration that allows data transmission to trade off speed for reliability.</summary>
 	/// <remarks>To be added.</remarks>
-	[Deprecated (PlatformName.iOS, 7, 0)]
-	[Deprecated (PlatformName.TvOS, 9, 0)]
-	[Deprecated (PlatformName.MacOSX, 10, 10)]
-	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 	[Native]
 	public enum GKMatchSendDataMode : long {
 		/// <summary>Slower, but rebroadcast until received. Reliable data is guaranteed to arrive in order of transmission.</summary>

@@ -746,11 +746,11 @@ for `Release` builds), unless `$(EnableDiagnostics)` is enabled.
 
 Controls which assemblies are compiled with ReadyToRun when using CoreCLR.
 
-* `true`: Enables filtering. Currently, only `System.Private.CoreLib.dll`
-  is a ReadyToRun composite root. This current default keeps builds faster and
-  apps smaller, but more code may run interpreted. To compile all framework
-  and NuGet package assemblies while keeping user assemblies debuggable, leave
-  filtering enabled and set
+* `true`: Enables filtering. User assemblies aren't compiled with ReadyToRun,
+  so you can debug them. Currently, only `System.Private.CoreLib.dll` is a
+  ReadyToRun composite root. This keeps builds faster and apps smaller, but
+  more code may run interpreted. To also compile all framework and NuGet
+  package assemblies, leave filtering enabled and set
   [MauiReadyToRunNonUserAssemblies](#mauireadytorunnonuserassemblies) to `true`.
 * `false`: Disables filtering so all assemblies are compiled with ReadyToRun.
 

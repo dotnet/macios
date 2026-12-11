@@ -33,7 +33,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			properties.AddProperty ("MauiReadyToRunNonUserAssemblies", readyToRunNonUserAssemblies);
 			properties.AddProperty ("FilterReadyToRunAssemblies", filterAssemblies);
 			root.AddUsingTask ("Xamarin.MacDev.Tasks.GetCachedFileHash", typeof (GetCachedFileHash).Assembly.Location, "");
-			foreach (var task in new [] { "Hash", "ReadLinesFromFile", "WriteLinesToFile" })
+			foreach (var task in new [] { "Hash", "ReadLinesFromFile", "WriteLinesToFile", "Delete", "Touch" })
 				root.AddUsingTask (task, "", "Microsoft.Build.Tasks.Core");
 			foreach (var name in new [] { "System.Private.CoreLib", "System.Collections", "Package", "App" }) {
 				var path = Path.Combine (tmp, name + ".dll");
@@ -42,6 +42,35 @@ namespace Xamarin.MacDev.Tasks.Tests {
 				if (name != "App")
 					item.AddMetadata ("NuGetPackageId", name);
 			}
+			properties.AddProperty ("CompilerArguments", "initial");
+			// Placeholders for the .NET SDK's targets, which are imported before ours: the compiler arguments cache file is an input to the compilation.
+			var argumentsCachePath = "$(IntermediateOutputPath)$(MSBuildProjectName).ReadyToRunCompilerArguments.cache";
+			var argumentsTarget = root.AddTarget ("_CreateReadyToRunCompilerArgumentsCacheFile");
+			argumentsTarget.BeforeTargets = "_CreateR2RImages";
+			argumentsTarget.AddPropertyGroup ().AddProperty ("_ReadyToRunCompilerArgumentsHash", "$(CompilerArguments)");
+			var writeArguments = argumentsTarget.AddTask ("WriteLinesToFile");
+			writeArguments.SetParameter ("File", argumentsCachePath);
+			writeArguments.SetParameter ("Lines", "$(_ReadyToRunCompilerArgumentsHash)");
+			writeArguments.SetParameter ("Overwrite", "true");
+			writeArguments.SetParameter ("WriteOnlyWhenDifferent", "true");
+			var pgoPath = Path.Combine (tmp, "profile.mibc");
+			File.WriteAllText (pgoPath, "profile");
+			root.AddItem ("PublishReadyToRunPgoFiles", pgoPath);
+			var compileItem = root.AddItem ("_ReadyToRunCompileList", "App.dll");
+			compileItem.AddMetadata ("OutputR2RImage", Path.Combine (tmp, "compiled.r2r"));
+			compileItem.AddMetadata ("AdditionalOutputs", Path.Combine (tmp, "component.dll"));
+			var compileTarget = root.AddTarget ("_CreateR2RImages");
+			compileTarget.Inputs = "@(_ReadyToRunCompilerInputs);" + argumentsCachePath + ";" + Path.Combine (tmp, "App.dll");
+			compileTarget.Outputs = "$(IntermediateOutputPath)compiled.r2r;$(IntermediateOutputPath)component.dll";
+			var compile = compileTarget.AddTask ("WriteLinesToFile");
+			compile.SetParameter ("File", "$(IntermediateOutputPath)compiled.r2r");
+			compile.SetParameter ("Lines", "$(CompilerArguments)");
+			compile.SetParameter ("Overwrite", "true");
+			var compileComponent = compileTarget.AddTask ("WriteLinesToFile");
+			compileComponent.SetParameter ("File", "$(IntermediateOutputPath)component.dll");
+			compileComponent.SetParameter ("Lines", "$(CompilerArguments)");
+			compileComponent.SetParameter ("Overwrite", "true");
+			compileTarget.AddItemGroup ().AddItem ("_ReadyToRunCompilationFailures", "failed").Condition = "'$(FailCompilation)' == 'true'";
 			root.AddImport (Path.Combine (Configuration.RootPath, "dotnet", "targets", "Microsoft.Sdk.R2R.targets"));
 			var project = new Project (root, null, null, Engine.ProjectCollection);
 			var instance = project.CreateProjectInstance ();
@@ -62,25 +91,109 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			if (expectedRootCount != 3)
 				return;
 
-			var hashPath = Path.Combine (tmp, "r2r-input.hash");
+			var hashPath = Path.Combine (tmp, "r2r-compiled-input.hash");
+			Assert.That (hashPath, Does.Not.Exist, "Selection does not save the hash");
+			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Initial compilation");
 			var fullHash = File.ReadAllText (hashPath);
 			project.SetProperty ("MauiReadyToRunNonUserAssemblies", "false");
 			instance = project.CreateProjectInstance ();
 			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "Changed composite roots");
-			Assert.That (File.ReadAllText (hashPath), Is.Not.EqualTo (fullHash), "Composite roots invalidate the input hash");
+			Assert.That (hashPath, Does.Not.Exist, "Composite roots invalidate the saved hash");
 			Assert.That (instance.GetPropertyValue ("_R2RInputHashChanged"), Is.EqualTo ("true"), "ReadyToRun recompilation required");
 			Assert.That (instance.GetItems ("_ReadyToRunCompilerInputs").Select (v => v.EvaluatedInclude), Does.Contain (hashPath), "Changed hash is a compiler input");
 
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "Retry after interrupted build");
+			Assert.That (instance.GetPropertyValue ("_R2RInputHashChanged"), Is.EqualTo ("true"), "Interrupted build still requires recompilation");
+			var outputPath = Path.Combine (tmp, "compiled.r2r");
+			var componentPath = Path.Combine (tmp, "component.dll");
+			File.WriteAllText (outputPath, "stale");
+			File.SetLastWriteTimeUtc (outputPath, System.DateTime.UtcNow.AddMinutes (1));
+			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Retried compilation");
+			Assert.That (File.ReadAllText (outputPath).Trim (), Is.EqualTo ("initial"), "Missing hash forces compilation of existing outputs");
+			Assert.That (File.ReadAllText (hashPath), Is.Not.EqualTo (fullHash), "Successful compilation saves the changed hash");
+
 			project.SetProperty ("MauiReadyToRunNonUserAssemblies", "true");
+			project.SetProperty ("FailCompilation", "true");
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Reported compilation failure");
+			Assert.That (hashPath, Does.Not.Exist, "Failed compilation does not save the hash");
+
+			project.SetProperty ("FailCompilation", "false");
 			instance = project.CreateProjectInstance ();
 			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "Restored composite roots");
-			Assert.That (File.ReadAllText (hashPath), Is.EqualTo (fullHash), "Restored non-user composite roots");
 			Assert.That (instance.GetPropertyValue ("_R2RInputHashChanged"), Is.EqualTo ("true"), "Enabling the option requires recompilation");
+			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Restored compilation");
+			Assert.That (File.ReadAllText (hashPath), Is.EqualTo (fullHash), "Restored non-user composite roots");
 
 			File.WriteAllText (Path.Combine (tmp, "App.dll"), "Changed user code");
 			instance = project.CreateProjectInstance ();
 			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "Changed user assembly");
 			Assert.That (instance.GetPropertyValue ("_R2RInputHashChanged"), Is.EqualTo ("false"), "User-only changes skip recompilation");
+			File.WriteAllText (outputPath, "existing");
+			File.SetLastWriteTimeUtc (outputPath, System.DateTime.UtcNow.AddMinutes (-1));
+			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Build after user-only change");
+			Assert.That (File.ReadAllText (outputPath), Is.EqualTo ("existing"), "User-only changes don't compile");
+			Assert.That (hashPath, Does.Exist, "User-only changes keep the saved hash");
+
+			File.WriteAllText (pgoPath, "changed profile");
+			File.SetLastWriteTimeUtc (pgoPath, System.DateTime.UtcNow.AddMinutes (1));
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "Changed PGO profile");
+			Assert.That (instance.GetPropertyValue ("_R2RInputHashChanged"), Is.EqualTo ("true"), "PGO profile changes require recompilation");
+			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Build after PGO profile change");
+
+			project.SetProperty ("PublishReadyToRunUseRuntimePackOptimizationData", "false");
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "Changed runtime pack optimization data");
+			Assert.That (instance.GetPropertyValue ("_R2RInputHashChanged"), Is.EqualTo ("true"), "Runtime pack optimization data changes require recompilation");
+			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Build after runtime pack optimization data change");
+
+			var generatedPgoPath = Path.Combine (tmp, "generated.mibc");
+			project.AddItem ("PublishReadyToRunPgoFiles", generatedPgoPath);
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "PGO profile that doesn't exist yet");
+			Assert.That (instance.GetPropertyValue ("_R2RInputHashChanged"), Is.EqualTo ("true"), "Missing PGO profiles require recompilation");
+			File.WriteAllText (generatedPgoPath, "generated profile");
+			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Build after generating the PGO profile");
+
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Build with the generated PGO profile");
+			Assert.That (hashPath, Does.Exist, "Saved hash with the generated PGO profile");
+
+			File.Delete (componentPath);
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateReadyToRunCompilerArgumentsCacheFile" }, new [] { logger }), Is.True, "Interrupted build with a missing output");
+			Assert.That (hashPath, Does.Not.Exist, "A missing output invalidates the saved hash");
+			File.WriteAllText (componentPath, "stale");
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Retry after a missing output");
+			Assert.That (File.ReadAllText (componentPath).Trim (), Is.EqualTo ("initial"), "A partially written output is compiled again");
+
+			project.SetProperty ("CompilerArguments", "changed");
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build ("_CreateReadyToRunCompilerArgumentsCacheFile", new [] { logger }), Is.True, "Interrupted build with changed compiler arguments");
+			// The interrupted build may have written some outputs, so they can be newer than the compiler arguments.
+			File.WriteAllText (outputPath, "stale");
+			File.SetLastWriteTimeUtc (outputPath, System.DateTime.UtcNow.AddMinutes (1));
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Retry after changing compiler arguments");
+			Assert.That (File.ReadAllText (outputPath).Trim (), Is.EqualTo ("changed"), "Changed compiler arguments force compilation");
+
+			project.SetProperty ("CompilerArguments", "interrupted");
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build ("_CreateReadyToRunCompilerArgumentsCacheFile", new [] { logger }), Is.True, "Interrupted build with other compiler arguments");
+			File.WriteAllText (outputPath, "stale");
+			File.SetLastWriteTimeUtc (outputPath, System.DateTime.UtcNow.AddMinutes (1));
+			project.SetProperty ("CompilerArguments", "changed");
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Retry with the previous compiler arguments");
+			Assert.That (File.ReadAllText (outputPath).Trim (), Is.EqualTo ("changed"), "Restored compiler arguments force compilation");
+
+			project.SetProperty ("FilterReadyToRunAssemblies", "false");
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Build without filtering");
+			Assert.That (hashPath, Does.Not.Exist, "A build without filtering deletes the saved hash");
 		}
 	}
 }

@@ -295,7 +295,7 @@ public class AttributeManager {
 		return rv;
 	}
 
-	IEnumerable<System.Attribute> ConvertOldAttributes (CustomAttributeData attribute)
+	IEnumerable<System.Attribute>? ConvertOldAttributes (CustomAttributeData attribute, ICustomAttributeProvider? provider)
 	{
 		switch (attribute.GetAttributeType ().Namespace) {
 		case null: // Root namespace such as PlatformAvailabilityShadow.cs
@@ -304,7 +304,7 @@ public class AttributeManager {
 		case "System.Runtime.Versioning":
 			break;
 		default:
-			return Enumerable.Empty<System.Attribute> ();
+			return null;
 		}
 
 		switch (attribute.GetAttributeType ().Name) {
@@ -350,8 +350,12 @@ public class AttributeManager {
 		case "UnsupportedOSPlatformAttribute":
 			var uarg = attribute.ConstructorArguments [0].Value as string ?? "";
 			(var up, var uv) = ParseOSPlatformAttribute (uarg);
+			// A matching SupportedOSPlatform starts a support range, not a contradiction.
+			var hasSupportedPlatform = GetAttributes (provider)?.Any (candidate =>
+				candidate.GetAttributeType ().FullName == "System.Runtime.Versioning.SupportedOSPlatformAttribute" &&
+				ParseOSPlatformAttribute (candidate.ConstructorArguments [0].Value as string).Item1 == up) == true;
 			// might have been available for a while...
-			if (uv is null)
+			if (uv is null && !hasSupportedPlatform)
 				return AttributeFactory.CreateNewAttribute<UnavailableAttribute> (this, up).Yield ();
 			else
 				return Enumerable.Empty<System.Attribute> ();
@@ -364,7 +368,7 @@ public class AttributeManager {
 			else
 				return AttributeFactory.CreateNewAttribute<ObsoletedAttribute> (this, op, ov.Major, ov.Minor).Yield ();
 		default:
-			return Enumerable.Empty<System.Attribute> ();
+			return null;
 		}
 	}
 
@@ -411,8 +415,8 @@ public class AttributeManager {
 
 	IEnumerable<T> CreateAttributeInstance<T> (CustomAttributeData attribute, ICustomAttributeProvider? provider) where T : System.Attribute
 	{
-		var convertedAttributes = ConvertOldAttributes (attribute);
-		if (convertedAttributes.Any ())
+		var convertedAttributes = ConvertOldAttributes (attribute, provider);
+		if (convertedAttributes is not null)
 			return convertedAttributes.OfType<T> ();
 
 		var expectedType = ConvertTypeToMeta (typeof (T));
@@ -532,6 +536,12 @@ public class AttributeManager {
 			return (T []) cached;
 
 		var result = FilterAttributes<T> (GetAttributes (provider), provider);
+		if (result is AvailabilityBaseAttribute [] availability) {
+			foreach (var introduced in availability.OfType<IntroducedAttribute> ()) {
+				if (availability.Any (attribute => attribute.AvailabilityKind == AvailabilityKind.Unavailable && attribute.Platform == introduced.Platform))
+					throw ErrorHelper.CreateError (1130, Generator.FormatProvider (provider), introduced.Platform);
+			}
+		}
 		attributeCache [key] = result;
 		return result;
 	}

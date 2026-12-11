@@ -108,12 +108,15 @@ namespace MonoTouchFixtures.CoreServices {
 					}
 				};
 				stream.SetDispatchQueue (queue);
+				var started = stream.Start ();
 				try {
-					Assert.That (stream.Start (), Is.True);
+					Assert.That (started, Is.True);
 					File.AppendAllText (path, "changed");
 					Assert.That (documentId.Task.Wait (TimeSpan.FromSeconds (10)), Is.True, "No modification event received.");
 					Assert.That (documentId.Task.Result, Is.EqualTo (expectedId));
 				} finally {
+					if (started)
+						stream.Stop ();
 					stream.Invalidate ();
 				}
 			} finally {

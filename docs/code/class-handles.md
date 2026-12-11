@@ -74,6 +74,12 @@ So we do the following:
    from either path, generates the corresponding native Objective-C code, and
    adds it to the list of files to compile and link into the final executable.
 
+For NativeAOT builds with strict inlining, the native Swift bridge classes in the
+platform assembly are kept only when their class lookups survive ILC. The managed
+input assemblies are not trimmed by ILC, so their bridge types alone do not prove
+that a bridge is used. Compatibility mode, disabled inlining, and untrimmed
+assemblies retain conservative roots for runtime class lookups.
+
 If native linking fails with an undefined Objective-C class referenced from
 `inlined-class-gethandle.o`, `LinkNativeCode` reports an additional error naming
 the class and linking to the `InlineClassGetHandle` configuration documentation.

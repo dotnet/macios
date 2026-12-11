@@ -194,6 +194,54 @@ namespace Xamarin.Tests {
 			AssertTargetNotExecuted (allTargets, "_ForceLinkNativeExecutable", "Unchanged entitlements after update");
 		}
 
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
+		public void NativeLibraryManifestTriggersNativeLink (ApplePlatform platform, string runtimeIdentifiers)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var projectPath = GenerateProject (platform, nameof (NativeLibraryManifestTriggersNativeLink), runtimeIdentifiers, out _);
+			var projectDirectory = Path.GetDirectoryName (projectPath) ?? throw new InvalidOperationException ("Missing project directory.");
+			var library = Path.Combine (projectDirectory, "libtest.a");
+			var manifest = Path.ChangeExtension (library, ".manifest");
+			var source = Path.Combine (projectDirectory, "library.c");
+			var objectFile = Path.Combine (projectDirectory, "library.o");
+			File.WriteAllText (source, "void manifest_test (void) {}");
+			AssertExecute ("xcrun", "clang", "-arch", "arm64", "-c", source, "-o", objectFile);
+			AssertExecute ("xcrun", "ar", "-rcs", library, objectFile);
+			var libraryTimestamp = File.GetLastWriteTimeUtc (library);
+			File.WriteAllText (Path.Combine (projectDirectory, "Main.cs"), "class MainClass { static int Main () => 0; }");
+			var contents = File.ReadAllText (projectPath).Replace ("</Project>", """
+				<ItemGroup>
+					<None Update="libtest.a;libtest.manifest" CopyToPublishDirectory="PreserveNewest" />
+				</ItemGroup>
+				</Project>
+				""");
+			File.WriteAllText (projectPath, contents);
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+
+			File.WriteAllText (manifest, "<BindingAssembly><NativeReference Name=\"libtest.a\"><LinkerFlags>-lz</LinkerFlags></NativeReference></BindingAssembly>");
+			var rv = DotNet.AssertBuild (projectPath, properties);
+			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_LinkNativeExecutable", "Initial manifest");
+
+			rv = DotNet.AssertBuild (projectPath, properties);
+			var targets = BinLog.GetAllTargets (rv.BinLogPath);
+			AssertTargetNotExecuted (targets, "_ForceLinkNativeExecutable", "Unchanged manifest");
+			AssertTargetNotExecuted (targets, "_LinkNativeExecutable", "Unchanged manifest");
+
+			File.WriteAllText (manifest, "<BindingAssembly><NativeReference Name=\"libtest.a\"><LinkerFlags>-liconv</LinkerFlags></NativeReference></BindingAssembly>");
+			rv = DotNet.AssertBuild (projectPath, properties);
+			targets = BinLog.GetAllTargets (rv.BinLogPath);
+			AssertTargetExecuted (targets, "_ForceLinkNativeExecutable", "Updated manifest");
+			AssertTargetExecuted (targets, "_LinkNativeExecutable", "Updated manifest");
+			Assert.That (File.GetLastWriteTimeUtc (library), Is.EqualTo (libraryTimestamp), "Native library was not changed");
+
+			rv = DotNet.AssertBuild (projectPath, properties);
+			targets = BinLog.GetAllTargets (rv.BinLogPath);
+			AssertTargetNotExecuted (targets, "_ForceLinkNativeExecutable", "Unchanged manifest after update");
+			AssertTargetNotExecuted (targets, "_LinkNativeExecutable", "Unchanged manifest after update");
+		}
+
 		static void WriteEntitlements (string path, string domain)
 		{
 			File.WriteAllText (path, $"""

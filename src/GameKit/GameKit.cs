@@ -396,30 +396,29 @@ namespace GameKit {
 
 	// NSInteger -> GKTurnBasedMatch.h
 	/// <summary>An enumeration whose values specify valid outcomes of turn-based matches.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum GKTurnBasedMatchOutcome : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The participant isn't done with the match yet.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant quit.</summary>
 		Quit,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant won.</summary>
 		Won,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant lost.</summary>
 		Lost,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant tied.</summary>
 		Tied,
-		/// <summary>To be added.</summary>
+		/// <summary>The match ended because the time ran out.</summary>
 		TimeExpired,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant finished first.</summary>
 		First,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant finished second.</summary>
 		Second,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant finished third.</summary>
 		Third,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant finished fourth.</summary>
 		Fourth,
-		/// <summary>To be added.</summary>
+		/// <summary>A mask for the range of values the app can use for custom outcomes.</summary>
 		CustomRange = 0xff0000,
 	}
 

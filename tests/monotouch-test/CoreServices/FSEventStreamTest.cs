@@ -330,6 +330,7 @@ namespace MonoTouchFixtures.CoreServices {
 
 					if (_createFlags.HasFlag (UseExtendedData))
 						Assert.That (evnt.FileId, Is.GreaterThan (0));
+					Assert.That (evnt.DocId, Is.EqualTo (0), "DocId without WithDocId");
 
 					if (evnt.Flags.HasFlag (ItemCreated)) {
 						if (evnt.Flags.HasFlag (ItemIsFile)) {

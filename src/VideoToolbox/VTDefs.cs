@@ -430,15 +430,15 @@ namespace VideoToolbox {
 	/// <summary>Image scaling options.</summary>
 	[MacCatalyst (13, 1)]
 	public enum VTScalingMode {
-		/// <summary>To be added.</summary>
+		/// <summary>The scaling mode isn't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>Stretch the full source image to the full destination image.</summary>
 		Normal,
-		/// <summary>To be added.</summary>
+		/// <summary>Scale the clean aperture of the source image to the clean aperture of the destination image.</summary>
 		CropSourceToCleanAperture,
-		/// <summary>To be added.</summary>
+		/// <summary>Scale the clean aperture of the source image to fit inside the clean aperture of the destination image, preserving the aspect ratio. The rest of the destination image is filled with black.</summary>
 		Letterbox,
-		/// <summary>To be added.</summary>
+		/// <summary>Scale the clean aperture of the source image to completely fill the clean aperture of the destination image, preserving the aspect ratio.</summary>
 		Trim,
 	}
 

@@ -1887,4 +1887,10 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
 {1} - The destination file path.
 {2} - The error message.</comment>
     </data>
+    <data name="W7239" xml:space="preserve">
+        <value>The '{0}' value '{1}' in Info.plist refers to a directory that does not exist.</value>
+        <comment>Shown when an app icon or launch image directory specified in Info.plist does not exist.
+{0} - The Info.plist key (XSAppIconAssets or XSLaunchImageAssets): don't translate.
+{1} - The path to the missing directory.</comment>
+    </data>
 </root>

@@ -4,11 +4,15 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
 
 using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
 
 using NUnit.Framework;
+
+using Xamarin.Tests;
 
 namespace Xamarin.MacDev.Tasks {
 	[TestFixture]
@@ -90,6 +94,54 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (task.FilesHashed, Is.EqualTo (1), "Invalid cached hash");
 			Assert.That (Engine.Logger.WarningsEvents.Count, Is.EqualTo (1), "Cache warning");
 			Assert.That (task.Items [0].GetMetadata ("FileHash"), Is.EqualTo (expectedHash), "Recomputed hash");
+		}
+
+		[Test]
+		public void MultithreadedBuildResolvesRelativePathsAgainstEachProject ()
+		{
+			// Build two projects with the same relative paths in parallel, with -mt, from a different directory.
+			// The task runs in-process, so relative paths must be resolved against each project's directory.
+			var root = Cache.CreateTemporaryDirectory ();
+			var taskAssembly = typeof (GetCachedFileHash).Assembly.Location;
+			var projects = new [] { "A", "B" };
+			foreach (var name in projects) {
+				var directory = Path.Combine (root, name);
+				Directory.CreateDirectory (Path.Combine (directory, "in"));
+				File.WriteAllText (Path.Combine (directory, "in", "input.dll"), name);
+				File.WriteAllText (Path.Combine (directory, "project.proj"), $$"""
+					<Project>
+						<UsingTask TaskName="Xamarin.MacDev.Tasks.GetCachedFileHash" AssemblyFile="{{taskAssembly}}" />
+						<Target Name="Build">
+							<GetCachedFileHash CacheFile="obj/hashes.json" Files="in/input.dll">
+								<Output TaskParameter="Items" ItemName="HashedFile" />
+							</GetCachedFileHash>
+							<WriteLinesToFile File="obj/result.txt" Lines="@(HashedFile->'%(Identity)=%(FileHash)')" Overwrite="true" />
+						</Target>
+					</Project>
+					""");
+			}
+			var allProjects = Path.Combine (root, "all.proj");
+			File.WriteAllText (allProjects, """
+				<Project>
+					<Target Name="Build">
+						<MSBuild Projects="A/project.proj;B/project.proj" BuildInParallel="true" />
+					</Target>
+				</Project>
+				""");
+			var workingDirectory = Path.Combine (root, "elsewhere");
+			Directory.CreateDirectory (workingDirectory);
+
+			var rv = ExecutionHelper.Execute (DotNet.Executable, new [] { "build", allProjects, "-mt", "-nodeReuse:false", "-verbosity:diag" }, out var output, workingDirectory, TimeSpan.FromMinutes (5));
+			Assert.That (rv, Is.EqualTo (0), $"Build failed:\n{output}");
+			Assert.That (output.ToString (), Does.Not.Contain ("Task \"GetCachedFileHash\" ran in TaskHost"), "Task ran in a TaskHost");
+
+			foreach (var name in projects) {
+				var directory = Path.Combine (root, name);
+				var expectedHash = Convert.ToHexString (SHA256.HashData (Encoding.UTF8.GetBytes (name)));
+				Assert.That (File.ReadAllText (Path.Combine (directory, "obj", "result.txt")).Trim (), Is.EqualTo ($"in/input.dll={expectedHash}"), $"Result for {name}");
+				Assert.That (File.Exists (Path.Combine (directory, "obj", "hashes.json")), Is.True, $"Cache file for {name}");
+			}
+			Assert.That (Directory.GetFileSystemEntries (workingDirectory), Is.Empty, "Files written to the working directory");
 		}
 
 		GetCachedFileHash Hash (string cache, params string [] paths)

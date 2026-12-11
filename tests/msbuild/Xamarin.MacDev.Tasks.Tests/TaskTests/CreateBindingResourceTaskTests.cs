@@ -124,7 +124,33 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (rv.ExitCode, Is.EqualTo (0), "ExitCode\n" + rv.Output.MergedOutput);
 		}
 
+		[Test]
+		public void ManagedExtraction ()
+		{
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var zip = Path.Combine (tmpdir, "symbols.zip");
+			using (var archive = ZipFile.Open (zip, ZipArchiveMode.Create)) {
+				foreach (var name in new [] { "Test.dSYM/symbols", "../outside", "../extracted-sibling/outside" }) {
+					using var writer = new StreamWriter (archive.CreateEntry (name).Open ());
+					writer.Write ("vendor debug symbols");
+				}
+			}
+			var output = Path.Combine (tmpdir, "extracted");
+			var previous = Environment.GetEnvironmentVariable ("XAMARIN_USE_SYSTEM_IO_COMPRESSION");
+			try {
+				Environment.SetEnvironmentVariable ("XAMARIN_USE_SYSTEM_IO_COMPRESSION", "1");
+				var task = CreateTask<ResolveNativeReferences> ();
+				Assert.That (CompressionHelper.TryDecompress (task, zip, "", output, new List<string> (), null, out var _), Is.True, "Managed extraction");
+				Assert.That (File.ReadAllText (Path.Combine (output, "Test.dSYM", "symbols")), Is.EqualTo ("vendor debug symbols"), "Absolute Unix output");
+				Assert.That (Path.Combine (tmpdir, "outside"), Does.Not.Exist, "Parent traversal rejected");
+				Assert.That (Path.Combine (tmpdir, "extracted-sibling", "outside"), Does.Not.Exist, "Sibling-prefix traversal rejected");
+			} finally {
+				Environment.SetEnvironmentVariable ("XAMARIN_USE_SYSTEM_IO_COMPRESSION", previous);
+			}
+		}
+
 		[TestCase (true, false, false, false, false, false)]
+		[TestCase (true, true, false, false, false, false)]
 		[TestCase (false, false, false, false, false, false)]
 		[TestCase (false, true, false, false, false, false)]
 		[TestCase (false, true, true, false, false, false)]
@@ -138,7 +164,7 @@ namespace Xamarin.MacDev.Tasks {
 			var nativeName = dynamicLibrary ? (sharedObject ? "libTest.so" : "libTest.dylib") : "Test.framework";
 			var symbolName = nativeName + ".dSYM";
 			var framework = Path.Combine (xcframework ? slice : tmpdir, nativeName);
-			var symbols = xcframework ? Path.Combine (slice, "dSYMs", "Test.framework.dSYM") : framework + ".dSYM";
+			var symbols = xcframework ? Path.Combine (slice, "dSYMs", symbolName) : framework + ".dSYM";
 			var dwarfDirectory = Path.Combine (symbols, "Contents", "Resources", "DWARF");
 			Directory.CreateDirectory (dwarfDirectory);
 			File.WriteAllText (Path.Combine (symbols, "Contents", "Info.plist"), "vendor plist");
@@ -185,6 +211,7 @@ namespace Xamarin.MacDev.Tasks {
 			var generated = root.AddItem ("_GenerateDSymItems", nativePath);
 			generated.AddMetadata ("DSymName", dynamicLibrary ? "libTest.dSYM" : symbolName);
 			generated.AddMetadata ("dSYMSourcePath", framework + ".dSYM");
+			generated.AddMetadata ("ItemSourcePath", dynamicLibrary ? Path.Combine (tmpdir, "reidentified") + "/" + bundledLibraryPath : Path.Combine (framework, "Test"));
 			var verify = root.AddTarget ("VerifySymbols");
 			verify.DependsOnTargets = "_CollectBindingResourceDebugSymbols;_CopyXCFrameworkDSyms";
 			var error = verify.AddTask ("Error");
@@ -343,6 +370,16 @@ namespace Xamarin.MacDev.Tasks {
 				Assert.That (File.ReadAllText (extractedSymbols), Is.EqualTo ("vendor debug symbols"), "Extracted symbols");
 			else
 				Assert.That (extractedSymbols, Does.Not.Exist, "Optional symbols");
+			if (hasSymbols && compressPackage == "direct") {
+				var extractedDirectory = Path.GetDirectoryName (extractedSymbols)!;
+				Assert.That (extractedDirectory + ".stamp", Does.Exist, "Extracted symbol stamp");
+				File.Delete (zip);
+				Assert.That (CompressionHelper.TryCompress (resolve, zip, new [] { framework }, false, tmpdir), Is.True, "Replace ZIP without symbols");
+				File.SetLastWriteTimeUtc (zip, DateTime.UtcNow.AddSeconds (2));
+				ExecuteTask (resolve);
+				Assert.That (extractedDirectory, Does.Not.Exist, "Remove stale symbols");
+				Assert.That (extractedDirectory + ".stamp", Does.Not.Exist, "Remove stale symbol stamp");
+			}
 		}
 
 		[Test]

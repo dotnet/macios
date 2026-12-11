@@ -271,8 +271,13 @@ namespace Xamarin.MacDev.Tasks {
 		{
 			using var archive = ZipFile.OpenRead (resources);
 			var prefix = debugSymbols.Replace ('\\', '/').TrimEnd ('/') + "/";
-			if (!archive.Entries.Any (v => v.FullName.Replace ('\\', '/').StartsWith (prefix, StringComparison.Ordinal)))
+			if (!archive.Entries.Any (v => v.FullName.Replace ('\\', '/').StartsWith (prefix, StringComparison.Ordinal))) {
+				var extractedSymbols = Path.Combine (decompressionDirectory, debugSymbols);
+				if (Directory.Exists (extractedSymbols))
+					Directory.Delete (extractedSymbols, true);
+				File.Delete (extractedSymbols.TrimEnd ('\\', '/') + ".stamp");
 				return true;
+			}
 
 			return CompressionHelper.TryDecompress (this, resources, debugSymbols, decompressionDirectory, createdFiles, cancellationToken, out var _);
 		}

@@ -3471,6 +3471,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 				Condition="'%(_PostProcessingItem.ItemSourcePath)' != ''"
 			>
 				<DSymSourceDir>$([System.IO.Path]::GetDirectoryName($([System.IO.Path]::GetDirectoryName('%(_PostProcessingItem.ItemSourcePath)'))))/dSYMs</DSymSourceDir>
+				<DSymSourceDir Condition="'%(_PostProcessingItem.Kind)' == 'Dynamic' And '%(_PostProcessingItem.dSYMSourcePath)' != ''">$([System.IO.Path]::GetDirectoryName('%(_PostProcessingItem.dSYMSourcePath)'))/dSYMs</DSymSourceDir>
 			</_XCFrameworkDSymCandidate>
 			<_AdjacentDSymCandidate Include="@(_PostProcessingItem)" Condition="'%(_PostProcessingItem.dSYMSourcePath)' != ''">
 				<DSymSourceDir>$([System.IO.Path]::GetDirectoryName('%(_PostProcessingItem.dSYMSourcePath)'))</DSymSourceDir>
@@ -3504,6 +3505,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		</GetDirectories>
 
 		<ItemGroup>
+			<_GenerateDSymItems Remove="@(_XCFrameworkDSymToCopy)" MatchOnMetadata="ItemSourcePath" MatchOnMetadataOptions="PathLike" Condition="'%(_XCFrameworkDSymToCopy.Kind)' == 'Dynamic' And '%(_XCFrameworkDSymToCopy.Filename)%(_XCFrameworkDSymToCopy.Extension)' == '$([System.IO.Path]::GetFileName(`%(_XCFrameworkDSymToCopy.dSYMSourcePath)`))'" />
 			<!-- The dSYM directory is named the same as the DSymName metadata used for the copy destination. -->
 			<_XCFrameworkDSymToCopy>
 				<DSymName>%(Filename)%(Extension)</DSymName>

@@ -469,24 +469,23 @@ namespace GameKit {
 
 	// NSInteger -> GKMatchmaker.h
 	/// <summary>An enumeration whose values specify the possible responses of a remote player to a <see cref="GameKit.GKInvite" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Deprecated (PlatformName.iOS, 18, 4, message: "Use 'GKInviteRecipientResponse' instead.")]
 	[Deprecated (PlatformName.MacOSX, 15, 4, message: "Use 'GKInviteRecipientResponse' instead.")]
 	[Deprecated (PlatformName.TvOS, 18, 4, message: "Use 'GKInviteRecipientResponse' instead.")]
 	[Deprecated (PlatformName.MacCatalyst, 18, 4, message: "Use 'GKInviteRecipientResponse' instead.")]
 	public enum GKInviteeResponse : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The player accepted the invitation.</summary>
 		Accepted = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The player declined the invitation.</summary>
 		Declined = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The invitation failed.</summary>
 		Failed = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The player's version of the game isn't compatible with the host's version.</summary>
 		Incompatible = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The player couldn't be reached.</summary>
 		UnableToConnect = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The player didn't respond to the invitation.</summary>
 		NoAnswer = 5,
 	}
 

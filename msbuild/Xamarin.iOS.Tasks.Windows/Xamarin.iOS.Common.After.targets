@@ -337,35 +337,6 @@ Copyright (C) 2011-2013 Xamarin. All rights reserved.
 		</Copy>
 	</Target>
 
-	<!-- This overrides the NET SDK target, it does the same thing but we add the SessionId property so the copy is also executed remotely -->
-	<Target Name="_CopyResolvedFilesToPublishIfDifferent" DependsOnTargets="_ComputeResolvedFilesToPublishTypes">
-
-		<!--
-		Using SkipUnchangedFiles="true" because we want only differing files.
-		-->
-		<Copy
-			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true'"
-			DestinationFiles="@(_ResolvedFileToPublishIfDifferent->'$(PublishDir)%(RelativePath)')"
-			OverwriteReadOnlyFiles="$(OverwriteReadOnlyFiles)"
-			Retries="$(CopyRetryCount)"
-			RetryDelayMilliseconds="$(CopyRetryDelayMilliseconds)"
-			SkipUnchangedFiles="true"
-			SourceFiles="@(_ResolvedFileToPublishIfDifferent)"
-			UseHardlinksIfPossible="$(CreateHardLinksForPublishFilesIfPossible)"
-			UseSymboliclinksIfPossible="$(CreateSymbolicLinksForPublishFilesIfPossible)">
-
-			<Output TaskParameter="DestinationFiles" ItemName="FileWrites" />
-			<Output TaskParameter="WroteAtLeastOneFile" PropertyName="_WroteAtLeastOneFileToPublishIfDifferent" />
-
-		</Copy>
-
-		<Delete
-			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true' And '$(_WroteAtLeastOneFileToPublishIfDifferent)' == 'true'"
-			Files="$(DeviceSpecificIntermediateOutputPath)codesign\$(_AppBundleName)$(AppBundleExtension)\.stampfile" />
-	</Target>
-
 	<Target Name="_UpdateDebugType" BeforeTargets="CoreCompile">
 		<PropertyGroup>
 			<DebugType Condition="'$(DebugType)' == 'full'">portable</DebugType>

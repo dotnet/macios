@@ -16,7 +16,7 @@ using NUnit.Framework;
 namespace Xamarin.MacDev.Tasks {
 	[TestFixture]
 	public class CollectPostILTrimInformationTaskTests : TestBase {
-		static void WriteAssemblyWithInternalPInvoke (string path, string symbolName, DateTime lastWriteTimeUtc)
+		static void WriteAssemblyWithInternalPInvoke (string path, string symbolName, DateTime lastWriteTimeUtc, int extraPaddingBytes = 0)
 		{
 			using (var assembly = AssemblyDefinition.CreateAssembly (
 				new AssemblyNameDefinition (Path.GetFileNameWithoutExtension (path), new Version (1, 0, 0, 0)),
@@ -34,6 +34,8 @@ namespace Xamarin.MacDev.Tasks {
 				};
 				type.Methods.Add (method);
 				assembly.MainModule.Types.Add (type);
+				if (extraPaddingBytes > 0)
+					assembly.MainModule.Resources.Add (new EmbeddedResource ("padding", ManifestResourceAttributes.Private, new byte [extraPaddingBytes]));
 				assembly.Write (path);
 			}
 			File.SetLastWriteTimeUtc (path, lastWriteTimeUtc);
@@ -53,6 +55,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			// First build with a newer package version
 			WriteAssemblyWithInternalPInvoke (assemblyPath, "xamarin_Dlfcn_V2Symbol_Native", newerTimestamp);
+			var initialLength = new FileInfo (assemblyPath).Length;
 			RunTask (assemblyPath, cacheDir, nativeSymbolsFile, classesFile);
 			Assert.That (File.ReadAllLines (nativeSymbolsFile), Is.EqualTo (new [] { "V2Symbol" }), "First build symbols");
 
@@ -62,12 +65,21 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (File.ReadAllLines (nativeSymbolsFile), Is.EqualTo (new [] { "V2Symbol" }), "Cached build symbols");
 			Assert.That (Engine.Logger.MessageEvents.Select (e => e.Message), Does.Contain ("Using cached internal symbols for Dep"), "Cache hit logged");
 
-			// Downgrade the assembly to an older version with an older timestamp (older than the cache file)
+			// Downgrade the assembly to an older version with the same length and an older timestamp (older than the cache file)
 			Engine.Logger.Clear ();
-			WriteAssemblyWithInternalPInvoke (assemblyPath, "xamarin_Dlfcn_V1SymbolWithDifferentLength_Native", olderTimestamp);
+			WriteAssemblyWithInternalPInvoke (assemblyPath, "xamarin_Dlfcn_V1Symbol_Native", olderTimestamp);
+			Assert.That (new FileInfo (assemblyPath).Length, Is.EqualTo (initialLength), "Same assembly length");
 			RunTask (assemblyPath, cacheDir, nativeSymbolsFile, classesFile);
-			Assert.That (File.ReadAllLines (nativeSymbolsFile), Is.EqualTo (new [] { "V1SymbolWithDifferentLength" }), "Downgraded build symbols");
-			Assert.That (Engine.Logger.MessageEvents.Select (e => e.Message), Does.Not.Contain ("Using cached internal symbols for Dep"), "Cache invalidated on downgrade");
+			Assert.That (File.ReadAllLines (nativeSymbolsFile), Is.EqualTo (new [] { "V1Symbol" }), "Same-length older-timestamp build symbols");
+			Assert.That (Engine.Logger.MessageEvents.Select (e => e.Message), Does.Not.Contain ("Using cached internal symbols for Dep"), "Cache invalidated on older timestamp with same length");
+
+			// Replace the assembly with a different-length version that has the same timestamp
+			Engine.Logger.Clear ();
+			WriteAssemblyWithInternalPInvoke (assemblyPath, "xamarin_Dlfcn_V1SymbolWithDifferentLength_Native", olderTimestamp, extraPaddingBytes: 1024);
+			Assert.That (new FileInfo (assemblyPath).Length, Is.Not.EqualTo (initialLength), "Different assembly length");
+			RunTask (assemblyPath, cacheDir, nativeSymbolsFile, classesFile);
+			Assert.That (File.ReadAllLines (nativeSymbolsFile), Is.EqualTo (new [] { "V1SymbolWithDifferentLength" }), "Different-length same-timestamp build symbols");
+			Assert.That (Engine.Logger.MessageEvents.Select (e => e.Message), Does.Not.Contain ("Using cached internal symbols for Dep"), "Cache invalidated on different length with same timestamp");
 		}
 
 		void RunTask (string assemblyPath, string cacheDir, string nativeSymbolsFile, string classesFile)

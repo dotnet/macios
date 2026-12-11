@@ -91,6 +91,13 @@ namespace MonoTouchFixtures.CoreServices {
 				if (chflags (path, UF_TRACKED) != 0)
 					Assert.Ignore ($"Could not mark the file as tracked (errno {Marshal.GetLastPInvokeError ()}).");
 
+				using var url = NSUrl.CreateFileUrl (path, false);
+				Assert.That (url.TryGetResource (NSUrl.DocumentIdentifierKey, out var value, out var error), Is.True, error?.ToString ());
+				Assert.That (value, Is.InstanceOf<NSNumber> ());
+				using var documentNumber = (NSNumber) value;
+				var expectedId = documentNumber.UInt64Value;
+				Assert.That (expectedId, Is.GreaterThan (0));
+
 				using var queue = new DispatchQueue (nameof (TestDocumentId));
 				using var stream = new FSEventStream ([directory], TimeSpan.Zero, FileEvents | UseExtendedData | WithDocId);
 				var documentId = new TaskCompletionSource<ulong> (TaskCreationOptions.RunContinuationsAsynchronously);
@@ -105,7 +112,7 @@ namespace MonoTouchFixtures.CoreServices {
 					Assert.That (stream.Start (), Is.True);
 					File.AppendAllText (path, "changed");
 					Assert.That (documentId.Task.Wait (TimeSpan.FromSeconds (10)), Is.True, "No modification event received.");
-					Assert.That (documentId.Task.Result, Is.GreaterThan (0));
+					Assert.That (documentId.Task.Result, Is.EqualTo (expectedId));
 				} finally {
 					stream.Invalidate ();
 				}

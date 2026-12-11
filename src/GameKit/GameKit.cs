@@ -424,17 +424,16 @@ namespace GameKit {
 
 	// NSInteger -> GKChallenge.h
 	/// <summary>An enumeration whose values specify the states of a <see cref="GameKit.GKChallenge" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum GKChallengeState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The challenge is invalid.</summary>
 		Invalid = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The challenge was issued, but it hasn't been completed or declined yet.</summary>
 		Pending,
-		/// <summary>To be added.</summary>
+		/// <summary>The receiving player completed the challenge.</summary>
 		Completed,
-		/// <summary>To be added.</summary>
+		/// <summary>The receiving player declined the challenge.</summary>
 		Declined,
 	}
 

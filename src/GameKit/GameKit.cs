@@ -226,7 +226,7 @@ namespace GameKit {
 		ICloudUnavailable = 35,
 		/// <summary>Game Center is unavailable because the device is in Lockdown Mode.</summary>
 		LockdownMode = 36,
-		/// <summary>The operation isn't available because the app is unlisted.</summary>
+		/// <summary>The operation failed because the app isn't listed on the App Store.</summary>
 		AppUnlisted = 37,
 		/// <summary>The operation isn't available in debug mode.</summary>
 		DebugMode = 38,

@@ -53,7 +53,8 @@ namespace Xamarin.Tests {
 			DotNet.AssertBuild (projectPath, properties);
 			var strippedDependencies = GetNativeDependencies (appPath);
 
-			Assert.That (strippedDependencies, Is.EqualTo (dependencies), "Adding -dead_strip_dylibs must not remove any native dependencies from SizeTestApp.");
+			var removedDependencies = dependencies.Except (strippedDependencies).ToList ();
+			Assert.That (removedDependencies, Is.Empty, "Adding -dead_strip_dylibs must not remove any native dependencies from SizeTestApp.");
 		}
 
 		[TestCase ("iOS-NativeAOT-DllImportSearchPaths", "NATIVEAOT_DLLIMPORT_SEARCH_PATHS", false)]

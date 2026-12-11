@@ -410,6 +410,9 @@ namespace Xamarin.MacDev.Tasks {
 			ExecuteTask (task);
 
 			Assert.That (File.ReadAllText (outputFile), Is.EqualTo ("new"), "output content");
+			var writtenOutput = File.ReadAllLines (writtenOutputs);
+			Assert.That (writtenOutput, Has.Length.EqualTo (1), "fake compiler wrote output");
+			Assert.That (writtenOutput [0], Is.Not.EqualTo (outputFile), "output was written to a temporary file");
 			AssertNoTemporaryFiles (directory);
 		}
 

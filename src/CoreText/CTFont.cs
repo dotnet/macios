@@ -272,10 +272,8 @@ namespace CoreText {
 	}
 
 	/// <summary>An enumeration whose values can be used as flags for options relating to font tables.</summary>
-	///     <remarks>To be added.</remarks>
 	[Flags]
 	// defined as uint32_t - /System/Library/Frameworks/CoreText.framework/Headers/CTFont.h
-	/// <summary>An enumeration whose values can be used as flags for options relating to font tables.</summary>
 	public enum CTFontTableOptions : uint {
 		/// <summary>No options.</summary>
 		None = 0,

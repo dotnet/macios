@@ -11,7 +11,7 @@ namespace WidgetKit {
 	[Internal]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
-	[iOS (14, 0), MacCatalyst (14, 0), Mac (11, 0), NoTV]
+	[iOS (14, 0), Mac (11, 0), NoTV]
 	interface XamarinWidgetKitSwiftFunctions {
 		[Export ("reloadTimelinesOfKind:")]
 		[Static]

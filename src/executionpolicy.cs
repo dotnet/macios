@@ -5,7 +5,6 @@ using CoreFoundation;
 namespace ExecutionPolicy {
 
 	/// <summary>Enumerates whether a process has developer tool privileges.</summary>
-	[MacCatalyst (16, 0)]
 	[Native]
 	public enum EPDeveloperToolStatus : long {
 		/// <summary>The user hasn't decided whether the process gets developer tool privileges.</summary>
@@ -19,7 +18,6 @@ namespace ExecutionPolicy {
 	}
 
 	/// <summary>Enumerates the errors that the ExecutionPolicy framework reports.</summary>
-	[MacCatalyst (16, 0)]
 	[Native]
 	[ErrorDomain ("EPErrorDomain")]
 	public enum EPError : long {
@@ -29,7 +27,6 @@ namespace ExecutionPolicy {
 		NotADeveloperTool,
 	}
 
-	[MacCatalyst (16, 0)]
 	[BaseType (typeof (NSObject))]
 	interface EPDeveloperTool {
 
@@ -40,7 +37,6 @@ namespace ExecutionPolicy {
 		void RequestDeveloperToolAccess (Action<bool> handler);
 	}
 
-	[MacCatalyst (16, 0)]
 	[BaseType (typeof (NSObject))]
 	interface EPExecutionPolicy {
 

@@ -15,7 +15,6 @@ namespace SoundAnalysis {
 
 	/// <summary>Enumerates the errors that Sound Analysis can report.</summary>
 	[ErrorDomain ("SNErrorDomain")]
-	[MacCatalyst (13, 1)]
 	[Native]
 	enum SNErrorCode : long {
 		/// <summary>An unknown error occurred.</summary>
@@ -31,7 +30,7 @@ namespace SoundAnalysis {
 	}
 
 	/// <summary>Enumerates the types of a time duration constraint.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	public enum SNTimeDurationConstraintType : long {
 		/// <summary>A duration must be one of a set of discrete permitted values.</summary>
@@ -40,7 +39,6 @@ namespace SoundAnalysis {
 		Range = 2,
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SNAudioStreamAnalyzer {
@@ -67,7 +65,6 @@ namespace SoundAnalysis {
 
 	delegate void SNAudioFileAnalyzerAnalyzeHandler (bool didReachEndOfFile);
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SNAudioFileAnalyzer {
@@ -96,7 +93,6 @@ namespace SoundAnalysis {
 		void CancelAnalysis ();
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SNClassification {
@@ -108,7 +104,6 @@ namespace SoundAnalysis {
 		double Confidence { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SNClassificationResult : SNResult {
@@ -119,13 +114,12 @@ namespace SoundAnalysis {
 		[Export ("timeRange")]
 		CMTimeRange TimeRange { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("classificationForIdentifier:")]
 		[return: NullAllowed]
 		SNClassification GetClassification (string identifier);
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SNClassifySoundRequest : SNRequest {
@@ -136,38 +130,35 @@ namespace SoundAnalysis {
 		[Export ("initWithMLModel:error:")]
 		NativeHandle Constructor (MLModel mlModel, [NullAllowed] out NSError error);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("initWithClassifierIdentifier:error:")]
 		NativeHandle Constructor (string classifierIdentifier, [NullAllowed] out NSError error);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("knownClassifications", ArgumentSemantic.Copy)]
 		string [] KnownClassifications { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("windowDuration", ArgumentSemantic.Assign)]
 		CMTime WindowDuration { get; set; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("windowDurationConstraint", ArgumentSemantic.Strong)]
 		SNTimeDurationConstraint WindowDurationConstraint { get; }
 	}
 
 	interface ISNRequest { }
 
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface SNRequest { }
 
 	interface ISNResult { }
 
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface SNResult { }
 
 	interface ISNResultsObserving { }
 
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface SNResultsObserving {
 
@@ -183,14 +174,14 @@ namespace SoundAnalysis {
 	}
 
 	/// <summary>Enumerates the identifiers of the sound classifiers that Apple provides.</summary>
-	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+	[iOS (15, 0), TV (15, 0)]
 	enum SNClassifierIdentifier {
 		/// <summary>The first edition of the Apple-provided sound classifier.</summary>
 		[Field ("SNClassifierIdentifierVersion1")]
 		Version1,
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SNTimeDurationConstraint /* privately conforms to NSCoding, NSCopying, and NSSecureCoding */

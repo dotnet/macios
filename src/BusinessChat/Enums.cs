@@ -4,7 +4,6 @@
 namespace BusinessChat {
 
 	/// <summary>Enumerates the visual styles of a <see cref="BusinessChat.BCChatButton" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum BCChatButtonStyle : long {
 		/// <summary>A light-themed chat button.</summary>
@@ -16,7 +15,6 @@ namespace BusinessChat {
 	/// <summary>Enumerates the custom parameters that can be passed when opening a Business Chat transcript.</summary>
 	[Deprecated (PlatformName.MacOSX, 13, 1)]
 	[Deprecated (PlatformName.iOS, 16, 2)]
-	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 16, 2)]
 	public enum BCParameterName {
 

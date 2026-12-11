@@ -13,7 +13,6 @@ namespace SafariServices {
 	// NSInteger -> SSReadingList.h
 	/// <summary>Enumerates errors that can occur when adding a URL to the Safari Reading List.</summary>
 	[NoMac]
-	[MacCatalyst (14, 0)]
 	[Native ("SSReadingListErrorCode")]
 	[ErrorDomain ("SSReadingListErrorDomain")]
 	public enum SSReadingListError : long {
@@ -24,7 +23,6 @@ namespace SafariServices {
 	/// <summary>Enumerates errors that can occur when working with content blockers.</summary>
 	[NoMac]
 	[Deprecated (PlatformName.iOS, 10, 0, message: "Use 'SFErrorCode' enum.")]
-	[MacCatalyst (13, 4)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 4, message: "Use 'SFErrorCode' enum.")]
 	[Native]
 	[ErrorDomain ("SFContentBlockerErrorDomain")]
@@ -40,7 +38,6 @@ namespace SafariServices {
 	}
 
 	/// <summary>Enumerates errors that that Safari can encounter when working with content blockers or app extensions.</summary>
-	[Introduced (PlatformName.MacCatalyst, 13, 4)]
 	[Native]
 	[ErrorDomain ("SFErrorDomain")]
 	public enum SFErrorCode : long {
@@ -73,7 +70,6 @@ namespace SafariServices {
 
 	/// <summary>Specifies the title of the dismiss button in a Safari view controller.</summary>
 	[NoMac]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SFSafariViewControllerDismissButtonStyle : long {
 		/// <summary>Displays a button labeled Done.</summary>
@@ -89,7 +85,6 @@ namespace SafariServices {
 	[Native]
 	[ErrorDomain ("SFAuthenticationErrorDomain")]
 	[Deprecated (PlatformName.iOS, 12, 0, message: "Use 'ASWebAuthenticationSessionErrorCode' instead.")]
-	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'ASWebAuthenticationSessionErrorCode' instead.")]
 	public enum SFAuthenticationError : long {
 		/// <summary>The user canceled the login, either by canceling the permission alert or by dismissing the authentication web page.</summary>

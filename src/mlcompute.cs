@@ -10,7 +10,6 @@ namespace MLCompute {
 	/// <summary>Enumerates the activation functions of a neural network layer.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	enum MLCActivationType {
 		/// <summary>No activation.</summary>
 		None = 0,
@@ -53,12 +52,10 @@ namespace MLCompute {
 		/// <summary>Hard swish activation.</summary>
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		HardSwish = 19,
 		/// <summary>Clamps the values to a range.</summary>
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		Clamp = 20,
 		// Count, // must be last, not available in swift
 	}
@@ -66,7 +63,6 @@ namespace MLCompute {
 	/// <summary>Enumerates the arithmetic operations of a layer.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	enum MLCArithmeticOperation {
 		/// <summary>Addition.</summary>
 		Add = 0,
@@ -123,22 +119,18 @@ namespace MLCompute {
 		/// <summary>Multiplication that returns zero instead of NaN when the second operand is zero.</summary>
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		MultiplyNoNaN = 26,
 		/// <summary>Division that returns zero instead of NaN when the divisor is zero.</summary>
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		DivideNoNaN = 27,
 		/// <summary>The smaller of two values.</summary>
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		Min = 28,
 		/// <summary>The larger of two values.</summary>
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		Max = 29,
 		// Count, // must be last, not available in swift
 	}
@@ -146,7 +138,6 @@ namespace MLCompute {
 	/// <summary>Enumerates the types of convolution.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	enum MLCConvolutionType {
 		/// <summary>A standard convolution.</summary>
 		Standard = 0,
@@ -159,14 +150,13 @@ namespace MLCompute {
 	/// <summary>Enumerates the data types of tensors.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	enum MLCDataType {
 		/// <summary>The data type is invalid.</summary>
 		Invalid = 0,
 		/// <summary>A 32-bit floating-point number.</summary>
 		Float32 = 1,
 		/// <summary>A 16-bit floating-point number.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		Float16 = 3,
 		/// <summary>A Boolean value.</summary>
 		Boolean = 4,
@@ -181,10 +171,10 @@ namespace MLCompute {
 		Inot32 = Int32,
 #endif
 		/// <summary>A signed 8-bit integer.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		Int8 = 8,
 		/// <summary>An unsigned 8-bit integer.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		UInt8 = 9,
 		// Count, // must be last, not available in swift
 	}
@@ -192,7 +182,6 @@ namespace MLCompute {
 	/// <summary>Enumerates the types of device a computation can run on.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	enum MLCDeviceType /* int32_t */ {
 		/// <summary>The CPU.</summary>
 		Cpu = 0,
@@ -201,7 +190,7 @@ namespace MLCompute {
 		/// <summary>Any available device.</summary>
 		Any = 2,
 		/// <summary>The Apple Neural Engine.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		Ane = 3, // Apple neural engine
 				 // Count, // must be last, not available in swift
 	}
@@ -209,7 +198,6 @@ namespace MLCompute {
 	/// <summary>Enumerates the options for executing a graph.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Flags]
 	enum MLCExecutionOptions : ulong {
 		/// <summary>No options.</summary>
@@ -223,14 +211,13 @@ namespace MLCompute {
 		/// <summary>Execute the forward pass for inference only.</summary>
 		ForwardForInference = 0x8,
 		/// <summary>Measure the execution time of each layer.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		PerLayerProfiling = 0x10,
 	}
 
 	/// <summary>Enumerates the options for compiling a graph.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Flags]
 	enum MLCGraphCompilationOptions : ulong {
 		/// <summary>No options.</summary>
@@ -248,7 +235,6 @@ namespace MLCompute {
 	/// <summary>Enumerates the types of loss function.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	enum MLCLossType {
 		/// <summary>Mean absolute error.</summary>
 		MeanAbsoluteError = 0,
@@ -274,7 +260,6 @@ namespace MLCompute {
 	/// <summary>Enumerates what an LSTM layer returns.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	enum MLCLstmResultMode : ulong /* uint64_t */ {
 		/// <summary>Only the output.</summary>
 		Output = 0,
@@ -285,7 +270,6 @@ namespace MLCompute {
 	/// <summary>Enumerates the padding policies of a layer.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	enum MLCPaddingPolicy {
 		/// <summary>Pad so the output has the same size as the input when the stride is one. With a larger stride, the output size is the input size divided by the stride, rounded up.</summary>
 		Same = 0,
@@ -298,7 +282,6 @@ namespace MLCompute {
 	/// <summary>Enumerates the types of padding.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	enum MLCPaddingType {
 		/// <summary>Pad with zeros.</summary>
 		Zero = 0,
@@ -313,7 +296,6 @@ namespace MLCompute {
 	/// <summary>Enumerates the types of pooling.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	enum MLCPoolingType {
 		/// <summary>Max pooling.</summary>
 		Max = 1,
@@ -327,7 +309,6 @@ namespace MLCompute {
 	/// <summary>Enumerates the types of random initializers.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	enum MLCRandomInitializerType {
 		/// <summary>The initializer type is invalid.</summary>
 		Invalid = 0,
@@ -343,7 +324,6 @@ namespace MLCompute {
 	/// <summary>Enumerates the types of reduction.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	enum MLCReductionType {
 		/// <summary>No reduction.</summary>
 		None = 0,
@@ -362,17 +342,14 @@ namespace MLCompute {
 		/// <summary>The L1 norm of the values.</summary>
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		L1Norm = 7,
 		/// <summary>True if any of the values is true.</summary>
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		Any = 8,
 		/// <summary>True if all of the values are true.</summary>
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		All = 9,
 		// Count, // must be last, not available in swift
 	}
@@ -380,7 +357,6 @@ namespace MLCompute {
 	/// <summary>Enumerates the types of regularization.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	enum MLCRegularizationType {
 		/// <summary>No regularization.</summary>
 		None = 0,
@@ -393,7 +369,6 @@ namespace MLCompute {
 	/// <summary>Enumerates the sampling modes used when resizing.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	enum MLCSampleMode {
 		/// <summary>Nearest-neighbor sampling.</summary>
 		Nearest = 0,
@@ -404,7 +379,6 @@ namespace MLCompute {
 	/// <summary>Enumerates the softmax operations.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	enum MLCSoftmaxOperation {
 		/// <summary>The softmax function.</summary>
 		Softmax = 0,
@@ -413,7 +387,7 @@ namespace MLCompute {
 	}
 
 	/// <summary>Enumerates the methods of clipping gradients.</summary>
-	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+	[iOS (15, 0), TV (15, 0)]
 	public enum MLCGradientClippingType {
 		/// <summary>Clip each gradient value to a range.</summary>
 		Value = 0,
@@ -426,7 +400,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -470,7 +443,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -492,14 +464,13 @@ namespace MLCompute {
 		[Export ("supportsDataType:onDevice:")]
 		bool SupportsDataType (MLCDataType dataType, MLCDeviceType device);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("deviceType")]
 		MLCDeviceType DeviceType { get; }
 	}
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -621,14 +592,12 @@ namespace MLCompute {
 
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Static]
 		[Export ("hardSwishLayer")]
 		MLCActivationLayer CreateHardSwishLayer ();
 
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Static]
 		[Export ("clampLayerWithMinValue:maxValue:")]
 		MLCActivationLayer CreateClampLayer (float minValue, float maxValue);
@@ -636,7 +605,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -666,22 +634,21 @@ namespace MLCompute {
 		[Export ("regularizationType")]
 		MLCRegularizationType RegularizationType { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("gradientClippingType")]
 		MLCGradientClippingType GradientClippingType { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("maximumClippingNorm")]
 		float MaximumClippingNorm { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("customGlobalNorm")]
 		float CustomGlobalNorm { get; }
 	}
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -719,27 +686,26 @@ namespace MLCompute {
 		[Export ("descriptorWithLearningRate:gradientRescale:appliesGradientClipping:gradientClipMax:gradientClipMin:regularizationType:regularizationScale:")]
 		MLCOptimizerDescriptor Create (float learningRate, float gradientRescale, bool appliesGradientClipping, float gradientClipMax, float gradientClipMin, MLCRegularizationType regularizationType, float regularizationScale);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Static]
 		[Export ("descriptorWithLearningRate:gradientRescale:appliesGradientClipping:gradientClippingType:gradientClipMax:gradientClipMin:maximumClippingNorm:customGlobalNorm:regularizationType:regularizationScale:")]
 		MLCOptimizerDescriptor Create (float learningRate, float gradientRescale, bool appliesGradientClipping, MLCGradientClippingType gradientClippingType, float gradientClipMax, float gradientClipMin, float maximumClippingNorm, float customGlobalNorm, MLCRegularizationType regularizationType, float regularizationScale);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("gradientClippingType")]
 		MLCGradientClippingType GradientClippingType { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("maximumClippingNorm")]
 		float MaximumClippingNorm { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("customGlobalNorm")]
 		float CustomGlobalNorm { get; }
 	}
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCOptimizer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -760,7 +726,7 @@ namespace MLCompute {
 		[Export ("timeStep")]
 		nuint TimeStep { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("usesAMSGrad")]
 		bool UsesAmsGrad { get; }
 
@@ -772,7 +738,7 @@ namespace MLCompute {
 		[Export ("optimizerWithDescriptor:beta1:beta2:epsilon:timeStep:")]
 		MLCAdamOptimizer Create (MLCOptimizerDescriptor optimizerDescriptor, float beta1, float beta2, float epsilon, nuint timeStep);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Static]
 		[Export ("optimizerWithDescriptor:beta1:beta2:epsilon:usesAMSGrad:timeStep:")]
 		MLCAdamOptimizer Create (MLCOptimizerDescriptor optimizerDescriptor, float beta1, float beta2, float epsilon, bool usesAmsGrad, nuint timeStep);
@@ -780,7 +746,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -814,7 +779,7 @@ namespace MLCompute {
 		[return: NullAllowed]
 		MLCDevice GetDevice (IMTLDevice [] gpus);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Static]
 		[Export ("aneDevice")]
 		[return: NullAllowed]
@@ -822,20 +787,18 @@ namespace MLCompute {
 
 		[iOS (14, 2)]
 		[TV (14, 2)]
-		[MacCatalyst (14, 2)]
 		[Static]
 		[Export ("deviceWithType:selectsMultipleComputeDevices:")]
 		[return: NullAllowed]
 		MLCDevice GetDevice (MLCDeviceType type, bool selectsMultipleComputeDevices);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("actualDeviceType")]
 		MLCDeviceType ActualDeviceType { get; }
 	}
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -963,35 +926,34 @@ namespace MLCompute {
 		[Export ("bindOptimizerData:deviceData:")]
 		bool BindOptimizer (MLCTensorData [] data, [NullAllowed] MLCTensorOptimizerDeviceData [] deviceData);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("tensorByQuantizingToType:scale:bias:")]
 		[return: NullAllowed]
 		MLCTensor CreateByQuantizing (MLCDataType type, float scale, nint bias);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("tensorByDequantizingToType:scale:bias:")]
 		[return: NullAllowed]
 		MLCTensor CreateByDequantizing (MLCDataType type, MLCTensor scale, MLCTensor bias);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("tensorByQuantizingToType:scale:bias:axis:")]
 		[return: NullAllowed]
 		MLCTensor CreateByQuantizing (MLCDataType type, MLCTensor scale, MLCTensor bias, nint axis);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("tensorByDequantizingToType:scale:bias:axis:")]
 		[return: NullAllowed]
 		MLCTensor CreateByDequantizing (MLCDataType type, MLCTensor scale, MLCTensor bias, nint axis);
 
 		[Static]
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("tensorWithShape:randomInitializerType:dataType:")]
 		MLCTensor Create ([BindAs (typeof (nint []))] NSNumber [] shape, MLCRandomInitializerType randomInitializerType, MLCDataType dataType);
 	}
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -1016,7 +978,6 @@ namespace MLCompute {
 
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Static]
 		[Export ("dataWithBytesNoCopy:length:deallocator:")]
 		MLCTensorData CreateFromBytesNoCopy (IntPtr bytes, nuint length, Action<IntPtr, nuint> deallocator);
@@ -1024,7 +985,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -1105,7 +1065,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -1131,7 +1090,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -1150,7 +1108,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -1199,7 +1156,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -1222,7 +1178,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -1319,7 +1274,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -1351,7 +1305,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -1373,7 +1326,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -1421,7 +1373,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -1446,7 +1397,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -1478,7 +1428,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -1497,7 +1446,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -1535,7 +1483,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -1567,13 +1514,11 @@ namespace MLCompute {
 
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[NullAllowed, Export ("mean", ArgumentSemantic.Retain)]
 		MLCTensor Mean { get; }
 
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[NullAllowed, Export ("variance", ArgumentSemantic.Retain)]
 		MLCTensor Variance { get; }
 
@@ -1589,7 +1534,6 @@ namespace MLCompute {
 
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Static]
 		[Export ("layerWithFeatureChannelCount:mean:variance:beta:gamma:varianceEpsilon:momentum:")]
 		[return: NullAllowed]
@@ -1598,7 +1542,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -1634,7 +1577,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -1683,7 +1625,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -1781,7 +1722,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject), Name = "MLCLSTMDescriptor")]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -1840,7 +1780,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer), Name = "MLCLSTMLayer")]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -1900,7 +1839,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -1930,7 +1868,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -1950,7 +1887,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -1995,7 +1931,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -2030,7 +1965,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -2076,7 +2010,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -2149,7 +2082,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -2168,7 +2100,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -2185,7 +2116,6 @@ namespace MLCompute {
 
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Export ("dimensions")]
 		[BindAs (typeof (nuint []))]
 		NSNumber [] Dimensions { get; }
@@ -2197,7 +2127,6 @@ namespace MLCompute {
 
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Static]
 		[Export ("layerWithReductionType:dimensions:")]
 		[return: NullAllowed]
@@ -2206,7 +2135,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -2217,7 +2145,6 @@ namespace MLCompute {
 
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Export ("shape", ArgumentSemantic.Copy)]
 		[BindAs (typeof (nint []))]
 		NSNumber [] Shape { get; }
@@ -2231,7 +2158,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCOptimizer), Name = "MLCRMSPropOptimizer")]
 	interface MLCRmsPropOptimizer : NSCopying {
 
@@ -2258,7 +2184,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCOptimizer), Name = "MLCSGDOptimizer")]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -2284,7 +2209,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -2314,7 +2238,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -2340,7 +2263,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -2371,7 +2293,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -2392,7 +2313,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -2424,7 +2344,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject), Name = "MLCYOLOLossDescriptor")]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -2470,7 +2389,6 @@ namespace MLCompute {
 
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCLossLayer), Name = "MLCYOLOLossLayer")]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
 	[Deprecated (PlatformName.iOS, 17, 4, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -2490,7 +2408,6 @@ namespace MLCompute {
 	delegate void MLCGraphCompletionHandler ([NullAllowed] MLCTensor resultTensor, [NullAllowed] NSError error, /* NSTimeInterval */ double executionTime);
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -2501,7 +2418,6 @@ namespace MLCompute {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -2575,28 +2491,24 @@ namespace MLCompute {
 
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Export ("gatherWithDimension:source:indices:")]
 		[return: NullAllowed]
 		MLCTensor Gather (nuint dimension, MLCTensor source, MLCTensor indices);
 
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Export ("scatterWithDimension:source:indices:copyFrom:reductionType:")]
 		[return: NullAllowed]
 		MLCTensor Scatter (nuint dimension, MLCTensor source, MLCTensor indices, MLCTensor copyFrom, MLCReductionType reductionType);
 
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Export ("selectWithSources:condition:")]
 		[return: NullAllowed]
 		MLCTensor Select (MLCTensor [] sources, MLCTensor condition);
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCGraph))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -2632,7 +2544,6 @@ namespace MLCompute {
 
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Export ("compileWithOptions:device:inputTensors:inputTensorsData:")]
 		bool Compile (MLCGraphCompilationOptions options, MLCDevice device, [NullAllowed] NSDictionary<NSString, MLCTensor> inputTensors, [NullAllowed] NSDictionary<NSString, MLCTensorData> inputTensorsData);
 
@@ -2696,13 +2607,11 @@ namespace MLCompute {
 
 		[iOS (14, 2)]
 		[TV (14, 2)]
-		[MacCatalyst (14, 2)]
 		[Export ("bindOptimizerData:deviceData:withTensor:")]
 		bool BindOptimizer (MLCTensorData [] data, [NullAllowed] MLCTensorOptimizerDeviceData [] deviceData, MLCTensor tensor);
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (MLCGraph))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -2732,7 +2641,6 @@ namespace MLCompute {
 
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Export ("compileWithOptions:device:inputTensors:inputTensorsData:")]
 		bool Compile (MLCGraphCompilationOptions options, MLCDevice device, [NullAllowed] NSDictionary<NSString, MLCTensor> inputTensors, [NullAllowed] NSDictionary<NSString, MLCTensorData> inputTensorsData);
 
@@ -2759,7 +2667,6 @@ namespace MLCompute {
 	/// <summary>Enumerates the comparison and logical operations of a layer.</summary>
 	[TV (14, 5)]
 	[iOS (14, 5)]
-	[MacCatalyst (14, 5)]
 	enum MLCComparisonOperation {
 		/// <summary>Equal to.</summary>
 		Equal = 0,
@@ -2789,7 +2696,6 @@ namespace MLCompute {
 
 	[TV (14, 5)]
 	[iOS (14, 5)]
-	[MacCatalyst (14, 5)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -2808,7 +2714,6 @@ namespace MLCompute {
 
 	[TV (14, 5)]
 	[iOS (14, 5)]
-	[MacCatalyst (14, 5)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -2827,7 +2732,6 @@ namespace MLCompute {
 
 	[TV (14, 5)]
 	[iOS (14, 5)]
-	[MacCatalyst (14, 5)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -2850,7 +2754,6 @@ namespace MLCompute {
 
 	[TV (14, 5)]
 	[iOS (14, 5)]
-	[MacCatalyst (14, 5)]
 	[BaseType (typeof (MLCLayer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -2864,7 +2767,7 @@ namespace MLCompute {
 		MLCSelectionLayer Create ();
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]
@@ -2883,7 +2786,7 @@ namespace MLCompute {
 		NSNumber GetRngSeed ();
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[BaseType (typeof (MLCOptimizer))]
 	[DisableDefaultCtor]
 	[Deprecated (PlatformName.MacOSX, 14, 3, message: "Use the Metal Performance Shaders Graph or the Accelerate framework (BNNS) instead.")]

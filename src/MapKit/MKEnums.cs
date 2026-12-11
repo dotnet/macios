@@ -21,7 +21,6 @@ namespace MapKit {
 	///       <para>The <see cref="MapKit.MKDirectionsTransportType" /> used as the <see cref="MapKit.MKDirectionsRequest.TransportType" /> property of a <see cref="MapKit.MKDirectionsRequest" /> must match the values specified in the application's <c>info.plist</c> (see <see cref="MapKit.MKDirections" />).</para>
 	///     </remarks>
 	[Native]
-	[MacCatalyst (13, 1)]
 	public enum MKDirectionsTransportType : ulong {
 		/// <summary>Routing for automobiles.</summary>
 		Automobile = 1 << 0,
@@ -37,7 +36,6 @@ namespace MapKit {
 
 	// NSUInteger -> MKTypes.h
 	/// <summary>The type of map.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MKMapType : ulong {
 		/// <summary>Standard cartographic imagery.</summary>
@@ -51,14 +49,12 @@ namespace MapKit {
 		/// <summary>A flyover that combines satellite and cartographic imagery.</summary>
 		HybridFlyover,
 		/// <summary>A muted map that emphasizes developer data.</summary>
-		[MacCatalyst (13, 1)]
 		MutedStandard,
 	}
 
 	// NSUInteger -> MKDistanceFormatter.h
 	/// <summary>An enumeration whose values specify the units used with <see cref="MapKit.MKDistanceFormatter" />.</summary>
 	[Native]
-	[MacCatalyst (13, 1)]
 	public enum MKDistanceFormatterUnits : ulong {
 		/// <summary>The units depend on the locale.</summary>
 		Default,
@@ -73,7 +69,6 @@ namespace MapKit {
 	// NSUInteger -> MKDistanceFormatter.h
 	/// <summary>An enumeration whose values specify the length of a <see cref="MapKit.MKDistanceFormatter" /> string.</summary>
 	[Native]
-	[MacCatalyst (13, 1)]
 	public enum MKDistanceFormatterUnitStyle : ulong {
 		/// <summary>Whether the units are abbreviated depends on the units, the locale and the user interface language.</summary>
 		Default = 0,
@@ -85,7 +80,6 @@ namespace MapKit {
 
 	// NSInteger -> MKMapView.h
 	/// <summary>Enumerates the levels at which an overlay can be drawn on a map.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MKOverlayLevel : long {
 		/// <summary>The overlay should render above roads, but below labels, points of interest, and annotation views.</summary>
@@ -96,7 +90,6 @@ namespace MapKit {
 
 	// NSUInteger -> MKTypes.h
 	/// <summary>An enumeration whose values represent various errors that can occur with <see cref="MapKit.MKDirections.CalculateDirections" /> and <see cref="MapKit.MKDirections.CalculateETA(MapKit.MKETAHandler)" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	[ErrorDomain ("MKErrorDomain")]
 	public enum MKErrorCode : ulong {
@@ -117,7 +110,6 @@ namespace MapKit {
 	// NSUInteger -> MKTypes.h
 	/// <summary>An enumeration of valid states for a dragged <see cref="MapKit.MKAnnotationView" />.</summary>
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MKAnnotationViewDragState : ulong {
 		/// <summary>The view isn't being dragged.</summary>
@@ -137,7 +129,6 @@ namespace MapKit {
 	[NoTV]
 	[Native]
 	[Deprecated (PlatformName.iOS, 9, 0, message: "Use 'MKPinAnnotationView.PinTintColor' instead.")]
-	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'MKPinAnnotationView.PinTintColor' instead.")]
 	[Deprecated (PlatformName.MacOSX, 10, 11, message: "Use 'MKPinAnnotationView.PinTintColor' instead.")]
 	public enum MKPinAnnotationColor : ulong {
@@ -151,7 +142,6 @@ namespace MapKit {
 
 	// NSUInteger -> MKTypes.h
 	/// <summary>An enumeration of valid tracking modes.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MKUserTrackingMode : ulong {
 		/// <summary>The map doesn't follow the user's location.</summary>
@@ -173,7 +163,6 @@ namespace MapKit {
 	[Deprecated (PlatformName.iOS, 13, 0, message: "Use 'MKLocalSearchCompleterResultType' instead.")]
 	[Deprecated (PlatformName.MacOSX, 10, 15, message: "Use 'MKLocalSearchCompleterResultType' instead.")]
 	[Deprecated (PlatformName.TvOS, 13, 0, message: "Use 'MKLocalSearchCompleterResultType' instead.")]
-	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'MKLocalSearchCompleterResultType' instead.")]
 	public enum MKSearchCompletionFilterType : long {
 		/// <summary>Include related search queries in the completion results, in addition to place names.</summary>
@@ -183,7 +172,6 @@ namespace MapKit {
 	}
 
 	/// <summary>Enumerates collision detection modes.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MKAnnotationViewCollisionMode : long {
 		/// <summary>Indicates that the entire frame rectangle should be used for collision detection.</summary>
@@ -193,13 +181,11 @@ namespace MapKit {
 		/// <summary>Indicates that no collision detection is done.</summary>
 		[TV (14, 0)]
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		None,
 	}
 
 	/// <summary>Enumerates the alignments of a scale view.</summary>
 	[NoMac]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MKScaleViewAlignment : long {
 		/// <summary>Aligned to the leading edge.</summary>
@@ -212,7 +198,6 @@ namespace MapKit {
 	}
 
 	/// <summary>Enumerates visibility behavior for marker titles.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MKFeatureVisibility : long {
 		/// <summary>Indicates that the title text is shown or hidden in response to the map state.</summary>
@@ -225,7 +210,6 @@ namespace MapKit {
 
 	/// <summary>Enumerates the types of results a local search completer can return. Values can be combined.</summary>
 	[Flags]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MKLocalSearchCompleterResultType : ulong {
 		/// <summary>Addresses.</summary>
@@ -241,7 +225,6 @@ namespace MapKit {
 
 	/// <summary>Enumerates the types of results a local search can return. Values can be combined.</summary>
 	[Flags]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MKLocalSearchResultType : ulong {
 		/// <summary>Addresses.</summary>
@@ -254,7 +237,7 @@ namespace MapKit {
 	}
 
 	/// <summary>Enumerates the route preferences for directions.</summary>
-	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+	[iOS (16, 0), TV (16, 0)]
 	[Native]
 	public enum MKDirectionsRoutePreference : long {
 		/// <summary>Any route is acceptable.</summary>
@@ -265,7 +248,7 @@ namespace MapKit {
 
 	/// <summary>Enumerates the types of map features that can be selected. Values can be combined.</summary>
 	[Flags]
-	[NoMac, iOS (16, 0), MacCatalyst (16, 0), NoTV]
+	[NoMac, iOS (16, 0), NoTV]
 	[Native]
 	public enum MKMapFeatureOptions : long {
 		/// <summary>Points of interest.</summary>
@@ -277,7 +260,7 @@ namespace MapKit {
 	}
 
 	/// <summary>Enumerates the positions of the badge in a Look Around view.</summary>
-	[iOS (16, 0), MacCatalyst (16, 0), NoTV]
+	[iOS (16, 0), NoTV]
 	[Native]
 	public enum MKLookAroundBadgePosition : long {
 		/// <summary>The top leading corner.</summary>
@@ -289,7 +272,7 @@ namespace MapKit {
 	}
 
 	/// <summary>Enumerates the elevation styles of a map.</summary>
-	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+	[iOS (16, 0), TV (16, 0)]
 	[Native]
 	public enum MKMapElevationStyle : long {
 		/// <summary>A flat map.</summary>
@@ -299,7 +282,7 @@ namespace MapKit {
 	}
 
 	/// <summary>Enumerates the types of map features.</summary>
-	[NoMac, iOS (16, 0), MacCatalyst (16, 0), NoTV]
+	[NoMac, iOS (16, 0), NoTV]
 	[Native]
 	public enum MKMapFeatureType : long {
 		/// <summary>A point of interest.</summary>
@@ -311,7 +294,7 @@ namespace MapKit {
 	}
 
 	/// <summary>Enumerates the emphasis styles of a standard map.</summary>
-	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+	[iOS (16, 0), TV (16, 0)]
 	[Native]
 	public enum MKStandardMapEmphasisStyle : long {
 		/// <summary>The default emphasis.</summary>
@@ -321,7 +304,6 @@ namespace MapKit {
 	}
 
 	/// <summary>Enumerates the categories of points of interest.</summary>
-	[MacCatalyst (13, 1)]
 	public enum MKPointOfInterestCategory {
 
 		/// <summary>An airport.</summary>

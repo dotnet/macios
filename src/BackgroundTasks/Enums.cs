@@ -13,7 +13,6 @@ namespace BackgroundTasks {
 
 	/// <summary>Enumerates the errors that can occur when scheduling a background task.</summary>
 	[NoMac]
-	[MacCatalyst (13, 1)]
 	[Native]
 	[ErrorDomain ("BGTaskSchedulerErrorDomain")]
 	public enum BGTaskSchedulerErrorCode : long {

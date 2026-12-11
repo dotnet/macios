@@ -2,7 +2,6 @@
 namespace PhotosUI {
 
 	/// <summary>Enumerates how live photo playback will occur in a <see cref="PhotosUI.PHLivePhotoView" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHLivePhotoViewPlaybackStyle : long {
 		/// <summary>This is an invalid value. Do not use.</summary>
@@ -28,7 +27,6 @@ namespace PhotosUI {
 #else
 	/// <summary>Flagging enumeration that controls appearance of the playback badge on <see cref="PhotosUI.PHLivePhotoView" /> objects.</summary>
 	[NoMac]
-	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags] // NS_OPTIONS
 	public enum PHLivePhotoBadgeOptions : ulong {
@@ -75,7 +73,6 @@ namespace PhotosUI {
 	/// <summary>Enumerates how the picker represents selected assets.</summary>
 	[NoTV]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum PHPickerConfigurationAssetRepresentationMode : long {
 		/// <summary>The picker chooses the representation.</summary>
@@ -87,7 +84,7 @@ namespace PhotosUI {
 	}
 
 	/// <summary>Enumerates the modes of a photo picker.</summary>
-	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+	[NoTV, iOS (17, 0)]
 	[Native]
 	public enum PHPickerMode : long {
 		/// <summary>The default mode.</summary>
@@ -97,7 +94,7 @@ namespace PhotosUI {
 	}
 
 	/// <summary>Enumerates the capabilities that can be disabled in a photo picker (see <see cref="PHPickerConfiguration.DisabledCapabilities" />). Values can be combined.</summary>
-	[Flags, NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+	[Flags, NoTV, iOS (17, 0)]
 	[Native]
 	public enum PHPickerCapabilities : ulong {
 		/// <summary>No capabilities are disabled.</summary>

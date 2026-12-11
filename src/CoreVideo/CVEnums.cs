@@ -33,7 +33,6 @@ namespace CoreVideo {
 
 	// uint32_t -> CVBuffer.h
 	/// <summary>An enumeration whose values specify whether a buffer attachment should or should not propagate.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CVAttachmentMode : uint {
 		/// <summary>The attachment is not copied when attachments are propagated to another buffer.</summary>
 		ShouldNotPropagate = 0,
@@ -44,7 +43,6 @@ namespace CoreVideo {
 	/// <summary>Flags that specify how the base address of a <see cref="CoreVideo.CVPixelBuffer" /> is locked and unlocked.</summary>
 	/// <remarks>Pass the same flags to <see cref="CoreVideo.CVPixelBuffer.Lock(CoreVideo.CVPixelBufferLock)" /> and <see cref="CoreVideo.CVPixelBuffer.Unlock(CoreVideo.CVPixelBufferLock)" />; using different flags for the lock and the unlock results in undefined behavior.</remarks>
 	[Flags]
-	[MacCatalyst (13, 1)]
 	[NativeName ("CVPixelBufferLockFlags")]
 	public enum CVPixelBufferLock : ulong {
 		/// <summary>The pixel data might be modified while the buffer is locked.</summary>
@@ -55,7 +53,6 @@ namespace CoreVideo {
 
 	// int32_t -> CVReturn.h
 	/// <summary>Possible status codes for CoreVideo functions.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CVReturn : int {
 		/// <summary>The function completed successfully.</summary>
 		Success = 0,
@@ -102,7 +99,6 @@ namespace CoreVideo {
 
 	// uint64_t -> CVBase.h
 	/// <summary>A flagging enumeration. Currently only contains a <c>None</c> value of 0.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CVOptionFlags : long {
 		/// <summary>No options are specified.</summary>
 		None = 0,
@@ -110,7 +106,6 @@ namespace CoreVideo {
 
 	/// <summary>An enumeration that can flag whether a <see cref="CoreVideo.CVTime" /> is unknown.</summary>
 	[Flags]
-	[MacCatalyst (13, 1)]
 	public enum CVTimeFlags : int {
 		/// <summary>The time value is indefinite.</summary>
 		IsIndefinite = 1 << 0,
@@ -118,7 +113,6 @@ namespace CoreVideo {
 
 	/// <summary>An enumeration whose values can flag validity of a timestamp or field in a <see cref="CoreVideo.CVTimeStamp" />.</summary>
 	[Flags]
-	[MacCatalyst (13, 1)]
 	public enum CVTimeStampFlags : ulong {
 		/// <summary>The <see cref="CoreVideo.CVTimeStamp.VideoTime" /> field is valid.</summary>
 		VideoTimeValid = (1 << 0),
@@ -142,7 +136,6 @@ namespace CoreVideo {
 
 	/// <summary>An enumeration whose values specify the SMPTE time state.</summary>
 	[Flags]
-	[MacCatalyst (13, 1)]
 	public enum CVSMPTETimeFlags : uint {
 		/// <summary>The full time is valid.</summary>
 		Valid = (1 << 0),
@@ -151,7 +144,6 @@ namespace CoreVideo {
 	}
 
 	/// <summary>An enumeration whose values specify SMPTE timecode types.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CVSMPTETimeType : uint {
 		/// <summary>24 frames per second.</summary>
 		Type24 = 0,
@@ -173,14 +165,12 @@ namespace CoreVideo {
 
 	// CVOptionFlags (uint64_t) -> CVPixelBufferPool.h
 	/// <summary>Defines an option for <see cref="CoreVideo.CVPixelBufferPool.Flush(CoreVideo.CVPixelBufferPoolFlushFlags)" />.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CVPixelBufferPoolFlushFlags : ulong {
 		/// <summary>Releases all unused buffers from the pool.</summary>
 		FlushExcessBuffers = 1,
 	}
 
 	/// <summary>Enumerates how the alpha channel of an image buffer relates to its color channels.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CVImageBufferAlphaChannelMode {
 		/// <summary>The color channels are not multiplied by the alpha channel.</summary>
 		[Field ("kCVImageBufferAlphaChannelMode_StraightAlpha")]

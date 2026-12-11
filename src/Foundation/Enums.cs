@@ -83,7 +83,6 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates download status values.</summary>
-	[MacCatalyst (13, 1)]
 	public enum NSItemDownloadingStatus {
 		/// <summary>To be added.</summary>
 		[Field (null)]
@@ -102,7 +101,6 @@ namespace Foundation {
 		NotDownloaded,
 	}
 
-	[MacCatalyst (13, 1)]
 	public enum NSStringTransform {
 		/// <summary>To be added.</summary>
 		[Field ("NSStringTransformLatinToKatakana")]
@@ -170,7 +168,6 @@ namespace Foundation {
 	}
 
 	[NoTV, NoMac]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSUrlSessionMultipathServiceType : long {
 		/// <summary>To be added.</summary>
@@ -338,7 +335,7 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates the options for creating an attributed string from a format string.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Flags]
 	[Native]
 	public enum NSAttributedStringFormattingOptions : ulong {
@@ -349,7 +346,7 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates how much Markdown syntax is interpreted when creating an attributed string.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	public enum NSAttributedStringMarkdownInterpretedSyntax : long {
 		/// <summary>Interprets all Markdown syntax, including block-level elements.</summary>
@@ -361,7 +358,7 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates what happens when Markdown can't be parsed.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	public enum NSAttributedStringMarkdownParsingFailurePolicy : long {
 		/// <summary>Parsing fails with an error.</summary>
@@ -371,7 +368,7 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates grammatical genders.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	public enum NSGrammaticalGender : long {
 		/// <summary>The gender isn't set.</summary>
@@ -385,7 +382,7 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates grammatical numbers.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	public enum NSGrammaticalNumber : long {
 		/// <summary>The number isn't set.</summary>
@@ -405,7 +402,7 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates grammatical parts of speech.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	public enum NSGrammaticalPartOfSpeech : long {
 		/// <summary>The part of speech isn't set.</summary>
@@ -441,7 +438,7 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates the presentation intents of inline text in an attributed string.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	public enum NSInlinePresentationIntent : ulong {
 		/// <summary>Emphasized text, usually shown in italics.</summary>
@@ -463,7 +460,7 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates the kinds of block-level presentation intents in an attributed string.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	public enum NSPresentationIntentKind : long {
 		/// <summary>A paragraph.</summary>
@@ -493,7 +490,7 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates the alignment of the content of a table column.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	public enum NSPresentationIntentTableColumnAlignment : long {
 		/// <summary>Content is aligned to the left.</summary>
@@ -505,7 +502,7 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates who a URL request is attributed to.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	public enum NSURLRequestAttribution : ulong {
 		/// <summary>The request was made by the developer's code.</summary>

@@ -326,9 +326,10 @@ namespace Xamarin.MacDev.Tasks {
 		{
 			if (string.IsNullOrEmpty (path))
 				return new AbsolutePath (path);
-			// On macOS, return absolute paths as-is, because TaskItem would change any backslashes into forward slashes.
-			if (Path.DirectorySeparatorChar == '/' && Path.IsPathRooted (path))
-				return new AbsolutePath (path);
+			// On macOS, TaskItem would change any backslashes into forward slashes, so only use it to get the project
+			// directory, and then combine it with the path (Path.Combine returns the path as-is if it's absolute).
+			if (Path.DirectorySeparatorChar == '/')
+				return new AbsolutePath (Path.Combine (new TaskItem (".").GetMetadata ("FullPath"), path));
 			try {
 				// TaskItem expects an escaped item spec, so escape '%' to make sure nothing in the path is unescaped.
 				return new AbsolutePath (new TaskItem (path.Replace ("%", "%25")).GetMetadata ("FullPath"));

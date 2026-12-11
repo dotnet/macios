@@ -25,15 +25,15 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNGeometryPrimitiveType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Each set of three vertices forms a separate triangle.</summary>
 		Triangles,
-		/// <summary>To be added.</summary>
+		/// <summary>Each vertex after the first two forms a triangle with the two vertices before it.</summary>
 		TriangleStrip,
-		/// <summary>To be added.</summary>
+		/// <summary>Each pair of vertices forms a separate line segment.</summary>
 		Line,
-		/// <summary>To be added.</summary>
+		/// <summary>Each vertex is a separate point.</summary>
 		Point,
-		/// <summary>To be added.</summary>
+		/// <summary>Each set of vertices forms a polygon. The number of vertices in each polygon is specified in the element data.</summary>
 		[MacCatalyst (13, 1)]
 		Polygon,
 	}
@@ -46,13 +46,13 @@ namespace SceneKit {
 		AOne,
 		/// <summary>Uses the luminance of colors. A luminance of 0.0 is opaque.</summary>
 		RgbZero,
-		/// <summary>To be added.</summary>
+		/// <summary>Ensures that one layer of transparency is drawn correctly.</summary>
 		[MacCatalyst (13, 1)]
 		SingleLayer = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Ensures that two layers of transparency are ordered and drawn correctly. Use this for transparent convex objects, such as cubes and spheres, when you want to see both their front and back faces.</summary>
 		[MacCatalyst (13, 1)]
 		DualLayer = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The default mode, which is the same as <see cref="AOne" />.</summary>
 		[MacCatalyst (13, 1)]
 		Default = AOne,
 	}
@@ -64,9 +64,9 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNCullMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Back-facing surfaces aren't rendered.</summary>
 		Back,
-		/// <summary>To be added.</summary>
+		/// <summary>Front-facing surfaces aren't rendered.</summary>
 		Front,
 	}
 
@@ -74,11 +74,11 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNFilterMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No filtering is done.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Use the color of the nearest texel.</summary>
 		Nearest,
-		/// <summary>To be added.</summary>
+		/// <summary>Use a linear interpolation of the nearest texels.</summary>
 		Linear,
 	}
 
@@ -117,11 +117,11 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNChamferMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Chamfer both the front and the back of the shape.</summary>
 		Both,
-		/// <summary>To be added.</summary>
+		/// <summary>Chamfer only the front of the shape.</summary>
 		Front,
-		/// <summary>To be added.</summary>
+		/// <summary>Chamfer only the back of the shape.</summary>
 		Back,
 	}
 
@@ -129,9 +129,9 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNMorpherCalculationMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The weights are normalized: the result is <c>(1 - w0 - w1 - ...) * BaseMesh + w0 * Target0 + w1 * Target1 + ...</c>.</summary>
 		Normalized,
-		/// <summary>To be added.</summary>
+		/// <summary>The weights are added to the base mesh: the result is <c>BaseMesh + w0 * Target0 + w1 * Target1 + ...</c>.</summary>
 		Additive,
 	}
 
@@ -139,13 +139,13 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNActionTimingMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The action runs at a constant speed.</summary>
 		Linear,
-		/// <summary>To be added.</summary>
+		/// <summary>The action starts slowly and then speeds up.</summary>
 		EaseIn,
-		/// <summary>To be added.</summary>
+		/// <summary>The action starts quickly and then slows down.</summary>
 		EaseOut,
-		/// <summary>To be added.</summary>
+		/// <summary>The action starts slowly, speeds up in the middle, and then slows down at the end.</summary>
 		EaseInEaseOut,
 	}
 
@@ -157,7 +157,7 @@ namespace SceneKit {
 		Forward,
 		/// <summary>Shadows are calculated during post-processing.</summary>
 		Deferred,
-		/// <summary>To be added.</summary>
+		/// <summary>The light doesn't illuminate the scene, it only casts shadows. In this mode, gobos act as shadow projectors.</summary>
 		Modulated,
 	}
 
@@ -165,11 +165,11 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNPhysicsBodyType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The body isn't affected by forces or collisions, and can't move.</summary>
 		Static,
-		/// <summary>To be added.</summary>
+		/// <summary>The body is moved by the physics simulation, and is affected by forces and collisions.</summary>
 		Dynamic,
-		/// <summary>To be added.</summary>
+		/// <summary>The body isn't affected by forces or collisions, but it can be moved by changing its node's transform, and it can move other bodies.</summary>
 		Kinematic,
 	}
 
@@ -177,9 +177,9 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNPhysicsFieldScope : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The field affects objects inside its extent.</summary>
 		InsideExtent,
-		/// <summary>To be added.</summary>
+		/// <summary>The field affects objects outside its extent.</summary>
 		OutsideExtent,
 	}
 
@@ -190,15 +190,15 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleSortingMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Particles aren't sorted.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are sorted by depth, and the farthest particles are rendered first.</summary>
 		ProjectedDepth,
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are sorted by distance from the point of view.</summary>
 		Distance,
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are sorted by age, oldest first.</summary>
 		OldestFirst,
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are sorted by age, youngest first.</summary>
 		YoungestFirst,
 	}
 
@@ -206,17 +206,17 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleBlendMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The particle colors are added to the colors behind them.</summary>
 		Additive,
-		/// <summary>To be added.</summary>
+		/// <summary>The particle colors are subtracted from the colors behind them.</summary>
 		Subtract,
-		/// <summary>To be added.</summary>
+		/// <summary>The particle colors are multiplied by the colors behind them.</summary>
 		Multiply,
-		/// <summary>To be added.</summary>
+		/// <summary>The particle colors are blended with the colors behind them using a screen blend.</summary>
 		Screen,
-		/// <summary>To be added.</summary>
+		/// <summary>The particle colors are blended with the colors behind them using the particles' alpha values.</summary>
 		Alpha,
-		/// <summary>To be added.</summary>
+		/// <summary>The particle colors replace the colors behind them, ignoring alpha.</summary>
 		Replace,
 	}
 
@@ -224,13 +224,13 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleOrientationMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are aligned with the screen.</summary>
 		BillboardScreenAligned,
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are perpendicular to the vector from the point of view to the particle.</summary>
 		BillboardViewAligned,
-		/// <summary>To be added.</summary>
+		/// <summary>Particles can rotate freely on all axes.</summary>
 		Free,
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are fixed on the Y axis.</summary>
 		BillboardYAligned,
 	}
 
@@ -238,11 +238,11 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleBirthLocation : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are emitted on the surface of the emitter shape.</summary>
 		Surface,
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are emitted inside the volume of the emitter shape.</summary>
 		Volume,
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are emitted on the vertices of the emitter shape.</summary>
 		Vertex,
 	}
 
@@ -250,11 +250,11 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleBirthDirection : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are emitted in the emitter's emitting direction.</summary>
 		Constant,
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are emitted in the direction of the emitter shape's surface normal.</summary>
 		SurfaceNormal,
-		/// <summary>To be added.</summary>
+		/// <summary>Particles are emitted in random directions.</summary>
 		Random,
 	}
 
@@ -262,11 +262,11 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleImageSequenceAnimationMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The animation loops.</summary>
 		Repeat,
-		/// <summary>To be added.</summary>
+		/// <summary>The animation stops when it reaches either end.</summary>
 		Clamp,
-		/// <summary>To be added.</summary>
+		/// <summary>The animation reverses direction when it reaches either end.</summary>
 		AutoReverse,
 	}
 
@@ -274,11 +274,11 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleInputMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The input is how long the particle has existed.</summary>
 		OverLife,
-		/// <summary>To be added.</summary>
+		/// <summary>The input is the distance from the input origin node.</summary>
 		OverDistance,
-		/// <summary>To be added.</summary>
+		/// <summary>The input is the current value of another particle property.</summary>
 		OverOtherProperty,
 	}
 
@@ -286,13 +286,13 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleModifierStage : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The modifier runs before the particle system updates particle positions and velocities.</summary>
 		PreDynamics,
-		/// <summary>To be added.</summary>
+		/// <summary>The modifier runs after the particle system updates particle positions and velocities.</summary>
 		PostDynamics,
-		/// <summary>To be added.</summary>
+		/// <summary>The modifier runs before the particle system checks for collisions.</summary>
 		PreCollision,
-		/// <summary>To be added.</summary>
+		/// <summary>The modifier runs after the particle system checks for collisions.</summary>
 		PostCollision,
 	}
 
@@ -317,43 +317,43 @@ namespace SceneKit {
 	// Utility enum
 	/// <summary>Enumerates semantics for geometry data.</summary>
 	public enum SCNGeometrySourceSemantics {
-		/// <summary>To be added.</summary>
+		/// <summary>Vertex positions.</summary>
 		Vertex,
-		/// <summary>To be added.</summary>
+		/// <summary>Surface normals.</summary>
 		Normal,
-		/// <summary>To be added.</summary>
+		/// <summary>Vertex colors.</summary>
 		Color,
-		/// <summary>To be added.</summary>
+		/// <summary>Texture coordinates.</summary>
 		Texcoord,
-		/// <summary>To be added.</summary>
+		/// <summary>Vertex crease values, used for subdivision surfaces.</summary>
 		VertexCrease,
-		/// <summary>To be added.</summary>
+		/// <summary>Edge crease values, used for subdivision surfaces.</summary>
 		EdgeCrease,
-		/// <summary>To be added.</summary>
+		/// <summary>Bone weights, used for skeletal animation.</summary>
 		BoneWeights,
-		/// <summary>To be added.</summary>
+		/// <summary>Bone indices, used for skeletal animation.</summary>
 		BoneIndices,
 	}
 
 	// Utility enum
 	/// <summary>Enumerates animation import policies.</summary>
 	public enum SCNAnimationImportPolicy {
-		/// <summary>To be added.</summary>
+		/// <summary>The policy is unknown or not set.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>Add the animations to the scene and play them once.</summary>
 		Play,
-		/// <summary>To be added.</summary>
+		/// <summary>Add the animations to the scene and play them repeatedly.</summary>
 		PlayRepeatedly,
-		/// <summary>To be added.</summary>
+		/// <summary>Keep the animations only in the scene source, and don't add them to the scene.</summary>
 		DoNotPlay,
-		/// <summary>To be added.</summary>
+		/// <summary>Add the animations to the scene and play them using the scene time of the view or renderer.</summary>
 		PlayUsingSceneTimeBase,
 	}
 
 	// Utility enum
 	/// <summary>Enumerates values that control which physics search results are returned.</summary>
 	public enum SCNPhysicsSearchMode {
-		/// <summary>To be added.</summary>
+		/// <summary>The search mode is unknown or not set.</summary>
 		Unknown = -1,
 		/// <summary>Return the first matching result.</summary>
 		Any,
@@ -374,12 +374,12 @@ namespace SceneKit {
 		/// <summary>Use four samples for each pixel..</summary>
 		Multisampling4X,
 #if MONOMAC || __MACCATALYST__
-		/// <summary>To be added.</summary>
+		/// <summary>Use eight samples for each pixel.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
 		Multisampling8X,
-		/// <summary>To be added.</summary>
+		/// <summary>Use sixteen samples for each pixel.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
@@ -441,7 +441,7 @@ namespace SceneKit {
 		Screen = 4,
 		/// <summary>Indicates that colors will be blended by replacing the destination with the source and ignoring the alpha channel.</summary>
 		Replace = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that colors will be blended by using the maximum of the source and destination values, ignoring the alpha channel.</summary>
 		[MacCatalyst (13, 1)]
 		Max = 6,
 	}
@@ -465,19 +465,19 @@ namespace SceneKit {
 		ShowPhysicsFields = 1 << 4,
 		/// <summary>Indicates that scene geometry will be rendered as wireframes.</summary>
 		ShowWireframe = 1 << 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that objects will be rendered as wireframes.</summary>
 		[MacCatalyst (13, 1)]
 		RenderAsWireframe = 1 << 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that skinning bones will be shown.</summary>
 		[MacCatalyst (13, 1)]
 		ShowSkeletons = 1 << 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that subdivision creases will be shown.</summary>
 		[MacCatalyst (13, 1)]
 		ShowCreases = 1 << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that slider constraints will be shown.</summary>
 		[MacCatalyst (13, 1)]
 		ShowConstraints = 1 << 9,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that cameras will be shown.</summary>
 		[MacCatalyst (13, 1)]
 		ShowCameras = 1 << 10,
 	}
@@ -494,17 +494,17 @@ namespace SceneKit {
 		[NoMac]
 		OpenGLES2,
 #else
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that the legacy OpenGL API is used for rendering.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
 		OpenGLLegacy,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that the OpenGL 3.2 Core Profile API is used for rendering.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
 		OpenGLCore32,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that the OpenGL 4.1 Core Profile API is used for rendering.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
@@ -534,79 +534,85 @@ namespace SceneKit {
 		Movable,
 	}
 
+	/// <summary>Specifies which color channels are written to or sampled.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags]
 	public enum SCNColorMask : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No color channels.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The red channel.</summary>
 		Red = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The green channel.</summary>
 		Green = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The blue channel.</summary>
 		Blue = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The alpha channel.</summary>
 		Alpha = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>All color channels.</summary>
 		All = 15,
 	}
 
+	/// <summary>Specifies how a camera controller responds to user interaction.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNInteractionMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Moves the camera relative to the up vector, like flying.</summary>
 		Fly,
-		/// <summary>To be added.</summary>
+		/// <summary>Rotates the camera around the target, using an absolute orientation calculated from accumulated angles. Uses the up vector.</summary>
 		OrbitTurntable,
-		/// <summary>To be added.</summary>
+		/// <summary>Rotates the camera around the target by mapping 2D screen coordinates to spherical coordinates. Doesn't use the up vector.</summary>
 		OrbitAngleMapping,
-		/// <summary>To be added.</summary>
+		/// <summary>Rotates the camera around the target like an arcball centered in the view. Doesn't use the up vector.</summary>
 		OrbitCenteredArcball,
-		/// <summary>To be added.</summary>
+		/// <summary>Rotates the camera around the target by mapping 2D screen coordinates to a half sphere. Doesn't use the up vector.</summary>
 		OrbitArcball,
-		/// <summary>To be added.</summary>
+		/// <summary>Moves the camera along its X and Y axes.</summary>
 		Pan,
-		/// <summary>To be added.</summary>
+		/// <summary>Moves the camera along its X and Z axes.</summary>
 		Truck,
 	}
 
+	/// <summary>Specifies how the primitives of a material are rasterized.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNFillMode : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Fill the primitives.</summary>
 		Fill = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Draw only the edges of the primitives, as lines.</summary>
 		Lines = 1,
 	}
 
+	/// <summary>Specifies how a geometry tessellator smooths the tessellated surface.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNTessellationSmoothingMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No smoothing is done.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Smooth the surface using point-normal (PN) triangles.</summary>
 		PNTriangles,
-		/// <summary>To be added.</summary>
+		/// <summary>Smooth the surface using Phong tessellation.</summary>
 		Phong,
 	}
+	/// <summary>Specifies which results a hit test returns.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNHitTestSearchMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Return only the closest object found.</summary>
 		Closest = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Return all objects found, sorted from nearest to farthest.</summary>
 		All = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Return the first object found, which might not be the nearest one.</summary>
 		Any = 2,
 	}
 
+	/// <summary>Specifies which axis a camera's field of view applies to.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNCameraProjectionDirection : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The field of view is measured along the vertical axis.</summary>
 		Vertical = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The field of view is measured along the horizontal axis.</summary>
 		Horizontal = 1,
 	}
 
@@ -614,11 +620,11 @@ namespace SceneKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNNodeFocusBehavior : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The node isn't focusable, and doesn't affect other nodes that can be focused.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The node isn't focusable, but it prevents focusable nodes that it visually hides from being focusable.</summary>
 		Occluding,
-		/// <summary>To be added.</summary>
+		/// <summary>The node is focusable, and prevents focusable nodes that it visually hides from being focusable.</summary>
 		Focusable,
 	}
 
@@ -655,11 +661,11 @@ namespace SceneKit {
 	/// <summary>Enumeration of categories for <see cref="SceneKit.SCNPhysicsShape" />s.</summary>
 	[MacCatalyst (13, 1)]
 	public enum SCNPhysicsShapeType {
-		/// <summary>To be added.</summary>
+		/// <summary>The shape is a convex hull around the geometry.</summary>
 		ConvexHull,
-		/// <summary>To be added.</summary>
+		/// <summary>The shape is a box that encloses the geometry.</summary>
 		BoundingBox,
-		/// <summary>To be added.</summary>
+		/// <summary>The shape is a concave polyhedron that matches the geometry. Only static bodies can use this shape type.</summary>
 		ConcavePolyhedron,
 	}
 }

@@ -83,6 +83,7 @@ namespace Contacts {
 		Denied,
 		/// <summary>The app is authorized to access the Contacts database.</summary>
 		Authorized,
+		/// <summary>The app is authorized to access some of the contact data.</summary>
 		[iOS (18, 0), NoMacCatalyst, NoMac]
 		Limited,
 	}
@@ -114,10 +115,13 @@ namespace Contacts {
 		DataAccessError = 2,
 		/// <summary>The user has denied the app access to their contacts.</summary>
 		AuthorizationDenied = 100,
-		/// <summary>To be added.</summary>
+		/// <summary>There are no containers the app can write to.</summary>
 		NoAccessibleWritableContainers = 101,
+		/// <summary>The app isn't authorized to access one or more of the requested keys.</summary>
 		UnauthorizedKeys = 102,
+		/// <summary>The user disabled the feature.</summary>
 		FeatureDisabledByUser = 103,
+		/// <summary>The feature isn't available.</summary>
 		FeatureNotAvailable = 104,
 		/// <summary>The <see cref="Contacts.CNContact" /> does not exist.</summary>
 		RecordDoesNotExist = 200,
@@ -127,11 +131,13 @@ namespace Contacts {
 		ContainmentCycle = 202,
 		/// <summary>Code containment scope error.</summary>
 		ContainmentScope = 203,
-		/// <summary>The <see cref="Contacts.CNContact" /> does not exist.</summary>
+		/// <summary>The parent record does not exist.</summary>
 		ParentRecordDoesNotExist = 204,
-		/// <summary>To be added.</summary>
+		/// <summary>The record identifier is invalid.</summary>
 		RecordIdentifierInvalid = 205,
+		/// <summary>The record can't be written to.</summary>
 		RecordNotWritable = 206,
+		/// <summary>The parent container can't be written to.</summary>
 		ParentContainerNotWritable = 207,
 		/// <summary>Multiple errors occurred relating to validation.</summary>
 		ValidationMultipleErrors = 300,
@@ -143,17 +149,21 @@ namespace Contacts {
 		PredicateInvalid = 400,
 		/// <summary>A policy validation error.</summary>
 		PolicyViolation = 500,
-		/// <summary>To be added.</summary>
+		/// <summary>The client identifier is invalid.</summary>
 		ClientIdentifierInvalid = 600,
-		/// <summary>To be added.</summary>
+		/// <summary>The client identifier does not exist.</summary>
 		ClientIdentifierDoesNotExist = 601,
+		/// <summary>The client identifier is already in use.</summary>
 		ClientIdentifierCollision = 602,
+		/// <summary>The change history has expired.</summary>
 		ChangeHistoryExpired = 603,
+		/// <summary>The change history anchor is invalid.</summary>
 		ChangeHistoryInvalidAnchor = 604,
+		/// <summary>The change history fetch request is invalid.</summary>
 		ChangeHistoryInvalidFetchRequest = 605,
-		/// <summary>To be added.</summary>
+		/// <summary>The vCard data is malformed.</summary>
 		VCardMalformed = 700,
-		/// <summary>To be added.</summary>
+		/// <summary>An error occurred while summarizing the vCard data.</summary>
 		VCardSummarizationError = 701,
 	}
 
@@ -170,59 +180,59 @@ namespace Contacts {
 	[MacCatalyst (13, 1)]
 	[Flags]
 	public enum CNContactOptions : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No keys.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The nickname key (<see cref="Contacts.CNContactKey.Nickname" />).</summary>
 		Nickname = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The phonetic given name key (<see cref="Contacts.CNContactKey.PhoneticGivenName" />).</summary>
 		PhoneticGivenName = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The phonetic middle name key (<see cref="Contacts.CNContactKey.PhoneticMiddleName" />).</summary>
 		PhoneticMiddleName = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The phonetic family name key (<see cref="Contacts.CNContactKey.PhoneticFamilyName" />).</summary>
 		PhoneticFamilyName = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The organization name key (<see cref="Contacts.CNContactKey.OrganizationName" />).</summary>
 		OrganizationName = 1 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The department name key (<see cref="Contacts.CNContactKey.DepartmentName" />).</summary>
 		DepartmentName = 1 << 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The job title key (<see cref="Contacts.CNContactKey.JobTitle" />).</summary>
 		JobTitle = 1 << 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The birthday key (<see cref="Contacts.CNContactKey.Birthday" />).</summary>
 		Birthday = 1 << 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The non-Gregorian birthday key (<see cref="Contacts.CNContactKey.NonGregorianBirthday" />).</summary>
 		NonGregorianBirthday = 1 << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The note key (<see cref="Contacts.CNContactKey.Note" />).</summary>
 		Note = 1 << 9,
 #if !MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>The image data key (<see cref="Contacts.CNContactKey.ImageData" />).</summary>
 		[NoMac]
 		[MacCatalyst (13, 1)]
 		ImageData = 1 << 10,
 #endif
-		/// <summary>To be added.</summary>
+		/// <summary>The thumbnail image data key (<see cref="Contacts.CNContactKey.ThumbnailImageData" />).</summary>
 		ThumbnailImageData = 1 << 11,
 #if !MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>The image data availability key (<see cref="Contacts.CNContactKey.ImageDataAvailable" />).</summary>
 		[NoMac]
 		[MacCatalyst (13, 1)]
 		ImageDataAvailable = 1 << 12,
 #endif
-		/// <summary>To be added.</summary>
+		/// <summary>The contact type key (<see cref="Contacts.CNContactKey.Type" />).</summary>
 		Type = 1 << 13,
-		/// <summary>To be added.</summary>
+		/// <summary>The phone numbers key (<see cref="Contacts.CNContactKey.PhoneNumbers" />).</summary>
 		PhoneNumbers = 1 << 14,
-		/// <summary>To be added.</summary>
+		/// <summary>The email addresses key (<see cref="Contacts.CNContactKey.EmailAddresses" />).</summary>
 		EmailAddresses = 1 << 15,
-		/// <summary>To be added.</summary>
+		/// <summary>The postal addresses key (<see cref="Contacts.CNContactKey.PostalAddresses" />).</summary>
 		PostalAddresses = 1 << 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The dates key (<see cref="Contacts.CNContactKey.Dates" />).</summary>
 		Dates = 1 << 17,
-		/// <summary>To be added.</summary>
+		/// <summary>The URL addresses key (<see cref="Contacts.CNContactKey.UrlAddresses" />).</summary>
 		UrlAddresses = 1 << 18,
-		/// <summary>To be added.</summary>
+		/// <summary>The relations key (<see cref="Contacts.CNContactKey.Relations" />).</summary>
 		Relations = 1 << 19,
-		/// <summary>To be added.</summary>
+		/// <summary>The social profiles key (<see cref="Contacts.CNContactKey.SocialProfiles" />).</summary>
 		SocialProfiles = 1 << 20,
-		/// <summary>To be added.</summary>
+		/// <summary>The instant message addresses key (<see cref="Contacts.CNContactKey.InstantMessageAddresses" />).</summary>
 		InstantMessageAddresses = 1 << 21,
 	}
 }

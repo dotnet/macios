@@ -337,37 +337,37 @@ namespace CoreMedia {
 	/// <summary>An enumeration whose values specify errors relating to <see cref="CoreMedia.CMSampleBuffer" />s.</summary>
 	[MacCatalyst (13, 1)]
 	public enum CMSampleBufferError : int {
-		/// <summary>To be added.</summary>
+		/// <summary>No error.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A memory allocation failed.</summary>
 		AllocationFailed = -12730,
-		/// <summary>To be added.</summary>
+		/// <summary>A required parameter is null or zero.</summary>
 		RequiredParameterMissing = -12731,
-		/// <summary>To be added.</summary>
+		/// <summary>The sample buffer already has a data buffer.</summary>
 		AlreadyHasDataBuffer = -12732,
-		/// <summary>To be added.</summary>
+		/// <summary>The sample buffer couldn't be made ready.</summary>
 		BufferNotReady = -12733,
-		/// <summary>To be added.</summary>
+		/// <summary>The sample index is less than zero, or greater than or equal to the number of samples.</summary>
 		SampleIndexOutOfRange = -12734,
-		/// <summary>To be added.</summary>
+		/// <summary>The sample buffer has no sample size information.</summary>
 		BufferHasNoSampleSizes = -12735,
-		/// <summary>To be added.</summary>
+		/// <summary>The sample buffer has no sample timing information.</summary>
 		BufferHasNoSampleTimingInfo = -12736,
-		/// <summary>To be added.</summary>
+		/// <summary>The output array isn't large enough.</summary>
 		ArrayTooSmall = -12737,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of entries in the timing or size array isn't 0, 1, or the number of samples.</summary>
 		InvalidEntryCount = -12738,
-		/// <summary>To be added.</summary>
+		/// <summary>The sample buffer can't be subdivided because it doesn't contain sample sizes. This can happen when the samples aren't contiguous, such as with non-interleaved audio.</summary>
 		CannotSubdivide = -12739,
-		/// <summary>To be added.</summary>
+		/// <summary>The sample buffer contains a non-numeric sample timing info.</summary>
 		SampleTimingInfoInvalid = -12740,
-		/// <summary>To be added.</summary>
+		/// <summary>The media type of the format description isn't valid for this operation.</summary>
 		InvalidMediaTypeForOperation = -12741,
-		/// <summary>To be added.</summary>
+		/// <summary>The sample buffer contains bad data.</summary>
 		InvalidSampleData = -12742,
-		/// <summary>To be added.</summary>
+		/// <summary>The format of the media doesn't match the format description.</summary>
 		InvalidMediaFormat = -12743,
-		/// <summary>To be added.</summary>
+		/// <summary>The sample buffer was invalidated.</summary>
 		Invalidated = -12744,
 	}
 

@@ -129,14 +129,13 @@ namespace GameKit {
 
 	// NSInteger -> GKLeaderboard.h
 	/// <summary>An enumeration whose values specify the amount of time to which a player's best score is restricted.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum GKLeaderboardTimeScope : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Only scores from the past 24 hours.</summary>
 		Today,
-		/// <summary>To be added.</summary>
+		/// <summary>Only scores from the past week.</summary>
 		Week,
-		/// <summary>To be added.</summary>
+		/// <summary>All scores.</summary>
 		AllTime,
 	}
 

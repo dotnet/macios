@@ -63,9 +63,10 @@ because it's not possible to use `dotnet publish` when running from the IDE.
 ## Compatibility and limitations
 
 Assembly preparation generates exclusions for native libraries embedded in binding
-assemblies, keeping them available for native linking without embedding them in the
-executable. When assembly preparation is disabled, ILLink removes these resources
-after extracting the libraries. Ordinary managed resources are preserved.
+assemblies and, for device and desktop builds, bundle resources extracted into the
+app. These resources remain available for extraction without being embedded in the
+executable. When assembly preparation is disabled, ILLink removes resources
+from the assemblies after extraction. Ordinary managed resources are preserved.
 
 There are no known issues specific to our platforms with NativeAOT; but the
 [limitations][2] are exactly the same as for other supported platforms.

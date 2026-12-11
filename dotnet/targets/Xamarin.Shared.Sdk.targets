@@ -440,6 +440,8 @@
 				_IsMultiRidBuild=true;
 				_IsUniversalBuild=$(_IsUniversalBuild);
 				RuntimeIdentifiers=;
+				_UnpackedResourcesCache=$(_UnpackedResourcesCache);
+				_UnpackedResourcesCacheDirectory=$(_UnpackedResourcesCacheDirectory);
 				_ProcessedBundleResourcesPath=$(_ProcessedBundleResourcesPath);
 				_ProcessedContentPath=$(_ProcessedContentPath);
 				_ProcessedImageAssetsPath=$(_ProcessedImageAssetsPath);
@@ -598,6 +600,7 @@
 		<_PrepareAssembliesForPreparationDependsOnExtra>
 			$(_PrepareAssembliesForPreparationDependsOnExtra);
 			_GenerateLinkerDependencyCache;
+			_LoadUnpackedLibraryResources;
 		</_PrepareAssembliesForPreparationDependsOnExtra>
 		<_PrepareAssembliesForPostProcessingDependsOn>
 			$(_PrepareAssembliesForPostProcessingDependsOn);

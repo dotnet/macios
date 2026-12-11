@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -53,6 +54,8 @@ public class AssemblyPreparer : IDisposable {
 
 	public List<AssemblyPreparerInfo> Assemblies { get; set; } = new List<AssemblyPreparerInfo> ();
 
+	public HashSet<(Guid ModuleVersionId, string ResourceName)> UnpackedResources { get; set; } = new ();
+
 	// The list of steps that were executed, along with how long each step took and whether it modified any assemblies.
 	public List<StepExecution> StepExecutions { get; } = new List<StepExecution> ();
 
@@ -77,6 +80,18 @@ public class AssemblyPreparer : IDisposable {
 					Assemblies.Add (apinfo);
 				}),
 				new LinkerConfiguration.SaveValue ((key, storage) => SaveAssemblies (key, storage, reproPath, Assemblies))
+			)},
+			{ "UnpackedResource", (
+				new LinkerConfiguration.LoadValue ((key, value) => {
+					var separator = value.IndexOf ('|');
+					if (separator < 0 || !Guid.TryParse (value [..separator], out var moduleVersionId))
+						throw ErrorHelper.CreateError (187, Errors.MX0187, key, value);
+					UnpackedResources.Add ((moduleVersionId, Uri.UnescapeDataString (value [(separator + 1)..])));
+				}),
+				new LinkerConfiguration.SaveValue ((key, storage) => {
+					foreach (var resource in UnpackedResources.OrderBy (v => v.ModuleVersionId).ThenBy (v => v.ResourceName))
+						storage.Add ($"{key}={resource.ModuleVersionId}|{Uri.EscapeDataString (resource.ResourceName)}");
+				})
 			)},
 		};
 		return dict;
@@ -165,7 +180,7 @@ public class AssemblyPreparer : IDisposable {
 		var steps = new List<ConfigurationAwareStep> {
 			// CollectAssembliesStep
 			new LoadAssembliesStep (),
-			new GenerateNativeAOTResourceSubstitutionsStep (),
+			new GenerateNativeAOTResourceSubstitutionsStep (UnpackedResources),
 		};
 		steps.Add (new ComputeMethodOverridesStep ());
 		steps.Add (new CoreTypeMapStep ());

@@ -5,7 +5,7 @@
 #
 # The script fails if:
 # * Address Sanitizer reported any problems.
-# * A test app didn't run to completion (for instance because it crashed).
+# * A test app didn't run to completion (for instance because it crashed or timed out).
 # Ordinary test failures are only reported as warnings, because the purpose
 # of this job is to find memory errors.
 #
@@ -18,9 +18,13 @@ TOP=$(pwd)
 TESTS=(monotouch-test introspection)
 PLATFORMS=(macOS MacCatalyst)
 
+# The maximum number of seconds each test app can run.
+TEST_TIMEOUT=${TEST_TIMEOUT:-3600}
+
 ASAN_REPORT_DIR=${ASAN_REPORT_DIR:-$TOP/asan-reports}
-rm -rf "$ASAN_REPORT_DIR"
 mkdir -p "$ASAN_REPORT_DIR"
+ASAN_REPORT_DIR=$(cd "$ASAN_REPORT_DIR" && pwd)
+rm -f "$ASAN_REPORT_DIR"/asan.* "$ASAN_REPORT_DIR/failures.txt"
 
 if ! grep -q "^ENABLE_ADDRESS_SANITIZER=1" configure.inc 2>/dev/null; then
 	echo "##vso[task.logissue type=error]The build wasn't configured with --enable-address-sanitizer."
@@ -59,19 +63,26 @@ for test in "${TESTS[@]}"; do
 		fi
 
 		echo "Running $name..."
-		rc=0
-		make -C "$dir" run-bare 2>&1 | tee "$log" || true
+		make -s -C "$dir" delete-saved-state
+		# This is what 'make run-bare' does, but we want the app's exit code, and a time limit:
+		# perl's alarm survives the exec, so the app is killed with SIGALRM if it takes too long.
+		set +e
+		(cd "$dir" && perl -e 'alarm shift; exec @ARGV' "$TEST_TIMEOUT" "$TOP/tools/spawner/spawner" "$executable" --autostart --autoexit) 2>&1 | tee "$log"
 		rc=${PIPESTATUS[0]}
-		reason=$(grep -oE "\[run-bare\] .*$" "$log" | tail -1 || true)
+		set -e
+		make -s -C "$dir" delete-saved-state
 
 		# The test apps exit with code 1 if any tests failed, so any other non-zero exit code
-		# (or a signal) means the app crashed, possibly after printing the test summary.
-		if ! grep -qE "(^|] )Tests run:" "$log"; then
-			echo "##vso[task.logissue type=error]$name didn't run to completion ($reason)."
-			FAILURES+=("$name: the test run didn't complete ($reason)")
-		elif [[ $rc -ne 0 ]] && ! grep -qE "\[run-bare\] Error 1$" "$log"; then
-			echo "##vso[task.logissue type=error]$name crashed after the test run ($reason)."
-			FAILURES+=("$name: the app crashed after the test run ($reason)")
+		# means the app crashed, possibly after printing the test summary.
+		if [[ $rc -eq 142 ]]; then
+			echo "##vso[task.logissue type=error]$name didn't finish within $TEST_TIMEOUT seconds."
+			FAILURES+=("$name: timed out after $TEST_TIMEOUT seconds")
+		elif ! grep -qE "(^|] )Tests run:" "$log"; then
+			echo "##vso[task.logissue type=error]$name didn't run to completion (exit code: $rc)."
+			FAILURES+=("$name: the test run didn't complete (exit code: $rc)")
+		elif [[ $rc -ne 0 && $rc -ne 1 ]]; then
+			echo "##vso[task.logissue type=error]$name crashed after the test run (exit code: $rc)."
+			FAILURES+=("$name: the app crashed after the test run (exit code: $rc)")
 		elif grep -qE "(^|] )Tests run:.* Failed: [1-9]" "$log"; then
 			echo "##vso[task.logissue type=warning]$name had test failures."
 			TEST_FAILURES+=("$name")

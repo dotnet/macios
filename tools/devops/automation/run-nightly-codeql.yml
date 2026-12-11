@@ -163,7 +163,6 @@ stages:
     displayName: Address Sanitizer
     timeoutInMinutes: 480
     pool:
-      os: macOS
       name: $(PRBuildPool)
       demands:
       - Agent.OS -equals Darwin

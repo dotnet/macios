@@ -130,6 +130,11 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			instance = project.CreateProjectInstance ();
 			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Retry after changing compiler arguments");
 			Assert.That (File.ReadAllText (outputPath).Trim (), Is.EqualTo ("changed"), "Changed compiler arguments force compilation");
+
+			project.SetProperty ("FilterReadyToRunAssemblies", "false");
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Build without filtering");
+			Assert.That (hashPath, Does.Not.Exist, "A build without filtering deletes the saved hash");
 		}
 	}
 }

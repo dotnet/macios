@@ -101,6 +101,13 @@
 		<ReadLinesFromFile File="$(_R2RInputHashFile)" Condition="Exists('$(_R2RInputHashFile)')">
 			<Output TaskParameter="Lines" ItemName="_PreviousR2RInputHash" />
 		</ReadLinesFromFile>
+		<!--
+			The .NET SDK writes the compiler arguments hash to this file before compiling, so read it before the SDK
+			updates it: if a cancelled build changed the compiler arguments, it won't match the saved value.
+		-->
+		<ReadLinesFromFile File="$(IntermediateOutputPath)$(MSBuildProjectName).ReadyToRunCompilerArguments.cache" Condition="Exists('$(IntermediateOutputPath)$(MSBuildProjectName).ReadyToRunCompilerArguments.cache')">
+			<Output TaskParameter="Lines" PropertyName="_R2RPreviousCompilerArgumentsHash" />
+		</ReadLinesFromFile>
 
 		<!-- Assume changed contents have a changed timestamp; keep the combined content hash so touched inputs don't trigger R2R compilation. -->
 		<GetCachedFileHash Files="@(_NonUserAssemblies)" CacheFile="$(_R2RInputHashesCacheFile)">
@@ -152,18 +159,17 @@
 	<!-- Touch R2R outputs when only user assemblies changed, so that R2R compilation is skipped. -->
 	<Target Name="_TouchR2ROutputs"
 			Condition="'$(FilterReadyToRunAssemblies)' == 'true' And '$(_R2RInputHashChanged)' == 'false'"
-			AfterTargets="_PrepareForReadyToRunCompilation"
+			AfterTargets="_CreateReadyToRunCompilerArgumentsCacheFile"
 			BeforeTargets="_CreateR2RImages">
 		<!--
-			The .NET SDK writes the compiler arguments to this file before compiling. If it doesn't match what we saved
-			after the last successful compilation, an earlier build changed the compiler arguments and didn't finish
-			compiling. In that case, don't touch the outputs, and delete the saved hash so that they're compiled again.
+			If the compiler arguments changed since the last successful compilation, either in this build or in an
+			earlier build that didn't finish, don't touch the outputs, and delete the saved hash so that they're
+			compiled again. _ReadyToRunCompilerArgumentsHash is computed by the .NET SDK (it's empty if the SDK
+			doesn't compute it).
 		-->
-		<ReadLinesFromFile File="$(IntermediateOutputPath)$(MSBuildProjectName).ReadyToRunCompilerArguments.cache" Condition="Exists('$(IntermediateOutputPath)$(MSBuildProjectName).ReadyToRunCompilerArguments.cache')">
-			<Output TaskParameter="Lines" PropertyName="_R2RPreviousCompilerArgumentsHash" />
-		</ReadLinesFromFile>
 		<PropertyGroup>
 			<_R2RCompilerArgumentsChanged Condition="'$(_PreviousR2RInputHashValue)' != '$(_R2RInputHash)|$(_R2RPreviousCompilerArgumentsHash)'">true</_R2RCompilerArgumentsChanged>
+			<_R2RCompilerArgumentsChanged Condition="'$(_PreviousR2RInputHashValue)' != '$(_R2RInputHash)|$(_ReadyToRunCompilerArgumentsHash)'">true</_R2RCompilerArgumentsChanged>
 		</PropertyGroup>
 		<Delete Files="$(_R2RInputHashFile)" Condition="'$(_R2RCompilerArgumentsChanged)' == 'true'" />
 		<ItemGroup Condition="'$(_R2RCompilerArgumentsChanged)' == 'true'">
@@ -176,6 +182,13 @@
 		</ItemGroup>
 		<Touch Files="@(_R2ROutputsToTouch)"
 			Condition="Exists('%(_R2ROutputsToTouch.Identity)')" />
+	</Target>
+
+	<!-- A build without assembly filtering writes to the same outputs, so the saved hash doesn't describe them anymore. -->
+	<Target Name="_DeleteR2RInputHash"
+			Condition="'$(_R2RInputHash)' == ''"
+			BeforeTargets="_CreateR2RImages">
+		<Delete Files="$(IntermediateOutputPath)r2r-compiled-input.hash" />
 	</Target>
 
 	<Target Name="_DedupUnrootedReadyToRunPublish"

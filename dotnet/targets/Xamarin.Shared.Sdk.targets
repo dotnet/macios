@@ -2653,7 +2653,7 @@
 		<MacDevMessage
 			Warning="true"
 			Condition="'@(_ExecutableProjectReference)' != ''"
-			ResourceName="W7239"
+			ResourceName="W7278"
 			FormatArguments="%(_ExecutableProjectReference.Identity)" />
 	</Target>
 

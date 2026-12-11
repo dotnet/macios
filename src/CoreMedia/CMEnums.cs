@@ -232,37 +232,37 @@ namespace CoreMedia {
 	/// <summary>Enumerates pixel formats.</summary>
 	[MacCatalyst (13, 1)]
 	public enum CMPixelFormat : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>32-bit ARGB.</summary>
 		AlphaRedGreenBlue32bits = 32,
-		/// <summary>To be added.</summary>
+		/// <summary>32-bit BGRA.</summary>
 		BlueGreenRedAlpha32bits = 1111970369, // 'BGRA'
-		/// <summary>To be added.</summary>
+		/// <summary>24-bit RGB.</summary>
 		RedGreenBlue24bits = 24,
-		/// <summary>To be added.</summary>
+		/// <summary>16-bit big-endian 5-5-5 RGB.</summary>
 		BigEndian555_16bits = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>16-bit big-endian 5-6-5 RGB.</summary>
 		BigEndian565_16bits = 1110783541, // 'B565'
-		/// <summary>To be added.</summary>
+		/// <summary>16-bit little-endian 5-5-5 RGB.</summary>
 		LittleEndian555_16bits = 1278555445, // 'L555'
-		/// <summary>To be added.</summary>
+		/// <summary>16-bit little-endian 5-6-5 RGB.</summary>
 		LittleEndian565_16bits = 1278555701, // 'L565'
-		/// <summary>To be added.</summary>
+		/// <summary>16-bit little-endian 5-5-5-1 RGBA.</summary>
 		LittleEndian5551_16bits = 892679473, // '5551'
-		/// <summary>To be added.</summary>
+		/// <summary>Component Y'CbCr 8-bit 4:2:2, ordered Cb Y'0 Cr Y'1.</summary>
 		YpCbCr422_8bits = 846624121, // '2vuy'
-		/// <summary>To be added.</summary>
+		/// <summary>Component Y'CbCr 8-bit 4:2:2, ordered Y'0 Cb Y'1 Cr.</summary>
 		YpCbCr422yuvs_8bits = 2037741171, // 'yuvs'
-		/// <summary>To be added.</summary>
+		/// <summary>Component Y'CbCr 8-bit 4:4:4.</summary>
 		YpCbCr444_8bits = 1983066168, // 'v308'
-		/// <summary>To be added.</summary>
+		/// <summary>Component Y'CbCrA 8-bit 4:4:4:4.</summary>
 		YpCbCrA4444_8bits = 1983131704, // 'v408'
-		/// <summary>To be added.</summary>
+		/// <summary>Component Y'CbCr 10-, 12-, 14- or 16-bit 4:2:2.</summary>
 		YpCbCr422_16bits = 1983000886, // 'v216'
-		/// <summary>To be added.</summary>
+		/// <summary>Component Y'CbCr 10-bit 4:2:2.</summary>
 		YpCbCr422_10bits = 1983000880, // 'v210'
-		/// <summary>To be added.</summary>
+		/// <summary>Component Y'CbCr 10-bit 4:4:4.</summary>
 		YpCbCr444_10bits = 1983131952, // 'v410'
-		/// <summary>To be added.</summary>
+		/// <summary>8-bit indexed gray, where white is zero.</summary>
 		IndexedGrayWhiteIsZero_8bits = 40,
 
 		// any new entries here might need new entries in the CMMediaSubType enum as well

@@ -115,14 +115,15 @@ namespace VideoToolbox {
 	/// <summary>Flags to control encoder in a decompression session</summary>
 	[Flags]
 	public enum VTDecodeFrameFlags : uint {
+		/// <summary>No flags.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Allow the video decoder to decode frames asynchronously. If this flag isn't set, the video decoder must emit every frame before returning.</summary>
 		EnableAsynchronousDecompression = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A hint that no image buffer should be emitted for this frame.</summary>
 		DoNotOutputFrame = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A hint that the video decoder can use a low-power mode that can't decode faster than real time.</summary>
 		OneTimeRealTimePlayback = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Allow the video decoder to delay frames indefinitely, until delayed frames are flushed or the session is invalidated. If this flag isn't set, the video decoder must emit every frame once it's decoded.</summary>
 		EnableTemporalProcessing = 1 << 3,
 	}
 

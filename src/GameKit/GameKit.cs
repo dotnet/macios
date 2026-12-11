@@ -334,22 +334,21 @@ namespace GameKit {
 
 	// NSInteger -> GKVoiceChat.h
 	/// <summary>An enumeration whose values specify the state of a <see cref="GameKit.GKVoiceChat" /> channel. (See <see cref="GameKit.GKPlayerStateUpdateHandler" />.)</summary>
-	/// <remarks>To be added.</remarks>
 	[Deprecated (PlatformName.iOS, 18, 0, message: "No longer supported.")]
 	[Deprecated (PlatformName.MacCatalyst, 18, 0, message: "No longer supported.")]
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "No longer supported.")]
 	[Deprecated (PlatformName.MacOSX, 15, 0, message: "No longer supported.")]
 	[Native]
 	public enum GKVoiceChatPlayerState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The player connected to the voice chat.</summary>
 		Connected,
-		/// <summary>To be added.</summary>
+		/// <summary>The player disconnected from the voice chat.</summary>
 		Disconnected,
-		/// <summary>To be added.</summary>
+		/// <summary>The player started speaking.</summary>
 		Speaking,
-		/// <summary>To be added.</summary>
+		/// <summary>The player stopped speaking.</summary>
 		Silent,
-		/// <summary>To be added.</summary>
+		/// <summary>The player is connecting to the voice chat.</summary>
 		Connecting,
 	}
 

@@ -106,24 +106,24 @@ namespace GameKit {
 
 	// untyped enum -> GKPublicConstants.h
 	/// <summary>An enumeration whose values specify the state of a peer-to-peer connection.</summary>
-	/// <remarks>To be added.</remarks>
-	/// <altmember cref="GameKit.GKSession.PeersWithConnectionState" />
-	/// <altmember cref="GameKit.GKSessionDelegate.PeerChangedState" />
+	/// <seealso cref="GameKit.GKSession.PeersWithConnectionState(GameKit.GKPeerConnectionState)" />
+	/// <seealso cref="GameKit.GKSessionDelegate.PeerChangedState(GameKit.GKSession,System.String,GameKit.GKPeerConnectionState)" />
 	[Deprecated (PlatformName.iOS, 7, 0)]
 	[Deprecated (PlatformName.TvOS, 9, 0)]
 	[Deprecated (PlatformName.MacOSX, 10, 10)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 	public enum GKPeerConnectionState {
-		/// <summary>To be added.</summary>
+		/// <summary>The peer isn't connected to the session, but is available to connect to.</summary>
 		Available,
-		/// <summary>To be added.</summary>
+		/// <summary>The peer is no longer available.</summary>
 		Unavailable,
-		/// <summary>To be added.</summary>
+		/// <summary>The peer is connected to the session.</summary>
 		Connected,
-		/// <summary>To be added.</summary>
+		/// <summary>The peer disconnected from the session.</summary>
 		Disconnected,
-		/// <summary>To be added.</summary>
+		/// <summary>The peer is waiting for the connection request to be accepted or denied.</summary>
 		Connecting,
+		/// <summary>The peer is connected to the session through a relay.</summary>
 		ConnectedRelay = 5,
 	}
 

@@ -537,7 +537,6 @@ F:GameKit.GKError.RestrictedToAutomatch
 F:GameKit.GKGameCenterViewControllerState.Dashboard
 F:GameKit.GKGameCenterViewControllerState.LocalPlayerFriendsList
 F:GameKit.GKGameCenterViewControllerState.LocalPlayerProfile
-F:GameKit.GKPeerConnectionState.ConnectedRelay
 F:HealthKit.HKCategoryTypeIdentifier.AbdominalCramps
 F:HealthKit.HKCategoryTypeIdentifier.Acne
 F:HealthKit.HKCategoryTypeIdentifier.AppetiteChanges

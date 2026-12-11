@@ -378,20 +378,19 @@ namespace GameKit {
 
 	// NSInteger -> GKTurnBasedMatch.h
 	/// <summary>An enumeration whose values specify the status of turn-based participants. (See <see cref="GameKit.GKTurnBasedParticipant.Status" />.)</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum GKTurnBasedParticipantStatus : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The status is unknown.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant was invited, but hasn't responded yet.</summary>
 		Invited,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant declined the invitation.</summary>
 		Declined,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant is waiting to be matched.</summary>
 		Matching,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant is active in the match.</summary>
 		Active,
-		/// <summary>To be added.</summary>
+		/// <summary>The participant is done with the match.</summary>
 		Done,
 	}
 

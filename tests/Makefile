@@ -176,7 +176,10 @@ endif
 	$(Q_GEN) cd $(TOP) && zip -9r --symlinks $(abspath $@).tmp ./tests/test-libraries
 ifndef ONLY_SHARPIE
 	$(Q_GEN) cd $(TOP) && find tests -regex 'tests/test-libraries/custom-type-assembly/.libs/.*dll' -exec zip -9r --symlinks $(abspath $@).tmp {} +
-	$(Q_GEN) cd $(TOP) && git ls-files -o -- 'tests/bindings-test/*.generated.cs' | zip -9r --symlinks $(abspath $@).tmp -@
+	$(Q_GEN) cd $(TOP) && git ls-files -o -- \
+		'tests/bindings-test/*.generated.cs' \
+		'tests/introspection/ApiStructSizeTest.generated.cs' \
+		| zip -9r --symlinks $(abspath $@).tmp -@
 endif
 	$(Q) mv "$@".tmp "$@"
 

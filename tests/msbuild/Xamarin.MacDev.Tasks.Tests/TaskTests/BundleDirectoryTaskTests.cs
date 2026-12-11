@@ -78,6 +78,8 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			framework.AddMetadata ("ReplaceDestinationDirectory", "true");
 			var resource = root.AddItem ("_ResolvedFileToPublishAlways", bundleResource);
 			resource.AddMetadata ("RelativePath", Path.GetRelativePath (appBundle, destinationResource));
+			var bundleResourceWithOutputPath = root.AddItem ("_BundleResourceWithOutputPath", sourceBinary);
+			bundleResourceWithOutputPath.AddMetadata ("OutputPath", Path.Combine (appBundle, "Example.Binary"));
 
 			var project = new Project (root, null, null, Engine.ProjectCollection);
 			var logger = new ErrorLogger ();

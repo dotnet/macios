@@ -1853,12 +1853,6 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
 {0} - The invalid native reference.
 Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
     </data>
-    <data name="E7239" xml:space="preserve">
-        <value>Cannot extract '{0}' from '{1}' because it would write outside the extraction directory '{2}'.</value>
-        <comment>{0} - The resource name inside the archive.
-{1} - The archive path.
-{2} - The extraction directory.</comment>
-    </data>
     <data name="M7205" xml:space="preserve">
         <value>Target '{0}' is not up-to-date: extraction stamp '{1}' is missing.</value>
         <comment>{0} - The extracted file or directory.
@@ -1889,5 +1883,11 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
 {0} - The source file path.
 {1} - The destination file path.
 {2} - The error message.</comment>
+    </data>
+    <data name="E7239" xml:space="preserve">
+        <value>Cannot extract '{0}' from '{1}' because it would write outside the extraction directory '{2}'.</value>
+        <comment>{0} - The resource name inside the archive.
+{1} - The archive path.
+{2} - The extraction directory.</comment>
     </data>
 </root>

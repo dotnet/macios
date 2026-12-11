@@ -71,6 +71,28 @@ namespace Xamarin.MacDev.Tasks {
 			AssertResourceDirectory (task.BindingResourcePath, symlinks);
 		}
 
+		[TestCase (null)]
+		[TestCase ("Statci")]
+		public void InvalidNativeReferenceKind (string kind)
+		{
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var library = Path.Combine (tmpdir, "library.a");
+			File.WriteAllText (library, "");
+			var nativeReference = new TaskItem (library);
+			if (kind is not null)
+				nativeReference.SetMetadata ("Kind", kind);
+			var task = CreateTask<CreateBindingResourcePackage> ();
+			task.Compress = "false";
+			task.BindingResourcePath = Path.Combine (tmpdir, "Binding.resources");
+			task.IntermediateOutputPath = Path.Combine (tmpdir, "obj");
+			task.NativeReferences = new ITaskItem [] { nativeReference };
+
+			ExecuteTask (task, expectedErrorCount: 1);
+
+			Assert.That (Engine.Logger.ErrorEvents.Single ().Message, Is.EqualTo ($"Unknown native reference type for '{kind}'."), "Error message");
+			Assert.That (Directory.Exists (task.BindingResourcePath), Is.False, "No invalid package");
+		}
+
 		[Test]
 		[TestCase (true)]
 		[TestCase (false)]
@@ -541,7 +563,7 @@ namespace Xamarin.MacDev.Tasks {
 		<ForceLoad></ForceLoad>
 		<Frameworks></Frameworks>
 		<IsCxx></IsCxx>
-		<Kind></Kind>
+		<Kind>Static</Kind>
 		<LinkerFlags></LinkerFlags>
 		<LinkWithSwiftSystemLibraries></LinkWithSwiftSystemLibraries>
 		<NeedsGccExceptionHandling></NeedsGccExceptionHandling>
@@ -552,7 +574,7 @@ namespace Xamarin.MacDev.Tasks {
 		<ForceLoad></ForceLoad>
 		<Frameworks></Frameworks>
 		<IsCxx></IsCxx>
-		<Kind></Kind>
+		<Kind>Dynamic</Kind>
 		<LinkerFlags></LinkerFlags>
 		<LinkWithSwiftSystemLibraries></LinkWithSwiftSystemLibraries>
 		<NeedsGccExceptionHandling></NeedsGccExceptionHandling>
@@ -563,7 +585,7 @@ namespace Xamarin.MacDev.Tasks {
 		<ForceLoad></ForceLoad>
 		<Frameworks></Frameworks>
 		<IsCxx></IsCxx>
-		<Kind></Kind>
+		<Kind>Framework</Kind>
 		<LinkerFlags></LinkerFlags>
 		<LinkWithSwiftSystemLibraries></LinkWithSwiftSystemLibraries>
 		<NeedsGccExceptionHandling></NeedsGccExceptionHandling>
@@ -581,17 +603,23 @@ namespace Xamarin.MacDev.Tasks {
 			// Full path
 			var fn = Path.Combine (tmpdir, "A.txt");
 			File.WriteAllText (fn, "ABCDEFGHIJKLMAAA");
-			rv.Add (new TaskItem (fn));
+			var item = new TaskItem (fn);
+			item.SetMetadata ("Kind", "Static");
+			rv.Add (item);
 
 			// Relative path
 			fn = Path.Combine (tmpdir, "B.txt");
 			File.WriteAllText (fn, "ABCDEFGHIJKLMBBB");
-			rv.Add (new TaskItem (Path.GetFileName (fn)));
+			item = new TaskItem (Path.GetFileName (fn));
+			item.SetMetadata ("Kind", "Dynamic");
+			rv.Add (item);
 
 			// Directory with symlink
 			var dir = Path.Combine (tmpdir, "C.framework");
 			Directory.CreateDirectory (dir);
-			rv.Add (new TaskItem (dir));
+			item = new TaskItem (dir);
+			item.SetMetadata ("Kind", "Framework");
+			rv.Add (item);
 			File.WriteAllText (Path.Combine (dir, "C.txt"), "ABCDEFGHIJKLMCCC");
 			if (symlinks) {
 				PathUtils.CreateSymlink (Path.Combine (dir, "LinkToC.txt"), "C.txt");

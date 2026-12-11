@@ -49056,7 +49056,6 @@ T:GameKit.GKGameActivityFindMatchHandler
 T:GameKit.GKGameActivityFindPlayersForHostedMatchHandler
 T:GameKit.GKGameCenterViewController
 T:GameKit.GKGameSession
-T:GameKit.GKGameSessionErrorCode
 T:GameKit.GKGameSessionSharingViewController
 T:GameKit.GKInvite
 T:GameKit.GKLeaderboard

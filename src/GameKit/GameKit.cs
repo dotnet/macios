@@ -262,6 +262,7 @@ namespace GameKit {
 		Reliable,
 	}
 
+	/// <summary>An enumeration whose values specify errors relating to <see cref="GameKit.GKGameSession" />.</summary>
 	[Deprecated (PlatformName.MacOSX, 10, 14)]
 	[Deprecated (PlatformName.TvOS, 12, 0)]
 	[Deprecated (PlatformName.iOS, 12, 0)]
@@ -269,37 +270,37 @@ namespace GameKit {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 	[ErrorDomain ("GKGameSessionErrorDomain")]
 	public enum GKGameSessionErrorCode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The player isn't authenticated.</summary>
 		NotAuthenticated = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The session was changed by another player at the same time.</summary>
 		SessionConflict = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The session isn't shared.</summary>
 		SessionNotShared = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The user cancelled the connection.</summary>
 		ConnectionCancelledByUser = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The connection failed.</summary>
 		ConnectionFailed = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The session already has the maximum number of connected players.</summary>
 		SessionHasMaxConnectedPlayers = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The data couldn't be sent because the player isn't connected.</summary>
 		SendDataNotConnected = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The data couldn't be sent because there are no recipients.</summary>
 		SendDataNoRecipients = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The data couldn't be sent because the recipients aren't reachable.</summary>
 		SendDataNotReachable = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>The data couldn't be sent because the send rate limit was reached.</summary>
 		SendRateLimitReached = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>The iCloud container is invalid.</summary>
 		BadContainer = 12,
-		/// <summary>To be added.</summary>
+		/// <summary>The iCloud storage quota was exceeded.</summary>
 		CloudQuotaExceeded = 13,
-		/// <summary>To be added.</summary>
+		/// <summary>A network error occurred.</summary>
 		NetworkFailure = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>iCloud Drive is disabled.</summary>
 		CloudDriveDisabled = 15,
-		/// <summary>To be added.</summary>
+		/// <summary>The session is invalid.</summary>
 		InvalidSession = 16,
 	}
 

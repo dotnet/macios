@@ -623,7 +623,7 @@ namespace Xamarin.Linker {
 						typeMapAssembly.CustomAttributes.Add (attribute);
 					}
 
-					if (objcType.IsProtocol && objcType.ProtocolWrapperType is not null) {
+					if (objcType.IsProtocol) {
 						/*
 						 * [..._Proxy]
 						 * sealed class ..._Proxy : ProtocolProxyAttribute {
@@ -649,8 +649,11 @@ namespace Xamarin.Linker {
 						createObjectMethod.AddParameter (abr.System_IntPtr); // handle
 						createObjectMethod.AddParameter (abr.System_Boolean); // owns
 						createObjectMethod.CreateBody (out il);
-						var protocolWrapperType = objcType.ProtocolWrapperType.Resolve ();
-						if (protocolWrapperType.HasGenericParameters) {
+						var protocolWrapperType = objcType.ProtocolWrapperType?.Resolve ();
+						if (protocolWrapperType is null) {
+							il.Append (il.Create (OpCodes.Ldnull));
+							il.Append (il.Create (OpCodes.Ret));
+						} else if (protocolWrapperType.HasGenericParameters) {
 							EmitThrowCannotConstructGenericType (il, protocolWrapperType);
 						} else {
 							var nativeHandleCtor = AppBundleRewriter.FindINativeObjectConstructor (protocolWrapperType);
@@ -697,10 +700,12 @@ namespace Xamarin.Linker {
 						 *
 						 * [assembly: TypeMapAssociation<ProtocolAttribute> (typeof (...), typeof (...))]
 						 */
-						attribute = abr.CreateAttribute (CreateMethodReference (abr.TypeMapAssociationAttribute_1_Constructor_Type_Type, abr.Foundation_ProtocolAttribute));
-						attribute.ConstructorArguments.Add (new CustomAttributeArgument (abr.System_Type, trImported));
-						attribute.ConstructorArguments.Add (new CustomAttributeArgument (abr.System_Type, abr.CurrentAssembly.MainModule.ImportReference (objcType.ProtocolWrapperType)));
-						typeMapAssembly.CustomAttributes.Add (attribute);
+						if (objcType.ProtocolWrapperType is not null) {
+							attribute = abr.CreateAttribute (CreateMethodReference (abr.TypeMapAssociationAttribute_1_Constructor_Type_Type, abr.Foundation_ProtocolAttribute));
+							attribute.ConstructorArguments.Add (new CustomAttributeArgument (abr.System_Type, trImported));
+							attribute.ConstructorArguments.Add (new CustomAttributeArgument (abr.System_Type, abr.CurrentAssembly.MainModule.ImportReference (objcType.ProtocolWrapperType)));
+							typeMapAssembly.CustomAttributes.Add (attribute);
+						}
 
 						// We also add the proxy type as an attribute to the type, as a workaround for https://github.com/dotnet/runtime/issues/127004
 						// Tracking issue: https://github.com/dotnet/macios/issues/25276

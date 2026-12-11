@@ -3252,13 +3252,25 @@ public partial class Generator : IMemberGatherer {
 
 	static char [] newlineTab = new char [] { '\n', '\t' };
 
-	void Inject<T> (MethodInfo method) where T : SnippetAttribute
+	void Inject<T> (MemberInfo method) where T : SnippetAttribute
 	{
 		var snippets = AttributeManager.GetCustomAttributes<T> (method);
 		if (snippets.Length == 0)
 			return;
 		foreach (SnippetAttribute snippet in snippets)
 			Inject (snippet);
+	}
+
+	void InjectConstructorSnippet (Type type)
+	{
+		indent++;
+		Inject<ConstructorSnippetAttribute> (type);
+		indent--;
+	}
+
+	bool IsConstructorOptimizable (Type type)
+	{
+		return AttributeManager.GetCustomAttributes<ConstructorSnippetAttribute> (type).All (v => v.Optimizable);
 	}
 
 	void Inject (SnippetAttribute snippet)
@@ -3616,6 +3628,8 @@ public partial class Generator : IMemberGatherer {
 		}
 
 		indent++;
+		if (minfo.is_ctor && !minfo.is_protocol_member)
+			Inject<ConstructorSnippetAttribute> (type);
 		// if the namespace/type needs it and if the member is NOT marked as safe (don't check)
 		// if the namespace/type does NOT need it and if the member is marked as NOT safe (do check)
 		if (type_needs_thread_checks ? (minfo.threadCheck != ThreadCheck.Off) : (minfo.threadCheck == ThreadCheck.On))
@@ -4729,7 +4743,7 @@ public partial class Generator : IMemberGatherer {
 		if (minfo.is_factory_method)
 			mod = minfo.is_ctor ? "internal" : "";
 
-		print_generated_code (optimizable: IsOptimizable (minfo.mi));
+		print_generated_code (optimizable: IsOptimizable (minfo.mi) && (!minfo.is_ctor || IsConstructorOptimizable (minfo.type)));
 		print ("{0} {1}{2}{3}",
 			   mod,
 			   minfo.GetModifiers (),
@@ -6350,13 +6364,14 @@ public partial class Generator : IMemberGatherer {
 							if (BindingTouch.SupportsXmlDocumentation) {
 								sw.WriteLine ($"\t\t/// <summary>Creates a new <see cref=\"{class_name.Replace ('<', '{').Replace ('>', '}')}\" /> with default values.</summary>");
 							}
-							GeneratedCode (sw, 2);
+							GeneratedCode (sw, 2, optimizable: IsConstructorOptimizable (type));
 							if (AttributeManager.HasAttribute<DesignatedDefaultCtorAttribute> (type))
 								sw.WriteLine ("\n\n[DesignatedInitializer]");
 							sw.WriteLine ("\t\t[EditorBrowsable (EditorBrowsableState.Advanced)]");
 							sw.WriteLine ("\t\t[Export (\"init\")]");
 							sw.WriteLine ("\t\t{0} {1} () : base (NSObjectFlag.Empty)", v, TypeName);
 							sw.WriteLine ("\t\t{");
+							InjectConstructorSnippet (type);
 							if (is_direct_binding_value is not null)
 								sw.WriteLine ("\t\t\tIsDirectBinding = {0};", is_direct_binding_value);
 							if (debug)
@@ -6370,13 +6385,14 @@ public partial class Generator : IMemberGatherer {
 							if (BindingTouch.SupportsXmlDocumentation) {
 								sw.WriteLine ($"\t\t/// <summary>Creates a new <see cref=\"{class_name.Replace ('<', '{').Replace ('>', '}')}\" /> with default values.</summary>");
 							}
-							GeneratedCode (sw, 2);
+							GeneratedCode (sw, 2, optimizable: IsConstructorOptimizable (type));
 							if (AttributeManager.HasAttribute<DesignatedDefaultCtorAttribute> (type))
 								sw.WriteLine ("\t\t[DesignatedInitializer]");
 							sw.WriteLine ("\t\t[EditorBrowsable (EditorBrowsableState.Advanced)]");
 							sw.WriteLine ("\t\t[Export (\"init\")]");
 							sw.WriteLine ("\t\t{0} {1} () : base (NSObjectFlag.Empty)", v, TypeName);
 							sw.WriteLine ("\t\t{");
+							InjectConstructorSnippet (type);
 							if (type_needs_thread_checks) {
 								sw.Write ("\t\t\t");
 								GenerateThreadCheck (sw);
@@ -6401,12 +6417,13 @@ public partial class Generator : IMemberGatherer {
 								sw.WriteLine ($"\t\t///   <para>The state of this object can also be serialized by using the <see cref=\"Foundation.INSCoding.EncodeTo\" /> companion method.</para>");
 								sw.WriteLine ($"\t\t/// </remarks>");
 							}
-							GeneratedCode (sw, 2);
+							GeneratedCode (sw, 2, optimizable: IsConstructorOptimizable (type));
 							sw.WriteLine ("\t\t[DesignatedInitializer]");
 							sw.WriteLine ("\t\t[EditorBrowsable (EditorBrowsableState.Advanced)]");
 							sw.WriteLine ("\t\t[Export (\"initWithCoder:\")]");
 							sw.WriteLine ("\t\t{0} {1} (NSCoder coder) : base (NSObjectFlag.Empty)", v, TypeName);
 							sw.WriteLine ("\t\t{");
+							InjectConstructorSnippet (type);
 							if (nscoding) {
 								if (debug)
 									sw.WriteLine ("\t\t\tConsole.WriteLine (\"{0}.ctor (NSCoder)\");", TypeName);
@@ -6479,10 +6496,11 @@ public partial class Generator : IMemberGatherer {
 							sw.WriteLine ("\t\t///     </example>");
 							sw.WriteLine ("\t\t/// </remarks>");
 						}
-						GeneratedCode (sw, 2);
+						GeneratedCode (sw, 2, optimizable: IsConstructorOptimizable (type));
 						sw.WriteLine ("\t\t[EditorBrowsable (EditorBrowsableState.Advanced)]");
 						sw.WriteLine ("\t\tprotected {0} (NSObjectFlag t) : base (t)", TypeName);
 						sw.WriteLine ("\t\t{");
+						InjectConstructorSnippet (type);
 						if (is_direct_binding_value is not null)
 							sw.WriteLine ("\t\t\tIsDirectBinding = {0};", is_direct_binding_value);
 						WriteMarkDirtyIfDerived (sw, type);
@@ -6500,13 +6518,14 @@ public partial class Generator : IMemberGatherer {
 						sw.WriteLine ("\t\t///     </para>");
 						sw.WriteLine ("\t\t/// </remarks>");
 					}
-					GeneratedCode (sw, 2);
+					GeneratedCode (sw, 2, optimizable: IsConstructorOptimizable (type));
 					sw.WriteLine ("\t\t[EditorBrowsable (EditorBrowsableState.Advanced)]");
 					sw.Write ($"\t\t");
 					if (!is_sealed)
 						sw.Write ("protected ");
 					sw.WriteLine ($"internal {TypeName} ({NativeHandleType} handle) : base (handle)");
 					sw.WriteLine ("\t\t{");
+					InjectConstructorSnippet (type);
 					if (is_direct_binding_value is not null)
 						sw.WriteLine ("\t\t\tIsDirectBinding = {0};", is_direct_binding_value);
 					WriteMarkDirtyIfDerived (sw, type);

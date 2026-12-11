@@ -598,6 +598,14 @@ public class PostSnippetAttribute : SnippetAttribute {
 	public PostSnippetAttribute (string s) : base (s) { }
 }
 
+/// <summary>Inserts code at the start of every generated instance constructor, after the base constructor returns.</summary>
+[AttributeUsage (AttributeTargets.Interface, AllowMultiple = true)]
+public class ConstructorSnippetAttribute : SnippetAttribute {
+	/// <summary>Creates a constructor snippet.</summary>
+	/// <param name="code">The code to insert. It must tolerate constructor chaining on the same instance.</param>
+	public ConstructorSnippetAttribute (string code) : base (code) { }
+}
+
 //
 // Code to run from a generated Dispose method, before any generated code is executed
 // Adding this attribute will, by default, make the method non-optimizable by the SDK tools

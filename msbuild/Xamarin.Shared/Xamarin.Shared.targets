@@ -3185,7 +3185,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<ItemGroup>
 			<!-- The inner builds of a multi-RID build return where they stored their post-processing items.
 			     Don't compute the path here: the outer build's output path might already contain a RID
-			     (when archiving, for instance). -->
+			     (when the project file sets RuntimeIdentifier, for instance). -->
 			<_AppPostProcessingItemsPathFromRuntimeIdentifiers Include="@(_AssemblyPublishDirectories->'%(PostProcessingItemsPath)')" Condition="'$(OutputType)' == 'Exe' And '%(_AssemblyPublishDirectories.PostProcessingItemsPath)' != '' And Exists('%(_AssemblyPublishDirectories.PostProcessingItemsPath)')" />
 		</ItemGroup>
 		<ReadItemsFromFile File="@(_AppPostProcessingItemsPathFromRuntimeIdentifiers)" Condition="'@(_AppPostProcessingItemsPathFromRuntimeIdentifiers->Count())' != '0'">

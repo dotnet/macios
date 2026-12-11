@@ -8153,7 +8153,6 @@ M:CoreFoundation.DispatchData.FromReadOnlySpan(System.ReadOnlySpan{System.Byte})
 M:CoreFoundation.DispatchData.ToArray
 M:CoreFoundation.DispatchIO.Read(System.Int32,System.UIntPtr,CoreFoundation.DispatchQueue,CoreFoundation.DispatchIOHandler)
 M:CoreFoundation.DispatchQueue.Attributes.#ctor
-M:CoreFoundation.DispatchQueue.GetGlobalQueue(CoreFoundation.DispatchQualityOfService)
 M:CoreFoundation.NativeObject.#ctor(ObjCRuntime.NativeHandle,System.Boolean,System.Boolean)
 M:CoreFoundation.NativeObject.#ctor(ObjCRuntime.NativeHandle,System.Boolean)
 M:CoreFoundation.OSLog.#ctor(System.String,System.String)

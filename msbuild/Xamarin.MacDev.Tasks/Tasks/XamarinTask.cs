@@ -324,7 +324,8 @@ namespace Xamarin.MacDev.Tasks {
 		// It returns an AbsolutePath, so that the MSBuild task analyzer knows that the result is an absolute path.
 		internal static AbsolutePath GetFullPath (string path)
 		{
-			if (string.IsNullOrEmpty (path))
+			// Return absolute paths as-is: TaskItem would also change any backslashes into forward slashes.
+			if (string.IsNullOrEmpty (path) || Path.IsPathRooted (path))
 				return new AbsolutePath (path);
 			// TaskItem expects an escaped item spec, so escape '%' to make sure nothing in the path is unescaped.
 			return new AbsolutePath (new TaskItem (path.Replace ("%", "%25")).GetMetadata ("FullPath"));

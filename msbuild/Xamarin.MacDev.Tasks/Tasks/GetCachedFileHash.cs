@@ -83,6 +83,7 @@ namespace Xamarin.MacDev.Tasks {
 			foreach (var (file, info) in filesToHash) {
 				var hash = ComputeHash (info);
 				file.SetMetadata ("FileHash", hash);
+				file.SetMetadata ("FileHashAlgorithm", "SHA256");
 				current [info.FullName].Hash = hash;
 			}
 

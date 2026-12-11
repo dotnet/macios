@@ -28,6 +28,7 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (initial.FilesHashed, Is.EqualTo (2), "Initial build");
 			var firstHash = initial.Items [0].GetMetadata ("FileHash");
 			var secondHash = initial.Items [1].GetMetadata ("FileHash");
+			Assert.That (initial.Items [0].GetMetadata ("FileHashAlgorithm"), Is.EqualTo ("SHA256"), "Hash algorithm");
 			Assert.That (firstHash, Is.EqualTo ("A7937B64B8CAA58F03721BB6BACF5C78CB235FEBE0E70B1B84CD99541461A08E"), "SHA256 of 'first'");
 
 			var unchanged = Hash (cache, second, first);

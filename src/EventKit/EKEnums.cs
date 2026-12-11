@@ -149,11 +149,17 @@ namespace EventKit {
 		EventStoreNotAuthorized,
 		/// <summary>The operating system does not support this operation.</summary>
 		OSNotSupported,
+		/// <summary>The calendar used to reply to an invitation is invalid.</summary>
 		InvalidInviteReplyCalendar,
+		/// <summary>The notification collection doesn't have the notifications collection flag set.</summary>
 		NotificationsCollectionFlagNotSet,
+		/// <summary>The source of an object doesn't match the source of its container.</summary>
 		SourceMismatch,
+		/// <summary>The notification collection that contains a notification doesn't match the collection being saved.</summary>
 		NotificationCollectionMismatch,
+		/// <summary>The notification was saved without first adding it to a notification collection and saving that collection.</summary>
 		NotificationSavedWithoutCollection,
+		/// <summary>A reminder alarm can't have an email address or a URL.</summary>
 		ReminderAlarmContainsEmailOrUrl,
 	}
 
@@ -333,6 +339,7 @@ namespace EventKit {
 #if MONOMAC
 	// untyped enum -> EKTypes.h (but not in the iOS SDK, only OSX)
 	// turned into a typed (NSInteger) enum in El Capitan (and also an NSInteger in watchOS)
+	/// <summary>Specifies the kind of action an alarm takes when it fires.</summary>
 	[Native]
 	public enum EKAlarmType : long {
 		/// <summary>A display alarm that shows a visual notification.</summary>
@@ -357,9 +364,11 @@ namespace EventKit {
 		Denied,
 		/// <summary>The user has granted access.</summary>
 		Authorized,
+		/// <summary>The app can add new items, but it can't read existing items.</summary>
 		WriteOnly,
 	}
 
+	/// <summary>Specifies the delivery status of a scheduling message sent to an event participant.</summary>
 	[Native]
 	public enum EKParticipantScheduleStatus : long {
 		/// <summary>No scheduling status.</summary>
@@ -382,6 +391,7 @@ namespace EventKit {
 		RecipientNotAllowed,
 	}
 
+	/// <summary>Specifies the priority of a reminder.</summary>
 	[Native]
 	public enum EKReminderPriority : ulong {
 		/// <summary>No priority set.</summary>

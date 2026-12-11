@@ -2,7 +2,6 @@
 namespace NetworkExtension {
 
 	/// <summary>Enumeration of error conditions relating to the VPN configuration.</summary>
-	/// <remarks>To be added.</remarks>
 	[ErrorDomain ("NEVPNErrorDomain")]
 	[Native]
 	public enum NEVpnError : long {
@@ -21,7 +20,6 @@ namespace NetworkExtension {
 	}
 
 	/// <summary>Enumerates the state of a VPN connection.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NEVpnStatus : long {
 		/// <summary>The VPN configuration is invalid or disabled.</summary>
@@ -39,7 +37,6 @@ namespace NetworkExtension {
 	}
 
 	/// <summary>Enumerates supported techniques for authenticating Internet Key Exchange.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NEVpnIkeAuthenticationMethod : long {
 		/// <summary>In IKEv2, supports extended authentication if <see cref="NetworkExtension.NEVpnProtocolIpSec.UseExtendedAuthentication" /> is <see langword="true" />.</summary>
@@ -51,34 +48,33 @@ namespace NetworkExtension {
 	}
 
 	/// <summary>Enumerates the algorithms that can be used for <see cref="NetworkExtension.NEVpnIke2SecurityAssociationParameters.EncryptionAlgorithm" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native ("NEVPNIKEv2EncryptionAlgorithm")]
 	public enum NEVpnIke2EncryptionAlgorithm : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Data Encryption Standard (DES).</summary>
 		[NoTV]
 		[Deprecated (PlatformName.iOS, 26, 0, "Not supported anymore.")]
 		[Deprecated (PlatformName.MacOSX, 26, 0, "Not supported anymore.")]
 		[Deprecated (PlatformName.MacCatalyst, 26, 0, "Not supported anymore.")]
 		DES = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Triple Data Encryption Algorithm (3DES).</summary>
 		[NoTV]
 		[Deprecated (PlatformName.iOS, 26, 0, "Not supported anymore.")]
 		[Deprecated (PlatformName.MacOSX, 26, 0, "Not supported anymore.")]
 		[Deprecated (PlatformName.MacCatalyst, 26, 0, "Not supported anymore.")]
 		TripleDES = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Advanced Encryption Standard with a 128-bit key (AES-128).</summary>
 		AES128 = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Advanced Encryption Standard with a 256-bit key (AES-256).</summary>
 		AES256 = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>AES-128 in Galois/Counter Mode (AES-128-GCM).</summary>
 		AES128GCM = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>AES-256 in Galois/Counter Mode (AES-256-GCM).</summary>
 		AES256GCM = 6,
+		/// <summary>ChaCha20 with Poly1305 authentication (ChaCha20-Poly1305).</summary>
 		ChaCha20Poly1305 = 7,
 	}
 
 	/// <summary>Enumerates the valid integrity algorithms for <see cref="NetworkExtension.NEVpnIke2SecurityAssociationParameters.IntegrityAlgorithm" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native ("NEVPNIKEv2IntegrityAlgorithm")]
 	public enum NEVpnIke2IntegrityAlgorithm : long {
 		/// <summary>Indicates the SHA-1 96-bit algorithm.</summary>
@@ -102,82 +98,80 @@ namespace NetworkExtension {
 	}
 
 	/// <summary>Enumerates the frequencies with which the connection attempts to detect dead peers.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native ("NEVPNIKEv2DeadPeerDetectionRate")]
 	public enum NEVpnIke2DeadPeerDetectionRate : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Don't run dead peer detection.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Run dead peer detection every 30 minutes. If the peer doesn't respond, retry 5 times at 1-second intervals before considering the peer dead.</summary>
 		Low = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Run dead peer detection every 10 minutes. If the peer doesn't respond, retry 5 times at 1-second intervals before considering the peer dead.</summary>
 		Medium = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Run dead peer detection every minute. If the peer doesn't respond, retry 5 times at 1-second intervals before considering the peer dead.</summary>
 		High = 3,
 	}
 
 	/// <summary>Enumeration of Diffie Hellman groups, which determine encryption strength.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native ("NEVPNIKEv2DiffieHellmanGroup")]
 	public enum NEVpnIke2DiffieHellman : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Group 0, which isn't a valid Diffie-Hellman group.</summary>
 		Invalid = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Group 0, which isn't a valid Diffie-Hellman group. This is the same as <see cref="Invalid" />.</summary>
 		Group0 = Invalid,
-		/// <summary>To be added.</summary>
+		/// <summary>Diffie-Hellman group 1 (768-bit MODP).</summary>
 		[NoTV]
 		[Deprecated (PlatformName.iOS, 26, 0, "Groups less than 14 are not supported anymore.")]
 		[Deprecated (PlatformName.MacOSX, 26, 0, "Groups less than 14 are not supported anymore.")]
 		[Deprecated (PlatformName.MacCatalyst, 26, 0, "Groups less than 14 are not supported anymore.")]
 		Group1 = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Diffie-Hellman group 2 (1024-bit MODP).</summary>
 		[NoTV]
 		[Deprecated (PlatformName.iOS, 26, 0, "Groups less than 14 are not supported anymore.")]
 		[Deprecated (PlatformName.MacOSX, 26, 0, "Groups less than 14 are not supported anymore.")]
 		[Deprecated (PlatformName.MacCatalyst, 26, 0, "Groups less than 14 are not supported anymore.")]
 		Group2 = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Diffie-Hellman group 5 (1536-bit MODP).</summary>
 		[NoTV]
 		[Deprecated (PlatformName.iOS, 26, 0, "Groups less than 14 are not supported anymore.")]
 		[Deprecated (PlatformName.MacOSX, 26, 0, "Groups less than 14 are not supported anymore.")]
 		[Deprecated (PlatformName.MacCatalyst, 26, 0, "Groups less than 14 are not supported anymore.")]
 		Group5 = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Diffie-Hellman group 14 (2048-bit MODP).</summary>
 		Group14 = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>Diffie-Hellman group 15 (3072-bit MODP).</summary>
 		Group15 = 15,
-		/// <summary>To be added.</summary>
+		/// <summary>Diffie-Hellman group 16 (4096-bit MODP).</summary>
 		Group16 = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>Diffie-Hellman group 17 (6144-bit MODP).</summary>
 		Group17 = 17,
-		/// <summary>To be added.</summary>
+		/// <summary>Diffie-Hellman group 18 (8192-bit MODP).</summary>
 		Group18 = 18,
-		/// <summary>To be added.</summary>
+		/// <summary>Diffie-Hellman group 19 (256-bit random ECP).</summary>
 		Group19 = 19,
-		/// <summary>To be added.</summary>
+		/// <summary>Diffie-Hellman group 20 (384-bit random ECP).</summary>
 		Group20 = 20,
-		/// <summary>To be added.</summary>
+		/// <summary>Diffie-Hellman group 21 (521-bit random ECP).</summary>
 		Group21 = 21,
+		/// <summary>Diffie-Hellman group 31 (Curve25519).</summary>
 		Group31 = 31,
+		/// <summary>Diffie-Hellman group 32 (Curve448).</summary>
 		[TV (17, 0), iOS (17, 0)]
 		Group32 = 32,
 	}
 
 	/// <summary>Enumerates the <see cref="NetworkExtension.NEOnDemandRule.Action" /> values of a <see cref="NetworkExtension.NEOnDemandRule" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NEOnDemandRuleAction : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Start the VPN connection.</summary>
 		Connect = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't start the VPN connection, and disconnect it if it's connected.</summary>
 		Disconnect = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Start the VPN connection after evaluating the destination host against the rule's connection rules.</summary>
 		EvaluateConnection = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't start the VPN connection, and leave it in its current state.</summary>
 		Ignore = 4,
 	}
 
 	/// <summary>Enumerates the valid network interface types.</summary>
-	/// <remarks>To be added.</remarks>
 	[TV (17, 0)]
 	[Native]
 	public enum NEOnDemandRuleInterfaceType : long {
@@ -194,7 +188,6 @@ namespace NetworkExtension {
 	}
 
 	/// <summary>Enumerates behavior if the matching host name cannot be resolved.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NEEvaluateConnectionRuleAction : long {
 		/// <summary>Attempts to start the VPN connection if the host name cannot be resolved.</summary>
@@ -204,19 +197,20 @@ namespace NetworkExtension {
 	}
 
 	/// <summary>Enumerates the cryptographic algorithm associated with the certificate.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native ("NEVPNIKEv2CertificateType")] // NSInteger
 	public enum NEVpnIke2CertificateType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>RSA.</summary>
 		RSA = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>ECDSA with the P-256 curve.</summary>
 		ECDSA256 = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>ECDSA with the P-384 curve.</summary>
 		ECDSA384 = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>ECDSA with the P-521 curve.</summary>
 		ECDSA521 = 4,
+		/// <summary>EdDSA with the Curve25519 Edwards curve (Ed25519).</summary>
 		[NoTV]
 		Ed25519 = 5,
+		/// <summary>RSA-PSS.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		Rsapss = 6,
 	}
@@ -237,47 +231,47 @@ namespace NetworkExtension {
 		Stale = 3,
 		/// <summary>The configuration could not be removed.</summary>
 		CannotBeRemoved = 4,
+		/// <summary>The app doesn't have permission to perform the operation.</summary>
 		ConfigurationPermissionDenied = 5,
+		/// <summary>An internal configuration error occurred.</summary>
 		ConfigurationInternalError = 6,
 	}
 
 	/// <summary>Enumerates network tunnel errors.</summary>
-	/// <remarks>To be added.</remarks>
 	[ErrorDomain ("NETunnelProviderErrorDomain")]
 	[Native]
 	public enum NETunnelProviderError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No error occurred.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The tunnel network settings are invalid.</summary>
 		Invalid = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The request to set or clear the tunnel network settings was canceled.</summary>
 		Canceled = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The request to set or clear the tunnel network settings failed.</summary>
 		Failed = 3,
 	}
 
-	/// <summary>Enumerates <see cref="NetworkExtension.NEAppProxyFlow" /> error codes.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Enumerates <c>NEAppProxyFlow</c> error codes.</summary>
 	[ErrorDomain ("NEAppProxyErrorDomain")]
 	[Native]
 	public enum NEAppProxyFlowError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No error occurred.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The flow isn't fully open.</summary>
 		NotConnected = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The remote peer reset the flow.</summary>
 		PeerReset = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The remote peer can't be reached.</summary>
 		HostUnreachable = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>An invalid argument was passed to a <c>NEAppProxyFlow</c> method.</summary>
 		InvalidArgument = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The flow was aborted.</summary>
 		Aborted = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The flow was refused.</summary>
 		Refused = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The flow timed out.</summary>
 		TimedOut = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>An internal error occurred.</summary>
 		Internal = 8,
 		// iOS 9.3
 		/// <summary>The datagram was too large.</summary>
@@ -287,7 +281,6 @@ namespace NetworkExtension {
 	}
 
 	/// <summary>Enumerates reasons that a provider extension has stopped.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NEProviderStopReason : long {
 		/// <summary>An unspecified failure occurred, or no failure occurred.</summary>
@@ -320,14 +313,16 @@ namespace NetworkExtension {
 		UserSwitch = 13,
 		/// <summary>The network connection failed.</summary>
 		ConnectionFailed = 14,
+		/// <summary>The device went to sleep, and the configuration disconnects on sleep.</summary>
 		Sleep = 15,
+		/// <summary>The provider is being updated.</summary>
 		AppUpdate = 16,
+		/// <summary>An internal error occurred in the NetworkExtension framework.</summary>
 		[iOS (18, 1), MacCatalyst (18, 1), TV (18, 1), Mac (15, 1)]
 		InternalError = 17,
 	}
 
 	/// <summary>Enumerates status information about network connection paths.</summary>
-	/// <remarks>To be added.</remarks>
 	[Deprecated (PlatformName.iOS, 18, 0, message: "Use 'Network.NWPathStatus' instead.")]
 	[Deprecated (PlatformName.MacCatalyst, 18, 0, message: "Use 'Network.NWPathStatus' instead.")]
 	[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'Network.NWPathStatus' instead.")]
@@ -345,7 +340,6 @@ namespace NetworkExtension {
 	}
 
 	/// <summary>Enumerates states that can be encountered while establishing a TCP connection.</summary>
-	/// <remarks>To be added.</remarks>
 	[Deprecated (PlatformName.iOS, 18, 0, message: "Use 'Network.NWConnectionState' instead.")]
 	[Deprecated (PlatformName.MacCatalyst, 18, 0, message: "Use 'Network.NWConnectionState' instead.")]
 	[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'Network.NWConnectionState' instead.")]
@@ -367,7 +361,6 @@ namespace NetworkExtension {
 	}
 
 	/// <summary>Enumerates states that can be encountered while establishing a UDP connection.</summary>
-	/// <remarks>To be added.</remarks>
 	[Deprecated (PlatformName.iOS, 18, 0, message: "Use 'Network.NWConnectionState' instead.")]
 	[Deprecated (PlatformName.MacCatalyst, 18, 0, message: "Use 'Network.NWConnectionState' instead.")]
 	[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'Network.NWConnectionState' instead.")]
@@ -396,6 +389,7 @@ namespace NetworkExtension {
 		DestinationIP = 1,
 		/// <summary>Indicates that network traffic should be routed according to the source application IP version.</summary>
 		SourceApplication = 2,
+		/// <summary>Route network traffic to the tunnel or proxy based on the <c>NENetworkRule</c> objects that the provider specifies.</summary>
 		[NoiOS]
 		[NoMacCatalyst]
 		NetworkRule = 3,

@@ -6,6 +6,10 @@ using Foundation;
 using ObjCRuntime;
 using Security;
 
+#if XAMCORE_5_0
+using SecKeychain = Security.SecKeychain2;
+#endif
+
 namespace SecurityInterface {
 
 	public partial class SFKeychainSettingsPanel {

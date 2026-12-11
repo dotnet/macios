@@ -381,7 +381,7 @@ namespace CoreMedia {
 		Unavailable,
 		/// <summary>The lens stabilization module wasn't used for the capture.</summary>
 		Off,
-		/// <summary>No lens stabilization information is available, for example because the camera doesn't have a lens stabilization module.</summary>
+		/// <summary>No lens stabilization information is available, or the value isn't recognized.</summary>
 		None,
 	}
 

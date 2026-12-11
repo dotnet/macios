@@ -37,6 +37,24 @@ namespace Bindings.Test {
 
 	delegate uint RegistrarTestBlock (uint magic);
 
+	[BaseType (typeof (NSObject))]
+	interface StructArrayTest {
+		[Export ("callCount")]
+		nint CallCount { get; }
+
+		[Export ("lastCount")]
+		nint LastCount { get; }
+
+		[Export ("lastBufferWasNull")]
+		bool LastBufferWasNull { get; }
+
+		[Export ("recordPoints:count:")]
+		void RecordPoints ([PointerAsArray (LengthFromParameter = nameof (count))] CGPoint [] points, nint count);
+
+		[Export ("recordNullablePoints:count:")]
+		void RecordNullablePoints ([NullAllowed, PointerAsArray (LengthFromParameter = nameof (count))] CGPoint [] points, nint count);
+	}
+
 	/*
 	 * ObjC test class used for registrar
 	 */

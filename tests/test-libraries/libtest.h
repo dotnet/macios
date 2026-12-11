@@ -68,6 +68,14 @@ SCNMatrix4 x_SCNMatrix4Translate (SCNMatrix4 m, pfloat tx, pfloat ty, pfloat tz)
 
 typedef unsigned int (^RegistrarTestBlock) (unsigned int magic);
 
+@interface StructArrayTest : NSObject
+@property (readonly) NSInteger callCount;
+@property (readonly) NSInteger lastCount;
+@property (readonly) BOOL lastBufferWasNull;
+-(void) recordPoints: (CGPoint *) points count: (NSInteger) count;
+-(void) recordNullablePoints: (CGPoint *) points count: (NSInteger) count;
+@end
+
 /*
  * ObjC test class used for registrar tests.
  */

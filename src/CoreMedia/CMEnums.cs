@@ -323,13 +323,13 @@ namespace CoreMedia {
 	/// <summary>An enumeration whose values specify errors relating to <see cref="CoreMedia.CMFormatDescription" />s.</summary>
 	[MacCatalyst (13, 1)]
 	public enum CMFormatDescriptionError : int {
-		/// <summary>To be added.</summary>
+		/// <summary>No error.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A parameter is invalid.</summary>
 		InvalidParameter = -12710,
-		/// <summary>To be added.</summary>
+		/// <summary>A memory allocation failed.</summary>
 		AllocationFailed = -12711,
-		/// <summary>To be added.</summary>
+		/// <summary>The format description doesn't have the requested value.</summary>
 		ValueNotAvailable = -12718,
 	}
 

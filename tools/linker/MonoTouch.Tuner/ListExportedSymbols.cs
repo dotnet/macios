@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 
 using Mono.Cecil;
+using Mono.Cecil.Cil;
 using Mono.Linker;
 using Mono.Linker.Steps;
 using Mono.Tuner;
@@ -155,8 +156,40 @@ namespace Xamarin.Linker.Steps {
 
 		void AddRequiredObjectiveCType (TypeDefinition type)
 		{
-			if (TryGetRequiredObjectiveCType (DerivedLinkContext, type, out var exportedName))
-				DerivedLinkContext.RequiredSymbols.AddObjectiveCClass (exportedName).AddMember (type);
+			if (!TryGetRequiredObjectiveCType (DerivedLinkContext, type, out var exportedName))
+				return;
+
+			// Post-processing reads pre-ILC assemblies, so their Swift bridge types alone do not
+			// prove they survived trimming. Keep roots for class lookups that survived ILC.
+			var app = DerivedLinkContext.App;
+			if (app.XamarinRuntime == XamarinRuntime.NativeAOT &&
+				Configuration.InlineClassGetHandle == InlineClassGetHandleMode.Strict &&
+				Annotations.GetAction (type.Module.Assembly) == AssemblyAction.Link &&
+				Configuration.Profile.IsProductAssembly (type.Module.Assembly) &&
+				app.ClassesReferencedByInlinedClassGetHandle is not null &&
+				!app.IsClassReferencedByInlinedClassGetHandle (exportedName) &&
+				!IsReferencedByUntrimmedAssembly (exportedName))
+				return;
+
+			DerivedLinkContext.RequiredSymbols.AddObjectiveCClass (exportedName).AddMember (type);
+		}
+
+		bool IsReferencedByUntrimmedAssembly (string exportedName)
+		{
+			// Copied callers keep runtime lookups. Conservatively retain literal class names,
+			// including those passed indirectly to Class.GetHandle.
+			foreach (var assembly in Configuration.GetNonDeletedAssemblies (this)) {
+				if (Annotations.GetAction (assembly) == AssemblyAction.Link ||
+					!Configuration.Profile.IsOrReferencesProductAssembly (assembly))
+					continue;
+				foreach (var type in assembly.MainModule.GetTypes ()) {
+					foreach (var method in type.Methods) {
+						if (method.HasBody && method.Body.Instructions.Any (v => v.OpCode == OpCodes.Ldstr && v.Operand is string name && name == exportedName))
+							return true;
+					}
+				}
+			}
+			return false;
 		}
 
 		// Returns true if the specified type represents an Objective-C class that should be referenced as a required symbol, so that the native linker doesn't link it away.

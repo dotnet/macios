@@ -4710,17 +4710,21 @@ namespace Xamarin.Tests {
 		static IEnumerable<TestCaseData> GetSwiftBridgeTrimmingTestCases ()
 		{
 			foreach (var defines in new [] { "USE_SWIFT_REVIEW", "USE_SWIFT_WIDGETKIT", "USE_SWIFT_REVIEW;USE_SWIFT_WIDGETKIT" }) {
-				yield return new TestCaseData (ApplePlatform.iOS, "iossimulator-arm64", defines, false, "static", "Full");
-				yield return new TestCaseData (ApplePlatform.iOS, "iossimulator-arm64", defines, false, "", "Full");
-				yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", defines, false, "static", "Full");
-				yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", defines, true, "static", "Full");
-				yield return new TestCaseData (ApplePlatform.MacOSX, "osx-arm64", defines, false, "static", "Full");
+				yield return new TestCaseData (ApplePlatform.iOS, "iossimulator-arm64", defines, false, "static", "Full", "");
+				yield return new TestCaseData (ApplePlatform.iOS, "iossimulator-arm64", defines, false, "", "Full", "");
+				yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", defines, false, "static", "Full", "");
+				yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", defines, true, "static", "Full", "");
+				yield return new TestCaseData (ApplePlatform.MacOSX, "osx-arm64", defines, false, "static", "Full", "");
 			}
-			yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "USE_SWIFT_WIDGETKIT", false, "static", "None");
+			yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "USE_SWIFT_WIDGETKIT", false, "static", "None", "");
+			yield return new TestCaseData (ApplePlatform.iOS, "ios-arm64", "", true, "static", "Full", "");
+			yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "LOOKUP_SWIFT_WIDGETKIT", true, "static", "Full", "strict");
+			yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "LOOKUP_SWIFT_WIDGETKIT", true, "static", "Full", "compatibility");
+			yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "LOOKUP_SWIFT_WIDGETKIT", true, "static", "Full", "disabled");
 		}
 
 		[TestCaseSource (nameof (GetSwiftBridgeTrimmingTestCases))]
-		public void SwiftBridgeTrimming (ApplePlatform platform, string runtimeIdentifiers, string defines, bool publishAot, string libXamarinLinkMode, string linkMode)
+		public void SwiftBridgeTrimming (ApplePlatform platform, string runtimeIdentifiers, string defines, bool publishAot, string libXamarinLinkMode, string linkMode, string inlineClassGetHandle)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
@@ -4736,9 +4740,13 @@ namespace Xamarin.Tests {
 			properties ["RequireLinkWithAttributeForObjectiveCClassSearch"] = "true";
 			properties ["NoSymbolStrip"] = "true";
 			properties ["AdditionalDefineConstants"] = defines;
+			if (inlineClassGetHandle.Length > 0)
+				properties ["InlineClassGetHandle"] = inlineClassGetHandle;
 			if (publishAot) {
 				properties ["PublishAot"] = "true";
 				properties ["_IsPublishing"] = "true";
+				if (platform == ApplePlatform.iOS)
+					properties ["EnableCodeSigning"] = "false";
 			}
 			DotNet.AssertBuild (projectPath, properties);
 
@@ -4747,9 +4755,8 @@ namespace Xamarin.Tests {
 
 			var executable = GetNativeExecutable (platform, appPath);
 			var symbols = Configuration.GetNativeSymbols (executable);
-			var useWidgetKit = defines.Contains ("USE_SWIFT_WIDGETKIT");
-			// NativeAOT collects bridge roots before ILC trimming; see https://github.com/dotnet/macios/issues/26850.
-			var expectAllBridges = publishAot || linkMode == "None";
+			var useWidgetKit = defines.Contains ("USE_SWIFT_WIDGETKIT") || defines.Contains ("LOOKUP_SWIFT_WIDGETKIT");
+			var expectAllBridges = linkMode == "None" || (publishAot && (inlineClassGetHandle == "compatibility" || inlineClassGetHandle == "disabled"));
 			var expectStoreKit = expectAllBridges || defines.Contains ("USE_SWIFT_REVIEW");
 			var expectWidgetKit = expectAllBridges || useWidgetKit;
 			if (libXamarinLinkMode.Length == 0) {
@@ -4764,7 +4771,10 @@ namespace Xamarin.Tests {
 				if (CanExecute (platform, runtimeIdentifiers))
 					ExecuteProjectWithMagicWordAndAssert (projectPath, platform, runtimeIdentifiers);
 			} else if (!expectWidgetKit) {
-				Assert.That (GetLinkedWithFrameworks (executable).Any (v => v.Contains ("/WidgetKit.framework/")), Is.False, "Unused WidgetKit must not add a native framework dependency.");
+				var dependencies = GetLinkedWithFrameworks (executable);
+				Assert.That (dependencies, Has.None.Contains ("/WidgetKit.framework/"), "Unused WidgetKit must not add a native framework dependency.");
+				Assert.That (dependencies, Has.None.EndsWith ("/libswiftCoreAudio.dylib"), "Unused WidgetKit must not add a Swift CoreAudio dependency.");
+				Assert.That (dependencies, Has.None.EndsWith ("/libswiftIntents.dylib"), "Unused WidgetKit must not add a Swift Intents dependency.");
 			}
 		}
 

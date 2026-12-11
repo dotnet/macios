@@ -23,387 +23,397 @@
 
 namespace iTunesLibrary {
 
+	/// <summary>Specifies the format of the image data of an <see cref="ITLibArtwork" />.</summary>
 	[Native]
 	public enum ITLibArtworkFormat : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The image data format is unknown.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The image data is a bitmap.</summary>
 		Bitmap = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The image data is a JPEG image.</summary>
 		Jpeg = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The image data is a JPEG 2000 image.</summary>
 		Jpeg2000 = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The image data is a GIF image.</summary>
 		Gif = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The image data is a PNG image.</summary>
 		Png = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The image data is a BMP image.</summary>
 		Bmp = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The image data is a TIFF image.</summary>
 		Tiff = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The image data is a PICT image.</summary>
 		Pict = 8,
 	}
 
+	/// <summary>Specifies the media kind of an <see cref="ITLibMediaItem" />.</summary>
 	[Native]
 	public enum ITLibMediaItemMediaKind : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The media kind is unknown.</summary>
 		Unknown = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is a song.</summary>
 		Song = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is a movie.</summary>
 		Movie = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is an audio or video podcast.</summary>
 		Podcast = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is an audiobook.</summary>
 		Audiobook = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is a PDF file that is part of a music album.</summary>
 		PdfBooklet = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is a music video.</summary>
 		MusicVideo = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is a TV show.</summary>
 		TVShow = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is a QuickTime movie with embedded Flash. This value is deprecated.</summary>
 		InteractiveBooklet = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is a movie that isn't from the iTunes Store.</summary>
 		HomeVideo = 12,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is an iOS ringtone.</summary>
 		Ringtone = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is an iTunes Extra or an iTunes LP.</summary>
 		DigitalBooklet = 15,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is an iPhone or iPod touch app.</summary>
 		iOSApplication = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is a voice memo recorded on an iPod or iPhone.</summary>
 		VoiceMemo = 17,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is an iTunes U audio or video file.</summary>
 		iTunesU = 18,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is an EPUB or iBooks Author book.</summary>
 		Book = 19,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is a PDF file that is treated as a book, unless the user changes it.</summary>
 		PdfBook = 20,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item is an iOS alert tone that isn't a protected ringtone.</summary>
 		AlertTone = 21,
 	}
 
+	/// <summary>Specifies the content rating of the lyrics of an <see cref="ITLibMediaItem" />.</summary>
 	[Native]
 	public enum ITLibMediaItemLyricsContentRating : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The lyrics have no rating.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The lyrics contain explicit language.</summary>
 		Explicit = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The lyrics don't contain explicit language.</summary>
 		Clean = 2,
 	}
 
+	/// <summary>Specifies the location type of an <see cref="ITLibMediaItem" />.</summary>
 	[Native]
 	public enum ITLibMediaItemLocationType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The location type is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The location is a local file.</summary>
 		File = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The location is a URL, for example for a podcast.</summary>
 		Url = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The location is a remote file.</summary>
 		Remote = 3,
 	}
 
+	/// <summary>Specifies the play status of an <see cref="ITLibMediaItem" />.</summary>
 	[Native]
 	public enum ITLibMediaItemPlayStatus : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The media item has been played, or its play status isn't tracked.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item has been partially played.</summary>
 		PartiallyPlayed = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The media item hasn't been played. The user can also set this status manually.</summary>
 		Unplayed = 2,
 	}
 
+	/// <summary>Specifies the kind of a distinguished playlist, such as the built-in Music or Movies playlists.</summary>
 	[Native]
 	public enum ITLibDistinguishedPlaylistKind : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist isn't a distinguished playlist.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains all the movies in the library.</summary>
 		Movies = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains all the TV shows in the library.</summary>
 		TVShows = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains all the music in the library.</summary>
 		Music = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains all the audiobooks in the library.</summary>
 		Audiobooks = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Another name for <see cref="Audiobooks" />.</summary>
 		Books = Audiobooks,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains all the ringtones in the library.</summary>
 		Ringtones = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains all the podcasts in the library.</summary>
 		Podcasts = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains all the voice memos in the library.</summary>
 		VoiceMemos = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains all the user's purchases from the iTunes Store.</summary>
 		Purchases = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains the user's iTunes U items.</summary>
 		iTunesU = 26,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist is the default 90s music playlist.</summary>
 		NightiesMusic = 42,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist is the default Top Rated smart playlist.</summary>
 		MyTopRated = 43,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist is the default 25 Most Played smart playlist.</summary>
 		Top25MostPlayed = 44,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist is the default Recently Played smart playlist.</summary>
 		RecentlyPlayed = 45,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist is the default Recently Added smart playlist.</summary>
 		RecentlyAdded = 46,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist is the default Music Videos smart playlist.</summary>
 		MusicVideos = 47,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist is the default Classical Music smart playlist.</summary>
 		ClassicalMusic = 48,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains all the music videos in the library. This isn't the same as the default Music Videos smart playlist.</summary>
 		LibraryMusicVideos = 49,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains all the home videos in the library.</summary>
 		HomeVideos = 50,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains all the user's iOS apps.</summary>
 		Applications = 51,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist contains the user's loved songs.</summary>
 		LovedSongs = 52,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist is the default Music Shows and Movies smart playlist.</summary>
 		MusicShowsAndMovies = 53,
 	}
 
+	/// <summary>Specifies the kind of an <see cref="ITLibPlaylist" />.</summary>
 	[Native]
 	public enum ITLibPlaylistKind : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>A normal playlist, created by the user or by iTunes.</summary>
 		Regular,
-		/// <summary>To be added.</summary>
+		/// <summary>A smart playlist, whose contents are generated from a set of rules.</summary>
 		Smart,
-		/// <summary>To be added.</summary>
+		/// <summary>A saved Genius playlist.</summary>
 		Genius,
-		/// <summary>To be added.</summary>
+		/// <summary>A playlist folder, created by the user or by iTunes.</summary>
 		Folder,
-		/// <summary>To be added.</summary>
+		/// <summary>A Genius Mix playlist.</summary>
 		GeniusMix,
 	}
 
+	/// <summary>Specifies the features that an iTunes library supports.</summary>
 	[Native]
 	public enum ITLibExportFeature : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No features are supported.</summary>
 		ITLibExportFeatureNone = 0,
 	}
 
+	/// <summary>Specifies options for loading an <see cref="ITLibrary" />.</summary>
 	[Native]
 	public enum ITLibInitOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Load the library immediately when the <see cref="ITLibrary" /> instance is created.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't load the library until data is requested for the first time.</summary>
 		LazyLoadData = 1,
 	}
 
+	/// <summary>Identifies the properties of an <see cref="ITLibMediaItem" />.</summary>
 	public enum MediaItemProperty {
-		/// <summary>To be added.</summary>
+		/// <summary>The title of the album.</summary>
 		[Field ("ITLibMediaItemPropertyAlbumTitle")]
 		AlbumTitle,
-		/// <summary>To be added.</summary>
+		/// <summary>The title of the album that should be used for sorting.</summary>
 		[Field ("ITLibMediaItemPropertySortAlbumTitle")]
 		SortAlbumTitle,
-		/// <summary>To be added.</summary>
+		/// <summary>The artist associated with the album.</summary>
 		[Field ("ITLibMediaItemPropertyAlbumArtist")]
 		AlbumArtist,
-		/// <summary>To be added.</summary>
+		/// <summary>The rating of the album.</summary>
 		[Field ("ITLibMediaItemPropertyAlbumRating")]
 		AlbumRating,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the rating of the album is computed.</summary>
 		[Field ("ITLibMediaItemPropertyAlbumRatingComputed")]
 		AlbumRatingComputed,
-		/// <summary>To be added.</summary>
+		/// <summary>The artist associated with the album that should be used for sorting.</summary>
 		[Field ("ITLibMediaItemPropertySortAlbumArtist")]
 		SortAlbumArtist,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the album is gapless.</summary>
 		[Field ("ITLibMediaItemPropertyAlbumIsGapless")]
 		AlbumIsGapless,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the album is a compilation.</summary>
 		[Field ("ITLibMediaItemPropertyAlbumIsCompilation")]
 		AlbumIsCompilation,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of discs in the album.</summary>
 		[Field ("ITLibMediaItemPropertyAlbumDiscCount")]
 		AlbumDiscCount,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of the disc that contains the media item.</summary>
 		[Field ("ITLibMediaItemPropertyAlbumDiscNumber")]
 		AlbumDiscNumber,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of tracks in the album.</summary>
 		[Field ("ITLibMediaItemPropertyAlbumTrackCount")]
 		AlbumTrackCount,
-		/// <summary>To be added.</summary>
+		/// <summary>The name of the artist.</summary>
 		[Field ("ITLibMediaItemPropertyArtistName")]
 		ArtistName,
-		/// <summary>To be added.</summary>
+		/// <summary>The name of the artist that should be used for sorting.</summary>
 		[Field ("ITLibMediaItemPropertySortArtistName")]
 		SortArtistName,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the video is high definition.</summary>
 		[Field ("ITLibMediaItemPropertyVideoIsHD")]
 		VideoIsHD,
-		/// <summary>To be added.</summary>
+		/// <summary>The width of the video.</summary>
 		[Field ("ITLibMediaItemPropertyVideoWidth")]
 		VideoWidth,
-		/// <summary>To be added.</summary>
+		/// <summary>The height of the video.</summary>
 		[Field ("ITLibMediaItemPropertyVideoHeight")]
 		VideoHeight,
-		/// <summary>To be added.</summary>
+		/// <summary>The name of the TV series that the video belongs to.</summary>
 		[Field ("ITLibMediaItemPropertyVideoSeries")]
 		VideoSeries,
-		/// <summary>To be added.</summary>
+		/// <summary>The name of the TV series that the video belongs to, for sorting.</summary>
 		[Field ("ITLibMediaItemPropertyVideoSortSeries")]
 		VideoSortSeries,
-		/// <summary>To be added.</summary>
+		/// <summary>The TV season that the video belongs to.</summary>
 		[Field ("ITLibMediaItemPropertyVideoSeason")]
 		VideoSeason,
-		/// <summary>To be added.</summary>
+		/// <summary>The TV episode of the video.</summary>
 		[Field ("ITLibMediaItemPropertyVideoEpisode")]
 		VideoEpisode,
-		/// <summary>To be added.</summary>
+		/// <summary>The order of the TV episode of the video.</summary>
 		[Field ("ITLibMediaItemPropertyVideoEpisodeOrder")]
 		VideoEpisodeOrder,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the media item has artwork.</summary>
 		[Field ("ITLibMediaItemPropertyHasArtwork")]
 		HasArtwork,
-		/// <summary>To be added.</summary>
+		/// <summary>The bit rate of the media item, in kbps.</summary>
 		[Field ("ITLibMediaItemPropertyBitRate")]
 		BitRate,
-		/// <summary>To be added.</summary>
+		/// <summary>The tempo of the media item, in beats per minute.</summary>
 		[Field ("ITLibMediaItemPropertyBeatsPerMinute")]
 		BeatsPerMinute,
-		/// <summary>To be added.</summary>
+		/// <summary>The podcast category of the media item.</summary>
 		[Field ("ITLibMediaItemPropertyCategory")]
 		Category,
-		/// <summary>To be added.</summary>
+		/// <summary>The comments associated with the media item.</summary>
 		[Field ("ITLibMediaItemPropertyComments")]
 		Comments,
-		/// <summary>To be added.</summary>
+		/// <summary>The name of the composer.</summary>
 		[Field ("ITLibMediaItemPropertyComposer")]
 		Composer,
-		/// <summary>To be added.</summary>
+		/// <summary>The name of the composer that should be used for sorting.</summary>
 		[Field ("ITLibMediaItemPropertySortComposer")]
 		SortComposer,
-		/// <summary>To be added.</summary>
+		/// <summary>The extended content rating of the media item.</summary>
 		[Field ("ITLibMediaItemPropertyContentRating")]
 		ContentRating,
-		/// <summary>To be added.</summary>
+		/// <summary>The content rating of the lyrics, as an <see cref="ITLibMediaItemLyricsContentRating" /> value.</summary>
 		[Field ("ITLibMediaItemPropertyLyricsContentRating")]
 		LyricsContentRating,
-		/// <summary>To be added.</summary>
+		/// <summary>The date and time the media item was added to the library.</summary>
 		[Field ("ITLibMediaItemPropertyAddedDate")]
 		AddedDate,
-		/// <summary>To be added.</summary>
+		/// <summary>The date and time the media item was last modified.</summary>
 		[Field ("ITLibMediaItemPropertyModifiedDate")]
 		ModifiedDate,
-		/// <summary>To be added.</summary>
+		/// <summary>The podcast description of the media item.</summary>
 		[Field ("ITLibMediaItemPropertyDescription")]
 		Description,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the user has disabled the media item.</summary>
 		[Field ("ITLibMediaItemPropertyIsUserDisabled")]
 		IsUserDisabled,
-		/// <summary>To be added.</summary>
+		/// <summary>The type of the file that the media item refers to.</summary>
 		[Field ("ITLibMediaItemPropertyFileType")]
 		FileType,
-		/// <summary>To be added.</summary>
+		/// <summary>The genre of the media item.</summary>
 		[Field ("ITLibMediaItemPropertyGenre")]
 		Genre,
-		/// <summary>To be added.</summary>
+		/// <summary>The grouping of the media item.</summary>
 		[Field ("ITLibMediaItemPropertyGrouping")]
 		Grouping,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the media item is a video.</summary>
 		[Field ("ITLibMediaItemPropertyIsVideo")]
 		IsVideo,
-		/// <summary>To be added.</summary>
+		/// <summary>The file kind of the media item, such as MPEG audio file.</summary>
 		[Field ("ITLibMediaItemPropertyKind")]
 		Kind,
-		/// <summary>To be added.</summary>
+		/// <summary>The title of the media item.</summary>
 		[Field ("ITLibMediaItemPropertyTitle")]
 		Title,
-		/// <summary>To be added.</summary>
+		/// <summary>The title of the media item that should be used for sorting.</summary>
 		[Field ("ITLibMediaItemPropertySortTitle")]
 		SortTitle,
-		/// <summary>To be added.</summary>
+		/// <summary>The volume normalization energy applied to the media item.</summary>
 		[Field ("ITLibMediaItemPropertyVolumeNormalizationEnergy")]
 		VolumeNormalizationEnergy,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of times the media item has been played.</summary>
 		[Field ("ITLibMediaItemPropertyPlayCount")]
 		PlayCount,
-		/// <summary>To be added.</summary>
+		/// <summary>The date and time the media item was last played.</summary>
 		[Field ("ITLibMediaItemPropertyLastPlayDate")]
 		LastPlayDate,
-		/// <summary>To be added.</summary>
+		/// <summary>The play status of the media item, as an <see cref="ITLibMediaItemPlayStatus" /> value.</summary>
 		[Field ("ITLibMediaItemPropertyPlayStatus")]
 		PlayStatus,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the media item is DRM protected.</summary>
 		[Field ("ITLibMediaItemPropertyIsDRMProtected")]
 		IsDrmProtected,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the media item was purchased.</summary>
 		[Field ("ITLibMediaItemPropertyIsPurchased")]
 		IsPurchased,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of movements in the work.</summary>
 		[Field ("ITLibMediaItemPropertyMovementCount")]
 		MovementCount,
-		/// <summary>To be added.</summary>
+		/// <summary>The name of the movement.</summary>
 		[Field ("ITLibMediaItemPropertyMovementName")]
 		MovementName,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of the movement in the work.</summary>
 		[Field ("ITLibMediaItemPropertyMovementNumber")]
 		MovementNumber,
-		/// <summary>To be added.</summary>
+		/// <summary>The rating of the media item.</summary>
 		[Field ("ITLibMediaItemPropertyRating")]
 		Rating,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the rating of the media item is computed.</summary>
 		[Field ("ITLibMediaItemPropertyRatingComputed")]
 		RatingComputed,
-		/// <summary>To be added.</summary>
+		/// <summary>The date the media item was released.</summary>
 		[Field ("ITLibMediaItemPropertyReleaseDate")]
 		ReleaseDate,
-		/// <summary>To be added.</summary>
+		/// <summary>The sample rate of the media item, in samples per second.</summary>
 		[Field ("ITLibMediaItemPropertySampleRate")]
 		SampleRate,
-		/// <summary>To be added.</summary>
+		/// <summary>The size of the media item on disk, in bytes. Use <see cref="FileSize" /> instead.</summary>
 		[Field ("ITLibMediaItemPropertySize")]
 		Size,
-		/// <summary>To be added.</summary>
+		/// <summary>The size of the media item on disk, in bytes.</summary>
 		[Field ("ITLibMediaItemPropertyFileSize")]
 		FileSize,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of times the media item has been skipped.</summary>
 		[Field ("ITLibMediaItemPropertyUserSkipCount")]
 		UserSkipCount,
-		/// <summary>To be added.</summary>
+		/// <summary>The date and time the media item was last skipped.</summary>
 		[Field ("ITLibMediaItemPropertySkipDate")]
 		SkipDate,
-		/// <summary>To be added.</summary>
+		/// <summary>The time where playback starts, in milliseconds.</summary>
 		[Field ("ITLibMediaItemPropertyStartTime")]
 		StartTime,
-		/// <summary>To be added.</summary>
+		/// <summary>The time after which playback stops, in milliseconds; 0 uses the item's full duration.</summary>
 		[Field ("ITLibMediaItemPropertyStopTime")]
 		StopTime,
-		/// <summary>To be added.</summary>
+		/// <summary>The length of the media item, in milliseconds.</summary>
 		[Field ("ITLibMediaItemPropertyTotalTime")]
 		TotalTime,
-		/// <summary>To be added.</summary>
+		/// <summary>The position of the media item in its album.</summary>
 		[Field ("ITLibMediaItemPropertyTrackNumber")]
 		TrackNumber,
-		/// <summary>To be added.</summary>
+		/// <summary>The location type of the media item, as an <see cref="ITLibMediaItemLocationType" /> value.</summary>
 		[Field ("ITLibMediaItemPropertyLocationType")]
 		LocationType,
-		/// <summary>To be added.</summary>
+		/// <summary>The voice-over language of the media item.</summary>
 		[Field ("ITLibMediaItemPropertyVoiceOverLanguage")]
 		VoiceOverLanguage,
-		/// <summary>To be added.</summary>
+		/// <summary>The volume adjustment used for the media item.</summary>
 		[Field ("ITLibMediaItemPropertyVolumeAdjustment")]
 		VolumeAdjustment,
-		/// <summary>To be added.</summary>
+		/// <summary>The name of the work.</summary>
 		[Field ("ITLibMediaItemPropertyWork")]
 		Work,
-		/// <summary>To be added.</summary>
+		/// <summary>The year the media item was released.</summary>
 		[Field ("ITLibMediaItemPropertyYear")]
 		Year,
-		/// <summary>To be added.</summary>
+		/// <summary>The media kind of the media item, as an <see cref="ITLibMediaItemMediaKind" /> value.</summary>
 		[Field ("ITLibMediaItemPropertyMediaKind")]
 		MediaKind,
-		/// <summary>To be added.</summary>
+		/// <summary>The location of the media item on disk.</summary>
 		[Field ("ITLibMediaItemPropertyLocation")]
 		Location,
-		/// <summary>To be added.</summary>
+		/// <summary>The artwork of the media item.</summary>
 		[Field ("ITLibMediaItemPropertyArtwork")]
 		Artwork,
 	}
@@ -440,8 +450,9 @@ namespace iTunesLibrary {
 		Kind,
 	}
 
+	/// <summary>Identifies the properties of an <see cref="ITLibMediaEntity" />.</summary>
 	public enum ITLibMediaEntityProperty {
-		/// <summary>To be added.</summary>
+		/// <summary>The persistent identifier of the media entity.</summary>
 		[Field ("ITLibMediaEntityPropertyPersistentID")]
 		PersistentId,
 	}

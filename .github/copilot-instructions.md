@@ -181,6 +181,14 @@ diagnostic `RS0030` is a build error. Do not disable the rule globally: use a
 narrow `#pragma warning disable RS0030` / `restore` pair with an explanation
 only in the logging helpers themselves or when forwarding external diagnostics.
 
+When adding diagnostic codes for changes targeting `main` (not backports),
+fetch the target branch and check the codes at its latest tip before choosing
+new ones. Also check open pull requests and, when running on a developer's
+machine, other local sessions for codes they add. Pick unused numbers across
+errors, warnings, and informational messages in the same diagnostic range.
+Recheck before creating the pull request, since another change may have claimed
+the numbers in the meantime.
+
 ### MSBuild Targets Pitfalls
 
 * **Never use `$([System.IO.Path]::GetFullPath('...'))` in MSBuild targets.** When building

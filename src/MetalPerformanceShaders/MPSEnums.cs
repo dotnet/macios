@@ -139,16 +139,24 @@ namespace MetalPerformanceShaders {
 		Unorm8 = NormalizedBit | 8,
 	}
 
+	/// <summary>Enumerates whether a view of a data object should alias the original or be a copy, and what kind of memory it should use. Values can be combined.</summary>
 	[Flags]
 	[Native]
 	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	public enum MPSAliasingStrategy : ulong {
+		/// <summary>The view aliases the original if possible, otherwise it's a copy.</summary>
 		Default = 0x0,
+		/// <summary>Doesn't matter whether the view aliases the original. This is the same as <see cref="F:MetalPerformanceShaders.MPSAliasingStrategy.Default" />.</summary>
 		DontCare = Default,
+		/// <summary>The view must alias the original. If it can't, no view is created.</summary>
 		ShallAlias = 1uL << 0,
+		/// <summary>The view must be a copy of the original.</summary>
 		ShallNotAlias = 1uL << 1,
+		/// <summary>Both <see cref="F:MetalPerformanceShaders.MPSAliasingStrategy.ShallAlias" /> and <see cref="F:MetalPerformanceShaders.MPSAliasingStrategy.ShallNotAlias" />. This combination is reserved.</summary>
 		AliasingReserved = ShallAlias | ShallNotAlias,
+		/// <summary>If the view isn't an alias, prefer temporary memory for it.</summary>
 		PreferTemporaryMemory = 1uL << 2,
+		/// <summary>If the view isn't an alias, prefer non-temporary memory for it.</summary>
 		PreferNonTemporaryMemory = 1uL << 3,
 	}
 
@@ -185,12 +193,16 @@ namespace MetalPerformanceShaders {
 		NonPositiveDefinite = -3,
 	}
 
+	/// <summary>Enumerates the distributions of random matrix values.</summary>
 	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	[Flags]
 	[Native]
 	public enum MPSMatrixRandomDistribution : ulong {
+		/// <summary>The default distribution.</summary>
 		Default = 0x1,
+		/// <summary>A uniform distribution.</summary>
 		Uniform = 0x2,
+		/// <summary>A normal distribution.</summary>
 		[iOS (14, 0), TV (14, 0)]
 		[Introduced (PlatformName.MacCatalyst, 14, 0)]
 		Normal = Default | Uniform,
@@ -358,13 +370,15 @@ namespace MetalPerformanceShaders {
 		Watertight = 1,
 	}
 
+	/// <summary>Enumerates the types of ray and bounding box intersection tests.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSBoundingBoxIntersectionTestType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The default test, which is the same as <see cref="F:MetalPerformanceShaders.MPSBoundingBoxIntersectionTestType.AxisAligned" />.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A test that handles axis-aligned rays correctly, but can be slower.</summary>
 		AxisAligned = 1,
+		/// <summary>A faster test that can miss intersections for axis-aligned rays. This value is deprecated.</summary>
 		[MacCatalyst (13, 1)]
 		Fast = 2,
 	}
@@ -381,42 +395,49 @@ namespace MetalPerformanceShaders {
 		Instance = 2,
 	}
 
+	/// <summary>Enumerates the data layouts of a ray.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSRayDataType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The origin and the direction.</summary>
 		OriginDirection = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The origin, the minimum distance, the direction and the maximum distance.</summary>
 		OriginMinDistanceDirectionMaxDistance = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The origin, the mask, the direction and the maximum distance.</summary>
 		OriginMaskDirectionMaxDistance = 2,
+		/// <summary>The origin and the direction, stored as packed values.</summary>
 		[MacCatalyst (13, 1)]
 		PackedOriginDirection = 3,
 	}
 
+	/// <summary>Enumerates the data an intersection test returns for each intersection.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSIntersectionDataType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The distance to the intersection.</summary>
 		Distance = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The distance and the index of the primitive.</summary>
 		PrimitiveIndex = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The distance, the primitive index and the barycentric coordinates.</summary>
 		PrimitiveIndexCoordinates = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The distance, the primitive index and the instance index.</summary>
 		PrimitiveIndexInstanceIndex = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The distance, the primitive index, the instance index and the barycentric coordinates.</summary>
 		PrimitiveIndexInstanceIndexCoordinates = 4,
 
+		/// <summary>The distance, the primitive index and the buffer index.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		PrimitiveIndexBufferIndex = 5,
 
+		/// <summary>The distance, the primitive index, the buffer index and the barycentric coordinates.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		PrimitiveIndexBufferIndexCoordinates = 6,
 
+		/// <summary>The distance, the primitive index, the buffer index and the instance index.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		PrimitiveIndexBufferIndexInstanceIndex = 7,
 
+		/// <summary>The distance, the primitive index, the buffer index, the instance index and the barycentric coordinates.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		PrimitiveIndexBufferIndexInstanceIndexCoordinates = 8,
 	}
@@ -430,18 +451,21 @@ namespace MetalPerformanceShaders {
 		Identity = 1,
 	}
 
+	/// <summary>Enumerates the usage options of an acceleration structure. Values can be combined.</summary>
 	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	public enum MPSAccelerationStructureUsage : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No usage options.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The acceleration structure can be refit when the geometry changes.</summary>
 		Refit = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The acceleration structure is expected to be rebuilt frequently.</summary>
 		FrequentRebuild = 2,
+		/// <summary>Prefer building the acceleration structure on the GPU.</summary>
 		[MacCatalyst (13, 1)]
 		PreferGpuBuild = 4,
+		/// <summary>Prefer building the acceleration structure on the CPU.</summary>
 		[MacCatalyst (13, 1)]
 		PreferCpuBuild = 8,
 	}
@@ -646,55 +670,94 @@ namespace MetalPerformanceShaders {
 		//Count, // must always be last, and because of this it will cause breaking changes.
 	}
 
+	/// <summary>Enumerates the indices used by custom kernels for buffers and textures.</summary>
 	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	public enum MPSCustomKernelIndex : uint {
+		/// <summary>The index of the destination.</summary>
 		DestIndex = 0,
+		/// <summary>The index of the first source.</summary>
 		Src0Index = 0,
+		/// <summary>The index of the second source.</summary>
 		Src1Index = 1,
+		/// <summary>The index of the third source.</summary>
 		Src2Index = 2,
+		/// <summary>The index of the fourth source.</summary>
 		Src3Index = 3,
+		/// <summary>The index of the fifth source.</summary>
 		Src4Index = 4,
+		/// <summary>The index of the user data.</summary>
 		UserDataIndex = 30,
 	}
 
+	/// <summary>Enumerates the texture types and related masks used by image kernels.</summary>
 	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	public enum MPSImageType : uint {
+		/// <summary>A 2D texture.</summary>
 		Type2d = 0,
+		/// <summary>A 2D texture array.</summary>
 		Type2dArray = 1,
+		/// <summary>A batch of 2D textures.</summary>
 		Array2d = 2,
+		/// <summary>A batch of 2D texture arrays.</summary>
 		Array2dArray = 3,
 
+		/// <summary>The mask for the array bit.</summary>
 		ArrayMask = 1,
+		/// <summary>The mask for the batch bit.</summary>
 		BatchMask = 2,
+		/// <summary>The mask for the texture type bits.</summary>
 		TypeMask = 3,
+		/// <summary>The texture has no alpha channel.</summary>
 		NoAlpha = 4,
+		/// <summary>The mask for the texel format bits.</summary>
 		TexelFormatMask = 56,
+		/// <summary>The shift of the texel format bits.</summary>
 		TexelFormatShift = 3,
+		/// <summary>The standard texel format.</summary>
 		TexelFormatStandard = 0u << (int) TexelFormatShift,
+		/// <summary>The 8-bit unsigned normalized texel format.</summary>
 		TexelFormatUnorm8 = 1u << (int) TexelFormatShift,
+		/// <summary>The 16-bit floating point texel format.</summary>
 		TexelFormatFloat16 = 2u << (int) TexelFormatShift,
+		/// <summary>The 16-bit brain floating point (bfloat16) texel format.</summary>
 		TexelFormatBFloat16 = 3u << (int) TexelFormatShift,
+		/// <summary>The number of bits used to describe one texture type.</summary>
 		BitCount = 6,
+		/// <summary>The mask for one texture type, including its flags.</summary>
 		Mask = (1u << (int) BitCount) - 1,
+		/// <summary>A 2D texture without an alpha channel.</summary>
 		Type2dNoAlpha = Type2d | NoAlpha,
+		/// <summary>A 2D texture array without an alpha channel.</summary>
 		Type2dArrayNoAlpha = Type2dArray | NoAlpha,
+		/// <summary>A batch of 2D textures without an alpha channel.</summary>
 		Array2dNoAlpha = Type2d | BatchMask | NoAlpha,
+		/// <summary>A batch of 2D texture arrays without an alpha channel.</summary>
 		Array2dArrayNoAlpha = Type2dArray | BatchMask | NoAlpha,
 
+		/// <summary>The texture type of the destination.</summary>
 		DestTextureType = (MPSConstants.FunctionConstantIndex >> (int) (0 * BitCount)) & Mask,
+		/// <summary>The texture type of the first source.</summary>
 		Src0TextureType = (MPSConstants.FunctionConstantIndex >> (int) (0 * BitCount)) & Mask,
+		/// <summary>The texture type of the second source.</summary>
 		Src1TextureType = (MPSConstants.FunctionConstantIndex >> (int) (1 * BitCount)) & Mask,
+		/// <summary>The texture type of the third source.</summary>
 		Src2TextureType = (MPSConstants.FunctionConstantIndex >> (int) (2 * BitCount)) & Mask,
+		/// <summary>The texture type of the fourth source.</summary>
 		Src3TextureType = (MPSConstants.FunctionConstantIndex >> (int) (3 * BitCount)) & Mask,
+		/// <summary>The texture type of the fifth source.</summary>
 		Src4TextureType = (MPSConstants.FunctionConstantIndex >> (int) (4 * BitCount)) & Mask,
 	}
 
+	/// <summary>Enumerates the options for choosing a Metal device. Values can be combined.</summary>
 	[Flags]
 	[Native]
 	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	public enum MPSDeviceOptions : ulong {
+		/// <summary>The default device options.</summary>
 		Default = 0x0,
+		/// <summary>Prefer a low-power device.</summary>
 		LowPower = 0x1,
+		/// <summary>Skip removable devices.</summary>
 		SkipRemovable = 0x2,
 	}
 

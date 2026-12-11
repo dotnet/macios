@@ -2,7 +2,7 @@
   "author": "Microsoft",
   "name": "Biblioteca de classes iOS",
   "description": "Um projeto para criar uma biblioteca de classes do iOS .NET",
-  "symbols/Framework/description": "The target framework for the project.",
+  "symbols/Framework/description": "A estrutura de destino para o projeto.",
   "symbols/Framework/choices/net12.0-ios/description": "Target net12.0-ios",
-  "symbols/Framework/choices/net11.0-ios/description": "Target net11.0-ios"
+  "symbols/Framework/choices/net11.0-ios/description": "Destino net11.0-ios"
 }

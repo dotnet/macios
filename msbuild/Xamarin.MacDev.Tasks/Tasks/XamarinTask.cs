@@ -35,6 +35,15 @@ namespace Xamarin.MacDev.Tasks {
 			set => verbosity = value;
 		}
 
+		internal bool TryOpenPList (string path, [NotNullWhen (true)] out PDictionary? plist)
+		{
+			if (PDictionary.TryOpenFile (path, out plist, out Exception? exception))
+				return true;
+
+			Log.LogError (null, null, null, path, 0, 0, 0, 0, MSBStrings.E0010 /* Error loading '{0}': {1} */, path, exception.Message);
+			return false;
+		}
+
 		public string GetSdkDevPath ()
 		{
 			if (string.IsNullOrEmpty (SdkDevPath)) {
@@ -165,13 +174,13 @@ namespace Xamarin.MacDev.Tasks {
 			return PlatformFrameworkHelper.GetSdkPlatform (Platform, isSimulator);
 		}
 
-		internal protected System.Threading.Tasks.Task<Execution> ExecuteAsync (string fileName, IList<string> arguments, Dictionary<string, string?>? environment = null, bool showErrorIfFailure = true, string? workingDirectory = null, CancellationToken? cancellationToken = null)
+		internal protected System.Threading.Tasks.Task<Execution> ExecuteAsync (string fileName, IList<string> arguments, Dictionary<string, string?>? environment = null, bool showErrorIfFailure = true, string? workingDirectory = null, CancellationToken? cancellationToken = null, bool suppressErrorIfCancelled = false)
 		{
-			return ExecuteAsync (this, fileName, arguments, SdkDevPath, environment, showErrorIfFailure, workingDirectory, cancellationToken);
+			return ExecuteAsync (this, fileName, arguments, SdkDevPath, environment, showErrorIfFailure, workingDirectory, cancellationToken, suppressErrorIfCancelled);
 		}
 
 		static int executionCounter;
-		static async System.Threading.Tasks.Task<Execution> ExecuteAsync (Task task, string fileName, IList<string> arguments, string? sdkDevPath = null, Dictionary<string, string?>? environment = null, bool showErrorIfFailure = true, string? workingDirectory = null, CancellationToken? cancellationToken = null)
+		static async System.Threading.Tasks.Task<Execution> ExecuteAsync (Task task, string fileName, IList<string> arguments, string? sdkDevPath = null, Dictionary<string, string?>? environment = null, bool showErrorIfFailure = true, string? workingDirectory = null, CancellationToken? cancellationToken = null, bool suppressErrorIfCancelled = false)
 		{
 			var log = task.Log;
 			// Create a new dictionary if we're given one, to make sure we don't change the caller's dictionary.
@@ -211,7 +220,7 @@ namespace Xamarin.MacDev.Tasks {
 				log.LogMessage (importance, output);
 			}
 
-			if (showErrorIfFailure && rv.ExitCode != 0) {
+			if (showErrorIfFailure && rv.ExitCode != 0 && (!suppressErrorIfCancelled || cancellationToken?.IsCancellationRequested != true)) {
 				var stderr = rv.Output.StandardError.Trim ();
 				if (stderr.Length > 1024)
 					stderr = stderr.Substring (0, 1024);
@@ -415,6 +424,8 @@ namespace Xamarin.MacDev.Tasks {
 		#endregion
 
 		#region Xamarin.Bundler.IToolLog
+		Dictionary<int, Xamarin.Bundler.ErrorHelper.WarningLevel>? IToolLog.WarningLevels { get; set; }
+
 		void IToolLog.Log (string message)
 		{
 			((ICustomLogger) this).LogInfo (message);

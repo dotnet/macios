@@ -326,13 +326,13 @@ namespace VideoToolbox {
 	// Strongly Typed kVTCompressionPropertyKey_TransferFunction
 	/// <summary>Strongly typed set of options used by <see cref="VideoToolbox.VTCompressionProperties.TransferFunction" />.</summary>
 	public enum VTTransferFunction {
-		/// <summary>To be added.</summary>
+		/// <summary>The transfer function isn't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.709-2 transfer function.</summary>
 		ItuR7092,
-		/// <summary>To be added.</summary>
+		/// <summary>The SMPTE 240M-1995 transfer function.</summary>
 		Smpte240M1955,
-		/// <summary>To be added.</summary>
+		/// <summary>A transfer function described by a gamma value.</summary>
 		UseGamma,
 	}
 

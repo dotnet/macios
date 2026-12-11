@@ -136,6 +136,33 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Assert.That (instance.GetPropertyValue ("_R2RInputHashChanged"), Is.EqualTo ("true"), "PGO profile changes require recompilation");
 			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Build after PGO profile change");
 
+			project.SetProperty ("PublishReadyToRunUseRuntimePackOptimizationData", "false");
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "Changed runtime pack optimization data");
+			Assert.That (instance.GetPropertyValue ("_R2RInputHashChanged"), Is.EqualTo ("true"), "Runtime pack optimization data changes require recompilation");
+			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Build after runtime pack optimization data change");
+
+			var generatedPgoPath = Path.Combine (tmp, "generated.mibc");
+			project.AddItem ("PublishReadyToRunPgoFiles", generatedPgoPath);
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "PGO profile that doesn't exist yet");
+			Assert.That (instance.GetPropertyValue ("_R2RInputHashChanged"), Is.EqualTo ("true"), "Missing PGO profiles require recompilation");
+			File.WriteAllText (generatedPgoPath, "generated profile");
+			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Build after generating the PGO profile");
+
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Build with the generated PGO profile");
+			Assert.That (hashPath, Does.Exist, "Saved hash with the generated PGO profile");
+
+			File.Delete (outputPath);
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateReadyToRunCompilerArgumentsCacheFile" }, new [] { logger }), Is.True, "Interrupted build with a missing output");
+			Assert.That (hashPath, Does.Not.Exist, "A missing output invalidates the saved hash");
+			File.WriteAllText (outputPath, "stale");
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Retry after a missing output");
+			Assert.That (File.ReadAllText (outputPath).Trim (), Is.EqualTo ("initial"), "A partially written output is compiled again");
+
 			project.SetProperty ("CompilerArguments", "changed");
 			instance = project.CreateProjectInstance ();
 			Assert.That (instance.Build ("_CreateReadyToRunCompilerArgumentsCacheFile", new [] { logger }), Is.True, "Interrupted build with changed compiler arguments");
@@ -150,6 +177,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			instance = project.CreateProjectInstance ();
 			Assert.That (instance.Build ("_CreateReadyToRunCompilerArgumentsCacheFile", new [] { logger }), Is.True, "Interrupted build with other compiler arguments");
 			File.WriteAllText (outputPath, "stale");
+			File.SetLastWriteTimeUtc (outputPath, System.DateTime.UtcNow.AddMinutes (1));
 			project.SetProperty ("CompilerArguments", "changed");
 			instance = project.CreateProjectInstance ();
 			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Retry with the previous compiler arguments");

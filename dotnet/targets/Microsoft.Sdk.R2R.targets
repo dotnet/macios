@@ -110,7 +110,11 @@
 		</ReadLinesFromFile>
 
 		<!-- Assume changed contents have a changed timestamp; keep the combined content hash so touched inputs don't trigger R2R compilation. -->
-		<GetCachedFileHash Files="@(_NonUserAssemblies);@(PublishReadyToRunPgoFiles)" CacheFile="$(_R2RInputHashesCacheFile)">
+		<!-- PGO files may be generated later in the build: if any doesn't exist yet, the inputs are treated as changed. -->
+		<ItemGroup>
+			<_R2RExistingPgoFiles Include="@(PublishReadyToRunPgoFiles->Exists())" />
+		</ItemGroup>
+		<GetCachedFileHash Files="@(_NonUserAssemblies);@(_R2RExistingPgoFiles)" CacheFile="$(_R2RInputHashesCacheFile)">
 			<Output TaskParameter="Items" ItemName="_NonUserAssembliesWithHash" />
 			<Output TaskParameter="FilesHashed" PropertyName="_R2RInputFilesHashed" />
 		</GetCachedFileHash>
@@ -122,6 +126,7 @@
 			<_PreviousR2RInputHashValue>@(_PreviousR2RInputHash)</_PreviousR2RInputHashValue>
 			<!-- The saved value is the input hash and the compiler arguments hash, separated by '|'. -->
 			<_R2RInputHashChanged Condition="!$(_PreviousR2RInputHashValue.StartsWith('$(_R2RInputHash)|'))">true</_R2RInputHashChanged>
+			<_R2RInputHashChanged Condition="'@(PublishReadyToRunPgoFiles->Count())' != '@(_R2RExistingPgoFiles->Count())'">true</_R2RInputHashChanged>
 			<_R2RInputHashChanged Condition="'$(_R2RInputHashChanged)' == ''">false</_R2RInputHashChanged>
 		</PropertyGroup>
 
@@ -162,22 +167,28 @@
 			AfterTargets="_CreateReadyToRunCompilerArgumentsCacheFile"
 			BeforeTargets="_CreateR2RImages">
 		<!--
-			If the compiler arguments changed since the last successful compilation, either in this build or in an
-			earlier build that didn't finish, don't touch the outputs, and delete the saved hash so that they're
-			compiled again. _ReadyToRunCompilerArgumentsHash is computed by the .NET SDK (it's empty if the SDK
+			If an output is missing, or the compiler arguments changed since the last successful compilation (either in
+			this build or in an earlier build that didn't finish), don't touch the outputs, and delete the saved hash so
+			that they're compiled again. _ReadyToRunCompilerArgumentsHash is computed by the .NET SDK (it's empty if the SDK
 			doesn't compute it).
 		-->
+		<!-- A missing output may be replaced by a partially written file if this build is cancelled, so treat it the same way. -->
+		<ItemGroup>
+			<_R2RExpectedOutputs Include="@(_ReadyToRunCompileList->'%(OutputR2RImage)')" />
+			<_R2RMissingOutputs Include="@(_R2RExpectedOutputs)" Exclude="@(_R2RExpectedOutputs->Exists())" />
+		</ItemGroup>
 		<PropertyGroup>
-			<_R2RCompilerArgumentsChanged Condition="'$(_PreviousR2RInputHashValue)' != '$(_R2RInputHash)|$(_R2RPreviousCompilerArgumentsHash)'">true</_R2RCompilerArgumentsChanged>
-			<_R2RCompilerArgumentsChanged Condition="'$(_PreviousR2RInputHashValue)' != '$(_R2RInputHash)|$(_ReadyToRunCompilerArgumentsHash)'">true</_R2RCompilerArgumentsChanged>
+			<_R2ROutputsOutdated Condition="'@(_R2RMissingOutputs->Count())' != '0'">true</_R2ROutputsOutdated>
+			<_R2ROutputsOutdated Condition="'$(_PreviousR2RInputHashValue)' != '$(_R2RInputHash)|$(_R2RPreviousCompilerArgumentsHash)'">true</_R2ROutputsOutdated>
+			<_R2ROutputsOutdated Condition="'$(_PreviousR2RInputHashValue)' != '$(_R2RInputHash)|$(_ReadyToRunCompilerArgumentsHash)'">true</_R2ROutputsOutdated>
 		</PropertyGroup>
-		<Delete Files="$(_R2RInputHashFile)" Condition="'$(_R2RCompilerArgumentsChanged)' == 'true'" />
-		<ItemGroup Condition="'$(_R2RCompilerArgumentsChanged)' == 'true'">
+		<Delete Files="$(_R2RInputHashFile)" Condition="'$(_R2ROutputsOutdated)' == 'true'" />
+		<ItemGroup Condition="'$(_R2ROutputsOutdated)' == 'true'">
 			<_ReadyToRunCompilerInputs Include="$(_R2RInputHashFile)" />
 		</ItemGroup>
 
 		<!-- These are the outputs of _CreateR2RImages, AdditionalOutputs lists the component assemblies of a composite image. -->
-		<ItemGroup Condition="'$(_R2RCompilerArgumentsChanged)' != 'true'">
+		<ItemGroup Condition="'$(_R2ROutputsOutdated)' != 'true'">
 			<_R2ROutputsToTouch Include="%(_ReadyToRunCompileList.OutputR2RImage);%(_ReadyToRunCompileList.OutputPDBImage);%(_ReadyToRunCompileList.AdditionalOutputs)" />
 		</ItemGroup>
 		<Touch Files="@(_R2ROutputsToTouch)"

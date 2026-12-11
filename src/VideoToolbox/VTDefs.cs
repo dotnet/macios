@@ -438,7 +438,7 @@ namespace VideoToolbox {
 		CropSourceToCleanAperture,
 		/// <summary>Scale the clean aperture of the source image to fit inside the clean aperture of the destination image, preserving the aspect ratio. The rest of the destination image is filled with black.</summary>
 		Letterbox,
-		/// <summary>Scale the clean aperture of the source image to completely fill the clean aperture of the destination image, preserving the aspect ratio.</summary>
+		/// <summary>Scale the clean aperture of the source image to completely fill the clean aperture of the destination image, preserving the aspect ratio and cropping anything that doesn't fit.</summary>
 		Trim,
 	}
 

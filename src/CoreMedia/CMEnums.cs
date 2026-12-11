@@ -151,6 +151,7 @@ namespace CoreMedia {
 		JPEG = 0x6a706567,
 		/// <summary>Indicates Open-DML JPEG content.</summary>
 		JPEG_OpenDML = 0x646d6231,
+		/// <summary>Indicates JPEG XL (ISO/IEC 18181) content.</summary>
 		JPEG_XL = ('j' << 24) + ('x' << 16) + ('l' << 8) + 'c', // 'jxlc'
 		/// <summary>Indicates Sorenson content.</summary>
 		SorensonVideo = 0x53565131,
@@ -166,6 +167,7 @@ namespace CoreMedia {
 		Mpeg2Video = 0x6d703276,
 		/// <summary>Indicates MPEG-1 content.</summary>
 		Mpeg1Video = 0x6d703176,
+		/// <summary>Indicates VP9 content.</summary>
 		[iOS (14, 0), TV (14, 0)]
 		[MacCatalyst (14, 0)]
 		VP9 = 0x76703039,
@@ -177,7 +179,7 @@ namespace CoreMedia {
 		DvcProPal = 0x64767070,
 		/// <summary>Indicates Panasonic DVCPro-50 NTSC content.</summary>
 		DvcPro50NTSC = 0x6476356e,
-		/// <summary>Indicates Panasonic DVCPro PAL content.</summary>
+		/// <summary>Indicates Panasonic DVCPro-50 PAL content.</summary>
 		DvcPro50PAL = 0x64763570,
 		/// <summary>Indicates Panasonic DVCPro-HD 720p60 content.</summary>
 		DvcProHD720p60 = 0x64766870,
@@ -191,27 +193,34 @@ namespace CoreMedia {
 		DvcProHD1080p30 = 0x64766833,
 		/// <summary>Indicates Panasonic DVCPro-HD 1080p25 content.</summary>
 		DvcProHD1080p25 = 0x64766832,
+		/// <summary>Indicates Apple ProRes 4444 XQ content.</summary>
 		AppleProRes4444XQ = 0x61703478, // 'ap4x'
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates Apple ProRes 4444 content.</summary>
 		AppleProRes4444 = 0x61703468,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates Apple ProRes 422 HQ content.</summary>
 		AppleProRes422HQ = 0x61706368,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates Apple ProRes 422 content.</summary>
 		AppleProRes422 = 0x6170636e,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates Apple ProRes 422 LT content.</summary>
 		AppleProRes422LT = 0x61706373,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates Apple ProRes 422 Proxy content.</summary>
 		AppleProRes422Proxy = 0x6170636f,
+		/// <summary>Indicates Apple ProRes RAW content.</summary>
 		AppleProResRaw = 0x6170726e, // 'aprn'
+		/// <summary>Indicates Apple ProRes RAW HQ content.</summary>
 		AppleProResRawHQ = 0x61707268, // 'aprh'
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates ITU-T HEVC (H.265) content.</summary>
 		Hevc = 0x68766331,
+		/// <summary>Indicates HEVC content with alpha support. This value selects an appropriate encoder, but the encoded content is tagged as <see cref="Hevc" />.</summary>
 		HevcWithAlpha = 0x6d757861, // 'muxa'
+		/// <summary>Indicates Dolby Vision HEVC content.</summary>
 		[iOS (14, 5)]
 		[TV (14, 5)]
 		[MacCatalyst (14, 5)]
 		DolbyVisionHevc = 0x64766831,
+		/// <summary>Indicates disparity data (16-bit floating point) encoded as 10-bit monochrome HEVC.</summary>
 		DisparityHevc = 0x64697368,
+		/// <summary>Indicates depth data (16-bit floating point) encoded as 10-bit monochrome HEVC.</summary>
 		DepthHevc = 0x64657068,
 		/// <summary>Indicates AV1 content.</summary>
 		AV1 = 0x61763031, // 'av01'

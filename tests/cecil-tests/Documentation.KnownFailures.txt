@@ -366,15 +366,6 @@ F:CoreGraphics.RMatrix3.M23
 F:CoreGraphics.RMatrix3.M31
 F:CoreGraphics.RMatrix3.M32
 F:CoreGraphics.RMatrix3.M33
-F:CoreMedia.CMVideoCodecType.AppleProRes4444XQ
-F:CoreMedia.CMVideoCodecType.AppleProResRaw
-F:CoreMedia.CMVideoCodecType.AppleProResRawHQ
-F:CoreMedia.CMVideoCodecType.DepthHevc
-F:CoreMedia.CMVideoCodecType.DisparityHevc
-F:CoreMedia.CMVideoCodecType.DolbyVisionHevc
-F:CoreMedia.CMVideoCodecType.HevcWithAlpha
-F:CoreMedia.CMVideoCodecType.JPEG_XL
-F:CoreMedia.CMVideoCodecType.VP9
 F:CoreMidi.MidiCIProfileIdManufacturerSpecific.Info1
 F:CoreMidi.MidiCIProfileIdManufacturerSpecific.Info2
 F:CoreMidi.MidiCIProfileIdManufacturerSpecific.SysExId1

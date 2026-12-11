@@ -157,14 +157,21 @@
 		<!--
 			The .NET SDK writes the compiler arguments to this file before compiling. If it doesn't match what we saved
 			after the last successful compilation, an earlier build changed the compiler arguments and didn't finish
-			compiling, so don't touch the outputs: the file is newer than the outputs, and they're compiled again.
+			compiling. In that case, don't touch the outputs, and delete the saved hash so that they're compiled again.
 		-->
 		<ReadLinesFromFile File="$(IntermediateOutputPath)$(MSBuildProjectName).ReadyToRunCompilerArguments.cache" Condition="Exists('$(IntermediateOutputPath)$(MSBuildProjectName).ReadyToRunCompilerArguments.cache')">
 			<Output TaskParameter="Lines" PropertyName="_R2RPreviousCompilerArgumentsHash" />
 		</ReadLinesFromFile>
+		<PropertyGroup>
+			<_R2RCompilerArgumentsChanged Condition="'$(_PreviousR2RInputHashValue)' != '$(_R2RInputHash)|$(_R2RPreviousCompilerArgumentsHash)'">true</_R2RCompilerArgumentsChanged>
+		</PropertyGroup>
+		<Delete Files="$(_R2RInputHashFile)" Condition="'$(_R2RCompilerArgumentsChanged)' == 'true'" />
+		<ItemGroup Condition="'$(_R2RCompilerArgumentsChanged)' == 'true'">
+			<_ReadyToRunCompilerInputs Include="$(_R2RInputHashFile)" />
+		</ItemGroup>
 
 		<!-- These are the outputs of _CreateR2RImages, AdditionalOutputs lists the component assemblies of a composite image. -->
-		<ItemGroup Condition="'$(_PreviousR2RInputHashValue)' == '$(_R2RInputHash)|$(_R2RPreviousCompilerArgumentsHash)'">
+		<ItemGroup Condition="'$(_R2RCompilerArgumentsChanged)' != 'true'">
 			<_R2ROutputsToTouch Include="%(_ReadyToRunCompileList.OutputR2RImage);%(_ReadyToRunCompileList.OutputPDBImage);%(_ReadyToRunCompileList.AdditionalOutputs)" />
 		</ItemGroup>
 		<Touch Files="@(_R2ROutputsToTouch)"

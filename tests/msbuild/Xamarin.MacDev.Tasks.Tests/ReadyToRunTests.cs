@@ -97,10 +97,10 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "Retry after interrupted build");
 			Assert.That (instance.GetPropertyValue ("_R2RInputHashChanged"), Is.EqualTo ("true"), "Interrupted build still requires recompilation");
 			var outputPath = Path.Combine (tmp, "compiled.r2r");
-			File.SetLastWriteTimeUtc (outputPath, System.DateTime.UtcNow.AddMinutes (-1));
-			var previousOutputTime = File.GetLastWriteTimeUtc (outputPath);
+			File.WriteAllText (outputPath, "stale");
+			File.SetLastWriteTimeUtc (outputPath, System.DateTime.UtcNow.AddMinutes (1));
 			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Retried compilation");
-			Assert.That (File.GetLastWriteTimeUtc (outputPath), Is.GreaterThan (previousOutputTime), "Missing hash forces compilation of existing outputs");
+			Assert.That (File.ReadAllText (outputPath).Trim (), Is.EqualTo ("initial"), "Missing hash forces compilation of existing outputs");
 			Assert.That (File.ReadAllText (hashPath), Is.Not.EqualTo (fullHash), "Successful compilation saves the changed hash");
 
 			project.SetProperty ("MauiReadyToRunNonUserAssemblies", "true");
@@ -124,7 +124,9 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			project.SetProperty ("CompilerArguments", "changed");
 			instance = project.CreateProjectInstance ();
 			Assert.That (instance.Build ("_CreateReadyToRunCompilerArgumentsCacheFile", new [] { logger }), Is.True, "Interrupted build with changed compiler arguments");
-			File.SetLastWriteTimeUtc (outputPath, System.DateTime.UtcNow.AddMinutes (-1));
+			// The interrupted build may have written some outputs, so they can be newer than the compiler arguments.
+			File.WriteAllText (outputPath, "stale");
+			File.SetLastWriteTimeUtc (outputPath, System.DateTime.UtcNow.AddMinutes (1));
 			instance = project.CreateProjectInstance ();
 			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Retry after changing compiler arguments");
 			Assert.That (File.ReadAllText (outputPath).Trim (), Is.EqualTo ("changed"), "Changed compiler arguments force compilation");

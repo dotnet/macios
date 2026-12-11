@@ -389,15 +389,15 @@ namespace CoreMedia {
 	/// <summary>An enumeration whose values specify errors relating to <see cref="CoreMedia.CMClock" />s.</summary>
 	[MacCatalyst (13, 1)]
 	public enum CMClockError : int {
-		/// <summary>To be added.</summary>
+		/// <summary>No error.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A required parameter is missing.</summary>
 		MissingRequiredParameter = -12745,
-		/// <summary>To be added.</summary>
+		/// <summary>A parameter is invalid.</summary>
 		InvalidParameter = -12746,
-		/// <summary>To be added.</summary>
+		/// <summary>A memory allocation failed.</summary>
 		AllocationFailed = -12747,
-		/// <summary>To be added.</summary>
+		/// <summary>The clock doesn't support the operation.</summary>
 		UnsupportedOperation = -12756,
 		/// <summary>No preferred start time is available because the system is not synchronized to a signal.</summary>
 		PreferredStartTimeNotAvailable = -12758,

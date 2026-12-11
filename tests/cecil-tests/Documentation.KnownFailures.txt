@@ -366,7 +366,6 @@ F:CoreGraphics.RMatrix3.M23
 F:CoreGraphics.RMatrix3.M31
 F:CoreGraphics.RMatrix3.M32
 F:CoreGraphics.RMatrix3.M33
-F:CoreMedia.CMMediaType.TaggedBufferGroup
 F:CoreMedia.CMMuxedStreamType.EmbeddedDeviceScreenRecording
 F:CoreMedia.CMVideoCodecType.AppleProRes4444XQ
 F:CoreMedia.CMVideoCodecType.AppleProResRaw

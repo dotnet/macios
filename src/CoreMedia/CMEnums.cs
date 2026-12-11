@@ -18,23 +18,24 @@ namespace CoreMedia {
 	/// <summary>An enumeration whose values specify valid types of media.</summary>
 	[MacCatalyst (13, 1)]
 	public enum CMMediaType : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Video media.</summary>
 		Video = 1986618469, // 'vide'
-		/// <summary>To be added.</summary>
+		/// <summary>Audio media.</summary>
 		Audio = 1936684398, // 'soun'
-		/// <summary>To be added.</summary>
+		/// <summary>Muxed media, which interleaves samples of multiple media types in a single stream.</summary>
 		Muxed = 1836415096, // 'muxx'
-		/// <summary>To be added.</summary>
+		/// <summary>Text media.</summary>
 		Text = 1952807028, // 'text'
-		/// <summary>To be added.</summary>
+		/// <summary>Closed-caption media.</summary>
 		ClosedCaption = 1668047728, // 'clcp'
-		/// <summary>To be added.</summary>
+		/// <summary>Subtitle media.</summary>
 		Subtitle = 1935832172, // 'sbtl'
-		/// <summary>To be added.</summary>
+		/// <summary>Time code media.</summary>
 		TimeCode = 1953325924, // 'tmcd'
 							   // note: the 4CC was obsoleted, i.e. Metadata is a new 4CC
-		/// <summary>To be added.</summary>
+		/// <summary>Timed metadata media.</summary>
 		Metadata = 0x6D657461, // 'meta'
+		/// <summary>Media where each sample is a group of tagged buffers, such as the left and right eye images of stereoscopic video.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		TaggedBufferGroup = ('t' << 24) + ('b' << 16) + ('g' << 8) + 'r', // 'tbgr',
 	}

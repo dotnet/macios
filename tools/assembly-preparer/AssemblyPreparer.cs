@@ -363,7 +363,7 @@ public class AssemblyPreparer : IDisposable {
 		if (!configuration.Application.IsPostProcessingAssemblies)
 			configuration.FlushOutputForMSBuild ();
 
-		return exceptions.Count == 0;
+		return exceptions.Count == 0 && !configuration.HasReportedErrors;
 	}
 
 	public void Dispose ()

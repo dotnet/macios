@@ -43,6 +43,7 @@ class TestLogger : IToolLog {
 	public int Verbosity => 0;
 	public required ApplePlatform Platform { get; set; }
 	public Dictionary<int, ErrorHelper.WarningLevel>? WarningLevels { get; set; }
+	public MSBuildWarningConfiguration? MSBuildWarnings { get; set; }
 
 	public void Log (string value)
 	{

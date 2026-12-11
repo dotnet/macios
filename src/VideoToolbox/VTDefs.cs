@@ -265,10 +265,10 @@ namespace VideoToolbox {
 		H263Profile0Level45,
 		/// <summary>The H.263 compression format, profile 3, level 4.5.</summary>
 		H263Profile3Level45,
-		/// <summary>To be added.</summary>
+		/// <summary>The HEVC compression format, main profile. Determine the level automatically.</summary>
 		[MacCatalyst (13, 1)]
 		HevcMainAutoLevel,
-		/// <summary>To be added.</summary>
+		/// <summary>The HEVC compression format, main 10 profile. Determine the level automatically.</summary>
 		[MacCatalyst (13, 1)]
 		HevcMain10AutoLevel,
 	}

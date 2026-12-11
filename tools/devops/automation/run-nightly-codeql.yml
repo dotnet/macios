@@ -4,11 +4,19 @@ trigger: none
 pr: none
 
 schedules:
-- cron: "0 5 * * *"
-  displayName: Run daily at 5:00 UTC
+- cron: "0 5 * * 1-6"
+  displayName: Run CodeQL Monday-Saturday at 5:00 UTC
   branches:
     include:
     - main
+  # Required to run on unchanged commits; CodeQL applies its own 72-hour scan cadence.
+  always: true
+- cron: "0 5 * * 0"
+  displayName: Run CodeQL and fuzzing on Sunday at 5:00 UTC
+  branches:
+    include:
+    - main
+  always: true
 
 parameters:
 - name: CodeQLSourceBranch
@@ -53,3 +61,67 @@ stages:
     - task: CodeQL3000Finalize@0
       displayName: CodeQL 3000 Finalize
       condition: and(succeeded(), eq(variables['Build.SourceBranch'], '${{ parameters.CodeQLSourceBranch }}'))
+
+# Builds the fuzzers in tests/fuzzing and submits them to OneFuzz, which fuzzes
+# them and files Azure DevOps bugs for any crashes or hangs it finds. The current
+# targets are normally build reliability issues; see tests/fuzzing/README.md for
+# the scope and security triage guidance.
+#
+# Fuzzing only needs to run weekly, so scheduled builds skip it except on Sundays.
+# Manual builds always fuzz.
+- stage: fuzzing
+  displayName: Fuzzing
+  dependsOn: []
+  condition: >-
+    or(eq(variables['Build.Reason'], 'Manual'),
+       eq(variables['Build.CronSchedule.DisplayName'],
+          'Run CodeQL and fuzzing on Sunday at 5:00 UTC'))
+  jobs:
+  # Builds and publishes the drop. Nothing here talks to the fuzzing service.
+  - job: fuzzing_prepare
+    displayName: Prepare the fuzzing drop
+    timeoutInMinutes: 60
+    pool:
+      vmImage: ubuntu-latest
+    steps:
+    - checkout: self
+      clean: true
+
+    - bash: ./system-dependencies.sh
+      displayName: Check system dependencies
+
+    - bash: make -C builds dotnet
+      displayName: Download the .NET SDK
+
+    - bash: make -C tests/fuzzing weekly-fuzz FUZZING_DROP_DIR="$(Build.ArtifactStagingDirectory)/fuzzing"
+      displayName: Build the fuzzing drop
+
+    - task: PublishPipelineArtifact@1
+      displayName: Publish the fuzzing drop
+      inputs:
+        path: $(Build.ArtifactStagingDirectory)/fuzzing
+        artifact: fuzzing
+
+  # Runs on a fresh agent: it never builds anything, it only submits the published drop.
+  - job: fuzzing_submit
+    displayName: Submit the fuzzing drop
+    dependsOn: fuzzing_prepare
+    timeoutInMinutes: 120
+    pool:
+      vmImage: ubuntu-latest
+    workspace:
+      clean: all
+    steps:
+    - checkout: none
+
+    - download: current
+      artifact: fuzzing
+      displayName: Download the fuzzing drop
+
+    - task: onefuzz-task@0
+      displayName: Submit the Linux targets for fuzzing
+      inputs:
+        onefuzzOSes: azurelinux3
+      env:
+        onefuzzDropDirectory: $(Pipeline.Workspace)/fuzzing
+        SYSTEM_ACCESSTOKEN: $(System.AccessToken)

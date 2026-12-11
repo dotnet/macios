@@ -18,6 +18,28 @@ namespace Cecil.Tests {
 
 	[TestFixture]
 	public partial class ApiTest {
+		[TestCaseSource (typeof (Helper), nameof (Helper.NetPlatformImplementationAssemblyDefinitions))]
+		public void ARConfiguration_IsSupported (AssemblyInfo info)
+		{
+			var assembly = info.Assembly;
+			if (!assembly.EnumerateTypes (type => type.Is ("ARKit", "ARConfiguration")).Any ())
+				Assert.Ignore ("This assembly doesn't contain ARKit.ARConfiguration.");
+
+			var subclasses = assembly.EnumerateTypes (type => !type.Is ("ARKit", "ARConfiguration") && type.IsSubclassOf ("ARKit", "ARConfiguration")).ToArray ();
+			Assert.That (subclasses, Is.Not.Empty, "At least some subclasses");
+			foreach (var type in subclasses) {
+				var getter = type.Methods.SingleOrDefault (m => m.Name == "get_IsSupported" && m.IsPublic && m.IsStatic && !m.HasParameters);
+				Assert.That (getter, Is.Not.Null, $"{type.FullName} must declare its own IsSupported getter.");
+				if (getter is null)
+					continue;
+
+				var receivingClasses = getter.Body.Instructions
+					.Where (i => i.OpCode == OpCodes.Ldsfld && i.Operand is FieldReference field && field.Name == "class_ptr")
+					.Select (i => ((FieldReference) i.Operand).DeclaringType.FullName);
+				Assert.That (receivingClasses, Is.EqualTo (new [] { type.FullName }), $"{type.FullName}.IsSupported must dispatch to the subclass's native class.");
+			}
+		}
+
 		[Test]
 		public void TypeNamesDifferingOnlyByCase ()
 		{
@@ -33,6 +55,36 @@ namespace Cecil.Tests {
 				.ToHashSet (StringComparer.Ordinal);
 
 			Helper.AssertFailures (failures, knownFailuresTypeNamesDifferingOnlyByCase, nameof (knownFailuresTypeNamesDifferingOnlyByCase), "Type full names must not differ only by case across platforms");
+		}
+
+		[TestCaseSource (typeof (Helper), nameof (Helper.NetPlatformImplementationAssemblyDefinitions))]
+		public void Vision_StaticRevisionDispatch (AssemblyInfo info)
+		{
+			foreach (var name in new [] { "VNGeneratePersonSegmentationRequest", "VNTrackOpticalFlowRequest" }) {
+				var type = info.Assembly.MainModule.GetType ("Vision", name);
+				Assert.That (type, Is.Not.Null, name);
+				foreach (var propertyName in new [] { "CurrentRevision", "DefaultRevision", "WeakSupportedRevisions" }) {
+					var property = type.Properties.SingleOrDefault (p => p.Name == propertyName);
+					Assert.That (property, Is.Not.Null, $"{name}.{propertyName} must be declared on the subclass.");
+					if (property is null)
+						continue;
+					var getter = property.GetMethod;
+					Assert.That (getter.IsPublic && getter.IsStatic, Is.True, $"{name}.{propertyName} must be public and static.");
+					var receivers = getter.Body.Instructions
+						.Where (i => i.OpCode == OpCodes.Ldsfld && i.Operand is FieldReference f && f.Name == "class_ptr")
+						.Select (i => ((FieldReference) i.Operand).DeclaringType.FullName);
+					Assert.That (receivers, Is.EqualTo (new [] { type.FullName }), $"{name}.{propertyName} receiving class");
+				}
+				var wrapper = type.Properties.SingleOrDefault (p => p.Name == "SupportedRevisions");
+				Assert.That (wrapper, Is.Not.Null, $"{name}.SupportedRevisions must be declared on the subclass.");
+				if (wrapper is null)
+					continue;
+				Assert.That (wrapper.GetMethod.IsPublic && wrapper.GetMethod.IsStatic, Is.True, $"{name}.SupportedRevisions must be public and static.");
+				var calls = wrapper.GetMethod.Body.Instructions
+					.Where (i => i.Operand is MethodReference m && m.Name == "get_WeakSupportedRevisions")
+					.Select (i => ((MethodReference) i.Operand).DeclaringType.FullName);
+				Assert.That (calls, Is.EqualTo (new [] { type.FullName }), $"{name}.SupportedRevisions uses the subclass property");
+			}
 		}
 
 		[TestCaseSource (typeof (Helper), nameof (Helper.NetPlatformAssemblyDefinitions))]

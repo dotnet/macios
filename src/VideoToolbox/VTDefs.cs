@@ -382,13 +382,13 @@ namespace VideoToolbox {
 	public enum VTOnlyTheseFrames {
 		/// <summary>The frame filter isn't set.</summary>
 		Unset,
-		/// <summary>Decode all frames.</summary>
+		/// <summary>Deliver all frames.</summary>
 		AllFrames,
-		/// <summary>Decode only frames that can't be dropped.</summary>
+		/// <summary>Deliver only frames that can't be dropped.</summary>
 		NonDroppableFrames,
-		/// <summary>Decode only I-frames.</summary>
+		/// <summary>Deliver only I-frames.</summary>
 		IFrames,
-		/// <summary>Decode only key frames.</summary>
+		/// <summary>Deliver only key frames.</summary>
 		KeyFrames,
 	}
 

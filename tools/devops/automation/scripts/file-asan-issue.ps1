@@ -33,7 +33,6 @@ $headers = @{
 }
 
 $buildUrl = "$Env:SYSTEM_COLLECTIONURI$Env:SYSTEM_TEAMPROJECT/_build/results?buildId=$Env:BUILD_BUILDID"
-$maxReportLength = 10000
 
 $body = [System.Text.StringBuilder]::new()
 $body.AppendLine("The weekly Address Sanitizer run failed: [build $Env:BUILD_BUILDNUMBER]($buildUrl) (commit $Env:BUILD_SOURCEVERSION).") | Out-Null
@@ -50,29 +49,11 @@ if (Test-Path $failuresFile) {
     $body.AppendLine("The job failed before the tests completed (for instance because the build failed). See the build log for details.") | Out-Null
 }
 
-# Only include the first few reports, to stay below GitHub's size limit for issues and comments.
+# Don't include the reports themselves: this is a public issue, and the reports may describe
+# security problems. The build (and its artifacts) are only visible internally.
 $reports = @(Get-ChildItem -Path $ReportDirectory -Filter "asan.*" -File -ErrorAction SilentlyContinue)
-foreach ($report in ($reports | Select-Object -First 5)) {
-    $content = Get-Content -Raw $report.FullName
-    if ($content.Length -gt $maxReportLength) {
-        $content = $content.Substring(0, $maxReportLength) + "`n[...]"
-    }
-    $body.AppendLine() | Out-Null
-    $body.AppendLine("<details><summary>$($report.Name)</summary>") | Out-Null
-    $body.AppendLine() | Out-Null
-    $body.AppendLine('```') | Out-Null
-    $body.AppendLine($content) | Out-Null
-    $body.AppendLine('```') | Out-Null
-    $body.AppendLine("</details>") | Out-Null
-}
-
-if ($reports.Length -gt 5) {
-    $body.AppendLine() | Out-Null
-    $body.AppendLine("$($reports.Length - 5) more report(s) not shown.") | Out-Null
-}
-
 $body.AppendLine() | Out-Null
-$body.AppendLine("The full reports and test logs are in the build's ``asan-reports`` artifact.") | Out-Null
+$body.AppendLine("Address Sanitizer wrote $($reports.Length) report(s). The reports and test logs are in the build's ``asan-reports`` artifact.") | Out-Null
 
 $query = [System.Uri]::EscapeDataString("repo:$Repository is:issue is:open in:title `"$Title`"")
 $search = Invoke-RestMethod -Uri "https://api.github.com/search/issues?q=$query" -Headers $headers -Method "GET"

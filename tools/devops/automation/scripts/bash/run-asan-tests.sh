@@ -19,7 +19,7 @@ TESTS=(monotouch-test introspection)
 PLATFORMS=(macOS MacCatalyst)
 
 # The maximum number of seconds each test app can run.
-TEST_TIMEOUT=${TEST_TIMEOUT:-3600}
+TEST_TIMEOUT=${TEST_TIMEOUT:-2400}
 
 ASAN_REPORT_DIR=${ASAN_REPORT_DIR:-$TOP/asan-reports}
 mkdir -p "$ASAN_REPORT_DIR"
@@ -36,7 +36,7 @@ export EnableAddressSanitizer=true
 
 # log_path: write reports to files, so that we can find them after the test run (and not lose them in the test output).
 # detect_leaks=0: LeakSanitizer isn't supported on macOS.
-export ASAN_OPTIONS="log_path=$ASAN_REPORT_DIR/asan:halt_on_error=1:detect_leaks=0:print_summary=1"
+export ASAN_OPTIONS="log_path='$ASAN_REPORT_DIR/asan':halt_on_error=1:detect_leaks=0:print_summary=1"
 
 FAILURES=()
 TEST_FAILURES=()

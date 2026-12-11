@@ -439,26 +439,28 @@ namespace GameKit {
 
 	// NSInteger -> GKGameCenterViewController.h
 	/// <summary>An enumeration whose values specify the current <see cref="GameKit.GKGameCenterViewController.ViewState" /> of a <see cref="GameKit.GKGameCenterViewController" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum GKGameCenterViewControllerState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Show the default content.</summary>
 		Default = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>Show the leaderboards.</summary>
 		Leaderboards,
-		/// <summary>To be added.</summary>
+		/// <summary>Show the achievements.</summary>
 		Achievements,
-		/// <summary>To be added.</summary>
+		/// <summary>Show the challenges.</summary>
 		Challenges,
+		/// <summary>Show the local player's profile.</summary>
 		[iOS (14, 0)]
 		[TV (14, 0)]
 		[MacCatalyst (14, 0)]
 		LocalPlayerProfile = 3,
+		/// <summary>Show the Game Center dashboard.</summary>
 		[iOS (14, 0)]
 		[TV (14, 0)]
 		[MacCatalyst (14, 0)]
 		Dashboard = 4,
+		/// <summary>Show the local player's friends list.</summary>
 		[iOS (15, 0)]
 		[MacCatalyst (15, 0)]
 		[TV (15, 0)]

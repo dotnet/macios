@@ -521,9 +521,6 @@ F:GameController.GCQuaternion.Z
 F:GameController.GCRotationRate.X
 F:GameController.GCRotationRate.Y
 F:GameController.GCRotationRate.Z
-F:GameKit.GKGameCenterViewControllerState.Dashboard
-F:GameKit.GKGameCenterViewControllerState.LocalPlayerFriendsList
-F:GameKit.GKGameCenterViewControllerState.LocalPlayerProfile
 F:HealthKit.HKCategoryTypeIdentifier.AbdominalCramps
 F:HealthKit.HKCategoryTypeIdentifier.Acne
 F:HealthKit.HKCategoryTypeIdentifier.AppetiteChanges

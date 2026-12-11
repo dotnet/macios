@@ -972,6 +972,30 @@
 			</ResolvedFileToPublish>
 		</ItemGroup>
 
+		<PropertyGroup>
+			<_RegistrarMode>$(Registrar.Split('=')[0])</_RegistrarMode>
+			<_RegistrarMode Condition="'$(_RegistrarMode)' == 'partial' Or '$(_RegistrarMode)' == 'partialstatic'">partial-static</_RegistrarMode>
+		</PropertyGroup>
+
+		<!-- The partial-static registrar contains metadata tokens from the original platform assembly, so disable trimming for the platform assembly when using the partial-static registrar. -->
+		<MacDevMessage
+			Condition="'$(_RegistrarMode)' == 'partial-static' And '$(PublishTrimmed)' == 'true' And '%(ResolvedFileToPublish.Filename)' == '$(_PlatformAssemblyName)' And '%(ResolvedFileToPublish.Extension)' == '.dll' And '%(ResolvedFileToPublish.TrimMode)' != 'copy' And ('%(ResolvedFileToPublish.TrimMode)' != '' Or '$(TrimMode)' != 'copy')"
+			Code="7277"
+			FormatArguments="$(_PlatformAssemblyName).dll"
+			ResourceName="W7277"
+			Warning="true"
+		>
+			<!-- Trimming the assembly '{0}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly. -->
+		</MacDevMessage>
+		<ItemGroup>
+			<ResolvedFileToPublish
+				Update="@(ResolvedFileToPublish)"
+				Condition="'$(_RegistrarMode)' == 'partial-static' And '%(ResolvedFileToPublish.Filename)' == '$(_PlatformAssemblyName)' And '%(ResolvedFileToPublish.Extension)' == '.dll'"
+			>
+				<TrimMode>copy</TrimMode>
+			</ResolvedFileToPublish>
+		</ItemGroup>
+
 		<ItemGroup>
 			<!-- _BundlerXmlDefinitions comes from any -xml arguments to mtouch/mmp -->
 			<TrimmerRootDescriptor Include="@(_BundlerXmlDefinitions)" />

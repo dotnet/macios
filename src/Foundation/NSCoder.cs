@@ -26,6 +26,7 @@
 // WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 
 #nullable enable
 
@@ -268,6 +269,7 @@ namespace Foundation {
 		/// <summary>Decode a single value of the specified <paramref name="type" /> into the provided <paramref name="data" /> buffer.</summary>
 		/// <param name="type">The type of the value to decode.</param>
 		/// <param name="data">The buffer to store the decoded value. The buffer must be big enough to hold the decoded value.</param>
+		[RequiresUnreferencedCode ("Decoding struct types requires fields that may have been removed by the trimmer.")]
 		public void DecodeValue (Type type, Span<byte> data)
 		{
 			if (type is null)

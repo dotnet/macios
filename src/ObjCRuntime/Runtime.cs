@@ -1124,6 +1124,7 @@ namespace ObjCRuntime {
 			return val;
 		}
 
+		[RequiresUnreferencedCode ("The requested type and method may have been removed by the trimmer.")]
 		unsafe static MethodBase FindMethod (IntPtr typeptr, IntPtr methodptr, int paramCount, IntPtr* paramptr)
 		{
 			var type = Type.GetType (Marshal.PtrToStringAuto (typeptr)!)!;
@@ -2695,6 +2696,7 @@ namespace ObjCRuntime {
 		//
 		// IL2070: 'this' argument does not satisfy 'DynamicallyAccessedMemberTypes.All' in call to 'System.Type.GetMemberWithSameMetadataDefinitionAs(MemberInfo)'. The parameter 'closed_type' of method 'ObjCRuntime.Runtime.FindClosedMethod(Type, MethodBase)' does not have matching annotations. The source value must declare at least the same requirements as those declared on the target location it is assigned to.
 		[UnconditionalSuppressMessage ("", "IL2070", Justification = "The APIs this method tries to access are marked by other means, so this is linker-safe.")]
+		[UnconditionalSuppressMessage ("", "IL2121", Justification = "The warning depends on the registrar and trimming configuration.")]
 		internal static MethodInfo FindClosedMethod (Type closed_type, MethodBase open_method)
 		{
 			// Note that the code in this method doesn't necessarily work with NativeAOT, so assert that never happens by throwing an exception in that case
@@ -2788,6 +2790,8 @@ namespace ObjCRuntime {
 		// invokes the closed helper and returns its (boxed) native return value. Any failure is
 		// caught and reported through 'exception_gchandle' so no exception escapes the
 		// UnmanagedCallersOnly boundary.
+		[UnconditionalSuppressMessage ("", "IL2060", Justification = "The generated registrar preserves the generic helper method and its dependencies.")]
+		[UnconditionalSuppressMessage ("", "IL2121", Justification = "The warning depends on the registrar and trimming configuration.")]
 		internal static object? InvokeGenericRegistrarTrampoline (object instance, RuntimeTypeHandle open_user_type_handle, RuntimeMethodHandle open_impl_method_handle, object? [] args, out IntPtr exception_gchandle)
 		{
 			// This method uses reflection (MakeGenericMethod + MethodInfo.Invoke), which requires
@@ -2834,6 +2838,7 @@ namespace ObjCRuntime {
 		}
 
 		// This method might be called by the generated code from the managed static registrar.
+		[UnconditionalSuppressMessage ("", "IL2026", Justification = "This is diagnostic output, and method metadata may be unavailable after trimming.")]
 		static void TraceCaller (string message)
 		{
 			var caller = new System.Diagnostics.StackFrame (1);

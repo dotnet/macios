@@ -2,6 +2,7 @@
 using System.Text;
 using System.Reflection;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 
 #nullable enable
 
@@ -27,6 +28,7 @@ namespace ObjCRuntime {
 		/// <para>For example, <c>TypeConverter.ToManaged ("@")</c> returns <c>typeof (IntPtr)</c>.</para>
 		/// </remarks>
 		[BindingImpl (BindingImplOptions.Optimizable)] // To inline the Runtime.DynamicRegistrationSupported code if possible.
+		[RequiresUnreferencedCode ("Converting struct encodings requires types that may have been removed by the trimmer.")]
 		public static Type ToManaged (string type)
 		{
 			type = ThrowHelper.ThrowIfNull (type);
@@ -116,6 +118,7 @@ namespace ObjCRuntime {
 		/// <remarks>
 		/// <para>For example, <c>TypeConverter.ToNative (typeof (int))</c> returns <c>"i"</c>.</para>
 		/// </remarks>
+		[RequiresUnreferencedCode ("Converting struct types requires fields that may have been removed by the trimmer.")]
 		public static string ToNative (Type type)
 		{
 			type = ThrowHelper.ThrowIfNull (type);

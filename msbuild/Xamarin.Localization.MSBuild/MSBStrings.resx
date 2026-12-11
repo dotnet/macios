@@ -1887,4 +1887,9 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
 {1} - The destination file path.
 {2} - The error message.</comment>
     </data>
+    <data name="W7277" xml:space="preserve">
+        <value>Trimming the assembly '{0}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly.</value>
+        <comment>Shown when the partial-static registrar disables trimming of the platform assembly.
+{0} - The name of the platform assembly. Do not translate 'partial-static'.</comment>
+    </data>
 </root>

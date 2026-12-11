@@ -1578,8 +1578,9 @@ Valid values:
 * `partial-static`: Uses pre-generated static registration code for the platform
   assembly (`Microsoft.<Platform>.dll`) and registers all other assemblies at
   runtime using the dynamic registrar. Almost as fast as `dynamic` at build
-  time, and has almost no startup delay. Requires that the platform assembly is
-  not trimmed (for example when [TrimMode](#trimmode)=`copy`) and that
+  time, and has almost no startup delay. The platform assembly is not trimmed,
+  even when trimming is enabled for other assemblies. A warning is shown if
+  trimming was requested for the platform assembly. Requires that
   [MarshalManagedExceptionMode](#marshalmanagedexceptionmode) is `default` (or
   unset).
 * `static`: Generates Objective-C registration code at build time for all

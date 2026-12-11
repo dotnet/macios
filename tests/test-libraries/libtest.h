@@ -308,6 +308,7 @@ typedef void (^outerBlock) (innerBlock callback);
 
 	-(void) testINSCodingArray:     (int) action a:(NSArray **) refValue b:(NSArray **) outValue;
 	-(void) testNSObjectArray:      (int) action a:(NSArray **) refValue b:(NSArray **) outValue;
+	-(void) replaceArray:(NSArray **) value original:(CFArrayRef *) original replacement:(CFArrayRef *) replacement originalRetainCount:(CFIndex *) originalRetainCount replacementRetainCount:(CFIndex *) replacementRetainCount;
 	-(void) testNSValueArray:       (int) action a:(NSArray **) refValue b:(NSArray **) outValue;
 	-(void) testStringArray:        (int) action a:(NSArray **) refValue b:(NSArray **) outValue;
 	// SEL can't be put into an NSArray, since it's not an NSObject.

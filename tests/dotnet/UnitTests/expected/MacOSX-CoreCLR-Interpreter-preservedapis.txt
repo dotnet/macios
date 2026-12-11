@@ -2275,7 +2275,6 @@ _SizeTestApp.TypeMap.dll:System.Runtime.CompilerServices.IgnoresAccessChecksToAt
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Action`1<AppKit.NSPressGestureRecognizer> AppKit.NSPressGestureRecognizer/Callback::action
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Action`1<AppKit.NSRotationGestureRecognizer> AppKit.NSRotationGestureRecognizer/Callback::action
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Boolean AppKit.ActionDispatcher::WorksWhenModal()
-.xamarin/osx-arm64/Microsoft.macOS.dll:System.Boolean AppKit.NSApplication::CheckForEventAndDelegateMismatches
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Boolean Foundation.NSObject::disposed()
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Boolean Foundation.NSObject::HasManagedRef()
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Boolean Foundation.NSObject::InFinalizerQueue()
@@ -26638,7 +26637,6 @@ _SizeTestApp.TypeMap.dll:System.Runtime.CompilerServices.IgnoresAccessChecksToAt
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Action`1<AppKit.NSPressGestureRecognizer> AppKit.NSPressGestureRecognizer/Callback::action
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Action`1<AppKit.NSRotationGestureRecognizer> AppKit.NSRotationGestureRecognizer/Callback::action
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Boolean AppKit.ActionDispatcher::WorksWhenModal()
-.xamarin/osx-x64/Microsoft.macOS.dll:System.Boolean AppKit.NSApplication::CheckForEventAndDelegateMismatches
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Boolean Foundation.NSObject::disposed()
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Boolean Foundation.NSObject::HasManagedRef()
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Boolean Foundation.NSObject::InFinalizerQueue()

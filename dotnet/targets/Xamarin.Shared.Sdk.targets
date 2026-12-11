@@ -584,11 +584,16 @@
 	</Target>
 
 	<Target Name="_SetRuntimeHostConfigurationOptions" BeforeTargets="GenerateBuildRuntimeConfigurationFiles" DependsOnTargets="_ComputeHotReloadCompatibleBuild">
+		<PropertyGroup>
+			<_CheckForEventAndDelegateMismatches Condition="'$(CheckForEventAndDelegateMismatches)' != ''">$(CheckForEventAndDelegateMismatches)</_CheckForEventAndDelegateMismatches>
+			<_CheckForEventAndDelegateMismatches Condition="'$(_CheckForEventAndDelegateMismatches)' == ''">$(_BundlerDebug)</_CheckForEventAndDelegateMismatches>
+		</PropertyGroup>
 		<ItemGroup Condition="'$(Registrar)' == 'trimmable-static'">
 			<RuntimeHostConfigurationOption Include="System.Runtime.InteropServices.TypeMappingEntryAssembly" Value="$(_TypeMapAssemblyName)" />
 		</ItemGroup>
 		<ItemGroup>
 			<RuntimeHostConfigurationOption Include="ObjCRuntime.Runtime.HotReloadCompatible" Value="$(HotReloadCompatibleBuild)" Trim="true" />
+			<RuntimeHostConfigurationOption Include="ObjCRuntime.Runtime.CheckForEventAndDelegateMismatches" Value="$(_CheckForEventAndDelegateMismatches)" Trim="true" />
 		</ItemGroup>
 	</Target>
 

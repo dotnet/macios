@@ -132,6 +132,16 @@ namespace Xamarin.MacDev.Tasks {
 		}
 
 		[Test]
+		public void TestGetArrayIndexNotNumeric ()
+		{
+			TestExecuteTask ("KeyArray:not-an-index", null);
+
+			var error = Engine.Logger.ErrorEvents [0];
+			Assert.That (error.Code, Is.EqualTo ("MT0154"), "Error code");
+			Assert.That (error.Message, Is.EqualTo ("Could not parse array index: not-an-index"), "Error message");
+		}
+
+		[Test]
 		public void TestGetArrayIndexOutOfBounds ()
 		{
 			var property = $"KeyArray:99";

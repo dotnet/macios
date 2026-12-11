@@ -17,6 +17,22 @@
 
 	<!-- Imports the .mobile.props file if exists and the build is from VS/VSCode -->
 	<Import Project="$(_MobilePropsPath)" Condition="Exists('$(_MobilePropsPath)') And ('$(BuildingInsideVisualStudio)' == 'true' Or '$(DesignTimeBuild)' == 'true')" />
+
+	<!--
+		If both RuntimeIdentifier and RuntimeIdentifiers are set, only keep one of them.
+		Do this before the .NET SDK computes properties from RuntimeIdentifier (in Microsoft.NET.RuntimeIdentifierInference.targets).
+		Otherwise the outer build of a multi-RID build would use the output and intermediate directories for RuntimeIdentifier,
+		which collide with those of the inner build for that RuntimeIdentifier.
+	-->
+	<PropertyGroup Condition="'$(RuntimeIdentifiers)' != '' And '$(RuntimeIdentifier)' != '' ">
+		<!-- Clear RuntimeIdentifier -->
+		<RuntimeIdentifier />
+		<!-- Check if RuntimeIdentifier was cleared. If it wasn't it was set on the command line, and in that case, try to clear RuntimeIdentifiers instead -->
+		<_RuntimeIdentifiersClashMessage Condition="'$(RuntimeIdentifier)' != ''">RuntimeIdentifier was set on the command line, and will override the value for RuntimeIdentifiers set in the project file.</_RuntimeIdentifiersClashMessage>
+		<RuntimeIdentifiers Condition="'$(RuntimeIdentifier)' != ''" />
+		<!-- If we couldn't clear RuntimeIdentifiers either, then both were set on the command line. This is an error -->
+		<_RuntimeIdentifiersClashErrorMessage  Condition="'$(RuntimeIdentifier)' != '' And '$(RuntimeIdentifiers)' != ''">Both RuntimeIdentifier and RuntimeIdentifiers were passed on the command line, but only one of them can be set at a time.</_RuntimeIdentifiersClashErrorMessage>
+	</PropertyGroup>
 	
 	<PropertyGroup>
 		<!-- Keep using the desktop (netstandard2.0) MSBuild task assemblies when building from within Visual Studio (on Windows), instead of the net assemblies that require a .NET task host (which doesn't work reliably, in particular on Windows ARM64). The iOS Sdk.props sets this earlier because it also drives CoreiOSSdkDirectory; the condition below makes it apply to the other platforms (MacCatalyst, macOS, tvOS) too. -->

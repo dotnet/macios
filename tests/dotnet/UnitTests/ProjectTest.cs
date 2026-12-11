@@ -862,6 +862,36 @@ namespace Xamarin.Tests {
 		}
 
 		[Test]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64")]
+		public void RuntimeIdentifiersOverridesRuntimeIdentifierInProjectFile (ApplePlatform platform, string runtimeIdentifiers)
+		{
+			var project = "MySimpleApp";
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+			var projectPath = GetProjectPath (project, runtimeIdentifiers: runtimeIdentifiers, platform: platform, out var appPath);
+			Clean (projectPath);
+			var rids = runtimeIdentifiers.Split (';');
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["file:RuntimeIdentifier"] = rids [0];
+			DotNet.AssertBuild (projectPath, properties);
+
+			// The universal app must not end up in (and overwrite the app in) the output directory for the RuntimeIdentifier from the project file.
+			AssertArchitectures (appPath, rids);
+			foreach (var rid in rids)
+				AssertArchitectures (GetAppPath (projectPath, platform, rid), rid);
+
+			void AssertArchitectures (string path, params string [] expectedRuntimeIdentifiers)
+			{
+				var executable = GetNativeExecutable (platform, path);
+				Assert.That (executable, Does.Exist, "Executable");
+				var architectures = MachO.GetArchitectures (Xamarin.Bundler.ConsoleLog.Instance, executable).OrderBy (v => v);
+				var expectedArchitectures = expectedRuntimeIdentifiers.SelectMany (v => Configuration.GetArchitectures (v)).Select (v => Enum.Parse<Abi> (v, true)).OrderBy (v => v);
+				Assert.That (architectures, Is.EqualTo (expectedArchitectures), $"Architectures in {executable}");
+			}
+		}
+
+		[Test]
 		[TestCase ("NativeDynamicLibraryReferencesApp", ApplePlatform.iOS, "iossimulator-arm64")]
 		[TestCase ("NativeDynamicLibraryReferencesApp", ApplePlatform.MacOSX, "osx-x64")]
 		[TestCase ("NativeFileReferencesApp", ApplePlatform.iOS, "iossimulator-arm64")]

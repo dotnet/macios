@@ -278,10 +278,11 @@ namespace CoreText {
 	///     <remarks>To be added.</remarks>
 	[Flags]
 	// defined as uint32_t - /System/Library/Frameworks/CoreText.framework/Headers/CTFont.h
+	/// <summary>An enumeration whose values can be used as flags for options relating to font tables.</summary>
 	public enum CTFontTableOptions : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>No options.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Exclude synthetic font table data. This option is no longer supported.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("maccatalyst")]

@@ -48,7 +48,7 @@ namespace CoreMedia {
 		CEA608 = 0x63363038, // 'c608',
 		/// <summary>CEA-708 compliant closed-caption samples.</summary>
 		CEA708 = 0x63373038, // 'c708',
-		/// <summary>ATSC A/53 Part 4 compliant closed-caption samples.</summary>
+		/// <summary>ATSC compliant closed-caption samples.</summary>
 		ATSC = 0x61746363, // 'atcc'
 
 		// any new entries here might need new entries in the CMMediaSubType enum as well

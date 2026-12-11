@@ -77,9 +77,9 @@ namespace CoreMedia {
 	/// <summary>An enumeration whose values specify a subtitling standard.</summary>
 	[MacCatalyst (13, 1)]
 	public enum CMSubtitleFormatType : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>3GPP timed text subtitles.</summary>
 		Text3G = 0x74783367, // 'tx3g'
-		/// <summary>To be added.</summary>
+		/// <summary>WebVTT subtitles.</summary>
 		WebVTT = 0x77767474, // 'wvtt'
 
 		// any new entries here might need new entries in the CMMediaSubType enum as well

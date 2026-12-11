@@ -117,7 +117,7 @@ namespace VideoToolbox {
 	public enum VTDecodeFrameFlags : uint {
 		/// <summary>No flags.</summary>
 		None = 0,
-		/// <summary>Allow the video decoder to decode frames asynchronously. If this flag isn't set, the video decoder must emit every frame before returning.</summary>
+		/// <summary>Allow the video decoder to decode frames asynchronously.</summary>
 		EnableAsynchronousDecompression = 1 << 0,
 		/// <summary>A hint that no image buffer should be emitted for this frame.</summary>
 		DoNotOutputFrame = 1 << 1,

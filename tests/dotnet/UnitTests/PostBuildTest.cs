@@ -802,10 +802,11 @@ namespace Xamarin.Tests {
 		}
 
 		[Test]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", false, false)]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", true, false)]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", false, true)]
-		public void AppExtensionR2RFrameworkPostProcessingWithMultipleRuntimeIdentifiers (ApplePlatform platform, string runtimeIdentifiers, bool extensionOptsOutOfPostProcessing, bool appOptsOutOfPostProcessing)
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", false, false, false)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", true, false, false)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", false, true, false)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", false, false, true)]
+		public void AppExtensionR2RFrameworkPostProcessingWithMultipleRuntimeIdentifiers (ApplePlatform platform, string runtimeIdentifiers, bool extensionOptsOutOfPostProcessing, bool appOptsOutOfPostProcessing, bool extensionProjectSetsRuntimeIdentifier)
 		{
 			const string configuration = "Release";
 			const string frameworkName = "ExtensionProject.r2r";
@@ -834,6 +835,12 @@ namespace Xamarin.Tests {
 			extensionProperties ["CreateR2RFramework"] = "true";
 			extensionProperties ["NoSymbolStrip"] = extensionOptsOutOfPostProcessing ? "true" : "false";
 			extensionProperties ["NoDSymUtil"] = extensionOptsOutOfPostProcessing ? "true" : "false";
+			if (extensionProjectSetsRuntimeIdentifier) {
+				// This puts a RID in the output path of the extension's outer build.
+				var runtimeIdentifier = runtimeIdentifiers.Split (';') [0];
+				extensionProperties ["TestProjectRuntimeIdentifier"] = runtimeIdentifier;
+				properties ["TestProjectRuntimeIdentifier"] = runtimeIdentifier;
+			}
 			DotNet.AssertBuild (extensionProjectPath, extensionProperties);
 			properties ["_BuildReferencedExtensionProjects"] = "false";
 

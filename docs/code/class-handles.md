@@ -75,10 +75,11 @@ So we do the following:
    adds it to the list of files to compile and link into the final executable.
 
 For NativeAOT builds with strict inlining, the native Swift bridge classes in the
-platform assembly are kept only when their class lookups survive ILC. ILC trims
-during compilation but does not write trimmed managed assemblies, so
-post-processing reads pre-ILC inputs where bridge types alone do not prove that a
-bridge is used. Compatibility mode, disabled inlining, and untrimmed assemblies
+platform assembly are kept when their inlined class lookups survive ILC or their
+names appear in untrimmed callers. ILC trims during compilation but does not write
+trimmed managed assemblies, so post-processing reads pre-ILC inputs where bridge
+types alone do not prove that a bridge is used. Compatibility mode, disabled
+inlining, and untrimmed assemblies
 retain conservative roots for runtime class lookups.
 
 If native linking fails with an undefined Objective-C class referenced from

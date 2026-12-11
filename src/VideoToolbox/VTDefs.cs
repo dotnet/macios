@@ -408,11 +408,11 @@ namespace VideoToolbox {
 	// Strongly Typed kVTPropertyReadWriteStatusKey
 	/// <summary>Strongly typed set of options used by <see cref="VideoToolbox.VTPropertyOptions.ReadWriteStatus" />.</summary>
 	public enum VTReadWriteStatus {
-		/// <summary>To be added.</summary>
+		/// <summary>The read-write status isn't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>The property is read-only.</summary>
 		ReadOnly,
-		/// <summary>To be added.</summary>
+		/// <summary>The property can be read and written.</summary>
 		ReadWrite,
 	}
 

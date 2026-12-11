@@ -13,7 +13,6 @@ Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/libSystem.B.dylib
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/libc++.1.dylib
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/libicucore.A.dylib
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/libobjc.A.dylib
-Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/libz.1.dylib
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/swift/libswiftCore.dylib
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/swift/libswiftFoundation.dylib
 Contents/MacOS/SizeTestApp [ARM64]: LoadWeakDylib /System/Library/Frameworks/AppKit.framework/Versions/C/AppKit
@@ -49,7 +48,6 @@ Contents/MacOS/SizeTestApp [x86_64]: LoadDylib /usr/lib/libSystem.B.dylib
 Contents/MacOS/SizeTestApp [x86_64]: LoadDylib /usr/lib/libc++.1.dylib
 Contents/MacOS/SizeTestApp [x86_64]: LoadDylib /usr/lib/libicucore.A.dylib
 Contents/MacOS/SizeTestApp [x86_64]: LoadDylib /usr/lib/libobjc.A.dylib
-Contents/MacOS/SizeTestApp [x86_64]: LoadDylib /usr/lib/libz.1.dylib
 Contents/MacOS/SizeTestApp [x86_64]: LoadDylib /usr/lib/swift/libswiftCore.dylib
 Contents/MacOS/SizeTestApp [x86_64]: LoadDylib /usr/lib/swift/libswiftFoundation.dylib
 Contents/MacOS/SizeTestApp [x86_64]: LoadWeakDylib /System/Library/Frameworks/AppKit.framework/Versions/C/AppKit

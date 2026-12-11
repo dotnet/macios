@@ -150,9 +150,9 @@ namespace VideoToolbox {
 	/// <summary>Encoding status flags.</summary>
 	[Flags]
 	public enum VTEncodeInfoFlags : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The frame was encoded asynchronously.</summary>
 		Asynchronous = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The frame was dropped.</summary>
 		FrameDropped = 1 << 1,
 	}
 

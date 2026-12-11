@@ -87,9 +87,11 @@ namespace Xamarin.MacDev.Tasks {
 			return tool;
 		}
 
-		static string CreateOutputTool (string directory, string content, int exitCode)
+		static string CreateOutputTool (string directory, string writtenOutputs, string content, int exitCode)
 		{
 			var tool = Path.Combine (directory, "output native tool");
+			var quotedWrittenOutputs = "'" + writtenOutputs.Replace ("'", "'\\''") + "'";
+			var quotedContent = "'" + content.Replace ("'", "'\\''") + "'";
 			File.WriteAllText (tool, $"""
 				#!/bin/sh
 				while [ "$#" -gt 0 ]; do
@@ -100,7 +102,8 @@ namespace Xamarin.MacDev.Tasks {
 						shift
 					fi
 				done
-				printf '{content}' > "$output"
+				printf '%s' {quotedContent} > "$output" || exit 2
+				printf '%s\n' "$output" >> {quotedWrittenOutputs}
 				exit {exitCode}
 				""");
 			if (OperatingSystem.IsWindows ())
@@ -401,7 +404,8 @@ namespace Xamarin.MacDev.Tasks {
 			}
 
 			var directory = Cache.CreateTemporaryDirectory ();
-			var task = CreateCompileNativeCodeTask (directory, CreateOutputTool (directory, "new", 0), out var outputFile);
+			var writtenOutputs = Path.Combine (directory, "written-outputs");
+			var task = CreateCompileNativeCodeTask (directory, CreateOutputTool (directory, writtenOutputs, "new", 0), out var outputFile);
 
 			ExecuteTask (task);
 
@@ -419,11 +423,16 @@ namespace Xamarin.MacDev.Tasks {
 			}
 
 			var directory = Cache.CreateTemporaryDirectory ();
-			var task = CreateCompileNativeCodeTask (directory, CreateOutputTool (directory, "partial", 1), out var outputFile);
+			var writtenOutputs = Path.Combine (directory, "written-outputs");
+			var task = CreateCompileNativeCodeTask (directory, CreateOutputTool (directory, writtenOutputs, "partial", 1), out var outputFile);
 
-			Assert.That (task.Execute (), Is.False, "task result");
-			Assert.That (Engine.Logger.ErrorEvents, Is.Not.Empty, "errors");
+			ExecuteTask (task, expectedErrorCount: 1);
+
 			Assert.That (File.ReadAllText (outputFile), Is.EqualTo ("old"), "output content");
+			var partialOutputs = File.ReadAllLines (writtenOutputs);
+			Assert.That (partialOutputs, Has.Length.EqualTo (1), "fake compiler wrote partial output");
+			Assert.That (partialOutputs [0], Is.Not.EqualTo (outputFile), "partial output was written to a temporary file");
+			Assert.That (File.Exists (partialOutputs [0]), Is.False, "partial output was removed");
 			AssertNoTemporaryFiles (directory);
 		}
 	}

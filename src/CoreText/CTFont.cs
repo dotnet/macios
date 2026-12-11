@@ -125,153 +125,152 @@ namespace CoreText {
 
 	// defined as uint32_t - /System/Library/Frameworks/CoreText.framework/Headers/CTFont.h
 	/// <summary>An enumeration whose values represent tags for accessing font-table data.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum CTFontTable : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The baseline data table (<c>BASE</c>).</summary>
 		BaselineBASE = 0x42415345,  // 'BASE'
-		/// <summary>To be added.</summary>
+		/// <summary>The color bitmap data table (<c>CBDT</c>).</summary>
 		ColorBitmapData = 0x43424454,  // 'CBDT'
-		/// <summary>To be added.</summary>
+		/// <summary>The color bitmap location data table (<c>CBLC</c>).</summary>
 		ColorBitmapLocationData = 0x43424c43,  // 'CBLC'
-		/// <summary>To be added.</summary>
+		/// <summary>The Compact Font Format 1.0 table (<c>CFF </c>).</summary>
 		PostscriptFontProgram = 0x43464620,  // 'CFF '
-		/// <summary>To be added.</summary>
+		/// <summary>The Compact Font Format 2.0 table (<c>CFF2</c>).</summary>
 		CompactFontFormat2 = 0x43464632,  // 'CFF2'
-		/// <summary>To be added.</summary>
+		/// <summary>The color table (<c>COLR</c>).</summary>
 		ColorTable = 0x434f4c52,  // 'COLR'
-		/// <summary>To be added.</summary>
+		/// <summary>The color palette table (<c>CPAL</c>).</summary>
 		ColorPaletteTable = 0x4350414c,  // 'CPAL'
-		/// <summary>To be added.</summary>
+		/// <summary>The digital signature table (<c>DSIG</c>).</summary>
 		DigitalSignature = 0x44534947,  // 'DSIG'
-		/// <summary>To be added.</summary>
+		/// <summary>The embedded bitmap data table (<c>EBDT</c>).</summary>
 		EmbeddedBitmap = 0x45424454,  // 'EBDT'
-		/// <summary>To be added.</summary>
+		/// <summary>The embedded bitmap location data table (<c>EBLC</c>).</summary>
 		EmbeddedBitmapLocation = 0x45424c43,  // 'EBLC'
-		/// <summary>To be added.</summary>
+		/// <summary>The embedded bitmap scaling data table (<c>EBSC</c>).</summary>
 		EmbeddedBitmapScaling = 0x45425343,  // 'EBSC'
-		/// <summary>To be added.</summary>
+		/// <summary>The glyph definition data table (<c>GDEF</c>).</summary>
 		GlyphDefinition = 0x47444546,  // 'GDEF'
-		/// <summary>To be added.</summary>
+		/// <summary>The glyph positioning data table (<c>GPOS</c>).</summary>
 		GlyphPositioning = 0x47504f53,  // 'GPOS'
-		/// <summary>To be added.</summary>
+		/// <summary>The glyph substitution data table (<c>GSUB</c>).</summary>
 		GlyphSubstitution = 0x47535542,  // 'GSUB'
-		/// <summary>To be added.</summary>
+		/// <summary>The horizontal metrics variations table (<c>HVAR</c>).</summary>
 		HorizontalMetricsVariations = 0x48564152,  // 'HVAR'
-		/// <summary>To be added.</summary>
+		/// <summary>The justification data table (<c>JSTF</c>).</summary>
 		JustificationJSTF = 0x4a535446,  // 'JSTF'
-		/// <summary>To be added.</summary>
+		/// <summary>The linear threshold data table (<c>LTSH</c>).</summary>
 		LinearThreshold = 0x4c545348,  // 'LTSH'
-		/// <summary>To be added.</summary>
+		/// <summary>The math layout data table (<c>MATH</c>).</summary>
 		MathLayoutData = 0x4d415448,  // 'MATH'
-		/// <summary>To be added.</summary>
+		/// <summary>The merge table (<c>MERG</c>).</summary>
 		Merge = 0x4d455247,  // 'MERG'
-		/// <summary>To be added.</summary>
+		/// <summary>The metrics variations table (<c>MVAR</c>).</summary>
 		MetricsVariations = 0x4d564152,  // 'MVAR'
-		/// <summary>To be added.</summary>
+		/// <summary>The OS/2 and Windows-specific metrics table (<c>OS/2</c>).</summary>
 		WindowsSpecificMetrics = 0x4f532f32,  // 'OS2 '
-		/// <summary>To be added.</summary>
+		/// <summary>The PCL 5 data table (<c>PCLT</c>).</summary>
 		Pcl5Data = 0x50434c54,  // 'PCLT'
-		/// <summary>To be added.</summary>
+		/// <summary>The vertical device metrics table (<c>VDMX</c>).</summary>
 		VerticalDeviceMetrics = 0x56444d58,  // 'VDMX'
-		/// <summary>To be added.</summary>
+		/// <summary>The style attributes table (<c>STAT</c>).</summary>
 		StyleAttributes = 0x53544154,  // 'STAT'
-		/// <summary>To be added.</summary>
+		/// <summary>The Scalable Vector Graphics table (<c>SVG </c>).</summary>
 		ScalableVectorGraphics = 0x53564720,  // 'SVG '
-		/// <summary>To be added.</summary>
+		/// <summary>The vertical origin table (<c>VORG</c>).</summary>
 		VerticalOrigin = 0x564f5247,  // 'VORG'
-		/// <summary>To be added.</summary>
+		/// <summary>The vertical metrics variations table (<c>VVAR</c>).</summary>
 		VerticalMetricsVariations = 0x56564152,  // 'VVAR'
-		/// <summary>To be added.</summary>
+		/// <summary>The glyph reference table (<c>Zapf</c>).</summary>
 		GlyphReference = 0x5a617066,  // 'Zapf'
-		/// <summary>To be added.</summary>
+		/// <summary>The accent attachment table (<c>acnt</c>).</summary>
 		AccentAttachment = 0x61636e74,  // 'Acnt'
-		/// <summary>To be added.</summary>
+		/// <summary>The anchor points table (<c>ankr</c>).</summary>
 		AnchorPoints = 0x616e6b72,  // 'ankr'
-		/// <summary>To be added.</summary>
+		/// <summary>The axis variations table (<c>avar</c>).</summary>
 		AxisVariation = 0x61766172,  // 'Avar'
-		/// <summary>To be added.</summary>
+		/// <summary>The bitmap data table (<c>bdat</c>).</summary>
 		BitmapData = 0x62646174,  // 'Bdat'
-		/// <summary>To be added.</summary>
+		/// <summary>The bitmap font header table (<c>bhed</c>).</summary>
 		BitmapFontHeader = 0x62686564,  // 'Bhed'
-		/// <summary>To be added.</summary>
+		/// <summary>The bitmap location table (<c>bloc</c>).</summary>
 		BitmapLocation = 0x626c6f63,  // 'Bloc'
-		/// <summary>To be added.</summary>
+		/// <summary>The baseline table (<c>bsln</c>).</summary>
 		BaselineBsln = 0x62736c6e,  // 'Bsln'
-		/// <summary>To be added.</summary>
+		/// <summary>The character to glyph mapping table (<c>cmap</c>).</summary>
 		CharacterToGlyphMapping = 0x636d6170,  // 'Cmap'
-		/// <summary>To be added.</summary>
+		/// <summary>The control value table variations table (<c>cvar</c>).</summary>
 		ControlValueTableVariation = 0x63766172,  // 'Cvar'
-		/// <summary>To be added.</summary>
+		/// <summary>The control value table (<c>cvt </c>).</summary>
 		ControlValueTable = 0x63767420,  // 'Cvt '
-		/// <summary>To be added.</summary>
+		/// <summary>The font descriptor table (<c>fdsc</c>).</summary>
 		FontDescriptor = 0x66647363,  // 'Fdsc'
-		/// <summary>To be added.</summary>
+		/// <summary>The layout feature table (<c>feat</c>).</summary>
 		LayoutFeature = 0x66656174,  // 'Feat'
-		/// <summary>To be added.</summary>
+		/// <summary>The font metrics table (<c>fmtx</c>).</summary>
 		FontMetrics = 0x666d7478,  // 'Fmtx'
-		/// <summary>To be added.</summary>
+		/// <summary>The <c>FOND</c> and <c>NFNT</c> data table (<c>fond</c>).</summary>
 		FondAndNfntData = 0x666f6e64,  // 'fond'
-		/// <summary>To be added.</summary>
+		/// <summary>The font program table (<c>fpgm</c>).</summary>
 		FontProgram = 0x6670676d,  // 'Fpgm'
-		/// <summary>To be added.</summary>
+		/// <summary>The font variations table (<c>fvar</c>).</summary>
 		FontVariation = 0x66766172,  // 'Fvar'
-		/// <summary>To be added.</summary>
+		/// <summary>The grid-fitting and scan-conversion table (<c>gasp</c>).</summary>
 		GridFitting = 0x67617370,  // 'Gasp'
-		/// <summary>To be added.</summary>
+		/// <summary>The glyph data table (<c>glyf</c>).</summary>
 		GlyphData = 0x676c7966,  // 'Glyf'
-		/// <summary>To be added.</summary>
+		/// <summary>The glyph variations table (<c>gvar</c>).</summary>
 		GlyphVariation = 0x67766172,  // 'Gvar'
-		/// <summary>To be added.</summary>
+		/// <summary>The horizontal device metrics table (<c>hdmx</c>).</summary>
 		HorizontalDeviceMetrics = 0x68646d78,  // 'Hdmx'
-		/// <summary>To be added.</summary>
+		/// <summary>The font header table (<c>head</c>).</summary>
 		FontHeader = 0x68656164,  // 'Head'
-		/// <summary>To be added.</summary>
+		/// <summary>The horizontal header table (<c>hhea</c>).</summary>
 		HorizontalHeader = 0x68686561,  // 'Hhea'
-		/// <summary>To be added.</summary>
+		/// <summary>The horizontal metrics table (<c>hmtx</c>).</summary>
 		HorizontalMetrics = 0x686d7478,  // 'Hmtx'
-		/// <summary>To be added.</summary>
+		/// <summary>The horizontal style table (<c>hsty</c>).</summary>
 		HorizontalStyle = 0x68737479,  // 'Hsty'
-		/// <summary>To be added.</summary>
+		/// <summary>The justification table (<c>just</c>).</summary>
 		JustificationJust = 0x6a757374,  // 'Just'
-		/// <summary>To be added.</summary>
+		/// <summary>The kerning table (<c>kern</c>).</summary>
 		Kerning = 0x6b65726e,  // 'Kern'
-		/// <summary>To be added.</summary>
+		/// <summary>The extended kerning table (<c>kerx</c>).</summary>
 		ExtendedKerning = 0x6b657278,  // 'Kerx'
-		/// <summary>To be added.</summary>
+		/// <summary>The ligature caret table (<c>lcar</c>).</summary>
 		LigatureCaret = 0x6c636172,  // 'Lcar'
-		/// <summary>To be added.</summary>
+		/// <summary>The index to location table (<c>loca</c>).</summary>
 		IndexToLocation = 0x6c6f6361,  // 'Loca'
-		/// <summary>To be added.</summary>
+		/// <summary>The language tags table (<c>ltag</c>).</summary>
 		LanguageTags = 0x6c746167,  // 'ltag'
-		/// <summary>To be added.</summary>
+		/// <summary>The maximum profile table (<c>maxp</c>).</summary>
 		MaximumProfile = 0x6d617870,  // 'Maxp'
-		/// <summary>To be added.</summary>
+		/// <summary>The metadata table (<c>meta</c>).</summary>
 		Metadata = 0x6d657461,  // 'meta'
-		/// <summary>To be added.</summary>
+		/// <summary>The glyph metamorphosis table (<c>mort</c>).</summary>
 		Morph = 0x6d6f7274,  // 'Mort'
-		/// <summary>To be added.</summary>
+		/// <summary>The extended glyph metamorphosis table (<c>morx</c>).</summary>
 		ExtendedMorph = 0x6d6f7278,  // 'Morx'
-		/// <summary>To be added.</summary>
+		/// <summary>The naming table (<c>name</c>).</summary>
 		Name = 0x6e616d65,  // 'Name'
-		/// <summary>To be added.</summary>
+		/// <summary>The optical bounds table (<c>opbd</c>).</summary>
 		OpticalBounds = 0x6f706264,  // 'Opbd'
-		/// <summary>To be added.</summary>
+		/// <summary>The PostScript information table (<c>post</c>).</summary>
 		PostScriptInformation = 0x706f7374,  // 'Post'
-		/// <summary>To be added.</summary>
+		/// <summary>The control value table program (<c>prep</c>).</summary>
 		ControlValueTableProgram = 0x70726570,  // 'Prep'
-		/// <summary>To be added.</summary>
+		/// <summary>The glyph properties table (<c>prop</c>).</summary>
 		Properties = 0x70726f70,  // 'Prop'
-		/// <summary>To be added.</summary>
+		/// <summary>The bitmap data table (<c>sbit</c>).</summary>
 		SBitmapData = 0x73626974,  // 'sbit'
-		/// <summary>To be added.</summary>
+		/// <summary>The standard bitmap graphics table (<c>sbix</c>).</summary>
 		SExtendedBitmapData = 0x73626978,  // 'sbix'
-		/// <summary>To be added.</summary>
+		/// <summary>The tracking table (<c>trak</c>).</summary>
 		Tracking = 0x7472616b,  // 'Trak'
-		/// <summary>To be added.</summary>
+		/// <summary>The vertical header table (<c>vhea</c>).</summary>
 		VerticalHeader = 0x76686561,  // 'Vhea'
-		/// <summary>To be added.</summary>
+		/// <summary>The vertical metrics table (<c>vmtx</c>).</summary>
 		VerticalMetrics = 0x766d7478,  // 'Vmtx'
-		/// <summary>To be added.</summary>
+		/// <summary>The cross-reference table (<c>xref</c>).</summary>
 		CrossReference = 0x78726566,  // 'xref'
 	}
 

@@ -406,7 +406,6 @@ F:CoreNFC.NFCTagType.Iso7816Compatible
 F:CoreNFC.NFCTagType.MiFare
 F:CoreSpotlight.CSSearchQuerySourceOptions.AllowMail
 F:CoreSpotlight.CSSearchQuerySourceOptions.Default
-F:CoreText.CTFrameProgression.LeftToRight
 F:CoreVideo.CVFillExtendedPixelsCallBackDataStruct.FillCallBack
 F:CoreVideo.CVFillExtendedPixelsCallBackDataStruct.UserInfo
 F:CoreVideo.CVFillExtendedPixelsCallBackDataStruct.Version

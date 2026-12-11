@@ -72,5 +72,44 @@ namespace Xamarin.MacDev.Tasks {
 				itemC.GetMetadata ("ObjectFile"),
 			}));
 		}
+
+		[Test]
+		public void RebuildsObjectWhenAotAssemblyIsNewer ()
+		{
+			var directory = Cache.CreateTemporaryDirectory ();
+			var assemblyA = CreateAssembly (directory, "A", "B");
+			var assemblyB = CreateAssembly (directory, "B");
+			var itemA = CreateAssemblyItem (assemblyA, isUpToDate: true);
+			var itemB = CreateAssemblyItem (assemblyB, isUpToDate: true);
+			var objectA = itemA.GetMetadata ("ObjectFile");
+			var objectB = itemB.GetMetadata ("ObjectFile");
+			var stamp = File.GetLastWriteTimeUtc (objectB).AddMinutes (1);
+			File.SetLastWriteTimeUtc (assemblyB, stamp);
+
+			var firstBuild = CreateTask<AOTCompile> ();
+			firstBuild.AOTCompilerPath = "/usr/bin/true";
+			firstBuild.Assemblies = [itemA, itemB];
+			firstBuild.MinimumOSVersion = "1.0";
+			firstBuild.OutputDirectory = directory;
+			ExecuteTask (firstBuild);
+			Assert.That (firstBuild.FileWrites?.Select (item => item.ItemSpec), Is.EquivalentTo (new [] { objectA, objectB }), "changed dependency and its dependent are scheduled");
+
+			// Both assembly sources were regenerated, but Clang only finished B before cancellation.
+			foreach (var item in firstBuild.Assemblies) {
+				var source = item.GetMetadata ("AOTAssembly");
+				File.WriteAllText (source, "");
+				File.SetLastWriteTimeUtc (source, stamp.AddMinutes (1));
+			}
+			File.SetLastWriteTimeUtc (objectB, stamp.AddMinutes (2));
+
+			var retry = CreateTask<AOTCompile> ();
+			retry.AOTCompilerPath = firstBuild.AOTCompilerPath;
+			retry.Assemblies = firstBuild.Assemblies;
+			retry.MinimumOSVersion = firstBuild.MinimumOSVersion;
+			retry.OutputDirectory = firstBuild.OutputDirectory;
+			ExecuteTask (retry);
+
+			Assert.That (retry.FileWrites?.Select (item => item.ItemSpec), Is.EqualTo (new [] { objectA }), "retry schedules only the stale object");
+		}
 	}
 }

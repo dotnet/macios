@@ -60,11 +60,18 @@ for test in "${TESTS[@]}"; do
 
 		echo "Running $name..."
 		rc=0
-		make -C "$dir" run-bare 2>&1 | tee "$log" || rc=$?
+		make -C "$dir" run-bare 2>&1 | tee "$log" || true
+		rc=${PIPESTATUS[0]}
+		reason=$(grep -oE "\[run-bare\] .*$" "$log" | tail -1 || true)
 
+		# The test apps exit with code 1 if any tests failed, so any other non-zero exit code
+		# (or a signal) means the app crashed, possibly after printing the test summary.
 		if ! grep -qE "(^|] )Tests run:" "$log"; then
-			echo "##vso[task.logissue type=error]$name didn't run to completion (exit code: $rc)."
-			FAILURES+=("$name: the test run didn't complete (exit code: $rc)")
+			echo "##vso[task.logissue type=error]$name didn't run to completion ($reason)."
+			FAILURES+=("$name: the test run didn't complete ($reason)")
+		elif [[ $rc -ne 0 ]] && ! grep -qE "\[run-bare\] Error 1$" "$log"; then
+			echo "##vso[task.logissue type=error]$name crashed after the test run ($reason)."
+			FAILURES+=("$name: the app crashed after the test run ($reason)")
 		elif grep -qE "(^|] )Tests run:.* Failed: [1-9]" "$log"; then
 			echo "##vso[task.logissue type=warning]$name had test failures."
 			TEST_FAILURES+=("$name")

@@ -37,7 +37,6 @@ SizeTestApp [ARM64]: LoadDylib /System/Library/Frameworks/CFNetwork.framework/CF
 SizeTestApp [ARM64]: LoadDylib /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
 SizeTestApp [ARM64]: LoadDylib /System/Library/Frameworks/CoreGraphics.framework/CoreGraphics
 SizeTestApp [ARM64]: LoadDylib /System/Library/Frameworks/Foundation.framework/Foundation
-SizeTestApp [ARM64]: LoadDylib /System/Library/Frameworks/GSS.framework/GSS
 SizeTestApp [ARM64]: LoadDylib /System/Library/Frameworks/Security.framework/Security
 SizeTestApp [ARM64]: LoadDylib /System/Library/Frameworks/UIKit.framework/UIKit
 SizeTestApp [ARM64]: LoadDylib /usr/lib/libSystem.B.dylib

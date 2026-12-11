@@ -1,7 +1,5 @@
 using System.Collections.Generic;
 
-using Xamarin.Utils;
-
 #nullable enable
 
 namespace Xamarin.Linker {
@@ -15,20 +13,6 @@ namespace Xamarin.Linker {
 		protected override void TryEndProcess ()
 		{
 			base.TryEndProcess ();
-
-			var linkerFrameworks = new List<MSBuildItem> ();
-
-			switch (Configuration.Platform) {
-			case ApplePlatform.iOS:
-			case ApplePlatform.MacCatalyst:
-				linkerFrameworks.Add (new MSBuildItem (
-					"GSS",
-					new Dictionary<string, string> { { "IsWeak", "false" } }
-				));
-				break;
-			}
-
-			Configuration.WriteOutputForMSBuild ("_LinkerFrameworks", linkerFrameworks);
 
 			// Tell MSBuild about any additional linker flags we found
 			var linkerFlags = new List<MSBuildItem> ();

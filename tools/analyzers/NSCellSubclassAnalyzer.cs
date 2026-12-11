@@ -1,7 +1,6 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
-using System.Collections.Concurrent;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Resources;
@@ -45,35 +44,54 @@ namespace Microsoft.Macios.Analyzers {
 				var model = startContext.Compilation.GetTypeByMetadataName ("Foundation.ModelAttribute");
 				var register = startContext.Compilation.GetTypeByMetadataName ("Foundation.RegisterAttribute");
 				var export = startContext.Compilation.GetTypeByMetadataName ("Foundation.ExportAttribute");
-				if (cell is null || nativeHandle is null || model is null || register is null || export is null)
+				var protocol = startContext.Compilation.GetTypeByMetadataName ("Foundation.ProtocolAttribute");
+				if (cell is null || nativeHandle is null || model is null || register is null || export is null || protocol is null)
 					return;
 
-				var analyzedTypes = new ConcurrentDictionary<INamedTypeSymbol, byte> (SymbolEqualityComparer.Default);
-				startContext.RegisterSyntaxNodeAction (nodeContext => {
-					var declaration = (ClassDeclarationSyntax) nodeContext.Node;
-					var type = nodeContext.SemanticModel.GetDeclaredSymbol (declaration, nodeContext.CancellationToken);
-					if (type is null || type.IsAbstract || IsModel (type, model) || IsWrapper (type, register))
+				var treeOrder = startContext.Compilation.SyntaxTrees.Select ((tree, index) => (tree, index)).ToDictionary (v => v.tree, v => v.index);
+				startContext.RegisterSymbolStartAction (symbolContext => {
+					var type = (INamedTypeSymbol) symbolContext.Symbol;
+					if (type.TypeKind != TypeKind.Class || type.IsAbstract || IsModel (type, model) || IsWrapper (type, register))
 						return;
 
 					var baseType = type.BaseType;
 					while (baseType is not null && !SymbolEqualityComparer.Default.Equals (baseType.OriginalDefinition, cell))
 						baseType = baseType.BaseType;
-					// Roslyn skips generated declarations before invoking this action.
-					if (baseType is null || !analyzedTypes.TryAdd (type, 0))
+					if (baseType is null)
 						return;
 
-					var location = declaration.Identifier.GetLocation ();
-					if (!type.InstanceConstructors.Any (ctor => ctor.Parameters.Length == 1 &&
-						ctor.Parameters [0].RefKind == RefKind.None &&
-						SymbolEqualityComparer.Default.Equals (ctor.Parameters [0].Type, nativeHandle)))
-						nodeContext.ReportDiagnostic (Diagnostic.Create (constructorRule, location, type.Name));
-
-					for (var current = type; current is not null && !SymbolEqualityComparer.Default.Equals (current, cell) && !IsWrapper (current, register); current = current.BaseType) {
-						if (!IsModel (current, model) && current.GetMembers ().OfType<IMethodSymbol> ().Any (method => IsManagedCopy (method, export)))
+					ClassDeclarationSyntax? firstDeclaration = null;
+					var gate = new object ();
+					symbolContext.RegisterSyntaxNodeAction (nodeContext => {
+						var declaration = (ClassDeclarationSyntax) nodeContext.Node;
+						if (!SymbolEqualityComparer.Default.Equals (nodeContext.SemanticModel.GetDeclaredSymbol (declaration, nodeContext.CancellationToken), type))
 							return;
-					}
-					nodeContext.ReportDiagnostic (Diagnostic.Create (copyRule, location, type.Name));
-				}, SyntaxKind.ClassDeclaration);
+						// Roslyn filters generated declarations; choose compilation order, not callback order.
+						lock (gate) {
+							if (firstDeclaration is null ||
+								treeOrder [declaration.SyntaxTree] < treeOrder [firstDeclaration.SyntaxTree] ||
+								(declaration.SyntaxTree == firstDeclaration.SyntaxTree && declaration.SpanStart < firstDeclaration.SpanStart))
+								firstDeclaration = declaration;
+						}
+					}, SyntaxKind.ClassDeclaration);
+
+					symbolContext.RegisterSymbolEndAction (endContext => {
+						if (firstDeclaration is null)
+							return;
+
+						var location = firstDeclaration.Identifier.GetLocation ();
+						if (!type.InstanceConstructors.Any (ctor => ctor.Parameters.Length == 1 &&
+							ctor.Parameters [0].RefKind == RefKind.None &&
+							SymbolEqualityComparer.Default.Equals (ctor.Parameters [0].Type, nativeHandle)))
+							endContext.ReportDiagnostic (Diagnostic.Create (constructorRule, location, type.Name));
+
+						for (var current = type; current is not null && !SymbolEqualityComparer.Default.Equals (current, cell) && !IsWrapper (current, register); current = current.BaseType) {
+							if (!IsModel (current, model) && current.GetMembers ().OfType<IMethodSymbol> ().Any (method => IsManagedCopy (method, export, protocol)))
+								return;
+						}
+						endContext.ReportDiagnostic (Diagnostic.Create (copyRule, location, type.Name));
+					});
+				}, SymbolKind.NamedType);
 			});
 		}
 
@@ -90,7 +108,7 @@ namespace Microsoft.Macios.Analyzers {
 				 attribute.NamedArguments.Any (argument => argument.Key == "IsWrapper" && argument.Value.Value is true)));
 		}
 
-		static bool IsManagedCopy (IMethodSymbol method, INamedTypeSymbol export)
+		static bool IsManagedCopy (IMethodSymbol method, INamedTypeSymbol export, INamedTypeSymbol protocolAttribute)
 		{
 			if (method.IsStatic || method.IsAbstract)
 				return false;
@@ -101,6 +119,8 @@ namespace Microsoft.Macios.Analyzers {
 			}
 
 			foreach (var protocol in method.ContainingType.AllInterfaces) {
+				if (!protocol.GetAttributes ().Any (attribute => SymbolEqualityComparer.Default.Equals (attribute.AttributeClass, protocolAttribute)))
+					continue;
 				foreach (var member in protocol.GetMembers ().OfType<IMethodSymbol> ()) {
 					if (HasCopyExport (member, export) &&
 						SymbolEqualityComparer.Default.Equals (method.ContainingType.FindImplementationForInterfaceMember (member), method))

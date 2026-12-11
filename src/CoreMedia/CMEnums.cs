@@ -58,14 +58,15 @@ namespace CoreMedia {
 	/// <summary>An enumeration whose values specify valid types of multiplexed media.</summary>
 	[MacCatalyst (13, 1)]
 	public enum CMMuxedStreamType : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>An MPEG-1 system stream.</summary>
 		MPEG1System = 0x6D703173, // 'mp1s',
-		/// <summary>To be added.</summary>
+		/// <summary>An MPEG-2 transport stream.</summary>
 		MPEG2Transport = 0x6D703274, // 'mp2t',
-		/// <summary>To be added.</summary>
+		/// <summary>An MPEG-2 program stream.</summary>
 		MPEG2Program = 0x6D703270, // 'mp2p',
-		/// <summary>To be added.</summary>
+		/// <summary>A DV stream.</summary>
 		DV = 0x64762020, // 'dv  '
+		/// <summary>A screen recording captured on an embedded device, such as an iPhone or iPad.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
 		EmbeddedDeviceScreenRecording = 0x69737220, // 'isr '
 

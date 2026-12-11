@@ -7662,17 +7662,23 @@ namespace Metal {
 		nuint ThreadgroupMemoryDataSize { get; }
 	}
 
+	/// <summary>Enumerates how matrix elements are laid out in memory.</summary>
 	[Native]
 	[Mac (15, 0), TV (18, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum MTLMatrixLayout : long {
+		/// <summary>Elements of a column are contiguous in memory.</summary>
 		ColumnMajor = 0,
+		/// <summary>Elements of a row are contiguous in memory.</summary>
 		RowMajor = 1,
 	}
 
+	/// <summary>Enumerates how instance transforms are specified.</summary>
 	[Native]
 	[Mac (15, 0), TV (18, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum MTLTransformType : long {
+		/// <summary>The transform is a packed 4x3 float matrix.</summary>
 		PackedFloat4x3 = 0,
+		/// <summary>The transform is specified as separate components (scale, rotation and translation).</summary>
 		Component = 1,
 	}
 
@@ -7696,19 +7702,24 @@ namespace Metal {
 		IMTLLogState LogState { get; set; }
 	}
 
+	/// <summary>Enumerates the certifications a device can have.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[BackingFieldType (typeof (nint))]
 	enum NSDeviceCertification {
+		/// <summary>The device is certified for high-performance gaming on iPhone.</summary>
 		[Field ("NSDeviceCertificationiPhonePerformanceGaming")]
 		iPhonePerformanceGaming,
 	}
 
+	/// <summary>Enumerates the performance profiles a process can run under.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[BackingFieldType (typeof (nint))]
 	enum NSProcessPerformanceProfile {
+		/// <summary>The process runs under the default performance profile.</summary>
 		[Field ("NSProcessPerformanceProfileDefault")]
 		Default,
 
+		/// <summary>The process runs under a profile that favors sustained performance over peak performance.</summary>
 		[Field ("NSProcessPerformanceProfileSustained")]
 		Sustained,
 	}
@@ -7724,45 +7735,66 @@ namespace Metal {
 		bool HasPerformanceProfile (NSProcessPerformanceProfile performanceProfile);
 	}
 
+	/// <summary>Enumerates the options for creating a stitched library.</summary>
 	[Flags]
 	[Native]
 	[Mac (15, 0), TV (18, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum MTLStitchedLibraryOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0,
+		/// <summary>Creating the library fails if it isn't found in the binary archive.</summary>
 		FailOnBinaryArchiveMiss = 1 << 0,
+		/// <summary>Stores the library in a Metal pipelines script.</summary>
 		StoreLibraryInMetalPipelinesScript = 1 << 1,
 	}
 
+	/// <summary>Enumerates how the compiler optimizes floating-point math.</summary>
 	[Native]
 	[Mac (15, 0), TV (18, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum MTLMathMode : long {
+		/// <summary>Disables optimizations that could change the results, such as those that assume no NaN or infinity values.</summary>
 		Safe = 0,
+		/// <summary>Allows some optimizations that can slightly change results.</summary>
 		Relaxed = 1,
+		/// <summary>Allows aggressive optimizations that can change results more significantly.</summary>
 		Fast = 2,
 	}
 
+	/// <summary>Enumerates the precision of the math functions the compiler uses.</summary>
 	[Native]
 	[Mac (15, 0), TV (18, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum MTLMathFloatingPointFunctions : long {
+		/// <summary>Uses fast, less precise math functions.</summary>
 		Fast = 0,
+		/// <summary>Uses more precise math functions.</summary>
 		Precise = 1,
 	}
 
+	/// <summary>Enumerates the rounding modes used when converting floating-point values.</summary>
 	[Native]
 	[Mac (27, 0), TV (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 	enum MTLFloatingPointConversionRoundingMode : long {
+		/// <summary>Rounds to the nearest value; ties round to the even value.</summary>
 		ToNearestEven = 0,
+		/// <summary>Rounds toward zero.</summary>
 		TowardZero = 1,
 	}
 
+	/// <summary>Enumerates the severity levels of a Metal log message.</summary>
 	[Native]
 	[Mac (15, 0), TV (18, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum MTLLogLevel : long {
+		/// <summary>The level isn't defined.</summary>
 		Undefined,
+		/// <summary>A debugging message.</summary>
 		Debug,
+		/// <summary>An informational message.</summary>
 		Info,
+		/// <summary>A message about a normal but significant condition.</summary>
 		Notice,
+		/// <summary>An error message.</summary>
 		Error,
+		/// <summary>A message about a fault in the system or app.</summary>
 		Fault,
 	}
 
@@ -7788,19 +7820,26 @@ namespace Metal {
 		nint BufferSize { get; set; }
 	}
 
+	/// <summary>Enumerates the errors that can occur when creating a log state.</summary>
 	[Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0), TV (18, 0)]
 	[ErrorDomain ("MTLLogStateErrorDomain")]
 	[Native]
 	enum MTLLogStateError : ulong {
+		/// <summary>The requested log buffer size is invalid.</summary>
 		InvalidSize = 1,
+		/// <summary>The log state is invalid.</summary>
 		Invalid = 2,
 	}
 
+	/// <summary>Enumerates whether shader validation is used.</summary>
 	[Native]
 	[Mac (15, 0), TV (18, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum MTLShaderValidation : long {
+		/// <summary>Uses the default shader validation behavior.</summary>
 		Default = 0,
+		/// <summary>Shader validation is enabled.</summary>
 		Enabled = 1,
+		/// <summary>Shader validation is disabled.</summary>
 		Disabled = 2,
 	}
 

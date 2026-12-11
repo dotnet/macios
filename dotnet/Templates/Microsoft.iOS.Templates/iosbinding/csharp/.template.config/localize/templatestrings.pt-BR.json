@@ -2,7 +2,7 @@
   "author": "Microsoft",
   "name": "Biblioteca de associação do iOS",
   "description": "Um projeto para criar uma biblioteca de vinculação do iOS .NET",
-  "symbols/Framework/description": "The target framework for the project.",
-  "symbols/Framework/choices/net12.0-ios/description": "Target net12.0-ios",
-  "symbols/Framework/choices/net11.0-ios/description": "Target net11.0-ios"
+  "symbols/Framework/description": "A estrutura de destino para o projeto.",
+  "symbols/Framework/choices/net12.0-ios/description": "Definir net12.0-ios como destino",
+  "symbols/Framework/choices/net11.0-ios/description": "Direcionar para net11.0-ios"
 }

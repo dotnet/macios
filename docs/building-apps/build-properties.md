@@ -232,6 +232,20 @@ faster.
 If this value is not specified, the checks are kept in debug builds and removed
 in release builds.
 
+## ClangMaxDegreeOfParallelism
+
+The maximum number of `clang` processes to run in parallel per task. The default
+is half the number of processors, with a minimum of one. Set this to `-1` to
+remove the limit.
+
+## ClangPath
+
+The full path to the `clang` tool used to compile native code. The default
+behavior is to use `xcrun clang`.
+
+Clean the build when changing this property so that all affected object files
+are rebuilt.
+
 ## CodesignAllocate
 
 The path to the `codesign_allocate` tool.
@@ -708,6 +722,23 @@ for `Release` builds), unless `$(EnableDiagnostics)` is enabled.
 
 [eventsource]: /dotnet/core/diagnostics/eventsource
 
+## FilterReadyToRunAssemblies
+
+Controls which assemblies are compiled with ReadyToRun when using CoreCLR.
+
+* `true`: Enables filtering. Currently, only `System.Private.CoreLib.dll`
+  is a ReadyToRun composite root. This current default keeps builds faster and
+  apps smaller, but more code may run interpreted. To compile all framework
+  and NuGet package assemblies while keeping user assemblies debuggable, leave
+  filtering enabled and set
+  [MauiReadyToRunNonUserAssemblies](#mauireadytorunnonuserassemblies) to `true`.
+* `false`: Disables filtering so all assemblies are compiled with ReadyToRun.
+
+Filtering is enabled by default for debug builds: [MmpDebug](#mmpdebug) on
+macOS or [MtouchDebug](#mtouchdebug) on other platforms. If the applicable
+property is unset, the `Debug` configuration is considered a debug build.
+This property only has an effect when ReadyToRun compilation is enabled.
+
 ## GenerateApplicationManifest
 
 If an application manifest (`Info.plist`) should be generated.
@@ -875,6 +906,20 @@ Specifies the minimum iOS version the app can run on.
 
 Applicable to iOS; setting this value will set [SupportedOSPlatformVersion](#supportedosplatformversion) for iOS projects (only).
 
+## InstallNameToolMaxDegreeOfParallelism
+
+The maximum number of `install_name_tool` processes to run in parallel per task.
+The default is half the number of processors, with a minimum of one. Set this to
+`-1` to remove the limit.
+
+## InstallNameToolPath
+
+The full path to the `install_name_tool` tool used to update native library
+install names and references. The default is to use `xcrun install_name_tool`.
+
+Clean the build when changing this property so that all affected libraries are
+updated.
+
 ## IPhoneResourcePrefix
 
 The directory where resources are stored (this prefix will be removed when copying resources to the app bundle).
@@ -1036,6 +1081,28 @@ Valid values:
 * `disable`: Disable intercepting any Objective-C exceptions.
 
 For more information, see [Exception marshaling](/dotnet/ios/advanced-concepts/exception-marshaling) and [MarshalManagedExceptionMode](#marshalmanagedexceptionmode).
+
+## MauiReadyToRunNonUserAssemblies
+
+A boolean property that roots all framework and NuGet package assemblies
+in the ReadyToRun composite when
+[FilterReadyToRunAssemblies](#filterreadytorunassemblies) is `true`.
+User assemblies remain excluded from ReadyToRun so they stay debuggable.
+
+```xml
+<PropertyGroup>
+  <MauiReadyToRunNonUserAssemblies>true</MauiReadyToRunNonUserAssemblies>
+</PropertyGroup>
+```
+
+This can improve runtime performance at the cost of longer initial builds
+and larger apps. Changes to user assemblies alone still skip ReadyToRun
+compilation; changes to non-user assemblies or the composite roots require
+recompilation.
+
+The default is `false`. This property only has an effect when using CoreCLR
+with ReadyToRun compilation and assembly filtering enabled. Despite its
+name, it can also be used in mobile apps that do not use .NET MAUI.
 
 ## MdimportPath
 
@@ -1299,13 +1366,13 @@ no effect. A warning is shown when it is set to `true`.
 ## NoBindingEmbedding
 
 > [!WARNING]
-> Setting `NoBindingEmbedding` to `false` is deprecated and is **not supported starting with .NET 12**, where it produces a build error:
+> Setting `NoBindingEmbedding` to `false` is not supported in .NET 12+ (and deprecated in earlier versions), where it produces a build error:
 > `Setting 'NoBindingEmbedding' to 'false' is not supported in .NET 12+. Please remove this property from your project file.`
 > Existing projects that set `<NoBindingEmbedding>false</NoBindingEmbedding>` should remove the property from their project file.
 
 A boolean property that controls whether native references (`@(NativeReference)`) in binding projects are placed in a binding resource package (`$(AssemblyName).resources` directory or `$(AssemblyName).resources.zip` archive) alongside the managed binding assembly, rather than embedded as resources inside the `.dll`.
 
-The default value is `true` (native libraries are placed in the sidecar binding resource package and are _not_ embedded in the managed assembly). You do not need to set `NoBindingEmbedding` explicitly in modern .NET binding projects.
+In .NET 12+, the only supported value is `true` (the default), which means native libraries are placed in the sidecar binding resource package (`.resources` directory or `.resources.zip` file) next to the managed assembly and are _not_ embedded in the managed assembly. You do not need to set `NoBindingEmbedding` explicitly in modern .NET binding projects.
 
 > [!NOTE]
 > XCFrameworks (`*.xcframework` and `*.xcframework.zip`) cannot work when embedded inside the managed assembly, even on earlier .NET versions.
@@ -1735,6 +1802,12 @@ Example:
 $ dotnet run -p:WaitForExit=true
 ```
 
+## SceneKitMaxDegreeOfParallelism
+
+The maximum number of `copySceneKitAssets` processes to run in parallel per task.
+The default is half the number of processors, with a minimum of one. Set this to
+`-1` to remove the limit.
+
 ## SdkIsDesktop
 
 This property is a read-only property (setting it will have no effect) that
@@ -1868,12 +1941,10 @@ The valid options are:
 See [TrimMode](/dotnet/core/deploying/trimming/trimming-options) for a bit more information about the `TrimMode` property.
 
 > [!NOTE]
-> For technical reasons, the trimmer must run for all iOS, tvOS, macOS
-> and Mac Catalyst projects, even if no assemblies are to be trimmed. For this
-> reason, it's not valid to disable trimming by setting
+> Don't set
 > [PublishTrimmed](/dotnet/core/deploying/trimming/trimming-options?#enable-trimming)
-> to `false` - to disable trimming, set `TrimMode=copy` instead (a build error
-> will be raised if `PublishTrimmed` is set to `false`).
+> to any value; the build reports an error if it's set. To disable trimming,
+> set `TrimMode=copy` instead.
 
 > [!NOTE]
 > Due to [a known issue](https://github.com/dotnet/runtime/issues/108269), setting `PublishTrimmed`
@@ -1896,7 +1967,13 @@ Going forward, the `MtouchLink` and `LinkMode` properties will be deprecated, pl
 
 The default trim mode depends on numerous factors, and may also change in the future.
 
-The current (as of .NET 9) default values are:
+All platforms default to `copy` for debug builds and
+`partial` otherwise. A build is a debug build when [MmpDebug](#mmpdebug) is
+`true` on macOS, or [MtouchDebug](#mtouchdebug) is `true` on other platforms.
+If that property isn't set, builds using the `Debug` configuration are debug
+builds.
+
+In .NET 11 (and earlier), the default values were:
 
 * iOS and tvOS: `partial` when building for device, `copy` when building for the simulator.
 * macOS: always `copy`.

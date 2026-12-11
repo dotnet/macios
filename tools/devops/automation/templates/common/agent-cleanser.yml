@@ -1,0 +1,57 @@
+# Adapted from agent-cleanser in xamarin.yaml-templates at 7c52d0581ec180e04c2499dabb657980f3079923.
+steps:
+- powershell: |
+    if ($IsWindows) {
+        $platformName = "Windows"
+    } elseif ($IsMacOS) {
+        $platformName = "Mac"
+    } elseif ($IsLinux) {
+        $platformName = 'Linux'
+    }
+    Write-Host "Setting Platform.Name: ${platformName}"
+    Write-Host "##vso[task.setvariable variable=Platform.Name]$platformName"
+  displayName: 'Agent-Cleanser: Set platform variable'
+  condition: always()
+
+- task: Bash@3
+  displayName: 'Agent-Cleanser: Terminate simulators'
+  condition: and(eq(variables['Platform.Name'], 'Mac'), always())
+  continueOnError: true
+  inputs:
+    targetType: filePath
+    filePath: $(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/bash/terminate-simulators.sh
+    failOnStderr: false
+
+- task: PowerShell@2
+  displayName: 'Agent-Cleanser: Cleanse agent workspaces'
+  condition: and(true, always())
+  inputs:
+    targetType: filePath
+    filePath: $(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/clean-agent-workspaces.ps1
+    errorActionPreference: silentlyContinue
+    ignoreLASTEXITCODE: true
+    failOnStderr: false
+  env:
+    PLATFORM_NAME: $(Platform.Name)
+
+- task: Bash@3
+  displayName: 'Agent-Cleanser: Uninstall Mono'
+  condition: and(true, eq(variables['Platform.Name'], 'Mac'))
+  inputs:
+    targetType: filePath
+    filePath: $(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/bash/uninstall-mono.sh
+    failOnStderr: false
+
+- task: Bash@3
+  displayName: 'Agent-Cleanser: Cleanse Provisionator cache'
+  condition: and(true, eq(variables['Platform.Name'], 'Mac'))
+  inputs:
+    targetType: filePath
+    filePath: $(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/bash/clean-provisionator-cache.sh
+
+- task: Bash@3
+  displayName: 'Agent-Cleanser: Cleanse Xcode archives'
+  condition: and(true, eq(variables['Platform.Name'], 'Mac'))
+  inputs:
+    targetType: filePath
+    filePath: $(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/bash/clean-xcode-archives.sh

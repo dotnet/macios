@@ -582,7 +582,7 @@ build-pipeline.yml (Entry Point - CI)
     │   │           └─► templates/build/build.yml
     │   │               ├─► templates/common/checkout.yml
     │   │               ├─► templates/common/setup.yml
-    │   │               │   └─► agent-cleanser/v1.yml@yaml-templates (non-ACES only)
+    │   │               │   └─► templates/common/agent-cleanser.yml (non-ACES only)
     │   │               ├─► install-certificates.yml@yaml-templates
     │   │               ├─► scripts/bash/build-macios.sh
     │   │               ├─► scripts/bash/build-nugets.sh
@@ -719,7 +719,7 @@ build-pull-request.yml (Entry Point - PR)
                             ├─► templates/common/checkout.yml
                             │
                             ├─► templates/common/setup.yml
-                            │   ├─► agent-cleanser/v1.yml@yaml-templates (non-ACES only)
+                            │   ├─► templates/common/agent-cleanser.yml (non-ACES only)
                             │   ├─► scripts/bash/fix-github-ssh-key.sh
                             │   ├─► scripts/show_bot_info.ps1
                             │   ├─► scripts/bash/clean-bot.sh

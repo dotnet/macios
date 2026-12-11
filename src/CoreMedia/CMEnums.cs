@@ -121,19 +121,19 @@ namespace CoreMedia {
 	/// <summary>An enumeration whose values specify the rounding method to be used with a <see cref="CoreMedia.CMTime" />.</summary>
 	[MacCatalyst (13, 1)]
 	public enum CMTimeRoundingMethod : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Round toward zero if the absolute value of the fraction is less than 0.5, and away from zero otherwise.</summary>
 		RoundHalfAwayFromZero = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Round toward zero if the fraction isn't zero.</summary>
 		RoundTowardZero = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Round away from zero if the fraction isn't zero.</summary>
 		RoundAwayFromZero = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Round toward zero when converting to a smaller timescale (less precision), and away from zero when converting to a larger timescale (more precision). A negative value is never rounded to zero; the smallest negative value for the new timescale is returned instead.</summary>
 		QuickTime = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Round toward positive infinity if the fraction isn't zero.</summary>
 		RoundTowardPositiveInfinity = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Round toward negative infinity if the fraction isn't zero.</summary>
 		RoundTowardNegativeInfinity = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The default rounding method, which is the same as <see cref="RoundHalfAwayFromZero" />.</summary>
 		Default = RoundHalfAwayFromZero,
 	}
 

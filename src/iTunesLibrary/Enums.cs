@@ -383,7 +383,7 @@ namespace iTunesLibrary {
 		/// <summary>The time where playback starts, in milliseconds.</summary>
 		[Field ("ITLibMediaItemPropertyStartTime")]
 		StartTime,
-		/// <summary>The time where playback stops, in milliseconds.</summary>
+		/// <summary>The time after which playback stops, in milliseconds; 0 uses the item's full duration.</summary>
 		[Field ("ITLibMediaItemPropertyStopTime")]
 		StopTime,
 		/// <summary>The length of the media item, in milliseconds.</summary>

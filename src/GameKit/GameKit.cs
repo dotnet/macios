@@ -502,18 +502,17 @@ namespace GameKit {
 	}
 
 	// uint8_t -> GKTurnBasedMatch.h
-	/// <summary>Enumerates turn status information.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Enumerates the status of an exchange in a turn-based match.</summary>
 	public enum GKTurnBasedExchangeStatus : sbyte {
-		/// <summary>To be added.</summary>
+		/// <summary>The status is unknown.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The exchange is in progress.</summary>
 		Active,
-		/// <summary>To be added.</summary>
+		/// <summary>All the recipients responded to the exchange, or the exchange timed out.</summary>
 		Complete,
-		/// <summary>To be added.</summary>
+		/// <summary>The exchange was resolved and its data was saved to the match.</summary>
 		Resolved,
-		/// <summary>To be added.</summary>
+		/// <summary>The exchange was canceled.</summary>
 		Canceled,
 	}
 

@@ -1005,6 +1005,8 @@
 		</PropertyGroup>
 		<ItemGroup>
 			<_LinkerCache Include="$(_CustomLinkerOptions)" />
+			<_LinkerCache Include="@(ReferencePath)" />
+			<_LinkerCache Include="@(ResolvedFileToPublish)" Condition="'%(ResolvedFileToPublish.Extension)' == '.dll' Or '%(ResolvedFileToPublish.Extension)' == '.exe'" />
 		</ItemGroup>
 
 		<Hash
@@ -1301,7 +1303,7 @@
 	<Target
 		Name="_ExecutePostprocessAssembliesAfterIlc"
 		Condition="'$(IsMacEnabled)' == 'true' And '$(_PostprocessAssembliesAfterIlc)' == 'true' And '$(RuntimeIdentifiers)' == ''"
-		Inputs="@(_AssembliesToPostProcess);$(_LinkerCachePath);$(NativeObject)"
+		Inputs="@(_AssembliesToPostProcess);$(_LinkerCachePath);$(_AssemblyPreparerConfigurationStamp);$(NativeObject)"
 		Outputs="$(_PostprocessedAssembliesItemsPath);$(_AssemblyPostProcessorMSBuildOutputFile)"
 		DependsOnTargets="IlcCompile;ComputeFilesToPublish;_PrepareAssembliesForPostProcessing;_ComputeLinkerInputs"
 		>
@@ -1647,6 +1649,11 @@
 		<!-- Assembly preparation keeps native resources available for extraction, but excludes them from ILC's output. -->
 		<ItemGroup>
 			<IlcArg Include="--substitution:$(_NativeAOTResourceSubstitutions)" Condition="'$(_NativeAOTResourceSubstitutions)' != ''" />
+		</ItemGroup>
+
+		<ItemGroup>
+			<!-- Include $(_LinkerCacheHash) in IlcArg (via a runtime knob) so that when any input assembly changes (including NuGet downgrades with older timestamps), %(ManagedBinary.IlcRspFile) is rewritten and triggers IlcCompile -->
+			<IlcArg Include="--runtimeknob:ObjCRuntime.LinkerCacheHash=$(_LinkerCacheHash)" Condition="'$(_LinkerCacheHash)' != ''" />
 		</ItemGroup>
 
 		<ItemGroup>
@@ -2489,6 +2496,11 @@
 
 			<!-- Rewrite the relative path so that everything ends up in the app bundle -->
 			<ResolvedFileToPublish RelativePath="$(_RelativeAppBundlePath)\%(RelativePath)" OriginalRelativePath="%(RelativePath)" />
+			<!-- Use IfDifferent instead of PreserveNewest for managed assemblies (and their symbols/configs) so that package downgrades (whose files have older timestamps than the existing bundle) are still copied to the app bundle. Do not use IfDifferent for native binaries (the executable, .dylib, .so), because post-processing (strip, codesign) modifies them in-place inside the app bundle, changing their size and causing IfDifferent to recopy the unsigned/unstripped intermediate on subsequent incremental builds. -->
+			<ResolvedFileToPublish
+				Update="@(ResolvedFileToPublish)"
+				Condition="'%(ResolvedFileToPublish.CopyToPublishDirectory)' == 'PreserveNewest' And ('%(Extension)' == '.dll' Or '%(Extension)' == '.exe' Or '%(Extension)' == '.pdb' Or '%(Extension)' == '.config')"
+				CopyToPublishDirectory="IfDifferent" />
 		</ItemGroup>
 
 		<!-- resolve any .xcframeworks and binding resource packages -->
@@ -2508,6 +2520,29 @@
 			<Output TaskParameter="NativeFrameworks" ItemName="_FrameworkNativeReference" />
 			<Output TaskParameter="TouchedFiles" ItemName="FileWrites" />
 		</ResolveNativeReferences>
+	</Target>
+
+	<!-- Override the .NET SDK target so we can track whether any files were actually copied and invalidate the codesign stamp when a file is replaced with an older timestamp (e.g. a NuGet package downgrade). -->
+	<Target Name="_CopyResolvedFilesToPublishIfDifferent" DependsOnTargets="_ComputeResolvedFilesToPublishTypes">
+		<Copy
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true'"
+			DestinationFiles="@(_ResolvedFileToPublishIfDifferent->'$(PublishDir)%(RelativePath)')"
+			OverwriteReadOnlyFiles="$(OverwriteReadOnlyFiles)"
+			Retries="$(CopyRetryCount)"
+			RetryDelayMilliseconds="$(CopyRetryDelayMilliseconds)"
+			SkipUnchangedFiles="true"
+			SourceFiles="@(_ResolvedFileToPublishIfDifferent)"
+			UseHardlinksIfPossible="$(CreateHardLinksForPublishFilesIfPossible)"
+			UseSymboliclinksIfPossible="$(CreateSymbolicLinksForPublishFilesIfPossible)">
+			<Output TaskParameter="DestinationFiles" ItemName="FileWrites" />
+			<Output TaskParameter="WroteAtLeastOneFile" PropertyName="_WroteAtLeastOneFileToPublishIfDifferent" />
+		</Copy>
+
+		<Delete
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true' And '$(_WroteAtLeastOneFileToPublishIfDifferent)' == 'true'"
+			Files="$(DeviceSpecificIntermediateOutputPath)codesign\$(_AppBundleName)$(AppBundleExtension)\.stampfile" />
 	</Target>
 
 	<Target Name="_ComputeCodesignItems"

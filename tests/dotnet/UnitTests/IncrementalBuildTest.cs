@@ -407,5 +407,187 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 			// With the partial static registrar on CoreCLR, _LinkNativeExecutable should be skipped.
 			AssertTargetNotExecuted (allTargets, "_LinkNativeExecutable", "B");
 		}
+
+		[Test]
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "SdkOnly", "Debug", false)]
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "None", "Debug", false)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "SdkOnly", "Debug", false)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "None", "Debug", false)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "None", "Debug", false, false)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "Full", "Release", false)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "Full", "Release", true)]
+		public void PackageVersionDowngradeAndUpgrade (ApplePlatform platform, string runtimeIdentifiers, string linkMode, string configuration, bool publishAot, bool publishReadyToRun = true)
+		{
+			PackageVersionDowngradeAndUpgradeImpl (platform, runtimeIdentifiers, linkMode, configuration, publishAot, publishReadyToRun: publishReadyToRun);
+		}
+
+		[Test]
+		[Category ("RemoteWindows")]
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "None", "Debug", false)]
+		public void PackageVersionDowngradeAndUpgradeOnRemoteWindows (ApplePlatform platform, string runtimeIdentifiers, string linkMode, string configuration, bool publishAot)
+		{
+			Configuration.IgnoreIfNotOnWindows ();
+			PackageVersionDowngradeAndUpgradeImpl (platform, runtimeIdentifiers, linkMode, configuration, publishAot, isRemoteWindows: true);
+		}
+
+		void PackageVersionDowngradeAndUpgradeImpl (ApplePlatform platform, string runtimeIdentifiers, string linkMode, string configuration, bool publishAot, bool isRemoteWindows = false, bool publishReadyToRun = true)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var projectPath = GenerateProject (platform, TestName, runtimeIdentifiers, out _);
+			var appPath = GetAppPath (projectPath, platform, runtimeIdentifiers, configuration);
+			if (isRemoteWindows) {
+				var binDir = GetBinDir (projectPath, platform, runtimeIdentifiers, configuration);
+				appPath = Path.Combine (binDir, "AppBundle", Path.GetFileName (appPath));
+			}
+			var projectDir = Path.GetDirectoryName (projectPath) ?? throw new InvalidOperationException ($"Could not get directory name for '{projectPath}'.");
+			var mainFile = Path.Combine (projectDir, "Main.cs");
+			var appConfigFile = Path.Combine (projectDir, "app.config");
+			var linkModeProperty = platform == ApplePlatform.MacOSX ? "LinkMode" : "MtouchLink";
+
+			var projectContents = File.ReadAllText (projectPath);
+			projectContents = projectContents.Replace (
+				"</Project>",
+				"""
+					<ItemGroup Condition="'$(NewtonsoftVersion)' != ''">
+						<PackageReference Include="Newtonsoft.Json" Version="$(NewtonsoftVersion)" />
+					</ItemGroup>
+				</Project>
+				""");
+			File.WriteAllText (projectPath, projectContents);
+			File.WriteAllText (appConfigFile, "<configuration><appSettings><add key=\"version\" value=\"13.0.4\" /></appSettings></configuration>");
+
+			File.WriteAllText (mainFile, """
+				using System;
+				using System.Reflection;
+				using Foundation;
+
+				class MainClass {
+					static int Main (string [] args)
+					{
+						GC.KeepAlive (typeof (NSObject));
+						var version = typeof (Newtonsoft.Json.JsonConvert)
+							.Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute> ()?
+							.InformationalVersion ?? "unknown";
+						Console.WriteLine ($"Newtonsoft.Json={version}");
+						Console.WriteLine (Environment.GetEnvironmentVariable ("MAGIC_WORD"));
+						return args.Length;
+					}
+				}
+				""");
+
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["Configuration"] = configuration;
+			properties ["SuppressTrimAnalysisWarnings"] = "true";
+			properties ["SuppressAotAnalysisWarnings"] = "true";
+			if (isRemoteWindows)
+				properties ["CopyAppBundle"] = "true";
+			if (!publishReadyToRun)
+				properties ["PublishReadyToRun"] = "false";
+			if (publishAot) {
+				properties ["PublishAot"] = "true";
+				properties ["CreatePackage"] = "false";
+			} else {
+				properties [linkModeProperty] = linkMode;
+			}
+
+			ExecutionResult BuildOrPublish () => publishAot
+				? DotNet.AssertPublish (projectPath, properties)
+				: DotNet.AssertBuild (projectPath, properties);
+
+			var expectCompilerTarget = publishAot || publishReadyToRun;
+			var compilerTarget = publishAot ? "IlcCompile" : "_CreateR2RImages";
+			var checkCodesignStamp = !isRemoteWindows && !publishReadyToRun;
+			var bundledAssemblyPath = Path.Combine (appPath, GetRelativeAssemblyDirectory (platform), "Newtonsoft.Json.dll");
+			var appExecutable = GetNativeExecutable (platform, appPath);
+			var codesignStampPath = Path.Combine (GetObjDir (projectPath, platform, runtimeIdentifiers, configuration), "codesign", Path.GetFileName (appPath), ".stampfile");
+			var codesignStampTime = DateTime.MinValue;
+
+			// 1. Build/publish with newer package version (13.0.4)
+			properties ["NewtonsoftVersion"] = "13.0.4";
+			var rv = BuildOrPublish ();
+			var allTargets = BinLog.GetAllTargets (rv.BinLogPath);
+			if (expectCompilerTarget)
+				AssertTargetExecuted (allTargets, compilerTarget, "Initial 13.0.4 compilation");
+			else
+				AssertTargetNotExecuted (allTargets, compilerTarget, "Initial 13.0.4 compilation");
+			if (!publishAot)
+				Assert.That (GetAssemblyFileVersion (bundledAssemblyPath), Does.StartWith ("13.0.4"), "Initial 13.0.4 bundle version");
+			if (checkCodesignStamp) {
+				Assert.That (codesignStampPath, Does.Exist, "Initial 13.0.4 codesign stamp");
+				codesignStampTime = File.GetLastWriteTimeUtc (codesignStampPath);
+			}
+			if (CanExecute (platform, runtimeIdentifiers)) {
+				var output = ExecuteWithMagicWordAndAssert (platform, runtimeIdentifiers, appExecutable);
+				Assert.That (output, Does.Contain ("Newtonsoft.Json=13.0.4"), "Initial 13.0.4 runtime version");
+			}
+
+			// 2. Downgrade to older package version (13.0.1) without cleaning
+			properties ["NewtonsoftVersion"] = "13.0.1";
+			rv = BuildOrPublish ();
+			allTargets = BinLog.GetAllTargets (rv.BinLogPath);
+			if (expectCompilerTarget)
+				AssertTargetExecuted (allTargets, compilerTarget, "Downgraded 13.0.1 compilation");
+			else
+				AssertTargetNotExecuted (allTargets, compilerTarget, "Downgraded 13.0.1 compilation");
+			if (!publishAot)
+				Assert.That (GetAssemblyFileVersion (bundledAssemblyPath), Does.StartWith ("13.0.1"), "Downgraded 13.0.1 bundle version");
+			if (checkCodesignStamp) {
+				var downgradedStampTime = File.GetLastWriteTimeUtc (codesignStampPath);
+				Assert.That (downgradedStampTime, Is.GreaterThan (codesignStampTime), "Downgraded 13.0.1 re-signed bundle");
+				codesignStampTime = downgradedStampTime;
+			}
+			if (CanExecute (platform, runtimeIdentifiers)) {
+				var output = ExecuteWithMagicWordAndAssert (platform, runtimeIdentifiers, appExecutable);
+				Assert.That (output, Does.Contain ("Newtonsoft.Json=13.0.1"), "Downgraded 13.0.1 runtime version");
+			}
+
+			// 3. Upgrade back to newer package version (13.0.4) without cleaning
+			properties ["NewtonsoftVersion"] = "13.0.4";
+			rv = BuildOrPublish ();
+			allTargets = BinLog.GetAllTargets (rv.BinLogPath);
+			if (expectCompilerTarget)
+				AssertTargetExecuted (allTargets, compilerTarget, "Upgraded 13.0.4 compilation");
+			else
+				AssertTargetNotExecuted (allTargets, compilerTarget, "Upgraded 13.0.4 compilation");
+			if (!publishAot)
+				Assert.That (GetAssemblyFileVersion (bundledAssemblyPath), Does.StartWith ("13.0.4"), "Upgraded 13.0.4 bundle version");
+			if (checkCodesignStamp) {
+				var upgradedStampTime = File.GetLastWriteTimeUtc (codesignStampPath);
+				Assert.That (upgradedStampTime, Is.GreaterThan (codesignStampTime), "Upgraded 13.0.4 re-signed bundle");
+				codesignStampTime = upgradedStampTime;
+			}
+			if (CanExecute (platform, runtimeIdentifiers)) {
+				var output = ExecuteWithMagicWordAndAssert (platform, runtimeIdentifiers, appExecutable);
+				Assert.That (output, Does.Contain ("Newtonsoft.Json=13.0.4"), "Upgraded 13.0.4 runtime version");
+			}
+
+			// 4. Rebuild/republish without changing anything and verify compilation and codesigning are skipped
+			rv = BuildOrPublish ();
+			allTargets = BinLog.GetAllTargets (rv.BinLogPath);
+			AssertTargetNotExecuted (allTargets, compilerTarget, "Unchanged 13.0.4 compilation");
+			if (checkCodesignStamp)
+				Assert.That (File.GetLastWriteTimeUtc (codesignStampPath), Is.EqualTo (codesignStampTime), "Unchanged 13.0.4 build skips codesigning");
+
+			// 5. Replace app.config with an older-timestamp file and verify IfDifferent invalidates the codesign stamp even when no other target runs
+			if (checkCodesignStamp && !publishAot && platform == ApplePlatform.MacCatalyst && linkMode == "None") {
+				File.WriteAllText (appConfigFile, "<configuration/>");
+				File.SetLastWriteTimeUtc (appConfigFile, new DateTime (2021, 3, 17, 0, 0, 0, DateTimeKind.Utc));
+				rv = BuildOrPublish ();
+				allTargets = BinLog.GetAllTargets (rv.BinLogPath);
+				AssertTargetNotExecuted (allTargets, compilerTarget, "Older-timestamp config replacement skips compilation");
+				var configStampTime = File.GetLastWriteTimeUtc (codesignStampPath);
+				Assert.That (configStampTime, Is.GreaterThan (codesignStampTime), "Older-timestamp config replacement re-signs bundle");
+			}
+		}
+
+		static string GetAssemblyFileVersion (string assemblyPath)
+		{
+			Assert.That (assemblyPath, Does.Exist, "Bundled assembly exists");
+			using var ad = Mono.Cecil.AssemblyDefinition.ReadAssembly (assemblyPath);
+			var attr = ad.CustomAttributes.FirstOrDefault (a => a.AttributeType.FullName == "System.Reflection.AssemblyInformationalVersionAttribute");
+			return attr?.ConstructorArguments [0].Value as string ?? "";
+		}
 	}
 }

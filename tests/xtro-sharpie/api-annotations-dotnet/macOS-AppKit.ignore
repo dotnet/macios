@@ -1,3 +1,10 @@
+## Existing enum deprecations exposed by enum/typedef checking.
+!deprecated-attribute-missing! NSAnimationEffect missing a [Deprecated] attribute
+!deprecated-attribute-missing! NSCellStateValue missing a [Deprecated] attribute
+!deprecated-attribute-missing! NSPopoverAppearance missing a [Deprecated] attribute
+!deprecated-attribute-missing! NSSpeechBoundary missing a [Deprecated] attribute
+!deprecated-attribute-missing! NSWindowBackingLocation missing a [Deprecated] attribute
+
 ## In header as old style unnamaed enum
 !unknown-native-enum! NSModalResponse bound
 !unknown-native-enum! NSWindowLevel bound

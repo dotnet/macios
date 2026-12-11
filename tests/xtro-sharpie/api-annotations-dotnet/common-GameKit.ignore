@@ -1,0 +1,2 @@
+## Existing enum deprecations exposed by enum/typedef checking.
+!deprecated-attribute-missing! GKChallengeState missing a [Deprecated] attribute

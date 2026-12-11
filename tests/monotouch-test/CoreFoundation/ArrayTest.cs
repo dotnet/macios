@@ -87,6 +87,32 @@ namespace MonoTouchFixtures.CoreFoundation {
 			Assert.That (CFString.FromHandle (a.GetValue (2), false), Is.EqualTo ("q"), "2");
 		}
 
+		[TestCase (3)]
+		[TestCase (257)]
+		public void StringOwnership (int count)
+		{
+			var values = new string? [count];
+			for (var i = 0; i < count; i++)
+				values [i] = i == 1 ? null : $"CFArray ownership test string {i}";
+			using var array = CFArray.FromStrings (values);
+			using var retained = Runtime.GetINativeObject<CFString> (array.GetValue (0), false);
+			Assert.That (retained, Is.Not.Null, "Retained string");
+			for (var i = 0; i < count; i++) {
+				var handle = array.GetValue (i);
+				if (values [i] is null) {
+					Assert.That (handle, Is.EqualTo (NSNull.Null.Handle), $"Null item {i}");
+				} else {
+					Assert.That (CFString.FromHandle (handle), Is.EqualTo (values [i]), $"String {i}");
+					Assert.That (CFGetRetainCount (handle), Is.EqualTo ((nint) (i == 0 ? 2 : 1)), $"String ownership {i}");
+				}
+			}
+			array.Dispose ();
+			if (retained is not null) {
+				Assert.That (CFGetRetainCount (retained.Handle), Is.EqualTo ((nint) 1), "Array released string");
+				Assert.That (retained.ToString (), Is.EqualTo (values [0]), "Retained string remains valid");
+			}
+		}
+
 		[Test]
 		public void ArrayFromHandleTest ()
 		{

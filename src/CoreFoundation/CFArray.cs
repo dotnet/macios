@@ -140,10 +140,20 @@ namespace CoreFoundation {
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (values));
 			var c = values.Count;
 			var _values = c <= 256 ? stackalloc IntPtr [c] : new IntPtr [c];
-			for (var i = 0; i < c; ++i)
-				_values [i] = values [i] is null ? CFNullHandle : CFString.CreateNative (values [i]);
-			fixed (IntPtr* pv = _values)
-				return CFArrayCreate (IntPtr.Zero, (IntPtr) pv, c, kCFTypeArrayCallbacks_ptr);
+			var initialized = 0;
+			try {
+				for (; initialized < c; ++initialized) {
+					var value = values [initialized];
+					_values [initialized] = value is null ? CFNullHandle : CFString.CreateNative (value);
+				}
+				fixed (IntPtr* pv = _values)
+					return CFArrayCreate (IntPtr.Zero, (IntPtr) pv, c, kCFTypeArrayCallbacks_ptr);
+			} finally {
+				for (var i = 0; i < initialized; ++i) {
+					if (_values [i] != CFNullHandle)
+						CFString.ReleaseNative (_values [i]);
+				}
+			}
 		}
 
 		/// <summary>Create a <see cref="CFArray" /> from an array of strings.</summary>

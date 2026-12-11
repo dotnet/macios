@@ -63,16 +63,15 @@ namespace CoreText {
 
 	// defined as uint32_t - /System/Library/Frameworks/CoreText.framework/Headers/CTFontManager.h
 	/// <summary>An enumeration whose values specify values for auto-activation of fonts.</summary>
-	///     <remarks>To be added.</remarks>
 	[NativeName ("CTFontManagerAutoActivationSetting")]
 	public enum CTFontManagerAutoActivation : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Use the global auto-activation setting.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Auto-activation is disabled.</summary>
 		Disabled = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Auto-activation is enabled.</summary>
 		Enabled = 2,
-		/// <summary>Developers should not use this deprecated field. It's now treated as 'Default'.</summary>
+		/// <summary>Ask the user before activating a font. This value is deprecated, and is treated as <see cref="Default" />.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]

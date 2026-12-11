@@ -46,7 +46,7 @@ if (Test-Path $failuresFile) {
         $body.AppendLine("* $line") | Out-Null
     }
 } else {
-    $body.AppendLine("The job failed before the tests completed (for instance because the build failed). See the build log for details.") | Out-Null
+    $body.AppendLine("The job failed before the test script finished (for instance because the build failed, or a step timed out). See the build log for details.") | Out-Null
 }
 
 # Don't include the reports themselves: this is a public issue, and the reports may describe

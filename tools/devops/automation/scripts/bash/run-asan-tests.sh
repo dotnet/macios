@@ -41,6 +41,15 @@ export ASAN_OPTIONS="log_path='$ASAN_REPORT_DIR/asan':halt_on_error=1:detect_lea
 FAILURES=()
 TEST_FAILURES=()
 
+# The test projects don't build the test libraries on CI (when BUILD_REVISION is set), so build them here
+# (this is what the 'package-test-libraries.zip' target in tests/Makefile does for the normal CI).
+echo "Building the test libraries..."
+if ! (make -j8 -C tests/test-libraries all && make -C tests/test-libraries/custom-type-assembly all build-assembly) > "$ASAN_REPORT_DIR/test-libraries-build.log" 2>&1; then
+	tail -n 100 "$ASAN_REPORT_DIR/test-libraries-build.log"
+	echo "##vso[task.logissue type=error]Failed to build the test libraries."
+	FAILURES+=("test-libraries: build failed")
+fi
+
 for test in "${TESTS[@]}"; do
 	for platform in "${PLATFORMS[@]}"; do
 		name="$test-$platform"

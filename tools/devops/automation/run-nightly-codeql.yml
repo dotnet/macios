@@ -182,6 +182,8 @@ stages:
         use1ES: false
         xcodeChannel: $(xcodeChannel)
         statusContext: "Weekly Address Sanitizer"
+        # Failures are reported by filing an issue instead (see below).
+        reportBuildResult: false
         configureArguments: --disable-all-platforms --enable-macos --enable-maccatalyst --enable-address-sanitizer
         buildSteps:
         - bash: $(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/bash/run-asan-tests.sh

@@ -256,7 +256,7 @@ namespace GameKit {
 	public enum GKTransportType : long {
 		/// <summary>The data is sent quickly, but may not arrive, or may arrive out of order.</summary>
 		Unreliable,
-		/// <summary>The data is sent until it's received, and it's guaranteed to arrive in the order it was sent.</summary>
+		/// <summary>The data is resent until it's received, or until the connection times out.</summary>
 		Reliable,
 	}
 

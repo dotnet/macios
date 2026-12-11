@@ -20,19 +20,20 @@ namespace SafariServices {
 		UrlSchemeNotAllowed = 1,
 	}
 
+	/// <summary>Enumerates errors that can occur when working with content blockers.</summary>
 	[NoMac]
 	[Deprecated (PlatformName.iOS, 10, 0, message: "Use 'SFErrorCode' enum.")]
 	[Deprecated (PlatformName.MacCatalyst, 13, 4, message: "Use 'SFErrorCode' enum.")]
 	[Native]
 	[ErrorDomain ("SFContentBlockerErrorDomain")]
 	public enum SFContentBlockerErrorCode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No error occurred.</summary>
 		Ok = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>No content blocker was found for the specified bundle ID, or the content blocker belongs to another app.</summary>
 		NoExtensionFound = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The content blocker returned an extension item that didn't contain an attachment.</summary>
 		NoAttachmentFound = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>An error occurred that prevented the content blocker from loading.</summary>
 		LoadingInterrupted = 3,
 	}
 
@@ -79,13 +80,14 @@ namespace SafariServices {
 		Cancel,
 	}
 
+	/// <summary>Enumerates the errors that an authentication session can report.</summary>
 	[NoMac]
 	[Native]
 	[ErrorDomain ("SFAuthenticationErrorDomain")]
 	[Deprecated (PlatformName.iOS, 12, 0, message: "Use 'ASWebAuthenticationSessionErrorCode' instead.")]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'ASWebAuthenticationSessionErrorCode' instead.")]
 	public enum SFAuthenticationError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The user canceled the login, either by canceling the permission alert or by dismissing the authentication web page.</summary>
 		CanceledLogin = 1,
 	}
 }

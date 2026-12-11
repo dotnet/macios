@@ -30,6 +30,7 @@ namespace CoreSpotlight {
 		QuotaExceeded = -1004,
 		/// <summary>The device does not support indexing.</summary>
 		IndexingUnsupported = -1005,
+		/// <summary>The expected client state didn't match the client state in the index.</summary>
 		MismatchedClientState = -1006,
 	}
 

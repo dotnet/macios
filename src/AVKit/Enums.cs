@@ -34,9 +34,13 @@ namespace AVKit {
 		Unknown = -1000,
 		/// <summary>Picture in Picture failed to start.</summary>
 		PictureInPictureStartFailed = -1001,
+		/// <summary>The content rating of the media is missing or isn't recognized.</summary>
 		ContentRatingUnknown = -1100,
+		/// <summary>Restriction settings don't allow access to the content, but the user can override them by entering the passcode.</summary>
 		ContentDisallowedByPasscode = -1101,
+		/// <summary>An installed profile sets restrictions that don't allow access to the content, and the user can't override them by entering the passcode.</summary>
 		ContentDisallowedByProfile = -1102,
+		/// <summary>The recording failed.</summary>
 		RecordingFailed = -1200,
 	}
 

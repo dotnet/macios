@@ -168,6 +168,7 @@ namespace ModelIO {
 		Vertex = 1,
 		/// <summary>Indicates an index buffer for vertex attributes.</summary>
 		Index = 2,
+		/// <summary>Indicates a buffer that holds custom data.</summary>
 		[iOS (15, 0), TV (15, 0)]
 		Custom = 3,
 	}
@@ -282,6 +283,7 @@ namespace ModelIO {
 		Float4,
 		/// <summary>Indicates a property that contains a 4x4 matrix of floating-point values.</summary>
 		Matrix44,
+		/// <summary>Indicates that the property value is a buffer.</summary>
 		[iOS (15, 0), TV (15, 0)]
 		Buffer,
 	}
@@ -328,7 +330,7 @@ namespace ModelIO {
 		UInt32 = 4,
 		/// <summary>Indicates that each channel is a 16-bit floating-point number.</summary>
 		Float16 = 258,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that each channel is a 16-bit floating-point number (the SR variant of <see cref="ModelIO.MDLTextureChannelEncoding.Float16" />).</summary>
 		Float16SR = 770,
 		/// <summary>Indicates that each channel is a 32-bit floating-point number.</summary>
 		Float32 = 260,

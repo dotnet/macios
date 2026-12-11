@@ -254,6 +254,7 @@ namespace NaturalLanguage {
 		[Field ("NLLanguageVietnamese")]
 		Vietnamese,
 
+		/// <summary>Indicates the Kazakh language.</summary>
 		[iOS (16, 0), TV (16, 0)]
 		[Field ("NLLanguageKazakh")]
 		Kazakh,
@@ -282,6 +283,7 @@ namespace NaturalLanguage {
 		/// <summary>Indicates that tokens will be tagged with the script in which they were written.</summary>
 		[Field ("NLTagSchemeScript")]
 		Script,
+		/// <summary>Indicates that sentences or paragraphs will be tagged with a sentiment score, from -1.0 (negative) to 1.0 (positive).</summary>
 		[Field ("NLTagSchemeSentimentScore")]
 		SentimentScore,
 	}

@@ -54,35 +54,32 @@ namespace MapKit {
 
 	// NSUInteger -> MKDistanceFormatter.h
 	/// <summary>An enumeration whose values specify the units used with <see cref="MapKit.MKDistanceFormatter" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum MKDistanceFormatterUnits : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The units depend on the locale.</summary>
 		Default,
-		/// <summary>To be added.</summary>
+		/// <summary>Metric units are used.</summary>
 		Metric,
-		/// <summary>To be added.</summary>
+		/// <summary>Imperial units are used, with distances in feet and miles.</summary>
 		Imperial,
-		/// <summary>To be added.</summary>
+		/// <summary>Imperial units are used, with distances in yards and miles.</summary>
 		ImperialWithYards,
 	}
 
 	// NSUInteger -> MKDistanceFormatter.h
 	/// <summary>An enumeration whose values specify the length of a <see cref="MapKit.MKDistanceFormatter" /> string.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum MKDistanceFormatterUnitStyle : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the units are abbreviated depends on the units, the locale and the user interface language.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The units are abbreviated, for example "km".</summary>
 		Abbreviated,
-		/// <summary>To be added.</summary>
+		/// <summary>The units are spelled out, for example "kilometers".</summary>
 		Full,
 	}
 
 	// NSInteger -> MKMapView.h
-	/// <summary>An enumeration whose value specify whether the overlay should render above roads, but beneath labels, etc..</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Enumerates the levels at which an overlay can be drawn on a map.</summary>
 	[Native]
 	public enum MKOverlayLevel : long {
 		/// <summary>The overlay should render above roads, but below labels, points of interest, and annotation views.</summary>
@@ -93,20 +90,20 @@ namespace MapKit {
 
 	// NSUInteger -> MKTypes.h
 	/// <summary>An enumeration whose values represent various errors that can occur with <see cref="MapKit.MKDirections.CalculateDirections" /> and <see cref="MapKit.MKDirections.CalculateETA(MapKit.MKETAHandler)" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[ErrorDomain ("MKErrorDomain")]
 	public enum MKErrorCode : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The request to the server failed.</summary>
 		ServerFailure,
-		/// <summary>To be added.</summary>
+		/// <summary>The request was throttled because too many requests were made.</summary>
 		LoadingThrottled,
-		/// <summary>To be added.</summary>
+		/// <summary>The placemark couldn't be found.</summary>
 		PlacemarkNotFound,
-		/// <summary>To be added.</summary>
+		/// <summary>No directions could be found for the request.</summary>
 		DirectionsNotFound,
+		/// <summary>The GeoJSON data couldn't be decoded.</summary>
 		DecodingFailed,
 	}
 
@@ -115,15 +112,15 @@ namespace MapKit {
 	[NoTV]
 	[Native]
 	public enum MKAnnotationViewDragState : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The view isn't being dragged.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Dragging is about to start.</summary>
 		Starting,
-		/// <summary>To be added.</summary>
+		/// <summary>The view is being dragged.</summary>
 		Dragging,
-		/// <summary>To be added.</summary>
+		/// <summary>Dragging was canceled, and the view should return to its starting position.</summary>
 		Canceling,
-		/// <summary>To be added.</summary>
+		/// <summary>Dragging ended, the new coordinate has been set, and the view should return to its resting state.</summary>
 		Ending,
 	}
 
@@ -135,34 +132,33 @@ namespace MapKit {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'MKPinAnnotationView.PinTintColor' instead.")]
 	[Deprecated (PlatformName.MacOSX, 10, 11, message: "Use 'MKPinAnnotationView.PinTintColor' instead.")]
 	public enum MKPinAnnotationColor : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>A red pin.</summary>
 		Red,
-		/// <summary>To be added.</summary>
+		/// <summary>A green pin.</summary>
 		Green,
-		/// <summary>To be added.</summary>
+		/// <summary>A purple pin.</summary>
 		Purple,
 	}
 
 	// NSUInteger -> MKTypes.h
 	/// <summary>An enumeration of valid tracking modes.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum MKUserTrackingMode : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The map doesn't follow the user's location.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>The map follows the user's location.</summary>
 		Follow,
 #if !XAMCORE_5_0 && !(IOS || MACCATALYST)
+		/// <summary>The map follows the user's location and heading. This value is only available on iOS and Mac Catalyst.</summary>
 		[Obsolete ("This is only available on iOS and MacCatalyst.")]
 		FollowWithHeading,
 #elif IOS || MACCATALYST
-		/// <summary>To be added.</summary>
+		/// <summary>The map follows the user's location and heading.</summary>
 		FollowWithHeading,
 #endif
 	}
 
 	/// <summary>Enumerates values that control whether search queries, in addition to place results, are included in completion lists.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Deprecated (PlatformName.iOS, 13, 0, message: "Use 'MKLocalSearchCompleterResultType' instead.")]
 	[Deprecated (PlatformName.MacOSX, 10, 15, message: "Use 'MKLocalSearchCompleterResultType' instead.")]
@@ -176,13 +172,13 @@ namespace MapKit {
 	}
 
 	/// <summary>Enumerates collision detection modes.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum MKAnnotationViewCollisionMode : long {
 		/// <summary>Indicates that the entire frame rectangle should be used for collision detection.</summary>
 		Rectangle,
 		/// <summary>Indicates that a circle inscribed within the frame rectangle should be used for collision detection.</summary>
 		Circle,
+		/// <summary>Indicates that no collision detection is done.</summary>
 		[TV (14, 0)]
 		[iOS (14, 0)]
 		None,
@@ -202,7 +198,6 @@ namespace MapKit {
 	}
 
 	/// <summary>Enumerates visibility behavior for marker titles.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum MKFeatureVisibility : long {
 		/// <summary>Indicates that the title text is shown or hidden in response to the map state.</summary>

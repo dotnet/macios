@@ -100,13 +100,14 @@ namespace ReplayKit {
 		Share,
 	}
 
+	/// <summary>Enumerates the kinds of sample buffers that a broadcast extension receives.</summary>
 	[Native]
 	public enum RPSampleBufferType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The sample buffer contains video.</summary>
 		Video = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The sample buffer contains audio from the app.</summary>
 		AudioApp,
-		/// <summary>To be added.</summary>
+		/// <summary>The sample buffer contains audio from the microphone.</summary>
 		AudioMic,
 	}
 

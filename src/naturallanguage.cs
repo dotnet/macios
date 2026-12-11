@@ -684,17 +684,23 @@ namespace NaturalLanguage {
 		NSString OrganizationName { get; }
 	}
 
+	/// <summary>Enumerates the types of distance between two embedding vectors.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NLDistanceType : long {
+		/// <summary>The cosine distance.</summary>
 		Cosine,
 	}
 
+	/// <summary>Enumerates the results of a request for the assets of a tagger.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NLTaggerAssetsResult : long {
+		/// <summary>The assets are available.</summary>
 		Available,
+		/// <summary>The assets aren't available.</summary>
 		NotAvailable,
+		/// <summary>An error occurred.</summary>
 		Error,
 	}
 

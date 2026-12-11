@@ -2,7 +2,7 @@
   "author": "Microsoft",
   "name": "Bibliothèque de classes tvOS",
   "description": "Projet de création d’une bibliothèque de classes .NET tvOS",
-  "symbols/Framework/description": "The target framework for the project.",
-  "symbols/Framework/choices/net12.0-tvos/description": "Target net12.0-tvos",
-  "symbols/Framework/choices/net11.0-tvos/description": "Target net11.0-tvos"
+  "symbols/Framework/description": "Infrastructure cible du projet.",
+  "symbols/Framework/choices/net12.0-tvos/description": "Net12.0-tvos cible",
+  "symbols/Framework/choices/net11.0-tvos/description": "Cibler net11.0-tvos"
 }

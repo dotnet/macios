@@ -64,14 +64,20 @@ namespace StoreKit {
 		MissingOfferParams,
 		/// <summary>Indicates that the offer price is invalid.</summary>
 		InvalidOfferPrice,
+		/// <summary>The overlay was canceled.</summary>
 		OverlayCancelled = 15,
 
 		// iOS 14
+		/// <summary>The overlay configuration is invalid.</summary>
 		OverlayInvalidConfiguration = 16,
+		/// <summary>The overlay timed out while loading.</summary>
 		OverlayTimeout = 17,
+		/// <summary>The user isn't eligible for the subscription offer.</summary>
 		IneligibleForOffer = 18,
+		/// <summary>The current platform doesn't support StoreKit overlays.</summary>
 		UnsupportedPlatform = 19,
 		// iOS 14.5
+		/// <summary>The app tried to present an overlay in a window scene that isn't in the foreground.</summary>
 		OverlayPresentedInBackgroundScene = 20,
 		// Xcode 26.5
 		/// <summary>Indicates that the payment method binding configuration is required.</summary>
@@ -185,20 +191,27 @@ namespace StoreKit {
 		FreeTrial,
 	}
 
+	/// <summary>Enumerates the positions of a StoreKit overlay.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum SKOverlayPosition : long {
+		/// <summary>The overlay is at the bottom of the screen.</summary>
 		SKOverlayPositionBottom = 0,
+		/// <summary>The overlay is raised above the bottom of the screen.</summary>
 		Raised = 1,
 	}
 
+	/// <summary>Enumerates the coarse conversion values of SKAdNetwork.</summary>
 	[NoMac, iOS (16, 1), MacCatalyst (16, 1), NoTV]
 	public enum SKAdNetworkCoarseConversionValue {
+		/// <summary>High.</summary>
 		[Field ("SKAdNetworkCoarseConversionValueHigh")]
 		High,
+		/// <summary>Medium.</summary>
 		[Field ("SKAdNetworkCoarseConversionValueMedium")]
 		Medium,
+		/// <summary>Low.</summary>
 		[Field ("SKAdNetworkCoarseConversionValueLow")]
 		Low,
 	}

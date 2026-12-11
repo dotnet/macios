@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Xml;
 
 using NUnit.Framework;
@@ -132,6 +133,13 @@ namespace Cecil.Tests {
 											.Except (xmlMembers)
 											.Where (v => v.PubliclyVisible == true && v.DocsRequired)
 											.Select (v => v.DocId)
+#if !XAMCORE_5_0
+											// Security.SecKeychain is unique: it's the only class present in two different namespaces
+											// (Security.SecKeychain and Security.SecKeyChain differ only by case). Their documentation
+											// files clash on case-insensitive file systems, so SecKeychain is only documented once it's
+											// renamed to SecKeychain2 in XAMCORE_5_0, and needs this special case until then.
+											.Where (v => !Regex.IsMatch (v, @"^[A-Z]:Security\.SecKeychain(\.|$)"))
+#endif
 											.OrderBy (v => v)
 											.ToList ();
 			var knownfailuresFilename = $"Documentation.KnownFailures.txt";

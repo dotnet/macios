@@ -29,14 +29,21 @@ namespace Accessibility {
 		AXChartDescriptor AccessibilityChartDescriptor { get; set; }
 	}
 
+	/// <summary>Enumerates the directions in which the content of a chart is laid out.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum AXChartDescriptorContentDirection : long {
+		/// <summary>The content goes from left to right.</summary>
 		LeftToRight = 0,
+		/// <summary>The content goes from right to left.</summary>
 		RightToLeft,
+		/// <summary>The content goes from top to bottom.</summary>
 		TopToBottom,
+		/// <summary>The content goes from bottom to top.</summary>
 		BottomToTop,
+		/// <summary>The content goes around a center point, clockwise.</summary>
 		RadialClockwise,
+		/// <summary>The content goes around a center point, counterclockwise.</summary>
 		RadialCounterClockwise,
 	}
 
@@ -86,11 +93,14 @@ namespace Accessibility {
 		NativeHandle Constructor ([NullAllowed] NSAttributedString attributedTitle, [NullAllowed] string summary, IAXDataAxisDescriptor xAxis, [NullAllowed] AXNumericDataAxisDescriptor yAxis, [NullAllowed] IAXDataAxisDescriptor [] additionalAxes, AXDataSeriesDescriptor [] series);
 	}
 
+	/// <summary>Enumerates the importance of custom accessibility content.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum AXCustomContentImportance : ulong {
+		/// <summary>The content is spoken only when the user asks for it.</summary>
 		Default,
+		/// <summary>The content is spoken right away.</summary>
 		High,
 	}
 
@@ -225,13 +235,18 @@ namespace Accessibility {
 		NativeHandle Constructor (NSAttributedString attributedName, bool isContinuous, AXDataPoint [] dataPoints);
 	}
 
+	/// <summary>Enumerates the ears a hearing device is used with. Values can be combined.</summary>
 	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
 	[Flags]
 	[Native]
 	public enum AXHearingDeviceEar : ulong {
+		/// <summary>No ear.</summary>
 		None = 0,
+		/// <summary>The left ear.</summary>
 		Left = 1 << 1,
+		/// <summary>The right ear.</summary>
 		Right = 1 << 2,
+		/// <summary>Both ears.</summary>
 		Both = Left | Right,
 	}
 
@@ -265,11 +280,15 @@ namespace Accessibility {
 		void Stop ();
 	}
 
+	/// <summary>Enumerates the scales of a numeric data axis.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum AXNumericDataAxisDescriptorScale : long {
+		/// <summary>A linear scale.</summary>
 		Linear = 0,
+		/// <summary>A base-10 logarithmic scale.</summary>
 		Log10,
+		/// <summary>A natural logarithmic scale.</summary>
 		Ln,
 	}
 
@@ -393,29 +412,38 @@ namespace Accessibility {
 		NSString Technology { get; }
 	}
 
+	/// <summary>Enumerates the assistive technologies.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum AXTechnology {
+		/// <summary>VoiceOver.</summary>
 		[Field ("AXTechnologyVoiceOver")]
 		VoiceOver,
 
+		/// <summary>Switch Control.</summary>
 		[Field ("AXTechnologySwitchControl")]
 		SwitchControl,
 
+		/// <summary>Voice Control.</summary>
 		[Field ("AXTechnologyVoiceControl")]
 		VoiceControl,
 
+		/// <summary>Full Keyboard Access.</summary>
 		[Field ("AXTechnologyFullKeyboardAccess")]
 		FullKeyboardAccess,
 
+		/// <summary>Speak Screen.</summary>
 		[Field ("AXTechnologySpeakScreen")]
 		SpeakScreen,
 
+		/// <summary>Automation.</summary>
 		[Field ("AXTechnologyAutomation")]
 		Automation,
 
+		/// <summary>Hover Text.</summary>
 		[Field ("AXTechnologyHoverText")]
 		HoverText,
 
+		/// <summary>Zoom.</summary>
 		[Field ("AXTechnologyZoom")]
 		Zoom,
 	}
@@ -429,24 +457,35 @@ namespace Accessibility {
 		NSString Ssml { get; }
 	}
 
+	/// <summary>Enumerates the errors that can occur in a feature override session.</summary>
 	[iOS (18, 2), NoTV, NoMacCatalyst, NoMac]
 	[Native]
 	[ErrorDomain ("AXFeatureOverrideSessionErrorDomain")]
 	public enum AXFeatureOverrideSessionError : long {
+		/// <summary>An undefined error occurred.</summary>
 		Undefined = 0,
+		/// <summary>The app doesn't have the required entitlement.</summary>
 		AppNotEntitled,
+		/// <summary>The override is already active.</summary>
 		OverrideIsAlreadyActive,
+		/// <summary>No override was found for the given UUID.</summary>
 		OverrideNotFoundForUUID,
 	}
 
+	/// <summary>Enumerates the accessibility features that can be overridden in a session. Values can be combined.</summary>
 	[iOS (18, 2), NoTV, NoMacCatalyst, NoMac]
 	[Flags]
 	[Native]
 	public enum AXFeatureOverrideSessionOptions : ulong {
+		/// <summary>Grayscale.</summary>
 		Grayscale = 1uL << 0,
+		/// <summary>Invert Colors.</summary>
 		InvertColors = 1uL << 1,
+		/// <summary>Voice Control.</summary>
 		VoiceControl = 1uL << 2,
+		/// <summary>VoiceOver.</summary>
 		VoiceOver = 1uL << 3,
+		/// <summary>Zoom.</summary>
 		Zoom = 1uL << 4,
 	}
 

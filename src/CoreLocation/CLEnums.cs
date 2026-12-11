@@ -32,6 +32,9 @@
 
 #nullable enable
 
+using System;
+using System.ComponentModel;
+
 namespace CoreLocation {
 
 	// NSInteger -> CLError.h
@@ -79,15 +82,33 @@ namespace CoreLocation {
 		DeferredCanceled,
 
 		// ios7
-		/// <summary>An error occurred during ranging.</summary>
-		RangingFailure,
+#if XAMCORE_5_0
 		/// <summary>Ranging is not available.</summary>
-		RangingUnavailable,
+		RangingUnavailable = 16,
+		/// <summary>An error occurred during ranging.</summary>
+		RangingFailure = 17,
+#else
+		/// <summary>The legacy value for a ranging failure. It does not match the native error code.</summary>
+		[Obsolete ("This value is incorrect. Use 'RangingFailure2' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		RangingFailure = 16,
+		/// <summary>The legacy value for unavailable ranging. It does not match the native error code.</summary>
+		[Obsolete ("This value is incorrect. Use 'RangingUnavailable2' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		RangingUnavailable = 17,
+
+		/// <summary>Ranging is not available.</summary>
+		RangingUnavailable2 = 16,
+		/// <summary>An error occurred during ranging.</summary>
+		RangingFailure2 = 17,
+#endif
 
 		// ios14
+		/// <summary>The authorization request wasn't presented to the user.</summary>
 		PromptDeclined = 18,
 
 		// ios16
+		/// <summary>An error occurred while setting up historical locations.</summary>
 		HistoricalLocationError,
 	}
 
@@ -154,11 +175,14 @@ namespace CoreLocation {
 		Maritime = 6,
 	}
 
+	/// <summary>Enumerates the accuracy of the location data the user authorized an app to receive.</summary>
 	[Native]
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	public enum CLAccuracyAuthorization : long {
+		/// <summary>The app can receive location data with full accuracy.</summary>
 		FullAccuracy,
+		/// <summary>The app can only receive location data with reduced accuracy.</summary>
 		ReducedAccuracy,
 	}
 

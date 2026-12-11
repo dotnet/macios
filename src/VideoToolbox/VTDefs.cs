@@ -311,15 +311,15 @@ namespace VideoToolbox {
 	// Strongly Typed kVTCompressionPropertyKey_ColorPrimaries
 	/// <summary>Represents color primaries in compressed sample buffers</summary>
 	public enum VTColorPrimaries {
-		/// <summary>To be added.</summary>
+		/// <summary>The color primaries aren't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.709-2 color primaries.</summary>
 		ItuR7092,
-		/// <summary>To be added.</summary>
+		/// <summary>The EBU Tech. 3213 color primaries.</summary>
 		Ebu3213,
-		/// <summary>To be added.</summary>
+		/// <summary>The SMPTE C color primaries.</summary>
 		SmpteC,
-		/// <summary>To be added.</summary>
+		/// <summary>The P22 phosphor color primaries.</summary>
 		P22,
 	}
 

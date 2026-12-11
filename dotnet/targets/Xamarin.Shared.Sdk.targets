@@ -746,6 +746,7 @@
 
 		<Warning Text="All assemblies must be processed by the linker when using NativeAOT. Please don't set neither the '$(_LinkModeProperty)' nor the 'TrimMode' property, so that the build can default to linking all assemblies." Condition="'$(_UseNativeAot)' == 'true' And '$(_LinkMode)' != 'Full'" />
 		<Error Text="The 'TrimExportAttributes' property must be either 'true', 'false', or unset." Condition="'$(TrimExportAttributes)' != '' And '$(TrimExportAttributes)' != 'true' And '$(TrimExportAttributes)' != 'false'" />
+		<Error Text="The 'TrimRegisterAttributes' property must be either 'true', 'false', or unset." Condition="'$(TrimRegisterAttributes)' != '' And '$(TrimRegisterAttributes)' != 'true' And '$(TrimRegisterAttributes)' != 'false'" />
 		<Error
 			Text="Export attributes can only be removed when Registrar=trimmable-static."
 			Condition="'$(TrimExportAttributes)' == 'true' And '$(Registrar)' != 'trimmable-static'"
@@ -885,6 +886,7 @@
 				TargetArchitectures=$(TargetArchitectures)
 				TargetFramework=$(_ComputedTargetFrameworkMoniker)
 				TrimExportAttributes=$(_TrimExportAttributes)
+				TrimRegisterAttributes=$(TrimRegisterAttributes)
 				TrimMode=$(TrimMode)
 				TypeMapAssemblyName=$(_TypeMapAssemblyName)
 				TypeMapFilePath=$(_TypeMapFilePath)

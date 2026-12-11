@@ -43,12 +43,25 @@ namespace Xamarin.MacDev.Tasks.Tests {
 					item.AddMetadata ("NuGetPackageId", name);
 			}
 			root.AddImport (Path.Combine (Configuration.RootPath, "dotnet", "targets", "Microsoft.Sdk.R2R.targets"));
+			properties.AddProperty ("CompilerArguments", "initial");
+			// Placeholders for the .NET SDK's targets: the compiler arguments cache file is an input to the compilation.
+			var argumentsCachePath = "$(IntermediateOutputPath)$(MSBuildProjectName).ReadyToRunCompilerArguments.cache";
+			var argumentsTarget = root.AddTarget ("_CreateReadyToRunCompilerArgumentsCacheFile");
+			argumentsTarget.BeforeTargets = "_CreateR2RImages";
+			argumentsTarget.AddPropertyGroup ().AddProperty ("_ReadyToRunCompilerArgumentsHash", "$(CompilerArguments)");
+			var writeArguments = argumentsTarget.AddTask ("WriteLinesToFile");
+			writeArguments.SetParameter ("File", argumentsCachePath);
+			writeArguments.SetParameter ("Lines", "$(_ReadyToRunCompilerArgumentsHash)");
+			writeArguments.SetParameter ("Overwrite", "true");
+			writeArguments.SetParameter ("WriteOnlyWhenDifferent", "true");
+			root.AddItem ("_ReadyToRunCompileList", "App.dll").AddMetadata ("OutputR2RImage", Path.Combine (tmp, "compiled.r2r"));
 			var compileTarget = root.AddTarget ("_CreateR2RImages");
-			compileTarget.Inputs = "@(_ReadyToRunCompilerInputs)";
+			compileTarget.Inputs = "@(_ReadyToRunCompilerInputs);" + argumentsCachePath;
 			compileTarget.Outputs = "$(IntermediateOutputPath)compiled.r2r";
-			var touch = compileTarget.AddTask ("Touch");
-			touch.SetParameter ("Files", "$(IntermediateOutputPath)compiled.r2r");
-			touch.SetParameter ("AlwaysCreate", "true");
+			var compile = compileTarget.AddTask ("WriteLinesToFile");
+			compile.SetParameter ("File", "$(IntermediateOutputPath)compiled.r2r");
+			compile.SetParameter ("Lines", "$(CompilerArguments)");
+			compile.SetParameter ("Overwrite", "true");
 			compileTarget.AddItemGroup ().AddItem ("_ReadyToRunCompilationFailures", "failed").Condition = "'$(FailCompilation)' == 'true'";
 			var project = new Project (root, null, null, Engine.ProjectCollection);
 			var instance = project.CreateProjectInstance ();
@@ -107,6 +120,14 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			instance = project.CreateProjectInstance ();
 			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "Changed user assembly");
 			Assert.That (instance.GetPropertyValue ("_R2RInputHashChanged"), Is.EqualTo ("false"), "User-only changes skip recompilation");
+
+			project.SetProperty ("CompilerArguments", "changed");
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build ("_CreateReadyToRunCompilerArgumentsCacheFile", new [] { logger }), Is.True, "Interrupted build with changed compiler arguments");
+			File.SetLastWriteTimeUtc (outputPath, System.DateTime.UtcNow.AddMinutes (-1));
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Retry after changing compiler arguments");
+			Assert.That (File.ReadAllText (outputPath).Trim (), Is.EqualTo ("changed"), "Changed compiler arguments force compilation");
 		}
 	}
 }

@@ -94,6 +94,7 @@
 		</ItemGroup>
 
 		<PropertyGroup>
+			<!-- Older versions wrote r2r-input.hash before compiling, so we use a new file name to not trust those files. -->
 			<_R2RInputHashFile>$(IntermediateOutputPath)r2r-compiled-input.hash</_R2RInputHashFile>
 			<_R2RInputHashesCacheFile>$(IntermediateOutputPath)r2r-input-hashes.json</_R2RInputHashesCacheFile>
 		</PropertyGroup>
@@ -112,11 +113,16 @@
 
 		<PropertyGroup>
 			<_PreviousR2RInputHashValue>@(_PreviousR2RInputHash)</_PreviousR2RInputHashValue>
-			<_R2RInputHashChanged Condition="'$(_R2RInputHash)' != '$(_PreviousR2RInputHashValue)'">true</_R2RInputHashChanged>
+			<!-- The saved value is the input hash and the compiler arguments hash, separated by '|'. -->
+			<_R2RInputHashChanged Condition="!$(_PreviousR2RInputHashValue.StartsWith('$(_R2RInputHash)|'))">true</_R2RInputHashChanged>
 			<_R2RInputHashChanged Condition="'$(_R2RInputHashChanged)' == ''">false</_R2RInputHashChanged>
 		</PropertyGroup>
 
-		<!-- Delete the saved hash so that _CreateR2RImages runs. _SaveR2RInputHash saves it again after a successful compilation, so a cancelled or failed build leaves no hash and the next build recompiles. -->
+		<!--
+			Delete the saved hash so that _CreateR2RImages runs.
+			_SaveR2RInputHash writes it again only after a successful compilation.
+			If the build is cancelled or fails, the hash stays missing and the next build recompiles.
+		-->
 		<Delete Files="$(_R2RInputHashFile)" Condition="'$(_R2RInputHashChanged)' == 'true'" />
 
 		<ItemGroup>
@@ -128,8 +134,9 @@
 
 	<Target Name="_SaveR2RInputHash"
 			AfterTargets="_CreateR2RImages"
-			Condition="'$(_R2RInputHashChanged)' == 'true' And '@(_ReadyToRunCompilationFailures->Count())' == '0'">
-		<WriteLinesToFile Lines="$(_R2RInputHash)" File="$(_R2RInputHashFile)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+			Condition="'$(_R2RInputHash)' != '' And '@(_ReadyToRunCompilationFailures->Count())' == '0'">
+		<!-- _ReadyToRunCompilerArgumentsHash is computed by the .NET SDK (it's empty if the SDK doesn't compute it). -->
+		<WriteLinesToFile Lines="$(_R2RInputHash)|$(_ReadyToRunCompilerArgumentsHash)" File="$(_R2RInputHashFile)" Overwrite="true" WriteOnlyWhenDifferent="true" />
 	</Target>
 
 	<Target Name="_AddExcludedAssembliesAsR2RCompositeReferences"
@@ -147,8 +154,17 @@
 			Condition="'$(FilterReadyToRunAssemblies)' == 'true' And '$(_R2RInputHashChanged)' == 'false'"
 			AfterTargets="_PrepareForReadyToRunCompilation"
 			BeforeTargets="_CreateR2RImages">
+		<!--
+			The .NET SDK writes the compiler arguments to this file before compiling. If it doesn't match what we saved
+			after the last successful compilation, an earlier build changed the compiler arguments and didn't finish
+			compiling, so don't touch the outputs: the file is newer than the outputs, and they're compiled again.
+		-->
+		<ReadLinesFromFile File="$(IntermediateOutputPath)$(MSBuildProjectName).ReadyToRunCompilerArguments.cache" Condition="Exists('$(IntermediateOutputPath)$(MSBuildProjectName).ReadyToRunCompilerArguments.cache')">
+			<Output TaskParameter="Lines" PropertyName="_R2RPreviousCompilerArgumentsHash" />
+		</ReadLinesFromFile>
+
 		<!-- These are the outputs of _CreateR2RImages, AdditionalOutputs lists the component assemblies of a composite image. -->
-		<ItemGroup>
+		<ItemGroup Condition="'$(_PreviousR2RInputHashValue)' == '$(_R2RInputHash)|$(_R2RPreviousCompilerArgumentsHash)'">
 			<_R2ROutputsToTouch Include="%(_ReadyToRunCompileList.OutputR2RImage);%(_ReadyToRunCompileList.OutputPDBImage);%(_ReadyToRunCompileList.AdditionalOutputs)" />
 		</ItemGroup>
 		<Touch Files="@(_R2ROutputsToTouch)"

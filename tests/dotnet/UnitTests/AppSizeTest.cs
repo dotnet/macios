@@ -76,9 +76,10 @@ namespace Xamarin.Tests {
 				// ILCompiler adds these libraries unconditionally on Apple platforms.
 				"/usr/lib/swift/libswiftCore.dylib",
 				"/usr/lib/swift/libswiftFoundation.dylib",
-				// ILCompiler adds -lz when using the system zlib.
-				"/usr/lib/libz.1.dylib",
 			};
+			// ILCompiler adds -lz when using the system zlib, which it does on all platforms except macOS.
+			if (platform != ApplePlatform.MacOSX)
+				rv.Add ("/usr/lib/libz.1.dylib");
 			// ILCompiler adds GSS on all platforms except tvOS.
 			if (platform != ApplePlatform.TVOS)
 				rv.Add (Framework ("GSS"));

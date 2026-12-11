@@ -299,6 +299,8 @@
 		<CreateAppBundleDependsOn Condition="'$(RuntimeIdentifiers)' != ''">
 			$(CreateAppBundleDependsOn);
 			_CreateMergedAppBundle;
+			_RemoveStaleAppExtensions;
+			_StoreEmbeddedAppExtensions;
 			_PostProcessAppBundle;
 		</CreateAppBundleDependsOn>
 	</PropertyGroup>

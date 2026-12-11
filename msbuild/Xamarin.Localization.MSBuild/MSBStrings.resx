@@ -1880,6 +1880,14 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <comment>{0} - The file being inspected for signing.
 {1} - The error message.</comment>
     </data>
+    <data name="E7236" xml:space="preserve">
+        <value>The app extension manifest '{0}' must contain exactly one of the NSExtension and EXAppExtensionAttributes dictionaries.</value>
+        <comment>{0} - The path to the extension's Info.plist.</comment>
+    </data>
+    <data name="E7237" xml:space="preserve">
+        <value>The app extension manifest '{0}' must contain an EXExtensionPointIdentifier value in its EXAppExtensionAttributes dictionary.</value>
+        <comment>{0} - The path to the extension's Info.plist.</comment>
+    </data>
     <data name="E7238" xml:space="preserve">
         <value>Could not copy the file '{0}' to '{1}': {2}</value>
         <comment>Shown when copying an asset catalog file fails.

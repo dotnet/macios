@@ -339,13 +339,13 @@ namespace VideoToolbox {
 	// Strongly Typed kVTCompressionPropertyKey_YCbCrMatrix
 	/// <summary>Colorimetry for compressed content.</summary>
 	public enum VTYCbCrMatrix {
-		/// <summary>To be added.</summary>
+		/// <summary>The YCbCr matrix isn't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.709-2 YCbCr matrix.</summary>
 		ItuR7092,
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.601-4 YCbCr matrix.</summary>
 		ItuR6014,
-		/// <summary>To be added.</summary>
+		/// <summary>The SMPTE 240M-1995 YCbCr matrix.</summary>
 		Smpte240M1955,
 	}
 

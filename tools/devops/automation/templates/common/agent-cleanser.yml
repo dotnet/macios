@@ -1,11 +1,17 @@
 # Adapted from agent-cleanser in xamarin.yaml-templates at 7c52d0581ec180e04c2499dabb657980f3079923.
 steps:
-- task: PowerShell@2
+- powershell: |
+    if ($IsWindows) {
+        $platformName = "Windows"
+    } elseif ($IsMacOS) {
+        $platformName = "Mac"
+    } elseif ($IsLinux) {
+        $platformName = 'Linux'
+    }
+    Write-Host "Setting Platform.Name: ${platformName}"
+    Write-Host "##vso[task.setvariable variable=Platform.Name]$platformName"
   displayName: 'Agent-Cleanser: Set platform variable'
   condition: always()
-  inputs:
-    targetType: filePath
-    filePath: $(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/set-agent-platform.ps1
 
 - task: Bash@3
   displayName: 'Agent-Cleanser: Terminate simulators'
@@ -15,15 +21,6 @@ steps:
     targetType: filePath
     filePath: $(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/bash/terminate-simulators.sh
     failOnStderr: false
-
-- task: PowerShell@2
-  displayName: 'Agent-Cleanser: Agent directory disk usage summary'
-  condition: and(true, always())
-  inputs:
-    targetType: filePath
-    filePath: $(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/show-agent-disk-usage.ps1
-  env:
-    PLATFORM_NAME: $(Platform.Name)
 
 - task: PowerShell@2
   displayName: 'Agent-Cleanser: Cleanse agent workspaces'

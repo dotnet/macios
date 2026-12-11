@@ -7016,14 +7016,19 @@ namespace Metal {
 	}
 
 	interface IMTLLogContainer { }
+	interface IMTLFunctionLog { }
 
+	/// <summary>A protocol for a collection of messages logged by Metal functions.</summary>
+	/// <remarks>Enumeration returns each message as an <see cref="IMTLFunctionLog" />.</remarks>
 	[iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Protocol]
-	interface MTLLogContainer : INSFastEnumeration {
+	[NSFastEnumeration (typeof (IMTLFunctionLog))]
+	interface MTLLogContainer {
 
 	}
 
+	/// <summary>A protocol that describes a message logged by a Metal function.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Protocol]

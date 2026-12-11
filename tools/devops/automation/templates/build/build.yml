@@ -58,6 +58,15 @@ parameters:
     type: string
     default: "Unknown context"
 
+  - name: configureArguments
+    type: string
+    default: ''
+
+  # Whether to comment on the GitHub commit if the build fails.
+  - name: reportBuildResult
+    type: boolean
+    default: true
+
 steps:
 
   - template: ../common/checkout.yml
@@ -119,9 +128,14 @@ steps:
       if [[ -n "$XCODE_PATH" && -d "$XCODE_PATH" ]]; then
         ARGS+=("--xcode=$XCODE_PATH")
       fi
+      if [[ -n "$CONFIGURE_ARGUMENTS" ]]; then
+        read -r -a EXTRA_ARGS <<< "$CONFIGURE_ARGUMENTS"
+        ARGS+=("${EXTRA_ARGS[@]}")
+      fi
 
       ./configure "${ARGS[@]}"
     env:
+      CONFIGURE_ARGUMENTS: ${{ parameters.configureArguments }}
       ${{ if eq(parameters.isPR, true) }}:
         IsPR: 'True'
       ${{ else }}:
@@ -182,31 +196,32 @@ steps:
       keyringPass: ${{ parameters.keyringPass }}
       use1ES: ${{ parameters.use1ES }}
 
-  # report the result of the build.
-  - pwsh: |
-      Import-Module $Env:SYSTEM_DEFAULTWORKINGDIRECTORY\$Env:BUILD_REPOSITORY_TITLE\tools\devops\automation\scripts\MaciosCI.psd1
-      $githubComments = New-GitHubCommentsObjectFromUrl -Url "$(Build.Repository.Uri)" -Token $(GitHub.Token) -Hash $Env:COMMENT_HASH
-      # Only report failures, not successes. However, if the build succeeded, we
-      # still hide any previous "Build failed" comment for this job (which may
-      # have been posted by an earlier failing run of the same commit).
-      if (("$Env:AGENT_JOBSTATUS" -eq "Succeeded") -or ("$Env:AGENT_JOBSTATUS" -eq "SucceededWithIssues")) {
-        Write-Host "Build passed, hiding any previous build failure comment instead of posting a new comment."
-        $githubComments.HandlePreviousCommentHiding("build $(System.JobDisplayName)")
-        return
-      }
-      $commentMessage = [System.Text.StringBuilder]::new()
-      $commentTitle = "Build failed ($(System.JobDisplayName))"
-      $commentIcon = ":fire:"
-      $commentMessage.AppendLine("Build failed for the job '$(System.JobDisplayName)' (with job status '$Env:AGENT_JOBSTATUS')")
-      $githubComments.NewCommentFromMessage($commentTitle, $commentIcon, $commentMessage.ToString(), "build $(System.JobDisplayName)")
-    condition: always()
-    displayName: 'Report build result'
-    continueOnError: true
-    env:
-      ${{ if eq(parameters.repositoryAlias, 'self') }}:
-        COMMENT_HASH: $(fix_commit.GIT_HASH)
-      ${{ else }}:
-        COMMENT_HASH: $(Build.SourceVersion)
+  - ${{ if parameters.reportBuildResult }}:
+      # report the result of the build.
+      - pwsh: |
+          Import-Module $Env:SYSTEM_DEFAULTWORKINGDIRECTORY\$Env:BUILD_REPOSITORY_TITLE\tools\devops\automation\scripts\MaciosCI.psd1
+          $githubComments = New-GitHubCommentsObjectFromUrl -Url "$(Build.Repository.Uri)" -Token $(GitHub.Token) -Hash $Env:COMMENT_HASH
+          # Only report failures, not successes. However, if the build succeeded, we
+          # still hide any previous "Build failed" comment for this job (which may
+          # have been posted by an earlier failing run of the same commit).
+          if (("$Env:AGENT_JOBSTATUS" -eq "Succeeded") -or ("$Env:AGENT_JOBSTATUS" -eq "SucceededWithIssues")) {
+            Write-Host "Build passed, hiding any previous build failure comment instead of posting a new comment."
+            $githubComments.HandlePreviousCommentHiding("build $(System.JobDisplayName)")
+            return
+          }
+          $commentMessage = [System.Text.StringBuilder]::new()
+          $commentTitle = "Build failed ($(System.JobDisplayName))"
+          $commentIcon = ":fire:"
+          $commentMessage.AppendLine("Build failed for the job '$(System.JobDisplayName)' (with job status '$Env:AGENT_JOBSTATUS')")
+          $githubComments.NewCommentFromMessage($commentTitle, $commentIcon, $commentMessage.ToString(), "build $(System.JobDisplayName)")
+        condition: always()
+        displayName: 'Report build result'
+        continueOnError: true
+        env:
+          ${{ if eq(parameters.repositoryAlias, 'self') }}:
+            COMMENT_HASH: $(fix_commit.GIT_HASH)
+          ${{ else }}:
+            COMMENT_HASH: $(Build.SourceVersion)
 
   # Upload any crash reports that occurred during the build. This is helpful if we want to file issues about dotnet/csc crashing during the build.
   - bash: $(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/bash/collect-and-upload-crash-reports.sh

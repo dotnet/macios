@@ -369,11 +369,11 @@ namespace VideoToolbox {
 	// Strongly Typed kVTDecompressionPropertyKey_DeinterlaceMode
 	/// <summary>Deinterlacing techniques.</summary>
 	public enum VTDeinterlaceMode {
-		/// <summary>To be added.</summary>
+		/// <summary>The deinterlace mode isn't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>Apply a vertical filter to each interlaced frame. This is the default mode.</summary>
 		VerticalFilter,
-		/// <summary>To be added.</summary>
+		/// <summary>Apply a filter that uses multiple frames, which gives better results at the cost of a pipeline delay. This mode requires <see cref="VTDecodeFrameFlags.EnableTemporalProcessing" />; otherwise a non-temporal mode is used.</summary>
 		Temporal,
 	}
 

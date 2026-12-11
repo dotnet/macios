@@ -30,6 +30,24 @@ namespace Xamarin.MacDev.Tasks {
 				"[assembly: ObjCRuntime.LinkWith (Frameworks = \"Foundation ScriptingBridge\", SmartLink = true, WeakFrameworks = \"AppKit\", LinkerFlags = \"-lz\")]" + System.Environment.NewLine), "LinkWith");
 		}
 
+		[TestCase ("\n", "\\n")]
+		[TestCase ("\r", "\\r")]
+		[TestCase ("\r\n", "\\r\\n")]
+		public void MultilineLinkerFlags (string newline, string escapedNewline)
+		{
+			var framework = new TaskItem ("/System/Library/Frameworks/ScriptingBridge.framework");
+			framework.SetMetadata ("Kind", "Framework");
+			framework.SetMetadata ("LinkerFlags", "-ObjC" + newline + "-lz");
+			var task = CreateTask<PrepareSystemFrameworkReferences> ();
+			task.IntermediateOutputPath = Cache.CreateTemporaryDirectory ();
+			task.NativeReferences = [framework];
+
+			ExecuteTask (task);
+
+			var attributes = task.LinkWithAttributes ?? throw new AssertionException ("No generated attributes");
+			Assert.That (File.ReadAllText (attributes.ItemSpec), Does.Contain ($"LinkerFlags = \"-ObjC{escapedNewline}-lz\""), "Escaped linker flags");
+		}
+
 		[TestCase ("Custom.framework", "Framework")]
 		[TestCase ("/Library/Frameworks/Custom.framework", "Framework")]
 		[TestCase ("/System/Library/FrameworksExtra/Custom.framework", "Framework")]

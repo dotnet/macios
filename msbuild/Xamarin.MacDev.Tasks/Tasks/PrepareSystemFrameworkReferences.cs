@@ -17,7 +17,7 @@ namespace Xamarin.MacDev.Tasks {
 		[Required]
 		public string IntermediateOutputPath { get; set; } = "";
 
-		public ITaskItem [] NativeReferences { get; set; } = [];
+		public ITaskItem []? NativeReferences { get; set; }
 
 		#region Output
 
@@ -80,6 +80,14 @@ namespace Xamarin.MacDev.Tasks {
 
 			builder.AppendFormat ("{0}{1} = \"", firstProperty ? "" : ", ", property);
 			for (int i = 0; i < value.Length; i++) {
+				if (value [i] == '\r') {
+					builder.Append ("\\r");
+					continue;
+				}
+				if (value [i] == '\n') {
+					builder.Append ("\\n");
+					continue;
+				}
 				if (value [i] == '\\' || value [i] == '"')
 					builder.Append ('\\');
 				builder.Append (value [i]);
@@ -118,7 +126,7 @@ namespace Xamarin.MacDev.Tasks {
 				skipLinkWithGeneration = String.Equals (existingLinkWithText, linkWithText, StringComparison.Ordinal);
 			}
 			if (!skipLinkWithGeneration) {
-				Directory.CreateDirectory (Path.GetDirectoryName (linkWithPath)!);
+				Directory.CreateDirectory (IntermediateOutputPath);
 				File.WriteAllText (linkWithPath, linkWithText);
 			}
 

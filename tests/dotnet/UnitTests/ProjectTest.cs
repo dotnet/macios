@@ -4719,9 +4719,9 @@ namespace Xamarin.Tests {
 			yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "USE_SWIFT_WIDGETKIT", false, "static", "None", "");
 			foreach (var defines in new [] { "", "USE_SWIFT_REVIEW", "USE_SWIFT_WIDGETKIT" })
 				yield return new TestCaseData (ApplePlatform.iOS, "ios-arm64", defines, true, "static", "Full", "");
-			yield return new TestCaseData (ApplePlatform.iOS, "ios-arm64", "LOOKUP_SWIFT_WIDGETKIT", true, "static", "Full", "strict");
-			yield return new TestCaseData (ApplePlatform.iOS, "ios-arm64", "LOOKUP_SWIFT_WIDGETKIT", true, "static", "Full", "compatibility");
-			yield return new TestCaseData (ApplePlatform.iOS, "ios-arm64", "LOOKUP_SWIFT_WIDGETKIT", true, "static", "Full", "disabled");
+			yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "LOOKUP_SWIFT_WIDGETKIT", true, "static", "Full", "strict");
+			yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "LOOKUP_SWIFT_WIDGETKIT", true, "static", "Full", "compatibility");
+			yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "LOOKUP_SWIFT_WIDGETKIT", true, "static", "Full", "disabled");
 		}
 
 		[TestCaseSource (nameof (GetSwiftBridgeTrimmingTestCases))]

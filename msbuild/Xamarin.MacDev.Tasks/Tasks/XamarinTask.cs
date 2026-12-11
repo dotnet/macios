@@ -324,11 +324,18 @@ namespace Xamarin.MacDev.Tasks {
 		// It returns an AbsolutePath, so that the MSBuild task analyzer knows that the result is an absolute path.
 		internal static AbsolutePath GetFullPath (string path)
 		{
-			// Return absolute paths as-is: TaskItem would also change any backslashes into forward slashes.
-			if (string.IsNullOrEmpty (path) || Path.IsPathRooted (path))
+			if (string.IsNullOrEmpty (path))
 				return new AbsolutePath (path);
-			// TaskItem expects an escaped item spec, so escape '%' to make sure nothing in the path is unescaped.
-			return new AbsolutePath (new TaskItem (path.Replace ("%", "%25")).GetMetadata ("FullPath"));
+			// On macOS, return absolute paths as-is, because TaskItem would change any backslashes into forward slashes.
+			if (Path.DirectorySeparatorChar == '/' && Path.IsPathRooted (path))
+				return new AbsolutePath (path);
+			try {
+				// TaskItem expects an escaped item spec, so escape '%' to make sure nothing in the path is unescaped.
+				return new AbsolutePath (new TaskItem (path.Replace ("%", "%25")).GetMetadata ("FullPath"));
+			} catch (InvalidOperationException) {
+				// The path contains invalid characters. Return it as-is, so that the caller fails the same way it would have before.
+				return new AbsolutePath (path);
+			}
 		}
 
 		protected internal static IEnumerable<ITaskItem> CreateItemsForAllFilesRecursively (params string [] directories)

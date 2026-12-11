@@ -1926,6 +1926,7 @@ namespace Registrar {
 			var objcType = new ObjCType (this, type) {
 				BaseType = declaringType,
 				CategoryAttribute = attrib,
+				RetainCountException = declaringType.RetainCountException,
 			};
 
 			var categoryName = objcType.CategoryName!;

@@ -712,6 +712,96 @@ namespace Test {
 			BuildFile (Profile.iOS, "generic-strong-dictionary.cs");
 		}
 
+		[TestCase (Profile.iOS)]
+		[TestCase (Profile.tvOS)]
+		[TestCase (Profile.MacCatalyst)]
+		[TestCase (Profile.macOSMobile)]
+		public void StrongDictionaryInlineFields (Profile profile)
+		{
+			var bgen = BuildFile (profile, "strong-dictionary-inline-fields.cs");
+			var options = bgen.ApiAssembly.MainModule.GetType ("InlineStrongDictionary.Options");
+			var keys = options.NestedTypes.Single (v => v.Name == "Keys");
+			Assert.That (keys.IsNestedPrivate, Is.True, "Keys visibility");
+			var cropRect = keys.Properties.Single (v => v.Name == "CropRect");
+			Assert.That (cropRect.PropertyType.FullName, Is.EqualTo ("Foundation.NSString"), "Key type");
+			var field = cropRect.CustomAttributes.Single (v => v.AttributeType.Name == "FieldAttribute");
+			Assert.That (field.ConstructorArguments [0].Value, Is.EqualTo ("NativeCropRect"), "Native symbol");
+			Assert.That (field.ConstructorArguments [1].Value, Is.EqualTo ("__Internal"), "Native library");
+			Assert.That (cropRect.GetMethod.Body.Instructions.Any (v => v.Operand is MethodReference method && method.Name == "GetStringConstant"), Is.True, "Native key lookup");
+			Assert.That (cropRect.GetMethod.Body.Instructions.Any (v => v.OpCode == OpCodes.Stsfld), Is.True, "Key caching");
+			foreach (var propertyName in new [] { "CropRect", "CropAndScale", "Name", "Enabled", "Values", "ReadOnly", "WriteOnly", "Newer" }) {
+				var property = options.Properties.Single (v => v.Name == propertyName);
+				foreach (var accessor in new [] { property.GetMethod, property.SetMethod }.Where (v => v is not null))
+					Assert.That (accessor.Body.Instructions.Any (v => v.Operand is MethodReference method && method.DeclaringType.Name == "Keys" && method.Name == "get_" + propertyName), Is.True, accessor.Name);
+			}
+
+			var notOnTV = profile != Profile.tvOS;
+			Assert.That (options.Properties.Any (v => v.Name == "NotOnTV"), Is.EqualTo (notOnTV), "Unavailable property");
+			Assert.That (keys.Properties.Any (v => v.Name == "NotOnTV"), Is.EqualTo (notOnTV), "Unavailable key");
+			string [] Availability (IEnumerable<CustomAttribute> attributes) => attributes
+				.Where (v => v.AttributeType.Name == "SupportedOSPlatformAttribute")
+				.Select (v => (string) v.ConstructorArguments [0].Value).OrderBy (v => v).ToArray ();
+			Assert.That (Availability (keys.CustomAttributes), Is.Not.Empty, "Dictionary availability is emitted");
+			Assert.That (Availability (keys.CustomAttributes), Is.EqualTo (Availability (options.CustomAttributes)), "Dictionary availability on keys");
+			Assert.That (Availability (keys.Properties.Single (v => v.Name == "Newer").CustomAttributes), Is.EqualTo (Availability (options.Properties.Single (v => v.Name == "Newer").CustomAttributes)), "Property availability on key");
+
+			var contents = File.ReadAllText (Path.Combine (bgen.TmpDirectory!, "InlineStrongDictionary", "Options.g.cs"));
+			Assert.That (contents, Does.Contain ("[Field (\"NativeName\", \"/tmp/libInline.dylib\")]"), "Explicit library path");
+			Assert.That (contents, Does.Contain ("Dlfcn.GetStringConstant (Libraries.libInlinedylib.Handle, \"NativeName\")"), "Explicit library handle");
+			var mixed = File.ReadAllText (Path.Combine (bgen.TmpDirectory!, "InlineStrongDictionary", "MixedOptions.g.cs"));
+			Assert.That (mixed.Split ("GetInt32Value (LegacyKeys.LegacyKey!)").Length - 1, Is.EqualTo (2), "Legacy key selection");
+			Assert.That (mixed, Does.Contain ("GetInt32Value (LegacyKeys.LegacyKey)"), "Qualified legacy key");
+			Assert.That (mixed, Does.Contain ("GetInt32Value (Keys.Inline)"), "Inline key in legacy dictionary");
+			Assert.That (mixed, Does.Contain ("GetInt32Value (LegacyKeys.DefaultKey!)"), "Null export uses default key");
+			Assert.That (mixed, Does.Contain ("GetInt32Value (LegacyKeys.BlankKey!)"), "Blank export uses default key");
+
+			var collisions = bgen.ApiAssembly.MainModule.GetType ("InlineStrongDictionary.Collisions.MixedOptions");
+			Assert.That (collisions.NestedTypes.Single ().Name, Is.EqualTo ("__Keys"), "Reserve container and qualified export names");
+			var qualified = bgen.ApiAssembly.MainModule.GetType ("InlineStrongDictionary.Collisions.QualifiedOptions");
+			Assert.That (qualified.NestedTypes.Single ().Name, Is.EqualTo ("_Keys"), "Reserve export name without a container");
+			void AssertKeyAccess (TypeDefinition dictionary, string propertyName, string keyType, string keyName)
+			{
+				var property = dictionary.Properties.Single (v => v.Name == propertyName);
+				foreach (var accessor in new [] { property.GetMethod, property.SetMethod }) {
+					var calls = accessor.Body.Instructions.Where (v => v.Operand is MethodReference method &&
+						method.DeclaringType.FullName == keyType && method.Name == "get_" + keyName);
+					Assert.That (calls.Count (), Is.EqualTo (1), dictionary.FullName + "." + accessor.Name);
+				}
+			}
+			AssertKeyAccess (collisions, "Value", "InlineStrongDictionary.Collisions.Keys", "ValueKey");
+			AssertKeyAccess (collisions, "Renamed", "InlineStrongDictionary.Collisions.Keys", "ValueKey");
+			AssertKeyAccess (collisions, "Qualified", "InlineStrongDictionary.Collisions._Keys", "OtherKey");
+			AssertKeyAccess (collisions, "ValueKey", collisions.FullName + "/__Keys", "ValueKey");
+			AssertKeyAccess (collisions, "OtherKey", collisions.FullName + "/__Keys", "OtherKey");
+			AssertKeyAccess (qualified, "Legacy", "InlineStrongDictionary.Collisions.Keys", "ValueKey");
+			AssertKeyAccess (qualified, "ValueKey", qualified.FullName + "/_Keys", "ValueKey");
+
+			foreach (var propertyName in new [] { "DeviceOnly", "SimulatorVersion" }) {
+				var key = keys.Properties.Single (v => v.Name == propertyName);
+				var attributeName = propertyName == "DeviceOnly" ? "UnsupportedSimulatorAttribute" : "SupportedSimulatorAttribute";
+				var version = propertyName == "DeviceOnly" ? "" : "18.1";
+				string [] expected = profile switch {
+					Profile.iOS => new [] { "ios" + version },
+					Profile.tvOS => new [] { "tvos" + version },
+					_ => [],
+				};
+				foreach (var provider in new ICustomAttributeProvider [] { key, key.GetMethod }) {
+					var attributes = provider.CustomAttributes.Where (v =>
+						v.AttributeType.Name == "SupportedSimulatorAttribute" || v.AttributeType.Name == "UnsupportedSimulatorAttribute").ToArray ();
+					Assert.That (attributes.Select (v => v.AttributeType.Name), Is.All.EqualTo (attributeName), propertyName + " attribute type");
+					Assert.That (attributes.Select (v => (string) v.ConstructorArguments [0].Value), Is.EqualTo (expected), propertyName + " simulator availability");
+				}
+				var dictionaryKeys = bgen.ApiAssembly.MainModule.GetType ("InlineStrongDictionary." + propertyName + "Options").NestedTypes.Single ();
+				Assert.That (dictionaryKeys.CustomAttributes.Where (v => v.AttributeType.Name == attributeName)
+					.Select (v => (string) v.ConstructorArguments [0].Value), Is.EqualTo (expected), propertyName + " dictionary simulator availability");
+				if (propertyName == "DeviceOnly") {
+					var writeOnlyKey = keys.Properties.Single (v => v.Name == "DeviceOnlyWriteOnly");
+					Assert.That (writeOnlyKey.GetMethod.CustomAttributes.Where (v => v.AttributeType.Name == attributeName)
+						.Select (v => (string) v.ConstructorArguments [0].Value), Is.EqualTo (expected), "Write-only accessor simulator availability");
+				}
+			}
+		}
+
 		[Test]
 		public void GenericNSObjectParameter ()
 		{

@@ -331,12 +331,23 @@ namespace Xamarin.MacDev.Tasks {
 			if (Path.DirectorySeparatorChar == '/')
 				return new AbsolutePath (Path.Combine (new TaskItem (".").GetMetadata ("FullPath"), path));
 			try {
+				// On Windows, a path such as '\obj\file' is relative to the root of the current drive, which might not be
+				// the project's drive in multithreaded builds. So add the drive of the project directory.
+				if (IsRelativeToCurrentDriveRoot (path))
+					path = Path.GetPathRoot (new TaskItem (".").GetMetadata ("FullPath")).TrimEnd ('\\', '/') + path;
 				// TaskItem expects an escaped item spec, so escape '%' to make sure nothing in the path is unescaped.
 				return new AbsolutePath (new TaskItem (path.Replace ("%", "%25")).GetMetadata ("FullPath"));
 			} catch (InvalidOperationException) {
 				// The path contains invalid characters. Return it as-is, so that the caller fails the same way it would have before.
 				return new AbsolutePath (path);
 			}
+		}
+
+		// Returns true for paths such as '\obj\file', but not for UNC paths such as '\\server\share'.
+		static bool IsRelativeToCurrentDriveRoot (string path)
+		{
+			static bool IsSeparator (char c) => c == '\\' || c == '/';
+			return IsSeparator (path [0]) && (path.Length == 1 || !IsSeparator (path [1]));
 		}
 
 		protected internal static IEnumerable<ITaskItem> CreateItemsForAllFilesRecursively (params string [] directories)

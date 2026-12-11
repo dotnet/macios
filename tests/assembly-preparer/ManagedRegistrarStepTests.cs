@@ -11,6 +11,55 @@ using Xamarin.Linker;
 namespace AssemblyPreparerTests;
 
 public class ManagedRegistrarStepTests : BaseClass {
+	[TestCase (RegistrarMode.ManagedStatic)]
+	[TestCase (RegistrarMode.TrimmableStatic)]
+	public void ExportedConstructorFreeFactoryParameters (RegistrarMode registrar)
+	{
+		var code = """
+			using Foundation;
+			using ObjCRuntime;
+
+			public sealed class Wrapper : INativeObject, ICreatableNativeObject<Wrapper> {
+				public NativeHandle Handle => NativeHandle.Zero;
+				static Wrapper ICreatableNativeObject<Wrapper>.Create (NativeHandle handle, bool owns) => new Wrapper ();
+			}
+
+			public abstract class FactoryBase<T> : INativeObject, ICreatableNativeObject<T> where T : FactoryBase<T>, new () {
+				public NativeHandle Handle => NativeHandle.Zero;
+				static T ICreatableNativeObject<T>.Create (NativeHandle handle, bool owns) => new T ();
+			}
+
+			public sealed class InheritedWrapper : FactoryBase<InheritedWrapper> { }
+			public sealed class GenericWrapper<T> : INativeObject, ICreatableNativeObject<GenericWrapper<T>> {
+				public NativeHandle Handle => NativeHandle.Zero;
+				static GenericWrapper<T> ICreatableNativeObject<GenericWrapper<T>>.Create (NativeHandle handle, bool owns) => new GenericWrapper<T> ();
+			}
+
+			public class Receiver : NSObject {
+				[Export ("scalar:inherited:")]
+				public void Scalar (Wrapper value, InheritedWrapper inherited) { }
+				[Export ("generic:")]
+				public void Generic (GenericWrapper<int> value) { }
+				[Export ("reference:inherited:")]
+				public void Reference (ref Wrapper value, ref InheritedWrapper inherited) { }
+				[Export ("output:inherited:")]
+				public void Output (out Wrapper value, out InheritedWrapper inherited) { value = null; inherited = null; }
+			}
+			""";
+		using var preparer = CreatePreparer (ApplePlatform.MacOSX, p => p.Registrar = registrar, code, out _);
+		AssertPrepare (preparer);
+
+		var assembly = preparer.Configuration.DerivedLinkContext.GetAssemblies ().Single (v => v.Name.Name == "Test");
+		var callbacks = preparer.Configuration.AssemblyTrampolineInfos [assembly];
+		Assert.That (callbacks.Select (v => v.Target.Name), Does.Contain ("Scalar").And.Contain ("Generic").And.Contain ("Reference").And.Contain ("Output"), "All exported conversion paths");
+		var scalar = callbacks.Single (v => v.Target.Name == "Scalar").Trampoline;
+		Assert.That (scalar.Body.Instructions.Where (v => v.OpCode == OpCodes.Call).Select (v => ((MethodReference) v.Operand).Name),
+			Does.Contain ("ObjCRuntime.ICreatableNativeObject<Wrapper>.Create").And.Contain ("Create"), "Direct and inherited source factory calls");
+		var generic = callbacks.Single (v => v.Target.Name == "Generic").Trampoline;
+		Assert.That (generic.Body.Instructions.Where (v => v.OpCode == OpCodes.Call).Select (v => ((MethodReference) v.Operand).DeclaringType.FullName).Any (v => v.Contains ("GenericWrapper`1<System.Int32>")),
+			Is.True, "Closed generic exported parameter keeps concrete factory type arguments");
+	}
+
 	[TestCase (false, false)]
 	[TestCase (true, false)]
 	[TestCase (false, true)]

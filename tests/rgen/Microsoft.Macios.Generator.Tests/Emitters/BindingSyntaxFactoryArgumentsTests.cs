@@ -451,7 +451,7 @@ namespace NS {
 ";
 			yield return [
 				outINativeObject,
-				$"outINativeObject = {Global ("ObjCRuntime")}.Runtime.GetINativeObject<global::Security.SecKey> (outINativeObject__handle__)!;\n"
+				$"outINativeObject = {Global ("ObjCRuntime")}.Runtime.GetCreatableNativeObject<global::Security.SecKey> (outINativeObject__handle__, false)!;\n"
 			];
 
 			// byref NSObject

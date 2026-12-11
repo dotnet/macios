@@ -80,8 +80,12 @@ namespace Xamarin.MacDev.Tasks {
 				};
 			}
 
-			foreach (var (file, info) in filesToHash) {
-				var hash = ComputeHash (info);
+			// Compute the hashes in parallel (like MSBuild's GetFileHash task), and then update the items and the cache on this thread.
+			var hashes = new string [filesToHash.Count];
+			System.Threading.Tasks.Parallel.For (0, filesToHash.Count, i => hashes [i] = ComputeHash (filesToHash [i].Info));
+			for (var i = 0; i < filesToHash.Count; i++) {
+				var (file, info) = filesToHash [i];
+				var hash = hashes [i];
 				file.SetMetadata ("FileHash", hash);
 				file.SetMetadata ("FileHashAlgorithm", "SHA256");
 				current [info.FullName].Hash = hash;

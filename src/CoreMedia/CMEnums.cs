@@ -89,13 +89,13 @@ namespace CoreMedia {
 	/// <summary>An enumeration whose values specify types of timed metadata.</summary>
 	[MacCatalyst (13, 1)]
 	public enum CMMetadataFormatType : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>SHOUTcast (ICY) metadata.</summary>
 		ICY = 0x69637920, // 'icy '
-		/// <summary>To be added.</summary>
+		/// <summary>ID3 metadata.</summary>
 		ID3 = 0x69643320, // 'id3 '
-		/// <summary>To be added.</summary>
+		/// <summary>Boxed metadata, where each sample contains one or more metadata items in ISO base media file format boxes.</summary>
 		Boxed = 0x6d656278, // 'mebx'
-		/// <summary>To be added.</summary>
+		/// <summary>Event message (<c>emsg</c>) metadata.</summary>
 		Emsg = 0x656d7367, // 'emsg'
 
 		// any new entries here might need new entries in the CMMediaSubType enum as well

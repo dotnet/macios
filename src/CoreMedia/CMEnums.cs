@@ -407,17 +407,17 @@ namespace CoreMedia {
 	/// <summary>An enumeration whose values specify errors relating to <see cref="CoreMedia.CMTimebase" />s.</summary>
 	[MacCatalyst (13, 1)]
 	public enum CMTimebaseError : int {
-		/// <summary>To be added.</summary>
+		/// <summary>No error.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A required parameter is missing.</summary>
 		MissingRequiredParameter = -12748,
-		/// <summary>To be added.</summary>
+		/// <summary>A parameter is invalid.</summary>
 		InvalidParameter = -12749,
-		/// <summary>To be added.</summary>
+		/// <summary>A memory allocation failed.</summary>
 		AllocationFailed = -12750,
-		/// <summary>To be added.</summary>
+		/// <summary>The timer interval is too short.</summary>
 		TimerIntervalTooShort = -12751,
-		/// <summary>To be added.</summary>
+		/// <summary>The timebase is read-only and can't be modified.</summary>
 		ReadOnly = -12757,
 	}
 

@@ -445,11 +445,11 @@ namespace VideoToolbox {
 	/// <summary>Chroma downsampling techniques.</summary>
 	[MacCatalyst (13, 1)]
 	public enum VTDownsamplingMode {
-		/// <summary>To be added.</summary>
+		/// <summary>The downsampling mode isn't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>Drop the extra samples. This is the default mode.</summary>
 		Decimate,
-		/// <summary>To be added.</summary>
+		/// <summary>Average the samples.</summary>
 		Average,
 	}
 

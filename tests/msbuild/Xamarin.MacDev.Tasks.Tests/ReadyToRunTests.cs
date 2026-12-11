@@ -69,7 +69,6 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "Changed composite roots");
 			Assert.That (File.ReadAllText (hashPath), Is.Not.EqualTo (fullHash), "Composite roots invalidate the input hash");
 			Assert.That (instance.GetPropertyValue ("_R2RInputHashChanged"), Is.EqualTo ("true"), "ReadyToRun recompilation required");
-			Assert.That (instance.GetItems ("_ReadyToRunCompilerInputs").Select (v => v.EvaluatedInclude), Does.Contain (hashPath), "Changed hash is a compiler input");
 
 			project.SetProperty ("MauiReadyToRunNonUserAssemblies", "true");
 			instance = project.CreateProjectInstance ();

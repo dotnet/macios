@@ -119,7 +119,6 @@
 		<WriteLinesToFile Lines="$(_R2RInputHash)" File="$(_R2RInputHashFile)" Overwrite="true" WriteOnlyWhenDifferent="true" />
 
 		<ItemGroup>
-			<_ReadyToRunCompilerInputs Include="$(_R2RInputHashFile)" Condition="'$(_R2RInputHashChanged)' == 'true'" />
 			<FileWrites Include="$(_R2RInputHashFile)" />
 			<FileWrites Include="$(_R2RInputHashesCacheFile)" />
 		</ItemGroup>
@@ -133,6 +132,14 @@
 				Include="@(_ReadyToRunAssembliesToReference)"
 				Exclude="@(_ReadyToRunCompositeBuildInput);@(_ReadyToRunCompositeUnrootedBuildInput)" />
 		</ItemGroup>
+	</Target>
+
+	<!-- The .NET 11 SDK cannot accept additional ReadyToRun compiler inputs. Remove stale images to force recompilation. -->
+	<Target Name="_InvalidateR2ROutputs"
+			Condition="'$(FilterReadyToRunAssemblies)' == 'true' And '$(_R2RInputHashChanged)' == 'true'"
+			AfterTargets="_PrepareForReadyToRunCompilation"
+			BeforeTargets="_CreateR2RImages">
+		<Delete Files="@(_ReadyToRunCompileList->'%(OutputR2RImage)')" />
 	</Target>
 
 	<!-- Touch R2R outputs when only user assemblies changed, so that R2R compilation is skipped. -->

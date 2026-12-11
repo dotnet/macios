@@ -354,12 +354,11 @@ namespace GameKit {
 
 	// NSInteger -> GKPlayer.h
 	/// <summary>An enumeration whose values specify the size of a photo being loaded by <see cref="GameKit.GKPlayer.LoadPhoto(GameKit.GKPhotoSize,GameKit.GKPlayerPhotoLoaded)" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum GKPhotoSize : long {
-		/// <summary>To be added.</summary>
+		/// <summary>A small photo, suitable for a thumbnail.</summary>
 		Small,
-		/// <summary>To be added.</summary>
+		/// <summary>A normal-sized photo.</summary>
 		Normal,
 	}
 

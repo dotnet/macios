@@ -57,10 +57,11 @@ CFLAGS=\
 	-Wreturn-stack-address \
 	-g \
 	-I.
+SWIFTFLAGS=-g -emit-library
 ifdef ENABLE_ADDRESS_SANITIZER
 CFLAGS += -fsanitize=address -fno-omit-frame-pointer
+SWIFTFLAGS += -sanitize=address
 endif
-SWIFTFLAGS=-g -emit-library
 
 SWIFT_TOOLCHAIN_iossimulator=iphonesimulator
 SWIFT_TOOLCHAIN_ios=iphoneos

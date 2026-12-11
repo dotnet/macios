@@ -50,6 +50,18 @@ if ! (make -j8 -C tests/test-libraries all && make -C tests/test-libraries/custo
 	FAILURES+=("test-libraries: build failed")
 fi
 
+# Native objects don't depend on the configure options, so a build that was configured with
+# --enable-address-sanitizer after a normal build can still use objects built without it.
+# Check that the native libraries were linked with the Address Sanitizer runtime.
+shopt -s nullglob
+for lib in _build/Microsoft.{macOS,MacCatalyst}.Runtime.*/runtimes/*/native/libxamarin*.dylib tests/test-libraries/.libs/{macos,maccatalyst,osx-*,maccatalyst-*}/*.dylib; do
+	if ! otool -L "$lib" | grep -q "libclang_rt.asan"; then
+		echo "##vso[task.logissue type=error]$lib isn't linked with the Address Sanitizer runtime. Do a clean build."
+		FAILURES+=("$lib: not linked with Address Sanitizer")
+	fi
+done
+shopt -u nullglob
+
 for test in "${TESTS[@]}"; do
 	for platform in "${PLATFORMS[@]}"; do
 		name="$test-$platform"
@@ -115,7 +127,7 @@ fi
 if [[ ${#FAILURES[@]} -gt 0 ]]; then
 	echo "Failures:"
 	printf '    %s\n' "${FAILURES[@]}"
-	# This file is used when filing an issue about the failures.
+	# This file is used when filing a work item about the failures.
 	printf '%s\n' "${FAILURES[@]}" > "$ASAN_REPORT_DIR/failures.txt"
 	exit 1
 fi

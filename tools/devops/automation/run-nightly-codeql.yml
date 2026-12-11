@@ -147,7 +147,8 @@ stages:
 # make the job fail; ordinary test failures are only reported as warnings.
 #
 # Nobody watches this pipeline, so failures are reported by filing (or
-# commenting on) a GitHub issue.
+# commenting on) an Azure DevOps work item. Work items are private, which
+# matters because the reports may describe security problems.
 #
 # This only needs to run weekly, so scheduled builds skip it except on Sundays.
 # Manual builds always run it.
@@ -162,7 +163,7 @@ stages:
   - job: address_sanitizer
     displayName: Address Sanitizer
     timeoutInMinutes: 480
-    # Leave time to publish the reports and file the issue if the job times out.
+    # Leave time to publish the reports and file the work item if the job times out.
     cancelTimeoutInMinutes: 15
     pool:
       name: $(PRBuildPool)
@@ -184,7 +185,7 @@ stages:
         use1ES: false
         xcodeChannel: $(xcodeChannel)
         statusContext: "Weekly Address Sanitizer"
-        # Failures are reported by filing an issue instead (see below).
+        # Failures are reported by filing a work item instead (see below).
         reportBuildResult: false
         configureArguments: --disable-all-platforms --enable-macos --enable-maccatalyst --enable-address-sanitizer
         buildSteps:
@@ -202,15 +203,15 @@ stages:
             path: $(Build.ArtifactStagingDirectory)/asan-reports
             artifact: asan-reports
 
-        - pwsh: >-
-            $(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/file-asan-issue.ps1
-            -Token "$Env:GITHUB_TOKEN"
-            -ReportDirectory "$(Build.ArtifactStagingDirectory)/asan-reports"
-          displayName: File an issue about the failure
-          # A job that times out is canceled, so report that too (but only for scheduled runs:
-          # if someone started the run manually, they're watching it, and may have canceled it).
-          condition: >-
-            and(eq(variables['Build.SourceBranch'], 'refs/heads/main'),
-                or(failed(), and(canceled(), eq(variables['Build.Reason'], 'Schedule'))))
-          env:
-            GITHUB_TOKEN: $(Github.Token)
+    # This runs after the build template's teardown steps, so that failures there are reported too.
+    - pwsh: >-
+        $(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/file-asan-work-item.ps1
+        -ReportDirectory "$(Build.ArtifactStagingDirectory)/asan-reports"
+      displayName: File a work item about the failure
+      # A job that times out is canceled, so report that too (but only for scheduled runs:
+      # if someone started the run manually, they're watching it, and may have canceled it).
+      condition: >-
+        and(eq(variables['Build.SourceBranch'], 'refs/heads/main'),
+            or(failed(), and(canceled(), eq(variables['Build.Reason'], 'Schedule'))))
+      env:
+        ACCESSTOKEN: $(AzDoBuildAccess.Token)

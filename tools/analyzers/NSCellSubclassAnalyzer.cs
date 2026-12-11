@@ -1,10 +1,12 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
+using System.Collections.Concurrent;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Resources;
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
 
@@ -46,33 +48,32 @@ namespace Microsoft.Macios.Analyzers {
 				if (cell is null || nativeHandle is null || model is null || register is null || export is null)
 					return;
 
-				startContext.RegisterSymbolAction (symbolContext => {
-					var type = (INamedTypeSymbol) symbolContext.Symbol;
-					if (type.TypeKind != TypeKind.Class || type.IsAbstract || IsModel (type, model) || IsWrapper (type, register))
+				var analyzedTypes = new ConcurrentDictionary<INamedTypeSymbol, byte> (SymbolEqualityComparer.Default);
+				startContext.RegisterSyntaxNodeAction (nodeContext => {
+					var declaration = (ClassDeclarationSyntax) nodeContext.Node;
+					var type = nodeContext.SemanticModel.GetDeclaredSymbol (declaration, nodeContext.CancellationToken);
+					if (type is null || type.IsAbstract || IsModel (type, model) || IsWrapper (type, register))
 						return;
 
 					var baseType = type.BaseType;
 					while (baseType is not null && !SymbolEqualityComparer.Default.Equals (baseType.OriginalDefinition, cell))
 						baseType = baseType.BaseType;
-					if (baseType is null)
-						return;
-
-					var declaration = type.DeclaringSyntaxReferences.FirstOrDefault ()?.GetSyntax (symbolContext.CancellationToken) as ClassDeclarationSyntax;
-					if (declaration is null)
+					// Roslyn skips generated declarations before invoking this action.
+					if (baseType is null || !analyzedTypes.TryAdd (type, 0))
 						return;
 
 					var location = declaration.Identifier.GetLocation ();
 					if (!type.InstanceConstructors.Any (ctor => ctor.Parameters.Length == 1 &&
 						ctor.Parameters [0].RefKind == RefKind.None &&
 						SymbolEqualityComparer.Default.Equals (ctor.Parameters [0].Type, nativeHandle)))
-						symbolContext.ReportDiagnostic (Diagnostic.Create (constructorRule, location, type.Name));
+						nodeContext.ReportDiagnostic (Diagnostic.Create (constructorRule, location, type.Name));
 
 					for (var current = type; current is not null && !SymbolEqualityComparer.Default.Equals (current, cell) && !IsWrapper (current, register); current = current.BaseType) {
 						if (!IsModel (current, model) && current.GetMembers ().OfType<IMethodSymbol> ().Any (method => IsManagedCopy (method, export)))
 							return;
 					}
-					symbolContext.ReportDiagnostic (Diagnostic.Create (copyRule, location, type.Name));
-				}, SymbolKind.NamedType);
+					nodeContext.ReportDiagnostic (Diagnostic.Create (copyRule, location, type.Name));
+				}, SyntaxKind.ClassDeclaration);
 			});
 		}
 
@@ -95,11 +96,29 @@ namespace Microsoft.Macios.Analyzers {
 				return false;
 
 			for (var current = method; current is not null; current = current.OverriddenMethod) {
-				if (current.GetAttributes ().Any (attribute =>
-					SymbolEqualityComparer.Default.Equals (attribute.AttributeClass, export) &&
-					attribute.ConstructorArguments.Length > 0 &&
-					attribute.ConstructorArguments [0].Value is "copyWithZone:"))
+				if (HasCopyExport (current, export))
 					return true;
+			}
+
+			foreach (var protocol in method.ContainingType.AllInterfaces) {
+				foreach (var member in protocol.GetMembers ().OfType<IMethodSymbol> ()) {
+					if (HasCopyExport (member, export) &&
+						SymbolEqualityComparer.Default.Equals (method.ContainingType.FindImplementationForInterfaceMember (member), method))
+						return true;
+				}
+			}
+			return false;
+		}
+
+		static bool HasCopyExport (IMethodSymbol method, INamedTypeSymbol export)
+		{
+			foreach (var attribute in method.GetAttributes ()) {
+				if (attribute.ConstructorArguments.Length == 0 || attribute.ConstructorArguments [0].Value is not "copyWithZone:")
+					continue;
+				for (var type = attribute.AttributeClass; type is not null; type = type.BaseType) {
+					if (SymbolEqualityComparer.Default.Equals (type, export))
+						return true;
+				}
 			}
 			return false;
 		}

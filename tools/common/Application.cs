@@ -371,12 +371,6 @@ namespace Xamarin.Bundler {
 #endif // !LEGACY_TOOLS
 
 #if !LEGACY_TOOLS
-		public bool IsTodayExtension {
-			get {
-				return ExtensionIdentifier == "com.apple.widget-extension";
-			}
-		}
-
 		public bool IsTVExtension {
 			get {
 				return ExtensionIdentifier == "com.apple.tv-services";
@@ -896,7 +890,7 @@ namespace Xamarin.Bundler {
 		}
 
 		// Keep the existing registrar call strategy for NativeAOT on each architecture.
-		// CoreCLR and the remaining NativeAOT configurations use managed lookup.
+		// Other configurations resolve the symbol at runtime (dlsym, then managed lookup).
 		public bool UseDirectUnmanagedCallersOnlyCalls =>
 			XamarinRuntime == XamarinRuntime.NativeAOT &&
 			(Platform == ApplePlatform.MacCatalyst ? IsArchEnabled (Abi.ARM64) :

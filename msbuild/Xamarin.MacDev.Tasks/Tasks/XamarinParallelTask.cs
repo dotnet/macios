@@ -23,9 +23,9 @@ namespace Xamarin.MacDev.Tasks {
 				if (int.TryParse (MaxDegreeOfParallelism, NumberStyles.Integer, CultureInfo.InvariantCulture, out var max)) {
 					if (max > 0 || max == -1)
 						return max;
-					Log.LogWarning (MSBStrings.W7122 /* The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2). */, MaxDegreeOfParallelism, MaxDegreeOfParallelismPropertyName);
+					Log.LogWarning (7122, null, MSBStrings.W7122 /* The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2). */, MaxDegreeOfParallelism, MaxDegreeOfParallelismPropertyName);
 				} else {
-					Log.LogWarning (MSBStrings.W7121 /* Unable to parse the value '{0}' for the property '{1}'. Falling back to the default value (number of processors / 2). */, MaxDegreeOfParallelism, MaxDegreeOfParallelismPropertyName);
+					Log.LogWarning (7121, null, MSBStrings.W7121 /* Unable to parse the value '{0}' for the property '{1}'. Falling back to the default value (number of processors / 2). */, MaxDegreeOfParallelism, MaxDegreeOfParallelismPropertyName);
 				}
 			}
 			return Math.Max (Environment.ProcessorCount / 2, 1);

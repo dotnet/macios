@@ -1390,7 +1390,7 @@
 	<Target Name="_VerifyValidProperties">
 		<MacDevMessage
 			Warning="true"
-			ResourceName="UseNativeHttpHandlerHasNoEffectOnMacOS"
+			ResourceName="W7263"
 			Condition="'$(_PlatformName)' == 'macOS' And '$(UseNativeHttpHandler)' == 'true'"
 			/>
 		<Error

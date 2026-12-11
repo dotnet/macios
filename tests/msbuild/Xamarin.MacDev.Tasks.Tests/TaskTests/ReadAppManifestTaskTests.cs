@@ -55,6 +55,7 @@ namespace Xamarin.MacDev.Tasks {
 			var path = task.AppManifest!.ItemSpec;
 			File.WriteAllText (path, "<<<<<<< HEAD\n");
 			ExecuteTask (task, expectedErrorCount: 1);
+			Assert.That (Engine.Logger.ErrorEvents [0].Code, Is.EqualTo ("MT0010"), "Code");
 			Assert.That (Engine.Logger.ErrorEvents [0].File, Is.EqualTo (path), "File");
 			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.StartWith ("Error loading '"), "Message");
 		}

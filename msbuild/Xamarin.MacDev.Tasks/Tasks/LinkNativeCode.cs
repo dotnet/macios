@@ -167,7 +167,7 @@ namespace Xamarin.MacDev.Tasks {
 						arguments.Add (Path.GetFileNameWithoutExtension (lib));
 						break;
 					default:
-						Log.LogError ($"Unknown library extension '{libExtension}' to link with for {lib}.");
+						Log.LogError (7249, null, MSBStrings.E7249, libExtension, lib); // Unknown library extension '{0}' to link with for {1}.
 						return false;
 					}
 				}
@@ -229,7 +229,7 @@ namespace Xamarin.MacDev.Tasks {
 #else
 			if (stderr is null || string.IsNullOrEmpty (stderr)) {
 #endif
-				Log.LogError (MSBStrings.E0117, /* {0} exited with code {1} */ linkerExecutable, exitCode);
+				Log.LogError (117, null, MSBStrings.E0117, /* {0} exited with code {1} */ linkerExecutable, exitCode);
 				return;
 			}
 
@@ -246,7 +246,7 @@ namespace Xamarin.MacDev.Tasks {
 				errorOutput = stderr;
 			}
 
-			Log.LogError (MSBStrings.E0118, /* {0} exited with code {1}:\n{2} */ linkerExecutable, exitCode, errorOutput);
+			Log.LogError (118, null, MSBStrings.E0118, /* {0} exited with code {1}:\n{2} */ linkerExecutable, exitCode, errorOutput);
 
 			const string classPrefix = "\"_OBJC_CLASS_$_";
 			const string referenceSuffix = "\", referenced from:";

@@ -353,6 +353,32 @@ and rename the binding method if a different factory method name is desired.
 
 ### <a name='BI1129'/>BI1129: The selector '\*' on '\*' contains invalid characters.
 
+### <a name='BI1130'/>BI1130: The interface '\*' is being ignored because it does not have a [BaseType], [Protocol], [Static], [Partial] or [StrongDictionary] attribute.
+
+An interface in the API definition assembly does not have an attribute that tells
+the binding generator how to process it, so no binding code is generated for it.
+Attributes on base interfaces do not apply to derived interfaces.
+
+Protocol placeholders such as `IFoo`, paired with a `[Protocol] Foo` definition
+in the same namespace and assembly, are recognized and do not produce this warning.
+This also applies to global and nested protocol pairs. Interfaces inherited by
+other interfaces do not produce this warning, even if the derived interface is
+not generated. Interfaces referenced by `[Notification (typeof (...))]` are also
+exempt, even if the notification is not generated.
+
+To fix this warning, add the appropriate binding attribute to the interface. If
+the interface is managed code rather than a binding definition, move it to a
+source file compiled only into the final binding assembly.
+
+An intentional compilation placeholder or a managed interface in
+`ObjcBindingCoreSource` can remain in the API definition assembly. Suppress BI1130
+on that interface explicitly:
+
+```csharp
+[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compiled into the binding as managed code.")]
+public interface IManagedHelper {}
+```
+
 <!-- 2xxx: reserved -->
 <!-- 3xxx: reserved -->
 <!-- 4xxx: reserved -->

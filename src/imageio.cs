@@ -4019,6 +4019,7 @@ namespace ImageIO {
 		NSString IPTCExtension { get; }
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented native type.")]
 	interface CGImageMetadata : INativeObject {
 		[Field ("kCFErrorDomainCGImageMetadata")]
 		NSString ErrorDomain { get; }
@@ -4119,11 +4120,17 @@ namespace ImageIO {
 	}
 
 	// Defined in CGImageProperties.cs in CoreGraphics
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented type.")]
 	interface CGImagePropertiesTiff { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented type.")]
 	interface CGImagePropertiesExif { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented type.")]
 	interface CGImagePropertiesJfif { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented type.")]
 	interface CGImagePropertiesPng { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented type.")]
 	interface CGImagePropertiesGps { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented type.")]
 	interface CGImagePropertiesIptc { }
 
 	/// <summary>Use an instance of this class to configure how an image is added to a <see cref="ImageIO.CGImageDestination" />.</summary>

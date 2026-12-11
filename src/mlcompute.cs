@@ -4,9 +4,6 @@ using System.ComponentModel;
 
 namespace MLCompute {
 
-	// compilation helper for async custom types
-	interface MLCExecutionResult { }
-
 	/// <summary>Enumerates the activation functions of a neural network layer.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]

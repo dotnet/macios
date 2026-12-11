@@ -11,6 +11,7 @@ using CoreGraphics;
 
 namespace CoreText {
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented native type.")]
 	interface CTFontDescriptor : INativeObject { }
 
 	[Partial]

@@ -295,20 +295,7 @@ public partial class Generator : IMemberGatherer {
 
 	bool IsProtocolInterface (Type type, bool checkPrefix, [NotNullWhen (true)] out Type? protocol)
 	{
-		protocol = null;
-		// for subclassing the type (from the binding files) is not yet prefixed by an `I`
-		if (checkPrefix && type.Name [0] != 'I')
-			return false;
-
-		protocol = type;
-		if (AttributeManager.HasAttribute<ProtocolAttribute> (type))
-			return true;
-
-		protocol = type.Assembly.GetType (type.Namespace + "." + type.Name.Substring (1), false);
-		if (protocol is null)
-			return false;
-
-		return AttributeManager.HasAttribute<ProtocolAttribute> (protocol);
+		return TypeManager.IsProtocolInterface (type, checkPrefix, out protocol);
 	}
 
 	public ExperimentalAttribute? GetExperimentalAttribute (ICustomAttributeProvider? cu)
@@ -1530,6 +1517,14 @@ public partial class Generator : IMemberGatherer {
 
 		print (m, "\t}\n}");
 		m.Close ();
+
+		foreach (var type in api.IgnoredInterfaces) {
+			if (AttributeManager.GetIgnoredInterfaceAttributes<System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessageAttribute> (type).Any (attribute => attribute.Category == "bgen" && attribute.CheckId == "BI1130"))
+				continue;
+			if (ReflectionExtensions.IsUnavailable (AttributeManager.GetIgnoredInterfaceAttributes<AvailabilityBaseAttribute> (type), CurrentPlatform))
+				continue;
+			ErrorHelper.Warning (BindingTouch, 1130, type.FullName);
+		}
 
 		// Generate strong argument types
 		GenerateStrongDictionaryTypes ();

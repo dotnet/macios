@@ -149,12 +149,19 @@ namespace SensorKit {
 	}
 
 	// helpers for code generation
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitDuration : NSUnit { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitIlluminance : NSUnit { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitLength : NSUnit { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitElectricPotentialDifference : NSUnit { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitFrequency : NSUnit { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitAcceleration : NSUnit { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitTemperature : NSUnit { }
 
 	/// <summary>Enumerates the placements of the ambient light sensor on the device.</summary>

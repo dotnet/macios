@@ -32,7 +32,6 @@ namespace GameKit {
 
 	// untyped enum -> GKPublicConstants.h
 	/// <summary>Errors returned by the GKVoiceChatService.</summary>
-	/// <remarks>To be added.</remarks>
 	[NoMac]
 	[Deprecated (PlatformName.iOS, 7, 0)]
 	[Deprecated (PlatformName.TvOS, 9, 0)]

@@ -69,7 +69,7 @@ namespace Xamarin.MacDev.Tasks {
 			var bundlePaths = CodesignBundle
 				.Select (v => PathUtils.ResolveSymbolicLinks (Path.GetFullPath (Path.Combine (appBundlePath, "..", v.ItemSpec))))
 				.ToArray ();
-			var codesignItems = ExpandCodesignItems (appBundlePath, appBundleStampPath);
+			var codesignItems = ExpandCodesignItems (appBundlePath, appBundleStampPath, out var customLibraries);
 			if (Log.HasLoggedErrors)
 				return false;
 			var explicitPaths = new HashSet<string> (codesignItems.Select (v => PathUtils.ResolveSymbolicLinks (Path.GetFullPath (v.ItemSpec))), StringComparer.Ordinal);
@@ -124,7 +124,6 @@ namespace Xamarin.MacDev.Tasks {
 				var canonicalBundlePath = PathUtils.ResolveSymbolicLinks (Path.GetFullPath (bundlePath));
 				var nestedBundlePaths = bundlePaths.Where (v => v.StartsWith (PathUtils.EnsureTrailingSlash (canonicalBundlePath), StringComparison.OrdinalIgnoreCase)).ToArray ();
 				var filesToSign = FindFilesToSign (bundlePath);
-				ValidateHardenedRuntime (bundle, bundlePath, filesToSign);
 				foreach (var lib in filesToSign) {
 					// Explicit nested bundles provide their own signing metadata, including for their libraries.
 					if (nestedBundlePaths.Any (v => string.Equals (v, lib, StringComparison.OrdinalIgnoreCase) || lib.StartsWith (PathUtils.EnsureTrailingSlash (v), StringComparison.OrdinalIgnoreCase)))
@@ -198,11 +197,9 @@ namespace Xamarin.MacDev.Tasks {
 			}
 
 			foreach (var item in output) {
-				if (!item.ItemSpec.EndsWith (".xpc", StringComparison.OrdinalIgnoreCase))
-					continue;
 				var path = PathUtils.ResolveSymbolicLinks (Path.GetFullPath (item.ItemSpec));
-				if (!bundlePaths.Contains (path, StringComparer.OrdinalIgnoreCase))
-					ValidateHardenedRuntime (item, path, FindFilesToSign (path));
+				if (bundlePaths.Contains (path, StringComparer.OrdinalIgnoreCase) || path.EndsWith (".xpc", StringComparison.OrdinalIgnoreCase))
+					ValidateHardenedRuntime (item, path, customLibraries);
 			}
 
 			OutputCodesignItems = output.ToArray ();
@@ -210,7 +207,7 @@ namespace Xamarin.MacDev.Tasks {
 			return !Log.HasLoggedErrors;
 		}
 
-		void ValidateHardenedRuntime (ITaskItem bundle, string bundlePath, IEnumerable<string> filesToSign)
+		void ValidateHardenedRuntime (ITaskItem bundle, string bundlePath, IEnumerable<string> customLibraries)
 		{
 			if (Platform != ApplePlatform.MacOSX && Platform != ApplePlatform.MacCatalyst)
 				return;
@@ -218,9 +215,10 @@ namespace Xamarin.MacDev.Tasks {
 				return;
 
 			bundlePath = PathUtils.ResolveSymbolicLinks (Path.GetFullPath (bundlePath));
-			var library = filesToSign.FirstOrDefault (v =>
-				(v.EndsWith (".dylib", StringComparison.OrdinalIgnoreCase) || v.EndsWith (".framework", StringComparison.OrdinalIgnoreCase)) &&
-				IsInBundle (v, bundlePath));
+			var library = FindFilesToSign (bundlePath)
+				.Where (v => v.EndsWith (".dylib", StringComparison.OrdinalIgnoreCase) || v.EndsWith (".framework", StringComparison.OrdinalIgnoreCase))
+				.Concat (customLibraries)
+				.FirstOrDefault (v => IsInBundle (v, bundlePath));
 			if (library is null)
 				return;
 
@@ -254,9 +252,10 @@ namespace Xamarin.MacDev.Tasks {
 			return false;
 		}
 
-		List<ITaskItem> ExpandCodesignItems (string appBundlePath, string appBundleStampPath)
+		List<ITaskItem> ExpandCodesignItems (string appBundlePath, string appBundleStampPath, out List<string> customLibraries)
 		{
 			var output = new List<ITaskItem> ();
+			customLibraries = new List<string> ();
 			var explicitPaths = new HashSet<string> (StringComparer.Ordinal);
 			foreach (var item in CodesignItems.OrderBy (v => string.IsNullOrEmpty (v.GetMetadata ("FilePattern")) ? 0 : 1)) {
 				var owner = item.GetMetadata ("CodesignItemAppBundle");
@@ -323,6 +322,8 @@ namespace Xamarin.MacDev.Tasks {
 						parent = Path.GetDirectoryName (versions) ?? "";
 					if (Path.GetExtension (parent) == ".framework" && Path.GetFileName (canonicalPath) == Path.GetFileNameWithoutExtension (parent))
 						canonicalPath = parent;
+					if (slices.Any (v => v.IsDynamicLibrary || v.IsBundle))
+						customLibraries.Add (canonicalPath);
 					// Explicit files take precedence over directory discovery, even through symlinks.
 					if (!string.IsNullOrEmpty (pattern) && explicitPaths.Contains (canonicalPath))
 						continue;

@@ -67,6 +67,35 @@ namespace Xamarin.MacDev.Tasks {
 		}
 
 		[Test]
+		public void HardenedRuntimeSkippedBundle (
+			[Values (ApplePlatform.MacOSX, ApplePlatform.MacCatalyst)] ApplePlatform platform,
+			[Values (".app", ".xpc")] string extension,
+			[Values] bool skipBundle)
+		{
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var bundlePath = Path.Combine (tmpdir, "Bundle.app");
+			var nestedPath = Path.Combine (bundlePath, "Contents", "Helpers", "Nested" + extension);
+			var libraryPath = Path.Combine (nestedPath, "Contents", "libTest.dylib");
+			Directory.CreateDirectory (Path.GetDirectoryName (libraryPath) ?? throw new InvalidOperationException ());
+			File.WriteAllText (libraryPath, "");
+			var bundle = new TaskItem (bundlePath);
+			bundle.SetMetadata ("CodesignSigningKey", "-");
+			bundle.SetMetadata ("CodesignUseHardenedRuntime", "true");
+			var nested = new TaskItem (nestedPath);
+			bundle.CopyMetadataTo (nested);
+
+			var task = CreateTask<ComputeCodesignItems> ();
+			task.AppBundleDir = bundlePath;
+			task.CodesignBundle = new [] { bundle, nested };
+			task.CodesignStampPath = Path.Combine (tmpdir, "codesign");
+			task.TargetFrameworkMoniker = TargetFramework.GetTargetFramework (platform).ToString ();
+			task.SkipCodesignItems = new [] { new TaskItem (skipBundle ? nestedPath : libraryPath) };
+			ExecuteTask (task, skipBundle ? 0 : 1);
+			Assert.That (task.OutputCodesignItems.Any (v => v.ItemSpec == nestedPath), Is.EqualTo (!skipBundle), "Nested bundle signing");
+			Assert.That (task.OutputCodesignItems.Any (v => v.ItemSpec == libraryPath), Is.False, "Library is not re-signed");
+		}
+
+		[Test]
 		public void HardenedRuntimeEntitlementsPath (
 			[Values (ApplePlatform.MacOSX, ApplePlatform.MacCatalyst)] ApplePlatform platform,
 			[Values] bool sourceProject,

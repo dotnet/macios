@@ -4736,6 +4736,18 @@ namespace Xamarin.Tests {
 			properties ["RequireLinkWithAttributeForObjectiveCClassSearch"] = "true";
 			properties ["NoSymbolStrip"] = "true";
 			properties ["AdditionalDefineConstants"] = defines;
+			// Reuse existing fully trimmed CoreCLR and NativeAOT builds for constructor coverage.
+			var testNativeOnlyConstructor = defines == "USE_SWIFT_WIDGETKIT" && (platform == ApplePlatform.MacOSX || publishAot);
+			if (testNativeOnlyConstructor) {
+				properties ["AdditionalDefineConstants"] += ";NATIVE_ONLY_CONSTRUCTOR";
+				properties ["ExcludeNUnitLiteReference"] = "true";
+				properties ["ExcludeTouchUnitReference"] = "true";
+				properties ["HotReloadCompatibleBuild"] = "false";
+				properties ["MonoBundlingExtraArgs"] = "--skip-marking-nsobjects-in-user-assemblies";
+				properties ["Registrar"] = "trimmable-static";
+				if (publishAot)
+					properties ["IlcGenerateDgmlFile"] = "true";
+			}
 			if (publishAot) {
 				properties ["PublishAot"] = "true";
 				properties ["_IsPublishing"] = "true";
@@ -4744,6 +4756,37 @@ namespace Xamarin.Tests {
 
 			if (Configuration.IsBuildingRemotely)
 				return;
+
+			if (testNativeOnlyConstructor) {
+				if (publishAot) {
+					var dependencyGraph = Directory.GetFiles (GetObjDir (projectPath, platform, runtimeIdentifiers),
+						"ApiTestApp.codegen.dgml.xml", SearchOption.AllDirectories).Single ();
+					var nativeConstructors = new List<string> ();
+					var unusedDependencies = new List<string> ();
+					using var reader = XmlReader.Create (dependencyGraph);
+					while (reader.ReadToFollowing ("Node", "http://schemas.microsoft.com/vs/2009/dgml")) {
+						var label = reader.GetAttribute ("Label");
+						if (label is null)
+							continue;
+						if (label == "ApiTestApp_MySimpleApp_NativeOnly___ctor")
+							nativeConstructors.Add (label);
+						if (label.Contains ("UnusedConstructorDependency", StringComparison.Ordinal))
+							unusedDependencies.Add (label);
+					}
+					Assert.That (nativeConstructors, Is.Not.Empty, "Native constructor in compiler dependency graph");
+					Assert.That (unusedDependencies, Is.Empty, "Unused constructor dependencies in compiler dependency graph");
+				} else {
+					var assemblyPath = Path.Combine (appPath, GetRelativeAssemblyDirectory (platform), "ApiTestApp.dll");
+					using var module = ModuleDefinition.ReadModule (assemblyPath);
+					var type = module.GetType ("MySimpleApp.NativeOnly");
+					Assert.That (type.Methods.Where (v => v.IsConstructor && !v.IsStatic).Select (v => v.FullName),
+						Is.EquivalentTo (new [] {
+							"System.Void MySimpleApp.NativeOnly::.ctor(System.Int32)",
+							"System.Void MySimpleApp.NativeOnly::.ctor(System.IntPtr,ObjCRuntime.IManagedRegistrar)",
+						}), "Preserved constructors");
+					Assert.That (module.GetType ("MySimpleApp.UnusedConstructorDependency"), Is.Null, "Unused constructor dependencies");
+				}
+			}
 
 			var executable = GetNativeExecutable (platform, appPath);
 			var symbols = Configuration.GetNativeSymbols (executable);

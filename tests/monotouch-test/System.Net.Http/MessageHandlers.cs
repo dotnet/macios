@@ -831,11 +831,17 @@ namespace MonoTests.System.Net.Http {
 					await client.GetAsync ($"https://localhost:{port}/");
 				}, out var ex);
 				Assert.That (done, Is.True, "Request to localhost timed out.");
-				Assert.That (ex, Is.Not.Null, "Exception was expected.");
-				Assert.That (ex, Is.InstanceOf (typeof (HttpRequestException)), "Exception");
-				Assert.That (ex!.InnerException, Is.InstanceOf (typeof (WebException)), "InnerException Type");
-				Assert.That (((WebException) ex.InnerException!).Status, Is.EqualTo (WebExceptionStatus.SecureChannelFailure), "InnerException Status");
-				Assert.That (ex.InnerException.InnerException, Is.InstanceOf (typeof (AuthenticationException)), "InnerException.InnerException Type");
+				var requestException = ex as HttpRequestException;
+				Assert.That (requestException, Is.Not.Null, "Exception was expected.");
+				if (requestException is null)
+					return;
+				Assert.That (requestException.HttpRequestError, Is.EqualTo (HttpRequestError.SecureConnectionError), "HttpRequestError");
+				var webException = requestException.InnerException as WebException;
+				Assert.That (webException, Is.Not.Null, "InnerException Type");
+				if (webException is null)
+					return;
+				Assert.That (webException.Status, Is.EqualTo (WebExceptionStatus.SecureChannelFailure), "InnerException Status");
+				Assert.That (webException.InnerException, Is.InstanceOf (typeof (AuthenticationException)), "InnerException.InnerException Type");
 			} finally {
 				listener?.Cancel ();
 				listener?.Dispose ();

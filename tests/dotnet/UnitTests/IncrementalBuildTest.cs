@@ -413,11 +413,12 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "None", "Debug", false)]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "SdkOnly", "Debug", false)]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "None", "Debug", false)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "None", "Debug", false, false)]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "Full", "Release", false)]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "Full", "Release", true)]
-		public void PackageVersionDowngradeAndUpgrade (ApplePlatform platform, string runtimeIdentifiers, string linkMode, string configuration, bool publishAot)
+		public void PackageVersionDowngradeAndUpgrade (ApplePlatform platform, string runtimeIdentifiers, string linkMode, string configuration, bool publishAot, bool publishReadyToRun = true)
 		{
-			PackageVersionDowngradeAndUpgradeImpl (platform, runtimeIdentifiers, linkMode, configuration, publishAot);
+			PackageVersionDowngradeAndUpgradeImpl (platform, runtimeIdentifiers, linkMode, configuration, publishAot, publishReadyToRun: publishReadyToRun);
 		}
 
 		[Test]
@@ -429,7 +430,7 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 			PackageVersionDowngradeAndUpgradeImpl (platform, runtimeIdentifiers, linkMode, configuration, publishAot, isRemoteWindows: true);
 		}
 
-		void PackageVersionDowngradeAndUpgradeImpl (ApplePlatform platform, string runtimeIdentifiers, string linkMode, string configuration, bool publishAot, bool isRemoteWindows = false)
+		void PackageVersionDowngradeAndUpgradeImpl (ApplePlatform platform, string runtimeIdentifiers, string linkMode, string configuration, bool publishAot, bool isRemoteWindows = false, bool publishReadyToRun = true)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
@@ -482,6 +483,8 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 			properties ["SuppressAotAnalysisWarnings"] = "true";
 			if (isRemoteWindows)
 				properties ["CopyAppBundle"] = "true";
+			if (!publishReadyToRun)
+				properties ["PublishReadyToRun"] = "false";
 			if (publishAot) {
 				properties ["PublishAot"] = "true";
 				properties ["CreatePackage"] = "false";
@@ -493,7 +496,9 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 				? DotNet.AssertPublish (projectPath, properties)
 				: DotNet.AssertBuild (projectPath, properties);
 
+			var expectCompilerTarget = publishAot || publishReadyToRun;
 			var compilerTarget = publishAot ? "IlcCompile" : "_CreateR2RImages";
+			var checkCodesignStamp = !isRemoteWindows && !publishReadyToRun;
 			var bundledAssemblyPath = Path.Combine (appPath, GetRelativeAssemblyDirectory (platform), "Newtonsoft.Json.dll");
 			var appExecutable = GetNativeExecutable (platform, appPath);
 			var codesignStampPath = Path.Combine (GetObjDir (projectPath, platform, runtimeIdentifiers, configuration), "codesign", Path.GetFileName (appPath), ".stampfile");
@@ -503,10 +508,13 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 			properties ["NewtonsoftVersion"] = "13.0.4";
 			var rv = BuildOrPublish ();
 			var allTargets = BinLog.GetAllTargets (rv.BinLogPath);
-			AssertTargetExecuted (allTargets, compilerTarget, "Initial 13.0.4 compilation");
+			if (expectCompilerTarget)
+				AssertTargetExecuted (allTargets, compilerTarget, "Initial 13.0.4 compilation");
+			else
+				AssertTargetNotExecuted (allTargets, compilerTarget, "Initial 13.0.4 compilation");
 			if (!publishAot)
 				Assert.That (GetAssemblyFileVersion (bundledAssemblyPath), Does.StartWith ("13.0.4"), "Initial 13.0.4 bundle version");
-			if (!isRemoteWindows) {
+			if (checkCodesignStamp) {
 				Assert.That (codesignStampPath, Does.Exist, "Initial 13.0.4 codesign stamp");
 				codesignStampTime = File.GetLastWriteTimeUtc (codesignStampPath);
 			}
@@ -519,10 +527,13 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 			properties ["NewtonsoftVersion"] = "13.0.1";
 			rv = BuildOrPublish ();
 			allTargets = BinLog.GetAllTargets (rv.BinLogPath);
-			AssertTargetExecuted (allTargets, compilerTarget, "Downgraded 13.0.1 compilation");
+			if (expectCompilerTarget)
+				AssertTargetExecuted (allTargets, compilerTarget, "Downgraded 13.0.1 compilation");
+			else
+				AssertTargetNotExecuted (allTargets, compilerTarget, "Downgraded 13.0.1 compilation");
 			if (!publishAot)
 				Assert.That (GetAssemblyFileVersion (bundledAssemblyPath), Does.StartWith ("13.0.1"), "Downgraded 13.0.1 bundle version");
-			if (!isRemoteWindows) {
+			if (checkCodesignStamp) {
 				var downgradedStampTime = File.GetLastWriteTimeUtc (codesignStampPath);
 				Assert.That (downgradedStampTime, Is.GreaterThan (codesignStampTime), "Downgraded 13.0.1 re-signed bundle");
 				codesignStampTime = downgradedStampTime;
@@ -536,10 +547,13 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 			properties ["NewtonsoftVersion"] = "13.0.4";
 			rv = BuildOrPublish ();
 			allTargets = BinLog.GetAllTargets (rv.BinLogPath);
-			AssertTargetExecuted (allTargets, compilerTarget, "Upgraded 13.0.4 compilation");
+			if (expectCompilerTarget)
+				AssertTargetExecuted (allTargets, compilerTarget, "Upgraded 13.0.4 compilation");
+			else
+				AssertTargetNotExecuted (allTargets, compilerTarget, "Upgraded 13.0.4 compilation");
 			if (!publishAot)
 				Assert.That (GetAssemblyFileVersion (bundledAssemblyPath), Does.StartWith ("13.0.4"), "Upgraded 13.0.4 bundle version");
-			if (!isRemoteWindows) {
+			if (checkCodesignStamp) {
 				var upgradedStampTime = File.GetLastWriteTimeUtc (codesignStampPath);
 				Assert.That (upgradedStampTime, Is.GreaterThan (codesignStampTime), "Upgraded 13.0.4 re-signed bundle");
 				codesignStampTime = upgradedStampTime;
@@ -553,11 +567,11 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 			rv = BuildOrPublish ();
 			allTargets = BinLog.GetAllTargets (rv.BinLogPath);
 			AssertTargetNotExecuted (allTargets, compilerTarget, "Unchanged 13.0.4 compilation");
-			if (!isRemoteWindows)
+			if (checkCodesignStamp)
 				Assert.That (File.GetLastWriteTimeUtc (codesignStampPath), Is.EqualTo (codesignStampTime), "Unchanged 13.0.4 build skips codesigning");
 
 			// 5. Replace app.config with an older-timestamp file and verify IfDifferent invalidates the codesign stamp even when no other target runs
-			if (!isRemoteWindows && !publishAot && platform == ApplePlatform.MacCatalyst && linkMode == "None") {
+			if (checkCodesignStamp && !publishAot && platform == ApplePlatform.MacCatalyst && linkMode == "None") {
 				File.WriteAllText (appConfigFile, "<configuration/>");
 				File.SetLastWriteTimeUtc (appConfigFile, new DateTime (2021, 3, 17, 0, 0, 0, DateTimeKind.Utc));
 				rv = BuildOrPublish ();

@@ -10098,7 +10098,7 @@ namespace UIKit {
 		/// <remarks>To be added.</remarks>
 		[Abstract]
 		[Export ("selectionRectsForRange:")]
-		UITextSelectionRect [] GetSelectionRects (UITextRange range);
+		UITextSelectionRect [] GetSelectionRects ([NullAllowed] UITextRange range);
 
 		/// <param name="inRange">To be added.</param>
 		/// <param name="replacementText">To be added.</param>

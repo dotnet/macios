@@ -2,13 +2,63 @@
 // Licensed under the MIT License.
 
 using System.IO;
-using System.Linq;
 
 #nullable enable
 
 namespace Xamarin.Tests {
 	[TestFixture]
 	public class RuntimeConfigurationTest : TestBaseClass {
+		[TestCase ("Debug")]
+		[TestCase ("Release")]
+		public void UniversalCoreClrNonAsciiBundlePath (string configuration)
+		{
+			const ApplePlatform platform = ApplePlatform.MacCatalyst;
+			const string runtimeIdentifiers = "maccatalyst-x64;maccatalyst-arm64";
+			Configuration.IgnoreIfNotOnMacOS ();
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+			if (!CanExecute (platform, runtimeIdentifiers))
+				Assert.Ignore ("This test requires running a Mac Catalyst app.");
+
+			var projectPath = GenerateProject (platform, $"{nameof (UniversalCoreClrNonAsciiBundlePath)}{configuration}", runtimeIdentifiers, out _);
+			var projectDirectory = Path.GetDirectoryName (projectPath) ?? throw new InvalidOperationException ($"No directory found for '{projectPath}'.");
+			File.WriteAllText (Path.Combine (projectDirectory, "Program.cs"), """
+				// Copyright (c) Microsoft Corporation.
+				// Licensed under the MIT License.
+
+				using System;
+				using System.Runtime.InteropServices;
+
+				static class NativeMethods {
+					[DllImport ("__Internal", EntryPoint = "xamarin_printf_string", CallingConvention = CallingConvention.Cdecl)]
+					internal static extern void Print ([MarshalAs (UnmanagedType.LPUTF8Str)] string message);
+				}
+
+				class Program {
+					static void Main ()
+					{
+						NativeMethods.Print ("caf\u00E9-logging");
+						Console.WriteLine (Environment.GetEnvironmentVariable ("MAGIC_WORD"));
+					}
+				}
+				""");
+
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["Configuration"] = configuration;
+			// The console entry point doesn't use UIKit, but the native runtime needs it.
+			properties ["MtouchLink"] = "None";
+			properties ["UseMonoRuntime"] = "false";
+			DotNet.AssertBuild (projectPath, properties);
+
+			var appPath = GetAppPath (projectPath, platform, runtimeIdentifiers, configuration);
+			var appDirectory = Path.GetDirectoryName (appPath) ?? throw new InvalidOperationException ($"No directory found for '{appPath}'.");
+			var nonAsciiDirectory = Directory.CreateDirectory (Path.Combine (appDirectory, "\u00D6rdner"));
+			var movedAppPath = Path.Combine (nonAsciiDirectory.FullName, Path.GetFileName (appPath));
+			Directory.Move (appPath, movedAppPath);
+			var output = ExecuteWithMagicWordAndAssert (GetNativeExecutable (platform, movedAppPath));
+			Assert.That (output, Does.Contain ("caf\u00E9-logging"), "UTF-8 printf logging");
+		}
+
 		[TestCase (ApplePlatform.iOS, "ios-arm64", true)]
 		[TestCase (ApplePlatform.iOS, "ios-arm64", false)]
 		[TestCase (ApplePlatform.TVOS, "tvossimulator-arm64", true)]

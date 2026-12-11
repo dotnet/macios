@@ -863,7 +863,8 @@ xamarin_process_fatal_exception_gchandle (GCHandle gchandle, const char *message
 	if (gchandle == INVALID_GCHANDLE)
 		return;
 
-	NSString *fatal_message = [NSString stringWithFormat:@"%s\n%@", message, xamarin_print_all_exceptions (gchandle)];
+	NSString *message_string = message == NULL ? @"(null)" : [NSString stringWithUTF8String: message];
+	NSString *fatal_message = [NSString stringWithFormat:@"%@\n%@", message_string, xamarin_print_all_exceptions (gchandle)];
 	NSLog (@PRODUCT ": %@", fatal_message);
 	xamarin_assertion_message ("%s", [fatal_message UTF8String]);
 }
@@ -887,20 +888,20 @@ extern "C" {
 static void
 exception_handler (NSException *exc)
 {
-	LOG (PRODUCT ": Received unhandled ObjectiveC exception: %@ %@", [exc name], [exc reason]);
+	LOG_OBJC (PRODUCT ": Received unhandled ObjectiveC exception: %@ %@", [exc name], [exc reason]);
 
 	XamarinGCHandle* exc_handle = [[exc userInfo] objectForKey: @"XamarinManagedExceptionHandle"];
 	if (exc_handle != NULL) {
 		GCHandle exception_gchandle = [exc_handle getHandle];
 		if (exception_gchandle != INVALID_GCHANDLE) {
 			xamarin_bridge_raise_unhandled_exception_event (exception_gchandle);
-			PRINT ("Received unhandled Objective-C exception that was marshalled from a managed exception: %@", exc);
+			PRINT_OBJC ("Received unhandled Objective-C exception that was marshalled from a managed exception: %@", exc);
 			abort ();
 		}
 	}
 
 	if (xamarin_handling_unhandled_exceptions == 1) {
-		PRINT ("Detected recursion when handling uncaught Objective-C exception: %@", exc);
+		PRINT_OBJC ("Detected recursion when handling uncaught Objective-C exception: %@", exc);
 		abort ();
 	}
 
@@ -1938,7 +1939,7 @@ xamarin_process_nsexception_using_mode (NSException *ns_exception, bool throwMan
 
 	if (exception_gchandle != INVALID_GCHANDLE) {
 		PRINT (PRODUCT ": Got an exception while executing the MarshalObjectiveCException event (this exception will be ignored):");
-		PRINT ("%@", xamarin_print_all_exceptions (exception_gchandle));
+		PRINT_OBJC ("%@", xamarin_print_all_exceptions (exception_gchandle));
 		xamarin_gchandle_free (exception_gchandle);
 		exception_gchandle = INVALID_GCHANDLE;
 	}
@@ -1984,7 +1985,7 @@ xamarin_process_nsexception_using_mode (NSException *ns_exception, bool throwMan
 			handle = xamarin_create_ns_exception (ns_exception, &exception_gchandle);
 			if (exception_gchandle != INVALID_GCHANDLE) {
 				PRINT (PRODUCT ": Got an exception while creating a managed NSException wrapper (will throw this exception instead):");
-				PRINT ("%@", xamarin_print_all_exceptions (exception_gchandle));
+				PRINT_OBJC ("%@", xamarin_print_all_exceptions (exception_gchandle));
 				handle = exception_gchandle;
 				exception_gchandle = INVALID_GCHANDLE;
 			}
@@ -2024,7 +2025,7 @@ xamarin_process_managed_exception (MonoObject *exception)
 
 	if (exception_gchandle != INVALID_GCHANDLE) {
 		PRINT (PRODUCT ": Got an exception while executing the MarshalManagedException event (this exception will be ignored):");
-		PRINT ("%@", xamarin_print_all_exceptions (exception_gchandle));
+		PRINT_OBJC ("%@", xamarin_print_all_exceptions (exception_gchandle));
 		xamarin_gchandle_free (exception_gchandle);
 		exception_gchandle = INVALID_GCHANDLE;
 		mode = MarshalManagedExceptionModeDefault;
@@ -2043,7 +2044,7 @@ xamarin_process_managed_exception (MonoObject *exception)
 		
 		if (exception_gchandle != INVALID_GCHANDLE) {
 			PRINT (PRODUCT ": Got an exception while unwrapping a managed NSException wrapper (this exception will be ignored):");
-			PRINT ("%@", xamarin_print_all_exceptions (exception_gchandle));
+			PRINT_OBJC ("%@", xamarin_print_all_exceptions (exception_gchandle));
 			xamarin_gchandle_free (exception_gchandle);
 			exception_gchandle = INVALID_GCHANDLE;
 			ns_exc = NULL;
@@ -2061,7 +2062,7 @@ xamarin_process_managed_exception (MonoObject *exception)
 			fullname = xamarin_get_object_type_fullname (handle, &exception_gchandle);
 			if (exception_gchandle != INVALID_GCHANDLE) {
 				PRINT (PRODUCT ": Got an exception when trying to get the typename for an exception (this exception will be ignored):");
-				PRINT ("%@", xamarin_print_all_exceptions (exception_gchandle));
+				PRINT_OBJC ("%@", xamarin_print_all_exceptions (exception_gchandle));
 				xamarin_gchandle_free (exception_gchandle);
 				exception_gchandle = INVALID_GCHANDLE;
 				name = @"Unknown type";
@@ -2073,7 +2074,7 @@ xamarin_process_managed_exception (MonoObject *exception)
 			reason = xamarin_print_all_exceptions (handle);
 			if (exception_gchandle != INVALID_GCHANDLE) {
 				PRINT (PRODUCT ": Got an exception when trying to get the message for an exception (this exception will be ignored):");
-				PRINT ("%@", xamarin_print_all_exceptions (exception_gchandle));
+				PRINT_OBJC ("%@", xamarin_print_all_exceptions (exception_gchandle));
 				xamarin_gchandle_free (exception_gchandle);
 				exception_gchandle = INVALID_GCHANDLE;
 				reason = @"Unknown message";
@@ -2125,6 +2126,12 @@ xamarin_create_product_exception_with_inner_exception (int code, GCHandle inner_
 	return handle;
 }
 
+static NSString *
+xamarin_get_rid_specific_bundle_directory (NSString *bundle_directory)
+{
+	return [bundle_directory stringByAppendingPathComponent: @".xamarin/" RUNTIMEIDENTIFIER];
+}
+
 // List all the assemblies that we can find in the app bundle in:
 // - The bundle directory
 // - The runtimeidentifier-specific subdirectory
@@ -2132,13 +2139,11 @@ xamarin_create_product_exception_with_inner_exception (int code, GCHandle inner_
 char *
 xamarin_compute_trusted_platform_assemblies_at_runtime ()
 {
-	const char *bundle_path = xamarin_get_bundle_path ();
+	NSString *bundle_directory = [NSString stringWithUTF8String: xamarin_get_bundle_path ()];
 
 	NSMutableArray<NSString *> *files = [NSMutableArray array];
 	NSMutableArray<NSString *> *exes = [NSMutableArray array];
-	NSMutableArray<NSString *> *directories = [NSMutableArray array];
-	[directories addObject: [NSString stringWithUTF8String: bundle_path]];
-	[directories addObject: [NSString stringWithFormat: @"%s/.xamarin/%s", bundle_path, RUNTIMEIDENTIFIER]];
+	NSArray<NSString *> *directories = @[bundle_directory, xamarin_get_rid_specific_bundle_directory (bundle_directory)];
 
 	NSFileManager *manager = [NSFileManager defaultManager];
 	for (NSString *dir in directories) {
@@ -2184,17 +2189,19 @@ xamarin_compute_trusted_platform_assemblies ()
 	if (xamarin_trusted_platform_assembly_names == NULL || xamarin_trusted_platform_assembly_names [0] == NULL)
 		return xamarin_compute_trusted_platform_assemblies_at_runtime ();
 
-	const char *bundle_path = xamarin_get_bundle_path ();
+	NSString *bundle_directory = [NSString stringWithUTF8String: xamarin_get_bundle_path ()];
 	NSMutableArray<NSString *> *files = [NSMutableArray array];
 #if defined (SUPPORTS_UNIVERSAL_BUILDS)
 	NSFileManager *manager = xamarin_is_multi_rid_build ? [NSFileManager defaultManager] : nil;
+	NSString *rid_directory = xamarin_is_multi_rid_build ? xamarin_get_rid_specific_bundle_directory (bundle_directory) : nil;
 #endif
 
 	for (const char * const *assembly = xamarin_trusted_platform_assembly_names; *assembly != NULL; assembly++) {
-		NSString *path = [NSString stringWithFormat: @"%s/%s", bundle_path, *assembly];
+		NSString *name = [NSString stringWithUTF8String: *assembly];
+		NSString *path = [bundle_directory stringByAppendingPathComponent: name];
 #if defined (SUPPORTS_UNIVERSAL_BUILDS)
 		if (xamarin_is_multi_rid_build && ![manager fileExistsAtPath: path])
-			path = [NSString stringWithFormat: @"%s/.xamarin/%s/%s", bundle_path, RUNTIMEIDENTIFIER, *assembly];
+			path = [rid_directory stringByAppendingPathComponent: name];
 #endif
 		[files addObject: path];
 	}
@@ -2206,26 +2213,27 @@ xamarin_compute_trusted_platform_assemblies ()
 // Find the directory that contains System.Private.CoreLib.dll, looking in:
 // - The bundle directory
 // - The runtimeidentifier-specific subdirectory
-// Returns an empty string if the file can't be found in any of those directories
-// (an empty value is treated by the runtime as if the property wasn't set).
-// Caller must free the return value using xamarin_free.
-char *
-xamarin_compute_system_corelib_directory ()
+static NSString *
+xamarin_find_system_corelib_directory ()
 {
-	const char *bundle_path = xamarin_get_bundle_path ();
-
-	NSMutableArray<NSString *> *directories = [NSMutableArray array];
-	[directories addObject: [NSString stringWithUTF8String: bundle_path]];
-	[directories addObject: [NSString stringWithFormat: @"%s/.xamarin/%s", bundle_path, RUNTIMEIDENTIFIER]];
+	NSString *bundle_directory = [NSString stringWithUTF8String: xamarin_get_bundle_path ()];
+	NSArray<NSString *> *directories = @[bundle_directory, xamarin_get_rid_specific_bundle_directory (bundle_directory)];
 
 	NSFileManager *manager = [NSFileManager defaultManager];
 	for (NSString *dir in directories) {
 		NSString *corelib = [dir stringByAppendingPathComponent: @"System.Private.CoreLib.dll"];
 		if ([manager fileExistsAtPath: corelib])
-			return xamarin_strdup_printf ("%s", [dir UTF8String]);
+			return dir;
 	}
 
-	return xamarin_strdup_printf ("%s", "");
+	return nil;
+}
+
+char *
+xamarin_compute_system_corelib_directory ()
+{
+	// CoreCLR treats an empty value as if the property wasn't set.
+	return xamarin_strdup_printf ("%s", [xamarin_find_system_corelib_directory () UTF8String] ?: "");
 }
 
 char *
@@ -2341,19 +2349,9 @@ static const char *xamarin_compute_corelib_directory (void)
 	if (cached)
 		return cached;
 
-	const char *bundle_path = xamarin_get_bundle_path ();
-	NSFileManager *manager = [NSFileManager defaultManager];
-	NSString *candidates [] = {
-		[NSString stringWithUTF8String: bundle_path],
-		[NSString stringWithFormat: @"%s/.xamarin/%s", bundle_path, RUNTIMEIDENTIFIER],
-	};
-	for (size_t i = 0; i < sizeof (candidates) / sizeof (candidates [0]); i++) {
-		NSString *probe = [candidates [i] stringByAppendingPathComponent: @"System.Private.CoreLib.dll"];
-		if ([manager fileExistsAtPath: probe]) {
-			cached = strdup ([candidates [i] UTF8String]);
-			break;
-		}
-	}
+	const char *dir = [xamarin_find_system_corelib_directory () UTF8String];
+	if (dir != NULL)
+		cached = strdup (dir);
 
 	return cached;
 }
@@ -2589,10 +2587,69 @@ xamarin_printf (const char *format, ...)
 }
 
 void
+xamarin_printf_string (const char *message)
+{
+	xamarin_c_printf ("%s", message == NULL ? "(null)" : message);
+}
+
+static NSString *xamarin_string_with_objc_format (NSString *format, va_list args);
+
+void
+xamarin_c_printf (const char *format, ...)
+{
+	va_list list;
+	va_start (list, format);
+	xamarin_c_vprintf (format, list);
+	va_end (list);
+}
+
+void
+xamarin_objc_printf (const char *format, ...)
+{
+	va_list list;
+	va_start (list, format);
+	xamarin_vprintf (format, list);
+	va_end (list);
+}
+
+static NSString *
+xamarin_string_with_objc_format (NSString *format, va_list args)
+{
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wformat-nonliteral"
+	NSString *message = [[NSString alloc] initWithFormat: format arguments: args];
+#pragma clang diagnostic pop
+	return message;
+}
+
+void
 xamarin_vprintf (const char *format, va_list args)
 {
-	NSString *message = [[NSString alloc] initWithFormat: [NSString stringWithUTF8String: format] arguments: args];
-	
+	NSString *message = xamarin_string_with_objc_format ([NSString stringWithUTF8String: format], args);
+	NSLog (@"%@", message);
+	objc_release (message);
+}
+
+void
+xamarin_c_vprintf (const char *format, va_list args)
+{
+	char *formatted = NULL;
+	va_list args_copy;
+	va_copy (args_copy, args);
+	int length = vasprintf (&formatted, format, args_copy);
+	va_end (args_copy);
+	if (length < 0) {
+		xamarin_write_formatted (STDERR_FILENO, PRODUCT ": Failed to format a log message: %s\n", xamarin_error_description (errno).text);
+		return;
+	}
+
+	NSString *message = [[NSString alloc] initWithBytes: formatted length: (NSUInteger) length encoding: NSUTF8StringEncoding];
+	free (formatted);
+	if (message == nil) {
+		xamarin_write_formatted (STDERR_FILENO, PRODUCT ": Failed to decode a log message as UTF-8\n");
+		return;
+	}
+
 	NSLog (@"%@", message);	
 
 	objc_release (message);
@@ -2617,7 +2674,8 @@ xamarin_registrar_dlsym (void **function_pointer, const char *assembly, const ch
 		xamarin_process_managed_exception_gchandle (exception_gchandle);
 
 	// This shouldn't really happen
-	NSString *msg = [NSString stringWithFormat: @"Unable to load the symbol '%s' to call managed code: %@", symbol, xamarin_print_all_exceptions (exception_gchandle)];
+	NSString *symbol_name = symbol == NULL ? @"(null)" : [NSString stringWithUTF8String: symbol];
+	NSString *msg = [NSString stringWithFormat: @"Unable to load the symbol '%@' to call managed code: %@", symbol_name, xamarin_print_all_exceptions (exception_gchandle)];
 	NSLog (@"%@", msg);
 	@throw [[NSException alloc] initWithName: @"SymbolNotFoundException" reason: msg userInfo: NULL];
 }
@@ -2670,7 +2728,7 @@ xamarin_copy_path (NSString *candidate, char *path, size_t capacity)
 	}
 	if (candidate == nil || ![candidate getFileSystemRepresentation: path maxLength: capacity]) {
 		path [0] = 0;
-		LOG (PRODUCT ": Could not encode resource path without truncation: %@", candidate);
+		LOG_OBJC (PRODUCT ": Could not encode resource path without truncation: %@", candidate);
 		errno = candidate == nil ? EILSEQ : ENAMETOOLONG;
 		return false;
 	}
@@ -2697,20 +2755,25 @@ xamarin_locate_assembly_resource_for_root (const char *root, const char *culture
 	}
 
 	// arch-specific extension
-	if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/%@.%s", root_path, resource_name, xamarin_arch_name], path, pathlen)) {
-		LOG (PRODUCT ": Failed to construct path for resource: %s (4): %s", resource, xamarin_error_description (errno).text);
-		return false;
-	} else if (xamarin_file_exists (path)) {
-		return true;
+	NSString *architecture_name = xamarin_arch_name != NULL ? [NSString stringWithUTF8String: xamarin_arch_name] : nil;
+	if (architecture_name != nil) {
+		if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/%@.%@", root_path, resource_name, architecture_name], path, pathlen)) {
+			LOG (PRODUCT ": Failed to construct path for resource: %s (4): %s", resource, xamarin_error_description (errno).text);
+			return false;
+		} else if (xamarin_file_exists (path)) {
+			return true;
+		}
 	}
 
 #if !MONOMAC
 	// pointer-size subdirectory with arch-specific extension
-	if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/%@/%@.%s", root_path, @ARCH_SUBDIR, resource_name, xamarin_arch_name], path, pathlen)) {
-		LOG (PRODUCT ": Failed to construct path for resource: %s (5): %s", resource, xamarin_error_description (errno).text);
-		return false;
-	} else if (xamarin_file_exists (path)) {
-		return true;
+	if (architecture_name != nil) {
+		if (!xamarin_copy_path ([NSString stringWithFormat: @"%@/%@/%@.%@", root_path, @ARCH_SUBDIR, resource_name, architecture_name], path, pathlen)) {
+			LOG (PRODUCT ": Failed to construct path for resource: %s (5): %s", resource, xamarin_error_description (errno).text);
+			return false;
+		} else if (xamarin_file_exists (path)) {
+			return true;
+		}
 	}
 
 	// pointer-size subdirectory

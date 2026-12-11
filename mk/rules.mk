@@ -42,6 +42,7 @@ CFLAGS=\
 	-Wno-objc-protocol-property-synthesis \
 	-Wignored-qualifiers \
 	-Wmissing-field-initializers \
+	-Wcstring-format-directive \
 	-Wcast-function-type-mismatch \
 	-Wsemicolon-before-method-body \
 	-Wsign-compare \

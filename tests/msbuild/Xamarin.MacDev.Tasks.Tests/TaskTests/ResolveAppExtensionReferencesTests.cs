@@ -248,19 +248,24 @@ namespace Xamarin.MacDev.Tasks {
 				File.Delete (copiedManifest);
 				Build ();
 				Assert.That (copiedManifest, Does.Exist, "Missing output restored");
+			}
 
-				var sourcePayload = Path.Combine (modern.ItemSpec, contents, "payload");
-				File.WriteAllText (sourcePayload, "initial");
-				Build ();
-				var copiedPayload = Path.Combine (modernCopy, contents, "payload");
-				File.WriteAllText (sourcePayload, "updated");
-				Configuration.Touch (sourcePayload);
-				Build ();
-				Assert.That (File.ReadAllText (copiedPayload), Is.EqualTo ("updated"), "Changed source recopied");
-				File.Delete (sourcePayload);
-				Build ();
-				Assert.That (copiedPayload, Does.Not.Exist, "Removed source file cleaned");
+			var sourcePayload = Path.Combine (modern.ItemSpec, contents, "payload");
+			File.WriteAllText (sourcePayload, "initial");
+			Build ();
+			var copiedPayload = Path.Combine (modernCopy, contents, "payload");
+			File.WriteAllText (sourcePayload, "updated");
+			Configuration.Touch (sourcePayload);
+			Build ();
+			Assert.That (File.ReadAllText (copiedPayload), Is.EqualTo ("updated"), "Changed source recopied");
+			File.Delete (sourcePayload);
+			Build ();
+			Assert.That (copiedPayload, Does.Not.Exist, "Removed source file cleaned");
+			timestamp = File.GetLastWriteTimeUtc (copiedManifest);
+			Build ();
+			Assert.That (File.GetLastWriteTimeUtc (copiedManifest), Is.EqualTo (timestamp), "No-op build after removal must not merge again");
 
+			if (!merged) {
 				var resources = Path.Combine (modern.ItemSpec, contents, "ResourceVersions");
 				foreach (var version in new [] { "first", "second" }) {
 					Directory.CreateDirectory (Path.Combine (resources, version));

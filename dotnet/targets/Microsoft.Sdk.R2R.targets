@@ -110,7 +110,7 @@
 		</ReadLinesFromFile>
 
 		<!-- Assume changed contents have a changed timestamp; keep the combined content hash so touched inputs don't trigger R2R compilation. -->
-		<GetCachedFileHash Files="@(_NonUserAssemblies)" CacheFile="$(_R2RInputHashesCacheFile)">
+		<GetCachedFileHash Files="@(_NonUserAssemblies);@(PublishReadyToRunPgoFiles)" CacheFile="$(_R2RInputHashesCacheFile)">
 			<Output TaskParameter="Items" ItemName="_NonUserAssembliesWithHash" />
 			<Output TaskParameter="FilesHashed" PropertyName="_R2RInputFilesHashed" />
 		</GetCachedFileHash>

@@ -42,9 +42,8 @@ namespace Xamarin.MacDev.Tasks.Tests {
 				if (name != "App")
 					item.AddMetadata ("NuGetPackageId", name);
 			}
-			root.AddImport (Path.Combine (Configuration.RootPath, "dotnet", "targets", "Microsoft.Sdk.R2R.targets"));
 			properties.AddProperty ("CompilerArguments", "initial");
-			// Placeholders for the .NET SDK's targets: the compiler arguments cache file is an input to the compilation.
+			// Placeholders for the .NET SDK's targets, which are imported before ours: the compiler arguments cache file is an input to the compilation.
 			var argumentsCachePath = "$(IntermediateOutputPath)$(MSBuildProjectName).ReadyToRunCompilerArguments.cache";
 			var argumentsTarget = root.AddTarget ("_CreateReadyToRunCompilerArgumentsCacheFile");
 			argumentsTarget.BeforeTargets = "_CreateR2RImages";
@@ -54,6 +53,9 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			writeArguments.SetParameter ("Lines", "$(_ReadyToRunCompilerArgumentsHash)");
 			writeArguments.SetParameter ("Overwrite", "true");
 			writeArguments.SetParameter ("WriteOnlyWhenDifferent", "true");
+			var pgoPath = Path.Combine (tmp, "profile.mibc");
+			File.WriteAllText (pgoPath, "profile");
+			root.AddItem ("PublishReadyToRunPgoFiles", pgoPath);
 			root.AddItem ("_ReadyToRunCompileList", "App.dll").AddMetadata ("OutputR2RImage", Path.Combine (tmp, "compiled.r2r"));
 			var compileTarget = root.AddTarget ("_CreateR2RImages");
 			compileTarget.Inputs = "@(_ReadyToRunCompilerInputs);" + argumentsCachePath;
@@ -63,6 +65,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			compile.SetParameter ("Lines", "$(CompilerArguments)");
 			compile.SetParameter ("Overwrite", "true");
 			compileTarget.AddItemGroup ().AddItem ("_ReadyToRunCompilationFailures", "failed").Condition = "'$(FailCompilation)' == 'true'";
+			root.AddImport (Path.Combine (Configuration.RootPath, "dotnet", "targets", "Microsoft.Sdk.R2R.targets"));
 			var project = new Project (root, null, null, Engine.ProjectCollection);
 			var instance = project.CreateProjectInstance ();
 			var logger = new Microsoft.Build.Logging.ConsoleLogger { Verbosity = LoggerVerbosity.Minimal };
@@ -120,6 +123,17 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			instance = project.CreateProjectInstance ();
 			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "Changed user assembly");
 			Assert.That (instance.GetPropertyValue ("_R2RInputHashChanged"), Is.EqualTo ("false"), "User-only changes skip recompilation");
+			File.WriteAllText (outputPath, "existing");
+			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Build after user-only change");
+			Assert.That (File.ReadAllText (outputPath), Is.EqualTo ("existing"), "User-only changes don't compile");
+			Assert.That (hashPath, Does.Exist, "User-only changes keep the saved hash");
+
+			File.WriteAllText (pgoPath, "changed profile");
+			File.SetLastWriteTimeUtc (pgoPath, System.DateTime.UtcNow.AddMinutes (1));
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "Changed PGO profile");
+			Assert.That (instance.GetPropertyValue ("_R2RInputHashChanged"), Is.EqualTo ("true"), "PGO profile changes require recompilation");
+			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Build after PGO profile change");
 
 			project.SetProperty ("CompilerArguments", "changed");
 			instance = project.CreateProjectInstance ();
@@ -130,6 +144,15 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			instance = project.CreateProjectInstance ();
 			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Retry after changing compiler arguments");
 			Assert.That (File.ReadAllText (outputPath).Trim (), Is.EqualTo ("changed"), "Changed compiler arguments force compilation");
+
+			project.SetProperty ("CompilerArguments", "interrupted");
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build ("_CreateReadyToRunCompilerArgumentsCacheFile", new [] { logger }), Is.True, "Interrupted build with other compiler arguments");
+			File.WriteAllText (outputPath, "stale");
+			project.SetProperty ("CompilerArguments", "changed");
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Retry with the previous compiler arguments");
+			Assert.That (File.ReadAllText (outputPath).Trim (), Is.EqualTo ("changed"), "Restored compiler arguments force compilation");
 
 			project.SetProperty ("FilterReadyToRunAssemblies", "false");
 			instance = project.CreateProjectInstance ();

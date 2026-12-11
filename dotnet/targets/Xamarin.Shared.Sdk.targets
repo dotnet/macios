@@ -2016,9 +2016,9 @@
 			<_NativeExecutableFrameworks Remove="BrowserEngineCore" Condition="'$(LinkWithBrowserEngineCore)' != 'true'" />
 
 			<!-- Mono requires zlib, iconv, icucore, and the "Compression framework" -->
-			<_MainLinkerFlags Include="-lz" />
-			<_MainLinkerFlags Include="-liconv" />
-			<_MainLinkerFlags Include="-lcompression" Exclude="@(_AssemblyLinkerFlags)" />
+			<_MainLinkerFlags Include="-lz" Condition="'$(_UseNativeAot)' != 'true'" />
+			<_MainLinkerFlags Include="-liconv" Condition="'$(_UseNativeAot)' != 'true'" />
+			<_MainLinkerFlags Include="-lcompression" Exclude="@(_AssemblyLinkerFlags)" Condition="'$(_UseNativeAot)' != 'true'" />
 			<_MainLinkerFlags Include="-licucore" />
 
 			<!-- In some cases ld may crash if -lobjc isn't passed -->

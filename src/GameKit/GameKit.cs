@@ -106,8 +106,6 @@ namespace GameKit {
 
 	// untyped enum -> GKPublicConstants.h
 	/// <summary>An enumeration whose values specify the state of a peer-to-peer connection.</summary>
-	/// <seealso cref="GameKit.GKSession.PeersWithConnectionState(GameKit.GKPeerConnectionState)" />
-	/// <seealso cref="GameKit.GKSessionDelegate.PeerChangedState(GameKit.GKSession,System.String,GameKit.GKPeerConnectionState)" />
 	[Deprecated (PlatformName.iOS, 7, 0)]
 	[Deprecated (PlatformName.TvOS, 9, 0)]
 	[Deprecated (PlatformName.MacOSX, 10, 10)]

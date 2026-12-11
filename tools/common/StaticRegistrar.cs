@@ -845,16 +845,6 @@ namespace Registrar {
 			ErrorHelper.Show (App, ErrorHelper.CreateWarning (code, message, args));
 		}
 
-		protected override void ReportWarning ([NotNullIfNotNull (nameof (exceptions))] ref List<Exception>? exceptions, int code, string message, params object? [] args)
-		{
-			var warning = ErrorHelper.CreateWarning (code, message, args);
-			if (warning.IsError (App)) {
-				AddException (ref exceptions, warning);
-			} else {
-				ErrorHelper.Show (App, warning);
-			}
-		}
-
 		public static int GetValueTypeSize (TypeDefinition type)
 		{
 			switch (type.FullName) {

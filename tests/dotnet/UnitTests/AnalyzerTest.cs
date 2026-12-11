@@ -7,10 +7,9 @@ namespace Xamarin.Tests {
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]
 		[TestCase (ApplePlatform.TVOS, "tvossimulator-arm64")]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
 		public void SdkLoadsAnalyzer (ApplePlatform platform, string runtimeIdentifier)
 		{
-			// This tests SDK analyzer integration, not APL1000 specifically: we just need an analyzer warning.
-			// macOS is excluded because APL1000 uses UIKit and no other analyzer warning is available there.
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
 
@@ -21,7 +20,12 @@ namespace Xamarin.Tests {
 			var result = DotNet.AssertBuild (project, properties);
 
 			var warnings = BinLog.GetBuildLogWarnings (result.BinLogPath).ToArray ();
-			Assert.That (warnings.Select (v => v.Code), Does.Contain ("APL1000"), result.StandardOutput);
+			if (platform == ApplePlatform.MacOSX) {
+				Assert.That (warnings.Select (v => v.Code), Does.Contain ("APL1001"), result.StandardOutput);
+				Assert.That (warnings.Select (v => v.Code), Does.Contain ("APL1002"), result.StandardOutput);
+			} else {
+				Assert.That (warnings.Select (v => v.Code), Does.Contain ("APL1000"), result.StandardOutput);
+			}
 		}
 	}
 }

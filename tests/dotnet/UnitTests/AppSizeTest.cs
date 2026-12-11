@@ -78,8 +78,6 @@ namespace Xamarin.Tests {
 				"/usr/lib/swift/libswiftFoundation.dylib",
 				// ILCompiler adds -lz when using the system zlib.
 				"/usr/lib/libz.1.dylib",
-				// The static registrar declares the CIImageProvider protocol, which pulls in CoreImage.
-				Framework ("CoreImage"),
 			};
 			// ILCompiler adds GSS on all platforms except tvOS, and ComputeNativeBuildFlagsStep adds it for iOS and Mac Catalyst.
 			if (platform != ApplePlatform.TVOS)

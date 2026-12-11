@@ -29,6 +29,50 @@ class MainClass {
 }
 ";
 
+		[TestCase (false)]
+		[TestCase (true)]
+		public void BindingNullabilityWarning (bool useExternalProcess)
+		{
+			var platform = ApplePlatform.iOS;
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var projectPath = Path.Combine (tmpdir, "BindingNullabilityWarning.csproj");
+			File.WriteAllText (projectPath, $"""
+				<Project Sdk="Microsoft.NET.Sdk">
+					<PropertyGroup>
+						<TargetFramework>{platform.ToFramework ()}</TargetFramework>
+						<IsBindingProject>true</IsBindingProject>
+						<IsTrimmable>true</IsTrimmable>
+						<_BGenUseExternalProcess>{useExternalProcess}</_BGenUseExternalProcess>
+					</PropertyGroup>
+					<ItemGroup>
+						<ObjcBindingApiDefinition Include="ApiDefinition.cs" />
+					</ItemGroup>
+				</Project>
+				""" + "\n");
+			File.WriteAllText (Path.Combine (tmpdir, "ApiDefinition.cs"), """
+				// Copyright (c) Microsoft Corporation.
+				// Licensed under the MIT License.
+
+				using Foundation;
+				using ObjCRuntime;
+
+				namespace BindAsNullability {
+					[BaseType (typeof (NSObject))]
+					interface TestClass {
+						[NullAllowed, BindAs (typeof (int)), Export ("value")]
+						NSNumber Value { get; set; }
+					}
+				}
+				""" + "\n");
+
+			var result = DotNet.AssertBuild (projectPath, GetDefaultProperties ());
+			var warnings = BinLog.GetBuildLogWarnings (result.BinLogPath).FilterWarnings (platform).ToArray ();
+			Assert.That (warnings, Has.Length.EqualTo (1), "Binding build warnings");
+			Assert.That (warnings [0].Code, Does.EndWith ("1130"), "Binding diagnostic code");
+			Assert.That (warnings [0].Message, Does.Contain ("The nullable binding 'BindAsNullability.TestClass.Value' uses the non-nullable [BindAs] type 'System.Int32'."), "Binding diagnostic");
+		}
+
 		[TestCase (ApplePlatform.MacOSX)]
 		public void CreateAppBundleDependsOnTest (ApplePlatform platform)
 		{

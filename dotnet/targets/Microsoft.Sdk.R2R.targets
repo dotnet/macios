@@ -114,7 +114,7 @@
 			<Output TaskParameter="Items" ItemName="_NonUserAssembliesWithHash" />
 			<Output TaskParameter="FilesHashed" PropertyName="_R2RInputFilesHashed" />
 		</GetCachedFileHash>
-		<Hash ItemsToHash="@(_NonUserAssembliesWithHash->'%(FileHash)');@(PublishReadyToRunCompositeRoots)" IgnoreCase="false">
+		<Hash ItemsToHash="@(_NonUserAssembliesWithHash->'%(FileHash)');@(PublishReadyToRunCompositeRoots);UseRuntimePackOptimizationData=$(PublishReadyToRunUseRuntimePackOptimizationData)" IgnoreCase="false">
 			<Output TaskParameter="HashResult" PropertyName="_R2RInputHash" />
 		</Hash>
 

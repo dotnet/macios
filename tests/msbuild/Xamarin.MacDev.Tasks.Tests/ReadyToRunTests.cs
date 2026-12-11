@@ -58,7 +58,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			root.AddItem ("PublishReadyToRunPgoFiles", pgoPath);
 			root.AddItem ("_ReadyToRunCompileList", "App.dll").AddMetadata ("OutputR2RImage", Path.Combine (tmp, "compiled.r2r"));
 			var compileTarget = root.AddTarget ("_CreateR2RImages");
-			compileTarget.Inputs = "@(_ReadyToRunCompilerInputs);" + argumentsCachePath;
+			compileTarget.Inputs = "@(_ReadyToRunCompilerInputs);" + argumentsCachePath + ";" + Path.Combine (tmp, "App.dll");
 			compileTarget.Outputs = "$(IntermediateOutputPath)compiled.r2r";
 			var compile = compileTarget.AddTask ("WriteLinesToFile");
 			compile.SetParameter ("File", "$(IntermediateOutputPath)compiled.r2r");
@@ -124,6 +124,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "Changed user assembly");
 			Assert.That (instance.GetPropertyValue ("_R2RInputHashChanged"), Is.EqualTo ("false"), "User-only changes skip recompilation");
 			File.WriteAllText (outputPath, "existing");
+			File.SetLastWriteTimeUtc (outputPath, System.DateTime.UtcNow.AddMinutes (-1));
 			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Build after user-only change");
 			Assert.That (File.ReadAllText (outputPath), Is.EqualTo ("existing"), "User-only changes don't compile");
 			Assert.That (hashPath, Does.Exist, "User-only changes keep the saved hash");

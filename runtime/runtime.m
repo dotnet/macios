@@ -2630,54 +2630,6 @@ xamarin_vprintf (const char *format, va_list args)
 	objc_release (message);
 }
 
-static NSUInteger
-xamarin_utf8_sequence_length (const uint8_t *bytes, NSUInteger length)
-{
-	uint8_t first = bytes [0];
-	NSUInteger sequence_length;
-	if (first >= 0xc2 && first <= 0xdf)
-		sequence_length = 2;
-	else if (first >= 0xe0 && first <= 0xef)
-		sequence_length = 3;
-	else if (first >= 0xf0 && first <= 0xf4)
-		sequence_length = 4;
-	else
-		return 0;
-
-	if (length < sequence_length)
-		return 0;
-	for (NSUInteger i = 1; i < sequence_length; i++) {
-		if ((bytes [i] & 0xc0) != 0x80)
-			return 0;
-	}
-
-	if ((first == 0xe0 && bytes [1] < 0xa0) || (first == 0xed && bytes [1] >= 0xa0) ||
-		(first == 0xf0 && bytes [1] < 0x90) || (first == 0xf4 && bytes [1] >= 0x90))
-		return 0;
-
-	return sequence_length;
-}
-
-static void
-xamarin_replace_invalid_utf8 (char *bytes, NSUInteger length)
-{
-	NSUInteger offset = 0;
-	while (offset < length) {
-		uint8_t first = (uint8_t) bytes [offset];
-		if (first < 0x80) {
-			offset++;
-			continue;
-		}
-
-		NSUInteger sequence_length = xamarin_utf8_sequence_length ((const uint8_t *) &bytes [offset], length - offset);
-		if (sequence_length == 0) {
-			bytes [offset++] = '?';
-		} else {
-			offset += sequence_length;
-		}
-	}
-}
-
 void
 xamarin_c_vprintf (const char *format, va_list args)
 {
@@ -2691,7 +2643,6 @@ xamarin_c_vprintf (const char *format, va_list args)
 		return;
 	}
 
-	xamarin_replace_invalid_utf8 (formatted, (NSUInteger) length);
 	NSString *message = [[NSString alloc] initWithBytes: formatted length: (NSUInteger) length encoding: NSUTF8StringEncoding];
 	free (formatted);
 	if (message == nil) {

@@ -32,22 +32,12 @@ namespace Xamarin.Tests {
 				static class NativeMethods {
 					[DllImport ("__Internal", EntryPoint = "xamarin_printf_string", CallingConvention = CallingConvention.Cdecl)]
 					internal static extern void Print ([MarshalAs (UnmanagedType.LPUTF8Str)] string message);
-
-					[DllImport ("__Internal", EntryPoint = "xamarin_printf_string", CallingConvention = CallingConvention.Cdecl)]
-					internal static extern void Print (IntPtr message);
 				}
 
 				class Program {
 					static void Main ()
 					{
 						NativeMethods.Print ("caf\u00E9-logging");
-						var invalidUtf8 = Marshal.AllocHGlobal (13);
-						try {
-							Marshal.Copy (new byte [] { 98, 101, 102, 111, 114, 101, 255, 97, 102, 116, 101, 114, 0 }, 0, invalidUtf8, 13);
-							NativeMethods.Print (invalidUtf8);
-						} finally {
-							Marshal.FreeHGlobal (invalidUtf8);
-						}
 						Console.WriteLine (Environment.GetEnvironmentVariable ("MAGIC_WORD"));
 					}
 				}
@@ -67,7 +57,6 @@ namespace Xamarin.Tests {
 			Directory.Move (appPath, movedAppPath);
 			var output = ExecuteWithMagicWordAndAssert (GetNativeExecutable (platform, movedAppPath));
 			Assert.That (output, Does.Contain ("caf\u00E9-logging"), "UTF-8 printf logging");
-			Assert.That (output, Does.Contain ("before?after"), "Invalid UTF-8 logging");
 		}
 
 		[TestCase (ApplePlatform.iOS, "ios-arm64", true)]

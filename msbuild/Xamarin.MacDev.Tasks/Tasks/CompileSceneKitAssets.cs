@@ -15,7 +15,9 @@ using Xamarin.Messaging.Build.Client;
 #nullable enable
 
 namespace Xamarin.MacDev.Tasks {
-	public class CompileSceneKitAssets : XamarinTask, ICancelableTask, IHasProjectDir, IHasResourcePrefix {
+	public class CompileSceneKitAssets : XamarinParallelTask, ICancelableTask, IHasProjectDir, IHasResourcePrefix {
+		protected override string MaxDegreeOfParallelismPropertyName => "SceneKitMaxDegreeOfParallelism";
+
 		#region Inputs
 
 		[Required]
@@ -175,14 +177,14 @@ namespace Xamarin.MacDev.Tasks {
 			if (!Directory.Exists (intermediate))
 				Directory.CreateDirectory (intermediate);
 
-			var tasks = new List<Task> ();
+			var work = new List<(string Source, string Output)> ();
 			foreach (var item in items) {
 				var bundleDir = BundleResource.GetLogicalName (this, new TaskItem (item));
 				var output = Path.Combine (intermediate, bundleDir);
 
-				tasks.Add (CopySceneKitAssets (item.ItemSpec, output, intermediate));
+				work.Add ((item.ItemSpec, output));
 			}
-			Task.WaitAll (tasks.ToArray ());
+			ForEach (work, (item) => CopySceneKitAssets (item.Source, item.Output, intermediate).Wait ());
 
 			BundleResources = bundleResources.ToArray ();
 

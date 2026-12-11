@@ -2932,15 +2932,34 @@ namespace GameKit {
 			""")]
 		void AcceptInvite ([NullAllowed] Action<GKTurnBasedMatch?, NSError?> completionHandler);
 
-		[Export ("declineInviteWithCompletionHandler:")]
+#if XAMCORE_5_0
+		/// <summary>Declines an invitation to a match.</summary>
+		/// <param name="completionHandler">Called with an error if the operation fails, or <see langword="null" /> on success.</param>
 		[Async (XmlDocs = """
 			<summary>Asynchronously declines an invitation to a match.</summary>
-			<returns>
-			          <para class="improve-task-t-return-type-description">A task that represents the asynchronous DeclineInvite operation.  The value of the TResult parameter is of type System.Action&lt;GameKit.GKTurnBasedMatch,Foundation.NSError&gt;.</para>
-			        </returns>
-			<remarks>To be added.</remarks>
+			<returns>A task that represents the decline operation.</returns>
 			""")]
+		[Export ("declineInviteWithCompletionHandler:")]
+		void DeclineInvite ([NullAllowed] Action<NSError?> completionHandler);
+#else
+		[Obsolete ("Use 'DeclineInviteWithError' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Async (XmlDocs = """
+			<summary>Asynchronously declines an invitation to a match.</summary>
+			<returns>A task whose match result is <see langword="null" /> when the operation succeeds.</returns>
+			""")]
+		[Wrap ("DeclineInviteWithError (completionHandler is null ? null : error => completionHandler (null!, error!))", IsVirtual = true)]
 		void DeclineInvite ([NullAllowed] Action<GKTurnBasedMatch, NSError> completionHandler);
+
+		/// <summary>Declines an invitation to a match.</summary>
+		/// <param name="completionHandler">Called with an error if the operation fails, or <see langword="null" /> on success.</param>
+		[Async (XmlDocs = """
+			<summary>Asynchronously declines an invitation to a match.</summary>
+			<returns>A task that represents the decline operation.</returns>
+			""")]
+		[Export ("declineInviteWithCompletionHandler:")]
+		void DeclineInviteWithError ([NullAllowed] Action<NSError?> completionHandler);
+#endif
 
 		[Export ("matchDataMaximumSize")]
 		nint MatchDataMaximumSize { get; }
@@ -4332,11 +4351,15 @@ namespace GameKit {
 		NSDictionary<GKPlayer, NSDictionary<NSString, NSObject>> PlayerProperties { get; }
 	}
 
+	/// <summary>Enumerates the release states of an App Store Connect resource, such as an achievement or a leaderboard.</summary>
 	[TV (18, 4), Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4)]
 	[Native]
 	public enum GKReleaseState : ulong {
+		/// <summary>The release state of the resource can't be determined.</summary>
 		Unknown,
+		/// <summary>The resource is associated with a released version of the app.</summary>
 		Released,
+		/// <summary>The resource was created in App Store Connect, but isn't associated with a released version of the app yet.</summary>
 		Prereleased,
 	}
 
@@ -4599,20 +4622,29 @@ namespace GameKit {
 		void CheckPendingGameActivityExistence (GKGameActivityCheckPendingGameActivityExistenceHandler completionHandler);
 	}
 
+	/// <summary>Enumerates the play styles of a game activity.</summary>
 	[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum GKGameActivityPlayStyle : long {
+		/// <summary>The play style isn't specified.</summary>
 		Unspecified = 0,
+		/// <summary>The players play at the same time.</summary>
 		Synchronous = 1,
+		/// <summary>The players don't need to play at the same time.</summary>
 		Asynchronous = 2,
 	}
 
+	/// <summary>Enumerates the states of a game activity.</summary>
 	[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum GKGameActivityState : ulong {
+		/// <summary>The activity was created, but hasn't started.</summary>
 		Initialized = 0,
+		/// <summary>The activity is in progress.</summary>
 		Active = 1,
+		/// <summary>The activity is paused.</summary>
 		Paused = 2,
+		/// <summary>The activity has ended.</summary>
 		Ended = 4,
 	}
 

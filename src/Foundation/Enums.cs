@@ -311,127 +311,206 @@ namespace Foundation {
 		PlaceName,
 	}
 
+	/// <summary>Enumerates the options for enumerating the substrings of a string.</summary>
 	[Flags]
 	[Native]
 	public enum NSStringEnumerationOptions : ulong {
+		/// <summary>Enumerates by line.</summary>
 		ByLines = 0x0,
+		/// <summary>Enumerates by paragraph.</summary>
 		ByParagraphs = 0x1,
+		/// <summary>Enumerates by composed character sequence.</summary>
 		ByComposedCharacterSequences = 0x2,
+		/// <summary>Enumerates by word.</summary>
 		ByWords = 0x3,
+		/// <summary>Enumerates by sentence.</summary>
 		BySentences = 0x4,
+		/// <summary>Enumerates by the positions where the caret can be placed.</summary>
 		ByCaretPositions = 0x5,
+		/// <summary>Enumerates by the clusters of characters that are deleted together.</summary>
 		ByDeletionClusters = 0x6,
+		/// <summary>Enumerates in reverse order.</summary>
 		Reverse = 1uL << 8,
+		/// <summary>Doesn't provide the substring to the enumeration block, only its range.</summary>
 		SubstringNotRequired = 1uL << 9,
+		/// <summary>Uses the current locale when determining the substring boundaries.</summary>
 		Localized = 1uL << 10,
 	}
 
+	/// <summary>Enumerates the options for creating an attributed string from a format string.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Flags]
 	[Native]
 	public enum NSAttributedStringFormattingOptions : ulong {
+		/// <summary>Inserts the attributes of the arguments without merging them with the attributes of the format string.</summary>
 		InsertArgumentAttributesWithoutMerging = 1uL << 0,
+		/// <summary>Adds the replacement index attribute to the text that replaces each format specifier.</summary>
 		ApplyReplacementIndexAttribute = 1uL << 1,
 	}
 
+	/// <summary>Enumerates how much Markdown syntax is interpreted when creating an attributed string.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSAttributedStringMarkdownInterpretedSyntax : long {
+		/// <summary>Interprets all Markdown syntax, including block-level elements.</summary>
 		Full = 0,
+		/// <summary>Interprets only inline Markdown syntax, and collapses whitespace.</summary>
 		InlineOnly = 1,
+		/// <summary>Interprets only inline Markdown syntax, and preserves whitespace.</summary>
 		InlineOnlyPreservingWhitespace = 2,
 	}
 
+	/// <summary>Enumerates what happens when Markdown can't be parsed.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSAttributedStringMarkdownParsingFailurePolicy : long {
+		/// <summary>Parsing fails with an error.</summary>
 		Error = 0,
+		/// <summary>Returns the part of the string that was parsed, if possible.</summary>
 		PartiallyParsedIfPossible = 1,
 	}
 
+	/// <summary>Enumerates grammatical genders.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSGrammaticalGender : long {
+		/// <summary>The gender isn't set.</summary>
 		NotSet = 0,
+		/// <summary>Feminine.</summary>
 		Feminine,
+		/// <summary>Masculine.</summary>
 		Masculine,
+		/// <summary>Neuter.</summary>
 		Neuter,
 	}
 
+	/// <summary>Enumerates grammatical numbers.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSGrammaticalNumber : long {
+		/// <summary>The number isn't set.</summary>
 		NotSet = 0,
+		/// <summary>Singular.</summary>
 		Singular,
+		/// <summary>The form used for zero.</summary>
 		Zero,
+		/// <summary>Plural.</summary>
 		Plural,
+		/// <summary>The plural form used for two.</summary>
 		PluralTwo,
+		/// <summary>The plural form used for a few.</summary>
 		PluralFew,
+		/// <summary>The plural form used for many.</summary>
 		PluralMany,
 	}
 
+	/// <summary>Enumerates grammatical parts of speech.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSGrammaticalPartOfSpeech : long {
+		/// <summary>The part of speech isn't set.</summary>
 		NotSet = 0,
+		/// <summary>A determiner.</summary>
 		Determiner,
+		/// <summary>A pronoun.</summary>
 		Pronoun,
+		/// <summary>A letter.</summary>
 		Letter,
+		/// <summary>An adverb.</summary>
 		Adverb,
+		/// <summary>A particle.</summary>
 		Particle,
+		/// <summary>An adjective.</summary>
 		Adjective,
+		/// <summary>An adposition.</summary>
 		Adposition,
+		/// <summary>A verb.</summary>
 		Verb,
+		/// <summary>A noun.</summary>
 		Noun,
+		/// <summary>A conjunction.</summary>
 		Conjunction,
+		/// <summary>A numeral.</summary>
 		Numeral,
+		/// <summary>An interjection.</summary>
 		Interjection,
+		/// <summary>A preposition.</summary>
 		Preposition,
+		/// <summary>An abbreviation.</summary>
 		Abbreviation,
 	}
 
+	/// <summary>Enumerates the presentation intents of inline text in an attributed string.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSInlinePresentationIntent : ulong {
+		/// <summary>Emphasized text, usually shown in italics.</summary>
 		Emphasized = 1uL << 0,
+		/// <summary>Strongly emphasized text, usually shown in bold.</summary>
 		StronglyEmphasized = 1uL << 1,
+		/// <summary>Code text.</summary>
 		Code = 1uL << 2,
+		/// <summary>Text with a strikethrough.</summary>
 		Strikethrough = 1uL << 5,
+		/// <summary>A soft line break.</summary>
 		SoftBreak = 1uL << 6,
+		/// <summary>A hard line break.</summary>
 		LineBreak = 1uL << 7,
+		/// <summary>Inline HTML.</summary>
 		InlineHTML = 1uL << 8,
+		/// <summary>A block of HTML.</summary>
 		BlockHTML = 1uL << 9,
 	}
 
+	/// <summary>Enumerates the kinds of block-level presentation intents in an attributed string.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSPresentationIntentKind : long {
+		/// <summary>A paragraph.</summary>
 		Paragraph,
+		/// <summary>A header.</summary>
 		Header,
+		/// <summary>An ordered list.</summary>
 		OrderedList,
+		/// <summary>An unordered list.</summary>
 		UnorderedList,
+		/// <summary>An item in a list.</summary>
 		ListItem,
+		/// <summary>A block of code.</summary>
 		CodeBlock,
+		/// <summary>A block quote.</summary>
 		BlockQuote,
+		/// <summary>A thematic break, such as a horizontal rule.</summary>
 		ThematicBreak,
+		/// <summary>A table.</summary>
 		Table,
+		/// <summary>The header row of a table.</summary>
 		TableHeaderRow,
+		/// <summary>A row of a table.</summary>
 		TableRow,
+		/// <summary>A cell of a table.</summary>
 		TableCell,
 	}
 
+	/// <summary>Enumerates the alignment of the content of a table column.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSPresentationIntentTableColumnAlignment : long {
+		/// <summary>Content is aligned to the left.</summary>
 		Left,
+		/// <summary>Content is centered.</summary>
 		Center,
+		/// <summary>Content is aligned to the right.</summary>
 		Right,
 	}
 
+	/// <summary>Enumerates who a URL request is attributed to.</summary>
 	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum NSURLRequestAttribution : ulong {
+		/// <summary>The request was made by the developer's code.</summary>
 		Developer = 0,
+		/// <summary>The request was made on behalf of a user action.</summary>
 		User = 1,
 	}
 }

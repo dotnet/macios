@@ -26,10 +26,10 @@ steps:
   condition: succeededOrFailed()
 
 # Archive files for the Html Report so that the report can be easily uploaded as artifacts of the build.
-- task: ArchiveFiles@1
+- task: ArchiveFiles@2
   displayName: 'Archive HtmlReport'
   inputs:
-    rootFolder: '${{ parameters.rootFolder }}'
+    rootFolderOrFile: '${{ parameters.rootFolder }}'
     includeRootFolder: false
     archiveFile: '$(Build.ArtifactStagingDirectory)/HtmlReport.zip'
   continueOnError: true

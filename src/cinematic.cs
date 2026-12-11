@@ -7,16 +7,24 @@ using Metal;
 
 namespace Cinematic {
 
+	/// <summary>Enumerates the errors of Cinematic operations.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (26, 0)]
 	[ErrorDomain ("CNCinematicErrorDomain")]
 	[Native]
 	public enum CNCinematicErrorCode : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
+		/// <summary>The data couldn't be read.</summary>
 		Unreadable = 2,
+		/// <summary>The data is incomplete.</summary>
 		Incomplete = 3,
+		/// <summary>The data is malformed.</summary>
 		Malformed = 4,
+		/// <summary>The operation or data isn't supported.</summary>
 		Unsupported = 5,
+		/// <summary>The data is incompatible.</summary>
 		Incompatible = 6,
+		/// <summary>The operation was cancelled.</summary>
 		Cancelled = 7,
 		/// <summary>Required Cinematic resources could not be downloaded.</summary>
 		DownloadFailed = 8,
@@ -56,51 +64,83 @@ namespace Cinematic {
 		UnsupportedAsset,
 	}
 
+	/// <summary>Enumerates the quality levels of rendering.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum CNRenderingQuality : long {
+		/// <summary>Quality suited for thumbnails.</summary>
 		Thumbnail,
+		/// <summary>Quality suited for previews.</summary>
 		Preview,
+		/// <summary>Quality suited for exporting.</summary>
 		Export,
+		/// <summary>High quality suited for exporting.</summary>
 		ExportHigh,
 	}
 
+	/// <summary>Enumerates the types of detected subject.</summary>
 	[TV (17, 0), iOS (17, 0)]
 	[Native]
 	public enum CNDetectionType : long {
+		/// <summary>The type isn't known.</summary>
 		Unknown = 0,
+		/// <summary>A human face.</summary>
 		HumanFace = 1,
+		/// <summary>A human head.</summary>
 		HumanHead = 2,
+		/// <summary>A human torso.</summary>
 		HumanTorso = 3,
+		/// <summary>A cat's body.</summary>
 		CatBody = 4,
+		/// <summary>A dog's body.</summary>
 		DogBody = 5,
+		/// <summary>A cat's head.</summary>
 		CatHead = 9,
+		/// <summary>A dog's head.</summary>
 		DogHead = 10,
+		/// <summary>A sports ball.</summary>
 		SportsBall = 11,
+		/// <summary>A subject chosen by autofocus.</summary>
 		AutoFocus = 100,
+		/// <summary>A fixed focus point.</summary>
 		FixedFocus = 101,
+		/// <summary>A custom subject.</summary>
 		Custom = 102,
 	}
 
+	/// <summary>Enumerates the styles for rendering spatial audio.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum CNSpatialAudioRenderingStyle : long {
+		/// <summary>The cinematic style.</summary>
 		Cinematic = 0,
+		/// <summary>The studio style.</summary>
 		Studio = 1,
+		/// <summary>The in-frame style.</summary>
 		InFrame = 2,
+		/// <summary>The background stem of the cinematic style.</summary>
 		CinematicBackgroundStem = 3,
+		/// <summary>The foreground stem of the cinematic style.</summary>
 		CinematicForegroundStem = 4,
+		/// <summary>The foreground stem of the studio style.</summary>
 		StudioForegroundStem = 5,
+		/// <summary>The foreground stem of the in-frame style.</summary>
 		InFrameForegroundStem = 6,
+		/// <summary>The standard style.</summary>
 		Standard = 7,
+		/// <summary>The background stem of the studio style.</summary>
 		StudioBackgroundStem = 8,
+		/// <summary>The background stem of the in-frame style.</summary>
 		InFrameBackgroundStem = 9,
 	}
 
+	/// <summary>Enumerates the types of spatial audio content.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum CNSpatialAudioContentType : long {
+		/// <summary>Stereo audio.</summary>
 		Stereo,
+		/// <summary>Spatial audio.</summary>
 		Spatial,
 	}
 

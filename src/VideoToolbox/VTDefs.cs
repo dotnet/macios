@@ -352,17 +352,17 @@ namespace VideoToolbox {
 	// Strongly Typed kVTDecompressionPropertyKey_FieldMode
 	/// <summary>Decoder field mode options.</summary>
 	public enum VTFieldMode {
-		/// <summary>To be added.</summary>
+		/// <summary>The field mode isn't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>Output both fields.</summary>
 		BothFields,
-		/// <summary>To be added.</summary>
+		/// <summary>Output only the top field.</summary>
 		TopFieldOnly,
-		/// <summary>To be added.</summary>
+		/// <summary>Output only the bottom field.</summary>
 		BottomFieldOnly,
-		/// <summary>To be added.</summary>
+		/// <summary>Output a single field, either the top or the bottom one, whichever is most appropriate.</summary>
 		SingleField,
-		/// <summary>To be added.</summary>
+		/// <summary>Deinterlace the fields, using the mode specified by <see cref="VTDeinterlaceMode" />.</summary>
 		DeinterlaceFields,
 	}
 

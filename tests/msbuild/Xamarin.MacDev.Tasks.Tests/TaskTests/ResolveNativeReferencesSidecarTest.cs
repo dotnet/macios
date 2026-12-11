@@ -50,6 +50,7 @@ namespace Xamarin.MacDev.Tasks {
 		<ReidentifiedPath>/tmp/escape/libpayload.dylib</ReidentifiedPath>
 		<ComputedRelativePath>../../escape/libpayload.dylib</ComputedRelativePath>
 		<DynamicLibraryId>@executable_path/../../../../escape</DynamicLibraryId>
+		<dSYMSourcePath>/tmp/escape/Private.dSYM</dSYMSourcePath>
 		<PublishFolderType>Unknown</PublishFolderType>
 		<TargetDirectory>/tmp/escape</TargetDirectory>
 		<SourceDirectory>/tmp/escape</SourceDirectory>
@@ -68,7 +69,7 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (item.GetMetadata ("NoSymbolStrip"), Is.EqualTo ("true"), "NoSymbolStrip");
 
 			// Build-controlled path/layout/identity metadata is NOT copied from the manifest.
-			foreach (var blocked in new [] { "RelativePath", "ReidentifiedPath", "ComputedRelativePath", "DynamicLibraryId", "TargetDirectory", "SourceDirectory" })
+			foreach (var blocked in new [] { "RelativePath", "ReidentifiedPath", "ComputedRelativePath", "DynamicLibraryId", "dSYMSourcePath", "TargetDirectory", "SourceDirectory" })
 				Assert.That (item.GetMetadata (blocked), Is.Empty, blocked);
 			// The code-set PublishFolderType survives (the manifest's value is ignored).
 			Assert.That (item.GetMetadata ("PublishFolderType"), Is.EqualTo ("DynamicLibrary"), "PublishFolderType");
@@ -76,7 +77,7 @@ namespace Xamarin.MacDev.Tasks {
 			// A warning is emitted for each ignored (blocked) metadata - and only for those (use the quoted
 			// name so e.g. 'ComputedRelativePath' isn't counted as 'RelativePath').
 			var warnings = Engine.Logger.WarningsEvents.Select (v => v.Message ?? "").ToArray ();
-			foreach (var blocked in new [] { "RelativePath", "ReidentifiedPath", "ComputedRelativePath", "DynamicLibraryId", "PublishFolderType", "TargetDirectory", "SourceDirectory" })
+			foreach (var blocked in new [] { "RelativePath", "ReidentifiedPath", "ComputedRelativePath", "DynamicLibraryId", "dSYMSourcePath", "PublishFolderType", "TargetDirectory", "SourceDirectory" })
 				Assert.That (warnings.Count (v => v.Contains ($"'{blocked}'")), Is.EqualTo (1), $"{blocked} warning");
 			foreach (var allowed in new [] { "NoDSymUtil", "NoSymbolStrip", "ForceLoad", "Frameworks" })
 				Assert.That (warnings.Count (v => v.Contains ($"'{allowed}'")), Is.EqualTo (0), $"no warning for {allowed}");

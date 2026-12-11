@@ -2133,6 +2133,7 @@
 			<_DynamicLibraryToReidentify Include="@(_FileNativeReference)" Condition="'%(Kind)' == 'Dynamic'">
 				<SourceItemGroup>_FileNativeReference</SourceItemGroup>
 				<ComputedRelativePath>%(_FileNativeReference.RelativePath)</ComputedRelativePath>
+				<dSYMSourcePath Condition="'%(_FileNativeReference.dSYMSourcePath)' == ''">%(_FileNativeReference.Identity).dSYM</dSYMSourcePath>
 			</_DynamicLibraryToReidentify>
 			<!-- Set ComputedRelativePath from Filename and Extension if not set (i.e. RelativePath didn't exist on the item) -->
 			<_DynamicLibraryToReidentify Update="@(_DynamicLibraryToReidentify)" Condition="'%(SourceItemGroup)' == '_FileNativeReference' And '%(_DynamicLibraryToReidentify.ComputedRelativePath)' == ''">

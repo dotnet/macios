@@ -677,7 +677,11 @@ namespace Xamarin.Tests {
 			// For a dylib at /path/to/libfoo.dylib, the dSYMSourcePath should be /path/to/libfoo.dylib.dSYM
 			var dSYMSourcePath = dylibItem.GetMetadata ("dSYMSourcePath");
 			var itemSourcePath = dylibItem.GetMetadata ("ItemSourcePath");
-			Assert.That (dSYMSourcePath, Is.EqualTo (itemSourcePath + ".dSYM"), "dSYMSourcePath for dylib");
+			var originalDylib = GetItems (result.BinLogPath, "_DynamicLibraryToReidentify").Single (i => Path.GetFileName (i.ItemSpec) == "libframework.dylib");
+			var reidentifiedDylib = GetItems (result.BinLogPath, "_FileNativeReference").Single (i => Path.GetFileName (i.ItemSpec) == "libframework.dylib" && i.ItemSpec != originalDylib.ItemSpec);
+			Assert.That (dSYMSourcePath, Is.EqualTo (originalDylib.ItemSpec + ".dSYM"), "Original dSYMSourcePath for dylib");
+			Assert.That (itemSourcePath, Is.EqualTo (reidentifiedDylib.ItemSpec), "Reidentified dylib source");
+			Assert.That (dSYMSourcePath, Is.Not.EqualTo (itemSourcePath + ".dSYM"), "Symbol source survives reidentification");
 
 			// Debug builds don't generate dSYMs, verify none exist
 			var appContainerDir = Path.GetDirectoryName (appPath)!;
@@ -716,10 +720,12 @@ namespace Xamarin.Tests {
 			var itemSourcePath = frameworkItem.GetMetadata ("ItemSourcePath");
 			Assert.That (dSYMSourcePath, Is.EqualTo (Path.GetDirectoryName (itemSourcePath) + ".dSYM"), "dSYMSourcePath for framework");
 
-			// Debug builds don't generate dSYMs, verify none exist
 			var appContainerDir = Path.GetDirectoryName (appPath)!;
 			var dSymDirs = Directory.GetDirectories (appContainerDir, "*.dSYM");
-			Assert.That (dSymDirs, Is.Empty, "No dSYMs should exist for Debug builds");
+			Assert.That (dSymDirs.Select (Path.GetFileName), Is.EquivalentTo (new [] { "XTest.framework.dSYM" }), "Only vendor symbols should exist for Debug builds");
+			var symbolRelativePath = Path.Combine ("Contents", "Resources", "DWARF", "XTest");
+			Assert.That (File.ReadAllBytes (Path.Combine (dSymDirs.Single (), symbolRelativePath)),
+				Is.EqualTo (File.ReadAllBytes (Path.Combine (Path.GetDirectoryName (project_path)!, dSYMSourcePath, symbolRelativePath))), "Copied vendor symbols");
 		}
 
 		[TestCase (ApplePlatform.iOS, "ios-arm64", false, false)]
@@ -883,7 +889,7 @@ namespace Xamarin.Tests {
 
 			DotNet.AssertBuild (project_path, properties);
 
-			AssertExpectedDSyms (platform, appPath);
+			AssertExpectedDSyms (platform, appPath, "NoLibPrefix.dylib", "libNoneE.dylib", "libSkipInstallNameTool.dylib");
 		}
 
 		[Test]

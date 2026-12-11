@@ -155,6 +155,10 @@ must come from an English `.resx` resource, such as
 This includes logged errors, warnings, informational messages, and exception messages
 shown to users. Do not hard-code these messages in C# or edit generated translations.
 
+When adding or modifying a `Log.LogError` call that uses a localized resource,
+append the resource's English error text as a `//` comment at the end of the call.
+Keep the comment in sync with the resource text, including its format placeholders.
+
 When adding diagnostic codes for changes targeting `main` (not backports),
 fetch the target branch and check the codes at its latest tip before choosing
 new ones. Also check open pull requests and, when running on a developer's

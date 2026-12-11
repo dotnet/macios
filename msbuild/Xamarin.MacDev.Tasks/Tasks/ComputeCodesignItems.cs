@@ -66,7 +66,10 @@ namespace Xamarin.MacDev.Tasks {
 			// Make sure AppBundleDir has a trailing slash
 			var appBundlePath = PathUtils.EnsureTrailingSlash (Path.GetFullPath (AppBundleDir)!);
 			var appBundleStampPath = Path.Combine (CodesignStampPath, Path.GetFileName (appBundlePath.TrimEnd (Path.DirectorySeparatorChar)));
-			var codesignItems = ExpandCodesignItems (appBundlePath, appBundleStampPath);
+			var bundlePaths = CodesignBundle
+				.Select (v => PathUtils.ResolveSymbolicLinks (Path.GetFullPath (Path.Combine (appBundlePath, "..", v.ItemSpec))))
+				.ToArray ();
+			var codesignItems = ExpandCodesignItems (appBundlePath, appBundleStampPath, out var customLibraries);
 			if (Log.HasLoggedErrors)
 				return false;
 			var explicitPaths = new HashSet<string> (codesignItems.Select (v => PathUtils.ResolveSymbolicLinks (Path.GetFullPath (v.ItemSpec))), StringComparer.Ordinal);
@@ -118,8 +121,13 @@ namespace Xamarin.MacDev.Tasks {
 			//  - *.xpc directories
 			foreach (var bundle in CodesignBundle) {
 				var bundlePath = Path.Combine (Path.GetDirectoryName (Path.GetDirectoryName (appBundlePath)!)!, bundle.ItemSpec);
+				var canonicalBundlePath = PathUtils.ResolveSymbolicLinks (Path.GetFullPath (bundlePath));
+				var nestedBundlePaths = bundlePaths.Where (v => v.StartsWith (PathUtils.EnsureTrailingSlash (canonicalBundlePath), StringComparison.OrdinalIgnoreCase)).ToArray ();
 				var filesToSign = FindFilesToSign (bundlePath);
 				foreach (var lib in filesToSign) {
+					// Explicit nested bundles provide their own signing metadata, including for their libraries.
+					if (nestedBundlePaths.Any (v => string.Equals (v, lib, StringComparison.OrdinalIgnoreCase) || lib.StartsWith (PathUtils.EnsureTrailingSlash (v), StringComparison.OrdinalIgnoreCase)))
+						continue;
 					if (explicitPaths.Contains (PathUtils.ResolveSymbolicLinks (Path.GetFullPath (lib))))
 						continue;
 					var pathInBundle = lib.Substring (appBundlePath.Length);
@@ -188,14 +196,66 @@ namespace Xamarin.MacDev.Tasks {
 				}
 			}
 
+			foreach (var item in output) {
+				var path = PathUtils.ResolveSymbolicLinks (Path.GetFullPath (item.ItemSpec));
+				if (bundlePaths.Contains (path, StringComparer.OrdinalIgnoreCase) || path.EndsWith (".xpc", StringComparison.OrdinalIgnoreCase))
+					ValidateHardenedRuntime (item, path, customLibraries);
+			}
+
 			OutputCodesignItems = output.ToArray ();
 
 			return !Log.HasLoggedErrors;
 		}
 
-		List<ITaskItem> ExpandCodesignItems (string appBundlePath, string appBundleStampPath)
+		void ValidateHardenedRuntime (ITaskItem bundle, string bundlePath, IEnumerable<string> customLibraries)
+		{
+			if (Platform != ApplePlatform.MacOSX && Platform != ApplePlatform.MacCatalyst)
+				return;
+			if (!string.Equals (bundle.GetMetadata ("CodesignUseHardenedRuntime"), "true", StringComparison.OrdinalIgnoreCase) || bundle.GetMetadata ("CodesignSigningKey") != "-")
+				return;
+
+			bundlePath = PathUtils.ResolveSymbolicLinks (Path.GetFullPath (bundlePath));
+			var library = FindFilesToSign (bundlePath)
+				.Where (v => v.EndsWith (".dylib", StringComparison.OrdinalIgnoreCase) || v.EndsWith (".framework", StringComparison.OrdinalIgnoreCase))
+				.Concat (customLibraries)
+				.FirstOrDefault (v => IsInBundle (v, bundlePath));
+			if (library is null)
+				return;
+
+			var entitlementsPath = ResolvePath (bundle, bundle.GetMetadata ("CodesignEntitlements"));
+			if (!string.IsNullOrEmpty (entitlementsPath)) {
+				PDictionary entitlements;
+				try {
+					entitlements = PDictionary.OpenFile (entitlementsPath);
+				} catch (Exception ex) {
+					Log.LogError (MSBStrings.E0113, entitlementsPath, ex.Message); // Error loading Entitlements.plist template '{0}': {1}
+					return;
+				}
+				if (entitlements.TryGetValue ("com.apple.security.cs.disable-library-validation", out PBoolean? disabled) && disabled.Value)
+					return;
+			}
+
+			Log.LogError (MSBStrings.E7239, bundle.ItemSpec, library); // The bundle '{0}' enables the hardened runtime with ad-hoc signing and contains bundled native code ('{1}'). Hardened-runtime library validation requires the app and bundled native code to have the same certificate-derived Team ID, which ad-hoc signatures do not provide. Set 'CodesignKey' to a valid Apple signing identity.
+		}
+
+		static bool IsInBundle (string path, string bundlePath)
+		{
+			for (var directory = Path.GetDirectoryName (path); directory is not null; directory = Path.GetDirectoryName (directory)) {
+				if (string.Equals (directory, bundlePath, StringComparison.OrdinalIgnoreCase))
+					return true;
+				// Nested executable bundles have their own library validation settings.
+				if (directory.EndsWith (".app", StringComparison.OrdinalIgnoreCase) ||
+					directory.EndsWith (".appex", StringComparison.OrdinalIgnoreCase) ||
+					directory.EndsWith (".xpc", StringComparison.OrdinalIgnoreCase))
+					return false;
+			}
+			return false;
+		}
+
+		List<ITaskItem> ExpandCodesignItems (string appBundlePath, string appBundleStampPath, out List<string> customLibraries)
 		{
 			var output = new List<ITaskItem> ();
+			customLibraries = new List<string> ();
 			var explicitPaths = new HashSet<string> (StringComparer.Ordinal);
 			foreach (var item in CodesignItems.OrderBy (v => string.IsNullOrEmpty (v.GetMetadata ("FilePattern")) ? 0 : 1)) {
 				var owner = item.GetMetadata ("CodesignItemAppBundle");
@@ -262,6 +322,8 @@ namespace Xamarin.MacDev.Tasks {
 						parent = Path.GetDirectoryName (versions) ?? "";
 					if (Path.GetExtension (parent) == ".framework" && Path.GetFileName (canonicalPath) == Path.GetFileNameWithoutExtension (parent))
 						canonicalPath = parent;
+					if (slices.Any (v => v.IsDynamicLibrary || v.IsBundle))
+						customLibraries.Add (canonicalPath);
 					// Explicit files take precedence over directory discovery, even through symlinks.
 					if (!string.IsNullOrEmpty (pattern) && explicitPaths.Contains (canonicalPath))
 						continue;

@@ -299,6 +299,22 @@ namespace Xamarin.MacDev.Tasks {
 			}
 		}
 
+		protected string ResolvePath (ITaskItem item, string path)
+		{
+			if (string.IsNullOrEmpty (path))
+				return path;
+
+			path = PathUtils.ConvertToMacPath (path);
+			if (Path.IsPathRooted (path))
+				return path;
+
+			var sourceProjectPath = GetNonEmptyStringOrFallback (item, "SourceProjectPath", out var foundSourceProjectPath, "");
+			if (!foundSourceProjectPath)
+				return path;
+
+			return Path.Combine (sourceProjectPath, path);
+		}
+
 		protected string GetNonEmptyStringOrFallback (ITaskItem item, string metadataName, string fallbackValue, string? fallbackName = null, bool required = false)
 		{
 			return GetNonEmptyStringOrFallback (item, metadataName, out var _, fallbackValue, fallbackName, required);

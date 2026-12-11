@@ -13,88 +13,101 @@ namespace VideoToolbox {
 	// untyped enum -> VTErrors.h
 	/// <summary>Possible VideoToolbox API errors.</summary>
 	public enum VTStatus {
-		/// <summary>To be added.</summary>
+		/// <summary>No error.</summary>
 		Ok,
-		/// <summary>To be added.</summary>
+		/// <summary>The property isn't supported.</summary>
 		PropertyNotSupported = -12900,
-		/// <summary>To be added.</summary>
+		/// <summary>The property is read-only.</summary>
 		PropertyReadOnly = -12901,
-		/// <summary>To be added.</summary>
+		/// <summary>A parameter is invalid.</summary>
 		Parameter = -12902,
-		/// <summary>To be added.</summary>
+		/// <summary>The session is invalid, for example because it was invalidated.</summary>
 		InvalidSession = -12903,
-		/// <summary>To be added.</summary>
+		/// <summary>A memory allocation failed.</summary>
 		AllocationFailed = -12904,
-		/// <summary>To be added.</summary>
+		/// <summary>The pixel transfer isn't supported.</summary>
 		PixelTransferNotSupported = -12905,
-		/// <summary>To be added.</summary>
+		/// <summary>A suitable video decoder couldn't be found.</summary>
 		CouldNotFindVideoDecoder = -12906,
-		/// <summary>To be added.</summary>
+		/// <summary>The video decoder or encoder instance couldn't be created.</summary>
 		CouldNotCreateInstance = -12907,
-		/// <summary>To be added.</summary>
+		/// <summary>A suitable video encoder couldn't be found.</summary>
 		CouldNotFindVideoEncoder = -12908,
-		/// <summary>To be added.</summary>
+		/// <summary>The video decoder received bad data.</summary>
 		VideoDecoderBadData = -12909,
-		/// <summary>To be added.</summary>
+		/// <summary>The video decoder doesn't support the data format.</summary>
 		VideoDecoderUnsupportedDataFormat = -12910,
-		/// <summary>To be added.</summary>
+		/// <summary>The video decoder malfunctioned.</summary>
 		VideoDecoderMalfunction = -12911,
-		/// <summary>To be added.</summary>
+		/// <summary>The video encoder malfunctioned.</summary>
 		VideoEncoderMalfunction = -12912,
-		/// <summary>To be added.</summary>
+		/// <summary>The video decoder isn't available right now.</summary>
 		VideoDecoderNotAvailableNow = -12913,
-		/// <summary>To be added.</summary>
+		/// <summary>Pixel rotation isn't supported. Use <see cref="PixelRotationNotSupported" /> instead.</summary>
 		[Obsolete ("Use PixelRotationNotSupported enum value instead.")]
 		ImageRotationNotSupported = -12914,
+		/// <summary>Pixel rotation isn't supported.</summary>
 		PixelRotationNotSupported = -12914,
-		/// <summary>To be added.</summary>
+		/// <summary>The video encoder isn't available right now.</summary>
 		VideoEncoderNotAvailableNow = -12915,
-		/// <summary>To be added.</summary>
+		/// <summary>Changing the format description isn't supported.</summary>
 		FormatDescriptionChangeNotSupported = -12916,
-		/// <summary>To be added.</summary>
+		/// <summary>The source doesn't have enough color data.</summary>
 		InsufficientSourceColorData = -12917,
-		/// <summary>To be added.</summary>
+		/// <summary>The color correction data couldn't be created.</summary>
 		CouldNotCreateColorCorrectionData = -12918,
-		/// <summary>To be added.</summary>
+		/// <summary>The ColorSync transform conversion failed.</summary>
 		ColorSyncTransformConvertFailed = -12919,
-		/// <summary>To be added.</summary>
+		/// <summary>The video decoder isn't authorized to decode the content.</summary>
 		VideoDecoderAuthorization = -12210,
-		/// <summary>To be added.</summary>
+		/// <summary>The video encoder isn't authorized to encode the content.</summary>
 		VideoEncoderAuthorization = -12211,
-		/// <summary>To be added.</summary>
+		/// <summary>The pixel transfer for color correction failed.</summary>
 		ColorCorrectionPixelTransferFailed = -12212,
-		/// <summary>To be added.</summary>
+		/// <summary>The identifier of the multi-pass storage doesn't match.</summary>
 		MultiPassStorageIdentifierMismatch = -12913,
-		/// <summary>To be added.</summary>
+		/// <summary>The multi-pass storage is invalid.</summary>
 		MultiPassStorageInvalid = -12214,
-		/// <summary>To be added.</summary>
+		/// <summary>The frame silo received a frame with an invalid timestamp.</summary>
 		FrameSiloInvalidTimeStamp = -12215,
-		/// <summary>To be added.</summary>
+		/// <summary>The time range for the frame silo is invalid.</summary>
 		FrameSiloInvalidTimeRange = -12216,
-		/// <summary>To be added.</summary>
+		/// <summary>A suitable temporal filter couldn't be found.</summary>
 		CouldNotFindTemporalFilter = -12217,
-		/// <summary>To be added.</summary>
+		/// <summary>The pixel transfer isn't permitted.</summary>
 		PixelTransferNotPermitted = -12218,
-		/// <summary>To be added.</summary>
+		/// <summary>The image rotation for color correction failed.</summary>
 		ColorCorrectionImageRotationFailed = -12219,
-		/// <summary>To be added.</summary>
+		/// <summary>The video decoder was removed.</summary>
 		VideoDecoderRemoved = -17690,
+		/// <summary>The session malfunctioned.</summary>
 		SessionMalfunction = -17691,
+		/// <summary>The video decoder requires Rosetta to run.</summary>
 		[MacCatalyst (13, 1)]
 		DecoderNeedsRosetta = -17692,
+		/// <summary>The video encoder requires Rosetta to run.</summary>
 		[MacCatalyst (13, 1)]
 		EncoderNeedsRosetta = -17693,
+		/// <summary>The video decoder is missing a reference frame needed to decode the frame.</summary>
 		[iOS (15, 0), MacCatalyst (15, 0), TV (15, 0)]
 		VideoDecoderReferenceMissing = -17694,
+		/// <summary>The video decoder couldn't send a message to the output callback.</summary>
 		[iOS (15, 0), MacCatalyst (15, 0), TV (15, 0)]
 		VideoDecoderCallbackMessaging = -17695,
+		/// <summary>The video decoder failed with an unknown error.</summary>
 		[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 		VideoDecoderUnknownErr = -17696,
+		/// <summary>The video decoder or encoder extension is disabled.</summary>
 		ExtensionDisabledErr = -17697,
+		/// <summary>The video layer identifiers for the MV-HEVC (multiview HEVC) video encoder don't match.</summary>
 		VideoEncoderMVHEVCVideoLayerIDsMismatchErr = -17698,
+		/// <summary>The tagged buffer group couldn't be output.</summary>
 		CouldNotOutputTaggedBufferGroupErr = -17699,
+		/// <summary>A suitable video decoder or encoder extension couldn't be found.</summary>
 		CouldNotFindExtensionErr = -19510,
+		/// <summary>A video decoder or encoder extension conflicts with another extension.</summary>
 		ExtensionConflictErr = -19511,
+		/// <summary>The video encoder requires the auto white balance to be locked, but it isn't.</summary>
 		VideoEncoderAutoWhiteBalanceNotLockedErr = -19512,
 	}
 

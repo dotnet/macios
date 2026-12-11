@@ -242,12 +242,13 @@ namespace GameKit {
 		FriendRequestNotAvailable = 103,
 	}
 
+	/// <summary>An enumeration whose values specify whether a player is connected to a <see cref="GameKit.GKGameSession" />.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum GKConnectionState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The player isn't connected.</summary>
 		NotConnected,
-		/// <summary>To be added.</summary>
+		/// <summary>The player is connected.</summary>
 		Connected,
 	}
 

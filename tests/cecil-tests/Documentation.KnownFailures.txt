@@ -49041,7 +49041,6 @@ T:GameKit.GKChallengeDefinitionLoadImageHandler
 T:GameKit.GKChallengePredicate
 T:GameKit.GKChallengesViewController
 T:GameKit.GKCloudPlayer
-T:GameKit.GKConnectionState
 T:GameKit.GKDialogController
 T:GameKit.GKEntriesForPlayerScopeHandler
 T:GameKit.GKEntriesForPlayersHandler

@@ -20,6 +20,7 @@ namespace Xamarin.MacDev.Tasks {
 		Set
 	}
 
+	[MSBuildMultiThreadableTask]
 	public class PropertyListEditor : Task {
 		[Required]
 		public string PropertyList { get; set; } = string.Empty;
@@ -316,7 +317,7 @@ namespace Xamarin.MacDev.Tasks {
 				}
 
 				try {
-					value = new PData (File.ReadAllBytes (Value));
+					value = new PData (File.ReadAllBytes (XamarinTask.GetFullPath (Value)));
 				} catch {
 					Log.LogError (7055, null, MSBStrings.E7055, Value);
 					return false;
@@ -328,7 +329,7 @@ namespace Xamarin.MacDev.Tasks {
 					array.Add (value);
 			} else if (dict is not null) {
 				try {
-					value = new PData (File.ReadAllBytes (Value));
+					value = new PData (File.ReadAllBytes (XamarinTask.GetFullPath (Value)));
 				} catch {
 					Log.LogError (7055, null, MSBStrings.E7055, Value);
 					return false;
@@ -451,7 +452,7 @@ namespace Xamarin.MacDev.Tasks {
 					}
 
 					try {
-						value = PObject.FromFile (Value)!;
+						value = PObject.FromFile (XamarinTask.GetFullPath (Value))!;
 					} catch {
 						Log.LogError (7061, PropertyList, MSBStrings.E7061, Value);
 						return false;
@@ -471,7 +472,7 @@ namespace Xamarin.MacDev.Tasks {
 					}
 
 					try {
-						value = PObject.FromFile (Value)!;
+						value = PObject.FromFile (XamarinTask.GetFullPath (Value))!;
 					} catch {
 						Log.LogError (7061, PropertyList, MSBStrings.E7061, Value);
 						return false;
@@ -486,7 +487,7 @@ namespace Xamarin.MacDev.Tasks {
 				PObject value;
 
 				try {
-					value = PObject.FromFile (Value)!;
+					value = PObject.FromFile (XamarinTask.GetFullPath (Value))!;
 				} catch {
 					Log.LogError (7061, PropertyList, MSBStrings.E7061, Value);
 					return false;
@@ -590,9 +591,10 @@ namespace Xamarin.MacDev.Tasks {
 				return false;
 			}
 
-			if (File.Exists (PropertyList)) {
+			var propertyList = XamarinTask.GetFullPath (PropertyList);
+			if (File.Exists (propertyList)) {
 				try {
-					plist = PObject.FromFile (PropertyList, out binary)!;
+					plist = PObject.FromFile (propertyList, out binary)!;
 				} catch (Exception ex) {
 					Log.LogError (7066, PropertyList, $"Error loading '{PropertyList}': {ex.Message}", PropertyList);
 					return false;
@@ -627,9 +629,9 @@ namespace Xamarin.MacDev.Tasks {
 			if (!Log.HasLoggedErrors) {
 				try {
 					if (plist is PDictionary) {
-						((PDictionary) plist).Save (PropertyList, true, binary);
+						((PDictionary) plist).Save (propertyList, true, binary);
 					} else {
-						File.WriteAllText (PropertyList, plist.ToXml ());
+						File.WriteAllText (propertyList, plist.ToXml ());
 					}
 				} catch (Exception ex) {
 					Log.LogError (7067, PropertyList, $"Error saving '{PropertyList}': {ex.Message}", PropertyList);

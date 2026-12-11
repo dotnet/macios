@@ -37,7 +37,7 @@ namespace Xamarin.MacDev.Tasks {
 
 		internal bool TryOpenPList (string path, [NotNullWhen (true)] out PDictionary? plist)
 		{
-			if (PDictionary.TryOpenFile (path, out plist, out Exception? exception))
+			if (PDictionary.TryOpenFile (GetFullPath (path), out plist, out Exception? exception))
 				return true;
 
 			Log.LogError (null, null, null, path, 0, 0, 0, 0, MSBStrings.E0010 /* Error loading '{0}': {1} */, path, exception.Message);
@@ -315,6 +315,39 @@ namespace Xamarin.MacDev.Tasks {
 				Log.LogError (MSBStrings.E7085 /* The "{0}" task was not given a value for the required parameter "{1}", nor was there a "{2}" metadata on the resource {3}. */, GetType ().Name, fallbackName ?? metadataName, metadataName, item.ItemSpec);
 			foundInMetadata = false;
 			return fallbackValue;
+		}
+
+		// Returns the full path for the specified path, resolving relative paths against the project directory.
+		// We can't use Path.GetFullPath, because it resolves against the process' current directory, which isn't
+		// the project directory in multithreaded builds. TaskItem's 'FullPath' metadata uses MSBuild's per-thread
+		// working directory instead, which is the project directory.
+		// It returns an AbsolutePath, so that the MSBuild task analyzer knows that the result is an absolute path.
+		internal static AbsolutePath GetFullPath (string path)
+		{
+			if (string.IsNullOrEmpty (path))
+				return new AbsolutePath (path);
+			// On macOS, TaskItem would change any backslashes into forward slashes, so only use it to get the project
+			// directory, and then combine it with the path (Path.Combine returns the path as-is if it's absolute).
+			if (Path.DirectorySeparatorChar == '/')
+				return new AbsolutePath (Path.Combine (new TaskItem (".").GetMetadata ("FullPath"), path));
+			try {
+				// On Windows, a path such as '\obj\file' is relative to the root of the current drive, which might not be
+				// the project's drive in multithreaded builds. So add the drive of the project directory.
+				if (IsRelativeToCurrentDriveRoot (path))
+					path = Path.GetPathRoot (new TaskItem (".").GetMetadata ("FullPath")).TrimEnd ('\\', '/') + path;
+				// TaskItem expects an escaped item spec, so escape '%' to make sure nothing in the path is unescaped.
+				return new AbsolutePath (new TaskItem (path.Replace ("%", "%25")).GetMetadata ("FullPath"));
+			} catch (InvalidOperationException) {
+				// The path contains invalid characters. Return it as-is, so that the caller fails the same way it would have before.
+				return new AbsolutePath (path);
+			}
+		}
+
+		// Returns true for paths such as '\obj\file', but not for UNC paths such as '\\server\share'.
+		static bool IsRelativeToCurrentDriveRoot (string path)
+		{
+			static bool IsSeparator (char c) => c == '\\' || c == '/';
+			return IsSeparator (path [0]) && (path.Length == 1 || !IsSeparator (path [1]));
 		}
 
 		protected internal static IEnumerable<ITaskItem> CreateItemsForAllFilesRecursively (params string [] directories)

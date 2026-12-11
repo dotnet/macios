@@ -1,11 +1,10 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
-extern alias Microsoft_Build_Tasks_Core;
-
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Security.Cryptography;
 using System.Text.Json;
 
 using Microsoft.Build.Framework;
@@ -15,6 +14,7 @@ using Xamarin.Utils;
 
 namespace Xamarin.MacDev.Tasks {
 	// Computes SHA-256 hashes for R2R inputs, reusing cached hashes until each file's timestamp or length changes.
+	[MSBuildMultiThreadableTask]
 	public class GetCachedFileHash : XamarinTask {
 		sealed class CacheEntry {
 			public CacheEntry () { }
@@ -38,11 +38,12 @@ namespace Xamarin.MacDev.Tasks {
 
 		public override bool Execute ()
 		{
-			var cacheNeedsWriting = !File.Exists (CacheFile);
+			var cacheFile = GetFullPath (CacheFile);
+			var cacheNeedsWriting = !File.Exists (cacheFile);
 			var cached = new Dictionary<string, CacheEntry> (StringComparer.Ordinal);
 			if (!cacheNeedsWriting) {
 				try {
-					cached = JsonSerializer.Deserialize<Dictionary<string, CacheEntry>> (File.ReadAllText (CacheFile))
+					cached = JsonSerializer.Deserialize<Dictionary<string, CacheEntry>> (File.ReadAllText (cacheFile))
 						?? throw new JsonException (MSBStrings.E7193);
 				} catch (JsonException e) {
 					Log.LogWarning (MSBStrings.W7194, CacheFile, e.Message);
@@ -51,9 +52,9 @@ namespace Xamarin.MacDev.Tasks {
 			}
 
 			var current = new Dictionary<string, CacheEntry> (StringComparer.Ordinal);
-			var filesToHash = new List<ITaskItem> ();
+			var filesToHash = new List<(ITaskItem Item, FileInfo Info)> ();
 			foreach (var file in Files) {
-				var info = new FileInfo (file.ItemSpec);
+				var info = new FileInfo (file.GetMetadata ("FullPath"));
 				if (!info.Exists) {
 					Log.LogError (MSBStrings.E7195, file.ItemSpec);
 					return false;
@@ -72,35 +73,42 @@ namespace Xamarin.MacDev.Tasks {
 						Log.LogWarning (MSBStrings.W7196, info.FullName, CacheFile);
 					}
 				}
-				filesToHash.Add (file);
+				filesToHash.Add ((file, info));
 				current [info.FullName] = new CacheEntry {
 					Length = info.Length,
 					LastWriteTimeUtcTicks = info.LastWriteTimeUtc.Ticks,
 				};
 			}
 
-			if (filesToHash.Count > 0) {
-				var getFileHash = new Microsoft_Build_Tasks_Core::Microsoft.Build.Tasks.GetFileHash {
-					BuildEngine = BuildEngine,
-					Files = filesToHash.ToArray (),
-					Algorithm = "SHA256",
-				};
-				if (!getFileHash.Execute ())
-					return false;
-
-				foreach (var file in filesToHash)
-					current [Path.GetFullPath (file.ItemSpec)].Hash = file.GetMetadata ("FileHash");
+			// Compute the hashes in parallel (like MSBuild's GetFileHash task), and then update the items and the cache on this thread.
+			var hashes = new string [filesToHash.Count];
+			System.Threading.Tasks.Parallel.For (0, filesToHash.Count, i => hashes [i] = ComputeHash (filesToHash [i].Info));
+			for (var i = 0; i < filesToHash.Count; i++) {
+				var (file, info) = filesToHash [i];
+				var hash = hashes [i];
+				file.SetMetadata ("FileHash", hash);
+				file.SetMetadata ("FileHashAlgorithm", "SHA256");
+				current [info.FullName].Hash = hash;
 			}
 
 			if (cacheNeedsWriting || filesToHash.Count > 0 || current.Count != cached.Count) {
-				PathUtils.CreateDirectoryForFile (CacheFile);
-				File.WriteAllText (CacheFile, JsonSerializer.Serialize (current));
+				PathUtils.CreateDirectoryForFile (cacheFile);
+				File.WriteAllText (cacheFile, JsonSerializer.Serialize (current));
 			}
 
 			FilesHashed = filesToHash.Count;
 			Log.LogMessage (MessageImportance.Low, MSBStrings.M7197, FilesHashed, Files.Length);
 			Items = Files;
 			return !Log.HasLoggedErrors;
+		}
+
+		// Computes the hash the same way as MSBuild's GetFileHash task (SHA256, upper-case hex).
+		// We don't use the GetFileHash task, because it resolves relative paths against the current directory.
+		static string ComputeHash (FileInfo file)
+		{
+			using var stream = file.OpenRead ();
+			using var sha = SHA256.Create ();
+			return BitConverter.ToString (sha.ComputeHash (stream)).Replace ("-", "");
 		}
 
 		static bool IsValidHash (string hash)

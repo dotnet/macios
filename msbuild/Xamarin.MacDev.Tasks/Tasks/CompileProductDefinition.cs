@@ -12,6 +12,7 @@ using Xamarin.Utils;
 #nullable enable
 
 namespace Xamarin.MacDev.Tasks {
+	[MSBuildMultiThreadableTask]
 	public class CompileProductDefinition : XamarinTask {
 		#region Inputs
 
@@ -40,7 +41,7 @@ namespace Xamarin.MacDev.Tasks {
 		{
 			PDictionary plist;
 
-			if (File.Exists (ProductDefinition)) {
+			if (File.Exists (GetFullPath (ProductDefinition))) {
 				if (!TryOpenPList (ProductDefinition, out var openedPlist))
 					return false;
 				plist = openedPlist;
@@ -82,7 +83,7 @@ namespace Xamarin.MacDev.Tasks {
 				plist [ProductDefinitionKeys.MinimumSystemVersion] = osVersionArray;
 
 			CompiledProductDefinition = new TaskItem (Path.Combine (OutputDirectory, "Product.plist"));
-			plist.Save (CompiledProductDefinition.ItemSpec, true, false);
+			plist.Save (GetFullPath (CompiledProductDefinition.ItemSpec), true, false);
 
 			return !Log.HasLoggedErrors;
 		}

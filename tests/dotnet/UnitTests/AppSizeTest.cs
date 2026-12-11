@@ -72,17 +72,31 @@ namespace Xamarin.Tests {
 				// ILCompiler (Microsoft.NETCore.Native.Unix.targets) adds these frameworks unconditionally.
 				Framework ("CryptoKit"),
 				Framework ("Network"),
-				Framework ("Security"),
 				// ILCompiler adds these libraries unconditionally on Apple platforms.
 				"/usr/lib/swift/libswiftCore.dylib",
 				"/usr/lib/swift/libswiftFoundation.dylib",
 			};
+			// ILCompiler also adds Security, which is only used on macOS and Mac Catalyst.
+			if (!isDesktop)
+				rv.Add (Framework ("Security"));
 			// ILCompiler adds -lz when using the system zlib, which it does on all platforms except macOS.
 			if (platform != ApplePlatform.MacOSX)
 				rv.Add ("/usr/lib/libz.1.dylib");
 			// ILCompiler adds GSS on all platforms except tvOS.
 			if (platform != ApplePlatform.TVOS)
 				rv.Add (Framework ("GSS"));
+			switch (platform) {
+			case ApplePlatform.MacCatalyst:
+				// The static registrar registers AppKit.ActionDispatcher, which pulls in AppKit.
+				rv.Add ("/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit");
+				break;
+			case ApplePlatform.MacOSX:
+				// We link with clang++, which adds libc++.
+				rv.Add ("/usr/lib/libc++.1.dylib");
+				// Both ILCompiler and Xamarin.Shared.Sdk.targets add -licucore.
+				rv.Add ("/usr/lib/libicucore.A.dylib");
+				break;
+			}
 			rv.Sort (StringComparer.Ordinal);
 			return rv.ToArray ();
 		}

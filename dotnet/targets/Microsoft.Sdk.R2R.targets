@@ -167,14 +167,16 @@
 			AfterTargets="_CreateReadyToRunCompilerArgumentsCacheFile"
 			BeforeTargets="_CreateR2RImages">
 		<!--
-			If an output is missing, or the compiler arguments changed since the last successful compilation (either in
-			this build or in an earlier build that didn't finish), don't touch the outputs, and delete the saved hash so
-			that they're compiled again. _ReadyToRunCompilerArgumentsHash is computed by the .NET SDK (it's empty if the SDK
-			doesn't compute it).
+			Don't touch the outputs if they may be out of date. Instead, delete the saved hash so they're compiled again.
+			That's the case when:
+			* An output is missing. This build will write it, and if the build is cancelled, it may leave a partial file.
+			* The compiler arguments changed since the last successful compilation, in this build or in an earlier build
+			  that didn't finish.
+			_ReadyToRunCompilerArgumentsHash comes from the .NET SDK, and it's empty if the SDK doesn't compute it.
 		-->
-		<!-- A missing output may be replaced by a partially written file if this build is cancelled, so treat it the same way. -->
+		<!-- These are the outputs of _CreateR2RImages, AdditionalOutputs lists the component assemblies of a composite image. -->
 		<ItemGroup>
-			<_R2RExpectedOutputs Include="@(_ReadyToRunCompileList->'%(OutputR2RImage)')" />
+			<_R2RExpectedOutputs Include="%(_ReadyToRunCompileList.OutputR2RImage);%(_ReadyToRunCompileList.OutputPDBImage);%(_ReadyToRunCompileList.AdditionalOutputs)" />
 			<_R2RMissingOutputs Include="@(_R2RExpectedOutputs)" Exclude="@(_R2RExpectedOutputs->Exists())" />
 		</ItemGroup>
 		<PropertyGroup>
@@ -186,13 +188,7 @@
 		<ItemGroup Condition="'$(_R2ROutputsOutdated)' == 'true'">
 			<_ReadyToRunCompilerInputs Include="$(_R2RInputHashFile)" />
 		</ItemGroup>
-
-		<!-- These are the outputs of _CreateR2RImages, AdditionalOutputs lists the component assemblies of a composite image. -->
-		<ItemGroup Condition="'$(_R2ROutputsOutdated)' != 'true'">
-			<_R2ROutputsToTouch Include="%(_ReadyToRunCompileList.OutputR2RImage);%(_ReadyToRunCompileList.OutputPDBImage);%(_ReadyToRunCompileList.AdditionalOutputs)" />
-		</ItemGroup>
-		<Touch Files="@(_R2ROutputsToTouch)"
-			Condition="Exists('%(_R2ROutputsToTouch.Identity)')" />
+		<Touch Files="@(_R2RExpectedOutputs)" Condition="'$(_R2ROutputsOutdated)' != 'true'" />
 	</Target>
 
 	<!-- A build without assembly filtering writes to the same outputs, so the saved hash doesn't describe them anymore. -->

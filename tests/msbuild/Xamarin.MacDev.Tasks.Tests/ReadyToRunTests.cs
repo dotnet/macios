@@ -56,14 +56,20 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			var pgoPath = Path.Combine (tmp, "profile.mibc");
 			File.WriteAllText (pgoPath, "profile");
 			root.AddItem ("PublishReadyToRunPgoFiles", pgoPath);
-			root.AddItem ("_ReadyToRunCompileList", "App.dll").AddMetadata ("OutputR2RImage", Path.Combine (tmp, "compiled.r2r"));
+			var compileItem = root.AddItem ("_ReadyToRunCompileList", "App.dll");
+			compileItem.AddMetadata ("OutputR2RImage", Path.Combine (tmp, "compiled.r2r"));
+			compileItem.AddMetadata ("AdditionalOutputs", Path.Combine (tmp, "component.dll"));
 			var compileTarget = root.AddTarget ("_CreateR2RImages");
 			compileTarget.Inputs = "@(_ReadyToRunCompilerInputs);" + argumentsCachePath + ";" + Path.Combine (tmp, "App.dll");
-			compileTarget.Outputs = "$(IntermediateOutputPath)compiled.r2r";
+			compileTarget.Outputs = "$(IntermediateOutputPath)compiled.r2r;$(IntermediateOutputPath)component.dll";
 			var compile = compileTarget.AddTask ("WriteLinesToFile");
 			compile.SetParameter ("File", "$(IntermediateOutputPath)compiled.r2r");
 			compile.SetParameter ("Lines", "$(CompilerArguments)");
 			compile.SetParameter ("Overwrite", "true");
+			var compileComponent = compileTarget.AddTask ("WriteLinesToFile");
+			compileComponent.SetParameter ("File", "$(IntermediateOutputPath)component.dll");
+			compileComponent.SetParameter ("Lines", "$(CompilerArguments)");
+			compileComponent.SetParameter ("Overwrite", "true");
 			compileTarget.AddItemGroup ().AddItem ("_ReadyToRunCompilationFailures", "failed").Condition = "'$(FailCompilation)' == 'true'";
 			root.AddImport (Path.Combine (Configuration.RootPath, "dotnet", "targets", "Microsoft.Sdk.R2R.targets"));
 			var project = new Project (root, null, null, Engine.ProjectCollection);
@@ -100,6 +106,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "Retry after interrupted build");
 			Assert.That (instance.GetPropertyValue ("_R2RInputHashChanged"), Is.EqualTo ("true"), "Interrupted build still requires recompilation");
 			var outputPath = Path.Combine (tmp, "compiled.r2r");
+			var componentPath = Path.Combine (tmp, "component.dll");
 			File.WriteAllText (outputPath, "stale");
 			File.SetLastWriteTimeUtc (outputPath, System.DateTime.UtcNow.AddMinutes (1));
 			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Retried compilation");
@@ -154,14 +161,14 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Build with the generated PGO profile");
 			Assert.That (hashPath, Does.Exist, "Saved hash with the generated PGO profile");
 
-			File.Delete (outputPath);
+			File.Delete (componentPath);
 			instance = project.CreateProjectInstance ();
 			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateReadyToRunCompilerArgumentsCacheFile" }, new [] { logger }), Is.True, "Interrupted build with a missing output");
 			Assert.That (hashPath, Does.Not.Exist, "A missing output invalidates the saved hash");
-			File.WriteAllText (outputPath, "stale");
+			File.WriteAllText (componentPath, "stale");
 			instance = project.CreateProjectInstance ();
 			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Retry after a missing output");
-			Assert.That (File.ReadAllText (outputPath).Trim (), Is.EqualTo ("initial"), "A partially written output is compiled again");
+			Assert.That (File.ReadAllText (componentPath).Trim (), Is.EqualTo ("initial"), "A partially written output is compiled again");
 
 			project.SetProperty ("CompilerArguments", "changed");
 			instance = project.CreateProjectInstance ();
@@ -185,7 +192,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 
 			project.SetProperty ("FilterReadyToRunAssemblies", "false");
 			instance = project.CreateProjectInstance ();
-			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Build without filtering");
+			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Build without filtering");
 			Assert.That (hashPath, Does.Not.Exist, "A build without filtering deletes the saved hash");
 		}
 	}

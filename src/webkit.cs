@@ -7208,16 +7208,29 @@ namespace WebKit {
 	/// <summary>Enumerates the media playback states of a web view.</summary>
 	[iOS (14, 5)]
 	[MacCatalyst (14, 5)]
+#if XAMCORE_5_0
 	[Native]
+#else
+	[Native (ConvertToNative = "global::WebKit.WKMediaPlaybackStateExtensions.ToNative", ConvertToManaged = "global::WebKit.WKMediaPlaybackStateExtensions.ToManaged")]
+#endif
 	enum WKMediaPlaybackState : ulong {
 		/// <summary>The web view has no media playback.</summary>
-		None,
+		None = 0,
+#if XAMCORE_5_0
 		/// <summary>Media is paused.</summary>
-		Paused,
+		Paused = 2,
 		/// <summary>Media is suspended.</summary>
-		Suspended,
+		Suspended = 3,
 		/// <summary>Media is playing.</summary>
-		Playing,
+		Playing = 1,
+#else
+		/// <summary>Media is paused.</summary>
+		Paused = 1,
+		/// <summary>Media is suspended.</summary>
+		Suspended = 2,
+		/// <summary>Media is playing.</summary>
+		Playing = 3,
+#endif
 	}
 
 	interface IWKDownloadDelegate { }

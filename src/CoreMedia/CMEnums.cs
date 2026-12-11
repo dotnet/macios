@@ -371,16 +371,17 @@ namespace CoreMedia {
 		Invalidated = -12744,
 	}
 
+	/// <summary>Enumerates the lens stabilization status of a still image capture.</summary>
 	public enum LensStabilizationStatus {
-		/// <summary>To be added.</summary>
+		/// <summary>The lens stabilization module was active for the duration of the capture.</summary>
 		Active,
-		/// <summary>To be added.</summary>
+		/// <summary>The motion of the device or the duration of the capture was outside of what the lens stabilization module could compensate for.</summary>
 		OutOfRange,
-		/// <summary>To be added.</summary>
+		/// <summary>The lens stabilization module was unavailable. It may become available later.</summary>
 		Unavailable,
-		/// <summary>To be added.</summary>
+		/// <summary>The lens stabilization module wasn't used for the capture.</summary>
 		Off,
-		/// <summary>To be added.</summary>
+		/// <summary>No lens stabilization information is available, for example because the camera doesn't have a lens stabilization module.</summary>
 		None,
 	}
 

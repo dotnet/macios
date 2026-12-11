@@ -48388,7 +48388,6 @@ T:CoreMedia.CMFormatDescriptionPixelAspectRatio
 T:CoreMedia.CMFormatDescriptionPixelAspectRatioKeys
 T:CoreMedia.CMHevcTemporalLevelInfoSettings
 T:CoreMedia.CMMetadataFormatDescription
-T:CoreMedia.LensStabilizationStatus
 T:CoreMidi.Midi2DeviceInfo
 T:CoreMidi.Midi2DeviceManufacturer
 T:CoreMidi.Midi2DeviceRevisionLevel

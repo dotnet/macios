@@ -112,7 +112,7 @@ namespace VideoToolbox {
 	}
 
 	// uint32_t -> VTErrors.h
-	/// <summary>Flags to control encoder in a decompression session</summary>
+	/// <summary>Flags to control the decoder in a decompression session.</summary>
 	[Flags]
 	public enum VTDecodeFrameFlags : uint {
 		/// <summary>No flags.</summary>

@@ -517,7 +517,6 @@ namespace GameKit {
 	}
 
 	/// <summary>Enumerates responses to game play invitations.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum GKInviteRecipientResponse : long {
 		/// <summary>The recipient accepted.</summary>
@@ -528,7 +527,7 @@ namespace GameKit {
 		Failed = 2,
 		/// <summary>The versions of the game that are owned by the host and recipient are incompatible.</summary>
 		Incompatible = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The recipient couldn't be reached.</summary>
 		UnableToConnect = 4,
 		/// <summary>The recipient did not answer.</summary>
 		NoAnswer = 5,

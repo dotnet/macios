@@ -395,13 +395,13 @@ namespace VideoToolbox {
 	// Strongly Typed kVTPropertyTypeKey
 	/// <summary>Strongly typed set of options.</summary>
 	public enum VTPropertyType {
-		/// <summary>To be added.</summary>
+		/// <summary>The property type isn't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>The property value is one of a list of strings.</summary>
 		Enumeration,
-		/// <summary>To be added.</summary>
+		/// <summary>The property value is a Boolean.</summary>
 		Boolean,
-		/// <summary>To be added.</summary>
+		/// <summary>The property value is a number.</summary>
 		Number,
 	}
 

@@ -33047,11 +33047,30 @@ namespace AppKit {
 		[Export ("openGLContextForPixelFormat:")]
 		NSOpenGLContext GetOpenGLContext (NSOpenGLPixelFormat pixelFormat);
 
+		/// <summary>Determines whether the layer can draw a frame for the specified display time.</summary>
+		/// <param name="context">The OpenGL context for drawing.</param>
+		/// <param name="pixelFormat">The pixel format of the OpenGL context.</param>
+		/// <param name="t">The time in the layer's local time space.</param>
+		/// <param name="ts">The display timestamp for the frame. This value is not modified.</param>
+		/// <returns><see langword="true" /> if the layer can draw the frame; otherwise, <see langword="false" />.</returns>
 		[Export ("canDrawInOpenGLContext:pixelFormat:forLayerTime:displayTime:")]
+#if XAMCORE_5_0
+		bool CanDraw (NSOpenGLContext context, NSOpenGLPixelFormat pixelFormat, double t, in CVTimeStamp ts);
+#else
 		bool CanDraw (NSOpenGLContext context, NSOpenGLPixelFormat pixelFormat, double t, ref CVTimeStamp ts);
+#endif
 
+		/// <summary>Draws the layer's content for the specified display time.</summary>
+		/// <param name="context">The OpenGL context in which to draw.</param>
+		/// <param name="pixelFormat">The pixel format of the OpenGL context.</param>
+		/// <param name="t">The time in the layer's local time space.</param>
+		/// <param name="ts">The display timestamp for the frame. This value is not modified.</param>
 		[Export ("drawInOpenGLContext:pixelFormat:forLayerTime:displayTime:")]
+#if XAMCORE_5_0
+		void Draw (NSOpenGLContext context, NSOpenGLPixelFormat pixelFormat, double t, in CVTimeStamp ts);
+#else
 		void Draw (NSOpenGLContext context, NSOpenGLPixelFormat pixelFormat, double t, ref CVTimeStamp ts);
+#endif
 	}
 
 	[NoMacCatalyst]

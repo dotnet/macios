@@ -256,15 +256,18 @@ namespace CoreMedia {
 			/* CMSampleBufferRef* */ IntPtr* bufOut
 		);
 
-		/// <param name="imageBuffer">To be added.</param>
-		///         <param name="dataReady">To be added.</param>
-		///         <param name="formatDescription">To be added.</param>
-		///         <param name="sampleTiming">To be added.</param>
-		///         <param name="error">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Creates a sample buffer containing an image and its timing information.</summary>
+		/// <param name="imageBuffer">The image data to include in the sample buffer.</param>
+		/// <param name="dataReady">Whether the image data is ready for use.</param>
+		/// <param name="formatDescription">The video format description matching the image buffer.</param>
+		/// <param name="sampleTiming">The duration, presentation time, and decode time of the image. This value is not modified.</param>
+		/// <param name="error">The native result code, or <see cref="CMSampleBufferError.None" /> on success.</param>
+		/// <returns>The sample buffer, or <see langword="null" /> if creation fails.</returns>
+#if XAMCORE_5_0
+		public static CMSampleBuffer? CreateForImageBuffer (CVImageBuffer imageBuffer, bool dataReady, CMVideoFormatDescription formatDescription, in CMSampleTimingInfo sampleTiming, out CMSampleBufferError error)
+#else
 		public static CMSampleBuffer? CreateForImageBuffer (CVImageBuffer imageBuffer, bool dataReady, CMVideoFormatDescription formatDescription, CMSampleTimingInfo sampleTiming, out CMSampleBufferError error)
+#endif
 		{
 			if (imageBuffer is null)
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (imageBuffer));
@@ -273,12 +276,17 @@ namespace CoreMedia {
 
 			IntPtr buffer;
 			unsafe {
+#if XAMCORE_5_0
+				fixed (CMSampleTimingInfo* sampleTimingPtr = &sampleTiming)
+#else
+				CMSampleTimingInfo* sampleTimingPtr = &sampleTiming;
+#endif
 				error = CMSampleBufferCreateForImageBuffer (
 							IntPtr.Zero,
 							imageBuffer.Handle, dataReady.AsByte (),
 							IntPtr.Zero, IntPtr.Zero,
 							formatDescription.Handle,
-							&sampleTiming,
+							sampleTimingPtr,
 							&buffer);
 				GC.KeepAlive (imageBuffer);
 				GC.KeepAlive (formatDescription);
@@ -909,19 +917,22 @@ namespace CoreMedia {
 			/* const CMSampleTimingInfo * CM_NONNULL */ CMSampleTimingInfo* sampleTiming,
 			/* CMSampleBufferRef* */ IntPtr* sBufOut);
 
-		/// <param name="imageBuffer">To be added.</param>
-		///         <param name="formatDescription">To be added.</param>
-		///         <param name="sampleTiming">To be added.</param>
-		///         <param name="error">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Creates a sample buffer whose image data is ready for use.</summary>
+		/// <param name="imageBuffer">The ready image data to include in the sample buffer.</param>
+		/// <param name="formatDescription">The format description matching the image buffer.</param>
+		/// <param name="sampleTiming">The duration, presentation time, and decode time of the image. This value is not modified.</param>
+		/// <param name="error">The native result code, or <see cref="CMSampleBufferError.None" /> on success.</param>
+		/// <returns>The sample buffer, or <see langword="null" /> if creation fails.</returns>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]
 		public static CMSampleBuffer? CreateReadyWithImageBuffer (CVImageBuffer imageBuffer,
+#if XAMCORE_5_0
+			CMFormatDescription formatDescription, in CMSampleTimingInfo sampleTiming, out CMSampleBufferError error)
+#else
 			CMFormatDescription formatDescription, ref CMSampleTimingInfo sampleTiming, out CMSampleBufferError error)
+#endif
 		{
 			if (imageBuffer is null)
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (imageBuffer));

@@ -114,17 +114,32 @@ namespace AudioUnit {
 		}
 	}
 
-	/// <include file="../../docs/api/AudioUnit/RenderDelegate.xml" path="/Documentation/Docs[@DocId='T:AudioUnit.RenderDelegate']/*" />
+	/// <summary>Provides audio samples or receives render notifications from an audio unit or audio graph.</summary>
+	/// <param name="actionFlags">Flags describing the rendering operation.</param>
+	/// <param name="timeStamp">The time at which the requested audio will be rendered.</param>
+	/// <param name="busNumber">The bus involved in the rendering operation.</param>
+	/// <param name="numberFrames">The number of audio frames involved in the rendering operation.</param>
+	/// <param name="data">The audio buffers for the rendering operation. Fill these buffers when supplying audio, or inspect them when handling render notifications. Use them only during the callback.</param>
+	/// <returns><see cref="AudioUnitStatus.OK" /> on success, or an error code.</returns>
+	/// <remarks>When rendering in realtime, the callback must not block.</remarks>
+#if XAMCORE_5_0
+	public delegate AudioUnitStatus RenderDelegate (AudioUnitRenderActionFlags actionFlags, in AudioTimeStamp timeStamp, uint busNumber, uint numberFrames, AudioBuffers data);
+#else
 	public delegate AudioUnitStatus RenderDelegate (AudioUnitRenderActionFlags actionFlags, AudioTimeStamp timeStamp, uint busNumber, uint numberFrames, AudioBuffers data);
-	/// <param name="actionFlags">To be added.</param>
-	///     <param name="timeStamp">To be added.</param>
-	///     <param name="busNumber">To be added.</param>
-	///     <param name="numberFrames">To be added.</param>
-	///     <param name="audioUnit">To be added.</param>
-	///     <summary>Callback used with <see cref="AudioUnit.SetInputCallback(InputDelegate,AudioUnitScopeType,System.UInt32)" />.</summary>
-	///     <returns>To be added.</returns>
-	///     <remarks>To be added.</remarks>
+#endif
+	/// <summary>Receives input notifications registered with <see cref="AudioUnit.SetInputCallback(InputDelegate,AudioUnitScopeType,System.UInt32)" />.</summary>
+	/// <param name="actionFlags">Flags describing the rendering operation.</param>
+	/// <param name="timeStamp">The timestamp of the available input audio.</param>
+	/// <param name="busNumber">The bus providing input audio.</param>
+	/// <param name="numberFrames">The number of available audio frames.</param>
+	/// <param name="audioUnit">The audio unit providing the input. Call its <see cref="AudioUnit.Render" /> method to retrieve the audio data.</param>
+	/// <returns><see cref="AudioUnitStatus.OK" /> on success, or an error code.</returns>
+	/// <remarks>When rendering in realtime, the callback must not block.</remarks>
+#if XAMCORE_5_0
+	public delegate AudioUnitStatus InputDelegate (AudioUnitRenderActionFlags actionFlags, in AudioTimeStamp timeStamp, uint busNumber, uint numberFrames, AudioUnit audioUnit);
+#else
 	public delegate AudioUnitStatus InputDelegate (AudioUnitRenderActionFlags actionFlags, AudioTimeStamp timeStamp, uint busNumber, uint numberFrames, AudioUnit audioUnit);
+#endif
 
 	delegate AudioUnitStatus CallbackShared (IntPtr /* void* */ clientData, ref AudioUnitRenderActionFlags /* AudioUnitRenderActionFlags* */ actionFlags, ref AudioTimeStamp /* AudioTimeStamp* */ timeStamp, uint /* UInt32 */ busNumber, uint /* UInt32 */ numberFrames, IntPtr /* AudioBufferList* */ data);
 #endif // !COREBUILD
@@ -473,19 +488,27 @@ namespace AudioUnit {
 		///         <remarks>To be added.</remarks>
 		public bool IsPlaying { get { return _isPlaying; } }
 
-		/// <param name="audioFormat">To be added.</param>
-		///         <param name="scope">To be added.</param>
-		///         <param name="audioUnitElement">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Sets the audio stream format for the specified scope and element.</summary>
+		/// <param name="audioFormat">The audio stream format to set.</param>
+		/// <param name="scope">The scope on which to set the format.</param>
+		/// <param name="audioUnitElement">The element (bus) on which to set the format.</param>
+		/// <returns><see cref="AudioUnitStatus.OK" /> on success, or an error code.</returns>
+#if XAMCORE_5_0
+		public unsafe AudioUnitStatus SetFormat (in AudioToolbox.AudioStreamBasicDescription audioFormat, AudioUnitScopeType scope, uint audioUnitElement = 0)
+#else
 		public unsafe AudioUnitStatus SetFormat (AudioToolbox.AudioStreamBasicDescription audioFormat, AudioUnitScopeType scope, uint audioUnitElement = 0)
+#endif
 		{
+#if XAMCORE_5_0
+			fixed (AudioStreamBasicDescription* formatPtr = &audioFormat)
+#else
+			AudioStreamBasicDescription* formatPtr = &audioFormat;
+#endif
 			return (AudioUnitStatus) AudioUnitSetProperty (Handle,
 							   AudioUnitPropertyIDType.StreamFormat,
 							   scope,
 							   audioUnitElement,
-							   &audioFormat,
+							   formatPtr,
 							   (uint) Marshal.SizeOf<AudioToolbox.AudioStreamBasicDescription> ());
 		}
 
@@ -885,7 +908,11 @@ namespace AudioUnit {
 
 			using (var buffers = new AudioBuffers (data)) {
 				unsafe {
+#if XAMCORE_5_0
+					return render (*actionFlags, in *timeStamp, busNumber, numberFrames, buffers);
+#else
 					return render (*actionFlags, *timeStamp, busNumber, numberFrames, buffers);
+#endif
 				}
 			}
 		}
@@ -932,7 +959,11 @@ namespace AudioUnit {
 			if (!inputs.TryGetValue (busNumber, out var input))
 				return AudioUnitStatus.Uninitialized;
 			unsafe {
+#if XAMCORE_5_0
+				return input (*actionFlags, in *timeStamp, busNumber, numberFrames, au);
+#else
 				return input (*actionFlags, *timeStamp, busNumber, numberFrames, au);
+#endif
 			}
 		}
 
@@ -1044,24 +1075,33 @@ namespace AudioUnit {
 
 		#region Render
 
-		/// <param name="actionFlags">To be added.</param>
-		///         <param name="timeStamp">To be added.</param>
-		///         <param name="busNumber">To be added.</param>
-		///         <param name="numberFrames">To be added.</param>
-		///         <param name="data">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Renders audio frames from the specified output bus.</summary>
+		/// <param name="actionFlags">Flags describing the render request. On return, contains any flags set by the audio unit.</param>
+		/// <param name="timeStamp">The timestamp of the audio frames to render.</param>
+		/// <param name="busNumber">The output bus from which to render audio.</param>
+		/// <param name="numberFrames">The number of audio frames to render.</param>
+		/// <param name="data">The buffer list that receives the rendered audio.</param>
+		/// <returns><see cref="AudioUnitStatus.OK" /> on success, or an error code.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="data" /> is <see langword="null" /> or has a null native buffer list.</exception>
+#if XAMCORE_5_0
+		public AudioUnitStatus Render (ref AudioUnitRenderActionFlags actionFlags, in AudioTimeStamp timeStamp, uint busNumber, uint numberFrames, AudioBuffers data)
+#else
 		public AudioUnitStatus Render (ref AudioUnitRenderActionFlags actionFlags, AudioTimeStamp timeStamp, uint busNumber, uint numberFrames, AudioBuffers data)
+#endif
 		{
 			if ((IntPtr) data == IntPtr.Zero)
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (data));
 			unsafe {
 				fixed (AudioUnitRenderActionFlags* actionFlagsPtr = &actionFlags) {
+#if XAMCORE_5_0
+					fixed (AudioTimeStamp* timeStampPtr = &timeStamp)
+#else
+					AudioTimeStamp* timeStampPtr = &timeStamp;
+#endif
 					return AudioUnitRender (
 						Handle,
 						actionFlagsPtr,
-						&timeStamp,
+						timeStampPtr,
 						busNumber,
 						numberFrames,
 						(IntPtr) data);
@@ -1244,14 +1284,23 @@ namespace AudioUnit {
 		unsafe static extern AudioUnitStatus AudioUnitSetProperty (IntPtr inUnit, AudioUnitPropertyIDType inID, AudioUnitScopeType inScope, uint inElement,
 			AudioTimeStamp* inData, int inDataSize);
 
-		/// <param name="timeStamp">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Sets the start timestamp for scheduled audio playback.</summary>
+		/// <param name="timeStamp">The timestamp at which the audio unit should begin playing its scheduled audio.</param>
+		/// <returns><see cref="AudioUnitStatus.OK" /> on success, or an error code.</returns>
+		/// <exception cref="ObjectDisposedException">This audio unit has been disposed.</exception>
+#if XAMCORE_5_0
+		public AudioUnitStatus SetScheduleStartTimeStamp (in AudioTimeStamp timeStamp)
+#else
 		public AudioUnitStatus SetScheduleStartTimeStamp (AudioTimeStamp timeStamp)
+#endif
 		{
 			unsafe {
-				return AudioUnitSetProperty (GetCheckedHandle (), AudioUnitPropertyIDType.ScheduleStartTimeStamp, AudioUnitScopeType.Global, 0, &timeStamp, Marshal.SizeOf<AudioTimeStamp> ());
+#if XAMCORE_5_0
+				fixed (AudioTimeStamp* timeStampPtr = &timeStamp)
+#else
+				AudioTimeStamp* timeStampPtr = &timeStamp;
+#endif
+				return AudioUnitSetProperty (GetCheckedHandle (), AudioUnitPropertyIDType.ScheduleStartTimeStamp, AudioUnitScopeType.Global, 0, timeStampPtr, Marshal.SizeOf<AudioTimeStamp> ());
 			}
 		}
 

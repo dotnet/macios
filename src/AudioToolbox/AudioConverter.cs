@@ -432,22 +432,39 @@ namespace AudioToolbox {
 		/// <param name="sourceFormat">Input audio format.</param>
 		/// <param name="destinationFormat">Output audio format.</param>
 		/// <returns>A new <see cref="AudioConverter" /> instance if successful, <see langword="null" /> otherwise.</returns>
+#if XAMCORE_5_0
+		public static AudioConverter? Create (in AudioStreamBasicDescription sourceFormat, in AudioStreamBasicDescription destinationFormat)
+#else
 		public static AudioConverter? Create (AudioStreamBasicDescription sourceFormat, AudioStreamBasicDescription destinationFormat)
+#endif
 		{
 			AudioConverterError res;
 			return Create (sourceFormat, destinationFormat, out res);
 		}
 
-		/// <summary>Creates a new audio converter instance using a specified codec.</summary>
+		/// <summary>Creates an audio converter for the specified input and output formats and reports any error.</summary>
 		/// <param name="sourceFormat">The format of the source audio.</param>
 		/// <param name="destinationFormat">The destination audio format.</param>
-		/// <param name="error">In case of failure, will contain the error code for the failure. Otherwise the value <see cref="AudioConverterError.None" /> will be returned.</param>
+		/// <param name="error">On return, <see cref="AudioConverterError.None" /> if creation succeeded, or an error code otherwise.</param>
 		/// <returns>A new <see cref="AudioConverter" /> instance if successful, <see langword="null" /> otherwise.</returns>
+#if XAMCORE_5_0
+		public static AudioConverter? Create (in AudioStreamBasicDescription sourceFormat, in AudioStreamBasicDescription destinationFormat, out AudioConverterError error)
+#else
 		public static AudioConverter? Create (AudioStreamBasicDescription sourceFormat, AudioStreamBasicDescription destinationFormat, out AudioConverterError error)
+#endif
 		{
 			IntPtr ptr = new IntPtr ();
 			unsafe {
-				error = AudioConverterNew (&sourceFormat, &destinationFormat, &ptr);
+#if XAMCORE_5_0
+				fixed (AudioStreamBasicDescription* sourceFormatPtr = &sourceFormat)
+				fixed (AudioStreamBasicDescription* destinationFormatPtr = &destinationFormat)
+#else
+				AudioStreamBasicDescription* sourceFormatPtr = &sourceFormat;
+				AudioStreamBasicDescription* destinationFormatPtr = &destinationFormat;
+#endif
+				{
+					error = AudioConverterNew (sourceFormatPtr, destinationFormatPtr, &ptr);
+				}
 			}
 			if (error != AudioConverterError.None)
 				return null;
@@ -455,20 +472,32 @@ namespace AudioToolbox {
 			return new AudioConverter (ptr, true);
 		}
 
-		/// <summary>Creates a new audio converter instance using a specified codec.</summary>
+		/// <summary>Creates an audio converter using the specified codecs.</summary>
 		/// <param name="sourceFormat">Input audio format.</param>
 		/// <param name="destinationFormat">Output audio format.</param>
-		/// <param name="descriptions">A list of codec to be used.</param>
+		/// <param name="descriptions">The codecs to use for the conversion.</param>
 		/// <returns>A new <see cref="AudioConverter" /> instance if successful, <see langword="null" /> otherwise.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="descriptions" /> is <see langword="null" />.</exception>
+#if XAMCORE_5_0
+		public static AudioConverter? Create (in AudioStreamBasicDescription sourceFormat, in AudioStreamBasicDescription destinationFormat, AudioClassDescription [] descriptions)
+#else
 		public static AudioConverter? Create (AudioStreamBasicDescription sourceFormat, AudioStreamBasicDescription destinationFormat, AudioClassDescription [] descriptions)
+#endif
 		{
 			if (descriptions is null)
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (descriptions));
 
 			IntPtr ptr = new IntPtr ();
 			unsafe {
+#if XAMCORE_5_0
+				fixed (AudioStreamBasicDescription* sourceFormatPtr = &sourceFormat)
+				fixed (AudioStreamBasicDescription* destinationFormatPtr = &destinationFormat)
+#else
+				AudioStreamBasicDescription* sourceFormatPtr = &sourceFormat;
+				AudioStreamBasicDescription* destinationFormatPtr = &destinationFormat;
+#endif
 				fixed (AudioClassDescription* descriptionsPtr = descriptions) {
-					var res = AudioConverterNewSpecific (&sourceFormat, &destinationFormat, descriptions.Length, descriptionsPtr, &ptr);
+					var res = AudioConverterNewSpecific (sourceFormatPtr, destinationFormatPtr, descriptions.Length, descriptionsPtr, &ptr);
 					if (res != AudioConverterError.None)
 						return null;
 				}
@@ -477,37 +506,54 @@ namespace AudioToolbox {
 			return new AudioConverter (ptr, true);
 		}
 
-		/// <summary>Create a new AudioConverter with the specified options.</summary>
+		/// <summary>Creates an audio converter with the specified options.</summary>
 		/// <param name="sourceFormat">The format of the source audio to be converted.</param>
 		/// <param name="destinationFormat">The format to convert the source audio to.</param>
 		/// <param name="options">Any <see cref="AudioConverterOptions" /> to use.</param>
-		/// <param name="error">In case of failure, will contain the error code for the failure. Otherwise the value <see cref="AudioConverterError.None" /> will be returned.</param>
-		/// <returns>A new AudioConverter instance, or null in case of failure.</returns>
+		/// <param name="error">On return, <see cref="AudioConverterError.None" /> if creation succeeded, or an error code otherwise.</param>
+		/// <returns>A new <see cref="AudioConverter" /> instance, or <see langword="null" /> if creation fails.</returns>
 		[SupportedOSPlatform ("ios18.0")]
 		[SupportedOSPlatform ("maccatalyst18.0")]
 		[SupportedOSPlatform ("macos15.0")]
 		[SupportedOSPlatform ("tvos18.0")]
+#if XAMCORE_5_0
+		public static AudioConverter? Create (in AudioStreamBasicDescription sourceFormat, in AudioStreamBasicDescription destinationFormat, AudioConverterOptions options, out AudioConverterError error)
+#else
 		public static AudioConverter? Create (AudioStreamBasicDescription sourceFormat, AudioStreamBasicDescription destinationFormat, AudioConverterOptions options, out AudioConverterError error)
+#endif
 		{
 			IntPtr ptr = default (IntPtr);
 			unsafe {
-				error = AudioConverterNewWithOptions (&sourceFormat, &destinationFormat, options, &ptr);
+#if XAMCORE_5_0
+				fixed (AudioStreamBasicDescription* sourceFormatPtr = &sourceFormat)
+				fixed (AudioStreamBasicDescription* destinationFormatPtr = &destinationFormat)
+#else
+				AudioStreamBasicDescription* sourceFormatPtr = &sourceFormat;
+				AudioStreamBasicDescription* destinationFormatPtr = &destinationFormat;
+#endif
+				{
+					error = AudioConverterNewWithOptions (sourceFormatPtr, destinationFormatPtr, options, &ptr);
+				}
 			}
 			if (error != AudioConverterError.None)
 				return null;
 			return new AudioConverter (ptr, true);
 		}
 
-		/// <summary>Create a new AudioConverter with the specified options.</summary>
+		/// <summary>Creates an audio converter with the specified options.</summary>
 		/// <param name="sourceFormat">The format of the source audio to be converted.</param>
 		/// <param name="destinationFormat">The format to convert the source audio to.</param>
 		/// <param name="options">Any <see cref="AudioConverterOptions" /> to use.</param>
-		/// <returns>A new AudioConverter instance, or null in case of failure.</returns>
+		/// <returns>A new <see cref="AudioConverter" /> instance, or <see langword="null" /> if creation fails.</returns>
 		[SupportedOSPlatform ("ios18.0")]
 		[SupportedOSPlatform ("maccatalyst18.0")]
 		[SupportedOSPlatform ("macos15.0")]
 		[SupportedOSPlatform ("tvos18.0")]
+#if XAMCORE_5_0
+		public static AudioConverter? Create (in AudioStreamBasicDescription sourceFormat, in AudioStreamBasicDescription destinationFormat, AudioConverterOptions options)
+#else
 		public static AudioConverter? Create (AudioStreamBasicDescription sourceFormat, AudioStreamBasicDescription destinationFormat, AudioConverterOptions options)
+#endif
 		{
 			return Create (sourceFormat, destinationFormat, options, out var _);
 		}

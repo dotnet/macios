@@ -33,11 +33,48 @@ using MidiCIProfileState = Foundation.NSObject;
 #endif
 
 namespace AudioUnit {
+	/// <summary>Renders audio for an audio unit, processing the supplied realtime events.</summary>
+	/// <param name="actionFlags">Flags describing the render request and its result.</param>
+	/// <param name="timestamp">The time of the first output sample. This value is not modified.</param>
+	/// <param name="frameCount">The number of audio frames to render.</param>
+	/// <param name="outputBusNumber">The output bus to render.</param>
+	/// <param name="outputData">The buffers in which to place the rendered audio.</param>
+	/// <param name="realtimeEventListHead">The realtime events to process during rendering.</param>
+	/// <param name="pullInputBlock">The callback used to obtain input audio, or <see langword="null" /> if no input is available.</param>
+	/// <returns><see cref="AudioUnitStatus.OK" /> on success, or an audio unit error.</returns>
+#if XAMCORE_5_0
+	delegate AudioUnitStatus AUInternalRenderBlock (ref AudioUnitRenderActionFlags actionFlags, in AudioTimeStamp timestamp, uint frameCount, nint outputBusNumber, AudioBuffers outputData, AURenderEventEnumerator realtimeEventListHead, [BlockCallback][NullAllowed] AURenderPullInputBlock pullInputBlock);
+#else
 	delegate AudioUnitStatus AUInternalRenderBlock (ref AudioUnitRenderActionFlags actionFlags, ref AudioTimeStamp timestamp, uint frameCount, nint outputBusNumber, AudioBuffers outputData, AURenderEventEnumerator realtimeEventListHead, [BlockCallback][NullAllowed] AURenderPullInputBlock pullInputBlock);
+#endif
+	/// <summary>Renders audio for the specified output bus.</summary>
+	/// <param name="actionFlags">Flags describing the render request and its result.</param>
+	/// <param name="timestamp">The time of the first output sample. This value is not modified.</param>
+	/// <param name="frameCount">The number of audio frames to render.</param>
+	/// <param name="outputBusNumber">The output bus to render.</param>
+	/// <param name="outputData">The buffers in which to place the rendered audio.</param>
+	/// <param name="pullInputBlock">The callback used to obtain input audio, or <see langword="null" /> if no input is available.</param>
+	/// <returns><see cref="AudioUnitStatus.OK" /> on success, or an audio unit error.</returns>
+#if XAMCORE_5_0
+	delegate AudioUnitStatus AURenderBlock (ref AudioUnitRenderActionFlags actionFlags, in AudioTimeStamp timestamp, uint frameCount, nint outputBusNumber, AudioBuffers outputData, [BlockCallback][NullAllowed] AURenderPullInputBlock pullInputBlock);
+#else
 	delegate AudioUnitStatus AURenderBlock (ref AudioUnitRenderActionFlags actionFlags, ref AudioTimeStamp timestamp, uint frameCount, nint outputBusNumber, AudioBuffers outputData, [BlockCallback][NullAllowed] AURenderPullInputBlock pullInputBlock);
+#endif
 
+	/// <summary>Supplies input audio requested by an audio unit's render block.</summary>
+	/// <param name="actionFlags">Flags describing the render request and its result.</param>
+	/// <param name="timestamp">The time of the first input sample. This value is not modified.</param>
+	/// <param name="frameCount">The number of audio frames to supply.</param>
+	/// <param name="inputBusNumber">The input bus requesting audio.</param>
+	/// <param name="inputData">The buffers in which to place the input audio.</param>
+	/// <returns><see cref="AudioUnitStatus.OK" /> on success, or an audio unit error.</returns>
+#if XAMCORE_5_0
+	internal delegate AudioUnitStatus AURenderPullInputBlock (ref AudioUnitRenderActionFlags actionFlags, in AudioTimeStamp timestamp,
+			uint frameCount, nint inputBusNumber, AudioBuffers inputData);
+#else
 	internal delegate AudioUnitStatus AURenderPullInputBlock (ref AudioUnitRenderActionFlags actionFlags, ref AudioTimeStamp timestamp,
 			uint frameCount, nint inputBusNumber, AudioBuffers inputData);
+#endif
 
 	delegate void AUScheduleParameterBlock (AUEventSampleTime eventSampleTime, uint rampDurationSampleFrames, ulong parameterAddress, float value);
 	[MacCatalyst (13, 1)]
@@ -72,12 +109,16 @@ namespace AudioUnit {
 	///     <param name="events">The delivered events.</param>
 	///     <summary>Delegate that records parameter changes as automation events.</summary>
 	delegate void AUParameterRecordingObserver (nint numberOfEvents, ref AURecordedParameterEvent events);
-	/// <param name="actionFlags">The action flags that configure the audio unit rendering process.</param>
-	///     <param name="timestamp">The unconverted, uncompressed HAL time when the input will render.</param>
-	///     <param name="frameCount">The number of available audio frames.</param>
-	///     <param name="inputBusNumber">The input bus index.</param>
-	///     <summary>Delegate that tells an I/O host when input is available.</summary>
+	/// <summary>Notifies an I/O host that input audio is available.</summary>
+	/// <param name="actionFlags">Flags describing the render request and its result.</param>
+	/// <param name="timestamp">The hardware timestamp for the input audio. This value is not modified.</param>
+	/// <param name="frameCount">The number of available audio frames.</param>
+	/// <param name="inputBusNumber">The input bus index.</param>
+#if XAMCORE_5_0
+	delegate void AUInputHandler (ref AudioUnitRenderActionFlags actionFlags, in AudioTimeStamp timestamp, uint frameCount, nint inputBusNumber);
+#else
 	delegate void AUInputHandler (ref AudioUnitRenderActionFlags actionFlags, ref AudioTimeStamp timestamp, uint frameCount, nint inputBusNumber);
+#endif
 	/// <param name="transportStateFlags">The state of the audio transport.</param>
 	///     <param name="currentSamplePosition">The host sample position, in audio unit samples.</param>
 	///     <param name="cycleStartBeatPosition">The starting beat position for the cycle. <see langword="null" /> if not cycling.</param>
@@ -91,7 +132,16 @@ namespace AudioUnit {
 	///       <para>Developers may optionally assign an instance of this class to the <see cref="AUAudioUnit.TransportStateBlock" /> property so that they can call it at the beginning of render cycles to get the transport state at the cycle start.</para>
 	///     </remarks>
 	delegate bool AUHostTransportStateBlock (ref AUHostTransportStateFlags transportStateFlags, ref double currentSamplePosition, ref double cycleStartBeatPosition, ref double cycleEndBeatPosition);
+	/// <summary>Observes an audio unit's rendering cycle.</summary>
+	/// <param name="actionFlags">Flags indicating the rendering stage and status.</param>
+	/// <param name="timestamp">The time of the first sample in the rendering cycle. This value is not modified.</param>
+	/// <param name="frameCount">The number of audio frames in the rendering cycle.</param>
+	/// <param name="outputBusNumber">The output bus being rendered.</param>
+#if XAMCORE_5_0
+	delegate void AURenderObserver (AudioUnitRenderActionFlags actionFlags, in AudioTimeStamp timestamp, uint frameCount, nint outputBusNumber);
+#else
 	delegate void AURenderObserver (AudioUnitRenderActionFlags actionFlags, ref AudioTimeStamp timestamp, uint frameCount, nint outputBusNumber);
+#endif
 	/// <param name="param">The parameter that will be assigned to the value that is converted from <paramref name="str" />.</param>
 	///     <param name="str">The string to convert.</param>
 	///     <summary>Converts <paramref name="str" /> to the appropriate type and assigns it to <paramref name="param" />.</summary>

@@ -1126,7 +1126,57 @@ namespace Test {
 		[Test]
 		public void RefOutParameters ()
 		{
-			BuildFile (Profile.macOSMobile, true, "ref-out-parameters.cs");
+			var bgen = BuildFile (Profile.macOSMobile, true, "ref-out-parameters.cs");
+			var type = bgen.ApiAssembly.MainModule.GetType ("BI1064.RefOutParameters");
+			foreach (var methodName in new [] { "TestMatrix", ".ctor" }) {
+				var method = type.Methods.Single (v => v.Name == methodName && v.Parameters.Count == 1 && v.Parameters [0].Name == "matrix");
+				Assert.That (method.Parameters [0].IsIn, Is.True, methodName);
+				var parameterType = method.Parameters [0].ParameterType;
+				while (parameterType is IModifierType modifier)
+					parameterType = modifier.ElementType;
+				Assert.That (parameterType.IsByReference, Is.True, methodName + " by reference");
+			}
+			var callback = bgen.ApiAssembly.MainModule.GetType ("BI1064.MatrixCallback").Methods.Single (v => v.Name == "Invoke");
+			Assert.That (callback.Parameters [0].IsIn, Is.True, "Callback matrix");
+			Assert.That (callback.Parameters [1].IsIn, Is.True, "Callback enabled");
+			Assert.That (callback.Parameters [2].IsIn, Is.False, "Callback stop");
+
+			var trampolineSource = File.ReadAllText (Path.Combine (bgen.TmpDirectory!, "ObjCRuntime", "Trampolines.g.cs"));
+			Assert.That (trampolineSource, Does.Match (@"bool __xamarin_bool__1 = \*@?enabled != 0;"), "Read readonly boolean");
+			Assert.That (trampolineSource, Does.Contain ("in __xamarin_bool__1, ref __xamarin_bool__2"), "Callback argument directions");
+			Assert.That (trampolineSource, Does.Not.Match (@"\*\s*@?enabled\s*="), "No readonly boolean write-back");
+			Assert.That (trampolineSource, Does.Match (@"\*@?stop = __xamarin_bool__2 \? \(byte\) 1 : \(byte\) 0;"), "Mutable boolean write-back");
+
+			foreach (var typeName in new [] { "IReadonlyProtocol", "ReadonlyProtocolWrapper", "ReadonlyProtocolAdopter", "ReadonlyProtocol_Extensions" }) {
+				var protocolType = bgen.ApiAssembly.MainModule.GetType ("BI1064." + typeName);
+				foreach (var methodName in new [] { "RequiredMatrix", "OptionalMatrix" }) {
+					if (methodName == "OptionalMatrix" && (typeName == "ReadonlyProtocolWrapper" || typeName == "ReadonlyProtocolAdopter"))
+						continue;
+					var method = protocolType.Methods.Single (v => v.Name == methodName);
+					var parameter = method.Parameters.Single (v => v.Name == "matrix");
+					Assert.That (parameter.IsIn, Is.True, $"{typeName}.{methodName} readonly input");
+					var parameterType = parameter.ParameterType;
+					while (parameterType is IModifierType modifier)
+						parameterType = modifier.ElementType;
+					Assert.That (parameterType.IsByReference, Is.True, $"{typeName}.{methodName} by reference");
+					Assert.That (parameterType.GetElementType ().FullName, Is.EqualTo ("CoreGraphics.CGAffineTransform"), $"{typeName}.{methodName} element type");
+				}
+			}
+
+			var protocolSource = File.ReadAllText (Path.Combine (bgen.TmpDirectory!, "BI1064", "ReadonlyProtocol.g.cs"));
+			Assert.That (protocolSource, Does.Contain ("_OptionalMatrix (this, in matrix)"), "Optional readonly forwarding");
+			var protocol = bgen.ApiAssembly.MainModule.GetType ("BI1064.IReadonlyProtocol");
+			var dependencies = protocol.Methods.Single (v => v.IsConstructor && v.IsStatic).CustomAttributes
+				.Where (v => v.AttributeType.FullName == "System.Diagnostics.CodeAnalysis.DynamicDependencyAttribute")
+				.Select (v => v.ConstructorArguments [0].Value)
+				.ToArray ();
+			Assert.That (dependencies, Does.Contain ("RequiredMatrix"), "Required readonly dependency");
+			Assert.That (dependencies, Does.Contain ("OptionalMatrix"), "Optional readonly dependency");
+			foreach (var methodName in new [] { "_RequiredMatrix", "_OptionalMatrix" }) {
+				var method = protocol.Methods.Single (v => v.Name == methodName);
+				Assert.That (method.Parameters.Single (v => v.Name == "matrix").IsIn, Is.True, methodName + " readonly helper input");
+				bgen.AssertApiCallsMethod (method, "void_objc_msgSend_ref_CGAffineTransform", methodName + " native forwarding");
+			}
 		}
 
 		[Test]

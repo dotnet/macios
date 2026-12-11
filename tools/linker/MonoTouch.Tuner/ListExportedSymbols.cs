@@ -158,8 +158,8 @@ namespace Xamarin.Linker.Steps {
 			if (!TryGetRequiredObjectiveCType (DerivedLinkContext, type, out var exportedName))
 				return;
 
-			// NativeAOT leaves the managed input untrimmed. Keep Swift bridges only when an
-			// inlined class lookup survived ILC; retain conservative roots for runtime lookups.
+			// Post-processing reads pre-ILC assemblies, so their Swift bridge types alone do not
+			// prove they survived trimming. Keep roots for class lookups that survived ILC.
 			var app = DerivedLinkContext.App;
 			if (app.XamarinRuntime == XamarinRuntime.NativeAOT &&
 				Configuration.InlineClassGetHandle == InlineClassGetHandleMode.Strict &&

@@ -191,9 +191,8 @@ namespace CoreGraphics {
 		[DllImport (Constants.CoreGraphicsLibrary)]
 		extern static double CGEventSourceGetLocalEventsSuppressionInterval (IntPtr handle);
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the interval during which local events are suppressed after posting an event.</summary>
+		/// <value>The suppression interval, in seconds.</value>
 		public double LocalEventsSuppressionInterval {
 			get {
 				return CGEventSourceGetLocalEventsSuppressionInterval (Handle);
@@ -204,6 +203,8 @@ namespace CoreGraphics {
 		}
 
 #if !XAMCORE_5_0
+		/// <summary>Gets or sets the interval during which local events are suppressed after posting an event.</summary>
+		/// <value>The suppression interval, in seconds.</value>
 		[Obsolete ("Use 'LocalEventsSuppressionInterval' instead.")]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		public double LocalEventsSupressionInterval {

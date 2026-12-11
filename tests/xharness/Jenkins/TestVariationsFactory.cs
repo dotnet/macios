@@ -53,6 +53,16 @@ namespace Xharness.Jenkins {
 			case "dont link":
 				yield return new TestData { Variation = $"{test.ProjectConfiguration} (Dynamic Registrar)", TestVariation = "dynamic-registrar", Ignored = ignore };
 				break;
+			case "link all":
+				if (test.ProjectConfiguration == "Debug") {
+					var ignore_arm64 = ignore;
+					if (test.ProjectPlatform != "iPhone" && !Harness.CanRunArm64)
+						ignore_arm64 = true;
+					yield return new TestData { Variation = "Release (NativeAOT)", TestVariation = "release|nativeaot", Ignored = ignore_arm64, RuntimeIdentifier = is_simulator ? arm64_sim_runtime_identifier : arm64_runtime_identifier };
+					if (!string.IsNullOrEmpty (x64_runtime_identifier))
+						yield return new TestData { Variation = "Release (NativeAOT, x64)", TestVariation = "release|nativeaot", Ignored = !supports_x64 ? true : ignore, RuntimeIdentifier = x64_runtime_identifier };
+				}
+				break;
 			case "monotouch-test":
 				yield return new TestData { Variation = "Debug (dynamic registrar)", TestVariation = "dynamic-registrar", Ignored = ignore };
 				yield return new TestData { Variation = "Debug (all optimizations except UIThread checks, link all)", TestVariation = "all-optimizations-except-uithread-checks|linkall", Ignored = ignore ?? !jenkins.TestSelection.IsEnabled (TestLabel.All) };
@@ -123,7 +133,7 @@ namespace Xharness.Jenkins {
 						await clone.CreateCopyAsync (jenkins.MainLog, processManager, task, HarnessConfiguration.RootDirectory);
 
 						if (!string.IsNullOrEmpty (runtime_identifer))
-							clone.Xml.SetProperty ("RuntimeIdentifier", runtime_identifer);
+							clone.Xml.SetProperty ("RuntimeIdentifier", runtime_identifer, last: false);
 						if (!string.IsNullOrEmpty (test_variation)) {
 							clone.Xml.SetProperty ("TestVariation", test_variation);
 							foreach (var pr in clone.ProjectReferences) {

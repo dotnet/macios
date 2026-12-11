@@ -171,3 +171,6 @@ xcrun -k
 
 # Print disk status after cleaning
 df -h
+
+# make sure the system clock is up-to-date with Apple's servers, otherwise we can get signing failures
+sudo sntp -sS time.apple.com || true

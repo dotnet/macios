@@ -49075,7 +49075,6 @@ T:GameKit.GKNotificationBanner
 T:GameKit.GKPlayer
 T:GameKit.GKScore
 T:GameKit.GKScoreChallenge
-T:GameKit.GKTransportType
 T:GameKit.GKTurnBasedExchange
 T:GameKit.GKTurnBasedExchangeReply
 T:GameKit.GKTurnBasedMatch

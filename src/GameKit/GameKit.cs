@@ -252,12 +252,13 @@ namespace GameKit {
 		Connected,
 	}
 
+	/// <summary>An enumeration whose values specify how data is sent to the players of a <see cref="GameKit.GKGameSession" />.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum GKTransportType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The data is sent quickly, but may not arrive, or may arrive out of order.</summary>
 		Unreliable,
-		/// <summary>To be added.</summary>
+		/// <summary>The data is sent until it's received, and it's guaranteed to arrive in the order it was sent.</summary>
 		Reliable,
 	}
 

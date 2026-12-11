@@ -406,15 +406,6 @@ F:CoreNFC.NFCTagType.Iso7816Compatible
 F:CoreNFC.NFCTagType.MiFare
 F:CoreSpotlight.CSSearchQuerySourceOptions.AllowMail
 F:CoreSpotlight.CSSearchQuerySourceOptions.Default
-F:CoreText.CTFontManagerError.AssetNotFound
-F:CoreText.CTFontManagerError.CancelledByUser
-F:CoreText.CTFontManagerError.DuplicatedName
-F:CoreText.CTFontManagerError.ExceededResourceLimit
-F:CoreText.CTFontManagerError.InsufficientInfo
-F:CoreText.CTFontManagerError.InvalidFilePath
-F:CoreText.CTFontManagerError.MissingEntitlement
-F:CoreText.CTFontManagerError.RegistrationFailed
-F:CoreText.CTFontManagerError.UnsupportedScope
 F:CoreText.CTFontManagerScope.Persistent
 F:CoreText.CTFontOptions.PreventAutoDownload
 F:CoreText.CTFrameProgression.LeftToRight

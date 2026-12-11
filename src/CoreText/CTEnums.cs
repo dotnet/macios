@@ -32,32 +32,41 @@ namespace CoreText {
 	[ErrorDomain ("kCTFontManagerErrorDomain")]
 	// defined as CFIndex (signed long [long] = nint) - /System/Library/Frameworks/CoreText.framework/Headers/CTFontManagerError.h
 	public enum CTFontManagerError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No error.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The file doesn't exist at the specified URL.</summary>
 		FileNotFount = 101,
-		/// <summary>To be added.</summary>
+		/// <summary>The file can't be accessed because of insufficient permissions.</summary>
 		InsufficientPermissions = 102,
-		/// <summary>To be added.</summary>
+		/// <summary>The file isn't in a recognized or supported font file format.</summary>
 		UnrecognizedFormat = 103,
-		/// <summary>To be added.</summary>
+		/// <summary>The file contains invalid font data that could cause system problems.</summary>
 		InvalidFontData = 104,
-		/// <summary>To be added.</summary>
+		/// <summary>The file is already registered in the specified scope.</summary>
 		AlreadyRegistered = 105,
+		/// <summary>The operation failed because of a system limitation.</summary>
 		ExceededResourceLimit = 106,
+		/// <summary>The font asset couldn't be found.</summary>
 		AssetNotFound = 107,
-		/// <summary>To be added.</summary>
+		/// <summary>The file isn't registered in the specified scope.</summary>
 		NotRegistered = 201,
-		/// <summary>To be added.</summary>
+		/// <summary>The font file is in use and can't be unregistered.</summary>
 		InUse = 202,
-		/// <summary>To be added.</summary>
+		/// <summary>The file is required by the system and can't be unregistered.</summary>
 		SystemRequired = 203,
+		/// <summary>The file couldn't be processed because of an unexpected font provider error.</summary>
 		RegistrationFailed = 301,
+		/// <summary>The file couldn't be processed because the provider doesn't have a required entitlement.</summary>
 		MissingEntitlement = 302,
+		/// <summary>The font descriptor doesn't have enough information to specify a font file.</summary>
 		InsufficientInfo = 303,
+		/// <summary>The user cancelled the operation.</summary>
 		CancelledByUser = 304,
+		/// <summary>The file couldn't be registered because a font with the same name is already registered.</summary>
 		DuplicatedName = 305,
+		/// <summary>The file isn't in an allowed location. It must be either in the app bundle or an on-demand resource.</summary>
 		InvalidFilePath = 306,
+		/// <summary>The specified scope isn't supported.</summary>
 		UnsupportedScope = 307,
 	}
 }

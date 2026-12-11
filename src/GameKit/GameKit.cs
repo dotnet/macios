@@ -363,17 +363,16 @@ namespace GameKit {
 	}
 
 	// NSInteger -> GKTurnBasedMatch.h
-	/// <summary>An eumeration whose values specify the status of a turn-based match. (See <see cref="GameKit.GKTurnBasedMatch.Status" />.)</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>An enumeration whose values specify the status of a turn-based match. (See <see cref="GameKit.GKTurnBasedMatch.Status" />.)</summary>
 	[Native]
 	public enum GKTurnBasedMatchStatus : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The status is unknown.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The match is in progress.</summary>
 		Open,
-		/// <summary>To be added.</summary>
+		/// <summary>The match has ended.</summary>
 		Ended,
-		/// <summary>To be added.</summary>
+		/// <summary>The match is still looking for players.</summary>
 		Matching,
 	}
 

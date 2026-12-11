@@ -258,6 +258,16 @@ class MainClass {
 			var targets = BinLog.GetAllTargets (result.BinLogPath);
 			AssertTargetNotExecuted (targets, "_ExecutePrepareAssemblies", "Incremental NativeAOT preparation");
 			AssertTargetNotExecuted (targets, "_ExecutePostprocessAssembliesAfterIlc", "Incremental NativeAOT post-processing");
+
+			var entryPointsPath = Path.Combine (GetObjDir (project_path, platform, runtimeIdentifiers, configuration), "linker-items", "_RegistrarUnmanagedEntryPointsAssembly.items");
+			Assert.That (entryPointsPath, Does.Exist, "Persisted NativeAOT entry-point assemblies");
+			File.Delete (entryPointsPath);
+
+			result = DotNet.AssertBuild (project_path, properties);
+			targets = BinLog.GetAllTargets (result.BinLogPath);
+			AssertTargetExecuted (targets, "_ExecutePrepareAssemblies", "Missing entry-point list reruns preparation");
+			Assert.That (entryPointsPath, Does.Exist, "Restored NativeAOT entry-point assemblies");
+			AssertTargetExecuted (targets, "_XamarinComputeIlcCompileInputs", "ILC reads the restored entry-point list");
 		}
 
 		[TestCase ("trimmable-static", null, null, true)]

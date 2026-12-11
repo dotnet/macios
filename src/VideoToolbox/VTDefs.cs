@@ -380,15 +380,15 @@ namespace VideoToolbox {
 	// Strongly Typed kVTDecompressionPropertyKey_OnlyTheseFrames
 	/// <summary>Strongly typed set of options used by <see cref="VideoToolbox.VTDecompressionProperties.OnlyTheseFrames" />.</summary>
 	public enum VTOnlyTheseFrames {
-		/// <summary>To be added.</summary>
+		/// <summary>The frame filter isn't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>Decode all frames.</summary>
 		AllFrames,
-		/// <summary>To be added.</summary>
+		/// <summary>Decode only frames that can't be dropped.</summary>
 		NonDroppableFrames,
-		/// <summary>To be added.</summary>
+		/// <summary>Decode only I-frames.</summary>
 		IFrames,
-		/// <summary>To be added.</summary>
+		/// <summary>Decode only key frames.</summary>
 		KeyFrames,
 	}
 

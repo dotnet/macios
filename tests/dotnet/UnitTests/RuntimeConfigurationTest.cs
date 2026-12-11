@@ -8,19 +8,19 @@ using System.IO;
 namespace Xamarin.Tests {
 	[TestFixture]
 	public class RuntimeConfigurationTest : TestBaseClass {
-		[Test]
-		public void UniversalCoreClrNonAsciiBundlePath ()
+		[TestCase ("Debug")]
+		[TestCase ("Release")]
+		public void UniversalCoreClrNonAsciiBundlePath (string configuration)
 		{
 			const ApplePlatform platform = ApplePlatform.MacCatalyst;
 			const string runtimeIdentifiers = "maccatalyst-x64;maccatalyst-arm64";
-			const string configuration = "Debug";
 			Configuration.IgnoreIfNotOnMacOS ();
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
 			if (!CanExecute (platform, runtimeIdentifiers))
 				Assert.Ignore ("This test requires running a Mac Catalyst app.");
 
-			var projectPath = GenerateProject (platform, nameof (UniversalCoreClrNonAsciiBundlePath), runtimeIdentifiers, out _);
+			var projectPath = GenerateProject (platform, $"{nameof (UniversalCoreClrNonAsciiBundlePath)}{configuration}", runtimeIdentifiers, out _);
 			var projectDirectory = Path.GetDirectoryName (projectPath) ?? throw new InvalidOperationException ($"No directory found for '{projectPath}'.");
 			File.WriteAllText (Path.Combine (projectDirectory, "Program.cs"), """
 				// Copyright (c) Microsoft Corporation.
@@ -55,6 +55,8 @@ namespace Xamarin.Tests {
 
 			var properties = GetDefaultProperties (runtimeIdentifiers);
 			properties ["Configuration"] = configuration;
+			// The console entry point doesn't use UIKit, but the native runtime needs it.
+			properties ["MtouchLink"] = "None";
 			properties ["UseMonoRuntime"] = "false";
 			DotNet.AssertBuild (projectPath, properties);
 

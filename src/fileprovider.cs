@@ -182,12 +182,16 @@ namespace FileProvider {
 		LocalVersionConflictingWithServer = -2015,
 	}
 
+	/// <summary>Enumerates what happens to the user's data when a domain is removed.</summary>
 	[iOS (16, 0), NoMacCatalyst]
 	[Native]
 	public enum NSFileProviderDomainRemovalMode : long {
+		/// <summary>All data is removed.</summary>
 		RemoveAll = 0,
+		/// <summary>Data that has local changes that weren't uploaded yet is preserved.</summary>
 		[NoiOS, NoMacCatalyst]
 		PreserveDirtyUserData = 1,
+		/// <summary>Data that was downloaded is preserved.</summary>
 		[NoiOS, NoMacCatalyst]
 		PreserveDownloadedUserData = 2,
 	}
@@ -281,25 +285,34 @@ namespace FileProvider {
 		ContentEnumerating = Reading,
 	}
 
+	/// <summary>Enumerates the flags that describe how an item is materialized.</summary>
 	[Flags, NoTV, NoMacCatalyst, NoiOS]
 	[Native]
 	public enum NSFileProviderMaterializationFlags : ulong {
+		/// <summary>The item has known sparse ranges.</summary>
 		KnownSparseRanges = 1uL << 0,
 	}
 
+	/// <summary>Enumerates the options for fetching the contents of an item.</summary>
 	[Flags, NoTV, NoMacCatalyst, NoiOS]
 	[Native]
 	public enum NSFileProviderFetchContentsOptions : ulong {
+		/// <summary>The fetched contents must be of the requested version.</summary>
 		StrictVersioning = 1uL << 0,
 	}
 
+	/// <summary>Enumerates how the contents of an item are downloaded.</summary>
 	[Native]
 	[iOS (16, 0), NoTV, NoMacCatalyst]
 	public enum NSFileProviderContentPolicy : long {
+		/// <summary>The item uses the content policy of its parent.</summary>
 		Inherited,
+		/// <summary>The contents are downloaded when needed.</summary>
 		[NoiOS, NoMacCatalyst]
 		DownloadLazily,
+		/// <summary>The contents are downloaded when needed, and are evicted when the remote version changes.</summary>
 		DownloadLazilyAndEvictOnRemoteUpdate,
+		/// <summary>The contents are downloaded right away and kept downloaded.</summary>
 		[NoiOS, NoMacCatalyst]
 		DownloadEagerlyAndKeepDownloaded,
 	}
@@ -1133,72 +1146,105 @@ namespace FileProvider {
 		NSData BeforeFirstSyncComponent { get; }
 	}
 
+	/// <summary>Enumerates the options for creating an item.</summary>
 	[iOS (16, 0)]
 	[NoMacCatalyst]
 	[Native]
 	[Flags]
 	enum NSFileProviderCreateItemOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0,
+		/// <summary>The item may already exist.</summary>
 		MayAlreadyExist = 1,
+		/// <summary>The system recreates the item because it couldn't apply the extension's deletion: it found a local edit it didn't know about.</summary>
 		DeletionConflicted = 2,
 	}
 
+	/// <summary>Enumerates the options for deleting an item.</summary>
 	[iOS (16, 0)]
 	[NoMacCatalyst]
 	[Native]
 	[Flags]
 	enum NSFileProviderDeleteItemOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0,
+		/// <summary>Deletes the item and all of its children.</summary>
 		Recursive = 1,
 	}
 
+	/// <summary>Enumerates the options for modifying an item.</summary>
 	[iOS (16, 0)]
 	[NoMacCatalyst]
 	[Native]
 	[Flags]
 	enum NSFileProviderModifyItemOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0,
+		/// <summary>The changes may already exist in remote storage, for example when a move merges two directories.</summary>
 		MayAlreadyExist = 1,
+		/// <summary>The modification fails if there's a conflict.</summary>
 		FailOnConflict = 1uL << 1,
+		/// <summary>The presenting application requested an immediate upload.</summary>
 		IsImmediateUploadRequestByPresentingApplication = 1uL << 2,
 	}
 
+	/// <summary>Enumerates the fields of an item.</summary>
 	[iOS (16, 0)]
 	[NoMacCatalyst]
 	[Native]
 	[Flags]
 	enum NSFileProviderItemFields : ulong {
+		/// <summary>The contents.</summary>
 		Contents = 1uL << 0,
+		/// <summary>The file name.</summary>
 		Filename = 1uL << 1,
+		/// <summary>The identifier of the parent item.</summary>
 		ParentItemIdentifier = 1uL << 2,
+		/// <summary>The date the item was last used.</summary>
 		LastUsedDate = 1uL << 3,
+		/// <summary>The tag data.</summary>
 		TagData = 1uL << 4,
+		/// <summary>The favorite rank.</summary>
 		FavoriteRank = 1uL << 5,
+		/// <summary>The creation date.</summary>
 		CreationDate = 1uL << 6,
+		/// <summary>The date the contents were last modified.</summary>
 		ContentModificationDate = 1uL << 7,
+		/// <summary>The file system flags.</summary>
 		FileSystemFlags = 1uL << 8,
+		/// <summary>The extended attributes.</summary>
 		ExtendedAttributes = 1uL << 9,
+		/// <summary>The type and creator codes.</summary>
 		TypeAndCreator = 1uL << 10,
 	}
 
+	/// <summary>Enumerates the options for disconnecting a domain.</summary>
 	[NoMacCatalyst]
 	[NoiOS]
 	[Native]
 	[Flags]
 	enum NSFileProviderManagerDisconnectionOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0,
+		/// <summary>The disconnection is temporary.</summary>
 		Temporary = 1,
 	}
 
+	/// <summary>Enumerates the file system flags of an item.</summary>
 	[iOS (15, 0)]
 	[NoMacCatalyst]
 	[Native]
 	[Flags]
 	enum NSFileProviderFileSystemFlags : ulong {
+		/// <summary>The user can execute the item.</summary>
 		UserExecutable = 1uL << 0,
+		/// <summary>The user can read the item.</summary>
 		UserReadable = 1uL << 1,
+		/// <summary>The user can write the item.</summary>
 		UserWritable = 1uL << 2,
+		/// <summary>The item is hidden.</summary>
 		Hidden = 1uL << 3,
+		/// <summary>The path extension of the item is hidden.</summary>
 		PathExtensionHidden = 1uL << 4,
 	}
 
@@ -1352,11 +1398,14 @@ namespace FileProvider {
 		NSDictionary UserInfo { get; }
 	}
 
+	/// <summary>Enumerates the testing modes of a domain.</summary>
 	[NoTV, iOS (15, 0), NoMacCatalyst]
 	[Flags]
 	[Native]
 	public enum NSFileProviderDomainTestingModes : ulong {
+		/// <summary>Enables the domain automatically.</summary>
 		AlwaysEnabled = 1uL << 0,
+		/// <summary>Disables automatic scheduling and execution, so operations must be run manually. Also disables some of the normal crash guarantees.</summary>
 		Interactive = 1uL << 1,
 	}
 
@@ -1373,17 +1422,26 @@ namespace FileProvider {
 		NSComparisonResult Compare (NSFileProviderDomainVersion otherVersion);
 	}
 
+	/// <summary>Enumerates the types of testing operations.</summary>
 	[NoMacCatalyst]
 	[NoTV, iOS (16, 0)]
 	[Native]
 	public enum NSFileProviderTestingOperationType : long {
+		/// <summary>An ingestion.</summary>
 		Ingestion = 0,
+		/// <summary>A lookup.</summary>
 		Lookup = 1,
+		/// <summary>A creation.</summary>
 		Creation = 2,
+		/// <summary>A modification.</summary>
 		Modification = 3,
+		/// <summary>A deletion.</summary>
 		Deletion = 4,
+		/// <summary>A content fetch.</summary>
 		ContentFetch = 5,
+		/// <summary>An enumeration of children.</summary>
 		ChildrenEnumeration = 6,
+		/// <summary>A collision resolution.</summary>
 		CollisionResolution = 7,
 	}
 
@@ -1439,11 +1497,14 @@ namespace FileProvider {
 		INSFileProviderTestingCollisionResolution GetAsCollisionResolution ();
 	}
 
+	/// <summary>Enumerates the sides of a testing operation.</summary>
 	[NoMacCatalyst]
 	[NoTV, iOS (16, 0)]
 	[Native]
 	public enum NSFileProviderTestingOperationSide : ulong {
+		/// <summary>The disk side.</summary>
 		Disk = 0,
+		/// <summary>The file provider side.</summary>
 		FileProvider = 1,
 	}
 
@@ -1633,10 +1694,13 @@ namespace FileProvider {
 		NSProgress FetchPartialContents (string itemIdentifier, NSFileProviderItemVersion requestedVersion, NSFileProviderRequest request, NSRange requestedRange, nuint alignment, NSFileProviderFetchContentsOptions options, NSFileProviderPartialContentFetchingCompletionHandler completionHandler);
 	}
 
+	/// <summary>Enumerates the known folders a file provider can sync.</summary>
 	[NoTV, iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 	[Native]
 	public enum NSFileProviderKnownFolders : ulong {
+		/// <summary>The Desktop folder.</summary>
 		Desktop = 1 << 0,
+		/// <summary>The Documents folder.</summary>
 		Documents = 1 << 1,
 	}
 
@@ -1699,15 +1763,23 @@ namespace FileProvider {
 		NSUrl GetStateDirectoryUrl (out NSError error);
 	}
 
+	/// <summary>Enumerates why a volume isn't supported.</summary>
 	[NoTV, NoiOS, NoMacCatalyst, Mac (15, 0)]
 	[Native]
 	public enum NSFileProviderVolumeUnsupportedReason : ulong {
+		/// <summary>The volume is supported.</summary>
 		None = 0,
+		/// <summary>The reason is unknown.</summary>
 		Unknown = 1 << 0,
+		/// <summary>The volume isn't an APFS volume.</summary>
 		NonAPFS = 1 << 1,
+		/// <summary>The volume isn't encrypted.</summary>
 		NonEncrypted = 1 << 2,
+		/// <summary>The volume is read-only.</summary>
 		ReadOnly = 1 << 3,
+		/// <summary>The volume is a network volume.</summary>
 		Network = 1 << 4,
+		/// <summary>The volume is quarantined.</summary>
 		Quarantined = 1 << 5,
 	}
 

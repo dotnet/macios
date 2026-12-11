@@ -13,100 +13,73 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="M0001" xml:space="preserve">
-        <value>ツール {0} の実行が開始されました。引数: {1}
-        </value>
+        <value>外部ツールの実行を開始しました #{0}: {1} {2}</value>
     </data>
   <data name="M0002" xml:space="preserve">
-        <value>ツール {0} の実行が完了しました (終了コード = {1})。
-        </value>
-    </data>
-  <data name="E0003" xml:space="preserve">
-        <value>ツール '{0}' の実行でエラーが発生しました: {1}
-        </value>
+        <value>{1} で外部ツールの実行 #{0} を終了しました。終了コードは {2} です。</value>
     </data>
   <data name="E0004" xml:space="preserve">
-        <value>'{0}' の codesign に失敗しました: {1}
-        </value>
+        <value>'{0}' の codesign に失敗しました: {1}</value>
     </data>
   <data name="E0005" xml:space="preserve">
-        <value>'{0}' の codesign に失敗しました
-        </value>
+        <value>'{0}' の codesign に失敗しました</value>
     </data>
   <data name="E0006" xml:space="preserve">
-        <value>  '{0}' が見つかりません。
-        </value>
+        <value>  '{0}' が見つかりません。</value>
     </data>
   <data name="E0007" xml:space="preserve">
-        <value>'{0}' の読み込みでエラーが発生しました: 画像の形式が不明です。
-        </value>
+        <value>'{0}' の読み込みでエラーが発生しました: 画像の形式が不明です。</value>
     </data>
   <data name="E0008" xml:space="preserve">
-        <value>'{2}' に対して iTunesArtwork の大きさ ({0}x{1}) が無効です。
-        </value>
+        <value>'{2}' に対して iTunesArtwork の大きさ ({0}x{1}) が無効です。</value>
     </data>
   <data name="E0009" xml:space="preserve">
-        <value>'{2}' に対して同じ大きさ ({0}x{1}) の iTunesArtwork ファイルが複数検出されました。
-        </value>
+        <value>'{2}' に対して同じ大きさ ({0}x{1}) の iTunesArtwork ファイルが複数検出されました。</value>
     </data>
   <data name="E0010" xml:space="preserve">
-        <value>'{0}' の読み込みエラーです: {1}
-        </value>
+        <value>'{0}' の読み込みでエラーが発生しました: {1}</value>
     </data>
   <data name="E0011" xml:space="preserve">
-        <value>MinimumOSVersion 値 '{0}' を解析できませんでした
-        </value>
+        <value>MinimumOSVersion 値 '{0}' を解析できませんでした</value>
     </data>
   <data name="E0012" xml:space="preserve">
-        <value>TargetArchitectures'{0}' を解析できませんでした
-        </value>
+        <value>TargetArchitectures'{0}' を解析できませんでした</value>
     </data>
   <data name="E0013" xml:space="preserve">
-        <value>'{1}' の {0} SDK がインストールされていません。
-        </value>
+        <value>'{0}' の {1} SDK がインストールされていません。</value>
     </data>
   <data name="E0014" xml:space="preserve">
-        <value>iOS でアプリの起動に失敗する可能性があるため、実行可能ファイル (CFBundleExecutable) の名前 ({0}) の末尾に '.app' を使用することはできません。
-        </value>
+        <value>iOS でアプリの起動に失敗する可能性があるため、実行可能ファイル (CFBundleExecutable) の名前 ({0}) の末尾に '.app' を使用することはできません。</value>
     </data>
   <data name="W0016" xml:space="preserve">
-        <value>watchOS 向けのビルド時に、watchOS 4.3 SDK に対してのみフェイクを作成できます。
-        </value>
+        <value>watchOS 向けのビルド時に、watchOS 4.3 SDK に対してのみフェイクを作成できます。</value>
     </data>
   <data name="M0017" xml:space="preserve">
-        <value>すべての http 読み込みは既に許可されています。
-        </value>
+        <value>すべての http 読み込みは既に許可されています。</value>
     </data>
   <data name="M0018" xml:space="preserve">
-        <value>デバッグをサポートするための任意の HTTP 読み込みが許可されました。
-        </value>
+        <value>デバッグをサポートするための任意の HTTP 読み込みが許可されました。</value>
     </data>
   <data name="W0019" xml:space="preserve">
-        <value>サポートされている iPhone の向きが設定されていません
-        </value>
+        <value>サポートされている iPhone の向きが設定されていません</value>
     </data>
   <data name="W0020" xml:space="preserve">
-        <value>サポートされている iPhone の向きが一致するペアになっていません
-        </value>
+        <value>サポートされている iPhone の向きが一致するペアになっていません</value>
     </data>
   <data name="W0021" xml:space="preserve">
-        <value>サポートされている iPad の向きが設定されていません
-        </value>
+        <value>サポートされている iPad の向きが設定されていません</value>
     </data>
   <data name="W0022" xml:space="preserve">
-        <value>サポートされている iPad の向きがペアになっていません
-        </value>
+        <value>サポートされている iPad の向きがペアになっていません</value>
     </data>
   <data name="E0023" xml:space="preserve">
-        <value>複数の iTunesMetadata.plist を持つことはできません。
-        </value>
+        <value>複数の iTunesMetadata.plist を持つことはできません。</value>
     </data>
   <data name="E0024" xml:space="preserve">
-        <value>設定 plist ファイル '{0}/Settings.bundle/Root.plist' の読み込みでエラーが発生しました: {1}。
-        </value>
+        <value>設定 plist ファイル '{0}/Settings.bundle/Root.plist' の読み込みでエラーが発生しました: {1}。</value>
     </data>
   <data name="E0025" xml:space="preserve">
-        <value>SDK バージョン '{0}' を解析できませんでした
-        </value>
+        <value>SDK バージョン '{0}' を解析できませんでした</value>
     </data>
   <!-- E0026: not used anymore -->
   <!-- E0027: not used anymore -->
@@ -114,10 +87,7 @@
   <!-- E0029: not used anymore -->
   <!-- E0030: not used anymore -->
   <!-- E0031: not used anymore -->
-  <data name="E0032" xml:space="preserve">
-        <value>SDK bin ディレクトリが見つかりませんでした
-        </value>
-    </data>
+  <!-- E0032: not used anymore -->
   <!-- E0033: not used anymore -->
   <!-- E0034: not used anymore -->
   <!-- E0035: not used anymore -->
@@ -130,564 +100,443 @@
   <!-- E0042: not used anymore -->
   <!-- E0043: not used anymore -->
   <data name="E0044" xml:space="preserve">
-        <value>'{0}' に、有効な Xcode アプリ バンドルが見つかりませんでした。Visual Studio の設定 {1} で、Apple SDK の場所を更新してください。
-        </value>
+        <value>'{0}' で有効な Xcode アプリ バンドルが見つかりませんでした。Visual Studio の設定 {1} で、Apple SDK の場所を更新してください。</value>
         <comment>The following are literal names and should not be translated: Xcode, Apple SDK, Visual Studio
 {0} - The selected Xcode / Apple SDK directory.</comment>
     </data>
   <data name="E0044v2" xml:space="preserve">
-        <value>Could not find a valid Xcode app bundle at '{0}'. Please verify that 'xcode-select -p' points to your Xcode installation. For more information see https://aka.ms/macios-missing-xcode.
-        </value>
+        <value>'{0}' で有効な Xcode アプリ バンドルが見つかりませんでした。'xcode-select -p' が Xcode インストールを指していることを確認してください。詳細については、https://aka.ms/macios-missing-xcode を参照してください。</value>
         <comment>The following are literal names and should not be translated: Xcode</comment>
     </data>
   <data name="E0045" xml:space="preserve">
-        <value>有効で使用可能な Xcode Developer パスが見つかりませんでした
-        </value>
+        <value>有効で使用可能な Xcode Developer パスが見つかりませんでした</value>
     </data>
   <data name="E0046" xml:space="preserve">
-        <value>'{0}' が見つかりませんでした
-        </value>
+        <value>'{0}' が見つかりませんでした</value>
     </data>
   <data name="M0047" xml:space="preserve">
-        <value>'{1}' で '{0}' を検索しています
-        </value>
+        <value>'{0}' で '{1}' を検索しています</value>
     </data>
   <data name="E0048" xml:space="preserve">
-        <value>不明な SDK プラットフォームです: {0}
-        </value>
+        <value>不明な SDK プラットフォームです: {0}</value>
     </data>
   <data name="E0049" xml:space="preserve">
-        <value>名前または UUID が {0} のプロビジョニング プロファイルが見つかりませんでした。
-        </value>
+        <value>名前または UUID が {0} のプロビジョニング プロファイルが見つかりませんでした。</value>
     </data>
   <data name="E0050" xml:space="preserve">
-        <value>不明な検索オプションです: {0}
-        </value>
+        <value>不明な検索オプションです: {0}</value>
     </data>
   <data name="W0051" xml:space="preserve">
-        <value>'{0}' のネイティブ参照型が不明です。
-        </value>
+        <value>'{0}' のネイティブ参照型が不明です。</value>
     </data>
   <data name="W0052" xml:space="preserve">
-        <value>動的なネイティブ参照はサポートされていません: '{0}'
-        </value>
+        <value>動的なネイティブ参照はサポートされていません: '{0}'</value>
     </data>
   <data name="E0053" xml:space="preserve">
-        <value>Target architecture ARMv6 is no longer supported. Please select a supported architecture.
-        </value>
+        <value>ターゲット アーキテクチャ ARMv6 はサポートされなくなりました。サポートされているアーキテクチャを選択してください。</value>
     </data>
   <data name="W0054" xml:space="preserve">
-        <value>応答ファイル '{0}' を作成できませんでした: {1}
-        </value>
+        <value>応答ファイル '{0}' を作成できませんでした: {1}</value>
     </data>
   <data name="E0055" xml:space="preserve">
-        <value>Info.plist を読み込めませんでした: {0}
-        </value>
+        <value>Info.plist を読み込めませんでした: {0}</value>
     </data>
   <data name="E0057" xml:space="preserve">
-        <value>無効なアーキテクチャです: '{0}'。
-        </value>
+        <value>無効なアーキテクチャです: '{0}'。</value>
     </data>
   <data name="E0058" xml:space="preserve">
-        <value>ターゲット デバイス情報を解析できませんでした。
-        </value>
+        <value>ターゲット デバイス情報を解析できませんでした。</value>
     </data>
   <data name="E0059" xml:space="preserve">
-        <value>ターゲット デバイスが見つかりません。
-        </value>
+        <value>ターゲット デバイスが見つかりません。</value>
     </data>
   <data name="E0060" xml:space="preserve">
-        <value>デバイス アーキテクチャ情報が見つかりません。
-        </value>
+        <value>デバイス アーキテクチャ情報が見つかりません。</value>
     </data>
   <data name="E0061" xml:space="preserve">
-        <value>無効なターゲット アーキテクチャです: '{0}'
-        </value>
+        <value>無効なターゲット アーキテクチャです: '{0}'</value>
     </data>
   <data name="E0062" xml:space="preserve">
-        <value>デバイスのオペレーティング システム情報が見つかりません。
-        </value>
+        <value>デバイスのオペレーティング システム情報が見つかりません。</value>
     </data>
   <data name="E0063" xml:space="preserve">
-        <value>デバイスのモデル情報が見つかりません。
-        </value>
+        <value>デバイスのモデル情報が見つかりません。</value>
     </data>
   <data name="E0064" xml:space="preserve">
-        <value>iOS のバージョン情報が見つかりません。
-        </value>
+        <value>iOS のバージョン情報が見つかりません。</value>
     </data>
   <data name="E0065" xml:space="preserve">
-        <value>リソース ルール ファイル '{0}' が見つかりません。
-        </value>
+        <value>リソース ルール ファイル '{0}' が見つかりません。</value>
     </data>
   <data name="E0066" xml:space="preserve">
-        <value>SdkVersion '{0}' を解析できませんでした。
-        </value>
+        <value>SdkVersion '{0}' を解析できませんでした。</value>
     </data>
   <data name="E0067" xml:space="preserve">
         <value>Xcode 10 では、watchOS 1 アプリはサポートされていません。watchOS 2 アプリにアップグレードするか、以前のバージョンの Xcode を使用してください。</value>
     </data>
   <data name="E0068" xml:space="preserve">
-        <value>WatchKit アプリケーションをビルドするには、Xcode 6.2 以上をインストールする必要があります。
-        </value>
+        <value>WatchKit アプリケーションをビルドするには、Xcode 6.2 以上をインストールする必要があります。</value>
     </data>
   <data name="E0069" xml:space="preserve">
-        <value>iOS {0} では、WatchKit はサポートされていません。
-        </value>
+        <value>iOS {0} では、WatchKit はサポートされていません。</value>
     </data>
   <data name="E0070" xml:space="preserve">
-        <value>Xcode アプリ バンドルに WatchKit ランチャーが見つかりませんでした。
-        </value>
+        <value>Xcode アプリ バンドルに WatchKit ランチャーが見つかりませんでした。</value>
     </data>
   <data name="W0071" xml:space="preserve">
-        <value>アプリ拡張機能 '{0}' に、メイン アプリ バンドルの CFBundleShortVersionString ({2}) と一致しない CFBundleShortVersionString ({1}) があります
-        </value>
+        <value>アプリ拡張機能 '{0}' に、メイン アプリ バンドルの CFBundleShortVersionString ({1}) と一致しない CFBundleShortVersionString ({2}) があります</value>
     </data>
   <data name="W0072" xml:space="preserve">
-        <value>アプリ拡張機能 '{0}' で CFBundleVersion が指定されていません
-        </value>
+        <value>アプリ拡張機能 '{0}' で CFBundleVersion が指定されていません</value>
     </data>
   <data name="W0073" xml:space="preserve">
-        <value>アプリ拡張機能 '{0}' に、メイン アプリ バンドルの CFBundleVersion ({2}) と一致しない CFBundleVersion ({1}) があります
-        </value>
+        <value>アプリ拡張機能 '{0}' に、メイン アプリ バンドルの CFBundleVersion ({1}) と一致しない CFBundleVersion ({2}) があります</value>
     </data>
   <data name="W0074" xml:space="preserve">
-        <value>アプリ拡張機能 '{0}' に、認識されない NSExtensionPointIdentifier 値 ('{1}') があります。
-        </value>
+        <value>アプリ拡張機能 '{0}' に、認識されない NSExtensionPointIdentifier 値 ('{1}') があります。</value>
     </data>
   <data name="W0075" xml:space="preserve">
-        <value>Watch App '{0}' で CFBundleShortVersionString が指定されていません
-        </value>
+        <value>Watch App '{0}' で CFBundleShortVersionString が指定されていません</value>
     </data>
   <data name="W0076" xml:space="preserve">
-        <value>Watch App '{0}' に、メイン アプリ バンドルの CFBundleShortVersionString ({2}) と一致しない CFBundleShortVersionString ({1}) があります
-        </value>
+        <value>Watch App '{0}' に、メイン アプリ バンドルの CFBundleShortVersionString ({1}) と一致しない CFBundleShortVersionString ({2}) があります</value>
     </data>
   <data name="W0077" xml:space="preserve">
-        <value>Watch App '{0}' で CFBundleVersion が指定されていません
-        </value>
+        <value>Watch App '{0}' で CFBundleVersion が指定されていません</value>
     </data>
   <data name="W0078" xml:space="preserve">
-        <value>Watch App '{0}' に、メイン アプリ バンドルの CFBundleVersion ({2}) と一致しない CFBundleVersion ({1}) があります
-        </value>
+        <value>Watch App '{0}' に、メイン アプリ バンドルの CFBundleVersion ({1}) と一致しない CFBundleVersion ({2}) があります</value>
     </data>
   <data name="W0079" xml:space="preserve">
-        <value>Watch Extension '{0}' で CFBundleShortVersionString が指定されていません
-        </value>
+        <value>Watch Extension '{0}' で CFBundleShortVersionString が指定されていません</value>
     </data>
   <data name="W0080" xml:space="preserve">
-        <value>Watch Extension '{0}' に、メイン アプリ バンドルの CFBundleShortVersionString ({2}) と一致しない CFBundleShortVersionString ({1}) があります
-        </value>
+        <value>Watch Extension '{0}' に、メイン アプリ バンドルの CFBundleShortVersionString ({1}) と一致しない CFBundleShortVersionString ({2}) があります</value>
     </data>
   <data name="W0081" xml:space="preserve">
-        <value>Watch Extension '{0}' で CFBundleVersion が指定されていません
-        </value>
+        <value>Watch Extension '{0}' で CFBundleVersion が指定されていません</value>
     </data>
   <data name="W0082" xml:space="preserve">
-        <value>Watch Extension '{0}' に、メイン アプリ バンドルの CFBundleVersion ({2}) と一致しない CFBundleVersion ({1}) があります
-        </value>
+        <value>Watch Extension '{0}' に、メイン アプリ バンドルの CFBundleVersion ({1}) と一致しない CFBundleVersion ({2}) があります</value>
     </data>
   <!-- E0083: not used anymore -->
   <data name="E0084" xml:space="preserve">
-        <value>パス '{}' に {0} '{1}' SDK が見つかりませんでした
-        </value>
+        <value>パス '{}' に {0} '{1}' SDK が見つかりませんでした</value>
     </data>
-  <data name="E0085" xml:space="preserve">
-        <value>'{2}' に {0} '{1}' SDK usr パスが見つかりませんでした
-        </value>
-        <comment>The provided SDK path is missing a 'usr' directory. The following are literal names and should not be translated: SDK, usr
-{0} - The platform name, such as 'iOS'.
-{1} - The version number of the SDK.
-{2} - The file path of the SDK.</comment>
-    </data>
+  <!-- E0085: not used anymore -->
   <data name="E0086" xml:space="preserve">
-        <value>有効な Xcode Developer パスが見つかりませんでした
-        </value>
+        <value>有効な Xcode Developer パスが見つかりませんでした</value>
     </data>
   <!-- E0087: not used anymore -->
   <!-- E0088: not used anymore -->
   <data name="E0089" xml:space="preserve">
-        <value>認識されないプラットフォームです: {0}
-        </value>
+        <value>認識されないプラットフォームです: {0}</value>
     </data>
   <data name="W0090" xml:space="preserve">
-        <value>資産は資産カタログの一部ではありません: {0}
-        </value>
+        <value>資産は資産カタログの一部ではありません: {0}</value>
     </data>
   <data name="E0091" xml:space="preserve">
-        <value>ファイルが見つかりません: {0}
-        </value>
+        <value>ファイルが見つかりません: {0}</value>
     </data>
   <data name="E0092" xml:space="preserve">
-        <value>無効な JSON です: {0}
-        </value>
+        <value>無効な JSON です: {0}</value>
     </data>
   <data name="E0093" xml:space="preserve">
-        <value>部分的な Info.plist ファイルは生成されませんでした: {0}
-        </value>
+        <value>部分的な Info.plist ファイルは生成されませんでした: {0}</value>
     </data>
   <data name="E0094" xml:space="preserve">
-        <value>{0} ログ ファイル '{1}' を読み込めませんでした: {2}
-        </value>
+        <value>{0} ログ ファイル '{1}' を読み込めませんでした: {2}</value>
         <comment>A general failure message if a log file wasn't able to be loaded.
 {0} - The command-line tool that generated the log.
 {1} - The file path to the log.
 {2} - Further detail about the failure.</comment>
     </data>
   <data name="W0095" xml:space="preserve">
-        <value>altool の出力を解析できませんでした: {0}。
-            出力: {1}
-        </value>
+        <value>altool の出力を解析できませんでした: {0}.
+            出力: {1}</value>
     </data>
   <!-- E0096: not used anymore -->
   <data name="E0097" xml:space="preserve">
-        <value>API 定義ファイルが指定されていません。
-        </value>
+        <value>API 定義ファイルが指定されていません。</value>
     </data>
   <data name="E0098" xml:space="preserve">
-        <value>{0} が失敗しました。
-        </value>
+        <value>{0} に失敗しました。</value>
         <comment>A general error message that a command-line tool failed.
 {0} - The file path to the command-line tool.</comment>
     </data>
   <data name="E0099" xml:space="preserve">
-        <value>  バンドル リソース '{0}' がディスク上に見つかりません ('{1}' にあるはずです)
-        </value>
+        <value>  バンドル リソース '{0}' がディスク上に見つかりません ('{1}' にあるはずです)</value>
     </data>
   <data name="E0100" xml:space="preserve">
-        <value>パス '{0}' は、アプリ バンドル外のファイルを指しているため、使用できません。
-        </value>
+        <value>パス '{0}' は、アプリ バンドル外のファイルを指しているため、使用できません。</value>
     </data>
   <data name="E0101" xml:space="preserve">
-        <value>Info.plist ファイルのビルド アクションは 'None' である必要があります。
-        </value>
+        <value>Info.plist ファイルのビルド アクションは 'None' である必要があります。</value>
     </data>
   <data name="E0102" xml:space="preserve">
-        <value>名前 '{0}' は予約されているため、使用できません。
-        </value>
+        <value>名前 '{0}' は予約されているため、使用できません。</value>
     </data>
   <data name="W0103" xml:space="preserve">
-        <value>フレームワーク ディレクトリ内にフレームワークではないディレクトリが見つかりました: {0}
-        </value>
+        <value>フレームワーク ディレクトリ内にフレームワークではないディレクトリが見つかりました: {0}</value>
     </data>
   <data name="W0104" xml:space="preserve">
-        <value>フレームワーク {0} には、{1} という名前のバイナリが含まれていません
-        </value>
+        <value>フレームワーク {0} には、{1} という名前のバイナリが含まれていません</value>
     </data>
   <data name="M0105" xml:space="preserve">
-        <value>フレームワーク ディレクトリが見つかりません。
-        </value>
+        <value>フレームワーク ディレクトリが見つかりません。</value>
     </data>
   <data name="W0106" xml:space="preserve">
-        <value>マニフェスト キー '{0}' の値を特定できませんでした
-        </value>
+        <value>マニフェスト キー '{0}' の値を特定できませんでした</value>
     </data>
   <data name="E0107" xml:space="preserve">
-        <value>部分的な Info.plist テンプレート ファイル '{0}' の読み込みでエラーが発生しました: {1}
-        </value>
+        <value>部分的な Info.plist テンプレート ファイル '{0}' の読み込みでエラーが発生しました: {1}</value>
     </data>
   <data name="W0108b" xml:space="preserve">
-        <value>Cannot expand $(TeamIdentifierPrefix) in Entitlements.plist without a provisioning profile for key '{0}' with value '{1}'.</value>
+        <value>キー '{0}' と値 '{1}' のプロビジョニング プロファイルがないと、Entitlements.plist 内で$(TeamIdentifierPrefix) を展開できません。</value>
     </data>
   <data name="W0109b" xml:space="preserve">
-        <value>Cannot expand $(AppIdentifierPrefix) in Entitlements.plist without a provisioning profile for key '{0}' with value '{1}'.</value>
-    </data>
-  <data name="W0110" xml:space="preserve">
-        <value>iCloud エンタイトルメント ('{0}' など) にはプロビジョニング プロファイルが必要です。
-        </value>
-    </data>
-  <data name="W0111" xml:space="preserve">
-        <value>iCloud エンタイトルメント '{0}' は、プロビジョニング プロファイルでサポートされていません。
-        </value>
+        <value>キー '{0}' と値 '{1}' のプロビジョニング プロファイルがないと、Entitlements.plist 内で $(AppIdentifierPrefix) を展開できません。</value>
     </data>
   <data name="E0112" xml:space="preserve">
-        <value>Entitlements.plist テンプレート '{0}' が見つかりません。
-        </value>
+        <value>文書テンプレートEntitlements.plist テンプレート '{0}' が見つかりません。</value>
     </data>
   <data name="E0113" xml:space="preserve">
-        <value>Entitlements.plist テンプレート '{0}' の読み込みでエラーが発生しました: {1}
-        </value>
+        <value>Entitlements.plist テンプレート '{0}' の読み込みでエラーが発生しました: {1}</value>
     </data>
   <data name="E0114" xml:space="preserve">
-        <value>xcent ファイル '{0}' の作成でエラーが発生しました: {1}
-        </value>
+        <value>xcent ファイル '{0}' の作成でエラーが発生しました: {1}</value>
     </data>
   <data name="E0115" xml:space="preserve">
-        <value>archived-expanded-entitlements.xcent ファイルの書き込みでエラーが発生しました: {0}
-        </value>
-    </data>
-  <data name="M0116" xml:space="preserve">
-        <value>ツール {0} の実行が完了しました。
-        </value>
+        <value>archived-expanded-entitlements.xcent ファイルの書き込みでエラーが発生しました: {0}</value>
     </data>
   <data name="E0117" xml:space="preserve">
-        <value>{0} がコード {1} で終了しました
-        </value>
+        <value>{0} がコード {1} で終了しました</value>
     </data>
   <data name="E0118" xml:space="preserve">
-        <value>{0} がコード {1}で終了しました :
+        <value>{0} がコード {1} で終了しました: 
 {2}</value>
     </data>
   <data name="M0119" xml:space="preserve">
-        <value>出力ファイル '{1}' のほうが新しいため、'{0}' をスキップしています。
-        </value>
+        <value>出力ファイル '{0}' のほうが新しいため、'{1}' をスキップしています。</value>
         <comment>Skipping a build operation, since the destination file is newer than the source file.
 {0} - The destination file.
 {1} - The source file.</comment>
     </data>
   <data name="E0120" xml:space="preserve">
-        <value>'{0}' の保存でエラーが発生しました: {1}
-        </value>
+        <value>'{0}' の保存でエラーが発生しました: {1}</value>
     </data>
   <data name="M0121" xml:space="preserve">
-        <value>バインド リソース パッケージを作成しています: {0}
-        </value>
+        <value>バインド リソース パッケージを作成しています: {0}</value>
     </data>
   <data name="E0122" xml:space="preserve">
-        <value>'{0}' の読み込みでエラーが発生しました
-        </value>
+        <value>'{0}' の読み込みでエラーが発生しました</value>
     </data>
   <data name="E0123" xml:space="preserve">
-        <value>パッケージの作成に失敗しました。追加の引数を解析できませんでした。
-        </value>
+        <value>パッケージの作成に失敗しました。追加の引数を解析できませんでした。</value>
     </data>
   <data name="E0124" xml:space="preserve">
-        <value>ID '{0}' は、既定のキーチェーンにある証明書および秘密キーのどの有効なペアにも一致しません。
-        </value>
+        <value>ID '{0}' は、既定のキーチェーンにある証明書/秘密キーのどの有効なペアにも一致しません。</value>
         <comment>A failure to sign the iOS application, due to a missing certificate/private key. Xcode has an identical error message, see: https://developer.apple.com/library/archive/technotes/tn2250/_index.html#//apple_ref/doc/uid/DTS40009933-CH1-TNTAG40-WHAT_DOES__VALID_SIGNING_IDENTITY_NOT_FOUND__MEAN_AND_HOW_DO_I_RESOLVE_IT_
 {0} - The name of the identity, such as 'iPhone Developer'.</comment>
     </data>
   <data name="M0125" xml:space="preserve">
-        <value>署名 ID が検出されました:
-        </value>
+        <value>署名 ID が検出されました:</value>
     </data>
   <data name="M0126" xml:space="preserve">
-        <value>証明書 '{0}' が、プレフィックス '{1}' のうちどれとも一致しません。
-        </value>
+        <value>証明書 '{0}' が、プレフィックス '{1}' のうちどれとも一致しません。</value>
     </data>
   <data name="M0127" xml:space="preserve">
-        <value>証明書 '{0}' の有効期限が切れています ({1})
-        </value>
+        <value>証明書 '{0}' の有効期限が切れています ({1})</value>
     </data>
   <data name="E0128" xml:space="preserve">
-        <value>キーチェーンに有効な {0} コード署名キーが見つかりません。https://developer.apple.com からコード署名証明書を依頼する必要があります。
-        </value>
+        <value>キーチェーンに有効な {0} コード署名キーが見つかりません。https://developer.apple.com からコード署名証明書を依頼する必要があります。</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.</comment>
     </data>
   <data name="M0129" xml:space="preserve">
-        <value>証明書 '{0}' が '{1}' と一致しません。
-        </value>
+        <value>証明書 '{0}' が '{1}' と一致しません。</value>
     </data>
   <data name="E0130" xml:space="preserve">
-        <value>キーチェーンに {0} コード署名キー '{1}' が見つかりません。
-        </value>
+        <value>キーチェーンに {0} コード署名キー '{1}' が見つかりません。</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.
 {1} - The name of the code signing key, such as 'Apple Development'.</comment>
     </data>
   <data name="E0131" xml:space="preserve">
-        <value>{1} で {0} に対して利用可能なプロビジョニング プロファイルが見つかりませんでした。
-        </value>
+        <value>{0} で {1} に対して利用可能なプロビジョニング プロファイルが見つかりませんでした。</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The app bundle name, such as 'YouriOSApp.app'
 {1} - The platform name, such as 'iOS'.</comment>
     </data>
   <data name="M0132" xml:space="preserve">
-        <value>'{0}' が '{1}' と一致しません。
-        </value>
+        <value>プロビジョニング プロファイル '{2}' で許可されている証明書 '{0}' ({1}) が証明書 '{3}' ({4}) と一致しません。</value>
     </data>
   <data name="E0133" xml:space="preserve">
-        <value>インストールされている {0} {1} 署名 ID と一致するプロビジョニング プロファイルがインストールされていません。
-        </value>
+        <value>インストールされている {0} {1} 署名 ID と一致するプロビジョニング プロファイルがインストールされていません。</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.
 {1} - The app bundle name, such as 'YouriOSApp.app'</comment>
     </data>
   <data name="M0134" xml:space="preserve">
-        <value>互換性のある AppID を持つ、一致するプロビジョニング プロファイルを検索し、最長一致 (ワイルドカード) の ID を持つもののみを保持しています。
-        </value>
+        <value>互換性のある AppID を持つ、一致するプロビジョニング プロファイルを検索し、最長一致 (ワイルドカード) の ID を持つもののみを保持しています。</value>
     </data>
   <data name="M0135" xml:space="preserve">
-        <value>AppID: よりマッチ率の高いものが見つかったため、{0} を除外しました: {1}。
-        </value>
+        <value>AppId {0} のプロファイル {0} は、より適切な一致: {2} (AppId {3}) が見つかったため、除外されました。</value>
     </data>
   <data name="M0136" xml:space="preserve">
-        <value>AppID: よりマッチ率の高いものが既に見つかっているため、{0} を除外しました: {1}。
-        </value>
+        <value>AppID: よりマッチ率の高いものが既に見つかっているため、{0} を除外しました: {1}。</value>
     </data>
   <data name="W0137" xml:space="preserve">
-        <value>バンドル識別子と一致するインストールされたプロビジョニング プロファイルがありません。
-        </value>
+        <value>バンドル識別子と一致するインストールされたプロビジョニング プロファイルはありませんでした。</value>
     </data>
   <data name="M0138" xml:space="preserve">
-        <value>複数のプロビジョニング プロファイルがバンドル識別子と一致しています。最初に一致したものを使用します。
-        </value>
+        <value>複数のプロビジョニング プロファイルがバンドル識別子と一致しました。最初に一致したものを使用しています。</value>
     </data>
   <data name="E0139" xml:space="preserve">
-        <value>{0} で CFBundleIdentifier が定義されていません
-        </value>
+        <value>{0} で CFBundleIdentifier が定義されていません</value>
     </data>
   <data name="E0140" xml:space="preserve">
-        <value>指定された {0} プロビジョニング プロファイル '{1}' が見つかりませんでした
-        </value>
+        <value>指定された {0} プロビジョニング プロファイル '{1}' が見つかりませんでした</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.
 {1} - The provisioning profile ID. A string such as: 'f35b0040-2be5-4b1c-a1d6-59ae85047fad'</comment>
     </data>
   <data name="E0141" xml:space="preserve">
-        <value>プロジェクトのバンドル識別子 '{0}' は指定されたプロビジョニング プロファイル '{1}' と一致しません
-        </value>
+        <value>プロジェクトのバンドル識別子 '{0}' は指定されたプロビジョニング プロファイル '{1}' と一致しません</value>
     </data>
   <data name="M0142" xml:space="preserve">
-        <value>複数の署名 ID が '{0}' と一致します。最初の一致を使用します。
-        </value>
+        <value>複数の署名 ID が '{0}' と一致します。最初の一致を使用します。</value>
     </data>
   <data name="M0143" xml:space="preserve">
-        <value>複数の署名 ID が見つかりました。最初の ID を使用します。
-        </value>
+        <value>複数の署名 ID が見つかりました。最初の ID を使用します。</value>
     </data>
   <data name="E0144" xml:space="preserve">
-        <value>指定された {0} プロビジョニング プロファイル '{1}' が見つかりませんでした
-        </value>
+        <value>指定された {0} プロビジョニング プロファイル '{1}' が見つかりませんでした</value>
     </data>
   <data name="E0145" xml:space="preserve">
-        <value>指定されたプロビジョニング プロファイル '{1}' と一致する {0} 署名 ID がありません。
-        </value>
+        <value>指定されたプロビジョニング プロファイル '{1}' と一致する {0} 署名 ID がありません。</value>
     </data>
   <data name="E0146" xml:space="preserve">
-        <value>バンドル識別子 '{0}' は、選ばれている署名 ID '{0}' のどのインストール済みプロビジョニング プロファイルとも一致しません。
-        </value>
+        <value>バンドル識別子 '{0}' は、選ばれている署名 ID '{0}' のどのインストール済みプロビジョニング プロファイルとも一致しません。</value>
     </data>
   <data name="E0147" xml:space="preserve">
-        <value>バンドル識別子 '{0}' は、選ばれている署名 ID '{0}' のどのインストール済みプロビジョニング プロファイルとも一致しません。
-        </value>
+        <value>バンドル識別子 '{0}' は、選ばれている署名 ID '{0}' のどのインストール済みプロビジョニング プロファイルとも一致しません。</value>
     </data>
   <data name="E0148" xml:space="preserve">
-        <value>バンドル識別子 '{0}' は、どのインストール済みプロビジョニング プロファイルとも一致しません。
-        </value>
+        <value>バンドル識別子 '{0}' はどのインストール済みプロビジョニング プロファイルとも一致しません。</value>
     </data>
   <data name="M0149" xml:space="preserve">
-        <value>  {0} が次の場所に見つかりました: {1}
-        </value>
+        <value>  {0} が {1} で見つかりました</value>
         <comment>A file was found at a location.
 {0} - The '%(LogicalName)' of the file, or a relative path.
 {1} - The location the file was found.</comment>
     </data>
   <data name="M0149b" xml:space="preserve">
-        <value>Discarded '{0}' with logical name '{1}' because the logical name does not match '{2}'</value>
+        <value>論理名 '{1}' が '{2}' と一致しないため、'{0}' は破棄されました</value>
         <comment>{0} - A path to a file.</comment>
     </data>
   <data name="E0150" xml:space="preserve">
-        <value>  AssemblyPath を null または空にすることはできません
-        </value>
+        <value>  AssemblyPath を null または空にすることはできません</value>
     </data>
   <data name="M0151" xml:space="preserve">
-        <value>生成されたバンドル名: {0}
-        </value>
+        <value>生成されたバンドル名: {0}</value>
     </data>
   <data name="E0152" xml:space="preserve">
-        <value>プロパティが指定されていません。
-        </value>
+        <value>プロパティが指定されていません。</value>
     </data>
   <data name="E0153" xml:space="preserve">
-        <value>'{0}' にあるディクショナリにキーが含まれていませんでした: {1}
-        </value>
+        <value>'{0}' にあるディクショナリにキーが含まれていませんでした: {1}</value>
     </data>
   <data name="E0154" xml:space="preserve">
-        <value>配列インデックスを解析できませんでした: {0}
-        </value>
+        <value>配列インデックスを解析できませんでした: {0}</value>
     </data>
   <data name="E0155" xml:space="preserve">
-        <value>項目 '{0}' の配列インデックスが範囲外です
-        </value>
+        <value>項目 '{0}' の配列インデックスが範囲外です</value>
     </data>
   <data name="E0156" xml:space="preserve">
-        <value>{0} 値は、子プロパティをサポートしていません。
-        </value>
+        <value>{0} 値は、子プロパティをサポートしていません。</value>
         <comment>The type of value in a '.plist' file (see: https://en.wikipedia.org/wiki/Property_list), such as a number or string cannot contain child values.
 {0} - The value type, such as 'NSString'.</comment>
     </data>
   <data name="E0157" xml:space="preserve">
-        <value>{0} 値の取得はサポートされていません。
-        </value>
+        <value>{0} 値の取得はサポートされていません。</value>
     </data>
   <data name="E0158" xml:space="preserve">
-        <value>ファイル '{0}' は存在しません。
-        </value>
+        <value>ファイル '{0}' は存在しません。</value>
     </data>
   <data name="E0159" xml:space="preserve">
-        <value>ファイル '{0}' が '{1}' と競合しています。
-        </value>
+        <value>ファイル '{0}' が '{1}' と競合しています。</value>
     </data>
   <data name="E0160" xml:space="preserve">
-        <value>Watch App および Extension には Xcode 6.2 以降が必要です。現在の Xcode バージョンは {0} です
-        </value>
+        <value>Watch App および Extension には Xcode 6.2 以降が必要です。現在の Xcode バージョンは {0} です</value>
     </data>
   <data name="E0161" xml:space="preserve">
-        <value>項目には論理名を計算する必要があります。
-        </value>
+        <value>項目には論理名を計算する必要があります。</value>
     </data>
   <data name="M0162" xml:space="preserve">
-        <value>重複するエントリがスキップされました: {0}
-        </value>
+        <value>重複するエントリがスキップされました: {0}</value>
     </data>
   <data name="M0163" xml:space="preserve">
-        <value>ファイルが存在しないため、作成されます: {0}
-        </value>
+        <value>ファイルが存在しないため、作成されます: {0}</value>
     </data>
   <data name="M0164" xml:space="preserve">
-        <value>ディレクトリ '{0}' を作成しています
-        </value>
+        <value>ディレクトリ '{0}' を作成しています</value>
     </data>
   <data name="M0165" xml:space="preserve">
-        <value>'{0}' から '{1}' へファイルをコピーしています
-        </value>
+        <value>'{0}' から '{1}' へファイルをコピーしています</value>
     </data>
   <data name="E0166" xml:space="preserve">
-        <value>DestinationFolder または DestinationFiles のいずれかを指定する必要があります。両方は指定できません。
-        </value>
+        <value>DestinationFolder または DestinationFiles のいずれかを指定する必要があります。両方は指定できません。</value>
     </data>
   <data name="E0167" xml:space="preserve">
-        <value>DestinationFiles の数は、SourceFiles の数と一致する必要があります。
-        </value>
+        <value>DestinationFiles の数は、SourceFiles の数と一致する必要があります。</value>
     </data>
   <data name="M0168" xml:space="preserve">
-        <value>  フレームワーク アセンブリをスキップしています: {0}
+        <value>  フレームワーク アセンブリをスキップしています: {0}</value>
+    </data>
+  <data name="M0169" xml:space="preserve">
+        <value>'{0}' から '{1}' にパスを調整しました
         </value>
     </data>
   <data name="E0169" xml:space="preserve">
-        <value>不明なターゲット フレームワーク識別子です: {0}。
-        </value>
+        <value>不明なターゲット フレームワーク識別子です: {0}。</value>
     </data>
   <data name="E0170" xml:space="preserve">
-        <value>{1} に {0} が見つかりませんでした。
-        </value>
+        <value>{1} で {0} が見つかりませんでした。</value>
+    </data>
+  <data name="M0170" xml:space="preserve">
+        <value>シミュレーターでは arm64 はサポートされていません。</value>
+        <comment>Shown when a simulator only supports architectures that are no longer supported by the iOS or tvOS workloads.</comment>
     </data>
   <data name="E0171" xml:space="preserve">
-        <value>{0} SDK がインストールされていません。
-        </value>
+        <value>{0} SDK がインストールされていません。</value>
     </data>
   <data name="E0172" xml:space="preserve">
-        <value>{0} SDK バージョン '{1}' がインストールされていません。また、それより新しいバージョンも見つかりませんでした。
-        </value>
+        <value>{0} SDK バージョン '{1}' がインストールされていません。また、それより新しいバージョンも見つかりませんでした。</value>
     </data>
   <data name="E0173" xml:space="preserve">
-        <value>{0} SDK バージョン '{1}' がインストールされていません。代わりに、それより新しいバージョン '{2}' を使用します。
-        </value>
+        <value>{0} SDK バージョン '{1}' がインストールされていません。代わりに、それより新しいバージョン '{2}' を使用します。</value>
     </data>
   <data name="E0174" xml:space="preserve">
-        <value>xcframework {0} の形式が正しくないか、不明なため、処理できません。</value>
+        <value>予期しないエラーが発生したため、{1} の xcframework {0} を解決できませんでした: {2}</value>
+    </data>
+  <data name="E0174a" xml:space="preserve">
+        <value>xcframework {0} の形式が正しくないか不明であり、処理できません。xcframework の Info.plist では 'CFBundlePackageType' の値が 'XFWK' である必要があるところ、'{1}' になっています。</value>
+    </data>
+  <data name="E0174b" xml:space="preserve">
+        <value>xcframework {0} の形式が正しくないか不明であり、処理できません。xcframework の Info.plist に 'AvailableLibframeies' エントリがありません。</value>
+    </data>
+  <data name="E0174c" xml:space="preserve">
+        <value>xcframework {0} の形式が正しくないか不明であり、処理できません。xcframework の Info.plist に 'AvailableLibframeies' エントリがいくつか必要ですが、見つかったエントリーはありません (0 個)。</value>
     </data>
   <data name="E0175" xml:space="preserve">
-        <value>'{0}' 内に一致するフレームワークが見つかりません。SupportedPlatform: '{0}'、SupportedPlatformVariant: '{1}'、SupportedArchitectures: '{2}'。</value>
+        <value>'{0}' 内に一致するフレームワークが見つかりませんでした。SupportedPlatform: '{1}'、SupportedPlatformVariant: '{2}'、SupportedArchitectures: '{3}'。</value>
         <comment>
             Do not translate: 'SupportedPlatform', 'SupportedPlatformVariant', 'SupportedArchitectures' (they're keys inside a file with key/value pairs))
         </comment>
     </data>
   <data name="W0176" xml:space="preserve">
-        <value>'{0}' と '{1}' のオプションが競合しています。'{1}' は無視されます。
-        </value>
+        <value>'{0}' と '{1}' のオプションが競合しています。'{1}' は無視されます。</value>
     </data>
   <data name="E0177" xml:space="preserve">
         <value>ISshCommands インスタンスを取得できません。Mac への有効な接続が確立されていることを確認してください。</value>
@@ -725,279 +574,224 @@
             NativeResource: do not translate (this is the name of an item in the project file).
         </comment>
     </data>
+  <data name="E0191" xml:space="preserve">
+        <value>このバージョンの .NET for {0} ({1}) には Xcode {2} が必要です。現在の Xcode のバージョンは {3} です。Xcode {2} をインストールするか、別のバージョンの .NET for {0} を使用してください。詳細については、https://aka.ms/xcode-requirement を参照してください。</value>
+        <comments>
+            0: platform (iOS, tvOS, macOS or Mac Catalyst)
+            1: version
+            2: version
+            3: version
+        </comments>
+    </data>
+  <data name="E0192" xml:space="preserve">
+        <value>PrepareAssemblies タスクが、特定のエラーを報告せずに失敗しました。詳細を確認するには、詳細度を上げて再ビルドしてください。</value>
+    </data>
   <data name="E7001" xml:space="preserve">
-        <value>WiFi デバッガー設定のホスト IP を解決できませんでした。
-        </value>
+        <value>WiFi デバッガー設定のホスト IP を解決できませんでした。</value>
     </data>
   <data name="E7002" xml:space="preserve">
-        <value>このマシンにはネットワーク アダプターがありません。これは、WiFi を使用してデバイス上でデバッグまたはプロファイルを行うときに必要です。
-        </value>
+        <value>このマシンにはネットワーク アダプターがありません。これは、WiFi を使用してデバイス上でデバッグまたはプロファイルを行うときに必要です。</value>
     </data>
   <data name="E7003" xml:space="preserve">
-        <value>アプリ拡張機能 '{0}' に Info.plist が含まれていません。
-        </value>
+        <value>アプリ拡張機能 '{0}' に Info.plist が含まれていません。</value>
     </data>
   <data name="E7004" xml:space="preserve">
-        <value>アプリ拡張機能 '{0}' で CFBundleIdentifier が指定されていません。
-        </value>
+        <value>アプリ拡張機能 '{0}' で CFBundleIdentifier が指定されていません。</value>
     </data>
   <data name="E7005" xml:space="preserve">
-        <value>アプリ拡張機能 '{0}' で CFBundleExecutable が指定されていません。
-        </value>
+        <value>アプリ拡張機能 '{0}' で CFBundleExecutable が指定されていません。</value>
     </data>
   <data name="E7006" xml:space="preserve">
-        <value>アプリ拡張機能 '{0}' に無効な CFBundleIdentifier ({1}) が含まれています。メイン アプリ バンドルの CFBundleIdentifier ({2}) で始まっていません。
-        </value>
+        <value>アプリ拡張機能 '{0}' に無効な CFBundleIdentifier ({1}) が含まれています。メイン アプリ バンドルの CFBundleIdentifier ({2}) で始まっていません。</value>
     </data>
   <data name="E7007" xml:space="preserve">
-        <value>アプリ拡張機能 '{0}' に、無効なサフィックス ".key" で終わる CFBundleIdentifier ({1}) が含まれています。
-        </value>
+        <value>アプリ拡張機能 '{0}' に、無効なサフィックス ".key" で終わる CFBundleIdentifier ({1}) が含まれています。</value>
     </data>
   <data name="E7008" xml:space="preserve">
-        <value>アプリ拡張機能 '{0}' で CFBundleShortVersionString が指定されていません。
-        </value>
+        <value>アプリ拡張機能 '{0}' で CFBundleShortVersionString が指定されていません。</value>
     </data>
   <data name="E7009" xml:space="preserve">
-        <value>アプリ拡張機能 '{0}' に無効な Info.plist があります。NSExtension ディクショナリが含まれていません。
-        </value>
+        <value>アプリ拡張機能 '{0}' に無効な Info.plist があります。NSExtension ディクショナリが含まれていません。</value>
     </data>
   <data name="E7010" xml:space="preserve">
-        <value>アプリ拡張機能 '{0}' に無効な Info.plist があります。NSExtension ディクショナリに NSExtensionPointIdentifier 値が含まれていません。
-        </value>
+        <value>アプリ拡張機能 '{0}' に無効な Info.plist があります。NSExtension ディクショナリに NSExtensionPointIdentifier 値が含まれていません。</value>
     </data>
   <!-- E7011: not used anymore -->
   <!-- E7012: not used anymore -->
   <!-- E7013: not used anymore -->
   <data name="E7014" xml:space="preserve">
-        <value>Watch App '{0}' に Info.plist が含まれていません。
-        </value>
+        <value>Watch App '{0}' に Info.plist が含まれていません。</value>
     </data>
   <data name="E7015" xml:space="preserve">
-        <value>Watch App '{0}' で CFBundleIdentifier が指定されていません。
-        </value>
+        <value>Watch App '{0}' で CFBundleIdentifier が指定されていません。</value>
     </data>
   <data name="E7016" xml:space="preserve">
-        <value>Watch App '{0}' に無効な CFBundleIdentifier ({1}) が含まれています。メイン アプリ バンドルの CFBundleIdentifier ({2}) で始まっていません。
-        </value>
+        <value>Watch App '{0}' に無効な CFBundleIdentifier ({1}) が含まれています。メイン アプリ バンドルの CFBundleIdentifier ({2}) で始まっていません。</value>
     </data>
   <data name="E7017" xml:space="preserve">
-        <value>Watch App '{0}' に、有効な UIDeviceFamily 値がありません。'Watch (4)' が必要ですが、'{1} ({2})' が見つかりました。
-        </value>
+        <value>Watch App '{0}' に、有効な UIDeviceFamily 値がありません。'Watch (4)' が必要ですが、'{1} ({2})' が見つかりました。</value>
     </data>
   <data name="E7018" xml:space="preserve">
-        <value>Watch App '{name}' で CFBundleExecutable が指定されていません
-        </value>
+        <value>Watch App '{name}' で CFBundleExecutable が指定されていません</value>
     </data>
   <data name="E7019" xml:space="preserve">
-        <value>Watch App '{0}' に無効な WKCompanionAppBundleIdentifier 値があります ('{1}')。メイン アプリ バンドルの CFBundleIdentifier ('{2}') と一致しません。
-        </value>
+        <value>Watch App '{0}' に無効な WKCompanionAppBundleIdentifier 値があります ('{1}')。メイン アプリ バンドルの CFBundleIdentifier ('{2}') と一致しません。</value>
     </data>
   <data name="E7020" xml:space="preserve">
-        <value>Watch App '{0}' に無効な Info.plist があります。WKWatchKitApp キーを指定し、'true' の値を設定する必要があります。
-        </value>
+        <value>Watch App '{0}' に無効な Info.plist があります。WKWatchKitApp キーを指定し、'true' の値を設定する必要があります。</value>
     </data>
   <data name="E7021" xml:space="preserve">
-        <value>Watch App '{0}' に無効な Info.plist があります。LSRequiresIPhoneOS キーを指定することはできません。
-        </value>
+        <value>Watch App '{0}' に無効な Info.plist があります。LSRequiresIPhoneOS キーを指定することはできません。</value>
     </data>
   <data name="E7022" xml:space="preserve">
-        <value>Watch App '{0}' に Watch Extension が 1 つも含まれていません。
-        </value>
+        <value>Watch App '{0}' に Watch Extension が 1 つも含まれていません。</value>
     </data>
   <data name="E7022_A" xml:space="preserve">
-        <value>Watch App '{0}' に Watch Extension が含まれていません。
-        </value>
+        <value>Watch App '{0}' に Watch Extension が含まれていません。</value>
         <comment>The watchOS Application does not contain a watchOS extension, see: https://developer.apple.com/documentation/watchkit
 {0} - The app bundle name, such as 'YourWatchOSApp.app'</comment>
     </data>
   <data name="E7023" xml:space="preserve">
-        <value>Watch Extension '{0}' に Info.plist が含まれていません。
-        </value>
+        <value>Watch Extension '{0}' に Info.plist が含まれていません。</value>
     </data>
   <data name="E7024" xml:space="preserve">
-        <value>Watch Extension '{0}' で CFBundleIdentifier が指定されていません。
-        </value>
+        <value>Watch Extension '{0}' で CFBundleIdentifier が指定されていません。</value>
     </data>
   <data name="E7025" xml:space="preserve">
-        <value>Watch Extension '{0}' で CFBundleExecutable が指定されていません。
-        </value>
+        <value>Watch Extension '{0}' で CFBundleExecutable が指定されていません。</value>
     </data>
   <data name="E7026" xml:space="preserve">
-        <value>Watch Extension '{0}' に無効な CFBundleIdentifier ({1}) が含まれています。メイン アプリ バンドルの CFBundleIdentifier ({2}) で始まっていません。
-        </value>
+        <value>Watch Extension '{0}' に無効な CFBundleIdentifier ({1}) が含まれています。メイン アプリ バンドルの CFBundleIdentifier ({2}) で始まっていません。</value>
     </data>
   <data name="E7027" xml:space="preserve">
-        <value>Watch Extension '{0}' に、無効なサフィックス ".key" で終わる CFBundleIdentifier ({1}) が含まれています。
-        </value>
+        <value>Watch Extension '{0}' に、無効なサフィックス ".key" で終わる CFBundleIdentifier ({1}) が含まれています。</value>
     </data>
   <data name="E7028" xml:space="preserve">
-        <value>Watch Extension '{0}' に無効な Info.plist があります。NSExtension ディクショナリが含まれていません。
-        </value>
+        <value>Watch Extension '{0}' に無効な Info.plist があります。NSExtension ディクショナリが含まれていません。</value>
     </data>
   <data name="E7029" xml:space="preserve">
-        <value>Watch Extension '{0}' に無効な Info.plist があります。NSExtensionPointIdentifier は "com.apple.watchkit" でなければなりません。
-        </value>
+        <value>Watch Extension '{0}' に無効な Info.plist があります。NSExtensionPointIdentifier は "com.apple.watchkit" でなければなりません。</value>
     </data>
   <data name="E7029_A" xml:space="preserve">
-        <value>Watch Extension '{0}' に無効な Info.plist があります。NSExtension ディクショナリに NSExtensionPointIdentifier を含める必要があります。
-        </value>
+        <value>Watch Extension '{0}' に無効な Info.plist があります。NSExtension ディクショナリに NSExtensionPointIdentifier を含める必要があります。</value>
     </data>
   <data name="E7030" xml:space="preserve">
-        <value>Watch Extension '{0}' に無効な Info.plist があります。NSExtension ディクショナリに NSExtensionAttributes を含める必要があります。
-        </value>
+        <value>Watch Extension '{0}' に無効な Info.plist があります。NSExtension ディクショナリに NSExtensionAttributes を含める必要があります。</value>
     </data>
   <data name="E7031" xml:space="preserve">
-        <value>Watch Extension '{0}' に無効な WKAppBundleIdentifier 値 ('{1}') が含まれています。これは、親 Watch アプリ バンドルの CFBundleIdentifier ('{2}') と一致しません。
-        </value>
+        <value>Watch Extension '{0}' に無効な WKAppBundleIdentifier 値 ('{1}') が含まれています。これは、親 Watch アプリ バンドルの CFBundleIdentifier ('{2}') と一致しません。</value>
     </data>
   <data name="E7031_A" xml:space="preserve">
-        <value>Watch Extension '{0}' に無効な Info.plist があります。NSExtensionAttributes ディクショナリに WKAppBundleIdentifier を含める必要があります。
-        </value>
+        <value>Watch Extension '{0}' に無効な Info.plist があります。NSExtensionAttributes ディクショナリに WKAppBundleIdentifier を含める必要があります。</value>
     </data>
   <data name="E7032" xml:space="preserve">
-        <value>WatchKit 拡張機能 '{0}' に無効な Info.plist があります。UIRequiredDeviceCapabilities ディクショナリに 'watch-companion' 機能を含めることはできません。
-        </value>
+        <value>WatchKit 拡張機能 '{0}' に無効な Info.plist があります。UIRequiredDeviceCapabilities ディクショナリに 'watch-companion' 機能を含めることはできません。</value>
     </data>
   <data name="E7032_A" xml:space="preserve">
-        <value>WatchKit 拡張機能 '{0}' に無効な Info.plist があります。UIRequiredDeviceCapabilities 配列に 'watch-companion' 機能を含めることはできません。
-        </value>
+        <value>WatchKit 拡張機能 '{0}' に無効な Info.plist があります。UIRequiredDeviceCapabilities 配列に 'watch-companion' 機能を含めることはできません。</value>
     </data>
   <data name="E7033" xml:space="preserve">
-        <value>Watch App '{0}' に Info.plist が含まれていません。
-        </value>
+        <value>Watch App '{0}' に Info.plist が含まれていません。</value>
     </data>
   <data name="E7034" xml:space="preserve">
-        <value>Watch App '{0}' で CFBundleIdentifier が指定されていません。
-        </value>
+        <value>Watch App '{0}' で CFBundleIdentifier が指定されていません。</value>
     </data>
   <data name="E7035" xml:space="preserve">
-        <value>Watch App '{0}' に、有効な UIDeviceFamily 値がありません。'{1}' が必要ですが、'{2} ({3})' が見つかりました。
-        </value>
+        <value>Watch App '{0}' に、有効な UIDeviceFamily 値がありません。'{1}' が必要ですが、'{2} ({3})' が見つかりました。</value>
     </data>
   <data name="E7036" xml:space="preserve">
-        <value>Watch App '{0}' で CFBundleExecutable が指定されていません。
-        </value>
+        <value>Watch App '{0}' で CFBundleExecutable が指定されていません。</value>
     </data>
   <data name="E7037" xml:space="preserve">
-        <value>WatchKit 拡張機能 '{0}' に無効な WKAppBundleIdentifier 値 ('{1}') が含まれています。これは、Watch App の CFBundleIdentifier ('{2}') と一致しません。
-        </value>
+        <value>WatchKit 拡張機能 '{0}' に無効な WKAppBundleIdentifier 値 ('{1}') が含まれています。これは、Watch App の CFBundleIdentifier ('{2}') と一致しません。</value>
     </data>
   <data name="E7038" xml:space="preserve">
-        <value>Watch App '{0}' に無効な WKCompanionAppBundleIdentifier 値があります ('{1}')。メイン アプリ バンドルの CFBundleIdentifier ('{2}') と一致しません。
-        </value>
+        <value>Watch App '{0}' に無効な WKCompanionAppBundleIdentifier 値があります ('{1}')。メイン アプリ バンドルの CFBundleIdentifier ('{2}') と一致しません。</value>
     </data>
   <data name="E7038_A" xml:space="preserve">
-        <value>Watch App '{0}' に無効な Info.plist があります。WKCompanionAppBundleIdentifier が存在し、メイン アプリ バンドルの CFBundleIdentifier と一致している必要があります。
-        </value>
+        <value>Watch App '{0}' に無効な Info.plist があります。WKCompanionAppBundleIdentifier が存在し、メイン アプリ バンドルの CFBundleIdentifier と一致している必要があります。</value>
     </data>
   <data name="E7039" xml:space="preserve">
-        <value>Watch App '{0}' に無効な Info.plist があります。LSRequiresIPhoneOS キーを指定することはできません。
-        </value>
+        <value>Watch App '{0}' に無効な Info.plist があります。LSRequiresIPhoneOS キーを指定することはできません。</value>
     </data>
   <data name="E7040" xml:space="preserve">
-        <value>アプリ バンドル {0} に Info.plist が含まれていません。
-        </value>
+        <value>アプリ バンドル {0} に Info.plist が含まれていません。</value>
     </data>
   <data name="E7041" xml:space="preserve">
-        <value>{0} は CFBundleIdentifier を指定していません。
-        </value>
+        <value>{0} は CFBundleIdentifier を指定していません。</value>
     </data>
   <data name="E7042" xml:space="preserve">
-        <value>{0} は CFBundleExecutable を指定していません。
-        </value>
+        <value>{0} は CFBundleExecutable を指定していません。</value>
     </data>
   <data name="E7043" xml:space="preserve">
-        <value>{0} は CFBundleSupportedPlatforms を指定していません。
-        </value>
+        <value>{0} は CFBundleSupportedPlatforms を指定していません。</value>
     </data>
   <data name="E7044" xml:space="preserve">
-        <value>{0} は UIDeviceFamily を指定していません。
-        </value>
+        <value>{0} は UIDeviceFamily を指定していません。</value>
     </data>
   <data name="E7044_A" xml:space="preserve">
-        <value>{0} が無効です。UIDeviceFamily キーに '{1}' の値を含める必要があります。
-        </value>
+        <value>{0} が無効です。UIDeviceFamily キーに '{1}' の値を含める必要があります。</value>
     </data>
   <data name="E7045" xml:space="preserve">
-        <value>認識されない型です: {Type}
-        </value>
+        <value>認識されない型です: {Type}</value>
     </data>
   <data name="E7046" xml:space="preserve">
-        <value>追加: エントリ "{0}" は正しく指定されていません
-        </value>
+        <value>追加: エントリ "{0}" は正しく指定されていません</value>
     </data>
   <data name="E7047" xml:space="preserve">
-        <value>追加: エントリ "{0}" に無効な配列インデックスが含まれています
-        </value>
+        <value>追加: エントリ "{0}" に無効な配列インデックスが含まれています</value>
     </data>
   <data name="E7048" xml:space="preserve">
-        <value>追加: "{0}" エントリは既に存在します
-        </value>
+        <value>追加: "{0}" エントリは既に存在します</value>
     </data>
   <data name="E7049" xml:space="preserve">
-        <value>追加: エントリ "{0}" を親に追加できません
-        </value>
+        <value>追加: エントリ "{0}" を親に追加できません</value>
     </data>
   <data name="E7050" xml:space="preserve">
-        <value>削除: 親からエントリ "{0}" を削除できません
-        </value>
+        <value>削除: 親からエントリ "{0}" を削除できません</value>
     </data>
   <data name="E7051" xml:space="preserve">
-        <value>削除: エントリ "{0}" に無効な配列インデックスが含まれています
-        </value>
+        <value>削除: エントリ "{0}" に無効な配列インデックスが含まれています</value>
     </data>
   <data name="E7052" xml:space="preserve">
-        <value>削除: エントリ "{0}" が存在しません
-        </value>
+        <value>削除: エントリ "{0}" が存在しません</value>
     </data>
   <data name="E7053" xml:space="preserve">
-        <value>インポート: エントリ "{0}" は正しく指定されていません
-        </value>
+        <value>インポート: エントリ "{0}" は正しく指定されていません</value>
     </data>
   <data name="E7054" xml:space="preserve">
-        <value>インポート: エントリ "{0}" に無効な配列インデックスが含まれています
-        </value>
+        <value>インポート: エントリ "{0}" に無効な配列インデックスが含まれています</value>
     </data>
   <data name="E7055" xml:space="preserve">
-        <value>インポート: ファイルの読み取りでエラーが発生しました: {0}
-        </value>
+        <value>インポート: ファイルの読み取りでエラーが発生しました: {0}</value>
     </data>
   <data name="E7056" xml:space="preserve">
-        <value>インポート: エントリ "{0}" を親に追加できません
-        </value>
+        <value>インポート: エントリ "{0}" を親に追加できません</value>
     </data>
   <data name="E7057" xml:space="preserve">
-        <value>マージ: 配列エントリをディクショナリに追加できません
-        </value>
+        <value>マージ: 配列エントリをディクショナリに追加できません</value>
         <comment>Array entries in a '.plist' file (see: https://en.wikipedia.org/wiki/Property_list), cannot be added to a dictionary.</comment>
     </data>
   <data name="E7058" xml:space="preserve">
-        <value>マージ: 指定されたエントリはコンテナーである必要があります
-        </value>
+        <value>マージ: 指定されたエントリはコンテナーである必要があります</value>
     </data>
   <data name="E7059" xml:space="preserve">
-        <value>マージ: エントリ "{0}" に無効な配列インデックスが含まれています
-        </value>
+        <value>マージ: エントリ "{0}" に無効な配列インデックスが含まれています</value>
     </data>
   <data name="E7060" xml:space="preserve">
-        <value>マージ: エントリ "{0}" が存在しません
-        </value>
+        <value>マージ: エントリ "{0}" が存在しません</value>
     </data>
   <data name="E7061" xml:space="preserve">
-        <value>マージ: ファイルの読み取りでエラーが発生しました: {0}
-        </value>
+        <value>マージ: ファイルの読み取りでエラーが発生しました: {0}</value>
     </data>
   <data name="E7062" xml:space="preserve">
-        <value>設定: エントリ "{0}" は正しく指定されていません
-        </value>
+        <value>設定: エントリ "{0}" は正しく指定されていません</value>
     </data>
   <data name="E7063" xml:space="preserve">
-        <value>設定: エントリ "{0}" に無効な配列インデックスが含まれています
-        </value>
+        <value>設定: エントリ "{0}" に無効な配列インデックスが含まれています</value>
     </data>
   <data name="E7064" xml:space="preserve">
-        <value>設定: エントリ "{0}" が存在しません
-        </value>
+        <value>設定: エントリ "{0}" が存在しません</value>
     </data>
   <!-- E7068: not in use anymore -->
   <!-- legacy only error -->
@@ -1187,7 +981,7 @@
         <value>zip ファイル '{0}' が存在しません。</value>
     </data>
   <data name="W7108" xml:space="preserve">
-        <value>ファイル '{0}' が存在しません。</value>
+        <value>ファイル '{0}' は存在しません。</value>
     </data>
   <data name="W7109" xml:space="preserve">
         <value>項目'{0}' をネイティブ参照として処理できません: 不明な型です。</value>
@@ -1196,7 +990,7 @@
         <value>xcframework '{1}' から Info.plist '{0}' を読み込めませんでした。</value>
     </data>
   <data name="W7111" xml:space="preserve">
-        <value>ディレクトリ '{0}' は存在しません。</value>
+        <value>ディレクトリ '{0}' が存在しません。</value>
     </data>
   <data name="E7112" xml:space="preserve">
         <value>zip ファイル '{1}' にファイルまたはディレクトリ '{0}' が見つかりませんでした。</value>
@@ -1234,46 +1028,53 @@
         </comment>
     </data>
   <data name="E7119" xml:space="preserve">
-        <value>Task execution was cancelled.</value>
+        <value>タスクの実行が取り消されました。</value>
         <comment></comment>
     </data>
   <data name="E7120" xml:space="preserve">
-        <value>Unable to compute the remote generator properties. Please file an issue at https://github.com/dotnet/macios/issues/new and attach the following file: {0}</value>
+        <value>リモート ジェネレーターのプロパティを計算できません。https://github.com/dotnet/macios/issues/new に問題を提出し、次のファイルを添付してください: {0}</value>
         <comment>
             {0}: the path to a file
         </comment>
     </data>
   <data name="W7121" xml:space="preserve">
-        <value>Unable to parse the value '{0}' for the property 'MaxDegreeOfParallelism'. Falling back to the default value (number of processors / 2).</value>
+        <value>Unable to parse the value '{0}' for the property '{1}'. Falling back to the default value (number of processors / 2).</value>
         <comment>
             {0}: a developer-supplied property value.
-            MaxDegreeOfParallelism: name of the property (do not translate)
+            {1}: name of the property (do not translate)
+        </comment>
+    </data>
+  <data name="W7122" xml:space="preserve">
+        <value>The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2).</value>
+        <comment>
+            {0}: a developer-supplied property value.
+            {1}: name of the property (do not translate)
         </comment>
     </data>
   <data name="E7122" xml:space="preserve">
-        <value>A path exceeding max path was detected. Enabling long paths in Windows may help. For more information see https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation.</value>
+        <value>最大パスを超えるパスが検出されました。Windows で長いパスを有効にすると役に立つ場合があります。詳細については、https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation を参照してください。</value>
     </data>
   <data name="E7123" xml:space="preserve">
-        <value>The app bundle '{0}' contains a subdirectory named 'Resources'. This is not allowed on this platform. Typically resource files should be in the root directory of the app bundle (or a custom subdirectory, but named anything other than 'Resources').</value>
+        <value>アプリ バンドル '{0}' には 'Resources' という名前のサブディレクトリが含まれています。これは、このプラットフォームでは許可されていません。通常、リソース ファイルはアプリ バンドルのルート ディレクトリ (または 'Resources' 以外の名前が付けられたカスタム サブディレクトリ) に配置する必要があります。</value>
         <comment>0: a path</comment>
     </data>
   <data name="E7124" xml:space="preserve">
-        <value>Can't compute the architecture for the archive for the RuntimeIdentifier '{0}' (unknown value)</value>
+        <value>RuntimeIdentifier '{0}' (不明な値) のアーカイブのアーキテクチャを計算できません</value>
         <comment>RuntimeIdentifier: don't translate (it's the name of a MSBuild property)</comment>
     </data>
   <data name="E7125" xml:space="preserve">
-        <value>Unable to parse the value '{0}' for the property '{1}.</value>
+        <value>プロパティ '{1}' の値 '{0}' を解析できません。</value>
         <comment>
             {0}: user-provided value
             {1}: name of an MSBuild property
         </comment>
     </data>
   <data name="E7126" xml:space="preserve">
-        <value>The SupportedOSPlatformVersion value '{0}' in the project file is lower than the minimum value '{1}'.</value>
+        <value>プロジェクト ファイル内の SupportedOSPlatformVersion 値 '{0}' が、最小値 '{1}' を下回っています。</value>
         <comment>SupportedOSPlatformVersion: don't translate (it's the name of an MSBuild property)</comment>
     </data>
   <data name="E7127" xml:space="preserve">
-        <value>Can't find the AlternateAppIcon '{0}' among the image resources. There are {1} app icons in the image resources: {2}.</value>
+        <value>画像リソースの中に AlternateAppIcon '{0}' が見つかりません。画像リソース {2} には、{1} 個のアプリ アイコンが含まれています。</value>
         <comment>
             * AlternateAppIcon: don't translate (it's the name of an MSBuild property)
             * {1}: count of image resources
@@ -1281,21 +1082,21 @@
         </comment>
     </data>
   <data name="E7128" xml:space="preserve">
-        <value>The image resource '{0}' is specified as both 'AppIcon' and 'AlternateAppIcon'.</value>
+        <value>画像リソース '{0}' が、'AppIcon' と 'AlternateAppIcon' の両方に指定されています。</value>
         <comment>
             * AppIcon: don't translate (it's the name of an MSBuild property)
             * AlternateAppIcon: don't translate (it's the name of an MSBuild property)
         </comment>
     </data>
   <data name="E7129" xml:space="preserve">
-        <value>Can't specify both 'XSAppIconAssets' in the Info.plist and 'AppIcon' in the project file. Please select one or the other.</value>
+        <value>Info.plist に 'XSAppIconAssets' とプロジェクト ファイルに 'AppIcon' の両方を指定することはできません。どちらか一方を選択してください。</value>
         <comment>
             * XSAppIconAssets: don't translate (it's the name of an MSBuild property)
             * AppIcon: don't translate (it's the name of an MSBuild property)
         </comment>
     </data>
   <data name="E7130" xml:space="preserve">
-        <value>Can't find the AppIcon '{0}' among the image resources. There are {1} app icons in the image resources: {2}.</value>
+        <value>画像リソースの中に AppIcon '{0}' が見つかりません。画像リソース {2} には、{1} 個のアプリ アイコンが含まれています。</value>
         <comment>
             * AppIcon: don't translate (it's the name of an MSBuild property)
             * {1}: count of image resources
@@ -1303,124 +1104,402 @@
         </comment>
     </data>
   <data name="E7131" xml:space="preserve">
-        <value>The source '{0}' does not exist.</value>
+        <value>ソース '{0}' は存在しません。</value>
         <comment>{0}: path to a file or a directory</comment>
     </data>
   <data name="E7132" xml:space="preserve">
-        <value>Unable to parse the 'AdditionalArguments' value: {0}</value>
+        <value>'AdditionalArguments' 値 {0} を解析できません</value>
         <comment>
             AdditionalArguments: don't translate (it's the name of an MSBuild property)
             {0}: additional arguments passed to the task
         </comment>
     </data>
   <data name="E7133" xml:space="preserve">
-        <value>The item '{0}' does not have a '{1}' value set.</value>
+        <value>項目 '{0}' に '{1}' 値が設定されていません。</value>
         <comment>
             {0}: a path to a file
             {1}: the name of a MSBuild metadata
         </comment>
     </data>
   <data name="XcodeBuild_CreateNativeRef" xml:space="preserve">
-        <value>Adding reference to Xcode project output: '{0}'. The '%(CreateNativeReference)' metadata can be set to 'false' to opt out of this behavior.</value>
+        <value>Xcode プロジェクト出力への参照 '{0}' を追加しています。'%(CreateNativeReference)' メタデータを 'false' に設定して、この動作をオプトアウトすることができます。</value>
         <comment>
             The following are literal names and should not be translated: Xcode, '%(CreateNativeReference)', metadata, 'false'
             {0}: The path to the XCFramework output that will be referenced
         </comment>
     </data>
   <data name="XcodeBuild_InvalidItem" xml:space="preserve">
-        <value>The Xcode project item: '{0}' could not be found. Please update the 'Include' value to a path containing a valid '.xcodeproj' file.</value>
+        <value>Xcode プロジェクト項目: '{0}' が見つかりませんでした。'Include' 値を、有効な '.xcodeproj' ファイルを含むパスに更新してください。</value>
         <comment>
             The following are literal names and should not be translated: Xcode, 'Include', '.xcodeproj'
             {0}: An invalid path to an Xcode project file
         </comment>
     </data>
   <data name="E7134" xml:space="preserve">
-        <value>Failed to optimize the image {0}, pngcrush exited with code {1}.</value>
+        <value>画像 {0} の最適化に失敗しました。pngcrush はコード {1} で終了しました。</value>
         <comment>
             {0}: the path to an image
             {1}: the exit code of a process
         </comment>
     </data>
   <data name="E7135" xml:space="preserve">
-        <value>Unknown resource type: {1}.</value>
+        <value>不明なリソースの種類: {1}。</value>
     </data>
   <data name="E7136" xml:space="preserve">
-        <value>Unknown resource type: {1}.</value>
+        <value>不明なリソースの種類: {1}。</value>
     </data>
   <data name="E7137" xml:space="preserve">
-        <value>The app requests the entitlement '{0}' with the value '{1}', but the provisioning profile '{2}' grants it for the value '{3}'.</value>
+        <value>アプリは権利 '{0}' を値 '{1}' で要求していますが、プロビジョニング プロファイル '{2}' では値 '{3}' のためにそれを付与しています。</value>
         <comment>
             This may be either a warning or an error, depending on build configuration.
         </comment>
     </data>
   <data name="E7138" xml:space="preserve">
-        <value>Invalid value '{0}' for the 'ValidateEntitlements' property. Valid values are: 'disable', 'warn' or 'error'.</value>
+        <value>'ValidateEntitlements' プロパティの値 '{0}' が無効です。有効な値は 'disable'、'warn'、'error' のいずれかです。</value>
         <comment>
             The following are literal names and should not be translated: ValidateEntitlements, disable, warn, error
         </comment>
     </data>
   <data name="E7139" xml:space="preserve">
-        <value>The app requests the entitlement '{0}', but no provisioning profile has been specified. Please specify the name of the provisioning profile to use with the 'CodesignProvision' property in the project file.</value>
+        <value>アプリは権利 '{0}' を要求していますが、プロビジョニング プロファイルが指定されていません。プロジェクト ファイルの 'CodesignProvision' プロパティで使用するプロビジョニング プロファイルの名前を指定してください。</value>
         <comment>
             This may be either a warning or an error, depending on build configuration.
             The following are literal names and should not be translated: CodesignProvision
         </comment>
     </data>
   <data name="E7140" xml:space="preserve">
-        <value>The app requests the entitlement '{0}', but the provisioning profile '{1}' does not contain this entitlement.</value>
+        <value>アプリは権利 '{0}' を要求していますが、プロビジョニング プロファイル '{1}' にはこの権利が含まれていません。</value>
         <comment>
             This may be either a warning or an error, depending on build configuration.
         </comment>
     </data>
-  <data name="E7141" xml:space="preserve">
-        <value>The library {0} is a static library, and static libraries are not supported with Hot Restart. Set 'SkipStaticLibraryValidation=true' in the project file to ignore this error.</value>
-        <comment>
-            The following are literal names and should not be translated: SkipStaticLibraryValidation, true
-            {0}: the path to a file
-        </comment>
-    </data>
   <data name="E7142" xml:space="preserve">
-        <value>Unknown value for 'SkipStaticLibraryValidation': {0}. Valid values are: 'true', 'false', 'warn'.</value>
+        <value>'SkipStaticLibraryValidation' の不明な値: {0}。有効な値は 'true'、'false'、'warn' です。</value>
         <comment>
             The following are literal names and should not be translated: SkipStaticLibraryValidation
         </comment>
     </data>
-  <data name="E7143" xml:space="preserve">
-        <value>The file {0} is an object file, and object files are not supported with Hot Restart. Set 'SkipStaticLibraryValidation=true' in the project file to ignore this error.</value>
-        <comment>
-            The following are literal names and should not be translated: SkipStaticLibraryValidation, true
-            {0}: the path to a file
-        </comment>
-    </data>
   <data name="W7144" xml:space="preserve">
-        <value>Did not extract {0} because it would write outside the target directory.</value>
+        <value>{0} はターゲット ディレクトリ外に書き込むため、抽出されませんでした。</value>
     </data>
   <data name="E7145" xml:space="preserve">
-        <value>Can't process the native reference '{0}' on this platform because it is or contains a symlink.</value>
-    </data>
-  <data name="E7149" xml:space="preserve">
-        <value>Unable to calculate the assemblies report from '{0}'. Directory not found.</value>
-        <comment>{0}: path from where to calculate assemblies report</comment>
+        <value>このプラットフォーム上のネイティブ参照 '{0}' は、シンボリック リンクであるか、シンボリック リンクが含まれているため、処理できません。</value>
     </data>
   <data name="W7145" xml:space="preserve">
-        <value>Unable to retrieve information from '{0}'. The file may not be a valid PE file.</value>
+        <value>'{0}' から情報を取得できません。このファイルは有効な PE ファイルではない可能性があります。</value>
         <comment>{0}: path of the file that failed the VMID calculation</comment>
     </data>
-  <data name="E7150" xml:space="preserve">
-        <value>Unable to calculate assemblies report from '{0}'. An unexpected error occurred.</value>
-        <comment>{0}: path from where to calculate assemblies report</comment>
-    </data>
   <data name="E7146" xml:space="preserve">
-        <value>Unable to analyze file changes in '{0}'. Directory not found.</value>
+        <value>'{0}' 内のファイル変更を分析できません。ディレクトリが見つかりません。</value>
         <comment>{0}: path to use for file changes calculation</comment>
     </data>
   <data name="E7147" xml:space="preserve">
-        <value>Unable to analyze file changes in '{0}'. The report file '{1}' does not exist.</value>
+        <value>'{0}' 内のファイル変更を分析できません。レポート ファイル '{1}' が存在しません。</value>
         <comment>{0}: path to use for file changes calculation
     {1}: path of the assemblies report file</comment>
     </data>
   <data name="E7148" xml:space="preserve">
-        <value>Unable to analyze file changes in '{0}'. An unexpected error occurred.</value>
+        <value>'{0}' 内のファイル変更を分析できません。予期しないエラーが発生しました。</value>
         <comment>{0}: path to use for file changes calculation</comment>
+    </data>
+  <data name="E7149" xml:space="preserve">
+        <value>'{0}' からアセンブリ レポートを計算できません。ディレクトリが見つかりません。</value>
+        <comment>{0}: path from where to calculate assemblies report</comment>
+    </data>
+  <data name="E7150" xml:space="preserve">
+        <value>'{0}' からアセンブリ レポートを計算できません。予期しないエラーが発生しました。</value>
+        <comment>{0}: path from where to calculate assemblies report</comment>
+    </data>
+  <data name="E7151" xml:space="preserve">
+        <value>アプリは権利 '{0}' を要求していますが、この権利は現在のプラットフォーム ({1}) では許可されていません。これは、{2} でのみ許可されています。</value>
+        <comment>
+            This may be either a warning or an error, depending on build configuration.
+        </comment>
+    </data>
+  <data name="E7152" xml:space="preserve">
+        <value>アプリは権利 '{0}' を値 '{1}' で要求していますが、プロビジョニング プロファイル '{2}' では値 '{3}' のためにそれを付与しています。</value>
+        <comment>
+            This may be either a warning or an error, depending on build configuration.
+        </comment>
+    </data>
+  <data name="E7152_InvalidMtouchHttpClientHandler" xml:space="preserve">
+        <value>'MtouchHttpClientHandler' の値が無効です ('{0}'、'NSUrlSessionHandler' または 'CFNetworkHandler' のいずれかであるか、まったく設定されていない必要があります)。</value>
+    </data>
+  <data name="E7153" xml:space="preserve">
+        <value>アプリは、型 '{2}' の値 '{1}' を持つ権利 '{0}' を要求しますが、このエンタイトルメントの種類は '{3}' である必要があります。</value>
+        <comment>
+            This may be either a warning or an error, depending on build configuration.
+        </comment>
+    </data>
+  <data name="W7154" xml:space="preserve">
+        <value>同じ LogicalName ('{3}') を持つ現在のプロジェクトの既存の項目が既に存在するため、'{2}' からインポートされた {0} 項目 '{1}' は無視されました</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of an item)
+            {2}: path to an assembly
+            {3}: value of the LogicalName metadata of the item
+        </comment>
+    </data>
+  <data name="W7155" xml:space="preserve">
+        <value>'{2}' からインポートされた {0} 項目 '{1}' は無視されました。同じ LogicalName ('{3}') を持つ別のアセンブリ ({4}) の別の項目があるためです</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+            {2}: path to an assembly
+            {3}: value of the LogicalName metadata.
+            {4}: comma-separated list of assemblies.
+        </comment>
+    </data>
+  <data name="W7156" xml:space="preserve">
+        <value>同じ LogicalName ('{2}') を持つ別の項目があるため、{0} 項目 '{1}' は無視されました</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+            {2}: value of the LogicalName metadata.
+        </comment>
+    </data>
+  <data name="E7157" xml:space="preserve">
+        <value>{0} 項目 '{1}' に 'LogicalName' メタデータがありません。</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+        </comment>
+    </data>
+  <data name="E7158" xml:space="preserve">
+        <value>{0} 項目 '{1}' は、異なる 'LogicalName' メタデータで複数回含まれています: {2}、{3}。</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+            {2} and {3}: the different LogicalName metadata
+        </comment>
+    </data>
+  <data name="M7159" xml:space="preserve">
+        <value>{0} をスキップしています - {1} は空です。</value>
+        <comment>
+            {0}: the name of the MSBuild task that's being skipped (Copy, GetFullPaths, FilterStaticFrameworks, etc.).
+            {1}: the name of the property that is empty (SourceFiles, Items, FrameworkToPublish, etc.).
+        </comment>
+    </data>
+  <data name="W7160" xml:space="preserve">
+        <value>Windows の MAX_PATH 制限による問題を回避するため、圧縮形式のバインド リソース パッケージを作成しています。</value>
+    </data>
+  <data name="W7161" xml:space="preserve">
+        <value>すべてのネイティブ参照が既に圧縮されているため、圧縮形式のバインド リソース パッケージは作成されません。</value>
+    </data>
+  <data name="E7162" xml:space="preserve">
+        <value>不明な理由により、このタスクをリモートで実行できません。ビルド ログには、さらに多くの情報が含まれている可能性があります。</value>
+    </data>
+  <data name="E7163" xml:space="preserve">
+        <value>不明な理由により、このタスクへの入力をリモート ビルド サーバーにコピーできません。ビルド ログには、その他の情報が含まれている可能性があります。</value>
+    </data>
+  <data name="E7164" xml:space="preserve">
+        <value>タスク '{0}' は外部プロセスを呼び出そうとしていますが、Xcode へのパスが指定されていません。https://github.com/dotnet/macios/issues/new/choose で問題を提出してください。</value>
+    </data>
+  <data name="E7165" xml:space="preserve">
+        <value>無効な DotNetRuntime 値: '{0}'</value>
+    </data>
+  <data name="E7166" xml:space="preserve">
+        <value>'NativeAOT' の RuntimeLibLinkMode 値が予期しない値です: '{0}'</value>
+    </data>
+  <data name="E7169" xml:space="preserve">
+        <value>タスク '{0}' には、プロパティ '{1}' を設定する必要があります。https://github.com/dotnet/macios/issues/new/choose で問題を提出してください。</value>
+    </data>
+  <data name="E7170" xml:space="preserve">
+        <value>無効な RuntimeLibLinkMode 値: '{0}'</value>
+    </data>
+  <data name="W7171" xml:space="preserve">
+        <value>環境変数 '{0}' は非推奨であり、.NET 11 以降では無視されます。システムの現在の既定の Xcode 以外の Xcode を使用するには、'DEVELOPER_DIR' 環境変数または 'XcodeLocation' MSBuild プロパティを使用します。</value>
+    </data>
+  <data name="W7172" xml:space="preserve">
+        <value>環境変数 '{0}' は非推奨であり、無視されます。システムの現在の既定の Xcode 以外の Xcode を使用するには、'DEVELOPER_DIR' 環境変数または 'XcodeLocation' MSBuild プロパティを使用します。</value>
+    </data>
+  <data name="W7173" xml:space="preserve">
+        <value>設定ファイル '{0}' は非推奨であり、.NET 11 以降では無視されます。システムの現在の既定の Xcode 以外の Xcode を使用するには、'DEVELOPER_DIR' 環境変数または 'XcodeLocation' MSBuild プロパティを使用します。</value>
+    </data>
+  <data name="W7174" xml:space="preserve">
+        <value>設定ファイル '{0}' は非推奨であり、無視されます。システムの現在の既定の Xcode 以外の Xcode を使用するには、'DEVELOPER_DIR' 環境変数または 'XcodeLocation' MSBuild プロパティを使用します。</value>
+    </data>
+  <data name="E7175" xml:space="preserve">
+        <value>{0} シミュレーター ランタイムがインストールされていません。これは、Apple の開発ツールで必要です(実機向けにビルドする場合も同様です)。コマンド ラインで 'xcodebuild -downloadPlatform {0}' を実行してインストールするか、Xcode (設定 &gt; コンポーネント) からインストールしてください。</value>
+        <comment>Shown when the required simulator runtime is not installed.
+{0} - The platform name (e.g. "iOS" or "tvOS").</comment>
+    </data>
+  <data name="W7176" xml:space="preserve">
+        <value>{0} シミュレーター ランタイムがインストールされているかどうかを判断できません。ビルドが失敗するか、停止したままになる場合は、コマンド ラインで 'xcodebuild -downloadPlatform {0}' を実行して {0} シミュレーター ランタイムをインストールしてください。</value>
+        <comment>Shown when we're unable to check for simulator runtime availability.
+{0} - The platform name (e.g. "iOS" or "tvOS").</comment>
+    </data>
+  <data name="E7177" xml:space="preserve">
+        <value>インストールされている {0} シミュレーター ランタイムは、現在の Xcode バージョンと互換性がありません。コマンド ラインで 'xcodebuild -downloadPlatform {0}' を実行してシミュレーター ランタイムを更新するか、Xcode (設定 &gt; コンポーネント) から更新してください。</value>
+        <comment>Shown when the tool reports a simulator runtime version mismatch.
+{0} - The platform name (e.g. "iOS" or "tvOS").</comment>
+    </data>
+  <data name="E7178" xml:space="preserve">
+        <value>ビルド タスク中に Console.StandardOutput または Console.StandardError にアクセスしました。これは許可されていません。代わりに MSBuild ログ インフラストラクチャを使用してください。スタック トレース: {0}</value>
+        <comment>Shown when an MSBuild task writes to the console instead of using MSBuild logging.
+{0} - The stack trace of the offending call.</comment>
+    </data>
+  <data name="W7179" xml:space="preserve">
+        <value>バインド リソース パッケージ '{1}' のメタデータ '{0}' を無視しています '{2}': このメタデータはビルドによって計算されるため、バインド リソース パッケージ マニフェストで設定することはできません。</value>
+        <comment>Shown when a binding resource package's manifest contains build-controlled path/layout/identity metadata that isn't allowed to be set from a manifest.
+{0} - The name of the metadata (e.g. "RelativePath").
+{1} - The name of the native reference (e.g. "libfoo.dylib").
+{2} - The path to the binding resource package.</comment>
+    </data>
+  <data name="E7180" xml:space="preserve">
+        <value>バインド リソース パッケージ '{1}' のネイティブ参照 '{0}' が無効です: 名前には '..' セグメントを含まない相対パスを指定する必要があります。</value>
+        <comment>Shown when a binding resource package's manifest contains a native reference whose name is an absolute path or contains '..' traversal segments.
+{0} - The invalid native reference name.
+{1} - The path to the binding resource package.</comment>
+    </data>
+  <data name="E7181" xml:space="preserve">
+        <value>ネイティブ ライブラリを '{0}' として再識別することはできません。そのパスは、意図された出力ディレクトリ '{1}' の範囲外にあるためです。</value>
+        <comment>Shown when the computed reidentified path for a native library would write outside the intended intermediate output directory.
+{0} - The computed (out-of-bounds) reidentified path.
+{1} - The intended output directory.</comment>
+    </data>
+  <data name="W7182" xml:space="preserve">
+        <value>バインド リソース パッケージ '{0}' に、名前のないネイティブ参照があるため、無視しています。</value>
+        <comment>Shown when a binding resource package's manifest contains a native reference whose 'Name' attribute is missing or empty.
+{0} - The path to the binding resource package.</comment>
+    </data>
+  <data name="E7183" xml:space="preserve">
+        <value>アセンブリ '{1}' のリソース '{0}' は、ターゲット ディレクトリ '{3}' の外にある '{2}' に抽出されます。</value>
+        <comment>Shown when an embedded resource would be extracted to a path outside the intended output directory.
+{0} - The resource name.
+{1} - The assembly path.
+{2} - The computed extraction path.
+{3} - The intended output directory.</comment>
+    </data>
+  <data name="E7184" xml:space="preserve">
+        <value>Codesign が 'errSecInternalComponent' で失敗しました。これは通常、キーチェーンがロックされていることを意味し、SSH 経由でビルドする場合によく発生します。まずキーチェーンのロックを解除します。たとえば、security unlock-keychain ~/Library/Keychains/login.keychain-db を実行します。</value>
+        <comment>Shown when codesign fails with the 'errSecInternalComponent' error, which typically indicates a locked keychain.</comment>
+    </data>
+  <data name="E7185" xml:space="preserve">
+        <value>'{0}' をデバイスにコピーした後、デバイス上のコピー先パスを特定できませんでした。'xcrun devicectl' の JSON 出力は次のとおりです: {1}</value>
+        <comment>Shown when the DeviceCtl task copied a file to a device, but the on-device destination path could not be extracted from devicectl's JSON output.
+{0} - The path of the file that was copied to the device.
+{1} - The JSON output from 'xcrun devicectl'.</comment>
+    </data>
+  <data name="E7186" xml:space="preserve">
+        <value>ランタイム構成ファイル '{0}' を読み取れませんでした: {1}</value>
+        <comment>Shown when a runtime configuration file (*.runtimeconfig.json or *.runtimeconfig.dev.json) can't be read or parsed.
+{0} - The path to the runtime configuration file.
+{1} - The error message.</comment>
+    </data>
+  <data name="E7187" xml:space="preserve">
+        <value>プロパティ '{1}' の値 '{0}' は、空白を含んでいるため、有効なバージョン番号ではありません。</value>
+        <comment>
+            {0}: user-provided value
+            {1}: name of an MSBuild property (SupportedOSPlatformVersion or MinSupportedOSPlatformVersion): don't translate
+        </comment>
+    </data>
+  <data name="E7188" xml:space="preserve">
+        <value>ランタイム構成ファイル '{0}' は有効な JSON オブジェクトではありません。</value>
+        <comment>Shown when the main runtime configuration file (*.runtimeconfig.json) does not contain a valid JSON object at its root.
+{0} - The path to the runtime configuration file.</comment>
+    </data>
+  <data name="E7189" xml:space="preserve">
+        <value>AppManifestEntry アイテム グループで指定されたアプリ マニフェスト エントリ '{1}' の種類 '{0}' は不明です。'Remove'、'Boolean'、'String'、または 'StringArray' が必要です。</value>
+        <comment>Shown when an AppManifestEntry item has an unknown type.
+{0} - The unknown type.
+{1} - The app manifest entry name.</comment>
+    </data>
+  <data name="E7190" xml:space="preserve">
+        <value>AppManifestEntry 項目グループで指定された型 '{2}' のアプリ マニフェスト エントリ '{1}' の値 '{0}' が無効です。値がまったく必要ありません。</value>
+        <comment>Shown when an AppManifestEntry item of type Remove has a value.
+{0} - The invalid value.
+{1} - The app manifest entry name.
+{2} - The app manifest entry type.</comment>
+    </data>
+  <data name="E7191" xml:space="preserve">
+        <value>AppManifestEntry 項目グループで指定された型 '{2}' のアプリ マニフェスト エントリ '{1}' の値 '{0}' が無効です。'true' または 'false' が必要です。</value>
+        <comment>Shown when an AppManifestEntry item of type Boolean has an invalid value.
+{0} - The invalid value.
+{1} - The app manifest entry name.
+{2} - The app manifest entry type.</comment>
+    </data>
+  <data name="E7192" xml:space="preserve">
+        <value>'{0}' の値を解析できません: {1}</value>
+        <comment>
+            {0}: name of an MSBuild property (IBToolExtraArgs or ACToolExtraArgs): don't translate
+            {1}: user-provided value
+        </comment>
+    </data>
+  <data name="E7193" xml:space="preserve">
+        <value>キャッシュにエントリが含まれていません。</value>
+        <comment>Shown when an R2R input hash cache contains JSON null instead of a cache object.</comment>
+    </data>
+  <data name="W7194" xml:space="preserve">
+        <value>無効な R2R 入力ハッシュ キャッシュ '{0}' を無視しています: {1}</value>
+        <comment>Shown when the R2R input hash cache cannot be parsed.
+{0} - The path to the cache file.
+{1} - The parsing error.</comment>
+    </data>
+  <data name="E7195" xml:space="preserve">
+        <value>R2R 入力ファイル '{0}' が存在しません。</value>
+        <comment>Shown when an assembly to be hashed for ReadyToRun compilation is missing.
+{0} - The path to the missing file.</comment>
+    </data>
+  <data name="W7196" xml:space="preserve">
+        <value>キャッシュ '{1}' 内の '{0}' の無効な R2R 入力ハッシュを無視しています。</value>
+        <comment>Shown when a cached R2R input hash is missing or malformed.
+{0} - The path to the assembly being hashed.
+{1} - The path to the cache file.</comment>
+    </data>
+  <data name="M7197" xml:space="preserve">
+        <value>{1} R2R 入力ファイルの {0} をハッシュしました。</value>
+        <comment>Reports how many R2R input files needed to be hashed in this build.
+{0} - The number of files hashed.
+{1} - The total number of input files.</comment>
+    </data>
+  <data name="E7198" xml:space="preserve">
+        <value>署名時に許可されていない com.apple.FinderInfo や com.apple.ResourceFork などの拡張属性を持つファイルが '{0}' に含まれているため、コード署名に失敗しました。'xattr -lr"{0}"' を実行して、影響を受けるファイルを見つけます。元のソース ファイルから不要な属性を削除し (たとえば、xattr -cr "path/to/source/files" を使用)、その後、クリーンして再ビルドします。詳細については、https://developer.apple.com/library/archive/qa/qa1940/_index.html を参照してください。</value>
+        <comment>Shown when codesign fails with 'resource fork, Finder information, or similar detritus not allowed'.
+{0} - The path of the file or bundle being signed. Do not translate the attribute names, shell commands, or URL.</comment>
+    </data>
+  <data name="E7199" xml:space="preserve">
+        <value>アプリの Info.plist に UIApplicationSceneManifest ディクショナリが含まれていません。iOS または Mac Catalyst 27.0 SDK 以降でビルドされたアプリでは、UIKit のシーン ライフサイクルを使用する必要があります。使用しない場合、iOS または macOS 27.0 以降で起動時にクラッシュします。シーン マニフェストとシーン デリゲートを追加し、カスタム ライフサイクル ハンドラーを https://aka.ms/uiscene の説明に従って移行します。このビルド時の検証をスキップするには、MSBuild プロパティ ValidateSceneManifest を false に設定します。これによってオペレーティング システムの要件が無効になることはありません。</value>
+        <comment>Shown when an iOS or Mac Catalyst app built against SDK 27.0 or later does not declare a scene manifest.
+Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/uiscene, ValidateSceneManifest, or false.</comment>
+    </data>
+  <data name="W7200" xml:space="preserve">
+        <value>フレームワーク '{0}' の拡張機能の大文字と小文字の使い方が正しくありません。正しくリンクおよびバンドルされるように、拡張子を小文字の '.framework' に変更してください。</value>
+        <comment>Shown when a native framework's extension contains uppercase letters.
+{0} - The path to the framework. Do not translate '.framework'.</comment>
+    </data>
+  <data name="E7200" xml:space="preserve">
+        <value>devicectl で物理デバイスを一覧表示できませんでした: {0}</value>
+        <comment>Shown when listing the physical devices with 'devicectl' fails, times out, or devicectl can't be run.
+{0} - The reason for the failure, as reported by devicectl or by the device discovery. Do not translate 'devicectl'.</comment>
+    </data>
+  <data name="E7201" xml:space="preserve">
+        <value>Mono AOT コンパイルが削除されたため、--aot オプションはサポートされていません。</value>
+        <comment>Shown when the --aot option is passed in AppBundleExtraOptions. Do not translate --aot, AppBundleExtraOptions, or Mono AOT.</comment>
+    </data>
+  <data name="E7202" xml:space="preserve">
+        <value>バインド ジェネレーターが不明な理由で失敗しました。https://github.com/dotnet/macios/issues/new/choose で問題を報告してください。</value>
+    </data>
+  <data name="E7203" xml:space="preserve">
+        <value>The Objective-C class '{0}' could not be linked. A call to Class.GetHandle was replaced with a direct reference to this class because InlineClassGetHandle is enabled. If the class should be looked up at runtime instead, see https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle for configuration options.</value>
+        <comment>Shown when an undefined Objective-C class is referenced from inlined-class-gethandle.o.
+{0} - The Objective-C class name. Do not translate Class.GetHandle, InlineClassGetHandle, or the URL.</comment>
+    </data>
+  <data name="E7204" xml:space="preserve">
+        <value>The native framework reference '{0}' must be a path to a .framework directory or its library. To link a system framework, use LinkerArgument items instead: '-framework' followed by the framework name.</value>
+        <comment>Shown when a NativeReference with Kind=Framework does not point to a framework.
+{0} - The invalid native reference.
+Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
+    </data>
+  <data name="UseNativeHttpHandlerHasNoEffectOnMacOS" xml:space="preserve">
+        <value>プロパティ 'UseNativeHttpHandler' は macOS には影響しません。ネイティブ HTTP ハンドラーを使用するには、NSUrlSessionHandler インスタンスを HttpClient コンストラクターに直接渡します。</value>
+        <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>
+    </data>
+  <data name="E7238" xml:space="preserve">
+        <value>Could not copy the file '{0}' to '{1}': {2}</value>
+        <comment>Shown when copying an asset catalog file fails.
+{0} - The source file path.
+{1} - The destination file path.
+{2} - The error message.</comment>
     </data>
 </root>

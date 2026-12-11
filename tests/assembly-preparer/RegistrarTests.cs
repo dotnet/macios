@@ -7,6 +7,74 @@ using Xamarin.Linker;
 namespace AssemblyPreparerTests;
 
 public class RegistrarTests : BaseClass {
+	[TestCase ("", "", true)]
+	[TestCase ("", ".0", true)]
+	[TestCase ("", ".0.0", true)]
+	[TestCase (".0", "", true)]
+	[TestCase (".0", ".0", true)]
+	[TestCase (".0", ".0.0", true)]
+	[TestCase (".0.0", "", true)]
+	[TestCase (".0.0", ".0", true)]
+	[TestCase (".0.0", ".0.0", true)]
+	[TestCase ("", ".1", false)]
+	[TestCase (".0", ".1", false)]
+	[TestCase (".0.0", ".0.1", false)]
+	[TestCase (".1", "", true)]
+	[TestCase (".1", ".0", true)]
+	[TestCase (".0.1", ".0.0", true)]
+	public void SdkVersionComponents (string sdkSuffix, string introducedSuffix, bool available)
+	{
+		var platform = ApplePlatform.MacCatalyst;
+		Configuration.IgnoreIfIgnoredPlatform (platform);
+
+		var sdk = Version.Parse (Configuration.GetSdkVersion (platform));
+		var version = $"{sdk.Major}.{sdk.Minor}";
+		var sdkVersion = version + sdkSuffix;
+		var introducedVersion = version + introducedSuffix;
+		var code = $$"""
+			using Foundation;
+			using System.Runtime.Versioning;
+
+			[SupportedOSPlatform ("maccatalyst{{introducedVersion}}")]
+			class IntroducedType : NSObject {
+			}
+
+			class DerivedType : IntroducedType {
+			}
+
+			class Consumer : NSObject {
+				[Export ("consume:")]
+				public void Consume (IntroducedType value) {}
+
+				[Export ("produce")]
+				public IntroducedType Produce () => null;
+
+				[Export ("value")]
+				public IntroducedType Value { get; set; }
+			}
+			""";
+
+		using var preparer = CreatePreparer (platform, p => {
+			p.Registrar = RegistrarMode.ManagedStatic;
+			// Override only the registrar's version, after the native SDK has been located and mapped.
+			p.Configuration.Application.SdkVersion = Version.Parse (sdkVersion);
+		}, code, out _, extraConfig: $"UnmanagedCallersOnlyMapPath={Path.Combine (Xamarin.Cache.CreateTemporaryDirectory (), "uco.txt")}");
+		var logger = (TestLogger) preparer.Configuration.Logger;
+		if (available) {
+			AssertPrepare (preparer);
+			Assert.That (logger.Errors, Is.Empty, "Registrar errors");
+		} else {
+			preparer.Prepare (out _);
+			var errors = logger.Errors.Where (v => v.Code == 4162 && v.Message.Contains ("'IntroducedType'")).ToArray ();
+			foreach (var usage in new [] { "a base type of DerivedType", "a parameter in Consumer.Consume", "a return type in Consumer.Produce", "the property type of Consumer.Value" }) {
+				Assert.That (errors.Select (v => v.Message), Has.Some.Contains ($"used as {usage}"), usage);
+			}
+			foreach (var error in errors) {
+				Assert.That (error.Message, Does.Contain ($"not available in MacCatalyst {sdkVersion} (it was introduced in MacCatalyst {introducedVersion})"), "Version diagnostic");
+			}
+		}
+	}
+
 	[TestCase ("System.DayOfWeek", "System.DayOfWeek")]
 	[TestCase ("int", "System.Int32")]
 	[TestCase ("object", "System.Object")]
@@ -25,7 +93,7 @@ public class RegistrarTests : BaseClass {
 		}
 		""";
 
-		using var preparer = CreatePreparer (ApplePlatform.MacOSX, true, p => p.Registrar = RegistrarMode.ManagedStatic, code, out _,
+		using var preparer = CreatePreparer (ApplePlatform.MacOSX, p => p.Registrar = RegistrarMode.ManagedStatic, code, out _,
 			extraConfig: $"UnmanagedCallersOnlyMapPath={Path.Combine (Xamarin.Cache.CreateTemporaryDirectory (), "uco.txt")}");
 		preparer.Prepare (out _);
 
@@ -60,7 +128,7 @@ public class RegistrarTests : BaseClass {
 		}
 		""";
 
-		using var preparer = CreatePreparer (ApplePlatform.MacOSX, true, p => p.Registrar = RegistrarMode.ManagedStatic, code, out _,
+		using var preparer = CreatePreparer (ApplePlatform.MacOSX, p => p.Registrar = RegistrarMode.ManagedStatic, code, out _,
 			extraConfig: $"UnmanagedCallersOnlyMapPath={Path.Combine (Xamarin.Cache.CreateTemporaryDirectory (), "uco.txt")}");
 		AssertPrepare (preparer);
 		var logger = (TestLogger) preparer.Configuration.Logger;
@@ -186,7 +254,7 @@ public class RegistrarTests : BaseClass {
 			}
 			""";
 
-		using var preparer = CreatePreparer (ApplePlatform.iOS, false, p => p.Registrar = registrar, code, out _,
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = registrar, code, out _,
 			extraConfig: $"UnmanagedCallersOnlyMapPath={Path.Combine (Xamarin.Cache.CreateTemporaryDirectory (), "uco.txt")}");
 		preparer.Prepare (out _);
 		if (registrar == RegistrarMode.Static)
@@ -232,7 +300,7 @@ public class RegistrarTests : BaseClass {
 			}
 			""";
 
-		using var preparer = CreatePreparer (ApplePlatform.iOS, false, p => p.Registrar = registrar, code, out _,
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = registrar, code, out _,
 			extraConfig: $"UnmanagedCallersOnlyMapPath={Path.Combine (Xamarin.Cache.CreateTemporaryDirectory (), "uco.txt")}");
 		AssertPrepare (preparer);
 		if (registrar == RegistrarMode.Static)

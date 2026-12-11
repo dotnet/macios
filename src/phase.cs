@@ -10,227 +10,344 @@ using NMatrix4 = global::CoreGraphics.NMatrix4;
 
 namespace Phase {
 
+	/// <summary>Enumerates how the engine is updated.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseUpdateMode : long {
+		/// <summary>The engine is updated automatically.</summary>
 		Automatic = 0,
+		/// <summary>The app updates the engine explicitly.</summary>
 		Manual = 1,
 	}
 
+	/// <summary>Enumerates the rendering states of a sound event or an engine.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseRenderingState : long {
+		/// <summary>Rendering is stopped.</summary>
 		Stopped = 0,
+		/// <summary>Rendering is started.</summary>
 		Started = 1,
+		/// <summary>Rendering is paused.</summary>
 		Paused = 2,
 	}
 
+	/// <summary>Enumerates the spatialization modes.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseSpatializationMode : long {
+		/// <summary>Choose the mode automatically.</summary>
 		Automatic = 0,
+		/// <summary>Always use binaural rendering.</summary>
 		AlwaysUseBinaural = 1,
+		/// <summary>Always use channel-based rendering.</summary>
 		AlwaysUseChannelBased = 2,
 	}
 
+	/// <summary>Enumerates the reverb presets.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseReverbPreset : long {
+		/// <summary>No reverb.</summary>
 		None = 1917742958,
+		/// <summary>A small room.</summary>
 		SmallRoom = 1918063213,
+		/// <summary>A medium room.</summary>
 		MediumRoom = 1917669997,
+		/// <summary>A large room.</summary>
 		LargeRoom = 1917604401,
+		/// <summary>An alternate large room.</summary>
 		LargeRoom2 = 1917604402,
+		/// <summary>A medium chamber.</summary>
 		MediumChamber = 1917666152,
+		/// <summary>A large chamber.</summary>
 		LargeChamber = 1917600616,
+		/// <summary>A medium hall.</summary>
 		MediumHall = 1917667377,
+		/// <summary>A second medium hall.</summary>
 		MediumHall2 = 1917667378,
+		/// <summary>A third medium hall.</summary>
 		MediumHall3 = 1917667379,
+		/// <summary>A large hall.</summary>
 		LargeHall = 1917601841,
+		/// <summary>An alternate large hall.</summary>
 		LargeHall2 = 1917601842,
+		/// <summary>A cathedral.</summary>
 		Cathedral = 1917023336,
 	}
 
+	/// <summary>Enumerates the general errors of the engine.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	[ErrorDomain ("PHASEErrorDomain")]
 	public enum PhaseError : long {
+		/// <summary>Initialization failed.</summary>
 		InitializeFailed = 1346913633,
+		/// <summary>The object is invalid.</summary>
 		InvalidObject = 1346913634,
 	}
 
+	/// <summary>Enumerates the errors of sound events.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	[ErrorDomain ("PHASESoundEventErrorDomain")]
 	public enum PhaseSoundEventError : long {
+		/// <summary>The sound event wasn't found.</summary>
 		NotFound = 1346925665,
+		/// <summary>The sound event data is invalid.</summary>
 		BadData = 1346925666,
+		/// <summary>The sound event instance is invalid.</summary>
 		InvalidInstance = 1346925667,
+		/// <summary>The API was used incorrectly.</summary>
 		ApiMisuse = 1346925668,
+		/// <summary>The system isn't initialized.</summary>
 		SystemNotInitialized = 1346925669,
+		/// <summary>There's not enough memory.</summary>
 		OutOfMemory = 1346925670,
 	}
 
+	/// <summary>Enumerates the errors of asset operations.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	[ErrorDomain ("PHASEAssetErrorDomain")]
 	public enum PhaseAssetError : long {
+		/// <summary>The asset failed to load.</summary>
 		FailedToLoad = 1346920801,
+		/// <summary>The engine instance is invalid.</summary>
 		InvalidEngineInstance = 1346920802,
+		/// <summary>A parameter is invalid.</summary>
 		BadParameters = 1346920803,
+		/// <summary>The asset already exists.</summary>
 		AlreadyExists = 1346920804,
+		/// <summary>A general error occurred.</summary>
 		GeneralError = 1346920805,
+		/// <summary>Memory allocation failed.</summary>
 		MemoryAllocation = 1346920806,
 	}
 
+	/// <summary>Enumerates the reasons the prepare handler of a sound event is called.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseSoundEventPrepareHandlerReason : long {
+		/// <summary>An error occurred.</summary>
 		Error = 0,
+		/// <summary>The sound event is prepared.</summary>
 		Prepared = 1,
+		/// <summary>The sound event was terminated.</summary>
 		Terminated = 2,
 	}
 
+	/// <summary>Enumerates the reasons the start handler of a sound event is called.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseSoundEventStartHandlerReason : long {
+		/// <summary>An error occurred.</summary>
 		Error = 0,
+		/// <summary>The sound event finished playing.</summary>
 		FinishedPlaying = 1,
+		/// <summary>The sound event was terminated.</summary>
 		Terminated = 2,
 	}
 
+	/// <summary>Enumerates the reasons the seek handler of a sound event is called.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseSoundEventSeekHandlerReason : long {
+		/// <summary>An error occurred.</summary>
 		Error = 0,
+		/// <summary>Another seek is already in progress.</summary>
 		ErrorSeekAlreadyInProgress = 1,
+		/// <summary>The seek succeeded.</summary>
 		SeekSuccessful = 2,
 	}
 
+	/// <summary>Enumerates the prepare states of a sound event.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseSoundEventPrepareState : long {
+		/// <summary>Preparation hasn't started.</summary>
 		NotStarted = 0,
+		/// <summary>Preparation is in progress.</summary>
 		InProgress = 1,
+		/// <summary>The sound event is prepared.</summary>
 		Prepared = 2,
 	}
 
+	/// <summary>Enumerates the types of asset.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseAssetType : long {
+		/// <summary>The asset is loaded into memory.</summary>
 		Resident = 0,
+		/// <summary>The asset is streamed from disk.</summary>
 		Streamed = 1,
 	}
 
+	/// <summary>Enumerates the types of curves used for values that change over time.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseCurveType : long {
+		/// <summary>A linear curve.</summary>
 		Linear = 1668435054,
+		/// <summary>A squared curve.</summary>
 		Squared = 1668436849,
+		/// <summary>An inverse squared curve.</summary>
 		InverseSquared = 1668434257,
+		/// <summary>A cubed curve.</summary>
 		Cubed = 1668432757,
+		/// <summary>An inverse cubed curve.</summary>
 		InverseCubed = 1668434243,
+		/// <summary>A sine curve.</summary>
 		Sine = 1668436846,
+		/// <summary>An inverse sine curve.</summary>
 		InverseSine = 1668434259,
+		/// <summary>A sigmoid curve.</summary>
 		Sigmoid = 1668436839,
+		/// <summary>An inverse sigmoid curve.</summary>
 		InverseSigmoid = 1668434247,
+		/// <summary>Holds the start value for the whole duration.</summary>
 		[iOS (16, 0), MacCatalyst (16, 0)]
 		HoldStartValue = 1668434003,
+		/// <summary>Jumps to the end value immediately.</summary>
 		[iOS (16, 0), MacCatalyst (16, 0)]
 		JumpToEndValue = 1668434501,
 	}
 
+	/// <summary>Enumerates how a sound is culled when it can't be played.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseCullOption : long {
+		/// <summary>The sound is terminated.</summary>
 		Terminate = 0,
+		/// <summary>The sound sleeps, and wakes up at its beginning.</summary>
 		SleepWakeAtZero = 1,
+		/// <summary>The sound sleeps, and wakes up at a random offset.</summary>
 		SleepWakeAtRandomOffset = 2,
+		/// <summary>The sound sleeps, and wakes up at the offset it would have reached in real time.</summary>
 		SleepWakeAtRealtimeOffset = 3,
+		/// <summary>The sound isn't culled.</summary>
 		DoNotCull = 4,
 	}
 
+	/// <summary>Enumerates the playback modes of a sound.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhasePlaybackMode : long {
+		/// <summary>The sound plays once.</summary>
 		OneShot = 0,
+		/// <summary>The sound plays in a loop.</summary>
 		Looping = 1,
 	}
 
+	/// <summary>Enumerates the normalization modes of a sound.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseNormalizationMode : long {
+		/// <summary>No normalization.</summary>
 		None = 0,
+		/// <summary>The sound is normalized dynamically.</summary>
 		Dynamic = 1,
 	}
 
+	/// <summary>Enumerates the calibration modes of a generator.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseCalibrationMode : long {
+		/// <summary>No calibration.</summary>
 		None = 0,
+		/// <summary>Calibrate to a sound pressure level (SPL) relative to a reference level.</summary>
 		RelativeSpl = 1,
+		/// <summary>Calibrate to an absolute sound pressure level (SPL).</summary>
 		AbsoluteSpl = 2,
 	}
 
+	/// <summary>Enumerates the options of a buffer scheduled on a push stream.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Flags]
 	[Native]
 	public enum PhasePushStreamBufferOptions : ulong {
+		/// <summary>The default behavior.</summary>
 		Default = 1uL << 0,
+		/// <summary>The buffer loops.</summary>
 		Loops = 1uL << 1,
+		/// <summary>The buffer interrupts the buffer that is currently playing.</summary>
 		Interrupts = 1uL << 2,
+		/// <summary>The buffer interrupts the current buffer at the next loop point.</summary>
 		InterruptsAtLoop = 1uL << 3,
 	}
 
+	/// <summary>Enumerates when the completion callback of a push stream buffer is called.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhasePushStreamCompletionCallbackCondition : long {
+		/// <summary>When the data has been rendered.</summary>
 		DataRendered = 0,
 	}
 
+	/// <summary>Enumerates the medium presets used to model how sound travels.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseMediumPreset : long {
+		/// <summary>Air.</summary>
 		PresetAir = 1835286898,
 	}
 
+	/// <summary>Enumerates the material presets used to model how sound reflects off a surface.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum PhaseMaterialPreset : long {
+		/// <summary>Cardboard.</summary>
 		Cardboard = 1833136740,
+		/// <summary>Glass.</summary>
 		Glass = 1833397363,
+		/// <summary>Brickwork.</summary>
 		Brickwork = 1833071211,
+		/// <summary>Concrete.</summary>
 		Concrete = 1833132914,
+		/// <summary>Drywall.</summary>
 		Drywall = 1833202295,
+		/// <summary>Wood.</summary>
 		Wood = 1834448228,
 	}
 
+	/// <summary>Enumerates the categories of the spatial pipeline.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	public enum PhaseSpatialCategory {
+		/// <summary>Sound that travels directly from the source to the listener.</summary>
 		[Field ("PHASESpatialCategoryDirectPathTransmission")]
 		DirectPathTransmission,
+		/// <summary>Sound that reflects off nearby surfaces and reaches the listener shortly after the direct sound.</summary>
 		[Field ("PHASESpatialCategoryEarlyReflections")]
 		EarlyReflections,
+		/// <summary>The reverberation that follows the early reflections.</summary>
 		[Field ("PHASESpatialCategoryLateReverb")]
 		LateReverb,
 	}
 
+	/// <summary>Enumerates the parts of the spatial pipeline.</summary>
 	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
 	[Flags]
 	[Native]
 	public enum PhaseSpatialPipelineFlags : ulong {
+		/// <summary>The direct path transmission.</summary>
 		DirectPathTransmission = 1uL << 0,
+		/// <summary>The early reflections.</summary>
 		EarlyReflections = 1uL << 1,
+		/// <summary>The late reverb.</summary>
 		LateReverb = 1uL << 2,
 	}
 
+	/// <summary>Enumerates which aspects of head tracking are applied automatically.</summary>
 	[Flags]
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	[NativeName ("PHASEAutomaticHeadTrackingFlags")]
 	public enum PhaseAutomaticHeadTrackingFlags : ulong {
+		/// <summary>No automatic head tracking.</summary>
 		None = 0,
+		/// <summary>Track the orientation of the head.</summary>
 		Orientation = 1UL << 0,
+		/// <summary>Track the position of the head.</summary>
 		Position = 1uL << 1
 	}
 

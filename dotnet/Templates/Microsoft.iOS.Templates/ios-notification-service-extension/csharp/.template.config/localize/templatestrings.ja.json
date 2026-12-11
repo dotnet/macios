@@ -7,7 +7,7 @@
   "symbols/bundleId/displayName": "Bundle ID",
   "symbols/bundleId/description": "The bundle identifier (CFBundleIdentifier from the Info.plist, or ApplicationId from the project file) for the parent iOS project",
   "symbols/minOSVersion/displayName": "Minimum OS version",
-  "symbols/minOSVersion/description": "Overrides SupportedOSPlatformVersion in the project file",
+  "symbols/minOSVersion/description": "プロジェクト ファイルの SupportedOSPlatformVersion をオーバーライドします",
   "symbols/extensionClassName/displayName": "Extension class name",
   "symbols/extensionClassName/description": "The name of the notification service extension class",
   "symbols/Framework/description": "The target framework for the project.",

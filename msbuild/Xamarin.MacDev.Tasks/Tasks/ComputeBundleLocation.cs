@@ -13,10 +13,6 @@ using Xamarin.MacDev;
 using Xamarin.Utils;
 using Xamarin.Localization.MSBuild;
 
-// All file system access in this file uses absolute paths (from XamarinTask.GetFullPath or the 'FullPath' metadata),
-// but the analyzer doesn't know that XamarinTask.GetFullPath returns an absolute path.
-#pragma warning disable MSBuildTask0003
-
 namespace Xamarin.MacDev.Tasks {
 	[MSBuildMultiThreadableTask]
 	public class ComputeBundleLocation : XamarinTask {

@@ -12,10 +12,6 @@ using Microsoft.Build.Utilities;
 
 using Xamarin.Utils;
 
-// All file system access in this file uses absolute paths (from XamarinTask.GetFullPath or the 'FullPath' metadata),
-// but the analyzer doesn't know that XamarinTask.GetFullPath returns an absolute path.
-#pragma warning disable MSBuildTask0003
-
 namespace Xamarin.MacDev.Tasks {
 	// Computes SHA-256 hashes for R2R inputs, reusing cached hashes until each file's timestamp or length changes.
 	[MSBuildMultiThreadableTask]
@@ -56,7 +52,7 @@ namespace Xamarin.MacDev.Tasks {
 			}
 
 			var current = new Dictionary<string, CacheEntry> (StringComparer.Ordinal);
-			var filesToHash = new List<(ITaskItem Item, string Path)> ();
+			var filesToHash = new List<(ITaskItem Item, FileInfo Info)> ();
 			foreach (var file in Files) {
 				var info = new FileInfo (file.GetMetadata ("FullPath"));
 				if (!info.Exists) {
@@ -77,17 +73,17 @@ namespace Xamarin.MacDev.Tasks {
 						Log.LogWarning (MSBStrings.W7196, info.FullName, CacheFile);
 					}
 				}
-				filesToHash.Add ((file, info.FullName));
+				filesToHash.Add ((file, info));
 				current [info.FullName] = new CacheEntry {
 					Length = info.Length,
 					LastWriteTimeUtcTicks = info.LastWriteTimeUtc.Ticks,
 				};
 			}
 
-			foreach (var (file, path) in filesToHash) {
-				var hash = ComputeHash (path);
+			foreach (var (file, info) in filesToHash) {
+				var hash = ComputeHash (info);
 				file.SetMetadata ("FileHash", hash);
-				current [path].Hash = hash;
+				current [info.FullName].Hash = hash;
 			}
 
 			if (cacheNeedsWriting || filesToHash.Count > 0 || current.Count != cached.Count) {
@@ -103,9 +99,9 @@ namespace Xamarin.MacDev.Tasks {
 
 		// Computes the hash the same way as MSBuild's GetFileHash task (SHA256, upper-case hex).
 		// We don't use the GetFileHash task, because it resolves relative paths against the current directory.
-		static string ComputeHash (string path)
+		static string ComputeHash (FileInfo file)
 		{
-			using var stream = File.OpenRead (path);
+			using var stream = file.OpenRead ();
 			using var sha = SHA256.Create ();
 			return BitConverter.ToString (sha.ComputeHash (stream)).Replace ("-", "");
 		}

@@ -321,12 +321,13 @@ namespace Xamarin.MacDev.Tasks {
 		// We can't use Path.GetFullPath, because it resolves against the process' current directory, which isn't
 		// the project directory in multithreaded builds. TaskItem's 'FullPath' metadata uses MSBuild's per-thread
 		// working directory instead, which is the project directory.
-		protected internal static string GetFullPath (string path)
+		// It returns an AbsolutePath, so that the MSBuild task analyzer knows that the result is an absolute path.
+		internal static AbsolutePath GetFullPath (string path)
 		{
 			if (string.IsNullOrEmpty (path))
-				return path;
+				return new AbsolutePath (path);
 			// TaskItem expects an escaped item spec, so escape '%' to make sure nothing in the path is unescaped.
-			return new TaskItem (path.Replace ("%", "%25")).GetMetadata ("FullPath");
+			return new AbsolutePath (new TaskItem (path.Replace ("%", "%25")).GetMetadata ("FullPath"));
 		}
 
 		protected internal static IEnumerable<ITaskItem> CreateItemsForAllFilesRecursively (params string [] directories)

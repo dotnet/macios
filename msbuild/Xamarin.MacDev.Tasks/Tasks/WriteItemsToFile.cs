@@ -8,10 +8,6 @@ using Microsoft.Build.Utilities;
 using Microsoft.Build.Tasks;
 using System.Xml.Linq;
 
-// All file system access in this file uses absolute paths (from XamarinTask.GetFullPath or the 'FullPath' metadata),
-// but the analyzer doesn't know that XamarinTask.GetFullPath returns an absolute path.
-#pragma warning disable MSBuildTask0003
-
 namespace Xamarin.MacDev.Tasks {
 	[MSBuildMultiThreadableTask]
 	public class WriteItemsToFile : XamarinTask {
@@ -56,15 +52,16 @@ namespace Xamarin.MacDev.Tasks {
 					new XElement (ItemGroupElementName,
 						items.Select (item => CreateElementFromItem (item, itemName, includeMetadata)))));
 
-			file = GetFullPath (file);
+			var path = GetFullPath (file);
 
-			if (overwrite && System.IO.File.Exists (file))
-				System.IO.File.Delete (file);
+			if (overwrite && System.IO.File.Exists (path))
+				System.IO.File.Delete (path);
 
-			if (!Directory.Exists (Path.GetDirectoryName (file)))
-				Directory.CreateDirectory (Path.GetDirectoryName (file)!);
+			var directory = Path.GetDirectoryName (path);
+			if (!string.IsNullOrEmpty (directory))
+				Directory.CreateDirectory (directory);
 
-			document.Save (file);
+			document.Save (path);
 		}
 
 		static XElement CreateElementFromItem (ITaskItem item, string itemName, bool includeMetadata)

@@ -80,16 +80,15 @@ namespace Xamarin.MacDev.Tasks {
 				}
 			}
 
-			WriteSymbolsToFile (this, SurvivingNativeSymbolsFile, FilterToSurvivingNativeSymbols (survivingSymbols));
-			WriteSymbolsToFile (this, SurvivingClassesFile, FilterToClassSymbols (survivingSymbols));
+			WriteSymbolsToFile (this, GetFullPath (SurvivingNativeSymbolsFile), FilterToSurvivingNativeSymbols (survivingSymbols));
+			WriteSymbolsToFile (this, GetFullPath (SurvivingClassesFile), FilterToClassSymbols (survivingSymbols));
 		}
 
-		public static void WriteSymbolsToFile (XamarinTask task, string file, IEnumerable<string> unsortedSymbols)
+		internal static void WriteSymbolsToFile (XamarinTask task, AbsolutePath file, IEnumerable<string> unsortedSymbols)
 		{
 			// Write the combined results only if contents changed (sorted for stability).
 			var sorted = unsortedSymbols.OrderBy (s => s).ToArray ();
 
-#pragma warning disable MSBuildTask0005 // Callers that are multithreadable tasks pass absolute paths.
 			if (File.Exists (file)) {
 				var existing = File.ReadAllLines (file);
 				if (existing.SequenceEqual (sorted)) {
@@ -100,7 +99,6 @@ namespace Xamarin.MacDev.Tasks {
 
 			PathUtils.CreateDirectoryForFile (file);
 			File.WriteAllLines (file, sorted);
-#pragma warning restore MSBuildTask0005
 			task.Log.LogMessage (MessageImportance.Low, "Wrote {0} symbols to {1}", sorted.Length, file);
 		}
 

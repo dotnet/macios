@@ -9,10 +9,6 @@ using Microsoft.Build.Framework;
 
 #nullable enable
 
-// All file system access in this file uses absolute paths (from XamarinTask.GetFullPath or the 'FullPath' metadata),
-// but the analyzer doesn't know that XamarinTask.GetFullPath returns an absolute path.
-#pragma warning disable MSBuildTask0003
-
 namespace Xamarin.MacDev.Tasks {
 	// See docs/code/native-symbols.md and docs/code/class-handles.md for an overview of native symbol handling.
 	[MSBuildMultiThreadableTask]

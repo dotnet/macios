@@ -3345,6 +3345,15 @@ namespace Xamarin.Bundler {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Invalid {0} value &apos;{1}&apos;..
+        /// </summary>
+        public static string MX0187 {
+            get {
+                return ResourceManager.GetString("MX0187", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Could not copy the assembly &apos;{0}&apos; to &apos;{1}&apos;: {2}.
         /// </summary>
         public static string MX1009 {

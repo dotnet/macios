@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ErrorMessageNotFound" xml:space="preserve">
+		<value>Le message d’erreur pour le code {0} est introuvable. Signalez ce message manquant sur GitHub à l’adresse https://github.com/dotnet/macios/issues/new</value>
+		<comment>
+			This is the default message when an error code can not be found.
+		</comment>
+	</data>
+  <data name="SHARPIE0000" xml:space="preserve">
+		<value>Une erreur inattendue est survenue : {0}. Veuillez remplir un rapport de bogue à l’adresse https://github.com/dotnet/macios/issues.</value>
+	</data>
+  <data name="SHARPIE0001" xml:space="preserve">
+		<value>Construction non prise en charge : {0}. Les liaisons générées peuvent être incomplètes. Veuillez signaler un problème à l’adresse https://github.com/dotnet/macios/issues.</value>
+	</data>
+  <data name="SHARPIE0002" xml:space="preserve">
+		<value>Le répertoire de résultat doit être spécifié.</value>
+	</data>
+  <data name="SHARPIE0003" xml:space="preserve">
+		<value>Nous n’avons pas pu analyser l’unité de traduction (erreur : {0}).</value>
+	</data>
+  <data name="SHARPIE0004" xml:space="preserve">
+		<value>Nous n’avons pas pu créer l’unité de traduction pour des raisons inconnues. Veuillez signaler un problème à l’adresse https://github.com/dotnet/macios/issues.</value>
+	</data>
+  <data name="SHARPIE0005" xml:space="preserve">
+		<value>La compilation a échoué avec une erreur : {0}</value>
+	</data>
+  <data name="SHARPIE0006" xml:space="preserve">
+		<value>Nous n’avons pas pu calculer l’emplacement de l’assembly de plateforme pour la plateforme {0} : {1}</value>
+	</data>
+  <data name="SHARPIE0007" xml:space="preserve">
+		<value>Le chemin d’assembly calculé pour la plateforme n’existe pas pour la plateforme {0} : {1}</value>
+	</data>
+  <data name="SHARPIE0008" xml:space="preserve">
+		<value>Nous n’avons pas pu calculer le chemin d’accès de la chaîne d’outils pour la plateforme « {0} » : {1}</value>
+	</data>
+  <data name="SHARPIE0009" xml:space="preserve">
+		<value>Nous n’avons pas pu obtenir le chemin d’accès du SDK (échec de « xcrun --show-sdk-path ») : {0}</value>
+	</data>
+  <data name="SHARPIE0010" xml:space="preserve">
+		<value>Le chemin vers le répertoire de ressources clang est obligatoire.</value>
+	</data>
+  <data name="SHARPIE0011" xml:space="preserve">
+		<value>Le répertoire de ressources clang spécifié n’existe pas : {0}</value>
+	</data>
+  <data name="SHARPIE0012" xml:space="preserve">
+		<value>Nous n’avons pas pu trouver le répertoire de ressources clang, car il semble que nous ne l’exécutons pas depuis l’intérieur d’un NuGet.</value>
+	</data>
+  <data name="SHARPIE0013" xml:space="preserve">
+		<value>Nous n’avons pas pu trouver le répertoire de ressources de clang, car le répertoire {0} n’existe pas.</value>
+	</data>
+  <data name="SHARPIE0014" xml:space="preserve">
+		<value>L’infrastructure « {0} » a été spécifiée dans la liste des infrastructures exclues, mais n’a pas été retrouvée dans le SDK.</value>
+	</data>
+  <data name="SHARPIE0015" xml:space="preserve">
+		<value>Argument inconnu : {0}</value>
+	</data>
+  <data name="SHARPIE0016" xml:space="preserve">
+		<value>Nous n’avons pas pu spécifier à la fois une infrastructure source et un fichier source.</value>
+	</data>
+  <data name="SHARPIE0017" xml:space="preserve">
+		<value>L’infrastructure « {0} » n’existe pas.</value>
+	</data>
+  <data name="SHARPIE0018" xml:space="preserve">
+		<value>L’infrastructure « {0} » ne possède pas d’en-tête en parapluie ni de carte de module.</value>
+	</data>
+  <data name="SHARPIE0099" xml:space="preserve">
+		<value>Erreur interne : {0}. Veuillez signaler un problème à l’adresse https://github.com/dotnet/macios/issues.</value>
+	</data>
+  <data name="SHARPIE1000" xml:space="preserve">
+		<value>Un avertissement est apparu lors de la compilation : {0}</value>
+	</data>
+</root>

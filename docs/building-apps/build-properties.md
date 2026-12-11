@@ -232,6 +232,20 @@ faster.
 If this value is not specified, the checks are kept in debug builds and removed
 in release builds.
 
+## ClangMaxDegreeOfParallelism
+
+The maximum number of `clang` processes to run in parallel per task. The default
+is half the number of processors, with a minimum of one. Set this to `-1` to
+remove the limit.
+
+## ClangPath
+
+The full path to the `clang` tool used to compile native code. The default
+behavior is to use `xcrun clang`.
+
+Clean the build when changing this property so that all affected object files
+are rebuilt.
+
 ## CodesignAllocate
 
 The path to the `codesign_allocate` tool.
@@ -705,6 +719,23 @@ for `Release` builds), unless `$(EnableDiagnostics)` is enabled.
 
 [eventsource]: /dotnet/core/diagnostics/eventsource
 
+## FilterReadyToRunAssemblies
+
+Controls which assemblies are compiled with ReadyToRun when using CoreCLR.
+
+* `true`: Enables filtering. Currently, only `System.Private.CoreLib.dll`
+  is a ReadyToRun composite root. This current default keeps builds faster and
+  apps smaller, but more code may run interpreted. To compile all framework
+  and NuGet package assemblies while keeping user assemblies debuggable, leave
+  filtering enabled and set
+  [MauiReadyToRunNonUserAssemblies](#mauireadytorunnonuserassemblies) to `true`.
+* `false`: Disables filtering so all assemblies are compiled with ReadyToRun.
+
+Filtering is enabled by default for debug builds: [MmpDebug](#mmpdebug) on
+macOS or [MtouchDebug](#mtouchdebug) on other platforms. If the applicable
+property is unset, the `Debug` configuration is considered a debug build.
+This property only has an effect when ReadyToRun compilation is enabled.
+
 ## GenerateApplicationManifest
 
 If an application manifest (`Info.plist`) should be generated.
@@ -872,6 +903,20 @@ Specifies the minimum iOS version the app can run on.
 
 Applicable to iOS; setting this value will set [SupportedOSPlatformVersion](#supportedosplatformversion) for iOS projects (only).
 
+## InstallNameToolMaxDegreeOfParallelism
+
+The maximum number of `install_name_tool` processes to run in parallel per task.
+The default is half the number of processors, with a minimum of one. Set this to
+`-1` to remove the limit.
+
+## InstallNameToolPath
+
+The full path to the `install_name_tool` tool used to update native library
+install names and references. The default is to use `xcrun install_name_tool`.
+
+Clean the build when changing this property so that all affected libraries are
+updated.
+
 ## IPhoneResourcePrefix
 
 The directory where resources are stored (this prefix will be removed when copying resources to the app bundle).
@@ -1033,6 +1078,28 @@ Valid values:
 * `disable`: Disable intercepting any Objective-C exceptions.
 
 For more information, see [Exception marshaling](/dotnet/ios/advanced-concepts/exception-marshaling) and [MarshalManagedExceptionMode](#marshalmanagedexceptionmode).
+
+## MauiReadyToRunNonUserAssemblies
+
+A boolean property that roots all framework and NuGet package assemblies
+in the ReadyToRun composite when
+[FilterReadyToRunAssemblies](#filterreadytorunassemblies) is `true`.
+User assemblies remain excluded from ReadyToRun so they stay debuggable.
+
+```xml
+<PropertyGroup>
+  <MauiReadyToRunNonUserAssemblies>true</MauiReadyToRunNonUserAssemblies>
+</PropertyGroup>
+```
+
+This can improve runtime performance at the cost of longer initial builds
+and larger apps. Changes to user assemblies alone still skip ReadyToRun
+compilation; changes to non-user assemblies or the composite roots require
+recompilation.
+
+The default is `false`. This property only has an effect when using CoreCLR
+with ReadyToRun compilation and assembly filtering enabled. Despite its
+name, it can also be used in mobile apps that do not use .NET MAUI.
 
 ## MdimportPath
 
@@ -1296,15 +1363,13 @@ no effect. A warning is shown when it is set to `true`.
 ## NoBindingEmbedding
 
 > [!WARNING]
-> Setting this property to `false` is currently deprecated and will produce a build error in .NET 12+.
+> Setting this property to `false` is not supported in .NET 12+ and produces a build error.
 
 A boolean property that specifies whether native libraries in binding projects should be embedded
 in the managed assembly, or put into a `.resources` directory next to the managed assembly.
 
-The default value is `true` (which means native libraries will _not_ be embedded in the managed assembly).
-
-> [!NOTE]
-> Xcframeworks won't work correctly if embedded inside the managed assembly (if this property is not `true`).
+The only supported value is `true` (the default), which means native libraries are put
+into a `.resources` directory (or `.resources.zip` file) next to the managed assembly.
 
 ## NoDSymUtil
 
@@ -1728,6 +1793,12 @@ Example:
 ```shell
 $ dotnet run -p:WaitForExit=true
 ```
+
+## SceneKitMaxDegreeOfParallelism
+
+The maximum number of `copySceneKitAssets` processes to run in parallel per task.
+The default is half the number of processors, with a minimum of one. Set this to
+`-1` to remove the limit.
 
 ## SdkIsDesktop
 

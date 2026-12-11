@@ -331,6 +331,7 @@ namespace Xamarin.MacDev.Tasks {
 				package.BindingResourcePath = Path.Combine (tmpdir, "Binding.resources");
 				package.IntermediateOutputPath = Path.Combine (tmpdir, "obj");
 				package.NativeReferences = new ITaskItem [] { new TaskItem (zip) };
+				package.NativeReferences [0].SetMetadata ("Kind", "Framework");
 				ExecuteTask (package);
 				resolve.References = new ITaskItem [] { new TaskItem (Path.Combine (tmpdir, "Binding.dll")) };
 			}
@@ -365,6 +366,7 @@ namespace Xamarin.MacDev.Tasks {
 			task.BindingResourcePath = Path.Combine (tmpdir, "Binding.resources");
 			task.IntermediateOutputPath = Path.Combine (tmpdir, "obj");
 			task.NativeReferences = new ITaskItem [] { new TaskItem (nativePath) };
+			task.NativeReferences [0].SetMetadata ("Kind", nativeReference.EndsWith (".framework", StringComparison.Ordinal) ? "Framework" : nativeReference.EndsWith (".dylib", StringComparison.Ordinal) ? "Dynamic" : "Static");
 			Assert.That (task.GetAdditionalItemsToBeCopied ().Select (v => v.ItemSpec), Does.Contain (symbolPath), "Remote inputs");
 			ExecuteTask (task);
 
@@ -445,6 +447,7 @@ namespace Xamarin.MacDev.Tasks {
 					RemoveZipDirectoryEntries (xcframework);
 			}
 			package.NativeReferences = new ITaskItem [] { new TaskItem (xcframework) };
+			package.NativeReferences [0].SetMetadata ("Kind", "Framework");
 			ExecuteTask (package);
 			if (compressPackage && !directoryEntries)
 				RemoveZipDirectoryEntries (package.BindingResourcePath + ".zip");
@@ -476,11 +479,13 @@ namespace Xamarin.MacDev.Tasks {
 				entry.Delete ();
 		}
 
-		[TestCase ("true", false)]
-		[TestCase ("false", false)]
-		[TestCase ("true", true)]
-		[TestCase ("false", true)]
-		public void PackageFileWrites (string compress, bool xcframework)
+		[TestCase ("true", false, false)]
+		[TestCase ("false", false, false)]
+		[TestCase ("true", true, false)]
+		[TestCase ("false", true, false)]
+		[TestCase ("true", true, true)]
+		[TestCase ("false", true, true)]
+		public void PackageFileWrites (string compress, bool xcframework, bool compressedNative)
 		{
 			var tmpdir = Cache.CreateTemporaryDirectory ();
 			var native = Path.Combine (tmpdir, xcframework ? "Test.xcframework" : "libTest.dylib");
@@ -492,6 +497,17 @@ namespace Xamarin.MacDev.Tasks {
 			Directory.CreateDirectory (symbols);
 			var symbol = Path.Combine (symbols, "symbols");
 			File.WriteAllText (symbol, "vendor debug symbols");
+			var nativeArchive = native + ".zip";
+			void UpdateNativeArchive ()
+			{
+				if (File.Exists (nativeArchive))
+					File.Delete (nativeArchive);
+				using var archive = ZipFile.Open (nativeArchive, ZipArchiveMode.Create);
+				foreach (var file in Directory.GetFiles (native, "*", SearchOption.AllDirectories))
+					archive.CreateEntryFromFile (file, Path.GetRelativePath (tmpdir, file));
+			}
+			if (compressedNative)
+				UpdateNativeArchive ();
 			var resources = Path.Combine (tmpdir, "output", "Binding.resources");
 			var writesPath = Path.Combine (tmpdir, "file-writes.txt");
 			var root = ProjectRootElement.Create (Engine.ProjectCollection);
@@ -501,11 +517,12 @@ namespace Xamarin.MacDev.Tasks {
 			root.AppendChild (properties);
 			properties.AddProperty ("BindingResourcePath", resources);
 			properties.AddProperty ("DeviceSpecificIntermediateOutputPath", Path.Combine (tmpdir, "obj"));
-			properties.AddProperty ("NoBindingEmbedding", "true");
 			properties.AddProperty ("CompressBindingResourcePackage", compress);
-			root.AddItem ("NativeReference", native);
-			root.AddItem (xcframework ? "_FrameworkNativeReference" : "_FileNativeReference", nativeBinary);
-			root.AddTarget ("_ExpandNativeReferences");
+			root.AddItem ("NativeReference", compressedNative ? nativeArchive : native).AddMetadata ("Kind", xcframework ? "Framework" : "Dynamic");
+			if (xcframework && !compressedNative)
+				root.AddItem ("_FrameworkNativeReference", nativeBinary);
+			var sharedTargets = ProjectRootElement.Open (Path.Combine (Configuration.RootPath, "msbuild", "Xamarin.Shared", "Xamarin.Shared.targets"), Engine.ProjectCollection);
+			root.AddTarget ("_ExpandNativeReferences").AddItemGroup ().DeepCopyFrom (sharedTargets.Targets.Single (v => v.Name == "_ExpandNativeReferences").ItemGroups.First ());
 			var verify = root.AddTarget ("VerifyPackage");
 			verify.DependsOnTargets = "_CreateBindingResourcePackage";
 			var writes = verify.AddTask ("WriteLinesToFile");
@@ -523,12 +540,22 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (File.ReadAllLines (writesPath), Is.SupersetOf (expectedWrites), "Unchanged package FileWrites");
 
 			File.WriteAllText (symbol, "updated vendor debug symbols");
-			File.SetLastWriteTimeUtc (symbol, stamp.AddSeconds (2));
+			if (compressedNative) {
+				UpdateNativeArchive ();
+				File.SetLastWriteTimeUtc (nativeArchive, stamp.AddSeconds (2));
+			} else {
+				File.SetLastWriteTimeUtc (symbol, stamp.AddSeconds (2));
+			}
 			Assert.That (project.Build ("VerifyPackage", new [] { logger }), Is.True, "Changed vendor symbols");
 			var packagedDirectory = resources;
 			if (compress == "true") {
 				packagedDirectory = Path.Combine (tmpdir, "extracted");
 				Extract (resources + ".zip", packagedDirectory);
+			}
+			if (compressedNative) {
+				var packagedArchive = Path.Combine (packagedDirectory, Path.GetFileName (nativeArchive));
+				packagedDirectory = Path.Combine (tmpdir, "extracted-native");
+				Extract (packagedArchive, packagedDirectory);
 			}
 			var packagedSymbol = Path.Combine (packagedDirectory, Path.GetRelativePath (tmpdir, symbol));
 			Assert.That (File.ReadAllText (packagedSymbol), Is.EqualTo ("updated vendor debug symbols"), "Repackaged vendor symbols");

@@ -127,7 +127,7 @@ namespace CoreMedia {
 		RoundTowardZero = 2,
 		/// <summary>Round away from zero if the fraction isn't zero.</summary>
 		RoundAwayFromZero = 3,
-		/// <summary>Round toward zero when converting to a smaller timescale (less precision), and away from zero when converting to a larger timescale (more precision). A negative value is never rounded to zero; the smallest negative value for the new timescale is returned instead.</summary>
+		/// <summary>Round toward zero when converting to a smaller timescale (less precision), and away from zero when converting to a larger timescale (more precision). A negative value is never rounded to zero; the negative value closest to zero in the new timescale is returned instead.</summary>
 		QuickTime = 4,
 		/// <summary>Round toward positive infinity if the fraction isn't zero.</summary>
 		RoundTowardPositiveInfinity = 5,

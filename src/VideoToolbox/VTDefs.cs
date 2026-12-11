@@ -276,11 +276,11 @@ namespace VideoToolbox {
 	// Strongly Typed VTH264EntropyModeKeys
 	/// <summary>Strongly typed set of options used by <see cref="VideoToolbox.VTCompressionProperties.H264EntropyMode" />.</summary>
 	public enum VTH264EntropyMode {
-		/// <summary>To be added.</summary>
+		/// <summary>The entropy mode isn't set.</summary>
 		Unset,
-		/// <summary>To be added.</summary>
+		/// <summary>Context-adaptive variable-length coding (CAVLC).</summary>
 		Cavlc,
-		/// <summary>To be added.</summary>
+		/// <summary>Context-adaptive binary arithmetic coding (CABAC).</summary>
 		Cabac,
 	}
 

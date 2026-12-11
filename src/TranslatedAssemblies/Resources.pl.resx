@@ -117,158 +117,145 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="default" xml:space="preserve">
-		<value>The error message for code {0} could not be found. Please report this missing message on GitHub at https://github.com/dotnet/macios/issues/new</value>
+		<value>Nie można odnaleźć komunikatu o błędzie dla kodu {0}. Zgłoś ten brakujący komunikat w usłudze GitHub pod adresem https://github.com/dotnet/macios/issues/new</value>
 		<comment>
 			This is the default message when an error code can not be found.
 		</comment>
 	</data>
   <data name="BI0000" xml:space="preserve">
-		<value>Unexpected error - Please fill a bug report at https://github.com/dotnet/macios/issues/new</value>
+		<value>Nieoczekiwany błąd — zgłoś usterkę na https://github.com/dotnet/macios/issues/new</value>
 	</data>
   <data name="BI0001" xml:space="preserve">
-		<value>The .NET runtime could not load the {0} type. Message: {1}</value>
-	</data>
-  <data name="BI0002" xml:space="preserve">
-		<value>Could not compile the API bindings.
-		{0}
-		</value>
+		<value>Środowisko uruchomieniowe platformy .NET nie może załadować typu {0}. Komunikat: {1}</value>
 	</data>
   <data name="BI0003" xml:space="preserve">
-		<value>Frameworks were not loaded for platform {0}.</value>
+		<value>Nie załadowano struktur dla platformy {0}.</value>
 	</data>
   <data name="BI0004" xml:space="preserve">
-		<value>Universe was not loaded for platform {0}.</value>
+		<value>Nie załadowano uniwersum dla platformy {0}.</value>
 	</data>
   <data name="BI0026" xml:space="preserve">
-		<value>Could not parse the command line argument '--warnaserror': {0}</value>
+		<value>Nie można przeanalizować argumentu wiersza polecenia „--warnaserror”: {0}</value>
 	</data>
   <data name="BI0027" xml:space="preserve">
-		<value>Could not parse the command line argument '{0}': {1}</value>
-	</data>
-  <data name="BI0028" xml:space="preserve">
-		<value>No C# compiler has been specified (using --compiler or --compile-command).</value>
+		<value>Nie można przeanalizować argumentu wiersza polecenia „{0}”: {1}</value>
 	</data>
   <data name="BI0068" xml:space="preserve">
-		<value>Invalid value for target framework: {0}.</value>
+		<value>Nieprawidłowa wartość dla platformy docelowej: {0}.</value>
 	</data>
   <data name="BI0070" xml:space="preserve">
-		<value>Invalid target framework: {0}. Valid target frameworks are: {1}.</value>
+		<value>Nieprawidłowa platforma docelowa: {0}. Prawidłowe struktury docelowe to: {1}.</value>
 	</data>
   <data name="BI0086" xml:space="preserve">
-		<value>A target framework (--target-framework) must be specified.</value>
+		<value>Należy określić strukturę docelową (--target-framework).</value>
 	</data>
   <data name="BI0088" xml:space="preserve">
-		<value>Internal error: don't know how to create ref/out (input) code for {0} in {1}. Please file a bug report with a test case (https://github.com/dotnet/macios/issues/new).</value>
+		<value>Błąd wewnętrzny: nie wiadomo, jak utworzyć kod ref/out (dane wejściowe) dla elementu {0} w ramach obiektu {1}. Zgłoś usterkę z przypadkiem testowym (https://github.com/dotnet/macios/issues/new).</value>
 	</data>
   <data name="BI0089" xml:space="preserve">
-		<value>Internal error: property {0} doesn't have neither a getter nor a setter.</value>
+		<value>Błąd wewnętrzny: właściwość {0} nie ma metody pobierającej ani metody ustawiającej.</value>
 	</data>
   <data name="BI0099" xml:space="preserve">
-		<value>Internal error {0}. Please file a bug report with a test case (https://github.com/dotnet/macios/issues/new).</value>
-	</data>
-  <data name="BI1000" xml:space="preserve">
-		<value>Could not compile the generated API bindings.	
-		{0}
-		</value>
+		<value>Wewnętrzny błąd spójności {0}. Zgłoś usterkę z przypadkiem testowym (https://github.com/dotnet/macios/issues/new).</value>
 	</data>
   <data name="BI1001" xml:space="preserve">
-		<value>Do not know how to make a trampoline for {0}</value>
+		<value>Nie wiadomo, jak utworzyć trampolinę dla elementu {0}</value>
 	</data>
   <data name="BI1002" xml:space="preserve">
-		<value>Unknown kind {0} in method '{1}.{2}'</value>
+		<value>Nieznany rodzaj {0} w metodzie „{1}.{2}”</value>
 	</data>
   <data name="BI1003" xml:space="preserve">
-		<value>The delegate method {0}.{1} needs to take at least one parameter</value>
+		<value>Metoda delegowania {0}.{1} musi przyjąć co najmniej jeden parametr</value>
 	</data>
   <data name="BI1004" xml:space="preserve">
-		<value>The delegate method {0}.{1} is missing the [EventArgs] attribute (has {2} parameters)</value>
+		<value>Brak atrybutu [EventArgs] (zawierającego następującą liczbę parametrów: {2}) w metodzie delegowania {0}.{1}</value>
 	</data>
   <data name="BI1005" xml:space="preserve">
-		<value>EventArgs in {0}.{1} attribute should not include the text `EventArgs' at the end</value>
+		<value>Element EventArgs w atrybucie {0}.{1} nie powinien na końcu zawierać ciągu „EventArgs”</value>
 	</data>
   <data name="BI1006" xml:space="preserve">
-		<value>The delegate method {0}.{1} is missing the [DelegateName] attribute (or EventArgs)</value>
+		<value>Brak atrybutu [DelegateName] (lub EventArgs) w metodzie delegowania {0}.{1}</value>
 	</data>
   <data name="BI1007" xml:space="preserve">
-		<value>Unknown attribute {0} on {1}.{2}</value>
+		<value>Nieznany atrybut {0} w {1}.{2}</value>
 	</data>
   <data name="BI1008" xml:space="preserve">
-		<value>[IsThreadStatic] is only valid on properties that are also [Static]</value>
+		<value>Element [IsThreadStatic] jest prawidłowy tylko dla właściwości, które również są określone jako [Static]</value>
 	</data>
   <data name="BI1009" xml:space="preserve">
-		<value>No selector specified for method `{0}.{1}'</value>
+		<value>Nie określono selektora dla metody „{0}.{1}”</value>
 	</data>
   <data name="BI1010" xml:space="preserve">
-		<value>No Export attribute on {0}.{1} property</value>
+		<value>Brak atrybutu Export we właściwości {0}.{1}</value>
 	</data>
   <data name="BI1011" xml:space="preserve">
-		<value>Do not know how to extract type {0}/{1} from an NSDictionary</value>
+		<value>Nie wiadomo, jak wyodrębnić typ {0}/{1} ze słownika NSDictionary</value>
 	</data>
   <data name="BI1012" xml:space="preserve">
-		<value>No Export or Bind attribute defined on {0}.{1}</value>
+		<value>Nie zdefiniowano atrybutu Export ani Bind dla elementu {0}.{1}</value>
 	</data>
   <data name="BI1013" xml:space="preserve">
-		<value>Unsupported type for Fields (string), you probably meant NSString</value>
+		<value>Nieobsługiwany typ dla pól (ciąg). Prawdopodobnie miał zostać użyty typ NSString</value>
 	</data>
   <data name="BI1014" xml:space="preserve">
-		<value>Unsupported type for Fields: {0} for '{1}'.</value>
+		<value>Nieobsługiwany typ dla pól: {0} dla „{1}”.</value>
 	</data>
   <data name="BI1015" xml:space="preserve">
-		<value>In class {0} You specified the Events property, but did not bind those to names with Delegates</value>
+		<value>W klasie {0} określono właściwość Events, ale nie została ona powiązana z nazwami z właściwości Delegates</value>
 	</data>
   <data name="BI1016" xml:space="preserve">
-		<value>The delegate method {0}.{1} is missing the [DefaultValue] attribute</value>
+		<value>Brak atrybutu [DefaultValue] w metodzie delegowania {0}.{1}</value>
 	</data>
   <data name="BI1017" xml:space="preserve">
-		<value>Do not know how to make a signature for {0}</value>
+		<value>Nie wiadomo, jak utworzyć sygnaturę dla elementu {0}</value>
 	</data>
   <data name="BI1018" xml:space="preserve">
-		<value>No [Export] attribute on property {0}.{1}</value>
+		<value>Brak atrybutu [Export] we właściwości {0}.{1}</value>
 	</data>
   <data name="BI1019" xml:space="preserve">
-		<value>Invalid [NoDefaultValue] attribute on method '{0}.{1}'</value>
+		<value>Nieprawidłowy atrybut [NoDefaultValue] metody „{0}.{1}”</value>
 	</data>
   <data name="BI1020" xml:space="preserve">
-		<value>Unsupported type {0} used on exported method {1}.{2} -&gt; {3}</value>
+		<value>Nieobsługiwany typ {0} użyty na wyeksportowanej metodzie {1}.{2} -&gt; {3}</value>
 	</data>
   <data name="BI1021" xml:space="preserve">
-		<value>Unsupported type for read/write Fields: {0} for {1}.{2}</value>
+		<value>Nieobsługiwany typ dla pól do odczytu/zapisu: {0} dla {1}.{2}</value>
 	</data>
   <data name="BI1022" xml:space="preserve">
-		<value>Model classes can not be categories</value>
+		<value>Klasy modelu nie mogą być kategoriami</value>
 	</data>
   <data name="BI1023" xml:space="preserve">
-		<value>The number of Events (Type) and Delegates (string) must match for `{0}`</value>
+		<value>Liczba właściwości Events (typ) i Delegates (ciąg) musi być zgodna dla elementu „{0}”</value>
 	</data>
   <data name="BI1024" xml:space="preserve">
-		<value>No selector specified for property '{0}.{1}'</value>
+		<value>Nie określono selektora dla właściwości „{0}.{1}”</value>
 	</data>
   <data name="BI1025" xml:space="preserve">
-		<value>[Static] and [Protocol] are mutually exclusive ({0})</value>
+		<value>Elementy [Static] i [Protocol] wzajemnie się wykluczają ({0})</value>
 	</data>
   <data name="BI1026" xml:space="preserve">
-		<value>`{0}`: Enums attributed with [{1}] must have an underlying type of `long` or `ulong`</value>
+		<value>„{0}”: wyliczenia z atrybutem [{1}] muszą mieć typ podstawowy „long” lub „ulong”</value>
 	</data>
   <data name="BI1027" xml:space="preserve">
-		<value>Support for ZeroCopy strings is not implemented. Strings will be marshalled as NSStrings.</value>
+		<value>Opcja --use-zero-copy nie jest obsługiwana i zostanie zignorowana.</value>
 	</data>
   <data name="BI1028" xml:space="preserve">
-		<value>Internal sanity check failed, please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>Wewnętrzne sprawdzanie poprawności nie powiodło się. Zgłoś usterkę (https://github.com/dotnet/macios/issues/new) z przypadkiem testowym.</value>
 	</data>
   <data name="BI1029" xml:space="preserve">
-		<value>Internal error: invalid enum mode for type '{0}'</value>
+		<value>Błąd wewnętrzny: nieprawidłowy tryb wyliczenia dla typu „{0}”</value>
 	</data>
   <data name="BI1030" xml:space="preserve">
-		<value>{0} cannot have [BaseType(typeof({1}))] as it creates a circular dependency</value>
+		<value>Element {0} nie może zawierać elementu [BaseType(typeof ({1}))], ponieważ tworzy zależność cykliczną</value>
 	</data>
   <data name="BI1031" xml:space="preserve">
-		<value>The [Target] attribute is not supported for the Unified API (found on the member '{0}.{1}'). For Objective-C categories, create an api definition interface with the [Category] attribute instead.</value>
+		<value>Atrybut [Target] nie jest obsługiwany dla ujednoliconego interfejsu API (odnaleziono dla składowej „{0}.{1}”). W przypadku kategorii języka Objective-C zamiast tego utwórz interfejs definicji API z atrybutem [Category].</value>
 	</data>
   <data name="BI1032" xml:space="preserve">
-		<value>No support for setters in StrongDictionary classes for type {0} in {1}.{2}</value>
+		<value>Brak obsługi metod ustawiających w klasach StrongDictionary dla typu {0} w {1}.{2}</value>
 	</data>
   <data name="BI1033" xml:space="preserve">
-		<value>Limitation: can not automatically create strongly typed dictionary for ({0}) the value type of the {1}.{2} property</value>
+		<value>Ograniczenie: nie można automatycznie utworzyć silnie typizowanego słownika dla typu wartości ({0}) właściwości {1}.{2}</value>
 		<comment>Generating a strongly typed dictionary for type '{0}' is not supported.
 {0} - the property type.
 {1} - the dictionary type.
@@ -277,226 +264,253 @@
 	</data>
   <!-- BI1034 (no longer used): The [Protocolize] attribute is set on the member {0}.{1}, but the member's type ({2}) is not a protocol. -->
   <data name="BI1035" xml:space="preserve">
-		<value>The property {0} on class {1} is hiding a property from a parent class {2} but the selectors do not match.</value>
+		<value>Właściwość {0} w klasie {1} ukrywa właściwość z klasy nadrzędnej {2}, ale selektory nie są zgodne.</value>
 	</data>
   <data name="BI1036" xml:space="preserve">
-		<value>The last parameter in the method '{0}.{1}' must be a delegate (it's '{2}').</value>
+		<value>Ostatni parametr w metodzie „{0}.{1}” musi być delegatem (jest to element „{2}”).</value>
 	</data>
   <data name="BI1037" xml:space="preserve">
-		<value>The selector {0} on type {1} is found multiple times with both read only and write only versions, with no read/write version.</value>
+		<value>Selektor {0} w ramach typu {1} został odnaleziony w wiele razy w wersjach tylko do odczytu i tylko do zapisu, ale nie w wersji z możliwością odczytu i zapisu.</value>
 	</data>
   <data name="BI1038" xml:space="preserve">
-		<value>The selector {0} on type {1} is found multiple times with different return types.</value>
+		<value>Selektor {0} w ramach typu {1} został odnaleziony wiele razy z różnymi typami zwracanymi.</value>
 	</data>
   <data name="BI1039" xml:space="preserve">
-		<value>The selector {0} on type {1} is found multiple times with different argument length {2} : {3}.</value>
+		<value>Selektor {0} w ramach typu {1} został odnaleziony wiele razy z różną długością argumentu {2}: {3}.</value>
 	</data>
   <data name="BI1040" xml:space="preserve">
-		<value>The selector {0} on type {1} is found multiple times with different argument out states on argument {2}.</value>
+		<value>Selektor {0} w ramach typu {1} został odnaleziony wiele razy z różnymi stanami wyjściowymi dla argumentu {2}.</value>
 	</data>
   <data name="BI1041" xml:space="preserve">
-		<value>The selector {0} on type {1} is found multiple times with different argument types on argument {2} - {3} : {4}.		</value>
+		<value>Selektor {0} w ramach typu {1} został odnaleziony wiele razy z różnymi typami argumentów dla argumentu {2} - {3} : {4}.		</value>
 	</data>
   <data name="BI1042" xml:space="preserve">
-		<value>Missing '[Field (LibraryName=value)]' for {0} (e.g."__Internal")</value>
+		<value>Brak elementu „[Field (LibraryName=value)]” dla obiektu {0} (np. „__Internal”)</value>
 	</data>
   <data name="BI1043" xml:space="preserve">
-		<value>Repeated overload {0} and no [DelegateApiNameAttribute] provided to generate property name on host class.</value>
+		<value>Powtórzone przeciążenie {0} i brak podanego atrybutu [DelegateApiNameAttribute] w celu wygenerowania nazwy właściwości w klasie hosta.</value>
 	</data>
   <data name="BI1044" xml:space="preserve">
-		<value>Repeated name '{0}' provided in [DelegateApiNameAttribute].</value>
+		<value>Podano powtórzoną nazwę „{0}” w atrybucie [DelegateApiNameAttribute].</value>
 	</data>
   <data name="BI1045" xml:space="preserve">
-		<value>Only a single [DefaultEnumValue] attribute can be used inside enum {0}.</value>
+		<value>Wewnątrz wyliczenia {0} może być używany tylko pojedynczy atrybut [DefaultEnumValue].</value>
 	</data>
   <data name="BI1046" xml:space="preserve">
-		<value>The [Field] constant {0} cannot only be used once inside enum {1}.</value>
+		<value>Stała [Field] {0} nie może zostać użyta tylko raz wewnątrz wyliczenia {1}.</value>
 	</data>
   <data name="BI1047" xml:space="preserve">
-		<value>Unsupported platform: {0}. Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>Nieobsługiwana platforma: {0}. Zgłoś usterkę (https://github.com/dotnet/macios/issues/new) z przypadkiem testowym.</value>
 	</data>
   <data name="BI1048" xml:space="preserve">
-		<value>Unsupported type {0} decorated with [BindAs]</value>
+		<value>Nieobsługiwany typ {0} oznaczony za pomocą elementu [BindAs]</value>
 	</data>
   <data name="BI1049" xml:space="preserve">
-		<value>Could not {0} type {1} from {2} {3} used on member {4} decorated with [BindAs].</value>
+		<value>Nie można {0} typu {1} z {2} {3} używanego w składowej {4} oznaczonej za pomocą elementu [BindAs].</value>
 	</data>
   <data name="BI1050" xml:space="preserve">
-		<value>[BindAs] cannot be used inside Protocol or Model types. Type: {0}</value>
+		<value>Elementu [BindAs] nie można używać na właściwościach ani wartościach zwracanych wewnątrz typów Protocol lub Model. Typ: {0}</value>
 	</data>
   <data name="BI1051" xml:space="preserve">
-		<value>Internal error: Don't know how to get attributes for {0}. Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>Błąd wewnętrzny: nie wiadomo, jak pobrać atrybuty dla elementu {0}. Zgłoś usterkę (https://github.com/dotnet/macios/issues/new) z przypadkiem testowym.</value>
 	</data>
   <data name="BI1052" xml:space="preserve">
-		<value>Internal error: Could not find the type {0} in the assembly {1}. Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>Błąd wewnętrzny: nie można odnaleźć typu {0} w zestawie {1}. Zgłoś usterkę (https://github.com/dotnet/macios/issues/new) z przypadkiem testowym.</value>
 	</data>
   <data name="BI1053" xml:space="preserve">
-		<value>Internal error: unknown target framework '{0}'.</value>
+		<value>Błąd wewnętrzny: nieznana struktura docelowa „{0}”.</value>
 	</data>
   <data name="BI1054" xml:space="preserve">
-		<value>Internal error: can't convert type '{0}' (unknown assembly). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>Błąd wewnętrzny: nie można przekonwertować typu „{0}” (nieznany zestaw). Zgłoś usterkę (https://github.com/dotnet/macios/issues/new) z przypadkiem testowym.</value>
 	</data>
   <data name="BI1055" xml:space="preserve">
-		<value>Internal error: failed to convert type '{0}'. Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>Błąd wewnętrzny: nie można przekonwertować typu „{0}”. Zgłoś usterkę (https://github.com/dotnet/macios/issues/new) z przypadkiem testowym.</value>
 	</data>
   <data name="BI1056" xml:space="preserve">
-		<value>Internal error: failed to instantiate mock attribute '{0}' (could not convert type constructor argument #{1}). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>Błąd wewnętrzny: nie można utworzyć wystąpienia atrybutu pozornego „{0}” (nie można przekonwertować argumentu konstruktora #{1}). Zgłoś usterkę (https://github.com/dotnet/macios/issues/new) z przypadkiem testowym.</value>
 	</data>
   <data name="BI1057" xml:space="preserve">
-		<value>Internal error: failed to instantiate mock attribute '{0}' (could not convert constructor type #{1} ({2})). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>Błąd wewnętrzny: nie można utworzyć wystąpienia atrybutu pozornego „{0}” (nie można skonwertować typu konstruktora #{1} ({2})). Zgłoś usterkę (https://github.com/dotnet/macios/issues/new) z przypadkiem testowym.</value>
 	</data>
   <data name="BI1058" xml:space="preserve">
-		<value>Internal error: could not find a constructor for the mock attribute '{0}'. Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>Błąd wewnętrzny: nie można odnaleźć konstruktora dla atrybutu pozornego „{0}”. Zgłoś usterkę (https://github.com/dotnet/macios/issues/new) z przypadkiem testowym.</value>
 	</data>
   <data name="BI1059" xml:space="preserve">
-		<value>Found {0} {1} attributes on the member {2}. At most one was expected.</value>
+		<value>Odnaleziono atrybuty {0} {1} w składowej {2}. Oczekiwano maksymalnie jednego.</value>
 	</data>
   <data name="BI1060" xml:space="preserve">
-		<value>The {0} protocol is decorated with [Model], but not [BaseType]. Please verify that [Model] is relevant for this protocol; if so, add [BaseType] as well, otherwise remove [Model].</value>
+		<value>Protokół {0} jest oznaczony za pomocą elementu [Model], ale nie elementu [BaseType]. Sprawdź, czy element [Model] jest istotny dla tego protokołu; jeśli tak, dodaj również element [BaseType], w przeciwnym wypadku usuń element [Model].</value>
 	</data>
   <data name="BI1061" xml:space="preserve">
-		<value>The attribute '{0}' found on '{1}' is not a valid binding attribute. Please remove this attribute.</value>
+		<value>Atrybut „{0}” odnaleziony w elemencie „{1}” nie jest prawidłowym atrybutem powiązania. Usuń ten atrybut.</value>
 	</data>
   <data name="BI1062" xml:space="preserve">
-		<value>The member '{0}.{1}' contains ref/out parameters and must not be decorated with [Async].</value>
+		<value>Składowa „{0}.{1}” zawiera parametry ref/out i nie może być oznaczona za pomocą elementu [Async].</value>
 	</data>
   <data name="BI1063" xml:space="preserve">
-		<value>The 'WrapAttribute' can only be used at the property or at getter/setter level at a given time. Property: '{0}.{1}'</value>
+		<value>Atrybut „WrapAttribute” może być używany tylko we właściwości lub na poziomie metody pobierającej/ustawiającej w danym czasie. Właściwość: „{0}.{1}”</value>
 	</data>
   <data name="BI1064" xml:space="preserve">
-		<value>Unsupported ref/out parameter type '{0}' for the parameter '{1}' in {2}.{3}.</value>
+		<value>Nieobsługiwany typ parametru ref/out „{0}” dla parametru „{1}” w {2}.{3}.</value>
 	</data>
   <data name="BI1065" xml:space="preserve">
-		<value>Unsupported parameter type '{0}' for the parameter '{1}' in {2}.{3}.</value>
+		<value>Nieobsługiwany typ parametru „{0}” dla parametru „{1}” w {2}.{3}.</value>
 	</data>
   <data name="BI1066" xml:space="preserve">
-		<value>Unsupported return type '{0}' in {1}.{2}.</value>
+		<value>Nieobsługiwany typ zwracany „{0}” w {1}.{2}.</value>
 	</data>
   <data name="BI1067" xml:space="preserve">
-		<value>The type '{0}' is trying to inline the property '{1}' from the protocols '{2}' and '{3}', but the inlined properties don't share the same accessors ('{4}' is read-only, while '${5}' is write-only).</value>
+		<value>Typ „{0}” próbuje wbudować właściwość „{1}” z protokołów „{2}” i „{3}”, ale wbudowane właściwości nie współdzielą tych samych metod dostępu (właściwość „{4}” jest tylko do odczytu, podczas gdy właściwość „${5}” jest tylko do zapisu).</value>
 	</data>
   <data name="BI1068" xml:space="preserve">
-		<value>The type '{0}' is trying to inline the property '{1}' from the protocols '{2}' and '{3}', and the inlined properties use different selectors ({4}.{5} uses '{6}', and {7}.{8} uses '{9}'.</value>
+		<value>Typ „{0}” próbuje wbudować właściwość „{1}” z protokołów „{2}” i „{3}”, a wbudowane właściwości używają różnych selektorów (właściwość {4}.{5} używa selektora „{6}”, a właściwość {7}.{8} selektora „{9}”).</value>
 	</data>
   <data name="BI1069" xml:space="preserve">
-		<value>The type '{0}' is trying to inline the methods binding the selector '{1}' from the protocols '{2}' and '{3}', using methods with different signatures ('{4}' vs '{5}').</value>
+		<value>Typ „{0}” próbuje wbudować metody wiążące selektor „{1}” z protokołów „{2}” i „{3}” przy użyciu metod o różnych sygnaturach („{4}” i „{5}”).</value>
 	</data>
   <data name="BI1070" xml:space="preserve">
-		<value>The type '{0}' is trying to inline the property '{1}' from the protocols '{2}' and '{3}', but the inlined properties are of different types ('{4}' is {5}, while '{6}' is {7}).</value>
+		<value>Typ „{0}” próbuje wbudować właściwość „{1}” z protokołów „{2}” i „{3}”, ale wbudowane właściwości mają różne typy (właściwość „{4}” jest typu {5}, podczas gdy właściwość „{6}” jest typu {7}).</value>
 	</data>
   <data name="BI1071" xml:space="preserve">
-		<value>The BindAs type for the member "{0}.{1}" must be an array when the member's type is an array.</value>
+		<value>Typ BindAs składowej „{0}.{1}” musi być tablicą, jeśli typem składowej jest tablica.</value>
 	</data>
   <data name="BI1072" xml:space="preserve">
-		<value>The BindAs type for the parameter "{0}" in the method "{1}.{2}" must be an array when the parameter's type is an array.</value>
+		<value>Typ BindAs w parametrze „{0}” w metodzie „{1}.{2}” musi być tablicą, jeśli typem parametru jest tablica.</value>
 	</data>
   <data name="BI1073" xml:space="preserve">
-		<value>Internal error: failed to instantiate mock attribute '{0}' (unknown type for the named argument #{1} ({2}). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>Błąd wewnętrzny: nie można utworzyć wystąpienia atrybutu pozornego „{0}” (nieznany typ dla nazwanego argumentu #{1} ({2}). Zgłoś usterkę (https://github.com/dotnet/macios/issues/new) z przypadkiem testowym.</value>
 	</data>
   <data name="BI1074" xml:space="preserve">
-		<value> Missing [CoreImageFilterProperty] attribute on {0} property {1}</value>
+		<value> Brak atrybutu [CoreImageFilterProperty] we właściwości {0} {1}</value>
 	</data>
   <data name="BI1075" xml:space="preserve">
-		<value>Unimplemented CoreImage property type {0}</value>
+		<value>Niezaimplementowany typ właściwości CoreImage {0} dla właściwości {1}. {2}.</value>
 	</data>
   <data name="BI1076" xml:space="preserve">
-		<value>Unable to find selector for {0} on {1} on self or base class</value>
+		<value>Nie można znaleźć selektora dla elementu {0} w {1} we własnej klasie lub klasie podstawowej</value>
 	</data>
   <data name="BI1077" xml:space="preserve">
-		<value>Async method {0} with more than one result parameter in the callback by neither ResultTypeName or ResultType</value>
+		<value>Metoda asynchroniczna {0} z więcej niż jednym parametrem wyniku w wywołaniu zwrotnym, które nie zostało wykonane przez element ResultType ani ResultType</value>
 		<comment>A message for an asynchronous method with more than one result parameter. The following are literal names and should not be translated: ResultTypeName, ResultType
 {0} - The method name.
 		</comment>
 	</data>
   <data name="BI1078" xml:space="preserve">
-		<value>{0} in method `{1}'</value>
+		<value>{0} w metodzie „{1}”</value>
 	</data>
   <data name="BI1079" xml:space="preserve">
-		<value>{0} in parameter `{1}' from {2}.{3}</value>
+		<value>Element {0} w parametrze „{1}” z metody {2}.{3}</value>
 	</data>
   <data name="BI1080" xml:space="preserve">
-		<value>Unsupported type 'ref/out {0}' decorated with [BindAs]</value>
+		<value>Nieobsługiwany typ „ref/out {0}” oznaczony za pomocą elementu [BindAs]</value>
 	</data>
   <data name="BI1081" xml:space="preserve">
-		<value>Unable to find the assembly '{0}'. Add it as a reference using its full path.</value>
+		<value>Nie można odnaleźć zestawu „{0}”. Dodaj go jako odwołanie przy użyciu jego pełnej ścieżki.</value>
 	</data>
   <data name="BI1082" xml:space="preserve">
-		<value>Selector name missing in [CoreImageFilterProperty] attribute on {0} property {1}</value>
+		<value>Brak nazwy selektora w atrybucie [CoreImageFilterProperty] właściwości {0} {1}</value>
 	</data>
   <data name="BI1083" xml:space="preserve">
-		<value>Found {0} {1} attributes on the method {2}'s parameter #{3} ({4}). At most one was expected.</value>
+		<value>Znaleziono atrybuty {0} {1} w parametrze #{3} metody {2} ({4}). Oczekiwano maksymalnie jednego.</value>
 	</data>
   <data name="BI1084" xml:space="preserve">
-		<value>Found {0} {1} attributes on the type {2}. At most one was expected.</value>
+		<value>Znaleziono atrybuty {0} {1} typu {2}. Oczekiwano maksymalnie jednego.</value>
 	</data>
   <data name="BI1085" xml:space="preserve">
-		<value>Found {0} {1} attributes on the assembly {2}. At most one was expected.</value>
+		<value>Znaleziono atrybuty {0} {1} w zestawie {2}. Oczekiwano maksymalnie jednego.</value>
 	</data>
   <data name="BI1086" xml:space="preserve">
-		<value>Found {0} {1} attributes on the module {2}. At most one was expected.</value>
+		<value>Znaleziono atrybuty {0} {1} w module {2}. Oczekiwano maksymalnie jednego.</value>
 	</data>
   <data name="BI1087" xml:space="preserve">
-		<value>Missing value for the 'LibraryName' property for the '[ErrorDomain]' attribute for {0} (e.g. '[ErrorDomain ("MyDomain", LibraryName = "__Internal")]')</value>
+		<value>Brak wartości dla właściwości „LibraryName” atrybutu „[ErrorDomain]” dla {0} (np. „[ErrorDomain ("MyDomain", LibraryName = "__Internal")]”)</value>
 	</data>
   <data name="BI1088" xml:space="preserve">
-		<value>The backing field type '{0}' is invalid. Valid backing field types are: "NSString", "NSNumber", "nint" and "nuint".</value>
+		<value>Typ pola zapasowego „{0}” jest nieprawidłowy. Prawidłowe typy pól zapasowych to: „NSString”, „NSNumber” i blittable.</value>
 	</data>
   <data name="BI1101" xml:space="preserve">
-		<value>Trying to use a string as a [Target]</value>
+		<value>Próba użycia ciągu jako elementu [Target]</value>
 	</data>
   <data name="BI1102" xml:space="preserve">
-		<value>Using the deprecated 'EventArgs' for a delegate signature in {0}.{1}, please use 'DelegateName' instead.</value>
+		<value>Używanie przestarzałego elementu „EventArgs” dla sygnatury delegata w {0}.{1}. Zamiast tego użyj elementu „DelegateName”.</value>
 	</data>
   <data name="BI1103" xml:space="preserve">
-		<value>'{0}' does not live under a namespace; namespaces are a highly recommended .NET best practice</value>
+		<value>Element „{0}” nie znajduje się w przestrzeni nazw; przestrzenie nazw są zdecydowanie rekomendowaną najlepszą praktyką platformy .NET</value>
 	</data>
   <data name="BI1104" xml:space="preserve">
-		<value>Could not load the referenced library '{0}': {1}.</value>
+		<value>Nie można załadować biblioteki „{0}”, do której istnieje odwołanie: {1}.</value>
 	</data>
   <data name="BI1105" xml:space="preserve">
-		<value>Potential selector/argument mismatch [Export ("{0}")] has {1} arguments and {2} has {3} arguments</value>
+		<value>Potencjalna niezgodność selektorów/argumentów. Element [Export („{0}”)] ma następującą ilość argumentów: {1}, a element {2}: {3}</value>
 	</data>
   <data name="BI1106" xml:space="preserve">
-		<value>The parameter {2} in the method {0}.{1} exposes a model ({3}). Please expose the corresponding protocol type instead ({4}.I{5}).</value>
+		<value>Parametr {2} w metodzie {0}.{1} uwidacznia model ({3}). Zamiast tego należy uwidocznić odpowiedni typ protokołu ({4}.I{5}).</value>
 	</data>
   <data name="BI1107" xml:space="preserve">
-		<value>The return type of the method {0}.{1} exposes a model ({2}). Please expose the corresponding protocol type instead ({3}.I{4}).</value>
+		<value>Zwracany typ metody {0}.{1} uwidacznia model ({2}). Zamiast tego należy uwidocznić odpowiedni typ protokołu ({3}.I{4}).</value>
 	</data>
   <!-- BI1108 (no longer used): The [Protocolize] attribute is applied to the return type of the method {0}.{1}, but the return type ({2}) isn't a model and can thus not be protocolized. Please remove the [Protocolize] attribute. -->
   <data name="BI1109" xml:space="preserve">
-		<value>The return type of the method {0}.{1} exposes a model ({2}). Please expose the corresponding protocol type instead ({3}.I{4}).</value>
+		<value>Zwracany typ metody {0}.{1} uwidacznia model ({2}). Zamiast tego należy uwidocznić odpowiedni typ protokołu ({3}.I{4}).</value>
 	</data>
   <data name="BI1110" xml:space="preserve">
-		<value>The property {0}.{1} exposes a model ({2}). Please expose the corresponding protocol type instead ({3}.I{4}).</value>
+		<value>Właściwość {0}.{1} uwidacznia model ({2}). Zamiast tego należy uwidocznić odpowiedni typ protokołu ({3}.I{4}).</value>
 	</data>
   <data name="BI1111" xml:space="preserve">
-		<value>Interface '{0}' on '{1}' is being ignored as it is not a protocol. Did you mean '{2}' instead?</value>
+		<value>Interfejs „{0}” w elemencie „{1}” jest ignorowany, ponieważ nie jest protokołem. Czy zamiast tego chodziło Ci o „{2}”?</value>
 	</data>
   <data name="BI1112" xml:space="preserve">
-		<value>Property {0} should be renamed to 'Delegate' for BaseType.Events and BaseType.Delegates to work.</value>
+		<value>Należy zmienić nazwę właściwości {0} na „Delegate”, aby elementy Bases.Events i BaseType.Delegates działały.</value>
 	</data>
   <data name="BI1113" xml:space="preserve">
-		<value>BaseType.Delegates were set but no properties could be found. Do ensure that the WrapAttribute is used on the right properties.</value>
+		<value>Ustawiono element BaseType.Delegates, ale nie można odnaleźć żadnych właściwości. Upewnij się, że atrybut WrapAttribute jest używany w odpowiednich właściwościach.</value>
 	</data>
   <data name="BI1114" xml:space="preserve">
-		<value>Binding error: test unable to find property: {0} on {1}</value>
+		<value>Błąd powiązania: test nie może odnaleźć właściwości {0} w {1}</value>
 	</data>
   <data name="BI1115" xml:space="preserve">
-		<value>The parameter '{0}' in the delegate '{1}' does not have a [CCallback] or [BlockCallback] attribute. Defaulting to [CCallback].</value>
+		<value>Parametr „{0}” w delegacie „{1}” nie ma atrybutu [CCallback] ani [BlockCallback]. Przyjmowanie wartości domyślnej [CCallback].</value>
 	</data>
   <data name="BI1116" xml:space="preserve">
-		<value>The parameter '{0}' in the delegate '{1}' does not have a [CCallback] or [BlockCallback] attribute. Defaulting to [CCallback]. Declare a custom delegate instead of using System.Action / System.Func and add the attribute on the corresponding parameter.</value>
+		<value>Parametr „{0}” w delegacie „{1}” nie ma atrybutu [CCallback] ani [BlockCallback]. Przyjmowanie wartości domyślnej [CCallback]. Zadeklaruj niestandardowego delegata zamiast używać elementu System.Action lub System.Func i dodaj atrybut do odpowiadającego mu parametru.</value>
 	</data>
   <data name="BI1117" xml:space="preserve">
-		<value>The member '{0}' is decorated with [Static] and its container class {1} is decorated with [Category] this leads to hard to use code. Please inline {0} into {2} class.</value>
+		<value>Składowa „{0}” jest oznaczona za pomocą elementu [Static], a jej klasa kontenerów {1} jest oznaczona za pomocą elementu [Category], co powoduje, że użycie kodu jest skomplikowane. Wbuduj element {0} w klasie {2}.</value>
 	</data>
   <data name="BI1118" xml:space="preserve">
-		<value>[NullAllowed] should not be used on methods, like '{0}', but only on properties, parameters and return values.</value>
+		<value>Element [NullAllowed] nie powinien być używany w metodach, takich jak „{0}”, a tylko we właściwościach, parametrach i wartościach zwracanych.</value>
 	</data>
   <data name="BI1119" xml:space="preserve">
-		<value>Internal error: found the same type ({0}) in multiple assemblies ({1} and {2}). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>Błąd wewnętrzny: znaleziono ten sam typ ({0}) w wielu zestawach ({1} i {2}). Zgłoś usterkę (https://github.com/dotnet/macios/issues/new) z przypadkiem testowym.</value>
 	</data>
   <data name="BI1120" xml:space="preserve">
-		<value>The type '{0}' is trying to inline the methods binding the selector '{1}' from the protocols '{2}' and '{3}', using methods with different signatures ('{4}' vs '{5}'). These methods will be ignored.</value>
+		<value>Typ „{0}” próbuje wbudować metody wiążące selektor „{1}” z protokołów „{2}” i „{3}” przy użyciu metod o różnych sygnaturach („{4}” i „{5}”). Te metody zostaną zignorowane.</value>
+	</data>
+  <data name="BI1121" xml:space="preserve">
+		<value>Silne wyliczenie „{0}” nie jest prawidłowym polem silnego słownika dla właściwości „{1}.{2}”, ponieważ jego typ zapasowy to „{3}”. W silnych słownikach obsługiwane są tylko wyliczenia z typem zapasowym „NSString”, „NSNumber” lub „System.Int32”.</value>
+	</data>
+  <data name="BI1122" xml:space="preserve">
+		<value>Nie można znaleźć odpowiadającej właściwości NSNumber dla typu {0} w {1}.{2}</value>
+	</data>
+  <data name="BI1123" xml:space="preserve">
+		<value>Typ {0} ma atrybut [Protocol] i [BaseType], ale nie ma atrybutu [Model]. Prawdopodobnie jest to niepoprawne; usuń atrybut [BaseType] lub dodaj atrybut [Model].</value>
+	</data>
+  <data name="BI1124" xml:space="preserve">
+		<value>Znaleziono atrybut [Preserve] na {0}: Atrybut [Preserve] jest przestarzały; zamiast niego użyj atrybutu [DynamicDependency].</value>
+	</data>
+  <data name="BI1125" xml:space="preserve">
+		<value>Metoda powiązania [FactoryMethod] „{0}.{1}” ma parametr „out NSError”, ale jej wartość zwracana nie dopuszcza wartości null. Dodaj [return: NullAllowed] do metody powiązania, aby wygenerowana metoda fabryczna mogła zwracać wartość null, gdy natywny inicjator zakończy się niepowodzeniem.</value>
+	</data>
+  <data name="BI1126" xml:space="preserve">
+		<value>Atrybut [FactoryMethod] w „{0}.{1}” można używać tylko z selektorem Objective-C „init” (selektor musi mieć wartość „init” albo zaczynać się od „init” i być dalej uzupełniony wielką literą), ale selektor ma wartość „{2}”.</value>
+	</data>
+  <data name="BI1127" xml:space="preserve">
+		<value>Atrybut [FactoryMethod] w „{0}.{1}” nie może określać nazwy metody, gdy jest stosowany do metody, która nie jest konstruktorem. Usuń nazwę metody z atrybutu [FactoryMethod]; zamiast niej używana jest nazwa metody powiązania.</value>
+	</data>
+  <data name="BI1128" xml:space="preserve">
+		<value>Element członkowski [Field] „{0}.{1}” ustawia element SymbolAddress, ale jego typem jest „{2}”; obsługiwany jest tylko element System.IntPtr.</value>
+	</data>
+  <data name="BI1129" xml:space="preserve">
+		<value>Selektor „{0}" w przypadku „{1}” zawiera nieprawidłowe znaki.</value>
 	</data>
 </root>

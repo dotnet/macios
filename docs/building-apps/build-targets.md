@@ -42,7 +42,188 @@ This target is part of the [.NET SDK device selection specification](https://git
 $ dotnet run --device UDID
 ```
 
+On Windows, the devices are queried on the remote Mac using the remote build
+connection. As with remote builds, this requires a password or an encrypted
+SSH key; SSH-agent identities and unencrypted keys aren't supported.
+
 Added in .NET 11.
+
+## ConfigureMac
+
+Prepares an Apple silicon Mac for remote iOS builds. Windows is the supported
+client; a Mac can also connect to itself over SSH for development. The client
+must have the iOS workload and a .NET 12 SDK at least as recent as
+`12.0.100-alpha.1.26523.103`.
+The target checks Xcode and the iOS simulator runtimes, but does not install
+them or change the selected Xcode. Set `XcodeLocation` to check a different
+Xcode on the Mac.
+
+For example:
+
+```shell
+dotnet msbuild MyApp.csproj -t:ConfigureMac -p:ServerAddress=mac.example.com -p:ServerUser=remote-user -p:ServerPasswordFile=C:\private\mac-password.txt
+```
+
+Wrapper projects must invoke `ConfigureMac` on the iOS project so it uses
+that project's workload configuration. The target returns the remote SDK path,
+which a wrapper can capture from `TargetOutputs`.
+
+`ServerPasswordFile` is the path to a protected UTF-8 file on the client.
+Do not pass passwords or key passphrases as MSBuild properties or environment
+variables: MSBuild can record them in logs and binlogs. The target also supports
+SSH-agent identities and key files supplied with `SSHKey`. For an encrypted
+key, set `SSHPassPhraseFile` to a protected file on the client. The same
+property can be used for remote builds. SSH-agent identities and unencrypted
+keys work only with `ConfigureMac`; remote builds require a password or an
+encrypted key. On Windows, SSH-agent support requires the OpenSSH agent;
+Pageant is not supported.
+
+The `SSHKey`, `ServerPasswordFile` and `SSHPassPhraseFile` files must be
+accessible only by their owner, like `ssh` requires for key files; otherwise
+the target fails with `RMAC1006`:
+
+* On macOS and Linux, use for example `chmod 600 <file>`.
+* On Windows, the file's owner must be the current user, Administrators or
+  SYSTEM, and its permissions (including inherited ones) may only give access
+  to those accounts. Files in the user's profile directory usually pass; files
+  elsewhere often inherit access for other users. To fix a file, run
+  `icacls <file> /inheritance:r /grant:r "%USERNAME%:F"`.
+
+The Mac's host key must be in the client's SSH known-hosts file. Alternatively,
+set `ServerFingerprint` to the expected SHA256 fingerprint. Use `ServerSshPort`
+if the Mac uses a port other than 22.
+
+The target installs a matching .NET SDK, iOS workload, and build agents under
+`~/Library/Caches/maui/PairToMac` by default. Set `RemoteBasePath` to use a
+different directory. `RemoteNuGetConfigFile` can specify a NuGet configuration
+file already on the Mac. Existing XMA NuGet configuration files are preserved
+unless `OverwriteRemoteNuGetConfig` is set to `true`. If an existing file
+differs, the target fails rather than replacing it. `ResetRemoteCache` removes
+the existing XMA cache when set to `true`; it is `false` by default.
+
+The resulting `RemoteDotNetRoot`, `RemoteHomeDirectory`, `RemoteArchitecture`,
+and `ConfiguredRemoteBasePath` properties are available after the target runs.
+For example, add `-getProperty:RemoteDotNetRoot` to print the remote SDK path.
+Run the build in a separate MSBuild invocation and pass that path as
+`RemoteDotNetRoot`. If you set `RemoteBasePath`, pass it to the build too.
+Escape any `%` characters in these property values as `%25` when passing them
+to MSBuild.
+
+### Testing local ConfigureMac changes
+
+When building dotnet/macios from source, set `MESSAGING_REMOTE_REPO` to an
+absolute path to a dotnet-macios-devtools checkout:
+
+```shell
+export MESSAGING_REMOTE_REPO="/path/to/dotnet-macios-devtools"
+make -C msbuild all install
+```
+
+Normal dotnet/macios builds also honor this variable. Each build packs a fresh
+`Xamarin.Messaging.Remote` version, prints its path and version, and updates the
+installed SDK's ConfigureMac files. The devtools checkout must support
+`make -C remote pack PACKAGE_PATH_FILE=...`. Build or pack failures stop the
+macios build; an older package is never selected instead.
+
+Tracked feeds and package versions stay unchanged. Unset the variable and
+build again to return to the tracked package:
+
+```shell
+unset MESSAGING_REMOTE_REPO
+make -C msbuild all install
+```
+
+To configure this Mac over SSH using the workload packages already built in
+`_build/nupkgs`, run:
+
+```shell
+make -C msbuild install-remote-locally
+```
+
+This copies the packages into `_build/feed`, creates `_build/feed/NuGet.config`
+with that feed and the repository's feeds, and passes the config to
+`ConfigureMac`. **This resets the local XMA cache** before installing the SDK,
+workload, and agents.
+
+## ConfigureSigning
+
+Sets up signing for running an iOS app on a device, as automatic provisioning
+in Visual Studio does. It uses an App Store Connect API key:
+
+1. It finds a valid Apple Development certificate with a private key, or
+   creates one.
+2. It finds or creates an App ID for `ApplicationId`, and enables the app
+   services the app's entitlements (`CodesignEntitlements`) need.
+3. It registers the `ConfigureSigningDevice` items with the team.
+4. It finds or creates a development provisioning profile that includes the
+   certificate and the devices.
+
+For example:
+
+```shell
+dotnet msbuild MyApp.csproj -t:ConfigureSigning -p:AppStoreConnectIssuerId=<issuer id> -p:AppStoreConnectKeyId=<key id> -p:AppStoreConnectKeyFile=C:\private\AuthKey.p8 -p:TeamId=<team id> -p:ServerAddress=mac.example.com -p:ServerUser=remote-user -p:ServerPasswordFile=C:\private\mac-password.txt
+```
+
+These properties are required:
+
+| Property                  | Description                                          |
+|---------------------------|------------------------------------------------------|
+| `AppStoreConnectIssuerId` | The issuer ID of the App Store Connect API key.      |
+| `AppStoreConnectKeyId`    | The key ID of the App Store Connect API key.         |
+| `AppStoreConnectKeyFile`  | The path to the key's `.p8` file on this machine.    |
+| `TeamId`                  | The ID of the Apple developer team.                  |
+
+To register devices with the team, use any of these:
+
+- `ConfigureSigningDevices`: a semicolon-separated list of UDIDs. On the
+  command line, quote the value, for example
+  `"-p:ConfigureSigningDevices=<udid1>;<udid2>"`.
+- `ConfigureSigningIncludeAvailableDevices=true`: registers the devices
+  returned by [ComputeAvailableDevices](#computeavailabledevices).
+  Simulators are skipped.
+- [ConfigureSigningDevice](build-items.md#configuresigningdevice) items, for
+  example in the project file.
+
+When `ServerAddress` is set, the signing identity is created on that Mac, so
+the private key never exists on this machine. The connection properties are
+the same as for [ConfigureMac](#configuremac). Without `ServerAddress`, the
+signing identity is created on this machine.
+
+Where the signing identity and the provisioning profile are stored:
+
+| Where                             | Default                                  | With `SaveSigningToFiles=true` |
+|-----------------------------------|------------------------------------------|--------------------------------|
+| This Mac, or a remote Mac         | Keychain, and Xcode's profile directory  | Files                          |
+| Windows or Linux, without a Mac   | Files                                    | Files                          |
+
+- Keychain: the signing identity is added to `CodesignKeychain` (the login
+  keychain by default), and the profile to the directory the current Xcode
+  (or `XcodeLocation`) uses. The keychain is unlocked with the password in
+  `KeychainPasswordFile`, or with the password in `ServerPasswordFile` for a
+  remote Mac. Without a password, the target warns that codesign may ask for
+  access to the keychain, or fail over SSH.
+- Files: the signing identity is saved as a `.p12` file in
+  `SigningOutputDirectory`, encrypted with the password in
+  `CertificatePasswordFile`, and the profile is saved next to it. Both
+  properties are required. For a remote Mac the directory is on the Mac, and
+  `~` is the Mac user's home directory.
+
+Pass all passwords as files.
+
+After the target runs, these properties are set:
+
+| Property                  | Value                                                         |
+|---------------------------|---------------------------------------------------------------|
+| `CodesignKey`             | The name of the signing identity.                             |
+| `CodesignKeyThumbprint`   | The SHA-1 thumbprint of the signing certificate.              |
+| `CodesignProvision`       | The UUID of the provisioning profile.                         |
+| `ProvisioningProfileName` | The name of the provisioning profile.                         |
+| `ProvisioningProfileFile` | The path to the profile (on the Mac for a remote Mac).        |
+| `SigningCertificateFile`  | The path to the `.p12` file, when saved to files.             |
+
+To sign the app, print `CodesignKey` and `CodesignProvision` with
+`-getProperty:CodesignKey -getProperty:CodesignProvision`, and pass them to
+the build.
 
 ## DeployToDevice
 
@@ -60,6 +241,9 @@ The .NET SDK calls this target during `dotnet run`, including when the
 Hot Reload startup hooks are copied to a physical device when computing launch
 arguments, after deployment. Calling `DeployToDevice` alone does not prepare
 the startup hooks or the Hot Reload launch environment.
+
+For remote runs (see [Run](#run)), `DeployToDevice` does nothing; the app is
+installed on the Mac when it's launched.
 
 Added in .NET 11.
 
@@ -101,3 +285,170 @@ on a default simulator/device. A specific deployment target can be set by using 
 ```dotnetcli
 dotnet build -t:Run project.csproj -p:Device=<udid>
 ```
+
+### Running on a remote Mac
+
+`dotnet run` also works when the app is built on a remote Mac (when the
+`ServerAddress` property is set). Run
+[`ConfigureMac`](#configuremac) first, and pass the connection properties,
+[`RemoteDotNetRoot`](build-properties.md#remotedotnetroot) and
+[`Device`](build-properties.md#device):
+
+```dotnetcli
+dotnet run --project project.csproj -p:ServerAddress=<mac> -p:ServerUser=<user> -p:RemoteDotNetRoot=<path> -p:Device=<udid>
+```
+
+`Device` is required for remote runs, and the available devices aren't
+enumerated. `RunCommand` runs a local proxy, which connects to the Mac over
+SSH, installs and launches the app with `mlaunch`, forwards the debugger
+ports, and shows the app's output. Press Ctrl+C to stop the app. The proxy
+exits with `mlaunch`'s exit code, which is 0 even when the app exits with
+another exit code.
+
+Set `RemoteRunPipeName` to the name of a named pipe created by the caller to
+receive status messages and to stop the app.
+
+To debug the app, set `XamarinDebugPort` to a local port. The app starts with
+the CoreCLR debugger enabled, and the proxy forwards `127.0.0.1:<port>` on
+this machine to the debugger in the app. Simulators and devices can be
+debugged; Mono debugging isn't supported. On a device connected over USB, the
+proxy uses `mlaunch`'s USB tunnel. On a device connected over the network, it
+connects to the app through the device's CoreDevice tunnel address instead
+(set [`RemoteRunUseDeviceTunnel`](build-properties.md#remoterunusedevicetunnel)
+to do that over USB as well). This requires a debugger whose CoreCLR profiler
+listens on the address in `CORECLR_REMOTE_DEBUGGER_IP` (`0.0.0.0` on a device).
+
+To debug an app extension instead of the app, also set
+[`RemoteRunDebugAppExtension`](build-properties.md#remoterundebugappextension)
+to `true`, and build the debugger settings into the extension: the system
+launches the extension, so it doesn't get the app's environment variables.
+
+`dotnet watch` (Hot Reload) works in the simulator and on devices connected
+over USB. Local tunnels requested with
+`LOCAL_TUNNEL_<name>=:<port>` environment variables (Visual Studio's Hot
+Reload) are forwarded to this machine, on devices also over the network.
+
+Set [`RemoteRunVerbose`](build-properties.md#remoterunverbose) to `true` to
+see what the proxy does.
+
+Arguments after `--` (`dotnet run -- <arguments>`) are passed to the app, and
+`MlaunchAdditionalArgumentsProperty` (a semicolon-separated list) adds
+arguments to the `mlaunch` command that launches the app on the Mac.
+
+Remote runs work from Windows, and from a Mac connecting to itself. Linux
+isn't supported yet, because apps can't be built on a remote Mac from Linux.
+
+## StreamDeviceLog
+
+Streams the system log of an iOS device or simulator on a remote Mac to the
+caller through a named pipe. Set [`Device`](build-properties.md#device) to the
+UDID or name of the device, and
+[`DeviceLogPipeName`](build-properties.md#devicelogpipename) to the name of
+the pipe.
+
+This is a long-running target. It uses the same connection and authentication
+properties as [`ConfigureMac`](#configuremac): an SSH key, then the SSH agent,
+then a password file. It also uses the same pipe and message format as
+[`SubscribeToDeviceUpdates`](#subscribetodeviceupdates), except that:
+
+- `Ready` has a `device` field instead of `devices`. It means the remote log
+  process has started, not that log lines are available.
+- There are no `Update` messages. Each log line is sent as a `Log` message
+  instead:
+
+  ```json
+  {"version":1,"type":"Log","log":{"raw":"...","date":"...","deviceName":"...","tag":"...","pid":123,"level":"...","message":"..."}}
+  ```
+
+  Only `raw` is always present. The other fields are omitted when the line
+  can't be parsed. `pid` is a number; the other fields are strings.
+
+A simulator must be booted, and a physical device must be connected to the Mac
+with USB and unlocked. An unknown device fails before `Ready` with a fatal
+`Error` (`RMAC2023`), followed by `Ended` with reason `Failed`. A locked physical
+device fails after `Ready` (`RMAC2021`). A Wi-Fi-only device can report that it
+needs a USB connection after `Ready` and wait until the caller stops the stream.
+
+If the caller reads too slowly, log lines are dropped and a non-fatal `Error`
+message is sent.
+
+```shell
+dotnet build MyApp.csproj -f net12.0-ios -t:StreamDeviceLog -p:DeviceLogPipeName=<pipe-name> -p:Device=<udid> -p:ServerAddress=mac.example.com -p:ServerUser=remote-user
+```
+
+Added in .NET 12.
+
+## SubscribeToDeviceUpdates
+
+Sends the list of available devices and simulators to the caller through a
+named pipe, and sends the list again whenever it changes. The list is the same
+as the one returned by [`ComputeAvailableDevices`](#computeavailabledevices).
+Set [`DeviceUpdatesPipeName`](build-properties.md#deviceupdatespipename) to
+the name of the pipe.
+
+This is a long-running target: it only returns once the caller stops it.
+Run it in its own MSBuild invocation, not from inside an IDE's build:
+
+```shell
+dotnet build MyApp.csproj -f net12.0-ios -t:SubscribeToDeviceUpdates -p:DeviceUpdatesPipeName=<pipe-name> -p:ServerAddress=mac.example.com -p:ServerUser=remote-user
+```
+
+The target uses the same connection and authentication properties as
+[`ConfigureMac`](#configuremac): an SSH key, then the SSH agent, then a
+password file. Each list of devices is computed by running
+`ComputeAvailableDevices` on the project, so on Windows the properties needed
+for remote builds, such as `RemoteDotNetRoot` and a password or an encrypted
+key, must be set too. `TargetFramework`, `Configuration`, and a
+`RuntimeIdentifier` set by the user are passed to `ComputeAvailableDevices`.
+
+### Pipe
+
+The caller creates the pipe server before starting the build. Use a random
+name, and only allow the current user to connect. In .NET:
+
+```csharp
+var pipe = new NamedPipeServerStream (name, PipeDirection.InOut, 1, PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+```
+
+The target connects to the pipe as a client, and fails if it can't connect
+within 30 seconds. The name is a pipe name, not a path.
+
+### Messages
+
+Messages are UTF-8 JSON objects, one per line (each line ends with `\n`, and
+is at most 1 MiB). Every message has `"version":1` and a `type`. Ignore fields
+and messages you don't recognize.
+
+The target sends these messages:
+
+| Type      | When                                                         | Fields                                    |
+|-----------|--------------------------------------------------------------|-------------------------------------------|
+| `Started` | First, right after connecting to the pipe, before connecting to the Mac. | `operation`: `DeviceUpdates` or `DeviceLog` |
+| `Ready`   | Once, when the subscription is active.                       | `devices`: the full list of devices        |
+| `Update`  | Whenever the list of devices changes.                        | `devices`: the full list of devices        |
+| `Error`   | When something fails.                                        | `code`, `message`, `fatal`                 |
+| `Ended`   | Last, if the pipe is still open.                             | `reason`: `Stopped`, `Disconnected`, `Failed` or `Completed` |
+
+Each device has the same item spec and metadata as the `@(Devices)` items
+returned by `ComputeAvailableDevices`. Metadata values are strings:
+
+```json
+{"version":1,"type":"Ready","devices":[{"itemSpec":"<udid>","metadata":{"Description":"iPhone 16 - iOS 26.0","Type":"Simulator","UDID":"<udid>"}}]}
+```
+
+Wait for `Ready` before using the list; the target doesn't return when it's
+ready. A non-fatal `Error`, for example when a list couldn't be computed,
+doesn't stop the subscription. A fatal `Error` is followed by `Ended` with the
+reason `Failed`, and the build fails.
+
+To stop the target, send `{"version":1,"type":"Stop"}` or close the pipe. This
+works at any time, including while connecting to the Mac. If a list of
+devices is being computed, the target stops once it's done. The target then
+disconnects within 10 seconds and the build succeeds.
+
+The target checks the output of `simctl` and `devicectl` on the Mac for
+changes every 3 seconds; it doesn't receive notifications from the Mac. Updates
+can therefore take a few seconds to arrive, and a change that is undone within
+3 seconds might not be reported.
+
+Added in .NET 12.

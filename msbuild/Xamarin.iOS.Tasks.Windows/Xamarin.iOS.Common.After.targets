@@ -39,7 +39,10 @@ Copyright (C) 2011-2013 Xamarin. All rights reserved.
 	<!-- Default context path values for remote builds -->
 	<!-- When building from VS, these values will be passed directly from the IDE -->
 	<Target Name="EnsureMessagingContext" BeforeTargets="_SayHello">
+		<Error Condition="'$(_ConfiguredMacInCurrentInvocation)' == 'true'" Text="Run ConfigureMac in a separate MSBuild invocation, then pass RemoteDotNetRoot to the build." />
+		<Error Condition="'$(RemoteDotNetRoot)' != '' And !$(RemoteDotNetRoot.StartsWith('/'))" Text="RemoteDotNetRoot must be an absolute path on the remote Mac." />
 		<PropertyGroup>
+			<BasePath Condition="'$(BasePath)' == '' And '$(RemoteBasePath)' != ''">$(RemoteBasePath)</BasePath>
 			<BasePath Condition="'$(BasePath)' == ''">~/Library/Caches/maui/PairToMac</BasePath>
 			<LogsPath Condition="'$(LogsPath)' == ''">~/Library/Logs</LogsPath>
 			<LocalBasePath Condition="'$(LocalBasePath)' == ''">%LOCALAPPDATA%\maui\iOS\PairToMac</LocalBasePath>
@@ -443,7 +446,9 @@ Copyright (C) 2011-2013 Xamarin. All rights reserved.
 	<!-- Override NET.Sdk Run target to run Exec remotely -->
 	<!-- https://github.com/dotnet/sdk/blob/bc0563507d23a20e71087b03cfa50a5b42b03f06/src/Tasks/Microsoft.NET.Build.Tasks/targets/Microsoft.NET.Sdk.targets#L869-L872 -->
 	<Target Name="Run" DependsOnTargets="DeployToDevice;ComputeRunArguments">
-		<Exec SessionId="$(BuildSessionId)" Command="$(RunCommand) $(RunArguments)" WorkingDirectory="$(RunWorkingDirectory)"/>
+		<Exec SessionId="$(BuildSessionId)" Condition="'$(_UseRemoteRun)' != 'true'" Command="$(RunCommand) $(RunArguments)" WorkingDirectory="$(RunWorkingDirectory)"/>
+		<!-- The remote run proxy runs on this machine and connects to the Mac itself. -->
+		<Exec Condition="'$(_UseRemoteRun)' == 'true'" Command="&quot;$(RunCommand)&quot; $(RunArguments)" WorkingDirectory="$(RunWorkingDirectory)"/>
 	</Target>
 
 	<Target Name="_VerifyNoAbsoluteOutputPath" Condition="'$(AllowAbsoluteOutputPath)' != 'true'" AfterTargets="_SayHello">

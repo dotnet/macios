@@ -244,6 +244,20 @@ See also:
 
 * https://github.com/dotnet/macios/blob/main/dotnet/BundleContents.md
 
+## ConfigureSigningDevice
+
+The devices that [`ConfigureSigning`](build-targets.md#configuresigning)
+registers with the team and adds to the provisioning profile. The item is the
+UDID, unless the item has `UDID` metadata. `Name` and `DeviceClass` metadata
+are optional. Items whose `Type` metadata is set to something other than
+`Device` are ignored.
+
+```xml
+<ItemGroup>
+  <ConfigureSigningDevice Include="00008110-001234567890801E" Name="My iPhone" />
+</ItemGroup>
+```
+
 ## CoreMLModel
 
 An item group that contains CoreML models.

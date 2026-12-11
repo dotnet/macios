@@ -110,6 +110,24 @@ This is a property that supports .NET "Single Project".
 
 See [OneDotNetSingleProject](https://github.com/dotnet/android/blob/main/Documentation/guides/OneDotNetSingleProject.md) for more information.
 
+## AppStoreConnectIssuerId
+
+The issuer ID of the App Store Connect API key used by
+[`ConfigureSigning`](build-targets.md#configuresigning).
+
+## AppStoreConnectKeyFile
+
+The path to the `.p8` file of the App Store Connect API key used by
+[`ConfigureSigning`](build-targets.md#configuresigning). The file must be on the machine running the build.
+Only the file's owner may have access to it (for example `chmod 600 <file>`
+on macOS and Linux); otherwise the build fails. See
+[ConfigureMac](build-targets.md#configuremac) for the rules on Windows.
+
+## AppStoreConnectKeyId
+
+The key ID of the App Store Connect API key used by
+[`ConfigureSigning`](build-targets.md#configuresigning).
+
 ## ArchiveBasePath
 
 The location where archives are stored on Windows for a remote build.
@@ -210,6 +228,15 @@ The default value of this property `false` in .NET 9, and `true` in .NET 10+.
 
 > [!NOTE]
 > File an issue if you find that you need to disable this feature, as it's possible that the option to disable it will be removed in future.
+
+## CertificatePasswordFile
+
+The path to a protected file with the password used to encrypt the `.p12`
+file that [`ConfigureSigning`](build-targets.md#configuresigning) creates when the signing identity is
+saved to files.
+Only the file's owner may have access to it (for example `chmod 600 <file>`
+on macOS and Linux); otherwise the build fails. See
+[ConfigureMac](build-targets.md#configuremac) for the rules on Windows.
 
 ## CheckForIllegalCrossThreadCalls
 
@@ -376,6 +403,18 @@ This also applies to how native references are stored inside NuGets.
 > [!NOTE]
 > In some cases it can be beneficial to force a zip file on iOS as well, especially when there's a framework with files that have long names, because the zip file can sometimes work around MAX_PATH issues on Windows.
 
+## ConfigureSigningDevices
+
+A semicolon-separated list of device UDIDs that [`ConfigureSigning`](build-targets.md#configuresigning)
+registers with the team and adds to the provisioning profile. See also
+[ConfigureSigningDevice](build-items.md#configuresigningdevice).
+
+## ConfigureSigningIncludeAvailableDevices
+
+Set to `true` to let [`ConfigureSigning`](build-targets.md#configuresigning) register the devices returned
+by [`ComputeAvailableDevices`](build-targets.md#computeavailabledevices) with the
+team. Simulators are skipped. The default is `false`.
+
 ## CopyDSYMToPublishDirectory
 
 A boolean property that specifies whether any generated `*.dSYM` directories should be
@@ -452,8 +491,17 @@ accept for the device name; this is typically either the UDID or the name of
 the device. For example, for the device `My iOS Device` with UDID `00001111-012301230123ABCD`, use
 either `-p:Device="My iOS Device"` or `-p:Device=00001111-012301230123ABCD`.
 
+This property is required when running an app on a remote Mac; see
+[Running on a remote Mac](build-targets.md#running-on-a-remote-mac).
+
 For more information about device selection, see the
 [.NET SDK device selection specification](https://github.com/dotnet/sdk/blob/2b9fc02a265c735f2132e4e3626e94962e48bdf5/documentation/specs/dotnet-run-for-maui.md).
+
+## DeviceLogPipeName
+
+The name of the named pipe [`StreamDeviceLog`](build-targets.md#streamdevicelog)
+sends the device log to. The caller must create the pipe before starting the
+build.
 
 ## DeviceSpecificBuild
 
@@ -472,6 +520,12 @@ Applicable to all platforms that support device-specific builds (currently iOS a
 The output path to use when device-specific builds are enabled.
 
 Applicable to all platforms that support device-specific builds (currently iOS and tvOS).
+
+## DeviceUpdatesPipeName
+
+The name of the named pipe [`SubscribeToDeviceUpdates`](build-targets.md#subscribetodeviceupdates)
+sends device updates to. The caller must create the pipe before starting the
+build.
 
 ## DiagnosticAddress
 
@@ -552,6 +606,12 @@ Defaults to `false`.
 The full path to the `ditto` executable.
 
 The default behavior is to use `/usr/bin/ditto`.
+
+## DotNetSdkFeed
+
+The URL of the .NET SDK feed used by
+[`ConfigureMac`](build-targets.md#configuremac). By default, the .NET
+installation script uses its standard feeds.
 
 ## DynamicRegistrationSupported
 
@@ -940,6 +1000,12 @@ install names and references. The default is to use `xcrun install_name_tool`.
 Clean the build when changing this property so that all affected libraries are
 updated.
 
+## IosWorkloadManifestVersion
+
+The expected iOS workload manifest version for
+[`ConfigureMac`](build-targets.md#configuremac). If set, it must match the
+version selected by the local .NET SDK; it does not select a different version.
+
 ## IPhoneResourcePrefix
 
 The directory where resources are stored (this prefix will be removed when copying resources to the app bundle).
@@ -1008,6 +1074,15 @@ If a project is a binding project.
 If a macOS extension is an xpc service.
 
 Only applicable to macOS projects.
+
+## KeychainPasswordFile
+
+The path to a protected file with the keychain password used by
+[`ConfigureSigning`](build-targets.md#configuresigning) to unlock the keychain. Defaults to the password
+in [ServerPasswordFile](#serverpasswordfile) for a remote Mac.
+Only the file's owner may have access to it (for example `chmod 600 <file>`
+on macOS and Linux); otherwise the build fails. See
+[ConfigureMac](build-targets.md#configuremac) for the rules on Windows.
 
 ## LinkMode
 
@@ -1488,6 +1563,12 @@ Example:
 </Target>
 ```
 
+## OverwriteRemoteNuGetConfig
+
+Set this to `true` to let [`ConfigureMac`](build-targets.md#configuremac)
+replace different NuGet configuration files in the Pair to Mac directory.
+The default is `false`.
+
 ## PackageSigningKey
 
 Specifies the code signing key to sign the package when creating .pkg for a macOS and Mac Catalyst project.
@@ -1637,6 +1718,57 @@ See also:
 * [HotReloadCompatibleBuild](#hotreloadcompatiblebuild)
 * [TrimExportAttributes](#trimexportattributes)
 
+## RemoteBasePath
+
+The base directory on the Mac used for remote builds. Pass the same value to
+[`ConfigureMac`](build-targets.md#configuremac) and subsequent builds when
+using a directory other than the default Pair to Mac directory. An explicit
+`BasePath` takes precedence for builds.
+
+## RemoteDotNetRoot
+
+The absolute path to the .NET SDK directory on the Mac used for remote builds.
+Pass the value returned by [`ConfigureMac`](build-targets.md#configuremac) to
+subsequent command-line builds.
+
+## RemoteNuGetConfigFile
+
+The path to a NuGet configuration file on the Mac. [`ConfigureMac`](build-targets.md#configuremac)
+uses this file when installing the remote iOS workload. It does not upload the
+file from the client.
+
+## RemoteRunDebugAppExtension
+
+When debugging an app on a remote Mac (with `XamarinDebugPort`), debug an app
+extension in the app instead of the app itself. The extension must have the
+CoreCLR debugger profiler and its debugger settings (`CORECLR_REMOTE_DEBUGGER_*`,
+listening on `127.0.0.1` and the `XamarinDebugPort` port) built in, because the
+system launches it without the app's environment variables. The run proxy then
+doesn't set the debugger settings for the app, uses the same port in the
+simulator (on the Mac) or on the device, and doesn't wait for the debugger to
+be ready. Devices connected over the network aren't supported. The default is
+`false`. See [Running on a remote Mac](build-targets.md#running-on-a-remote-mac).
+
+## RemoteRunPipeName
+
+The name of a named pipe created by the caller before running an app on a
+remote Mac. The run proxy sends status messages through the pipe, and stops
+the app when it receives a stop message or the pipe is closed. See
+[Running on a remote Mac](build-targets.md#running-on-a-remote-mac).
+
+## RemoteRunUseDeviceTunnel
+
+When running an app on a device on a remote Mac, connect to the app (for
+debugging and local tunnels) through the device's CoreDevice tunnel address
+instead of `mlaunch`'s USB tunnels. This is always done for devices connected
+over the network. The default is `false`. See
+[Running on a remote Mac](build-targets.md#running-on-a-remote-mac).
+
+## RemoteRunVerbose
+
+When running an app on a remote Mac, make the run proxy print what it does
+(and `mlaunch`'s output) to standard error. The default is `false`.
+
 ## RequireLinkWithAttributeForObjectiveCClassSearch
 
 We will automatically scan all libraries for managed classes that map to
@@ -1660,6 +1792,12 @@ only scan libraries with the `[LinkWith]` attribute for Objective-C classes:
   <RequireLinkWithAttributeForObjectiveCClassSearch>true</RequireLinkWithAttributeForObjectiveCClassSearch>
 </PropertyGroup>
 ```
+
+## ResetRemoteCache
+
+Set this to `true` to remove the existing Pair to Mac caches and private SDK
+before [`ConfigureMac`](build-targets.md#configuremac) prepares the Mac.
+The default is `false`.
 
 ## ResolveResourceItemsRelativeToProject
 
@@ -1823,6 +1961,14 @@ The maximum number of `copySceneKitAssets` processes to run in parallel per task
 The default is half the number of processors, with a minimum of one. Set this to
 `-1` to remove the limit.
 
+## SaveSigningToFiles
+
+Set to `true` to let [`ConfigureSigning`](build-targets.md#configuresigning) save the signing identity
+and the provisioning profile to files in
+[SigningOutputDirectory](#signingoutputdirectory) instead of the keychain on a
+Mac. Signing is always saved to files on Windows and Linux when no Mac is used.
+The default is `false`.
+
 ## SdkIsDesktop
 
 This property is a read-only property (setting it will have no effect) that
@@ -1894,6 +2040,44 @@ However, the either of the following works:
 
 Note: this property will always be `false` on macOS and Mac Catalyst.
 
+## ServerFingerprint
+
+The expected SHA256 SSH host-key fingerprint of the Mac. Use this with
+[`ConfigureMac`](build-targets.md#configuremac) when the host key is not
+already in the client's known-hosts file.
+
+## ServerPasswordFile
+
+The path on the client to a UTF-8 file containing the SSH password for a remote Mac.
+This property takes precedence over `ServerPassword`.
+
+Use this property to keep the password out of MSBuild properties, logs, and
+binlogs. Restrict access to the file and delete it when it is no longer needed.
+Don't also pass the password in `ServerPassword` or an environment variable
+when running MSBuild, because those values can be logged.
+Only the file's owner may have access to it (for example `chmod 600 <file>`
+on macOS and Linux); otherwise the build fails. See
+[ConfigureMac](build-targets.md#configuremac) for the rules on Windows.
+
+## ServerSshPort
+
+The SSH port used to connect to the Mac. The default is `22`.
+
+## SigningOutputDirectory
+
+The directory where [`ConfigureSigning`](build-targets.md#configuresigning) saves the signing identity
+and the provisioning profile when they're saved to files. For a remote Mac,
+the directory is on the Mac.
+
+## SSHPassPhraseFile
+
+The path on the client to a protected UTF-8 file containing the passphrase for an
+encrypted SSH key. This property takes precedence over `SSHPassPhrase`.
+Restrict access to the file and delete it when it is no longer needed.
+Only the file's owner may have access to it (for example `chmod 600 <file>`
+on macOS and Linux); otherwise the build fails. See
+[ConfigureMac](build-targets.md#configuremac) for the rules on Windows.
+
 ## StripFrameworkHeaders
 
 A boolean property that specifies whether the `Headers`, `PrivateHeaders`, and
@@ -1936,6 +2120,10 @@ It's also possible to use a platform-specific property:
 * [tvOSMinimumVersion](#tvosminimumversion)
 * [macOSMinimumVersion](#macosminimumversion)
 * [MacCatalystMinimumVersion](#maccatalystminimumversion)
+
+## TeamId
+
+The ID of the Apple developer team used by [`ConfigureSigning`](build-targets.md#configuresigning).
 
 ## TextureAtlasPath
 

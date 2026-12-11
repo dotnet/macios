@@ -53,8 +53,39 @@ namespace Xamarin.Tests {
 			DotNet.AssertBuild (projectPath, properties);
 			var strippedDependencies = GetNativeDependencies (appPath);
 
-			var removedDependencies = dependencies.Except (strippedDependencies).ToList ();
-			Assert.That (removedDependencies, Is.Empty, "Adding -dead_strip_dylibs must not remove any native dependencies from SizeTestApp.");
+			// Compare install names only, so that architectures and paths inside the app bundle don't matter.
+			var removedDependencies = dependencies.Except (strippedDependencies).Select (v => v.Substring (v.LastIndexOf (' ') + 1)).Distinct ().Order (StringComparer.Ordinal).ToList ();
+			var knownRemovedDependencies = GetKnownDeadStrippedDependencies (platform);
+			Assert.Multiple (() => {
+				Assert.That (removedDependencies.Except (knownRemovedDependencies), Is.Empty, "Adding -dead_strip_dylibs must not remove any native dependencies from SizeTestApp.");
+				Assert.That (knownRemovedDependencies.Except (removedDependencies), Is.Empty, "These dependencies are no longer removed by -dead_strip_dylibs. Remove them from the known failures in GetKnownDeadStrippedDependencies.");
+			});
+		}
+
+		// Native dependencies that -dead_strip_dylibs currently removes from SizeTestApp, because nothing uses them.
+		static string [] GetKnownDeadStrippedDependencies (ApplePlatform platform)
+		{
+			var isDesktop = platform == ApplePlatform.MacCatalyst || platform == ApplePlatform.MacOSX;
+			string Framework (string name) => isDesktop ? $"/System/Library/Frameworks/{name}.framework/Versions/A/{name}" : $"/System/Library/Frameworks/{name}.framework/{name}";
+
+			var rv = new List<string> {
+				// ILCompiler (Microsoft.NETCore.Native.Unix.targets) adds these frameworks unconditionally.
+				Framework ("CryptoKit"),
+				Framework ("Network"),
+				Framework ("Security"),
+				// ILCompiler adds these libraries unconditionally on Apple platforms.
+				"/usr/lib/swift/libswiftCore.dylib",
+				"/usr/lib/swift/libswiftFoundation.dylib",
+				// ILCompiler adds -lz when using the system zlib.
+				"/usr/lib/libz.1.dylib",
+				// The static registrar declares the CIImageProvider protocol, which pulls in CoreImage.
+				Framework ("CoreImage"),
+			};
+			// ILCompiler adds GSS on all platforms except tvOS, and ComputeNativeBuildFlagsStep adds it for iOS and Mac Catalyst.
+			if (platform != ApplePlatform.TVOS)
+				rv.Add (Framework ("GSS"));
+			rv.Sort (StringComparer.Ordinal);
+			return rv.ToArray ();
 		}
 
 		[TestCase ("iOS-NativeAOT-DllImportSearchPaths", "NATIVEAOT_DLLIMPORT_SEARCH_PATHS", false)]

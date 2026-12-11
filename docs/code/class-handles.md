@@ -71,6 +71,11 @@ So we do the following:
    from either path, generates the corresponding native Objective-C code, and
    adds it to the list of files to compile and link into the final executable.
 
+If native linking fails with an undefined Objective-C class referenced from
+`inlined-class-gethandle.o`, `LinkNativeCode` reports an additional error naming
+the class and linking to the `InlineClassGetHandle` configuration documentation.
+Other undefined symbols retain their existing diagnostics.
+
 Note that the generated native code contains a direct reference to each surviving
 Objective-C class, so the native registrar must register any such class, even when
 ILC trimmed away all the trampolines for the corresponding managed type (otherwise

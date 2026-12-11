@@ -322,14 +322,13 @@ namespace GameKit {
 
 	// NSInteger -> GKMatch.h
 	/// <summary>An enumeration whose values specify the connection state of a <see cref="GameKit.GKPlayer" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum GKPlayerConnectionState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The connection state is unknown.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The player is connected to the match.</summary>
 		Connected,
-		/// <summary>To be added.</summary>
+		/// <summary>The player disconnected from the match.</summary>
 		Disconnected,
 	}
 

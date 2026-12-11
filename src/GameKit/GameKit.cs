@@ -491,14 +491,13 @@ namespace GameKit {
 
 	// NSUInteger -> GKMatchmaker.h
 	/// <summary>An enumeration whose values specify the form of a match.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum GKMatchType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>A real-time match where the players connect directly to each other.</summary>
 		PeerToPeer,
-		/// <summary>To be added.</summary>
+		/// <summary>A real-time match where the players connect to the game's own server.</summary>
 		Hosted,
-		/// <summary>To be added.</summary>
+		/// <summary>A turn-based match.</summary>
 		TurnBased,
 	}
 

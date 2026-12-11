@@ -41,12 +41,9 @@ using CGGlyph = System.UInt16;
 namespace CoreText {
 
 	/// <summary>Options used when creating new instances of the <see cref="CoreText.CTFont" /> class.</summary>
-	///     <remarks>
-	///     </remarks>
 	[Flags]
 	[Native]
 	// defined as CFOptionFlags (unsigned long [long] = nuint) - /System/Library/Frameworks/CoreText.framework/Headers/CTFont.h
-	/// <summary>Options used when creating new instances of the <see cref="CoreText.CTFont" /> class.</summary>
 	public enum CTFontOptions : ulong {
 		/// <summary>Use the default options.</summary>
 		Default = 0,

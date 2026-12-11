@@ -105,13 +105,13 @@ namespace CoreMedia {
 	/// <summary>An enumeration whose values specify the type of a time code.</summary>
 	[MacCatalyst (13, 1)]
 	public enum CMTimeCodeFormatType : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>A 32-bit time code sample.</summary>
 		TimeCode32 = 0x746D6364, // 'tmcd',
-		/// <summary>To be added.</summary>
+		/// <summary>A 64-bit time code sample.</summary>
 		TimeCode64 = 0x74633634, // 'tc64',
-		/// <summary>To be added.</summary>
+		/// <summary>A 32-bit counter-mode sample.</summary>
 		Counter32 = 0x636E3332, // 'cn32',
-		/// <summary>To be added.</summary>
+		/// <summary>A 64-bit counter-mode sample.</summary>
 		Counter64 = 0x636E3634, // 'cn64'
 
 		// any new entries here might need new entries in the CMMediaSubType enum as well

@@ -94,7 +94,7 @@
 		</ItemGroup>
 
 		<PropertyGroup>
-			<_R2RInputHashFile>$(IntermediateOutputPath)r2r-input.hash</_R2RInputHashFile>
+			<_R2RInputHashFile>$(IntermediateOutputPath)r2r-compiled-input.hash</_R2RInputHashFile>
 			<_R2RInputHashesCacheFile>$(IntermediateOutputPath)r2r-input-hashes.json</_R2RInputHashesCacheFile>
 		</PropertyGroup>
 		<ReadLinesFromFile File="$(_R2RInputHashFile)" Condition="Exists('$(_R2RInputHashFile)')">
@@ -116,7 +116,7 @@
 			<_R2RInputHashChanged Condition="'$(_R2RInputHashChanged)' == ''">false</_R2RInputHashChanged>
 		</PropertyGroup>
 
-		<!-- A missing compiler input forces recompilation, including when an earlier build was interrupted. -->
+		<!-- Delete the saved hash so that _CreateR2RImages runs. _SaveR2RInputHash saves it again after a successful compilation, so a cancelled or failed build leaves no hash and the next build recompiles. -->
 		<Delete Files="$(_R2RInputHashFile)" Condition="'$(_R2RInputHashChanged)' == 'true'" />
 
 		<ItemGroup>
@@ -128,7 +128,7 @@
 
 	<Target Name="_SaveR2RInputHash"
 			AfterTargets="_CreateR2RImages"
-			Condition="'$(_R2RInputHashChanged)' == 'true' And '@(_ReadyToRunCompilationFailures)' == ''">
+			Condition="'$(_R2RInputHashChanged)' == 'true' And '@(_ReadyToRunCompilationFailures->Count())' == '0'">
 		<WriteLinesToFile Lines="$(_R2RInputHash)" File="$(_R2RInputHashFile)" Overwrite="true" WriteOnlyWhenDifferent="true" />
 	</Target>
 

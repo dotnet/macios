@@ -69,7 +69,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			if (expectedRootCount != 3)
 				return;
 
-			var hashPath = Path.Combine (tmp, "r2r-input.hash");
+			var hashPath = Path.Combine (tmp, "r2r-compiled-input.hash");
 			Assert.That (hashPath, Does.Not.Exist, "Selection does not save the hash");
 			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Initial compilation");
 			var fullHash = File.ReadAllText (hashPath);

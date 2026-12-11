@@ -141,12 +141,11 @@ namespace GameKit {
 
 	// NSInteger -> GKLeaderboard.h
 	/// <summary>An enumeration whose values specify whether a <see cref="GameKit.GKLeaderboard" /> should display global results or only for friends.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum GKLeaderboardPlayerScope : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Scores from all players.</summary>
 		Global,
-		/// <summary>To be added.</summary>
+		/// <summary>Only scores from the local player's friends.</summary>
 		FriendsOnly,
 	}
 

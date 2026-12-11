@@ -282,25 +282,25 @@ namespace CoreMedia {
 	/// <summary>An enumeration whose values specify errors relating to <see cref="CoreMedia.CMBlockBuffer" />s.</summary>
 	[MacCatalyst (13, 1)]
 	public enum CMBlockBufferError : int {
-		/// <summary>To be added.</summary>
+		/// <summary>No error.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The allocator used to create the <see cref="CMBlockBuffer" /> structure failed.</summary>
 		StructureAllocationFailed = -12700,
-		/// <summary>To be added.</summary>
+		/// <summary>The allocator used to allocate a memory block failed.</summary>
 		BlockAllocationFailed = -12701,
-		/// <summary>To be added.</summary>
+		/// <summary>The custom block source doesn't have an allocation routine.</summary>
 		BadCustomBlockSource = -12702,
-		/// <summary>To be added.</summary>
+		/// <summary>The offset is out of range for the <see cref="CMBlockBuffer" />.</summary>
 		BadOffsetParameter = -12703,
-		/// <summary>To be added.</summary>
+		/// <summary>The length is out of range for the <see cref="CMBlockBuffer" />, or is zero when zero isn't allowed.</summary>
 		BadLengthParameter = -12704,
-		/// <summary>To be added.</summary>
+		/// <summary>A pointer parameter is null or otherwise invalid.</summary>
 		BadPointerParameter = -12705,
-		/// <summary>To be added.</summary>
+		/// <summary>The <see cref="CMBlockBuffer" /> is empty, but a non-empty one was expected.</summary>
 		EmptyBlockBuffer = -12706,
-		/// <summary>To be added.</summary>
+		/// <summary>An unallocated memory block was encountered.</summary>
 		UnallocatedBlock = -12707,
-		/// <summary>To be added.</summary>
+		/// <summary>There isn't enough space to complete the operation.</summary>
 		InsufficientSpace = -12708,
 	}
 

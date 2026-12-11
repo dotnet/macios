@@ -295,17 +295,16 @@ namespace CoreText {
 
 	// anonymous and typeless native enum - /System/Library/Frameworks/CoreText.framework/Headers/SFNTLayoutTypes.h
 	/// <summary>An enumeration whose values specify various types of font features.</summary>
-	///     <remarks>To be added.</remarks>
-	///     <altmember cref="CoreText.CTFontFeatures.FeatureGroup" />
-	///     <altmember cref="CoreText.CTFontFeatureSettings.FeatureGroup" />
+	/// <seealso cref="CoreText.CTFontFeatures.FeatureGroup" />
+	/// <seealso cref="CoreText.CTFontFeatureSettings.FeatureGroup" />
 	public enum FontFeatureGroup {
-		/// <summary>To be added.</summary>
+		/// <summary>Turns all typographic features on or off.</summary>
 		AllTypographicFeatures = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Ligature features, which combine multiple characters into a single glyph.</summary>
 		Ligatures = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Cursive connection features, which control how glyphs connect in cursive scripts.</summary>
 		CursiveConnection = 2,
-		/// <summary>Developers should not use this deprecated field. </summary>
+		/// <summary>Letter case features. Use <see cref="LowerCase" /> or <see cref="UpperCase" /> instead.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]
@@ -315,73 +314,73 @@ namespace CoreText {
 		[ObsoletedOSPlatform ("tvos")]
 		[ObsoletedOSPlatform ("maccatalyst")]
 		LetterCase = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Vertical substitution features, which substitute glyphs for vertical text.</summary>
 		VerticalSubstitution = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Linguistic rearrangement features, which reorder glyphs for scripts that require it.</summary>
 		LinguisticRearrangement = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Number spacing features, such as monospaced or proportional numbers.</summary>
 		NumberSpacing = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Smart swash features, which substitute decorative swash glyphs in certain positions.</summary>
 		SmartSwash = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Diacritics features, which control how diacritical marks are displayed.</summary>
 		Diacritics = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>Vertical position features, such as superscripts and subscripts.</summary>
 		VerticalPosition = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>Fraction features, which control how fractions are formed.</summary>
 		Fractions = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>Overlapping characters features, which prevent glyphs from overlapping.</summary>
 		OverlappingCharacters = 13,
-		/// <summary>To be added.</summary>
+		/// <summary>Typographic extras features, such as smart quotes and dashes.</summary>
 		TypographicExtras = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>Mathematical extras features, such as mathematical symbols and greek letters.</summary>
 		MathematicalExtras = 15,
-		/// <summary>To be added.</summary>
+		/// <summary>Ornament set features, which select sets of decorative glyphs.</summary>
 		OrnamentSets = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>Character alternatives features, which select alternative glyphs for characters.</summary>
 		CharacterAlternatives = 17,
-		/// <summary>To be added.</summary>
+		/// <summary>Design complexity features, which select glyphs with a different level of design complexity.</summary>
 		DesignComplexity = 18,
-		/// <summary>To be added.</summary>
+		/// <summary>Style option features, such as display, engraved or titling styles.</summary>
 		StyleOptions = 19,
-		/// <summary>To be added.</summary>
+		/// <summary>Character shape features, such as traditional or simplified forms for Chinese characters.</summary>
 		CharacterShape = 20,
-		/// <summary>To be added.</summary>
+		/// <summary>Number case features, such as old-style or lining numbers.</summary>
 		NumberCase = 21,
-		/// <summary>To be added.</summary>
+		/// <summary>Text spacing features, such as proportional, monospaced, half-width or third-width text.</summary>
 		TextSpacing = 22,
-		/// <summary>To be added.</summary>
+		/// <summary>Transliteration features, which convert glyphs between writing systems, such as from hiragana to katakana.</summary>
 		Transliteration = 23,
-		/// <summary>To be added.</summary>
+		/// <summary>Annotation features, such as circled or boxed glyphs.</summary>
 		Annotation = 24,
-		/// <summary>To be added.</summary>
+		/// <summary>Kana spacing features, which control the width of kana glyphs.</summary>
 		KanaSpacing = 25,
-		/// <summary>To be added.</summary>
+		/// <summary>Ideographic spacing features, which control the width of ideographic glyphs.</summary>
 		IdeographicSpacing = 26,
-		/// <summary>To be added.</summary>
+		/// <summary>Unicode decomposition features, which control how decomposed Unicode characters are displayed.</summary>
 		UnicodeDecomposition = 27,
-		/// <summary>To be added.</summary>
+		/// <summary>Ruby kana features, which select glyphs designed for ruby annotations.</summary>
 		RubyKana = 28,
-		/// <summary>To be added.</summary>
+		/// <summary>CJK symbol alternatives features, which select alternative glyphs for CJK symbols.</summary>
 		CJKSymbolAlternatives = 29,
-		/// <summary>To be added.</summary>
+		/// <summary>Ideographic alternatives features, which select alternative glyphs for ideographs.</summary>
 		IdeographicAlternatives = 30,
-		/// <summary>To be added.</summary>
+		/// <summary>CJK vertical Roman placement features, which control how Roman glyphs are placed in vertical CJK text.</summary>
 		CJKVerticalRomanPlacement = 31,
-		/// <summary>To be added.</summary>
+		/// <summary>Italic CJK Roman features, which select italic glyphs for Roman text in CJK fonts.</summary>
 		ItalicCJKRoman = 32,
-		/// <summary>To be added.</summary>
+		/// <summary>Case-sensitive layout features, which adjust glyphs and spacing for uppercase text.</summary>
 		CaseSensitiveLayout = 33,
-		/// <summary>To be added.</summary>
+		/// <summary>Alternate kana features, which select alternative glyphs for kana.</summary>
 		AlternateKana = 34,
-		/// <summary>To be added.</summary>
+		/// <summary>Stylistic alternatives features, which select stylistic sets of alternative glyphs.</summary>
 		StylisticAlternatives = 35,
-		/// <summary>To be added.</summary>
+		/// <summary>Contextual alternates features, which select alternative glyphs based on the surrounding characters.</summary>
 		ContextualAlternates = 36,
-		/// <summary>To be added.</summary>
+		/// <summary>Lowercase features, such as small capitals for lowercase letters.</summary>
 		LowerCase = 37,
-		/// <summary>To be added.</summary>
+		/// <summary>Uppercase features, such as small capitals for uppercase letters.</summary>
 		UpperCase = 38,
-		/// <summary>To be added.</summary>
+		/// <summary>CJK Roman spacing features, which control the width of Roman glyphs in CJK fonts.</summary>
 		CJKRomanSpacing = 103,
 	}
 

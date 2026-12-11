@@ -16,7 +16,7 @@ using CoreFoundation;
 namespace GameKit {
 
 	// NSUInteger -> GKPeerPickerController.h
-	/// <summary>An enumeration whose values specify acceptable ping for peer-to-peer connections.</summary>
+	/// <summary>An enumeration whose values specify the types of peer-to-peer connections the peer picker can offer.</summary>
 	[NoMac]
 	[NoTV]
 	[Deprecated (PlatformName.iOS, 7, 0)]
@@ -24,9 +24,9 @@ namespace GameKit {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 	[Native]
 	public enum GKPeerPickerConnectionType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>An online (internet) connection.</summary>
 		Online = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A nearby (Bluetooth) connection.</summary>
 		Nearby = 1 << 1,
 	}
 

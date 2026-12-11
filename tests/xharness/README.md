@@ -14,7 +14,7 @@ The test's report includes:
 - `managed-stacks-<pid>.txt`: `dotnet-stack report` output when the tool is on
   `PATH`. This requires a CoreCLR app with diagnostics enabled. Host apps
   (macOS and Mac Catalyst) use host diagnostic sockets. Simulator containers
-  may use separate sockets that the host tool cannot find. NativeAOT cannot
+  may use separate sockets that the host tool cannot find. Mono and NativeAOT cannot
   use this tool.
 - `simulator-lifecycle.log`: SpringBoard messages from that simulator, and
   RunningBoard messages that mention the app's bundle identifier, for the

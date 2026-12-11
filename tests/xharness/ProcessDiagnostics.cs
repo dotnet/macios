@@ -84,7 +84,7 @@ namespace Xharness {
 						using var stackLog = logs.Create ($"managed-stacks-{pid}.txt", "Managed stacks of hung test app");
 						await RunToolAsync (processManager, stackLog, stackTool, "report", "--process-id", pid.ToString ());
 					} else {
-						diagnosticLog.WriteLine ("dotnet-stack is not on PATH, so managed stacks were not collected. CoreCLR apps need that tool and diagnostics enabled. NativeAOT cannot use it.");
+						diagnosticLog.WriteLine ("dotnet-stack is not on PATH, so managed stacks were not collected. CoreCLR apps need that tool and diagnostics enabled. Mono and NativeAOT cannot use it.");
 					}
 				} catch (IOException ex) {
 					log.WriteLine ($"Could not write hang diagnostics for PID {pid}: {ex.Message}");

@@ -425,15 +425,15 @@ namespace CoreMedia {
 	/// <summary>An enumeration whose values specify errors returned by <see cref="CoreMedia.CMClockOrTimebase.GetRelativeRateAndAnchorTime(CoreMedia.CMClockOrTimebase,CoreMedia.CMClockOrTimebase,out System.Double,out CoreMedia.CMTime,out CoreMedia.CMTime)" />.</summary>
 	[MacCatalyst (13, 1)]
 	public enum CMSyncError : int {
-		/// <summary>To be added.</summary>
+		/// <summary>No error.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A required parameter is missing.</summary>
 		MissingRequiredParameter = -12752,
-		/// <summary>To be added.</summary>
+		/// <summary>A parameter is invalid.</summary>
 		InvalidParameter = -12753,
-		/// <summary>To be added.</summary>
+		/// <summary>A memory allocation failed.</summary>
 		AllocationFailed = -12754,
-		/// <summary>To be added.</summary>
+		/// <summary>The rate must not be zero.</summary>
 		RateMustBeNonZero = -12755,
 	}
 

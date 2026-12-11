@@ -5,6 +5,7 @@ parameters:
 steps:
 - bash: security list-keychains
   displayName: 'Show keychains'
+  condition: always()
 
 - bash: $(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/bash/uninstall-certificates.sh
   displayName: 'Uninstall certificates: Delete builder.keychain'

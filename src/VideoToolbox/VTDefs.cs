@@ -64,7 +64,7 @@ namespace VideoToolbox {
 		/// <summary>To be added.</summary>
 		ColorCorrectionPixelTransferFailed = -12212,
 		/// <summary>To be added.</summary>
-		MultiPassStorageIdentifierMismatch = -12913,
+		MultiPassStorageIdentifierMismatch = -12213,
 		/// <summary>To be added.</summary>
 		MultiPassStorageInvalid = -12214,
 		/// <summary>To be added.</summary>

@@ -747,7 +747,8 @@ for `Release` builds), unless `$(EnableDiagnostics)` is enabled.
 Controls which assemblies are compiled with ReadyToRun when using CoreCLR.
 
 * `true`: Enables filtering. Currently, only `System.Private.CoreLib.dll`
-  is a ReadyToRun composite root. This current default keeps builds faster and
+  is a ReadyToRun composite root. User assemblies are excluded from ReadyToRun
+  so they stay debuggable. This current default keeps builds faster and
   apps smaller, but more code may run interpreted. To compile all framework
   and NuGet package assemblies while keeping user assemblies debuggable, leave
   filtering enabled and set

@@ -116,13 +116,20 @@
 			<_R2RInputHashChanged Condition="'$(_R2RInputHashChanged)' == ''">false</_R2RInputHashChanged>
 		</PropertyGroup>
 
-		<WriteLinesToFile Lines="$(_R2RInputHash)" File="$(_R2RInputHashFile)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+		<!-- A missing compiler input forces recompilation, including when an earlier build was interrupted. -->
+		<Delete Files="$(_R2RInputHashFile)" Condition="'$(_R2RInputHashChanged)' == 'true'" />
 
 		<ItemGroup>
 			<_ReadyToRunCompilerInputs Include="$(_R2RInputHashFile)" Condition="'$(_R2RInputHashChanged)' == 'true'" />
 			<FileWrites Include="$(_R2RInputHashFile)" />
 			<FileWrites Include="$(_R2RInputHashesCacheFile)" />
 		</ItemGroup>
+	</Target>
+
+	<Target Name="_SaveR2RInputHash"
+			AfterTargets="_CreateR2RImages"
+			Condition="'$(_R2RInputHashChanged)' == 'true' And '@(_ReadyToRunCompilationFailures)' == ''">
+		<WriteLinesToFile Lines="$(_R2RInputHash)" File="$(_R2RInputHashFile)" Overwrite="true" WriteOnlyWhenDifferent="true" />
 	</Target>
 
 	<Target Name="_AddExcludedAssembliesAsR2RCompositeReferences"

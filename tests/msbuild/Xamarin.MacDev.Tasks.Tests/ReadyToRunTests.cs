@@ -33,7 +33,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			properties.AddProperty ("MauiReadyToRunNonUserAssemblies", readyToRunNonUserAssemblies);
 			properties.AddProperty ("FilterReadyToRunAssemblies", filterAssemblies);
 			root.AddUsingTask ("Xamarin.MacDev.Tasks.GetCachedFileHash", typeof (GetCachedFileHash).Assembly.Location, "");
-			foreach (var task in new [] { "Hash", "ReadLinesFromFile", "WriteLinesToFile" })
+			foreach (var task in new [] { "Hash", "ReadLinesFromFile", "WriteLinesToFile", "Delete", "Touch" })
 				root.AddUsingTask (task, "", "Microsoft.Build.Tasks.Core");
 			foreach (var name in new [] { "System.Private.CoreLib", "System.Collections", "Package", "App" }) {
 				var path = Path.Combine (tmp, name + ".dll");
@@ -43,6 +43,13 @@ namespace Xamarin.MacDev.Tasks.Tests {
 					item.AddMetadata ("NuGetPackageId", name);
 			}
 			root.AddImport (Path.Combine (Configuration.RootPath, "dotnet", "targets", "Microsoft.Sdk.R2R.targets"));
+			var compileTarget = root.AddTarget ("_CreateR2RImages");
+			compileTarget.Inputs = "@(_ReadyToRunCompilerInputs)";
+			compileTarget.Outputs = "$(IntermediateOutputPath)compiled.r2r";
+			var touch = compileTarget.AddTask ("Touch");
+			touch.SetParameter ("Files", "$(IntermediateOutputPath)compiled.r2r");
+			touch.SetParameter ("AlwaysCreate", "true");
+			compileTarget.AddItemGroup ().AddItem ("_ReadyToRunCompilationFailures", "failed").Condition = "'$(FailCompilation)' == 'true'";
 			var project = new Project (root, null, null, Engine.ProjectCollection);
 			var instance = project.CreateProjectInstance ();
 			var logger = new Microsoft.Build.Logging.ConsoleLogger { Verbosity = LoggerVerbosity.Minimal };
@@ -63,19 +70,38 @@ namespace Xamarin.MacDev.Tasks.Tests {
 				return;
 
 			var hashPath = Path.Combine (tmp, "r2r-input.hash");
+			Assert.That (hashPath, Does.Not.Exist, "Selection does not save the hash");
+			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Initial compilation");
 			var fullHash = File.ReadAllText (hashPath);
 			project.SetProperty ("MauiReadyToRunNonUserAssemblies", "false");
 			instance = project.CreateProjectInstance ();
 			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "Changed composite roots");
-			Assert.That (File.ReadAllText (hashPath), Is.Not.EqualTo (fullHash), "Composite roots invalidate the input hash");
+			Assert.That (hashPath, Does.Not.Exist, "Composite roots invalidate the saved hash");
 			Assert.That (instance.GetPropertyValue ("_R2RInputHashChanged"), Is.EqualTo ("true"), "ReadyToRun recompilation required");
 			Assert.That (instance.GetItems ("_ReadyToRunCompilerInputs").Select (v => v.EvaluatedInclude), Does.Contain (hashPath), "Changed hash is a compiler input");
 
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "Retry after interrupted build");
+			Assert.That (instance.GetPropertyValue ("_R2RInputHashChanged"), Is.EqualTo ("true"), "Interrupted build still requires recompilation");
+			var outputPath = Path.Combine (tmp, "compiled.r2r");
+			File.SetLastWriteTimeUtc (outputPath, System.DateTime.UtcNow.AddMinutes (-1));
+			var previousOutputTime = File.GetLastWriteTimeUtc (outputPath);
+			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Retried compilation");
+			Assert.That (File.GetLastWriteTimeUtc (outputPath), Is.GreaterThan (previousOutputTime), "Missing hash forces compilation of existing outputs");
+			Assert.That (File.ReadAllText (hashPath), Is.Not.EqualTo (fullHash), "Successful compilation saves the changed hash");
+
 			project.SetProperty ("MauiReadyToRunNonUserAssemblies", "true");
+			project.SetProperty ("FailCompilation", "true");
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Reported compilation failure");
+			Assert.That (hashPath, Does.Not.Exist, "Failed compilation does not save the hash");
+
+			project.SetProperty ("FailCompilation", "false");
 			instance = project.CreateProjectInstance ();
 			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "Restored composite roots");
-			Assert.That (File.ReadAllText (hashPath), Is.EqualTo (fullHash), "Restored non-user composite roots");
 			Assert.That (instance.GetPropertyValue ("_R2RInputHashChanged"), Is.EqualTo ("true"), "Enabling the option requires recompilation");
+			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Restored compilation");
+			Assert.That (File.ReadAllText (hashPath), Is.EqualTo (fullHash), "Restored non-user composite roots");
 
 			File.WriteAllText (Path.Combine (tmp, "App.dll"), "Changed user code");
 			instance = project.CreateProjectInstance ();

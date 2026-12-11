@@ -63,64 +63,63 @@ namespace CoreText {
 	}
 
 	// defined as uint32_t - /System/Library/Frameworks/CoreText.framework/Headers/CTFont.h
-	/// <summary>An enumeration whose values specify the intended use of a font. Used with <see cref="CTFont.CTFont(CTFontUIFontType, nfloat, System.String)" /></summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>An enumeration whose values specify the intended use of a font. Used with <see cref="CTFont.CTFont(CTFontUIFontType, nfloat, System.String)" />.</summary>
 	public enum CTFontUIFontType : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>No user interface font type.</summary>
 		None = unchecked((uint) (-1)),
-		/// <summary>To be added.</summary>
+		/// <summary>The default font for user documents.</summary>
 		User = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The default fixed-pitch font for user documents.</summary>
 		UserFixedPitch = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The system font.</summary>
 		System = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The emphasized (bold) system font.</summary>
 		EmphasizedSystem = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The small system font.</summary>
 		SmallSystem = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The small emphasized (bold) system font.</summary>
 		SmallEmphasizedSystem = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The mini system font.</summary>
 		MiniSystem = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The mini emphasized (bold) system font.</summary>
 		MiniEmphasizedSystem = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for views, such as lists and tables.</summary>
 		Views = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The default font for applications.</summary>
 		Application = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for labels.</summary>
 		Label = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for menu titles.</summary>
 		MenuTitle = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for menu items.</summary>
 		MenuItem = 12,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for menu item marks, such as check marks.</summary>
 		MenuItemMark = 13,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for menu item command key equivalents.</summary>
 		MenuItemCmdKey = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for window titles.</summary>
 		WindowTitle = 15,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for push buttons.</summary>
 		PushButton = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for utility window titles.</summary>
 		UtilityWindowTitle = 17,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for alert headers.</summary>
 		AlertHeader = 18,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for system details.</summary>
 		SystemDetail = 19,
-		/// <summary>To be added.</summary>
+		/// <summary>The emphasized (bold) font for system details.</summary>
 		EmphasizedSystemDetail = 20,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for toolbars.</summary>
 		Toolbar = 21,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for small toolbars.</summary>
 		SmallToolbar = 22,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for messages.</summary>
 		Message = 23,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for palettes.</summary>
 		Palette = 24,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for tooltips.</summary>
 		ToolTip = 25,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for the content of controls.</summary>
 		ControlContent = 26,
 	}
 

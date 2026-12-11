@@ -22,6 +22,9 @@ namespace MonoTouchFixtures.CoreServices {
 		[DllImport ("/usr/lib/libSystem.dylib")]
 		static extern IntPtr realpath (string file_name, IntPtr resolved_name);
 
+		[DllImport ("/usr/lib/libSystem.dylib", SetLastError = true)]
+		static extern int chflags (string path, uint flags);
+
 		static string CreateTemporaryDirectory ()
 		{
 			var tmpDir = Path.Combine (NSFileManager.TemporaryDirectory, Path.GetRandomFileName ());
@@ -76,6 +79,41 @@ namespace MonoTouchFixtures.CoreServices {
 		[Test]
 		public void TestExtendedFileEvents ()
 			=> RunTest (FileEvents | UseExtendedData);
+
+		[Test]
+		public void TestDocumentId ()
+		{
+			var directory = CreateTemporaryDirectory ();
+			var path = Path.Combine (directory, "document");
+			try {
+				File.WriteAllText (path, "original");
+				const uint UF_TRACKED = 0x00000040;
+				if (chflags (path, UF_TRACKED) != 0)
+					Assert.Ignore ($"Could not mark the file as tracked (errno {Marshal.GetLastPInvokeError ()}).");
+
+				using var queue = new DispatchQueue (nameof (TestDocumentId));
+				using var stream = new FSEventStream ([directory], TimeSpan.Zero, FileEvents | UseExtendedData | WithDocId);
+				var documentId = new TaskCompletionSource<ulong> (TaskCreationOptions.RunContinuationsAsynchronously);
+				stream.Events += (_, args) => {
+					foreach (var evnt in args.Events) {
+						if (evnt.Path == path && evnt.Flags.HasFlag (ItemModified))
+							documentId.TrySetResult (evnt.DocId);
+					}
+				};
+				stream.SetDispatchQueue (queue);
+				try {
+					Assert.That (stream.Start (), Is.True);
+					File.AppendAllText (path, "changed");
+					Assert.That (documentId.Task.Wait (TimeSpan.FromSeconds (10)), Is.True, "No modification event received.");
+					Assert.That (documentId.Task.Result, Is.GreaterThan (0));
+				} finally {
+					stream.Invalidate ();
+				}
+			} finally {
+				File.Delete (path);
+				Directory.Delete (directory);
+			}
+		}
 
 		static void RunTest (FSEventStreamCreateFlags createFlags)
 		{

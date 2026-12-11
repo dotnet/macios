@@ -37,6 +37,7 @@ namespace CoreServices {
 		UseExtendedData = 0x00000040,
 		[SupportedOSPlatform ("macos")]
 		FullHistory = 0x00000080,
+		/// <summary>Requests document IDs in <see cref="FSEvent.DocId"/>. Combine this flag with <see cref="UseExtendedData"/> and <see cref="FileEvents"/>.</summary>
 		WithDocId = 0x00000100,
 		[SupportedOSPlatform ("macos26.0")]
 		DeviceState = 0x00000200,
@@ -114,6 +115,11 @@ namespace CoreServices {
 		///         <remarks>To be added.</remarks>
 		public FSEventStreamEventFlags Flags { get; internal set; }
 		public ulong FileId { get; internal set; }
+
+		/// <summary>Gets the document ID of the file or directory associated with the event.</summary>
+		/// <value>The document ID, or zero if the system did not supply one.</value>
+		/// <remarks>Request document IDs with <see cref="FSEventStreamCreateFlags.WithDocId"/>.</remarks>
+		public ulong DocId { get; internal set; }
 
 		/// <summary>To be added.</summary>
 		///         <returns>To be added.</returns>
@@ -443,7 +449,8 @@ namespace CoreServices {
 
 			for (int i = 0; i < events.Length; i++) {
 				string? path = null;
-				long fileId = 0;
+				ulong fileId = 0;
+				ulong docId = 0;
 
 				var eventDataHandle = CFArray.CFArrayGetValueAtIndex (eventPaths, i);
 				var eventDataType = CFType.GetTypeID (eventDataHandle);
@@ -455,26 +462,30 @@ namespace CoreServices {
 						eventDataHandle,
 						kFSEventStreamEventExtendedDataPathKey));
 
-					var fileIdHandle = CFDictionary.GetValue (
-						eventDataHandle,
-						kFSEventStreamEventExtendedFileIDKey);
-					if (fileIdHandle != IntPtr.Zero) {
-						unsafe {
-							CFDictionary.CFNumberGetValue (fileIdHandle, 4 /*kCFNumberSInt64Type*/, &fileId);
-						}
-					}
+					fileId = GetExtendedId (eventDataHandle, kFSEventStreamEventExtendedFileIDKey);
+					docId = GetExtendedId (eventDataHandle, kFSEventStreamEventExtendedDocIDKey);
 				}
 
 				events [i] = new FSEvent {
 					Id = (ulong) Marshal.ReadInt64 (eventIds, i * 8),
 					Path = path,
 					Flags = (FSEventStreamEventFlags) (uint) Marshal.ReadInt32 (eventFlags, i * 4),
-					FileId = (ulong) fileId,
+					FileId = fileId,
+					DocId = docId,
 				};
 			}
 
 			var instance = GCHandle.FromIntPtr (userData).Target as FSEventStream;
 			instance?.OnEvents (events);
+		}
+
+		static unsafe ulong GetExtendedId (IntPtr eventDataHandle, NSString key)
+		{
+			var number = CFDictionary.GetValue (eventDataHandle, key);
+			long id = 0;
+			if (number != IntPtr.Zero)
+				CFDictionary.CFNumberGetValue (number, 4 /* kCFNumberSInt64Type */, &id);
+			return (ulong) id;
 		}
 
 		/// <summary>Raised when the file system events stream reports one or more changes to the watched paths.</summary>

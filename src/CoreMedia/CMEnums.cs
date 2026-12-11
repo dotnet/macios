@@ -44,11 +44,11 @@ namespace CoreMedia {
 	/// <summary>An enumeration whose values specify a closed-captioning standard.</summary>
 	[MacCatalyst (13, 1)]
 	public enum CMClosedCaptionFormatType : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>CEA-608 compliant closed-caption samples.</summary>
 		CEA608 = 0x63363038, // 'c608',
-		/// <summary>To be added.</summary>
+		/// <summary>CEA-708 compliant closed-caption samples.</summary>
 		CEA708 = 0x63373038, // 'c708',
-		/// <summary>To be added.</summary>
+		/// <summary>ATSC A/53 Part 4 compliant closed-caption samples.</summary>
 		ATSC = 0x61746363, // 'atcc'
 
 		// any new entries here might need new entries in the CMMediaSubType enum as well

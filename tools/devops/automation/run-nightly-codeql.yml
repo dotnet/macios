@@ -162,6 +162,8 @@ stages:
   - job: address_sanitizer
     displayName: Address Sanitizer
     timeoutInMinutes: 480
+    # Leave time to publish the reports and file the issue if the job times out.
+    cancelTimeoutInMinutes: 15
     pool:
       name: $(PRBuildPool)
       demands:

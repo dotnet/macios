@@ -11,8 +11,6 @@ Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /System/iOSSupport/System/Library/
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /System/iOSSupport/System/Library/Frameworks/WidgetKit.framework/Versions/A/WidgetKit
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/libSystem.B.dylib
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/libc++.1.dylib
-Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/libcompression.dylib
-Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/libiconv.2.dylib
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/libicucore.A.dylib
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/libobjc.A.dylib
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/libz.1.dylib

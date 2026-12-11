@@ -4034,10 +4034,8 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/WidgetKit.framework/WidgetKit",
 			"/usr/lib/libc++.1.dylib",
 			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/swift/libswiftCore.dylib",
 			"/usr/lib/swift/libswiftCoreAudio.dylib",
@@ -4068,12 +4066,9 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/Security.framework/Security",
 			"/System/Library/Frameworks/UIKit.framework/UIKit",
 			"/usr/lib/libc++.1.dylib",
-			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 		];
 
 		static string [] expectedFrameworks_tvOS_None = [
@@ -4168,11 +4163,9 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/Vision.framework/Vision",
 			"/usr/lib/libc++.1.dylib",
 			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 			"/usr/lib/swift/libswiftCore.dylib",
 			"/usr/lib/swift/libswiftCoreFoundation.dylib",
 			"/usr/lib/swift/libswiftCoreImage.dylib",
@@ -4198,12 +4191,9 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/Security.framework/Security",
 			"/System/Library/Frameworks/UIKit.framework/UIKit",
 			"/usr/lib/libc++.1.dylib",
-			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 		];
 
 		static string [] expectedFrameworks_macOS_None = [
@@ -4360,11 +4350,9 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/WidgetKit.framework/Versions/A/WidgetKit",
 			"/usr/lib/libc++.1.dylib",
 			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 			"/usr/lib/swift/libswiftCore.dylib",
 			"/usr/lib/swift/libswiftCoreAudio.dylib",
 			"/usr/lib/swift/libswiftCoreFoundation.dylib",
@@ -4404,12 +4392,9 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
 			"/System/Library/Frameworks/Security.framework/Versions/A/Security",
 			"/usr/lib/libc++.1.dylib",
-			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 		];
 
 		static string [] expectedFrameworks_MacCatalyst_None = [
@@ -4554,11 +4539,9 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/Vision.framework/Versions/A/Vision",
 			"/usr/lib/libc++.1.dylib",
 			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 			"/usr/lib/swift/libswiftCore.dylib",
 			"/usr/lib/swift/libswiftCoreAudio.dylib",
 			"/usr/lib/swift/libswiftCoreFoundation.dylib",
@@ -4591,12 +4574,9 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore",
 			"/System/Library/Frameworks/Security.framework/Versions/A/Security",
 			"/usr/lib/libc++.1.dylib",
-			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 		];
 
 		static string [] expectedFrameworks_iOS_None_CoreCLR = [

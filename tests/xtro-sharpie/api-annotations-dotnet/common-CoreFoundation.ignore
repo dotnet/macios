@@ -865,7 +865,6 @@
 !missing-pinvoke! CFURLWriteBookmarkDataToFile is not bound
 !missing-pinvoke! CFUUIDCreate is not bound
 !missing-pinvoke! CFUUIDCreateFromUUIDBytes is not bound
-!missing-pinvoke! CFUUIDCreateString is not bound
 !missing-pinvoke! CFUUIDCreateWithBytes is not bound
 !missing-pinvoke! CFUUIDGetConstantUUIDWithBytes is not bound
 !missing-pinvoke! CFUUIDGetTypeID is not bound

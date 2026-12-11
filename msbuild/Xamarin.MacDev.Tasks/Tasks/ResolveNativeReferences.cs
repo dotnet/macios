@@ -501,6 +501,13 @@ namespace Xamarin.MacDev.Tasks {
 			nativeLibraryPath = null;
 
 			try {
+				if (CompressionHelper.IsCompressed (resourcePath) && CompressionHelper.IsCompressed (xcframework)) {
+					if (!CompressionHelper.TryDecompress (task, resourcePath, xcframework, intermediateDecompressionDir, createdFiles, cancellationToken, out var extractedZip))
+						return false;
+					resourcePath = extractedZip;
+					xcframework = Path.GetFileNameWithoutExtension (xcframework);
+				}
+
 				if (!TryGetInfoPlist (log, resourcePath, xcframework, out var plist))
 					return false;
 

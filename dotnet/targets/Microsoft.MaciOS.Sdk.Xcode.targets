@@ -11,10 +11,12 @@ This file contains MSBuild targets that support building Xcode framework project
 
   <UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.CreateXcArchive"        AssemblyFile="$(_TaskAssemblyName)"/>
   <UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.CreateXcFramework"      AssemblyFile="$(_TaskAssemblyName)"/>
+  <UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.Zip"                    AssemblyFile="$(_TaskAssemblyName)"/>
 
   <PropertyGroup>
     <_XcodeProjectDefaultOutputPathRoot>$(IntermediateOutputPath)xcode/</_XcodeProjectDefaultOutputPathRoot>
     <_BuildXcodeProjectsStamp>$(_MaciOSStampDirectory)_BuildXcodeProjects.stamp</_BuildXcodeProjectsStamp>
+    <_XcodeProjectInputFileList>$(_XcodeProjectDefaultOutputPathRoot)inputs.items</_XcodeProjectInputFileList>
   </PropertyGroup>
 
   <ItemDefinitionGroup>
@@ -33,21 +35,30 @@ This file contains MSBuild targets that support building Xcode framework project
 
 
   <Target Name="_GetBuildXcodeProjectsInputs"
-      Condition=" '@(XcodeProject->Count())' != '0' and $([MSBuild]::IsOSPlatform('osx')) " >
+      Condition=" '@(XcodeProject->Count())' != '0' "
+      DependsOnTargets="_CalculateXcodeProjectOutputPaths" >
     <ItemGroup>
+      <_XcbOutputDirectories Include="$(BaseIntermediateOutputPath);$(IntermediateOutputPath);$(BaseOutputPath);$(OutputPath);@(XcodeProject->'%(OutputPath)')" />
       <_AllXcbFiles Include="%(XcodeProject.RootDir)%(XcodeProject.Directory)/**/*"
+          Exclude="@(_XcbOutputDirectories->'%(FullPath)/**/*')"
           Condition= " Exists('%(XcodeProject.RootDir)%(XcodeProject.Directory)') "/>
-      <_XcbInputs Include="@(_AllXcbFiles)"
-          Condition="  '%(Extension)' == '.swift'
-                    or '%(Extension)' == '.h'
-                    or '%(Extension)' == '.pbxproj'
-                    or '%(Extension)' == '.xcworkspace' " />
+      <_XcbInputs Include="@(_AllXcbFiles)" />
       <_XcbInputs Include="$(MSBuildProjectFullPath)" />
+    </ItemGroup>
+    <MakeDir Directories="$(_XcodeProjectDefaultOutputPathRoot)" />
+    <WriteLinesToFile
+        File="$(_XcodeProjectInputFileList)"
+        Lines="@(_XcbInputs)"
+        Overwrite="true"
+        WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <_XcbInputs Include="$(_XcodeProjectInputFileList)" />
+      <FileWrites Include="$(_XcodeProjectInputFileList)" />
     </ItemGroup>
   </Target>
 
   <Target Name="_CalculateXcodeProjectOutputPaths"
-        Condition=" '@(XcodeProject->Count())' != '0' and $([MSBuild]::IsOSPlatform('osx')) "
+        Condition=" '@(XcodeProject->Count())' != '0' "
         Outputs="%(XcodeProject.Identity)" >
     <Hash
         ItemsToHash="%(XcodeProject.Identity)"
@@ -58,16 +69,32 @@ This file contains MSBuild targets that support building Xcode framework project
       <XcodeProject Condition=" '%(XcodeProject.OutputPath)' == '' " >
         <OutputPath>$(_XcodeProjectDefaultOutputPathRoot)%(SchemeName)-$([System.String]::Copy($(_XcodeProjectHash)).Substring(0, 5))/</OutputPath>
       </XcodeProject>
+      <XcodeProject>
+        <SourceFileList>$(BaseIntermediateOutputPath)xcode-source-files/%(SchemeName)-$(_XcodeProjectHash).items</SourceFileList>
+      </XcodeProject>
+      <_XcodeProjectZipOutputs Include="%(XcodeProject.OutputPath)xcframeworks/%(XcodeProject.SchemeName)$(TargetPlatformIdentifier).xcframework.zip"
+          Condition="$([MSBuild]::IsOSPlatform('windows'))" />
     </ItemGroup>
   </Target>
 
+  <Target Name="_PrepareXcodeProjects"
+      Condition=" '@(XcodeProject->Count())' != '0' "
+      DependsOnTargets="_DetectSdkLocations" >
+    <MacDevMessage ResourceName="XcodeBuild_RequiresMacConnection"
+        Error="true"
+        Condition=" '$(IsMacEnabled)' != 'true' " />
+    <PropertyGroup>
+      <_XcodeProjectNativeReferenceSuffix Condition="$([MSBuild]::IsOSPlatform('windows'))">.zip</_XcodeProjectNativeReferenceSuffix>
+    </PropertyGroup>
+  </Target>
+
   <Target Name="_BuildXcodeProjects"
-      Condition=" '@(XcodeProject->Count())' != '0' and $([MSBuild]::IsOSPlatform('osx')) "
-      DependsOnTargets="_GetBuildXcodeProjectsInputs;_CalculateXcodeProjectOutputPaths;_DetectSdkLocations"
+      Condition=" '@(XcodeProject->Count())' != '0' "
+      DependsOnTargets="_PrepareXcodeProjects;_GetBuildXcodeProjectsInputs"
       Inputs="@(_XcbInputs)"
-      Outputs="$(_BuildXcodeProjectsStamp)" >
-    <RemoveDir Directories="@(XcodeProject->'%(OutputPath)archives')" />
-    <RemoveDir Directories="@(XcodeProject->'%(OutputPath)xcframeworks')" />
+      Outputs="$(_BuildXcodeProjectsStamp);@(_XcodeProjectZipOutputs)" >
+    <RemoveDir SessionId="$(BuildSessionId)" Directories="@(XcodeProject->'%(OutputPath)archives')" />
+    <RemoveDir SessionId="$(BuildSessionId)" Directories="@(XcodeProject->'%(OutputPath)xcframeworks')" />
 
     <PropertyGroup>
       <_XcArchivePlatform Condition=" '$(TargetPlatformIdentifier)' == 'maccatalyst' ">generic/platform=macOS,variant=Mac Catalyst</_XcArchivePlatform>
@@ -78,42 +105,56 @@ This file contains MSBuild targets that support building Xcode framework project
     <!-- Create XCARCHIVE for $(TargetPlatformIdentifier) -->
     <!-- The derivedDataPath and packageCachePath arguments are used to better support multitargeting projects building in parallel -->
     <CreateXcArchive
+        SessionId="$(BuildSessionId)"
+        ArchivePlatform="$(_XcArchivePlatform)"
+        Configuration="%(XcodeProject.Configuration)"
+        DerivedDataPath="$(_XcodeProjectDefaultOutputPathRoot)DerivedData"
+        InputExcludeDirectories="$(BaseIntermediateOutputPath);$(IntermediateOutputPath);$(BaseOutputPath);$(OutputPath);%(XcodeProject.OutputPath)"
+        OutputPath="%(XcodeProject.OutputPath)archives/%(XcodeProject.SchemeName)$(TargetPlatformIdentifier).xcarchive"
+        PackageCachePath="$(_XcodeProjectDefaultOutputPathRoot)Cache"
         ProjectPath="%(XcodeProject.FullPath)"
         SchemeName="%(XcodeProject.SchemeName)"
-        Configuration="%(XcodeProject.Configuration)"
-        ArchivePlatform="$(_XcArchivePlatform)"
-        OutputPath="%(XcodeProject.OutputPath)archives/%(XcodeProject.SchemeName)$(TargetPlatformIdentifier).xcarchive"
-        DerivedDataPath="$(_XcodeProjectDefaultOutputPathRoot)DerivedData"
-        PackageCachePath="$(_XcodeProjectDefaultOutputPathRoot)Cache"
         SdkDevPath="$(_SdkDevPath)"
+        SourceFileList="%(XcodeProject.SourceFileList)"
         WorkingDirectory="%(XcodeProject.RootDir)%(XcodeProject.Directory)" >
     </CreateXcArchive>
 
     <!-- Create simulator XCARCHIVE for $(TargetPlatformIdentifier) -->
     <CreateXcArchive
+        SessionId="$(BuildSessionId)"
         Condition=" '$(TargetPlatformIdentifier)' == 'ios' or  '$(TargetPlatformIdentifier)' == 'tvos' "
+        ArchivePlatform="$(_XcArchivePlatform) Simulator"
+        Configuration="%(XcodeProject.Configuration)"
+        DerivedDataPath="$(_XcodeProjectDefaultOutputPathRoot)DerivedData"
+        InputExcludeDirectories="$(BaseIntermediateOutputPath);$(IntermediateOutputPath);$(BaseOutputPath);$(OutputPath);%(XcodeProject.OutputPath)"
+        OutputPath="%(XcodeProject.OutputPath)archives/%(XcodeProject.SchemeName)$(TargetPlatformIdentifier)Simulator.xcarchive"
+        PackageCachePath="$(_XcodeProjectDefaultOutputPathRoot)Cache"
         ProjectPath="%(XcodeProject.FullPath)"
         SchemeName="%(XcodeProject.SchemeName)"
-        Configuration="%(XcodeProject.Configuration)"
-        ArchivePlatform="$(_XcArchivePlatform) Simulator"
-        DerivedDataPath="$(_XcodeProjectDefaultOutputPathRoot)DerivedData"
-        PackageCachePath="$(_XcodeProjectDefaultOutputPathRoot)Cache"
-        OutputPath="%(XcodeProject.OutputPath)archives/%(XcodeProject.SchemeName)$(TargetPlatformIdentifier)Simulator.xcarchive"
         SdkDevPath="$(_SdkDevPath)"
+        SourceFileList="%(XcodeProject.SourceFileList)"
         WorkingDirectory="%(XcodeProject.RootDir)%(XcodeProject.Directory)" >
     </CreateXcArchive>
 
     <!-- Create XCFRAMEWORK for $(TargetPlatformIdentifier) -->
     <CreateXcFramework
-        XcArchivePath="%(XcodeProject.OutputPath)archives"
+        SessionId="$(BuildSessionId)"
         FrameworkName="%(XcodeProject.SchemeName).framework"
         OutputPath="%(XcodeProject.OutputPath)xcframeworks/%(XcodeProject.SchemeName)$(TargetPlatformIdentifier).xcframework"
         SdkDevPath="$(_SdkDevPath)"
-        WorkingDirectory="%(XcodeProject.RootDir)%(XcodeProject.Directory)" >
+        WorkingDirectory="%(XcodeProject.RootDir)%(XcodeProject.Directory)"
+        XcArchivePath="%(XcodeProject.OutputPath)archives" >
     </CreateXcFramework>
 
+    <Zip
+        SessionId="$(BuildSessionId)"
+        Condition="$([MSBuild]::IsOSPlatform('windows'))"
+        OutputFile="%(XcodeProject.OutputPath)xcframeworks/%(XcodeProject.SchemeName)$(TargetPlatformIdentifier).xcframework.zip"
+        Sources="%(XcodeProject.OutputPath)xcframeworks/%(XcodeProject.SchemeName)$(TargetPlatformIdentifier).xcframework"
+        WorkingDirectory="%(XcodeProject.OutputPath)xcframeworks" />
+
     <ItemGroup>
-      <_XcodeProjectXcFrameworkOutputs Include="%(XcodeProject.OutputPath)xcframeworks/%(XcodeProject.SchemeName)$(TargetPlatformIdentifier).xcframework"
+      <_XcodeProjectXcFrameworkOutputs Include="%(XcodeProject.OutputPath)xcframeworks/%(XcodeProject.SchemeName)$(TargetPlatformIdentifier).xcframework$(_XcodeProjectNativeReferenceSuffix)"
           Condition=" '%(CreateNativeReference)' == 'true' "
           ForceLoad="%(ForceLoad)"
           Frameworks="%(Frameworks)"
@@ -130,17 +171,28 @@ This file contains MSBuild targets that support building Xcode framework project
     <Touch Files="$(_BuildXcodeProjectsStamp)" AlwaysCreate="true" />
     <ItemGroup>
       <!-- Add stamp and build outputs to FileWrites so they are not deleted on IncrementalClean -->
-      <FileWrites Include="$(_BuildXcodeProjectsStamp);%(XcodeProject.OutputPath)**/*" />
+      <FileWrites Include="$(_BuildXcodeProjectsStamp)" />
+      <_XcodeProjectBuildStamp Include="$(_BuildXcodeProjectsStamp)" />
+      <FileWrites Include="%(XcodeProject.SourceFileList)" />
+      <FileWrites Include="@(_XcodeProjectZipOutputs)" />
       <!-- Automatically add XCFRAMEWORK outputs to be bound or otherwise processed later in the build -->
       <NativeReference Include="@(_XcodeProjectXcFrameworkOutputs)" Kind="%(Kind)" ForceLoad="%(ForceLoad)" Frameworks="%(Frameworks)" SmartLink="%(SmartLink)" Visible="%(Visible)" />
     </ItemGroup>
   </Target>
 
+  <Target Name="_CollectXcodeProjectOutputs"
+      AfterTargets="_BuildXcodeProjects"
+      Condition=" '@(XcodeProject->Count())' != '0' and $([MSBuild]::IsOSPlatform('osx')) " >
+    <ItemGroup>
+      <FileWrites Include="%(XcodeProject.OutputPath)**/*" />
+    </ItemGroup>
+  </Target>
+
 
   <Target Name="_CleanXcodeProjects"
-      Condition=" '@(XcodeProject->Count())' != '0' and $([MSBuild]::IsOSPlatform('osx')) "
-      DependsOnTargets="_GetBuildXcodeProjectsInputs;_CalculateXcodeProjectOutputPaths" >
-    <RemoveDir Directories="@(XcodeProject->'%(OutputPath)')" />
+      Condition=" '@(XcodeProject->Count())' != '0' "
+      DependsOnTargets="_CalculateXcodeProjectOutputPaths" >
+    <RemoveDir SessionId="$(BuildSessionId)" Directories="@(XcodeProject->'%(OutputPath)')" />
   </Target>
 
 </Project>

@@ -31,10 +31,17 @@ Copyright (C) 2011-2013 Xamarin. All rights reserved.
 		<_RequiresMacConnection Condition="'$(_RequiresMacConnection)' == ''">false</_RequiresMacConnection>
 	</PropertyGroup>
 
-	<Target Name="EnsureMacConnection" 
+	<Target Name="EnsureMacConnection"
+		BeforeTargets="_CleanDebugSymbols;_CleanAppBundle;_DetectAppManifest;_DetectSdkLocations;_GenerateBundleName;_CleanXcodeProjects">
+		<PropertyGroup>
+			<_RequiresMacConnection Condition="'@(XcodeProject->Count())' != '0'">true</_RequiresMacConnection>
+		</PropertyGroup>
+	</Target>
+
+	<Target Name="_EnsureMacConnection"
+		AfterTargets="EnsureMacConnection"
 		DependsOnTargets="_SayHello" 
-		Condition="'$(_RequiresMacConnection)' == 'true'"
-		BeforeTargets="_CleanDebugSymbols;_CleanAppBundle;_DetectAppManifest;_DetectSdkLocations;_GenerateBundleName" />
+		Condition="'$(_RequiresMacConnection)' == 'true'" />
 	
 	<!-- Default context path values for remote builds -->
 	<!-- When building from VS, these values will be passed directly from the IDE -->

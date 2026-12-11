@@ -206,6 +206,41 @@ namespace Xamarin.MacDev.Tasks.Tests {
 		}
 
 		[Test]
+		public void NestedCompressedXCFramework ()
+		{
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var zipPath = Path.Combine (tmpdir, "Universal.xcframework.zip");
+			var plist = Path.Combine (Path.GetDirectoryName (GetType ().Assembly.Location)!, "Resources", "xcf-xcode12.2.plist");
+			var binaryPath = "macos-arm64_x86_64/Universal.framework/Universal";
+			using (var zip = ZipFile.Open (zipPath, ZipArchiveMode.Create)) {
+				zip.CreateEntryFromFile (plist, "Universal.xcframework/Info.plist");
+				zip.CreateEntry ("Universal.xcframework/macos-arm64_x86_64/Universal.framework/");
+				using var writer = new StreamWriter (zip.CreateEntry ("Universal.xcframework/" + binaryPath).Open ());
+				writer.Write ("native framework");
+			}
+			var package = CreateTask<CreateBindingResourcePackage> ();
+			package.BindingResourcePath = Path.Combine (tmpdir, "Binding.resources");
+			package.Compress = "true";
+			package.IntermediateOutputPath = Path.Combine (tmpdir, "package-obj");
+			var nativeReference = new TaskItem (zipPath);
+			nativeReference.SetMetadata ("Kind", "Framework");
+			package.NativeReferences = new ITaskItem [] { nativeReference };
+			ExecuteTask (package);
+
+			var task = CreateTask<ResolveNativeReferences> ();
+			task.TargetFrameworkMoniker = TargetFramework.DotNet_macOS_String;
+			task.Architectures = "arm64";
+			task.FrameworksDirectory = "Frameworks";
+			task.IntermediateOutputPath = Path.Combine (tmpdir, "obj");
+			task.References = new ITaskItem [] { new TaskItem (Path.Combine (tmpdir, "Binding.dll")) };
+			ExecuteTask (task);
+
+			var framework = task.NativeFrameworks?.Single () ?? throw new AssertionException ("No native framework was resolved.");
+			Assert.That (File.ReadAllText (framework.ItemSpec), Is.EqualTo ("native framework"), "Framework resolved from nested ZIP");
+			Assert.That (task.TouchedFiles.Select (v => v.ItemSpec), Does.Contain (framework.ItemSpec), "Extracted framework tracked for clean");
+		}
+
+		[Test]
 		public void BadInfoPlist ()
 		{
 			var plist = new PDictionary ();

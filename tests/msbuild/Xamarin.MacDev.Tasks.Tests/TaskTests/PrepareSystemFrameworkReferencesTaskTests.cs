@@ -1,0 +1,51 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
+using System.IO;
+using Microsoft.Build.Utilities;
+
+using NUnit.Framework;
+
+namespace Xamarin.MacDev.Tasks {
+	[TestFixture]
+	public class PrepareSystemFrameworkReferencesTaskTests : TestBase {
+		[TestCase ("/System/Library/Frameworks/ScriptingBridge.framework")]
+		[TestCase ("/System/Library/Frameworks/ScriptingBridge.framework/")]
+		[TestCase (@"\System\Library\Frameworks\ScriptingBridge.framework\")]
+		public void SystemFramework (string path)
+		{
+			var framework = new TaskItem (path);
+			framework.SetMetadata ("Kind", "Framework");
+			framework.SetMetadata ("Frameworks", "Foundation");
+			framework.SetMetadata ("WeakFrameworks", "AppKit");
+			framework.SetMetadata ("LinkerFlags", "-lz");
+			var task = CreateTask<PrepareSystemFrameworkReferences> ();
+			task.IntermediateOutputPath = Cache.CreateTemporaryDirectory ();
+			task.NativeReferences = [framework];
+
+			ExecuteTask (task);
+
+			var attributes = task.LinkWithAttributes ?? throw new AssertionException ("No generated attributes");
+			Assert.That (File.ReadAllText (attributes.ItemSpec), Is.EqualTo (
+				"[assembly: ObjCRuntime.LinkWith (Frameworks = \"Foundation ScriptingBridge\", SmartLink = true, WeakFrameworks = \"AppKit\", LinkerFlags = \"-lz\")]" + System.Environment.NewLine), "LinkWith");
+		}
+
+		[TestCase ("Custom.framework", "Framework")]
+		[TestCase ("/Library/Frameworks/Custom.framework", "Framework")]
+		[TestCase ("/System/Library/FrameworksExtra/Custom.framework", "Framework")]
+		[TestCase ("/System/Library/Frameworks/Custom.a", "Static")]
+		public void NonSystemReference (string path, string kind)
+		{
+			var reference = new TaskItem (path);
+			reference.SetMetadata ("Kind", kind);
+			var task = CreateTask<PrepareSystemFrameworkReferences> ();
+			task.IntermediateOutputPath = Cache.CreateTemporaryDirectory ();
+			task.NativeReferences = [reference];
+
+			ExecuteTask (task);
+
+			var attributes = task.LinkWithAttributes ?? throw new AssertionException ("No generated attributes");
+			Assert.That (File.ReadAllText (attributes.ItemSpec), Is.Empty, "Bundled references must use the resource manifest");
+		}
+	}
+}

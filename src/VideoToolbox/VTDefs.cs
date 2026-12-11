@@ -287,9 +287,9 @@ namespace VideoToolbox {
 	// Strongly Typed kVTCompressionPropertyKey_FieldCount
 	/// <summary>Frame encoding options.</summary>
 	public enum VTFieldCount {
-		/// <summary>To be added.</summary>
+		/// <summary>Progressive frames, with a single field per frame.</summary>
 		Progressive = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Interlaced frames, with two fields per frame.</summary>
 		Interlaced = 2,
 	}
 

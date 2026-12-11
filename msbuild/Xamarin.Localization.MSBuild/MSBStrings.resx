@@ -1493,11 +1493,19 @@
         </comment>
     </data>
 
+    <data name="E7141" xml:space="preserve">
+        <value>The output app bundle '{0}' cannot be cleaned because it overlaps the input app bundle '{1}'.</value>
+    </data>
+
     <data name="E7142" xml:space="preserve">
         <value>Unknown value for 'SkipStaticLibraryValidation': {0}. Valid values are: 'true', 'false', 'warn'.</value>
         <comment>
             The following are literal names and should not be translated: SkipStaticLibraryValidation
         </comment>
+    </data>
+
+    <data name="E7143" xml:space="preserve">
+        <value>The source '{0}' cannot be copied to the destination '{1}' because the paths overlap.</value>
     </data>
 
     <data name="W7144" xml:space="preserve">
@@ -1845,6 +1853,26 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
 {0} - The invalid native reference.
 Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
     </data>
+    <data name="M7205" xml:space="preserve">
+        <value>Target '{0}' is not up-to-date: extraction stamp '{1}' is missing.</value>
+        <comment>{0} - The extracted file or directory.
+{1} - The extraction stamp path.</comment>
+    </data>
+    <data name="M7206" xml:space="preserve">
+        <value>Target '{0}' is not up-to-date: archive '{1}' does not match extraction stamp '{2}'.</value>
+        <comment>{0} - The extracted file or directory.
+{1} - The archive path.
+{2} - The extraction stamp path.</comment>
+    </data>
+    <data name="M7207" xml:space="preserve">
+        <value>Target '{0}' is not up-to-date: the extracted file or directory is missing.</value>
+        <comment>{0} - The extracted file or directory.</comment>
+    </data>
+    <data name="M7208" xml:space="preserve">
+        <value>Target '{0}' is up-to-date: it was extracted from the current archive '{1}'.</value>
+        <comment>{0} - The extracted file or directory.
+{1} - The archive path.</comment>
+    </data>
     <data name="UseNativeHttpHandlerHasNoEffectOnMacOS" xml:space="preserve">
         <value>The property 'UseNativeHttpHandler' has no effect on macOS. Pass an NSUrlSessionHandler instance directly to the HttpClient constructor to use the native HTTP handler.</value>
         <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>
@@ -1855,5 +1883,11 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
 {0} - The source file path.
 {1} - The destination file path.
 {2} - The error message.</comment>
+    </data>
+    <data name="E7239" xml:space="preserve">
+        <value>Cannot extract '{0}' from '{1}' because it would write outside the extraction directory '{2}'.</value>
+        <comment>{0} - The resource name inside the archive.
+{1} - The archive path.
+{2} - The extraction directory.</comment>
     </data>
 </root>

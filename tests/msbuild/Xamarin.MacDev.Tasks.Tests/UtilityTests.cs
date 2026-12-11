@@ -76,5 +76,31 @@ namespace Xamarin.MacDev.Tasks {
 
 			Assert.That (PathUtils.IsPathContained (root, Path.Combine (link, "evil.dylib")), Is.False, "symlink escape");
 		}
+
+		[Test]
+		public void PathsOverlap ()
+		{
+			var tmp = Cache.CreateTemporaryDirectory ();
+			var root = Path.Combine (tmp, "root");
+			var child = Path.Combine (root, "child");
+			var sibling = Path.Combine (tmp, "sibling");
+
+			Assert.That (PathUtils.PathsOverlap (root, root + Path.DirectorySeparatorChar), Is.True, "same path with trailing separator");
+			Assert.That (PathUtils.PathsOverlap (root, child), Is.True, "parent and child");
+			Assert.That (PathUtils.PathsOverlap (root, sibling), Is.False, "siblings");
+		}
+
+		[Test]
+		public void PathsOverlap_SymlinkAlias ()
+		{
+			var tmp = Cache.CreateTemporaryDirectory ();
+			var root = Path.Combine (tmp, "root");
+			var alias = Path.Combine (tmp, "alias");
+			Directory.CreateDirectory (root);
+			PathUtils.CreateSymlink (alias, root);
+			PathUtils.CreateSymlink (Path.Combine (root, "path-overlap-check-placeholder"), Directory.CreateDirectory (Path.Combine (tmp, "outside")).FullName);
+
+			Assert.That (PathUtils.PathsOverlap (root, alias), Is.True, "symlink alias");
+		}
 	}
 }

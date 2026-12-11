@@ -95,6 +95,46 @@ namespace Xamarin.Utils {
 			return canonicalTarget.StartsWith (canonicalRoot + Path.DirectorySeparatorChar, StringComparison.Ordinal);
 		}
 
+		/// <summary>Returns true if two paths are equal or one is contained in the other, including symbolic-link aliases.</summary>
+		public static bool PathsOverlap (string path1, string path2)
+		{
+			if (string.IsNullOrEmpty (path1) || string.IsNullOrEmpty (path2))
+				return false;
+
+			path1 = NormalizePathForOverlap (path1);
+			path2 = NormalizePathForOverlap (path2);
+			var comparison = Path.DirectorySeparatorChar == '\\' ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+			if (PathsOverlap (path1, path2, comparison))
+				return true;
+
+			var canonical1 = NormalizePathForOverlap (CanonicalizeForContainment (path1));
+			var canonical2 = NormalizePathForOverlap (CanonicalizeForContainment (path2));
+			return PathsOverlap (canonical1, canonical2, comparison);
+		}
+
+		static bool PathsOverlap (string path1, string path2, StringComparison comparison)
+		{
+			return string.Equals (path1, path2, comparison) ||
+				IsLexicallyContained (path1, path2, comparison) ||
+				IsLexicallyContained (path2, path1, comparison);
+		}
+
+		static string NormalizePathForOverlap (string path)
+		{
+			path = path.Replace ('\\', Path.DirectorySeparatorChar).Replace ('/', Path.DirectorySeparatorChar);
+			var fullPath = Path.GetFullPath (path);
+			var root = Path.GetPathRoot (fullPath);
+			return root is not null && fullPath.Length > root.Length
+				? fullPath.TrimEnd (Path.DirectorySeparatorChar)
+				: fullPath;
+		}
+
+		static bool IsLexicallyContained (string root, string target, StringComparison comparison)
+		{
+			var prefix = root.EndsWith (Path.DirectorySeparatorChar) ? root : root + Path.DirectorySeparatorChar;
+			return target.StartsWith (prefix, comparison);
+		}
+
 		// Canonicalizes a path for a containment check: makes it absolute and resolves '..'/'.' segments,
 		// then resolves symbolic links for the longest existing prefix (the target usually doesn't exist
 		// yet, so we resolve symlinks on the nearest existing ancestor and re-append the remainder).

@@ -294,6 +294,82 @@ namespace Xamarin.MacDev.Tasks {
 		}
 
 		[Test]
+		public void TestCleanOutputBundle ()
+		{
+			var sourceFile = Path.Combine (Cache.CreateTemporaryDirectory (), "Current.txt");
+			File.WriteAllText (sourceFile, "current");
+			var bundles = CreateAppBundles (sourceFile, sourceFile);
+			var outputBundle = Path.Combine (Cache.CreateTemporaryDirectory (), "Merged.app");
+			var staleFramework = Path.Combine (outputBundle, "Frameworks", "Stale.framework");
+			Directory.CreateDirectory (staleFramework);
+			File.WriteAllText (Path.Combine (staleFramework, "Stale"), "stale");
+
+			var task = CreateTask (outputBundle, bundles);
+			task.CleanOutputAppBundle = true;
+			task.PreserveFiles = [new TaskItem ("archived-expanded-entitlements.xcent")];
+			File.WriteAllText (Path.Combine (outputBundle, "archived-expanded-entitlements.xcent"), "entitlements");
+			ExecuteTask (task);
+
+			Assert.That (Path.Combine (outputBundle, "Frameworks", "Stale.framework"), Does.Not.Exist, "Stale framework");
+			Assert.That (Path.Combine (outputBundle, "Current.txt"), Does.Exist, "Current file");
+			Assert.That (File.ReadAllText (Path.Combine (outputBundle, "archived-expanded-entitlements.xcent")), Is.EqualTo ("entitlements"), "Preserved file");
+		}
+
+		[Test]
+		public void TestCleanOutputBundleDoesNotOverlapInput ()
+		{
+			var sourceFile = Path.Combine (Cache.CreateTemporaryDirectory (), "Current.txt");
+			File.WriteAllText (sourceFile, "current");
+			var inputBundle = Path.Combine (Path.GetDirectoryName (sourceFile)!, "MergeMe.app");
+			Directory.CreateDirectory (inputBundle);
+			File.Move (sourceFile, Path.Combine (inputBundle, Path.GetFileName (sourceFile)));
+			var outputBundle = Path.Combine (inputBundle, "Nested.app");
+			var task = CreateTask (outputBundle, inputBundle);
+			task.CleanOutputAppBundle = true;
+
+			ExecuteTask (task, 1);
+
+			Assert.That (Path.Combine (inputBundle, "Current.txt"), Does.Exist, "Input file");
+			Assert.That (Directory.Exists (outputBundle), Is.False, "Overlapping output");
+			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain ("cannot be cleaned because it overlaps the input"));
+		}
+
+		[Test]
+		public void TestCleanOutputBundleDoesNotDeleteInputWhenPathsDifferBySeparator ()
+		{
+			var sourceFile = Path.Combine (Cache.CreateTemporaryDirectory (), "Current.txt");
+			File.WriteAllText (sourceFile, "current");
+			var inputBundle = Path.Combine (Path.GetDirectoryName (sourceFile)!, "MergeMe.app");
+			Directory.CreateDirectory (inputBundle);
+			File.Move (sourceFile, Path.Combine (inputBundle, Path.GetFileName (sourceFile)));
+			var task = CreateTask (inputBundle + Path.DirectorySeparatorChar, inputBundle);
+			task.CleanOutputAppBundle = true;
+
+			ExecuteTask (task, 1);
+
+			Assert.That (Path.Combine (inputBundle, "Current.txt"), Does.Exist, "Input file");
+			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain ("cannot be cleaned because it overlaps the input"));
+		}
+
+		[Test]
+		public void TestCleanOutputBundleTouchesCopiedMachOFiles ()
+		{
+			Configuration.IgnoreIfIgnoredPlatform (ApplePlatform.MacOSX);
+			var sourcePath = Path.Combine (Configuration.RootPath, "tests", "test-libraries", ".libs", "osx-arm64", "libframework.dylib");
+			var inputBundle = CreateAppBundle (Path.GetDirectoryName (sourcePath)!, Path.GetFileName (sourcePath));
+			var sourceBinary = Path.Combine (inputBundle, Path.GetFileName (sourcePath));
+			var oldTimestamp = new DateTime (2000, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+			File.SetLastWriteTimeUtc (sourceBinary, oldTimestamp);
+
+			var outputBundle = Path.Combine (Cache.CreateTemporaryDirectory (), "Merged.app");
+			var task = CreateTask (outputBundle, inputBundle);
+			task.CleanOutputAppBundle = true;
+			ExecuteTask (task);
+
+			Assert.That (File.GetLastWriteTimeUtc (Path.Combine (outputBundle, Path.GetFileName (sourcePath))), Is.GreaterThan (oldTimestamp), "Copied Mach-O timestamp");
+		}
+
+		[Test]
 		public void TestSingleInput ()
 		{
 			Configuration.IgnoreIfIgnoredPlatform (ApplePlatform.MacOSX);

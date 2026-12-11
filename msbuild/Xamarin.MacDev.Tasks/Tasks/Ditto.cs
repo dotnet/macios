@@ -44,6 +44,8 @@ namespace Xamarin.MacDev.Tasks {
 
 		public bool TouchDestinationFiles { get; set; }
 
+		public bool ReplaceDestinationDirectory { get; set; }
+
 		// Whether output files should be created on Windows when executing remotely
 		public bool CreateOutputFiles { get; set; } = true;
 
@@ -51,11 +53,16 @@ namespace Xamarin.MacDev.Tasks {
 		[Output]
 		public ITaskItem [] CopiedFiles { get; set; } = Array.Empty<ITaskItem> ();
 
+		[Output]
+		public bool DidCopy { get; set; }
+
 		#endregion
 
 		public override bool Execute ()
 		{
+			DidCopy = false;
 			var rv = ExecuteImpl ();
+			DidCopy = rv;
 
 			if (rv) {
 				// This is executed directly on Windows for remote builds
@@ -88,7 +95,19 @@ namespace Xamarin.MacDev.Tasks {
 			var executable = string.IsNullOrEmpty (DittoPath) ? "/usr/bin/ditto" : DittoPath!;
 			var args = new List<string> ();
 			args.Add (Path.GetFullPath (Source!.ItemSpec));
-			args.Add (Path.GetFullPath (Destination!.ItemSpec));
+			var destinationPath = Destination!.ItemSpec;
+			if (ReplaceDestinationDirectory) {
+				if (PathUtils.PathsOverlap (src, destinationPath)) {
+					Log.LogError (MSBStrings.E7143, src, destinationPath);
+					return false;
+				}
+
+				if (Directory.Exists (destinationPath))
+					Directory.Delete (destinationPath, recursive: true);
+				else if (File.Exists (destinationPath))
+					File.Delete (destinationPath);
+			}
+			args.Add (Path.GetFullPath (destinationPath));
 #if NET
 			if (!string.IsNullOrEmpty (AdditionalArguments)) {
 #else

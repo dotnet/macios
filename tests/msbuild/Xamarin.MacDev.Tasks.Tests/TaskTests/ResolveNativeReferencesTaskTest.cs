@@ -11,6 +11,7 @@ using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
 using NUnit.Framework;
 
+using Xamarin.MacDev;
 using Xamarin.Utils;
 using Xamarin.Tests;
 
@@ -146,6 +147,114 @@ namespace Xamarin.MacDev.Tasks.Tests {
 
 			Assert.That (Engine.Logger.WarningsEvents.Count, Is.EqualTo (expectWarning ? 1 : 0), "Warning count");
 			Assert.That (task.NativeFrameworks?.Select (v => v.ItemSpec), Is.EqualTo (new [] { Path.Combine (tmpdir, "obj", name + ".zip", name, "XTest") }), "Resolved framework");
+		}
+
+		[Test]
+		public void CompressedNativeReferenceRejectsExtractionOutsideIntermediateDirectory ()
+		{
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var archive = Path.Combine (tmpdir, "Reference.zip");
+			using (var zip = ZipFile.Open (archive, ZipArchiveMode.Create)) {
+				using var writer = new StreamWriter (zip.CreateEntry ("../outside.dylib").Open ());
+				writer.Write ("must not be extracted");
+			}
+
+			var extractionDirectory = Path.Combine (tmpdir, "obj");
+			var outsideFile = Path.Combine (tmpdir, "outside.dylib");
+			var task = CreateTask<ResolveNativeReferences> ();
+
+			var success = CompressionHelper.TryDecompress (
+				task,
+				archive,
+				"../outside.dylib",
+				extractionDirectory,
+				[],
+				null,
+				out _,
+				forNativeReference: true
+			);
+
+			Assert.That (success, Is.False, "Extraction is rejected");
+			Assert.That (File.Exists (outsideFile), Is.False, "No file is written outside the extraction directory");
+			Assert.That (Engine.Logger.ErrorEvents, Has.Count.EqualTo (1), "Path-containment error is logged");
+		}
+
+		[Test]
+		public void CompressedBindingResourcePackageVersionChange ()
+		{
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var plist = Path.Combine (TestContext.CurrentContext.TestDirectory, "Resources", "xcf-xcode12.2.plist");
+			const string framework = "Universal.xcframework/ios-arm64_x86_64-simulator/Universal.framework";
+			var oldDate = new DateTimeOffset (2020, 1, 1, 0, 0, 0, TimeSpan.Zero);
+			var newDate = oldDate.AddDays (1);
+			var oldBinding = CreatePackage ("1.0", oldDate, "old binary", false);
+			var newBinding = CreatePackage ("2.0", newDate, "longer new binary", true);
+			string? nativeReferenceIdentity = null;
+
+			Resolve (oldBinding, "old binary");
+			var binary = Resolve (newBinding, "longer new binary");
+			var newReferenceIdentity = nativeReferenceIdentity ?? throw new InvalidOperationException ("The native reference identity was not computed.");
+			var frameworkDirectory = Path.GetDirectoryName (binary) ?? throw new InvalidOperationException ("The extracted framework binary has no directory.");
+			var header = Path.Combine (frameworkDirectory, "Removed.h");
+			Assert.That (File.Exists (header), Is.True, "New version's header");
+			binary = Resolve (oldBinding, "old binary");
+			Assert.That (nativeReferenceIdentity, Is.Not.EqualTo (newReferenceIdentity), "Native reference identity updates when the package version changes");
+			Assert.That (File.Exists (Path.Combine (frameworkDirectory, "Removed.h")), Is.False, "Removed header is not left behind");
+			Assert.That (File.GetLastWriteTimeUtc (binary), Is.GreaterThan (newDate.UtcDateTime), "Extraction time is visible to downstream build steps");
+
+			var previousExtractionTime = newDate.AddDays (1).UtcDateTime;
+			File.SetLastWriteTimeUtc (binary, previousExtractionTime);
+			binary = Resolve (oldBinding, "old binary");
+			Assert.That (File.GetLastWriteTimeUtc (binary), Is.EqualTo (previousExtractionTime), "Unchanged package is not re-extracted");
+
+			string CreatePackage (string version, DateTimeOffset date, string contents, bool includeHeader)
+			{
+				var package = Directory.CreateDirectory (Path.Combine (tmpdir, version)).FullName;
+				var archive = Path.Combine (package, "Binding.resources.zip");
+				CreateArchive (archive, date, contents, includeHeader);
+				return Path.Combine (package, "Binding.dll");
+			}
+
+			void CreateArchive (string archive, DateTimeOffset date, string contents, bool includeHeader)
+			{
+				if (File.Exists (archive))
+					File.Delete (archive);
+				using (var zip = ZipFile.Open (archive, ZipArchiveMode.Create)) {
+					AddEntry ("manifest", "<BindingAssembly><NativeReference Name=\"Universal.xcframework\" /></BindingAssembly>");
+					AddEntry ("Universal.xcframework/Info.plist", File.ReadAllText (plist));
+					zip.CreateEntry (framework + "/");
+					AddEntry (framework + "/Universal", contents);
+					if (includeHeader)
+						AddEntry (framework + "/Removed.h", "new version only");
+
+					void AddEntry (string path, string text)
+					{
+						var entry = zip.CreateEntry (path);
+						entry.LastWriteTime = date;
+						using var writer = new StreamWriter (entry.Open ());
+						writer.Write (text);
+					}
+				}
+				File.SetLastWriteTimeUtc (archive, date.UtcDateTime);
+			}
+
+			string Resolve (string binding, string expected)
+			{
+				var task = CreateTask<ResolveNativeReferences> ();
+				task.Architectures = "arm64";
+				task.FrameworksDirectory = "Frameworks";
+				task.IntermediateOutputPath = Path.Combine (tmpdir, "obj");
+				task.References = [new TaskItem (binding)];
+				task.SdkIsSimulator = true;
+				task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
+
+				ExecuteTask (task);
+
+				nativeReferenceIdentity = task.NativeReferenceIdentity ?? throw new InvalidOperationException ("No native reference identity was computed.");
+				var path = task.NativeFrameworks?.Single ().ItemSpec ?? throw new InvalidOperationException ("No native framework was resolved.");
+				Assert.That (File.ReadAllText (path), Is.EqualTo (expected), binding);
+				return path;
+			}
 		}
 
 		[TestCase (".framework", false)]

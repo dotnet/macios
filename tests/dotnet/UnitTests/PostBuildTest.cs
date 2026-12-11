@@ -953,15 +953,10 @@ namespace Xamarin.Tests {
 
 			if (runtimeIdentifiers.Contains (';')) {
 				var framework = Path.Combine (appPath, "Contents", "Frameworks", "XTest.framework", "XTest");
-				var originalFramework = Path.Combine (Configuration.SourceRoot, "tests", "test-libraries", ".libs", "macos", "XTest.framework", "XTest");
-				static long GetFileSize (string path)
-				{
-					var file = new FileInfo (path);
-					return (file.ResolveLinkTarget (true) as FileInfo ?? file).Length;
-				}
-				Assert.That (GetFileSize (framework), Is.LessThan (GetFileSize (originalFramework)), "Universal framework should be stripped");
+				var localSymbols = Configuration.CallNM (framework, "-m").Where (v => v.Contains (" non-external ", StringComparison.Ordinal));
+				Assert.That (localSymbols, Is.Empty, "Universal framework should be stripped");
 
-				var dsym = Path.Combine (Path.GetDirectoryName (appPath)!, "XTest.framework.dSYM");
+				var dsym = Path.Combine (appPath, "..", "XTest.framework.dSYM");
 				Assert.That (dsym, Does.Exist, "Universal framework dSYM");
 				var frameworkUuids = AssertExecute ("xcrun", "dwarfdump", "--uuid", framework).ToString ().Split ('\n', StringSplitOptions.RemoveEmptyEntries).Select (line => line.Split (' ', StringSplitOptions.RemoveEmptyEntries) [1]).ToArray ();
 				var dsymBinary = Path.Combine (dsym, "Contents", "Resources", "DWARF", "XTest");
@@ -1173,6 +1168,7 @@ namespace Xamarin.Tests {
 		[Test]
 		[TestCase (ApplePlatform.iOS, "ios-arm64")]
 		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
+		[TestCase (ApplePlatform.MacOSX, "osx-x64;osx-arm64")]
 		public void XCFrameworkDSymsCopiedToArchive (ApplePlatform platform, string runtimeIdentifiers)
 		{
 			// https://github.com/dotnet/macios/issues/23076

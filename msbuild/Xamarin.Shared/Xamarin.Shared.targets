@@ -3182,13 +3182,13 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<_WatchAppPostProcessingItemPath Include="@(_ResolvedWatchAppReferences -> '%(Identity)\..\postprocessing.items')" Condition="Exists('%(Identity)\..\postprocessing.items')"/>
 			<_RuntimeIdentifierPostProcessingItemsFile Include="@(_RuntimeIdentifiersAsItems->'%(Identity)\postprocessing.items')" />
 		</ItemGroup>
-		<CombinePath BasePath="$(DeviceSpecificOutputPath)" Paths="@(_RuntimeIdentifierPostProcessingItemsFile)" Condition="'@(_RuntimeIdentifiersAsItems->Count())' != '0' And '$(OutputType)' == 'Exe'">
-			<Output TaskParameter="CombinedPaths" ItemName="_AppPostProcessingItemsPathFromRuntimeIdentifiers" />
-		</CombinePath>
 		<ItemGroup>
-			<_AppPostProcessingItemsPathFromRuntimeIdentifiersToRead Include="@(_AppPostProcessingItemsPathFromRuntimeIdentifiers)" Condition="Exists('%(Identity)')" />
+			<!-- The inner builds of a multi-RID build return where they stored their post-processing items.
+			     Don't compute the path here: the outer build's output path might already contain a RID
+			     (when archiving, for instance). -->
+			<_AppPostProcessingItemsPathFromRuntimeIdentifiers Include="@(_AssemblyPublishDirectories->'%(PostProcessingItemsPath)')" Condition="'$(OutputType)' == 'Exe' And '%(_AssemblyPublishDirectories.PostProcessingItemsPath)' != '' And Exists('%(_AssemblyPublishDirectories.PostProcessingItemsPath)')" />
 		</ItemGroup>
-		<ReadItemsFromFile File="@(_AppPostProcessingItemsPathFromRuntimeIdentifiersToRead)" Condition="'@(_AppPostProcessingItemsPathFromRuntimeIdentifiersToRead)' != ''">
+		<ReadItemsFromFile File="@(_AppPostProcessingItemsPathFromRuntimeIdentifiers)" Condition="'@(_AppPostProcessingItemsPathFromRuntimeIdentifiers->Count())' != '0'">
 			<Output TaskParameter="Items" ItemName="_AppPostProcessingItemsFromRuntimeIdentifiers" />
 		</ReadItemsFromFile>
 		<CombinePath BasePath="%(_ResolvedAppExtensionReferences.Identity)\.." Paths="@(_RuntimeIdentifierPostProcessingItemsFile)" Condition="'@(_RuntimeIdentifiersAsItems->Count())' != '0'">

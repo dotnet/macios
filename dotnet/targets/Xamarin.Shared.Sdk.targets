@@ -375,6 +375,7 @@
 			<_AssemblyPublishDirectory Include="$(_AppBundlePath)">
 				<RuntimeIdentifier>$(RuntimeIdentifier)</RuntimeIdentifier>
 				<TargetArchitectures>$(TargetArchitectures)</TargetArchitectures>
+				<PostProcessingItemsPath>$(_PostProcessingItemPath)</PostProcessingItemsPath>
 			</_AssemblyPublishDirectory>
 		</ItemGroup>
 	</Target>

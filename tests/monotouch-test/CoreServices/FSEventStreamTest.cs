@@ -22,6 +22,9 @@ namespace MonoTouchFixtures.CoreServices {
 		[DllImport ("/usr/lib/libSystem.dylib")]
 		static extern IntPtr realpath (string file_name, IntPtr resolved_name);
 
+		[DllImport ("/usr/lib/libSystem.dylib", SetLastError = true)]
+		static extern int chflags (string path, uint flags);
+
 		static string CreateTemporaryDirectory ()
 		{
 			var tmpDir = Path.Combine (NSFileManager.TemporaryDirectory, Path.GetRandomFileName ());
@@ -76,6 +79,51 @@ namespace MonoTouchFixtures.CoreServices {
 		[Test]
 		public void TestExtendedFileEvents ()
 			=> RunTest (FileEvents | UseExtendedData);
+
+		[Test]
+		public void TestDocumentId ()
+		{
+			var directory = CreateTemporaryDirectory ();
+			var path = Path.Combine (directory, "document");
+			try {
+				File.WriteAllText (path, "original");
+				const uint UF_TRACKED = 0x00000040;
+				if (chflags (path, UF_TRACKED) != 0)
+					Assert.Ignore ($"Could not mark the file as tracked (errno {Marshal.GetLastPInvokeError ()}).");
+
+				using var url = NSUrl.CreateFileUrl (path, false);
+				Assert.That (url.TryGetResource (NSUrl.DocumentIdentifierKey, out var value, out var error), Is.True, error?.ToString ());
+				Assert.That (value, Is.InstanceOf<NSNumber> ());
+				using var documentNumber = (NSNumber) value;
+				var expectedId = documentNumber.UInt64Value;
+				Assert.That (expectedId, Is.GreaterThan (0));
+
+				using var queue = new DispatchQueue (nameof (TestDocumentId));
+				using var stream = new FSEventStream ([directory], TimeSpan.Zero, FileEvents | UseExtendedData | WithDocId);
+				var documentId = new TaskCompletionSource<ulong> (TaskCreationOptions.RunContinuationsAsynchronously);
+				stream.Events += (_, args) => {
+					foreach (var evnt in args.Events) {
+						if (evnt.Path == path && evnt.Flags.HasFlag (ItemModified))
+							documentId.TrySetResult (evnt.DocId);
+					}
+				};
+				stream.SetDispatchQueue (queue);
+				var started = stream.Start ();
+				try {
+					Assert.That (started, Is.True);
+					File.AppendAllText (path, "changed");
+					Assert.That (documentId.Task.Wait (TimeSpan.FromSeconds (10)), Is.True, "No modification event received.");
+					Assert.That (documentId.Task.Result, Is.EqualTo (expectedId));
+				} finally {
+					if (started)
+						stream.Stop ();
+					stream.Invalidate ();
+				}
+			} finally {
+				File.Delete (path);
+				Directory.Delete (directory);
+			}
+		}
 
 		static void RunTest (FSEventStreamCreateFlags createFlags)
 		{
@@ -282,6 +330,7 @@ namespace MonoTouchFixtures.CoreServices {
 
 					if (_createFlags.HasFlag (UseExtendedData))
 						Assert.That (evnt.FileId, Is.GreaterThan (0));
+					Assert.That (evnt.DocId, Is.EqualTo (0), "DocId without WithDocId");
 
 					if (evnt.Flags.HasFlag (ItemCreated)) {
 						if (evnt.Flags.HasFlag (ItemIsFile)) {

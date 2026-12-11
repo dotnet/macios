@@ -2,11 +2,11 @@
   "author": "Microsoft",
   "name": "Aplikacja systemu macOS",
   "description": "Projekt służący do tworzenia aplikacji platformy .NET 6 dla systemu macOS",
-  "symbols/bundleId/displayName": "Bundle ID",
+  "symbols/bundleId/displayName": "Identyfikator pakietu",
   "symbols/bundleId/description": "Nadpisuje element CFBundleIdentifier w pliku Info.plist",
-  "symbols/minOSVersion/displayName": "Minimum OS version",
+  "symbols/minOSVersion/displayName": "Minimalna wersja systemu operacyjnego",
   "symbols/minOSVersion/description": "Nadpisuje element SupportedOSPlatformVersion w pliku projektu",
-  "symbols/Framework/description": "The target framework for the project.",
-  "symbols/Framework/choices/net12.0-macos/description": "Target net12.0-macos",
-  "symbols/Framework/choices/net11.0-macos/description": "Target net11.0-macos"
+  "symbols/Framework/description": "Platforma docelowa dla tego projektu.",
+  "symbols/Framework/choices/net12.0-macos/description": "Docelowy net12.0-macos",
+  "symbols/Framework/choices/net11.0-macos/description": "Docelowe net11.0-macos"
 }

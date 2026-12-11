@@ -11,13 +11,10 @@
 		<Nullable>enable</Nullable>
 	</PropertyGroup>
 
-	<Import Project="..\..\eng\Versions.props" />
-
 	<ItemGroup>
 		<PackageReference Include="Microsoft.DotNet.Cecil" Version="$(MicrosoftDotNetCecilPackageVersion)" />
 		<PackageReference Include="Microsoft.Win32.Registry" Version="5.0.0" Condition="'$(TargetFramework)' == 'netstandard2.0'" />
-
-		<ProjectReference Include="../../external/Xamarin.MacDev/Xamarin.MacDev/Xamarin.MacDev.csproj" />
+		<PackageReference Include="Microsoft.Apple.Tools.MaciOS" Version="$(MicrosoftAppleToolsMaciOSPackageVersion)" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -80,12 +77,6 @@
 		</Compile>
 		<Compile Include="../common/NullableAttributes.cs">
 			<Link>external/tools/common/NullableAttributes.cs</Link>
-		</Compile>
-		<Compile Include="../common/CSToObjCMap.cs">
-			<Link>external/tools/common/CSToObjCMap.cs</Link>
-		</Compile>
-		<Compile Include="../common/ObjCNameIndex.cs">
-			<Link>external/tools/common/ObjCNameIndex.cs</Link>
 		</Compile>
 		<Compile Include="../common/Optimizations.cs">
 			<Link>external/tools/common/Optimizations.cs</Link>
@@ -176,9 +167,6 @@
 		</Compile>
 		<Compile Include="../dotnet-linker/Steps/AttributeIteratorBaseStep.cs">
 			<Link>external/tools/dotnet-linker/Steps/AttributeIteratorBaseStep.cs</Link>
-		</Compile>
-		<Compile Include="../dotnet-linker/Steps/ComputeAOTArguments.cs">
-			<Link>external/tools/dotnet-linker/Steps/ComputeAOTArguments.cs</Link>
 		</Compile>
 		<Compile Include="../dotnet-linker/Steps/ComputeNativeBuildFlagsStep.cs">
 			<Link>external/tools/dotnet-linker/Steps/ComputeNativeBuildFlagsStep.cs</Link>

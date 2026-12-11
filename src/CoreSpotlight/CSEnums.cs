@@ -31,6 +31,7 @@ namespace CoreSpotlight {
 		QuotaExceeded = -1004,
 		/// <summary>The device does not support indexing.</summary>
 		IndexingUnsupported = -1005,
+		/// <summary>The expected client state didn't match the client state in the index.</summary>
 		MismatchedClientState = -1006,
 	}
 
@@ -66,11 +67,15 @@ namespace CoreSpotlight {
 		CompleteUntilFirstUserAuthentication,
 	}
 
+	/// <summary>Enumerates the ways a user can interact with a Spotlight search result or suggestion.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum CSUserInteraction : long {
+		/// <summary>The user selected the item.</summary>
 		Select,
+		/// <summary>The default interaction. This is the same as <see cref="Select" />.</summary>
 		Default = Select,
+		/// <summary>The user focused the item without selecting it.</summary>
 		Focus,
 	}
 }

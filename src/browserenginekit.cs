@@ -210,12 +210,17 @@ namespace BrowserEngineKit {
 		NSObject WeakDelegate { get; set; }
 	}
 
+	/// <summary>Enumerates the phases of a scroll update.</summary>
 	[TV (17, 4), NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum BEScrollViewScrollUpdatePhase : long {
+		/// <summary>The scrolling began.</summary>
 		Began,
+		/// <summary>The scrolling changed.</summary>
 		Changed,
+		/// <summary>The scrolling ended.</summary>
 		Ended,
+		/// <summary>The scrolling was cancelled.</summary>
 		Cancelled,
 	}
 
@@ -382,10 +387,13 @@ namespace BrowserEngineKit {
 
 	interface IBETextInputDelegate { }
 
+	/// <summary>Enumerates the states of a key press.</summary>
 	[TV (17, 4), NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum BEKeyPressState : long {
+		/// <summary>The key is pressed down.</summary>
 		Down = 1,
+		/// <summary>The key is released.</summary>
 		Up = 2,
 	}
 
@@ -406,39 +414,62 @@ namespace BrowserEngineKit {
 		double Timestamp { get; }
 	}
 
+	/// <summary>Enumerates the types of text interaction gestures.</summary>
 	[TV (17, 4), Mac (14, 4), iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum BEGestureType : long {
+		/// <summary>A loupe gesture.</summary>
 		Loupe = 0,
+		/// <summary>A tap with one finger.</summary>
 		OneFingerTap = 1,
+		/// <summary>A double tap followed by a hold.</summary>
 		DoubleTapAndHold = 2,
+		/// <summary>A double tap.</summary>
 		DoubleTap = 3,
+		/// <summary>A double tap with one finger.</summary>
 		OneFingerDoubleTap = 8,
+		/// <summary>A triple tap with one finger.</summary>
 		OneFingerTripleTap = 9,
+		/// <summary>A tap with two fingers.</summary>
 		TwoFingerSingleTap = 10,
+		/// <summary>A gesture with two fingers that selects a range of text.</summary>
 		TwoFingerRangedSelectGesture = 11,
+		/// <summary>A drag of the boundary of a phrase.</summary>
 		IMPhraseBoundaryDrag = 14,
+		/// <summary>A force touch.</summary>
 		ForceTouch = 15,
 	}
 
+	/// <summary>Enumerates the phases of a touch that changes a selection.</summary>
 	[TV (17, 4), Mac (14, 4), iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum BESelectionTouchPhase : long {
+		/// <summary>The touch started.</summary>
 		Started,
+		/// <summary>The touch moved.</summary>
 		Moved,
+		/// <summary>The touch ended.</summary>
 		Ended,
+		/// <summary>The touch ended while moving forward.</summary>
 		EndedMovingForward,
+		/// <summary>The touch ended while moving backward.</summary>
 		EndedMovingBackward,
+		/// <summary>The touch ended without moving.</summary>
 		EndedNotMoving,
 	}
 
+	/// <summary>Enumerates the flags that describe a text selection change.</summary>
 	[Flags]
 	[TV (17, 4), Mac (14, 4), iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum BESelectionFlags : ulong {
+		/// <summary>No flags.</summary>
 		None = 0x0,
+		/// <summary>The selected word is near the tap.</summary>
 		WordIsNearTap = 1uL << 0,
+		/// <summary>The selection's start and end were flipped.</summary>
 		SelectionFlipped = 1uL << 1,
+		/// <summary>The boundary of the phrase changed.</summary>
 		PhraseBoundaryChanged = 1uL << 2,
 	}
 
@@ -453,20 +484,27 @@ namespace BrowserEngineKit {
 		string [] AlternativeStrings { get; }
 	}
 
+	/// <summary>Enumerates the options for replacing text.</summary>
 	[TV (17, 4), NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Flags]
 	[Native]
 	public enum BETextReplacementOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>Underlines the replacement text.</summary>
 		AddUnderline = 1uL << 0,
 	}
 
+	/// <summary>Enumerates the modifier keys that can be held during a key press.</summary>
 	[TV (17, 4), NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Flags]
 	[Native]
 	public enum BEKeyModifierFlags : long {
+		/// <summary>No modifier keys.</summary>
 		None,
+		/// <summary>The Shift key.</summary>
 		Shift,
+		/// <summary>The Caps Lock key.</summary>
 		CapsLock,
 	}
 
@@ -954,15 +992,22 @@ namespace BrowserEngineKit {
 		NativeHandle Constructor (BEKeyEntry keyEntry);
 	}
 
+	/// <summary>Enumerates the information to include in a text document request.</summary>
 	[Flags]
 	[TV (17, 4), NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum BETextDocumentRequestOptions : long {
+		/// <summary>No information.</summary>
 		None = 0x0,
+		/// <summary>The text.</summary>
 		Text = 1L << 0,
+		/// <summary>The text with its attributes.</summary>
 		AttributedText = 1L << 1,
+		/// <summary>The rectangles of the text.</summary>
 		TextRects = 1L << 2,
+		/// <summary>The rectangles of the marked text.</summary>
 		MarkedTextRects = 1L << 5,
+		/// <summary>The ranges of text that were autocorrected.</summary>
 		AutocorrectedRanges = 1L << 7,
 	}
 
@@ -1093,39 +1138,62 @@ namespace BrowserEngineKit {
 		NSUrl ManifestUrl { get; }
 	}
 
+	/// <summary>Enumerates the pressed states of an accessibility element, such as a toggle button.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum BEAccessibilityPressedState : long {
+		/// <summary>The element has no pressed state.</summary>
 		Undefined = 0,
+		/// <summary>The element isn't pressed.</summary>
 		False,
+		/// <summary>The element is pressed.</summary>
 		True,
+		/// <summary>The element is partially pressed.</summary>
 		Mixed,
 	}
 
+	/// <summary>Enumerates the types of accessibility containers in web content.</summary>
 	[Flags]
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum BEAccessibilityContainerType : ulong {
+		/// <summary>Not a container.</summary>
 		None = 0x0,
+		/// <summary>A landmark region.</summary>
 		Landmark = 1uL << 0,
+		/// <summary>A table.</summary>
 		Table = 1uL << 1,
+		/// <summary>A list.</summary>
 		List = 1uL << 2,
+		/// <summary>A group of form controls.</summary>
 		Fieldset = 1uL << 3,
+		/// <summary>A dialog.</summary>
 		Dialog = 1uL << 4,
+		/// <summary>A tree.</summary>
 		Tree = 1uL << 5,
+		/// <summary>A frame.</summary>
 		Frame = 1uL << 6,
+		/// <summary>An article.</summary>
 		Article = 1uL << 7,
+		/// <summary>A group of semantically related content.</summary>
 		SemanticGroup = 1uL << 8,
+		/// <summary>A scrollable area.</summary>
 		ScrollArea = 1uL << 9,
+		/// <summary>An alert.</summary>
 		Alert = 1uL << 10,
+		/// <summary>A list of terms and their descriptions.</summary>
 		DescriptionList = 1uL << 11,
 	}
 
+	/// <summary>Enumerates the orientations of an accessibility element.</summary>
 	[TV (27, 0), Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum BEAccessibilityOrientation : long {
+		/// <summary>The orientation is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The element is oriented vertically.</summary>
 		Vertical,
+		/// <summary>The element is oriented horizontally.</summary>
 		Horizontal,
 	}
 
@@ -1245,31 +1313,40 @@ namespace BrowserEngineKit {
 		CVPixelBuffer GetBrowserAccessibilityImageData (NSDictionary attributes);
 	}
 
+	/// <summary>Enumerates the accessibility traits a browser engine can add to an element.</summary>
 	[BackingFieldType (typeof (ulong))]
 	[iOS (18, 0), TV (18, 0), MacCatalyst (18, 0), NoMac]
 	public enum BEAccessibilityTrait : long {
+		/// <summary>The element is a menu item.</summary>
 		[Field ("BEAccessibilityTraitMenuItem")]
 		MenuItem,
 
+		/// <summary>The element is a button that shows a pop-up menu.</summary>
 		[Field ("BEAccessibilityTraitPopUpButton")]
 		PopUpButton,
 
+		/// <summary>The element is a radio button.</summary>
 		[Field ("BEAccessibilityTraitRadioButton")]
 		RadioButton,
 
+		/// <summary>The element is read-only.</summary>
 		[Field ("BEAccessibilityTraitReadOnly")]
 		ReadOnly,
 
+		/// <summary>The element is a link that was already visited.</summary>
 		[Field ("BEAccessibilityTraitVisited")]
 		Visited,
 	}
 
+	/// <summary>Enumerates the accessibility notifications a browser engine can post.</summary>
 	[BackingFieldType (typeof (uint))]
 	[iOS (18, 0), TV (18, 0), MacCatalyst (18, 0), NoMac]
 	public enum BEAccessibilityNotification : long {
+		/// <summary>The selection changed.</summary>
 		[Field ("BEAccessibilitySelectionChangedNotification")]
 		SelectionChanged,
 
+		/// <summary>The value of an element changed.</summary>
 		[Field ("BEAccessibilityValueChangedNotification")]
 		Changed,
 	}
@@ -1430,12 +1507,17 @@ namespace BrowserEngineKit {
 		NativeHandle Constructor (string identifier, int hostPid);
 	}
 
+	/// <summary>Enumerates the decisions of a web content filter about whether content is permitted.</summary>
 	[NoTV, NoMac, iOS (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum BEWebContentFilterPermissionDecision : long {
+		/// <summary>The decision couldn't be made because of an error.</summary>
 		Error,
+		/// <summary>The content is allowed.</summary>
 		Allowed,
+		/// <summary>The content is denied.</summary>
 		Denied,
+		/// <summary>The decision is still pending.</summary>
 		Pending,
 	}
 

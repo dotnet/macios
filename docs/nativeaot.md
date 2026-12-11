@@ -62,6 +62,11 @@ because it's not possible to use `dotnet publish` when running from the IDE.
 
 ## Compatibility and limitations
 
+Assembly preparation generates exclusions for native libraries embedded in binding
+assemblies and, for device and desktop builds, bundle resources extracted into the
+app. These resources remain available for extraction without being embedded in the
+executable. Ordinary managed resources are preserved.
+
 There are no known issues specific to our platforms with NativeAOT; but the
 [limitations][2] are exactly the same as for other supported platforms.
 

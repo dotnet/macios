@@ -33,66 +33,89 @@ using CoreGraphics;
 
 namespace PencilKit {
 
+	/// <summary>Enumerates the types of eraser.</summary>
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[Native]
 	enum PKEraserType : long {
+		/// <summary>Erases whole strokes.</summary>
 		Vector,
+		/// <summary>Erases the part of the strokes that the eraser touches.</summary>
 		Bitmap,
+		/// <summary>Erases the part of the strokes that the eraser touches, using a fixed width.</summary>
 		[iOS (16, 4), MacCatalyst (16, 4)]
 		FixedWidthBitmap,
 	}
 
+	/// <summary>Enumerates the types of ink.</summary>
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	enum PKInkType {
+		/// <summary>A pen.</summary>
 		[Field ("PKInkTypePen")]
 		Pen,
 
+		/// <summary>A pencil.</summary>
 		[Field ("PKInkTypePencil")]
 		Pencil,
 
+		/// <summary>A marker.</summary>
 		[Field ("PKInkTypeMarker")]
 		Marker,
 
+		/// <summary>A monoline pen, which draws lines of uniform width.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("PKInkTypeMonoline")]
 		Monoline,
 
+		/// <summary>A fountain pen.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("PKInkTypeFountainPen")]
 		FountainPen,
 
+		/// <summary>A watercolor brush.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("PKInkTypeWatercolor")]
 		Watercolor,
 
+		/// <summary>A crayon.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("PKInkTypeCrayon")]
 		Crayon,
 
+		/// <summary>A reed pen.</summary>
 		[iOS (26, 0), Mac (26, 0), MacCatalyst (26, 0)]
 		[Field ("PKInkTypeReed")]
 		Reed,
 	}
 
+	/// <summary>Enumerates which kinds of input can draw on a canvas view.</summary>
 	[iOS (14, 0), NoMac]
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[Native]
 	enum PKCanvasViewDrawingPolicy : ulong {
+		/// <summary>The system picks the policy. If the tool picker is visible, it follows the user's drawing preference; otherwise only Apple Pencil draws, even if the user enabled finger drawing.</summary>
 		Default,
+		/// <summary>Both Apple Pencil and fingers draw.</summary>
 		AnyInput,
+		/// <summary>Only Apple Pencil draws, and fingers scroll.</summary>
 		PencilOnly,
 	}
 
+	/// <summary>Enumerates the versions of PencilKit content, which determine the features a drawing can use.</summary>
 	[iOS (17, 0)]
 	[Introduced (PlatformName.MacCatalyst, 17, 0)]
 	[Native]
 	public enum PKContentVersion : long {
+		/// <summary>The version with the pen, pencil, and marker inks, which supports the inks available in iOS 14 and earlier.</summary>
 		Version1 = 1,
+		/// <summary>The version with the inks introduced in iOS 17: monoline, fountain pen, watercolor, and crayon, in addition to those of the first version.</summary>
 		Version2 = 2,
+		/// <summary>The version with inks that support barrel-roll angle data.</summary>
 		[iOS (17, 4), Mac (14, 4), MacCatalyst (17, 4)]
 		Version3 = 3,
+		/// <summary>The version with the reed pen.</summary>
 		[iOS (26, 0), Mac (26, 0), MacCatalyst (26, 0)]
 		Version4 = 4,
+		/// <summary>The version that adds support for stroke render state. Content that uses it can't be read by versions that don't support stroke render state.</summary>
 		[iOS (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 		Version5 = 5,
 	}
@@ -886,21 +909,30 @@ namespace PencilKit {
 
 	interface IPKToolPickerDelegate { }
 
+	/// <summary>Enumerates the controls that are shown for a custom item of the tool picker.</summary>
 	[iOS (18, 0), MacCatalyst (18, 0), NoMac]
 	[Native]
 	[Flags]
 	enum PKToolPickerCustomItemControlOptions : ulong {
+		/// <summary>No width or opacity control.</summary>
 		None = 0,
+		/// <summary>A width control, if the item supports adjusting the width.</summary>
 		Width = 1 << 0,
+		/// <summary>An opacity control, if the item supports adjusting the color.</summary>
 		Opacity = 1 << 1,
 	}
 
+	/// <summary>Enumerates the visibility of a tool picker.</summary>
 	[iOS (26, 0), NoMac, MacCatalyst (26, 0)]
 	[Native]
 	public enum PKToolPickerVisibility : long {
+		/// <summary>The tool picker inherits its visibility from its context.</summary>
 		Inherited,
+		/// <summary>The tool picker is inactive.</summary>
 		Inactive,
+		/// <summary>The tool picker is hidden.</summary>
 		Hidden,
+		/// <summary>The tool picker is visible.</summary>
 		Visible,
 	}
 

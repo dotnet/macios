@@ -53,6 +53,14 @@ namespace Xamarin.MacDev.Tasks {
 				return true;
 			}
 
+			foreach (var nativeReference in NativeReferences) {
+				var kind = nativeReference.GetMetadata ("Kind");
+				if (!Enum.TryParse<NativeReferenceKind> (kind, out _))
+					Log.LogError (null, null, null, nativeReference.ItemSpec, 0, 0, 0, 0, MSBStrings.W0051, kind); // Unknown native reference type for '{0}'.
+			}
+			if (Log.HasLoggedErrors)
+				return false;
+
 			var nonexistent = nativeReferences.Where (v => !(Directory.Exists (v.ItemSpec) || File.Exists (v.ItemSpec)));
 			if (nonexistent.Any ()) {
 				foreach (var nonex in nonexistent)

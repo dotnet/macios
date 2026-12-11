@@ -327,7 +327,7 @@ namespace CoreText {
 		OverlappingCharacters = 13,
 		/// <summary>Typographic extras features, such as smart quotes and dashes.</summary>
 		TypographicExtras = 14,
-		/// <summary>Mathematical extras features, such as mathematical symbols and greek letters.</summary>
+		/// <summary>Mathematical extras features, such as mathematical symbols and Greek letters.</summary>
 		MathematicalExtras = 15,
 		/// <summary>Ornament set features, which select sets of decorative glyphs.</summary>
 		OrnamentSets = 16,

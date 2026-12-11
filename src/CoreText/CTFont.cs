@@ -46,17 +46,19 @@ namespace CoreText {
 	[Flags]
 	[Native]
 	// defined as CFOptionFlags (unsigned long [long] = nuint) - /System/Library/Frameworks/CoreText.framework/Headers/CTFont.h
+	/// <summary>Options used when creating new instances of the <see cref="CoreText.CTFont" /> class.</summary>
 	public enum CTFontOptions : ulong {
-		/// <summary>Use default options.</summary>
+		/// <summary>Use the default options.</summary>
 		Default = 0,
-		/// <summary>Prevents font activation.</summary>
+		/// <summary>Prevent automatic font activation. This option is only available on macOS.</summary>
 		PreventAutoActivation = 1 << 0,
+		/// <summary>Prevent automatic font download.</summary>
 		[SupportedOSPlatform ("tvos16.0")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("ios16.0")]
 		[SupportedOSPlatform ("maccatalyst")]
 		PreventAutoDownload = 1 << 1,
-		/// <summary>Give preferences to Apple/System fonts.</summary>
+		/// <summary>Prefer Apple system fonts when matching fonts.</summary>
 		PreferSystemFont = 1 << 2,
 	}
 

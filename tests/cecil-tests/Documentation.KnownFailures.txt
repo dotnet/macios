@@ -407,7 +407,6 @@ F:CoreNFC.NFCTagType.MiFare
 F:CoreSpotlight.CSSearchQuerySourceOptions.AllowMail
 F:CoreSpotlight.CSSearchQuerySourceOptions.Default
 F:CoreText.CTFontManagerScope.Persistent
-F:CoreText.CTFontOptions.PreventAutoDownload
 F:CoreText.CTFrameProgression.LeftToRight
 F:CoreVideo.CVFillExtendedPixelsCallBackDataStruct.FillCallBack
 F:CoreVideo.CVFillExtendedPixelsCallBackDataStruct.UserInfo

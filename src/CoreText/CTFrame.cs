@@ -45,11 +45,10 @@ namespace CoreText {
 	}
 
 	/// <summary>An enumeration whose values specify the fill rule used by a <see cref="CoreText.CTFrame" />.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum CTFramePathFillRule {
-		/// <summary>To be added.</summary>
+		/// <summary>Text is filled in the area that would be painted using the even-odd fill rule.</summary>
 		EvenOdd,
-		/// <summary>To be added.</summary>
+		/// <summary>Text is filled in the area that would be painted using the nonzero winding number fill rule.</summary>
 		WindingNumber,
 	}
 

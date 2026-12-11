@@ -79,7 +79,7 @@ namespace Xamarin.Tests {
 				// ILCompiler adds -lz when using the system zlib.
 				"/usr/lib/libz.1.dylib",
 			};
-			// ILCompiler adds GSS on all platforms except tvOS, and ComputeNativeBuildFlagsStep adds it for iOS and Mac Catalyst.
+			// ILCompiler adds GSS on all platforms except tvOS.
 			if (platform != ApplePlatform.TVOS)
 				rv.Add (Framework ("GSS"));
 			rv.Sort (StringComparer.Ordinal);

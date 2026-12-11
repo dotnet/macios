@@ -917,6 +917,7 @@ namespace Xamarin.Tests {
 		[TestCase (ApplePlatform.TVOS, "tvossimulator-arm64")]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64")]
 		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
+		[TestCase (ApplePlatform.MacOSX, "osx-x64;osx-arm64")]
 		public void StaticFrameworksNotInPostProcessing (ApplePlatform platform, string runtimeIdentifiers)
 		{
 			// https://github.com/dotnet/macios/issues/24840
@@ -935,6 +936,8 @@ namespace Xamarin.Tests {
 			// macOS and Mac Catalyst default to NoDSymUtil=true (dSYMs only generated when archiving),
 			// so explicitly disable it to test dSYM generation.
 			properties ["NoDSymUtil"] = "false";
+			if (runtimeIdentifiers.Contains (';'))
+				properties ["NoSymbolStrip"] = "false";
 
 			var result = DotNet.AssertBuild (project_path, properties);
 			var postProcessingItems = GetPostProcessingItems (result.BinLogPath);
@@ -947,6 +950,24 @@ namespace Xamarin.Tests {
 			// because it's a static library and won't be in the app bundle.
 			var staticFrameworkItems = postProcessingItems.Where (i => i.ItemSpec.Contains ("XStaticArTest")).ToList ();
 			Assert.That (staticFrameworkItems, Is.Empty, $"Static framework XStaticArTest should not be in post-processing items. All items:\n\t{string.Join ("\n\t", postProcessingItems.Select (i => i.ItemSpec))}");
+
+			if (runtimeIdentifiers.Contains (';')) {
+				var framework = Path.Combine (appPath, "Contents", "Frameworks", "XTest.framework", "XTest");
+				var originalFramework = Path.Combine (Configuration.SourceRoot, "tests", "test-libraries", ".libs", "macos", "XTest.framework", "XTest");
+				static long GetFileSize (string path)
+				{
+					var file = new FileInfo (path);
+					return (file.ResolveLinkTarget (true) as FileInfo ?? file).Length;
+				}
+				Assert.That (GetFileSize (framework), Is.LessThan (GetFileSize (originalFramework)), "Universal framework should be stripped");
+
+				var dsym = Path.Combine (Path.GetDirectoryName (appPath)!, "XTest.framework.dSYM");
+				Assert.That (dsym, Does.Exist, "Universal framework dSYM");
+				var frameworkUuids = AssertExecute ("xcrun", "dwarfdump", "--uuid", framework).ToString ().Split ('\n', StringSplitOptions.RemoveEmptyEntries).Select (line => line.Split (' ', StringSplitOptions.RemoveEmptyEntries) [1]).ToArray ();
+				var dsymBinary = Path.Combine (dsym, "Contents", "Resources", "DWARF", "XTest");
+				var dsymUuids = AssertExecute ("xcrun", "dwarfdump", "--uuid", dsymBinary).ToString ().Split ('\n', StringSplitOptions.RemoveEmptyEntries).Select (line => line.Split (' ', StringSplitOptions.RemoveEmptyEntries) [1]).ToArray ();
+				Assert.That (dsymUuids, Is.EquivalentTo (frameworkUuids), "Universal framework dSYM UUIDs");
+			}
 		}
 
 		[Test]

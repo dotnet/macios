@@ -25,6 +25,37 @@ namespace Xamarin.Tests {
 			Run (platform, runtimeIdentifiers, "Release", $"{platform}-NativeAOT", false, dict);
 		}
 
+		[TestCase (ApplePlatform.iOS, "ios-arm64")]
+		[TestCase (ApplePlatform.TVOS, "tvos-arm64")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
+		public void NativeAOT_DeadStripDylibs (ApplePlatform platform, string runtimeIdentifier)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
+
+			var projectPath = GetProjectPath ("SizeTestApp", runtimeIdentifiers: runtimeIdentifier, platform: platform, out var appPath, configuration: "Release");
+			var properties = GetDefaultProperties (runtimeIdentifier);
+			properties ["Configuration"] = "Release";
+			properties ["PublishAot"] = "true";
+			properties ["_IsPublishing"] = "true";
+			properties ["EnableCodeSigning"] = "false";
+			properties ["NoDSymUtil"] = "true";
+			properties ["TestDeadStripDylibs"] = "false";
+
+			Clean (projectPath);
+			DotNet.AssertBuild (projectPath, properties);
+			var dependencies = GetNativeDependencies (appPath);
+
+			// Use a clean build so the comparison does not depend on incremental native linking.
+			Clean (projectPath);
+			properties ["TestDeadStripDylibs"] = "true";
+			DotNet.AssertBuild (projectPath, properties);
+			var strippedDependencies = GetNativeDependencies (appPath);
+
+			Assert.That (strippedDependencies, Is.EqualTo (dependencies), "Adding -dead_strip_dylibs must not remove any native dependencies from SizeTestApp.");
+		}
+
 		[TestCase ("iOS-NativeAOT-DllImportSearchPaths", "NATIVEAOT_DLLIMPORT_SEARCH_PATHS", false)]
 		[TestCase ("iOS-NativeAOT-ReferenceNativeSymbol", null, true)]
 		[TestCase ("iOS-NativeAOT-CategoryFramework", "NATIVEAOT_CATEGORY_FRAMEWORKS", false)]
@@ -140,7 +171,7 @@ namespace Xamarin.Tests {
 			}
 		}
 
-		static void AssertNativeDependencies (string name, string appPath, bool update, string expectedDirectory)
+		static List<string> GetNativeDependencies (string appPath)
 		{
 			var dependencies = new List<string> ();
 			foreach (var file in Directory.EnumerateFiles (appPath, "*", SearchOption.AllDirectories)) {
@@ -155,7 +186,12 @@ namespace Xamarin.Tests {
 			}
 			dependencies.Sort (StringComparer.Ordinal);
 			Assert.That (dependencies, Is.Not.Empty, "No native library dependencies found in the app bundle.");
+			return dependencies;
+		}
 
+		static void AssertNativeDependencies (string name, string appPath, bool update, string expectedDirectory)
+		{
+			var dependencies = GetNativeDependencies (appPath);
 			var expectedFile = Path.Combine (expectedDirectory, $"{name}-native-dependencies.txt");
 			var expected = File.Exists (expectedFile) ? File.ReadAllLines (expectedFile) : [];
 			var report = string.Join ('\n', dependencies) + "\n";

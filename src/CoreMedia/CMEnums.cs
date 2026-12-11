@@ -309,13 +309,13 @@ namespace CoreMedia {
 	[Flags]
 	[MacCatalyst (13, 1)]
 	public enum CMBlockBufferFlags : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Allocate the memory block immediately, instead of when it's first needed.</summary>
 		AssureMemoryNow = (1 << 0),
-		/// <summary>To be added.</summary>
+		/// <summary>When creating a contiguous block buffer, always copy the data instead of referencing the source buffer.</summary>
 		AlwaysCopyData = (1 << 1),
-		/// <summary>To be added.</summary>
+		/// <summary>When referencing another block buffer, don't optimize the depth of the reference chain.</summary>
 		DontOptimizeDepth = (1 << 2),
-		/// <summary>To be added.</summary>
+		/// <summary>When referencing another block buffer, allow a reference to a block buffer that may not be populated yet.</summary>
 		PermitEmptyReference = (1 << 3),
 	}
 

@@ -77,8 +77,7 @@ namespace GameKit {
 
 	// untyped enum -> GKPublicConstants.h
 	/// <summary>An enumeration that allows data transmission to trade off speed for reliability.</summary>
-	/// <remarks>To be added.</remarks>
-	/// <altmember cref="GameKit.GKMatchSendDataMode" />
+	/// <seealso cref="GameKit.GKMatchSendDataMode" />
 	[Deprecated (PlatformName.iOS, 7, 0)]
 	[Deprecated (PlatformName.TvOS, 9, 0)]
 	[Deprecated (PlatformName.MacOSX, 10, 10)]

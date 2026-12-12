@@ -24,6 +24,13 @@ namespace MonoTouchFixtures.ObjCRuntime {
 		static extern bool class_addMethod (IntPtr cls, IntPtr name, IntPtr imp, string types);
 
 		[Test]
+		public void IsManagedBlockNull ()
+		{
+			var exception = Assert.Throws<ArgumentNullException> (() => BlockLiteral.IsManagedBlock (IntPtr.Zero));
+			Assert.That (exception.ParamName, Is.EqualTo ("block"), "ParamName");
+		}
+
+		[Test]
 		[BindingImpl (BindingImplOptions.Optimizable)]
 		public unsafe void SignatureA ()
 		{

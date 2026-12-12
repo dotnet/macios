@@ -444,7 +444,8 @@ namespace ObjCRuntime {
 			// Only capture the stack trace if requested explicitly, it has a very significant perf hit (monotouch-test is 3x slower).
 			if (!track_monoobject_with_stacktraces.HasValue)
 				track_monoobject_with_stacktraces = !string.IsNullOrEmpty (Environment.GetEnvironmentVariable ("MONOOBJECT_TRACKING_WITH_STACKTRACES"));
-			xamarin_bridge_log_monoobject (rv, track_monoobject_with_stacktraces.Value ? Environment.StackTrace : null);
+			using var stackTracePtr = new TransientString (track_monoobject_with_stacktraces.Value ? Environment.StackTrace : null);
+			xamarin_bridge_log_monoobject (rv, stackTracePtr);
 #endif
 
 			return rv;
@@ -467,8 +468,8 @@ namespace ObjCRuntime {
 		}
 
 #if TRACK_MONOOBJECTS
-		[DllImport ("__Internal", CharSet = CharSet.Auto)]
-		static extern void xamarin_bridge_log_monoobject (IntPtr mono_object, string stack_trace);
+		[DllImport ("__Internal")]
+		static extern void xamarin_bridge_log_monoobject (IntPtr mono_object, IntPtr stack_trace);
 #endif
 
 		static IntPtr MarshalStructure<T> (T value) where T : unmanaged

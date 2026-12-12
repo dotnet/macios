@@ -233,8 +233,14 @@ public partial class Generator : IMemberGatherer {
 		if (marshalTypes.TryGetMarshalType (mai.Type, out var mt))
 			return mt.Encoding;
 
-		if (mai.Type.IsValueType)
+		if (mai.Type.IsValueType) {
+			if (!formatted && mai.Type.Name.EndsWith ("_Blittable", StringComparison.Ordinal)) {
+				var nativeNameAttr = AttributeManager.GetCustomAttribute<ObjCRuntime.NativeNameAttribute> (mai.Type);
+				if (!string.IsNullOrEmpty (nativeNameAttr?.NativeName))
+					return nativeNameAttr.NativeName;
+			}
 			return PrimitiveType (mai.Type, formatted);
+		}
 
 		// Arrays are returned as NSArrays
 		if (mai.Type.IsArray)
@@ -254,7 +260,13 @@ public partial class Generator : IMemberGatherer {
 				return TypeManager.FormatType (null, elementType) + "*";
 			}
 
-			return (mai.IsOut ? "out " : "ref ") + elementType.Name;
+			var elementName = elementType.Name;
+			if (elementName.EndsWith ("_Blittable", StringComparison.Ordinal)) {
+				var nativeNameAttr = AttributeManager.GetCustomAttribute<ObjCRuntime.NativeNameAttribute> (elementType);
+				if (!string.IsNullOrEmpty (nativeNameAttr?.NativeName))
+					elementName = nativeNameAttr.NativeName;
+			}
+			return (mai.IsOut ? "out " : "ref ") + elementName;
 		}
 
 		// Pass "ValueType*" directly

@@ -1,0 +1,54 @@
+<Project>
+	<Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+	<PropertyGroup>
+		<TargetFramework>net$(BundledNETCoreAppTargetFrameworkVersion)-ios</TargetFramework>
+		<UseFloatingTargetPlatformVersion>true</UseFloatingTargetPlatformVersion>
+		<SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+		<OutputType>Exe</OutputType>
+		<ValidateSceneManifest>false</ValidateSceneManifest>
+		<RuntimeIdentifier>ios-arm64</RuntimeIdentifier>
+		<StandardOutputPath>$(MSBuildProjectDirectory)/stdout %24HOME `echo expanded` "quotes" 'apostrophes'.txt</StandardOutputPath>
+		<StandardErrorPath>$(MSBuildProjectDirectory)/stderr.txt</StandardErrorPath>
+	</PropertyGroup>
+	<ItemGroup>
+		<RuntimeEnvironmentVariable Include="IPAD_TEST_VARIABLE" Value="value with spaces" />
+		<RuntimeEnvironmentVariable Include="IPAD_SPECIAL_VARIABLE" Value="literal %24HOME %24(echo expanded) `echo expanded` &quot;quotes&quot; 'apostrophes' \backslash%3Bsecond" />
+	</ItemGroup>
+	<Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+	<Target Name="SetFixtureBundlePaths" AfterTargets="_GenerateBundleName">
+		<PropertyGroup>
+			<_AppBundleName>Test App</_AppBundleName>
+			<_AppBundlePath>$(MSBuildProjectDirectory)/input/Test App.app/</_AppBundlePath>
+			<_AppBundleManifestPath>$(_AppBundlePath)Info.plist</_AppBundleManifestPath>
+		</PropertyGroup>
+	</Target>
+	<!-- Create an unsigned fixture bundle instead of compiling an app or requiring signing credentials. -->
+	<Target Name="Build" DependsOnTargets="_ComputeTargetFrameworkMoniker;_GenerateBundleName">
+		<Error Condition="'$(FailBuild)' == 'true'" Text="Intentional build failure." />
+		<MakeDir Directories="$(_AppBundlePath)" />
+		<Copy SourceFiles="Info.plist" DestinationFiles="$(_AppBundleManifestPath)" />
+		<WriteLinesToFile File="$(_AppBundlePath)Test App" Lines="fixture executable" Overwrite="true" />
+		<WriteLinesToFile File="build-ran.txt" Lines="Build" />
+	</Target>
+	<Target Name="RecordWrapper" AfterTargets="_PrepareIPadAppOnMac;_PrepareRunIPadAppOnMac">
+		<WriteLinesToFile File="wrapper-path.txt" Lines="$(_IPadAppOnMacBundle)" Overwrite="true" />
+		<WriteLinesToFile File="wrapper-files.txt" Lines="@(FileWrites->'%(FullPath)')" Overwrite="true" />
+		<WriteLinesToFile File="run-command.txt" Lines="$(RunCommand)" Overwrite="true" />
+		<WriteLinesToFile File="run-arguments.txt" Lines="$(RunArguments)" Overwrite="true" />
+		<WriteLinesToFile File="run-directory.txt" Lines="$(RunWorkingDirectory)" Overwrite="true" />
+	</Target>
+	<Target Name="KeepOnlyMacDestination">
+		<ItemGroup>
+			<Devices Remove="@(Devices)" Condition="'%(Identity)' != '$(_IPadAppOnMacDeviceName)'" />
+		</ItemGroup>
+	</Target>
+	<Target Name="ReplaceLauncher" BeforeTargets="Run;RunIPadAppOnMac" Condition="'$(ReplaceLauncher)' == 'true'">
+		<WriteLinesToFile File="$(_IPadAppOnMacLaunchDirectory)launch.sh" Lines="echo launched &gt; launch-ran.txt" Overwrite="true" />
+		<PropertyGroup>
+			<RunCommand Condition="'$(TestRunCommand)' != ''">$(TestRunCommand)</RunCommand>
+		</PropertyGroup>
+	</Target>
+	<Target Name="RecordDevices" AfterTargets="ComputeAvailableDevices;KeepOnlyMacDestination">
+		<WriteLinesToFile File="devices.txt" Lines="@(Devices->'%(Identity)|%(Description)|%(Type)|%(UDID)|%(RuntimeIdentifier)')" Overwrite="true" />
+	</Target>
+</Project>

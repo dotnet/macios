@@ -149,11 +149,12 @@ Located in `msbuild/` directory:
 
 ### Localizable Build Messages
 
-All user-visible messages in `msbuild/Xamarin.MacDev.Tasks` and `tools/assembly-preparer`
+All user-visible messages in MSBuild targets, `msbuild/Xamarin.MacDev.Tasks`, and `tools/assembly-preparer`
 must come from an English `.resx` resource, such as
 `msbuild/Xamarin.Localization.MSBuild/MSBStrings.resx` or `tools/mtouch/Errors.resx`.
 This includes logged errors, warnings, informational messages, and exception messages
-shown to users. Do not hard-code these messages in C# or edit generated translations.
+shown to users. Use `MacDevMessage` with a resource name for messages in targets.
+Do not hard-code these messages in C# or targets, or edit generated translations.
 
 When adding diagnostic codes for changes targeting `main` (not backports),
 fetch the target branch and check the codes at its latest tip before choosing

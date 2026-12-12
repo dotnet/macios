@@ -278,6 +278,11 @@ typedef void (^outerBlock) (innerBlock callback);
 -(bool) nullableCallback: (void (^ __nullable)(int32_t magic_number))completionHandler;
 @end
 
+@interface GenericBlockTester<Element: NSObject *> : NSObject
+@property (readonly) Element (^callback) (Element first, Element second);
+@property (readonly) NSArray<Element> * (^nestedCallback) (NSArray<Element> *values, Element (^transform) (Element value));
+@end
+
 @interface FreedNotifier : NSObject {
 }
 -(void) dealloc;

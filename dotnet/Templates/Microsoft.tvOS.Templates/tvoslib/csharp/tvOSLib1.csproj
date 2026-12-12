@@ -11,4 +11,9 @@
     -->
     <IsTrimmable>true</IsTrimmable>
   </PropertyGroup>
+  <!--#if (Framework == "net12.0-tvos") -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.tvOS" Version="MICROSOFT_APPLE_PACKAGE_VERSION" />
+  </ItemGroup>
+  <!--#endif -->
 </Project>

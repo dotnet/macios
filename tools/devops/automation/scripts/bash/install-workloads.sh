@@ -91,7 +91,8 @@ done
 
 for platform in $DOTNET_PLATFORMS; do
   unzip -l "$DOTNET_NUPKG_DIR"/Microsoft."$platform".Bundle.*.zip
-  unzip "$DOTNET_NUPKG_DIR"/Microsoft."$platform".Bundle.*.zip -d tmpdir
+  # Each bundle contains the shared Microsoft.NET.Sdk.Apple manifest, so overwrite existing files instead of prompting.
+  unzip -o "$DOTNET_NUPKG_DIR"/Microsoft."$platform".Bundle.*.zip -d tmpdir
   rsync -av tmpdir/dotnet/sdk-manifests/* "${REPO_FOLDER}"/builds/downloads/dotnet-*/sdk-manifests/
 done
 find "${REPO_FOLDER}"/builds/downloads/dotnet-*

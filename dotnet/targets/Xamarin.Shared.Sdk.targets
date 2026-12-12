@@ -1364,14 +1364,29 @@
 		<PropertyGroup>
 			<_XamarinSdkRuntimePackDirectory>%(_XamarinFrameworkReference.RuntimePackPath)</_XamarinSdkRuntimePackDirectory>
 			<_XamarinRefPackageDirectory>%(_XamarinFrameworkReference.TargetingPackPath)</_XamarinRefPackageDirectory>
+			<_XamarinNugetPackageId Condition="'$(UsingApplePackageSdk)' == 'true'">$(_AppleRuntimePackageId)</_XamarinNugetPackageId>
+			<_XamarinNugetManagedPackageId Condition="'$(UsingApplePackageSdk)' == 'true'">$(_AppleManagedPackageId)</_XamarinNugetManagedPackageId>
+			<_XamarinSdkRuntimePackDirectory Condition="'$(UsingApplePackageSdk)' == 'true'">$(_AppleRuntimePackageDirectory)</_XamarinSdkRuntimePackDirectory>
+			<_XamarinRefPackageDirectory Condition="'$(UsingApplePackageSdk)' == 'true'">$(_AppleRefPackageDirectory)</_XamarinRefPackageDirectory>
 			<_XamarinNativeLibraryDirectory>$([MSBuild]::NormalizeDirectory('$(_XamarinSdkRuntimePackDirectory)/runtimes/$(RuntimeIdentifier)/native/'))</_XamarinNativeLibraryDirectory>
 			<_XamarinIncludeDirectory>$([MSBuild]::NormalizeDirectory('$(_XamarinSdkRuntimePackDirectory)/runtimes/$(RuntimeIdentifier)/native/'))</_XamarinIncludeDirectory>
 			<_XamarinRefAssemblyDirectory>$([MSBuild]::NormalizeDirectory('$(_XamarinRefPackageDirectory)/ref/$(_XamarinDotNetVersion)/'))</_XamarinRefAssemblyDirectory>
+			<_XamarinRefAssemblyDirectory Condition="'$(UsingApplePackageSdk)' == 'true'">$([MSBuild]::NormalizeDirectory('$(_XamarinRefPackageDirectory)/ref/$(_ApplePackageFramework)/'))</_XamarinRefAssemblyDirectory>
 			<_XamarinRefAssemblyPath>$(_XamarinRefAssemblyDirectory)$(_PlatformAssemblyName).dll</_XamarinRefAssemblyPath>
 
 			<_LibPartialStaticRegistrar Condition="'$(_XamarinRuntime)' == 'CoreCLR'">$(_XamarinNativeLibraryDirectory)Microsoft.$(_PlatformName).registrar.coreclr.a</_LibPartialStaticRegistrar>
 			<_LibPartialStaticRegistrar Condition="'$(_XamarinRuntime)' == 'NativeAOT'">$(_XamarinNativeLibraryDirectory)Microsoft.$(_PlatformName).registrar.nativeaot.a</_LibPartialStaticRegistrar>
 		</PropertyGroup>
+	</Target>
+
+	<!-- NuGet selects native assets per package, so RID fallback can otherwise include both device and simulator libraries. -->
+	<Target Name="_ResolveApplePackageRuntimeAssets"
+		AfterTargets="ResolvePackageAssets"
+		Condition="'$(UsingApplePackageSdk)' == 'true'">
+		<ItemGroup>
+			<NativeCopyLocalItems Remove="@(NativeCopyLocalItems)"
+				Condition="$([System.String]::Copy('%(NativeCopyLocalItems.NuGetPackageId)').StartsWith('Microsoft.$(_PlatformName).$(_XamarinDotNetVersion).Runtime.', StringComparison.OrdinalIgnoreCase)) And ('%(NativeCopyLocalItems.NuGetPackageId)' != '$(_AppleRuntimePackageId)' Or '%(NativeCopyLocalItems.Extension)' == '.h' Or '%(NativeCopyLocalItems.Extension)' == '.a')" />
+		</ItemGroup>
 	</Target>
 
 	<Target Name="_ComputeFrameworkAssemblies" DependsOnTargets="_ComputeVariables;ComputeResolvedFilesToPublishList">

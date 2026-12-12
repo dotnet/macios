@@ -46,7 +46,7 @@
     <LicenseFile>$(_RepositoryPath)/$(PackageLicenseFile)</LicenseFile>
   </PropertyGroup>
 
-  <ItemGroup Condition=" '$(PlatformPackageType)' == '' ">
+  <ItemGroup Condition=" '$(PlatformPackageType)' == '' and '$(IncludePackageContent)' != 'false' ">
     <None Include="$(_RepositoryPath)/LICENSE" Pack="true" PackagePath="/" />
     <None Include="$(MSBuildThisFileDirectory)Icon.png" Pack="true" PackagePath="/" />
     <Content Include="$(_packagePath)**" Pack="true" PackagePath="/" />

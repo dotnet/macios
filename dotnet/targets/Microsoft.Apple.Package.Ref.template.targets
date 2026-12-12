@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <_AppleRefPackageDirectory>$(MSBuildThisFileDirectory)..\</_AppleRefPackageDirectory>
+    <_ApplePackageFramework>@DOTNET_TFM@-@PLATFORM_LOWER@@API_VERSION@</_ApplePackageFramework>
+    <_AppleManagedPackageId>Microsoft.@PLATFORM@.@DOTNET_TFM@.Ref.@API_VERSION@</_AppleManagedPackageId>
+  </PropertyGroup>
+</Project>

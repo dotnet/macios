@@ -1,4 +1,28 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' And '$(TargetFrameworkVersion)' != '' And $([MSBuild]::VersionEquals('$(TargetFrameworkVersion)', '12.0')) And '$(TargetPlatformIdentifier)' == 'ios' And '@(PackageReference->WithMetadataValue('Identity', 'Microsoft.iOS'))' == ''">
+		<PackageReference Include="Microsoft.iOS" Version="$(MicrosoftiOSPackageVersion)" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' And '$(TargetFrameworkVersion)' != '' And $([MSBuild]::VersionEquals('$(TargetFrameworkVersion)', '12.0')) And '$(TargetPlatformIdentifier)' == 'tvos' And '@(PackageReference->WithMetadataValue('Identity', 'Microsoft.tvOS'))' == ''">
+		<PackageReference Include="Microsoft.tvOS" Version="$(MicrosofttvOSPackageVersion)" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' And '$(TargetFrameworkVersion)' != '' And $([MSBuild]::VersionEquals('$(TargetFrameworkVersion)', '12.0')) And '$(TargetPlatformIdentifier)' == 'macos' And '@(PackageReference->WithMetadataValue('Identity', 'Microsoft.macOS'))' == ''">
+		<PackageReference Include="Microsoft.macOS" Version="$(MicrosoftmacOSPackageVersion)" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' And '$(TargetFrameworkVersion)' != '' And $([MSBuild]::VersionEquals('$(TargetFrameworkVersion)', '12.0')) And '$(TargetPlatformIdentifier)' == 'maccatalyst' And '@(PackageReference->WithMetadataValue('Identity', 'Microsoft.MacCatalyst'))' == ''">
+		<PackageReference Include="Microsoft.MacCatalyst" Version="$(MicrosoftMacCatalystPackageVersion)" />
+	</ItemGroup>
+	<!-- The platform packages define _PlatformName, but their build files aren't imported during restore, and test projects use _PlatformName in project references -->
+	<PropertyGroup Condition="'$(_PlatformName)' == ''">
+		<_PlatformName Condition="'$(TargetPlatformIdentifier)' == 'ios'">iOS</_PlatformName>
+		<_PlatformName Condition="'$(TargetPlatformIdentifier)' == 'tvos'">tvOS</_PlatformName>
+		<_PlatformName Condition="'$(TargetPlatformIdentifier)' == 'macos'">macOS</_PlatformName>
+		<_PlatformName Condition="'$(TargetPlatformIdentifier)' == 'maccatalyst'">MacCatalyst</_PlatformName>
+	</PropertyGroup>
+	<!-- The platform packages we test with are usually prerelease versions, which makes packing stable test libraries fail with NU5104 -->
+	<PropertyGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' And '$(TargetFrameworkVersion)' != '' And $([MSBuild]::VersionEquals('$(TargetFrameworkVersion)', '12.0')) And '$(TargetPlatformIdentifier)' != ''">
+		<NoWarn>$(NoWarn);NU5104</NoWarn>
+	</PropertyGroup>
+
 	<ItemGroup Condition="'$(CUSTOM_DOTNET_VERSION)' != ''">
 		<FrameworkReference Update="Microsoft.NETCore.App" RuntimeFrameworkVersion="$(CUSTOM_DOTNET_VERSION)" />
 		<KnownFrameworkReference Update="Microsoft.NETCore.App" TargetingPackVersion="$(CUSTOM_DOTNET_VERSION)" />

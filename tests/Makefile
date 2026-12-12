@@ -1,6 +1,7 @@
 TOP = ..
 
 include $(TOP)/Make.config
+include $(TOP)/mk/xamarin.mk
 
 # Skip test-libraries without Xcode (requires native compilation with Xcode/clang)
 ifndef ONLY_SHARPIE
@@ -80,6 +81,7 @@ test.config: Makefile $(TOP)/Make.config $(TOP)/eng/Version.Details.xml
 	@printf "$(foreach platform,$(DOTNET_PLATFORMS_UPPERCASE),DOTNET_MIN_$(platform)_SDK_VERSION=$(DOTNET_MIN_$(platform)_SDK_VERSION)\\n)" | sed 's/^ //' >> $@
 	@printf "$(foreach platform,$(DOTNET_PLATFORMS_UPPERCASE),$(platform)_NUGET_OS_VERSION=$($(platform)_NUGET_OS_VERSION)\\n)" | sed 's/^ //' >> $@
 	@printf "NUGET_PRERELEASE_IDENTIFIER=$(NUGET_PRERELEASE_IDENTIFIER)\n" >> $@
+	@echo "MLAUNCH_PATH=$(abspath $(TOP))/packages/microsoft.tools.mlaunch/$(MLAUNCH_NUGET_VERSION)/mlaunch/bin/mlaunch" >> $@
 
 ## run targets = build + [install] + exec
 
@@ -155,10 +157,12 @@ else
 endif
 
 jenkins: $(XHARNESS_EXECUTABLE)
+	$(Q) $(MAKE) -C $(TOP)/tools/mlaunch download
 	$(Q) $(DOTNET) $< $(XHARNESS_VERBOSITY) --jenkins --rootdir $(CURDIR) --sdkroot $(XCODE_DEVELOPER_ROOT) --markdown-summary=$(abspath $(CURDIR))/TestSummary.md $(TESTS_EXTRA_ARGUMENTS) $(TESTS_PERIODIC_COMMAND)
 
 # This will launch xharness' interactive test runner in the system's default browser
 runner: $(XHARNESS_EXECUTABLE)
+	$(Q) $(MAKE) -C $(TOP)/tools/mlaunch download
 	@echo "Running xharness in server mode. Press Ctrl-C to exit (or click Quit / press Q in the browser page)"
 	$(Q) $(DOTNET) $< $(XHARNESS_VERBOSITY) --jenkins:server --rootdir $(CURDIR) --sdkroot $(XCODE_DEVELOPER_ROOT)
 

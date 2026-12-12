@@ -37,6 +37,16 @@ for platform in $DOTNET_PLATFORMS; do
     echo "\"microsoft.net.sdk.$CURRENT_LOWER\": \"$NUGET_VERSION_FULL/$MACIOS_MANIFEST_VERSION_BAND\"," >> "$WORKLOAD_DST"
 done
 
+var=$(make -C "$BUILD_SOURCESDIRECTORY/$BUILD_REPOSITORY_TITLE/tools/devops" print-variable VARIABLE=DOTNET_MAJOR_VERSION)
+if test "${var#*=}" = 12; then
+    case " $DOTNET_PLATFORMS " in
+    *" iOS "*|*" tvOS "*)
+        var=$(make -C "$BUILD_SOURCESDIRECTORY/$BUILD_REPOSITORY_TITLE/tools/devops" -f Makefile -f ../../mk/xamarin.mk print-variable VARIABLE=MLAUNCH_NUGET_VERSION)
+        echo "\"microsoft.net.sdk.apple\": \"${var#*=}/$MACIOS_MANIFEST_VERSION_BAND\"," >> "$WORKLOAD_DST"
+        ;;
+    esac
+fi
+
 # Remove the trailing comma from the last entry, because json :/
 sed -i '' '$ s/,$//' "$WORKLOAD_DST"
 

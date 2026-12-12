@@ -15907,8 +15907,6 @@ M:Network.NWWebSocketMetadata.SetPongHandler(CoreFoundation.DispatchQueue,System
 M:Network.NWWebSocketOptions.#ctor(Network.NWWebSocketVersion)
 M:Network.NWWebSocketOptions.AddSubprotocol(System.String)
 M:Network.NWWebSocketOptions.SetHeader(System.String,System.String)
-M:Network.NWWebSocketRequest.EnumerateAdditionalHeaders(System.Action{System.String,System.String})
-M:Network.NWWebSocketRequest.EnumerateSubprotocols(System.Action{System.String})
 M:Network.NWWebSocketResponse.#ctor(Network.NWWebSocketResponseStatus,System.String)
 M:Network.NWWebSocketResponse.SetHeader(System.String,System.String)
 M:NetworkExtension.INEAppPushDelegate.DidReceiveIncomingCall(NetworkExtension.NEAppPushManager,Foundation.NSDictionary)

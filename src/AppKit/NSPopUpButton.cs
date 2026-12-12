@@ -35,6 +35,12 @@ namespace AppKit {
 	public partial class NSPopUpButton {
 		/// <summary>Gets or sets the pop-up button cell associated with this control.</summary>
 		/// <value>The <see cref="NSPopUpButtonCell" /> used by this control.</value>
+		/// <remarks>
+		///   <para>This property is obsolete. Use the properties and methods on <see cref="NSPopUpButton" /> directly instead.</para>
+		/// </remarks>
+		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
+		[ObsoletedOSPlatform ("macos10.10")]
 		public new NSPopUpButtonCell Cell {
 			get { return (NSPopUpButtonCell) base.Cell; }
 			set { base.Cell = value; }

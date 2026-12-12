@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<!-- OneFuzz runs the fuzzers with a released .NET version, so we can't use the .NET version we build with. -->
+		<TargetFramework>net10.0</TargetFramework>
+		<AssemblyName>macios-fuzzing</AssemblyName>
+		<Nullable>enable</Nullable>
+		<IsPackable>false</IsPackable>
+		<!-- Build assembly-preparer for the same .NET version, and restore it into a separate directory so that we don't overwrite its normal restore output. -->
+		<AssemblyPreparerProperties>TargetFrameworks=net10.0;MSBuildProjectExtensionsPath=$(MSBuildThisFileDirectory)obj/assembly-preparer/</AssemblyPreparerProperties>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="SharpFuzz" Version="2.3.0" />
+		<ProjectReference Include="../../tools/assembly-preparer/assembly-preparer.csproj" SetTargetFramework="TargetFramework=net10.0" AdditionalProperties="$(AssemblyPreparerProperties)" />
+	</ItemGroup>
+
+	<!-- Restore doesn't use the ProjectReference's AdditionalProperties, so restore assembly-preparer with those properties ourselves. -->
+	<Target Name="RestoreAssemblyPreparer" AfterTargets="Restore">
+		<MSBuild Projects="../../tools/assembly-preparer/assembly-preparer.csproj" Targets="Restore" Properties="$(AssemblyPreparerProperties);MSBuildRestoreSessionId=$([System.Guid]::NewGuid())" />
+	</Target>
+</Project>

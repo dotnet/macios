@@ -89,7 +89,8 @@
 				Condition="'%(_ResolvedAssembliesToPublish.NuGetPackageId)' != ''" />
 			<_UserAssemblies Include="@(_ResolvedAssembliesToPublish)" Exclude="@(_NonUserAssemblies)" />
 			<PublishReadyToRunExclude Include="@(_UserAssemblies -> '%(Filename)%(Extension)')" />
-			<PublishReadyToRunCompositeRoots Include="System.Private.CoreLib.dll" KeepDuplicates="false" />
+			<PublishReadyToRunCompositeRoots Include="System.Private.CoreLib.dll" Condition="'$(MauiReadyToRunNonUserAssemblies)' != 'true'" KeepDuplicates="false" />
+			<PublishReadyToRunCompositeRoots Include="@(_NonUserAssemblies->'%(Filename)%(Extension)')" Condition="'$(MauiReadyToRunNonUserAssemblies)' == 'true'" KeepDuplicates="false" />
 		</ItemGroup>
 
 		<PropertyGroup>
@@ -105,7 +106,7 @@
 			<Output TaskParameter="Items" ItemName="_NonUserAssembliesWithHash" />
 			<Output TaskParameter="FilesHashed" PropertyName="_R2RInputFilesHashed" />
 		</GetCachedFileHash>
-		<Hash ItemsToHash="@(_NonUserAssembliesWithHash->'%(FileHash)')" IgnoreCase="false">
+		<Hash ItemsToHash="@(_NonUserAssembliesWithHash->'%(FileHash)');@(PublishReadyToRunCompositeRoots)" IgnoreCase="false">
 			<Output TaskParameter="HashResult" PropertyName="_R2RInputHash" />
 		</Hash>
 
@@ -118,6 +119,7 @@
 		<WriteLinesToFile Lines="$(_R2RInputHash)" File="$(_R2RInputHashFile)" Overwrite="true" WriteOnlyWhenDifferent="true" />
 
 		<ItemGroup>
+			<_ReadyToRunCompilerInputs Include="$(_R2RInputHashFile)" Condition="'$(_R2RInputHashChanged)' == 'true'" />
 			<FileWrites Include="$(_R2RInputHashFile)" />
 			<FileWrites Include="$(_R2RInputHashesCacheFile)" />
 		</ItemGroup>
@@ -138,8 +140,12 @@
 			Condition="'$(FilterReadyToRunAssemblies)' == 'true' And '$(_R2RInputHashChanged)' == 'false'"
 			AfterTargets="_PrepareForReadyToRunCompilation"
 			BeforeTargets="_CreateR2RImages">
-		<Touch Files="%(_ReadyToRunCompileList.OutputR2RImage)"
-			Condition="Exists('%(_ReadyToRunCompileList.OutputR2RImage)')" />
+		<!-- These are the outputs of _CreateR2RImages, AdditionalOutputs lists the component assemblies of a composite image. -->
+		<ItemGroup>
+			<_R2ROutputsToTouch Include="%(_ReadyToRunCompileList.OutputR2RImage);%(_ReadyToRunCompileList.OutputPDBImage);%(_ReadyToRunCompileList.AdditionalOutputs)" />
+		</ItemGroup>
+		<Touch Files="@(_R2ROutputsToTouch)"
+			Condition="Exists('%(_R2ROutputsToTouch.Identity)')" />
 	</Target>
 
 	<Target Name="_DedupUnrootedReadyToRunPublish"
@@ -203,6 +209,7 @@
 			<_R2RModule Update="@(_R2RModule)">
 				<SymbolName>RTR_HEADER_%(SanitizedName)</SymbolName>
 				<ObjectFile>%(NativeLinkerInputPath)</ObjectFile>
+				<BundleIdentifierSuffix>$([System.Text.RegularExpressions.Regex]::Replace ('%(ShortName)', '[^A-Za-z0-9.-]', '-'))</BundleIdentifierSuffix>
 				<FrameworkName>%(ShortName).r2r</FrameworkName>
 				<FrameworkPath>$(_R2RModuleIntermediateOutputPath)%(ShortName).r2r.framework</FrameworkPath>
 				<FrameworkOutput>$(_R2RModuleIntermediateOutputPath)%(ShortName).r2r.framework$(_R2RFrameworkBinaryInfix)/%(ShortName).r2r</FrameworkOutput>
@@ -259,7 +266,7 @@
 		<CompileAppManifest
 			SessionId="$(BuildSessionId)"
 			AppBundleName="%(_R2RModule.FrameworkName)"
-			ApplicationId="$(_BundleIdentifier).r2r.%(_R2RModule.ShortName)"
+			ApplicationId="$(_BundleIdentifier).r2r.%(_R2RModule.BundleIdentifierSuffix)"
 			BundleExecutable="%(_R2RModule.FrameworkName)"
 			CompiledAppManifest="%(_R2RModule.InfoPlistPath)"
 			DefaultSdkVersion="$(_SdkVersion)"

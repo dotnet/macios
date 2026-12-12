@@ -10331,8 +10331,6 @@ M:Foundation.NSObject.AddObserver(Foundation.NSObject,Foundation.NSString,Founda
 M:Foundation.NSObject.AddObserver(Foundation.NSObject,System.String,Foundation.NSKeyValueObservingOptions,System.IntPtr)
 M:Foundation.NSObject.AutomaticallyNotifiesObserversForKey(System.String)
 M:Foundation.NSObject.AwakeFromNib
-M:Foundation.NSObject.Bind(Foundation.NSString,Foundation.NSObject,System.String,AppKit.NSBindingOptions)
-M:Foundation.NSObject.Bind(Foundation.NSString,Foundation.NSObject,System.String,Foundation.NSDictionary)
 M:Foundation.NSObject.CancelPreviousPerformRequest(Foundation.NSObject,ObjCRuntime.Selector,Foundation.NSObject)
 M:Foundation.NSObject.CancelPreviousPerformRequest(Foundation.NSObject)
 M:Foundation.NSObject.CommitEditing

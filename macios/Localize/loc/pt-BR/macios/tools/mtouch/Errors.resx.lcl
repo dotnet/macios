@@ -4264,6 +4264,12 @@
         </Str>
         <Disp Icon="Str" />
       </Item>
+      <Item ItemId=";MX0187" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[Invalid {0} value '{1}'.]]></Val>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
       <Item ItemId=";MX1009" ItemType="0;.resx" PsrId="211" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[Could not copy the assembly '{0}' to '{1}': {2}]]></Val>
@@ -4736,7 +4742,7 @@
         <Str Cat="Text">
           <Val><![CDATA[The native linker failed to execute: {0}. Please file a bug report at https://github.com/dotnet/macios/issues/new]D;]A; 		]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[O vinculador nativo falhou ao executar: {0}. Registre um relatório de bug em https://github.com/dotnet/macios/issues/new]D;]A; 		]]></Val>
+            <Val><![CDATA[Falha ao executar o vinculador nativo: {0}. Registre um relatório de bugs em https://github.com/dotnet/macios/issues/new]D;]A; 		]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />

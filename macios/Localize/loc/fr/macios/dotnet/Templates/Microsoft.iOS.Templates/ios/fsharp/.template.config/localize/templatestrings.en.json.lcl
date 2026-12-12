@@ -41,7 +41,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Target net11.0-ios]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Cibler net11.0-ios]]></Val>
+            <Val><![CDATA[Cible net11.0-ios]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -158,7 +158,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Minimum OS version]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Version minimale du système d’exploitation]]></Val>
+            <Val><![CDATA[Version minimale du système d'exploitation]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />

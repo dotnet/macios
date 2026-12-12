@@ -50,7 +50,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Target net12.0-maccatalyst]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Destino de net12.0-maccatalyst]]></Val>
+            <Val><![CDATA[Destino Net12.0-maccatalyst]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />

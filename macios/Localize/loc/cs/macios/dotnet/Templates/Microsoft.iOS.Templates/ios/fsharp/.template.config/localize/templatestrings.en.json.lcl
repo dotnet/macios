@@ -158,7 +158,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Minimum OS version]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Minimální verze operačního systému]]></Val>
+            <Val><![CDATA[Minimální verze OS]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />

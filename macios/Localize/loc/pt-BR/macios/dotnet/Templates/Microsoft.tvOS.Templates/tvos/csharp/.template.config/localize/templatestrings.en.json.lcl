@@ -41,7 +41,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Target net11.0-tvos]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Direcionar para net11.0-tvos]]></Val>
+            <Val><![CDATA[Destino net11.0-tvos]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -50,7 +50,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Target net12.0-tvos]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Destino net12.0-tvos]]></Val>
+            <Val><![CDATA[Net12.0-ios de destino]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />

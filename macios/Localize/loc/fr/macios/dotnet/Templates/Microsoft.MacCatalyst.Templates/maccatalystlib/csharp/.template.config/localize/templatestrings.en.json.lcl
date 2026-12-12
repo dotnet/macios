@@ -41,7 +41,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Target net11.0-maccatalyst]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Cibler net11.0-maccatalyst]]></Val>
+            <Val><![CDATA[Cible net11.0-maccatalyst]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />

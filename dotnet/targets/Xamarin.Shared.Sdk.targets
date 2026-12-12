@@ -428,6 +428,8 @@
 				_IsMultiRidBuild=true;
 				_IsUniversalBuild=$(_IsUniversalBuild);
 				RuntimeIdentifiers=;
+				_UnpackedResourcesCache=$(_UnpackedResourcesCache);
+				_UnpackedResourcesCacheDirectory=$(_UnpackedResourcesCacheDirectory);
 				_ProcessedBundleResourcesPath=$(_ProcessedBundleResourcesPath);
 				_ProcessedContentPath=$(_ProcessedContentPath);
 				_ProcessedImageAssetsPath=$(_ProcessedImageAssetsPath);
@@ -556,6 +558,7 @@
 		<_PrepareAssembliesForPreparationDependsOnExtra>
 			$(_PrepareAssembliesForPreparationDependsOnExtra);
 			_GenerateLinkerDependencyCache;
+			_LoadUnpackedLibraryResources;
 		</_PrepareAssembliesForPreparationDependsOnExtra>
 		<_PrepareAssembliesForPostProcessingDependsOn>
 			$(_PrepareAssembliesForPostProcessingDependsOn);
@@ -732,6 +735,7 @@
 
 		<Warning Text="All assemblies must be processed by the linker when using NativeAOT. Please don't set neither the '$(_LinkModeProperty)' nor the 'TrimMode' property, so that the build can default to linking all assemblies." Condition="'$(_UseNativeAot)' == 'true' And '$(_LinkMode)' != 'Full'" />
 		<Error Text="The 'TrimExportAttributes' property must be either 'true', 'false', or unset." Condition="'$(TrimExportAttributes)' != '' And '$(TrimExportAttributes)' != 'true' And '$(TrimExportAttributes)' != 'false'" />
+		<Error Text="The 'TrimRegisterAttributes' property must be either 'true', 'false', or unset." Condition="'$(TrimRegisterAttributes)' != '' And '$(TrimRegisterAttributes)' != 'true' And '$(TrimRegisterAttributes)' != 'false'" />
 		<Error
 			Text="Export attributes can only be removed when Registrar=trimmable-static."
 			Condition="'$(TrimExportAttributes)' == 'true' And '$(Registrar)' != 'trimmable-static'"
@@ -826,11 +830,9 @@
 				DynamicRegistrationSupported=$(DynamicRegistrationSupported)
 				@(_CustomLinkFlags -> 'CustomLinkFlags=%(Identity)')
 				@(_DylibsToConvertToFrameworks -> 'DylibToConvertToFramework=%(Identity)')
-				EnableSGenConc=$(EnableSGenConc)
 				GenerateTrustedPlatformAssemblies=$(GenerateTrustedPlatformAssemblies)
 				@(_BundlerEnvironmentVariables -> 'EnvironmentVariable=Overwrite=%(Overwrite)|%(Identity)=%(Value)')
 				@(_XamarinFrameworkAssemblies -> 'FrameworkAssembly=%(Filename)')
-				Interpreter=$(MtouchInterpreter)
 				InlineClassGetHandle=$(InlineClassGetHandle)
 				InlineDlfcnMethods=$(InlineDlfcnMethods)
 				IntermediateLinkDir=$(IntermediateLinkDir)
@@ -871,6 +873,7 @@
 				TargetArchitectures=$(TargetArchitectures)
 				TargetFramework=$(_ComputedTargetFrameworkMoniker)
 				TrimExportAttributes=$(_TrimExportAttributes)
+				TrimRegisterAttributes=$(TrimRegisterAttributes)
 				TrimMode=$(TrimMode)
 				TypeMapAssemblyName=$(_TypeMapAssemblyName)
 				TypeMapFilePath=$(_TypeMapFilePath)
@@ -2013,7 +2016,7 @@
 			<!-- Mono requires zlib, iconv, icucore, and the "Compression framework" -->
 			<_MainLinkerFlags Include="-lz" />
 			<_MainLinkerFlags Include="-liconv" />
-			<_MainLinkerFlags Include="-lcompression" />
+			<_MainLinkerFlags Include="-lcompression" Exclude="@(_AssemblyLinkerFlags)" />
 			<_MainLinkerFlags Include="-licucore" />
 
 			<!-- In some cases ld may crash if -lobjc isn't passed -->

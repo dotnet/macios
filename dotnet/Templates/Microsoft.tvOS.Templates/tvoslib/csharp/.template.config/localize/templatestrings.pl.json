@@ -2,7 +2,7 @@
   "author": "Microsoft",
   "name": "Biblioteka klas systemu tvOS",
   "description": "Projekt służący do tworzenia biblioteki klas platformy .NET dla systemu tvOS",
-  "symbols/Framework/description": "The target framework for the project.",
-  "symbols/Framework/choices/net12.0-tvos/description": "Target net12.0-tvos",
-  "symbols/Framework/choices/net11.0-tvos/description": "Target net11.0-tvos"
+  "symbols/Framework/description": "Platforma docelowa dla tego projektu.",
+  "symbols/Framework/choices/net12.0-tvos/description": "Docelowy element net12.0-tvos",
+  "symbols/Framework/choices/net11.0-tvos/description": "Docelowe net11.0-tvos"
 }

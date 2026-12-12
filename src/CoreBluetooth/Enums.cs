@@ -37,17 +37,17 @@ namespace CoreBluetooth {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'CBManagerState' instead.")]
 	[Native]
 	public enum CBCentralManagerState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The state is unknown; an update is imminent.</summary>
 		Unknown = CBManagerState.Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The connection to the system Bluetooth service was momentarily lost; an update is imminent.</summary>
 		Resetting = CBManagerState.Resetting,
-		/// <summary>To be added.</summary>
+		/// <summary>The platform doesn't support the Bluetooth Low Energy role of the manager.</summary>
 		Unsupported = CBManagerState.Unsupported,
-		/// <summary>To be added.</summary>
+		/// <summary>The app isn't authorized to use the Bluetooth Low Energy role.</summary>
 		Unauthorized = CBManagerState.Unauthorized,
-		/// <summary>To be added.</summary>
+		/// <summary>Bluetooth is powered off.</summary>
 		PoweredOff = CBManagerState.PoweredOff,
-		/// <summary>To be added.</summary>
+		/// <summary>Bluetooth is powered on and available to use.</summary>
 		PoweredOn = CBManagerState.PoweredOn,
 	}
 
@@ -58,17 +58,17 @@ namespace CoreBluetooth {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'CBManagerState' instead.")]
 	[Native]
 	public enum CBPeripheralManagerState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The state is unknown; an update is imminent.</summary>
 		Unknown = CBManagerState.Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The connection to the system Bluetooth service was momentarily lost; an update is imminent.</summary>
 		Resetting = CBManagerState.Resetting,
-		/// <summary>To be added.</summary>
+		/// <summary>The platform doesn't support the Bluetooth Low Energy role of the manager.</summary>
 		Unsupported = CBManagerState.Unsupported,
-		/// <summary>To be added.</summary>
+		/// <summary>The app isn't authorized to use the Bluetooth Low Energy role.</summary>
 		Unauthorized = CBManagerState.Unauthorized,
-		/// <summary>To be added.</summary>
+		/// <summary>Bluetooth is powered off.</summary>
 		PoweredOff = CBManagerState.PoweredOff,
-		/// <summary>To be added.</summary>
+		/// <summary>Bluetooth is powered on and available to use.</summary>
 		PoweredOn = CBManagerState.PoweredOn,
 	}
 
@@ -123,40 +123,45 @@ namespace CoreBluetooth {
 	[ErrorDomain ("CBErrorDomain")]
 	[Native] // NSInteger -> CBError.h
 	public enum CBError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The same value as <see cref="CoreBluetooth.CBError.Unknown" />: an unknown error occurred.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The specified parameters are invalid.</summary>
 		InvalidParameters,
-		/// <summary>To be added.</summary>
+		/// <summary>The specified attribute handle is invalid.</summary>
 		InvalidHandle,
-		/// <summary>To be added.</summary>
+		/// <summary>The device isn't connected.</summary>
 		NotConnected,
-		/// <summary>To be added.</summary>
+		/// <summary>The device ran out of space.</summary>
 		OutOfSpace,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation was canceled.</summary>
 		OperationCancelled,
-		/// <summary>To be added.</summary>
+		/// <summary>The connection timed out.</summary>
 		ConnectionTimeout,
-		/// <summary>To be added.</summary>
+		/// <summary>The peripheral disconnected.</summary>
 		PeripheralDisconnected,
-		/// <summary>To be added.</summary>
+		/// <summary>The specified UUID isn't allowed.</summary>
 		UUIDNotAllowed,
-		/// <summary>To be added.</summary>
+		/// <summary>The peripheral is already advertising.</summary>
 		AlreadyAdvertising,
-		/// <summary>To be added.</summary>
+		/// <summary>The connection failed.</summary>
 		ConnectionFailed,
-		/// <summary>To be added.</summary>
+		/// <summary>The device has reached the maximum number of connections.</summary>
 		ConnectionLimitReached,
-		/// <summary>To be added.</summary>
+		/// <summary>The device is unknown.</summary>
 		UnknownDevice,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation isn't supported.</summary>
 		OperationNotSupported,
+		/// <summary>The remote device removed its pairing information.</summary>
 		PeerRemovedPairingInformation,
+		/// <summary>Encrypting the connection timed out.</summary>
 		EncryptionTimedOut,
+		/// <summary>The device is already paired with the maximum number of Bluetooth Low Energy devices.</summary>
 		TooManyLEPairedDevices = 16,
+		/// <summary>The app exceeded its budget for Bluetooth alerts while in the background.</summary>
 		LEGattExceededBackgroundNotificationLimit = 17,
+		/// <summary>The app is close to exceeding its budget for Bluetooth alerts while in the background.</summary>
 		LEGattNearBackgroundNotificationLimit = 18,
 		/// <summary>The channel sounding session configuration failed.</summary>
 		ChannelSoundingConfigurationFailed = 19,
@@ -169,41 +174,41 @@ namespace CoreBluetooth {
 	[ErrorDomain ("CBATTErrorDomain")]
 	[Native] // NSInteger -> CBError.h
 	public enum CBATTError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The ATT request succeeded.</summary>
 		Success = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The attribute handle is invalid.</summary>
 		InvalidHandle,
-		/// <summary>To be added.</summary>
+		/// <summary>The value of the attribute can't be read.</summary>
 		ReadNotPermitted,
-		/// <summary>To be added.</summary>
+		/// <summary>The value of the attribute can't be written.</summary>
 		WriteNotPermitted,
-		/// <summary>To be added.</summary>
+		/// <summary>The attribute protocol data unit (PDU) is invalid.</summary>
 		InvalidPdu,
-		/// <summary>To be added.</summary>
+		/// <summary>Reading or writing the value of the attribute requires authentication.</summary>
 		InsufficientAuthentication,
-		/// <summary>To be added.</summary>
+		/// <summary>The attribute server doesn't support the request.</summary>
 		RequestNotSupported,
-		/// <summary>To be added.</summary>
+		/// <summary>The specified offset is past the end of the value of the attribute.</summary>
 		InvalidOffset,
-		/// <summary>To be added.</summary>
+		/// <summary>Reading or writing the value of the attribute requires authorization.</summary>
 		InsufficientAuthorization,
-		/// <summary>To be added.</summary>
+		/// <summary>The prepare queue is full, because too many prepare write requests are queued.</summary>
 		PrepareQueueFull,
-		/// <summary>To be added.</summary>
+		/// <summary>No attribute was found in the specified range of attribute handles.</summary>
 		AttributeNotFound,
-		/// <summary>To be added.</summary>
+		/// <summary>The attribute can't be read with a read blob request.</summary>
 		AttributeNotLong,
-		/// <summary>To be added.</summary>
+		/// <summary>The encryption key size used to encrypt the link is too small.</summary>
 		InsufficientEncryptionKeySize,
-		/// <summary>To be added.</summary>
+		/// <summary>The length of the value of the attribute is invalid for the operation.</summary>
 		InvalidAttributeValueLength,
-		/// <summary>To be added.</summary>
+		/// <summary>The ATT request ran into an unlikely error and didn't complete.</summary>
 		UnlikelyError,
-		/// <summary>To be added.</summary>
+		/// <summary>Reading or writing the value of the attribute requires encryption.</summary>
 		InsufficientEncryption,
-		/// <summary>To be added.</summary>
+		/// <summary>The attribute type isn't a supported grouping attribute.</summary>
 		UnsupportedGroupType,
-		/// <summary>To be added.</summary>
+		/// <summary>There aren't enough resources to complete the ATT request.</summary>
 		InsufficientResources,
 	}
 
@@ -247,11 +252,11 @@ namespace CoreBluetooth {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum CBPeripheralManagerConnectionLatency : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Prioritizes rapid communication over battery life.</summary>
 		Low = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Balances communication frequency and battery life.</summary>
 		Medium,
-		/// <summary>To be added.</summary>
+		/// <summary>Prioritizes battery life over rapid communication.</summary>
 		High,
 	}
 

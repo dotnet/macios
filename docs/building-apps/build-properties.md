@@ -584,6 +584,29 @@ Set this property to `false` to preserve the attributes. Set it to `true` to
 require their removal; the build will fail if it detects that the attributes
 are needed at runtime.
 
+`TrimExportAttributes` does not control removal of `Foundation.RegisterAttribute`;
+use [`TrimRegisterAttributes`](#trimregisterattributes) instead.
+
+## TrimRegisterAttributes
+
+Controls whether assembly preparation can remove `Foundation.RegisterAttribute`
+instances when it is safe to do so.
+
+When this property is unset, the `trim-register-attributes` optimization applies,
+and that optimization is enabled by default. Set this property to `false` to keep
+these attributes, including when using NativeAOT.
+
+When `Registrar=trimmable-static` and dynamic registration is disabled, assembly
+preparation removes `Foundation.RegisterAttribute` from each binding type
+in a trimmed assembly when that type's `IsDirectBinding` value is known to be
+`true`. Other types keep the attribute. Runtime reflection will not find removed
+attributes.
+
+When set, this property takes precedence over the `trim-register-attributes`
+optimization in [`AppBundleExtraOptions`](#appbundleextraoptions). Setting either
+one to `true` does not force removal: attributes are only removed under the
+conditions above, and the build does not fail if they cannot be removed.
+
 ## EmbedOnDemandResources
 
 Controls where on-demand resource asset packs are placed, so that the on-demand
@@ -718,6 +741,23 @@ Default: set to `false` when `Optimize` is set to `true` (which is the default
 for `Release` builds), unless `$(EnableDiagnostics)` is enabled.
 
 [eventsource]: /dotnet/core/diagnostics/eventsource
+
+## FilterReadyToRunAssemblies
+
+Controls which assemblies are compiled with ReadyToRun when using CoreCLR.
+
+* `true`: Enables filtering. Currently, only `System.Private.CoreLib.dll`
+  is a ReadyToRun composite root. This current default keeps builds faster and
+  apps smaller, but more code may run interpreted. To compile all framework
+  and NuGet package assemblies while keeping user assemblies debuggable, leave
+  filtering enabled and set
+  [MauiReadyToRunNonUserAssemblies](#mauireadytorunnonuserassemblies) to `true`.
+* `false`: Disables filtering so all assemblies are compiled with ReadyToRun.
+
+Filtering is enabled by default for debug builds: [MmpDebug](#mmpdebug) on
+macOS or [MtouchDebug](#mtouchdebug) on other platforms. If the applicable
+property is unset, the `Debug` configuration is considered a debug build.
+This property only has an effect when ReadyToRun compilation is enabled.
 
 ## GenerateApplicationManifest
 
@@ -1062,6 +1102,28 @@ Valid values:
 
 For more information, see [Exception marshaling](/dotnet/ios/advanced-concepts/exception-marshaling) and [MarshalManagedExceptionMode](#marshalmanagedexceptionmode).
 
+## MauiReadyToRunNonUserAssemblies
+
+A boolean property that roots all framework and NuGet package assemblies
+in the ReadyToRun composite when
+[FilterReadyToRunAssemblies](#filterreadytorunassemblies) is `true`.
+User assemblies remain excluded from ReadyToRun so they stay debuggable.
+
+```xml
+<PropertyGroup>
+  <MauiReadyToRunNonUserAssemblies>true</MauiReadyToRunNonUserAssemblies>
+</PropertyGroup>
+```
+
+This can improve runtime performance at the cost of longer initial builds
+and larger apps. Changes to user assemblies alone still skip ReadyToRun
+compilation; changes to non-user assemblies or the composite roots require
+recompilation.
+
+The default is `false`. This property only has an effect when using CoreCLR
+with ReadyToRun compilation and assembly filtering enabled. Despite its
+name, it can also be used in mobile apps that do not use .NET MAUI.
+
 ## MdimportPath
 
 The full path to the `mdimport` tool.
@@ -1324,15 +1386,13 @@ no effect. A warning is shown when it is set to `true`.
 ## NoBindingEmbedding
 
 > [!WARNING]
-> Setting this property to `false` is currently deprecated and will produce a build error in .NET 12+.
+> Setting this property to `false` is not supported in .NET 12+ and produces a build error.
 
 A boolean property that specifies whether native libraries in binding projects should be embedded
 in the managed assembly, or put into a `.resources` directory next to the managed assembly.
 
-The default value is `true` (which means native libraries will _not_ be embedded in the managed assembly).
-
-> [!NOTE]
-> Xcframeworks won't work correctly if embedded inside the managed assembly (if this property is not `true`).
+The only supported value is `true` (the default), which means native libraries are put
+into a `.resources` directory (or `.resources.zip` file) next to the managed assembly.
 
 ## NoDSymUtil
 

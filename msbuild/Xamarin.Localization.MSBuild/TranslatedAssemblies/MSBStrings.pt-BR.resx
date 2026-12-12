@@ -13,100 +13,73 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="M0001" xml:space="preserve">
-        <value>A execução da ferramenta {0} foi iniciada com argumentos: {1}
-        </value>
+        <value>Execução de ferramenta externa iniciada #{0}: {1} {2}</value>
     </data>
   <data name="M0002" xml:space="preserve">
-        <value>A execução da ferramenta {0} foi concluída (código de saída = {1}).
-        </value>
-    </data>
-  <data name="E0003" xml:space="preserve">
-        <value>Erro ao executar a ferramenta '{0}': {1}
-        </value>
+        <value>Execução da ferramenta externa #{0} finalizada em {1} com código de saída {2}.</value>
     </data>
   <data name="E0004" xml:space="preserve">
-        <value>Falha ao coprojetar '{0}': {1}
-        </value>
+        <value>Falha ao assinar digitalmente '{0}': {1}</value>
     </data>
   <data name="E0005" xml:space="preserve">
-        <value>Falha ao coprojetar '{0}'
-        </value>
+        <value>Falha ao assinar digitalmente '{0}'</value>
     </data>
   <data name="E0006" xml:space="preserve">
-        <value>  '{0}' não localizado.
-        </value>
+        <value>  '{0}' não encontrado.</value>
     </data>
   <data name="E0007" xml:space="preserve">
-        <value>Erro ao carregar '{0}': formato de imagem desconhecido.
-        </value>
+        <value>Erro ao carregar '{0}': Formato de imagem desconhecido.</value>
     </data>
   <data name="E0008" xml:space="preserve">
-        <value>Dimensões do iTunesArtwork inválidas ({0} x {1}) para '{2}'.
-        </value>
+        <value>Dimensões inválidas do iTunesArtwork ({0}x{1}) para '{2}'.</value>
     </data>
   <data name="E0009" xml:space="preserve">
-        <value>Vários arquivos iTunesArtwork com as mesmas dimensões detectadas ({0} x {1}) para '{2}'.
-        </value>
+        <value>Múltiplos arquivos iTunesArtwork com as mesmas dimensões detectados ({0}x{1}) para '{2}'.</value>
     </data>
   <data name="E0010" xml:space="preserve">
-        <value>Erro ao carregar '{0}': {1}
-        </value>
+        <value>Erro ao carregar '{0}': {1}</value>
     </data>
   <data name="E0011" xml:space="preserve">
-        <value>Não foi possível analisar o valor de MinimumOSVersion '{0}'
-        </value>
+        <value>Não foi possível analisar o valor MinimumOSVersion '{0}'</value>
     </data>
   <data name="E0012" xml:space="preserve">
-        <value>Não foi possível analisar as TargetArchitectures '{0}'
-        </value>
+        <value>Não foi possível analisar TargetArchitectures '{0}'</value>
     </data>
   <data name="E0013" xml:space="preserve">
-        <value>O SDK do {0} para '{1}' não está instalado.
-        </value>
+        <value>O SDK {0} para '{1}' não está instalado.</value>
     </data>
   <data name="E0014" xml:space="preserve">
-        <value>O nome ({0}) do executável (CFBundleExecutable) não pode terminar com '.app', pois o iOS pode não conseguir iniciar o aplicativo.
-        </value>
+        <value>O nome do executável (CFBundleExecutable) ({0}) não pode terminar com '.app', pois o iOS pode falhar ao iniciar o aplicativo.</value>
     </data>
   <data name="W0016" xml:space="preserve">
-        <value>É possível usar um SDK do watchOS 4.3 fictício somente ao compilar para o watchOS.
-        </value>
+        <value>Só é possível simular o SDK watchOS 4.3 ao compilar para watchOS.</value>
     </data>
   <data name="M0017" xml:space="preserve">
-        <value>Todas as cargas http já são permitidas.
-        </value>
+        <value>Todas as cargas http já estão permitidas.</value>
     </data>
   <data name="M0018" xml:space="preserve">
-        <value>Cargas HTTP arbitrárias permitidas para dar suporte à depuração.
-        </value>
+        <value>Permitiu cargas HTTP arbitrárias para suportar a depuração.</value>
     </data>
   <data name="W0019" xml:space="preserve">
-        <value>As orientações do iPhone com suporte não foram definidas
-        </value>
+        <value>As orientações suportadas do iPhone não foram definidas</value>
     </data>
   <data name="W0020" xml:space="preserve">
-        <value>As orientações do iPhone com suporte não são pares correspondentes
-        </value>
+        <value>As orientações suportadas do iPhone não são pares correspondentes</value>
     </data>
   <data name="W0021" xml:space="preserve">
-        <value>As orientações do iPad com suporte não foram definidas
-        </value>
+        <value>As orientações suportadas do iPad não foram definidas</value>
     </data>
   <data name="W0022" xml:space="preserve">
-        <value>As orientações do iPad com suporte não são pares correspondentes
-        </value>
+        <value>As orientações suportadas do iPad não são pares correspondentes</value>
     </data>
   <data name="E0023" xml:space="preserve">
-        <value>Não é possível ter mais de um iTunesMetadata.plist.
-        </value>
+        <value>Não pode haver mais de 1 iTunesMetadata.plist.</value>
     </data>
   <data name="E0024" xml:space="preserve">
-        <value>Erro ao carregar o arquivo plist de Configurações '{0}/Settings.bundle/Root.plist': {1}.
-        </value>
+        <value>Erro ao carregar o arquivo plist de configurações '{0}/Settings.bundle/Root.plist': {1}.</value>
     </data>
   <data name="E0025" xml:space="preserve">
-        <value>Não foi possível analisar a versão do SDK '{0}'
-        </value>
+        <value>Não foi possível analisar a versão do SDK '{0}'</value>
     </data>
   <!-- E0026: not used anymore -->
   <!-- E0027: not used anymore -->
@@ -114,10 +87,7 @@
   <!-- E0029: not used anymore -->
   <!-- E0030: not used anymore -->
   <!-- E0031: not used anymore -->
-  <data name="E0032" xml:space="preserve">
-        <value>Não foi possível localizar o diretório bin do SDK
-        </value>
-    </data>
+  <!-- E0032: not used anymore -->
   <!-- E0033: not used anymore -->
   <!-- E0034: not used anymore -->
   <!-- E0035: not used anymore -->
@@ -130,564 +100,443 @@
   <!-- E0042: not used anymore -->
   <!-- E0043: not used anymore -->
   <data name="E0044" xml:space="preserve">
-        <value>Não foi possível localizar um lote de aplicativo do Xcode válido em '{0}'. Atualize a localização do SDK da Apple nas preferências do Visual Studio {1}.
-        </value>
+        <value>Não foi possível encontrar um pacote de aplicativo Xcode válido em '{0}'. Por favor, atualize a localização do seu SDK da Apple nas preferências do Visual Studio{1}.</value>
         <comment>The following are literal names and should not be translated: Xcode, Apple SDK, Visual Studio
 {0} - The selected Xcode / Apple SDK directory.</comment>
     </data>
   <data name="E0044v2" xml:space="preserve">
-        <value>Could not find a valid Xcode app bundle at '{0}'. Please verify that 'xcode-select -p' points to your Xcode installation. For more information see https://aka.ms/macios-missing-xcode.
-        </value>
+        <value>Não foi possível encontrar um pacote de aplicativo Xcode válido em '{0}'. Verifique se 'xcode-select -p' aponta para sua instalação do Xcode. Para obter mais informações, consulte https://aka.ms/macios-missing-xcode.</value>
         <comment>The following are literal names and should not be translated: Xcode</comment>
     </data>
   <data name="E0045" xml:space="preserve">
-        <value>Não foi possível localizar um caminho de desenvolvedor do Xcode utilizável válido
-        </value>
+        <value>Não foi possível encontrar um caminho válido e utilizável do desenvolvedor Xcode</value>
     </data>
   <data name="E0046" xml:space="preserve">
-        <value>Não foi possível localizar '{0}'
-        </value>
+        <value>Não foi possível localizar '{0}'</value>
     </data>
   <data name="M0047" xml:space="preserve">
-        <value>Pesquisando '{0}' em '{1}'
-        </value>
+        <value>Procurando por '{0}' em '{1}'</value>
     </data>
   <data name="E0048" xml:space="preserve">
-        <value>Plataforma SQL desconhecida: {0}
-        </value>
+        <value>Plataforma SDK desconhecida: {0}</value>
     </data>
   <data name="E0049" xml:space="preserve">
-        <value>Não foi possível localizar o perfil de provisionamento com um Nome ou um UUID igual a {0}.
-        </value>
+        <value>Não foi possível localizar o perfil de provisionamento com Nome ou UUID de {0}.</value>
     </data>
   <data name="E0050" xml:space="preserve">
-        <value>Opção de pesquisa desconhecida: {0}
-        </value>
+        <value>Opção de pesquisa desconhecida: {0}</value>
     </data>
   <data name="W0051" xml:space="preserve">
-        <value>Tipo de referência nativa desconhecido para '{0}'.
-        </value>
+        <value>Tipo de referência nativa desconhecido para '{0}'.</value>
     </data>
   <data name="W0052" xml:space="preserve">
-        <value>Não há suporte para referências nativas dinâmicas: '{0}'
-        </value>
+        <value>Referências nativas dinâmicas não são suportadas: '{0}'</value>
     </data>
   <data name="E0053" xml:space="preserve">
-        <value>Target architecture ARMv6 is no longer supported. Please select a supported architecture.
-        </value>
+        <value>A arquitetura de destino ARMv6 não é mais suportada. Selecione uma arquitetura suportada.</value>
     </data>
   <data name="W0054" xml:space="preserve">
-        <value>Falha ao criar o arquivo de resposta '{0}': {1}
-        </value>
+        <value>Falha ao criar arquivo de resposta '{0}': {1}</value>
     </data>
   <data name="E0055" xml:space="preserve">
-        <value>Não foi possível carregar o Info.plist: {0}
-        </value>
+        <value>Não foi possível carregar Info.plist: {0}</value>
     </data>
   <data name="E0057" xml:space="preserve">
-        <value>Arquiteturas inválidas: '{0}'.
-        </value>
+        <value>Arquiteturas inválidas: '{0}'.</value>
     </data>
   <data name="E0058" xml:space="preserve">
-        <value>Falha ao analisar as informações do dispositivo de destino.
-        </value>
+        <value>Falha ao analisar as informações do dispositivo alvo.</value>
     </data>
   <data name="E0059" xml:space="preserve">
-        <value>Não foi localizado nenhum dispositivo de destino.
-        </value>
+        <value>Nenhum dispositivo alvo encontrado.</value>
     </data>
   <data name="E0060" xml:space="preserve">
-        <value>Não foi localizada nenhuma informação sobre a arquitetura do dispositivo.
-        </value>
+        <value>Nenhuma informação de arquitetura do dispositivo encontrada.</value>
     </data>
   <data name="E0061" xml:space="preserve">
-        <value>Arquitetura de destino inválida: '{0}'
-        </value>
+        <value>Arquitetura de destino inválida: '{0}'</value>
     </data>
   <data name="E0062" xml:space="preserve">
-        <value>Não foi localizada nenhuma informação sobre o sistema operacional.
-        </value>
+        <value>Nenhuma informação do sistema operacional do dispositivo foi encontrada.</value>
     </data>
   <data name="E0063" xml:space="preserve">
-        <value>Não foi localizada nenhuma informação sobre o modelo do dispositivo.
-        </value>
+        <value>Nenhuma informação do modelo do dispositivo encontrada.</value>
     </data>
   <data name="E0064" xml:space="preserve">
-        <value>Não foi localizada nenhuma informação sobre versão do iOS.
-        </value>
+        <value>Nenhuma informação da versão do iOS encontrada.</value>
     </data>
   <data name="E0065" xml:space="preserve">
-        <value>O arquivo de regras de recursos '{0}' não foi localizado.
-        </value>
+        <value>Arquivo de regras de recursos '{0}' não encontrado.</value>
     </data>
   <data name="E0066" xml:space="preserve">
-        <value>Falha ao analisar a SdkVersion '{0}'.
-        </value>
+        <value>Falha ao analisar SdkVersion '{0}'.</value>
     </data>
   <data name="E0067" xml:space="preserve">
         <value>O Xcode 10 não dá suporte a aplicativos watchOS 1. Atualize para os aplicativos watchOS 2 ou use uma versão mais antiga do Xcode.</value>
     </data>
   <data name="E0068" xml:space="preserve">
-        <value>Uma instalação do Xcode &gt;= 6.2 é necessária para criar aplicativos WatchKit.
-        </value>
+        <value>Uma instalação do Xcode &gt;= 6.2 é necessária para compilar aplicativos WatchKit.</value>
     </data>
   <data name="E0069" xml:space="preserve">
-        <value>O iOS {0} não dá suporte ao WatchKit.
-        </value>
+        <value>O iOS {0} não suporta WatchKit.</value>
     </data>
   <data name="E0070" xml:space="preserve">
-        <value>Falha ao localizar o inicializador do WatchKit no lote de aplicativo do Xcode.
-        </value>
+        <value>Falha ao localizar o iniciador do WatchKit no pacote do aplicativo Xcode.</value>
     </data>
   <data name="W0071" xml:space="preserve">
-        <value>A Extensão do Aplicativo '{0}' tem uma CFBundleShortVersionString ({1}) que não corresponde à CFBundleShortVersionString do lote de aplicativo principal ({2})
-        </value>
+        <value>A Extensão do App '{0}' possui um CFBundleShortVersionString ({1}) que não corresponde ao CFBundleShortVersionString do pacote do aplicativo principal ({2})</value>
     </data>
   <data name="W0072" xml:space="preserve">
-        <value>A Extensão do Aplicativo '{0}' não especifica uma CFBundleVersion
-        </value>
+        <value>A Extensão do App '{0}' não especifica um CFBundleVersion</value>
     </data>
   <data name="W0073" xml:space="preserve">
-        <value>A Extensão do Aplicativo '{0}' tem uma CFBundleVersion ({1}) que não corresponde à CFBundleVersion do lote de aplicativo principal ({2})
-        </value>
+        <value>A Extensão do App '{0}' possui um CFBundleVersion ({1}) que não corresponde ao CFBundleVersion do pacote do aplicativo principal ({2})</value>
     </data>
   <data name="W0074" xml:space="preserve">
-        <value>A Extensão do Aplicativo '{0}' tem um valor de NSExtensionPointIdentifier não reconhecido ('{1}').
-        </value>
+        <value>A Extensão do App '{0}' possui um valor NSExtensionPointIdentifier não reconhecido ('{1}').</value>
     </data>
   <data name="W0075" xml:space="preserve">
-        <value>O Aplicativo Watch '{0}' não especifica uma CFBundleShortVersionString
-        </value>
+        <value>O App do Watch '{0}' não especifica um CFBundleShortVersionString</value>
     </data>
   <data name="W0076" xml:space="preserve">
-        <value>O Aplicativo Watch '{0}' tem uma CFBundleShortVersionString ({1}) que não corresponde à CFBundleShortVersionString do lote de aplicativo principal ({2})
-        </value>
+        <value>O App do Watch '{0}' possui um CFBundleShortVersionString ({1}) que não corresponde ao CFBundleShortVersionString do pacote do aplicativo principal ({2})</value>
     </data>
   <data name="W0077" xml:space="preserve">
-        <value>O Aplicativo Watch '{0}' não especifica uma CFBundleVersion
-        </value>
+        <value>O App do Watch '{0}' não especifica um CFBundleVersion</value>
     </data>
   <data name="W0078" xml:space="preserve">
-        <value>O Aplicativo Watch '{0}' tem uma CFBundleVersion ({1}) que não corresponde à CFBundleVersion do lote de aplicativo principal ({2})
-        </value>
+        <value>O App do Watch '{0}' possui um CFBundleVersion ({1}) que não corresponde ao CFBundleVersion do pacote do aplicativo principal ({2})</value>
     </data>
   <data name="W0079" xml:space="preserve">
-        <value>A Extensão Watch '{0}' não especifica uma CFBundleShortVersionString)
-        </value>
+        <value>A Extensão do Watch '{0}' não especifica um CFBundleShortVersionString)</value>
     </data>
   <data name="W0080" xml:space="preserve">
-        <value>A Extensão Watch '{0}' tem uma CFBundleShortVersionString ({1}) que não corresponde à CFBundleShortVersionString do lote de aplicativo principal ({2})
-        </value>
+        <value>A Extensão do Watch '{0}' possui um CFBundleShortVersionString ({1}) que não corresponde ao CFBundleShortVersionString do pacote do aplicativo principal ({2})</value>
     </data>
   <data name="W0081" xml:space="preserve">
-        <value>A Extensão Watch '{0}' não especifica uma CFBundleVersion
-        </value>
+        <value>A Extensão do Watch '{0}' não especifica um CFBundleVersion</value>
     </data>
   <data name="W0082" xml:space="preserve">
-        <value>A Extensão Watch '{0}' tem uma CFBundleVersion ({1}) que não corresponde à CFBundleVersion do lote de aplicativo principal ({2})
-        </value>
+        <value>A Extensão do Watch '{0}' possui um CFBundleVersion ({1}) que não corresponde ao CFBundleVersion do pacote do aplicativo principal ({2})</value>
     </data>
   <!-- E0083: not used anymore -->
   <data name="E0084" xml:space="preserve">
-        <value>Não foi possível localizar o SDK '{1}' do {0} no caminho '{}'
-        </value>
+        <value>Não foi possível localizar o SDK {0} '{1}' no caminho '{}'</value>
     </data>
-  <data name="E0085" xml:space="preserve">
-        <value>Não foi possível localizar o caminho usr do SDK '{1}' do {0} em '{2}'
-        </value>
-        <comment>The provided SDK path is missing a 'usr' directory. The following are literal names and should not be translated: SDK, usr
-{0} - The platform name, such as 'iOS'.
-{1} - The version number of the SDK.
-{2} - The file path of the SDK.</comment>
-    </data>
+  <!-- E0085: not used anymore -->
   <data name="E0086" xml:space="preserve">
-        <value>Não foi possível localizar um caminho do desenvolvedor do Xcode válido
-        </value>
+        <value>Não foi possível encontrar um caminho válido de desenvolvedor do Xcode</value>
     </data>
   <!-- E0087: not used anymore -->
   <!-- E0088: not used anymore -->
   <data name="E0089" xml:space="preserve">
-        <value>Plataforma não reconhecida: {0}
-        </value>
+        <value>Plataforma não reconhecida: {0}</value>
     </data>
   <data name="W0090" xml:space="preserve">
-        <value>O ativo não faz parte de um catálogo de ativos: {0}
-        </value>
+        <value>Ativo não faz parte de um catálogo de ativos: {0}</value>
     </data>
   <data name="E0091" xml:space="preserve">
-        <value>Arquivo não localizado: {0}
-        </value>
+        <value>Arquivo não encontrado: {0}</value>
     </data>
   <data name="E0092" xml:space="preserve">
-        <value>JSON inválido: {0}
-        </value>
+        <value>JSON inválido: {0}</value>
     </data>
   <data name="E0093" xml:space="preserve">
-        <value>O arquivo Info.plist parcial não foi gerado: {0}
-        </value>
+        <value>Arquivo parcial Info.plist não foi gerado: {0}</value>
     </data>
   <data name="E0094" xml:space="preserve">
-        <value>Falha ao carregar o arquivo de log de {0} '{1}': {2}
-        </value>
+        <value>Falha ao carregar o arquivo de log {0} `{1}`: {2}</value>
         <comment>A general failure message if a log file wasn't able to be loaded.
 {0} - The command-line tool that generated the log.
 {1} - The file path to the log.
 {2} - Further detail about the failure.</comment>
     </data>
   <data name="W0095" xml:space="preserve">
-        <value>Falha ao analisar a saída da altool: {0}.
-            Saída: {1}
-        </value>
+        <value>Falha ao analisar a saída do altool: {0}.
+            Saída: {1}</value>
     </data>
   <!-- E0096: not used anymore -->
   <data name="E0097" xml:space="preserve">
-        <value>Não foi especificado nenhum arquivo de definição de API.
-        </value>
+        <value>Nenhum arquivo de definição de API especificado.</value>
     </data>
   <data name="E0098" xml:space="preserve">
-        <value>{0} com falha.
-        </value>
+        <value>{0} Falhou.</value>
         <comment>A general error message that a command-line tool failed.
 {0} - The file path to the command-line tool.</comment>
     </data>
   <data name="E0099" xml:space="preserve">
-        <value>  Recurso de pacote '{0}' não localizado no disco (ele deveria estar em '{1}')
-        </value>
+        <value>  Recurso do pacote '{0}' não encontrado no disco (deve estar em '{1}')</value>
     </data>
   <data name="E0100" xml:space="preserve">
-        <value>O caminho '{0}' resultaria em um arquivo fora do lote de aplicativo e não pode ser usado.
-        </value>
+        <value>O caminho '{0}' resultaria em um arquivo fora do pacote do aplicativo e não pode ser usado.</value>
     </data>
   <data name="E0101" xml:space="preserve">
-        <value>Os arquivos Info.plist devem ter a Ação de Build 'None'.
-        </value>
+        <value>Arquivos Info.plist devem ter a Ação de Compilação definida como 'None'.</value>
     </data>
   <data name="E0102" xml:space="preserve">
-        <value>O nome '{0}' é reservado e não pode ser usado.
-        </value>
+        <value>O nome '{0}' é reservado e não pode ser usado.</value>
     </data>
   <data name="W0103" xml:space="preserve">
-        <value>Foi localizado um diretório dentro do diretório de Estruturas que não é uma estrutura: {0}
-        </value>
+        <value>Encontrado um diretório dentro do diretório de Estruturas que não é uma estrutura: {0}</value>
     </data>
   <data name="W0104" xml:space="preserve">
-        <value>A estrutura {0} não contém um binário nomeado {1}
-        </value>
+        <value>A estrutura {0} não contém um binário chamado {1}</value>
     </data>
   <data name="M0105" xml:space="preserve">
-        <value>Não foi localizado nenhum diretório de Estruturas.
-        </value>
+        <value>Nenhum diretório de Estruturas encontrado.</value>
     </data>
   <data name="W0106" xml:space="preserve">
-        <value>Não foi possível determinar o valor da chave de manifesto '{0}'
-        </value>
+        <value>Não foi possível determinar o valor para a chave do manifesto '{0}'</value>
     </data>
   <data name="E0107" xml:space="preserve">
-        <value>Erro ao carregar o arquivo de modelo Info.plist parcial '{0}': {1}
-        </value>
+        <value>Erro ao carregar o arquivo de modelo parcial Info.plist '{0}': {1}</value>
     </data>
   <data name="W0108b" xml:space="preserve">
-        <value>Cannot expand $(TeamIdentifierPrefix) in Entitlements.plist without a provisioning profile for key '{0}' with value '{1}'.</value>
+        <value>Não é possível expandir $(TeamIdentifierPrefix) em Entitlements.plist sem um perfil de provisionamento para a chave ''{0}'' com o valor ''{1}''.</value>
     </data>
   <data name="W0109b" xml:space="preserve">
-        <value>Cannot expand $(AppIdentifierPrefix) in Entitlements.plist without a provisioning profile for key '{0}' with value '{1}'.</value>
-    </data>
-  <data name="W0110" xml:space="preserve">
-        <value>Os direitos do iCloud, como '{0}', exigem um Perfil de Provisionamento.
-        </value>
-    </data>
-  <data name="W0111" xml:space="preserve">
-        <value>O direito do iCloud '{0}' não é suportado pelo Perfil de Provisionamento.
-        </value>
+        <value>Não é possível expandir $(AppIdentifierPrefix) em Entitlements.plist sem um perfil de provisão para a chave ''{0}'' com o valor ''{1}''.</value>
     </data>
   <data name="E0112" xml:space="preserve">
-        <value>O modelo Entitlements.plist '{0}' não foi localizado.
-        </value>
+        <value>Modelo Entitlements.plist '{0}' não encontrado.</value>
     </data>
   <data name="E0113" xml:space="preserve">
-        <value>Erro ao carregar o modelo Entitlements.plist '{0}': {1}
-        </value>
+        <value>Erro ao carregar o modelo Entitlements.plist '{0}': {1}</value>
     </data>
   <data name="E0114" xml:space="preserve">
-        <value>Erro ao gravar o arquivo xcent '{0}': {1}
-        </value>
+        <value>Erro ao gravar o arquivo xcent '{0}': {1}</value>
     </data>
   <data name="E0115" xml:space="preserve">
-        <value>Erro ao gravar o arquivo archived-expanded-entitlements.xcent: {0}
-        </value>
-    </data>
-  <data name="M0116" xml:space="preserve">
-        <value>A execução da ferramenta {0} foi concluída.
-        </value>
+        <value>Erro ao escrever o arquivo archived-expanded-entitlements.xcent: {0}</value>
     </data>
   <data name="E0117" xml:space="preserve">
-        <value>{0} foi encerrado com o código {1}
-        </value>
+        <value>{0} saiu com o código {1}</value>
     </data>
   <data name="E0118" xml:space="preserve">
-        <value>{0} saiu com código {1}:
+        <value>{0} saiu com o código {1}:
 {2}</value>
     </data>
   <data name="M0119" xml:space="preserve">
-        <value>Ignorando `{0}' como o arquivo de saída. `{1}' é mais recente.
-        </value>
+        <value>Ignorando `{0}' pois o arquivo de saída, `{1}', é mais recente.</value>
         <comment>Skipping a build operation, since the destination file is newer than the source file.
 {0} - The destination file.
 {1} - The source file.</comment>
     </data>
   <data name="E0120" xml:space="preserve">
-        <value>Erro ao salvar `{0}': {1}
-        </value>
+        <value>Erro ao salvar '{0}': {1}</value>
     </data>
   <data name="M0121" xml:space="preserve">
-        <value>Criando o pacote de recursos de associação: {0}
-        </value>
+        <value>Criando pacote de recursos de vinculação: {0}</value>
     </data>
   <data name="E0122" xml:space="preserve">
-        <value>Erro ao carregar '{0}'
-        </value>
+        <value>Erro ao carregar '{0}'</value>
     </data>
   <data name="E0123" xml:space="preserve">
-        <value>Falha na criação do pacote. Não foi possível analisar os argumentos extras.
-        </value>
+        <value>Falha na criação do pacote. Não foi possível analisar argumentos extras.</value>
     </data>
   <data name="E0124" xml:space="preserve">
-        <value>A identidade '{0}' não corresponde a nenhum par certificado/chave privada válido no conjunto de chaves padrão.
-        </value>
+        <value>A identidade '{0}' não corresponde a nenhum par de chaves privadas/de certificado válido no conjunto de chaves padrão.</value>
         <comment>A failure to sign the iOS application, due to a missing certificate/private key. Xcode has an identical error message, see: https://developer.apple.com/library/archive/technotes/tn2250/_index.html#//apple_ref/doc/uid/DTS40009933-CH1-TNTAG40-WHAT_DOES__VALID_SIGNING_IDENTITY_NOT_FOUND__MEAN_AND_HOW_DO_I_RESOLVE_IT_
 {0} - The name of the identity, such as 'iPhone Developer'.</comment>
     </data>
   <data name="M0125" xml:space="preserve">
-        <value>Identidade de assinatura detectada:
-        </value>
+        <value>Identidade de assinatura detectada:</value>
     </data>
   <data name="M0126" xml:space="preserve">
-        <value>O certificado '{0}' não corresponde a nenhum dos prefixos '{1}'.
-        </value>
+        <value>O certificado '{0}' não corresponde a nenhum dos prefixos '{1}'.</value>
     </data>
   <data name="M0127" xml:space="preserve">
-        <value>O certificado '{0}' expirou ({1})
-        </value>
+        <value>O certificado '{0}' expirou ({1})</value>
     </data>
   <data name="E0128" xml:space="preserve">
-        <value>Não foi localizada nenhuma chave de assinatura de código do {0} válida no conjunto de chaves. Você precisa solicitar um certificado de codesignação em https://developer.apple.com.
-        </value>
+        <value>Nenhuma chave válida de assinatura de código {0} foi encontrada no chaveiro. Você precisa solicitar um certificado de assinatura de código em https://developer.apple.com.</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.</comment>
     </data>
   <data name="M0129" xml:space="preserve">
-        <value>O certificado '{0}' não corresponde a '{1}'.
-        </value>
+        <value>O certificado '{0}' não corresponde a '{1}'.</value>
     </data>
   <data name="E0130" xml:space="preserve">
-        <value>A chave de assinatura de código '{1}' do {0} não foi localizada no conjunto de chaves.
-        </value>
+        <value>A chave de assinatura de código {0} '{1}' não foi encontrada no chaveiro.</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.
 {1} - The name of the code signing key, such as 'Apple Development'.</comment>
     </data>
   <data name="E0131" xml:space="preserve">
-        <value>Não foi possível localizar nenhum perfil de provisionamento disponível para {0} em {1}.
-        </value>
+        <value>Não foi possível encontrar perfis de provisionamento disponíveis para {0} em {1}.</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The app bundle name, such as 'YouriOSApp.app'
 {1} - The platform name, such as 'iOS'.</comment>
     </data>
   <data name="M0132" xml:space="preserve">
-        <value>'{0}' não corresponde a '{1}'.
-        </value>
+        <value>O certificado '{0}' ({1}) permitido pelo perfil de provisionamento '{2}' não corresponde ao certificado '{3}' ({4}).</value>
     </data>
   <data name="E0133" xml:space="preserve">
-        <value>Nenhum perfil de provisionamento instalado corresponde às identidades de assinatura {1} do {0} instaladas.
-        </value>
+        <value>Nenhum perfil de provisionamento instalado corresponde às identidades de assinatura {0} {1} instaladas.</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.
 {1} - The app bundle name, such as 'YouriOSApp.app'</comment>
     </data>
   <data name="M0134" xml:space="preserve">
-        <value>Localizando perfis de provisionamento correspondentes com a AppID compatível. Mantendo somente aqueles com as IDs de correspondência mais longas (curinga).
-        </value>
+        <value>Encontrando perfis de provisionamento compatíveis com AppID correspondente, mantendo apenas aqueles com os IDs (curinga) correspondentes mais longos.</value>
     </data>
   <data name="M0135" xml:space="preserve">
-        <value>AppID: a correspondência {0} foi descartada porque localizamos uma melhor: {1}.
-        </value>
+        <value>O perfil {0} com AppId {0} foi descartado porque encontramos uma correspondência melhor: {2} (com AppId {3}).</value>
     </data>
   <data name="M0136" xml:space="preserve">
-        <value>AppID: a correspondência {0} foi descartada porque já localizamos outras melhores: {1}.
-        </value>
+        <value>AppID: {0} foi descartado porque já encontramos correspondências melhores: {1}.</value>
     </data>
   <data name="W0137" xml:space="preserve">
-        <value>Nenhum perfil de provisionamento instalado corresponde ao identificador de pacote.
-        </value>
+        <value>Nenhum perfil de provisionamento instalado corresponde ao identificador de pacote.</value>
     </data>
   <data name="M0138" xml:space="preserve">
-        <value>Vários perfis de provisionamento correspondem ao identificador de pacote. Usando a primeira correspondência.
-        </value>
+        <value>Vários perfis de provisionamento correspondem ao identificador de pacote; usando a primeira correspondência.</value>
     </data>
   <data name="E0139" xml:space="preserve">
-        <value>{0} não define o CFBundleIdentifier
-        </value>
+        <value>{0} não define CFBundleIdentifier</value>
     </data>
   <data name="E0140" xml:space="preserve">
-        <value>Não foi possível localizar o perfil de provisionamento {1} do '{0}' especificado
-        </value>
+        <value>O perfil de provisionamento {0} especificado '{1}' não pôde ser encontrado</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.
 {1} - The provisioning profile ID. A string such as: 'f35b0040-2be5-4b1c-a1d6-59ae85047fad'</comment>
     </data>
   <data name="E0141" xml:space="preserve">
-        <value>O identificador do pacote de projeto '{0}' não corresponde ao perfil de provisionamento especificado '{1}'
-        </value>
+        <value>O identificador do pacote do projeto '{0}' não corresponde ao perfil de provisionamento especificado '{1}'</value>
     </data>
   <data name="M0142" xml:space="preserve">
-        <value>Várias identidades de assinatura correspondem a '{0}'. Usando a primeira correspondência.
-        </value>
+        <value>Múltiplas identidades de assinatura correspondem a '{0}'; usando a primeira correspondência.</value>
     </data>
   <data name="M0143" xml:space="preserve">
-        <value>Várias identidades de assinatura localizadas. Usando a primeira identidade.
-        </value>
+        <value>Múltiplas identidades de assinatura encontradas; usando a primeira identidade.</value>
     </data>
   <data name="E0144" xml:space="preserve">
-        <value>Não foi possível localizar o perfil de provisionamento '{0}' de {1} especificado
-        </value>
+        <value>O perfil de provisionamento {0} especificado '{1}' não pôde ser encontrado</value>
     </data>
   <data name="E0145" xml:space="preserve">
-        <value>Nenhuma identidade de assinatura {0} corresponde ao perfil de provisionamento especificado '{1}'.
-        </value>
+        <value>Nenhuma identidade de assinatura {0} corresponde ao perfil de provisionamento especificado '{1}'.</value>
     </data>
   <data name="E0146" xml:space="preserve">
-        <value>O identificador de pacote '{0}' não corresponde a nenhum perfil de provisionamento instalado para a identidade de assinatura selecionada '{0}'.
-        </value>
+        <value>O identificador de pacote '{0}' não corresponde a nenhum perfil de provisionamento instalado para a identidade de assinatura selecionada '{0}'.</value>
     </data>
   <data name="E0147" xml:space="preserve">
-        <value>O identificador de pacote '{0}' não corresponde a nenhum perfil de provisionamento instalado para a identidade de assinatura selecionada '{0}'.
-        </value>
+        <value>O identificador de pacote '{0}' não corresponde a nenhum perfil de provisionamento instalado para a identidade de assinatura selecionada '{0}'.</value>
     </data>
   <data name="E0148" xml:space="preserve">
-        <value>O identificador de pacote '{0}' não corresponde a nenhum perfil de provisionamento instalado.
-        </value>
+        <value>O identificador de pacote '{0}' não corresponde a nenhum perfil de provisionamento instalado.</value>
     </data>
   <data name="M0149" xml:space="preserve">
-        <value>  {0} localizado em: {1}
-        </value>
+        <value>  {0} encontrado em: {1}</value>
         <comment>A file was found at a location.
 {0} - The '%(LogicalName)' of the file, or a relative path.
 {1} - The location the file was found.</comment>
     </data>
   <data name="M0149b" xml:space="preserve">
-        <value>Discarded '{0}' with logical name '{1}' because the logical name does not match '{2}'</value>
+        <value>Descartado ''{0}'' com nome lógico ''{1}'' porque o nome lógico não corresponde a ''{2}''</value>
         <comment>{0} - A path to a file.</comment>
     </data>
   <data name="E0150" xml:space="preserve">
-        <value>  O AssemblyPath não pode ser nulo nem estar vazio
-        </value>
+        <value>  AssemblyPath não pode ser nulo ou vazio</value>
     </data>
   <data name="M0151" xml:space="preserve">
-        <value>Nome do pacote gerado: {0}
-        </value>
+        <value>Nome do pacote gerado: {0}</value>
     </data>
   <data name="E0152" xml:space="preserve">
-        <value>Não foi especificada nenhuma propriedade.
-        </value>
+        <value>Nenhuma propriedade especificada.</value>
     </data>
   <data name="E0153" xml:space="preserve">
-        <value>O dicionário em '{0}' não continha a chave: {1}
-        </value>
+        <value>O dicionário em '{0}' não continha a chave: {1}</value>
     </data>
   <data name="E0154" xml:space="preserve">
-        <value>Não foi possível analisar o índice de matriz: {0}
-        </value>
+        <value>Não foi possível analisar o índice de matriz: {0}</value>
     </data>
   <data name="E0155" xml:space="preserve">
-        <value>Índice de matriz fora do intervalo para o item '{0}'
-        </value>
+        <value>Índice de matriz fora do intervalo para o item '{0}'</value>
     </data>
   <data name="E0156" xml:space="preserve">
-        <value>Os valores de {0} não são compatíveis com propriedades filho.
-        </value>
+        <value>{0} valores não suportam propriedades filhas.</value>
         <comment>The type of value in a '.plist' file (see: https://en.wikipedia.org/wiki/Property_list), such as a number or string cannot contain child values.
 {0} - The value type, such as 'NSString'.</comment>
     </data>
   <data name="E0157" xml:space="preserve">
-        <value>Não há suporte para obter os valores {0}.
-        </value>
+        <value>Obter valores {0} não é suportado.</value>
     </data>
   <data name="E0158" xml:space="preserve">
-        <value>O arquivo '{0}' não existe.
-        </value>
+        <value>O arquivo "{0}" não existe.</value>
     </data>
   <data name="E0159" xml:space="preserve">
-        <value>O arquivo '{0}' está em conflito com '{1}'.
-        </value>
+        <value>O arquivo '{0}' conflita com '{1}'.</value>
     </data>
   <data name="E0160" xml:space="preserve">
-        <value>Os aplicativos Watch e as extensões requerem o Xcode 6.2 ou posterior. A versão atual do Xcode é {0}
-        </value>
+        <value>Aplicativos/extensões Watch exigem Xcode 6.2 ou superior. A versão atual do Xcode é {0}</value>
     </data>
   <data name="E0161" xml:space="preserve">
-        <value>Os itens precisam ter nomes lógicos computados.
-        </value>
+        <value>Os itens devem ter nomes lógicos calculados.</value>
     </data>
   <data name="M0162" xml:space="preserve">
-        <value>A Entrada Duplicada Foi Ignorada: {0}
-        </value>
+        <value>Entrada duplicada foi ignorada: {0}</value>
     </data>
   <data name="M0163" xml:space="preserve">
-        <value>O Arquivo Não Existe. Será Criado: {0}
-        </value>
+        <value>Arquivo Não Existe, Será Criado: {0}</value>
     </data>
   <data name="M0164" xml:space="preserve">
-        <value>Criando o diretório '{0}'
-        </value>
+        <value>Criando diretório '{0}'</value>
     </data>
   <data name="M0165" xml:space="preserve">
-        <value>Copiando o arquivo de '{0}' para '{1}'
-        </value>
+        <value>Copiando arquivo de '{0}' para '{1}'</value>
     </data>
   <data name="E0166" xml:space="preserve">
-        <value>Você precisa especificar uma DestinationFolder ou os DestinationFiles, mas não ambos.
-        </value>
+        <value>Você deve especificar uma DestinationFolder ou os DestinationFiles, mas não ambos.</value>
     </data>
   <data name="E0167" xml:space="preserve">
-        <value>O número de DestinationFiles precisa corresponder ao número de SourceFiles.
-        </value>
+        <value>O número de DestinationFiles deve corresponder ao número de SourceFiles.</value>
     </data>
   <data name="M0168" xml:space="preserve">
-        <value>  Ignorando o assembly da estrutura: {0}
+        <value>  Ignorando montagem do framework: {0}</value>
+    </data>
+  <data name="M0169" xml:space="preserve">
+        <value>Caminho ajustado de '{0}' para '{1}'
         </value>
     </data>
   <data name="E0169" xml:space="preserve">
-        <value>Identificador de estrutura de destino desconhecido: {0}.
-        </value>
+        <value>Identificador de estrutura de destino desconhecido: {0}.</value>
     </data>
   <data name="E0170" xml:space="preserve">
-        <value>Não foi possível localizar {0} em {1}.
-        </value>
+        <value>Não foi possível encontrar {0} em {1}.</value>
+    </data>
+  <data name="M0170" xml:space="preserve">
+        <value>O simulador não dá suporte a arm64.</value>
+        <comment>Shown when a simulator only supports architectures that are no longer supported by the iOS or tvOS workloads.</comment>
     </data>
   <data name="E0171" xml:space="preserve">
-        <value>O SDK do {0} não está instalado.
-        </value>
+        <value>O SDK {0} não está instalado.</value>
     </data>
   <data name="E0172" xml:space="preserve">
-        <value>A versão '{1}' do SDK do {0} não está instalada. Não foi localizada nenhuma versão mais recente.
-        </value>
+        <value>A versão '{1}' do SDK {0} não está instalada e nenhuma versão mais recente foi encontrada.</value>
     </data>
   <data name="E0173" xml:space="preserve">
-        <value>A versão '{1}' do SDK do {0} não está instalada. Em vez disso, a versão mais recente '{2}' está sendo usada.
-        </value>
+        <value>A versão '{1}' do SDK {0} não está instalada. Usando a versão mais recente '{2}' em vez disso.</value>
     </data>
   <data name="E0174" xml:space="preserve">
-        <value>O xcframework {0} tem um formato incorreto ou desconhecido e não pode ser processado.</value>
+        <value>Falha ao resolver o xcframework {0} em {1} devido a um erro inesperado: {2}</value>
+    </data>
+  <data name="E0174a" xml:space="preserve">
+        <value>O xcframework {0} está em um formato incorreto ou desconhecido e não pode ser processado: era esperado que o valor de 'CFBundlePackageType' fosse 'XFWK' no Info.plist do xcframework, mas está como '{1}'.</value>
+    </data>
+  <data name="E0174b" xml:space="preserve">
+        <value>O xcframework {0} está em um formato incorreto ou desconhecido e não pode ser processado: não há entrada 'AvailableLibraries' no Info.plist do xcframework.</value>
+    </data>
+  <data name="E0174c" xml:space="preserve">
+        <value>O xcframework {0} está em um formato incorreto ou desconhecido e não pode ser processado: eram esperadas algumas entradas em 'AvailableLibraries' no Info.plist do xcframework, mas foram encontradas 0 entradas.</value>
     </data>
   <data name="E0175" xml:space="preserve">
-        <value>Nenhuma estrutura correspondente encontrada dentro de '{0}'. SupportedPlatform: '{0}', SupportedPlatformVariant: '{1}', SupportedArchitectures: '{2}'.</value>
+        <value>Nenhuma estrutura correspondente encontrada dentro de '{0}'. SupportedPlatform: '{1}', SupportedPlatformVariant: '{2}', SupportedArchitectures: '{3}'.</value>
         <comment>
             Do not translate: 'SupportedPlatform', 'SupportedPlatformVariant', 'SupportedArchitectures' (they're keys inside a file with key/value pairs))
         </comment>
     </data>
   <data name="W0176" xml:space="preserve">
-        <value>Opções conflitantes '{0}' e '{1}'. '{1}' será ignorado.
-        </value>
+        <value>Opções conflitantes '{0}' e '{1}'. '{1}' será ignorado.</value>
     </data>
   <data name="E0177" xml:space="preserve">
         <value>Não é possível obter uma instância de ISshCommands. Verifique se foi estabelecida uma conexão válida com o Mac.</value>
@@ -725,279 +574,224 @@
             NativeResource: do not translate (this is the name of an item in the project file).
         </comment>
     </data>
+  <data name="E0191" xml:space="preserve">
+        <value>Esta versão do .NET para {0} ({1}) requer o Xcode {2}. A versão atual do Xcode é {3}. Instale o Xcode {2} ou use uma versão diferente do .NET para {0}. Consulte https://aka.ms/xcode-requirement para obter mais informações.</value>
+        <comments>
+            0: platform (iOS, tvOS, macOS or Mac Catalyst)
+            1: version
+            2: version
+            3: version
+        </comments>
+    </data>
+  <data name="E0192" xml:space="preserve">
+        <value>Falha na tarefa PrepareAssemblies sem relatar um erro específico. Reconstrua com mais detalhes para obter mais detalhes.</value>
+    </data>
   <data name="E7001" xml:space="preserve">
-        <value>Não foi possível resolver os IPs do host para as configurações do depurador de WiFi.
-        </value>
+        <value>Não foi possível resolver os IPs do host para as configurações do depurador WiFi.</value>
     </data>
   <data name="E7002" xml:space="preserve">
-        <value>Este computador não tem nenhum adaptador de rede. O adaptador de rede é necessário durante a depuração ou a criação de perfil no dispositivo por WiFi.
-        </value>
+        <value>Esta máquina não possui nenhum adaptador de rede. Isso é necessário ao depurar ou fazer perfil em um dispositivo via WiFi.</value>
     </data>
   <data name="E7003" xml:space="preserve">
-        <value>A Extensão do Aplicativo '{0}' não contém um Info.plist.
-        </value>
+        <value>A Extensão do App '{0}' não contém um Info.plist.</value>
     </data>
   <data name="E7004" xml:space="preserve">
-        <value>A Extensão do Aplicativo '{0}' não especifica um CFBundleIdentifier.
-        </value>
+        <value>A Extensão do App '{0}' não especifica um CFBundleIdentifier.</value>
     </data>
   <data name="E7005" xml:space="preserve">
-        <value>A Extensão do Aplicativo '{0}' não especifica um CFBundleExecutable.
-        </value>
+        <value>A Extensão do Aplicativo '{0}' não especifica um CFBundleExecutable.</value>
     </data>
   <data name="E7006" xml:space="preserve">
-        <value>A Extensão do Aplicativo '{0}' tem um CFBundleIdentifier ({1}) inválido. Ele não começa com o CFBundleIdentifier do lote de aplicativo principal ({2}).
-        </value>
+        <value>A Extensão do App '{0}' possui um CFBundleIdentifier inválido ({1}); ele não começa com o CFBundleIdentifier do pacote do aplicativo principal ({2}).</value>
     </data>
   <data name="E7007" xml:space="preserve">
-        <value>A Extensão do Aplicativo '{0}' tem um CFBundleIdentifier ({1}) que termina com o sufixo inválido ".key".
-        </value>
+        <value>A Extensão do Aplicativo '{0}' possui um CFBundleIdentifier ({1}) que termina com o sufixo ilegal ".key".</value>
     </data>
   <data name="E7008" xml:space="preserve">
-        <value>A Extensão do Aplicativo '{0}' não especifica uma CFBundleShortVersionString.
-        </value>
+        <value>A Extensão do Aplicativo '{0}' não especifica um CFBundleShortVersionString.</value>
     </data>
   <data name="E7009" xml:space="preserve">
-        <value>A Extensão do Aplicativo '{0}' tem um Info.plist inválido: Ele não contém um dicionário NSExtension.
-        </value>
+        <value>A Extensão do App '{0}' possui um Info.plist inválido: ele não contém um dicionário NSExtension.</value>
     </data>
   <data name="E7010" xml:space="preserve">
-        <value>A Extensão do Aplicativo '{0}' tem um Info.plist inválido: o dicionário de NSExtension não contém um valor de NSExtensionPointIdentifier.
-        </value>
+        <value>A Extensão do App '{0}' possui um Info.plist inválido: o dicionário NSExtension não contém um valor NSExtensionPointIdentifier.</value>
     </data>
   <!-- E7011: not used anymore -->
   <!-- E7012: not used anymore -->
   <!-- E7013: not used anymore -->
   <data name="E7014" xml:space="preserve">
-        <value>O Aplicativo Watch '{0}' não contém um Info.plist.
-        </value>
+        <value>O aplicativo Watch '{0}' não contém um arquivo Info.plist.</value>
     </data>
   <data name="E7015" xml:space="preserve">
-        <value>O Aplicativo Watch '{0}' não especifica um CFBundleIdentifier.
-        </value>
+        <value>O aplicativo Watch '{0}' não especifica um CFBundleIdentifier.</value>
     </data>
   <data name="E7016" xml:space="preserve">
-        <value>O Aplicativo Watch '{0}' tem um CFBundleIdentifier ({1}) inválido. Ele não começa com o CFBundleIdentifier do lote de aplicativo principal ({2}).
-        </value>
+        <value>O App do Watch '{0}' possui um CFBundleIdentifier inválido ({1}); ele não começa com o CFBundleIdentifier do pacote do aplicativo principal ({2}).</value>
     </data>
   <data name="E7017" xml:space="preserve">
-        <value>O Aplicativo Watch '{0}' não tem um valor de UIDeviceFamily válido. Esperado 'Watch (4)', mas localizado '{1} ({2})'.
-        </value>
+        <value>O aplicativo Watch '{0}' não possui um valor UIDeviceFamily válido. Esperado 'Watch (4)', mas encontrado '{1} ({2})'.</value>
     </data>
   <data name="E7018" xml:space="preserve">
-        <value>O Aplicativo Watch '{name}' não especifica um CFBundleExecutable
-        </value>
+        <value>O Aplicativo do Watch '{name}' não especifica um CFBundleExecutable</value>
     </data>
   <data name="E7019" xml:space="preserve">
-        <value>O Aplicativo Watch '{0}' tem um valor de WKCompanionAppBundleIdentifier inválido ('{1}'). Ele não corresponde ao CFBundleIdentifier do lote de aplicativo principal ('{2}').
-        </value>
+        <value>O aplicativo Watch '{0}' possui um valor inválido para WKCompanionAppBundleIdentifier ('{1}'), que não corresponde ao CFBundleIdentifier do aplicativo principal ('{2}').</value>
     </data>
   <data name="E7020" xml:space="preserve">
-        <value>O Aplicativo Watch '{0}' tem um Info.plist inválido: a chave de WKWatchKitApp precisa estar presente ter o valor 'true'.
-        </value>
+        <value>O App do Watch '{0}' possui um Info.plist inválido: a chave WKWatchKitApp deve estar presente e ter o valor 'true'.</value>
     </data>
   <data name="E7021" xml:space="preserve">
-        <value>O Aplicativo Watch '{0}' em um Info.plist inválido: a chave LSRequiresIPhoneOS não pode estar presente.
-        </value>
+        <value>O aplicativo Watch '{0}' possui um Info.plist inválido: a chave LSRequiresIPhoneOS não deve estar presente.</value>
     </data>
   <data name="E7022" xml:space="preserve">
-        <value>O Aplicativo Watch '{0}' não contém nenhuma Extensões Watch.
-        </value>
+        <value>O App do Watch '{0}' não contém nenhuma Extensão do Watch.</value>
     </data>
   <data name="E7022_A" xml:space="preserve">
-        <value>O Aplicativo Watch '{0}' não contém uma Extensão Watch.
-        </value>
+        <value>O Aplicativo Watch '{0}' não contém uma extensão Watch.</value>
         <comment>The watchOS Application does not contain a watchOS extension, see: https://developer.apple.com/documentation/watchkit
 {0} - The app bundle name, such as 'YourWatchOSApp.app'</comment>
     </data>
   <data name="E7023" xml:space="preserve">
-        <value>A Extensão Watch '{0}' não contém um Info.plist.
-        </value>
+        <value>A Extensão do Watch '{0}' não contém um Info.plist.</value>
     </data>
   <data name="E7024" xml:space="preserve">
-        <value>A Extensão Watch '{0}' não especifica um CFBundleIdentifier.
-        </value>
+        <value>A Extensão Watch '{0}' não especifica um CFBundleIdentifier.</value>
     </data>
   <data name="E7025" xml:space="preserve">
-        <value>A Extensão Watch '{0}' não especifica um CFBundleExecutable.
-        </value>
+        <value>A Extensão do Watch '{0}' não especifica um CFBundleExecutable.</value>
     </data>
   <data name="E7026" xml:space="preserve">
-        <value>A Extensão Watch '{0}' tem um CFBundleIdentifier ({1}) inválido. Ele não começa com o CFBundleIdentifier do lote de aplicativo principal ({2}).
-        </value>
+        <value>A Extensão Watch '{0}' possui um CFBundleIdentifier inválido ({1}), pois não começa com o CFBundleIdentifier do pacote do aplicativo principal ({2}).</value>
     </data>
   <data name="E7027" xml:space="preserve">
-        <value>A Extensão Watch '{0}' tem um CFBundleIdentifier ({1}) que termina com o sufixo inválido ".key".
-        </value>
+        <value>A Extensão do Watch '{0}' possui um CFBundleIdentifier ({1}) que termina com o sufixo ilegal ".key".</value>
     </data>
   <data name="E7028" xml:space="preserve">
-        <value>A Extensão Watch '{0}' tem um Info.plist inválido. Ele não contém um dicionário NSExtension.
-        </value>
+        <value>A Extensão Watch '{0}' possui um Info.plist inválido: não contém um dicionário NSExtension.</value>
     </data>
   <data name="E7029" xml:space="preserve">
-        <value>A Extensão Watch '{0}' tem um Info.plist inválido: NSExtensionPointIdentifier deve ser "com.apple.watchkit".
-        </value>
+        <value>A Extensão do Watch '{0}' possui um Info.plist inválido: o NSExtensionPointIdentifier deve ser "com.apple.watchkit".</value>
     </data>
   <data name="E7029_A" xml:space="preserve">
-        <value>A Extensão Watch '{0}' tem um Info.plist inválido: o dicionário de NSExtension precisa conter um NSExtensionPointIdentifier.
-        </value>
+        <value>A Extensão do Watch '{0}' possui um Info.plist inválido: o dicionário NSExtension deve conter um NSExtensionPointIdentifier.</value>
     </data>
   <data name="E7030" xml:space="preserve">
-        <value>A Extensão Watch '{0}' tem um Info.plist inválido: o dicionário de NSExtension precisa conter NSExtensionAttributes.
-        </value>
+        <value>A Extensão do Watch '{0}' possui um Info.plist inválido: o dicionário NSExtension deve conter NSExtensionAttributes.</value>
     </data>
   <data name="E7031" xml:space="preserve">
-        <value>A Extensão Watch '{0}' tem um valor de WKAppBundleIdentifier ('{1}') inválido. Ele não corresponde ao CFBundleIdentifier do lote do Aplicativo Watch pai ('{2}').
-        </value>
+        <value>A Extensão do Watch '{0}' possui um valor WKAppBundleIdentifier inválido ('{1}'); ele não corresponde ao CFBundleIdentifier do pacote do App do Watch pai ('{2}').</value>
     </data>
   <data name="E7031_A" xml:space="preserve">
-        <value>A Extensão Watch '{0}' tem um Info.plist inválido: o dicionário de NSExtensionAttributes precisa conter um WKAppBundleIdentifier.
-        </value>
+        <value>A Extensão do Watch '{0}' possui um Info.plist inválido: o dicionário NSExtensionAttributes deve conter um WKAppBundleIdentifier.</value>
     </data>
   <data name="E7032" xml:space="preserve">
-        <value>A Extensão WatchKit '{0}' tem um Info.plist inválido: o dicionário de UIRequiredDeviceCapabilities não deve conter a funcionalidade 'watch-companion'.
-        </value>
+        <value>A Extensão WatchKit '{0}' possui um Info.plist inválido: o dicionário UIRequiredDeviceCapabilities não deve conter a capacidade 'watch-companion'.</value>
     </data>
   <data name="E7032_A" xml:space="preserve">
-        <value>A Extensão WatchKit '{0}' tem um Info.plist inválido: a matriz de UIRequiredDeviceCapabilities não deve conter a funcionalidade 'watch-companion'.
-        </value>
+        <value>A Extensão WatchKit '{0}' possui um Info.plist inválido: a matriz UIRequiredDeviceCapabilities não deve conter a capacidade 'watch-companion'.</value>
     </data>
   <data name="E7033" xml:space="preserve">
-        <value>O Aplicativo Watch '{0}' não contém um Info.plist.
-        </value>
+        <value>O aplicativo Watch '{0}' não contém um arquivo Info.plist.</value>
     </data>
   <data name="E7034" xml:space="preserve">
-        <value>O Aplicativo Watch '{0}' não especifica um CFBundleIdentifier.
-        </value>
+        <value>O aplicativo Watch '{0}' não especifica um CFBundleIdentifier.</value>
     </data>
   <data name="E7035" xml:space="preserve">
-        <value>O Aplicativo Watch '{0}' não tem um valor de UIDeviceFamily válido. Esperado '{1}', mas localizado '{2} ({3})'.
-        </value>
+        <value>O aplicativo Watch '{0}' não possui um valor UIDeviceFamily válido. Esperado '{1}', mas encontrado '{2} ({3})'.</value>
     </data>
   <data name="E7036" xml:space="preserve">
-        <value>O Aplicativo Watch '{0}' não especifica um CFBundleExecutable.
-        </value>
+        <value>O App do Watch '{0}' não especifica um CFBundleExecutable.</value>
     </data>
   <data name="E7037" xml:space="preserve">
-        <value>A Extensão WatchKit '{0}' tem um valor de WKAppBundleIdentifier ('{1}') inválido. Ele não corresponde ao CFBundleIdentifier do lote do Aplicativo Watch ('{2}').
-        </value>
+        <value>A Extensão WatchKit '{0}' possui um valor WKAppBundleIdentifier inválido ('{1}'); ele não corresponde ao CFBundleIdentifier do App do Watch ('{2}').</value>
     </data>
   <data name="E7038" xml:space="preserve">
-        <value>O Aplicativo Watch '{0}' tem um valor de WKCompanionAppBundleIdentifier inválido ('{1}'). Ele não corresponde ao CFBundleIdentifier do lote de aplicativo principal ('{2}').
-        </value>
+        <value>O aplicativo Watch '{0}' possui um valor inválido para WKCompanionAppBundleIdentifier ('{1}'), que não corresponde ao CFBundleIdentifier do aplicativo principal ('{2}').</value>
     </data>
   <data name="E7038_A" xml:space="preserve">
-        <value>O Aplicativo Watch '{0}' tem um Info.plist inválido: a chave de WKCompanionAppBundleIdentifier precisa existir e corresponder ao CFBundleIdentifier do lote de aplicativo principal.
-        </value>
+        <value>O App do Watch '{0}' possui um Info.plist inválido: o WKCompanionAppBundleIdentifier deve existir e corresponder ao CFBundleIdentifier do pacote do aplicativo principal.</value>
     </data>
   <data name="E7039" xml:space="preserve">
-        <value>O Aplicativo Watch '{0}' em um Info.plist inválido: a chave LSRequiresIPhoneOS não pode estar presente.
-        </value>
+        <value>O aplicativo Watch '{0}' possui um Info.plist inválido: a chave LSRequiresIPhoneOS não deve estar presente.</value>
     </data>
   <data name="E7040" xml:space="preserve">
-        <value>O lote de aplicativo {0} não contém um Info.plist.
-        </value>
+        <value>O pacote do aplicativo {0} não contém um Info.plist.</value>
     </data>
   <data name="E7041" xml:space="preserve">
-        <value>{0} não especifica um CFBundleIdentifier.
-        </value>
+        <value>{0} não especifica um CFBundleIdentifier.</value>
     </data>
   <data name="E7042" xml:space="preserve">
-        <value>{0} não especifica um CFBundleExecutable.
-        </value>
+        <value>{0} não especifica um CFBundleExecutable.</value>
     </data>
   <data name="E7043" xml:space="preserve">
-        <value>{0} não especifica CFBundleSupportedPlatforms.
-        </value>
+        <value>{0} não especifica um CFBundleSupportedPlatforms.</value>
     </data>
   <data name="E7044" xml:space="preserve">
-        <value>{0} não especifica uma UIDeviceFamily.
-        </value>
+        <value>{0} não especifica um UIDeviceFamily.</value>
     </data>
   <data name="E7044_A" xml:space="preserve">
-        <value>{0} é inválido: a chave de UIDeviceFamily precisa conter um valor para '{1}'.
-        </value>
+        <value>{0} é inválido: a chave UIDeviceFamily deve conter um valor para '{1}'.</value>
     </data>
   <data name="E7045" xml:space="preserve">
-        <value>Tipo Não Reconhecido: {Type}
-        </value>
+        <value>Tipo não reconhecido: {Type}</value>
     </data>
   <data name="E7046" xml:space="preserve">
-        <value>Adicionar: A Entrada, "{0}", Foi Especificada Incorretamente
-        </value>
+        <value>Adicionar: Entrada, "{0}", especificada incorretamente</value>
     </data>
   <data name="E7047" xml:space="preserve">
-        <value>Adicionar: A Entrada, "{0}", Contém um Índice de Matriz Inválido
-        </value>
+        <value>Adicionar: Entrada, "{0}", contém índice de matriz inválido</value>
     </data>
   <data name="E7048" xml:space="preserve">
-        <value>Adicionar: A Entrada "{0}" Já Existe
-        </value>
+        <value>Adicionar: Entrada "{0}" Já Existe</value>
     </data>
   <data name="E7049" xml:space="preserve">
-        <value>Adicionar: Não É Possível Adicionar a Entrada "{0}", ao Pai
-        </value>
+        <value>Adicionar: Não É Possível Adicionar a Entrada, "{0}", ao Pai</value>
     </data>
   <data name="E7050" xml:space="preserve">
-        <value>Excluir: Não É Possível Excluir a Entrada, "{0}", do Pai
-        </value>
+        <value>Excluir: Não É Possível Excluir a Entrada, "{0}", do Pai</value>
     </data>
   <data name="E7051" xml:space="preserve">
-        <value>Excluir: A Entrada, "{0}", Contém um Índice de Matriz Inválido
-        </value>
+        <value>Excluir: Entrada, "{0}", Contém Índice de Matriz Inválido</value>
     </data>
   <data name="E7052" xml:space="preserve">
-        <value>Excluir: A Entrada, "{0}", Não Existe
-        </value>
+        <value>Excluir: Entrada, "{0}", Não Existe</value>
     </data>
   <data name="E7053" xml:space="preserve">
-        <value>Importar: A Entrada, "{0}", Foi Especificada Incorretamente
-        </value>
+        <value>Importação: Entrada, "{0}", Especificada Incorretamente</value>
     </data>
   <data name="E7054" xml:space="preserve">
-        <value>Importar: A Entrada, "{0}", Contém um Índice de Matriz Inválido
-        </value>
+        <value>Importação: Entrada, "{0}", Contém Índice de Matriz Inválido</value>
     </data>
   <data name="E7055" xml:space="preserve">
-        <value>Importar: Erro ao Ler o Arquivo: {0}
-        </value>
+        <value>Importação: Erro ao Ler o Arquivo: {0}</value>
     </data>
   <data name="E7056" xml:space="preserve">
-        <value>Importar: Não É Possível Adicionar a Entrada, "{0}", ao Pai
-        </value>
+        <value>Importação: Não É Possível Adicionar a Entrada, "{0}", ao Pai</value>
     </data>
   <data name="E7057" xml:space="preserve">
-        <value>Mesclar: Não É Possível Adicionar Entradas de matriz a dict
-        </value>
+        <value>Mesclar: Não é possível adicionar entradas de matriz ao dicionário</value>
         <comment>Array entries in a '.plist' file (see: https://en.wikipedia.org/wiki/Property_list), cannot be added to a dictionary.</comment>
     </data>
   <data name="E7058" xml:space="preserve">
-        <value>Mesclar: A Entrada Especificada Precisa Ser um Contêiner
-        </value>
+        <value>Mesclar: A Entrada Especificada Deve Ser um Contêiner</value>
     </data>
   <data name="E7059" xml:space="preserve">
-        <value>Mesclar: A Entrada, "{0}", Contém um Índice de Matriz Inválido
-        </value>
+        <value>Mesclar: Entrada, "{0}", Contém Índice de Matriz Inválido</value>
     </data>
   <data name="E7060" xml:space="preserve">
-        <value>Mesclar: A Entrada, "{0}", Não Existe
-        </value>
+        <value>Mesclar: Entrada, "{0}", não existe</value>
     </data>
   <data name="E7061" xml:space="preserve">
-        <value>Mesclar: Erro ao Ler o Arquivo: {0}
-        </value>
+        <value>Mesclar: Erro ao Ler o Arquivo: {0}</value>
     </data>
   <data name="E7062" xml:space="preserve">
-        <value>Configurar: A Entrada, "{0}", Foi Especificada Incorretamente
-        </value>
+        <value>Definir: Entrada, "{0}", Especificada Incorretamente</value>
     </data>
   <data name="E7063" xml:space="preserve">
-        <value>Configurar: A Entrada, "{0}", Contém um Índice de Matriz Inválido
-        </value>
+        <value>Definir: Entrada, "{0}", Contém Índice de Matriz Inválido</value>
     </data>
   <data name="E7064" xml:space="preserve">
-        <value>Configurar: A Entrada, "{0}", Não Existe
-        </value>
+        <value>Definir: Entrada, "{0}", não existe</value>
     </data>
   <!-- E7068: not in use anymore -->
   <!-- legacy only error -->
@@ -1187,7 +981,7 @@
         <value>O arquivo zip '{0}' não existe.</value>
     </data>
   <data name="W7108" xml:space="preserve">
-        <value>O arquivo '{0}' não existe.</value>
+        <value>O arquivo "{0}" não existe.</value>
     </data>
   <data name="W7109" xml:space="preserve">
         <value>Não é possível processar o item '{0}' como uma referência nativa: tipo desconhecido.</value>
@@ -1208,7 +1002,7 @@
         <value>A tarefa "{0}" não recebeu um valor para o parâmetro "{1}", que é necessário ao compilar nesta plataforma.</value>
     </data>
   <data name="E7115" xml:space="preserve">
-        <value>O assembly illink não existe: '{0}'.</value>
+        <value>A montagem illink não existe: '{0}'.</value>
         <comment>
             {0}: the path to the linker assembly
         </comment>
@@ -1234,46 +1028,53 @@
         </comment>
     </data>
   <data name="E7119" xml:space="preserve">
-        <value>Task execution was cancelled.</value>
+        <value>A execução da tarefa foi cancelada.</value>
         <comment></comment>
     </data>
   <data name="E7120" xml:space="preserve">
-        <value>Unable to compute the remote generator properties. Please file an issue at https://github.com/dotnet/macios/issues/new and attach the following file: {0}</value>
+        <value>Não é possível calcular as propriedades do gerador remoto. Registre um problema em https://github.com/dotnet/macios/issues/new e anexe o seguinte arquivo: {0}</value>
         <comment>
             {0}: the path to a file
         </comment>
     </data>
   <data name="W7121" xml:space="preserve">
-        <value>Unable to parse the value '{0}' for the property 'MaxDegreeOfParallelism'. Falling back to the default value (number of processors / 2).</value>
+        <value>Unable to parse the value '{0}' for the property '{1}'. Falling back to the default value (number of processors / 2).</value>
         <comment>
             {0}: a developer-supplied property value.
-            MaxDegreeOfParallelism: name of the property (do not translate)
+            {1}: name of the property (do not translate)
+        </comment>
+    </data>
+  <data name="W7122" xml:space="preserve">
+        <value>The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2).</value>
+        <comment>
+            {0}: a developer-supplied property value.
+            {1}: name of the property (do not translate)
         </comment>
     </data>
   <data name="E7122" xml:space="preserve">
-        <value>A path exceeding max path was detected. Enabling long paths in Windows may help. For more information see https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation.</value>
+        <value>Foi detectado um caminho que excede o caminho máximo. Habilitar caminhos longos no Windows pode ajudar. Para obter mais informações, veja https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation.</value>
     </data>
   <data name="E7123" xml:space="preserve">
-        <value>The app bundle '{0}' contains a subdirectory named 'Resources'. This is not allowed on this platform. Typically resource files should be in the root directory of the app bundle (or a custom subdirectory, but named anything other than 'Resources').</value>
+        <value>O lote de aplicativo ''{0}'' contém um subdiretório chamado ''Resources''. Isso não é permitido nesta plataforma. Normalmente, os arquivos de recurso devem estar no diretório raiz do lote de aplicativo (ou em um subdiretório personalizado, mas nomeados qualquer coisa diferente de ''Resources'').</value>
         <comment>0: a path</comment>
     </data>
   <data name="E7124" xml:space="preserve">
-        <value>Can't compute the architecture for the archive for the RuntimeIdentifier '{0}' (unknown value)</value>
+        <value>Não é possível computar a arquitetura do arquivo para o RuntimeIdentifier ''{0}'' (valor desconhecido)</value>
         <comment>RuntimeIdentifier: don't translate (it's the name of a MSBuild property)</comment>
     </data>
   <data name="E7125" xml:space="preserve">
-        <value>Unable to parse the value '{0}' for the property '{1}.</value>
+        <value>Não é possível analisar o valor ''{0}'' para a propriedade ''{1}''.</value>
         <comment>
             {0}: user-provided value
             {1}: name of an MSBuild property
         </comment>
     </data>
   <data name="E7126" xml:space="preserve">
-        <value>The SupportedOSPlatformVersion value '{0}' in the project file is lower than the minimum value '{1}'.</value>
+        <value>O valor supportedOSPlatformVersion ''{0}'' no arquivo de projeto é menor que o valor mínimo ''{1}''.</value>
         <comment>SupportedOSPlatformVersion: don't translate (it's the name of an MSBuild property)</comment>
     </data>
   <data name="E7127" xml:space="preserve">
-        <value>Can't find the AlternateAppIcon '{0}' among the image resources. There are {1} app icons in the image resources: {2}.</value>
+        <value>Não é possível localizar o AlternateAppIcon ''{0}'' entre os recursos de imagem. Há {1} ícones de aplicativo nos recursos de imagem: {2}.</value>
         <comment>
             * AlternateAppIcon: don't translate (it's the name of an MSBuild property)
             * {1}: count of image resources
@@ -1281,21 +1082,21 @@
         </comment>
     </data>
   <data name="E7128" xml:space="preserve">
-        <value>The image resource '{0}' is specified as both 'AppIcon' and 'AlternateAppIcon'.</value>
+        <value>O recurso de imagem ''{0}'' é especificado como ''AppIcon'' e ''AlternateAppIcon'.</value>
         <comment>
             * AppIcon: don't translate (it's the name of an MSBuild property)
             * AlternateAppIcon: don't translate (it's the name of an MSBuild property)
         </comment>
     </data>
   <data name="E7129" xml:space="preserve">
-        <value>Can't specify both 'XSAppIconAssets' in the Info.plist and 'AppIcon' in the project file. Please select one or the other.</value>
+        <value>Não é possível especificar ''XSAppIconAssets'' no Info.plist e ''AppIcon'' no arquivo de projeto. Selecione um ou outro.</value>
         <comment>
             * XSAppIconAssets: don't translate (it's the name of an MSBuild property)
             * AppIcon: don't translate (it's the name of an MSBuild property)
         </comment>
     </data>
   <data name="E7130" xml:space="preserve">
-        <value>Can't find the AppIcon '{0}' among the image resources. There are {1} app icons in the image resources: {2}.</value>
+        <value>Não é possível localizar o AppIcon ''{0}'' entre os recursos de imagem. Há {1} ícones de aplicativo nos recursos de imagem: {2}.</value>
         <comment>
             * AppIcon: don't translate (it's the name of an MSBuild property)
             * {1}: count of image resources
@@ -1303,124 +1104,433 @@
         </comment>
     </data>
   <data name="E7131" xml:space="preserve">
-        <value>The source '{0}' does not exist.</value>
+        <value>A origem ''{0}'' não existe.</value>
         <comment>{0}: path to a file or a directory</comment>
     </data>
   <data name="E7132" xml:space="preserve">
-        <value>Unable to parse the 'AdditionalArguments' value: {0}</value>
+        <value>Não é possível analisar o valor ''AdditionalArguments'': {0}</value>
         <comment>
             AdditionalArguments: don't translate (it's the name of an MSBuild property)
             {0}: additional arguments passed to the task
         </comment>
     </data>
   <data name="E7133" xml:space="preserve">
-        <value>The item '{0}' does not have a '{1}' value set.</value>
+        <value>O item ''{0}'' não tem um valor ''{1}'' definido.</value>
         <comment>
             {0}: a path to a file
             {1}: the name of a MSBuild metadata
         </comment>
     </data>
   <data name="XcodeBuild_CreateNativeRef" xml:space="preserve">
-        <value>Adding reference to Xcode project output: '{0}'. The '%(CreateNativeReference)' metadata can be set to 'false' to opt out of this behavior.</value>
+        <value>Adição de referência à saída do projeto Xcode: ''{0}''. Os metadados ''%(CreateNativeReference)'' podem ser definidos como ''false'' para recusar esse comportamento.</value>
         <comment>
             The following are literal names and should not be translated: Xcode, '%(CreateNativeReference)', metadata, 'false'
             {0}: The path to the XCFramework output that will be referenced
         </comment>
     </data>
   <data name="XcodeBuild_InvalidItem" xml:space="preserve">
-        <value>The Xcode project item: '{0}' could not be found. Please update the 'Include' value to a path containing a valid '.xcodeproj' file.</value>
+        <value>O item de projeto do Xcode: ''{0}'' não pôde ser encontrado. Atualize o valor ''Include'' para um caminho que contém um arquivo ''.xcodeproj'' válido.</value>
         <comment>
             The following are literal names and should not be translated: Xcode, 'Include', '.xcodeproj'
             {0}: An invalid path to an Xcode project file
         </comment>
     </data>
   <data name="E7134" xml:space="preserve">
-        <value>Failed to optimize the image {0}, pngcrush exited with code {1}.</value>
+        <value>Falha ao otimizar a imagem {0}, pngcrcker encerrado com o código {1}.</value>
         <comment>
             {0}: the path to an image
             {1}: the exit code of a process
         </comment>
     </data>
   <data name="E7135" xml:space="preserve">
-        <value>Unknown resource type: {1}.</value>
+        <value>Tipo de recurso desconhecido: {1}.</value>
     </data>
   <data name="E7136" xml:space="preserve">
-        <value>Unknown resource type: {1}.</value>
+        <value>Tipo de recurso desconhecido: {1}.</value>
     </data>
   <data name="E7137" xml:space="preserve">
-        <value>The app requests the entitlement '{0}' with the value '{1}', but the provisioning profile '{2}' grants it for the value '{3}'.</value>
+        <value>O aplicativo solicita o direito ''{0}'' com o valor ''{1}'', mas o perfil de provisionamento ''{2}'' o concede para o valor ''{3}''.</value>
         <comment>
             This may be either a warning or an error, depending on build configuration.
         </comment>
     </data>
   <data name="E7138" xml:space="preserve">
-        <value>Invalid value '{0}' for the 'ValidateEntitlements' property. Valid values are: 'disable', 'warn' or 'error'.</value>
+        <value>Valor inválido ''{0}'' para a propriedade ''ValidateEntitlements''. Os valores válidos são: ''disable'', ''warn'' ou ''error''.</value>
         <comment>
             The following are literal names and should not be translated: ValidateEntitlements, disable, warn, error
         </comment>
     </data>
   <data name="E7139" xml:space="preserve">
-        <value>The app requests the entitlement '{0}', but no provisioning profile has been specified. Please specify the name of the provisioning profile to use with the 'CodesignProvision' property in the project file.</value>
+        <value>O aplicativo solicita o direito ''{0}'', mas nenhum perfil de provisionamento foi especificado. Especifique o nome do perfil de provisionamento a ser usado com a propriedade ''CodesignProvision'' no arquivo de projeto.</value>
         <comment>
             This may be either a warning or an error, depending on build configuration.
             The following are literal names and should not be translated: CodesignProvision
         </comment>
     </data>
   <data name="E7140" xml:space="preserve">
-        <value>The app requests the entitlement '{0}', but the provisioning profile '{1}' does not contain this entitlement.</value>
+        <value>O aplicativo solicita o direito '{0}', mas o perfil de provisionamento '{1}' não contém esse direito.</value>
         <comment>
             This may be either a warning or an error, depending on build configuration.
         </comment>
     </data>
-  <data name="E7141" xml:space="preserve">
-        <value>The library {0} is a static library, and static libraries are not supported with Hot Restart. Set 'SkipStaticLibraryValidation=true' in the project file to ignore this error.</value>
-        <comment>
-            The following are literal names and should not be translated: SkipStaticLibraryValidation, true
-            {0}: the path to a file
-        </comment>
-    </data>
   <data name="E7142" xml:space="preserve">
-        <value>Unknown value for 'SkipStaticLibraryValidation': {0}. Valid values are: 'true', 'false', 'warn'.</value>
+        <value>Valor desconhecido para ''SkipStaticLibraryValidation'': {0}. Os valores válidos são: ''true'', ''false'', ''warn''.</value>
         <comment>
             The following are literal names and should not be translated: SkipStaticLibraryValidation
         </comment>
     </data>
-  <data name="E7143" xml:space="preserve">
-        <value>The file {0} is an object file, and object files are not supported with Hot Restart. Set 'SkipStaticLibraryValidation=true' in the project file to ignore this error.</value>
-        <comment>
-            The following are literal names and should not be translated: SkipStaticLibraryValidation, true
-            {0}: the path to a file
-        </comment>
-    </data>
   <data name="W7144" xml:space="preserve">
-        <value>Did not extract {0} because it would write outside the target directory.</value>
+        <value>Não extraiu {0} porque gravaria fora do diretório de destino.</value>
     </data>
   <data name="E7145" xml:space="preserve">
-        <value>Can't process the native reference '{0}' on this platform because it is or contains a symlink.</value>
-    </data>
-  <data name="E7149" xml:space="preserve">
-        <value>Unable to calculate the assemblies report from '{0}'. Directory not found.</value>
-        <comment>{0}: path from where to calculate assemblies report</comment>
+        <value>Não é possível processar a referência nativa ''{0}'' nesta plataforma porque ela é ou contém um symlink.</value>
     </data>
   <data name="W7145" xml:space="preserve">
-        <value>Unable to retrieve information from '{0}'. The file may not be a valid PE file.</value>
+        <value>Não é possível recuperar informações de ''{0}''. O arquivo pode não ser um arquivo PE válido.</value>
         <comment>{0}: path of the file that failed the VMID calculation</comment>
     </data>
-  <data name="E7150" xml:space="preserve">
-        <value>Unable to calculate assemblies report from '{0}'. An unexpected error occurred.</value>
-        <comment>{0}: path from where to calculate assemblies report</comment>
-    </data>
   <data name="E7146" xml:space="preserve">
-        <value>Unable to analyze file changes in '{0}'. Directory not found.</value>
+        <value>Não é possível analisar as alterações de arquivo em ''{0}''. Diretório não encontrado.</value>
         <comment>{0}: path to use for file changes calculation</comment>
     </data>
   <data name="E7147" xml:space="preserve">
-        <value>Unable to analyze file changes in '{0}'. The report file '{1}' does not exist.</value>
+        <value>Não é possível analisar as alterações de arquivo em ''{0}''. O arquivo de relatório ''{1}'' não existe.</value>
         <comment>{0}: path to use for file changes calculation
     {1}: path of the assemblies report file</comment>
     </data>
   <data name="E7148" xml:space="preserve">
-        <value>Unable to analyze file changes in '{0}'. An unexpected error occurred.</value>
+        <value>Não é possível analisar as alterações de arquivo em ''{0}''. Ocorreu um erro inesperado.</value>
         <comment>{0}: path to use for file changes calculation</comment>
+    </data>
+  <data name="E7149" xml:space="preserve">
+        <value>Não é possível calcular o relatório de assemblies de ''{0}''. Diretório não encontrado.</value>
+        <comment>{0}: path from where to calculate assemblies report</comment>
+    </data>
+  <data name="E7150" xml:space="preserve">
+        <value>Não é possível calcular o relatório de assemblies de ''{0}''. Ocorreu um erro inesperado.</value>
+        <comment>{0}: path from where to calculate assemblies report</comment>
+    </data>
+  <data name="E7151" xml:space="preserve">
+        <value>O aplicativo solicita o direito '{0}', mas esse direito não é permitido na plataforma atual ({1}). Só é permitido em: {2}.</value>
+        <comment>
+            This may be either a warning or an error, depending on build configuration.
+        </comment>
+    </data>
+  <data name="E7152" xml:space="preserve">
+        <value>O aplicativo solicita o direito '{0}' com o valor '{1}', mas o perfil de provisionamento '{2}' o concede para os valores '{3}'.</value>
+        <comment>
+            This may be either a warning or an error, depending on build configuration.
+        </comment>
+    </data>
+  <data name="E7152_InvalidMtouchHttpClientHandler" xml:space="preserve">
+        <value>Valor inválido para 'MtouchHttpClientHandler' ('{0}'); deve ser 'NSUrlSessionHandler' ou 'CFNetworkHandler' (ou não definido).</value>
+    </data>
+  <data name="E7153" xml:space="preserve">
+        <value>O aplicativo solicita o direito '{0}' com o valor '{1}' do tipo '{2}', mas este direito deve ser do tipo '{3}'.</value>
+        <comment>
+            This may be either a warning or an error, depending on build configuration.
+        </comment>
+    </data>
+  <data name="W7154" xml:space="preserve">
+        <value>O item {0} '{1}' importado de '{2}' foi ignorado, pois já existe um item do projeto atual com o mesmo LogicalName ('{3}')</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of an item)
+            {2}: path to an assembly
+            {3}: value of the LogicalName metadata of the item
+        </comment>
+    </data>
+  <data name="W7155" xml:space="preserve">
+        <value>O item {0} '{1}' importado de '{2}' foi ignorado, pois há outro item de um assembly diferente ({4}) com o mesmo LogicalName ('{3}')</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+            {2}: path to an assembly
+            {3}: value of the LogicalName metadata.
+            {4}: comma-separated list of assemblies.
+        </comment>
+    </data>
+  <data name="W7156" xml:space="preserve">
+        <value>O item {0} '{1}' foi ignorado, pois há outro item com o mesmo LogicalName ('{2}')</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+            {2}: value of the LogicalName metadata.
+        </comment>
+    </data>
+  <data name="E7157" xml:space="preserve">
+        <value>O item {0} '{1}' não tem metadados 'LogicalName'.</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+        </comment>
+    </data>
+  <data name="E7158" xml:space="preserve">
+        <value>O {0} item{1}' foi incluído mais de uma vez, com diferentes metadados 'LogicalName': {2}, {3}.</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+            {2} and {3}: the different LogicalName metadata
+        </comment>
+    </data>
+  <data name="M7159" xml:space="preserve">
+        <value>Ignorando {0} - {1} está vazio.</value>
+        <comment>
+            {0}: the name of the MSBuild task that's being skipped (Copy, GetFullPaths, FilterStaticFrameworks, etc.).
+            {1}: the name of the property that is empty (SourceFiles, Items, FrameworkToPublish, etc.).
+        </comment>
+    </data>
+  <data name="W7160" xml:space="preserve">
+        <value>Criando um pacote de recursos de associação compactado para evitar problemas MAX_PATH no Windows.</value>
+    </data>
+  <data name="W7161" xml:space="preserve">
+        <value>Não criando um pacote de recursos de associação compactado, pois todas as referências nativas já estão compactadas.</value>
+    </data>
+  <data name="E7162" xml:space="preserve">
+        <value>Não é possível executar esta tarefa remotamente por motivos desconhecidos. O log de compilação pode ter mais informações.</value>
+    </data>
+  <data name="E7163" xml:space="preserve">
+        <value>Não é possível copiar as entradas para esta tarefa para o servidor de build remoto por motivos desconhecidos. O log de compilação pode ter mais informações.</value>
+    </data>
+  <data name="E7164" xml:space="preserve">
+        <value>A tarefa "{0}" está tentando chamar um processo externo, mas o caminho para o Xcode não foi informado. Registre um problema em https://github.com/dotnet/macios/issues/new/choose.</value>
+    </data>
+  <data name="E7165" xml:space="preserve">
+        <value>Valor de DotNetRuntime inválido: ''{0}''</value>
+    </data>
+  <data name="E7166" xml:space="preserve">
+        <value>Valor de RuntimeLibLinkMode inesperado para ''NativeAOT'': ''{0}''</value>
+    </data>
+  <data name="E7169" xml:space="preserve">
+        <value>A tarefa "{0}" precisa que a propriedade "{1}" seja definida. Registre um problema em https://github.com/dotnet/macios/issues/new/choose.</value>
+    </data>
+  <data name="E7170" xml:space="preserve">
+        <value>Valor de RuntimeLibLinkMode inválido: ''{0}''</value>
+    </data>
+  <data name="W7171" xml:space="preserve">
+        <value>A variável de ambiente '{0}' foi preterida e será ignorada no .NET 11+. Use a variável de ambiente 'DEVELOPER_DIR' ou a propriedade MSBuild 'XcodeLocation' para usar um Xcode diferente do Xcode padrão atual do sistema.</value>
+    </data>
+  <data name="W7172" xml:space="preserve">
+        <value>A variável de ambiente '{0}' foi preterida e será ignorada. Use a variável de ambiente 'DEVELOPER_DIR' ou a propriedade MSBuild 'XcodeLocation' para usar um Xcode diferente do Xcode padrão atual do sistema.</value>
+    </data>
+  <data name="W7173" xml:space="preserve">
+        <value>O arquivo de configurações '{0}' foi preterido e será ignorado no .NET 11+. Use a variável de ambiente 'DEVELOPER_DIR' ou a propriedade MSBuild 'XcodeLocation' para usar um Xcode diferente do Xcode padrão atual do sistema.</value>
+    </data>
+  <data name="W7174" xml:space="preserve">
+        <value>O arquivo de configurações '{0}' foi preterido e será ignorado. Use a variável de ambiente 'DEVELOPER_DIR' ou a propriedade MSBuild 'XcodeLocation' para usar um Xcode diferente do Xcode padrão atual do sistema.</value>
+    </data>
+  <data name="E7175" xml:space="preserve">
+        <value>O runtime do simulador {0} não está instalado. Isso é exigido pelas ferramentas de desenvolvimento da Apple (mesmo ao compilar para dispositivos físicos). Instale o runtime do simulador executando 'xcodebuild -downloadPlatform {0}' na linha de comando ou no Xcode (Configurações &gt; Componentes).</value>
+        <comment>Shown when the required simulator runtime is not installed.
+{0} - The platform name (e.g. "iOS" or "tvOS").</comment>
+    </data>
+  <data name="W7176" xml:space="preserve">
+        <value>Não é possível determinar se o runtime do simulador {0} está instalado. Se a compilação falhar ou travar, instale o runtime do simulador {0} executando 'xcodebuild -downloadPlatform {0}' na linha de comando.</value>
+        <comment>Shown when we're unable to check for simulator runtime availability.
+{0} - The platform name (e.g. "iOS" or "tvOS").</comment>
+    </data>
+  <data name="E7177" xml:space="preserve">
+        <value>O runtime do simulador {0} instalado não é compatível com a versão atual do Xcode. Atualize o runtime do simulador executando 'xcodebuild -downloadPlatform {0}' na linha de comando ou no Xcode (Configurações &gt; Componentes).</value>
+        <comment>Shown when the tool reports a simulator runtime version mismatch.
+{0} - The platform name (e.g. "iOS" or "tvOS").</comment>
+    </data>
+  <data name="E7178" xml:space="preserve">
+        <value>Console.StandardOutput ou Console.StandardError foi acessado durante uma tarefa de build. Isso não deve acontecer. Use a infraestrutura de log do MSBuild em vez disso. Rastreamento de pilha: {0}</value>
+        <comment>Shown when an MSBuild task writes to the console instead of using MSBuild logging.
+{0} - The stack trace of the offending call.</comment>
+    </data>
+  <data name="W7179" xml:space="preserve">
+        <value>Ignorando o '{0}' de metadados para o '{1}' de referência nativo no pacote de recursos de associação '{2}': esses metadados são computados pelo build e não podem ser definidos em um manifesto do pacote de recursos de associação.</value>
+        <comment>Shown when a binding resource package's manifest contains build-controlled path/layout/identity metadata that isn't allowed to be set from a manifest.
+{0} - The name of the metadata (e.g. "RelativePath").
+{1} - The name of the native reference (e.g. "libfoo.dylib").
+{2} - The path to the binding resource package.</comment>
+    </data>
+  <data name="E7180" xml:space="preserve">
+        <value>A referência nativa ''{0}'' no pacote de recursos de associação ''{1}'' é inválida: o nome deve ser um caminho relativo sem segmentos ''..''.</value>
+        <comment>Shown when a binding resource package's manifest contains a native reference whose name is an absolute path or contains '..' traversal segments.
+{0} - The invalid native reference name.
+{1} - The path to the binding resource package.</comment>
+    </data>
+  <data name="E7181" xml:space="preserve">
+        <value>A biblioteca nativa não pode ser reidentificada para '{0}' porque esse caminho está fora do diretório de saída pretendido '{1}'.</value>
+        <comment>Shown when the computed reidentified path for a native library would write outside the intended intermediate output directory.
+{0} - The computed (out-of-bounds) reidentified path.
+{1} - The intended output directory.</comment>
+    </data>
+  <data name="W7182" xml:space="preserve">
+        <value>Ignorando uma referência nativa sem nome no pacote de recursos de associação '{0}'.</value>
+        <comment>Shown when a binding resource package's manifest contains a native reference whose 'Name' attribute is missing or empty.
+{0} - The path to the binding resource package.</comment>
+    </data>
+  <data name="E7183" xml:space="preserve">
+        <value>O recurso '{0}' no assembly '{1}' seria extraído para '{2}' que está fora do diretório de destino '{3}'.</value>
+        <comment>Shown when an embedded resource would be extracted to a path outside the intended output directory.
+{0} - The resource name.
+{1} - The assembly path.
+{2} - The computed extraction path.
+{3} - The intended output directory.</comment>
+    </data>
+  <data name="E7184" xml:space="preserve">
+        <value>Falha no codesign com 'errSecInternalComponent'. Isso geralmente significa que o conjunto de chaves está bloqueado, o que é comum ao construir sobre SSH. Desbloqueie o conjunto de chaves primeiro, por exemplo, executando 'security unlock-keychain ~/Library/Keychains/login.keychain-db'.</value>
+        <comment>Shown when codesign fails with the 'errSecInternalComponent' error, which typically indicates a locked keychain.</comment>
+    </data>
+  <data name="E7185" xml:space="preserve">
+        <value>Não foi possível determinar o caminho de destino no dispositivo após copiar '{0}' para o dispositivo. A saída JSON 'xcrun devicectl' foi: {1}</value>
+        <comment>Shown when the DeviceCtl task copied a file to a device, but the on-device destination path could not be extracted from devicectl's JSON output.
+{0} - The path of the file that was copied to the device.
+{1} - The JSON output from 'xcrun devicectl'.</comment>
+    </data>
+  <data name="E7186" xml:space="preserve">
+        <value>Não foi possível ler o arquivo de configuração de tempo de execução '{0}': {1}</value>
+        <comment>Shown when a runtime configuration file (*.runtimeconfig.json or *.runtimeconfig.dev.json) can't be read or parsed.
+{0} - The path to the runtime configuration file.
+{1} - The error message.</comment>
+    </data>
+  <data name="E7187" xml:space="preserve">
+        <value>O valor '{0}' para a propriedade '{1}' não é um número de versão válido porque contém espaço em branco.</value>
+        <comment>
+            {0}: user-provided value
+            {1}: name of an MSBuild property (SupportedOSPlatformVersion or MinSupportedOSPlatformVersion): don't translate
+        </comment>
+    </data>
+  <data name="E7188" xml:space="preserve">
+        <value>O arquivo de configuração de tempo de execução '{0}' não é um objeto JSON válido.</value>
+        <comment>Shown when the main runtime configuration file (*.runtimeconfig.json) does not contain a valid JSON object at its root.
+{0} - The path to the runtime configuration file.</comment>
+    </data>
+  <data name="E7189" xml:space="preserve">
+        <value>Tipo desconhecido '{0}' para a entrada do manifesto do aplicativo '{1}' especificado no grupo de itens AppManifestEntry. Esperado 'Remove', 'Boolean', 'String' ou 'StringArray'.</value>
+        <comment>Shown when an AppManifestEntry item has an unknown type.
+{0} - The unknown type.
+{1} - The app manifest entry name.</comment>
+    </data>
+  <data name="E7190" xml:space="preserve">
+        <value>Valor inválido '{0}' para a entrada do manifesto do aplicativo '{1}' do tipo '{2}' especificado no grupo de itens AppManifestEntry. Nenhum valor esperado.</value>
+        <comment>Shown when an AppManifestEntry item of type Remove has a value.
+{0} - The invalid value.
+{1} - The app manifest entry name.
+{2} - The app manifest entry type.</comment>
+    </data>
+  <data name="E7191" xml:space="preserve">
+        <value>Valor inválido '{0}' para a entrada do manifesto do aplicativo '{1}' do tipo '{2}' especificado no grupo de itens AppManifestEntry. 'true' ou 'false' esperado.</value>
+        <comment>Shown when an AppManifestEntry item of type Boolean has an invalid value.
+{0} - The invalid value.
+{1} - The app manifest entry name.
+{2} - The app manifest entry type.</comment>
+    </data>
+  <data name="E7192" xml:space="preserve">
+        <value>Não é possível analisar o valor '{0}': {1}</value>
+        <comment>
+            {0}: name of an MSBuild property (IBToolExtraArgs or ACToolExtraArgs): don't translate
+            {1}: user-provided value
+        </comment>
+    </data>
+  <data name="E7193" xml:space="preserve">
+        <value>O cache não contém nenhuma entrada.</value>
+        <comment>Shown when an R2R input hash cache contains JSON null instead of a cache object.</comment>
+    </data>
+  <data name="W7194" xml:space="preserve">
+        <value>Ignorando o cache de hash de entrada R2R inválido '{0}': {1}</value>
+        <comment>Shown when the R2R input hash cache cannot be parsed.
+{0} - The path to the cache file.
+{1} - The parsing error.</comment>
+    </data>
+  <data name="E7195" xml:space="preserve">
+        <value>O arquivo de entrada ''{0}' de R2R não existe.</value>
+        <comment>Shown when an assembly to be hashed for ReadyToRun compilation is missing.
+{0} - The path to the missing file.</comment>
+    </data>
+  <data name="W7196" xml:space="preserve">
+        <value>Ignorando hash de entrada R2R inválido para '{0}' no cache '{1}'.</value>
+        <comment>Shown when a cached R2R input hash is missing or malformed.
+{0} - The path to the assembly being hashed.
+{1} - The path to the cache file.</comment>
+    </data>
+  <data name="M7197" xml:space="preserve">
+        <value>Foram processados {0} de {1} arquivos de entrada R2R.</value>
+        <comment>Reports how many R2R input files needed to be hashed in this build.
+{0} - The number of files hashed.
+{1} - The total number of input files.</comment>
+    </data>
+  <data name="E7198" xml:space="preserve">
+        <value>O Codesign falhou porque '{0}' contém arquivos com atributos estendidos, como 'com.apple.FinderInfo' ou 'com.apple.ResourceFork', que não são permitidos durante a assinatura. Execute 'xattr -lr "{0}"' para localizar os arquivos afetados. Remova os atributos indesejados dos arquivos de origem, por exemplo, executando 'xattr -cr "path/to/source/files"'. Em seguida, limpe o projeto e compile novamente. Para saber mais, consulte https://developer.apple.com/library/archive/qa/qa1940/_index.html.</value>
+        <comment>Shown when codesign fails with 'resource fork, Finder information, or similar detritus not allowed'.
+{0} - The path of the file or bundle being signed. Do not translate the attribute names, shell commands, or URL.</comment>
+    </data>
+  <data name="E7199" xml:space="preserve">
+        <value>O Info.plist do aplicativo não contém um dicionário UIApplicationSceneManifest. Os aplicativos compilados com o SDK do iOS ou do Mac Catalyst 27.0 ou posterior precisam usar o ciclo de vida de cena do UIKit. Caso contrário, eles falharão ao serem iniciados no iOS ou no macOS 27.0 ou posterior. Adicione um manifesto de cena e um delegado de cena e migre os manipuladores de ciclo de vida personalizados conforme descrito em https://aka.ms/uiscene. Para ignorar essa validação durante a compilação, defina a propriedade do MSBuild ValidateSceneManifest como false. Isso não desabilita o requisito do sistema operacional.</value>
+        <comment>Shown when an iOS or Mac Catalyst app built against SDK 27.0 or later does not declare a scene manifest.
+Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/uiscene, ValidateSceneManifest, or false.</comment>
+    </data>
+  <data name="W7200" xml:space="preserve">
+        <value>A estrutura '{0}' tem uma extensão capitalizada incorretamente. Renomeie-o para usar a extensão '.framework' em minúsculas para garantir que ele esteja vinculado e agrupado corretamente.</value>
+        <comment>Shown when a native framework's extension contains uppercase letters.
+{0} - The path to the framework. Do not translate '.framework'.</comment>
+    </data>
+  <data name="E7200" xml:space="preserve">
+        <value>Falha ao listar dispositivos físicos com devicectl: {0}</value>
+        <comment>Shown when listing the physical devices with 'devicectl' fails, times out, or devicectl can't be run.
+{0} - The reason for the failure, as reported by devicectl or by the device discovery. Do not translate 'devicectl'.</comment>
+    </data>
+  <data name="E7201" xml:space="preserve">
+        <value>Não há suporte para a opção --aot porque a compilação Mono AOT foi removida.</value>
+        <comment>Shown when the --aot option is passed in AppBundleExtraOptions. Do not translate --aot, AppBundleExtraOptions, or Mono AOT.</comment>
+    </data>
+  <data name="E7202" xml:space="preserve">
+        <value>O gerador de associações falhou por motivos desconhecidos. Registre um problema em https://github.com/dotnet/macios/issues/new/choose.</value>
+    </data>
+  <data name="E7203" xml:space="preserve">
+        <value>The Objective-C class '{0}' could not be linked. A call to Class.GetHandle was replaced with a direct reference to this class because InlineClassGetHandle is enabled. If the class should be looked up at runtime instead, see https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle for configuration options.</value>
+        <comment>Shown when an undefined Objective-C class is referenced from inlined-class-gethandle.o.
+{0} - The Objective-C class name. Do not translate Class.GetHandle, InlineClassGetHandle, or the URL.</comment>
+    </data>
+  <data name="E7204" xml:space="preserve">
+        <value>The native framework reference '{0}' must be a path to a .framework directory or its library. To link a system framework, use LinkerArgument items instead: '-framework' followed by the framework name.</value>
+        <comment>Shown when a NativeReference with Kind=Framework does not point to a framework.
+{0} - The invalid native reference.
+Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
+    </data>
+  <data name="UseNativeHttpHandlerHasNoEffectOnMacOS" xml:space="preserve">
+        <value>A propriedade 'UseNativeHttpHandler' não tem efeito no macOS. Passe uma instância de NSUrlSessionHandler diretamente para o construtor HttpClient para usar o manipulador HTTP nativo.</value>
+        <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>
+    </data>
+  <data name="E7229" xml:space="preserve">
+        <value>The CodesignItem path '{0}' and FilePattern '{1}' must be relative paths without '..' segments.</value>
+        <comment>{0} - The CodesignItem Include path.
+{1} - Its FilePattern metadata.</comment>
+    </data>
+  <data name="E7230" xml:space="preserve">
+        <value>The CodesignItem file '{0}' does not exist. To search a directory, specify FilePattern metadata.</value>
+        <comment>{0} - The file to sign.</comment>
+    </data>
+  <data name="E7231" xml:space="preserve">
+        <value>The CodesignItem search directory '{0}' does not exist.</value>
+        <comment>{0} - The directory to search for files to sign.</comment>
+    </data>
+  <data name="E7232" xml:space="preserve">
+        <value>The CodesignItem file '{0}' is not a Mach-O executable, dynamic library, or loadable bundle.</value>
+        <comment>{0} - The unsupported file to sign.</comment>
+    </data>
+  <data name="E7233" xml:space="preserve">
+        <value>The CodesignItem path '{0}' is outside its app bundle '{1}' and cannot be signed.</value>
+        <comment>{0} - The path that would escape the owning app bundle.
+{1} - The owning app bundle.</comment>
+    </data>
+  <data name="E7234" xml:space="preserve">
+        <value>The CodesignItem FilePattern '{0}' is not a valid MSBuild wildcard pattern.</value>
+        <comment>{0} - The invalid wildcard pattern.</comment>
+    </data>
+  <data name="E7235" xml:space="preserve">
+        <value>Could not read the CodesignItem file '{0}': {1}</value>
+        <comment>{0} - The file being inspected for signing.
+{1} - The error message.</comment>
+    </data>
+  <data name="E7238" xml:space="preserve">
+        <value>Could not copy the file '{0}' to '{1}': {2}</value>
+        <comment>Shown when copying an asset catalog file fails.
+{0} - The source file path.
+{1} - The destination file path.
+{2} - The error message.</comment>
     </data>
 </root>

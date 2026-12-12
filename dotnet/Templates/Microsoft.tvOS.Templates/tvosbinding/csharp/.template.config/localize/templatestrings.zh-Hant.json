@@ -2,7 +2,7 @@
   "author": "Microsoft",
   "name": "tvOS 繫結程式庫",
   "description": "用於建立 .NET tvOS 繫結程式庫的專案",
-  "symbols/Framework/description": "The target framework for the project.",
+  "symbols/Framework/description": "專案的目標架構。",
   "symbols/Framework/choices/net12.0-tvos/description": "Target net12.0-tvos",
-  "symbols/Framework/choices/net11.0-tvos/description": "Target net11.0-tvos"
+  "symbols/Framework/choices/net11.0-tvos/description": "目標 net11.0-tvos"
 }

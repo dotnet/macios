@@ -690,6 +690,9 @@ namespace Registrar {
 			if (found || !ShouldReadAttributeFromPreTrimAssembly (@namespace, name))
 				yield break;
 
+			if (name == StringConstants.RegisterAttribute && (provider is not TypeDefinition registerType || !IsNSObject (registerType)))
+				yield break;
+
 			var preTrimProvider = GetPreTrimAttributeProvider (provider);
 			if (preTrimProvider is null)
 				yield break;
@@ -711,6 +714,9 @@ namespace Registrar {
 
 			if (name == StringConstants.ProtocolMemberAttribute)
 				return true;
+
+			if (name == StringConstants.RegisterAttribute)
+				return App.Registrar == RegistrarMode.TrimmableStatic;
 
 			return name == StringConstants.ExportAttribute && (App.TrimExportAttributes == true || App.Registrar == RegistrarMode.Static);
 		}
@@ -4561,12 +4567,12 @@ namespace Registrar {
 			// Generate the native trampoline to call the generated UnmanagedCallersOnly method.
 			// We try to do as little as possible in here, and instead do the work in managed code.
 
-			// If we're AOT-compiled, we don't need to look for the UnmanagedCallersOnly method,
+			// For direct NativeAOT calls, we don't need to look for the UnmanagedCallersOnly method,
 			// we can just call the corresponding entry point directly. Otherwise we'll have to
 			// call into managed code to find the function pointer for the UnmanagedCallersOnly
 			// method (we store the result in a static variable, so that we only do this once
 			// per method, the first time it's called).
-			var staticCall = App.IsAOTCompiled (method.DeclaringType.Type.Module.Assembly.Name.Name);
+			var staticCall = App.UseDirectUnmanagedCallersOnlyCalls;
 			if (!App.Configuration.AssemblyTrampolineInfos.TryFindInfo (method.Method!, out var pinvokeMethodInfo)) {
 				exceptions.Add (ErrorHelper.CreateError (99, "Could not find the managed callback for {0}", descriptiveMethodName));
 				return;

@@ -3,10 +3,13 @@
 
 import NativeHostLibrary
 
-do {
-	try DotNetHost.initialize ()
-} catch {
-	print ("failed: \(error)")
+// DotNetHost.initialize must be called on the main thread (it's @MainActor), and top-level code isn't main actor-isolated.
+MainActor.assumeIsolated {
+	do {
+		try DotNetHost.initialize ()
+	} catch {
+		print ("failed: \(error)")
+	}
 }
 print ("initialized: \(DotNetHost.isInitialized)")
 print ("add: \(nativehost_add (1, 2))")

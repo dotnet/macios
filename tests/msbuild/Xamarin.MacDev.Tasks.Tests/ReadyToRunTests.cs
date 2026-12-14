@@ -56,11 +56,17 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			var pgoPath = Path.Combine (tmp, "profile.mibc");
 			File.WriteAllText (pgoPath, "profile");
 			root.AddItem ("PublishReadyToRunPgoFiles", pgoPath);
+			var runtimePackPgoPath = Path.Combine (tmp, "runtime.mibc");
+			File.WriteAllText (runtimePackPgoPath, "runtime profile");
+			// The .NET SDK computes the final list of PGO files, including the ones from the runtime pack, before compiling.
+			var pgoFiles = argumentsTarget.AddItemGroup ();
+			pgoFiles.AddItem ("_ReadyToRunPgoFiles", "@(PublishReadyToRunPgoFiles)");
+			pgoFiles.AddItem ("_ReadyToRunPgoFiles", runtimePackPgoPath).Condition = "'$(PublishReadyToRunUseRuntimePackOptimizationData)' != 'false'";
 			var compileItem = root.AddItem ("_ReadyToRunCompileList", "App.dll");
 			compileItem.AddMetadata ("OutputR2RImage", Path.Combine (tmp, "compiled.r2r"));
 			compileItem.AddMetadata ("AdditionalOutputs", Path.Combine (tmp, "component.dll"));
 			var compileTarget = root.AddTarget ("_CreateR2RImages");
-			compileTarget.Inputs = "@(_ReadyToRunCompilerInputs);" + argumentsCachePath + ";" + Path.Combine (tmp, "App.dll");
+			compileTarget.Inputs = "@(_ReadyToRunCompilerInputs);" + argumentsCachePath + ";@(_ReadyToRunPgoFiles);" + Path.Combine (tmp, "App.dll");
 			compileTarget.Outputs = "$(IntermediateOutputPath)compiled.r2r;$(IntermediateOutputPath)component.dll";
 			var compile = compileTarget.AddTask ("WriteLinesToFile");
 			compile.SetParameter ("File", "$(IntermediateOutputPath)compiled.r2r");
@@ -136,26 +142,41 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Assert.That (File.ReadAllText (outputPath), Is.EqualTo ("existing"), "User-only changes don't compile");
 			Assert.That (hashPath, Does.Exist, "User-only changes keep the saved hash");
 
+			void AssertCompiledAfterStaleOutput (string message)
+			{
+				File.WriteAllText (outputPath, "stale");
+				File.SetLastWriteTimeUtc (outputPath, System.DateTime.UtcNow.AddMinutes (1));
+				instance = project.CreateProjectInstance ();
+				Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, message);
+				Assert.That (File.ReadAllText (outputPath).Trim (), Is.EqualTo ("initial"), message);
+			}
+
 			File.WriteAllText (pgoPath, "changed profile");
-			File.SetLastWriteTimeUtc (pgoPath, System.DateTime.UtcNow.AddMinutes (1));
-			instance = project.CreateProjectInstance ();
-			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "Changed PGO profile");
-			Assert.That (instance.GetPropertyValue ("_R2RInputHashChanged"), Is.EqualTo ("true"), "PGO profile changes require recompilation");
-			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Build after PGO profile change");
+			AssertCompiledAfterStaleOutput ("Changed PGO profile");
+
+			File.WriteAllText (runtimePackPgoPath, "changed runtime profile");
+			AssertCompiledAfterStaleOutput ("Changed runtime pack PGO profile");
 
 			project.SetProperty ("PublishReadyToRunUseRuntimePackOptimizationData", "false");
+			AssertCompiledAfterStaleOutput ("Disabled runtime pack PGO profiles");
+
 			instance = project.CreateProjectInstance ();
-			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "Changed runtime pack optimization data");
-			Assert.That (instance.GetPropertyValue ("_R2RInputHashChanged"), Is.EqualTo ("true"), "Runtime pack optimization data changes require recompilation");
-			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Build after runtime pack optimization data change");
+			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "Selection before regenerating a PGO profile");
+			File.WriteAllText (outputPath, "stale");
+			File.SetLastWriteTimeUtc (outputPath, System.DateTime.UtcNow.AddMinutes (-1));
+			File.WriteAllText (pgoPath, "regenerated profile");
+			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Build after regenerating a PGO profile");
+			Assert.That (File.ReadAllText (outputPath).Trim (), Is.EqualTo ("initial"), "A PGO profile regenerated after selection forces compilation");
 
 			var generatedPgoPath = Path.Combine (tmp, "generated.mibc");
 			project.AddItem ("PublishReadyToRunPgoFiles", generatedPgoPath);
 			instance = project.CreateProjectInstance ();
 			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "PGO profile that doesn't exist yet");
-			Assert.That (instance.GetPropertyValue ("_R2RInputHashChanged"), Is.EqualTo ("true"), "Missing PGO profiles require recompilation");
 			File.WriteAllText (generatedPgoPath, "generated profile");
+			File.WriteAllText (outputPath, "stale");
+			File.SetLastWriteTimeUtc (outputPath, System.DateTime.UtcNow.AddMinutes (1));
 			Assert.That (instance.Build ("_CreateR2RImages", new [] { logger }), Is.True, "Build after generating the PGO profile");
+			Assert.That (File.ReadAllText (outputPath).Trim (), Is.EqualTo ("initial"), "A PGO profile generated after selection forces compilation");
 
 			instance = project.CreateProjectInstance ();
 			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Build with the generated PGO profile");

@@ -470,7 +470,7 @@ namespace Xamarin.Tests {
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
 
-			var project_path = GetProjectPath (project, runtimeIdentifiers, platform: platform, out var appPath);
+			var project_path = GetProjectPath (project, runtimeIdentifiers, platform: platform, out var appPath, configuration: "Release");
 			Clean (project_path);
 
 			string packageExtension;
@@ -498,6 +498,7 @@ namespace Xamarin.Tests {
 
 			var result = DotNet.AssertPublish (project_path, properties);
 
+			Assert.That (appPath, Does.Exist, "App existence");
 			Assert.That (pkgPath, Does.Exist, "ipa/pkg creation");
 			AssertApplicationArtifact (result.BinLogPath, pkgPath, platform, packageExtension, isDirectory: false);
 		}

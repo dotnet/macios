@@ -498,7 +498,9 @@ namespace UIKit {
 #endif
 
 		/// <summary>Gets the font family name.</summary>
+#if __MACOS__
 		[NullAllowed]
+#endif
 		[Export ("familyName")]
 		string FamilyName { get; }
 

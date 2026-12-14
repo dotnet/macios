@@ -953,7 +953,7 @@ namespace Xamarin.Tests {
 
 			if (runtimeIdentifiers.Contains (';')) {
 				var framework = Path.Combine (appPath, "Contents", "Frameworks", "XTest.framework", "XTest");
-				var localSymbols = Configuration.CallNM (framework, "-m").Where (v => v.Contains (" non-external ", StringComparison.Ordinal));
+				var localSymbols = Configuration.CallNM (framework, "-m", "all").Where (v => v.Contains (" non-external ", StringComparison.Ordinal));
 				Assert.That (localSymbols, Is.Empty, "Universal framework should be stripped");
 
 				var dsym = Path.Combine (appPath, "..", "XTest.framework.dSYM");

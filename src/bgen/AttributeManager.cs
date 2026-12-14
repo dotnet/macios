@@ -296,7 +296,7 @@ public class AttributeManager {
 	}
 
 	// The same attribute is converted once for every attribute type that's queried, so cache the result.
-	// This is safe because the converted attributes are immutable.
+	// This is safe because bgen never modifies the converted attributes.
 	readonly Dictionary<CustomAttributeData, System.Attribute []> convertedAttributeCache = new ();
 
 	System.Attribute [] GetConvertedOldAttributes (CustomAttributeData attribute)

@@ -289,6 +289,10 @@
 			<_AppleNativeHostSwiftArgument Include="-import-underlying-module" />
 			<_AppleNativeHostSwiftArgument Include="-F" />
 			<_AppleNativeHostSwiftArgument Include="$(_AppleNativeHostSwiftStagingDirectory)" />
+			<_AppleNativeHostSwiftArgument Include="-Fsystem" Condition="'$(_PlatformName)' == 'MacCatalyst'" />
+			<_AppleNativeHostSwiftArgument Include="$(_SdkRoot)/System/iOSSupport/System/Library/Frameworks" Condition="'$(_PlatformName)' == 'MacCatalyst'" />
+			<_AppleNativeHostSwiftArgument Include="-I" Condition="'$(_PlatformName)' == 'MacCatalyst'" />
+			<_AppleNativeHostSwiftArgument Include="$(_SdkRoot)/System/iOSSupport/usr/lib/swift" Condition="'$(_PlatformName)' == 'MacCatalyst'" />
 			<_AppleNativeHostSwiftArgument Include="-parse-as-library" />
 			<_AppleNativeHostSwiftArgument Include="-application-extension" />
 			<_AppleNativeHostSwiftArgument Include="-language-mode" />

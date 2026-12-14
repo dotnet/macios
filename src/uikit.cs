@@ -10092,10 +10092,10 @@ namespace UIKit {
 		[Export ("insertDictationResult:")]
 		void InsertDictationResult (NSArray dictationResult);
 
-		/// <param name="range">A UITextRange object indicating the range of a document's text.</param>
-		/// <summary>Gets an array of selection rects that corresponds to a text range.</summary>
-		/// <returns>An array of selection rects.</returns>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Gets the selection rectangles for a text range.</summary>
+		/// <param name="range">The text range to get selection rectangles for. UIKit may pass <see langword="null" />.</param>
+		/// <returns>The selection rectangles for the range.</returns>
+		/// <remarks>When overriding this method in a <see cref="UIKit.UITextView" /> subclass, you can pass a <see langword="null" /> range to the base implementation.</remarks>
 		[Abstract]
 		[Export ("selectionRectsForRange:")]
 		UITextSelectionRect [] GetSelectionRects ([NullAllowed] UITextRange range);

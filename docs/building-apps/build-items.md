@@ -417,7 +417,7 @@ correctly. Rename the directory and update the reference to use `.framework`.
 
 The following metadata can be set on `NativeReference` items:
 
-* `Kind`: The type of native binary: `Static` (`*.a`), `Dynamic` (`*.dylib`), or `Framework` (`*.framework`). Required for all `NativeReference` items in binding projects (`IsBindingProject=true`), and for direct `*.a` and `*.dylib` `NativeReference` items in application projects (which are added directly to `@(_FileNativeReference)` by `_ExpandNativeReferences`). In application projects, `Kind` is inferred automatically by `ResolveNativeReferences` for `*.framework`, `*.xcframework`, and `*.xcframework.zip` items from the resolved native binary.
+* `Kind`: The type of native binary: `Static` (`*.a`), `Dynamic` (`*.dylib`), or `Framework` (`*.framework`). Required for all `NativeReference` items in binding projects (`IsBindingProject=true`), and for direct `*.a` and `*.dylib` `NativeReference` items in application projects. In application projects, `Kind` is inferred automatically for `*.framework`, `*.xcframework`, and `*.xcframework.zip` items from the resolved native binary.
 * `SmartLink`: A boolean value indicating whether the native linker can strip unused symbols (`-dead_strip`). Defaults to `true`. Only applies to legacy embedded binding references (`[LinkWith]`); ignored for sidecar binding resource packages (`NoBindingEmbedding=true`, the default) and direct application `NativeReference` items.
 * `ForceLoad`: A boolean value indicating whether `-force_load` should be passed to the native linker for a static library. Defaults to `false`.
 * `Frameworks`: A space-separated list of Apple frameworks (without the `.framework` extension) that the native library depends on and must be linked with.

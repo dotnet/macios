@@ -1,9 +1,9 @@
-AppBundleSize: 44,890,611 bytes (43,838.5 KB = 42.8 MB)
+AppBundleSize: 45,261,074 bytes (44,200.3 KB = 43.2 MB)
 # The following list of files and their sizes is just informational / for review, and isn't used in the test:
 Contents/Info.plist:
-    739 bytes (0.7 KB = 0.0 MB)
+    754 bytes (0.7 KB = 0.0 MB)
 Contents/MacOS/SizeTestApp:
-    320,904 bytes (313.4 KB = 0.3 MB)
+    321,080 bytes (313.6 KB = 0.3 MB)
 Contents/MonoBundle/_Microsoft.macOS.TypeMaps.dll:
     2,048 bytes (2.0 KB = 0.0 MB)
 Contents/MonoBundle/.xamarin/osx-arm64/_Microsoft.macOS.TypeMap.dll:
@@ -23,7 +23,7 @@ Contents/MonoBundle/.xamarin/osx-arm64/System.IO.Compression.dll:
 Contents/MonoBundle/.xamarin/osx-arm64/System.IO.MemoryMappedFiles.dll:
     54,784 bytes (53.5 KB = 0.1 MB)
 Contents/MonoBundle/.xamarin/osx-arm64/System.Private.CoreLib.dll:
-    5,255,168 bytes (5,132.0 KB = 5.0 MB)
+    5,253,632 bytes (5,130.5 KB = 5.0 MB)
 Contents/MonoBundle/.xamarin/osx-arm64/System.Reflection.Metadata.dll:
     200,704 bytes (196.0 KB = 0.2 MB)
 Contents/MonoBundle/.xamarin/osx-x64/_Microsoft.macOS.TypeMap.dll:
@@ -43,35 +43,35 @@ Contents/MonoBundle/.xamarin/osx-x64/System.IO.Compression.dll:
 Contents/MonoBundle/.xamarin/osx-x64/System.IO.MemoryMappedFiles.dll:
     48,640 bytes (47.5 KB = 0.0 MB)
 Contents/MonoBundle/.xamarin/osx-x64/System.Private.CoreLib.dll:
-    4,882,944 bytes (4,768.5 KB = 4.7 MB)
+    4,879,360 bytes (4,765.0 KB = 4.7 MB)
 Contents/MonoBundle/.xamarin/osx-x64/System.Reflection.Metadata.dll:
     185,344 bytes (181.0 KB = 0.2 MB)
 Contents/MonoBundle/libclrgc.dylib:
-    1,658,000 bytes (1,619.1 KB = 1.6 MB)
+    1,689,488 bytes (1,649.9 KB = 1.6 MB)
 Contents/MonoBundle/libclrgcexp.dylib:
-    1,798,976 bytes (1,756.8 KB = 1.7 MB)
+    1,830,480 bytes (1,787.6 KB = 1.7 MB)
 Contents/MonoBundle/libclrjit.dylib:
-    6,234,960 bytes (6,088.8 KB = 5.9 MB)
+    6,266,608 bytes (6,119.7 KB = 6.0 MB)
 Contents/MonoBundle/libcoreclr.dylib:
-    10,618,288 bytes (10,369.4 KB = 10.1 MB)
+    10,649,440 bytes (10,399.8 KB = 10.2 MB)
 Contents/MonoBundle/libhostfxr.dylib:
-    811,552 bytes (792.5 KB = 0.8 MB)
+    826,528 bytes (807.2 KB = 0.8 MB)
 Contents/MonoBundle/libhostpolicy.dylib:
-    789,440 bytes (770.9 KB = 0.8 MB)
+    820,800 bytes (801.6 KB = 0.8 MB)
 Contents/MonoBundle/libmscordaccore.dylib:
-    3,519,264 bytes (3,436.8 KB = 3.4 MB)
+    3,550,624 bytes (3,467.4 KB = 3.4 MB)
 Contents/MonoBundle/libmscordbi.dylib:
-    3,093,312 bytes (3,020.8 KB = 3.0 MB)
+    3,124,672 bytes (3,051.4 KB = 3.0 MB)
 Contents/MonoBundle/libSystem.Globalization.Native.dylib:
-    271,184 bytes (264.8 KB = 0.3 MB)
+    302,528 bytes (295.4 KB = 0.3 MB)
 Contents/MonoBundle/libSystem.IO.Compression.Native.dylib:
-    3,127,248 bytes (3,054.0 KB = 3.0 MB)
+    3,158,592 bytes (3,084.6 KB = 3.0 MB)
 Contents/MonoBundle/libSystem.Native.dylib:
-    298,736 bytes (291.7 KB = 0.3 MB)
+    313,888 bytes (306.5 KB = 0.3 MB)
 Contents/MonoBundle/libSystem.Net.Security.Native.dylib:
-    120,976 bytes (118.1 KB = 0.1 MB)
+    152,320 bytes (148.8 KB = 0.1 MB)
 Contents/MonoBundle/libSystem.Security.Cryptography.Native.Apple.dylib:
-    445,392 bytes (435.0 KB = 0.4 MB)
+    476,752 bytes (465.6 KB = 0.5 MB)
 Contents/MonoBundle/System.Runtime.dll:
     5,120 bytes (5.0 KB = 0.0 MB)
 Contents/MonoBundle/System.Runtime.InteropServices.dll:

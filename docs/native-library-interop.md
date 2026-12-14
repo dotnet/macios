@@ -19,7 +19,7 @@ Native libraries and frameworks (`.xcframework`, `.framework`, `.a`, and `.dylib
 
 2. **Shipping native libraries in NuGet packages**:
    * **Objective-C binding packages**: Running `dotnet pack` on a binding project automatically packs the managed binding `.dll` together with its `$(AssemblyName).resources.zip` (or `$(AssemblyName).resources` directory) under `lib/<TargetFramework>/`. Consuming apps only need a `PackageReference` to the package.
-   * **RID-specific native assets (`runtimes/<rid>/native/`)**: Libraries that use P/Invoke (`[DllImport]` / `[LibraryImport]`) or package per-RID native assets directly can place `.xcframework`, `.framework`, `.a`, or `.dylib` files under `runtimes/<rid>/native/` in the NuGet package (see [`dotnet/BundleContents.md`](../dotnet/BundleContents.md)).
+   * **RID-specific native assets (`runtimes/<rid>/native/`)**: Libraries that use P/Invoke (`[DllImport]` / `[LibraryImport]`) or package per-RID native assets directly can place `.xcframework`, `.xcframework.zip`, `.framework`, `.framework.zip`, `.a`, or `.dylib` files under `runtimes/<rid>/native/` in the NuGet package (see [`dotnet/BundleContents.md`](../dotnet/BundleContents.md)). Because NuGet packages do not preserve symbolic links, package versioned macOS or Mac Catalyst frameworks (which use internal symlinks) as symlink-preserving `.framework.zip` or `.xcframework.zip` archives; the SDK extracts them automatically during the build.
 
 3. **Building Xcode framework projects during the .NET build (`@(XcodeProject)`)**:
    Native Library Interop (formerly referred to as the "Slim Binding" approach) is a pattern for wrapping native SDKs in thin Xcode wrapper projects and consuming them from .NET for iOS, Mac Catalyst, macOS, and tvOS projects.

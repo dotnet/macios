@@ -423,7 +423,7 @@ The following metadata can be set on `NativeReference` items:
 * `Frameworks`: A space-separated list of Apple frameworks (without the `.framework` extension) that the native library depends on and must be linked with.
 * `WeakFrameworks`: A space-separated list of Apple frameworks that should be weakly linked (`-weak_framework`).
 * `LinkerFlags`: Additional command-line flags to pass to the native linker (for example, `-lc++` or `-lsqlite3`).
-* `IsCxx`: A boolean value indicating whether the native library uses C++ and requires the C++ standard library when linking. Defaults to `false`.
+* `IsCxx`: A boolean value indicating whether the native library uses C++. Defaults to `false`. Accepted for compatibility; the native linker always links using `clang++`, so setting this metadata has no additional effect.
 * `NeedsGccExceptionHandling`: A boolean value indicating whether the native library requires linking with `-lgcc_eh`. Defaults to `false`.
 * `LinkWithSwiftSystemLibraries`: A boolean value indicating whether the native library requires linking with the Swift system libraries. Defaults to `false`.
 * `NoDSymUtil`: A boolean value that overrides the project-level [NoDSymUtil](build-properties.md#nodsymutil) property for this specific framework or dynamic library.

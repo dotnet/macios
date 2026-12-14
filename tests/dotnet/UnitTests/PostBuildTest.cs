@@ -598,6 +598,24 @@ namespace Xamarin.Tests {
 			Assert.That (appPath, Does.Exist, "App existence");
 		}
 
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-x64;maccatalyst-arm64")]
+		public void DefaultPublishUniversalApp (ApplePlatform platform, string expectedRuntimeIdentifiers)
+		{
+			var project = "MySimpleApp";
+			var configuration = "Release";
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, expectedRuntimeIdentifiers);
+
+			var project_path = GetProjectPath (project, expectedRuntimeIdentifiers, platform: platform, out var appPath, configuration: configuration);
+			Clean (project_path);
+
+			var properties = GetDefaultProperties ();
+			// Release builds are universal by default when the minimum OS version is lower than 27.0
+			properties ["SupportedOSPlatformVersion"] = SdkVersions.DotNetMinMacCatalyst;
+			DotNet.AssertPublish (project_path, properties);
+			Assert.That (appPath, Does.Exist, "App existence");
+		}
+
 		[TestCase (ApplePlatform.iOS, "ios-arm64")]
 		[TestCase (ApplePlatform.TVOS, "tvos-arm64")]
 		public void PublishRuntimeIdentifierNotAppendedToRuntimeIdentifiers (ApplePlatform platform, string expectedPublishRuntimeIdentifier)

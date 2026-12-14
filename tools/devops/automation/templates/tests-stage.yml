@@ -197,6 +197,7 @@ stages:
           gitHubToken: $(Github.Token)
           xqaCertPass: $(xqa--certificates--password)
           use1ES: false
+          useACES: ${{ parameters.useACES }}
           xcodeChannel: ${{ parameters.xcodeChannel }}
 
 # always run simulator tests

@@ -471,7 +471,8 @@ namespace Xamarin.MacDev.Tasks {
 									 || supportedDevices == IPhoneDeviceType.NotSet;
 				var supportsIPad = (supportedDevices & IPhoneDeviceType.IPad) != 0;
 
-				if (!IsAppExtension) {
+				// Orientations only apply to apps.
+				if (!IsAppExtension && !IsFramework) {
 					IPhoneOrientation orientation;
 
 					if (supportsIPhone) {
@@ -664,7 +665,7 @@ namespace Xamarin.MacDev.Tasks {
 			var uiDeviceFamily = IPhoneDeviceType.NotSet;
 			switch (Platform) {
 			case ApplePlatform.iOS:
-				if (!IsAppExtension)
+				if (!IsAppExtension && !IsFramework)
 					plist.SetIfNotPresent (ManifestKeys.LSRequiresIPhoneOS, true);
 
 				uiDeviceFamily = IPhoneDeviceType.IPhone;

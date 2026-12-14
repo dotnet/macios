@@ -35,8 +35,17 @@
 		The restore must know about the runtime identifiers we build for (and that we use NativeAOT),
 		so that it restores the required runtime packs.
 	-->
-	<PropertyGroup Condition="'$(AppleNativeHost)' == 'true' And '$(MSBuildIsRestoring)' == 'true'">
+	<PropertyGroup Condition="'$(AppleNativeHost)' == 'true' And ('$(MSBuildIsRestoring)' == 'true' Or '$(ExcludeRestorePackageImports)' == 'true')">
 		<PublishAot>true</PublishAot>
+		<!-- These are set in Xamarin.Shared.Sdk.props when PublishAot is set early enough (which it isn't here) -->
+		<PublishAotUsingRuntimePack>true</PublishAotUsingRuntimePack>
+		<NativeCompilationDuringPublish>false</NativeCompilationDuringPublish>
+		<!-- The inner builds are self-contained, so we need the runtime packs -->
+		<SelfContained>true</SelfContained>
+		<!-- ReadyToRun is only used with CoreCLR -->
+		<PublishReadyToRun>false</PublishReadyToRun>
+		<!-- The NativeAOT runtime packs are only restored when publishing -->
+		<_IsPublishing>true</_IsPublishing>
 		<RuntimeIdentifiers Condition="'$(RuntimeIdentifier)' == '' And '$(RuntimeIdentifiers)' == ''">$(_AppleNativeHostDefaultRuntimeIdentifiers)</RuntimeIdentifiers>
 	</PropertyGroup>
 
@@ -95,50 +104,40 @@
 		</MSBuild>
 	</Target>
 
-	<!-- Merge frameworks for the same platform variant (but different architectures) into universal frameworks -->
+	<!--
+		Merge the frameworks for the same platform variant (but different architectures) into universal frameworks.
+		Note that this also copies the framework if there's only one architecture for a platform variant.
+	-->
 	<Target Name="_CreateAppleNativeHostUniversalFrameworks" DependsOnTargets="_DetectSdkLocations;_BuildAppleNativeHostInnerBuilds">
-
 		<ItemGroup>
-			<_AppleNativeHostFrameworkToMerge Include="@(_AppleNativeHostInnerFramework)" Condition="@(_AppleNativeHostInnerFramework->WithMetadataValue('Variant', '%(Variant)')->Count()) &gt; 1" />
-			<_AppleNativeHostSingleFramework Include="@(_AppleNativeHostInnerFramework)" Exclude="@(_AppleNativeHostFrameworkToMerge)" />
-			<_AppleNativeHostMergedVariant Include="@(_AppleNativeHostFrameworkToMerge->'%(Variant)'->Distinct())" />
-			<_AppleNativeHostMergedVariant>
-				<Variant>%(Identity)</Variant>
-				<UniversalFramework>$(IntermediateOutputPath)nativehost/%(Identity)/$(AppleNativeHostModuleName).framework</UniversalFramework>
-				<UniversalDSym>$(IntermediateOutputPath)nativehost/%(Identity)/$(AppleNativeHostModuleName).framework.dSYM</UniversalDSym>
-			</_AppleNativeHostMergedVariant>
-		</ItemGroup>
-
-		<ItemGroup>
-			<_AppleNativeHostFrameworkToMerge>
+			<_AppleNativeHostInnerFramework>
 				<UniversalFramework>$(IntermediateOutputPath)nativehost/%(Variant)/$(AppleNativeHostModuleName).framework</UniversalFramework>
 				<UniversalDSym>$(IntermediateOutputPath)nativehost/%(Variant)/$(AppleNativeHostModuleName).framework.dSYM</UniversalDSym>
-			</_AppleNativeHostFrameworkToMerge>
-			<_AppleNativeHostDSymToMerge Include="@(_AppleNativeHostFrameworkToMerge->'%(DebugSymbols)')" Condition="'%(DebugSymbols)' != '' And Exists('%(DebugSymbols)')" />
+			</_AppleNativeHostInnerFramework>
+			<_AppleNativeHostInnerDSym Include="@(_AppleNativeHostInnerFramework->'%(DebugSymbols)')" Condition="Exists('%(DebugSymbols)')" />
 		</ItemGroup>
 
-		<RemoveDir Directories="@(_AppleNativeHostMergedVariant->'%(UniversalFramework)');@(_AppleNativeHostMergedVariant->'%(UniversalDSym)')" />
+		<RemoveDir Directories="@(_AppleNativeHostInnerFramework->'%(UniversalFramework)');@(_AppleNativeHostInnerFramework->'%(UniversalDSym)')" />
 
+		<!-- These tasks are batched over the platform variant -->
 		<MergeAppBundles
-			Condition="'@(_AppleNativeHostFrameworkToMerge)' != ''"
-			InputAppBundles="@(_AppleNativeHostFrameworkToMerge)"
-			OutputAppBundle="%(_AppleNativeHostFrameworkToMerge.UniversalFramework)"
+			InputAppBundles="@(_AppleNativeHostInnerFramework)"
+			OutputAppBundle="%(_AppleNativeHostInnerFramework.UniversalFramework)"
 			SdkDevPath="$(_SdkDevPath)"
 			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
 		/>
-
 		<MergeAppBundles
-			Condition="'@(_AppleNativeHostDSymToMerge)' != ''"
-			InputAppBundles="@(_AppleNativeHostDSymToMerge)"
-			OutputAppBundle="%(_AppleNativeHostDSymToMerge.UniversalDSym)"
+			Condition="'@(_AppleNativeHostInnerDSym)' != ''"
+			InputAppBundles="@(_AppleNativeHostInnerDSym)"
+			OutputAppBundle="%(_AppleNativeHostInnerDSym.UniversalDSym)"
 			SdkDevPath="$(_SdkDevPath)"
 			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
 		/>
 
 		<ItemGroup>
-			<_AppleNativeHostFramework Include="@(_AppleNativeHostSingleFramework)" />
-			<_AppleNativeHostFramework Include="@(_AppleNativeHostMergedVariant->'%(UniversalFramework)')" Condition="'@(_AppleNativeHostMergedVariant)' != ''">
-				<DebugSymbols Condition="'@(_AppleNativeHostDSymToMerge)' != ''">%(_AppleNativeHostMergedVariant.UniversalDSym)</DebugSymbols>
+			<_AppleNativeHostFramework Include="@(_AppleNativeHostInnerFramework->'%(UniversalFramework)'->Distinct())" />
+			<_AppleNativeHostFramework>
+				<DebugSymbols>%(Identity).dSYM</DebugSymbols>
 			</_AppleNativeHostFramework>
 		</ItemGroup>
 	</Target>
@@ -147,7 +146,8 @@
 	<Target Name="_CreateAppleNativeHostOutput" DependsOnTargets="_CreateAppleNativeHostUniversalFrameworks">
 		<PropertyGroup>
 			<_AppleNativeHostVariantCount>@(_AppleNativeHostFramework->Count())</_AppleNativeHostVariantCount>
-			<AppleNativeHostCreateXcFramework Condition="'$(AppleNativeHostCreateXcFramework)' == '' And '$(_AppleNativeHostVariantCount)' == '1'">false</AppleNativeHostCreateXcFramework>
+			<!-- Create an xcframework by default, unless we're building for a single runtime identifier -->
+			<AppleNativeHostCreateXcFramework Condition="'$(AppleNativeHostCreateXcFramework)' == '' And @(_AppleNativeHostInnerFramework->Count()) == 1">false</AppleNativeHostCreateXcFramework>
 			<AppleNativeHostCreateXcFramework Condition="'$(AppleNativeHostCreateXcFramework)' == ''">true</AppleNativeHostCreateXcFramework>
 			<_AppleNativeHostXcFramework>$(AppleNativeHostOutputPath)$(AppleNativeHostModuleName).xcframework</_AppleNativeHostXcFramework>
 		</PropertyGroup>
@@ -169,20 +169,16 @@
 				<DebugSymbols>%(_AppleNativeHostFramework.DebugSymbols)</DebugSymbols>
 			</_AppleNativeHostOutput>
 		</ItemGroup>
-		<!-- The framework might already be in the right place (if the inner build's output path is the same as the native host's output path) -->
-		<ItemGroup>
-			<_AppleNativeHostOutputToCopy Include="@(_AppleNativeHostOutput)" Condition="'%(FullPath)' != '$([System.IO.Path]::GetFullPath(%(SourceDirectory)))'" />
-		</ItemGroup>
-		<RemoveDir Directories="@(_AppleNativeHostOutputToCopy)" />
+		<RemoveDir Directories="@(_AppleNativeHostOutput);@(_AppleNativeHostOutput->'%(Identity).dSYM')" />
 		<Ditto
-			Condition="'@(_AppleNativeHostOutputToCopy)' != ''"
-			Source="%(_AppleNativeHostOutputToCopy.SourceDirectory)"
-			Destination="%(_AppleNativeHostOutputToCopy.Identity)"
+			Condition="'@(_AppleNativeHostOutput)' != ''"
+			Source="%(_AppleNativeHostOutput.SourceDirectory)"
+			Destination="%(_AppleNativeHostOutput.Identity)"
 		/>
 		<Ditto
-			Condition="'@(_AppleNativeHostOutputToCopy)' != '' And '%(_AppleNativeHostOutputToCopy.DebugSymbols)' != '' And Exists('%(_AppleNativeHostOutputToCopy.DebugSymbols)')"
-			Source="%(_AppleNativeHostOutputToCopy.DebugSymbols)"
-			Destination="%(_AppleNativeHostOutputToCopy.Identity).dSYM"
+			Condition="'@(_AppleNativeHostOutput)' != '' And Exists('%(_AppleNativeHostOutput.DebugSymbols)')"
+			Source="%(_AppleNativeHostOutput.DebugSymbols)"
+			Destination="%(_AppleNativeHostOutput.Identity).dSYM"
 		/>
 
 		<ItemGroup Condition="'$(AppleNativeHostCreateXcFramework)' == 'true'">

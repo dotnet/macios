@@ -11,5 +11,7 @@
 
 	<ItemGroup>
 		<Compile Include="../*.cs" />
+		<!-- The shared app manifest contains app-only keys -->
+		<PartialAppManifest Remove="@(PartialAppManifest)" />
 	</ItemGroup>
 </Project>

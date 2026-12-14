@@ -295,6 +295,19 @@ public class AttributeManager {
 		return rv;
 	}
 
+	// The same attribute is converted once for every attribute type that's queried, so cache the result.
+	// This is safe because bgen never modifies the converted attributes.
+	readonly Dictionary<CustomAttributeData, System.Attribute []> convertedAttributeCache = new ();
+
+	System.Attribute [] GetConvertedOldAttributes (CustomAttributeData attribute)
+	{
+		if (!convertedAttributeCache.TryGetValue (attribute, out var rv)) {
+			rv = ConvertOldAttributes (attribute).ToArray ();
+			convertedAttributeCache [attribute] = rv;
+		}
+		return rv;
+	}
+
 	IEnumerable<System.Attribute> ConvertOldAttributes (CustomAttributeData attribute)
 	{
 		switch (attribute.GetAttributeType ().Namespace) {
@@ -411,8 +424,8 @@ public class AttributeManager {
 
 	IEnumerable<T> CreateAttributeInstance<T> (CustomAttributeData attribute, ICustomAttributeProvider? provider) where T : System.Attribute
 	{
-		var convertedAttributes = ConvertOldAttributes (attribute);
-		if (convertedAttributes.Any ())
+		var convertedAttributes = GetConvertedOldAttributes (attribute);
+		if (convertedAttributes.Length > 0)
 			return convertedAttributes.OfType<T> ();
 
 		var expectedType = ConvertTypeToMeta (typeof (T));

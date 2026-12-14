@@ -14,6 +14,12 @@ public enum Color : int {
 	Green = 2,
 }
 
+[StructLayout (LayoutKind.Explicit)]
+public struct ExplicitStruct {
+	[FieldOffset (0)]
+	public int Value;
+}
+
 public struct Point {
 	public double X;
 	public double Y;
@@ -57,6 +63,13 @@ public static class Exports {
 		var bundle = NSBundle.FromClass (new Class (typeof (Greeter)));
 		var path = bundle.PathForResource ("NativeHostResource", "txt");
 		return Marshal.StringToCoTaskMemUTF8 (File.ReadAllText (path!));
+	}
+
+	// The explicit layout can't be represented in C, so this function is exported, but it's not in the header.
+	[UnmanagedCallersOnly (EntryPoint = "nativehost_explicit_struct")]
+	public static int ExplicitStructValue (ExplicitStruct value)
+	{
+		return value.Value;
 	}
 
 	// Not public, so this shouldn't be exported.

@@ -2454,8 +2454,13 @@ public partial class Generator : IMemberGatherer {
 		return true;
 	}
 
+	readonly Dictionary<PlatformName, HashSet<string>> frameworkListCache = new ();
+
 	HashSet<string> GetFrameworkListForPlatform (PlatformName platform)
 	{
+		if (frameworkListCache.TryGetValue (platform, out var cached))
+			return cached;
+
 		HashSet<string>? frameworkList = null;
 		switch (platform) {
 		case PlatformName.iOS:
@@ -2474,7 +2479,9 @@ public partial class Generator : IMemberGatherer {
 			frameworkList = new HashSet<string> ();
 			break;
 		}
-		return new HashSet<string> (frameworkList.Select (x => x.ToLower (CultureInfo.InvariantCulture)));
+		var rv = new HashSet<string> (frameworkList, StringComparer.OrdinalIgnoreCase);
+		frameworkListCache [platform] = rv;
+		return rv;
 	}
 
 	static string? FindNamespace (MemberInfo item)
@@ -2497,7 +2504,7 @@ public partial class Generator : IMemberGatherer {
 		if (string.IsNullOrEmpty (ns))
 			return false;
 		var list = GetFrameworkListForPlatform (platform);
-		return list.Contains (ns.ToLower (CultureInfo.InvariantCulture));
+		return list.Contains (ns);
 	}
 
 	void AddUnlistedAvailability (MemberInfo containingClass, List<AvailabilityBaseAttribute> availability)

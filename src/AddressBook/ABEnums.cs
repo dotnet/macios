@@ -46,7 +46,7 @@ namespace AddressBook {
 	public enum ABAddressBookError {
 		/// <summary>The operation is not permitted.</summary>
 		OperationNotPermittedByStore = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The user hasn't granted the app access to the address book.</summary>
 		OperationNotPermittedByUserError,
 	}
 
@@ -209,7 +209,7 @@ namespace AddressBook {
 		///           multi-value property.
 		///         </summary>
 		Url,
-		/// <summary>To be added.</summary>
+		/// <summary>The social profiles multi-value property, where each value is a dictionary.</summary>
 		SocialProfile,
 	}
 
@@ -217,9 +217,9 @@ namespace AddressBook {
 	[Deprecated (PlatformName.iOS, 9, 0, message: "Use the 'Contacts' API instead.")]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use the 'Contacts' API instead.")]
 	public enum ABPersonImageFormat {
-		/// <summary>To be added.</summary>
+		/// <summary>A thumbnail version of the image.</summary>
 		Thumbnail = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The image in its original size.</summary>
 		OriginalSize = 2,
 	}
 
@@ -254,7 +254,7 @@ namespace AddressBook {
 		Person = 0,
 		/// <summary>A <see cref="AddressBook.ABGroup" /> record.</summary>
 		Group = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A <see cref="AddressBook.ABSource" /> record.</summary>
 		Source = 2,
 	}
 
@@ -315,6 +315,7 @@ namespace AddressBook {
 		///         </summary>
 		MultiDictionary = MultiMask | Dictionary,
 
+		/// <summary>The bit that's set for multi-value property types.</summary>
 		MultiMask = (1 << 8),
 	}
 
@@ -323,22 +324,22 @@ namespace AddressBook {
 	[Deprecated (PlatformName.iOS, 9, 0, message: "Use the 'Contacts' API instead.")]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use the 'Contacts' API instead.")]
 	public enum ABSourceType : int /* typedef int */ {
-		/// <summary>To be added.</summary>
+		/// <summary>A source stored locally on the device.</summary>
 		Local = 0x0,
-		/// <summary>To be added.</summary>
+		/// <summary>A Microsoft Exchange source.</summary>
 		Exchange = 0x1,
-		/// <summary>To be added.</summary>
+		/// <summary>A searchable Microsoft Exchange Global Address List (GAL) source.</summary>
 		ExchangeGAL = Exchange | SearchableMask,
-		/// <summary>To be added.</summary>
+		/// <summary>A MobileMe source.</summary>
 		MobileMe = 0x2,
-		/// <summary>To be added.</summary>
+		/// <summary>A searchable LDAP source.</summary>
 		LDAP = 0x3 | SearchableMask,
-		/// <summary>To be added.</summary>
+		/// <summary>A CardDAV source.</summary>
 		CardDAV = 0x4,
-		/// <summary>To be added.</summary>
+		/// <summary>A searchable CardDAV source.</summary>
 		DAVSearch = CardDAV | SearchableMask,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The bit that's set for searchable source types.</summary>
 		SearchableMask = 0x01000000,
 	};
 
@@ -348,9 +349,9 @@ namespace AddressBook {
 	[Deprecated (PlatformName.iOS, 9, 0, message: "Use the 'Contacts' API instead.")]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use the 'Contacts' API instead.")]
 	public enum ABSourceProperty {
-		/// <summary>To be added.</summary>
+		/// <summary>The name of the source.</summary>
 		Name,
-		/// <summary>To be added.</summary>
+		/// <summary>The type of the source.</summary>
 		Type,
 	}
 

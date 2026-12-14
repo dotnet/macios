@@ -290,9 +290,13 @@ bool			xamarin_locate_assembly_resource_for_root (const char *root, const char *
 bool			xamarin_locate_assembly_resource (const char *assembly_name, const char *culture, const char *resource, char *path, size_t pathlen);
 bool			xamarin_locate_app_resource (const char *resource, char *path, size_t pathlen);
 
-// these functions support NSLog/NSString-style format specifiers.
+// xamarin_printf and xamarin_objc_printf use NSString-style specifiers; xamarin_c_printf uses C printf-style specifiers.
 void			xamarin_printf (const char *format, ...) __attribute__((format(__NSString__, 1, 2)));
+void			xamarin_c_printf (const char *format, ...) __attribute__((format(__printf__, 1, 2)));
+void			xamarin_printf_string (const char *message);
+void			xamarin_objc_printf (const char *format, ...) __attribute__((format(__NSString__, 1, 2)));
 void			xamarin_vprintf (const char *format, va_list args) __attribute__((format(__NSString__, 1, 0)));
+void			xamarin_c_vprintf (const char *format, va_list args) __attribute__((format(__printf__, 1, 0)));
 
 bool			xamarin_is_user_type (Class cls);
 /*

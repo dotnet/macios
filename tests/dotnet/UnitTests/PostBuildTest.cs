@@ -72,12 +72,14 @@ namespace Xamarin.Tests {
 			// framework bundles and uses the plist bundle identifier.
 			var project = "MySimpleApp";
 			var configuration = "Release";
+			var assemblyName = "My Simple.App-Test";
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
 
-			var project_path = GetProjectPath (project, runtimeIdentifiers: runtimeIdentifiers, platform: platform, out var appPath, configuration: configuration);
+			var project_path = GetProjectPath (project, runtimeIdentifiers: runtimeIdentifiers, platform: platform, out var appPath, configuration: configuration, applicationTitle: assemblyName);
 			Clean (project_path);
 			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["file:AssemblyName"] = assemblyName;
 			properties ["BuildIpa"] = "true";
 			properties ["Configuration"] = configuration;
 			properties ["UseMonoRuntime"] = "false";
@@ -88,7 +90,8 @@ namespace Xamarin.Tests {
 			Assert.That (frameworksDir, Does.Exist, "Frameworks directory should exist for CoreCLR device builds");
 
 			var frameworkDirs = Directory.GetDirectories (frameworksDir, "*.framework");
-			Assert.That (frameworkDirs.Length, Is.GreaterThan (0), "Expected at least one .framework directory");
+			var r2rFramework = Path.Combine (frameworksDir, $"{assemblyName}.r2r.framework");
+			Assert.That (frameworkDirs, Does.Contain (r2rFramework), "ReadyToRun framework directory");
 
 			// Read the main app's bundle identifier
 			var appInfoPlistPath = Path.Combine (appPath, "Info.plist");
@@ -108,6 +111,8 @@ namespace Xamarin.Tests {
 				Assert.That (plist, Is.Not.Null, $"Failed to parse Info.plist at '{infoPlistPath}'");
 				var fwBundleId = plist!.GetString ("CFBundleIdentifier")?.Value;
 				Assert.That (fwBundleId, Does.StartWith (bundleIdentifier + "."), $"CFBundleIdentifier for {fwName}.framework should start with the app bundle identifier");
+				if (fwDir == r2rFramework)
+					Assert.That (fwBundleId, Is.EqualTo (bundleIdentifier + ".r2r.My-Simple.App-Test"), "ReadyToRun framework CFBundleIdentifier");
 
 				var bundleExe = plist.GetString ("CFBundleExecutable")?.Value;
 				Assert.That (bundleExe, Is.EqualTo (fwName), $"CFBundleExecutable for {fwName}.framework");

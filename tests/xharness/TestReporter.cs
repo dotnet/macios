@@ -101,7 +101,7 @@ namespace Xharness {
 			this.generateHtml = generateHtml;
 
 			CallbackLog = new CallbackLog ((line) => {
-				waitedForExit &= line?.Contains ("MT1111: ") != true;
+				waitedForExit &= !IsNoWaitMessage (line);
 				if (line?.Contains ("error MT1007") == true)
 					launchFailure = true;
 				if (line is not null && ProcessDiagnostics.TryParsePid (line, appInfo.BundleIdentifier, out var pid)) {
@@ -122,6 +122,8 @@ namespace Xharness {
 				}
 			});
 		}
+
+		internal static bool IsNoWaitMessage (string? line) => line?.Contains ("MT1111: ") == true;
 
 		async Task<int> GetPidFromRunLog ()
 		{
@@ -207,9 +209,9 @@ namespace Xharness {
 			await ProcessDiagnostics.CollectAndTerminateAsync (processManager, logs, mainLog, pid, appInfo.BundleExecutable, startTime.Value);
 		}
 
-		async Task CollectResult (ProcessExecutionResult runResult)
+		async Task CollectResult (ProcessExecutionResult runResult, bool waitForListener)
 		{
-			if (!waitedForExit && !runResult.TimedOut) {
+			if (waitForListener && !waitedForExit && !runResult.TimedOut) {
 				mainLog.WriteLine ("Waiting for listener to complete, since mlaunch won't tell.");
 				if (!await listener.CompletionTask.TimeoutAfter (timeout - timeoutWatch.Elapsed))
 					runResult.TimedOut = true;
@@ -259,7 +261,8 @@ namespace Xharness {
 		public async Task CollectSimulatorResult (ProcessExecutionResult runResult)
 		{
 			isSimulatorTest = true;
-			await CollectResult (runResult);
+			// The simulator attempt lifecycle has already waited for or stopped the listener.
+			await CollectResult (runResult, waitForListener: false);
 
 			if (timedout && deviceName is not null)
 				await ProcessDiagnostics.CollectSimulatorLifecycleAsync (processManager, logs, mainLog, deviceName, appInfo.BundleIdentifier, timeout);
@@ -277,7 +280,7 @@ namespace Xharness {
 		public async Task CollectDeviceResult (ProcessExecutionResult runResult)
 		{
 			isSimulatorTest = false;
-			await CollectResult (runResult);
+			await CollectResult (runResult, waitForListener: true);
 		}
 
 		async Task<(string? ResultLine, bool Failed)> GetResultLine (string logPath)

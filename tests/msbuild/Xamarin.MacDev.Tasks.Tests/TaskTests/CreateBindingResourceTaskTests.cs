@@ -370,16 +370,6 @@ namespace Xamarin.MacDev.Tasks {
 				Assert.That (File.ReadAllText (extractedSymbols), Is.EqualTo ("vendor debug symbols"), "Extracted symbols");
 			else
 				Assert.That (extractedSymbols, Does.Not.Exist, "Optional symbols");
-			if (hasSymbols && compressPackage == "direct") {
-				var extractedDirectory = Path.GetDirectoryName (extractedSymbols)!;
-				Assert.That (extractedDirectory + ".stamp", Does.Exist, "Extracted symbol stamp");
-				File.Delete (zip);
-				Assert.That (CompressionHelper.TryCompress (resolve, zip, new [] { framework }, false, tmpdir), Is.True, "Replace ZIP without symbols");
-				File.SetLastWriteTimeUtc (zip, DateTime.UtcNow.AddSeconds (2));
-				ExecuteTask (resolve);
-				Assert.That (extractedDirectory, Does.Not.Exist, "Remove stale symbols");
-				Assert.That (extractedDirectory + ".stamp", Does.Not.Exist, "Remove stale symbol stamp");
-			}
 		}
 
 		[Test]

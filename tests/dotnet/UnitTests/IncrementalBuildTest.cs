@@ -309,6 +309,11 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 			AssertTargetExecuted (allTargets, "_CreateR2RImages", "First build");
 			var r2rInputHashesCachePath = Path.Combine (GetObjDir (project_path, platform, runtimeIdentifiers), "r2r-input-hashes.json");
 			Assert.That (r2rInputHashesCachePath, Does.Exist, "R2R input hash cache");
+			// Microsoft.Sdk.R2R.targets reads the compiler arguments hash from this .NET SDK file, so make sure the SDK still writes it there.
+			var compilerArgumentsCachePath = Path.Combine (GetObjDir (project_path, platform, runtimeIdentifiers), $"{project}.ReadyToRunCompilerArguments.cache");
+			Assert.That (compilerArgumentsCachePath, Does.Exist, "R2R compiler arguments cache");
+			var savedR2RHash = File.ReadAllText (Path.Combine (GetObjDir (project_path, platform, runtimeIdentifiers), "r2r-compiled-input.hash")).Trim ();
+			Assert.That (savedR2RHash, Does.EndWith ("|" + File.ReadAllText (compilerArgumentsCachePath).Trim ()), "Saved R2R hash includes the compiler arguments hash");
 			Assert.That (BinLog.TryFindPropertyValue (rv.BinLogPath, "_R2RInputFilesHashed", out var initialFilesHashed), Is.True, "Initial hash count");
 			Assert.That (int.TryParse (initialFilesHashed, out var initialHashCount), Is.True, "Initial hash count value");
 			Assert.That (initialHashCount, Is.GreaterThan (0), "Initial input files hashed");

@@ -10095,7 +10095,7 @@ namespace UIKit {
 		/// <summary>Gets the selection rectangles for a text range.</summary>
 		/// <param name="range">The text range to get selection rectangles for. UIKit may pass <see langword="null" />.</param>
 		/// <returns>The selection rectangles for the range.</returns>
-		/// <remarks>When overriding this method in a <see cref="UIKit.UITextView" /> subclass, you can pass a <see langword="null" /> range to the base implementation.</remarks>
+		/// <remarks>The managed binding doesn't reject a <see langword="null" /> range; it passes it to the native implementation. When overriding this method in a <see cref="UIKit.UITextView" /> subclass, you can pass a <see langword="null" /> range to the base implementation on iOS, tvOS, and Mac Catalyst 26.0 or later. On earlier Mac Catalyst versions, UIKit throws an <c>NSInternalInconsistencyException</c> for a <see langword="null" /> range.</remarks>
 		[Abstract]
 		[Export ("selectionRectsForRange:")]
 		UITextSelectionRect [] GetSelectionRects ([NullAllowed] UITextRange range);

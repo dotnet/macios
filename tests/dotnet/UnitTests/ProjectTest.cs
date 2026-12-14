@@ -724,6 +724,73 @@ namespace Xamarin.Tests {
 		}
 
 		[Test]
+		public void BindSystemFramework ()
+		{
+			var platform = ApplePlatform.MacOSX;
+			var runtimeIdentifier = "osx-arm64";
+			const string framework = "InputMethodKit";
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
+
+			var projectPath = GetProjectPath ("NativeFrameworkReferencesApp", runtimeIdentifiers: runtimeIdentifier, platform: platform, out var appPath, configuration: "Release");
+			Clean (projectPath);
+			var properties = GetDefaultProperties (runtimeIdentifier);
+			properties ["Configuration"] = "Release";
+			properties ["SystemFramework"] = $"/System/Library/Frameworks/{framework}.framework";
+			properties ["SystemWeakFramework"] = "ScreenSaver";
+			DotNet.AssertBuild (projectPath, properties);
+
+			var executable = GetNativeExecutable (platform, appPath);
+			Assert.That (GetLinkedWithFrameworks (executable), Does.Contain ($"/System/Library/Frameworks/{framework}.framework/Versions/A/{framework}"), "System framework linkage");
+			Assert.That (Directory.GetDirectories (appPath, $"{framework}.framework", SearchOption.AllDirectories), Is.Empty, "System framework must not be bundled");
+			foreach (var file in MachO.Read (executable)) {
+				var commands = file.load_commands.OfType<DylibLoadCommand> ().Where (v => v.name == "/System/Library/Frameworks/ScreenSaver.framework/Versions/A/ScreenSaver").ToArray ();
+				Assert.That (commands.Length, Is.EqualTo (1), "Weak system framework load commands");
+				Assert.That (commands [0].cmd, Is.EqualTo ((uint) MachO.LoadCommands.LoadWeakDylib), "System framework must be weakly linked");
+			}
+			ExecuteWithMagicWordAndAssert (platform, runtimeIdentifier, executable);
+		}
+
+		[TestCase ("true")]
+		[TestCase ("false")]
+		public void BindingResourcePackageReferenceChange (string compress)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (ApplePlatform.MacOSX);
+			var directory = Cache.CreateTemporaryDirectory ();
+			var projectPath = Path.Combine (directory, "Binding.csproj");
+			File.WriteAllText (projectPath, $$"""
+				<Project Sdk="Microsoft.NET.Sdk">
+					<PropertyGroup>
+						<TargetFramework>{{Configuration.DotNetTfm}}-macos</TargetFramework>
+						<IsBindingProject>true</IsBindingProject>
+						<NoBindingEmbedding>true</NoBindingEmbedding>
+					</PropertyGroup>
+					<ItemGroup>
+						<NativeReference Include="$(FrameworkPath)" Kind="Framework" />
+					</ItemGroup>
+				</Project>
+				""");
+			var properties = GetDefaultProperties ("osx-arm64");
+			properties ["OutputPath"] = Path.Combine (directory, "output") + Path.DirectorySeparatorChar;
+			properties ["CompressBindingResourcePackage"] = compress;
+			properties ["FrameworkPath"] = Path.Combine (Configuration.SourceRoot, "tests", "test-libraries", ".libs", "macos", "XTest.framework");
+			DotNet.AssertBuild (projectPath, properties, target: "_CreateBindingResourcePackage");
+			var resourcePath = DotNet.GetProperty (projectPath, "BindingResourcePath", properties);
+			var packagePath = compress == "true" ? resourcePath + ".zip" : resourcePath;
+			Assert.That (File.Exists (packagePath) || Directory.Exists (packagePath), Is.True, "Initial resource package");
+
+			properties ["FrameworkPath"] = "/System/Library/Frameworks/InputMethodKit.framework";
+			DotNet.AssertBuild (projectPath, properties, target: "_CreateBindingResourcePackage");
+			Assert.That (Directory.Exists (resourcePath), Is.False, "Stale package directory");
+			Assert.That (File.Exists (resourcePath + ".zip"), Is.False, "Stale package zip");
+
+			var stamp = resourcePath + ".stamp";
+			var timestamp = File.GetLastWriteTimeUtc (stamp);
+			DotNet.AssertBuild (projectPath, properties, target: "_CreateBindingResourcePackage");
+			Assert.That (File.GetLastWriteTimeUtc (stamp), Is.EqualTo (timestamp), "Unchanged references must not rebuild");
+		}
+
+		[Test]
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]
 		[TestCase (ApplePlatform.TVOS, "tvossimulator-arm64")]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64")]

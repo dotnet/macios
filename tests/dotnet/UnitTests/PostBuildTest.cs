@@ -792,6 +792,7 @@ namespace Xamarin.Tests {
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", false, null)]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", true, null)]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", false, "maccatalyst-arm64")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", true, "maccatalyst-arm64")]
 		public void AppExtensionR2RFrameworkPostProcessingWithMultipleRuntimeIdentifiers (ApplePlatform platform, string runtimeIdentifiers, bool nestedExtension, string? extensionRuntimeIdentifier)
 		{
 			const string configuration = "Release";

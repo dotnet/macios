@@ -356,11 +356,12 @@ An item group that contains final application artifacts produced by Apple platfo
 * `.ipa` packages when [BuildIpa](build-properties.md#buildipa) is enabled.
 * `.pkg` installer packages when [CreatePackage](build-properties.md#createpackage) is enabled.
 * `.xcarchive` directories when [ArchiveOnBuild](build-properties.md#archiveonbuild) is enabled.
+* `.framework` or `.xcframework` directories when building a native host with the [BuildAppleNativeHost](build-targets.md#buildapplenativehost) target.
 
 The following metadata is set:
 
-* `PackageFormat`: The artifact format. Possible values are `app`, `ipa`, `pkg`, and `xcarchive`.
-* `IsDirectory`: `true` for `.app` and `.xcarchive` outputs; `false` for `.ipa` and `.pkg` outputs.
+* `PackageFormat`: The artifact format. Possible values are `app`, `ipa`, `pkg`, `xcarchive`, `framework` and `xcframework`.
+* `IsDirectory`: `true` for `.app`, `.xcarchive`, `.framework` and `.xcframework` outputs; `false` for `.ipa` and `.pkg` outputs.
 * `PlatformName`: The Apple platform name, such as `iOS`, `tvOS`, `macOS`, or `MacCatalyst`.
 * `BundleIdentifier`: The resolved app bundle identifier.
 * `ApplicationId`: The resolved app bundle identifier.

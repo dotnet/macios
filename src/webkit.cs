@@ -6940,6 +6940,7 @@ namespace WebKit {
 	}
 
 #if MONOMAC
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for unavailable platform APIs.")]
 	interface UIPreviewActionItem { }
 #endif
 

@@ -12171,6 +12171,7 @@ namespace AppKit {
 		TouchBarRemoveTemplate,
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented type.")]
 	interface NSStringAttributes {
 
 	}
@@ -29832,6 +29833,7 @@ namespace AppKit {
 	}
 
 	interface INSAccessibility { };
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for a manually implemented protocol.")]
 	interface INSAccessibilityElement { };
 
 	[NoMacCatalyst]

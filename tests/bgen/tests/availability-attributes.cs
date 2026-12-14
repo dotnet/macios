@@ -4,10 +4,12 @@ using ObjCRuntime;
 
 namespace NS {
 	[iOS (14, 0), Mac (15, 0), MacCatalyst (16, 0), TV (17, 0)]
+	[BaseType (typeof (NSObject))]
 	interface EverywhereShort {
 	}
 
 	[NoiOS, NoMac, NoMacCatalyst, NoTV]
+	[BaseType (typeof (NSObject))]
 	interface NowhereShort {
 	}
 
@@ -15,6 +17,7 @@ namespace NS {
 	[Introduced (PlatformName.MacOSX, 16, 0)]
 	[Introduced (PlatformName.MacCatalyst, 17, 0)]
 	[Introduced (PlatformName.TvOS, 18, 0)]
+	[BaseType (typeof (NSObject))]
 	interface EverywhereLong {
 	}
 
@@ -22,6 +25,7 @@ namespace NS {
 	[Obsoleted (PlatformName.MacOSX, 16, 0, message: "So long")]
 	[Obsoleted (PlatformName.MacCatalyst, 17, 0, message: "So long")]
 	[Obsoleted (PlatformName.TvOS, 18, 0, message: "So long")]
+	[BaseType (typeof (NSObject))]
 	interface GoodbyeLong {
 	}
 
@@ -29,6 +33,7 @@ namespace NS {
 	[Deprecated (PlatformName.MacOSX, 16, 0, message: "And thanks for all the fish!")]
 	[Deprecated (PlatformName.MacCatalyst, 17, 0, message: "And thanks for all the fish!")]
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "And thanks for all the fish!")]
+	[BaseType (typeof (NSObject))]
 	interface BegoneLong {
 	}
 
@@ -36,6 +41,7 @@ namespace NS {
 	[Unavailable (PlatformName.MacOSX)]
 	[Unavailable (PlatformName.MacCatalyst)]
 	[Unavailable (PlatformName.TvOS)]
+	[BaseType (typeof (NSObject))]
 	interface NowhereLong {
 	}
 }

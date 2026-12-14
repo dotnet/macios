@@ -11,7 +11,9 @@ using CoreFoundation;
 
 namespace MetricKit {
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitDuration : NSUnit { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitInformationStorage : NSUnit { }
 
 	[NoTV]

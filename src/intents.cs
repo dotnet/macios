@@ -33,11 +33,17 @@ namespace Intents {
 	// HACK only to please the generator - which does not (normally) know the type hierarchy in the
 	// binding files. The lack of namespace will generate the correct code for the C# compiler
 	// this is used for NSMeasurement <UnitType> objects.
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitTemperature : NSUnit { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitVolume : NSUnit { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitSpeed : NSUnit { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitEnergy : NSUnit { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitMass : NSUnit { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitPower : NSUnit { }
 
 	/// <summary>Enumerates the results of an <see cref="Intents.INBookRestaurantReservationIntent" />.</summary>
@@ -5258,6 +5264,7 @@ namespace Intents {
 	interface INIntentDonationMetadata : NSCopying, NSSecureCoding {
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented generic type.")]
 	interface INIntentResolutionResult<ObjectType> : INIntentResolutionResult { }
 
 	[TV (14, 0)]
@@ -10228,6 +10235,7 @@ namespace Intents {
 	}
 
 	// Just to please the generator that at this point does not know the hierarchy
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitLength : NSUnit { }
 
 	/// <summary>

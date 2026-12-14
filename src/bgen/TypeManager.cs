@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
 
@@ -670,20 +671,63 @@ public class TypeManager {
 		return t.IsSubclassOf (TypeCache.DictionaryContainerType) || (t.IsInterface && AttributeManager.HasAttribute<StrongDictionaryAttribute> (t));
 	}
 
+	public bool IsProtocolInterface (Type type, bool checkPrefix, [NotNullWhen (true)] out Type? protocol)
+	{
+		protocol = null;
+		// for subclassing the type (from the binding files) is not yet prefixed by an `I`
+		if (checkPrefix && type.Name [0] != 'I')
+			return false;
+
+		protocol = type;
+		if (AttributeManager.HasAttribute<ProtocolAttribute> (type))
+			return true;
+
+		if (type.Name.Length == 1)
+			return false;
+
+		var protocolName = type.Name.Substring (1);
+		if (type.DeclaringType is not null) {
+			protocol = type.DeclaringType.GetNestedType (protocolName, BindingFlags.Public | BindingFlags.NonPublic);
+		} else {
+			if (!string.IsNullOrEmpty (type.Namespace))
+				protocolName = type.Namespace + "." + protocolName;
+			protocol = type.Assembly.GetType (protocolName, false);
+		}
+		if (protocol is null)
+			return false;
+
+		return AttributeManager.HasAttribute<ProtocolAttribute> (protocol);
+	}
+
 	public Api ParseApi (Assembly api, bool processEnums)
 	{
 		var types = new List<Type> ();
 		var strongDictionaries = new List<Type> ();
+		var ignoredInterfaces = new List<Type> ();
+		var referencedInterfaces = new HashSet<Type> ();
+		var apiTypes = api.GetTypes ();
 
-		foreach (var t in api.GetTypes ()) {
+		foreach (var t in apiTypes) {
+			if (t.IsInterface)
+				referencedInterfaces.UnionWith (t.GetInterfaces ());
+			foreach (var property in t.GetProperties ()) {
+				foreach (var notification in AttributeManager.GetNotificationAttributes (property)) {
+					if (notification.Type is not null)
+						referencedInterfaces.Add (notification.Type);
+				}
+			}
+			var isStrongDictionary = AttributeManager.HasAttribute<StrongDictionaryAttribute> (t);
 			if ((processEnums && t.IsEnum) ||
 				AttributeManager.HasAttribute<BaseTypeAttribute> (t) ||
 				AttributeManager.HasAttribute<ProtocolAttribute> (t) ||
 				AttributeManager.HasAttribute<StaticAttribute> (t) ||
-				AttributeManager.HasAttribute<PartialAttribute> (t))
+				AttributeManager.HasAttribute<PartialAttribute> (t)) {
 				// skip those types that are not available
 				types.Add (t);
-			if (AttributeManager.HasAttribute<StrongDictionaryAttribute> (t))
+			} else if (t.IsInterface && !isStrongDictionary && !IsProtocolInterface (t, true, out _)) {
+				ignoredInterfaces.Add (t);
+			}
+			if (isStrongDictionary)
 				strongDictionaries.Add (t);
 		}
 
@@ -691,6 +735,8 @@ public class TypeManager {
 		var typesArray = types.ToArray ();
 		Array.Sort (typesArray, (a, b) => string.CompareOrdinal (a.FullName, b.FullName));
 
-		return new (typesArray, strongDictionaries.ToArray (), api);
+		return new (typesArray, strongDictionaries.ToArray (), api) {
+			IgnoredInterfaces = ignoredInterfaces.Where (type => !referencedInterfaces.Contains (type)).ToArray (),
+		};
 	}
 }

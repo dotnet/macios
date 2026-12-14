@@ -14,6 +14,7 @@ namespace MetalKit {
 
 #if !MONOMAC
 	// stubs to ease compilation using [NoiOS], [NoTV]
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for unavailable platform APIs.")]
 	interface NSDisplayGamut { }
 #endif
 

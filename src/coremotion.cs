@@ -1459,8 +1459,11 @@ namespace CoreMotion {
 	}
 
 	// Just to please the generator that at this point does not know the hierarchy
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitPressure : NSUnit { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitTemperature : NSUnit { }
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the Foundation type hierarchy.")]
 	interface NSUnitLength : NSUnit { }
 
 	[NoTV, NoMac, iOS (15, 4), MacCatalyst (15, 4)]

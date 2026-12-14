@@ -192,6 +192,7 @@ namespace Foundation {
 	interface NSAutoreleasePool {
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented generic type.")]
 	interface NSArray<TValue> : NSArray { }
 
 	[BaseType (typeof (NSObject))]
@@ -5661,6 +5662,7 @@ namespace Foundation {
 #endif
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented generic type.")]
 	interface NSMutableArray<TValue> : NSMutableArray { }
 
 	[BaseType (typeof (NSAttributedString))]
@@ -6176,6 +6178,7 @@ namespace Foundation {
 	delegate void NSDictionaryEnumerator (NSObject key, NSObject obj, ref bool stop);
 	delegate bool NSDictionaryKeyFilter (NSObject key, NSObject obj, ref bool stop);
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented generic type.")]
 	interface NSDictionary<K, V> : NSDictionary { }
 
 	[BaseType (typeof (NSObject))]
@@ -6184,6 +6187,7 @@ namespace Foundation {
 		NSObject NextObject ();
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented generic type.")]
 	interface NSEnumerator<T> : NSEnumerator { }
 
 	[BaseType (typeof (NSObject))]
@@ -7329,6 +7333,7 @@ namespace Foundation {
 		NativeHandle _SetWithArray (NativeHandle array);
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented generic type.")]
 	interface NSSet<TKey> : NSSet { }
 
 	[BaseType (typeof (NSObject))]
@@ -11819,6 +11824,7 @@ namespace Foundation {
 		void AddEntries (NSDictionary other);
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented generic type.")]
 	interface NSMutableDictionary<K, V> : NSDictionary { }
 
 	[BaseType (typeof (NSSet))]
@@ -13503,6 +13509,7 @@ namespace Foundation {
 
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented generic type.")]
 	interface NSOrderedSet<TKey> : NSOrderedSet { }
 
 	[BaseType (typeof (NSObject))]
@@ -13629,6 +13636,7 @@ namespace Foundation {
 #endif
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented generic type.")]
 	interface NSMutableOrderedSet<TKey> : NSMutableOrderedSet { }
 
 	[BaseType (typeof (NSOrderedSet))]
@@ -15212,6 +15220,7 @@ namespace Foundation {
 	}
 
 	[MacCatalyst (13, 1)]
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the manually implemented type.")]
 	interface NSTypeIdentifier {
 		[Field ("NSTypeIdentifierDateText")]
 		NSString DateText { get; }
@@ -19769,6 +19778,7 @@ namespace Foundation {
 	//	}
 
 	// Placeholer, just so we can start flagging things
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for a manually implemented protocol.")]
 	interface INSFastEnumeration { }
 
 	partial interface NSBundle {

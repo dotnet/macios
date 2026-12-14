@@ -2764,6 +2764,7 @@ namespace PassKit {
 		NSString PostalAddressUserInfoKey { get; }
 	}
 
+	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for the compatibility interface.")]
 	interface IPKDisbursementAuthorizationControllerDelegate { }
 
 #if !XAMCORE_5_0

@@ -102,7 +102,13 @@ The default is the `AssemblyName` property, with any character that isn't valid 
 
 The directory where the [BuildAppleNativeHost](build-targets.md#buildapplenativehost) target puts the `.framework` or `.xcframework` (and the corresponding `.dSYM` for a `.framework`).
 
-The default is the `OutputPath` property.
+The default is the `OutputPath` property, which means:
+
+* `bin/<configuration>/<target framework>/` (for example `bin/Release/net12.0-ios/`).
+* `bin/<configuration>/<target framework>/<runtime identifier>/` when building for a single runtime identifier (for example `bin/Release/net12.0-macos/osx-arm64/`).
+* `bin/<configuration>/` when building all the target frameworks of a project with multiple target frameworks (for example `bin/Release/`).
+
+The `host-manifest.json` file is written to the same directory.
 
 ## ApplicationDisplayVersion
 

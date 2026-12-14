@@ -293,7 +293,7 @@
 				<DebugSymbols>$([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(AppBundleDir).dSYM'))</DebugSymbols>
 				<MinimumOSVersion>$(_MinimumOSVersion)</MinimumOSVersion>
 				<PlatformName>$(_PlatformName)</PlatformName>
-				<SdkVersion>$(_PackageVersion)</SdkVersion>
+				<SdkVersion>$(_SdkVersion)</SdkVersion>
 				<TargetFrameworkMoniker>$(_ComputedTargetFrameworkMoniker)</TargetFrameworkMoniker>
 			</_AppleNativeHostInnerFramework>
 		</ItemGroup>

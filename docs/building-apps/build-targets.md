@@ -84,7 +84,7 @@ Dynamic frameworks and libraries the project references aren't included in the f
 
 Only one native host (or other .NET app or library) can be loaded in a process; `dotnet_host_initialize` returns `DotNetHostStatusRuntimeConflict` if it detects another one.
 
-The target also writes a `host-manifest.json` file next to the framework or xcframework, which describes it (the module name, the bundle identifier, the platforms with their runtime identifiers and minimum OS versions, and the files the app must embed).
+The target also writes a `host-manifest.json` file next to the framework or xcframework, which describes it (the module name, the bundle identifier, the platforms with their runtime identifiers, minimum OS versions and the Apple SDK versions they were built with, and the files the app must embed).
 
 The target adds the framework or xcframework to the [ApplicationArtifact](build-items.md#applicationartifact) item group (with `PackageFormat` set to `framework` or `xcframework`, and `PlatformName` set to the platforms in it).
 

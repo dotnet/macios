@@ -89,6 +89,8 @@ namespace Xamarin.MacDev.Tasks {
 			if (NativeReferences.Length > 0) {
 				var linkerArguments = new LinkerOptions ();
 				linkerArguments.BuildNativeReferenceFlags (Log, NativeReferences);
+				if (Log.HasLoggedErrors)
+					return false;
 				foreach (var framework in linkerArguments.Frameworks) {
 					var fullPath = Path.GetFullPath (framework);
 					arguments.Add ("-F");
@@ -151,7 +153,9 @@ namespace Xamarin.MacDev.Tasks {
 						var libName = Path.GetFileNameWithoutExtension (lib);
 						if (libName.StartsWith ("lib", StringComparison.Ordinal)) {
 							arguments.Add ("-L" + Path.GetDirectoryName (lib));
-							arguments.Add ("-l" + libName.Substring (3));
+							var flag = "-l" + libName.Substring (3);
+							if (!arguments.Contains (flag))
+								arguments.Add (flag);
 						} else {
 							arguments.Add (libSpec.ItemSpec);
 						}

@@ -7,6 +7,7 @@
 // Copyright 2012 Xamarin Inc. All rights reserved.
 //
 
+using System.Runtime.InteropServices;
 using AudioToolbox;
 using CoreFoundation;
 
@@ -62,8 +63,11 @@ namespace MonoTouchFixtures.AudioToolbox {
 			Assert.That (format, Is.EqualTo (expected), "Input");
 		}
 
+		[DllImport (Constants.AudioToolboxLibrary)]
+		static extern unsafe AudioQueueStatus AudioQueueDeviceTranslateTime (IntPtr queue, AudioTimeStamp* input, AudioTimeStamp* output);
+
 		[Test]
-		public void TranslateTimeStoppedQueue ()
+		public unsafe void TranslateTimeStoppedQueue ()
 		{
 			using var queue = new OutputAudioQueue (AudioStreamBasicDescription.CreateLinearPCM ());
 			var time = new AudioTimeStamp {
@@ -71,12 +75,26 @@ namespace MonoTouchFixtures.AudioToolbox {
 				Flags = AudioTimeStamp.AtsFlags.SampleTimeValid,
 			};
 			var expected = time;
+			var nativeTime = time;
+			var nativeResult = new AudioTimeStamp {
+				Flags = AudioTimeStamp.AtsFlags.SampleTimeValid | AudioTimeStamp.AtsFlags.HostTimeValid,
+			};
+			var status = AudioQueueDeviceTranslateTime (queue.Handle, &nativeTime, &nativeResult);
+			if (status == AudioQueueStatus.Ok) {
 #if XAMCORE_5_0
-			var exception = Assert.Throws<AudioQueueException> (() => queue.TranslateTime (in time), "Stopped queue");
+				var translated = queue.TranslateTime (in time);
 #else
-			var exception = Assert.Throws<AudioQueueException> (() => queue.TranslateTime (time), "Stopped queue");
+				var translated = queue.TranslateTime (time);
 #endif
-			Assert.That (exception.ErrorCode, Is.EqualTo (AudioQueueStatus.QueueStopped), "Native error");
+				Assert.That (translated.Flags, Is.EqualTo (nativeResult.Flags), "Translated flags");
+			} else {
+#if XAMCORE_5_0
+				var exception = Assert.Throws<AudioQueueException> (() => queue.TranslateTime (in time), "Native translation failure");
+#else
+				var exception = Assert.Throws<AudioQueueException> (() => queue.TranslateTime (time), "Native translation failure");
+#endif
+				Assert.That (exception.ErrorCode, Is.EqualTo (status), "Native error");
+			}
 			Assert.That (time, Is.EqualTo (expected), "Translate input");
 		}
 

@@ -4744,8 +4744,6 @@ namespace Xamarin.Tests {
 			if (publishAot) {
 				properties ["PublishAot"] = "true";
 				properties ["_IsPublishing"] = "true";
-				if (platform == ApplePlatform.iOS)
-					properties ["EnableCodeSigning"] = "false";
 			}
 			DotNet.AssertBuild (projectPath, properties);
 

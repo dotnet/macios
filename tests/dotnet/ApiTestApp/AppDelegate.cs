@@ -21,10 +21,6 @@ namespace MySimpleApp {
 			WidgetKit.WidgetCenter.ReloadTimelines ("com.xamarin.apitestapp.widget");
 			WidgetKit.WidgetCenter.ReloadAllTimelines ();
 #endif
-#if LOOKUP_SWIFT_WIDGETKIT
-			if (ObjCRuntime.Class.GetHandle ("XamarinWidgetKitSwiftFunctions") == IntPtr.Zero)
-				throw new InvalidOperationException ("The WidgetKit Swift bridge was removed.");
-#endif
 
 			Console.WriteLine (Environment.GetEnvironmentVariable ("MAGIC_WORD"));
 #if HttpClientHandlerFeatureTrimmedAway

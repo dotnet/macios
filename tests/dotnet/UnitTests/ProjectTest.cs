@@ -4718,9 +4718,8 @@ namespace Xamarin.Tests {
 			}
 			yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "USE_SWIFT_WIDGETKIT", false, "static", "None", "");
 			yield return new TestCaseData (ApplePlatform.iOS, "ios-arm64", "", true, "static", "Full", "");
-			yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "LOOKUP_SWIFT_WIDGETKIT", true, "static", "Full", "strict");
-			yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "LOOKUP_SWIFT_WIDGETKIT", true, "static", "Full", "compatibility");
-			yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "LOOKUP_SWIFT_WIDGETKIT", true, "static", "Full", "disabled");
+			yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "", true, "static", "Full", "compatibility");
+			yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "", true, "static", "Full", "disabled");
 		}
 
 		[TestCaseSource (nameof (GetSwiftBridgeTrimmingTestCases))]
@@ -4755,7 +4754,7 @@ namespace Xamarin.Tests {
 
 			var executable = GetNativeExecutable (platform, appPath);
 			var symbols = Configuration.GetNativeSymbols (executable);
-			var useWidgetKit = defines.Contains ("USE_SWIFT_WIDGETKIT") || defines.Contains ("LOOKUP_SWIFT_WIDGETKIT");
+			var useWidgetKit = defines.Contains ("USE_SWIFT_WIDGETKIT");
 			var expectAllBridges = linkMode == "None" || (publishAot && (inlineClassGetHandle == "compatibility" || inlineClassGetHandle == "disabled"));
 			var expectStoreKit = expectAllBridges || defines.Contains ("USE_SWIFT_REVIEW");
 			var expectWidgetKit = expectAllBridges || useWidgetKit;

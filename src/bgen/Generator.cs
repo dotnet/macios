@@ -2479,7 +2479,7 @@ public partial class Generator : IMemberGatherer {
 			frameworkList = new HashSet<string> ();
 			break;
 		}
-		var rv = new HashSet<string> (frameworkList, StringComparer.OrdinalIgnoreCase);
+		var rv = new HashSet<string> (frameworkList.Select (x => x.ToLower (CultureInfo.InvariantCulture)));
 		frameworkListCache [platform] = rv;
 		return rv;
 	}
@@ -2504,7 +2504,7 @@ public partial class Generator : IMemberGatherer {
 		if (string.IsNullOrEmpty (ns))
 			return false;
 		var list = GetFrameworkListForPlatform (platform);
-		return list.Contains (ns);
+		return list.Contains (ns.ToLower (CultureInfo.InvariantCulture));
 	}
 
 	void AddUnlistedAvailability (MemberInfo containingClass, List<AvailabilityBaseAttribute> availability)

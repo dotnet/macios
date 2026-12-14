@@ -3651,6 +3651,24 @@ namespace Xamarin.Bundler {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The method &apos;{0}&apos; is exported from the native host framework, but it&apos;s not declared in the framework&apos;s header, because the type &apos;{1}&apos; can&apos;t be used from C..
+        /// </summary>
+        public static string MX2581 {
+            get {
+                return ResourceManager.GetString("MX2581", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The entry point &apos;{0}&apos; is used by both &apos;{1}&apos; and &apos;{2}&apos;. Only &apos;{1}&apos; is exported from the native host framework..
+        /// </summary>
+        public static string MX2582 {
+            get {
+                return ResourceManager.GetString("MX2582", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Could not {0} the assembly &apos;{1}&apos;.
         /// </summary>
         public static string MX3001 {

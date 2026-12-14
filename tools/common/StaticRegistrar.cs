@@ -13,6 +13,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 
 using Xamarin.Bundler;
 using Xamarin.Linker;
@@ -2265,6 +2266,12 @@ namespace Registrar {
 		AutoIndentStringBuilder? declarations; // forward declarations, struct definitions
 		AutoIndentStringBuilder? methods; // c methods that contain the actual implementations
 		AutoIndentStringBuilder? interfaces; // public objective-c @interface declarations
+
+		// The Objective-C classes exposed from a native host framework (BuildAppleNativeHost), with their
+		// declarations for the framework's public header.
+		public List<(string Name, string Declaration)> NativeHostClasses { get; } = new ();
+		// The #import directives the declarations in NativeHostClasses need.
+		public List<string> NativeHostImports { get; } = new ();
 		AutoIndentStringBuilder nslog_start = new AutoIndentStringBuilder ();
 		AutoIndentStringBuilder nslog_end = new AutoIndentStringBuilder ();
 
@@ -3002,6 +3009,25 @@ namespace Registrar {
 			return all_types;
 		}
 
+		bool IsNativeHostClass (ObjCType @class, bool isPlatformType)
+		{
+			if (!App.IsAppleNativeHost)
+				return false;
+			if (isPlatformType || @class.IsProtocol || @class.IsCategory || @class.IsWrapper || @class.IsStubClass)
+				return false;
+			return App.AppleNativeHostAssemblies.Contains (@class.Type.Module.Assembly.Name.Name);
+		}
+
+		void AddNativeHostClass (ObjCType @class, string declaration)
+		{
+			// The instance variables are an implementation detail, so remove them from the public declaration.
+			declaration = Regex.Replace (declaration, @"^(@interface [^\n]*) \{\n.*?^\}\n", "$1\n", RegexOptions.Multiline | RegexOptions.Singleline);
+			// Subclassing these classes isn't supported, so ask the compiler to prevent it (from both Objective-C and Swift).
+			// Note that this attribute can't go in registrar.h, because that would prevent managed subclasses from compiling.
+			declaration = "__attribute__((objc_subclassing_restricted))\n" + declaration;
+			NativeHostClasses.Add ((EncodeNonAsciiCharacters (@class.ExportedName), declaration));
+		}
+
 		void Specialize (AutoIndentStringBuilder sb, out string initialization_method, AutoIndentStringBuilder? assembly_source, bool assembly_object)
 		{
 			if (interfaces is null)
@@ -3167,6 +3193,9 @@ namespace Registrar {
 					iface = interfaces;
 				}
 
+				// Remember where this class' declaration starts, so that we can copy it to the native host's public header.
+				var nativeHostDeclarationStart = iface == interfaces && IsNativeHostClass (@class, isPlatformType) ? iface.StringBuilder.Length : -1;
+
 				if (@class.IsCategory) {
 					var exportedName = EncodeNonAsciiCharacters (@class.BaseType!.ExportedName);
 					iface.Write ("@interface {0} ({1})", exportedName, @class.CategoryName!);
@@ -3312,6 +3341,9 @@ namespace Registrar {
 				iface.Unindent ();
 				iface.WriteLine ("@end");
 				iface.WriteLine ();
+
+				if (nativeHostDeclarationStart >= 0)
+					AddNativeHostClass (@class, iface.StringBuilder.ToString (nativeHostDeclarationStart, iface.StringBuilder.Length - nativeHostDeclarationStart));
 
 				if (!is_protocol && !@class.IsWrapper) {
 					var hasClangDiagnostic = @class.IsModel;
@@ -5941,6 +5973,11 @@ namespace Registrar {
 				// Mac Catalyst's build version uses the iOS SDK version, not the macOS SDK version.
 				var bytes = Xamarin.RegistrarAssembliesObjectWriter.Create (assemblies, App.Abi, App.Platform, App.IsSimulatorBuild, App.DeploymentTarget, App.SdkVersion);
 				Driver.WriteIfDifferent (App, assembly_object_path, bytes);
+			}
+
+			if (App.IsAppleNativeHost) {
+				NativeHostImports.Clear ();
+				NativeHostImports.AddRange (header.ToString ().Split ('\n').Where (v => v.StartsWith ("#import ", StringComparison.Ordinal)));
 			}
 
 			header.AppendLine ();

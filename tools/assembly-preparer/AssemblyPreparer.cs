@@ -288,6 +288,7 @@ public class AssemblyPreparer : IDisposable {
 			// post-output
 
 			new RegistrarStep (),
+			new GenerateNativeHostFilesStep (), // Must run after RegistrarStep, because it needs the Objective-C classes the registrar found.
 
 			new GenerateMainStep (),
 			new GenerateReferencesStep (),

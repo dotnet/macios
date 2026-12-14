@@ -148,6 +148,12 @@ namespace Xamarin.Bundler {
 		public HashSet<string> WeakFrameworks = new HashSet<string> ();
 
 		public bool IsExtension;
+		// True if we're building a native host framework (BuildAppleNativeHost) instead of an app.
+		public bool IsAppleNativeHost;
+		// The name of the native host framework (only set if IsAppleNativeHost is true).
+		public string AppleNativeHostModuleName = "";
+		// The assemblies whose public API is exposed from the native host framework (only used if IsAppleNativeHost is true).
+		public HashSet<string> AppleNativeHostAssemblies = new HashSet<string> (StringComparer.Ordinal);
 		public TargetFramework TargetFramework { get; set; }
 		public ApplePlatform Platform { get { return TargetFramework.Platform; } }
 

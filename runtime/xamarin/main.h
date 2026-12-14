@@ -46,6 +46,7 @@ enum MarshalManagedExceptionMode : int {
 enum XamarinLaunchMode {
 	XamarinLaunchModeApp = 0,
 	XamarinLaunchModeExtension = 1,
+	XamarinLaunchModeHost = 2,
 };
 
 // This has a managed equivalent in NSObject2.cs

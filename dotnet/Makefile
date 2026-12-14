@@ -45,6 +45,9 @@ $(1)_NUGET_TARGETS = \
 	$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/targets/Microsoft.MaciOS.Sdk.Xcode.targets \
 	$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/targets/Microsoft.MaciOS.Analyzers.targets \
 	$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/analyzers/dotnet/cs/Microsoft.Macios.Analyzers.dll \
+	$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/targets/Microsoft.Sdk.HostLibrary.targets \
+	$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/nativehost/DotNetHost.swift \
+	$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/nativehost/PrivacyInfo.xcprivacy \
 
 endef
 $(foreach platform,$(DOTNET_PLATFORMS),$(eval $(call DefineTargets,$(platform))))
@@ -64,6 +67,7 @@ DIRECTORIES += \
 	$(foreach platform,$(DOTNET_PLATFORMS),$(DOTNET_DESTDIR)/$($(platform)_NUGET_SDK_NAME)/data) \
 	$(foreach platform,$(DOTNET_PLATFORMS),$(DOTNET_DESTDIR)/$($(platform)_NUGET_SDK_NAME)/Sdk) \
 	$(foreach platform,$(DOTNET_PLATFORMS),$(DOTNET_DESTDIR)/$($(platform)_NUGET_SDK_NAME)/targets) \
+	$(foreach platform,$(DOTNET_PLATFORMS),$(DOTNET_DESTDIR)/$($(platform)_NUGET_SDK_NAME)/nativehost) \
 	$(foreach platform,$(DOTNET_PLATFORMS),$(DOTNET_DESTDIR)/Microsoft.$(platform).Templates) \
 	$(foreach platform,$(DOTNET_PLATFORMS),$(DOTNET_DESTDIR)/Microsoft.NET.Sdk.$(platform)) \
 	$(DOTNET_SDK_MANIFESTS_PATH)/$(MACIOS_MANIFEST_VERSION_BAND) \
@@ -92,6 +96,9 @@ $(DOTNET_DESTDIR)/Microsoft.%: Microsoft.% | \
 
 define CopyTargets
 $$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/targets/%: targets/% | $$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/targets
+	$$(Q) $$(CP) $$< $$@
+
+$$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/nativehost/%: nativehost/% | $$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/nativehost
 	$$(Q) $$(CP) $$< $$@
 
 $(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/%: Microsoft.$(1).Sdk/% | \

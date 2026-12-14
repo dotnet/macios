@@ -20,6 +20,7 @@ SHIPPED_HEADERS +=         \
 	xamarin/runtime.h      \
 	xamarin/runtime-generated.h \
 	xamarin/coreclr-bridge.h \
+	xamarin/dotnet_host.h  \
 
 SHARED_SOURCES += bindings.m bindings-generated.m shared.m runtime.m trampolines.m trampolines-invoke.m xamarin-support.m nsstring-localization.m trampolines-varargs.m coreclr-bridge.m nativeaot-bridge.m swift-functions.swift
 SHARED_X64_SOURCES += trampolines-x86_64.m trampolines-x86_64-asm.s trampolines-x86_64-objc_msgSend.s trampolines-x86_64-objc_msgSendSuper.s trampolines-x86_64-objc_msgSend_stret.s trampolines-x86_64-objc_msgSendSuper_stret.s

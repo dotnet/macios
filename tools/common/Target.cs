@@ -322,6 +322,24 @@ namespace Xamarin.Bundler {
 			if (app.Registrar == RegistrarMode.ManagedStatic)
 				sw.WriteLine ("\txamarin_set_is_managed_static_registrar (true);");
 			sw.WriteLine ("}");
+
+			// Make the constructor static in a native host, so that it doesn't clash with any other symbol in the process.
+			var callbacksVisibility = app.IsAppleNativeHost ? "static " : "";
+			sw.WriteLine ();
+			sw.WriteLine ($"{callbacksVisibility}void xamarin_initialize_callbacks () __attribute__ ((constructor));");
+			sw.WriteLine ($"{callbacksVisibility}void xamarin_initialize_callbacks ()");
+			sw.WriteLine ("{");
+			sw.WriteLine ("\txamarin_setup = xamarin_setup_impl;");
+			sw.WriteLine ("}");
+
+			if (app.IsAppleNativeHost) {
+				// The app that loads a native host owns 'main', and starts .NET by calling 'dotnet_host_initialize'.
+				// We still need a '__managed__Main' function, because nativeaot-bridge.m references it.
+				sw.WriteLine ();
+				sw.WriteLine ("extern \"C\" int __managed__Main (int argc, const char** argv) { return 0; }");
+				return;
+			}
+
 			sw.WriteLine ();
 			sw.Write ("int main");
 			sw.WriteLine (" (int argc, char **argv)");
@@ -345,13 +363,6 @@ namespace Xamarin.Bundler {
 				sw.Write ("extern \"C\" int __managed__Main (int argc, const char** argv) { return 0; } ");
 				sw.WriteLine ();
 			}
-
-			sw.WriteLine ();
-			sw.WriteLine ("void xamarin_initialize_callbacks () __attribute__ ((constructor));");
-			sw.WriteLine ("void xamarin_initialize_callbacks ()");
-			sw.WriteLine ("{");
-			sw.WriteLine ("\txamarin_setup = xamarin_setup_impl;");
-			sw.WriteLine ("}");
 		}
 
 		static string EscapeCString (string value)

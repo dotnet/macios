@@ -118,7 +118,7 @@ namespace Xamarin.Linker {
 			if (classes.Count > 0) {
 				header.AppendLine ("#if defined (__OBJC__)");
 				header.AppendLine ("#import <Foundation/Foundation.h>");
-				foreach (var import in registrar!.NativeHostImports.Distinct ())
+				foreach (var import in registrar!.NativeHostImports.Distinct ().Where (v => v != "#import <Foundation/Foundation.h>"))
 					header.AppendLine (import);
 				header.AppendLine ();
 				foreach (var cls in classes)

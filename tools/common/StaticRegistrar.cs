@@ -13,7 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using System.Text;
-using System.Text.RegularExpressions;
 
 using Xamarin.Bundler;
 using Xamarin.Linker;
@@ -3018,14 +3017,34 @@ namespace Registrar {
 			return App.AppleNativeHostAssemblies.Contains (@class.Type.Module.Assembly.Name.Name);
 		}
 
-		void AddNativeHostClass (ObjCType @class, string declaration)
+		// Only members declared in the native host's assemblies are part of its public API (not members we add, nor inherited ones).
+		bool IsNativeHostMember (TypeReference? declaringType)
 		{
-			// The instance variables are an implementation detail, so remove them from the public declaration.
-			declaration = Regex.Replace (declaration, @"^(@interface [^\n]*) \{\n.*?^\}\n", "$1\n", RegexOptions.Multiline | RegexOptions.Singleline);
-			// Subclassing these classes isn't supported, so ask the compiler to prevent it (from both Objective-C and Swift).
-			// Note that this attribute can't go in registrar.h, because that would prevent managed subclasses from compiling.
-			declaration = "__attribute__((objc_subclassing_restricted))\n" + declaration;
-			NativeHostClasses.Add ((EncodeNonAsciiCharacters (@class.ExportedName), declaration));
+			return declaringType is not null && App.AppleNativeHostAssemblies.Contains (declaringType.Module.Assembly.Name.Name);
+		}
+
+		bool IsNativeHostMethod (ObjCMethod method)
+		{
+			if (!IsNativeHostMember (method.Method?.DeclaringType))
+				return false;
+			// Property accessors are declared using @property.
+			if (method.Method!.IsGetter || method.Method.IsSetter)
+				return false;
+			switch (method.CurrentTrampoline) {
+			case Trampoline.Release:
+			case Trampoline.Retain:
+			case Trampoline.CopyWithZone1:
+			case Trampoline.CopyWithZone2:
+			case Trampoline.GetGCHandle:
+			case Trampoline.SetGCHandle:
+			case Trampoline.GetGCHandleFlags:
+			case Trampoline.SetGCHandleFlags:
+			case Trampoline.RetainWeakReference:
+			case Trampoline.GetNSObjectData:
+				return false;
+			default:
+				return true;
+			}
 		}
 
 		void Specialize (AutoIndentStringBuilder sb, out string initialization_method, AutoIndentStringBuilder? assembly_source, bool assembly_object)
@@ -3193,8 +3212,10 @@ namespace Registrar {
 					iface = interfaces;
 				}
 
-				// Remember where this class' declaration starts, so that we can copy it to the native host's public header.
-				var nativeHostDeclarationStart = iface == interfaces && IsNativeHostClass (@class, isPlatformType) ? iface.StringBuilder.Length : -1;
+				// The declaration for the native host's public header (if this class is exposed from a native host framework).
+				// We copy parts of the declaration we write to 'iface' into it.
+				var nativeHostDeclaration = iface == interfaces && IsNativeHostClass (@class, isPlatformType) ? new StringBuilder () : null;
+				var nativeHostDeclarationStart = iface.StringBuilder.Length;
 
 				if (@class.IsCategory) {
 					var exportedName = EncodeNonAsciiCharacters (@class.BaseType!.ExportedName);
@@ -3234,6 +3255,11 @@ namespace Registrar {
 					}
 					iface.Append (">");
 				}
+
+				// Subclassing these classes isn't supported, so ask the compiler to prevent it (from both Objective-C and Swift).
+				// Note that this attribute can't go in registrar.h, because that would prevent managed subclasses from compiling.
+				nativeHostDeclaration?.Append ("__attribute__((objc_subclassing_restricted))\n");
+				nativeHostDeclaration?.Append (iface.StringBuilder.ToString (nativeHostDeclarationStart, iface.StringBuilder.Length - nativeHostDeclarationStart)).Append ('\n');
 
 				AutoIndentStringBuilder? implementation_fields = null;
 				if (is_protocol) {
@@ -3280,6 +3306,7 @@ namespace Registrar {
 				iface.Indent ();
 				if (@class.Properties is not null) {
 					foreach (var property in @class.Properties) {
+						var propertyStart = iface.StringBuilder.Length;
 						try {
 							if (is_protocol)
 								iface.Write (property.IsOptional ? "@optional " : "@required ");
@@ -3317,6 +3344,8 @@ namespace Registrar {
 							}
 							iface.Write (" ").Write (property.Selector);
 							iface.WriteLine (";");
+							if (nativeHostDeclaration is not null && IsNativeHostMember (property.Property?.DeclaringType))
+								nativeHostDeclaration.Append (iface.StringBuilder.ToString (propertyStart, iface.StringBuilder.Length - propertyStart));
 						} catch (Exception ex) {
 							exceptions.Add (ex);
 						}
@@ -3326,9 +3355,12 @@ namespace Registrar {
 				if (@class.Methods is not null) {
 					foreach (var method in @class.Methods) {
 						try {
+							var methodStart = iface.StringBuilder.Length;
 							if (is_protocol)
 								iface.Write (method.IsOptional ? "@optional " : "@required ");
 							iface.WriteLine ("{0};", GetObjCSignature (method, exceptions));
+							if (nativeHostDeclaration is not null && IsNativeHostMethod (method))
+								nativeHostDeclaration.Append (iface.StringBuilder.ToString (methodStart, iface.StringBuilder.Length - methodStart));
 						} catch (ProductException ex) {
 							skip.Add (method);
 							exceptions.Add (ex);
@@ -3342,8 +3374,10 @@ namespace Registrar {
 				iface.WriteLine ("@end");
 				iface.WriteLine ();
 
-				if (nativeHostDeclarationStart >= 0)
-					AddNativeHostClass (@class, iface.StringBuilder.ToString (nativeHostDeclarationStart, iface.StringBuilder.Length - nativeHostDeclarationStart));
+				if (nativeHostDeclaration is not null) {
+					nativeHostDeclaration.Append ("@end\n\n");
+					NativeHostClasses.Add ((class_name, nativeHostDeclaration.ToString ()));
+				}
 
 				if (!is_protocol && !@class.IsWrapper) {
 					var hasClangDiagnostic = @class.IsModel;

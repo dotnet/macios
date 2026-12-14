@@ -170,8 +170,11 @@
 
 		<!-- This property is also defined in Xamarin.Shared.props, but that file is imported too late for us to use the definition, and we can't remove it from Xamarin.Shared.props quite yet, because that would break legacy
 			 (in other words: once we drop support for legacy Xamarin, we can remove the other definition) -->
-		<_CanOutputAppBundle Condition="'$(_CanOutputAppBundle)' == '' And ('$(OutputType)' == 'Exe' Or '$(IsAppExtension)' == 'true')">true</_CanOutputAppBundle>
+		<_CanOutputAppBundle Condition="'$(_CanOutputAppBundle)' == '' And ('$(OutputType)' == 'Exe' Or '$(IsAppExtension)' == 'true' Or '$(_IsAppleNativeHostBuild)' == 'true')">true</_CanOutputAppBundle>
 		<_CanOutputAppBundle Condition="'$(_CanOutputAppBundle)' == ''">false</_CanOutputAppBundle>
+
+		<!-- The name of the native host framework (BuildAppleNativeHost) must be a valid C identifier, because it's also the name of the Clang/Swift module -->
+		<AppleNativeHostModuleName Condition="'$(AppleNativeHostModuleName)' == ''">$([System.Text.RegularExpressions.Regex]::Replace('$(AssemblyName)', '[^A-Za-z0-9_]', '_'))</AppleNativeHostModuleName>
 
 		<!-- Directory to store project specific stamp files used by certain targets for incremental builds -->
 		<_MaciOSStampDirectory>$(IntermediateOutputPath)stamp\</_MaciOSStampDirectory>
@@ -359,7 +362,7 @@
 	</Target>
 
 	<Target Name="_ValidateRuntimeIdentifiers"
-		Condition="'$(RuntimeIdentifiers)' != '' And ('$(_PlatformName)' == 'iOS' Or '$(_PlatformName)' == 'tvOS')">
+		Condition="'$(RuntimeIdentifiers)' != '' And ('$(_PlatformName)' == 'iOS' Or '$(_PlatformName)' == 'tvOS') And '$(AppleNativeHost)' != 'true'">
 		<Warning Condition="$([MSBuild]::VersionLessThan('$(TargetFrameworkVersion)', '13.0'))" Text="RuntimeIdentifiers is not recommended for $(_PlatformName) projects. Use RuntimeIdentifier instead to build for a single architecture." />
 		<Error Condition="$([MSBuild]::VersionGreaterThanOrEquals('$(TargetFrameworkVersion)', '13.0'))" Text="RuntimeIdentifiers is not supported for $(_PlatformName) projects. Use RuntimeIdentifier instead to build for a single architecture." />
 	</Target>
@@ -846,6 +849,9 @@
 				HotReloadModifiedAssemblySafetyNet=$(_HotReloadModifiedAssemblySafetyNet)
 				ItemsDirectory=$(_LinkerItemsDirectory)
 				IsAppExtension=$(IsAppExtension)
+				IsAppleNativeHost=$(_IsAppleNativeHostBuild)
+				AppleNativeHostModuleName=$(AppleNativeHostModuleName)
+				@(_AppleNativeHostAssembly -> 'AppleNativeHostAssembly=%(Identity)')
 				IsMultiRidBuild=$(_IsUniversalBuild)
 				IsSimulatorBuild=$(_SdkIsSimulator)
 				LibMonoLinkMode=$(_LibMonoLinkMode)
@@ -1521,7 +1527,8 @@
 			<_IntermediateFrameworksDir>$(DeviceSpecificIntermediateOutputPath)frameworks</_IntermediateFrameworksDir>
 			<_IntermediateDecompressionDir>$([MSBuild]::EnsureTrailingSlash('$(DeviceSpecificIntermediateOutputPath)decompressed'))</_IntermediateDecompressionDir>
 			<_NativeExecutablePublishDir Condition="'$(SdkIsMobile)' == 'true'">$(_RelativeAppBundlePath)\</_NativeExecutablePublishDir>
-			<_NativeExecutablePublishDir Condition="'$(SdkIsDesktop)' == 'true'">$(_RelativeAppBundlePath)\Contents\MacOS\</_NativeExecutablePublishDir>
+			<_NativeExecutablePublishDir Condition="'$(SdkIsDesktop)' == 'true' And '$(_IsAppleNativeHostBuild)' != 'true'">$(_RelativeAppBundlePath)\Contents\MacOS\</_NativeExecutablePublishDir>
+			<_NativeExecutablePublishDir Condition="'$(SdkIsDesktop)' == 'true' And '$(_IsAppleNativeHostBuild)' == 'true'">$(_RelativeAppBundlePath)\Versions\A\</_NativeExecutablePublishDir>
 			<_AppBundleFrameworksDir Condition="'$(SdkIsMobile)' == 'true'">$(_RelativeAppBundlePath)\Frameworks\</_AppBundleFrameworksDir>
 			<_AppBundleFrameworksDir Condition="'$(SdkIsDesktop)' == 'true'">$(_RelativeAppBundlePath)\Contents\Frameworks\</_AppBundleFrameworksDir>
 
@@ -1596,7 +1603,7 @@
 	</Target>
 
 	<Target Name="_PostPrepareForILLinkFixups" AfterTargets="PrepareForILLink">
-		<ItemGroup Condition="'$(IsAppExtension)' == 'true'">
+		<ItemGroup Condition="'$(IsAppExtension)' == 'true' Or '$(_IsAppleNativeHostBuild)' == 'true'">
 			<!-- https://github.com/xamarin/xamarin-macios/issues/19037 -->
 			<!-- The trimmer will set the RootMode for the current assembly to 'EntryPoint', but that doesn't work for app extension projects, because those are library projects that don't have entry points.
 				 So here we set RootMode=Visible for these cases. -->
@@ -2007,6 +2014,8 @@
 		<PropertyGroup>
 			<_ExportedSymbolsFile Condition="'$(_ExportedSymbolsFile)' == '' And ('$(_MtouchSymbolsList)' == '' Or @(_ProcessedReferenceNativeSymbol->Count()) == 0)">/dev/null</_ExportedSymbolsFile> <!-- nothing to export -->
 			<_ExportedSymbolsFile Condition="'$(_ExportedSymbolsFile)' == ''">$(_MtouchSymbolsList)</_ExportedSymbolsFile>
+			<!-- A native host framework (BuildAppleNativeHost) exports the symbols in the list the assembly preparer generated -->
+			<_ExportedSymbolsFile Condition="'$(_IsAppleNativeHostBuild)' == 'true'">$(_AppleNativeHostExportedSymbolsFile)</_ExportedSymbolsFile>
 
 			<_NativeLinkCachePath>$(DeviceSpecificOutputPath)NativeLink.cache</_NativeLinkCachePath>
 			<_NativeLinkCachePath2>$(_NativeLinkCachePath).uptodate</_NativeLinkCachePath2>
@@ -2046,8 +2055,12 @@
 			<!-- In some cases ld may crash if -lobjc isn't passed -->
 			<_MainLinkerFlags Include="-lobjc" />
 
-			<_MainLinkerFlags Condition="'$(_ExportSymbolsExplicitly)' == 'true'" Include="-exported_symbols_list" />
-			<_MainLinkerFlags Condition="'$(_ExportSymbolsExplicitly)' == 'true'" Include="$(_ExportedSymbolsFile)" />
+			<_MainLinkerFlags Condition="'$(_ExportSymbolsExplicitly)' == 'true' Or '$(_IsAppleNativeHostBuild)' == 'true'" Include="-exported_symbols_list" />
+			<_MainLinkerFlags Condition="'$(_ExportSymbolsExplicitly)' == 'true' Or '$(_IsAppleNativeHostBuild)' == 'true'" Include="$(_ExportedSymbolsFile)" />
+
+			<!-- A native host framework (BuildAppleNativeHost) is a dynamic library -->
+			<_MainLinkerFlags Condition="'$(_IsAppleNativeHostBuild)' == 'true'" Include="-dynamiclib" />
+			<_MainLinkerFlags Condition="'$(_IsAppleNativeHostBuild)' == 'true'" Include="-Wl,-install_name,@rpath/$(_AppBundleName)$(AppBundleExtension)/$(_AppleNativeHostBinaryRelativePath)" />
 
 			<!-- Here we must add all the files that should make us (re-)link the executable -->
 			<_LinkNativeExecutableInputs Include="@(_NativeExecutableObjectFiles)" />
@@ -2323,9 +2336,11 @@
 		>
 		<PropertyGroup>
 			<_AssemblyPublishDir Condition="'$(SdkIsMobile)' == 'true'">$(_RelativeAppBundlePath)\</_AssemblyPublishDir>
-			<_AssemblyPublishDir Condition="'$(SdkIsDesktop)' == 'true'">$(_RelativeAppBundlePath)\Contents\$(_CustomBundleName)\</_AssemblyPublishDir>
+			<_AssemblyPublishDir Condition="'$(SdkIsDesktop)' == 'true' And '$(_IsAppleNativeHostBuild)' != 'true'">$(_RelativeAppBundlePath)\Contents\$(_CustomBundleName)\</_AssemblyPublishDir>
+			<_AssemblyPublishDir Condition="'$(SdkIsDesktop)' == 'true' And '$(_IsAppleNativeHostBuild)' == 'true'">$(_RelativeAppBundlePath)\Versions\A\Resources\</_AssemblyPublishDir>
 			<_DylibPublishDir Condition="'$(SdkIsMobile)' == 'true'">$(_RelativeAppBundlePath)\</_DylibPublishDir>
-			<_DylibPublishDir Condition="'$(SdkIsDesktop)' == 'true'">$(_RelativeAppBundlePath)\Contents\$(_CustomBundleName)\</_DylibPublishDir>
+			<_DylibPublishDir Condition="'$(SdkIsDesktop)' == 'true' And '$(_IsAppleNativeHostBuild)' != 'true'">$(_RelativeAppBundlePath)\Contents\$(_CustomBundleName)\</_DylibPublishDir>
+			<_DylibPublishDir Condition="'$(SdkIsDesktop)' == 'true' And '$(_IsAppleNativeHostBuild)' == 'true'">$(_RelativeAppBundlePath)\Versions\A\</_DylibPublishDir>
 		</PropertyGroup>
 		<ItemGroup>
 			<!--
@@ -3000,4 +3015,5 @@ global using nfloat = global::System.Runtime.InteropServices.NFloat%3B
 	<Import Project="dotnet-xcsync.targets" />
 	<Import Project="Microsoft.MaciOS.Sdk.Xcode.targets" />
 	<Import Project="Microsoft.Sdk.R2R.targets" />
+	<Import Project="Microsoft.Sdk.HostLibrary.targets" />
 </Project>

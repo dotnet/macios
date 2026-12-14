@@ -76,6 +76,8 @@ Copyright (C) 2020 Microsoft. All rights reserved.
 	<!-- Code signing defaults -->
 	<PropertyGroup>
 	<!-- EnableCodeSigning: enable by default -->
+		<!-- A native host framework (BuildAppleNativeHost) is signed after it's been assembled from the inner builds -->
+		<EnableCodeSigning Condition="'$(EnableCodeSigning)' == '' And '$(_IsAppleNativeHostBuild)' == 'true'">false</EnableCodeSigning>
 		<EnableCodeSigning Condition="'$(EnableCodeSigning)' == ''">true</EnableCodeSigning>
 
 		<!-- SpecifiedCodeSigningKey -->
@@ -101,7 +103,7 @@ Copyright (C) 2020 Microsoft. All rights reserved.
 		<EnableSGenConc Condition="'$(EnableSGenConc)' == ''">false</EnableSGenConc>
 
 		<_CanOutputAppBundle>false</_CanOutputAppBundle>
-		<_CanOutputAppBundle Condition="'$(OutputType)' == 'Exe' Or '$(IsAppExtension)' == 'true' Or '$(IsWatchApp)' == 'true'">true</_CanOutputAppBundle>
+		<_CanOutputAppBundle Condition="'$(OutputType)' == 'Exe' Or '$(IsAppExtension)' == 'true' Or '$(IsWatchApp)' == 'true' Or '$(_IsAppleNativeHostBuild)' == 'true'">true</_CanOutputAppBundle>
 
 		<!-- We can archive: -->
 		<!-- macOS and Mac Catalyst: executable projects which aren't app extensions -->
@@ -196,8 +198,11 @@ Copyright (C) 2020 Microsoft. All rights reserved.
 		<_EmbeddedResourcePrefix Condition="'$(_PlatformName)' == 'macOS'">xammac</_EmbeddedResourcePrefix>
 		<_EmbeddedResourcePrefix Condition="'$(_PlatformName)' != 'macOS'">monotouch</_EmbeddedResourcePrefix>
 
-		<_AppBundleManifestRelativePath Condition="'$(SdkIsDesktop)' == 'true'">Contents/</_AppBundleManifestRelativePath>
+		<_AppBundleManifestRelativePath Condition="'$(SdkIsDesktop)' == 'true' And '$(_IsAppleNativeHostBuild)' != 'true'">Contents/</_AppBundleManifestRelativePath>
+		<!-- The native host framework (BuildAppleNativeHost) uses the versioned framework layout on desktop -->
+		<_AppBundleManifestRelativePath Condition="'$(SdkIsDesktop)' == 'true' And '$(_IsAppleNativeHostBuild)' == 'true'">Versions/A/Resources/</_AppBundleManifestRelativePath>
 
+		<AppBundleExtension Condition="'$(AppBundleExtension)' == '' And '$(_IsAppleNativeHostBuild)' == 'true'">.framework</AppBundleExtension>
 		<AppBundleExtension Condition="'$(AppBundleExtension)' == '' And '$(IsAppExtension)' == 'true' And '$(IsXPCService)' == 'true'">.xpc</AppBundleExtension>
 		<AppBundleExtension Condition="'$(AppBundleExtension)' == '' And '$(IsAppExtension)' == 'true'">.appex</AppBundleExtension>
 		<AppBundleExtension Condition="'$(AppBundleExtension)' == ''">.app</AppBundleExtension>
@@ -205,6 +210,7 @@ Copyright (C) 2020 Microsoft. All rights reserved.
 		<!-- Accept 'UseInterpreter' as an alternative for 'MtouchInterpreter', so that we have the same variable name as Android -->
 		<MtouchInterpreter Condition="'$(MtouchInterpreter)' == '' And '$(UseInterpreter)' == 'True' And '$(UseMonoRuntime)' == 'true'">all</MtouchInterpreter>
 
+		<_AppBundleName Condition="'$(_AppBundleName)' == '' And '$(_IsAppleNativeHostBuild)' == 'true'">$(AppleNativeHostModuleName)</_AppBundleName>
 		<_AppBundleName Condition="'$(_AppBundleName)' == '' And $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), 10.0)) And '$(SdkIsDesktop)' == 'true'">$(ApplicationTitle)</_AppBundleName>
 		<_AppBundleName Condition="'$(_AppBundleName)' == ''">$(AssemblyName)</_AppBundleName>
 
@@ -212,7 +218,7 @@ Copyright (C) 2020 Microsoft. All rights reserved.
 		<BundleOriginalResources Condition="'$(BundleOriginalResources)' == '' And $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), 10.0))">true</BundleOriginalResources>
 		<!-- Does not apply unless we're actually building a library - and since BundleOriginalResources can be specified on the command line, use a secondary property -->
 		<!-- that also encapsulates whether we're a library or not (this makes conditions simpler) -->
-		<_BundleOriginalResources Condition="'$(OutputType)' == 'Library' And '$(IsAppExtension)' != 'true' And '$(BundleOriginalResources)' == 'true'">true</_BundleOriginalResources>
+		<_BundleOriginalResources Condition="'$(OutputType)' == 'Library' And '$(IsAppExtension)' != 'true' And '$(_IsAppleNativeHostBuild)' != 'true' And '$(BundleOriginalResources)' == 'true'">true</_BundleOriginalResources>
 
 		<!-- Resolve Content and BundleResource items relative to the project file instead of the defining project file.
 		     This fixes issues where SDKs (like the Razor SDK) add items from a directory far from the project,
@@ -225,6 +231,7 @@ Copyright (C) 2020 Microsoft. All rights reserved.
 		<EnableDiagnostics Condition="'$(EnableDiagnostics)' == '' And ('$(DiagnosticConfiguration)' != '' Or '$(DiagnosticAddress)' != '' Or '$(DiagnosticPort)' != '' Or '$(DiagnosticSuspend)' != '' Or '$(DiagnosticListenMode)' != '')">true</EnableDiagnostics>
 
 		<!-- Set the name of the native executable -->
+		<_NativeExecutableName Condition="'$(_NativeExecutableName)' == '' And '$(_IsAppleNativeHostBuild)' == 'true'">$(AppleNativeHostModuleName)</_NativeExecutableName>
 		<_NativeExecutableName Condition="'$(_NativeExecutableName)' == ''">$(AssemblyName)</_NativeExecutableName>
 
 		<!-- These properties are only used when using type maps (the trimmable static registrar) -->

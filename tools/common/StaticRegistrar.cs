@@ -2271,6 +2271,12 @@ namespace Registrar {
 		public List<(string Name, string Declaration)> NativeHostClasses { get; } = new ();
 		// The #import directives the declarations in NativeHostClasses need.
 		public List<string> NativeHostImports { get; } = new ();
+		// The namespaces the declarations in NativeHostClasses need.
+		readonly HashSet<string> nativeHostNamespacesUsed = new ();
+		// The lines (#import directives, etc.) CheckNamespace added to registrar.h for each namespace.
+		readonly Dictionary<string, List<string>> nativeHostNamespaceImports = new ();
+		// Set while generating a native host declaration, to collect the namespaces it needs.
+		HashSet<string>? nativeHostNamespaces;
 		AutoIndentStringBuilder nslog_start = new AutoIndentStringBuilder ();
 		AutoIndentStringBuilder nslog_end = new AutoIndentStringBuilder ();
 
@@ -2386,6 +2392,24 @@ namespace Registrar {
 		{
 			if (string.IsNullOrEmpty (ns))
 				return;
+
+			// Keep track of the namespaces the native host's public declarations need.
+			nativeHostNamespaces?.Add (ns);
+
+			if (!App.IsAppleNativeHost || header is null || namespaces.Contains (ns)) {
+				CheckNamespaceImpl (ns, exceptions);
+				return;
+			}
+
+			// Remember the lines we add to the header for each namespace, so that the native host's public header
+			// can import only what it needs.
+			var existingLines = new HashSet<string> (header.ToString ().Split ('\n'));
+			CheckNamespaceImpl (ns, exceptions);
+			nativeHostNamespaceImports [ns] = header.ToString ().Split ('\n').Where (v => v.StartsWith ("#", StringComparison.Ordinal) && !existingLines.Contains (v)).ToList ();
+		}
+
+		void CheckNamespaceImpl (string ns, List<Exception> exceptions)
+		{
 
 			if (namespaces.Contains (ns))
 				return;
@@ -3047,6 +3071,272 @@ namespace Registrar {
 			}
 		}
 
+		// Creates the declaration of a class exposed from a native host framework, for the framework's public header.
+		// Compared to the declaration in registrar.h, it only contains the members declared in managed code, it has nullability
+		// annotations, and it prevents subclassing.
+		void AddNativeHostClass (ObjCType @class, string class_name, List<Exception> exceptions)
+		{
+			nativeHostNamespaces = nativeHostNamespacesUsed;
+			try {
+				var sb = new StringBuilder ();
+				AppendNativeHostDocumentation (sb, @class.Type.Resolve (), "");
+				// Subclassing these classes isn't supported, so ask the compiler to prevent it (from both Objective-C and Swift).
+				// Note that this attribute can't go in registrar.h, because that would prevent managed subclasses from compiling.
+				sb.Append ("__attribute__((objc_subclassing_restricted))\n");
+				// Use the managed base type for the import, because the SuperType's managed type isn't necessarily from the same framework.
+				CheckNamespace (@class.BaseType ?? @class.SuperType!, exceptions);
+				sb.Append ($"@interface {class_name} : {EncodeNonAsciiCharacters (@class.SuperType!.ExportedName)}");
+
+				// Only platform protocols, because other protocols aren't declared in the public header.
+				var protocols = new SortedSet<string> (StringComparer.Ordinal);
+				foreach (var tp in GetProtocolConformanceHierarchy (@class)) {
+					if (tp.Protocols is null)
+						continue;
+					foreach (var protocol in tp.Protocols) {
+						if (!IsPlatformType (protocol.Type) || protocol.ProtocolName == "UIAppearance")
+							continue;
+						CheckNamespace (protocol.Type, exceptions);
+						protocols.Add (protocol.ProtocolName);
+					}
+				}
+				if (protocols.Count > 0)
+					sb.Append ($" <{string.Join (", ", protocols)}>");
+				sb.Append ('\n');
+
+				if (@class.Properties is not null) {
+					foreach (var property in @class.Properties) {
+						if (!IsNativeHostMember (property.Property?.DeclaringType))
+							continue;
+						var type = ToNativeHostObjCType (property.PropertyType, property.DeclaringType.Type.FullName, exceptions, property.Property!);
+						AppendNativeHostDocumentation (sb, property.Property!.Resolve (), "");
+						sb.Append ("@property (nonatomic");
+						if (IsNativeHostNullable (property.PropertyType, type, property.Property!, property.Property!.DeclaringType))
+							sb.Append (", nullable");
+						if (property.IsStatic)
+							sb.Append (", class");
+						switch (property.ArgumentSemantic) {
+						case ArgumentSemantic.Copy:
+							sb.Append (", copy");
+							break;
+						case ArgumentSemantic.Retain:
+							sb.Append (", retain");
+							break;
+						case ArgumentSemantic.None when type.EndsWith ("*", StringComparison.Ordinal) && ResolveType (property.PropertyType)?.IsValueType == false:
+						case ArgumentSemantic.None when type == "id" || type.StartsWith ("id<", StringComparison.Ordinal):
+							// The managed property keeps a (strong) reference to the object.
+							sb.Append (", strong");
+							break;
+						default:
+							sb.Append (", assign");
+							break;
+						}
+						if (property.IsReadOnly)
+							sb.Append (", readonly");
+						if (property.GetterSelector is not null && property.Selector != property.GetterSelector)
+							sb.Append (", getter = ").Append (property.GetterSelector);
+						if (property.SetterSelector is not null) {
+							var setterSel = string.Format ("set{0}{1}:", char.ToUpperInvariant (property.Selector [0]), property.Selector.Substring (1));
+							if (setterSel != property.SetterSelector)
+								sb.Append (", setter = ").Append (property.SetterSelector);
+						}
+						sb.Append ($") {type} {property.Selector};\n");
+					}
+				}
+
+				if (@class.Methods is not null) {
+					foreach (var method in @class.Methods) {
+						if (!IsNativeHostMethod (method))
+							continue;
+						AppendNativeHostDocumentation (sb, method.Method!.Resolve (), "");
+						sb.Append (GetNativeHostSignature (method, exceptions)).Append (";\n");
+					}
+				}
+
+				sb.Append ("@end\n\n");
+				NativeHostClasses.Add ((class_name, sb.ToString ()));
+			} finally {
+				nativeHostNamespaces = null;
+			}
+		}
+
+		string GetNativeHostSignature (ObjCMethod method, List<Exception> exceptions)
+		{
+			var md = method.Method!;
+			var sb = new StringBuilder ();
+			sb.Append (method.IsStatic ? '+' : '-');
+			if (method.CurrentTrampoline == Trampoline.Constructor) {
+				// Constructors always return an instance.
+				sb.Append ("(instancetype)");
+			} else {
+				var returnType = ToNativeHostObjCType (method.NativeReturnType!, method.DescriptiveMethodName, exceptions, md);
+				sb.Append ('(').Append (AnnotateNullability (method.NativeReturnType!, returnType, md.MethodReturnType, md)).Append (')');
+			}
+
+			var split = method.Selector.Split (':');
+			if (split.Length == 1) {
+				sb.Append (' ').Append (split [0]);
+			} else {
+				for (var i = 0; i < split.Length - 1; i++) {
+					var parameterType = method.NativeParameters! [i];
+					var type = ToNativeHostObjCType (parameterType, method.DescriptiveMethodName, exceptions, md, delegateToBlockType: true);
+					var provider = i < md.Parameters.Count ? md.Parameters [i] : null;
+					if (i > 0)
+						sb.Append (' ');
+					sb.Append (split [i]).Append (":(").Append (provider is null ? type : AnnotateNullability (parameterType, type, provider, md)).Append (')');
+					sb.Append (provider?.Name is { Length: > 0 } name ? name : $"p{i}");
+				}
+			}
+			return sb.ToString ();
+		}
+
+		// Like ToObjCParameterType, but for a native host's public header:
+		// * IntPtr/UIntPtr are NSInteger/NSUInteger, because C# 'nint'/'nuint' compile to IntPtr/UIntPtr, and those are much more common in a public API than raw pointers.
+		// * Arrays use lightweight generics (for instance 'NSArray<NSString *> *').
+		string ToNativeHostObjCType (TypeReference type, string descriptiveMethodName, List<Exception> exceptions, MemberReference member, bool delegateToBlockType = false)
+		{
+			switch (type.FullName) {
+			case "System.IntPtr":
+				CheckNamespace ("Foundation", exceptions);
+				return "NSInteger";
+			case "System.UIntPtr":
+				CheckNamespace ("Foundation", exceptions);
+				return "NSUInteger";
+			}
+			if (type is ArrayType arrayType && arrayType.IsVector) {
+				var elementType = ToNativeHostObjCType (arrayType.ElementType, descriptiveMethodName, exceptions, member);
+				var isObject = elementType.EndsWith ("*", StringComparison.Ordinal) || elementType.StartsWith ("id<", StringComparison.Ordinal);
+				if (isObject && ResolveType (arrayType.ElementType)?.IsValueType == false)
+					return $"NSArray<{elementType}> *";
+			}
+			return ToObjCParameterType (type, descriptiveMethodName, exceptions, member, delegateToBlockType: delegateToBlockType);
+		}
+
+		Dictionary<string, string>? nativeHostDocumentation;
+
+		// Returns the text of the <summary> element in the XML documentation for the given member (if there is any).
+		public string? GetNativeHostDocumentation (IMemberDefinition? member)
+		{
+			if (member is null || App.AppleNativeHostDocumentationFiles.Count == 0)
+				return null;
+
+			if (nativeHostDocumentation is null) {
+				nativeHostDocumentation = new Dictionary<string, string> (StringComparer.Ordinal);
+				foreach (var file in App.AppleNativeHostDocumentationFiles) {
+					try {
+						var doc = System.Xml.Linq.XDocument.Load (file);
+						foreach (var element in doc.Descendants ("member")) {
+							var name = (string?) element.Attribute ("name");
+							var summary = element.Element ("summary");
+							if (name is null || summary is null)
+								continue;
+							var text = string.Concat (summary.Nodes ().Select (n => n is System.Xml.Linq.XElement e ? (e.Value.Length > 0 ? e.Value : ((string?) e.Attribute ("cref"))?.Split ('.').Last () ?? ((string?) e.Attribute ("langword")) ?? "") : n.ToString ()));
+							var lines = text.Split ('\n').Select (v => v.Trim ()).Where (v => v.Length > 0);
+							nativeHostDocumentation [name] = string.Join ("\n", lines);
+						}
+					} catch (Exception e) {
+						App.Log (1, "Could not load the XML documentation file '{0}': {1}", file, e.Message);
+					}
+				}
+			}
+
+			string? key;
+			string typeName (TypeReference t) => t.FullName.Replace ('/', '.');
+			switch (member) {
+			case TypeDefinition td:
+				key = "T:" + typeName (td);
+				break;
+			case PropertyDefinition pd:
+				key = "P:" + typeName (pd.DeclaringType) + "." + pd.Name;
+				break;
+			case FieldDefinition fd:
+				key = "F:" + typeName (fd.DeclaringType) + "." + fd.Name;
+				break;
+			case MethodDefinition md:
+				var prefix = "M:" + typeName (md.DeclaringType) + "." + md.Name.Replace ('.', '#');
+				if (!md.HasParameters) {
+					key = prefix;
+				} else {
+					key = prefix + "(" + string.Join (",", md.Parameters.Select (v => typeName (v.ParameterType))) + ")";
+					if (!nativeHostDocumentation.ContainsKey (key)) {
+						// The documentation ID can be complicated to compute (function pointers, generics, etc), so if there's only one overload, use it.
+						var candidates = nativeHostDocumentation.Keys.Where (v => v.StartsWith (prefix + "(", StringComparison.Ordinal)).Take (2).ToArray ();
+						if (candidates.Length == 1 && md.DeclaringType.Methods.Count (v => v.Name == md.Name) == 1)
+							key = candidates [0];
+					}
+				}
+				break;
+			default:
+				return null;
+			}
+			return nativeHostDocumentation.TryGetValue (key, out var rv) ? rv : null;
+		}
+
+		void AppendNativeHostDocumentation (StringBuilder sb, IMemberDefinition? member, string indentation)
+		{
+			var doc = GetNativeHostDocumentation (member);
+			if (doc is null)
+				return;
+			foreach (var line in doc.Split ('\n'))
+				sb.Append (indentation).Append ("/// ").Append (line).Append ('\n');
+		}
+
+		// Adds nullability annotations to an Objective-C type in a native host's public header.
+		// The public header uses NS_ASSUME_NONNULL_BEGIN/END, so only nullable types need annotations.
+		string AnnotateNullability (TypeReference managedType, string objcType, ICustomAttributeProvider provider, MemberReference member)
+		{
+			if (managedType is ByReferenceType && objcType.EndsWith ("*", StringComparison.Ordinal)) {
+				// For instance 'out NSError error' => 'NSError * _Nullable * _Nullable'
+				var elementType = objcType.Substring (0, objcType.Length - 1).TrimEnd ();
+				return $"{elementType} _Nullable * _Nullable";
+			}
+			if (!IsNativeHostNullable (managedType, objcType, provider, member))
+				return objcType;
+			if (objcType.Contains ("(^)"))
+				return objcType.Replace ("(^)", "(^ _Nullable)");
+			return objcType + " _Nullable";
+		}
+
+		// Returns true if the given type (in a native host's public header) can be null.
+		bool IsNativeHostNullable (TypeReference managedType, string objcType, ICustomAttributeProvider provider, MemberReference member)
+		{
+			if (managedType is ByReferenceType)
+				return false;
+
+			var isObject = managedType is GenericParameter || (managedType is not PointerType && ResolveType (managedType)?.IsValueType == false);
+			if (!isObject) {
+				// C pointers (IntPtr, T*, etc.) can always be null.
+				return objcType.EndsWith ("*", StringComparison.Ordinal);
+			}
+
+			if (provider.HasCustomAttributes && provider.CustomAttributes.Any (v => v.AttributeType.Name == "NullAllowedAttribute"))
+				return true;
+
+			// Look at the C# nullability annotations: 1 = not null, 2 = nullable, 0 or missing = oblivious.
+			var nullability = GetNullableFlag (provider, "NullableAttribute");
+			if (nullability == 0) {
+				ICustomAttributeProvider? context = member as IMemberDefinition ?? (member.Resolve () as ICustomAttributeProvider);
+				for (var cp = context; cp is not null && nullability == 0; cp = (cp as IMemberDefinition)?.DeclaringType)
+					nullability = GetNullableFlag (cp, "NullableContextAttribute");
+			}
+			// Oblivious types (code without nullable annotations) are nullable, to be on the safe side.
+			return nullability != 1;
+		}
+
+		static byte GetNullableFlag (ICustomAttributeProvider provider, string attributeName)
+		{
+			if (!provider.HasCustomAttributes)
+				return 0;
+			var ca = provider.CustomAttributes.FirstOrDefault (v => v.AttributeType.Namespace == "System.Runtime.CompilerServices" && v.AttributeType.Name == attributeName);
+			if (ca is null || ca.ConstructorArguments.Count != 1)
+				return 0;
+			var value = ca.ConstructorArguments [0].Value;
+			if (value is byte b)
+				return b;
+			if (value is CustomAttributeArgument [] array && array.Length > 0 && array [0].Value is byte first)
+				return first;
+			return 0;
+		}
+
 		void Specialize (AutoIndentStringBuilder sb, out string initialization_method, AutoIndentStringBuilder? assembly_source, bool assembly_object)
 		{
 			if (interfaces is null)
@@ -3212,11 +3502,6 @@ namespace Registrar {
 					iface = interfaces;
 				}
 
-				// The declaration for the native host's public header (if this class is exposed from a native host framework).
-				// We copy parts of the declaration we write to 'iface' into it.
-				var nativeHostDeclaration = iface == interfaces && IsNativeHostClass (@class, isPlatformType) ? new StringBuilder () : null;
-				var nativeHostDeclarationStart = iface.StringBuilder.Length;
-
 				if (@class.IsCategory) {
 					var exportedName = EncodeNonAsciiCharacters (@class.BaseType!.ExportedName);
 					iface.Write ("@interface {0} ({1})", exportedName, @class.CategoryName!);
@@ -3255,11 +3540,6 @@ namespace Registrar {
 					}
 					iface.Append (">");
 				}
-
-				// Subclassing these classes isn't supported, so ask the compiler to prevent it (from both Objective-C and Swift).
-				// Note that this attribute can't go in registrar.h, because that would prevent managed subclasses from compiling.
-				nativeHostDeclaration?.Append ("__attribute__((objc_subclassing_restricted))\n");
-				nativeHostDeclaration?.Append (iface.StringBuilder.ToString (nativeHostDeclarationStart, iface.StringBuilder.Length - nativeHostDeclarationStart)).Append ('\n');
 
 				AutoIndentStringBuilder? implementation_fields = null;
 				if (is_protocol) {
@@ -3306,7 +3586,6 @@ namespace Registrar {
 				iface.Indent ();
 				if (@class.Properties is not null) {
 					foreach (var property in @class.Properties) {
-						var propertyStart = iface.StringBuilder.Length;
 						try {
 							if (is_protocol)
 								iface.Write (property.IsOptional ? "@optional " : "@required ");
@@ -3344,8 +3623,6 @@ namespace Registrar {
 							}
 							iface.Write (" ").Write (property.Selector);
 							iface.WriteLine (";");
-							if (nativeHostDeclaration is not null && IsNativeHostMember (property.Property?.DeclaringType))
-								nativeHostDeclaration.Append (iface.StringBuilder.ToString (propertyStart, iface.StringBuilder.Length - propertyStart));
 						} catch (Exception ex) {
 							exceptions.Add (ex);
 						}
@@ -3355,12 +3632,9 @@ namespace Registrar {
 				if (@class.Methods is not null) {
 					foreach (var method in @class.Methods) {
 						try {
-							var methodStart = iface.StringBuilder.Length;
 							if (is_protocol)
 								iface.Write (method.IsOptional ? "@optional " : "@required ");
 							iface.WriteLine ("{0};", GetObjCSignature (method, exceptions));
-							if (nativeHostDeclaration is not null && IsNativeHostMethod (method))
-								nativeHostDeclaration.Append (iface.StringBuilder.ToString (methodStart, iface.StringBuilder.Length - methodStart));
 						} catch (ProductException ex) {
 							skip.Add (method);
 							exceptions.Add (ex);
@@ -3374,10 +3648,8 @@ namespace Registrar {
 				iface.WriteLine ("@end");
 				iface.WriteLine ();
 
-				if (nativeHostDeclaration is not null) {
-					nativeHostDeclaration.Append ("@end\n\n");
-					NativeHostClasses.Add ((class_name, nativeHostDeclaration.ToString ()));
-				}
+				if (iface == interfaces && IsNativeHostClass (@class, isPlatformType))
+					AddNativeHostClass (@class, class_name, exceptions);
 
 				if (!is_protocol && !@class.IsWrapper) {
 					var hasClangDiagnostic = @class.IsModel;
@@ -6010,8 +6282,11 @@ namespace Registrar {
 			}
 
 			if (App.IsAppleNativeHost) {
+				// Only import the frameworks the public declarations need, in the same order as in registrar.h
+				// (because the order matters for some frameworks).
+				var neededLines = new HashSet<string> (nativeHostNamespacesUsed.SelectMany (ns => nativeHostNamespaceImports.TryGetValue (ns, out var lines) ? lines : Enumerable.Empty<string> ()));
 				NativeHostImports.Clear ();
-				NativeHostImports.AddRange (header.ToString ().Split ('\n').Where (v => v.StartsWith ("#import ", StringComparison.Ordinal)));
+				NativeHostImports.AddRange (header.ToString ().Split ('\n').Where (neededLines.Contains).Distinct ());
 			}
 
 			header.AppendLine ();

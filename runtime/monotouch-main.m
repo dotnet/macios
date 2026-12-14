@@ -450,6 +450,11 @@ dotnet_host_initialize (uint32_t abi_version, const char *payload_path)
 	xamarin_vm_initialize ();
 	xamarin_bridge_initialize ();
 	xamarin_initialize ();
+	if (xamarin_host_initialization_error != NULL) {
+		dotnet_host_status = dotnet_host_set_error (DotNetHostStatusInitializationFailed, "Failed to start .NET: %s", xamarin_host_initialization_error);
+		dotnet_host_state = DotNetHostStateDone;
+		return dotnet_host_status;
+	}
 
 	dotnet_host_gc_support = [[XamarinGCSupport alloc] init];
 

@@ -852,6 +852,7 @@
 				IsAppleNativeHost=$(_IsAppleNativeHostBuild)
 				AppleNativeHostModuleName=$(AppleNativeHostModuleName)
 				@(_AppleNativeHostAssembly -> 'AppleNativeHostAssembly=%(Identity)')
+				@(_AppleNativeHostDocumentationFile -> 'AppleNativeHostDocumentationFile=%(FullPath)')
 				IsMultiRidBuild=$(_IsUniversalBuild)
 				IsSimulatorBuild=$(_SdkIsSimulator)
 				LibMonoLinkMode=$(_LibMonoLinkMode)

@@ -88,4 +88,7 @@ static inline void* align_ptr (void* target, uint64_t alignment)
 -(GCHandle) getHandle;
 @end
 
+// Set by xamarin_initialize if initialization failed when started from a native host (dotnet_host_initialize).
+extern char *xamarin_host_initialization_error;
+
 #endif /* __RUNTIME_INTERNAL_H__ */

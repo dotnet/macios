@@ -17,10 +17,12 @@ int main ()
 		NativeHostLibrary_Point m = nativehost_midpoint (a, b);
 		printf ("midpoint: %g %g\n", m.X, m.Y);
 		printf ("color: %i\n", nativehost_get_color (1) == NativeHostLibrary_Color_Red);
+		const uint8_t values [] = { 1, 2, 3 };
+		printf ("sum: %i\n", nativehost_sum (values, 3, NativeHostLibrary_Options_First | NativeHostLibrary_Options_Second));
 		printf ("callback: %i\n", nativehost_invoke_callback (twice, 21));
 		NHGreeter *g = [[NHGreeter alloc] init];
 		printf ("greet: %s\n", [[g greet: @"Xcode"] UTF8String]);
-		g.count = (void *) 7;
+		g.count = 7;
 		printf ("count: %li\n", (long) g.count);
 		char *res = (char *) nativehost_get_resource ();
 		printf ("resource: %s\n", res);

@@ -28,8 +28,10 @@ The project must be a library project (`OutputType=Library`) with the [AppleNati
 ```
 
 ```shell
-$ dotnet build -t:BuildAppleNativeHost
+$ dotnet build -t:BuildAppleNativeHost -c Release
 ```
+
+Pass `-c Release` to build an optimized framework: the target uses the project's configuration, which is `Debug` by default.
 
 The framework contains the compiled managed code and the .NET runtime (NativeAOT is always used, and the `trimmable-static` registrar is required), so nothing else is needed to use it. It's a dynamic framework, and it can also be used from app extensions.
 
@@ -49,9 +51,11 @@ The framework exposes:
 * Public static methods with the `[UnmanagedCallersOnly (EntryPoint = "...")]` attribute in public types, as C functions. The framework's header declares these functions, together with any structs, enums and function pointer types they use.
 * Public `NSObject` subclasses, as Objective-C classes. These classes can't be subclassed from Swift or Objective-C.
 
+The Objective-C declarations have nullability annotations based on the C# nullability annotations: types that aren't annotated (code without `#nullable enable`) are nullable. Pointers in the C function declarations are always nullable.
+
 Only the API in the project itself and in referenced projects is exposed (not the API in NuGet packages).
 
-The app must call `dotnet_host_initialize` (`DotNetHost.initialize ()` in Swift) on the main thread to start .NET, before using anything else from the framework:
+The app must call `dotnet_host_initialize` (`DotNetHost.initialize ()` in Swift, which is `@MainActor` and throws a `DotNetHostError` if .NET can't be started) on the main thread to start .NET, before using anything else from the framework. In Swift, the C functions to start .NET are only available through `DotNetHost`.
 
 ```swift
 import MyLibrary
@@ -70,7 +74,9 @@ Strings or other memory allocated in managed code with `Marshal.StringToCoTaskMe
 
 Resources (such as `BundleResource` items) are copied into the framework. Use the framework's bundle (for example `NSBundle.FromClass (new Class (typeof (MyNSObjectSubclass)))`) to load them, because `NSBundle.MainBundle` is the app's bundle.
 
-The framework includes a default privacy manifest (`PrivacyInfo.xcprivacy`) with the required reasons for the APIs .NET uses. Add a `PrivacyInfo.xcprivacy` file to the project to use a custom privacy manifest instead.
+The framework includes a privacy manifest (`PrivacyInfo.xcprivacy`) with the required reasons for the APIs .NET uses. If the project has its own `PrivacyInfo.xcprivacy` file, the two are merged: the required reasons for the accessed APIs are combined, and the project's values win for all other keys.
+
+`dotnet_host_initialize` returns `DotNetHostStatusInitializationFailed` if managed code throws an exception while .NET is starting, and `dotnet_host_get_last_error` returns the exception's details.
 
 Dynamic frameworks and libraries the project references aren't included in the framework, the app must embed them as well. Static libraries and frameworks are linked into the framework.
 

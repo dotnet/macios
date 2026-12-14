@@ -1,6 +1,8 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
+#nullable enable
+
 using System.IO;
 using System.Runtime.InteropServices;
 
@@ -9,6 +11,7 @@ using ObjCRuntime;
 
 namespace NativeHostLibrary;
 
+/// <summary>A color.</summary>
 public enum Color : int {
 	Red = 1,
 	Green = 2,
@@ -20,12 +23,20 @@ public struct ExplicitStruct {
 	public int Value;
 }
 
+[Flags]
+public enum Options : uint {
+	None = 0,
+	First = 1,
+	Second = 2,
+}
+
 public struct Point {
 	public double X;
 	public double Y;
 }
 
 public static class Exports {
+	/// <summary>Adds two numbers.</summary>
 	[UnmanagedCallersOnly (EntryPoint = "nativehost_add")]
 	public static int Add (int a, int b)
 	{
@@ -72,6 +83,15 @@ public static class Exports {
 		return value.Value;
 	}
 
+	[UnmanagedCallersOnly (EntryPoint = "nativehost_sum")]
+	public static unsafe int Sum ([In] byte* values, int count, Options options)
+	{
+		var sum = 0;
+		for (var i = 0; i < count; i++)
+			sum += values [i];
+		return sum;
+	}
+
 	// Not public, so this shouldn't be exported.
 	[UnmanagedCallersOnly (EntryPoint = "nativehost_internal")]
 	internal static int Internal ()
@@ -80,8 +100,10 @@ public static class Exports {
 	}
 }
 
+/// <summary>Greets people.</summary>
 [Register ("NHGreeter")]
 public class Greeter : NSObject {
+	/// <summary>Returns a greeting.</summary>
 	[Export ("greet:")]
 	public string Greet (string name)
 	{
@@ -90,4 +112,16 @@ public class Greeter : NSObject {
 
 	[Export ("count")]
 	public nint Count { get; set; }
+
+	[Export ("greetOrNull:")]
+	public string? GreetOrNull (string? name)
+	{
+		return name is null ? null : Greet (name);
+	}
+
+	[Export ("names")]
+	public string [] Names { get; set; } = [];
+
+	[Export ("location")]
+	public CoreLocation.CLLocation? Location { get; set; }
 }

@@ -368,6 +368,10 @@ namespace Xamarin.Linker {
 					new LoadValue ((key, value) => Application.AppleNativeHostAssemblies.Add (value)),
 					new SaveValue ((key, storage) => storage.AddRange (Application.AppleNativeHostAssemblies.OrderBy (v => v).Select (v => $"{key}={v}")))
 				)},
+				{ "AppleNativeHostDocumentationFile", (
+					new LoadValue ((key, value) => Application.AppleNativeHostDocumentationFiles.Add (value)),
+					new SaveValue ((key, storage) => storage.AddRange (Application.AppleNativeHostDocumentationFiles.Select (v => $"{key}={v}")))
+				)},
 				{ "AppleNativeHostModuleName", (
 					new LoadValue ((key, value) => Application.AppleNativeHostModuleName = value),
 					new SaveValue ((key, storage) => saveNonEmpty (key, Application.AppleNativeHostModuleName, storage))

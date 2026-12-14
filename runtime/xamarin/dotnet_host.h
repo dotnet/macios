@@ -18,6 +18,9 @@
 #include <CoreFoundation/CFAvailability.h>
 #endif
 
+// In Swift, these functions are only available through the 'DotNetHost' type.
+#define DOTNET_HOST_REFINED_FOR_SWIFT __attribute__((swift_private))
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -54,20 +57,21 @@ enum {
 ///
 /// abi_version: pass DOTNET_HOST_ABI_VERSION.
 /// payload_path: must be NULL (the payload is always inside the framework).
-DotNetHostStatus dotnet_host_initialize (uint32_t abi_version, const char *payload_path);
+DotNetHostStatus dotnet_host_initialize (uint32_t abi_version, const char * _Nullable payload_path) DOTNET_HOST_REFINED_FOR_SWIFT;
 
 /// Returns true if .NET was started successfully.
-bool dotnet_host_is_initialized (void);
+bool dotnet_host_is_initialized (void) DOTNET_HOST_REFINED_FOR_SWIFT;
 
 /// Returns a description of the last failure, or NULL if there wasn't any failure.
 /// The returned string is owned by the framework, don't free it.
-const char *dotnet_host_get_last_error (void);
+const char * _Nullable dotnet_host_get_last_error (void) DOTNET_HOST_REFINED_FOR_SWIFT;
 
 /// Frees memory allocated by managed code with 'Marshal.AllocCoTaskMem', 'Marshal.StringToCoTaskMemUTF8' or 'NativeMemory.Alloc'
 /// (for instance a UTF-8 string returned from an exported function).
-void dotnet_host_free (void *ptr);
+void dotnet_host_free (void * _Nullable ptr);
 
 /// Starts .NET with the default arguments. Same as dotnet_host_initialize (DOTNET_HOST_ABI_VERSION, NULL).
+static inline DotNetHostStatus dotnet_host_initialize_default (void) DOTNET_HOST_REFINED_FOR_SWIFT;
 static inline DotNetHostStatus dotnet_host_initialize_default (void)
 {
 	return dotnet_host_initialize (DOTNET_HOST_ABI_VERSION, NULL);

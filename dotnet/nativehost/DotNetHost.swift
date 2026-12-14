@@ -21,8 +21,9 @@ public enum DotNetHost {
 	/// Starts .NET. Must be called on the main thread, before using anything else from the framework.
 	///
 	/// Calling it again after .NET started does nothing. If starting .NET failed, calling it again throws the same error.
+	@MainActor
 	public static func initialize () throws {
-		let status = dotnet_host_initialize (UInt32 (DOTNET_HOST_ABI_VERSION), nil)
+		let status = __dotnet_host_initialize (UInt32 (DOTNET_HOST_ABI_VERSION), nil)
 		if status != .success {
 			throw DotNetHostError (status: status, message: lastError ?? "Failed to start .NET (status: \(status.rawValue)).")
 		}
@@ -30,12 +31,12 @@ public enum DotNetHost {
 
 	/// True if .NET was started successfully.
 	public static var isInitialized: Bool {
-		return dotnet_host_is_initialized ()
+		return __dotnet_host_is_initialized ()
 	}
 
 	/// A description of the last failure, if any.
 	public static var lastError: String? {
-		guard let error = dotnet_host_get_last_error () else {
+		guard let error = __dotnet_host_get_last_error () else {
 			return nil
 		}
 		return String (cString: error)

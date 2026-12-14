@@ -42,7 +42,7 @@ namespace Xamarin.MacDev.Tasks {
 			var args = FormatArguments.Select (v => v.ItemSpec).ToArray ();
 			var message = string.Format (msg, args);
 			if (Error) {
-				Log.LogError (message);
+				Log.LogError (null, Code, null, null, 0, 0, 0, 0, message);
 			} else if (Warning) {
 				Log.LogWarning (null, Code, null, null, 0, 0, 0, 0, message);
 			} else {

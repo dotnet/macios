@@ -5,6 +5,11 @@
 		<AppleNativeHost>true</AppleNativeHost>
 		<ApplicationId>com.xamarin.nativehostlibrary</ApplicationId>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<!-- Referenced projects are part of the native host's public API, so don't reference the test infrastructure -->
+		<ExcludeTouchUnitReference>true</ExcludeTouchUnitReference>
+		<!-- The XML documentation is copied into the framework's header -->
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<NoWarn>$(NoWarn);CS1591</NoWarn>
 	</PropertyGroup>
 
 	<Import Project="../../common/shared-dotnet.csproj" />
@@ -12,6 +17,7 @@
 	<ItemGroup>
 		<Compile Include="../*.cs" />
 		<BundleResource Include="../NativeHostResource.txt" Link="NativeHostResource.txt" />
+		<BundleResource Include="../PrivacyInfo.xcprivacy" Link="PrivacyInfo.xcprivacy" />
 		<!-- The shared app manifest contains app-only keys -->
 		<PartialAppManifest Remove="@(PartialAppManifest)" />
 	</ItemGroup>

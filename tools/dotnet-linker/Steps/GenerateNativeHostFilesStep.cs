@@ -27,7 +27,7 @@ namespace Xamarin.Linker {
 		// The C declarations of types (structs, enums, function pointers) used by the exported functions, in dependency order.
 		readonly StringBuilder typeDeclarations = new StringBuilder ();
 		readonly Dictionary<TypeReference, string> mappedTypes = new Dictionary<TypeReference, string> (new TypeReferenceComparer ());
-		int functionPointerCounter;
+		readonly HashSet<string> typeNames = new HashSet<string> (StringComparer.Ordinal);
 
 		protected override void TryEndProcess (out List<Exception>? exceptions)
 		{
@@ -77,6 +77,7 @@ namespace Xamarin.Linker {
 						exportedSymbols.Add ("_" + entryPoint);
 
 						if (TryGetFunctionDeclaration (method, entryPoint!, out var declaration, out var failure)) {
+							AppendDocumentation (functions, method, "");
 							functions.AppendLine (declaration);
 						} else {
 							exceptionList.Add (ErrorHelper.CreateWarning (App, 2581, method, Errors.MX2581, method.FullName, failure));
@@ -98,6 +99,7 @@ namespace Xamarin.Linker {
 			header.AppendLine ("#pragma once");
 			header.AppendLine ();
 			header.AppendLine ("#include <stdint.h>");
+			header.AppendLine ("#include <CoreFoundation/CFAvailability.h>");
 			header.AppendLine ($"#include <{moduleName}/dotnet_host.h>");
 			header.AppendLine ();
 			if (typeDeclarations.Length > 0 || functions.Length > 0) {
@@ -125,8 +127,11 @@ namespace Xamarin.Linker {
 				foreach (var cls in classes)
 					header.AppendLine ($"@class {cls.Name};");
 				header.AppendLine ();
+				header.AppendLine ("NS_ASSUME_NONNULL_BEGIN");
+				header.AppendLine ();
 				foreach (var cls in classes)
 					header.Append (cls.Declaration);
+				header.AppendLine ("NS_ASSUME_NONNULL_END");
 				header.AppendLine ("#endif // defined (__OBJC__)");
 			}
 
@@ -172,14 +177,18 @@ namespace Xamarin.Linker {
 		bool TryGetFunctionDeclaration (MethodDefinition method, string entryPoint, out string declaration, out string failure)
 		{
 			declaration = "";
-			if (!TryMapType (method.ReturnType, out var returnType, out failure))
+			if (!TryMapType (method.ReturnType, $"{method.Name}_Return", out var returnType, out failure))
 				return false;
 
 			var parameters = new List<string> ();
 			foreach (var p in method.Parameters) {
-				if (!TryMapType (p.ParameterType, out var parameterType, out failure))
+				var name = string.IsNullOrEmpty (p.Name) ? $"p{p.Index}" : p.Name;
+				if (!TryMapType (p.ParameterType, $"{method.Name}_{name}", out var parameterType, out failure))
 					return false;
-				parameters.Add (Declare (parameterType, string.IsNullOrEmpty (p.Name) ? $"p{p.Index}" : p.Name));
+				// [In] pointers are read-only
+				if (p.IsIn && !p.IsOut && p.ParameterType is PointerType)
+					parameterType = "const " + parameterType;
+				parameters.Add (Declare (parameterType, name));
 			}
 
 			declaration = $"{returnType} {entryPoint} ({(parameters.Count == 0 ? "void" : string.Join (", ", parameters))});";
@@ -188,30 +197,34 @@ namespace Xamarin.Linker {
 
 		static string Declare (string type, string name)
 		{
-			return type.EndsWith ("*", StringComparison.Ordinal) ? type + name : type + " " + name;
+			return type + " " + name;
 		}
 
-		bool TryMapType (TypeReference type, out string mapped, out string failure)
+		// The name hint is used to name function pointer types.
+		bool TryMapType (TypeReference type, string nameHint, out string mapped, out string failure)
 		{
 			failure = "";
 			if (mappedTypes.TryGetValue (type, out mapped!))
 				return true;
 
 			if (type is PointerType pointerType) {
-				if (!TryMapType (pointerType.ElementType, out var elementType, out failure))
+				if (!TryMapType (pointerType.ElementType, nameHint, out var elementType, out failure))
 					return false;
-				mapped = elementType + " *";
+				// Pointers can always be null.
+				mapped = elementType + " * _Nullable";
 			} else if (type is FunctionPointerType functionPointer) {
-				if (!TryMapType (functionPointer.ReturnType, out var returnType, out failure))
+				if (!TryMapType (functionPointer.ReturnType, nameHint + "_Return", out var returnType, out failure))
 					return false;
 				var parameters = new List<string> ();
-				foreach (var p in functionPointer.Parameters) {
-					if (!TryMapType (p.ParameterType, out var parameterType, out failure))
+				for (var i = 0; i < functionPointer.Parameters.Count; i++) {
+					if (!TryMapType (functionPointer.Parameters [i].ParameterType, $"{nameHint}_{i}", out var parameterType, out failure))
 						return false;
 					parameters.Add (parameterType);
 				}
-				mapped = $"{modulePrefix}FunctionPointer{++functionPointerCounter}";
-				typeDeclarations.AppendLine ($"typedef {returnType} (*{mapped}) ({(parameters.Count == 0 ? "void" : string.Join (", ", parameters))});");
+				mapped = GetUniqueTypeName (modulePrefix + nameHint);
+				typeDeclarations.AppendLine ($"typedef {returnType} (* _Nullable {mapped}) ({(parameters.Count == 0 ? "void" : string.Join (", ", parameters))});");
+				// Don't cache function pointer types, each one gets a name based on where it's used.
+				return true;
 			} else if (type.Namespace == "System" && TryMapSystemType (type.Name, out var systemType)) {
 				mapped = systemType;
 			} else {
@@ -250,7 +263,7 @@ namespace Xamarin.Linker {
 				"UInt32" => "uint32_t",
 				"Int64" => "int64_t",
 				"UInt64" => "uint64_t",
-				"IntPtr" => "void *",
+				"IntPtr" => "void * _Nullable",
 				"UIntPtr" => "uintptr_t",
 				"Single" => "float",
 				"Double" => "double",
@@ -261,38 +274,61 @@ namespace Xamarin.Linker {
 
 		bool TryMapEnum (TypeDefinition type, out string mapped, out string failure)
 		{
-			mapped = modulePrefix + GetCName (type);
+			mapped = GetUniqueTypeName (modulePrefix + GetCName (type));
 			var valueField = type.Fields.First (v => !v.IsStatic);
-			if (!TryMapType (valueField.FieldType, out var underlyingType, out failure))
+			if (!TryMapType (valueField.FieldType, mapped, out var underlyingType, out failure))
 				return false;
 
-			typeDeclarations.AppendLine ($"typedef {underlyingType} {mapped};");
-			typeDeclarations.AppendLine ("enum {");
-			foreach (var field in type.Fields.Where (v => v.IsStatic && v.HasConstant))
+			// Use CF_ENUM/CF_OPTIONS so that Swift imports the enum as a Swift enum/option set.
+			var isFlags = type.HasCustomAttributes && type.CustomAttributes.Any (v => v.AttributeType.Is ("System", "FlagsAttribute"));
+			AppendDocumentation (typeDeclarations, type, "");
+			typeDeclarations.AppendLine ($"typedef {(isFlags ? "CF_OPTIONS" : "CF_ENUM")} ({underlyingType}, {mapped}) {{");
+			foreach (var field in type.Fields.Where (v => v.IsStatic && v.HasConstant)) {
+				AppendDocumentation (typeDeclarations, field, "\t");
 				typeDeclarations.AppendLine ($"\t{mapped}_{field.Name} = {Convert.ToString (field.Constant, System.Globalization.CultureInfo.InvariantCulture)},");
+			}
 			typeDeclarations.AppendLine ("};");
 			return true;
 		}
 
+		string GetUniqueTypeName (string name)
+		{
+			var rv = name;
+			for (var i = 2; !typeNames.Add (rv); i++)
+				rv = name + i.ToString (System.Globalization.CultureInfo.InvariantCulture);
+			return rv;
+		}
+
+		void AppendDocumentation (StringBuilder sb, IMemberDefinition member, string indentation)
+		{
+			var doc = App.StaticRegistrar?.GetNativeHostDocumentation (member);
+			if (doc is null)
+				return;
+			foreach (var line in doc.Split ('\n'))
+				sb.Append (indentation).Append ("/// ").AppendLine (line);
+		}
+
 		bool TryMapStruct (TypeDefinition type, out string mapped, out string failure)
 		{
-			mapped = modulePrefix + GetCName (type);
+			mapped = "";
 			failure = "";
 			if (type.IsExplicitLayout) {
 				failure = type.FullName;
 				return false;
 			}
 
-			var fields = new List<string> ();
+			mapped = GetUniqueTypeName (modulePrefix + GetCName (type));
+			var fields = new StringBuilder ();
 			foreach (var field in type.Fields.Where (v => !v.IsStatic)) {
-				if (!TryMapType (field.FieldType, out var fieldType, out failure))
+				if (!TryMapType (field.FieldType, $"{GetCName (type)}_{field.Name}", out var fieldType, out failure))
 					return false;
-				fields.Add (Declare (fieldType, field.Name) + ";");
+				AppendDocumentation (fields, field, "\t");
+				fields.Append ('\t').Append (Declare (fieldType, field.Name)).AppendLine (";");
 			}
 
+			AppendDocumentation (typeDeclarations, type, "");
 			typeDeclarations.AppendLine ($"typedef struct {mapped} {{");
-			foreach (var field in fields)
-				typeDeclarations.AppendLine ("\t" + field);
+			typeDeclarations.Append (fields);
 			typeDeclarations.AppendLine ($"}} {mapped};");
 			return true;
 		}

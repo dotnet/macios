@@ -1934,4 +1934,10 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <comment>Shown when building a native host that references dynamic native libraries or frameworks.
 {0} - A list of frameworks and dynamic libraries.</comment>
     </data>
+    <data name="E7288" xml:space="preserve">
+        <value>Could not load the privacy manifest '{0}': {1}</value>
+        <comment>Shown when a privacy manifest (PrivacyInfo.xcprivacy) can't be loaded.
+{0} - The path to the privacy manifest.
+{1} - The error message.</comment>
+    </data>
 </root>

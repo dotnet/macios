@@ -154,6 +154,8 @@ namespace Xamarin.Bundler {
 		public string AppleNativeHostModuleName = "";
 		// The assemblies whose public API is exposed from the native host framework (only used if IsAppleNativeHost is true).
 		public HashSet<string> AppleNativeHostAssemblies = new HashSet<string> (StringComparer.Ordinal);
+		// The XML documentation files for the assemblies in AppleNativeHostAssemblies (only used if IsAppleNativeHost is true).
+		public List<string> AppleNativeHostDocumentationFiles = new List<string> ();
 		public TargetFramework TargetFramework { get; set; }
 		public ApplePlatform Platform { get { return TargetFramework.Platform; } }
 

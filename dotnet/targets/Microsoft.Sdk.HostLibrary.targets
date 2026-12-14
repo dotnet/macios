@@ -16,6 +16,7 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.CreateXcFramework" AssemblyFile="$(_TaskAssemblyName)" />
+	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.MergePrivacyManifests" AssemblyFile="$(_TaskAssemblyName)" />
 
 	<PropertyGroup>
 		<_AppleNativeHostDefaultRuntimeIdentifiers Condition="'$(_PlatformName)' == 'iOS'">ios-arm64;iossimulator-arm64</_AppleNativeHostDefaultRuntimeIdentifiers>
@@ -59,12 +60,12 @@
 	<!-- Outer build -->
 
 	<Target Name="_ValidateAppleNativeHost">
-		<MacDevMessage Error="true" ResourceName="E7280" FormatArguments="AppleNativeHost" Condition="'$(AppleNativeHost)' != 'true'" />
-		<MacDevMessage Error="true" ResourceName="E7281" FormatArguments="$(OutputType)" Condition="'$(OutputType)' != 'Library'" />
-		<MacDevMessage Error="true" ResourceName="E7282" Condition="'$(IsAppExtension)' == 'true'" />
-		<MacDevMessage Error="true" ResourceName="E7283" Condition="'$(BuildSessionId)' != '' Or !$([MSBuild]::IsOSPlatform('osx'))" />
-		<MacDevMessage Error="true" ResourceName="E7284" Condition="'$(PublishAot)' == 'false' Or '$(UseMonoRuntime)' == 'true'" />
-		<MacDevMessage Error="true" ResourceName="E7285" FormatArguments="$(Registrar)" Condition="'$(Registrar)' != '' And '$(Registrar)' != 'trimmable-static'" />
+		<MacDevMessage Condition="'$(AppleNativeHost)' != 'true'" Code="MT7280" Error="true" FormatArguments="AppleNativeHost" ResourceName="E7280" />
+		<MacDevMessage Condition="'$(OutputType)' != 'Library'" Code="MT7281" Error="true" FormatArguments="$(OutputType)" ResourceName="E7281" />
+		<MacDevMessage Condition="'$(IsAppExtension)' == 'true'" Code="MT7282" Error="true" ResourceName="E7282" />
+		<MacDevMessage Condition="'$(BuildSessionId)' != '' Or !$([MSBuild]::IsOSPlatform('osx'))" Code="MT7283" Error="true" ResourceName="E7283" />
+		<MacDevMessage Condition="'$(PublishAot)' == 'false' Or '$(UseMonoRuntime)' == 'true'" Code="MT7284" Error="true" ResourceName="E7284" />
+		<MacDevMessage Condition="'$(Registrar)' != '' And '$(Registrar)' != 'trimmable-static'" Code="MT7285" Error="true" FormatArguments="$(Registrar)" ResourceName="E7285" />
 	</Target>
 
 	<PropertyGroup>
@@ -74,6 +75,7 @@
 			_CreateAppleNativeHostUniversalFrameworks;
 			_CreateAppleNativeHostOutput;
 			_CodesignAppleNativeHost;
+			_WriteAppleNativeHostManifest;
 		</BuildAppleNativeHostDependsOn>
 	</PropertyGroup>
 
@@ -160,7 +162,7 @@
 			<_AppleNativeHostXcFramework>$(AppleNativeHostOutputPath)$(AppleNativeHostModuleName).xcframework</_AppleNativeHostXcFramework>
 		</PropertyGroup>
 
-		<MacDevMessage Error="true" ResourceName="E7286" Condition="'$(AppleNativeHostCreateXcFramework)' != 'true' And '$(_AppleNativeHostVariantCount)' != '1'" />
+		<MacDevMessage Condition="'$(AppleNativeHostCreateXcFramework)' != 'true' And '$(_AppleNativeHostVariantCount)' != '1'" Code="MT7286" Error="true" ResourceName="E7286" />
 
 		<!-- xcodebuild won't overwrite an existing xcframework -->
 		<RemoveDir Condition="'$(AppleNativeHostCreateXcFramework)' == 'true'" Directories="$(_AppleNativeHostXcFramework)" />
@@ -214,6 +216,36 @@
 		<Exec Command="/usr/bin/codesign $(_AppleNativeHostCodesignArguments) &quot;%(_AppleNativeHostFrameworkToSign.FullPath)&quot;" EnvironmentVariables="DEVELOPER_DIR=$(_SdkDevPath)" />
 	</Target>
 
+	<!--
+		Write a manifest (host-manifest.json) next to the output, which describes the native host for tools (for instance build integrations).
+	-->
+	<Target Name="_WriteAppleNativeHostManifest" DependsOnTargets="_CreateAppleNativeHostOutput">
+		<PropertyGroup>
+			<_AppleNativeHostManifestPath>$(AppleNativeHostOutputPath)host-manifest.json</_AppleNativeHostManifestPath>
+			<_AppleNativeHostMinimumOSVersion>@(_AppleNativeHostInnerFramework->'%(MinimumOSVersion)'->Distinct())</_AppleNativeHostMinimumOSVersion>
+			<_AppleNativeHostRuntimeIdentifiersJson>@(_AppleNativeHostInnerFramework->'"%(RuntimeIdentifier)"', ', ')</_AppleNativeHostRuntimeIdentifiersJson>
+			<_AppleNativeHostFilesJson>@(_AppleNativeHostOutput->'"%(Filename)%(Extension)"', ', ')</_AppleNativeHostFilesJson>
+		</PropertyGroup>
+		<ItemGroup>
+			<_AppleNativeHostManifestLine Include="{" />
+			<_AppleNativeHostManifestLine Include="  &quot;formatVersion&quot;: 1," />
+			<_AppleNativeHostManifestLine Include="  &quot;moduleName&quot;: &quot;$(AppleNativeHostModuleName)&quot;," />
+			<_AppleNativeHostManifestLine Include="  &quot;bundleIdentifier&quot;: &quot;$(ApplicationId)&quot;," />
+			<_AppleNativeHostManifestLine Include="  &quot;platform&quot;: &quot;$(_PlatformName)&quot;," />
+			<_AppleNativeHostManifestLine Include="  &quot;sdkVersion&quot;: &quot;$(_PackageVersion)&quot;," />
+			<_AppleNativeHostManifestLine Include="  &quot;runtime&quot;: &quot;NativeAOT&quot;," />
+			<_AppleNativeHostManifestLine Include="  &quot;abiVersion&quot;: 1," />
+			<_AppleNativeHostManifestLine Include="  &quot;runtimeIdentifiers&quot;: [ $(_AppleNativeHostRuntimeIdentifiersJson) ]," />
+			<_AppleNativeHostManifestLine Include="  &quot;minimumOSVersion&quot;: &quot;$(_AppleNativeHostMinimumOSVersion)&quot;," />
+			<_AppleNativeHostManifestLine Include="  &quot;filesToEmbed&quot;: [ $(_AppleNativeHostFilesJson) ]" />
+			<_AppleNativeHostManifestLine Include="}" />
+		</ItemGroup>
+		<WriteLinesToFile File="$(_AppleNativeHostManifestPath)" Lines="@(_AppleNativeHostManifestLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+		<ItemGroup>
+			<FileWrites Include="$(_AppleNativeHostManifestPath)" />
+		</ItemGroup>
+	</Target>
+
 	<!-- Inner builds -->
 
 	<Target Name="_BuildAppleNativeHostForRuntimeIdentifier" DependsOnTargets="Build" Returns="@(_AppleNativeHostInnerFramework)">
@@ -228,6 +260,7 @@
 				<Variant>$(_AppleNativeHostVariant)</Variant>
 				<SpecificSubdirectory>.xamarin/$(RuntimeIdentifier)</SpecificSubdirectory>
 				<DebugSymbols>$([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(AppBundleDir).dSYM'))</DebugSymbols>
+				<MinimumOSVersion>$(_MinimumOSVersion)</MinimumOSVersion>
 			</_AppleNativeHostInnerFramework>
 		</ItemGroup>
 	</Target>
@@ -240,10 +273,13 @@
 		<ItemGroup>
 			<_AppleNativeHostAssembly Include="$(AssemblyName)" />
 			<_AppleNativeHostAssembly Include="@(ReferencePath->WithMetadataValue('ReferenceSourceTarget', 'ProjectReference')->'%(Filename)')" />
+			<!-- The XML documentation (if any) is copied into the framework's header -->
+			<_AppleNativeHostDocumentationFile Include="@(DocFileItem)" Condition="Exists('%(FullPath)')" />
+			<_AppleNativeHostDocumentationFile Include="@(ReferencePath->WithMetadataValue('ReferenceSourceTarget', 'ProjectReference')->'%(RootDir)%(Directory)%(Filename).xml')" Condition="Exists('%(FullPath)')" />
 		</ItemGroup>
 	</Target>
 
-	<Target Name="_ComputeAppleNativeHostPaths" Condition="'$(_IsAppleNativeHostBuild)' == 'true'" DependsOnTargets="_GenerateBundleName;_DetectSdkLocations">
+	<Target Name="_ComputeAppleNativeHostPaths" Condition="'$(_IsAppleNativeHostBuild)' == 'true'" DependsOnTargets="_GenerateBundleName;_DetectSdkLocations;_ReadAppManifest">
 		<PropertyGroup>
 			<_AppleNativeHostIntermediateDirectory>$(DeviceSpecificIntermediateOutputPath)nativehost/</_AppleNativeHostIntermediateDirectory>
 			<_AppleNativeHostExportedSymbolsFile>$(_AppleNativeHostIntermediateDirectory)exported-symbols.list</_AppleNativeHostExportedSymbolsFile>
@@ -277,16 +313,11 @@
 		Compile the Swift overlay (DotNetHost.swift) into the framework. It's compiled against the framework's
 		Clang module (the generated headers), so we create a temporary framework with just the headers first.
 	-->
-	<Target Name="_CompileAppleNativeHostSwiftOverlay"
-		Condition="'$(_IsAppleNativeHostBuild)' == 'true'"
-		DependsOnTargets="_ComputeAppleNativeHostPaths"
-		Inputs="$(_AppleNativeHostSwiftSource);$(_AppleNativeHostHeader);$(_AppleNativeHostModuleMap);$(_AppleNativeHostDotNetHostHeader)"
-		Outputs="$(_AppleNativeHostSwiftObject);$(_AppleNativeHostSwiftInterface)">
-
-		<RemoveDir Directories="$(_AppleNativeHostSwiftStagingDirectory)" />
-		<Copy SourceFiles="$(_AppleNativeHostHeader);$(_AppleNativeHostDotNetHostHeader)" DestinationFolder="$(_AppleNativeHostSwiftStagingFramework)Headers" />
-		<Copy SourceFiles="$(_AppleNativeHostModuleMap)" DestinationFolder="$(_AppleNativeHostSwiftStagingFramework)Modules" />
-
+	<!-- Compute the arguments to compile the Swift overlay, and store them in a file, so that the overlay is recompiled if any of them change (for instance the deployment target) -->
+	<Target Name="_ComputeAppleNativeHostSwiftArguments" Condition="'$(_IsAppleNativeHostBuild)' == 'true'" DependsOnTargets="_ComputeAppleNativeHostPaths">
+		<PropertyGroup>
+			<_AppleNativeHostSwiftArgumentsFile>$(_AppleNativeHostIntermediateDirectory)swift-arguments.txt</_AppleNativeHostSwiftArgumentsFile>
+		</PropertyGroup>
 		<ItemGroup>
 			<_AppleNativeHostSwiftArgument Include="-sdk" />
 			<_AppleNativeHostSwiftArgument Include="$(_SdkRoot)" />
@@ -317,6 +348,22 @@
 			<_AppleNativeHostSwiftArgument Include="-o" />
 			<_AppleNativeHostSwiftArgument Include="$(_AppleNativeHostSwiftObject)" />
 		</ItemGroup>
+
+		<WriteLinesToFile File="$(_AppleNativeHostSwiftArgumentsFile)" Lines="@(_AppleNativeHostSwiftArgument);$(_SdkDevPath)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+		<ItemGroup>
+			<FileWrites Include="$(_AppleNativeHostSwiftArgumentsFile)" />
+		</ItemGroup>
+	</Target>
+
+	<Target Name="_CompileAppleNativeHostSwiftOverlay"
+		Condition="'$(_IsAppleNativeHostBuild)' == 'true'"
+		DependsOnTargets="_ComputeAppleNativeHostSwiftArguments"
+		Inputs="$(_AppleNativeHostSwiftSource);$(_AppleNativeHostHeader);$(_AppleNativeHostModuleMap);$(_AppleNativeHostDotNetHostHeader);$(_AppleNativeHostSwiftArgumentsFile)"
+		Outputs="$(_AppleNativeHostSwiftObject);$(_AppleNativeHostSwiftInterface)">
+
+		<RemoveDir Directories="$(_AppleNativeHostSwiftStagingDirectory)" />
+		<Copy SourceFiles="$(_AppleNativeHostHeader);$(_AppleNativeHostDotNetHostHeader)" DestinationFolder="$(_AppleNativeHostSwiftStagingFramework)Headers" />
+		<Copy SourceFiles="$(_AppleNativeHostModuleMap)" DestinationFolder="$(_AppleNativeHostSwiftStagingFramework)Modules" />
 
 		<Exec Command="xcrun swiftc @(_AppleNativeHostSwiftArgument->'&quot;%(Identity)&quot;', ' ')" EnvironmentVariables="DEVELOPER_DIR=$(_SdkDevPath)" />
 
@@ -374,11 +421,26 @@
 			<_AppleNativeHostFileToInstall Include="$(_AppleNativeHostHeader);$(_AppleNativeHostDotNetHostHeader)" Destination="$(_AppleNativeHostHeadersDirectory)" />
 			<_AppleNativeHostFileToInstall Include="$(_AppleNativeHostModuleMap)" Destination="$(_AppleNativeHostModulesDirectory)" />
 			<_AppleNativeHostFileToInstall Include="$(_AppleNativeHostSwiftInterface)" Destination="$(_AppleNativeHostModulesDirectory)$(AppleNativeHostModuleName).swiftmodule/" />
-			<_AppleNativeHostFileToInstall Include="$(_XamarinSdkRootDirectory)nativehost/PrivacyInfo.xcprivacy" Destination="$(_AppResourcesPath)" Condition="!Exists('$(_AppResourcesPath)PrivacyInfo.xcprivacy')" />
 		</ItemGroup>
 		<Copy SourceFiles="@(_AppleNativeHostFileToInstall)" DestinationFolder="%(Destination)" SkipUnchangedFiles="true">
 			<Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
 		</Copy>
+
+		<!-- Merge the project's privacy manifest (if any) with the default one, which lists the required reasons for the APIs .NET uses -->
+		<ItemGroup>
+			<_AppleNativeHostPrivacyManifest Include="$(_AppResourcesPath)PrivacyInfo.xcprivacy" />
+			<_AppleNativeHostPrivacyManifest Include="$(_XamarinSdkRootDirectory)nativehost/PrivacyInfo.xcprivacy" />
+		</ItemGroup>
+		<MergePrivacyManifests
+			Manifests="@(_AppleNativeHostPrivacyManifest)"
+			OutputManifest="$(_AppleNativeHostIntermediateDirectory)PrivacyInfo.xcprivacy"
+		/>
+		<Copy SourceFiles="$(_AppleNativeHostIntermediateDirectory)PrivacyInfo.xcprivacy" DestinationFolder="$(_AppResourcesPath)">
+			<Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
+		</Copy>
+		<ItemGroup>
+			<FileWrites Include="$(_AppleNativeHostIntermediateDirectory)PrivacyInfo.xcprivacy" />
+		</ItemGroup>
 
 		<!-- The versioned framework layout on desktop needs a few symlinks -->
 		<Exec

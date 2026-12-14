@@ -13,6 +13,7 @@ namespace Xamarin.Tests {
 			"midpoint: 2 4",
 			"color: 1",
 			"callback: 42",
+			"sum: 6",
 			"greet: Hello, Xcode!",
 			"count: 7",
 			"resource: Hello from a resource",
@@ -116,6 +117,17 @@ namespace Xamarin.Tests {
 			Assert.That (Path.Combine (framework, "Modules", "module.modulemap"), Does.Exist, "Module map");
 			Assert.That (Directory.GetFiles (Path.Combine (framework, "Modules", ModuleName + ".swiftmodule"), "*.swiftinterface"), Is.Not.Empty, "Swift interface");
 			Assert.That (Path.Combine (resources, "PrivacyInfo.xcprivacy"), Does.Exist, "Privacy manifest");
+			// The project's privacy manifest is merged with the default one.
+			var privacyManifest = PDictionary.OpenFile (Path.Combine (resources, "PrivacyInfo.xcprivacy"));
+			var accessedApiTypes = privacyManifest.Get<PArray> ("NSPrivacyAccessedAPITypes")!.OfType<PDictionary> ().ToDictionary (
+				v => v.Get<PString> ("NSPrivacyAccessedAPIType")!.Value,
+				v => string.Join (",", v.Get<PArray> ("NSPrivacyAccessedAPITypeReasons")!.OfType<PString> ().Select (r => r.Value)));
+			Assert.That (accessedApiTypes, Is.EquivalentTo (new Dictionary<string, string> {
+				{ "NSPrivacyAccessedAPICategoryUserDefaults", "CA92.1" },
+				{ "NSPrivacyAccessedAPICategoryFileTimestamp", "3B52.1,C617.1" },
+				{ "NSPrivacyAccessedAPICategorySystemBootTime", "35F9.1" },
+				{ "NSPrivacyAccessedAPICategoryDiskSpace", "E174.1" },
+			}), "Privacy manifest contents");
 			Assert.That (Path.Combine (resources, "NativeHostResource.txt"), Does.Exist, "Resource");
 
 			var plist = PDictionary.OpenFile (Path.Combine (resources, "Info.plist"));
@@ -124,11 +136,22 @@ namespace Xamarin.Tests {
 			Assert.That (plist.ContainsKey ("LSRequiresIPhoneOS"), Is.False, "LSRequiresIPhoneOS");
 
 			var header = File.ReadAllText (Path.Combine (framework, "Headers", ModuleName + ".h"));
-			Assert.That (header, Does.Contain ("int32_t nativehost_add (int32_t a, int32_t b);"), "C function");
+			Assert.That (header, Does.Contain ("/// Adds two numbers.\nint32_t nativehost_add (int32_t a, int32_t b);"), "C function");
+			Assert.That (header, Does.Contain ("typedef CF_ENUM (int32_t, NativeHostLibrary_Color) {"), "Enum");
+			Assert.That (header, Does.Contain ("typedef CF_OPTIONS (uint32_t, NativeHostLibrary_Options) {"), "Flags enum");
+			Assert.That (header, Does.Contain ("int32_t nativehost_invoke_callback (NativeHostLibrary_InvokeCallback_callback callback, int32_t value);"), "Function pointer");
+			Assert.That (header, Does.Contain ("int32_t nativehost_sum (const uint8_t * _Nullable values, int32_t count, NativeHostLibrary_Options options);"), "[In] pointer");
 			Assert.That (header, Does.Contain ("NativeHostLibrary_Point nativehost_midpoint (NativeHostLibrary_Point a, NativeHostLibrary_Point b);"), "Struct function");
-			Assert.That (header, Does.Contain ("void * nativehost_get_handle (void);"), "IntPtr function");
-			Assert.That (header, Does.Contain ("__attribute__((objc_subclassing_restricted))\n@interface NHGreeter : NSObject"), "Objective-C class");
-			Assert.That (header, Does.Contain ("-(NSString *) greet:(NSString *)p0;"), "Objective-C method");
+			Assert.That (header, Does.Contain ("void * _Nullable nativehost_get_handle (void);"), "IntPtr function");
+			Assert.That (header, Does.Contain ("/// Greets people.\n__attribute__((objc_subclassing_restricted))\n@interface NHGreeter : NSObject"), "Class documentation");
+			Assert.That (header, Does.Contain ("/// Returns a greeting.\n-(NSString *)greet:(NSString *)name;"), "Objective-C method");
+			Assert.That (header, Does.Contain ("@property (nonatomic, assign) NSInteger count;"), "nint property");
+			Assert.That (header, Does.Contain ("@property (nonatomic, strong) NSArray<NSString *> * names;"), "Array property");
+			Assert.That (header, Does.Contain ("-(NSString * _Nullable)greetOrNull:(NSString * _Nullable)name;"), "Nullable Objective-C method");
+			Assert.That (header, Does.Contain ("@property (nonatomic, nullable, strong) CLLocation * location;"), "Nullable Objective-C property");
+			Assert.That (header, Does.Contain ("NS_ASSUME_NONNULL_BEGIN"), "NS_ASSUME_NONNULL_BEGIN");
+			Assert.That (header, Does.Contain ("#import <CoreLocation/CoreLocation.h>"), "CoreLocation import");
+			Assert.That (header.Split ('\n').Count (v => v.StartsWith ("#import ", StringComparison.Ordinal)), Is.EqualTo (2), "Only the needed imports");
 			Assert.That (header, Does.Not.Contain ("xamarinGetGCHandle"), "Internal methods");
 			Assert.That (header, Does.Not.Contain ("nativehost_internal"), "Internal function");
 			Assert.That (header, Does.Not.Contain ("nativehost_explicit_struct"), "Unsupported function");
@@ -159,6 +182,11 @@ namespace Xamarin.Tests {
 			Assert.That (Path.Combine (outputPath, ModuleName + ".xcframework"), expectXcFramework ? Does.Exist : Does.Not.Exist, "xcframework");
 
 			var runtimeIdentifiers = runtimeIdentifier is null ? GetNativeHostRuntimeIdentifiers (platform) : new [] { runtimeIdentifier };
+
+			using var manifest = System.Text.Json.JsonDocument.Parse (File.ReadAllText (Path.Combine (outputPath, "host-manifest.json")));
+			Assert.That (manifest.RootElement.GetProperty ("moduleName").GetString (), Is.EqualTo (ModuleName), "Manifest: moduleName");
+			Assert.That (manifest.RootElement.GetProperty ("runtimeIdentifiers").EnumerateArray ().Select (v => v.GetString ()), Is.EquivalentTo (runtimeIdentifiers), "Manifest: runtimeIdentifiers");
+			Assert.That (manifest.RootElement.GetProperty ("filesToEmbed").EnumerateArray ().Single ().GetString (), Is.EqualTo (ModuleName + (expectXcFramework ? ".xcframework" : ".framework")), "Manifest: filesToEmbed");
 			foreach (var rid in runtimeIdentifiers) {
 				var frameworkDirectory = GetFrameworkDirectory (outputPath, platform, rid);
 				AssertFramework (platform, frameworkDirectory);
@@ -170,6 +198,7 @@ namespace Xamarin.Tests {
 				args.AddRange (GetClangArguments (platform, rid));
 				args.AddRange (new [] {
 					"-fobjc-arc", "-fmodules",
+					"-Werror=nullability-completeness",
 					"-fapplication-extension", "-Wl,-application_extension",
 					Path.Combine (ConsumerDirectory, "main.m"),
 					"-F", frameworkDirectory,
@@ -211,7 +240,9 @@ namespace Xamarin.Tests {
 			Assert.That (output.ToString ().Split ('\n', StringSplitOptions.RemoveEmptyEntries), Is.EqualTo (new string [] {
 				"initialized: true",
 				"add: 3",
+				"color: red",
 				"greet: Hello, Swift!",
+				"greetOrNull: nil",
 			}), "Swift output");
 
 			var rv = ExecutionHelper.Execute ("xcrun", new [] { "swiftc", "-typecheck", Path.Combine (ConsumerDirectory, "subclass.swift"), "-F", outputPath }, out var subclassOutput);
@@ -236,6 +267,7 @@ namespace Xamarin.Tests {
 			var rv = DotNet.AssertBuildFailure (projectPath, properties, target: "BuildAppleNativeHost");
 			var errors = BinLog.GetBuildLogErrors (rv.BinLogPath).ToArray ();
 			AssertErrorMessages (errors, expectedError);
+			Assert.That (errors [0].Code, Does.Match ("^MT72[0-9][0-9]$"), "Error code");
 		}
 	}
 }

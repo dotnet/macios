@@ -46,6 +46,7 @@ $(1)_NUGET_TARGETS = \
 	$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/targets/Microsoft.MaciOS.Analyzers.targets \
 	$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/analyzers/dotnet/cs/Microsoft.Macios.Analyzers.dll \
 	$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/targets/Microsoft.Sdk.HostLibrary.targets \
+	$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/targets/Microsoft.Sdk.HostLibrary.CrossTargeting.targets \
 	$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/nativehost/DotNetHost.swift \
 	$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/nativehost/PrivacyInfo.xcprivacy \
 

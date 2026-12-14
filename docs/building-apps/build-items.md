@@ -362,7 +362,7 @@ The following metadata is set:
 
 * `PackageFormat`: The artifact format. Possible values are `app`, `ipa`, `pkg`, `xcarchive`, `framework` and `xcframework`.
 * `IsDirectory`: `true` for `.app`, `.xcarchive`, `.framework` and `.xcframework` outputs; `false` for `.ipa` and `.pkg` outputs.
-* `PlatformName`: The Apple platform name, such as `iOS`, `tvOS`, `macOS`, or `MacCatalyst`.
+* `PlatformName`: The Apple platform name, such as `iOS`, `tvOS`, `macOS`, or `MacCatalyst`. For an `xcframework` built from a project with multiple target frameworks, this is a semicolon-separated list of platform names.
 * `BundleIdentifier`: The resolved app bundle identifier.
 * `ApplicationId`: The resolved app bundle identifier.
 * `ApplicationTitle`: The final `CFBundleDisplayName` value.

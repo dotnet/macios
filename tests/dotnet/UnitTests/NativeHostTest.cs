@@ -185,7 +185,9 @@ namespace Xamarin.Tests {
 
 			using var manifest = System.Text.Json.JsonDocument.Parse (File.ReadAllText (Path.Combine (outputPath, "host-manifest.json")));
 			Assert.That (manifest.RootElement.GetProperty ("moduleName").GetString (), Is.EqualTo (ModuleName), "Manifest: moduleName");
-			Assert.That (manifest.RootElement.GetProperty ("runtimeIdentifiers").EnumerateArray ().Select (v => v.GetString ()), Is.EquivalentTo (runtimeIdentifiers), "Manifest: runtimeIdentifiers");
+			var manifestPlatform = manifest.RootElement.GetProperty ("platforms").EnumerateArray ().Single ();
+			Assert.That (manifestPlatform.GetProperty ("platform").GetString (), Is.EqualTo (platform.AsString ()), "Manifest: platform");
+			Assert.That (manifestPlatform.GetProperty ("runtimeIdentifiers").EnumerateArray ().Select (v => v.GetString ()), Is.EquivalentTo (runtimeIdentifiers), "Manifest: runtimeIdentifiers");
 			Assert.That (manifest.RootElement.GetProperty ("filesToEmbed").EnumerateArray ().Single ().GetString (), Is.EqualTo (ModuleName + (expectXcFramework ? ".xcframework" : ".framework")), "Manifest: filesToEmbed");
 			foreach (var rid in runtimeIdentifiers) {
 				var frameworkDirectory = GetFrameworkDirectory (outputPath, platform, rid);
@@ -223,6 +225,56 @@ namespace Xamarin.Tests {
 					Assert.That (output.ToString ().Split ('\n', StringSplitOptions.RemoveEmptyEntries), Is.EqualTo (ExpectedConsumerOutput), "Consumer output");
 				}
 			}
+		}
+
+		[TestCase (null)]
+		[TestCase (ApplePlatform.MacOSX)]
+		public void MultipleTargetFrameworks (ApplePlatform? targetFrameworkPlatform)
+		{
+			var platforms = new [] { ApplePlatform.iOS, ApplePlatform.MacOSX };
+			foreach (var p in platforms)
+				Configuration.IgnoreIfIgnoredPlatform (p);
+
+			var projectPath = Path.Combine (Configuration.SourceRoot, "tests", "dotnet", ModuleName, "MultiTarget", ModuleName + ".csproj");
+			Clean (projectPath);
+			var properties = GetDefaultProperties ();
+			if (targetFrameworkPlatform is not null)
+				properties ["TargetFramework"] = targetFrameworkPlatform.Value.ToFramework ();
+			DotNet.AssertBuild (projectPath, properties, target: "BuildAppleNativeHost");
+
+			// Without a target framework, all the Apple platforms end up in the same xcframework.
+			var builtPlatforms = targetFrameworkPlatform is null ? platforms : new [] { targetFrameworkPlatform.Value };
+			var outputPath = Path.Combine (Path.GetDirectoryName (projectPath)!, "bin", "Debug");
+			if (targetFrameworkPlatform is not null)
+				outputPath = Path.Combine (outputPath, targetFrameworkPlatform.Value.ToFramework ());
+
+			var expectedSlices = builtPlatforms
+				.SelectMany (p => GetNativeHostRuntimeIdentifiers (p).Select (rid => Path.GetFileName (GetFrameworkDirectory (outputPath, p, rid))))
+				.Distinct ();
+			var xcframework = Path.Combine (outputPath, ModuleName + ".xcframework");
+			Assert.That (Directory.GetDirectories (xcframework).Select (Path.GetFileName), Is.EquivalentTo (expectedSlices), "Slices");
+
+			using var manifest = System.Text.Json.JsonDocument.Parse (File.ReadAllText (Path.Combine (outputPath, "host-manifest.json")));
+			Assert.That (manifest.RootElement.GetProperty ("platforms").EnumerateArray ().Select (v => v.GetProperty ("platform").GetString ()), Is.EquivalentTo (builtPlatforms.Select (v => v.AsString ())), "Manifest: platforms");
+
+			// Run a consumer against the macOS slice.
+			var rid = RuntimeInformation.OSArchitecture == Architecture.Arm64 ? "osx-arm64" : "osx-x64";
+			var frameworkDirectory = GetFrameworkDirectory (outputPath, ApplePlatform.MacOSX, rid);
+			AssertFramework (ApplePlatform.MacOSX, frameworkDirectory);
+			var executable = Path.Combine (Cache.CreateTemporaryDirectory (), "consumer");
+			var args = new List<string> { "clang" };
+			args.AddRange (GetClangArguments (ApplePlatform.MacOSX, rid));
+			args.AddRange (new [] {
+				"-fobjc-arc", "-fmodules",
+				Path.Combine (ConsumerDirectory, "main.m"),
+				"-F", frameworkDirectory,
+				"-framework", ModuleName,
+				"-Wl,-rpath," + frameworkDirectory,
+				"-o", executable,
+			});
+			AssertExecute ("xcrun", args.ToArray ());
+			var output = AssertExecute (executable);
+			Assert.That (output.ToString ().Split ('\n', StringSplitOptions.RemoveEmptyEntries), Is.EqualTo (ExpectedConsumerOutput), "Consumer output");
 		}
 
 		[Test]

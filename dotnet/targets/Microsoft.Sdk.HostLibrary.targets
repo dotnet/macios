@@ -12,6 +12,11 @@
 	needed), and signs the frameworks.
 
 	Inner builds have the '_IsAppleNativeHostBuild' property set to 'true'.
+
+	For projects with multiple target frameworks, Microsoft.Sdk.HostLibrary.CrossTargeting.targets runs the outer build for
+	the first Apple platform target framework, with all the Apple platform target frameworks in the
+	'_AppleNativeHostTargetFrameworks' property (separated by commas). That outer build runs the inner builds for every target framework, and
+	puts all of them in the same xcframework.
 -->
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 
@@ -81,25 +86,47 @@
 
 	<!-- Builds the native host framework (or xcframework) -->
 	<Target Name="BuildAppleNativeHost" DependsOnTargets="$(BuildAppleNativeHostDependsOn)" Returns="@(_AppleNativeHostOutput)">
+		<PropertyGroup>
+			<_AppleNativeHostPlatformNames>@(_AppleNativeHostInnerFramework->'%(PlatformName)'->Distinct())</_AppleNativeHostPlatformNames>
+		</PropertyGroup>
 		<ItemGroup>
-			<ApplicationArtifact Include="@(_AppleNativeHostOutput->'%(FullPath)')">
+			<_AppleNativeHostOutput>
 				<PackageFormat>$([System.String]::Copy('%(Extension)').TrimStart('.'))</PackageFormat>
 				<IsDirectory>true</IsDirectory>
-				<PlatformName>$(_PlatformName)</PlatformName>
+				<PlatformName>$(_AppleNativeHostPlatformNames)</PlatformName>
 				<BundleIdentifier>$(ApplicationId)</BundleIdentifier>
-			</ApplicationArtifact>
+			</_AppleNativeHostOutput>
+			<ApplicationArtifact Include="@(_AppleNativeHostOutput->'%(FullPath)')" />
 		</ItemGroup>
 		<Message Importance="high" Text="Created the native host: @(_AppleNativeHostOutput->'%(FullPath)')" />
 	</Target>
 
-	<Target Name="_BuildAppleNativeHostInnerBuilds">
-		<ItemGroup>
+	<!-- Used by Microsoft.Sdk.HostLibrary.CrossTargeting.targets to find the Apple platform target frameworks -->
+	<Target Name="_GetAppleNativeHostTargetFramework" Returns="$(TargetFramework)" />
+
+	<Target Name="_BuildAppleNativeHostInnerBuilds" Returns="@(_AppleNativeHostInnerFramework)">
+		<!-- Multiple target frameworks: build each of them -->
+		<ItemGroup Condition="'$(_AppleNativeHostTargetFrameworks)' != ''">
+			<_AppleNativeHostTargetFramework Include="$(_AppleNativeHostTargetFrameworks.Split(','))" />
+		</ItemGroup>
+		<MSBuild
+			Condition="'@(_AppleNativeHostTargetFramework)' != ''"
+			Projects="$(MSBuildProjectFullPath)"
+			Targets="_ValidateAppleNativeHost;_BuildAppleNativeHostInnerBuilds"
+			Properties="TargetFramework=%(_AppleNativeHostTargetFramework.Identity)"
+			RemoveProperties="_AppleNativeHostTargetFrameworks;AppleNativeHostOutputPath">
+			<Output TaskParameter="TargetOutputs" ItemName="_AppleNativeHostInnerFramework" />
+		</MSBuild>
+
+		<!-- A single target framework: build each runtime identifier -->
+		<ItemGroup Condition="'$(_AppleNativeHostTargetFrameworks)' == ''">
 			<_AppleNativeHostRuntimeIdentifier Include="$(RuntimeIdentifier)" Condition="'$(RuntimeIdentifier)' != ''" />
 			<_AppleNativeHostRuntimeIdentifier Include="$(RuntimeIdentifiers)" Condition="'$(RuntimeIdentifier)' == ''" />
 			<_AppleNativeHostRuntimeIdentifier Include="$(_AppleNativeHostDefaultRuntimeIdentifiers)" Condition="'@(_AppleNativeHostRuntimeIdentifier)' == ''" />
 		</ItemGroup>
 
 		<MSBuild
+			Condition="'@(_AppleNativeHostRuntimeIdentifier)' != ''"
 			Projects="$(MSBuildProjectFullPath)"
 			Targets="_BuildAppleNativeHostForRuntimeIdentifier"
 			Properties="
@@ -134,14 +161,14 @@
 			InputAppBundles="@(_AppleNativeHostInnerFramework)"
 			OutputAppBundle="%(_AppleNativeHostInnerFramework.UniversalFramework)"
 			SdkDevPath="$(_SdkDevPath)"
-			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
+			TargetFrameworkMoniker="%(_AppleNativeHostInnerFramework.TargetFrameworkMoniker)"
 		/>
 		<MergeAppBundles
 			Condition="'@(_AppleNativeHostInnerDSym)' != ''"
 			InputAppBundles="@(_AppleNativeHostInnerDSym)"
 			OutputAppBundle="%(_AppleNativeHostInnerDSym.UniversalDSym)"
 			SdkDevPath="$(_SdkDevPath)"
-			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
+			TargetFrameworkMoniker="%(_AppleNativeHostInnerDSym.TargetFrameworkMoniker)"
 		/>
 
 		<ItemGroup>
@@ -222,21 +249,25 @@
 	<Target Name="_WriteAppleNativeHostManifest" DependsOnTargets="_CreateAppleNativeHostOutput">
 		<PropertyGroup>
 			<_AppleNativeHostManifestPath>$(AppleNativeHostOutputPath)host-manifest.json</_AppleNativeHostManifestPath>
-			<_AppleNativeHostMinimumOSVersion>@(_AppleNativeHostInnerFramework->'%(MinimumOSVersion)'->Distinct())</_AppleNativeHostMinimumOSVersion>
-			<_AppleNativeHostRuntimeIdentifiersJson>@(_AppleNativeHostInnerFramework->'"%(RuntimeIdentifier)"', ', ')</_AppleNativeHostRuntimeIdentifiersJson>
 			<_AppleNativeHostFilesJson>@(_AppleNativeHostOutput->'"%(Filename)%(Extension)"', ', ')</_AppleNativeHostFilesJson>
+		</PropertyGroup>
+		<!-- One entry per platform (batched over the platform) -->
+		<ItemGroup>
+			<_AppleNativeHostManifestPlatform Include="%(_AppleNativeHostInnerFramework.PlatformName)">
+				<Json>{ &quot;platform&quot;: &quot;%(_AppleNativeHostInnerFramework.PlatformName)&quot;, &quot;sdkVersion&quot;: &quot;%(_AppleNativeHostInnerFramework.SdkVersion)&quot;, &quot;minimumOSVersion&quot;: &quot;%(_AppleNativeHostInnerFramework.MinimumOSVersion)&quot;, &quot;runtimeIdentifiers&quot;: [ @(_AppleNativeHostInnerFramework->'&quot;%(RuntimeIdentifier)&quot;', ', ') ] }</Json>
+			</_AppleNativeHostManifestPlatform>
+		</ItemGroup>
+		<PropertyGroup>
+			<_AppleNativeHostPlatformsJson>@(_AppleNativeHostManifestPlatform->'%(Json)', ', ')</_AppleNativeHostPlatformsJson>
 		</PropertyGroup>
 		<ItemGroup>
 			<_AppleNativeHostManifestLine Include="{" />
 			<_AppleNativeHostManifestLine Include="  &quot;formatVersion&quot;: 1," />
 			<_AppleNativeHostManifestLine Include="  &quot;moduleName&quot;: &quot;$(AppleNativeHostModuleName)&quot;," />
 			<_AppleNativeHostManifestLine Include="  &quot;bundleIdentifier&quot;: &quot;$(ApplicationId)&quot;," />
-			<_AppleNativeHostManifestLine Include="  &quot;platform&quot;: &quot;$(_PlatformName)&quot;," />
-			<_AppleNativeHostManifestLine Include="  &quot;sdkVersion&quot;: &quot;$(_PackageVersion)&quot;," />
 			<_AppleNativeHostManifestLine Include="  &quot;runtime&quot;: &quot;NativeAOT&quot;," />
 			<_AppleNativeHostManifestLine Include="  &quot;abiVersion&quot;: 1," />
-			<_AppleNativeHostManifestLine Include="  &quot;runtimeIdentifiers&quot;: [ $(_AppleNativeHostRuntimeIdentifiersJson) ]," />
-			<_AppleNativeHostManifestLine Include="  &quot;minimumOSVersion&quot;: &quot;$(_AppleNativeHostMinimumOSVersion)&quot;," />
+			<_AppleNativeHostManifestLine Include="  &quot;platforms&quot;: [ $(_AppleNativeHostPlatformsJson) ]," />
 			<_AppleNativeHostManifestLine Include="  &quot;filesToEmbed&quot;: [ $(_AppleNativeHostFilesJson) ]" />
 			<_AppleNativeHostManifestLine Include="}" />
 		</ItemGroup>
@@ -261,6 +292,9 @@
 				<SpecificSubdirectory>.xamarin/$(RuntimeIdentifier)</SpecificSubdirectory>
 				<DebugSymbols>$([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(AppBundleDir).dSYM'))</DebugSymbols>
 				<MinimumOSVersion>$(_MinimumOSVersion)</MinimumOSVersion>
+				<PlatformName>$(_PlatformName)</PlatformName>
+				<SdkVersion>$(_PackageVersion)</SdkVersion>
+				<TargetFrameworkMoniker>$(_ComputedTargetFrameworkMoniker)</TargetFrameworkMoniker>
 			</_AppleNativeHostInnerFramework>
 		</ItemGroup>
 	</Target>

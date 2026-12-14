@@ -3619,6 +3619,14 @@ The project's `PrivacyInfo.xcprivacy` file couldn't be loaded when it was merged
 
 See the [BuildAppleNativeHost](https://learn.microsoft.com/dotnet/ios/building-apps/build-targets#buildapplenativehost) target for more information.
 
+<a name="MT7289"></a>
+
+### MT7289: None of the target frameworks ('*') is an Apple platform target framework, so a native host can't be built.
+
+The `BuildAppleNativeHost` target was run on a project with multiple target frameworks, but none of them is an Apple platform target framework (such as `net12.0-ios`).
+
+See the [BuildAppleNativeHost](https://learn.microsoft.com/dotnet/ios/building-apps/build-targets#buildapplenativehost) target for more information.
+
 ## MT8xxx: Runtime error messages
 
 <!--

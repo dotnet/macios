@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	BuildAppleNativeHost for projects with multiple target frameworks (the outer build, without a TargetFramework).
+
+	This file is imported (from AutoImport.props) into the outer build of every project with multiple target frameworks,
+	so it must not do anything unless the BuildAppleNativeHost target is executed.
+
+	The BuildAppleNativeHost target builds every Apple platform target framework into a single xcframework. To do so it
+	runs BuildAppleNativeHost for the first Apple platform target framework, and passes all the Apple platform target
+	frameworks in the '_AppleNativeHostTargetFrameworks' property. That build then builds the frameworks for all the
+	target frameworks (see _BuildAppleNativeHostInnerBuilds in Microsoft.Sdk.HostLibrary.targets).
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+	<Import Project="$(_AppleNativeHostPreviousCustomAfterMicrosoftCommonCrossTargetingTargets)" Condition="'$(_AppleNativeHostPreviousCustomAfterMicrosoftCommonCrossTargetingTargets)' != '' And Exists('$(_AppleNativeHostPreviousCustomAfterMicrosoftCommonCrossTargetingTargets)')" />
+
+	<Target Name="BuildAppleNativeHost" DependsOnTargets="_ComputeTargetFrameworkItems" Returns="@(_AppleNativeHostOutput)">
+		<!-- Only the Apple platform target frameworks have the _GetAppleNativeHostTargetFramework target -->
+		<MSBuild
+			Projects="@(_InnerBuildProjects)"
+			Targets="_GetAppleNativeHostTargetFramework"
+			SkipNonexistentTargets="true">
+			<Output TaskParameter="TargetOutputs" ItemName="_AppleNativeHostTargetFramework" />
+		</MSBuild>
+
+		<Error Condition="'@(_AppleNativeHostTargetFramework)' == ''" Code="MT7289" Text="None of the target frameworks ('$(TargetFrameworks)') is an Apple platform target framework, so a native host can't be built." />
+
+		<PropertyGroup>
+			<_AppleNativeHostTargetFrameworkList>@(_AppleNativeHostTargetFramework)</_AppleNativeHostTargetFrameworkList>
+			<_AppleNativeHostFirstTargetFramework>$(_AppleNativeHostTargetFrameworkList.Split(';')[0])</_AppleNativeHostFirstTargetFramework>
+			<!-- Put the output next to the target framework-specific output directories, unless told otherwise -->
+			<!-- Separated by commas, because semicolons would split the properties passed to the MSBuild task -->
+			<_AppleNativeHostTargetFrameworks>@(_AppleNativeHostTargetFramework, ',')</_AppleNativeHostTargetFrameworks>
+			<_AppleNativeHostOuterOutputPath>$(AppleNativeHostOutputPath)</_AppleNativeHostOuterOutputPath>
+			<_AppleNativeHostOuterOutputPath Condition="'$(_AppleNativeHostOuterOutputPath)' == ''">$([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(OutputPath)'))</_AppleNativeHostOuterOutputPath>
+		</PropertyGroup>
+
+		<MSBuild
+			Condition="'@(_AppleNativeHostTargetFramework)' != ''"
+			Projects="$(MSBuildProjectFullPath)"
+			Targets="BuildAppleNativeHost"
+			Properties="
+				TargetFramework=$(_AppleNativeHostFirstTargetFramework);
+				AppleNativeHostOutputPath=$(_AppleNativeHostOuterOutputPath);
+				_AppleNativeHostTargetFrameworks=$(_AppleNativeHostTargetFrameworks);
+				">
+			<Output TaskParameter="TargetOutputs" ItemName="_AppleNativeHostOutput" />
+		</MSBuild>
+
+		<ItemGroup>
+			<ApplicationArtifact Include="@(_AppleNativeHostOutput)" />
+		</ItemGroup>
+	</Target>
+</Project>

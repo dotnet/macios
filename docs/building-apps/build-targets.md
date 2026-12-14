@@ -44,6 +44,8 @@ By default the target builds for these runtime identifiers, and creates an `.xcf
 | Mac Catalyst | `maccatalyst-arm64;maccatalyst-x64`   |
 | macOS        | `osx-arm64;osx-x64`                   |
 
+If the project has multiple target frameworks (`TargetFrameworks`), the target builds every Apple platform target framework, and puts all of them in a single `.xcframework` in the output directory (`bin/<configuration>`). Other target frameworks are ignored. Pass a target framework (for example `-f net12.0-ios`) to build only that platform.
+
 Set the `RuntimeIdentifier` property to build a `.framework` for a single runtime identifier, or the `RuntimeIdentifiers` property to build for a different set of runtime identifiers. See also [AppleNativeHostCreateXcFramework](build-properties.md#applenativehostcreatexcframework), [AppleNativeHostModuleName](build-properties.md#applenativehostmodulename) and [AppleNativeHostOutputPath](build-properties.md#applenativehostoutputpath).
 
 The framework exposes:
@@ -82,7 +84,9 @@ Dynamic frameworks and libraries the project references aren't included in the f
 
 Only one native host (or other .NET app or library) can be loaded in a process; `dotnet_host_initialize` returns `DotNetHostStatusRuntimeConflict` if it detects another one.
 
-The target adds the framework or xcframework to the [ApplicationArtifact](build-items.md#applicationartifact) item group (with `PackageFormat` set to `framework` or `xcframework`).
+The target also writes a `host-manifest.json` file next to the framework or xcframework, which describes it (the module name, the bundle identifier, the platforms with their runtime identifiers and minimum OS versions, and the files the app must embed).
+
+The target adds the framework or xcframework to the [ApplicationArtifact](build-items.md#applicationartifact) item group (with `PackageFormat` set to `framework` or `xcframework`, and `PlatformName` set to the platforms in it).
 
 This target is only supported when building on a Mac.
 

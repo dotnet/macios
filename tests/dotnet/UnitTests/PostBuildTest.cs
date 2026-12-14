@@ -495,6 +495,9 @@ namespace Xamarin.Tests {
 			var properties = GetDefaultProperties (runtimeIdentifiers);
 			properties ["UseMonoRuntime"] = "false";
 			properties [pathVariable] = pkgPath;
+			// Self-contained universal macOS apps used to end up in a RID-specific output directory.
+			if (platform == ApplePlatform.MacOSX)
+				properties ["SelfContained"] = "true";
 
 			var result = DotNet.AssertPublish (project_path, properties);
 

@@ -11,6 +11,7 @@
 
 	<ItemGroup>
 		<Compile Include="../*.cs" />
+		<BundleResource Include="../NativeHostResource.txt" Link="NativeHostResource.txt" />
 		<!-- The shared app manifest contains app-only keys -->
 		<PartialAppManifest Remove="@(PartialAppManifest)" />
 	</ItemGroup>

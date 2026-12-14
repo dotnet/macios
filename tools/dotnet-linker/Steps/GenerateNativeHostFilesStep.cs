@@ -47,6 +47,7 @@ namespace Xamarin.Linker {
 				"_dotnet_host_initialize",
 				"_dotnet_host_is_initialized",
 				"_dotnet_host_get_last_error",
+				"_dotnet_host_free",
 				// The Swift overlay (all its symbols start with the mangled module name).
 				$"_$s{Encoding.UTF8.GetByteCount (moduleName)}{moduleName}*",
 			};

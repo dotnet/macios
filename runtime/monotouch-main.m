@@ -472,3 +472,9 @@ dotnet_host_get_last_error (void)
 {
 	return dotnet_host_last_error;
 }
+
+void
+dotnet_host_free (void *ptr)
+{
+	free (ptr);
+}

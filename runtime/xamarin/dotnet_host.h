@@ -63,6 +63,10 @@ bool dotnet_host_is_initialized (void);
 /// The returned string is owned by the framework, don't free it.
 const char *dotnet_host_get_last_error (void);
 
+/// Frees memory allocated by managed code with 'Marshal.AllocCoTaskMem', 'Marshal.StringToCoTaskMemUTF8' or 'NativeMemory.Alloc'
+/// (for instance a UTF-8 string returned from an exported function).
+void dotnet_host_free (void *ptr);
+
 /// Starts .NET with the default arguments. Same as dotnet_host_initialize (DOTNET_HOST_ABI_VERSION, NULL).
 static inline DotNetHostStatus dotnet_host_initialize_default (void)
 {

@@ -1,9 +1,11 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
+using System.IO;
 using System.Runtime.InteropServices;
 
 using Foundation;
+using ObjCRuntime;
 
 namespace NativeHostLibrary;
 
@@ -46,6 +48,15 @@ public static class Exports {
 	public static IntPtr GetHandle ()
 	{
 		return new Greeter ().Handle;
+	}
+
+	// Returns the contents of a resource in the framework, as a UTF-8 string that must be freed with dotnet_host_free.
+	[UnmanagedCallersOnly (EntryPoint = "nativehost_get_resource")]
+	public static IntPtr GetResource ()
+	{
+		var bundle = NSBundle.FromClass (new Class (typeof (Greeter)));
+		var path = bundle.PathForResource ("NativeHostResource", "txt");
+		return Marshal.StringToCoTaskMemUTF8 (File.ReadAllText (path!));
 	}
 
 	// Not public, so this shouldn't be exported.

@@ -1929,4 +1929,9 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <value>A native host for more than one platform variant (for instance device and simulator) must be created as an xcframework. Don't set 'AppleNativeHostCreateXcFramework' to 'false', or build for a single runtime identifier.</value>
         <comment>Shown when building a native host for multiple platform variants without creating an xcframework.</comment>
     </data>
+    <data name="M7287" xml:space="preserve">
+        <value>The native host depends on the following frameworks or dynamic libraries, which aren't included in the native host. The app using the native host must embed them: {0}</value>
+        <comment>Shown when building a native host that references dynamic native libraries or frameworks.
+{0} - A list of frameworks and dynamic libraries.</comment>
+    </data>
 </root>

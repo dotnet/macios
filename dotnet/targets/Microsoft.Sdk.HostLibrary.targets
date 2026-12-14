@@ -79,6 +79,14 @@
 
 	<!-- Builds the native host framework (or xcframework) -->
 	<Target Name="BuildAppleNativeHost" DependsOnTargets="$(BuildAppleNativeHostDependsOn)" Returns="@(_AppleNativeHostOutput)">
+		<ItemGroup>
+			<ApplicationArtifact Include="@(_AppleNativeHostOutput->'%(FullPath)')">
+				<PackageFormat>$([System.String]::Copy('%(Extension)').TrimStart('.'))</PackageFormat>
+				<IsDirectory>true</IsDirectory>
+				<PlatformName>$(_PlatformName)</PlatformName>
+				<BundleIdentifier>$(ApplicationId)</BundleIdentifier>
+			</ApplicationArtifact>
+		</ItemGroup>
 		<Message Importance="high" Text="Created the native host: @(_AppleNativeHostOutput->'%(FullPath)')" />
 	</Target>
 
@@ -338,6 +346,27 @@
 		BeforeTargets="_ComputeLinkNativeExecutableInputs"
 		DependsOnTargets="_LoadLinkerOutput;_ComputeAppleNativeHostPaths;_AddAppleNativeHostSwiftOverlayToLink"
 	/>
+
+	<!--
+		Dynamic frameworks and libraries can't be embedded in a framework (at least not on iOS and tvOS),
+		so the app that uses the native host must embed them instead.
+	-->
+	<Target Name="_RemoveAppleNativeHostDynamicDependencies"
+		Condition="'$(_IsAppleNativeHostBuild)' == 'true'"
+		AfterTargets="_ComputeFrameworkFilesToPublish;_ComputeDynamicLibrariesToPublish">
+		<ItemGroup>
+			<_AppleNativeHostDynamicDependency Include="@(_FilteredFrameworkToPublish->'%(Filename)%(Extension).framework')" />
+			<_AppleNativeHostDynamicDependency Include="@(_DynamicLibraryToPublish->'%(Filename)%(Extension)')" />
+			<_DirectoriesToPublish Remove="@(_FilteredFrameworkToPublish)" />
+			<ResolvedFileToPublish Remove="@(_DynamicLibraryToPublish)" />
+		</ItemGroup>
+		<MacDevMessage
+			Condition="'@(_AppleNativeHostDynamicDependency)' != ''"
+			Importance="High"
+			ResourceName="M7287"
+			FormatArguments="@(_AppleNativeHostDynamicDependency->Distinct(), ', ')"
+		/>
+	</Target>
 
 	<!-- Copy the headers, the module map, the Swift module and the privacy manifest into the framework -->
 	<Target Name="_InstallAppleNativeHostFiles" Condition="'$(_IsAppleNativeHostBuild)' == 'true'" DependsOnTargets="_ComputeAppleNativeHostPaths">

@@ -599,6 +599,8 @@ namespace MonoTouchFixtures.CoreMidi {
 			Assert.That (sendStatus, Is.EqualTo (0), "Receive status");
 
 			nonNullSource.Dispose ();
+			Assert.Throws<ObjectDisposedException> (() => list.Receive (nonNullSource), "Receive with disposed source");
+			Assert.Throws<ObjectDisposedException> (() => list.Send (outputPort, nonNullSource), "Send with disposed destination");
 		}
 
 		/// <summary>

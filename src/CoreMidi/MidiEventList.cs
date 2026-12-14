@@ -149,7 +149,7 @@ namespace CoreMidi {
 		[SupportedOSPlatform ("maccatalyst")]
 		public unsafe int /* OSStatus */ Send (MidiPort port, MidiEndpoint destination)
 		{
-			var rv = MIDISendEventList (port.Handle, destination.Handle, DataPointer);
+			var rv = MIDISendEventList (port.GetCheckedHandle (), destination.GetCheckedHandle (), DataPointer);
 			GC.KeepAlive (this);
 			GC.KeepAlive (port);
 			GC.KeepAlive (destination);
@@ -165,7 +165,7 @@ namespace CoreMidi {
 		[SupportedOSPlatform ("maccatalyst")]
 		public unsafe int /* OSStatus */ Receive (MidiEndpoint source)
 		{
-			var rv = MIDIReceivedEventList (source.Handle, DataPointer);
+			var rv = MIDIReceivedEventList (source.GetCheckedHandle (), DataPointer);
 			GC.KeepAlive (this);
 			GC.KeepAlive (source);
 			return rv;

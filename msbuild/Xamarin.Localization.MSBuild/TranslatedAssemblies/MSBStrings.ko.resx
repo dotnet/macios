@@ -236,7 +236,7 @@
         <value>자산 카탈로그에 포함되지 않은 자산: {0}</value>
     </data>
   <data name="E0091" xml:space="preserve">
-        <value>파일이 없습니다. {0}</value>
+        <value>파일이 없음: {0}</value>
     </data>
   <data name="E0092" xml:space="preserve">
         <value>{0}은(는) 잘못된 JSON입니다.</value>
@@ -252,7 +252,7 @@
 {2} - Further detail about the failure.</comment>
     </data>
   <data name="W0095" xml:space="preserve">
-        <value>altool 출력을 구문 분석하지 못함: {0}.
+        <value>altool 출력을 구문 분석하지 못했습니다. {0}.
             출력: {1}</value>
     </data>
   <!-- E0096: not used anymore -->
@@ -313,7 +313,7 @@
         <value>{0}이(가) {1} 코드로 종료되었습니다.</value>
     </data>
   <data name="E0118" xml:space="preserve">
-        <value>{0}이(가) 코드 {1}와 함께 종료됨:
+        <value>{0}이(가) 코드 {1}과(와) 함께 종료됨:
 {2}</value>
     </data>
   <data name="M0119" xml:space="preserve">
@@ -462,7 +462,7 @@
         <value>{0} 값 가져오기는 지원되지 않습니다.</value>
     </data>
   <data name="E0158" xml:space="preserve">
-        <value>'{0}' 파일이 없습니다.</value>
+        <value>파일 '{0}'이(가) 없습니다.</value>
     </data>
   <data name="E0159" xml:space="preserve">
         <value>'{0}' 파일이 '{1}'과(와) 충돌합니다.</value>
@@ -495,7 +495,7 @@
         <value>  프레임워크 어셈블리({0})를 건너뛰는 중</value>
     </data>
   <data name="M0169" xml:space="preserve">
-        <value>'{0}'에서 '{1}'로 경로가 조정됨
+        <value>'{0}'에서 '{1}'(으)로 경로가 조정됨
         </value>
     </data>
   <data name="E0169" xml:space="preserve">
@@ -981,7 +981,7 @@
         <value>zip 파일 '{0}'이(가) 존재하지 않습니다.</value>
     </data>
   <data name="W7108" xml:space="preserve">
-        <value>'{0}' 파일이 없습니다.</value>
+        <value>파일 '{0}'이(가) 없습니다.</value>
     </data>
   <data name="W7109" xml:space="preserve">
         <value>항목 '{0}'을(를) 기본 참조로 처리할 수 없음: 알 수 없는 유형.</value>
@@ -990,7 +990,7 @@
         <value>xcframework '{1}'에서 Info.plist '{0}'을(를) 로드할 수 없습니다.</value>
     </data>
   <data name="W7111" xml:space="preserve">
-        <value>디렉터리 '{0}'이(가) 없습니다.</value>
+        <value>'{0}' 디렉터리가 없습니다.</value>
     </data>
   <data name="E7112" xml:space="preserve">
         <value>zip 파일 '{1}'에서 파일 또는 디렉터리 '{0}'을(를) 찾을 수 없습니다.</value>
@@ -1038,14 +1038,14 @@
         </comment>
     </data>
   <data name="W7121" xml:space="preserve">
-        <value>Unable to parse the value '{0}' for the property '{1}'. Falling back to the default value (number of processors / 2).</value>
+        <value>속성 '{1}'에 대해 '{0}' 값을 구문 분석할 수 없습니다. 기본값(프로세서 수/2)으로 되돌아갑니다.</value>
         <comment>
             {0}: a developer-supplied property value.
             {1}: name of the property (do not translate)
         </comment>
     </data>
   <data name="W7122" xml:space="preserve">
-        <value>The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2).</value>
+        <value>속성 '{1}'의 '{0}' 값은 -1 또는 양의 정수여야 합니다. 기본값(프로세서 수/2)으로 되돌아갑니다.</value>
         <comment>
             {0}: a developer-supplied property value.
             {1}: name of the property (do not translate)
@@ -1481,12 +1481,12 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
         <value>알 수 없는 이유로 바인딩 생성기에 오류가 발생했습니다. https://github.com/dotnet/macios/issues/new/choose에서 문제를 제기하세요.</value>
     </data>
   <data name="E7203" xml:space="preserve">
-        <value>The Objective-C class '{0}' could not be linked. A call to Class.GetHandle was replaced with a direct reference to this class because InlineClassGetHandle is enabled. If the class should be looked up at runtime instead, see https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle for configuration options.</value>
+        <value>Objective-C 클래스 '{0}'을(를) 링크할 수 없습니다. InlineClassGetHandle이 사용하도록 설정되어 있어 Class.GetHandle 호출이 이 클래스에 대한 직접 참조로 대체되었습니다. 대신 런타임에 클래스를 조회해야 한다면 구성 옵션은 https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle을 참조하세요.</value>
         <comment>Shown when an undefined Objective-C class is referenced from inlined-class-gethandle.o.
 {0} - The Objective-C class name. Do not translate Class.GetHandle, InlineClassGetHandle, or the URL.</comment>
     </data>
   <data name="E7204" xml:space="preserve">
-        <value>The native framework reference '{0}' must be a path to a .framework directory or its library. To link a system framework, use LinkerArgument items instead: '-framework' followed by the framework name.</value>
+        <value>네이티브 프레임워크 참조 '{0}'은(는) .framework 디렉터리 또는 해당 라이브러리를 가리키는 경로여야 합니다. 시스템 프레임워크를 연결하려면 LinkerArgument 항목을 대신 사용하세요. '-framework' 뒤에 프레임워크 이름을 지정하세요.</value>
         <comment>Shown when a NativeReference with Kind=Framework does not point to a framework.
 {0} - The invalid native reference.
 Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
@@ -1495,8 +1495,39 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <value>macOS에서는 'UseNativeHttpHandler' 속성이 적용되지 않습니다. 네이티브 HTTP 처리기를 사용하려면 NSUrlSessionHandler 인스턴스를 HttpClient 생성자에 직접 전달하세요.</value>
         <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>
     </data>
+  <data name="E7229" xml:space="preserve">
+        <value>CodesignItem 경로 '{0}'과(와) FilePattern '{1}'은(는) '..' 세그먼트를 포함하지 않는 상대 경로여야 합니다.</value>
+        <comment>{0} - The CodesignItem Include path.
+{1} - Its FilePattern metadata.</comment>
+    </data>
+  <data name="E7230" xml:space="preserve">
+        <value>'{0}' CodesignItem 파일이 없습니다. 디렉터리를 검색하려면 FilePattern 메타데이터를 지정하십시오.</value>
+        <comment>{0} - The file to sign.</comment>
+    </data>
+  <data name="E7231" xml:space="preserve">
+        <value>CodesignItem 검색 디렉터리 '{0}'가 없습니다.</value>
+        <comment>{0} - The directory to search for files to sign.</comment>
+    </data>
+  <data name="E7232" xml:space="preserve">
+        <value>CodesignItem 파일 '{0}'은(는) Mach-O 실행 파일, 동적 라이브러리 또는 로드 가능한 번들이 아닙니다.</value>
+        <comment>{0} - The unsupported file to sign.</comment>
+    </data>
+  <data name="E7233" xml:space="preserve">
+        <value>CodesignItem 경로 '{0}'은(는) 앱 번들 '{1}' 외부에 있으므로 서명할 수 없습니다.</value>
+        <comment>{0} - The path that would escape the owning app bundle.
+{1} - The owning app bundle.</comment>
+    </data>
+  <data name="E7234" xml:space="preserve">
+        <value>CodesignItem FilePattern '{0}'은(는) 유효한 MSBuild 와일드카드 패턴이 아닙니다.</value>
+        <comment>{0} - The invalid wildcard pattern.</comment>
+    </data>
+  <data name="E7235" xml:space="preserve">
+        <value>CodesignItem 파일을 읽을 수 없습니다. '{0}': {1}</value>
+        <comment>{0} - The file being inspected for signing.
+{1} - The error message.</comment>
+    </data>
   <data name="E7238" xml:space="preserve">
-        <value>Could not copy the file '{0}' to '{1}': {2}</value>
+        <value>'{0}' 파일을 '{1}'에 복사하지 못했습니다: {2}</value>
         <comment>Shown when copying an asset catalog file fails.
 {0} - The source file path.
 {1} - The destination file path.

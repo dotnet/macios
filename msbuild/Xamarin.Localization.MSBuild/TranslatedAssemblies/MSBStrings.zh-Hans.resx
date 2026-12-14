@@ -252,8 +252,8 @@
 {2} - Further detail about the failure.</comment>
     </data>
   <data name="W0095" xml:space="preserve">
-        <value>无法分析 altool 输出: {0}。
-            输出: {1}</value>
+        <value>无法分析 altool 输出： {0}。
+            输出： {1}</value>
     </data>
   <!-- E0096: not used anymore -->
   <data name="E0097" xml:space="preserve">
@@ -1038,14 +1038,14 @@
         </comment>
     </data>
   <data name="W7121" xml:space="preserve">
-        <value>Unable to parse the value '{0}' for the property '{1}'. Falling back to the default value (number of processors / 2).</value>
+        <value>无法分析属性 "{1}" 的值 "{0}"。正在回退到默认值(处理器数/ 2)。</value>
         <comment>
             {0}: a developer-supplied property value.
             {1}: name of the property (do not translate)
         </comment>
     </data>
   <data name="W7122" xml:space="preserve">
-        <value>The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2).</value>
+        <value>属性 "{1}" 的值 "{0}" 必须为 -1 或正整数。正在回退到默认值(处理器数/ 2)。</value>
         <comment>
             {0}: a developer-supplied property value.
             {1}: name of the property (do not translate)
@@ -1481,12 +1481,12 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
         <value>绑定生成器因未知原因失败。请通过 https://github.com/dotnet/macios/issues/new/choose 提交问题。</value>
     </data>
   <data name="E7203" xml:space="preserve">
-        <value>The Objective-C class '{0}' could not be linked. A call to Class.GetHandle was replaced with a direct reference to this class because InlineClassGetHandle is enabled. If the class should be looked up at runtime instead, see https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle for configuration options.</value>
+        <value>无法链接 Objective-C 类 '{0}'。对 Class.GetHandle 的调用已替换为对此类的直接引用，因为启用了 InlineClassGetHandle。如果应在运行时查找类，请参阅 https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle 了解配置选项。</value>
         <comment>Shown when an undefined Objective-C class is referenced from inlined-class-gethandle.o.
 {0} - The Objective-C class name. Do not translate Class.GetHandle, InlineClassGetHandle, or the URL.</comment>
     </data>
   <data name="E7204" xml:space="preserve">
-        <value>The native framework reference '{0}' must be a path to a .framework directory or its library. To link a system framework, use LinkerArgument items instead: '-framework' followed by the framework name.</value>
+        <value>本机框架引用 "{0}" 必须是指向 .framework 目录或其库的路径。要链接系统框架，请改用 LinkerArgument 项: 使用 "-framework" 后跟框架名称。</value>
         <comment>Shown when a NativeReference with Kind=Framework does not point to a framework.
 {0} - The invalid native reference.
 Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
@@ -1496,38 +1496,38 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>
     </data>
   <data name="E7229" xml:space="preserve">
-        <value>The CodesignItem path '{0}' and FilePattern '{1}' must be relative paths without '..' segments.</value>
+        <value>CodesignItem 路径 "{0}" 和 FilePattern "{1}" 必须是相对路径，且不能包含 ".." 段。</value>
         <comment>{0} - The CodesignItem Include path.
 {1} - Its FilePattern metadata.</comment>
     </data>
   <data name="E7230" xml:space="preserve">
-        <value>The CodesignItem file '{0}' does not exist. To search a directory, specify FilePattern metadata.</value>
+        <value>CodesignItem 文件 "{0}" 不存在。若要搜索目录，请指定 FilePattern 元数据。</value>
         <comment>{0} - The file to sign.</comment>
     </data>
   <data name="E7231" xml:space="preserve">
-        <value>The CodesignItem search directory '{0}' does not exist.</value>
+        <value>CodesignItem 搜索目录 "{0}" 不存在。</value>
         <comment>{0} - The directory to search for files to sign.</comment>
     </data>
   <data name="E7232" xml:space="preserve">
-        <value>The CodesignItem file '{0}' is not a Mach-O executable, dynamic library, or loadable bundle.</value>
+        <value>CodesignItem 文件 "{0}" 不是 Mach-O 可执行文件、动态库或可加载捆绑包。</value>
         <comment>{0} - The unsupported file to sign.</comment>
     </data>
   <data name="E7233" xml:space="preserve">
-        <value>The CodesignItem path '{0}' is outside its app bundle '{1}' and cannot be signed.</value>
+        <value>CodesignItem 路径 "{0}" 位于其应用程序包 "{1}" 外部，无法进行签名。</value>
         <comment>{0} - The path that would escape the owning app bundle.
 {1} - The owning app bundle.</comment>
     </data>
   <data name="E7234" xml:space="preserve">
-        <value>The CodesignItem FilePattern '{0}' is not a valid MSBuild wildcard pattern.</value>
+        <value>CodesignItem FilePattern "{0}" 不是有效的 MSBuild 通配符模式。</value>
         <comment>{0} - The invalid wildcard pattern.</comment>
     </data>
   <data name="E7235" xml:space="preserve">
-        <value>Could not read the CodesignItem file '{0}': {1}</value>
+        <value>无法读取 CodesignItem 文件 "{0}": {1}</value>
         <comment>{0} - The file being inspected for signing.
 {1} - The error message.</comment>
     </data>
   <data name="E7238" xml:space="preserve">
-        <value>Could not copy the file '{0}' to '{1}': {2}</value>
+        <value>无法将文件 "{0}" 复制到 "{1}": {2}</value>
         <comment>Shown when copying an asset catalog file fails.
 {0} - The source file path.
 {1} - The destination file path.

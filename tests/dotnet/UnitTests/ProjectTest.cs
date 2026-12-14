@@ -3947,7 +3947,6 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/GameSave.framework/GameSave",
 			"/System/Library/Frameworks/GameplayKit.framework/GameplayKit",
 			"/System/Library/Frameworks/GLKit.framework/GLKit",
-			"/System/Library/Frameworks/GSS.framework/GSS",
 			"/System/Library/Frameworks/HealthKit.framework/HealthKit",
 			"/System/Library/Frameworks/HealthKitUI.framework/HealthKitUI",
 			"/System/Library/Frameworks/HomeKit.framework/HomeKit",
@@ -4064,7 +4063,6 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/CFNetwork.framework/CFNetwork",
 			"/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
 			"/System/Library/Frameworks/Foundation.framework/Foundation",
-			"/System/Library/Frameworks/GSS.framework/GSS",
 			"/System/Library/Frameworks/Security.framework/Security",
 			"/System/Library/Frameworks/UIKit.framework/UIKit",
 			"/usr/lib/libc++.1.dylib",
@@ -4507,7 +4505,6 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/ExternalAccessory.framework/ExternalAccessory",
 			"/System/Library/Frameworks/FileProvider.framework/Versions/A/FileProvider",
 			"/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
-			"/System/Library/Frameworks/GSS.framework/Versions/A/GSS",
 			"/System/Library/Frameworks/HealthKit.framework/Versions/A/HealthKit",
 			"/System/Library/Frameworks/IdentityLookup.framework/Versions/A/IdentityLookup",
 			"/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO",
@@ -4587,7 +4584,6 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
 			"/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
 			"/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
-			"/System/Library/Frameworks/GSS.framework/Versions/A/GSS",
 			"/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore",
 			"/System/Library/Frameworks/Security.framework/Versions/A/Security",
 			"/usr/lib/libc++.1.dylib",
@@ -4990,6 +4986,7 @@ namespace Xamarin.Tests {
 				Assert.That (stderrContents, Does.Contain ("Found debug mode telegraph in environment variables"), "mode");
 				Assert.That (stderrContents, Does.Contain ("Found port 123 in environment variables"), "port");
 				Assert.That (stderrContents, Does.Contain ("Found host localhost in environment variables"), "host");
+				Assert.That (stderrContents, Does.Contain ("Found connection timeout 10 in environment variables"), "connection timeout");
 				Assert.That (stderrContents, Does.Contain ("IDE Port: 123 Transport: WiFi"), "summary");
 			});
 		}

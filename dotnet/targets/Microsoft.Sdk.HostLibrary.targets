@@ -333,7 +333,17 @@
 			<_AppleNativeHostSwiftTargetSuffix Condition="'$(_PlatformName)' == 'MacCatalyst'">-macabi</_AppleNativeHostSwiftTargetSuffix>
 			<_AppleNativeHostSwiftTargetSuffix Condition="'$(SdkIsMobile)' == 'true' And '$(_SdkIsSimulator)' == 'true'">-simulator</_AppleNativeHostSwiftTargetSuffix>
 			<_AppleNativeHostSwiftModuleTriple>$(_AppleNativeHostSwiftArchitecture)-apple-$(_AppleNativeHostSwiftOS)$(_AppleNativeHostSwiftTargetSuffix)</_AppleNativeHostSwiftModuleTriple>
-			<_AppleNativeHostSwiftTarget>$(_AppleNativeHostSwiftArchitecture)-apple-$(_AppleNativeHostSwiftOS)$(_MinimumOSVersion)$(_AppleNativeHostSwiftTargetSuffix)</_AppleNativeHostSwiftTarget>
+			<!--
+				OS versions jumped from 15 (macOS) and 18 (iOS, tvOS) to 26. The toolchain treats the versions in between
+				(such as macOS 16.0) as 26.0 when compiling and linking, but swiftc writes the version we pass into the
+				.swiftinterface, so pass the version the binary ends up with.
+			-->
+			<_AppleNativeHostSwiftDeploymentTarget>$(_MinimumOSVersion)</_AppleNativeHostSwiftDeploymentTarget>
+			<_AppleNativeHostSwiftDeploymentTargetMajor>$(_MinimumOSVersion.Split('.')[0])</_AppleNativeHostSwiftDeploymentTargetMajor>
+			<_AppleNativeHostSwiftLastMajorBefore26 Condition="'$(_PlatformName)' == 'macOS'">15</_AppleNativeHostSwiftLastMajorBefore26>
+			<_AppleNativeHostSwiftLastMajorBefore26 Condition="'$(_PlatformName)' != 'macOS'">18</_AppleNativeHostSwiftLastMajorBefore26>
+			<_AppleNativeHostSwiftDeploymentTarget Condition="$(_AppleNativeHostSwiftDeploymentTargetMajor) &gt; $(_AppleNativeHostSwiftLastMajorBefore26) And $(_AppleNativeHostSwiftDeploymentTargetMajor) &lt; 26">26.0</_AppleNativeHostSwiftDeploymentTarget>
+			<_AppleNativeHostSwiftTarget>$(_AppleNativeHostSwiftArchitecture)-apple-$(_AppleNativeHostSwiftOS)$(_AppleNativeHostSwiftDeploymentTarget)$(_AppleNativeHostSwiftTargetSuffix)</_AppleNativeHostSwiftTarget>
 			<_AppleNativeHostSwiftInterface>$(_AppleNativeHostSwiftStagingDirectory)$(_AppleNativeHostSwiftModuleTriple).swiftinterface</_AppleNativeHostSwiftInterface>
 			<_AppleNativeHostSwiftStagingFramework>$(_AppleNativeHostSwiftStagingDirectory)$(AppleNativeHostModuleName).framework/</_AppleNativeHostSwiftStagingFramework>
 

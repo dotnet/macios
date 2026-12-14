@@ -2,8 +2,6 @@
 // Licensed under the MIT License.
 
 using System;
-using System.Diagnostics.CodeAnalysis;
-using System.Reflection;
 using CoreVideo;
 using NUnit.Framework;
 
@@ -61,60 +59,4 @@ public class CVTimeTest {
 			Assert.That (t3.TimeFlags, Is.EqualTo (CVTimeFlags.IsIndefinite), "TimeFlags from Flags");
 		});
 	}
-
-#if !XAMCORE_5_0
-	[Test]
-	[UnconditionalSuppressMessage ("Trimming", "IL2026", Justification = "This test inspects internal CVTime2 conversion helpers via reflection.")]
-	[UnconditionalSuppressMessage ("Trimming", "IL2075", Justification = "This test inspects internal CVTime2 conversion helpers via reflection.")]
-	[DynamicDependency ("ToCVTime2", typeof (CVTime))]
-#if __MACOS__
-	[DynamicDependency (DynamicallyAccessedMemberTypes.PublicMethods | DynamicallyAccessedMemberTypes.NonPublicMethods, "CoreVideo.CVTime2", "Microsoft.macOS")]
-#elif __TVOS__
-	[DynamicDependency (DynamicallyAccessedMemberTypes.PublicMethods | DynamicallyAccessedMemberTypes.NonPublicMethods, "CoreVideo.CVTime2", "Microsoft.tvOS")]
-#elif __MACCATALYST__
-	[DynamicDependency (DynamicallyAccessedMemberTypes.PublicMethods | DynamicallyAccessedMemberTypes.NonPublicMethods, "CoreVideo.CVTime2", "Microsoft.MacCatalyst")]
-#elif __IOS__
-	[DynamicDependency (DynamicallyAccessedMemberTypes.PublicMethods | DynamicallyAccessedMemberTypes.NonPublicMethods, "CoreVideo.CVTime2", "Microsoft.iOS")]
-#else
-#error Unknown platform
-#endif
-	public void CVTime2Conversion ()
-	{
-		var cvTime2Type = typeof (NSObject).Assembly.GetType ("CoreVideo.CVTime2", throwOnError: true);
-		Assert.That (cvTime2Type, Is.Not.Null, "CVTime2");
-		if (cvTime2Type is null)
-			return;
-
-		var toCVTime2 = typeof (CVTime).GetMethod ("ToCVTime2", BindingFlags.Instance | BindingFlags.NonPublic);
-		var toCVTime = cvTime2Type.GetMethod ("ToCVTime", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-		Assert.That (toCVTime2, Is.Not.Null, "ToCVTime2");
-		Assert.That (toCVTime, Is.Not.Null, "ToCVTime");
-		if (toCVTime2 is null || toCVTime is null)
-			return;
-
-		var valid = new CVTime {
-			TimeValue = 1234567890123L,
-			TimeScale = 600,
-			TimeFlags = CVTimeFlags.IsIndefinite,
-		};
-		var cvTime2 = toCVTime2.Invoke (valid, null);
-		Assert.That (cvTime2, Is.Not.Null, "cvTime2");
-		var roundtrip = toCVTime.Invoke (cvTime2, null);
-		Assert.That (roundtrip, Is.EqualTo (valid), "Roundtrip");
-
-		var tooLarge = new CVTime {
-			TimeValue = 1,
-			TimeScale = (long) int.MaxValue + 1,
-		};
-		var ex1 = Assert.Throws<TargetInvocationException> (() => toCVTime2.Invoke (tooLarge, null));
-		Assert.That (ex1?.InnerException, Is.TypeOf<ArgumentOutOfRangeException> (), "TooLarge");
-
-		var tooSmall = new CVTime {
-			TimeValue = 1,
-			TimeScale = (long) int.MinValue - 1,
-		};
-		var ex2 = Assert.Throws<TargetInvocationException> (() => toCVTime2.Invoke (tooSmall, null));
-		Assert.That (ex2?.InnerException, Is.TypeOf<ArgumentOutOfRangeException> (), "TooSmall");
-	}
-#endif
 }

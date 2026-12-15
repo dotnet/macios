@@ -114,7 +114,7 @@ Scheduled security analysis pipeline.
 
 **Languages:** C#, C/C++, PowerShell, Python, JavaScript and GitHub Actions workflows. Swift isn't analyzed, because CodeQL needs a traced build for it. CodeQL doesn't support Objective-C.
 
-**CI pipeline:** The CI pipeline doesn't analyze C# and C/C++. The 1ES templates would add CodeQL for them to every job, but only the Mac job builds anything, and CodeQL can't trace a build on our Macs, so the scans in all the other jobs would fail. They're turned off in `build-pipeline.yml`, and this pipeline analyzes these languages instead. The SDL Sources job of the CI pipeline analyzes PowerShell, Python and JavaScript, only on `main`.
+**CI pipeline:** The CI pipeline doesn't analyze C# and C/C++ (see the comment in `build-pipeline.yml` for why), this pipeline does. The SDL Sources job of the CI pipeline analyzes PowerShell, Python and JavaScript, only on `main`.
 
 **Note:** CodeQL scans each repository, branch and language at most every 72 hours. Between scans the pipeline does nothing and still succeeds, so look at the table in the log of the `CodeQL 3000 Finalize` step to see what was uploaded.
 

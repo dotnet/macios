@@ -1458,7 +1458,7 @@ namespace AudioUnit {
 		Midi = 8,
 		/// <summary>A MIDI system exclusive (SysEx) event.</summary>
 		MidiSysEx = 9,
-		/// <summary>A MIDI event list, which can contain MIDI 1.0 and MIDI 2.0 events.</summary>
+		/// <summary>A list of MIDI events, which use either the MIDI 1.0 or the MIDI 2.0 protocol.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("tvos")]
 		[SupportedOSPlatform ("macos")]

@@ -33,13 +33,13 @@ namespace MetalPerformanceShaders {
 		Zero,
 		/// <summary>Pixels outside the region of interest are clamped to the values at the edge of the region.</summary>
 		Clamp = 1,
-		/// <summary>Pixels outside the region of interest are mirrored around the center of the nearest edge pixel, so the edge pixel isn't repeated. Only <see cref="T:MetalPerformanceShaders.MPSNNPad" /> supports this mode; other filters have undefined behavior.</summary>
+		/// <summary>Pixels outside the source image are mirrored around the center of the nearest edge pixel, so the edge pixel isn't repeated. Only <see cref="T:MetalPerformanceShaders.MPSNNPad" /> supports this mode; other filters have undefined behavior.</summary>
 		[MacCatalyst (13, 1)]
 		Mirror,
-		/// <summary>Pixels outside the region of interest are mirrored around the outer border of the nearest edge pixel, so the edge pixel is repeated. Only <see cref="T:MetalPerformanceShaders.MPSNNPad" /> supports this mode; other filters have undefined behavior.</summary>
+		/// <summary>Pixels outside the source image are mirrored around the outer border of the nearest edge pixel, so the edge pixel is repeated. Only <see cref="T:MetalPerformanceShaders.MPSNNPad" /> supports this mode; other filters have undefined behavior.</summary>
 		[MacCatalyst (13, 1)]
 		MirrorWithEdge,
-		/// <summary>Pixels outside the region of interest are set to a constant value defined by the filter. Only <see cref="T:MetalPerformanceShaders.MPSNNPad" /> supports this mode; other filters have undefined behavior.</summary>
+		/// <summary>Pixels outside the source image are set to a constant value defined by the filter. Only <see cref="T:MetalPerformanceShaders.MPSNNPad" /> supports this mode; other filters have undefined behavior.</summary>
 		[MacCatalyst (13, 1)]
 		Constant,
 	}

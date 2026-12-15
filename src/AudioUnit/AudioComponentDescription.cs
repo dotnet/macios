@@ -114,17 +114,16 @@ namespace AudioUnit {
 		VoiceProcessingIO = 0x7670696f, // 'vpio'
 	}
 
-	/// <summary>An enumeration whose values specify whether an audio music device is a sampler or not.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the subtypes of music device (instrument) audio units.</summary>
 	public enum AudioTypeMusicDevice { // OSType in AudioComponentDescription
 #if MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>A multitimbral synthesizer that can use DLS or SoundFont sample banks.</summary>
 		DlsSynth = 0x646c7320, // 'dls '
 #endif
-		/// <summary>To be added.</summary>
+		/// <summary>A monotimbral sampler synthesizer that supports full interactive editing of its state.</summary>
 		Sampler = 0x73616d70, // 'samp'
 
-		/// <summary>To be added.</summary>
+		/// <summary>A multitimbral, General MIDI compatible sampler synthesizer that can load instruments from DLS or SoundFont sample banks.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]

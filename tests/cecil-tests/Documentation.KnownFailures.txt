@@ -47331,7 +47331,6 @@ T:AudioUnit.AU3DMixerRenderingFlags
 T:AudioUnit.AudioComponentValidationResult
 T:AudioUnit.AudioObjectPropertyScope
 T:AudioUnit.AudioUnitBusType
-T:AudioUnit.AudioUnitParameterOptions
 T:AudioUnit.AudioUnitSubType
 T:AudioUnit.AUImplementorStringFromValueCallback
 T:AudioUnit.AUInternalRenderBlock

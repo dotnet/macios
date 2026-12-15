@@ -1240,50 +1240,51 @@ namespace AudioUnit {
 		Output = 2,
 	}
 
+	/// <summary>Enumerates options that describe an audio unit parameter, as returned by <see cref="AUParameter.Flags" />.</summary>
 	public enum AudioUnitParameterOptions : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The parameter name was generated dynamically, and the host must release the name when it's done with it.</summary>
 		CFNameRelease = (1 << 4),
-		/// <summary>To be added.</summary>
+		/// <summary>The parameter isn't saved in presets.</summary>
 		OmitFromPresets = (1 << 13),
-		/// <summary>To be added.</summary>
+		/// <summary>The host should plot the history of the parameter's values, for example for a meter.</summary>
 		PlotHistory = (1 << 14),
-		/// <summary>To be added.</summary>
+		/// <summary>The parameter is a read-only meter.</summary>
 		MeterReadOnly = (1 << 15),
-		/// <summary>To be added.</summary>
+		/// <summary>A mask for the bits that specify how the parameter's values should be scaled for display.</summary>
 		DisplayMask = (7 << 16) | (1 << 22),
-		/// <summary>To be added.</summary>
+		/// <summary>The parameter's values should be displayed on a square root scale.</summary>
 		DisplaySquareRoot = (1 << 16),
-		/// <summary>To be added.</summary>
+		/// <summary>The parameter's values should be displayed on a squared scale.</summary>
 		DisplaySquared = (2 << 16),
-		/// <summary>To be added.</summary>
+		/// <summary>The parameter's values should be displayed on a cubed scale.</summary>
 		DisplayCubed = (3 << 16),
-		/// <summary>To be added.</summary>
+		/// <summary>The parameter's values should be displayed on a cube root scale.</summary>
 		DisplayCubeRoot = (4 << 16),
-		/// <summary>To be added.</summary>
+		/// <summary>The parameter's values should be displayed on an exponential scale.</summary>
 		DisplayExponential = (5 << 16),
-		/// <summary>To be added.</summary>
+		/// <summary>The parameter belongs to a clump (a group of related parameters), and the clump ID is valid.</summary>
 		HasClump = (1 << 20),
-		/// <summary>To be added.</summary>
+		/// <summary>The audio unit can provide string representations of the parameter's values.</summary>
 		ValuesHaveStrings = (1 << 21),
-		/// <summary>To be added.</summary>
+		/// <summary>The parameter's values should be displayed on a logarithmic scale.</summary>
 		DisplayLogarithmic = (1 << 22),
-		/// <summary>To be added.</summary>
+		/// <summary>Hints to the host that the parameter should be controlled with the highest available resolution, because a 7-bit resolution (such as a single MIDI control message) is too coarse.</summary>
 		IsHighResolution = (1 << 23),
-		/// <summary>To be added.</summary>
+		/// <summary>Changing the parameter in real time causes a glitch or another undesirable effect.</summary>
 		NonRealTime = (1 << 24),
-		/// <summary>To be added.</summary>
+		/// <summary>The parameter can be ramped.</summary>
 		CanRamp = (1 << 25),
-		/// <summary>To be added.</summary>
+		/// <summary>The parameter is obscure, and a user interface should only display it in an expert mode.</summary>
 		ExpertMode = (1 << 26),
-		/// <summary>To be added.</summary>
+		/// <summary>The parameter has a valid name string.</summary>
 		HasCFNameString = (1 << 27),
-		/// <summary>To be added.</summary>
+		/// <summary>Changing the parameter may change any number of other parameters in the audio unit.</summary>
 		IsGlobalMeta = (1 << 28),
-		/// <summary>To be added.</summary>
+		/// <summary>Changing the parameter may change other parameters in the same element.</summary>
 		IsElementMeta = (1 << 29),
-		/// <summary>To be added.</summary>
+		/// <summary>The parameter can be read.</summary>
 		IsReadable = (1 << 30),
-		/// <summary>To be added.</summary>
+		/// <summary>The parameter can be written.</summary>
 		IsWritable = unchecked((uint) 1 << 31),
 	}
 

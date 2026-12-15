@@ -116,7 +116,7 @@ namespace Photos {
 		/// <summary>The collection is a regular folder.</summary>
 		RegularFolder = 100,
 
-		/// <summary>The collection is the root folder, which contains all the top-level albums and folders in the photo library.</summary>
+		/// <summary>The root folder that contains the user's top-level albums and folders.</summary>
 		[TV (27, 0), Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 		RootFolder = 101,
 

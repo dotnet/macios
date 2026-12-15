@@ -106,6 +106,7 @@ using (var writer = new StreamWriter (outputPath)) {
 		if (Version.Parse (tfv).Major >= 12) {
 			writer.WriteLine ($"	<PropertyGroup Condition=\" '$(TargetPlatformIdentifier)' == '{platform}' And $([MSBuild]::VersionEquals($(TargetFrameworkVersion), '{tfv}')) \">");
 			writer.WriteLine ($"		<Microsoft{platform}PackageVersion>{packageVersion}</Microsoft{platform}PackageVersion>");
+			writer.WriteLine ($"		<TargetPlatformIdentifier>{platform}</TargetPlatformIdentifier>");
 			writer.WriteLine ($"		<TargetPlatformSupported>true</TargetPlatformSupported>");
 			writer.WriteLine ($"		<TargetPlatformVersion Condition=\" '$(TargetPlatformVersion)' == '' \">{tpv}</TargetPlatformVersion>");
 			writer.WriteLine ($"		<EffectiveTargetPlatformVersion Condition=\" '$(EffectiveTargetPlatformVersion)' == '' \">$(TargetPlatformVersion)</EffectiveTargetPlatformVersion>");
@@ -115,7 +116,11 @@ using (var writer = new StreamWriter (outputPath)) {
 			if (platform != "macOS")
 				writer.WriteLine ($"		<PublishReadyToRun Condition=\" '$(PublishReadyToRun)' == '' And '$(PublishAot)' != 'true' \">true</PublishReadyToRun>");
 			writer.WriteLine ($"	</PropertyGroup>");
-			writer.WriteLine ($"	<Target Name=\"_Check{platform}PackageReference\" BeforeTargets=\"_CheckForInvalidTargetPlatformVersion;_CheckForInvalidConfigurationAndPlatform\" Condition=\" '$(TargetPlatformIdentifier)' == '{platform}' And $([MSBuild]::VersionEquals($(TargetFrameworkVersion), '{tfv}')) And '$(UsingApplePackageSdk)' != 'true' \">");
+			// The platform package lists the supported versions, but it isn't used if the TargetPlatformVersion is invalid, so list them here too to get the correct error.
+			writer.WriteLine ($"	<ItemGroup Condition=\" '$(TargetPlatformIdentifier)' == '{platform}' And $([MSBuild]::VersionEquals($(TargetFrameworkVersion), '{tfv}')) And '$(UsingApplePackageSdk)' != 'true' \">");
+			writer.WriteLine ($"		<SdkSupportedTargetPlatformVersion Include=\"{tpv}\" />");
+			writer.WriteLine ($"	</ItemGroup>");
+			writer.WriteLine ($"	<Target Name=\"_Check{platform}PackageReference\" BeforeTargets=\"_CheckForInvalidConfigurationAndPlatform\" DependsOnTargets=\"_CheckForInvalidTargetPlatformVersion\" Condition=\" '$(TargetPlatformIdentifier)' == '{platform}' And $([MSBuild]::VersionEquals($(TargetFrameworkVersion), '{tfv}')) And '$(UsingApplePackageSdk)' != 'true' \">");
 			writer.WriteLine ($"		<Error Text=\"A PackageReference to Microsoft.{platform} is required for .NET {tfv}. Add a reference to Microsoft.{platform} version $(Microsoft{platform}PackageVersion).\" />");
 			writer.WriteLine ($"	</Target>");
 			writer.WriteLine ();

@@ -10,7 +10,7 @@ namespace MetalPerformanceShaders {
 	public enum MPSKernelOptions : ulong {
 		/// <summary>Validate the kernel and use standard-precision types in calculations. Default.</summary>
 		None = 0,
-		/// <summary>Skip Metal's validation layer.</summary>
+		/// <summary>Skip the argument checks that Metal Performance Shaders functions normally do. This saves a little CPU time, but invalid arguments can then cause undefined behavior.</summary>
 		SkipApiValidation = 1 << 0,
 		/// <summary>Allow the use of reduced-precision types in calculations.</summary>
 		AllowReducedPrecision = 1 << 1,

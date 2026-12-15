@@ -993,14 +993,6 @@ F:Vision.VNErrorCode.UnsupportedComputeStage
 F:Vision.VNErrorCode.UnsupportedRequest
 F:Vision.VNImageCropAndScaleOption.ScaleFillRotate90Ccw
 F:Vision.VNImageCropAndScaleOption.ScaleFitRotate90Ccw
-F:WebKit.WKErrorCode.AttributedStringContentFailedToLoad
-F:WebKit.WKErrorCode.AttributedStringContentLoadTimedOut
-F:WebKit.WKErrorCode.CredentialNotFound
-F:WebKit.WKErrorCode.DuplicateCredential
-F:WebKit.WKErrorCode.JavaScriptAppBoundDomain
-F:WebKit.WKErrorCode.JavaScriptInvalidFrameTarget
-F:WebKit.WKErrorCode.MalformedCredential
-F:WebKit.WKErrorCode.NavigationAppBoundDomain
 M:Accelerate.vImage.BoxConvolveARGB8888(Accelerate.vImageBuffer@,Accelerate.vImageBuffer@,System.IntPtr,System.IntPtr,System.IntPtr,System.UInt32,System.UInt32,Accelerate.Pixel8888,Accelerate.vImageFlags)
 M:Accelerate.vImage.BoxConvolveARGB8888(Accelerate.vImageBuffer@,Accelerate.vImageBuffer@,System.IntPtr,System.IntPtr,System.IntPtr,System.UInt32,System.UInt32,Accelerate.Pixel8888*,Accelerate.vImageFlags)
 M:Accelerate.vImage.BoxConvolvePlanar8(Accelerate.vImageBuffer@,Accelerate.vImageBuffer@,System.IntPtr,System.IntPtr,System.IntPtr,System.UInt32,System.UInt32,System.Byte,Accelerate.vImageFlags)

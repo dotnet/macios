@@ -47326,7 +47326,6 @@ T:AudioToolbox.AudioPacketDependencyInfoTranslation
 T:AudioToolbox.AudioPacketRangeByteCountTranslation
 T:AudioToolbox.AudioPacketRollDistanceTranslation
 T:AudioUnit.AU3DMixerRenderingFlags
-T:AudioUnit.AudioComponentValidationResult
 T:AudioUnit.AudioUnitSubType
 T:AudioUnit.AUImplementorStringFromValueCallback
 T:AudioUnit.AUInternalRenderBlock

@@ -1299,18 +1299,19 @@ namespace AudioUnit {
 		IsWritable = unchecked((uint) 1 << 31),
 	}
 
+	/// <summary>Enumerates the results of validating an audio component.</summary>
 	public enum AudioComponentValidationResult : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The validation result is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The audio component passed validation.</summary>
 		Passed,
-		/// <summary>To be added.</summary>
+		/// <summary>The audio component failed validation.</summary>
 		Failed,
-		/// <summary>To be added.</summary>
+		/// <summary>The validation timed out before it completed.</summary>
 		TimedOut,
-		/// <summary>To be added.</summary>
+		/// <summary>The audio component failed validation when it was opened, because it isn't authorized.</summary>
 		UnauthorizedErrorOpen,
-		/// <summary>To be added.</summary>
+		/// <summary>The audio component failed validation when it was initialized, because it isn't authorized.</summary>
 		UnauthorizedErrorInit,
 	}
 

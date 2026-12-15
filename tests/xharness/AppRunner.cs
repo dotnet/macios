@@ -674,15 +674,9 @@ namespace Xharness {
 						(attempt.Listener.ConnectedTask.IsCompletedSuccessfully && attempt.Listener.ConnectedTask.Result) ||
 						SimulatorAttemptController.HasTestResults (MainLog, out _, attempt.ProgressLogs);
 
-				if (outcome.Kind == SimulatorAttemptOutcomeKind.LaunchTimedOut && recovery is not null && !execution.IsCompleted &&
-					!HasLaunchProgress () && await recovery.IsServiceUnresponsiveAsync (launchProcess) && !HasLaunchProgress ()) {
-					if (!launchProcess.HasExited)
-						await processManager.KillTreeAsync (launchProcess, MainLog, diagnostics: false);
-					await execution;
-					if (!HasLaunchProgress () && await recovery.TryRestartServiceAsync () && attempt.Number < SimulatorAttemptController.MaxAttempts)
-						return SimulatorRetryReason.UnresponsiveSimulatorService;
-				}
 				if (outcome.Kind is SimulatorAttemptOutcomeKind.TimedOut or SimulatorAttemptOutcomeKind.LaunchTimedOut) {
+					var serviceHung = outcome.Kind == SimulatorAttemptOutcomeKind.LaunchTimedOut && recovery is not null &&
+						!execution.IsCompleted && !HasLaunchProgress () && await recovery.IsServiceUnresponsiveAsync (launchProcess);
 					attempt.FailureWhileStopping = outcome.TestFailure;
 					if (outcome.TestFailure is not null)
 						MainLog.WriteLine ($"A test failure was also reported while stopping: {outcome.TestFailure}");
@@ -690,9 +684,14 @@ namespace Xharness {
 						await testReporter.CollectSimulatorResult (new ProcessExecutionResult { TimedOut = true });
 					} finally {
 						// Collect the app's stacks before cancelling mlaunch, which may also terminate the app.
+						if (serviceHung && !launchProcess.HasExited)
+							await processManager.KillTreeAsync (launchProcess, MainLog, diagnostics: false);
 						runCancellation.Cancel ();
 					}
 					await execution;
+					if (serviceHung && recovery is not null && attempt.Number < SimulatorAttemptController.MaxAttempts &&
+						!HasLaunchProgress () && await recovery.TryResetSimulatorAsync ())
+						return SimulatorRetryReason.UnresponsiveSimulatorService;
 				} else {
 					await testReporter.CollectSimulatorResult (outcome.Result ?? throw new InvalidOperationException ("The simulator attempt has no process result."));
 				}

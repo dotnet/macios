@@ -19,6 +19,7 @@ namespace Xharness {
 	sealed class SimulatorServiceRecovery (IMlaunchProcessManager processManager, ILogs logs, ILog log, string udid, bool canRestartService) {
 		const string ServiceLabel = "com.apple.CoreSimulator.CoreSimulatorService";
 		static readonly TimeSpan queryTimeout = TimeSpan.FromSeconds (15);
+		static readonly TimeSpan diagnosticTime = TimeSpan.FromMinutes (1);
 
 		public async Task EnableVerboseLoggingAsync ()
 		{
@@ -28,13 +29,13 @@ namespace Xharness {
 					new SimulatorUDIDArgument (udid),
 					new LaunchSimulatorArgument (),
 				};
-				var timeout = TimeSpan.FromSeconds (30);
-				var execution = processManager.RunAsync (process, args, log, timeout + queryTimeout, verbosity: 2, diagnostics: false);
-				await WaitForCommandAsync (process, execution, timeout, "mlaunch boot");
+				var timeout = TimeSpan.FromMinutes (2);
+				var execution = processManager.RunAsync (process, args, log, timeout + diagnosticTime, verbosity: 2, diagnostics: false);
+				var boot = await WaitForCommandAsync (process, execution, timeout, "mlaunch boot");
+				CheckResult (boot, "mlaunch boot");
 
 				await RunSimctlAsync (log, queryTimeout, "logverbose", udid, "enable");
-				await RunSimctlAsync (log, TimeSpan.FromMinutes (1), "shutdown", udid);
-				await WaitForShutdownAsync ();
+				await ShutdownAsync ();
 			});
 		}
 
@@ -61,6 +62,31 @@ namespace Xharness {
 				log.WriteLine ($"Could not check whether CoreSimulatorService is responding: {ex.Message}");
 				return false;
 			}
+		}
+
+		public async Task<bool> TryResetSimulatorAsync ()
+		{
+			if (!await TryRestartServiceAsync ())
+				return false;
+
+			// The old launcher may have started the app without reporting a PID.
+			// Shut the device down before letting a new attempt use it.
+			try {
+				await ShutdownAsync ();
+				return true;
+			} catch (Exception ex) when (ex is TimeoutException or InvalidOperationException or Win32Exception or JsonException or KeyNotFoundException) {
+				log.WriteLine ($"Could not shut down simulator {udid} after restarting CoreSimulatorService: {ex.Message}");
+				return false;
+			}
+		}
+
+		async Task ShutdownAsync ()
+		{
+			var result = await ExecuteSimctlAsync (log, TimeSpan.FromMinutes (1), "shutdown", udid);
+			// A second shutdown can race with the first. Verify the device state instead.
+			if (result.ExitCode != 149)
+				CheckResult (result, "simctl shutdown");
+			await WaitForShutdownAsync ();
 		}
 
 		public async Task<bool> TryRestartServiceAsync ()
@@ -104,16 +130,9 @@ namespace Xharness {
 			var watch = Stopwatch.StartNew ();
 			log.WriteLine ($"Waiting for simulator {udid} to shut down.");
 			while (watch.Elapsed < TimeSpan.FromMinutes (1)) {
-				using var output = new MemoryLog { Timestamp = false };
-				await ListDeviceAsync (output);
-				using var json = JsonDocument.Parse (output.ToString ());
-				foreach (var runtime in json.RootElement.GetProperty ("devices").EnumerateObject ()) {
-					foreach (var device in runtime.Value.EnumerateArray ()) {
-						if (device.GetProperty ("udid").GetString () == udid && device.GetProperty ("state").GetString () == "Shutdown") {
-							log.WriteLine ($"Simulator {udid} is shut down.");
-							return;
-						}
-					}
+				if (await IsShutdownAsync ()) {
+					log.WriteLine ($"Simulator {udid} is shut down.");
+					return;
 				}
 				await Task.Delay (TimeSpan.FromSeconds (1));
 			}
@@ -121,21 +140,38 @@ namespace Xharness {
 			throw new TimeoutException ($"Simulator {udid} did not reach Shutdown within one minute.");
 		}
 
+		async Task<bool> IsShutdownAsync ()
+		{
+			using var output = new MemoryLog { Timestamp = false };
+			await ListDeviceAsync (output);
+			using var json = JsonDocument.Parse (output.ToString ());
+			foreach (var runtime in json.RootElement.GetProperty ("devices").EnumerateObject ()) {
+				foreach (var device in runtime.Value.EnumerateArray ()) {
+					if (device.GetProperty ("udid").GetString () == udid)
+						return device.GetProperty ("state").GetString () == "Shutdown";
+				}
+			}
+			throw new InvalidOperationException ($"Simulator {udid} was not found in simctl's device list.");
+		}
+
 		Task ListDeviceAsync (ILog output)
 			=> RunSimctlAsync (output, queryTimeout, "list", "--json", "devices", udid);
 
 		async Task RunSimctlAsync (ILog output, TimeSpan timeout, params string [] arguments)
+			=> CheckResult (await ExecuteSimctlAsync (output, timeout, arguments), $"simctl {arguments [0]}");
+
+		async Task<ProcessExecutionResult> ExecuteSimctlAsync (ILog output, TimeSpan timeout, params string [] arguments)
 		{
 			using var process = new Process ();
 			process.StartInfo.FileName = Path.Combine (processManager.XcodeRoot, "Contents", "Developer", "usr", "bin", "simctl");
 			foreach (var argument in arguments)
 				process.StartInfo.ArgumentList.Add (argument);
 			// Keep command and exit messages out of the JSON output.
-			var execution = processManager.RunAsync (process, log, output, log, timeout + queryTimeout, diagnostics: false);
-			await WaitForCommandAsync (process, execution, timeout, $"simctl {arguments [0]}");
+			var execution = processManager.RunAsync (process, log, output, log, timeout + diagnosticTime, diagnostics: false);
+			return await WaitForCommandAsync (process, execution, timeout, $"simctl {arguments [0]}");
 		}
 
-		async Task WaitForCommandAsync (Process process, Task<ProcessExecutionResult> execution, TimeSpan timeout, string command)
+		async Task<ProcessExecutionResult> WaitForCommandAsync (Process process, Task<ProcessExecutionResult> execution, TimeSpan timeout, string command)
 		{
 			ProcessExecutionResult result;
 			try {
@@ -153,6 +189,11 @@ namespace Xharness {
 			}
 			if (result.TimedOut)
 				throw new TimeoutException ($"{command} timed out for simulator {udid}.");
+			return result;
+		}
+
+		void CheckResult (ProcessExecutionResult result, string command)
+		{
 			if (!result.Succeeded)
 				throw new InvalidOperationException ($"{command} failed for simulator {udid} (exit code {result.ExitCode}).");
 		}

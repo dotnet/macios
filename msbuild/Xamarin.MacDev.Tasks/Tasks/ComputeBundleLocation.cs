@@ -15,6 +15,7 @@ using Xamarin.Utils;
 using Xamarin.Localization.MSBuild;
 
 namespace Xamarin.MacDev.Tasks {
+	[MSBuildMultiThreadableTask]
 	public class ComputeBundleLocation : XamarinTask {
 		// not required because this can be the root directory (so an empty string)
 		public string AssemblyDirectory { get; set; } = string.Empty;
@@ -70,7 +71,7 @@ namespace Xamarin.MacDev.Tasks {
 				// Remove any items with PublishFolderType set
 				Where (v => string.IsNullOrEmpty (v.GetMetadata ("PublishFolderType"))).
 				// Get the full path
-				Select (v => Path.GetFullPath (v.ItemSpec));
+				Select (v => v.GetMetadata ("FullPath"));
 
 			resourceFilesSet.UnionWith (resources);
 		}
@@ -224,7 +225,7 @@ namespace Xamarin.MacDev.Tasks {
 				var references = document.DocumentElement?.SelectNodes ("NativeReference");
 				var matches = references?.Cast<XmlNode> ().Where (v => v.Attributes? ["Name"]?.Value == name).ToArray ();
 				if (document.DocumentElement?.Name != "BindingAssembly" || matches is null || matches.Length != 1) {
-					Log.LogError (MSBStrings.E7239 /* The native library manifest '{0}' must contain a BindingAssembly element with a NativeReference named '{1}'. */, manifest, name);
+					Log.LogError (MSBStrings.E7299 /* The native library manifest '{0}' must contain a BindingAssembly element with a NativeReference named '{1}'. */, manifest, name);
 					return;
 				}
 				ResolveNativeReferences.ApplyManifestMetadata (Log, item, matches [0], manifest);
@@ -274,12 +275,12 @@ namespace Xamarin.MacDev.Tasks {
 			if (string.IsNullOrEmpty (path))
 				return false;
 
-			if (path.EndsWith (".resources", StringComparison.OrdinalIgnoreCase) && File.Exists (Path.ChangeExtension (path, "dll"))) {
+			if (path.EndsWith (".resources", StringComparison.OrdinalIgnoreCase) && File.Exists (GetFullPath (Path.ChangeExtension (path, "dll")))) {
 				type = PublishFolderType.AppleBindingResourcePackage;
 				return true;
 			}
 
-			if (path.EndsWith (".resources.zip", StringComparison.OrdinalIgnoreCase) && File.Exists (Path.ChangeExtension (Path.GetFileNameWithoutExtension (path), "dll"))) {
+			if (path.EndsWith (".resources.zip", StringComparison.OrdinalIgnoreCase) && File.Exists (GetFullPath (Path.ChangeExtension (Path.GetFileNameWithoutExtension (path), "dll")))) {
 				type = PublishFolderType.CompressedAppleBindingResourcePackage;
 				return true;
 			}
@@ -341,7 +342,7 @@ namespace Xamarin.MacDev.Tasks {
 				filename = Path.Combine (Path.GetDirectoryName (filename)!, Path.GetFileName (targetPath));
 
 			// Check if the item came from @(BundleResource), @(Content) or @(EmbeddedResource)
-			if (resourceFilesSet.Contains (Path.GetFullPath (item.ItemSpec)))
+			if (resourceFilesSet.Contains (item.GetMetadata ("FullPath")))
 				return PublishFolderType.Resource;
 
 			// Assemblies and their related files

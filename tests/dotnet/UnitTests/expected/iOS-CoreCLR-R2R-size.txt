@@ -1,4 +1,4 @@
-AppBundleSize: 11,224,022 bytes (10,961.0 KB = 10.7 MB)
+AppBundleSize: 11,223,438 bytes (10,960.4 KB = 10.7 MB)
 # The following list of files and their sizes is just informational / for review, and isn't used in the test:
 _Microsoft.iOS.TypeMap.dll:
     16,384 bytes (16.0 KB = 0.0 MB)
@@ -7,37 +7,37 @@ _Microsoft.iOS.TypeMaps.dll:
 _SizeTestApp.TypeMap.dll:
     2,560 bytes (2.5 KB = 0.0 MB)
 Frameworks/libcoreclr.framework/Info.plist:
-    838 bytes (0.8 KB = 0.0 MB)
+    829 bytes (0.8 KB = 0.0 MB)
 Frameworks/libcoreclr.framework/libcoreclr:
     4,089,616 bytes (3,993.8 KB = 3.9 MB)
 Frameworks/libSystem.Globalization.Native.framework/Info.plist:
-    880 bytes (0.9 KB = 0.0 MB)
+    871 bytes (0.9 KB = 0.0 MB)
 Frameworks/libSystem.Globalization.Native.framework/libSystem.Globalization.Native:
     124,512 bytes (121.6 KB = 0.1 MB)
 Frameworks/libSystem.IO.Compression.Native.framework/Info.plist:
-    882 bytes (0.9 KB = 0.0 MB)
+    873 bytes (0.9 KB = 0.0 MB)
 Frameworks/libSystem.IO.Compression.Native.framework/libSystem.IO.Compression.Native:
     1,437,952 bytes (1,404.2 KB = 1.4 MB)
 Frameworks/libSystem.Native.framework/Info.plist:
-    852 bytes (0.8 KB = 0.0 MB)
+    843 bytes (0.8 KB = 0.0 MB)
 Frameworks/libSystem.Native.framework/libSystem.Native:
     178,800 bytes (174.6 KB = 0.2 MB)
 Frameworks/libSystem.Net.Security.Native.framework/Info.plist:
-    878 bytes (0.9 KB = 0.0 MB)
+    869 bytes (0.8 KB = 0.0 MB)
 Frameworks/libSystem.Net.Security.Native.framework/libSystem.Net.Security.Native:
     103,232 bytes (100.8 KB = 0.1 MB)
 Frameworks/libSystem.Security.Cryptography.Native.Apple.framework/Info.plist:
-    908 bytes (0.9 KB = 0.0 MB)
+    899 bytes (0.9 KB = 0.0 MB)
 Frameworks/libSystem.Security.Cryptography.Native.Apple.framework/libSystem.Security.Cryptography.Native.Apple:
     218,080 bytes (213.0 KB = 0.2 MB)
 Frameworks/SizeTestApp.r2r.framework/Info.plist:
-    850 bytes (0.8 KB = 0.0 MB)
+    841 bytes (0.8 KB = 0.0 MB)
 Frameworks/SizeTestApp.r2r.framework/SizeTestApp.r2r:
     3,379,728 bytes (3,300.5 KB = 3.2 MB)
 Info.plist:
-    1,166 bytes (1.1 KB = 0.0 MB)
+    1,157 bytes (1.1 KB = 0.0 MB)
 Microsoft.iOS.dll:
-    64,512 bytes (63.0 KB = 0.1 MB)
+    64,000 bytes (62.5 KB = 0.1 MB)
 PkgInfo:
     8 bytes (0.0 KB = 0.0 MB)
 SizeTestApp:

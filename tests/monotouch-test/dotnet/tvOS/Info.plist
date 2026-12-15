@@ -49,8 +49,6 @@
       <string>UIInterfaceOrientationLandscapeLeft</string>
       <string>UIInterfaceOrientationLandscapeRight</string>
     </array>
-    <key>XSAppIconAssets</key>
-    <string>Assets.xcassets/AppIcons.appiconset</string>
     <key>BGTaskSchedulerPermittedIdentifiers</key>
     <array>
       <string>com.xamarin.monotouch-test.TesgBackgroundTask</string>

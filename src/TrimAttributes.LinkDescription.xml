@@ -11,7 +11,6 @@
 
     The list of attributes to remove comes from the following files:
 
-    * https://github.com/dotnet/runtime/blob/d22c74dc974a757b48380a01dd0450efba31db64/src/mono/System.Private.CoreLib/src/ILLink/ILLink.LinkAttributes.xml#L4-L16
     * https://github.com/dotnet/runtime/blob/d22c74dc974a757b48380a01dd0450efba31db64/src/libraries/System.Private.CoreLib/src/ILLink/ILLink.LinkAttributes.Shared.xml#L93-L350
   -->
 

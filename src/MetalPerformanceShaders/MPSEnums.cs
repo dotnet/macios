@@ -369,12 +369,13 @@ namespace MetalPerformanceShaders {
 		Texture = 2,
 	}
 
+	/// <summary>Enumerates the kinds of intersections a ray intersector searches for.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSIntersectionType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Find the intersection closest to the ray's origin. This can be slower than <see cref="F:MetalPerformanceShaders.MPSIntersectionType.Any" />, but works well for primary visibility rays.</summary>
 		Nearest = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Find any intersection along the ray. This can be faster than <see cref="F:MetalPerformanceShaders.MPSIntersectionType.Nearest" />, and works well for shadow and occlusion rays.</summary>
 		Any = 1,
 	}
 

@@ -212,7 +212,7 @@ namespace HealthKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKMetricPrefix : long {
-		/// <summary>No prefix</summary>
+		/// <summary>No prefix.</summary>
 		None = 0,
 		/// <summary>The "pico-" prefix.</summary>
 		Pico,
@@ -238,6 +238,7 @@ namespace HealthKit {
 		Giga,
 		/// <summary>The "tera-" prefix.</summary>
 		Tera,
+		/// <summary>The "femto-" prefix.</summary>
 		[MacCatalyst (13, 1)]
 		Femto,
 	}

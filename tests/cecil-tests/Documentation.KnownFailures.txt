@@ -596,7 +596,6 @@ F:HealthKit.HKFhirResourceType.Coverage
 F:HealthKit.HKFhirResourceType.DiagnosticReport
 F:HealthKit.HKFhirResourceType.DocumentReference
 F:HealthKit.HKFhirResourceType.MedicationRequest
-F:HealthKit.HKMetricPrefix.Femto
 F:HealthKit.HKQuantityTypeIdentifier.AppleMoveTime
 F:HealthKit.HKQuantityTypeIdentifier.AppleSleepingBreathingDisturbances
 F:HealthKit.HKQuantityTypeIdentifier.AppleSleepingWristTemperature

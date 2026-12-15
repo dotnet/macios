@@ -195,7 +195,7 @@ namespace MetalPerformanceShaders {
 		//Count, // must always be last, and because of this it will cause breaking changes.
 	}
 
-	/// <summary>Enumerates the result forms of a matrix decomposition.</summary>
+	/// <summary>Enumerates the statuses a matrix decomposition can return.</summary>
 	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	public enum MPSMatrixDecompositionStatus {
 		/// <summary>The decomposition succeeded.</summary>

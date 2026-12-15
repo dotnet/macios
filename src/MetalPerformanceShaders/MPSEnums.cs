@@ -624,15 +624,16 @@ namespace MetalPerformanceShaders {
 		L2 = 2,
 	}
 
+	/// <summary>Enumerates when and where trainable graph nodes update their parameters, such as convolution weights.</summary>
 	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	public enum MPSNNTrainingStyle : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Don't train the node, for example for transfer learning.</summary>
 		None = 0x0,
-		/// <summary>To be added.</summary>
+		/// <summary>The weight update pass is called in a command buffer completion handler, with a <see langword="null" /> command buffer.</summary>
 		Cpu = 0x1,
-		/// <summary>To be added.</summary>
+		/// <summary>The weight update pass is called right after the gradient pass is encoded, with a non-<see langword="null" /> command buffer.</summary>
 		Gpu = 0x2,
 	}
 

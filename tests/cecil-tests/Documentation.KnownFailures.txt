@@ -50013,7 +50013,6 @@ T:MetalPerformanceShaders.MPSNNReshapeNode
 T:MetalPerformanceShaders.MPSNNResizeBilinear
 T:MetalPerformanceShaders.MPSNNSlice
 T:MetalPerformanceShaders.MPSNNSubtractionGradientNode
-T:MetalPerformanceShaders.MPSNNTrainingStyle
 T:MetalPerformanceShaders.MPSNNUnaryReductionNode
 T:MetalPerformanceShaders.MPSPredicate
 T:MetalPerformanceShaders.MPSRayIntersector

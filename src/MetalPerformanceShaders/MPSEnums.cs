@@ -501,13 +501,14 @@ namespace MetalPerformanceShaders {
 		Built = 1,
 	}
 
+	/// <summary>Enumerates the quantization schemes for convolution weights. The same scheme is used to convert the weights back to 16-bit floating point values.</summary>
 	[MacCatalyst (13, 1)]
 	public enum MPSCnnWeightsQuantizationType : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>No quantization: the weights are 16-bit or 32-bit floating point values.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Linear quantization: the range of the weights is divided into 2^b bins, where b is the bit depth of the quantized weights.</summary>
 		Linear = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A lookup table with 2^b entries maps each b-bit quantized weight to a floating point value.</summary>
 		LookupTable = 2,
 	}
 

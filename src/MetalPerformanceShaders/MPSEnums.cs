@@ -301,11 +301,11 @@ namespace MetalPerformanceShaders {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSCnnBinaryConvolutionType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>A normal convolution, except that the weights are binary values.</summary>
 		BinaryWeights = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Binarize the input image, and use the XNOR operation to perform the convolution.</summary>
 		Xnor,
-		/// <summary>To be added.</summary>
+		/// <summary>Binarize the input image, and use the AND operation to perform the convolution.</summary>
 		And,
 	}
 

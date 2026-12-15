@@ -41,7 +41,7 @@ namespace Microsoft.Macios.Analyzers.Tests {
 			}
 			namespace AppKit {
 				[Foundation.Register ("NSCell", true)]
-				public class NSCell : Foundation.NSObject {
+				public class NSCell : Foundation.NSObject, Foundation.INSCopying {
 					public NSCell () {}
 					protected NSCell (ObjCRuntime.NativeHandle handle) {}
 				}
@@ -141,6 +141,36 @@ namespace Microsoft.Macios.Analyzers.Tests {
 		{
 			Assert.That (await Analyze ("using AppKit; using Foundation; using ObjCRuntime;\n" +
 				"class Cell : NSCell, INSCopying { protected Cell (NativeHandle handle) : base (handle) {} " + implementation + " }"), Is.Empty);
+		}
+
+		[TestCase ("public new virtual NSObject Copy (NSZone zone) => base.Copy (zone);", false)]
+		[TestCase ("public new virtual NSObject Copy (object zone) => this;", true)]
+		[TestCase ("public new virtual object Copy (NSZone zone) => this;", true)]
+		public async Task InheritedProtocolCopy (string implementation, bool expectWarning)
+		{
+			var diagnostics = await Analyze ("using AppKit; using Foundation; using ObjCRuntime;\n" +
+				"class Cell : NSCell { protected Cell (NativeHandle handle) : base (handle) {} " + implementation + " }");
+			string [] expected = expectWarning ? ["APL1002"] : [];
+			Assert.That (diagnostics.Select (v => v.Id), Is.EquivalentTo (expected));
+		}
+
+		[Test]
+		public async Task ExportOnlyOnOverride ()
+		{
+			var diagnostics = await Analyze ("""
+				using AppKit;
+				using Foundation;
+				using ObjCRuntime;
+				abstract class BaseCell : NSCell {
+					public virtual NSObject CopyCell (NSZone zone) => this;
+				}
+				class Cell : BaseCell {
+					protected Cell (NativeHandle handle) {}
+					[Export ("copyWithZone:")]
+					public override NSObject CopyCell (NSZone zone) => this;
+				}
+				""");
+			Assert.That (diagnostics.Select (v => v.Id), Is.EqualTo (new [] { "APL1002" }));
 		}
 
 		[Test]

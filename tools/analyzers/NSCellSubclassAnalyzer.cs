@@ -113,21 +113,38 @@ namespace Microsoft.Macios.Analyzers {
 			if (method.IsStatic || method.IsAbstract)
 				return false;
 
-			for (var current = method; current is not null; current = current.OverriddenMethod) {
-				if (HasCopyExport (current, export))
-					return true;
-			}
+			var root = method;
+			while (root.OverriddenMethod is not null)
+				root = root.OverriddenMethod;
+			if (HasCopyExport (root, export))
+				return true;
 
 			foreach (var protocol in method.ContainingType.AllInterfaces) {
 				if (!protocol.GetAttributes ().Any (attribute => SymbolEqualityComparer.Default.Equals (attribute.AttributeClass, protocolAttribute)))
 					continue;
 				foreach (var member in protocol.GetMembers ().OfType<IMethodSymbol> ()) {
 					if (HasCopyExport (member, export) &&
-						SymbolEqualityComparer.Default.Equals (method.ContainingType.FindImplementationForInterfaceMember (member), method))
+						(SymbolEqualityComparer.Default.Equals (method.ContainingType.FindImplementationForInterfaceMember (member), method) ||
+						 MatchesProtocolMethod (method, member)))
 						return true;
 				}
 			}
 			return false;
+		}
+
+		static bool MatchesProtocolMethod (IMethodSymbol method, IMethodSymbol member)
+		{
+			if ((!method.IsVirtual && !method.IsOverride) || method.Name != member.Name ||
+				method.Arity != member.Arity || method.Parameters.Length != member.Parameters.Length ||
+				!SymbolEqualityComparer.Default.Equals (method.ReturnType, member.ReturnType))
+				return false;
+
+			for (var i = 0; i < method.Parameters.Length; i++) {
+				if (method.Parameters [i].RefKind != member.Parameters [i].RefKind ||
+					!SymbolEqualityComparer.Default.Equals (method.Parameters [i].Type, member.Parameters [i].Type))
+					return false;
+			}
+			return true;
 		}
 
 		static bool HasCopyExport (IMethodSymbol method, INamedTypeSymbol export)

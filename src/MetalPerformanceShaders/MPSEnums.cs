@@ -227,9 +227,9 @@ namespace MetalPerformanceShaders {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSRnnSequenceDirection : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The input sequence is processed from the first element to the last.</summary>
 		Forward = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The input sequence is processed from the last element to the first.</summary>
 		Backward,
 	}
 

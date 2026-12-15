@@ -51762,7 +51762,6 @@ T:WebKit.DomNamedNodeMap
 T:WebKit.DomNode
 T:WebKit.DomNodeIterator
 T:WebKit.DomNodeList
-T:WebKit.DomNodeType
 T:WebKit.DomObject
 T:WebKit.DomOverflowEvent
 T:WebKit.DomProcessingInstruction

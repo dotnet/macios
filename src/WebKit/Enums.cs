@@ -65,32 +65,33 @@ namespace WebKit {
 		ImplementationSpecific = 0x20,
 	}
 
+	/// <summary>Enumerates the types of nodes in the legacy WebKit DOM API.</summary>
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Deprecated (PlatformName.MacOSX, 10, 14, message: "No longer supported.")]
 	public enum DomNodeType : ushort {
-		/// <summary>To be added.</summary>
+		/// <summary>An element node.</summary>
 		Element = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>An attribute node.</summary>
 		Attribute = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>A text node.</summary>
 		Text = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>A CDATA section node.</summary>
 		CData = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>An entity reference node.</summary>
 		EntityReference = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>An entity node.</summary>
 		Entity = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>A processing instruction node.</summary>
 		ProcessingInstruction = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>A comment node.</summary>
 		Comment = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>A document node.</summary>
 		Document = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>A document type (DOCTYPE) node.</summary>
 		DocumentType = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>A document fragment node.</summary>
 		DocumentFragment = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>A notation node.</summary>
 		Notation = 12,
 	}
 

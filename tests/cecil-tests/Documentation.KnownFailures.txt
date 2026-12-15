@@ -108,11 +108,6 @@ F:AudioUnit.AudioComponentType.SpeechSynthesize
 F:AudioUnit.AudioComponentValidationParameter.LoadOutOfProcess
 F:AudioUnit.AudioUnitParameterType.DynamicsProcessorOverallGain
 F:AudioUnit.AudioUnitParameterUnit.MIDI2Controller
-F:AudioUnit.AudioUnitStatus.ComponentManagerNotSupported
-F:AudioUnit.AudioUnitStatus.InvalidFilePath
-F:AudioUnit.AudioUnitStatus.MissingKey
-F:AudioUnit.AudioUnitStatus.MultipleVoiceProcessors
-F:AudioUnit.AudioUnitStatus.RenderTimeout
 F:AudioUnit.AURenderEventType.MidiEventList
 F:AuthenticationServices.ASExtensionErrorCode.MatchedExcludedCredential
 F:AuthenticationServices.ASWebAuthenticationSessionErrorCode.PresentationContextInvalid

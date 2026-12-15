@@ -41,58 +41,63 @@ using CoreFoundation;
 namespace AudioUnit {
 	/// <summary>An enumeration whose values specify the status of an <see cref="AudioUnit" />.</summary>
 	public enum AudioUnitStatus { // Implictly cast to OSType
-		/// <summary>To be added.</summary>
+		/// <summary>The operation completed successfully.</summary>
 		NoError = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation completed successfully. This is the same as <see cref="NoError" />.</summary>
 		OK = NoError,
-		/// <summary>To be added.</summary>
+		/// <summary>The file wasn't found.</summary>
 		FileNotFound = -43,
-		/// <summary>To be added.</summary>
+		/// <summary>One or more parameters are invalid.</summary>
 		ParameterError = -50,
-		/// <summary>To be added.</summary>
+		/// <summary>The property isn't supported.</summary>
 		InvalidProperty = -10879,
-		/// <summary>To be added.</summary>
+		/// <summary>The parameter isn't supported.</summary>
 		InvalidParameter = -10878,
-		/// <summary>To be added.</summary>
+		/// <summary>The specified element isn't valid.</summary>
 		InvalidElement = -10877,
-		/// <summary>To be added.</summary>
+		/// <summary>There's no connection. This usually means that the audio unit was asked to render, but it has no input to get data from.</summary>
 		NoConnection = -10876,
-		/// <summary>To be added.</summary>
+		/// <summary>The audio unit couldn't be initialized.</summary>
 		FailedInitialization = -10875,
-		/// <summary>To be added.</summary>
+		/// <summary>The audio unit was asked to render more frames than its maximum number of frames per slice.</summary>
 		TooManyFramesToProcess = -10874,
-		/// <summary>To be added.</summary>
+		/// <summary>A file the audio unit uses as a data source is invalid.</summary>
 		InvalidFile = -10871,
-		/// <summary>To be added.</summary>
+		/// <summary>An input or output format isn't supported.</summary>
 		FormatNotSupported = -10868,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation requires the audio unit to be initialized, but it isn't.</summary>
 		Uninitialized = -10867,
-		/// <summary>To be added.</summary>
+		/// <summary>The specified scope is invalid.</summary>
 		InvalidScope = -10866,
-		/// <summary>To be added.</summary>
+		/// <summary>The property can't be written.</summary>
 		PropertyNotWritable = -10865,
-		/// <summary>To be added.</summary>
+		/// <summary>The audio unit can't perform the requested action right now, but it might be able to later. This is usually returned while the audio unit is reconfiguring its internal state.</summary>
 		CannotDoInCurrentContext = -10863,
-		/// <summary>To be added.</summary>
+		/// <summary>The property is valid, but the provided value isn't.</summary>
 		InvalidPropertyValue = -10851,
-		/// <summary>To be added.</summary>
+		/// <summary>The property is valid, but it doesn't have a valid value at this time.</summary>
 		PropertyNotInUse = -10850,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation can't be performed because the audio unit is initialized.</summary>
 		Initialized = -10849,
-		/// <summary>To be added.</summary>
+		/// <summary>The offline render operation is invalid, for example because the audio unit needs to be preflighted but it hasn't been.</summary>
 		InvalidOfflineRender = -10848,
-		/// <summary>To be added.</summary>
+		/// <summary>The audio unit isn't authorized and can't be used in its current state.</summary>
 		Unauthorized = -10847,
-		/// <summary>To be added.</summary>
+		/// <summary>The audio unit produced more MIDI output during rendering than fits in the allocated buffer.</summary>
 		MidiOutputBufferFull = -66753,
+		/// <summary>The audio unit didn't complete the render request in time.</summary>
 		RenderTimeout = -66745,
-		/// <summary>To be added.</summary>
+		/// <summary>The parameter value isn't supported, for example because it's NaN or infinite.</summary>
 		InvalidParameterValue = -66743,
-		/// <summary>To be added.</summary>
+		/// <summary>The specified identifier didn't match any audio unit extension.</summary>
 		ExtensionNotFound = -66744,
+		/// <summary>The file path isn't supported, because it's too long or contains invalid characters.</summary>
 		InvalidFilePath = -66742,
+		/// <summary>A required key is missing from a dictionary.</summary>
 		MissingKey = -66741,
+		/// <summary>The operation can't be performed on an audio unit instance that was created with the deprecated Component Manager.</summary>
 		ComponentManagerNotSupported = -66740,
+		/// <summary>A voice processing audio unit couldn't be initialized, because another one is already initialized.</summary>
 		MultipleVoiceProcessors = -66635,
 	}
 

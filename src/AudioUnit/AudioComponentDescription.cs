@@ -241,19 +241,18 @@ namespace AudioUnit {
 		NBandEq = 0x6e626571, // 'nbeq'
 	}
 
-	/// <summary>An enumeration whose values specify whether the type of an audio mixer.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the subtypes of mixer audio units.</summary>
 	public enum AudioTypeMixer { // OSType in AudioComponentDescription
-		/// <summary>To be added.</summary>
+		/// <summary>A mixer with any number of input buses, each with any number of channels, and one output bus with any number of channels.</summary>
 		MultiChannel = 0x6d636d78, // 'mcmx'
-		/// <summary>To be added.</summary>
+		/// <summary>A mixer with any number of input and output buses, each with any number of channels. The mix is controlled as a matrix of input, cross-point, output and global volumes.</summary>
 		Matrix = 0x6d786d78, // 'mxmx'
-		/// <summary>To be added.</summary>
+		/// <summary>A mixer that pans mono inputs in 3D space, and passes stereo inputs directly through to the output. It has a single output bus with 2, 4, 5, 6, 7 or 8 channels, and a built-in reverb.</summary>
 		Spacial = 0x3364656d, // Same as Embedded3D
 #if MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>A mixer with mono or stereo inputs and a single stereo output.</summary>
 		Stereo = 0x736d7872, // 'smxr'
-		/// <summary>To be added.</summary>
+		/// <summary>A mixer that pans mono inputs in 3D space. Use <see cref="Spacial" /> instead.</summary>
 		[UnsupportedOSPlatform ("ios")]
 		[UnsupportedOSPlatform ("maccatalyst")]
 		[UnsupportedOSPlatform ("tvos")]
@@ -261,7 +260,7 @@ namespace AudioUnit {
 		[ObsoletedOSPlatform ("macos10.10", "Use 'Spacial' instead.")]
 		ThreeD = 0x33646d78, // '3dmx'
 #else
-		/// <summary>Developers should not use this deprecated field. Developers should use 'Spacial' instead.</summary>
+		/// <summary>A mixer that pans mono inputs in 3D space to a stereo output. Use <see cref="Spacial" /> instead.</summary>
 		[SupportedOSPlatform ("ios")]
 		[UnsupportedOSPlatform ("maccatalyst")]
 		[UnsupportedOSPlatform ("tvos")]

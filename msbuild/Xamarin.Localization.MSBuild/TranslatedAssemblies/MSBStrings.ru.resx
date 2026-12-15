@@ -313,7 +313,7 @@
         <value>{0} завершил работу с кодом {1}</value>
     </data>
   <data name="E0118" xml:space="preserve">
-        <value>Работа "{0}" завершена с кодом {1}:
+        <value>Работа {0} завершена с кодом {1}:
 {2}</value>
     </data>
   <data name="M0119" xml:space="preserve">
@@ -462,7 +462,7 @@
         <value>Получение значений {0} не поддерживается.</value>
     </data>
   <data name="E0158" xml:space="preserve">
-        <value>Файл '{0}' не существует.</value>
+        <value>Файл "{0}" не существует.</value>
     </data>
   <data name="E0159" xml:space="preserve">
         <value>Файл "{0}" конфликтует с "{1}".</value>
@@ -981,7 +981,7 @@
         <value>ZIP-файл "{0}" не существует.</value>
     </data>
   <data name="W7108" xml:space="preserve">
-        <value>Файл '{0}' не существует.</value>
+        <value>Файл "{0}" не существует.</value>
     </data>
   <data name="W7109" xml:space="preserve">
         <value>Невозможно обработать элемент "{0}" как внутреннюю ссылку: неизвестный тип.</value>
@@ -1038,14 +1038,14 @@
         </comment>
     </data>
   <data name="W7121" xml:space="preserve">
-        <value>Unable to parse the value '{0}' for the property '{1}'. Falling back to the default value (number of processors / 2).</value>
+        <value>Не удалось проанализировать значение '{0}' для свойства '{1}'. Возврат к значению по умолчанию (количество процессоров / 2).</value>
         <comment>
             {0}: a developer-supplied property value.
             {1}: name of the property (do not translate)
         </comment>
     </data>
   <data name="W7122" xml:space="preserve">
-        <value>The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2).</value>
+        <value>Значение '{0}' для свойства '{1}' должно быть -1 или положительным целым числом. Возврат к значению по умолчанию (количество процессоров / 2).</value>
         <comment>
             {0}: a developer-supplied property value.
             {1}: name of the property (do not translate)
@@ -1481,12 +1481,12 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
         <value>Сбой генератора привязок по неизвестным причинам. Сообщите о проблеме на странице https://github.com/dotnet/macios/issues/new/choose.</value>
     </data>
   <data name="E7203" xml:space="preserve">
-        <value>The Objective-C class '{0}' could not be linked. A call to Class.GetHandle was replaced with a direct reference to this class because InlineClassGetHandle is enabled. If the class should be looked up at runtime instead, see https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle for configuration options.</value>
+        <value>Не удалось связать '{0}' класса Objective-C. Вызов Class.GetHandle заменен прямой ссылкой на этот класс, так как включен InlineClassGetHandle. Если класс следует искать во время выполнения, параметры конфигурации см. в https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle.</value>
         <comment>Shown when an undefined Objective-C class is referenced from inlined-class-gethandle.o.
 {0} - The Objective-C class name. Do not translate Class.GetHandle, InlineClassGetHandle, or the URL.</comment>
     </data>
   <data name="E7204" xml:space="preserve">
-        <value>The native framework reference '{0}' must be a path to a .framework directory or its library. To link a system framework, use LinkerArgument items instead: '-framework' followed by the framework name.</value>
+        <value>Ссылка на собственную платформу "{0}" должна указывать на каталог .framework или его библиотеку. Чтобы подключить системную платформу, используйте элементы LinkerArgument: "-framework", а затем укажите имя платформы.</value>
         <comment>Shown when a NativeReference with Kind=Framework does not point to a framework.
 {0} - The invalid native reference.
 Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
@@ -1496,41 +1496,47 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>
     </data>
   <data name="E7229" xml:space="preserve">
-        <value>The CodesignItem path '{0}' and FilePattern '{1}' must be relative paths without '..' segments.</value>
+        <value>Пути CodesignItem "{0}" и FilePattern "{1}" должны быть относительными и не содержать сегментов "..".</value>
         <comment>{0} - The CodesignItem Include path.
 {1} - Its FilePattern metadata.</comment>
     </data>
   <data name="E7230" xml:space="preserve">
-        <value>The CodesignItem file '{0}' does not exist. To search a directory, specify FilePattern metadata.</value>
+        <value>Файл CodesignItem '{0}' не существует. Для поиска в каталоге укажите метаданные FilePattern.</value>
         <comment>{0} - The file to sign.</comment>
     </data>
   <data name="E7231" xml:space="preserve">
-        <value>The CodesignItem search directory '{0}' does not exist.</value>
+        <value>Каталог поиска CodesignItem '{0}' не существует.</value>
         <comment>{0} - The directory to search for files to sign.</comment>
     </data>
   <data name="E7232" xml:space="preserve">
-        <value>The CodesignItem file '{0}' is not a Mach-O executable, dynamic library, or loadable bundle.</value>
+        <value>Файл CodesignItem "{0}" не является ни исполняемым файлом Mach-O, ни динамической библиотекой, ни загружаемым пакетом.</value>
         <comment>{0} - The unsupported file to sign.</comment>
     </data>
   <data name="E7233" xml:space="preserve">
-        <value>The CodesignItem path '{0}' is outside its app bundle '{1}' and cannot be signed.</value>
+        <value>Путь CodesignItem "{0}" находится за пределами пакета приложения "{1}", поэтому его нельзя подписать.</value>
         <comment>{0} - The path that would escape the owning app bundle.
 {1} - The owning app bundle.</comment>
     </data>
   <data name="E7234" xml:space="preserve">
-        <value>The CodesignItem FilePattern '{0}' is not a valid MSBuild wildcard pattern.</value>
+        <value>FilePattern CodesignItem '{0}' не является допустимым шаблоном MSBuild.</value>
         <comment>{0} - The invalid wildcard pattern.</comment>
     </data>
   <data name="E7235" xml:space="preserve">
-        <value>Could not read the CodesignItem file '{0}': {1}</value>
+        <value>Не удалось прочитать файл CodesignItem "{0}": {1}</value>
         <comment>{0} - The file being inspected for signing.
 {1} - The error message.</comment>
     </data>
   <data name="E7238" xml:space="preserve">
-        <value>Could not copy the file '{0}' to '{1}': {2}</value>
+        <value>Не удалось скопировать файл "{0}" в "{1}": {2}</value>
         <comment>Shown when copying an asset catalog file fails.
 {0} - The source file path.
 {1} - The destination file path.
 {2} - The error message.</comment>
+    </data>
+  <data name="W7239" xml:space="preserve">
+        <value>The '{0}' value '{1}' in Info.plist refers to a directory that does not exist.</value>
+        <comment>Shown when an app icon or launch image directory specified in Info.plist does not exist.
+{0} - The Info.plist key (XSAppIconAssets or XSLaunchImageAssets): don't translate.
+{1} - The path to the missing directory.</comment>
     </data>
 </root>

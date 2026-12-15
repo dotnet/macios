@@ -434,7 +434,7 @@ testConfigurations:
 The 1ES pipeline template includes:
 - **CredScan** - Credential scanning
 - **PoliCheck** - Policy compliance checking
-- **CodeQL** - Static code analysis of PowerShell, Python and JavaScript in the SDL Sources job, only on `main` (the nightly pipeline analyzes C# and C/C++, see "Nightly CodeQL" above)
+- **CodeQL** - Static code analysis: in the CI pipeline, the SDL Sources job analyzes PowerShell, Python and JavaScript, only on `main` (the nightly pipeline analyzes C# and C/C++, see "Nightly CodeQL" above)
 - **APIScan** - API security scanning
 - **TSA** - Security analysis reporting
 

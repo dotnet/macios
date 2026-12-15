@@ -33,6 +33,10 @@ using CoreFoundation;
 
 namespace Foundation {
 
+	/// <summary>Compares two objects when calculating an ordered collection difference.</summary>
+	/// <param name="first">The first object to compare.</param>
+	/// <param name="second">The second object to compare.</param>
+	/// <returns><see langword="true" /> if the objects are equivalent; otherwise, <see langword="false" />.</returns>
 	public delegate bool NSOrderedCollectionDifferenceEquivalenceTest (NSObject? first, NSObject? second);
 
 	public partial class NSArray : IEnumerable<NSObject> {
@@ -1055,9 +1059,18 @@ namespace Foundation {
 			return new NSFastEnumerator<NSObject> (this);
 		}
 
+		/// <summary>Creates an array by applying the specified changes to this array.</summary>
+		/// <param name="difference">The changes to apply.</param>
+		/// <returns>The resulting array, or <see langword="null" /> if the changes cannot be applied.</returns>
 		public NSObject? []? GetArrayByApplyingDifference (NSOrderedCollectionDifference difference)
 			=> NSArray.ArrayFromHandle<NSObject> (_GetArrayByApplyingDifference (difference));
 
+		/// <summary>Calculates the changes from another array to this array using a custom comparison.</summary>
+		/// <param name="other">The original array.</param>
+		/// <param name="options">Options that control the calculation.</param>
+		/// <param name="equivalenceTest">Determines whether two objects are equivalent.</param>
+		/// <returns>The changes from <paramref name="other" /> to this array.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="equivalenceTest" /> is <see langword="null" />.</exception>
 		public NSOrderedCollectionDifference? GetDifferenceFromArray (NSArray other, NSOrderedCollectionDifferenceCalculationOptions options, NSOrderedCollectionDifferenceEquivalenceTest equivalenceTest)
 		{
 			if (equivalenceTest is null)

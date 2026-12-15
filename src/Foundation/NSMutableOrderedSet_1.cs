@@ -289,6 +289,9 @@ namespace Foundation {
 			return copy;
 		}
 
+		/// <summary>Applies insertion and removal changes to this ordered set.</summary>
+		/// <param name="difference">The changes to apply.</param>
+		/// <exception cref="ArgumentNullException"><paramref name="difference" /> is <see langword="null" />.</exception>
 		public void ApplyDifference (NSOrderedCollectionDifference<TKey> difference)
 		{
 			if (difference is null)

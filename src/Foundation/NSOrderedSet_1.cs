@@ -264,18 +264,34 @@ namespace Foundation {
 			return (int) GetNativeHash ();
 		}
 
+		/// <summary>Calculates the changes needed to transform another ordered set into this ordered set.</summary>
+		/// <param name="other">The original ordered set.</param>
+		/// <param name="options">Options that control the calculation.</param>
+		/// <returns>The changes from <paramref name="other" /> to this ordered set.</returns>
 		public NSOrderedCollectionDifference<TKey>? GetDifference (NSOrderedSet<TKey> other, NSOrderedCollectionDifferenceCalculationOptions options)
 			=> Runtime.GetNSObject<NSOrderedCollectionDifference<TKey>> (_GetDifference (other, options));
 
+		/// <summary>Calculates the changes needed to transform another ordered set into this ordered set.</summary>
+		/// <param name="other">The original ordered set.</param>
+		/// <returns>The changes from <paramref name="other" /> to this ordered set.</returns>
 		public NSOrderedCollectionDifference<TKey>? GetDifference (NSOrderedSet<TKey> other)
 			=> Runtime.GetNSObject<NSOrderedCollectionDifference<TKey>> (_GetDifference (other));
 
+		/// <summary>Creates an ordered set by applying the specified changes to this ordered set.</summary>
+		/// <param name="difference">The changes to apply.</param>
+		/// <returns>The resulting ordered set, or <see langword="null" /> if the changes cannot be applied.</returns>
 		public new NSOrderedSet<TKey>? GetOrderedSet (NSOrderedCollectionDifference difference)
 		{
 			var ptr = _GetOrderedSet (difference);
 			return Runtime.GetNSObject<NSOrderedSet<TKey>> (ptr);
 		}
 
+		/// <summary>Calculates the changes from another ordered set to this ordered set using a custom comparison.</summary>
+		/// <param name="other">The original ordered set.</param>
+		/// <param name="options">Options that control the calculation.</param>
+		/// <param name="equivalenceTest">Determines whether two objects are equivalent.</param>
+		/// <returns>The changes from <paramref name="other" /> to this ordered set.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="equivalenceTest" /> is <see langword="null" />.</exception>
 		public NSOrderedCollectionDifference<TKey>? GetDifference (NSOrderedSet<TKey> other, NSOrderedCollectionDifferenceCalculationOptions options, NSOrderedCollectionDifferenceEquivalenceTest<TKey> equivalenceTest)
 		{
 			if (equivalenceTest is null)

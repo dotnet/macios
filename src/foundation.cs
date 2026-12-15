@@ -280,8 +280,11 @@ namespace Foundation {
 		[Export ("differenceFromArray:withOptions:")]
 		NativeHandle _GetDifference (NSArray other, NSOrderedCollectionDifferenceCalculationOptions options);
 
+		/// <summary>Calculates the changes needed to transform another array into this array.</summary>
+		/// <param name="other">The original array.</param>
+		/// <param name="options">Options that control the calculation.</param>
+		/// <returns>The changes from <paramref name="other" /> to this array.</returns>
 		[Export ("differenceFromArray:withOptions:")]
-		[return: NullAllowed]
 		NSOrderedCollectionDifference GetDifference (NSObject [] other, NSOrderedCollectionDifferenceCalculationOptions options);
 
 		[Internal]
@@ -289,8 +292,10 @@ namespace Foundation {
 		[Export ("differenceFromArray:")]
 		NativeHandle _GetDifference (NSArray other);
 
+		/// <summary>Calculates the changes needed to transform another array into this array.</summary>
+		/// <param name="other">The original array.</param>
+		/// <returns>The changes from <paramref name="other" /> to this array.</returns>
 		[Export ("differenceFromArray:")]
-		[return: NullAllowed]
 		NSOrderedCollectionDifference GetDifference (NSObject [] other);
 
 		[Export ("arrayByApplyingDifference:")]
@@ -5652,6 +5657,8 @@ namespace Foundation {
 		[Static, Export ("arrayWithContentsOfURL:")]
 		NSMutableArray FromUrl (NSUrl url);
 
+		/// <summary>Applies insertion and removal changes to this array.</summary>
+		/// <param name="difference">The changes to apply.</param>
 		[Export ("applyDifference:")]
 		void ApplyDifference (NSOrderedCollectionDifference difference);
 	}
@@ -13592,6 +13599,10 @@ namespace Foundation {
 		[Export ("reversedOrderedSet")]
 		NSOrderedSet GetReverseOrderedSet ();
 
+		/// <summary>Calculates the changes needed to transform another ordered set into this ordered set.</summary>
+		/// <param name="other">The original ordered set.</param>
+		/// <param name="options">Options that control the calculation.</param>
+		/// <returns>The changes from <paramref name="other" /> to this ordered set.</returns>
 		[Wrap ("Runtime.GetNSObject <NSOrderedCollectionDifference> (_GetDifference (other, options))")]
 		[return: NullAllowed]
 		NSOrderedCollectionDifference GetDifference (NSOrderedSet other, NSOrderedCollectionDifferenceCalculationOptions options);
@@ -13600,6 +13611,9 @@ namespace Foundation {
 		[Export ("differenceFromOrderedSet:withOptions:")]
 		IntPtr _GetDifference (NSOrderedSet other, NSOrderedCollectionDifferenceCalculationOptions options);
 
+		/// <summary>Calculates the changes needed to transform another ordered set into this ordered set.</summary>
+		/// <param name="other">The original ordered set.</param>
+		/// <returns>The changes from <paramref name="other" /> to this ordered set.</returns>
 		[Wrap ("Runtime.GetNSObject <NSOrderedCollectionDifference> (_GetDifference (other))")]
 		[return: NullAllowed]
 		NSOrderedCollectionDifference GetDifference (NSOrderedSet other);
@@ -13608,6 +13622,9 @@ namespace Foundation {
 		[Export ("differenceFromOrderedSet:")]
 		IntPtr _GetDifference (NSOrderedSet other);
 
+		/// <summary>Creates an ordered set by applying the specified changes to this ordered set.</summary>
+		/// <param name="difference">The changes to apply.</param>
+		/// <returns>The resulting ordered set, or <see langword="null" /> if the changes cannot be applied.</returns>
 		[Wrap ("Runtime.GetNSObject <NSOrderedSet> (_GetOrderedSet (difference))")]
 		[return: NullAllowed]
 		NSOrderedSet GetOrderedSet (NSOrderedCollectionDifference difference);
@@ -13790,6 +13807,8 @@ namespace Foundation {
 		[Export ("applyDifference:")]
 		void _ApplyDifference (IntPtr difference);
 
+		/// <summary>Applies insertion and removal changes to this ordered set.</summary>
+		/// <param name="difference">The changes to apply.</param>
 		[Sealed]
 		[Export ("applyDifference:")]
 		void ApplyDifference (NSOrderedCollectionDifference difference);
@@ -23216,6 +23235,7 @@ namespace Foundation {
 
 	interface NSOrderedCollectionChange<TKey> : NSOrderedCollectionChange { }
 
+	/// <summary>An insertion or removal in an ordered collection.</summary>
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NSOrderedCollectionChange {
@@ -23233,12 +23253,15 @@ namespace Foundation {
 		[NullAllowed, Export ("object", ArgumentSemantic.Strong)]
 		NativeHandle _Object { get; }
 
+		/// <summary>Gets whether this change inserts or removes an object.</summary>
 		[Export ("changeType")]
 		NSCollectionChangeType ChangeType { get; }
 
+		/// <summary>Gets the index in the final collection for an insertion, or in the original collection for a removal.</summary>
 		[Export ("index")]
 		nuint Index { get; }
 
+		/// <summary>Gets the index of the matching change for a move, or <see cref="NSRange.NotFound" /> if there is no associated change.</summary>
 		[Export ("associatedIndex")]
 		nuint AssociatedIndex { get; }
 
@@ -23260,6 +23283,8 @@ namespace Foundation {
 	[BaseType (typeof (NSObject))]
 	[NSFastEnumeration (typeof (NSOrderedCollectionChange))]
 	interface NSOrderedCollectionDifference {
+		/// <summary>Creates a difference from insertion and removal changes.</summary>
+		/// <param name="changes">The changes in the difference.</param>
 		[Export ("initWithChanges:")]
 		NativeHandle Constructor (NSOrderedCollectionChange [] changes);
 
@@ -23268,6 +23293,12 @@ namespace Foundation {
 		[Export ("initWithInsertIndexes:insertedObjects:removeIndexes:removedObjects:additionalChanges:")]
 		NativeHandle _Init (NSIndexSet inserts, [NullAllowed] NSArray insertedObjects, NSIndexSet removes, [NullAllowed] NSArray removedObjects, NSOrderedCollectionChange [] changes);
 
+		/// <summary>Creates a difference from insertion indexes, removal indexes, and additional changes.</summary>
+		/// <param name="inserts">Insertion indexes in the final collection.</param>
+		/// <param name="insertedObjects">Inserted objects in index order, or <see langword="null" /> to omit them.</param>
+		/// <param name="removes">Removal indexes in the original collection.</param>
+		/// <param name="removedObjects">Removed objects in index order, or <see langword="null" /> to omit them.</param>
+		/// <param name="changes">Additional insertion and removal changes.</param>
 		[Export ("initWithInsertIndexes:insertedObjects:removeIndexes:removedObjects:additionalChanges:")]
 		[DesignatedInitializer]
 		NativeHandle Constructor (NSIndexSet inserts, [NullAllowed] NSObject [] insertedObjects, NSIndexSet removes, [NullAllowed] NSObject [] removedObjects, NSOrderedCollectionChange [] changes);
@@ -23277,6 +23308,11 @@ namespace Foundation {
 		[Export ("initWithInsertIndexes:insertedObjects:removeIndexes:removedObjects:")]
 		NativeHandle _Init (NSIndexSet inserts, [NullAllowed] NSArray insertedObjects, NSIndexSet removes, [NullAllowed] NSArray removedObjects);
 
+		/// <summary>Creates a difference from insertion and removal indexes.</summary>
+		/// <param name="inserts">Insertion indexes in the final collection.</param>
+		/// <param name="insertedObjects">Inserted objects in index order, or <see langword="null" /> to omit them.</param>
+		/// <param name="removes">Removal indexes in the original collection.</param>
+		/// <param name="removedObjects">Removed objects in index order, or <see langword="null" /> to omit them.</param>
 		[Export ("initWithInsertIndexes:insertedObjects:removeIndexes:removedObjects:")]
 		NativeHandle Constructor (NSIndexSet inserts, [NullAllowed] NSObject [] insertedObjects, NSIndexSet removes, [NullAllowed] NSObject [] removedObjects);
 
@@ -23288,6 +23324,7 @@ namespace Foundation {
 		[Export ("removals", ArgumentSemantic.Strong)]
 		NativeHandle _Removals { get; }
 
+		/// <summary>Gets whether the difference contains any insertions or removals.</summary>
 		[Export ("hasChanges")]
 		bool HasChanges { get; }
 

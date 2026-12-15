@@ -248,6 +248,8 @@ namespace Foundation {
 		}
 		#endregion
 
+		/// <summary>Applies insertion and removal changes to this array.</summary>
+		/// <param name="difference">The changes to apply.</param>
 		public void ApplyDifference (NSOrderedCollectionDifference<TValue> difference)
 			=> ApplyDifference ((NSOrderedCollectionDifference) difference);
 	}

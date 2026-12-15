@@ -227,6 +227,12 @@ namespace Foundation {
 			return Contains (nsobj);
 		}
 
+		/// <summary>Calculates the changes from another ordered set to this ordered set using a custom comparison.</summary>
+		/// <param name="other">The original ordered set.</param>
+		/// <param name="options">Options that control the calculation.</param>
+		/// <param name="equivalenceTest">Determines whether two objects are equivalent.</param>
+		/// <returns>The changes from <paramref name="other" /> to this ordered set.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="equivalenceTest" /> is <see langword="null" />.</exception>
 		public NSOrderedCollectionDifference? GetDifference (NSOrderedSet other, NSOrderedCollectionDifferenceCalculationOptions options, NSOrderedCollectionDifferenceEquivalenceTest equivalenceTest)
 		{
 			if (equivalenceTest is null)

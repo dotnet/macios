@@ -33847,6 +33847,7 @@ namespace UIKit {
 		[Export ("finalSnapshot")]
 		NSDiffableDataSourceSectionSnapshot<ItemIdentifierType> FinalSnapshot { get; }
 
+		/// <summary>Gets the item changes from the initial section snapshot to the final section snapshot.</summary>
 		[Export ("difference")]
 		NSOrderedCollectionDifference<ItemIdentifierType> Difference { get; }
 	}
@@ -33864,6 +33865,7 @@ namespace UIKit {
 		[Export ("finalSnapshot")]
 		NSDiffableDataSourceSnapshot<SectionIdentifierType, ItemIdentifierType> FinalSnapshot { get; }
 
+		/// <summary>Gets the item changes from the initial snapshot to the final snapshot.</summary>
 		[Export ("difference")]
 		NSOrderedCollectionDifference<ItemIdentifierType> Difference { get; }
 

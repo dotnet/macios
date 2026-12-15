@@ -1,6 +1,7 @@
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /System/Library/Frameworks/Security.framework/Versions/A/Security
+Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /System/Library/Frameworks/WebKit.framework/Versions/A/WebKit
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/libSystem.B.dylib
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/libc++.1.dylib
 Contents/MacOS/SizeTestApp [ARM64]: LoadDylib /usr/lib/libicucore.A.dylib
@@ -22,6 +23,7 @@ Contents/MacOS/SizeTestApp [ARM64]: LoadWeakDylib /System/Library/Frameworks/App
 Contents/MacOS/SizeTestApp [x86_64]: LoadDylib /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
 Contents/MacOS/SizeTestApp [x86_64]: LoadDylib /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
 Contents/MacOS/SizeTestApp [x86_64]: LoadDylib /System/Library/Frameworks/Security.framework/Versions/A/Security
+Contents/MacOS/SizeTestApp [x86_64]: LoadDylib /System/Library/Frameworks/WebKit.framework/Versions/A/WebKit
 Contents/MacOS/SizeTestApp [x86_64]: LoadDylib /usr/lib/libSystem.B.dylib
 Contents/MacOS/SizeTestApp [x86_64]: LoadDylib /usr/lib/libc++.1.dylib
 Contents/MacOS/SizeTestApp [x86_64]: LoadDylib /usr/lib/libicucore.A.dylib

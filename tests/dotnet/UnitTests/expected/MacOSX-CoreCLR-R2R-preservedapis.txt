@@ -229,6 +229,21 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/Token..ctor()
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/Token/__Registrar_Callbacks__
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/Token/__Registrar_Callbacks__.callback_2746_AppKit_NSGestureRecognizer_Token__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSImageInterpolation
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSImageInterpolation AppKit.NSImageInterpolation::Default
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSImageInterpolation AppKit.NSImageInterpolation::High
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSImageInterpolation AppKit.NSImageInterpolation::Low
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSImageInterpolation AppKit.NSImageInterpolation::Medium
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSImageInterpolation AppKit.NSImageInterpolation::None
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSImageInterpolationExtensions
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSImageInterpolationExtensions.ToManaged(System.UIntPtr)
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSImageInterpolationExtensions.ToNative(AppKit.NSImageInterpolation)
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSImageResizingMode
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSImageResizingMode AppKit.NSImageResizingMode::Stretch
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSImageResizingMode AppKit.NSImageResizingMode::Tile
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSImageResizingModeExtensions
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSImageResizingModeExtensions.ToManaged(System.IntPtr)
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSImageResizingModeExtensions.ToNative(AppKit.NSImageResizingMode)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSMagnificationGestureRecognizer
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSMagnificationGestureRecognizer._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSMagnificationGestureRecognizer..cctor()
@@ -284,6 +299,25 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSRotationGestureRecognizer/Callback.Activated(AppKit.NSRotationGestureRecognizer)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSRotationGestureRecognizer/Callback/__Registrar_Callbacks__
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSRotationGestureRecognizer/Callback/__Registrar_Callbacks__.callback_2760_AppKit_NSRotationGestureRecognizer_Callback_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSTextAlignment
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSTextAlignment AppKit.NSTextAlignment::Center
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSTextAlignment AppKit.NSTextAlignment::Justified
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSTextAlignment AppKit.NSTextAlignment::Left
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSTextAlignment AppKit.NSTextAlignment::Natural
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSTextAlignment AppKit.NSTextAlignment::Right
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSTextAlignmentExtensions
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSTextAlignmentExtensions.ToManaged(System.UIntPtr)
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSTextAlignmentExtensions.ToNative(AppKit.NSTextAlignment)
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSTickMarkPosition
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSTickMarkPosition AppKit.NSTickMarkPosition::Above
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSTickMarkPosition AppKit.NSTickMarkPosition::Below
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSTickMarkPosition AppKit.NSTickMarkPosition::Leading
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSTickMarkPosition AppKit.NSTickMarkPosition::Left
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSTickMarkPosition AppKit.NSTickMarkPosition::Right
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSTickMarkPosition AppKit.NSTickMarkPosition::Trailing
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSTickMarkPositionExtensions
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSTickMarkPositionExtensions.ToManaged(System.UIntPtr)
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSTickMarkPositionExtensions.ToNative(AppKit.NSTickMarkPosition)
 .xamarin/osx-arm64/Microsoft.macOS.dll:CoreFoundation.CFArray
 .xamarin/osx-arm64/Microsoft.macOS.dll:CoreFoundation.CFArray._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-arm64/Microsoft.macOS.dll:CoreFoundation.CFArray..cctor()
@@ -667,6 +701,8 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.void_objc_msgSend(System.IntPtr, System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.NativeAttribute
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.NativeAttribute..ctor()
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.NativeAttribute.set_ConvertToManaged(System.String)
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.NativeAttribute.set_ConvertToNative(System.String)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.NativeHandle
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.NativeHandle AppKit.NSApplication::class_ptr
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.NativeHandle AppKit.NSApplication::ClassHandle()
@@ -1899,8 +1935,8 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.RegistrarHelper.TryGetMapEntry(System.String, out ObjCRuntime.RegistrarHelper/MapInfo&)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.RegistrarHelper/MapInfo
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|302_0`1(ObjCRuntime.NativeHandle, System.Boolean)
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|301_0`1(ObjCRuntime.NativeHandle)
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|309_0`1(ObjCRuntime.NativeHandle, System.Boolean)
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|308_0`1(ObjCRuntime.NativeHandle)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object, System.Runtime.InteropServices.GCHandleType)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AppendAdditionalInformation(System.Text.StringBuilder, System.IntPtr, System.RuntimeMethodHandle)
@@ -1954,6 +1990,10 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.ConstructNSObject(System.IntPtr, System.IntPtr, ObjCRuntime.Runtime/MissingCtorResolution)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.ConstructNSObject`1(System.IntPtr, System.Type, ObjCRuntime.Runtime/MissingCtorResolution, System.IntPtr, System.RuntimeMethodHandle)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.ConstructNSObject`1(System.IntPtr, System.Type, ObjCRuntime.Runtime/MissingCtorResolution)
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.convert_native_enum(System.IntPtr, System.UInt64, System.SByte, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.ConvertNativeEnum(System.IntPtr, System.UInt64, System.SByte)
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.ConvertNativeEnumValue(System.Type, System.UInt64, System.Boolean)
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.ConvertNativeEnumValue(System.Type, System.UInt64&, System.Boolean)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.create_block_proxy(System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.create_ns_exception(System.IntPtr, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.create_nsobject(System.IntPtr, System.IntPtr, Foundation.NSObject/Flags, System.IntPtr*)
@@ -2341,6 +2381,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Int32 ObjCRuntime.RuntimeException::<Code>k__BackingField
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Int32 ObjCRuntime.RuntimeException::Code()
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Int32 ObjCRuntime.TransientString/Encoding::value__
+.xamarin/osx-arm64/Microsoft.macOS.dll:System.Int64 AppKit.NSImageResizingMode::value__
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Int64 Foundation.NSComparisonResult::value__
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr CoreFoundation.CFArray::_CFNullHandle()
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr CoreFoundation.CFArray::_CFTypeArrayCallbacks()
@@ -2397,6 +2438,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::bridge_sizeof
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::bridge_string_to_utf8
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::bridge_type_to_class
+.xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::convert_native_enum
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::convert_nsstring_to_smart_enum
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::convert_smart_enum_to_nsstring
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::create_block_proxy
@@ -2422,6 +2464,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::get_nsobject_with_type
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::get_object_type_fullname
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::get_selector
+.xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::has_native_enum_conversion
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::has_nsobject
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::invoke_conforms_to_protocol
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::is_parameter_out
@@ -2523,6 +2566,10 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.String Foundation.NSObject::Description()
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.String Foundation.RegisterAttribute::name
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.String ObjCRuntime.Class::Name()
+.xamarin/osx-arm64/Microsoft.macOS.dll:System.String ObjCRuntime.NativeAttribute::<ConvertToManaged>k__BackingField
+.xamarin/osx-arm64/Microsoft.macOS.dll:System.String ObjCRuntime.NativeAttribute::<ConvertToNative>k__BackingField
+.xamarin/osx-arm64/Microsoft.macOS.dll:System.String ObjCRuntime.NativeAttribute::ConvertToManaged()
+.xamarin/osx-arm64/Microsoft.macOS.dll:System.String ObjCRuntime.NativeAttribute::ConvertToNative()
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.String ObjCRuntime.ObjCException::Message()
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.String ObjCRuntime.ObjCException::Name()
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.String ObjCRuntime.ObjCException::Reason()
@@ -2550,6 +2597,18 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.UInt32 ObjCRuntime.Runtime/MTProtocolWrapperMap::wrapper_token
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.UInt32 ObjCRuntime.Runtime/MTTypeFlags::value__
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.UInt32* ObjCRuntime.Runtime/MTProtocolMap::protocol_tokens
+.xamarin/osx-arm64/Microsoft.macOS.dll:System.UInt64 AppKit.NSImageInterpolation::value__
+.xamarin/osx-arm64/Microsoft.macOS.dll:System.UInt64 AppKit.NSTextAlignment::value__
+.xamarin/osx-arm64/Microsoft.macOS.dll:System.UInt64 AppKit.NSTickMarkPosition::value__
+.xamarin/osx-arm64/Microsoft.macOS.dll:System.UInt64 WebKit.WKMediaPlaybackState::value__
+.xamarin/osx-arm64/Microsoft.macOS.dll:WebKit.WKMediaPlaybackState
+.xamarin/osx-arm64/Microsoft.macOS.dll:WebKit.WKMediaPlaybackState WebKit.WKMediaPlaybackState::None
+.xamarin/osx-arm64/Microsoft.macOS.dll:WebKit.WKMediaPlaybackState WebKit.WKMediaPlaybackState::Paused
+.xamarin/osx-arm64/Microsoft.macOS.dll:WebKit.WKMediaPlaybackState WebKit.WKMediaPlaybackState::Playing
+.xamarin/osx-arm64/Microsoft.macOS.dll:WebKit.WKMediaPlaybackState WebKit.WKMediaPlaybackState::Suspended
+.xamarin/osx-arm64/Microsoft.macOS.dll:WebKit.WKMediaPlaybackStateExtensions
+.xamarin/osx-arm64/Microsoft.macOS.dll:WebKit.WKMediaPlaybackStateExtensions.ToManaged(System.UIntPtr)
+.xamarin/osx-arm64/Microsoft.macOS.dll:WebKit.WKMediaPlaybackStateExtensions.ToNative(WebKit.WKMediaPlaybackState)
 .xamarin/osx-arm64/SizeTestApp.dll:<Module>
 .xamarin/osx-arm64/SizeTestApp.dll:MySimpleApp.AppDelegate
 .xamarin/osx-arm64/SizeTestApp.dll:MySimpleApp.AppDelegate..ctor()
@@ -27302,6 +27361,21 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/Token..ctor()
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/Token/__Registrar_Callbacks__
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/Token/__Registrar_Callbacks__.callback_2746_AppKit_NSGestureRecognizer_Token__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSImageInterpolation
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSImageInterpolation AppKit.NSImageInterpolation::Default
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSImageInterpolation AppKit.NSImageInterpolation::High
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSImageInterpolation AppKit.NSImageInterpolation::Low
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSImageInterpolation AppKit.NSImageInterpolation::Medium
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSImageInterpolation AppKit.NSImageInterpolation::None
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSImageInterpolationExtensions
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSImageInterpolationExtensions.ToManaged(System.UIntPtr)
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSImageInterpolationExtensions.ToNative(AppKit.NSImageInterpolation)
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSImageResizingMode
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSImageResizingMode AppKit.NSImageResizingMode::Stretch
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSImageResizingMode AppKit.NSImageResizingMode::Tile
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSImageResizingModeExtensions
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSImageResizingModeExtensions.ToManaged(System.IntPtr)
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSImageResizingModeExtensions.ToNative(AppKit.NSImageResizingMode)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSMagnificationGestureRecognizer
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSMagnificationGestureRecognizer._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSMagnificationGestureRecognizer..cctor()
@@ -27357,6 +27431,25 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSRotationGestureRecognizer/Callback.Activated(AppKit.NSRotationGestureRecognizer)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSRotationGestureRecognizer/Callback/__Registrar_Callbacks__
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSRotationGestureRecognizer/Callback/__Registrar_Callbacks__.callback_2760_AppKit_NSRotationGestureRecognizer_Callback_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSTextAlignment
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSTextAlignment AppKit.NSTextAlignment::Center
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSTextAlignment AppKit.NSTextAlignment::Justified
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSTextAlignment AppKit.NSTextAlignment::Left
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSTextAlignment AppKit.NSTextAlignment::Natural
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSTextAlignment AppKit.NSTextAlignment::Right
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSTextAlignmentExtensions
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSTextAlignmentExtensions.ToManaged(System.UIntPtr)
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSTextAlignmentExtensions.ToNative(AppKit.NSTextAlignment)
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSTickMarkPosition
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSTickMarkPosition AppKit.NSTickMarkPosition::Above
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSTickMarkPosition AppKit.NSTickMarkPosition::Below
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSTickMarkPosition AppKit.NSTickMarkPosition::Leading
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSTickMarkPosition AppKit.NSTickMarkPosition::Left
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSTickMarkPosition AppKit.NSTickMarkPosition::Right
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSTickMarkPosition AppKit.NSTickMarkPosition::Trailing
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSTickMarkPositionExtensions
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSTickMarkPositionExtensions.ToManaged(System.UIntPtr)
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSTickMarkPositionExtensions.ToNative(AppKit.NSTickMarkPosition)
 .xamarin/osx-x64/Microsoft.macOS.dll:CoreFoundation.CFArray
 .xamarin/osx-x64/Microsoft.macOS.dll:CoreFoundation.CFArray._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-x64/Microsoft.macOS.dll:CoreFoundation.CFArray..cctor()
@@ -27740,6 +27833,8 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Messaging.void_objc_msgSend(System.IntPtr, System.IntPtr)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.NativeAttribute
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.NativeAttribute..ctor()
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.NativeAttribute.set_ConvertToManaged(System.String)
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.NativeAttribute.set_ConvertToNative(System.String)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.NativeHandle
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.NativeHandle AppKit.NSApplication::class_ptr
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.NativeHandle AppKit.NSApplication::ClassHandle()
@@ -28972,8 +29067,8 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.RegistrarHelper.TryGetMapEntry(System.String, out ObjCRuntime.RegistrarHelper/MapInfo&)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.RegistrarHelper/MapInfo
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime
-.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|302_0`1(ObjCRuntime.NativeHandle, System.Boolean)
-.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|301_0`1(ObjCRuntime.NativeHandle)
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|309_0`1(ObjCRuntime.NativeHandle, System.Boolean)
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|308_0`1(ObjCRuntime.NativeHandle)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object, System.Runtime.InteropServices.GCHandleType)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AppendAdditionalInformation(System.Text.StringBuilder, System.IntPtr, System.RuntimeMethodHandle)
@@ -29027,6 +29122,10 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.ConstructNSObject(System.IntPtr, System.IntPtr, ObjCRuntime.Runtime/MissingCtorResolution)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.ConstructNSObject`1(System.IntPtr, System.Type, ObjCRuntime.Runtime/MissingCtorResolution, System.IntPtr, System.RuntimeMethodHandle)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.ConstructNSObject`1(System.IntPtr, System.Type, ObjCRuntime.Runtime/MissingCtorResolution)
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.convert_native_enum(System.IntPtr, System.UInt64, System.SByte, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.ConvertNativeEnum(System.IntPtr, System.UInt64, System.SByte)
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.ConvertNativeEnumValue(System.Type, System.UInt64, System.Boolean)
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.ConvertNativeEnumValue(System.Type, System.UInt64&, System.Boolean)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.create_block_proxy(System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.create_ns_exception(System.IntPtr, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.create_nsobject(System.IntPtr, System.IntPtr, Foundation.NSObject/Flags, System.IntPtr*)
@@ -29414,6 +29513,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Int32 ObjCRuntime.RuntimeException::<Code>k__BackingField
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Int32 ObjCRuntime.RuntimeException::Code()
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Int32 ObjCRuntime.TransientString/Encoding::value__
+.xamarin/osx-x64/Microsoft.macOS.dll:System.Int64 AppKit.NSImageResizingMode::value__
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Int64 Foundation.NSComparisonResult::value__
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr CoreFoundation.CFArray::_CFNullHandle()
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr CoreFoundation.CFArray::_CFTypeArrayCallbacks()
@@ -29470,6 +29570,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::bridge_sizeof
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::bridge_string_to_utf8
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::bridge_type_to_class
+.xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::convert_native_enum
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::convert_nsstring_to_smart_enum
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::convert_smart_enum_to_nsstring
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::create_block_proxy
@@ -29495,6 +29596,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::get_nsobject_with_type
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::get_object_type_fullname
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::get_selector
+.xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::has_native_enum_conversion
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::has_nsobject
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::invoke_conforms_to_protocol
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::is_parameter_out
@@ -29596,6 +29698,10 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:System.String Foundation.NSObject::Description()
 .xamarin/osx-x64/Microsoft.macOS.dll:System.String Foundation.RegisterAttribute::name
 .xamarin/osx-x64/Microsoft.macOS.dll:System.String ObjCRuntime.Class::Name()
+.xamarin/osx-x64/Microsoft.macOS.dll:System.String ObjCRuntime.NativeAttribute::<ConvertToManaged>k__BackingField
+.xamarin/osx-x64/Microsoft.macOS.dll:System.String ObjCRuntime.NativeAttribute::<ConvertToNative>k__BackingField
+.xamarin/osx-x64/Microsoft.macOS.dll:System.String ObjCRuntime.NativeAttribute::ConvertToManaged()
+.xamarin/osx-x64/Microsoft.macOS.dll:System.String ObjCRuntime.NativeAttribute::ConvertToNative()
 .xamarin/osx-x64/Microsoft.macOS.dll:System.String ObjCRuntime.ObjCException::Message()
 .xamarin/osx-x64/Microsoft.macOS.dll:System.String ObjCRuntime.ObjCException::Name()
 .xamarin/osx-x64/Microsoft.macOS.dll:System.String ObjCRuntime.ObjCException::Reason()
@@ -29623,6 +29729,18 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:System.UInt32 ObjCRuntime.Runtime/MTProtocolWrapperMap::wrapper_token
 .xamarin/osx-x64/Microsoft.macOS.dll:System.UInt32 ObjCRuntime.Runtime/MTTypeFlags::value__
 .xamarin/osx-x64/Microsoft.macOS.dll:System.UInt32* ObjCRuntime.Runtime/MTProtocolMap::protocol_tokens
+.xamarin/osx-x64/Microsoft.macOS.dll:System.UInt64 AppKit.NSImageInterpolation::value__
+.xamarin/osx-x64/Microsoft.macOS.dll:System.UInt64 AppKit.NSTextAlignment::value__
+.xamarin/osx-x64/Microsoft.macOS.dll:System.UInt64 AppKit.NSTickMarkPosition::value__
+.xamarin/osx-x64/Microsoft.macOS.dll:System.UInt64 WebKit.WKMediaPlaybackState::value__
+.xamarin/osx-x64/Microsoft.macOS.dll:WebKit.WKMediaPlaybackState
+.xamarin/osx-x64/Microsoft.macOS.dll:WebKit.WKMediaPlaybackState WebKit.WKMediaPlaybackState::None
+.xamarin/osx-x64/Microsoft.macOS.dll:WebKit.WKMediaPlaybackState WebKit.WKMediaPlaybackState::Paused
+.xamarin/osx-x64/Microsoft.macOS.dll:WebKit.WKMediaPlaybackState WebKit.WKMediaPlaybackState::Playing
+.xamarin/osx-x64/Microsoft.macOS.dll:WebKit.WKMediaPlaybackState WebKit.WKMediaPlaybackState::Suspended
+.xamarin/osx-x64/Microsoft.macOS.dll:WebKit.WKMediaPlaybackStateExtensions
+.xamarin/osx-x64/Microsoft.macOS.dll:WebKit.WKMediaPlaybackStateExtensions.ToManaged(System.UIntPtr)
+.xamarin/osx-x64/Microsoft.macOS.dll:WebKit.WKMediaPlaybackStateExtensions.ToNative(WebKit.WKMediaPlaybackState)
 .xamarin/osx-x64/SizeTestApp.dll:<Module>
 .xamarin/osx-x64/SizeTestApp.dll:MySimpleApp.AppDelegate
 .xamarin/osx-x64/SizeTestApp.dll:MySimpleApp.AppDelegate..ctor()

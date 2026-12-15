@@ -14,13 +14,13 @@ namespace MetalPerformanceShaders {
 		SkipApiValidation = 1 << 0,
 		/// <summary>Allow the use of reduced-precision types in calculations.</summary>
 		AllowReducedPrecision = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Process the data as a single tile, instead of letting the kernel split the work into multiple internal tiles. Use this option if you use your own tiling scheme.</summary>
 		[MacCatalyst (13, 1)]
 		DisableInternalTiling = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Make the encode methods push and pop debug groups on the command encoder. The debug group name is the kernel's <see cref="P:MetalPerformanceShaders.MPSKernel.Label" />, or the class name if there's no label.</summary>
 		[MacCatalyst (13, 1)]
 		InsertDebugGroups = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Write debug commentary and tuning advice to the standard error output. This option is on by default when the <c>MPS_LOG_INFO</c> environment variable is set.</summary>
 		[MacCatalyst (13, 1)]
 		Verbose = 1 << 4,
 	}

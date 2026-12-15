@@ -358,17 +358,18 @@ namespace AudioUnit {
 		InputMute = 1852403056, //pmin
 	}
 
+	/// <summary>Enumerates the scopes of audio object properties.</summary>
 	[MacCatalyst (13, 1)]
 	[NoTV]
 	[NoiOS]
 	public enum AudioObjectPropertyScope : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Properties that apply to the object as a whole. All objects have a global scope, and for most it's their only scope.</summary>
 		Global = 1735159650, // 'glob'
-		/// <summary>To be added.</summary>
+		/// <summary>Properties that apply to the input side of the object.</summary>
 		Input = 1768845428, // 'inpt'
-		/// <summary>To be added.</summary>
+		/// <summary>Properties that apply to the output side of the object.</summary>
 		Output = 1869968496, // 'outp'
-		/// <summary>To be added.</summary>
+		/// <summary>Properties that apply to the play-through side of the object.</summary>
 		PlayThrough = 1886679669, // 'ptru'
 	}
 

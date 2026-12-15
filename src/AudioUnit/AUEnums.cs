@@ -1150,21 +1150,21 @@ namespace AudioUnit {
 
 	/// <summary>An enumeration whose values specify roles and contexts for audio unit properties.</summary>
 	public enum AudioUnitScopeType { // UInt32 AudioUnitScope
-		/// <summary>To be added.</summary>
+		/// <summary>The context for characteristics that apply to the audio unit as a whole.</summary>
 		Global = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The context for audio data that comes into the audio unit.</summary>
 		Input = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The context for audio data that leaves the audio unit.</summary>
 		Output = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>A context specific to the control scope of parameters, for example MIDI channels.</summary>
 		Group = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>A distinct rendering context, for example a single timbre in a multitimbral instrument, or a single loop in a looper unit.</summary>
 		Part = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>A context for changes to an individual note. The element ID is the unique note ID returned when the note was started.</summary>
 		Note = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>A context that works as a layer within a part, and allows grouped control of <see cref="LayerItem" /> parameters, for example the percussive attack layer of an electric organ instrument.</summary>
 		Layer = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>A context that represents an individual element within a layer, for example an individual sample zone, envelope generator or filter in a synthesizer.</summary>
 		LayerItem = 7,
 	}
 

@@ -313,37 +313,37 @@ namespace MetalPerformanceShaders {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSNNPaddingMethod : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Extra padding pixels are distributed as evenly as possible to all sides.</summary>
 		AlignCentered = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Extra padding pixels are added to the top and left sides.</summary>
 		AlignTopLeft = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Extra padding pixels are added to the bottom and right sides.</summary>
 		AlignBottomRight = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Reserved. Where the extra padding pixels go isn't defined. This value is also the mask for the alignment bits.</summary>
 		AlignReserved = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>If the padding can't be split evenly, the leftover padding is added to the top and left sides.</summary>
 		AddRemainderToTopLeft = 0 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>If the padding can't be split evenly, the leftover padding is added to the top and right sides.</summary>
 		AddRemainderToTopRight = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>If the padding can't be split evenly, the leftover padding is added to the bottom and left sides.</summary>
 		AddRemainderToBottomLeft = 2 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>If the padding can't be split evenly, the leftover padding is added to the bottom and right sides. This value is also the mask for the remainder bits.</summary>
 		AddRemainderToBottomRight = 3 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The result is the largest image for which all the source pixels that are read are inside the source image. This produces the smallest result image.</summary>
 		SizeValidOnly = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The result is the same size as the source image (before strides are applied).</summary>
 		SizeSame = 1 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The result is the largest image for which any of the source pixels that are read is inside the source image.</summary>
 		SizeFull = 2 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Reserved.</summary>
 		SizeReserved = 3 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that a <see cref="F:MetalPerformanceShaders.MPSNNPaddingMethod.Custom" /> padding policy only changes the image descriptor, so the graph can still fuse the nodes that produce and consume the image.</summary>
 		CustomWhitelistForNodeFusion = (1 << 13),
-		/// <summary>To be added.</summary>
+		/// <summary>Calculate the padding and the offset with the padding policy's <c>GetDestinationImageDescriptor</c> method.</summary>
 		Custom = (1 << 14),
-		/// <summary>To be added.</summary>
+		/// <summary>The mask for the size bits.</summary>
 		SizeMask = 2032,
-		/// <summary>To be added.</summary>
+		/// <summary>Exclude the area beyond the padding from the filter area when calculating normalization factors, to emulate how Caffe does average pooling. Only pooling filters support this option.</summary>
 		ExcludeEdges = (1 << 15),
 	}
 

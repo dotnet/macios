@@ -35,6 +35,7 @@ public enum DotNetHost {
 	}
 
 	/// A description of the last failure, if any.
+	@MainActor
 	public static var lastError: String? {
 		guard let error = __dotnet_host_get_last_error () else {
 			return nil

@@ -156,6 +156,7 @@ namespace Xamarin.Tests {
 			Assert.That (header, Does.Not.Contain ("xamarinGetGCHandle"), "Internal methods");
 			Assert.That (header, Does.Not.Contain ("nativehost_internal"), "Internal function");
 			Assert.That (header, Does.Not.Contain ("nativehost_explicit_struct"), "Unsupported function");
+			Assert.That (header, Does.Not.Contain ("nativehost_inner"), "Unsupported function with structs that depend on each other");
 
 			var symbols = ExecutionHelper.Execute ("nm", new [] { "-gUj", Path.Combine (framework, ModuleName) }, out var nmOutput);
 			Assert.That (symbols, Is.EqualTo (0), $"nm: {nmOutput}");

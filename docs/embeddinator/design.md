@@ -198,7 +198,8 @@ Other behavior:
 * The state (including the last error) is only modified on the main thread. A call on another
   thread returns `NotMainThread` without changing it.
 * The uncaught Objective-C exception handler that's installed when .NET starts calls the
-  handler that was there before (for instance the app's crash reporter).
+  handler that was there before (for instance the app's crash reporter). If starting .NET fails,
+  the app's handler is restored.
 * Before starting, it checks whether another image in the process has registered libxamarin's
   `XamarinGCSupport` class (another .NET host, or a .NET app that loads the framework), and
   returns `RuntimeConflict` if so. Objective-C class names are global, so two copies can't work.

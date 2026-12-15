@@ -455,6 +455,9 @@ dotnet_host_initialize (uint32_t abi_version, const char *payload_path)
 
 	xamarin_launch_mode = XamarinLaunchModeHost;
 
+	// xamarin_initialize installs an uncaught Objective-C exception handler, restore the app's handler if starting .NET fails.
+	NSUncaughtExceptionHandler *app_exception_handler = NSGetUncaughtExceptionHandler ();
+
 	xamarin_setup ();
 	xamarin_bridge_setup ();
 	xamarin_initialize_cocoa_threads (NULL);
@@ -462,6 +465,7 @@ dotnet_host_initialize (uint32_t abi_version, const char *payload_path)
 	xamarin_bridge_initialize ();
 	xamarin_initialize ();
 	if (xamarin_host_initialization_error != NULL) {
+		NSSetUncaughtExceptionHandler (app_exception_handler);
 		dotnet_host_status = dotnet_host_set_error (DotNetHostStatusInitializationFailed, "Failed to start .NET: %s", xamarin_host_initialization_error);
 		dotnet_host_set_state (DotNetHostStateDone);
 		return dotnet_host_status;

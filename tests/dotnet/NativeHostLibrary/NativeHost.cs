@@ -35,6 +35,15 @@ public struct Point {
 	public double Y;
 }
 
+// Outer contains Inner, which points to Outer. If Inner is declared first, C can't declare Outer before Inner is complete.
+public struct Outer {
+	public Inner Value;
+}
+
+public unsafe struct Inner {
+	public Outer* Parent;
+}
+
 // A struct that points to itself.
 public unsafe struct Node {
 	public Node* Next;
@@ -105,6 +114,13 @@ public static class Exports {
 		for (; node is not null; node = node->Next)
 			length++;
 		return length;
+	}
+
+	// Inner can't be declared in C (see above), so this function is exported, but it's not in the header.
+	[UnmanagedCallersOnly (EntryPoint = "nativehost_inner")]
+	public static unsafe int InnerValue (Inner* inner)
+	{
+		return inner is null ? 0 : 1;
 	}
 
 	// Not public, so this shouldn't be exported.

@@ -885,7 +885,7 @@ extern "C" {
 	static thread_local int xamarin_handling_unhandled_exceptions = 0;
 }
 
-// The handler that was installed before ours (for instance a crash reporter in a native app that uses a native host).
+// The handler that was installed before ours in a native host (for instance the app's crash reporter).
 static NSUncaughtExceptionHandler *previous_exception_handler = NULL;
 
 static void
@@ -973,7 +973,8 @@ xamarin_initialize ()
 
 	initialize_started = TRUE;
 
-	previous_exception_handler = NSGetUncaughtExceptionHandler ();
+	if (xamarin_launch_mode == XamarinLaunchModeHost)
+		previous_exception_handler = NSGetUncaughtExceptionHandler ();
 	NSSetUncaughtExceptionHandler (exception_handler);
 
 	options.size = sizeof (options);

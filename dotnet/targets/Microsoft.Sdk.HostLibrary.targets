@@ -283,8 +283,26 @@
 		multiple target frameworks).
 	-->
 	<Target Name="_CleanAppleNativeHost" AfterTargets="Clean" Condition="'$(AppleNativeHost)' == 'true' And '$(_IsAppleNativeHostBuild)' != 'true'">
-		<RemoveDir Directories="$(AppleNativeHostOutputPath)$(AppleNativeHostModuleName).xcframework;$(AppleNativeHostOutputPath)$(AppleNativeHostModuleName).framework;$(AppleNativeHostOutputPath)$(AppleNativeHostModuleName).framework.dSYM;$(IntermediateOutputPath)nativehost" />
-		<Delete Files="$(AppleNativeHostOutputPath)host-manifest.json" />
+		<PropertyGroup>
+			<_AppleNativeHostManifestToClean>$(AppleNativeHostOutputPath)host-manifest.json</_AppleNativeHostManifestToClean>
+		</PropertyGroup>
+		<ItemGroup>
+			<!-- The inner builds' frameworks (one per runtime identifier, if building for more than one) -->
+			<_AppleNativeHostRuntimeIdentifierToClean Include="$(RuntimeIdentifiers)" Condition="'$(RuntimeIdentifier)' == ''" />
+			<_AppleNativeHostRuntimeIdentifierToClean Include="$(_AppleNativeHostDefaultRuntimeIdentifiers)" Condition="'$(RuntimeIdentifier)' == '' And '$(RuntimeIdentifiers)' == ''" />
+			<_AppleNativeHostDirectoryToClean Include="$(AppleNativeHostOutputPath)$(AppleNativeHostModuleName).xcframework" />
+			<_AppleNativeHostDirectoryToClean Include="$(AppleNativeHostOutputPath)$(AppleNativeHostModuleName).framework" />
+			<_AppleNativeHostDirectoryToClean Include="$(AppleNativeHostOutputPath)$(AppleNativeHostModuleName).framework.dSYM" />
+			<_AppleNativeHostDirectoryToClean Include="$(IntermediateOutputPath)nativehost" />
+			<_AppleNativeHostDirectoryToClean Include="@(_AppleNativeHostRuntimeIdentifierToClean->'$(OutputPath)%(Identity)/$(AppleNativeHostModuleName).framework')" />
+			<_AppleNativeHostDirectoryToClean Include="@(_AppleNativeHostRuntimeIdentifierToClean->'$(OutputPath)%(Identity)/$(AppleNativeHostModuleName).framework.dSYM')" />
+		</ItemGroup>
+		<RemoveDir Directories="@(_AppleNativeHostDirectoryToClean)" />
+		<!-- The output directory can be shared with other projects, so only delete the manifest if it's for this native host -->
+		<Delete
+			Condition="Exists('$(_AppleNativeHostManifestToClean)') And $([System.IO.File]::ReadAllText('$(_AppleNativeHostManifestToClean)').Contains('&quot;moduleName&quot;: &quot;$(AppleNativeHostModuleName)&quot;'))"
+			Files="$(_AppleNativeHostManifestToClean)"
+		/>
 	</Target>
 
 	<!-- Inner builds -->
@@ -329,8 +347,9 @@
 			<_AppleNativeHostExportedSymbolsFile>$(_AppleNativeHostIntermediateDirectory)exported-symbols.list</_AppleNativeHostExportedSymbolsFile>
 			<_AppleNativeHostHeader>$(_AppleNativeHostIntermediateDirectory)$(AppleNativeHostModuleName).h</_AppleNativeHostHeader>
 			<_AppleNativeHostModuleMap>$(_AppleNativeHostIntermediateDirectory)module.modulemap</_AppleNativeHostModuleMap>
-			<!-- The files the assembly preparer generates (in _ExecutePostprocessAssembliesAfterIlc) -->
+			<!-- The files the assembly preparer generates (in _ExecutePostprocessAssembliesAfterIlc), and the file it touches every time it runs -->
 			<_AppleNativeHostGeneratedFiles>$(_AppleNativeHostHeader);$(_AppleNativeHostModuleMap);$(_AppleNativeHostExportedSymbolsFile)</_AppleNativeHostGeneratedFiles>
+			<_AppleNativeHostGeneratedFilesStamp>$(_AppleNativeHostIntermediateDirectory)nativehost.stamp</_AppleNativeHostGeneratedFilesStamp>
 			<_AppleNativeHostDotNetHostHeader>$(_XamarinNativeLibraryDirectory)xamarin/dotnet_host.h</_AppleNativeHostDotNetHostHeader>
 
 			<!-- The Swift overlay -->
@@ -363,6 +382,9 @@
 			<_AppleNativeHostHeadersDirectory>$(_AppBundlePath)$(_AppleNativeHostVersionedPrefix)Headers/</_AppleNativeHostHeadersDirectory>
 			<_AppleNativeHostModulesDirectory>$(_AppBundlePath)$(_AppleNativeHostVersionedPrefix)Modules/</_AppleNativeHostModulesDirectory>
 		</PropertyGroup>
+
+		<!-- Generate the files again if any of them is missing -->
+		<Delete Files="$(_AppleNativeHostGeneratedFilesStamp)" Condition="!Exists('$(_AppleNativeHostHeader)') Or !Exists('$(_AppleNativeHostModuleMap)') Or !Exists('$(_AppleNativeHostExportedSymbolsFile)')" />
 	</Target>
 
 	<!--
@@ -487,7 +509,7 @@
 	</Target>
 
 	<!-- Copy the headers, the module map, the Swift module and the privacy manifest into the framework -->
-	<Target Name="_InstallAppleNativeHostFiles" Condition="'$(_IsAppleNativeHostBuild)' == 'true'" DependsOnTargets="_ComputeAppleNativeHostPaths">
+	<Target Name="_InstallAppleNativeHostFiles" Condition="'$(_IsAppleNativeHostBuild)' == 'true'" DependsOnTargets="_ComputeAppleNativeHostPaths;_CollectBundleResources">
 		<ItemGroup>
 			<_AppleNativeHostFileToInstall Include="$(_AppleNativeHostHeader);$(_AppleNativeHostDotNetHostHeader)" Destination="$(_AppleNativeHostHeadersDirectory)" />
 			<_AppleNativeHostFileToInstall Include="$(_AppleNativeHostModuleMap)" Destination="$(_AppleNativeHostModulesDirectory)" />
@@ -511,7 +533,7 @@
 			<Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
 		</Copy>
 		<ItemGroup>
-			<FileWrites Include="$(_AppleNativeHostGeneratedFiles)" />
+			<FileWrites Include="$(_AppleNativeHostGeneratedFiles);$(_AppleNativeHostGeneratedFilesStamp)" />
 			<FileWrites Include="$(_AppleNativeHostIntermediateDirectory)PrivacyInfo.xcprivacy" />
 		</ItemGroup>
 

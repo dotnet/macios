@@ -1336,7 +1336,7 @@
 		Name="_ExecutePostprocessAssembliesAfterIlc"
 		Condition="'$(IsMacEnabled)' == 'true' And '$(_PostprocessAssembliesAfterIlc)' == 'true' And '$(RuntimeIdentifiers)' == ''"
 		Inputs="@(_AssembliesToPostProcess);$(_LinkerCachePath);$(NativeObject)"
-		Outputs="$(_PostprocessedAssembliesItemsPath);$(_AssemblyPostProcessorMSBuildOutputFile);$(_AppleNativeHostGeneratedFiles)"
+		Outputs="$(_PostprocessedAssembliesItemsPath);$(_AssemblyPostProcessorMSBuildOutputFile);$(_AppleNativeHostGeneratedFilesStamp)"
 		DependsOnTargets="IlcCompile;ComputeFilesToPublish;_PrepareAssembliesForPostProcessing;_ComputeLinkerInputs;_ComputeAppleNativeHostPaths"
 		>
 		<PrepareAssemblies
@@ -2160,7 +2160,8 @@
 		</_ReidentifyDynamicLibrariesDependsOn>
 	</PropertyGroup>
 
-	<Target Name="_ComputeDynamicLibrariesToReidentify">
+	<!-- A native host framework (BuildAppleNativeHost) doesn't contain its dynamic native references, so their ids must not point into the bundle -->
+	<Target Name="_ComputeDynamicLibrariesToReidentify" Condition="'$(_IsAppleNativeHostBuild)' != 'true'">
 		<PropertyGroup>
 			<_ExecutablePathPrefix Condition="'$(SdkIsMobile)' == 'true'">@executable_path/</_ExecutablePathPrefix>
 			<_ExecutablePathPrefix Condition="'$(SdkIsDesktop)' == 'true'">@executable_path/../../</_ExecutablePathPrefix>

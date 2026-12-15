@@ -28,6 +28,17 @@ namespace Xamarin.Linker {
 		readonly StringBuilder typeDeclarations = new StringBuilder ();
 		readonly Dictionary<TypeReference, string> mappedTypes = new Dictionary<TypeReference, string> (new TypeReferenceComparer ());
 		readonly HashSet<string> typeNames = new HashSet<string> (StringComparer.Ordinal);
+		// The structs whose fields are being mapped.
+		readonly HashSet<string> structsInProgress = new HashSet<string> (StringComparer.Ordinal);
+
+		static readonly HashSet<string> cKeywords = new HashSet<string> (StringComparer.Ordinal) {
+			"auto", "break", "case", "char", "const", "continue", "default", "do", "double", "else", "enum", "extern",
+			"float", "for", "goto", "if", "inline", "int", "long", "register", "restrict", "return", "short", "signed",
+			"sizeof", "static", "struct", "switch", "typedef", "union", "unsigned", "void", "volatile", "while",
+			"_Alignas", "_Alignof", "_Atomic", "_Bool", "_Complex", "_Generic", "_Imaginary", "_Noreturn", "_Static_assert", "_Thread_local",
+			// Defined in stdbool.h
+			"bool", "true", "false",
+		};
 
 		protected override void TryEndProcess (out List<Exception>? exceptions)
 		{
@@ -145,6 +156,8 @@ namespace Xamarin.Linker {
 			Driver.WriteIfDifferent (App, Path.Combine (outputDirectory, moduleName + ".h"), header.ToString (), true);
 			Driver.WriteIfDifferent (App, Path.Combine (outputDirectory, "module.modulemap"), moduleMap.ToString (), true);
 			Driver.WriteIfDifferent (App, Path.Combine (outputDirectory, "exported-symbols.list"), string.Join ("\n", exportedSymbols) + "\n", true);
+			// The files above keep their timestamp if they didn't change, so touch a separate file the build can use to check whether this step ran.
+			Driver.Touch (App, Path.Combine (outputDirectory, "nativehost.stamp"));
 
 			exceptions = exceptionList;
 		}
@@ -183,6 +196,8 @@ namespace Xamarin.Linker {
 			var parameters = new List<string> ();
 			foreach (var p in method.Parameters) {
 				var name = string.IsNullOrEmpty (p.Name) ? $"p{p.Index}" : p.Name;
+				if (cKeywords.Contains (name))
+					name += "_";
 				if (!TryMapType (p.ParameterType, $"{method.Name}_{name}", out var parameterType, out failure))
 					return false;
 				// [In] pointers are read-only
@@ -324,16 +339,26 @@ namespace Xamarin.Linker {
 			// Declare the struct before mapping its fields, because a field can point to the struct itself.
 			typeDeclarations.AppendLine ($"typedef struct {mapped} {mapped};");
 			mappedTypes [type] = mapped;
+			structsInProgress.Add (type.FullName);
 
 			var fields = new StringBuilder ();
 			foreach (var field in instanceFields) {
-				if (!TryMapType (field.FieldType, $"{GetCName (type)}_{field.Name}", out var fieldType, out failure)) {
-					mappedTypes.Remove (type);
+				// A struct can't contain (by value) a struct that isn't completely declared yet (which happens if that struct points to this one).
+				var isIncompleteStruct = field.FieldType is not PointerType && structsInProgress.Contains (field.FieldType.FullName);
+				if (isIncompleteStruct || !TryMapType (field.FieldType, $"{GetCName (type)}_{field.Name}", out var fieldType, out failure)) {
+					if (isIncompleteStruct)
+						failure = type.FullName;
+					structsInProgress.Remove (type.FullName);
+					// Forget the struct, and any pointer to it that was mapped meanwhile.
+					foreach (var key in mappedTypes.Keys.Where (v => v.FullName == type.FullName || v.FullName.StartsWith (type.FullName + "*", StringComparison.Ordinal)).ToArray ())
+						mappedTypes.Remove (key);
 					return false;
 				}
 				AppendDocumentation (fields, field, "\t");
 				fields.Append ('\t').Append (Declare (fieldType, field.Name)).AppendLine (";");
 			}
+
+			structsInProgress.Remove (type.FullName);
 
 			AppendDocumentation (typeDeclarations, type, "");
 			typeDeclarations.AppendLine ($"struct {mapped} {{");
@@ -344,7 +369,7 @@ namespace Xamarin.Linker {
 
 		static bool IsValidCIdentifier (string name)
 		{
-			if (name.Length == 0 || char.IsDigit (name [0]))
+			if (name.Length == 0 || char.IsDigit (name [0]) || cKeywords.Contains (name))
 				return false;
 			return name.All (c => c == '_' || (c < 128 && char.IsLetterOrDigit (c)));
 		}

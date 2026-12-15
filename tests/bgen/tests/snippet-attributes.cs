@@ -51,6 +51,9 @@ namespace NS {
 	interface ConstructorNotOptimizable : INSCoding {
 		[Export ("initWithValue:")]
 		NativeHandle Constructor (int value);
+
+		[Wrap ("base (NSObjectFlag.Empty)")]
+		NativeHandle Constructor (bool value);
 	}
 
 	[BaseType (typeof (NSObject))]
@@ -58,5 +61,8 @@ namespace NS {
 	interface ConstructorOptimizable : INSCoding {
 		[Export ("initWithValue:")]
 		NativeHandle Constructor (int value);
+
+		[Wrap ("base (NSObjectFlag.Empty)")]
+		NativeHandle Constructor (bool value);
 	}
 }

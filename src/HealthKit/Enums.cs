@@ -744,16 +744,17 @@ namespace HealthKit {
 		Postprandial,
 	}
 
-	/// <summary>Enumerates the testing process used for establishing VO2 Max.</summary>
+	/// <summary>Enumerates the tests used to establish a VO2 max value.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKVO2MaxTestType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The user exercised to their physical limit, and their actual VO2 max was measured.</summary>
 		MaxExercise = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A specific test protocol was used to calculate and correlate a predicted VO2 max.</summary>
 		PredictionSubMaxExercise,
-		/// <summary>To be added.</summary>
+		/// <summary>A non-exercise equation based on user metrics was used to calculate a predicted VO2 max.</summary>
 		PredictionNonExercise,
+		/// <summary>A step test protocol was used to calculate and correlate a predicted VO2 max.</summary>
 		[iOS (26, 0), TV (26, 0), MacCatalyst (26, 0), Mac (26, 0)]
 		PredictionStepTest,
 	}

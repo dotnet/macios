@@ -633,7 +633,6 @@ F:HealthKit.HKQuantityTypeIdentifier.WalkingSpeed
 F:HealthKit.HKQuantityTypeIdentifier.WalkingStepLength
 F:HealthKit.HKQuantityTypeIdentifier.WaterTemperature
 F:HealthKit.HKQuantityTypeIdentifier.WorkoutEffortScore
-F:HealthKit.HKVO2MaxTestType.PredictionStepTest
 F:HomeKit.HMAccessoryCategoryType.AirPort
 F:HomeKit.HMAccessoryCategoryType.AudioReceiver
 F:HomeKit.HMAccessoryCategoryType.Speaker

@@ -3911,7 +3911,6 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/GameSave.framework/GameSave",
 			"/System/Library/Frameworks/GameplayKit.framework/GameplayKit",
 			"/System/Library/Frameworks/GLKit.framework/GLKit",
-			"/System/Library/Frameworks/GSS.framework/GSS",
 			"/System/Library/Frameworks/HealthKit.framework/HealthKit",
 			"/System/Library/Frameworks/HealthKitUI.framework/HealthKitUI",
 			"/System/Library/Frameworks/HomeKit.framework/HomeKit",
@@ -4031,13 +4030,13 @@ namespace Xamarin.Tests {
 		static string [] expectedFrameworks_iOS_None_Mono = [
 			.. expectedFrameworks_iOS_None,
 			"/System/Library/Frameworks/CryptoKit.framework/CryptoKit",
+			"/System/Library/Frameworks/GSS.framework/GSS",
 		];
 
 		static string [] expectedFrameworks_iOS_Full = [
 			"/System/Library/Frameworks/CFNetwork.framework/CFNetwork",
 			"/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
 			"/System/Library/Frameworks/Foundation.framework/Foundation",
-			"/System/Library/Frameworks/GSS.framework/GSS",
 			"/System/Library/Frameworks/Security.framework/Security",
 			"/System/Library/Frameworks/UIKit.framework/UIKit",
 			"/usr/lib/libc++.1.dylib",
@@ -4046,7 +4045,10 @@ namespace Xamarin.Tests {
 			"/usr/lib/libSystem.B.dylib",
 		];
 
-		static string [] expectedFrameworks_iOS_Full_Mono = expectedFrameworks_iOS_Full;
+		static string [] expectedFrameworks_iOS_Full_Mono = [
+			.. expectedFrameworks_iOS_Full,
+			"/System/Library/Frameworks/GSS.framework/GSS",
+		];
 
 		static string [] expectedFrameworks_tvOS_None = [
 			"/System/Library/Frameworks/Accelerate.framework/Accelerate",
@@ -4475,7 +4477,6 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/ExternalAccessory.framework/ExternalAccessory",
 			"/System/Library/Frameworks/FileProvider.framework/Versions/A/FileProvider",
 			"/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
-			"/System/Library/Frameworks/GSS.framework/Versions/A/GSS",
 			"/System/Library/Frameworks/HealthKit.framework/Versions/A/HealthKit",
 			"/System/Library/Frameworks/IdentityLookup.framework/Versions/A/IdentityLookup",
 			"/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO",
@@ -4548,6 +4549,7 @@ namespace Xamarin.Tests {
 		static string [] expectedFrameworks_MacCatalyst_None_Mono = [
 			.. expectedFrameworks_MacCatalyst_None,
 			"/System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit",
+			"/System/Library/Frameworks/GSS.framework/Versions/A/GSS",
 		];
 
 		static string [] expectedFrameworks_MacCatalyst_Full = [
@@ -4558,7 +4560,6 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
 			"/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
 			"/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
-			"/System/Library/Frameworks/GSS.framework/Versions/A/GSS",
 			"/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore",
 			"/System/Library/Frameworks/Security.framework/Versions/A/Security",
 			"/usr/lib/libc++.1.dylib",
@@ -4567,7 +4568,10 @@ namespace Xamarin.Tests {
 			"/usr/lib/libSystem.B.dylib",
 		];
 
-		static string [] expectedFrameworks_MacCatalyst_Full_Mono = expectedFrameworks_MacCatalyst_Full;
+		static string [] expectedFrameworks_MacCatalyst_Full_Mono = [
+			.. expectedFrameworks_MacCatalyst_Full,
+			"/System/Library/Frameworks/GSS.framework/Versions/A/GSS",
+		];
 
 		static string [] expectedFrameworks_iOS_None_CoreCLR = [
 			.. coreclrFrameworks_iOS,

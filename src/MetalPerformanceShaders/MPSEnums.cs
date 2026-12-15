@@ -595,19 +595,20 @@ namespace MetalPerformanceShaders {
 		Float = 1uL << 0,
 	}
 
+	/// <summary>Enumerates options for batch normalization. Values can be combined.</summary>
 	[Flags]
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum MPSCnnBatchNormalizationFlags : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The default settings.</summary>
 		Default = 0x0,
-		/// <summary>To be added.</summary>
+		/// <summary>Calculate the statistics if another node consumes the gradient node (when training); otherwise use the values from the data source. This is the default.</summary>
 		CalculateStatisticsAutomatic = Default,
-		/// <summary>To be added.</summary>
+		/// <summary>Always calculate the statistics.</summary>
 		CalculateStatisticsAlways = 0x1,
-		/// <summary>To be added.</summary>
+		/// <summary>Never calculate the statistics; use the predefined values from the data source instead.</summary>
 		CalculateStatisticsNever = 0x2,
-		/// <summary>To be added.</summary>
+		/// <summary>The mask for the statistics calculation bits.</summary>
 		CalculateStatisticsMask = 0x3,
 	}
 

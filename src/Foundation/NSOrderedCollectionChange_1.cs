@@ -60,7 +60,10 @@ namespace Foundation {
 			GC.KeepAlive (anObject);
 		}
 
-		/// <summary>Gets the inserted or removed object, or <see langword="null" /> if it is omitted.</summary>
-		public new TKey? Object => Runtime.GetINativeObject<TKey> (_Object, false);
+		internal static TKey? GetObject (NativeHandle handle)
+			=> handle == NSNull.NullHandle && NSNull.Null is not TKey ? null : Runtime.GetINativeObject<TKey> (handle, false);
+
+		/// <summary>Gets the inserted or removed object, or <see langword="null" /> if it is omitted or is an <see cref="NSNull" /> incompatible with <typeparamref name="TKey" />.</summary>
+		public new TKey? Object => GetObject (_Object);
 	}
 }

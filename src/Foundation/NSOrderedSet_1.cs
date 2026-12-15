@@ -298,7 +298,7 @@ namespace Foundation {
 				throw new ArgumentNullException (nameof (equivalenceTest));
 
 			unsafe {
-				using var block = NSOrderedCollectionDifference.CreateEquivalenceTestBlock ((first, second) => equivalenceTest (Runtime.GetINativeObject<TKey> (first, false), Runtime.GetINativeObject<TKey> (second, false)));
+				using var block = NSOrderedCollectionDifference.CreateEquivalenceTestBlock ((first, second) => equivalenceTest (NSOrderedCollectionChange<TKey>.GetObject (first), NSOrderedCollectionChange<TKey>.GetObject (second)));
 				return Runtime.GetNSObject<NSOrderedCollectionDifference<TKey>> (_GetDifference (other, options, &block));
 			}
 		}

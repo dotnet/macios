@@ -103,6 +103,46 @@ namespace MonoTouchFixtures.Foundation {
 			Assert.That (difference?.Insertions [0].Object?.Handle, Is.EqualTo (second.Handle), "Inserted object");
 		}
 
+		[TestCase (false)]
+		[TestCase (true)]
+		public void NullElements (bool useOrderedSet)
+		{
+			using var first = new NSString ("First");
+			var nsNull = NSNull.Null;
+			CheckNullElements<NSString> (first, null, useOrderedSet);
+			CheckNullElements<NSObject> (first, nsNull, useOrderedSet);
+		}
+
+		static void CheckNullElements<TKey> (TKey first, TKey expectedNull, bool useOrderedSet) where TKey : class, INativeObject
+		{
+			var nullCalls = 0;
+			NSOrderedCollectionDifferenceEquivalenceTest<TKey> compare = (a, b) => {
+				if (Equals (a, expectedNull) && Equals (b, first) || Equals (a, first) && Equals (b, expectedNull))
+					nullCalls++;
+				return Equals (a, b);
+			};
+			using var originalArray = NSArray<TKey>.FromNSObjects (first);
+			using var changedArray = NSArray<TKey>.FromNSObjects (new TKey [] { null });
+			using var originalSet = new NSOrderedSet<TKey> (first);
+			using var changedSet = new NSOrderedSet<TKey> (new TKey [] { null });
+			using var difference = useOrderedSet
+				? changedSet.GetDifference (originalSet, 0, compare)
+				: changedArray.GetDifferenceFromArray (originalArray, 0, compare);
+			Assert.That (nullCalls, Is.GreaterThan (0), "Null callback count");
+			Assert.That (difference.Insertions.Length, Is.EqualTo (1), "Insertion count");
+			Assert.That (difference.Insertions [0].Object, Is.EqualTo (expectedNull), "Inserted null object");
+			Assert.That (difference.Removals [0].Object, Is.EqualTo (first), "Removed object");
+		}
+
+		[Test]
+		public void CompatibleNSNullObject ()
+		{
+			using var inserts = new NSIndexSet (0);
+			using var removes = new NSIndexSet ();
+			using var difference = new NSOrderedCollectionDifference<NSNull> (inserts, new [] { NSNull.Null }, removes, null);
+			Assert.That (difference.Insertions [0].Object, Is.SameAs (NSNull.Null), "Compatible null object");
+		}
+
 		[Test]
 		public void ApplyDifferences ()
 		{

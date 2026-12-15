@@ -4509,6 +4509,9 @@ namespace Registrar {
 				return classes;
 
 			foreach (var type in types) {
+				// Declaring or adopting a protocol doesn't reference any native symbols from the protocol's framework.
+				if (type.IsProtocol)
+					continue;
 				if (ShouldSkipRegistrarClass (type, classesToKeep, classesWithTrampolines) ||
 					!ShouldGenerateRegistrarImplementation (type, IsPlatformType (type.Type)))
 					continue;

@@ -224,6 +224,7 @@ namespace Xamarin.Linker {
 		bool TryMapType (TypeReference type, string nameHint, out string mapped, out string failure)
 		{
 			failure = "";
+			type = StripModifiers (type);
 			// By-reference types (for instance 'ref Point' in a function pointer signature) aren't supported.
 			if (type is ByReferenceType) {
 				mapped = "";
@@ -238,6 +239,9 @@ namespace Xamarin.Linker {
 					return false;
 				// Pointers can always be null.
 				mapped = elementType + " * _Nullable";
+				// Like function pointer types, pointers to them (and pointers to such pointers) aren't cached, because their name doesn't identify the types in the signature.
+				if (StripModifiers (pointerType.ElementType) is FunctionPointerType || pointerType.ElementType is PointerType && !mappedTypes.ContainsKey (pointerType.ElementType))
+					return true;
 			} else if (type is FunctionPointerType functionPointer) {
 				if (!TryMapType (functionPointer.ReturnType, nameHint + "_Return", out var returnType, out failure))
 					return false;
@@ -413,13 +417,18 @@ namespace Xamarin.Linker {
 		// Returns the structs a field type references. A null entry means that the type isn't supported.
 		static IEnumerable<TypeDefinition?> GetReferencedTypes (TypeReference type)
 		{
+			type = StripModifiers (type);
 			// By-reference types (for instance 'ref Point' in a function pointer signature) aren't supported.
 			if (type is ByReferenceType) {
 				yield return null;
 				yield break;
 			}
 			while (type is PointerType pointer)
-				type = pointer.ElementType;
+				type = StripModifiers (pointer.ElementType);
+			if (type is ByReferenceType) {
+				yield return null;
+				yield break;
+			}
 			if (type is FunctionPointerType functionPointer) {
 				foreach (var t in GetReferencedTypes (functionPointer.ReturnType))
 					yield return t;
@@ -466,6 +475,14 @@ namespace Xamarin.Linker {
 				}
 			}
 			return false;
+		}
+
+		// Removes modifiers such as 'modreq (InAttribute)' (used for 'in' parameters in function pointer signatures).
+		static TypeReference StripModifiers (TypeReference type)
+		{
+			while (type is IModifierType modifier)
+				type = modifier.ElementType;
+			return type;
 		}
 
 		// Identifies a type, including the assembly it's defined in (two assemblies can have types with the same name).

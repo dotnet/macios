@@ -123,20 +123,23 @@ namespace HealthKit {
 	}
 
 	// NSInteger -> HKObjectType.h
-	/// <summary>Enumerates whether an <see cref="HealthKit.HKQuantityType" /> is a cumulative measure (for instance, "active energy burned") or a discrete value (such as "blood alcohol content").</summary>
+	/// <summary>Enumerates how the samples of an <see cref="HealthKit.HKQuantityType" /> can be aggregated over time, for instance by summing a cumulative measure such as "active energy burned", or by averaging a discrete value such as "blood alcohol content".</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKQuantityAggregationStyle : long {
-		/// <summary>The data are cumulative.</summary>
+		/// <summary>The samples can be summed over a time interval.</summary>
 		Cumulative = 0,
+		/// <summary>The samples can be averaged over a time interval using the arithmetic mean.</summary>
 		[MacCatalyst (13, 1)]
 		DiscreteArithmetic,
-		/// <summary>The data is a single value.</summary>
+		/// <summary>The samples can be averaged over a time interval using the arithmetic mean. Use <see cref="DiscreteArithmetic" /> instead.</summary>
 		[Deprecated (PlatformName.iOS, 13, 0, message: "Use 'HKQuantityAggregationStyle.DiscreteArithmetic'.")]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'HKQuantityAggregationStyle.DiscreteArithmetic'.")]
 		Discrete = DiscreteArithmetic,
+		/// <summary>The samples can be averaged over a time interval using a temporally weighted integration function.</summary>
 		[MacCatalyst (13, 1)]
 		DiscreteTemporallyWeighted,
+		/// <summary>The samples can be combined over a time interval by computing the equivalent continuous sound level, as defined in IEC 61672-1.</summary>
 		[MacCatalyst (13, 1)]
 		DiscreteEquivalentContinuousLevel,
 	}

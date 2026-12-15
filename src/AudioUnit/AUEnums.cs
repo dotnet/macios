@@ -153,60 +153,61 @@ namespace AudioUnit {
 	/// <summary>The unit of measure used by an audio unit parameter.</summary>
 	public enum AudioUnitParameterUnit // UInt32 AudioUnitParameterUnit
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>A value without a specific unit, usually between 0.0 and 1.0.</summary>
 		Generic = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>An integer value, for example the index of a menu item.</summary>
 		Indexed = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A Boolean value, where 0.0 means <see langword="false" /> and any other value means <see langword="true" />.</summary>
 		Boolean = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>A percentage, usually from 0 to 100, but sometimes from -50 to +50.</summary>
 		Percent = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>An absolute or relative time, in seconds.</summary>
 		Seconds = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>A number of sample frames, where one sample frame is 1.0 divided by the sample rate in seconds.</summary>
 		SampleFrames = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>A phase, from -180 to 180 degrees.</summary>
 		Phase = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>A rate multiplier, for example for playback speed (2.0 means twice as fast).</summary>
 		Rate = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>An absolute frequency or pitch, in cycles per second.</summary>
 		Hertz = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>A relative pitch, in cents.</summary>
 		Cents = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>A relative pitch, in semitones. This is useful for coarse detuning.</summary>
 		RelativeSemiTones = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>An absolute pitch, as a MIDI note number. The exact frequency may depend on the tuning table.</summary>
 		MIDINoteNumber = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>A generic MIDI controller value, from 0 to 127.</summary>
 		MIDIController = 12,
-		/// <summary>To be added.</summary>
+		/// <summary>A logarithmic relative gain, in decibels.</summary>
 		Decibels = 13,
-		/// <summary>To be added.</summary>
+		/// <summary>A linear relative gain.</summary>
 		LinearGain = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>An angle, from -180 to 180 degrees. This is similar to <see cref="Phase" />, but more general, for example for a 3D coordinate system.</summary>
 		Degrees = 15,
-		/// <summary>To be added.</summary>
+		/// <summary>A crossfade between two sources, from 0 to 100, where the sources are mixed according to <c>sqrt(x)</c> and <c>sqrt(1.0 - x)</c>.</summary>
 		EqualPowerCrossfade = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>A mixer fader value, from 0.0 to 1.0, where the linear gain is <c>pow(x, 3.0)</c> to simulate the response of a mixer channel fader.</summary>
 		MixerFaderCurve1 = 17,
-		/// <summary>To be added.</summary>
+		/// <summary>A standard left to right mixer pan.</summary>
 		Pan = 18,
-		/// <summary>To be added.</summary>
+		/// <summary>A distance, in meters.</summary>
 		Meters = 19,
-		/// <summary>To be added.</summary>
+		/// <summary>An absolute frequency, in cents, where <c>absoluteCents = 1200 * log2(f / 440) + 6900</c> for a frequency <c>f</c> in hertz.</summary>
 		AbsoluteCents = 20,
-		/// <summary>To be added.</summary>
+		/// <summary>A relative pitch, in octaves, where 1 octave is 1200 cents.</summary>
 		Octaves = 21,
-		/// <summary>To be added.</summary>
+		/// <summary>A tempo, in beats per minute.</summary>
 		BPM = 22,
-		/// <summary>To be added.</summary>
+		/// <summary>A time relative to the tempo, in beats. For example, 1.0 at 120 BPM is half a second.</summary>
 		Beats = 23,
-		/// <summary>To be added.</summary>
+		/// <summary>A time, in milliseconds.</summary>
 		Milliseconds = 24,
-		/// <summary>To be added.</summary>
+		/// <summary>A ratio, for example a compression or expansion ratio.</summary>
 		Ratio = 25,
-		/// <summary>To be added.</summary>
+		/// <summary>A custom unit, for parameters that present a custom unit name.</summary>
 		CustomUnit = 26,
+		/// <summary>A generic MIDI 2.0 controller value, with a 32-bit range.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		MIDI2Controller = 27,
 	}

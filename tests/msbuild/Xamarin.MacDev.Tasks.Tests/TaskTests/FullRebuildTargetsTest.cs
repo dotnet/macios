@@ -32,8 +32,9 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			var tmpdir = Cache.CreateTemporaryDirectory ();
 			var appBundle = Path.Combine (tmpdir, "bin", "App.app");
 			var intermediate = Path.Combine (tmpdir, "obj") + Path.DirectorySeparatorChar;
-			var archive = Path.Combine (tmpdir, "package", "Binding.resources.zip");
-			Directory.CreateDirectory (Path.GetDirectoryName (archive)!);
+			var packageDirectory = Path.Combine (tmpdir, "package");
+			var archive = Path.Combine (packageDirectory, "Binding.resources.zip");
+			Directory.CreateDirectory (packageDirectory);
 			File.WriteAllText (archive, "archive");
 
 			var root = ProjectRootElement.Create (Engine.ProjectCollection);
@@ -42,6 +43,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			properties.AddProperty ("_CanOutputAppBundle", "true");
 			properties.AddProperty ("IsMacEnabled", "true");
 			properties.AddProperty ("DeviceSpecificIntermediateOutputPath", intermediate);
+			properties.AddProperty ("DeviceSpecificOutputPath", Path.Combine (tmpdir, "bin") + Path.DirectorySeparatorChar);
 			properties.AddProperty ("_AppBundlePath", appBundle);
 			properties.AddProperty ("_AppBundleName", "App");
 			var tasksAssembly = typeof (Microsoft.Build.Tasks.Hash).Assembly.Location;
@@ -52,7 +54,9 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			root.AddTarget ("ResolveReferences");
 			root.AddItem ("ReferenceCopyLocalPaths", archive);
 
-			var linkOutput = Path.Combine (intermediate, "nativelibraries", "App");
+			var linkOutputDirectory = Path.Combine (intermediate, "nativelibraries");
+			var linkOutput = Path.Combine (linkOutputDirectory, "App");
+			var embedStamp = Path.Combine (tmpdir, "bin", "embed-ondemandresources.stamp");
 			void Build (string message)
 			{
 				var project = new Project (root, null, null, Engine.ProjectCollection);
@@ -64,8 +68,9 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			{
 				Directory.CreateDirectory (appBundle);
 				File.WriteAllText (Path.Combine (appBundle, "App"), "executable");
-				Directory.CreateDirectory (Path.GetDirectoryName (linkOutput)!);
+				Directory.CreateDirectory (linkOutputDirectory);
 				File.WriteAllText (linkOutput, "executable");
+				File.WriteAllText (embedStamp, "embedded resources");
 			}
 
 			CreateBuildOutput ();
@@ -75,11 +80,15 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Build ("Unchanged build");
 			Assert.That (appBundle, Does.Exist, "Unchanged build keeps the app bundle");
 			Assert.That (linkOutput, Does.Exist, "Unchanged build keeps the native link output");
+			Assert.That (embedStamp, Does.Exist, "Unchanged build keeps the ODR stamp");
 
-			File.SetLastWriteTimeUtc (archive, File.GetLastWriteTimeUtc (archive).AddDays (-1));
+			var lastWriteTime = File.GetLastWriteTimeUtc (archive);
+			File.AppendAllText (archive, "changed");
+			File.SetLastWriteTimeUtc (archive, lastWriteTime);
 			Build ("Changed archive");
 			Assert.That (appBundle, Does.Not.Exist, "A changed archive throws away the app bundle");
 			Assert.That (linkOutput, Does.Not.Exist, "A changed archive throws away the native link output");
+			Assert.That (embedStamp, Does.Not.Exist, "A changed archive invalidates ODR embedding");
 
 			CreateBuildOutput ();
 			Build ("Unchanged build after a full rebuild");

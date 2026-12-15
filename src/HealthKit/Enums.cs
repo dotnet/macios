@@ -275,7 +275,7 @@ namespace HealthKit {
 		Cycling,
 		/// <summary>Dance.</summary>
 		Dance,
-		/// <summary>Developers should not use this deprecated field. Developers should use 'HKWorkoutActivityType.Dance', 'HKWorkoutActivityType.Barre', or 'HKWorkoutActivityType.Pilates'.</summary>
+		/// <summary>Dance-inspired training. Use <see cref="Dance" />, <see cref="Barre" />, or <see cref="Pilates" /> instead.</summary>
 		[Deprecated (PlatformName.iOS, 10, 0, message: "Use 'HKWorkoutActivityType.Dance', 'HKWorkoutActivityType.Barre', or 'HKWorkoutActivityType.Pilates'.")]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'HKWorkoutActivityType.Dance', 'HKWorkoutActivityType.Barre', or 'HKWorkoutActivityType.Pilates'.")]
 		DanceInspiredTraining,
@@ -365,77 +365,86 @@ namespace HealthKit {
 		Wrestling,
 		/// <summary>Yoga.</summary>
 		Yoga,
-		/// <summary>To be added.</summary>
+		/// <summary>Barre workouts.</summary>
 		[MacCatalyst (13, 1)]
 		Barre,
-		/// <summary>To be added.</summary>
+		/// <summary>Core training.</summary>
 		[MacCatalyst (13, 1)]
 		CoreTraining,
-		/// <summary>To be added.</summary>
+		/// <summary>Cross-country skiing.</summary>
 		[MacCatalyst (13, 1)]
 		CrossCountrySkiing,
-		/// <summary>To be added.</summary>
+		/// <summary>Downhill skiing.</summary>
 		[MacCatalyst (13, 1)]
 		DownhillSkiing,
-		/// <summary>To be added.</summary>
+		/// <summary>Flexibility training, such as stretching.</summary>
 		[MacCatalyst (13, 1)]
 		Flexibility,
-		/// <summary>To be added.</summary>
+		/// <summary>High-intensity interval training (HIIT).</summary>
 		[MacCatalyst (13, 1)]
 		HighIntensityIntervalTraining,
-		/// <summary>To be added.</summary>
+		/// <summary>Jumping rope.</summary>
 		[MacCatalyst (13, 1)]
 		JumpRope,
-		/// <summary>To be added.</summary>
+		/// <summary>Kickboxing.</summary>
 		[MacCatalyst (13, 1)]
 		Kickboxing,
-		/// <summary>To be added.</summary>
+		/// <summary>Pilates.</summary>
 		[MacCatalyst (13, 1)]
 		Pilates,
-		/// <summary>To be added.</summary>
+		/// <summary>Snowboarding.</summary>
 		[MacCatalyst (13, 1)]
 		Snowboarding,
-		/// <summary>To be added.</summary>
+		/// <summary>Climbing stairs.</summary>
 		[MacCatalyst (13, 1)]
 		Stairs,
-		/// <summary>To be added.</summary>
+		/// <summary>Step training.</summary>
 		[MacCatalyst (13, 1)]
 		StepTraining,
-		/// <summary>To be added.</summary>
+		/// <summary>Pushing a wheelchair at walking pace.</summary>
 		[MacCatalyst (13, 1)]
 		WheelchairWalkPace,
-		/// <summary>To be added.</summary>
+		/// <summary>Pushing a wheelchair at running pace.</summary>
 		[MacCatalyst (13, 1)]
 		WheelchairRunPace,
-		/// <summary>To be added.</summary>
+		/// <summary>Tai chi.</summary>
 		[MacCatalyst (13, 1)]
 		TaiChi,
-		/// <summary>To be added.</summary>
+		/// <summary>Mixed cardio training.</summary>
 		[MacCatalyst (13, 1)]
 		MixedCardio,
-		/// <summary>To be added.</summary>
+		/// <summary>Hand cycling.</summary>
 		[MacCatalyst (13, 1)]
 		HandCycling,
+		/// <summary>Disc sports, such as Ultimate and disc golf.</summary>
 		[MacCatalyst (13, 1)]
 		DiscSports,
+		/// <summary>Fitness gaming.</summary>
 		[MacCatalyst (13, 1)]
 		FitnessGaming,
+		/// <summary>Cardio dance.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		CardioDance = 77,
+		/// <summary>Dances done in social settings, such as swing, salsa, and folk dances.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		SocialDance = 78,
+		/// <summary>Pickleball.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Pickleball = 79,
+		/// <summary>Low-intensity stretching and mobility exercises following a more vigorous workout.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Cooldown = 80,
+		/// <summary>A multisport workout that combines swimming, cycling, and running, such as a triathlon.</summary>
 		[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 		SwimBikeRun = 82,
+		/// <summary>The transition between the activities of a multisport workout.</summary>
 		[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 		Transition = 83,
+		/// <summary>Underwater diving.</summary>
 		[MacCatalyst (17, 0), iOS (17, 0), NoTV]
 		UnderwaterDiving,
 		/// <summary>Another kind of workout.</summary>

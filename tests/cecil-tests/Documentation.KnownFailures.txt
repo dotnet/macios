@@ -637,15 +637,6 @@ F:HealthKit.HKQuantityTypeIdentifier.WalkingStepLength
 F:HealthKit.HKQuantityTypeIdentifier.WaterTemperature
 F:HealthKit.HKQuantityTypeIdentifier.WorkoutEffortScore
 F:HealthKit.HKVO2MaxTestType.PredictionStepTest
-F:HealthKit.HKWorkoutActivityType.CardioDance
-F:HealthKit.HKWorkoutActivityType.Cooldown
-F:HealthKit.HKWorkoutActivityType.DiscSports
-F:HealthKit.HKWorkoutActivityType.FitnessGaming
-F:HealthKit.HKWorkoutActivityType.Pickleball
-F:HealthKit.HKWorkoutActivityType.SocialDance
-F:HealthKit.HKWorkoutActivityType.SwimBikeRun
-F:HealthKit.HKWorkoutActivityType.Transition
-F:HealthKit.HKWorkoutActivityType.UnderwaterDiving
 F:HomeKit.HMAccessoryCategoryType.AirPort
 F:HomeKit.HMAccessoryCategoryType.AudioReceiver
 F:HomeKit.HMAccessoryCategoryType.Speaker

@@ -144,6 +144,7 @@ namespace Microsoft.Macios.Analyzers.Tests {
 		}
 
 		[TestCase ("public new virtual NSObject Copy (NSZone zone) => base.Copy (zone);", false)]
+		[TestCase ("[Export (\"other:\")] public new virtual NSObject Copy (NSZone zone) => base.Copy (zone);", true)]
 		[TestCase ("public new virtual NSObject Copy (object zone) => this;", true)]
 		[TestCase ("public new virtual object Copy (NSZone zone) => this;", true)]
 		public async Task InheritedProtocolCopy (string implementation, bool expectWarning)

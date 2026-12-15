@@ -116,14 +116,15 @@ namespace Microsoft.Macios.Analyzers {
 			var root = method;
 			while (root.OverriddenMethod is not null)
 				root = root.OverriddenMethod;
-			if (HasCopyExport (root, export))
-				return true;
+			var rootExport = GetExportAttribute (root, export);
+			if (rootExport is not null)
+				return IsCopyExport (rootExport);
 
 			foreach (var protocol in method.ContainingType.AllInterfaces) {
 				if (!protocol.GetAttributes ().Any (attribute => SymbolEqualityComparer.Default.Equals (attribute.AttributeClass, protocolAttribute)))
 					continue;
 				foreach (var member in protocol.GetMembers ().OfType<IMethodSymbol> ()) {
-					if (HasCopyExport (member, export) &&
+					if (IsCopyExport (GetExportAttribute (member, export)) &&
 						(SymbolEqualityComparer.Default.Equals (method.ContainingType.FindImplementationForInterfaceMember (member), method) ||
 						 MatchesProtocolMethod (method, member)))
 						return true;
@@ -147,17 +148,21 @@ namespace Microsoft.Macios.Analyzers {
 			return true;
 		}
 
-		static bool HasCopyExport (IMethodSymbol method, INamedTypeSymbol export)
+		static bool IsCopyExport (AttributeData? attribute)
+		{
+			return attribute is not null && attribute.ConstructorArguments.Length > 0 &&
+				attribute.ConstructorArguments [0].Value is "copyWithZone:";
+		}
+
+		static AttributeData? GetExportAttribute (IMethodSymbol method, INamedTypeSymbol export)
 		{
 			foreach (var attribute in method.GetAttributes ()) {
-				if (attribute.ConstructorArguments.Length == 0 || attribute.ConstructorArguments [0].Value is not "copyWithZone:")
-					continue;
 				for (var type = attribute.AttributeClass; type is not null; type = type.BaseType) {
 					if (SymbolEqualityComparer.Default.Equals (type, export))
-						return true;
+						return attribute;
 				}
 			}
-			return false;
+			return null;
 		}
 	}
 }

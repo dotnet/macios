@@ -13,72 +13,111 @@ using UIKit;
 
 namespace PushToTalk {
 
+	/// <summary>Enumerates why a channel was joined.</summary>
 	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum PTChannelJoinReason : long {
+		/// <summary>The app requested to join the channel.</summary>
 		DeveloperRequest = 0,
+		/// <summary>The channel was restored.</summary>
 		ChannelRestoration = 1,
 	}
 
+	/// <summary>Enumerates why a channel was left.</summary>
 	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum PTChannelLeaveReason : long {
+		/// <summary>The reason is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The user requested to leave the channel.</summary>
 		UserRequest = 1,
+		/// <summary>The app requested to leave the channel.</summary>
 		DeveloperRequest = 2,
+		/// <summary>A system policy caused the channel to be left.</summary>
 		SystemPolicy = 3,
 	}
 
+	/// <summary>Enumerates what requested a transmission on a channel.</summary>
 	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum PTChannelTransmitRequestSource : long {
+		/// <summary>The source is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The user requested the transmission.</summary>
 		UserRequest = 1,
+		/// <summary>The app requested the transmission.</summary>
 		DeveloperRequest = 2,
+		/// <summary>The transmission was requested with a hands-free button.</summary>
 		HandsfreeButton = 3,
 	}
 
+	/// <summary>Enumerates the status of the push-to-talk service.</summary>
 	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum PTServiceStatus : long {
+		/// <summary>The service is ready.</summary>
 		Ready,
+		/// <summary>The service is connecting.</summary>
 		Connecting,
+		/// <summary>The service is unavailable.</summary>
 		Unavailable,
 	}
 
+	/// <summary>Enumerates the transmission modes of a channel.</summary>
 	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum PTTransmissionMode : long {
+		/// <summary>Participants can send and receive at the same time.</summary>
 		FullDuplex,
+		/// <summary>Participants take turns sending and receiving.</summary>
 		HalfDuplex,
+		/// <summary>Participants can only receive.</summary>
 		ListenOnly,
 	}
 
+	/// <summary>Enumerates the errors that can occur when creating a push-to-talk channel manager.</summary>
 	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	[ErrorDomain ("PTInstantiationErrorDomain")]
 	public enum PTInstantiationError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 0,
+		/// <summary>The platform isn't supported.</summary>
 		InvalidPlatform = 1,
+		/// <summary>The app is missing the required background mode.</summary>
 		MissingBackgroundMode = 2,
+		/// <summary>The app is missing the push server environment.</summary>
 		MissingPushServerEnvironment = 3,
+		/// <summary>The app is missing a required entitlement.</summary>
 		MissingEntitlement = 4,
+		/// <summary>The creation is already in progress.</summary>
 		InstantiationAlreadyInProgress = 5,
 	}
 
+	/// <summary>Enumerates the errors that can occur with a push-to-talk channel.</summary>
 	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	[ErrorDomain ("PTChannelErrorDomain")]
 	public enum PTChannelError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 0,
+		/// <summary>The channel wasn't found.</summary>
 		ChannelNotFound = 1,
+		/// <summary>The limit on the number of channels was reached.</summary>
 		ChannelLimitReached = 2,
+		/// <summary>A call is active.</summary>
 		CallActive = 3,
+		/// <summary>A transmission is already in progress.</summary>
 		TransmissionInProgress = 4,
+		/// <summary>The transmission wasn't found.</summary>
 		TransmissionNotFound = 5,
+		/// <summary>The app isn't in the foreground.</summary>
 		AppNotForeground = 6,
+		/// <summary>A device management restriction prevents the operation.</summary>
 		DeviceManagementRestriction = 7,
+		/// <summary>A Screen Time restriction prevents the operation.</summary>
 		ScreenTimeRestriction = 8,
+		/// <summary>The transmission isn't allowed.</summary>
 		TransmissionNotAllowed = 9,
 	}
 

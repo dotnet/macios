@@ -17,6 +17,7 @@ namespace Xamarin.MacDev.Tasks {
 	// We do this because we hand the runtime configuration directly to the runtime (bypassing hostfxr), and
 	// hostfxr is what would normally merge the dev file (which contains Debug-only switches such as Hot Reload)
 	// into the main runtime configuration. The dev values win, matching hostfxr's behavior.
+	[MSBuildMultiThreadableTask]
 	public class MergeRuntimeConfigFiles : XamarinTask {
 		[Required]
 		public string RuntimeConfigFile { get; set; } = "";
@@ -26,15 +27,14 @@ namespace Xamarin.MacDev.Tasks {
 		[Required]
 		public string OutputFile { get; set; } = "";
 
-		static readonly JsonDocumentOptions documentOptions = new JsonDocumentOptions {
-			AllowTrailingCommas = true,
-			CommentHandling = JsonCommentHandling.Skip,
-		};
-
 		JsonNode? TryParse (string path)
 		{
 			try {
-				using var stream = File.OpenRead (path);
+				var documentOptions = new JsonDocumentOptions {
+					AllowTrailingCommas = true,
+					CommentHandling = JsonCommentHandling.Skip,
+				};
+				using var stream = File.OpenRead (GetFullPath (path));
 				return JsonNode.Parse (stream, documentOptions: documentOptions);
 			} catch (Exception e) {
 				Log.LogError (MSBStrings.E7186 /* Could not read the runtime configuration file '{0}': {1} */, path, e.Message);
@@ -51,7 +51,7 @@ namespace Xamarin.MacDev.Tasks {
 			}
 
 			var devFile = RuntimeConfigDevFile;
-			if (devFile is not null && devFile.Length > 0 && File.Exists (devFile)) {
+			if (devFile is not null && devFile.Length > 0 && File.Exists (GetFullPath (devFile))) {
 				var devNode = TryParse (devFile);
 				if (devNode is null)
 					return false; // TryParse already logged an error.
@@ -74,11 +74,12 @@ namespace Xamarin.MacDev.Tasks {
 				}
 			}
 
-			var outputDirectory = Path.GetDirectoryName (OutputFile);
+			var outputFile = GetFullPath (OutputFile);
+			var outputDirectory = Path.GetDirectoryName (outputFile);
 			if (outputDirectory is not null && outputDirectory.Length > 0)
 				Directory.CreateDirectory (outputDirectory);
 
-			using (var stream = File.Create (OutputFile))
+			using (var stream = File.Create (outputFile))
 			using (var writer = new Utf8JsonWriter (stream, new JsonWriterOptions { Indented = true }))
 				mainObject.WriteTo (writer);
 

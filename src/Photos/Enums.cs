@@ -499,34 +499,35 @@ namespace Photos {
 		Subtitle,
 	}
 
+	/// <summary>Enumerates the sources from which the user created a Photos project.</summary>
 	[NoiOS]
 	[NoTV]
 	[NoMacCatalyst]
 	[Native]
 	public enum PHProjectCreationSource : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The source of the project is undefined.</summary>
 		Undefined = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The project was created from assets the user selected.</summary>
 		UserSelection = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The project was created from an album.</summary>
 		Album = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The project was created from a memory.</summary>
 		Memory = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The project was created from a moment.</summary>
 		Moment = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The project was created from an existing project.</summary>
 		Project = 20,
-		/// <summary>To be added.</summary>
+		/// <summary>The project was created from an existing book project.</summary>
 		ProjectBook = 21,
-		/// <summary>To be added.</summary>
+		/// <summary>The project was created from an existing calendar project.</summary>
 		ProjectCalendar = 22,
-		/// <summary>To be added.</summary>
+		/// <summary>The project was created from an existing card project.</summary>
 		ProjectCard = 23,
-		/// <summary>To be added.</summary>
+		/// <summary>The project was created from an existing print order project.</summary>
 		ProjectPrintOrder = 24,
-		/// <summary>To be added.</summary>
+		/// <summary>The project was created from an existing slideshow project.</summary>
 		ProjectSlideshow = 25,
-		/// <summary>To be added.</summary>
+		/// <summary>The project was created from an existing project made by a project extension.</summary>
 		ProjectExtension = 26,
 	}
 

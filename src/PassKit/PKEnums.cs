@@ -40,13 +40,15 @@ namespace PassKit {
 	public enum PKPassType : ulong {
 		/// <summary>The pass is a barcode.</summary>
 		Barcode,
+		/// <summary>The pass is stored in the device's secure element, such as a payment card or a transit card.</summary>
 		SecureElement,
-		/// <summary>A payment card.</summary>
+		/// <summary>A payment card. This value is an alias for <see cref="F:PassKit.PKPassType.SecureElement" />.</summary>
 		[NoMac]
 		[Deprecated (PlatformName.iOS, 13, 4, message: "Use 'SecureElement' instead.")]
 		[MacCatalyst (13, 1)]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'SecureElement' instead.")]
 		Payment = SecureElement,
+		/// <summary>Any type of pass. Use this value to match passes of all types.</summary>
 		Any = ulong.MaxValue,
 	}
 

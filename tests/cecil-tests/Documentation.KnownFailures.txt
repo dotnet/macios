@@ -847,8 +847,6 @@ F:ObjCRuntime.NativeHandle.Zero
 F:ObjCRuntime.NMath.E
 F:ObjCRuntime.NMath.PI
 F:PassKit.PKMerchantCapability.InstantFundsOut
-F:PassKit.PKPassType.Any
-F:PassKit.PKPassType.SecureElement
 F:PassKit.PKPaymentButtonStyle.Automatic
 F:PassKit.PKPaymentButtonType.AddMoney
 F:PassKit.PKPaymentButtonType.Book

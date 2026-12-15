@@ -145,21 +145,24 @@ namespace HealthKit {
 	}
 
 	// NSInteger -> HKObjectType.h
-	/// <summary>Enumerates the states of the slumberer: whether they are asleep or merely resting in bed.</summary>
+	/// <summary>Enumerates the sleep states of the user: whether they're in bed, awake, or asleep, and in which sleep stage.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKCategoryValueSleepAnalysis : long {
 		/// <summary>The user is in bed.</summary>
 		InBed,
-		/// <summary>The user is asleep.</summary>
+		/// <summary>The user is asleep, and the sleep stage isn't specified.</summary>
 		Asleep,
-		/// <summary>To be added.</summary>
+		/// <summary>The user is awake.</summary>
 		[MacCatalyst (13, 1)]
 		Awake,
+		/// <summary>The user is in core sleep, which corresponds to stages 1 and 2 of the AASM scoring model.</summary>
 		[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 		AsleepCore = 3,
+		/// <summary>The user is in deep sleep, which corresponds to stage 3 of the AASM scoring model.</summary>
 		[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 		AsleepDeep = 4,
+		/// <summary>The user is in REM sleep, which corresponds to the REM stage of the AASM scoring model.</summary>
 		[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 		AsleepREM = 5,
 	}

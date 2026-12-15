@@ -583,9 +583,6 @@ F:HealthKit.HKCategoryTypeIdentifier.Wheezing
 F:HealthKit.HKCategoryValueMenstrualFlow.None
 F:HealthKit.HKCategoryValueOvulationTestResult.EstrogenSurge
 F:HealthKit.HKCategoryValueOvulationTestResult.LuteinizingHormoneSurge
-F:HealthKit.HKCategoryValueSleepAnalysis.AsleepCore
-F:HealthKit.HKCategoryValueSleepAnalysis.AsleepDeep
-F:HealthKit.HKCategoryValueSleepAnalysis.AsleepREM
 F:HealthKit.HKCharacteristicTypeIdentifier.ActivityMoveMode
 F:HealthKit.HKClinicalTypeIdentifier.ClinicalNoteRecord
 F:HealthKit.HKClinicalTypeIdentifier.CoverageRecord

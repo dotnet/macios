@@ -846,10 +846,6 @@ F:NetworkExtension.NEHotspotConfigurationError.UserUnauthorized
 F:ObjCRuntime.NativeHandle.Zero
 F:ObjCRuntime.NMath.E
 F:ObjCRuntime.NMath.PI
-F:Photos.PHAssetMediaSubtype.PhotoAnimation
-F:Photos.PHAssetMediaSubtype.SmartAlbumSpatial
-F:Photos.PHAssetMediaSubtype.VideoCinematic
-F:Photos.PHAssetMediaSubtype.VideoScreenRecording
 F:Photos.PHAssetResourceType.AdjustmentBasePairedVideo
 F:Photos.PHAssetResourceType.AdjustmentBaseVideo
 F:Photos.PHAssetResourceType.FullSizePairedVideo

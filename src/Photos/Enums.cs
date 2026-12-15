@@ -298,8 +298,10 @@ namespace Photos {
 		/// <summary>A Depth Effect photo.</summary>
 		[MacCatalyst (13, 1)]
 		PhotoDepthEffect = (1 << 4),
+		/// <summary>An animated image, such as a GIF.</summary>
 		[TV (11, 0), Mac (10, 15), iOS (11, 0), MacCatalyst (13, 1)]
 		PhotoAnimation = (1 << 6),
+		/// <summary>Spatial media, such as a spatial photo or video.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		SmartAlbumSpatial = (1 << 10),
 		/// <summary>A streaming video.</summary>
@@ -308,8 +310,10 @@ namespace Photos {
 		VideoHighFrameRate = (1 << 17),
 		/// <summary>A timelapse video.</summary>
 		VideoTimelapse = (1 << 18),
+		/// <summary>A screen recording.</summary>
 		[MacCatalyst (13, 1)]
 		VideoScreenRecording = (1 << 19),
+		/// <summary>A video recorded in Cinematic mode.</summary>
 		VideoCinematic = (1 << 21),
 	}
 

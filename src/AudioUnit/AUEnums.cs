@@ -764,9 +764,9 @@ namespace AudioUnit {
 		Mixer3DReverbBlend = 5,
 		/// <summary>The global reverb gain of the 3D mixer audio unit, in decibels, from -40 to 40.</summary>
 		Mixer3DGlobalReverbGain = 6,
-		/// <summary>The occlusion attenuation of an input bus of the 3D mixer audio unit, in decibels, from -100 to 0. Occlusion is a low-pass filter applied before the reverb send, so it muffles both the direct and the reverb sound. A value of 0 means no filtering.</summary>
+		/// <summary>The occlusion attenuation of an input bus of the 3D mixer audio unit, in decibels at 5 kHz, from -100 to 0. Occlusion is a low-pass filter applied before the reverb send, so it muffles both the direct and the reverb sound. A value of 0 means no filtering.</summary>
 		Mixer3DOcclusionAttenuation = 7,
-		/// <summary>The obstruction attenuation of an input bus of the 3D mixer audio unit, in decibels, from -100 to 0. Obstruction is a low-pass filter applied after the reverb send, so it only muffles the direct sound. A value of 0 means no filtering.</summary>
+		/// <summary>The obstruction attenuation of an input bus of the 3D mixer audio unit, in decibels at 5 kHz, from -100 to 0. Obstruction is a low-pass filter applied after the reverb send, so it only muffles the direct sound. A value of 0 means no filtering.</summary>
 		Mixer3DObstructionAttenuation = 8,
 		/// <summary>The minimum gain of an input or output bus of the 3D mixer audio unit, in decibels, from -120 to 20.</summary>
 		Mixer3DMinGain = 9,
@@ -781,19 +781,19 @@ namespace AudioUnit {
 		/// <summary>The read-only peak hold level after mixing, in decibels, of the first channel of the 3D mixer audio unit. Add the channel number to get the parameter for another channel.</summary>
 		Mixer3DPostPeakHoldLevel = 4000,
 #else
-		/// <summary>Whether an input bus of the 3D mixer audio unit is enabled.</summary>
+		/// <summary>Whether an input bus of the 3D mixer audio unit is enabled. This legacy parameter isn't available on Mac Catalyst.</summary>
 		Mixer3DEnable = 5,
-		/// <summary>The minimum gain constraint of an input bus of the 3D mixer audio unit, from 0 to 1.</summary>
+		/// <summary>The minimum gain constraint of an input bus of the 3D mixer audio unit, from 0 to 1. This legacy parameter isn't available on Mac Catalyst.</summary>
 		Mixer3DMinGain = 6,
-		/// <summary>The maximum gain constraint of an input bus of the 3D mixer audio unit, from 0 to 1.</summary>
+		/// <summary>The maximum gain constraint of an input bus of the 3D mixer audio unit, from 0 to 1. This legacy parameter isn't available on Mac Catalyst.</summary>
 		Mixer3DMaxGain = 7,
-		/// <summary>The dry/wet equal-power reverb blend of an input bus of the 3D mixer audio unit, in percent, from 0 to 100.</summary>
+		/// <summary>The dry/wet equal-power reverb blend of an input bus of the 3D mixer audio unit, in percent, from 0 to 100. This legacy parameter isn't available on Mac Catalyst.</summary>
 		Mixer3DReverbBlend = 8,
-		/// <summary>The global reverb gain of the 3D mixer audio unit, in decibels, from -40 to 40.</summary>
+		/// <summary>The global reverb gain of the 3D mixer audio unit, in decibels, from -40 to 40. This legacy parameter isn't available on Mac Catalyst.</summary>
 		Mixer3DGlobalReverbGain = 9,
-		/// <summary>The occlusion attenuation of an input bus of the 3D mixer audio unit, in decibels, from -100 to 0. Occlusion is a low-pass filter applied before the reverb send, so it muffles both the direct and the reverb sound. A value of 0 means no filtering.</summary>
+		/// <summary>The occlusion attenuation of an input bus of the 3D mixer audio unit, in decibels at 5 kHz, from -100 to 0. Occlusion is a low-pass filter applied before the reverb send, so it muffles both the direct and the reverb sound. A value of 0 means no filtering. This legacy parameter isn't available on Mac Catalyst.</summary>
 		Mixer3DOcclusionAttenuation = 10,
-		/// <summary>The obstruction attenuation of an input bus of the 3D mixer audio unit, in decibels, from -100 to 0. Obstruction is a low-pass filter applied after the reverb send, so it only muffles the direct sound. A value of 0 means no filtering.</summary>
+		/// <summary>The obstruction attenuation of an input bus of the 3D mixer audio unit, in decibels at 5 kHz, from -100 to 0. Obstruction is a low-pass filter applied after the reverb send, so it only muffles the direct sound. A value of 0 means no filtering. This legacy parameter isn't available on Mac Catalyst.</summary>
 		Mixer3DObstructionAttenuation = 11,
 #endif
 
@@ -818,9 +818,9 @@ namespace AudioUnit {
 		SpatialReverbBlend = 8,
 		/// <summary>The global reverb gain of the spatial mixer audio unit, in decibels, from -40 to 40.</summary>
 		SpatialGlobalReverbGain = 9,
-		/// <summary>The occlusion attenuation of an input bus of the spatial mixer audio unit, in decibels, from -100 to 0. Occlusion is a low-pass filter applied before the reverb send, so it muffles both the direct and the reverb sound. A value of 0 means no filtering.</summary>
+		/// <summary>The occlusion attenuation of an input bus of the spatial mixer audio unit, in decibels at 5 kHz, from -100 to 0. Occlusion is a low-pass filter applied before the reverb send, so it muffles both the direct and the reverb sound. A value of 0 means no filtering.</summary>
 		SpatialOcclusionAttenuation = 10,
-		/// <summary>The obstruction attenuation of an input bus of the spatial mixer audio unit, in decibels, from -100 to 0. Obstruction is a low-pass filter applied after the reverb send, so it only muffles the direct sound. A value of 0 means no filtering.</summary>
+		/// <summary>The obstruction attenuation of an input bus of the spatial mixer audio unit, in decibels at 5 kHz, from -100 to 0. Obstruction is a low-pass filter applied after the reverb send, so it only muffles the direct sound. A value of 0 means no filtering.</summary>
 		SpatialObstructionAttenuation = 11,
 
 		// Reverb applicable to the 3DMixer or AUSpatialMixer
@@ -1088,7 +1088,7 @@ namespace AudioUnit {
 		ReverbBlend = 8,
 		/// <summary>The global reverb gain of the spatial mixer audio unit, in decibels, from -40 to 40.</summary>
 		GlobalReverbGain = 9,
-		/// <summary>The occlusion attenuation of an input bus of the spatial mixer audio unit, in decibels, from -100 to 0. Occlusion is a low-pass filter applied before the reverb send, so it muffles both the direct and the reverb sound. A value of 0 means no filtering.</summary>
+		/// <summary>The occlusion attenuation of an input bus of the spatial mixer audio unit, in decibels at 5 kHz, from -100 to 0. Occlusion is a low-pass filter applied before the reverb send, so it muffles both the direct and the reverb sound. A value of 0 means no filtering.</summary>
 		OcclusionAttenuation = 10,
 #if !XAMCORE_5_0
 		/// <summary>The occlusion attenuation of an input bus of the spatial mixer audio unit. Use <see cref="OcclusionAttenuation" /> instead.</summary>
@@ -1096,7 +1096,7 @@ namespace AudioUnit {
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		OcclussionAttenuation = OcclusionAttenuation,
 #endif
-		/// <summary>The obstruction attenuation of an input bus of the spatial mixer audio unit, in decibels, from -100 to 0. Obstruction is a low-pass filter applied after the reverb send, so it only muffles the direct sound. A value of 0 means no filtering.</summary>
+		/// <summary>The obstruction attenuation of an input bus of the spatial mixer audio unit, in decibels at 5 kHz, from -100 to 0. Obstruction is a low-pass filter applied after the reverb send, so it only muffles the direct sound. A value of 0 means no filtering.</summary>
 		ObstructionAttenuation = 11,
 	}
 

@@ -918,6 +918,19 @@ namespace Test {
 
 		[Test]
 		[TestCase (Profile.iOS)]
+		public void AsyncWrappersIgnoreDuplicateCompletion (Profile profile)
+		{
+			var bgen = BuildFile (profile, "async-duplicate-completion.cs");
+			var contents = File.ReadAllText (Path.Combine (bgen.TmpDirectory!, "AsyncDuplicateCompletion", "AsyncMethods.g.cs"));
+			Assert.That (contents, Does.Contain ("tcs.TrySetResult (true);"), "No result");
+			Assert.That (contents, Does.Contain ("tcs.TrySetResult (obj_!);"), "Single result");
+			Assert.That (contents, Does.Contain ("tcs.TrySetResult (new Tuple<bool,NSError"), "Boolean and error result");
+			Assert.That (contents, Does.Contain ("tcs.TrySetResult (new MultipleResults ("), "Multiple results");
+			Assert.That (contents, Does.Contain ("tcs.TrySetException (new NSErrorException"), "Error");
+		}
+
+		[Test]
+		[TestCase (Profile.iOS)]
 		public void FieldEnumTests (Profile profile)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());

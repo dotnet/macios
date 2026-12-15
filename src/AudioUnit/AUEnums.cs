@@ -216,7 +216,7 @@ namespace AudioUnit {
 	[Flags]
 	public enum AudioUnitParameterFlag : uint // UInt32 in AudioUnitParameterInfo
 	{
-		/// <summary>The parameter name was generated dynamically, and the host must release the name when it's done with it.</summary>
+		/// <summary>The audio unit generated the parameter name dynamically. In native code, the host must release the name when it's done with it.</summary>
 		CFNameRelease = (1 << 4),
 
 		/// <summary>The parameter isn't saved in presets.</summary>

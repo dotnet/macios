@@ -23,7 +23,7 @@ namespace Propagation {{
 	}}
 }}");
 			bgen.AssertExecuteError ("non-static propagated member");
-			bgen.AssertError (1135, $"The [PropagateToSubclasses] attribute on 'Propagation.Invalid.{memberName}' can only be used on static methods and properties. Add [Static] or remove [PropagateToSubclasses].");
+			bgen.AssertError (1137, $"The [PropagateToSubclasses] attribute on 'Propagation.Invalid.{memberName}' can only be used on static methods and properties. Add [Static] or remove [PropagateToSubclasses].");
 		}
 
 		[TestCase ("", "[PropagateToSubclasses] get; set;", "get_Value")]
@@ -45,7 +45,7 @@ namespace Propagation {{
 	}}
 }}");
 			bgen.AssertExecuteError ("propagation attribute on accessor");
-			bgen.AssertError (1136, $"The [PropagateToSubclasses] attribute on accessor 'Propagation.Invalid.{memberName}' must be applied to the property instead.");
+			bgen.AssertError (1138, $"The [PropagateToSubclasses] attribute on accessor 'Propagation.Invalid.{memberName}' must be applied to the property instead.");
 		}
 
 		[Test]

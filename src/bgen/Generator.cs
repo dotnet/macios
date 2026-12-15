@@ -3877,11 +3877,11 @@ public partial class Generator : IMemberGatherer {
 		if (member is PropertyInfo property) {
 			foreach (var accessor in property.GetAccessors ()) {
 				if (AttributeManager.HasAttribute<PropagateToSubclassesAttribute> (accessor))
-					throw new BindingException (1136, true, member.DeclaringType, accessor.Name);
+					throw new BindingException (1138, true, member.DeclaringType, accessor.Name);
 			}
 		}
 		if (AttributeManager.HasAttribute<PropagateToSubclassesAttribute> (member) && !AttributeManager.IsStatic (member))
-			throw new BindingException (1135, true, member.DeclaringType, member.Name);
+			throw new BindingException (1137, true, member.DeclaringType, member.Name);
 	}
 
 	public IEnumerable<MethodInfo> GetTypeContractMethods (Type source)

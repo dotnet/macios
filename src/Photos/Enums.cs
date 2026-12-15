@@ -453,20 +453,21 @@ namespace Photos {
 		Video,
 	}
 
+	/// <summary>Enumerates the ways an asset can be played back or displayed.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHAssetPlaybackStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The asset's playback style is unknown or not supported.</summary>
 		Unsupported = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The asset is displayed as a still image.</summary>
 		Image = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The asset is displayed as an animated image, such as a GIF.</summary>
 		ImageAnimated = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The asset is played back as a Live Photo.</summary>
 		LivePhoto = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The asset is played back as a video.</summary>
 		Video = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The asset is played back as a looping video, such as a Live Photo with the loop or bounce effect.</summary>
 		VideoLooping = 5,
 	}
 

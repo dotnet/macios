@@ -50526,7 +50526,6 @@ T:Phase.PhaseStringMetaParameterDefinition
 T:Phase.PhaseSwitchNodeDefinition
 T:Photos.FigExifCustomRenderedValue
 T:Photos.PHAssetExtendedMetadata
-T:Photos.PHAssetPlaybackStyle
 T:Photos.PHAssetResourceUploadJob
 T:Photos.PHAssetResourceUploadJobAction
 T:Photos.PHAssetResourceUploadJobChangeRequest

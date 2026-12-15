@@ -528,4 +528,14 @@ Errors and warnings are now documented on individual pages. See the [complete di
 <a id="bi1129-the-selector--on--contains-invalid-characters"></a>
 
 - [BI1129](https://learn.microsoft.com/dotnet/ios/messages/bi1129): The selector '\*' on '\*' contains invalid characters.
+<a name="BI1130"></a>
+
+<a id="bi1130-the-nsfastenumeration-attribute-on--specifies-an-invalid-element-type"></a>
+
+- [BI1130](https://learn.microsoft.com/dotnet/ios/messages/bi1130): The [NSFastEnumeration] attribute on '\*' specifies an invalid element type '\*'.
+<a name="BI1131"></a>
+
+<a id="bi1131-the-nsfastenumeration-attribute-on--cant-be-used-on-a-static-binding-or-a-category"></a>
+
+- [BI1131](https://learn.microsoft.com/dotnet/ios/messages/bi1131): The [NSFastEnumeration] attribute on '\*' can't be used on a static binding or a category.
 

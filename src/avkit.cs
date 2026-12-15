@@ -48,14 +48,21 @@ using AVRouting;
 #endif
 
 namespace AVKit {
+	/// <summary>Enumerates the kinds of analysis that can be performed on a video frame.</summary>
 	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	enum AVVideoFrameAnalysisType : ulong {
+		/// <summary>No analysis.</summary>
 		AVVideoFrameAnalysisTypeNone = 0,
+		/// <summary>The default analysis.</summary>
 		AVVideoFrameAnalysisTypeDefault = 1 << 0,
+		/// <summary>Analysis that finds text.</summary>
 		AVVideoFrameAnalysisTypeText = 1 << 1,
+		/// <summary>Analysis that finds subjects.</summary>
 		AVVideoFrameAnalysisTypeSubject = 1 << 2,
+		/// <summary>Analysis that finds items for visual search.</summary>
 		AVVideoFrameAnalysisTypeVisualSearch = 1 << 3,
+		/// <summary>Analysis that finds machine-readable codes, such as QR codes.</summary>
 		[NoMac, NoMacCatalyst]
 		AVVideoFrameAnalysisTypeMachineReadableCode = 1 << 4,
 	}
@@ -1022,11 +1029,15 @@ namespace AVKit {
 		AVCustomRoutingController CustomRoutingController { get; set; }
 	}
 
+	/// <summary>Enumerates the styles of the button of a route picker view.</summary>
 	[NoiOS, NoMac, NoMacCatalyst]
 	[Native]
 	public enum AVRoutePickerViewButtonStyle : long {
+		/// <summary>The system style.</summary>
 		System,
+		/// <summary>A plain style, without a background.</summary>
 		Plain,
+		/// <summary>A custom style that is provided by the app.</summary>
 		Custom,
 	}
 
@@ -1254,11 +1265,15 @@ namespace AVKit {
 		bool ShouldPlaySound { get; }
 	}
 
+	/// <summary>Enumerates the phases of a capture event.</summary>
 	[iOS (17, 2), NoMac, MacCatalyst (17, 2), NoTV]
 	[Native]
 	public enum AVCaptureEventPhase : ulong {
+		/// <summary>The event began.</summary>
 		Began,
+		/// <summary>The event ended.</summary>
 		Ended,
+		/// <summary>The event was cancelled.</summary>
 		Cancelled,
 	}
 
@@ -1385,12 +1400,17 @@ namespace AVKit {
 		NativeHandle Constructor ([NullAllowed] AVAudioSession audioSession);
 	}
 
+	/// <summary>Enumerates the dynamic ranges a display can be asked to use.</summary>
 	[MacCatalyst (26, 0), NoTV, Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum AVDisplayDynamicRange : long {
+		/// <summary>The system chooses the dynamic range.</summary>
 		Automatic = 0,
+		/// <summary>Standard dynamic range.</summary>
 		Standard = 1,
+		/// <summary>High dynamic range, with a limited amount of extra brightness.</summary>
 		ConstrainedHigh = 2,
+		/// <summary>High dynamic range.</summary>
 		High = 3,
 	}
 

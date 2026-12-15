@@ -2533,6 +2533,11 @@ Errors and warnings are now documented on individual pages. See the [complete di
 <a id="mt7200-the-framework--has-an-incorrectly-capitalized-extension-rename-it-to-use-the-lowercase-framework-extension-to-ensure-it-is-linked-and-bundled-correctly"></a>
 
 - [MT7200](https://learn.microsoft.com/dotnet/ios/messages/mt7200): The framework '*' has an incorrectly capitalized extension. Rename it to use the lowercase '.framework' extension to ensure it is linked and bundled correctly.
+<a name="MT7239"></a>
+
+<a id="mt7239-the--value--in-infoplist-refers-to-a-directory-that-does-not-exist"></a>
+
+- [MT7239](https://learn.microsoft.com/dotnet/ios/messages/mt7239): The '*' value '*' in Info.plist refers to a directory that does not exist.
 
 ## MT8xxx: Runtime error messages
 

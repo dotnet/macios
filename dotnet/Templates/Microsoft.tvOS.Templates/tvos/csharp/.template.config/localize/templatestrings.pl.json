@@ -2,11 +2,11 @@
   "author": "Microsoft",
   "name": "Aplikacja systemu tvOS",
   "description": "Projekt służący do tworzenia aplikacji tvOS platformy .NET 6",
-  "symbols/bundleId/displayName": "Bundle ID",
+  "symbols/bundleId/displayName": "Identyfikator pakietu",
   "symbols/bundleId/description": "Nadpisuje element CFBundleIdentifier w pliku Info.plist",
-  "symbols/minOSVersion/displayName": "Minimum OS version",
+  "symbols/minOSVersion/displayName": "Minimalna wersja systemu operacyjnego",
   "symbols/minOSVersion/description": "Nadpisuje element SupportedOSPlatformVersion w pliku projektu",
-  "symbols/Framework/description": "The target framework for the project.",
-  "symbols/Framework/choices/net12.0-tvos/description": "Target net12.0-tvos",
-  "symbols/Framework/choices/net11.0-tvos/description": "Target net11.0-tvos"
+  "symbols/Framework/description": "Platforma docelowa dla tego projektu.",
+  "symbols/Framework/choices/net12.0-tvos/description": "Docelowy element net12.0-tvos",
+  "symbols/Framework/choices/net11.0-tvos/description": "Docelowe net11.0-tvos"
 }

@@ -29,18 +29,25 @@ using UIWindowScene = System.Object;
 
 namespace ScreenCaptureKit {
 
+	/// <summary>Enumerates the display a screenshot is meant to be shown on.</summary>
 	[NoiOS, NoTV, Mac (26, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum SCScreenshotDisplayIntent : long {
+		/// <summary>The screenshot is meant for a canonical reference display.</summary>
 		Canonical,
+		/// <summary>The screenshot is meant for the local display.</summary>
 		Local,
 	}
 
+	/// <summary>Enumerates the dynamic ranges of a screenshot.</summary>
 	[NoiOS, NoTV, Mac (26, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum SCScreenshotDynamicRange : long {
+		/// <summary>A standard dynamic range screenshot.</summary>
 		Sdr,
+		/// <summary>A high dynamic range screenshot.</summary>
 		Hdr,
+		/// <summary>Both a standard dynamic range and a high dynamic range screenshot.</summary>
 		SdrAndHdr,
 	}
 
@@ -101,140 +108,211 @@ namespace ScreenCaptureKit {
 		NSUrl FileUrl { get; set; }
 	}
 
+	/// <summary>Enumerates the error codes reported by ScreenCaptureKit streams.</summary>
 	[UnsupportedSimulator ("ios")]
 	[UnsupportedSimulator ("tvos")]
 	[iOS (27, 0), TV (27, 0), MacCatalyst (18, 2)]
 	[ErrorDomain ("SCStreamErrorDomain")]
 	[Native]
 	enum SCStreamErrorCode : long {
+		/// <summary>The user declined to share their screen or audio.</summary>
 		UserDeclined = -3801,
+		/// <summary>The stream failed to start.</summary>
 		FailedToStart = -3802,
+		/// <summary>The app is missing the entitlements needed to capture.</summary>
 		MissingEntitlements = -3803,
+		/// <summary>The connection to the application is invalid.</summary>
 		FailedApplicationConnectionInvalid = -3804,
+		/// <summary>The connection to the application was interrupted.</summary>
 		FailedApplicationConnectionInterrupted = -3805,
+		/// <summary>There's no matching application context.</summary>
 		FailedNoMatchingApplicationContext = -3806,
+		/// <summary>The stream is already started.</summary>
 		AttemptToStartStreamState = -3807,
+		/// <summary>The stream is already stopped.</summary>
 		AttemptToStopStreamState = -3808,
+		/// <summary>The filter can't be updated in the current state of the stream.</summary>
 		AttemptToUpdateFilterState = -3809,
+		/// <summary>The configuration can't be updated in the current state of the stream.</summary>
 		AttemptToConfigState = -3810,
+		/// <summary>The stream failed to start because video or audio capture failed.</summary>
 		InternalError = -3811,
+		/// <summary>A parameter is invalid.</summary>
 		InvalidParameter = -3812,
+		/// <summary>There's no list of windows to capture.</summary>
 		NoWindowList = -3813,
+		/// <summary>There's no list of displays to capture.</summary>
 		NoDisplayList = -3814,
+		/// <summary>There's nothing to capture.</summary>
 		NoCaptureSource = -3815,
+		/// <summary>The stream is being removed.</summary>
 		RemovingStream = -3816,
+		/// <summary>The user stopped the stream.</summary>
 		UserStopped = -3817,
+		/// <summary>Starting the audio capture failed.</summary>
 		FailedToStartAudioCapture = -3818,
+		/// <summary>Stopping the audio capture failed.</summary>
 		FailedToStopAudioCapture = -3819,
+		/// <summary>Starting the microphone capture failed.</summary>
 		FailedToStartMicrophoneCapture = -3820,
+		/// <summary>The system stopped the stream.</summary>
 		SystemStoppedStream = -3821,
+		/// <summary>There's not enough storage space.</summary>
 		InsufficientStorage = -3822,
+		/// <summary>The operation isn't supported.</summary>
 		NotSupported = -3823,
+		/// <summary>The app is missing the background mode needed for the operation.</summary>
 		MissingBackgroundMode = -3824,
 	}
 
+	/// <summary>Enumerates the status of a captured frame.</summary>
 	[UnsupportedSimulator ("ios")]
 	[UnsupportedSimulator ("tvos")]
 	[iOS (27, 0), TV (27, 0), MacCatalyst (18, 2)]
 	[Native]
 	enum SCFrameStatus : long {
+		/// <summary>The frame has new, complete content.</summary>
 		Complete,
+		/// <summary>The content didn't change, so there's no new frame.</summary>
 		Idle,
+		/// <summary>The frame is blank.</summary>
 		Blank,
+		/// <summary>The stream is suspended.</summary>
 		Suspended,
+		/// <summary>The first frame after the stream started.</summary>
 		Started,
+		/// <summary>The stream stopped.</summary>
 		Stopped,
 	}
 
+	/// <summary>Enumerates the kinds of output a stream can deliver.</summary>
 	[UnsupportedSimulator ("ios")]
 	[UnsupportedSimulator ("tvos")]
 	[iOS (27, 0), TV (27, 0), MacCatalyst (18, 2)]
 	[Native]
 	enum SCStreamOutputType : long {
+		/// <summary>Video frames of the screen.</summary>
 		Screen,
+		/// <summary>Audio from the captured content.</summary>
 		Audio,
+		/// <summary>Audio from the microphone.</summary>
 		[NoTV, Mac (15, 0)]
 		Microphone,
 	}
 
+	/// <summary>Enumerates the kinds of content a stream captures.</summary>
 	[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'SCShareableContentStyle' instead.")]
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Native]
 	public enum SCStreamType : long {
+		/// <summary>A stream that captures a window.</summary>
 		Window,
+		/// <summary>A stream that captures a display.</summary>
 		Display,
 	}
 
+	/// <summary>Enumerates when the presenter overlay privacy alert is shown.</summary>
 	[NoiOS, NoTV, MacCatalyst (18, 2)]
 	[Native]
 	public enum SCPresenterOverlayAlertSetting : long {
+		/// <summary>The system decides when to show the alert.</summary>
 		System,
+		/// <summary>The alert is never shown.</summary>
 		Never,
+		/// <summary>The alert is always shown.</summary>
 		Always,
 	}
 
+	/// <summary>Enumerates how the resolution of a capture is chosen.</summary>
 	[NoiOS, NoTV, MacCatalyst (18, 2)]
 	[Native]
 	public enum SCCaptureResolutionType : long {
+		/// <summary>The system chooses the resolution.</summary>
 		Automatic,
+		/// <summary>The capture uses the best available resolution.</summary>
 		Best,
+		/// <summary>The capture uses the nominal resolution of the content.</summary>
 		Nominal,
 	}
 
+	/// <summary>Enumerates the kinds of content a user can pick in the content sharing picker.</summary>
 	[Flags, NoiOS, NoTV, MacCatalyst (18, 2)]
 	[Native]
 	public enum SCContentSharingPickerMode : ulong {
+		/// <summary>The user can pick a single window.</summary>
 		SingleWindow = 1 << 0,
+		/// <summary>The user can pick multiple windows.</summary>
 		MultipleWindows = 1 << 1,
+		/// <summary>The user can pick a single application.</summary>
 		SingleApplication = 1 << 2,
+		/// <summary>The user can pick multiple applications.</summary>
 		MultipleApplications = 1 << 3,
+		/// <summary>The user can pick a single display.</summary>
 		SingleDisplay = 1 << 4,
 	}
 
+	/// <summary>Enumerates the kinds of content that are being shared.</summary>
 	[UnsupportedSimulator ("ios")]
 	[UnsupportedSimulator ("tvos")]
 	[iOS (27, 0), TV (27, 0), MacCatalyst (18, 2)]
 	[Native]
 	public enum SCShareableContentStyle : long {
+		/// <summary>No content is being shared.</summary>
 		None,
+		/// <summary>A window is being shared.</summary>
 		Window,
+		/// <summary>A display is being shared.</summary>
 		[NoTV]
 		Display,
+		/// <summary>An application is being shared.</summary>
 		[NoiOS, NoTV, MacCatalyst (18, 2)]
 		Application,
 	}
 
+	/// <summary>Enumerates the dynamic ranges a capture can use.</summary>
 	[UnsupportedSimulator ("ios")]
 	[NoTV, iOS (27, 0), Mac (15, 0), MacCatalyst (18, 2)]
 	[Native]
 	public enum SCCaptureDynamicRange : long {
+		/// <summary>Standard dynamic range.</summary>
 		Sdr,
+		/// <summary>High dynamic range, matching the capabilities of the local display.</summary>
 		[NoiOS]
 		HdrLocalDisplay,
+		/// <summary>High dynamic range, matching a canonical reference display.</summary>
 		HdrCanonicalDisplay,
 	}
 
+	/// <summary>Enumerates the presets that configure a stream for common capture scenarios.</summary>
 	[UnsupportedSimulator ("ios")]
 	[NoTV, iOS (27, 0), Mac (15, 0), MacCatalyst (18, 2)]
 	[Native]
 	public enum SCStreamConfigurationPreset : long {
+		/// <summary>Streams high dynamic range content for the local display.</summary>
 		[NoiOS]
 		CaptureHdrStreamLocalDisplay,
+		/// <summary>Streams high dynamic range content for a canonical reference display.</summary>
 		[NoiOS]
 		CaptureHdrStreamCanonicalDisplay,
+		/// <summary>Takes a high dynamic range screenshot for the local display.</summary>
 		[NoiOS]
 		CaptureHdrScreenshotLocalDisplay,
+		/// <summary>Takes a high dynamic range screenshot for a canonical reference display.</summary>
 		[NoiOS]
 		CaptureHdrScreenshotCanonicalDisplay,
+		/// <summary>Records high dynamic range content in HDR10, while preserving the standard dynamic range look.</summary>
 		[iOS (27, 0), MacCatalyst (26, 0), Mac (26, 0)]
 		CaptureHdrRecordingPreservedSdrHdr10,
 	}
 
+	/// <summary>Enumerates the modes of the recording editor.</summary>
 	[UnsupportedSimulator ("tvos")]
 	[NoiOS, NoMac, NoMacCatalyst, TV (27, 0)]
 	[Native]
 	public enum SCRecordingEditorMode : long {
+		/// <summary>The recording is shown in a preview.</summary>
 		Preview,
+		/// <summary>The recording is shown in a way that lets the user share it.</summary>
 		Share,
 	}
 

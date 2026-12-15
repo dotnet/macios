@@ -3086,6 +3086,12 @@
             "headings": [
               "### MT7200: The framework '*' has an incorrectly capitalized extension. Rename it to use the lowercase '.framework' extension to ensure it is linked and bundled correctly."
             ]
+          },
+          {
+            "code": "MT7239",
+            "headings": [
+              "### MT7239: The '*' value '*' in Info.plist refers to a directory that does not exist."
+            ]
           }
         ]
       },
@@ -4832,6 +4838,18 @@
             "code": "BI1129",
             "headings": [
               "### <a name='BI1129'/>BI1129: The selector '\\*' on '\\*' contains invalid characters."
+            ]
+          },
+          {
+            "code": "BI1130",
+            "headings": [
+              "### <a name='BI1130'/>BI1130: The [NSFastEnumeration] attribute on '\\*' specifies an invalid element type '\\*'."
+            ]
+          },
+          {
+            "code": "BI1131",
+            "headings": [
+              "### <a name='BI1131'/>BI1131: The [NSFastEnumeration] attribute on '\\*' can't be used on a static binding or a category."
             ]
           }
         ]

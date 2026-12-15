@@ -696,6 +696,18 @@
     ]
   },
   {
+    "resource": "BI1130",
+    "codes": [
+      "BI1130"
+    ]
+  },
+  {
+    "resource": "BI1131",
+    "codes": [
+      "BI1131"
+    ]
+  },
+  {
     "resource": "BI1900",
     "codes": [
       "BI1900"
@@ -2605,6 +2617,13 @@
     "codes": [
       "MT0186",
       "MM0186"
+    ]
+  },
+  {
+    "resource": "MX0187",
+    "codes": [
+      "MT0187",
+      "MM0187"
     ]
   },
   {

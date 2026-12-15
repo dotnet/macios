@@ -160,6 +160,8 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [BI1127](bi1127.md): The [FactoryMethod] attribute on '\*' can't specify a method name when applied to a method that isn't a constructor. Remove the method name from the [FactoryMethod] attribute; the name of the binding method is used instead.
 - [BI1128](bi1128.md): The [Field] member '\*.\*' sets SymbolAddress, but its type is '\*'; only System.IntPtr is supported.
 - [BI1129](bi1129.md): The selector '\*' on '\*' contains invalid characters.
+- [BI1130](bi1130.md): The [NSFastEnumeration] attribute on '\*' specifies an invalid element type '\*'.
+- [BI1131](bi1131.md): The [NSFastEnumeration] attribute on '\*' can't be used on a static binding or a category.
 
 ## BI9xxx: internal binding-generator errors
 
@@ -210,6 +212,7 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MM0143](mm0143.md): Projects using the Classic API are not supported anymore. Please migrate the project to the Unified API. (historical)
 - [MM0144](mm0144.md): Building 32-bit apps is not supported anymore. Please change the architecture in the project's Mac Build options to 'x86_64'. (historical)
 - [MM0147](mm0147.md): Unable to parse the cflags '{cflags} from pkg-config: {exception} (historical)
+- [MM0187](mm0187.md): Invalid {0} value '{1}'.
 
 ## MM0xxx: tool configuration
 
@@ -356,6 +359,7 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT0142](mt0142.md): Cannot find the assembly '{assembly}', passed as an argument to --interpreter. (historical)
 - [MT0145](mt0145.md): Please use device specific builds on WatchOS when building for Debug. (historical)
 - [MT0146](mt0146.md): ARM64_32 Debug mode requires --interpreter[=all], forcing it. (historical)
+- [MT0187](mt0187.md): Invalid {0} value '{1}'.
 
 ## MM1xxx: project and file operations
 
@@ -1112,6 +1116,9 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT7158](mt7158.md): The {0} item '{1}' has been included more than once, with different 'LogicalName' metadata: {2}, {3}.
 - [MT7199](mt7199.md): The app's Info.plist does not contain a UIApplicationSceneManifest dictionary.
 - [MT7200](mt7200.md): The framework '*' has an incorrectly capitalized extension. Rename it to use the lowercase '.framework' extension to ensure it is linked and bundled correctly.
+- [MT7203](mt7203.md): The Objective-C class '{0}' could not be linked. A call to Class.GetHandle was replaced with a direct reference to this class because InlineClassGetHandle is enabled. If the class should be looked up at runtime instead, see https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle for configuration options.
+- [MT7204](mt7204.md): The native framework reference '{0}' must be a path to a .framework directory or its library. To link a system framework, use LinkerArgument items instead: '-framework' followed by the framework name.
+- [MT7239](mt7239.md): The '*' value '*' in Info.plist refers to a directory that does not exist.
 
 ## MT8xxx: Runtime error messages
 

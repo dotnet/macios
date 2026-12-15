@@ -49831,7 +49831,6 @@ T:MetalPerformanceShaders.MPSCnnLossDataDescriptor
 T:MetalPerformanceShaders.MPSCnnLossDescriptor
 T:MetalPerformanceShaders.MPSCnnLossLabels
 T:MetalPerformanceShaders.MPSCnnLossNode
-T:MetalPerformanceShaders.MPSCnnLossType
 T:MetalPerformanceShaders.MPSCnnMultiaryKernel
 T:MetalPerformanceShaders.MPSCnnMultiply
 T:MetalPerformanceShaders.MPSCnnMultiplyGradient

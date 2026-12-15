@@ -544,27 +544,28 @@ namespace MetalPerformanceShaders {
 		GreaterOrEqual,
 	}
 
+	/// <summary>Enumerates the loss functions supported by the loss filters.</summary>
 	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	public enum MPSCnnLossType : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The mean absolute error.</summary>
 		MeanAbsoluteError = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The mean squared error.</summary>
 		MeanSquaredError,
-		/// <summary>To be added.</summary>
+		/// <summary>The softmax cross entropy.</summary>
 		SoftMaxCrossEntropy,
-		/// <summary>To be added.</summary>
+		/// <summary>The sigmoid cross entropy.</summary>
 		SigmoidCrossEntropy,
-		/// <summary>To be added.</summary>
+		/// <summary>The categorical cross entropy.</summary>
 		CategoricalCrossEntropy,
-		/// <summary>To be added.</summary>
+		/// <summary>The hinge loss.</summary>
 		Hinge,
-		/// <summary>To be added.</summary>
+		/// <summary>The Huber loss.</summary>
 		Huber,
-		/// <summary>To be added.</summary>
+		/// <summary>The cosine distance.</summary>
 		CosineDistance,
-		/// <summary>To be added.</summary>
+		/// <summary>The log loss.</summary>
 		Log,
-		/// <summary>To be added.</summary>
+		/// <summary>The Kullback-Leibler divergence.</summary>
 		KullbackLeiblerDivergence,
 		//Count, // must always be last, and because of this it will cause breaking changes.
 	}

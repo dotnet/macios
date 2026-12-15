@@ -43,9 +43,9 @@ namespace AudioUnit {
 	{
 		/// <summary>The operation completed successfully.</summary>
 		OK = 0,
-		/// <summary>Writing was interrupted, but the buffer was consumed, so the next buffer can be written. Stop writing, and if the audio converter can resume after an interruption, wait until the audio session interruption ends and reactivate the audio session before resuming.</summary>
+		/// <summary>Writing was interrupted (iOS only). Stop writing. If the audio converter can resume after an interruption, wait until the interruption ends and reactivate the audio session, then continue with the next buffer, because the current buffer was written.</summary>
 		CodecUnavailableInputConsumed = -66559,
-		/// <summary>Writing was interrupted, and the buffer wasn't consumed, so it must be written again. Stop writing, and if the audio converter can resume after an interruption, wait until the audio session interruption ends and reactivate the audio session before resuming.</summary>
+		/// <summary>Writing was interrupted (iOS only). Stop writing. If the audio converter can resume after an interruption, wait until the interruption ends and reactivate the audio session, then write the current buffer again, because it wasn't written.</summary>
 		CodecUnavailableInputNotConsumed = -66560,
 		/// <summary>The property is invalid.</summary>
 		InvalidProperty = -66561,

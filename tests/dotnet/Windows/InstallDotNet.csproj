@@ -116,9 +116,9 @@
     <ItemGroup>
       <_AppleManifestBundle Include="$(RollbackSource)\Microsoft.iOS.Windows.Bundle.*.zip" />
     </ItemGroup>
-    <Unzip Condition="'@(_AppleManifestBundle)' != ''" SourceFiles="@(_AppleManifestBundle)" DestinationFolder="$(DotNetTempDirectory)apple-manifest" Include="dotnet/sdk-manifests/*/microsoft.net.sdk.apple/**" />
+    <Unzip Condition="'@(_AppleManifestBundle)' != ''" SourceFiles="@(_AppleManifestBundle)" DestinationFolder="$(DotNetTempDirectory)apple-manifest" />
     <ItemGroup>
-      <_AppleManifestFiles Include="$(DotNetTempDirectory)apple-manifest\dotnet\sdk-manifests\**\*" />
+      <_AppleManifestFiles Include="$(DotNetTempDirectory)apple-manifest\dotnet\sdk-manifests\*\microsoft.net.sdk.apple\**\*" />
     </ItemGroup>
     <Copy SourceFiles="@(_AppleManifestFiles)" DestinationFiles="@(_AppleManifestFiles->'$(DotNetDirectory)sdk-manifests\%(RecursiveDir)%(Filename)%(Extension)')" />
 

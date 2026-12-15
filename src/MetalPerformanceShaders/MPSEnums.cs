@@ -595,7 +595,7 @@ namespace MetalPerformanceShaders {
 		Float = 1uL << 0,
 	}
 
-	/// <summary>Enumerates options for batch normalization. Values can be combined.</summary>
+	/// <summary>Enumerates how batch normalization gets its statistics (mean and variance).</summary>
 	[Flags]
 	[Native]
 	[MacCatalyst (13, 1)]

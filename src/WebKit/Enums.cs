@@ -109,7 +109,7 @@ namespace WebKit {
 		EndToStart = 3,
 	}
 
-	/// <summary>Enumerates the caching strategies a legacy <see cref="WebView" /> can use.</summary>
+	/// <summary>Enumerates the caching strategies a legacy <c>WebView</c> can use.</summary>
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Native]
 	public enum WebCacheModel : ulong {

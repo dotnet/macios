@@ -1192,11 +1192,11 @@ namespace AudioUnit {
 	/// <summary>Enumerates events relating to remote control commands.</summary>
 	public enum AudioUnitRemoteControlEvent // Unused?
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>Toggles between playing and pausing the host's transport.</summary>
 		TogglePlayPause = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Toggles recording in the host's transport.</summary>
 		ToggleRecord = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Rewinds the host's transport.</summary>
 		Rewind = 3,
 	}
 

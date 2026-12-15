@@ -344,7 +344,7 @@ public partial class Generator : IMemberGatherer {
 			var target = cu is ParameterInfo parameter
 				? $"{FormatProvider (parameter.Member)} (parameter '{parameter.Name}')"
 				: FormatProvider (cu);
-			exceptions.Add (ErrorHelper.CreateWarning (1135, target, rv.Type));
+			exceptions.Add (ErrorHelper.CreateWarning (1136, target, rv.Type));
 		}
 
 		return rv;

@@ -25,6 +25,8 @@
 // WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+using System.ComponentModel;
+
 namespace CoreText {
 
 	/// <summary>An enumeration whose values specify errors relating to operations on <see cref="CoreText.CTFontManager" />.</summary>
@@ -34,8 +36,14 @@ namespace CoreText {
 	public enum CTFontManagerError : long {
 		/// <summary>To be added.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
-		FileNotFount = 101,
+		/// <summary>The font file was not found.</summary>
+		FileNotFound = 101,
+#if !XAMCORE_5_0
+		/// <summary>An obsolete, misspelled alias for <see cref="FileNotFound" />.</summary>
+		[Obsolete ("Use 'FileNotFound' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		FileNotFount = FileNotFound,
+#endif
 		/// <summary>To be added.</summary>
 		InsufficientPermissions = 102,
 		/// <summary>To be added.</summary>

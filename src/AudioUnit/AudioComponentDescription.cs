@@ -284,16 +284,15 @@ namespace AudioUnit {
 #endif
 	}
 
-	/// <summary>An enumeration whose values specify whether an audio generator is a file player or a scheduled sound player.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the subtypes of generator audio units.</summary>
 	public enum AudioTypeGenerator { // OSType in AudioComponentDescription
 #if MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>A generator that receives the audio sent by a <see cref="AudioTypeEffect.NetSend" /> audio unit.</summary>
 		NetReceive = 0x6e726376, // 'nrcv'
 #endif
-		/// <summary>To be added.</summary>
+		/// <summary>A generator that plays slices of audio scheduled at specific times.</summary>
 		ScheduledSoundPlayer = 0x7373706c, // 'sspl'
-		/// <summary>To be added.</summary>
+		/// <summary>A generator that plays an audio file.</summary>
 		AudioFilePlayer = 0x6166706c, // 'afpl'
 	}
 

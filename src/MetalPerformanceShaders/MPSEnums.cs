@@ -584,13 +584,14 @@ namespace MetalPerformanceShaders {
 		//Count, // must always be last, and because of this it will cause breaking changes.
 	}
 
+	/// <summary>Enumerates the precisions of the accumulator used by convolution kernels.</summary>
 	[Flags]
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum MPSNNConvolutionAccumulatorPrecisionOption : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Use a half-precision (16-bit) floating point accumulator.</summary>
 		Half = 0x0,
-		/// <summary>To be added.</summary>
+		/// <summary>Use a single-precision (32-bit) floating point accumulator. Use this option if the rounding errors of a half-precision accumulator affect the accuracy of the network too much.</summary>
 		Float = 1uL << 0,
 	}
 

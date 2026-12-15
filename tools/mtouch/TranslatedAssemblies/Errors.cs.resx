@@ -563,7 +563,7 @@
 		<value>Bitcode je povolený, ale bitcode se v Xcode 14+ nepodporuje a je zakázaný. Zakažte prosím bitcode odebráním vlastnosti MtouchEnableBitcode ze souboru projektu.</value>
 	</data>
   <data name="MX0187" xml:space="preserve">
-		<value>Invalid {0} value '{1}'.</value>
+		<value>Hodnota {1} pro {0} je neplatná.</value>
 	</data>
   <data name="MX1009" xml:space="preserve">
 		<value>Nepovedlo se zkopírovat sestavení {0} do {1}: {2}</value>
@@ -1367,7 +1367,7 @@
 		<value>Propojuje se s architekturou {0}. Mac App Store ji zakazuje (odmítá).</value>
 	</data>
   <data name="MX5222" xml:space="preserve">
-		<value>Nepovedlo se spustit nativní linker: {0}. Nahlaste prosím chybu na https://github.com/dotnet/macios/issues/new
+		<value>Nativní linker se nepodařilo spustit: {0}. Nahlaste prosím chybu na https://github.com/dotnet/macios/issues/new
  		</value>
 	</data>
   <data name="MX5223" xml:space="preserve">

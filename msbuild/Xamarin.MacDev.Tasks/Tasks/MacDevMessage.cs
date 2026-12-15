@@ -26,13 +26,10 @@ namespace Xamarin.MacDev.Tasks {
 		/// </summary>
 		public ITaskItem [] FormatArguments { get; set; } = Array.Empty<ITaskItem> ();
 
-		/// <summary>
-		/// An optional numeric error/warning code (for example 7207, which is shown as 'MT7207').
-		/// </summary>
-		public int ErrorCode { get; set; }
-
 		public bool Error { get; set; }
 		public bool Warning { get; set; }
+
+		public string Code { get; set; } = "";
 
 		public override bool Execute ()
 		{
@@ -40,15 +37,9 @@ namespace Xamarin.MacDev.Tasks {
 			var args = FormatArguments.Select (v => v.ItemSpec).ToArray ();
 			var message = string.Format (msg, args);
 			if (Error) {
-				if (ErrorCode != 0)
-					Log.LogError (ErrorCode, null, message);
-				else
-					Log.LogError (message);
+				Log.LogError (null, Code, null, null, 0, 0, 0, 0, message);
 			} else if (Warning) {
-				if (ErrorCode != 0)
-					Log.LogWarning (ErrorCode, null, message);
-				else
-					Log.LogWarning (message);
+				Log.LogWarning (null, Code, null, null, 0, 0, 0, 0, message);
 			} else {
 				Log.LogMessage (message);
 			}

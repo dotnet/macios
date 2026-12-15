@@ -3560,6 +3560,16 @@ describing your use case, and we'll consider implementing support for it.
 
 *MSBuild target: _ValidateNotPackingApp*
 
+<a name="MT7239"></a>
+
+### MT7239: The '*' value '*' in Info.plist refers to a directory that does not exist.
+
+The `XSAppIconAssets` or `XSLaunchImageAssets` entry in Info.plist refers to a
+missing directory. Correct the path, restore the directory, or remove the entry
+if it is no longer needed. Paths are relative to the project directory.
+
+*MSBuild task: MacDevMessage*
+
 ## MT8xxx: Runtime error messages
 
 <!--

@@ -357,14 +357,15 @@ namespace MetalPerformanceShaders {
 		FeatureChannelsPerHeightPerWidth = 1,
 	}
 
+	/// <summary>Enumerates the types of Metal resources an <see cref="T:MetalPerformanceShaders.MPSState" /> can hold.</summary>
 	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	[Native]
 	public enum MPSStateResourceType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No resource.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A Metal buffer.</summary>
 		Buffer = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A Metal texture.</summary>
 		Texture = 2,
 	}
 

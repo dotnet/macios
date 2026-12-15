@@ -50031,7 +50031,6 @@ T:MetalPerformanceShaders.MPSRayMaskOptions
 T:MetalPerformanceShaders.MPSRnnMatrixId
 T:MetalPerformanceShaders.MPSRnnMatrixTrainingLayer
 T:MetalPerformanceShaders.MPSRnnMatrixTrainingState
-T:MetalPerformanceShaders.MPSStateResourceType
 T:MetalPerformanceShaders.MPSSvfgDenoiser
 T:MetalPerformanceShaders.MPSSvgf
 T:MetalPerformanceShaders.MPSSvgfDefaultTextureAllocator

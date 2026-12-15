@@ -158,11 +158,9 @@ namespace WebKit {
 		None = 0,
 		/// <summary>Allows DHTML (such as JavaScript) to handle the drag.</summary>
 		DHTML = 1,
-		/// <summary>Allows editable documents to be edited by the drag.</summary>
-		/// <remarks>Despite its name, this value matches <c>WebDragDestinationActionEdit</c> in the native API.</remarks>
+		/// <summary>Allows editable documents to be edited by the drag. Despite its name, this value matches <c>WebDragDestinationActionEdit</c> in the native API.</summary>
 		Image = 2,
-		/// <summary>Allows the drag to load a new page.</summary>
-		/// <remarks>Despite its name, this value matches <c>WebDragDestinationActionLoad</c> in the native API.</remarks>
+		/// <summary>Allows the drag to load a new page. Despite its name, this value matches <c>WebDragDestinationActionLoad</c> in the native API.</summary>
 		Link = 4,
 		/// <summary>This value isn't defined in the native API, and isn't supported.</summary>
 		[Obsolete ("This API is not available on this platform.")]

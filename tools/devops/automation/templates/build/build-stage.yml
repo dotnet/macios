@@ -86,4 +86,5 @@ jobs:
           gitHubToken: ${{ parameters.gitHubToken }}
           xqaCertPass: ${{ parameters.xqaCertPass }}
           use1ES: ${{ parameters.use1ES }}
+          useACES: ${{ parameters.useACES }}
           xcodeChannel: ${{ parameters.xcodeChannel }}

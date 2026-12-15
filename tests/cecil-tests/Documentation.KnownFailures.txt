@@ -51776,7 +51776,6 @@ T:WebKit.DragDestinationGetActionMask
 T:WebKit.DragSourceGetActionMask
 T:WebKit.WebArchive
 T:WebKit.WebBackForwardList
-T:WebKit.WebCacheModel
 T:WebKit.WebDataSource
 T:WebKit.WebDownload
 T:WebKit.WebDownloadRequest

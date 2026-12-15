@@ -23253,7 +23253,7 @@ namespace Foundation {
 		[NullAllowed, Export ("object", ArgumentSemantic.Strong)]
 		NativeHandle _Object { get; }
 
-		/// <summary>Gets whether this change inserts or removes an object.</summary>
+		/// <summary>Gets whether this change is an insertion or a removal.</summary>
 		[Export ("changeType")]
 		NSCollectionChangeType ChangeType { get; }
 
@@ -23261,7 +23261,7 @@ namespace Foundation {
 		[Export ("index")]
 		nuint Index { get; }
 
-		/// <summary>Gets the index of the matching change for a move, or <see cref="NSRange.NotFound" /> if there is no associated change.</summary>
+		/// <summary>Gets the corresponding index in the other collection for a move, or <see cref="NSRange.NotFound" /> if there is no associated change.</summary>
 		[Export ("associatedIndex")]
 		nuint AssociatedIndex { get; }
 

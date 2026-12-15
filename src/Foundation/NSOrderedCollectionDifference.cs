@@ -62,7 +62,7 @@ namespace Foundation {
 		}
 
 		/// <summary>Creates a difference that reverses these changes.</summary>
-		/// <returns>A difference with insertions and removals exchanged.</returns>
+		/// <returns>A difference that undoes these changes.</returns>
 		public NSOrderedCollectionDifference? GetInverseDifference ()
 			=> Runtime.GetNSObject<NSOrderedCollectionDifference> (_InverseDifference ());
 

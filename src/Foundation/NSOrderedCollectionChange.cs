@@ -20,7 +20,7 @@ namespace Foundation {
 		/// <param name="anObject">The changed object, or <see langword="null" /> if it is omitted.</param>
 		/// <param name="type">Whether the change inserts or removes the object.</param>
 		/// <param name="index">The index in the final collection for an insertion, or in the original collection for a removal.</param>
-		/// <param name="associatedIndex">The index of the matching change for a move, or <see cref="NSRange.NotFound" /> if there is none.</param>
+		/// <param name="associatedIndex">The corresponding index in the other collection for a move, or <see cref="NSRange.NotFound" /> if there is none.</param>
 		[DesignatedInitializer]
 		public NSOrderedCollectionChange (NSObject? anObject, NSCollectionChangeType type, nuint index, nuint associatedIndex)
 			: this (anObject.GetHandle (), type, index, associatedIndex)
@@ -44,7 +44,7 @@ namespace Foundation {
 		/// <param name="anObject">The changed object, or <see langword="null" /> if it is omitted.</param>
 		/// <param name="type">Whether the change inserts or removes the object.</param>
 		/// <param name="index">The index in the final collection for an insertion, or in the original collection for a removal.</param>
-		/// <param name="associatedIndex">The index of the matching change for a move, or <see cref="NSRange.NotFound" /> if there is none.</param>
+		/// <param name="associatedIndex">The corresponding index in the other collection for a move, or <see cref="NSRange.NotFound" /> if there is none.</param>
 		/// <returns>The new change.</returns>
 		public static NSOrderedCollectionChange ChangeWithObject (NSObject? anObject, NSCollectionChangeType type, nuint index, nuint associatedIndex)
 		{

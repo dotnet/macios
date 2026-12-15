@@ -78,7 +78,7 @@ namespace Foundation {
 		}
 
 		/// <summary>Creates a difference that reverses these changes.</summary>
-		/// <returns>A difference with insertions and removals exchanged.</returns>
+		/// <returns>A difference that undoes these changes.</returns>
 		public new NSOrderedCollectionDifference<TKey>? GetInverseDifference ()
 			=> Runtime.GetNSObject<NSOrderedCollectionDifference<TKey>> (_InverseDifference ());
 

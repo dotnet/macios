@@ -95,6 +95,18 @@ for platform in $DOTNET_PLATFORMS; do
   unzip -o "$DOTNET_NUPKG_DIR"/Microsoft."$platform".Bundle.*.zip -d tmpdir
   rsync -av tmpdir/dotnet/sdk-manifests/* "${REPO_FOLDER}"/builds/downloads/dotnet-*/sdk-manifests/
 done
+
+# The rollback file lists the shared Microsoft.NET.Sdk.Apple manifest, which only the iOS and tvOS bundles contain,
+# so install it even if neither iOS nor tvOS is enabled.
+if grep -q '"microsoft.net.sdk.apple"' "$ROLLBACK_PATH"; then
+  for bundle in "$DOTNET_NUPKG_DIR"/Microsoft.iOS.Bundle.*.zip "$DOTNET_NUPKG_DIR"/Microsoft.tvOS.Bundle.*.zip; do
+    if test -f "$bundle"; then
+      unzip -o "$bundle" 'dotnet/sdk-manifests/*/microsoft.net.sdk.apple/*' -d tmpdir-apple
+      rsync -av tmpdir-apple/dotnet/sdk-manifests/* "${REPO_FOLDER}"/builds/downloads/dotnet-*/sdk-manifests/
+      break
+    fi
+  done
+fi
 find "${REPO_FOLDER}"/builds/downloads/dotnet-*
 
 # PLATFORMS may be empty/no values
@@ -106,4 +118,25 @@ set -u
 
 var=$(make -C "${REPO_FOLDER}/tools/devops" print-variable VARIABLE=DOTNET_DIR)
 DOTNET_DIR=${var#*=}
+
+# Starting with .NET 12, the workloads don't install our sdk, ref and runtime packs anymore (projects get them from NuGet),
+# but the tests still look for them in the packs directory, so extract them there.
+var=$(make -C "${REPO_FOLDER}/tools/devops" print-variable VARIABLE=DOTNET_MAJOR_VERSION)
+if test "${var#*=}" -ge 12; then
+  var=$(make -C "${REPO_FOLDER}/tools/devops" print-variable VARIABLE=DOTNET_TFM)
+  DOTNET_TFM=${var#*=}
+  for platform in $DOTNET_PLATFORMS; do
+    for nupkg in "$DOTNET_NUPKG_DIR"/Microsoft."$platform".*."$DOTNET_TFM"_*.nupkg; do
+      if ! test -f "$nupkg"; then
+        continue
+      fi
+      nuspec=$(unzip -p "$nupkg" '*.nuspec')
+      id=$(echo "$nuspec" | sed -n 's|.*<id>\(.*\)</id>.*|\1|p')
+      version=$(echo "$nuspec" | sed -n 's|.*<version>\(.*\)</version>.*|\1|p')
+      mkdir -p "$DOTNET_DIR/packs/$id/$version"
+      unzip -o -q "$nupkg" -d "$DOTNET_DIR/packs/$id/$version"
+    done
+  done
+fi
+
 ls -lR "$DOTNET_DIR"

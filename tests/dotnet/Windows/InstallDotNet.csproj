@@ -110,6 +110,18 @@
       <_WorkloadSource Include="$(PackageOutputPath)" />
     </ItemGroup>
     <Copy SourceFiles="$(MacIosRootDirectory)NuGet.config" DestinationFolder="$(DotNetTempDirectory)" />
+
+    <!-- The rollback file lists the shared Microsoft.NET.Sdk.Apple manifest, but 'dotnet workload install' ignores rollback entries
+         for manifests that aren't installed yet, so install it from the iOS bundle first. -->
+    <ItemGroup>
+      <_AppleManifestBundle Include="$(RollbackSource)\Microsoft.iOS.Windows.Bundle.*.zip" />
+    </ItemGroup>
+    <Unzip Condition="'@(_AppleManifestBundle)' != ''" SourceFiles="@(_AppleManifestBundle)" DestinationFolder="$(DotNetTempDirectory)apple-manifest" Include="dotnet/sdk-manifests/*/microsoft.net.sdk.apple/**" />
+    <ItemGroup>
+      <_AppleManifestFiles Include="$(DotNetTempDirectory)apple-manifest\dotnet\sdk-manifests\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_AppleManifestFiles)" DestinationFiles="@(_AppleManifestFiles->'$(DotNetDirectory)sdk-manifests\%(RecursiveDir)%(Filename)%(Extension)')" />
+
     <Exec Command="&quot;$(DotNetToolPath)&quot; workload install ios tvos maccatalyst macos --verbosity diag --temp-dir &quot;$(DotNetTempDirectory)&quot; --configfile &quot;$(DotNetTempDirectory)NuGet.config&quot; --from-rollback-file &quot;$(RollbackFile)&quot; --source $(RollbackSource) --skip-sign-check $(NuGetSourceList)" WorkingDirectory="$(MacIosRootDirectory)" />
 
   </Target>

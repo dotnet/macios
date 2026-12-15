@@ -330,7 +330,6 @@ namespace AudioUnit {
 	}
 
 	/// <summary>Enumerates types of audio unit parameter events.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AUParameterEventType : uint {
 		/// <summary>Indicates an instantaneous, or step, change in a value.</summary>
 		Immediate = 1,

@@ -129,9 +129,9 @@ namespace AudioUnit {
 	/// <summary>An enumeration whose values specify whether to use a hardware or software encoder.</summary>
 	public enum AudioCodecManufacturer : uint  // Implictly cast to OSType in CoreAudio.framework - CoreAudioTypes.h
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>Apple software audio codecs.</summary>
 		AppleSoftware = 0x6170706c, // 'appl'
-		/// <summary>To be added.</summary>
+		/// <summary>Apple hardware audio codecs.</summary>
 		AppleHardware = 0x61706877, // 'aphw'
 	}
 

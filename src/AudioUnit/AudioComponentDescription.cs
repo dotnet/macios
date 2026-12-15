@@ -92,26 +92,25 @@ namespace AudioUnit {
 #endif
 	}
 
-	/// <summary>An enumeration whose values specify the type of audio output.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the subtypes of output audio units.</summary>
 	public enum AudioTypeOutput { // OSType in AudioComponentDescription
-		/// <summary>To be added.</summary>
+		/// <summary>A generic output audio unit, which provides the start and stop API and converts between linear PCM formats.</summary>
 		Generic = 0x67656e72, // 'genr'
 #if MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>An output audio unit that interfaces with any audio device (also known as AUHAL). Bus 0 is used to send output to the device, and bus 1 to receive input from the device.</summary>
 		HAL = 0x6168616c, // 'ahal'
-		/// <summary>To be added.</summary>
+		/// <summary>An output audio unit that tracks the default output device selected by the user.</summary>
 		Default = 0x64656620, // 'def'
-		/// <summary>To be added.</summary>
+		/// <summary>An output audio unit that tracks the output device the user selected for system sounds, such as alerts.</summary>
 		System = 0x73797320, // 'sys'
 #endif
-		/// <summary>To be added.</summary>
+		/// <summary>An output audio unit that interfaces with the audio system (also known as Remote I/O). Bus 0 is used to send output, and bus 1 to receive input.</summary>
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]
 		Remote = 0x72696f63, // 'rioc'
-		/// <summary>To be added.</summary>
+		/// <summary>An input and output audio unit that processes voice: it removes the audio played by the device from the incoming audio. Bus 0 is used for output, and bus 1 for input.</summary>
 		VoiceProcessingIO = 0x7670696f, // 'vpio'
 	}
 

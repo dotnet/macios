@@ -117,158 +117,145 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="default" xml:space="preserve">
-		<value>The error message for code {0} could not be found. Please report this missing message on GitHub at https://github.com/dotnet/macios/issues/new</value>
+		<value>코드 {0}에 대한 오류 메시지를 찾을 수 없습니다. https://github.com/dotnet/macios/issues/new의 GitHub에 이 누락된 메시지를 보고하세요.</value>
 		<comment>
 			This is the default message when an error code can not be found.
 		</comment>
 	</data>
   <data name="BI0000" xml:space="preserve">
-		<value>Unexpected error - Please fill a bug report at https://github.com/dotnet/macios/issues/new</value>
+		<value>예기치 않은 오류가 발생했습니다. https://github.com/dotnet/macios/issues/new에서 버그 보고서를 작성하세요.</value>
 	</data>
   <data name="BI0001" xml:space="preserve">
-		<value>The .NET runtime could not load the {0} type. Message: {1}</value>
-	</data>
-  <data name="BI0002" xml:space="preserve">
-		<value>Could not compile the API bindings.
-		{0}
-		</value>
+		<value>.NET 런타임에서 {0} 형식을 로드할 수 없습니다. 메시지: {1}</value>
 	</data>
   <data name="BI0003" xml:space="preserve">
-		<value>Frameworks were not loaded for platform {0}.</value>
+		<value>플랫폼 {0}에 대한 프레임워크가 로드되지 않았습니다.</value>
 	</data>
   <data name="BI0004" xml:space="preserve">
-		<value>Universe was not loaded for platform {0}.</value>
+		<value>플랫폼 {0}에 대해 Universe가 로드되지 않았습니다.</value>
 	</data>
   <data name="BI0026" xml:space="preserve">
-		<value>Could not parse the command line argument '--warnaserror': {0}</value>
+		<value>명령줄 인수 '--warnaserror'를 구문 분석할 수 없습니다. {0}</value>
 	</data>
   <data name="BI0027" xml:space="preserve">
-		<value>Could not parse the command line argument '{0}': {1}</value>
-	</data>
-  <data name="BI0028" xml:space="preserve">
-		<value>No C# compiler has been specified (using --compiler or --compile-command).</value>
+		<value>명령줄 인수 '{0}': {1}을(를) 구문 분석할 수 없습니다.</value>
 	</data>
   <data name="BI0068" xml:space="preserve">
-		<value>Invalid value for target framework: {0}.</value>
+		<value>대상 프레임워크에 대한 값이 잘못되었습니다. {0}</value>
 	</data>
   <data name="BI0070" xml:space="preserve">
-		<value>Invalid target framework: {0}. Valid target frameworks are: {1}.</value>
+		<value>잘못된 대상 프레임워크: {0}. 유효한 대상 프레임워크: {1}.</value>
 	</data>
   <data name="BI0086" xml:space="preserve">
-		<value>A target framework (--target-framework) must be specified.</value>
+		<value>대상 프레임워크(--target-framework)를 지정해야 합니다.</value>
 	</data>
   <data name="BI0088" xml:space="preserve">
-		<value>Internal error: don't know how to create ref/out (input) code for {0} in {1}. Please file a bug report with a test case (https://github.com/dotnet/macios/issues/new).</value>
+		<value>내부 오류: {1}에서 {0}에 대한 ref/out(입력) 코드를 만드는 방법을 알 수 없습니다. 테스트 사례가 포함된 버그 보고서(https://github.com/dotnet/macios/issues/new)를 제출하세요.</value>
 	</data>
   <data name="BI0089" xml:space="preserve">
-		<value>Internal error: property {0} doesn't have neither a getter nor a setter.</value>
+		<value>내부 오류: 속성 {0}에 getter와 setter 중 어느 것도 없습니다.</value>
 	</data>
   <data name="BI0099" xml:space="preserve">
-		<value>Internal error {0}. Please file a bug report with a test case (https://github.com/dotnet/macios/issues/new).</value>
-	</data>
-  <data name="BI1000" xml:space="preserve">
-		<value>Could not compile the generated API bindings.	
-		{0}
-		</value>
+		<value>내부 오류 {0}. 테스트 사례가 포함된 버그 보고서를 제출하세요(https://github.com/dotnet/macios/issues/new).</value>
 	</data>
   <data name="BI1001" xml:space="preserve">
-		<value>Do not know how to make a trampoline for {0}</value>
+		<value>{0}에 대한 trampoline 생성 방법을 모릅니다.</value>
 	</data>
   <data name="BI1002" xml:space="preserve">
-		<value>Unknown kind {0} in method '{1}.{2}'</value>
+		<value>'{1}.{2}' 메서드의 알 수 없는 종류 {0}</value>
 	</data>
   <data name="BI1003" xml:space="preserve">
-		<value>The delegate method {0}.{1} needs to take at least one parameter</value>
+		<value>대리자 메서드 {0}.{1}에는 하나 이상의 매개 변수를 사용해야 합니다.</value>
 	</data>
   <data name="BI1004" xml:space="preserve">
-		<value>The delegate method {0}.{1} is missing the [EventArgs] attribute (has {2} parameters)</value>
+		<value>대리자 메서드 {0}.{1}에 [EventArgs] 특성이 없습니다({2}개 매개 변수가 있음).</value>
 	</data>
   <data name="BI1005" xml:space="preserve">
-		<value>EventArgs in {0}.{1} attribute should not include the text `EventArgs' at the end</value>
+		<value>{0}.{1} 특성의 EventArgs는 끝에 'EventArgs' 텍스트를 포함하지 않아야 합니다.</value>
 	</data>
   <data name="BI1006" xml:space="preserve">
-		<value>The delegate method {0}.{1} is missing the [DelegateName] attribute (or EventArgs)</value>
+		<value>대리자 메서드 {0}.{1}에 [DelegateName] 특성(또는 EventArgs)이 없습니다.</value>
 	</data>
   <data name="BI1007" xml:space="preserve">
-		<value>Unknown attribute {0} on {1}.{2}</value>
+		<value>{1}.{2}의 알 수 없는 특성 {0}</value>
 	</data>
   <data name="BI1008" xml:space="preserve">
-		<value>[IsThreadStatic] is only valid on properties that are also [Static]</value>
+		<value>[IsThreadStatic]은(는) [Static] 속성에서만 유효합니다.</value>
 	</data>
   <data name="BI1009" xml:space="preserve">
-		<value>No selector specified for method `{0}.{1}'</value>
+		<value>'{0}.{1}' 메서드의 선택기를 지정하지 않았습니다.</value>
 	</data>
   <data name="BI1010" xml:space="preserve">
-		<value>No Export attribute on {0}.{1} property</value>
+		<value>{0}.{1} 속성에 Export 특성이 없습니다.</value>
 	</data>
   <data name="BI1011" xml:space="preserve">
-		<value>Do not know how to extract type {0}/{1} from an NSDictionary</value>
+		<value>NSDictionary에서 {0}/{1} 형식을 추출하는 방법을 모릅니다.</value>
 	</data>
   <data name="BI1012" xml:space="preserve">
-		<value>No Export or Bind attribute defined on {0}.{1}</value>
+		<value>{0}.{1}에 Export 또는 Bind 특성이 정의되지 않았습니다.</value>
 	</data>
   <data name="BI1013" xml:space="preserve">
-		<value>Unsupported type for Fields (string), you probably meant NSString</value>
+		<value>필드에 대해 지원되지 않는 형식(문자열)입니다. NSString을 지정해야 할 수 있습니다.</value>
 	</data>
   <data name="BI1014" xml:space="preserve">
-		<value>Unsupported type for Fields: {0} for '{1}'.</value>
+		<value>필드에 대해 지원되지 않는 형식: '{1}'의 {0}.</value>
 	</data>
   <data name="BI1015" xml:space="preserve">
-		<value>In class {0} You specified the Events property, but did not bind those to names with Delegates</value>
+		<value>클래스 {0}에서 Events 속성을 지정했지만 Delegates를 사용하여 이름에 바인딩하지 않았습니다.</value>
 	</data>
   <data name="BI1016" xml:space="preserve">
-		<value>The delegate method {0}.{1} is missing the [DefaultValue] attribute</value>
+		<value>대리자 메서드 {0}.{1}에 [DefaultValue] 특성이 없습니다.</value>
 	</data>
   <data name="BI1017" xml:space="preserve">
-		<value>Do not know how to make a signature for {0}</value>
+		<value>{0}에 대한 시그니처 생성 방법을 모릅니다.</value>
 	</data>
   <data name="BI1018" xml:space="preserve">
-		<value>No [Export] attribute on property {0}.{1}</value>
+		<value>{0}.{1} 속성에 [Export] 특성이 없습니다.</value>
 	</data>
   <data name="BI1019" xml:space="preserve">
-		<value>Invalid [NoDefaultValue] attribute on method '{0}.{1}'</value>
+		<value>'{0}.{1}' 메서드의 잘못된 [NoDefaultValue] 특성</value>
 	</data>
   <data name="BI1020" xml:space="preserve">
-		<value>Unsupported type {0} used on exported method {1}.{2} -&gt; {3}</value>
+		<value>내보낸 메서드 {1}.{2} -&gt; {3}에 사용된 지원되지 않는 형식 {0}</value>
 	</data>
   <data name="BI1021" xml:space="preserve">
-		<value>Unsupported type for read/write Fields: {0} for {1}.{2}</value>
+		<value>읽기/쓰기 필드에 대해 지원되지 않는 형식: {1}.{2}의 {0}</value>
 	</data>
   <data name="BI1022" xml:space="preserve">
-		<value>Model classes can not be categories</value>
+		<value>모델 클래스는 범주일 수 없습니다.</value>
 	</data>
   <data name="BI1023" xml:space="preserve">
-		<value>The number of Events (Type) and Delegates (string) must match for `{0}`</value>
+		<value>'{0}'에 대해 Event(형식) 및 Delegate(문자열)의 수가 일치해야 합니다.</value>
 	</data>
   <data name="BI1024" xml:space="preserve">
-		<value>No selector specified for property '{0}.{1}'</value>
+		<value>'{0}.{1}' 속성의 선택기를 지정하지 않았습니다.</value>
 	</data>
   <data name="BI1025" xml:space="preserve">
-		<value>[Static] and [Protocol] are mutually exclusive ({0})</value>
+		<value>[Static] 및 [Protocol]은(는) 함께 사용할 수 없습니다({0}).</value>
 	</data>
   <data name="BI1026" xml:space="preserve">
-		<value>`{0}`: Enums attributed with [{1}] must have an underlying type of `long` or `ulong`</value>
+		<value>'{0}': [{1}] 특성이 지정된 열거형은 기본 형식이 'long' 또는 'ulong'이어야 합니다.</value>
 	</data>
   <data name="BI1027" xml:space="preserve">
-		<value>Support for ZeroCopy strings is not implemented. Strings will be marshalled as NSStrings.</value>
+		<value>--use-zero-copy 옵션은 지원되지 않으며 무시됩니다.</value>
 	</data>
   <data name="BI1028" xml:space="preserve">
-		<value>Internal sanity check failed, please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>내부 온전성 검사에 실패했습니다. 테스트 사례를 포함하는 버그 보고서를 제출하세요(https://github.com/dotnet/macios/issues/new).</value>
 	</data>
   <data name="BI1029" xml:space="preserve">
-		<value>Internal error: invalid enum mode for type '{0}'</value>
+		<value>내부 오류: '{0}' 형식에 대한 잘못된 열거형 모드</value>
 	</data>
   <data name="BI1030" xml:space="preserve">
-		<value>{0} cannot have [BaseType(typeof({1}))] as it creates a circular dependency</value>
+		<value>순환 종속성을 만들므로 {0}에 [BaseType(typeof({1}))]을(를) 지정할 수 없습니다.</value>
 	</data>
   <data name="BI1031" xml:space="preserve">
-		<value>The [Target] attribute is not supported for the Unified API (found on the member '{0}.{1}'). For Objective-C categories, create an api definition interface with the [Category] attribute instead.</value>
+		<value>'{0}.{1}' 멤버에 있는 Unified API에는 [Target] 특성이 지원되지 않습니다. Objective-C 범주의 경우 대신 [Category] 특성을 사용하여 API 정의 인터페이스를 만드세요.</value>
 	</data>
   <data name="BI1032" xml:space="preserve">
-		<value>No support for setters in StrongDictionary classes for type {0} in {1}.{2}</value>
+		<value>{1}.{2}의 {0} 형식에 대한 StrongDictionary 클래스에서 setter가 지원되지 않습니다.</value>
 	</data>
   <data name="BI1033" xml:space="preserve">
-		<value>Limitation: can not automatically create strongly typed dictionary for ({0}) the value type of the {1}.{2} property</value>
+		<value>제한: {1}.{2} 속성의 값 형식({0})에 대해 강력한 형식의 사전을 자동으로 만들 수 없습니다.</value>
 		<comment>Generating a strongly typed dictionary for type '{0}' is not supported.
 {0} - the property type.
 {1} - the dictionary type.
@@ -277,226 +264,253 @@
 	</data>
   <!-- BI1034 (no longer used): The [Protocolize] attribute is set on the member {0}.{1}, but the member's type ({2}) is not a protocol. -->
   <data name="BI1035" xml:space="preserve">
-		<value>The property {0} on class {1} is hiding a property from a parent class {2} but the selectors do not match.</value>
+		<value>{1} 클래스의 {0} 속성이 부모 클래스 {2}의 속성을 숨기고 있지만 선택기가 일치하지 않습니다.</value>
 	</data>
   <data name="BI1036" xml:space="preserve">
-		<value>The last parameter in the method '{0}.{1}' must be a delegate (it's '{2}').</value>
+		<value>'{0}.{1}' 메서드의 마지막 매개 변수는 대리자여야 합니다('{2}').</value>
 	</data>
   <data name="BI1037" xml:space="preserve">
-		<value>The selector {0} on type {1} is found multiple times with both read only and write only versions, with no read/write version.</value>
+		<value>{1} 형식의 {0} 선택기가 읽기/쓰기 버전이 아닌 읽기 전용 및 쓰기 전용 버전에서만 여러 번 발견되었습니다.</value>
 	</data>
   <data name="BI1038" xml:space="preserve">
-		<value>The selector {0} on type {1} is found multiple times with different return types.</value>
+		<value>반환 형식이 다른 {1} 형식의 {0} 선택기가 여러 번 발견되었습니다.</value>
 	</data>
   <data name="BI1039" xml:space="preserve">
-		<value>The selector {0} on type {1} is found multiple times with different argument length {2} : {3}.</value>
+		<value>인수 길이 {2}: {3}으(로) 각기 다른 {1} 형식의 {0} 선택기가 여러 번 발견되었습니다.</value>
 	</data>
   <data name="BI1040" xml:space="preserve">
-		<value>The selector {0} on type {1} is found multiple times with different argument out states on argument {2}.</value>
+		<value>{2} 인수에서 다른 인수 out 상태를 사용하는 {1} 형식의 {0} 선택기가 여러 번 발견되었습니다.</value>
 	</data>
   <data name="BI1041" xml:space="preserve">
-		<value>The selector {0} on type {1} is found multiple times with different argument types on argument {2} - {3} : {4}.		</value>
+		<value>인수 {2}에서 인수 형식이 {3} : {4}(으)로 서로 다른 {1} 형식의 선택기 {0}이(가) 여러 번 발견되었습니다.		</value>
 	</data>
   <data name="BI1042" xml:space="preserve">
-		<value>Missing '[Field (LibraryName=value)]' for {0} (e.g."__Internal")</value>
+		<value>{0}에 대한 '[Field (LibraryName=value)]'가 없습니다(예: "__Internal").</value>
 	</data>
   <data name="BI1043" xml:space="preserve">
-		<value>Repeated overload {0} and no [DelegateApiNameAttribute] provided to generate property name on host class.</value>
+		<value>호스트 클래스에서 속성 이름을 생성하기 위해 반복된 {0} 오버로드가 제공되었으며 [DelegateApiNameAttribute]은(는) 제공되지 않았습니다.</value>
 	</data>
   <data name="BI1044" xml:space="preserve">
-		<value>Repeated name '{0}' provided in [DelegateApiNameAttribute].</value>
+		<value>[DelegateApiNameAttribute]에 반복되는 이름 '{0}'이(가) 제공되었습니다.</value>
 	</data>
   <data name="BI1045" xml:space="preserve">
-		<value>Only a single [DefaultEnumValue] attribute can be used inside enum {0}.</value>
+		<value>열거형 {0}에서는 단일 [DefaultEnumValue] 특성만 사용할 수 있습니다.</value>
 	</data>
   <data name="BI1046" xml:space="preserve">
-		<value>The [Field] constant {0} cannot only be used once inside enum {1}.</value>
+		<value>[Field] 상수 {0}은(는) 열거형 {1} 내에서 한 번만 사용할 수 없습니다.</value>
 	</data>
   <data name="BI1047" xml:space="preserve">
-		<value>Unsupported platform: {0}. Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>지원되지 않는 플랫폼: {0}. 테스트 사례가 포함된 버그 보고서를 제출하세요(https://github.com/dotnet/macios/issues/new).</value>
 	</data>
   <data name="BI1048" xml:space="preserve">
-		<value>Unsupported type {0} decorated with [BindAs]</value>
+		<value>[BindAs](으)로 데코레이트된 지원되지 않는 형식 {0}</value>
 	</data>
   <data name="BI1049" xml:space="preserve">
-		<value>Could not {0} type {1} from {2} {3} used on member {4} decorated with [BindAs].</value>
+		<value>[BindAs](으)로 데코레이트된 {4} 멤버에서 사용되는 {2} {3}의 {1} 형식에 {0}을(를) 수행할 수 없습니다.</value>
 	</data>
   <data name="BI1050" xml:space="preserve">
-		<value>[BindAs] cannot be used inside Protocol or Model types. Type: {0}</value>
+		<value>[BindAs] Protocol 또는 Model 형식 내의 속성 또는 반환 값에 사용할 수 없습니다. 유형: {0}</value>
 	</data>
   <data name="BI1051" xml:space="preserve">
-		<value>Internal error: Don't know how to get attributes for {0}. Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>내부 오류: {0}에 대한 특성을 가져오는 방법을 알 수 없습니다. 테스트 사례가 포함된 버그 보고서를 제출하세요(https://github.com/dotnet/macios/issues/new).</value>
 	</data>
   <data name="BI1052" xml:space="preserve">
-		<value>Internal error: Could not find the type {0} in the assembly {1}. Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>내부 오류: 어셈블리 {1}에서 {0} 형식을 찾을 수 없습니다. 테스트 사례가 포함된 버그 보고서를 제출하세요(https://github.com/dotnet/macios/issues/new).</value>
 	</data>
   <data name="BI1053" xml:space="preserve">
-		<value>Internal error: unknown target framework '{0}'.</value>
+		<value>내부 오류: 알 수 없는 대상 프레임워크 '{0}'입니다.</value>
 	</data>
   <data name="BI1054" xml:space="preserve">
-		<value>Internal error: can't convert type '{0}' (unknown assembly). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>내부 오류: '{0}' 형식을 변환할 수 없습니다(알 수 없는 어셈블리). 테스트 사례가 포함된 버그 보고서를 제출하세요(https://github.com/dotnet/macios/issues/new).</value>
 	</data>
   <data name="BI1055" xml:space="preserve">
-		<value>Internal error: failed to convert type '{0}'. Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>내부 오류: '{0}' 형식을 변환하지 못했습니다. 테스트 사례가 포함된 버그 보고서를 제출하세요(https://github.com/dotnet/macios/issues/new).</value>
 	</data>
   <data name="BI1056" xml:space="preserve">
-		<value>Internal error: failed to instantiate mock attribute '{0}' (could not convert type constructor argument #{1}). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>내부 오류: 모의 특성 '{0}'을(를) 인스턴스화하지 못했습니다(형식 생성자 인수 #{1}을(를) 변환할 수 없음). 테스트 사례가 포함된 버그 보고서를 제출하세요(https://github.com/dotnet/macios/issues/new).</value>
 	</data>
   <data name="BI1057" xml:space="preserve">
-		<value>Internal error: failed to instantiate mock attribute '{0}' (could not convert constructor type #{1} ({2})). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>내부 오류: 모의 특성 '{0}'을(를) 인스턴스화하지 못했습니다(생성자 형식 #{1}({2})을(를) 변환할 수 없음). 테스트 사례가 포함된 버그 보고서를 제출하세요(https://github.com/dotnet/macios/issues/new).</value>
 	</data>
   <data name="BI1058" xml:space="preserve">
-		<value>Internal error: could not find a constructor for the mock attribute '{0}'. Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>내부 오류: 모의 특성 '{0}'에 대한 생성자를 찾을 수 없습니다. 테스트 사례가 포함된 버그 보고서를 제출하세요(https://github.com/dotnet/macios/issues/new).</value>
 	</data>
   <data name="BI1059" xml:space="preserve">
-		<value>Found {0} {1} attributes on the member {2}. At most one was expected.</value>
+		<value>멤버 {2}에 {0} {1} 특성이 있습니다. 최대 하나만 필요합니다.</value>
 	</data>
   <data name="BI1060" xml:space="preserve">
-		<value>The {0} protocol is decorated with [Model], but not [BaseType]. Please verify that [Model] is relevant for this protocol; if so, add [BaseType] as well, otherwise remove [Model].</value>
+		<value>{0} 프로토콜이 [Model](으)로 데코레이트되었지만 [BaseType](으)로는 데코레이트되지 않았습니다. 이 프로토콜에 [Model]이(가) 적절한지 확인하세요. 적절한 경우 [BaseType]도 추가하고, 적절하지 않은 경우 [Model]을(를) 제거하세요.</value>
 	</data>
   <data name="BI1061" xml:space="preserve">
-		<value>The attribute '{0}' found on '{1}' is not a valid binding attribute. Please remove this attribute.</value>
+		<value>'{1}'에 있는 '{0}' 특성은 유효한 바인딩 특성이 아닙니다. 이 특성을 제거하세요.</value>
 	</data>
   <data name="BI1062" xml:space="preserve">
-		<value>The member '{0}.{1}' contains ref/out parameters and must not be decorated with [Async].</value>
+		<value>'{0}.{1}' 멤버에 ref/out 매개 변수가 포함되어 있으므로 [Async]*으)로 데코레이트하면 됩니다.</value>
 	</data>
   <data name="BI1063" xml:space="preserve">
-		<value>The 'WrapAttribute' can only be used at the property or at getter/setter level at a given time. Property: '{0}.{1}'</value>
+		<value>'WrapAttribute'는 지정된 시간에 속성 또는 getter/setter 수준에서만 사용할 수 있습니다. 속성: '{0}.{1}'</value>
 	</data>
   <data name="BI1064" xml:space="preserve">
-		<value>Unsupported ref/out parameter type '{0}' for the parameter '{1}' in {2}.{3}.</value>
+		<value>{2}.{3}의 매개 변수 '{1}'에 대해 지원되지 않는 ref/out 매개 변수 형식 '{0}'입니다.</value>
 	</data>
   <data name="BI1065" xml:space="preserve">
-		<value>Unsupported parameter type '{0}' for the parameter '{1}' in {2}.{3}.</value>
+		<value>{2}.{3}의 매개 변수 '{1}'에 대해 지원되지 않는 매개 변수 형식 '{0}'입니다.</value>
 	</data>
   <data name="BI1066" xml:space="preserve">
-		<value>Unsupported return type '{0}' in {1}.{2}.</value>
+		<value>{1}.{2}의 지원되지 않는 반환 형식 '{0}'</value>
 	</data>
   <data name="BI1067" xml:space="preserve">
-		<value>The type '{0}' is trying to inline the property '{1}' from the protocols '{2}' and '{3}', but the inlined properties don't share the same accessors ('{4}' is read-only, while '${5}' is write-only).</value>
+		<value>'{0}' 형식은 '{2}' 및 '{3}' 프로토콜에서 '{1}' 속성을 인라인하려고 하지만 인라인된 속성이 동일한 접근자를 공유하지 않습니다('${5}'은(는) 쓰기 전용이지만 '{4}'은(는) 읽기 전용임).</value>
 	</data>
   <data name="BI1068" xml:space="preserve">
-		<value>The type '{0}' is trying to inline the property '{1}' from the protocols '{2}' and '{3}', and the inlined properties use different selectors ({4}.{5} uses '{6}', and {7}.{8} uses '{9}'.</value>
+		<value>'{0}' 형식은 '{2}' 및 '{3}' 프로토콜에서 '{1}' 속성을 인라인하려고 하며 인라인된 속성은 다른 선택기를 사용합니다({4}.{5}은(는) '{6}'을(를) 사용하고 {7}.{8}은(는) '{9}'을(를) 사용함).</value>
 	</data>
   <data name="BI1069" xml:space="preserve">
-		<value>The type '{0}' is trying to inline the methods binding the selector '{1}' from the protocols '{2}' and '{3}', using methods with different signatures ('{4}' vs '{5}').</value>
+		<value>'{0}' 형식은 다른 시그니처('{4}' 및 '{5}')의 메서드를 사용해서 '{2}' 및 '{3}' 프로토콜에서 '{1}' 선택기를 바인딩하는 메서드를 인라인하려고 합니다.</value>
 	</data>
   <data name="BI1070" xml:space="preserve">
-		<value>The type '{0}' is trying to inline the property '{1}' from the protocols '{2}' and '{3}', but the inlined properties are of different types ('{4}' is {5}, while '{6}' is {7}).</value>
+		<value>'{0}' 형식은 '{2}' 및 '{3}' 프로토콜에서 '{1}' 속성을 인라인하려고 하지만 인라인된 속성의 형식이 다릅니다('{4}'은(는) {5}이지만 '{6}'은(는) {7}임).</value>
 	</data>
   <data name="BI1071" xml:space="preserve">
-		<value>The BindAs type for the member "{0}.{1}" must be an array when the member's type is an array.</value>
+		<value>"{0}.{1}" 멤버의 형식이 배열일 때 해당 멤버의 BindAs 형식은 배열이어야 합니다.</value>
 	</data>
   <data name="BI1072" xml:space="preserve">
-		<value>The BindAs type for the parameter "{0}" in the method "{1}.{2}" must be an array when the parameter's type is an array.</value>
+		<value>"{1}.{2}" 메서드의 "{0}" 매개 변수 형식이 배열일 때 해당 매개 변수의 BindAs 형식도 배열이어야 합니다.</value>
 	</data>
   <data name="BI1073" xml:space="preserve">
-		<value>Internal error: failed to instantiate mock attribute '{0}' (unknown type for the named argument #{1} ({2}). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>내부 오류: 모의 특성 '{0}'을(를) 인스턴스화하지 못했습니다(명명된 인수 # {1}({2})에 대한 알 수 없는 형식). 테스트 사례가 포함된 버그 보고서를 제출하세요(https://github.com/dotnet/macios/issues/new).</value>
 	</data>
   <data name="BI1074" xml:space="preserve">
-		<value> Missing [CoreImageFilterProperty] attribute on {0} property {1}</value>
+		<value> {0} 속성 {1}에 [CoreImageFilterProperty] 특성이 없습니다.</value>
 	</data>
   <data name="BI1075" xml:space="preserve">
-		<value>Unimplemented CoreImage property type {0}</value>
+		<value>속성 {1}에 대해 구현되지 않은 CoreImage 속성 유형 {0}. {2}.</value>
 	</data>
   <data name="BI1076" xml:space="preserve">
-		<value>Unable to find selector for {0} on {1} on self or base class</value>
+		<value>셀프 또는 기본 클래스의 {1}에서 {0}의 선택기를 찾을 수 없습니다.</value>
 	</data>
   <data name="BI1077" xml:space="preserve">
-		<value>Async method {0} with more than one result parameter in the callback by neither ResultTypeName or ResultType</value>
+		<value>ResultTypeName 및 ResultType이 아닌 콜백의 둘 이상의 result 매개 변수가 있는 비동기 메서드 {0}</value>
 		<comment>A message for an asynchronous method with more than one result parameter. The following are literal names and should not be translated: ResultTypeName, ResultType
 {0} - The method name.
 		</comment>
 	</data>
   <data name="BI1078" xml:space="preserve">
-		<value>{0} in method `{1}'</value>
+		<value>'{1}' 메서드의 {0}</value>
 	</data>
   <data name="BI1079" xml:space="preserve">
-		<value>{0} in parameter `{1}' from {2}.{3}</value>
+		<value>{2}.{3}의 매개 변수 '{1}'의 {0}</value>
 	</data>
   <data name="BI1080" xml:space="preserve">
-		<value>Unsupported type 'ref/out {0}' decorated with [BindAs]</value>
+		<value>[BindAs](으)로 데코레이트된 지원되지 않는 형식 'ref/out {0}'</value>
 	</data>
   <data name="BI1081" xml:space="preserve">
-		<value>Unable to find the assembly '{0}'. Add it as a reference using its full path.</value>
+		<value>'{0}' 어셈블리를 찾을 수 없습니다. 전체 경로를 사용하여 참조로 추가하세요.</value>
 	</data>
   <data name="BI1082" xml:space="preserve">
-		<value>Selector name missing in [CoreImageFilterProperty] attribute on {0} property {1}</value>
+		<value>{0} 속성 {1}의 [CoreImageFilterProperty] 특성에 선택기 이름이 없습니다.</value>
 	</data>
   <data name="BI1083" xml:space="preserve">
-		<value>Found {0} {1} attributes on the method {2}'s parameter #{3} ({4}). At most one was expected.</value>
+		<value>메서드 {2}의 매개변수 #{3}({4})에 {0} {1} 특성이 있습니다. 최대 하나만 필요합니다.</value>
 	</data>
   <data name="BI1084" xml:space="preserve">
-		<value>Found {0} {1} attributes on the type {2}. At most one was expected.</value>
+		<value>형식 {2}에 {0} {1} 특성이 있습니다. 최대 하나만 필요합니다.</value>
 	</data>
   <data name="BI1085" xml:space="preserve">
-		<value>Found {0} {1} attributes on the assembly {2}. At most one was expected.</value>
+		<value>어셈블리 {2}에 {0} {1} 특성이 있습니다. 최대 하나만 필요합니다.</value>
 	</data>
   <data name="BI1086" xml:space="preserve">
-		<value>Found {0} {1} attributes on the module {2}. At most one was expected.</value>
+		<value>모듈 {2}에 {0} {1} 특성이 있습니다. 최대 하나만 필요합니다.</value>
 	</data>
   <data name="BI1087" xml:space="preserve">
-		<value>Missing value for the 'LibraryName' property for the '[ErrorDomain]' attribute for {0} (e.g. '[ErrorDomain ("MyDomain", LibraryName = "__Internal")]')</value>
+		<value>{0} 에 대한 '[ErrorDomain]' 특성의 'LibraryName' 속성 값이 없습니다(예: '[ErrorDomain("MyDomain", LibraryName = "__Internal")]').</value>
 	</data>
   <data name="BI1088" xml:space="preserve">
-		<value>The backing field type '{0}' is invalid. Valid backing field types are: "NSString", "NSNumber", "nint" and "nuint".</value>
+		<value>지원 필드 형식 '{0}'이(가) 잘못되었습니다. 유효한 지원 필드 형식은 "NSString", "NSNumber" 및 blittable 값 형식입니다.</value>
 	</data>
   <data name="BI1101" xml:space="preserve">
-		<value>Trying to use a string as a [Target]</value>
+		<value>문자열을 [Target](으)로 사용하려고 합니다.</value>
 	</data>
   <data name="BI1102" xml:space="preserve">
-		<value>Using the deprecated 'EventArgs' for a delegate signature in {0}.{1}, please use 'DelegateName' instead.</value>
+		<value>{0}.{1}의 대리자 시그니처에 대해 지원 중단된 'EventArgs'를 사용하고 있습니다. 대신 'DelegateName'을 사용하세요.</value>
 	</data>
   <data name="BI1103" xml:space="preserve">
-		<value>'{0}' does not live under a namespace; namespaces are a highly recommended .NET best practice</value>
+		<value>'{0}'이(가) 네임스페이스에 없습니다. 네임스페이스는 권장되는 .NET 모범 사례입니다.</value>
 	</data>
   <data name="BI1104" xml:space="preserve">
-		<value>Could not load the referenced library '{0}': {1}.</value>
+		<value>참조된 라이브러리 '{0}': {1}을(를) 로드할 수 없습니다.</value>
 	</data>
   <data name="BI1105" xml:space="preserve">
-		<value>Potential selector/argument mismatch [Export ("{0}")] has {1} arguments and {2} has {3} arguments</value>
+		<value>잠재적인 선택기/인수 불일치 [Export ("{0}")]에 {1}개의 인수가 있고 {2}에는 {3}개의 인수가 있습니다.</value>
 	</data>
   <data name="BI1106" xml:space="preserve">
-		<value>The parameter {2} in the method {0}.{1} exposes a model ({3}). Please expose the corresponding protocol type instead ({4}.I{5}).</value>
+		<value>{0}.{1} 메서드의 {2} 매개 변수가 모델({3})을 노출합니다. 대신 해당 프로토콜 유형을 노출하세요({4}.I{5}).</value>
 	</data>
   <data name="BI1107" xml:space="preserve">
-		<value>The return type of the method {0}.{1} exposes a model ({2}). Please expose the corresponding protocol type instead ({3}.I{4}).</value>
+		<value>{0}.{1} 메서드의 반환 형식은 모델({2})을 노출합니다. 대신 해당 프로토콜 형식을 노출하세요({3}.I{4}).</value>
 	</data>
   <!-- BI1108 (no longer used): The [Protocolize] attribute is applied to the return type of the method {0}.{1}, but the return type ({2}) isn't a model and can thus not be protocolized. Please remove the [Protocolize] attribute. -->
   <data name="BI1109" xml:space="preserve">
-		<value>The return type of the method {0}.{1} exposes a model ({2}). Please expose the corresponding protocol type instead ({3}.I{4}).</value>
+		<value>{0}.{1} 메서드의 반환 형식은 모델({2})을 노출합니다. 대신 해당 프로토콜 형식을 노출하세요({3}.I{4}).</value>
 	</data>
   <data name="BI1110" xml:space="preserve">
-		<value>The property {0}.{1} exposes a model ({2}). Please expose the corresponding protocol type instead ({3}.I{4}).</value>
+		<value>{0}.{1} 속성은 모델({2})을 노출합니다. 대신 해당 프로토콜 형식을 노출하세요({3}.I{4}).</value>
 	</data>
   <data name="BI1111" xml:space="preserve">
-		<value>Interface '{0}' on '{1}' is being ignored as it is not a protocol. Did you mean '{2}' instead?</value>
+		<value>'{1}'의 '{0}' 인터페이스가 프로토콜이 아니기 때문에 무시됩니다. 대신 '{2}'을(를) 의미했나요?</value>
 	</data>
   <data name="BI1112" xml:space="preserve">
-		<value>Property {0} should be renamed to 'Delegate' for BaseType.Events and BaseType.Delegates to work.</value>
+		<value>BaseType.Events 및 BaseType.Delegates가 작동하려면 {0} 속성의 이름을 'Delegate'로 바꿔야 합니다.</value>
 	</data>
   <data name="BI1113" xml:space="preserve">
-		<value>BaseType.Delegates were set but no properties could be found. Do ensure that the WrapAttribute is used on the right properties.</value>
+		<value>BaseType.Delegate가 설정되었지만 속성을 찾을 수 없습니다. WrapAttribute를 올바른 속성에 사용하는지 확인하세요.</value>
 	</data>
   <data name="BI1114" xml:space="preserve">
-		<value>Binding error: test unable to find property: {0} on {1}</value>
+		<value>바인딩 오류: 테스트 중에 {1}에서 속성 {0}을(를) 찾을 수 없음</value>
 	</data>
   <data name="BI1115" xml:space="preserve">
-		<value>The parameter '{0}' in the delegate '{1}' does not have a [CCallback] or [BlockCallback] attribute. Defaulting to [CCallback].</value>
+		<value>'{1}' 대리자의 '{0}' 매개 변수에 [CCallback] 또는 [BlockCallback] 특성이 없습니다. 기본값은 [CCallback]입니다.</value>
 	</data>
   <data name="BI1116" xml:space="preserve">
-		<value>The parameter '{0}' in the delegate '{1}' does not have a [CCallback] or [BlockCallback] attribute. Defaulting to [CCallback]. Declare a custom delegate instead of using System.Action / System.Func and add the attribute on the corresponding parameter.</value>
+		<value>'{1}' 대리자의 '{0}' 매개 변수에 [CCallback] 또는 [BlockCallback] 특성이 없습니다. 기본값은 [CCallback]입니다. System.Action / System.Func를 사용하는 대신, 사용자 지정 대리자를 선언하고 해당 매개 변수에 특성을 추가합니다.</value>
 	</data>
   <data name="BI1117" xml:space="preserve">
-		<value>The member '{0}' is decorated with [Static] and its container class {1} is decorated with [Category] this leads to hard to use code. Please inline {0} into {2} class.</value>
+		<value>'{0}' 멤버가 [Static](으)로 데코레이트되었으며 해당 컨테이너 클래스 {1}은(는) [Category](으)로 데코레이트됩니다. 이로 인해 코드를 사용하기 어려워집니다. {0}을(를) {2} 클래스에 인라인하세요.</value>
 	</data>
   <data name="BI1118" xml:space="preserve">
-		<value>[NullAllowed] should not be used on methods, like '{0}', but only on properties, parameters and return values.</value>
+		<value>[NullAllowed]는 '{0}'과(와) 같은 메서드에서는 사용할 수 없고 속성, 매개 변수 및 반환 값에서만 사용할 수 있습니다.</value>
 	</data>
   <data name="BI1119" xml:space="preserve">
-		<value>Internal error: found the same type ({0}) in multiple assemblies ({1} and {2}). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>내부 오류: 여러 어셈블리({0} 및 {1})에서 동일한 형식({2})을 찾았습니다. 테스트 사례가 포함된 버그 보고서를 제출하세요(https://github.com/dotnet/macios/issues/new).</value>
 	</data>
   <data name="BI1120" xml:space="preserve">
-		<value>The type '{0}' is trying to inline the methods binding the selector '{1}' from the protocols '{2}' and '{3}', using methods with different signatures ('{4}' vs '{5}'). These methods will be ignored.</value>
+		<value>'{0}' 형식은 다른 시그니처('{4}' 및 '{5}')의 메서드를 사용해서 '{2}' 및 '{3}' 프로토콜에서 '{1}' 선택기를 바인딩하는 메서드를 인라인하려고 합니다. 이러한 메서드는 무시됩니다.</value>
+	</data>
+  <data name="BI1121" xml:space="preserve">
+		<value>강력한 열거형 '{0}'은(는) 해당 지원 형식이 '{3}'이므로 속성 '{1}.{2}'에 유효한 강력한 사전 필드가 아닙니다. 지원 형식이 'NSString', 'NSNumber' 또는 'System.Int32'인 열거형만 강력한 사전에서 지원됩니다.</value>
+	</data>
+  <data name="BI1122" xml:space="preserve">
+		<value>{1}.{2}에서 형식 {0}에 해당하는 NSNumber 속성을 찾을 수 없습니다.</value>
+	</data>
+  <data name="BI1123" xml:space="preserve">
+		<value>{0} 형식에는 [Protocol] 특성과 [BaseType] 특성이 있지만 [Model] 특성은 없습니다. 이는 올바르지 않을 수 있습니다. [BaseType] 특성을 제거하거나 [Model] 특성을 추가해 주세요.</value>
+	</data>
+  <data name="BI1124" xml:space="preserve">
+		<value>{0}에서 [Preserve] 특성을 찾았습니다. [Preserve]은(는) 더 이상 사용되지 않습니다. 대신 [DynamicDependency]을(를) 사용하세요.</value>
+	</data>
+  <data name="BI1125" xml:space="preserve">
+		<value>[FactoryMethod] 바인딩 메서드 '{0}.{1}'에 'out NSError' 매개 변수가 있지만, 해당 반환 값은 null을 허용하지 않습니다. 원시 이니셜라이저가 실패할 때 생성된 팩터리 메서드가 null을 반환할 수 있도록 바인딩 메서드에 [return: NullAllowed]를 추가하세요.</value>
+	</data>
+  <data name="BI1126" xml:space="preserve">
+		<value>'{0}.{1}'의 [FactoryMethod] 특성은 Objective-C 'init' 선택기에서만 사용할 수 있습니다(선택기는 'init'이거나 대문자로 시작하는 문자로 이어지는 'init'이어야 하지만 현재 선택기는 '{2}'임).</value>
+	</data>
+  <data name="BI1127" xml:space="preserve">
+		<value>'{0}.{1}'의 [FactoryMethod] 특성은 생성자가 아닌 메서드에 적용할 경우 메서드 이름을 지정할 수 없습니다. [FactoryMethod] 특성에서 메서드 이름을 제거하십시오. 바인딩 메서드의 이름이 대신 사용됩니다.</value>
+	</data>
+  <data name="BI1128" xml:space="preserve">
+		<value>[Field] 멤버 '{0}.{1}'은 SymbolAddress를 설정하지만 해당 형식은 '{2}'입니다. System.IntPtr만 지원됩니다.</value>
+	</data>
+  <data name="BI1129" xml:space="preserve">
+		<value>선택자 '{1}'에 있는 '{0}'에 유효하지 않은 문자가 포함되어 있습니다.</value>
 	</data>
 </root>

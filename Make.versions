@@ -21,10 +21,10 @@
 # IMPORTANT: There must be *no* managed API differences unless the two first
 # numbers (major.minor) changes.
 
-IOS_NUGET_OS_VERSION=27.2
-TVOS_NUGET_OS_VERSION=27.2
-MACOS_NUGET_OS_VERSION=27.2
-MACCATALYST_NUGET_OS_VERSION=27.2
+IOS_NUGET_OS_VERSION=27.3
+TVOS_NUGET_OS_VERSION=27.3
+MACOS_NUGET_OS_VERSION=27.3
+MACCATALYST_NUGET_OS_VERSION=27.3
 
 # The following are the OS versions we first supported with the current .NET version.
 # These versions must *not* change with minor .NET updates, only major .NET releases.
@@ -110,15 +110,22 @@ SUPPORTED_API_VERSIONS_MACCATALYST=$(DOTNET_TFM)-$(MACCATALYST_NUGET_OS_VERSION)
 
 # Add older versions here!
 
+## The following versions should not change, these are references to the baseline versions of .NET 10 and .NET 11 Respectively
 SUPPORTED_API_VERSIONS_IOS+=net10.0-26.0
 SUPPORTED_API_VERSIONS_TVOS+=net10.0-26.0
 SUPPORTED_API_VERSIONS_MACOS+=net10.0-26.0
 SUPPORTED_API_VERSIONS_MACCATALYST+=net10.0-26.0
 
-SUPPORTED_API_VERSIONS_IOS+=net10.0-27.2
-SUPPORTED_API_VERSIONS_TVOS+=net10.0-27.2
-SUPPORTED_API_VERSIONS_MACOS+=net10.0-27.2
-SUPPORTED_API_VERSIONS_MACCATALYST+=net10.0-27.2
+SUPPORTED_API_VERSIONS_IOS+=net11.0-27.2
+SUPPORTED_API_VERSIONS_TVOS+=net11.0-27.2
+SUPPORTED_API_VERSIONS_MACOS+=net11.0-27.2
+SUPPORTED_API_VERSIONS_MACCATALYST+=net11.0-27.2
+
+## Only these versions need to move forward until .NET 10 is out of support
+SUPPORTED_API_VERSIONS_IOS+=net10.0-27.3
+SUPPORTED_API_VERSIONS_TVOS+=net10.0-27.3
+SUPPORTED_API_VERSIONS_MACOS+=net10.0-27.3
+SUPPORTED_API_VERSIONS_MACCATALYST+=net10.0-27.3
 
 # Add beta versions here! (using BETA_API_VERSIONS_* variables)
 

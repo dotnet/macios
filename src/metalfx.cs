@@ -7,7 +7,7 @@ using Metal;
 namespace MetalFX {
 
 	[iOS (16, 0), MacCatalyst (16, 0)]
-	[TV (18, 4)]
+	[TV (27, 2)]
 	[Native]
 	public enum MTLFXSpatialScalerColorProcessingMode : long {
 		Perceptual = 0,
@@ -18,7 +18,7 @@ namespace MetalFX {
 	interface IMTLFXSpatialScaler { }
 
 	[iOS (16, 0), MacCatalyst (16, 0)]
-	[TV (18, 4)]
+	[TV (27, 2)]
 	[Protocol]
 	interface MTLFXSpatialScaler : MTLFXSpatialScalerBase {
 		[Abstract]
@@ -29,7 +29,7 @@ namespace MetalFX {
 	interface IMTLFXTemporalScaler { }
 
 	[iOS (16, 0)]
-	[TV (18, 4)]
+	[TV (27, 2)]
 	[Protocol]
 	interface MTLFXTemporalScaler : MTLFXTemporalScalerBase {
 		[Abstract]
@@ -38,7 +38,7 @@ namespace MetalFX {
 	}
 
 	[iOS (16, 0), MacCatalyst (16, 0)]
-	[TV (18, 4)]
+	[TV (27, 2)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface MTLFXSpatialScalerDescriptor : NSCopying {
@@ -71,19 +71,19 @@ namespace MetalFX {
 		[Export ("supportsDevice:")]
 		bool SupportsDevice (IMTLDevice device);
 
-		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
+		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (27, 2)]
 		[Export ("newSpatialScalerWithDevice:compiler:")]
 		[return: NullAllowed, Release]
 		IMTL4FXSpatialScaler Create (IMTLDevice device, IMTL4Compiler compiler);
 
-		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
+		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (27, 2)]
 		[Static]
 		[Export ("supportsMetal4FX:")]
 		bool SupportsMetal4FX (IMTLDevice device);
 	}
 
 	[iOS (16, 0), MacCatalyst (16, 0)]
-	[TV (18, 4)]
+	[TV (27, 2)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface MTLFXTemporalScalerDescriptor : NSCopying {
@@ -127,11 +127,11 @@ namespace MetalFX {
 		[Export ("inputContentMaxScale")]
 		float InputContentMaxScale { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Export ("outputResolutionMotionVectorsEnabled")]
 		bool OutputResolutionMotionVectorsEnabled { [Bind ("isOutputResolutionMotionVectorsEnabled")] get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Export ("jitteredMotionVectorsEnabled")]
 		bool JitteredMotionVectorsEnabled { [Bind ("isJitteredMotionVectorsEnabled")] get; set; }
 
@@ -147,7 +147,7 @@ namespace MetalFX {
 		[return: NullAllowed, Release]
 		IMTLFXTemporalScaler Create (IMTLDevice device);
 
-		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
+		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (27, 2)]
 		[Export ("newTemporalScalerWithDevice:compiler:")]
 		[return: NullAllowed]
 		[return: Release]
@@ -167,7 +167,7 @@ namespace MetalFX {
 		[Export ("supportsDevice:")]
 		bool SupportsDevice (IMTLDevice device);
 
-		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
+		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (27, 2)]
 		[Static]
 		[Export ("supportsMetal4FX:")]
 		bool SupportsMetal4FX (IMTLDevice device);
@@ -175,7 +175,7 @@ namespace MetalFX {
 
 	[UnsupportedSimulator ("ios")]
 	[UnsupportedSimulator ("tvos")]
-	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
+	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (27, 2)]
 	[BaseType (typeof (NSObject))]
 	interface MTLFXFrameInterpolatorDescriptor : NSCopying {
 		[Export ("colorTextureFormat", ArgumentSemantic.Assign)]
@@ -208,11 +208,11 @@ namespace MetalFX {
 		[Export ("outputHeight")]
 		nuint OutputHeight { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Export ("distortionTextureEnabled")]
 		bool DistortionTextureEnabled { [Bind ("isDistortionTextureEnabled")] get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Export ("requiresPrevColorTexture")]
 		bool RequiresPrevColorTexture { get; set; }
 
@@ -237,7 +237,7 @@ namespace MetalFX {
 
 	interface IMTLFXFrameInterpolatorBase { }
 
-	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
+	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (27, 2)]
 	[Protocol (BackwardsCompatibleCodeGeneration = false)]
 	interface MTLFXFrameInterpolatorBase {
 		[Abstract]
@@ -296,62 +296,62 @@ namespace MetalFX {
 		[Export ("uiTextureFormat")]
 		MTLPixelFormat UITextureFormat { get; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("contentWidth")]
 		nuint ContentWidth { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("contentHeight")]
 		nuint ContentHeight { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("depthContentOffsetX")]
 		nuint DepthContentOffsetX { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("depthContentOffsetY")]
 		nuint DepthContentOffsetY { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("motionContentOffsetX")]
 		nuint MotionContentOffsetX { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("motionContentOffsetY")]
 		nuint MotionContentOffsetY { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("outputOffsetX")]
 		nuint OutputOffsetX { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("outputOffsetY")]
 		nuint OutputOffsetY { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("distortionOffsetX")]
 		nuint DistortionOffsetX { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("distortionOffsetY")]
 		nuint DistortionOffsetY { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("distortionWidth")]
 		nuint DistortionWidth { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("distortionHeight")]
 		nuint DistortionHeight { get; set; }
@@ -400,7 +400,7 @@ namespace MetalFX {
 		[Export ("aspectRatio")]
 		float AspectRatio { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("worldToViewMatrix", ArgumentSemantic.Assign)]
 		/* simd_float4x4 */
@@ -411,7 +411,7 @@ namespace MetalFX {
 			set;
 		}
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("viewToClipMatrix", ArgumentSemantic.Assign)]
 		/* simd_float4x4 */
@@ -446,7 +446,7 @@ namespace MetalFX {
 		[NullAllowed, Export ("outputTexture", ArgumentSemantic.Retain)]
 		IMTLTexture OutputTexture { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[NullAllowed, Export ("distortionTexture", ArgumentSemantic.Retain)]
 		IMTLTexture DistortionTexture { get; set; }
@@ -462,7 +462,7 @@ namespace MetalFX {
 
 	interface IMTLFXFrameInterpolator { }
 
-	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
+	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (27, 2)]
 	[Protocol (BackwardsCompatibleCodeGeneration = false)]
 	interface MTLFXFrameInterpolator : MTLFXFrameInterpolatorBase {
 		[Abstract]
@@ -472,7 +472,7 @@ namespace MetalFX {
 
 	interface IMTL4FXSpatialScaler { }
 
-	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
+	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (27, 2)]
 	[Protocol (BackwardsCompatibleCodeGeneration = false)]
 	interface MTL4FXSpatialScaler : MTLFXSpatialScalerBase {
 		[Abstract]
@@ -482,7 +482,7 @@ namespace MetalFX {
 
 	interface IMTL4FXTemporalScaler { }
 
-	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
+	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (27, 2)]
 	[Protocol (BackwardsCompatibleCodeGeneration = false)]
 	interface MTL4FXTemporalScaler : MTLFXTemporalScalerBase {
 		[Abstract]
@@ -492,7 +492,7 @@ namespace MetalFX {
 
 	interface IMTL4FXTemporalDenoisedScaler { }
 
-	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
+	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (27, 2)]
 	[Protocol (BackwardsCompatibleCodeGeneration = false)]
 	interface MTL4FXTemporalDenoisedScaler : MTLFXTemporalDenoisedScalerBase {
 		[Abstract]
@@ -502,7 +502,7 @@ namespace MetalFX {
 
 	interface IMTL4FXFrameInterpolator { }
 
-	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
+	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (27, 2)]
 	[Protocol (BackwardsCompatibleCodeGeneration = false)]
 	interface MTL4FXFrameInterpolator : MTLFXFrameInterpolatorBase {
 		[Abstract]
@@ -512,7 +512,7 @@ namespace MetalFX {
 
 	[UnsupportedSimulator ("ios")]
 	[UnsupportedSimulator ("tvos")]
-	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
+	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (27, 2)]
 	[BaseType (typeof (NSObject))]
 	interface MTLFXTemporalDenoisedScalerDescriptor : NSCopying {
 		[Export ("colorTextureFormat", ArgumentSemantic.Assign)]
@@ -610,7 +610,7 @@ namespace MetalFX {
 
 	interface IMTLFXTemporalDenoisedScalerBase { }
 
-	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
+	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (27, 2)]
 	[Protocol (BackwardsCompatibleCodeGeneration = false)]
 	interface MTLFXTemporalDenoisedScalerBase : MTLFXFrameInterpolatableScaler {
 		[Abstract]
@@ -625,7 +625,7 @@ namespace MetalFX {
 		[Export ("motionTextureUsage")]
 		MTLTextureUsage MotionTextureUsage { get; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("reactiveMaskTextureUsage")]
 		MTLTextureUsage ReactiveMaskTextureUsage { get; }
@@ -845,7 +845,7 @@ namespace MetalFX {
 
 	interface IMTLFXTemporalDenoisedScaler { }
 
-	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
+	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (27, 2)]
 	[Protocol (BackwardsCompatibleCodeGeneration = false)]
 	interface MTLFXTemporalDenoisedScaler : MTLFXTemporalDenoisedScalerBase {
 		[Abstract]
@@ -855,7 +855,7 @@ namespace MetalFX {
 
 	interface IMTLFXTemporalScalerBase { }
 
-	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
+	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (27, 2)]
 	[Protocol (BackwardsCompatibleCodeGeneration = false)]
 	interface MTLFXTemporalScalerBase : MTLFXFrameInterpolatableScaler {
 		[Abstract]
@@ -870,7 +870,7 @@ namespace MetalFX {
 		[Export ("motionTextureUsage")]
 		MTLTextureUsage MotionTextureUsage { get; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("reactiveMaskTextureUsage")]
 		MTLTextureUsage ReactiveMaskTextureUsage { get; }
@@ -891,52 +891,52 @@ namespace MetalFX {
 		[Export ("inputContentHeight")]
 		nuint InputContentHeight { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("colorContentOffsetX")]
 		nuint ColorContentOffsetX { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("colorContentOffsetY")]
 		nuint ColorContentOffsetY { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("depthContentOffsetX")]
 		nuint DepthContentOffsetX { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("depthContentOffsetY")]
 		nuint DepthContentOffsetY { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("motionContentOffsetX")]
 		nuint MotionContentOffsetX { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("motionContentOffsetY")]
 		nuint MotionContentOffsetY { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("reactiveMaskContentOffsetX")]
 		nuint ReactiveMaskContentOffsetX { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("reactiveMaskContentOffsetY")]
 		nuint ReactiveMaskContentOffsetY { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("outputOffsetX")]
 		nuint OutputOffsetX { get; set; }
 
-		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
+		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 2)]
 		[Abstract]
 		[Export ("outputOffsetY")]
 		nuint OutputOffsetY { get; set; }
@@ -1044,12 +1044,12 @@ namespace MetalFX {
 
 	interface IMTLFXFrameInterpolatableScaler { }
 
-	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
+	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (27, 2)]
 	[Protocol (BackwardsCompatibleCodeGeneration = false)]
 	interface MTLFXFrameInterpolatableScaler {
 	}
 
-	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
+	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (27, 2)]
 	[Protocol (BackwardsCompatibleCodeGeneration = false)]
 	interface MTLFXSpatialScalerBase {
 		[Abstract]

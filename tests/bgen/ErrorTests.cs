@@ -105,7 +105,7 @@ namespace GeneratorTests {
 			};
 			bgen.AddTestApiDefinition ("always-return-new-instance.cs");
 			bgen.AssertExecuteError ("invalid fresh-wrapper return type");
-			bgen.AssertError (1130, "The return value of 'NewInstances.Font.Invalid' uses [AlwaysReturnNewInstance], but is not a concrete NSObject binding type.");
+			bgen.AssertError (1132, "The return value of 'NewInstances.Font.Invalid' uses [AlwaysReturnNewInstance], but is not a concrete NSObject binding type.");
 		}
 
 		[Test]

@@ -12,6 +12,7 @@ namespace Xamarin.MacDev.Tasks {
 	/// Computes the minimum instruction set required for a given OS version and platform.
 	/// This is used to configure the R2R/NAOT compiler (crossgen2) with the appropriate --instruction-set argument.
 	/// </summary>
+	[MSBuildMultiThreadableTask]
 	public class ComputeInstructionSet : XamarinTask {
 		#region Inputs
 
@@ -173,7 +174,7 @@ namespace Xamarin.MacDev.Tasks {
 		// x86-64-v2, x86-64-v3, x86-64-v4, armv8-a, armv8.1-a, armv8.2-a, armv8.3-a, armv8.4-a, armv8.5-a, armv8.6-a, apple-m1
 		//
 		// To update: Verify new Apple chip architectures against ARM documentation and crossgen2 supported instruction sets.
-		static readonly Dictionary<string, string> CpuToInstructionSet = new Dictionary<string, string> {
+		readonly Dictionary<string, string> CpuToInstructionSet = new Dictionary<string, string> {
 			// ARM chips
 			{ "A8", "armv8-a" },         // ARMv8.0-A (iPhone 6, iPad Air 2, Apple TV 4)
 			{ "A8X", "armv8-a" },        // ARMv8.0-A (iPad Air 2)
@@ -208,7 +209,7 @@ namespace Xamarin.MacDev.Tasks {
 		};
 
 		// Crossgen2 supported instruction sets (from crossgen2 --help)
-		static readonly HashSet<string> SupportedInstructionSets = new HashSet<string> {
+		readonly HashSet<string> SupportedInstructionSets = new HashSet<string> {
 			"x86-64-v2",
 			"x86-64-v3",
 			"x86-64-v4",

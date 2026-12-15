@@ -1210,11 +1210,29 @@ namespace bgen {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The return value of &apos;{0}.{1}&apos; uses [AlwaysReturnNewInstance], but is not a concrete NSObject binding type..
+        ///   Looks up a localized string similar to The [NSFastEnumeration] attribute on &apos;{0}&apos; specifies an invalid element type &apos;{1}&apos;. Use a native object type, a protocol type, or the name of a generic type parameter..
         /// </summary>
         internal static string BI1130 {
             get {
                 return ResourceManager.GetString("BI1130", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The [NSFastEnumeration] attribute on &apos;{0}&apos; can&apos;t be used on a static binding or a category..
+        /// </summary>
+        internal static string BI1131 {
+            get {
+                return ResourceManager.GetString("BI1131", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The return value of &apos;{0}.{1}&apos; uses [AlwaysReturnNewInstance], but is not a concrete NSObject binding type..
+        /// </summary>
+        internal static string BI1132 {
+            get {
+                return ResourceManager.GetString("BI1132", resourceCulture);
             }
         }
     }

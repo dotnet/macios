@@ -275,10 +275,10 @@ namespace MetalPerformanceShaders {
 		/// <summary>A power function: <c>f(x) = (a * x + b) ^ c</c>.</summary>
 		[MacCatalyst (13, 1)]
 		Power,
-		/// <summary>An exponential function: <c>f(x) = c ^ (a * x + b)</c>.</summary>
+		/// <summary>An exponential function: <c>f(x) = c ^ (a * x + b)</c>. If <c>c</c> is -1, the base is <c>e</c> instead.</summary>
 		[MacCatalyst (13, 1)]
 		Exponential,
-		/// <summary>A logarithm function with base <c>c</c>: <c>f(x) = log_c(a * x + b)</c>.</summary>
+		/// <summary>A logarithm function with base <c>c</c>: <c>f(x) = log_c(a * x + b)</c>. If <c>c</c> is -1, the base is <c>e</c> instead.</summary>
 		[MacCatalyst (13, 1)]
 		Logarithm,
 		/// <summary>A Gaussian error linear unit: <c>f(x) = (1.0 + erf(x * sqrt(0.5))) * 0.5 * x</c>.</summary>

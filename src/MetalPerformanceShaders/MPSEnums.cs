@@ -512,15 +512,16 @@ namespace MetalPerformanceShaders {
 		LookupTable = 2,
 	}
 
+	/// <summary>Enumerates the gradients a convolution gradient kernel computes. Values can be combined.</summary>
 	[Flags]
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum MPSCnnConvolutionGradientOption : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Compute the gradient with respect to the input data.</summary>
 		GradientWithData = 0x1,
-		/// <summary>To be added.</summary>
+		/// <summary>Compute the gradient with respect to the weights and biases.</summary>
 		GradientWithWeightsAndBias = 0x2,
-		/// <summary>To be added.</summary>
+		/// <summary>Compute both gradients.</summary>
 		All = GradientWithData | GradientWithWeightsAndBias,
 	}
 

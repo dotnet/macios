@@ -237,11 +237,11 @@ namespace MetalPerformanceShaders {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSRnnBidirectionalCombineMode : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The two sequences are kept separate.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The two sequences are added together into a single output.</summary>
 		Add,
-		/// <summary>To be added.</summary>
+		/// <summary>The two sequences are concatenated along the feature channels into a single output.</summary>
 		Concatenate,
 	}
 

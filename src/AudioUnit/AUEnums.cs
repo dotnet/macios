@@ -749,346 +749,354 @@ namespace AudioUnit {
 	public enum AudioUnitParameterType // UInt32 in AudioUnitParameterInfo
 	{
 		// AUMixer3D unit
-		/// <summary>To be added.</summary>
+		/// <summary>The azimuth of an input bus of the 3D mixer audio unit, in degrees, from -180 to 180.</summary>
 		Mixer3DAzimuth = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The elevation of an input bus of the 3D mixer audio unit, in degrees, from -90 to 90.</summary>
 		Mixer3DElevation = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The distance of an input bus of the 3D mixer audio unit, in meters, from 0 to 10000.</summary>
 		Mixer3DDistance = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The gain of an input or output bus of the 3D mixer audio unit, in decibels, from -120 to 20.</summary>
 		Mixer3DGain = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The playback rate of an input bus of the 3D mixer audio unit, from 0.5 to 2.0.</summary>
 		Mixer3DPlaybackRate = 4,
 #if MONOMAC
+		/// <summary>The dry/wet equal-power reverb blend of an input bus of the 3D mixer audio unit, in percent, from 0 to 100.</summary>
 		Mixer3DReverbBlend = 5,
+		/// <summary>The global reverb gain of the 3D mixer audio unit, in decibels, from -40 to 40.</summary>
 		Mixer3DGlobalReverbGain = 6,
+		/// <summary>The occlusion attenuation of an input bus of the 3D mixer audio unit, in decibels, from -100 to 0. Occlusion is a low-pass filter applied before the reverb send, so it muffles both the direct and the reverb sound. A value of 0 means no filtering.</summary>
 		Mixer3DOcclusionAttenuation = 7,
+		/// <summary>The obstruction attenuation of an input bus of the 3D mixer audio unit, in decibels, from -100 to 0. Obstruction is a low-pass filter applied after the reverb send, so it only muffles the direct sound. A value of 0 means no filtering.</summary>
 		Mixer3DObstructionAttenuation = 8,
+		/// <summary>The minimum gain constraint of an input bus of the 3D mixer audio unit.</summary>
 		Mixer3DMinGain = 9,
+		/// <summary>The maximum gain constraint of an input bus of the 3D mixer audio unit.</summary>
 		Mixer3DMaxGain = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>The read-only average power level before mixing, in decibels, of the first channel of the 3D mixer audio unit. Add the channel number to get the parameter for another channel.</summary>
 		Mixer3DPreAveragePower = 1000,
-		/// <summary>To be added.</summary>
+		/// <summary>The read-only peak hold level before mixing, in decibels, of the first channel of the 3D mixer audio unit. Add the channel number to get the parameter for another channel.</summary>
 		Mixer3DPrePeakHoldLevel = 2000,
-		/// <summary>To be added.</summary>
+		/// <summary>The read-only average power level after mixing, in decibels, of the first channel of the 3D mixer audio unit. Add the channel number to get the parameter for another channel.</summary>
 		Mixer3DPostAveragePower = 3000,
-		/// <summary>To be added.</summary>
+		/// <summary>The read-only peak hold level after mixing, in decibels, of the first channel of the 3D mixer audio unit. Add the channel number to get the parameter for another channel.</summary>
 		Mixer3DPostPeakHoldLevel = 4000,
 #else
-		/// <summary>To be added.</summary>
+		/// <summary>Whether an input bus of the 3D mixer audio unit is enabled.</summary>
 		Mixer3DEnable = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The minimum gain constraint of an input bus of the 3D mixer audio unit.</summary>
 		Mixer3DMinGain = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The maximum gain constraint of an input bus of the 3D mixer audio unit.</summary>
 		Mixer3DMaxGain = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The dry/wet equal-power reverb blend of an input bus of the 3D mixer audio unit, in percent, from 0 to 100.</summary>
 		Mixer3DReverbBlend = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The global reverb gain of the 3D mixer audio unit, in decibels, from -40 to 40.</summary>
 		Mixer3DGlobalReverbGain = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The occlusion attenuation of an input bus of the 3D mixer audio unit, in decibels, from -100 to 0. Occlusion is a low-pass filter applied before the reverb send, so it muffles both the direct and the reverb sound. A value of 0 means no filtering.</summary>
 		Mixer3DOcclusionAttenuation = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>The obstruction attenuation of an input bus of the 3D mixer audio unit, in decibels, from -100 to 0. Obstruction is a low-pass filter applied after the reverb send, so it only muffles the direct sound. A value of 0 means no filtering.</summary>
 		Mixer3DObstructionAttenuation = 11,
 #endif
 
 		// AUSpatialMixer unit
-		/// <summary>To be added.</summary>
+		/// <summary>The azimuth of an input bus of the spatial mixer audio unit, in degrees, from -180 to 180.</summary>
 		SpatialAzimuth = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The elevation of an input bus of the spatial mixer audio unit, in degrees, from -90 to 90.</summary>
 		SpatialElevation = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The distance of an input bus of the spatial mixer audio unit, in meters, from 0 to 10000.</summary>
 		SpatialDistance = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The gain of an input or output bus of the spatial mixer audio unit, in decibels, from -120 to 20.</summary>
 		SpatialGain = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The playback rate of an input bus of the spatial mixer audio unit, from 0.5 to 2.0.</summary>
 		SpatialPlaybackRate = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether an input bus of the spatial mixer audio unit is enabled.</summary>
 		SpatialEnable = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The minimum gain constraint of an input bus of the spatial mixer audio unit, from 0 to 10.</summary>
 		SpatialMinGain = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The maximum gain constraint of an input bus of the spatial mixer audio unit, from 0 to 10.</summary>
 		SpatialMaxGain = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The dry/wet equal-power reverb blend of an input bus of the spatial mixer audio unit, in percent, from 0 to 100.</summary>
 		SpatialReverbBlend = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The global reverb gain of the spatial mixer audio unit, in decibels, from -40 to 40.</summary>
 		SpatialGlobalReverbGain = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The occlusion attenuation of an input bus of the spatial mixer audio unit, in decibels, from -100 to 0. Occlusion is a low-pass filter applied before the reverb send, so it muffles both the direct and the reverb sound. A value of 0 means no filtering.</summary>
 		SpatialOcclusionAttenuation = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>The obstruction attenuation of an input bus of the spatial mixer audio unit, in decibels, from -100 to 0. Obstruction is a low-pass filter applied after the reverb send, so it only muffles the direct sound. A value of 0 means no filtering.</summary>
 		SpatialObstructionAttenuation = 11,
 
 		// Reverb applicable to the 3DMixer or AUSpatialMixer
-		/// <summary>To be added.</summary>
+		/// <summary>The frequency of the reverb filter of the 3D or spatial mixer audio unit, in hertz, from 10 to 20000.</summary>
 		ReverbFilterFrequency = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>The bandwidth of the reverb filter of the 3D or spatial mixer audio unit, in octaves, from 0.05 to 4.0.</summary>
 		ReverbFilterBandwidth = 15,
-		/// <summary>To be added.</summary>
+		/// <summary>The gain of the reverb filter of the 3D or spatial mixer audio unit, in decibels, from -18 to 18.</summary>
 		ReverbFilterGain = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The type of the reverb filter of the spatial mixer audio unit, as an index into the N-band equalizer filter types.</summary>
 		[MacCatalyst (13, 1)]
 		ReverbFilterType = 17,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the reverb filter of the spatial mixer audio unit is enabled.</summary>
 		[MacCatalyst (13, 1)]
 		ReverbFilterEnable = 18,
 
 		// AUMultiChannelMixer
-		/// <summary>To be added.</summary>
+		/// <summary>The volume of a bus of the multichannel mixer audio unit, as a linear gain.</summary>
 		MultiChannelMixerVolume = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether a bus of the multichannel mixer audio unit is enabled.</summary>
 		MultiChannelMixerEnable = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The pan of a bus of the multichannel mixer audio unit, from -1 (left) to 1 (right). This only applies when the output isn't mono.</summary>
 		MultiChannelMixerPan = 2,
 
 		// AUMatrixMixer unit
-		/// <summary>To be added.</summary>
+		/// <summary>The volume of the matrix mixer audio unit.</summary>
 		MatrixMixerVolume = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether a bus of the matrix mixer audio unit is enabled.</summary>
 		MatrixMixerEnable = 1,
 
 		// AudioDeviceOutput, DefaultOutputUnit, and SystemOutputUnit units
-		/// <summary>To be added.</summary>
+		/// <summary>The volume of an output audio unit, as a linear gain from 0 to 1.</summary>
 		HALOutputVolume = 14,
 
 		// AUTimePitch, AUTimePitch (offline), AUPitch units
-		/// <summary>To be added.</summary>
+		/// <summary>The playback rate of the time-pitch audio unit.</summary>
 		TimePitchRate = 0,
 #if MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>The pitch shift of the time-pitch audio unit.</summary>
 		TimePitchPitch = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The effect blend of the pitch audio unit.</summary>
 		TimePitchEffectBlend = 2,
 #endif
 
 		// AUNewTimePitch
-		/// <summary>To be added.</summary>
+		/// <summary>The playback rate of the new time-pitch audio unit, from 1/32 to 32.</summary>
 		NewTimePitchRate = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The pitch shift of the new time-pitch audio unit, in cents, from -2400 to 2400.</summary>
 		NewTimePitchPitch = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The smoothness of the output of the new time-pitch audio unit, from 3 to 32. Higher values sound smoother, but use more CPU.</summary>
 		NewTimePitchOverlap = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the new time-pitch audio unit uses peak locking to keep spectral phase coherence, which uses more CPU but results in a less reverberant sound.</summary>
 		NewTimePitchEnablePeakLocking = 6,
 
 		// AUSampler unit
-		/// <summary>To be added.</summary>
+		/// <summary>The gain of the sampler audio unit, in decibels, from -90 to 12.</summary>
 		AUSamplerGain = 900,
-		/// <summary>To be added.</summary>
+		/// <summary>The coarse tuning of the sampler audio unit, in semitones, from -24 to 24.</summary>
 		AUSamplerCoarseTuning = 901,
-		/// <summary>To be added.</summary>
+		/// <summary>The fine tuning of the sampler audio unit, in cents, from -99 to 99.</summary>
 		AUSamplerFineTuning = 902,
-		/// <summary>To be added.</summary>
+		/// <summary>The pan of the sampler audio unit, from -1 (left) to 1 (right).</summary>
 		AUSamplerPan = 903,
 
 		// AUBandpass
-		/// <summary>To be added.</summary>
+		/// <summary>The center frequency of the band-pass filter audio unit, in hertz, from 20 to half the sample rate.</summary>
 		BandpassCenterFrequency = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The bandwidth of the band-pass filter audio unit, in cents, from 100 to 12000.</summary>
 		BandpassBandwidth = 1,
 
 		// AUHipass
-		/// <summary>To be added.</summary>
+		/// <summary>The cutoff frequency of the high-pass filter audio unit, in hertz, from 10 to half the sample rate.</summary>
 		HipassCutoffFrequency = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The resonance of the high-pass filter audio unit, in decibels, from -20 to 40.</summary>
 		HipassResonance = 1,
 
 		// AULowpass
-		/// <summary>To be added.</summary>
+		/// <summary>The cutoff frequency of the low-pass filter audio unit, in hertz, from 10 to half the sample rate.</summary>
 		LowPassCutoffFrequency = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The resonance of the low-pass filter audio unit, in decibels, from -20 to 40.</summary>
 		LowPassResonance = 1,
 
 		// AUHighShelfFilter
-		/// <summary>To be added.</summary>
+		/// <summary>The cutoff frequency of the high-shelf filter audio unit, in hertz, from 10000 to half the sample rate.</summary>
 		HighShelfCutOffFrequency = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The gain of the high-shelf filter audio unit, in decibels, from -40 to 40.</summary>
 		HighShelfGain = 1,
 
 		// AULowShelfFilter
-		/// <summary>To be added.</summary>
+		/// <summary>The cutoff frequency of the low-shelf filter audio unit, in hertz, from 10 to 200.</summary>
 		AULowShelfCutoffFrequency = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The gain of the low-shelf filter audio unit, in decibels, from -40 to 40.</summary>
 		AULowShelfGain = 1,
 
 #if !XAMCORE_5_0 // I can't find this value in the headers anymore
-		/// <summary>To be added.</summary>
+		/// <summary>The decay time of the DC filter audio unit. This audio unit isn't available anymore.</summary>
 		[Obsoleted (PlatformName.iOS, 7, 0)]
 		[Obsoleted (PlatformName.MacCatalyst, 13, 1)]
 		AUDCFilterDecayTime = 0,
 #endif
 
 		// AUParametricEQ
-		/// <summary>To be added.</summary>
+		/// <summary>The center frequency of the parametric equalizer audio unit, in hertz, from 20 to half the sample rate.</summary>
 		ParametricEQCenterFreq = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The Q factor of the parametric equalizer audio unit, from 0.1 to 20.</summary>
 		ParametricEQQ = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The gain of the parametric equalizer audio unit, in decibels, from -20 to 20.</summary>
 		ParametricEQGain = 2,
 
 		// AUPeakLimiter
-		/// <summary>To be added.</summary>
+		/// <summary>The attack time of the peak limiter audio unit, in seconds, from 0.001 to 0.03.</summary>
 		LimiterAttackTime = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The decay time of the peak limiter audio unit, in seconds, from 0.001 to 0.06.</summary>
 		LimiterDecayTime = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The gain applied before limiting by the peak limiter audio unit, in decibels, from -40 to 40.</summary>
 		LimiterPreGain = 2,
 
 		// AUDynamicsProcessor
-		/// <summary>To be added.</summary>
+		/// <summary>The threshold of the dynamics processor audio unit, in decibels, from -40 to 20.</summary>
 		DynamicsProcessorThreshold = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The headroom of the dynamics processor audio unit, in decibels, from 0.1 to 40. Lower values result in more compression.</summary>
 		DynamicsProcessorHeadRoom = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The expansion ratio of the dynamics processor audio unit, from 1 to 50.</summary>
 		DynamicsProcessorExpansionRatio = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The expansion threshold of the dynamics processor audio unit, in decibels.</summary>
 		DynamicsProcessorExpansionThreshold = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The attack time of the dynamics processor audio unit, in seconds, from 0.0001 to 0.2.</summary>
 		DynamicsProcessorAttackTime = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The release time of the dynamics processor audio unit, in seconds, from 0.01 to 3.</summary>
 		DynamicsProcessorReleaseTime = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The overall gain of the dynamics processor audio unit, in decibels, from -40 to 40. Use <see cref="DynamicsProcessorOverallGain" /> instead.</summary>
 		[Deprecated (PlatformName.iOS, 15, 0, message: "Use 'DynamicsProcessorOverallGain' instead.")]
 		[Deprecated (PlatformName.TvOS, 15, 0, message: "Use 'DynamicsProcessorOverallGain' instead.")]
 		[Deprecated (PlatformName.MacOSX, 12, 0, message: "Use 'DynamicsProcessorOverallGain' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 15, 0, message: "Use 'DynamicsProcessorOverallGain' instead.")]
 		DynamicsProcessorMasterGain = 6,
+		/// <summary>The overall gain of the dynamics processor audio unit, in decibels, from -40 to 40.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		DynamicsProcessorOverallGain = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The read-only amount of compression applied by the dynamics processor audio unit, in decibels.</summary>
 		DynamicsProcessorCompressionAmount = 1000,
-		/// <summary>To be added.</summary>
+		/// <summary>The read-only input amplitude of the dynamics processor audio unit, in decibels.</summary>
 		DynamicsProcessorInputAmplitude = 2000,
-		/// <summary>To be added.</summary>
+		/// <summary>The read-only output amplitude of the dynamics processor audio unit, in decibels.</summary>
 		DynamicsProcessorOutputAmplitude = 3000,
 
 		// AUVarispeed
-		/// <summary>To be added.</summary>
+		/// <summary>The playback rate of the varispeed audio unit, from 0.25 to 4.</summary>
 		VarispeedPlaybackRate = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The playback rate of the varispeed audio unit, as a pitch change in cents, from -2400 to 2400.</summary>
 		VarispeedPlaybackCents = 1,
 
 		// Distortion unit 
-		/// <summary>To be added.</summary>
+		/// <summary>The delay of the distortion audio unit, in milliseconds, from 0.1 to 500.</summary>
 		DistortionDelay = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The decay rate of the distortion audio unit, from 0.1 to 50.</summary>
 		DistortionDecay = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The delay mix of the distortion audio unit, in percent, from 0 to 100.</summary>
 		DistortionDelayMix = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The decimation of the distortion audio unit, in percent, from 0 to 100.</summary>
 		DistortionDecimation = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The rounding of the distortion audio unit, in percent, from 0 to 100.</summary>
 		DistortionRounding = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The decimation mix of the distortion audio unit, in percent, from 0 to 100.</summary>
 		DistortionDecimationMix = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The linear term of the polynomial distortion of the distortion audio unit, as a linear gain from 0 to 1.</summary>
 		DistortionLinearTerm = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The squared term of the polynomial distortion of the distortion audio unit, as a linear gain from 0 to 20.</summary>
 		DistortionSquaredTerm = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The cubic term of the polynomial distortion of the distortion audio unit, as a linear gain from 0 to 20.</summary>
 		DistortionCubicTerm = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The polynomial distortion mix of the distortion audio unit, in percent, from 0 to 100.</summary>
 		DistortionPolynomialMix = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The first ring modulator frequency of the distortion audio unit, in hertz, from 0.5 to 8000.</summary>
 		DistortionRingModFreq1 = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>The second ring modulator frequency of the distortion audio unit, in hertz, from 0.5 to 8000.</summary>
 		DistortionRingModFreq2 = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>The ring modulator balance of the distortion audio unit, in percent, from 0 to 100.</summary>
 		DistortionRingModBalance = 12,
-		/// <summary>To be added.</summary>
+		/// <summary>The ring modulator mix of the distortion audio unit, in percent, from 0 to 100.</summary>
 		DistortionRingModMix = 13,
-		/// <summary>To be added.</summary>
+		/// <summary>The soft clip gain of the distortion audio unit, in decibels, from -80 to 20.</summary>
 		DistortionSoftClipGain = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>The final dry/wet mix of the distortion audio unit, in percent, from 0 to 100.</summary>
 		DistortionFinalMix = 15,
 
 		// AUDelay
-		/// <summary>To be added.</summary>
+		/// <summary>The wet/dry mix of the delay audio unit, as an equal-power crossfade from 0 to 100.</summary>
 		DelayWetDryMix = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The delay time of the delay audio unit, in seconds, from 0 to 2.</summary>
 		DelayTime = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The feedback of the delay audio unit, in percent, from -100 to 100.</summary>
 		DelayFeedback = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The cutoff frequency of the low-pass filter of the delay audio unit, in hertz, from 10 to half the sample rate.</summary>
 		DelayLopassCutoff = 3,
 
 		// AUNBandEQ
-		/// <summary>To be added.</summary>
+		/// <summary>The overall gain of the N-band equalizer audio unit, in decibels, from -96 to 24.</summary>
 		AUNBandEQGlobalGain = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the first band of the N-band equalizer audio unit is bypassed. Add the band index to get the parameter for another band.</summary>
 		AUNBandEQBypassBand = 1000,
-		/// <summary>To be added.</summary>
+		/// <summary>The filter type of the first band of the N-band equalizer audio unit. Add the band index to get the parameter for another band.</summary>
 		AUNBandEQFilterType = 2000,
-		/// <summary>To be added.</summary>
+		/// <summary>The frequency of the first band of the N-band equalizer audio unit, in hertz, from 20 to half the sample rate. Add the band index to get the parameter for another band.</summary>
 		AUNBandEQFrequency = 3000,
-		/// <summary>To be added.</summary>
+		/// <summary>The gain of the first band of the N-band equalizer audio unit, in decibels, from -96 to 24. Add the band index to get the parameter for another band.</summary>
 		AUNBandEQGain = 4000,
-		/// <summary>To be added.</summary>
+		/// <summary>The bandwidth of the first band of the N-band equalizer audio unit, in octaves, from 0.05 to 5. Add the band index to get the parameter for another band.</summary>
 		AUNBandEQBandwidth = 5000,
 
 		// AURandomUnit
-		/// <summary>To be added.</summary>
+		/// <summary>The first bound of the random audio unit.</summary>
 		RandomBoundA = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The second bound of the random audio unit.</summary>
 		RandomBoundB = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The curve of the random audio unit.</summary>
 		RandomCurve = 2,
 
 #if !MONOMAC
 		// iOS reverb
-		/// <summary>To be added.</summary>
+		/// <summary>The dry/wet mix of the reverb audio unit, as a crossfade from 0 to 100.</summary>
 		Reverb2DryWetMix = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The gain of the reverb audio unit, in decibels, from -20 to 20.</summary>
 		Reverb2Gain = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The minimum delay time of the reverb audio unit, in seconds, from 0.0001 to 1.</summary>
 		Reverb2MinDelayTime = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The maximum delay time of the reverb audio unit, in seconds, from 0.0001 to 1.</summary>
 		Reverb2MaxDelayTime = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The decay time of the reverb audio unit at 0 Hz, in seconds, from 0.001 to 20.</summary>
 		Reverb2DecayTimeAt0Hz = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The decay time of the reverb audio unit at the Nyquist frequency (half the sample rate), in seconds, from 0.001 to 20.</summary>
 		Reverb2DecayTimeAtNyquist = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of random reflections of the reverb audio unit, from 1 to 1000.</summary>
 		Reverb2RandomizeReflections = 6,
 		/// <summary>Controls whether the reverb unit uses legacy processing behavior.</summary>
 		Reverb2LegacyMode = 7,
 #endif
 
 		// RoundTripAAC
-		/// <summary>To be added.</summary>
+		/// <summary>The format used by the round-trip AAC audio unit: AAC, HE-AAC or HE-AACv2.</summary>
 		RoundTripAacFormat = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The encoding strategy used by the round-trip AAC audio unit.</summary>
 		RoundTripAacEncodingStrategy = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The bit rate or quality used by the round-trip AAC audio unit, depending on the encoding strategy.</summary>
 		RoundTripAacRateOrQuality = 2,
 
 		// Spacial Mixer
-		/// <summary>To be added.</summary>
+		/// <summary>The azimuth of an input bus of the spatial mixer audio unit, in degrees, from -180 to 180.</summary>
 		SpacialMixerAzimuth = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The elevation of an input bus of the spatial mixer audio unit, in degrees, from -90 to 90.</summary>
 		Elevation = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The distance of an input bus of the spatial mixer audio unit, in meters, from 0 to 10000.</summary>
 		Distance = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The gain of an input or output bus of the spatial mixer audio unit, in decibels, from -120 to 20.</summary>
 		Gain = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The playback rate of an input bus of the spatial mixer audio unit, from 0.5 to 2.0.</summary>
 		PlaybackRate = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether an input bus of the spatial mixer audio unit is enabled.</summary>
 		Enable = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The minimum gain constraint of an input bus of the spatial mixer audio unit, from 0 to 10.</summary>
 		MinGain = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The maximum gain constraint of an input bus of the spatial mixer audio unit, from 0 to 10.</summary>
 		MaxGain = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The dry/wet equal-power reverb blend of an input bus of the spatial mixer audio unit, in percent, from 0 to 100.</summary>
 		ReverbBlend = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The global reverb gain of the spatial mixer audio unit, in decibels, from -40 to 40.</summary>
 		GlobalReverbGain = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The occlusion attenuation of an input bus of the spatial mixer audio unit, in decibels, from -100 to 0. Occlusion is a low-pass filter applied before the reverb send, so it muffles both the direct and the reverb sound. A value of 0 means no filtering.</summary>
 		OcclusionAttenuation = 10,
 #if !XAMCORE_5_0
+		/// <summary>The occlusion attenuation of an input bus of the spatial mixer audio unit. Use <see cref="OcclusionAttenuation" /> instead.</summary>
 		[Obsolete ("Use 'OcclusionAttenuation' instead.")]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		OcclussionAttenuation = OcclusionAttenuation,
 #endif
-		/// <summary>To be added.</summary>
+		/// <summary>The obstruction attenuation of an input bus of the spatial mixer audio unit, in decibels, from -100 to 0. Obstruction is a low-pass filter applied after the reverb send, so it only muffles the direct sound. A value of 0 means no filtering.</summary>
 		ObstructionAttenuation = 11,
 	}
 

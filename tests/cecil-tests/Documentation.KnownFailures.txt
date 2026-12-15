@@ -105,7 +105,6 @@ F:AudioToolbox.MidiData.start
 F:AudioUnit.AudioComponentInstantiationOptions.LoadedRemotely
 F:AudioUnit.AudioComponentType.SpeechSynthesize
 F:AudioUnit.AudioComponentValidationParameter.LoadOutOfProcess
-F:AudioUnit.AudioUnitParameterType.DynamicsProcessorOverallGain
 F:AudioUnit.AURenderEventType.MidiEventList
 F:AuthenticationServices.ASExtensionErrorCode.MatchedExcludedCredential
 F:AuthenticationServices.ASWebAuthenticationSessionErrorCode.PresentationContextInvalid

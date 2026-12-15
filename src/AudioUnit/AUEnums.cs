@@ -1345,32 +1345,33 @@ namespace AudioUnit {
 		ConstantReverbBlend = (1 << 6),
 	}
 
+	/// <summary>Enumerates the room types (factory presets) of the reverb used internally by Apple audio units.</summary>
 	public enum AUReverbRoomType : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>A small room.</summary>
 		SmallRoom = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A medium room.</summary>
 		MediumRoom = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A large room.</summary>
 		LargeRoom = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>A medium hall.</summary>
 		MediumHall = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>A large hall.</summary>
 		LargeHall = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>A plate reverb.</summary>
 		Plate = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>A medium chamber.</summary>
 		MediumChamber = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>A large chamber.</summary>
 		LargeChamber = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>A cathedral.</summary>
 		Cathedral = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>An alternative large room.</summary>
 		LargeRoom2 = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>An alternative medium hall.</summary>
 		MediumHall2 = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>A third medium hall.</summary>
 		MediumHall3 = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>An alternative large hall.</summary>
 		LargeHall2 = 12,
 		/// <summary>A general-purpose outdoor reverberation environment.</summary>
 		[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]

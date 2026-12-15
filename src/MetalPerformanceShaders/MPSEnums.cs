@@ -347,13 +347,13 @@ namespace MetalPerformanceShaders {
 		ExcludeEdges = (1 << 15),
 	}
 
-	/// <summary>Enumerates whether a data buffer is row- or column-major</summary>
+	/// <summary>Enumerates the orders in which image data is laid out in a buffer.</summary>
 	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	[Native]
 	public enum MPSDataLayout : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The data is ordered as [image][height][width][feature channels].</summary>
 		HeightPerWidthPerFeatureChannels = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The data is ordered as [image][feature channels][height][width].</summary>
 		FeatureChannelsPerHeightPerWidth = 1,
 	}
 

@@ -1253,7 +1253,7 @@ namespace AudioUnit {
 
 	/// <summary>Enumerates options that describe an audio unit parameter, as returned by <see cref="AUParameter.Flags" />.</summary>
 	public enum AudioUnitParameterOptions : uint {
-		/// <summary>The parameter name was generated dynamically, and the host must release the name when it's done with it.</summary>
+		/// <summary>The audio unit generated the parameter name dynamically. In native code, the host must release the name when it's done with it.</summary>
 		CFNameRelease = (1 << 4),
 		/// <summary>The parameter isn't saved in presets.</summary>
 		OmitFromPresets = (1 << 13),

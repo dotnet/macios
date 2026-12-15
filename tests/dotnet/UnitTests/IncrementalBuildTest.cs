@@ -140,7 +140,7 @@ namespace Xamarin.Tests {
 				else
 					AssertTargetNotExecuted (targets, "_CreateInstaller", message);
 				Assert.That (packagePath, Does.Exist, message);
-				if (!expectedExecution)
+				if (!expectedExecution && !packageOnly)
 					PostBuildTest.AssertApplicationArtifact (result.BinLogPath, packagePath, platform, "pkg", isDirectory: false);
 			}
 

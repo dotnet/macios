@@ -50026,7 +50026,6 @@ T:MetalPerformanceShaders.MPSNNTrainingStyle
 T:MetalPerformanceShaders.MPSNNUnaryReductionNode
 T:MetalPerformanceShaders.MPSPredicate
 T:MetalPerformanceShaders.MPSRayIntersector
-T:MetalPerformanceShaders.MPSRayMaskOptions
 T:MetalPerformanceShaders.MPSRnnMatrixId
 T:MetalPerformanceShaders.MPSRnnMatrixTrainingLayer
 T:MetalPerformanceShaders.MPSRnnMatrixTrainingState

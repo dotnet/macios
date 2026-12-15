@@ -402,15 +402,16 @@ namespace MetalPerformanceShaders {
 		Fast = 2,
 	}
 
+	/// <summary>Enumerates the ray mask options of a ray intersector. Values can be combined.</summary>
 	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	public enum MPSRayMaskOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Disable primitive and instance masks.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Enable primitive masks.</summary>
 		Primitive = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Enable instance masks.</summary>
 		Instance = 2,
 	}
 

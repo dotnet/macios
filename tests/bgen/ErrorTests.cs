@@ -279,7 +279,7 @@ namespace GeneratorTests {
 		[TestCase ("CAScroll", "NSString", null, false)]
 		[TestCase ("CAScroll?", "NSString", null, false)]
 		[TestCase ("int []", "NSNumber []", null, false)]
-		public void BI1130 (string bindAsType, string nativeType, string diagnosticType, bool expectWarning)
+		public void BI1135 (string bindAsType, string nativeType, string diagnosticType, bool expectWarning)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (Profile.iOS.AsPlatform ());
 			foreach (var memberKind in new [] { "Property", "ReadOnlyProperty", "Getter", "PropertyAndGetter", "Return", "Parameter" }) {
@@ -310,7 +310,7 @@ namespace BindAsNullability {{
 					var target = "BindAsNullability.TestClass.Value";
 					if (memberKind == "Parameter")
 						target += " (parameter 'value')";
-					bgen.AssertWarning (1130, $"The nullable binding '{target}' uses the non-nullable [BindAs] type '{diagnosticType}'. Use a nullable type in [BindAs] to preserve null values.");
+					bgen.AssertWarning (1135, $"The nullable binding '{target}' uses the non-nullable [BindAs] type '{diagnosticType}'. Use a nullable type in [BindAs] to preserve null values.");
 					bgen.AssertWarningCount (1);
 				} else {
 					bgen.AssertNoWarnings ();
@@ -322,7 +322,7 @@ namespace BindAsNullability {{
 		[TestCase ("NSNumber", "int", "System.Int32", true)]
 		[TestCase ("NSValue", "CoreGraphics.CGRect", "CoreGraphics.CGRect", false)]
 		[TestCase ("NSValue", "CoreGraphics.CGRect", "CoreGraphics.CGRect", true)]
-		public void BI1130_NullableContext (string nativeType, string bindAsType, string diagnosticType, bool includeNonNullableMembers)
+		public void BI1135_NullableContext (string nativeType, string bindAsType, string diagnosticType, bool includeNonNullableMembers)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (Profile.iOS.AsPlatform ());
 			var bgen = new BGenTool { Profile = Profile.iOS };
@@ -359,19 +359,19 @@ namespace BindAsNullability {{
 }}");
 			bgen.AssertExecute ("nullable context");
 			foreach (var member in new [] { "Value", "GetValue", "SetValue (parameter 'value')" })
-				bgen.AssertWarning (1130, $"The nullable binding 'BindAsNullability.TestClass.{member}' uses the non-nullable [BindAs] type '{diagnosticType}'. Use a nullable type in [BindAs] to preserve null values.");
+				bgen.AssertWarning (1135, $"The nullable binding 'BindAsNullability.TestClass.{member}' uses the non-nullable [BindAs] type '{diagnosticType}'. Use a nullable type in [BindAs] to preserve null values.");
 			bgen.AssertWarningCount (3);
 		}
 
 		[TestCase (true)]
 		[TestCase (false)]
-		public void BI1130_WarningLevel (bool suppress)
+		public void BI1135_WarningLevel (bool suppress)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (Profile.iOS.AsPlatform ());
 			var bgen = new BGenTool {
 				Profile = Profile.iOS,
-				NoWarn = suppress ? "1130" : "",
-				WarnAsError = suppress ? "" : "1130",
+				NoWarn = suppress ? "1135" : "",
+				WarnAsError = suppress ? "" : "1135",
 			};
 			if (!suppress)
 				bgen.AddTestApiDefinition ("warnaserror.cs");
@@ -391,7 +391,7 @@ namespace BindAsNullability {
 				bgen.AssertNoWarnings ();
 			} else {
 				bgen.AssertExecuteError ("warning as error");
-				bgen.AssertError (1130, "The nullable binding 'BindAsNullability.TestClass.Value' uses the non-nullable [BindAs] type 'System.Int32'. Use a nullable type in [BindAs] to preserve null values.");
+				bgen.AssertError (1135, "The nullable binding 'BindAsNullability.TestClass.Value' uses the non-nullable [BindAs] type 'System.Int32'. Use a nullable type in [BindAs] to preserve null values.");
 				bgen.AssertErrorCount (1);
 				bgen.AssertNoWarnings ();
 			}

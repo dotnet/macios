@@ -66,16 +66,21 @@ namespace CoreMedia {
 		NSNumber [] VerticalOffsetRational { get; }
 	}
 
+	/// <summary>Enumerates how the fields of interlaced video are stored and ordered.</summary>
 	enum CMFormatDescriptionFieldDetail {
+		/// <summary>The top field comes first in time.</summary>
 		[Field ("kCMFormatDescriptionFieldDetail_TemporalTopFirst")]
 		TemporalTopFirst,
 
+		/// <summary>The bottom field comes first in time.</summary>
 		[Field ("kCMFormatDescriptionFieldDetail_TemporalBottomFirst")]
 		TemporalBottomFirst,
 
+		/// <summary>Both fields are stored in a single frame, and the first line is earlier in time.</summary>
 		[Field ("kCMFormatDescriptionFieldDetail_SpatialFirstLineEarly")]
 		SpatialFirstLineEarly,
 
+		/// <summary>Both fields are stored in a single frame, and the first line is later in time.</summary>
 		[Field ("kCMFormatDescriptionFieldDetail_SpatialFirstLineLate")]
 		SpatialFirstLineLate,
 	}
@@ -98,159 +103,401 @@ namespace CoreMedia {
 		nint VerticalSpacing { get; set; }
 	}
 
+	/// <summary>Enumerates the color primaries of video.</summary>
 	enum CMFormatDescriptionColorPrimaries {
+		/// <summary>ITU-R BT.709-2 (HD video) primaries.</summary>
 		[Field ("kCMFormatDescriptionColorPrimaries_ITU_R_709_2")]
 		ITU_R_709_2,
 
+		/// <summary>EBU Tech. 3213-E primaries.</summary>
 		[Field ("kCMFormatDescriptionColorPrimaries_EBU_3213")]
 		EBU_3213,
 
+		/// <summary>SMPTE C primaries.</summary>
 		[Field ("kCMFormatDescriptionColorPrimaries_SMPTE_C")]
 		SMPTE_C,
 
+		/// <summary>DCI P3 primaries.</summary>
 		[Field ("kCMFormatDescriptionColorPrimaries_DCI_P3")]
 		DCI_P3,
 
+		/// <summary>P3 primaries with a D65 white point.</summary>
 		[Field ("kCMFormatDescriptionColorPrimaries_P3_D65")]
 		P3_D65,
 
+		/// <summary>ITU-R BT.2020 primaries.</summary>
 		[Field ("kCMFormatDescriptionColorPrimaries_ITU_R_2020")]
 		ITU_R_2020,
 
+		/// <summary>P22 phosphor primaries.</summary>
 		[Field ("kCMFormatDescriptionColorPrimaries_P22")]
 		P22,
 	}
 
+	/// <summary>Enumerates the transfer functions of video.</summary>
 	enum CMFormatDescriptionTransferFunction {
+		/// <summary>The ITU-R BT.709-2 transfer function.</summary>
 		[Field ("kCMFormatDescriptionTransferFunction_ITU_R_709_2")]
 		ITU_R_709_2,
 
+		/// <summary>The SMPTE 240M-1995 transfer function.</summary>
 		[Field ("kCMFormatDescriptionTransferFunction_SMPTE_240M_1995")]
 		SMPTE_240M_1995,
 
+		/// <summary>Use the gamma value specified separately.</summary>
 		[Field ("kCMFormatDescriptionTransferFunction_UseGamma")]
 		UseGamma,
 
+		/// <summary>The ITU-R BT.2020 transfer function.</summary>
 		[Field ("kCMFormatDescriptionTransferFunction_ITU_R_2020")]
 		ITU_R_2020,
 
+		/// <summary>The SMPTE ST 428-1 transfer function.</summary>
 		[Field ("kCMFormatDescriptionTransferFunction_SMPTE_ST_428_1")]
 		SMPTE_ST_428_1,
 
+		/// <summary>The SMPTE ST 2084 (Perceptual Quantizer, PQ) transfer function.</summary>
 		[Field ("kCMFormatDescriptionTransferFunction_SMPTE_ST_2084_PQ")]
 		SMPTE_ST_2084_PQ,
 
+		/// <summary>The ITU-R BT.2100 Hybrid Log-Gamma (HLG) transfer function.</summary>
 		[Field ("kCMFormatDescriptionTransferFunction_ITU_R_2100_HLG")]
 		ITU_R_2100_HLG,
 
+		/// <summary>A linear transfer function.</summary>
 		[Field ("kCMFormatDescriptionTransferFunction_Linear")]
 		Linear,
 
+		/// <summary>The sRGB transfer function.</summary>
 		[Field ("kCMFormatDescriptionTransferFunction_sRGB")]
 		SRGB,
 	}
 
+	/// <summary>Enumerates the YCbCr matrices used to convert between YCbCr and RGB.</summary>
 	enum CMFormatDescriptionYCbCrMatrix {
+		/// <summary>The ITU-R BT.709-2 matrix.</summary>
 		[Field ("kCMFormatDescriptionYCbCrMatrix_ITU_R_709_2")]
 		ITU_R_709_2,
 
+		/// <summary>The ITU-R BT.601-4 matrix.</summary>
 		[Field ("kCMFormatDescriptionYCbCrMatrix_ITU_R_601_4")]
 		ITU_R_601_4,
 
+		/// <summary>The SMPTE 240M-1995 matrix.</summary>
 		[Field ("kCMFormatDescriptionYCbCrMatrix_SMPTE_240M_1995")]
 		SMPTE_240M_1995,
 
+		/// <summary>The ITU-R BT.2020 matrix.</summary>
 		[Field ("kCMFormatDescriptionYCbCrMatrix_ITU_R_2020")]
 		ITU_R_2020,
 	}
 
+	/// <summary>Enumerates the locations of chroma samples relative to luma samples.</summary>
 	enum CMFormatDescriptionChromaLocation {
+		/// <summary>Chroma samples are horizontally co-sited with the left luma samples, and vertically centered between luma rows.</summary>
 		[Field ("kCMFormatDescriptionChromaLocation_Left")]
 		Left,
 
+		/// <summary>Chroma samples are centered between the luma samples.</summary>
 		[Field ("kCMFormatDescriptionChromaLocation_Center")]
 		Center,
 
+		/// <summary>Chroma samples are co-sited with the top left luma sample.</summary>
 		[Field ("kCMFormatDescriptionChromaLocation_TopLeft")]
 		TopLeft,
 
+		/// <summary>Chroma samples are horizontally centered, and vertically co-sited with the top luma samples.</summary>
 		[Field ("kCMFormatDescriptionChromaLocation_Top")]
 		Top,
 
+		/// <summary>Chroma samples are co-sited with the bottom left luma sample.</summary>
 		[Field ("kCMFormatDescriptionChromaLocation_BottomLeft")]
 		BottomLeft,
 
+		/// <summary>Chroma samples are horizontally centered, and vertically co-sited with the bottom luma samples.</summary>
 		[Field ("kCMFormatDescriptionChromaLocation_Bottom")]
 		Bottom,
 
+		/// <summary>Chroma samples are located as in DV 4:2:0 video.</summary>
 		[Field ("kCMFormatDescriptionChromaLocation_DV420")]
 		DV420,
 	}
 
+	/// <summary>Provides vendor identifiers for media format descriptions.</summary>
+	[MacCatalyst (13, 1)]
+	[Static]
+	interface CMFormatDescriptionVendor {
+		[Field ("kCMFormatDescriptionVendor_Apple")]
+		NSString Apple { get; }
+	}
+
+	/// <summary>Provides keys for color components in text format description dictionaries.</summary>
+	[MacCatalyst (13, 1)]
+	[Static]
+	interface CMTextFormatDescriptionColor {
+		[Field ("kCMTextFormatDescriptionColor_Red")]
+		NSString Red { get; }
+
+		[Field ("kCMTextFormatDescriptionColor_Green")]
+		NSString Green { get; }
+
+		[Field ("kCMTextFormatDescriptionColor_Blue")]
+		NSString Blue { get; }
+
+		[Field ("kCMTextFormatDescriptionColor_Alpha")]
+		NSString Alpha { get; }
+	}
+
+	/// <summary>Provides keys for the edges of a text format description's default text box.</summary>
+	[MacCatalyst (13, 1)]
+	[Static]
+	interface CMTextFormatDescriptionRect {
+		[Field ("kCMTextFormatDescriptionRect_Top")]
+		NSString Top { get; }
+
+		[Field ("kCMTextFormatDescriptionRect_Left")]
+		NSString Left { get; }
+
+		[Field ("kCMTextFormatDescriptionRect_Bottom")]
+		NSString Bottom { get; }
+
+		[Field ("kCMTextFormatDescriptionRect_Right")]
+		NSString Right { get; }
+	}
+
+	/// <summary>Provides keys for default text styles in text format descriptions.</summary>
+	[MacCatalyst (13, 1)]
+	[Static]
+	interface CMTextFormatDescriptionStyle {
+		[Field ("kCMTextFormatDescriptionStyle_StartChar")]
+		NSString StartChar { get; }
+
+		[Field ("kCMTextFormatDescriptionStyle_Font")]
+		NSString Font { get; }
+
+		[Field ("kCMTextFormatDescriptionStyle_FontFace")]
+		NSString FontFace { get; }
+
+		[Field ("kCMTextFormatDescriptionStyle_ForegroundColor")]
+		NSString ForegroundColor { get; }
+
+		[Field ("kCMTextFormatDescriptionStyle_FontSize")]
+		NSString FontSize { get; }
+
+		[Field ("kCMTextFormatDescriptionStyle_EndChar")]
+		NSString EndChar { get; }
+
+		[Field ("kCMTextFormatDescriptionStyle_Height")]
+		NSString Height { get; }
+
+		[Field ("kCMTextFormatDescriptionStyle_Ascent")]
+		NSString Ascent { get; }
+	}
+
+	/// <summary>Provides extension keys for QuickTime and 3GPP text format descriptions.</summary>
+	[MacCatalyst (13, 1)]
+	[Static]
+	interface CMTextFormatDescriptionExtension {
+		[Field ("kCMTextFormatDescriptionExtension_DisplayFlags")]
+		NSString DisplayFlags { get; }
+
+		[Field ("kCMTextFormatDescriptionExtension_BackgroundColor")]
+		NSString BackgroundColor { get; }
+
+		[Field ("kCMTextFormatDescriptionExtension_DefaultTextBox")]
+		NSString DefaultTextBox { get; }
+
+		[Field ("kCMTextFormatDescriptionExtension_DefaultStyle")]
+		NSString DefaultStyle { get; }
+
+		[Field ("kCMTextFormatDescriptionExtension_HorizontalJustification")]
+		NSString HorizontalJustification { get; }
+
+		[Field ("kCMTextFormatDescriptionExtension_VerticalJustification")]
+		NSString VerticalJustification { get; }
+
+		[Field ("kCMTextFormatDescriptionExtension_FontTable")]
+		NSString FontTable { get; }
+
+		[Field ("kCMTextFormatDescriptionExtension_TextJustification")]
+		NSString TextJustification { get; }
+
+		[Field ("kCMTextFormatDescriptionExtension_DefaultFontName")]
+		NSString DefaultFontName { get; }
+	}
+
+	/// <summary>Provides extension keys for time-code format descriptions.</summary>
+	[MacCatalyst (13, 1)]
+	[Static]
+	interface CMTimeCodeFormatDescriptionExtension {
+		[Field ("kCMTimeCodeFormatDescriptionExtension_SourceReferenceName")]
+		NSString SourceReferenceName { get; }
+	}
+
+	/// <summary>Provides keys for a time-code format description's source reference name dictionary.</summary>
+	[MacCatalyst (13, 1)]
+	[Static]
+	interface CMTimeCodeFormatDescriptionKeys {
+		[Field ("kCMTimeCodeFormatDescriptionKey_Value")]
+		NSString Value { get; }
+
+		[Field ("kCMTimeCodeFormatDescriptionKey_LangCode")]
+		NSString LangCode { get; }
+	}
+
+	/// <summary>Specifies the serialization format for image descriptions.</summary>
+	[MacCatalyst (13, 1)]
+	enum CMImageDescriptionFlavor {
+		/// <summary>The QuickTime Movie image description format.</summary>
+		[Field ("kCMImageDescriptionFlavor_QuickTimeMovie")]
+		QuickTimeMovie,
+
+		/// <summary>The ISO family sample description format used in MP4 files.</summary>
+		[Field ("kCMImageDescriptionFlavor_ISOFamily")]
+		IsoFamily,
+
+		/// <summary>The ISO family sample description format with additional rules for 3GPP files.</summary>
+		[Field ("kCMImageDescriptionFlavor_3GPFamily")]
+		ThreeGPFamily,
+
+		/// <summary>The ISO family sample description format with Apple extensions for M4A, M4B, and M4V files.</summary>
+		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
+		[Field ("kCMImageDescriptionFlavor_ISOFamilyWithAppleExtensions")]
+		IsoFamilyWithAppleExtensions,
+	}
+
+	/// <summary>Specifies the serialization format for sound descriptions.</summary>
+	[MacCatalyst (13, 1)]
+	enum CMSoundDescriptionFlavor {
+		/// <summary>The most backward-compatible QuickTime Movie sound description format, using version 1 where possible.</summary>
+		[Field ("kCMSoundDescriptionFlavor_QuickTimeMovie")]
+		QuickTimeMovie,
+
+		/// <summary>The QuickTime Movie version 2 sound description format, without the legacy constant-bit-rate layout.</summary>
+		[Field ("kCMSoundDescriptionFlavor_QuickTimeMovieV2")]
+		QuickTimeMovieV2,
+
+		/// <summary>The ISO family sample description format used in MP4 and M4A files.</summary>
+		[Field ("kCMSoundDescriptionFlavor_ISOFamily")]
+		IsoFamily,
+
+		/// <summary>The ISO family sample description format with additional rules for 3GPP files.</summary>
+		[Field ("kCMSoundDescriptionFlavor_3GPFamily")]
+		ThreeGPFamily,
+	}
+
+	/// <summary>Enumerates the MPEG-2 video profiles, such as HDV and XDCAM.</summary>
 	enum CMMPEG2VideoProfile : int {
+		/// <summary>HDV 720p at 30 frames per second.</summary>
 		HDV_720p30 = 0x68647631, // 'hdv1'
+		/// <summary>HDV 1080i at 60 fields per second.</summary>
 		HDV_1080i60 = 0x68647632, // 'hdv2'
+		/// <summary>HDV 1080i at 50 fields per second.</summary>
 		HDV_1080i50 = 0x68647633, // 'hdv3'
+		/// <summary>HDV 720p at 24 frames per second.</summary>
 		HDV_720p24 = 0x68647634, // 'hdv4'
+		/// <summary>HDV 720p at 25 frames per second.</summary>
 		HDV_720p25 = 0x68647635, // 'hdv5'
+		/// <summary>HDV 1080p at 24 frames per second.</summary>
 		HDV_1080p24 = 0x68647636, // 'hdv6'
+		/// <summary>HDV 1080p at 25 frames per second.</summary>
 		HDV_1080p25 = 0x68647637, // 'hdv7'
+		/// <summary>HDV 1080p at 30 frames per second.</summary>
 		HDV_1080p30 = 0x68647638, // 'hdv8'
+		/// <summary>HDV 720p at 60 frames per second.</summary>
 		HDV_720p60 = 0x68647639, // 'hdv9'
+		/// <summary>HDV 720p at 50 frames per second.</summary>
 		HDV_720p50 = 0x68647661, // 'hdva'
+		/// <summary>XDCAM HD 1080i at 60 fields per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_HD_1080i60_VBR35 = 0x78647632, // 'xdv2'
+		/// <summary>XDCAM HD 1080i at 50 fields per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_HD_1080i50_VBR35 = 0x78647633, // 'xdv3'
+		/// <summary>XDCAM HD 1080p at 24 frames per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_HD_1080p24_VBR35 = 0x78647636, // 'xdv6'
+		/// <summary>XDCAM HD 1080p at 25 frames per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_HD_1080p25_VBR35 = 0x78647637, // 'xdv7'
+		/// <summary>XDCAM HD 1080p at 30 frames per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_HD_1080p30_VBR35 = 0x78647638, // 'xdv8'
+		/// <summary>XDCAM EX 720p at 24 frames per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_EX_720p24_VBR35 = 0x78647634, // 'xdv4'
+		/// <summary>XDCAM EX 720p at 25 frames per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_EX_720p25_VBR35 = 0x78647635, // 'xdv5'
+		/// <summary>XDCAM EX 720p at 30 frames per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_EX_720p30_VBR35 = 0x78647631, // 'xdv1'
+		/// <summary>XDCAM EX 720p at 50 frames per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_EX_720p50_VBR35 = 0x78647661, // 'xdva'
+		/// <summary>XDCAM EX 720p at 60 frames per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_EX_720p60_VBR35 = 0x78647639, // 'xdv9'
+		/// <summary>XDCAM EX 1080i at 60 fields per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_EX_1080i60_VBR35 = 0x78647662, // 'xdvb'
+		/// <summary>XDCAM EX 1080i at 50 fields per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_EX_1080i50_VBR35 = 0x78647663, // 'xdvc'
+		/// <summary>XDCAM EX 1080p at 24 frames per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_EX_1080p24_VBR35 = 0x78647664, // 'xdvd'
+		/// <summary>XDCAM EX 1080p at 25 frames per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_EX_1080p25_VBR35 = 0x78647665, // 'xdve'
+		/// <summary>XDCAM EX 1080p at 30 frames per second, with a variable bit rate of 35 Mbps.</summary>
 		XDCAM_EX_1080p30_VBR35 = 0x78647666, // 'xdvf'
+		/// <summary>XDCAM HD422 720p at 50 frames per second, with a constant bit rate of 50 Mbps.</summary>
 		XDCAM_HD422_720p50_CBR50 = 0x78643561, // 'xd5a'
+		/// <summary>XDCAM HD422 720p at 60 frames per second, with a constant bit rate of 50 Mbps.</summary>
 		XDCAM_HD422_720p60_CBR50 = 0x78643539, // 'xd59'
+		/// <summary>XDCAM HD422 1080i at 60 fields per second, with a constant bit rate of 50 Mbps.</summary>
 		XDCAM_HD422_1080i60_CBR50 = 0x78643562, // 'xd5b'
+		/// <summary>XDCAM HD422 1080i at 50 fields per second, with a constant bit rate of 50 Mbps.</summary>
 		XDCAM_HD422_1080i50_CBR50 = 0x78643563, // 'xd5c'
+		/// <summary>XDCAM HD422 1080p at 24 frames per second, with a constant bit rate of 50 Mbps.</summary>
 		XDCAM_HD422_1080p24_CBR50 = 0x78643564, // 'xd5d'
+		/// <summary>XDCAM HD422 1080p at 25 frames per second, with a constant bit rate of 50 Mbps.</summary>
 		XDCAM_HD422_1080p25_CBR50 = 0x78643565, // 'xd5e'
+		/// <summary>XDCAM HD422 1080p at 30 frames per second, with a constant bit rate of 50 Mbps.</summary>
 		XDCAM_HD422_1080p30_CBR50 = 0x78643566, // 'xd5f'
+		/// <summary>XDCAM HD at 540p.</summary>
 		XDCAM_HD_540p = 0x78646864, // 'xdhd'
+		/// <summary>XDCAM HD422 at 540p.</summary>
 		XDCAM_HD422_540p = 0x78646832, // 'xdh2'
+		/// <summary>XDCAM HD422 720p at 24 frames per second, with a constant bit rate of 50 Mbps.</summary>
 		XDCAM_HD422_720p24_CBR50 = 0x78643534, // 'xd54'
+		/// <summary>XDCAM HD422 720p at 25 frames per second, with a constant bit rate of 50 Mbps.</summary>
 		XDCAM_HD422_720p25_CBR50 = 0x78643535, // 'xd55'
+		/// <summary>XDCAM HD422 720p at 30 frames per second, with a constant bit rate of 50 Mbps.</summary>
 		XDCAM_HD422_720p30_CBR50 = 0x78643531, // 'xd51'
+		/// <summary>The XF codec profile.</summary>
 		XF = 0x78667a31, // 'xfz1'
 	}
 
+	/// <summary>Enumerates how the alpha channel is stored in a video format description.</summary>
 	enum CMFormatDescriptionAlphaChannelMode {
+		/// <summary>The color values aren't premultiplied by the alpha value.</summary>
 		[Field ("kCMFormatDescriptionAlphaChannelMode_StraightAlpha")]
 		StraightAlpha,
 
+		/// <summary>The color values are premultiplied by the alpha value.</summary>
 		[Field ("kCMFormatDescriptionAlphaChannelMode_PremultipliedAlpha")]
 		PremultipliedAlpha,
 	}
 
+	/// <summary>Enumerates the log transfer functions of video.</summary>
 	[iOS (17, 2), TV (17, 2), Mac (14, 2), MacCatalyst (17, 2)]
 	enum CMFormatDescriptionLogTransferFunction {
+		/// <summary>The Apple Log transfer function.</summary>
 		[Field ("kCMFormatDescriptionLogTransferFunction_AppleLog")]
 		AppleLog,
 
+		/// <summary>The Apple Log 2 transfer function.</summary>
 		[MacCatalyst (27, 0), TV (27, 0), Mac (27, 0), iOS (27, 0)]
 		[Field ("kCMFormatDescriptionLogTransferFunction_AppleLog2")]
 		AppleLog2,
 	}
 
+	/// <summary>Enumerates the hero eye of stereoscopic video, the eye whose view is used for monoscopic display.</summary>
 	[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 	enum CMFormatDescriptionHeroEye {
+		/// <summary>The left eye.</summary>
 		[Field ("kCMFormatDescriptionHeroEye_Left")]
 		Left,
 
+		/// <summary>The right eye.</summary>
 		[Field ("kCMFormatDescriptionHeroEye_Right")]
 		Right,
 	}
@@ -606,32 +853,42 @@ namespace CoreMedia {
 	}
 
 
+	/// <summary>Enumerates the lens algorithms used in camera calibration data.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum CMFormatDescriptionCameraCalibrationLensAlgorithmKind {
+		/// <summary>A parametric lens model.</summary>
 		[Field ("kCMFormatDescriptionCameraCalibrationLensAlgorithmKind_ParametricLens")]
 		ParametricLens,
 	}
 
+	/// <summary>Enumerates the lens domains used in camera calibration data.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum CMFormatDescriptionCameraCalibrationLensDomain {
+		/// <summary>The color domain.</summary>
 		[Field ("kCMFormatDescriptionCameraCalibrationLensDomain_Color")]
 		Color,
 	}
 
+	/// <summary>Enumerates the roles of a lens in camera calibration data.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum CMFormatDescriptionCameraCalibrationLensRole {
+		/// <summary>The lens is the only lens of a single-lens camera.</summary>
 		[Field ("kCMFormatDescriptionCameraCalibrationLensRole_Mono")]
 		Mono,
 
+		/// <summary>The lens is the left lens of a stereo camera.</summary>
 		[Field ("kCMFormatDescriptionCameraCalibrationLensRole_Left")]
 		Left,
 
+		/// <summary>The lens is the right lens of a stereo camera.</summary>
 		[Field ("kCMFormatDescriptionCameraCalibrationLensRole_Right")]
 		Right,
 	}
 
+	/// <summary>Enumerates the origins of the extrinsic parameters in camera calibration data.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum CMFormatDescriptionCameraCalibrationExtrinsicOriginSource {
+		/// <summary>The origin is the baseline of a stereo camera system.</summary>
 		[Field ("kCMFormatDescriptionCameraCalibrationExtrinsicOriginSource_StereoCameraSystemBaseline")]
 		StereoCameraSystemBaseline,
 	}
@@ -740,31 +997,40 @@ namespace CoreMedia {
 		NSString AnyDisplayIsSynchronizedToLockedGenlockSignalKey { get; }
 	}
 
+	/// <summary>Enumerates the projections of video.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	public enum CMFormatDescriptionProjectionKind {
+		/// <summary>Standard rectilinear (flat) projection.</summary>
 		[Field ("kCMFormatDescriptionProjectionKind_Rectilinear")]
 		Rectilinear,
 
+		/// <summary>Equirectangular projection, covering 360 degrees.</summary>
 		[Field ("kCMFormatDescriptionProjectionKind_Equirectangular")]
 		Equirectangular,
 
+		/// <summary>Half equirectangular projection, covering 180 degrees.</summary>
 		[Field ("kCMFormatDescriptionProjectionKind_HalfEquirectangular")]
 		HalfEquirectangular,
 
+		/// <summary>A parametric immersive projection.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("kCMFormatDescriptionProjectionKind_ParametricImmersive")]
 		ParametricImmersive,
 
+		/// <summary>The Apple Immersive Video projection.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("kCMFormatDescriptionProjectionKind_AppleImmersiveVideo")]
 		AppleImmersiveVideo,
 	}
 
+	/// <summary>Enumerates how the views of stereoscopic video are packed into a single frame.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	public enum CMFormatDescriptionViewPackingKind {
+		/// <summary>The views are packed side by side.</summary>
 		[Field ("kCMFormatDescriptionViewPackingKind_SideBySide")]
 		SideBySide,
 
+		/// <summary>The views are packed one over the other.</summary>
 		[Field ("kCMFormatDescriptionViewPackingKind_OverUnder")]
 		OverUnder,
 	}
@@ -1145,73 +1411,120 @@ namespace CoreMedia {
 		NSString TimeMappingTargetKey { get; }
 	}
 
+	/// <summary>Enumerates the views of stereoscopic video.</summary>
 	[Flags]
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	public enum CMStereoViewComponents : ulong {
+		/// <summary>No views.</summary>
 		None = 0x0,
+		/// <summary>The left eye view.</summary>
 		LeftEye = 1uL << 0,
+		/// <summary>The right eye view.</summary>
 		RightEye = 1uL << 1,
 	}
 
+	/// <summary>Enumerates the options for interpreting the views of stereoscopic video.</summary>
 	[Flags]
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	public enum CMStereoViewInterpretationOptions : ulong {
+		/// <summary>The default interpretation.</summary>
 		Default = 0,
+		/// <summary>The order of the views is reversed (the right eye comes first).</summary>
 		StereoOrderReversed = 1uL << 0,
+		/// <summary>The video contains additional views.</summary>
 		AdditionalViews = 1uL << 1,
 	}
 
+	/// <summary>Enumerates the errors of tag collection operations.</summary>
 	[MacCatalyst (17, 0), TV (17, 0), iOS (17, 0)]
 	public enum CMTagCollectionError {
+		/// <summary>The operation succeeded.</summary>
 		Success = 0,
+		/// <summary>A parameter is invalid.</summary>
 		ParamErr = -15740,
+		/// <summary>Memory allocation failed.</summary>
 		AllocationFailed = -15741,
+		/// <summary>An internal error occurred.</summary>
 		InternalError = -15742,
+		/// <summary>The tag is invalid.</summary>
 		InvalidTag = -15743,
+		/// <summary>The tag collection dictionary is invalid.</summary>
 		InvalidTagCollectionDictionary = -15744,
+		/// <summary>The tag collection data is invalid.</summary>
 		InvalidTagCollectionData = -15745,
+		/// <summary>The tag wasn't found.</summary>
 		TagNotFound = -15746,
+		/// <summary>The version of the tag collection data is invalid.</summary>
 		InvalidTagCollectionDataVersion = -15747,
+		/// <summary>The buffer is too small.</summary>
 		ExhaustedBufferSize = -15748,
+		/// <summary>The operation isn't implemented yet.</summary>
 		NotYetImplemented = -15749,
 	}
 
+	/// <summary>Enumerates the errors of tagged buffer group operations.</summary>
 	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 	public enum CMTaggedBufferGroupError {
+		/// <summary>The operation succeeded.</summary>
 		Success = 0,
+		/// <summary>A parameter is invalid.</summary>
 		ParamErr = -15780,
+		/// <summary>Memory allocation failed.</summary>
 		AllocationFailed = -15781,
+		/// <summary>An internal error occurred.</summary>
 		InternalError = -15782,
 	}
 
+	/// <summary>Enumerates the errors of tag operations.</summary>
 	[MacCatalyst (17, 0), TV (17, 0), iOS (17, 0)]
 	public enum CMTagError {
+		/// <summary>The operation succeeded.</summary>
 		Success = 0,
+		/// <summary>A parameter is invalid.</summary>
 		ParamErr = -15730,
+		/// <summary>Memory allocation failed.</summary>
 		AllocationFailed = -15731,
 	}
 
+	/// <summary>Enumerates the categories of a tag.</summary>
 	[MacCatalyst (17, 0), TV (17, 0), iOS (17, 0)]
 	public enum CMTagCategory : uint {
+		/// <summary>The category isn't defined.</summary>
 		Undefined = 0,
+		/// <summary>The media type.</summary>
 		MediaType = ('m' << 24) + ('d' << 16) + ('i' << 8) + 'a', // 'mdia'
+		/// <summary>The media subtype.</summary>
 		MediaSubType = ('m' << 24) + ('s' << 16) + ('u' << 8) + 'b', // 'msub'
+		/// <summary>The track identifier.</summary>
 		TrackId = ('t' << 24) + ('r' << 16) + ('a' << 8) + 'k', // 'trak'
+		/// <summary>The video channel identifier.</summary>
 		ChannelId = ('v' << 24) + ('c' << 16) + ('h' << 8) + 'n', // 'vchn'
+		/// <summary>The video layer identifier.</summary>
 		VideoLayerId = ('v' << 24) + ('l' << 16) + ('a' << 8) + 'y', // 'vlay'
+		/// <summary>The pixel format.</summary>
 		PixelFormat = ('p' << 24) + ('i' << 16) + ('x' << 8) + 'f', // 'pixf'
+		/// <summary>The packing type of stereoscopic video.</summary>
 		PackingType = ('p' << 24) + ('a' << 16) + ('c' << 8) + 'k', // 'pack'
+		/// <summary>The projection type of video.</summary>
 		ProjectionType = ('p' << 24) + ('r' << 16) + ('o' << 8) + 'j', // 'proj'
+		/// <summary>The stereo view (which eyes the video is for).</summary>
 		StereoView = ('e' << 24) + ('y' << 16) + ('e' << 8) + 's', // 'eyes'
+		/// <summary>The interpretation of the stereo views.</summary>
 		StereoViewInterpretation = ('e' << 24) + ('y' << 16) + ('i' << 8) + 'p', // 'eyip'
 	}
 
+	/// <summary>Enumerates the data types of a tag value.</summary>
 	[MacCatalyst (17, 0), TV (17, 0), iOS (17, 0)]
 	public enum CMTagDataType : uint {
+		/// <summary>The data type is invalid.</summary>
 		Invalid = 0,
+		/// <summary>A signed 64-bit integer.</summary>
 		SInt64 = 2,
+		/// <summary>A 64-bit floating-point number.</summary>
 		Float64 = 3,
+		/// <summary>A four-character code.</summary>
 		OSType = 5,
+		/// <summary>A set of flags.</summary>
 		Flags = 7,
 	}
 
@@ -1293,168 +1606,225 @@ namespace CoreMedia {
 		CMTag ProjectionTypeParametricImmersive { get; }
 	}
 
+	/// <summary>Enumerates the projections of video.</summary>
 	[MacCatalyst (17, 0), TV (17, 0), iOS (17, 0)]
 	public enum CMProjectionType : ulong {
+		/// <summary>Standard rectangular (flat) projection.</summary>
 		Rectangular = ('r' << 24) + ('e' << 16) + ('c' << 8) + 't', // 'rect',
+		/// <summary>Equirectangular projection, covering 360 degrees.</summary>
 		Equirectangular = ('e' << 24) + ('q' << 16) + ('u' << 8) + 'i', // 'equi',
+		/// <summary>Half equirectangular projection, covering 180 degrees.</summary>
 		HalfEquirectangular = ('h' << 24) + ('e' << 16) + ('q' << 8) + 'u', // 'hequ',
+		/// <summary>Fisheye projection.</summary>
 		Fisheye = ('f' << 24) + ('i' << 16) + ('s' << 8) + 'h', // 'fish',
+		/// <summary>A parametric immersive projection.</summary>
 		ParametricImmersive = ('p' << 24) + ('r' << 16) + ('i' << 8) + 'm',// 'prim'
 	}
 
+	/// <summary>Enumerates how the views of stereoscopic video are packed into a frame.</summary>
 	[MacCatalyst (17, 0), TV (17, 0), iOS (17, 0)]
 	public enum CMPackingType : ulong {
+		/// <summary>The views aren't packed.</summary>
 		None = ('n' << 24) + ('o' << 16) + ('n' << 8) + 'e', // 'none',
+		/// <summary>The views are packed side by side.</summary>
 		SideBySide = ('s' << 24) + ('i' << 16) + ('d' << 8) + 'e', // 'side',
+		/// <summary>The views are packed one over the other.</summary>
 		OverUnder = ('o' << 24) + ('v' << 16) + ('e' << 8) + 'r', // 'over',
 	}
 
+	/// <summary>Enumerates the format types of tagged buffer groups.</summary>
 	[MacCatalyst (17, 0), TV (17, 0), iOS (17, 0)]
 	public enum CMTaggedBufferGroupFormatType {
+		/// <summary>A tagged buffer group.</summary>
 		TaggedBufferGroup = ('t' << 24) + ('b' << 16) + ('g' << 8) + 'r', // 'tbgr',
 	}
 
+	/// <summary>Enumerates the identifiers of well-known metadata items.</summary>
 	enum CMMetadataIdentifier {
+		/// <summary>The location, as an ISO 6709 string.</summary>
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataLocation_ISO6709")]
 		QuickTimeMetadataLocation_ISO6709,
 
+		/// <summary>The direction the camera is facing.</summary>
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataDirection_Facing")]
 		QuickTimeMetadataDirection_Facing,
 
+		/// <summary>The preferred affine transform to apply to the video.</summary>
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataPreferredAffineTransform")]
 		QuickTimeMetadataPreferredAffineTransform,
 
+		/// <summary>The orientation of the video.</summary>
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataVideoOrientation")]
 		QuickTimeMetadataVideoOrientation,
 
+		/// <summary>The transform of the still image of a Live Photo.</summary>
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataLivePhotoStillImageTransform")]
 		QuickTimeMetadataLivePhotoStillImageTransform,
 
+		/// <summary>The reference dimensions of the still image transform of a Live Photo.</summary>
 		[TV (13, 2), iOS (13, 2)]
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataLivePhotoStillImageTransformReferenceDimensions")]
 		QuickTimeMetadataLivePhotoStillImageTransformReferenceDimensions,
 
+		/// <summary>The identifier of a segment.</summary>
 		[MacCatalyst (18, 0), TV (18, 0), Mac (15, 0), iOS (18, 0)]
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataSegmentIdentifier")]
 		QuickTimeMetadataSegmentIdentifier,
 
+		/// <summary>The illuminance of the scene.</summary>
 		[MacCatalyst (18, 0), TV (18, 0), Mac (15, 0), iOS (18, 0)]
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataSceneIlluminance")]
 		QuickTimeMetadataSceneIlluminance,
 
+		/// <summary>The spatial audio mix.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataSpatialAudioMix")]
 		QuickTimeMetadataSpatialAudioMix,
 
+		/// <summary>The display mask rectangle of monoscopic video.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleMono")]
 		QuickTimeMetadataDisplayMaskRectangleMono,
 
+		/// <summary>The display mask rectangle of the left eye of stereoscopic video.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleStereoLeft")]
 		QuickTimeMetadataDisplayMaskRectangleStereoLeft,
 
+		/// <summary>The display mask rectangle of the right eye of stereoscopic video.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleStereoRight")]
 		QuickTimeMetadataDisplayMaskRectangleStereoRight,
 
+		/// <summary>The presentation metadata of immersive media.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("kCMMetadataIdentifier_QuickTimeMetadataPresentationImmersiveMedia")]
 		QuickTimeMetadataPresentationImmersiveMedia,
 
+		/// <summary>ITU-T T.35 metadata for SMPTE ST 2094-50.</summary>
 		[MacCatalyst (27, 0), TV (27, 0), Mac (27, 0), iOS (27, 0)]
 		[Field ("kCMMetadataIdentifier_ITUT_T35MetadataSMPTE2094_50")]
 		ITUT_T35MetadataSMPTE2094_50,
 	}
 
+	/// <summary>Enumerates the base data types of metadata values.</summary>
 	enum CMMetadataBaseDataType {
+		/// <summary>Raw binary data.</summary>
 		[Field ("kCMMetadataBaseDataType_RawData")]
 		RawData,
 
+		/// <summary>A UTF-8 encoded string.</summary>
 		[Field ("kCMMetadataBaseDataType_UTF8")]
 		Utf8,
 
+		/// <summary>A UTF-16 encoded string.</summary>
 		[Field ("kCMMetadataBaseDataType_UTF16")]
 		Utf16,
 
+		/// <summary>A GIF image.</summary>
 		[Field ("kCMMetadataBaseDataType_GIF")]
 		Gif,
 
+		/// <summary>A JPEG image.</summary>
 		[Field ("kCMMetadataBaseDataType_JPEG")]
 		Jpeg,
 
+		/// <summary>A PNG image.</summary>
 		[Field ("kCMMetadataBaseDataType_PNG")]
 		Png,
 
+		/// <summary>A BMP image.</summary>
 		[Field ("kCMMetadataBaseDataType_BMP")]
 		Bmp,
 
+		/// <summary>A 32-bit floating-point number.</summary>
 		[Field ("kCMMetadataBaseDataType_Float32")]
 		Float32,
 
+		/// <summary>A 64-bit floating-point number.</summary>
 		[Field ("kCMMetadataBaseDataType_Float64")]
 		Float64,
 
+		/// <summary>A signed 8-bit integer.</summary>
 		[Field ("kCMMetadataBaseDataType_SInt8")]
 		SInt8,
 
+		/// <summary>A signed 16-bit integer.</summary>
 		[Field ("kCMMetadataBaseDataType_SInt16")]
 		SInt16,
 
+		/// <summary>A signed 32-bit integer.</summary>
 		[Field ("kCMMetadataBaseDataType_SInt32")]
 		SInt32,
 
+		/// <summary>A signed 64-bit integer.</summary>
 		[Field ("kCMMetadataBaseDataType_SInt64")]
 		SInt64,
 
+		/// <summary>An unsigned 8-bit integer.</summary>
 		[Field ("kCMMetadataBaseDataType_UInt8")]
 		UInt8,
 
+		/// <summary>An unsigned 16-bit integer.</summary>
 		[Field ("kCMMetadataBaseDataType_UInt16")]
 		UInt16,
 
+		/// <summary>An unsigned 32-bit integer.</summary>
 		[Field ("kCMMetadataBaseDataType_UInt32")]
 		UInt32,
 
+		/// <summary>An unsigned 64-bit integer.</summary>
 		[Field ("kCMMetadataBaseDataType_UInt64")]
 		UInt64,
 
+		/// <summary>A point made of two 32-bit floating-point numbers.</summary>
 		[Field ("kCMMetadataBaseDataType_PointF32")]
 		PointF32,
 
+		/// <summary>A size made of two 32-bit floating-point numbers.</summary>
 		[Field ("kCMMetadataBaseDataType_DimensionsF32")]
 		DimensionsF32,
 
+		/// <summary>A rectangle made of 32-bit floating-point numbers.</summary>
 		[Field ("kCMMetadataBaseDataType_RectF32")]
 		RectF32,
 
+		/// <summary>An affine transform made of 64-bit floating-point numbers.</summary>
 		[Field ("kCMMetadataBaseDataType_AffineTransformF64")]
 		AffineTransformF64,
 
+		/// <summary>A polygon made of points with 32-bit floating-point coordinates.</summary>
 		[Field ("kCMMetadataBaseDataType_PolygonF32")]
 		PolygonF32,
 
+		/// <summary>A polyline made of points with 32-bit floating-point coordinates.</summary>
 		[Field ("kCMMetadataBaseDataType_PolylineF32")]
 		PolylineF32,
 
+		/// <summary>A JSON string.</summary>
 		[Field ("kCMMetadataBaseDataType_JSON")]
 		Json,
 
+		/// <summary>A perspective transform made of 64-bit floating-point numbers.</summary>
 		[Field ("kCMMetadataBaseDataType_PerspectiveTransformF64")]
 		PerspectiveTransformF64,
 
+		/// <summary>A rectangle in raster coordinates.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("kCMMetadataBaseDataType_RasterRectangleValue")]
 		RasterRectangleValue,
 
+		/// <summary>An extended rectangle in raster coordinates.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("kCMMetadataBaseDataType_ExtendedRasterRectangleValue")]
 		ExtendedRasterRectangleValue,
 
+		/// <summary>A string encoded as Mac OS Roman.</summary>
 		[MacCatalyst (27, 0), TV (27, 0), Mac (27, 0), iOS (27, 0)]
 		[Field ("kCMMetadataBaseDataType_MacRoman")]
 		MacRoman,
 
+		/// <summary>A string encoded as ISO Latin 1.</summary>
 		[MacCatalyst (27, 0), TV (27, 0), Mac (27, 0), iOS (27, 0)]
 		[Field ("kCMMetadataBaseDataType_ISOLatin1")]
 		IsoLatin1,

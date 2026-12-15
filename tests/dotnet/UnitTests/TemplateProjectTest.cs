@@ -69,7 +69,7 @@ class MainClass {
 			var result = DotNet.AssertBuild (projectPath, GetDefaultProperties ());
 			var warnings = BinLog.GetBuildLogWarnings (result.BinLogPath).FilterWarnings (platform).ToArray ();
 			Assert.That (warnings, Has.Length.EqualTo (1), "Binding build warnings");
-			Assert.That (warnings [0].Code, Does.EndWith ("1130"), "Binding diagnostic code");
+			Assert.That (warnings [0].Code, Does.EndWith ("1135"), "Binding diagnostic code");
 			Assert.That (warnings [0].Message, Does.Contain ("The nullable binding 'BindAsNullability.TestClass.Value' uses the non-nullable [BindAs] type 'System.Int32'."), "Binding diagnostic");
 		}
 

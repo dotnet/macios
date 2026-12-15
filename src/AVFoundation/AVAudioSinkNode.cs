@@ -4,9 +4,24 @@ using AudioToolbox;
 
 namespace AVFoundation {
 #if XAMCORE_5_0
+	/// <summary>Represents the callback that receives the audio captured by an <see cref="AVFoundation.AVAudioSinkNode" />.</summary>
+	/// <param name="timestamp">The time stamp of the audio data.</param>
+	/// <param name="frameCount">The number of frames of audio data.</param>
+	/// <param name="inputData">The buffers containing the audio data.</param>
+	/// <returns>A status code, where 0 indicates success.</returns>
 	public delegate int AVAudioSinkNodeReceiverHandler (AudioTimeStamp timestamp, uint frameCount, AudioBuffers inputData);
 #else
+	/// <summary>Represents the callback that receives the audio captured by an <see cref="AVFoundation.AVAudioSinkNode" />.</summary>
+	/// <param name="timestamp">The time stamp of the audio data.</param>
+	/// <param name="frameCount">The number of frames of audio data.</param>
+	/// <param name="inputData">The buffers containing the audio data.</param>
+	/// <returns>A status code, where 0 indicates success.</returns>
 	public delegate int AVAudioSinkNodeReceiverHandler (AudioTimeStamp timestamp, uint frameCount, ref AudioBuffers inputData);
+	/// <summary>Represents the callback that receives the audio captured by an <see cref="AVFoundation.AVAudioSinkNode" />.</summary>
+	/// <param name="timestamp">The time stamp of the audio data.</param>
+	/// <param name="frameCount">The number of frames of audio data.</param>
+	/// <param name="inputData">The buffers containing the audio data.</param>
+	/// <returns>A status code, where 0 indicates success.</returns>
 	public delegate int AVAudioSinkNodeReceiverHandler2 (AudioTimeStamp timestamp, uint frameCount, AudioBuffers inputData);
 #endif // XAMCORE_5_0
 

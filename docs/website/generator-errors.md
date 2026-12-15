@@ -353,7 +353,17 @@ and rename the binding method if a different factory method name is desired.
 
 ### <a name='BI1129'/>BI1129: The selector '\*' on '\*' contains invalid characters.
 
-### <a name='BI1130'/>BI1130: The nullable binding '\*' uses the non-nullable [BindAs] type '\*'. Use a nullable type in [BindAs] to preserve null values.
+### <a name='BI1130'/>BI1130: The [NSFastEnumeration] attribute on '\*' specifies an invalid element type '\*'.
+
+Use a native object type, a bound protocol interface, or the name of a generic
+type parameter declared by the binding.
+
+### <a name='BI1131'/>BI1131: The [NSFastEnumeration] attribute on '\*' can't be used on a static binding or a category.
+
+Fast enumeration requires an instance of a native collection. Apply the
+attribute to the collection's class or protocol binding instead.
+
+### <a name='BI1135'/>BI1135: The nullable binding '\*' uses the non-nullable [BindAs] type '\*'. Use a nullable type in [BindAs] to preserve null values.
 
 A property, parameter, or return value of type `NSNumber` or `NSValue` allows
 null, but its `[BindAs]` attribute specifies a non-nullable value type. The

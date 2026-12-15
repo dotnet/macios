@@ -1,30 +1,34 @@
 
 namespace WebKit {
 
+	/// <summary>Enumerates the types of CSS rules in the legacy WebKit DOM API.</summary>
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Deprecated (PlatformName.MacOSX, 10, 14, message: "No longer supported.")]
 	public enum DomCssRuleType : ushort {
-		/// <summary>To be added.</summary>
+		/// <summary>The rule type is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A style rule.</summary>
 		Style = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>An <c>@charset</c> rule.</summary>
 		Charset = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>An <c>@import</c> rule.</summary>
 		Import = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>An <c>@media</c> rule.</summary>
 		Media = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>An <c>@font-face</c> rule.</summary>
 		FontFace = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>An <c>@page</c> rule.</summary>
 		Page = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>A CSS variables rule, from older versions of WebKit.</summary>
+		/// <remarks>Current WebKit headers use the value 7 for an <c>@keyframes</c> rule instead.</remarks>
 		Variables = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>An <c>@-webkit-keyframes</c> rule.</summary>
+		/// <remarks>Current WebKit headers use the value 8 for a single keyframe rule, and the value 7 for an <c>@keyframes</c> rule.</remarks>
 		WebKitKeyFrames = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>A single keyframe rule inside an <c>@-webkit-keyframes</c> rule.</summary>
+		/// <remarks>Current WebKit headers don't define the value 9, and use the value 8 for a single keyframe rule.</remarks>
 		WebKitKeyFrame = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>An <c>@namespace</c> rule.</summary>
 		NamespaceRule = 10,
 	}
 

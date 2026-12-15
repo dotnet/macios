@@ -51682,7 +51682,6 @@ T:WebKit.DomCssMediaRule
 T:WebKit.DomCssPageRule
 T:WebKit.DomCssRule
 T:WebKit.DomCssRuleList
-T:WebKit.DomCssRuleType
 T:WebKit.DomCssStyleDeclaration
 T:WebKit.DomCssStyleRule
 T:WebKit.DomCssStyleSheet

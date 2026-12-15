@@ -149,7 +149,7 @@ namespace AudioUnit {
 		AUiPodTimeOther = 0x6970746f, // 'ipto
 		/// <summary>Indicates an audio unit that handles round trip AAC data.</summary>
 		RoundTripAAC = 0x72616163, // 'raac'
-		/// <summary>Indicates an audio unit that splits its input to more than two outputs.</summary>
+		/// <summary>Indicates an audio unit that sends its input to any number of output buses. This is more lightweight than <see cref="Splitter" />, even for two output buses. Note that this is a mixer audio unit, not a format converter.</summary>
 		MultiSplitter = 0x6d73706c, // 'mspl'
 #if MONOMAC
 		/// <summary>An audio unit that provides high-quality time stretching and pitch shifting.</summary>

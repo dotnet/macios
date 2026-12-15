@@ -50364,7 +50364,6 @@ T:PassKit.PKAddIdentityDocumentConfiguration
 T:PassKit.PKAddIdentityDocumentConfigurationGetConfigurationCompletionHandler
 T:PassKit.PKAddIdentityDocumentMetadata
 T:PassKit.PKAddPassMetadataPreview
-T:PassKit.PKAddPaymentPassStyle
 T:PassKit.PKAddSecureElementPassConfiguration
 T:PassKit.PKAddSecureElementPassViewController
 T:PassKit.PKAddShareablePassConfiguration

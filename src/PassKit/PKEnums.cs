@@ -349,6 +349,7 @@ namespace PassKit {
 		CouponCodeExpired,
 	}
 
+	/// <summary>Enumerates the styles of pass that can be added with a <see cref="PassKit.PKAddPaymentPassRequestConfiguration" />.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PKAddPaymentPassStyle : ulong {

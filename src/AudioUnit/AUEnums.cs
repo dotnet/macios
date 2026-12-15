@@ -1471,66 +1471,67 @@ namespace AudioUnit {
 	}
 
 
+	/// <summary>Enumerates the subtypes of the audio units that Apple provides.</summary>
 	public enum AudioUnitSubType : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>An audio unit that converts between linear PCM formats (sample rate, bit depth and interleaving).</summary>
 		AUConverter = 0x636F6E76, // 'conv'
-		/// <summary>To be added.</summary>
+		/// <summary>An audio unit that controls the playback rate. A faster rate also results in a higher pitch.</summary>
 		Varispeed = 0x76617269, // 'vari'
-		/// <summary>To be added.</summary>
+		/// <summary>An audio unit that gets its input on a different thread than the thread its render method is called on. This adds a delay of one buffer between input and output.</summary>
 		DeferredRenderer = 0x64656672, // 'defr'
-		/// <summary>To be added.</summary>
+		/// <summary>An audio unit that duplicates its single input bus to two output buses.</summary>
 		Splitter = 0x73706C74, // 'splt'
-		/// <summary>To be added.</summary>
+		/// <summary>An audio unit that sends its input bus to any number of output buses. This is more lightweight than <see cref="Splitter" />, even for two output buses.</summary>
 		MultiSplitter = 0x6D73706C, // 'mspl'
-		/// <summary>To be added.</summary>
+		/// <summary>An audio unit that merges two input buses into a single output bus.</summary>
 		Merger = 0x6D657267, // 'merg'
-		/// <summary>To be added.</summary>
+		/// <summary>An audio unit that provides good quality time stretching and pitch shifting, using less CPU than the time-pitch audio unit.</summary>
 		NewTimePitch = 0x6E757470, // 'nutp'
-		/// <summary>To be added.</summary>
+		/// <summary>An audio unit that provides time-domain time stretching.</summary>
 		AUiPodTimeOther = 0x6970746F, // 'ipto'
-		/// <summary>To be added.</summary>
+		/// <summary>An audio unit that encodes and decodes AAC data, to preview how audio sounds after AAC compression.</summary>
 		RoundTripAac = 0x72616163, // 'raac'
-		/// <summary>To be added.</summary>
+		/// <summary>A generic output audio unit, which provides the start and stop API and converts between linear PCM formats.</summary>
 		GenericOutput = 0x67656E72, // 'genr'
-		/// <summary>To be added.</summary>
+		/// <summary>An input and output audio unit that processes voice: it removes the audio played by the device from the incoming audio. Bus 0 is used for output, and bus 1 for input.</summary>
 		VoiceProcessingIO = 0x7670696F, // 'vpio'
-		/// <summary>To be added.</summary>
+		/// <summary>A monotimbral sampler synthesizer that supports full interactive editing of its state.</summary>
 		Sampler = 0x73616D70, // 'samp'
-		/// <summary>To be added.</summary>
+		/// <summary>A multitimbral, General MIDI compatible sampler synthesizer that can load instruments from DLS or SoundFont sample banks.</summary>
 		MidiSynth = 0x6D73796E, // 'msyn'
-		/// <summary>To be added.</summary>
+		/// <summary>A peak limiter.</summary>
 		PeakLimiter = 0x6C6D7472, // 'lmtr'
-		/// <summary>To be added.</summary>
+		/// <summary>A dynamics compressor and expander.</summary>
 		DynamicsProcessor = 0x64636D70, // 'dcmp'
-		/// <summary>To be added.</summary>
+		/// <summary>A filter that passes frequencies below a cutoff frequency.</summary>
 		LowPassFilter = 0x6C706173, // 'lpas'
-		/// <summary>To be added.</summary>
+		/// <summary>A filter that passes frequencies above a cutoff frequency.</summary>
 		HighPassFilter = 0x68706173, // 'hpas'
-		/// <summary>To be added.</summary>
+		/// <summary>A filter that passes frequencies between a low and a high cutoff frequency.</summary>
 		BandPassFilter = 0x62706173, // 'bpas'
-		/// <summary>To be added.</summary>
+		/// <summary>A filter that can be used to implement a treble control.</summary>
 		HighShelfFilter = 0x68736866, // 'hshf'
-		/// <summary>To be added.</summary>
+		/// <summary>A filter that can be used to implement a bass control.</summary>
 		LowShelfFilter = 0x6C736866, // 'lshf'
-		/// <summary>To be added.</summary>
+		/// <summary>A parametric equalizer.</summary>
 		ParametricEQ = 0x706D6571, // 'pmeq'
-		/// <summary>To be added.</summary>
+		/// <summary>A distortion effect.</summary>
 		Distortion = 0x64697374, // 'dist'
-		/// <summary>To be added.</summary>
+		/// <summary>A delay effect.</summary>
 		Delay = 0x64656C79, // 'dely'
-		/// <summary>To be added.</summary>
+		/// <summary>An audio unit that delays its input by a specified number of samples.</summary>
 		SampleDelay = 0x73646C79, // 'sdly'
-		/// <summary>To be added.</summary>
+		/// <summary>A graphic equalizer with a configurable number of bands, and a configurable filter type per band.</summary>
 		NBandEQ = 0x6E626571, // 'nbeq'
-		/// <summary>To be added.</summary>
+		/// <summary>A mixer with any number of input buses, each with any number of channels, and one output bus with any number of channels.</summary>
 		MultiChannelMixer = 0x6D636D78, // 'mcmx'
-		/// <summary>To be added.</summary>
+		/// <summary>A mixer with any number of input and output buses, each with any number of channels. The mix is controlled as a matrix of input, cross-point, output and global volumes.</summary>
 		MatrixMixer = 0x6D786D78, // 'mxmx'
-		/// <summary>To be added.</summary>
+		/// <summary>A mixer that pans mono inputs in 3D space, and passes stereo inputs directly through to the output. It has a single output bus with 2, 4, 5, 6, 7 or 8 channels, and a built-in reverb.</summary>
 		SpatialMixer = 0x3364656D, // '3dem'
-		/// <summary>To be added.</summary>
+		/// <summary>A generator that plays slices of audio scheduled at specific times.</summary>
 		ScheduledSoundPlayer = 0x7373706C, // 'sspl'
-		/// <summary>To be added.</summary>
+		/// <summary>A generator that plays an audio file.</summary>
 		AudioFilePlayer = 0x6166706C, // 'afpl'
 		/// <summary>A light reverb.</summary>
 		Reverb2 = 0x72766232, // 'rvb2'
@@ -1541,41 +1542,41 @@ namespace AudioUnit {
 		[iOS (26, 0), Mac (26, 0), MacCatalyst (26, 0), NoTV]
 		AUAudioMix = 0x616d6978, // 'amix'
 #if MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>An output audio unit that interfaces with any audio device (also known as AUHAL). Bus 0 is used to send output to the device, and bus 1 to receive input from the device.</summary>
 		HALOutput = 0x6168616C, // 'ahal'
-		/// <summary>To be added.</summary>
+		/// <summary>An output audio unit that tracks the default output device selected by the user.</summary>
 		DefaultOutput = 0x64656620, // 'def '
-		/// <summary>To be added.</summary>
+		/// <summary>An output audio unit that tracks the output device the user selected for system sounds, such as alerts.</summary>
 		SystemOutput = 0x73797320, // 'sys '
-		/// <summary>To be added.</summary>
+		/// <summary>A multitimbral synthesizer that can use DLS or SoundFont sample banks.</summary>
 		DLSSynth = 0x646C7320, // 'dls '
-		/// <summary>To be added.</summary>
+		/// <summary>An audio unit that provides high-quality time stretching and pitch shifting.</summary>
 		TimePitch = 0x746D7074, // 'tmpt'
-		/// <summary>To be added.</summary>
+		/// <summary>A graphic equalizer with 10 or 31 bands.</summary>
 		GraphicEQ = 0x67726571, // 'greq'
-		/// <summary>To be added.</summary>
+		/// <summary>A compressor and expander with 4 bands.</summary>
 		MultiBandCompressor = 0x6D636D70, // 'mcmp'
-		/// <summary>To be added.</summary>
+		/// <summary>A reverb that can simulate different spaces.</summary>
 		MatrixReverb = 0x6D726576, // 'mrev'
-		/// <summary>To be added.</summary>
+		/// <summary>An audio unit that changes the pitch.</summary>
 		Pitch = 0x746D7074, // 'tmpt'
-		/// <summary>To be added.</summary>
+		/// <summary>A filter that combines five filters (low, three mids and high).</summary>
 		AUFilter = 0x66696C74, // 'filt
-		/// <summary>To be added.</summary>
+		/// <summary>An audio unit that sends audio over the network, or to another app, to a <see cref="NetReceive" /> audio unit.</summary>
 		NetSend = 0x6E736E64, // 'nsnd'
-		/// <summary>To be added.</summary>
+		/// <summary>An audio unit that plays a short tone in gaps between speech, like the tones a walkie-talkie makes.</summary>
 		RogerBeep = 0x726F6772, // 'rogr'
-		/// <summary>To be added.</summary>
+		/// <summary>A mixer with mono or stereo inputs and a single stereo output.</summary>
 		StereoMixer = 0x736D7872, // 'smxr'
-		/// <summary>To be added.</summary>
+		/// <summary>A panner that uses a spherical head model to pan to a stereo output.</summary>
 		SphericalHeadPanner = 0x73706872, // 'sphr'
-		/// <summary>To be added.</summary>
+		/// <summary>A panner that pans between the two closest adjacent channels in 3D space to a surround output.</summary>
 		VectorPanner = 0x76626173, // 'vbas'
-		/// <summary>To be added.</summary>
+		/// <summary>A panner that uses a sound field to pan to a surround output.</summary>
 		SoundFieldPanner = 0x616D6269, // 'ambi'
-		/// <summary>To be added.</summary>
+		/// <summary>A panner that uses a generic head-related transfer function (HRTF) model to pan to a stereo output.</summary>
 		HRTFPanner = 0x68727466, // 'hrtf'
-		/// <summary>To be added.</summary>
+		/// <summary>A generator that receives the audio sent by a <see cref="NetSend" /> audio unit.</summary>
 		NetReceive = 0x6E726376, // 'nrcv'
 #endif
 	}

@@ -337,7 +337,7 @@ namespace MetalPerformanceShaders {
 		SizeFull = 2 << 4,
 		/// <summary>Reserved.</summary>
 		SizeReserved = 3 << 4,
-		/// <summary>Indicates that a <see cref="F:MetalPerformanceShaders.MPSNNPaddingMethod.Custom" /> padding policy only changes the image descriptor, so the graph can still fuse the nodes that produce and consume the image.</summary>
+		/// <summary>Indicates that a <see cref="F:MetalPerformanceShaders.MPSNNPaddingMethod.Custom" /> padding policy only changes the image descriptor (and not the image dimensions or the kernel properties), so the graph can still fuse the nodes that produce and consume the image.</summary>
 		CustomWhitelistForNodeFusion = (1 << 13),
 		/// <summary>Calculate the padding and the offset with the padding policy's <c>GetDestinationImageDescriptor</c> method.</summary>
 		Custom = (1 << 14),

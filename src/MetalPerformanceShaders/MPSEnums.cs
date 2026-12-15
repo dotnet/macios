@@ -491,12 +491,13 @@ namespace MetalPerformanceShaders {
 		PreferCpuBuild = 8,
 	}
 
+	/// <summary>Enumerates the build states of an acceleration structure.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSAccelerationStructureStatus : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The acceleration structure hasn't been built yet.</summary>
 		Unbuilt = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The acceleration structure has finished building.</summary>
 		Built = 1,
 	}
 

@@ -49777,7 +49777,6 @@ T:MetalKit.MTKTextureLoaderOrigin
 T:MetalPerformanceShaders.MPSAccelerationStructure
 T:MetalPerformanceShaders.MPSAccelerationStructureCompletionHandler
 T:MetalPerformanceShaders.MPSAccelerationStructureGroup
-T:MetalPerformanceShaders.MPSAccelerationStructureStatus
 T:MetalPerformanceShaders.MPSCnnAdd
 T:MetalPerformanceShaders.MPSCnnAddGradient
 T:MetalPerformanceShaders.MPSCnnArithmetic

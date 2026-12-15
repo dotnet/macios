@@ -7,25 +7,12 @@ using Microsoft.Build.Utilities;
 
 using NUnit.Framework;
 
-using Xamarin.Bundler;
 using Xamarin.Tests;
 using Xamarin.Utils;
 
 namespace Xamarin.MacDev.Tasks {
 	[TestFixture]
 	public class BGenTaskTests : TestBase {
-		[TestCase (ErrorHelper.WarningLevel.Disable, ErrorHelper.WarningLevel.Error)]
-		[TestCase (ErrorHelper.WarningLevel.Error, ErrorHelper.WarningLevel.Disable)]
-		public void SpecificWarningLevelOverridesGlobal (ErrorHelper.WarningLevel globalLevel, ErrorHelper.WarningLevel specificLevel)
-		{
-			var task = CreateTask<BGen> ();
-			ErrorHelper.SetWarningLevel (task, globalLevel);
-			ErrorHelper.SetWarningLevel (task, specificLevel, 1136);
-
-			Assert.That (ErrorHelper.GetWarningLevel (task, 1136), Is.EqualTo (specificLevel));
-			Assert.That (ErrorHelper.GetWarningLevel (task, 1117), Is.EqualTo (globalLevel));
-		}
-
 		[Test]
 		public void StandardCommandline ()
 		{

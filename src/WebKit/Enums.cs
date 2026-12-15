@@ -174,7 +174,7 @@ namespace WebKit {
 		Any = UInt64.MaxValue,
 	}
 
-	/// <summary>Enumerates the types of actions that can cause navigation in a legacy <see cref="WebView" />.</summary>
+	/// <summary>Enumerates the types of actions that can cause navigation in a legacy <c>WebView</c>.</summary>
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Native]
 	public enum WebNavigationType : long {

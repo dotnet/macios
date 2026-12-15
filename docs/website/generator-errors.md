@@ -363,7 +363,7 @@ type parameter declared by the binding.
 Fast enumeration requires an instance of a native collection. Apply the
 attribute to the collection's class or protocol binding instead.
 
-### <a name='BI1132'/>BI1132: Invalid pointer binding for parameter '\*' in '\*.\*': \*
+### <a name='BI1134'/>BI1134: Invalid pointer binding for parameter '\*' in '\*.\*': \*
 
 The parameter's `[PointerAsStruct]` or `[PointerAsArray]` declaration is invalid.
 The message explains the unsupported type, length source, or marshalling context.

@@ -1230,9 +1230,9 @@ namespace bgen {
         /// <summary>
         ///   Looks up a localized string similar to Invalid pointer binding for parameter &apos;{0}&apos; in &apos;{1}.{2}&apos;: {3}.
         /// </summary>
-        internal static string BI1132 {
+        internal static string BI1134 {
             get {
-                return ResourceManager.GetString("BI1132", resourceCulture);
+                return ResourceManager.GetString("BI1134", resourceCulture);
             }
         }
     }

@@ -650,7 +650,7 @@
 	<data name="BI1131" xml:space="preserve">
 		<value>The [NSFastEnumeration] attribute on '{0}' can't be used on a static binding or a category.</value>
 	</data>
-	<data name="BI1132" xml:space="preserve">
+	<data name="BI1134" xml:space="preserve">
 		<value>Invalid pointer binding for parameter '{0}' in '{1}.{2}': {3}</value>
 	</data>
 </root>

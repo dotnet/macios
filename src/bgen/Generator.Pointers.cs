@@ -9,7 +9,7 @@ using System.Reflection;
 public partial class Generator {
 	BindingException InvalidPointerParameter (ParameterInfo parameter, string reason)
 	{
-		return new BindingException (1132, true, parameter.Name, parameter.Member.DeclaringType, parameter.Member.Name, reason);
+		return new BindingException (1134, true, parameter.Name, parameter.Member.DeclaringType, parameter.Member.Name, reason);
 	}
 
 	bool IsBlittablePointerElement (Type type)

@@ -37,25 +37,25 @@ using AudioToolbox;
 namespace AudioUnit {
 	/// <summary>An enumeration whose values represent different types of audio components.</summary>
 	public enum AudioComponentType : uint { // OSType in AudioComponentDescription
-		/// <summary>An output component. When set, set <see cref="AudioComponentDescription.ComponentSubType" /> to one of the values from <see cref="AudioTypeOutput" />.</summary>
+		/// <summary>An output audio unit. The subtype is one of the <see cref="AudioTypeOutput" /> values.</summary>
 		Output = 0x61756f75, //'auou',
-		/// <summary>A music device component, when set, you want to set a component subtype in the <see cref="AudioComponentDescription.ComponentSubType" /> to one of the values from <see cref="AudioTypeMusicDevice" /></summary>
+		/// <summary>A music device (instrument) audio unit, which turns MIDI input into audio output. The subtype is one of the <see cref="AudioTypeMusicDevice" /> values.</summary>
 		MusicDevice = 0x61756d75, // 'aumu'
-		/// <summary>An effect component that can also work on MIDI control messages.</summary>
+		/// <summary>An effect audio unit that also processes MIDI control messages.</summary>
 		MusicEffect = 0x61756d66, // 'aumf'
-		/// <summary>An format converter component, when set, you want to set a component subtype in the <see cref="AudioComponentDescription.ComponentSubType" /> to one of the values from <see cref="AudioTypeConverter" /></summary>
+		/// <summary>A format converter audio unit. The subtype is one of the <see cref="AudioTypeConverter" /> values.</summary>
 		FormatConverter = 0x61756663, // 'aufc'
-		/// <summary>An effect component, when set, you want to set a component subtype in the <see cref="AudioComponentDescription.ComponentSubType" /> to one of the values from <see cref="AudioTypeEffect" /></summary>
+		/// <summary>An effect audio unit, such as a delay or a reverb. The subtype is one of the <see cref="AudioTypeEffect" /> values.</summary>
 		Effect = 0x61756678, // 'aufx'
-		/// <summary>A mixer component, when set, you want to set a component subtype in the <see cref="AudioComponentDescription.ComponentSubType" /> to one of the values from <see cref="AudioTypeMixer" /></summary>
+		/// <summary>A mixer audio unit, which mixes multiple inputs into one or more outputs. The subtype is one of the <see cref="AudioTypeMixer" /> values.</summary>
 		Mixer = 0x61756d78, // 'aumx'
-		/// <summary>A panner component that will pan a single audio input to a single output. When set, you want to set a component subtype in the <see cref="AudioComponentDescription.ComponentSubType" /> to one of the values from <see cref="AudioTypePanner" /></summary>
+		/// <summary>A panner audio unit, which pans a single input to a single output. The subtype is one of the <see cref="AudioTypePanner" /> values.</summary>
 		Panner = 0x6175706e, // 'aupn'
-		/// <summary>An offline effect component, used to process data from files or to perform offline audio processing (not real time)</summary>
+		/// <summary>An offline effect audio unit, which processes data from a file, or provides processing that can't run in real time, such as normalization.</summary>
 		OfflineEffect = 0x61756f6c, // 'auol'
-		/// <summary>A generator component, when set, you want to set a component subtype in the <see cref="AudioComponentDescription.ComponentSubType" /> to one of the values from <see cref="AudioTypeGenerator" /></summary>
+		/// <summary>A generator audio unit, which produces audio output without audio input. The subtype is one of the <see cref="AudioTypeGenerator" /> values.</summary>
 		Generator = 0x6175676e, // 'augn'
-		/// <summary>A MIDI processor component, they can receive MIDI input and generate MIDI output, but they do not actually produce audio.</summary>
+		/// <summary>A MIDI processor audio unit, which processes MIDI input and produces MIDI output, but doesn't produce audio.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]
@@ -69,22 +69,22 @@ namespace AudioUnit {
 		SpeechSynthesize = 0x61757370, // ausp
 
 #if !MONOMAC
-		/// <summary>A remote effect component</summary>
+		/// <summary>An inter-app audio effect, published by an app with <c>AudioOutputUnitPublish</c>.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]
 		RemoteEffect = 0x61757278, // 'aurx',
-		/// <summary>A remote generator.</summary>
+		/// <summary>An inter-app audio generator, published by an app with <c>AudioOutputUnitPublish</c>.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]
 		RemoteGenerator = 0x61757267, // 'aurg',
-		/// <summary>A remote instrument</summary>
+		/// <summary>An inter-app audio instrument, published by an app with <c>AudioOutputUnitPublish</c>.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]
 		RemoteInstrument = 0x61757269, // 'auri',
-		/// <summary>A remote music effect</summary>
+		/// <summary>An inter-app audio music effect, published by an app with <c>AudioOutputUnitPublish</c>.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]

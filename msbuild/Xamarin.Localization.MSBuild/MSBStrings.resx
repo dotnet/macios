@@ -1332,13 +1332,19 @@
     </data>
 
     <data name="W7121" xml:space="preserve">
-        <value>Unable to parse the value '{0}' for the property 'MaxDegreeOfParallelism'. Falling back to the default value (number of processors / 2).</value>
+        <value>Unable to parse the value '{0}' for the property '{1}'. Falling back to the default value (number of processors / 2).</value>
         <comment>
             {0}: a developer-supplied property value.
-            MaxDegreeOfParallelism: name of the property (do not translate)
+            {1}: name of the property (do not translate)
         </comment>
     </data>
-
+    <data name="W7122" xml:space="preserve">
+        <value>The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2).</value>
+        <comment>
+            {0}: a developer-supplied property value.
+            {1}: name of the property (do not translate)
+        </comment>
+    </data>
     <data name="E7122" xml:space="preserve">
         <value>A path exceeding max path was detected. Enabling long paths in Windows may help. For more information see https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation.</value>
     </data>

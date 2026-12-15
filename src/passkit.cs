@@ -2767,15 +2767,16 @@ namespace PassKit {
 	interface IPKDisbursementAuthorizationControllerDelegate { }
 
 #if !XAMCORE_5_0
+	/// <summary>Enumerates when a disbursement is scheduled to happen.</summary>
 	[NoMac] // only used in non-macOS API
 	[MacCatalyst (13, 1)]
 	[Obsoleted (PlatformName.iOS, 17, 0, message: "No longer used.")]
 	[Obsoleted (PlatformName.MacCatalyst, 17, 0, message: "No longer used.")]
 	[Native]
 	public enum PKDisbursementRequestSchedule : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The disbursement happens once.</summary>
 		OneTime,
-		/// <summary>To be added.</summary>
+		/// <summary>The disbursement happens at a future date.</summary>
 		Future,
 	}
 #endif

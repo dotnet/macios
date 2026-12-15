@@ -50363,7 +50363,6 @@ T:PassKit.PKDateComponentsRange
 T:PassKit.PKDeferredPaymentRequest
 T:PassKit.PKDeferredPaymentSummaryItem
 T:PassKit.PKDirbursementError
-T:PassKit.PKDisbursementRequestSchedule
 T:PassKit.PKDisbursementSummaryItem
 T:PassKit.PKIdentityAnyOfDescriptor
 T:PassKit.PKIdentityAuthorizationController

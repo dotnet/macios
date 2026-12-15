@@ -49142,7 +49142,6 @@ T:HealthKit.HKWorkoutRouteBuilderDataHandler
 T:HealthKit.HKWorkoutRouteQuery
 T:HealthKit.HKWorkoutRouteQueryDataHandler
 T:HealthKit.HKWorkoutSession
-T:HealthKit.HKWorkoutSwimmingLocationType
 T:HomeKit.HMAccessControl
 T:HomeKit.HMAccessory
 T:HomeKit.HMAccessoryCategory

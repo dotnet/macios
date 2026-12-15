@@ -691,14 +691,15 @@ namespace HealthKit {
 		Tornado,
 	}
 
+	/// <summary>Enumerates the types of locations where a swimming workout can take place.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKWorkoutSwimmingLocationType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The location type is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The workout took place in a pool.</summary>
 		Pool,
-		/// <summary>To be added.</summary>
+		/// <summary>The workout took place in open water.</summary>
 		OpenWater,
 	}
 

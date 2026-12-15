@@ -50016,7 +50016,6 @@ T:MetalPerformanceShaders.MPSNNSubtractionGradientNode
 T:MetalPerformanceShaders.MPSNNUnaryReductionNode
 T:MetalPerformanceShaders.MPSPredicate
 T:MetalPerformanceShaders.MPSRayIntersector
-T:MetalPerformanceShaders.MPSRnnMatrixId
 T:MetalPerformanceShaders.MPSRnnMatrixTrainingLayer
 T:MetalPerformanceShaders.MPSRnnMatrixTrainingState
 T:MetalPerformanceShaders.MPSSvfgDenoiser

@@ -637,66 +637,67 @@ namespace MetalPerformanceShaders {
 		Gpu = 0x2,
 	}
 
+	/// <summary>Enumerates the weight matrices of a trainable recurrent neural network layer, used to copy them into or out of the layer.</summary>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum MPSRnnMatrixId : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The input weights of a single-gate RNN layer.</summary>
 		SingleGateInputWeights = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The recurrent weights of a single-gate RNN layer.</summary>
 		SingleGateRecurrentWeights,
-		/// <summary>To be added.</summary>
+		/// <summary>The bias terms of a single-gate RNN layer.</summary>
 		SingleGateBiasTerms,
-		/// <summary>To be added.</summary>
+		/// <summary>The input weights of the input gate of an LSTM layer.</summary>
 		LstmInputGateInputWeights,
-		/// <summary>To be added.</summary>
+		/// <summary>The recurrent weights of the input gate of an LSTM layer.</summary>
 		LstmInputGateRecurrentWeights,
-		/// <summary>To be added.</summary>
+		/// <summary>The memory (peephole) weights of the input gate of an LSTM layer.</summary>
 		LstmInputGateMemoryWeights,
-		/// <summary>To be added.</summary>
+		/// <summary>The bias terms of the input gate of an LSTM layer.</summary>
 		LstmInputGateBiasTerms,
-		/// <summary>To be added.</summary>
+		/// <summary>The input weights of the forget gate of an LSTM layer.</summary>
 		LstmForgetGateInputWeights,
-		/// <summary>To be added.</summary>
+		/// <summary>The recurrent weights of the forget gate of an LSTM layer.</summary>
 		LstmForgetGateRecurrentWeights,
-		/// <summary>To be added.</summary>
+		/// <summary>The memory (peephole) weights of the forget gate of an LSTM layer.</summary>
 		LstmForgetGateMemoryWeights,
-		/// <summary>To be added.</summary>
+		/// <summary>The bias terms of the forget gate of an LSTM layer.</summary>
 		LstmForgetGateBiasTerms,
-		/// <summary>To be added.</summary>
+		/// <summary>The input weights of the memory (cell) gate of an LSTM layer.</summary>
 		LstmMemoryGateInputWeights,
-		/// <summary>To be added.</summary>
+		/// <summary>The recurrent weights of the memory (cell) gate of an LSTM layer.</summary>
 		LstmMemoryGateRecurrentWeights,
-		/// <summary>To be added.</summary>
+		/// <summary>The memory (peephole) weights of the memory (cell) gate of an LSTM layer.</summary>
 		LstmMemoryGateMemoryWeights,
-		/// <summary>To be added.</summary>
+		/// <summary>The bias terms of the memory (cell) gate of an LSTM layer.</summary>
 		LstmMemoryGateBiasTerms,
-		/// <summary>To be added.</summary>
+		/// <summary>The input weights of the output gate of an LSTM layer.</summary>
 		LstmOutputGateInputWeights,
-		/// <summary>To be added.</summary>
+		/// <summary>The recurrent weights of the output gate of an LSTM layer.</summary>
 		LstmOutputGateRecurrentWeights,
-		/// <summary>To be added.</summary>
+		/// <summary>The memory (peephole) weights of the output gate of an LSTM layer.</summary>
 		LstmOutputGateMemoryWeights,
-		/// <summary>To be added.</summary>
+		/// <summary>The bias terms of the output gate of an LSTM layer.</summary>
 		LstmOutputGateBiasTerms,
-		/// <summary>To be added.</summary>
+		/// <summary>The input weights of the input gate of a GRU layer.</summary>
 		GruInputGateInputWeights,
-		/// <summary>To be added.</summary>
+		/// <summary>The recurrent weights of the input gate of a GRU layer.</summary>
 		GruInputGateRecurrentWeights,
-		/// <summary>To be added.</summary>
+		/// <summary>The bias terms of the input gate of a GRU layer.</summary>
 		GruInputGateBiasTerms,
-		/// <summary>To be added.</summary>
+		/// <summary>The input weights of the recurrent gate of a GRU layer.</summary>
 		GruRecurrentGateInputWeights,
-		/// <summary>To be added.</summary>
+		/// <summary>The recurrent weights of the recurrent gate of a GRU layer.</summary>
 		GruRecurrentGateRecurrentWeights,
-		/// <summary>To be added.</summary>
+		/// <summary>The bias terms of the recurrent gate of a GRU layer.</summary>
 		GruRecurrentGateBiasTerms,
-		/// <summary>To be added.</summary>
+		/// <summary>The input weights of the output gate of a GRU layer.</summary>
 		GruOutputGateInputWeights,
-		/// <summary>To be added.</summary>
+		/// <summary>The recurrent weights of the output gate of a GRU layer.</summary>
 		GruOutputGateRecurrentWeights,
-		/// <summary>To be added.</summary>
+		/// <summary>The weights from the input gate to the output gate of a GRU layer, which can be used to implement a minimal gated unit.</summary>
 		GruOutputGateInputGateWeights,
-		/// <summary>To be added.</summary>
+		/// <summary>The bias terms of the output gate of a GRU layer.</summary>
 		GruOutputGateBiasTerms,
 		//Count, // must always be last, and because of this it will cause breaking changes.
 	}

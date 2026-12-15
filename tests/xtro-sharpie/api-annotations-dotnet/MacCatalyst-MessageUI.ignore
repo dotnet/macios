@@ -1,1 +1,1 @@
-!missing-selector! MFMessageComposeViewController::setMFMessageComposeViewControllerVerificationCodeSendCompletion: not bound
+!missing-selector! MFMessageComposeViewController::setUPIVerificationCodeSendCompletion: not bound

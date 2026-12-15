@@ -105,13 +105,16 @@ namespace AudioToolbox {
 		None = 2,
 	}
 
+	/// <summary>Enumerates the options for creating an audio converter.</summary>
 	[Flags]
 	[SupportedOSPlatform ("ios18.0")]
 	[SupportedOSPlatform ("maccatalyst18.0")]
 	[SupportedOSPlatform ("macos15.0")]
 	[SupportedOSPlatform ("tvos18.0")]
 	public enum AudioConverterOptions : uint {
+		/// <summary>No options.</summary>
 		None = 0,
+		/// <summary>The converter doesn't buffer input data.</summary>
 		Unbuffered = 1 << 16,
 	}
 
@@ -709,6 +712,7 @@ namespace AudioToolbox {
 
 		public delegate void PrepareCompletionCallback (AudioConverterError status);
 
+		[UserDelegateType (typeof (PrepareCompletionCallback))]
 		[UnmanagedCallersOnly]
 		static void PrepareCompletionHandler (IntPtr block, int status)
 		{

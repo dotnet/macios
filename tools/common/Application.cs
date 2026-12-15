@@ -20,10 +20,6 @@ using ObjCRuntime;
 
 using Registrar;
 
-#if !LEGACY_TOOLS && !ASSEMBLY_PREPARER
-using ClassRedirector;
-#endif
-
 #if LEGACY_TOOLS
 using PlatformResolver = MonoTouch.Tuner.MonoTouchResolver;
 #else
@@ -67,14 +63,11 @@ namespace Xamarin.Bundler {
 	}
 
 	public partial class Application : IToolLog {
+		public Dictionary<int, ErrorHelper.WarningLevel>? WarningLevels { get; set; }
 		public Cache? Cache;
 		public string AppDirectory = ".";
 		public bool DeadStrip = true;
 		public bool EnableDebug;
-		// The list of assemblies that we do generate debugging info for.
-		public bool DebugAll;
-		public bool UseInterpreter; // Only applicable to mobile platforms.
-		public List<string> DebugAssemblies = new List<string> ();
 		public Optimizations Optimizations = new Optimizations ();
 #if LEGACY_TOOLS
 		public readonly RegistrarMode Registrar = RegistrarMode.Static;
@@ -87,11 +80,6 @@ namespace Xamarin.Bundler {
 		public bool? PublishReadyToRun;
 		public string PublishReadyToRunContainerFormat = "";
 
-		// The AOT arguments are currently not used for macOS, but they could eventually be used there as well (there's no mmp option to set these yet).
-		public List<string> AotArguments = new List<string> ();
-		public List<string>? AotOtherArguments = null;
-		public bool? AotFloat32 = null;
-		public bool PrepareAssemblies; // True if '$(PrepareAssemblies)' == 'true'
 		public bool? TrimExportAttributes;
 		public HashSet<ExportAttributeRemovalBlocker> TrimExportAttributesBlockers = new HashSet<ExportAttributeRemovalBlocker> ();
 
@@ -121,6 +109,13 @@ namespace Xamarin.Bundler {
 		// See docs/code/class-handles.md.
 		public HashSet<string>? ClassesReferencedByInlinedClassGetHandle;
 
+		// The P/Invoke fixup symbols and unresolved symbols that survived NativeAOT compilation.
+		// These are used to determine which frameworks are required after ILC has trimmed the app.
+		public HashSet<string>? NativeAOTSurvivingPInvokeSymbols;
+		public HashSet<string>? NativeAOTSurvivingPInvokeModules;
+		// The frameworks of category bindings whose inlined Class.GetHandle lookup survived NativeAOT compilation.
+		public HashSet<string>? NativeAOTCategoryFrameworks;
+
 		// Returns true if managed code that survived ILC looks up the class handle for the given
 		// Objective-C class name using the inlined Class.GetHandle optimization.
 		public bool IsClassReferencedByInlinedClassGetHandle (string exportedName)
@@ -133,14 +128,14 @@ namespace Xamarin.Bundler {
 #if ASSEMBLY_PREPARER
 		public bool InCustomTrimmerStep = false;
 		public bool IsPostProcessingAssemblies;
-		// When post-processing assemblies with the trimmable static registrar, selected registrar attributes
-		// have been removed during trimming, so the registrar reads them from the original assemblies.
+		// During post-processing, static registrars read metadata removed during trimming
+		// from the original assemblies.
 		// This resolver provides access to the original assemblies (a separate metadata universe from the
 		// post-trim assemblies), and is null when not applicable.
 		public Mono.Cecil.IAssemblyResolver? PreTrimAssemblyResolver;
 #else
 		public bool InCustomTrimmerStep = true;
-		public bool IsPostProcessingAssemblies => PrepareAssemblies && InCustomTrimmerStep;
+		public bool IsPostProcessingAssemblies => InCustomTrimmerStep;
 #endif
 
 #if !LEGACY_TOOLS
@@ -158,7 +153,6 @@ namespace Xamarin.Bundler {
 
 		public List<string> DylibsToConvertToFrameworks = new List<string> ();
 		public List<string> MonoLibraries = new List<string> ();
-		public List<string> InterpretedAssemblies = new List<string> ();
 
 		public string TypeMapAssemblyName = "";
 		public string TypeMapOutputDirectory = "";
@@ -183,7 +177,6 @@ namespace Xamarin.Bundler {
 				are_any_assemblies_trimmed = value;
 			}
 		}
-		public bool EnableSGenConc;
 
 		public bool IsAnyStaticRegistrar {
 			get => Registrar == RegistrarMode.Static || Registrar == RegistrarMode.ManagedStatic || Registrar == RegistrarMode.TrimmableStatic;
@@ -375,27 +368,9 @@ namespace Xamarin.Bundler {
 			CustomLinkFlags.AddRange (lf);
 		}
 
-		public void ParseInterpreter (string value)
-		{
-			UseInterpreter = true;
-			if (!string.IsNullOrEmpty (value))
-				InterpretedAssemblies.AddRange (value.Split (new char [] { ',' }, StringSplitOptions.RemoveEmptyEntries));
-		}
-
-		public void UnsetInterpreter ()
-		{
-			UseInterpreter = false;
-			InterpretedAssemblies.Clear ();
-		}
 #endif // !LEGACY_TOOLS
 
 #if !LEGACY_TOOLS
-		public bool IsTodayExtension {
-			get {
-				return ExtensionIdentifier == "com.apple.widget-extension";
-			}
-		}
-
 		public bool IsTVExtension {
 			get {
 				return ExtensionIdentifier == "com.apple.tv-services";
@@ -819,35 +794,6 @@ namespace Xamarin.Bundler {
 		}
 #endif // !LEGACY_TOOLS
 
-#if !LEGACY_TOOLS
-		public string MonoGCParams {
-			get {
-				switch (Platform) {
-				case ApplePlatform.iOS:
-				case ApplePlatform.TVOS:
-					// Configure sgen to use a small nursery
-					string ret = "nursery-size=512k";
-					if (IsTodayExtension) {
-						// A bit test shows different behavior
-						// Sometimes apps are killed with ~100mb allocated,
-						// but I've seen apps allocate up to 240+mb as well
-						ret += ",soft-heap-limit=8m";
-					}
-					if (EnableSGenConc)
-						ret += ",major=marksweep-conc";
-					else
-						ret += ",major=marksweep";
-					return ret;
-				case ApplePlatform.MacCatalyst:
-				case ApplePlatform.MacOSX:
-					return EnableSGenConc ? "major=marksweep-conc" : "major=marksweep";
-				default:
-					throw ErrorHelper.CreateError (71, Errors.MX0071, Platform, ProductName);
-				}
-			}
-		}
-#endif // !LEGACY_TOOLS
-
 		public bool IsFrameworkUnavailable (string @namespace)
 		{
 			if (!Driver.GetFrameworks (this).TryGetValue (@namespace, out var fw))
@@ -943,198 +889,12 @@ namespace Xamarin.Bundler {
 			}
 		}
 
-		// For mobile device builds: returns whether an assembly is interpreted.
-		// For macOS: N/A
-		public bool IsInterpreted (string assembly)
-		{
-			if (Platform == ApplePlatform.MacOSX)
-				throw ErrorHelper.CreateError (99, Errors.MX0099, "IsInterpreted isn't a valid operation for macOS apps.");
-
-#if LEGACY_TOOLS
-			if (IsSimulatorBuild)
-				return false;
-#endif
-
-			// IsAOTCompiled and IsInterpreted are not opposites: mscorlib.dll can be both.
-			if (!UseInterpreter)
-				return false;
-
-			// Go through the list of assemblies to interpret in reverse order,
-			// so that the last option passed to mtouch takes precedence.
-			for (int i = InterpretedAssemblies.Count - 1; i >= 0; i--) {
-				var opt = InterpretedAssemblies [i];
-				if (opt == "all")
-					return true;
-				else if (opt == "-all")
-					return false;
-				else if (opt == assembly)
-					return true;
-				else if (opt [0] == '-' && opt.Substring (1) == assembly)
-					return false;
-			}
-
-			// There's an implicit 'all' at the start of the list.
-			return true;
-		}
-
-		// Returns whether an assembly is Mono AOT-compiled.
-		public bool IsAOTCompiled (string assembly)
-		{
-			// We're never AOT compiled if we're using CoreCLR
-			if (XamarinRuntime == XamarinRuntime.CoreCLR)
-				return false;
-
-			if (!UseInterpreter) {
-				if (Platform == ApplePlatform.MacCatalyst)
-					return IsArchEnabled (Abi.ARM64);
-
-				if (IsSimulatorBuild && IsArchEnabled (Abi.ARM64))
-					return true;
-
-				return IsDeviceBuild;
-			}
-
-			// IsAOTCompiled and IsInterpreted are not opposites: mscorlib.dll can be both:
-			// - mscorlib will always be processed by the AOT compiler to generate required wrapper functions for the interpreter to work
-			// - mscorlib might also be fully AOT-compiled (both when the interpreter is enabled and when it's not)
-			if (assembly == Driver.CorlibName)
-				return true;
-
-			return !IsInterpreted (assembly);
-		}
-
-#if !LEGACY_TOOLS
-		public IList<string> GetAotArguments (string filename, Abi abi, string outputDir, string outputFile, string llvmOutputFile, string dataFile)
-		{
-			GetAotArguments (filename, abi, outputDir, outputFile, llvmOutputFile, dataFile, null, out var processArguments, out var aotArguments);
-			processArguments.Add (string.Join (",", aotArguments));
-			processArguments.Add (filename);
-			return processArguments;
-		}
-
-		public void GetAotArguments (string filename, Abi abi, string outputDir, string outputFile, string llvmOutputFile, string dataFile, bool? isDedupAssembly, out List<string> processArguments, out List<string> aotArguments, string? llvm_path = null)
-		{
-			string fname = Path.GetFileName (filename);
-			processArguments = new List<string> ();
-			var app = this;
-			bool enable_llvm = (abi & Abi.LLVM) != 0;
-			bool enable_thumb = (abi & Abi.Thumb) != 0;
-			bool enable_debug = app.EnableDebug;
-			bool enable_debug_symbols = app.PackageManagedDebugSymbols;
-			bool interp = app.IsInterpreted (Assembly.GetIdentity (filename)) && !(isDedupAssembly.HasValue && isDedupAssembly.Value);
-			bool interp_full = !interp && app.UseInterpreter;
-			string arch = abi.AsArchString ();
-
-			processArguments.Add ("--debug");
-
-			if (enable_llvm)
-				processArguments.Add ("--llvm");
-
-			if (!interp)
-				processArguments.Add ("-O=gsharedvt");
-			if (app.AotOtherArguments is not null)
-				processArguments.AddRange (app.AotOtherArguments);
-			if (app.AotFloat32.HasValue)
-				processArguments.Add (app.AotFloat32.Value ? "-O=float32" : "-O=-float32");
-			aotArguments = new List<string> ();
-			if (Platform == ApplePlatform.MacCatalyst) {
-				aotArguments.Add ($"--aot=mtriple={arch}-apple-ios{DeploymentTarget}-macabi");
-			} else {
-				aotArguments.Add ($"--aot=mtriple={(enable_thumb ? arch.Replace ("arm", "thumb") : arch)}-ios");
-			}
-			aotArguments.Add ($"data-outfile={dataFile}");
-			aotArguments.Add ("static");
-			aotArguments.Add ("asmonly");
-			// This method is used in legacy build as well, where dedup is not supported. 
-			// Variable isDedupAssembly could have the following values:
-			// - NULL means that dedup is not enabled
-			// - FALSE means that dedup-skip flag should be passed for all assemblies except a container assemblt
-			// - TRUE means that dedup-include flag should be passed for the container assembly
-			if (isDedupAssembly.HasValue) {
-				if (isDedupAssembly.Value) {
-					aotArguments.Add ($"dedup-include={fname}");
-				} else {
-					aotArguments.Add ($"dedup-skip");
-				}
-			}
-			if (app.LibMonoLinkMode == AssemblyBuildTarget.StaticObject)
-				aotArguments.Add ("direct-icalls");
-			aotArguments.AddRange (app.AotArguments);
-			if (interp) {
-				if (fname != Driver.CorlibName + ".dll")
-					throw ErrorHelper.CreateError (99, Errors.MX0099, fname);
-				aotArguments.Add ("interp");
-			} else if (interp_full) {
-				aotArguments.Add ("interp");
-				aotArguments.Add ("full");
-			} else
-				aotArguments.Add ("full");
-
-			if (IsDeviceBuild) {
-				aotArguments.Add ("readonly-value=ObjCRuntime.Runtime.Arch=i4/0");
-			} else if (IsSimulatorBuild) {
-				aotArguments.Add ("readonly-value=ObjCRuntime.Runtime.Arch=i4/1");
-			}
-
-			var aname = Path.GetFileNameWithoutExtension (fname);
-			var sdk_or_product = Profile.IsSdkAssembly (aname) || Profile.IsProductAssembly (aname);
-
-			if (enable_llvm)
-				aotArguments.Add ("nodebug");
-			else if (!(enable_debug || enable_debug_symbols))
-				aotArguments.Add ("nodebug");
-			else if (app.DebugAll || app.DebugAssemblies.Contains (fname) || !sdk_or_product)
-				aotArguments.Add ("soft-debug");
-
-			aotArguments.Add ("dwarfdebug");
-
-			/* Needed for #4587 */
-			if (enable_debug && !enable_llvm)
-				aotArguments.Add ("no-direct-calls");
-
-			if (!app.UseDlsym (filename))
-				aotArguments.Add ("direct-pinvoke");
-
-			if (enable_llvm) {
-				if (!string.IsNullOrEmpty (llvm_path)) {
-					aotArguments.Add ($"llvm-path={llvm_path}");
-				} else {
-					aotArguments.Add ($"llvm-path={app.FrameworkCurrentDirectory}/LLVM/bin/");
-				}
-			}
-
-			aotArguments.Add ($"outfile={outputFile}");
-			if (enable_llvm)
-				aotArguments.Add ($"llvm-outfile={llvmOutputFile}");
-
-			// If the interpreter is enabled, and we're building for x86_64, we're AOT-compiling but we
-			// don't have access to infinite trampolines. So we're bumping the trampoline count (unless
-			// the developer has already set a value) to something higher than the default.
-			//
-			// Ref:
-			// * https://github.com/dotnet/macios/issues/14887
-			// * https://github.com/dotnet/runtime/issues/68808
-			if (interp && (abi & Abi.x86_64) == Abi.x86_64) {
-				// The default values are here: https://github.com/dotnet/runtime/blob/main/src/mono/mono/mini/aot-compiler.c#L13945-L13953
-				// Let's try 4x the default values.
-				var trampolines = new []
-				{
-					(Name: "ntrampolines", Default: 4096),
-					(Name: "nrgctx-trampolines", Default: 4096),
-					(Name: "nimt-trampolines", Default: 512),
-					(Name: "nrgctx-fetch-trampolines", Default: 128),
-					(Name: "ngsharedvt-trampolines", Default: 512),
-					(Name: "nftnptr-arg-trampolines", Default: 128),
-					(Name: "nunbox-arbitrary-trampolines", Default: 256),
-				};
-				foreach (var tramp in trampolines) {
-					var nameWithEq = tramp.Name + "=";
-					if (!aotArguments.Any (v => v.StartsWith (nameWithEq, StringComparison.Ordinal)))
-						aotArguments.Add (nameWithEq + (tramp.Default * 4).ToString (CultureInfo.InvariantCulture));
-				}
-			}
-		}
-#endif // !LEGACY_TOOLS
+		// Keep the existing registrar call strategy for NativeAOT on each architecture.
+		// Other configurations resolve the symbol at runtime (dlsym, then managed lookup).
+		public bool UseDirectUnmanagedCallersOnlyCalls =>
+			XamarinRuntime == XamarinRuntime.NativeAOT &&
+			(Platform == ApplePlatform.MacCatalyst ? IsArchEnabled (Abi.ARM64) :
+				(IsSimulatorBuild && IsArchEnabled (Abi.ARM64)) || IsDeviceBuild);
 
 		public string AssemblyName {
 			get {
@@ -1216,14 +976,6 @@ namespace Xamarin.Bundler {
 			case DlsymOptions.None:
 				return false;
 			}
-
-			// Even if this assembly is aot'ed, if we are using the interpreter we can't yet
-			// guarantee that code in this assembly won't be executed in interpreted mode,
-			// which can happen for virtual calls between assemblies, during exception handling
-			// etc. We make sure we don't strip away symbols needed for pinvoke calls.
-			// https://github.com/mono/mono/issues/14206
-			if (UseInterpreter)
-				return true;
 
 			// There are native frameworks which aren't available in the simulator, and we have
 			// bound P/Invokes to those native frameworks. This means that AOT-compiling for

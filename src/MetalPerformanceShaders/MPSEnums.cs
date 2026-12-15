@@ -56,15 +56,15 @@ namespace MetalPerformanceShaders {
 		Premultiplied = 2,
 	}
 
-	/// <summary>Enumerates values that specify floating point data types.</summary>
+	/// <summary>Enumerates the data types used by Metal Performance Shaders, such as floating point, integer, normalized and Boolean types.</summary>
 	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	public enum MPSDataType : uint { // uint32_t
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates an invalid data type.</summary>
 		Invalid = 0,
 
 		/// <summary>Indicates floating point format data of any width.</summary>
 		FloatBit = 0x10000000,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates 16-bit floating point (half-precision) format data.</summary>
 		Float16 = FloatBit | 16,
 		/// <summary>Indicates 32-bit floating point format data.</summary>
 		Float32 = FloatBit | 32,
@@ -81,60 +81,74 @@ namespace MetalPerformanceShaders {
 		[TV (27, 0), Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 		Float8E8M0 = FloatBit | 0x800000 | 8,
 
+		/// <summary>Indicates complex number data. This bit is combined with the floating point bit.</summary>
 		[iOS (16, 2), MacCatalyst (16, 2), TV (16, 2)]
 		ComplexBit = 0x01000000,
+		/// <summary>Indicates complex numbers made of two 32-bit floating point values.</summary>
 		[iOS (16, 2), MacCatalyst (16, 2), TV (16, 2)]
 		ComplexFloat32 = FloatBit | ComplexBit | 64,
+		/// <summary>Indicates complex numbers made of two 16-bit floating point values.</summary>
 		[iOS (16, 2), MacCatalyst (16, 2), TV (16, 2)]
 		ComplexFloat16 = FloatBit | ComplexBit | 32,
+		/// <summary>Indicates complex numbers made of two 16-bit brain floating point (bfloat16) values.</summary>
 		[iOS (26, 4), MacCatalyst (26, 4), TV (26, 4)]
 		ComplexBFloat16 = AlternateEncodingBit | FloatBit | ComplexBit | 32,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates signed integer data.</summary>
 		SignedBit = 0x20000000,
+		/// <summary>Indicates signed 2-bit integer data.</summary>
 		[TV (18, 4), Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4)]
 		Int2 = SignedBit | 2,
+		/// <summary>Indicates signed 4-bit integer data.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		Int4 = SignedBit | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates signed 8-bit integer data.</summary>
 		Int8 = SignedBit | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates signed 16-bit integer data.</summary>
 		Int16 = SignedBit | 16,
+		/// <summary>Indicates signed 32-bit integer data.</summary>
 		Int32 = SignedBit | 32,
+		/// <summary>Indicates signed 64-bit integer data.</summary>
 		[iOS (14, 1)]
 		[TV (14, 2)]
 		[MacCatalyst (14, 1)]
 		Int64 = SignedBit | 64,
 
+		/// <summary>Indicates unsigned 2-bit integer data (not normalized).</summary>
 		[TV (18, 4), Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4)]
 		UInt2 = 2,
+		/// <summary>Indicates unsigned 4-bit integer data (not normalized).</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		UInt4 = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates unsigned 8-bit integer data (not normalized).</summary>
 		UInt8 = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates unsigned 16-bit integer data (not normalized).</summary>
 		UInt16 = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates unsigned 32-bit integer data (not normalized).</summary>
 		UInt32 = 32,
+		/// <summary>Indicates unsigned 64-bit integer data (not normalized).</summary>
 		[iOS (14, 1)]
 		[TV (14, 2)]
 		[MacCatalyst (14, 1)]
 		UInt64 = 64,
 
+		/// <summary>Indicates an alternate encoding of another data type, such as <see cref="F:MetalPerformanceShaders.MPSDataType.Bool" /> or <see cref="F:MetalPerformanceShaders.MPSDataType.BFloat16" />.</summary>
 		[iOS (15, 0), MacCatalyst (15, 0), TV (15, 0)]
 		AlternateEncodingBit = 0x80000000,
+		/// <summary>Indicates Boolean data, stored in 8 bits.</summary>
 		[iOS (15, 0), MacCatalyst (15, 0), TV (15, 0)]
 		Bool = AlternateEncodingBit | 8,
+		/// <summary>Indicates 16-bit brain floating point (bfloat16) data, with 1 sign bit, 8 exponent bits and 7 mantissa bits.</summary>
 		[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 		BFloat16 = AlternateEncodingBit | Float16,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates normalized data: the stored value is divided by the maximum value of its type, so unsigned values are in the range [0, 1.0] and signed values are in the range [-1.0, 1.0].</summary>
 		[MacCatalyst (13, 1)]
 		NormalizedBit = 0x40000000,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates an unsigned 1-bit normalized value.</summary>
 		[MacCatalyst (13, 1)]
 		Unorm1 = NormalizedBit | 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates an unsigned 8-bit normalized value.</summary>
 		[MacCatalyst (13, 1)]
 		Unorm8 = NormalizedBit | 8,
 	}

@@ -1130,20 +1130,20 @@ namespace AudioUnit {
 	/// <summary>Enumerates timing flags for rendering audio slices.</summary>
 	[Flags]
 	public enum ScheduledAudioSliceFlag {
-		/// <summary>To be added.</summary>
+		/// <summary>The audio unit is done with the slice.</summary>
 		Complete = 0x01,
-		/// <summary>To be added.</summary>
+		/// <summary>Some part of the slice was played.</summary>
 		BeganToRender = 0x02,
-		/// <summary>To be added.</summary>
+		/// <summary>Some part of the slice wasn't played, because it was scheduled too late.</summary>
 		BeganToRenderLate = 0x04,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The slice should loop indefinitely.</summary>
 		[MacCatalyst (13, 1)]
 		Loop = 0x08,
-		/// <summary>To be added.</summary>
+		/// <summary>The slice should interrupt any previously scheduled slice. By default, a slice scheduled after a playing slice isn't played until the playing slice is done.</summary>
 		[MacCatalyst (13, 1)]
 		Interrupt = 0x10,
-		/// <summary>To be added.</summary>
+		/// <summary>The slice should interrupt any previously scheduled slice, but only at a loop point in that slice.</summary>
 		[MacCatalyst (13, 1)]
 		InterruptAtLoop = 0x20,
 	}

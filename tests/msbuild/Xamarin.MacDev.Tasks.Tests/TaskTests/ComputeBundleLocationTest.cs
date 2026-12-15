@@ -43,7 +43,8 @@ namespace Xamarin.MacDev.Tasks {
 		[TestCase ("Test.xcframework", "AppleFramework")]
 		[TestCase ("Test.framework.zip", "CompressedAppleFramework")]
 		[TestCase ("Test.xcframework.zip", "CompressedAppleFramework")]
-		public void NativeLibraryManifest (string library, string publishFolderType)
+		[TestCase ("libtest.a", "StaticLibrary", true)]
+		public void NativeLibraryManifest (string library, string publishFolderType, bool content = false)
 		{
 			var task = CreateManifestTask (library, $@"<BindingAssembly>
 	<NativeReference Name=""{library}"">
@@ -56,6 +57,9 @@ namespace Xamarin.MacDev.Tasks {
 		<SmartLink>False</SmartLink>
 	</NativeReference>
 </BindingAssembly>", out var manifest);
+
+			if (content)
+				task.Content = new ITaskItem [] { new TaskItem (manifest) };
 
 			ExecuteTask (task);
 

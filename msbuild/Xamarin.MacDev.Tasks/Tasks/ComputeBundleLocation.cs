@@ -341,6 +341,18 @@ namespace Xamarin.MacDev.Tasks {
 			if (!string.IsNullOrEmpty (targetPath))
 				filename = Path.Combine (Path.GetDirectoryName (filename)!, Path.GetFileName (targetPath));
 
+			if (filename.EndsWith (".manifest", StringComparison.OrdinalIgnoreCase) && items.Any (v => {
+				var path = v.ItemSpec;
+				return (TryGetFrameworkDirectory (path, out _) ||
+					path.EndsWith (".a", StringComparison.OrdinalIgnoreCase) ||
+					path.EndsWith (".dylib", StringComparison.OrdinalIgnoreCase) ||
+					path.EndsWith (".so", StringComparison.OrdinalIgnoreCase) ||
+					path.EndsWith (".framework.zip", StringComparison.OrdinalIgnoreCase) ||
+					path.EndsWith (".xcframework.zip", StringComparison.OrdinalIgnoreCase)) &&
+					GetNativeLibraryManifestPath (path) == filename;
+			}))
+				return PublishFolderType.None;
+
 			// Check if the item came from @(BundleResource), @(Content) or @(EmbeddedResource)
 			if (resourceFilesSet.Contains (item.GetMetadata ("FullPath")))
 				return PublishFolderType.Resource;
@@ -388,18 +400,6 @@ namespace Xamarin.MacDev.Tasks {
 			// We do this after checking for binding resource packages, because those might contain frameworks.
 			if (TryGetFrameworkDirectory (filename, out _))
 				return PublishFolderType.AppleFramework;
-
-			if (filename.EndsWith (".manifest", StringComparison.OrdinalIgnoreCase) && items.Any (v => {
-				var path = v.ItemSpec;
-				return (TryGetFrameworkDirectory (path, out _) ||
-					path.EndsWith (".a", StringComparison.OrdinalIgnoreCase) ||
-					path.EndsWith (".dylib", StringComparison.OrdinalIgnoreCase) ||
-					path.EndsWith (".so", StringComparison.OrdinalIgnoreCase) ||
-					path.EndsWith (".framework.zip", StringComparison.OrdinalIgnoreCase) ||
-					path.EndsWith (".xcframework.zip", StringComparison.OrdinalIgnoreCase)) &&
-					GetNativeLibraryManifestPath (path) == filename;
-			}))
-				return PublishFolderType.None;
 
 			// resources (png, jpg, ...?)
 			var resourceExtensions = new string [] {

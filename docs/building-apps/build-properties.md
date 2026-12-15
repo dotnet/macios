@@ -232,6 +232,20 @@ faster.
 If this value is not specified, the checks are kept in debug builds and removed
 in release builds.
 
+## ClangMaxDegreeOfParallelism
+
+The maximum number of `clang` processes to run in parallel per task. The default
+is half the number of processors, with a minimum of one. Set this to `-1` to
+remove the limit.
+
+## ClangPath
+
+The full path to the `clang` tool used to compile native code. The default
+behavior is to use `xcrun clang`.
+
+Clean the build when changing this property so that all affected object files
+are rebuilt.
+
 ## CodesignAllocate
 
 The path to the `codesign_allocate` tool.
@@ -343,21 +357,24 @@ Example:
 
 ## CompressBindingResourcePackage
 
-The native references in a binding projects are copied to the output directory during the build process, next to the binding assembly (into something we call a "binding resource package").
+The native references (`@(NativeReference)`) in a binding project are copied to the output directory during the build process, next to the binding assembly, into a "binding resource package" (see [NoBindingEmbedding](#nobindingembedding)).
 
-These native references can either be stored compressed inside a zip file (named `$(AssemblyName).resources.zip`, or as-is, inside a directory named `$(AssemblyName).resources`.
+These native references can either be stored compressed inside a zip file (named `$(AssemblyName).resources.zip`), or as-is inside a directory named `$(AssemblyName).resources`.
 
 The `CompressBindingResourcePackage` property specifies whether to create a zip file or a directory.
 
 The possible values are:
 
-* `auto`: automatically decide the best option (currently a zip file is always created, but once Visual Studio supports long paths on Windows, this may change to only zip binding resource packages with symlinks).
+* `auto`: automatically decide the best option. When set to `auto`, a zip file is created if any native reference contains symlinks, or (unless all native references are already `.zip` files) to avoid `MAX_PATH` issues on Windows. Once Visual Studio supports long paths on Windows, `auto` may change to only zip binding resource packages that contain symlinks.
 * `true`: create a zip file
 * `false`: create a directory
 
 The default is `auto`.
 
-This also applies to how native references are stored inside NuGets.
+When packing a binding project with `dotnet pack`, the SDK automatically includes the generated binding resource package (`$(AssemblyName).resources.zip` or `$(AssemblyName).resources`) inside the NuGet package under `lib/<TargetFramework>/` next to `$(AssemblyName).dll`.
+
+> [!IMPORTANT]
+> A binding assembly (`$(AssemblyName).dll`) that uses `NativeReference` items is not self-contained. If you copy or distribute the binding `.dll` manually without using `ProjectReference` or `dotnet pack`, you must also distribute the accompanying `$(AssemblyName).resources.zip` file (or `$(AssemblyName).resources` directory) in the same directory as the `.dll`. Without it, consuming application builds will fail to link or bundle the native library.
 
 > [!NOTE]
 > In some cases it can be beneficial to force a zip file on iOS as well, especially when there's a framework with files that have long names, because the zip file can sometimes work around MAX_PATH issues on Windows.
@@ -570,6 +587,29 @@ Set this property to `false` to preserve the attributes. Set it to `true` to
 require their removal; the build will fail if it detects that the attributes
 are needed at runtime.
 
+`TrimExportAttributes` does not control removal of `Foundation.RegisterAttribute`;
+use [`TrimRegisterAttributes`](#trimregisterattributes) instead.
+
+## TrimRegisterAttributes
+
+Controls whether assembly preparation can remove `Foundation.RegisterAttribute`
+instances when it is safe to do so.
+
+When this property is unset, the `trim-register-attributes` optimization applies,
+and that optimization is enabled by default. Set this property to `false` to keep
+these attributes, including when using NativeAOT.
+
+When `Registrar=trimmable-static` and dynamic registration is disabled, assembly
+preparation removes `Foundation.RegisterAttribute` from each binding type
+in a trimmed assembly when that type's `IsDirectBinding` value is known to be
+`true`. Other types keep the attribute. Runtime reflection will not find removed
+attributes.
+
+When set, this property takes precedence over the `trim-register-attributes`
+optimization in [`AppBundleExtraOptions`](#appbundleextraoptions). Setting either
+one to `true` does not force removal: attributes are only removed under the
+conditions above, and the build does not fail if they cannot be removed.
+
 ## EmbedOnDemandResources
 
 Controls where on-demand resource asset packs are placed, so that the on-demand
@@ -704,6 +744,23 @@ Default: set to `false` when `Optimize` is set to `true` (which is the default
 for `Release` builds), unless `$(EnableDiagnostics)` is enabled.
 
 [eventsource]: /dotnet/core/diagnostics/eventsource
+
+## FilterReadyToRunAssemblies
+
+Controls which assemblies are compiled with ReadyToRun when using CoreCLR.
+
+* `true`: Enables filtering. Currently, only `System.Private.CoreLib.dll`
+  is a ReadyToRun composite root. This current default keeps builds faster and
+  apps smaller, but more code may run interpreted. To compile all framework
+  and NuGet package assemblies while keeping user assemblies debuggable, leave
+  filtering enabled and set
+  [MauiReadyToRunNonUserAssemblies](#mauireadytorunnonuserassemblies) to `true`.
+* `false`: Disables filtering so all assemblies are compiled with ReadyToRun.
+
+Filtering is enabled by default for debug builds: [MmpDebug](#mmpdebug) on
+macOS or [MtouchDebug](#mtouchdebug) on other platforms. If the applicable
+property is unset, the `Debug` configuration is considered a debug build.
+This property only has an effect when ReadyToRun compilation is enabled.
 
 ## GenerateApplicationManifest
 
@@ -872,6 +929,20 @@ Specifies the minimum iOS version the app can run on.
 
 Applicable to iOS; setting this value will set [SupportedOSPlatformVersion](#supportedosplatformversion) for iOS projects (only).
 
+## InstallNameToolMaxDegreeOfParallelism
+
+The maximum number of `install_name_tool` processes to run in parallel per task.
+The default is half the number of processors, with a minimum of one. Set this to
+`-1` to remove the limit.
+
+## InstallNameToolPath
+
+The full path to the `install_name_tool` tool used to update native library
+install names and references. The default is to use `xcrun install_name_tool`.
+
+Clean the build when changing this property so that all affected libraries are
+updated.
+
 ## IPhoneResourcePrefix
 
 The directory where resources are stored (this prefix will be removed when copying resources to the app bundle).
@@ -1033,6 +1104,28 @@ Valid values:
 * `disable`: Disable intercepting any Objective-C exceptions.
 
 For more information, see [Exception marshaling](/dotnet/ios/advanced-concepts/exception-marshaling) and [MarshalManagedExceptionMode](#marshalmanagedexceptionmode).
+
+## MauiReadyToRunNonUserAssemblies
+
+A boolean property that roots all framework and NuGet package assemblies
+in the ReadyToRun composite when
+[FilterReadyToRunAssemblies](#filterreadytorunassemblies) is `true`.
+User assemblies remain excluded from ReadyToRun so they stay debuggable.
+
+```xml
+<PropertyGroup>
+  <MauiReadyToRunNonUserAssemblies>true</MauiReadyToRunNonUserAssemblies>
+</PropertyGroup>
+```
+
+This can improve runtime performance at the cost of longer initial builds
+and larger apps. Changes to user assemblies alone still skip ReadyToRun
+compilation; changes to non-user assemblies or the composite roots require
+recompilation.
+
+The default is `false`. This property only has an effect when using CoreCLR
+with ReadyToRun compilation and assembly filtering enabled. Despite its
+name, it can also be used in mobile apps that do not use .NET MAUI.
 
 ## MdimportPath
 
@@ -1296,15 +1389,18 @@ no effect. A warning is shown when it is set to `true`.
 ## NoBindingEmbedding
 
 > [!WARNING]
-> Setting this property to `false` is currently deprecated and will produce a build error in .NET 12+.
+> Setting `NoBindingEmbedding` to `false` is not supported in .NET 12+ (and deprecated in earlier versions), where it produces a build error:
+> `Setting 'NoBindingEmbedding' to 'false' is not supported in .NET 12+. Please remove this property from your project file.`
+> Existing projects that set `<NoBindingEmbedding>false</NoBindingEmbedding>` should remove the property from their project file.
 
-A boolean property that specifies whether native libraries in binding projects should be embedded
-in the managed assembly, or put into a `.resources` directory next to the managed assembly.
+A boolean property that controls whether native references (`@(NativeReference)`) in binding projects are placed in a binding resource package (`$(AssemblyName).resources` directory or `$(AssemblyName).resources.zip` archive) alongside the managed binding assembly, rather than embedded as resources inside the `.dll`.
 
-The default value is `true` (which means native libraries will _not_ be embedded in the managed assembly).
+In .NET 12+, the only supported value is `true` (the default), which means native libraries are placed in the sidecar binding resource package (`.resources` directory or `.resources.zip` file) next to the managed assembly and are _not_ embedded in the managed assembly. You do not need to set `NoBindingEmbedding` explicitly in modern .NET binding projects.
 
 > [!NOTE]
-> Xcframeworks won't work correctly if embedded inside the managed assembly (if this property is not `true`).
+> XCFrameworks (`*.xcframework` and `*.xcframework.zip`) cannot work when embedded inside the managed assembly, even on earlier .NET versions.
+
+See also [CompressBindingResourcePackage](#compressbindingresourcepackage) and [NativeReference](build-items.md#nativereference).
 
 ## NoDSymUtil
 
@@ -1728,6 +1824,12 @@ Example:
 ```shell
 $ dotnet run -p:WaitForExit=true
 ```
+
+## SceneKitMaxDegreeOfParallelism
+
+The maximum number of `copySceneKitAssets` processes to run in parallel per task.
+The default is half the number of processors, with a minimum of one. Set this to
+`-1` to remove the limit.
 
 ## SdkIsDesktop
 

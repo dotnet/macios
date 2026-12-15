@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ErrorMessageNotFound" xml:space="preserve">
+		<value>{0} kodu için hata iletisi bulunamadı. Lütfen https://github.com/dotnet/macios/issues/new adresindeki GitHub'da bu eksik iletiyi bildirin</value>
+		<comment>
+			This is the default message when an error code can not be found.
+		</comment>
+	</data>
+  <data name="SHARPIE0000" xml:space="preserve">
+		<value>Beklenmeyen bir hata oluştu: {0}. Lütfen https://github.com/dotnet/macios/issues adresine hata raporu gönderin.</value>
+	</data>
+  <data name="SHARPIE0001" xml:space="preserve">
+		<value>Desteklenmeyen yapı: {0}. Oluşturulan bağlamalar eksik olabilir. Lütfen https://github.com/dotnet/macios/issues adresine bir sorun gönderin.</value>
+	</data>
+  <data name="SHARPIE0002" xml:space="preserve">
+		<value>Çıkış dizini belirtilmelidir.</value>
+	</data>
+  <data name="SHARPIE0003" xml:space="preserve">
+		<value>Çeviri birimi ayrıştırılamadı (hata: {0}).</value>
+	</data>
+  <data name="SHARPIE0004" xml:space="preserve">
+		<value>Bilinmeyen bir nedenle çeviri birimi oluşturulamadı. Lütfen https://github.com/dotnet/macios/issues adresine bir sorun gönderin.</value>
+	</data>
+  <data name="SHARPIE0005" xml:space="preserve">
+		<value>Derleme işlemi şu hatayla başarısız oldu: {0}</value>
+	</data>
+  <data name="SHARPIE0006" xml:space="preserve">
+		<value>Platform {0} için platform derleme konumu hesaplanamadı: {1}</value>
+	</data>
+  <data name="SHARPIE0007" xml:space="preserve">
+		<value>Platform {0} için hesaplanan platform derleme yolu mevcut değil: {1}</value>
+	</data>
+  <data name="SHARPIE0008" xml:space="preserve">
+		<value>'{0}' platformu için araç zinciri yolu hesaplanamadı: {1}</value>
+	</data>
+  <data name="SHARPIE0009" xml:space="preserve">
+		<value>SDK yolu başarısız oldu('xcrun --show-sdk-path' başarısız oldu): {0}</value>
+	</data>
+  <data name="SHARPIE0010" xml:space="preserve">
+		<value>Clang kaynak dizini yoluna ihtiyaç var.</value>
+	</data>
+  <data name="SHARPIE0011" xml:space="preserve">
+		<value>Belirtilen clang kaynak dizini mevcut değil: {0}</value>
+	</data>
+  <data name="SHARPIE0012" xml:space="preserve">
+		<value>NuGet içinde çalıştırılıyor gibi görünmediği için clang kaynak dizini bulunamadı.</value>
+	</data>
+  <data name="SHARPIE0013" xml:space="preserve">
+		<value>Clang kaynak dizini bulunamadı, çünkü {0} dizini mevcut değil.</value>
+	</data>
+  <data name="SHARPIE0014" xml:space="preserve">
+		<value>'{0}' çerçevesi dışlanan çerçeveler listesinde belirtilmiş ancak SDK'da bulunamadı.</value>
+	</data>
+  <data name="SHARPIE0015" xml:space="preserve">
+		<value>Bilinmeyen bağımsız değişken '%s': {0}</value>
+	</data>
+  <data name="SHARPIE0016" xml:space="preserve">
+		<value>Hem kaynak çerçeve hem de kaynak dosya belirtilemez.</value>
+	</data>
+  <data name="SHARPIE0017" xml:space="preserve">
+		<value>'{0}' çerçevesi yok.</value>
+	</data>
+  <data name="SHARPIE0018" xml:space="preserve">
+		<value>'{0}' çerçevesinin şemsiye üst bilgisi veya modül haritası yok.</value>
+	</data>
+  <data name="SHARPIE0099" xml:space="preserve">
+		<value>İç hata: {0}. Lütfen https://github.com/dotnet/macios/issues adresine bir sorun gönderin.</value>
+	</data>
+  <data name="SHARPIE1000" xml:space="preserve">
+		<value>Derleme sırasında bir uyarı oluştu: {0}</value>
+	</data>
+</root>

@@ -7,9 +7,11 @@ using System.Reflection;
 public static class AttributeConversionManager {
 	public static Attribute ConvertPlatformAttribute (AttributeManager attributeManager, CustomAttributeData attribute, PlatformName platform)
 	{
-		var constructorArguments = new object [attribute.ConstructorArguments.Count];
-		for (int i = 0; i < attribute.ConstructorArguments.Count; ++i)
-			constructorArguments [i] = attribute.ConstructorArguments [i].Value!;
+		// Each call to CustomAttributeData.ConstructorArguments returns a new copy, so only call it once.
+		var attributeConstructorArguments = attribute.ConstructorArguments;
+		var constructorArguments = new object [attributeConstructorArguments.Count];
+		for (int i = 0; i < constructorArguments.Length; ++i)
+			constructorArguments [i] = attributeConstructorArguments [i].Value!;
 
 		Func<string> createErrorMessage = () => {
 			var b = new System.Text.StringBuilder (" Types { ");
@@ -19,7 +21,7 @@ public static class AttributeConversionManager {
 			return b.ToString ();
 		};
 
-		Func<string> unknownFormatError = () => $"Unknown format for old style availability attribute {attribute.GetAttributeType ().FullName} {attribute.ConstructorArguments.Count} {createErrorMessage ()}";
+		Func<string> unknownFormatError = () => $"Unknown format for old style availability attribute {attribute.GetAttributeType ().FullName} {constructorArguments.Length} {createErrorMessage ()}";
 
 		if (AttributeFactory.ConstructorArguments.TryGetCtorArguments (
 				constructorArguments, platform, out var ctorValues, out var ctorTypes)) {

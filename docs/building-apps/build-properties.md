@@ -584,6 +584,29 @@ Set this property to `false` to preserve the attributes. Set it to `true` to
 require their removal; the build will fail if it detects that the attributes
 are needed at runtime.
 
+`TrimExportAttributes` does not control removal of `Foundation.RegisterAttribute`;
+use [`TrimRegisterAttributes`](#trimregisterattributes) instead.
+
+## TrimRegisterAttributes
+
+Controls whether assembly preparation can remove `Foundation.RegisterAttribute`
+instances when it is safe to do so.
+
+When this property is unset, the `trim-register-attributes` optimization applies,
+and that optimization is enabled by default. Set this property to `false` to keep
+these attributes, including when using NativeAOT.
+
+When `Registrar=trimmable-static` and dynamic registration is disabled, assembly
+preparation removes `Foundation.RegisterAttribute` from each binding type
+in a trimmed assembly when that type's `IsDirectBinding` value is known to be
+`true`. Other types keep the attribute. Runtime reflection will not find removed
+attributes.
+
+When set, this property takes precedence over the `trim-register-attributes`
+optimization in [`AppBundleExtraOptions`](#appbundleextraoptions). Setting either
+one to `true` does not force removal: attributes are only removed under the
+conditions above, and the build does not fail if they cannot be removed.
+
 ## EmbedOnDemandResources
 
 Controls where on-demand resource asset packs are placed, so that the on-demand
@@ -1363,15 +1386,13 @@ no effect. A warning is shown when it is set to `true`.
 ## NoBindingEmbedding
 
 > [!WARNING]
-> Setting this property to `false` is currently deprecated and will produce a build error in .NET 12+.
+> Setting this property to `false` is not supported in .NET 12+ and produces a build error.
 
 A boolean property that specifies whether native libraries in binding projects should be embedded
 in the managed assembly, or put into a `.resources` directory next to the managed assembly.
 
-The default value is `true` (which means native libraries will _not_ be embedded in the managed assembly).
-
-> [!NOTE]
-> Xcframeworks won't work correctly if embedded inside the managed assembly (if this property is not `true`).
+The only supported value is `true` (the default), which means native libraries are put
+into a `.resources` directory (or `.resources.zip` file) next to the managed assembly.
 
 ## NoDSymUtil
 

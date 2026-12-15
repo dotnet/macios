@@ -26,9 +26,10 @@ namespace Xamarin.MacDev.Tasks {
 		/// </summary>
 		public ITaskItem [] FormatArguments { get; set; } = Array.Empty<ITaskItem> ();
 
-		public int Code { get; set; }
 		public bool Error { get; set; }
 		public bool Warning { get; set; }
+
+		public string Code { get; set; } = "";
 
 		public override bool Execute ()
 		{
@@ -36,15 +37,9 @@ namespace Xamarin.MacDev.Tasks {
 			var args = FormatArguments.Select (v => v.ItemSpec).ToArray ();
 			var message = string.Format (msg, args);
 			if (Error) {
-				if (Code != 0)
-					Log.LogError (Code, null, "{0}", message);
-				else
-					Log.LogError (message);
+				Log.LogError (message);
 			} else if (Warning) {
-				if (Code != 0)
-					Log.LogWarning (Code, null, "{0}", message);
-				else
-					Log.LogWarning (message);
+				Log.LogWarning (null, Code, null, null, 0, 0, 0, 0, message);
 			} else {
 				Log.LogMessage (message);
 			}

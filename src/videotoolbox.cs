@@ -543,7 +543,7 @@ namespace VideoToolbox {
 	}
 
 	/// <summary>Strongly typed set of options for compression sessions</summary>
-	/// <remarks>Setters update this dictionary. Session status and capability entries remain read-only in VideoToolbox.</remarks>
+	/// <remarks>Setters change only this dictionary; they do not make read-only VideoToolbox properties writable.</remarks>
 	[MacCatalyst (13, 1)]
 	[StrongDictionary ("VTCompressionPropertyKey")]
 	interface VTCompressionProperties {
@@ -769,7 +769,7 @@ namespace VideoToolbox {
 		[Export ("RecommendedParallelizedSubdivisionMinimumFrameCount")]
 		ulong RecommendedParallelizedSubdivisionMinimumFrameCount { get; set; }
 
-		/// <summary>Gets or sets the time dictionary containing the recommended minimum duration of each parallel encoding subdivision.</summary>
+		/// <summary>Gets or sets the recommended minimum duration of each parallel encoding subdivision, stored as a CMTime dictionary.</summary>
 		[iOS (26, 0), TV (26, 0), MacCatalyst (26, 0)]
 		[Export ("RecommendedParallelizedSubdivisionMinimumDuration")]
 		NSDictionary RecommendedParallelizedSubdivisionMinimumDuration { get; set; }
@@ -782,7 +782,7 @@ namespace VideoToolbox {
 		[Export ("GammaLevel")]
 		double GammaLevel { get; set; }
 
-		/// <summary>Gets or sets the dictionary entry containing the GPU registry identifier reported by the encoder.</summary>
+		/// <summary>Gets or sets the GPU registry identifier reported by the encoder.</summary>
 		[MacCatalyst (13, 1)]
 		[Export ("UsingGpuRegistryId")]
 		uint UsingGpuRegistryId { get; set; }
@@ -1911,7 +1911,7 @@ namespace VideoToolbox {
 	}
 
 	/// <summary>Strongly typed set of options for decompression sessions.</summary>
-	/// <remarks>Setters update this dictionary. Session status and capability entries remain read-only in VideoToolbox.</remarks>
+	/// <remarks>Setters change only this dictionary; they do not make read-only VideoToolbox properties writable.</remarks>
 	[MacCatalyst (13, 1)]
 	[StrongDictionary ("VTDecompressionPropertyKey")]
 	interface VTDecompressionProperties {
@@ -1930,11 +1930,11 @@ namespace VideoToolbox {
 		[Export ("NumberOfFramesBeingDecoded")]
 		uint NumberOfFramesBeingDecoded { get; set; }
 
-		/// <summary>Gets or sets the time dictionary containing the earliest output presentation timestamp of frames being decoded.</summary>
+		/// <summary>Gets or sets the earliest output presentation timestamp of frames being decoded, stored as a CMTime dictionary.</summary>
 		[Export ("MinOutputPresentationTimeStampOfFramesBeingDecoded")]
 		NSDictionary MinOutputPresentationTimeStampOfFramesBeingDecoded { get; set; }
 
-		/// <summary>Gets or sets the time dictionary containing the latest output presentation timestamp of frames being decoded.</summary>
+		/// <summary>Gets or sets the latest output presentation timestamp of frames being decoded, stored as a CMTime dictionary.</summary>
 		[Export ("MaxOutputPresentationTimeStampOfFramesBeingDecoded")]
 		NSDictionary MaxOutputPresentationTimeStampOfFramesBeingDecoded { get; set; }
 
@@ -1996,7 +1996,7 @@ namespace VideoToolbox {
 		[Export ("TemporalLevelLimit")]
 		int TemporalLevelLimit { get; set; }
 
-		/// <summary>Gets or sets the suggested decoder property dictionaries, ordered from full to decreasing quality of service.</summary>
+		/// <summary>Gets or sets the suggested decoder property dictionaries, ordered from highest to lowest quality of service.</summary>
 		[Export ("SuggestedQualityOfServiceTiers")]
 		NSDictionary [] SuggestedQualityOfServiceTiers { get; set; }
 
@@ -2028,7 +2028,7 @@ namespace VideoToolbox {
 		[Export ("PixelTransferProperties")]
 		VTPixelTransferProperties PixelTransferSettings { get; set; }
 
-		/// <summary>Gets or sets the dictionary entry containing the GPU registry identifier reported by the decoder.</summary>
+		/// <summary>Gets or sets the GPU registry identifier reported by the decoder.</summary>
 		[MacCatalyst (13, 1)]
 		[Export ("UsingGpuRegistryId")]
 		uint UsingGpuRegistryId { get; set; }
@@ -2779,7 +2779,7 @@ namespace VideoToolbox {
 		/// <summary>Gets or sets the dictionary of color attachments reported for the RAW processor's output pixel buffers.</summary>
 		NSDictionary OutputColorAttachments { get; set; }
 
-		/// <summary>Gets or sets the processing metadata reported by the RAW processor as the complete contents of a sidecar file.</summary>
+		/// <summary>Gets or sets the RAW processor's processing metadata, formatted as the complete contents of a sidecar file.</summary>
 		[Mac (26, 0)]
 		NSData MetadataForSidecarFile { get; set; }
 	}

@@ -741,7 +741,7 @@ namespace CoreImage {
 #if !XAMCORE_6_0
 		/// <summary>Gets or sets whether to use the CPU software renderer instead of the GPU.</summary>
 		/// <remarks>
-		///   Software rendering supports background processing and has different image size limits from GPU rendering.
+		///   The software renderer can keep working while the app is in the background. Its image size limits differ from the GPU renderer's.
 		///   Check <see cref="CoreImage.CIContext.InputImageMaximumSize" /> and
 		///   <see cref="CoreImage.CIContext.OutputImageMaximumSize" /> for the context's limits.
 		/// </remarks>
@@ -755,7 +755,7 @@ namespace CoreImage {
 #if XAMCORE_5_0
 		/// <summary>Gets or sets whether to use the CPU software renderer instead of the GPU.</summary>
 		/// <remarks>
-		///   Software rendering supports background processing and has different image size limits from GPU rendering.
+		///   The software renderer can keep working while the app is in the background. Its image size limits differ from the GPU renderer's.
 		///   Check <see cref="CoreImage.CIContext.InputImageMaximumSize" /> and
 		///   <see cref="CoreImage.CIContext.OutputImageMaximumSize" /> for the context's limits.
 		/// </remarks>

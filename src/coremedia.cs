@@ -560,7 +560,7 @@ namespace CoreMedia {
 		/// <summary>Gets or sets the namespace identifier for the metadata key.</summary>
 		uint Namespace { get; set; }
 
-		/// <summary>Gets or sets the metadata key's value as binary data.</summary>
+		/// <summary>Gets or sets the metadata key itself, as binary data.</summary>
 		NSData Value { get; set; }
 
 		/// <summary>Gets or sets the local identifier for the metadata key.</summary>

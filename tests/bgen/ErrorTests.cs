@@ -113,7 +113,7 @@ namespace GeneratorTests {
 				""");
 
 			bgen.AssertExecuteError ("exported span parameter");
-			bgen.AssertError (1130, $"The member 'SpanTests.SpanConsumer.{memberName}' has a ReadOnlySpan<char> parameter and cannot be exported to Objective-C. Use [Bind] instead of [Export] for managed-only span overloads.");
+			bgen.AssertError (1133, $"The member 'SpanTests.SpanConsumer.{memberName}' has a ReadOnlySpan<char> parameter and cannot be exported to Objective-C. Use [Bind] instead of [Export] for managed-only span overloads.");
 		}
 
 		[Test]

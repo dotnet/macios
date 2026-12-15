@@ -16,158 +16,472 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <!-- RBI0000 -->
+  <data name="RBI0000Description" xml:space="preserve">
+        <value>Wystąpił nieoczekiwany błąd podczas generowania kodu. Do kompilacji nie zostanie dodany żaden kod.</value>
+        <comment>An optional longer localizable description of the diagnostic.</comment>
+    </data>
+  <data name="RBI0000MessageFormat" xml:space="preserve">
+        <value>Wystąpił nieoczekiwany błąd podczas przetwarzania „{0}”. Wypełnij raport o usterce na https://github.com/dotnet/macios/issues/new.</value>
+        <comment>The format-able message the diagnostic displays.</comment>
+    </data>
+  <data name="RBI0000Title" xml:space="preserve">
+        <value>Nieoczekiwany błąd</value>
+        <comment>The title of the diagnostic.</comment>
+    </data>
   <!-- RBI0001 -->
   <data name="RBI0001Description" xml:space="preserve">
-        <value>In order for the code to be generated all binding types have to be declared as partial classes.</value>
+        <value>Aby kod został wygenerowany, wszystkie typy powiązań muszą być zadeklarowane jako klasy częściowe.</value>
     </data>
   <data name="RBI0001MessageFormat" xml:space="preserve">
-        <value>The binding type '{0}' must be declared partial</value>
+        <value>Typ powiązania „{0}” musi być zadeklarowany jako częściowy</value>
         <comment>'{0}' is the name of the class.</comment>
     </data>
   <data name="RBI0001Title" xml:space="preserve">
-        <value>Binding type declaration must be partial</value>
+        <value>Deklaracja typu powiązania musi być częściowa</value>
     </data>
   <!-- RBI0002 -->
   <data name="RBI0002Description" xml:space="preserve">
-        <value>BindingType&lt;Class&gt; can only decorate partial classes.</value>
+        <value>Element BindingType&lt;Class&gt; może oznaczać tylko klasy częściowe.</value>
     </data>
   <data name="RBI0002MessageFormat" xml:space="preserve">
-        <value>BindingType&lt;Class&gt; can only be used to decorate a class but was found on '{0}' which is not a class</value>
+        <value>Elementu BindingType&lt;Class&gt; można używać tylko do oznaczania klasy, ale znaleziono go w elemencie „{0}”, który nie jest klasą</value>
         <comment>'{0}' is the name of type.</comment>
     </data>
   <data name="RBI0002Title" xml:space="preserve">
-        <value>BindingType&lt;Class&gt; must be on a class</value>
+        <value>Element BindingType&lt;Class&gt; musi znajdować się w klasie</value>
     </data>
   <!-- RBI0003 -->
   <data name="RBI0003Description" xml:space="preserve">
-        <value>BindingType&lt;Category&gt; can only decorate partial classes.</value>
+        <value>Element BindingType&lt;Category&gt; może oznaczać tylko klasy częściowe.</value>
     </data>
   <data name="RBI0003MessageFormat" xml:space="preserve">
-        <value>BindingType&lt;Category&gt; can only be used to decorate a class but was found on '{0}' which is not a class</value>
+        <value>Elementu BindingType&lt;Category&gt; można używać tylko do oznaczania klasy, ale znaleziono go w elemencie „{0}”, który nie jest klasą</value>
         <comment>'{0}' is the name of type.</comment>
     </data>
   <data name="RBI0003Title" xml:space="preserve">
-        <value>BindingType&lt;Category&gt; must be on a class</value>
+        <value>Element BindingType&lt;Category&gt; musi znajdować się w klasie</value>
     </data>
   <!-- RBI0004 -->
   <data name="RBI0004Description" xml:space="preserve">
-        <value>BindingType&lt;Category&gt; can only decorate static classes.</value>
+        <value>Element BindingType&lt;Category&gt; może oznaczać tylko klasy statyczne.</value>
     </data>
   <data name="RBI0004MessageFormat" xml:space="preserve">
-        <value>BindingType&lt;Category&gt; can only be used to decorate a static class but was found on '{0}' which is not static</value>
+        <value>Elementu BindingType&lt;Category&gt; można używać tylko do oznaczania klasy statycznej, ale znaleziono go w elemencie „{0}”, który nie jest statyczny</value>
         <comment>'{0}' is the name of type.</comment>
     </data>
   <data name="RBI0004Title" xml:space="preserve">
-        <value>BindingType&lt;Category&gt; must be on a static class</value>
+        <value>Element BindingType&lt;Category&gt; musi znajdować się w klasie statycznej</value>
     </data>
   <!-- RBI0005 -->
   <data name="RBI0005Description" xml:space="preserve">
-        <value>BindingType&lt;Protocol&gt; can only decorate interfaces.</value>
+        <value>Element BindingType&lt;Protocol&gt; może oznaczać tylko interfejsy.</value>
     </data>
   <data name="RBI0005MessageFormat" xml:space="preserve">
-        <value>BindingType&lt;Protocol&gt; can only be used to decorate an interface but was found on '{0}' which is not an interface</value>
+        <value>Elementu BindingType&lt;Protocol&gt; można używać tylko do oznaczania interfejsu, ale znaleziono go w elemencie „{0}”, który nie jest interfejsem</value>
         <comment>'{0}' is the name of type.</comment>
     </data>
   <data name="RBI0005Title" xml:space="preserve">
-        <value>BindingType&lt;Protocol&gt; must be on an interface</value>
+        <value>Element BindingType&lt;Protocol&gt; musi znajdować się w interfejsie</value>
     </data>
   <!-- RBI0006 -->
   <data name="RBI0006Description" xml:space="preserve">
-        <value>BindingType can only decorate enumerators.</value>
+        <value>Element BindingType może oznaczać tylko moduły wyliczeniowe.</value>
     </data>
   <data name="RBI0006MessageFormat" xml:space="preserve">
-        <value>BindingType can only be used to decorate an enumerator but was found on '{0}' which is not an enumerator</value>
+        <value>Elementu BindingType można używać tylko do oznaczania modułu wyliczającego, ale znaleziono go w elemencie „{0}”, który nie jest modułem wyliczającym</value>
         <comment>'{0}' is the name of type.</comment>
     </data>
   <data name="RBI0006Title" xml:space="preserve">
-        <value>BindingType must be on an enumerator</value>
+        <value>Element BindingType musi znajdować się w wyliczeniu</value>
     </data>
   <!-- RBI0007 -->
   <data name="RBI0007Description" xml:space="preserve">
-        <value>BindingType&lt;StrongDictionary&gt; can only decorate classes.</value>
+        <value>Element BindingType&lt;StrongDictionary&gt; może oznaczać tylko klasy.</value>
     </data>
   <data name="RBI0007MessageFormat" xml:space="preserve">
-        <value>BindingType&lt;StrongDictionary&gt; can only be used to decorate a class but was found on '{0}' which is not a class</value>
+        <value>Elementu BindingType&lt;StrongDictionary&gt; można używać tylko do oznaczania klasy, ale znaleziono go w elemencie „{0}”, który nie jest klasą</value>
         <comment>'{0}' is the name of type.</comment>
     </data>
   <data name="RBI0007Title" xml:space="preserve">
-        <value>BindingType&lt;StrongDictionary&gt; must be on a class</value>
+        <value>Element BindingType&lt;StrongDictionary&gt; musi znajdować się w klasie</value>
     </data>
   <!-- RBI0008 -->
   <data name="RBI0008Description" xml:space="preserve">
-        <value>In order for the code to be generated a smart enum value has to have a backing field.</value>
+        <value>Aby kod został wygenerowany, wartość wyliczenia inteligentnego musi mieć pole zapasowe.</value>
     </data>
   <data name="RBI0008MessageFormat" xml:space="preserve">
-        <value>The enum value '{0}' must be tagged with a Field&lt;EnumValue&gt; attribute</value>
-        <comment>'{0}' is the name of the enumerator value.</comment>
+        <value>Wyliczenie „{0}” musi mieć co najmniej jeden element członkowski oznaczony polem atrybutu &lt;EnumValue&gt;</value>
+        <comment>'{0}' is the name of the enumerator.</comment>
     </data>
   <data name="RBI0008Title" xml:space="preserve">
-        <value>Smart enum values must be tagged with an Field&lt;EnumValue&gt; attribute</value>
+        <value>Wartości wyliczenia inteligentnego muszą mieć wartość oznaczoną polem atrybutu &lt;EnumValue&gt;</value>
     </data>
   <!-- RBI0009 -->
   <data name="RBI0009Description" xml:space="preserve">
-        <value>Smart enum backing field cannot appear more than once.</value>
+        <value>Pole zapasowe wyliczenia inteligentnego nie może występować więcej niż raz.</value>
     </data>
   <data name="RBI0009MessageFormat" xml:space="preserve">
-        <value>The backing field '{0}' for the enum value '{1}' is already in use for the enum value '{2}'</value>
+        <value>Pole zapasowe „{0}” dla wartości wyliczenia „{1}” jest już używane dla wartości wyliczenia „{2}”</value>
         <comment>'{0}' is the name of the enum value. '{1}' is the name of a native field. '{2}' is the previous enum value</comment>
     </data>
   <data name="RBI0009Title" xml:space="preserve">
-        <value>Smart enum backing field cannot appear more than once</value>
+        <value>Pole zapasowe wyliczenia inteligentnego nie może występować więcej niż raz</value>
     </data>
   <!-- RBI0010 -->
   <data name="RBI0010Description" xml:space="preserve">
-        <value>Smart enum backing field must be a valid identifier.</value>
+        <value>Pole zapasowe wyliczenia inteligentnego musi być prawidłowym identyfikatorem.</value>
     </data>
   <data name="RBI0010MessageFormat" xml:space="preserve">
-        <value>The enum value '{0}' backing field '{1}' is not a valid identifier</value>
+        <value>Pole zapasowe „{1}” wartości wyliczenia „{0}” nie jest prawidłowym identyfikatorem</value>
         <comment>'{0}' is the name of the enum value. '{1}' is the name of a native field.</comment>
     </data>
   <data name="RBI0010Title" xml:space="preserve">
-        <value>Smart enum backing field must represent a valid C# identifier to be used</value>
+        <value>Pole zapasowe wyliczenia inteligentnego musi reprezentować prawidłowy identyfikator języka C#, który ma być używany</value>
     </data>
   <!-- RBI0011 -->
   <data name="RBI0011Description" xml:space="preserve">
-        <value>Smart enum backing field for a non Apple framework must provide a library name.</value>
+        <value>Pole zapasowe wyliczenia inteligentnego dla struktury innej niż firmy Apple musi zawierać nazwę biblioteki.</value>
     </data>
   <data name="RBI0011MessageFormat" xml:space="preserve">
-        <value>The field attribute for the enum value '{0}' must set the property 'LibraryName'</value>
+        <value>Atrybut pola dla wartości wyliczenia „{0}” musi ustawić właściwość „LibraryName”</value>
         <comment>'{0}' is the name of the enumerator value.</comment>
     </data>
   <data name="RBI0011Title" xml:space="preserve">
-        <value>Non Apple framework bindings must provide a library name</value>
+        <value>Powiązania inne niż struktury firmy Apple muszą zawierać nazwę biblioteki</value>
     </data>
   <!-- RBI0012 -->
   <data name="RBI0012Description" xml:space="preserve">
-        <value>Fields of known Apple frameworks should not provide a LibraryName.</value>
+        <value>Pola znanych struktur firmy Apple nie powinny udostępniać elementu LibraryName.</value>
     </data>
   <data name="RBI0012MessageFormat" xml:space="preserve">
-        <value>The Field attribute for the enum value '{0}' must not provide a value for 'LibraryName'</value>
+        <value>Atrybut Field dla wartości wyliczenia „{0}” nie może zawierać wartości dla elementu „LibraryName”</value>
         <comment>'{0}' is the name of the native field.</comment>
     </data>
   <data name="RBI0012Title" xml:space="preserve">
-        <value>Do not provide the LibraryName for known Apple frameworks</value>
+        <value>Nie udostępniaj parametru LibraryName dla znanych struktur firmy Apple</value>
     </data>
   <!-- RBI0013 -->
   <data name="RBI0013Description" xml:space="preserve">
-        <value>Wrong flags were used in the FieldAttribute when applying it on an enum value.</value>
+        <value>Użyto nieprawidłowych flag w elemencie FieldAttribute podczas stosowania go do wartości wyliczenia.</value>
     </data>
   <data name="RBI0013MessageFormat" xml:space="preserve">
-        <value>Used attribute '{0}' on enum value '{1}' when 'ObjCBindings.FieldAttribute&lt;ObjCBindings.EnumValue&gt;' was expected</value>
+        <value>Użyto atrybutu „{0}” w wartości wyliczenia „{1}”, gdy oczekiwano elementu „ObjCBindings.FieldAttribute&lt;ObjCBindings.EnumValue&gt;”</value>
         <comment>'{0}' is the name of an attribute. '{1}' is the name of the enumerator value.</comment>
     </data>
   <data name="RBI0013Title" xml:space="preserve">
-        <value>Enum values must be tagged with Field&lt;EnumValue&gt;</value>
+        <value>Wartości wyliczenia muszą być oznakowane atrybutem Field&lt;EnumValue&gt;</value>
     </data>
   <!-- RBI0014 -->
   <data name="RBI0014Description" xml:space="preserve">
-        <value>Native object accessed by handle must be kept alive, either implicitly by access or through GC.KeepAlive.</value>
+        <value>Obiekt natywny, do którego uzyskuje się dostęp za pomocą dojścia, musi być utrzymywany w aktywności, albo niejawnie przez dostęp lub za pośrednictwem usługi GC.KeepAlive.</value>
     </data>
   <data name="RBI0014MessageFormat" xml:space="preserve">
-        <value>Variable '{0}' has its Handle property accessed but is not kept alive later in the method</value>
+        <value>Zmienna „{0}” ma dostęp do właściwości dojścia, ale nie jest ona później utrzymywana w aktywności w metodzie</value>
         <comment>'{0}' is the name of the variable.</comment>
     </data>
   <data name="RBI0014Title" xml:space="preserve">
-        <value>INativeObject not kept alive after Handle access</value>
+        <value>Obiekt INativeObject nie jest utrzymywany w aktywności po uzyskaniu dostępu do dojścia</value>
+    </data>
+  <!-- RBI0015 -->
+  <data name="RBI0015Description" xml:space="preserve">
+        <value>W przypadku podanych flag powiązania w metodach eksportu wymienione pole nie może mieć wartości null.</value>
+    </data>
+  <data name="RBI0015MessageFormat" xml:space="preserve">
+        <value>Pole „{0}” jest wymagane, gdy ustawiono jedną z następujących flag: „{1}”</value>
+        <comment>'{0}' is the name of the field and '{1}' is a comma separated list of flags</comment>
+    </data>
+  <data name="RBI0015Title" xml:space="preserve">
+        <value>Wartość pola nie może być równa wartości null</value>
+    </data>
+  <!-- RBI0016 -->
+  <data name="RBI0016Description" xml:space="preserve">
+        <value>Pola wykluczają się wzajemnie, co oznacza, że można ustawić co najwyżej jedno z nich.</value>
+    </data>
+  <data name="RBI0016MessageFormat" xml:space="preserve">
+        <value>Pola „{0}” muszą wykluczać się wzajemnie, dlatego można ustawić maksymalnie jedno pole</value>
+        <comment>'{0}' is the name of the fields.</comment>
+    </data>
+  <data name="RBI0016Title" xml:space="preserve">
+        <value>Pola wykluczają się wzajemnie</value>
+    </data>
+  <!-- RBI0017 -->
+  <data name="RBI0017Description" xml:space="preserve">
+        <value>Pole jest dozwolone tylko wtedy, gdy jest używana określona flaga.</value>
+    </data>
+  <data name="RBI0017MessageFormat" xml:space="preserve">
+        <value>Pola „{0}” zostały ustawione z flagą {1}, gdy jest dozwolone tylko z flagą {2}</value>
+        <comment>'{0}' is the name of the field, {1} is the flag type found and {2} is the flag we should have</comment>
+    </data>
+  <data name="RBI0017Title" xml:space="preserve">
+        <value>Pole używane z niewłaściwą flagą</value>
+    </data>
+  <!-- RBI0018 -->
+  <data name="RBI0018Description" xml:space="preserve">
+        <value>Atrybut eksportu musi mieć selektor nonnull.</value>
+    </data>
+  <data name="RBI0018MessageFormat" xml:space="preserve">
+        <value>Selektor właściwości eksportu nie może zawierać żadnych odstępów</value>
+    </data>
+  <data name="RBI0018Title" xml:space="preserve">
+        <value>Selektor o wartości null</value>
+    </data>
+  <!-- RBI0019 -->
+  <data name="RBI0019Description" xml:space="preserve">
+        <value>Ciąg selektora nie może zawierać żadnych odstępów.</value>
+    </data>
+  <data name="RBI0019MessageFormat" xml:space="preserve">
+        <value>Selektor właściwości eksportu nie może zawierać żadnych odstępów</value>
+    </data>
+  <data name="RBI0019Title" xml:space="preserve">
+        <value>Zły format selektora</value>
+    </data>
+  <!-- RBI0020 -->
+  <data name="RBI0020Description" xml:space="preserve">
+        <value>Nazwany parametr jest dozwolony tylko z określoną flagą.</value>
+    </data>
+  <data name="RBI0020MessageFormat" xml:space="preserve">
+        <value>Nazwanego parametru „{0}” można używać tylko wtedy, gdy ustawiono parametr „{1}”</value>
+        <comment>'{0}' is the name of the field and {1} is the name of the flag.</comment>
+    </data>
+  <data name="RBI0020Title" xml:space="preserve">
+        <value>Nieprawidłowo nazwany parametr</value>
+    </data>
+  <!-- RBI0021 -->
+  <data name="RBI0021Description" xml:space="preserve">
+        <value>Kombinacja flagi jest niedozwolona.</value>
+    </data>
+  <data name="RBI0021MessageFormat" xml:space="preserve">
+        <value>Kombinacja flag {0} jest niedozwolona</value>
+        <comment>'{0}' is the list of flags that cannot be combined.</comment>
+    </data>
+  <data name="RBI0021Title" xml:space="preserve">
+        <value>Nieprawidłowa flaga</value>
+    </data>
+  <!-- RBI0022 -->
+  <data name="RBI0022Description" xml:space="preserve">
+        <value>Atrybut eksportu musi mieć selektor nonnull.</value>
+    </data>
+  <data name="RBI0022MessageFormat" xml:space="preserve">
+        <value>Selektor metody eksportu nie może zawierać żadnych białych znaków</value>
+    </data>
+  <data name="RBI0022Title" xml:space="preserve">
+        <value>Selektor o wartości null</value>
+    </data>
+  <!-- RBI0023 -->
+  <data name="RBI0023Description" xml:space="preserve">
+        <value>Ciąg selektora nie może zawierać żadnych odstępów.</value>
+    </data>
+  <data name="RBI0023MessageFormat" xml:space="preserve">
+        <value>Selektor metody eksportu nie może zawierać żadnych białych znaków</value>
+    </data>
+  <data name="RBI0023Title" xml:space="preserve">
+        <value>Zły format selektora</value>
+    </data>
+  <!-- RBI0024 -->
+  <data name="RBI0024Description" xml:space="preserve">
+        <value>Natywny prefiks/sufiks nie może zawierać białych znaków.</value>
+    </data>
+  <data name="RBI0024MessageFormat" xml:space="preserve">
+        <value>Ciąg {0} nie może zawierać żadnych białych znaków</value>
+        <comment>The {0} is the name of the field.</comment>
+    </data>
+  <data name="RBI0024Title" xml:space="preserve">
+        <value>Zły prefiks/sufiks natywny</value>
+    </data>
+  <!-- RBI0025 -->
+  <data name="RBI0025Description" xml:space="preserve">
+        <value>Nazwy typów do wygenerowania nie mogą zawierać białych znaków.</value>
+    </data>
+  <data name="RBI0025MessageFormat" xml:space="preserve">
+        <value>Nazwa typu {0} nie może zawierać żadnych białych znaków</value>
+        <comment>The {0} is the name of the field.</comment>
+    </data>
+  <data name="RBI0025Title" xml:space="preserve">
+        <value>Zła nazwa typu</value>
+    </data>
+  <!-- RBI0026 -->
+  <data name="RBI0026Description" xml:space="preserve">
+        <value>Nazwa metody asynchronicznej nie może zawierać białych znaków.</value>
+    </data>
+  <data name="RBI0026MessageFormat" xml:space="preserve">
+        <value>Nazwa metody asynchronicznej nie może zawierać żadnych białych znaków</value>
+    </data>
+  <data name="RBI0026Title" xml:space="preserve">
+        <value>Zła nazwa metody</value>
+    </data>
+  <!-- RBI0027 -->
+  <data name="RBI0027Description" xml:space="preserve">
+        <value>Symbol jest dostępny na platformie, na której nie jest obsługiwany.</value>
+    </data>
+  <data name="RBI0027MessageFormat" xml:space="preserve">
+        <value>Symbol „{0}” jest dostępny na platformie „{1}”, gdy został oznaczony w inny sposób</value>
+        <comment>The {0} is the name of the enum, property or method, {1} is the name of the platform.</comment>
+    </data>
+  <data name="RBI0027Title" xml:space="preserve">
+        <value>Zła nazwa metody</value>
+    </data>
+  <!-- RBI0028 -->
+  <data name="RBI0028Description" xml:space="preserve">
+        <value>Wartość flagi została użyta w atrybucie, który go nie obsługuje i zostanie zignorowana.</value>
+    </data>
+  <data name="RBI0028MessageFormat" xml:space="preserve">
+        <value>Flaga „{0}” nie jest obsługiwana w atrybucie „{1}” i zostanie zignorowana</value>
+        <comment>The {0} is the name of the flag, {1} is the name of the attribute.</comment>
+    </data>
+  <data name="RBI0028Title" xml:space="preserve">
+        <value>Zignorowana flaga</value>
+    </data>
+  <!-- RBI0029 -->
+  <data name="RBI0029Description" xml:space="preserve">
+        <value>Występuje niezgodność między argumentami metody/właściwości a liczbą „:” w selektorze.</value>
+    </data>
+  <data name="RBI0029MessageFormat" xml:space="preserve">
+        <value>Występuje niezgodność między argumentami „{0}” (znaleziono {1}) i selektorem „{2}” (znaleziono {3})</value>
+        <comment>The {0} is the name of the method or property, {1} is the argument count. {2} is the selector and {3} is its argument count</comment>
+    </data>
+  <data name="RBI0029Title" xml:space="preserve">
+        <value>Niezgodność argumentów selektora</value>
+    </data>
+  <!-- RBI0030 -->
+  <data name="RBI0030Description" xml:space="preserve">
+        <value>Właściwości pola muszą być zadeklarowane jako statyczne.</value>
+    </data>
+  <data name="RBI0030MessageFormat" xml:space="preserve">
+        <value>Właściwości pola muszą być zadeklarowane jako statyczne</value>
+    </data>
+  <data name="RBI0030Title" xml:space="preserve">
+        <value>Nieprawidłowa deklaracja pola</value>
+    </data>
+  <!-- RBI0031 -->
+  <data name="RBI0031Description" xml:space="preserve">
+        <value>Wyeksportowane właściwości muszą być zadeklarowane jako częściowe.</value>
+    </data>
+  <data name="RBI0031MessageFormat" xml:space="preserve">
+        <value>Wyeksportowane właściwości muszą być zadeklarowane jako częściowe</value>
+    </data>
+  <data name="RBI0031Title" xml:space="preserve">
+        <value>Nieprawidłowa deklaracja właściwości</value>
+    </data>
+  <!-- RBI0032 -->
+  <data name="RBI0032Description" xml:space="preserve">
+        <value>Słaby delegat musi mieć silną nazwę delegata, jeśli nie zaczyna się od wartości „Weak”.</value>
+    </data>
+  <data name="RBI0032MessageFormat" xml:space="preserve">
+        <value>Słaby delegat „{0}” nie ma silnej nazwy delegata, podaj jedną lub użyj prefiksu „Weak”</value>
+        <comment>{0} is the name of the property that does not start with 'Weak'.</comment>
+    </data>
+  <data name="RBI0032Title" xml:space="preserve">
+        <value>Niewłaściwy słaby delegat</value>
+    </data>
+  <!-- RBI0033 -->
+  <data name="RBI0033Description" xml:space="preserve">
+        <value>Słaby pełnomocnik ma zduplikowaną silną nazwę pełnomocnika.</value>
+    </data>
+  <data name="RBI0033MessageFormat" xml:space="preserve">
+        <value>Słaby pełnomocnik „{0}” i silny pełnomocnik „{1}” są już używane przez „{2}”</value>
+        <comment>{0} is the name of the property {1} is the name of the strong delegate and {2} is the name of the other property.</comment>
+    </data>
+  <data name="RBI0033Title" xml:space="preserve">
+        <value>Nieprawidłowa silna nazwa pełnomocnika</value>
+    </data>
+  <!-- RBI0034 -->
+  <data name="RBI0034Description" xml:space="preserve">
+        <value>Selektor jest używany w więcej niż jednym symbolu.</value>
+    </data>
+  <data name="RBI0034MessageFormat" xml:space="preserve">
+        <value>Selektor „{0}” używany przez „{1}” jest już używany przez „{2}”</value>
+        <comment>{0} is the selector {1} is the name of the duplicate symbol and {2} is the name of the first user of the selector.</comment>
+    </data>
+  <data name="RBI0034Title" xml:space="preserve">
+        <value>Zduplikowany selektor</value>
+    </data>
+  <!-- RBI0035 -->
+  <data name="RBI0035Description" xml:space="preserve">
+        <value>Metoda oznaczona jako metoda asynchroniczna powinna mieć typ void jako zwracany.</value>
+    </data>
+  <data name="RBI0035MessageFormat" xml:space="preserve">
+        <value>Metoda „{0}” została oznaczona jako asynchroniczna, ale jej zwracany typ nie jest typem void</value>
+        <comment>{0} is the name of the method.</comment>
+    </data>
+  <data name="RBI0035Title" xml:space="preserve">
+        <value>Metoda asynchroniczna nie zwraca wartości typu void</value>
+    </data>
+  <!-- RBI0036 -->
+  <data name="RBI0036Description" xml:space="preserve">
+        <value>Metoda oznaczona jako metoda asynchroniczna powinna mieć co najmniej jeden parametr, który jest pełnomocnikiem.</value>
+    </data>
+  <data name="RBI0036MessageFormat" xml:space="preserve">
+        <value>Metoda „{0}” została oznaczona jako asynchroniczna, ale ma 0 parametrów, gdy wymagany jest co najmniej jeden parametr pełnomocnika</value>
+        <comment>{0} is the name of the method.</comment>
+    </data>
+  <data name="RBI0036Title" xml:space="preserve">
+        <value>Brak parametrów w metodzie asynchronicznej</value>
+    </data>
+  <!-- RBI0037 -->
+  <data name="RBI0037Description" xml:space="preserve">
+        <value>Metoda oznaczona jako metoda asynchroniczna powinna mieć swój ostatni parametr jako pełnomocnik.</value>
+    </data>
+  <data name="RBI0037MessageFormat" xml:space="preserve">
+        <value>Metoda „{0}” została oznaczona jako asynchroniczna, ale jej ostatni parametr nie jest pełnomocnikiem</value>
+        <comment>{0} is the name of the method.</comment>
+    </data>
+  <data name="RBI0037Title" xml:space="preserve">
+        <value>Ostatni parametr nie jest pełnomocnikiem</value>
+    </data>
+  <!-- RBI0038 -->
+  <data name="RBI0038Description" xml:space="preserve">
+        <value>Metoda, która mogłaby być asynchroniczna, nie została oznaczona jako asynchroniczna.</value>
+    </data>
+  <data name="RBI0038MessageFormat" xml:space="preserve">
+        <value>Metoda „{0}” nie została oznaczona jako asynchroniczna, ale może być</value>
+        <comment>{0} is the name of the method.</comment>
+    </data>
+  <data name="RBI0038Title" xml:space="preserve">
+        <value>W możliwej metodzie asynchronicznej brakuje flagi asynchronicznej</value>
+    </data>
+  <!-- RBI0039 -->
+  <data name="RBI0039Description" xml:space="preserve">
+        <value>Dwie metody oznaczone jako asynchroniczne spowodują taką samą nazwę asynchroniczną.</value>
+    </data>
+  <data name="RBI0039MessageFormat" xml:space="preserve">
+        <value>Nazwa asynchroniczna „{0}” używana przez „{1}” jest już używana przez „{2}”</value>
+        <comment>{0} is the name of the async method, {1} is the name of the sync method and {2} is the name of the first ocurrance.</comment>
+    </data>
+  <data name="RBI0039Title" xml:space="preserve">
+        <value>Zduplikowana nazwa metody asynchronicznej</value>
+    </data>
+  <!-- RBI0040 -->
+  <data name="RBI0040Description" xml:space="preserve">
+        <value>Nie podano typu wyniku ani nazwy typu wyniku dla metody asynchronicznej.</value>
+    </data>
+  <data name="RBI0040MessageFormat" xml:space="preserve">
+        <value>Metoda „{0}” została oznaczona jako asynchroniczne i ma wiele parametrów, ale nie udostępnia zwracanej nazwy typu. W przypadku metody asynchronicznej zostanie wygenerowana nienazwana krotka</value>
+        <comment>{0} is the name of the async method.</comment>
+    </data>
+  <data name="RBI0040Title" xml:space="preserve">
+        <value>Nie określono zwracanego typu</value>
+    </data>
+  <!-- RBI0040 -->
+  <data name="RBI0041Description" xml:space="preserve">
+        <value>Wbudowany konstruktor protokołu jest ukryty.</value>
+    </data>
+  <data name="RBI0041MessageFormat" xml:space="preserve">
+        <value>Klasa „{0}” zawiera konstruktor z selektorem „{1}”, który ukrywa wbudowany konstruktor z protokołu „{2}”</value>
+        <comment>{0} is the name of the class, {1} is the selector, {2} is the name of the protocol</comment>
+    </data>
+  <data name="RBI0041Title" xml:space="preserve">
+        <value>Nakładanie się konstruktora protokołu:</value>
+    </data>
+  <!-- RBI0042 -->
+  <data name="RBI0042Description" xml:space="preserve">
+        <value>Typy przejściowe (TransientString, TransientCFString, TransientCFObject) przydzielają pamięć natywną i muszą zostać zwolnione. Użyj słowa kluczowego „using”, aby zapewnić prawidłowe oczyszczenie.</value>
+    </data>
+  <data name="RBI0042MessageFormat" xml:space="preserve">
+        <value>Zmienna „{0}” typu „{1}” musi być zadeklarowana ze słowem kluczowym „using”, aby zapewnić prawidłowe zwolnienie zasobów natywnych</value>
+        <comment>{0} is the name of the variable, {1} is the type name.</comment>
+    </data>
+  <data name="RBI0042Title" xml:space="preserve">
+        <value>Typ jednorazowy przejściowy, który nie został zadeklarowany za pomocą słowa „using”</value>
     </data>
 </root>

@@ -9,11 +9,13 @@ using Microsoft.Build.Tasks;
 using System.Xml.Linq;
 
 namespace Xamarin.MacDev.Tasks {
+	[MSBuildMultiThreadableTask]
 	public class WriteItemsToFile : XamarinTask {
-		static readonly XNamespace XmlNs = XNamespace.Get ("http://schemas.microsoft.com/developer/msbuild/2003");
+		// These are computed properties instead of static fields, because static fields aren't allowed in multithreadable tasks.
+		static XNamespace XmlNs => XNamespace.Get ("http://schemas.microsoft.com/developer/msbuild/2003");
 
-		static readonly XName ProjectElementName = XmlNs + "Project";
-		static readonly XName ItemGroupElementName = XmlNs + "ItemGroup";
+		static XName ProjectElementName => XmlNs + "Project";
+		static XName ItemGroupElementName => XmlNs + "ItemGroup";
 		const string IncludeAttributeName = "Include";
 
 		#region Inputs
@@ -50,13 +52,16 @@ namespace Xamarin.MacDev.Tasks {
 					new XElement (ItemGroupElementName,
 						items.Select (item => CreateElementFromItem (item, itemName, includeMetadata)))));
 
-			if (overwrite && System.IO.File.Exists (file))
-				System.IO.File.Delete (file);
+			var path = GetFullPath (file);
 
-			if (!Directory.Exists (Path.GetDirectoryName (file)))
-				Directory.CreateDirectory (Path.GetDirectoryName (file)!);
+			if (overwrite && System.IO.File.Exists (path))
+				System.IO.File.Delete (path);
 
-			document.Save (file);
+			var directory = Path.GetDirectoryName (path);
+			if (!string.IsNullOrEmpty (directory))
+				Directory.CreateDirectory (directory);
+
+			document.Save (path);
 		}
 
 		static XElement CreateElementFromItem (ITaskItem item, string itemName, bool includeMetadata)

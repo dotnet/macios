@@ -99,6 +99,7 @@ namespace AppKit {
 		AutoHideToolbar = (1 << 11),
 		/// <summary>The floating overlay that assists in locating the pointer is disabled.</summary>
 		DisableCursorLocationAssistance = (1 << 12),
+		/// <summary>Interactions triggered by moving the pointer into a screen corner are disabled.</summary>
 		[Mac (27, 0)]
 		DisableScreenCornerInteractions = (1 << 15),
 	}

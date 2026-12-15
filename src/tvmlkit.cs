@@ -8,180 +8,285 @@ using UIKit;
 
 namespace TVMLKit {
 
+	/// <summary>Enumerates the types of colors in a TVML element.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVColorType : long {
+		/// <summary>No color.</summary>
 		None,
+		/// <summary>A single plain color.</summary>
 		Plain,
+		/// <summary>A linear gradient from top to bottom.</summary>
 		LinearGradientTopToBottom,
+		/// <summary>A linear gradient from left to right.</summary>
 		LinearGradientLeftToRight,
 	}
 
+	/// <summary>Enumerates the alignments of a TVML element.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVElementAlignment : long {
+		/// <summary>The alignment isn't defined.</summary>
 		Undefined,
+		/// <summary>Aligned to the left.</summary>
 		Left,
+		/// <summary>Aligned to the center.</summary>
 		Center,
+		/// <summary>Aligned to the right.</summary>
 		Right,
+		/// <summary>Aligned to the leading edge.</summary>
 		Leading,
+		/// <summary>Aligned to the trailing edge.</summary>
 		Trailing,
 	}
 
+	/// <summary>Enumerates the vertical alignments of the content of a TVML element.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVElementContentAlignment : long {
+		/// <summary>The alignment isn't defined.</summary>
 		Undefined,
+		/// <summary>Aligned to the top.</summary>
 		Top,
+		/// <summary>Aligned to the center.</summary>
 		Center,
+		/// <summary>Aligned to the bottom.</summary>
 		Bottom,
 	}
 
+	/// <summary>Enumerates the positions of a TVML element.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVElementPosition : long {
+		/// <summary>The position isn't defined.</summary>
 		Undefined,
+		/// <summary>The center.</summary>
 		Center,
+		/// <summary>The top.</summary>
 		Top,
+		/// <summary>The bottom.</summary>
 		Bottom,
+		/// <summary>The left.</summary>
 		Left,
+		/// <summary>The right.</summary>
 		Right,
+		/// <summary>The top left.</summary>
 		TopLeft,
+		/// <summary>The top right.</summary>
 		TopRight,
+		/// <summary>The bottom left.</summary>
 		BottomLeft,
+		/// <summary>The bottom right.</summary>
 		BottomRight,
+		/// <summary>The header.</summary>
 		Header,
+		/// <summary>The footer.</summary>
 		Footer,
+		/// <summary>The leading edge.</summary>
 		Leading,
+		/// <summary>The trailing edge.</summary>
 		Trailing,
+		/// <summary>The top leading corner.</summary>
 		TopLeading,
+		/// <summary>The top trailing corner.</summary>
 		TopTrailing,
+		/// <summary>The bottom leading corner.</summary>
 		BottomLeading,
+		/// <summary>The bottom trailing corner.</summary>
 		BottomTrailing,
 	}
 
+	/// <summary>Enumerates the types of events on a TVML element.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVElementEventType : long {
+		/// <summary>The user pressed the Play button.</summary>
 		Play = 1,
+		/// <summary>The user selected the element.</summary>
 		Select,
+		/// <summary>The user pressed and held the select button on the element.</summary>
 		HoldSelect,
+		/// <summary>The element was highlighted.</summary>
 		Highlight,
+		/// <summary>The element changed.</summary>
 		Change,
 	}
 
+	/// <summary>Enumerates which parts of a TVML element need to be updated.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVElementUpdateType : long {
+		/// <summary>No update is needed.</summary>
 		None,
+		/// <summary>An element in the subtree changed, without changing the order of the element's immediate children.</summary>
 		Subtree,
+		/// <summary>The styles may have changed because media queries were evaluated again.</summary>
 		Styles,
+		/// <summary>Children were added, removed, or replaced, so their order changed.</summary>
 		Children,
+		/// <summary>The element and its subtree changed.</summary>
 		Self,
 	}
 
+	/// <summary>Enumerates the properties of a TVML element that can be reset.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVElementResettableProperty : long {
+		/// <summary>The update type.</summary>
 		UpdateType,
+		/// <summary>The automatic highlight identifier.</summary>
 		AutoHighlightIdentifier,
 	}
 
+	/// <summary>Enumerates the types of images in a TVML element.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVImageType : long {
+		/// <summary>A regular image.</summary>
 		Image,
+		/// <summary>A full-screen image.</summary>
 		Fullscreen,
+		/// <summary>A decorative image.</summary>
 		Decoration,
+		/// <summary>A hero image.</summary>
 		Hero,
 	}
 
+	/// <summary>Enumerates the errors reported by TVMLKit.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	[ErrorDomain ("TVMLKitErrorDomain")]
 	public enum TVMLKitError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
+		/// <summary>The Internet isn't available.</summary>
 		InternetUnavailable,
+		/// <summary>The app failed to launch.</summary>
 		FailedToLaunch,
+		/// <summary>The last error code. This is a marker value and isn't returned as an error.</summary>
 		Last,
 	}
 
+	/// <summary>Enumerates the value types of a TVML view element style.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVViewElementStyleType : long {
+		/// <summary>An integer.</summary>
 		Integer = 1,
+		/// <summary>A double.</summary>
 		Double,
+		/// <summary>A point.</summary>
 		Point,
+		/// <summary>A string.</summary>
 		String,
+		/// <summary>A color.</summary>
 		Color,
+		/// <summary>A URL.</summary>
 		Url,
+		/// <summary>A transform.</summary>
 		Transform,
+		/// <summary>Edge insets.</summary>
 		EdgeInsets,
 	}
 
+	/// <summary>Enumerates the styles of a TVML text element.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVTextElementStyle : long {
+		/// <summary>No style.</summary>
 		None,
+		/// <summary>A title.</summary>
 		Title,
+		/// <summary>A subtitle.</summary>
 		Subtitle,
+		/// <summary>A description.</summary>
 		Description,
+		/// <summary>A decoration.</summary>
 		Decoration,
 	}
 
+	/// <summary>Enumerates the states of playback.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVPlaybackState : long {
+		/// <summary>The state isn't defined.</summary>
 		Undefined,
+		/// <summary>Playback is about to begin.</summary>
 		Begin,
+		/// <summary>The media is loading.</summary>
 		Loading,
+		/// <summary>The media is playing.</summary>
 		Playing,
+		/// <summary>Playback is paused.</summary>
 		Paused,
+		/// <summary>Playback is scanning.</summary>
 		Scanning,
+		/// <summary>Playback is fast-forwarding.</summary>
 		FastForwarding,
+		/// <summary>Playback is rewinding.</summary>
 		Rewinding,
+		/// <summary>Playback has ended.</summary>
 		End,
 	}
 
+	/// <summary>Enumerates the repeat modes of a playlist.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVPlaylistRepeatMode : long {
+		/// <summary>The playlist doesn't repeat.</summary>
 		None = 0,
+		/// <summary>The whole playlist repeats.</summary>
 		All,
+		/// <summary>The current item repeats.</summary>
 		One,
 	}
 
+	/// <summary>Enumerates what happens when playback reaches the end of a playlist.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	public enum TVPlaylistEndAction : long {
+		/// <summary>Playback stops.</summary>
 		Stop = 0,
+		/// <summary>Playback pauses.</summary>
 		Pause,
+		/// <summary>Playback waits for more items to be added.</summary>
 		WaitForMoreItems,
 	}
 
+	/// <summary>Enumerates the types of media items.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	public enum TVMediaItemType {
 		// NS_TYPED_EXTENSIBLE_ENUM
+		/// <summary>The type is a custom value that isn't known.</summary>
 		[DefaultEnumValue]
 		UnknownCustomExtension = -1,
+		/// <summary>No type.</summary>
 		None,
+		/// <summary>An audio item.</summary>
 		[Field ("TVMediaItemTypeAudio")]
 		Audio,
+		/// <summary>A video item.</summary>
 		[Field ("TVMediaItemTypeVideo")]
 		Video,
 	}
 
+	/// <summary>Enumerates the domains of content ratings of a media item.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	public enum TVMediaItemContentRatingDomain {
 		// NS_TYPED_EXTENSIBLE_ENUM
+		/// <summary>The domain is a custom value that isn't known.</summary>
 		[DefaultEnumValue]
 		UnknownCustomExtension = -1,
+		/// <summary>No domain.</summary>
 		[Field (null)] // property is nullable
 		None,
+		/// <summary>The movie domain.</summary>
 		[Field ("TVMediaItemContentRatingDomainMovie")]
 		Movie,
+		/// <summary>The TV show domain.</summary>
 		[Field ("TVMediaItemContentRatingDomainTVShow")]
 		TVShow,
+		/// <summary>The music domain.</summary>
 		[Field ("TVMediaItemContentRatingDomainMusic")]
 		Music,
 	}
@@ -687,11 +792,14 @@ namespace TVMLKit {
 		void Present (bool animated);
 	}
 
+	/// <summary>Enumerates the errors that can occur when working with a TVML document.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	[Native]
 	[ErrorDomain ("TVDocumentErrorDomain")]
 	public enum TVDocumentError : long {
+		/// <summary>The operation failed.</summary>
 		Failed,
+		/// <summary>The operation was canceled.</summary>
 		Cancelled,
 	}
 
@@ -791,22 +899,31 @@ namespace TVMLKit {
 		bool HandleEvent (TVDocumentViewController documentViewController, NSString /* TVDocumentEvent */ @event, TVViewElement element);
 	}
 
+	/// <summary>Enumerates the events that can be dispatched for a TVML document.</summary>
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use SwiftUI or UIKit instead.")]
 	enum TVDocumentEvent {
+		/// <summary>The user pressed the Play button.</summary>
 		[Field ("TVDocumentEventPlay")]
 		Play,
+		/// <summary>The user selected an element.</summary>
 		[Field ("TVDocumentEventSelect")]
 		Select,
+		/// <summary>The user pressed and held the select button on an element.</summary>
 		[Field ("TVDocumentEventHoldSelect")]
 		HoldSelect,
+		/// <summary>An element was highlighted.</summary>
 		[Field ("TVDocumentEventHighlight")]
 		Highlight,
+		/// <summary>The document was loaded.</summary>
 		[Field ("TVDocumentEventLoad")]
 		Load,
+		/// <summary>The document was unloaded.</summary>
 		[Field ("TVDocumentEventUnload")]
 		Unload,
+		/// <summary>The document appeared.</summary>
 		[Field ("TVDocumentEventAppear")]
 		Appear,
+		/// <summary>The document disappeared.</summary>
 		[Field ("TVDocumentEventDisappear")]
 		Disappear,
 	}

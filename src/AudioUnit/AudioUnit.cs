@@ -1448,17 +1448,17 @@ namespace AudioUnit {
 	}
 #endif // !COREBUILD
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the types of render events.</summary>
 	public enum AURenderEventType : byte {
-		/// <summary>To be added.</summary>
+		/// <summary>A parameter change that takes effect immediately.</summary>
 		Parameter = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A parameter change that ramps over time.</summary>
 		ParameterRamp = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>A MIDI 1.0 event.</summary>
 		Midi = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>A MIDI system exclusive (SysEx) event.</summary>
 		MidiSysEx = 9,
+		/// <summary>A MIDI event list, which can contain MIDI 1.0 and MIDI 2.0 events.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("tvos")]
 		[SupportedOSPlatform ("macos")]

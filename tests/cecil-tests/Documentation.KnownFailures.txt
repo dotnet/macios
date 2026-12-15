@@ -103,7 +103,6 @@ F:AudioToolbox.MidiData.data
 F:AudioToolbox.MidiData.len
 F:AudioToolbox.MidiData.start
 F:AudioUnit.AudioComponentValidationParameter.LoadOutOfProcess
-F:AudioUnit.AURenderEventType.MidiEventList
 F:AuthenticationServices.ASExtensionErrorCode.MatchedExcludedCredential
 F:AuthenticationServices.ASWebAuthenticationSessionErrorCode.PresentationContextInvalid
 F:AuthenticationServices.ASWebAuthenticationSessionErrorCode.PresentationContextNotProvided

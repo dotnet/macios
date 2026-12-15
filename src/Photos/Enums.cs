@@ -221,24 +221,29 @@ namespace Photos {
 		/// <summary>A smart album that groups Live Photo images.</summary>
 		[MacCatalyst (13, 1)]
 		SmartAlbumLivePhotos = 213,
-		/// <summary>To be added.</summary>
+		/// <summary>A smart album that holds all the animated images, such as GIFs, in the library.</summary>
 		[MacCatalyst (13, 1)]
 		SmartAlbumAnimated = 214,
-		/// <summary>To be added.</summary>
+		/// <summary>A smart album that holds all the Live Photos that use the long exposure effect.</summary>
 		[MacCatalyst (13, 1)]
 		SmartAlbumLongExposures = 215,
+		/// <summary>A smart album that holds the assets that couldn't be uploaded to iCloud Photos.</summary>
 		[MacCatalyst (13, 1)]
 		SmartAlbumUnableToUpload = 216,
+		/// <summary>A smart album that holds all the RAW photos in the library.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		SmartAlbumRAW = 217,
+		/// <summary>A smart album that holds all the videos recorded in Cinematic mode.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		SmartAlbumCinematic = 218,
+		/// <summary>A smart album that holds all the spatial photos and videos in the library.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		SmartAlbumSpatial = 219,
+		/// <summary>A smart album that holds all the screen recordings in the library.</summary>
 		[iOS (14, 0), MacCatalyst (14, 0), TV (14, 0)]
 		SmartAlbumScreenRecordings = 220,
 
-		/// <summary>A bitmask of all possible subtypes.</summary>
+		/// <summary>Matches any asset collection subtype. Use this value when fetching asset collections of any subtype.</summary>
 		Any = Int64.MaxValue,
 	}
 

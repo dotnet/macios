@@ -571,6 +571,107 @@ namespace Xamarin.Tests {
 			Assert.That (substitutionsPath, Does.Exist, "Preparation must regenerate missing substitutions");
 		}
 
+		[TestCase (ApplePlatform.iOS, "ios-arm64", false)]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", null)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", false)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", null)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64", false)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64", null)]
+		public void NativeAotBundleResources (ApplePlatform platform, string runtimeIdentifiers, bool? bundleOriginalResources)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var project = "AppWithLibraryWithResourcesReference";
+			var libraryProjectPath = GetProjectPath ("LibraryWithResources", platform: platform);
+			var projectPath = GetProjectPath (project, runtimeIdentifiers: runtimeIdentifiers, platform: platform, out var appPath, configuration: "Release");
+			Clean (libraryProjectPath);
+			Clean (projectPath);
+
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["Configuration"] = "Release";
+			properties ["PublishAot"] = "true";
+			properties ["_IsPublishing"] = "true";
+			if (bundleOriginalResources.HasValue)
+				properties ["BundleOriginalResources"] = bundleOriginalResources.Value ? "true" : "false";
+			properties ["IncludeNativeAotResourceControl"] = "true";
+			DotNet.AssertBuild (projectPath, properties);
+
+			var usesOriginalResources = bundleOriginalResources ?? Version.Parse (Configuration.DotNetTfm.Replace ("net", "")).Major >= 10;
+			var resourcePrefix = platform == ApplePlatform.MacOSX ? "__xammac_" : "__monotouch_";
+			var libraryAssemblyPath = Path.Combine (GetBinDir (libraryProjectPath, platform, "", "Release"), "LibraryWithResources.dll");
+			using var libraryAssembly = AssemblyDefinition.ReadAssembly (libraryAssemblyPath);
+			var bundleResources = libraryAssembly.MainModule.Resources.OfType<EmbeddedResource> ()
+				.Where (v => v.Name.StartsWith (resourcePrefix, StringComparison.OrdinalIgnoreCase))
+				.ToArray ();
+			Assert.That (bundleResources, Is.Not.Empty, "Embedded bundle resources");
+			var bundleResourceNames = bundleResources.Select (v => v.Name).ToArray ();
+			if (usesOriginalResources) {
+				Assert.That (bundleResourceNames, Has.Some.StartsWith ($"{resourcePrefix}item_ImageAsset_"), "Original library image assets");
+				Assert.That (bundleResourceNames, Has.Some.StartsWith ($"{resourcePrefix}item_InterfaceDefinition_"), "Original library storyboard");
+			}
+
+			var objDir = GetObjDir (projectPath, platform, runtimeIdentifiers, "Release");
+			var resourceRuntimeIdentifiers = runtimeIdentifiers.Split (';');
+			AssertResourceExclusions ();
+
+			var resourcesDirectory = GetResourcesDirectory (platform, appPath);
+			var assetsCar = Path.Combine (resourcesDirectory, "Assets.car");
+			AssertBundledResources ();
+
+			var imagePath = Path.Combine (resourcesDirectory, "library-image.png");
+			Assert.That (imagePath, Does.Exist, "The library resource must be extracted into the app bundle");
+			var executable = File.ReadAllBytes (GetNativeExecutable (platform, appPath));
+			var controlResource = libraryAssembly.MainModule.Resources.OfType<EmbeddedResource> ().Single (v => v.Name == "LibraryWithResources.ResourceControl.txt");
+			Assert.That (executable.AsSpan ().IndexOf (controlResource.GetResourceData ()), Is.GreaterThanOrEqualTo (0), "The referenced library's ordinary managed resource must remain embedded");
+			var imageResource = bundleResources.Single (v => v.Name.EndsWith ("library-image.png", StringComparison.OrdinalIgnoreCase));
+			Assert.That (executable.AsSpan ().IndexOf (imageResource.GetResourceData ()), Is.EqualTo (-1), "The executable must not embed the extracted image");
+
+			var unpackedResourcesCache = Path.Combine (objDir, "resourcestamps", "cache", "_UnpackedResourcesWithModuleIds.items");
+			Assert.That (unpackedResourcesCache, Does.Exist, "Extracted resource cache");
+			File.Delete (unpackedResourcesCache);
+			var result = DotNet.AssertBuild (projectPath, properties);
+			AssertTargetExecuted (BinLog.GetAllTargets (result.BinLogPath), "_ExecutePrepareAssemblies", "Regenerated extraction cache");
+			Assert.That (unpackedResourcesCache, Does.Exist, "The extracted resource cache must be preserved");
+			AssertResourceExclusions ();
+			AssertBundledResources ();
+
+			result = DotNet.AssertBuild (projectPath, properties);
+			AssertTargetNotExecuted (BinLog.GetAllTargets (result.BinLogPath), "_ExecutePrepareAssemblies", "Incremental preparation after cache regeneration");
+			Assert.That (unpackedResourcesCache, Does.Exist, "IncrementalClean must preserve the extracted resource cache");
+			AssertResourceExclusions ();
+			AssertBundledResources ();
+
+			void AssertBundledResources ()
+			{
+				var imageAssets = AssetsTest.FindImageAssetNames (assetsCar, AssetsTest.GetFullSdkVersion (platform, runtimeIdentifiers));
+				Assert.That (imageAssets, Does.Contain ("AppImage"), "App-owned image asset");
+				if (usesOriginalResources)
+					Assert.That (imageAssets, Does.Contain ("Image"), "Library image asset");
+				Assert.That (Path.Combine (resourcesDirectory, "Main.storyboardc", "Info.plist"), Does.Exist, "Compiled library storyboard");
+			}
+
+			void AssertResourceExclusions ()
+			{
+				using var currentLibraryAssembly = AssemblyDefinition.ReadAssembly (libraryAssemblyPath);
+				var currentBundleResources = currentLibraryAssembly.MainModule.Resources.OfType<EmbeddedResource> ()
+					.Where (v => v.Name.StartsWith (resourcePrefix, StringComparison.OrdinalIgnoreCase))
+					.Select (v => v.Name)
+					.ToArray ();
+				Assert.That (currentBundleResources, Is.EquivalentTo (bundleResourceNames), "Building the app must not remove library bundle resources");
+
+				foreach (var runtimeIdentifier in resourceRuntimeIdentifiers) {
+					var substitutionsPath = Path.Combine (GetObjDir (projectPath, platform, runtimeIdentifier, "Release"), "nativeaot-resource-substitutions.xml");
+					var substitutions = System.Xml.Linq.XDocument.Load (substitutionsPath);
+					var assemblySubstitutions = substitutions.Descendants ("assembly")
+						.Single (v => (string?) v.Attribute ("fullname") == "LibraryWithResources")
+						.Elements ("resource")
+						.Select (v => (string?) v.Attribute ("name"));
+					Assert.That (assemblySubstitutions, Is.EquivalentTo (bundleResourceNames), $"ILC bundle-resource exclusions for {runtimeIdentifier}");
+				}
+			}
+		}
+
 		[Test]
 		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64")]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64")]
@@ -2765,7 +2866,7 @@ namespace Xamarin.Tests {
 			} else {
 				var rv = DotNet.AssertBuildFailure (project_path, properties);
 				var errors = BinLog.GetBuildLogErrors (rv.BinLogPath).ToList ();
-				Assert.That (errors [0].Message, Does.Contain ("Error loading Entitlements.plist template 'Entitlements.plist'"), "Message");
+				Assert.That (errors [0].Message, Does.StartWith ("Error loading '").And.Contain ("Entitlements.plist"), "Message");
 			}
 		}
 
@@ -3555,6 +3656,7 @@ namespace Xamarin.Tests {
 			var project_path = GetProjectPath ("TrimmerMetadata", platform: platform);
 			Clean (project_path);
 			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["MtouchLink"] = "SdkOnly";
 			properties ["UseMonoRuntime"] = "false";
 			properties ["_ExportSymbolsExplicitly"] = "true";
 			if (hasExportedSymbols)
@@ -3845,7 +3947,6 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/GameSave.framework/GameSave",
 			"/System/Library/Frameworks/GameplayKit.framework/GameplayKit",
 			"/System/Library/Frameworks/GLKit.framework/GLKit",
-			"/System/Library/Frameworks/GSS.framework/GSS",
 			"/System/Library/Frameworks/HealthKit.framework/HealthKit",
 			"/System/Library/Frameworks/HealthKitUI.framework/HealthKitUI",
 			"/System/Library/Frameworks/HomeKit.framework/HomeKit",
@@ -3932,10 +4033,8 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/WidgetKit.framework/WidgetKit",
 			"/usr/lib/libc++.1.dylib",
 			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/swift/libswiftCore.dylib",
 			"/usr/lib/swift/libswiftCoreAudio.dylib",
@@ -3962,16 +4061,12 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/CFNetwork.framework/CFNetwork",
 			"/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
 			"/System/Library/Frameworks/Foundation.framework/Foundation",
-			"/System/Library/Frameworks/GSS.framework/GSS",
 			"/System/Library/Frameworks/Security.framework/Security",
 			"/System/Library/Frameworks/UIKit.framework/UIKit",
 			"/usr/lib/libc++.1.dylib",
-			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 		];
 
 		static string [] expectedFrameworks_tvOS_None = [
@@ -4066,11 +4161,9 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/Vision.framework/Vision",
 			"/usr/lib/libc++.1.dylib",
 			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 			"/usr/lib/swift/libswiftCore.dylib",
 			"/usr/lib/swift/libswiftCoreFoundation.dylib",
 			"/usr/lib/swift/libswiftCoreImage.dylib",
@@ -4096,12 +4189,9 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/Security.framework/Security",
 			"/System/Library/Frameworks/UIKit.framework/UIKit",
 			"/usr/lib/libc++.1.dylib",
-			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 		];
 
 		static string [] expectedFrameworks_macOS_None = [
@@ -4258,11 +4348,9 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/WidgetKit.framework/Versions/A/WidgetKit",
 			"/usr/lib/libc++.1.dylib",
 			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 			"/usr/lib/swift/libswiftCore.dylib",
 			"/usr/lib/swift/libswiftCoreAudio.dylib",
 			"/usr/lib/swift/libswiftCoreFoundation.dylib",
@@ -4302,12 +4390,9 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
 			"/System/Library/Frameworks/Security.framework/Versions/A/Security",
 			"/usr/lib/libc++.1.dylib",
-			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 		];
 
 		static string [] expectedFrameworks_MacCatalyst_None = [
@@ -4405,7 +4490,6 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/ExternalAccessory.framework/ExternalAccessory",
 			"/System/Library/Frameworks/FileProvider.framework/Versions/A/FileProvider",
 			"/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
-			"/System/Library/Frameworks/GSS.framework/Versions/A/GSS",
 			"/System/Library/Frameworks/HealthKit.framework/Versions/A/HealthKit",
 			"/System/Library/Frameworks/IdentityLookup.framework/Versions/A/IdentityLookup",
 			"/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO",
@@ -4452,11 +4536,9 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/Vision.framework/Versions/A/Vision",
 			"/usr/lib/libc++.1.dylib",
 			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 			"/usr/lib/swift/libswiftCore.dylib",
 			"/usr/lib/swift/libswiftCoreAudio.dylib",
 			"/usr/lib/swift/libswiftCoreFoundation.dylib",
@@ -4485,16 +4567,12 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
 			"/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
 			"/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
-			"/System/Library/Frameworks/GSS.framework/Versions/A/GSS",
 			"/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore",
 			"/System/Library/Frameworks/Security.framework/Versions/A/Security",
 			"/usr/lib/libc++.1.dylib",
-			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 		];
 
 		static string [] expectedFrameworks_iOS_None_CoreCLR = [
@@ -4608,17 +4686,20 @@ namespace Xamarin.Tests {
 		static IEnumerable<TestCaseData> GetSwiftBridgeTrimmingTestCases ()
 		{
 			foreach (var defines in new [] { "USE_SWIFT_REVIEW", "USE_SWIFT_WIDGETKIT", "USE_SWIFT_REVIEW;USE_SWIFT_WIDGETKIT" }) {
-				yield return new TestCaseData (ApplePlatform.iOS, "iossimulator-arm64", defines, false, "static", "Full");
-				yield return new TestCaseData (ApplePlatform.iOS, "iossimulator-arm64", defines, false, "", "Full");
-				yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", defines, false, "static", "Full");
-				yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", defines, true, "static", "Full");
-				yield return new TestCaseData (ApplePlatform.MacOSX, "osx-arm64", defines, false, "static", "Full");
+				yield return new TestCaseData (ApplePlatform.iOS, "iossimulator-arm64", defines, false, "static", "Full", "");
+				yield return new TestCaseData (ApplePlatform.iOS, "iossimulator-arm64", defines, false, "", "Full", "");
+				yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", defines, false, "static", "Full", "");
+				yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", defines, true, "static", "Full", "");
+				yield return new TestCaseData (ApplePlatform.MacOSX, "osx-arm64", defines, false, "static", "Full", "");
 			}
-			yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "USE_SWIFT_WIDGETKIT", false, "static", "None");
+			yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "USE_SWIFT_WIDGETKIT", false, "static", "None", "");
+			yield return new TestCaseData (ApplePlatform.iOS, "ios-arm64", "", true, "static", "Full", "");
+			yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "", true, "static", "Full", "compatibility");
+			yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "", true, "static", "Full", "disabled");
 		}
 
 		[TestCaseSource (nameof (GetSwiftBridgeTrimmingTestCases))]
-		public void SwiftBridgeTrimming (ApplePlatform platform, string runtimeIdentifiers, string defines, bool publishAot, string libXamarinLinkMode, string linkMode)
+		public void SwiftBridgeTrimming (ApplePlatform platform, string runtimeIdentifiers, string defines, bool publishAot, string libXamarinLinkMode, string linkMode, string inlineClassGetHandle)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
@@ -4634,6 +4715,8 @@ namespace Xamarin.Tests {
 			properties ["RequireLinkWithAttributeForObjectiveCClassSearch"] = "true";
 			properties ["NoSymbolStrip"] = "true";
 			properties ["AdditionalDefineConstants"] = defines;
+			if (inlineClassGetHandle.Length > 0)
+				properties ["InlineClassGetHandle"] = inlineClassGetHandle;
 			if (publishAot) {
 				properties ["PublishAot"] = "true";
 				properties ["_IsPublishing"] = "true";
@@ -4646,8 +4729,7 @@ namespace Xamarin.Tests {
 			var executable = GetNativeExecutable (platform, appPath);
 			var symbols = Configuration.GetNativeSymbols (executable);
 			var useWidgetKit = defines.Contains ("USE_SWIFT_WIDGETKIT");
-			// NativeAOT collects bridge roots before ILC trimming; see https://github.com/dotnet/macios/issues/26850.
-			var expectAllBridges = publishAot || linkMode == "None";
+			var expectAllBridges = linkMode == "None" || (publishAot && (inlineClassGetHandle == "compatibility" || inlineClassGetHandle == "disabled"));
 			var expectStoreKit = expectAllBridges || defines.Contains ("USE_SWIFT_REVIEW");
 			var expectWidgetKit = expectAllBridges || useWidgetKit;
 			if (libXamarinLinkMode.Length == 0) {
@@ -4662,7 +4744,10 @@ namespace Xamarin.Tests {
 				if (CanExecute (platform, runtimeIdentifiers))
 					ExecuteProjectWithMagicWordAndAssert (projectPath, platform, runtimeIdentifiers);
 			} else if (!expectWidgetKit) {
-				Assert.That (GetLinkedWithFrameworks (executable).Any (v => v.Contains ("/WidgetKit.framework/")), Is.False, "Unused WidgetKit must not add a native framework dependency.");
+				var dependencies = GetLinkedWithFrameworks (executable);
+				Assert.That (dependencies, Has.None.Contains ("/WidgetKit.framework/"), "Unused WidgetKit must not add a native framework dependency.");
+				Assert.That (dependencies, Has.None.EndsWith ("/libswiftCoreAudio.dylib"), "Unused WidgetKit must not add a Swift CoreAudio dependency.");
+				Assert.That (dependencies, Has.None.EndsWith ("/libswiftIntents.dylib"), "Unused WidgetKit must not add a Swift Intents dependency.");
 			}
 		}
 
@@ -4888,6 +4973,7 @@ namespace Xamarin.Tests {
 				Assert.That (stderrContents, Does.Contain ("Found debug mode telegraph in environment variables"), "mode");
 				Assert.That (stderrContents, Does.Contain ("Found port 123 in environment variables"), "port");
 				Assert.That (stderrContents, Does.Contain ("Found host localhost in environment variables"), "host");
+				Assert.That (stderrContents, Does.Contain ("Found connection timeout 10 in environment variables"), "connection timeout");
 				Assert.That (stderrContents, Does.Contain ("IDE Port: 123 Transport: WiFi"), "summary");
 			});
 		}

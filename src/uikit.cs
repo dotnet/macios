@@ -10092,13 +10092,13 @@ namespace UIKit {
 		[Export ("insertDictationResult:")]
 		void InsertDictationResult (NSArray dictationResult);
 
-		/// <param name="range">A UITextRange object indicating the range of a document's text.</param>
-		/// <summary>Gets an array of selection rects that corresponds to a text range.</summary>
-		/// <returns>An array of selection rects.</returns>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Gets the selection rectangles for a text range.</summary>
+		/// <param name="range">The text range to get selection rectangles for. UIKit may pass <see langword="null" />.</param>
+		/// <returns>The selection rectangles for the range.</returns>
+		/// <remarks>The managed binding doesn't reject a <see langword="null" /> range; it passes it to the native implementation. When overriding this method in a <see cref="UIKit.UITextView" /> subclass, you can pass a <see langword="null" /> range to the base implementation on iOS, tvOS, and Mac Catalyst 26.0 or later. On earlier Mac Catalyst versions, UIKit throws an <c>NSInternalInconsistencyException</c> for a <see langword="null" /> range.</remarks>
 		[Abstract]
 		[Export ("selectionRectsForRange:")]
-		UITextSelectionRect [] GetSelectionRects (UITextRange range);
+		UITextSelectionRect [] GetSelectionRects ([NullAllowed] UITextRange range);
 
 		/// <param name="inRange">To be added.</param>
 		/// <param name="replacementText">To be added.</param>
@@ -11999,6 +11999,17 @@ namespace UIKit {
 		[MacCatalyst (14, 0)]
 		[Export ("menuAttachmentPointForConfiguration:")]
 		CGPoint GetMenuAttachmentPoint (UIContextMenuConfiguration configuration);
+
+		// Redeclare the inlined protocol methods because only UIControl requires super.
+		[TV (17, 0), iOS (14, 0), MacCatalyst (14, 0)]
+		[RequiresSuper]
+		[Export ("contextMenuInteraction:willDisplayMenuForConfiguration:animator:")]
+		new void WillDisplayMenu (UIContextMenuInteraction interaction, UIContextMenuConfiguration configuration, [NullAllowed] IUIContextMenuInteractionAnimating animator);
+
+		[TV (17, 0), iOS (14, 0), MacCatalyst (14, 0)]
+		[RequiresSuper]
+		[Export ("contextMenuInteraction:willEndForConfiguration:animator:")]
+		new void WillEnd (UIContextMenuInteraction interaction, UIContextMenuConfiguration configuration, [NullAllowed] IUIContextMenuInteractionAnimating animator);
 
 		[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
 		[NullAllowed, Export ("toolTip")]

@@ -88,7 +88,7 @@ namespace Xamarin.MacDev.Tasks {
 					item.CopyMetadataTo (newItem);
 					newItem.SetMetadata ("RecursiveDir", recursiveDir);
 					newItem.SetMetadata ("OriginalItemSpec", item.ItemSpec);
-					if (IncludeLastWriteTime)
+					if (IncludeLastWriteTime && (File.GetAttributes (entry) & FileAttributes.Directory) == 0)
 						newItem.SetMetadata ("LastWriteTimeUtc", File.GetLastWriteTimeUtc (entry).Ticks.ToString (CultureInfo.InvariantCulture));
 					if (IncludeUnixFileMode) {
 						var mode = PathUtils.GetFileMode (entry);

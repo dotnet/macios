@@ -51694,7 +51694,6 @@ T:WebKit.DomDocumentType
 T:WebKit.DomElement
 T:WebKit.DomEntityReference
 T:WebKit.DomEvent
-T:WebKit.DomEventPhase
 T:WebKit.DomFile
 T:WebKit.DomFileList
 T:WebKit.DomHtmlAnchorElement

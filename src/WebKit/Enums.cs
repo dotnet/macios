@@ -121,14 +121,15 @@ namespace WebKit {
 		PrimaryWebBrowser,
 	}
 
+	/// <summary>Enumerates the phases of DOM event dispatch.</summary>
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Deprecated (PlatformName.MacOSX, 10, 14, message: "No longer supported.")]
 	public enum DomEventPhase : ushort {
-		/// <summary>To be added.</summary>
+		/// <summary>The event is going down through the ancestors of the target, before it reaches the target.</summary>
 		Capturing = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The event has reached its target.</summary>
 		AtTarget,
-		/// <summary>To be added.</summary>
+		/// <summary>The event is going back up through the ancestors of the target.</summary>
 		Bubbling,
 	}
 

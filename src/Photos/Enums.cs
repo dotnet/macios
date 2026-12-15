@@ -414,13 +414,13 @@ namespace Photos {
 		/// <summary>Original video data for a Live Photo.</summary>
 		[MacCatalyst (13, 1)]
 		PairedVideo = 9,
-		/// <summary>The current video data for a Live Photo, including any edits, in the highest quality and size available.</summary>
+		/// <summary>The current video data for an edited Live Photo, rendered with the edits applied.</summary>
 		[MacCatalyst (13, 1)]
 		FullSizePairedVideo = 10,
-		/// <summary>An unaltered copy of the original video data for a Live Photo, used to reconstruct edits.</summary>
+		/// <summary>The unaltered video data for a Live Photo that was used as the input to the most recent edit.</summary>
 		[MacCatalyst (13, 1)]
 		AdjustmentBasePairedVideo = 11,
-		/// <summary>An unaltered copy of the original video, used to reconstruct edits.</summary>
+		/// <summary>The unaltered video data that was used as the input to the most recent edit.</summary>
 		[MacCatalyst (13, 1)]
 		AdjustmentBaseVideo = 12,
 		/// <summary>A temporary, lower-quality photo that's used while the final photo is still being processed.</summary>

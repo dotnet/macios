@@ -1,0 +1,224 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.IO;
+using System.Text.Json;
+using System.Threading.Tasks;
+using Microsoft.DotNet.XHarness.Common.CLI;
+using Microsoft.DotNet.XHarness.Common.Execution;
+using Microsoft.DotNet.XHarness.Common.Logging;
+using Microsoft.DotNet.XHarness.iOS.Shared.Execution;
+using Microsoft.DotNet.XHarness.iOS.Shared.Logging;
+using Microsoft.DotNet.XHarness.iOS.Shared.Utilities;
+
+namespace Xharness {
+	sealed class SimulatorServiceRecovery (IMlaunchProcessManager processManager, ILogs logs, ILog log, string udid, bool canRestartService) {
+		const string ServiceLabel = "com.apple.CoreSimulator.CoreSimulatorService";
+		static readonly TimeSpan queryTimeout = TimeSpan.FromSeconds (15);
+
+		public async Task EnableVerboseLoggingAsync ()
+		{
+			await RetryOnTimeoutAsync (async () => {
+				using var process = new Process ();
+				var args = new MlaunchArguments {
+					new SimulatorUDIDArgument (udid),
+					new LaunchSimulatorArgument (),
+				};
+				var timeout = TimeSpan.FromSeconds (30);
+				var execution = processManager.RunAsync (process, args, log, timeout + queryTimeout, verbosity: 2, diagnostics: false);
+				await WaitForCommandAsync (process, execution, timeout, "mlaunch boot");
+
+				await RunSimctlAsync (log, queryTimeout, "logverbose", udid, "enable");
+				await RunSimctlAsync (log, TimeSpan.FromMinutes (1), "shutdown", udid);
+				await WaitForShutdownAsync ();
+			});
+		}
+
+		public async Task DisableVerboseLoggingAsync ()
+		{
+			try {
+				await RetryOnTimeoutAsync (() => RunSimctlAsync (log, queryTimeout, "logverbose", udid, "disable"));
+			} catch (Exception ex) when (ex is TimeoutException or InvalidOperationException or Win32Exception) {
+				log.WriteLine ($"Could not disable verbose simulator logging: {ex.Message}");
+			}
+		}
+
+		public async Task<bool> IsServiceUnresponsiveAsync (Process mlaunch)
+		{
+			try {
+				using var output = new MemoryLog { Timestamp = false };
+				await ListDeviceAsync (output);
+				return false;
+			} catch (TimeoutException ex) {
+				log.WriteLine (ex.Message);
+				await SampleCommandAsync (mlaunch, "mlaunch");
+				return true;
+			} catch (Exception ex) when (ex is InvalidOperationException or Win32Exception) {
+				log.WriteLine ($"Could not check whether CoreSimulatorService is responding: {ex.Message}");
+				return false;
+			}
+		}
+
+		public async Task<bool> TryRestartServiceAsync ()
+		{
+			if (!canRestartService) {
+				log.WriteLine ("Automatic restart of CoreSimulatorService is only enabled on CI.");
+				return false;
+			}
+
+			try {
+				using var service = await FindServiceAsync ();
+				if (service is not null && !service.HasExited) {
+					if (service.ProcessName is not (ServiceLabel or "CoreSimulatorService"))
+						throw new InvalidOperationException ($"PID {service.Id} is no longer CoreSimulatorService.");
+					log.WriteLine ($"Stopping CoreSimulatorService (PID {service.Id}); the next simulator command will start it again.");
+					service.Kill ();
+					await service.WaitForExitAsync ().WaitAsync (queryTimeout);
+				}
+				return true;
+			} catch (Exception ex) when (ex is InvalidOperationException or Win32Exception or TimeoutException) {
+				log.WriteLine ($"Could not restart CoreSimulatorService: {ex.Message}");
+				return false;
+			}
+		}
+
+		async Task RetryOnTimeoutAsync (Func<Task> operation)
+		{
+			try {
+				await operation ();
+			} catch (TimeoutException ex) {
+				log.WriteLine (ex.Message);
+				if (!await TryRestartServiceAsync ())
+					throw;
+				log.WriteLine ("Retrying the simulator operation.");
+				await operation ();
+			}
+		}
+
+		async Task WaitForShutdownAsync ()
+		{
+			var watch = Stopwatch.StartNew ();
+			log.WriteLine ($"Waiting for simulator {udid} to shut down.");
+			while (watch.Elapsed < TimeSpan.FromMinutes (1)) {
+				using var output = new MemoryLog { Timestamp = false };
+				await ListDeviceAsync (output);
+				using var json = JsonDocument.Parse (output.ToString ());
+				foreach (var runtime in json.RootElement.GetProperty ("devices").EnumerateObject ()) {
+					foreach (var device in runtime.Value.EnumerateArray ()) {
+						if (device.GetProperty ("udid").GetString () == udid && device.GetProperty ("state").GetString () == "Shutdown") {
+							log.WriteLine ($"Simulator {udid} is shut down.");
+							return;
+						}
+					}
+				}
+				await Task.Delay (TimeSpan.FromSeconds (1));
+			}
+			await SampleServiceAsync ();
+			throw new TimeoutException ($"Simulator {udid} did not reach Shutdown within one minute.");
+		}
+
+		Task ListDeviceAsync (ILog output)
+			=> RunSimctlAsync (output, queryTimeout, "list", "--json", "devices", udid);
+
+		async Task RunSimctlAsync (ILog output, TimeSpan timeout, params string [] arguments)
+		{
+			using var process = new Process ();
+			process.StartInfo.FileName = Path.Combine (processManager.XcodeRoot, "Contents", "Developer", "usr", "bin", "simctl");
+			foreach (var argument in arguments)
+				process.StartInfo.ArgumentList.Add (argument);
+			// Keep command and exit messages out of the JSON output.
+			var execution = processManager.RunAsync (process, log, output, log, timeout + queryTimeout, diagnostics: false);
+			await WaitForCommandAsync (process, execution, timeout, $"simctl {arguments [0]}");
+		}
+
+		async Task WaitForCommandAsync (Process process, Task<ProcessExecutionResult> execution, TimeSpan timeout, string command)
+		{
+			ProcessExecutionResult result;
+			try {
+				result = await execution.WaitAsync (timeout);
+			} catch (TimeoutException) {
+				log.WriteLine ($"{command} did not respond within {timeout}. Collecting simulator hang diagnostics.");
+				try {
+					await Task.WhenAll (SampleCommandAsync (process, command), SampleServiceAsync ());
+				} finally {
+					if (!process.HasExited)
+						await processManager.KillTreeAsync (process, log, diagnostics: false);
+					await execution;
+				}
+				throw new TimeoutException ($"{command} timed out for simulator {udid}.");
+			}
+			if (result.TimedOut)
+				throw new TimeoutException ($"{command} timed out for simulator {udid}.");
+			if (!result.Succeeded)
+				throw new InvalidOperationException ($"{command} failed for simulator {udid} (exit code {result.ExitCode}).");
+		}
+
+		async Task<Process?> FindServiceAsync ()
+		{
+			using var output = new MemoryLog { Timestamp = false };
+			using var process = new Process ();
+			process.StartInfo.FileName = "/bin/launchctl";
+			process.StartInfo.ArgumentList.Add ("list");
+			var result = await processManager.RunAsync (process, log, output, log, queryTimeout, diagnostics: false);
+			if (!result.Succeeded)
+				throw new InvalidOperationException ($"launchctl list failed (exit code {result.ExitCode}, timed out: {result.TimedOut}).");
+
+			foreach (var line in output.ToString ().Split ('\n')) {
+				var columns = line.TrimEnd ().Split ('\t');
+				if (columns.Length == 3 && columns [2] == ServiceLabel && int.TryParse (columns [0], out var pid) && pid > 0) {
+					try {
+						return Process.GetProcessById (pid);
+					} catch (ArgumentException) {
+						break;
+					}
+				}
+			}
+			log.WriteLine ("CoreSimulatorService is not running in this launchd session.");
+			return null;
+		}
+
+		async Task SampleServiceAsync ()
+		{
+			try {
+				using var service = await FindServiceAsync ();
+				if (service is not null)
+					await SampleAsync (service.Id, "CoreSimulatorService");
+			} catch (Exception ex) when (ex is InvalidOperationException or Win32Exception) {
+				log.WriteLine ($"Could not sample CoreSimulatorService: {ex.Message}");
+			}
+		}
+
+		async Task SampleCommandAsync (Process process, string command)
+		{
+			try {
+				if (process.HasExited)
+					return;
+				var samples = new List<Task> {
+					SampleAsync (process.Id, command),
+				};
+				foreach (var (pid, startTime) in ProcessDiagnostics.GetDescendants (process.Id, log)) {
+					try {
+						using var child = Process.GetProcessById (pid);
+						if (child.StartTime.ToUniversalTime () == startTime && child.ProcessName == "simctl")
+							samples.Add (SampleAsync (pid, "simctl"));
+					} catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or Win32Exception) {
+						log.WriteLine ($"Could not inspect simulator command child {pid}: {ex.Message}");
+					}
+				}
+				await Task.WhenAll (samples);
+			} catch (Exception ex) when (ex is InvalidOperationException or Win32Exception) {
+				log.WriteLine ($"Could not sample {command}: {ex.Message}");
+			}
+
+			Task SampleAsync (int pid, string command)
+			{
+				var path = logs.CreateFile ($"simulator-stacks-{pid}-{DateTime.UtcNow.Ticks}.txt", $"Native stacks of {command}");
+				return ProcessDiagnostics.SampleAsync (processManager, log, pid, path);
+			}
+		}
+	}
+}

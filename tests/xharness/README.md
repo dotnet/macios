@@ -43,6 +43,22 @@ This prevents an earlier, unrelated crash from ending the wait too soon.
 Native samples do not guarantee managed method names. On physical devices,
 xharness collects crash reports, but these tools cannot inspect the app process.
 
+# Recovering from a tvOS simulator hang
+
+After enabling verbose logging, xharness waits for `simctl` to report the
+selected tvOS simulator as `Shutdown` before starting the test. If a setup
+command times out or the simulator doesn't finish shutting down, xharness
+collects three-second `sample` call graphs in `simulator-stacks-*.txt`.
+These include CoreSimulatorService and any hung `simctl` or `mlaunch` process
+that xharness can still inspect. On CI, it stops the service and retries setup
+once. The next simulator command starts the service again.
+
+If a test fails to launch and `mlaunch` is still running without any sign
+that the app started, xharness checks whether `simctl` responds. If that
+check times out, it collects the same diagnostics and, on CI, restarts the
+service and retries the launch once. This shares the retry limit with the
+SpringBoard recovery below. A timeout after the app starts isn't retried.
+
 # Relaunching after a SpringBoard crash
 
 Sometimes SpringBoard crashes in the simulator right after xharness launches
@@ -94,7 +110,7 @@ lifecycle messages to `simulator-lifecycle-springboard.log`, stops the app,
 and launches it once more on the same (still booted) simulator, with a new
 listener and new logs. The first attempt's test log, standard output and
 standard error stay in the test's report, along with its `simulator-run` log,
-with "(attempt 1, ended after a SpringBoard crash)" added to their descriptions.
+with "(attempt 1, ended after a launch-time SpringBoard crash)" added to their descriptions.
 Its crash reports are also kept. Each attempt's launch output is written to
 its own `simulator-run` log and mirrored to the execution log. The relaunch is
 noted in the execution log and test summary. The second attempt's result is
@@ -109,6 +125,5 @@ process reported its PID; otherwise the launch may still be in progress.
 
 If the same crash happens in the second attempt, the test is stopped as soon
 as the crash is detected (instead of waiting for the timeout) and reported as
-crashed, with a `springboard-crash` failure in the test results. Any other
-failure, timeout, or crash isn't retried. A matching crash outside the
-60-second window is only logged.
+crashed, with a `springboard-crash` failure in the test results. A matching
+crash outside the 60-second window is only logged.

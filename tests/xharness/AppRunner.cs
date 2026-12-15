@@ -260,15 +260,14 @@ namespace Xharness {
 				return 1;
 
 			var testReporterTimeout = TimeSpan.FromMinutes (harness.Timeout * timeoutMultiplier);
-			var attempt = CreateLaunchAttempt (args, 1, useXmlOutput, testReporterTimeout);
-			var transport = attempt.Transport;
-			var listener = attempt.Listener;
-			var crashReporter = attempt.CrashReporter;
-			var testReporter = attempt.TestReporter;
+			LaunchAttempt attempt;
 			string? springBoardFailure = null;
 
 			if (isSimulator) {
 				var simulators = new [] { simulator! };
+				var recovery = target == TestTarget.Simulator_tvOS
+					? new SimulatorServiceRecovery (processManager, Logs, MainLog, simulator!.UDID, harness.InCI)
+					: null;
 				var systemLogs = new List<ICaptureLog> ();
 				foreach (var sim in simulators) {
 					// Upload the system log
@@ -296,47 +295,54 @@ namespace Xharness {
 					}
 				}
 
-				MainLog.WriteLine ("Enabling verbose logging");
-				foreach (var sim in simulators) {
-					var udid = sim.UDID;
-					await sim.Boot (MainLog, new CancellationToken ());
-					await processManager.ExecuteXcodeCommandAsync ("simctl", new string [] { "logverbose", udid, "enable" }, MainLog, TimeSpan.FromMinutes (5));
-					await sim.Shutdown (MainLog);
+				try {
+					MainLog.WriteLine ("Enabling verbose logging");
+					foreach (var sim in simulators) {
+						if (recovery is not null) {
+							await recovery.EnableVerboseLoggingAsync ();
+							continue;
+						}
+						var udid = sim.UDID;
+						await sim.Boot (MainLog, new CancellationToken ());
+						await processManager.ExecuteXcodeCommandAsync ("simctl", new string [] { "logverbose", udid, "enable" }, MainLog, TimeSpan.FromMinutes (5));
+						await sim.Shutdown (MainLog);
+					}
+					MainLog.WriteLine ("Enabled verbose logging");
+					MainLog.WriteLine ("Starting test run");
+
+					var (finalAttempt, reason, attempts) = await SimulatorAttemptController.RunAsync (
+						async (attemptNumber) => {
+							var current = CreateLaunchAttempt (args, attemptNumber, useXmlOutput, testReporterTimeout);
+							return (current, await RunSimulatorAttemptAsync (current, testReporterTimeout, recovery));
+						},
+						DiscardSimulatorAttemptAsync,
+						MainLog);
+					attempt = finalAttempt;
+					if (reason == SimulatorRetryReason.SpringBoardCrash)
+						springBoardFailure = $"SpringBoard crashed (wallpaper snapshot) in the simulator {simulator!.UDID} right after launching the test app on attempt {attempts}.";
+
+					if (EnsureCleanSimulatorState)
+						await simulator!.KillEverything (MainLog);
+				} finally {
+					foreach (var log in systemLogs)
+						log.StopCapture ();
+
+					MainLog.WriteLine ("Disabling verbose logging");
+					foreach (var sim in simulators) {
+						if (recovery is not null) {
+							await recovery.DisableVerboseLoggingAsync ();
+							continue;
+						}
+						var udid = sim.UDID;
+						await processManager.ExecuteXcodeCommandAsync ("simctl", new string [] { "logverbose", udid, "disable" }, MainLog, TimeSpan.FromMinutes (5));
+					}
 				}
-				MainLog.WriteLine ("Enabled verbose logging");
-
-				MainLog.WriteLine ("Starting test run");
-
-				// If SpringBoard crashes right after the launch, launch the app again (once) on the same simulator,
-				// with a new listener, crash reporter and test reporter.
-				var (finalAttempt, decision, attempts) = await SimulatorAttemptController.RunAsync (
-					async (attemptNumber) => {
-						var current = attemptNumber == 1 ? attempt : CreateLaunchAttempt (args, attemptNumber, useXmlOutput, testReporterTimeout);
-						return (current, await RunSimulatorAttemptAsync (current, testReporterTimeout));
-					},
-					DiscardSimulatorAttemptAsync,
-					MainLog);
-				attempt = finalAttempt;
-				listener = attempt.Listener;
-				crashReporter = attempt.CrashReporter;
-				testReporter = attempt.TestReporter;
-				if (decision == SimulatorAttemptDecision.RepeatedSpringBoardCrash)
-					springBoardFailure = $"SpringBoard crashed (wallpaper snapshot) in the simulator {simulator!.UDID} right after launching the test app, in {attempts} consecutive attempts.";
-
-				// cleanup after us
-				if (EnsureCleanSimulatorState)
-					await simulator!.KillEverything (MainLog);
-
-				foreach (var log in systemLogs)
-					log.StopCapture ();
-
-				MainLog.WriteLine ("Disabling verbose logging");
-				foreach (var sim in simulators) {
-					var udid = sim.UDID;
-					await processManager.ExecuteXcodeCommandAsync ("simctl", new string [] { "logverbose", udid, "disable" }, MainLog, TimeSpan.FromMinutes (5));
-				}
-				MainLog.WriteLine ("Disabledverbose logging");
 			} else {
+				attempt = CreateLaunchAttempt (args, 1, useXmlOutput, testReporterTimeout);
+				var transport = attempt.Transport;
+				var listener = attempt.Listener;
+				var crashReporter = attempt.CrashReporter;
+				var testReporter = attempt.TestReporter;
 				MainLog.WriteLine ("*** Executing {0}/{1} on device '{2}' ***", AppInformation.AppName, runMode, deviceName);
 
 				args = attempt.Arguments;
@@ -382,14 +388,14 @@ namespace Xharness {
 			}
 
 			if (!attempt.ListenerStopped)
-				StopListener (listener);
+				StopListener (attempt.Listener);
 
 			// close a tunnel if it was created
 			if (!isSimulator && listenerFactory.UseTunnel)
 				await listenerFactory.TunnelBore.Close (deviceName);
 
 			if ((attempt.StopFailure ?? springBoardFailure) is string failureMessage) {
-				await crashReporter.EndCaptureAsync (TimeSpan.FromSeconds (5));
+				await attempt.CrashReporter.EndCaptureAsync (TimeSpan.FromSeconds (5));
 				Result = attempt.StopFailure is not null ? TestExecutingResult.HarnessException : TestExecutingResult.Crashed;
 				FailureMessage = failureMessage;
 				MainLog.WriteLine (failureMessage);
@@ -409,7 +415,7 @@ namespace Xharness {
 			}
 
 			// check the final status, copy all the required data
-			(Result, FailureMessage) = await testReporter.ParseResult ();
+			(Result, FailureMessage) = await attempt.TestReporter.ParseResult ();
 
 			if (attempt.FailureWhileStopping is string stoppedFailure && Result == TestExecutingResult.Crashed) {
 				Result = TestExecutingResult.Failed;
@@ -436,7 +442,7 @@ namespace Xharness {
 				FailureMessage = "Test app failed to launch.";
 			}
 
-			return testReporter?.Success == true ? 0 : 1;
+			return attempt.TestReporter.Success == true ? 0 : 1;
 		}
 
 		class LaunchAttempt {
@@ -569,8 +575,7 @@ namespace Xharness {
 			};
 		}
 
-		// Returns true if the attempt was ended early because SpringBoard crashed right after the launch.
-		async Task<bool> RunSimulatorAttemptAsync (LaunchAttempt attempt, TimeSpan testReporterTimeout)
+		async Task<SimulatorRetryReason> RunSimulatorAttemptAsync (LaunchAttempt attempt, TimeSpan testReporterTimeout, SimulatorServiceRecovery? recovery)
 		{
 			var testReporter = attempt.TestReporter;
 			var udid = simulator!.UDID;
@@ -649,22 +654,35 @@ namespace Xharness {
 				}
 
 				if (outcome.Kind == SimulatorAttemptOutcomeKind.Aborted)
-					return true;
+					return SimulatorRetryReason.SpringBoardCrash;
 				if (outcome.Kind == SimulatorAttemptOutcomeKind.StopFailed) {
 					attempt.StopFailure = outcome.StopFailure ?? throw new InvalidOperationException ("The simulator stop failed without an error.");
 					if (outcome.TestFailure is not null)
 						attempt.StopFailure += $"; a test failure was also reported: {outcome.TestFailure}";
 					if (outcome.TimedOutWhileStopping)
 						attempt.StopFailure += "; the test also timed out while stopping";
-					return false;
+					return SimulatorRetryReason.None;
 				}
 				if (outcome.Kind == SimulatorAttemptOutcomeKind.StoppedWithResults) {
 					attempt.FailureWhileStopping = outcome.TestFailure;
 					MainLog.WriteLine ("Test results arrived while stopping the app; reporting this attempt instead of relaunching.");
 					await testReporter.CollectSimulatorResult (outcome.Result ?? throw new InvalidOperationException ("The stopped simulator attempt has no process result."));
-					return false;
+					return SimulatorRetryReason.None;
 				}
-				if (outcome.Kind == SimulatorAttemptOutcomeKind.TimedOut) {
+				bool HasLaunchProgress ()
+					=> Volatile.Read (ref launchedPid) != 0 ||
+						(attempt.Listener.ConnectedTask.IsCompletedSuccessfully && attempt.Listener.ConnectedTask.Result) ||
+						SimulatorAttemptController.HasTestResults (MainLog, out _, attempt.ProgressLogs);
+
+				if (outcome.Kind == SimulatorAttemptOutcomeKind.LaunchTimedOut && recovery is not null && !execution.IsCompleted &&
+					!HasLaunchProgress () && await recovery.IsServiceUnresponsiveAsync (launchProcess) && !HasLaunchProgress ()) {
+					if (!launchProcess.HasExited)
+						await processManager.KillTreeAsync (launchProcess, MainLog, diagnostics: false);
+					await execution;
+					if (!HasLaunchProgress () && await recovery.TryRestartServiceAsync () && attempt.Number < SimulatorAttemptController.MaxAttempts)
+						return SimulatorRetryReason.UnresponsiveSimulatorService;
+				}
+				if (outcome.Kind is SimulatorAttemptOutcomeKind.TimedOut or SimulatorAttemptOutcomeKind.LaunchTimedOut) {
 					attempt.FailureWhileStopping = outcome.TestFailure;
 					if (outcome.TestFailure is not null)
 						MainLog.WriteLine ($"A test failure was also reported while stopping: {outcome.TestFailure}");
@@ -678,7 +696,7 @@ namespace Xharness {
 				} else {
 					await testReporter.CollectSimulatorResult (outcome.Result ?? throw new InvalidOperationException ("The simulator attempt has no process result."));
 				}
-				return false;
+				return SimulatorRetryReason.None;
 			} finally {
 				try {
 					await lifecycle.DisposeAsync ();
@@ -703,7 +721,7 @@ namespace Xharness {
 			throw new InvalidOperationException ($"simctl terminate failed or the app launch was not confirmed (exit code {result.ExitCode}, timed out: {result.TimedOut}): {text}");
 		}
 
-		async Task DiscardSimulatorAttemptAsync (int attemptNumber, LaunchAttempt attempt)
+		async Task DiscardSimulatorAttemptAsync (int attemptNumber, LaunchAttempt attempt, SimulatorRetryReason reason)
 		{
 			if (!attempt.ListenerStopped)
 				StopListener (attempt.Listener);
@@ -711,9 +729,9 @@ namespace Xharness {
 
 			// Keep the logs, but relabel them so that they're not parsed for test results.
 			foreach (var log in Logs.Where (v => attempt.AttemptLogs.Contains (v.FullPath)))
-				log.Description += $" (attempt {attemptNumber}, ended after a SpringBoard crash)";
+				log.Description += $" (attempt {attemptNumber}, ended after {SimulatorAttemptController.Describe (reason)})";
 
-			WrenchLog.WriteLine ($"AddSummary: <b><i>{runMode}: SpringBoard crashed in the simulator {simulator!.UDID} right after launching the test app; launched the app again.</i></b><br/>");
+			WrenchLog.WriteLine ($"AddSummary: <b><i>{runMode}: Retrying in simulator {simulator!.UDID} after {SimulatorAttemptController.Describe (reason)}.</i></b><br/>");
 		}
 
 		void StopListener (ISimpleListener listener)

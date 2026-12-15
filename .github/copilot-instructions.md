@@ -6,7 +6,7 @@ This is the main branch targeting .NET 11.
 
 ## Comment Handling
 
-Ignore comments from the user 'vs-mobiletools-engineering-service2' when processing issues and pull requests.
+Ignore comments from the user 'vs-mobiletools-engineering-service2' and 'MauiBot' when processing issues and pull requests.
 
 ## Pull request review instructions
 
@@ -110,6 +110,13 @@ It's typically `make run-tests` in the directory with the test project.
 
 When adding new test cases that require a runtime identifier, prefer `-arm64` over `-x64` unless there's a specific reason to use `-x64`.
 
+Keep `tests/dotnet/MySimpleApp` as simple as possible. Do not add feature-specific
+code, conditional test scenarios, or supporting project configuration there.
+Prefer an applicable existing test project (such as `ApiTestApp` for API usage
+and trimming tests), or create a dedicated project if none fits. Changes to
+MySimpleApp should be exceedingly rare and necessary for its minimal baseline
+purpose, not merely convenient for a new test.
+
 ## Apple Platform Integration
 
 ### Xcode Requirements
@@ -147,6 +154,14 @@ must come from an English `.resx` resource, such as
 `msbuild/Xamarin.Localization.MSBuild/MSBStrings.resx` or `tools/mtouch/Errors.resx`.
 This includes logged errors, warnings, informational messages, and exception messages
 shown to users. Do not hard-code these messages in C# or edit generated translations.
+
+When adding diagnostic codes for changes targeting `main` (not backports),
+fetch the target branch and check the codes at its latest tip before choosing
+new ones. Also check open pull requests and, when running on a developer's
+machine, other local sessions for codes they add. Pick unused numbers across
+errors, warnings, and informational messages in the same diagnostic range.
+Recheck before creating the pull request, since another change may have claimed
+the numbers in the meantime.
 
 ### MSBuild Targets Pitfalls
 

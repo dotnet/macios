@@ -55,6 +55,16 @@ namespace GeneratorTests {
 			Assert.That (generated, Does.Contain ("(ulong) __pointer_array_length_0 > (ulong) (values?.LongLength ?? 0)"), "prefix bound");
 			Assert.That (generated, Does.Contain ("__pointer_array_length_0 < 0 ||"), "negative signed count");
 			Assert.That (generated, Does.Contain ("fixed (CGPoint* @class__pointer = @class)"), "escaped parameter");
+			foreach (var (typeName, methodName) in new [] {
+				("ProtocolPointerBindings", "ProtocolPoints"),
+				("DerivedProtocolPointerBindings", "InheritedProtocolPoints"),
+			}) {
+				var protocolType = bgen.ApiAssembly.MainModule.GetType ("PointerParameters." + typeName);
+				var method = protocolType.Methods.Single (method => method.Name == methodName);
+				Assert.That (method.Body.Instructions.Any (instruction => instruction.Operand is MethodReference called &&
+					called.Name == "get_BufferCount"), Is.True, typeName + ": protocol length getter");
+				Assert.That (method.Body.Variables.Any (variable => variable.VariableType.IsPinned), Is.True, typeName + ": pinned array");
+			}
 		}
 
 		[TestCase ("[PointerAsStruct] CGPoint value", "PointerAsStruct requires")]

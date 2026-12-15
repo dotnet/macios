@@ -110,6 +110,25 @@ namespace PointerParameters {
 		NativeHandle Constructor ([PointerAsArray (LengthFromParameter = nameof (count))] CGPoint [] values, int count);
 	}
 
+	[Protocol]
+	interface BufferCountProtocol {
+		[Abstract]
+		[Export ("bufferCount")]
+		nuint BufferCount { get; }
+	}
+
+	[BaseType (typeof (NSObject))]
+	interface ProtocolPointerBindings : BufferCountProtocol {
+		[Export ("protocolPoints:")]
+		void ProtocolPoints ([PointerAsArray (LengthFromMember = nameof (BufferCountProtocol.BufferCount))] CGPoint [] values);
+	}
+
+	[BaseType (typeof (ProtocolPointerBindings))]
+	interface DerivedProtocolPointerBindings {
+		[Export ("inheritedProtocolPoints:")]
+		void InheritedProtocolPoints ([PointerAsArray (LengthFromMember = nameof (BufferCountProtocol.BufferCount))] CGPoint [] values);
+	}
+
 	[BaseType (typeof (PointerBindings))]
 	[DisableDefaultCtor]
 	interface DerivedPointerBindings {

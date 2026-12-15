@@ -95,6 +95,8 @@ public partial class Generator {
 			while (declaringType is not null && member is null) {
 				member = declaringType.GetMember (name, BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly)
 					.FirstOrDefault (m => m is PropertyInfo || m is FieldInfo);
+				if (member is null)
+					member = GetTypeContractProperties (declaringType).FirstOrDefault (property => property.Name == name);
 				declaringType = ReflectionExtensions.GetBaseTypeAttribute (declaringType, this)?.BaseType ?? declaringType.BaseType;
 			}
 			bool isStatic;

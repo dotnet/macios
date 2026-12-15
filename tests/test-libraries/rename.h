@@ -129,6 +129,7 @@
 	#define theUltimateAnswer ar_theUltimateAnswer
 	#define useZLib           ar_useZLib
 	#define ObjCRegistrarTest ar_ObjCRegistrarTest
+	#define StructArrayTest   ar_StructArrayTest
 	#define ObjCBlockTester   ar_ObjCBlockTester
 	#define FreedNotifier     ar_FreedNotifier
 	#define EvilDeallocator   ar_EvilDeallocator

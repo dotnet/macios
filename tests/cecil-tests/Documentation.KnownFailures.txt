@@ -51767,7 +51767,6 @@ T:WebKit.DomOverflowEvent
 T:WebKit.DomProcessingInstruction
 T:WebKit.DomProgressEvent
 T:WebKit.DomRange
-T:WebKit.DomRangeCompareHow
 T:WebKit.DomStyleSheet
 T:WebKit.DomStyleSheetList
 T:WebKit.DomText

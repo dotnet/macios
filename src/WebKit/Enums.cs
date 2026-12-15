@@ -95,16 +95,17 @@ namespace WebKit {
 		Notation = 12,
 	}
 
+	/// <summary>Enumerates which boundary points to compare in <see cref="DomRange.CompareBoundaryPoints (DomRangeCompareHow, DomRange)" />.</summary>
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Deprecated (PlatformName.MacOSX, 10, 14, message: "No longer supported.")]
 	public enum DomRangeCompareHow : ushort {
-		/// <summary>To be added.</summary>
+		/// <summary>Compare the start of the source range with the start of this range.</summary>
 		StartToStart = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Compare the start of the source range with the end of this range.</summary>
 		StartToEnd = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Compare the end of the source range with the end of this range.</summary>
 		EndToEnd = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Compare the end of the source range with the start of this range.</summary>
 		EndToStart = 3,
 	}
 

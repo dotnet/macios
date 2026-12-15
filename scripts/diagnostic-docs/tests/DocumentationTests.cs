@@ -184,6 +184,19 @@ public class DocumentationTests {
 		Assert.That (legacy, Does.Contain ("id=\"mt0003-shared-message-1\""));
 	}
 
+	[Test]
+	public void HeadingFragmentsUseLinkLabels ()
+	{
+		WriteJson ("legacy-indexes.json", new [] {
+			new LegacyIndex ("mtouch-errors.md", "---\ntitle: \"Legacy\"\n---", "# Legacy", [
+				new LegacyCategory ("## MT0xxx: tool errors", [new LegacyEntry ("MT0003", ["### MT0003: Please [file a bug report](https://github.com/dotnet/macios/issues/new) with a test case"])])
+			])
+		});
+		Validated ().Generate (true, false);
+		var legacy = File.ReadAllText (Path.Combine (docs, "website", "mtouch-errors.md"));
+		Assert.That (legacy, Does.Contain ("id=\"mt0003-please-file-a-bug-report-with-a-test-case\""));
+	}
+
 	[TestCase ("diagnostic_status: \"current\"", "diagnostic_status: \"maybe\"")]
 	[TestCase ("f1_keywords: [\"MT0003\"]", "f1_keywords: [\"MM0003\"]")]
 	[TestCase ("diagnostic_id: \"shared\"", "diagnostic_id: \"\"")]
@@ -202,13 +215,41 @@ public class DocumentationTests {
 		Assert.That (() => Validated (), Throws.TypeOf<InvalidDataException> ().With.Message.Contains ("duplicate metadata"));
 	}
 
-	[Test]
-	public void ExpandsSharedIncludes ()
+	[TestCase ("\n")]
+	[TestCase ("\r\n")]
+	public void ExpandsSharedIncludes (string newline)
 	{
 		var include = Path.Combine (docs, "includes", "diagnostics", "shared.md");
-		File.WriteAllText (include, "\n## Issue\n\nShared issue\n\n## Solution\n\nShared solution\n");
+		File.WriteAllText (include, "\n## Issue\n\nShared issue\n\n## Solution\n\nShared solution\n".Replace ("\n", newline));
 		WritePage ("MT0003", body: "\n[!INCLUDE [Shared](../includes/diagnostics/shared.md)]\n");
 		Assert.DoesNotThrow (() => Validated ());
+	}
+
+	[TestCase ("includes/diagnostics/nested/shared.md")]
+	[TestCase ("includes/other/shared.md")]
+	[TestCase ("includes/diagnostics/shared.txt")]
+	public void RejectsIncludesThatAreNotSynchronized (string relative)
+	{
+		var include = Path.Combine (docs, relative);
+		Directory.CreateDirectory (Path.Combine (docs, Path.GetDirectoryName (relative) ?? ""));
+		File.WriteAllText (include, "\n## Issue\n\nShared issue\n\n## Solution\n\nShared solution\n");
+		WritePage ("MT0003", body: "\n[!INCLUDE [Shared](../" + relative + ")]\n");
+		Assert.That (() => Validated (), Throws.TypeOf<InvalidDataException> ().With.Message.Contains ("immediate .md files in docs/includes/diagnostics"));
+	}
+
+	[Test]
+	public void AcceptsCrLfPagesAndIndexesWithoutWriting ()
+	{
+		Validated ().Generate (true, false);
+		var paths = Directory.GetFiles (Path.Combine (docs, "messages"), "*.md")
+			.Concat (Directory.GetFiles (Path.Combine (docs, "website"), "*.md")).ToArray ();
+		foreach (var path in paths)
+			File.WriteAllText (path, File.ReadAllText (path).Replace ("\n", "\r\n"));
+		var expected = paths.Select (File.ReadAllText).ToArray ();
+		Validated ().Generate (false, false);
+		Assert.That (paths.Select (File.ReadAllText), Is.EqualTo (expected), "check must preserve CRLF files");
+		File.AppendAllText (Path.Combine (docs, "messages", "index.md"), "Independent edit.\r\n");
+		Assert.That (() => Validated ().Generate (false, false), Throws.TypeOf<InvalidDataException> ().With.Message.Contains ("index-only edits"));
 	}
 
 	[Test]
@@ -326,6 +367,8 @@ public class DocumentationTests {
 		Assert.That (File.ReadAllText (Path.Combine (ios, "unrelated.md")), Is.EqualTo ("Do not touch."));
 		result = RunSync (destination);
 		Assert.That (result.ExitCode, Is.EqualTo (0), result.Output);
+		foreach (var path in Directory.GetFiles (Path.Combine (ios, "messages"), "*.md"))
+			File.WriteAllText (path, File.ReadAllText (path).Replace ("\n", "\r\n"));
 		result = RunSync (destination, true);
 		Assert.That (result.ExitCode, Is.EqualTo (0), result.Output);
 		var incomingPage = Path.Combine (ios, "messages", "mt0003.md");

@@ -205,13 +205,14 @@ public sealed class Documentation {
 		path = Path.GetFullPath (path);
 		if (!stack.Add (path))
 			throw new InvalidDataException ($"Cyclic diagnostic include: {path}");
-		var text = File.ReadAllText (path);
+		var text = File.ReadAllText (path).Replace ("\r\n", "\n");
 		foreach (Match link in linkPattern.Matches (text))
 			CheckLocalLink (path, link.Groups [1].Value);
 		var expanded = includePattern.Replace (text, match => {
 			var target = Resolve (path, match.Groups [1].Value);
-			if (!target.StartsWith (Path.Combine (docs, "includes") + Path.DirectorySeparatorChar, StringComparison.Ordinal))
-				throw new InvalidDataException ($"Diagnostic includes must be under docs/includes: {path}: {target}");
+			if (Path.GetDirectoryName (target) != Path.GetFullPath (Path.Combine (docs, "includes", "diagnostics")) ||
+				Path.GetExtension (target) != ".md")
+				throw new InvalidDataException ($"Diagnostic includes must be immediate .md files in docs/includes/diagnostics: {path}: {target}");
 			return Expand (target, stack);
 		});
 		stack.Remove (path);
@@ -290,6 +291,7 @@ public sealed class Documentation {
 	static string Slug (string heading)
 	{
 		var title = Regex.Replace (heading, @"^#+\s*|<[^>]+>", "");
+		title = Regex.Replace (title, @"\[([^\]\n]+)\]\([^)]+\)", "$1");
 		title = Regex.Replace (title.ToLowerInvariant (), @"[^\p{L}\p{N}\s_-]", "");
 		return Regex.Replace (title.Trim (), @"\s", "-");
 	}
@@ -301,9 +303,10 @@ public sealed class Documentation {
 
 	static void Write (string path, string content, bool update)
 	{
+		content = content.Replace ("\r\n", "\n");
 		if (update) {
 			File.WriteAllText (path, content);
-		} else if (!File.Exists (path) || File.ReadAllText (path) != content) {
+		} else if (!File.Exists (path) || File.ReadAllText (path).Replace ("\r\n", "\n") != content) {
 			throw new InvalidDataException ($"Generated diagnostic index differs: {path}. Run docs/update-diagnostic-docs.sh, or move index-only edits into the individual diagnostic pages.");
 		}
 	}

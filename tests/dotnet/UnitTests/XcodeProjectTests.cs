@@ -278,6 +278,10 @@ public class Binding
 			var stamp = messages.Single (v => v.StartsWith ("XcodeStamp: ", StringComparison.Ordinal));
 			var stampPath = Path.GetFullPath (Path.Combine (testDir, stamp.Substring ("XcodeStamp: ".Length)));
 			Assert.That (messages, Does.Contain ($"XcodeFileWrite: {stampPath}"), "Second-build stamp in FileWrites");
+			Assert.That (messages, Does.Contain ($"XcodeFileWrite: {stampPath}.outputs"), "Second-build output list in FileWrites");
+			var expectedOutputs = new [] { xcodeProjName, "DynamicDependency" }
+				.Select (v => Path.Combine (xcodeOutputPath, "xcframeworks", $"{v}{platform.AsString ()}.xcframework", "Info.plist"));
+			Assert.That (File.ReadAllLines ($"{stampPath}.outputs"), Is.EquivalentTo (expectedOutputs), "Persisted XCFramework outputs");
 			Assert.That (expectedXcodeFxOutput, Does.Exist, $"Expected xcframework output '{expectedXcodeFxOutput}' did not exist.");
 			var outputFxSecondWriteTime = File.GetLastWriteTime (expectedXcodeFxOutput);
 			Assert.That (outputFxFirstWriteTime, Is.EqualTo (outputFxSecondWriteTime), $"Expected '{expectedXcodeFxOutput}' write time to be '{outputFxFirstWriteTime}', but was '{outputFxSecondWriteTime}'");
@@ -301,6 +305,14 @@ public class Binding
 
 			rv = DotNet.AssertBuild (proj, properties);
 			AssertTargetNotExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_BuildXcodeProjects", "After regeneration _BuildXcodeProjects");
+
+			Directory.Delete (Path.Combine (xcodeOutputPath, "xcframeworks", $"DynamicDependency{platform.AsString ()}.xcframework"), true);
+			rv = DotNet.AssertBuild (proj, properties);
+			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_BuildXcodeProjects", "Missing dependency _BuildXcodeProjects");
+			Assert.That (Path.Combine (xcodeOutputPath, "xcframeworks", $"DynamicDependency{platform.AsString ()}.xcframework", "Info.plist"), Does.Exist, "Regenerated dependency");
+
+			rv = DotNet.AssertBuild (proj, properties);
+			AssertTargetNotExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_BuildXcodeProjects", "After dependency regeneration _BuildXcodeProjects");
 		}
 
 		[Test]

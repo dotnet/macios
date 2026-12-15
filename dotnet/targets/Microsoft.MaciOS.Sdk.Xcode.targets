@@ -15,6 +15,7 @@ This file contains MSBuild targets that support building Xcode framework project
   <PropertyGroup>
     <_XcodeProjectDefaultOutputPathRoot>$(IntermediateOutputPath)xcode/</_XcodeProjectDefaultOutputPathRoot>
     <_BuildXcodeProjectsStamp>$(_MaciOSStampDirectory)_BuildXcodeProjects.stamp</_BuildXcodeProjectsStamp>
+    <_BuildXcodeProjectsOutputsFile>$(_BuildXcodeProjectsStamp).outputs</_BuildXcodeProjectsOutputsFile>
   </PropertyGroup>
 
   <ItemDefinitionGroup>
@@ -44,6 +45,11 @@ This file contains MSBuild targets that support building Xcode framework project
                     or '%(Extension)' == '.xcworkspace' " />
       <_XcbInputs Include="$(MSBuildProjectFullPath)" />
     </ItemGroup>
+    <ReadLinesFromFile
+        Condition=" Exists('$(_BuildXcodeProjectsOutputsFile)') "
+        File="$(_BuildXcodeProjectsOutputsFile)" >
+      <Output TaskParameter="Lines" ItemName="_XcodeProjectExpectedOutputs" />
+    </ReadLinesFromFile>
   </Target>
 
   <Target Name="_CalculateXcodeProjectOutputPaths"
@@ -65,7 +71,7 @@ This file contains MSBuild targets that support building Xcode framework project
       Condition=" '@(XcodeProject->Count())' != '0' and $([MSBuild]::IsOSPlatform('osx')) "
       DependsOnTargets="_GetBuildXcodeProjectsInputs;_CalculateXcodeProjectOutputPaths;_DetectSdkLocations"
       Inputs="@(_XcbInputs)"
-      Outputs="$(_BuildXcodeProjectsStamp);@(XcodeProject->'%(OutputPath)xcframeworks/%(SchemeName)$(TargetPlatformIdentifier).xcframework/Info.plist')" >
+      Outputs="$(_BuildXcodeProjectsStamp);$(_BuildXcodeProjectsOutputsFile);@(_XcodeProjectExpectedOutputs);@(XcodeProject->'%(OutputPath)xcframeworks/%(SchemeName)$(TargetPlatformIdentifier).xcframework/Info.plist')" >
     <RemoveDir Directories="@(XcodeProject->'%(OutputPath)archives')" />
     <RemoveDir Directories="@(XcodeProject->'%(OutputPath)xcframeworks')" />
 
@@ -130,6 +136,13 @@ This file contains MSBuild targets that support building Xcode framework project
         WorkingDirectory="$(MSBuildProjectDirectory)" >
     </CreateXcFramework>
 
+    <ItemGroup>
+      <_XcodeProjectGeneratedOutputs Include="%(XcodeProject.OutputPath)xcframeworks/*.xcframework/Info.plist" />
+    </ItemGroup>
+    <WriteLinesToFile
+        File="$(_BuildXcodeProjectsOutputsFile)"
+        Lines="@(_XcodeProjectGeneratedOutputs)"
+        Overwrite="true" />
     <Touch Files="$(_BuildXcodeProjectsStamp)" AlwaysCreate="true" />
   </Target>
 
@@ -161,7 +174,7 @@ This file contains MSBuild targets that support building Xcode framework project
 
     <ItemGroup>
       <!-- Add stamp and build outputs to FileWrites so they are not deleted on IncrementalClean -->
-      <FileWrites Include="$(_BuildXcodeProjectsStamp);%(XcodeProject.OutputPath)**/*" />
+      <FileWrites Include="$(_BuildXcodeProjectsStamp);$(_BuildXcodeProjectsOutputsFile);%(XcodeProject.OutputPath)**/*" />
       <!-- Automatically add XCFRAMEWORK outputs to be bound or otherwise processed later in the build -->
       <NativeReference Include="@(_XcodeProjectXcFrameworkOutputs)" Kind="%(Kind)" ForceLoad="%(ForceLoad)" Frameworks="%(Frameworks)" SmartLink="%(SmartLink)" Visible="%(Visible)" />
     </ItemGroup>

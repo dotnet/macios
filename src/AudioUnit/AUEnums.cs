@@ -1200,11 +1200,12 @@ namespace AudioUnit {
 		Rewind = 3,
 	}
 
+	/// <summary>Enumerates audio unit bus types.</summary>
 	[Native]
 	public enum AudioUnitBusType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>An input bus.</summary>
 		Input = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>An output bus.</summary>
 		Output = 2,
 	}
 

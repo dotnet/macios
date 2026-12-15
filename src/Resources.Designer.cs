@@ -1226,7 +1226,7 @@ namespace bgen {
                 return ResourceManager.GetString("BI1131", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The [PropagateToSubclasses] attribute on &apos;{0}.{1}&apos; can only be used on static methods and properties. Add [Static] or remove [PropagateToSubclasses]..
         /// </summary>
@@ -1235,7 +1235,7 @@ namespace bgen {
                 return ResourceManager.GetString("BI1137", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The [PropagateToSubclasses] attribute on accessor &apos;{0}.{1}&apos; must be applied to the property instead..
         /// </summary>

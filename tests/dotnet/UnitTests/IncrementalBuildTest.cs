@@ -157,7 +157,11 @@ namespace Xamarin.Tests {
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
 
 			var projectPath = GenerateProject (platform, TestName, runtimeIdentifiers, out var appPath);
-			var projectDirectory = Path.GetDirectoryName (projectPath)!;
+			var projectDirectory = Path.GetDirectoryName (projectPath);
+			ArgumentNullException.ThrowIfNull (projectDirectory);
+			ArgumentNullException.ThrowIfNull (appPath);
+			var appDirectory = Path.GetDirectoryName (appPath);
+			ArgumentNullException.ThrowIfNull (appDirectory);
 			File.WriteAllText (Path.Combine (projectDirectory, "Main.cs"), "class MainClass { static int Main () => 0; }");
 			var properties = GetDefaultProperties (runtimeIdentifiers);
 			properties ["CreatePackage"] = "true";
@@ -167,7 +171,7 @@ namespace Xamarin.Tests {
 			properties ["ProductDefinition"] = Path.Combine (projectDirectory, "Product.plist");
 			var packagePath = customPackagePath ?
 				Path.Combine (projectDirectory, "packages", "Custom.pkg") :
-				Path.Combine (Path.GetDirectoryName (appPath)!, $"{TestName}-1.0.pkg");
+				Path.Combine (appDirectory, $"{TestName}-1.0.pkg");
 			if (customPackagePath)
 				properties ["PkgPackagePath"] = packagePath;
 			var packageOnly = false;
@@ -206,14 +210,14 @@ namespace Xamarin.Tests {
 
 			properties ["ApplicationDisplayVersion"] = "2.0";
 			if (!customPackagePath)
-				packagePath = Path.Combine (Path.GetDirectoryName (appPath)!, $"{TestName}-2.0.pkg");
+				packagePath = Path.Combine (appDirectory, $"{TestName}-2.0.pkg");
 			BuildAndAssertPackage (true, "Changed application version");
 			BuildAndAssertPackage (false, "Unchanged application version");
 
 			// Isolate packaging from the bundle build so additions and removals in the finished bundle are preserved.
 			packageOnly = true;
 			properties ["_CreateInstallerDependsOn"] = "_GenerateBundleName;_CompileProductDefinition;_WriteAppManifest";
-			var resourcesDirectory = GetResourcesDirectory (platform, appPath!);
+			var resourcesDirectory = GetResourcesDirectory (platform, appPath);
 			Directory.CreateDirectory (resourcesDirectory);
 			var resourcePath = Path.Combine (resourcesDirectory, "InstallerResource.txt");
 			File.WriteAllText (resourcePath, "Initial");
@@ -262,7 +266,6 @@ namespace Xamarin.Tests {
 			BuildAndAssertPackage (true, "Removed empty bundle directory");
 			BuildAndAssertPackage (false, "Unchanged bundle after removing empty directory");
 			if (!OperatingSystem.IsWindows ()) {
-				ArgumentNullException.ThrowIfNull (appPath);
 				var bundleMode = File.GetUnixFileMode (appPath);
 				File.SetUnixFileMode (appPath, bundleMode ^ UnixFileMode.OtherWrite);
 				BuildAndAssertPackage (true, "Changed bundle root permissions");

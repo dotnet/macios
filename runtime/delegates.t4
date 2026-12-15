@@ -20,6 +20,7 @@
 		) {
 			WrappedManagedFunction = "ConvertNativeEnum",
 			OnlyDynamicUsage = false,
+			SkipManagedStaticRegistrar = true,
 		},
 
 		new XDelegate ("void", "void", "xamarin_gc_collect") {

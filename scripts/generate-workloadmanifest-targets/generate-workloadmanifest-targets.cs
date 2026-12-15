@@ -111,6 +111,9 @@ using (var writer = new StreamWriter (outputPath)) {
 			writer.WriteLine ($"		<TargetPlatformVersion Condition=\" '$(TargetPlatformVersion)' == '' \">{tpv}</TargetPlatformVersion>");
 			writer.WriteLine ($"		<EffectiveTargetPlatformVersion Condition=\" '$(EffectiveTargetPlatformVersion)' == '' \">$(TargetPlatformVersion)</EffectiveTargetPlatformVersion>");
 			writer.WriteLine ($"		<RuntimeIdentifiers Condition=\" '$(ExcludeRestorePackageImports)' == 'true' And '$(RuntimeIdentifier)' == '' And '$(RuntimeIdentifiers)' == '' And ('$(OutputType)' == 'Exe' Or '$(IsAppExtension)' == 'true') \">{runtimeIdentifiers}</RuntimeIdentifiers>");
+			// The platform package's build files aren't imported during restore, so set the properties restore needs here too.
+			writer.WriteLine ($"		<_RuntimeIdentifierUsesAppHost>false</_RuntimeIdentifierUsesAppHost>");
+			writer.WriteLine ($"		<UseAppHost>false</UseAppHost>");
 			writer.WriteLine ($"		<_RequiresILLinkPack Condition=\" '$(_RequiresILLinkPack)' == '' \">true</_RequiresILLinkPack>");
 			writer.WriteLine ($"		<PublishAotUsingRuntimePack Condition=\" '$(PublishAot)' == 'true' \">true</PublishAotUsingRuntimePack>");
 			if (platform != "macOS")

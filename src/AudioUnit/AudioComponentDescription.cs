@@ -303,21 +303,20 @@ namespace AudioUnit {
 		Apple = 0x6170706c, // little endian 0x6c707061 //'appl'
 	}
 
-	/// <summary>A flagging enumeration whose value specifies whether an audio component is searchable. Used with <see cref="AudioComponentDescription.ComponentFlags" /></summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the flags of an audio component, as used in <see cref="AudioComponentDescription.ComponentFlags" />.</summary>
 	[Flags]
 	[NativeName ("AudioComponentFlags")]
 	public enum AudioComponentFlag // UInt32 in AudioComponentDescription
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>The component is only found when searching for it specifically, with a non-zero type, subtype and manufacturer. This can be useful when registering a component privately.</summary>
 		Unsearchable = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The component is safe to open in a sandboxed process.</summary>
 		SandboxSafe = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The component implements a version 3 audio unit. The system sets this flag automatically.</summary>
 		IsV3AudioUnit = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The component must be instantiated asynchronously, for example a version 3 audio unit with a view. The system sets this flag automatically.</summary>
 		RequiresAsyncInstantiation = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The component can be loaded into the current process. The system sets this flag automatically.</summary>
 		CanLoadInProcess = 0x10,
 	}
 

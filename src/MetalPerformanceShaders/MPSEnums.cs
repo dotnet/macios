@@ -29,9 +29,9 @@ namespace MetalPerformanceShaders {
 	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	[Native] // NSUInteger
 	public enum MPSImageEdgeMode : ulong {
-		/// <summary>Pixels outside the region of interest are set to zero. (The alpha channel is set to 0.0 for pixels with an alpha channel, and to 1.0 for those without.)</summary>
+		/// <summary>Pixels outside the source image are set to zero. (The alpha channel is set to 0.0 for pixels with an alpha channel, and to 1.0 for those without.)</summary>
 		Zero,
-		/// <summary>Pixels outside the region of interest are clamped to the values at the edge of the region.</summary>
+		/// <summary>Pixels outside the source image are clamped to the values of the nearest edge pixel.</summary>
 		Clamp = 1,
 		/// <summary>Pixels outside the source image are mirrored around the center of the nearest edge pixel, so the edge pixel isn't repeated. Only <see cref="T:MetalPerformanceShaders.MPSNNPad" /> supports this mode; other filters have undefined behavior.</summary>
 		[MacCatalyst (13, 1)]

@@ -198,13 +198,13 @@ namespace MetalPerformanceShaders {
 	/// <summary>Enumerates the result forms of a matrix decomposition.</summary>
 	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	public enum MPSMatrixDecompositionStatus {
-		/// <summary>To be added.</summary>
+		/// <summary>The decomposition succeeded.</summary>
 		Success = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The decomposition couldn't be completed.</summary>
 		Failure = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>The resulting decomposition can't be used to solve a system of equations.</summary>
 		Singular = -2,
-		/// <summary>To be added.</summary>
+		/// <summary>A pivot value that isn't positive was calculated, so the matrix isn't positive definite.</summary>
 		NonPositiveDefinite = -3,
 	}
 

@@ -562,7 +562,7 @@
 		<value>Bitcode etkinleştirildi, ancak bitcode Xcode 14+'ta desteklenmiyor ve devre dışı bırakıldı. Lütfen 'MtouchEnableBitcode' özelliğini proje dosyasından kaldırarak bitcode'ı devre dışı bırakın.</value>
 	</data>
   <data name="MX0187" xml:space="preserve">
-		<value>Invalid {0} value '{1}'.</value>
+		<value>Geçersiz {0} değeri '{1}'.</value>
 	</data>
   <data name="MX1009" xml:space="preserve">
 		<value>'{0}' bütünleştirilmiş kodu '{1}' konumuna kopyalanamadı: {2}</value>

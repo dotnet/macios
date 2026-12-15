@@ -63,8 +63,16 @@ namespace VideoToolbox {
 		VideoEncoderAuthorization = -12211,
 		/// <summary>To be added.</summary>
 		ColorCorrectionPixelTransferFailed = -12212,
-		/// <summary>To be added.</summary>
+#if XAMCORE_5_0
+		/// <summary>The multipass storage identifier does not match the expected identifier.</summary>
+		MultiPassStorageIdentifierMismatch = -12213,
+#else
+		/// <summary>The legacy value for a multipass storage identifier mismatch. Use <see cref="MultiPassStorageIdentifierMismatch2" /> for the correct native value.</summary>
+		[Obsolete ("This value is incorrect. Use 'MultiPassStorageIdentifierMismatch2' instead.")]
 		MultiPassStorageIdentifierMismatch = -12913,
+		/// <summary>The multipass storage identifier does not match the expected identifier.</summary>
+		MultiPassStorageIdentifierMismatch2 = -12213,
+#endif
 		/// <summary>To be added.</summary>
 		MultiPassStorageInvalid = -12214,
 		/// <summary>To be added.</summary>

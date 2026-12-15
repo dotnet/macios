@@ -291,18 +291,12 @@ namespace GameKit {
 	}
 
 	// NSInteger -> GKMatch.h
-	/// <summary>An enumeration that allows data transmission to trade off speed for reliability.</summary>
-	/// <remarks>To be added.</remarks>
-	[Deprecated (PlatformName.iOS, 7, 0)]
-	[Deprecated (PlatformName.TvOS, 9, 0)]
-	[Deprecated (PlatformName.MacOSX, 10, 10)]
-	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
+	/// <summary>Specifies how a <see cref="GKMatch" /> sends data to other players.</summary>
 	[Native]
 	public enum GKMatchSendDataMode : long {
-		/// <summary>Slower, but rebroadcast until received. Reliable data is guaranteed to arrive in order of transmission.</summary>
-		///         <altmember cref="GameKit.GKSendDataMode" />
+		/// <summary>Retries until the recipients receive the data or the connection times out. Recipients receive data in the order it was sent.</summary>
 		Reliable,
-		/// <summary>Fast, but not guaranteed to arrive and may arrive out of order.</summary>
+		/// <summary>Sends the data once without retrying. It may be lost or arrive out of order.</summary>
 		Unreliable,
 	}
 

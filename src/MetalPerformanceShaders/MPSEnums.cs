@@ -142,7 +142,7 @@ namespace MetalPerformanceShaders {
 		[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 		BFloat16 = AlternateEncodingBit | Float16,
 
-		/// <summary>Indicates normalized data: the stored value is divided by the maximum value of its type, so unsigned values are in the range [0, 1.0] and signed values are in the range [-1.0, 1.0].</summary>
+		/// <summary>Indicates normalized data: the stored value is divided by the maximum value of its type, so unsigned values are in the range [0, 1.0] and signed values are in the range [-1.0, 1.0] (the smallest signed value is treated as -1.0).</summary>
 		[MacCatalyst (13, 1)]
 		NormalizedBit = 0x40000000,
 		/// <summary>Indicates an unsigned 1-bit normalized value.</summary>

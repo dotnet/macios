@@ -612,14 +612,15 @@ namespace MetalPerformanceShaders {
 		CalculateStatisticsMask = 0x3,
 	}
 
+	/// <summary>Enumerates the regularization functions an optimizer can apply to keep the weights from getting too big.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSNNRegularizationType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No regularization.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>L1 regularization: the L1 norm of the weights is added to the loss.</summary>
 		L1 = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>L2 regularization: the L2 norm of the weights is added to the loss.</summary>
 		L2 = 2,
 	}
 

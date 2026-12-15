@@ -12,6 +12,7 @@ using Xamarin.Utils;
 #nullable enable
 
 namespace Xamarin.MacDev.Tasks {
+	[MSBuildMultiThreadableTask]
 	public class CompileProductDefinition : XamarinTask {
 		#region Inputs
 
@@ -40,13 +41,10 @@ namespace Xamarin.MacDev.Tasks {
 		{
 			PDictionary plist;
 
-			if (File.Exists (ProductDefinition)) {
-				try {
-					plist = PDictionary.OpenFile (ProductDefinition);
-				} catch (Exception ex) {
-					LogProductDefinitionError (MSBStrings.E0010, ProductDefinition, ex.Message);
+			if (File.Exists (GetFullPath (ProductDefinition))) {
+				if (!TryOpenPList (ProductDefinition, out var openedPlist))
 					return false;
-				}
+				plist = openedPlist;
 			} else {
 				plist = new PDictionary ();
 			}
@@ -85,21 +83,15 @@ namespace Xamarin.MacDev.Tasks {
 				plist [ProductDefinitionKeys.MinimumSystemVersion] = osVersionArray;
 
 			CompiledProductDefinition = new TaskItem (Path.Combine (OutputDirectory, "Product.plist"));
-			FileUtils.UpdateFile (CompiledProductDefinition.ItemSpec, path => plist.Save (path, true, false));
+			FileUtils.UpdateFile (GetFullPath (CompiledProductDefinition.ItemSpec), path => plist.Save (path, true, false));
 
 			return !Log.HasLoggedErrors;
 		}
 
 		private string? GetMinimumOSVersion ()
 		{
-			PDictionary plist;
-
-			try {
-				plist = PDictionary.OpenFile (AppManifest);
-			} catch (Exception ex) {
-				Log.LogError (null, null, null, AppManifest, 0, 0, 0, 0, MSBStrings.E0010, AppManifest, ex.Message);
+			if (!TryOpenPList (AppManifest, out var plist))
 				return null;
-			}
 
 			return plist.GetMinimumSystemVersion ();
 		}

@@ -35,6 +35,10 @@ parameters:
 - name: XcodeChannel
   type: string
 
+- name: useACES
+  type: boolean
+  default: false
+
 # build the source code (build.yml) and detect changes (the nested api-diff.yml)
 steps:
 
@@ -50,6 +54,7 @@ steps:
     makeParallelism: '4'
     xcodeChannel: ${{ parameters.xcodeChannel }}
     use1ES: false
+    useACES: ${{ parameters.useACES }}
     requiredDiskSpace: 50
     statusContext: "API diff"
 

@@ -425,17 +425,23 @@ namespace CoreMedia {
 		RateMustBeNonZero = -12755,
 	}
 
+	/// <summary>Enumerates the protected audio codec types.</summary>
 	[MacCatalyst (13, 1)]
 	public enum CMAudioCodecType : uint {
+		/// <summary>Protected AAC-LC (Low Complexity) audio.</summary>
 		AacLCProtected = 0x70616163, // 'paac'
+		/// <summary>Protected AAC audio used by Audible.</summary>
 		AacAudibleProtected = 0x61616163, // 'aaac'
 
 		// any new entries here might need new entries in the CMMediaSubType enum as well
 	}
 
+	/// <summary>Enumerates the text format types.</summary>
 	[MacCatalyst (13, 1)]
 	public enum CMTextFormatType : uint {
+		/// <summary>QuickTime text.</summary>
 		QTText = 0x74657874, // 'text'
+		/// <summary>3GPP timed text.</summary>
 		Text3G = 0x74783367, // 'tx3g'
 
 		// any new entries here might need new entries in the CMMediaSubType enum as well

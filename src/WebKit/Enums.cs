@@ -152,7 +152,7 @@ namespace WebKit {
 		Any = UInt64.MaxValue,
 	}
 
-	/// <summary>Enumerates the actions the destination of a drag in a legacy <see cref="WebView" /> can perform.</summary>
+	/// <summary>Enumerates the actions the destination of a drag in a legacy <c>WebView</c> can perform.</summary>
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Deprecated (PlatformName.MacOSX, 10, 14, message: "No longer supported.")]
 	[Flags]

@@ -155,6 +155,14 @@ must come from an English `.resx` resource, such as
 This includes logged errors, warnings, informational messages, and exception messages
 shown to users. Do not hard-code these messages in C# or edit generated translations.
 
+When adding diagnostic codes for changes targeting `main` (not backports),
+fetch the target branch and check the codes at its latest tip before choosing
+new ones. Also check open pull requests and, when running on a developer's
+machine, other local sessions for codes they add. Pick unused numbers across
+errors, warnings, and informational messages in the same diagnostic range.
+Recheck before creating the pull request, since another change may have claimed
+the numbers in the meantime.
+
 ### MSBuild Targets Pitfalls
 
 * **Never use `$([System.IO.Path]::GetFullPath('...'))` in MSBuild targets.** When building
@@ -199,6 +207,13 @@ Common project structure for Apple platform apps:
 - Use consistent naming conventions matching Apple's APIs
 - Add appropriate platform availability attributes
 - Use the code style as defined in .editorconfig
+
+### XAMCORE_5_0
+
+Assume x64 support will have been removed by the time `XAMCORE_5_0` is enabled.
+When fixing enum values or other architecture-dependent APIs under `XAMCORE_5_0`,
+use the arm64 behavior directly; do not preserve x64 compatibility in that branch.
+Keep existing x64 compatibility in the non-`XAMCORE_5_0` code.
 
 ## Nullable Reference Types
 

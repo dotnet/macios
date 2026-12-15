@@ -4351,11 +4351,15 @@ namespace GameKit {
 		NSDictionary<GKPlayer, NSDictionary<NSString, NSObject>> PlayerProperties { get; }
 	}
 
+	/// <summary>Enumerates the release states of an App Store Connect resource, such as an achievement or a leaderboard.</summary>
 	[TV (18, 4), Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4)]
 	[Native]
 	public enum GKReleaseState : ulong {
+		/// <summary>The release state of the resource can't be determined.</summary>
 		Unknown,
+		/// <summary>The resource is associated with a released version of the app.</summary>
 		Released,
+		/// <summary>The resource was created in App Store Connect, but isn't associated with a released version of the app yet.</summary>
 		Prereleased,
 	}
 
@@ -4618,20 +4622,29 @@ namespace GameKit {
 		void CheckPendingGameActivityExistence (GKGameActivityCheckPendingGameActivityExistenceHandler completionHandler);
 	}
 
+	/// <summary>Enumerates the play styles of a game activity.</summary>
 	[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum GKGameActivityPlayStyle : long {
+		/// <summary>The play style isn't specified.</summary>
 		Unspecified = 0,
+		/// <summary>The players play at the same time.</summary>
 		Synchronous = 1,
+		/// <summary>The players don't need to play at the same time.</summary>
 		Asynchronous = 2,
 	}
 
+	/// <summary>Enumerates the states of a game activity.</summary>
 	[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum GKGameActivityState : ulong {
+		/// <summary>The activity was created, but hasn't started.</summary>
 		Initialized = 0,
+		/// <summary>The activity is in progress.</summary>
 		Active = 1,
+		/// <summary>The activity is paused.</summary>
 		Paused = 2,
+		/// <summary>The activity has ended.</summary>
 		Ended = 4,
 	}
 

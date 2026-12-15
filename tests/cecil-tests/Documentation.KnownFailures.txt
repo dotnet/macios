@@ -103,7 +103,6 @@ F:AudioToolbox.MidiData.data
 F:AudioToolbox.MidiData.len
 F:AudioToolbox.MidiData.start
 F:AudioUnit.AudioComponentInstantiationOptions.LoadedRemotely
-F:AudioUnit.AudioComponentStatus.InstanceTimedOut
 F:AudioUnit.AudioComponentType.SpeechSynthesize
 F:AudioUnit.AudioComponentValidationParameter.LoadOutOfProcess
 F:AudioUnit.AudioUnitParameterType.DynamicsProcessorOverallGain

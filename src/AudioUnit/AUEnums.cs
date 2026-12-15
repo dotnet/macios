@@ -101,28 +101,27 @@ namespace AudioUnit {
 		MultipleVoiceProcessors = -66635,
 	}
 
-#if !__MACOS__
-	/// <summary>Enumerates status values returned by <see cref="AudioUnit.AudioOutputUnitPublish(AudioComponentDescription,System.String,System.UInt32)" />.</summary>
-#endif
+	/// <summary>Enumerates status values returned by audio component functions, such as the functions used to publish and use inter-app audio components.</summary>
 	public enum AudioComponentStatus { // Implictly cast to OSType
-		/// <summary>To be added.</summary>
+		/// <summary>The operation completed successfully.</summary>
 		OK = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The component description passed when publishing an audio component isn't unique.</summary>
 		DuplicateDescription = -66752,
-		/// <summary>To be added.</summary>
+		/// <summary>The component type passed when publishing an audio component isn't supported.</summary>
 		UnsupportedType = -66751,
-		/// <summary>To be added.</summary>
+		/// <summary>The published audio component can only have one instance.</summary>
 		TooManyInstances = -66750,
+		/// <summary>The audio component instance timed out.</summary>
 		InstanceTimedOut = -66754,
-		/// <summary>To be added.</summary>
+		/// <summary>The implementation of the audio component instance isn't available, most likely because the process that published it isn't running anymore.</summary>
 		InstanceInvalidated = -66749,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation isn't permitted. The app might be missing the <c>inter-app-audio</c> entitlement, the host app might be missing <c>audio</c> in its <c>UIBackgroundModes</c>, or the app might be trying to register a component that isn't declared in its <c>Info.plist</c>.</summary>
 		NotPermitted = -66748,
-		/// <summary>To be added.</summary>
+		/// <summary>The host didn't render in time, and must uninitialize and reinitialize the audio unit.</summary>
 		InitializationTimedOut = -66747,
-		/// <summary>To be added.</summary>
+		/// <summary>The format is invalid. The sample rate of the formats of an inter-app audio unit's elements must match the sample rate of the hardware.</summary>
 		InvalidFormat = -66746,
-		/// <summary>To be added.</summary>
+		/// <summary>The audio unit didn't complete the render request in time.</summary>
 		[MacCatalyst (13, 1)]
 		RenderTimeout = -66745,
 	}

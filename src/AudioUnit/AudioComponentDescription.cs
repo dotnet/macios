@@ -143,9 +143,9 @@ namespace AudioUnit {
 		Splitter = 0x73706c74, // 'splt'
 		/// <summary>Indicates an audio unit that merges two inputs.</summary>
 		Merger = 0x6d657267, // 'merg'
-		/// <summary>Indicates an audio unit that provides independent control of pitch and speed. (iOS 6.0 and later.)</summary>
+		/// <summary>Indicates an audio unit that provides good quality time stretching and pitch shifting, using less CPU than the time-pitch audio unit.</summary>
 		NewTimePitch = 0x6e757470, // 'nutp'
-		/// <summary>Indicates a basic iPhone audio unit. (iOS 5.0 or later.)</summary>
+		/// <summary>Indicates an audio unit that provides time-domain time stretching.</summary>
 		AUiPodTimeOther = 0x6970746f, // 'ipto
 		/// <summary>Indicates an audio unit that handles round trip AAC data.</summary>
 		RoundTripAAC = 0x72616163, // 'raac'
@@ -155,7 +155,7 @@ namespace AudioUnit {
 		/// <summary>An audio unit that provides high-quality time stretching and pitch shifting.</summary>
 		TimePitch = 0x746d7074, // 'tmpt'
 #else
-		/// <summary>Indicates an iPhone audio unit that provides basic control over playback.</summary>
+		/// <summary>Indicates an audio unit that provides simple and limited control over playback rate and time.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]

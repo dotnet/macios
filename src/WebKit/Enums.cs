@@ -95,7 +95,7 @@ namespace WebKit {
 		Notation = 12,
 	}
 
-	/// <summary>Enumerates which boundary points to compare in <see cref="DomRange.CompareBoundaryPoints (DomRangeCompareHow, DomRange)" />.</summary>
+	/// <summary>Enumerates which boundary points to compare in <c>DomRange.CompareBoundaryPoints</c>.</summary>
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Deprecated (PlatformName.MacOSX, 10, 14, message: "No longer supported.")]
 	public enum DomRangeCompareHow : ushort {

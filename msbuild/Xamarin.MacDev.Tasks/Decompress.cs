@@ -100,7 +100,7 @@ namespace Xamarin.MacDev {
 		/// <param name="cancellationToken">The cancellation token (if any)</param>
 		/// <param name="decompressedResource">The location on disk to the extracted resource</param>
 		/// <returns>True if successfully decompressed, false otherwise.</returns>
-		public static bool TryDecompress (XamarinTask task, string zip, string resource, string decompressionDir, List<string> createdFiles, CancellationToken? cancellationToken, [NotNullWhen (true)] out string? decompressedResource, bool forNativeReference = false, Dictionary<string, string>? archiveIdentityCache = null)
+		public static bool TryDecompress (XamarinTask task, string zip, string resource, string decompressionDir, List<string> createdFiles, CancellationToken? cancellationToken, [NotNullWhen (true)] out string? decompressedResource, bool forNativeReference = false)
 		{
 			var log = task.Log;
 
@@ -120,12 +120,7 @@ namespace Xamarin.MacDev {
 
 				// Include the path because versioned NuGet packages can have timestamps older than the extraction stamp.
 				var archive = new FileInfo (zip);
-				if (archiveIdentityCache is not null && archiveIdentityCache.TryGetValue (archive.FullName, out var cachedIdentity)) {
-					archiveIdentity = cachedIdentity;
-				} else {
-					archiveIdentity = FormattableString.Invariant ($"{archive.Length}\n{archive.LastWriteTimeUtc.Ticks}\n{archive.FullName}");
-					archiveIdentityCache?.Add (archive.FullName, archiveIdentity);
-				}
+				archiveIdentity = FormattableString.Invariant ($"{archive.Length}\n{archive.LastWriteTimeUtc.Ticks}\n{archive.FullName}");
 				if (!File.Exists (stampFile)) {
 					log.LogMessage (MessageImportance.Low, MSBStrings.M7205, decompressedResource, stampFile); // Target '{0}' is not up-to-date: extraction stamp '{1}' is missing.
 				} else {

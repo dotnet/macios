@@ -17,8 +17,6 @@ namespace Xamarin.MacDev.Tasks {
 
 		#region Inputs
 
-		public bool AlwaysCopy { get; set; }
-
 		public ITaskItem [] DestinationFiles { get; set; } = [];
 
 		public ITaskItem? DestinationFolder { get; set; }
@@ -105,7 +103,7 @@ namespace Xamarin.MacDev.Tasks {
 
 						EnsureDirectoryExists (targetDir);
 
-						if (AlwaysCopy || FileChanged (source, target))
+						if (FileChanged (source, target))
 							CopyFile (source, target, DestinationFiles [i].ItemSpec);
 					}
 				} else if (DestinationFolder is not null) {
@@ -117,7 +115,7 @@ namespace Xamarin.MacDev.Tasks {
 						var target = Path.Combine (destinationFolder, Path.GetFileName (item.ItemSpec));
 						var source = item.GetMetadata ("FullPath");
 
-						if (AlwaysCopy || FileChanged (source, target))
+						if (FileChanged (source, target))
 							CopyFile (source, target, Path.Combine (DestinationFolder.ItemSpec, Path.GetFileName (item.ItemSpec)));
 					}
 				} else {

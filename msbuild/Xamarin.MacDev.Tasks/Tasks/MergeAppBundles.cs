@@ -46,15 +46,7 @@ namespace Xamarin.MacDev.Tasks {
 		[Required]
 		public string OutputAppBundle { get; set; } = "";
 
-		public bool CleanOutputAppBundle { get; set; }
-
-		// Files (relative to the output app bundle) created by the outer build before merging.
-		public ITaskItem [] PreserveFiles { get; set; } = [];
-
 		#endregion
-
-		readonly List<(string Source, string Destination)> preservedFiles = new ();
-		string? preservedFilesDirectory;
 
 		enum FileType {
 			MachO,
@@ -246,57 +238,19 @@ namespace Xamarin.MacDev.Tasks {
 				var sourceDirectory = Path.GetFullPath (InputAppBundles [0].ItemSpec);
 				var targetDirectory = Path.GetFullPath (OutputAppBundle);
 
-				if (!Directory.Exists (sourceDirectory)) {
-					Log.LogError (MSBStrings.E7074 /* "The app bundle {0} does not exist." */, sourceDirectory);
-					return false;
-				}
-
-				if (!CleanOutputDirectory ())
-					return false;
-
 				// Make sure we have a trailing directory, so that UpdateDirectory copies the directory contents of the source directory.
 				if (sourceDirectory [sourceDirectory.Length - 1] != Path.DirectorySeparatorChar)
 					sourceDirectory += Path.DirectorySeparatorChar;
 
 				Log.LogMessage (MessageImportance.Low, $"Copying the single input directory {sourceDirectory} to {targetDirectory}");
-				try {
-					FileCopier.UpdateDirectory (this, sourceDirectory, targetDirectory);
-				} finally {
-					RestorePreservedFiles ();
-				}
-				if (CleanOutputAppBundle && !Log.HasLoggedErrors && Directory.Exists (OutputAppBundle))
-					TouchOutputBinaries ();
+				FileCopier.UpdateDirectory (this, sourceDirectory, targetDirectory);
 				return !Log.HasLoggedErrors;
 			}
 
-			try {
-				if (!Merge ())
-					return false;
-			} finally {
-				RestorePreservedFiles ();
-			}
-
-			if (CleanOutputAppBundle)
-				TouchOutputBinaries ();
+			if (!Merge ())
+				return false;
 
 			return !Log.HasLoggedErrors;
-		}
-
-		void TouchOutputBinaries ()
-		{
-			TouchOutputBinaries (OutputAppBundle);
-		}
-
-		void TouchOutputBinaries (string directory)
-		{
-			foreach (var entry in Directory.EnumerateFileSystemEntries (directory)) {
-				if (PathUtils.IsSymlink (entry))
-					continue;
-				if (Directory.Exists (entry))
-					TouchOutputBinaries (entry);
-				else if (MachO.IsMachOFile (entry))
-					File.SetLastWriteTimeUtc (entry, DateTime.UtcNow);
-			}
 		}
 
 		bool Merge ()
@@ -313,9 +267,6 @@ namespace Xamarin.MacDev.Tasks {
 					return false;
 				}
 			}
-
-			if (!CleanOutputDirectory ())
-				return false;
 
 			// Gather all the files in each input app bundle
 			var inputFiles = new Entries [InputAppBundles.Length];
@@ -448,54 +399,6 @@ namespace Xamarin.MacDev.Tasks {
 			}
 
 			return !Log.HasLoggedErrors;
-		}
-
-		bool CleanOutputDirectory ()
-		{
-			if (!CleanOutputAppBundle)
-				return true;
-
-			var outputDirectory = Path.GetFullPath (OutputAppBundle);
-			foreach (var input in InputAppBundles) {
-				var inputDirectory = Path.GetFullPath (input.ItemSpec);
-				if (PathUtils.PathsOverlap (outputDirectory, inputDirectory)) {
-					Log.LogError (MSBStrings.E7141, outputDirectory, inputDirectory);
-					return false;
-				}
-			}
-
-			if (!Directory.Exists (outputDirectory))
-				return true;
-
-			foreach (var item in PreserveFiles) {
-				var source = Path.Combine (outputDirectory, item.ItemSpec.Replace ('\\', Path.DirectorySeparatorChar));
-				if (!PathUtils.IsPathContained (outputDirectory, source) || !File.Exists (source))
-					continue;
-
-				preservedFilesDirectory ??= Path.Combine (Path.GetTempPath (), Path.GetRandomFileName ());
-				var destination = Path.Combine (preservedFilesDirectory, preservedFiles.Count.ToString ());
-				Directory.CreateDirectory (preservedFilesDirectory);
-				File.Copy (source, destination);
-				preservedFiles.Add ((destination, source));
-			}
-
-			Directory.Delete (OutputAppBundle, recursive: true);
-			return true;
-		}
-
-		void RestorePreservedFiles ()
-		{
-			try {
-				foreach (var file in preservedFiles) {
-					Directory.CreateDirectory (Path.GetDirectoryName (file.Destination)!);
-					File.Copy (file.Source, file.Destination, true);
-				}
-			} finally {
-				preservedFiles.Clear ();
-				if (preservedFilesDirectory is not null && Directory.Exists (preservedFilesDirectory))
-					Directory.Delete (preservedFilesDirectory, recursive: true);
-				preservedFilesDirectory = null;
-			}
 		}
 
 		void ListFiles (List<Entry> entries)

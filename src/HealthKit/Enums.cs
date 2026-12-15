@@ -774,7 +774,7 @@ namespace HealthKit {
 		/// <summary>Indicates information about dispensed or delivered medications.</summary>
 		[Field ("HKFHIRResourceTypeMedicationDispense")]
 		MedicationDispense,
-		/// <summary>Indicates information about ordered medications</summary>
+		/// <summary>Indicates information about ordered medications.</summary>
 		[Field ("HKFHIRResourceTypeMedicationOrder")]
 		MedicationOrder,
 		/// <summary>Indicates information about patient statements of medication taken.</summary>
@@ -786,17 +786,21 @@ namespace HealthKit {
 		/// <summary>Indicates information about a procedure performed.</summary>
 		[Field ("HKFHIRResourceTypeProcedure")]
 		Procedure,
+		/// <summary>Indicates information about requested or ordered medications.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		[Field ("HKFHIRResourceTypeMedicationRequest")]
 		MedicationRequest,
+		/// <summary>Indicates information about insurance coverage.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		[Field ("HKFHIRResourceTypeCoverage")]
 		Coverage,
+		/// <summary>Indicates a diagnostic report, such as the results and interpretation of diagnostic tests.</summary>
 		[iOS (16, 4), MacCatalyst (16, 4)]
 		[Field ("HKFHIRResourceTypeDiagnosticReport")]
 		DiagnosticReport,
+		/// <summary>Indicates a reference to a document, such as a clinical note.</summary>
 		[iOS (16, 4), MacCatalyst (16, 4)]
 		[Field ("HKFHIRResourceTypeDocumentReference")]
 		DocumentReference,

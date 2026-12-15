@@ -589,10 +589,6 @@ F:HealthKit.HKErrorCode.NoData
 F:HealthKit.HKErrorCode.NotPermissibleForGuestUserMode
 F:HealthKit.HKErrorCode.RequiredAuthorizationDenied
 F:HealthKit.HKErrorCode.WorkoutActivityNotAllowed
-F:HealthKit.HKFhirResourceType.Coverage
-F:HealthKit.HKFhirResourceType.DiagnosticReport
-F:HealthKit.HKFhirResourceType.DocumentReference
-F:HealthKit.HKFhirResourceType.MedicationRequest
 F:HealthKit.HKQuantityTypeIdentifier.AppleMoveTime
 F:HealthKit.HKQuantityTypeIdentifier.AppleSleepingBreathingDisturbances
 F:HealthKit.HKQuantityTypeIdentifier.AppleSleepingWristTemperature

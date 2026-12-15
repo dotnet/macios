@@ -44,6 +44,8 @@ namespace Xamarin.MacDev.Tasks {
 		[Required]
 		public string OutputPath { get; set; } = string.Empty;
 
+		public ITaskItem [] ProcessedImageAssets { get; set; } = [];
+
 		#endregion
 
 		#region Outputs
@@ -68,6 +70,21 @@ namespace Xamarin.MacDev.Tasks {
 			}
 		}
 
+		bool ShouldCompileAsset (string assetPath)
+		{
+			var assetName = Path.GetFileName (assetPath.Replace ('\\', '/'));
+			bool ContainsAsset (ITaskItem [] assets)
+			{
+				return assets.Any (item => {
+					var link = item.GetMetadata ("Link");
+					var path = string.IsNullOrEmpty (link) ? item.ItemSpec : link;
+					return Path.GetFileName (Path.GetDirectoryName (path.Replace ('\\', '/'))) == assetName;
+				});
+			}
+
+			return !ContainsAsset (ProcessedImageAssets) || ContainsAsset (ImageAssets);
+		}
+
 		protected override void AppendCommandLineArguments (IDictionary<string, string?> environment, List<string> args, ITaskItem [] items)
 		{
 			if (!string.IsNullOrEmpty (XSAppIconAssets) && !string.IsNullOrEmpty (AppIcon)) {
@@ -75,7 +92,7 @@ namespace Xamarin.MacDev.Tasks {
 				return;
 			}
 
-			if (!string.IsNullOrEmpty (XSAppIconAssets)) {
+			if (!string.IsNullOrEmpty (XSAppIconAssets) && ShouldCompileAsset (XSAppIconAssets)) {
 				args.Add ("--app-icon");
 				args.Add (Path.GetFileNameWithoutExtension (XSAppIconAssets));
 
@@ -90,7 +107,7 @@ namespace Xamarin.MacDev.Tasks {
 				args.Add (AccentColor);
 			}
 
-			if (!string.IsNullOrEmpty (XSLaunchImageAssets)) {
+			if (!string.IsNullOrEmpty (XSLaunchImageAssets) && ShouldCompileAsset (XSLaunchImageAssets)) {
 				args.Add ("--launch-image");
 				args.Add (Path.GetFileNameWithoutExtension (XSLaunchImageAssets));
 			}

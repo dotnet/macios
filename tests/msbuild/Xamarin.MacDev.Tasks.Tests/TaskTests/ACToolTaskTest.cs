@@ -279,7 +279,7 @@ namespace Xamarin.MacDev.Tasks {
 			return task;
 		}
 
-		ACTool CreateACToolTaskWithResources (ApplePlatform platform)
+		TestACTool CreateACToolTaskWithResources (ApplePlatform platform)
 		{
 			var projectDir = Path.Combine (Configuration.SourceRoot, "tests", "dotnet", "AppWithXCAssets", platform.AsString ());
 			var files = Directory.GetFiles (Path.Combine (projectDir, "Resources", "Images.xcassets"), "*", SearchOption.AllDirectories);
@@ -310,6 +310,7 @@ namespace Xamarin.MacDev.Tasks {
 			}
 			actool.XSAppIconAssets = "Resources/Images.xcassets/AlternateBrandAssets.brandassets";
 			actool.XSLaunchImageAssets = "Resources/Images.xcassets/tvOSLaunchImage.launchimage";
+			actool.ProcessedImageAssets = actool.ImageAssets;
 
 			ExecuteTask (actool);
 
@@ -334,6 +335,42 @@ namespace Xamarin.MacDev.Tasks {
 
 			Assert.That (actool.Execute (), Is.False, "Task result");
 			Assert.That (Engine.Logger.ErrorEvents.Select (v => v.Message), Has.Some.Contain (appIcon ? "InexistentAppIcon" : "InexistentLaunchImage"), "Missing asset error");
+		}
+
+		[TestCase (true, true)]
+		[TestCase (false, true)]
+		[TestCase (true, false)]
+		[TestCase (false, false)]
+		public void ProcessedManifestAsset (bool appIcon, bool alreadyProcessed)
+		{
+			var actool = CreateACToolTaskWithResources (ApplePlatform.iOS);
+			var assets = actool.ImageAssets;
+			var assetName = appIcon ? "AppIcons.appiconset" : "iOSLaunchImage.launchimage";
+			actool.ProcessedImageAssets = assets
+				.Where (v => alreadyProcessed || !v.ItemSpec.Contains (assetName, StringComparison.Ordinal))
+				.Select (v => new TaskItem (v.ItemSpec))
+				.ToArray ();
+			actool.ImageAssets = assets
+				.Where (v => v.GetMetadata ("Link") == "Resources/Images.xcassets/Contents.json" || v.GetMetadata ("Link").StartsWith ("Resources/Images.xcassets/Image.imageset/", StringComparison.Ordinal))
+				.Select (v => {
+					var item = new TaskItem (v);
+					item.SetMetadata ("Link", v.GetMetadata ("Link").Replace ("Images.xcassets", "Runtime.xcassets"));
+					return item;
+				})
+				.ToArray ();
+			if (appIcon) {
+				actool.XSAppIconAssets = "Resources/Images.xcassets/" + assetName;
+			} else {
+				actool.XSLaunchImageAssets = "Resources/Images.xcassets/" + assetName;
+			}
+
+			if (alreadyProcessed) {
+				ExecuteTask (actool);
+				Assert.That (actool.CommandLineArguments, Does.Not.Contain (appIcon ? "--app-icon" : "--launch-image"), "Processed selection");
+			} else {
+				Assert.That (actool.Execute (), Is.False, "Unprocessed missing asset");
+				Assert.That (Engine.Logger.ErrorEvents.Select (v => v.Message), Has.Some.Contain (Path.GetFileNameWithoutExtension (assetName)), "Missing asset error");
+			}
 		}
 
 		[Test]

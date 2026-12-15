@@ -570,15 +570,16 @@ namespace MetalPerformanceShaders {
 		//Count, // must always be last, and because of this it will cause breaking changes.
 	}
 
+	/// <summary>Enumerates how loss filters reduce the loss values to the final result.</summary>
 	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	public enum MPSCnnReductionType {
-		/// <summary>To be added.</summary>
+		/// <summary>No reduction.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The sum of the values.</summary>
 		Sum,
-		/// <summary>To be added.</summary>
+		/// <summary>The mean of the values.</summary>
 		Mean,
-		/// <summary>To be added.</summary>
+		/// <summary>The sum of the values, divided by the number of non-zero weights.</summary>
 		SumByNonZeroWeights,
 		//Count, // must always be last, and because of this it will cause breaking changes.
 	}

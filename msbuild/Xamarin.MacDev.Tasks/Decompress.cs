@@ -138,7 +138,7 @@ namespace Xamarin.MacDev {
 			} else if (Directory.Exists (decompressedResource)) {
 				createdFiles.AddRange (Directory.GetFiles (decompressedResource, "*", SearchOption.AllDirectories));
 			} else {
-				log.LogWarning (7278, null, MSBStrings.W7278 /* The extracted file or directory '{0}' could not be found. */, decompressedResource);
+				log.LogWarning (7279, null, MSBStrings.W7279 /* The extracted file or directory '{0}' could not be found. */, decompressedResource);
 			}
 
 			return rv;

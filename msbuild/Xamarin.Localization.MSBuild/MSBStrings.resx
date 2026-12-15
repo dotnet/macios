@@ -1883,7 +1883,7 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
 {1} - The destination file path.
 {2} - The error message.</comment>
     </data>
-    <data name="W7278" xml:space="preserve">
+    <data name="W7279" xml:space="preserve">
         <value>The extracted file or directory '{0}' could not be found.</value>
         <comment>{0}: extracted resource path.</comment>
     </data>

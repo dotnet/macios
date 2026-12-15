@@ -81,7 +81,7 @@ namespace Xamarin.MacDev.Tasks {
 		[TestCase ("W0108b", false, "MT0108", new [] { "key", "value" })]
 		[TestCase ("W7263", false, "MT7263", new string [0])]
 		[TestCase ("W7239", false, "MT7239", new [] { "XSAppIconAssets", "missing.xcassets" })]
-		[TestCase ("W7278", false, "MT7278", new [] { "missing.framework" })]
+		[TestCase ("W7279", false, "MT7279", new [] { "missing.framework" })]
 		[TestCase ("E7152_InvalidMtouchHttpClientHandler", true, "MT7152", new [] { "invalid" })]
 		public void ResourceDiagnostic (string resource, bool error, string expectedCode, string [] arguments)
 		{

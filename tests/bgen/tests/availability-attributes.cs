@@ -52,4 +52,13 @@ namespace NS {
 		[Export ("notOniOSMethod")]
 		void NotOniOSMethod ();
 	}
+
+	enum PartiallyOniOSSmartEnum {
+		[Field ("EverywhereField", "__Internal")]
+		Everywhere,
+
+		[NoiOS]
+		[Field ("NotOniOSField", "__Internal")]
+		NotOniOS,
+	}
 }

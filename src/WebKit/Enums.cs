@@ -133,7 +133,7 @@ namespace WebKit {
 		Bubbling,
 	}
 
-	/// <summary>Enumerates the actions the source of a drag in a legacy <see cref="WebView" /> can perform.</summary>
+	/// <summary>Enumerates the actions the source of a drag in a legacy <c>WebView</c> can perform.</summary>
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Deprecated (PlatformName.MacOSX, 10, 14, message: "No longer supported.")]
 	[Flags]

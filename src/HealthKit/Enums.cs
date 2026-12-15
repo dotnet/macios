@@ -182,7 +182,7 @@ namespace HealthKit {
 	}
 
 	// NSUInteger -> HKStatistics.h
-	/// <summary>Enumerates options applicable to <see cref="HealthKit.HKStatisticsQuery" /> and <see cref="HealthKit.HKStatisticsCollectionQuery" /> objets.</summary>
+	/// <summary>Enumerates options applicable to <see cref="HealthKit.HKStatisticsQuery" /> and <see cref="HealthKit.HKStatisticsCollectionQuery" /> objects.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags]
@@ -199,8 +199,10 @@ namespace HealthKit {
 		DiscreteMax = 1 << 3,
 		/// <summary>Calculate a sum of all the matching data.</summary>
 		CumulativeSum = 1 << 4,
+		/// <summary>Find the most recent value in the matching data.</summary>
 		[MacCatalyst (13, 1)]
 		MostRecent = 1 << 5,
+		/// <summary>Calculate the total duration covered by the matching samples.</summary>
 		[MacCatalyst (13, 1)]
 		Duration = 1 << 6,
 	}

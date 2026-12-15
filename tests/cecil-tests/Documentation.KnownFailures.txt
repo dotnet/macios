@@ -637,8 +637,6 @@ F:HealthKit.HKQuantityTypeIdentifier.WalkingSpeed
 F:HealthKit.HKQuantityTypeIdentifier.WalkingStepLength
 F:HealthKit.HKQuantityTypeIdentifier.WaterTemperature
 F:HealthKit.HKQuantityTypeIdentifier.WorkoutEffortScore
-F:HealthKit.HKStatisticsOptions.Duration
-F:HealthKit.HKStatisticsOptions.MostRecent
 F:HealthKit.HKVO2MaxTestType.PredictionStepTest
 F:HealthKit.HKWorkoutActivityType.CardioDance
 F:HealthKit.HKWorkoutActivityType.Cooldown

@@ -343,7 +343,9 @@ namespace PassKit {
 		BillingContactInvalid,
 		/// <summary>Indicates that the shipping address was not serviceable.</summary>
 		ShippingAddressUnserviceable,
+		/// <summary>Indicates that the coupon code entered by the user is not valid.</summary>
 		CouponCodeInvalid,
+		/// <summary>Indicates that the coupon code entered by the user has expired.</summary>
 		CouponCodeExpired,
 	}
 

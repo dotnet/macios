@@ -178,7 +178,7 @@ namespace MetalPerformanceShaders {
 	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	[Native]
 	public enum MPSImageFeatureChannelFormat : ulong {
-		/// <summary>Indicates an invalid format.</summary>
+		/// <summary>Indicates no format. Depending on the context, this means an invalid format, or any format (Metal Performance Shaders picks one).</summary>
 		Invalid = 0,
 		/// <summary>Indicates an unsigned 8-bit integer that encodes values in [0,1.0].</summary>
 		Unorm8 = 1,
@@ -188,6 +188,7 @@ namespace MetalPerformanceShaders {
 		Float16 = 3,
 		/// <summary>Indicates a single-precision floating point format.</summary>
 		Float32 = 4,
+		/// <summary>Reserved for future use.</summary>
 		[MacCatalyst (13, 1)]
 		Reserved0 = 5,
 

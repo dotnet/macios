@@ -131,8 +131,7 @@ namespace AudioUnit {
 		MidiSynth = 0x6d73796e, // 'msyn'
 	}
 
-	/// <summary>An enumeration whose values specify different audio unit format converters.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the subtypes of format converter audio units.</summary>
 	public enum AudioTypeConverter { // OSType in AudioComponentDescription
 		/// <summary>Indicates a converter that does linear PCM conversions.</summary>
 		AU = 0x636f6e76, // 'conv'
@@ -153,7 +152,7 @@ namespace AudioUnit {
 		/// <summary>Indicates an audio unit that splits its input to more than two outputs.</summary>
 		MultiSplitter = 0x6d73706c, // 'mspl'
 #if MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>An audio unit that provides high-quality time stretching and pitch shifting.</summary>
 		TimePitch = 0x746d7074, // 'tmpt'
 #else
 		/// <summary>Indicates an iPhone audio unit that provides basic control over playback.</summary>

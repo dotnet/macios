@@ -224,6 +224,12 @@ namespace Xamarin.Linker {
 		bool TryMapType (TypeReference type, string nameHint, out string mapped, out string failure)
 		{
 			failure = "";
+			// By-reference types (for instance 'ref Point' in a function pointer signature) aren't supported.
+			if (type is ByReferenceType) {
+				mapped = "";
+				failure = type.FullName;
+				return false;
+			}
 			if (mappedTypes.TryGetValue (type, out mapped!))
 				return true;
 
@@ -369,11 +375,11 @@ namespace Xamarin.Linker {
 		// (for instance struct A { B b; } and struct B { A* a; }) aren't supported, because that would require ordering the declarations.
 		bool IsDeclarableStruct (TypeDefinition type)
 		{
-			if (declarableStructs.TryGetValue (type.FullName, out var rv))
+			if (declarableStructs.TryGetValue (GetTypeKey (type), out var rv))
 				return rv;
 
 			rv = true;
-			var reachable = new Dictionary<string, TypeDefinition> (StringComparer.Ordinal) { { type.FullName, type } };
+			var reachable = new Dictionary<string, TypeDefinition> (StringComparer.Ordinal) { { GetTypeKey (type), type } };
 			var pending = new Stack<TypeDefinition> ();
 			pending.Push (type);
 			while (pending.Count > 0 && rv) {
@@ -389,7 +395,7 @@ namespace Xamarin.Linker {
 							rv = false;
 							break;
 						}
-						if (reachable.TryAdd (referenced.FullName, referenced))
+						if (reachable.TryAdd (GetTypeKey (referenced), referenced))
 							pending.Push (referenced);
 					}
 					if (!rv)
@@ -400,13 +406,18 @@ namespace Xamarin.Linker {
 			if (rv)
 				rv = !reachable.Values.Any (v => IsInCycleWithFieldByValue (v, reachable));
 
-			declarableStructs [type.FullName] = rv;
+			declarableStructs [GetTypeKey (type)] = rv;
 			return rv;
 		}
 
 		// Returns the structs a field type references. A null entry means that the type isn't supported.
 		static IEnumerable<TypeDefinition?> GetReferencedTypes (TypeReference type)
 		{
+			// By-reference types (for instance 'ref Point' in a function pointer signature) aren't supported.
+			if (type is ByReferenceType) {
+				yield return null;
+				yield break;
+			}
 			while (type is PointerType pointer)
 				type = pointer.ElementType;
 			if (type is FunctionPointerType functionPointer) {
@@ -442,19 +453,25 @@ namespace Xamarin.Linker {
 					// A field is by value if it's a struct (not a pointer, nor a function pointer).
 					var fieldByValue = byValue || (field.FieldType is not PointerType && field.FieldType is not FunctionPointerType);
 					foreach (var referenced in GetReferencedTypes (field.FieldType)) {
-						if (referenced is null || !structs.ContainsKey (referenced.FullName))
+						if (referenced is null || !structs.ContainsKey (GetTypeKey (referenced)))
 							continue;
-						if (referenced.FullName == type.FullName) {
+						if (GetTypeKey (referenced) == GetTypeKey (type)) {
 							if (fieldByValue)
 								return true;
 							continue;
 						}
-						if (visited.Add ((referenced.FullName, fieldByValue)))
+						if (visited.Add ((GetTypeKey (referenced), fieldByValue)))
 							pending.Push ((referenced, fieldByValue));
 					}
 				}
 			}
 			return false;
+		}
+
+		// Identifies a type, including the assembly it's defined in (two assemblies can have types with the same name).
+		static string GetTypeKey (TypeReference type)
+		{
+			return (type.Resolve ()?.Module?.Assembly?.Name?.Name ?? "") + "!" + type.FullName;
 		}
 
 		static bool IsValidCIdentifier (string name)
@@ -477,12 +494,12 @@ namespace Xamarin.Linker {
 		class TypeReferenceComparer : IEqualityComparer<TypeReference> {
 			public bool Equals (TypeReference? x, TypeReference? y)
 			{
-				return x?.FullName == y?.FullName;
+				return (x is null || y is null) ? x == y : GetTypeKey (x) == GetTypeKey (y);
 			}
 
 			public int GetHashCode (TypeReference obj)
 			{
-				return obj.FullName.GetHashCode ();
+				return GetTypeKey (obj).GetHashCode ();
 			}
 		}
 	}

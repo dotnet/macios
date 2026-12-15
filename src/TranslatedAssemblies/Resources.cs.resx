@@ -117,158 +117,145 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="default" xml:space="preserve">
-		<value>The error message for code {0} could not be found. Please report this missing message on GitHub at https://github.com/dotnet/macios/issues/new</value>
+		<value>Nešlo najít chybovou zprávu pro kód {0}. Nahlaste prosím tuto chybějící zprávu na GitHubu na https://github.com/dotnet/macios/issues/new</value>
 		<comment>
 			This is the default message when an error code can not be found.
 		</comment>
 	</data>
   <data name="BI0000" xml:space="preserve">
-		<value>Unexpected error - Please fill a bug report at https://github.com/dotnet/macios/issues/new</value>
+		<value>Neočekávaná chyba: Nahlaste prosím chybu na https://github.com/dotnet/macios/issues/new.</value>
 	</data>
   <data name="BI0001" xml:space="preserve">
-		<value>The .NET runtime could not load the {0} type. Message: {1}</value>
-	</data>
-  <data name="BI0002" xml:space="preserve">
-		<value>Could not compile the API bindings.
-		{0}
-		</value>
+		<value>Modul runtime .NET nemohl načíst typ {0}. Zpráva: {1}</value>
 	</data>
   <data name="BI0003" xml:space="preserve">
-		<value>Frameworks were not loaded for platform {0}.</value>
+		<value>Nebyly načteny architektury pro platformu {0}.</value>
 	</data>
   <data name="BI0004" xml:space="preserve">
-		<value>Universe was not loaded for platform {0}.</value>
+		<value>Pro platformu {0} se nenačetlo universum.</value>
 	</data>
   <data name="BI0026" xml:space="preserve">
-		<value>Could not parse the command line argument '--warnaserror': {0}</value>
+		<value>Nepovedlo se parsovat argument příkazového řádku --warnaserror: {0}</value>
 	</data>
   <data name="BI0027" xml:space="preserve">
-		<value>Could not parse the command line argument '{0}': {1}</value>
-	</data>
-  <data name="BI0028" xml:space="preserve">
-		<value>No C# compiler has been specified (using --compiler or --compile-command).</value>
+		<value>Nepovedlo se parsovat argument příkazového řádku {0}: {1}</value>
 	</data>
   <data name="BI0068" xml:space="preserve">
-		<value>Invalid value for target framework: {0}.</value>
+		<value>Neplatná hodnota pro cílovou architekturu: {0}.</value>
 	</data>
   <data name="BI0070" xml:space="preserve">
-		<value>Invalid target framework: {0}. Valid target frameworks are: {1}.</value>
+		<value>Neplatná cílová architektura: {0}. Platné cílové architektury jsou: {1}.</value>
 	</data>
   <data name="BI0086" xml:space="preserve">
-		<value>A target framework (--target-framework) must be specified.</value>
+		<value>Je třeba zadat cílovou architekturu (--target-framework).</value>
 	</data>
   <data name="BI0088" xml:space="preserve">
-		<value>Internal error: don't know how to create ref/out (input) code for {0} in {1}. Please file a bug report with a test case (https://github.com/dotnet/macios/issues/new).</value>
+		<value>Vnitřní chyba: Není známo, jak vytvořit (vstupní) kód ref/out pro {0} v {1}. Nahlaste prosím chybu a přiložte testovací případ (https://github.com/dotnet/macios/issues/new).</value>
 	</data>
   <data name="BI0089" xml:space="preserve">
-		<value>Internal error: property {0} doesn't have neither a getter nor a setter.</value>
+		<value>Vnitřní chyba: Vlastnost {0} nemá metodu getter ani setter.</value>
 	</data>
   <data name="BI0099" xml:space="preserve">
-		<value>Internal error {0}. Please file a bug report with a test case (https://github.com/dotnet/macios/issues/new).</value>
-	</data>
-  <data name="BI1000" xml:space="preserve">
-		<value>Could not compile the generated API bindings.	
-		{0}
-		</value>
+		<value>Vnitřní chyba {0}. Nahlaste prosím chybu a přiložte testovací případ (https://github.com/dotnet/macios/issues/new).</value>
 	</data>
   <data name="BI1001" xml:space="preserve">
-		<value>Do not know how to make a trampoline for {0}</value>
+		<value>Není známo, jak vytvořit metodu trampoline pro {0}</value>
 	</data>
   <data name="BI1002" xml:space="preserve">
-		<value>Unknown kind {0} in method '{1}.{2}'</value>
+		<value>Neznámý druh {0} v metodě {1}.{2}</value>
 	</data>
   <data name="BI1003" xml:space="preserve">
-		<value>The delegate method {0}.{1} needs to take at least one parameter</value>
+		<value>Metoda delegáta {0}.{1} musí přijímat alespoň jeden parametr.</value>
 	</data>
   <data name="BI1004" xml:space="preserve">
-		<value>The delegate method {0}.{1} is missing the [EventArgs] attribute (has {2} parameters)</value>
+		<value>V metodě delegáta {0}.{1} chybí atribut [EventArgs] (má tento počet parametrů: {2}).</value>
 	</data>
   <data name="BI1005" xml:space="preserve">
-		<value>EventArgs in {0}.{1} attribute should not include the text `EventArgs' at the end</value>
+		<value>Hodnota EventArgs v atributu {0}.{1} by neměla mít na konci text EventArgs.</value>
 	</data>
   <data name="BI1006" xml:space="preserve">
-		<value>The delegate method {0}.{1} is missing the [DelegateName] attribute (or EventArgs)</value>
+		<value>V metodě delegáta {0}.{1} chybí atribut [DelegateName] (nebo EventArgs).</value>
 	</data>
   <data name="BI1007" xml:space="preserve">
-		<value>Unknown attribute {0} on {1}.{2}</value>
+		<value>Neznámý atribut {0} v {1}.{2}</value>
 	</data>
   <data name="BI1008" xml:space="preserve">
-		<value>[IsThreadStatic] is only valid on properties that are also [Static]</value>
+		<value>Příznak [IsThreadStatic] je platný jenom u vlastností, které mají také příznak [Static].</value>
 	</data>
   <data name="BI1009" xml:space="preserve">
-		<value>No selector specified for method `{0}.{1}'</value>
+		<value>Pro metodu {0}.{1} není zadaný žádný selektor.</value>
 	</data>
   <data name="BI1010" xml:space="preserve">
-		<value>No Export attribute on {0}.{1} property</value>
+		<value>Vlastnost {0}.{1} nemá atribut Export.</value>
 	</data>
   <data name="BI1011" xml:space="preserve">
-		<value>Do not know how to extract type {0}/{1} from an NSDictionary</value>
+		<value>Není známo, jak extrahovat typ {0}/{1} z NSDictionary.</value>
 	</data>
   <data name="BI1012" xml:space="preserve">
-		<value>No Export or Bind attribute defined on {0}.{1}</value>
+		<value>Není definovaný žádný atribut Export nebo Bind pro {0}.{1}</value>
 	</data>
   <data name="BI1013" xml:space="preserve">
-		<value>Unsupported type for Fields (string), you probably meant NSString</value>
+		<value>Nepodporovaný typ pro pole (string), pravděpodobně jste měli na mysli NSString.</value>
 	</data>
   <data name="BI1014" xml:space="preserve">
-		<value>Unsupported type for Fields: {0} for '{1}'.</value>
+		<value>Nepodporovaný typ pro pole: {0} pro {1}</value>
 	</data>
   <data name="BI1015" xml:space="preserve">
-		<value>In class {0} You specified the Events property, but did not bind those to names with Delegates</value>
+		<value>Ve třídě {0} jste zadali vlastnost Events, ale nevytvořili jste vazbu na názvy pomocí vlastnosti Delegates.</value>
 	</data>
   <data name="BI1016" xml:space="preserve">
-		<value>The delegate method {0}.{1} is missing the [DefaultValue] attribute</value>
+		<value>V metodě delegáta {0}.{1} chybí atribut [DefaultValue].</value>
 	</data>
   <data name="BI1017" xml:space="preserve">
-		<value>Do not know how to make a signature for {0}</value>
+		<value>Není známo, jak vytvořit signaturu pro {0}</value>
 	</data>
   <data name="BI1018" xml:space="preserve">
-		<value>No [Export] attribute on property {0}.{1}</value>
+		<value>Vlastnost {0}.{1} nemá atribut [Export].</value>
 	</data>
   <data name="BI1019" xml:space="preserve">
-		<value>Invalid [NoDefaultValue] attribute on method '{0}.{1}'</value>
+		<value>Neplatný atribut [NoDefaultValue] u metody {0}.{1}</value>
 	</data>
   <data name="BI1020" xml:space="preserve">
-		<value>Unsupported type {0} used on exported method {1}.{2} -&gt; {3}</value>
+		<value>Nepodporovaný typ {0} u exportované metody {1}.{2} -&gt; {3}</value>
 	</data>
   <data name="BI1021" xml:space="preserve">
-		<value>Unsupported type for read/write Fields: {0} for {1}.{2}</value>
+		<value>Nepodporovaný typ pro pole pro čtení a zápis: {0} pro {1}.{2}</value>
 	</data>
   <data name="BI1022" xml:space="preserve">
-		<value>Model classes can not be categories</value>
+		<value>Třídy modelů nemůžou být kategoriemi.</value>
 	</data>
   <data name="BI1023" xml:space="preserve">
-		<value>The number of Events (Type) and Delegates (string) must match for `{0}`</value>
+		<value>Počet hodnot Events (Type) a Delegates (string) se pro {0} musí shodovat.</value>
 	</data>
   <data name="BI1024" xml:space="preserve">
-		<value>No selector specified for property '{0}.{1}'</value>
+		<value>Pro vlastnost {0}.{1} není zadaný žádný selektor.</value>
 	</data>
   <data name="BI1025" xml:space="preserve">
-		<value>[Static] and [Protocol] are mutually exclusive ({0})</value>
+		<value>[Static] a [Protocol] se vzájemně vylučují ({0}).</value>
 	</data>
   <data name="BI1026" xml:space="preserve">
-		<value>`{0}`: Enums attributed with [{1}] must have an underlying type of `long` or `ulong`</value>
+		<value>{0}: Výčty s atributem [{1}] musí mít podkladový typ long nebo ulong.</value>
 	</data>
   <data name="BI1027" xml:space="preserve">
-		<value>Support for ZeroCopy strings is not implemented. Strings will be marshalled as NSStrings.</value>
+		<value>Volba --use-zero-copy není podporována a bude ignorována.</value>
 	</data>
   <data name="BI1028" xml:space="preserve">
-		<value>Internal sanity check failed, please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>Interní základní kontrola nebyla úspěšná. Nahlaste prosím chybu (https://github.com/dotnet/macios/issues/new) a přiložte testovací případ.</value>
 	</data>
   <data name="BI1029" xml:space="preserve">
-		<value>Internal error: invalid enum mode for type '{0}'</value>
+		<value>Vnitřní chyba: neplatný režim výčtu pro typ {0}</value>
 	</data>
   <data name="BI1030" xml:space="preserve">
-		<value>{0} cannot have [BaseType(typeof({1}))] as it creates a circular dependency</value>
+		<value>{0} nemůže mít vlastnost [BaseType(typeof({1}))], protože to vytváří cyklickou závislost.</value>
 	</data>
   <data name="BI1031" xml:space="preserve">
-		<value>The [Target] attribute is not supported for the Unified API (found on the member '{0}.{1}'). For Objective-C categories, create an api definition interface with the [Category] attribute instead.</value>
+		<value>Atribut [Target] není podporován pro rozhraní Unified API (našel se u členu {0}.{1}). Pro kategorie Objective-C vytvořte definiční rozhraní API pomocí atributu [Category].</value>
 	</data>
   <data name="BI1032" xml:space="preserve">
-		<value>No support for setters in StrongDictionary classes for type {0} in {1}.{2}</value>
+		<value>Metody setter nejsou podporované ve třídách StrongDictionary pro typ {0} v {1}.{2}</value>
 	</data>
   <data name="BI1033" xml:space="preserve">
-		<value>Limitation: can not automatically create strongly typed dictionary for ({0}) the value type of the {1}.{2} property</value>
+		<value>Omezení: Nejde automaticky vytvořit slovník silného typu pro typ hodnoty ({0}) vlastnosti {1}.{2}.</value>
 		<comment>Generating a strongly typed dictionary for type '{0}' is not supported.
 {0} - the property type.
 {1} - the dictionary type.
@@ -277,226 +264,253 @@
 	</data>
   <!-- BI1034 (no longer used): The [Protocolize] attribute is set on the member {0}.{1}, but the member's type ({2}) is not a protocol. -->
   <data name="BI1035" xml:space="preserve">
-		<value>The property {0} on class {1} is hiding a property from a parent class {2} but the selectors do not match.</value>
+		<value>Vlastnost {0} u třídy {1} skrývá vlastnost z nadřazené třídy {2}, ale selektory se neshodují.</value>
 	</data>
   <data name="BI1036" xml:space="preserve">
-		<value>The last parameter in the method '{0}.{1}' must be a delegate (it's '{2}').</value>
+		<value>Posledním parametrem v metodě {0}.{1} musí být delegát (aktuálně je to {2}).</value>
 	</data>
   <data name="BI1037" xml:space="preserve">
-		<value>The selector {0} on type {1} is found multiple times with both read only and write only versions, with no read/write version.</value>
+		<value>Selektor {0} pro typ {1} se našel vícekrát s verzemi jenom pro čtení a jenom pro zápis, ale bez verze pro čtení i zápis.</value>
 	</data>
   <data name="BI1038" xml:space="preserve">
-		<value>The selector {0} on type {1} is found multiple times with different return types.</value>
+		<value>Selektor {0} pro typ {1} se našel vícekrát s různými návratovými typy.</value>
 	</data>
   <data name="BI1039" xml:space="preserve">
-		<value>The selector {0} on type {1} is found multiple times with different argument length {2} : {3}.</value>
+		<value>Selektor {0} pro typ {1} se našel vícekrát s různými délkami argumentu ({2} : {3}).</value>
 	</data>
   <data name="BI1040" xml:space="preserve">
-		<value>The selector {0} on type {1} is found multiple times with different argument out states on argument {2}.</value>
+		<value>Selektor {0} pro typ {1} se našel vícekrát s různými výstupními stavy argumentu {2}.</value>
 	</data>
   <data name="BI1041" xml:space="preserve">
-		<value>The selector {0} on type {1} is found multiple times with different argument types on argument {2} - {3} : {4}.		</value>
+		<value>Selektor {0} pro typ {1} se našel vícekrát s různými typy argumentu {2} – {3} : {4}.		</value>
 	</data>
   <data name="BI1042" xml:space="preserve">
-		<value>Missing '[Field (LibraryName=value)]' for {0} (e.g."__Internal")</value>
+		<value>Chybí [Field (LibraryName=hodnota)] pro {0} (např. __Internal).</value>
 	</data>
   <data name="BI1043" xml:space="preserve">
-		<value>Repeated overload {0} and no [DelegateApiNameAttribute] provided to generate property name on host class.</value>
+		<value>Pro generování názvu vlastnosti v hostitelské třídě bylo zadáno opakované přetížení {0} a žádná hodnota [DelegateApiNameAttribute].</value>
 	</data>
   <data name="BI1044" xml:space="preserve">
-		<value>Repeated name '{0}' provided in [DelegateApiNameAttribute].</value>
+		<value>V [DelegateApiNameAttribute] byl zadán opakovaný název {0}.</value>
 	</data>
   <data name="BI1045" xml:space="preserve">
-		<value>Only a single [DefaultEnumValue] attribute can be used inside enum {0}.</value>
+		<value>Uvnitř výčtu {0} se může použít jenom jeden atribut [DefaultEnumValue].</value>
 	</data>
   <data name="BI1046" xml:space="preserve">
-		<value>The [Field] constant {0} cannot only be used once inside enum {1}.</value>
+		<value>Konstanta [Field] {0} nemůže být uvnitř výčtu {1} použitá jenom jednou.</value>
 	</data>
   <data name="BI1047" xml:space="preserve">
-		<value>Unsupported platform: {0}. Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>Nepodporovaná platforma: {0}. Nahlaste prosím chybu (https://github.com/dotnet/macios/issues/new) a přiložte testovací případ.</value>
 	</data>
   <data name="BI1048" xml:space="preserve">
-		<value>Unsupported type {0} decorated with [BindAs]</value>
+		<value>Nepodporovaný typ {0} s atributem [BindAs]</value>
 	</data>
   <data name="BI1049" xml:space="preserve">
-		<value>Could not {0} type {1} from {2} {3} used on member {4} decorated with [BindAs].</value>
+		<value>Nešlo provést operaci {0} pro typ {1} z objektu {2} {3} použitého u členu {4} s atributem [BindAs].</value>
 	</data>
   <data name="BI1050" xml:space="preserve">
-		<value>[BindAs] cannot be used inside Protocol or Model types. Type: {0}</value>
+		<value>[BindAs] nelze použít u vlastností nebo návratových hodnot uvnitř typů Protocol nebo Model. Typ: {0}</value>
 	</data>
   <data name="BI1051" xml:space="preserve">
-		<value>Internal error: Don't know how to get attributes for {0}. Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>Vnitřní chyba: Není známo, jak získat atributy pro {0}. Nahlaste prosím chybu (https://github.com/dotnet/macios/issues/new) a přiložte testovací případ.</value>
 	</data>
   <data name="BI1052" xml:space="preserve">
-		<value>Internal error: Could not find the type {0} in the assembly {1}. Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>Vnitřní chyba: Nešlo najít typ {0} v sestavení {1}. Nahlaste prosím chybu (https://github.com/dotnet/macios/issues/new) a přiložte testovací případ.</value>
 	</data>
   <data name="BI1053" xml:space="preserve">
-		<value>Internal error: unknown target framework '{0}'.</value>
+		<value>Vnitřní chyba: neznámá cílová architektura {0}</value>
 	</data>
   <data name="BI1054" xml:space="preserve">
-		<value>Internal error: can't convert type '{0}' (unknown assembly). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>Vnitřní chyba: Nelze převést typ {0} (neznámé sestavení). Nahlaste prosím chybu (https://github.com/dotnet/macios/issues/new) a přiložte testovací případ.</value>
 	</data>
   <data name="BI1055" xml:space="preserve">
-		<value>Internal error: failed to convert type '{0}'. Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>Vnitřní chyba: Nepovedlo se převést typ {0}. Nahlaste prosím chybu (https://github.com/dotnet/macios/issues/new) a přiložte testovací případ.</value>
 	</data>
   <data name="BI1056" xml:space="preserve">
-		<value>Internal error: failed to instantiate mock attribute '{0}' (could not convert type constructor argument #{1}). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>Vnitřní chyba: Nepovedlo se vytvořit instanci mock atributu {0} (nešlo převést argument konstruktoru typu #{1}). Nahlaste prosím chybu (https://github.com/dotnet/macios/issues/new) a přiložte testovací případ.</value>
 	</data>
   <data name="BI1057" xml:space="preserve">
-		<value>Internal error: failed to instantiate mock attribute '{0}' (could not convert constructor type #{1} ({2})). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>Vnitřní chyba: Nepovedlo se vytvořit instanci mock atributu {0} (nešlo převést typ konstruktoru #{1} ({2})). Nahlaste prosím chybu (https://github.com/dotnet/macios/issues/new) a přiložte testovací případ.</value>
 	</data>
   <data name="BI1058" xml:space="preserve">
-		<value>Internal error: could not find a constructor for the mock attribute '{0}'. Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>Vnitřní chyba: Nepovedlo se najít konstruktor pro mock atribut {0}. Nahlaste prosím chybu (https://github.com/dotnet/macios/issues/new) a přiložte testovací případ.</value>
 	</data>
   <data name="BI1059" xml:space="preserve">
-		<value>Found {0} {1} attributes on the member {2}. At most one was expected.</value>
+		<value>U členu {0} se našel tento počet atributů {1}: {2}. Očekával se maximálně jeden.</value>
 	</data>
   <data name="BI1060" xml:space="preserve">
-		<value>The {0} protocol is decorated with [Model], but not [BaseType]. Please verify that [Model] is relevant for this protocol; if so, add [BaseType] as well, otherwise remove [Model].</value>
+		<value>Protokol {0} má atribut [Model], ale ne [BaseType]. Ověřte prosím, jestli je atribut [Model] pro tento protokol relevantní; pokud ano, přidejte také atribut [BaseType], jinak odeberte atribut [Model].</value>
 	</data>
   <data name="BI1061" xml:space="preserve">
-		<value>The attribute '{0}' found on '{1}' is not a valid binding attribute. Please remove this attribute.</value>
+		<value>Atribut {0} nalezený u členu {1} není platným atributem vazby. Odeberte prosím tento atribut.</value>
 	</data>
   <data name="BI1062" xml:space="preserve">
-		<value>The member '{0}.{1}' contains ref/out parameters and must not be decorated with [Async].</value>
+		<value>Člen {0}.{1} obsahuje parametry ref/out a nesmí mít atribut [Async].</value>
 	</data>
   <data name="BI1063" xml:space="preserve">
-		<value>The 'WrapAttribute' can only be used at the property or at getter/setter level at a given time. Property: '{0}.{1}'</value>
+		<value>Hodnota WrapAttribute se dá v daném okamžiku použít jenom na úrovni vlastnosti nebo metody getter/setter. Vlastnost: {0}.{1}</value>
 	</data>
   <data name="BI1064" xml:space="preserve">
-		<value>Unsupported ref/out parameter type '{0}' for the parameter '{1}' in {2}.{3}.</value>
+		<value>Nepodporovaný typ parametru ref/out {0} pro parametr {1} v {2}.{3}.</value>
 	</data>
   <data name="BI1065" xml:space="preserve">
-		<value>Unsupported parameter type '{0}' for the parameter '{1}' in {2}.{3}.</value>
+		<value>Nepodporovaný typ parametru {0} pro parametr {1} v {2}.{3}.</value>
 	</data>
   <data name="BI1066" xml:space="preserve">
-		<value>Unsupported return type '{0}' in {1}.{2}.</value>
+		<value>Nepodporovaný návratový typ {0} v {1}.{2}.</value>
 	</data>
   <data name="BI1067" xml:space="preserve">
-		<value>The type '{0}' is trying to inline the property '{1}' from the protocols '{2}' and '{3}', but the inlined properties don't share the same accessors ('{4}' is read-only, while '${5}' is write-only).</value>
+		<value>Typ {0} se pokouší vložit vlastnost {1} z protokolů {2} a {3}, ale vložené vlastnosti nesdílejí stejné přístupové objekty ({4} je jen pro čtení, zatímco ${5} je jen pro zápis).</value>
 	</data>
   <data name="BI1068" xml:space="preserve">
-		<value>The type '{0}' is trying to inline the property '{1}' from the protocols '{2}' and '{3}', and the inlined properties use different selectors ({4}.{5} uses '{6}', and {7}.{8} uses '{9}'.</value>
+		<value>Typ {0} se pokouší vložit vlastnost {1} z protokolů {2} a {3} a vložené vlastnosti používají různé selektory ({4}.{5} používá {6} a {7}.{8} používá {9}).</value>
 	</data>
   <data name="BI1069" xml:space="preserve">
-		<value>The type '{0}' is trying to inline the methods binding the selector '{1}' from the protocols '{2}' and '{3}', using methods with different signatures ('{4}' vs '{5}').</value>
+		<value>Typ {0} se pokouší vložit metody pro vazbu selektoru {1} z protokolů {2} a {3}, ale používá metody s různými signaturami ({4} a {5}).</value>
 	</data>
   <data name="BI1070" xml:space="preserve">
-		<value>The type '{0}' is trying to inline the property '{1}' from the protocols '{2}' and '{3}', but the inlined properties are of different types ('{4}' is {5}, while '{6}' is {7}).</value>
+		<value>Typ {0} se pokouší vložit vlastnost {1} z protokolů {2} a {3}, ale vložené vlastnosti jsou různého typu ({4} je {5}, zatímco {6} je {7}).</value>
 	</data>
   <data name="BI1071" xml:space="preserve">
-		<value>The BindAs type for the member "{0}.{1}" must be an array when the member's type is an array.</value>
+		<value>Typ BindAs pro člen {0}.{1} musí být pole, pokud typ členu je pole.</value>
 	</data>
   <data name="BI1072" xml:space="preserve">
-		<value>The BindAs type for the parameter "{0}" in the method "{1}.{2}" must be an array when the parameter's type is an array.</value>
+		<value>Typ BindAs pro parametr {0} v metodě {1}.{2} musí být pole, pokud typ parametru je pole.</value>
 	</data>
   <data name="BI1073" xml:space="preserve">
-		<value>Internal error: failed to instantiate mock attribute '{0}' (unknown type for the named argument #{1} ({2}). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>Vnitřní chyba: Nepovedlo se vytvořit instanci mock atributu {0} (neznámý typ pro pojmenovaný argument #{1} ({2})). Nahlaste prosím chybu (https://github.com/dotnet/macios/issues/new) a přiložte testovací případ.</value>
 	</data>
   <data name="BI1074" xml:space="preserve">
-		<value> Missing [CoreImageFilterProperty] attribute on {0} property {1}</value>
+		<value> Chybí atribut [CoreImageFilterProperty] u vlastnosti typu {0} s názvem {1}.</value>
 	</data>
   <data name="BI1075" xml:space="preserve">
-		<value>Unimplemented CoreImage property type {0}</value>
+		<value>Neimplementovaný typ vlastnosti CoreImage {0} pro vlastnost {1}.{2}.</value>
 	</data>
   <data name="BI1076" xml:space="preserve">
-		<value>Unable to find selector for {0} on {1} on self or base class</value>
+		<value>Nejde najít selektor pro {0} u {1} u vlastní nebo základní třídy.</value>
 	</data>
   <data name="BI1077" xml:space="preserve">
-		<value>Async method {0} with more than one result parameter in the callback by neither ResultTypeName or ResultType</value>
+		<value>Asynchronní metoda {0} s více než jedním parametrem výsledku ve zpětném volání, přičemž nejde o ResultTypeName ani ResultType</value>
 		<comment>A message for an asynchronous method with more than one result parameter. The following are literal names and should not be translated: ResultTypeName, ResultType
 {0} - The method name.
 		</comment>
 	</data>
   <data name="BI1078" xml:space="preserve">
-		<value>{0} in method `{1}'</value>
+		<value>{0} v metodě {1}</value>
 	</data>
   <data name="BI1079" xml:space="preserve">
-		<value>{0} in parameter `{1}' from {2}.{3}</value>
+		<value>{0} v parametru {1} z {2}.{3}</value>
 	</data>
   <data name="BI1080" xml:space="preserve">
-		<value>Unsupported type 'ref/out {0}' decorated with [BindAs]</value>
+		<value>Nepodporovaný typ ref/out {0} s atributem [BindAs]</value>
 	</data>
   <data name="BI1081" xml:space="preserve">
-		<value>Unable to find the assembly '{0}'. Add it as a reference using its full path.</value>
+		<value>Nepovedlo se najít sestavení {0}. Přidejte ho jako odkaz pomocí jeho úplné cesty.</value>
 	</data>
   <data name="BI1082" xml:space="preserve">
-		<value>Selector name missing in [CoreImageFilterProperty] attribute on {0} property {1}</value>
+		<value>V atributu [CoreImageFilterProperty] pro {0} vlastnost {1} chybí název selektoru.</value>
 	</data>
   <data name="BI1083" xml:space="preserve">
-		<value>Found {0} {1} attributes on the method {2}'s parameter #{3} ({4}). At most one was expected.</value>
+		<value>Byly nalezeny atributy ({0} {1}) v parametru č. {3} metody {2} ({4}). Očekával se maximálně jeden.</value>
 	</data>
   <data name="BI1084" xml:space="preserve">
-		<value>Found {0} {1} attributes on the type {2}. At most one was expected.</value>
+		<value>Byly nalezeny atributy ({0} {1}) pro typ {2}. Očekával se maximálně jeden.</value>
 	</data>
   <data name="BI1085" xml:space="preserve">
-		<value>Found {0} {1} attributes on the assembly {2}. At most one was expected.</value>
+		<value>Byly nalezeny atributy ({0} {1}) pro sestavení {2}. Očekával se maximálně jeden.</value>
 	</data>
   <data name="BI1086" xml:space="preserve">
-		<value>Found {0} {1} attributes on the module {2}. At most one was expected.</value>
+		<value>Byly nalezeny atributy ({0} {1}) pro modul {2}. Očekával se maximálně jeden.</value>
 	</data>
   <data name="BI1087" xml:space="preserve">
-		<value>Missing value for the 'LibraryName' property for the '[ErrorDomain]' attribute for {0} (e.g. '[ErrorDomain ("MyDomain", LibraryName = "__Internal")]')</value>
+		<value>Chybí hodnota vlastnosti LibraryName pro atribut [ErrorDomain] pro {0} (např. '[ErrorDomain ("MyDomain", LibraryName = "__Internal")]').</value>
 	</data>
   <data name="BI1088" xml:space="preserve">
-		<value>The backing field type '{0}' is invalid. Valid backing field types are: "NSString", "NSNumber", "nint" and "nuint".</value>
+		<value>Typ pomocného pole {0} je neplatný. Platné typy záložních polí jsou: NSString, NSNumber a přenositelné typy hodnot.</value>
 	</data>
   <data name="BI1101" xml:space="preserve">
-		<value>Trying to use a string as a [Target]</value>
+		<value>Pokus použít řetězec jako [Target]</value>
 	</data>
   <data name="BI1102" xml:space="preserve">
-		<value>Using the deprecated 'EventArgs' for a delegate signature in {0}.{1}, please use 'DelegateName' instead.</value>
+		<value>Použili jste zastaralý atribut EventArgs pro signaturu delegáta v {0}.{1}. Místo toho prosím použijte atribut DelegateName.</value>
 	</data>
   <data name="BI1103" xml:space="preserve">
-		<value>'{0}' does not live under a namespace; namespaces are a highly recommended .NET best practice</value>
+		<value>{0} není v oboru názvů. Obory názvů jsou důrazně doporučovaným osvědčeným postupem pro .NET.</value>
 	</data>
   <data name="BI1104" xml:space="preserve">
-		<value>Could not load the referenced library '{0}': {1}.</value>
+		<value>Nepovedlo se načíst odkazovanou knihovnu {0}: {1}.</value>
 	</data>
   <data name="BI1105" xml:space="preserve">
-		<value>Potential selector/argument mismatch [Export ("{0}")] has {1} arguments and {2} has {3} arguments</value>
+		<value>Potenciální neshoda selektoru nebo argumentu: [Export ("{0}")] má tento počet argumentů: {1} a {2} má tento počet argumentů: {3}.</value>
 	</data>
   <data name="BI1106" xml:space="preserve">
-		<value>The parameter {2} in the method {0}.{1} exposes a model ({3}). Please expose the corresponding protocol type instead ({4}.I{5}).</value>
+		<value>Parametr {2} v metodě {0}.{1} zpřístupňuje model ({3}). Místo toho prosím zpřístupněte odpovídající typ protokolu ({4}.I{5}).</value>
 	</data>
   <data name="BI1107" xml:space="preserve">
-		<value>The return type of the method {0}.{1} exposes a model ({2}). Please expose the corresponding protocol type instead ({3}.I{4}).</value>
+		<value>Návratový typ metody {0}.{1} zpřístupňuje model ({2}). Místo toho prosím zpřístupněte odpovídající typ protokolu ({3}.I{4}).</value>
 	</data>
   <!-- BI1108 (no longer used): The [Protocolize] attribute is applied to the return type of the method {0}.{1}, but the return type ({2}) isn't a model and can thus not be protocolized. Please remove the [Protocolize] attribute. -->
   <data name="BI1109" xml:space="preserve">
-		<value>The return type of the method {0}.{1} exposes a model ({2}). Please expose the corresponding protocol type instead ({3}.I{4}).</value>
+		<value>Návratový typ metody {0}.{1} zpřístupňuje model ({2}). Místo toho prosím zpřístupněte odpovídající typ protokolu ({3}.I{4}).</value>
 	</data>
   <data name="BI1110" xml:space="preserve">
-		<value>The property {0}.{1} exposes a model ({2}). Please expose the corresponding protocol type instead ({3}.I{4}).</value>
+		<value>Vlastnost {0}.{1} zpřístupňuje model ({2}). Místo toho prosím zpřístupněte odpovídající typ protokolu ({3}.I{4}).</value>
 	</data>
   <data name="BI1111" xml:space="preserve">
-		<value>Interface '{0}' on '{1}' is being ignored as it is not a protocol. Did you mean '{2}' instead?</value>
+		<value>Rozhraní {0} v {1} se ignoruje, protože to není protokol. Neměli jste spíše na mysli {2}?</value>
 	</data>
   <data name="BI1112" xml:space="preserve">
-		<value>Property {0} should be renamed to 'Delegate' for BaseType.Events and BaseType.Delegates to work.</value>
+		<value>Vlastnost {0} by měla být přejmenována na Delegate, aby fungovaly vlastnosti BaseType.Events a BaseType.Delegates.</value>
 	</data>
   <data name="BI1113" xml:space="preserve">
-		<value>BaseType.Delegates were set but no properties could be found. Do ensure that the WrapAttribute is used on the right properties.</value>
+		<value>Nastavily se hodnoty BaseType.Delegates, ale nenašly se žádné vlastnosti. Zajistěte, aby se WrapAttribute použil pro správné vlastnosti.</value>
 	</data>
   <data name="BI1114" xml:space="preserve">
-		<value>Binding error: test unable to find property: {0} on {1}</value>
+		<value>Chyba vazby: Test nemůže najít vlastnost: {0} v {1}</value>
 	</data>
   <data name="BI1115" xml:space="preserve">
-		<value>The parameter '{0}' in the delegate '{1}' does not have a [CCallback] or [BlockCallback] attribute. Defaulting to [CCallback].</value>
+		<value>Parametr {0} u delegáta {1} nemá atribut [CCallback] nebo [BlockCallback]. Použije se výchozí [CCallback].</value>
 	</data>
   <data name="BI1116" xml:space="preserve">
-		<value>The parameter '{0}' in the delegate '{1}' does not have a [CCallback] or [BlockCallback] attribute. Defaulting to [CCallback]. Declare a custom delegate instead of using System.Action / System.Func and add the attribute on the corresponding parameter.</value>
+		<value>Parametr {0} u delegáta {1} nemá atribut [CCallback] nebo [BlockCallback]. Použije se výchozí [CCallback]. Namísto použití System.Action / System.Func deklarujte vlastního delegáta a přidejte atribut k odpovídajícímu parametru.</value>
 	</data>
   <data name="BI1117" xml:space="preserve">
-		<value>The member '{0}' is decorated with [Static] and its container class {1} is decorated with [Category] this leads to hard to use code. Please inline {0} into {2} class.</value>
+		<value>Člen {0} má atribut [Static] a jeho třída kontejneru {1} má atribut [Category], což vede k těžko použitelnému kódu. Vložte prosím {0} do třídy {2}.</value>
 	</data>
   <data name="BI1118" xml:space="preserve">
-		<value>[NullAllowed] should not be used on methods, like '{0}', but only on properties, parameters and return values.</value>
+		<value>[NullAllowed] by se nemělo používat pro metody, jako je {0}, ale jenom pro vlastnosti, parametry a návratové hodnoty.</value>
 	</data>
   <data name="BI1119" xml:space="preserve">
-		<value>Internal error: found the same type ({0}) in multiple assemblies ({1} and {2}). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.</value>
+		<value>Vnitřní chyba: V několika sestaveních ({0} a {1}) se našel stejný typ ({2}). Nahlaste prosím chybu (https://github.com/dotnet/macios/issues/new) a přiložte testovací případ.</value>
 	</data>
   <data name="BI1120" xml:space="preserve">
-		<value>The type '{0}' is trying to inline the methods binding the selector '{1}' from the protocols '{2}' and '{3}', using methods with different signatures ('{4}' vs '{5}'). These methods will be ignored.</value>
+		<value>Typ {0} se pokouší vložit metody pro vazbu selektoru {1} z protokolů {2} a {3}, ale používá metody s různými signaturami ({4} a {5}). Tyto metody budou ignorovány.</value>
+	</data>
+  <data name="BI1121" xml:space="preserve">
+		<value>Silný výčet {0} není platným polem silného slovníku pro vlastnost {1}.{2}, protože jeho pomocný typ je {3}. V silných slovnících jsou podporovány pouze výčty s pomocným typem NSString, NSNumber nebo System.Int32.</value>
+	</data>
+  <data name="BI1122" xml:space="preserve">
+		<value>Nelze najít odpovídající vlastnost NSNumber pro typ {0} v: {1}.{2}</value>
+	</data>
+  <data name="BI1123" xml:space="preserve">
+		<value>Typ {0} má atributy [Protocol] a [BaseType], ale nemá atribut [Model]. To pravděpodobně není v pořádku; buď odeberte atribut [BaseType], nebo přidejte atribut [Model].</value>
+	</data>
+  <data name="BI1124" xml:space="preserve">
+		<value>Nalezen atribut [Preserve] pro {0}: [Preserve] je zastaralý; místo něj použijte [DynamicDependency].</value>
+	</data>
+  <data name="BI1125" xml:space="preserve">
+		<value>Metoda vazby [FactoryMethod] „{0}.{1}“ má parametr „out NSError“, ale její návratová hodnota nepovoluje hodnotu null. Přidejte k metodě vazby [return: NullAllowed], aby vygenerovaná tovární metoda mohla vrátit hodnotu null, když nativní inicializátor selže.</value>
+	</data>
+  <data name="BI1126" xml:space="preserve">
+		<value>Atribut [FactoryMethod] v {0}.{1} se dá použít jenom se selektorem init jazyka Objective-C (selektor musí být init nebo začínat init následovaným velkým písmenem), ale selektor je '{2}'.</value>
+	</data>
+  <data name="BI1127" xml:space="preserve">
+		<value>Atribut [FactoryMethod] {0}.{1} nemůže určit název metody při použití u metody, která není konstruktorem. Odeberte název metody z atributu [FactoryMethod]; Místo toho se použije název metody vazby.</value>
+	</data>
+  <data name="BI1128" xml:space="preserve">
+		<value>Člen [Field] „{0}.{1}“ nastavuje SymbolAddress, ale jeho typ je „{2}“. Podporuje se jen System.IntPtr.</value>
+	</data>
+  <data name="BI1129" xml:space="preserve">
+		<value>Selektor {0} v {1} obsahuje neplatné znaky.</value>
 	</data>
 </root>

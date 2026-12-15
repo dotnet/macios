@@ -137,6 +137,8 @@ public class AttributeManager {
 			return typeof (NoMethodAttribute);
 		case "NotificationAttribute":
 			return typeof (NotificationAttribute);
+		case "NSFastEnumerationAttribute":
+			return typeof (NSFastEnumerationAttribute);
 		case "NullAllowedAttribute":
 			return typeof (NullAllowedAttribute);
 		case "ObjCRuntime.ArgumentSemantic":
@@ -295,6 +297,20 @@ public class AttributeManager {
 		return rv;
 	}
 
+	// The same attribute is converted once for every attribute type that's queried, so cache the result.
+	// This is safe because bgen never modifies the converted attributes.
+	readonly Dictionary<(CustomAttributeData, ICustomAttributeProvider?), System.Attribute []?> convertedAttributeCache = new ();
+
+	System.Attribute []? GetConvertedOldAttributes (CustomAttributeData attribute, ICustomAttributeProvider? provider)
+	{
+		var key = (attribute, provider);
+		if (!convertedAttributeCache.TryGetValue (key, out var rv)) {
+			rv = ConvertOldAttributes (attribute, provider)?.ToArray ();
+			convertedAttributeCache [key] = rv;
+		}
+		return rv;
+	}
+
 	IEnumerable<System.Attribute>? ConvertOldAttributes (CustomAttributeData attribute, ICustomAttributeProvider? provider)
 	{
 		switch (attribute.GetAttributeType ().Namespace) {
@@ -415,7 +431,7 @@ public class AttributeManager {
 
 	IEnumerable<T> CreateAttributeInstance<T> (CustomAttributeData attribute, ICustomAttributeProvider? provider) where T : System.Attribute
 	{
-		var convertedAttributes = ConvertOldAttributes (attribute, provider);
+		var convertedAttributes = GetConvertedOldAttributes (attribute, provider);
 		if (convertedAttributes is not null)
 			return convertedAttributes.OfType<T> ();
 
@@ -427,11 +443,13 @@ public class AttributeManager {
 
 		System.Type attribType = ConvertTypeFromMeta (attributeType, provider);
 
-		var constructorArguments = new object? [attribute.ConstructorArguments.Count];
+		// Each call to CustomAttributeData.ConstructorArguments returns a new copy, so only call it once.
+		var attributeConstructorArguments = attribute.ConstructorArguments;
+		var constructorArguments = new object? [attributeConstructorArguments.Count];
 
 		for (int i = 0; i < constructorArguments.Length; i++) {
-			var value = attribute.ConstructorArguments [i].Value;
-			switch (attribute.ConstructorArguments [i].ArgumentType.FullName) {
+			var value = attributeConstructorArguments [i].Value;
+			switch (attributeConstructorArguments [i].ArgumentType.FullName) {
 			case "System.Type":
 				if (value is not null) {
 					if (attribType.Assembly == typeof (TypeCache).Assembly) {
@@ -473,8 +491,9 @@ public class AttributeManager {
 			throw ErrorHelper.CreateError (1058, attribType.FullName);
 		var instance = ctor.Invoke (constructorArguments);
 
-		for (int i = 0; i < attribute.NamedArguments.Count; i++) {
-			var arg = attribute.NamedArguments [i];
+		var namedArguments = attribute.NamedArguments;
+		for (int i = 0; i < namedArguments.Count; i++) {
+			var arg = namedArguments [i];
 			var value = arg.TypedValue.Value;
 			if (arg.TypedValue.ArgumentType == TypeCache.System_String_Array) {
 				var typed_values = ((IEnumerable<CustomAttributeTypedArgument>) arg.TypedValue.Value!).ToArray ();
@@ -539,7 +558,7 @@ public class AttributeManager {
 		if (result is AvailabilityBaseAttribute [] availability) {
 			foreach (var introduced in availability.OfType<IntroducedAttribute> ()) {
 				if (availability.Any (attribute => attribute.AvailabilityKind == AvailabilityKind.Unavailable && attribute.Platform == introduced.Platform))
-					throw ErrorHelper.CreateError (1130, Generator.FormatProvider (provider), introduced.Platform);
+					throw ErrorHelper.CreateError (1135, Generator.FormatProvider (provider), introduced.Platform);
 			}
 		}
 		attributeCache [key] = result;

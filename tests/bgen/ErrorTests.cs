@@ -122,7 +122,7 @@ namespace GeneratorTests {
 			};
 			bgen.CreateTemporaryBinding ("using Foundation; using ObjCRuntime; using System.Runtime.Versioning;\nnamespace NS { " + declaration.Replace ("ATTRIBUTES", attributes) + " }");
 			bgen.AssertExecuteError ("conflicting availability");
-			bgen.AssertError (1130, $"The availability attributes on 'NS.{member}' are contradictory: it is both introduced and unavailable on '{platform}'. Remove one of the conflicting attributes.");
+			bgen.AssertError (1135, $"The availability attributes on 'NS.{member}' are contradictory: it is both introduced and unavailable on '{platform}'. Remove one of the conflicting attributes.");
 		}
 
 		[TestCase ("[iOS (14, 0)] [NoTV]")]

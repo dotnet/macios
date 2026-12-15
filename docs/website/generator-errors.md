@@ -353,7 +353,17 @@ and rename the binding method if a different factory method name is desired.
 
 ### <a name='BI1129'/>BI1129: The selector '\*' on '\*' contains invalid characters.
 
-### <a name='BI1130'/>BI1130: The availability attributes on '\*' are contradictory: it is both introduced and unavailable on '\*'. Remove one of the conflicting attributes.
+### <a name='BI1130'/>BI1130: The [NSFastEnumeration] attribute on '\*' specifies an invalid element type '\*'.
+
+Use a native object type, a bound protocol interface, or the name of a generic
+type parameter declared by the binding.
+
+### <a name='BI1131'/>BI1131: The [NSFastEnumeration] attribute on '\*' can't be used on a static binding or a category.
+
+Fast enumeration requires an instance of a native collection. Apply the
+attribute to the collection's class or protocol binding instead.
+
+### <a name='BI1135'/>BI1135: The availability attributes on '\*' are contradictory: it is both introduced and unavailable on '\*'. Remove one of the conflicting attributes.
 
 A binding type or member cannot be both introduced and unavailable on the same
 platform. For example, `[TV (14, 0)]` and `[NoTV]` contradict each other.
@@ -367,7 +377,7 @@ or property is unavailable on the target platform.
 The .NET `[SupportedOSPlatform]` and `[UnsupportedOSPlatform]` attributes can
 describe valid support ranges. For example, `[UnsupportedOSPlatform ("tvos")]`
 and `[SupportedOSPlatform ("tvos14.0")]` mean that support starts at tvOS 14.
-These combinations do not cause BI1130, regardless of attribute order.
+These combinations do not cause BI1135, regardless of attribute order.
 
 <!-- 2xxx: reserved -->
 <!-- 3xxx: reserved -->

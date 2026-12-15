@@ -768,9 +768,9 @@ namespace AudioUnit {
 		Mixer3DOcclusionAttenuation = 7,
 		/// <summary>The obstruction attenuation of an input bus of the 3D mixer audio unit, in decibels, from -100 to 0. Obstruction is a low-pass filter applied after the reverb send, so it only muffles the direct sound. A value of 0 means no filtering.</summary>
 		Mixer3DObstructionAttenuation = 8,
-		/// <summary>The minimum gain constraint of an input bus of the 3D mixer audio unit.</summary>
+		/// <summary>The minimum gain of an input or output bus of the 3D mixer audio unit, in decibels, from -120 to 20.</summary>
 		Mixer3DMinGain = 9,
-		/// <summary>The maximum gain constraint of an input bus of the 3D mixer audio unit.</summary>
+		/// <summary>The maximum gain of an input or output bus of the 3D mixer audio unit, in decibels, from -120 to 20.</summary>
 		Mixer3DMaxGain = 10,
 		/// <summary>The read-only average power level before mixing, in decibels, of the first channel of the 3D mixer audio unit. Add the channel number to get the parameter for another channel.</summary>
 		Mixer3DPreAveragePower = 1000,
@@ -783,9 +783,9 @@ namespace AudioUnit {
 #else
 		/// <summary>Whether an input bus of the 3D mixer audio unit is enabled.</summary>
 		Mixer3DEnable = 5,
-		/// <summary>The minimum gain constraint of an input bus of the 3D mixer audio unit.</summary>
+		/// <summary>The minimum gain constraint of an input bus of the 3D mixer audio unit, from 0 to 1.</summary>
 		Mixer3DMinGain = 6,
-		/// <summary>The maximum gain constraint of an input bus of the 3D mixer audio unit.</summary>
+		/// <summary>The maximum gain constraint of an input bus of the 3D mixer audio unit, from 0 to 1.</summary>
 		Mixer3DMaxGain = 7,
 		/// <summary>The dry/wet equal-power reverb blend of an input bus of the 3D mixer audio unit, in percent, from 0 to 100.</summary>
 		Mixer3DReverbBlend = 8,
@@ -824,11 +824,11 @@ namespace AudioUnit {
 		SpatialObstructionAttenuation = 11,
 
 		// Reverb applicable to the 3DMixer or AUSpatialMixer
-		/// <summary>The frequency of the reverb filter of the 3D or spatial mixer audio unit, in hertz, from 10 to 20000.</summary>
+		/// <summary>The frequency of the reverb filter of the spatial mixer audio unit, in hertz, from 10 to 20000.</summary>
 		ReverbFilterFrequency = 14,
-		/// <summary>The bandwidth of the reverb filter of the 3D or spatial mixer audio unit, in octaves, from 0.05 to 4.0.</summary>
+		/// <summary>The bandwidth of the reverb filter of the spatial mixer audio unit, in octaves, from 0.05 to 4.0.</summary>
 		ReverbFilterBandwidth = 15,
-		/// <summary>The gain of the reverb filter of the 3D or spatial mixer audio unit, in decibels, from -18 to 18.</summary>
+		/// <summary>The gain of the reverb filter of the spatial mixer audio unit, in decibels, from -18 to 18.</summary>
 		ReverbFilterGain = 16,
 		/// <summary>The type of the reverb filter of the spatial mixer audio unit, as an index into the N-band equalizer filter types.</summary>
 		[MacCatalyst (13, 1)]

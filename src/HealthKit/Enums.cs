@@ -275,7 +275,7 @@ namespace HealthKit {
 		Cycling,
 		/// <summary>Dance.</summary>
 		Dance,
-		/// <summary>Dance-inspired training. Use <see cref="Dance" />, <see cref="Barre" />, or <see cref="Pilates" /> instead.</summary>
+		/// <summary>Dance-inspired training. Use <see cref="SocialDance" />, <see cref="CardioDance" />, <see cref="Barre" />, or <see cref="Pilates" /> instead.</summary>
 		[Deprecated (PlatformName.iOS, 10, 0, message: "Use 'HKWorkoutActivityType.Dance', 'HKWorkoutActivityType.Barre', or 'HKWorkoutActivityType.Pilates'.")]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'HKWorkoutActivityType.Dance', 'HKWorkoutActivityType.Barre', or 'HKWorkoutActivityType.Pilates'.")]
 		DanceInspiredTraining,
@@ -395,10 +395,10 @@ namespace HealthKit {
 		/// <summary>Snowboarding.</summary>
 		[MacCatalyst (13, 1)]
 		Snowboarding,
-		/// <summary>Climbing stairs.</summary>
+		/// <summary>Running, walking, or doing drills on stairs.</summary>
 		[MacCatalyst (13, 1)]
 		Stairs,
-		/// <summary>Step training.</summary>
+		/// <summary>Training with a step bench.</summary>
 		[MacCatalyst (13, 1)]
 		StepTraining,
 		/// <summary>Pushing a wheelchair at walking pace.</summary>

@@ -179,6 +179,7 @@ namespace PassKit {
 		WhiteOutline,
 		/// <summary>Black background with white lettering.</summary>
 		Black,
+		/// <summary>Automatically switches between the white and black styles depending on the current user interface style (light or dark mode).</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Automatic = 3,

@@ -691,8 +691,10 @@ namespace Xharness {
 					await execution;
 					if (serviceHung && recovery is not null && attempt.Number < SimulatorAttemptController.MaxAttempts) {
 						// Stop the listener so the app can't connect or report results while the simulator is being reset.
-						StopListener (attempt.Listener);
-						attempt.ListenerStopped = true;
+						if (!attempt.ListenerStopped) {
+							StopListener (attempt.Listener);
+							attempt.ListenerStopped = true;
+						}
 						if (!HasLaunchProgress () && await recovery.TryResetSimulatorAsync () && !HasLaunchProgress ())
 							return SimulatorRetryReason.UnresponsiveSimulatorService;
 					}

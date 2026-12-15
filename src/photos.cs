@@ -2177,11 +2177,11 @@ namespace Photos {
 	[NoTV, Mac (27, 0), iOS (26, 1), MacCatalyst (27, 0)]
 	[Native]
 	public enum PHAssetResourceUploadJobAction : long {
-		/// <summary>Jobs that need to be acknowledged: jobs that succeeded or failed and that haven't been acknowledged yet. Acknowledging a job frees queue capacity for new uploads.</summary>
+		/// <summary>Jobs that succeeded or failed and haven't been acknowledged yet. Acknowledging a job frees queue space for new uploads.</summary>
 		Acknowledge = 1,
-		/// <summary>Jobs that can be retried: jobs that failed and that haven't been retried before.</summary>
+		/// <summary>Jobs that failed and haven't been retried yet.</summary>
 		Retry = 2,
-		/// <summary>Jobs that are ready to be processed.</summary>
+		/// <summary>Jobs in the <see cref="PHAssetResourceUploadJobState.Registered" /> or <see cref="PHAssetResourceUploadJobState.Pending" /> state.</summary>
 		[Mac (27, 0), iOS (26, 5), MacCatalyst (27, 0)]
 		Process = 3,
 	}

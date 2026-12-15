@@ -267,13 +267,13 @@ namespace Photos {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHAssetMediaType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The type of the asset is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The asset is a photo or another type of image.</summary>
 		Image = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The asset is a video.</summary>
 		Video = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The asset is an audio file.</summary>
 		Audio = 3,
 	}
 

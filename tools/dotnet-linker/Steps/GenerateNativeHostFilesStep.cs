@@ -343,7 +343,7 @@ namespace Xamarin.Linker {
 			// The C declaration would have a different layout for explicit layouts, packed structs, structs with
 			// a fixed size, and fields that aren't valid C identifiers (such as the backing fields of auto-properties).
 			var instanceFields = type.Fields.Where (v => !v.IsStatic).ToArray ();
-			if (type.IsExplicitLayout || type.PackingSize > 0 || type.ClassSize > 0 || instanceFields.Any (v => !IsValidCIdentifier (v.Name))) {
+			if (type.IsExplicitLayout || type.PackingSize > 0 || type.ClassSize > 0 || instanceFields.Any (v => !IsValidCIdentifier (v.Name)) || IsInCycleWithFieldByValue (type)) {
 				failure = type.FullName;
 				return false;
 			}
@@ -376,6 +376,40 @@ namespace Xamarin.Linker {
 			typeDeclarations.Append (fields);
 			typeDeclarations.AppendLine ("};");
 			return true;
+		}
+
+		// Returns true if the struct references itself (through its fields, and the fields' fields, etc.), and at least one of the
+		// fields on the way is a struct by value (not a pointer). For instance: struct A { B b; } and struct B { A* a; }.
+		// Declaring these in C requires ordering the declarations, which we don't do, so such structs aren't supported.
+		static bool IsInCycleWithFieldByValue (TypeDefinition type)
+		{
+			var visited = new HashSet<(string, bool)> ();
+			var pending = new Stack<(TypeDefinition Type, bool ByValue)> ();
+			pending.Push ((type, false));
+			while (pending.Count > 0) {
+				var (current, byValue) = pending.Pop ();
+				foreach (var field in current.Fields.Where (v => !v.IsStatic)) {
+					var fieldType = field.FieldType;
+					var fieldByValue = byValue;
+					if (fieldType is PointerType) {
+						while (fieldType is PointerType pointer)
+							fieldType = pointer.ElementType;
+					} else {
+						fieldByValue = true;
+					}
+					var td = fieldType.Resolve ();
+					if (td is null || !td.IsValueType || td.IsEnum || td.IsPrimitive)
+						continue;
+					if (td.FullName == type.FullName) {
+						if (fieldByValue)
+							return true;
+						continue;
+					}
+					if (visited.Add ((td.FullName, fieldByValue)))
+						pending.Push ((td, fieldByValue));
+				}
+			}
+			return false;
 		}
 
 		static bool IsValidCIdentifier (string name)

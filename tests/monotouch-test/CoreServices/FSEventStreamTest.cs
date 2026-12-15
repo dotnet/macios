@@ -83,6 +83,7 @@ namespace MonoTouchFixtures.CoreServices {
 		[Test]
 		public void TestDocumentId ()
 		{
+			TestRuntime.IgnoreInCI ("FSEventStream doesn't reliably deliver events on the bots.");
 			var directory = CreateTemporaryDirectory ();
 			var path = Path.Combine (directory, "document");
 			try {

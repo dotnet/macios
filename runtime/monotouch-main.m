@@ -383,7 +383,7 @@ dotnet_host_set_error (DotNetHostStatus status, const char *format, ...)
 	dotnet_host_last_error = message;
 
 	if (message != NULL)
-		NSLog (@PRODUCT ": %s", message);
+		NSLog (@PRODUCT ": %@", [NSString stringWithUTF8String: message]);
 
 	return status;
 }

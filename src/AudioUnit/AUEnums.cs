@@ -1103,13 +1103,13 @@ namespace AudioUnit {
 	/// <summary>Enumerates attenuation modes.</summary>
 	[MacCatalyst (13, 1)]
 	public enum SpatialMixerAttenuation {
-		/// <summary>To be added.</summary>
+		/// <summary>A power attenuation curve.</summary>
 		Power = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>An exponential attenuation curve.</summary>
 		Exponential = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>An inverse attenuation curve.</summary>
 		Inverse = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>A linear attenuation curve.</summary>
 		Linear = 3,
 	}
 

@@ -359,7 +359,7 @@ namespace CoreMedia {
 		InvalidEntryCount = -12738,
 		/// <summary>The sample buffer can't be subdivided because it doesn't contain sample sizes. This can happen when the samples aren't contiguous, such as with non-interleaved audio.</summary>
 		CannotSubdivide = -12739,
-		/// <summary>The sample buffer contains a non-numeric sample timing info.</summary>
+		/// <summary>The sample buffer contains nonnumeric sample timing information.</summary>
 		SampleTimingInfoInvalid = -12740,
 		/// <summary>The media type of the format description isn't valid for this operation.</summary>
 		InvalidMediaTypeForOperation = -12741,

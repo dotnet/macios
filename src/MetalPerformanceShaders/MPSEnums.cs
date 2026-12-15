@@ -525,21 +525,22 @@ namespace MetalPerformanceShaders {
 		All = GradientWithData | GradientWithWeightsAndBias,
 	}
 
+	/// <summary>Enumerates the comparisons an <see cref="T:MetalPerformanceShaders.MPSNNCompare" /> kernel can perform.</summary>
 	[Flags]
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum MPSNNComparisonType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the values are equal. Two values are equal if the absolute value of their difference is less than or equal to the kernel's threshold.</summary>
 		Equal,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the values aren't equal.</summary>
 		NotEqual,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the value in the primary source is less than the value in the secondary source.</summary>
 		Less,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the value in the primary source is less than or equal to the value in the secondary source.</summary>
 		LessOrEqual,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the value in the primary source is greater than the value in the secondary source.</summary>
 		Greater,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the value in the primary source is greater than or equal to the value in the secondary source.</summary>
 		GreaterOrEqual,
 	}
 

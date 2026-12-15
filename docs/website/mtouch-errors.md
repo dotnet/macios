@@ -3558,8 +3558,6 @@ supported. Only library projects (including binding projects) can be packed.
 If you need this feature, please [file an issue](https://github.com/dotnet/macios/issues/new/choose)
 describing your use case, and we'll consider implementing support for it.
 
-*MSBuild target: _ValidateNotPackingApp*
-
 <a name="MT7239"></a>
 
 ### MT7239: The '*' value '*' in Info.plist refers to a directory that does not exist.

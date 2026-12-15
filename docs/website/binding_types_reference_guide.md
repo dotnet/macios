@@ -1945,8 +1945,8 @@ it does not repeat `[PropagateToSubclasses]`. Static members without an annotate
 declaration anywhere in their ancestry are not propagated.
 
 The attribute is only valid on methods and properties. Applying it without
-`[Static]` produces error `BI1130`. Apply it to the property itself, not its getter
-or setter; accessor placement produces error `BI1131`.
+`[Static]` produces error `BI1137`. Apply it to the property itself, not its getter
+or setter; accessor placement produces error `BI1138`.
 
 ### TransientAttribute
 

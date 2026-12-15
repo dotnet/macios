@@ -36,6 +36,8 @@ namespace WebKit {
 		Cancel,
 		/// <summary>Allow navigation.</summary>
 		Allow,
+		/// <summary>Turn the navigation into a download.</summary>
+		/// <remarks>WebKit then calls <see cref="WKNavigationDelegate.NavigationActionDidBecomeDownload" /> with the new download.</remarks>
 		[iOS (14, 5)]
 		[MacCatalyst (14, 5)]
 		Download,

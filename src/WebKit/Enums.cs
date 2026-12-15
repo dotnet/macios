@@ -110,11 +110,11 @@ namespace WebKit {
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Native]
 	public enum WebCacheModel : ulong {
-		/// <summary>For a web view that shows a single document without any navigation UI. Remote resources are cached to disk, if any. This setting uses the least memory.</summary>
+		/// <summary>Suits a web view that shows a single document with no navigation UI. This setting uses the least memory.</summary>
 		DocumentViewer,
-		/// <summary>For a web view that shows a series of documents with UI to navigate between them, such as a reference browser. A reasonable number of resources and previously viewed documents are cached in memory or on disk.</summary>
+		/// <summary>Suits a web view that shows a series of documents with UI to move between them, such as a reference browser.</summary>
 		DocumentBrowser,
-		/// <summary>For a web view in an app that acts as the user's primary web browser. A very large number of resources and previously viewed documents are cached in memory or on disk.</summary>
+		/// <summary>Suits a web view in an app that acts as the user's primary web browser. This setting caches the most resources and pages.</summary>
 		PrimaryWebBrowser,
 	}
 

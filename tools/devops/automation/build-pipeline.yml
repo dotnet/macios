@@ -121,7 +121,7 @@ extends:
           - repository: yaml-templates
       # CodeQL for compiled languages (C# and C++) runs in the nightly pipeline (run-nightly-codeql.yml), not here.
       # The 1ES templates add it to every job, but only the Mac job builds anything, and CodeQL can't trace a build
-      # on our Macs. The scans in the other jobs fail with "no source code was built".
+      # on our Macs. In the other jobs it finds nothing to scan, or fails with "no source code was built".
       #
       # Turning off the compiled analysis also turns off the analysis of the interpreted languages (PowerShell,
       # Python and JavaScript) in the SDL Sources job, unless we turn it on explicitly. We only want that on main:

@@ -2,7 +2,7 @@
 !missing-protocol! NSFileProviderItemDecorating not bound
 
 # Not found in the headers or web docs
-!missing-selector! NSFileProviderManager::waitForNSFileProviderManagerWithCompletionHandler: not bound
+!missing-selector! NSFileProviderManager::waitForStabilizationWithCompletionHandler: not bound
 !incorrect-protocol-member! NSFileProviderPendingSetEnumerator::isMaximumSizeReached is REQUIRED and should be abstract
 
 # results from initial block parameter nullability analysis

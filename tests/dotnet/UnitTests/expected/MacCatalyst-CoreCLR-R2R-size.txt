@@ -1,9 +1,9 @@
-AppBundleSize: 18,508,172 bytes (18,074.4 KB = 17.7 MB)
+AppBundleSize: 18,507,331 bytes (18,073.6 KB = 17.6 MB)
 # The following list of files and their sizes is just informational / for review, and isn't used in the test:
 Contents/Info.plist:
-    1,076 bytes (1.1 KB = 0.0 MB)
+    1,067 bytes (1.0 KB = 0.0 MB)
 Contents/MacOS/SizeTestApp:
-    152,904 bytes (149.3 KB = 0.1 MB)
+    152,584 bytes (149.0 KB = 0.1 MB)
 Contents/MonoBundle/_Microsoft.MacCatalyst.TypeMap.dll:
     18,432 bytes (18.0 KB = 0.0 MB)
 Contents/MonoBundle/_Microsoft.MacCatalyst.TypeMaps.dll:
@@ -23,7 +23,7 @@ Contents/MonoBundle/libSystem.Net.Security.Native.dylib:
 Contents/MonoBundle/libSystem.Security.Cryptography.Native.Apple.dylib:
     228,640 bytes (223.3 KB = 0.2 MB)
 Contents/MonoBundle/Microsoft.MacCatalyst.dll:
-    66,560 bytes (65.0 KB = 0.1 MB)
+    66,048 bytes (64.5 KB = 0.1 MB)
 Contents/MonoBundle/SizeTestApp.dll:
     6,144 bytes (6.0 KB = 0.0 MB)
 Contents/MonoBundle/SizeTestApp.r2r.dylib:

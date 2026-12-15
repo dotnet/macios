@@ -10,6 +10,7 @@ namespace Xamarin.Tests {
 		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
 		public void SdkLoadsAnalyzer (ApplePlatform platform, string runtimeIdentifier)
 		{
+			// This tests SDK analyzer integration, not APL1000 specifically: we just need an analyzer warning.
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
 

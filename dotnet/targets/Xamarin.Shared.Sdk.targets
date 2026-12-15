@@ -2540,10 +2540,10 @@
 			<!-- Treat BrowserEngineCore like BrowserEngineKit -->
 			<_NativeExecutableFrameworks Remove="BrowserEngineCore" Condition="'$(LinkWithBrowserEngineCore)' != 'true'" />
 
-			<!-- Mono requires zlib, iconv, icucore, and the "Compression framework" -->
-			<_MainLinkerFlags Include="-lz" />
-			<_MainLinkerFlags Include="-liconv" />
-			<_MainLinkerFlags Include="-lcompression" />
+			<!-- Mono requires zlib, iconv, and libcompression -->
+			<_MainLinkerFlags Include="-lz;-liconv;-lcompression" Condition="'$(UseMonoRuntime)' == 'true'" />
+
+			<!-- ICU is required for globalization -->
 			<_MainLinkerFlags Include="-licucore" />
 
 			<!-- In some cases ld may crash if -lobjc isn't passed -->

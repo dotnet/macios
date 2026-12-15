@@ -2,8 +2,9 @@
 
 ## Context
 
-A native host for a library that only uses Foundation links about 30 system frameworks
-(WidgetKit, StoreKit, WebKit, CoreImage, ...), which `otool -L` shows. That's not specific to
+A native host for a library that barely uses any system frameworks still links about 30 of them
+(for instance WebKit, SceneKit, CloudKit, CoreImage), which `otool -L` shows. #27761 removed some
+(WidgetKit, StoreKit), but not all of them. That's not specific to
 native hosts: a NativeAOT app built from `tests/dotnet/MySimpleApp` (macOS, Release) links the same
 list. The cause hasn't been investigated, but the list of frameworks to link is probably computed
 before ILC trims the code, not from what ILC keeps. Each linked framework adds a little to the

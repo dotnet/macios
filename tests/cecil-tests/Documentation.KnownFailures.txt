@@ -50034,7 +50034,6 @@ T:MetalPerformanceShaders.MPSSvgf
 T:MetalPerformanceShaders.MPSSvgfDefaultTextureAllocator
 T:MetalPerformanceShaders.MPSTemporalAA
 T:MetalPerformanceShaders.MPSTemporaryNDArray
-T:MetalPerformanceShaders.MPSTransformType
 T:MetalPerformanceShaders.MPSTriangleAccelerationStructure
 T:MetalPerformanceShadersGraph.MPSGraph
 T:MetalPerformanceShadersGraph.MPSGraph_CallOp

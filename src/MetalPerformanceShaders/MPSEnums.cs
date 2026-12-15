@@ -462,12 +462,13 @@ namespace MetalPerformanceShaders {
 		PrimitiveIndexBufferIndexInstanceIndexCoordinates = 8,
 	}
 
+	/// <summary>Enumerates the types of instance transformations in an instance acceleration structure.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSTransformType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Each instance transformation is a 4x4 column-major matrix of 32-bit floating point values.</summary>
 		Float4x4 = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>All instances use the identity transformation (no transformation). Use this to combine multiple polygon acceleration structures without the cost of transforming instances.</summary>
 		Identity = 1,
 	}
 

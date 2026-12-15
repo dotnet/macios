@@ -69,13 +69,13 @@ namespace Propagation {
 	interface Redeclared {
 		[New]
 		[Static]
-		[iOS (26, 0), TV (26, 0), Mac (26, 0), MacCatalyst (26, 0)]
+		[iOS (26, 0), NoTV, Mac (26, 0), MacCatalyst (26, 0)]
 		[Export ("specializedSupport")]
 		long IsSupported { get; }
 
 		[New]
 		[Static]
-		[iOS (26, 0), TV (26, 0), Mac (26, 0), MacCatalyst (26, 0)]
+		[iOS (26, 0), NoTV, Mac (26, 0), MacCatalyst (26, 0)]
 		[Export ("supportsSpecializedValue:")]
 		bool SupportsValue (int value);
 	}

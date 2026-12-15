@@ -36,7 +36,7 @@ namespace GeneratorTests {
 				var platform = profile.AsPlatform ().AsString ().ToLowerInvariant ();
 				Assert.That (newValue.CustomAttributes.Any (a => a.AttributeType.Name == "SupportedOSPlatformAttribute" && (string) a.ConstructorArguments [0].Value == $"{platform}26.0"), Is.True, $"{name}.NewValue availability");
 
-				var redeclared = name == "Redeclared" || name == "RedeclaredChild";
+				var redeclared = (name == "Redeclared" || name == "RedeclaredChild") && profile != Profile.tvOS;
 				var support = type.Properties.Single (p => p.Name == "IsSupported");
 				Assert.That (support.PropertyType.MetadataType, Is.EqualTo (redeclared ? MetadataType.Int64 : MetadataType.Boolean), $"{name}.IsSupported type");
 				Assert.That ((string) support.GetMethod.CustomAttributes.Single (a => a.AttributeType.Name == "ExportAttribute").ConstructorArguments [0].Value,

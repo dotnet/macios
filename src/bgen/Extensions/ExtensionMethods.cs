@@ -165,7 +165,7 @@ public static class ReflectionExtensions {
 
 	public static List<PropertyInfo> GatherProperties (this Type type, BindingFlags flags, Generator generator)
 	{
-		var properties = new List<PropertyInfo> (type.GetProperties (flags));
+		var properties = new List<PropertyInfo> (type.GetAvailableProperties (flags, generator));
 
 		var propertyNames = new HashSet<string> (properties.Select (p => p.Name));
 		propertyNames.UnionWith (type.GetAvailableInterfaces (generator).SelectMany (p => p.GetAvailableProperties (flags, generator)).Select (p => p.Name));
@@ -176,7 +176,7 @@ public static class ReflectionExtensions {
 		for (var parent = GetBaseType (type, generator); parent != generator.TypeCache.System_Object; parent = GetBaseType (parent, generator)) {
 			if (parent.IsUnavailable (generator))
 				continue;
-			foreach (var property in parent.GetProperties (flags).Concat (parent.GetAvailableInterfaces (generator).SelectMany (p => p.GetAvailableProperties (flags, generator)).OrderByDescending (p => p.CanRead && p.CanWrite))) {
+			foreach (var property in parent.GetAvailableProperties (flags, generator).Concat (parent.GetAvailableInterfaces (generator).SelectMany (p => p.GetAvailableProperties (flags, generator)).OrderByDescending (p => p.CanRead && p.CanWrite))) {
 				if (!declarations.TryGetValue (property.Name, out var nearest)) {
 					nearest = property;
 					declarations.Add (property.Name, property);
@@ -238,7 +238,7 @@ public static class ReflectionExtensions {
 
 	public static List<MethodInfo> GatherMethods (this Type type, BindingFlags flags, Generator generator)
 	{
-		var methods = new List<MethodInfo> (type.GetMethods (flags));
+		var methods = new List<MethodInfo> (type.GetAvailableMethods (flags, generator));
 		var protocolMethods = type.GetAvailableInterfaces (generator).SelectMany (p => p.GetAvailableMethods (flags, generator)).ToArray ();
 		var declarations = new List<MethodInfo> ();
 
@@ -246,7 +246,7 @@ public static class ReflectionExtensions {
 		for (var parent = GetBaseType (type, generator); parent != generator.TypeCache.System_Object; parent = GetBaseType (parent, generator)) {
 			if (parent.IsUnavailable (generator))
 				continue;
-			declarations.AddRange (parent.GetMethods (flags).Concat (parent.GetAvailableInterfaces (generator).SelectMany (p => p.GetAvailableMethods (flags, generator))).Where (m => !m.IsSpecialName));
+			declarations.AddRange (parent.GetAvailableMethods (flags, generator).Concat (parent.GetAvailableInterfaces (generator).SelectMany (p => p.GetAvailableMethods (flags, generator))).Where (m => !m.IsSpecialName));
 		}
 		foreach (var method in declarations) {
 			if (!generator.AttributeManager.HasAttribute<PropagateToSubclassesAttribute> (method))

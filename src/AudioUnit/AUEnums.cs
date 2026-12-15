@@ -1171,21 +1171,21 @@ namespace AudioUnit {
 	/// <summary>An enumeration whose values specify configuration flags for audio-unit rendering.</summary>
 	[Flags]
 	public enum AudioUnitRenderActionFlags { // UInt32 AudioUnitRenderActionFlags
-		/// <summary>To be added.</summary>
+		/// <summary>The render notification callback is called before the render operation.</summary>
 		PreRender = (1 << 2),
-		/// <summary>To be added.</summary>
+		/// <summary>The render notification callback is called after the render operation.</summary>
 		PostRender = (1 << 3),
-		/// <summary>To be added.</summary>
+		/// <summary>The buffer only contains silence. This is only a hint: the originator of the buffer must still fill it with zeroes.</summary>
 		OutputIsSilence = (1 << 4),
-		/// <summary>To be added.</summary>
+		/// <summary>An offline audio unit is being preflighted, which happens before the actual offline rendering. This is for offline processing that needs to see all the audio data first, such as normalizing an audio file.</summary>
 		OfflinePreflight = (1 << 5),
-		/// <summary>To be added.</summary>
+		/// <summary>An offline audio unit was preflighted successfully, and should now process the input data.</summary>
 		OfflineRender = (1 << 6),
-		/// <summary>To be added.</summary>
+		/// <summary>An offline audio unit completed its preflight or render operations.</summary>
 		OfflineComplete = (1 << 7),
-		/// <summary>To be added.</summary>
+		/// <summary>The render operation of the audio unit returned an error. The error is available through the last render error property, and the audio data passed to the post-render notification is invalid.</summary>
 		PostRenderError = (1 << 8),
-		/// <summary>To be added.</summary>
+		/// <summary>The arguments passed to the render operation aren't checked. This saves time when the caller is sure the arguments are correct.</summary>
 		DoNotCheckRenderArgs = (1 << 9),
 	}
 

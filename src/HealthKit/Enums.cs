@@ -452,7 +452,7 @@ namespace HealthKit {
 		Other = 3000,
 	}
 
-	/// <summary>Enumerates events that can occur during a workout (Pause, Resume).</summary>
+	/// <summary>Enumerates the types of events that can occur during a workout.</summary>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum HKWorkoutEventType : long {
@@ -460,22 +460,22 @@ namespace HealthKit {
 		Pause = 1,
 		/// <summary>The activity was resumed.</summary>
 		Resume,
-		/// <summary>To be added.</summary>
+		/// <summary>The user completed a lap, such as a lap of a pool or a track.</summary>
 		[MacCatalyst (13, 1)]
 		Lap,
-		/// <summary>To be added.</summary>
+		/// <summary>A point of interest during the workout.</summary>
 		[MacCatalyst (13, 1)]
 		Marker,
-		/// <summary>To be added.</summary>
+		/// <summary>The workout was paused automatically because the user stopped moving.</summary>
 		[MacCatalyst (13, 1)]
 		MotionPaused,
-		/// <summary>To be added.</summary>
+		/// <summary>The workout was resumed automatically because the user started moving again.</summary>
 		[MacCatalyst (13, 1)]
 		MotionResumed,
-		/// <summary>To be added.</summary>
+		/// <summary>A segment of the workout, such as a mile or an interval.</summary>
 		[MacCatalyst (13, 1)]
 		Segment,
-		/// <summary>To be added.</summary>
+		/// <summary>The user requested to pause or resume the workout session.</summary>
 		[MacCatalyst (13, 1)]
 		PauseOrResumeRequest,
 	}

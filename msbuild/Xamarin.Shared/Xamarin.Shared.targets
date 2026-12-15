@@ -3767,6 +3767,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			SessionId="$(BuildSessionId)"
 			Condition="'$(IsMacEnabled)' == 'true'"
 			DirectoryPath="$(AppBundleDir)"
+			DoNotFollowDirectorySymlinks="true"
 			IncludeDirectories="true"
 			IncludeLastWriteTime="true"
 			IncludeRootDirectory="true"

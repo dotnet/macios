@@ -36,6 +36,8 @@ namespace Xamarin.MacDev.Tasks {
 
 		public bool IncludeLastWriteTime { get; set; }
 
+		public bool DoNotFollowDirectorySymlinks { get; set; }
+
 		// If the input directory should be copied from Windows to the Mac in
 		// a remote build.
 		public bool CopyFromWindows { get; set; }
@@ -70,7 +72,8 @@ namespace Xamarin.MacDev.Tasks {
 					continue;
 				}
 
-				var entriesFullPath = IncludeDirectories ?
+				var entriesFullPath = Recursive && DoNotFollowDirectorySymlinks ?
+					EnumerateEntriesWithoutFollowingDirectorySymlinks (path) : IncludeDirectories ?
 					Directory.EnumerateFileSystemEntries (path, Pattern, searchOption) :
 					Directory.EnumerateFiles (path, Pattern, searchOption);
 				if (IncludeDirectories && IncludeRootDirectory)
@@ -112,6 +115,22 @@ namespace Xamarin.MacDev.Tasks {
 			if (ShouldExecuteRemotely ())
 				BuildConnection.CancelAsync (BuildEngine4).Wait ();
 			cancelled = true;
+		}
+
+		IEnumerable<string> EnumerateEntriesWithoutFollowingDirectorySymlinks (string path)
+		{
+			var entries = IncludeDirectories ?
+				Directory.EnumerateFileSystemEntries (path, Pattern, SearchOption.TopDirectoryOnly) :
+				Directory.EnumerateFiles (path, Pattern, SearchOption.TopDirectoryOnly);
+			foreach (var entry in entries)
+				yield return entry;
+
+			foreach (var directory in Directory.EnumerateDirectories (path, "*", SearchOption.TopDirectoryOnly)) {
+				if (cancelled || PathUtils.IsSymlink (directory))
+					continue;
+				foreach (var entry in EnumerateEntriesWithoutFollowingDirectorySymlinks (directory))
+					yield return entry;
+			}
 		}
 
 		public IEnumerable<ITaskItem> GetAdditionalItemsToBeCopied ()

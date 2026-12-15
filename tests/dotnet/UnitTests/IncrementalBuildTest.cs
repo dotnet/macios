@@ -283,6 +283,20 @@ namespace Xamarin.Tests {
 				Directory.CreateSymbolicLink (directoryLink, "SecondTarget");
 				BuildAndAssertPackage (true, "Retargeted directory symlink");
 				BuildAndAssertPackage (false, "Unchanged retargeted directory symlink");
+				Directory.Delete (directoryLink);
+				Directory.CreateSymbolicLink (directoryLink, "..");
+				BuildAndAssertPackage (true, "Directory symlink to ancestor");
+				BuildAndAssertPackage (false, "Unchanged ancestor symlink");
+				Directory.Delete (directoryLink);
+
+				var externalDirectory = Path.Combine (projectDirectory, "ExternalDirectory");
+				Directory.CreateDirectory (externalDirectory);
+				var externalResource = Path.Combine (externalDirectory, "ExternalResource.txt");
+				File.WriteAllText (externalResource, "Initial");
+				Directory.CreateSymbolicLink (directoryLink, externalDirectory);
+				BuildAndAssertPackage (true, "Directory symlink to external directory");
+				File.WriteAllText (externalResource, "Updated");
+				BuildAndAssertPackage (false, "Changed external symlink target contents");
 			}
 		}
 

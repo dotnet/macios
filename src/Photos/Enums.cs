@@ -562,7 +562,7 @@ namespace Photos {
 		Aborted,
 	}
 
-	/// <summary>Enumerates the values of the EXIF <c>CustomRendered</c> tag, which describes any special processing applied to an image.</summary>
+	/// <summary>Enumerates the values of the EXIF <c>CustomRendered</c> tag, which describes any special processing applied to an image. The EXIF standard only defines <see cref="NotCustom" /> and <see cref="Custom" />; the other values are Apple-specific.</summary>
 	[NoiOS]
 	[NoTV]
 	[NoMacCatalyst]
@@ -571,7 +571,7 @@ namespace Photos {
 		NotCustom = 0,
 		/// <summary>The image was processed with custom rendering.</summary>
 		Custom = 1,
-		/// <summary>The image is a high dynamic range (HDR) image.</summary>
+		/// <summary>The image is a high dynamic range (HDR) image, saved without the normally exposed (EV0) image.</summary>
 		HdrImage = 2,
 		/// <summary>The image is the HDR image of an HDR capture that also kept the normally exposed (EV0) image.</summary>
 		HdrPlusEV0_HdrImage = 3,

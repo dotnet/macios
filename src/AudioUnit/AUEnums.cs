@@ -1378,18 +1378,19 @@ namespace AudioUnit {
 		OutdoorGeneral = 24,
 	}
 
+	/// <summary>Enumerates the flags of a scheduled audio slice.</summary>
 	public enum AUScheduledAudioSliceFlags : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The audio unit is done with the slice.</summary>
 		Complete = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Some part of the slice was played.</summary>
 		BeganToRender = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Some part of the slice wasn't played, because it was scheduled too late.</summary>
 		BeganToRenderLate = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The slice should loop indefinitely.</summary>
 		Loop = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The slice should interrupt any previously scheduled slice. By default, a slice scheduled after a playing slice isn't played until the playing slice is done.</summary>
 		Interrupt = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The slice should interrupt any previously scheduled slice, but only at a loop point in that slice.</summary>
 		InterruptAtLoop = 32,
 	}
 

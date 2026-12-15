@@ -254,12 +254,12 @@ namespace Xharness {
 			} catch (Exception ex) when (ex is InvalidOperationException or Win32Exception) {
 				log.WriteLine ($"Could not sample {command}: {ex.Message}");
 			}
+		}
 
-			Task SampleAsync (int pid, string command)
-			{
-				var path = logs.CreateFile ($"simulator-stacks-{pid}-{DateTime.UtcNow.Ticks}.txt", $"Native stacks of {command}");
-				return ProcessDiagnostics.SampleAsync (processManager, log, pid, path);
-			}
+		Task SampleAsync (int pid, string command)
+		{
+			var path = logs.CreateFile ($"simulator-stacks-{pid}-{DateTime.UtcNow.Ticks}.txt", $"Native stacks of {command}");
+			return ProcessDiagnostics.SampleAsync (processManager, log, pid, path);
 		}
 	}
 }

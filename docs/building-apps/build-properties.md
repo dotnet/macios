@@ -15,9 +15,10 @@ an MSBuild PropertyGroup.
 > Runtime-specific Mono properties on this page describe .NET 10 and earlier.
 > Starting with .NET 11, CoreCLR is the default runtime on all four platforms
 > (NativeAOT remains a separate option). `UseMonoRuntime=true` is unsupported;
-> the SDK rejects it and may report `NETSDK1242` first (on macOS in .NET 12
-> and later). Mono-only settings such as `UseInterpreter` and `EnableSGenConc`
-> have no effect; unsupported Mono AOT settings produce errors or warnings.
+> the SDK rejects it and may report `NETSDK1242` first (on iOS, tvOS and Mac
+> Catalyst in .NET 11, and on all four platforms in .NET 12 and later).
+> Mono-only settings such as `UseInterpreter` and `EnableSGenConc` have no
+> effect; unsupported Mono AOT settings produce errors or warnings.
 
 ## AltoolPath
 

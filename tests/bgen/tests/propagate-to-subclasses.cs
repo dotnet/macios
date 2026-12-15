@@ -151,10 +151,12 @@ namespace Propagation {
 
 	[Protocol]
 	interface ValueProtocol {
+		[NoTV]
 		[Static]
 		[Export ("protocolValue")]
 		int Value { get; }
 
+		[NoTV]
 		[Static]
 		[Export ("protocolSupportsValue:")]
 		bool SupportsValue (int value);
@@ -162,9 +164,15 @@ namespace Propagation {
 
 	[Protocol]
 	interface WritableValueProtocol {
+		[NoTV]
 		[Static]
 		[Export ("protocolValue")]
 		int Value { get; set; }
+
+		[NoTV]
+		[Static]
+		[Export ("protocolSupport")]
+		bool IsSupported { get; set; }
 	}
 
 	[BaseType (typeof (Base))]

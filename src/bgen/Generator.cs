@@ -6636,7 +6636,7 @@ public partial class Generator : IMemberGatherer {
 					if (bound_methods.Contains (minfo))
 						continue;
 
-					var protocolsThatHaveThisMethod = GetTypeContractMethods (type).Where (x => { var sel = GetSelector (x); return sel is not null && sel == minfo.selector; });
+					var protocolsThatHaveThisMethod = GetTypeContractMethods (type).Where (x => !x.IsUnavailable (this)).Where (x => { var sel = GetSelector (x); return sel is not null && sel == minfo.selector; });
 					if (protocolsThatHaveThisMethod.Count () > 1) {
 						// If multiple protocols have this method and we haven't generated a copy yet
 						if (generated_methods.Any (x => x.selector == minfo.selector))
@@ -6702,7 +6702,7 @@ public partial class Generator : IMemberGatherer {
 					if (bound_properties.Contains (pi.Name))
 						continue;
 
-					var protocolsThatHaveThisProp = GetTypeContractProperties (type).Where (x => x.Name == pi.Name);
+					var protocolsThatHaveThisProp = GetTypeContractProperties (type).Where (x => !x.IsUnavailable (this) && x.Name == pi.Name);
 					if (protocolsThatHaveThisProp.Count () > 1) {
 						// If multiple protocols have this property and we haven't generated a copy yet
 						if (generated_properties.Contains (pi.Name))

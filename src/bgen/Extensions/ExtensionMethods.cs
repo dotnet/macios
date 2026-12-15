@@ -153,14 +153,14 @@ public static class ReflectionExtensions {
 		var properties = new List<PropertyInfo> (type.GetProperties (flags));
 
 		var propertyNames = new HashSet<string> (properties.Select (p => p.Name));
-		propertyNames.UnionWith (type.GetInterfaces ().Where (p => !p.IsUnavailable (generator)).SelectMany (p => p.GetProperties (flags)).Select (p => p.Name));
+		propertyNames.UnionWith (type.GetInterfaces ().Where (p => !p.IsUnavailable (generator)).SelectMany (p => p.GetProperties (flags)).Where (p => !p.IsUnavailable (generator)).Select (p => p.Name));
 		var declarations = new Dictionary<string, PropertyInfo> ();
 		foreach (var property in properties)
 			declarations.TryAdd (property.Name, property);
 		for (var parent = GetBaseType (type, generator); parent != generator.TypeCache.System_Object; parent = GetBaseType (parent, generator)) {
 			if (parent.IsUnavailable (generator))
 				continue;
-			foreach (var property in parent.GetProperties (flags).Concat (parent.GetInterfaces ().Where (p => !p.IsUnavailable (generator)).SelectMany (p => p.GetProperties (flags)).OrderByDescending (p => p.CanRead && p.CanWrite))) {
+			foreach (var property in parent.GetProperties (flags).Concat (parent.GetInterfaces ().Where (p => !p.IsUnavailable (generator)).SelectMany (p => p.GetProperties (flags)).Where (p => !p.IsUnavailable (generator)).OrderByDescending (p => p.CanRead && p.CanWrite))) {
 				if (!declarations.TryGetValue (property.Name, out var nearest)) {
 					nearest = property;
 					declarations.Add (property.Name, property);
@@ -221,13 +221,13 @@ public static class ReflectionExtensions {
 	public static List<MethodInfo> GatherMethods (this Type type, BindingFlags flags, Generator generator)
 	{
 		var methods = new List<MethodInfo> (type.GetMethods (flags));
-		var protocolMethods = type.GetInterfaces ().Where (p => !p.IsUnavailable (generator)).SelectMany (p => p.GetMethods (flags)).ToArray ();
+		var protocolMethods = type.GetInterfaces ().Where (p => !p.IsUnavailable (generator)).SelectMany (p => p.GetMethods (flags)).Where (m => !m.IsUnavailable (generator)).ToArray ();
 		var declarations = new List<MethodInfo> ();
 
 		for (var parent = GetBaseType (type, generator); parent != generator.TypeCache.System_Object; parent = GetBaseType (parent, generator)) {
 			if (parent.IsUnavailable (generator))
 				continue;
-			declarations.AddRange (parent.GetMethods (flags).Concat (parent.GetInterfaces ().Where (p => !p.IsUnavailable (generator)).SelectMany (p => p.GetMethods (flags))).Where (m => !m.IsSpecialName));
+			declarations.AddRange (parent.GetMethods (flags).Concat (parent.GetInterfaces ().Where (p => !p.IsUnavailable (generator)).SelectMany (p => p.GetMethods (flags)).Where (m => !m.IsUnavailable (generator))).Where (m => !m.IsSpecialName));
 		}
 		foreach (var method in declarations) {
 			if (!generator.AttributeManager.HasAttribute<PropagateToSubclassesAttribute> (method))

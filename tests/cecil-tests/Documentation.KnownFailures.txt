@@ -50526,7 +50526,6 @@ T:Phase.PhaseStringMetaParameterDefinition
 T:Phase.PhaseSwitchNodeDefinition
 T:Photos.PHAssetExtendedMetadata
 T:Photos.PHAssetResourceUploadJob
-T:Photos.PHAssetResourceUploadJobAction
 T:Photos.PHAssetResourceUploadJobChangeRequest
 T:Photos.PHAssetResourceUploadJobOptions
 T:Photos.PHChangeRequest

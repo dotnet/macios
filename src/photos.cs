@@ -2173,14 +2173,15 @@ namespace Photos {
 		Cancelled = 5,
 	}
 
+	/// <summary>Enumerates the actions that can be performed on a <see cref="PHAssetResourceUploadJob" />. Use these values with <see cref="PHAssetResourceUploadJob.FetchJobs(PHAssetResourceUploadJobAction,PHFetchOptions)" /> to find the jobs that are available for an action.</summary>
 	[NoTV, Mac (27, 0), iOS (26, 1), MacCatalyst (27, 0)]
 	[Native]
 	public enum PHAssetResourceUploadJobAction : long {
-		/// <summary>Acknowledges an upload job.</summary>
+		/// <summary>Jobs that need to be acknowledged: jobs that succeeded or failed and that haven't been acknowledged yet. Acknowledging a job frees queue capacity for new uploads.</summary>
 		Acknowledge = 1,
-		/// <summary>Retries an upload job.</summary>
+		/// <summary>Jobs that can be retried: jobs that failed and that haven't been retried before.</summary>
 		Retry = 2,
-		/// <summary>Processes an upload job.</summary>
+		/// <summary>Jobs that are ready to be processed.</summary>
 		[Mac (27, 0), iOS (26, 5), MacCatalyst (27, 0)]
 		Process = 3,
 	}

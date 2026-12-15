@@ -581,8 +581,6 @@ F:HealthKit.HKCategoryTypeIdentifier.VaginalDryness
 F:HealthKit.HKCategoryTypeIdentifier.Vomiting
 F:HealthKit.HKCategoryTypeIdentifier.Wheezing
 F:HealthKit.HKCharacteristicTypeIdentifier.ActivityMoveMode
-F:HealthKit.HKClinicalTypeIdentifier.ClinicalNoteRecord
-F:HealthKit.HKClinicalTypeIdentifier.CoverageRecord
 F:HealthKit.HKErrorCode.BackgroundWorkoutSessionNotAllowed
 F:HealthKit.HKErrorCode.DataSizeExceeded
 F:HealthKit.HKErrorCode.NoData

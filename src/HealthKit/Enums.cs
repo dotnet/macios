@@ -822,7 +822,7 @@ namespace HealthKit {
 		/// <summary>Indicates a lab result record.</summary>
 		[Field ("HKClinicalTypeIdentifierLabResultRecord")]
 		LabResultRecord,
-		/// <summary>Indicates a record of medication</summary>
+		/// <summary>Indicates a record of medication.</summary>
 		[Field ("HKClinicalTypeIdentifierMedicationRecord")]
 		MedicationRecord,
 		/// <summary>Indicates a record of a procedure.</summary>
@@ -831,10 +831,12 @@ namespace HealthKit {
 		/// <summary>Indicates a record of a vital sign.</summary>
 		[Field ("HKClinicalTypeIdentifierVitalSignRecord")]
 		VitalSignRecord,
+		/// <summary>Indicates a record of the user's insurance coverage.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		[Field ("HKClinicalTypeIdentifierCoverageRecord")]
 		CoverageRecord,
+		/// <summary>Indicates a clinical note record.</summary>
 		[iOS (16, 4)]
 		[MacCatalyst (16, 4)]
 		[Field ("HKClinicalTypeIdentifierClinicalNoteRecord")]

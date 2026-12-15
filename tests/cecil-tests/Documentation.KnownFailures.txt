@@ -51690,7 +51690,6 @@ T:WebKit.DomCssValue
 T:WebKit.DomDelta
 T:WebKit.DomDocument
 T:WebKit.DomDocumentFragment
-T:WebKit.DomDocumentPosition
 T:WebKit.DomDocumentType
 T:WebKit.DomElement
 T:WebKit.DomEntityReference

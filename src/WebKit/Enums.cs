@@ -46,21 +46,22 @@ namespace WebKit {
 		Custom = 3,
 	}
 
+	/// <summary>Enumerates flags that describe the position of another node relative to a node, as returned by <see cref="DomNode.CompareDocumentPosition (DomNode)" />.</summary>
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Deprecated (PlatformName.MacOSX, 10, 14, message: "No longer supported.")]
 	[Flags]
 	public enum DomDocumentPosition : ushort {
-		/// <summary>To be added.</summary>
+		/// <summary>The two nodes aren't in the same document or tree.</summary>
 		Disconnected = 0x01,
-		/// <summary>To be added.</summary>
+		/// <summary>The other node comes before this node.</summary>
 		Preceeding = 0x02,
-		/// <summary>To be added.</summary>
+		/// <summary>The other node comes after this node.</summary>
 		Following = 0x04,
-		/// <summary>To be added.</summary>
+		/// <summary>The other node contains this node.</summary>
 		Contains = 0x08,
-		/// <summary>To be added.</summary>
+		/// <summary>The other node is contained by this node.</summary>
 		ContainedBy = 0x10,
-		/// <summary>To be added.</summary>
+		/// <summary>The order of the two nodes is implementation-specific.</summary>
 		ImplementationSpecific = 0x20,
 	}
 

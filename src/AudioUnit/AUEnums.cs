@@ -185,7 +185,7 @@ namespace AudioUnit {
 		LinearGain = 14,
 		/// <summary>An angle, from -180 to 180 degrees. This is similar to <see cref="Phase" />, but more general, for example for a 3D coordinate system.</summary>
 		Degrees = 15,
-		/// <summary>A crossfade between two sources, from 0 to 100, where the sources are mixed according to <c>sqrt(x)</c> and <c>sqrt(1.0 - x)</c>.</summary>
+		/// <summary>A crossfade between two sources, from 0 to 100. The sources are mixed according to <c>sqrt(x)</c> and <c>sqrt(1.0 - x)</c>, where <c>x</c> is the value divided by 100.</summary>
 		EqualPowerCrossfade = 16,
 		/// <summary>A mixer fader value, from 0.0 to 1.0, where the linear gain is <c>pow(x, 3.0)</c> to simulate the response of a mixer channel fader.</summary>
 		MixerFaderCurve1 = 17,

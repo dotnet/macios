@@ -4,12 +4,35 @@
 using System;
 using System.IO;
 using System.Threading.Tasks;
+using Microsoft.Build.Framework;
 using NUnit.Framework;
 using Xamarin.Messaging;
 using Xamarin.Messaging.Build;
 using Xamarin.Messaging.Build.Contracts;
 
 namespace Xamarin.MacDev.Tasks {
+	// Mimics MSBuild 18.7's TaskEnvironment: a public property on built-in tasks whose type has no public constructor.
+	public sealed class TestTaskEnvironment {
+		internal TestTaskEnvironment (string projectDirectory) => ProjectDirectory = projectDirectory;
+
+		public string ProjectDirectory { get; }
+
+		public static TestTaskEnvironment Fallback => new TestTaskEnvironment (Directory.GetCurrentDirectory ());
+	}
+
+	public class WriteFileWithTaskEnvironment : Microsoft.Build.Utilities.Task {
+		public TestTaskEnvironment TaskEnvironment { get; set; } = TestTaskEnvironment.Fallback;
+
+		[Required]
+		public string File { get; set; } = "";
+
+		public override bool Execute ()
+		{
+			System.IO.File.WriteAllText (Path.Combine (TaskEnvironment.ProjectDirectory, File), "content");
+			return true;
+		}
+	}
+
 	[TestFixture]
 	public class ExecuteTaskMessageHandlerTests {
 		class TestTaskRunner : ITaskRunner {
@@ -92,6 +115,39 @@ namespace Xamarin.MacDev.Tasks {
 				});
 			} finally {
 				MessagingContext.BasePath = previousBasePath;
+				Directory.Delete (basePath, true);
+			}
+		}
+
+		[Test]
+		public async Task ExecuteTaskWithWindowsTaskEnvironment ()
+		{
+			var message = new ExecuteTaskMessage {
+				TaskName = "Xamarin.MacDev.Tasks.WriteFileWithTaskEnvironment",
+				SessionId = "test-build-session",
+				AppName = "test-application",
+				Inputs = "{\"TaskEnvironment\":{\"ProjectDirectory\":\"C:\\\\Projects\\\\App\"},\"File\":\"output.txt\"}",
+			};
+			var previousBasePath = MessagingContext.BasePath;
+			var variables = new [] { "PATH", "DOTNET_HOST_PATH", "DOTNET_CUSTOM_PATH", "DOTNET_CUSTOM_HOME" };
+			var previousVariables = Array.ConvertAll (variables, Environment.GetEnvironmentVariable);
+			var basePath = Cache.CreateTemporaryDirectory ();
+
+			try {
+				MessagingContext.BasePath = basePath;
+				var runner = new TaskRunner (new Xamarin.Messaging.Build.Serialization.TaskSerializer ());
+				runner.LoadTasks (typeof (WriteFileWithTaskEnvironment).Assembly);
+				var handler = new TestMessageHandler (runner);
+				var buildDirectory = Path.Combine (MessagingContext.BuildsPath, message.AppName, message.SessionId);
+
+				var result = await handler.Execute (message);
+
+				Assert.That (result.Result, Is.True, "Result");
+				Assert.That (Path.Combine (buildDirectory, "output.txt"), Does.Exist, "Output file");
+			} finally {
+				MessagingContext.BasePath = previousBasePath;
+				for (var i = 0; i < variables.Length; i++)
+					Environment.SetEnvironmentVariable (variables [i], previousVariables [i]);
 				Directory.Delete (basePath, true);
 			}
 		}

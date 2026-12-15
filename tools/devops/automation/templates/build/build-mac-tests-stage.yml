@@ -81,3 +81,4 @@ jobs:
       xqaCertPass: ${{ parameters.xqaCertPass }}
       xcodeChannel: ${{ parameters.xcodeChannel }}
       use1ES: false
+      useACES: ${{ parameters.useACES }}

@@ -110,6 +110,29 @@ public class DeprecatedEnumTests {
 		Assert.That (Check (declarations), Is.EqualTo (new [] { Missing }));
 	}
 
+	[TestCase ("enum __attribute__((deprecated)) NativeEnum { Value };")]
+	[TestCase ("typedef enum { Value } NativeEnum __attribute__((deprecated));")]
+	[TestCase ("enum __attribute__((deprecated)) NativeEnum { Value }; typedef enum NativeEnum NativeEnum;")]
+	[TestCase ("enum __attribute__((availability(ios, introduced=2.0, deprecated=5.0))) NativeEnum { Value }; typedef enum NativeEnum NativeEnum __attribute__((deprecated));")]
+	[TestCase ("enum __attribute__((deprecated)) NativeEnum { Value }; typedef enum NativeEnum NativeEnum __attribute__((availability(ios, introduced=2.0, deprecated=5.0)));")]
+	public void VersionlessDeprecation (string declarations)
+	{
+		Assert.That (Check (declarations), Is.EqualTo (new [] { Missing }));
+	}
+
+	[TestCase ("enum __attribute__((deprecated)) NativeEnum { Value };")]
+	[TestCase ("typedef enum { Value } NativeEnum __attribute__((deprecated));")]
+	public void VersionlessDeprecationAcceptsManagedVersion (string declarations)
+	{
+		Assert.That (Check (declarations, prepare: (_, type) => AddDeprecation (type, Platforms.iOS, 27)), Is.Empty);
+	}
+
+	[Test]
+	public void UnavailableVersionlessDeprecation ()
+	{
+		Assert.That (Check ("typedef enum { Value } NativeEnum __attribute__((deprecated, unavailable));"), Is.Empty);
+	}
+
 	[TestCase ("CoreMidi", "NativeEnum")]
 	[TestCase ("CoreMIDI", "nativeenum")]
 	[TestCase ("CoreMidi", "nativeenum")]

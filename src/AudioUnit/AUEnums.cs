@@ -1117,9 +1117,9 @@ namespace AudioUnit {
 	[Flags]
 	[MacCatalyst (13, 1)]
 	public enum SpatialMixerRenderingFlags {
-		/// <summary>To be added.</summary>
+		/// <summary>Applies an interaural delay, the difference in arrival time of a sound between the left and right ears.</summary>
 		InterAuralDelay = (1 << 0),
-		/// <summary>Developers should not use this deprecated field. </summary>
+		/// <summary>Attenuates the sound based on its distance from the listener.</summary>
 		[Deprecated (PlatformName.iOS, 9, 0)]
 		[Deprecated (PlatformName.TvOS, 9, 0)]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1)]

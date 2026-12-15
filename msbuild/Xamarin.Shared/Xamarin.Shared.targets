@@ -3778,15 +3778,16 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			SessionId="$(BuildSessionId)"
 			Condition="'$(IsMacEnabled)' == 'true'"
 			DirectoryPath="$(AppBundleDir)"
+			IncludeDirectories="false"
+			IncludeLastWriteTime="true"
 			Pattern="*"
 			Recursive="true"
-			IncludeDirectories="false"
 		>
 			<Output TaskParameter="Entries" ItemName="_InstallerBundleEntries" />
 		</GetFileSystemEntries>
 		<WriteLinesToFile
 			File="$(_InstallerInputsFile)"
-			Lines="AppBundleDir=$(AppBundleDir);PkgPackagePath=$(PkgPackagePath);EnablePackageSigning=$(EnablePackageSigning);PackageSigningKey=$(PackageSigningKey);PackagingExtraArgs=$(PackagingExtraArgs);ProductBuildPath=$(ProductBuildPath);ProductDefinition=$(_CompiledProductDefinition);@(_InstallerBundleInventory->'%(Identity)|%(UnixFileMode)|%(SymlinkTarget)')"
+			Lines="AppBundleDir=$(AppBundleDir);PkgPackagePath=$(PkgPackagePath);EnablePackageSigning=$(EnablePackageSigning);PackageSigningKey=$(PackageSigningKey);PackagingExtraArgs=$(PackagingExtraArgs);ProductBuildPath=$(ProductBuildPath);ProductDefinition=$(_CompiledProductDefinition);@(_InstallerBundleInventory->'%(Identity)|%(UnixFileMode)|%(SymlinkTarget)');@(_InstallerBundleEntries->'%(Identity)|%(LastWriteTimeUtc)')"
 			Overwrite="true"
 			WriteOnlyWhenDifferent="true"
 		/>

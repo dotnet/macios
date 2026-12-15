@@ -34,6 +34,8 @@ namespace Xamarin.MacDev.Tasks {
 
 		public bool IncludeRootDirectory { get; set; }
 
+		public bool IncludeLastWriteTime { get; set; }
+
 		// If the input directory should be copied from Windows to the Mac in
 		// a remote build.
 		public bool CopyFromWindows { get; set; }
@@ -86,6 +88,8 @@ namespace Xamarin.MacDev.Tasks {
 					item.CopyMetadataTo (newItem);
 					newItem.SetMetadata ("RecursiveDir", recursiveDir);
 					newItem.SetMetadata ("OriginalItemSpec", item.ItemSpec);
+					if (IncludeLastWriteTime)
+						newItem.SetMetadata ("LastWriteTimeUtc", File.GetLastWriteTimeUtc (entry).Ticks.ToString (CultureInfo.InvariantCulture));
 					if (IncludeUnixFileMode) {
 						var mode = PathUtils.GetFileMode (entry);
 						newItem.SetMetadata ("UnixFileMode", mode.ToString (CultureInfo.InvariantCulture));

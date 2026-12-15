@@ -140,6 +140,10 @@ namespace Xamarin.Tests {
 				else
 					AssertTargetNotExecuted (targets, "_CreateInstaller", message);
 				Assert.That (packagePath, Does.Exist, message);
+				if (!expectedExecution) {
+					var packages = GetItems (result.BinLogPath, "ApplicationArtifact").Where (v => v.GetMetadata ("PackageFormat") == "pkg").ToArray ();
+					Assert.That (packages.Select (v => Path.GetFullPath (v.ItemSpec)), Is.EqualTo (new [] { Path.GetFullPath (packagePath) }), $"{message}: pkg artifact");
+				}
 			}
 
 			BuildAndAssertPackage (true, "Initial build");
@@ -178,6 +182,13 @@ namespace Xamarin.Tests {
 			File.WriteAllText (resourcePath, "Updated");
 			BuildAndAssertPackage (true, "Changed bundle resource");
 			var resourceTimestamp = File.GetLastWriteTimeUtc (resourcePath);
+			var olderTimestamp = resourceTimestamp.AddDays (-1);
+			File.WriteAllText (resourcePath, "Older replacement");
+			File.SetLastWriteTimeUtc (resourcePath, olderTimestamp);
+			Assert.That (File.GetLastWriteTimeUtc (resourcePath), Is.LessThan (File.GetLastWriteTimeUtc (packagePath)), "Replacement predates package");
+			BuildAndAssertPackage (true, "Replaced resource with older timestamp");
+			BuildAndAssertPackage (false, "Unchanged resource with older timestamp");
+			resourceTimestamp = File.GetLastWriteTimeUtc (resourcePath);
 			if (!OperatingSystem.IsWindows ()) {
 				var resourceMode = File.GetUnixFileMode (resourcePath);
 				File.SetUnixFileMode (resourcePath, resourceMode ^ UnixFileMode.UserExecute);

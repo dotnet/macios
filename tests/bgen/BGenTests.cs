@@ -2128,6 +2128,16 @@ namespace Test {
 				.Select (v => ((MethodReference) v.Operand).Name),
 				Does.Contain ("ThrowArgumentNullException"), "Required nested callbacks must still reject null");
 
+			var namedStringInvoker = bgen.ApiAssembly.MainModule.GetType ("ObjCRuntime", "Trampolines").NestedTypes
+				.Single (v => v.Name == "NIDStringCompletionCallback").Methods.Single (v => v.Name == "Invoke");
+			Assert.That (namedStringInvoker.Body.Instructions
+				.Where (v => v.OpCode == OpCodes.Ldstr)
+				.Select (v => (string) v.Operand),
+				Is.EqualTo (new [] { "requiredText" }), "Named callbacks must reject null only for required string parameters");
+			Assert.That (namedStringInvoker.Body.Instructions
+				.Count (v => v.Operand is MethodReference method && method.Name == "ThrowArgumentNullException"),
+				Is.EqualTo (1), "Named callbacks must retain their required string null check");
+
 			// Async method: completion handler with nullable NSError should generate Tuple<bool,NSError?>
 			Assert.That (contents, Does.Contain ("Action<bool, NSError?>"), "ConfirmAcquired should have nullable NSError in method parameter");
 			Assert.That (contents, Does.Contain ("Tuple<bool,NSError?>"), "ConfirmAcquired async should generate Tuple with nullable NSError");

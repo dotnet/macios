@@ -10,6 +10,7 @@ using UIKit;
 
 namespace NS {
 	delegate void RequiredCompletionCallback ([BlockCallback] Action completionHandler);
+	delegate void StringCompletionCallback (string requiredText, [NullAllowed] string optionalText);
 
 	[BaseType (typeof (NSObject))]
 	interface Widget {
@@ -80,6 +81,9 @@ namespace NS {
 
 		[Export ("withRequiredCompletion:")]
 		void WithRequiredCompletion (RequiredCompletionCallback callback);
+
+		[Export ("withStringCompletion:")]
+		void WithStringCompletion (StringCompletionCallback callback);
 
 		// Async method with nullable NSError in completion handler
 		[Async]

@@ -32,16 +32,17 @@ namespace WebKit {
 		NamespaceRule = 10,
 	}
 
+	/// <summary>Enumerates the kinds of CSS values in the legacy WebKit DOM API.</summary>
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Deprecated (PlatformName.MacOSX, 10, 14, message: "No longer supported.")]
 	public enum DomCssValueType : ushort {
-		/// <summary>To be added.</summary>
+		/// <summary>The value is the <c>inherit</c> keyword.</summary>
 		Inherit = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The value is a primitive value, such as a length, a color or a string.</summary>
 		PrimitiveValue = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The value is a list of CSS values.</summary>
 		ValueList = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The value is a custom value.</summary>
 		Custom = 3,
 	}
 

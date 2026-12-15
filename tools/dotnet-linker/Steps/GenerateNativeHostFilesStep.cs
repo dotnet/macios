@@ -240,7 +240,7 @@ namespace Xamarin.Linker {
 				// Pointers can always be null.
 				mapped = elementType + " * _Nullable";
 				// Like function pointer types, pointers to them (and pointers to such pointers) aren't cached, because their name doesn't identify the types in the signature.
-				if (StripModifiers (pointerType.ElementType) is FunctionPointerType || pointerType.ElementType is PointerType && !mappedTypes.ContainsKey (pointerType.ElementType))
+				if (GetInnermostElementType (pointerType) is FunctionPointerType)
 					return true;
 			} else if (type is FunctionPointerType functionPointer) {
 				if (!TryMapType (functionPointer.ReturnType, nameHint + "_Return", out var returnType, out failure))
@@ -475,6 +475,15 @@ namespace Xamarin.Linker {
 				}
 			}
 			return false;
+		}
+
+		// Returns the type a pointer (or a pointer to a pointer, etc.) points to, without any modifiers.
+		static TypeReference GetInnermostElementType (TypeReference type)
+		{
+			type = StripModifiers (type);
+			while (type is PointerType pointer)
+				type = StripModifiers (pointer.ElementType);
+			return type;
 		}
 
 		// Removes modifiers such as 'modreq (InAttribute)' (used for 'in' parameters in function pointer signatures).

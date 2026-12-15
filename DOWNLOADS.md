@@ -263,4 +263,3 @@
 |2016/07/29|2.8.2.22|[xamarin.mac-2.8.2.22.pkg](https://dl.xamarin.com/XamarinforMac/Mac/xamarin.mac-2.8.2.22.pkg)|https://developer.xamarin.com/releases/current/.|
 |2016/06/21|2.8.1.4|[xamarin.mac-2.8.1.4.pkg](https://dl.xamarin.com/XamarinforMac/Mac/xamarin.mac-2.8.1.4.pkg)|https://developer.xamarin.com/releases/current/.|
 |2016/06/06|2.8.0.323|[xamarin.mac-2.8.0.323.pkg](https://dl.xamarin.com/XamarinforMac/Mac/xamarin.mac-2.8.0.323.pkg)|https://developer.xamarin.com/releases/current/.|
-

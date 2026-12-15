@@ -43,10 +43,10 @@ This prevents an earlier, unrelated crash from ending the wait too soon.
 Native samples do not guarantee managed method names. On physical devices,
 xharness collects crash reports, but these tools cannot inspect the app process.
 
-# Recovering from a tvOS simulator hang
+# Recovering from a simulator hang
 
 After enabling verbose logging, xharness waits for `simctl` to report the
-selected tvOS simulator as `Shutdown` before starting the test. If a setup
+selected simulator as `Shutdown` before starting the test. If a setup
 command times out or the simulator doesn't finish shutting down, xharness
 collects three-second `sample` call graphs in `simulator-stacks-*.txt`.
 These include CoreSimulatorService and any hung `simctl` or `mlaunch` process

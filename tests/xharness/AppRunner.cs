@@ -265,9 +265,7 @@ namespace Xharness {
 
 			if (isSimulator) {
 				var simulators = new [] { simulator! };
-				var recovery = target == TestTarget.Simulator_tvOS
-					? new SimulatorServiceRecovery (processManager, Logs, MainLog, simulator!.UDID, harness.InCI)
-					: null;
+				var recovery = new SimulatorServiceRecovery (processManager, Logs, MainLog, simulator!.UDID, harness.InCI);
 				var systemLogs = new List<ICaptureLog> ();
 				foreach (var sim in simulators) {
 					// Upload the system log
@@ -297,16 +295,7 @@ namespace Xharness {
 
 				try {
 					MainLog.WriteLine ("Enabling verbose logging");
-					foreach (var sim in simulators) {
-						if (recovery is not null) {
-							await recovery.EnableVerboseLoggingAsync ();
-							continue;
-						}
-						var udid = sim.UDID;
-						await sim.Boot (MainLog, new CancellationToken ());
-						await processManager.ExecuteXcodeCommandAsync ("simctl", new string [] { "logverbose", udid, "enable" }, MainLog, TimeSpan.FromMinutes (5));
-						await sim.Shutdown (MainLog);
-					}
+					await recovery.EnableVerboseLoggingAsync ();
 					MainLog.WriteLine ("Enabled verbose logging");
 					MainLog.WriteLine ("Starting test run");
 
@@ -328,14 +317,7 @@ namespace Xharness {
 						log.StopCapture ();
 
 					MainLog.WriteLine ("Disabling verbose logging");
-					foreach (var sim in simulators) {
-						if (recovery is not null) {
-							await recovery.DisableVerboseLoggingAsync ();
-							continue;
-						}
-						var udid = sim.UDID;
-						await processManager.ExecuteXcodeCommandAsync ("simctl", new string [] { "logverbose", udid, "disable" }, MainLog, TimeSpan.FromMinutes (5));
-					}
+					await recovery.DisableVerboseLoggingAsync ();
 				}
 			} else {
 				attempt = CreateLaunchAttempt (args, 1, useXmlOutput, testReporterTimeout);
@@ -575,7 +557,7 @@ namespace Xharness {
 			};
 		}
 
-		async Task<SimulatorRetryReason> RunSimulatorAttemptAsync (LaunchAttempt attempt, TimeSpan testReporterTimeout, SimulatorServiceRecovery? recovery)
+		async Task<SimulatorRetryReason> RunSimulatorAttemptAsync (LaunchAttempt attempt, TimeSpan testReporterTimeout, SimulatorServiceRecovery recovery)
 		{
 			var testReporter = attempt.TestReporter;
 			var udid = simulator!.UDID;
@@ -675,7 +657,7 @@ namespace Xharness {
 						SimulatorAttemptController.HasTestResults (MainLog, out _, attempt.ProgressLogs);
 
 				if (outcome.Kind is SimulatorAttemptOutcomeKind.TimedOut or SimulatorAttemptOutcomeKind.LaunchTimedOut) {
-					var serviceHung = recovery is not null && !execution.IsCompleted && !HasLaunchProgress () &&
+					var serviceHung = !execution.IsCompleted && !HasLaunchProgress () &&
 						await recovery.IsServiceUnresponsiveAsync (launchProcess);
 					attempt.FailureWhileStopping = outcome.TestFailure;
 					if (outcome.TestFailure is not null)
@@ -689,7 +671,7 @@ namespace Xharness {
 						runCancellation.Cancel ();
 					}
 					await execution;
-					if (serviceHung && recovery is not null && attempt.Number < SimulatorAttemptController.MaxAttempts) {
+					if (serviceHung && attempt.Number < SimulatorAttemptController.MaxAttempts) {
 						// Stop the listener so the app can't connect or report results while the simulator is being reset.
 						if (!attempt.ListenerStopped) {
 							StopListener (attempt.Listener);

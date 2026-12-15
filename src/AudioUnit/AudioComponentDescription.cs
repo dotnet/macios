@@ -270,17 +270,16 @@ namespace AudioUnit {
 #endif
 	}
 
-	/// <summary>An unimplemented enumeration.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the subtypes of panner audio units. These audio units are only available on macOS.</summary>
 	public enum AudioTypePanner { // OSType in AudioComponentDescription
 #if MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>A panner that uses a spherical head model to pan to a stereo output.</summary>
 		SphericalHead = 0x73706872, // 'sphr'
-		/// <summary>To be added.</summary>
+		/// <summary>A panner that pans between the two closest adjacent channels in 3D space to a surround output.</summary>
 		Vector = 0x76626173, // 'vbas'
-		/// <summary>To be added.</summary>
+		/// <summary>A panner that uses a sound field to pan to a surround output.</summary>
 		SoundField = 0x616d6269, // 'ambi'
-		/// <summary>To be added.</summary>
+		/// <summary>A panner that uses a generic head-related transfer function (HRTF) model to pan to a stereo output.</summary>
 		rHRTF = 0x68727466, // 'hrtf'
 #endif
 	}

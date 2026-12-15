@@ -551,7 +551,10 @@ namespace Xamarin.Tests {
 
 		[Test]
 		[Category ("Multiplatform")]
-		public void MultiTargetAppProject ()
+		[TestCase (false, true)]
+		[TestCase (true, true)]
+		[TestCase (false, false)]
+		public void MultiTargetAppProject (bool noBuild, bool isPackable)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (ApplePlatform.iOS);
 			Configuration.IgnoreIfIgnoredPlatform (ApplePlatform.MacCatalyst);
@@ -563,12 +566,21 @@ namespace Xamarin.Tests {
 					<PropertyGroup>
 						<TargetFrameworks>{ApplePlatform.iOS.ToFramework ()};{ApplePlatform.MacCatalyst.ToFramework ()}</TargetFrameworks>
 						<OutputType>Exe</OutputType>
+						<IsPackable>{isPackable.ToString ().ToLowerInvariant ()}</IsPackable>
 					</PropertyGroup>
+					<Target Name="_FailIfBuildRuns" BeforeTargets="Build">
+						<Error Text="Build must not run when packing this project." />
+					</Target>
 				</Project>
 				""");
 
 			var properties = GetDefaultProperties ();
-			properties ["NoBuild"] = "true";
+			if (noBuild)
+				properties ["NoBuild"] = "true";
+			if (!isPackable) {
+				DotNet.AssertPack (project_path, properties, msbuildParallelism: false);
+				return;
+			}
 			var rv = DotNet.AssertPackFailure (project_path, properties, msbuildParallelism: false);
 			var errors = BinLog.GetBuildLogErrors (rv.BinLogPath).ToArray ();
 			Assert.That (errors.Select (v => v.Code).Distinct (), Is.EquivalentTo (new [] { "MT7207" }), "Error codes");

@@ -242,18 +242,19 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<!--
 		Creating a NuGet package from an app or app extension project isn't supported.
 
-		This target is added to TargetsForTfmSpecificContentInPackage so that it runs for every target framework,
-		both when the project has a single target framework and when it has multiple target frameworks.
+		Run before NuGet's Build prerequisite, including inner builds when multi-targeting,
+		and in each target framework when packing without a build.
 
 		Ref: https://github.com/dotnet/macios/issues/27625
 	-->
 	<PropertyGroup>
+		<BuildDependsOn Condition="'$(_IsPacking)' == 'true'">_ValidateNotPackingApp;$(BuildDependsOn)</BuildDependsOn>
 		<TargetsForTfmSpecificContentInPackage>_ValidateNotPackingApp;$(TargetsForTfmSpecificContentInPackage)</TargetsForTfmSpecificContentInPackage>
 	</PropertyGroup>
-	<Target Name="_ValidateNotPackingApp">
+	<Target Name="_ValidateNotPackingApp" BeforeTargets="_IntermediatePack">
 		<!-- MT7207: Creating a NuGet package (for instance with 'dotnet pack') is not supported for app or app extension projects. -->
 		<MacDevMessage
-			Condition="'$(_CanOutputAppBundle)' == 'true'"
+			Condition="'$(IsPackable)' == 'true' And '$(_CanOutputAppBundle)' == 'true'"
 			Code="MT7207"
 			Error="true"
 			ResourceName="E7207"

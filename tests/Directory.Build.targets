@@ -18,8 +18,9 @@
 		<_PlatformName Condition="'$(TargetPlatformIdentifier)' == 'macos'">macOS</_PlatformName>
 		<_PlatformName Condition="'$(TargetPlatformIdentifier)' == 'maccatalyst'">MacCatalyst</_PlatformName>
 	</PropertyGroup>
-	<!-- The platform packages we test with are usually prerelease versions, which makes packing stable test libraries fail with NU5104 -->
-	<PropertyGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' And '$(TargetFrameworkVersion)' != '' And $([MSBuild]::VersionEquals('$(TargetFrameworkVersion)', '12.0')) And '$(TargetPlatformIdentifier)' != ''">
+	<!-- The platform packages we test with are usually prerelease versions, which makes packing stable test libraries fail with NU5104.
+	     Packing multi-targeted projects happens in the outer build, where there's no target framework, so don't check it. -->
+	<PropertyGroup>
 		<NoWarn>$(NoWarn);NU5104</NoWarn>
 	</PropertyGroup>
 

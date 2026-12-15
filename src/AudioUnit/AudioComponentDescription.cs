@@ -37,23 +37,23 @@ using AudioToolbox;
 namespace AudioUnit {
 	/// <summary>An enumeration whose values represent different types of audio components.</summary>
 	public enum AudioComponentType : uint { // OSType in AudioComponentDescription
-		/// <summary>An output audio unit. Apple's subtypes for this type are listed in <see cref="AudioTypeOutput" />.</summary>
+		/// <summary>An output audio unit. Some of Apple's subtypes for this type are listed in <see cref="AudioTypeOutput" />.</summary>
 		Output = 0x61756f75, //'auou',
-		/// <summary>A music device (instrument) audio unit, which turns MIDI input into audio output. Apple's subtypes for this type are listed in <see cref="AudioTypeMusicDevice" />.</summary>
+		/// <summary>A music device (instrument) audio unit, which turns MIDI input into audio output. Some of Apple's subtypes for this type are listed in <see cref="AudioTypeMusicDevice" />.</summary>
 		MusicDevice = 0x61756d75, // 'aumu'
 		/// <summary>An effect audio unit that also processes MIDI control messages.</summary>
 		MusicEffect = 0x61756d66, // 'aumf'
-		/// <summary>A format converter audio unit. Apple's subtypes for this type are listed in <see cref="AudioTypeConverter" />.</summary>
+		/// <summary>A format converter audio unit. Some of Apple's subtypes for this type are listed in <see cref="AudioTypeConverter" />, except <see cref="AudioTypeConverter.MultiSplitter" />, which is a mixer.</summary>
 		FormatConverter = 0x61756663, // 'aufc'
-		/// <summary>An effect audio unit, such as a delay or a reverb. Apple's subtypes for this type are listed in <see cref="AudioTypeEffect" />.</summary>
+		/// <summary>An effect audio unit, such as a delay or a reverb. Some of Apple's subtypes for this type are listed in <see cref="AudioTypeEffect" />.</summary>
 		Effect = 0x61756678, // 'aufx'
-		/// <summary>A mixer audio unit, which mixes multiple inputs into one or more outputs. Apple's subtypes for this type are listed in <see cref="AudioTypeMixer" />.</summary>
+		/// <summary>A mixer audio unit, which mixes multiple inputs into one or more outputs. Some of Apple's subtypes for this type are listed in <see cref="AudioTypeMixer" />.</summary>
 		Mixer = 0x61756d78, // 'aumx'
-		/// <summary>A panner audio unit, which pans a single input to a single output. Apple's subtypes for this type are listed in <see cref="AudioTypePanner" />.</summary>
+		/// <summary>A panner audio unit, which pans a single input to a single output. Some of Apple's subtypes for this type are listed in <see cref="AudioTypePanner" />.</summary>
 		Panner = 0x6175706e, // 'aupn'
 		/// <summary>An offline effect audio unit, which processes data from a file, or provides processing that can't run in real time, such as normalization.</summary>
 		OfflineEffect = 0x61756f6c, // 'auol'
-		/// <summary>A generator audio unit, which produces audio output without audio input. Apple's subtypes for this type are listed in <see cref="AudioTypeGenerator" />.</summary>
+		/// <summary>A generator audio unit, which produces audio output without audio input. Some of Apple's subtypes for this type are listed in <see cref="AudioTypeGenerator" />.</summary>
 		Generator = 0x6175676e, // 'augn'
 		/// <summary>A MIDI processor audio unit, which processes MIDI input and produces MIDI output, but doesn't produce audio.</summary>
 		[SupportedOSPlatform ("ios")]

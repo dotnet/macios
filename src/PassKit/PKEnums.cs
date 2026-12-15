@@ -40,7 +40,7 @@ namespace PassKit {
 	public enum PKPassType : ulong {
 		/// <summary>The pass is a barcode.</summary>
 		Barcode,
-		/// <summary>The pass is stored in the device's secure element, such as a payment card or a transit card.</summary>
+		/// <summary>A pass that's stored in the device's secure element, such as a payment or transit card.</summary>
 		SecureElement,
 		/// <summary>A payment card. This value is an alias for <see cref="F:PassKit.PKPassType.SecureElement" />.</summary>
 		[NoMac]

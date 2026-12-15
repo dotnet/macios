@@ -618,9 +618,9 @@ namespace MetalPerformanceShaders {
 	public enum MPSNNRegularizationType : ulong {
 		/// <summary>No regularization.</summary>
 		None = 0,
-		/// <summary>L1 regularization: the L1 norm of the weights is added to the loss.</summary>
+		/// <summary>L1 regularization, which penalizes the absolute values of the weights.</summary>
 		L1 = 1,
-		/// <summary>L2 regularization: the L2 norm of the weights is added to the loss.</summary>
+		/// <summary>L2 regularization, which penalizes the squared values of the weights.</summary>
 		L2 = 2,
 	}
 

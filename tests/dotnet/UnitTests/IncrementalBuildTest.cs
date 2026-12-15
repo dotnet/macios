@@ -140,10 +140,8 @@ namespace Xamarin.Tests {
 				else
 					AssertTargetNotExecuted (targets, "_CreateInstaller", message);
 				Assert.That (packagePath, Does.Exist, message);
-				if (!expectedExecution) {
-					var packages = GetItems (result.BinLogPath, "ApplicationArtifact").Where (v => v.GetMetadata ("PackageFormat") == "pkg").ToArray ();
-					Assert.That (packages.Select (v => Path.GetFullPath (v.ItemSpec)), Is.EqualTo (new [] { Path.GetFullPath (packagePath) }), $"{message}: pkg artifact");
-				}
+				if (!expectedExecution)
+					PostBuildTest.AssertApplicationArtifact (result.BinLogPath, packagePath, platform, "pkg", isDirectory: false);
 			}
 
 			BuildAndAssertPackage (true, "Initial build");

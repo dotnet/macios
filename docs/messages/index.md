@@ -413,7 +413,7 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MM2017](mm2017.md): Could not process XML description: {0} (historical)
 - [MM2100](mm2100.md): Xamarin.Mac Classic API does not support Platform Linking. (historical)
 - [MM2103](mm2103.md): Error processing assembly '\*': * (historical)
-- [MM2106](mm2106.md): Could not optimize the call to BlockLiteral.SetupBlock[Unsafe] in \* at offset \* because \*. (historical)
+- [MM2106](mm2106.md): Could not optimize the call to BlockLiteral.SetupBlock[Unsafe] in \* at offset \* because \*.
 - [MM2107](mm2107.md): It's not safe to remove the dynamic registrar because {reasons} (historical)
 - [MM2108](mm2108.md): '{0}' was stripped of architectures except '{1}' to comply with App Store restrictions. This could break existing codesigning signatures. Consider stripping the library with lipo or disabling with --optimize=-trim-architectures"); (historical)
 - [MM2109](mm2109.md): Xamarin.Mac Classic API does not support Platform Linking. (historical)
@@ -451,6 +451,11 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT2101](mt2101.md): Can't resolve the reference '\*', referenced from the method '\*' in '*'. (historical)
 - [MT2102](mt2102.md): Error processing the method '\*' in the assembly '\*': * (historical)
 - [MT2103](mt2103.md): Error processing assembly '\*': * (historical)
+
+## MM2xxx: linker
+
+- [MM2105](mm2105.md): The [BindingImpl] attribute on the member '{0}' is invalid: {1}.
+- [MM2112](mm2112.md): Could not optimize the static constructor in the interface {0} because {1}.
 
 ## MM30xx: AOT (general) errors
 
@@ -554,7 +559,7 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MM8038](mm8038.md): Don't know how to marshal back the parameter of type {0} for parameter {1} in call to {2}
 - [MM8039](mm8039.md): Unable to marshal from {0} to an Objective-C object. The managed class must either inherit from NSObject or implement INativeObject. (historical)
 - [MM8040](mm8040.md): Invalid type encoding for parameter. (historical)
-- [MM8041](mm8041.md): Unable to create an instance of the type {0}. (historical)
+- [MM8041](mm8041.md): Unable to create an instance of the type {0}.
 - [MM8042](mm8042.md): An exception occurred while trying to invoke the function {0}: {1}
 - [MM8043](mm8043.md): An exception occurred while validating the static registrar code for {0}: {1}
 - [MM8044](mm8044.md): The assembly {0} has been modified since the app was built, invalidating the generated static registrar code. The MVID for the loaded assembly is {1}, while the MVID for the assembly the generated static registrar code corresponds to is {2}.
@@ -855,7 +860,12 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 ## MT2xxx: historical diagnostics
 
 - [MT2104](mt2104.md): Reserved historical diagnostic. (historical)
-- [MT2105](mt2105.md): Reserved historical diagnostic. (historical)
+
+## MT2xxx: linker
+
+- [MT2105](mt2105.md): The [BindingImpl] attribute on the member '{0}' is invalid: {1}.
+- [MT2106](mt2106.md): Could not optimize the call to BlockLiteral.SetupBlock[Unsafe] in \* at offset \* because \*.
+- [MT2112](mt2112.md): Could not optimize the static constructor in the interface {0} because {1}.
 
 ## MT3xxx: AOT error messages
 
@@ -1164,7 +1174,7 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT8038](mt8038.md): Don't know how to marshal back the parameter of type {0} for parameter {1} in call to {2}
 - [MT8039](mt8039.md): Unable to marshal from {0} to an Objective-C object. The managed class must either inherit from NSObject or implement INativeObject. (historical)
 - [MT8040](mt8040.md): Invalid type encoding for parameter. (historical)
-- [MT8041](mt8041.md): Unable to create an instance of the type {0}. (historical)
+- [MT8041](mt8041.md): Unable to create an instance of the type {0}.
 - [MT8042](mt8042.md): An exception occurred while trying to invoke the function {0}: {1}
 - [MT8043](mt8043.md): An exception occurred while validating the static registrar code for {0}: {1}
 - [MT8044](mt8044.md): The assembly {0} has been modified since the app was built, invalidating the generated static registrar code. The MVID for the loaded assembly is {1}, while the MVID for the assembly the generated static registrar code corresponds to is {2}.

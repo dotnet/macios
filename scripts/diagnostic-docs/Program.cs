@@ -181,7 +181,7 @@ public sealed class Documentation {
 			sources.AddRange (XDocument.Load (project).Descendants ("Compile")
 				.Select (v => (string?) v.Attribute ("Include")).OfType<string> ()
 				.Where (v => v.StartsWith ("../linker/", StringComparison.Ordinal))
-				.Select (v => Path.GetRelativePath (root, Path.GetFullPath (Path.Combine (Path.GetDirectoryName (project) ?? root, v)))));
+				.Select (v => Path.GetRelativePath (root, Path.GetFullPath (Path.Combine (Path.GetDirectoryName (project) ?? root, v))).Replace (Path.DirectorySeparatorChar, '/')));
 		}
 		foreach (var directory in sources) {
 			var source = Path.Combine (root, directory);

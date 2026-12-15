@@ -167,22 +167,21 @@ namespace AudioUnit {
 #endif
 	}
 
-	/// <summary>An enumeration whose values specify different types of audio effects.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the subtypes of effect audio units.</summary>
 	public enum AudioTypeEffect { // OSType in AudioComponentDescription
-		/// <summary>To be added.</summary>
+		/// <summary>A peak limiter.</summary>
 		PeakLimiter = 0x6c6d7472, // 'lmtr'
-		/// <summary>To be added.</summary>
+		/// <summary>A dynamics compressor and expander.</summary>
 		DynamicsProcessor = 0x64636d70, // 'dcmp'
-		/// <summary>To be added.</summary>
+		/// <summary>A filter that passes frequencies below a cutoff frequency.</summary>
 		LowPassFilter = 0x6c706173, // 'lpas'
-		/// <summary>To be added.</summary>
+		/// <summary>A filter that passes frequencies above a cutoff frequency.</summary>
 		HighPassFilter = 0x68706173, // 'hpas'
-		/// <summary>To be added.</summary>
+		/// <summary>A filter that can be used to implement a treble control.</summary>
 		HighShelfFilter = 0x68736866, // 'hshf'
-		/// <summary>To be added.</summary>
+		/// <summary>A filter that can be used to implement a bass control.</summary>
 		LowShelfFilter = 0x6c736866, // 'lshf'
-		/// <summary>To be added.</summary>
+		/// <summary>A filter that removes the DC offset from the audio. This audio unit isn't available anymore.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]
@@ -192,38 +191,38 @@ namespace AudioUnit {
 		[ObsoletedOSPlatform ("tvos9.0")]
 		[ObsoletedOSPlatform ("macos10.9")]
 		DCFilter = 0x6463666c, // 'dcfl'
-		/// <summary>To be added.</summary>
+		/// <summary>A parametric equalizer.</summary>
 		ParametricEQ = 0x706d6571, // 'pmeq'
-		/// <summary>To be added.</summary>
+		/// <summary>A delay effect.</summary>
 		Delay = 0x64656c79, // 'dely'
 
-		/// <summary>To be added.</summary>
+		/// <summary>An audio unit that delays its input by a specified number of samples.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("tvos")]
 		SampleDelay = 0x73646c79, // 'sdly'
-		/// <summary>To be added.</summary>
+		/// <summary>A distortion effect.</summary>
 		Distortion = 0x64697374, // 'dist'
-		/// <summary>To be added.</summary>
+		/// <summary>A filter that passes frequencies between a low and a high cutoff frequency.</summary>
 		BandPassFilter = 0x62706173, // 'bpas'
 #if MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>A graphic equalizer with 10 or 31 bands.</summary>
 		GraphicEQ = 0x67726571, // 'greq'
-		/// <summary>To be added.</summary>
+		/// <summary>A compressor and expander with 4 bands.</summary>
 		MultiBandCompressor = 0x6d636d70, // 'mcmp'
-		/// <summary>To be added.</summary>
+		/// <summary>A reverb that can simulate different spaces.</summary>
 		MatrixReverb = 0x6d726576, // 'mrev'
-		/// <summary>To be added.</summary>
+		/// <summary>An audio unit that changes the pitch.</summary>
 		Pitch = 0x70697463, // 'pitc'
-		/// <summary>To be added.</summary>
+		/// <summary>A filter that combines five filters (low, three mids and high).</summary>
 		AUFilter = 0x66696c74, // 'filt'
-		/// <summary>To be added.</summary>
+		/// <summary>An audio unit that sends audio over the network, or to another app, to a <see cref="AudioTypeGenerator.NetReceive" /> audio unit.</summary>
 		NetSend = 0x6e736e64, // 'nsnd'
-		/// <summary>To be added.</summary>
+		/// <summary>An audio unit that plays a short tone in gaps between speech, like the tones a walkie-talkie makes.</summary>
 		RogerBeep = 0x726f6772, // 'rogr'
 #else
-		/// <summary>To be added.</summary>
+		/// <summary>A simple graphic equalizer with common presets.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("tvos")]
 		[UnsupportedOSPlatform ("macos")]
@@ -232,13 +231,13 @@ namespace AudioUnit {
 		[UnsupportedOSPlatform ("maccatalyst")]
 		AUiPodEQ = 0x69706571, // 'ipeq'
 #endif
-		/// <summary>To be added.</summary>
+		/// <summary>A lightweight reverb that can simulate different spaces.</summary>
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("tvos")]
 		[UnsupportedOSPlatform ("maccatalyst")]
 		Reverb2 = 0x72766232, // 'rvb2'
-		/// <summary>To be added.</summary>
+		/// <summary>A graphic equalizer with a configurable number of bands, and a configurable filter type per band.</summary>
 		NBandEq = 0x6e626571, // 'nbeq'
 	}
 

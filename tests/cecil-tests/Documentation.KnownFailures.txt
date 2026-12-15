@@ -50534,7 +50534,6 @@ T:Photos.PHChangeRequest
 T:Photos.PHCloudIdentifier
 T:Photos.PHCloudIdentifierMapping
 T:Photos.PHImageManagerRequestImageDataHandler
-T:Photos.PHLivePhotoEditingError
 T:Photos.PHLocalIdentifierMapping
 T:Photos.PHPersistentChange
 T:Photos.PHPersistentChangeFetchResult

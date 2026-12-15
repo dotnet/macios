@@ -547,16 +547,17 @@ namespace Photos {
 		Auxiliary = 3,
 	}
 
+	/// <summary>Enumerates the errors that can occur when editing a Live Photo.</summary>
 	[NoMacCatalyst]
 	[NoiOS]
 	[NoTV]
 	[Native ("PHLivePhotoEditingErrorCode")]
 	[ErrorDomain ("PHLivePhotoEditingErrorDomain")]
 	public enum PHLivePhotoEditingError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error occurred.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 15, message: "Use 'PHPhotosError.InternalError' instead.")]
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The editing operation was canceled.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 15, message: "Use 'PHPhotosError.UserCancelled' instead.")]
 		Aborted,
 	}

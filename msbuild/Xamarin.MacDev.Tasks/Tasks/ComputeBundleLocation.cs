@@ -215,12 +215,12 @@ namespace Xamarin.MacDev.Tasks {
 		void ApplyNativeLibraryManifest (ITaskItem item)
 		{
 			var manifest = GetNativeLibraryManifestPath (item.ItemSpec);
-			if (!File.Exists (manifest))
+			if (!File.Exists (GetFullPath (manifest)))
 				return;
 
 			try {
 				var document = new XmlDocument ();
-				document.LoadXmlWithoutNetworkAccess (File.ReadAllText (manifest));
+				document.LoadXmlWithoutNetworkAccess (File.ReadAllText (GetFullPath (manifest)));
 				var name = Path.GetFileName (item.ItemSpec);
 				var references = document.DocumentElement?.SelectNodes ("NativeReference");
 				var matches = references?.Cast<XmlNode> ().Where (v => v.Attributes? ["Name"]?.Value == name).ToArray ();

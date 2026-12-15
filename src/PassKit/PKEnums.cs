@@ -141,7 +141,7 @@ namespace PassKit {
 		Credit = 1 << 2,
 		/// <summary>Supports debit cards.</summary>
 		Debit = 1 << 3,
-		/// <summary>Supports Instant Funds Out, which transfers funds instantly to the user's card.</summary>
+		/// <summary>Supports Instant Funds Out, which lets recipients receive funds in minutes rather than days.</summary>
 		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
 		InstantFundsOut = 1 << 7,
 	}

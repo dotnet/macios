@@ -31,117 +31,109 @@
 
 namespace ImageKit {
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the ways an <see cref="ImageKit.IKCameraDeviceView" /> can display the camera contents.</summary>
 	[Native]
 	public enum IKCameraDeviceViewDisplayMode : long {
+		/// <summary>No display mode.</summary>
 		None = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>The contents are shown in a table.</summary>
 		Table = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The contents are shown as icons.</summary>
 		Icon = 1,
 	};
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the ways an <see cref="ImageKit.IKCameraDeviceView" /> can transfer images from the camera.</summary>
 	[Native]
 	public enum IKCameraDeviceViewTransferMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Images are downloaded to files.</summary>
 		File = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Images are downloaded into memory.</summary>
 		Memory = 1,
 	};
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the ways an <see cref="ImageKit.IKDeviceBrowserView" /> can display devices.</summary>
 	[Native]
 	public enum IKDeviceBrowserViewDisplayMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Devices are shown in a table.</summary>
 		Table = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Devices are shown in an outline.</summary>
 		Outline = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Devices are shown as icons.</summary>
 		Icon = 2,
 	};
 
 	// Untyped enum in ObjC
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the states of the image in an <see cref="ImageKit.IKImageBrowserCell" />.</summary>
 	public enum IKImageBrowserCellState : int {
-		/// <summary>To be added.</summary>
+		/// <summary>The cell doesn't have a thumbnail yet.</summary>
 		NoImage = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The cell's thumbnail is invalid.</summary>
 		Invalid = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The cell's thumbnail is ready to be displayed.</summary>
 		Ready = 2,
 	};
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the appearance styles of the cells in an <see cref="ImageKit.IKImageBrowserView" />.</summary>
 	[Flags]
 	[Native]
 	public enum IKCellsStyle : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The cells have no special style.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The cells have a shadow.</summary>
 		Shadowed = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The cells have an outline.</summary>
 		Outlined = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The cells show a title.</summary>
 		Titled = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The cells show a subtitle.</summary>
 		Subtitled = 1 << 3,
 	};
 
 	//used as a value for the IKImageBrowserGroupStyleKey in the NSDictionary that defines a group in IKImageBrowserView
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the styles of a group in an <see cref="ImageKit.IKImageBrowserView" />.</summary>
 	[Native]
 	public enum IKGroupStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The group is shown with a bezel.</summary>
 		Bezel = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The group is shown with a disclosure triangle, so it can be collapsed and expanded.</summary>
 		Disclosure = 1,
 	};
 
 	// Untyped enum in ObjC
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates where a drop happens in an <see cref="ImageKit.IKImageBrowserView" />.</summary>
 	public enum IKImageBrowserDropOperation : int {
-		/// <summary>To be added.</summary>
+		/// <summary>The drop is on the item at the drop index, or on the whole view if the drop index is -1.</summary>
 		On = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The drop is before the item at the drop index, or after the last item if the drop index is the number of items.</summary>
 		Before = 1,
 	};
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the ways an <see cref="ImageKit.IKScannerDeviceView" /> can transfer scanned images.</summary>
 	[Native]
 	public enum IKScannerDeviceViewTransferMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Scanned images are saved to files.</summary>
 		File = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Scanned images are kept in memory.</summary>
 		Memory = 1,
 	};
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the ways an <see cref="ImageKit.IKScannerDeviceView" /> can display the scanner controls.</summary>
 	[Native]
 	public enum IKScannerDeviceViewDisplayMode : long {
+		/// <summary>No display mode.</summary>
 		None = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>A simple set of scanner controls is shown.</summary>
 		Simple = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>An advanced set of scanner controls is shown.</summary>
 		Advanced = 1,
 	};
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the window styles of an <see cref="ImageKit.IKFilterBrowserPanel" />.</summary>
 	[Flags]
 	public enum IKFilterBrowserPanelStyleMask : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The panel uses the normal window style.</summary>
 		Normal = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The panel uses the textured window style.</summary>
 		Textured = 1 << 8,
 		// Other NSWindow Style Mask bit settings do not apply to this panel
 	}

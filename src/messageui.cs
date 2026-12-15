@@ -14,11 +14,15 @@ using UIKit;
 
 namespace MessageUI {
 
+	/// <summary>Enumerates the actions a mail compose controller can defer.</summary>
 	[iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	enum MFMailComposeControllerDeferredAction : long {
+		/// <summary>No action.</summary>
 		None,
+		/// <summary>Adjusts the insertion point.</summary>
 		AdjustInsertionPoint,
+		/// <summary>Adds missing recipients.</summary>
 		AddMissingRecipients,
 	}
 

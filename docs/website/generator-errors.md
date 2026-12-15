@@ -353,7 +353,17 @@ and rename the binding method if a different factory method name is desired.
 
 ### <a name='BI1129'/>BI1129: The selector '\*' on '\*' contains invalid characters.
 
-### <a name='BI1130'/>BI1130: Invalid pointer binding for parameter '\*' in '\*.\*': \*
+### <a name='BI1130'/>BI1130: The [NSFastEnumeration] attribute on '\*' specifies an invalid element type '\*'.
+
+Use a native object type, a bound protocol interface, or the name of a generic
+type parameter declared by the binding.
+
+### <a name='BI1131'/>BI1131: The [NSFastEnumeration] attribute on '\*' can't be used on a static binding or a category.
+
+Fast enumeration requires an instance of a native collection. Apply the
+attribute to the collection's class or protocol binding instead.
+
+### <a name='BI1132'/>BI1132: Invalid pointer binding for parameter '\*' in '\*.\*': \*
 
 The parameter's `[PointerAsStruct]` or `[PointerAsArray]` declaration is invalid.
 The message explains the unsupported type, length source, or marshalling context.

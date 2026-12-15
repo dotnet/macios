@@ -127,6 +127,11 @@
 		<DefineConstants Condition="'$(ExcludeTouchUnitReference)' == 'true'">$(DefineConstants);EXCLUDE_TOUCH_UNIT_REFERENCE</DefineConstants>
 	</PropertyGroup>
 
+	<!-- Set EnableAddressSanitizer=true when testing an SDK built with the configure option to enable Address Sanitizer: the native runtime is instrumented, so the app must link with the Address Sanitizer runtime too. -->
+	<ItemGroup Condition="'$(EnableAddressSanitizer)' == 'true'">
+		<LinkerArgument Include="-fsanitize=address" />
+	</ItemGroup>
+
 	<Import Project="$(MSBuildThisFileDirectory)/../ComputeRegistrarConstant.targets" />
 	<Import Project="$(MSBuildThisFileDirectory)/../nunit.framework.targets" Condition="'$(ExcludeNUnitLiteReference)' != 'true'" />
 

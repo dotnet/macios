@@ -105,7 +105,7 @@ namespace GeneratorTests {
 				}
 				""");
 			bgen.AssertExecuteError ("invalid pointer parameter");
-			bgen.AssertErrorPattern (1130, $".*{diagnostic}.*");
+			bgen.AssertErrorPattern (1132, $".*{diagnostic}.*");
 		}
 
 		[TestCase ("[Protocol]", "", "void Method ([PointerAsArray (Length = 1)] CGPoint [] value);", "protocols")]
@@ -139,7 +139,7 @@ namespace GeneratorTests {
 				}
 				""");
 			bgen.AssertExecuteError ("invalid array context");
-			bgen.AssertErrorPattern (1130, $".*{diagnostic}.*");
+			bgen.AssertErrorPattern (1132, $".*{diagnostic}.*");
 		}
 
 		[Test]
@@ -160,7 +160,7 @@ namespace GeneratorTests {
 				}
 				""");
 			bgen.AssertExecuteError ("invalid array callback");
-			bgen.AssertErrorPattern (1130, ".*callbacks.*");
+			bgen.AssertErrorPattern (1132, ".*callbacks.*");
 		}
 	}
 }

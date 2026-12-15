@@ -750,7 +750,7 @@ namespace HealthKit {
 	public enum HKVO2MaxTestType : long {
 		/// <summary>The user exercised to their physical limit, and their actual VO2 max was measured.</summary>
 		MaxExercise = 1,
-		/// <summary>The VO2 max value was estimated from low-intensity exercise.</summary>
+		/// <summary>The VO2 max value was estimated from a submaximal exercise test, done below the user's physical limit.</summary>
 		PredictionSubMaxExercise,
 		/// <summary>The VO2 max value was estimated without exercise, using an equation based on user metrics.</summary>
 		PredictionNonExercise,

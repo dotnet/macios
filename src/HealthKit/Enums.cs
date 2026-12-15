@@ -536,6 +536,7 @@ namespace HealthKit {
 		Medium,
 		/// <summary>Heavy flow.</summary>
 		Heavy,
+		/// <summary>No flow.</summary>
 		[MacCatalyst (13, 1)]
 		None,
 	}

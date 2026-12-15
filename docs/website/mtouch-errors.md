@@ -2042,6 +2042,22 @@ in the project's watchOS Build options.
 
 <!-- MT2210 - MT2219 used by the above error -->
 
+<a name="MT2581"></a>
+
+### MT2581: The method '*' is exported from the native host framework, but it's not declared in the framework's header, because the type '*' can't be used from C.
+
+A public `[UnmanagedCallersOnly]` method in a native host library uses a type that the generated C header can't express (for instance a struct with `LayoutKind.Explicit`). The function is still exported from the framework, so it can be called by declaring it manually.
+
+See the [BuildAppleNativeHost](https://learn.microsoft.com/dotnet/ios/building-apps/build-targets#buildapplenativehost) target for more information.
+
+<a name="MT2582"></a>
+
+### MT2582: The entry point '*' is used by both '*' and '*'. Only '*' is exported from the native host framework.
+
+Two `[UnmanagedCallersOnly]` methods in a native host library use the same `EntryPoint`. Give each method a unique entry point.
+
+See the [BuildAppleNativeHost](https://learn.microsoft.com/dotnet/ios/building-apps/build-targets#buildapplenativehost) target for more information.
+
 ## MT3xxx: AOT error messages
 
 <!--

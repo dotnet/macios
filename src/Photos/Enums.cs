@@ -537,13 +537,13 @@ namespace Photos {
 	[NoMacCatalyst]
 	[Native]
 	public enum PHProjectSectionType : long {
-		/// <summary>The type of the section is undefined.</summary>
+		/// <summary>The type of the section is undefined. Photos uses this value when the project has only one section, with no suggested pagination or structure.</summary>
 		Undefined = 0,
-		/// <summary>A cover section, such as the cover of a book.</summary>
+		/// <summary>The cover or title section of a project, such as the cover of a book.</summary>
 		Cover = 1,
 		/// <summary>A content section, such as a page of a book.</summary>
 		Content = 2,
-		/// <summary>An auxiliary section, which contains content that isn't part of the main content.</summary>
+		/// <summary>An auxiliary section, such as the cover flap of a book.</summary>
 		Auxiliary = 3,
 	}
 

@@ -957,7 +957,6 @@ GAMECONTROLLER_SOURCES = \
 	GameController/GCInput.cs \
 	GameController/GCMicroGamepadSnapshot.cs \
 	GameController/GCMouse.cs \
-	GameController/GCPhysicalInputElementCollection.cs \
 
 # GameKit
 
@@ -1887,6 +1886,7 @@ WEBKIT_SOURCES = \
 	WebKit/WKNavigationResponse.cs \
 	WebKit/WKPreferences.cs \
 	WebKit/WKWebView.cs \
+	WebKit/WKMediaPlaybackStateExtensions.cs \
 	WebKit/WKWindowFeatures.cs \
 
 #

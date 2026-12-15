@@ -1,14 +1,14 @@
 {
   "author": "Microsoft",
-  "name": "iOS Notification Content Extension",
-  "description": "A project for creating a Notification Content Extension for a .NET iOS application",
-  "postActions/addProjectReference/description": "Add project reference in main app's project file",
-  "postActions/addProjectReference/manualInstructions/default/text": "The final step is to add a reference to this newly created project in the main app's project file, like this:\n\n\t<ItemGroup>\n\t\t<ProjectReference Include=\"iOSNotificationContentExtension1.csproj\">\n\t\t\t<IsAppExtension>true</IsAppExtension>\n\t\t</ProjectReference>\n\t</ItemGroup>\n",
-  "symbols/bundleId/displayName": "Bundle ID",
-  "symbols/bundleId/description": "The bundle identifier (CFBundleIdentifier from the Info.plist, or ApplicationId from the project file) for the parent iOS project",
-  "symbols/minOSVersion/displayName": "Minimum OS version",
-  "symbols/minOSVersion/description": "Overrides SupportedOSPlatformVersion in the project file",
-  "symbols/Framework/description": "The target framework for the project.",
+  "name": "iOS 알림 콘텐츠 확장",
+  "description": ".NET iOS 애플리케이션에 대한 알림 콘텐츠 확장을 만들기 위한 프로젝트",
+  "postActions/addProjectReference/description": "기본 앱의 프로젝트 파일에 프로젝트 참조 추가",
+  "postActions/addProjectReference/manualInstructions/default/text": "마지막 단계는 다음과 같이 기본 앱의 프로젝트 파일에서 새로 만든 이 프로젝트에 대한 참조를 추가하는 것입니다.\n\n\t<ItemGroup>\n\t\t<ProjectReference Include=\"iOSNotificationContentExtension1.csproj\">\n\t\t\t<IsAppExtension>true</IsAppExtension>\n\t\t</ProjectReference>\n\t</ItemGroup>\n",
+  "symbols/bundleId/displayName": "번들 ID",
+  "symbols/bundleId/description": "부모 iOS 프로젝트에 대한 번들 식별자(Info.plist의 CFBundleIdentifier 또는 프로젝트 파일의 ApplicationId)",
+  "symbols/minOSVersion/displayName": "최소 OS 버전",
+  "symbols/minOSVersion/description": "프로젝트 파일에서 SupportedOSPlatformVersion 재정의",
+  "symbols/Framework/description": "프로젝트에 대한 대상 프레임워크입니다.",
   "symbols/Framework/choices/net12.0-ios/description": "Target net12.0-ios",
-  "symbols/Framework/choices/net11.0-ios/description": "Target net11.0-ios"
+  "symbols/Framework/choices/net11.0-ios/description": "대상 net11.0-ios"
 }

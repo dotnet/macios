@@ -926,7 +926,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unable to canonicalize the path '{0}': {1} ({2}).]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Incapaz de canonizar o caminho '{0}': {1} ({2}).]]></Val>
+            <Val><![CDATA[Não é possível converter o caminho '{0}' para a forma canônica: {1} ({2}).]]></Val>
           </Tgt>
           <Prev Cat="Text">
             <Val><![CDATA[Unable to canonicalize the path '{0}': {1} ({2}).]D;]A;		]]></Val>
@@ -2183,7 +2183,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unable to link assembly '{0}' as it is mixed-mode.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Incapaz de vincular a assembly '{0}' pois é em modo misto.]]></Val>
+            <Val><![CDATA[Não é possível vincular o assembly '{0}' porque ele é de modo misto.]]></Val>
           </Tgt>
           <Prev Cat="Text">
             <Val><![CDATA[Unable to link assembly '{0}' as it is mixed-mode.]D;]A;		]]></Val>
@@ -4264,6 +4264,15 @@
         </Str>
         <Disp Icon="Str" />
       </Item>
+      <Item ItemId=";MX0187" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[Invalid {0} value '{1}'.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[O valor '{1}' de {0} é inválido.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
       <Item ItemId=";MX1009" ItemType="0;.resx" PsrId="211" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[Could not copy the assembly '{0}' to '{1}': {2}]]></Val>
@@ -4736,7 +4745,7 @@
         <Str Cat="Text">
           <Val><![CDATA[The native linker failed to execute: {0}. Please file a bug report at https://github.com/dotnet/macios/issues/new]D;]A; 		]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[O vinculador nativo falhou ao executar: {0}. Registre um relatório de bug em https://github.com/dotnet/macios/issues/new]D;]A; 		]]></Val>
+            <Val><![CDATA[Falha ao executar o vinculador nativo: {0}. Registre um relatório de bugs em https://github.com/dotnet/macios/issues/new]D;]A; 		]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />

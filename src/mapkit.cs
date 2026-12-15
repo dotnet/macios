@@ -3273,15 +3273,22 @@ namespace MapKit {
 		bool ShowsTraffic { get; set; }
 	}
 
+	/// <summary>Enumerates the parts of an address that an address filter can include. Values can be combined.</summary>
 	[Flags]
 	[Native]
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum MKAddressFilterOption : ulong {
+		/// <summary>The country.</summary>
 		Country = 1 << 0,
+		/// <summary>The administrative area, such as a state or province.</summary>
 		AdministrativeArea = 1 << 1,
+		/// <summary>The sub-administrative area, such as a county.</summary>
 		SubAdministrativeArea = 1 << 2,
+		/// <summary>The locality, such as a city.</summary>
 		Locality = 1 << 3,
+		/// <summary>The sub-locality, such as a neighborhood.</summary>
 		SubLocality = 1 << 4,
+		/// <summary>The postal code.</summary>
 		PostalCode = 1 << 5,
 	}
 
@@ -3377,11 +3384,15 @@ namespace MapKit {
 		MKSelectionAccessory Create (MKMapItemDetailSelectionAccessoryPresentationStyle presentationStyle);
 	}
 
+	/// <summary>Enumerates the callout styles of a map item detail selection accessory.</summary>
 	[Native]
 	[NoTV, Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum MKMapItemDetailSelectionAccessoryCalloutStyle : long {
+		/// <summary>The style is chosen automatically.</summary>
 		Automatic,
+		/// <summary>A full callout.</summary>
 		Full,
+		/// <summary>A compact callout.</summary>
 		Compact,
 	}
 
@@ -3410,10 +3421,13 @@ namespace MapKit {
 		MKMapItemDetailSelectionAccessoryPresentationStyle OpenInMaps { get; }
 	}
 
+	/// <summary>Enumerates how much a local search respects the region it was given.</summary>
 	[Native]
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum MKLocalSearchRegionPriority : long {
+		/// <summary>The region is a hint, and results outside it can be returned.</summary>
 		Default = 0,
+		/// <summary>Results must be inside the region.</summary>
 		Required,
 	}
 
@@ -3431,11 +3445,15 @@ namespace MapKit {
 		string ShortAddress { get; }
 	}
 
+	/// <summary>Enumerates the styles used when formatting an address for a context.</summary>
 	[TV (26, 0), Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum MKAddressRepresentationsContextStyle : long {
+		/// <summary>The style is chosen automatically.</summary>
 		Automatic,
+		/// <summary>A short address.</summary>
 		Short,
+		/// <summary>A full address.</summary>
 		Full,
 	}
 

@@ -14,8 +14,10 @@
 #include "xamarin/xamarin.h"
 #include "native-support.h"
 
-#define PRINT(...) do { xamarin_printf (__VA_ARGS__); } while (0);
-#define LOG(...) do { if (xamarin_log_level > 0) xamarin_printf (__VA_ARGS__); } while (0);
+#define PRINT(...) do { xamarin_c_printf (__VA_ARGS__); } while (0);
+#define LOG(...) do { if (xamarin_log_level > 0) xamarin_c_printf (__VA_ARGS__); } while (0);
+#define PRINT_OBJC(...) do { xamarin_objc_printf (__VA_ARGS__); } while (0);
+#define LOG_OBJC(...) do { if (xamarin_log_level > 0) xamarin_objc_printf (__VA_ARGS__); } while (0);
 
 void xamarin_launch_time_print (const char *msg);
 #define XAMARIN_LAUNCH_TIME_PRINT(msg) \

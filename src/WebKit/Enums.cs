@@ -46,7 +46,7 @@ namespace WebKit {
 		Custom = 3,
 	}
 
-	/// <summary>Enumerates flags that describe the position of another node relative to a node, as returned by <see cref="DomNode.CompareDocumentPosition (DomNode)" />.</summary>
+	/// <summary>Enumerates flags that describe the position of another node relative to a node, as returned by <c>DomNode.CompareDocumentPosition</c>.</summary>
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Deprecated (PlatformName.MacOSX, 10, 14, message: "No longer supported.")]
 	[Flags]

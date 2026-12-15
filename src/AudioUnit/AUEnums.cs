@@ -1231,11 +1231,12 @@ namespace AudioUnit {
 	/// <summary>Enumerates options that can be used while instantiating a <see cref="AUAudioUnit" />.</summary>
 	[MacCatalyst (13, 1)]
 	public enum AudioComponentInstantiationOptions : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Requests that the audio unit is loaded into a separate extension process.</summary>
 		OutOfProcess = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Requests that the audio unit is loaded into the current process.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		InProcess = 2,
+		/// <summary>Indicates that the audio unit was loaded into a separate process.</summary>
 		[iOS (14, 5), TV (14, 5), NoMac]
 		[MacCatalyst (14, 5)]
 		LoadedRemotely = 1u << 31,

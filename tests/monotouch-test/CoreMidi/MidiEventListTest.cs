@@ -191,6 +191,27 @@ namespace MonoTouchFixtures.CoreMidi {
 		}
 
 		[Test]
+		public void ForEachEventTest_VisitorThrows ()
+		{
+			using var obj = new MidiEventList (MidiProtocolId.Protocol_1_0);
+			Assert.That (obj.Add (0, new uint [] { Midi1NoteOn (0, 0, 60, 100), Midi1NoteOn (0, 0, 61, 100), Midi1NoteOn (0, 0, 62, 100) }), Is.True, "Add");
+			var expected = new InvalidOperationException ("visitor failed");
+			var count = 0;
+
+			var actual = Assert.Throws<InvalidOperationException> (() => obj.ForEachEvent ((ulong timeStamp, MidiUniversalMessage message) => {
+				if (++count == 2)
+					throw expected;
+			}), "visitor exception");
+
+			Assert.That (actual, Is.SameAs (expected), "exception");
+			Assert.That (actual.StackTrace, Does.Contain (nameof (ForEachEventTest_VisitorThrows)), "stack trace");
+			Assert.That (count, Is.EqualTo (2), "visitor calls");
+			count = 0;
+			obj.ForEachEvent ((ulong timeStamp, MidiUniversalMessage message) => count++);
+			Assert.That (count, Is.EqualTo (3), "subsequent visitor calls");
+		}
+
+		[Test]
 		public void ForEachEventTest_Midi1NoteOn ()
 		{
 			using var obj = new MidiEventList (MidiProtocolId.Protocol_1_0);

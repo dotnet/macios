@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 
@@ -303,7 +304,7 @@ namespace CoreMidi {
 
 		/// <summary>Parse each Universal MIDI Packet (UMP) in this list, invoking the specified <paramref name="visitor" /> for each parsed message.</summary>
 		/// <param name="visitor">The function to call for each parsed message. Unknown messages are reported with their raw words.</param>
-		/// <remarks>This is a binding for the native <c>MIDIEventListForEachEvent</c> function, which parses each UMP and fills a <see cref="MidiUniversalMessage" /> struct. Note that CoreMIDI's decoder only recognizes a subset of documented System status bytes as <see cref="MidiMessageType.System" /> messages (see <see cref="MidiUniversalMessageSystem" />) — everything else, including all System Real-Time statuses, is reported as <see cref="MidiMessageType.Invalid" />.</remarks>
+		/// <remarks>This is a binding for the native <c>MIDIEventListForEachEvent</c> function, which parses each UMP and fills a <see cref="MidiUniversalMessage" /> struct. Note that CoreMIDI's decoder only recognizes a subset of documented System status bytes as <see cref="MidiMessageType.System" /> messages (see <see cref="MidiUniversalMessageSystem" />) — everything else, including all System Real-Time statuses, is reported as <see cref="MidiMessageType.Invalid" />. If the visitor throws, it is not called for further messages, and the exception is rethrown when the native function returns.</remarks>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("tvos")]
 		[SupportedOSPlatform ("macos")]
@@ -312,12 +313,24 @@ namespace CoreMidi {
 		{
 			ArgumentNullException.ThrowIfNull (visitor);
 
-			var gch = GCHandle.Alloc (visitor);
+			var state = new VisitorState (visitor);
+			var gch = GCHandle.Alloc (state);
 			try {
 				MIDIEventListForEachEvent (DataPointer, &TrampolineForEachEvent, (void*) GCHandle.ToIntPtr (gch));
 				GC.KeepAlive (this);
 			} finally {
 				gch.Free ();
+			}
+			state.Exception?.Throw ();
+		}
+
+		sealed class VisitorState {
+			public readonly MidiUniversalMessageVisitor Visitor;
+			public ExceptionDispatchInfo? Exception;
+
+			public VisitorState (MidiUniversalMessageVisitor visitor)
+			{
+				Visitor = visitor;
 			}
 		}
 
@@ -325,8 +338,13 @@ namespace CoreMidi {
 		static unsafe void TrampolineForEachEvent (void* context, ulong timeStamp, MidiUniversalMessage message)
 		{
 			var gch = GCHandle.FromIntPtr ((IntPtr) context);
-			if (gch.Target is MidiUniversalMessageVisitor visitor)
-				visitor (timeStamp, message);
+			if (gch.Target is VisitorState state && state.Exception is null) {
+				try {
+					state.Visitor (timeStamp, message);
+				} catch (Exception ex) {
+					state.Exception = ExceptionDispatchInfo.Capture (ex);
+				}
+			}
 		}
 
 		[SupportedOSPlatform ("ios")]

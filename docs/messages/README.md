@@ -11,7 +11,7 @@ These are the authoritative diagnostic sources for .NET for iOS, tvOS, macOS and
 3. Add an explicit mapping in `allocations.json` for a new English resource. Resource keys are not always public codes: shared MX resources can produce MT or MM, while runtime exceptions expose numeric codes. Inspect the emitting code rather than infer the prefix from the resource name.
 4. Run `bash docs/update-diagnostic-docs.sh` and commit the pages, allocation mapping and regenerated indexes together. Run `bash docs/update-diagnostic-docs.sh check` to verify without changing files.
 
-The checker also scans numeric emitters, including MSBuild logging extensions. The current `Xamarin.MacDev.Tasks` assembly emits MT codes on all platforms; the MM branch in `LoggingExtensions` applies to the older `Xamarin.Mac.Tasks` assembly. MSBuild resource names such as `E7138` and `W7144` are message identifiers, not public prefixes, and must not be substituted for the code passed to the logger.
+The checker also scans numeric emitters, including MSBuild logging extensions, linker files compiled into assembly-preparer, and `NSObject2.cs` runtime errors. Linked linker diagnostics need current MT and MM pages; runtime errors have numeric codes and use both platform pages for lookup. The current `Xamarin.MacDev.Tasks` assembly emits MT codes on all platforms; the MM branch in `LoggingExtensions` applies to the older `Xamarin.Mac.Tasks` assembly. MSBuild resource names such as `E7138` and `W7144` are message identifiers, not public prefixes, and must not be substituted for the code passed to the logger.
 
 Keep pages for emitted MSBuild diagnostics marked current, even when the legacy reference only described older project types. MT0012 and MT0158 had already acquired different MSBuild meanings before this migration; their pages explain the current message and preserve the retired message in a historical section.
 
@@ -41,7 +41,7 @@ The legacy snapshot also preserves pre-existing retired allocations with differe
 
 Run `bash docs/sync-mobile-docs.sh --docs-mobile-repo /path/to/docs-mobile` to copy the pages, shared includes and existing building-apps content to `docs/ios`. The template, authoring instructions and JSON manifests are not published. The script does not delete unrelated or retired destination files.
 
-Use `--reverse` to import edits made in docs-mobile. The script checks incoming pages/includes and compares the incoming index with the index generated from those incoming pages **before copying**. An independent edit to the generated index is an error: move that edit to the individual page or reconcile it before syncing. Concurrent source edits still need manual reconciliation; this script is a copier, not a merge tool.
+Use `--reverse` to import edits made in docs-mobile. The script checks incoming pages/includes and compares the incoming index with the index generated from those incoming pages **before copying**. It then overlays the incoming content on a temporary copy of the local documentation and checks completeness against local resources, emitters and historical reservations. An older incoming snapshot does not need pages added only in macios; those local pages are retained. An independent edit to the generated index is an error: move that edit to the individual page or reconcile it before syncing. Concurrent source edits still need manual reconciliation; this script is a copier, not a merge tool.
 
 ## Publication and IDE follow-up
 

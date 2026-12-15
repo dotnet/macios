@@ -20,8 +20,10 @@ public static class Program {
 				throw new InvalidDataException ("Incorrect number of arguments.");
 			var source = incoming ? Path.GetFullPath (args [2]) : Path.Combine (root, "docs");
 			var documentation = new Documentation (root, source);
-			documentation.Validate ();
+			documentation.Validate (!incoming);
 			documentation.Generate (args [0] == "update", incoming);
+			if (incoming)
+				documentation.ValidateOverlay ();
 			Console.WriteLine ("Diagnostic documentation is up to date.");
 			return 0;
 		} catch (Exception ex) when (ex is IOException or InvalidDataException or JsonException or System.Xml.XmlException or ArgumentException) {
@@ -64,7 +66,7 @@ public sealed class Documentation {
 			?? throw new InvalidDataException ($"Empty diagnostic manifest: {file}");
 	}
 
-	public void Validate ()
+	public void Validate (bool complete = true)
 	{
 		var messages = Path.Combine (docs, "messages");
 		if (!Directory.Exists (messages))
@@ -98,6 +100,13 @@ public sealed class Documentation {
 		if (pages.Count == 0)
 			throw new InvalidDataException ("No diagnostic pages found.");
 
+		foreach (var group in pages.Values.Where (v => v.Status == "current").GroupBy (v => v.Code [2..])) {
+			if (group.Select (v => v.Meaning).Distinct (StringComparer.Ordinal).Count () > 1)
+				throw new InvalidDataException ($"Conflicting current diagnostic number: {string.Join (", ", group.Select (v => v.Code))}.");
+		}
+		if (!complete)
+			return;
+
 		var allocations = ReadJson<Allocation []> ("allocations.json");
 		var expectedResources = ResourceNames ("tools/mtouch/Errors.resx").Concat (ResourceNames ("src/Resources.resx")).ToHashSet (StringComparer.Ordinal);
 		var allocatedResources = new HashSet<string> (StringComparer.Ordinal);
@@ -118,10 +127,6 @@ public sealed class Documentation {
 		if (missing.Length > 0)
 			throw new InvalidDataException ($"Undocumented diagnostic resource allocations: {string.Join (", ", missing)}. Add pages and an explicit public-prefix mapping.");
 
-		foreach (var group in pages.Values.Where (v => v.Status == "current").GroupBy (v => v.Code [2..])) {
-			if (group.Select (v => v.Meaning).Distinct (StringComparer.Ordinal).Count () > 1)
-				throw new InvalidDataException ($"Conflicting current diagnostic number: {string.Join (", ", group.Select (v => v.Code))}.");
-		}
 		foreach (var renumbering in ReadJson<Renumbering []> ("renumberings.json")) {
 			if (!pages.TryGetValue (renumbering.OldCode, out var oldPage) || oldPage.Status != "historical" ||
 				!pages.ContainsKey (renumbering.NewCode) || string.IsNullOrWhiteSpace (renumbering.Reason))
@@ -138,14 +143,52 @@ public sealed class Documentation {
 		ValidateEmitters ();
 	}
 
+	public void ValidateOverlay ()
+	{
+		var overlay = Directory.CreateTempSubdirectory ("diagnostic-docs-").FullName;
+		try {
+			var local = Path.Combine (root, "docs");
+			foreach (var file in Directory.EnumerateFiles (local, "*", SearchOption.AllDirectories)) {
+				var target = Path.Combine (overlay, Path.GetRelativePath (local, file));
+				Directory.CreateDirectory (Path.GetDirectoryName (target) ?? overlay);
+				File.Copy (file, target);
+			}
+			foreach (var directory in new [] { "messages", Path.Combine ("includes", "diagnostics"), "building-apps" }) {
+				var source = Path.Combine (docs, directory);
+				if (!Directory.Exists (source))
+					continue;
+				var recursive = directory == "building-apps";
+				foreach (var file in Directory.EnumerateFiles (source, recursive ? "*" : "*.md", recursive ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly)) {
+					if (directory == "messages" && Path.GetFileName (file) == "README.md")
+						continue;
+					var target = Path.Combine (overlay, Path.GetRelativePath (docs, file));
+					Directory.CreateDirectory (Path.GetDirectoryName (target) ?? overlay);
+					File.Copy (file, target, true);
+				}
+			}
+			new Documentation (root, overlay).Validate ();
+		} finally {
+			Directory.Delete (overlay, true);
+		}
+	}
+
 	void ValidateEmitters ()
 	{
 		var call = new Regex (@"(?:ErrorHelper\.(?:CreateError|CreateWarning|Warning|Error)|new BindingException|new ProductException|ReportError|(?<msbuild>\.Log(?:Error|Warning|Message)))\s*\(\s*(?:[A-Za-z_.]+\s*,\s*)?(?<number>\d{1,4})(?:\s|/\*[\s\S]*?\*/)*[,)]", RegexOptions.CultureInvariant);
-		foreach (var directory in new [] { "src/bgen", "tools/common", "tools/mtouch", "tools/dotnet-linker", "tools/assembly-preparer", "msbuild/Xamarin.MacDev.Tasks" }) {
+		var sources = new List<string> { "src/bgen", "tools/common", "tools/mtouch", "tools/dotnet-linker", "tools/assembly-preparer", "msbuild/Xamarin.MacDev.Tasks", "src/Foundation/NSObject2.cs" };
+		var project = Path.Combine (root, "tools", "assembly-preparer", "assembly-preparer.csproj");
+		if (File.Exists (project)) {
+			sources.AddRange (XDocument.Load (project).Descendants ("Compile")
+				.Select (v => (string?) v.Attribute ("Include")).OfType<string> ()
+				.Where (v => v.StartsWith ("../linker/", StringComparison.Ordinal))
+				.Select (v => Path.GetRelativePath (root, Path.GetFullPath (Path.Combine (Path.GetDirectoryName (project) ?? root, v)))));
+		}
+		foreach (var directory in sources) {
 			var source = Path.Combine (root, directory);
-			if (!Directory.Exists (source))
+			if (!File.Exists (source) && !Directory.Exists (source))
 				continue;
-			foreach (var path in Directory.EnumerateFiles (source, "*.cs", SearchOption.AllDirectories)) {
+			var bothPrefixes = directory.StartsWith ("tools/linker/", StringComparison.Ordinal) || directory == "src/Foundation/NSObject2.cs";
+			foreach (var path in File.Exists (source) ? new [] { source } : Directory.EnumerateFiles (source, "*.cs", SearchOption.AllDirectories)) {
 				var relative = Path.GetRelativePath (source, path);
 				if (relative.Split (Path.DirectorySeparatorChar).Any (v => v is "obj" or "bin") ||
 					path.EndsWith (".designer.cs", StringComparison.OrdinalIgnoreCase))
@@ -154,6 +197,12 @@ public sealed class Documentation {
 					var number = int.Parse (match.Groups ["number"].Value, System.Globalization.CultureInfo.InvariantCulture).ToString ("0000", System.Globalization.CultureInfo.InvariantCulture);
 					var msbuild = match.Groups ["msbuild"].Success;
 					var candidates = directory == "src/bgen" ? new [] { "BI" + number } : msbuild ? new [] { "MT" + number } : new [] { "MT" + number, "MM" + number, "MX" + number };
+					if (bothPrefixes) {
+						foreach (var code in new [] { "MT" + number, "MM" + number }) {
+							if (!pages.TryGetValue (code, out var current) || current.Status != "current")
+								throw new InvalidDataException ($"{path}: emitted diagnostic {code} must have current documentation.");
+						}
+					}
 					if (!candidates.Any (pages.ContainsKey))
 						throw new InvalidDataException ($"{path}: undocumented emitted diagnostic {string.Join ("/", candidates)}.");
 					if (directory == "src/bgen" && pages.TryGetValue (candidates [0], out var page) && page.Status != "current")
@@ -249,6 +298,8 @@ public sealed class Documentation {
 			index.Append ('\n');
 		}
 		Write (Path.Combine (docs, "messages", "index.md"), index.ToString (), update);
+		if (incoming)
+			return;
 		foreach (var legacy in ReadJson<LegacyIndex []> ("legacy-indexes.json")) {
 			var output = new StringBuilder (legacy.FrontMatter);
 			output.Append ("\n\n<!-- Generated by scripts/diagnostic-docs. Edit docs/messages instead. -->\n\n").Append (legacy.Title).Append ("\n\n");
@@ -283,8 +334,7 @@ public sealed class Documentation {
 				}
 				output.Append ('\n');
 			}
-			if (!incoming)
-				Write (Path.Combine (root, "docs", "website", legacy.File), output.ToString (), update);
+			Write (Path.Combine (root, "docs", "website", legacy.File), output.ToString (), update);
 		}
 	}
 

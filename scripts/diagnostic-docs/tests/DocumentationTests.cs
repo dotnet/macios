@@ -158,6 +158,31 @@ public class DocumentationTests {
 		Assert.That (() => Validated (), Throws.TypeOf<InvalidDataException> ().With.Message.Contains ("emitted MSBuild diagnostic MT0003 must have current documentation"));
 	}
 
+	[TestCase (false)]
+	[TestCase (true)]
+	public void RequiresBothCurrentPrefixesForLinkedAndRuntimeEmitters (bool runtime)
+	{
+		string source;
+		if (runtime) {
+			source = Path.Combine (root, "src", "Foundation", "NSObject2.cs");
+		} else {
+			var project = Path.Combine (root, "tools", "assembly-preparer");
+			Directory.CreateDirectory (project);
+			File.WriteAllText (Path.Combine (project, "assembly-preparer.csproj"), "<Project><ItemGroup><Compile Include=\"../linker/MobileExtensions.cs\" /></ItemGroup></Project>");
+			source = Path.Combine (root, "tools", "linker", "MobileExtensions.cs");
+		}
+		Directory.CreateDirectory (Path.GetDirectoryName (source) ?? root);
+		File.WriteAllText (source, "throw ErrorHelper.CreateError (1234, message);");
+		WritePage ("MT1234");
+		Assert.That (() => Validated (), Throws.TypeOf<InvalidDataException> ().With.Message.Contains ("MM1234 must have current documentation"));
+		WritePage ("MM1234");
+		var page = Path.Combine (docs, "messages", "mm1234.md");
+		File.WriteAllText (page, File.ReadAllText (page).Replace ("\"current\"", "\"historical\""));
+		Assert.That (() => Validated (), Throws.TypeOf<InvalidDataException> ().With.Message.Contains ("MM1234 must have current documentation"));
+		WritePage ("MM1234");
+		Assert.DoesNotThrow (() => Validated ());
+	}
+
 	[Test]
 	public void RejectsAnEmitterUsingARetiredBindingNumber ()
 	{
@@ -414,6 +439,43 @@ public class DocumentationTests {
 		Directory.Delete (Path.Combine (ios, "includes"), true);
 		result = RunSync (destination, true);
 		Assert.That (result.ExitCode, Is.EqualTo (0), result.Output);
+	}
+
+	[Test]
+	public void ReverseSyncAcceptsOlderSnapshotAndValidatesOverlayBeforeCopying ()
+	{
+		PrepareSyncFixture ();
+		var destination = Path.Combine (root, "mobile docs");
+		var ios = Path.Combine (destination, "docs", "ios");
+		Directory.CreateDirectory (ios);
+		var result = RunSync (destination);
+		Assert.That (result.ExitCode, Is.EqualTo (0), result.Output);
+		WritePage ("MT0004");
+		File.WriteAllText (Path.Combine (root, "src", "Resources.resx"), "<root><data name=\"MX0004\"><value>New local message</value></data></root>");
+		WriteJson ("allocations.json", new [] { new Allocation ("MX0003", ["MT0003", "MM0003"]), new Allocation ("MX0004", ["MT0004"]) });
+		var source = Path.Combine (root, "msbuild", "Xamarin.MacDev.Tasks");
+		Directory.CreateDirectory (source);
+		File.WriteAllText (Path.Combine (source, "Emitter.cs"), "Log.LogError (4, null, message);");
+		Validated ().Generate (true, false);
+		File.WriteAllText (Path.Combine (ios, "building-apps", "sample.md"), "Imported build documentation.\n");
+		result = RunSync (destination, true);
+		Assert.That (result.ExitCode, Is.EqualTo (0), result.Output);
+		Assert.That (File.ReadAllText (Path.Combine (docs, "building-apps", "sample.md")), Is.EqualTo ("Imported build documentation.\n"));
+		Assert.That (File.Exists (Path.Combine (docs, "messages", "mt0004.md")), Is.True);
+		Assert.That (File.ReadAllText (Path.Combine (docs, "messages", "index.md")), Does.Contain ("MT0004"));
+
+		WritePage ("MM0004", "different");
+		var conflicting = Path.Combine (ios, "messages", "mm0004.md");
+		File.Move (Path.Combine (docs, "messages", "mm0004.md"), conflicting);
+		var incoming = new Documentation (root, ios);
+		incoming.Validate (false);
+		incoming.Generate (true, true);
+		File.WriteAllText (Path.Combine (ios, "building-apps", "sample.md"), "Must not be copied.");
+		result = RunSync (destination, true);
+		Assert.That (result.ExitCode, Is.Not.EqualTo (0), result.Output);
+		Assert.That (result.Output, Does.Contain ("Conflicting current diagnostic number"));
+		Assert.That (File.Exists (Path.Combine (docs, "messages", "mm0004.md")), Is.False);
+		Assert.That (File.ReadAllText (Path.Combine (docs, "building-apps", "sample.md")), Is.EqualTo ("Imported build documentation.\n"));
 	}
 
 	[Test]

@@ -580,8 +580,6 @@ F:HealthKit.HKCategoryTypeIdentifier.ToothbrushingEvent
 F:HealthKit.HKCategoryTypeIdentifier.VaginalDryness
 F:HealthKit.HKCategoryTypeIdentifier.Vomiting
 F:HealthKit.HKCategoryTypeIdentifier.Wheezing
-F:HealthKit.HKCategoryValueOvulationTestResult.EstrogenSurge
-F:HealthKit.HKCategoryValueOvulationTestResult.LuteinizingHormoneSurge
 F:HealthKit.HKCharacteristicTypeIdentifier.ActivityMoveMode
 F:HealthKit.HKClinicalTypeIdentifier.ClinicalNoteRecord
 F:HealthKit.HKClinicalTypeIdentifier.CoverageRecord

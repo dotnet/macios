@@ -557,7 +557,7 @@ namespace HealthKit {
 		None = 5,
 	}
 
-	/// <summary>Enumerates the results of an ovulation test.</summary>
+	/// <summary>Enumerates the results of a home ovulation test, which uses surges in hormone levels to indicate fertility.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKCategoryValueOvulationTestResult : long {
@@ -565,14 +565,16 @@ namespace HealthKit {
 		NotApplicable = 0,
 		/// <summary>The test was negative.</summary>
 		Negative = 1,
+		/// <summary>The test detected a surge in luteinizing hormone (LH).</summary>
 		[MacCatalyst (13, 1)]
 		LuteinizingHormoneSurge = 2,
-		/// <summary>The test was positive.</summary>
+		/// <summary>The test was positive. Use <see cref="LuteinizingHormoneSurge" /> instead.</summary>
 		[Deprecated (PlatformName.iOS, 13, 0, message: "Use 'HKCategoryValueOvulationTestResult.LuteinizingHormoneSurge' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'HKCategoryValueOvulationTestResult.LuteinizingHormoneSurge' instead.")]
 		Positive = LuteinizingHormoneSurge,
 		/// <summary>The test was indeterminate.</summary>
 		Indeterminate = 3,
+		/// <summary>The test detected a surge in estrogen.</summary>
 		[MacCatalyst (13, 1)]
 		EstrogenSurge = 4,
 	}

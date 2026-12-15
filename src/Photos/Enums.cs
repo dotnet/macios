@@ -383,6 +383,7 @@ namespace Photos {
 		Denied,
 		/// <summary>The user has granted access.</summary>
 		Authorized,
+		/// <summary>The user has granted limited access, so the app can only access the photos and videos the user selected.</summary>
 		[iOS (14, 0)]
 		[NoTV]
 		[NoMac]

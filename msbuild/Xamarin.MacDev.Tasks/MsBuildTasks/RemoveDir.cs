@@ -5,10 +5,11 @@ namespace Microsoft.Build.Tasks {
 	public class RemoveDir : Microsoft_Build_Tasks_Core::Microsoft.Build.Tasks.RemoveDir {
 		public string SessionId { get; set; } = string.Empty;
 		public bool RemoveAppDir { get; set; }
+		public bool SkipLocalRemoval { get; set; }
 
 		public override bool Execute ()
 		{
-			var result = base.Execute ();
+			var result = SkipLocalRemoval || base.Execute ();
 
 			if (!this.ShouldExecuteRemotely (SessionId)) {
 				return result;

@@ -36,6 +36,11 @@ Copyright (C) 2011-2013 Xamarin. All rights reserved.
 		<RemoveDir SessionId="$(BuildSessionId)" Condition="'$(MtouchTargetsEnabled)' == 'true'" Directories="$(OutputPath);$(IntermediateOutputPath)" RemoveAppDir="$(RemoveAppDir)" ContinueOnError="true" />
 	</Target>
 
+	<!-- A first paired build has no local placeholders to invalidate, but earlier targets may already have written to obj. -->
+	<Target Name="_CleanMacBuildOnFirstConnection" Condition="'$(_NeedsFirstPairedClean)' == 'true'" AfterTargets="_VerifyBuildSignature">
+		<RemoveDir SessionId="$(BuildSessionId)" ContinueOnError="true" Directories="$(OutputPath);$(IntermediateOutputPath)" RemoveAppDir="$(RemoveAppDir)" SkipLocalRemoval="true" />
+	</Target>
+
 	<!-- Target meant to run locally (Windows), as part of a remote build, to obtain information of the OutputPath for .dll files, generating a resulting report file with it -->
 	<!-- We don't want the remote build to fail in case this target fails, so we treat errors as warnings -->
 	<Target Name="GenerateLocalOutputReport" Condition="'$(OutputType)' == 'Exe' And '$(KeepLocalOutputUpToDate)' == 'true' And '$(IsRemoteBuild)' == 'true' And '$(IsMacEnabled)' == 'true'" BeforeTargets="BeforeDisconnect" Inputs="$(OutputPath)" Outputs="$(IntermediateOutputPath)$(LocalOutputReportFileName)">

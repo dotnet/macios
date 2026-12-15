@@ -106,6 +106,36 @@ namespace Xamarin.Tests {
 			});
 		}
 
+		[Test]
+		[Category ("RemoteWindows")]
+		public void FirstPairedBuildPreservesLocalIntermediates ()
+		{
+			const ApplePlatform platform = ApplePlatform.iOS;
+			const string runtimeIdentifier = "iossimulator-arm64";
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
+			Configuration.IgnoreIfNotOnWindows ();
+
+			var directory = Cache.CreateTemporaryDirectory (TestName);
+			DotNet.AssertNew (directory, "ios", TestName);
+			var project = Path.Combine (directory, TestName, $"{TestName}.csproj");
+			const string targets = """
+				<Target Name="_CreateLocalIntermediate">
+					<MakeDir Directories="$(IntermediateOutputPath)early-output" />
+					<WriteLinesToFile File="$(IntermediateOutputPath)early-output\marker" Lines="Keep this file" />
+					<ItemGroup>
+						<FileWrites Include="$(IntermediateOutputPath)early-output\marker" />
+					</ItemGroup>
+				</Target>
+				<Target Name="_CheckLocalIntermediate">
+					<Error Condition="'$(IsMacEnabled)' != 'true'" Text="The test requires a paired build." />
+					<Error Condition="!Exists('$(IntermediateOutputPath)early-output\marker')" Text="The build removed an intermediate file created by an earlier target." />
+				</Target>
+				""";
+			File.WriteAllText (project, File.ReadAllText (project).Replace ("</Project>", targets + "</Project>"));
+			DotNet.AssertBuild (project, GetDefaultProperties (runtimeIdentifier), target: "_CreateLocalIntermediate;Build;_CheckLocalIntermediate");
+		}
+
 		void AssertMaxFileLengthInBinAndObjDirectories (ApplePlatform platform, string project_path, string runtimeIdentifiers, string configuration, int maxLength = 118)
 		{
 			var binDir = GetBinDir (project_path, platform, runtimeIdentifiers, configuration);

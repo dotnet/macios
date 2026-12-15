@@ -157,7 +157,20 @@
 		<VerifyBuildSignature SessionId="$(BuildSessionId)" SignatureDirectory="$(BuildSignatureDirectory)">
 			<Output TaskParameter="IsValidSignature" PropertyName="IsValidSignature" />
 		</VerifyBuildSignature>
-		<MSBuild Condition="'$(IsValidSignature)' != 'true'" Projects="$(MSBuildProjectFile)" Targets="Clean" Properties="Configuration=$(Configuration); Platform=$(Platform); ShouldDisconnect=if-connection-established; BuildProjectReferences=false"></MSBuild>
+		<PropertyGroup Condition="'$(IsValidSignature)' == 'false' And !Exists('$(BuildSignatureFile)')">
+			<_NeedsFirstPairedClean>true</_NeedsFirstPairedClean>
+		</PropertyGroup>
+		<!-- A previous paired build can leave local placeholders for remote outputs. Invalidate both sides in that case. -->
+		<MSBuild Condition="'$(IsValidSignature)' != 'true' And '$(_NeedsFirstPairedClean)' != 'true'" Projects="$(MSBuildProjectFile)" Targets="Clean" Properties="Configuration=$(Configuration); Platform=$(Platform); ShouldDisconnect=if-connection-established; BuildProjectReferences=false" />
+	</Target>
+
+	<Target Name="_RecordIncompletePairedBuild" Condition="'$(IsRemoteBuild)' == 'true' And '$(IsMacEnabled)' == 'true' And !Exists('$(BuildSignatureFile)')" BeforeTargets="AfterConnect">
+		<!-- A failed build won't reach _SayGoodbye. Leave a local signature so the next build invalidates any placeholders. -->
+		<MakeDir Directories="$(BuildSignatureDirectory)" />
+		<Touch AlwaysCreate="true" Files="$(BuildSignatureFile)" />
+		<ItemGroup>
+			<FileWrites Include="$(BuildSignatureFile)" />
+		</ItemGroup>
 	</Target>
 
 	<Target Name="_SayGoodbye" Condition="'$(IsRemoteBuild)' == 'true'">

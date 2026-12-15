@@ -2328,81 +2328,90 @@ namespace Intents {
 		Subway,
 	}
 
+	/// <summary>Enumerates the types of media items.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INMediaItemType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The type is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A song.</summary>
 		Song,
-		/// <summary>To be added.</summary>
+		/// <summary>An album.</summary>
 		Album,
-		/// <summary>To be added.</summary>
+		/// <summary>An artist.</summary>
 		Artist,
-		/// <summary>To be added.</summary>
+		/// <summary>A genre.</summary>
 		Genre,
-		/// <summary>To be added.</summary>
+		/// <summary>A playlist.</summary>
 		Playlist,
-		/// <summary>To be added.</summary>
+		/// <summary>A podcast show.</summary>
 		PodcastShow,
-		/// <summary>To be added.</summary>
+		/// <summary>A podcast episode.</summary>
 		PodcastEpisode,
-		/// <summary>To be added.</summary>
+		/// <summary>A podcast playlist.</summary>
 		PodcastPlaylist,
-		/// <summary>To be added.</summary>
+		/// <summary>A music station.</summary>
 		MusicStation,
-		/// <summary>To be added.</summary>
+		/// <summary>An audiobook.</summary>
 		AudioBook,
-		/// <summary>To be added.</summary>
+		/// <summary>A movie.</summary>
 		Movie,
-		/// <summary>To be added.</summary>
+		/// <summary>A TV show.</summary>
 		TVShow,
-		/// <summary>To be added.</summary>
+		/// <summary>A TV show episode.</summary>
 		TVShowEpisode,
-		/// <summary>To be added.</summary>
+		/// <summary>A music video.</summary>
 		MusicVideo,
+		/// <summary>A podcast station.</summary>
 		[MacCatalyst (13, 1)]
 		PodcastStation,
+		/// <summary>A radio station.</summary>
 		[MacCatalyst (13, 1)]
 		RadioStation,
+		/// <summary>A station.</summary>
 		[MacCatalyst (13, 1)]
 		Station,
+		/// <summary>Music in general.</summary>
 		[MacCatalyst (13, 1)]
 		Music,
+		/// <summary>A radio station that picks its content algorithmically.</summary>
 		[MacCatalyst (13, 1)]
 		AlgorithmicRadioStation,
+		/// <summary>News content.</summary>
 		[iOS (13, 4, 1)]
 		[MacCatalyst (13, 1)]
 		News,
 	}
 
+	/// <summary>Enumerates the response codes for a play-media intent.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INPlayMediaIntentResponseCode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No response code was specified.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The intent is ready to be handled.</summary>
 		Ready = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The intent must be continued in the app.</summary>
 		ContinueInApp = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The intent is being handled and is still in progress.</summary>
 		InProgress = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The intent was handled successfully.</summary>
 		Success = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The intent must be handled in the app.</summary>
 		HandleInApp = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The intent could not be handled.</summary>
 		Failure = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The intent could not be handled in the extension, and the app must be launched to handle it.</summary>
 		FailureRequiringAppLaunch = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The media type is unknown.</summary>
 		FailureUnknownMediaType = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>There is no unplayed content.</summary>
 		FailureNoUnplayedContent = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The content is restricted.</summary>
 		FailureRestrictedContent = 10,
+		/// <summary>The maximum number of streams has been reached.</summary>
 		FailureMaxStreamLimitReached = 11,
 	}
 
@@ -2420,28 +2429,33 @@ namespace Intents {
 		One,
 	}
 
+	/// <summary>Enumerates the situations in a user's daily routine.</summary>
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INDailyRoutineSituation : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The morning.</summary>
 		Morning,
-		/// <summary>To be added.</summary>
+		/// <summary>The evening.</summary>
 		Evening,
-		/// <summary>To be added.</summary>
+		/// <summary>The user is at home.</summary>
 		Home,
-		/// <summary>To be added.</summary>
+		/// <summary>The user is at work.</summary>
 		Work,
-		/// <summary>To be added.</summary>
+		/// <summary>The user is at school.</summary>
 		School,
-		/// <summary>To be added.</summary>
+		/// <summary>The user is at the gym.</summary>
 		Gym,
+		/// <summary>The user is commuting.</summary>
 		[MacCatalyst (13, 1)]
 		Commute,
+		/// <summary>Headphones are connected.</summary>
 		[MacCatalyst (13, 1)]
 		HeadphonesConnected,
+		/// <summary>The user is in an active workout.</summary>
 		[MacCatalyst (13, 1)]
 		ActiveWorkout,
+		/// <summary>The user hasn't completed their physical activity goal.</summary>
 		[MacCatalyst (13, 1)]
 		PhysicalActivityIncomplete,
 	}
@@ -2466,460 +2480,689 @@ namespace Intents {
 		Information,
 	}
 
+	/// <summary>Enumerates the response codes for an add-media intent.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INAddMediaIntentResponseCode : long {
+		/// <summary>No response code was specified.</summary>
 		Unspecified = 0,
+		/// <summary>The intent is ready to be handled.</summary>
 		Ready = 1,
+		/// <summary>The intent is being handled and is still in progress.</summary>
 		InProgress = 2,
+		/// <summary>The intent was handled successfully.</summary>
 		Success = 3,
+		/// <summary>The intent must be handled in the app.</summary>
 		HandleInApp = 4,
+		/// <summary>The intent could not be handled.</summary>
 		Failure = 5,
+		/// <summary>The intent could not be handled in the extension, and the app must be launched to handle it.</summary>
 		FailureRequiringAppLaunch = 6,
 	}
 
+	/// <summary>Enumerates the reasons why a media item can't be added by an add-media intent.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INAddMediaMediaItemUnsupportedReason : long {
+		/// <summary>The user must sign in first.</summary>
 		LoginRequired = 1,
+		/// <summary>A subscription is required.</summary>
 		SubscriptionRequired,
+		/// <summary>The media type isn't supported.</summary>
 		UnsupportedMediaType,
+		/// <summary>The device's explicit content settings don't allow this item.</summary>
 		ExplicitContentSettings,
+		/// <summary>The cellular data settings don't allow this item.</summary>
 		CellularDataSettings,
+		/// <summary>The item is restricted content.</summary>
 		RestrictedContent,
+		/// <summary>The service is unavailable.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		ServiceUnavailable,
+		/// <summary>The item isn't available in the user's region.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		RegionRestriction,
 	}
 
+	/// <summary>Enumerates the reasons why confirmation is needed for the target task list of an add-tasks intent.</summary>
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INAddTasksTargetTaskListConfirmationReason : long {
+		/// <summary>The task list doesn't exist and should be created.</summary>
 		ListShouldBeCreated = 1,
 	}
 
+	/// <summary>Enumerates the reasons why a temporal event trigger can't be used by an add-tasks intent.</summary>
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INAddTasksTemporalEventTriggerUnsupportedReason : long {
+		/// <summary>The trigger time is in the past.</summary>
 		TimeInPast = 1,
+		/// <summary>The recurrence of the trigger is invalid.</summary>
 		InvalidRecurrence,
 	}
 
+	/// <summary>Enumerates the audio routes a call can use.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INCallAudioRoute : long {
+		/// <summary>The audio route is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The call uses the speakerphone.</summary>
 		SpeakerphoneAudioRoute,
+		/// <summary>The call uses a Bluetooth device.</summary>
 		BluetoothAudioRoute,
 	}
 
+	/// <summary>Enumerates the response codes for a delete-tasks intent. This type is deprecated.</summary>
 	[Deprecated (PlatformName.iOS, 15, 0)]
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 15, 0)]
 	[Native]
 	public enum INDeleteTasksIntentResponseCode : long {
+		/// <summary>No response code was specified.</summary>
 		Unspecified = 0,
+		/// <summary>The intent is ready to be handled.</summary>
 		Ready,
+		/// <summary>The intent is being handled and is still in progress.</summary>
 		InProgress,
+		/// <summary>The intent was handled successfully.</summary>
 		Success,
+		/// <summary>The intent could not be handled.</summary>
 		Failure,
+		/// <summary>The intent could not be handled in the extension, and the app must be launched to handle it.</summary>
 		FailureRequiringAppLaunch,
 	}
 
+	/// <summary>Enumerates the reasons why a task list can't be used by a delete-tasks intent. This type is deprecated.</summary>
 	[Deprecated (PlatformName.iOS, 15, 0)]
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 15, 0)]
 	[Native]
 	public enum INDeleteTasksTaskListUnsupportedReason : long {
+		/// <summary>No matching task list was found.</summary>
 		NoTaskListFound = 1,
 	}
 
+	/// <summary>Enumerates the reasons why a task can't be deleted by a delete-tasks intent. This type is deprecated.</summary>
 	[Deprecated (PlatformName.iOS, 15, 0)]
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 15, 0)]
 	[Native]
 	public enum INDeleteTasksTaskUnsupportedReason : long {
+		/// <summary>No matching task was found.</summary>
 		Found = 1,
+		/// <summary>The task must be deleted in the app.</summary>
 		InApp,
 	}
 
+	/// <summary>Enumerates the response codes for a get-reservation-details intent.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INGetReservationDetailsIntentResponseCode : long {
+		/// <summary>No response code was specified.</summary>
 		Unspecified = 0,
+		/// <summary>The intent is ready to be handled.</summary>
 		Ready,
+		/// <summary>The intent is being handled and is still in progress.</summary>
 		InProgress,
+		/// <summary>The intent was handled successfully.</summary>
 		Success,
+		/// <summary>The intent could not be handled.</summary>
 		Failure,
+		/// <summary>The intent could not be handled in the extension, and the app must be launched to handle it.</summary>
 		FailureRequiringAppLaunch,
 	}
 
+	/// <summary>Enumerates whether a user likes or dislikes a media item.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INMediaAffinityType : long {
+		/// <summary>The affinity is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The user likes the item.</summary>
 		Like,
+		/// <summary>The user dislikes the item.</summary>
 		Dislike,
 	}
 
+	/// <summary>Enumerates the kinds of destinations media can be added to.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INMediaDestinationType : long {
+		/// <summary>The destination type is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The user's media library.</summary>
 		Library,
+		/// <summary>A playlist.</summary>
 		Playlist,
 	}
 
+	/// <summary>Enumerates the ways a media request can refer to media.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INMediaReference : long {
+		/// <summary>The reference is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The media that's currently playing.</summary>
 		CurrentlyPlaying,
+		/// <summary>The user's own media.</summary>
 		[TV (14, 5), iOS (14, 5)]
 		[MacCatalyst (14, 5)]
 		My,
 	}
 
+	/// <summary>Enumerates the orders in which media can be sorted.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INMediaSortOrder : long {
+		/// <summary>The sort order is unknown.</summary>
 		Unknown = 0,
+		/// <summary>Newest first.</summary>
 		Newest,
+		/// <summary>Oldest first.</summary>
 		Oldest,
+		/// <summary>Best first.</summary>
 		Best,
+		/// <summary>Worst first.</summary>
 		Worst,
+		/// <summary>Most popular first.</summary>
 		Popular,
+		/// <summary>Least popular first.</summary>
 		Unpopular,
+		/// <summary>Trending items first.</summary>
 		Trending,
+		/// <summary>Recommended items first.</summary>
 		Recommended,
 	}
 
+	/// <summary>Enumerates the subscription states of a user of a media service.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INMediaUserContextSubscriptionStatus : long {
+		/// <summary>The subscription status is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The user isn't subscribed.</summary>
 		NotSubscribed,
+		/// <summary>The user is subscribed.</summary>
 		Subscribed,
 	}
 
+	/// <summary>Enumerates the reasons why a media item can't be played by a play-media intent.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INPlayMediaMediaItemUnsupportedReason : long {
+		/// <summary>The user must sign in first.</summary>
 		LoginRequired = 1,
+		/// <summary>A subscription is required.</summary>
 		SubscriptionRequired,
+		/// <summary>The media type isn't supported.</summary>
 		UnsupportedMediaType,
+		/// <summary>The device's explicit content settings don't allow this item.</summary>
 		ExplicitContentSettings,
+		/// <summary>The cellular data settings don't allow this item.</summary>
 		CellularDataSettings,
+		/// <summary>The item is restricted content.</summary>
 		RestrictedContent,
+		/// <summary>The service is unavailable.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		ServiceUnavailable,
+		/// <summary>The item isn't available in the user's region.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		RegionRestriction,
 	}
 
+	/// <summary>Enumerates the reasons why a playback speed can't be used by a play-media intent.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INPlayMediaPlaybackSpeedUnsupportedReason : long {
+		/// <summary>The speed is below the minimum.</summary>
 		BelowMinimum = 1,
+		/// <summary>The speed is above the maximum.</summary>
 		AboveMaximum,
 	}
 
+	/// <summary>Enumerates the locations in a playback queue where media can be added.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INPlaybackQueueLocation : long {
+		/// <summary>The location is unknown.</summary>
 		Unknown = 0,
+		/// <summary>Play now.</summary>
 		Now,
+		/// <summary>Play next.</summary>
 		Next,
+		/// <summary>Play later.</summary>
 		Later,
 	}
 
+	/// <summary>Enumerates the types of reservation actions.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INReservationActionType : long {
+		/// <summary>The action type is unknown.</summary>
 		Unknown = 0,
+		/// <summary>Check in for the reservation.</summary>
 		CheckIn,
 	}
 
+	/// <summary>Enumerates the statuses of a reservation.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INReservationStatus : long {
+		/// <summary>The status is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The reservation was canceled.</summary>
 		Canceled,
+		/// <summary>The reservation is pending.</summary>
 		Pending,
+		/// <summary>The reservation is on hold.</summary>
 		Hold,
+		/// <summary>The reservation is confirmed.</summary>
 		Confirmed,
 	}
 
+	/// <summary>Enumerates the response codes for a search-for-media intent.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INSearchForMediaIntentResponseCode : long {
+		/// <summary>No response code was specified.</summary>
 		Unspecified = 0,
+		/// <summary>The intent is ready to be handled.</summary>
 		Ready,
+		/// <summary>The intent must be continued in the app.</summary>
 		ContinueInApp,
+		/// <summary>The intent is being handled and is still in progress.</summary>
 		InProgress,
+		/// <summary>The intent was handled successfully.</summary>
 		Success,
+		/// <summary>The intent could not be handled.</summary>
 		Failure,
+		/// <summary>The intent could not be handled in the extension, and the app must be launched to handle it.</summary>
 		FailureRequiringAppLaunch,
 	}
 
+	/// <summary>Enumerates the reasons why a media item can't be used by a search-for-media intent.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INSearchForMediaMediaItemUnsupportedReason : long {
+		/// <summary>The user must sign in first.</summary>
 		LoginRequired = 1,
+		/// <summary>A subscription is required.</summary>
 		SubscriptionRequired,
+		/// <summary>The media type isn't supported.</summary>
 		UnsupportedMediaType,
+		/// <summary>The device's explicit content settings don't allow this item.</summary>
 		ExplicitContentSettings,
+		/// <summary>The cellular data settings don't allow this item.</summary>
 		CellularDataSettings,
+		/// <summary>The item is restricted content.</summary>
 		RestrictedContent,
+		/// <summary>The service is unavailable.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		ServiceUnavailable,
+		/// <summary>The item isn't available in the user's region.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		RegionRestriction,
 	}
 
+	/// <summary>Enumerates the reasons why a temporal event trigger can't be used by a set-task-attribute intent.</summary>
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INSetTaskAttributeTemporalEventTriggerUnsupportedReason : long {
+		/// <summary>The trigger time is in the past.</summary>
 		TimeInPast = 1,
+		/// <summary>The recurrence of the trigger is invalid.</summary>
 		InvalidRecurrence,
 	}
 
+	/// <summary>Enumerates the response codes for a snooze-tasks intent.</summary>
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INSnoozeTasksIntentResponseCode : long {
+		/// <summary>No response code was specified.</summary>
 		Unspecified = 0,
+		/// <summary>The intent is ready to be handled.</summary>
 		Ready,
+		/// <summary>The intent is being handled and is still in progress.</summary>
 		InProgress,
+		/// <summary>The intent was handled successfully.</summary>
 		Success,
+		/// <summary>The intent could not be handled.</summary>
 		Failure,
+		/// <summary>The intent could not be handled in the extension, and the app must be launched to handle it.</summary>
 		FailureRequiringAppLaunch,
 	}
 
+	/// <summary>Enumerates the reasons why a task can't be snoozed by a snooze-tasks intent.</summary>
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INSnoozeTasksTaskUnsupportedReason : long {
+		/// <summary>No matching tasks were found.</summary>
 		NoTasksFound = 1,
 	}
 
+	/// <summary>Enumerates the reasons why the requested call capability isn't supported by a start-call intent.</summary>
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INStartCallCallCapabilityUnsupportedReason : long {
+		/// <summary>Video calls aren't supported.</summary>
 		VideoCallUnsupported = 1,
+		/// <summary>The microphone isn't accessible.</summary>
 		MicrophoneNotAccessible,
+		/// <summary>The camera isn't accessible.</summary>
 		CameraNotAccessible,
 	}
 
+	/// <summary>Enumerates the reasons why a contact can't be called by a start-call intent.</summary>
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INStartCallContactUnsupportedReason : long {
+		/// <summary>No matching contact was found.</summary>
 		NoContactFound = 1,
+		/// <summary>Calling multiple contacts isn't supported.</summary>
 		MultipleContactsUnsupported,
+		/// <summary>The contact has no handle with the requested label.</summary>
 		NoHandleForLabel,
+		/// <summary>The contact's handle is invalid.</summary>
 		InvalidHandle,
+		/// <summary>MMI or USSD codes aren't supported.</summary>
 		UnsupportedMmiUssd,
+		/// <summary>There is no call history to redial from.</summary>
 		NoCallHistoryForRedial,
+		/// <summary>There is no usable handle to redial.</summary>
 		NoUsableHandleForRedial,
+		/// <summary>The user must authenticate in the app first.</summary>
 		[NoTV, NoMac, iOS (17, 0), MacCatalyst (17, 0)]
 		RequiringInAppAuthentication,
 	}
 
+	/// <summary>Enumerates the response codes for a start-call intent.</summary>
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INStartCallIntentResponseCode : long {
+		/// <summary>No response code was specified.</summary>
 		Unspecified = 0,
+		/// <summary>The intent is ready to be handled.</summary>
 		Ready,
+		/// <summary>The intent must be continued in the app.</summary>
 		ContinueInApp,
+		/// <summary>The user must confirm before the call starts.</summary>
 		UserConfirmationRequired,
+		/// <summary>The intent could not be handled.</summary>
 		Failure,
+		/// <summary>The intent could not be handled in the extension, and the app must be launched to handle it.</summary>
 		FailureRequiringAppLaunch,
+		/// <summary>The calling service isn't available.</summary>
 		FailureCallingServiceNotAvailable,
+		/// <summary>The app doesn't support calling this contact.</summary>
 		FailureContactNotSupportedByApp,
+		/// <summary>Airplane mode is enabled.</summary>
 		FailureAirplaneModeEnabled,
+		/// <summary>The call couldn't be handed off.</summary>
 		FailureUnableToHandOff,
+		/// <summary>The app must be configured before calls can be made.</summary>
 		FailureAppConfigurationRequired,
+		/// <summary>A call is already in progress.</summary>
 		FailureCallInProgress,
+		/// <summary>A call is currently ringing.</summary>
 		[Deprecated (PlatformName.iOS, 16, 0)]
 		[Deprecated (PlatformName.MacCatalyst, 16, 0)]
 		FailureCallRinging,
+		/// <summary>The call can't start until the user signs in to the app.</summary>
 		[NoTV, NoMac, iOS (17, 0), MacCatalyst (17, 0)]
 		ResponseCode,
 	}
 
+	/// <summary>Enumerates the priorities of a task.</summary>
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INTaskPriority : long {
+		/// <summary>The priority is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The task isn't flagged.</summary>
 		NotFlagged,
+		/// <summary>The task is flagged.</summary>
 		Flagged,
 	}
 
+	/// <summary>Enumerates the scheduling categories to match when searching for tasks. Combine values to search more than one category.</summary>
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INTemporalEventTriggerTypeOptions : ulong {
+		/// <summary>Match tasks that aren't scheduled.</summary>
 		NotScheduled = (1uL << 0),
+		/// <summary>Match tasks that are scheduled once.</summary>
 		ScheduledNonRecurring = (1uL << 1),
+		/// <summary>Match tasks that are scheduled to recur.</summary>
 		ScheduledRecurring = (1uL << 2),
 	}
 
+	/// <summary>Enumerates the categories of ticketed events.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INTicketedEventCategory : long {
+		/// <summary>The category is unknown.</summary>
 		Unknown = 0,
+		/// <summary>A movie.</summary>
 		Movie,
 	}
 
+	/// <summary>Enumerates the response codes for an update-media-affinity intent.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INUpdateMediaAffinityIntentResponseCode : long {
+		/// <summary>No response code was specified.</summary>
 		Unspecified = 0,
+		/// <summary>The intent is ready to be handled.</summary>
 		Ready,
+		/// <summary>The intent is being handled and is still in progress.</summary>
 		InProgress,
+		/// <summary>The intent was handled successfully.</summary>
 		Success,
+		/// <summary>The intent could not be handled.</summary>
 		Failure,
+		/// <summary>The intent could not be handled in the extension, and the app must be launched to handle it.</summary>
 		FailureRequiringAppLaunch,
 	}
 
+	/// <summary>Enumerates the reasons why a media item can't be used by an update-media-affinity intent.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INUpdateMediaAffinityMediaItemUnsupportedReason : long {
+		/// <summary>The user must sign in first.</summary>
 		LoginRequired = 1,
+		/// <summary>A subscription is required.</summary>
 		SubscriptionRequired,
+		/// <summary>The media type isn't supported.</summary>
 		UnsupportedMediaType,
+		/// <summary>The device's explicit content settings don't allow this item.</summary>
 		ExplicitContentSettings,
+		/// <summary>The cellular data settings don't allow this item.</summary>
 		CellularDataSettings,
+		/// <summary>The item is restricted content.</summary>
 		RestrictedContent,
+		/// <summary>The service is unavailable.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		ServiceUnavailable,
+		/// <summary>The item isn't available in the user's region.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		RegionRestriction,
 	}
 
+	/// <summary>Enumerates the reasons why a media destination can't be used by an add-media intent.</summary>
 	[TV (14, 0), NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INAddMediaMediaDestinationUnsupportedReason : long {
+		/// <summary>No playlist with the given name was found.</summary>
 		PlaylistNameNotFound = 1,
+		/// <summary>The playlist can't be edited.</summary>
 		PlaylistNotEditable = 2,
 	}
 
+	/// <summary>Enumerates the days of the week. Values can be combined.</summary>
 	[Flags]
 	[NoTV, NoMac, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum INDayOfWeekOptions : ulong {
+		/// <summary>Monday.</summary>
 		Monday = (1uL << 0),
+		/// <summary>Tuesday.</summary>
 		Tuesday = (1uL << 1),
+		/// <summary>Wednesday.</summary>
 		Wednesday = (1uL << 2),
+		/// <summary>Thursday.</summary>
 		Thursday = (1uL << 3),
+		/// <summary>Friday.</summary>
 		Friday = (1uL << 4),
+		/// <summary>Saturday.</summary>
 		Saturday = (1uL << 5),
+		/// <summary>Sunday.</summary>
 		Sunday = (1uL << 6),
 	}
 
+	/// <summary>Enumerates the response codes for a list-cars intent.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum INListCarsIntentResponseCode : long {
+		/// <summary>No response code was specified.</summary>
 		Unspecified = 0,
+		/// <summary>The intent is ready to be handled.</summary>
 		Ready,
+		/// <summary>The intent is being handled and is still in progress.</summary>
 		InProgress,
+		/// <summary>The intent was handled successfully.</summary>
 		Success,
+		/// <summary>The intent could not be handled.</summary>
 		Failure,
+		/// <summary>The intent could not be handled in the extension, and the app must be launched to handle it.</summary>
 		FailureRequiringAppLaunch,
 	}
 
+	/// <summary>Enumerates the types of outgoing messages.</summary>
 	[NoTV, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum INOutgoingMessageType : long {
+		/// <summary>The message type is unknown.</summary>
 		Unknown = 0,
+		/// <summary>A text message.</summary>
 		Text,
+		/// <summary>An audio message.</summary>
 		Audio,
 	}
 
+	/// <summary>Enumerates the kinds of activities a shortcut is suggested for. Values can be combined.</summary>
 	[Flags]
 	[NoTV, NoMac, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum INShortcutAvailabilityOptions : ulong {
+		/// <summary>Mindfulness.</summary>
 		Mindfulness = (1uL << 0),
+		/// <summary>Journaling.</summary>
 		Journaling = (1uL << 1),
+		/// <summary>Music.</summary>
 		Music = (1uL << 2),
+		/// <summary>Podcasts.</summary>
 		Podcasts = (1uL << 3),
+		/// <summary>Reading.</summary>
 		Reading = (1uL << 4),
+		/// <summary>Wrapping up the day.</summary>
 		WrapUpYourDay = (1uL << 5),
+		/// <summary>Yoga and stretching.</summary>
 		YogaAndStretching = (1uL << 6),
 	}
 
+	/// <summary>Enumerates the reasons why a call record can't be called back by a start-call intent.</summary>
 	[NoTV, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum INStartCallCallRecordToCallBackUnsupportedReason : long {
+		/// <summary>No matching call was found.</summary>
 		NoMatchingCall = 1,
 	}
 
+	/// <summary>Enumerates the response codes for an answer-call intent.</summary>
 	[NoTV, iOS (16, 2), MacCatalyst (16, 2)]
 	[Native]
 	public enum INAnswerCallIntentResponseCode : long {
+		/// <summary>No response code was specified.</summary>
 		Unspecified = 0,
+		/// <summary>The intent is ready to be handled.</summary>
 		Ready,
+		/// <summary>The intent must be continued in the app.</summary>
 		ContinueInApp,
+		/// <summary>The intent is being handled and is still in progress.</summary>
 		InProgress,
+		/// <summary>The intent was handled successfully.</summary>
 		Success,
+		/// <summary>The intent could not be handled.</summary>
 		Failure,
+		/// <summary>The intent could not be handled in the extension, and the app must be launched to handle it.</summary>
 		FailureRequiringAppLaunch,
 	}
 
+	/// <summary>Enumerates the response codes for a hang-up-call intent.</summary>
 	[NoTV, iOS (16, 2), MacCatalyst (16, 2)]
 	[Native]
 	public enum INHangUpCallIntentResponseCode : long {
+		/// <summary>No response code was specified.</summary>
 		Unspecified = 0,
+		/// <summary>The intent is ready to be handled.</summary>
 		Ready,
+		/// <summary>The intent is being handled and is still in progress.</summary>
 		InProgress,
+		/// <summary>The intent was handled successfully.</summary>
 		Success,
+		/// <summary>The intent could not be handled.</summary>
 		Failure,
+		/// <summary>The intent could not be handled in the extension, and the app must be launched to handle it.</summary>
 		FailureRequiringAppLaunch,
+		/// <summary>There is no call to hang up.</summary>
 		FailureNoCallToHangUp,
 	}
 
@@ -3301,61 +3544,81 @@ namespace Intents {
 		Swim,
 	}
 
+	/// <summary>Enumerates the connector types used to charge an electric car.</summary>
 	[iOS (14, 0), NoMac, NoTV]
 	[MacCatalyst (14, 0)]
 	enum INCarChargingConnectorType {
+		/// <summary>No connector type.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The J1772 connector.</summary>
 		[Field ("INCarChargingConnectorTypeJ1772")]
 		J1772,
 
+		/// <summary>The Combined Charging System (CCS) type 1 connector.</summary>
 		[Field ("INCarChargingConnectorTypeCCS1")]
 		Ccs1,
 
+		/// <summary>The Combined Charging System (CCS) type 2 connector.</summary>
 		[Field ("INCarChargingConnectorTypeCCS2")]
 		Ccs2,
 
+		/// <summary>The CHAdeMO connector.</summary>
 		[Field ("INCarChargingConnectorTypeCHAdeMO")]
 		ChaDeMo,
 
+		/// <summary>The GB/T AC connector.</summary>
 		[Field ("INCarChargingConnectorTypeGBTAC")]
 		Gbtac,
 
+		/// <summary>The GB/T DC connector.</summary>
 		[Field ("INCarChargingConnectorTypeGBTDC")]
 		Gbtdc,
 
+		/// <summary>The Tesla connector. This value is deprecated, use <see cref="F:Intents.INCarChargingConnectorType.NacsDC" /> instead.</summary>
 		[Deprecated (PlatformName.iOS, 17, 4, message: "Use 'INCarChargingConnectorType.NacsDc' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 17, 4, message: "Use 'INCarChargingConnectorType.NacsDc' instead.")]
 		[Field ("INCarChargingConnectorTypeTesla")]
 		Tesla,
 
+		/// <summary>The Mennekes connector.</summary>
 		[Field ("INCarChargingConnectorTypeMennekes")]
 		Mennekes,
 
+		/// <summary>The North American Charging Standard (NACS) DC connector.</summary>
 		[iOS (17, 4), MacCatalyst (17, 4)]
 		[Field ("INCarChargingConnectorTypeNACSDC")]
 		NacsDC,
 
+		/// <summary>The North American Charging Standard (NACS) AC connector.</summary>
 		[iOS (17, 4), MacCatalyst (17, 4)]
 		[Field ("INCarChargingConnectorTypeNACSAC")]
 		NacsAC,
 	}
 
+	/// <summary>Enumerates the types of message reactions.</summary>
 	[Native]
 	[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0), NoTV]
 	public enum INMessageReactionType : long {
+		/// <summary>The reaction type is unknown.</summary>
 		Unknown = 0,
+		/// <summary>An emoji reaction.</summary>
 		Emoji,
+		/// <summary>A generic reaction.</summary>
 		Generic,
 	}
 
+	/// <summary>Enumerates the types of stickers.</summary>
 	[Native]
 	[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0), NoTV]
 	public enum INStickerType : long {
+		/// <summary>The sticker type is unknown.</summary>
 		Unknown = 0,
+		/// <summary>An emoji sticker.</summary>
 		Emoji,
+		/// <summary>A generic sticker.</summary>
 		Generic,
 	}
 
@@ -8699,14 +8962,21 @@ namespace Intents {
 		void ConfirmShareFocusStatus (INShareFocusStatusIntent intent, Action<INShareFocusStatusIntentResponse> completion);
 	}
 
+	/// <summary>Enumerates the response codes for a share-focus-status intent.</summary>
 	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum INShareFocusStatusIntentResponseCode : long {
+		/// <summary>No response code was specified.</summary>
 		Unspecified = 0,
+		/// <summary>The intent is ready to be handled.</summary>
 		Ready,
+		/// <summary>The intent is being handled and is still in progress.</summary>
 		InProgress,
+		/// <summary>The intent was handled successfully.</summary>
 		Success,
+		/// <summary>The intent could not be handled.</summary>
 		Failure,
+		/// <summary>The intent could not be handled in the extension, and the app must be launched to handle it.</summary>
 		FailureRequiringAppLaunch,
 	}
 
@@ -14375,46 +14645,77 @@ namespace Intents {
 		INFlight Flight { get; }
 	}
 
+	/// <summary>Enumerates the authorization states for sharing the Focus status.</summary>
 	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
 	[Native]
 	public enum INFocusStatusAuthorizationStatus : long {
+		/// <summary>The user hasn't yet decided whether to allow access.</summary>
 		NotDetermined = 0,
+		/// <summary>Access is restricted, and the user can't change it.</summary>
 		Restricted,
+		/// <summary>The user denied access.</summary>
 		Denied,
+		/// <summary>The user granted access.</summary>
 		Authorized,
 	}
 
+	/// <summary>Enumerates the response codes for an unsend-messages intent.</summary>
 	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum INUnsendMessagesIntentResponseCode : long {
+		/// <summary>No response code was specified.</summary>
 		Unspecified = 0,
+		/// <summary>The intent is ready to be handled.</summary>
 		Ready,
+		/// <summary>The intent is being handled and is still in progress.</summary>
 		InProgress,
+		/// <summary>The intent was handled successfully.</summary>
 		Success,
+		/// <summary>The intent could not be handled.</summary>
 		Failure,
+		/// <summary>The intent could not be handled in the extension, and the app must be launched to handle it.</summary>
 		FailureRequiringAppLaunch,
+		/// <summary>The message wasn't found.</summary>
 		FailureMessageNotFound,
+		/// <summary>The message can no longer be unsent because the time limit has passed.</summary>
 		FailurePastUnsendTimeLimit,
+		/// <summary>This type of message isn't supported.</summary>
 		FailureMessageTypeUnsupported,
+		/// <summary>The messaging service doesn't support this action.</summary>
 		FailureUnsupportedOnService,
+		/// <summary>The messaging service isn't available.</summary>
 		FailureMessageServiceNotAvailable,
+		/// <summary>The intent could not be handled because the user must authenticate in the app first.</summary>
 		FailureRequiringInAppAuthentication,
 	}
 
+	/// <summary>Enumerates the response codes for an edit-message intent.</summary>
 	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum INEditMessageIntentResponseCode : long {
+		/// <summary>No response code was specified.</summary>
 		Unspecified = 0,
+		/// <summary>The intent is ready to be handled.</summary>
 		Ready,
+		/// <summary>The intent is being handled and is still in progress.</summary>
 		InProgress,
+		/// <summary>The intent was handled successfully.</summary>
 		Success,
+		/// <summary>The intent could not be handled.</summary>
 		Failure,
+		/// <summary>The intent could not be handled in the extension, and the app must be launched to handle it.</summary>
 		FailureRequiringAppLaunch,
+		/// <summary>The message to edit wasn't found.</summary>
 		FailureMessageNotFound,
+		/// <summary>The message can no longer be edited because the edit time limit has passed.</summary>
 		FailurePastEditTimeLimit,
+		/// <summary>This type of message can't be edited.</summary>
 		FailureMessageTypeUnsupported,
+		/// <summary>The messaging service doesn't support editing.</summary>
 		FailureUnsupportedOnService,
+		/// <summary>The messaging service isn't available.</summary>
 		FailureMessageServiceNotAvailable,
+		/// <summary>The intent could not be handled because the user must authenticate in the app first.</summary>
 		FailureRequiringInAppAuthentication,
 	}
 

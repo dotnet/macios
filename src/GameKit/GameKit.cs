@@ -295,18 +295,12 @@ namespace GameKit {
 	}
 
 	// NSInteger -> GKMatch.h
-	/// <summary>An enumeration that allows data transmission to trade off speed for reliability.</summary>
-	/// <remarks>To be added.</remarks>
-	[Deprecated (PlatformName.iOS, 7, 0)]
-	[Deprecated (PlatformName.TvOS, 9, 0)]
-	[Deprecated (PlatformName.MacOSX, 10, 10)]
-	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
+	/// <summary>Specifies how a <see cref="GKMatch" /> sends data to other players.</summary>
 	[Native]
 	public enum GKMatchSendDataMode : long {
-		/// <summary>Slower, but rebroadcast until received. Reliable data is guaranteed to arrive in order of transmission.</summary>
-		///         <altmember cref="GameKit.GKSendDataMode" />
+		/// <summary>Retries until the recipients receive the data or the connection times out. Recipients receive data in the order it was sent.</summary>
 		Reliable,
-		/// <summary>Fast, but not guaranteed to arrive and may arrive out of order.</summary>
+		/// <summary>Sends the data once without retrying. It may be lost or arrive out of order.</summary>
 		Unreliable,
 	}
 
@@ -532,48 +526,66 @@ namespace GameKit {
 		NoAnswer = 5,
 	}
 
+	/// <summary>Enumerates the locations of the Game Center access point on the screen.</summary>
 	[TV (14, 0)]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum GKAccessPointLocation : long {
+		/// <summary>The top leading corner.</summary>
 		TopLeading,
+		/// <summary>The top trailing corner.</summary>
 		TopTrailing,
+		/// <summary>The bottom leading corner.</summary>
 		BottomLeading,
+		/// <summary>The bottom trailing corner.</summary>
 		BottomTrailing,
 	}
 
+	/// <summary>Enumerates the types of a leaderboard.</summary>
 	[TV (14, 0)]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum GKLeaderboardType : long {
+		/// <summary>A leaderboard that doesn't reset.</summary>
 		Classic,
+		/// <summary>A leaderboard that resets on a regular schedule.</summary>
 		Recurring,
 	}
 
+	/// <summary>Enumerates the modes used to find players for a match.</summary>
 	[TV (14, 0)]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum GKMatchmakingMode : long {
+		/// <summary>Finds players using all available methods.</summary>
 		Default = 0,
+		/// <summary>Finds nearby players only.</summary>
 		NearbyOnly = 1,
+		/// <summary>Finds players using automatch only.</summary>
 		AutomatchOnly = 2,
+		/// <summary>Finds players using invitations only.</summary>
 		[TV (15, 0)]
 		[iOS (15, 0)]
 		[MacCatalyst (15, 0)]
 		InviteOnly = 3,
 	}
 
+	/// <summary>Enumerates the status of the authorization to access the friends of the local player.</summary>
 	[TV (14, 5)]
 	[iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Native]
 	public enum GKFriendsAuthorizationStatus : long {
+		/// <summary>The user hasn't been asked yet.</summary>
 		NotDetermined = 0,
+		/// <summary>Access is restricted, for example by parental controls.</summary>
 		Restricted,
+		/// <summary>The user denied access.</summary>
 		Denied,
+		/// <summary>The user authorized access.</summary>
 		Authorized,
 	}
 }

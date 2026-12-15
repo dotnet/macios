@@ -1429,10 +1429,11 @@ namespace AudioUnit {
 		Linear = 3,
 	}
 
+	/// <summary>Enumerates the rendering options of an input bus of the spatial mixer audio unit.</summary>
 	public enum AUSpatialMixerRenderingFlags : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Applies an interaural delay, the difference in arrival time of a sound between the left and right ears.</summary>
 		InterAuralDelay = (1 << 0),
-		/// <summary>To be added.</summary>
+		/// <summary>Attenuates the sound based on its distance from the listener.</summary>
 		DistanceAttenuation = (1 << 2),
 	}
 

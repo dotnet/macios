@@ -33,8 +33,34 @@ namespace Cecil.Tests {
 		// We look into these assemblies, and treat any other assembly as a boundary.
 		static readonly HashSet<string> OurAssemblies = new () {
 			"Xamarin.MacDev.Tasks",
-			"Xamarin.Apple.Tools.MaciOS",
+			"Microsoft.Apple.Tools.MaciOS",
 			"assembly-preparer",
+		};
+
+		// Static readonly fields in Microsoft.Apple.Tools.MaciOS (the property list code) that are safe to share:
+		// they're initialized once and never modified afterwards.
+		static readonly HashSet<string> AllowedStaticFields = new () {
+			// Shared, read-only byte arrays.
+			"Xamarin.MacDev.PData::Empty",
+			"Xamarin.MacDev.PDictionary::BeginMarkerBytes",
+			"Xamarin.MacDev.PDictionary::EndMarkerBytes",
+			"Xamarin.MacDev.PropertyListFormat/BinaryFormat::BPLIST_MAGIC",
+			"Xamarin.MacDev.PropertyListFormat/BinaryFormat::BPLIST_VERSION",
+			// Format instances without any state (the state is in a separate context object for each read or write).
+			"Xamarin.MacDev.PropertyListFormat::Binary",
+			"Xamarin.MacDev.PropertyListFormat::Json",
+			"Xamarin.MacDev.PropertyListFormat::Xml",
+			// A stateless comparer, a constant DateTime value, and thread-safe Encoding instances.
+			"Xamarin.MacDev.PropertyListFormat/BinaryFormat/Context/PObjectEqualityComparer::Instance",
+			"Xamarin.MacDev.PropertyListFormat/BinaryFormat/Context::AppleEpoch",
+			"Xamarin.MacDev.PropertyListFormat/JsonFormat::outputEncoding",
+			"Xamarin.MacDev.PropertyListFormat/XmlFormat::outputEncoding",
+		};
+
+		// Calling method -> banned API it may call.
+		static readonly Dictionary<string, string> AllowedBannedCalls = new () {
+			// Prints the exception when the input isn't valid XML. This is only diagnostic output, and Console is thread-safe.
+			{ "Xamarin.MacDev.PropertyListFormat/XmlFormat::StartReading", "System.Console::WriteLine" },
 		};
 
 		// Type name -> member names (an empty array means every member).
@@ -289,6 +315,21 @@ namespace Cecil.Tests {
 					tool.EndsWith (".StronglyTypedResourceBuilder", StringComparison.Ordinal));
 			}
 
+			static string GetName (IMemberDefinition member)
+			{
+				return $"{member.DeclaringType.FullName}::{member.Name}";
+			}
+
+			static bool IsAllowedStaticField (FieldDefinition field)
+			{
+				return field.IsInitOnly && AllowedStaticFields.Contains (GetName (field));
+			}
+
+			static bool IsAllowedBannedCall (MethodDefinition caller, MethodReference callee)
+			{
+				return AllowedBannedCalls.TryGetValue (GetName (caller), out var allowed) && allowed == $"{callee.DeclaringType.FullName}::{callee.Name}";
+			}
+
 			static bool IsBanned (MethodReference method)
 			{
 				if (method.Name == "set_Culture" && method.DeclaringType.Resolve () is TypeDefinition type && IsResourceClass (type))
@@ -442,7 +483,7 @@ namespace Cecil.Tests {
 						case FieldReference fr when ins.OpCode == OpCodes.Ldsfld || ins.OpCode == OpCodes.Stsfld || ins.OpCode == OpCodes.Ldsflda:
 							var field = fr.Resolve ();
 							Assert.That (field, Is.Not.Null, $"Could not resolve {fr.FullName}");
-							if (IsOurs (field) && !IsInCompilerGeneratedType (field) && !IsResourceClass (field.DeclaringType))
+							if (IsOurs (field) && !IsInCompilerGeneratedType (field) && !IsResourceClass (field.DeclaringType) && !IsAllowedStaticField (field))
 								Report (method, $"accesses the static field {field.FullName}");
 							break;
 						case MethodReference mr:
@@ -451,7 +492,7 @@ namespace Cecil.Tests {
 								foreach (var argument in genericMethod.GenericArguments)
 									InstantiateTypeArgument (argument, method);
 							}
-							if (IsBanned (mr)) {
+							if (IsBanned (mr) && !IsAllowedBannedCall (method, mr)) {
 								Report (method, $"calls {mr.FullName}");
 								break;
 							}

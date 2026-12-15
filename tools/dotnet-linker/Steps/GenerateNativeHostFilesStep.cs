@@ -30,6 +30,8 @@ namespace Xamarin.Linker {
 		readonly HashSet<string> typeNames = new HashSet<string> (StringComparer.Ordinal);
 		// The structs whose fields are being mapped.
 		readonly HashSet<string> structsInProgress = new HashSet<string> (StringComparer.Ordinal);
+		// The structs that can't be declared in C. They're still forward-declared, so pointers to them work.
+		readonly HashSet<string> failedStructs = new HashSet<string> (StringComparer.Ordinal);
 
 		static readonly HashSet<string> cKeywords = new HashSet<string> (StringComparer.Ordinal) {
 			"auto", "break", "case", "char", "const", "continue", "default", "do", "double", "else", "enum", "extern",
@@ -194,10 +196,15 @@ namespace Xamarin.Linker {
 				return false;
 
 			var parameters = new List<string> ();
+			var parameterNames = new HashSet<string> (method.Parameters.Select (v => v.Name), StringComparer.Ordinal);
 			foreach (var p in method.Parameters) {
 				var name = string.IsNullOrEmpty (p.Name) ? $"p{p.Index}" : p.Name;
-				if (cKeywords.Contains (name))
-					name += "_";
+				if (cKeywords.Contains (name)) {
+					// Rename it, without clashing with the other parameters.
+					do {
+						name += "_";
+					} while (!parameterNames.Add (name));
+				}
 				if (!TryMapType (p.ParameterType, $"{method.Name}_{name}", out var parameterType, out failure))
 					return false;
 				// [In] pointers are read-only
@@ -219,6 +226,11 @@ namespace Xamarin.Linker {
 		bool TryMapType (TypeReference type, string nameHint, out string mapped, out string failure)
 		{
 			failure = "";
+			if (failedStructs.Contains (type.FullName)) {
+				mapped = "";
+				failure = type.FullName;
+				return false;
+			}
 			if (mappedTypes.TryGetValue (type, out mapped!))
 				return true;
 
@@ -349,9 +361,7 @@ namespace Xamarin.Linker {
 					if (isIncompleteStruct)
 						failure = type.FullName;
 					structsInProgress.Remove (type.FullName);
-					// Forget the struct, and any pointer to it that was mapped meanwhile.
-					foreach (var key in mappedTypes.Keys.Where (v => v.FullName == type.FullName || v.FullName.StartsWith (type.FullName + "*", StringComparison.Ordinal)).ToArray ())
-						mappedTypes.Remove (key);
+					failedStructs.Add (type.FullName);
 					return false;
 				}
 				AppendDocumentation (fields, field, "\t");

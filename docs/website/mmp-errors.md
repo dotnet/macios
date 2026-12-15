@@ -138,7 +138,7 @@ Errors and warnings are now documented on individual pages. See the [complete di
 - [MM0068](https://learn.microsoft.com/dotnet/ios/messages/mm0068): Invalid value for target framework: {0}.
 <a name="MM0071"></a>
 
-<a id="mm0071-unknown-platform--this-usually-indicates-a-bug-in-xamarinmac-please-file-a-bug-reporthttpsgithubcomdotnetmaciosissuesnew-with-a-test-case"></a>
+<a id="mm0071-unknown-platform--this-usually-indicates-a-bug-in-xamarinmac-please-file-a-bug-report-with-a-test-case"></a>
 
 - [MM0071](https://learn.microsoft.com/dotnet/ios/messages/mm0071): Unknown platform: *. This usually indicates a bug in Xamarin.Mac; please [file a bug report](https://github.com/dotnet/macios/issues/new) with a test case.
 <a name="MM0073"></a>
@@ -178,7 +178,7 @@ Errors and warnings are now documented on individual pages. See the [complete di
 - [MM0098](https://learn.microsoft.com/dotnet/ios/messages/mm0098): AOT compilation is only available on Unified
 <a name="MM0099"></a>
 
-<a id="mm0099-internal-error-0-please-file-a-bug-reporthttpsgithubcomdotnetmaciosissuesnew-with-a-test-case"></a>
+<a id="mm0099-internal-error-0-please-file-a-bug-report-with-a-test-case"></a>
 
 - [MM0099](https://learn.microsoft.com/dotnet/ios/messages/mm0099): Internal error {0}. Please [file a bug report](https://github.com/dotnet/macios/issues/new) with a test case.
 <a name="MM0114"></a>
@@ -544,7 +544,7 @@ Errors and warnings are now documented on individual pages. See the [complete di
 - [MM5101](https://learn.microsoft.com/dotnet/ios/messages/mm5101): Missing '{0}' compiler. Please install Xcode 'Command-Line Tools' component.
 <a name="MM5103"></a>
 
-<a id="mm5103-failed-to-compile-error-code---0-please-file-a-bug-reporthttpsgithubcomdotnetmaciosissuesnew-with-a-test-case"></a>
+<a id="mm5103-failed-to-compile-error-code---0-please-file-a-bug-report-with-a-test-case"></a>
 
 - [MM5103](https://learn.microsoft.com/dotnet/ios/messages/mm5103): Failed to compile. Error code - {0}. Please [file a bug report](https://github.com/dotnet/macios/issues/new) with a test case.
 

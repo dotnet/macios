@@ -1327,20 +1327,21 @@ namespace AudioUnit {
 		Linear = 3,
 	}
 
+	/// <summary>Enumerates the rendering options of an input bus of the 3D mixer audio unit.</summary>
 	public enum AU3DMixerRenderingFlags : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Applies an interaural delay, the difference in arrival time of a sound between the left and right ears.</summary>
 		InterAuralDelay = (1 << 0),
-		/// <summary>To be added.</summary>
+		/// <summary>Applies a Doppler shift, based on the movement of the sound relative to the listener.</summary>
 		DopplerShift = (1 << 1),
-		/// <summary>To be added.</summary>
+		/// <summary>Attenuates the sound based on its distance from the listener.</summary>
 		DistanceAttenuation = (1 << 2),
-		/// <summary>To be added.</summary>
+		/// <summary>Applies a filter based on the distance of the sound from the listener.</summary>
 		DistanceFilter = (1 << 3),
-		/// <summary>To be added.</summary>
+		/// <summary>Diffuses the sound based on its distance from the listener.</summary>
 		DistanceDiffusion = (1 << 4),
-		/// <summary>To be added.</summary>
+		/// <summary>Attenuates the sound linearly based on its distance from the listener.</summary>
 		LinearDistanceAttenuation = (1 << 5),
-		/// <summary>To be added.</summary>
+		/// <summary>Uses a constant reverb blend, regardless of the distance of the sound from the listener.</summary>
 		ConstantReverbBlend = (1 << 6),
 	}
 

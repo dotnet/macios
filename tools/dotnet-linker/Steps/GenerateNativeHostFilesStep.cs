@@ -28,10 +28,8 @@ namespace Xamarin.Linker {
 		readonly StringBuilder typeDeclarations = new StringBuilder ();
 		readonly Dictionary<TypeReference, string> mappedTypes = new Dictionary<TypeReference, string> (new TypeReferenceComparer ());
 		readonly HashSet<string> typeNames = new HashSet<string> (StringComparer.Ordinal);
-		// The structs whose fields are being mapped.
-		readonly HashSet<string> structsInProgress = new HashSet<string> (StringComparer.Ordinal);
-		// The structs that can't be declared in C. They're still forward-declared, so pointers to them work.
-		readonly HashSet<string> failedStructs = new HashSet<string> (StringComparer.Ordinal);
+		// Whether a struct can be declared in C (see IsDeclarableStruct).
+		readonly Dictionary<string, bool> declarableStructs = new Dictionary<string, bool> (StringComparer.Ordinal);
 
 		static readonly HashSet<string> cKeywords = new HashSet<string> (StringComparer.Ordinal) {
 			"auto", "break", "case", "char", "const", "continue", "default", "do", "double", "else", "enum", "extern",
@@ -226,12 +224,6 @@ namespace Xamarin.Linker {
 		bool TryMapType (TypeReference type, string nameHint, out string mapped, out string failure)
 		{
 			failure = "";
-			// Structs that can't be declared in C, and pointers to them, can't be used (whether they're cached or not).
-			if (failedStructs.Contains (type.FullName.TrimEnd ('*'))) {
-				mapped = "";
-				failure = type.FullName;
-				return false;
-			}
 			if (mappedTypes.TryGetValue (type, out mapped!))
 				return true;
 
@@ -340,10 +332,7 @@ namespace Xamarin.Linker {
 		{
 			mapped = "";
 			failure = "";
-			// The C declaration would have a different layout for explicit layouts, packed structs, structs with
-			// a fixed size, and fields that aren't valid C identifiers (such as the backing fields of auto-properties).
-			var instanceFields = type.Fields.Where (v => !v.IsStatic).ToArray ();
-			if (type.IsExplicitLayout || type.PackingSize > 0 || type.ClassSize > 0 || instanceFields.Any (v => !IsValidCIdentifier (v.Name)) || IsInCycleWithFieldByValue (type)) {
+			if (!IsDeclarableStruct (type)) {
 				failure = type.FullName;
 				return false;
 			}
@@ -352,24 +341,17 @@ namespace Xamarin.Linker {
 			// Declare the struct before mapping its fields, because a field can point to the struct itself.
 			typeDeclarations.AppendLine ($"typedef struct {mapped} {mapped};");
 			mappedTypes [type] = mapped;
-			structsInProgress.Add (type.FullName);
 
 			var fields = new StringBuilder ();
-			foreach (var field in instanceFields) {
-				// A struct can't contain (by value) a struct that isn't completely declared yet (which happens if that struct points to this one).
-				var isIncompleteStruct = field.FieldType is not PointerType && structsInProgress.Contains (field.FieldType.FullName);
-				if (isIncompleteStruct || !TryMapType (field.FieldType, $"{GetCName (type)}_{field.Name}", out var fieldType, out failure)) {
-					if (isIncompleteStruct)
-						failure = type.FullName;
-					structsInProgress.Remove (type.FullName);
-					failedStructs.Add (type.FullName);
+			foreach (var field in type.Fields.Where (v => !v.IsStatic)) {
+				// IsDeclarableStruct checked that all the fields can be mapped, so this shouldn't fail.
+				if (!TryMapType (field.FieldType, $"{GetCName (type)}_{field.Name}", out var fieldType, out failure)) {
+					mappedTypes.Remove (type);
 					return false;
 				}
 				AppendDocumentation (fields, field, "\t");
 				fields.Append ('\t').Append (Declare (fieldType, field.Name)).AppendLine (";");
 			}
-
-			structsInProgress.Remove (type.FullName);
 
 			AppendDocumentation (typeDeclarations, type, "");
 			typeDeclarations.AppendLine ($"struct {mapped} {{");
@@ -378,10 +360,78 @@ namespace Xamarin.Linker {
 			return true;
 		}
 
-		// Returns true if the struct references itself (through its fields, and the fields' fields, etc.), and at least one of the
-		// fields on the way is a struct by value (not a pointer). For instance: struct A { B b; } and struct B { A* a; }.
-		// Declaring these in C requires ordering the declarations, which we don't do, so such structs aren't supported.
-		static bool IsInCycleWithFieldByValue (TypeDefinition type)
+		// Whether a struct can be declared in C. The C declaration would have a different layout for explicit layouts, packed structs,
+		// structs with a fixed size, and fields that aren't valid C identifiers (such as the backing fields of auto-properties).
+		// This only depends on the struct (and the structs it references), not on the
+		// order the exported functions are processed, so that adding or reordering exports doesn't change the header.
+		// A struct can be declared if it, and every struct it references (by value, through pointers, or in function pointer
+		// signatures), has a layout C can describe, and fields of supported types. Reference cycles that include a field by value
+		// (for instance struct A { B b; } and struct B { A* a; }) aren't supported, because that would require ordering the declarations.
+		bool IsDeclarableStruct (TypeDefinition type)
+		{
+			if (declarableStructs.TryGetValue (type.FullName, out var rv))
+				return rv;
+
+			rv = true;
+			var reachable = new Dictionary<string, TypeDefinition> (StringComparer.Ordinal) { { type.FullName, type } };
+			var pending = new Stack<TypeDefinition> ();
+			pending.Push (type);
+			while (pending.Count > 0 && rv) {
+				var current = pending.Pop ();
+				var fields = current.Fields.Where (v => !v.IsStatic).ToArray ();
+				if (current.IsExplicitLayout || current.PackingSize > 0 || current.ClassSize > 0 || fields.Any (v => !IsValidCIdentifier (v.Name))) {
+					rv = false;
+					break;
+				}
+				foreach (var field in fields) {
+					foreach (var referenced in GetReferencedTypes (field.FieldType)) {
+						if (referenced is null) {
+							rv = false;
+							break;
+						}
+						if (reachable.TryAdd (referenced.FullName, referenced))
+							pending.Push (referenced);
+					}
+					if (!rv)
+						break;
+				}
+			}
+
+			if (rv)
+				rv = !reachable.Values.Any (v => IsInCycleWithFieldByValue (v, reachable));
+
+			declarableStructs [type.FullName] = rv;
+			return rv;
+		}
+
+		// Returns the structs a field type references. A null entry means that the type isn't supported.
+		static IEnumerable<TypeDefinition?> GetReferencedTypes (TypeReference type)
+		{
+			while (type is PointerType pointer)
+				type = pointer.ElementType;
+			if (type is FunctionPointerType functionPointer) {
+				foreach (var t in GetReferencedTypes (functionPointer.ReturnType))
+					yield return t;
+				foreach (var p in functionPointer.Parameters) {
+					foreach (var t in GetReferencedTypes (p.ParameterType))
+						yield return t;
+				}
+				yield break;
+			}
+			if (type.Namespace == "System" && TryMapSystemType (type.Name, out _))
+				yield break;
+			var td = type.Resolve ();
+			// Primitive types that aren't mapped above (bool, char) aren't supported.
+			if (td is null || type.IsGenericInstance || td.HasGenericParameters || !td.IsValueType || td.IsPrimitive) {
+				yield return null;
+				yield break;
+			}
+			if (!td.IsEnum)
+				yield return td;
+		}
+
+		// Returns true if the struct references itself through a path that includes a struct field by value.
+		static bool IsInCycleWithFieldByValue (TypeDefinition type, Dictionary<string, TypeDefinition> structs)
 		{
 			var visited = new HashSet<(string, bool)> ();
 			var pending = new Stack<(TypeDefinition Type, bool ByValue)> ();
@@ -389,24 +439,19 @@ namespace Xamarin.Linker {
 			while (pending.Count > 0) {
 				var (current, byValue) = pending.Pop ();
 				foreach (var field in current.Fields.Where (v => !v.IsStatic)) {
-					var fieldType = field.FieldType;
-					var fieldByValue = byValue;
-					if (fieldType is PointerType) {
-						while (fieldType is PointerType pointer)
-							fieldType = pointer.ElementType;
-					} else {
-						fieldByValue = true;
+					// A field is by value if it's a struct (not a pointer, nor a function pointer).
+					var fieldByValue = byValue || (field.FieldType is not PointerType && field.FieldType is not FunctionPointerType);
+					foreach (var referenced in GetReferencedTypes (field.FieldType)) {
+						if (referenced is null || !structs.ContainsKey (referenced.FullName))
+							continue;
+						if (referenced.FullName == type.FullName) {
+							if (fieldByValue)
+								return true;
+							continue;
+						}
+						if (visited.Add ((referenced.FullName, fieldByValue)))
+							pending.Push ((referenced, fieldByValue));
 					}
-					var td = fieldType.Resolve ();
-					if (td is null || !td.IsValueType || td.IsEnum || td.IsPrimitive)
-						continue;
-					if (td.FullName == type.FullName) {
-						if (fieldByValue)
-							return true;
-						continue;
-					}
-					if (visited.Add ((td.FullName, fieldByValue)))
-						pending.Push ((td, fieldByValue));
 				}
 			}
 			return false;

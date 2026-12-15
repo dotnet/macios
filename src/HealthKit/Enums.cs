@@ -750,11 +750,11 @@ namespace HealthKit {
 	public enum HKVO2MaxTestType : long {
 		/// <summary>The user exercised to their physical limit, and their actual VO2 max was measured.</summary>
 		MaxExercise = 1,
-		/// <summary>A specific test protocol was used to calculate and correlate a predicted VO2 max.</summary>
+		/// <summary>The VO2 max value was estimated from low-intensity exercise.</summary>
 		PredictionSubMaxExercise,
-		/// <summary>A non-exercise equation based on user metrics was used to calculate a predicted VO2 max.</summary>
+		/// <summary>The VO2 max value was estimated without exercise, using an equation based on user metrics.</summary>
 		PredictionNonExercise,
-		/// <summary>A step test protocol was used to calculate and correlate a predicted VO2 max.</summary>
+		/// <summary>The VO2 max value was estimated from a step test.</summary>
 		[iOS (26, 0), TV (26, 0), MacCatalyst (26, 0), Mac (26, 0)]
 		PredictionStepTest,
 	}

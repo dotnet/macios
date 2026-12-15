@@ -116,6 +116,7 @@ namespace Photos {
 		/// <summary>The collection is a regular folder.</summary>
 		RegularFolder = 100,
 
+		/// <summary>The collection is the root folder, which contains all the top-level albums and folders in the photo library.</summary>
 		[TV (27, 0), Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 		RootFolder = 101,
 
@@ -124,7 +125,7 @@ namespace Photos {
 		/// <summary>The collection is a smart folder of faces.</summary>
 		SmartFolderFaces = 201,
 
-		/// <summary>The collection subtype is unspecified.</summary>
+		/// <summary>Matches any collection list subtype. Use this value when fetching collection lists of any subtype.</summary>
 		Any = Int64.MaxValue,
 	}
 

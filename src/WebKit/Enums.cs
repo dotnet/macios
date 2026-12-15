@@ -174,20 +174,21 @@ namespace WebKit {
 		Any = UInt64.MaxValue,
 	}
 
+	/// <summary>Enumerates the types of actions that can cause navigation in a legacy <see cref="WebView" />.</summary>
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Native]
 	public enum WebNavigationType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>A link was clicked.</summary>
 		LinkClicked,
-		/// <summary>To be added.</summary>
+		/// <summary>A form was submitted.</summary>
 		FormSubmitted,
-		/// <summary>To be added.</summary>
+		/// <summary>The user went back or forward.</summary>
 		BackForward,
-		/// <summary>To be added.</summary>
+		/// <summary>The user reloaded the page.</summary>
 		Reload,
-		/// <summary>To be added.</summary>
+		/// <summary>A form was submitted again, because the user went back, went forward or reloaded the page.</summary>
 		FormResubmitted,
-		/// <summary>To be added.</summary>
+		/// <summary>Navigation is taking place for some other reason.</summary>
 		Other,
 	}
 

@@ -51782,7 +51782,6 @@ T:WebKit.WebFrame
 T:WebKit.WebFrameView
 T:WebKit.WebHistory
 T:WebKit.WebHistoryItem
-T:WebKit.WebNavigationType
 T:WebKit.WebPreferences
 T:WebKit.WebResource
 T:WebKit.WebResourceIdentifierRequest

@@ -73,7 +73,7 @@ This file contains MSBuild targets that support building Xcode framework project
         <SourceFileList>$(BaseIntermediateOutputPath)xcode-source-files/%(SchemeName)-$(_XcodeProjectHash).items</SourceFileList>
       </XcodeProject>
       <_XcodeProjectZipOutputs Include="%(XcodeProject.OutputPath)xcframeworks/%(XcodeProject.SchemeName)$(TargetPlatformIdentifier).xcframework.zip"
-          Condition="$([MSBuild]::IsOSPlatform('windows'))" />
+          Condition="$([MSBuild]::IsOSPlatform('windows')) and '$(_CanOutputAppBundle)' != 'true'" />
     </ItemGroup>
   </Target>
 
@@ -84,7 +84,7 @@ This file contains MSBuild targets that support building Xcode framework project
         Error="true"
         Condition=" '$(IsMacEnabled)' != 'true' " />
     <PropertyGroup>
-      <_XcodeProjectNativeReferenceSuffix Condition="$([MSBuild]::IsOSPlatform('windows'))">.zip</_XcodeProjectNativeReferenceSuffix>
+      <_XcodeProjectNativeReferenceSuffix Condition="$([MSBuild]::IsOSPlatform('windows')) and '$(_CanOutputAppBundle)' != 'true'">.zip</_XcodeProjectNativeReferenceSuffix>
     </PropertyGroup>
   </Target>
 
@@ -146,9 +146,10 @@ This file contains MSBuild targets that support building Xcode framework project
         XcArchivePath="%(XcodeProject.OutputPath)archives" >
     </CreateXcFramework>
 
+    <!-- Zip on the Mac (the task runs remotely) and copy the zip to Windows, but only for libraries: apps use the xcframework directly on the Mac -->
     <Zip
         SessionId="$(BuildSessionId)"
-        Condition="$([MSBuild]::IsOSPlatform('windows'))"
+        Condition="$([MSBuild]::IsOSPlatform('windows')) and '$(_CanOutputAppBundle)' != 'true'"
         OutputFile="%(XcodeProject.OutputPath)xcframeworks/%(XcodeProject.SchemeName)$(TargetPlatformIdentifier).xcframework.zip"
         Sources="%(XcodeProject.OutputPath)xcframeworks/%(XcodeProject.SchemeName)$(TargetPlatformIdentifier).xcframework"
         WorkingDirectory="%(XcodeProject.OutputPath)xcframeworks" />

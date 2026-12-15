@@ -16621,17 +16621,17 @@ namespace AVFoundation {
 		NSString Rdd18UserItemsKey { get; }
 	}
 
-	/// <summary>Provides a read-only view of user-defined SMPTE RDD 18 ancillary metadata.</summary>
+	/// <summary>Provides dictionary access to user-defined SMPTE RDD 18 ancillary metadata.</summary>
 	[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 	[StrongDictionary ("AVCaptureAncillaryDataUserKeys")]
 	interface AVCaptureAncillaryDataUserData {
-		/// <summary>Gets the ancillary data instance identifier, or <see langword="null" /> if it is absent.</summary>
+		/// <summary>Gets or sets the ancillary data instance identifier.</summary>
 		NSUuid Rdd18InstanceUid { get; set; }
 
-		/// <summary>Gets the User Defined Acquisition Metadata set version, or <see langword="null" /> if it is absent.</summary>
+		/// <summary>Gets or sets the User Defined Acquisition Metadata set version.</summary>
 		ushort Rdd18UdamSetVersion { get; set; }
 
-		/// <summary>Gets the dictionary of user tags and their values, or <see langword="null" /> if it is absent.</summary>
+		/// <summary>Gets or sets the dictionary of user tags and their values.</summary>
 		NSDictionary Rdd18UserItems { get; set; }
 	}
 
@@ -21637,9 +21637,7 @@ namespace AVFoundation {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		NSString AVVideoTransferFunction { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the YCbCr conversion matrix for the video color properties.</summary>
 		NSString AVVideoYCbCrMatrix { get; set; }
 	}
 
@@ -24783,14 +24781,10 @@ namespace AVFoundation {
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	interface AVContentKeySessionServerPlaybackContextOptions {
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the supported content protection protocol versions for creating a server playback context.</summary>
 		NSNumber [] ProtocolVersions { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the server challenge data used to create a server playback context.</summary>
 		NSData ServerChallenge { get; set; }
 	}
 

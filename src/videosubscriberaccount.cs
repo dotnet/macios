@@ -128,24 +128,16 @@ namespace VideoSubscriberAccount {
 	[StrongDictionary ("VSErrorInfoKeys")]
 	interface VSErrorInfo {
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the SAML response associated with the error.</summary>
 		string SamlResponse { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the SAML response status associated with the error.</summary>
 		string SamlResponseStatus { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the identifier of the unsupported account provider associated with the error.</summary>
 		string UnsupportedProviderIdentifier { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the account provider response associated with the error.</summary>
 		string AccountProviderResponse { get; set; }
 	}
 

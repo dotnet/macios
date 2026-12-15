@@ -111,6 +111,7 @@ namespace CoreBluetooth {
 		[NoMac]
 		[MacCatalyst (13, 1)]
 		bool RequiresAncs { get; set; }
+		/// <summary>Gets or sets whether to reconnect automatically when the peripheral disconnects.</summary>
 		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 		bool EnableAutoReconnect { get; set; }
 	}

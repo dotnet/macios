@@ -311,10 +311,9 @@ namespace AVFoundation {
 			}
 		}
 
-		/// <summary>Represents channel layout information for playback.</summary>
-		///         <value>
-		///         </value>
-		///         <remarks>The property uses constant AVChannelLayoutKey value to access the underlying dictionary.</remarks>
+		/// <summary>Gets or sets the audio channel layout.</summary>
+		/// <value>The channel layout, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
+		/// <remarks>The layout is stored as data under the AVChannelLayoutKey dictionary key.</remarks>
 		public AudioChannelLayout? ChannelLayout {
 			get {
 				var data = GetNativeValue<NSData> (AVAudioSettings.AVChannelLayoutKey);

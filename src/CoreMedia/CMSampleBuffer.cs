@@ -1151,9 +1151,8 @@ namespace CoreMedia {
 		}
 
 #if !MONOMAC
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the reason a video frame was dropped.</summary>
+		/// <value>The dropped frame reason, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the attachment.</value>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[UnsupportedOSPlatform ("macos")]
@@ -1167,9 +1166,9 @@ namespace CoreMedia {
 			}
 		}
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the lens stabilization status for a still image.</summary>
+		/// <value>The lens stabilization status, or <see cref="LensStabilizationStatus.None" /> if the attachment is absent or unrecognized. Setting <see cref="LensStabilizationStatus.None" /> removes the attachment.</value>
+		/// <exception cref="ArgumentOutOfRangeException">The assigned value is not a defined <see cref="LensStabilizationStatus" /> value.</exception>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]

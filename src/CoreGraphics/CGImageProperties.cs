@@ -244,9 +244,8 @@ namespace CoreGraphics {
 			}
 		}
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the image's Exif metadata dictionary.</summary>
+		/// <value>The Exif metadata, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public CGImagePropertiesExif? Exif {
 			get {
 				var dict = GetNSDictionary (Keys.ExifDictionary);
@@ -257,9 +256,8 @@ namespace CoreGraphics {
 			}
 		}
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the image's GPS metadata dictionary.</summary>
+		/// <value>The GPS metadata, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public CGImagePropertiesGps? Gps {
 			get {
 				var dict = GetNSDictionary (Keys.GPSDictionary);
@@ -270,9 +268,8 @@ namespace CoreGraphics {
 			}
 		}
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the image's IPTC metadata dictionary.</summary>
+		/// <value>The IPTC metadata, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public CGImagePropertiesIptc? Iptc {
 			get {
 				var dict = GetNSDictionary (Keys.IPTCDictionary);
@@ -283,9 +280,8 @@ namespace CoreGraphics {
 			}
 		}
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the image's PNG metadata dictionary.</summary>
+		/// <value>The PNG metadata, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public CGImagePropertiesPng? Png {
 			get {
 				var dict = GetNSDictionary (Keys.PNGDictionary);
@@ -296,9 +292,8 @@ namespace CoreGraphics {
 			}
 		}
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the image's JFIF metadata dictionary.</summary>
+		/// <value>The JFIF metadata, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public CGImagePropertiesJfif? Jfif {
 			get {
 				var dict = GetNSDictionary (Keys.JFIFDictionary);
@@ -309,9 +304,8 @@ namespace CoreGraphics {
 			}
 		}
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the image's TIFF metadata dictionary.</summary>
+		/// <value>The TIFF metadata, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public CGImagePropertiesTiff? Tiff {
 			get {
 				var dict = GetNSDictionary (Keys.TIFFDictionary);
@@ -506,9 +500,8 @@ namespace CoreGraphics {
 			}
 		}
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the image's ISO speed ratings.</summary>
+		/// <value>The ISO speed ratings, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public int []? ISOSpeedRatings {
 			get {
 				return GetArray (Keys.ExifISOSpeedRatings, l => new NSNumber (l).Int32Value);

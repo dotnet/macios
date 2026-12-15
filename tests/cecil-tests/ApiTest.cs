@@ -39,6 +39,9 @@ namespace Cecil.Tests {
 		[TestCaseSource (typeof (Helper), nameof (Helper.NetPlatformImplementationAssemblyDefinitions))]
 		public void StrongDictionaryPropertiesHaveGettersAndSetters (AssemblyInfo info)
 		{
+			// https://github.com/dotnet/macios/issues/7222
+			// Getters alone don't protect read-only values: callers can write to the underlying dictionary.
+			// Require both accessors so incorrect read-only annotations don't limit how callers use these wrappers.
 			var types = info.Assembly.EnumerateTypes (type => !type.Is ("Foundation", "DictionaryContainer") && type.IsSubclassOf ("Foundation", "DictionaryContainer")).ToArray ();
 			Assert.That (types, Is.Not.Empty, "Strong dictionary types");
 			List<string>? failures = null;

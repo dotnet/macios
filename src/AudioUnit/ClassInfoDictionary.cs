@@ -64,9 +64,8 @@ namespace AudioUnit {
 		{
 		}
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the audio component manufacturer.</summary>
+		/// <value>The manufacturer, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public AudioComponentManufacturerType? Manufacturer {
 			get {
 				using (var key = new NSString (ManufacturerKey))
@@ -78,9 +77,8 @@ namespace AudioUnit {
 			}
 		}
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the audio unit preset name.</summary>
+		/// <value>The preset name, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? Name {
 			get {
 				return GetStringValue (NameKey);
@@ -91,9 +89,8 @@ namespace AudioUnit {
 			}
 		}
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the audio component type.</summary>
+		/// <value>The component type, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public AudioComponentType? Type {
 			get {
 				using (var key = new NSString (TypeKey))

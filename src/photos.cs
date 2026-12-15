@@ -1896,9 +1896,7 @@ namespace Photos {
 	[MacCatalyst (13, 1)]
 	[StrongDictionary ("PHLivePhotoEditingOptionKeys")]
 	interface PHLivePhotoEditingOption {
-		/// <summary>Gets a Boolean value that tells whether rendering should happen at playback time.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets whether to defer rendering edits to the Live Photo until playback.</summary>
 		bool ShouldRenderAtPlaybackTime { get; set; }
 	}
 

@@ -37,30 +37,38 @@ namespace CoreMedia {
 
 	[StrongDictionary ("CMFormatDescriptionCleanApertureKeys", Suffix = "")]
 	interface CMFormatDescriptionCleanAperture {
+		/// <summary>Gets or sets the clean aperture width, in encoded pixels.</summary>
 		[NullAllowed]
 		float Width { get; set; }
 
+		/// <summary>Gets or sets the clean aperture height, in encoded pixels.</summary>
 		[NullAllowed]
 		float Height { get; set; }
 
+		/// <summary>Gets or sets the horizontal offset of the clean aperture center from the encoded image center, in pixels.</summary>
 		[NullAllowed]
 		float HorizontalOffset { get; set; }
 
+		/// <summary>Gets or sets the vertical offset of the clean aperture center from the encoded image center, in pixels.</summary>
 		[NullAllowed]
 		float VerticalOffset { get; set; }
 
+		/// <summary>Gets or sets the clean aperture width as a rational number.</summary>
 		/// <remarks>Array of two numbers: numerator and denominator. Also set <see cref="Width" /> because not all modules read the rational value.</remarks>
 		[NullAllowed]
 		NSNumber [] WidthRational { get; set; }
 
+		/// <summary>Gets or sets the clean aperture height as a rational number.</summary>
 		/// <remarks>Array of two numbers: numerator and denominator. Also set <see cref="Height" /> because not all modules read the rational value.</remarks>
 		[NullAllowed]
 		NSNumber [] HeightRational { get; set; }
 
+		/// <summary>Gets or sets the clean aperture's horizontal center offset as a rational number.</summary>
 		/// <remarks>Array of two numbers: numerator and denominator. Also set <see cref="HorizontalOffset" /> because not all modules read the rational value.</remarks>
 		[NullAllowed]
 		NSNumber [] HorizontalOffsetRational { get; set; }
 
+		/// <summary>Gets or sets the clean aperture's vertical center offset as a rational number.</summary>
 		/// <remarks>Array of two numbers: numerator and denominator. Also set <see cref="VerticalOffset" /> because not all modules read the rational value.</remarks>
 		[NullAllowed]
 		NSNumber [] VerticalOffsetRational { get; set; }
@@ -549,26 +557,36 @@ namespace CoreMedia {
 
 	[StrongDictionary ("CMMetadataFormatDescriptionKeys", Suffix = "")]
 	interface CMMetadataFormatDescription {
+		/// <summary>Gets or sets the namespace identifier for the metadata key.</summary>
 		uint Namespace { get; set; }
 
+		/// <summary>Gets or sets the metadata key's value as binary data.</summary>
 		NSData Value { get; set; }
 
+		/// <summary>Gets or sets the local identifier for the metadata key.</summary>
 		uint LocalId { get; set; }
 
+		/// <summary>Gets or sets the metadata data type identifier as binary data.</summary>
 		NSData DataType { get; set; }
 
+		/// <summary>Gets or sets the namespace identifier for the metadata data type.</summary>
 		int DataTypeNamespace { get; set; }
 
 		/* Not sure what this is supposed to be, headers say "CFArray(CFDictionary) of DataType and DataTypeNamespace", which is not really clear, so binding as NSObject for now */
+		/// <summary>Gets or sets the object describing the data types to which the metadata conforms.</summary>
+		/// <value>An array of dictionaries containing data type identifiers and their namespaces.</value>
 		NSObject ConformingDataTypes { get; set; }
 
+		/// <summary>Gets or sets the language tag for the metadata.</summary>
 		string LanguageTag { get; set; }
 
+		/// <summary>Gets or sets the dictionary describing the metadata's structural dependencies.</summary>
 		NSDictionary StructuralDependency { get; set; }
 
+		/// <summary>Gets or sets the setup data for interpreting the metadata.</summary>
 		NSData SetupData { get; set; }
 
-		/// <summary>Gets the human-readable description of the metadata.</summary>
+		/// <summary>Gets or sets the human-readable description of the metadata.</summary>
 		[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 		string HumanReadableString { get; set; }
 	}
@@ -797,6 +815,7 @@ namespace CoreMedia {
 
 		NSData ContentLightLevelInfo { get; set; }
 
+		/// <summary>Gets or sets the metadata key table in the format description extensions.</summary>
 		CMMetadataFormatDescription MetadataKeyTable { get; set; }
 
 		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
@@ -848,6 +867,7 @@ namespace CoreMedia {
 		[iOS (18, 0), NoTV, Mac (15, 0), MacCatalyst (18, 0)]
 		CMFormatDescriptionViewPackingKind ViewPackingKind { get; set; }
 
+		/// <summary>Gets or sets the camera calibration data for the lenses used to capture the video.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		CMCompressionPropertyCameraCalibration [] CameraCalibrationDataLensCollection { get; set; }
 	}

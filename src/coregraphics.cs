@@ -598,10 +598,15 @@ namespace CoreGraphics {
 	[NoiOS, NoTV, MacCatalyst (13, 1)]
 	[StrongDictionary ("CGSessionKeys")]
 	interface CGSessionProperties {
+		/// <summary>Gets or sets the session user's numeric identifier in the dictionary.</summary>
 		uint UserId { get; set; }
+		/// <summary>Gets or sets the session user's name in the dictionary.</summary>
 		string UserName { get; set; }
+		/// <summary>Gets or sets the session's console set identifier in the dictionary.</summary>
 		uint ConsoleSet { get; set; }
+		/// <summary>Gets or sets the dictionary value indicating whether the session is on the console.</summary>
 		bool OnConsole { get; set; }
+		/// <summary>Gets or sets the dictionary value indicating whether login is complete.</summary>
 		bool LoginDone { get; set; }
 	}
 
@@ -671,6 +676,7 @@ namespace CoreGraphics {
 		float ContentAverageLightLevel { get; set; }
 
 		// property type: I've never seen floating-point nits, so use an integer type
+		/// <summary>Gets or sets the content's average light level, in nits, for tone mapping.</summary>
 		[TV (26, 0), Mac (26, 0), MacCatalyst (26, 0), iOS (26, 0)]
 		nint ContentAverageLightLevelNits { get; set; }
 	}

@@ -460,7 +460,7 @@ namespace HealthKit {
 		Pause = 1,
 		/// <summary>The activity was resumed.</summary>
 		Resume,
-		/// <summary>The user completed a lap, such as a lap of a pool or a track.</summary>
+		/// <summary>A lap of equal distance to the other laps in the workout, such as a lap around a track or across a pool.</summary>
 		[MacCatalyst (13, 1)]
 		Lap,
 		/// <summary>A point of interest during the workout.</summary>

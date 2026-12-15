@@ -73,13 +73,22 @@ steps:
       statusContext: ${{ parameters.statusContext }}
       useACES: ${{ parameters.useACES }}
 
-  - template: install-certificates.yml@yaml-templates
-    parameters:
-      DeveloperIdApplication: $(developer-id-application)
-      DeveloperIdInstaller: $(developer-id-installer)
-      IphoneDeveloper: $(iphone-developer)
-      MacDeveloper: $(mac-developer)
-      HostedMacKeychainPassword: ${{ parameters.keyringPass }}
+  - bash: security list-keychains
+    displayName: 'Show keychains'
+
+  - bash: $(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/bash/install-certificates.sh
+    displayName: 'Install Certificates'
+    timeoutInMinutes: 3
+    env:
+      DEVELOPER_ID_APPLICATION: $(developer-id-application)
+      DEVELOPER_ID_INSTALLER: $(developer-id-installer)
+      IPHONE_DEVELOPER: $(iphone-developer)
+      MAC_DEVELOPER: $(mac-developer)
+      KEYCHAIN_PASSWORD: ${{ parameters.keyringPass }}
+
+  - bash: security list-keychains
+    displayName: 'Show keychains'
+    condition: always()
 
   - template: ../common/provision-xcode.yml
     parameters:

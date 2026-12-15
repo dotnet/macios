@@ -53,8 +53,8 @@ These include CoreSimulatorService and any hung `simctl` or `mlaunch` process
 that xharness can still inspect. On CI, it stops the service and retries setup
 once. The next simulator command starts the service again.
 
-If a test fails to launch and `mlaunch` is still running without any sign
-that the app started, xharness checks whether `simctl` responds. If that
+If a test times out and `mlaunch` is still running without any sign that
+the app started, xharness checks whether `simctl` responds. If that
 check times out, it collects the same diagnostics and, on CI, restarts the
 service and retries the launch once. This shares the retry limit with the
 SpringBoard recovery below. A timeout after the app starts isn't retried.

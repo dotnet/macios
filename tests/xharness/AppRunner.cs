@@ -675,8 +675,8 @@ namespace Xharness {
 						SimulatorAttemptController.HasTestResults (MainLog, out _, attempt.ProgressLogs);
 
 				if (outcome.Kind is SimulatorAttemptOutcomeKind.TimedOut or SimulatorAttemptOutcomeKind.LaunchTimedOut) {
-					var serviceHung = outcome.Kind == SimulatorAttemptOutcomeKind.LaunchTimedOut && recovery is not null &&
-						!execution.IsCompleted && !HasLaunchProgress () && await recovery.IsServiceUnresponsiveAsync (launchProcess);
+					var serviceHung = recovery is not null && !execution.IsCompleted && !HasLaunchProgress () &&
+						await recovery.IsServiceUnresponsiveAsync (launchProcess);
 					attempt.FailureWhileStopping = outcome.TestFailure;
 					if (outcome.TestFailure is not null)
 						MainLog.WriteLine ($"A test failure was also reported while stopping: {outcome.TestFailure}");
@@ -689,9 +689,13 @@ namespace Xharness {
 						runCancellation.Cancel ();
 					}
 					await execution;
-					if (serviceHung && recovery is not null && attempt.Number < SimulatorAttemptController.MaxAttempts &&
-						!HasLaunchProgress () && await recovery.TryResetSimulatorAsync ())
-						return SimulatorRetryReason.UnresponsiveSimulatorService;
+					if (serviceHung && recovery is not null && attempt.Number < SimulatorAttemptController.MaxAttempts) {
+						// Stop the listener so the app can't connect or report results while the simulator is being reset.
+						StopListener (attempt.Listener);
+						attempt.ListenerStopped = true;
+						if (!HasLaunchProgress () && await recovery.TryResetSimulatorAsync () && !HasLaunchProgress ())
+							return SimulatorRetryReason.UnresponsiveSimulatorService;
+					}
 				} else {
 					await testReporter.CollectSimulatorResult (outcome.Result ?? throw new InvalidOperationException ("The simulator attempt has no process result."));
 				}

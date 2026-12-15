@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 
+	<Import Project="Microsoft.MaciOS.Analyzers.targets" />
+
 	<PropertyGroup>
 		<!-- Use single-project MSBuild properties to generate the application manifest by default -->
 		<GenerateApplicationManifest Condition="'$(GenerateApplicationManifest)' == ''">true</GenerateApplicationManifest>
@@ -479,10 +481,11 @@
 		Outputs="$(DeviceSpecificIntermediateOutputPath)$(_AppBundleName).mergestamp"
 		DependsOnTargets="_RunRidSpecificBuild"
 		>
+		<!-- The merged app is signed separately; ignore signatures left by earlier single-RID builds. -->
 		<MergeAppBundles
 			SessionId="$(BuildSessionId)"
 			Condition="'$(IsMacEnabled)' == 'true'"
-			IgnoreFiles="$(_AppBundleManifestRelativePath)Info.plist"
+			IgnoreFiles="$(_AppBundleManifestRelativePath)Info.plist;$(_AppBundleManifestRelativePath)_CodeSignature/CodeResources"
 			InputAppBundles="@(_AssemblyPublishDirectories)"
 			OutputAppBundle="$(_AppBundlePath)"
 			SdkDevPath="$(_SdkDevPath)"
@@ -830,11 +833,9 @@
 				DynamicRegistrationSupported=$(DynamicRegistrationSupported)
 				@(_CustomLinkFlags -> 'CustomLinkFlags=%(Identity)')
 				@(_DylibsToConvertToFrameworks -> 'DylibToConvertToFramework=%(Identity)')
-				EnableSGenConc=$(EnableSGenConc)
 				GenerateTrustedPlatformAssemblies=$(GenerateTrustedPlatformAssemblies)
 				@(_BundlerEnvironmentVariables -> 'EnvironmentVariable=Overwrite=%(Overwrite)|%(Identity)=%(Value)')
 				@(_XamarinFrameworkAssemblies -> 'FrameworkAssembly=%(Filename)')
-				Interpreter=$(MtouchInterpreter)
 				InlineClassGetHandle=$(InlineClassGetHandle)
 				InlineDlfcnMethods=$(InlineDlfcnMethods)
 				IntermediateLinkDir=$(IntermediateLinkDir)
@@ -971,6 +972,30 @@
 				Condition="'$(_LinkMode)' == 'None' And '%(ResolvedFileToPublish.Extension)' == '.dll' And '%(ResolvedFileToPublish.AssetType)' != 'native'"
 			>
 				<TrimMode>copy</TrimMode> <!-- Don't use 'copyused', because that might still end up saving some assemblies, and if that's the platform assembly, it may break the partial static registrar -->
+			</ResolvedFileToPublish>
+		</ItemGroup>
+
+		<PropertyGroup>
+			<_RegistrarMode>$(Registrar.Split('=')[0])</_RegistrarMode>
+			<_RegistrarMode Condition="'$(_RegistrarMode)' == 'partial' Or '$(_RegistrarMode)' == 'partialstatic'">partial-static</_RegistrarMode>
+		</PropertyGroup>
+
+		<!-- The partial-static registrar contains metadata tokens from the original platform assembly, so disable trimming for the platform assembly when using the partial-static registrar. -->
+		<MacDevMessage
+			Condition="'$(_RegistrarMode)' == 'partial-static' And '$(PublishTrimmed)' == 'true' And '%(ResolvedFileToPublish.Filename)' == '$(_PlatformAssemblyName)' And '%(ResolvedFileToPublish.Extension)' == '.dll' And '%(ResolvedFileToPublish.TrimMode)' != 'copy' And ('%(ResolvedFileToPublish.TrimMode)' != '' Or '$(TrimMode)' != 'copy')"
+			Code="MT7277"
+			FormatArguments="$(_PlatformAssemblyName).dll"
+			ResourceName="W7277"
+			Warning="true"
+		>
+			<!-- Trimming the assembly '{0}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly. -->
+		</MacDevMessage>
+		<ItemGroup>
+			<ResolvedFileToPublish
+				Update="@(ResolvedFileToPublish)"
+				Condition="'$(_RegistrarMode)' == 'partial-static' And '%(ResolvedFileToPublish.Filename)' == '$(_PlatformAssemblyName)' And '%(ResolvedFileToPublish.Extension)' == '.dll'"
+			>
+				<TrimMode>copy</TrimMode>
 			</ResolvedFileToPublish>
 		</ItemGroup>
 
@@ -2015,10 +2040,7 @@
 			<!-- Treat BrowserEngineCore like BrowserEngineKit -->
 			<_NativeExecutableFrameworks Remove="BrowserEngineCore" Condition="'$(LinkWithBrowserEngineCore)' != 'true'" />
 
-			<!-- Mono requires zlib, iconv, icucore, and the "Compression framework" -->
-			<_MainLinkerFlags Include="-lz" />
-			<_MainLinkerFlags Include="-liconv" />
-			<_MainLinkerFlags Include="-lcompression" Exclude="@(_AssemblyLinkerFlags)" />
+			<!-- ICU is required for globalization -->
 			<_MainLinkerFlags Include="-licucore" />
 
 			<!-- In some cases ld may crash if -lobjc isn't passed -->
@@ -2923,8 +2945,8 @@ global using nfloat = global::System.Runtime.InteropServices.NFloat%3B
 				<DSymName>%(_R2RModule.FrameworkName).framework.dSYM</DSymName>
 			</_PostProcessingItem>
 			<!-- App extension frameworks are copied into the container app. -->
-			<_AppExtensionR2RFrameworkForPostProcessing Include="@(_FrameworksFromAppExtensions)" Condition="'$(IsAppExtension)' != 'true' And '%(_FrameworksFromAppExtensions.Extension)' == '.r2r'" />
-			<_AppExtensionR2RFrameworkForPostProcessing Include="@(_AppExtensionPostProcessingItemsForR2RFrameworks)" Condition="'@(_RuntimeIdentifiersAsItems->Count())' != '0' And '$(IsAppExtension)' != 'true' And '%(_AppExtensionPostProcessingItemsForR2RFrameworks.Kind)' == 'Framework' And '%(_AppExtensionPostProcessingItemsForR2RFrameworks.Extension)' == '.r2r'" />
+			<_AppExtensionR2RFrameworkForPostProcessing Include="@(_FrameworksFromAppExtensions)" Condition="'%(_FrameworksFromAppExtensions.Extension)' == '.r2r'" />
+			<_AppExtensionR2RFrameworkForPostProcessing Include="@(_AppExtensionPostProcessingItemsForR2RFrameworks)" Condition="'@(_RuntimeIdentifiersAsItems->Count())' != '0' And '%(_AppExtensionPostProcessingItemsForR2RFrameworks.Kind)' == 'Framework' And '%(_AppExtensionPostProcessingItemsForR2RFrameworks.Extension)' == '.r2r'" />
 			<_AppExtensionR2RFrameworkPostProcessingItem Include="@(_AppExtensionR2RFrameworkForPostProcessing->'$([System.IO.Path]::GetFileName($(AppBundleDir)))/$(_AppFrameworksRelativePath)%(Filename)%(Extension).framework/%(Filename)%(Extension)')">
 				<Kind>Framework</Kind>
 				<DSymName>%(Filename)%(Extension).framework.dSYM</DSymName>

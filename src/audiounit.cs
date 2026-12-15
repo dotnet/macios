@@ -848,12 +848,14 @@ namespace AudioUnit {
 	}
 
 	/// <summary>A container that holds <see cref="AUAudioUnitBus" /> objects for an audio unit.</summary>
+	/// <remarks>Enumeration returns the buses in this array as <see cref="AUAudioUnitBus" /> objects.</remarks>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/AudioUnit/Reference/AUAudioUnitBusArray_ClassReference/index.html">Apple documentation for <c>AUAudioUnitBusArray</c></related>
 	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
-	interface AUAudioUnitBusArray : INSFastEnumeration {
+	[NSFastEnumeration (typeof (AUAudioUnitBus))]
+	interface AUAudioUnitBusArray {
 		/// <param name="owner">The owner of the bus array.</param>
 		/// <param name="busType">Whether the bus array will be for input or output.</param>
 		/// <param name="busArray">The bus array whose members to copy.</param>

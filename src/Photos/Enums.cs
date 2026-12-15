@@ -562,27 +562,28 @@ namespace Photos {
 		Aborted,
 	}
 
+	/// <summary>Enumerates the values of the EXIF <c>CustomRendered</c> tag, which describes any special processing applied to an image.</summary>
 	[NoiOS]
 	[NoTV]
 	[NoMacCatalyst]
 	public enum FigExifCustomRenderedValue : short {
-		/// <summary>To be added.</summary>
+		/// <summary>The image was processed normally.</summary>
 		NotCustom = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The image was processed with custom rendering.</summary>
 		Custom = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The image is a high dynamic range (HDR) image.</summary>
 		HdrImage = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The image is the HDR image of an HDR capture that also kept the normally exposed (EV0) image.</summary>
 		HdrPlusEV0_HdrImage = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The image is the normally exposed (EV0) image of an HDR capture that also kept the HDR image.</summary>
 		HdrPlusEV0_EV0Image = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The image is a panorama.</summary>
 		PanoramaImage = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The image has a shallow depth of field (SDOF) effect, such as a Portrait mode photo.</summary>
 		SdofImage = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The image is the shallow depth of field (SDOF) image of a capture that also kept the original image.</summary>
 		SdofPlusOriginal_SdofImage = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The image is the original image of a capture that also kept a shallow depth of field (SDOF) image.</summary>
 		SdofPlusOriginal_OriginalImage = 9,
 	}
 

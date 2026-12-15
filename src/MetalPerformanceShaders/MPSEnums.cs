@@ -291,9 +291,9 @@ namespace MetalPerformanceShaders {
 	[Native]
 	[Flags]
 	public enum MPSCnnBinaryConvolutionFlags : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Use the default binary convolution options.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Scale the binary convolution result with the beta image, as described in <see cref="T:MetalPerformanceShaders.MPSCnnBinaryConvolution" />.</summary>
 		UseBetaScaling = 1 << 0,
 	}
 

@@ -1883,7 +1883,7 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
 {1} - The destination file path.
 {2} - The error message.</comment>
     </data>
-    <data name="W7239" xml:space="preserve">
+    <data name="W7278" xml:space="preserve">
         <value>The extracted file or directory '{0}' could not be found.</value>
         <comment>{0}: extracted resource path.</comment>
     </data>
@@ -1988,5 +1988,11 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
     <data name="E7266" xml:space="preserve">
         <value>Could not copy files: {0}</value>
         <comment>{0}: exception details, including the stack trace.</comment>
+    </data>
+    <data name="W7239" xml:space="preserve">
+        <value>The '{0}' value '{1}' in Info.plist refers to a directory that does not exist.</value>
+        <comment>Shown when an app icon or launch image directory specified in Info.plist does not exist.
+{0} - The Info.plist key (XSAppIconAssets or XSLaunchImageAssets): don't translate.
+{1} - The path to the missing directory.</comment>
     </data>
 </root>

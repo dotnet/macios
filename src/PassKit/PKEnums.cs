@@ -202,36 +202,48 @@ namespace PassKit {
 		/// <summary>A button that reads "Donate with" and the Apple Pay logo.</summary>
 		[MacCatalyst (13, 1)]
 		Donate,
+		/// <summary>A button that reads "Check out with" and the Apple Pay logo.</summary>
 		[MacCatalyst (13, 1)]
 		Checkout,
+		/// <summary>A button that reads "Book with" and the Apple Pay logo.</summary>
 		[MacCatalyst (13, 1)]
 		Book,
+		/// <summary>A button that reads "Subscribe with" and the Apple Pay logo.</summary>
 		[MacCatalyst (13, 1)]
 		Subscribe,
+		/// <summary>A button that reads "Reload with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Reload = 8,
+		/// <summary>A button that reads "Add Money with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		AddMoney = 9,
+		/// <summary>A button that reads "Top Up with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		TopUp = 10,
+		/// <summary>A button that reads "Order with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Order = 11,
+		/// <summary>A button that reads "Rent with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Rent = 12,
+		/// <summary>A button that reads "Support with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Support = 13,
+		/// <summary>A button that reads "Contribute with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Contribute = 14,
+		/// <summary>A button that reads "Tip with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Tip = 15,
+		/// <summary>A button that reads "Continue with" and the Apple Pay logo.</summary>
 		[iOS (15, 0)]
 		[MacCatalyst (15, 0)]
 		Continue = 16,

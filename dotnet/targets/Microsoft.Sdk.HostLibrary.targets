@@ -296,6 +296,8 @@
 			<_AppleNativeHostDirectoryToClean Include="$(IntermediateOutputPath)nativehost" />
 			<!-- The inner build's framework, if building for a single runtime identifier (with a custom AppleNativeHostOutputPath) -->
 			<_AppleNativeHostDirectoryToClean Include="$(OutputPath)$(AppleNativeHostModuleName).framework;$(OutputPath)$(AppleNativeHostModuleName).framework.dSYM" Condition="'$(RuntimeIdentifier)' != ''" />
+			<!-- The inner builds always append the runtime identifier to the output path -->
+			<_AppleNativeHostDirectoryToClean Include="$(OutputPath)$(RuntimeIdentifier)/$(AppleNativeHostModuleName).framework;$(OutputPath)$(RuntimeIdentifier)/$(AppleNativeHostModuleName).framework.dSYM" Condition="'$(RuntimeIdentifier)' != '' And '$(AppendRuntimeIdentifierToOutputPath)' == 'false'" />
 			<_AppleNativeHostDirectoryToClean Include="@(_AppleNativeHostRuntimeIdentifierToClean->'$(OutputPath)%(Identity)/$(AppleNativeHostModuleName).framework')" />
 			<_AppleNativeHostDirectoryToClean Include="@(_AppleNativeHostRuntimeIdentifierToClean->'$(OutputPath)%(Identity)/$(AppleNativeHostModuleName).framework.dSYM')" />
 		</ItemGroup>

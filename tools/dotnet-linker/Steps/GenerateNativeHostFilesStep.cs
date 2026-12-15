@@ -226,7 +226,8 @@ namespace Xamarin.Linker {
 		bool TryMapType (TypeReference type, string nameHint, out string mapped, out string failure)
 		{
 			failure = "";
-			if (failedStructs.Contains (type.FullName)) {
+			// Structs that can't be declared in C, and pointers to them, can't be used (whether they're cached or not).
+			if (failedStructs.Contains (type.FullName.TrimEnd ('*'))) {
 				mapped = "";
 				failure = type.FullName;
 				return false;

@@ -174,6 +174,33 @@ namespace Xamarin.MacDev.Tasks {
 		}
 
 		[Test]
+		public void ResponseFileWarning ()
+		{
+			var task = CreateTask<CompileAppManifest> ();
+			var path = Path.Combine (Cache.CreateTemporaryDirectory (), "missing", "response.rsp");
+			Xamarin.MacDev.CommandLineArgumentBuilder.CreateResponseFile (task, path, [], null);
+
+			var warning = Engine.Logger.WarningsEvents.Single ();
+			Assert.That (warning.Code, Is.EqualTo ("MT7280"), "Code");
+			Assert.That (warning.Message, Does.StartWith ($"Failed to create response file '{path}':"), "Message");
+		}
+
+		[Test]
+		public void InvalidAssemblyReportWarning ()
+		{
+			var directory = Cache.CreateTemporaryDirectory ();
+			File.WriteAllText (Path.Combine (directory, "invalid.dll"), "not an assembly");
+			var task = CreateTask<CalculateAssembliesReport> ();
+			task.WorkingDirectory = directory;
+			task.TargetReportFile = Path.Combine (directory, "report.txt");
+			ExecuteTask (task);
+
+			var warning = Engine.Logger.WarningsEvents.Single ();
+			Assert.That (warning.Code, Is.EqualTo ("MT7282"), "Code");
+			Assert.That (warning.Message, Is.EqualTo ("Unable to retrieve information from 'invalid.dll'. The file may not be a valid PE file."), "Message");
+		}
+
+		[Test]
 		public void NativeReferenceWarning ()
 		{
 			var task = CreateTask<CompileAppManifest> ();

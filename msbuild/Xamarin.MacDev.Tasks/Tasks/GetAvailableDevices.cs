@@ -171,7 +171,7 @@ public class GetAvailableDevices : XamarinTask, ICancelableTask, ITaskCallback {
 		// The service only logs a failed discovery at info level, so report the failures that left us without a device list.
 		// Unusable output (InvalidOutput) isn't reported as an error.
 		if (result.Status is PhysicalDeviceDiscoveryStatus.ExecutionFailed or PhysicalDeviceDiscoveryStatus.ToolUnavailable or PhysicalDeviceDiscoveryStatus.TimedOut)
-			Log.LogError (7200, null, MSBStrings.E7200, result.ErrorMessage); // Failed to list physical devices with devicectl: {0}
+			Log.LogError (7283, null, MSBStrings.E7283, result.ErrorMessage); // Failed to list physical devices with devicectl: {0}
 
 		foreach (var device in result.Devices) {
 			var udid = device.Udid;

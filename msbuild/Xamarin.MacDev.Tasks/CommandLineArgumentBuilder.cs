@@ -26,7 +26,7 @@ namespace Xamarin.MacDev {
 			try {
 				File.WriteAllLines (responseFile, StringUtils.Quote (responseArguments.ToArray ()));
 			} catch (Exception ex) {
-				task.Log.LogWarning (54, null, Xamarin.Localization.MSBuild.MSBStrings.W0054, responseFile, ex); // Failed to create response file '{0}': {1}
+				task.Log.LogWarning (7280, null, Xamarin.Localization.MSBuild.MSBStrings.W7280, responseFile, ex); // Failed to create response file '{0}': {1}
 			}
 
 			// Some arguments can not safely go in the response file and are 

@@ -51687,7 +51687,6 @@ T:WebKit.DomCssStyleRule
 T:WebKit.DomCssStyleSheet
 T:WebKit.DomCssUnknownRule
 T:WebKit.DomCssValue
-T:WebKit.DomDelta
 T:WebKit.DomDocument
 T:WebKit.DomDocumentFragment
 T:WebKit.DomDocumentType

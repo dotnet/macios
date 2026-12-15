@@ -208,14 +208,15 @@ namespace WebKit {
 	}
 
 	// Used as an 'int' parameter 
+	/// <summary>Enumerates the units of the scroll amount in a wheel event in the legacy WebKit DOM API.</summary>
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Deprecated (PlatformName.MacOSX, 10, 14, message: "No longer supported.")]
 	public enum DomDelta : int {
-		/// <summary>To be added.</summary>
+		/// <summary>The scroll amount is in pixels.</summary>
 		Pixel = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The scroll amount is in lines.</summary>
 		Line = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The scroll amount is in pages.</summary>
 		Page = 2,
 	}
 }

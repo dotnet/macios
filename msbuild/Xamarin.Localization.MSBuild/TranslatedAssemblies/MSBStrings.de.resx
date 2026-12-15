@@ -1038,14 +1038,14 @@
         </comment>
     </data>
   <data name="W7121" xml:space="preserve">
-        <value>Unable to parse the value '{0}' for the property '{1}'. Falling back to the default value (number of processors / 2).</value>
+        <value>Der für die Eigenschaft '{1}' '{0}' Wert kann nicht analysiert werden. Fallback auf den Standardwert (Anzahl der Prozessoren / 2).</value>
         <comment>
             {0}: a developer-supplied property value.
             {1}: name of the property (do not translate)
         </comment>
     </data>
   <data name="W7122" xml:space="preserve">
-        <value>The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2).</value>
+        <value>Der Wert '{0}' für die Eigenschaft '{1}' muss -1 oder eine positive ganze Zahl sein. Fallback auf den Standardwert (Anzahl der Prozessoren / 2).</value>
         <comment>
             {0}: a developer-supplied property value.
             {1}: name of the property (do not translate)
@@ -1481,12 +1481,12 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
         <value>Der Bindungsgenerator ist aus unbekannten Gründen fehlgeschlagen. Melden Sie unter https://github.com/dotnet/macios/issues/new/choose ein Problem.</value>
     </data>
   <data name="E7203" xml:space="preserve">
-        <value>The Objective-C class '{0}' could not be linked. A call to Class.GetHandle was replaced with a direct reference to this class because InlineClassGetHandle is enabled. If the class should be looked up at runtime instead, see https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle for configuration options.</value>
+        <value>Die Objective-C-Klasse „{0}“ konnte nicht verknüpft werden. Ein Aufruf von Class.GetHandle wurde durch einen direkten Verweis auf diese Klasse ersetzt, da InlineClassGetHandle aktiviert ist. Wenn die Klasse stattdessen zur Laufzeit gesucht werden soll, finden Sie unter https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle Informationen zu den Konfigurationsoptionen.</value>
         <comment>Shown when an undefined Objective-C class is referenced from inlined-class-gethandle.o.
 {0} - The Objective-C class name. Do not translate Class.GetHandle, InlineClassGetHandle, or the URL.</comment>
     </data>
   <data name="E7204" xml:space="preserve">
-        <value>The native framework reference '{0}' must be a path to a .framework directory or its library. To link a system framework, use LinkerArgument items instead: '-framework' followed by the framework name.</value>
+        <value>Der native Frameworkverweis „{0}“ muss auf ein .framework-Verzeichnis oder dessen Bibliothek verweisen. Um ein Systemframework zu verknüpfen, verwenden Sie stattdessen Elemente vom Typ LinkerArgument: „-framework“, gefolgt vom Frameworknamen.</value>
         <comment>Shown when a NativeReference with Kind=Framework does not point to a framework.
 {0} - The invalid native reference.
 Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
@@ -1495,11 +1495,48 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <value>Die Eigenschaft „UseNativeHttpHandler“ hat unter macOS keine Auswirkung. Übergeben Sie direkt an den HttpClient-Konstruktor eine Instanz von NSUrlSessionHandler, um den nativen HTTP-Handler zu verwenden.</value>
         <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>
     </data>
+  <data name="E7229" xml:space="preserve">
+        <value>Der Pfad „{0}“ von CodesignItem und das Dateimuster „{1}“ müssen relative Pfade ohne „..“-Segmente sein.</value>
+        <comment>{0} - The CodesignItem Include path.
+{1} - Its FilePattern metadata.</comment>
+    </data>
+  <data name="E7230" xml:space="preserve">
+        <value>Die Datei „{0}“ von CodesignItem ist nicht vorhanden. Um ein Verzeichnis zu durchsuchen, geben Sie die Metadaten FilePattern an.</value>
+        <comment>{0} - The file to sign.</comment>
+    </data>
+  <data name="E7231" xml:space="preserve">
+        <value>Das Suchverzeichnis für CodesignItem „{0}“ ist nicht vorhanden.</value>
+        <comment>{0} - The directory to search for files to sign.</comment>
+    </data>
+  <data name="E7232" xml:space="preserve">
+        <value>Die Datei „{0}“ von CodesignItem ist keine ausführbare Mach-O-Datei, keine dynamische Bibliothek und kein ladbares Bundle.</value>
+        <comment>{0} - The unsupported file to sign.</comment>
+    </data>
+  <data name="E7233" xml:space="preserve">
+        <value>Der Pfad „{0}“ von CodesignItem befindet sich außerhalb des App-Bundles „{1}“ und kann nicht signiert werden.</value>
+        <comment>{0} - The path that would escape the owning app bundle.
+{1} - The owning app bundle.</comment>
+    </data>
+  <data name="E7234" xml:space="preserve">
+        <value>Das Dateimuster „{0}“ von CodesignItem ist kein gültiges MSBuild-Platzhaltermuster.</value>
+        <comment>{0} - The invalid wildcard pattern.</comment>
+    </data>
+  <data name="E7235" xml:space="preserve">
+        <value>Die CodesignItem-Datei '{0}' konnte nicht gelesen werden: {1}</value>
+        <comment>{0} - The file being inspected for signing.
+{1} - The error message.</comment>
+    </data>
   <data name="E7238" xml:space="preserve">
-        <value>Could not copy the file '{0}' to '{1}': {2}</value>
+        <value>Die Datei „{0}“ konnte nicht nach „{1}“ kopiert werden: {2}</value>
         <comment>Shown when copying an asset catalog file fails.
 {0} - The source file path.
 {1} - The destination file path.
 {2} - The error message.</comment>
+    </data>
+  <data name="W7239" xml:space="preserve">
+        <value>The '{0}' value '{1}' in Info.plist refers to a directory that does not exist.</value>
+        <comment>Shown when an app icon or launch image directory specified in Info.plist does not exist.
+{0} - The Info.plist key (XSAppIconAssets or XSLaunchImageAssets): don't translate.
+{1} - The path to the missing directory.</comment>
     </data>
 </root>

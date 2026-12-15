@@ -87,6 +87,54 @@ namespace Xamarin.MacDev.Tasks {
 			return tool;
 		}
 
+		static string CreateOutputTool (string directory, string writtenOutputs, string content, int exitCode)
+		{
+			var tool = Path.Combine (directory, "output native tool");
+			var quotedWrittenOutputs = "'" + writtenOutputs.Replace ("'", "'\\''") + "'";
+			var quotedContent = "'" + content.Replace ("'", "'\\''") + "'";
+			File.WriteAllText (tool, $"""
+				#!/bin/sh
+				while [ "$#" -gt 0 ]; do
+					if [ "$1" = "-o" ]; then
+						output="$2"
+						shift 2
+					else
+						shift
+					fi
+				done
+				printf '%s' {quotedContent} > "$output" || exit 2
+				printf '%s\n' "$output" >> {quotedWrittenOutputs}
+				exit {exitCode}
+				""");
+			if (OperatingSystem.IsWindows ())
+				return tool;
+			File.SetUnixFileMode (tool, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+			return tool;
+		}
+
+		CompileNativeCode CreateCompileNativeCodeTask (string directory, string clangPath, out string outputFile)
+		{
+			var source = Path.Combine (directory, "source.mm");
+			File.WriteAllText (source, "");
+			outputFile = Path.Combine (directory, "source.o");
+			File.WriteAllText (outputFile, "old");
+			var item = new TaskItem (source);
+			item.SetMetadata ("Arch", "arm64");
+			var task = CreateTask<CompileNativeCode> ();
+			task.ClangPath = clangPath;
+			task.CompileInfo = [item];
+			task.MinimumOSVersion = "15.0";
+			task.SdkIsSimulator = true;
+			task.SdkRoot = directory;
+			task.TargetFrameworkMoniker = TargetFramework.GetTargetFramework (ApplePlatform.iOS).ToString ();
+			return task;
+		}
+
+		static void AssertNoTemporaryFiles (string directory)
+		{
+			Assert.That (Directory.GetFiles (directory, "*.tmp"), Is.Empty, "temporary output files");
+		}
+
 		static void AssertConcurrencyLimit (string events, int expectedLimit, bool allProcessesCompleted = true)
 		{
 			var active = 0;
@@ -344,6 +392,51 @@ namespace Xamarin.MacDev.Tasks {
 			var task = CreateTask<CompileNativeCode> ();
 			task.Cancel ();
 			Assert.That (task.Execute (), Is.False, "cancelled task result");
+		}
+
+		[Test]
+		[NonParallelizable]
+		public void CompileNativeCodeReplacesExistingOutput ()
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires a Unix shell.");
+				return;
+			}
+
+			var directory = Cache.CreateTemporaryDirectory ();
+			var writtenOutputs = Path.Combine (directory, "written-outputs");
+			var task = CreateCompileNativeCodeTask (directory, CreateOutputTool (directory, writtenOutputs, "new", 0), out var outputFile);
+
+			ExecuteTask (task);
+
+			Assert.That (File.ReadAllText (outputFile), Is.EqualTo ("new"), "output content");
+			var writtenOutput = File.ReadAllLines (writtenOutputs);
+			Assert.That (writtenOutput, Has.Length.EqualTo (1), "fake compiler wrote output");
+			Assert.That (writtenOutput [0], Is.Not.EqualTo (outputFile), "output was written to a temporary file");
+			AssertNoTemporaryFiles (directory);
+		}
+
+		[Test]
+		[NonParallelizable]
+		public void CompileNativeCodeKeepsExistingOutputOnFailure ()
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This test requires a Unix shell.");
+				return;
+			}
+
+			var directory = Cache.CreateTemporaryDirectory ();
+			var writtenOutputs = Path.Combine (directory, "written-outputs");
+			var task = CreateCompileNativeCodeTask (directory, CreateOutputTool (directory, writtenOutputs, "partial", 1), out var outputFile);
+
+			ExecuteTask (task, expectedErrorCount: 1);
+
+			Assert.That (File.ReadAllText (outputFile), Is.EqualTo ("old"), "output content");
+			var partialOutputs = File.ReadAllLines (writtenOutputs);
+			Assert.That (partialOutputs, Has.Length.EqualTo (1), "fake compiler wrote partial output");
+			Assert.That (partialOutputs [0], Is.Not.EqualTo (outputFile), "partial output was written to a temporary file");
+			Assert.That (File.Exists (partialOutputs [0]), Is.False, "partial output was removed");
+			AssertNoTemporaryFiles (directory);
 		}
 	}
 }

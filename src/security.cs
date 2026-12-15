@@ -1108,370 +1108,382 @@ namespace Security {
 		IntPtr Value { get; }
 	}
 
+	/// <summary>Enumerates the algorithms that can be used with a <see cref="SecKey"/> to sign, verify, encrypt, decrypt or exchange keys.</summary>
 	[MacCatalyst (13, 1)]
 	enum SecKeyAlgorithm {
-		/// <summary>To be added.</summary>
+		/// <summary>Raw RSA signing and verification. The input data can't be longer than the block size of the key; shorter data is accepted.</summary>
 		[Field ("kSecKeyAlgorithmRSASignatureRaw")]
 		RsaSignatureRaw,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA signature with PKCS#1 v1.5 padding. The input must be a digest that includes the digest algorithm identifier. Prefer an algorithm that specifies the digest.</summary>
 		[Field ("kSecKeyAlgorithmRSASignatureDigestPKCS1v15Raw")]
 		RsaSignatureDigestPkcs1v15Raw,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA signature with PKCS#1 v1.5 padding. The input must be a SHA-1 digest.</summary>
 		[Field ("kSecKeyAlgorithmRSASignatureDigestPKCS1v15SHA1")]
 		RsaSignatureDigestPkcs1v15Sha1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA signature with PKCS#1 v1.5 padding. The input must be a SHA-224 digest.</summary>
 		[Field ("kSecKeyAlgorithmRSASignatureDigestPKCS1v15SHA224")]
 		RsaSignatureDigestPkcs1v15Sha224,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA signature with PKCS#1 v1.5 padding. The input must be a SHA-256 digest.</summary>
 		[Field ("kSecKeyAlgorithmRSASignatureDigestPKCS1v15SHA256")]
 		RsaSignatureDigestPkcs1v15Sha256,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA signature with PKCS#1 v1.5 padding. The input must be a SHA-384 digest.</summary>
 		[Field ("kSecKeyAlgorithmRSASignatureDigestPKCS1v15SHA384")]
 		RsaSignatureDigestPkcs1v15Sha384,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA signature with PKCS#1 v1.5 padding. The input must be a SHA-512 digest.</summary>
 		[Field ("kSecKeyAlgorithmRSASignatureDigestPKCS1v15SHA512")]
 		RsaSignatureDigestPkcs1v15Sha512,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA signature with PKCS#1 v1.5 padding. The input is the message, which is hashed with SHA-1.</summary>
 		[Field ("kSecKeyAlgorithmRSASignatureMessagePKCS1v15SHA1")]
 		RsaSignatureMessagePkcs1v15Sha1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA signature with PKCS#1 v1.5 padding. The input is the message, which is hashed with SHA-224.</summary>
 		[Field ("kSecKeyAlgorithmRSASignatureMessagePKCS1v15SHA224")]
 		RsaSignatureMessagePkcs1v15Sha224,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA signature with PKCS#1 v1.5 padding. The input is the message, which is hashed with SHA-256.</summary>
 		[Field ("kSecKeyAlgorithmRSASignatureMessagePKCS1v15SHA256")]
 		RsaSignatureMessagePkcs1v15Sha256,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA signature with PKCS#1 v1.5 padding. The input is the message, which is hashed with SHA-384.</summary>
 		[Field ("kSecKeyAlgorithmRSASignatureMessagePKCS1v15SHA384")]
 		RsaSignatureMessagePkcs1v15Sha384,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA signature with PKCS#1 v1.5 padding. The input is the message, which is hashed with SHA-512.</summary>
 		[Field ("kSecKeyAlgorithmRSASignatureMessagePKCS1v15SHA512")]
 		RsaSignatureMessagePkcs1v15Sha512,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ECDSA signature, as the concatenated r and s values in big endian. The input must be a message digest. This is deprecated, use <see cref="SecKeyAlgorithm.EcdsaSignatureDigestRfc4754"/> instead.</summary>
 		[Field ("kSecKeyAlgorithmECDSASignatureRFC4754")]
 		EcdsaSignatureRfc4754,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ECDSA signature in X9.62 format. The input must be a message digest.</summary>
 		[Field ("kSecKeyAlgorithmECDSASignatureDigestX962")]
 		EcdsaSignatureDigestX962,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ECDSA signature in X9.62 format. The input must be a SHA-1 digest.</summary>
 		[Field ("kSecKeyAlgorithmECDSASignatureDigestX962SHA1")]
 		EcdsaSignatureDigestX962Sha1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ECDSA signature in X9.62 format. The input must be a SHA-224 digest.</summary>
 		[Field ("kSecKeyAlgorithmECDSASignatureDigestX962SHA224")]
 		EcdsaSignatureDigestX962Sha224,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ECDSA signature in X9.62 format. The input must be a SHA-256 digest.</summary>
 		[Field ("kSecKeyAlgorithmECDSASignatureDigestX962SHA256")]
 		EcdsaSignatureDigestX962Sha256,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ECDSA signature in X9.62 format. The input must be a SHA-384 digest.</summary>
 		[Field ("kSecKeyAlgorithmECDSASignatureDigestX962SHA384")]
 		EcdsaSignatureDigestX962Sha384,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ECDSA signature in X9.62 format. The input must be a SHA-512 digest.</summary>
 		[Field ("kSecKeyAlgorithmECDSASignatureDigestX962SHA512")]
 		EcdsaSignatureDigestX962Sha512,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ECDSA signature in X9.62 format. The input is the message, which is hashed with SHA-1.</summary>
 		[Field ("kSecKeyAlgorithmECDSASignatureMessageX962SHA1")]
 		EcdsaSignatureMessageX962Sha1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ECDSA signature in X9.62 format. The input is the message, which is hashed with SHA-224.</summary>
 		[Field ("kSecKeyAlgorithmECDSASignatureMessageX962SHA224")]
 		EcdsaSignatureMessageX962Sha224,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ECDSA signature in X9.62 format. The input is the message, which is hashed with SHA-256.</summary>
 		[Field ("kSecKeyAlgorithmECDSASignatureMessageX962SHA256")]
 		EcdsaSignatureMessageX962Sha256,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ECDSA signature in X9.62 format. The input is the message, which is hashed with SHA-384.</summary>
 		[Field ("kSecKeyAlgorithmECDSASignatureMessageX962SHA384")]
 		EcdsaSignatureMessageX962Sha384,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ECDSA signature in X9.62 format. The input is the message, which is hashed with SHA-512.</summary>
 		[Field ("kSecKeyAlgorithmECDSASignatureMessageX962SHA512")]
 		EcdsaSignatureMessageX962Sha512,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Raw RSA encryption and decryption without padding. The size of the data must match the size of the key modulus. This is cryptographically weak, always add some kind of padding.</summary>
 		[Field ("kSecKeyAlgorithmRSAEncryptionRaw")]
 		RsaEncryptionRaw,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA encryption and decryption with PKCS#1 padding.</summary>
 		[Field ("kSecKeyAlgorithmRSAEncryptionPKCS1")]
 		RsaEncryptionPkcs1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA encryption and decryption with OAEP padding using SHA-1. The data must be shorter than the block size of the key.</summary>
 		[Field ("kSecKeyAlgorithmRSAEncryptionOAEPSHA1")]
 		RsaEncryptionOaepSha1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA encryption and decryption with OAEP padding using SHA-224. The data must be shorter than the block size of the key.</summary>
 		[Field ("kSecKeyAlgorithmRSAEncryptionOAEPSHA224")]
 		RsaEncryptionOaepSha224,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA encryption and decryption with OAEP padding using SHA-256. The data must be shorter than the block size of the key.</summary>
 		[Field ("kSecKeyAlgorithmRSAEncryptionOAEPSHA256")]
 		RsaEncryptionOaepSha256,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA encryption and decryption with OAEP padding using SHA-384. The data must be shorter than the block size of the key.</summary>
 		[Field ("kSecKeyAlgorithmRSAEncryptionOAEPSHA384")]
 		RsaEncryptionOaepSha384,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA encryption and decryption with OAEP padding using SHA-512. The data must be shorter than the block size of the key.</summary>
 		[Field ("kSecKeyAlgorithmRSAEncryptionOAEPSHA512")]
 		RsaEncryptionOaepSha512,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA encryption and decryption with OAEP padding using SHA-1, combined with AES-GCM. This algorithm can encrypt data of any length.</summary>
 		[Field ("kSecKeyAlgorithmRSAEncryptionOAEPSHA1AESGCM")]
 		RsaEncryptionOaepSha1AesCgm,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA encryption and decryption with OAEP padding using SHA-224, combined with AES-GCM. This algorithm can encrypt data of any length.</summary>
 		[Field ("kSecKeyAlgorithmRSAEncryptionOAEPSHA224AESGCM")]
 		RsaEncryptionOaepSha224AesGcm,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA encryption and decryption with OAEP padding using SHA-256, combined with AES-GCM. This algorithm can encrypt data of any length.</summary>
 		[Field ("kSecKeyAlgorithmRSAEncryptionOAEPSHA256AESGCM")]
 		RsaEncryptionOaepSha256AesGcm,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA encryption and decryption with OAEP padding using SHA-384, combined with AES-GCM. This algorithm can encrypt data of any length.</summary>
 		[Field ("kSecKeyAlgorithmRSAEncryptionOAEPSHA384AESGCM")]
 		RsaEncryptionOaepSha384AesGcm,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA encryption and decryption with OAEP padding using SHA-512, combined with AES-GCM. This algorithm can encrypt data of any length.</summary>
 		[Field ("kSecKeyAlgorithmRSAEncryptionOAEPSHA512AESGCM")]
 		RsaEncryptionOaepSha512AesGcm,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Legacy ECIES encryption and decryption with standard ECDH key exchange, X9.63 key derivation with SHA-1, and AES-GCM with an all-zero IV. Prefer the variable IV algorithms in new code.</summary>
 		[Field ("kSecKeyAlgorithmECIESEncryptionStandardX963SHA1AESGCM")]
 		EciesEncryptionStandardX963Sha1AesGcm,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Legacy ECIES encryption and decryption with standard ECDH key exchange, X9.63 key derivation with SHA-224, and AES-GCM with an all-zero IV. Prefer the variable IV algorithms in new code.</summary>
 		[Field ("kSecKeyAlgorithmECIESEncryptionStandardX963SHA224AESGCM")]
 		EciesEncryptionStandardX963Sha224AesGcm,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Legacy ECIES encryption and decryption with standard ECDH key exchange, X9.63 key derivation with SHA-256, and AES-GCM with an all-zero IV. Prefer the variable IV algorithms in new code.</summary>
 		[Field ("kSecKeyAlgorithmECIESEncryptionStandardX963SHA256AESGCM")]
 		EciesEncryptionStandardX963Sha256AesGcm,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Legacy ECIES encryption and decryption with standard ECDH key exchange, X9.63 key derivation with SHA-384, and AES-GCM with an all-zero IV. Prefer the variable IV algorithms in new code.</summary>
 		[Field ("kSecKeyAlgorithmECIESEncryptionStandardX963SHA384AESGCM")]
 		EciesEncryptionStandardX963Sha384AesGcm,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Legacy ECIES encryption and decryption with standard ECDH key exchange, X9.63 key derivation with SHA-512, and AES-GCM with an all-zero IV. Prefer the variable IV algorithms in new code.</summary>
 		[Field ("kSecKeyAlgorithmECIESEncryptionStandardX963SHA512AESGCM")]
 		EciesEncryptionStandardX963Sha512AesGcm,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Legacy ECIES encryption and decryption with cofactor ECDH key exchange, X9.63 key derivation with SHA-1, and AES-GCM with an all-zero IV. Prefer the variable IV algorithms in new code.</summary>
 		[Field ("kSecKeyAlgorithmECIESEncryptionCofactorX963SHA1AESGCM")]
 		EciesEncryptionCofactorX963Sha1AesGcm,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Legacy ECIES encryption and decryption with cofactor ECDH key exchange, X9.63 key derivation with SHA-224, and AES-GCM with an all-zero IV. Prefer the variable IV algorithms in new code.</summary>
 		[Field ("kSecKeyAlgorithmECIESEncryptionCofactorX963SHA224AESGCM")]
 		EciesEncryptionCofactorX963Sha224AesGcm,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Legacy ECIES encryption and decryption with cofactor ECDH key exchange, X9.63 key derivation with SHA-256, and AES-GCM with an all-zero IV. Prefer the variable IV algorithms in new code.</summary>
 		[Field ("kSecKeyAlgorithmECIESEncryptionCofactorX963SHA256AESGCM")]
 		EciesEncryptionCofactorX963Sha256AesGcm,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Legacy ECIES encryption and decryption with cofactor ECDH key exchange, X9.63 key derivation with SHA-384, and AES-GCM with an all-zero IV. Prefer the variable IV algorithms in new code.</summary>
 		[Field ("kSecKeyAlgorithmECIESEncryptionCofactorX963SHA384AESGCM")]
 		EciesEncryptionCofactorX963Sha384AesGcm,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Legacy ECIES encryption and decryption with cofactor ECDH key exchange, X9.63 key derivation with SHA-512, and AES-GCM with an all-zero IV. Prefer the variable IV algorithms in new code.</summary>
 		[Field ("kSecKeyAlgorithmECIESEncryptionCofactorX963SHA512AESGCM")]
 		EciesEncryptionCofactorX963Sha512AesGcm,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Elliptic curve Diffie-Hellman key exchange. The result is the raw shared secret.</summary>
 		[Field ("kSecKeyAlgorithmECDHKeyExchangeStandard")]
 		EcdhKeyExchangeStandard,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Elliptic curve Diffie-Hellman key exchange. The shared secret is processed with the X9.63 key derivation function using SHA-1.</summary>
 		[Field ("kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1")]
 		EcdhKeyExchangeStandardX963Sha1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Elliptic curve Diffie-Hellman key exchange. The shared secret is processed with the X9.63 key derivation function using SHA-224.</summary>
 		[Field ("kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224")]
 		EcdhKeyExchangeStandardX963Sha224,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Elliptic curve Diffie-Hellman key exchange. The shared secret is processed with the X9.63 key derivation function using SHA-256.</summary>
 		[Field ("kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256")]
 		EcdhKeyExchangeStandardX963Sha256,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Elliptic curve Diffie-Hellman key exchange. The shared secret is processed with the X9.63 key derivation function using SHA-384.</summary>
 		[Field ("kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384")]
 		EcdhKeyExchangeStandardX963Sha384,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Elliptic curve Diffie-Hellman key exchange. The shared secret is processed with the X9.63 key derivation function using SHA-512.</summary>
 		[Field ("kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512")]
 		EcdhKeyExchangeStandardX963Sha512,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Elliptic curve Diffie-Hellman key exchange with the cofactor. The result is the raw shared secret.</summary>
 		[Field ("kSecKeyAlgorithmECDHKeyExchangeCofactor")]
 		EcdhKeyExchangeCofactor,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Elliptic curve Diffie-Hellman key exchange with the cofactor. The shared secret is processed with the X9.63 key derivation function using SHA-1.</summary>
 		[Field ("kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1")]
 		EcdhKeyExchangeCofactorX963Sha1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Elliptic curve Diffie-Hellman key exchange with the cofactor. The shared secret is processed with the X9.63 key derivation function using SHA-224.</summary>
 		[Field ("kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224")]
 		EcdhKeyExchangeCofactorX963Sha224,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Elliptic curve Diffie-Hellman key exchange with the cofactor. The shared secret is processed with the X9.63 key derivation function using SHA-256.</summary>
 		[Field ("kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256")]
 		EcdhKeyExchangeCofactorX963Sha256,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Elliptic curve Diffie-Hellman key exchange with the cofactor. The shared secret is processed with the X9.63 key derivation function using SHA-384.</summary>
 		[Field ("kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384")]
 		EcdhKeyExchangeCofactorX963Sha384,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Elliptic curve Diffie-Hellman key exchange with the cofactor. The shared secret is processed with the X9.63 key derivation function using SHA-512.</summary>
 		[Field ("kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512")]
 		EcdhKeyExchangeCofactorX963Sha512,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA signature with RSASSA-PSS padding. The input must be a SHA-1 digest.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmRSASignatureDigestPSSSHA1")]
 		RsaSignatureDigestPssSha1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA signature with RSASSA-PSS padding. The input must be a SHA-224 digest.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmRSASignatureDigestPSSSHA224")]
 		RsaSignatureDigestPssSha224,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA signature with RSASSA-PSS padding. The input must be a SHA-256 digest.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmRSASignatureDigestPSSSHA256")]
 		RsaSignatureDigestPssSha256,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA signature with RSASSA-PSS padding. The input must be a SHA-384 digest.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmRSASignatureDigestPSSSHA384")]
 		RsaSignatureDigestPssSha384,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA signature with RSASSA-PSS padding. The input must be a SHA-512 digest.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmRSASignatureDigestPSSSHA512")]
 		RsaSignatureDigestPssSha512,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA signature with RSASSA-PSS padding. The input is the message, which is hashed with SHA-1.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmRSASignatureMessagePSSSHA1")]
 		RsaSignatureMessagePssSha1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA signature with RSASSA-PSS padding. The input is the message, which is hashed with SHA-224.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmRSASignatureMessagePSSSHA224")]
 		RsaSignatureMessagePssSha224,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA signature with RSASSA-PSS padding. The input is the message, which is hashed with SHA-256.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmRSASignatureMessagePSSSHA256")]
 		RsaSignatureMessagePssSha256,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA signature with RSASSA-PSS padding. The input is the message, which is hashed with SHA-384.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmRSASignatureMessagePSSSHA384")]
 		RsaSignatureMessagePssSha384,
 
-		/// <summary>To be added.</summary>
+		/// <summary>RSA signature with RSASSA-PSS padding. The input is the message, which is hashed with SHA-512.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmRSASignatureMessagePSSSHA512")]
 		RsaSignatureMessagePssSha512,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ECIES encryption and decryption with standard ECDH key exchange, X9.63 key derivation with SHA-224, and AES-GCM. The IV is derived from the key exchange. This algorithm can encrypt data of any length.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA224AESGCM")]
 		EciesEncryptionStandardVariableIvx963Sha224AesGcm,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ECIES encryption and decryption with standard ECDH key exchange, X9.63 key derivation with SHA-256, and AES-GCM. The IV is derived from the key exchange. This algorithm can encrypt data of any length.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA256AESGCM")]
 		EciesEncryptionStandardVariableIvx963Sha256AesGcm,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ECIES encryption and decryption with standard ECDH key exchange, X9.63 key derivation with SHA-384, and AES-GCM. The IV is derived from the key exchange. This algorithm can encrypt data of any length.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA384AESGCM")]
 		EciesEncryptionStandardVariableIvx963Sha384AesGcm,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ECIES encryption and decryption with standard ECDH key exchange, X9.63 key derivation with SHA-512, and AES-GCM. The IV is derived from the key exchange. This algorithm can encrypt data of any length.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA512AESGCM")]
 		EciesEncryptionStandardVariableIvx963Sha512AesGcm,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ECIES encryption and decryption with cofactor ECDH key exchange, X9.63 key derivation with SHA-224, and AES-GCM. The IV is derived from the key exchange. This algorithm can encrypt data of any length.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA224AESGCM")]
 		EciesEncryptionCofactorVariableIvx963Sha224AesGcm,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ECIES encryption and decryption with cofactor ECDH key exchange, X9.63 key derivation with SHA-256, and AES-GCM. The IV is derived from the key exchange. This algorithm can encrypt data of any length.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA256AESGCM")]
 		EciesEncryptionCofactorVariableIvx963Sha256AesGcm,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ECIES encryption and decryption with cofactor ECDH key exchange, X9.63 key derivation with SHA-384, and AES-GCM. The IV is derived from the key exchange. This algorithm can encrypt data of any length.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA384AESGCM")]
 		EciesEncryptionCofactorVariableIvx963Sha384AesGcm,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ECIES encryption and decryption with cofactor ECDH key exchange, X9.63 key derivation with SHA-512, and AES-GCM. The IV is derived from the key exchange. This algorithm can encrypt data of any length.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA512AESGCM")]
 		EciesEncryptionCofactorVariableIvx963Sha512AesGcm,
 
+		/// <summary>ECDSA signature, as the concatenated r and s values in big endian. The input must be a message digest.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("kSecKeyAlgorithmECDSASignatureDigestRFC4754")]
 		EcdsaSignatureDigestRfc4754,
 
+		/// <summary>ECDSA signature, as the concatenated r and s values in big endian. The input must be a SHA-1 digest.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1")]
 		EcdsaSignatureDigestRfc4754Sha1,
 
+		/// <summary>ECDSA signature, as the concatenated r and s values in big endian. The input must be a SHA-224 digest.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224")]
 		EcdsaSignatureDigestRfc4754Sha224,
 
+		/// <summary>ECDSA signature, as the concatenated r and s values in big endian. The input must be a SHA-256 digest.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256")]
 		EcdsaSignatureDigestRfc4754Sha256,
 
+		/// <summary>ECDSA signature, as the concatenated r and s values in big endian. The input must be a SHA-384 digest.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384")]
 		EcdsaSignatureDigestRfc4754Sha384,
 
+		/// <summary>ECDSA signature, as the concatenated r and s values in big endian. The input must be a SHA-512 digest.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512")]
 		EcdsaSignatureDigestRfc4754Sha512,
 
+		/// <summary>ECDSA signature, as the concatenated r and s values in big endian. The input is the message, which is hashed with SHA-1.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1")]
 		EcdsaSignatureMessageRfc4754Sha1,
 
+		/// <summary>ECDSA signature, as the concatenated r and s values in big endian. The input is the message, which is hashed with SHA-224.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224")]
 		EcdsaSignatureMessageRfc4754Sha224,
 
+		/// <summary>ECDSA signature, as the concatenated r and s values in big endian. The input is the message, which is hashed with SHA-256.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256")]
 		EcdsaSignatureMessageRfc4754Sha256,
 
+		/// <summary>ECDSA signature, as the concatenated r and s values in big endian. The input is the message, which is hashed with SHA-384.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384")]
 		EcdsaSignatureMessageRfc4754Sha384,
 
+		/// <summary>ECDSA signature, as the concatenated r and s values in big endian. The input is the message, which is hashed with SHA-512.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512")]
 		EcdsaSignatureMessageRfc4754Sha512,

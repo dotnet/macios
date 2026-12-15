@@ -1,10 +1,10 @@
 {
   "author": "Microsoft",
-  "name": "macOS Test Project",
-  "description": "A project for creating a .NET macOS test project using MSTest",
-  "symbols/Framework/description": "The target framework for the project.",
-  "symbols/bundleId/description": "Overrides the ApplicationId in the project file",
-  "symbols/minOSVersion/description": "Overrides SupportedOSPlatformVersion in the project file",
+  "name": "macOS テスト プロジェクト",
+  "description": "MSTest を使用して .NET macOS テスト プロジェクトを作成するためのプロジェクト",
+  "symbols/Framework/description": "プロジェクトのターゲット フレームワーク。",
+  "symbols/bundleId/description": "プロジェクト ファイルの ApplicationId を上書きします",
+  "symbols/minOSVersion/description": "プロジェクト ファイルの SupportedOSPlatformVersion をオーバーライドします",
   "symbols/Framework/choices/net12.0-macos/description": "Target net12.0-macos",
-  "symbols/Framework/choices/net11.0-macos/description": "Target net11.0-macos"
+  "symbols/Framework/choices/net11.0-macos/description": "net11.0-macos をターゲットにします"
 }

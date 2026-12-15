@@ -63,8 +63,16 @@ namespace VideoToolbox {
 		VideoEncoderAuthorization = -12211,
 		/// <summary>To be added.</summary>
 		ColorCorrectionPixelTransferFailed = -12212,
-		/// <summary>To be added.</summary>
+#if XAMCORE_5_0
+		/// <summary>The multipass storage identifier does not match the expected identifier.</summary>
+		MultiPassStorageIdentifierMismatch = -12213,
+#else
+		/// <summary>The legacy value for a multipass storage identifier mismatch. Use <see cref="MultiPassStorageIdentifierMismatch2" /> for the correct native value.</summary>
+		[Obsolete ("This value is incorrect. Use 'MultiPassStorageIdentifierMismatch2' instead.")]
 		MultiPassStorageIdentifierMismatch = -12913,
+		/// <summary>The multipass storage identifier does not match the expected identifier.</summary>
+		MultiPassStorageIdentifierMismatch2 = -12213,
+#endif
 		/// <summary>To be added.</summary>
 		MultiPassStorageInvalid = -12214,
 		/// <summary>To be added.</summary>
@@ -436,29 +444,38 @@ namespace VideoToolbox {
 		Average,
 	}
 
+	/// <summary>Enumerates how HDR metadata is inserted into encoded video.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	public enum HdrMetadataInsertionMode {
+		/// <summary>Don't insert HDR metadata.</summary>
 		[Field ("kVTHDRMetadataInsertionMode_None")]
 		None,
+		/// <summary>Insert HDR metadata automatically, if needed.</summary>
 		[Field ("kVTHDRMetadataInsertionMode_Auto")]
 		Auto,
 
+		/// <summary>Ask that the content's standard dynamic range (SDR) be preserved.</summary>
 		[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("kVTHDRMetadataInsertionMode_RequestSDRRangePreservation")]
 		RequestSdrRangePreservation,
 
 	}
 
+	/// <summary>Enumerates the rotations of video.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 	public enum VTRotation {
+		/// <summary>No rotation.</summary>
 		[DefaultEnumValue]
 		[Field ("kVTRotation_0")]
 		Zero,
+		/// <summary>Rotated 90 degrees clockwise.</summary>
 		[Field ("kVTRotation_CW90")]
 		ClockwiseNinety,
+		/// <summary>Rotated 180 degrees.</summary>
 		[Field ("kVTRotation_180")]
 		OneHundredAndEighty,
+		/// <summary>Rotated 90 degrees counterclockwise.</summary>
 		[Field ("kVTRotation_CCW90")]
 		CounterclockwiseNinety,
 	}

@@ -368,7 +368,12 @@ namespace Xamarin.MacDev.Tasks {
 
 						Directory.CreateDirectory (dir);
 
-						File.Copy (src, dest, true);
+						try {
+							File.Copy (src, dest, true);
+						} catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) {
+							Log.LogError (null, null, null, src, 0, 0, 0, 0, MSBStrings.E7238, src, dest, ex.Message);
+							return false;
+						}
 
 						// Handle both Contents.json (for .xcassets) and icon.json (for .icon folders)
 						var fileName = Path.GetFileName (vpath);
@@ -510,9 +515,10 @@ namespace Xamarin.MacDev.Tasks {
 			if (!File.Exists (Path.GetFullPath (partialAppManifestPath)))
 				Log.LogError (MSBStrings.E0093, Path.GetFullPath (partialAppManifestPath));
 
-			try {
-				var manifestOutput = PDictionary.OpenFile (manifest.ItemSpec);
+			if (!TryOpenPList (manifest.ItemSpec, out var manifestOutput))
+				return false;
 
+			try {
 				LogWarningsAndErrors (manifestOutput, catalogs [0]);
 
 				bundleResources.AddRange (GetCompiledBundleResources (manifestOutput, intermediateBundleDir));

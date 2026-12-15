@@ -1,8 +1,14 @@
 TOP=../..
 include $(TOP)/Make.config
 
+.PHONY: LocProject.json
 LocProject.json: generate-loc-project.sh Makefile $(TOP)/Make.config
-	$(Q_GEN) $(TOP)/tools/devops/generate-loc-project.sh "$(CURDIR)" "$(TOP)" > $(TOP)/Localize/$@;
+	$(Q_GEN) set -e; \
+	mkdir -p "$(TOP)/eng/Localize"; \
+	tmp="$(TOP)/eng/Localize/$@.tmp"; \
+	trap 'rm -f "$$tmp"' 0; \
+	$(TOP)/tools/devops/generate-loc-project.sh > "$$tmp"; \
+	mv "$$tmp" "$(TOP)/eng/Localize/$@"
 
 all check: check-sh check-yaml
 	@true

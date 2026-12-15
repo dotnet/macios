@@ -20,18 +20,19 @@ namespace Xamarin.Utils {
 		public const string DotNet_macOS_String = ".NETCoreApp,Version=" + TFMVersion + ",Profile=macos"; // Short form: netX.Y-macos
 		public const string DotNet_MacCatalyst_String = ".NETCoreApp,Version=" + TFMVersion + ",Profile=maccatalyst"; // Short form: netX.Y-maccatalyst
 
-		public static readonly TargetFramework Empty = new TargetFramework ();
+		// These are computed properties instead of static fields, because static fields aren't allowed in multithreadable MSBuild tasks.
+		public static TargetFramework Empty => new TargetFramework ();
 
-		public static readonly TargetFramework DotNet_iOS = Parse (DotNet_iOS_String);
-		public static readonly TargetFramework DotNet_tvOS = Parse (DotNet_tvOS_String);
-		public static readonly TargetFramework DotNet_macOS = Parse (DotNet_macOS_String);
-		public static readonly TargetFramework DotNet_MacCatalyst = Parse (DotNet_MacCatalyst_String);
+		public static TargetFramework DotNet_iOS => Parse (DotNet_iOS_String);
+		public static TargetFramework DotNet_tvOS => Parse (DotNet_tvOS_String);
+		public static TargetFramework DotNet_macOS => Parse (DotNet_macOS_String);
+		public static TargetFramework DotNet_MacCatalyst => Parse (DotNet_MacCatalyst_String);
 
-		public static readonly TargetFramework [] ValidFrameworksMac = new [] {
+		public static TargetFramework [] ValidFrameworksMac => new [] {
 			DotNet_macOS,
 		};
 
-		public static readonly TargetFramework [] ValidFrameworksiOS = new [] {
+		public static TargetFramework [] ValidFrameworksiOS => new [] {
 			DotNet_iOS, DotNet_tvOS, DotNet_MacCatalyst,
 		};
 

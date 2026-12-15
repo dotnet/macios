@@ -49,7 +49,9 @@ namespace WatchConnectivity {
 		/// <summary>Indicates that the transfer timed out.</summary>
 		TransferTimedOut = 7017,
 		// iOS 13, watchOS 6
+		/// <summary>The companion app isn't installed.</summary>
 		CompanionAppNotInstalled = 7018,
+		/// <summary>The app is a watch-only app, which doesn't have a companion app.</summary>
 		WatchOnlyApp = 7019,
 	}
 

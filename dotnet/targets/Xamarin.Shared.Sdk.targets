@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 
+	<Import Project="Microsoft.MaciOS.Analyzers.targets" />
+
 	<PropertyGroup>
 		<!-- Use single-project MSBuild properties to generate the application manifest by default -->
 		<GenerateApplicationManifest Condition="'$(GenerateApplicationManifest)' == ''">true</GenerateApplicationManifest>
@@ -479,10 +481,11 @@
 		Outputs="$(DeviceSpecificIntermediateOutputPath)$(_AppBundleName).mergestamp"
 		DependsOnTargets="_RunRidSpecificBuild"
 		>
+		<!-- The merged app is signed separately; ignore signatures left by earlier single-RID builds. -->
 		<MergeAppBundles
 			SessionId="$(BuildSessionId)"
 			Condition="'$(IsMacEnabled)' == 'true'"
-			IgnoreFiles="$(_AppBundleManifestRelativePath)Info.plist"
+			IgnoreFiles="$(_AppBundleManifestRelativePath)Info.plist;$(_AppBundleManifestRelativePath)_CodeSignature/CodeResources"
 			InputAppBundles="@(_AssemblyPublishDirectories)"
 			OutputAppBundle="$(_AppBundlePath)"
 			SdkDevPath="$(_SdkDevPath)"
@@ -2013,10 +2016,7 @@
 			<!-- Treat BrowserEngineCore like BrowserEngineKit -->
 			<_NativeExecutableFrameworks Remove="BrowserEngineCore" Condition="'$(LinkWithBrowserEngineCore)' != 'true'" />
 
-			<!-- Mono requires zlib, iconv, icucore, and the "Compression framework" -->
-			<_MainLinkerFlags Include="-lz" />
-			<_MainLinkerFlags Include="-liconv" />
-			<_MainLinkerFlags Include="-lcompression" Exclude="@(_AssemblyLinkerFlags)" />
+			<!-- ICU is required for globalization -->
 			<_MainLinkerFlags Include="-licucore" />
 
 			<!-- In some cases ld may crash if -lobjc isn't passed -->
@@ -2921,8 +2921,8 @@ global using nfloat = global::System.Runtime.InteropServices.NFloat%3B
 				<DSymName>%(_R2RModule.FrameworkName).framework.dSYM</DSymName>
 			</_PostProcessingItem>
 			<!-- App extension frameworks are copied into the container app. -->
-			<_AppExtensionR2RFrameworkForPostProcessing Include="@(_FrameworksFromAppExtensions)" Condition="'$(IsAppExtension)' != 'true' And '%(_FrameworksFromAppExtensions.Extension)' == '.r2r'" />
-			<_AppExtensionR2RFrameworkForPostProcessing Include="@(_AppExtensionPostProcessingItemsForR2RFrameworks)" Condition="'@(_RuntimeIdentifiersAsItems->Count())' != '0' And '$(IsAppExtension)' != 'true' And '%(_AppExtensionPostProcessingItemsForR2RFrameworks.Kind)' == 'Framework' And '%(_AppExtensionPostProcessingItemsForR2RFrameworks.Extension)' == '.r2r'" />
+			<_AppExtensionR2RFrameworkForPostProcessing Include="@(_FrameworksFromAppExtensions)" Condition="'%(_FrameworksFromAppExtensions.Extension)' == '.r2r'" />
+			<_AppExtensionR2RFrameworkForPostProcessing Include="@(_AppExtensionPostProcessingItemsForR2RFrameworks)" Condition="'@(_RuntimeIdentifiersAsItems->Count())' != '0' And '%(_AppExtensionPostProcessingItemsForR2RFrameworks.Kind)' == 'Framework' And '%(_AppExtensionPostProcessingItemsForR2RFrameworks.Extension)' == '.r2r'" />
 			<_AppExtensionR2RFrameworkPostProcessingItem Include="@(_AppExtensionR2RFrameworkForPostProcessing->'$([System.IO.Path]::GetFileName($(AppBundleDir)))/$(_AppFrameworksRelativePath)%(Filename)%(Extension).framework/%(Filename)%(Extension)')">
 				<Kind>Framework</Kind>
 				<DSymName>%(Filename)%(Extension).framework.dSYM</DSymName>

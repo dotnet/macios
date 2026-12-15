@@ -1165,6 +1165,24 @@
         </Str>
         <Disp Icon="Str" />
       </Item>
+      <Item ItemId=";BI1130" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The [NSFastEnumeration]5D; attribute on '{0}' specifies an invalid element type '{1}'. Use a native object type, a protocol type, or the name of a generic type parameter.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[L'attributo [NSFastEnumeration]5D; in '{0}' specifica un tipo di elemento non valido '{1}'. Utilizzare un tipo di oggetto nativo, un tipo di protocollo o il nome di un parametro di tipo generico.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";BI1131" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The [NSFastEnumeration]5D; attribute on '{0}' can't be used on a static binding or a category.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Impossibile utilizzare l'attributo [NSFastEnumeration]5D; in '{0}' in un'associazione statica o in una categoria.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
       <Item ItemId=";default" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[The error message for code {0} could not be found. Please report this missing message on GitHub at https://github.com/dotnet/macios/issues/new]]></Val>

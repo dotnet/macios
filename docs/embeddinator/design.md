@@ -37,8 +37,8 @@ All the logic is in `dotnet/targets/Microsoft.Sdk.HostLibrary.targets`, imported
 2. Runs one inner build per runtime identifier (`_BuildAppleNativeHostInnerBuilds`). The runtime
    identifiers come from `RuntimeIdentifier`, `RuntimeIdentifiers` or a default per platform
    (device and simulator for iOS and tvOS, arm64 and x64 for macOS and Mac Catalyst). Inner builds
-   get `PublishAot=true` and `_IsPublishing=true`, so NativeAOT is used for both `build` and
-   simulator runtime identifiers.
+   get `PublishAot=true` and `_IsPublishing=true`, so they use NativeAOT even though they're
+   builds (not publishes), and even for simulator runtime identifiers.
 3. Merges the frameworks for the same platform variant (device, simulator, or desktop) into
    universal frameworks with `MergeAppBundles`, including the dSYMs.
 4. Creates the `.xcframework` with `xcodebuild -create-xcframework` (the `CreateXcFramework` task,
@@ -46,6 +46,9 @@ All the logic is in `dotnet/targets/Microsoft.Sdk.HostLibrary.targets`, imported
    is a plain `.framework`, and `AppleNativeHostCreateXcFramework` can override this choice.
 5. Signs each framework, with `CodesignKey` or ad hoc. Xcode signs it again when it's embedded.
 6. Writes `host-manifest.json` and adds the output to `@(ApplicationArtifact)`.
+
+The outer build's output isn't part of any inner build's `FileWrites`, so `_CleanAppleNativeHost`
+removes it when the project is cleaned.
 
 Restore must know about the NativeAOT runtime packs, so the targets file sets `PublishAot`,
 `SelfContained`, `_IsPublishing` and the default `RuntimeIdentifiers` during restore when
@@ -63,7 +66,9 @@ workload's `AutoImport.props` adds `Microsoft.Sdk.HostLibrary.CrossTargeting.tar
 That file's `BuildAppleNativeHost` finds the Apple platform target frameworks (error MT7289 if
 there are none), and runs `BuildAppleNativeHost` for the first one, passing all of them. That build
 runs the inner builds for every target framework and puts them in one `.xcframework` in
-`bin/<configuration>/`. With `-f <tfm>` the normal single-platform build runs instead.
+`bin/<configuration>/`. With `-f <tfm>` the normal single-platform build runs instead. If the
+project itself sets `CustomAfterMicrosoftCommonCrossTargetingTargets`, our value is overwritten,
+and `BuildAppleNativeHost` doesn't exist in the outer build.
 
 ### Inner build changes
 
@@ -123,7 +128,7 @@ Type mapping for the C functions:
 | `delegate* unmanaged<...>`                         | a function pointer `typedef`                 |
 | enum                                               | `CF_ENUM` / `CF_OPTIONS`                     |
 | struct with sequential layout                      | a C `struct`                                 |
-| anything else (e.g. a struct with explicit layout) | warning MT2581: exported, but not in the header |
+| anything else, for instance a struct with explicit layout, a packed struct, or a struct with auto-properties | warning MT2581: exported, but not in the header |
 
 Two methods with the same entry point give warning MT2582.
 
@@ -190,6 +195,10 @@ Other behavior:
 
 * It must be called on the main thread (`NotMainThread` otherwise).
 * A second call returns the first call's result. A failed start can't be retried.
+* The state (including the last error) is only modified on the main thread. A call on another
+  thread returns `NotMainThread` without changing it.
+* The uncaught Objective-C exception handler that's installed when .NET starts calls the
+  handler that was there before (for instance the app's crash reporter).
 * Before starting, it checks whether another image in the process has registered libxamarin's
   `XamarinGCSupport` class (another .NET host, or a .NET app that loads the framework), and
   returns `RuntimeConflict` if so. Objective-C class names are global, so two copies can't work.
@@ -209,8 +218,8 @@ extension's) bundle.
 
 The framework always has a `PrivacyInfo.xcprivacy`. The default one
 (`dotnet/nativehost/PrivacyInfo.xcprivacy`) lists the required reasons for the APIs the BCL uses
-(see [required-reasons-bcl.md](../required-reasons-bcl.md)). If the project has its own, the
-`MergePrivacyManifests` task merges the two: the required reasons for each accessed API type are
+(see [required-reasons-bcl.md](../required-reasons-bcl.md)). If the project has its own (a `PrivacyInfo.xcprivacy`
+bundle resource), the `MergePrivacyManifests` task merges the two: the required reasons for each accessed API type are
 combined, and the project's values win for other keys. If the project's file can't be loaded, the
 build fails with error MT7288.
 
@@ -238,7 +247,9 @@ Written next to the output, for tools and build integrations:
 }
 ```
 
-`sdkVersion` is the Apple SDK version the slice was built against.
+`sdkVersion` is the Apple SDK version the slice was built against. `filesToEmbed` only lists the
+native host itself, not the dynamic frameworks and libraries the project references (see
+[pending/dynamic-native-references.md](pending/dynamic-native-references.md)).
 
 ## Tests
 

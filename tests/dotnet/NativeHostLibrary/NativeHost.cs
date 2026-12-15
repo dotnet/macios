@@ -35,6 +35,12 @@ public struct Point {
 	public double Y;
 }
 
+// A struct that points to itself.
+public unsafe struct Node {
+	public Node* Next;
+	public int Value;
+}
+
 public static class Exports {
 	/// <summary>Adds two numbers.</summary>
 	[UnmanagedCallersOnly (EntryPoint = "nativehost_add")]
@@ -90,6 +96,15 @@ public static class Exports {
 		for (var i = 0; i < count; i++)
 			sum += values [i];
 		return sum;
+	}
+
+	[UnmanagedCallersOnly (EntryPoint = "nativehost_list_length")]
+	public static unsafe int ListLength (Node* node)
+	{
+		var length = 0;
+		for (; node is not null; node = node->Next)
+			length++;
+		return length;
 	}
 
 	// Not public, so this shouldn't be exported.

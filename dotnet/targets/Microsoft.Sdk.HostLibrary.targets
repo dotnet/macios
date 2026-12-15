@@ -277,6 +277,16 @@
 		</ItemGroup>
 	</Target>
 
+	<!--
+		The outer build's output isn't tracked by the inner builds' FileWrites, so remove it explicitly when cleaning.
+		Microsoft.Sdk.HostLibrary.CrossTargeting.targets also calls this target (with the output path of a build with
+		multiple target frameworks).
+	-->
+	<Target Name="_CleanAppleNativeHost" AfterTargets="Clean" Condition="'$(AppleNativeHost)' == 'true' And '$(_IsAppleNativeHostBuild)' != 'true'">
+		<RemoveDir Directories="$(AppleNativeHostOutputPath)$(AppleNativeHostModuleName).xcframework;$(AppleNativeHostOutputPath)$(AppleNativeHostModuleName).framework;$(AppleNativeHostOutputPath)$(AppleNativeHostModuleName).framework.dSYM;$(IntermediateOutputPath)nativehost" />
+		<Delete Files="$(AppleNativeHostOutputPath)host-manifest.json" />
+	</Target>
+
 	<!-- Inner builds -->
 
 	<Target Name="_BuildAppleNativeHostForRuntimeIdentifier" DependsOnTargets="Build" Returns="@(_AppleNativeHostInnerFramework)">
@@ -319,6 +329,8 @@
 			<_AppleNativeHostExportedSymbolsFile>$(_AppleNativeHostIntermediateDirectory)exported-symbols.list</_AppleNativeHostExportedSymbolsFile>
 			<_AppleNativeHostHeader>$(_AppleNativeHostIntermediateDirectory)$(AppleNativeHostModuleName).h</_AppleNativeHostHeader>
 			<_AppleNativeHostModuleMap>$(_AppleNativeHostIntermediateDirectory)module.modulemap</_AppleNativeHostModuleMap>
+			<!-- The files the assembly preparer generates (in _ExecutePostprocessAssembliesAfterIlc) -->
+			<_AppleNativeHostGeneratedFiles>$(_AppleNativeHostHeader);$(_AppleNativeHostModuleMap);$(_AppleNativeHostExportedSymbolsFile)</_AppleNativeHostGeneratedFiles>
 			<_AppleNativeHostDotNetHostHeader>$(_XamarinNativeLibraryDirectory)xamarin/dotnet_host.h</_AppleNativeHostDotNetHostHeader>
 
 			<!-- The Swift overlay -->
@@ -442,15 +454,30 @@
 		Dynamic frameworks and libraries can't be embedded in a framework (at least not on iOS and tvOS),
 		so the app that uses the native host must embed them instead.
 	-->
-	<Target Name="_RemoveAppleNativeHostDynamicDependencies"
+	<!-- Each list is computed by a different target, so remove the items after each of them -->
+	<Target Name="_RemoveAppleNativeHostDynamicFrameworks"
 		Condition="'$(_IsAppleNativeHostBuild)' == 'true'"
-		AfterTargets="_ComputeFrameworkFilesToPublish;_ComputeDynamicLibrariesToPublish">
+		AfterTargets="_ComputeFrameworkFilesToPublish">
 		<ItemGroup>
 			<_AppleNativeHostDynamicDependency Include="@(_FilteredFrameworkToPublish->'%(Filename)%(Extension).framework')" />
-			<_AppleNativeHostDynamicDependency Include="@(_DynamicLibraryToPublish->'%(Filename)%(Extension)')" />
 			<_DirectoriesToPublish Remove="@(_FilteredFrameworkToPublish)" />
+			<!-- _FilteredFrameworkToPublish is also used to post-process (dsymutil, strip) the frameworks in the bundle -->
+			<_FilteredFrameworkToPublish Remove="@(_FilteredFrameworkToPublish)" />
+		</ItemGroup>
+	</Target>
+
+	<Target Name="_RemoveAppleNativeHostDynamicLibraries"
+		Condition="'$(_IsAppleNativeHostBuild)' == 'true'"
+		AfterTargets="_ComputeDynamicLibrariesToPublish">
+		<ItemGroup>
+			<_AppleNativeHostDynamicDependency Include="@(_DynamicLibraryToPublish->'%(Filename)%(Extension)')" />
 			<ResolvedFileToPublish Remove="@(_DynamicLibraryToPublish)" />
 		</ItemGroup>
+	</Target>
+
+	<Target Name="_ReportAppleNativeHostDynamicDependencies"
+		Condition="'$(_IsAppleNativeHostBuild)' == 'true'"
+		BeforeTargets="_LinkNativeExecutable">
 		<MacDevMessage
 			Condition="'@(_AppleNativeHostDynamicDependency)' != ''"
 			Importance="High"
@@ -472,17 +499,19 @@
 
 		<!-- Merge the project's privacy manifest (if any) with the default one, which lists the required reasons for the APIs .NET uses -->
 		<ItemGroup>
-			<_AppleNativeHostPrivacyManifest Include="$(_AppResourcesPath)PrivacyInfo.xcprivacy" />
+			<!-- Merge the project's own privacy manifest (not the copy in the framework, which is the result of the previous merge) -->
+			<_AppleNativeHostPrivacyManifest Include="@(_BundleResourceWithLogicalName->WithMetadataValue('LogicalName', 'PrivacyInfo.xcprivacy'))" />
 			<_AppleNativeHostPrivacyManifest Include="$(_XamarinSdkRootDirectory)nativehost/PrivacyInfo.xcprivacy" />
 		</ItemGroup>
 		<MergePrivacyManifests
 			Manifests="@(_AppleNativeHostPrivacyManifest)"
 			OutputManifest="$(_AppleNativeHostIntermediateDirectory)PrivacyInfo.xcprivacy"
 		/>
-		<Copy SourceFiles="$(_AppleNativeHostIntermediateDirectory)PrivacyInfo.xcprivacy" DestinationFolder="$(_AppResourcesPath)">
+		<Copy SourceFiles="$(_AppleNativeHostIntermediateDirectory)PrivacyInfo.xcprivacy" DestinationFolder="$(_AppResourcesPath)" SkipUnchangedFiles="true">
 			<Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
 		</Copy>
 		<ItemGroup>
+			<FileWrites Include="$(_AppleNativeHostGeneratedFiles)" />
 			<FileWrites Include="$(_AppleNativeHostIntermediateDirectory)PrivacyInfo.xcprivacy" />
 		</ItemGroup>
 

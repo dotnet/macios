@@ -27,7 +27,7 @@ Reference documentation:
 * [BuildAppleNativeHost](../building-apps/build-targets.md#buildapplenativehost): the target, the start-up API, resources, the privacy manifest and `host-manifest.json`.
 * [AppleNativeHost](../building-apps/build-properties.md#applenativehost), [AppleNativeHostCreateXcFramework](../building-apps/build-properties.md#applenativehostcreatexcframework), [AppleNativeHostModuleName](../building-apps/build-properties.md#applenativehostmodulename) and [AppleNativeHostOutputPath](../building-apps/build-properties.md#applenativehostoutputpath).
 * [ApplicationArtifact](../building-apps/build-items.md#applicationartifact).
-* Errors and warnings: [MT7280-MT7289](../website/mtouch-errors.md#MT7280), [MT2581 and MT2582](../website/mtouch-errors.md#MT2581).
+* Errors and warnings: [MT7280-MT7286, MT7288 and MT7289](../website/mtouch-errors.md#MT7280), [MT2581 and MT2582](../website/mtouch-errors.md#MT2581).
 
 ## What it does
 

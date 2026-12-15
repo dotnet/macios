@@ -143,6 +143,7 @@ namespace Xamarin.Tests {
 			Assert.That (header, Does.Contain ("int32_t nativehost_sum (const uint8_t * _Nullable values, int32_t count, NativeHostLibrary_Options options);"), "[In] pointer");
 			Assert.That (header, Does.Contain ("NativeHostLibrary_Point nativehost_midpoint (NativeHostLibrary_Point a, NativeHostLibrary_Point b);"), "Struct function");
 			Assert.That (header, Does.Contain ("void * _Nullable nativehost_get_handle (void);"), "IntPtr function");
+			Assert.That (header, Does.Contain ("struct NativeHostLibrary_Node {\n\tNativeHostLibrary_Node * _Nullable Next;"), "Self-referencing struct");
 			Assert.That (header, Does.Contain ("/// Greets people.\n__attribute__((objc_subclassing_restricted))\n@interface NHGreeter : NSObject"), "Class documentation");
 			Assert.That (header, Does.Contain ("/// Returns a greeting.\n-(NSString *)greet:(NSString *)name;"), "Objective-C method");
 			Assert.That (header, Does.Contain ("@property (nonatomic, assign) NSInteger count;"), "nint property");

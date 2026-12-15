@@ -358,6 +358,14 @@ static char *dotnet_host_last_error = NULL;
 // (and then memory warnings would no longer trigger a GC).
 static XamarinGCSupport *dotnet_host_gc_support = NULL;
 
+// The state is only modified on the main thread, but dotnet_host_is_initialized can be called on any thread.
+// Set the state after the status, so that other threads see the status that goes with the state.
+static void
+dotnet_host_set_state (enum DotNetHostState state)
+{
+	__atomic_store_n (&dotnet_host_state, state, __ATOMIC_RELEASE);
+}
+
 static DotNetHostStatus dotnet_host_set_error (DotNetHostStatus status, const char *format, ...) __attribute__ ((format (printf, 2, 3)));
 
 static DotNetHostStatus
@@ -413,8 +421,11 @@ dotnet_host_find_conflicting_image (const char **conflicting_image)
 DotNetHostStatus
 dotnet_host_initialize (uint32_t abi_version, const char *payload_path)
 {
-	if (!pthread_main_np ())
-		return dotnet_host_set_error (DotNetHostStatusNotMainThread, "dotnet_host_initialize must be called on the main thread.");
+	// Don't touch any state when called on another thread: the state (including the last error) is only modified on the main thread.
+	if (!pthread_main_np ()) {
+		NSLog (@PRODUCT ": dotnet_host_initialize must be called on the main thread.");
+		return DotNetHostStatusNotMainThread;
+	}
 
 	switch (dotnet_host_state) {
 	case DotNetHostStateDone:
@@ -433,12 +444,12 @@ dotnet_host_initialize (uint32_t abi_version, const char *payload_path)
 
 	const char *conflicting_image = NULL;
 	if (dotnet_host_find_conflicting_image (&conflicting_image)) {
-		dotnet_host_state = DotNetHostStateDone;
 		dotnet_host_status = dotnet_host_set_error (DotNetHostStatusRuntimeConflict, "Can't start .NET, because another .NET runtime is already loaded in the process (in '%s').", conflicting_image);
+		dotnet_host_set_state (DotNetHostStateDone);
 		return dotnet_host_status;
 	}
 
-	dotnet_host_state = DotNetHostStateInitializing;
+	dotnet_host_set_state (DotNetHostStateInitializing);
 
 	XAMARIN_LAUNCH_TIME_PRINT ("dotnet_host_initialize entered");
 
@@ -452,7 +463,7 @@ dotnet_host_initialize (uint32_t abi_version, const char *payload_path)
 	xamarin_initialize ();
 	if (xamarin_host_initialization_error != NULL) {
 		dotnet_host_status = dotnet_host_set_error (DotNetHostStatusInitializationFailed, "Failed to start .NET: %s", xamarin_host_initialization_error);
-		dotnet_host_state = DotNetHostStateDone;
+		dotnet_host_set_state (DotNetHostStateDone);
 		return dotnet_host_status;
 	}
 
@@ -461,7 +472,7 @@ dotnet_host_initialize (uint32_t abi_version, const char *payload_path)
 	XAMARIN_LAUNCH_TIME_PRINT ("Total initialization time");
 
 	dotnet_host_status = DotNetHostStatusSuccess;
-	dotnet_host_state = DotNetHostStateDone;
+	dotnet_host_set_state (DotNetHostStateDone);
 
 	return dotnet_host_status;
 }
@@ -469,7 +480,7 @@ dotnet_host_initialize (uint32_t abi_version, const char *payload_path)
 bool
 dotnet_host_is_initialized (void)
 {
-	return dotnet_host_state == DotNetHostStateDone && dotnet_host_status == DotNetHostStatusSuccess;
+	return __atomic_load_n (&dotnet_host_state, __ATOMIC_ACQUIRE) == DotNetHostStateDone && dotnet_host_status == DotNetHostStatusSuccess;
 }
 
 const char *

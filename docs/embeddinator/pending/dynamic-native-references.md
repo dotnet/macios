@@ -8,6 +8,10 @@ nested frameworks. The framework links against them, and the app must embed them
 prints message M7287 with the list, but `host-manifest.json` doesn't include them, so an Xcode
 integration can't install them automatically.
 
+The framework's load command for such a library is the library's own install name (for instance
+`@rpath/libfoo.dylib`, or `@executable_path/...`), so the app must embed it where that name
+points to.
+
 ## Options
 
 1. Add them to `host-manifest.json` (a new `dependencies` list, or in `filesToEmbed` with the

@@ -4,6 +4,8 @@ using System.Collections.Generic;
 
 using Microsoft.Build.Framework;
 
+using Xamarin.Localization.MSBuild;
+
 namespace Xamarin.MacDev.Tasks {
 	public class CreateXcFramework : XcodeBuildTask {
 
@@ -19,6 +21,15 @@ namespace Xamarin.MacDev.Tasks {
 
 
 		protected override string Command { get; set; } = "-create-xcframework";
+
+		public override bool Execute ()
+		{
+			if (Frameworks.Length == 0 && (string.IsNullOrEmpty (XcArchivePath) || string.IsNullOrEmpty (FrameworkName))) {
+				Log.LogError (MSBStrings.E7169 /* The task '{0}' requires the property '{1}' to be set. */, GetType ().Name, string.IsNullOrEmpty (XcArchivePath) ? nameof (XcArchivePath) : nameof (FrameworkName));
+				return false;
+			}
+			return base.Execute ();
+		}
 
 		protected override IList<string> GenerateCommandLineCommands ()
 		{

@@ -1336,8 +1336,8 @@
 		Name="_ExecutePostprocessAssembliesAfterIlc"
 		Condition="'$(IsMacEnabled)' == 'true' And '$(_PostprocessAssembliesAfterIlc)' == 'true' And '$(RuntimeIdentifiers)' == ''"
 		Inputs="@(_AssembliesToPostProcess);$(_LinkerCachePath);$(NativeObject)"
-		Outputs="$(_PostprocessedAssembliesItemsPath);$(_AssemblyPostProcessorMSBuildOutputFile)"
-		DependsOnTargets="IlcCompile;ComputeFilesToPublish;_PrepareAssembliesForPostProcessing;_ComputeLinkerInputs"
+		Outputs="$(_PostprocessedAssembliesItemsPath);$(_AssemblyPostProcessorMSBuildOutputFile);$(_AppleNativeHostGeneratedFiles)"
+		DependsOnTargets="IlcCompile;ComputeFilesToPublish;_PrepareAssembliesForPostProcessing;_ComputeLinkerInputs;_ComputeAppleNativeHostPaths"
 		>
 		<PrepareAssemblies
 			DynamicRegistrationSupported="$(_DynamicRegistrationSupported)"
@@ -2067,6 +2067,7 @@
 			<_LinkNativeExecutableInputs Include="@(_NativeExecutableObjectFiles)" />
 			<_LinkNativeExecutableInputs Include="@(_XamarinMainLibraries)" />
 			<_LinkNativeExecutableInputs Include="@(_FileNativeReference)" />
+			<_LinkNativeExecutableInputs Include="$(_AppleNativeHostExportedSymbolsFile)" Condition="'$(_IsAppleNativeHostBuild)' == 'true'" />
 
 			<_LinkNativeExecutableOutputs Include="$(_IntermediateNativeLibraryDir)$(_NativeExecutableName)" />
 			<_LinkNativeExecutableOutputs Include="$(_MtouchSymbolsList)" />

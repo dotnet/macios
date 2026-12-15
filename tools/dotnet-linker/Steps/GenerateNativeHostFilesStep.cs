@@ -312,25 +312,41 @@ namespace Xamarin.Linker {
 		{
 			mapped = "";
 			failure = "";
-			if (type.IsExplicitLayout) {
+			// The C declaration would have a different layout for explicit layouts, packed structs, structs with
+			// a fixed size, and fields that aren't valid C identifiers (such as the backing fields of auto-properties).
+			var instanceFields = type.Fields.Where (v => !v.IsStatic).ToArray ();
+			if (type.IsExplicitLayout || type.PackingSize > 0 || type.ClassSize > 0 || instanceFields.Any (v => !IsValidCIdentifier (v.Name))) {
 				failure = type.FullName;
 				return false;
 			}
 
 			mapped = GetUniqueTypeName (modulePrefix + GetCName (type));
+			// Declare the struct before mapping its fields, because a field can point to the struct itself.
+			typeDeclarations.AppendLine ($"typedef struct {mapped} {mapped};");
+			mappedTypes [type] = mapped;
+
 			var fields = new StringBuilder ();
-			foreach (var field in type.Fields.Where (v => !v.IsStatic)) {
-				if (!TryMapType (field.FieldType, $"{GetCName (type)}_{field.Name}", out var fieldType, out failure))
+			foreach (var field in instanceFields) {
+				if (!TryMapType (field.FieldType, $"{GetCName (type)}_{field.Name}", out var fieldType, out failure)) {
+					mappedTypes.Remove (type);
 					return false;
+				}
 				AppendDocumentation (fields, field, "\t");
 				fields.Append ('\t').Append (Declare (fieldType, field.Name)).AppendLine (";");
 			}
 
 			AppendDocumentation (typeDeclarations, type, "");
-			typeDeclarations.AppendLine ($"typedef struct {mapped} {{");
+			typeDeclarations.AppendLine ($"struct {mapped} {{");
 			typeDeclarations.Append (fields);
-			typeDeclarations.AppendLine ($"}} {mapped};");
+			typeDeclarations.AppendLine ("};");
 			return true;
+		}
+
+		static bool IsValidCIdentifier (string name)
+		{
+			if (name.Length == 0 || char.IsDigit (name [0]))
+				return false;
+			return name.All (c => c == '_' || (c < 128 && char.IsLetterOrDigit (c)));
 		}
 
 		static string GetCName (TypeDefinition type)

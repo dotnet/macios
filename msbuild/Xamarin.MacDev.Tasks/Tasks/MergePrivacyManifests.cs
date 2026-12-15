@@ -40,7 +40,7 @@ namespace Xamarin.MacDev.Tasks {
 				try {
 					manifest = PDictionary.OpenFile (item.ItemSpec);
 				} catch (Exception e) {
-					Log.LogError (null, null, null, item.ItemSpec, 0, 0, 0, 0, MSBStrings.E7288 /* Could not load the privacy manifest '{0}': {1} */, item.ItemSpec, e.Message);
+					Log.LogError (7288, item.ItemSpec, MSBStrings.E7288 /* Could not load the privacy manifest '{0}': {1} */, item.ItemSpec, e.Message);
 					return false;
 				}
 
@@ -57,7 +57,10 @@ namespace Xamarin.MacDev.Tasks {
 			result [AccessedApiTypesKey] = accessedApiTypes;
 
 			Directory.CreateDirectory (Path.GetDirectoryName (Path.GetFullPath (OutputManifest))!);
-			result.Save (OutputManifest, true, true);
+			// Only write the file if it changed, so that the framework isn't modified on every build.
+			var contents = result.ToXml ();
+			if (!File.Exists (OutputManifest) || File.ReadAllText (OutputManifest) != contents)
+				File.WriteAllText (OutputManifest, contents);
 
 			return !Log.HasLoggedErrors;
 		}

@@ -63,7 +63,8 @@ DotNetHostStatus dotnet_host_initialize (uint32_t abi_version, const char * _Nul
 bool dotnet_host_is_initialized (void) DOTNET_HOST_REFINED_FOR_SWIFT;
 
 /// Returns a description of the last failure, or NULL if there wasn't any failure.
-/// The returned string is owned by the framework, don't free it.
+/// The returned string is owned by the framework, don't free it. Call it on the main thread, after dotnet_host_initialize.
+/// A call to dotnet_host_initialize on another thread doesn't change it.
 const char * _Nullable dotnet_host_get_last_error (void) DOTNET_HOST_REFINED_FOR_SWIFT;
 
 /// Frees memory allocated by managed code with 'Marshal.AllocCoTaskMem', 'Marshal.StringToCoTaskMemUTF8' or 'NativeMemory.Alloc'

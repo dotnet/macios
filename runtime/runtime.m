@@ -885,10 +885,16 @@ extern "C" {
 	static thread_local int xamarin_handling_unhandled_exceptions = 0;
 }
 
+// The handler that was installed before ours (for instance a crash reporter in a native app that uses a native host).
+static NSUncaughtExceptionHandler *previous_exception_handler = NULL;
+
 static void
 exception_handler (NSException *exc)
 {
 	LOG_OBJC (PRODUCT ": Received unhandled ObjectiveC exception: %@ %@", [exc name], [exc reason]);
+
+	if (previous_exception_handler != NULL)
+		previous_exception_handler (exc);
 
 	XamarinGCHandle* exc_handle = [[exc userInfo] objectForKey: @"XamarinManagedExceptionHandle"];
 	if (exc_handle != NULL) {
@@ -967,6 +973,7 @@ xamarin_initialize ()
 
 	initialize_started = TRUE;
 
+	previous_exception_handler = NSGetUncaughtExceptionHandler ();
 	NSSetUncaughtExceptionHandler (exception_handler);
 
 	options.size = sizeof (options);

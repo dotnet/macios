@@ -9519,13 +9519,13 @@ namespace UIKit {
 		[Export ("insertDictationResult:")]
 		void InsertDictationResult (NSArray dictationResult);
 
-		/// <param name="range">A UITextRange object indicating the range of a document's text.</param>
-		/// <summary>Gets an array of selection rects that corresponds to a text range.</summary>
-		/// <returns>An array of selection rects.</returns>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Gets the selection rectangles for a text range.</summary>
+		/// <param name="range">The text range to get selection rectangles for. UIKit may pass <see langword="null" />.</param>
+		/// <returns>The selection rectangles for the range.</returns>
+		/// <remarks>The managed binding doesn't reject a <see langword="null" /> range; it passes it to the native implementation. When overriding this method in a <see cref="UIKit.UITextView" /> subclass, you can pass a <see langword="null" /> range to the base implementation on iOS, tvOS, and Mac Catalyst 26.0 or later. On earlier Mac Catalyst versions, UIKit throws an <c>NSInternalInconsistencyException</c> for a <see langword="null" /> range.</remarks>
 		[Abstract]
 		[Export ("selectionRectsForRange:")]
-		UITextSelectionRect [] GetSelectionRects (UITextRange range);
+		UITextSelectionRect [] GetSelectionRects ([NullAllowed] UITextRange range);
 
 		/// <param name="inRange">To be added.</param>
 		/// <param name="replacementText">To be added.</param>

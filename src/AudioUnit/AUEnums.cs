@@ -272,7 +272,7 @@ namespace AudioUnit {
 	/// <summary>Enumerates values used by <see cref="AudioUnitParameterInfo" />. Currenty reserved for system use.</summary>
 	public enum AudioUnitClumpID // UInt32 in AudioUnitParameterInfo
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>The clump ID reserved for system use. Audio unit developers shouldn't use this value.</summary>
 		System = 0,
 	}
 

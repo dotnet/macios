@@ -138,15 +138,15 @@ namespace AudioUnit {
 	/// <summary>Enumerates instrument types.</summary>
 	public enum InstrumentType : byte // UInt8 in AUSamplerInstrumentData
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>A preset from a DLS bank file. The bank MSB, bank LSB and preset ID must be specified.</summary>
 		DLSPreset = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A preset from a SoundFont 2 bank file. The bank MSB, bank LSB and preset ID must be specified.</summary>
 		SF2Preset = DLSPreset,
-		/// <summary>To be added.</summary>
+		/// <summary>A native Apple <c>.aupreset</c> file created with the custom view of the sampler audio unit.</summary>
 		AUPreset = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>An audio file used to create a default instrument with the file as its only sample.</summary>
 		Audiofile = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>A Logic or GarageBand sampler instrument.</summary>
 		EXS24 = 4,
 	}
 

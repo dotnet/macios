@@ -192,6 +192,16 @@ namespace Xamarin.MacDev.Tasks {
 				return false;
 			}
 
+			// A cancelled Clang invocation can leave the old object beside newly generated assembly source.
+			var aotAssembly = assembly.GetMetadata ("AOTAssembly");
+			if (!string.IsNullOrEmpty (aotAssembly)) {
+				var aotAssemblyInfo = new FileInfo (aotAssembly);
+				if (aotAssemblyInfo.Exists && !IsUpToDate (aotAssemblyInfo, objectFileInfo)) {
+					Log.LogMessage (MessageImportance.Low, "The object file {0} is older than the AOT assembly source {1}.", objectFile, aotAssembly);
+					return false;
+				}
+			}
+
 			// LLVMFile is optional
 			var llvmFile = assembly.GetMetadata ("LLVMFile");
 			if (!string.IsNullOrEmpty (llvmFile)) {

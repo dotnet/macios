@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Threading.Tasks;
+using System.Threading;
 
 using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
@@ -14,9 +14,14 @@ using Xamarin.Utils;
 #nullable enable
 
 namespace Xamarin.MacDev.Tasks {
-	public class CompileNativeCode : XamarinTask, ICancelableTask, ITaskCallback {
+	public class CompileNativeCode : XamarinParallelTask, ICancelableTask, ITaskCallback {
+		readonly CancellationTokenSource cancellationTokenSource = new ();
+
+		protected override string MaxDegreeOfParallelismPropertyName => "ClangMaxDegreeOfParallelism";
 
 		#region Inputs
+		public string ClangPath { get; set; } = "";
+
 		[Required]
 		public ITaskItem [] CompileInfo { get; set; } = [];
 
@@ -52,6 +57,10 @@ namespace Xamarin.MacDev.Tasks {
 				return ExecuteRemotely ();
 			}
 
+			var cancellationToken = cancellationTokenSource.Token;
+			if (cancellationToken.IsCancellationRequested)
+				return false;
+
 			// Sort the list of inputs to compile:
 			// We want to start with the input that takes the longest to compile, because
 			// that will make most efficient use of parallel resources.
@@ -71,14 +80,12 @@ namespace Xamarin.MacDev.Tasks {
 
 			var compileInfo = sortedCompileInfo.Select (v => v.Item).ToArray ();
 
-			var processes = new Task<Execution> [compileInfo.Length];
-			var outputFiles = new string [compileInfo.Length];
+			var work = new List<(string Executable, List<string> Arguments, string Output, string TemporaryOutput)> ();
+			var outputFiles = new List<string> ();
 
-			for (var i = 0; i < compileInfo.Length; i++) {
-				var info = compileInfo [i];
+			foreach (var info in compileInfo) {
 				var arguments = new List<string> ();
 
-				arguments.Add ("clang");
 				arguments.Add ("-g");
 
 				var arch = info.GetMetadata ("Arch");
@@ -130,11 +137,12 @@ namespace Xamarin.MacDev.Tasks {
 				var outputFile = info.GetMetadata ("OutputFile");
 				if (string.IsNullOrEmpty (outputFile))
 					outputFile = Path.ChangeExtension (src, ".o");
-				outputFiles [i] = outputFile; // We keep the relative path for remote builds
+				outputFiles.Add (outputFile); // We keep the relative path for remote builds
 				src = Path.GetFullPath (src);
 				outputFile = Path.GetFullPath (outputFile);
+				var temporaryOutput = Path.Combine (Path.GetDirectoryName (outputFile)!, Guid.NewGuid ().ToString ("N") + ".tmp");
 				arguments.Add ("-o");
-				arguments.Add (outputFile);
+				arguments.Add (temporaryOutput);
 
 				var outputDirectory = Path.GetDirectoryName (outputFile);
 				if (!string.IsNullOrEmpty (outputDirectory))
@@ -143,17 +151,37 @@ namespace Xamarin.MacDev.Tasks {
 				arguments.Add ("-c");
 				arguments.Add (src);
 
-				processes [i] = ExecuteAsync ("xcrun", arguments);
+				var executable = GetExecutable (arguments, "clang", ClangPath);
+				work.Add ((executable, arguments, outputFile, temporaryOutput));
 			}
 
-			System.Threading.Tasks.Task.WaitAll (processes);
+			ForEach (work, (item) => {
+				if (cancellationToken.IsCancellationRequested)
+					return;
+				try {
+					var result = ExecuteAsync (item.Executable, item.Arguments, cancellationToken: cancellationToken, suppressErrorIfCancelled: true).GetAwaiter ().GetResult ();
+					if (result.ExitCode == 0 && !cancellationToken.IsCancellationRequested) {
+						if (File.Exists (item.Output))
+							File.Replace (item.TemporaryOutput, item.Output, null);
+						else
+							File.Move (item.TemporaryOutput, item.Output);
+					}
+				} catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) {
+					// Cancellation is requested by MSBuild; don't report it as a tool failure.
+				} catch (AggregateException e) when (e.InnerException is OperationCanceledException && cancellationToken.IsCancellationRequested) {
+					// Cancellation is requested by MSBuild; don't report it as a tool failure.
+				} finally {
+					if (File.Exists (item.TemporaryOutput))
+						File.Delete (item.TemporaryOutput);
+				}
+			});
 
 			// Collect all output files (regardless of compilation success)
 			CompiledOutputFiles = outputFiles
 				.Select (file => new TaskItem (file))
 				.ToArray ();
 
-			return !Log.HasLoggedErrors;
+			return !cancellationToken.IsCancellationRequested && !Log.HasLoggedErrors;
 		}
 
 		public bool ShouldCopyToBuildServer (ITaskItem item)
@@ -203,6 +231,8 @@ namespace Xamarin.MacDev.Tasks {
 		{
 			if (ShouldExecuteRemotely ())
 				BuildConnection.CancelAsync (BuildEngine4).Wait ();
+			else
+				cancellationTokenSource.Cancel ();
 		}
 
 		string GetIncludeDirectory (ITaskItem item)

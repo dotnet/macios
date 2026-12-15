@@ -133,21 +133,22 @@ namespace WebKit {
 		Bubbling,
 	}
 
+	/// <summary>Enumerates the actions the source of a drag in a legacy <see cref="WebView" /> can perform.</summary>
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Deprecated (PlatformName.MacOSX, 10, 14, message: "No longer supported.")]
 	[Flags]
 	public enum WebDragSourceAction : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No action.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows DHTML (such as JavaScript) to start a drag.</summary>
 		DHTML = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows an image to be dragged.</summary>
 		Image = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows a link to be dragged.</summary>
 		Link = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows the selection to be dragged.</summary>
 		Selection = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows any of the other actions.</summary>
 		Any = UInt64.MaxValue,
 	}
 

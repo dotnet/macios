@@ -51779,7 +51779,6 @@ T:WebKit.WebDataSource
 T:WebKit.WebDownload
 T:WebKit.WebDownloadRequest
 T:WebKit.WebDragDestinationAction
-T:WebKit.WebDragSourceAction
 T:WebKit.WebFrame
 T:WebKit.WebFrameView
 T:WebKit.WebHistory

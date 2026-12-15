@@ -137,6 +137,8 @@ public class AttributeManager {
 			return typeof (NoMethodAttribute);
 		case "NotificationAttribute":
 			return typeof (NotificationAttribute);
+		case "NSFastEnumerationAttribute":
+			return typeof (NSFastEnumerationAttribute);
 		case "NullAllowedAttribute":
 			return typeof (NullAllowedAttribute);
 		case "ObjCRuntime.ArgumentSemantic":
@@ -297,6 +299,19 @@ public class AttributeManager {
 		return rv;
 	}
 
+	// The same attribute is converted once for every attribute type that's queried, so cache the result.
+	// This is safe because bgen never modifies the converted attributes.
+	readonly Dictionary<CustomAttributeData, System.Attribute []> convertedAttributeCache = new ();
+
+	System.Attribute [] GetConvertedOldAttributes (CustomAttributeData attribute)
+	{
+		if (!convertedAttributeCache.TryGetValue (attribute, out var rv)) {
+			rv = ConvertOldAttributes (attribute).ToArray ();
+			convertedAttributeCache [attribute] = rv;
+		}
+		return rv;
+	}
+
 	IEnumerable<System.Attribute> ConvertOldAttributes (CustomAttributeData attribute)
 	{
 		switch (attribute.GetAttributeType ().Namespace) {
@@ -413,8 +428,8 @@ public class AttributeManager {
 
 	IEnumerable<T> CreateAttributeInstance<T> (CustomAttributeData attribute, ICustomAttributeProvider? provider) where T : System.Attribute
 	{
-		var convertedAttributes = ConvertOldAttributes (attribute);
-		if (convertedAttributes.Any ())
+		var convertedAttributes = GetConvertedOldAttributes (attribute);
+		if (convertedAttributes.Length > 0)
 			return convertedAttributes.OfType<T> ();
 
 		var expectedType = ConvertTypeToMeta (typeof (T));
@@ -425,11 +440,13 @@ public class AttributeManager {
 
 		System.Type attribType = ConvertTypeFromMeta (attributeType, provider);
 
-		var constructorArguments = new object? [attribute.ConstructorArguments.Count];
+		// Each call to CustomAttributeData.ConstructorArguments returns a new copy, so only call it once.
+		var attributeConstructorArguments = attribute.ConstructorArguments;
+		var constructorArguments = new object? [attributeConstructorArguments.Count];
 
 		for (int i = 0; i < constructorArguments.Length; i++) {
-			var value = attribute.ConstructorArguments [i].Value;
-			switch (attribute.ConstructorArguments [i].ArgumentType.FullName) {
+			var value = attributeConstructorArguments [i].Value;
+			switch (attributeConstructorArguments [i].ArgumentType.FullName) {
 			case "System.Type":
 				if (value is not null) {
 					if (attribType.Assembly == typeof (TypeCache).Assembly) {
@@ -471,8 +488,9 @@ public class AttributeManager {
 			throw ErrorHelper.CreateError (1058, attribType.FullName);
 		var instance = ctor.Invoke (constructorArguments);
 
-		for (int i = 0; i < attribute.NamedArguments.Count; i++) {
-			var arg = attribute.NamedArguments [i];
+		var namedArguments = attribute.NamedArguments;
+		for (int i = 0; i < namedArguments.Count; i++) {
+			var arg = namedArguments [i];
 			var value = arg.TypedValue.Value;
 			if (arg.TypedValue.ArgumentType == TypeCache.System_String_Array) {
 				var typed_values = ((IEnumerable<CustomAttributeTypedArgument>) arg.TypedValue.Value!).ToArray ();

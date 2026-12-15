@@ -15,6 +15,8 @@ public typealias PlatformScene = UIWindowScene
 #endif
 
 
+// Use the managed AppStore.RequestReview binding. Direct calls to this internal
+// bridge are not supported, and the bridge may be stripped if the binding is unused.
 @objc(XamarinStoreKitSwiftFunctions)
 public class XamarinStoreKitSwiftFunctions : NSObject {
 #if !os(tvOS)

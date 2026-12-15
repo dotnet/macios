@@ -28,29 +28,29 @@ namespace CoreData {
 	/// <summary>Enumerates specific types of entity mapping.</summary>
 	[Native]
 	public enum NSEntityMappingType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The mapping type is undefined.</summary>
 		Undefined = 0x00,
-		/// <summary>To be added.</summary>
+		/// <summary>The developer handles the creation of destination instances.</summary>
 		Custom = 0x01,
-		/// <summary>To be added.</summary>
+		/// <summary>The entity is new in the destination.</summary>
 		Add = 0x02,
-		/// <summary>To be added.</summary>
+		/// <summary>The source instances aren't mapped to the destination.</summary>
 		Remove = 0x03,
-		/// <summary>To be added.</summary>
+		/// <summary>The instances are migrated as-is.</summary>
 		Copy = 0x04,
-		/// <summary>To be added.</summary>
+		/// <summary>The entity exists in both the source and the destination, and is mapped.</summary>
 		Transform = 0x05,
 	}
 
 	// NUInteger -> NSAttributeDescription.h
-	/// <summary>An enumeration whose values define the valid types for <see cref="CoreData.NSAttributeType" /> objects.</summary>
+	/// <summary>Enumerates the value types of a <see cref="CoreData.NSAttributeDescription" />.</summary>
 	[Native]
 	public enum NSAttributeType : ulong {
 		/// <summary>Indicates an undefined type.</summary>
 		Undefined = 0,
 		/// <summary>Indicates a signed 16-bit integer.</summary>
 		Integer16 = 100,
-		/// <summary>Indicates a signed 32-bit integer..</summary>
+		/// <summary>Indicates a signed 32-bit integer.</summary>
 		Integer32 = 200,
 		/// <summary>Indicates a signed 64-bit integer.</summary>
 		Integer64 = 300,
@@ -62,7 +62,7 @@ namespace CoreData {
 		Float = 600,
 		/// <summary>Indicates an NSString.</summary>
 		String = 700,
-		/// <summary>Indicates a Boolean value</summary>
+		/// <summary>Indicates a Boolean value.</summary>
 		Boolean = 800,
 		/// <summary>Indicates an NSDate.</summary>
 		Date = 900,
@@ -78,6 +78,7 @@ namespace CoreData {
 		Transformable = 1800,
 		/// <summary>Indicates an Object ID.</summary>
 		ObjectID = 2000,
+		/// <summary>Indicates a composite attribute, which groups other attributes.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		CompositeAttributeType = 2100,
 	}
@@ -87,13 +88,13 @@ namespace CoreData {
 	[Flags]
 	[Native]
 	public enum NSFetchRequestResultType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The fetch request returns managed objects.</summary>
 		ManagedObject = 0x00,
-		/// <summary>To be added.</summary>
+		/// <summary>The fetch request returns managed object IDs.</summary>
 		ManagedObjectID = 0x01,
-		/// <summary>To be added.</summary>
+		/// <summary>The fetch request returns dictionaries.</summary>
 		DictionaryResultType = 0x02,
-		/// <summary>To be added.</summary>
+		/// <summary>The fetch request returns the number of objects that match the request.</summary>
 		NSCountResultType = 0x04,
 	}
 
@@ -101,13 +102,13 @@ namespace CoreData {
 	/// <summary>An enumeration whose values specify cascade options after deletion of an object.</summary>
 	[Native]
 	public enum NSDeleteRule : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Nothing happens to the related objects.</summary>
 		NoAction,
-		/// <summary>To be added.</summary>
+		/// <summary>The related objects stop referencing the deleted object in their inverse relationship.</summary>
 		Nullify,
-		/// <summary>To be added.</summary>
+		/// <summary>The related objects are deleted too.</summary>
 		Cascade,
-		/// <summary>To be added.</summary>
+		/// <summary>The object isn't deleted if it has any related objects.</summary>
 		Deny,
 	}
 
@@ -119,6 +120,7 @@ namespace CoreData {
 		Fetch = 1,
 		/// <summary>Indicates that the fetch request was to save managed objects.</summary>
 		Save,
+		/// <summary>Indicates that the persistent store request inserts objects in a batch.</summary>
 		[MacCatalyst (13, 1)]
 		BatchInsert = 5,
 		/// <summary>Indicates that the fetch request was for a batch update.</summary>
@@ -128,14 +130,14 @@ namespace CoreData {
 	}
 
 	// NUInteger -> NSManagedObjectContext.h
-	/// <summary>Enumerates types of concurrenty patterns that can be used by a <see cref="CoreData.NSManagedObjectContext" />.</summary>
+	/// <summary>Enumerates types of concurrency patterns that can be used by a <see cref="CoreData.NSManagedObjectContext" />.</summary>
 	[Native]
 	public enum NSManagedObjectContextConcurrencyType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The context can only be used from the thread that created it. This type is deprecated.</summary>
 		Confinement,
-		/// <summary>To be added.</summary>
+		/// <summary>The context creates and manages a private queue.</summary>
 		PrivateQueue,
-		/// <summary>To be added.</summary>
+		/// <summary>The context is associated with the main queue.</summary>
 		MainQueue,
 	}
 
@@ -143,40 +145,40 @@ namespace CoreData {
 	/// <summary>Enumerates policies for merging.</summary>
 	[Native]
 	public enum NSMergePolicyType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Saving fails if there are merge conflicts.</summary>
 		Error,
-		/// <summary>To be added.</summary>
+		/// <summary>Merges conflicts property by property, and changes in the persistent store win over in-memory changes.</summary>
 		PropertyStoreTrump,
-		/// <summary>To be added.</summary>
+		/// <summary>Merges conflicts property by property, and in-memory changes win over changes in the persistent store.</summary>
 		PropertyObjectTrump,
-		/// <summary>To be added.</summary>
+		/// <summary>For each conflicting object, the whole in-memory state replaces the state in the persistent store.</summary>
 		Overwrite,
-		/// <summary>To be added.</summary>
+		/// <summary>In-memory changes to conflicting objects are discarded, and the persistent store version is kept.</summary>
 		RollbackMerge,
 	}
 
 	// NUInteger -> NSFetchedResultsController.h
-	/// <summary>Enumerates kinds of batch requests.</summary>
+	/// <summary>Enumerates the kinds of changes that an <c>NSFetchedResultsController</c> reports.</summary>
 	[Native]
 	public enum NSFetchedResultsChangeType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>An object was inserted.</summary>
 		Insert = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>An object was deleted.</summary>
 		Delete = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>An object was moved.</summary>
 		Move = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>An object was updated.</summary>
 		Update = 4,
 	}
 
 	/// <summary>Enumerates the kind of results that can be returned from a batched update request.</summary>
 	[Native]
 	public enum NSBatchUpdateRequestResultType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The result is a Boolean that indicates whether the request succeeded.</summary>
 		StatusOnly = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The result contains the object IDs of the updated rows.</summary>
 		UpdatedObjectIDs = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The result is the number of updated rows.</summary>
 		UpdatedObjectsCount = 2,
 	}
 
@@ -184,11 +186,11 @@ namespace CoreData {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSBatchDeleteRequestResultType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The result is a Boolean that indicates whether the request succeeded.</summary>
 		StatusOnly = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The result contains the object IDs of the deleted rows.</summary>
 		ObjectIDs = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The result is the number of deleted rows.</summary>
 		Count = 2,
 	}
 
@@ -223,7 +225,7 @@ namespace CoreData {
 		StringTooShort = 1670,
 		/// <summary>Indicates that a pattern failed to match a string.</summary>
 		StringPatternMatching = 1680,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that a URI value can't be represented as a string.</summary>
 		[MacCatalyst (13, 1)]
 		InvalidUri = 1690,
 	}
@@ -289,7 +291,7 @@ namespace CoreData {
 		InferredMappingModel = 134190,
 		/// <summary>An error occurred while importing an external record.</summary>
 		ExternalRecordImport = 134200,
-		/// <summary>To be added.</summary>
+		/// <summary>The history token passed to a persistent history request is invalid.</summary>
 		[MacCatalyst (13, 1)]
 		HistoryTokenExpired = 134301,
 	}
@@ -304,31 +306,33 @@ namespace CoreData {
 		RTree,
 	}
 
+	/// <summary>Enumerates the kinds of changes that a <see cref="CoreData.NSPersistentHistoryChange" /> can represent.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSPersistentHistoryChangeType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>An object was inserted.</summary>
 		Insert,
-		/// <summary>To be added.</summary>
+		/// <summary>An object was updated.</summary>
 		Update,
-		/// <summary>To be added.</summary>
+		/// <summary>An object was deleted.</summary>
 		Delete,
 	}
 
+	/// <summary>Enumerates the kinds of results that a <see cref="CoreData.NSPersistentHistoryChangeRequest" /> returns.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSPersistentHistoryResultType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The result is a Boolean that indicates whether the request succeeded.</summary>
 		StatusOnly = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The result contains the object IDs of the changed objects.</summary>
 		ObjectIds = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The result is a count. The Core Data headers describe it as the number of transactions, while Apple's documentation describes it as the number of persistent history changes.</summary>
 		Count = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The result contains the persistent history transactions.</summary>
 		TransactionsOnly = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The result contains the persistent history changes.</summary>
 		ChangesOnly = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The result contains the persistent history transactions, together with their changes.</summary>
 		TransactionsAndChanges = 5,
 	}
 

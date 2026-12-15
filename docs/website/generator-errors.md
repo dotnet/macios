@@ -353,13 +353,23 @@ and rename the binding method if a different factory method name is desired.
 
 ### <a name='BI1129'/>BI1129: The selector '\*' on '\*' contains invalid characters.
 
-### <a name='BI1130'/>BI1130: The [PropagateToSubclasses] attribute on '\*.\*' can only be used on static methods and properties. Add [Static] or remove [PropagateToSubclasses].
+### <a name='BI1130'/>BI1130: The [NSFastEnumeration] attribute on '\*' specifies an invalid element type '\*'.
+
+Use a native object type, a bound protocol interface, or the name of a generic
+type parameter declared by the binding.
+
+### <a name='BI1131'/>BI1131: The [NSFastEnumeration] attribute on '\*' can't be used on a static binding or a category.
+
+Fast enumeration requires an instance of a native collection. Apply the
+attribute to the collection's class or protocol binding instead.
+
+### <a name='BI1135'/>BI1135: The [PropagateToSubclasses] attribute on '\*.\*' can only be used on static methods and properties. Add [Static] or remove [PropagateToSubclasses].
 
 Only static methods and properties can be propagated to subclasses. Add `[Static]`
 if the native member is a class method, or remove `[PropagateToSubclasses]` if it
 is an instance member.
 
-### <a name='BI1131'/>BI1131: The [PropagateToSubclasses] attribute on accessor '\*.\*' must be applied to the property instead.
+### <a name='BI1136'/>BI1136: The [PropagateToSubclasses] attribute on accessor '\*.\*' must be applied to the property instead.
 
 Move `[PropagateToSubclasses]` from the getter or setter to the property, and
 ensure the property has `[Static]`.

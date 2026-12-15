@@ -1210,7 +1210,7 @@ namespace bgen {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The [PropagateToSubclasses] attribute on &apos;{0}.{1}&apos; can only be used on static methods and properties. Add [Static] or remove [PropagateToSubclasses]..
+        ///   Looks up a localized string similar to The [NSFastEnumeration] attribute on &apos;{0}&apos; specifies an invalid element type &apos;{1}&apos;. Use a native object type, a protocol type, or the name of a generic type parameter..
         /// </summary>
         internal static string BI1130 {
             get {
@@ -1219,11 +1219,29 @@ namespace bgen {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The [PropagateToSubclasses] attribute on accessor &apos;{0}.{1}&apos; must be applied to the property instead..
+        ///   Looks up a localized string similar to The [NSFastEnumeration] attribute on &apos;{0}&apos; can&apos;t be used on a static binding or a category..
         /// </summary>
         internal static string BI1131 {
             get {
                 return ResourceManager.GetString("BI1131", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The [PropagateToSubclasses] attribute on &apos;{0}.{1}&apos; can only be used on static methods and properties. Add [Static] or remove [PropagateToSubclasses]..
+        /// </summary>
+        internal static string BI1135 {
+            get {
+                return ResourceManager.GetString("BI1135", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The [PropagateToSubclasses] attribute on accessor &apos;{0}.{1}&apos; must be applied to the property instead..
+        /// </summary>
+        internal static string BI1136 {
+            get {
+                return ResourceManager.GetString("BI1136", resourceCulture);
             }
         }
     }

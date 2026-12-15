@@ -13,100 +13,73 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="M0001" xml:space="preserve">
-        <value>{0} aracını yürütme işlemi şu bağımsız değişkenlerle başlatıldı: {1}
-        </value>
+        <value>Dış araç yürütmesi #{0} başlatıldı: {1} {2}</value>
     </data>
   <data name="M0002" xml:space="preserve">
-        <value>{0} aracını yürütme işlemi tamamlandı (çıkış kodu = {1}).
-        </value>
-    </data>
-  <data name="E0003" xml:space="preserve">
-        <value>'{0}' aracı yürütülürken hata oluştu: {1}
-        </value>
+        <value>Dış araç yürütmesi #{0} {1} içinde ve çıkış kodu {2} ile tamamlandı.</value>
     </data>
   <data name="E0004" xml:space="preserve">
-        <value>'{0}' için kod imzalaması yapılamadı: {1}
-        </value>
+        <value>'{0}' için kod imzalaması yapılamadı: {1}</value>
     </data>
   <data name="E0005" xml:space="preserve">
-        <value>'{0}' için kod imzalaması yapılamadı
-        </value>
+        <value>'{0}' için kod imzalaması yapılamadı</value>
     </data>
   <data name="E0006" xml:space="preserve">
-        <value>  '{0}' bulunamadı.
-        </value>
+        <value>  '{0}' bulunamadı.</value>
     </data>
   <data name="E0007" xml:space="preserve">
-        <value>'{0}' yüklenirken hata oluştu: Görüntü biçimi bilinmiyor.
-        </value>
+        <value>'{0}' yüklenirken hata oluştu: Görüntü biçimi bilinmiyor.</value>
     </data>
   <data name="E0008" xml:space="preserve">
-        <value>'{2}' için iTunesArtwork boyutları ({0}x{1}) geçersiz.
-        </value>
+        <value>'{2}' için iTunesArtwork boyutları ({0}x{1}) geçersiz.</value>
     </data>
   <data name="E0009" xml:space="preserve">
-        <value>'{2}' için aynı boyutlarda ({0}x{1}) birden fazla iTunesArtwork dosyası bulundu.
-        </value>
+        <value>'{0}' için aynı boyutlarda ({1}x{2}) birden fazla iTunesArtwork dosyası bulundu.</value>
     </data>
   <data name="E0010" xml:space="preserve">
-        <value>'{0}' yüklenirken hata oluştu: {1}
-        </value>
+        <value>'{0}' yüklenirken hata oluştu: {1}</value>
     </data>
   <data name="E0011" xml:space="preserve">
-        <value>'{0}' MinimumOSVersion değeri ayrıştırılamadı
-        </value>
+        <value>'{0}' MinimumOSVersion değeri ayrıştırılamadı</value>
     </data>
   <data name="E0012" xml:space="preserve">
-        <value>'{0}' TargetArchitectures ayrıştırılamadı
-        </value>
+        <value>'{0}' TargetArchitectures ayrıştırılamadı</value>
     </data>
   <data name="E0013" xml:space="preserve">
-        <value>'{1}' için {0} SDK'sı yüklenmedi.
-        </value>
+        <value>'{0}' için {1} SDK'sı yüklenmedi.</value>
     </data>
   <data name="E0014" xml:space="preserve">
-        <value>iOS, uygulamayı başlatamayabileceğinden yürütülebilir (CFBundleExecutable) adı ({0}) '.app' ile bitemez.
-        </value>
+        <value>iOS, uygulamayı başlatamayabileceğinden yürütülebilir (CFBundleExecutable) adı ({0}) '.app' ile bitemez.</value>
     </data>
   <data name="W0016" xml:space="preserve">
-        <value>watchOS için derlenirken yalnızca watchOS 4.3 SDK'sı taklit edilebilir.
-        </value>
+        <value>watchOS için derlenirken yalnızca watchOS 4.3 SDK'sı taklit edilebilir.</value>
     </data>
   <data name="M0017" xml:space="preserve">
-        <value>Tüm http yüklerine zaten izin veriliyor.
-        </value>
+        <value>Tüm http yüklerine zaten izin veriliyor.</value>
     </data>
   <data name="M0018" xml:space="preserve">
-        <value>Hata ayıklamayı desteklemek için rastgele HTTP yüklerine izin veriliyor.
-        </value>
+        <value>Hata ayıklamayı desteklemek için rastgele HTTP yüklerine izin veriliyor.</value>
     </data>
   <data name="W0019" xml:space="preserve">
-        <value>Desteklenen iPhone yönleri ayarlanmamış
-        </value>
+        <value>Desteklenen iPhone yönleri ayarlanmamış</value>
     </data>
   <data name="W0020" xml:space="preserve">
-        <value>Desteklenen iPhone yönleri eşleşen çiftler halinde değil
-        </value>
+        <value>Desteklenen iPhone yönleri eşleşen çiftler halinde değil</value>
     </data>
   <data name="W0021" xml:space="preserve">
-        <value>Desteklenen iPad yönleri ayarlanmamış
-        </value>
+        <value>Desteklenen iPad yönleri ayarlanmamış</value>
     </data>
   <data name="W0022" xml:space="preserve">
-        <value>Desteklenen iPad yönleri eşleşen çiftler halinde değil
-        </value>
+        <value>Desteklenen iPad yönleri eşleşen çiftler halinde değil</value>
     </data>
   <data name="E0023" xml:space="preserve">
-        <value>1'den fazla iTunesMetadata.plist dosyası bulunamaz.
-        </value>
+        <value>1'den fazla iTunesMetadata.plist dosyası bulunamaz.</value>
     </data>
   <data name="E0024" xml:space="preserve">
-        <value>'{0}/Settings.bundle/Root.plist' adlı Ayarlar plist dosyası yüklenirken hata oluştu: {1}.
-        </value>
+        <value>'{0}/Settings.bundle/Root.plist' adlı Ayarlar plist dosyası yüklenirken hata oluştu: {1}.</value>
     </data>
   <data name="E0025" xml:space="preserve">
-        <value>'{0}' SDK sürümü ayrıştırılamadı
-        </value>
+        <value>'{0}' SDK sürümü ayrıştırılamadı</value>
     </data>
   <!-- E0026: not used anymore -->
   <!-- E0027: not used anymore -->
@@ -114,10 +87,7 @@
   <!-- E0029: not used anymore -->
   <!-- E0030: not used anymore -->
   <!-- E0031: not used anymore -->
-  <data name="E0032" xml:space="preserve">
-        <value>SDK bin dizini bulunamadı
-        </value>
-    </data>
+  <!-- E0032: not used anymore -->
   <!-- E0033: not used anymore -->
   <!-- E0034: not used anymore -->
   <!-- E0035: not used anymore -->
@@ -130,205 +100,152 @@
   <!-- E0042: not used anymore -->
   <!-- E0043: not used anymore -->
   <data name="E0044" xml:space="preserve">
-        <value>'{0}' konumunda geçerli bir Xcode uygulama paketi grubu bulunamadı. Lütfen Visual Studio tercihlerindeki {1} Apple SDK konumunuzu güncelleştirin.
-        </value>
+        <value>'{0}' konumunda geçerli bir Xcode uygulama paketi grubu bulunamadı. Lütfen Visual Studio {1} tercihlerindeki Apple SDK konumunuzu güncelleştirin.</value>
         <comment>The following are literal names and should not be translated: Xcode, Apple SDK, Visual Studio
 {0} - The selected Xcode / Apple SDK directory.</comment>
     </data>
   <data name="E0044v2" xml:space="preserve">
-        <value>Could not find a valid Xcode app bundle at '{0}'. Please verify that 'xcode-select -p' points to your Xcode installation. For more information see https://aka.ms/macios-missing-xcode.
-        </value>
+        <value>'{0}' konumunda geçerli bir Xcode uygulama paketi grubu bulunamadı. Lütfen 'xcode-select -p' komutunun Xcode yüklemenize işaret ettiğini doğrulayın. Daha fazla bilgi için bkz. https://aka.ms/macios-missing-xcode.</value>
         <comment>The following are literal names and should not be translated: Xcode</comment>
     </data>
   <data name="E0045" xml:space="preserve">
-        <value>Geçerli bir kullanılabilir Xcode geliştirici yolu bulunamadı
-        </value>
+        <value>Geçerli bir kullanılabilir Xcode geliştirici yolu bulunamadı</value>
     </data>
   <data name="E0046" xml:space="preserve">
-        <value>'{0}' bulunamadı
-        </value>
+        <value>'{0}' bulunamadı</value>
     </data>
   <data name="M0047" xml:space="preserve">
-        <value>'{1}' içinde '{0}' aranıyor
-        </value>
+        <value>'{0}' içinde '{1}' aranıyor</value>
     </data>
   <data name="E0048" xml:space="preserve">
-        <value>Bilinmeyen SDK platformu: {0}
-        </value>
+        <value>Bilinmeyen SDK platformu: {0}</value>
     </data>
   <data name="E0049" xml:space="preserve">
-        <value>{0} Adına veya UUID'sine sahip sağlama profili bulunamadı.
-        </value>
+        <value>{0} Adına veya UUID'sine sahip sağlama profili bulunamadı.</value>
     </data>
   <data name="E0050" xml:space="preserve">
-        <value>Bilinmeyen arama seçeneği: {0}
-        </value>
+        <value>Bilinmeyen arama seçeneği: {0}</value>
     </data>
   <data name="W0051" xml:space="preserve">
-        <value>'{0}' için bilinmeyen yerel başvuru türü.
-        </value>
+        <value>'{0}' için bilinmeyen yerel başvuru türü.</value>
     </data>
   <data name="W0052" xml:space="preserve">
-        <value>Dinamik yerel başvurular desteklenmiyor: '{0}'
-        </value>
+        <value>Dinamik yerel başvurular desteklenmiyor: '{0}'</value>
     </data>
   <data name="E0053" xml:space="preserve">
-        <value>Target architecture ARMv6 is no longer supported. Please select a supported architecture.
-        </value>
+        <value>ARMv6 hedef mimarisi artık desteklenmiyor. Lütfen desteklenen bir mimari seçin.</value>
     </data>
   <data name="W0054" xml:space="preserve">
-        <value>'{0}' yanıt dosyası oluşturulamadı: {1}
-        </value>
+        <value>'{0}' yanıt dosyası oluşturulamadı: {1}</value>
     </data>
   <data name="E0055" xml:space="preserve">
-        <value>Info.plist yüklenemedi: {0}
-        </value>
+        <value>Info.plist yüklenemedi: {0}</value>
     </data>
   <data name="E0057" xml:space="preserve">
-        <value>Geçersiz mimariler: '{0}'.
-        </value>
+        <value>Geçersiz mimariler: '{0}'.</value>
     </data>
   <data name="E0058" xml:space="preserve">
-        <value>Hedef cihaz bilgileri ayrıştırılamadı.
-        </value>
+        <value>Hedef cihaz bilgileri ayrıştırılamadı.</value>
     </data>
   <data name="E0059" xml:space="preserve">
-        <value>Hedef cihaz bulunamadı.
-        </value>
+        <value>Hedef cihaz bulunamadı.</value>
     </data>
   <data name="E0060" xml:space="preserve">
-        <value>Cihaz mimarisi bilgileri bulunamadı.
-        </value>
+        <value>Cihaz mimarisi bilgileri bulunamadı.</value>
     </data>
   <data name="E0061" xml:space="preserve">
-        <value>Geçersiz hedef mimari: '{0}'
-        </value>
+        <value>Geçersiz hedef mimari: '{0}'</value>
     </data>
   <data name="E0062" xml:space="preserve">
-        <value>Cihaz işletim sistemi bilgileri bulunamadı.
-        </value>
+        <value>Cihaz işletim sistemi bilgileri bulunamadı.</value>
     </data>
   <data name="E0063" xml:space="preserve">
-        <value>Cihaz modeli bilgileri bulunamadı.
-        </value>
+        <value>Cihaz modeli bilgileri bulunamadı.</value>
     </data>
   <data name="E0064" xml:space="preserve">
-        <value>iOS sürümü bilgileri bulunamadı.
-        </value>
+        <value>iOS sürümü bilgileri bulunamadı.</value>
     </data>
   <data name="E0065" xml:space="preserve">
-        <value>'{0}' kaynak kuralları dosyası bulunamadı.
-        </value>
+        <value>'{0}' kaynak kuralları dosyası bulunamadı.</value>
     </data>
   <data name="E0066" xml:space="preserve">
-        <value>'{0}' SdkVersion ayrıştırılamadı.
-        </value>
+        <value>'{0}' SdkVersion ayrıştırılamadı.</value>
     </data>
   <data name="E0067" xml:space="preserve">
         <value>Xcode 10, watchOS 1 uygulamalarını desteklemiyor. watchOS 2 uygulamalarına yükseltin veya Xcode'un eski bir sürümünü kullanın.</value>
     </data>
   <data name="E0068" xml:space="preserve">
-        <value>WatchKit uygulamaları oluşturmak için Xcode'un 6.2 veya daha yüksek bir sürümü yüklü olmalıdır.
-        </value>
+        <value>WatchKit uygulamaları oluşturmak için Xcode'un 6.2 veya daha yüksek bir sürümü yüklü olmalıdır.</value>
     </data>
   <data name="E0069" xml:space="preserve">
-        <value>iOS {0}, WatchKit'i desteklemiyor.
-        </value>
+        <value>iOS {0}, WatchKit'i desteklemiyor.</value>
     </data>
   <data name="E0070" xml:space="preserve">
-        <value>Xcode uygulama paketi grubunda WatchKit başlatıcısı bulunamadı.
-        </value>
+        <value>Xcode uygulama paketi grubunda WatchKit başlatıcısı bulunamadı.</value>
     </data>
   <data name="W0071" xml:space="preserve">
-        <value>'{0}' Uygulama Uzantısında ana uygulama paketi grubunun CFBundleShortVersionString değeri ({2}) ile eşleşmeyen bir CFBundleShortVersionString ({1}) var
-        </value>
+        <value>'{0}' Uygulama Uzantısında ana uygulama paketi grubunun CFBundleShortVersionString değeri ({1}) ile eşleşmeyen bir CFBundleShortVersionString ({2}) var</value>
     </data>
   <data name="W0072" xml:space="preserve">
-        <value>'{0}' Uygulama Uzantısı bir CFBundleVersion belirtmiyor
-        </value>
+        <value>'{0}' Uygulama Uzantısı bir CFBundleVersion belirtmiyor</value>
     </data>
   <data name="W0073" xml:space="preserve">
-        <value>'{0}' Uygulama Uzantısı, ana uygulama paketi grubunun CFBundleVersion ({2}) değeri ile eşleşmeyen bir CFBundleVersion ({1}) içeriyor
-        </value>
+        <value>'{0}' Uygulama Uzantısı, ana uygulama paketi grubunun CFBundleVersion ({1}) değeri ile eşleşmeyen bir CFBundleVersion ({2}) içeriyor</value>
     </data>
   <data name="W0074" xml:space="preserve">
-        <value>'{0}' Uygulama Uzantısında tanınmayan bir NSExtensionPointIdentifier değeri ('{1}') var.
-        </value>
+        <value>'{0}' Uygulama Uzantısında tanınmayan bir NSExtensionPointIdentifier değeri ('{1}') var.</value>
     </data>
   <data name="W0075" xml:space="preserve">
-        <value>'{0}' Watch Uygulaması bir CFBundleShortVersionString belirtmiyor
-        </value>
+        <value>'{0}' Watch Uygulaması bir CFBundleShortVersionString belirtmiyor</value>
     </data>
   <data name="W0076" xml:space="preserve">
-        <value>'{0}' Watch Uygulamasında ana uygulama paketi grubunun CFBundleShortVersionString ({2}) değeri ile eşleşmeyen bir CFBundleShortVersionString ({1}) var
-        </value>
+        <value>'{0}' Watch Uygulamasında ana uygulama paketi grubunun CFBundleShortVersionString ({1}) değeri ile eşleşmeyen bir CFBundleShortVersionString ({2}) var</value>
     </data>
   <data name="W0077" xml:space="preserve">
-        <value>'{0}' Watch Uygulaması bir CFBundleVersion belirtmiyor
-        </value>
+        <value>'{0}' Watch Uygulaması bir CFBundleVersion belirtmiyor</value>
     </data>
   <data name="W0078" xml:space="preserve">
-        <value>'{0}' Watch Uygulamasında, ana uygulama paketi grubunun CFBundleVersion ({2}) değeri ile eşleşmeyen bir CFBundleVersion ({1}) var
-        </value>
+        <value>'{0}' Watch Uygulamasında, ana uygulama paketi grubunun CFBundleVersion ({1}) değeri ile eşleşmeyen bir CFBundleVersion ({2}) var</value>
     </data>
   <data name="W0079" xml:space="preserve">
-        <value>'{0}' Watch Uzantısı bir CFBundleShortVersionString belirtmiyor)
-        </value>
+        <value>'{0}' Watch Uzantısı bir CFBundleShortVersionString belirtmiyor)</value>
     </data>
   <data name="W0080" xml:space="preserve">
-        <value>'{0}' Watch Uzantısında ana uygulama paketi grubunun CFBundleShortVersionString ({2}) değeri ile eşleşmeyen bir CFBundleShortVersionString ({1}) var
-        </value>
+        <value>'{0}' Watch Uzantısında ana uygulama paketi grubunun CFBundleShortVersionString ({1}) değeri ile eşleşmeyen bir CFBundleShortVersionString ({2}) var</value>
     </data>
   <data name="W0081" xml:space="preserve">
-        <value>'{0}' Watch Uzantısı bir CFBundleVersion belirtmiyor
-        </value>
+        <value>'{0}' Watch Uzantısı bir CFBundleVersion belirtmiyor</value>
     </data>
   <data name="W0082" xml:space="preserve">
-        <value>'{0}' Watch Uzantısında ana uygulama paketi grubunun CFBundleVersion ({2}) değeri ile eşleşmeyen bir CFBundleVersion ({1}) var
-        </value>
+        <value>'{0}' Watch Uzantısında ana uygulama paketi grubunun CFBundleVersion ({1}) değeri ile eşleşmeyen bir CFBundleVersion ({2}) var</value>
     </data>
   <!-- E0083: not used anymore -->
   <data name="E0084" xml:space="preserve">
-        <value>'{}' yolundaki {0} '{1}' SDK'sı bulunamadı
-        </value>
+        <value>'{}' yolundaki {0} '{1}' SDK'sı bulunamadı</value>
     </data>
-  <data name="E0085" xml:space="preserve">
-        <value>'{2}' konumunda {0} '{1}' SDK kullanıcı yolu bulunamadı
-        </value>
-        <comment>The provided SDK path is missing a 'usr' directory. The following are literal names and should not be translated: SDK, usr
-{0} - The platform name, such as 'iOS'.
-{1} - The version number of the SDK.
-{2} - The file path of the SDK.</comment>
-    </data>
+  <!-- E0085: not used anymore -->
   <data name="E0086" xml:space="preserve">
-        <value>Geçerli bir Xcode geliştirici yolu bulunamadı
-        </value>
+        <value>Geçerli bir Xcode geliştirici yolu bulunamadı</value>
     </data>
   <!-- E0087: not used anymore -->
   <!-- E0088: not used anymore -->
   <data name="E0089" xml:space="preserve">
-        <value>Tanınmayan platform: {0}
-        </value>
+        <value>Tanınmayan platform: {0}</value>
     </data>
   <data name="W0090" xml:space="preserve">
-        <value>Varlık, bir varlık kataloğunun parçası değil: {0}
-        </value>
+        <value>Varlık, bir varlık kataloğunun parçası değil: {0}</value>
     </data>
   <data name="E0091" xml:space="preserve">
-        <value>Dosya bulunamadı: {0}
-        </value>
+        <value>Dosya bulunamadı: {0}</value>
     </data>
   <data name="E0092" xml:space="preserve">
-        <value>Geçersiz JSON: {0}
-         </value>
+        <value>JSON geçersiz: {0}</value>
     </data>
   <data name="E0093" xml:space="preserve">
-        <value>Kısmi Info.plist dosyası oluşturulmadı: {0}
-        </value>
+        <value>Kısmi Info.plist dosyası oluşturulmadı: {0}</value>
     </data>
   <data name="E0094" xml:space="preserve">
-        <value>`{1}` adlı {0} günlük dosyası yüklenemedi: {2}
-        </value>
+        <value>{0} adlı `{1}` günlük dosyası yüklenemedi: {2}</value>
         <comment>A general failure message if a log file wasn't able to be loaded.
 {0} - The command-line tool that generated the log.
 {1} - The file path to the log.
@@ -336,358 +253,290 @@
     </data>
   <data name="W0095" xml:space="preserve">
         <value>Altool çıkışı ayrıştırılamadı: {0}.
-			Çıkış: {1}
-        </value>
+            Çıkış: {1}</value>
     </data>
   <!-- E0096: not used anymore -->
   <data name="E0097" xml:space="preserve">
-        <value>API tanımı dosyası belirtilmedi.
-        </value>
+        <value>API tanımı dosyası belirtilmedi.</value>
     </data>
   <data name="E0098" xml:space="preserve">
-        <value>{0} başarısız oldu.
-        </value>
+        <value>{0} başarısız oldu.</value>
         <comment>A general error message that a command-line tool failed.
 {0} - The file path to the command-line tool.</comment>
     </data>
   <data name="E0099" xml:space="preserve">
-        <value>  '{0}' Paket Grubu Kaynağı diskte bulunamadı ('{1}' konumunda olmalıdır)
-        </value>
+        <value>  '{0}' Paket Grubu Kaynağı diskte bulunamadı ('{1}' konumunda olmalıdır)</value>
     </data>
   <data name="E0100" xml:space="preserve">
-        <value>'{0}' yolu, uygulama paketi grubu dışında bir dosya oluşturulmasına neden olur ve bu dosya kullanılamaz.
-        </value>
+        <value>'{0}' yolu, uygulama paketi grubu dışında bir dosya oluşturulmasına neden olur ve bu dosya kullanılamaz.</value>
     </data>
   <data name="E0101" xml:space="preserve">
-        <value>Info.plist dosyalarında Derleme Eylemi değeri 'Yok' olmalıdır.
-        </value>
+        <value>Info.plist dosyalarında Derleme Eylemi değeri 'Yok' olmalıdır.</value>
     </data>
   <data name="E0102" xml:space="preserve">
-        <value>'{0}' adı ayrıldı ve kullanılamıyor.
-        </value>
+        <value>'{0}' adı ayrıldı ve kullanılamıyor.</value>
     </data>
   <data name="W0103" xml:space="preserve">
-        <value>Frameworks dizininde çerçeve olmayan bir dizin bulundu: {0}
-        </value>
+        <value>Frameworks dizininde çerçeve olmayan bir dizin bulundu: {0}</value>
     </data>
   <data name="W0104" xml:space="preserve">
-        <value>{0} çerçevesi {1} adlı ikili dosyayı içermiyor
-        </value>
+        <value>{0} çerçevesi {1} adlı ikili dosyayı içermiyor</value>
     </data>
   <data name="M0105" xml:space="preserve">
-        <value>Frameworks dizini bulunamadı.
-        </value>
+        <value>Frameworks dizini bulunamadı.</value>
     </data>
   <data name="W0106" xml:space="preserve">
-        <value>'{0}' bildirim anahtarının değeri belirlenemedi
-        </value>
+        <value>'{0}' bildirim anahtarının değeri belirlenemedi</value>
     </data>
   <data name="E0107" xml:space="preserve">
-        <value>'{0}' adlı kısmi Info.plist şablon dosyası yüklenirken hata oluştu: {1}
-        </value>
+        <value>'{0}' adlı kısmi Info.plist şablon dosyası yüklenirken hata oluştu: {1}</value>
     </data>
   <data name="W0108b" xml:space="preserve">
-        <value>Cannot expand $(TeamIdentifierPrefix) in Entitlements.plist without a provisioning profile for key '{0}' with value '{1}'.</value>
+        <value>'{1}' değerine sahip '{0}' anahtarı için hazırlık profili olmadan Entitlements.plist dosyasındaki $(TeamIdentifierPrefix) genişletilemiyor.</value>
     </data>
   <data name="W0109b" xml:space="preserve">
-        <value>Cannot expand $(AppIdentifierPrefix) in Entitlements.plist without a provisioning profile for key '{0}' with value '{1}'.</value>
-    </data>
-  <data name="W0110" xml:space="preserve">
-        <value>'{0}' gibi iCloud yetkilendirmeleri için Sağlama Profili gerekir.
-        </value>
-    </data>
-  <data name="W0111" xml:space="preserve">
-        <value>iCloud yetkilendirmesi '{0}', Hazırlık Profili tarafından desteklenmiyor.
-        </value>
+        <value>'{1}' değerine sahip '{0}' anahtarı için hazırlık profili olmadan Entitlements.plist dosyasındaki $(AppIdentifierPrefix) genişletilemiyor.</value>
     </data>
   <data name="E0112" xml:space="preserve">
-        <value>'{0}' Entitlements.plist şablonu bulunamadı.
-        </value>
+        <value>'{0}' Entitlements.plist şablonu bulunamadı.</value>
     </data>
   <data name="E0113" xml:space="preserve">
-        <value>'{0}' Entitlements.plist şablonu yüklenirken hata oluştu: {1}
-        </value>
+        <value>'{0}' Entitlements.plist şablonu yüklenirken hata oluştu: {1}</value>
     </data>
   <data name="E0114" xml:space="preserve">
-        <value>'{0}' xcent dosyası yazılırken hata oluştu: {1}
-        </value>
+        <value>'{0}' xcent dosyası yazılırken hata oluştu: {1}</value>
     </data>
   <data name="E0115" xml:space="preserve">
-        <value>archived-expanded-entitlements.xcent dosyası yazılırken hata oluştu: {0}
-        </value>
-    </data>
-  <data name="M0116" xml:space="preserve">
-        <value>{0} aracını yürütme işlemi tamamlandı.
-        </value>
+        <value>archived-expanded-entitlements.xcent dosyası yazılırken hata oluştu: {0}</value>
     </data>
   <data name="E0117" xml:space="preserve">
-        <value>{0}, {1} kodu ile çıkış yaptı
-        </value>
+        <value>{0}, {1} kodu ile çıkış yaptı</value>
     </data>
   <data name="E0118" xml:space="preserve">
-        <value>{0} öğesinden {1} koduyla çıkıldı:
+        <value>{0} {1} koduyla çıktı:
 {2}</value>
     </data>
   <data name="M0119" xml:space="preserve">
-        <value>`{1}' çıkış dosyası daha yeni olduğundan `{0}' atlanıyor.
-        </value>
+        <value>`{0}' çıkış dosyası daha yeni olduğundan `{1}' atlanıyor.</value>
         <comment>Skipping a build operation, since the destination file is newer than the source file.
 {0} - The destination file.
 {1} - The source file.</comment>
     </data>
   <data name="E0120" xml:space="preserve">
-        <value>`{0}' kaydedilirken hata oluştu: {1}
-        </value>
+        <value>`{0}' kaydedilirken hata oluştu: {1}</value>
     </data>
   <data name="M0121" xml:space="preserve">
-        <value>Bağlama kaynak paketi oluşturuluyor: {0}
-        </value>
+        <value>Bağlama kaynak paketi oluşturuluyor: {0}</value>
     </data>
   <data name="E0122" xml:space="preserve">
-        <value>'{0}' yüklenirken hata oluştu
-        </value>
+        <value>'{0}' yüklenirken hata oluştu</value>
     </data>
   <data name="E0123" xml:space="preserve">
-        <value>Paket oluşturulamadı. Ek bağımsız değişkenler ayrıştırılamadı.
-        </value>
+        <value>Paket oluşturma başarısız oldu. Ek bağımsız değişkenler ayrıştırılamadı.</value>
     </data>
   <data name="E0124" xml:space="preserve">
-        <value>'{0}' kimliği, varsayılan anahtarlıktaki geçerli bir sertifika/özel anahtar çiftiyle eşleşmiyor.
-        </value>
+        <value>'{0}' kimliği, varsayılan anahtarlıktaki geçerli hiçbir sertifika/özel anahtar çiftiyle eşleşmiyor.</value>
         <comment>A failure to sign the iOS application, due to a missing certificate/private key. Xcode has an identical error message, see: https://developer.apple.com/library/archive/technotes/tn2250/_index.html#//apple_ref/doc/uid/DTS40009933-CH1-TNTAG40-WHAT_DOES__VALID_SIGNING_IDENTITY_NOT_FOUND__MEAN_AND_HOW_DO_I_RESOLVE_IT_
 {0} - The name of the identity, such as 'iPhone Developer'.</comment>
     </data>
   <data name="M0125" xml:space="preserve">
-        <value>İmzalama kimliği saptandı:
-        </value>
+        <value>İmzalama kimliği saptandı:</value>
     </data>
   <data name="M0126" xml:space="preserve">
-        <value>'{0}' sertifikası, '{1}' ön ekleriyle eşleşmiyor.
-        </value>
+        <value>'{0}' sertifikası, '{1}' ön ekleriyle eşleşmiyor.</value>
     </data>
   <data name="M0127" xml:space="preserve">
-        <value>'{0}' sertifikasının süresi doldu ({1})
-        </value>
+        <value>'{0}' sertifikasının süresi doldu ({1})</value>
     </data>
   <data name="E0128" xml:space="preserve">
-        <value>Anahtarlıkta geçerli {0} kod imzalama anahtarı bulunamadı. https://developer.apple.com adresinden bir kod imzalama sertifikası istemeniz gerekiyor.
-        </value>
+        <value>Anahtarlıkta geçerli {0} kod imzalama anahtarı bulunamadı. https://developer.apple.com adresinden bir kod imzalama sertifikası istemeniz gerekiyor.</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.</comment>
     </data>
   <data name="M0129" xml:space="preserve">
-        <value>'{0}' sertifikası '{1}' ile eşleşmiyor.
-        </value>
+        <value>'{0}' sertifikası '{1}' ile eşleşmiyor.</value>
     </data>
   <data name="E0130" xml:space="preserve">
-        <value>Anahtarlıkta {0} kod imzalama anahtarı ('{1}') bulunamadı.
-        </value>
+        <value>Anahtarlıkta {0} kod imzalama anahtarı ('{1}') bulunamadı.</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.
 {1} - The name of the code signing key, such as 'Apple Development'.</comment>
     </data>
   <data name="E0131" xml:space="preserve">
-        <value>{1} üzerinde {0} için kullanılabilir sağlama profili bulunamadı.
-        </value>
+        <value>{0} üzerinde {1} için kullanılabilir sağlama profili bulunamadı.</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The app bundle name, such as 'YouriOSApp.app'
 {1} - The platform name, such as 'iOS'.</comment>
     </data>
   <data name="M0132" xml:space="preserve">
-        <value>'{0}', '{1}' ile eşleşmiyor.
-        </value>
+        <value>'{2}' hazırlık profili tarafından izin verilen '{0}' ({1}) sertifikası '{3}' ({4}) sertifikasıyla eşleşmiyor.</value>
     </data>
   <data name="E0133" xml:space="preserve">
-        <value>Yüklü sağlama profilleri, yüklü {0} {1} imza kimlikleriyle eşleşmiyor.
-        </value>
+        <value>Yüklü sağlama profilleri, yüklü {0} {1} imza kimlikleriyle eşleşmiyor.</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.
 {1} - The app bundle name, such as 'YouriOSApp.app'</comment>
     </data>
   <data name="M0134" xml:space="preserve">
-        <value>Uyumlu AppID'ye sahip eşleşen sağlama profilleri bulunuyor, yalnızca en uzun eşleşen (joker) kimliklere sahip profiller saklanıyor.
-        </value>
+        <value>Uyumlu AppID'ye sahip eşleşen sağlama profilleri bulunuyor, yalnızca en uzun eşleşen (joker) kimliklere sahip profiller saklanıyor.</value>
     </data>
   <data name="M0135" xml:space="preserve">
-        <value>AppID: Daha iyi bir eşleşme bulunduğundan {0} kaldırıldı: {1}.
-        </value>
+        <value>Daha iyi bir eşleşme bulunduğundan {0} Uygulama kimliğine sahip {0} profili kaldırıldı: {2} ({3} Uygulama kimliğine sahip).</value>
     </data>
   <data name="M0136" xml:space="preserve">
-        <value>AppID: Daha iyi eşleşmeler bulunduğundan {0} kaldırıldı: {1}.
-        </value>
+        <value>AppID: Daha iyi eşleşmeler bulunduğundan {0} kaldırıldı: {1}.</value>
     </data>
   <data name="W0137" xml:space="preserve">
-        <value>Paket grubu tanımlayıcısıyla eşleşen yüklü sağlama profili yok.
-        </value>
+        <value>Yüklü hiçbir sağlama profili paket grubu tanımlayıcısıyla eşleşmiyor.</value>
     </data>
   <data name="M0138" xml:space="preserve">
-        <value>Paket grubu tanımlayıcısı ile birden çok sağlama profili eşleşiyor; ilk eşleşme kullanılıyor.
-        </value>
+        <value>Birden çok sağlama profili paket grubu tanıtıcısı ile eşleşiyor; ilk eşleşme kullanılıyor.</value>
     </data>
   <data name="E0139" xml:space="preserve">
-        <value>{0}, CFBundleIdentifier tanımlamıyor
-        </value>
+        <value>{0}, CFBundleIdentifier tanımlamıyor</value>
     </data>
   <data name="E0140" xml:space="preserve">
-        <value>Belirtilen {0} sağlama profili ('{1}') bulunamadı
-        </value>
+        <value>Belirtilen {0} sağlama profili '{1}' bulunamadı</value>
         <comment>A failure to sign the iOS application, due to missing code-signing credentials. See: https://docs.microsoft.com/xamarin/ios/troubleshooting/questions/no-codesigning-keys
 {0} - The platform name, such as 'iOS'.
 {1} - The provisioning profile ID. A string such as: 'f35b0040-2be5-4b1c-a1d6-59ae85047fad'</comment>
     </data>
   <data name="E0141" xml:space="preserve">
-        <value>'{0}' proje paket grubu tanımlayıcısı, belirtilen '{1}' sağlama profili ile eşleşmiyor
-        </value>
+        <value>'{0}' proje paket grubu tanımlayıcısı, belirtilen '{1}' sağlama profili ile eşleşmiyor</value>
     </data>
   <data name="M0142" xml:space="preserve">
-        <value>'{0}' ile birden çok imzalama kimliği eşleşiyor; ilk eşleşme kullanılıyor.
-        </value>
+        <value>'{0}' ile birden çok imzalama kimliği eşleşiyor; ilk eşleşme kullanılıyor.</value>
     </data>
   <data name="M0143" xml:space="preserve">
-        <value>Birden çok imzalama kimliği bulundu; ilk kimlik kullanılıyor.
-        </value>
+        <value>Birden çok imzalama kimliği bulundu; ilk kimlik kullanılıyor.</value>
     </data>
   <data name="E0144" xml:space="preserve">
-        <value>Belirtilen {0} sağlama profili ('{1}') bulunamadı
-        </value>
+        <value>Belirtilen {0} sağlama profili '{1}' bulunamadı</value>
     </data>
   <data name="E0145" xml:space="preserve">
-        <value>Belirtilen '{1}' sağlama profiliyle eşleşen {0} imzalama kimliği yok.
-        </value>
+        <value>Belirtilen '{1}' sağlama profiliyle eşleşen {0} imzalama kimliği yok.</value>
     </data>
   <data name="E0146" xml:space="preserve">
-        <value>'{0}' paket grubu tanımlayıcısı, seçilen '{0}' imzalama kimliği için yüklü bir sağlama profili ile eşleşmiyor.
-        </value>
+        <value>'{0}' paket tanımlayıcısı, seçilen '{0}' imzalama kimliği için yüklü hiçbir sağlama profili ile eşleşmiyor.</value>
     </data>
   <data name="E0147" xml:space="preserve">
-        <value>'{0}' paket grubu tanımlayıcısı, seçilen '{0}' imzalama kimliği için yüklü bir sağlama profili ile eşleşmiyor.
-        </value>
+        <value>'{0}' paket tanımlayıcısı, seçilen '{0}' imzalama kimliği için yüklü hiçbir sağlama profili ile eşleşmiyor.</value>
     </data>
   <data name="E0148" xml:space="preserve">
-        <value>'{0}' paket grubu tanımlayıcısı, yüklü bir sağlama profili ile eşleşmiyor.
-        </value>
+        <value>{0}' paket grubu tanımlayıcısı, yüklü hiçbir sağlama profili ile eşleşmiyor.</value>
     </data>
   <data name="M0149" xml:space="preserve">
-        <value>  {1} konumunda {0} bulundu
-        </value>
+        <value>  {0}, şu konumda bulundu: {1}</value>
         <comment>A file was found at a location.
 {0} - The '%(LogicalName)' of the file, or a relative path.
 {1} - The location the file was found.</comment>
     </data>
   <data name="M0149b" xml:space="preserve">
-        <value>Discarded '{0}' with logical name '{1}' because the logical name does not match '{2}'</value>
+        <value>'{1}' mantıksal adı '{2}' ile eşleşmediğinden bu mantıksal ada sahip '{0}' atıldı</value>
         <comment>{0} - A path to a file.</comment>
     </data>
   <data name="E0150" xml:space="preserve">
-        <value>  AssemblyPath null veya boş olamaz
-        </value>
+        <value>  AssemblyPath null veya boş olamaz</value>
     </data>
   <data name="M0151" xml:space="preserve">
-        <value>Oluşturulan paket grubu adı: {0}
-        </value>
+        <value>Oluşturulan paket grubu adı: {0}</value>
     </data>
   <data name="E0152" xml:space="preserve">
-        <value>Özellik belirtilmedi.
-        </value>
+        <value>Özellik belirtilmedi.</value>
     </data>
   <data name="E0153" xml:space="preserve">
-        <value>'{0}' konumundaki sözlük {1} anahtarını içermiyordu
-        </value>
+        <value>'{0}' konumundaki sözlük {1} anahtarını içermiyordu</value>
     </data>
   <data name="E0154" xml:space="preserve">
-        <value>Dizi dizini ayrıştırılamadı: {0}
-        </value>
+        <value>Dizi dizini ayrıştırılamadı: {0}</value>
     </data>
   <data name="E0155" xml:space="preserve">
-        <value>'{0}' öğesine yönelik dizi dizini aralık dışında
-        </value>
+        <value>'{0}' öğesine yönelik dizi dizini aralık dışında</value>
     </data>
   <data name="E0156" xml:space="preserve">
-        <value>{0} değerleri alt özellikleri desteklemiyor.
-        </value>
+        <value>{0} değerleri alt özellikleri desteklemiyor.</value>
         <comment>The type of value in a '.plist' file (see: https://en.wikipedia.org/wiki/Property_list), such as a number or string cannot contain child values.
 {0} - The value type, such as 'NSString'.</comment>
     </data>
   <data name="E0157" xml:space="preserve">
-        <value>{0} değerlerinin alınması desteklenmiyor.
-        </value>
+        <value>{0} değerlerinin alınması desteklenmiyor.</value>
     </data>
   <data name="E0158" xml:space="preserve">
-        <value>'{0}' dosyası yok.
-        </value>
+        <value>'{0}' dosyası yok.</value>
     </data>
   <data name="E0159" xml:space="preserve">
-        <value>'{0}' dosyası '{1}' ile çakışıyor.
-        </value>
+        <value>'{0}' dosyası '{1}' ile çakışıyor.</value>
     </data>
   <data name="E0160" xml:space="preserve">
-        <value>Watch uygulamaları/uzantıları için Xcode 6.2 veya üzeri bir sürüm gerekir. Geçerli Xcode sürümü: {0}
-        </value>
+        <value>Watch uygulamaları/uzantıları için Xcode 6.2 veya üzeri bir sürüm gerekir. Geçerli Xcode sürümü: {0}</value>
     </data>
   <data name="E0161" xml:space="preserve">
-        <value>Öğelerin hesaplanmış mantıksal adları olmalıdır.
-        </value>
+        <value>Öğelerin hesaplanmış mantıksal adları olmalıdır.</value>
     </data>
   <data name="M0162" xml:space="preserve">
-        <value>Yinelenen Giriş Atlandı: {0}
-        </value>
+        <value>Yinelenen Giriş Atlandı: {0}</value>
     </data>
   <data name="M0163" xml:space="preserve">
-        <value>Dosya Yok Ancak Oluşturulacak: {0}
-        </value>
+        <value>Dosya Yok Ancak Oluşturulacak: {0}</value>
     </data>
   <data name="M0164" xml:space="preserve">
-        <value>'{0}' dizini oluşturuluyor
-        </value>
+        <value>'{0}' dizini oluşturuluyor</value>
     </data>
   <data name="M0165" xml:space="preserve">
-        <value>'{0}' konumundaki dosya '{1}' konumuna kopyalanıyor
-        </value>
+        <value>'{0}' konumundaki dosya '{1}' konumuna kopyalanıyor</value>
     </data>
   <data name="E0166" xml:space="preserve">
-        <value>DestinationFolder veya DestinationFiles belirtmeniz gerekir ancak ikisini birden belirtmeyin.
-        </value>
+        <value>DestinationFolder veya DestinationFiles belirtmeniz gerekir ancak ikisini birden belirtmeyin.</value>
     </data>
   <data name="E0167" xml:space="preserve">
-        <value>DestinationFiles sayısı, SourceFiles sayısı ile eşleşmelidir.
-        </value>
+        <value>DestinationFiles sayısı, SourceFiles sayısı ile eşleşmelidir.</value>
     </data>
   <data name="M0168" xml:space="preserve">
-        <value>  Çerçeve bütünleştirilmiş kodu atlanıyor: {0}
+        <value>  Çerçeve bütünleştirilmiş kodu atlanıyor: {0}</value>
+    </data>
+  <data name="M0169" xml:space="preserve">
+        <value>Yol, '{0}'dan '{1}'e ayarlandı
         </value>
     </data>
   <data name="E0169" xml:space="preserve">
-        <value>Bilinmeyen hedef çerçeve tanımlayıcısı: {0}.
-        </value>
+        <value>Bilinmeyen hedef çerçeve tanımlayıcısı: {0}.</value>
     </data>
   <data name="E0170" xml:space="preserve">
-        <value>{1} içinde {0} bulunamadı.
-        </value>
+        <value>{1} içinde {0} bulunamadı.</value>
+    </data>
+  <data name="M0170" xml:space="preserve">
+        <value>Simülatör arm64 mimarisini desteklemiyor.</value>
+        <comment>Shown when a simulator only supports architectures that are no longer supported by the iOS or tvOS workloads.</comment>
     </data>
   <data name="E0171" xml:space="preserve">
-        <value>{0} SDK'sı yüklenmedi.
-        </value>
+        <value>{0} SDK'sı yüklenmedi.</value>
     </data>
   <data name="E0172" xml:space="preserve">
-        <value>{0} SDK'sının '{1}' sürümü yüklü değil ve daha yeni bir sürüm bulunamadı.
-        </value>
+        <value>{0} SDK'sının '{1}' sürümü yüklü değil ve daha yeni bir sürüm bulunamadı.</value>
     </data>
   <data name="E0173" xml:space="preserve">
-        <value>{0} SDK'sının '{1}' sürümü yüklü değil. Bunun yerine, daha yeni sürüm olan '{2}' kullanılıyor.
-        </value>
+        <value>{0} SDK'sının '{1}' sürümü yüklü değil. Bunun yerine, daha yeni sürüm olan '{2}' kullanılıyor.</value>
     </data>
   <data name="E0174" xml:space="preserve">
-        <value>xcframework {0} hatalı veya bilinmeyen bir biçime sahip ve işlenemiyor.</value>
+        <value>Beklenmeyen bir hata nedeniyle {1} içindeki xcframework {0} çözülemedi: {2}</value>
+    </data>
+  <data name="E0174a" xml:space="preserve">
+        <value>xcframework {0} yanlış veya bilinmeyen bir biçime sahip ve işlenemiyor: xcframework'ün Info.plist'inde 'CFBundlePackageType' için değerin 'XFWK' olması bekleniyordu, ancak değer '{1}'.</value>
+    </data>
+  <data name="E0174b" xml:space="preserve">
+        <value>xcframework {0} yanlış veya bilinmeyen bir biçime sahip ve işlenemiyor: xcframework'ün Info.plist'inde 'AvailableLibraries' girişi yok.</value>
+    </data>
+  <data name="E0174c" xml:space="preserve">
+        <value>xcframework {0} yanlış veya bilinmeyen bir biçime sahip ve işlenemiyor: xcframework'ün Info.plist'inde bazı 'AvailableLibraries' girişleri bekleniyordu, ancak 0 giriş bulundu.</value>
     </data>
   <data name="E0175" xml:space="preserve">
-        <value>'{0}' içinde eşleşen çerçeve bulunamadı. SupportedPlatform: '{0}', SupportedPlatformVariant: '{1}', SupportedArchitectures: '{2}'.</value>
+        <value>'{0}' içinde eşleşen çerçeve bulunamadı. SupportedPlatform: '{1}', SupportedPlatformVariant: '{2}', SupportedArchitectures: '{3}'.</value>
         <comment>
             Do not translate: 'SupportedPlatform', 'SupportedPlatformVariant', 'SupportedArchitectures' (they're keys inside a file with key/value pairs))
         </comment>
     </data>
   <data name="W0176" xml:space="preserve">
-        <value>'{0}' ve '{1}' seçenekleri çakışıyor. '{1}' yoksayılacak.
-        </value>
+        <value>'{0}' ve '{1}' seçenekleri çakışıyor. '{1}' yoksayılacak.</value>
     </data>
   <data name="E0177" xml:space="preserve">
         <value>ISshCommands örneği alınamıyor. Lütfen Mac için geçerli bir bağlantı kurulduğundan emin olun.</value>
@@ -725,279 +574,224 @@
             NativeResource: do not translate (this is the name of an item in the project file).
         </comment>
     </data>
+  <data name="E0191" xml:space="preserve">
+        <value>Bu .NET sürümü {0} ({1}), Xcode {2} sürümünü gerektirir. Xcode'un mevcut sürümü {3}. Xcode {2} sürümünü yükleyin veya {0} için farklı bir .NET sürümü kullanın. Daha fazla bilgi için https://aka.ms/xcode-requirement adresine bakın.</value>
+        <comments>
+            0: platform (iOS, tvOS, macOS or Mac Catalyst)
+            1: version
+            2: version
+            3: version
+        </comments>
+    </data>
+  <data name="E0192" xml:space="preserve">
+        <value>PrepareAssemblies görevi, belirli bir hata bildirmeden başarısız oldu. Daha fazla ayrıntı için lütfen daha ayrıntılı çıktı verecek şekilde yeniden derleyin.</value>
+    </data>
   <data name="E7001" xml:space="preserve">
-        <value>Wi-Fi hata ayıklayıcısı ayarları için konak IP'leri çözümlenemedi.
-        </value>
+        <value>Wi-Fi hata ayıklayıcısı ayarları için konak IP'leri çözümlenemedi.</value>
     </data>
   <data name="E7002" xml:space="preserve">
-        <value>Bu makinede ağ bağdaştırıcısı yok. Bu, bir cihazda Wi-Fi üzerinden hata ayıklama veya profil oluşturma sırasında gerekir.
-        </value>
+        <value>Bu makinede ağ bağdaştırıcısı yok. Bu, bir cihazda Wi-Fi üzerinden hata ayıklama veya profil oluşturma sırasında gerekir.</value>
     </data>
   <data name="E7003" xml:space="preserve">
-        <value>'{0}' Uygulama Uzantısı bir Info.plist içermiyor.
-        </value>
+        <value>'{0}' Uygulama Uzantısı bir Info.plist içermiyor.</value>
     </data>
   <data name="E7004" xml:space="preserve">
-        <value>'{0}' Uygulama Uzantısı bir CFBundleIdentifier belirtmiyor.
-        </value>
+        <value>'{0}' Uygulama Uzantısı bir CFBundleIdentifier belirtmiyor.</value>
     </data>
   <data name="E7005" xml:space="preserve">
-        <value>'{0}' Uygulama Uzantısı bir CFBundleExecutable belirtmiyor.
-        </value>
+        <value>'{0}' Uygulama Uzantısı bir CFBundleExecutable belirtmiyor.</value>
     </data>
   <data name="E7006" xml:space="preserve">
-        <value>'{0}' Uygulama Uzantısında geçersiz bir CFBundleIdentifier ({1}) var. Bu, ana uygulama paketi grubunun CFBundleIdentifier değeri ({2}) ile başlamıyor.
-        </value>
+        <value>'{0}' Uygulama Uzantısında geçersiz bir CFBundleIdentifier ({1}) var. Bu, ana uygulama paketi grubunun CFBundleIdentifier değeri ({2}) ile başlamıyor.</value>
     </data>
   <data name="E7007" xml:space="preserve">
-        <value>'{0}' Uygulama Uzantısında geçersiz ".key" son ekiyle biten bir CFBundleIdentifier ({1}) var.
-        </value>
+        <value>'{0}' Uygulama Uzantısında geçersiz ".key" son ekiyle biten bir CFBundleIdentifier ({1}) var.</value>
     </data>
   <data name="E7008" xml:space="preserve">
-        <value>'{0}' Uygulama Uzantısı bir CFBundleShortVersionString belirtmiyor.
-        </value>
+        <value>'{0}' Uygulama Uzantısı bir CFBundleShortVersionString belirtmiyor.</value>
     </data>
   <data name="E7009" xml:space="preserve">
-        <value>'{0}' Uygulama Uzantısında geçersiz bir Info.plist var: Bir NSExtension sözlüğü içermiyor.
-        </value>
+        <value>'{0}' Uygulama Uzantısında geçersiz bir Info.plist var: Bir NSExtension sözlüğü içermiyor.</value>
     </data>
   <data name="E7010" xml:space="preserve">
-        <value>'{0}' Uygulama Uzantısında geçersiz bir Info.plist var: NSExtension sözlüğü bir NSExtensionPointIdentifier değeri içermiyor.
-        </value>
+        <value>'{0}' Uygulama Uzantısında geçersiz bir Info.plist var: NSExtension sözlüğü bir NSExtensionPointIdentifier değeri içermiyor.</value>
     </data>
   <!-- E7011: not used anymore -->
   <!-- E7012: not used anymore -->
   <!-- E7013: not used anymore -->
   <data name="E7014" xml:space="preserve">
-        <value>'{0}' Watch Uygulaması bir Info.plist içermiyor.
-        </value>
+        <value>'{0}' Watch Uygulaması bir Info.plist içermiyor.</value>
     </data>
   <data name="E7015" xml:space="preserve">
-        <value>'{0}' Watch Uygulaması bir CFBundleIdentifier belirtmiyor.
-        </value>
+        <value>'{0}' Watch Uygulaması bir CFBundleIdentifier belirtmiyor.</value>
     </data>
   <data name="E7016" xml:space="preserve">
-        <value>'{0}' Watch Uygulamasında geçersiz bir CFBundleIdentifier ({1}) var. Bu, ana uygulama paketi grubunun CFBundleIdentifier ({2}) değeri ile başlamıyor.
-        </value>
+        <value>'{0}' Watch Uygulamasında geçersiz bir CFBundleIdentifier ({1}) var. Bu, ana uygulama paketi grubunun CFBundleIdentifier ({2}) değeri ile başlamıyor.</value>
     </data>
   <data name="E7017" xml:space="preserve">
-        <value>'{0}' Watch Uygulamasında geçerli bir UIDeviceFamily değeri yok. 'Watch (4)' bekleniyordu ancak '{1} ({2})' bulundu.
-        </value>
+        <value>'{0}' Watch Uygulamasında geçerli bir UIDeviceFamily değeri yok. 'Watch (4)' bekleniyordu ancak '{1} ({2})' bulundu.</value>
     </data>
   <data name="E7018" xml:space="preserve">
-        <value>'{name}' Watch Uygulaması bir CFBundleExecutable belirtmiyor
-        </value>
+        <value>'{name}' Watch Uygulaması bir CFBundleExecutable belirtmiyor</value>
     </data>
   <data name="E7019" xml:space="preserve">
-        <value>'{0}' Watch Uygulamasında geçersiz bir WKCompanionAppBundleIdentifier ('{1}') var. Bu, ana uygulama paketi grubunun CFBundleIdentifier ('{2}') değeri ile eşleşmiyor.
-        </value>
+        <value>'{0}' Watch Uygulamasında geçersiz bir WKCompanionAppBundleIdentifier ('{1}') var. Bu, ana uygulama paketi grubunun CFBundleIdentifier ('{2}') değeri ile eşleşmiyor.</value>
     </data>
   <data name="E7020" xml:space="preserve">
-        <value>'{0}' Watch Uygulamasında geçersiz bir Info.plist var: WKWatchKitApp anahtarı mevcut olmalı ve 'true' değerini içermelidir.
-        </value>
+        <value>'{0}' Watch Uygulamasında geçersiz bir Info.plist var: WKWatchKitApp anahtarı mevcut olmalı ve 'true' değerini içermelidir.</value>
     </data>
   <data name="E7021" xml:space="preserve">
-        <value>'{0}' Watch Uygulamasında geçersiz bir Info.plist var: LSRequiresIPhoneOS anahtarı mevcut olmamalıdır.
-        </value>
+        <value>'{0}' Watch Uygulamasında geçersiz bir Info.plist var: LSRequiresIPhoneOS anahtarı mevcut olmamalıdır.</value>
     </data>
   <data name="E7022" xml:space="preserve">
-        <value>'{0}' Watch Uygulaması bir Watch Uzantısı içermiyor.
-        </value>
+        <value>'{0}' Watch Uygulaması bir Watch Uzantısı içermiyor.</value>
     </data>
   <data name="E7022_A" xml:space="preserve">
-        <value>'{0}' Watch Uygulaması bir Watch Uzantısı içermiyor.
-        </value>
+        <value>'{0}' Watch Uygulaması bir Watch Uzantısı içermiyor.</value>
         <comment>The watchOS Application does not contain a watchOS extension, see: https://developer.apple.com/documentation/watchkit
 {0} - The app bundle name, such as 'YourWatchOSApp.app'</comment>
     </data>
   <data name="E7023" xml:space="preserve">
-        <value>'{0}' Watch Uzantısı bir Info.plist içermiyor.
-        </value>
+        <value>'{0}' Watch Uzantısı bir Info.plist içermiyor.</value>
     </data>
   <data name="E7024" xml:space="preserve">
-        <value>'{0}' Watch Uzantısı bir CFBundleIdentifier belirtmiyor.
-        </value>
+        <value>'{0}' Watch Uzantısı bir CFBundleIdentifier belirtmiyor.</value>
     </data>
   <data name="E7025" xml:space="preserve">
-        <value>'{0}' Watch Uzantısı bir CFBundleExecutable belirtmiyor.
-        </value>
+        <value>'{0}' Watch Uzantısı bir CFBundleExecutable belirtmiyor.</value>
     </data>
   <data name="E7026" xml:space="preserve">
-        <value>'{0}' Watch Uzantısında geçersiz bir CFBundleIdentifier ({1}) var. Bu, ana uygulama paketi grubunun CFBundleIdentifier ({2}) değeri ile başlamıyor.
-        </value>
+        <value>'{0}' Watch Uzantısında geçersiz bir CFBundleIdentifier ({1}) var. Bu, ana uygulama paketi grubunun CFBundleIdentifier ({2}) değeri ile başlamıyor.</value>
     </data>
   <data name="E7027" xml:space="preserve">
-        <value>'{0}' Watch Uzantısında geçersiz ".key" son ekiyle biten bir CFBundleIdentifier ({1}) var.
-        </value>
+        <value>'{0}' Watch Uzantısında geçersiz ".key" son ekiyle biten bir CFBundleIdentifier ({1}) var.</value>
     </data>
   <data name="E7028" xml:space="preserve">
-        <value>'{0}' Watch Uzantısında geçersiz bir Info.plist var: Bir NSExtension sözlüğü içermiyor.
-        </value>
+        <value>'{0}' Watch Uzantısında geçersiz bir Info.plist var: Bir NSExtension sözlüğü içermiyor.</value>
     </data>
   <data name="E7029" xml:space="preserve">
-        <value>'{0}' Watch Uzantısında geçersiz bir Info.plist var: NSExtensionPointIdentifier, "com.apple.watchkit" olmalıdır.
-        </value>
+        <value>'{0}' Watch Uzantısında geçersiz bir Info.plist var: NSExtensionPointIdentifier, "com.apple.watchkit" olmalıdır.</value>
     </data>
   <data name="E7029_A" xml:space="preserve">
-        <value>'{0}' Watch Uzantısında geçersiz bir Info.plist var: NSExtension sözlüğü bir NSExtensionPointIdentifier içermelidir.
-        </value>
+        <value>'{0}' Watch Uzantısında geçersiz bir Info.plist var: NSExtension sözlüğü bir NSExtensionPointIdentifier içermelidir.</value>
     </data>
   <data name="E7030" xml:space="preserve">
-        <value>'{0}' Watch Uzantısında geçersiz bir Info.plist var: NSExtension sözlüğü NSExtensionAttributes içermelidir.
-        </value>
+        <value>'{0}' Watch Uzantısında geçersiz bir Info.plist var: NSExtension sözlüğü NSExtensionAttributes içermelidir.</value>
     </data>
   <data name="E7031" xml:space="preserve">
-        <value>'{0}' Watch Uzantısında geçersiz bir WKAppBundleIdentifier değeri ('{1}') var ancak üst Watch Uygulama paketi grubunun CFBundleIdentifier tanımlayıcısı ('{2}') ile eşleşmiyor.
-        </value>
+        <value>'{0}' Watch Uzantısında geçersiz bir WKAppBundleIdentifier değeri ('{1}') var ancak üst Watch Uygulama paketi grubunun CFBundleIdentifier tanımlayıcısı ('{2}') ile eşleşmiyor.</value>
     </data>
   <data name="E7031_A" xml:space="preserve">
-        <value>'{0}' Watch Uzantısında geçersiz bir Info.plist var: NSExtensionAttributes sözlüğü bir WKAppBundleIdentifier içermelidir.
-        </value>
+        <value>'{0}' Watch Uzantısında geçersiz bir Info.plist var: NSExtensionAttributes sözlüğü bir WKAppBundleIdentifier içermelidir.</value>
     </data>
   <data name="E7032" xml:space="preserve">
-        <value>'{0}' WatchKit Uzantısında geçersiz bir Info.plist var: UIRequiredDeviceCapabilities sözlüğü 'watch-companion' özelliğini içermemelidir.
-        </value>
+        <value>'{0}' WatchKit Uzantısında geçersiz bir Info.plist var: UIRequiredDeviceCapabilities sözlüğü 'watch-companion' özelliğini içermemelidir.</value>
     </data>
   <data name="E7032_A" xml:space="preserve">
-        <value>'{0}' WatchKit Uzantısında geçersiz bir Info.plist var: UIRequiredDeviceCapabilities dizisi 'watch-companion' özelliğini içermemelidir.
-        </value>
+        <value>'{0}' WatchKit Uzantısında geçersiz bir Info.plist var: UIRequiredDeviceCapabilities dizisi 'watch-companion' özelliğini içermemelidir.</value>
     </data>
   <data name="E7033" xml:space="preserve">
-        <value>'{0}' Watch Uygulaması bir Info.plist içermiyor.
-        </value>
+        <value>'{0}' Watch Uygulaması bir Info.plist içermiyor.</value>
     </data>
   <data name="E7034" xml:space="preserve">
-        <value>'{0}' Watch Uygulaması bir CFBundleIdentifier belirtmiyor.
-        </value>
+        <value>'{0}' Watch Uygulaması bir CFBundleIdentifier belirtmiyor.</value>
     </data>
   <data name="E7035" xml:space="preserve">
-        <value>'{0}' Watch Uygulamasında geçerli bir UIDeviceFamily değeri yok. '{1}' bekleniyordu ancak '{2} ({3})' bulundu.
-        </value>
+        <value>'{0}' Watch Uygulamasında geçerli bir UIDeviceFamily değeri yok. '{1}' bekleniyordu ancak '{2} ({3})' bulundu.</value>
     </data>
   <data name="E7036" xml:space="preserve">
-        <value>'{0}' Watch Uygulaması bir CFBundleExecutable belirtmiyor.
-        </value>
+        <value>'{0}' Watch Uygulaması bir CFBundleExecutable belirtmiyor.</value>
     </data>
   <data name="E7037" xml:space="preserve">
-        <value>'{0}' WatchKit Uzantısında geçersiz bir WKAppBundleIdentifier değeri ('{1}') var ancak Watch Uygulamasının CFBundleIdentifier ('{2}') tanımlayıcısı ile eşleşmiyor.
-        </value>
+        <value>'{0}' WatchKit Uzantısında geçersiz bir WKAppBundleIdentifier değeri ('{1}') var ancak Watch Uygulamasının CFBundleIdentifier ('{2}') tanımlayıcısı ile eşleşmiyor.</value>
     </data>
   <data name="E7038" xml:space="preserve">
-        <value>'{0}' Watch Uygulamasında geçersiz bir WKCompanionAppBundleIdentifier ('{1}') var. Bu, ana uygulama paketi grubunun CFBundleIdentifier ('{2}') değeri ile eşleşmiyor.
-        </value>
+        <value>'{0}' Watch Uygulamasında geçersiz bir WKCompanionAppBundleIdentifier ('{1}') var. Bu, ana uygulama paketi grubunun CFBundleIdentifier ('{2}') değeri ile eşleşmiyor.</value>
     </data>
   <data name="E7038_A" xml:space="preserve">
-        <value>'{0}' Watch Uygulamasında geçersiz bir Info.plist var: WKCompanionAppBundleIdentifier mevcut olmalı ve ana uygulama paketi grubunun CFBundleIdentifier değeri ile eşleşmelidir.
-        </value>
+        <value>'{0}' Watch Uygulamasında geçersiz bir Info.plist var: WKCompanionAppBundleIdentifier mevcut olmalı ve ana uygulama paketi grubunun CFBundleIdentifier değeri ile eşleşmelidir.</value>
     </data>
   <data name="E7039" xml:space="preserve">
-        <value>'{0}' Watch Uygulamasında geçersiz bir Info.plist var: LSRequiresIPhoneOS anahtarı mevcut olmamalıdır.
-        </value>
+        <value>'{0}' Watch Uygulamasında geçersiz bir Info.plist var: LSRequiresIPhoneOS anahtarı mevcut olmamalıdır.</value>
     </data>
   <data name="E7040" xml:space="preserve">
-        <value>{0} uygulama paketi grubu bir Info.plist içermiyor.
-        </value>
+        <value>{0} uygulama paketi grubu bir Info.plist içermiyor.</value>
     </data>
   <data name="E7041" xml:space="preserve">
-        <value>{0}, CFBundleIdentifier belirtmiyor.
-        </value>
+        <value>{0}, CFBundleIdentifier belirtmiyor.</value>
     </data>
   <data name="E7042" xml:space="preserve">
-        <value>{0}, CFBundleExecutable belirtmiyor.
-        </value>
+        <value>{0}, CFBundleExecutable belirtmiyor.</value>
     </data>
   <data name="E7043" xml:space="preserve">
-        <value>{0}, CFBundleSupportedPlatforms belirtmiyor.
-        </value>
+        <value>{0}, CFBundleSupportedPlatforms belirtmiyor.</value>
     </data>
   <data name="E7044" xml:space="preserve">
-        <value>{0}, UIDeviceFamily belirtmiyor.
-        </value>
+        <value>{0}, UIDeviceFamily belirtmiyor.</value>
     </data>
   <data name="E7044_A" xml:space="preserve">
-        <value>{0} geçersiz: UIDeviceFamily anahtarı, '{1}' için bir değer içermelidir.
-        </value>
+        <value>{0} geçersiz: UIDeviceFamily anahtarı, '{1}' için bir değer içermelidir.</value>
     </data>
   <data name="E7045" xml:space="preserve">
-        <value>Tanınmayan Tür: {Type}
-        </value>
+        <value>Tanınmayan Tür: {Type}</value>
     </data>
   <data name="E7046" xml:space="preserve">
-        <value>Ekle: "{0}" Girişi Yanlış Belirtildi
-        </value>
+        <value>Ekle: "{0}" Girişi Yanlış Belirtildi</value>
     </data>
   <data name="E7047" xml:space="preserve">
-        <value>Ekle: "{0}" Girişi Geçersiz Dizi Dizini İçeriyor
-        </value>
+        <value>Ekle: "{0}" Girişi Geçersiz Dizi Dizini İçeriyor</value>
     </data>
   <data name="E7048" xml:space="preserve">
-        <value>Ekle: "{0}" Girişi Zaten Var
-        </value>
+        <value>Ekle: "{0}" Girişi Zaten Var</value>
     </data>
   <data name="E7049" xml:space="preserve">
-        <value>Ekle: "{0}" Girişi Üst Öğeye Eklenemiyor
-        </value>
+        <value>Ekle: "{0}" Girişi Üst Öğeye Eklenemiyor</value>
     </data>
   <data name="E7050" xml:space="preserve">
-        <value>Sil: "{0}" Girişi Üst Öğeden Silinemiyor
-        </value>
+        <value>Sil: "{0}" Girişi Üst Öğeden Silinemiyor</value>
     </data>
   <data name="E7051" xml:space="preserve">
-        <value>Sil: "{0}" Girişi Geçersiz Dizi Dizini İçeriyor
-        </value>
+        <value>Sil: "{0}" Girişi Geçersiz Dizi Dizini İçeriyor</value>
     </data>
   <data name="E7052" xml:space="preserve">
-        <value>Sil: "{0}" Girişi Yok
-        </value>
+        <value>Sil: "{0}" Girişi Yok</value>
     </data>
   <data name="E7053" xml:space="preserve">
-        <value>İçeri Aktar: "{0}" Girişi Yanlış Belirtildi
-        </value>
+        <value>İçeri Aktar: "{0}" Girişi Yanlış Belirtildi</value>
     </data>
   <data name="E7054" xml:space="preserve">
-        <value>İçeri Aktar: "{0}" Girişi Geçersiz Dizi Dizini İçeriyor
-        </value>
+        <value>İçeri Aktar: "{0}" Girişi Geçersiz Dizi Dizini İçeriyor</value>
     </data>
   <data name="E7055" xml:space="preserve">
-        <value>İçeri Aktar: Dosya Okunurken Hata Oluştu: {0}
-        </value>
+        <value>İçeri Aktar: Dosya Okunurken Hata Oluştu: {0}</value>
     </data>
   <data name="E7056" xml:space="preserve">
-        <value>İçeri Aktar: "{0}" Girişi Üst Öğeye Eklenemiyor
-        </value>
+        <value>İçeri Aktar: "{0}" Girişi Üst Öğeye Eklenemiyor</value>
     </data>
   <data name="E7057" xml:space="preserve">
-        <value>Birleştir: Dizi Girişleri Sözlüğe Eklenemiyor
-        </value>
+        <value>Birleştir: Dizi Girişleri Sözlüğe Eklenemiyor</value>
         <comment>Array entries in a '.plist' file (see: https://en.wikipedia.org/wiki/Property_list), cannot be added to a dictionary.</comment>
     </data>
   <data name="E7058" xml:space="preserve">
-        <value>Birleştir: Belirtilen Giriş Bir Kapsayıcı Olmalıdır
-        </value>
+        <value>Birleştir: Belirtilen Giriş Bir Kapsayıcı Olmalıdır</value>
     </data>
   <data name="E7059" xml:space="preserve">
-        <value>Birleştir: "{0}" Girişi Geçersiz Dizi Dizini İçeriyor
-        </value>
+        <value>Birleştir: "{0}" Girişi Geçersiz Dizi Dizini İçeriyor</value>
     </data>
   <data name="E7060" xml:space="preserve">
-        <value>Birleştir: "{0}" Girişi Yok
-        </value>
+        <value>Birleştir: "{0}" Girişi Yok</value>
     </data>
   <data name="E7061" xml:space="preserve">
-        <value>Birleştir: Dosya Okunurken Hata Oluştu: {0}
-        </value>
+        <value>Birleştir: Dosya Okunurken Hata Oluştu: {0}</value>
     </data>
   <data name="E7062" xml:space="preserve">
-        <value>Ayarla: "{0}" Girişi Yanlış Belirtildi
-        </value>
+        <value>Ayarla: "{0}" Girişi Yanlış Belirtildi</value>
     </data>
   <data name="E7063" xml:space="preserve">
-        <value>Ayarla: "{0}" Girişi Geçersiz Dizi Dizini İçeriyor
-        </value>
+        <value>Ayarla: "{0}" Girişi Geçersiz Dizi Dizini İçeriyor</value>
     </data>
   <data name="E7064" xml:space="preserve">
-        <value>Ayarla: "{0}" Girişi Yok
-        </value>
+        <value>Ayarla: "{0}" Girişi Yok</value>
     </data>
   <!-- E7068: not in use anymore -->
   <!-- legacy only error -->
@@ -1208,7 +1002,7 @@
         <value>"{0}" görevine bu platformda derleme sırasında gerekli olan "{1}" parametresi için bir değer verilmedi.</value>
     </data>
   <data name="E7115" xml:space="preserve">
-        <value>illink derlemesi yok: '{0}'.</value>
+        <value>illink derlemesi mevcut değil: '{0}'.</value>
         <comment>
             {0}: the path to the linker assembly
         </comment>
@@ -1234,46 +1028,53 @@
         </comment>
     </data>
   <data name="E7119" xml:space="preserve">
-        <value>Task execution was cancelled.</value>
+        <value>Görev yürütme iptal edildi.</value>
         <comment></comment>
     </data>
   <data name="E7120" xml:space="preserve">
-        <value>Unable to compute the remote generator properties. Please file an issue at https://github.com/dotnet/macios/issues/new and attach the following file: {0}</value>
+        <value>Uzak oluşturucu özellikleri hesaplanamıyor. Lütfen https://github.com/dotnet/macios/issues/new adresinde bir sorun bildirin ve şu dosyayı ekleyin: {0}</value>
         <comment>
             {0}: the path to a file
         </comment>
     </data>
   <data name="W7121" xml:space="preserve">
-        <value>Unable to parse the value '{0}' for the property 'MaxDegreeOfParallelism'. Falling back to the default value (number of processors / 2).</value>
+        <value>Unable to parse the value '{0}' for the property '{1}'. Falling back to the default value (number of processors / 2).</value>
         <comment>
             {0}: a developer-supplied property value.
-            MaxDegreeOfParallelism: name of the property (do not translate)
+            {1}: name of the property (do not translate)
+        </comment>
+    </data>
+  <data name="W7122" xml:space="preserve">
+        <value>The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2).</value>
+        <comment>
+            {0}: a developer-supplied property value.
+            {1}: name of the property (do not translate)
         </comment>
     </data>
   <data name="E7122" xml:space="preserve">
-        <value>A path exceeding max path was detected. Enabling long paths in Windows may help. For more information see https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation.</value>
+        <value>Maksimum yolu aşan bir yol algılandı. Windows'da uzun yolların etkinleştirilmesi yardımcı olabilir. Daha fazla bilgi için bkz. https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation.</value>
     </data>
   <data name="E7123" xml:space="preserve">
-        <value>The app bundle '{0}' contains a subdirectory named 'Resources'. This is not allowed on this platform. Typically resource files should be in the root directory of the app bundle (or a custom subdirectory, but named anything other than 'Resources').</value>
+        <value>'{0}' uygulama paketi grubu 'Resources' adlı bir alt dizin içeriyor. Bu platformda buna izin verilmiyor. Genellikle kaynak dosyaları uygulama paketi grubunun kök dizininde (veya 'Resources' dışında bir ada sahip özel bir alt dizinde) bulunmalıdır.</value>
         <comment>0: a path</comment>
     </data>
   <data name="E7124" xml:space="preserve">
-        <value>Can't compute the architecture for the archive for the RuntimeIdentifier '{0}' (unknown value)</value>
+        <value>'{0}' RuntimeIdentifier için arşiv mimarisi hesaplanamıyor (bilinmeyen değer)</value>
         <comment>RuntimeIdentifier: don't translate (it's the name of a MSBuild property)</comment>
     </data>
   <data name="E7125" xml:space="preserve">
-        <value>Unable to parse the value '{0}' for the property '{1}.</value>
+        <value>'{1}' özelliği için '{0}' değeri ayrıştırılamıyor.</value>
         <comment>
             {0}: user-provided value
             {1}: name of an MSBuild property
         </comment>
     </data>
   <data name="E7126" xml:space="preserve">
-        <value>The SupportedOSPlatformVersion value '{0}' in the project file is lower than the minimum value '{1}'.</value>
+        <value>Proje dosyasındaki '{0}' SupportedOSPlatformVersion değeri, belirtilen en küçük '{1}' değerinden daha düşüktür.</value>
         <comment>SupportedOSPlatformVersion: don't translate (it's the name of an MSBuild property)</comment>
     </data>
   <data name="E7127" xml:space="preserve">
-        <value>Can't find the AlternateAppIcon '{0}' among the image resources. There are {1} app icons in the image resources: {2}.</value>
+        <value>Görüntü kaynakları arasında '{0}' AlternateAppIcon bulunamıyor. Görüntü kaynaklarında {1} uygulama simgesi var: {2}.</value>
         <comment>
             * AlternateAppIcon: don't translate (it's the name of an MSBuild property)
             * {1}: count of image resources
@@ -1281,21 +1082,21 @@
         </comment>
     </data>
   <data name="E7128" xml:space="preserve">
-        <value>The image resource '{0}' is specified as both 'AppIcon' and 'AlternateAppIcon'.</value>
+        <value>'{0}' görüntü kaynağı hem 'AppIcon' hem de 'AlternateAppIcon' olarak belirtilmiş.</value>
         <comment>
             * AppIcon: don't translate (it's the name of an MSBuild property)
             * AlternateAppIcon: don't translate (it's the name of an MSBuild property)
         </comment>
     </data>
   <data name="E7129" xml:space="preserve">
-        <value>Can't specify both 'XSAppIconAssets' in the Info.plist and 'AppIcon' in the project file. Please select one or the other.</value>
+        <value>Hem Info.plist'te 'XSAppIconAssets' hem de proje dosyasında 'AppIcon' aynı anda belirtilemez. Lütfen ikisinden birini seçin.</value>
         <comment>
             * XSAppIconAssets: don't translate (it's the name of an MSBuild property)
             * AppIcon: don't translate (it's the name of an MSBuild property)
         </comment>
     </data>
   <data name="E7130" xml:space="preserve">
-        <value>Can't find the AppIcon '{0}' among the image resources. There are {1} app icons in the image resources: {2}.</value>
+        <value>Görüntü kaynakları arasında '{0}' AppIcon bulunamıyor. Görüntü kaynaklarında {1} uygulama simgesi var: {2}.</value>
         <comment>
             * AppIcon: don't translate (it's the name of an MSBuild property)
             * {1}: count of image resources
@@ -1303,124 +1104,433 @@
         </comment>
     </data>
   <data name="E7131" xml:space="preserve">
-        <value>The source '{0}' does not exist.</value>
+        <value>'{0}' kaynağı yok.</value>
         <comment>{0}: path to a file or a directory</comment>
     </data>
   <data name="E7132" xml:space="preserve">
-        <value>Unable to parse the 'AdditionalArguments' value: {0}</value>
+        <value>'AdditionalArguments' değeri ayrıştırılamıyor: {0}</value>
         <comment>
             AdditionalArguments: don't translate (it's the name of an MSBuild property)
             {0}: additional arguments passed to the task
         </comment>
     </data>
   <data name="E7133" xml:space="preserve">
-        <value>The item '{0}' does not have a '{1}' value set.</value>
+        <value>'{0}' öğesinde ayarlanmış bir '{1}' değeri yok.</value>
         <comment>
             {0}: a path to a file
             {1}: the name of a MSBuild metadata
         </comment>
     </data>
   <data name="XcodeBuild_CreateNativeRef" xml:space="preserve">
-        <value>Adding reference to Xcode project output: '{0}'. The '%(CreateNativeReference)' metadata can be set to 'false' to opt out of this behavior.</value>
+        <value>Xcode projesi çıkışına başvuru ekleniyor: '{0}'. Bu davranıştan çıkmak için '%(CreateNativeReference)' meta verileri 'false' olarak ayarlanabilir.</value>
         <comment>
             The following are literal names and should not be translated: Xcode, '%(CreateNativeReference)', metadata, 'false'
             {0}: The path to the XCFramework output that will be referenced
         </comment>
     </data>
   <data name="XcodeBuild_InvalidItem" xml:space="preserve">
-        <value>The Xcode project item: '{0}' could not be found. Please update the 'Include' value to a path containing a valid '.xcodeproj' file.</value>
+        <value>'{0}' Xcode proje öğesi bulunamadı. Lütfen 'Include' değerini geçerli bir '.xcodeproj' dosyası içeren bir yola güncelleştirin.</value>
         <comment>
             The following are literal names and should not be translated: Xcode, 'Include', '.xcodeproj'
             {0}: An invalid path to an Xcode project file
         </comment>
     </data>
   <data name="E7134" xml:space="preserve">
-        <value>Failed to optimize the image {0}, pngcrush exited with code {1}.</value>
+        <value>{0} görüntüsü iyileştirilemedi, pngcrush {1} kodu ile çıkış yaptı.</value>
         <comment>
             {0}: the path to an image
             {1}: the exit code of a process
         </comment>
     </data>
   <data name="E7135" xml:space="preserve">
-        <value>Unknown resource type: {1}.</value>
+        <value>Bilinmeyen kaynak türü: {1}.</value>
     </data>
   <data name="E7136" xml:space="preserve">
-        <value>Unknown resource type: {1}.</value>
+        <value>Bilinmeyen kaynak türü: {1}.</value>
     </data>
   <data name="E7137" xml:space="preserve">
-        <value>The app requests the entitlement '{0}' with the value '{1}', but the provisioning profile '{2}' grants it for the value '{3}'.</value>
+        <value>Uygulama, '{0}' yetkilendirmesini '{1}' değeriyle istiyor, ancak '{2}' hazırlık profili bunu '{3}' değeri için veriyor.</value>
         <comment>
             This may be either a warning or an error, depending on build configuration.
         </comment>
     </data>
   <data name="E7138" xml:space="preserve">
-        <value>Invalid value '{0}' for the 'ValidateEntitlements' property. Valid values are: 'disable', 'warn' or 'error'.</value>
+        <value>'ValidateEntitlements' özelliği için '{0}' değeri geçersiz. Geçerli değerler: 'disable', 'warn' veya 'error'.</value>
         <comment>
             The following are literal names and should not be translated: ValidateEntitlements, disable, warn, error
         </comment>
     </data>
   <data name="E7139" xml:space="preserve">
-        <value>The app requests the entitlement '{0}', but no provisioning profile has been specified. Please specify the name of the provisioning profile to use with the 'CodesignProvision' property in the project file.</value>
+        <value>Uygulama '{0}' yetkilendirmesini istiyor, ancak hazırlık profili belirtilmedi. Lütfen proje dosyasındaki 'CodesignProvision' özelliğiyle kullanılacak hazırlık profilinin adını belirtin.</value>
         <comment>
             This may be either a warning or an error, depending on build configuration.
             The following are literal names and should not be translated: CodesignProvision
         </comment>
     </data>
   <data name="E7140" xml:space="preserve">
-        <value>The app requests the entitlement '{0}', but the provisioning profile '{1}' does not contain this entitlement.</value>
+        <value>Uygulama '{0}' yetkilendirmesini istiyor, ancak '{1}' hazırlık profili bu yetkilendirmeyi içermiyor.</value>
         <comment>
             This may be either a warning or an error, depending on build configuration.
         </comment>
     </data>
-  <data name="E7141" xml:space="preserve">
-        <value>The library {0} is a static library, and static libraries are not supported with Hot Restart. Set 'SkipStaticLibraryValidation=true' in the project file to ignore this error.</value>
-        <comment>
-            The following are literal names and should not be translated: SkipStaticLibraryValidation, true
-            {0}: the path to a file
-        </comment>
-    </data>
   <data name="E7142" xml:space="preserve">
-        <value>Unknown value for 'SkipStaticLibraryValidation': {0}. Valid values are: 'true', 'false', 'warn'.</value>
+        <value>'SkipStaticLibraryValidation' için bilinmeyen değer: {0}. Geçerli değerler: 'true', 'false', 'warn'.</value>
         <comment>
             The following are literal names and should not be translated: SkipStaticLibraryValidation
         </comment>
     </data>
-  <data name="E7143" xml:space="preserve">
-        <value>The file {0} is an object file, and object files are not supported with Hot Restart. Set 'SkipStaticLibraryValidation=true' in the project file to ignore this error.</value>
-        <comment>
-            The following are literal names and should not be translated: SkipStaticLibraryValidation, true
-            {0}: the path to a file
-        </comment>
-    </data>
   <data name="W7144" xml:space="preserve">
-        <value>Did not extract {0} because it would write outside the target directory.</value>
+        <value>Hedef dizinin dışına yazacağından {0} ayıklanmadı.</value>
     </data>
   <data name="E7145" xml:space="preserve">
-        <value>Can't process the native reference '{0}' on this platform because it is or contains a symlink.</value>
-    </data>
-  <data name="E7149" xml:space="preserve">
-        <value>Unable to calculate the assemblies report from '{0}'. Directory not found.</value>
-        <comment>{0}: path from where to calculate assemblies report</comment>
+        <value>Bu platformda '{0}' yerel başvurusu bir symlink olduğundan veya içerdiğinden işlenemiyor.</value>
     </data>
   <data name="W7145" xml:space="preserve">
-        <value>Unable to retrieve information from '{0}'. The file may not be a valid PE file.</value>
+        <value>'{0}' dosyasından bilgiler alınamıyor. Dosya geçerli bir PE dosyası olmayabilir.</value>
         <comment>{0}: path of the file that failed the VMID calculation</comment>
     </data>
-  <data name="E7150" xml:space="preserve">
-        <value>Unable to calculate assemblies report from '{0}'. An unexpected error occurred.</value>
-        <comment>{0}: path from where to calculate assemblies report</comment>
-    </data>
   <data name="E7146" xml:space="preserve">
-        <value>Unable to analyze file changes in '{0}'. Directory not found.</value>
+        <value>'{0}' içindeki dosya değişiklikleri analiz edilemiyor. Dizin bulunamadı.</value>
         <comment>{0}: path to use for file changes calculation</comment>
     </data>
   <data name="E7147" xml:space="preserve">
-        <value>Unable to analyze file changes in '{0}'. The report file '{1}' does not exist.</value>
+        <value>'{0}' içindeki dosya değişiklikleri analiz edilemiyor. '{1}' rapor dosyası mevcut değil.</value>
         <comment>{0}: path to use for file changes calculation
     {1}: path of the assemblies report file</comment>
     </data>
   <data name="E7148" xml:space="preserve">
-        <value>Unable to analyze file changes in '{0}'. An unexpected error occurred.</value>
+        <value>'{0}' içindeki dosya değişiklikleri analiz edilemiyor. Beklenmeyen bir hata oluştu.</value>
         <comment>{0}: path to use for file changes calculation</comment>
+    </data>
+  <data name="E7149" xml:space="preserve">
+        <value>'{0}' kaynaklı bütünleştirilmiş kodlar raporu hesaplanamıyor. Dizin bulunamadı.</value>
+        <comment>{0}: path from where to calculate assemblies report</comment>
+    </data>
+  <data name="E7150" xml:space="preserve">
+        <value>'{0}' kaynaklı bütünleştirilmiş kodlar raporu hesaplanamıyor. Beklenmeyen bir hata oluştu.</value>
+        <comment>{0}: path from where to calculate assemblies report</comment>
+    </data>
+  <data name="E7151" xml:space="preserve">
+        <value>Uygulama '{0}' yetkilendirmesini istiyor, ancak bu yetkilendirmeye geçerli platformda ({1}) izin verilmiyor. Buna yalnızca {2} üzerinde izin verilir.</value>
+        <comment>
+            This may be either a warning or an error, depending on build configuration.
+        </comment>
+    </data>
+  <data name="E7152" xml:space="preserve">
+        <value>Uygulama '{1}' değeriyle '{0}' yetkilendirmesi istiyor, ancak '{2}' hazırlık profili buna '{3}' değerleri için izin veriyor.</value>
+        <comment>
+            This may be either a warning or an error, depending on build configuration.
+        </comment>
+    </data>
+  <data name="E7152_InvalidMtouchHttpClientHandler" xml:space="preserve">
+        <value>'MtouchHttpClientHandler' için geçersiz değer ('{0}', 'NSUrlSessionHandler' veya 'CFNetworkHandler' olmalıdır ya da hiç ayarlanmamış olmalıdır).</value>
+    </data>
+  <data name="E7153" xml:space="preserve">
+        <value>Uygulama '{2}' türündeki '{1}' değeriyle '{0}' yetkilendirmesi istiyor, ancak bu yetkilendirme '{3}' türünde olmalıdır.</value>
+        <comment>
+            This may be either a warning or an error, depending on build configuration.
+        </comment>
+    </data>
+  <data name="W7154" xml:space="preserve">
+        <value>'{2}' yolundan içe aktarılan {0} öğesi '{1}' yok sayıldı, çünkü aynı LogicalName ('{3}') ile mevcut projeden zaten mevcut bir öğe var</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of an item)
+            {2}: path to an assembly
+            {3}: value of the LogicalName metadata of the item
+        </comment>
+    </data>
+  <data name="W7155" xml:space="preserve">
+        <value>'{2}' yolundan içe aktarılan {0} öğesi '{1}' , aynı LogicalName ('{3}') ile farklı bir derlemeden ({4}) başka bir öğe olduğu için göz ardı edildi</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+            {2}: path to an assembly
+            {3}: value of the LogicalName metadata.
+            {4}: comma-separated list of assemblies.
+        </comment>
+    </data>
+  <data name="W7156" xml:space="preserve">
+        <value>{0} öğesi '{1}' göz ardı edildi, çünkü aynı LogicalName'e ('{2}') sahip başka bir öğe var</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+            {2}: value of the LogicalName metadata.
+        </comment>
+    </data>
+  <data name="E7157" xml:space="preserve">
+        <value>{0} ögesi '{1}' 'LogicalName' meta verisine sahip değil.</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+        </comment>
+    </data>
+  <data name="E7158" xml:space="preserve">
+        <value>{0} '{1}' öğesi, farklı 'LogicalName' meta verileriyle birden fazla kez dahil edilmiştir: {2}, {3}.</value>
+        <comment>
+            {0}: the name of the MSBuild item in question (BundleResource, ImageAsset, SceneKitAsset, etc.).
+            {1}: path to a file name (of a resource)
+            {2} and {3}: the different LogicalName metadata
+        </comment>
+    </data>
+  <data name="M7159" xml:space="preserve">
+        <value>{0} atlanıyor - {1} boş.</value>
+        <comment>
+            {0}: the name of the MSBuild task that's being skipped (Copy, GetFullPaths, FilterStaticFrameworks, etc.).
+            {1}: the name of the property that is empty (SourceFiles, Items, FrameworkToPublish, etc.).
+        </comment>
+    </data>
+  <data name="W7160" xml:space="preserve">
+        <value>Windows'ta MAX_PATH sorunlarını önlemek için sıkıştırılmış bir bağlama kaynak paketi oluşturuluyor.</value>
+    </data>
+  <data name="W7161" xml:space="preserve">
+        <value>Tüm yerel referanslar zaten sıkıştırılmış olduğundan, sıkıştırılmış bir bağlama kaynak paketi oluşturulmaz.</value>
+    </data>
+  <data name="E7162" xml:space="preserve">
+        <value>Bu görev bilinmeyen nedenlerle uzaktan yürütülemedi. Derleme günlüğünde daha fazla bilgi olabilir.</value>
+    </data>
+  <data name="E7163" xml:space="preserve">
+        <value>Bu görevin girişleri bilinmeyen bir nedenle uzak derleme sunucusuna kopyalanamıyor. Derleme günlüğünde daha fazla bilgi olabilir.</value>
+    </data>
+  <data name="E7164" xml:space="preserve">
+        <value>'{0}' görevi bir dış işlemi çağırmaya çalışıyor, ancak Xcode yolu belirtilmemiş. Lütfen sorunu https://github.com/dotnet/macios/issues/new/choose adresinden bildirin.</value>
+    </data>
+  <data name="E7165" xml:space="preserve">
+        <value>Geçersiz DotNetRuntime değeri: '{0}’</value>
+    </data>
+  <data name="E7166" xml:space="preserve">
+        <value>'NativeAOT' için beklenmedik bir RuntimeLibLinkMode değeri: '{0}’</value>
+    </data>
+  <data name="E7169" xml:space="preserve">
+        <value>'{0}' görevinde '{1}' özelliğinin belirtilmesi gerekiyor. Lütfen sorunu https://github.com/dotnet/macios/issues/new/choose adresinden bildirin.</value>
+    </data>
+  <data name="E7170" xml:space="preserve">
+        <value>Geçersiz RuntimeLibLinkMode değeri: '{0}’</value>
+    </data>
+  <data name="W7171" xml:space="preserve">
+        <value>‘{0}’ ortam değişkeni kullanım dışı ve .NET 11+ sürümünde yoksayılacak. Sistemin mevcut varsayılan Xcode'undan farklı bir Xcode kullanmak için ‘DEVELOPER_DIR’ ortam değişkenini veya ‘XcodeLocation’ MSBuild özelliğini kullanın.</value>
+    </data>
+  <data name="W7172" xml:space="preserve">
+        <value>Ortam değişkeni '{0}' kullanım dışı ve yoksayılacak. Sistemin geçerli varsayılan Xcode'undan farklı bir Xcode kullanmak için 'DEVELOPER_DIR' ortam değişkenini veya 'XcodeLocation' MSBuild özelliğini kullanın.</value>
+    </data>
+  <data name="W7173" xml:space="preserve">
+        <value>‘{0}’ ayarlar dosyası kullanım dışı ve .NET 11+ sürümünde yoksayılacak. Sistemin mevcut varsayılan Xcode'undan farklı bir Xcode kullanmak için ‘DEVELOPER_DIR’ ortam değişkenini veya ‘XcodeLocation’ MSBuild özelliğini kullanın.</value>
+    </data>
+  <data name="W7174" xml:space="preserve">
+        <value>Ayarlar dosyası '{0}' kullanım dışı ve yoksayılacak. Sistemin geçerli varsayılan Xcode'undan farklı bir Xcode kullanmak için 'DEVELOPER_DIR' ortam değişkenini veya 'XcodeLocation' MSBuild özelliğini kullanın.</value>
+    </data>
+  <data name="E7175" xml:space="preserve">
+        <value>{0} simülatör çalışma zamanı yüklü değil. Bu, Apple'ın geliştirme araçları için gereklidir (fiziksel cihazlar için derleme yaparken bile). Komut satırından veya Xcode'dan 'xcodebuild -downloadPlatform {0}' komutunu çalıştırarak yükleyin (Ayarlar &gt; Bileşenleri).</value>
+        <comment>Shown when the required simulator runtime is not installed.
+{0} - The platform name (e.g. "iOS" or "tvOS").</comment>
+    </data>
+  <data name="W7176" xml:space="preserve">
+        <value>{0} simülatör çalışma zamanının yüklü olup olmadığı belirlenemiyor. Derleme başarısız olursa veya askıda kalırsa komut satırından 'xcodebuild -downloadPlatform {0}' komutunu çalıştırarak {0}simülatör çalışma zamanını yükleyin.</value>
+        <comment>Shown when we're unable to check for simulator runtime availability.
+{0} - The platform name (e.g. "iOS" or "tvOS").</comment>
+    </data>
+  <data name="E7177" xml:space="preserve">
+        <value>Yüklü {0} simülatör çalışma zamanı geçerli Xcode sürümüyle uyumlu değil. Komut satırından 'xcodebuild -downloadPlatform {0}' komutunu çalıştırarak ya da Xcode içinden (Ayarlar &gt; Bileşenler) simülatör çalışma zamanını güncelleştirin.</value>
+        <comment>Shown when the tool reports a simulator runtime version mismatch.
+{0} - The platform name (e.g. "iOS" or "tvOS").</comment>
+    </data>
+  <data name="E7178" xml:space="preserve">
+        <value>Derleme görevi sırasında Console.StandardOutput veya Console.StandardError değerine erişildi. Bu olmamalıydı, bunun yerine MSBuild günlük altyapısını kullanın. Yığın izleme: {0}</value>
+        <comment>Shown when an MSBuild task writes to the console instead of using MSBuild logging.
+{0} - The stack trace of the offending call.</comment>
+    </data>
+  <data name="W7179" xml:space="preserve">
+        <value>Bağlama kaynak paketi '{0}' içindeki yerel başvuru '{1}' için '{2}' meta verisi yoksayıldı: bu meta veri derleme tarafından hesaplanır ve bir bağlama kaynak paketi bildiriminde ayarlanamaz.</value>
+        <comment>Shown when a binding resource package's manifest contains build-controlled path/layout/identity metadata that isn't allowed to be set from a manifest.
+{0} - The name of the metadata (e.g. "RelativePath").
+{1} - The name of the native reference (e.g. "libfoo.dylib").
+{2} - The path to the binding resource package.</comment>
+    </data>
+  <data name="E7180" xml:space="preserve">
+        <value>'{1}' bağlama kaynak paketindeki yerel başvuru '{0}' geçersiz: Ad, '..' segmentleri olmayan göreli bir yol olmalıdır.</value>
+        <comment>Shown when a binding resource package's manifest contains a native reference whose name is an absolute path or contains '..' traversal segments.
+{0} - The invalid native reference name.
+{1} - The path to the binding resource package.</comment>
+    </data>
+  <data name="E7181" xml:space="preserve">
+        <value>Bu yol, amaçlanan çıkış dizininin '{1}' dışında olduğundan yerel kitaplık '{0}' olarak yeniden tanımlanamıyor.</value>
+        <comment>Shown when the computed reidentified path for a native library would write outside the intended intermediate output directory.
+{0} - The computed (out-of-bounds) reidentified path.
+{1} - The intended output directory.</comment>
+    </data>
+  <data name="W7182" xml:space="preserve">
+        <value>‘{0}' adlı bağlama kaynak paketinde adı olmayan bir yerel referans göz ardı ediliyor.</value>
+        <comment>Shown when a binding resource package's manifest contains a native reference whose 'Name' attribute is missing or empty.
+{0} - The path to the binding resource package.</comment>
+    </data>
+  <data name="E7183" xml:space="preserve">
+        <value>'{1}' derlemesindeki kaynak '{0}', hedef dizin '{3}' dışındaki '{2}' ayıklanır.</value>
+        <comment>Shown when an embedded resource would be extracted to a path outside the intended output directory.
+{0} - The resource name.
+{1} - The assembly path.
+{2} - The computed extraction path.
+{3} - The intended output directory.</comment>
+    </data>
+  <data name="E7184" xml:space="preserve">
+        <value>Codesign, ‘errSecInternalComponent’ hatasıyla başarısız oldu. Bu genellikle anahtar zincirinin kilitli olduğu anlamına gelir; bu durum, SSH üzerinden derleme yaparken sıkça karşılaşılan bir durumdur. Öncelikle anahtar zincirinin kilidini açın; örneğin, ‘security unlock-keychain ~/Library/Keychains/login.keychain-db’ komutunu çalıştırarak.</value>
+        <comment>Shown when codesign fails with the 'errSecInternalComponent' error, which typically indicates a locked keychain.</comment>
+    </data>
+  <data name="E7185" xml:space="preserve">
+        <value>‘{0}' öğesi cihaza kopyalandıktan sonra cihazdaki hedef yol belirlenemedi. 'xcrun devicectl' komutunun JSON çıktısı şöyleydi: {1}</value>
+        <comment>Shown when the DeviceCtl task copied a file to a device, but the on-device destination path could not be extracted from devicectl's JSON output.
+{0} - The path of the file that was copied to the device.
+{1} - The JSON output from 'xcrun devicectl'.</comment>
+    </data>
+  <data name="E7186" xml:space="preserve">
+        <value>Çalışma zamanı yapılandırma dosyası '{0}' okunamadı: {1}</value>
+        <comment>Shown when a runtime configuration file (*.runtimeconfig.json or *.runtimeconfig.dev.json) can't be read or parsed.
+{0} - The path to the runtime configuration file.
+{1} - The error message.</comment>
+    </data>
+  <data name="E7187" xml:space="preserve">
+        <value>'{1}' özelliği için '{0}' değeri boşluk içerdiğinden geçerli bir sürüm numarası değil.</value>
+        <comment>
+            {0}: user-provided value
+            {1}: name of an MSBuild property (SupportedOSPlatformVersion or MinSupportedOSPlatformVersion): don't translate
+        </comment>
+    </data>
+  <data name="E7188" xml:space="preserve">
+        <value>Çalışma zamanı yapılandırma dosyası '{0}' geçerli bir JSON nesnesi değil.</value>
+        <comment>Shown when the main runtime configuration file (*.runtimeconfig.json) does not contain a valid JSON object at its root.
+{0} - The path to the runtime configuration file.</comment>
+    </data>
+  <data name="E7189" xml:space="preserve">
+        <value>AppManifestEntry öğe grubunda belirtilen uygulama bildirimi girdisi için bilinmeyen tür '{0}' '{1}'. 'Remove', 'Boolean', 'String' veya 'StringArray' bekleniyordu.</value>
+        <comment>Shown when an AppManifestEntry item has an unknown type.
+{0} - The unknown type.
+{1} - The app manifest entry name.</comment>
+    </data>
+  <data name="E7190" xml:space="preserve">
+        <value>AppManifestEntry öğe grubunda belirtilen '{2}' türündeki uygulama bildirimi girdisi '{1}' için geçersiz değer '{0}'. Hiçbir değer beklenmiyordu.</value>
+        <comment>Shown when an AppManifestEntry item of type Remove has a value.
+{0} - The invalid value.
+{1} - The app manifest entry name.
+{2} - The app manifest entry type.</comment>
+    </data>
+  <data name="E7191" xml:space="preserve">
+        <value>AppManifestEntry öğe grubunda belirtilen '{0}' türündeki uygulama bildirim girdisi '{1}' için '{2}' değeri geçersiz. 'true' veya 'false' bekleniyordu.</value>
+        <comment>Shown when an AppManifestEntry item of type Boolean has an invalid value.
+{0} - The invalid value.
+{1} - The app manifest entry name.
+{2} - The app manifest entry type.</comment>
+    </data>
+  <data name="E7192" xml:space="preserve">
+        <value>'{0}' değeri ayrıştırılamıyor: {1}</value>
+        <comment>
+            {0}: name of an MSBuild property (IBToolExtraArgs or ACToolExtraArgs): don't translate
+            {1}: user-provided value
+        </comment>
+    </data>
+  <data name="E7193" xml:space="preserve">
+        <value>Önbellekte hiç giriş yok.</value>
+        <comment>Shown when an R2R input hash cache contains JSON null instead of a cache object.</comment>
+    </data>
+  <data name="W7194" xml:space="preserve">
+        <value>Geçersiz R2R giriş karması önbelleği '{0}' yok sayılıyor: {1}</value>
+        <comment>Shown when the R2R input hash cache cannot be parsed.
+{0} - The path to the cache file.
+{1} - The parsing error.</comment>
+    </data>
+  <data name="E7195" xml:space="preserve">
+        <value>R2R giriş dosyası '{0}' yok.</value>
+        <comment>Shown when an assembly to be hashed for ReadyToRun compilation is missing.
+{0} - The path to the missing file.</comment>
+    </data>
+  <data name="W7196" xml:space="preserve">
+        <value>Önbellekteki '{0}' için geçersiz R2R giriş karması yoksayılıyor'{1}'.</value>
+        <comment>Shown when a cached R2R input hash is missing or malformed.
+{0} - The path to the assembly being hashed.
+{1} - The path to the cache file.</comment>
+    </data>
+  <data name="M7197" xml:space="preserve">
+        <value>{0} / {1} R2R giriş dosyasının karması oluşturuldu.</value>
+        <comment>Reports how many R2R input files needed to be hashed in this build.
+{0} - The number of files hashed.
+{1} - The total number of input files.</comment>
+    </data>
+  <data name="E7198" xml:space="preserve">
+        <value>'{0}', imzalama sırasında izin verilmeyen 'com.apple.FinderInfo' veya 'com.apple.ResourceFork' gibi genişletilmiş özniteliklere sahip dosyalar içerdiğinden kod imzalama başarısız oldu. Etkilenen dosyaları bulmak için 'xattr -lr "{0}"' komutunu çalıştırın. Özgün kaynak dosyalardan istenmeyen öznitelikleri kaldırın (örneğin, 'xattr -cr "path/to/source/files"' ile), ardından temizleyip yeniden oluşturun. Daha fazla bilgi için https://developer.apple.com/library/archive/qa/qa1940/_index.html bakın.</value>
+        <comment>Shown when codesign fails with 'resource fork, Finder information, or similar detritus not allowed'.
+{0} - The path of the file or bundle being signed. Do not translate the attribute names, shell commands, or URL.</comment>
+    </data>
+  <data name="E7199" xml:space="preserve">
+        <value>Uygulamanın Info.plist dosyasında UIApplicationSceneManifest sözlüğü bulunmuyor. iOS veya Mac Catalyst 27.0 SDK'sı ya da sonraki bir sürümle oluşturulan uygulamalar UIKit sahne yaşam döngüsünü kullanmalıdır. Aksi takdirde iOS veya macOS 27.0 veya üzeri sürümlerde başlatma sırasında kilitlenir. https://aka.ms/uiscene adresinde açıklandığı gibi bir sahne bildirimi ve sahne temsilcisi ekleyin ve özel yaşam döngüsü işleyicilerini geçirin. Bu derleme zamanı doğrulamasını atlamak için ValidateSceneManifest MSBuild özelliğini false olarak ayarlayın. Bu işlem işletim sisteminin gereksinimini devre dışı bırakmaz.</value>
+        <comment>Shown when an iOS or Mac Catalyst app built against SDK 27.0 or later does not declare a scene manifest.
+Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/uiscene, ValidateSceneManifest, or false.</comment>
+    </data>
+  <data name="W7200" xml:space="preserve">
+        <value>‘{0}' çerçevesinin uzantısı yanlış büyük harfle yazılmış. Bağlanıp doğru şekilde paketlenmesini sağlamak için adını küçük harfli '.framework' uzantısını kullanacak şekilde yeniden adlandırın.</value>
+        <comment>Shown when a native framework's extension contains uppercase letters.
+{0} - The path to the framework. Do not translate '.framework'.</comment>
+    </data>
+  <data name="E7200" xml:space="preserve">
+        <value>Fiziksel cihazlar devicectl ile listelenemedi: {0}</value>
+        <comment>Shown when listing the physical devices with 'devicectl' fails, times out, or devicectl can't be run.
+{0} - The reason for the failure, as reported by devicectl or by the device discovery. Do not translate 'devicectl'.</comment>
+    </data>
+  <data name="E7201" xml:space="preserve">
+        <value>Mono AOT derlemesi kaldırıldığından --aot seçeneği desteklenmiyor.</value>
+        <comment>Shown when the --aot option is passed in AppBundleExtraOptions. Do not translate --aot, AppBundleExtraOptions, or Mono AOT.</comment>
+    </data>
+  <data name="E7202" xml:space="preserve">
+        <value>Bağlama oluşturucusu bilinmeyen nedenlerle başarısız oldu. Lütfen sorunu https://github.com/dotnet/macios/issues/new/choose adresinden bildirin.</value>
+    </data>
+  <data name="E7203" xml:space="preserve">
+        <value>The Objective-C class '{0}' could not be linked. A call to Class.GetHandle was replaced with a direct reference to this class because InlineClassGetHandle is enabled. If the class should be looked up at runtime instead, see https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle for configuration options.</value>
+        <comment>Shown when an undefined Objective-C class is referenced from inlined-class-gethandle.o.
+{0} - The Objective-C class name. Do not translate Class.GetHandle, InlineClassGetHandle, or the URL.</comment>
+    </data>
+  <data name="E7204" xml:space="preserve">
+        <value>The native framework reference '{0}' must be a path to a .framework directory or its library. To link a system framework, use LinkerArgument items instead: '-framework' followed by the framework name.</value>
+        <comment>Shown when a NativeReference with Kind=Framework does not point to a framework.
+{0} - The invalid native reference.
+Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
+    </data>
+  <data name="UseNativeHttpHandlerHasNoEffectOnMacOS" xml:space="preserve">
+        <value>'UseNativeHttpHandler' özelliğinin macOS üzerinde hiçbir etkisi yoktur. Yerel HTTP işleyicisini kullanmak için bir NSUrlSessionHandler örneğini doğrudan HttpClient oluşturucusuna geçirin.</value>
+        <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>
+    </data>
+  <data name="E7229" xml:space="preserve">
+        <value>The CodesignItem path '{0}' and FilePattern '{1}' must be relative paths without '..' segments.</value>
+        <comment>{0} - The CodesignItem Include path.
+{1} - Its FilePattern metadata.</comment>
+    </data>
+  <data name="E7230" xml:space="preserve">
+        <value>The CodesignItem file '{0}' does not exist. To search a directory, specify FilePattern metadata.</value>
+        <comment>{0} - The file to sign.</comment>
+    </data>
+  <data name="E7231" xml:space="preserve">
+        <value>The CodesignItem search directory '{0}' does not exist.</value>
+        <comment>{0} - The directory to search for files to sign.</comment>
+    </data>
+  <data name="E7232" xml:space="preserve">
+        <value>The CodesignItem file '{0}' is not a Mach-O executable, dynamic library, or loadable bundle.</value>
+        <comment>{0} - The unsupported file to sign.</comment>
+    </data>
+  <data name="E7233" xml:space="preserve">
+        <value>The CodesignItem path '{0}' is outside its app bundle '{1}' and cannot be signed.</value>
+        <comment>{0} - The path that would escape the owning app bundle.
+{1} - The owning app bundle.</comment>
+    </data>
+  <data name="E7234" xml:space="preserve">
+        <value>The CodesignItem FilePattern '{0}' is not a valid MSBuild wildcard pattern.</value>
+        <comment>{0} - The invalid wildcard pattern.</comment>
+    </data>
+  <data name="E7235" xml:space="preserve">
+        <value>Could not read the CodesignItem file '{0}': {1}</value>
+        <comment>{0} - The file being inspected for signing.
+{1} - The error message.</comment>
+    </data>
+  <data name="E7238" xml:space="preserve">
+        <value>Could not copy the file '{0}' to '{1}': {2}</value>
+        <comment>Shown when copying an asset catalog file fails.
+{0} - The source file path.
+{1} - The destination file path.
+{2} - The error message.</comment>
     </data>
 </root>

@@ -204,6 +204,7 @@ namespace WebKit {
 
 	// Used as an 'int' parameter 
 	/// <summary>Enumerates the units of the scroll amount in a wheel event in the legacy WebKit DOM API.</summary>
+	/// <remarks><c>DomWheelEvent.WheelDelta</c> returns a scroll amount, not one of these units, even though its type is <see cref="DomDelta" />.</remarks>
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Deprecated (PlatformName.MacOSX, 10, 14, message: "No longer supported.")]
 	public enum DomDelta : int {

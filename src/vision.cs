@@ -1403,27 +1403,28 @@ namespace Vision {
 		[Export ("revision")]
 		VNCoreMLRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNCoreMLRequestRevision> (WeakSupportedRevisions)")]
 		VNCoreMLRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNCoreMLRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
@@ -1483,27 +1484,28 @@ namespace Vision {
 		[Export ("revision")]
 		VNDetectBarcodesRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNDetectBarcodesRequestRevision> (WeakSupportedRevisions)")]
 		VNDetectBarcodesRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNDetectBarcodesRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
@@ -1546,27 +1548,28 @@ namespace Vision {
 		[Export ("revision")]
 		VNDetectFaceLandmarksRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNDetectFaceLandmarksRequestRevision> (WeakSupportedRevisions)")]
 		VNDetectFaceLandmarksRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNDetectFaceLandmarksRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
@@ -1596,27 +1599,28 @@ namespace Vision {
 		[Export ("revision")]
 		VNDetectFaceRectanglesRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNDetectFaceRectanglesRequestRevision> (WeakSupportedRevisions)")]
 		VNDetectFaceRectanglesRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNDetectFaceRectanglesRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
@@ -1646,27 +1650,28 @@ namespace Vision {
 		[Export ("revision")]
 		VNDetectHorizonRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNDetectHorizonRequestRevision> (WeakSupportedRevisions)")]
 		VNDetectHorizonRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNDetectHorizonRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
@@ -1714,27 +1719,28 @@ namespace Vision {
 		[Export ("revision")]
 		VNDetectRectanglesRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNDetectRectanglesRequestRevision> (WeakSupportedRevisions)")]
 		VNDetectRectanglesRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNDetectRectanglesRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
@@ -1767,27 +1773,28 @@ namespace Vision {
 		[Export ("revision")]
 		VNDetectTextRectanglesRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNDetectTextRectanglesRequestRevision> (WeakSupportedRevisions)")]
 		VNDetectTextRectanglesRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNDetectTextRectanglesRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
@@ -2363,27 +2370,28 @@ namespace Vision {
 		NativeHandle Constructor (NSData imageData, CGImagePropertyOrientation orientation, VNImageOptions options, VNRequestCompletionHandler completionHandler);
 
 		// into subclasses so the correct class_ptr is used.
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNTranslationalImageRegistrationRequestRevision> (WeakSupportedRevisions)")]
 		VNTranslationalImageRegistrationRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNTranslationalImageRegistrationRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
@@ -2630,27 +2638,28 @@ namespace Vision {
 		[Export ("revision")]
 		VNHomographicImageRegistrationRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNHomographicImageRegistrationRequestRevision> (WeakSupportedRevisions)")]
 		VNHomographicImageRegistrationRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNHomographicImageRegistrationRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
@@ -3638,27 +3647,28 @@ namespace Vision {
 		[Export ("revision")]
 		VNTrackObjectRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNTrackObjectRequestRevision> (WeakSupportedRevisions)")]
 		VNTrackObjectRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNTrackObjectRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
@@ -3691,27 +3701,28 @@ namespace Vision {
 		[Export ("revision")]
 		VNTrackRectangleRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNTrackRectangleRequestRevision> (WeakSupportedRevisions)")]
 		VNTrackRectangleRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNTrackRectangleRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[MacCatalyst (13, 1)]
 		[PropagateToSubclasses]
 		[Static]
@@ -3793,21 +3804,25 @@ namespace Vision {
 		[Export ("revision")]
 		VNClassifyImageRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNClassifyImageRequestRevision> (WeakSupportedRevisions)")]
 		VNClassifyImageRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNClassifyImageRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("currentRevision")]
@@ -3834,21 +3849,25 @@ namespace Vision {
 		[Export ("revision")]
 		VNDetectFaceCaptureQualityRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNDetectFaceCaptureQualityRequestRevision> (WeakSupportedRevisions)")]
 		VNDetectFaceCaptureQualityRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNDetectFaceCaptureQualityRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("currentRevision")]
@@ -3879,21 +3898,25 @@ namespace Vision {
 		[Export ("revision")]
 		VNDetectHumanRectanglesRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNDetectHumanRectanglesRequestRevision> (WeakSupportedRevisions)")]
 		VNDetectHumanRectanglesRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNDetectHumanRectanglesRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("currentRevision")]
@@ -3949,21 +3972,25 @@ namespace Vision {
 		[Export ("revision")]
 		VNGenerateAttentionBasedSaliencyImageRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNGenerateAttentionBasedSaliencyImageRequestRevision> (WeakSupportedRevisions)")]
 		VNGenerateAttentionBasedSaliencyImageRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNGenerateAttentionBasedSaliencyImageRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("currentRevision")]
@@ -3993,21 +4020,25 @@ namespace Vision {
 		[Export ("revision")]
 		VNGenerateImageFeaturePrintRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNGenerateImageFeaturePrintRequestRevision> (WeakSupportedRevisions)")]
 		VNGenerateImageFeaturePrintRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNGenerateImageFeaturePrintRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("currentRevision")]
@@ -4034,21 +4065,25 @@ namespace Vision {
 		[Export ("revision")]
 		VNGenerateObjectnessBasedSaliencyImageRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNGenerateObjectnessBasedSaliencyImageRequestRevision> (WeakSupportedRevisions)")]
 		VNGenerateObjectnessBasedSaliencyImageRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNGenerateObjectnessBasedSaliencyImageRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("currentRevision")]
@@ -4166,21 +4201,25 @@ namespace Vision {
 		[Export ("revision")]
 		VNRecognizeAnimalsRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNRecognizeAnimalsRequestRevision> (WeakSupportedRevisions)")]
 		VNRecognizeAnimalsRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNRecognizeAnimalsRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("currentRevision")]
@@ -4236,21 +4275,25 @@ namespace Vision {
 		[Export ("revision")]
 		VNRecognizeTextRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNRecognizeTextRequestRevision> (WeakSupportedRevisions)")]
 		VNRecognizeTextRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNRecognizeTextRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("currentRevision")]
@@ -4312,21 +4355,25 @@ namespace Vision {
 		[Export ("revision")]
 		VNDetectContourRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNDetectContourRequestRevision> (WeakSupportedRevisions)")]
 		VNDetectContourRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNDetectContourRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("currentRevision")]
@@ -4396,21 +4443,25 @@ namespace Vision {
 		[Export ("revision")]
 		VNDetectHumanBodyPoseRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNDetectHumanBodyPoseRequestRevision> (WeakSupportedRevisions)")]
 		VNDetectHumanBodyPoseRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNDetectHumanBodyPoseRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("currentRevision")]
@@ -4499,21 +4550,25 @@ namespace Vision {
 		[Export ("revision")]
 		VNDetectHumanHandPoseRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNDetectHumanHandPoseRequestRevision> (WeakSupportedRevisions)")]
 		VNDetectHumanHandPoseRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNDetectHumanHandPoseRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("currentRevision")]
@@ -4564,21 +4619,25 @@ namespace Vision {
 		[Export ("revision")]
 		VNDetectTrajectoriesRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNDetectTrajectoriesRequestRevision> (WeakSupportedRevisions)")]
 		VNDetectTrajectoriesRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNDetectTrajectoriesRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("currentRevision")]
@@ -4948,21 +5007,25 @@ namespace Vision {
 		[Export ("revision")]
 		VNGenerateOpticalFlowRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNGenerateOpticalFlowRequestRevision> (WeakSupportedRevisions)")]
 		VNGenerateOpticalFlowRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNGenerateOpticalFlowRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("currentRevision")]
@@ -5121,21 +5184,25 @@ namespace Vision {
 		[Export ("revision")]
 		VNStatefulRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNStatefulRequestRevision> (WeakSupportedRevisions)")]
 		VNStatefulRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNStatefulRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("currentRevision")]
@@ -5278,21 +5345,25 @@ namespace Vision {
 		[Export ("revision")]
 		VNTrackTranslationalImageRegistrationRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNTrackTranslationalImageRegistrationRequestRevision> (WeakSupportedRevisions)")]
 		VNTrackTranslationalImageRegistrationRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNTrackTranslationalImageRegistrationRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("currentRevision")]
@@ -5311,21 +5382,25 @@ namespace Vision {
 		[Export ("revision")]
 		VNTrackHomographicImageRegistrationRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNTrackHomographicImageRegistrationRequestRevision> (WeakSupportedRevisions)")]
 		VNTrackHomographicImageRegistrationRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNTrackHomographicImageRegistrationRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("currentRevision")]
@@ -5395,21 +5470,25 @@ namespace Vision {
 		[Export ("revision")]
 		VNDetectHumanBodyPose3DRequestRevision Revision { get; set; }
 
+		/// <summary>Gets the revision numbers supported by this request class as an index set.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revisions supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNDetectHumanBodyPose3DRequestRevision> (WeakSupportedRevisions)")]
 		VNDetectHumanBodyPose3DRequestRevision [] SupportedRevisions { get; }
 
+		/// <summary>Gets the algorithm revision this request class uses by default, based on the SDK the app was linked against.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultRevision")]
 		VNDetectHumanBodyPose3DRequestRevision DefaultRevision { get; }
 
+		/// <summary>Gets the current algorithm revision supported by this request class.</summary>
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("currentRevision")]

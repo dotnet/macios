@@ -148,19 +148,35 @@ public static class ReflectionExtensions {
 			);
 	}
 
+	public static IEnumerable<Type> GetAvailableInterfaces (this Type type, Generator generator)
+	{
+		return type.GetInterfaces ().Where (p => !p.IsUnavailable (generator));
+	}
+
+	public static IEnumerable<PropertyInfo> GetAvailableProperties (this Type type, BindingFlags flags, Generator generator)
+	{
+		return type.GetProperties (flags).Where (p => !p.IsUnavailable (generator));
+	}
+
+	public static IEnumerable<MethodInfo> GetAvailableMethods (this Type type, BindingFlags flags, Generator generator)
+	{
+		return type.GetMethods (flags).Where (m => !m.IsUnavailable (generator));
+	}
+
 	public static List<PropertyInfo> GatherProperties (this Type type, BindingFlags flags, Generator generator)
 	{
 		var properties = new List<PropertyInfo> (type.GetProperties (flags));
 
 		var propertyNames = new HashSet<string> (properties.Select (p => p.Name));
-		propertyNames.UnionWith (type.GetInterfaces ().Where (p => !p.IsUnavailable (generator)).SelectMany (p => p.GetProperties (flags)).Where (p => !p.IsUnavailable (generator)).Select (p => p.Name));
+		propertyNames.UnionWith (type.GetAvailableInterfaces (generator).SelectMany (p => p.GetAvailableProperties (flags, generator)).Select (p => p.Name));
 		var declarations = new Dictionary<string, PropertyInfo> ();
 		foreach (var property in properties)
 			declarations.TryAdd (property.Name, property);
+		// Collect ancestor members to propagate to this class.
 		for (var parent = GetBaseType (type, generator); parent != generator.TypeCache.System_Object; parent = GetBaseType (parent, generator)) {
 			if (parent.IsUnavailable (generator))
 				continue;
-			foreach (var property in parent.GetProperties (flags).Concat (parent.GetInterfaces ().Where (p => !p.IsUnavailable (generator)).SelectMany (p => p.GetProperties (flags)).Where (p => !p.IsUnavailable (generator)).OrderByDescending (p => p.CanRead && p.CanWrite))) {
+			foreach (var property in parent.GetProperties (flags).Concat (parent.GetAvailableInterfaces (generator).SelectMany (p => p.GetAvailableProperties (flags, generator)).OrderByDescending (p => p.CanRead && p.CanWrite))) {
 				if (!declarations.TryGetValue (property.Name, out var nearest)) {
 					nearest = property;
 					declarations.Add (property.Name, property);
@@ -185,8 +201,10 @@ public static class ReflectionExtensions {
 
 					foreach (PropertyInfo exists in properties) {
 						var origea = generator.GetExportAttribute (exists, out _);
-						if (origea is not null && origea.Selector == modelea.Selector)
+						if (origea is not null && origea.Selector == modelea.Selector) {
 							toadd = false;
+							break;
+						}
 					}
 
 					if (toadd)
@@ -221,13 +239,14 @@ public static class ReflectionExtensions {
 	public static List<MethodInfo> GatherMethods (this Type type, BindingFlags flags, Generator generator)
 	{
 		var methods = new List<MethodInfo> (type.GetMethods (flags));
-		var protocolMethods = type.GetInterfaces ().Where (p => !p.IsUnavailable (generator)).SelectMany (p => p.GetMethods (flags)).Where (m => !m.IsUnavailable (generator)).ToArray ();
+		var protocolMethods = type.GetAvailableInterfaces (generator).SelectMany (p => p.GetAvailableMethods (flags, generator)).ToArray ();
 		var declarations = new List<MethodInfo> ();
 
+		// Collect ancestor members to propagate to this class.
 		for (var parent = GetBaseType (type, generator); parent != generator.TypeCache.System_Object; parent = GetBaseType (parent, generator)) {
 			if (parent.IsUnavailable (generator))
 				continue;
-			declarations.AddRange (parent.GetMethods (flags).Concat (parent.GetInterfaces ().Where (p => !p.IsUnavailable (generator)).SelectMany (p => p.GetMethods (flags)).Where (m => !m.IsUnavailable (generator))).Where (m => !m.IsSpecialName));
+			declarations.AddRange (parent.GetMethods (flags).Concat (parent.GetAvailableInterfaces (generator).SelectMany (p => p.GetAvailableMethods (flags, generator))).Where (m => !m.IsSpecialName));
 		}
 		foreach (var method in declarations) {
 			if (!generator.AttributeManager.HasAttribute<PropagateToSubclassesAttribute> (method))

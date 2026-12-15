@@ -576,8 +576,6 @@ Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle(S
 Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.void_objc_msgSend(System.IntPtr, System.IntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.NativeAttribute
 Microsoft.MacCatalyst.dll:ObjCRuntime.NativeAttribute..ctor()
-Microsoft.MacCatalyst.dll:ObjCRuntime.NativeAttribute.set_ConvertToManaged(System.String)
-Microsoft.MacCatalyst.dll:ObjCRuntime.NativeAttribute.set_ConvertToNative(System.String)
 Microsoft.MacCatalyst.dll:ObjCRuntime.NativeHandle
 Microsoft.MacCatalyst.dll:ObjCRuntime.NativeHandle CoreFoundation.CFArray::CFNullHandle
 Microsoft.MacCatalyst.dll:ObjCRuntime.NativeHandle Foundation.NSAutoreleasePool::class_ptr
@@ -637,9 +635,6 @@ Microsoft.MacCatalyst.dll:ObjCRuntime.NativeHandle.op_Implicit(System.IntPtr) =>
 Microsoft.MacCatalyst.dll:ObjCRuntime.NativeHandle.op_Inequality(ObjCRuntime.NativeHandle, ObjCRuntime.NativeHandle)
 Microsoft.MacCatalyst.dll:ObjCRuntime.NativeHandle.op_Inequality(ObjCRuntime.NativeHandle, System.IntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.NativeHandle.ToString()
-Microsoft.MacCatalyst.dll:ObjCRuntime.NativeNameAttribute
-Microsoft.MacCatalyst.dll:ObjCRuntime.NativeNameAttribute..ctor(System.String)
-Microsoft.MacCatalyst.dll:ObjCRuntime.NativeNameAttribute.set_NativeName(System.String)
 Microsoft.MacCatalyst.dll:ObjCRuntime.NativeObjectExtensions
 Microsoft.MacCatalyst.dll:ObjCRuntime.NativeObjectExtensions.GetHandle(ObjCRuntime.INativeObject)
 Microsoft.MacCatalyst.dll:ObjCRuntime.NativeObjectExtensions.GetNonNullHandle(ObjCRuntime.INativeObject, System.String)
@@ -725,10 +720,6 @@ Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.ConstructINativeObject`1(System.In
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.ConstructNSObject(System.IntPtr, System.IntPtr, ObjCRuntime.Runtime/MissingCtorResolution)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.ConstructNSObject`1(System.IntPtr, System.Type, ObjCRuntime.Runtime/MissingCtorResolution, System.IntPtr, System.RuntimeMethodHandle)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.ConstructNSObject`1(System.IntPtr, System.Type, ObjCRuntime.Runtime/MissingCtorResolution)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.convert_native_enum(System.IntPtr, System.UInt64, System.SByte, System.IntPtr*)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.ConvertNativeEnum(System.IntPtr, System.UInt64, System.SByte)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.ConvertNativeEnumValue(System.Type, System.UInt64, System.Boolean)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.ConvertNativeEnumValue(System.Type, System.UInt64&, System.Boolean)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.create_block_proxy(System.IntPtr, System.IntPtr, System.IntPtr*)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.create_ns_exception(System.IntPtr, System.IntPtr*)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.create_nsobject(System.IntPtr, System.IntPtr, Foundation.NSObject/Flags, System.IntPtr*)
@@ -1122,8 +1113,6 @@ Microsoft.MacCatalyst.dll:System.Int32 ObjCRuntime.RuntimeException::<Code>k__Ba
 Microsoft.MacCatalyst.dll:System.Int32 ObjCRuntime.RuntimeException::Code()
 Microsoft.MacCatalyst.dll:System.Int32 ObjCRuntime.TransientString/Encoding::value__
 Microsoft.MacCatalyst.dll:System.Int64 Foundation.NSComparisonResult::value__
-Microsoft.MacCatalyst.dll:System.Int64 UIKit.UIImageResizingMode::value__
-Microsoft.MacCatalyst.dll:System.Int64 UIKit.UITextAlignment::value__
 Microsoft.MacCatalyst.dll:System.IntPtr CoreFoundation.CFArray::_CFNullHandle()
 Microsoft.MacCatalyst.dll:System.IntPtr CoreFoundation.CFArray::_CFTypeArrayCallbacks()
 Microsoft.MacCatalyst.dll:System.IntPtr CoreFoundation.CFArray::kCFTypeArrayCallbacks_ptr
@@ -1292,12 +1281,6 @@ Microsoft.MacCatalyst.dll:System.String Foundation.NSNumber::StringValue()
 Microsoft.MacCatalyst.dll:System.String Foundation.NSObject::Description()
 Microsoft.MacCatalyst.dll:System.String Foundation.RegisterAttribute::name
 Microsoft.MacCatalyst.dll:System.String ObjCRuntime.Class::Name()
-Microsoft.MacCatalyst.dll:System.String ObjCRuntime.NativeAttribute::<ConvertToManaged>k__BackingField
-Microsoft.MacCatalyst.dll:System.String ObjCRuntime.NativeAttribute::<ConvertToNative>k__BackingField
-Microsoft.MacCatalyst.dll:System.String ObjCRuntime.NativeAttribute::ConvertToManaged()
-Microsoft.MacCatalyst.dll:System.String ObjCRuntime.NativeAttribute::ConvertToNative()
-Microsoft.MacCatalyst.dll:System.String ObjCRuntime.NativeNameAttribute::<NativeName>k__BackingField
-Microsoft.MacCatalyst.dll:System.String ObjCRuntime.NativeNameAttribute::NativeName()
 Microsoft.MacCatalyst.dll:System.String ObjCRuntime.ObjCException::Message()
 Microsoft.MacCatalyst.dll:System.String ObjCRuntime.ObjCException::Name()
 Microsoft.MacCatalyst.dll:System.String ObjCRuntime.ObjCException::Reason()
@@ -1322,7 +1305,6 @@ Microsoft.MacCatalyst.dll:System.UInt32 ObjCRuntime.Runtime/MTProtocolWrapperMap
 Microsoft.MacCatalyst.dll:System.UInt32 ObjCRuntime.Runtime/MTTypeFlags::value__
 Microsoft.MacCatalyst.dll:System.UInt32* ObjCRuntime.Runtime/MTProtocolMap::protocol_tokens
 Microsoft.MacCatalyst.dll:System.UInt64 UIKit.UIControlState::value__
-Microsoft.MacCatalyst.dll:System.UInt64 WebKit.WKMediaPlaybackState::value__
 Microsoft.MacCatalyst.dll:System.UIntPtr Foundation.NSDictionary::Count()
 Microsoft.MacCatalyst.dll:UIKit.UIApplication
 Microsoft.MacCatalyst.dll:UIKit.UIApplication._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
@@ -1365,12 +1347,6 @@ Microsoft.MacCatalyst.dll:UIKit.UIControlState UIKit.UIControlState::Highlighted
 Microsoft.MacCatalyst.dll:UIKit.UIControlState UIKit.UIControlState::Normal
 Microsoft.MacCatalyst.dll:UIKit.UIControlState UIKit.UIControlState::Reserved
 Microsoft.MacCatalyst.dll:UIKit.UIControlState UIKit.UIControlState::Selected
-Microsoft.MacCatalyst.dll:UIKit.UIImageResizingMode
-Microsoft.MacCatalyst.dll:UIKit.UIImageResizingMode UIKit.UIImageResizingMode::Stretch
-Microsoft.MacCatalyst.dll:UIKit.UIImageResizingMode UIKit.UIImageResizingMode::Tile
-Microsoft.MacCatalyst.dll:UIKit.UIImageResizingModeExtensions
-Microsoft.MacCatalyst.dll:UIKit.UIImageResizingModeExtensions.ToManaged(System.IntPtr)
-Microsoft.MacCatalyst.dll:UIKit.UIImageResizingModeExtensions.ToNative(UIKit.UIImageResizingMode)
 Microsoft.MacCatalyst.dll:UIKit.UIKitSynchronizationContext
 Microsoft.MacCatalyst.dll:UIKit.UIKitSynchronizationContext..ctor()
 Microsoft.MacCatalyst.dll:UIKit.UIKitSynchronizationContext.Post(System.Threading.SendOrPostCallback, System.Object)
@@ -1390,15 +1366,6 @@ Microsoft.MacCatalyst.dll:UIKit.UIScreen.Dispose(System.Boolean)
 Microsoft.MacCatalyst.dll:UIKit.UIScreen.get_Bounds()
 Microsoft.MacCatalyst.dll:UIKit.UIScreen.get_ClassHandle()
 Microsoft.MacCatalyst.dll:UIKit.UIScreen.get_MainScreen()
-Microsoft.MacCatalyst.dll:UIKit.UITextAlignment
-Microsoft.MacCatalyst.dll:UIKit.UITextAlignment UIKit.UITextAlignment::Center
-Microsoft.MacCatalyst.dll:UIKit.UITextAlignment UIKit.UITextAlignment::Justified
-Microsoft.MacCatalyst.dll:UIKit.UITextAlignment UIKit.UITextAlignment::Left
-Microsoft.MacCatalyst.dll:UIKit.UITextAlignment UIKit.UITextAlignment::Natural
-Microsoft.MacCatalyst.dll:UIKit.UITextAlignment UIKit.UITextAlignment::Right
-Microsoft.MacCatalyst.dll:UIKit.UITextAlignmentExtensions
-Microsoft.MacCatalyst.dll:UIKit.UITextAlignmentExtensions.ToManaged(System.IntPtr)
-Microsoft.MacCatalyst.dll:UIKit.UITextAlignmentExtensions.ToNative(UIKit.UITextAlignment)
 Microsoft.MacCatalyst.dll:UIKit.UIView
 Microsoft.MacCatalyst.dll:UIKit.UIView UIKit.UIViewController::View()
 Microsoft.MacCatalyst.dll:UIKit.UIView._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
@@ -1428,14 +1395,6 @@ Microsoft.MacCatalyst.dll:UIKit.UIWindow.Dispose(System.Boolean)
 Microsoft.MacCatalyst.dll:UIKit.UIWindow.get_ClassHandle()
 Microsoft.MacCatalyst.dll:UIKit.UIWindow.MakeKeyAndVisible()
 Microsoft.MacCatalyst.dll:UIKit.UIWindow.set_RootViewController(UIKit.UIViewController)
-Microsoft.MacCatalyst.dll:WebKit.WKMediaPlaybackState
-Microsoft.MacCatalyst.dll:WebKit.WKMediaPlaybackState WebKit.WKMediaPlaybackState::None
-Microsoft.MacCatalyst.dll:WebKit.WKMediaPlaybackState WebKit.WKMediaPlaybackState::Paused
-Microsoft.MacCatalyst.dll:WebKit.WKMediaPlaybackState WebKit.WKMediaPlaybackState::Playing
-Microsoft.MacCatalyst.dll:WebKit.WKMediaPlaybackState WebKit.WKMediaPlaybackState::Suspended
-Microsoft.MacCatalyst.dll:WebKit.WKMediaPlaybackStateExtensions
-Microsoft.MacCatalyst.dll:WebKit.WKMediaPlaybackStateExtensions.ToManaged(System.UIntPtr)
-Microsoft.MacCatalyst.dll:WebKit.WKMediaPlaybackStateExtensions.ToNative(WebKit.WKMediaPlaybackState)
 SizeTestApp.dll:<Module>
 SizeTestApp.dll:MySimpleApp.AppDelegate
 SizeTestApp.dll:MySimpleApp.AppDelegate..ctor()

@@ -562,8 +562,6 @@ Microsoft.iOS.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle(System.In
 Microsoft.iOS.dll:ObjCRuntime.Messaging.void_objc_msgSend(System.IntPtr, System.IntPtr)
 Microsoft.iOS.dll:ObjCRuntime.NativeAttribute
 Microsoft.iOS.dll:ObjCRuntime.NativeAttribute..ctor()
-Microsoft.iOS.dll:ObjCRuntime.NativeAttribute.set_ConvertToManaged(System.String)
-Microsoft.iOS.dll:ObjCRuntime.NativeAttribute.set_ConvertToNative(System.String)
 Microsoft.iOS.dll:ObjCRuntime.NativeHandle
 Microsoft.iOS.dll:ObjCRuntime.NativeHandle CoreFoundation.CFArray::CFNullHandle
 Microsoft.iOS.dll:ObjCRuntime.NativeHandle Foundation.NSAutoreleasePool::class_ptr
@@ -709,10 +707,6 @@ Microsoft.iOS.dll:ObjCRuntime.Runtime.ConstructINativeObject`1(System.IntPtr, Sy
 Microsoft.iOS.dll:ObjCRuntime.Runtime.ConstructNSObject(System.IntPtr, System.IntPtr, ObjCRuntime.Runtime/MissingCtorResolution)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.ConstructNSObject`1(System.IntPtr, System.Type, ObjCRuntime.Runtime/MissingCtorResolution, System.IntPtr, System.RuntimeMethodHandle)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.ConstructNSObject`1(System.IntPtr, System.Type, ObjCRuntime.Runtime/MissingCtorResolution)
-Microsoft.iOS.dll:ObjCRuntime.Runtime.convert_native_enum(System.IntPtr, System.UInt64, System.SByte, System.IntPtr*)
-Microsoft.iOS.dll:ObjCRuntime.Runtime.ConvertNativeEnum(System.IntPtr, System.UInt64, System.SByte)
-Microsoft.iOS.dll:ObjCRuntime.Runtime.ConvertNativeEnumValue(System.Type, System.UInt64, System.Boolean)
-Microsoft.iOS.dll:ObjCRuntime.Runtime.ConvertNativeEnumValue(System.Type, System.UInt64&, System.Boolean)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.create_block_proxy(System.IntPtr, System.IntPtr, System.IntPtr*)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.create_ns_exception(System.IntPtr, System.IntPtr*)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.create_nsobject(System.IntPtr, System.IntPtr, Foundation.NSObject/Flags, System.IntPtr*)
@@ -1267,10 +1261,6 @@ Microsoft.iOS.dll:System.String Foundation.NSNumber::StringValue()
 Microsoft.iOS.dll:System.String Foundation.NSObject::Description()
 Microsoft.iOS.dll:System.String Foundation.RegisterAttribute::name
 Microsoft.iOS.dll:System.String ObjCRuntime.Class::Name()
-Microsoft.iOS.dll:System.String ObjCRuntime.NativeAttribute::<ConvertToManaged>k__BackingField
-Microsoft.iOS.dll:System.String ObjCRuntime.NativeAttribute::<ConvertToNative>k__BackingField
-Microsoft.iOS.dll:System.String ObjCRuntime.NativeAttribute::ConvertToManaged()
-Microsoft.iOS.dll:System.String ObjCRuntime.NativeAttribute::ConvertToNative()
 Microsoft.iOS.dll:System.String ObjCRuntime.ObjCException::Message()
 Microsoft.iOS.dll:System.String ObjCRuntime.ObjCException::Name()
 Microsoft.iOS.dll:System.String ObjCRuntime.ObjCException::Reason()
@@ -1295,7 +1285,6 @@ Microsoft.iOS.dll:System.UInt32 ObjCRuntime.Runtime/MTProtocolWrapperMap::wrappe
 Microsoft.iOS.dll:System.UInt32 ObjCRuntime.Runtime/MTTypeFlags::value__
 Microsoft.iOS.dll:System.UInt32* ObjCRuntime.Runtime/MTProtocolMap::protocol_tokens
 Microsoft.iOS.dll:System.UInt64 UIKit.UIControlState::value__
-Microsoft.iOS.dll:System.UInt64 WebKit.WKMediaPlaybackState::value__
 Microsoft.iOS.dll:System.UIntPtr Foundation.NSDictionary::Count()
 Microsoft.iOS.dll:UIKit.UIApplication
 Microsoft.iOS.dll:UIKit.UIApplication._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
@@ -1386,14 +1375,6 @@ Microsoft.iOS.dll:UIKit.UIWindow.Dispose(System.Boolean)
 Microsoft.iOS.dll:UIKit.UIWindow.get_ClassHandle()
 Microsoft.iOS.dll:UIKit.UIWindow.MakeKeyAndVisible()
 Microsoft.iOS.dll:UIKit.UIWindow.set_RootViewController(UIKit.UIViewController)
-Microsoft.iOS.dll:WebKit.WKMediaPlaybackState
-Microsoft.iOS.dll:WebKit.WKMediaPlaybackState WebKit.WKMediaPlaybackState::None
-Microsoft.iOS.dll:WebKit.WKMediaPlaybackState WebKit.WKMediaPlaybackState::Paused
-Microsoft.iOS.dll:WebKit.WKMediaPlaybackState WebKit.WKMediaPlaybackState::Playing
-Microsoft.iOS.dll:WebKit.WKMediaPlaybackState WebKit.WKMediaPlaybackState::Suspended
-Microsoft.iOS.dll:WebKit.WKMediaPlaybackStateExtensions
-Microsoft.iOS.dll:WebKit.WKMediaPlaybackStateExtensions.ToManaged(System.UIntPtr)
-Microsoft.iOS.dll:WebKit.WKMediaPlaybackStateExtensions.ToNative(WebKit.WKMediaPlaybackState)
 SizeTestApp.dll:<Module>
 SizeTestApp.dll:MySimpleApp.AppDelegate
 SizeTestApp.dll:MySimpleApp.AppDelegate..ctor()

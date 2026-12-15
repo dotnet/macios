@@ -282,12 +282,14 @@ namespace GeneratorTests {
 		public void BI1136 (string bindAsType, string nativeType, string diagnosticType, bool expectWarning)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (Profile.iOS.AsPlatform ());
-			foreach (var memberKind in new [] { "Property", "ReadOnlyProperty", "Getter", "PropertyAndGetter", "Return", "Parameter" }) {
+			foreach (var memberKind in new [] { "Property", "ReadOnlyProperty", "Getter", "Setter", "PropertyAndGetter", "PropertyAndSetter", "Return", "Parameter" }) {
 				var member = memberKind switch {
 					"Property" => $"[NullAllowed, BindAs (typeof ({bindAsType})), Export (\"value\")] {nativeType} Value {{ get; set; }}",
 					"ReadOnlyProperty" => $"[NullAllowed, BindAs (typeof ({bindAsType})), Export (\"value\")] {nativeType} Value {{ get; }}",
 					"Getter" => $"[BindAs (typeof ({bindAsType})), Export (\"value\")] {nativeType} Value {{ [return: NullAllowed] get; set; }}",
+					"Setter" => $"[BindAs (typeof ({bindAsType})), Export (\"value\")] {nativeType} Value {{ get; [param: NullAllowed] set; }}",
 					"PropertyAndGetter" => $"[NullAllowed, BindAs (typeof ({bindAsType})), Export (\"value\")] {nativeType} Value {{ [return: NullAllowed] get; set; }}",
+					"PropertyAndSetter" => $"[NullAllowed, BindAs (typeof ({bindAsType})), Export (\"value\")] {nativeType} Value {{ get; [param: NullAllowed] set; }}",
 					"Return" => $"[return: NullAllowed, BindAs (typeof ({bindAsType}))] [Export (\"value\")] {nativeType} Value ();",
 					"Parameter" => $"[Export (\"setValue:\")] void Value ([NullAllowed, BindAs (typeof ({bindAsType}))] {nativeType} value);",
 					_ => throw new ArgumentException (nameof (memberKind)),
@@ -368,6 +370,8 @@ namespace BindAsNullability {{
 		public void BI1136_WarningLevel (bool suppress)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (Profile.iOS.AsPlatform ());
+			if (!suppress && !Configuration.XcodeIsStable)
+				Assert.Ignore ("This case requires global -nowarn, which the preview Xcode warning opt-in replaces.");
 			var bgen = new BGenTool {
 				Profile = Profile.iOS,
 				NoWarn = suppress ? "1136" : "",

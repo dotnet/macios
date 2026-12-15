@@ -336,8 +336,10 @@ public partial class Generator : IMemberGatherer {
 		});
 		var nullableProvider = (ICustomAttributeProvider?) minfo?.ReturnParameter ?? cu;
 		var isNullable = AttributeManager.IsNullable (nullableProvider, useNullableContext: true);
-		if (cu is PropertyInfo propertyInfo)
+		if (cu is PropertyInfo propertyInfo) {
 			isNullable |= AttributeManager.IsNullable (propertyInfo.GetMethod?.ReturnParameter, useNullableContext: true);
+			isNullable |= AttributeManager.IsNullable (propertyInfo.SetMethod?.GetParameters ().LastOrDefault (), useNullableContext: true);
+		}
 		if ((originalType == TypeCache.NSNumber || originalType == TypeCache.NSValue) &&
 			rv.Type.IsValueType && TypeManager.GetUnderlyingNullableType (rv.Type) is null &&
 			isNullable && bindAsNullabilityWarnings.Add (nullableProvider)) {

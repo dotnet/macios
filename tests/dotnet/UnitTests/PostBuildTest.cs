@@ -495,9 +495,6 @@ namespace Xamarin.Tests {
 			var properties = GetDefaultProperties (runtimeIdentifiers);
 			properties ["UseMonoRuntime"] = "false";
 			properties [pathVariable] = pkgPath;
-			// Self-contained universal macOS apps used to end up in a RID-specific output directory.
-			if (platform == ApplePlatform.MacOSX)
-				properties ["SelfContained"] = "true";
 
 			var result = DotNet.AssertPublish (project_path, properties);
 
@@ -615,6 +612,26 @@ namespace Xamarin.Tests {
 			var properties = GetDefaultProperties ();
 			// Release builds are universal by default when the minimum OS version is lower than 27.0
 			properties ["SupportedOSPlatformVersion"] = SdkVersions.DotNetMinMacCatalyst;
+			DotNet.AssertPublish (project_path, properties);
+			Assert.That (appPath, Does.Exist, "App existence");
+		}
+
+		[TestCase (ApplePlatform.MacOSX)]
+		public void PublishWithManualSelfContained (ApplePlatform platform)
+		{
+			// Publish a universal app with SelfContained=true. The .NET SDK used to put the host's RID
+			// in the output path of the outer build, so the universal app ended up in the wrong place.
+			var project = "MySimpleApp";
+			var configuration = "Release";
+			var runtimeIdentifiers = GetDefaultRuntimeIdentifier (platform, configuration);
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var project_path = GetProjectPath (project, runtimeIdentifiers, platform: platform, out var appPath, configuration: configuration);
+			Clean (project_path);
+
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["SelfContained"] = "true";
 			DotNet.AssertPublish (project_path, properties);
 			Assert.That (appPath, Does.Exist, "App existence");
 		}

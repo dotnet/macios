@@ -383,9 +383,6 @@ instead. Arrays and other reference types used in `[BindAs]` do not need a
 nullable value type. String-backed smart enums are also excluded because enum
 constants can represent native null values.
 
-This warning is suppressed when generating the built-in platform bindings to
-preserve compatibility with existing non-nullable public APIs.
-
 <!-- 2xxx: reserved -->
 <!-- 3xxx: reserved -->
 <!-- 4xxx: reserved -->

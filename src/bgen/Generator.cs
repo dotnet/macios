@@ -328,6 +328,11 @@ public partial class Generator : IMemberGatherer {
 		if (rv is null)
 			return null;
 
+#if !XAMCORE_5_0
+		if (!BindThirdPartyLibrary)
+			return rv;
+#endif
+
 		var originalType = rv.OriginalType ?? (cu switch {
 			PropertyInfo property => property.PropertyType,
 			MethodInfo method => method.ReturnType,

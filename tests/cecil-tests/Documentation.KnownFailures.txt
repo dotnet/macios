@@ -848,7 +848,6 @@ F:ObjCRuntime.NMath.E
 F:ObjCRuntime.NMath.PI
 F:PassKit.PKPaymentErrorCode.CouponCodeExpired
 F:PassKit.PKPaymentErrorCode.CouponCodeInvalid
-F:PassKit.PKPaymentMethodType.EMoney
 F:Photos.PHAssetCollectionSubtype.SmartAlbumCinematic
 F:Photos.PHAssetCollectionSubtype.SmartAlbumRAW
 F:Photos.PHAssetCollectionSubtype.SmartAlbumScreenRecordings

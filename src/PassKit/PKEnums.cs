@@ -305,6 +305,7 @@ namespace PassKit {
 		Prepaid,
 		/// <summary>A store card.</summary>
 		Store,
+		/// <summary>An electronic money (e-money) card, such as a stored-value transit or payment card.</summary>
 		EMoney,
 	}
 

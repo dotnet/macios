@@ -47330,7 +47330,6 @@ T:AudioUnit.AUImplementorStringFromValueCallback
 T:AudioUnit.AUInternalRenderBlock
 T:AudioUnit.AUMidiCIProfileChangedCallback
 T:AudioUnit.AUMidiOutputEventBlock
-T:AudioUnit.AUParameterAutomationEventType
 T:AudioUnit.AUParameterAutomationObserver
 T:AudioUnit.AURenderBlock
 T:AudioUnit.AURenderPullInputBlock

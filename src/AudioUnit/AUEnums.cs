@@ -1437,13 +1437,14 @@ namespace AudioUnit {
 		DistanceAttenuation = (1 << 2),
 	}
 
+	/// <summary>Enumerates the types of parameter automation events. Hosts can use the touch and release events to know when a user interface gesture, such as touching and releasing a fader, starts and ends.</summary>
 	[MacCatalyst (13, 1)]
 	public enum AUParameterAutomationEventType : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The event contains an updated value for the parameter.</summary>
 		Value = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The event marks the start of a touch gesture on a user interface element.</summary>
 		Touch = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The event marks the end of a touch gesture on a user interface element.</summary>
 		Release = 2,
 	}
 

@@ -216,7 +216,7 @@ namespace AudioUnit {
 	[Flags]
 	public enum AudioUnitParameterFlag : uint // UInt32 in AudioUnitParameterInfo
 	{
-		/// <summary>The audio unit generated the parameter name dynamically. In native code, the host must release the name when it's done with it.</summary>
+		/// <summary>The audio unit generated the parameter name dynamically. In native code, the host must release the name when it's done with it. <see cref="AudioUnitParameterInfo.Flags" /> never contains this flag, because the name is released automatically.</summary>
 		CFNameRelease = (1 << 4),
 
 		/// <summary>The parameter isn't saved in presets.</summary>
@@ -257,7 +257,7 @@ namespace AudioUnit {
 		CanRamp = (1 << 25),
 		/// <summary>The parameter is obscure, and a user interface should only display it in an expert mode.</summary>
 		ExpertMode = (1 << 26),
-		/// <summary>The parameter has a valid name string.</summary>
+		/// <summary>The parameter has a valid name string. <see cref="AudioUnitParameterInfo.Flags" /> never contains this flag.</summary>
 		HasCFNameString = (1 << 27),
 		/// <summary>Changing the parameter may change any number of other parameters in the audio unit.</summary>
 		IsGlobalMeta = (1 << 28),

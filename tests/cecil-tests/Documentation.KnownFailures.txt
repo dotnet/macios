@@ -47338,7 +47338,6 @@ T:AudioUnit.AURenderPullInputBlock
 T:AudioUnit.AUReverbRoomType
 T:AudioUnit.AUScheduledAudioSliceFlags
 T:AudioUnit.AUScheduleParameterBlock
-T:AudioUnit.AUSpatialMixerAttenuationCurve
 T:AudioUnit.AUSpatialMixerRenderingFlags
 T:AuthenticationServices.ASAccountAuthenticationModificationController
 T:AuthenticationServices.ASAccountAuthenticationModificationExtensionContext

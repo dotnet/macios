@@ -248,39 +248,40 @@ namespace MetalPerformanceShaders {
 	/// <summary>Enumerates the available activation functions of a neuron.</summary>
 	[MacCatalyst (13, 1)]
 	public enum MPSCnnNeuronType {
-		/// <summary>To be added.</summary>
+		/// <summary>No activation: <c>f(x) = x</c>.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A rectified linear unit: <c>f(x) = x &gt;= 0 ? x : a * x</c>.</summary>
 		ReLU,
-		/// <summary>To be added.</summary>
+		/// <summary>A linear function: <c>f(x) = a * x + b</c>.</summary>
 		Linear,
-		/// <summary>To be added.</summary>
+		/// <summary>A sigmoid function: <c>f(x) = 1 / (1 + e^-x)</c>.</summary>
 		Sigmoid,
-		/// <summary>To be added.</summary>
+		/// <summary>A hard sigmoid function: <c>f(x) = clamp((x * a) + b, 0, 1)</c>.</summary>
 		HardSigmoid,
-		/// <summary>To be added.</summary>
+		/// <summary>A hyperbolic tangent function: <c>f(x) = a * tanh(b * x)</c>.</summary>
 		TanH,
-		/// <summary>To be added.</summary>
+		/// <summary>An absolute value function: <c>f(x) = fabs(x)</c>.</summary>
 		Absolute,
-		/// <summary>To be added.</summary>
+		/// <summary>A softplus function: <c>f(x) = a * log(1 + e^(b * x))</c>.</summary>
 		SoftPlus,
-		/// <summary>To be added.</summary>
+		/// <summary>A softsign function: <c>f(x) = x / (1 + abs(x))</c>.</summary>
 		SoftSign,
-		/// <summary>To be added.</summary>
+		/// <summary>An exponential linear unit: <c>f(x) = x &gt;= 0 ? x : a * (exp(x) - 1)</c>.</summary>
 		Elu,
-		/// <summary>To be added.</summary>
+		/// <summary>A parametric rectified linear unit: the same as <see cref="F:MetalPerformanceShaders.MPSCnnNeuronType.ReLU" />, except that <c>a</c> is specified per feature channel.</summary>
 		PReLU,
-		/// <summary>To be added.</summary>
+		/// <summary>A clamped rectified linear unit: <c>f(x) = min((x &gt;= 0 ? x : a * x), b)</c>.</summary>
 		ReLun,
-		/// <summary>To be added.</summary>
+		/// <summary>A power function: <c>f(x) = (a * x + b) ^ c</c>.</summary>
 		[MacCatalyst (13, 1)]
 		Power,
-		/// <summary>To be added.</summary>
+		/// <summary>An exponential function: <c>f(x) = c ^ (a * x + b)</c>.</summary>
 		[MacCatalyst (13, 1)]
 		Exponential,
-		/// <summary>To be added.</summary>
+		/// <summary>A logarithm function with base <c>c</c>: <c>f(x) = log_c(a * x + b)</c>.</summary>
 		[MacCatalyst (13, 1)]
 		Logarithm,
+		/// <summary>A Gaussian error linear unit: <c>f(x) = (1.0 + erf(x * sqrt(0.5))) * 0.5 * x</c>.</summary>
 		[MacCatalyst (13, 1)]
 		GeLU,
 	}

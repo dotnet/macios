@@ -816,7 +816,6 @@ F:Metal.MTLVertexAmplificationViewMapping.RenderTargetArrayIndexOffset
 F:Metal.MTLVertexAmplificationViewMapping.ViewportArrayIndexOffset
 F:Metal.MTLVertexFormat.FloatRG11B10
 F:Metal.MTLVertexFormat.FloatRgb9E5
-F:MetalPerformanceShaders.MPSCnnNeuronType.GeLU
 F:MetalPerformanceShaders.MPSConstants.BatchSizeIndex
 F:MetalPerformanceShaders.MPSConstants.FunctionConstantIndex
 F:MetalPerformanceShaders.MPSConstants.NDArrayConstantIndex

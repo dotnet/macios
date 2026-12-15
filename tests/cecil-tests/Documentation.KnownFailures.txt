@@ -50544,7 +50544,6 @@ T:Photos.PHPersistentObjectChangeDetails
 T:Photos.PHPhotoLibrary_CloudIdentifiers
 T:Photos.PHProject
 T:Photos.PHProjectChangeRequest
-T:Photos.PHProjectSectionType
 T:PhotosUI.PHEditingExtensionContext
 T:PhotosUI.PHPhotoLibrary_PhotosUISupport
 T:PhotosUI.PHPickerConfiguration

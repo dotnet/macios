@@ -531,18 +531,19 @@ namespace Photos {
 		ProjectExtension = 26,
 	}
 
+	/// <summary>Enumerates the types of sections in a Photos project.</summary>
 	[NoiOS]
 	[NoTV]
 	[NoMacCatalyst]
 	[Native]
 	public enum PHProjectSectionType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The type of the section is undefined.</summary>
 		Undefined = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A cover section, such as the cover of a book.</summary>
 		Cover = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A content section, such as a page of a book.</summary>
 		Content = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>An auxiliary section, which contains content that isn't part of the main content.</summary>
 		Auxiliary = 3,
 	}
 

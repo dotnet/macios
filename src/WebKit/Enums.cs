@@ -19,14 +19,11 @@ namespace WebKit {
 		FontFace = 5,
 		/// <summary>An <c>@page</c> rule.</summary>
 		Page = 6,
-		/// <summary>A CSS variables rule, from older versions of WebKit.</summary>
-		/// <remarks>Current WebKit headers use the value 7 for an <c>@keyframes</c> rule instead.</remarks>
+		/// <summary>An <c>@keyframes</c> rule. Despite its name, current versions of WebKit use this value for <c>@keyframes</c> rules (older versions used it for CSS variables rules).</summary>
 		Variables = 7,
-		/// <summary>An <c>@-webkit-keyframes</c> rule.</summary>
-		/// <remarks>Current WebKit headers use the value 8 for a single keyframe rule, and the value 7 for an <c>@keyframes</c> rule.</remarks>
+		/// <summary>A single keyframe rule inside an <c>@keyframes</c> rule. Despite its name, current versions of WebKit use this value for single keyframe rules (older versions used it for <c>@-webkit-keyframes</c> rules).</summary>
 		WebKitKeyFrames = 8,
-		/// <summary>A single keyframe rule inside an <c>@-webkit-keyframes</c> rule.</summary>
-		/// <remarks>Current WebKit headers don't define the value 9, and use the value 8 for a single keyframe rule.</remarks>
+		/// <summary>Not used by current versions of WebKit (older versions used this value for single keyframe rules).</summary>
 		WebKitKeyFrame = 9,
 		/// <summary>An <c>@namespace</c> rule.</summary>
 		NamespaceRule = 10,

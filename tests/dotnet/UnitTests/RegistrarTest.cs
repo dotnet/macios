@@ -1,3 +1,5 @@
+using System.Xml;
+
 using Mono.Cecil;
 
 namespace Xamarin.Tests {
@@ -11,6 +13,69 @@ namespace Xamarin.Tests {
 		static readonly Dictionary<string, string?> EnablePropertyTracking = new Dictionary<string, string?> {
 			{ "MSBuildLogPropertyTracking", "1" },
 		};
+
+		[TestCase (false)]
+		[TestCase (true)]
+		public void NativeOnlyConstructor (bool publishAot)
+		{
+			var platform = ApplePlatform.MacCatalyst;
+			var runtimeIdentifier = "maccatalyst-arm64";
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
+
+			var projectPath = GetProjectPath ("ApiTestApp", runtimeIdentifiers: runtimeIdentifier, platform: platform, out var appPath);
+			Clean (projectPath);
+			var properties = GetDefaultProperties (runtimeIdentifier);
+			properties ["MtouchLink"] = "Full";
+			properties ["UseMonoRuntime"] = "false";
+			properties ["AdditionalDefineConstants"] = "NATIVE_ONLY_CONSTRUCTOR";
+			properties ["ExcludeNUnitLiteReference"] = "true";
+			properties ["ExcludeTouchUnitReference"] = "true";
+			properties ["HotReloadCompatibleBuild"] = "false";
+			properties ["AppBundleExtraOptions"] = "--skip-marking-nsobjects-in-user-assemblies";
+			properties ["Registrar"] = "trimmable-static";
+			if (publishAot) {
+				properties ["PublishAot"] = "true";
+				properties ["_IsPublishing"] = "true";
+				properties ["IlcGenerateDgmlFile"] = "true";
+			}
+			DotNet.AssertBuild (projectPath, properties);
+
+			if (Configuration.IsBuildingRemotely)
+				return;
+
+			if (publishAot) {
+				var dependencyGraph = Directory.GetFiles (GetObjDir (projectPath, platform, runtimeIdentifier),
+					"ApiTestApp.codegen.dgml.xml", SearchOption.AllDirectories).Single ();
+				var nativeConstructors = new List<string> ();
+				var unusedDependencies = new List<string> ();
+				using var reader = XmlReader.Create (dependencyGraph);
+				while (reader.ReadToFollowing ("Node", "http://schemas.microsoft.com/vs/2009/dgml")) {
+					var label = reader.GetAttribute ("Label");
+					if (label is null)
+						continue;
+					if (label == "ApiTestApp_MySimpleApp_NativeOnly___ctor")
+						nativeConstructors.Add (label);
+					if (label.Contains ("UnusedConstructorDependency", StringComparison.Ordinal))
+						unusedDependencies.Add (label);
+				}
+				Assert.That (nativeConstructors, Is.Not.Empty, "Native constructor in compiler dependency graph");
+				Assert.That (unusedDependencies, Is.Empty, "Unused constructor dependencies in compiler dependency graph");
+			} else {
+				var assemblyPath = Path.Combine (appPath, GetRelativeAssemblyDirectory (platform), "ApiTestApp.dll");
+				using var module = ModuleDefinition.ReadModule (assemblyPath);
+				var type = module.GetType ("MySimpleApp.NativeOnly");
+				Assert.That (type.Methods.Where (v => v.IsConstructor && !v.IsStatic).Select (v => v.FullName),
+					Is.EquivalentTo (new [] {
+						"System.Void MySimpleApp.NativeOnly::.ctor(System.Int32)",
+						"System.Void MySimpleApp.NativeOnly::.ctor(System.IntPtr,ObjCRuntime.IManagedRegistrar)",
+					}), "Preserved constructors");
+				Assert.That (module.GetType ("MySimpleApp.UnusedConstructorDependency"), Is.Null, "Unused constructor dependencies");
+			}
+
+			if (CanExecute (platform, runtimeIdentifier))
+				ExecuteProjectWithMagicWordAndAssert (projectPath, platform, runtimeIdentifier);
+		}
 
 		// https://github.com/dotnet/macios/issues/8782
 		[TestCase (ApplePlatform.MacCatalyst)]

@@ -296,11 +296,10 @@ namespace AudioUnit {
 		AudioFilePlayer = 0x6166706c, // 'afpl'
 	}
 
-	/// <summary>An enumeration that specifies that an audio component was manufactured by Apple.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates audio component manufacturers.</summary>
 	public enum AudioComponentManufacturerType : uint // OSType in AudioComponentDescription
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>Audio components provided by Apple.</summary>
 		Apple = 0x6170706c, // little endian 0x6c707061 //'appl'
 	}
 

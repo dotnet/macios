@@ -36,12 +36,8 @@ using AudioToolbox;
 
 namespace AudioUnit {
 	/// <summary>An enumeration whose values represent different types of audio components.</summary>
-	///     <remarks>
-	///       <para>Describes an audio unit component type.</para>
-	///       <para />
-	///     </remarks>
 	public enum AudioComponentType : uint { // OSType in AudioComponentDescription
-		/// <summary>An effect component, when set, you want to set a component subtype in the <see cref="AudioComponentDescription.ComponentSubType" /> to one of the values from <see cref="AudioTypeOutput" /></summary>
+		/// <summary>An output component. When set, set <see cref="AudioComponentDescription.ComponentSubType" /> to one of the values from <see cref="AudioTypeOutput" />.</summary>
 		Output = 0x61756f75, //'auou',
 		/// <summary>A music device component, when set, you want to set a component subtype in the <see cref="AudioComponentDescription.ComponentSubType" /> to one of the values from <see cref="AudioTypeMusicDevice" /></summary>
 		MusicDevice = 0x61756d75, // 'aumu'
@@ -65,6 +61,7 @@ namespace AudioUnit {
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("tvos")]
 		MIDIProcessor = 0x61756d69, // 'aumi'
+		/// <summary>An offline audio unit that produces synthesized speech.</summary>
 		[SupportedOSPlatform ("ios16.0")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]

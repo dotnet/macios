@@ -102,7 +102,6 @@ F:AudioToolbox.MidiData.buffer
 F:AudioToolbox.MidiData.data
 F:AudioToolbox.MidiData.len
 F:AudioToolbox.MidiData.start
-F:AudioUnit.AudioComponentType.SpeechSynthesize
 F:AudioUnit.AudioComponentValidationParameter.LoadOutOfProcess
 F:AudioUnit.AURenderEventType.MidiEventList
 F:AuthenticationServices.ASExtensionErrorCode.MatchedExcludedCredential

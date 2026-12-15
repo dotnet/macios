@@ -292,10 +292,11 @@ namespace Xamarin.MacDev.Tasks {
 			);
 		}
 
-		[TestCase ("Resources/Images.xcassets")]
-		[TestCase ("Shared/Images.xcassets")]
-		[TestCase (null)]
-		public void ExternalAssetCatalog (string? catalogPath)
+		[TestCase ("Resources/Images.xcassets", ".brandassets")]
+		[TestCase ("Shared/Images.xcassets", ".brandassets")]
+		[TestCase (null, ".brandassets")]
+		[TestCase ("Shared/Images.xcassets", ".appiconset")]
+		public void ExternalAssetCatalog (string? catalogPath, string appIconExtension)
 		{
 			var sourceDir = Path.Combine (Configuration.SourceRoot, "tests", "dotnet", "AppWithXCAssets", ApplePlatform.TVOS.AsString (), "Resources", "Images.xcassets");
 			var files = Directory.GetFiles (sourceDir, "*", SearchOption.AllDirectories);
@@ -308,7 +309,7 @@ namespace Xamarin.MacDev.Tasks {
 					item.SetMetadata ("LocalDefiningProjectFullPath", Path.Combine (actool.ProjectDir, "App.csproj"));
 				}
 			}
-			actool.XSAppIconAssets = "Resources/Images.xcassets/AlternateBrandAssets.brandassets";
+			actool.XSAppIconAssets = "Resources/Images.xcassets/AlternateBrandAssets" + appIconExtension;
 			actool.XSLaunchImageAssets = "Resources/Images.xcassets/tvOSLaunchImage.launchimage";
 			actool.ProcessedImageAssets = actool.ImageAssets;
 
@@ -337,11 +338,13 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (Engine.Logger.ErrorEvents.Select (v => v.Message), Has.Some.Contain (appIcon ? "InexistentAppIcon" : "InexistentLaunchImage"), "Missing asset error");
 		}
 
-		[TestCase (true, true)]
-		[TestCase (false, true)]
-		[TestCase (true, false)]
-		[TestCase (false, false)]
-		public void ProcessedManifestAsset (bool appIcon, bool alreadyProcessed)
+		[TestCase (true, true, false)]
+		[TestCase (false, true, false)]
+		[TestCase (true, false, false)]
+		[TestCase (false, false, false)]
+		[TestCase (true, true, true)]
+		[TestCase (false, true, true)]
+		public void ProcessedManifestAsset (bool appIcon, bool alreadyProcessed, bool linkedCache)
 		{
 			var actool = CreateACToolTaskWithResources (ApplePlatform.iOS);
 			var assets = actool.ImageAssets;
@@ -350,6 +353,22 @@ namespace Xamarin.MacDev.Tasks {
 				.Where (v => alreadyProcessed || !v.ItemSpec.Contains (assetName, StringComparison.Ordinal))
 				.Select (v => new TaskItem (v.ItemSpec))
 				.ToArray ();
+			if (linkedCache) {
+				var cacheDir = Cache.CreateTemporaryDirectory ();
+				var root = CreateAssetProject (cacheDir);
+				root.AddPropertyGroup ().AddProperty ("_SaveProcessedItems", "true");
+				foreach (var item in actool.ProcessedImageAssets) {
+					var link = item.ItemSpec.Substring (actool.ProjectDir.Length + 1).Replace (assetName, "Linked" + assetName);
+					root.AddItem ("ImageAsset", item.ItemSpec).AddMetadata ("Link", link);
+				}
+				root.Save ();
+				BuildAssets (root.FullPath, "_PostCompileImageAssets");
+				var reader = CreateTask<ReadItemsFromFile> ();
+				reader.File = new ITaskItem [] { new TaskItem (Path.Combine (cacheDir, "processed.items")) };
+				ExecuteTask (reader);
+				actool.ProcessedImageAssets = reader.Items;
+				assetName = "Linked" + assetName;
+			}
 			actool.ImageAssets = assets
 				.Where (v => v.GetMetadata ("Link") == "Resources/Images.xcassets/Contents.json" || v.GetMetadata ("Link").StartsWith ("Resources/Images.xcassets/Image.imageset/", StringComparison.Ordinal))
 				.Select (v => {
@@ -370,6 +389,26 @@ namespace Xamarin.MacDev.Tasks {
 			} else {
 				Assert.That (actool.Execute (), Is.False, "Unprocessed missing asset");
 				Assert.That (Engine.Logger.ErrorEvents.Select (v => v.Message), Has.Some.Contain (Path.GetFileNameWithoutExtension (assetName)), "Missing asset error");
+			}
+		}
+
+		[TestCase (".appiconset", true)]
+		[TestCase (".brandassets", true)]
+		[TestCase (".icon", true)]
+		[TestCase (".imageset", false)]
+		[TestCase (".launchimage", false)]
+		public void ProcessedAppIconContainer (string extension, bool supported)
+		{
+			var actool = CreateACToolTaskWithResources (ApplePlatform.iOS);
+			actool.XSAppIconAssets = "Shared.xcassets/Processed.appiconset";
+			actool.ProcessedImageAssets = new ITaskItem [] { new TaskItem ("Shared.xcassets/Processed" + extension + "/Contents.json") };
+
+			if (supported) {
+				ExecuteTask (actool);
+				Assert.That (actool.CommandLineArguments, Does.Not.Contain ("--app-icon"), "Processed icon selection");
+			} else {
+				Assert.That (actool.Execute (), Is.False, "Unprocessed missing icon");
+				Assert.That (Engine.Logger.ErrorEvents.Select (v => v.Message), Has.Some.Contain ("Processed"), "Missing icon error");
 			}
 		}
 

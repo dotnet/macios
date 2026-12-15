@@ -70,15 +70,20 @@ namespace Xamarin.MacDev.Tasks {
 			}
 		}
 
-		bool ShouldCompileAsset (string assetPath)
+		bool ShouldCompileAsset (string assetPath, bool appIcon)
 		{
-			var assetName = Path.GetFileName (assetPath.Replace ('\\', '/'));
+			var assetName = Path.GetFileNameWithoutExtension (assetPath.Replace ('\\', '/'));
 			bool ContainsAsset (ITaskItem [] assets)
 			{
 				return assets.Any (item => {
 					var link = item.GetMetadata ("Link");
 					var path = string.IsNullOrEmpty (link) ? item.ItemSpec : link;
-					return Path.GetFileName (Path.GetDirectoryName (path.Replace ('\\', '/'))) == assetName;
+					var container = Path.GetDirectoryName (path.Replace ('\\', '/'));
+					var extension = Path.GetExtension (container);
+					var supported = appIcon
+						? extension is ".appiconset" or ".brandassets" or ".icon"
+						: extension == ".launchimage";
+					return supported && Path.GetFileNameWithoutExtension (container) == assetName;
 				});
 			}
 
@@ -92,7 +97,7 @@ namespace Xamarin.MacDev.Tasks {
 				return;
 			}
 
-			if (!string.IsNullOrEmpty (XSAppIconAssets) && ShouldCompileAsset (XSAppIconAssets)) {
+			if (!string.IsNullOrEmpty (XSAppIconAssets) && ShouldCompileAsset (XSAppIconAssets, appIcon: true)) {
 				args.Add ("--app-icon");
 				args.Add (Path.GetFileNameWithoutExtension (XSAppIconAssets));
 
@@ -107,7 +112,7 @@ namespace Xamarin.MacDev.Tasks {
 				args.Add (AccentColor);
 			}
 
-			if (!string.IsNullOrEmpty (XSLaunchImageAssets) && ShouldCompileAsset (XSLaunchImageAssets)) {
+			if (!string.IsNullOrEmpty (XSLaunchImageAssets) && ShouldCompileAsset (XSLaunchImageAssets, appIcon: false)) {
 				args.Add ("--launch-image");
 				args.Add (Path.GetFileNameWithoutExtension (XSLaunchImageAssets));
 			}

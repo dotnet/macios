@@ -50546,7 +50546,6 @@ T:Photos.PHProject
 T:Photos.PHProjectChangeRequest
 T:Photos.PHProjectCreationSource
 T:Photos.PHProjectSectionType
-T:Photos.PHProjectTextElementType
 T:PhotosUI.PHEditingExtensionContext
 T:PhotosUI.PHPhotoLibrary_PhotosUISupport
 T:PhotosUI.PHPickerConfiguration

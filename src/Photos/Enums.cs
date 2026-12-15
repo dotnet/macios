@@ -485,16 +485,17 @@ namespace Photos {
 		LongExposure = 3,
 	}
 
+	/// <summary>Enumerates the types of text in a <see cref="PhotosUI.PHProjectTextElement" />.</summary>
 	[NoiOS]
 	[NoTV]
 	[NoMacCatalyst]
 	[Native]
 	public enum PHProjectTextElementType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Body text.</summary>
 		Body = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A title.</summary>
 		Title,
-		/// <summary>To be added.</summary>
+		/// <summary>A subtitle.</summary>
 		Subtitle,
 	}
 

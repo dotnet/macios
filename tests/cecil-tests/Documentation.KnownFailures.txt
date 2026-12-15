@@ -50037,7 +50037,6 @@ T:MetalPerformanceShaders.MPSTemporalAA
 T:MetalPerformanceShaders.MPSTemporaryNDArray
 T:MetalPerformanceShaders.MPSTransformType
 T:MetalPerformanceShaders.MPSTriangleAccelerationStructure
-T:MetalPerformanceShaders.MPSTriangleIntersectionTestType
 T:MetalPerformanceShadersGraph.MPSGraph
 T:MetalPerformanceShadersGraph.MPSGraph_CallOp
 T:MetalPerformanceShadersGraph.MPSGraph_GatherNDOps

@@ -379,12 +379,13 @@ namespace MetalPerformanceShaders {
 		Any = 1,
 	}
 
+	/// <summary>Enumerates the types of ray and triangle intersection tests.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSTriangleIntersectionTestType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The default test.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A watertight test, which avoids gaps along shared triangle edges (shared vertices can still have gaps). This test can be slower than <see cref="F:MetalPerformanceShaders.MPSTriangleIntersectionTestType.Default" />.</summary>
 		Watertight = 1,
 	}
 

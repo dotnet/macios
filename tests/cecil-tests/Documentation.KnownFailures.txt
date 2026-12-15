@@ -51754,7 +51754,6 @@ T:WebKit.DomHtmlTextAreaElement
 T:WebKit.DomImplementation
 T:WebKit.DomImportCssRule
 T:WebKit.DomKeyboardEvent
-T:WebKit.DomKeyLocation
 T:WebKit.DomMediaList
 T:WebKit.DomMouseEvent
 T:WebKit.DomNamedNodeMap

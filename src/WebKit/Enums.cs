@@ -193,16 +193,17 @@ namespace WebKit {
 	}
 
 	// Used as an 'unsigned int' parameter 
+	/// <summary>Enumerates the locations of keys on the keyboard, for keyboard events in the legacy WebKit DOM API.</summary>
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Deprecated (PlatformName.MacOSX, 10, 14, message: "No longer supported.")]
 	public enum DomKeyLocation : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The key isn't on a specific side of the keyboard, and isn't on the numeric keypad.</summary>
 		Standard = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The key is on the left side of the keyboard, such as the left Shift key.</summary>
 		Left = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The key is on the right side of the keyboard, such as the right Shift key.</summary>
 		Right = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The key is on the numeric keypad.</summary>
 		NumberPad = 3,
 	}
 

@@ -37,14 +37,23 @@ namespace MonoTouchFixtures.Foundation {
 			Assert.That (associatedChange.Object, Is.Null, "Associated constructor");
 		}
 
-		[Test]
-		public void NativeObject ()
+		[TestCase (false)]
+		[TestCase (true)]
+		public void NativeObject (bool useFactory)
 		{
-			using var color = new CGColor (1, 0, 0);
-			using var change = new NSOrderedCollectionChange<CGColor> (color, NSCollectionChangeType.Insert, 0);
-			using var factoryChange = NSOrderedCollectionChange<CGColor>.ChangeWithObject (color, NSCollectionChangeType.Insert, 0);
-			Assert.That (change.Object?.Handle, Is.EqualTo (color.Handle), "Constructor");
-			Assert.That (factoryChange.Object?.Handle, Is.EqualTo (color.Handle), "Factory");
+			CGColor returned;
+			using (var pool = new NSAutoreleasePool ()) {
+				using var color = new CGColor (1, 0, 0);
+				using var change = useFactory
+					? NSOrderedCollectionChange<CGColor>.ChangeWithObject (color, NSCollectionChangeType.Insert, 0)
+					: new NSOrderedCollectionChange<CGColor> (color, NSCollectionChangeType.Insert, 0);
+				returned = change.Object;
+				Assert.That (returned, Is.Not.Null, "Object");
+				Assert.That (returned.Handle, Is.EqualTo (color.Handle), "Handle");
+			}
+			using (returned) {
+				Assert.That (returned.Components, Is.EqualTo (new nfloat [] { 1, 0, 0, 1 }), "Components after releasing original owners");
+			}
 		}
 	}
 }

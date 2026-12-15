@@ -65,12 +65,12 @@
 	<!-- Outer build -->
 
 	<Target Name="_ValidateAppleNativeHost">
-		<MacDevMessage Condition="'$(AppleNativeHost)' != 'true'" Code="MT7280" Error="true" FormatArguments="AppleNativeHost" ResourceName="E7280" />
-		<MacDevMessage Condition="'$(OutputType)' != 'Library'" Code="MT7281" Error="true" FormatArguments="$(OutputType)" ResourceName="E7281" />
-		<MacDevMessage Condition="'$(IsAppExtension)' == 'true'" Code="MT7282" Error="true" ResourceName="E7282" />
-		<MacDevMessage Condition="'$(BuildSessionId)' != '' Or !$([MSBuild]::IsOSPlatform('osx'))" Code="MT7283" Error="true" ResourceName="E7283" />
-		<MacDevMessage Condition="'$(PublishAot)' == 'false' Or '$(UseMonoRuntime)' == 'true'" Code="MT7284" Error="true" ResourceName="E7284" />
-		<MacDevMessage Condition="'$(Registrar)' != '' And '$(Registrar)' != 'trimmable-static'" Code="MT7285" Error="true" FormatArguments="$(Registrar)" ResourceName="E7285" />
+		<MacDevMessage Condition="'$(AppleNativeHost)' != 'true'" Code="MT7284" Error="true" FormatArguments="AppleNativeHost" ResourceName="E7284" />
+		<MacDevMessage Condition="'$(OutputType)' != 'Library'" Code="MT7285" Error="true" FormatArguments="$(OutputType)" ResourceName="E7285" />
+		<MacDevMessage Condition="'$(IsAppExtension)' == 'true'" Code="MT7286" Error="true" ResourceName="E7286" />
+		<MacDevMessage Condition="'$(BuildSessionId)' != '' Or !$([MSBuild]::IsOSPlatform('osx'))" Code="MT7287" Error="true" ResourceName="E7287" />
+		<MacDevMessage Condition="'$(PublishAot)' == 'false' Or '$(UseMonoRuntime)' == 'true'" Code="MT7288" Error="true" ResourceName="E7288" />
+		<MacDevMessage Condition="'$(Registrar)' != '' And '$(Registrar)' != 'trimmable-static'" Code="MT7289" Error="true" FormatArguments="$(Registrar)" ResourceName="E7289" />
 	</Target>
 
 	<PropertyGroup>
@@ -189,7 +189,7 @@
 			<_AppleNativeHostXcFramework>$(AppleNativeHostOutputPath)$(AppleNativeHostModuleName).xcframework</_AppleNativeHostXcFramework>
 		</PropertyGroup>
 
-		<MacDevMessage Condition="'$(AppleNativeHostCreateXcFramework)' != 'true' And '$(_AppleNativeHostVariantCount)' != '1'" Code="MT7286" Error="true" ResourceName="E7286" />
+		<MacDevMessage Condition="'$(AppleNativeHostCreateXcFramework)' != 'true' And '$(_AppleNativeHostVariantCount)' != '1'" Code="MT7290" Error="true" ResourceName="E7290" />
 
 		<!-- xcodebuild won't overwrite an existing xcframework -->
 		<RemoveDir Condition="'$(AppleNativeHostCreateXcFramework)' == 'true'" Directories="$(_AppleNativeHostXcFramework)" />
@@ -507,7 +507,7 @@
 		<MacDevMessage
 			Condition="'@(_AppleNativeHostDynamicDependency)' != ''"
 			Importance="High"
-			ResourceName="M7287"
+			ResourceName="M7291"
 			FormatArguments="@(_AppleNativeHostDynamicDependency->Distinct(), ', ')"
 		/>
 	</Target>

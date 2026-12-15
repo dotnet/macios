@@ -3581,63 +3581,63 @@ if it is no longer needed. Paths are relative to the project directory.
 The prebuilt registrar needs the original platform assembly. Other assemblies
 can still be trimmed.
 
-<a name="MT7280"></a>
+<a name="MT7284"></a>
 
-### MT7280: The 'BuildAppleNativeHost' target requires the 'AppleNativeHost' property to be set to 'true' in the project file.
+### MT7284: The 'BuildAppleNativeHost' target requires the 'AppleNativeHost' property to be set to 'true' in the project file.
 
 Add `<AppleNativeHost>true</AppleNativeHost>` to the project file to build it as a native host.
 
 See the [BuildAppleNativeHost](https://learn.microsoft.com/dotnet/ios/building-apps/build-targets#buildapplenativehost) target for more information.
 
-<a name="MT7281"></a>
-
-### MT7281: A native host can only be built from a library project, but the project's OutputType is '*'. Set 'OutputType' to 'Library'.
-
-See the [BuildAppleNativeHost](https://learn.microsoft.com/dotnet/ios/building-apps/build-targets#buildapplenativehost) target for more information.
-
-<a name="MT7282"></a>
-
-### MT7282: A native host can't be built from an app extension project. Remove the 'IsAppExtension' property, and use the native host framework from an app extension created in Xcode instead.
-
-See the [BuildAppleNativeHost](https://learn.microsoft.com/dotnet/ios/building-apps/build-targets#buildapplenativehost) target for more information.
-
-<a name="MT7283"></a>
-
-### MT7283: A native host can only be built on a Mac.
-
-Building a native host remotely from Windows isn't supported.
-
-See the [BuildAppleNativeHost](https://learn.microsoft.com/dotnet/ios/building-apps/build-targets#buildapplenativehost) target for more information.
-
-<a name="MT7284"></a>
-
-### MT7284: A native host can only be built with NativeAOT. Don't set 'PublishAot' to 'false', and don't set 'UseMonoRuntime' to 'true'.
-
-See the [BuildAppleNativeHost](https://learn.microsoft.com/dotnet/ios/building-apps/build-targets#buildapplenativehost) target for more information.
-
 <a name="MT7285"></a>
 
-### MT7285: A native host can only be built with the 'trimmable-static' registrar (the current registrar is '*'). Remove the 'Registrar' property, or set it to 'trimmable-static'.
+### MT7285: A native host can only be built from a library project, but the project's OutputType is '*'. Set 'OutputType' to 'Library'.
 
 See the [BuildAppleNativeHost](https://learn.microsoft.com/dotnet/ios/building-apps/build-targets#buildapplenativehost) target for more information.
 
 <a name="MT7286"></a>
 
-### MT7286: A native host for more than one platform variant (for instance device and simulator) must be created as an xcframework. Don't set 'AppleNativeHostCreateXcFramework' to 'false', or build for a single runtime identifier.
+### MT7286: A native host can't be built from an app extension project. Remove the 'IsAppExtension' property, and use the native host framework from an app extension created in Xcode instead.
+
+See the [BuildAppleNativeHost](https://learn.microsoft.com/dotnet/ios/building-apps/build-targets#buildapplenativehost) target for more information.
+
+<a name="MT7287"></a>
+
+### MT7287: A native host can only be built on a Mac.
+
+Building a native host remotely from Windows isn't supported.
 
 See the [BuildAppleNativeHost](https://learn.microsoft.com/dotnet/ios/building-apps/build-targets#buildapplenativehost) target for more information.
 
 <a name="MT7288"></a>
 
-### MT7288: Could not load the privacy manifest '*': *
-
-The project's `PrivacyInfo.xcprivacy` file couldn't be loaded when it was merged with the default privacy manifest for a native host. Make sure it's a valid property list.
+### MT7288: A native host can only be built with NativeAOT. Don't set 'PublishAot' to 'false', and don't set 'UseMonoRuntime' to 'true'.
 
 See the [BuildAppleNativeHost](https://learn.microsoft.com/dotnet/ios/building-apps/build-targets#buildapplenativehost) target for more information.
 
 <a name="MT7289"></a>
 
-### MT7289: None of the target frameworks ('*') is an Apple platform target framework, so a native host can't be built.
+### MT7289: A native host can only be built with the 'trimmable-static' registrar (the current registrar is '*'). Remove the 'Registrar' property, or set it to 'trimmable-static'.
+
+See the [BuildAppleNativeHost](https://learn.microsoft.com/dotnet/ios/building-apps/build-targets#buildapplenativehost) target for more information.
+
+<a name="MT7290"></a>
+
+### MT7290: A native host for more than one platform variant (for instance device and simulator) must be created as an xcframework. Don't set 'AppleNativeHostCreateXcFramework' to 'false', or build for a single runtime identifier.
+
+See the [BuildAppleNativeHost](https://learn.microsoft.com/dotnet/ios/building-apps/build-targets#buildapplenativehost) target for more information.
+
+<a name="MT7292"></a>
+
+### MT7292: Could not load the privacy manifest '*': *
+
+The project's `PrivacyInfo.xcprivacy` file couldn't be loaded when it was merged with the default privacy manifest for a native host. Make sure it's a valid property list.
+
+See the [BuildAppleNativeHost](https://learn.microsoft.com/dotnet/ios/building-apps/build-targets#buildapplenativehost) target for more information.
+
+<a name="MT7293"></a>
+
+### MT7293: None of the target frameworks ('*') is an Apple platform target framework, so a native host can't be built.
 
 The `BuildAppleNativeHost` target was run on a project with multiple target frameworks, but none of them is an Apple platform target framework (such as `net12.0-ios`).
 

@@ -36,7 +36,7 @@
 	</Target>
 
 	<Target Name="BuildAppleNativeHost" DependsOnTargets="_ComputeAppleNativeHostTargetFrameworks" Returns="@(_AppleNativeHostOutput)">
-		<Error Condition="'@(_AppleNativeHostTargetFramework)' == ''" Code="MT7289" Text="None of the target frameworks ('$(TargetFrameworks)') is an Apple platform target framework, so a native host can't be built." />
+		<Error Condition="'@(_AppleNativeHostTargetFramework)' == ''" Code="MT7293" Text="None of the target frameworks ('$(TargetFrameworks)') is an Apple platform target framework, so a native host can't be built." />
 
 		<MSBuild
 			Condition="'@(_AppleNativeHostTargetFramework)' != ''"

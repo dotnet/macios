@@ -5,7 +5,7 @@
 Dynamic frameworks and libraries that the project references (directly, or through NuGet packages
 and binding projects) aren't copied into the native host, because iOS and tvOS don't support
 nested frameworks. The framework links against them, and the app must embed them. The build
-prints message M7287 with the list, but `host-manifest.json` doesn't include them, so an Xcode
+prints message M7291 with the list, but `host-manifest.json` doesn't include them, so an Xcode
 integration can't install them automatically.
 
 The framework's load command for such a library is the library's own install name (for instance

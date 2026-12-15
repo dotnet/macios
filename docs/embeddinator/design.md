@@ -33,7 +33,7 @@ All the logic is in `dotnet/targets/Microsoft.Sdk.HostLibrary.targets`, imported
 
 1. Validates the project (`_ValidateAppleNativeHost`): `AppleNativeHost=true`, `OutputType=Library`,
    not an app extension, building on a Mac and not remotely, NativeAOT (not `PublishAot=false` or
-   `UseMonoRuntime=true`), and the `trimmable-static` registrar. These are errors MT7280-MT7285.
+   `UseMonoRuntime=true`), and the `trimmable-static` registrar. These are errors MT7284-MT7289.
 2. Runs one inner build per runtime identifier (`_BuildAppleNativeHostInnerBuilds`). The runtime
    identifiers come from `RuntimeIdentifier`, `RuntimeIdentifiers` or a default per platform
    (device and simulator for iOS and tvOS, arm64 and x64 for macOS and Mac Catalyst). Inner builds
@@ -63,7 +63,7 @@ are removed for them.
 Workload targets aren't imported in the outer build of a project with `TargetFrameworks`, so the
 workload's `AutoImport.props` adds `Microsoft.Sdk.HostLibrary.CrossTargeting.targets` through
 `CustomAfterMicrosoftCommonCrossTargetingTargets`. It keeps any existing value by importing it.
-That file's `BuildAppleNativeHost` finds the Apple platform target frameworks (error MT7289 if
+That file's `BuildAppleNativeHost` finds the Apple platform target frameworks (error MT7293 if
 there are none), and runs `BuildAppleNativeHost` for the first one, passing all of them. That build
 runs the inner builds for every target framework and puts them in one `.xcframework` in
 `bin/<configuration>/`. With `-f <tfm>` the normal single-platform build runs instead. If the
@@ -86,7 +86,7 @@ and `Xamarin.Shared.targets`, conditioned on `_IsAppleNativeHostBuild`):
 * A runtime identifier is required.
 * `AppleNativeHostModuleName` defaults to `AssemblyName`, turned into a valid C identifier.
 * Dynamic frameworks and libraries from native references aren't copied into the framework (iOS
-  and tvOS don't support nested frameworks). The build prints message M7287 that lists them.
+  and tvOS don't support nested frameworks). The build prints message M7291 that lists them.
   Static ones are linked in.
 
 ## Generated code
@@ -222,7 +222,7 @@ The framework always has a `PrivacyInfo.xcprivacy`. The default one
 (see [required-reasons-bcl.md](../required-reasons-bcl.md)). If the project has its own (a `PrivacyInfo.xcprivacy`
 bundle resource), the `MergePrivacyManifests` task merges the two: the required reasons for each accessed API type are
 combined, and the project's values win for other keys. If the project's file can't be loaded, the
-build fails with error MT7288.
+build fails with error MT7292.
 
 ## App extensions
 

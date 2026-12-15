@@ -40,7 +40,7 @@ namespace Xamarin.MacDev.Tasks {
 				try {
 					manifest = PDictionary.OpenFile (item.ItemSpec);
 				} catch (Exception e) {
-					Log.LogError (7288, item.ItemSpec, MSBStrings.E7288 /* Could not load the privacy manifest '{0}': {1} */, item.ItemSpec, e.Message);
+					Log.LogError (7292, item.ItemSpec, MSBStrings.E7292 /* Could not load the privacy manifest '{0}': {1} */, item.ItemSpec, e.Message);
 					return false;
 				}
 

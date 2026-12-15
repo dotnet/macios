@@ -2,7 +2,7 @@
 
 ## Context
 
-A native host project can't be an app extension (`IsAppExtension=true` gives error MT7282). The
+A native host project can't be an app extension (`IsAppExtension=true` gives error MT7286). The
 framework itself works from Xcode app extensions. There's no known need for a C# app extension
 project that's also a native host.
 

@@ -2,7 +2,7 @@
 
 ## Context
 
-`BuildAppleNativeHost` only works on a Mac (error MT7283 when building remotely or on another
+`BuildAppleNativeHost` only works on a Mac (error MT7287 when building remotely or on another
 OS). The feature is for Xcode developers, who are on a Mac. The new tasks don't support remote
 execution.
 

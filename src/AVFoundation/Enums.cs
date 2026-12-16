@@ -639,7 +639,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>An enumeration whose values specify the beginning and ending of an audio interruption.</summary>
-	/// <remarks>To be added.</remarks>
 	// Not deprecated in headers on macOS
 	[Deprecated (PlatformName.iOS, 27, 0, message: "Use 'AVAudioSession.DidBecomeInactiveNotification' and 'AVAudioSession.ResumptionRecommendationNotification' instead.")]
 	[Deprecated (PlatformName.TvOS, 27, 0, message: "Use 'AVAudioSession.DidBecomeInactiveNotification' and 'AVAudioSession.ResumptionRecommendationNotification' instead.")]
@@ -648,9 +647,9 @@ namespace AVFoundation {
 	[Native]
 	// NSUInteger - AVAudioSession.h
 	public enum AVAudioSessionInterruptionType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>An audio session interruption ended.</summary>
 		Ended,
-		/// <summary>To be added.</summary>
+		/// <summary>An audio session interruption began.</summary>
 		Began,
 	}
 

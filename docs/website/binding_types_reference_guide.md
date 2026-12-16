@@ -1283,6 +1283,9 @@ takes no parameters, the return value will be a `Task`, if the
 callback takes a parameter, the result will be a
 `Task<T>`.
 
+If the native code calls the completion handler more than once, only the
+first call determines the task's result or exception.
+
 ```csharp
 [Export ("upload:complete:")]
 [Async]

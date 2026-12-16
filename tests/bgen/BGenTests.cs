@@ -916,6 +916,19 @@ namespace Test {
 
 		[Test]
 		[TestCase (Profile.iOS)]
+		public void AsyncWrappersIgnoreDuplicateCompletion (Profile profile)
+		{
+			var bgen = BuildFile (profile, "async-duplicate-completion.cs");
+			var contents = File.ReadAllText (Path.Combine (bgen.TmpDirectory!, "AsyncDuplicateCompletion", "AsyncMethods.g.cs"));
+			Assert.That (contents, Does.Contain ("tcs.TrySetResult (true);"), "No result");
+			Assert.That (contents, Does.Contain ("tcs.TrySetResult (obj_!);"), "Single result");
+			Assert.That (contents, Does.Contain ("tcs.TrySetResult (new Tuple<bool,NSError"), "Boolean and error result");
+			Assert.That (contents, Does.Contain ("tcs.TrySetResult (new MultipleResults ("), "Multiple results");
+			Assert.That (contents, Does.Contain ("tcs.TrySetException (new NSErrorException"), "Error");
+		}
+
+		[Test]
+		[TestCase (Profile.iOS)]
 		public void FieldEnumTests (Profile profile)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
@@ -2126,6 +2139,34 @@ namespace Test {
 
 			// Method with mixed nullable/non-nullable Action parameter
 			Assert.That (contents, Does.Contain ("Action<NSObject?, NSError>"), "DoSomethingElse should have mixed nullability in method parameter");
+
+			Assert.That (contents, Does.Contain ("Action<string?>"), "Prompt should allow a null completion result");
+			Assert.That (contents, Does.Contain ("ThrowArgumentNullException (nameof (prompt))"), "Required method arguments must still reject null");
+			var stringInvoker = bgen.ApiAssembly.MainModule.GetType ("ObjCRuntime", "Trampolines").NestedTypes
+				.Where (v => v.Name.StartsWith ("NID", StringComparison.Ordinal))
+				.SelectMany (v => v.Methods)
+				.Single (v => v.Name == "Invoke" && v.Parameters.Count == 1 && v.Parameters [0].ParameterType.FullName == "System.String");
+			Assert.That (stringInvoker.Body.Instructions
+				.Where (v => v.Operand is MethodReference)
+				.Select (v => ((MethodReference) v.Operand).Name),
+				Does.Not.Contain ("ThrowArgumentNullException"), "The native completion handler must accept null when the user cancels");
+
+			var callbackInvoker = bgen.ApiAssembly.MainModule.GetType ("ObjCRuntime", "Trampolines").NestedTypes
+				.Single (v => v.Name == "NIDRequiredCompletionCallback").Methods.Single (v => v.Name == "Invoke");
+			Assert.That (callbackInvoker.Body.Instructions
+				.Where (v => v.Operand is MethodReference)
+				.Select (v => ((MethodReference) v.Operand).Name),
+				Does.Contain ("ThrowArgumentNullException"), "Required nested callbacks must still reject null");
+
+			var namedStringInvoker = bgen.ApiAssembly.MainModule.GetType ("ObjCRuntime", "Trampolines").NestedTypes
+				.Single (v => v.Name == "NIDStringCompletionCallback").Methods.Single (v => v.Name == "Invoke");
+			Assert.That (namedStringInvoker.Body.Instructions
+				.Where (v => v.OpCode == OpCodes.Ldstr)
+				.Select (v => (string) v.Operand),
+				Is.EqualTo (new [] { "requiredText" }), "Named callbacks must reject null only for required string parameters");
+			Assert.That (namedStringInvoker.Body.Instructions
+				.Count (v => v.Operand is MethodReference method && method.Name == "ThrowArgumentNullException"),
+				Is.EqualTo (1), "Named callbacks must retain their required string null check");
 
 			// Async method: completion handler with nullable NSError should generate Tuple<bool,NSError?>
 			Assert.That (contents, Does.Contain ("Action<bool, NSError?>"), "ConfirmAcquired should have nullable NSError in method parameter");

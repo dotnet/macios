@@ -55,9 +55,7 @@ namespace AVFoundation {
 	}
 
 	// Convenience enum for native strings - AVVideoSettings.h
-	/// <summary>Video profile levels.</summary>
-	///     <remarks>
-	///     </remarks>
+	/// <summary>Specifies an H.264 encoding profile and level.</summary>
 	public enum AVVideoProfileLevelH264 : int {
 		/// <summary>Specifies a baseline level 3.0 profile.</summary>
 		Baseline30 = 1,
@@ -77,11 +75,11 @@ namespace AVFoundation {
 		High40,
 		/// <summary>Specifies a high level 4.1 profile.</summary>
 		High41,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the Baseline profile and lets the encoder choose the level.</summary>
 		BaselineAutoLevel,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the Main profile and lets the encoder choose the level.</summary>
 		MainAutoLevel,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the High profile and lets the encoder choose the level.</summary>
 		HighAutoLevel,
 	}
 

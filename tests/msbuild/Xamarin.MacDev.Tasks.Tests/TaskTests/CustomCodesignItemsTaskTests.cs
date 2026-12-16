@@ -209,6 +209,7 @@ namespace Xamarin.MacDev.Tasks {
 			var task = CreateComputeTask (CustomItem (path, pattern));
 			ExecuteTask (task, 1);
 			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain ("must be relative paths without '..' segments"), "Diagnostic");
+			Assert.That (Engine.Logger.ErrorEvents [0].Code, Is.EqualTo ("MT7229"), "Diagnostic code");
 			Assert.That (task.OutputCodesignItems, Is.Empty, "No signing output");
 		}
 
@@ -239,6 +240,7 @@ namespace Xamarin.MacDev.Tasks {
 			Directory.CreateDirectory (Path.Combine (task.AppBundleDir, "Contents"));
 			ExecuteTask (task, 1);
 			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain (diagnostic), "Diagnostic");
+			Assert.That (Engine.Logger.ErrorEvents [0].Code, Is.EqualTo (string.IsNullOrEmpty (pattern) ? "MT7230" : "MT7231"), "Diagnostic code");
 		}
 
 		[TestCase (1u)]
@@ -249,6 +251,7 @@ namespace Xamarin.MacDev.Tasks {
 			WriteMachO (task.AppBundleDir, "file", type);
 			ExecuteTask (task, 1);
 			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain ("not a Mach-O executable"), "Diagnostic");
+			Assert.That (Engine.Logger.ErrorEvents [0].Code, Is.EqualTo ("MT7232"), "Diagnostic code");
 		}
 
 		[Test]
@@ -270,6 +273,7 @@ namespace Xamarin.MacDev.Tasks {
 				stream.SetLength (4);
 			ExecuteTask (task, 1);
 			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain ("Could not read the CodesignItem file"), "Diagnostic");
+			Assert.That (Engine.Logger.ErrorEvents [0].Code, Is.EqualTo ("MT7235"), "Diagnostic code");
 			Assert.That (task.OutputCodesignItems, Is.Empty, "No signing output");
 		}
 

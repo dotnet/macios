@@ -32,6 +32,7 @@
 #nullable enable
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using AudioToolbox;
 
 namespace AudioUnit {
@@ -84,11 +85,24 @@ namespace AudioUnit {
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]
 		RemoteInstrument = 0x61757269, // 'auri',
+#if !XAMCORE_5_0
+		/// <summary>The legacy value for a remote music effect. It does not match the native component type.</summary>
+		[Obsolete ("This value is incorrect. Use 'RemoteMusicEffect2' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[SupportedOSPlatform ("ios")]
+		[SupportedOSPlatform ("maccatalyst")]
+		[SupportedOSPlatform ("tvos")]
+		RemoteMusicEffect = 0x6174726d, // 'atrm'
+#endif
 		/// <summary>An inter-app audio music effect, published by an app with <c>AudioOutputUnitPublish</c>.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]
+#if XAMCORE_5_0
 		RemoteMusicEffect = 0x6175726d, // 'aurm'
+#else
+		RemoteMusicEffect2 = 0x6175726d, // 'aurm'
+#endif
 #endif
 	}
 

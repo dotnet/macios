@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="UIButtonConstructorTitle" xml:space="preserve">
+    <value>Не используйте конструктор UIButton с поддержкой фабрики при создании подкласса</value>
+  </data>
+  <data name="UIButtonConstructorMessage" xml:space="preserve">
+    <value>UIButton(UIButtonType) не может инициализировать подкласс UIButton, поскольку он оборачивает объект, возвращаемый собственной фабрикой. При создании подкласса используйте поддерживаемый базовый конструктор.</value>
+  </data>
+  <data name="UIButtonConstructorDescription" xml:space="preserve">
+    <value>UIButton(UIButtonType) вызывает собственную фабрику buttonWithType: у UIButton, а не инициализирует собственный экземпляр управляемого подкласса. При создании подкласса используйте конструктор по умолчанию или другой поддерживаемый инициализатор. Прямое создание с помощью new UIButton(type) допустимо.</value>
+  </data>
+</root>

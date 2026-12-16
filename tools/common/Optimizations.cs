@@ -29,6 +29,7 @@ namespace Xamarin.Bundler {
 			"experimental-xforms-product-type",
 			"force-rejected-types-removal",
 			"redirect-class-handles",
+			"trim-register-attributes",
 		};
 
 		static readonly ApplePlatform [] [] valid_platforms = new ApplePlatform [] [] {
@@ -50,6 +51,7 @@ namespace Xamarin.Bundler {
 			/* Opt.ExperimentalFormsProductType       */ new ApplePlatform [] { ApplePlatform.iOS, ApplePlatform.MacOSX, ApplePlatform.TVOS, ApplePlatform.MacCatalyst },
 			/* Opt.ForceRejectedTypesRemoval          */ new ApplePlatform [] { ApplePlatform.iOS,                       ApplePlatform.TVOS, ApplePlatform.MacCatalyst },
 			/* Opt.RedirectClassHandles               */ new ApplePlatform [] {                                                                                        },
+			/* Opt.TrimRegisterAttributes             */ new ApplePlatform [] { ApplePlatform.iOS, ApplePlatform.MacOSX, ApplePlatform.TVOS, ApplePlatform.MacCatalyst },
 		};
 
 		enum Opt {
@@ -71,6 +73,7 @@ namespace Xamarin.Bundler {
 			ExperimentalFormsProductType,
 			ForceRejectedTypesRemoval,
 			RedirectClassHandles,
+			TrimRegisterAttributes,
 		}
 
 		bool? [] values;
@@ -140,6 +143,11 @@ namespace Xamarin.Bundler {
 		public bool? CustomAttributesRemoval {
 			get { return values [(int) Opt.CustomAttributesRemoval]; }
 			set { values [(int) Opt.CustomAttributesRemoval] = value; }
+		}
+
+		public bool? TrimRegisterAttributes {
+			get { return values [(int) Opt.TrimRegisterAttributes]; }
+			set { values [(int) Opt.TrimRegisterAttributes] = value; }
 		}
 
 		public bool? ExperimentalFormsProductType {
@@ -267,10 +275,6 @@ namespace Xamarin.Bundler {
 					// Both the linker and the static registrar are also required
 					RemoveDynamicRegistrar = false;
 				} else {
-					// we can't predict is unknown (at build time) code will require registration (at runtime)
-					if (app.UseInterpreter) {
-						RemoveDynamicRegistrar = false;
-					}
 					// We don't have enough information yet to determine if we can remove the dynamic
 					// registrar or not, so let the value stay unset until we do know (when running the linker).
 				}
@@ -284,8 +288,7 @@ namespace Xamarin.Bundler {
 
 			if (app.Platform != ApplePlatform.MacOSX) {
 				if (!SealAndDevirtualize.HasValue) {
-					// by default run the linker SealerSubStep unless the interpreter is enabled
-					SealAndDevirtualize = !app.UseInterpreter;
+					SealAndDevirtualize = true;
 				}
 			}
 
@@ -299,6 +302,9 @@ namespace Xamarin.Bundler {
 			// by default we remove rarely used custom attributes
 			if (!CustomAttributesRemoval.HasValue)
 				CustomAttributesRemoval = true;
+
+			if (!TrimRegisterAttributes.HasValue)
+				TrimRegisterAttributes = true;
 		}
 
 		public void Parse (ApplePlatform platform, string options, List<ProductException> messages)

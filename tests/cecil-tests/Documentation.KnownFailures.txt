@@ -48511,7 +48511,6 @@ T:Foundation.NSInputStream
 T:Foundation.NSInvocation
 T:Foundation.NSIso8601DateFormatter
 T:Foundation.NSItemProvider
-T:Foundation.NSItemProviderRepresentationVisibility
 T:Foundation.NSItemProviderUTTypeLoadDelegate
 T:Foundation.NSJsonSerialization
 T:Foundation.NSKeyedArchiver

@@ -2260,20 +2260,21 @@ namespace Foundation {
 	}
 
 
+	/// <summary>Specifies which processes can access a representation registered with an <see cref="NSItemProvider" />.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSItemProviderRepresentationVisibility : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Any process can access the representation.</summary>
 		All = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Only processes from the same developer team can access the representation.</summary>
 		[NoMac]
 		[MacCatalyst (13, 1)]
 		Team = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Only processes in the same app group can access the representation.</summary>
 		[NoiOS, NoTV]
 		[NoMacCatalyst]
 		Group = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Only the process that registered the representation can access it.</summary>
 		OwnProcess = 3,
 	}
 

@@ -894,52 +894,51 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates valid values that can be passed to <see cref="AVFoundation.AVAudioUnitDistortion.LoadFactoryPreset(AVFoundation.AVAudioUnitDistortionPreset)" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum AVAudioUnitDistortionPreset : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Applies the Bit Brush digital distortion preset for drums.</summary>
 		DrumsBitBrush = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Applies the Buffer Beats preset for rhythmic distortion on drums.</summary>
 		DrumsBufferBeats = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Gives drums a low-fidelity sound.</summary>
 		DrumsLoFi = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Makes audio sound as if it's coming from a damaged speaker.</summary>
 		MultiBrokenSpeaker = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Applies the Cellphone Concert distortion preset to general audio.</summary>
 		MultiCellphoneConcert = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Applies the first general-purpose decimation preset for digital distortion.</summary>
 		MultiDecimated1 = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Applies the second general-purpose decimation preset for digital distortion.</summary>
 		MultiDecimated2 = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Applies the third general-purpose decimation preset for digital distortion.</summary>
 		MultiDecimated3 = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Applies the fourth general-purpose decimation preset for digital distortion.</summary>
 		MultiDecimated4 = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Applies the Distorted Funk preset to general audio.</summary>
 		MultiDistortedFunk = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>Applies the Distorted Cubed preset to general audio.</summary>
 		MultiDistortedCubed = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>Applies the Distorted Squared preset to general audio.</summary>
 		MultiDistortedSquared = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>Applies the first general-purpose echo and distortion preset.</summary>
 		MultiEcho1 = 12,
-		/// <summary>To be added.</summary>
+		/// <summary>Applies the second general-purpose echo and distortion preset.</summary>
 		MultiEcho2 = 13,
-		/// <summary>To be added.</summary>
+		/// <summary>Applies the first tight-echo preset to general audio.</summary>
 		MultiEchoTight1 = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>Applies the second tight-echo preset to general audio.</summary>
 		MultiEchoTight2 = 15,
-		/// <summary>To be added.</summary>
+		/// <summary>Applies the Everything Is Broken distortion preset to general audio.</summary>
 		MultiEverythingIsBroken = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>Applies the Alien Chatter preset to transform speech.</summary>
 		SpeechAlienChatter = 17,
-		/// <summary>To be added.</summary>
+		/// <summary>Applies the Cosmic Interference distortion preset to speech.</summary>
 		SpeechCosmicInterference = 18,
-		/// <summary>To be added.</summary>
+		/// <summary>Applies the Golden Pi distortion preset to speech.</summary>
 		SpeechGoldenPi = 19,
-		/// <summary>To be added.</summary>
+		/// <summary>Applies the Radio Tower distortion preset to speech.</summary>
 		SpeechRadioTower = 20,
-		/// <summary>To be added.</summary>
+		/// <summary>Applies the Waves distortion preset to speech.</summary>
 		SpeechWaves = 21,
 	}
 

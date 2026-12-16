@@ -1040,16 +1040,15 @@ namespace AVFoundation {
 		Premium = 3,
 	}
 
-	/// <summary>Enumerates the priming strategy for <see cref="AVFoundation.AVAudioConverterPrimeInfo" />.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Determines which extra input frames the audio converter uses for priming.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudioConverterPrimeMethod : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses both leading and trailing input frames.</summary>
 		Pre = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses trailing input frames and treats the leading frames as silence.</summary>
 		Normal = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses no extra input frames and treats both leading and trailing frames as silence.</summary>
 		None = 2,
 	}
 

@@ -1059,9 +1059,8 @@ namespace UIKit {
 	// note: __TVOS_PROHIBITED -> because it uses NSLineBreakMode (but we need this because we don't expose the later)
 	//
 	// NSInteger -> UIStringDrawing.h
-#if __MACCATALYST__
 	/// <summary>An enumeration of text alignments.</summary>
-	/// <remarks>To be added.</remarks>
+#if __MACCATALYST__
 	[Native (ConvertToNative = "UITextAlignmentExtensions.ToNative", ConvertToManaged = "UITextAlignmentExtensions.ToManaged")]
 #else
 	[Native]

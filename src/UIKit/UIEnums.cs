@@ -3541,7 +3541,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates inset behaviors in a table view.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UITableViewSeparatorInsetReference : long {

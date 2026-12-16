@@ -8,15 +8,6 @@ F:ARKit.ARErrorCode.MicrophoneUnauthorized
 F:ARKit.ARErrorCode.RequestFailed
 F:ARKit.ARSessionRunOptions.ResetSceneReconstruction
 F:ARKit.ARSessionRunOptions.StopTrackedRaycasts
-F:AudioToolbox.AudioChannelBit.CenterTopFront
-F:AudioToolbox.AudioChannelBit.CenterTopMiddle
-F:AudioToolbox.AudioChannelBit.CenterTopRear
-F:AudioToolbox.AudioChannelBit.LeftTopFront
-F:AudioToolbox.AudioChannelBit.LeftTopMiddle
-F:AudioToolbox.AudioChannelBit.LeftTopRear
-F:AudioToolbox.AudioChannelBit.RightTopFront
-F:AudioToolbox.AudioChannelBit.RightTopMiddle
-F:AudioToolbox.AudioChannelBit.RightTopRear
 F:AudioToolbox.AudioChannelLayoutTag.Atmos_5_1_2
 F:AudioToolbox.AudioChannelLayoutTag.Atmos_5_1_4
 F:AudioToolbox.AudioChannelLayoutTag.Atmos_7_1_2

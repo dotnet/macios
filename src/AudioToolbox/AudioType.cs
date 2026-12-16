@@ -852,58 +852,66 @@ namespace AudioToolbox {
 	}
 #endif
 
-	/// <summary>An enumeration whose values specify constants in the <see cref="AudioToolbox.AudioChannelLayout.Bitmap" /> property.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Identifies the channels present in an <see cref="AudioChannelLayout.Bitmap" />.</summary>
 	[Flags]
 	[NativeName ("AudioChannelBitmap")]
 	public enum AudioChannelBit : uint // UInt32 mChannelBitmap in AudioChannelLayout
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>The front left channel is present.</summary>
 		Left = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The front right channel is present.</summary>
 		Right = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The front center channel is present.</summary>
 		Center = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The screen low-frequency effects (LFE) channel is present.</summary>
 		LFEScreen = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The left surround channel is present.</summary>
 		LeftSurround = 1 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The right surround channel is present.</summary>
 		RightSurround = 1 << 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The left center channel is present.</summary>
 		LeftCenter = 1 << 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The right center channel is present.</summary>
 		RightCenter = 1 << 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The center surround channel is present.</summary>
 		CenterSurround = 1 << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The direct left surround channel is present.</summary>
 		LeftSurroundDirect = 1 << 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The direct right surround channel is present.</summary>
 		RightSurroundDirect = 1 << 10,
-		/// <summary>To be added.</summary>
+		/// <summary>The top center surround channel is present.</summary>
 		TopCenterSurround = 1 << 11,
-		/// <summary>To be added.</summary>
+		/// <summary>The front left height channel is present.</summary>
 		VerticalHeightLeft = 1 << 12,
-		/// <summary>To be added.</summary>
+		/// <summary>The front center height channel is present.</summary>
 		VerticalHeightCenter = 1 << 13,
-		/// <summary>To be added.</summary>
+		/// <summary>The front right height channel is present.</summary>
 		VerticalHeightRight = 1 << 14,
-		/// <summary>To be added.</summary>
+		/// <summary>The top back left channel is present.</summary>
 		TopBackLeft = 1 << 15,
-		/// <summary>To be added.</summary>
+		/// <summary>The top back center channel is present.</summary>
 		TopBackCenter = 1 << 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The top back right channel is present.</summary>
 		TopBackRight = 1 << 17,
 
+		/// <summary>The top front left channel is present.</summary>
 		LeftTopFront = VerticalHeightLeft,
+		/// <summary>The top front center channel is present.</summary>
 		CenterTopFront = VerticalHeightCenter,
+		/// <summary>The top front right channel is present.</summary>
 		RightTopFront = VerticalHeightRight,
+		/// <summary>The top middle left channel is present.</summary>
 		LeftTopMiddle = 1 << 21,
+		/// <summary>The top middle center channel is present.</summary>
 		CenterTopMiddle = TopCenterSurround,
 
+		/// <summary>The top middle right channel is present.</summary>
 		RightTopMiddle = 1 << 23,
+		/// <summary>The top rear left channel is present.</summary>
 		LeftTopRear = 1 << 24,
+		/// <summary>The top rear center channel is present.</summary>
 		CenterTopRear = 1 << 25,
+		/// <summary>The top rear right channel is present.</summary>
 		RightTopRear = 1 << 26,
 	}
 

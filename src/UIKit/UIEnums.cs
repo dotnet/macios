@@ -2223,7 +2223,6 @@ namespace UIKit {
 
 	// NSInteger -> UIMotionEffect.h
 	/// <summary>An enumeration whose values specify the axis being monitored by a <see cref="UIKit.UIInterpolatingMotionEffect" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIInterpolatingMotionEffectType : long {

@@ -2491,7 +2491,6 @@ namespace UIKit {
 
 	// NSInteger -> UIView.h
 	/// <summary>An enumeration whose values specify adjustment modes for <see cref="UIKit.UIView.TintAdjustmentMode" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIViewTintAdjustmentMode : long {

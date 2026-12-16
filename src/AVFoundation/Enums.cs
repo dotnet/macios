@@ -1904,6 +1904,7 @@ namespace AVFoundation {
 		ShouldResume = 1,
 	}
 
+	/// <summary>Provides a special track ID for applying audio mix input parameters to the entire mix.</summary>
 	[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 	public enum AVAudioMixInputParametersTrackID : int {
 		/// <summary>Indicates that the input parameters should be applied to the mix of all audio tracks rather than to a single specific audio track.</summary>

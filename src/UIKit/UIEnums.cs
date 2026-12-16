@@ -447,7 +447,6 @@ namespace UIKit {
 
 	// NSInteger -> UIView.h
 	/// <summary>An enumeration of predefined animated transitions.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIViewAnimationTransition : long {

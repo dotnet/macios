@@ -3299,19 +3299,19 @@ namespace UIKit {
 		Always,
 	}
 
-	/// <summary>Enumerates the types that implement the <see cref="UIKit.IUIAccessibilityContainer" /> interface.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Describes how assistive technologies should interpret the items in an accessibility container.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIAccessibilityContainerType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The container has no special semantic type.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The container represents a data table and must implement <see cref="IUIAccessibilityContainerDataTable" />.</summary>
 		DataTable,
-		/// <summary>To be added.</summary>
+		/// <summary>The container represents a list of related items.</summary>
 		List,
-		/// <summary>To be added.</summary>
+		/// <summary>The container marks a section users can navigate to with assistive technology.</summary>
 		Landmark,
+		/// <summary>The container groups related elements. Assistive technologies may use the container's accessibility label or other properties to describe the group.</summary>
 		[MacCatalyst (13, 1)]
 		SemanticGroup,
 	}

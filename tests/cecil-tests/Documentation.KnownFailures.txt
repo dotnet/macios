@@ -802,7 +802,6 @@ F:Security.SslStatus.SslAtsViolation
 F:Security.SslStatus.SslEarlyDataRejected
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:UIKit.UIAccessibilityContainerType.SemanticGroup
 F:UIKit.UIActivityIndicatorViewStyle.Large
 F:UIKit.UIActivityIndicatorViewStyle.Medium
 F:UIKit.UIBarButtonSystemItem.Close

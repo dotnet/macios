@@ -119,8 +119,6 @@ F:AVFoundation.AVAssetExportSessionPreset.MvHevc1440x1440
 F:AVFoundation.AVAssetExportSessionPreset.MvHevc4320x4320
 F:AVFoundation.AVAssetExportSessionPreset.MvHevc7680x7680
 F:AVFoundation.AVAssetExportSessionPreset.MvHevc960x960
-F:AVFoundation.AVAudio3DMixingRenderingAlgorithm.Auto
-F:AVFoundation.AVAudio3DMixingRenderingAlgorithm.HrtfHQ
 F:AVFoundation.AVCaptionDimension.Value
 F:AVFoundation.AVCaptionPoint.X
 F:AVFoundation.AVCaptionPoint.Y

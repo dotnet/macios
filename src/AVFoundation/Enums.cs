@@ -771,7 +771,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates valid 3D audio-rendering algorithms.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum AVAudio3DMixingRenderingAlgorithm : long {
 		/// <summary>Pans the mixer bus into a stereo field.</summary>
@@ -784,8 +783,10 @@ namespace AVFoundation {
 		SoundField = 3,
 		/// <summary>No localization is performed on the input data.</summary>
 		StereoPassThrough = 5,
+		/// <summary>Uses a higher-quality head-related transfer function (HRTF) with improved frequency response and sound localization.</summary>
 		[MacCatalyst (13, 1)]
 		HrtfHQ = 6,
+		/// <summary>Chooses the highest-quality rendering algorithm available for the current playback hardware.</summary>
 		[MacCatalyst (13, 1)]
 		Auto = 7,
 	}

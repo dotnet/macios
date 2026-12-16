@@ -2808,27 +2808,32 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates valid display modes for an expanded <see cref="UIKit.UISplitViewController" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UISplitViewControllerDisplayMode : long {
 		/// <summary>The system decides the most appropriate display mode.</summary>
 		Automatic,
+		/// <summary>Only the secondary column is visible.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		SecondaryOnly,
+		/// <summary>One column is tiled next to the secondary column: the supplementary column in a three-column split view, or the primary column otherwise.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		OneBesideSecondary,
+		/// <summary>One column overlays the secondary column: the supplementary column in a three-column split view, or the primary column otherwise.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		OneOverSecondary,
+		/// <summary>The primary, supplementary, and secondary columns are all visible side by side and interactive.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		TwoBesideSecondary,
+		/// <summary>The primary and supplementary columns sit side by side over the partially visible, dimmed, noninteractive secondary column.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		TwoOverSecondary,
+		/// <summary>The primary and supplementary columns push the dimmed, noninteractive secondary column toward the trailing edge, where it is clipped.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		TwoDisplaceSecondary,

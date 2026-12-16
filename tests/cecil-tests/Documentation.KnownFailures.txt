@@ -841,12 +841,6 @@ F:UIKit.UILayoutPriority.SceneSizeStayPut
 F:UIKit.UIModalPresentationStyle.Automatic
 F:UIKit.UIScrollViewKeyboardDismissMode.InteractiveWithAccessory
 F:UIKit.UIScrollViewKeyboardDismissMode.OnDragWithAccessory
-F:UIKit.UISplitViewControllerDisplayMode.OneBesideSecondary
-F:UIKit.UISplitViewControllerDisplayMode.OneOverSecondary
-F:UIKit.UISplitViewControllerDisplayMode.SecondaryOnly
-F:UIKit.UISplitViewControllerDisplayMode.TwoBesideSecondary
-F:UIKit.UISplitViewControllerDisplayMode.TwoDisplaceSecondary
-F:UIKit.UISplitViewControllerDisplayMode.TwoOverSecondary
 F:UIKit.UIStatusBarStyle.DarkContent
 F:UIKit.UITableViewStyle.InsetGrouped
 F:UIKit.UITouchPhase.RegionEntered

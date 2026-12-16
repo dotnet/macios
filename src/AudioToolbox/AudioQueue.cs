@@ -309,11 +309,10 @@ namespace AudioToolbox {
 	}
 
 	/// <summary>An enumeration whose values specify properties of an audio queue device (number of channels and sample rate).</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AudioQueueDeviceProperty { // UInt32 AudioQueueParameterID
-		/// <summary>To be added.</summary>
+		/// <summary>The sample rate of the audio device, in hertz.</summary>
 		SampleRate = 0x61717372,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of channels on the audio device.</summary>
 		NumberChannels = 0x61716463,
 	}
 

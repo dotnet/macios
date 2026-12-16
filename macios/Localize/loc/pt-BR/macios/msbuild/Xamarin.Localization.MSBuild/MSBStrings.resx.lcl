@@ -683,7 +683,7 @@
         <Str Cat="Text">
           <Val><![CDATA[{0} exited with code {1}:]D;]A;{2}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[{0} saiu com o código {1}:]D;]A;{2}]]></Val>
+            <Val><![CDATA[{0} foi encerrado com o código {1}:]D;]A;{2}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -968,7 +968,7 @@
         <Str Cat="Text">
           <Val><![CDATA[The file '{0}' does not exist.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[O arquivo "{0}" não existe.]]></Val>
+            <Val><![CDATA[O arquivo '{0}' não existe.]]></Val>
           </Tgt>
           <Prev Cat="Text">
             <Val><![CDATA[The file '{0}' does not exist.]D;]A;        ]]></Val>
@@ -1652,7 +1652,7 @@
         <Str Cat="Text">
           <Val><![CDATA[The WatchKit Extension '{0}' has an invalid Info.plist: the UIRequiredDeviceCapabilities array should not contain the 'watch-companion' capability.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[A Extensão WatchKit '{0}' possui um Info.plist inválido: o matriz UIRequiredDeviceCapabilities não deve conter a capacidade 'watch-companion'.]]></Val>
+            <Val><![CDATA[A Extensão WatchKit '{0}' possui um Info.plist inválido: a matriz UIRequiredDeviceCapabilities não deve conter a capacidade 'watch-companion'.]]></Val>
           </Tgt>
           <Prev Cat="Text">
             <Val><![CDATA[The WatchKit Extension '{0}' has an invalid Info.plist: the UIRequiredDeviceCapabilities array should not contain the 'watch-companion' capability.]D;]A;        ]]></Val>
@@ -2932,6 +2932,132 @@
         </Str>
         <Disp Icon="Str" />
       </Item>
+      <Item ItemId=";E7199" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The app's Info.plist does not contain a UIApplicationSceneManifest dictionary. Apps built with the iOS or Mac Catalyst 27.0 SDK or later must use the UIKit scene lifecycle or they will crash at launch on iOS or macOS 27.0 or later. Add a scene manifest and scene delegate, and migrate custom lifecycle handlers as described at https://aka.ms/uiscene. To skip this build-time validation, set the MSBuild property ValidateSceneManifest to false; this does not disable the operating system's requirement.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[O Info.plist do aplicativo não contém um dicionário UIApplicationSceneManifest. Os aplicativos compilados com o SDK do iOS ou do Mac Catalyst 27.0 ou posterior precisam usar o ciclo de vida de cena do UIKit. Caso contrário, eles falharão ao serem iniciados no iOS ou no macOS 27.0 ou posterior. Adicione um manifesto de cena e um delegado de cena e migre os manipuladores de ciclo de vida personalizados conforme descrito em https://aka.ms/uiscene. Para ignorar essa validação durante a compilação, defina a propriedade do MSBuild ValidateSceneManifest como false. Isso não desabilita o requisito do sistema operacional.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";E7200" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[Failed to list physical devices with devicectl: {0}]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Falha ao listar dispositivos físicos com devicectl: {0}]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";E7201" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The --aot option is not supported because Mono AOT compilation has been removed.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Não há suporte para a opção --aot porque a compilação Mono AOT foi removida.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";E7202" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The binding generator failed for unknown reasons. Please file an issue at https://github.com/dotnet/macios/issues/new/choose.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[O gerador de associações falhou por motivos desconhecidos. Registre um problema em https://github.com/dotnet/macios/issues/new/choose.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";E7203" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The Objective-C class '{0}' could not be linked. A call to Class.GetHandle was replaced with a direct reference to this class because InlineClassGetHandle is enabled. If the class should be looked up at runtime instead, see https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle for configuration options.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Não foi possível vincular a classe '{0}' de Objective-C. Uma chamada a Class.GetHandle foi substituída por uma referência direta a essa classe porque InlineClassGetHandle está habilitado. Se a classe precisar ser localizada em tempo de execução, confira as opções de configuração em https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";E7204" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The native framework reference '{0}' must be a path to a .framework directory or its library. To link a system framework, use LinkerArgument items instead: '-framework' followed by the framework name.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[A referência '{0}' ao framework nativo deve ser um caminho para um diretório .framework ou para a biblioteca desse diretório. Para vincular um framework do sistema, use itens LinkerArgument em vez disso: '-framework' seguido do nome do framework.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";E7229" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The CodesignItem path '{0}' and FilePattern '{1}' must be relative paths without '..' segments.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[O caminho '{0}' do CodesignItem e o FilePattern '{1}' devem ser caminhos relativos sem segmentos '..'.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";E7230" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The CodesignItem file '{0}' does not exist. To search a directory, specify FilePattern metadata.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[O arquivo '{0}' do CodesignItem não existe. Para pesquisar em um diretório, especifique os metadados FilePattern.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";E7231" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The CodesignItem search directory '{0}' does not exist.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[O diretório de pesquisa CodesignItem '{0}' não existe.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";E7232" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The CodesignItem file '{0}' is not a Mach-O executable, dynamic library, or loadable bundle.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[O arquivo '{0}' do CodesignItem não é um executável Mach-O, uma biblioteca dinâmica nem um pacote carregável.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";E7233" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The CodesignItem path '{0}' is outside its app bundle '{1}' and cannot be signed.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[O caminho de CodesignItem '{0}' está fora de seu '{1}' de lote de aplicativo e não pode ser assinado.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";E7234" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The CodesignItem FilePattern '{0}' is not a valid MSBuild wildcard pattern.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[O FilePattern '{0}' do CodesignItem não é um padrão com curingas válido no MSBuild.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";E7235" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[Could not read the CodesignItem file '{0}': {1}]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Não foi possível ler o arquivo CodesignItem '{0}': {1}]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";E7238" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[Could not copy the file '{0}' to '{1}': {2}]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Não foi possível copiar o arquivo '{0}' para '{1}': {2}]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
       <Item ItemId=";InvalidFramework" ItemType="0;.resx" PsrId="211" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[Invalid framework: {0}]]></Val>
@@ -3566,7 +3692,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Failed to parse altool output: {0}.]D;]A;            Output: {1}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Falha ao analisar a saída do altool: {0}.]D;]A;            Saída: {1}]]></Val>
+            <Val><![CDATA[Falha ao analisar a saída da altool: {0}.]D;]A;            Saída: {1}]]></Val>
           </Tgt>
           <Prev Cat="Text">
             <Val><![CDATA[Failed to parse altool output: {0}.]D;]A;            Output: {1}]D;]A;        ]]></Val>
@@ -3755,7 +3881,7 @@
         <Str Cat="Text">
           <Val><![CDATA[The file '{0}' does not exist.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[O arquivo "{0}" não existe.]]></Val>
+            <Val><![CDATA[O arquivo '{0}' não existe.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -3780,9 +3906,21 @@
       </Item>
       <Item ItemId=";W7121" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
         <Str Cat="Text">
-          <Val><![CDATA[Unable to parse the value '{0}' for the property 'MaxDegreeOfParallelism'. Falling back to the default value (number of processors / 2).]]></Val>
+          <Val><![CDATA[Unable to parse the value '{0}' for the property '{1}'. Falling back to the default value (number of processors / 2).]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Não é possível analisar o valor ''{0}'' para a propriedade ''MaxDegreeOfParallelism''. Voltando ao valor padrão (número de processadores/2).]]></Val>
+            <Val><![CDATA[Não é possível analisar o valor '{0}' para a propriedade '{1}'. Voltando para o valor padrão (número de processadores / 2).]]></Val>
+          </Tgt>
+          <Prev Cat="Text">
+            <Val><![CDATA[Unable to parse the value '{0}' for the property 'MaxDegreeOfParallelism'. Falling back to the default value (number of processors / 2).]]></Val>
+          </Prev>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";W7122" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2).]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[O valor '{0}' para a propriedade '{1}' deve ser -1 ou um inteiro positivo. Voltando para o valor padrão (número de processadores / 2).]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -3939,6 +4077,15 @@
           <Val><![CDATA[Ignoring invalid R2R input hash for '{0}' in cache '{1}'.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
             <Val><![CDATA[Ignorando hash de entrada R2R inválido para '{0}' no cache '{1}'.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";W7200" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The framework '{0}' has an incorrectly capitalized extension. Rename it to use the lowercase '.framework' extension to ensure it is linked and bundled correctly.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[A estrutura '{0}' tem uma extensão capitalizada incorretamente. Renomeie-o para usar a extensão '.framework' em minúsculas para garantir que ele esteja vinculado e agrupado corretamente.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />

@@ -4,6 +4,8 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
 
+using Assembly = System.Reflection.Assembly;
+
 #nullable enable
 
 public class AttributeManager {
@@ -135,6 +137,8 @@ public class AttributeManager {
 			return typeof (NoMethodAttribute);
 		case "NotificationAttribute":
 			return typeof (NotificationAttribute);
+		case "NSFastEnumerationAttribute":
+			return typeof (NSFastEnumerationAttribute);
 		case "NullAllowedAttribute":
 			return typeof (NullAllowedAttribute);
 		case "ObjCRuntime.ArgumentSemantic":
@@ -279,7 +283,8 @@ public class AttributeManager {
 					continue;
 				}
 				// we will just throw if we do find a type multiple times but if it was not injected by the compiler.
-				if (rv is not null && !ignoredAttributes.Contains (rv.FullName)) {
+				if (rv is not null && !ignoredAttributes.Contains (rv.FullName) &&
+					rv.FullName != typeof (System.Runtime.CompilerServices.OverloadResolutionPriorityAttribute).FullName) {
 					ErrorHelper.Warning (log, 1119, /*"Internal error: found the same type ({0}) in multiple assemblies ({1} and {2}). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.", */type.FullName, rv.AssemblyQualifiedName, lookup.AssemblyQualifiedName);
 					break; // no need to report this more than once
 				}
@@ -288,6 +293,19 @@ public class AttributeManager {
 			if (rv is null)
 				throw ErrorHelper.CreateError (1055, type.AssemblyQualifiedName);
 			typeLookup [type] = rv;
+		}
+		return rv;
+	}
+
+	// The same attribute is converted once for every attribute type that's queried, so cache the result.
+	// This is safe because bgen never modifies the converted attributes.
+	readonly Dictionary<CustomAttributeData, System.Attribute []> convertedAttributeCache = new ();
+
+	System.Attribute [] GetConvertedOldAttributes (CustomAttributeData attribute)
+	{
+		if (!convertedAttributeCache.TryGetValue (attribute, out var rv)) {
+			rv = ConvertOldAttributes (attribute).ToArray ();
+			convertedAttributeCache [attribute] = rv;
 		}
 		return rv;
 	}
@@ -396,7 +414,11 @@ public class AttributeManager {
 
 		Version? version = null;
 		if (arg.Length > len) {
+#if NET
 			if (!Version.TryParse (arg [len..], out version))
+#else
+			if (!Version.TryParse (arg.Substring (len), out version))
+#endif
 				throw new BindingException (1047, arg);
 		}
 		return (name, version);
@@ -404,8 +426,8 @@ public class AttributeManager {
 
 	IEnumerable<T> CreateAttributeInstance<T> (CustomAttributeData attribute, ICustomAttributeProvider? provider) where T : System.Attribute
 	{
-		var convertedAttributes = ConvertOldAttributes (attribute);
-		if (convertedAttributes.Any ())
+		var convertedAttributes = GetConvertedOldAttributes (attribute);
+		if (convertedAttributes.Length > 0)
 			return convertedAttributes.OfType<T> ();
 
 		var expectedType = ConvertTypeToMeta (typeof (T));
@@ -416,11 +438,13 @@ public class AttributeManager {
 
 		System.Type attribType = ConvertTypeFromMeta (attributeType, provider);
 
-		var constructorArguments = new object? [attribute.ConstructorArguments.Count];
+		// Each call to CustomAttributeData.ConstructorArguments returns a new copy, so only call it once.
+		var attributeConstructorArguments = attribute.ConstructorArguments;
+		var constructorArguments = new object? [attributeConstructorArguments.Count];
 
 		for (int i = 0; i < constructorArguments.Length; i++) {
-			var value = attribute.ConstructorArguments [i].Value;
-			switch (attribute.ConstructorArguments [i].ArgumentType.FullName) {
+			var value = attributeConstructorArguments [i].Value;
+			switch (attributeConstructorArguments [i].ArgumentType.FullName) {
 			case "System.Type":
 				if (value is not null) {
 					if (attribType.Assembly == typeof (TypeCache).Assembly) {
@@ -462,8 +486,9 @@ public class AttributeManager {
 			throw ErrorHelper.CreateError (1058, attribType.FullName);
 		var instance = ctor.Invoke (constructorArguments);
 
-		for (int i = 0; i < attribute.NamedArguments.Count; i++) {
-			var arg = attribute.NamedArguments [i];
+		var namedArguments = attribute.NamedArguments;
+		for (int i = 0; i < namedArguments.Count; i++) {
+			var arg = namedArguments [i];
 			var value = arg.TypedValue.Value;
 			if (arg.TypedValue.ArgumentType == TypeCache.System_String_Array) {
 				var typed_values = ((IEnumerable<CustomAttributeTypedArgument>) arg.TypedValue.Value!).ToArray ();

@@ -89,15 +89,25 @@
 				Condition="'%(_ResolvedAssembliesToPublish.NuGetPackageId)' != ''" />
 			<_UserAssemblies Include="@(_ResolvedAssembliesToPublish)" Exclude="@(_NonUserAssemblies)" />
 			<PublishReadyToRunExclude Include="@(_UserAssemblies -> '%(Filename)%(Extension)')" />
-			<PublishReadyToRunCompositeRoots Include="System.Private.CoreLib.dll" KeepDuplicates="false" />
+			<PublishReadyToRunCompositeRoots Include="System.Private.CoreLib.dll" Condition="'$(MauiReadyToRunNonUserAssemblies)' != 'true'" KeepDuplicates="false" />
+			<PublishReadyToRunCompositeRoots Include="@(_NonUserAssemblies->'%(Filename)%(Extension)')" Condition="'$(MauiReadyToRunNonUserAssemblies)' == 'true'" KeepDuplicates="false" />
 		</ItemGroup>
 
 		<PropertyGroup>
-			<_R2RInputHashFile>$(IntermediateOutputPath)r2r-input.hash</_R2RInputHashFile>
+			<!-- Older versions wrote r2r-input.hash before compiling, so we use a new file name to not trust those files. -->
+			<_R2RInputHashFile>$(IntermediateOutputPath)r2r-compiled-input.hash</_R2RInputHashFile>
 			<_R2RInputHashesCacheFile>$(IntermediateOutputPath)r2r-input-hashes.json</_R2RInputHashesCacheFile>
+			<_R2RPgoHashesCacheFile>$(IntermediateOutputPath)r2r-pgo-hashes.json</_R2RPgoHashesCacheFile>
 		</PropertyGroup>
 		<ReadLinesFromFile File="$(_R2RInputHashFile)" Condition="Exists('$(_R2RInputHashFile)')">
 			<Output TaskParameter="Lines" ItemName="_PreviousR2RInputHash" />
+		</ReadLinesFromFile>
+		<!--
+			The .NET SDK writes the compiler arguments hash to this file before compiling, so read it before the SDK
+			updates it: if a cancelled build changed the compiler arguments, it won't match the saved value.
+		-->
+		<ReadLinesFromFile File="$(IntermediateOutputPath)$(MSBuildProjectName).ReadyToRunCompilerArguments.cache" Condition="Exists('$(IntermediateOutputPath)$(MSBuildProjectName).ReadyToRunCompilerArguments.cache')">
+			<Output TaskParameter="Lines" PropertyName="_R2RPreviousCompilerArgumentsHash" />
 		</ReadLinesFromFile>
 
 		<!-- Assume changed contents have a changed timestamp; keep the combined content hash so touched inputs don't trigger R2R compilation. -->
@@ -105,22 +115,37 @@
 			<Output TaskParameter="Items" ItemName="_NonUserAssembliesWithHash" />
 			<Output TaskParameter="FilesHashed" PropertyName="_R2RInputFilesHashed" />
 		</GetCachedFileHash>
-		<Hash ItemsToHash="@(_NonUserAssembliesWithHash->'%(FileHash)')" IgnoreCase="false">
+		<Hash ItemsToHash="@(_NonUserAssembliesWithHash->'%(FileHash)');@(PublishReadyToRunCompositeRoots)" IgnoreCase="false">
 			<Output TaskParameter="HashResult" PropertyName="_R2RInputHash" />
 		</Hash>
 
 		<PropertyGroup>
 			<_PreviousR2RInputHashValue>@(_PreviousR2RInputHash)</_PreviousR2RInputHashValue>
-			<_R2RInputHashChanged Condition="'$(_R2RInputHash)' != '$(_PreviousR2RInputHashValue)'">true</_R2RInputHashChanged>
+			<!-- The saved value is the input hash, the PGO files hash and the compiler arguments hash, separated by '|'. -->
+			<_R2RInputHashChanged Condition="!$(_PreviousR2RInputHashValue.StartsWith('$(_R2RInputHash)|'))">true</_R2RInputHashChanged>
 			<_R2RInputHashChanged Condition="'$(_R2RInputHashChanged)' == ''">false</_R2RInputHashChanged>
 		</PropertyGroup>
 
-		<WriteLinesToFile Lines="$(_R2RInputHash)" File="$(_R2RInputHashFile)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+		<!--
+			Delete the saved hash so that _CreateR2RImages runs.
+			_SaveR2RInputHash writes it again only after a successful compilation.
+			If the build is cancelled or fails, the hash stays missing and the next build recompiles.
+		-->
+		<Delete Files="$(_R2RInputHashFile)" Condition="'$(_R2RInputHashChanged)' == 'true'" />
 
 		<ItemGroup>
+			<_ReadyToRunCompilerInputs Include="$(_R2RInputHashFile)" Condition="'$(_R2RInputHashChanged)' == 'true'" />
 			<FileWrites Include="$(_R2RInputHashFile)" />
 			<FileWrites Include="$(_R2RInputHashesCacheFile)" />
+			<FileWrites Include="$(_R2RPgoHashesCacheFile)" />
 		</ItemGroup>
+	</Target>
+
+	<Target Name="_SaveR2RInputHash"
+			AfterTargets="_CreateR2RImages"
+			Condition="'$(_R2RInputHash)' != '' And '@(_ReadyToRunCompilationFailures->Count())' == '0'">
+		<!-- _ReadyToRunCompilerArgumentsHash is computed by the .NET SDK (it's empty if the SDK doesn't compute it). -->
+		<WriteLinesToFile Lines="$(_R2RInputHash)|$(_R2RPgoHash)|$(_ReadyToRunCompilerArgumentsHash)" File="$(_R2RInputHashFile)" Overwrite="true" WriteOnlyWhenDifferent="true" />
 	</Target>
 
 	<Target Name="_AddExcludedAssembliesAsR2RCompositeReferences"
@@ -135,11 +160,52 @@
 
 	<!-- Touch R2R outputs when only user assemblies changed, so that R2R compilation is skipped. -->
 	<Target Name="_TouchR2ROutputs"
-			Condition="'$(FilterReadyToRunAssemblies)' == 'true' And '$(_R2RInputHashChanged)' == 'false'"
-			AfterTargets="_PrepareForReadyToRunCompilation"
+			Condition="'$(_R2RInputHash)' != ''"
+			AfterTargets="_CreateReadyToRunCompilerArgumentsCacheFile"
 			BeforeTargets="_CreateR2RImages">
-		<Touch Files="%(_ReadyToRunCompileList.OutputR2RImage)"
-			Condition="Exists('%(_ReadyToRunCompileList.OutputR2RImage)')" />
+		<!--
+			Don't touch the outputs if they may be out of date. Instead, delete the saved hash so they're compiled again.
+			That's the case when:
+			* The non-user assemblies or composite roots changed (_SelectR2RAssemblies already deleted the saved hash).
+			* A PGO file changed or is missing. The .NET SDK computes the final list of PGO files (including the ones from
+			  the runtime pack) in _PrepareForReadyToRunCompilation, and a PGO file may be generated after
+			  _SelectR2RAssemblies, so they're hashed here.
+			* An output is missing. This build will write it, and if the build is cancelled, it may leave a partial file.
+			* The compiler arguments changed since the last successful compilation, in this build or in an earlier build
+			  that didn't finish.
+			_ReadyToRunCompilerArgumentsHash comes from the .NET SDK, and it's empty if the SDK doesn't compute it.
+		-->
+		<!-- These are the outputs of _CreateR2RImages, AdditionalOutputs lists the component assemblies of a composite image. -->
+		<ItemGroup>
+			<_R2RExpectedOutputs Include="%(_ReadyToRunCompileList.OutputR2RImage);%(_ReadyToRunCompileList.OutputPDBImage);%(_ReadyToRunCompileList.AdditionalOutputs)" />
+			<_R2RMissingOutputs Include="@(_R2RExpectedOutputs)" Exclude="@(_R2RExpectedOutputs->Exists())" />
+			<_R2RExistingPgoFiles Include="@(_ReadyToRunPgoFiles->Exists())" />
+		</ItemGroup>
+		<GetCachedFileHash Files="@(_R2RExistingPgoFiles)" CacheFile="$(_R2RPgoHashesCacheFile)">
+			<Output TaskParameter="Items" ItemName="_R2RPgoFilesWithHash" />
+		</GetCachedFileHash>
+		<Hash ItemsToHash="@(_R2RPgoFilesWithHash->'%(FileHash)')" IgnoreCase="false">
+			<Output TaskParameter="HashResult" PropertyName="_R2RPgoHash" />
+		</Hash>
+		<PropertyGroup>
+			<_R2ROutputsOutdated Condition="'$(_R2RInputHashChanged)' == 'true'">true</_R2ROutputsOutdated>
+			<_R2ROutputsOutdated Condition="'@(_R2RMissingOutputs->Count())' != '0'">true</_R2ROutputsOutdated>
+			<_R2ROutputsOutdated Condition="'@(_ReadyToRunPgoFiles->Count())' != '@(_R2RExistingPgoFiles->Count())'">true</_R2ROutputsOutdated>
+			<_R2ROutputsOutdated Condition="'$(_PreviousR2RInputHashValue)' != '$(_R2RInputHash)|$(_R2RPgoHash)|$(_R2RPreviousCompilerArgumentsHash)'">true</_R2ROutputsOutdated>
+			<_R2ROutputsOutdated Condition="'$(_PreviousR2RInputHashValue)' != '$(_R2RInputHash)|$(_R2RPgoHash)|$(_ReadyToRunCompilerArgumentsHash)'">true</_R2ROutputsOutdated>
+		</PropertyGroup>
+		<Delete Files="$(_R2RInputHashFile)" Condition="'$(_R2ROutputsOutdated)' == 'true'" />
+		<ItemGroup Condition="'$(_R2ROutputsOutdated)' == 'true'">
+			<_ReadyToRunCompilerInputs Include="$(_R2RInputHashFile)" />
+		</ItemGroup>
+		<Touch Files="@(_R2RExpectedOutputs)" Condition="'$(_R2ROutputsOutdated)' != 'true'" />
+	</Target>
+
+	<!-- A build without assembly filtering writes to the same outputs, so the saved hash doesn't describe them anymore. -->
+	<Target Name="_DeleteR2RInputHash"
+			Condition="'$(_R2RInputHash)' == ''"
+			BeforeTargets="_CreateR2RImages">
+		<Delete Files="$(IntermediateOutputPath)r2r-compiled-input.hash" />
 	</Target>
 
 	<Target Name="_DedupUnrootedReadyToRunPublish"
@@ -203,6 +269,7 @@
 			<_R2RModule Update="@(_R2RModule)">
 				<SymbolName>RTR_HEADER_%(SanitizedName)</SymbolName>
 				<ObjectFile>%(NativeLinkerInputPath)</ObjectFile>
+				<BundleIdentifierSuffix>$([System.Text.RegularExpressions.Regex]::Replace ('%(ShortName)', '[^A-Za-z0-9.-]', '-'))</BundleIdentifierSuffix>
 				<FrameworkName>%(ShortName).r2r</FrameworkName>
 				<FrameworkPath>$(_R2RModuleIntermediateOutputPath)%(ShortName).r2r.framework</FrameworkPath>
 				<FrameworkOutput>$(_R2RModuleIntermediateOutputPath)%(ShortName).r2r.framework$(_R2RFrameworkBinaryInfix)/%(ShortName).r2r</FrameworkOutput>
@@ -217,7 +284,10 @@
 			DependsOnTargets="_PrepareR2RModules"
 			>
 		<ItemGroup Condition="'$(CreateR2RFramework)' == 'true'">
-			<_FrameworkNativeReference Include="@(_R2RModule->'%(FrameworkPath)/%(FrameworkName)')" Kind="Framework" />
+			<_FrameworkNativeReference Include="@(_R2RModule->'%(FrameworkPath)/%(FrameworkName)')" Kind="Framework">
+				<NoSymbolStrip Condition="'$(NoSymbolStrip)' == 'true'">true</NoSymbolStrip>
+				<NoDSymUtil Condition="'$(NoDSymUtil)' == 'true'">true</NoDSymUtil>
+			</_FrameworkNativeReference>
 		</ItemGroup>
 		<ItemGroup Condition="'$(CreateR2RDylib)' == 'true'">
 			<_FileNativeReference Include="@(_R2RModule->'%(DylibOutput)')" Kind="Dynamic">
@@ -256,7 +326,7 @@
 		<CompileAppManifest
 			SessionId="$(BuildSessionId)"
 			AppBundleName="%(_R2RModule.FrameworkName)"
-			ApplicationId="$(_BundleIdentifier).r2r.%(_R2RModule.ShortName)"
+			ApplicationId="$(_BundleIdentifier).r2r.%(_R2RModule.BundleIdentifierSuffix)"
 			BundleExecutable="%(_R2RModule.FrameworkName)"
 			CompiledAppManifest="%(_R2RModule.InfoPlistPath)"
 			DefaultSdkVersion="$(_SdkVersion)"
@@ -522,7 +592,9 @@
 			SessionId="$(BuildSessionId)"
 			DynamicLibrary="@(_CreatedFrameworkExecutableFromDylibs)"
 			FixupLibraryReferences="true"
+			InstallNameToolPath="$(InstallNameToolPath)"
 			IntermediateNativeLibraryDir="$(_ComputeFrameworksForDylibsIntermediatePath)"
+			MaxDegreeOfParallelism="$(InstallNameToolMaxDegreeOfParallelism)"
 			SdkDevPath="$(_SdkDevPath)"
 		/>
 	</Target>

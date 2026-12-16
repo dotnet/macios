@@ -2957,7 +2957,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Flagging enumeration that can specify overriding of writing direction.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags]

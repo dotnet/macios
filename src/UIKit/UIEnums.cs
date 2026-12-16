@@ -1047,6 +1047,7 @@ namespace UIKit {
 		Altitude = (1 << 2),
 		/// <summary>The device allows for the possibility that the <see cref="UIKit.UITouch.LocationInView(UIKit.UIView)" /> will vary over the course of a touch.</summary>
 		Location = (1 << 3),
+		/// <summary>The roll angle of the input device around its own axis.</summary>
 		[iOS (17, 5), MacCatalyst (17, 5), NoTV]
 		Roll = (1L << 4),
 	}

@@ -14,7 +14,7 @@ using Xamarin.Utils;
 
 namespace Xamarin.MacDev.Tasks;
 
-public class GetAvailableDevices : XamarinTask, ICancelableTask {
+public class GetAvailableDevices : XamarinTask, ICancelableTask, ITaskCallback {
 	// The app manifest is optional, we won't compile it if it hasn't already been compiled,
 	// but we'll read it if it exist (in the app bundle).
 	public string AppBundleManifestPath { get; set; } = string.Empty;
@@ -39,7 +39,7 @@ public class GetAvailableDevices : XamarinTask, ICancelableTask {
 		cancellationTokenSource = new CancellationTokenSource ();
 
 		// run devicectl and simctl in parallel
-		var devicectlTask = RunDeviceCtlAsync ();
+		var devicectlTask = RunDeviceCtlAsync (cancellationTokenSource.Token);
 		var simctlTask = RunSimCtlAsync ();
 
 		System.Threading.Tasks.Task.WhenAll (new [] { devicectlTask, simctlTask }).Wait (cancellationTokenSource.Token);
@@ -65,7 +65,8 @@ public class GetAvailableDevices : XamarinTask, ICancelableTask {
 
 		// filter to values we find in the app manifest, if it exists
 		if (File.Exists (AppBundleManifestPath)) {
-			var appManifest = PDictionary.OpenFile (AppBundleManifestPath);
+			if (!TryOpenPList (AppBundleManifestPath, out var appManifest))
+				return false;
 
 			var uiDeviceFamily = appManifest.GetUIDeviceFamily ();
 			// an iPhone app can run on an iPad, but an iPad app cannot run on an iPhone
@@ -160,15 +161,19 @@ public class GetAvailableDevices : XamarinTask, ICancelableTask {
 		}
 	}
 
-	async System.Threading.Tasks.Task<IEnumerable<DeviceInfo>> RunDeviceCtlAsync ()
+	protected virtual PhysicalDeviceService CreatePhysicalDeviceService () => new PhysicalDeviceService (this, SdkDevPath);
+
+	async System.Threading.Tasks.Task<IEnumerable<DeviceInfo>> RunDeviceCtlAsync (CancellationToken cancellationToken)
 	{
-		var json = await ExecuteCtlAsync ("devicectl", "list", "devices");
+		var result = await CreatePhysicalDeviceService ().ListAsync (cancellationToken);
 		var rv = new List<DeviceInfo> ();
 
-		// Use shared parser from Xamarin.MacDev for devicectl JSON extraction
-		var parsedDevices = DeviceCtlOutputParser.ParseDevices (json);
+		// The service only logs a failed discovery at info level, so report the failures that left us without a device list.
+		// Unusable output (InvalidOutput) isn't reported as an error.
+		if (result.Status is PhysicalDeviceDiscoveryStatus.ExecutionFailed or PhysicalDeviceDiscoveryStatus.ToolUnavailable or PhysicalDeviceDiscoveryStatus.TimedOut)
+			Log.LogError (MSBStrings.E7200, result.ErrorMessage);
 
-		foreach (var device in parsedDevices) {
+		foreach (var device in result.Devices) {
 			var udid = device.Udid;
 
 			if (string.IsNullOrEmpty (udid))
@@ -399,6 +404,13 @@ public class GetAvailableDevices : XamarinTask, ICancelableTask {
 
 		cancellationTokenSource?.Cancel ();
 	}
+
+	// The output items are devices (their item specs are UDIDs), not files, so don't create them locally when running remotely.
+	public IEnumerable<ITaskItem> GetAdditionalItemsToBeCopied () => Enumerable.Empty<ITaskItem> ();
+
+	public bool ShouldCopyToBuildServer (ITaskItem item) => false;
+
+	public bool ShouldCreateOutputFile (ITaskItem item) => false;
 
 	// Return true if the current machine can run ARM64 binaries.
 	static bool? canRunArm64;

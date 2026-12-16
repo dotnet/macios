@@ -10,71 +10,120 @@
 using CoreFoundation;
 
 namespace BackgroundAssets {
+	/// <summary>Enumerates the states of a download.</summary>
 	[TV (18, 4), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum BADownloadState : long {
+		/// <summary>The download failed.</summary>
 		Failed = -1,
+		/// <summary>The download was created.</summary>
 		Created = 0,
+		/// <summary>The download is waiting to start.</summary>
 		Waiting,
+		/// <summary>The download is in progress.</summary>
 		Downloading,
+		/// <summary>The download finished.</summary>
 		Finished,
 	}
 
+	/// <summary>Enumerates the reasons the system asks an extension for content.</summary>
 	[TV (18, 4), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum BAContentRequest : long {
+		/// <summary>The app was installed.</summary>
 		Install = 1,
+		/// <summary>The app was updated.</summary>
 		Update,
+		/// <summary>The system makes a periodic request.</summary>
 		Periodic,
 		/// <summary>A content request resulting from a change to the application's preferred language.</summary>
 		[TV (27, 0), Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 		LanguageChange = 4,
 	}
 
+	/// <summary>Enumerates the error codes reported by Background Assets.</summary>
 	[TV (18, 4), iOS (17, 0), MacCatalyst (17, 0)]
 	[ErrorDomain ("BAErrorDomain")]
 	[Native]
 	public enum BAErrorCode : long {
+		/// <summary>The error code is invalid.</summary>
 		DownloadInvalid = 0,
+		/// <summary>The call isn't allowed from an extension.</summary>
 		CallFromExtensionNotAllowed = 50,
+		/// <summary>The call isn't allowed from an inactive process.</summary>
 		CallFromInactiveProcessNotAllowed = 51,
+		/// <summary>The caller wasn't accepted because of its app or extension identifier.</summary>
 		CallerConnectionNotAccepted = 55,
+		/// <summary>The connection to the Background Assets service is invalid.</summary>
 		CallerConnectionInvalid = 56,
+		/// <summary>The download is already scheduled.</summary>
 		DownloadAlreadyScheduled = 100,
+		/// <summary>The download isn't scheduled.</summary>
 		DownloadNotScheduled = 101,
+		/// <summary>The download failed to start.</summary>
 		DownloadFailedToStart = 102,
+		/// <summary>The download has already failed.</summary>
 		DownloadAlreadyFailed = 103,
+		/// <summary>Essential downloads aren't permitted.</summary>
 		DownloadEssentialDownloadNotPermitted = 109,
+		/// <summary>Background activity is prohibited, so the download can't be done.</summary>
 		DownloadBackgroundActivityProhibited = 111,
+		/// <summary>The download would exceed the allowance for downloads.</summary>
 		DownloadWouldExceedAllowance = 112,
+		/// <summary>The download doesn't exist.</summary>
 		DownloadDoesNotExist = 113,
+		/// <summary>The URL can't be downloaded until the app is launched.</summary>
 		SessionDownloadDisallowedByDomain = 202,
+		/// <summary>The download won't be allowed because the download allowance is used up.</summary>
 		SessionDownloadDisallowedByAllowance = 203,
+		/// <summary>The download already failed because the download allowance was exceeded.</summary>
 		SessionDownloadAllowanceExceeded = 204,
+		/// <summary>The download can't be scheduled before the app has been launched.</summary>
 		SessionDownloadNotPermittedBeforeAppLaunch = 206,
 	}
 
+	/// <summary>Enumerates the status of an asset pack.</summary>
 	[TV (26, 0), iOS (26, 0), MacCatalyst (26, 0), Mac (26, 0)]
 	[Flags]
 	[Native]
 	public enum BAAssetPackStatus : ulong {
+		/// <summary>The asset pack is available to download.</summary>
 		DownloadAvailable = 1uL << 0,
+		/// <summary>An update of the asset pack is available.</summary>
 		UpdateAvailable = 1uL << 1,
+		/// <summary>The asset pack is up to date.</summary>
 		UpToDate = 1uL << 2,
+		/// <summary>The asset pack is out of date.</summary>
 		OutOfDate = 1uL << 3,
+		/// <summary>The asset pack is obsolete.</summary>
 		Obsolete = 1uL << 4,
+		/// <summary>The asset pack is being downloaded.</summary>
 		Downloading = 1uL << 5,
+		/// <summary>The asset pack is downloaded.</summary>
 		Downloaded = 1uL << 6,
 	}
 
+	/// <summary>Enumerates the error codes reported for managed asset packs.</summary>
 	[TV (26, 0), iOS (26, 0), MacCatalyst (26, 0), Mac (26, 0)]
 	[ErrorDomain ("BAManagedErrorDomain")]
 	[Native]
 	public enum BAManagedErrorCode : long {
+		/// <summary>The asset pack wasn't found.</summary>
 		AssetPackNotFound,
+		/// <summary>The file wasn't found.</summary>
 		FileNotFound,
 		/// <summary>The system couldn't ensure local availability for some or all of the requested asset packs.</summary>
 		LocalAvailabilityFailure = 2,
+	}
+
+	/// <summary>Specifies how to calculate the size of locally installed asset files.</summary>
+	[TV (27, 2), Mac (27, 2), iOS (27, 2), MacCatalyst (27, 2)]
+	[Native]
+	public enum BASizeCalculationMethod : long {
+		/// <summary>Counts the bytes in the file contents.</summary>
+		Logical = 0,
+		/// <summary>Counts the bytes allocated by the file system.</summary>
+		Allocated = 1,
 	}
 
 	[TV (18, 4), iOS (16, 0), MacCatalyst (16, 0)]
@@ -331,6 +380,11 @@ namespace BackgroundAssets {
 	/// <summary>Completion handler invoked with the local status of an asset pack.</summary>
 	/// <param name="status">The <see cref="BAAssetPackStatus" /> of the asset pack on the local device.</param>
 	delegate void BAAssetPackManagerGetLocalStatusCompletionHandler (BAAssetPackStatus status);
+	/// <summary>Completion handler invoked with an asset pack's local installation size or an error.</summary>
+	/// <param name="size">The installation size in bytes when the operation succeeds.</param>
+	/// <param name="error">The error, or <see langword="null" /> if the operation succeeded.</param>
+	[TV (27, 2), Mac (27, 2), iOS (27, 2), MacCatalyst (27, 2)]
+	delegate void BAAssetPackManagerGetLocalSizeCompletionHandler (long size, [NullAllowed] NSError error);
 	/// <summary>Completion handler invoked with the languages used by locally available asset packs.</summary>
 	/// <param name="languageIdentifiers">The BCP-47 language identifiers.</param>
 	delegate void BAAssetPackManagerGetLocallyAvailableLanguagesCompletionHandler (string [] languageIdentifiers);
@@ -468,6 +522,28 @@ namespace BackgroundAssets {
 		[TV (26, 4), Mac (26, 4), iOS (26, 4), MacCatalyst (26, 4)]
 		[Export ("assetPackIsAvailableLocallyWithIdentifier:")]
 		bool IsAssetPackAvailableLocally (string assetPackIdentifier);
+
+		/// <summary>Gets the version number of a locally available asset pack.</summary>
+		/// <param name="assetPackIdentifier">The identifier of the asset pack to query.</param>
+		/// <param name="error">The error, or <see langword="null" /> if the operation succeeded.</param>
+		/// <returns>The asset pack's version number, or <c>-1</c> if an error occurred.</returns>
+		[TV (27, 2), Mac (27, 2), iOS (27, 2), MacCatalyst (27, 2)]
+		[Export ("localVersionOfAssetPackWithIdentifier:error:")]
+		nint GetLocalVersion (string assetPackIdentifier, [NullAllowed] out NSError error);
+
+		/// <summary>Calculates the installation size of a locally available asset pack.</summary>
+		/// <param name="assetPackIdentifier">The identifier of the asset pack to query.</param>
+		/// <param name="calculationMethod">How to calculate the installation size.</param>
+		/// <param name="completionHandler">A completion handler called with the size in bytes or an error.</param>
+		[TV (27, 2), Mac (27, 2), iOS (27, 2), MacCatalyst (27, 2)]
+		[Export ("getLocalSizeOfAssetPackWithIdentifier:calculationMethod:completionHandler:")]
+		[Async (XmlDocs = """
+			<summary>Asynchronously calculates the installation size of a locally available asset pack.</summary>
+			<param name="assetPackIdentifier">The identifier of the asset pack to query.</param>
+			<param name="calculationMethod">How to calculate the installation size.</param>
+			<returns>A task that returns the installation size in bytes.</returns>
+			""")]
+		void GetLocalSize (string assetPackIdentifier, BASizeCalculationMethod calculationMethod, BAAssetPackManagerGetLocalSizeCompletionHandler completionHandler);
 
 		/// <summary>Gets the languages used by localized asset packs that are available locally.</summary>
 		/// <param name="completionHandler">A completion handler called with the BCP-47 language identifiers.</param>

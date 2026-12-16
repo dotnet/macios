@@ -29,6 +29,7 @@ namespace Xamarin.Bundler {
 			"experimental-xforms-product-type",
 			"force-rejected-types-removal",
 			"redirect-class-handles",
+			"trim-register-attributes",
 		};
 
 		static readonly ApplePlatform [] [] valid_platforms = new ApplePlatform [] [] {
@@ -49,7 +50,8 @@ namespace Xamarin.Bundler {
 			/* Opt.CustomAttributesRemoval            */ new ApplePlatform [] { ApplePlatform.iOS, ApplePlatform.MacOSX, ApplePlatform.TVOS, ApplePlatform.MacCatalyst },
 			/* Opt.ExperimentalFormsProductType       */ new ApplePlatform [] { ApplePlatform.iOS, ApplePlatform.MacOSX, ApplePlatform.TVOS, ApplePlatform.MacCatalyst },
 			/* Opt.ForceRejectedTypesRemoval          */ new ApplePlatform [] { ApplePlatform.iOS,                       ApplePlatform.TVOS, ApplePlatform.MacCatalyst },
-			/* Opt.RedirectClassHandles               */ new ApplePlatform [] { ApplePlatform.iOS, ApplePlatform.MacOSX, ApplePlatform.TVOS, ApplePlatform.MacCatalyst },
+			/* Opt.RedirectClassHandles               */ new ApplePlatform [] {                                                                                        },
+			/* Opt.TrimRegisterAttributes             */ new ApplePlatform [] { ApplePlatform.iOS, ApplePlatform.MacOSX, ApplePlatform.TVOS, ApplePlatform.MacCatalyst },
 		};
 
 		enum Opt {
@@ -71,6 +73,7 @@ namespace Xamarin.Bundler {
 			ExperimentalFormsProductType,
 			ForceRejectedTypesRemoval,
 			RedirectClassHandles,
+			TrimRegisterAttributes,
 		}
 
 		bool? [] values;
@@ -142,6 +145,11 @@ namespace Xamarin.Bundler {
 			set { values [(int) Opt.CustomAttributesRemoval] = value; }
 		}
 
+		public bool? TrimRegisterAttributes {
+			get { return values [(int) Opt.TrimRegisterAttributes]; }
+			set { values [(int) Opt.TrimRegisterAttributes] = value; }
+		}
+
 		public bool? ExperimentalFormsProductType {
 			get { return true; }
 			set { }
@@ -150,11 +158,6 @@ namespace Xamarin.Bundler {
 		public bool? ForceRejectedTypesRemoval {
 			get { return values [(int) Opt.ForceRejectedTypesRemoval]; }
 			set { values [(int) Opt.ForceRejectedTypesRemoval] = value; }
-		}
-
-		public bool? RedirectClassHandles {
-			get { return values [(int) Opt.RedirectClassHandles]; }
-			set { values [(int) Opt.RedirectClassHandles] = value; }
 		}
 
 		public Optimizations ()
@@ -206,7 +209,6 @@ namespace Xamarin.Bundler {
 					break; // Does not require linker
 				case Opt.RegisterProtocols:
 				case Opt.RemoveDynamicRegistrar:
-				case Opt.RedirectClassHandles:
 					if (!app.IsAnyStaticRegistrar) {
 						messages.Add (ErrorHelper.CreateWarning (2003, Errors.MT2003, (value.Value ? "" : "-"), opt_names [i]));
 						values [i] = false;
@@ -273,10 +275,6 @@ namespace Xamarin.Bundler {
 					// Both the linker and the static registrar are also required
 					RemoveDynamicRegistrar = false;
 				} else {
-					// we can't predict is unknown (at build time) code will require registration (at runtime)
-					if (app.UseInterpreter) {
-						RemoveDynamicRegistrar = false;
-					}
 					// We don't have enough information yet to determine if we can remove the dynamic
 					// registrar or not, so let the value stay unset until we do know (when running the linker).
 				}
@@ -290,8 +288,7 @@ namespace Xamarin.Bundler {
 
 			if (app.Platform != ApplePlatform.MacOSX) {
 				if (!SealAndDevirtualize.HasValue) {
-					// by default run the linker SealerSubStep unless the interpreter is enabled
-					SealAndDevirtualize = !app.UseInterpreter;
+					SealAndDevirtualize = true;
 				}
 			}
 
@@ -305,6 +302,9 @@ namespace Xamarin.Bundler {
 			// by default we remove rarely used custom attributes
 			if (!CustomAttributesRemoval.HasValue)
 				CustomAttributesRemoval = true;
+
+			if (!TrimRegisterAttributes.HasValue)
+				TrimRegisterAttributes = true;
 		}
 
 		public void Parse (ApplePlatform platform, string options, List<ProductException> messages)
@@ -338,7 +338,9 @@ namespace Xamarin.Bundler {
 				break;
 			}
 
-			if (opt == "all") {
+			if (opt == "redirect-class-handles") {
+				messages.Add (ErrorHelper.CreateError (134, Errors.MX0134, opt));
+			} else if (opt == "all") {
 				for (int i = 0; i < values.Length; i++) {
 					var valid = valid_platforms [i];
 					if (Array.IndexOf (valid, platform) < 0)

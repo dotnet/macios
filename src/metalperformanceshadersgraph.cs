@@ -2386,75 +2386,114 @@ namespace MetalPerformanceShadersGraph {
 	}
 
 
+	/// <summary>Enumerates the platforms a graph can be deployed to.</summary>
 	[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 	// Not a native enum
 	public enum MPSGraphDeploymentPlatform : ulong {
+		/// <summary>macOS.</summary>
 		macOS = 0,
+		/// <summary>iOS.</summary>
 		iOS = 1,
+		/// <summary>tvOS.</summary>
 		tvOS = 2,
+		/// <summary>visionOS.</summary>
 		[iOS (17, 4), TV (17, 4), Mac (14, 4), MacCatalyst (17, 4)]
 		visionOS = 3,
 	}
 
+	/// <summary>Enumerates the stages of a graph execution.</summary>
 	[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
 	// Not a native enum
 	public enum MPSGraphExecutionStage : ulong {
+		/// <summary>The execution completed.</summary>
 		Completed = 0,
 	}
 
+	/// <summary>Enumerates how the result of a fast Fourier transform (FFT) is scaled.</summary>
 	[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	[NativeName ("MPSGraphFFTScalingMode")]
 	public enum MPSGraphFftScalingMode : ulong {
+		/// <summary>The result isn't scaled.</summary>
 		None = 0,
+		/// <summary>The result is divided by the product of the sizes of the transformed dimensions (batch dimensions are excluded).</summary>
 		Size,
+		/// <summary>The result is divided by the square root of the product of the sizes of the transformed dimensions (batch dimensions are excluded).</summary>
 		Unitary,
 	}
 
+	/// <summary>Enumerates how the coordinates of a box are specified in non-maximum suppression.</summary>
 	[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum MPSGraphNonMaximumSuppressionCoordinateMode : ulong {
+		/// <summary>The box is given by two opposite corners, with the height coordinate first.</summary>
 		CornersHeightFirst = 0,
+		/// <summary>The box is given by two opposite corners, with the width coordinate first.</summary>
 		CornersWidthFirst = 1,
+		/// <summary>The box is given by its center and size, with the height first.</summary>
 		CentersHeightFirst = 2,
+		/// <summary>The box is given by its center and size, with the width first.</summary>
 		CentersWidthFirst = 3,
 	}
 
+	/// <summary>Enumerates how the indices returned by a pooling operation are computed.</summary>
 	[iOS (15, 3), TV (15, 3), MacCatalyst (15, 3)]
 	[Native]
 	public enum MPSGraphPoolingReturnIndicesMode : ulong {
+		/// <summary>No indices are returned.</summary>
 		None,
+		/// <summary>Returns indices flattened in the innermost dimension.</summary>
 		GlobalFlatten1d,
+		/// <summary>Returns indices flattened in the two innermost dimensions, for example HW in NCHW.</summary>
 		GlobalFlatten2d,
+		/// <summary>Returns indices flattened in the three innermost dimensions, for example HWC in NHWC.</summary>
 		GlobalFlatten3d,
+		/// <summary>Returns indices flattened in the four innermost dimensions.</summary>
 		GlobalFlatten4d,
+		/// <summary>Returns indices within the pooling window, flattened in the innermost dimension.</summary>
 		LocalFlatten1d,
+		/// <summary>Returns indices within the pooling window, flattened in the two innermost dimensions.</summary>
 		LocalFlatten2d,
+		/// <summary>Returns indices within the pooling window, flattened in the three innermost dimensions.</summary>
 		LocalFlatten3d,
+		/// <summary>Returns indices within the pooling window, flattened in the four innermost dimensions.</summary>
 		LocalFlatten4d,
 	}
 
+	/// <summary>Enumerates the rounding modes of nearest-neighbor resizing.</summary>
 	[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum MPSGraphResizeNearestRoundingMode : ulong {
+		/// <summary>Rounds to the nearest value; ties round up.</summary>
 		RoundPreferCeil = 0,
+		/// <summary>Rounds to the nearest value; ties round down.</summary>
 		RoundPreferFloor = 1,
+		/// <summary>Rounds up.</summary>
 		Ceil = 2,
+		/// <summary>Rounds down.</summary>
 		Floor = 3,
+		/// <summary>Rounds to the nearest value; ties round to the even value.</summary>
 		[iOS (16, 3), TV (16, 3), MacCatalyst (16, 3)]
 		RoundToEven = 4,
+		/// <summary>Rounds to the nearest value; ties round to the odd value.</summary>
 		[iOS (16, 3), TV (16, 3), MacCatalyst (16, 3)]
 		RoundToOdd = 5,
 	}
 
+	/// <summary>Enumerates the activation functions of a recurrent neural network (RNN).</summary>
 	[iOS (15, 4), TV (15, 4), MacCatalyst (15, 4)]
 	[Native]
 	[NativeName ("MPSGraphRNNActivation")]
 	public enum MPSGraphRnnActivation : ulong {
+		/// <summary>No activation function.</summary>
 		None = 0,
+		/// <summary>The rectified linear unit (ReLU) function.</summary>
 		Relu,
+		/// <summary>The hyperbolic tangent function.</summary>
 		Tanh,
+		/// <summary>The sigmoid function.</summary>
 		Sigmoid,
+		/// <summary>The hard sigmoid function.</summary>
 		HardSigmoid,
 	}
 
@@ -3033,14 +3072,19 @@ namespace MetalPerformanceShadersGraph {
 		MPSGraphTensor ScatterAlongAxis (MPSGraphTensor axisTensor, MPSGraphTensor dataTensor, MPSGraphTensor updatesTensor, MPSGraphTensor indicesTensor, MPSGraphScatterMode mode, [NullAllowed] string name);
 	}
 
+	/// <summary>Enumerates the reduced-precision optimizations allowed in fast math operations.</summary>
 	[iOS (26, 0), TV (26, 0), MacCatalyst (26, 0), Mac (26, 0)]
 	[Native]
 	enum MPSGraphReducedPrecisionFastMath : ulong {
+		/// <summary>No reduced-precision optimizations.</summary>
 		None = 0,
+		/// <summary>Allows 16-bit floating point intermediate values in the Winograd transform of 2D convolutions.</summary>
 		AllowFP16Conv2DWinogradTransformIntermediate = 1 << 1,
 		/// <summary>Allows converting operands from FP32 to FP19 format for reduced precision fast math operations.</summary>
 		AllowConvertingOperandsFromFP32ToFP19 = 1 << 2,
+		/// <summary>Allows 16-bit floating point intermediate values. This is the same as <see cref="MPSGraphReducedPrecisionFastMath.AllowFP16Conv2DWinogradTransformIntermediate" />.</summary>
 		AllowFP16Intermediates = AllowFP16Conv2DWinogradTransformIntermediate,
+		/// <summary>The default, which is <see cref="MPSGraphReducedPrecisionFastMath.None" />.</summary>
 		Default = None,
 	}
 }

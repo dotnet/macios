@@ -38,6 +38,10 @@ parameters:
   - name: use1ES
     type: boolean
 
+  - name: useACES
+    type: boolean
+    default: false
+
   - name: XcodeChannel
     type: string
 
@@ -52,12 +56,12 @@ steps:
       gitHubToken: ${{ parameters.gitHubToken }}
       xqaCertPass: ${{ parameters.xqaCertPass }}
       use1ES: ${{ parameters.use1ES }}
+      useACES: ${{ parameters.useACES }}
       xcodeChannel: ${{ parameters.xcodeChannel }}
       buildSteps:
         # build nugets
         - bash: $(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/bash/build-nugets.sh
           displayName: 'Build Nugets'
-          condition: and(succeeded(), contains(variables['configuration.BuildNugets'], 'True'))
           timeoutInMinutes: 180
 
         - bash: $(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/bash/generate-workload-rollback.sh

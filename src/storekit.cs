@@ -32,7 +32,7 @@ namespace StoreKit {
 	[Internal]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
-	interface XamarinSwiftFunctions {
+	interface XamarinStoreKitSwiftFunctions {
 		[Export ("requestReview:")]
 		[Static]
 		[iOS (16, 0), MacCatalyst (16, 0), NoTV]
@@ -43,21 +43,34 @@ namespace StoreKit {
 #endif
 	}
 
+	/// <summary>Enumerates the errors of SKAdNetwork.</summary>
 	[ErrorDomain ("SKANErrorDomain")]
 	[NoTV, NoMac, iOS (15, 4), MacCatalyst (17, 0)]
 	[Native]
 	public enum SKANError : long {
+		/// <summary>The impression is missing a required value.</summary>
 		ImpressionMissingRequiredValue = 0,
+		/// <summary>The operation isn't supported.</summary>
 		Unsupported = 1,
+		/// <summary>The ad network identifier is missing.</summary>
 		AdNetworkIdMissing = 2,
+		/// <summary>The source app identifier doesn't match.</summary>
 		MismatchedSourceAppId = 3,
+		/// <summary>The impression wasn't found.</summary>
 		ImpressionNotFound = 4,
+		/// <summary>The campaign identifier is invalid.</summary>
 		InvalidCampaignId = 5,
+		/// <summary>The conversion value is invalid.</summary>
 		InvalidConversionValue = 6,
+		/// <summary>The source app identifier is invalid.</summary>
 		InvalidSourceAppId = 7,
+		/// <summary>The advertised app identifier is invalid.</summary>
 		InvalidAdvertisedAppId = 8,
+		/// <summary>The version is invalid.</summary>
 		InvalidVersion = 9,
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 10,
+		/// <summary>The impression was shown for too short a time.</summary>
 		ImpressionTooShort = 11,
 	}
 

@@ -357,17 +357,19 @@ namespace CoreAnimation {
 		CAFrameRateRange PreferredFrameRateRange { get; set; }
 	}
 
+	/// <summary>Enumerates the pixel formats that a layer can use for its contents.</summary>
 	[MacCatalyst (13, 1)]
 	enum CAContentsFormat {
-		/// <summary>To be added.</summary>
+		/// <summary>Grayscale, with alpha if the layer is not opaque, using an unsigned 8-bit integer per component.</summary>
 		[Field ("kCAContentsFormatGray8Uint")]
 		Gray8Uint,
-		/// <summary>To be added.</summary>
+		/// <summary>RGBA using an unsigned 8-bit integer per component.</summary>
 		[Field ("kCAContentsFormatRGBA8Uint")]
 		Rgba8Uint,
-		/// <summary>To be added.</summary>
+		/// <summary>RGBA using a 16-bit half-precision floating-point value per component.</summary>
 		[Field ("kCAContentsFormatRGBA16Float")]
 		Rgba16Float,
+		/// <summary>Core Animation chooses the best format for the layer's drawing commands.</summary>
 		[Field ("kCAContentsFormatAutomatic")]
 		Automatic,
 	}
@@ -1311,22 +1313,29 @@ namespace CoreAnimation {
 		CALayer GetLayerWithRemoteClientId (uint client_id);
 	}
 
+	/// <summary>Enumerates the curves that a layer can use for its rounded corners.</summary>
 	[MacCatalyst (13, 1)]
 	enum CACornerCurve {
+		/// <summary>The corners follow a circular arc. This is the default.</summary>
 		[DefaultEnumValue]
 		[Field ("kCACornerCurveCircular")]
 		Circular,
+		/// <summary>The corners follow a continuous curve, which blends smoothly into the sides.</summary>
 		[Field ("kCACornerCurveContinuous")]
 		Continuous,
 	}
 
+	/// <summary>Enumerates the options that control when the contents of a layer, or the drawables of a Metal layer, are tone mapped.</summary>
 	[Mac (15, 0), iOS (18, 0), TV (18, 0), MacCatalyst (18, 0)]
 	enum CAToneMapMode {
+		/// <summary>The system decides whether to tone map. This is the default.</summary>
 		[DefaultEnumValue]
 		[Field ("CAToneMapModeAutomatic")]
 		Automatic,
+		/// <summary>The contents are never tone mapped.</summary>
 		[Field ("CAToneMapModeNever")]
 		Never,
+		/// <summary>The contents are tone mapped whenever the system supports it, including PQ, HLG and extended-range contents.</summary>
 		[Field ("CAToneMapModeIfSupported")]
 		IfSupported,
 	}
@@ -3932,17 +3941,22 @@ namespace CoreAnimation {
 		bool Paused { [Bind ("isPaused")] get; set; }
 	}
 
+	/// <summary>Enumerates the tone mapping modes for the colors and contents of a layer.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum CADynamicRange {
+		/// <summary>The system decides how much dynamic range to use.</summary>
 		[Field ("CADynamicRangeAutomatic")]
 		Automatic,
 
+		/// <summary>Standard dynamic range. Tone-mapped images and colors with headroom tagging are limited to a maximum pixel value of 1.0.</summary>
 		[Field ("CADynamicRangeStandard")]
 		Standard,
 
+		/// <summary>Extended dynamic range, with the brightness adjusted so the layer works well with other composited content.</summary>
 		[Field ("CADynamicRangeConstrainedHigh")]
 		ConstrainedHigh,
 
+		/// <summary>High dynamic range, which gives the best HDR quality. Use it when the user is focused on the content.</summary>
 		[Field ("CADynamicRangeHigh")]
 		High,
 	}

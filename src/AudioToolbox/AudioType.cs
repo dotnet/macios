@@ -853,7 +853,7 @@ namespace AudioToolbox {
 	}
 #endif
 
-	/// <summary>Identifies the channels present in an <see cref="AudioChannelLayout.Bitmap" />.</summary>
+	/// <summary>Identifies the channels present in <see cref="AudioChannelLayout.ChannelUsage" />.</summary>
 	[Flags]
 	[NativeName ("AudioChannelBitmap")]
 	public enum AudioChannelBit : uint // UInt32 mChannelBitmap in AudioChannelLayout

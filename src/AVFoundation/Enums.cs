@@ -1518,13 +1518,12 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates whether manual rendering is done offline or under real-time constraints.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudioEngineManualRenderingMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Renders audio without real-time constraints, typically to write it to a file.</summary>
 		Offline = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Renders audio on demand under real-time constraints.</summary>
 		Realtime = 1,
 	}
 

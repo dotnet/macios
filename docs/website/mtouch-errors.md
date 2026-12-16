@@ -3568,6 +3568,13 @@ if it is no longer needed. Paths are relative to the project directory.
 
 *MSBuild task: MacDevMessage*
 
+<a name="MT7277"></a>
+
+### MT7277: Trimming the assembly '*' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly.
+
+The prebuilt registrar needs the original platform assembly. Other assemblies
+can still be trimmed.
+
 ## MT8xxx: Runtime error messages
 
 <!--

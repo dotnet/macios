@@ -86,6 +86,7 @@ namespace Xamarin.MacDev.Tasks {
 			}
 
 			if (value is PDate date) {
+				// This is the date format used in plists.
 				Value = date.Value.ToUniversalTime ().ToString ("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture);
 			} else if (value is IPValueObject pvalue) {
 				Value = Convert.ToString (pvalue.Value, CultureInfo.InvariantCulture) ?? string.Empty;

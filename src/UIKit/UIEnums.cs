@@ -1483,7 +1483,6 @@ namespace UIKit {
 
 	// NSInteger -> UITextInputTraits.h
 	/// <summary>An enumeration of styles used for rendering the return key.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIReturnKeyType : long {

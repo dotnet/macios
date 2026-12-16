@@ -198,8 +198,9 @@ namespace UIKit {
 
 		/// <summary>The value changed, emitted by various controls.</summary>
 		ValueChanged = 1 << 12,
-		/// <summary>To be added.</summary>
+		/// <summary>The user triggers the control's primary action.</summary>
 		PrimaryActionTriggered = 1 << 13,
+		/// <summary>The user performs the menu gesture, but the menu hasn't appeared yet.</summary>
 		[iOS (14, 0), TV (14, 0)]
 		[MacCatalyst (14, 0)]
 		MenuActionTriggered = 1 << 14,

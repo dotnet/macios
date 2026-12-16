@@ -263,25 +263,25 @@ namespace AudioToolbox {
 
 	/// <summary>An enumeration whose values specify different kinds of output routes. </summary>
 	public enum AudioSessionOutputRouteKind { // UInt32           (set only) in AudioSession.h
-		/// <summary>To be added.</summary>
+		/// <summary>No output route.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>A line-level output.</summary>
 		LineOut,
-		/// <summary>To be added.</summary>
+		/// <summary>Headphones or the headphone output of a headset.</summary>
 		Headphones,
-		/// <summary>To be added.</summary>
+		/// <summary>Output to a Bluetooth Hands-Free Profile device.</summary>
 		BluetoothHFP,
-		/// <summary>To be added.</summary>
+		/// <summary>Output to a Bluetooth Advanced Audio Distribution Profile device.</summary>
 		BluetoothA2DP,
-		/// <summary>To be added.</summary>
+		/// <summary>The device's built-in earpiece.</summary>
 		BuiltInReceiver,
-		/// <summary>To be added.</summary>
+		/// <summary>The device's built-in loudspeaker.</summary>
 		BuiltInSpeaker,
-		/// <summary>To be added.</summary>
+		/// <summary>Output to a USB audio device.</summary>
 		USBAudio,
-		/// <summary>To be added.</summary>
+		/// <summary>Output over HDMI.</summary>
 		HDMI,
-		/// <summary>To be added.</summary>
+		/// <summary>Output to a remote AirPlay device.</summary>
 		AirPlay,
 	}
 }

@@ -3161,7 +3161,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates activities that a user might use with a URL or text attachment.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UITextItemInteraction : long {

@@ -80,7 +80,6 @@ namespace AudioToolbox {
 
 	// typedef UInt32 -> MusicPlayer.h
 	/// <summary>An enumeration that specifies the type of a music sequence file.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum MusicSequenceFileTypeID : uint {
 		/// <summary>Indicates that the type is not specified.</summary>
 		Any = 0,

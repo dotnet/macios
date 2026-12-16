@@ -1554,7 +1554,6 @@ namespace UIKit {
 
 	// NSUInteger -> UISwipeGestureRecognizer.h
 	/// <summary>An enumeration of values specifying the directin of a swipe gesture .</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	[MacCatalyst (13, 1)]

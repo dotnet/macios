@@ -2091,22 +2091,22 @@ namespace Foundation {
 	}
 
 	/// <summary>Defines options for use with <see cref="Foundation.NSRegularExpression" /> objects.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum NSRegularExpressionOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Matches letters without regard to case.</summary>
 		CaseInsensitive = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Ignores unescaped whitespace and permits <c>#</c> comments in the pattern.</summary>
 		AllowCommentsAndWhitespace = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Treats the entire pattern as literal text rather than regular expression syntax.</summary>
 		IgnoreMetacharacters = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows <c>.</c> to match line separators as well as other characters.</summary>
 		DotMatchesLineSeparators = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows <c>^</c> and <c>$</c> to match the start and end of individual lines, not just the input.</summary>
 		AnchorsMatchLines = 1 << 4,
+		/// <summary>Recognizes only the line feed character as a line separator.</summary>
 		UseUnixLineSeparators = 1 << 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses Unicode word boundary rules for <c>\b</c>.</summary>
 		UseUnicodeWordBoundaries = 1 << 6,
 	}
 

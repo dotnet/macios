@@ -451,7 +451,6 @@ F:Foundation.NSLinguisticTag.Verb
 F:Foundation.NSLinguisticTag.Whitespace
 F:Foundation.NSLinguisticTag.Word
 F:Foundation.NSLinguisticTag.WordJoiner
-F:Foundation.NSRegularExpressionOptions.UseUnixLineSeparators
 F:GameController.GCAcceleration.X
 F:GameController.GCAcceleration.Y
 F:GameController.GCAcceleration.Z

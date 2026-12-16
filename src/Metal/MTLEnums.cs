@@ -888,17 +888,17 @@ namespace Metal {
 	[Native]
 	[ErrorDomain ("MTLLibraryErrorDomain")]
 	public enum MTLLibraryError : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The device does not support the requested library operation.</summary>
 		Unsupported = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>An internal Metal error occurred while handling the library.</summary>
 		Internal,
-		/// <summary>To be added.</summary>
+		/// <summary>The shader source could not be compiled.</summary>
 		CompileFailure,
-		/// <summary>To be added.</summary>
+		/// <summary>The shader compiler reported a warning.</summary>
 		CompileWarning,
-		/// <summary>To be added.</summary>
+		/// <summary>The library does not contain the requested function.</summary>
 		FunctionNotFound,
-		/// <summary>To be added.</summary>
+		/// <summary>Metal could not find the library file.</summary>
 		FileNotFound,
 	}
 

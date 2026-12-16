@@ -2301,14 +2301,15 @@ namespace Foundation {
 		Document,
 	}
 
+	/// <summary>Specifies how a URL session task delegate responds when a delayed request is about to start.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSUrlSessionDelayedRequestDisposition : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Starts the task with its original request and ignores any replacement request.</summary>
 		ContinueLoading = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Starts the task with the supplied non-null request. Cellular, expensive, and constrained network access settings still come from the original request.</summary>
 		UseNewRequest = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Cancels the task and ignores any replacement request.</summary>
 		Cancel = 2,
 	}
 

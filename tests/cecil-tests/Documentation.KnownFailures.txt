@@ -48646,7 +48646,6 @@ T:Foundation.NSUrlSessionAllPendingTasks
 T:Foundation.NSUrlSessionConfiguration
 T:Foundation.NSUrlSessionDataRead
 T:Foundation.NSUrlSessionDataTask
-T:Foundation.NSUrlSessionDelayedRequestDisposition
 T:Foundation.NSUrlSessionDownloadTask
 T:Foundation.NSUrlSessionHandlerTrustOverrideForUrlCallback
 T:Foundation.NSUrlSessionMultipathServiceType

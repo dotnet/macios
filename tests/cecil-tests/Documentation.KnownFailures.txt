@@ -424,9 +424,6 @@ F:Foundation.NSCalendarType.Tamil
 F:Foundation.NSCalendarType.Telugu
 F:Foundation.NSCalendarType.Vietnamese
 F:Foundation.NSCalendarType.Vikram
-F:Foundation.NSJsonReadingOptions.FragmentsAllowed
-F:Foundation.NSJsonReadingOptions.Json5Allowed
-F:Foundation.NSJsonReadingOptions.TopLevelDictionaryAssumed
 F:Foundation.NSJsonWritingOptions.FragmentsAllowed
 F:Foundation.NSJsonWritingOptions.WithoutEscapingSlashes
 F:Foundation.NSLinguisticTag.Adjective

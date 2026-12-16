@@ -1355,18 +1355,20 @@ namespace Foundation {
 		AccountChange,
 	}
 
-	/// <summary>Options for use when converting JSON data to instances of Foundation types.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies how <see cref="NSJsonSerialization" /> converts JSON into Foundation objects.</summary>
 	[Flags]
 	[Native]
 	public enum NSJsonReadingOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Returns mutable arrays and dictionaries.</summary>
 		MutableContainers = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Returns string values as mutable strings.</summary>
 		MutableLeaves = 2,
+		/// <summary>Allows a top-level value other than an array or dictionary.</summary>
 		FragmentsAllowed = 4,
+		/// <summary>Accepts the JSON5 syntax extensions in addition to standard JSON.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		Json5Allowed = 8,
+		/// <summary>Allows the braces to be omitted around a top-level dictionary.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		TopLevelDictionaryAssumed = 16,
 	}

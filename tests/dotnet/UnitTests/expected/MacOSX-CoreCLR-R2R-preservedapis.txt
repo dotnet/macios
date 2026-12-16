@@ -1899,8 +1899,8 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.RegistrarHelper.TryGetMapEntry(System.String, out ObjCRuntime.RegistrarHelper/MapInfo&)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.RegistrarHelper/MapInfo
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|309_0`1(ObjCRuntime.NativeHandle, System.Boolean)
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|308_0`1(ObjCRuntime.NativeHandle)
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|302_0`1(ObjCRuntime.NativeHandle, System.Boolean)
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|301_0`1(ObjCRuntime.NativeHandle)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object, System.Runtime.InteropServices.GCHandleType)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AppendAdditionalInformation(System.Text.StringBuilder, System.IntPtr, System.RuntimeMethodHandle)
@@ -2397,7 +2397,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::bridge_sizeof
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::bridge_string_to_utf8
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::bridge_type_to_class
-.xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::convert_native_enum
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::convert_nsstring_to_smart_enum
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::convert_smart_enum_to_nsstring
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::create_block_proxy
@@ -2423,7 +2422,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::get_nsobject_with_type
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::get_object_type_fullname
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::get_selector
-.xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::has_native_enum_conversion
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::has_nsobject
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::invoke_conforms_to_protocol
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::is_parameter_out
@@ -28974,8 +28972,8 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.RegistrarHelper.TryGetMapEntry(System.String, out ObjCRuntime.RegistrarHelper/MapInfo&)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.RegistrarHelper/MapInfo
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime
-.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|309_0`1(ObjCRuntime.NativeHandle, System.Boolean)
-.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|308_0`1(ObjCRuntime.NativeHandle)
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|302_0`1(ObjCRuntime.NativeHandle, System.Boolean)
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|301_0`1(ObjCRuntime.NativeHandle)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object, System.Runtime.InteropServices.GCHandleType)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AppendAdditionalInformation(System.Text.StringBuilder, System.IntPtr, System.RuntimeMethodHandle)
@@ -29472,7 +29470,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::bridge_sizeof
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::bridge_string_to_utf8
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::bridge_type_to_class
-.xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::convert_native_enum
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::convert_nsstring_to_smart_enum
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::convert_smart_enum_to_nsstring
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::create_block_proxy
@@ -29498,7 +29495,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::get_nsobject_with_type
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::get_object_type_fullname
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::get_selector
-.xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::has_native_enum_conversion
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::has_nsobject
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::invoke_conforms_to_protocol
 .xamarin/osx-x64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::is_parameter_out

@@ -33,12 +33,11 @@ using CoreVideo;
 namespace AVFoundation {
 
 	// Convenience enum for native strings - AVVideoSettings.h
-	/// <summary>An enumeration that specifies whether the video code is H264 or JPEG</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies a video codec for compressed output.</summary>
 	public enum AVVideoCodec : int {
-		/// <summary>To be added.</summary>
+		/// <summary>Encodes video using H.264.</summary>
 		H264 = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Encodes video frames as JPEG images.</summary>
 		JPEG = 2,
 	}
 

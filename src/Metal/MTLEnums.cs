@@ -182,27 +182,27 @@ namespace Metal {
 	/// <summary>The dimensionality of each texture and how multiple images are arranged.</summary>
 	[Native]
 	public enum MTLTextureType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>A one-dimensional texture.</summary>
 		k1D = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>An array of one-dimensional textures.</summary>
 		k1DArray = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A two-dimensional texture.</summary>
 		k2D = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>An array of two-dimensional textures.</summary>
 		k2DArray = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>A two-dimensional texture with multiple samples per texel.</summary>
 		k2DMultisample = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>A cube texture with six faces.</summary>
 		kCube = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>An array of cube textures.</summary>
 		[MacCatalyst (13, 1)]
 		kCubeArray = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>A three-dimensional texture.</summary>
 		k3D = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>An array of two-dimensional multisample textures.</summary>
 		[MacCatalyst (13, 1)]
 		k2DMultisampleArray = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>A linear array of texels that a shader accesses using an integer index.</summary>
 		[MacCatalyst (13, 1)]
 		kTextureBuffer = 9,
 	}

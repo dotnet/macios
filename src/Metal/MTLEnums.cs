@@ -1375,11 +1375,11 @@ namespace Metal {
 		Texture = 2,
 		/// <summary>The argument binds a sampler state.</summary>
 		Sampler = 3,
-		/// <summary>The argument uses imageblock data associated with the render pass attachments.</summary>
+		/// <summary>The argument uses per-pixel imageblock data.</summary>
 		[MacCatalyst (13, 1)]
 
 		[NoMac, TV (14, 5)] ImageblockData = 16,
-		/// <summary>The argument uses an explicitly declared imageblock shared by threads in a tile.</summary>
+		/// <summary>The argument uses an imageblock shared by threads in a tile.</summary>
 		[MacCatalyst (13, 1)]
 		[NoMac, TV (14, 5)] Imageblock = 17,
 

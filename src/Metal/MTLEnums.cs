@@ -210,9 +210,9 @@ namespace Metal {
 	/// <summary>Options for calculating the pixel value returned within a mipmap level.</summary>
 	[Native]
 	public enum MTLSamplerMinMagFilter : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Reads the texel nearest to the sample location within the selected mip level.</summary>
 		Nearest,
-		/// <summary>To be added.</summary>
+		/// <summary>Interpolates between neighboring texels within the selected mip level.</summary>
 		Linear,
 	}
 

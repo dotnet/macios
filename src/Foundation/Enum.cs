@@ -396,7 +396,7 @@ namespace Foundation {
 		[TV (26, 0), Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 		IsLeapMonth = (1 << 30),
 
-		/// <summary>Whether the day is the second occurrence of a calendar date that repeats after an offset change.</summary>
+		/// <summary>Whether the calendar date is a repeated day.</summary>
 		[TV (26, 0), Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 		IsRepeatedDay = (1UL << 31),
 	}

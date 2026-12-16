@@ -50,10 +50,7 @@
 		<!-- As a last resort, the default is false for all platforms -->
 		<_BundlerDebug Condition="'$(_BundlerDebug)' == ''">false</_BundlerDebug>
 
-		<!--
-			These have to be computed here, before the registrar defaults below, because those check
-			$(UseMonoRuntime) at evaluation time.
-		-->
+		<!-- Retain this public default so _VerifyValidRuntime can reject unsupported values. -->
 		<UseMonoRuntime Condition=" '$(UseMonoRuntime)' == ''">false</UseMonoRuntime>
 
 		<!--
@@ -263,14 +260,14 @@
 	</PropertyGroup>
 
 	<!-- ReadyToRun configuration for CoreCLR -->
-	<PropertyGroup Condition="'$(UseMonoRuntime)' == 'false' And '$(_PlatformName)' != 'macOS' And '$(_UseNativeAot)' != 'true'">
+	<PropertyGroup Condition="'$(_PlatformName)' != 'macOS' And '$(_UseNativeAot)' != 'true'">
 		<PublishReadyToRun Condition="'$(PublishReadyToRun)' == ''">true</PublishReadyToRun>
 		<PublishReadyToRunComposite Condition="'$(PublishReadyToRunComposite)' == '' And '$(PublishReadyToRun)' == 'true'">true</PublishReadyToRunComposite>
 		<PublishReadyToRunContainerFormat Condition="'$(PublishReadyToRunContainerFormat)' == '' And '$(PublishReadyToRun)' == 'true'">macho</PublishReadyToRunContainerFormat>
 		<PublishReadyToRunCreateSharedLibrary>false</PublishReadyToRunCreateSharedLibrary>
 	</PropertyGroup>
 
-	<ItemGroup Condition="'$(UseMonoRuntime)' == 'false' And '$(_PlatformName)' != 'macOS' And '$(PublishReadyToRun)' != 'true'">
+	<ItemGroup Condition="'$(_PlatformName)' != 'macOS' And '$(PublishReadyToRun)' != 'true'">
 		<_BundlerEnvironmentVariables Include="DOTNET_ReadyToRun" Value="0" />
 	</ItemGroup>
 

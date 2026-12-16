@@ -993,7 +993,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates constants relating to the device's autofocus system.</summary>
-	/// <remarks>To be added.</remarks>
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]

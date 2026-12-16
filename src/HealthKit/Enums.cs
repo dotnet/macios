@@ -288,6 +288,7 @@ namespace HealthKit {
 		/// <summary>Dance.</summary>
 		[Deprecated (PlatformName.iOS, 14, 0, message: "Use 'HKWorkoutActivityType.SocialDance' or 'HKWorkoutActivityType.CardioDance'.")]
 		[Deprecated (PlatformName.MacCatalyst, 14, 0, message: "Use 'HKWorkoutActivityType.SocialDance' or 'HKWorkoutActivityType.CardioDance'.")]
+		// Apple hasn't deprecated Dance or DanceInspiredTraining on macOS.
 		Dance,
 		/// <summary>Dance-inspired training. Use <see cref="SocialDance" />, <see cref="CardioDance" />, <see cref="Barre" />, or <see cref="Pilates" /> instead.</summary>
 		[Deprecated (PlatformName.iOS, 10, 0, message: "Use 'HKWorkoutActivityType.SocialDance', 'HKWorkoutActivityType.CardioDance', 'HKWorkoutActivityType.Barre', or 'HKWorkoutActivityType.Pilates'.")]

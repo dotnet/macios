@@ -98,7 +98,7 @@ namespace Cecil.Tests {
 
 		}
 
-		// This test flags APIs that are unexpectedly obsoleted on only some platforms.
+		// This test will flag any API that's only obsoleted on some platforms.
 		[Test]
 		public void FindMissingObsoleteAttributes ()
 		{
@@ -112,12 +112,6 @@ namespace Cecil.Tests {
 				var values = kvp.Value.Where (v => !v.Api.HasEditorBrowseableNeverAttribute ());
 				var attributes = values.Select (v => v.Api.GetAvailabilityAttributes (v.Platform) ?? new OSPlatformAttributes (v.Api, v.Platform) ?? new OSPlatformAttributes (v.Api, v.Platform)).ToArray ();
 				var obsoleted = attributes.Where (v => v?.Obsoleted is not null).ToArray ();
-
-				// Apple deprecates these values on iOS and Mac Catalyst, but not on macOS.
-				if (kvp.Key is "HealthKit.HKWorkoutActivityType HealthKit.HKWorkoutActivityType::Dance" or "HealthKit.HKWorkoutActivityType HealthKit.HKWorkoutActivityType::DanceInspiredTraining") {
-					Assert.That (obsoleted.Select (v => v.Platform), Is.EquivalentTo (new [] { ApplePlatform.iOS, ApplePlatform.MacCatalyst }), kvp.Key);
-					continue;
-				}
 
 				// No obsoleted, nothing to check
 				if (obsoleted.Length == 0)
@@ -217,6 +211,8 @@ namespace Cecil.Tests {
 			"HealthKit.HKSampleType HealthKit.HKQuery::SampleType()",
 			"HealthKit.HKSource HealthKit.HKObject::Source()",
 			"HealthKit.HKUnit HealthKit.HKUnit::Calorie()",
+			"HealthKit.HKWorkoutActivityType HealthKit.HKWorkoutActivityType::Dance",
+			"HealthKit.HKWorkoutActivityType HealthKit.HKWorkoutActivityType::DanceInspiredTraining",
 			"HealthKit.HKWorkoutActivityType HealthKit.HKWorkoutActivityType::MixedMetabolicCardioTraining",
 			"HealthKit.HKWorkoutEvent.Create(HealthKit.HKWorkoutEventType, Foundation.NSDate, HealthKit.HKMetadata)",
 			"HealthKit.HKWorkoutEvent.Create(HealthKit.HKWorkoutEventType, Foundation.NSDate)",

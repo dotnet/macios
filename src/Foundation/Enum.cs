@@ -1022,7 +1022,7 @@ namespace Foundation {
 	[Flags]
 	[Native]
 	public enum NSDirectoryEnumerationOptions : ulong {
-		/// <summary>Enumerates entries without filtering, adding post-order visits, or requesting relative URLs.</summary>
+		/// <summary>Enumerates entries with no filtering, no post-order directory visits, and no relative URLs.</summary>
 		None = 0,
 		/// <summary>Returns subdirectories without descending into them.</summary>
 		SkipsSubdirectoryDescendants = 1 << 0,

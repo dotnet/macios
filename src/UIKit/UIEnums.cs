@@ -369,7 +369,6 @@ namespace UIKit {
 
 	// NSUInteger -> UIView.h
 	/// <summary>An enumeration indicating the resizing style for <see cref="UIKit.UIView" />s.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	[MacCatalyst (13, 1)]

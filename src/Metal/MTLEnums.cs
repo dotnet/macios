@@ -860,22 +860,26 @@ namespace Metal {
 	/// <summary>The type of a Metal function.</summary>
 	[Native]
 	public enum MTLFunctionType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>A vertex shader that prepares per-vertex output for rasterization.</summary>
 		Vertex = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A fragment shader that produces per-fragment output during rendering.</summary>
 		Fragment = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>A compute kernel that runs across a grid of threads.</summary>
 		Kernel = 3,
+		/// <summary>A function that shaders can call through a visible function table.</summary>
 		[iOS (14, 0)]
 		[TV (14, 0)]
 		[MacCatalyst (14, 0)]
 		Visible = 5,
+		/// <summary>A ray-tracing function that tests or filters intersections during traversal.</summary>
 		[iOS (14, 0)]
 		[TV (16, 0)]
 		[MacCatalyst (14, 0)]
 		Intersection = 6,
+		/// <summary>A mesh shader that generates geometry for rasterization.</summary>
 		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
 		Mesh = 7,
+		/// <summary>An object shader that launches mesh shader threadgroups and can pass data to them.</summary>
 		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
 		Object = 8,
 	}

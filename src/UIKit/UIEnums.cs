@@ -2917,7 +2917,6 @@ namespace UIKit {
 	}
 
 	/// <summary>How the views in a <see cref="UIKit.UIStackView" /> are distributed along the view's alignment axis.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIStackViewDistribution : long {

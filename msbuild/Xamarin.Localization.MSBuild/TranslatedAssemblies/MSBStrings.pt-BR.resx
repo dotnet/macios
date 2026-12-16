@@ -252,7 +252,7 @@
 {2} - Further detail about the failure.</comment>
     </data>
   <data name="W0095" xml:space="preserve">
-        <value>Falha ao analisar a saída do altool: {0}.
+        <value>Falha ao analisar a saída da altool: {0}.
             Saída: {1}</value>
     </data>
   <!-- E0096: not used anymore -->
@@ -313,7 +313,7 @@
         <value>{0} saiu com o código {1}</value>
     </data>
   <data name="E0118" xml:space="preserve">
-        <value>{0} saiu com o código {1}:
+        <value>{0} foi encerrado com o código {1}:
 {2}</value>
     </data>
   <data name="M0119" xml:space="preserve">
@@ -462,7 +462,7 @@
         <value>Obter valores {0} não é suportado.</value>
     </data>
   <data name="E0158" xml:space="preserve">
-        <value>O arquivo "{0}" não existe.</value>
+        <value>O arquivo '{0}' não existe.</value>
     </data>
   <data name="E0159" xml:space="preserve">
         <value>O arquivo '{0}' conflita com '{1}'.</value>
@@ -981,7 +981,7 @@
         <value>O arquivo zip '{0}' não existe.</value>
     </data>
   <data name="W7108" xml:space="preserve">
-        <value>O arquivo "{0}" não existe.</value>
+        <value>O arquivo '{0}' não existe.</value>
     </data>
   <data name="W7109" xml:space="preserve">
         <value>Não é possível processar o item '{0}' como uma referência nativa: tipo desconhecido.</value>
@@ -1038,14 +1038,14 @@
         </comment>
     </data>
   <data name="W7121" xml:space="preserve">
-        <value>Unable to parse the value '{0}' for the property '{1}'. Falling back to the default value (number of processors / 2).</value>
+        <value>Não é possível analisar o valor '{0}' para a propriedade '{1}'. Voltando para o valor padrão (número de processadores / 2).</value>
         <comment>
             {0}: a developer-supplied property value.
             {1}: name of the property (do not translate)
         </comment>
     </data>
   <data name="W7122" xml:space="preserve">
-        <value>The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2).</value>
+        <value>O valor '{0}' para a propriedade '{1}' deve ser -1 ou um inteiro positivo. Voltando para o valor padrão (número de processadores / 2).</value>
         <comment>
             {0}: a developer-supplied property value.
             {1}: name of the property (do not translate)
@@ -1481,12 +1481,12 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
         <value>O gerador de associações falhou por motivos desconhecidos. Registre um problema em https://github.com/dotnet/macios/issues/new/choose.</value>
     </data>
   <data name="E7203" xml:space="preserve">
-        <value>The Objective-C class '{0}' could not be linked. A call to Class.GetHandle was replaced with a direct reference to this class because InlineClassGetHandle is enabled. If the class should be looked up at runtime instead, see https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle for configuration options.</value>
+        <value>Não foi possível vincular a classe '{0}' de Objective-C. Uma chamada a Class.GetHandle foi substituída por uma referência direta a essa classe porque InlineClassGetHandle está habilitado. Se a classe precisar ser localizada em tempo de execução, confira as opções de configuração em https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle.</value>
         <comment>Shown when an undefined Objective-C class is referenced from inlined-class-gethandle.o.
 {0} - The Objective-C class name. Do not translate Class.GetHandle, InlineClassGetHandle, or the URL.</comment>
     </data>
   <data name="E7204" xml:space="preserve">
-        <value>The native framework reference '{0}' must be a path to a .framework directory or its library. To link a system framework, use LinkerArgument items instead: '-framework' followed by the framework name.</value>
+        <value>A referência '{0}' ao framework nativo deve ser um caminho para um diretório .framework ou para a biblioteca desse diretório. Para vincular um framework do sistema, use itens LinkerArgument em vez disso: '-framework' seguido do nome do framework.</value>
         <comment>Shown when a NativeReference with Kind=Framework does not point to a framework.
 {0} - The invalid native reference.
 Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
@@ -1495,11 +1495,53 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <value>A propriedade 'UseNativeHttpHandler' não tem efeito no macOS. Passe uma instância de NSUrlSessionHandler diretamente para o construtor HttpClient para usar o manipulador HTTP nativo.</value>
         <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>
     </data>
+  <data name="E7229" xml:space="preserve">
+        <value>O caminho '{0}' do CodesignItem e o FilePattern '{1}' devem ser caminhos relativos sem segmentos '..'.</value>
+        <comment>{0} - The CodesignItem Include path.
+{1} - Its FilePattern metadata.</comment>
+    </data>
+  <data name="E7230" xml:space="preserve">
+        <value>O arquivo '{0}' do CodesignItem não existe. Para pesquisar em um diretório, especifique os metadados FilePattern.</value>
+        <comment>{0} - The file to sign.</comment>
+    </data>
+  <data name="E7231" xml:space="preserve">
+        <value>O diretório de pesquisa CodesignItem '{0}' não existe.</value>
+        <comment>{0} - The directory to search for files to sign.</comment>
+    </data>
+  <data name="E7232" xml:space="preserve">
+        <value>O arquivo '{0}' do CodesignItem não é um executável Mach-O, uma biblioteca dinâmica nem um pacote carregável.</value>
+        <comment>{0} - The unsupported file to sign.</comment>
+    </data>
+  <data name="E7233" xml:space="preserve">
+        <value>O caminho de CodesignItem '{0}' está fora de seu '{1}' de lote de aplicativo e não pode ser assinado.</value>
+        <comment>{0} - The path that would escape the owning app bundle.
+{1} - The owning app bundle.</comment>
+    </data>
+  <data name="E7234" xml:space="preserve">
+        <value>O FilePattern '{0}' do CodesignItem não é um padrão com curingas válido no MSBuild.</value>
+        <comment>{0} - The invalid wildcard pattern.</comment>
+    </data>
+  <data name="E7235" xml:space="preserve">
+        <value>Não foi possível ler o arquivo CodesignItem '{0}': {1}</value>
+        <comment>{0} - The file being inspected for signing.
+{1} - The error message.</comment>
+    </data>
   <data name="E7238" xml:space="preserve">
-        <value>Could not copy the file '{0}' to '{1}': {2}</value>
+        <value>Não foi possível copiar o arquivo '{0}' para '{1}': {2}</value>
         <comment>Shown when copying an asset catalog file fails.
 {0} - The source file path.
 {1} - The destination file path.
 {2} - The error message.</comment>
+    </data>
+  <data name="W7239" xml:space="preserve">
+        <value>The '{0}' value '{1}' in Info.plist refers to a directory that does not exist.</value>
+        <comment>Shown when an app icon or launch image directory specified in Info.plist does not exist.
+{0} - The Info.plist key (XSAppIconAssets or XSLaunchImageAssets): don't translate.
+{1} - The path to the missing directory.</comment>
+    </data>
+  <data name="W7277" xml:space="preserve">
+        <value>Trimming the assembly '{0}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly.</value>
+        <comment>Shown when the partial-static registrar disables trimming of the platform assembly.
+{0} - The name of the platform assembly. Do not translate 'partial-static'.</comment>
     </data>
 </root>

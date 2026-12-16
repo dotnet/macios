@@ -144,6 +144,30 @@ namespace Xamarin.Tests {
 			ExecuteProjectWithMagicWordAndAssert (projectPath, platform, runtimeIdentifier);
 		}
 
+		// https://github.com/dotnet/macios/issues/8782
+		[TestCase (ApplePlatform.MacCatalyst)]
+		public void RuntimeErrorMessages (ApplePlatform platform)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+
+			var runtimeIdentifiers = GetDefaultRuntimeIdentifier (platform);
+			var projectPath = GetProjectPath ("InvalidRegistrarApp", runtimeIdentifiers, platform, out var appPath);
+			Clean (projectPath);
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			DotNet.AssertBuild (projectPath, properties);
+
+			if (!CanExecute (platform, runtimeIdentifiers))
+				return;
+
+			var appExecutable = GetNativeExecutable (platform, appPath);
+			var result = Execute (appExecutable, out var output, out _);
+			Assert.That (result.TimedOut, Is.False, $"The app timed out:\n{output}");
+			Assert.That (result.ExitCode, Is.Not.EqualTo (0), $"Registration should have failed:\n{output}");
+			Assert.That (output, Does.Contain ("ObjCRuntime.RuntimeException"), "Exception type");
+			Assert.That (output, Does.Contain ("The registrar found an invalid type `System.DateTime` in signature for method `InvalidRegistrarApp.InvalidDateTimeClass.F`. Use `Foundation.NSDate` instead."), "Registrar diagnostic");
+			Assert.That (output, Does.Not.Contain ("MissingManifestResourceException"), "Error resource lookup");
+		}
+
 		[TestCase (ApplePlatform.MacOSX)]
 		[TestCase (ApplePlatform.MacCatalyst)]
 		public void DynamicRetainCountExport (ApplePlatform platform)
@@ -301,6 +325,7 @@ namespace Xamarin.Tests {
 
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "Debug", "None", null, "partial-static")]
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "Debug", "SdkOnly", null, "trimmable-static")]
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "Debug", null, null, "partial-static")]
 		[TestCase (ApplePlatform.iOS, "ios-arm64", "Debug", null, null, "partial-static")]
 		[TestCase (ApplePlatform.TVOS, "tvos-arm64", "Debug", null, null, "partial-static")]
 		[TestCase (ApplePlatform.iOS, "ios-arm64", "Release", null, null, "trimmable-static")]
@@ -364,6 +389,57 @@ namespace Xamarin.Tests {
 			var registrarItemsPath = Path.Combine (objDir, "linker-items", "_RegistrarFile.items");
 			Assert.That (registrarItemsPath, Does.Exist, "_RegistrarFile.items");
 			Assert.That (File.ReadAllText (registrarItemsPath), Does.Not.Contain ("<_RegistrarFile Include="), "_RegistrarFile.items");
+		}
+
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly", "partial-static")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "Full", "partial-static")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "SdkOnly", "partial-static")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "Full", "partial-static")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly", "partial")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly", "PARTIALSTATIC")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly", "partial-static=trace")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly", "partial-static", "Release", "strict")]
+		public void PartialStaticWithTrimming (ApplePlatform platform, string runtimeIdentifier, string linkMode, string registrar, string configuration = "Debug", string? inlineDlfcnMethods = null)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
+
+			var projectPath = GetProjectPath ("ApiTestApp", runtimeIdentifiers: runtimeIdentifier, platform: platform, out var appPath, configuration: configuration);
+			Clean (projectPath);
+
+			var properties = GetDefaultProperties (runtimeIdentifier);
+			properties ["Configuration"] = configuration;
+			properties ["UseMonoRuntime"] = "false";
+			properties ["Registrar"] = registrar;
+			properties ["MtouchLink"] = linkMode;
+			if (inlineDlfcnMethods is not null) {
+				properties ["InlineDlfcnMethods"] = inlineDlfcnMethods;
+				// Inlining this setter in user code would modify the platform assembly.
+				properties ["AdditionalDefineConstants"] = "USE_DLFCN_SETOBJECT";
+			}
+			if (platform == ApplePlatform.iOS)
+				properties ["EnableCodeSigning"] = "false";
+			var result = DotNet.AssertBuild (projectPath, properties);
+
+			var platformAssemblyName = $"Microsoft.{platform.AsString ()}.dll";
+			var warnings = BinLog.GetBuildLogWarnings (result.BinLogPath).Where (v => v.Code == "MT7277").ToArray ();
+			Assert.That (warnings.Length, Is.EqualTo (1), "Trimming warning count");
+			Assert.That (warnings [0].Message, Is.EqualTo ($"Trimming the assembly '{platformAssemblyName}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly."), "Trimming warning");
+			var originalAssemblyPath = Path.Combine (GetBinDir (projectPath, platform, runtimeIdentifier, configuration), platformAssemblyName);
+			var linkedAssemblyPath = Path.Combine (GetObjDir (projectPath, platform, runtimeIdentifier, configuration), "linked", platformAssemblyName);
+			using var originalAssembly = File.OpenRead (originalAssemblyPath);
+			using var linkedAssembly = File.OpenRead (linkedAssemblyPath);
+			Assert.That (System.Security.Cryptography.SHA256.HashData (linkedAssembly), Is.EqualTo (System.Security.Cryptography.SHA256.HashData (originalAssembly)), "Untrimmed platform assembly");
+
+			var nativeExecutable = GetNativeExecutable (platform, appPath);
+			var platformAssembly = Path.Combine (appPath, GetRelativeAssemblyDirectory (platform), platformAssemblyName);
+			using var module = ModuleDefinition.ReadModule (platformAssembly);
+			Assert.That (File.ReadAllBytes (nativeExecutable).AsSpan ().IndexOf (System.Text.Encoding.ASCII.GetBytes (module.Mvid.ToString ())), Is.GreaterThanOrEqualTo (0), "Platform registrar MVID");
+
+			var environment = new Dictionary<string, string?> {
+				{ "XAMARIN_VALIDATE_STATIC_REGISTRAR_CODE", "1" },
+			};
+			ExecuteWithMagicWordAndAssert (platform, runtimeIdentifier, nativeExecutable, environment);
 		}
 
 		// This test does evil things that the AOT runtime complains about, so it only works when not running the AOT compiler (aka x64 when using Mono).

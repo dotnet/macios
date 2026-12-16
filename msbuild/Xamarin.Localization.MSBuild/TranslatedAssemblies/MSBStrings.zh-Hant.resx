@@ -252,8 +252,8 @@
 {2} - Further detail about the failure.</comment>
     </data>
   <data name="W0095" xml:space="preserve">
-        <value>無法剖析 altool 輸出: {0}。
-            輸出: {1}</value>
+        <value>無法剖析 altool 輸出： {0}。
+            輸出： {1}</value>
     </data>
   <!-- E0096: not used anymore -->
   <data name="E0097" xml:space="preserve">
@@ -495,7 +495,7 @@
         <value>  正在跳過架構組件: {0}</value>
     </data>
   <data name="M0169" xml:space="preserve">
-        <value>已將路徑從 「{0}」調整為 「{1}」
+        <value>已將路徑從 '{0}' 調整為 '{1}'
         </value>
     </data>
   <data name="E0169" xml:space="preserve">
@@ -1038,14 +1038,14 @@
         </comment>
     </data>
   <data name="W7121" xml:space="preserve">
-        <value>Unable to parse the value '{0}' for the property '{1}'. Falling back to the default value (number of processors / 2).</value>
+        <value>無法剖析屬性 '{1}' 的值 '{0}'。回到預設值 (處理器數目 / 2)。</value>
         <comment>
             {0}: a developer-supplied property value.
             {1}: name of the property (do not translate)
         </comment>
     </data>
   <data name="W7122" xml:space="preserve">
-        <value>The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2).</value>
+        <value>屬性 '{1}' 的值 '{0}' 必須是 -1 或正整數。回到預設值 (處理器數目 / 2)。</value>
         <comment>
             {0}: a developer-supplied property value.
             {1}: name of the property (do not translate)
@@ -1481,12 +1481,12 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
         <value>繫結產生器因不明原因失敗。請前往 https://github.com/dotnet/macios/issues/new/choose 提交問題。</value>
     </data>
   <data name="E7203" xml:space="preserve">
-        <value>The Objective-C class '{0}' could not be linked. A call to Class.GetHandle was replaced with a direct reference to this class because InlineClassGetHandle is enabled. If the class should be looked up at runtime instead, see https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle for configuration options.</value>
+        <value>無法連結 Objective-C 類別 '{0}'。Class.GetHandle 的呼叫已由此類別的直接參考取代，因為已啟用 InlineClassGetHandle。如果應該改為在執行階段查閱類別，請參閱 https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle 以取得組態選項。</value>
         <comment>Shown when an undefined Objective-C class is referenced from inlined-class-gethandle.o.
 {0} - The Objective-C class name. Do not translate Class.GetHandle, InlineClassGetHandle, or the URL.</comment>
     </data>
   <data name="E7204" xml:space="preserve">
-        <value>The native framework reference '{0}' must be a path to a .framework directory or its library. To link a system framework, use LinkerArgument items instead: '-framework' followed by the framework name.</value>
+        <value>原生 Framework 參考 '{0}' 必須是 .framework 目錄或其程式庫的路徑。若要連結系統 Framework，請改用 LinkerArgument 項目：'-framework' 後面接著 Framework 名稱。</value>
         <comment>Shown when a NativeReference with Kind=Framework does not point to a framework.
 {0} - The invalid native reference.
 Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
@@ -1495,11 +1495,53 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <value>屬性 'UseNativeHttpHandler' 對 macOS 不會產生作用。若要使用原生 HTTP 處理常式，請直接將 NSUrlSessionHandler 執行個體傳遞給 HttpClient 建構函式。</value>
         <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>
     </data>
+  <data name="E7229" xml:space="preserve">
+        <value>CodesignItem 路徑 '{0}' 和 FilePattern '{1}' 必須是沒有 '..' 區段的相對路徑。</value>
+        <comment>{0} - The CodesignItem Include path.
+{1} - Its FilePattern metadata.</comment>
+    </data>
+  <data name="E7230" xml:space="preserve">
+        <value>CodesignItem 檔案 '{0}' 不存在。若要搜尋目錄，請指定 FilePattern 中繼資料。</value>
+        <comment>{0} - The file to sign.</comment>
+    </data>
+  <data name="E7231" xml:space="preserve">
+        <value>CodesignItem 搜尋目錄 '{0}' 不存在。</value>
+        <comment>{0} - The directory to search for files to sign.</comment>
+    </data>
+  <data name="E7232" xml:space="preserve">
+        <value>CodesignItem 檔案 '{0}' 不是 Mach-O 可執行檔、動態程式庫或可載入套件組合。</value>
+        <comment>{0} - The unsupported file to sign.</comment>
+    </data>
+  <data name="E7233" xml:space="preserve">
+        <value>CodesignItem 路徑 '{0}' 位於其應用程式套件組合 '{1}' 之外，因此無法簽署。</value>
+        <comment>{0} - The path that would escape the owning app bundle.
+{1} - The owning app bundle.</comment>
+    </data>
+  <data name="E7234" xml:space="preserve">
+        <value>CodesignItem FilePattern '{0}' 不是有效的 MSBuild 萬用字元模式。</value>
+        <comment>{0} - The invalid wildcard pattern.</comment>
+    </data>
+  <data name="E7235" xml:space="preserve">
+        <value>無法讀取 CodesignItem 檔案 '{0}': {1}</value>
+        <comment>{0} - The file being inspected for signing.
+{1} - The error message.</comment>
+    </data>
   <data name="E7238" xml:space="preserve">
-        <value>Could not copy the file '{0}' to '{1}': {2}</value>
+        <value>無法將檔案 '{0}' 複製到 '{1}'： {2}</value>
         <comment>Shown when copying an asset catalog file fails.
 {0} - The source file path.
 {1} - The destination file path.
 {2} - The error message.</comment>
+    </data>
+  <data name="W7239" xml:space="preserve">
+        <value>Info.plist 中的 '{0}' 值 '{1}' 指向不存在的目錄。</value>
+        <comment>Shown when an app icon or launch image directory specified in Info.plist does not exist.
+{0} - The Info.plist key (XSAppIconAssets or XSLaunchImageAssets): don't translate.
+{1} - The path to the missing directory.</comment>
+    </data>
+  <data name="W7277" xml:space="preserve">
+        <value>Trimming the assembly '{0}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly.</value>
+        <comment>Shown when the partial-static registrar disables trimming of the platform assembly.
+{0} - The name of the platform assembly. Do not translate 'partial-static'.</comment>
     </data>
 </root>

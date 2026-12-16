@@ -532,7 +532,7 @@ public class ManagedRegistrarStepTests : BaseClass {
 	}
 
 	[TestCase (XamarinRuntime.CoreCLR, false)]
-	[TestCase (XamarinRuntime.MonoVM, true)]
+	[TestCase (XamarinRuntime.NativeAOT, true)]
 	public void UnmanagedCallersOnlyEntryPoint (XamarinRuntime runtime, bool expectedEntryPoint)
 	{
 		var code = @"

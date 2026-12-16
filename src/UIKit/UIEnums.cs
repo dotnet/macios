@@ -2794,7 +2794,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates how elements should be navigated by the assistive technology.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIAccessibilityNavigationStyle : long {

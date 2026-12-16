@@ -759,7 +759,6 @@ namespace UIKit {
 
 	// NSInteger -> UIProgressView.h
 	/// <summary>The visual style for a <see cref="UIKit.UIProgressView" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIProgressViewStyle : long {

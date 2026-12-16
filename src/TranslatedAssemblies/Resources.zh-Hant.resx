@@ -514,9 +514,9 @@
 		<value>'{1}' 上的選取器 '{0}' 包含無效字元。</value>
 	</data>
   <data name="BI1130" xml:space="preserve">
-		<value>The [NSFastEnumeration] attribute on '{0}' specifies an invalid element type '{1}'. Use a native object type, a protocol type, or the name of a generic type parameter.</value>
+		<value>'{0}' 上的 [NSFastEnumeration] 屬性指定了無效的元素類型 '{1}'。請使用原生物件類型、通訊協定類型或泛型類型參數的名稱。</value>
 	</data>
   <data name="BI1131" xml:space="preserve">
-		<value>The [NSFastEnumeration] attribute on '{0}' can't be used on a static binding or a category.</value>
+		<value>'{0}' 上的 [NSFastEnumeration] 屬性無法用於靜態繫結或類別。</value>
 	</data>
 </root>

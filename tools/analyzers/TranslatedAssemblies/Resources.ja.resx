@@ -13,12 +13,12 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
   </resheader>
   <data name="UIButtonConstructorTitle" xml:space="preserve">
-    <value>Do not use the factory-backed UIButton constructor when subclassing</value>
+    <value>サブクラス化する場合は、ファクトリでサポートされる UIButton コンストラクターを使用しないでください</value>
   </data>
   <data name="UIButtonConstructorMessage" xml:space="preserve">
-    <value>UIButton(UIButtonType) cannot initialize a UIButton subclass because it wraps an object returned by a native factory. Use a supported base constructor when subclassing.</value>
+    <value>UIButton(UIButtonType) は、ネイティブ ファクトリが返すオブジェクトをラップしているため、UIButton サブクラスを初期化できません。サブクラス化する場合は、サポートされている基底コンストラクターを使用してください。</value>
   </data>
   <data name="UIButtonConstructorDescription" xml:space="preserve">
-    <value>UIButton(UIButtonType) calls the native buttonWithType: factory on UIButton, rather than initializing a native instance of the managed subclass. Use the default constructor or another supported initializer when subclassing. Direct construction with new UIButton(type) is valid.</value>
+    <value>UIButton(UIButtonType) は、マネージド サブクラスのネイティブ インスタンスを初期化するのではなく、UIButton のネイティブな buttonWithType: ファクトリを呼び出します。サブクラス化する場合は、既定のコンストラクターまたはサポートされている別の初期化子を使用してください。new UIButton(type) による直接構築は有効です。</value>
   </data>
 </root>

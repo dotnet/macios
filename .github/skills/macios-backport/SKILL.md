@@ -199,11 +199,13 @@ expected-file conflicts rule out the fast track. Omitting cleanly applied
 expected files for an ignored fixture does not.
 For fast-track backports, skip the local build, regeneration, and tests below.
 
-For all other backports, build and install the SDK for the target branch using
-that branch's repository instructions, not binaries from main or another
-worktree. Both `make all` and `make install` are required for an incremental
-build. Use a clean build when switching release toolchains or when required by
-the build instructions.
+For all other backports, first fetch the actual PR base before you request or
+start the build, and verify it is an ancestor of HEAD. If it moved ahead, ask
+the user for permission to rebase before building. Then build and install the
+SDK for the target branch using that branch's repository instructions, not
+binaries from main or another worktree. Both `make all` and `make install` are
+required for an incremental build. Use a clean build when switching release
+toolchains or when required by the build instructions.
 
 If expected files were discarded because of conflicts and the target fixture is
 not ignored, regenerate the full app-size expectations, including preserved
@@ -230,9 +232,7 @@ them instead of staging everything.
 Unless fast-tracking, run the smallest relevant tests for the actual source
 changes and adaptations. For every backport, compare the final diff with the
 source and verify prerequisite order, no unresolved conflicts, and no unrelated
-changes. Unless fast-tracking, fetch the actual PR base before you request or
-start the validation build, and verify it is an ancestor of HEAD. If it moved
-ahead, ask for permission to rebase before building.
+changes.
 
 ### Review findings that also affect main
 
@@ -251,8 +251,8 @@ user choose:
   so it is backported later too. Continue the backport without the fix and
   link the follow-up work in the backport PR description. If the problem is in
   a submodule or external dependency, fix it in that repository, then create
-  the labeled macios PR that updates `main` to use the fix. That session asks
-  for push/PR approval itself, as described in step 6.
+  the labeled macios PR that updates `main` to use the fix. The follow-up
+  session asks for push/PR approval itself, as described in step 6.
 - **Fix only in the backport:** apply a scoped fix in this backport PR and
   explain in its description why it differs from the source. This may be right
   when the problem only matters on the release branch.
@@ -267,10 +267,12 @@ A request to implement backports does not by itself authorize a push or PR
 creation. Without that authorization, leave committed branches ready and report
 them.
 
-When a session needs the user's approval to push or create a PR (a backport
-child, or a follow-up session for main), it asks the user directly with
-`ask_user` once its work is ready. Do not ask the coordinator to relay the
-approval: answers to `ask_user` forms can't be relayed with verified provenance.
+When pushing or creating a PR is part of the task and a session still needs the
+user's approval for it (a backport child, or a follow-up session for main), it
+asks the user directly with `ask_user` once its work is ready. Do not ask the
+coordinator to relay the approval: answers to `ask_user` forms can't be relayed
+with verified provenance. Without approval, leave the branch committed and
+report it.
 
 If PR creation was requested, use the title and description from step 4. For
 fast-track backports, skip local reviews and publish without asking the user to

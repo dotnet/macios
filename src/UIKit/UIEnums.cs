@@ -523,7 +523,6 @@ namespace UIKit {
 
 	// NSInteger -> UIStringDrawing.h
 	/// <summary>An enumeration of values used to specify line break mode.</summary>
-	/// <remarks>To be added.</remarks>
 	[NativeName ("NSLineBreakMode")]
 	[Native]
 	// note: __TVOS_PROHIBITED -> because it uses NSLineBreakMode (but we need this because we don't expose the later)

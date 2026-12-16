@@ -1016,7 +1016,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates different kinds of <see cref="UIKit.UITouch" /> objects.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UITouchType : long {
@@ -1026,6 +1025,7 @@ namespace UIKit {
 		Indirect,
 		/// <summary>A touch that was caused by a stylus (e.g., the Apple Pencil).</summary>
 		Stylus,
+		/// <summary>A touch from a button-based pointing device, from button press through release.</summary>
 		[iOS (13, 4), TV (13, 4)]
 		[MacCatalyst (13, 1)]
 		IndirectPointer,

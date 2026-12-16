@@ -822,7 +822,6 @@ F:UIKit.UITableViewStyle.InsetGrouped
 F:UIKit.UITouchPhase.RegionEntered
 F:UIKit.UITouchPhase.RegionExited
 F:UIKit.UITouchPhase.RegionMoved
-F:UIKit.UITouchType.IndirectPointer
 F:UserNotifications.UNAuthorizationOptions.Announcement
 F:UserNotifications.UNAuthorizationOptions.TimeSensitive
 F:UserNotifications.UNAuthorizationStatus.Ephemeral

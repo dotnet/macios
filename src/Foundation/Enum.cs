@@ -432,6 +432,7 @@ namespace Foundation {
 	}
 
 	/// <summary>Specifies how an <see cref="NSData" /> object writes data to a file, including the file's protection level.</summary>
+	/// <remarks>Specify at most one file protection level. <see cref="FileProtectionMask" /> extracts the level; it is not a level you can set.</remarks>
 	[Flags]
 	[Native]
 	public enum NSDataWritingOptions : ulong {

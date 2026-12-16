@@ -150,16 +150,8 @@ namespace AudioToolbox {
 		// any new entries here might need new entries in the CMMediaSubType enum as well
 	}
 
-	/// <summary>Flags describing the stream in the <see cref="AudioToolbox.AudioStreamBasicDescription" />.</summary>
-	///     <remarks>
-	///       <para> The core set of flags describe properties of the audio
-	/// 	stream (integer vs float values, endianess, interleaved) while
-	/// 	the other flags are only used if the AudioFormatType is set to
-	/// 	either LinearPCM (those are the values prefixed with
-	/// 	LinearPCM) or AppleLossles (enumeration values prefixed with
-	/// 	AppleLossles).
-	///       </para>
-	///     </remarks>
+	/// <summary>Format-specific flags for an <see cref="AudioStreamBasicDescription" />.</summary>
+	/// <remarks>The meaning of the flag bits depends on the format. For example, the integer and floating-point flags describe PCM samples, while the Apple Lossless values describe the source bit depth.</remarks>
 	[Flags]
 	public enum AudioFormatFlags : uint // UInt32 in AudioStreamBasicDescription
 	{
@@ -173,33 +165,31 @@ namespace AudioToolbox {
 		IsPacked = (1 << 3),     // 0x8
 		/// <summary>If set, sample bits are on the high bits.</summary>
 		IsAlignedHigh = (1 << 4),     // 0x10
-		/// <summary>If set, the data is non-interleaved (monophonic).</summary>
+		/// <summary>Each channel is stored separately rather than interleaved with the other channels.</summary>
 		IsNonInterleaved = (1 << 5),     // 0x20
 		/// <summary>If set, the audio data is non-mixable.</summary>
 		IsNonMixable = (1 << 6),     // 0x40
 		/// <summary>Use this value to indicate that no flags are set.   Use instead of the value zero, as that represents that no flag state is set.</summary>
 		FlagsAreAllClear = unchecked((uint) (1 << 31)),
 
-		/// <summary>To be added.</summary>
+		/// <summary>Linear PCM samples are floating-point values.</summary>
 		LinearPCMIsFloat = (1 << 0),     // 0x1
-		/// <summary>To be added.</summary>
+		/// <summary>Linear PCM samples are stored in big-endian byte order.</summary>
 		LinearPCMIsBigEndian = (1 << 1),     // 0x2
-		/// <summary>To be added.</summary>
+		/// <summary>Linear PCM integer samples are signed. This flag does not apply to floating-point samples.</summary>
 		LinearPCMIsSignedInteger = (1 << 2),     // 0x4
-		/// <summary>To be added.</summary>
+		/// <summary>Linear PCM sample bits fill their storage without padding.</summary>
 		LinearPCMIsPacked = (1 << 3),     // 0x8
 		/// <summary>Linear PCM audio format: if set, sample bits are on the high bits.</summary>
 		LinearPCMIsAlignedHigh = (1 << 4),     // 0x10
-		/// <summary>If this flag is set then there are separate <see cref="AudioToolbox.AudioBuffer" />s for each
-		///         channel, otherwise the data for the left and right channels is
-		///         interleaved in the same buffer.</summary>
+		/// <summary>Each linear PCM channel is stored in a separate <see cref="AudioBuffer" />.</summary>
 		LinearPCMIsNonInterleaved = (1 << 5),     // 0x20
-		/// <summary>To be added.</summary>
+		/// <summary>The linear PCM stream is nonmixable.</summary>
 		LinearPCMIsNonMixable = (1 << 6),     // 0x40
 
-		/// <summary>To be added.</summary>
+		/// <summary>The bit shift for the fractional-bit count in fixed-point linear PCM samples.</summary>
 		LinearPCMSampleFractionShift = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The mask for the fractional-bit count in fixed-point linear PCM samples. Shift the masked value right by <see cref="LinearPCMSampleFractionShift" /> to read the count.</summary>
 		LinearPCMSampleFractionMask = 0x3F << (int) LinearPCMSampleFractionShift,
 		/// <summary>Linear PCM audio format: all flags are set to zero.   Use this instead of zero, which means that no flags are configured.</summary>
 		LinearPCMFlagsAreAllClear = FlagsAreAllClear,
@@ -213,9 +203,9 @@ namespace AudioToolbox {
 		/// <summary>Apple Lossless data, native endian, signed integers, 32 bits.</summary>
 		AppleLossless32BitSourceData = 4,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Linear PCM samples in a Core Audio Format (CAF) file are floating-point values.</summary>
 		CafIsFloat = (1 << 0),
-		/// <summary>To be added.</summary>
+		/// <summary>Linear PCM samples in a Core Audio Format (CAF) file are stored in little-endian byte order.</summary>
 		CafIsLittleEndian = (1 << 1),
 	}
 

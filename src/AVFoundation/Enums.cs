@@ -755,19 +755,18 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates formats for audio data (see <see cref="AVFoundation.AVAudioFormat.CommonFormat" />).</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudioCommonFormat : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>An audio format outside the listed PCM formats.</summary>
 		Other = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Linear PCM with 32-bit floating-point samples.</summary>
 		PCMFloat32 = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Linear PCM with 64-bit floating-point samples.</summary>
 		PCMFloat64 = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Linear PCM with signed 16-bit integer samples.</summary>
 		PCMInt16 = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Linear PCM with signed 32-bit integer samples.</summary>
 		PCMInt32 = 4,
 	}
 

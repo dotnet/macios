@@ -1028,14 +1028,14 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates the quality of speech synthesis.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVSpeechSynthesisVoiceQuality : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the default-quality version of the voice.</summary>
 		Default = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the enhanced-quality version of the voice.</summary>
 		Enhanced = 2,
+		/// <summary>Uses the premium-quality version of the voice.</summary>
 		[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
 		Premium = 3,
 	}

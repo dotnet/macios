@@ -613,7 +613,7 @@ namespace AudioToolbox {
 		RectangularCoordinates = 1 << 0,
 		/// <summary>The coordinates specify azimuth, elevation, and distance.</summary>
 		SphericalCoordinates = 1 << 1,
-		/// <summary>Distances are measured in meters rather than relative to the unit cube or unit sphere.</summary>
+		/// <summary>The coordinates use meters rather than units relative to the unit cube or unit sphere.</summary>
 		Meters = 1 << 2,
 	}
 

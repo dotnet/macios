@@ -1590,7 +1590,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates states for physical image stabilization hardware.</summary>
-	/// <remarks>To be added.</remarks>
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]

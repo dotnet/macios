@@ -1863,8 +1863,7 @@ namespace AudioToolbox {
 #endif // !COREBUILD
 	}
 
-	/// <summary>Enumerates SMTPE time states.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Flags that describe the state of a <see cref="SmpteTime" /> value.</summary>
 	[Flags]
 	public enum SmpteTimeFlags : uint { // UInt32
 		/// <summary>The time state is unknown.</summary>

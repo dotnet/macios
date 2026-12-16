@@ -534,7 +534,7 @@ namespace Xamarin.Tests {
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
 
-			var project_path = GetProjectPath (project, runtimeIdentifiers, platform: platform, out var appPath);
+			var project_path = GetProjectPath (project, runtimeIdentifiers, platform: platform, out var appPath, configuration: "Release");
 			Clean (project_path);
 
 			string packageExtension;
@@ -562,6 +562,7 @@ namespace Xamarin.Tests {
 
 			var result = DotNet.AssertPublish (project_path, properties);
 
+			Assert.That (appPath, Does.Exist, "App existence");
 			Assert.That (pkgPath, Does.Exist, "ipa/pkg creation");
 			AssertApplicationArtifact (result.BinLogPath, pkgPath, platform, packageExtension, isDirectory: false);
 		}
@@ -658,6 +659,44 @@ namespace Xamarin.Tests {
 
 			var properties = GetDefaultProperties ();
 			var rv = DotNet.AssertPublish (project_path, properties);
+			Assert.That (appPath, Does.Exist, "App existence");
+		}
+
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-x64;maccatalyst-arm64")]
+		public void DefaultPublishUniversalApp (ApplePlatform platform, string expectedRuntimeIdentifiers)
+		{
+			var project = "MySimpleApp";
+			var configuration = "Release";
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, expectedRuntimeIdentifiers);
+
+			var project_path = GetProjectPath (project, expectedRuntimeIdentifiers, platform: platform, out var appPath, configuration: configuration);
+			Clean (project_path);
+
+			var properties = GetDefaultProperties ();
+			// Release builds are universal by default when the minimum OS version is lower than 27.0
+			properties ["SupportedOSPlatformVersion"] = SdkVersions.DotNetMinMacCatalyst;
+			DotNet.AssertPublish (project_path, properties);
+			Assert.That (appPath, Does.Exist, "App existence");
+		}
+
+		[TestCase (ApplePlatform.MacOSX)]
+		public void PublishWithManualSelfContained (ApplePlatform platform)
+		{
+			// Publish a universal app with SelfContained=true. The .NET SDK used to put the host's RID
+			// in the output path of the outer build, so the universal app ended up in the wrong place.
+			var project = "MySimpleApp";
+			var configuration = "Release";
+			var runtimeIdentifiers = GetDefaultRuntimeIdentifier (platform, configuration);
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var project_path = GetProjectPath (project, runtimeIdentifiers, platform: platform, out var appPath, configuration: configuration);
+			Clean (project_path);
+
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["SelfContained"] = "true";
+			DotNet.AssertPublish (project_path, properties);
 			Assert.That (appPath, Does.Exist, "App existence");
 		}
 

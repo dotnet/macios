@@ -124,9 +124,6 @@ F:AVFoundation.AVCaptionPoint.X
 F:AVFoundation.AVCaptionPoint.Y
 F:AVFoundation.AVCaptionSize.Height
 F:AVFoundation.AVCaptionSize.Width
-F:AVFoundation.AVCaptureColorSpace.AppleLog
-F:AVFoundation.AVCaptureColorSpace.AppleLog2
-F:AVFoundation.AVCaptureColorSpace.HlgBT2020
 F:AVFoundation.AVCaptureDeviceType.BuiltInDualWideCamera
 F:AVFoundation.AVCaptureDeviceType.BuiltInLiDarDepthCamera
 F:AVFoundation.AVCaptureDeviceType.BuiltInTripleCamera

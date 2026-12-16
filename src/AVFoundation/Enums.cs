@@ -1153,7 +1153,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates video capture color spaces.</summary>
-	/// <remarks>To be added.</remarks>
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]
@@ -1162,12 +1161,15 @@ namespace AVFoundation {
 		Srgb = 0,
 		/// <summary>Indicates the DCI-P3 color space with a CIE D65 white point.</summary>
 		P3D65 = 1,
+		/// <summary>Uses the BT.2020 wide color gamut, a D65 white point, and the Hybrid Log-Gamma transfer function.</summary>
 		[Introduced (PlatformName.MacCatalyst, 14, 1)]
 		[iOS (14, 1)]
 		[NoMac]
 		HlgBT2020 = 2,
+		/// <summary>Uses BT.2020 primaries and the Apple Log transfer function.</summary>
 		[NoMac, NoiOS, NoMacCatalyst]
 		AppleLog = 3,
+		/// <summary>Uses Apple Gamut primaries and the Apple Log 2 transfer function.</summary>
 		[NoMac, iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		AppleLog2 = 4,
 	}

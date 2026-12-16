@@ -1744,14 +1744,15 @@ namespace Metal {
 		Half = 0,
 	}
 
+	/// <summary>Specifies how the tessellator indexes control points.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLTessellationControlPointIndexType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses control points in order without an index buffer.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses unsigned 16-bit control point indices.</summary>
 		UInt16 = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses unsigned 32-bit control point indices.</summary>
 		UInt32 = 2,
 	}
 

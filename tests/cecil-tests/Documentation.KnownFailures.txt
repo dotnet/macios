@@ -49481,7 +49481,6 @@ T:Metal.MTLArchitecture
 T:Metal.MTLAttribute
 T:Metal.MTLAttributeDescriptor
 T:Metal.MTLAttributeDescriptorArray
-T:Metal.MTLBarrierScope
 T:Metal.MTLBinaryArchiveDescriptor
 T:Metal.MTLBlitPassDescriptor
 T:Metal.MTLBlitPassSampleBufferAttachmentDescriptor

@@ -2018,15 +2018,16 @@ namespace Metal {
 		Concurrent,
 	}
 
+	/// <summary>Specifies which resource accesses a memory barrier orders.</summary>
 	[Flags]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLBarrierScope : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Includes accesses to buffers.</summary>
 		Buffers = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Includes accesses to textures.</summary>
 		Textures = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Includes accesses to render targets.</summary>
 		[NoiOS, NoTV]
 		[NoMacCatalyst]
 		RenderTargets = 1 << 2,

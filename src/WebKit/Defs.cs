@@ -34,6 +34,7 @@ namespace WebKit {
 		Cancel,
 		/// <summary>Allow navigation.</summary>
 		Allow,
+		/// <summary>Turn the navigation into a download. WebKit then calls <see cref="WKNavigationDelegate.NavigationActionDidBecomeDownload" /> with the new download.</summary>
 		[iOS (14, 5)]
 		Download,
 	}
@@ -45,6 +46,7 @@ namespace WebKit {
 		Cancel,
 		/// <summary>Allow navigation.</summary>
 		Allow,
+		/// <summary>Turn the navigation into a download. WebKit then calls <see cref="WKNavigationDelegate.NavigationResponseDidBecomeDownload" /> with the new download.</summary>
 		[iOS (14, 5)]
 		Download,
 	}
@@ -66,7 +68,7 @@ namespace WebKit {
 		None,
 		/// <summary>An unknown error occurred.</summary>
 		Unknown,
-		/// <summary>A WebContent process terminated unexpectetly.</summary>
+		/// <summary>A WebContent process terminated unexpectedly.</summary>
 		WebContentProcessTerminated,
 		/// <summary>A WebView was invalidated.</summary>
 		WebViewInvalidated,
@@ -84,15 +86,23 @@ namespace WebKit {
 		/// <summary>Indicates that there was a mismatch between rule list store versions.</summary>
 		ContentRuleListStoreVersionMismatch,
 		// Xcode 11
+		/// <summary>Indicates that the attributed string content failed to load.</summary>
 		AttributedStringContentFailedToLoad,
+		/// <summary>Indicates that loading the attributed string content timed out.</summary>
 		AttributedStringContentLoadTimedOut,
 		// Xcode 12
+		/// <summary>Indicates that the frame in which to run JavaScript doesn't exist or isn't valid.</summary>
 		JavaScriptInvalidFrameTarget,
+		/// <summary>Indicates that a navigation failed because of an app-bound domain restriction.</summary>
 		NavigationAppBoundDomain,
+		/// <summary>Indicates that running JavaScript failed because of an app-bound domain restriction.</summary>
 		JavaScriptAppBoundDomain,
 		// Xcode 14
+		/// <summary>Indicates that a web authentication credential already exists.</summary>
 		DuplicateCredential,
+		/// <summary>Indicates that a web authentication credential is malformed.</summary>
 		MalformedCredential,
+		/// <summary>Indicates that a web authentication credential could not be found.</summary>
 		CredentialNotFound,
 	}
 

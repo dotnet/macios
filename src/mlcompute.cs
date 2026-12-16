@@ -2780,7 +2780,11 @@ namespace MLCompute {
 		[Export ("setRNGSeedTo:")]
 		void SetRngSeed ([BindAs (typeof (nuint))] NSNumber seed);
 
+#if XAMCORE_5_0
+		[return: BindAs (typeof (nuint?)), NullAllowed]
+#else
 		[return: BindAs (typeof (nuint)), NullAllowed]
+#endif
 		[Static]
 		[Export ("getRNGseed")]
 		NSNumber GetRngSeed ();

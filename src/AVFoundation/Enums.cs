@@ -1579,14 +1579,13 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Error codes for manual rendering errors.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	public enum AVAudioEngineManualRenderingError {
-		/// <summary>To be added.</summary>
+		/// <summary>The engine isn't in the manual rendering mode required by the operation.</summary>
 		InvalidMode = -80800,
-		/// <summary>To be added.</summary>
+		/// <summary>The engine is already initialized, so its manual rendering mode can't be changed.</summary>
 		Initialized = -80801,
-		/// <summary>To be added.</summary>
+		/// <summary>The engine must be running before it can render.</summary>
 		NotRunning = -80802,
 	}
 

@@ -413,52 +413,52 @@ namespace AudioToolbox {
 	/// <summary>An enumeration whose values specify the <see cref="AudioFileMarker.Type" /> property.</summary>
 	public enum AudioFileMarkerType : uint // UInt32 in AudioFileMarkerType - AudioFile.h
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>A marker with no predefined purpose.</summary>
 		Generic = 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The start of a program.</summary>
 		CAFProgramStart = 0x70626567,   // 'pbeg'
-		/// <summary>To be added.</summary>
+		/// <summary>The end of a program.</summary>
 		CAFProgramEnd = 0x70656e64, // 'pend'
-		/// <summary>To be added.</summary>
+		/// <summary>The start of a track.</summary>
 		CAFTrackStart = 0x74626567, // 'tbeg'
-		/// <summary>To be added.</summary>
+		/// <summary>The end of a track.</summary>
 		CAFTrackEnd = 0x74656e54,   // 'tend'
-		/// <summary>To be added.</summary>
+		/// <summary>An index point within a track.</summary>
 		CAFIndex = 0x696e6478,  // 'indx'
-		/// <summary>To be added.</summary>
+		/// <summary>The start of an audio region.</summary>
 		CAFRegionStart = 0x72626567,    // 'rbeg'
-		/// <summary>To be added.</summary>
+		/// <summary>The end of an audio region.</summary>
 		CAFRegionEnd = 0x72626567,  // 'rend'
-		/// <summary>To be added.</summary>
+		/// <summary>A point within a region used to align it with other audio.</summary>
 		CAFRegionSyncPoint = 0x72737963,    // 'rsyc'
-		/// <summary>To be added.</summary>
+		/// <summary>The start of an audio selection.</summary>
 		CAFSelectionStart = 0x73626567, // 'sbeg'
-		/// <summary>To be added.</summary>
+		/// <summary>The end of an audio selection.</summary>
 		CAFSelectionEnd = 0x73626567,   // 'send'
-		/// <summary>To be added.</summary>
+		/// <summary>The start of the source range for an edit.</summary>
 		CAFEditSourceBegin = 0x63626567,    // 'cbeg'
-		/// <summary>To be added.</summary>
+		/// <summary>The end of the source range for an edit.</summary>
 		CAFEditSourceEnd = 0x63626567,  // 'cend'
-		/// <summary>To be added.</summary>
+		/// <summary>The start of the destination range for an edit.</summary>
 		CAFEditDestinationBegin = 0x64626567,   // 'dbeg'
-		/// <summary>To be added.</summary>
+		/// <summary>The end of the destination range for an edit.</summary>
 		CAFEditDestinationEnd = 0x64626567, // 'dend'
-		/// <summary>To be added.</summary>
+		/// <summary>The start of the loop used while an instrument note is held.</summary>
 		CAFSustainLoopStart = 0x736c6267,   // 'slbg'
-		/// <summary>To be added.</summary>
+		/// <summary>The end of the loop used while an instrument note is held.</summary>
 		CAFSustainLoopEnd = 0x736c6265, // 'slen'
-		/// <summary>To be added.</summary>
+		/// <summary>The start of the loop used after an instrument note is released.</summary>
 		CAFReleaseLoopStart = 0x726c6267,   // 'rlbg'
-		/// <summary>To be added.</summary>
+		/// <summary>The end of the loop used after an instrument note is released.</summary>
 		CAFReleaseLoopEnd = 0x726c6265, // 'rlen'
-		/// <summary>To be added.</summary>
+		/// <summary>A saved playback position.</summary>
 		CAFSavedPlayPosition = 0x73706c79,  // 'sply'
-		/// <summary>To be added.</summary>
+		/// <summary>A position where a musical tempo is set.</summary>
 		CAFTempo = 0x746d706f,  // 'tmpo'
-		/// <summary>To be added.</summary>
+		/// <summary>A position where a musical time signature is set.</summary>
 		CAFTimeSignature = 0x74736967,  // 'tsig'
-		/// <summary>To be added.</summary>
+		/// <summary>A position where a musical key signature is set.</summary>
 		CAFKeySignature = 0x6b736967,   // 'ksig'
 	}
 

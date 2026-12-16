@@ -2999,7 +2999,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Describes a view's contents so that the app dev can control if it should be flipped between left-to-right and right-to-left layouts.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UISemanticContentAttribute : long {

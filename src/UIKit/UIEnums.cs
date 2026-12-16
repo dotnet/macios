@@ -1571,7 +1571,6 @@ namespace UIKit {
 
 	// NSUInteger -> UIPopoverController.h
 	/// <summary>An enumeration indicating the direction of the arrow attached to a <see cref="UIKit.UIPopoverController" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	[MacCatalyst (13, 1)]

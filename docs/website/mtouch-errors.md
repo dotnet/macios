@@ -1193,13 +1193,13 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a name="MT2020"></a>
 
-- [MT2020](https://learn.microsoft.com/dotnet/ios/messages/mt2020): Binding Optimizer failed processing `...`.
+- [MT2020](https://learn.microsoft.com/dotnet/ios/messages/mt2020): The linker step '{0}' failed during processing: {1}
 <a name="MT2021"></a>
 
-- [MT2021](https://learn.microsoft.com/dotnet/ios/messages/mt2021): Binding Optimizer failed processing `...`.
+- [MT2021](https://learn.microsoft.com/dotnet/ios/messages/mt2021): The linker step '{0}' failed during processing: {1}
 <a name="MT2022"></a>
 
-- [MT2022](https://learn.microsoft.com/dotnet/ios/messages/mt2022): Binding Optimizer failed processing `...`.
+- [MT2022](https://learn.microsoft.com/dotnet/ios/messages/mt2022): The linker step '{0}' failed during processing: {1}
 <a name="MT2023"></a>
 
 - [MT2023](https://learn.microsoft.com/dotnet/ios/messages/mt2023): Binding Optimizer failed processing `...`.
@@ -1391,13 +1391,13 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a name="MT2080"></a>
 
-- [MT2080](https://learn.microsoft.com/dotnet/ios/messages/mt2080): MarkNSObjects failed processing `...`.
+- [MT2080](https://learn.microsoft.com/dotnet/ios/messages/mt2080): The linker step '{0}' failed during processing: {1}
 <a name="MT2081"></a>
 
-- [MT2081](https://learn.microsoft.com/dotnet/ios/messages/mt2081): MarkNSObjects failed processing `...`.
+- [MT2081](https://learn.microsoft.com/dotnet/ios/messages/mt2081): The linker step '{0}' failed during processing: {1}
 <a name="MT2082"></a>
 
-- [MT2082](https://learn.microsoft.com/dotnet/ios/messages/mt2082): MarkNSObjects failed processing `...`.
+- [MT2082](https://learn.microsoft.com/dotnet/ios/messages/mt2082): The linker step '{0}' failed during processing: {1}
 <a name="MT2083"></a>
 
 - [MT2083](https://learn.microsoft.com/dotnet/ios/messages/mt2083): MarkNSObjects failed processing `...`.
@@ -1477,13 +1477,13 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a name="MT2200"></a>
 
-- [MT2200](https://learn.microsoft.com/dotnet/ios/messages/mt2200): Smart Enum Conversion Preserver failed processing `...`.
+- [MT2200](https://learn.microsoft.com/dotnet/ios/messages/mt2200): The linker step '{0}' failed during processing: {1}
 <a name="MT2201"></a>
 
-- [MT2201](https://learn.microsoft.com/dotnet/ios/messages/mt2201): Smart Enum Conversion Preserver failed processing `...`.
+- [MT2201](https://learn.microsoft.com/dotnet/ios/messages/mt2201): The linker step '{0}' failed during processing: {1}
 <a name="MT2202"></a>
 
-- [MT2202](https://learn.microsoft.com/dotnet/ios/messages/mt2202): Smart Enum Conversion Preserver failed processing `...`.
+- [MT2202](https://learn.microsoft.com/dotnet/ios/messages/mt2202): The linker step '{0}' failed during processing: {1}
 <a name="MT2203"></a>
 
 - [MT2203](https://learn.microsoft.com/dotnet/ios/messages/mt2203): Smart Enum Conversion Preserver failed processing `...`.
@@ -2538,13 +2538,11 @@ Errors and warnings are now documented on individual pages. See the [complete di
 <a id="mt7239-the--value--in-infoplist-refers-to-a-directory-that-does-not-exist"></a>
 
 - [MT7239](https://learn.microsoft.com/dotnet/ios/messages/mt7239): The '*' value '*' in Info.plist refers to a directory that does not exist.
-
 <a name="MT7277"></a>
 
-### MT7277: Trimming the assembly '*' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly.
+<a id="mt7277-trimming-the-assembly--isnt-supported-when-using-the-partial-static-registrar-trimming-has-been-disabled-for-this-assembly"></a>
 
-The prebuilt registrar needs the original platform assembly. Other assemblies
-can still be trimmed.
+- [MT7277](https://learn.microsoft.com/dotnet/ios/messages/mt7277): Trimming the assembly '{0}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly.
 
 ## MT8xxx: Runtime error messages
 
@@ -2717,7 +2715,7 @@ can still be trimmed.
 
 <a id="mt8036-failed-to-convert-the-value-at-index-index-from-type-to-type"></a>
 
-- [MT8036](https://learn.microsoft.com/dotnet/ios/messages/mt8036): Failed to convert the value at index {index} from {type} to {type}.
+- [MT8036](https://learn.microsoft.com/dotnet/ios/messages/mt8036): Failed to marshal the value at index {index}.
 <a name="MX8056"></a>
 
 <a id="mx8056-failed-to-marshal-the-objective-c-object-handle-type-objc_type-could-not-find-an-existing-managed-instance-for-this-object-nor-was-it-possible-to-create-a-new-managed-instance-of-generic-type-managed_type"></a>

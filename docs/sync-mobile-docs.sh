@@ -100,21 +100,23 @@ else
 fi
 
 # Copy only the owned publishing content; manifests and authoring instructions stay here.
-mkdir -p "$DESTINATION/messages" "$DESTINATION/includes/diagnostics"
-for file in "$SOURCE/messages/"*.md; do
-	if ! test -f "$file"; then
-		continue
-	fi
-	if [ "$(basename "$file")" != README.md ]; then
-		cp "$file" "$DESTINATION/messages/"
-	fi
-done
-for file in "$SOURCE/includes/diagnostics/"*.md; do
-	if ! test -f "$file"; then
-		continue
-	fi
-	cp "$file" "$DESTINATION/includes/diagnostics/"
-done
+if test -d "$SOURCE/messages"; then
+	mkdir -p "$DESTINATION/messages" "$DESTINATION/includes/diagnostics"
+	for file in "$SOURCE/messages/"*.md; do
+		if ! test -f "$file"; then
+			continue
+		fi
+		if [ "$(basename "$file")" != README.md ]; then
+			cp "$file" "$DESTINATION/messages/"
+		fi
+	done
+	for file in "$SOURCE/includes/diagnostics/"*.md; do
+		if ! test -f "$file"; then
+			continue
+		fi
+		cp "$file" "$DESTINATION/includes/diagnostics/"
+	done
+fi
 
 if test -z "$REVERSE"; then
 	echo "Copying docs/building-apps/* to $DOTNET_MOBILEDOCS_PATH/docs/ios/building-apps"

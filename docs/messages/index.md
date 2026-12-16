@@ -87,7 +87,7 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [BI1056](bi1056.md): Internal error: failed to instantiate mock attribute '\*' (could not convert type constructor argument #\*). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.
 - [BI1057](bi1057.md): Internal error: failed to instantiate mock attribute '\*' (could not convert constructor type #\* (\*)). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.
 - [BI1058](bi1058.md): Internal error: could not find a constructor for the mock attribute '\*'. Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.
-- [BI1059](bi1059.md): Found \* \* attributes on the member \*. At most one was expected. (historical)
+- [BI1059](bi1059.md): Found \* \* attributes on the member \*. At most one was expected.
 - [BI1060](bi1060.md): The \* protocol is decorated with [Model], but not [BaseType]. Please verify that [Model] is relevant for this protocol; if so, add [BaseType] as well, otherwise remove [Model].
 - [BI1061](bi1061.md): The attribute '\*' found on '\*' is not a valid binding attribute. Please remove this attribute.
 - [BI1062](bi1062.md): The member '\*' contains ref/out parameters and must not be decorated with [Async].
@@ -111,10 +111,10 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [BI1080](bi1080.md): Unsupported type 'ref/out {0}' decorated with [BindAs]
 - [BI1081](bi1081.md): Unable to find the assembly '{0}'. Add it as a reference using its full path. (historical)
 - [BI1082](bi1082.md): Selector name missing in [CoreImageFilterProperty] attribute on {0} property {1}
-- [BI1083](bi1083.md): Found {0} {1} attributes on the method {2}'s parameter #{3} ({4}). At most one was expected. (historical)
-- [BI1084](bi1084.md): Found {0} {1} attributes on the type {2}. At most one was expected. (historical)
-- [BI1085](bi1085.md): Found {0} {1} attributes on the assembly {2}. At most one was expected. (historical)
-- [BI1086](bi1086.md): Found {0} {1} attributes on the module {2}. At most one was expected. (historical)
+- [BI1083](bi1083.md): Found {0} {1} attributes on the method {2}'s parameter #{3} ({4}). At most one was expected.
+- [BI1084](bi1084.md): Found {0} {1} attributes on the type {2}. At most one was expected.
+- [BI1085](bi1085.md): Found {0} {1} attributes on the assembly {2}. At most one was expected.
+- [BI1086](bi1086.md): Found {0} {1} attributes on the module {2}. At most one was expected.
 - [BI1087](bi1087.md): Missing value for the 'LibraryName' property for the '[ErrorDomain]' attribute for {0} (e.g. '[ErrorDomain ("MyDomain", LibraryName = "__Internal")]')
 - [BI1088](bi1088.md): The backing field type '{0}' is invalid. Valid backing field types are: "NSString", "NSNumber", and blittable value types.
 - [BI1119](bi1119.md): Internal error: found the same type ({0}) in multiple assemblies ({1} and {2}). Please file a bug report (https://github.com/dotnet/macios/issues/new) with a test case.
@@ -421,9 +421,9 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 
 ## MM2xxx: linking
 
-- [MM2020](mm2020.md): Binding Optimizer failed processing `...`. (historical)
-- [MM2021](mm2021.md): Binding Optimizer failed processing `...`. (historical)
-- [MM2022](mm2022.md): Binding Optimizer failed processing `...`. (historical)
+- [MM2020](mm2020.md): The linker step '{0}' failed during processing: {1}
+- [MM2021](mm2021.md): The linker step '{0}' failed during processing: {1}
+- [MM2022](mm2022.md): The linker step '{0}' failed during processing: {1}
 - [MM2023](mm2023.md): Binding Optimizer failed processing `...`. (historical)
 - [MM2024](mm2024.md): Binding Optimizer failed processing `...`. (historical)
 - [MM2025](mm2025.md): Binding Optimizer failed processing `...`. (historical)
@@ -431,7 +431,18 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MM2027](mm2027.md): Binding Optimizer failed processing `...`. (historical)
 - [MM2028](mm2028.md): Binding Optimizer failed processing `...`. (historical)
 - [MM2029](mm2029.md): Binding Optimizer failed processing `...`. (historical)
+- [MM2080](mm2080.md): The linker step '{0}' failed during processing: {1}
+- [MM2081](mm2081.md): The linker step '{0}' failed during processing: {1}
+- [MM2082](mm2082.md): The linker step '{0}' failed during processing: {1}
 - [MM2111](mm2111.md): Can not find the corlib assembly '{0}' in the list of loaded assemblies.
+- [MM2200](mm2200.md): The linker step '{0}' failed during processing: {1}
+- [MM2201](mm2201.md): The linker step '{0}' failed during processing: {1}
+- [MM2202](mm2202.md): The linker step '{0}' failed during processing: {1}
+- [MM2240](mm2240.md): The linker step '{0}' failed during processing: {1}
+- [MM2241](mm2241.md): The linker step '{0}' failed during processing: {1}
+- [MM2242](mm2242.md): The linker step '{0}' failed during processing: {1}
+- [MM2250](mm2250.md): The linker step '{0}' failed during processing: {1}
+- [MM2251](mm2251.md): The linker step '{0}' failed during processing: {1}
 - [MM2254](mm2254.md): Unsupported primitive field type '{0}' for symbol '{1}' in method '{2}'. Sub-optimal but functional code will be generated. Please file an issue at https://github.com/dotnet/macios/issues/new
 - [MM2255](mm2255.md): Unknown or unsupported Dlfcn pattern: '{0}' in method '{1}'. The call will not be inlined. Please file an issue at https://github.com/dotnet/macios/issues/new (historical)
 - [MM2256](mm2256.md): The field type '{0}' for symbol '{1}' in method '{2}' is not an NSObject subclass. Please file an issue at https://github.com/dotnet/macios/issues/new
@@ -441,9 +452,38 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MM2260](mm2260.md): '{0}' has conflicting simulator availability attributes for the '{1}' platform (both SupportedSimulator and UnsupportedSimulator). Please file an issue at https://github.com/dotnet/macios/issues/new
 - [MM2261](mm2261.md): '{0}' has multiple SupportedSimulator attributes for the '{1}' platform. Please file an issue at https://github.com/dotnet/macios/issues/new
 - [MM2262](mm2262.md): The 'InlineClassGetHandle' option is set to 'Strict', but we're using the dynamic registrar. This is not a supported configuration, because 'Strict' mode requires exported Objective-C classes to be available at compile time, but the dynamic registrar will create them at runtime. Please either change the 'InlineClassGetHandle' option to 'Disabled' or 'Compat', or switch to using the static registrar.
+- [MM2263](mm2263.md): The linker step '{0}' failed during processing: {1}
+- [MM2310](mm2310.md): The linker step '{0}' failed during processing: {1}
+- [MM2311](mm2311.md): The linker step '{0}' failed during processing: {1}
+- [MM2320](mm2320.md): The linker step '{0}' failed during processing: {1}
 - [MM2321](mm2321.md): Unsupported value for the runtime configuration property.
 - [MM2322](mm2322.md): The runtime configuration property can't be set by the user; it is reserved for the runtime.
 - [MM2323](mm2323.md): The runtimeOptions.configProperties value must be a JSON object.
+- [MM2340](mm2340.md): The linker step '{0}' failed during processing: {1}
+- [MM2341](mm2341.md): The linker step '{0}' failed during processing: {1}
+- [MM2342](mm2342.md): The linker step '{0}' failed during processing: {1}
+- [MM2350](mm2350.md): The linker step '{0}' failed during processing: {1}
+- [MM2351](mm2351.md): The linker step '{0}' failed during processing: {1}
+- [MM2360](mm2360.md): The linker step '{0}' failed during processing: {1}
+- [MM2361](mm2361.md): The linker step '{0}' failed during processing: {1}
+- [MM2362](mm2362.md): The linker step '{0}' failed during processing: {1}
+- [MM2380](mm2380.md): The linker step '{0}' failed during processing: {1}
+- [MM2381](mm2381.md): The linker step '{0}' failed during processing: {1}
+- [MM2382](mm2382.md): The linker step '{0}' failed during processing: {1}
+- [MM2430](mm2430.md): The linker step '{0}' failed during processing: {1}
+- [MM2431](mm2431.md): The linker step '{0}' failed during processing: {1}
+- [MM2440](mm2440.md): The linker step '{0}' failed during processing: {1}
+- [MM2441](mm2441.md): The linker step '{0}' failed during processing: {1}
+- [MM2442](mm2442.md): The linker step '{0}' failed during processing: {1}
+- [MM2450](mm2450.md): The linker step '{0}' failed during processing: {1}
+- [MM2451](mm2451.md): The linker step '{0}' failed during processing: {1}
+- [MM2460](mm2460.md): The linker step '{0}' failed during processing: {1}
+- [MM2461](mm2461.md): The linker step '{0}' failed during processing: {1}
+- [MM2462](mm2462.md): The linker step '{0}' failed during processing: {1}
+- [MM2470](mm2470.md): The linker step '{0}' failed during processing: {1}
+- [MM2471](mm2471.md): The linker step '{0}' failed during processing: {1}
+- [MM2550](mm2550.md): The linker step '{0}' failed during processing: {1}
+- [MM2551](mm2551.md): The linker step '{0}' failed during processing: {1}
 
 ## MT209x: Inliner failed processing `...`.
 
@@ -473,12 +513,14 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 
 ## MM41xx: registrar
 
+- [MM4133](mm4133.md): Cannot construct an instance of the type '*' from Objective-C because the type is generic. [Runtime exception]
 - [MM4134](mm4134.md): Your application is using the '{0}' framework, which isn't included in the MacOS SDK you're using to build your app (this framework was introduced in OSX {2}, while you're building with the MacOS {1} SDK.) This configuration is not supported with the static registrar (pass --registrar:dynamic as an additional mmp argument in your project's Mac Build option to select). Alternatively select a newer SDK in your app's Mac Build options.
-- [MM4162](mm4162.md): The type '\*' (used as * {2}) is not available in * * (it was introduced in * *)\* Please build with a newer * SDK (usually done by using the most recent version of Xcode. (historical)
+- [MM4162](mm4162.md): The type '\*' (used as * {2}) is not available in * * (it was introduced in * *)\* Please build with a newer * SDK (usually done by using the most recent version of Xcode.
 - [MM4173](mm4173.md): The registrar can't compute the block signature for the delegate of type {delegate-type} in the method {method} because *. (historical)
 - [MM4175](mm4175.md): The parameter '{parameter}' in the method '{method}' has an invalid BlockProxy attribute (the type passed to the attribute does not have a 'Create' method). (historical)
 - [MM4176](mm4176.md): Unable to locate the delegate to block conversion type for the return value of the method {method}. (historical)
 - [MM4179](mm4179.md): The registrar found the abstract type '{type}' in the signature for '{member}'. Abstract types should not be used in the signature for a member exported to Objective-C. (historical)
+- [MM4180](mm4180.md): Cannot construct an instance of the type '*' from Objective-C because the type is abstract. [Runtime exception]
 
 ## MM4xxx: historical diagnostics
 
@@ -542,23 +584,23 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MM8017](mm8017.md): The Boehm garbage collector is not supported. Please use SGen instead. (historical)
 - [MM8025](mm8025.md): Failed to compute the token reference for the type '{type.AssemblyQualifiedName}' because {reasons} (historical)
 - [MM8026](mm8026.md): * is not supported when the dynamic registrar has been linked away. (historical)
-- [MM8027](mm8027.md): Failed to marshal the Objective-C object {handle} (type: {managed_type}). Could not find an existing managed instance for this object, nor was it possible to create a new managed instance. (historical)
-- [MM8028](mm8028.md): The runtime function {function} has been linked away. (historical)
-- [MM8029](mm8029.md): Unable to marshal the {byref?} parameter {index} whose managed type is {type} to managed. (historical)
-- [MM8030](mm8030.md): Unable to marshal the {byref?} parameter {index} whose managed type is {type} to Objective-C. (historical)
-- [MM8031](mm8031.md): Unable to convert from an NSArray to a managed array of {type}. (historical)
-- [MM8032](mm8032.md): Unable to convert from a managed array of {type} to an NSArray. (historical)
-- [MM8033](mm8033.md): Unable to marshal the return value of type {type} to Objective-C. (historical)
-- [MM8034](mm8034.md): Failed to lookup the required marshalling information. (historical)
 - [MM8035](mm8035.md): Failed to get the 'this' instance in a method call to {method}. (historical)
-- [MM8036](mm8036.md): Failed to marshal the value at index {index}. (historical)
 
 ## MM8xxx: runtime
 
+- [MM8027](mm8027.md): Failed to marshal the Objective-C object {handle} (type: {managed_type}). Could not find an existing managed instance for this object, nor was it possible to create a new managed instance.
+- [MM8028](mm8028.md): The runtime function {function} has been linked away.
+- [MM8029](mm8029.md): Unable to marshal the {byref?} parameter {index} whose managed type is {type} to managed.
+- [MM8030](mm8030.md): Unable to marshal the {byref?} parameter {index} whose managed type is {type} to Objective-C.
+- [MM8031](mm8031.md): Unable to convert from an NSArray to a managed array of {type}.
+- [MM8032](mm8032.md): Unable to convert from a managed array of {type} to an NSArray.
+- [MM8033](mm8033.md): Unable to marshal the return value of type {type} to Objective-C.
+- [MM8034](mm8034.md): Failed to lookup the required marshalling information.
+- [MM8036](mm8036.md): Failed to marshal the value at index {index}.
 - [MM8037](mm8037.md): Don't know how to marshal the parameter of type {0} for parameter {1} in call to {2}
 - [MM8038](mm8038.md): Don't know how to marshal back the parameter of type {0} for parameter {1} in call to {2}
-- [MM8039](mm8039.md): Unable to marshal from {0} to an Objective-C object. The managed class must either inherit from NSObject or implement INativeObject. (historical)
-- [MM8040](mm8040.md): Invalid type encoding for parameter. (historical)
+- [MM8039](mm8039.md): Unable to marshal from {0} to an Objective-C object. The managed class must either inherit from NSObject or implement INativeObject.
+- [MM8040](mm8040.md): Invalid type encoding for parameter.
 - [MM8041](mm8041.md): Unable to create an instance of the type {0}.
 - [MM8042](mm8042.md): An exception occurred while trying to invoke the function {0}: {1}
 - [MM8043](mm8043.md): An exception occurred while validating the static registrar code for {0}: {1}
@@ -575,7 +617,7 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MM8055](mm8055.md): Could not find the type 'ObjCRuntime.__Registrar__' in the assembly '{0}'.
 - [MM8056](mm8056.md): Failed to marshal the Objective-C object 0x{0} (type: {1}). Could not find an existing managed instance for this object, nor was it possible to create a new managed instance of generic type {2}.
 - [MM8057](mm8057.md): .NET for {0} does not support server garbage collection. (historical)
-- [MM8058](mm8058.md): The dynamic registrar does not support calling base Objective-C constructors with arguments (type: %s, selector: %s). Please use any of the static registrars. (historical)
+- [MM8058](mm8058.md): The dynamic registrar does not support calling base Objective-C constructors with arguments (type: %s, selector: %s). Please use any of the static registrars.
 - [MM8059](mm8059.md): Unable to find a delegate to invoke for the block {0} (delegate type: {1}). (historical)
 - [MM8060](mm8060.md): Invalid DelegateProxyAttribute for the return value for the method {0}.{1}: No 'Invoke' method found. Please file a bug report with a test case (https://github.com/dotnet/macios/issues/new).
 - [MM8061](mm8061.md): Unable to find the managed function with id {0} ({1}, {2}). Please file a bug report with a test case (https://github.com/dotnet/macios/issues/new).
@@ -743,9 +785,9 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 
 - [MT2007](mt2007.md): Failed to resolve "{0}" reference from "{1}" (historical)
 - [MT2014](mt2014.md): Unable to link assembly '{0}' as it is mixed-mode. (historical)
-- [MT2020](mt2020.md): Binding Optimizer failed processing `...`. (historical)
-- [MT2021](mt2021.md): Binding Optimizer failed processing `...`. (historical)
-- [MT2022](mt2022.md): Binding Optimizer failed processing `...`. (historical)
+- [MT2020](mt2020.md): The linker step '{0}' failed during processing: {1}
+- [MT2021](mt2021.md): The linker step '{0}' failed during processing: {1}
+- [MT2022](mt2022.md): The linker step '{0}' failed during processing: {1}
 - [MT2023](mt2023.md): Binding Optimizer failed processing `...`. (historical)
 - [MT2024](mt2024.md): Binding Optimizer failed processing `...`. (historical)
 - [MT2025](mt2025.md): Binding Optimizer failed processing `...`. (historical)
@@ -803,9 +845,9 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT2077](mt2077.md): Metadata Reducer failed processing `...`. (historical)
 - [MT2078](mt2078.md): Metadata Reducer failed processing `...`. (historical)
 - [MT2079](mt2079.md): Metadata Reducer failed processing `...`. (historical)
-- [MT2080](mt2080.md): MarkNSObjects failed processing `...`. (historical)
-- [MT2081](mt2081.md): MarkNSObjects failed processing `...`. (historical)
-- [MT2082](mt2082.md): MarkNSObjects failed processing `...`. (historical)
+- [MT2080](mt2080.md): The linker step '{0}' failed during processing: {1}
+- [MT2081](mt2081.md): The linker step '{0}' failed during processing: {1}
+- [MT2082](mt2082.md): The linker step '{0}' failed during processing: {1}
 - [MT2083](mt2083.md): MarkNSObjects failed processing `...`. (historical)
 - [MT2084](mt2084.md): MarkNSObjects failed processing `...`. (historical)
 - [MT2085](mt2085.md): MarkNSObjects failed processing `...`. (historical)
@@ -824,9 +866,9 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT2098](mt2098.md): Inliner failed processing `...`. (historical)
 - [MT2099](mt2099.md): Inliner failed processing `...`. (historical)
 - [MT2111](mt2111.md): Can not find the corlib assembly '{0}' in the list of loaded assemblies.
-- [MT2200](mt2200.md): Smart Enum Conversion Preserver failed processing `...`. (historical)
-- [MT2201](mt2201.md): Smart Enum Conversion Preserver failed processing `...`. (historical)
-- [MT2202](mt2202.md): Smart Enum Conversion Preserver failed processing `...`. (historical)
+- [MT2200](mt2200.md): The linker step '{0}' failed during processing: {1}
+- [MT2201](mt2201.md): The linker step '{0}' failed during processing: {1}
+- [MT2202](mt2202.md): The linker step '{0}' failed during processing: {1}
 - [MT2203](mt2203.md): Smart Enum Conversion Preserver failed processing `...`. (historical)
 - [MT2204](mt2204.md): Smart Enum Conversion Preserver failed processing `...`. (historical)
 - [MT2205](mt2205.md): Smart Enum Conversion Preserver failed processing `...`. (historical)
@@ -844,6 +886,11 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT2217](mt2217.md): Incompatible Code For Bitcode Remover failed processing `...`. (historical)
 - [MT2218](mt2218.md): Incompatible Code For Bitcode Remover failed processing `...`. (historical)
 - [MT2219](mt2219.md): Incompatible Code For Bitcode Remover failed processing `...`. (historical)
+- [MT2240](mt2240.md): The linker step '{0}' failed during processing: {1}
+- [MT2241](mt2241.md): The linker step '{0}' failed during processing: {1}
+- [MT2242](mt2242.md): The linker step '{0}' failed during processing: {1}
+- [MT2250](mt2250.md): The linker step '{0}' failed during processing: {1}
+- [MT2251](mt2251.md): The linker step '{0}' failed during processing: {1}
 - [MT2254](mt2254.md): Unsupported primitive field type '{0}' for symbol '{1}' in method '{2}'. Sub-optimal but functional code will be generated. Please file an issue at https://github.com/dotnet/macios/issues/new
 - [MT2255](mt2255.md): Unknown or unsupported Dlfcn pattern: '{0}' in method '{1}'. The call will not be inlined. Please file an issue at https://github.com/dotnet/macios/issues/new (historical)
 - [MT2256](mt2256.md): The field type '{0}' for symbol '{1}' in method '{2}' is not an NSObject subclass. Please file an issue at https://github.com/dotnet/macios/issues/new
@@ -853,13 +900,42 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT2260](mt2260.md): '{0}' has conflicting simulator availability attributes for the '{1}' platform (both SupportedSimulator and UnsupportedSimulator). Please file an issue at https://github.com/dotnet/macios/issues/new
 - [MT2261](mt2261.md): '{0}' has multiple SupportedSimulator attributes for the '{1}' platform. Please file an issue at https://github.com/dotnet/macios/issues/new
 - [MT2262](mt2262.md): The 'InlineClassGetHandle' option is set to 'Strict', but we're using the dynamic registrar. This is not a supported configuration, because 'Strict' mode requires exported Objective-C classes to be available at compile time, but the dynamic registrar will create them at runtime. Please either change the 'InlineClassGetHandle' option to 'Disabled' or 'Compat', or switch to using the static registrar.
+- [MT2263](mt2263.md): The linker step '{0}' failed during processing: {1}
+- [MT2310](mt2310.md): The linker step '{0}' failed during processing: {1}
+- [MT2311](mt2311.md): The linker step '{0}' failed during processing: {1}
+- [MT2320](mt2320.md): The linker step '{0}' failed during processing: {1}
 - [MT2321](mt2321.md): Unsupported value for the runtime configuration property.
 - [MT2322](mt2322.md): The runtime configuration property can't be set by the user; it is reserved for the runtime.
 - [MT2323](mt2323.md): The runtimeOptions.configProperties value must be a JSON object.
+- [MT2340](mt2340.md): The linker step '{0}' failed during processing: {1}
+- [MT2341](mt2341.md): The linker step '{0}' failed during processing: {1}
+- [MT2342](mt2342.md): The linker step '{0}' failed during processing: {1}
+- [MT2350](mt2350.md): The linker step '{0}' failed during processing: {1}
+- [MT2351](mt2351.md): The linker step '{0}' failed during processing: {1}
+- [MT2360](mt2360.md): The linker step '{0}' failed during processing: {1}
+- [MT2361](mt2361.md): The linker step '{0}' failed during processing: {1}
+- [MT2362](mt2362.md): The linker step '{0}' failed during processing: {1}
+- [MT2380](mt2380.md): The linker step '{0}' failed during processing: {1}
+- [MT2381](mt2381.md): The linker step '{0}' failed during processing: {1}
+- [MT2382](mt2382.md): The linker step '{0}' failed during processing: {1}
+- [MT2430](mt2430.md): The linker step '{0}' failed during processing: {1}
+- [MT2431](mt2431.md): The linker step '{0}' failed during processing: {1}
+- [MT2440](mt2440.md): The linker step '{0}' failed during processing: {1}
+- [MT2441](mt2441.md): The linker step '{0}' failed during processing: {1}
+- [MT2442](mt2442.md): The linker step '{0}' failed during processing: {1}
+- [MT2450](mt2450.md): The linker step '{0}' failed during processing: {1}
+- [MT2451](mt2451.md): The linker step '{0}' failed during processing: {1}
+- [MT2460](mt2460.md): The linker step '{0}' failed during processing: {1}
+- [MT2461](mt2461.md): The linker step '{0}' failed during processing: {1}
+- [MT2462](mt2462.md): The linker step '{0}' failed during processing: {1}
+- [MT2470](mt2470.md): The linker step '{0}' failed during processing: {1}
+- [MT2471](mt2471.md): The linker step '{0}' failed during processing: {1}
+- [MT2550](mt2550.md): The linker step '{0}' failed during processing: {1}
+- [MT2551](mt2551.md): The linker step '{0}' failed during processing: {1}
 
 ## MT2xxx: historical diagnostics
 
-- [MT2104](mt2104.md): Reserved historical diagnostic. (historical)
+- [MT2104](mt2104.md): Unable to link assembly '{0}' as it is mixed-mode. (historical)
 
 ## MT2xxx: linker
 
@@ -944,11 +1020,10 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT4159](mt4159.md): Cannot register the method '*' as a category method because category methods must be static.
 - [MT4160](mt4160.md): Invalid character '\*' (\*) found in selector '\*' for '\*'.
 - [MT4161](mt4161.md): The registrar found an unsupported structure '\*': All fields in a structure must also be structures (field '\*' with type '{2}' is not a structure).
-- [MT4162](mt4162.md): The type '\*' (used as * {2}) is not available in * * (it was introduced in * *)\* Please build with a newer * SDK (usually done by using the most recent version of Xcode. (historical)
 - [MT4163](mt4163.md): Internal error in the registrar (*).
 - [MT4164](mt4164.md): Cannot export the property '\*' because its selector '\*' is an Objective-C keyword. Please use a different name.
 - [MT4165](mt4165.md): The registrar couldn't find the type 'System.Void' in any of the referenced assemblies.
-- [MT4166](mt4166.md): Cannot register the method '\*' because the signature contains a type (\*) that isn't a reference type. (historical)
+- [MT4166](mt4166.md): Cannot register the method '\*' because the signature contains a type (\*) that isn't a reference type.
 - [MT4167](mt4167.md): Cannot register the method '\*' because the signature contains a generic type (\*) with a generic argument type that doesn't implement INativeObject (*).
 - [MT4168](mt4168.md): Cannot register the type '{managed\_name}' because its Objective-C name '{exported\_name}' is an Objective-C keyword. Please use a different name.
 - [MT4169](mt4169.md): Failed to generate a P/Invoke wrapper for {method}: {message}
@@ -962,7 +1037,6 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT4177](mt4177.md): The 'ProtocolType' parameter of the 'Adopts' attribute used in class '*' contains an invalid character. Value used: '*' Invalid Char: '*'.
 - [MT4178](mt4178.md): The class '{class}' will not be registered because the WatchKit framework has been removed from the iOS SDK.
 - [MT4179](mt4179.md): The registrar found the abstract type '{type}' in the signature for '{member}'. Abstract types should not be used in the signature for a member exported to Objective-C.
-- [MT4180](mt4180.md): Cannot construct an instance of the type '*' from Objective-C because the type is abstract. [Runtime exception] (historical)
 - [MT4199](mt4199.md): Cannot export the instance selector 'retainCount' on the member '{0}.{1}' because the garbage collector must be able to call it without running managed code.
 
 ## MT4xxx: code generation
@@ -983,6 +1057,11 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT4196](mt4196.md): Export attributes cannot be removed because the managed registrar must use Runtime.GetBlockWrapperCreator.
 - [MT4197](mt4197.md): Export attributes cannot be removed because the managed registrar must use RegistrarHelper.GetBlockForDelegate.
 - [MT4198](mt4198.md): Export attributes cannot be removed because the application uses an NSXpcInterface overload that obtains a selector from MethodInfo.
+
+## MT41xx: registrar
+
+- [MT4162](mt4162.md): The type '\*' (used as * {2}) is not available in * * (it was introduced in * *)\* Please build with a newer * SDK (usually done by using the most recent version of Xcode.
+- [MT4180](mt4180.md): Cannot construct an instance of the type '*' from Objective-C because the type is abstract. [Runtime exception]
 
 ## MT51xx: Compilation
 
@@ -1130,6 +1209,10 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT7204](mt7204.md): The native framework reference '{0}' must be a path to a .framework directory or its library. To link a system framework, use LinkerArgument items instead: '-framework' followed by the framework name.
 - [MT7239](mt7239.md): The '*' value '*' in Info.plist refers to a directory that does not exist.
 
+## MT7xxx: build
+
+- [MT7277](mt7277.md): Trimming the assembly '{0}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly.
+
 ## MT8xxx: Runtime error messages
 
 - [MT8001](mt8001.md): Version mismatch between the native Xamarin.iOS runtime and monotouch.dll. Please reinstall Xamarin.iOS.
@@ -1140,7 +1223,7 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT8006](mt8006.md): Failed to find the selector '\*' on the type '\*'
 - [MT8007](mt8007.md): Cannot get the method descriptor for the selector '\*' on the type '\*', because the selector does not correspond to a method
 - [MT8008](mt8008.md): The loaded version of Xamarin.iOS.dll was compiled for \* bits, while the process is \* bits. (historical)
-- [MT8009](mt8009.md): Unable to locate the block to delegate conversion method for the method *.*'s parameter #*. (historical)
+- [MT8009](mt8009.md): Unable to locate the block to delegate conversion method for the method *.*'s parameter #*.
 - [MT8011](mt8011.md): Unable to locate the delegate to block conversion attribute ([DelegateProxy]) for the return value for the method *.*.
 - [MT8012](mt8012.md): Invalid DelegateProxyAttribute for the return value for the method *.*: DelegateType is null.
 - [MT8013](mt8013.md): Invalid DelegateProxyAttribute for the return value for the method *.*: DelegateType ({2}) specifies a type without a 'Handler' field.
@@ -1157,23 +1240,23 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT8025](mt8025.md): Failed to compute the token reference for the type '{type.AssemblyQualifiedName}' because {reasons}
 - [MT8026](mt8026.md): * is not supported when the dynamic registrar has been linked away.
 - [MT8027](mt8027.md): Failed to marshal the Objective-C object {handle} (type: {managed_type}). Could not find an existing managed instance for this object, nor was it possible to create a new managed instance.
-- [MT8028](mt8028.md): The runtime function {function} has been linked away. (historical)
-- [MT8029](mt8029.md): Unable to marshal the {byref?} parameter {index} whose managed type is {type} to managed. (historical)
-- [MT8030](mt8030.md): Unable to marshal the {byref?} parameter {index} whose managed type is {type} to Objective-C. (historical)
-- [MT8031](mt8031.md): Unable to convert from an NSArray to a managed array of {type}. (historical)
-- [MT8032](mt8032.md): Unable to convert from a managed array of {type} to an NSArray. (historical)
-- [MT8033](mt8033.md): Unable to marshal the return value of type {type} to Objective-C. (historical)
-- [MT8034](mt8034.md): Failed to lookup the required marshalling information. (historical)
 - [MT8035](mt8035.md): Failed to get the 'this' instance in a method call to {method}.
-- [MT8036](mt8036.md): Failed to convert the value at index {index} from {type} to {type}. (historical)
 - [MX8056](mx8056.md): Failed to marshal the Objective-C object {handle} (type: {objc_type}). Could not find an existing managed instance for this object, nor was it possible to create a new managed instance of generic type {managed_type}.
 
 ## MT8xxx: runtime
 
+- [MT8028](mt8028.md): The runtime function {function} has been linked away.
+- [MT8029](mt8029.md): Unable to marshal the {byref?} parameter {index} whose managed type is {type} to managed.
+- [MT8030](mt8030.md): Unable to marshal the {byref?} parameter {index} whose managed type is {type} to Objective-C.
+- [MT8031](mt8031.md): Unable to convert from an NSArray to a managed array of {type}.
+- [MT8032](mt8032.md): Unable to convert from a managed array of {type} to an NSArray.
+- [MT8033](mt8033.md): Unable to marshal the return value of type {type} to Objective-C.
+- [MT8034](mt8034.md): Failed to lookup the required marshalling information.
+- [MT8036](mt8036.md): Failed to marshal the value at index {index}.
 - [MT8037](mt8037.md): Don't know how to marshal the parameter of type {0} for parameter {1} in call to {2}
 - [MT8038](mt8038.md): Don't know how to marshal back the parameter of type {0} for parameter {1} in call to {2}
-- [MT8039](mt8039.md): Unable to marshal from {0} to an Objective-C object. The managed class must either inherit from NSObject or implement INativeObject. (historical)
-- [MT8040](mt8040.md): Invalid type encoding for parameter. (historical)
+- [MT8039](mt8039.md): Unable to marshal from {0} to an Objective-C object. The managed class must either inherit from NSObject or implement INativeObject.
+- [MT8040](mt8040.md): Invalid type encoding for parameter.
 - [MT8041](mt8041.md): Unable to create an instance of the type {0}.
 - [MT8042](mt8042.md): An exception occurred while trying to invoke the function {0}: {1}
 - [MT8043](mt8043.md): An exception occurred while validating the static registrar code for {0}: {1}
@@ -1190,7 +1273,7 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT8055](mt8055.md): Could not find the type 'ObjCRuntime.__Registrar__' in the assembly '{0}'.
 - [MT8056](mt8056.md): Failed to marshal the Objective-C object 0x{0} (type: {1}). Could not find an existing managed instance for this object, nor was it possible to create a new managed instance of generic type {2}.
 - [MT8057](mt8057.md): .NET for {0} does not support server garbage collection.
-- [MT8058](mt8058.md): The dynamic registrar does not support calling base Objective-C constructors with arguments (type: %s, selector: %s). Please use any of the static registrars. (historical)
+- [MT8058](mt8058.md): The dynamic registrar does not support calling base Objective-C constructors with arguments (type: %s, selector: %s). Please use any of the static registrars.
 - [MT8059](mt8059.md): Unable to find a delegate to invoke for the block {0} (delegate type: {1}). (historical)
 - [MT8060](mt8060.md): Invalid DelegateProxyAttribute for the return value for the method {0}.{1}: No 'Invoke' method found. Please file a bug report with a test case (https://github.com/dotnet/macios/issues/new).
 - [MT8061](mt8061.md): Unable to find the managed function with id {0} ({1}, {2}). Please file a bug report with a test case (https://github.com/dotnet/macios/issues/new).

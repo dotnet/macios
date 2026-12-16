@@ -714,13 +714,13 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a name="MM2020"></a>
 
-- [MM2020](https://learn.microsoft.com/dotnet/ios/messages/mm2020): Binding Optimizer failed processing `...`.
+- [MM2020](https://learn.microsoft.com/dotnet/ios/messages/mm2020): The linker step '{0}' failed during processing: {1}
 <a name="MM2021"></a>
 
-- [MM2021](https://learn.microsoft.com/dotnet/ios/messages/mm2021): Binding Optimizer failed processing `...`.
+- [MM2021](https://learn.microsoft.com/dotnet/ios/messages/mm2021): The linker step '{0}' failed during processing: {1}
 <a name="MM2022"></a>
 
-- [MM2022](https://learn.microsoft.com/dotnet/ios/messages/mm2022): Binding Optimizer failed processing `...`.
+- [MM2022](https://learn.microsoft.com/dotnet/ios/messages/mm2022): The linker step '{0}' failed during processing: {1}
 <a name="MM2023"></a>
 
 - [MM2023](https://learn.microsoft.com/dotnet/ios/messages/mm2023): Binding Optimizer failed processing `...`.

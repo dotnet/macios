@@ -535,11 +535,14 @@ public class DocumentationTests {
 		var destination = Path.Combine (root, "mobile docs");
 		var ios = Path.Combine (destination, "docs", "ios");
 		Directory.CreateDirectory (Path.Combine (ios, "building-apps"));
+		Directory.CreateDirectory (Path.Combine (ios, "includes", "diagnostics"));
+		File.WriteAllText (Path.Combine (ios, "includes", "diagnostics", "shared.md"), "No diagnostic changes to import.");
 		File.WriteAllText (Path.Combine (ios, "building-apps", "sample.md"), "Existing docs-mobile edits.\n");
 		var result = RunSync (destination, true);
 		Assert.That (result.ExitCode, Is.EqualTo (0), result.Output);
 		Assert.That (File.ReadAllText (Path.Combine (docs, "building-apps", "sample.md")), Is.EqualTo ("Existing docs-mobile edits.\n"));
 		Assert.That (File.Exists (Path.Combine (docs, "messages", "mt0003.md")), Is.True);
+		Assert.That (File.ReadAllText (Path.Combine (docs, "includes", "diagnostics", "shared.md")), Is.EqualTo ("Shared guidance.\n"));
 
 		Directory.CreateDirectory (Path.Combine (ios, "messages"));
 		File.WriteAllText (Path.Combine (ios, "building-apps", "sample.md"), "Must not be copied.");

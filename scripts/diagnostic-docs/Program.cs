@@ -156,6 +156,8 @@ public sealed class Documentation {
 				File.Copy (file, target);
 			}
 			foreach (var directory in new [] { "messages", Path.Combine ("includes", "diagnostics"), "building-apps" }) {
+				if (directory != "building-apps" && !Directory.Exists (Path.Combine (docs, "messages")))
+					continue;
 				var source = Path.Combine (docs, directory);
 				if (!Directory.Exists (source))
 					continue;

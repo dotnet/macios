@@ -253,7 +253,6 @@ namespace UIKit {
 
 	// NSInteger -> UIEvent.h
 	/// <summary>An enumeration of event subtypes.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIEventSubtype : long {

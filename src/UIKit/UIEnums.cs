@@ -3330,7 +3330,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates behaviors for converting hyphens to en or em dashes.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UITextSmartDashesType : long {

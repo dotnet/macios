@@ -159,8 +159,7 @@ namespace WebKit {
 		/// <summary>Allows the selection to be dragged.</summary>
 		Selection = 8,
 #if XAMCORE_5_0
-		/// <summary>Allows any of the other actions.</summary>
-		/// <remarks>This mask sets the low 32 bits, matching the native API.</remarks>
+		/// <summary>Allows any of the other actions. This mask sets the low 32 bits, matching the native API.</summary>
 		Any = uint.MaxValue,
 #else
 		/// <summary>Allows any of the other actions.</summary>
@@ -182,8 +181,7 @@ namespace WebKit {
 		Edit = 2,
 		/// <summary>Allows the drag to load a new page.</summary>
 		Load = 4,
-		/// <summary>Allows any of the other actions.</summary>
-		/// <remarks>This mask sets the low 32 bits, matching the native API.</remarks>
+		/// <summary>Allows any of the other actions. This mask sets the low 32 bits, matching the native API.</summary>
 		Any = uint.MaxValue,
 #else
 		/// <summary>Allows editable documents to be edited by the drag. Despite its name, this value matches <c>WebDragDestinationActionEdit</c> in the native API.</summary>

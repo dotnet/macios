@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="UIButtonConstructorTitle" xml:space="preserve">
+    <value>N’utilisez pas le constructeur UIButton de fabrique lors de la création d’une sous-classe</value>
+  </data>
+  <data name="UIButtonConstructorMessage" xml:space="preserve">
+    <value>UIButton(UIButtonType) ne peut pas initialiser une sous-classe UIButton, car il enveloppe un objet retourné par une fabrique native. Utilisez un constructeur de base pris en charge lors de la création d’une sous-classe.</value>
+  </data>
+  <data name="UIButtonConstructorDescription" xml:space="preserve">
+    <value>UIButton(UIButtonType) appelle la fabrique native buttonWithType: sur UIButton au lieu d’initialiser une instance native de la sous-classe managée. Utilisez le constructeur par défaut ou un autre initialiseur pris en charge lors de la création de la sous-classe. La construction directe avec un new UIButton(type) est valide.</value>
+  </data>
+</root>

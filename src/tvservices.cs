@@ -120,9 +120,12 @@ namespace TVServices {
 		NativeHandle Constructor (NSUrl url);
 	}
 
+	/// <summary>Enumerates the content styles of a carousel on the top shelf.</summary>
 	[Native]
 	enum TVTopShelfCarouselContentStyle : long {
+		/// <summary>The carousel emphasizes the actions of an item.</summary>
 		Actions,
+		/// <summary>The carousel emphasizes the details of an item.</summary>
 		Details,
 	}
 
@@ -145,16 +148,25 @@ namespace TVServices {
 		NativeHandle Constructor (TVTopShelfCarouselContentStyle style, TVTopShelfCarouselItem [] items);
 	}
 
+	/// <summary>Enumerates the media characteristics that a carousel item on the top shelf can advertise.</summary>
 	[Flags]
 	[Native]
 	public enum TVTopShelfCarouselItemMediaOptions : ulong {
+		/// <summary>The video has high-definition resolution.</summary>
 		VideoResolutionHD = 1uL << 0,
+		/// <summary>The video has 4K resolution.</summary>
 		VideoResolution4K = 2uL << 0,
+		/// <summary>The video uses a high dynamic range color space.</summary>
 		VideoColorSpaceHdr = 1uL << 6,
+		/// <summary>The video uses the Dolby Vision color space.</summary>
 		VideoColorSpaceDolbyVision = 2uL << 6,
+		/// <summary>The audio uses Dolby Atmos.</summary>
 		AudioDolbyAtmos = 1uL << 12,
+		/// <summary>Closed captions are available.</summary>
 		AudioTranscriptionClosedCaptioning = 1uL << 13,
+		/// <summary>Subtitles for the deaf and hard of hearing (SDH) are available.</summary>
 		AudioTranscriptionSdh = 1uL << 14,
+		/// <summary>An audio description is available.</summary>
 		AudioDescription = 1uL << 15,
 	}
 
@@ -271,10 +283,13 @@ namespace TVServices {
 		string Title { get; set; }
 	}
 
+	/// <summary>Enumerates the screen scales that a top shelf item image is made for.</summary>
 	[Flags]
 	[Native]
 	enum TVTopShelfItemImageTraits : ulong {
+		/// <summary>The image is made for a screen scale of 1x.</summary>
 		Scale1x = 1,
+		/// <summary>The image is made for a screen scale of 2x.</summary>
 		Scale2x = 2,
 	}
 
@@ -336,10 +351,14 @@ namespace TVServices {
 		CGSize GetImageSize (TVTopShelfSectionedItemImageShape shape);
 	}
 
+	/// <summary>Enumerates the shapes of the images of items in a sectioned top shelf.</summary>
 	[Native]
 	public enum TVTopShelfSectionedItemImageShape : long {
+		/// <summary>A square shape.</summary>
 		Square,
+		/// <summary>A poster shape.</summary>
 		Poster,
+		/// <summary>A high-definition television shape.</summary>
 		Hdtv,
 	}
 

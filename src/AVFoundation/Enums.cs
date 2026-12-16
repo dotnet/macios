@@ -1636,14 +1636,15 @@ namespace AVFoundation {
 		[Field ("AVVideoApertureModeEncodedPixels")]
 		EncodedPixels = 2,
 	}
+	/// <summary>Specifies how readily the system can remove a downloaded asset when it needs storage.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	public enum AVAssetDownloadedAssetEvictionPriority {
-		/// <summary>To be added.</summary>
+		/// <summary>Allows the system to evict the asset before assets marked as important.</summary>
 		[Field ("AVAssetDownloadedAssetEvictionPriorityDefault")]
 		Default = 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Keeps the asset until assets with default priority have been evicted.</summary>
 		[Field ("AVAssetDownloadedAssetEvictionPriorityImportant")]
 		Important = 1,
 	}

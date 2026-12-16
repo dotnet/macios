@@ -47261,7 +47261,6 @@ T:AVFoundation.AVAsset
 T:AVFoundation.AVAssetCache
 T:AVFoundation.AVAssetDownloadConfiguration
 T:AVFoundation.AVAssetDownloadContentConfiguration
-T:AVFoundation.AVAssetDownloadedAssetEvictionPriority
 T:AVFoundation.AVAssetDownloadOptions
 T:AVFoundation.AVAssetExportPresetApple
 T:AVFoundation.AVAssetExportSession

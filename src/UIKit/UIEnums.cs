@@ -1628,7 +1628,6 @@ namespace UIKit {
 
 	// NSInteger -> UIApplication.h
 	/// <summary>An enumeration of values specifying the layout direction of the UI.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIUserInterfaceLayoutDirection : long {

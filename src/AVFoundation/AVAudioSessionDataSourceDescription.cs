@@ -38,15 +38,14 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates microphone directivity values.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AVAudioDataSourcePolarPattern {
-		/// <summary>To be added.</summary>
+		/// <summary>The polar pattern is unavailable or unrecognized.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The microphone picks up sound equally from all directions.</summary>
 		Omnidirectional,
-		/// <summary>To be added.</summary>
+		/// <summary>The microphone is most sensitive to sound from the front and rejects sound from the rear.</summary>
 		Cardioid,
-		/// <summary>To be added.</summary>
+		/// <summary>The microphone favors sound from the front but picks up more sound from the sides and rear than a cardioid pattern.</summary>
 		Subcardioid,
 	}
 

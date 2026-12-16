@@ -1950,7 +1950,6 @@ namespace UIKit {
 
 	// NSInteger -> UITextInput.h
 	/// <summary>An enumeation indicating the direction in which text is stored.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UITextField" />
 	/// <altmember cref="UIKit.UITextView" />
 	[Native]

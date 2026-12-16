@@ -229,7 +229,7 @@ namespace AudioToolbox {
 		SourceBitDepth = 0x73627464,
 		/// <summary>The embedded album artwork as image data, if present.</summary>
 		AlbumArtwork = 0x61617274,
-		/// <summary>Whether the parser has reached the audio data and is ready to produce packets. The native SDK documents this property for <see cref="AudioFileStream" />.</summary>
+		/// <summary>The ID of the <see cref="AudioFileStreamProperty.ReadyToProducePackets" /> stream property. The native SDK does not document this ID for audio file property queries.</summary>
 		ReadyToProducePackets = 0x72656479,
 		/// <summary>The average number of bytes per audio packet.</summary>
 		AverageBytesPerPacket = 0x61627070,

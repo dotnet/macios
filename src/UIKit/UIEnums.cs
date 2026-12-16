@@ -346,7 +346,6 @@ namespace UIKit {
 
 	// NSInteger -> UIImage.h
 	/// <summary>An enumeration of values used to specify the orientation of a <see cref="UIKit.UIImage" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIImageOrientation : long {
 		/// <summary>Default orientation. <img href="~/xml/UIKit/_images/UIKit.UIImageOrientation_Up.png" alt="Image showing the specified image orientation." /></summary>

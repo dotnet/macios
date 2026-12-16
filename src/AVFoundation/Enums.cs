@@ -203,8 +203,7 @@ namespace AVFoundation {
 
 	// Populated in NSError.Code, an NSInteger
 	// anonymous enum - AVError.h
-	/// <summary>An enumeration whose values define various audiovisual errors.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Error codes reported by AVFoundation.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVError : long {
@@ -240,7 +239,7 @@ namespace AVFoundation {
 		DeviceInUseByAnotherApplication = -11815,
 		/// <summary>Indicates that the device is locked for an update or for other configuration.</summary>
 		DeviceLockedForConfigurationByAnotherProcess = -11817,
-		/// <summary>Indicates that the recording sesion was interrupted.</summary>
+		/// <summary>The recording session was interrupted.</summary>
 		SessionWasInterrupted = -11818,
 		/// <summary>Indicates that media services were reset.</summary>
 		MediaServicesWereReset = -11819,
@@ -260,7 +259,7 @@ namespace AVFoundation {
 		InvalidCompositionTrackSegmentSourceStartTime = -11826,
 		/// <summary>Indicates that the source media had no duration set.</summary>
 		InvalidCompositionTrackSegmentSourceDuration = -11827,
-		/// <summary>Indicates that the media was in an urecognizable format and could therefore not be opened.</summary>
+		/// <summary>The media format wasn't recognized.</summary>
 		FormatNotRecognized = -11828,
 		/// <summary>Indicates that the file could not be parsed.</summary>
 		FileFailedToParse = -11829,
@@ -296,7 +295,7 @@ namespace AVFoundation {
 		InvalidVideoComposition = -11841,
 		/// <summary>Indicates that an attempt was made to follow a reference for which authorization was lacking.</summary>
 		ReferenceForbiddenByReferencePolicy = -11842,
-		/// <summary>Indicates that the ouptut path contained an invalid extension.</summary>
+		/// <summary>The output URL has an invalid filename extension.</summary>
 		InvalidOutputURLPathExtension = -11843,
 		/// <summary>Indicates that the screen could not be captured.</summary>
 		ScreenCaptureFailed = -11844,
@@ -336,50 +335,76 @@ namespace AVFoundation {
 
 		/// <summary>Indicates that an attempt was made to start a recording while another was in progress.</summary>
 		RecordingAlreadyInProgress = -11859,
+		/// <summary>A request for a content key couldn't be created.</summary>
 		CreateContentKeyRequestFailed = -11860,
 		/// <summary>Indicates that the output settings were not supported.</summary>
 		UnsupportedOutputSettings = -11861,
 		/// <summary>Indicates that a disallowed operation was attempted.</summary>
 		OperationNotAllowed = -11862,
-		/// <summary>To be added.</summary>
+		/// <summary>The requested content is unavailable.</summary>
 		ContentIsUnavailable = -11863,
-		/// <summary>To be added.</summary>
+		/// <summary>The media format isn't supported.</summary>
 		FormatUnsupported = -11864,
-		/// <summary>To be added.</summary>
+		/// <summary>The depth data is malformed.</summary>
 		MalformedDepth = -11865,
-		/// <summary>To be added.</summary>
+		/// <summary>The content wasn't updated.</summary>
 		ContentNotUpdated = -11866,
-		/// <summary>To be added.</summary>
+		/// <summary>Previously playable content can no longer be played.</summary>
 		NoLongerPlayable = -11867,
-		/// <summary>To be added.</summary>
+		/// <summary>No alternate media can be used for playback on the external display.</summary>
 		NoCompatibleAlternatesForExternalDisplay = -11868,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation requires a source track, but none was available.</summary>
 		NoSourceTrack = -11869,
+		/// <summary>The asset doesn't support playback on an external device.</summary>
 		ExternalPlaybackNotSupportedForAsset = -11870,
+		/// <summary>The selected preset doesn't support the operation.</summary>
 		OperationNotSupportedForPreset = -11871,
+		/// <summary>The capture session configuration exceeds the available hardware resources.</summary>
 		SessionHardwareCostOverage = -11872,
+		/// <summary>The operation isn't supported by the capture device's active format.</summary>
 		UnsupportedDeviceActiveFormat = -11873,
+		/// <summary>The operation couldn't proceed because of an invalid configuration.</summary>
 		IncorrectlyConfigured = -11875,
+		/// <summary>A media segment began with a sample that can't be decoded independently.</summary>
 		SegmentStartedWithNonSyncSample = -11876,
+		/// <summary>The operation requires Rosetta, but Rosetta isn't installed.</summary>
 		RosettaNotInstalled = -11877,
+		/// <summary>The operation was canceled.</summary>
 		OperationCancelled = -11878,
+		/// <summary>The content key request was canceled.</summary>
 		RequestCancelled = -11879,
 
+		/// <summary>The sample cursor is invalid for the operation.</summary>
 		InvalidSampleCursor = -11880,
+		/// <summary>The sample data couldn't be loaded.</summary>
 		FailedToLoadSampleData = -11881,
+		/// <summary>The AirPlay receiver is temporarily unavailable.</summary>
 		AirPlayReceiverTemporarilyUnavailable = -11882,
+		/// <summary>The media couldn't be encoded.</summary>
 		EncodeFailed = -11883,
+		/// <summary>The request for a sandbox extension was denied.</summary>
 		SandboxExtensionDenied = -11884,
+		/// <summary>The video couldn't be tone mapped.</summary>
 		ToneMappingFailed = -11885,
+		/// <summary>The media extension is disabled.</summary>
 		MediaExtensionDisabled = -11886,
+		/// <summary>Media extensions conflict with each other.</summary>
 		MediaExtensionConflict = -11887,
+		/// <summary>The playback destination doesn't support device identifier randomization for the content key request.</summary>
 		ContentKeyRequestPlaybackDestinationDoesNotSupportDeviceIdentifierRandomization = -11888,
+		/// <summary>The content key is invalid.</summary>
 		ContentKeyInvalid = -11889,
+		/// <summary>No Smart Framing options are enabled.</summary>
 		NoSmartFramingsEnabled = -11890,
+		/// <summary>The operation requires a locked white balance, but automatic white balance isn't locked.</summary>
 		AutoWhiteBalanceNotLocked = -11891,
+		/// <summary>The capture device timed out while trying to follow the external sync device.</summary>
 		FollowExternalSyncDeviceTimedOut = -11892,
+		/// <summary>The capture device couldn't follow the external sync device.</summary>
 		FollowExternalSyncFailed = -11894,
+		/// <summary>The external sync device's frequency is higher than specified.</summary>
 		ExternalSyncDeviceFrequencyHigherThanSpecified = -11895,
+		/// <summary>The external sync device's frequency is lower than specified.</summary>
 		ExternalSyncDeviceFrequencyLowerThanSpecified = -11896,
 		/// <summary>Indicates that there is insufficient storage space to replenish Pro Video Storage.</summary>
 		NotEnoughSpaceForProVideoStorageReplenishment = -11897,

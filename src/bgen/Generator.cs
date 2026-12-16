@@ -2374,10 +2374,20 @@ public partial class Generator : IMemberGatherer {
 		sw.WriteLine (")]");
 	}
 
-	static void WriteIsDirectBindingCondition (StreamWriter? sw, ref int tabs, bool? is_direct_binding, string? is_direct_binding_value, Func<string?> trueCode, Func<string?> falseCode)
+	// When the IsDirectBinding value isn't known at compile time, and 'unifiedCode' is provided, 'unifiedCode' is written
+	// instead of the 'if (IsDirectBinding) { trueCode } else { falseCode }' condition. 'unifiedCode' must handle both
+	// cases at runtime, by sending the message using 'new ObjCSuper (this, IsDirectBinding)' and objc_msgSendSuper.
+	static void WriteIsDirectBindingCondition (StreamWriter? sw, ref int tabs, bool? is_direct_binding, string? is_direct_binding_value, Func<string?> trueCode, Func<string?> falseCode, Func<string?>? unifiedCode = null)
 	{
 		if (is_direct_binding_value is not null)
 			sw!.Write ('\t', tabs).WriteLine ("IsDirectBinding = {0};", is_direct_binding_value);
+
+		if (!is_direct_binding.HasValue && unifiedCode is not null) {
+			var code = unifiedCode ();
+			if (!string.IsNullOrEmpty (code))
+				WriteIsDirectBindingCode (sw!, code, tabs);
+			return;
+		}
 
 		// If we don't know the IsDirectBinding value, we need the condition
 		if (!is_direct_binding.HasValue) {
@@ -3150,7 +3160,7 @@ public partial class Generator : IMemberGatherer {
 		}
 	}
 
-	void GenerateInvoke (bool stret, bool supercall, MethodInfo mi, MemberInformation minfo, string? selector, string args, Type? category_type, bool aligned)
+	void GenerateInvoke (bool stret, bool supercall, MethodInfo mi, MemberInformation minfo, string? selector, string args, Type? category_type, bool aligned, bool unified = false)
 	{
 		var isInstanceMethod = category_type is null && !minfo.is_extension_method &&
 								  !minfo.is_protocol_implementation_method;
@@ -3159,10 +3169,14 @@ public partial class Generator : IMemberGatherer {
 		string receiver;
 
 		// For super calls on instance methods, emit a stack-allocated ObjCSuper and pass its address.
+		// For unified calls, the ObjCSuper tells the runtime whether to do a normal or a super message send.
 		if (supercall && !minfo.is_static) {
 			print ("unsafe {");
 			indent++;
-			print ("var __objc_super__ = new global::ObjCRuntime.ObjCSuper ({0});", target_name);
+			if (unified)
+				print ("var __objc_super__ = new global::ObjCRuntime.ObjCSuper ({0}, IsDirectBinding);", target_name);
+			else
+				print ("var __objc_super__ = new global::ObjCRuntime.ObjCSuper ({0});", target_name);
 			receiver = "&__objc_super__";
 		} else {
 			receiver = "";
@@ -3264,7 +3278,7 @@ public partial class Generator : IMemberGatherer {
 		}
 	}
 
-	void GenerateNewStyleInvoke (bool supercall, MethodInfo mi, MemberInformation minfo, string? selector, string args, bool assign_to_temp, Type? category_type)
+	void GenerateNewStyleInvoke (bool supercall, MethodInfo mi, MemberInformation minfo, string? selector, string args, bool assign_to_temp, Type? category_type, bool unified = false)
 	{
 		var returnType = mi.ReturnType;
 		bool x64_stret = Stret.X86_64NeedStret (returnType, this);
@@ -3274,17 +3288,30 @@ public partial class Generator : IMemberGatherer {
 			// First check for arm64
 			print ("if (global::ObjCRuntime.Runtime.IsARM64CallingConvention) {");
 			indent++;
-			GenerateInvoke (false, supercall, mi, minfo, selector, args, category_type, false);
+			GenerateInvoke (false, supercall, mi, minfo, selector, args, category_type, false, unified);
 			indent--;
 			// If we're not arm64, then we're x86_64
 			print ("} else {");
 			indent++;
-			GenerateInvoke (x64_stret, supercall, mi, minfo, selector, args, category_type, aligned && x64_stret);
+			GenerateInvoke (x64_stret, supercall, mi, minfo, selector, args, category_type, aligned && x64_stret, unified);
 			indent--;
 			print ("}");
 		} else {
-			GenerateInvoke (false, supercall, mi, minfo, selector, args, category_type, false);
+			GenerateInvoke (false, supercall, mi, minfo, selector, args, category_type, false, unified);
 		}
+	}
+
+	// Whether a single message send that handles both direct and super message sends at runtime (using
+	// 'new ObjCSuper (this, IsDirectBinding)' and objc_msgSendSuper) can be used for the given method.
+	// This only works when the call goes to objc_msgSendSuper in libobjc, because the runtime redirects
+	// those calls to its own wrapper, which knows how to do a normal message send.
+	bool CanUseUnifiedMessageSend (MethodInfo mi)
+	{
+		if (ShouldMarshalNativeExceptions (mi))
+			return false;
+		if (AttributeManager.GetCustomAttribute<MarshalDirectiveAttribute> (mi) is not null)
+			return false;
+		return true;
 	}
 
 	static char [] newlineTab = new char [] { '\n', '\t' };
@@ -3785,7 +3812,8 @@ public partial class Generator : IMemberGatherer {
 				WriteIsDirectBindingCondition (sw, ref indent, is_direct_binding,
 								   mi.Name == "Constructor" ? is_direct_binding_value : null, // We only need to print the is_direct_binding value in constructors
 											   () => { GenerateNewStyleInvoke (false, mi, minfo, sel, argsArray, needs_temp, category_type); return null; },
-											   () => { GenerateNewStyleInvoke (true, mi, minfo, sel, argsArray, needs_temp, category_type); return null; }
+											   () => { GenerateNewStyleInvoke (true, mi, minfo, sel, argsArray, needs_temp, category_type); return null; },
+											   CanUseUnifiedMessageSend (mi) ? () => { GenerateNewStyleInvoke (true, mi, minfo, sel, argsArray, needs_temp, category_type, unified: true); return null; } : null
 								  );
 
 				if (null_handle) {
@@ -6516,7 +6544,8 @@ public partial class Generator : IMemberGatherer {
 							var indentation = 3;
 							WriteIsDirectBindingCondition (sw, ref indentation, is_direct_binding, is_direct_binding_value,
 														   () => string.Format ("InitializeHandle (global::{1}.IntPtr_objc_msgSend (this.Handle, global::ObjCRuntime.{0}), \"init\");", initSelector, NamespaceCache.Messaging),
-														   () => string.Format ("unsafe {{\nvar __objc_super__ = new global::ObjCRuntime.ObjCSuper (this);\nInitializeHandle (global::{1}.IntPtr_objc_msgSendSuper (&__objc_super__, global::ObjCRuntime.{0}), \"init\");\nGC.KeepAlive (this);\n}}", initSelector, NamespaceCache.Messaging));
+														   () => string.Format ("unsafe {{\nvar __objc_super__ = new global::ObjCRuntime.ObjCSuper (this);\nInitializeHandle (global::{1}.IntPtr_objc_msgSendSuper (&__objc_super__, global::ObjCRuntime.{0}), \"init\");\nGC.KeepAlive (this);\n}}", initSelector, NamespaceCache.Messaging),
+														   () => string.Format ("unsafe {{\nvar __objc_super__ = new global::ObjCRuntime.ObjCSuper (this, IsDirectBinding);\nInitializeHandle (global::{1}.IntPtr_objc_msgSendSuper (&__objc_super__, global::ObjCRuntime.{0}), \"init\");\nGC.KeepAlive (this);\n}}", initSelector, NamespaceCache.Messaging));
 
 							WriteMarkDirtyIfDerived (sw, type);
 							sw.WriteLine ("\t\t}");
@@ -6550,7 +6579,8 @@ public partial class Generator : IMemberGatherer {
 								var indentation = 3;
 								WriteIsDirectBindingCondition (sw, ref indentation, is_direct_binding, is_direct_binding_value,
 															   () => string.Format ("InitializeHandle (global::{1}.IntPtr_objc_msgSend_IntPtr (this.Handle, {0}, coder.Handle), \"initWithCoder:\");", initWithCoderSelector, NamespaceCache.Messaging),
-															   () => string.Format ("unsafe {{\nvar __objc_super__ = new global::ObjCRuntime.ObjCSuper (this);\nInitializeHandle (global::{1}.IntPtr_objc_msgSendSuper_IntPtr (&__objc_super__, {0}, coder.Handle), \"initWithCoder:\");\nGC.KeepAlive (this);\n}}", initWithCoderSelector, NamespaceCache.Messaging));
+															   () => string.Format ("unsafe {{\nvar __objc_super__ = new global::ObjCRuntime.ObjCSuper (this);\nInitializeHandle (global::{1}.IntPtr_objc_msgSendSuper_IntPtr (&__objc_super__, {0}, coder.Handle), \"initWithCoder:\");\nGC.KeepAlive (this);\n}}", initWithCoderSelector, NamespaceCache.Messaging),
+															   () => string.Format ("unsafe {{\nvar __objc_super__ = new global::ObjCRuntime.ObjCSuper (this, IsDirectBinding);\nInitializeHandle (global::{1}.IntPtr_objc_msgSendSuper_IntPtr (&__objc_super__, {0}, coder.Handle), \"initWithCoder:\");\nGC.KeepAlive (this);\n}}", initWithCoderSelector, NamespaceCache.Messaging));
 								WriteMarkDirtyIfDerived (sw, type);
 								sw.WriteLine ("\t\t\tGC.KeepAlive (coder);");
 							} else {

@@ -2442,7 +2442,6 @@ namespace UIKit {
 
 	// NSInteger -> UITabBar.h
 	/// <summary>An enumeration whose values specify how a <see cref="UIKit.UITabBarItem" /> is positioned.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UITabBar.ItemPositioning" />
 	/// <altmember cref="UIKit.UITabBarAppearance.StackedItemPositioning" />
 	[Native]

@@ -33,38 +33,37 @@ using CoreFoundation;
 
 namespace AudioToolbox {
 	/// <summary>An enumeration whose values specify various types of errors relating to the <see cref="AudioToolbox.AudioConverter" />.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AudioConverterError // Impliclty cast to OSStatus in AudioConverter.h
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>The operation succeeded.</summary>
 		None = 0,
 		/// <summary>One or more of the parameters are invalid.</summary>
 		ParameterError = -50,
-		/// <summary>To be added.</summary>
+		/// <summary>The converter does not support the requested format.</summary>
 		FormatNotSupported = 0x666d743f, // 'fmt?'
-		/// <summary>To be added.</summary>
+		/// <summary>The converter does not support the requested operation.</summary>
 		OperationNotSupported = 0x6f703f3f, // 'op??'
-		/// <summary>To be added.</summary>
+		/// <summary>The converter does not support the requested property.</summary>
 		PropertyNotSupported = 0x70726f70, // 'prop'
-		/// <summary>To be added.</summary>
+		/// <summary>The input data size is invalid, for example because it is not a multiple of the input frame size.</summary>
 		InvalidInputSize = 0x696e737a, // 'insz'
-		/// <summary>To be added.</summary>
+		/// <summary>The output buffer size is invalid.</summary>
 		InvalidOutputSize = 0x6f74737a, // 'otsz'
-		/// <summary>To be added.</summary>
+		/// <summary>An unspecified error occurred.</summary>
 		UnspecifiedError = 0x77686174, // 'what'
-		/// <summary>To be added.</summary>
+		/// <summary>The property data size is invalid.</summary>
 		BadPropertySizeError = 0x2173697a, // '!siz'
-		/// <summary>To be added.</summary>
+		/// <summary>The conversion requires packet descriptions, but none were supplied.</summary>
 		RequiresPacketDescriptionsError = 0x21706b64, // '!pkd'
-		/// <summary>To be added.</summary>
+		/// <summary>The input sample rate is outside the supported range.</summary>
 		InputSampleRateOutOfRange = 0x21697372, // '!isr'
-		/// <summary>To be added.</summary>
+		/// <summary>The output sample rate is outside the supported range.</summary>
 		OutputSampleRateOutOfRange = 0x216f7372, // '!osr'
-		/// <summary>To be added.</summary>
+		/// <summary>The hardware codec became unavailable, for example because of an audio interruption.</summary>
 		HardwareInUse = 0x68776975, // 'hwiu'
-		/// <summary>To be added.</summary>
+		/// <summary>The app does not have permission to use the hardware codec required by the converter.</summary>
 		NoHardwarePermission = 0x7065726d, // 'perm'
-		/// <summary>To be added.</summary>
+		/// <summary>The audio data format is not supported.</summary>
 		AudioFormatUnsupported = 0x21646174, // '!dat' From http://lists.apple.com/archives/coreaudio-api/2009/Feb/msg00082.html
 	}
 

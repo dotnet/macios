@@ -303,7 +303,7 @@
 	     so Clean can delete them and subsequent incremental builds don't consider them orphaned.
 	     Unescape preserves the target-list separators after Replace. -->
 	<PropertyGroup Condition="'$(_CanOutputAppBundle)' == 'true'">
-		<CoreBuildDependsOn>$([MSBuild]::Unescape($(CoreBuildDependsOn.Replace('IncrementalClean', ''))))</CoreBuildDependsOn>
+		<CoreBuildDependsOn>$([MSBuild]::Unescape($([System.Text.RegularExpressions.Regex]::Replace('$(CoreBuildDependsOn)', '(^|;)\s*IncrementalClean\s*(?=;|$)', '$1'))))</CoreBuildDependsOn>
 		<BuildDependsOn>$(BuildDependsOn);IncrementalClean</BuildDependsOn>
 	</PropertyGroup>
 
@@ -323,6 +323,8 @@
 			Projects="$(MSBuildProjectFullPath)"
 			Targets="Clean"
 			Properties="
+				BuildSessionId=$(BuildSessionId);
+				BuildAppName=$(BuildAppName);
 				RuntimeIdentifier=%(_RuntimeIdentifiersToClean.Identity);
 				RuntimeIdentifiers=;
 				AppendRuntimeIdentifierToOutputPath=true;

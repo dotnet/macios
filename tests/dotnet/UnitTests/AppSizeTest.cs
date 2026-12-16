@@ -34,6 +34,9 @@ namespace Xamarin.Tests {
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
 
+			if (!Configuration.XcodeIsStable)
+				Assert.Ignore ("Using a beta version of Xcode, so disabling this test (the known failures change too often with beta SDKs).");
+
 			var projectPath = GetProjectPath ("SizeTestApp", runtimeIdentifiers: runtimeIdentifier, platform: platform, out var appPath, configuration: "Release");
 			var properties = GetDefaultProperties (runtimeIdentifier);
 			properties ["Configuration"] = "Release";
@@ -54,10 +57,11 @@ namespace Xamarin.Tests {
 			var strippedDependencies = GetNativeDependencies (appPath);
 
 			// Compare install names only, so that architectures and paths inside the app bundle don't matter.
-			var removedDependencies = dependencies.Except (strippedDependencies).Select (v => v.Substring (v.LastIndexOf (' ') + 1)).Distinct ().Order (StringComparer.Ordinal).ToList ();
+			static IEnumerable<string> GetInstallNames (List<string> dependencies) => dependencies.Select (v => v.Substring (v.LastIndexOf (' ') + 1));
+			var removedDependencies = GetInstallNames (dependencies).Except (GetInstallNames (strippedDependencies)).Order (StringComparer.Ordinal).ToList ();
 			var knownRemovedDependencies = GetKnownDeadStrippedDependencies (platform);
 			Assert.Multiple (() => {
-				Assert.That (removedDependencies.Except (knownRemovedDependencies), Is.Empty, "Adding -dead_strip_dylibs must not remove any native dependencies from SizeTestApp.");
+				Assert.That (removedDependencies.Except (knownRemovedDependencies), Is.Empty, "-dead_strip_dylibs removed native dependencies that aren't in GetKnownDeadStrippedDependencies, which means SizeTestApp links with libraries it doesn't use.");
 				Assert.That (knownRemovedDependencies.Except (removedDependencies), Is.Empty, "These dependencies are no longer removed by -dead_strip_dylibs. Remove them from the known failures in GetKnownDeadStrippedDependencies.");
 			});
 		}
@@ -76,7 +80,7 @@ namespace Xamarin.Tests {
 				"/usr/lib/swift/libswiftCore.dylib",
 				"/usr/lib/swift/libswiftFoundation.dylib",
 			};
-			// ILCompiler also adds Security, which is only used on macOS and Mac Catalyst.
+			// ILCompiler adds Security on all platforms, but only macOS and Mac Catalyst use it.
 			if (!isDesktop)
 				rv.Add (Framework ("Security"));
 			// ILCompiler adds -lz when using the system zlib, which it does on all platforms except macOS.

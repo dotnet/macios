@@ -1467,7 +1467,6 @@ namespace UIKit {
 
 	// NSInteger -> UITextInputTraits.h
 	/// <summary>The keyboard appearance.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIKeyboardAppearance : long {

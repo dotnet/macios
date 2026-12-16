@@ -46300,7 +46300,6 @@ P:WebKit.DomUIEvent.PageX
 P:WebKit.DomUIEvent.View
 P:WebKit.DomUIEvent.Which
 P:WebKit.DomWheelEvent.IsHorizontal
-P:WebKit.DomWheelEvent.WheelDelta
 P:WebKit.DomWheelEvent.WheelDeltaX
 P:WebKit.DomWheelEvent.WheelDeltaY
 P:WebKit.IIndexedContainer`1.Item(System.Int32)

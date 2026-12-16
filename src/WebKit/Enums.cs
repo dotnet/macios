@@ -19,14 +19,27 @@ namespace WebKit {
 		FontFace = 5,
 		/// <summary>An <c>@page</c> rule.</summary>
 		Page = 6,
+#if XAMCORE_5_0
+		/// <summary>An <c>@keyframes</c> rule.</summary>
+		Keyframes = 7,
+		/// <summary>A single keyframe rule inside an <c>@keyframes</c> rule.</summary>
+		Keyframe = 8,
+#else
 		/// <summary>An <c>@keyframes</c> rule. Older versions of WebKit used this value for CSS variables rules.</summary>
 		Variables = 7,
 		/// <summary>A single keyframe rule inside an <c>@keyframes</c> rule. Older versions of WebKit used this value for <c>@-webkit-keyframes</c> rules.</summary>
 		WebKitKeyFrames = 8,
 		/// <summary>Not used by current versions of WebKit. Older versions used this value for single keyframe rules.</summary>
 		WebKitKeyFrame = 9,
+#endif
 		/// <summary>An <c>@namespace</c> rule.</summary>
 		NamespaceRule = 10,
+#if XAMCORE_5_0
+		/// <summary>An <c>@supports</c> rule.</summary>
+		Supports = 12,
+		/// <summary>A <c>@-webkit-region</c> rule.</summary>
+		WebKitRegion = 16,
+#endif
 	}
 
 	/// <summary>Enumerates the kinds of CSS values in the legacy WebKit DOM API.</summary>
@@ -145,8 +158,14 @@ namespace WebKit {
 		Link = 4,
 		/// <summary>Allows the selection to be dragged.</summary>
 		Selection = 8,
+#if XAMCORE_5_0
+		/// <summary>Allows any of the other actions.</summary>
+		/// <remarks>This mask sets the low 32 bits, matching the native API.</remarks>
+		Any = uint.MaxValue,
+#else
 		/// <summary>Allows any of the other actions.</summary>
 		Any = UInt64.MaxValue,
+#endif
 	}
 
 	/// <summary>Enumerates the actions the destination of a drag in a legacy <c>WebView</c> can perform.</summary>
@@ -158,6 +177,15 @@ namespace WebKit {
 		None = 0,
 		/// <summary>Allows DHTML (such as JavaScript) to handle the drag.</summary>
 		DHTML = 1,
+#if XAMCORE_5_0
+		/// <summary>Allows the drag to edit an editable document.</summary>
+		Edit = 2,
+		/// <summary>Allows the drag to load a new page.</summary>
+		Load = 4,
+		/// <summary>Allows any of the other actions.</summary>
+		/// <remarks>This mask sets the low 32 bits, matching the native API.</remarks>
+		Any = uint.MaxValue,
+#else
 		/// <summary>Allows editable documents to be edited by the drag. Despite its name, this value matches <c>WebDragDestinationActionEdit</c> in the native API.</summary>
 		Image = 2,
 		/// <summary>Allows the drag to load a new page. Despite its name, this value matches <c>WebDragDestinationActionLoad</c> in the native API.</summary>
@@ -167,6 +195,7 @@ namespace WebKit {
 		Selection = 8,
 		/// <summary>Allows any of the other actions.</summary>
 		Any = UInt64.MaxValue,
+#endif
 	}
 
 	/// <summary>Enumerates the types of actions that can cause navigation in a legacy <c>WebView</c>.</summary>
@@ -203,8 +232,12 @@ namespace WebKit {
 	}
 
 	// Used as an 'int' parameter 
+#if XAMCORE_5_0
+	/// <summary>Enumerates the units of the scroll amount in a wheel event in the legacy WebKit DOM API.</summary>
+#else
 	/// <summary>Enumerates the units of the scroll amount in a wheel event in the legacy WebKit DOM API.</summary>
 	/// <remarks><c>DomWheelEvent.WheelDelta</c> returns a scroll amount, not one of these units, even though its type is <see cref="DomDelta" />. Cast it to <see langword="int" /> to get the scroll amount.</remarks>
+#endif
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Deprecated (PlatformName.MacOSX, 10, 14, message: "No longer supported.")]
 	public enum DomDelta : int {

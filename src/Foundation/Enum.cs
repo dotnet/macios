@@ -1307,19 +1307,19 @@ namespace Foundation {
 		ForUploading = 1 << 3,
 	}
 
-	/// <summary>An enumeration of options valid when changing the contents or attributes of a file or directory.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies the kind of change an <see cref="NSFileCoordinator" /> coordinates. Use at most one option; using none means updating the item normally.</summary>
 	[Flags]
 	[Native]
 	public enum NSFileCoordinatorWritingOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Coordinates deletion of the item and gives file presenters a chance to prepare for the deletion.</summary>
 		ForDeleting = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Coordinates a move or rename, including access to items inside a directory being moved.</summary>
 		ForMoving = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Asks affected file presenters to save their pending changes before the write proceeds.</summary>
 		ForMerging = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Coordinates replacing an item with a different item, rather than updating the existing item's contents.</summary>
 		ForReplacing = 8,
+		/// <summary>Coordinates a change to metadata that does not depend on the file contents, such as tags. For iCloud items, changes to contents or related metadata may not be preserved.</summary>
 		[MacCatalyst (13, 1)]
 		ContentIndependentMetadataOnly = 16,
 	}

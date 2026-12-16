@@ -1664,13 +1664,13 @@ namespace Metal {
 		RowLinearPvrtc = 1 << 2,
 	}
 
-	/// <summary>Enumerates CPU cache modes for resource mapping.</summary>
+	/// <summary>Specifies where resource data is stored and how the CPU and GPU can access it.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLStorageMode : ulong {
 		/// <summary>Indicates that both the CPU and GPU can access the location of the resource.</summary>
 		Shared = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Requires explicit synchronization between the CPU and GPU versions of the resource.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]

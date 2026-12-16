@@ -49548,7 +49548,6 @@ T:Metal.MTLSharedEventListener
 T:Metal.MTLSharedEventNotificationBlock
 T:Metal.MTLSharedTextureHandle
 T:Metal.MTLStageInputOutputDescriptor
-T:Metal.MTLStepFunction
 T:Metal.MTLStitchedLibraryDescriptor
 T:Metal.MTLTensorAuxiliaryPlaneDescriptor
 T:Metal.MTLTensorAuxiliaryPlaneDescriptorMap

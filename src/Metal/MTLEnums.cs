@@ -1908,26 +1908,27 @@ namespace Metal {
 		FloatRGB9E5 = 55,
 	}
 
+	/// <summary>Specifies when a shader fetches new attribute data from a buffer.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLStepFunction : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the same attribute data throughout the draw or dispatch.</summary>
 		Constant = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Advances the attribute data for each vertex.</summary>
 		PerVertex = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Advances the attribute data after the configured number of instances.</summary>
 		PerInstance = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Advances the attribute data for each tessellation patch.</summary>
 		PerPatch = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Advances the attribute data for each control point of a tessellation patch.</summary>
 		PerPatchControlPoint = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Selects attribute data using the thread's x coordinate in the grid.</summary>
 		ThreadPositionInGridX = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Selects attribute data using the thread's y coordinate in the grid.</summary>
 		ThreadPositionInGridY = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the thread's x coordinate in the grid to look up an index that selects the attribute data.</summary>
 		ThreadPositionInGridXIndexed = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the thread's y coordinate in the grid to look up an index that selects the attribute data.</summary>
 		ThreadPositionInGridYIndexed = 8,
 	}
 

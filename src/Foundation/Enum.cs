@@ -1582,25 +1582,25 @@ namespace Foundation {
 		Binary,
 	}
 
-	/// <summary>An enumeration of options ot be used when creating a bookmark.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies how to create bookmark data for an <see cref="NSUrl" />.</summary>
 	[Flags]
 	[Native]
 	public enum NSUrlBookmarkCreationOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>This option has no effect on bookmark resolution.</summary>
 		PreferFileIDResolution = 1 << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Stores less information to produce a potentially smaller bookmark, at the cost of fewer ways to resolve it.</summary>
 		MinimalBookmark = 1 << 9,
-		/// <summary>To be added.</summary>
+		/// <summary>Includes the data needed to save the bookmark to a bookmark file.</summary>
 		SuitableForBookmarkFile = 1 << 10,
-		/// <summary>To be added.</summary>
+		/// <summary>Creates a security-scoped bookmark so the sandboxed app can later regain access to the resource.</summary>
 		[NoiOS, NoTV]
 		[NoMacCatalyst]
 		WithSecurityScope = 1 << 11,
-		/// <summary>To be added.</summary>
+		/// <summary>Limits access through a security-scoped bookmark to reading the resource. Use with <see cref="WithSecurityScope" />.</summary>
 		[NoiOS, NoTV]
 		[NoMacCatalyst]
 		SecurityScopeAllowOnlyReadAccess = 1 << 12,
+		/// <summary>Does not embed an implicit security scope in the bookmark. This option does not apply to explicitly security-scoped bookmarks.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		CreationWithoutImplicitSecurityScope = 1 << 29,
 	}

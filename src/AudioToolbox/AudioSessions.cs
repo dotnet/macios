@@ -128,9 +128,9 @@ namespace AudioToolbox {
 
 	/// <summary>An enumeration whose values indicate whether the application should resume after an interruption.</summary>
 	public enum AudioSessionInterruptionType { // UInt32 AudioSessionInterruptionType
-		/// <summary>To be added.</summary>
+		/// <summary>Playback can resume when the interruption ends.</summary>
 		ShouldResume = 1769108333, // 'irsm'
-		/// <summary>To be added.</summary>
+		/// <summary>Playback should not automatically resume when the interruption ends.</summary>
 		ShouldNotResume = 561148781, // '!rsm'
 	}
 

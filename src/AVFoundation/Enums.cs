@@ -1349,66 +1349,81 @@ namespace AVFoundation {
 		Passthrough = 9, // AVAssetExportPresetPassthrough
 
 #if !XAMCORE_5_0
+		/// <summary>Refers to the 1920 × 1080 HEVC output settings preset, not the export session preset.</summary>
 		[MacCatalyst (13, 1)]
 		[Obsolete ("Use 'AVOutputSettingsPreset.PresetHevc1920x1080' instead if you're looking for the 'AVOutputSettingsPresetHEVC1920x1080' constant, or 'Hevc1920x1080' if you're looking for the 'AVAssetExportPresetHEVC1920x1080 constant.")]
 		[Field ("AVOutputSettingsPresetHEVC1920x1080")]
 		PresetHevc1920x1080 = 11,
 
+		/// <summary>Refers to the 3840 × 2160 HEVC output settings preset, not the export session preset.</summary>
 		[MacCatalyst (13, 1)]
 		[Obsolete ("Use 'AVOutputSettingsPreset.PresetHevc3840x2160' instead if you're looking for the 'AVOutputSettingsPresetHEVC3840x2160' constant, or 'Hevc3840x2160' if you're looking for the 'AVAssetExportPresetHEVC3840x2160' constant.")]
 		[Field ("AVOutputSettingsPresetHEVC3840x2160")]
 		PresetHevc3840x2160 = 12,
 #endif // !XAMCORE_5_0
 
+		/// <summary>Exports the highest-quality HEVC video and AAC audio at a size appropriate for the device.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAssetExportPresetHEVCHighestQuality")]
 		HevcHighestQuality,
 
+		/// <summary>Exports 3840 × 2160 HEVC video with AAC audio.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAssetExportPresetHEVC3840x2160")]
 		Hevc3840x2160,
 
+		/// <summary>Exports 1920 × 1080 HEVC video with AAC audio.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAssetExportPresetHEVC1920x1080")]
 		Hevc1920x1080,
 
+		/// <summary>Exports Apple ProRes 4444 video with linear PCM audio.</summary>
 		[NoTV, MacCatalyst (15, 0), iOS (15, 0)]
 		[Field ("AVAssetExportPresetAppleProRes4444LPCM")]
 		AppleProRes4444Lpcm,
 
+		/// <summary>Exports 1920 × 1080 HEVC video with an alpha channel and AAC audio.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAssetExportPresetHEVC1920x1080WithAlpha")]
 		Hevc1920x1080WithAlpha,
 
+		/// <summary>Exports 3840 × 2160 HEVC video with an alpha channel and AAC audio.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAssetExportPresetHEVC3840x2160WithAlpha")]
 		Hevc3840x2160WithAlpha,
 
+		/// <summary>Exports 7680 × 4320 HEVC video with AAC audio.</summary>
 		[NoTV, iOS (26, 0)]
 		[MacCatalyst (26, 0)]
 		[Field ("AVAssetExportPresetHEVC7680x4320")]
 		Hevc7680x4320,
 
+		/// <summary>Exports the highest-quality HEVC video with an alpha channel, plus AAC audio, at a size appropriate for the device.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVAssetExportPresetHEVCHighestQualityWithAlpha")]
 		HevcHighestQualityWithAlpha,
 
+		/// <summary>Exports multiview HEVC video at 960 × 960.</summary>
 		[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("AVAssetExportPresetMVHEVC960x960")]
 		MvHevc960x960,
 
+		/// <summary>Exports multiview HEVC video at 1440 × 1440.</summary>
 		[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
 		[Field ("AVAssetExportPresetMVHEVC1440x1440")]
 		MvHevc1440x1440,
 
+		/// <summary>Exports 4320 × 2160 HEVC video with AAC audio.</summary>
 		[MacCatalyst (26, 0), NoTV, Mac (26, 0), iOS (26, 0)]
 		[Field ("AVAssetExportPresetHEVC4320x2160")]
 		Hevc4320x2160,
 
+		/// <summary>Exports multiview HEVC video at 4320 × 4320.</summary>
 		[MacCatalyst (26, 0), NoTV, Mac (26, 0), iOS (26, 0)]
 		[Field ("AVAssetExportPresetMVHEVC4320x4320")]
 		MvHevc4320x4320,
 
+		/// <summary>Exports multiview HEVC video at 7680 × 7680.</summary>
 		[MacCatalyst (26, 0), NoTV, Mac (26, 0), iOS (26, 0)]
 		[Field ("AVAssetExportPresetMVHEVC7680x7680")]
 		MvHevc7680x7680,

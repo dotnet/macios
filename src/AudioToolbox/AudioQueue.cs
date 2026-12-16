@@ -294,18 +294,17 @@ namespace AudioToolbox {
 #endif // !(XAMCORE_5_0 && __MACOS__)
 
 	/// <summary>An enumeration whose values specify various parameters of an audio queue.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AudioQueueParameter : uint // UInt32 AudioQueueParameterID
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>The linear volume gain, from 0 (silent) to 1 (unchanged).</summary>
 		Volume = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The playback rate, from 0.5 to 2.0, where 1.0 is normal speed. Requires the time and pitch processor.</summary>
 		PlayRate = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The pitch shift, from -2400 to 2400 cents. Requires the spectral time and pitch algorithm.</summary>
 		Pitch = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The time in seconds over which subsequent volume changes take effect.</summary>
 		VolumeRampTime = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The mono pan position or stereo balance, from -1 (left) to 1 (right), with 0 centered. Has no effect on sources with more than two channels.</summary>
 		Pan = 13,
 	}
 

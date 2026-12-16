@@ -936,9 +936,10 @@
 
 		<!-- Validate that one of our native handlers are selected (if using a native handler), otherwise we end up with crashes (infinite recursion) at runtime. -->
 		<MacDevMessage
-			Error="true"
 			Condition="'$(UseNativeHttpHandler)' == 'true' And '$(_IsNSUrlSessionHandlerFeature)' != 'true' And '$(_IsCFNetworkHandlerFeature)' != 'true'"
-			ResourceName="E7152_InvalidMtouchHttpClientHandler" FormatArguments="$(MtouchHttpClientHandler)">
+			Error="true"
+			FormatArguments="$(MtouchHttpClientHandler)"
+			ResourceName="E7294">
 			<!-- Invalid value for 'MtouchHttpClientHandler' ('$(MtouchHttpClientHandler)', must be either 'NSUrlSessionHandler' or 'CFNetworkHandler' (or not set at all). -->
 		</MacDevMessage>
 
@@ -976,7 +977,6 @@
 		<!-- The partial-static registrar contains metadata tokens from the original platform assembly, so disable trimming for the platform assembly when using the partial-static registrar. -->
 		<MacDevMessage
 			Condition="'$(_RegistrarMode)' == 'partial-static' And '$(PublishTrimmed)' == 'true' And '%(ResolvedFileToPublish.Filename)' == '$(_PlatformAssemblyName)' And '%(ResolvedFileToPublish.Extension)' == '.dll' And '%(ResolvedFileToPublish.TrimMode)' != 'copy' And ('%(ResolvedFileToPublish.TrimMode)' != '' Or '$(TrimMode)' != 'copy')"
-			Code="MT7277"
 			FormatArguments="$(_PlatformAssemblyName).dll"
 			ResourceName="W7277"
 			Warning="true"
@@ -1408,7 +1408,7 @@
 	<Target Name="_VerifyValidProperties">
 		<MacDevMessage
 			Warning="true"
-			ResourceName="UseNativeHttpHandlerHasNoEffectOnMacOS"
+			ResourceName="W7263"
 			Condition="'$(_PlatformName)' == 'macOS' And '$(UseNativeHttpHandler)' == 'true'"
 			/>
 		<Error

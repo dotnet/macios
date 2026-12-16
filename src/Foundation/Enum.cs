@@ -553,7 +553,7 @@ namespace Foundation {
 
 	/// <summary>Enumerates error codes in the <c>NSCocoaErrorDomain</c> error domain.</summary>
 	public enum NSCocoaError : int {
-		/// <summary>No error.</summary>
+		/// <summary>The default value, numerically equal to <see cref="FileErrorMinimum" />. Cocoa does not define a success code in this error domain.</summary>
 		None,
 
 		/// <summary>The requested file does not exist.</summary>
@@ -610,13 +610,13 @@ namespace Foundation {
 		UserCancelled = 3072,
 		/// <summary>The requested feature is not supported.</summary>
 		FeatureUnsupported = 3328,
-		/// <summary>The executable could not be loaded.</summary>
+		/// <summary>The current process cannot load an executable of this type.</summary>
 		ExecutableNotLoadable = 3584,
 		/// <summary>The executable does not contain a compatible processor architecture.</summary>
 		ExecutableArchitectureMismatch = 3585,
 		/// <summary>The executable requires a different runtime.</summary>
 		ExecutableRuntimeMismatch = 3586,
-		/// <summary>An error occurred while loading the executable.</summary>
+		/// <summary>The executable could not be loaded for another reason, such as a problem with a library it depends on.</summary>
 		ExecutableLoad = 3587,
 		/// <summary>An error occurred while linking the executable.</summary>
 		ExecutableLink = 3588,

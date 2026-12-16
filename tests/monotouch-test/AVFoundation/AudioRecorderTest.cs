@@ -12,6 +12,37 @@ namespace MonoTouchFixtures.AVFoundation {
 	[TestFixture]
 	[Preserve (AllMembers = true)]
 	public class AudioRecorderTest {
+		[TestCase (0, 0)]
+		[TestCase (11, 0)]
+		[TestCase (12, 1)]
+		[TestCase (31, 1)]
+		[TestCase (12, -1)]
+		[TestCase (12, int.MaxValue)]
+		public void ChannelLayoutTruncatedData (int length, int channelCount)
+		{
+			var bytes = new byte [length];
+			if (length >= 12)
+				BitConverter.GetBytes (channelCount).CopyTo (bytes, 8);
+			using var data = NSData.FromArray (bytes);
+			using var dictionary = NSDictionary.FromObjectAndKey (data, AVAudioSettings.AVChannelLayoutKey);
+			var settings = new AudioSettings (dictionary);
+			Assert.Throws<InvalidOperationException> (() => { var layout = settings.ChannelLayout; });
+		}
+
+		[TestCase (12, 0)]
+		[TestCase (32, 1)]
+		public void ChannelLayoutCompleteData (int length, int channelCount)
+		{
+			var bytes = new byte [length];
+			BitConverter.GetBytes (channelCount).CopyTo (bytes, 8);
+			using var data = NSData.FromArray (bytes);
+			using var dictionary = NSDictionary.FromObjectAndKey (data, AVAudioSettings.AVChannelLayoutKey);
+			var settings = new AudioSettings (dictionary);
+			var layout = settings.ChannelLayout;
+			Assert.That (layout, Is.Not.Null, "Layout");
+			Assert.That (layout.Channels.Length, Is.EqualTo (channelCount), "Channel count");
+		}
+
 		[Test]
 		public void ChannelLayoutRoundTrip ()
 		{

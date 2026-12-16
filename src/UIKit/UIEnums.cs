@@ -2626,7 +2626,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates the types of blur effect supported by <see cref="UIKit.UIBlurEffect" />.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <related type="article" href="https://blog.xamarin.com/adding-view-effects-in-ios-8/">Adding View Effects in iOS 8</related>
 	[Native]
 	[MacCatalyst (13, 1)]
@@ -2647,48 +2646,63 @@ namespace UIKit {
 		/// <summary>The blur effect adapts to the style of UI so that it is noticeable.</summary>
 		[MacCatalyst (13, 1)]
 		Prominent = 5,
+		/// <summary>An ultra-thin material blur that adapts to the current interface appearance.</summary>
 		[NoTV]
 		[MacCatalyst (13, 1)]
 		SystemUltraThinMaterial,
+		/// <summary>A thin material blur that adapts to the current interface appearance.</summary>
 		[NoTV]
 		[MacCatalyst (13, 1)]
 		SystemThinMaterial,
+		/// <summary>A standard material blur that adapts to the current interface appearance.</summary>
 		[NoTV]
 		[MacCatalyst (13, 1)]
 		SystemMaterial,
+		/// <summary>A thick material blur that adapts to the current interface appearance.</summary>
 		[NoTV]
 		[MacCatalyst (13, 1)]
 		SystemThickMaterial,
+		/// <summary>A material blur for bars and other interface chrome that adapts to the current interface appearance.</summary>
 		[NoTV]
 		[MacCatalyst (13, 1)]
 		SystemChromeMaterial,
+		/// <summary>An ultra-thin material blur that always uses the light appearance.</summary>
 		[NoTV]
 		[MacCatalyst (13, 1)]
 		SystemUltraThinMaterialLight,
+		/// <summary>A thin material blur that always uses the light appearance.</summary>
 		[NoTV]
 		[MacCatalyst (13, 1)]
 		SystemThinMaterialLight,
+		/// <summary>A standard material blur that always uses the light appearance.</summary>
 		[NoTV]
 		[MacCatalyst (13, 1)]
 		SystemMaterialLight,
+		/// <summary>A thick material blur that always uses the light appearance.</summary>
 		[NoTV]
 		[MacCatalyst (13, 1)]
 		SystemThickMaterialLight,
+		/// <summary>A material blur for bars and other interface chrome that always uses the light appearance.</summary>
 		[NoTV]
 		[MacCatalyst (13, 1)]
 		SystemChromeMaterialLight,
+		/// <summary>An ultra-thin material blur that always uses the dark appearance.</summary>
 		[NoTV]
 		[MacCatalyst (13, 1)]
 		SystemUltraThinMaterialDark,
+		/// <summary>A thin material blur that always uses the dark appearance.</summary>
 		[NoTV]
 		[MacCatalyst (13, 1)]
 		SystemThinMaterialDark,
+		/// <summary>A standard material blur that always uses the dark appearance.</summary>
 		[NoTV]
 		[MacCatalyst (13, 1)]
 		SystemMaterialDark,
+		/// <summary>A thick material blur that always uses the dark appearance.</summary>
 		[NoTV]
 		[MacCatalyst (13, 1)]
 		SystemThickMaterialDark,
+		/// <summary>A material blur for bars and other interface chrome that always uses the dark appearance.</summary>
 		[NoTV]
 		[MacCatalyst (13, 1)]
 		SystemChromeMaterialDark,

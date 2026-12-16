@@ -148,7 +148,7 @@ namespace Foundation {
 		CanInteract = 0x00000020, // kAECanInteract,
 		/// <summary>Directs the target app to interact with the user whenever appropriate.</summary>
 		AlwaysInteract = 0x00000030, // kAEAlwaysInteract,
-		/// <summary>Allows a change to the frontmost app for user interaction.</summary>
+		/// <summary>Allows the target app to come to the foreground for user interaction.</summary>
 		CanSwitchLayer = 0x00000040, // kAECanSwitchLayer,
 		/// <summary>Prevents the event from being recorded.</summary>
 		DontRecord = 0x00001000, // kAEDontRecord,

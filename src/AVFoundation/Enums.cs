@@ -654,7 +654,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>An enumeration whose values specify various errors relating to <see cref="AVFoundation.AVAudioSession" />s.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	// NSInteger - AVAudioSession.h
@@ -686,7 +685,9 @@ namespace AVFoundation {
 		ResourceNotAvailable = 0x21726573, // '!res'
 		/// <summary>Indicates that an unspecified error occurred.</summary>
 		Unspecified = 0x77686174, // 'what'
+		/// <summary>The operation failed because the audio session no longer exists.</summary>
 		ExpiredSession = 0x21736573, // '!ses'
+		/// <summary>The operation failed because the audio session isn't active.</summary>
 		SessionNotActive = 0x696e6163, // 'inac'
 	}
 

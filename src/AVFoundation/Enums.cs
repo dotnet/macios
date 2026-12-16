@@ -1182,8 +1182,7 @@ namespace AVFoundation {
 		Forever = -1,
 	}
 
-	/// <summary>Enumerates allowable time <see cref="AVFoundation.AVPlayer.TimeControlStatus" /> values.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Indicates whether a player is paused, playing, or waiting to play.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVPlayerTimeControlStatus : long {

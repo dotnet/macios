@@ -1194,13 +1194,14 @@ namespace AVFoundation {
 		Playing,
 	}
 
+	/// <summary>Controls whether an audio session presents input and output in the same real-time I/O callback.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudioSessionIOType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Lets the system choose how to present input and output.</summary>
 		NotSpecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Requests that input and output be presented in the same real-time I/O callback.</summary>
 		Aggregated = 1,
 	}
 

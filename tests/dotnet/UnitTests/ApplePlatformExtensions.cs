@@ -53,6 +53,8 @@ namespace Xamarin.Utils {
 		[TestCase (ApplePlatform.MacOSX)]
 		public void DefaultLibraryTargetPlatformVersionIsSupported (ApplePlatform platform)
 		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+
 			var platformName = platform.AsString ().ToUpperInvariant ();
 			var version = platform.GetDefaultTargetPlatformVersionLibrary ();
 			Assert.That (Configuration.GetVariable ($"{platformName}_TARGET_PLATFORM_VERSION_LIBRARY", ""), Is.EqualTo (version), "Configured default");

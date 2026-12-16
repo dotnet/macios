@@ -1186,7 +1186,6 @@ namespace UIKit {
 
 	// NSInteger -> UITextField.h
 	/// <summary>An enumeration of visual styles for text borders.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UITextBorderStyle : long {

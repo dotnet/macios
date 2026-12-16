@@ -2164,7 +2164,6 @@ namespace UIKit {
 	// This is not an enum in ObjC but several fields exported (and we have them too)
 	// Unit tests (ViewTest.cs) already ensure we expose the same value as iOS returns
 	/// <summary>An enumeration whose values can be used as flags for <see cref="UIKit.UIView.AccessibilityTraits" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	public enum UIAccessibilityTrait : long {
 		/// <summary>The accessibility element has no traits.</summary>

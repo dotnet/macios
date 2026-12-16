@@ -152,14 +152,6 @@ F:AVFoundation.AVMetadataObjectType.MicroQRCode
 F:AVFoundation.AVMetadataObjectType.SalientObject
 F:AVFoundation.AVSampleCursorAudioDependencyInfo.IsIndependentlyDecodable
 F:AVFoundation.AVSampleCursorAudioDependencyInfo.PacketRefreshCount
-F:AVFoundation.AVVideoCodecType.AppleProRes422HQ
-F:AVFoundation.AVVideoCodecType.AppleProRes422LT
-F:AVFoundation.AVVideoCodecType.AppleProRes422Proxy
-F:AVFoundation.AVVideoCodecType.AppleProRes4444XQ
-F:AVFoundation.AVVideoCodecType.AppleProResRaw
-F:AVFoundation.AVVideoCodecType.AppleProResRawHQ
-F:AVFoundation.AVVideoCodecType.HevcWithAlpha
-F:AVFoundation.AVVideoCodecType.JpegXl
 F:BrowserEngineKit.BEDirectionalTextRange.Length
 F:BrowserEngineKit.BEDirectionalTextRange.Offset
 F:CallKit.CXErrorCode.InvalidArgument

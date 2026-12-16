@@ -1748,57 +1748,64 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Constants for known video codecs.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (15, 0)]
 	public enum AVVideoCodecType {
-		/// <summary>To be added.</summary>
+		/// <summary>The H.264 video codec.</summary>
 		[Field ("AVVideoCodecTypeH264")]
 		H264 = 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>JPEG compression for individual video frames.</summary>
 		[Field ("AVVideoCodecTypeJPEG")]
 		Jpeg = 1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The standard Apple ProRes 422 codec for 4:2:2 video.</summary>
 		[Field ("AVVideoCodecTypeAppleProRes422")]
 		AppleProRes422 = 3,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The Apple ProRes codec for 4:4:4 video with optional alpha.</summary>
 		[Field ("AVVideoCodecTypeAppleProRes4444")]
 		AppleProRes4444 = 4,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The High Efficiency Video Coding (HEVC, or H.265) codec.</summary>
 		[Field ("AVVideoCodecTypeHEVC")]
 		Hevc = 5,
 
+		/// <summary>The higher-bit-rate variant of Apple ProRes 422.</summary>
 		[MacCatalyst (15, 0)]
 		[Field ("AVVideoCodecTypeAppleProRes422HQ")]
 		AppleProRes422HQ = 6,
 
+		/// <summary>The lower-bit-rate variant of Apple ProRes 422.</summary>
 		[MacCatalyst (15, 0)]
 		[Field ("AVVideoCodecTypeAppleProRes422LT")]
 		AppleProRes422LT = 7,
 
+		/// <summary>The low-bit-rate Apple ProRes 422 variant intended for offline editing.</summary>
 		[MacCatalyst (15, 0)]
 		[Field ("AVVideoCodecTypeAppleProRes422Proxy")]
 		AppleProRes422Proxy = 8,
 
+		/// <summary>The HEVC codec with support for an alpha channel.</summary>
 		[MacCatalyst (15, 0)]
 		[Field ("AVVideoCodecTypeHEVCWithAlpha")]
 		HevcWithAlpha = 9,
 
+		/// <summary>The higher-bit-rate variant of Apple ProRes 4444.</summary>
 		[TV (18, 0), MacCatalyst (18, 0), Mac (15, 0), iOS (18, 0)]
 		[Field ("AVVideoCodecTypeAppleProRes4444XQ")]
 		AppleProRes4444XQ = 10,
 
+		/// <summary>The JPEG XL image codec.</summary>
 		[TV (18, 0), MacCatalyst (18, 0), Mac (15, 0), iOS (18, 0)]
 		[Field ("AVVideoCodecTypeJPEGXL")]
 		JpegXl = 11,
 
+		/// <summary>The Apple ProRes RAW codec for camera sensor data.</summary>
 		[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("AVVideoCodecTypeAppleProResRAW")]
 		AppleProResRaw = 12,
 
+		/// <summary>The higher-bit-rate variant of Apple ProRes RAW.</summary>
 		[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("AVVideoCodecTypeAppleProResRAWHQ")]
 		AppleProResRawHQ = 13,

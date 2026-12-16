@@ -26,9 +26,7 @@ using System.ComponentModel;
 
 namespace AVFoundation {
 
-	/// <summary>Represents sample rate conversion quality used by audio encoder.</summary>
-	/// <remarks>
-	///     </remarks>
+	/// <summary>Specifies a quality setting for audio encoding or sample rate conversion.</summary>
 	[Native]
 	// NSInteger - AVAudioSettings.h
 	public enum AVAudioQuality : long {

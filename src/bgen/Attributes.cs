@@ -146,6 +146,41 @@ public class BaseTypeAttribute : Attribute {
 	public bool IsStubClass { get; set; }
 }
 
+/// <summary>Generates enumerable support for an Objective-C type that implements NSFastEnumeration.</summary>
+/// <remarks>
+///   <para>Apply this attribute to a class or protocol binding definition to generate typed and non-generic enumeration.</para>
+///   <para>The native type must already implement NSFastEnumeration; this attribute does not add native protocol support.</para>
+/// </remarks>
+[AttributeUsage (AttributeTargets.Interface)]
+public class NSFastEnumerationAttribute : Attribute {
+	/// <summary>Uses <c>Foundation.NSObject</c> as the element type.</summary>
+	public NSFastEnumerationAttribute ()
+	{
+	}
+
+	/// <summary>Uses the specified native object or protocol type as the element type.</summary>
+	/// <param name="elementType">The managed type of each enumerated object.</param>
+	public NSFastEnumerationAttribute (Type elementType)
+	{
+		ElementType = elementType;
+	}
+
+	/// <summary>Uses a generic parameter of the binding as the element type.</summary>
+	/// <param name="genericParameterName">The name of the generic element type parameter.</param>
+	public NSFastEnumerationAttribute (string genericParameterName)
+	{
+		GenericParameterName = genericParameterName;
+	}
+
+	/// <summary>Gets the managed element type, or <see langword="null"/> when not specified.</summary>
+	/// <value>The explicitly specified element type. When neither an element type nor a generic parameter name is specified, enumeration uses <c>Foundation.NSObject</c>.</value>
+	public Type? ElementType { get; }
+
+	/// <summary>Gets the generic element parameter name, or <see langword="null"/> when not specified.</summary>
+	/// <value>The name of the binding's generic type parameter used for enumerated elements.</value>
+	public string? GenericParameterName { get; }
+}
+
 //
 // Used for methods that invoke other targets, not this.Handle
 //

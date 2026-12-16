@@ -562,7 +562,7 @@
 		<value>ビットコードは有効になっていますが、Xcode 14 以降では Bitcode がサポートされていないため、無効になっています。プロジェクト ファイルから 'MtouchEnableBitcode' プロパティを削除して、ビットコードを無効にしてください。</value>
 	</data>
   <data name="MX0187" xml:space="preserve">
-		<value>Invalid {0} value '{1}'.</value>
+		<value>{0} の値が無効です ('{1}')。</value>
 	</data>
   <data name="MX1009" xml:space="preserve">
 		<value>アセンブリ '{0}' を '{1}' にコピーできませんでした: {2}</value>
@@ -1366,7 +1366,7 @@
 		<value>フレームワーク '{0}' に対してリンクしています。これは Mac App Store により禁止 (拒否) されています</value>
 	</data>
   <data name="MX5222" xml:space="preserve">
-		<value>ネイティブ リンカーが実行できませんでした: {0}。https://github.com/dotnet/macios/issues/new でバグ レポートを提出してください
+		<value>ネイティブ リンカー {0} を実行できませんでした。https://github.com/dotnet/macios/issues/new でバグ レポートを提出してください
  		</value>
 	</data>
   <data name="MX5223" xml:space="preserve">

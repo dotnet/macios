@@ -30,6 +30,24 @@ namespace Xamarin.MacDev.Tasks {
 				"[assembly: ObjCRuntime.LinkWith (Frameworks = \"Foundation ScriptingBridge\", SmartLink = true, WeakFrameworks = \"AppKit\", LinkerFlags = \"-lz\")]" + System.Environment.NewLine), "LinkWith");
 		}
 
+		[Test]
+		public void TabSeparatedFrameworks ()
+		{
+			var framework = new TaskItem ("/System/Library/Frameworks/ScriptingBridge.framework");
+			framework.SetMetadata ("Kind", "Framework");
+			framework.SetMetadata ("Frameworks", "Foundation\tAppKit");
+			framework.SetMetadata ("WeakFrameworks", "ScreenSaver\tWebKit");
+			var task = CreateTask<PrepareSystemFrameworkReferences> ();
+			task.IntermediateOutputPath = Cache.CreateTemporaryDirectory ();
+			task.NativeReferences = [framework];
+
+			ExecuteTask (task);
+
+			var attributes = task.LinkWithAttributes ?? throw new AssertionException ("No generated attributes");
+			Assert.That (File.ReadAllText (attributes.ItemSpec), Is.EqualTo (
+				"[assembly: ObjCRuntime.LinkWith (Frameworks = \"Foundation AppKit ScriptingBridge\", SmartLink = true, WeakFrameworks = \"ScreenSaver WebKit\")]" + System.Environment.NewLine), "Normalized framework lists");
+		}
+
 		[TestCase ("\n", "\\n")]
 		[TestCase ("\r", "\\r")]
 		[TestCase ("\r\n", "\\r\\n")]

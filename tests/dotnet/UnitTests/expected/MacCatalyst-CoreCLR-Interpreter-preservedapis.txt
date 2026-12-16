@@ -2387,58 +2387,71 @@ System.Private.CoreLib.dll:Interop/Globalization/TimeZoneDisplayNameType Interop
 System.Private.CoreLib.dll:Interop/Globalization/TimeZoneDisplayNameType Interop/Globalization/TimeZoneDisplayNameType::GenericLocation
 System.Private.CoreLib.dll:Interop/Globalization/TimeZoneDisplayNameType Interop/Globalization/TimeZoneDisplayNameType::Standard
 System.Private.CoreLib.dll:Interop/Globalization/TimeZoneDisplayNameType Interop/Globalization/TimeZoneDisplayNameType::TimeZoneName
+System.Private.CoreLib.dll:Interop/PollEvent
+System.Private.CoreLib.dll:Interop/PollEvents
+System.Private.CoreLib.dll:Interop/PollEvents Interop/PollEvent::Events
+System.Private.CoreLib.dll:Interop/PollEvents Interop/PollEvent::TriggeredEvents
+System.Private.CoreLib.dll:Interop/PollEvents Interop/PollEvents::POLLERR
+System.Private.CoreLib.dll:Interop/PollEvents Interop/PollEvents::POLLHUP
+System.Private.CoreLib.dll:Interop/PollEvents Interop/PollEvents::POLLIN
+System.Private.CoreLib.dll:Interop/PollEvents Interop/PollEvents::POLLNONE
+System.Private.CoreLib.dll:Interop/PollEvents Interop/PollEvents::POLLNVAL
+System.Private.CoreLib.dll:Interop/PollEvents Interop/PollEvents::POLLOUT
+System.Private.CoreLib.dll:Interop/PollEvents Interop/PollEvents::POLLPRI
 System.Private.CoreLib.dll:Interop/Range
 System.Private.CoreLib.dll:Interop/Sys
 System.Private.CoreLib.dll:Interop/Sys..cctor()
 System.Private.CoreLib.dll:Interop/Sys.<Close>g____PInvoke|12_0(System.IntPtr)
-System.Private.CoreLib.dll:Interop/Sys.<CloseDir>g____PInvoke|116_0(System.IntPtr)
+System.Private.CoreLib.dll:Interop/Sys.<CloseDir>g____PInvoke|115_0(System.IntPtr)
 System.Private.CoreLib.dll:Interop/Sys.<FAllocate>g____PInvoke|101_0(System.IntPtr, System.Int64, System.Int64)
 System.Private.CoreLib.dll:Interop/Sys.<FileSystemSupportsLocking>g____PInvoke|23_0(System.IntPtr, Interop/Sys/LockOperations, System.Int32)
 System.Private.CoreLib.dll:Interop/Sys.<FLock>g____PInvoke|25_0(System.IntPtr, Interop/Sys/LockOperations)
 System.Private.CoreLib.dll:Interop/Sys.<FLock>g____PInvoke|26_0(System.IntPtr, Interop/Sys/LockOperations)
-System.Private.CoreLib.dll:Interop/Sys.<FStat>g____PInvoke|125_0(System.IntPtr, Interop/Sys/FileStatus*)
+System.Private.CoreLib.dll:Interop/Sys.<FStat>g____PInvoke|124_0(System.IntPtr, Interop/Sys/FileStatus*)
 System.Private.CoreLib.dll:Interop/Sys.<FSync>g____PInvoke|27_0(System.IntPtr)
 System.Private.CoreLib.dll:Interop/Sys.<FTruncate>g____PInvoke|28_0(System.IntPtr, System.Int64)
 System.Private.CoreLib.dll:Interop/Sys.<GetCpuUtilization>g____PInvoke|30_0(Interop/Sys/ProcessCpuInformation*)
 System.Private.CoreLib.dll:Interop/Sys.<GetCwd>g____PInvoke|35_0(System.Byte*, System.Int32)
 System.Private.CoreLib.dll:Interop/Sys.<GetDefaultTimeZone>g____PInvoke|38_0()
-System.Private.CoreLib.dll:Interop/Sys.<GetGroups>g____PInvoke|149_0(System.Int32, System.UInt32*)
+System.Private.CoreLib.dll:Interop/Sys.<GetGroups>g____PInvoke|147_0(System.Int32, System.UInt32*)
 System.Private.CoreLib.dll:Interop/Sys.<LowLevelMonitor_TimedWait>g____PInvoke|70_0(System.IntPtr, System.Int32)
 System.Private.CoreLib.dll:Interop/Sys.<LSeek>g____PInvoke|73_0(System.IntPtr, System.Int64, Interop/Sys/SeekWhence)
-System.Private.CoreLib.dll:Interop/Sys.<LStat>g____PInvoke|129_0(System.Byte*, Interop/Sys/FileStatus*)
+System.Private.CoreLib.dll:Interop/Sys.<LStat>g____PInvoke|128_0(System.Byte*, Interop/Sys/FileStatus*)
 System.Private.CoreLib.dll:Interop/Sys.<Open>g____PInvoke|94_0(System.Byte*, Interop/Sys/OpenFlags, System.Int32)
-System.Private.CoreLib.dll:Interop/Sys.<OpenDir>g____PInvoke|114_0(System.Byte*)
+System.Private.CoreLib.dll:Interop/Sys.<OpenDir>g____PInvoke|113_0(System.Byte*)
 System.Private.CoreLib.dll:Interop/Sys.<PosixFAdvise>g____PInvoke|100_0(System.IntPtr, System.Int64, System.Int64, Interop/Sys/FileAdvice)
 System.Private.CoreLib.dll:Interop/Sys.<PRead>g____PInvoke|102_0(System.IntPtr, System.Byte*, System.Int32, System.Int64)
 System.Private.CoreLib.dll:Interop/Sys.<PReadV>g____PInvoke|104_0(System.IntPtr, Interop/Sys/IOVector*, System.Int32, System.Int64)
 System.Private.CoreLib.dll:Interop/Sys.<PWrite>g____PInvoke|105_0(System.IntPtr, System.Byte*, System.Int32, System.Int64)
 System.Private.CoreLib.dll:Interop/Sys.<PWriteV>g____PInvoke|106_0(System.IntPtr, Interop/Sys/IOVector*, System.Int32, System.Int64)
 System.Private.CoreLib.dll:Interop/Sys.<Read>g____PInvoke|109_0(System.IntPtr, System.Byte*, System.Int32)
-System.Private.CoreLib.dll:Interop/Sys.<ReadFromNonblocking>g____PInvoke|110_0(System.IntPtr, System.Byte*, System.Int32)
-System.Private.CoreLib.dll:Interop/Sys.<ReadLink>g____PInvoke|117_0(System.Byte*, System.Byte*, System.Int32)
+System.Private.CoreLib.dll:Interop/Sys.<ReadLink>g____PInvoke|116_0(System.Byte*, System.Byte*, System.Int32)
 System.Private.CoreLib.dll:Interop/Sys.<ReadV>g____PInvoke|103_0(System.IntPtr, Interop/Sys/IOVector*, System.Int32)
-System.Private.CoreLib.dll:Interop/Sys.<SearchPathTempDirectory>g____PInvoke|159_0()
-System.Private.CoreLib.dll:Interop/Sys.<Stat>g____PInvoke|126_0(System.Byte*, Interop/Sys/FileStatus*)
-System.Private.CoreLib.dll:Interop/Sys.<Stat>g____PInvoke|128_0(System.Byte*, Interop/Sys/FileStatus*)
-System.Private.CoreLib.dll:Interop/Sys.<Unlink>g____PInvoke|137_0(System.Byte*)
-System.Private.CoreLib.dll:Interop/Sys.<Write>g____PInvoke|143_0(System.IntPtr, System.Byte*, System.Int32)
-System.Private.CoreLib.dll:Interop/Sys.<WriteToNonblocking>g____PInvoke|145_0(System.IntPtr, System.Byte*, System.Int32)
-System.Private.CoreLib.dll:Interop/Sys.<WriteV>g____PInvoke|111_0(System.IntPtr, Interop/Sys/IOVector*, System.Int32)
+System.Private.CoreLib.dll:Interop/Sys.<SearchPathTempDirectory>g____PInvoke|157_0()
+System.Private.CoreLib.dll:Interop/Sys.<Stat>g____PInvoke|125_0(System.Byte*, Interop/Sys/FileStatus*)
+System.Private.CoreLib.dll:Interop/Sys.<Stat>g____PInvoke|127_0(System.Byte*, Interop/Sys/FileStatus*)
+System.Private.CoreLib.dll:Interop/Sys.<Unlink>g____PInvoke|136_0(System.Byte*)
+System.Private.CoreLib.dll:Interop/Sys.<Write>g____PInvoke|142_0(System.IntPtr, System.Byte*, System.Int32)
+System.Private.CoreLib.dll:Interop/Sys.<WriteV>g____PInvoke|110_0(System.IntPtr, Interop/Sys/IOVector*, System.Int32)
 System.Private.CoreLib.dll:Interop/Sys.AlignedAlloc(System.UIntPtr, System.UIntPtr)
 System.Private.CoreLib.dll:Interop/Sys.AlignedFree(System.Void*)
 System.Private.CoreLib.dll:Interop/Sys.Calloc(System.UIntPtr, System.UIntPtr)
 System.Private.CoreLib.dll:Interop/Sys.CanGetHiddenFlag()
 System.Private.CoreLib.dll:Interop/Sys.Close(System.IntPtr)
 System.Private.CoreLib.dll:Interop/Sys.CloseDir(System.IntPtr)
+System.Private.CoreLib.dll:Interop/Sys.CloseHandleEventPort(System.IntPtr)
 System.Private.CoreLib.dll:Interop/Sys.ConvertErrorPalToPlatform(Interop/Error)
 System.Private.CoreLib.dll:Interop/Sys.ConvertErrorPlatformToPal(System.Int32)
 System.Private.CoreLib.dll:Interop/Sys.CreateAutoreleasePool()
+System.Private.CoreLib.dll:Interop/Sys.CreateHandleEventBuffer(System.Int32, Interop/Sys/HandleEvent**)
+System.Private.CoreLib.dll:Interop/Sys.CreateHandleEventPort(System.IntPtr*)
 System.Private.CoreLib.dll:Interop/Sys.DrainAutoreleasePool(System.IntPtr)
 System.Private.CoreLib.dll:Interop/Sys.FAllocate(Microsoft.Win32.SafeHandles.SafeFileHandle, System.Int64, System.Int64)
 System.Private.CoreLib.dll:Interop/Sys.FileSystemSupportsLocking(Microsoft.Win32.SafeHandles.SafeFileHandle, Interop/Sys/LockOperations, System.Boolean)
 System.Private.CoreLib.dll:Interop/Sys.FLock(Microsoft.Win32.SafeHandles.SafeFileHandle, Interop/Sys/LockOperations)
 System.Private.CoreLib.dll:Interop/Sys.FLock(System.IntPtr, Interop/Sys/LockOperations)
 System.Private.CoreLib.dll:Interop/Sys.Free(System.Void*)
+System.Private.CoreLib.dll:Interop/Sys.FreeHandleEventBuffer(Interop/Sys/HandleEvent*)
 System.Private.CoreLib.dll:Interop/Sys.FStat(System.Runtime.InteropServices.SafeHandle, out Interop/Sys/FileStatus&)
 System.Private.CoreLib.dll:Interop/Sys.FSync(Microsoft.Win32.SafeHandles.SafeFileHandle)
 System.Private.CoreLib.dll:Interop/Sys.FTruncate(Microsoft.Win32.SafeHandles.SafeFileHandle, System.Int64)
@@ -2473,6 +2486,8 @@ System.Private.CoreLib.dll:Interop/Sys.LStat(System.ReadOnlySpan`1<System.Char>,
 System.Private.CoreLib.dll:Interop/Sys.Malloc(System.UIntPtr)
 System.Private.CoreLib.dll:Interop/Sys.Open(System.String, Interop/Sys/OpenFlags, System.Int32)
 System.Private.CoreLib.dll:Interop/Sys.OpenDir(System.String)
+System.Private.CoreLib.dll:Interop/Sys.Poll(Interop/PollEvent*, System.UInt32, System.Int32, System.UInt32*)
+System.Private.CoreLib.dll:Interop/Sys.Poll(System.Runtime.InteropServices.SafeHandle, Interop/PollEvents, System.Int32, out Interop/PollEvents&)
 System.Private.CoreLib.dll:Interop/Sys.PosixFAdvise(Microsoft.Win32.SafeHandles.SafeFileHandle, System.Int64, System.Int64, Interop/Sys/FileAdvice)
 System.Private.CoreLib.dll:Interop/Sys.PRead(System.Runtime.InteropServices.SafeHandle, System.Byte*, System.Int32, System.Int64)
 System.Private.CoreLib.dll:Interop/Sys.PReadV(System.Runtime.InteropServices.SafeHandle, Interop/Sys/IOVector*, System.Int32, System.Int64)
@@ -2480,7 +2495,6 @@ System.Private.CoreLib.dll:Interop/Sys.PWrite(System.Runtime.InteropServices.Saf
 System.Private.CoreLib.dll:Interop/Sys.PWriteV(System.Runtime.InteropServices.SafeHandle, Interop/Sys/IOVector*, System.Int32, System.Int64)
 System.Private.CoreLib.dll:Interop/Sys.Read(System.Runtime.InteropServices.SafeHandle, System.Byte*, System.Int32)
 System.Private.CoreLib.dll:Interop/Sys.ReadDir(System.IntPtr, Interop/Sys/DirectoryEntry*)
-System.Private.CoreLib.dll:Interop/Sys.ReadFromNonblocking(System.Runtime.InteropServices.SafeHandle, System.Byte*, System.Int32)
 System.Private.CoreLib.dll:Interop/Sys.ReadLink(System.ReadOnlySpan`1<System.Char>, System.Byte&, System.Int32)
 System.Private.CoreLib.dll:Interop/Sys.ReadLink(System.ReadOnlySpan`1<System.Char>)
 System.Private.CoreLib.dll:Interop/Sys.ReadV(System.Runtime.InteropServices.SafeHandle, Interop/Sys/IOVector*, System.Int32)
@@ -2491,9 +2505,10 @@ System.Private.CoreLib.dll:Interop/Sys.Stat(System.ReadOnlySpan`1<System.Char>, 
 System.Private.CoreLib.dll:Interop/Sys.Stat(System.String, out Interop/Sys/FileStatus&)
 System.Private.CoreLib.dll:Interop/Sys.StrError(System.Int32)
 System.Private.CoreLib.dll:Interop/Sys.StrErrorR(System.Int32, System.Byte*, System.Int32)
+System.Private.CoreLib.dll:Interop/Sys.TryChangeHandleEventRegistration(System.IntPtr, System.IntPtr, Interop/Sys/HandleEvents, Interop/Sys/HandleEvents, System.IntPtr)
 System.Private.CoreLib.dll:Interop/Sys.Unlink(System.String)
+System.Private.CoreLib.dll:Interop/Sys.WaitForHandleEvents(System.IntPtr, Interop/Sys/HandleEvent*, System.Int32*)
 System.Private.CoreLib.dll:Interop/Sys.Write(System.Runtime.InteropServices.SafeHandle, System.Byte*, System.Int32)
-System.Private.CoreLib.dll:Interop/Sys.WriteToNonblocking(System.Runtime.InteropServices.SafeHandle, System.Byte*, System.Int32)
 System.Private.CoreLib.dll:Interop/Sys.WriteV(System.Runtime.InteropServices.SafeHandle, Interop/Sys/IOVector*, System.Int32)
 System.Private.CoreLib.dll:Interop/Sys/DirectoryEntry
 System.Private.CoreLib.dll:Interop/Sys/DirectoryEntry System.IO.Enumeration.FileSystemEntry::_directoryEntry
@@ -2501,7 +2516,9 @@ System.Private.CoreLib.dll:Interop/Sys/DirectoryEntry System.IO.Enumeration.File
 System.Private.CoreLib.dll:Interop/Sys/DirectoryEntry.GetName(System.Span`1<System.Char>)
 System.Private.CoreLib.dll:Interop/Sys/Fcntl
 System.Private.CoreLib.dll:Interop/Sys/Fcntl.<GetIsNonBlocking>g____PInvoke|2_0(System.IntPtr, System.Int32*)
+System.Private.CoreLib.dll:Interop/Sys/Fcntl.<SetIsNonBlocking>g____PInvoke|1_0(System.IntPtr, System.Int32)
 System.Private.CoreLib.dll:Interop/Sys/Fcntl.GetIsNonBlocking(System.Runtime.InteropServices.SafeHandle, out System.Boolean&)
+System.Private.CoreLib.dll:Interop/Sys/Fcntl.SetIsNonBlocking(System.Runtime.InteropServices.SafeHandle, System.Int32)
 System.Private.CoreLib.dll:Interop/Sys/FileAdvice
 System.Private.CoreLib.dll:Interop/Sys/FileAdvice Interop/Sys/FileAdvice::POSIX_FADV_DONTNEED
 System.Private.CoreLib.dll:Interop/Sys/FileAdvice Interop/Sys/FileAdvice::POSIX_FADV_NOREUSE
@@ -2515,6 +2532,17 @@ System.Private.CoreLib.dll:Interop/Sys/FileStatusFlags
 System.Private.CoreLib.dll:Interop/Sys/FileStatusFlags Interop/Sys/FileStatus::Flags
 System.Private.CoreLib.dll:Interop/Sys/FileStatusFlags Interop/Sys/FileStatusFlags::HasBirthTime
 System.Private.CoreLib.dll:Interop/Sys/FileStatusFlags Interop/Sys/FileStatusFlags::None
+System.Private.CoreLib.dll:Interop/Sys/HandleEvent
+System.Private.CoreLib.dll:Interop/Sys/HandleEvent* System.Threading.PollThread::_buffer
+System.Private.CoreLib.dll:Interop/Sys/HandleEvents
+System.Private.CoreLib.dll:Interop/Sys/HandleEvents Interop/Sys/HandleEvent::Events
+System.Private.CoreLib.dll:Interop/Sys/HandleEvents Interop/Sys/HandleEvents::Close
+System.Private.CoreLib.dll:Interop/Sys/HandleEvents Interop/Sys/HandleEvents::Error
+System.Private.CoreLib.dll:Interop/Sys/HandleEvents Interop/Sys/HandleEvents::None
+System.Private.CoreLib.dll:Interop/Sys/HandleEvents Interop/Sys/HandleEvents::Read
+System.Private.CoreLib.dll:Interop/Sys/HandleEvents Interop/Sys/HandleEvents::ReadClose
+System.Private.CoreLib.dll:Interop/Sys/HandleEvents Interop/Sys/HandleEvents::Write
+System.Private.CoreLib.dll:Interop/Sys/HandleEvents System.Threading.PollThread/PollIOEvent::_events
 System.Private.CoreLib.dll:Interop/Sys/IOVector
 System.Private.CoreLib.dll:Interop/Sys/LockOperations
 System.Private.CoreLib.dll:Interop/Sys/LockOperations Interop/Sys/LockOperations::LOCK_EX
@@ -2574,7 +2602,8 @@ System.Private.CoreLib.dll:method System.Void *(System.Runtime.CompilerServices.
 System.Private.CoreLib.dll:method System.Void *(System.Runtime.CompilerServices.TailCallArgBuffer*,System.Byte&,System.Runtime.CompilerServices.PortableTailCallFrame*) System.Runtime.CompilerServices.PortableTailCallFrame::NextCall
 System.Private.CoreLib.dll:method System.Void *(System.Threading.Tasks.Task,System.Byte&) System.Runtime.CompilerServices.RuntimeAsyncTaskContinuation::_getResult
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource::_fileHandle
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation::_owner
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation::_owner
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle System.IO.FileStream::SafeFileHandle()
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle System.IO.Strategies.BufferedFileStreamStrategy::SafeFileHandle()
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle System.IO.Strategies.DerivedFileStreamStrategy::SafeFileHandle()
@@ -2587,19 +2616,24 @@ System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle..ctor()
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle..ctor(System.Boolean)
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle..ctor(System.IntPtr, System.Boolean)
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.CanLockTheFile(Interop/Sys/LockOperations, System.IO.FileAccess)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.Dispose(System.Boolean)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.EnsureHandleNonBlocking()
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.FStatCheckIO(System.String, Interop/Sys/FileStatus&, System.Boolean&)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.get_AsyncContext()
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.get_CanSeek()
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.get_DisableFileLocking()
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.get_IsAsync()
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.get_IsBlocking()
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.get_IsInvalid()
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.get_Path()
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.get_SupportsNonBlocking()
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.get_SupportsRandomAccess()
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.get_ThreadPoolBinding()
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.get_Type()
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.get_UseThreadPoolForAsync()
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.GetCanSeekCore()
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.GetFileLength()
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.GetFileTypeCore()
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.GetThreadPoolValueTaskSource()
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.Init(System.String, System.IO.FileMode, System.IO.FileAccess, System.IO.FileShare, System.IO.FileOptions, System.Int64, out System.Int64&, out System.IO.UnixFileMode&)
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.MapUnixFileTypeToFileType(Interop/Sys/FileStatus)
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.Open(System.String, Interop/Sys/OpenFlags, System.Int32, System.Boolean, out System.Boolean&, System.Func`4<Interop/ErrorInfo,Interop/Sys/OpenFlags,System.String,System.Exception>)
@@ -2607,34 +2641,56 @@ System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.Open(Syste
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.Open(System.String, System.IO.FileMode, System.IO.FileAccess, System.IO.FileShare, System.IO.FileOptions, System.Int64, System.Nullable`1<System.IO.UnixFileMode>, System.Func`4<Interop/ErrorInfo,Interop/Sys/OpenFlags,System.String,System.Exception>)
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.PreOpenConfigurationFromOptions(System.IO.FileMode, System.IO.FileAccess, System.IO.FileShare, System.IO.FileOptions, System.Boolean)
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.ReleaseHandle()
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.set_IsAsync(System.Boolean)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.RentReadOperation()
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.RentWriteOperation()
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.ReturnReadOperation(Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.ReturnWriteOperation(Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation)
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.set_SupportsRandomAccess(System.Boolean)
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle.TryGetCachedLength(out System.Int64&)
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource Microsoft.Win32.SafeHandles.SafeFileHandle::_reusableThreadPoolValueTaskSource
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource..ctor(Microsoft.Win32.SafeHandles.SafeFileHandle)
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource.ExecuteInternal()
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource.GetResult(System.Int16)
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource.GetStatus(System.Int16)
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource.OnCompleted(System.Action`1<System.Object>, System.Object, System.Int16, System.Threading.Tasks.Sources.ValueTaskSourceOnCompletedFlags)
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource.QueueRead(System.Memory`1<System.Byte>, System.Int64, System.Threading.CancellationToken, System.IO.Strategies.OSFileStreamStrategy)
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource.QueueToThreadPool()
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource.QueueWrite(System.ReadOnlyMemory`1<System.Byte>, System.Int64, System.Threading.CancellationToken, System.IO.Strategies.OSFileStreamStrategy)
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource.System.Threading.IThreadPoolWorkItem.Execute()
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(System.Int16)
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(System.Int16)
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource/<>c
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource/<>c Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource/<>c::<>9
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource/<>c..cctor()
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource/<>c..ctor()
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource/<>c.<System.Threading.IThreadPoolWorkItem.Execute>b__18_0(Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource)
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource/Operation
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource/Operation Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource::_operation
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource/Operation Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource/Operation::None
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource/Operation Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource/Operation::Read
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource/Operation Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource/Operation::ReadScatter
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource/Operation Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource/Operation::Write
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource/Operation Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource/Operation::WriteGather
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation..ctor(Microsoft.Win32.SafeHandles.SafeFileHandle)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.ExecuteOnThreadPool()
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.ExecuteThreadPoolWorkItem()
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.get_Version()
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.GetResultAndPool(System.Int16)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.Init(System.Int64, System.Memory`1<System.Byte>, System.Threading.CancellationToken, System.IO.Strategies.OSFileStreamStrategy)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.OnCompleted(System.Threading.UnixHandleAsyncContext/OnCompletedResult)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.QueueToThreadPool()
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.Reset()
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(System.Int16)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetStatus(System.Int16)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.OnCompleted(System.Action`1<System.Object>, System.Object, System.Int16, System.Threading.Tasks.Sources.ValueTaskSourceOnCompletedFlags)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.System.Threading.Tasks.Sources.IValueTaskSource<System.Int64>.GetResult(System.Int16)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.System.Threading.Tasks.Sources.IValueTaskSource<System.Int64>.GetStatus(System.Int16)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.System.Threading.Tasks.Sources.IValueTaskSource<System.Int64>.OnCompleted(System.Action`1<System.Object>, System.Object, System.Int16, System.Threading.Tasks.Sources.ValueTaskSourceOnCompletedFlags)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.TryCompleteOperation(System.Runtime.InteropServices.SafeHandle)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.TryCompleteOperationCore()
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation/<>c
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation/<>c Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation/<>c::<>9
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation/<>c..cctor()
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation/<>c..ctor()
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation/<>c.<ExecuteThreadPoolWorkItem>b__19_0(Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation/<>c.<TryCompleteOperation>b__21_0(System.Object)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation..ctor(Microsoft.Win32.SafeHandles.SafeFileHandle)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.ExecuteOnThreadPool()
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.ExecuteThreadPoolWorkItem()
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.get_Version()
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.Init(System.Int64, System.ReadOnlyMemory`1<System.Byte>, System.Threading.CancellationToken, System.IO.Strategies.OSFileStreamStrategy)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.OnCompleted(System.Threading.UnixHandleAsyncContext/OnCompletedResult)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.QueueToThreadPool()
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.Reset()
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(System.Int16)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.System.Threading.Tasks.Sources.IValueTaskSource.GetStatus(System.Int16)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.System.Threading.Tasks.Sources.IValueTaskSource.OnCompleted(System.Action`1<System.Object>, System.Object, System.Int16, System.Threading.Tasks.Sources.ValueTaskSourceOnCompletedFlags)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.TryCompleteOperation(System.Runtime.InteropServices.SafeHandle)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.TryCompleteOperationCore()
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation/<>c
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation/<>c Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation/<>c::<>9
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation/<>c..cctor()
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation/<>c..ctor()
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation/<>c.<ExecuteThreadPoolWorkItem>b__20_0(Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation)
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation/<>c.<TryCompleteOperation>b__22_0(System.Object)
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeHandleZeroOrMinusOneIsInvalid
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeHandleZeroOrMinusOneIsInvalid..ctor(System.Boolean)
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeHandleZeroOrMinusOneIsInvalid.get_IsInvalid()
@@ -2679,7 +2735,8 @@ System.Private.CoreLib.dll:System.Action.Invoke()
 System.Private.CoreLib.dll:System.Action`1
 System.Private.CoreLib.dll:System.Action`1..ctor(System.Object, System.IntPtr)
 System.Private.CoreLib.dll:System.Action`1.Invoke(T)
-System.Private.CoreLib.dll:System.Action`1<Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource> Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource/<>c::<>9__18_0
+System.Private.CoreLib.dll:System.Action`1<Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation> Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation/<>c::<>9__19_0
+System.Private.CoreLib.dll:System.Action`1<Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation> Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation/<>c::<>9__20_0
 System.Private.CoreLib.dll:System.Action`1<System.Action> System.Threading.Tasks.AwaitTaskContinuation::s_invokeAction
 System.Private.CoreLib.dll:System.Action`1<System.Collections.Generic.KeyValuePair`2<System.Threading.SendOrPostCallback,System.Object>> System.Threading.SynchronizationContext/<>c::<>9__8_0
 System.Private.CoreLib.dll:System.Action`1<System.Object> System.Runtime.CompilerServices.AsyncHelpers/RuntimeAsyncYielder/<>c::<>9__2_1
@@ -2696,6 +2753,7 @@ System.Private.CoreLib.dll:System.Action`1<System.Object> System.Threading.Tasks
 System.Private.CoreLib.dll:System.Action`1<System.Object> System.Threading.Tasks.ValueTask`1/ValueTaskSourceAsTask::s_completionAction
 System.Private.CoreLib.dll:System.Action`1<System.Object> System.Threading.ThreadPool::s_dispatchRuntimeAsyncContinuationsCallback
 System.Private.CoreLib.dll:System.Action`1<System.Object> System.Threading.ThreadPool::s_invokeAsyncStateMachineBox
+System.Private.CoreLib.dll:System.Action`1<System.Object> System.Threading.UnixHandleAsyncContext/OperationQueue/<>c::<>9__15_0
 System.Private.CoreLib.dll:System.Action`1<System.Runtime.Loader.AssemblyLoadContext> System.Runtime.Loader.AssemblyLoadContext::_unloading
 System.Private.CoreLib.dll:System.Action`1<System.Threading.AsyncLocalValueChangedArgs`1<System.Globalization.CultureInfo>> System.Globalization.CultureInfo/<>O::<0>__AsyncLocalSetCurrentCulture
 System.Private.CoreLib.dll:System.Action`1<System.Threading.AsyncLocalValueChangedArgs`1<System.Globalization.CultureInfo>> System.Globalization.CultureInfo/<>O::<1>__AsyncLocalSetCurrentUICulture
@@ -3004,8 +3062,15 @@ System.Private.CoreLib.dll:System.Boolean Microsoft.Win32.SafeHandles.SafeFileHa
 System.Private.CoreLib.dll:System.Boolean Microsoft.Win32.SafeHandles.SafeFileHandle::CanSeek()
 System.Private.CoreLib.dll:System.Boolean Microsoft.Win32.SafeHandles.SafeFileHandle::DisableFileLocking()
 System.Private.CoreLib.dll:System.Boolean Microsoft.Win32.SafeHandles.SafeFileHandle::IsAsync()
+System.Private.CoreLib.dll:System.Boolean Microsoft.Win32.SafeHandles.SafeFileHandle::IsBlocking()
 System.Private.CoreLib.dll:System.Boolean Microsoft.Win32.SafeHandles.SafeFileHandle::IsInvalid()
+System.Private.CoreLib.dll:System.Boolean Microsoft.Win32.SafeHandles.SafeFileHandle::SupportsNonBlocking()
 System.Private.CoreLib.dll:System.Boolean Microsoft.Win32.SafeHandles.SafeFileHandle::SupportsRandomAccess()
+System.Private.CoreLib.dll:System.Boolean Microsoft.Win32.SafeHandles.SafeFileHandle::UseThreadPoolForAsync()
+System.Private.CoreLib.dll:System.Boolean Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation::_completed
+System.Private.CoreLib.dll:System.Boolean Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation::_runOnThreadPool
+System.Private.CoreLib.dll:System.Boolean Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation::_completed
+System.Private.CoreLib.dll:System.Boolean Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation::_runOnThreadPool
 System.Private.CoreLib.dll:System.Boolean Microsoft.Win32.SafeHandles.SafeHandleZeroOrMinusOneIsInvalid::IsInvalid()
 System.Private.CoreLib.dll:System.Boolean modreq(System.Runtime.CompilerServices.IsVolatile) System.Collections.Hashtable::_isWriterInProgress
 System.Private.CoreLib.dll:System.Boolean modreq(System.Runtime.CompilerServices.IsVolatile) System.Reflection.RuntimeParameterInfo::_nameIsCached
@@ -3529,6 +3594,16 @@ System.Private.CoreLib.dll:System.Boolean System.Threading.TimerQueue::_isTimerS
 System.Private.CoreLib.dll:System.Boolean System.Threading.TimerQueueTimer::_canceled
 System.Private.CoreLib.dll:System.Boolean System.Threading.TimerQueueTimer::_everQueued
 System.Private.CoreLib.dll:System.Boolean System.Threading.TimerQueueTimer::_short
+System.Private.CoreLib.dll:System.Boolean System.Threading.UnixHandleAsyncContext::<InlineCompletions>k__BackingField
+System.Private.CoreLib.dll:System.Boolean System.Threading.UnixHandleAsyncContext::<IsRegistered>k__BackingField
+System.Private.CoreLib.dll:System.Boolean System.Threading.UnixHandleAsyncContext::InlineCompletions()
+System.Private.CoreLib.dll:System.Boolean System.Threading.UnixHandleAsyncContext::IsDisposed()
+System.Private.CoreLib.dll:System.Boolean System.Threading.UnixHandleAsyncContext::IsRegistered()
+System.Private.CoreLib.dll:System.Boolean System.Threading.UnixHandleAsyncContext/Operation::CanInline()
+System.Private.CoreLib.dll:System.Boolean System.Threading.UnixHandleAsyncContext/Operation::IsReadOperation
+System.Private.CoreLib.dll:System.Boolean System.Threading.UnixHandleAsyncContext/OperationQueue::_nextMayBeInline
+System.Private.CoreLib.dll:System.Boolean System.Threading.UnixHandleAsyncContext/OperationQueue::IsStopped()
+System.Private.CoreLib.dll:System.Boolean System.Threading.UnixHandleAsyncContext/OperationQueue::NextMayBeInline()
 System.Private.CoreLib.dll:System.Boolean System.Threading.WaitSubsystem/ThreadWaitInfo::_isPendingInterrupt
 System.Private.CoreLib.dll:System.Boolean System.Threading.WaitSubsystem/ThreadWaitInfo::_isWaitForAll
 System.Private.CoreLib.dll:System.Boolean System.Threading.WaitSubsystem/ThreadWaitInfo::CheckAndResetPendingInterrupt_NotLocked()
@@ -3926,7 +4001,6 @@ System.Private.CoreLib.dll:System.ByReference
 System.Private.CoreLib.dll:System.ByReference..ctor(System.Byte&)
 System.Private.CoreLib.dll:System.ByReference.Create`1(T&)
 System.Private.CoreLib.dll:System.Byte
-System.Private.CoreLib.dll:System.Byte Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource/Operation::value__
 System.Private.CoreLib.dll:System.Byte modreq(System.Runtime.CompilerServices.IsVolatile) System.Threading.Volatile/VolatileByte::Value
 System.Private.CoreLib.dll:System.Byte System.Byte::m_value
 System.Private.CoreLib.dll:System.Byte System.Byte::System.IBinaryIntegerParseAndFormatInfo<System.Byte>.MaxValueDiv10()
@@ -4362,6 +4436,8 @@ System.Private.CoreLib.dll:System.Collections.Concurrent.ConcurrentQueue`1<Syste
 System.Private.CoreLib.dll:System.Collections.Concurrent.ConcurrentQueue`1<System.Object> System.Threading.ThreadPoolWorkQueue::workItems
 System.Private.CoreLib.dll:System.Collections.Concurrent.ConcurrentQueue`1<System.Object> System.Threading.ThreadPoolWorkQueueThreadLocals::assignedGlobalWorkItemQueue
 System.Private.CoreLib.dll:System.Collections.Concurrent.ConcurrentQueue`1<System.Object>[] System.Threading.ThreadPoolWorkQueue::_assignableWorkItemQueues
+System.Private.CoreLib.dll:System.Collections.Concurrent.ConcurrentQueue`1<System.Threading.PollThread/PollIOEvent> System.Threading.PollThread::_eventPool
+System.Private.CoreLib.dll:System.Collections.Concurrent.ConcurrentQueue`1<System.Threading.PollThread/PollIOEvent> System.Threading.PollThread/PollIOEvent::_pool
 System.Private.CoreLib.dll:System.Collections.Concurrent.ConcurrentQueueSegment`1
 System.Private.CoreLib.dll:System.Collections.Concurrent.ConcurrentQueueSegment`1..ctor(System.Int32)
 System.Private.CoreLib.dll:System.Collections.Concurrent.ConcurrentQueueSegment`1.EnsureFrozenForEnqueues()
@@ -4591,8 +4667,8 @@ System.Private.CoreLib.dll:System.Collections.Generic.IReadOnlyDictionary`2
 System.Private.CoreLib.dll:System.Collections.Generic.IReadOnlyDictionary`2.TryGetValue(TKey, out TValue&)
 System.Private.CoreLib.dll:System.Collections.Generic.IReadOnlyList`1
 System.Private.CoreLib.dll:System.Collections.Generic.IReadOnlyList`1.get_Item(System.Int32)
-System.Private.CoreLib.dll:System.Collections.Generic.IReadOnlyList`1<System.Memory`1<System.Byte>> Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource::_readScatterBuffers
-System.Private.CoreLib.dll:System.Collections.Generic.IReadOnlyList`1<System.ReadOnlyMemory`1<System.Byte>> Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource::_writeGatherBuffers
+System.Private.CoreLib.dll:System.Collections.Generic.IReadOnlyList`1<System.Memory`1<System.Byte>> Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation::_buffers
+System.Private.CoreLib.dll:System.Collections.Generic.IReadOnlyList`1<System.ReadOnlyMemory`1<System.Byte>> Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation::_buffers
 System.Private.CoreLib.dll:System.Collections.Generic.KeyValuePair
 System.Private.CoreLib.dll:System.Collections.Generic.KeyValuePair.Create`2(TKey, TValue)
 System.Private.CoreLib.dll:System.Collections.Generic.KeyValuePair.PairToString(System.Object, System.Object)
@@ -4727,11 +4803,13 @@ System.Private.CoreLib.dll:System.Collections.Generic.Queue`1.MoveNext(System.In
 System.Private.CoreLib.dll:System.Collections.Generic.Queue`1.SetCapacity(System.Int32)
 System.Private.CoreLib.dll:System.Collections.Generic.Queue`1.System.Collections.Generic.IEnumerable<T>.GetEnumerator()
 System.Private.CoreLib.dll:System.Collections.Generic.Queue`1.ThrowForEmptyQueue()
+System.Private.CoreLib.dll:System.Collections.Generic.Queue`1.TryDequeue(out T&)
 System.Private.CoreLib.dll:System.Collections.Generic.Queue`1/Enumerator
 System.Private.CoreLib.dll:System.Collections.Generic.Queue`1/Enumerator..ctor(System.Collections.Generic.Queue`1<T>)
 System.Private.CoreLib.dll:System.Collections.Generic.Queue`1/Enumerator.Dispose()
 System.Private.CoreLib.dll:System.Collections.Generic.Queue`1/Enumerator.get_Current()
 System.Private.CoreLib.dll:System.Collections.Generic.Queue`1/Enumerator.MoveNext()
+System.Private.CoreLib.dll:System.Collections.Generic.Queue`1<System.Int32> System.Threading.PollThread::s_registeredHandlesFreeList
 System.Private.CoreLib.dll:System.Collections.Generic.Queue`1<System.ValueTuple`2<System.String,System.Int32>> System.IO.Enumeration.FileSystemEnumerator`1::_pending
 System.Private.CoreLib.dll:System.Collections.Generic.Queue`1<T> System.Collections.Generic.Queue`1/Enumerator::_queue
 System.Private.CoreLib.dll:System.Collections.Generic.RandomizedStringEqualityComparer
@@ -6261,6 +6339,8 @@ System.Private.CoreLib.dll:System.EventHandler`1.Invoke(System.Object, TEventArg
 System.Private.CoreLib.dll:System.EventHandler`1<System.Runtime.ExceptionServices.FirstChanceExceptionEventArgs> System.AppContext::s_firstChanceException
 System.Private.CoreLib.dll:System.EventHandler`1<System.Threading.Tasks.UnobservedTaskExceptionEventArgs> System.Threading.Tasks.TaskScheduler::UnobservedTaskException
 System.Private.CoreLib.dll:System.Exception
+System.Private.CoreLib.dll:System.Exception Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation::Exception
+System.Private.CoreLib.dll:System.Exception Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation::Exception
 System.Private.CoreLib.dll:System.Exception System.Exception::_innerException
 System.Private.CoreLib.dll:System.Exception System.Exception::InnerException()
 System.Private.CoreLib.dll:System.Exception System.NotImplemented::ByDesign()
@@ -8441,6 +8521,9 @@ System.Private.CoreLib.dll:System.Int128.TryConvertFromTruncating`1(TOther, out 
 System.Private.CoreLib.dll:System.Int128.TryFormat(System.Span`1<System.Char>, out System.Int32&, System.ReadOnlySpan`1<System.Char>, System.IFormatProvider)
 System.Private.CoreLib.dll:System.Int16
 System.Private.CoreLib.dll:System.Int16 <PrivateImplementationDetails>::9DEF996CB1EA87E596B6CADCCCA3839A352E99D9CE07E635CDB239F38CA294F8
+System.Private.CoreLib.dll:System.Int16 Interop/PollEvents::value__
+System.Private.CoreLib.dll:System.Int16 Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation::Version()
+System.Private.CoreLib.dll:System.Int16 Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation::Version()
 System.Private.CoreLib.dll:System.Int16 modreq(System.Runtime.CompilerServices.IsVolatile) System.Threading.Volatile/VolatileInt16::Value
 System.Private.CoreLib.dll:System.Int16 System.Globalization.HebrewNumber/HebrewToken::value__
 System.Private.CoreLib.dll:System.Int16 System.Globalization.HebrewNumber/HebrewValue::value
@@ -8596,6 +8679,7 @@ System.Private.CoreLib.dll:System.Int32 Interop/ErrorInfo::_rawErrno
 System.Private.CoreLib.dll:System.Int32 Interop/ErrorInfo::RawErrno()
 System.Private.CoreLib.dll:System.Int32 Interop/Globalization/ResultCode::value__
 System.Private.CoreLib.dll:System.Int32 Interop/Globalization/TimeZoneDisplayNameType::value__
+System.Private.CoreLib.dll:System.Int32 Interop/PollEvent::FileDescriptor
 System.Private.CoreLib.dll:System.Int32 Interop/Range::Length
 System.Private.CoreLib.dll:System.Int32 Interop/Range::Location
 System.Private.CoreLib.dll:System.Int32 Interop/Sys/DirectoryEntry::NameLength
@@ -8603,11 +8687,15 @@ System.Private.CoreLib.dll:System.Int32 Interop/Sys/FileAdvice::value__
 System.Private.CoreLib.dll:System.Int32 Interop/Sys/FileStatus::HardLinkCount
 System.Private.CoreLib.dll:System.Int32 Interop/Sys/FileStatus::Mode
 System.Private.CoreLib.dll:System.Int32 Interop/Sys/FileStatusFlags::value__
+System.Private.CoreLib.dll:System.Int32 Interop/Sys/HandleEvent::_padding
+System.Private.CoreLib.dll:System.Int32 Interop/Sys/HandleEvents::value__
 System.Private.CoreLib.dll:System.Int32 Interop/Sys/LockOperations::value__
 System.Private.CoreLib.dll:System.Int32 Interop/Sys/NodeType::value__
 System.Private.CoreLib.dll:System.Int32 Interop/Sys/OpenFlags::value__
 System.Private.CoreLib.dll:System.Int32 Interop/Sys/SeekWhence::value__
 System.Private.CoreLib.dll:System.Int32 Microsoft.Win32.SafeHandles.SafeFileHandle::_cachedFileType
+System.Private.CoreLib.dll:System.Int32 Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation::_bufferIndex
+System.Private.CoreLib.dll:System.Int32 Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation::_bufferOffset
 System.Private.CoreLib.dll:System.Int32 modreq(System.Runtime.CompilerServices.IsVolatile) System.Runtime.InteropServices.SafeHandle::_state
 System.Private.CoreLib.dll:System.Int32 modreq(System.Runtime.CompilerServices.IsVolatile) System.Threading.CancellationTokenSource/Registrations::ThreadIDExecutingCallbacks
 System.Private.CoreLib.dll:System.Int32 modreq(System.Runtime.CompilerServices.IsVolatile) System.Threading.SemaphoreSlim::m_currentCount
@@ -9238,6 +9326,7 @@ System.Private.CoreLib.dll:System.Int32 System.Runtime.CompilerServices.VirtualD
 System.Private.CoreLib.dll:System.Int32 System.Runtime.EH/RhEHClauseKind::value__
 System.Private.CoreLib.dll:System.Int32 System.Runtime.ExceptionIDs::value__
 System.Private.CoreLib.dll:System.Int32 System.Runtime.GCFrameRegistration::_maybeInterior
+System.Private.CoreLib.dll:System.Int32 System.Runtime.InteropServices.Architecture::value__
 System.Private.CoreLib.dll:System.Int32 System.Runtime.InteropServices.ArrayWithOffset::m_count
 System.Private.CoreLib.dll:System.Int32 System.Runtime.InteropServices.ArrayWithOffset::m_offset
 System.Private.CoreLib.dll:System.Int32 System.Runtime.InteropServices.CallingConvention::value__
@@ -9384,6 +9473,7 @@ System.Private.CoreLib.dll:System.Int32 System.Threading.ManualResetEventSlim::m
 System.Private.CoreLib.dll:System.Int32 System.Threading.ManualResetEventSlim::SpinCount()
 System.Private.CoreLib.dll:System.Int32 System.Threading.ManualResetEventSlim::SpinCountCore()
 System.Private.CoreLib.dll:System.Int32 System.Threading.ObjectHeader/HeaderLockResult::value__
+System.Private.CoreLib.dll:System.Int32 System.Threading.PollThread::s_allocateFromEngine
 System.Private.CoreLib.dll:System.Int32 System.Threading.PortableThreadPool::_cpuUtilization
 System.Private.CoreLib.dll:System.Int32 System.Threading.PortableThreadPool::_numThreadsBeingKeptAlive
 System.Private.CoreLib.dll:System.Int32 System.Threading.PortableThreadPool::_threadAdjustmentIntervalMs
@@ -9446,6 +9536,13 @@ System.Private.CoreLib.dll:System.Int32 System.Threading.ThreadPoolWorkQueue/Dis
 System.Private.CoreLib.dll:System.Int32 System.Threading.ThreadPoolWorkQueueThreadLocals::queueIndex
 System.Private.CoreLib.dll:System.Int32 System.Threading.ThreadPriority::value__
 System.Private.CoreLib.dll:System.Int32 System.Threading.TimerQueueTimer::_callbacksRunning
+System.Private.CoreLib.dll:System.Int32 System.Threading.UnixHandleAsyncContext::ContextIndex
+System.Private.CoreLib.dll:System.Int32 System.Threading.UnixHandleAsyncContext/AsyncResult::value__
+System.Private.CoreLib.dll:System.Int32 System.Threading.UnixHandleAsyncContext/OnCompletedResult::value__
+System.Private.CoreLib.dll:System.Int32 System.Threading.UnixHandleAsyncContext/Operation/State::value__
+System.Private.CoreLib.dll:System.Int32 System.Threading.UnixHandleAsyncContext/OperationQueue::_sequenceNumber
+System.Private.CoreLib.dll:System.Int32 System.Threading.UnixHandleAsyncContext/OperationQueue/QueueState::value__
+System.Private.CoreLib.dll:System.Int32 System.Threading.UnixHandleAsyncContext/QueueResult::value__
 System.Private.CoreLib.dll:System.Int32 System.Threading.WaitSubsystem/ThreadWaitInfo::_waitedCount
 System.Private.CoreLib.dll:System.Int32 System.Threading.WaitSubsystem/ThreadWaitInfo::_waitedObjectIndexThatSatisfiedWait
 System.Private.CoreLib.dll:System.Int32 System.Threading.WaitSubsystem/ThreadWaitInfo/WaitedListNode::_waitedObjectIndex
@@ -9624,7 +9721,9 @@ System.Private.CoreLib.dll:System.Int64 Interop/Sys/FileStatus::MTime
 System.Private.CoreLib.dll:System.Int64 Interop/Sys/FileStatus::MTimeNsec
 System.Private.CoreLib.dll:System.Int64 Interop/Sys/FileStatus::RDev
 System.Private.CoreLib.dll:System.Int64 Interop/Sys/FileStatus::Size
-System.Private.CoreLib.dll:System.Int64 Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource::_fileOffset
+System.Private.CoreLib.dll:System.Int64 Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation::_offset
+System.Private.CoreLib.dll:System.Int64 Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation::ReadResult
+System.Private.CoreLib.dll:System.Int64 Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation::_offset
 System.Private.CoreLib.dll:System.Int64 System.Currency::m_value
 System.Private.CoreLib.dll:System.Int64 System.DateTime::Ticks()
 System.Private.CoreLib.dll:System.Int64 System.DateTimeOffset::UtcTicks()
@@ -9803,6 +9902,7 @@ System.Private.CoreLib.dll:System.Int64.TryFormat(System.Span`1<System.Char>, ou
 System.Private.CoreLib.dll:System.Int64[] System.GC/MemoryPressure::s_addPressure
 System.Private.CoreLib.dll:System.Int64[] System.GC/MemoryPressure::s_removePressure
 System.Private.CoreLib.dll:System.IntPtr
+System.Private.CoreLib.dll:System.IntPtr Interop/Sys/HandleEvent::Data
 System.Private.CoreLib.dll:System.IntPtr modreq(System.Runtime.CompilerServices.IsVolatile) System.Runtime.EH/ExInfo::_pReversePInvokePropagationCallback
 System.Private.CoreLib.dll:System.IntPtr modreq(System.Runtime.CompilerServices.IsVolatile) System.Runtime.EH/ExInfo::_pReversePInvokePropagationContext
 System.Private.CoreLib.dll:System.IntPtr modreq(System.Runtime.CompilerServices.IsVolatile) System.Runtime.InteropServices.ComWrappers/ManagedObjectWrapper::HolderHandle
@@ -9913,6 +10013,7 @@ System.Private.CoreLib.dll:System.IntPtr System.RuntimeType::m_handle
 System.Private.CoreLib.dll:System.IntPtr System.RuntimeTypeHandle::Value()
 System.Private.CoreLib.dll:System.IntPtr System.Threading.AutoreleasePool::s_AutoreleasePoolInstance
 System.Private.CoreLib.dll:System.IntPtr System.Threading.LowLevelMonitor::_nativeMonitor
+System.Private.CoreLib.dll:System.IntPtr System.Threading.PollThread::_port
 System.Private.CoreLib.dll:System.IntPtr System.Threading.Thread::_DONT_USE_InternalThread
 System.Private.CoreLib.dll:System.IntPtr System.Threading.Thread/DirectOnThreadLocalData::pNativeThread
 System.Private.CoreLib.dll:System.IntPtr System.Threading.ThreadHandle::_ptr
@@ -9973,6 +10074,7 @@ System.Private.CoreLib.dll:System.IntPtr.System.Numerics.IShiftOperators<nint,Sy
 System.Private.CoreLib.dll:System.IntPtr.System.Numerics.IShiftOperators<nint,System.Int32,nint>.op_RightShift(System.IntPtr, System.Int32)
 System.Private.CoreLib.dll:System.IntPtr.System.Numerics.ISubtractionOperators<nint,nint,nint>.op_Subtraction(System.IntPtr, System.IntPtr)
 System.Private.CoreLib.dll:System.IntPtr.System.Numerics.IUnaryNegationOperators<nint,nint>.op_UnaryNegation(System.IntPtr)
+System.Private.CoreLib.dll:System.IntPtr.ToInt32()
 System.Private.CoreLib.dll:System.IntPtr.ToInt64()
 System.Private.CoreLib.dll:System.IntPtr.ToPointer()
 System.Private.CoreLib.dll:System.IntPtr.ToString()
@@ -10417,18 +10519,30 @@ System.Private.CoreLib.dll:System.IO.PathTooLongException..ctor(System.Runtime.S
 System.Private.CoreLib.dll:System.IO.PathTooLongException..ctor(System.String, System.Exception)
 System.Private.CoreLib.dll:System.IO.PathTooLongException..ctor(System.String)
 System.Private.CoreLib.dll:System.IO.RandomAccess
+System.Private.CoreLib.dll:System.IO.RandomAccess.CheckFileCall(Microsoft.Win32.SafeHandles.SafeFileHandle, Interop/ErrorInfo)
+System.Private.CoreLib.dll:System.IO.RandomAccess.CheckFileCall(Microsoft.Win32.SafeHandles.SafeFileHandle, System.Int32, Interop/ErrorInfo)
 System.Private.CoreLib.dll:System.IO.RandomAccess.GetLength(Microsoft.Win32.SafeHandles.SafeFileHandle)
 System.Private.CoreLib.dll:System.IO.RandomAccess.GetNumberOfBytesToWrite(System.Int32)
+System.Private.CoreLib.dll:System.IO.RandomAccess.IsPending(Interop/ErrorInfo)
 System.Private.CoreLib.dll:System.IO.RandomAccess.Read(Microsoft.Win32.SafeHandles.SafeFileHandle, System.Span`1<System.Byte>, System.Int64)
+System.Private.CoreLib.dll:System.IO.RandomAccess.ReadAtAsyncPollable(Microsoft.Win32.SafeHandles.SafeFileHandle, System.Int64, System.Memory`1<System.Byte>, System.Threading.CancellationToken, System.IO.Strategies.OSFileStreamStrategy)
+System.Private.CoreLib.dll:System.IO.RandomAccess.ReadAtAsyncThreadPool(Microsoft.Win32.SafeHandles.SafeFileHandle, System.Int64, System.Memory`1<System.Byte>, System.Threading.CancellationToken, System.IO.Strategies.OSFileStreamStrategy)
 System.Private.CoreLib.dll:System.IO.RandomAccess.ReadAtOffset(Microsoft.Win32.SafeHandles.SafeFileHandle, System.Span`1<System.Byte>, System.Int64)
 System.Private.CoreLib.dll:System.IO.RandomAccess.ReadAtOffsetAsync(Microsoft.Win32.SafeHandles.SafeFileHandle, System.Memory`1<System.Byte>, System.Int64, System.Threading.CancellationToken, System.IO.Strategies.OSFileStreamStrategy)
-System.Private.CoreLib.dll:System.IO.RandomAccess.ReadScatterAtOffset(Microsoft.Win32.SafeHandles.SafeFileHandle, System.Collections.Generic.IReadOnlyList`1<System.Memory`1<System.Byte>>, System.Int64)
 System.Private.CoreLib.dll:System.IO.RandomAccess.ShouldFallBackToNonOffsetSyscall(Interop/ErrorInfo)
+System.Private.CoreLib.dll:System.IO.RandomAccess.TryCompleteReadAt(Microsoft.Win32.SafeHandles.SafeFileHandle, System.Boolean, System.Int64, System.Collections.Generic.IReadOnlyList`1<System.Memory`1<System.Byte>>, out System.Int64&, out Interop/ErrorInfo&)
+System.Private.CoreLib.dll:System.IO.RandomAccess.TryCompleteReadAt(Microsoft.Win32.SafeHandles.SafeFileHandle, System.Boolean, System.Int64, System.Span`1<System.Byte>, out System.Int32&, out Interop/ErrorInfo&, System.IO.Strategies.OSFileStreamStrategy)
+System.Private.CoreLib.dll:System.IO.RandomAccess.TryCompleteReadAt(Microsoft.Win32.SafeHandles.SafeFileHandle, System.Int64, System.Collections.Generic.IReadOnlyList`1<System.Memory`1<System.Byte>>, out System.Int64&, out Interop/ErrorInfo&)
+System.Private.CoreLib.dll:System.IO.RandomAccess.TryCompleteReadAt(Microsoft.Win32.SafeHandles.SafeFileHandle, System.Int64, System.Span`1<System.Byte>, out System.Int32&, out Interop/ErrorInfo&, System.IO.Strategies.OSFileStreamStrategy)
+System.Private.CoreLib.dll:System.IO.RandomAccess.TryCompleteWriteAt(Microsoft.Win32.SafeHandles.SafeFileHandle, System.Boolean, System.Int64, System.ReadOnlySpan`1<System.Byte>, out System.Int32&, out Interop/ErrorInfo&, System.IO.Strategies.OSFileStreamStrategy)
+System.Private.CoreLib.dll:System.IO.RandomAccess.TryCompleteWriteAt(Microsoft.Win32.SafeHandles.SafeFileHandle, System.Boolean, System.Int64&, System.Collections.Generic.IReadOnlyList`1<System.ReadOnlyMemory`1<System.Byte>>, System.Int32&, System.Int32&, out Interop/ErrorInfo&)
+System.Private.CoreLib.dll:System.IO.RandomAccess.TryCompleteWriteAt(Microsoft.Win32.SafeHandles.SafeFileHandle, System.Int64, System.ReadOnlySpan`1<System.Byte>, out System.Int32&, out Interop/ErrorInfo&, System.IO.Strategies.OSFileStreamStrategy)
+System.Private.CoreLib.dll:System.IO.RandomAccess.TryCompleteWriteAt(Microsoft.Win32.SafeHandles.SafeFileHandle, System.Int64&, System.Collections.Generic.IReadOnlyList`1<System.ReadOnlyMemory`1<System.Byte>>, System.Int32&, System.Int32&, out Interop/ErrorInfo&)
 System.Private.CoreLib.dll:System.IO.RandomAccess.ValidateInput(Microsoft.Win32.SafeHandles.SafeFileHandle, System.Int64, System.Boolean)
-System.Private.CoreLib.dll:System.IO.RandomAccess.WriteAtOffset(Microsoft.Win32.SafeHandles.SafeFileHandle, System.ReadOnlySpan`1<System.Byte>, System.Int64)
+System.Private.CoreLib.dll:System.IO.RandomAccess.WriteAtAsyncPollable(Microsoft.Win32.SafeHandles.SafeFileHandle, System.Int64, System.ReadOnlyMemory`1<System.Byte>, System.Threading.CancellationToken, System.IO.Strategies.OSFileStreamStrategy)
+System.Private.CoreLib.dll:System.IO.RandomAccess.WriteAtAsyncThreadPool(Microsoft.Win32.SafeHandles.SafeFileHandle, System.Int64, System.ReadOnlyMemory`1<System.Byte>, System.Threading.CancellationToken, System.IO.Strategies.OSFileStreamStrategy)
 System.Private.CoreLib.dll:System.IO.RandomAccess.WriteAtOffset(Microsoft.Win32.SafeHandles.SafeFileHandle, System.ReadOnlySpan`1<System.Byte>, System.Int64&)
 System.Private.CoreLib.dll:System.IO.RandomAccess.WriteAtOffsetAsync(Microsoft.Win32.SafeHandles.SafeFileHandle, System.ReadOnlyMemory`1<System.Byte>, System.Int64, System.Threading.CancellationToken, System.IO.Strategies.OSFileStreamStrategy)
-System.Private.CoreLib.dll:System.IO.RandomAccess.WriteGatherAtOffset(Microsoft.Win32.SafeHandles.SafeFileHandle, System.Collections.Generic.IReadOnlyList`1<System.ReadOnlyMemory`1<System.Byte>>, System.Int64)
 System.Private.CoreLib.dll:System.IO.SearchOption
 System.Private.CoreLib.dll:System.IO.SearchOption System.IO.SearchOption::AllDirectories
 System.Private.CoreLib.dll:System.IO.SearchOption System.IO.SearchOption::TopDirectoryOnly
@@ -10540,7 +10654,8 @@ System.Private.CoreLib.dll:System.IO.Strategies.FileStreamStrategy.get_IsClosed(
 System.Private.CoreLib.dll:System.IO.Strategies.FileStreamStrategy.get_SafeFileHandle()
 System.Private.CoreLib.dll:System.IO.Strategies.FileStreamStrategy.set_IsDerived(System.Boolean)
 System.Private.CoreLib.dll:System.IO.Strategies.OSFileStreamStrategy
-System.Private.CoreLib.dll:System.IO.Strategies.OSFileStreamStrategy Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource::_strategy
+System.Private.CoreLib.dll:System.IO.Strategies.OSFileStreamStrategy Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation::_strategy
+System.Private.CoreLib.dll:System.IO.Strategies.OSFileStreamStrategy Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation::_strategy
 System.Private.CoreLib.dll:System.IO.Strategies.OSFileStreamStrategy..ctor(System.String, System.IO.FileMode, System.IO.FileAccess, System.IO.FileShare, System.IO.FileOptions, System.Int64, System.Nullable`1<System.IO.UnixFileMode>)
 System.Private.CoreLib.dll:System.IO.Strategies.OSFileStreamStrategy.BeginRead(System.Byte[], System.Int32, System.Int32, System.AsyncCallback, System.Object)
 System.Private.CoreLib.dll:System.IO.Strategies.OSFileStreamStrategy.BeginWrite(System.Byte[], System.Int32, System.Int32, System.AsyncCallback, System.Object)
@@ -10834,6 +10949,7 @@ System.Private.CoreLib.dll:System.Memory`1.op_Implicit(System.Memory`1<T>) => Sy
 System.Private.CoreLib.dll:System.Memory`1.Pin()
 System.Private.CoreLib.dll:System.Memory`1.Slice(System.Int32)
 System.Private.CoreLib.dll:System.Memory`1.ToString()
+System.Private.CoreLib.dll:System.Memory`1<System.Byte> Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation::_buffer
 System.Private.CoreLib.dll:System.Memory`1<System.Byte> System.IO.Strategies.BufferedFileStreamStrategy/<ReadAsyncSlowPath>d__37::buffer
 System.Private.CoreLib.dll:System.MemoryExtensions
 System.Private.CoreLib.dll:System.MemoryExtensions.<Trim>g__TrimFallback|294_0(System.ReadOnlySpan`1<System.Char>)
@@ -11022,7 +11138,7 @@ System.Private.CoreLib.dll:System.Nullable`1<System.Int32> System.Globalization.
 System.Private.CoreLib.dll:System.Nullable`1<System.Int32> System.Globalization.CultureNotFoundException::InvalidCultureId()
 System.Private.CoreLib.dll:System.NullableBool
 System.Private.CoreLib.dll:System.NullableBool Microsoft.Win32.SafeHandles.SafeFileHandle::_canSeek
-System.Private.CoreLib.dll:System.NullableBool Microsoft.Win32.SafeHandles.SafeFileHandle::_isAsync
+System.Private.CoreLib.dll:System.NullableBool Microsoft.Win32.SafeHandles.SafeFileHandle::_isBlocking
 System.Private.CoreLib.dll:System.NullableBool Microsoft.Win32.SafeHandles.SafeFileHandle::_supportsRandomAccess
 System.Private.CoreLib.dll:System.NullableBool System.Globalization.TextInfo::_isAsciiCasingSameAsInvariant
 System.Private.CoreLib.dll:System.NullableBool System.NullableBool::False
@@ -12083,6 +12199,8 @@ System.Private.CoreLib.dll:System.Object System.Threading.Thread/StartHelper::_s
 System.Private.CoreLib.dll:System.Object System.Threading.ThreadBlockingInfo/Scope::_object
 System.Private.CoreLib.dll:System.Object System.Threading.TimerQueueTimer::_notifyWhenNoCallbacksRunning
 System.Private.CoreLib.dll:System.Object System.Threading.TimerQueueTimer::_state
+System.Private.CoreLib.dll:System.Object System.Threading.UnixHandleAsyncContext/LockToken::_lockObject
+System.Private.CoreLib.dll:System.Object System.Threading.UnixHandleAsyncContext/OperationQueue::_queueLock
 System.Private.CoreLib.dll:System.Object System.Type::Missing
 System.Private.CoreLib.dll:System.Object System.UnhandledExceptionEventArgs::_exception
 System.Private.CoreLib.dll:System.Object..ctor()
@@ -12248,7 +12366,7 @@ System.Private.CoreLib.dll:System.ReadOnlyMemory`1.GetObjectStartLength(out Syst
 System.Private.CoreLib.dll:System.ReadOnlyMemory`1.Pin()
 System.Private.CoreLib.dll:System.ReadOnlyMemory`1.Slice(System.Int32)
 System.Private.CoreLib.dll:System.ReadOnlyMemory`1.ToString()
-System.Private.CoreLib.dll:System.ReadOnlyMemory`1<System.Byte> Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource::_singleSegment
+System.Private.CoreLib.dll:System.ReadOnlyMemory`1<System.Byte> Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation::_buffer
 System.Private.CoreLib.dll:System.ReadOnlyMemory`1<System.Byte> System.IO.Strategies.BufferedFileStreamStrategy/<WriteAsyncSlowPath>d__48::source
 System.Private.CoreLib.dll:System.ReadOnlySpan`1
 System.Private.CoreLib.dll:System.ReadOnlySpan`1..ctor(System.Void*, System.Int32)
@@ -16651,6 +16769,17 @@ System.Private.CoreLib.dll:System.Runtime.GCFrameRegistration.RegisterForGCRepor
 System.Private.CoreLib.dll:System.Runtime.GCFrameRegistration.UnregisterForGCReporting(System.Runtime.GCFrameRegistration*)
 System.Private.CoreLib.dll:System.Runtime.GCSettings
 System.Private.CoreLib.dll:System.Runtime.GCSettings.get_IsServerGC()
+System.Private.CoreLib.dll:System.Runtime.InteropServices.Architecture
+System.Private.CoreLib.dll:System.Runtime.InteropServices.Architecture System.Runtime.InteropServices.Architecture::Arm
+System.Private.CoreLib.dll:System.Runtime.InteropServices.Architecture System.Runtime.InteropServices.Architecture::Arm64
+System.Private.CoreLib.dll:System.Runtime.InteropServices.Architecture System.Runtime.InteropServices.Architecture::Armv6
+System.Private.CoreLib.dll:System.Runtime.InteropServices.Architecture System.Runtime.InteropServices.Architecture::LoongArch64
+System.Private.CoreLib.dll:System.Runtime.InteropServices.Architecture System.Runtime.InteropServices.Architecture::Ppc64le
+System.Private.CoreLib.dll:System.Runtime.InteropServices.Architecture System.Runtime.InteropServices.Architecture::RiscV64
+System.Private.CoreLib.dll:System.Runtime.InteropServices.Architecture System.Runtime.InteropServices.Architecture::S390x
+System.Private.CoreLib.dll:System.Runtime.InteropServices.Architecture System.Runtime.InteropServices.Architecture::Wasm
+System.Private.CoreLib.dll:System.Runtime.InteropServices.Architecture System.Runtime.InteropServices.Architecture::X64
+System.Private.CoreLib.dll:System.Runtime.InteropServices.Architecture System.Runtime.InteropServices.Architecture::X86
 System.Private.CoreLib.dll:System.Runtime.InteropServices.ArrayWithOffset
 System.Private.CoreLib.dll:System.Runtime.InteropServices.ArrayWithOffset.Equals(System.Object)
 System.Private.CoreLib.dll:System.Runtime.InteropServices.ArrayWithOffset.Equals(System.Runtime.InteropServices.ArrayWithOffset)
@@ -17048,7 +17177,6 @@ System.Private.CoreLib.dll:System.Runtime.InteropServices.Marshalling.Utf8String
 System.Private.CoreLib.dll:System.Runtime.InteropServices.MemoryMarshal
 System.Private.CoreLib.dll:System.Runtime.InteropServices.MemoryMarshal.AsBytes`1(System.ReadOnlySpan`1<T>)
 System.Private.CoreLib.dll:System.Runtime.InteropServices.MemoryMarshal.AsBytes`1(System.Span`1<T>)
-System.Private.CoreLib.dll:System.Runtime.InteropServices.MemoryMarshal.AsMemory`1(System.ReadOnlyMemory`1<T>)
 System.Private.CoreLib.dll:System.Runtime.InteropServices.MemoryMarshal.Cast`2(System.ReadOnlySpan`1<TFrom>)
 System.Private.CoreLib.dll:System.Runtime.InteropServices.MemoryMarshal.Cast`2(System.Span`1<TFrom>)
 System.Private.CoreLib.dll:System.Runtime.InteropServices.MemoryMarshal.CreateReadOnlySpan`1(T&, System.Int32)
@@ -17235,6 +17363,8 @@ System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeBuffer.NotInitiali
 System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeBuffer.ReleasePointer()
 System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle
 System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle System.StubHelpers.SafeHandleCleanupWorkListElement::m_handle
+System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle System.Threading.UnixHandleAsyncContext::<Handle>k__BackingField
+System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle System.Threading.UnixHandleAsyncContext::Handle()
 System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle..ctor(System.IntPtr, System.Boolean)
 System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle.Close()
 System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle.DangerousAddRef()
@@ -20604,7 +20734,8 @@ System.Private.CoreLib.dll:System.Threading.AutoResetEvent..ctor(System.Boolean)
 System.Private.CoreLib.dll:System.Threading.Backoff
 System.Private.CoreLib.dll:System.Threading.Backoff.Exponential(System.UInt32)
 System.Private.CoreLib.dll:System.Threading.CancellationToken
-System.Private.CoreLib.dll:System.Threading.CancellationToken Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource::_cancellationToken
+System.Private.CoreLib.dll:System.Threading.CancellationToken Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation::_cancellationToken
+System.Private.CoreLib.dll:System.Threading.CancellationToken Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation::_cancellationToken
 System.Private.CoreLib.dll:System.Threading.CancellationToken System.IO.Strategies.BufferedFileStreamStrategy/<ReadAsyncSlowPath>d__37::cancellationToken
 System.Private.CoreLib.dll:System.Threading.CancellationToken System.IO.Strategies.BufferedFileStreamStrategy/<WriteAsyncSlowPath>d__48::cancellationToken
 System.Private.CoreLib.dll:System.Threading.CancellationToken System.OperationCanceledException::_cancellationToken
@@ -20629,6 +20760,7 @@ System.Private.CoreLib.dll:System.Threading.CancellationToken.UnsafeRegister(Sys
 System.Private.CoreLib.dll:System.Threading.CancellationToken.UnsafeRegister(System.Action`2<System.Object,System.Threading.CancellationToken>, System.Object)
 System.Private.CoreLib.dll:System.Threading.CancellationTokenRegistration
 System.Private.CoreLib.dll:System.Threading.CancellationTokenRegistration System.Threading.Tasks.Task/CancellationPromise`1::_registration
+System.Private.CoreLib.dll:System.Threading.CancellationTokenRegistration System.Threading.UnixHandleAsyncContext/Operation::CancellationRegistration
 System.Private.CoreLib.dll:System.Threading.CancellationTokenRegistration..ctor(System.Int64, System.Threading.CancellationTokenSource/CallbackNode)
 System.Private.CoreLib.dll:System.Threading.CancellationTokenRegistration.<Dispose>g__WaitForCallbackIfNecessary|3_0(System.Int64, System.Threading.CancellationTokenSource/CallbackNode)
 System.Private.CoreLib.dll:System.Threading.CancellationTokenRegistration.Dispose()
@@ -20703,6 +20835,8 @@ System.Private.CoreLib.dll:System.Threading.Condition/Waiter System.Threading.Co
 System.Private.CoreLib.dll:System.Threading.Condition/Waiter System.Threading.Condition/Waiter::prev
 System.Private.CoreLib.dll:System.Threading.Condition/Waiter..ctor()
 System.Private.CoreLib.dll:System.Threading.ContextCallback
+System.Private.CoreLib.dll:System.Threading.ContextCallback Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation/<>c::<>9__21_0
+System.Private.CoreLib.dll:System.Threading.ContextCallback Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation/<>c::<>9__22_0
 System.Private.CoreLib.dll:System.Threading.ContextCallback System.IO.Stream/ReadWriteTask::s_invokeAsyncCallback
 System.Private.CoreLib.dll:System.Threading.ContextCallback System.IO.Stream/ReadWriteTask/<>O::<0>__InvokeAsyncCallback
 System.Private.CoreLib.dll:System.Threading.ContextCallback System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1/StateMachineBox`1::s_callback
@@ -20727,7 +20861,8 @@ System.Private.CoreLib.dll:System.Threading.EventWaitHandle.Set(Microsoft.Win32.
 System.Private.CoreLib.dll:System.Threading.EventWaitHandle.ValidateHandle()
 System.Private.CoreLib.dll:System.Threading.EventWaitHandle.ValidateMode(System.Threading.EventResetMode)
 System.Private.CoreLib.dll:System.Threading.ExecutionContext
-System.Private.CoreLib.dll:System.Threading.ExecutionContext Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource::_context
+System.Private.CoreLib.dll:System.Threading.ExecutionContext Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation::_executionContext
+System.Private.CoreLib.dll:System.Threading.ExecutionContext Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation::_executionContext
 System.Private.CoreLib.dll:System.Threading.ExecutionContext System.IO.Stream/ReadWriteTask::_context
 System.Private.CoreLib.dll:System.Threading.ExecutionContext System.Runtime.CompilerServices.AsyncHelpers/AsyncContexts::_executionContext
 System.Private.CoreLib.dll:System.Threading.ExecutionContext System.Runtime.CompilerServices.AsyncHelpers/RuntimeAsyncStackState::LeafExecutionContext
@@ -21014,6 +21149,7 @@ System.Private.CoreLib.dll:System.Threading.ManualResetEvent System.Threading.Ma
 System.Private.CoreLib.dll:System.Threading.ManualResetEvent..ctor(System.Boolean)
 System.Private.CoreLib.dll:System.Threading.ManualResetEventSlim
 System.Private.CoreLib.dll:System.Threading.ManualResetEventSlim modreq(System.Runtime.CompilerServices.IsVolatile) System.Threading.Tasks.Task/ContingentProperties::m_completionEvent
+System.Private.CoreLib.dll:System.Threading.ManualResetEventSlim System.Threading.UnixHandleAsyncContext/Operation::SyncEvent
 System.Private.CoreLib.dll:System.Threading.ManualResetEventSlim..cctor()
 System.Private.CoreLib.dll:System.Threading.ManualResetEventSlim..ctor(System.Boolean, System.Int32)
 System.Private.CoreLib.dll:System.Threading.ManualResetEventSlim.CancellationTokenCallback(System.Object)
@@ -21062,9 +21198,36 @@ System.Private.CoreLib.dll:System.Threading.ObjectHeader/HeaderLockResult System
 System.Private.CoreLib.dll:System.Threading.ObjectHeader/HeaderLockResult System.Threading.ObjectHeader/HeaderLockResult::Success
 System.Private.CoreLib.dll:System.Threading.ObjectHeader/HeaderLockResult System.Threading.ObjectHeader/HeaderLockResult::UseSlowPath
 System.Private.CoreLib.dll:System.Threading.ParameterizedThreadStart
+System.Private.CoreLib.dll:System.Threading.ParameterizedThreadStart System.Threading.PollThread/<>c::<>9__15_0
 System.Private.CoreLib.dll:System.Threading.ParameterizedThreadStart System.Threading.Tasks.ThreadPoolTaskScheduler::s_longRunningThreadWork
 System.Private.CoreLib.dll:System.Threading.ParameterizedThreadStart..ctor(System.Object, System.IntPtr)
 System.Private.CoreLib.dll:System.Threading.ParameterizedThreadStart.Invoke(System.Object)
+System.Private.CoreLib.dll:System.Threading.PollThread
+System.Private.CoreLib.dll:System.Threading.PollThread..cctor()
+System.Private.CoreLib.dll:System.Threading.PollThread..ctor()
+System.Private.CoreLib.dll:System.Threading.PollThread.CreateEngines()
+System.Private.CoreLib.dll:System.Threading.PollThread.EventLoop()
+System.Private.CoreLib.dll:System.Threading.PollThread.FreeNativeResources()
+System.Private.CoreLib.dll:System.Threading.PollThread.GetEngineCount()
+System.Private.CoreLib.dll:System.Threading.PollThread.HandleAndDispatchEvents(System.Int32)
+System.Private.CoreLib.dll:System.Threading.PollThread.LinkChildren(System.Threading.PollThread/PollIOEvent, System.ReadOnlySpan`1<System.Threading.PollThread/PollIOEvent>)
+System.Private.CoreLib.dll:System.Threading.PollThread.RentEvent()
+System.Private.CoreLib.dll:System.Threading.PollThread.TryRegister(System.IntPtr, System.Threading.UnixHandleAsyncContext, out Interop/Error&)
+System.Private.CoreLib.dll:System.Threading.PollThread.TryRegisterCore(System.IntPtr, System.Threading.UnixHandleAsyncContext, out Interop/Error&)
+System.Private.CoreLib.dll:System.Threading.PollThread.Unregister(System.Threading.UnixHandleAsyncContext)
+System.Private.CoreLib.dll:System.Threading.PollThread[] System.Threading.PollThread::s_engines
+System.Private.CoreLib.dll:System.Threading.PollThread/<>c
+System.Private.CoreLib.dll:System.Threading.PollThread/<>c System.Threading.PollThread/<>c::<>9
+System.Private.CoreLib.dll:System.Threading.PollThread/<>c..cctor()
+System.Private.CoreLib.dll:System.Threading.PollThread/<>c..ctor()
+System.Private.CoreLib.dll:System.Threading.PollThread/<>c.<.ctor>b__15_0(System.Object)
+System.Private.CoreLib.dll:System.Threading.PollThread/PollIOEvent
+System.Private.CoreLib.dll:System.Threading.PollThread/PollIOEvent System.Threading.PollThread/PollIOEvent::_left
+System.Private.CoreLib.dll:System.Threading.PollThread/PollIOEvent System.Threading.PollThread/PollIOEvent::_right
+System.Private.CoreLib.dll:System.Threading.PollThread/PollIOEvent..ctor(System.Collections.Concurrent.ConcurrentQueue`1<System.Threading.PollThread/PollIOEvent>)
+System.Private.CoreLib.dll:System.Threading.PollThread/PollIOEvent.System.Threading.IThreadPoolWorkItem.Execute()
+System.Private.CoreLib.dll:System.Threading.PollThread/PollIOEvent.With(System.Threading.UnixHandleAsyncContext, Interop/Sys/HandleEvents)
+System.Private.CoreLib.dll:System.Threading.PollThread/PollIOEvent[] System.Threading.PollThread::_asyncEvents
 System.Private.CoreLib.dll:System.Threading.PortableThreadPool
 System.Private.CoreLib.dll:System.Threading.PortableThreadPool System.Threading.PortableThreadPool::ThreadPoolInstance
 System.Private.CoreLib.dll:System.Threading.PortableThreadPool..cctor()
@@ -21401,7 +21564,8 @@ System.Private.CoreLib.dll:System.Threading.Tasks.Sources.ManualResetValueTaskSo
 System.Private.CoreLib.dll:System.Threading.Tasks.Sources.ManualResetValueTaskSourceCore`1.SignalCompletion()
 System.Private.CoreLib.dll:System.Threading.Tasks.Sources.ManualResetValueTaskSourceCore`1.ThrowForFailedGetResult()
 System.Private.CoreLib.dll:System.Threading.Tasks.Sources.ManualResetValueTaskSourceCore`1.ValidateToken(System.Int16)
-System.Private.CoreLib.dll:System.Threading.Tasks.Sources.ManualResetValueTaskSourceCore`1<System.Int64> Microsoft.Win32.SafeHandles.SafeFileHandle/ThreadPoolValueTaskSource::_source
+System.Private.CoreLib.dll:System.Threading.Tasks.Sources.ManualResetValueTaskSourceCore`1<System.Boolean> Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation::_mrvtsc
+System.Private.CoreLib.dll:System.Threading.Tasks.Sources.ManualResetValueTaskSourceCore`1<System.Int64> Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation::_mrvtsc
 System.Private.CoreLib.dll:System.Threading.Tasks.Sources.ManualResetValueTaskSourceCore`1<TResult> System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1/StateMachineBox::_valueTaskSource
 System.Private.CoreLib.dll:System.Threading.Tasks.Sources.ManualResetValueTaskSourceCoreShared
 System.Private.CoreLib.dll:System.Threading.Tasks.Sources.ManualResetValueTaskSourceCoreShared..cctor()
@@ -22136,6 +22300,103 @@ System.Private.CoreLib.dll:System.Threading.TimerQueueTimer/<>c System.Threading
 System.Private.CoreLib.dll:System.Threading.TimerQueueTimer/<>c..cctor()
 System.Private.CoreLib.dll:System.Threading.TimerQueueTimer/<>c..ctor()
 System.Private.CoreLib.dll:System.Threading.TimerQueueTimer/<>c.<.cctor>b__30_0(System.Object)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext Microsoft.Win32.SafeHandles.SafeFileHandle::_asyncContext
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext Microsoft.Win32.SafeHandles.SafeFileHandle::AsyncContext()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext System.Threading.PollThread/PollIOEvent::_asyncContext
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext System.Threading.UnixHandleAsyncContext/Operation::_owner
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext..ctor(System.Runtime.InteropServices.SafeHandle)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.AbortAndDispose()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.get_Handle()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.get_InlineCompletions()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.get_IsDisposed()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.get_IsRegistered()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.HandleEventsInline(Interop/Sys/HandleEvents)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.HandleEventsOnThreadPool(Interop/Sys/HandleEvents)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.IsReadReady(out System.Int32&)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.IsWriteReady(out System.Int32&)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.Process(System.Threading.UnixHandleAsyncContext/OperationQueue&, System.Threading.UnixHandleAsyncContext/Operation)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.ProcessInlineSpeculatively(Interop/Sys/HandleEvents)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.ProcessRead(System.Threading.UnixHandleAsyncContext/Operation)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.ProcessWrite(System.Threading.UnixHandleAsyncContext/Operation)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.Register(System.Threading.UnixHandleAsyncContext/Operation)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.set_Handle(System.Runtime.InteropServices.SafeHandle)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.set_IsRegistered(System.Boolean)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.StartAsyncRead(System.Threading.UnixHandleAsyncContext/Operation, System.Int32, System.Threading.CancellationToken)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.StartAsyncWrite(System.Threading.UnixHandleAsyncContext/Operation, System.Int32, System.Threading.CancellationToken)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.TryRegisterWithPollThread(out Interop/Error&)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.Unregister()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext[] System.Threading.PollThread::s_registeredHandles
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/AsyncResult
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/AsyncResult System.Threading.UnixHandleAsyncContext/AsyncResult::Aborted
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/AsyncResult System.Threading.UnixHandleAsyncContext/AsyncResult::Completed
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/AsyncResult System.Threading.UnixHandleAsyncContext/AsyncResult::Pending
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/LockToken
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/LockToken..ctor(System.Object)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/LockToken.Dispose()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OnCompletedResult
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OnCompletedResult System.Threading.UnixHandleAsyncContext/OnCompletedResult::Aborted
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OnCompletedResult System.Threading.UnixHandleAsyncContext/OnCompletedResult::Canceled
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OnCompletedResult System.Threading.UnixHandleAsyncContext/OnCompletedResult::Completed
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation Microsoft.Win32.SafeHandles.SafeFileHandle::_cachedOp
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation System.Threading.UnixHandleAsyncContext/Operation::Next
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation System.Threading.UnixHandleAsyncContext/OperationQueue::_tail
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation..ctor()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.Abort()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.DispatchProcess()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.ExecuteThreadPoolWorkItem()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.get_CanInline()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.Init(System.Threading.UnixHandleAsyncContext, System.Boolean)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.NotifyOnThreadPool()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.OnCompleted(System.Threading.UnixHandleAsyncContext/OnCompletedResult)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.ProcessOnThreadPool()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.ResetForReuse()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.System.Threading.IThreadPoolWorkItem.Execute()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.TryCancel(System.Boolean)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.TryCompleteOperation(System.Runtime.InteropServices.SafeHandle)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.TryExecute()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation/<>c
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation/<>c System.Threading.UnixHandleAsyncContext/Operation/<>c::<>9
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation/<>c..cctor()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation/<>c..ctor()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation/<>c.<NotifyOnThreadPool>b__18_0(System.Object)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation/State
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation/State modreq(System.Runtime.CompilerServices.IsVolatile) System.Threading.UnixHandleAsyncContext/Operation::_state
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation/State System.Threading.UnixHandleAsyncContext/Operation/State::Aborted
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation/State System.Threading.UnixHandleAsyncContext/Operation/State::Canceled
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation/State System.Threading.UnixHandleAsyncContext/Operation/State::Complete
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation/State System.Threading.UnixHandleAsyncContext/Operation/State::Running
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation/State System.Threading.UnixHandleAsyncContext/Operation/State::RunningWithPendingAbort
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation/State System.Threading.UnixHandleAsyncContext/Operation/State::RunningWithPendingCancellation
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation/State System.Threading.UnixHandleAsyncContext/Operation/State::Waiting
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OperationQueue
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OperationQueue System.Threading.UnixHandleAsyncContext::_readQueue
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OperationQueue System.Threading.UnixHandleAsyncContext::_writeQueue
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OperationQueue.get_IsStopped()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OperationQueue.get_NextMayBeInline()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OperationQueue.Init()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OperationQueue.IsReady(out System.Int32&)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OperationQueue.Lock()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OperationQueue.ProcessInlineOrGet(System.Boolean)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OperationQueue.StartOperation(System.Threading.UnixHandleAsyncContext, System.Threading.UnixHandleAsyncContext/Operation, System.Boolean, System.Int32, System.Threading.CancellationToken)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OperationQueue.StopAndAbort(out System.Boolean&)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OperationQueue.TryCompleteQueued(System.Threading.UnixHandleAsyncContext/Operation)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OperationQueue/<>c
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OperationQueue/<>c System.Threading.UnixHandleAsyncContext/OperationQueue/<>c::<>9
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OperationQueue/<>c..cctor()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OperationQueue/<>c..ctor()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OperationQueue/<>c.<StartOperation>b__15_0(System.Object)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OperationQueue/QueueState
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OperationQueue/QueueState System.Threading.UnixHandleAsyncContext/OperationQueue::_state
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OperationQueue/QueueState System.Threading.UnixHandleAsyncContext/OperationQueue/QueueState::Processing
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OperationQueue/QueueState System.Threading.UnixHandleAsyncContext/OperationQueue/QueueState::Ready
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OperationQueue/QueueState System.Threading.UnixHandleAsyncContext/OperationQueue/QueueState::Stopped
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OperationQueue/QueueState System.Threading.UnixHandleAsyncContext/OperationQueue/QueueState::Waiting
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/QueueResult
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/QueueResult System.Threading.UnixHandleAsyncContext/QueueResult::Aborted
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/QueueResult System.Threading.UnixHandleAsyncContext/QueueResult::Completed
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/QueueResult System.Threading.UnixHandleAsyncContext/QueueResult::Pending
 System.Private.CoreLib.dll:System.Threading.Volatile
 System.Private.CoreLib.dll:System.Threading.Volatile.Read(System.Boolean&)
 System.Private.CoreLib.dll:System.Threading.Volatile.Read(System.Int32&)
@@ -22167,6 +22428,7 @@ System.Private.CoreLib.dll:System.Threading.WaitCallback System.Runtime.Compiler
 System.Private.CoreLib.dll:System.Threading.WaitCallback System.Threading.QueueUserWorkItemCallback::_callback
 System.Private.CoreLib.dll:System.Threading.WaitCallback System.Threading.QueueUserWorkItemCallbackDefaultContext::_callback
 System.Private.CoreLib.dll:System.Threading.WaitCallback System.Threading.Tasks.Task/<>c::<>9__136_1
+System.Private.CoreLib.dll:System.Threading.WaitCallback System.Threading.UnixHandleAsyncContext/Operation/<>c::<>9__18_0
 System.Private.CoreLib.dll:System.Threading.WaitCallback..ctor(System.Object, System.IntPtr)
 System.Private.CoreLib.dll:System.Threading.WaitCallback.Invoke(System.Object)
 System.Private.CoreLib.dll:System.Threading.WaitHandle
@@ -23506,6 +23768,7 @@ System.Private.CoreLib.dll:System.UInt32.TryConvertFromTruncating`1(TOther, out 
 System.Private.CoreLib.dll:System.UInt32.TryFormat(System.Span`1<System.Byte>, out System.Int32&, System.ReadOnlySpan`1<System.Char>, System.IFormatProvider)
 System.Private.CoreLib.dll:System.UInt32.TryFormat(System.Span`1<System.Char>, out System.Int32&, System.ReadOnlySpan`1<System.Char>, System.IFormatProvider)
 System.Private.CoreLib.dll:System.UInt32.TryParse(System.ReadOnlySpan`1<System.Char>, System.Globalization.NumberStyles, System.IFormatProvider, out System.UInt32&)
+System.Private.CoreLib.dll:System.UInt32.TryParse(System.String, out System.UInt32&)
 System.Private.CoreLib.dll:System.UInt32.TryParse(System.String, System.Globalization.NumberStyles, System.IFormatProvider, out System.UInt32&)
 System.Private.CoreLib.dll:System.UInt32[] System.Buffers.BitmapCharSearchValues::_bitmap
 System.Private.CoreLib.dll:System.UInt32[] System.Sha1ForNonSecretPurposes::_w

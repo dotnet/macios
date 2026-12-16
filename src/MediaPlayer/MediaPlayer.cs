@@ -21,17 +21,17 @@ namespace MediaPlayer {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 	[Native]
 	public enum MPMoviePlaybackState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Playback is stopped.</summary>
 		Stopped,
-		/// <summary>To be added.</summary>
+		/// <summary>The movie is playing.</summary>
 		Playing,
-		/// <summary>To be added.</summary>
+		/// <summary>Playback is paused.</summary>
 		Paused,
-		/// <summary>To be added.</summary>
+		/// <summary>Playback was interrupted.</summary>
 		Interrupted,
-		/// <summary>To be added.</summary>
+		/// <summary>The player is seeking forward.</summary>
 		SeekingForward,
-		/// <summary>To be added.</summary>
+		/// <summary>The player is seeking backward.</summary>
 		SeekingBackward,
 	}
 
@@ -44,13 +44,13 @@ namespace MediaPlayer {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 	[Native]
 	public enum MPMovieLoadState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The load state is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Enough data has been loaded to start playback.</summary>
 		Playable = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Enough data has been loaded to play through to the end without stopping. Playback starts automatically in this state if autoplay is enabled.</summary>
 		PlaythroughOK = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Data loading has stalled. Playback is paused automatically in this state if it had started.</summary>
 		Stalled = 1 << 2,
 	}
 
@@ -63,9 +63,9 @@ namespace MediaPlayer {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 	[Native]
 	public enum MPMovieRepeatMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The movie doesn't repeat.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>The movie repeats when it reaches the end.</summary>
 		One,
 	}
 
@@ -78,13 +78,13 @@ namespace MediaPlayer {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 	[Native]
 	public enum MPMovieControlStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No playback controls are shown.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Shows playback controls for a movie in an embedded view.</summary>
 		Embedded,
-		/// <summary>To be added.</summary>
+		/// <summary>Shows playback controls for a movie played in full screen.</summary>
 		Fullscreen,
-		/// <summary>To be added.</summary>
+		/// <summary>The default style, which is the same as <see cref="Embedded" />.</summary>
 		Default = Embedded,
 	}
 
@@ -97,11 +97,11 @@ namespace MediaPlayer {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 	[Native]
 	public enum MPMovieFinishReason : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The movie reached its end.</summary>
 		PlaybackEnded,
-		/// <summary>To be added.</summary>
+		/// <summary>An error occurred during playback.</summary>
 		PlaybackError,
-		/// <summary>To be added.</summary>
+		/// <summary>The user stopped playback.</summary>
 		UserExited,
 	}
 
@@ -115,11 +115,11 @@ namespace MediaPlayer {
 	[Native ("MPMovieMediaTypeMask")]
 	[Flags]
 	public enum MPMovieMediaType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The movie has no media.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The movie has video.</summary>
 		Video = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The movie has audio.</summary>
 		Audio = 1 << 1,
 	}
 
@@ -132,11 +132,11 @@ namespace MediaPlayer {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 	[Native]
 	public enum MPMovieSourceType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The source type is unknown.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The movie is loaded from a file.</summary>
 		File,
-		/// <summary>To be added.</summary>
+		/// <summary>The movie is streamed.</summary>
 		Streaming,
 	}
 
@@ -149,52 +149,51 @@ namespace MediaPlayer {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 	[Native]
 	public enum MPMovieTimeOption : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Use the key frame nearest to the requested time.</summary>
 		NearestKeyFrame,
-		/// <summary>To be added.</summary>
+		/// <summary>Use the frame at the exact requested time.</summary>
 		Exact,
 	}
 
 	// NSUInteger -> MPMediaItem.h
 	/// <summary>An enumeration whose values specify various types of media.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags]
 	public enum MPMediaType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Music.</summary>
 		Music = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio podcasts.</summary>
 		Podcast = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Audiobooks.</summary>
 		AudioBook = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio content from iTunes U.</summary>
 		AudioITunesU = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Any type of audio.</summary>
 		AnyAudio = 0x00ff,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Movies.</summary>
 		[MacCatalyst (13, 1)]
 		Movie = 1 << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>TV shows.</summary>
 		[MacCatalyst (13, 1)]
 		TVShow = 1 << 9,
-		/// <summary>To be added.</summary>
+		/// <summary>Video podcasts.</summary>
 		[MacCatalyst (13, 1)]
 		VideoPodcast = 1 << 10,
-		/// <summary>To be added.</summary>
+		/// <summary>Music videos.</summary>
 		[MacCatalyst (13, 1)]
 		MusicVideo = 1 << 11,
-		/// <summary>To be added.</summary>
+		/// <summary>Video content from iTunes U.</summary>
 		[MacCatalyst (13, 1)]
 		VideoITunesU = 1 << 12,
-		/// <summary>To be added.</summary>
+		/// <summary>Home videos.</summary>
 		[MacCatalyst (13, 1)]
 		HomeVideo = 1 << 13,
-		/// <summary>To be added.</summary>
+		/// <summary>Any type of video.</summary>
 		[MacCatalyst (13, 1)]
 		TypeAnyVideo = 0xff00,
-		/// <summary>To be added.</summary>
+		/// <summary>Any type of media.</summary>
 		Any = 0xFFFFFFFFFFFFFFFF,
 	}
 
@@ -206,13 +205,13 @@ namespace MediaPlayer {
 	[Native]
 	[Flags]
 	public enum MPMediaPlaylistAttribute : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist has no special attributes.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist was created on the device, instead of being synced from a computer.</summary>
 		OnTheGo = (1 << 0), // if set, the playlist was created on a device rather than synced from iTunes
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist is a smart playlist, whose contents are chosen by rules.</summary>
 		Smart = (1 << 1),
-		/// <summary>To be added.</summary>
+		/// <summary>The playlist is a Genius playlist.</summary>
 		Genius = (1 << 2),
 	};
 
@@ -223,21 +222,21 @@ namespace MediaPlayer {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPMediaGrouping : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Group by title.</summary>
 		Title,
-		/// <summary>To be added.</summary>
+		/// <summary>Group by album.</summary>
 		Album,
-		/// <summary>To be added.</summary>
+		/// <summary>Group by artist.</summary>
 		Artist,
-		/// <summary>To be added.</summary>
+		/// <summary>Group by album artist.</summary>
 		AlbumArtist,
-		/// <summary>To be added.</summary>
+		/// <summary>Group by composer.</summary>
 		Composer,
-		/// <summary>To be added.</summary>
+		/// <summary>Group by genre.</summary>
 		Genre,
-		/// <summary>To be added.</summary>
+		/// <summary>Group by playlist.</summary>
 		Playlist,
-		/// <summary>To be added.</summary>
+		/// <summary>Group by podcast title.</summary>
 		PodcastTitle,
 	}
 
@@ -248,9 +247,9 @@ namespace MediaPlayer {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPMediaPredicateComparison : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The property value must be equal to the predicate value.</summary>
 		EqualsTo,
-		/// <summary>To be added.</summary>
+		/// <summary>The property value must contain the predicate value.</summary>
 		Contains,
 	}
 
@@ -263,85 +262,81 @@ namespace MediaPlayer {
 	[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 	[Native]
 	public enum MPMovieScalingMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The movie isn't scaled.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Scale the movie uniformly until one dimension fits the view.</summary>
 		AspectFit,
-		/// <summary>To be added.</summary>
+		/// <summary>Scale the movie uniformly until it fills the view. Part of the movie might be clipped.</summary>
 		AspectFill,
-		/// <summary>To be added.</summary>
+		/// <summary>Scale the movie non-uniformly so that both dimensions exactly match the view.</summary>
 		Fill,
 	}
 
 	// untyped enum -> MPMoviePlayerController.h
 	/// <summary>Application developers should not use this deprecated class, but instead use <see cref="MediaPlayer.MPMovieControlStyle" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[NoMac]
 	[MacCatalyst (13, 1)]
 	public enum MPMovieControlMode {
-		/// <summary>To be added.</summary>
+		/// <summary>Show the standard playback controls.</summary>
 		Default,
-		/// <summary>To be added.</summary>
+		/// <summary>Show only the volume control.</summary>
 		VolumeOnly,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't show any controls.</summary>
 		Hidden,
 	}
 
 	// NSInteger -> /MPMusicPlayerController.h
 	/// <summary>An enumeration of states in which the <see cref="MediaPlayer.MPMusicPlayerController" /> may be. Used with the <see cref="MediaPlayer.MPMusicPlayerController.PlaybackState" /> property.</summary>
-	/// <remarks>To be added.</remarks>
 	[NoMac]
 	[TV (14, 0)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPMusicPlaybackState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Playback is stopped.</summary>
 		Stopped,
-		/// <summary>To be added.</summary>
+		/// <summary>Music is playing.</summary>
 		Playing,
-		/// <summary>To be added.</summary>
+		/// <summary>Playback is paused.</summary>
 		Paused,
-		/// <summary>To be added.</summary>
+		/// <summary>Playback was interrupted.</summary>
 		Interrupted,
-		/// <summary>To be added.</summary>
+		/// <summary>The player is seeking forward.</summary>
 		SeekingForward,
-		/// <summary>To be added.</summary>
+		/// <summary>The player is seeking backward.</summary>
 		SeekingBackward,
 	}
 
 	// NSInteger -> /MPMusicPlayerController.h
 	/// <summary>An enumeration of music repeat modes. Used with the <see cref="MediaPlayer.MPMusicPlayerController.RepeatMode" /> property.</summary>
-	/// <remarks>To be added.</remarks>
 	[NoMac]
 	[TV (14, 0)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPMusicRepeatMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Use the user's preferred repeat mode.</summary>
 		Default,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't repeat.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Repeat the current item.</summary>
 		One,
-		/// <summary>To be added.</summary>
+		/// <summary>Repeat the current playlist.</summary>
 		All,
 	}
 
 	// NSInteger -> /MPMusicPlayerController.h
 	/// <summary>An enumeration of shuffle modes for use with the <see cref="MediaPlayer.MPMusicPlayerController.ShuffleMode" /> property.</summary>
-	/// <remarks>To be added.</remarks>
 	[NoMac]
 	[TV (14, 0)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPMusicShuffleMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Use the user's preferred shuffle mode.</summary>
 		Default,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't shuffle.</summary>
 		Off,
-		/// <summary>To be added.</summary>
+		/// <summary>Shuffle songs.</summary>
 		Songs,
-		/// <summary>To be added.</summary>
+		/// <summary>Shuffle albums.</summary>
 		Albums,
 	}
 
@@ -358,42 +353,44 @@ namespace MediaPlayer {
 #endif
 	public delegate void MPMediaItemEnumerator (string property, NSObject value, ref bool stop);
 
+	/// <summary>Specifies how the items in the queue are shuffled during playback.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPShuffleType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Nothing is shuffled.</summary>
 		Off,
-		/// <summary>To be added.</summary>
+		/// <summary>Individual items are shuffled.</summary>
 		Items,
-		/// <summary>To be added.</summary>
+		/// <summary>Collections, such as albums, are shuffled.</summary>
 		Collections,
 	}
 
+	/// <summary>Specifies how the items in the queue are repeated during playback.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPRepeatType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Nothing is repeated.</summary>
 		Off,
-		/// <summary>To be added.</summary>
+		/// <summary>The current item is repeated.</summary>
 		One,
-		/// <summary>To be added.</summary>
+		/// <summary>The current container or playlist is repeated.</summary>
 		All,
 	}
 
+	/// <summary>Specifies how long a change to a language option lasts.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPChangeLanguageOptionSetting : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The language option isn't changed.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>The change applies only to the item that's currently playing.</summary>
 		NowPlayingItemOnly,
-		/// <summary>To be added.</summary>
+		/// <summary>The change applies to all future playback.</summary>
 		Permanent,
 	}
 
 	// NSInteger -> MPRemoteCommand.h
 	/// <summary>Enumerates values that indicate whether a command succeeded, failed, or cannot play the kind of media requested.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPRemoteCommandHandlerStatus : long {
@@ -404,7 +401,7 @@ namespace MediaPlayer {
 		/// <summary>Indicates that no item was playing, so the command could not be meaningfuly received.</summary>
 		[MacCatalyst (13, 1)]
 		NoActionableNowPlayingItem = 110,
-		/// <summary>To be added.</summary>
+		/// <summary>The command couldn't run because a required device, such as headphones, isn't available.</summary>
 		[MacCatalyst (13, 1)]
 		DeviceNotFound = 120,
 		/// <summary>Indicates that the command failed.</summary>
@@ -413,27 +410,26 @@ namespace MediaPlayer {
 
 	// NSUInteger -> MPRemoteCommandEvent.h
 	/// <summary>Enumerates values that indicate whether the command began or ended a seek operation.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPSeekCommandEventType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The command started a seek operation.</summary>
 		BeginSeeking,
-		/// <summary>To be added.</summary>
+		/// <summary>The command ended a seek operation.</summary>
 		EndSeeking,
 	}
 
+	/// <summary>Specifies the kind of a language option for the item that's currently playing.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPNowPlayingInfoLanguageOptionType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>An audio language option.</summary>
 		Audible,
-		/// <summary>To be added.</summary>
+		/// <summary>A text language option, such as subtitles.</summary>
 		Legible,
 	}
 
 	/// <summary>Enumerates error codes in the Media Player domain.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	[ErrorDomain ("MPErrorDomain")]
@@ -472,29 +468,31 @@ namespace MediaPlayer {
 		Authorized,
 	}
 
+	/// <summary>Specifies the type of media that's currently playing.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPNowPlayingInfoMediaType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>There is no Now Playing item.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio is playing.</summary>
 		Audio,
-		/// <summary>To be added.</summary>
+		/// <summary>Video is playing.</summary>
 		Video,
 	}
 
+	/// <summary>Specifies the playback state of the app that's currently playing media.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MPNowPlayingPlaybackState : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The playback state is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Media is playing.</summary>
 		Playing,
-		/// <summary>To be added.</summary>
+		/// <summary>Playback is paused.</summary>
 		Paused,
-		/// <summary>To be added.</summary>
+		/// <summary>Playback is stopped.</summary>
 		Stopped,
-		/// <summary>To be added.</summary>
+		/// <summary>Playback was interrupted.</summary>
 		Interrupted,
 	}
 }

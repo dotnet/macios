@@ -71,17 +71,22 @@ Start with a clean child worktree and fetch the target branch and source PR
 from the upstream repository. Use authenticated `gh` commands; do not read token
 files or cache PR metadata across runs.
 
-For a merged source PR, use its current REST `merge_commit_sha`:
+For a merged source PR, look up its current REST `merge_commit_sha`:
 
 ```bash
 repository=${REPOSITORY:-dotnet/macios}
 gh api "repos/$repository/pulls/$PR"
 ```
 
-Fetch that commit if it is not available locally. Cherry-pick the merged commit
-with `--allow-empty`, adding `-m 1` only if the commit has multiple parents.
-This preserves changes made while merging the original PR. Do not cherry-pick
-both the merge commit and its constituent commits.
+Fetch the commit if needed. For a single-parent commit, compare its patch with
+the full PR diff (`gh pr diff "$PR" --repo "$repository"`), accounting for
+changes made during the merge. If you cannot verify that it contains the
+complete patch, stop and report why. For a multi-commit rebase merge, the SHA
+points only to the last commit.
+
+Cherry-pick the squash or merge commit with `--allow-empty`, adding `-m 1` only
+if it has multiple parents. Do not replay the PR's individual commits: they can
+conflict even when the complete patch applies cleanly.
 
 If explicitly asked to backport an unmerged PR, warn that merge-time changes
 are unavailable. Fetch its head and base SHAs and apply the commits from
@@ -90,6 +95,8 @@ are unavailable. Fetch its head and base SHAs and apply the commits from
 Record the starting child HEAD as `BACKPORT_BASE` before applying any source
 changes. Preserve source authorship and commit messages, and add the required
 Copilot co-author trailer to new commits. Do not amend existing commits.
+Record any cherry-pick conflicts before resolving them, including conflicts in
+expected files.
 
 ### Expected files
 
@@ -169,8 +176,9 @@ or issue-closing suffix to this generated title.
 Use the source commit body as the starting description. Remove stale backport
 markers and old Agent assessment blocks, but preserve issue-closing directives.
 Preserve relevant explanation, then add dependency links and all non-trivial
-conflict/adaptation notes. Towards the end, include this exact standalone line
-for the primary source:
+conflict/adaptation notes. Note any expected files intentionally omitted because
+the fixture is ignored. Towards the end, include this exact standalone line for
+the primary source:
 
 ```text
 Backport of #NUMBER.
@@ -184,10 +192,22 @@ bottom.
 
 ## 5. Build, regenerate, and check the result
 
-Build and install the SDK for the target branch using that branch's repository
-instructions, not binaries from main or another worktree. Both `make all` and
-`make install` are required for an incremental build. Use a clean build when
-switching release toolchains or when required by the build instructions.
+A backport qualifies for the **fast track** only if every included source PR
+was merged, its merged commit applied without conflicts, and no manual
+target-specific edits or partial prerequisites were needed. Even trivial
+expected-file conflicts rule out the fast track. Omitting cleanly applied
+expected files for an ignored fixture does not.
+For fast-track backports, skip the local build, regeneration, and tests below.
+
+For all other backports, fetch the actual PR base and verify it is an ancestor
+of HEAD before you request the build, and again right before the build starts
+(after getting the shared build slot). If it isn't, release the build slot if
+you hold it, then stop and ask the user for permission to rebase. Once the
+check passes, build and install the SDK for the target branch using that
+branch's repository instructions, not binaries from main or another worktree.
+Both `make all` and `make install` are required for an incremental build. Use a
+clean build when switching release toolchains or when required by the build
+instructions.
 
 If expected files were discarded because of conflicts and the target fixture is
 not ignored, regenerate the full app-size expectations, including preserved
@@ -211,9 +231,10 @@ Inspect the regenerated diff, then commit only the expected files with
 an empty update commit. Check for unexpected worktree changes and investigate
 them instead of staging everything.
 
-Run the smallest relevant tests for the actual source changes and adaptations.
-Compare the final diff with the source and verify prerequisite order, no
-unresolved conflicts, and no unrelated changes.
+Unless fast-tracking, run the smallest relevant tests for the actual source
+changes and adaptations. For every backport, compare the final diff with the
+source and verify prerequisite order, no unresolved conflicts, and no unrelated
+changes.
 
 ### Review findings that also affect main
 
@@ -232,7 +253,8 @@ user choose:
   so it is backported later too. Continue the backport without the fix and
   link the follow-up work in the backport PR description. If the problem is in
   a submodule or external dependency, fix it in that repository, then create
-  the labeled macios PR that updates `main` to use the fix.
+  the labeled macios PR that updates `main` to use the fix. The follow-up
+  session asks for push/PR approval itself, as described in step 6.
 - **Fix only in the backport:** apply a scoped fix in this backport PR and
   explain in its description why it differs from the source. This may be right
   when the problem only matters on the release branch.
@@ -245,14 +267,26 @@ Do not choose on the user's behalf.
 
 A request to implement backports does not by itself authorize a push or PR
 creation. Without that authorization, leave committed branches ready and report
-them. If PR creation was requested, follow the repository's review and editor
-approval requirements; prefill the exact title and description above. Tell
-reviewers not to build, run tests, or change files; builds belong to the
-child, under the shared build lock. If the
-user changes the title, confirm the deviation from the exact-title requirement.
+them.
+
+When pushing or creating a PR is part of the task and a session still needs the
+user's approval for it (a backport child, or a follow-up session for main), it
+asks the user directly with `ask_user` once its work is ready. Do not ask the
+coordinator to relay the approval: answers to `ask_user` forms can't be relayed
+with verified provenance. Without approval, leave the branch committed and
+report it.
+
+If PR creation was requested, use the title and description from step 4. For
+fast-track backports, skip local reviews and publish without asking the user to
+confirm or edit the title and description. For all other backports, follow the
+repository's review and editor approval requirements. Tell reviewers not to
+build, run tests, or change files; builds belong to the child, under the shared
+build lock. If the user changes the title, confirm the deviation from the
+exact-title requirement.
+
 Before publishing, fetch the actual PR base and verify it is an ancestor of
-HEAD. If it moved ahead, stop and request a rebase; do not merge or rebase without
-permission.
+HEAD again, since it may have moved during validation. If it moved ahead, stop
+and request a rebase; do not merge or rebase without permission.
 
 Never force-push. Push explicitly to the matching feature branch in the upstream
 repository, not a fork, and set its upstream tracking branch. Create ready PRs

@@ -562,7 +562,7 @@
 		<value>Bitcode включен, но bitcode не поддерживается в Xcode 14+ и был отключен. Отключите bitcode, удалив свойство "MtouchEnableBitcode" из файла проекта.</value>
 	</data>
   <data name="MX0187" xml:space="preserve">
-		<value>Invalid {0} value '{1}'.</value>
+		<value>Недопустимое {0} значение "{1}".</value>
 	</data>
   <data name="MX1009" xml:space="preserve">
 		<value>Не удалось скопировать сборку "{0}" в "{1}": {2}</value>

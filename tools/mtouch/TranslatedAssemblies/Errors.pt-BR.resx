@@ -170,7 +170,7 @@
 		<value>Nenhum comando especificado.</value>
 	</data>
   <data name="MT0054" xml:space="preserve">
-		<value>Incapaz de canonizar o caminho '{0}': {1} ({2}).</value>
+		<value>Não é possível converter o caminho '{0}' para a forma canônica: {1} ({2}).</value>
 	</data>
   <data name="MT0055" xml:space="preserve">
 		<value>O caminho do Xcode '{0}' não existe.</value>
@@ -562,7 +562,7 @@
 		<value>O bitcode está habilitado, mas o bitcode não é suportado no Xcode 14+ e foi desabilitado. Desabilite o bitcode removendo a propriedade 'MtouchEnableBitcode' do arquivo de projeto.</value>
 	</data>
   <data name="MX0187" xml:space="preserve">
-		<value>Invalid {0} value '{1}'.</value>
+		<value>O valor '{1}' de {0} é inválido.</value>
 	</data>
   <data name="MX1009" xml:space="preserve">
 		<value>Não foi possível copiar o assembly '{0}' para '{1}': {2}</value>
@@ -725,7 +725,7 @@
 		<value>Falha ao resolver a referência para \"{0}\", referenciada em \"{1}\". O app não incluirá a assembly referenciada e pode falhar em tempo de execução.</value>
 	</data>
   <data name="MT2014" xml:space="preserve">
-		<value>Incapaz de vincular a assembly '{0}' pois é em modo misto.</value>
+		<value>Não é possível vincular o assembly '{0}' porque ele é de modo misto.</value>
 	</data>
   <!-- MT2015 is not in use anymore -->
   <data name="MX2016" xml:space="preserve">
@@ -1366,7 +1366,7 @@
 		<value>Ligando contra a estrutura '{0}'. É proibido (rejeitado) pela Mac App Store</value>
 	</data>
   <data name="MX5222" xml:space="preserve">
-		<value>O vinculador nativo falhou ao executar: {0}. Registre um relatório de bug em https://github.com/dotnet/macios/issues/new
+		<value>Falha ao executar o vinculador nativo: {0}. Registre um relatório de bugs em https://github.com/dotnet/macios/issues/new
  		</value>
 	</data>
   <data name="MX5223" xml:space="preserve">

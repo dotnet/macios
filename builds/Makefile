@@ -57,26 +57,35 @@ endif
 		echo "Created NuGet migrations marker file to avoid race condition (dotnet/runtime#91987)"; \
 	fi
 
-# Create a symlink with a persistent (non-version-dependent) name
-# The dependency on the stamp file is to ensure the symlink is re-created
-# when the .NET version changes.
+# Give the current .NET SDK a version-independent path.
 all-local:: downloads/dotnet
 dotnet:: downloads/dotnet
 
+# Re-create downloads/dotnet if it's not for the current .NET version (for instance after bumping .NET).
+# Note that a version-specific stamp file as a prerequisite doesn't work: '.SECONDARY:' above makes
+# every target intermediate, and make doesn't re-create a missing intermediate prerequisite if
+# downloads/dotnet already exists and is newer than the prerequisites of the stamp file.
 ifeq ($(OS),Windows_NT)
 # On Windows, for simplicity just copy the entire directory (creating symbolic links on Windows requires admin rights).
+# RTM and servicing packages can share an SDK directory name, so record the full package version.
+ifeq ($(wildcard downloads/dotnet/.sdk-version-$(DOTNET_VERSION)),)
+.PHONY: downloads/dotnet
+endif
+
 downloads/dotnet: downloads/$(DOTNET_INSTALL_NAME)
-	$(Q) rm -f $@
+	$(Q) rm -rf $@
 	$(Q) $(CP) -r downloads/$(DOTNET_INSTALL_NAME) $@
+	$(Q) touch $@/.sdk-version-$(DOTNET_VERSION)
 else
-downloads/dotnet: .stamp-dotnet-symlink-$(DOTNET_VERSION)
+ifneq ($(shell readlink downloads/dotnet),$(abspath downloads/$(DOTNET_INSTALL_NAME)))
+.PHONY: downloads/dotnet
+endif
+
+downloads/dotnet:
 	$(Q) mkdir -p downloads
 	$(Q) rm -f $@
 	$(Q) ln -s $(abspath downloads/$(DOTNET_INSTALL_NAME)) $@
 endif
-
-.stamp-dotnet-symlink-$(DOTNET_VERSION): Makefile
-	$(Q) touch $@
 
 # This is just a helpful target to print the url to the .pkg to download and install the current .NET version into the system.
 print-dotnet-pkg-urls: $(DOTNET_INSTALL_SCRIPT)

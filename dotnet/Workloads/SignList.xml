@@ -82,6 +82,8 @@
     <!-- assembly-preparer tool (replaces pre-mark custom linker steps) + localized satellites -->
     <FirstParty Include="assembly-preparer.dll" />
     <FirstParty Include="assembly-preparer.resources.dll" />
+    <FirstParty Include="Microsoft.Macios.Analyzers.dll" />
+    <FirstParty Include="Microsoft.Macios.Analyzers.resources.dll" />
     <FirstParty Include="Mono.Options.dll" />
     <FirstParty Include="Xamarin.*.dll" />
     <!-- mlaunch.app MonoBundle content-->

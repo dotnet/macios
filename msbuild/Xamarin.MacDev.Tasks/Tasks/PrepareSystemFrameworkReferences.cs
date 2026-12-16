@@ -36,7 +36,7 @@ namespace Xamarin.MacDev.Tasks {
 				return;
 
 			if (!Enum.TryParse (value, out target)) {
-				Log.LogError (null, null, null, item.ItemSpec, 0, 0, 0, 0, MSBStrings.UnknownLinkTarget, value);
+				Log.LogError (7101, item.ItemSpec, MSBStrings.E7101, "LinkTarget", value);
 				return;
 			}
 
@@ -77,6 +77,9 @@ namespace Xamarin.MacDev.Tasks {
 
 			if (string.IsNullOrEmpty (value))
 				return;
+
+			if (property == "Frameworks" || property == "WeakFrameworks")
+				value = value.Replace ('\t', ' ');
 
 			builder.AppendFormat ("{0}{1} = \"", firstProperty ? "" : ", ", property);
 			for (int i = 0; i < value.Length; i++) {

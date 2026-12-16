@@ -139,5 +139,8 @@
 !extra-null-allowed! 'System.Void UIKit.IUITableViewDelegate::WillDisplayFooterView(UIKit.UITableView,UIKit.UIView,System.IntPtr)' has a extraneous [NullAllowed] on parameter #1
 !extra-null-allowed! 'System.Void UIKit.IUITableViewDelegate::WillDisplayHeaderView(UIKit.UITableView,UIKit.UIView,System.IntPtr)' has a extraneous [NullAllowed] on parameter #1
 
+# UIKit can pass nil despite the nonnull header annotation: https://github.com/dotnet/macios/issues/27754
+!extra-null-allowed! 'UIKit.UITextSelectionRect[] UIKit.IUITextInput::GetSelectionRects(UIKit.UITextRange)' has a extraneous [NullAllowed] on parameter #0
+
 # updated sharpie results
 !missing-protocol-conformance! UIWindowScene should conform to UITraitEnvironment (defined in '' category)

@@ -338,7 +338,6 @@ namespace Xamarin.Tests {
 			properties ["Configuration"] = "Debug";
 			properties ["MtouchLink"] = "SdkOnly";
 			properties ["UseMonoRuntime"] = "false";
-			properties ["_CopyLinkerOutputToWindows"] = "true";
 
 			var result = DotNet.AssertBuild (projectPath, properties, timeout: TimeSpan.FromMinutes (15));
 			AssertThatLinkerExecuted (result);

@@ -1373,18 +1373,19 @@ namespace Foundation {
 		TopLevelDictionaryAssumed = 16,
 	}
 
-	/// <summary>An enumeration specifying printing options (compact vs. pretty-printed) for JSON data.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies how <see cref="NSJsonSerialization" /> writes Foundation objects as JSON.</summary>
 	[Flags]
 	[Native]
 	public enum NSJsonWritingOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Adds whitespace and indentation to make the output easier to read.</summary>
 		PrettyPrinted = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Writes dictionary keys in lexicographic order.</summary>
 		[MacCatalyst (13, 1)]
 		SortedKeys = (1 << 1),
+		/// <summary>Allows a top-level value other than an array or dictionary.</summary>
 		[MacCatalyst (13, 1)]
 		FragmentsAllowed = (1 << 2),
+		/// <summary>Writes forward slashes without a preceding backslash.</summary>
 		[MacCatalyst (13, 1)]
 		WithoutEscapingSlashes = (1 << 3),
 	}

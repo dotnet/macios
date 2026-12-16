@@ -115,7 +115,7 @@ namespace AppKit {
 			if (points.Length < 1)
 				throw new ArgumentException ("points array is empty");
 
-			_AppendPathWithPoints (points, points.Length);
+			Append (points, points.Length);
 		}
 
 		/// <param name="glyphs">To be added.</param>

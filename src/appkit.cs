@@ -1917,8 +1917,11 @@ namespace AppKit {
 		/// <summary>Appends connected line segments from a prefix of a point buffer.</summary>
 		/// <param name="points">The ordered vertices to append.</param>
 		/// <param name="count">The nonnegative number of points to copy, at most the array length.</param>
-		[Export ("appendBezierPathWithPoints:count:"), Internal]
-		void _AppendPathWithPoints ([PointerAsArray (LengthFromParameter = nameof (count))] CGPoint [] points, nint count);
+		/// <exception cref="ArgumentNullException"><paramref name="points" /> is <see langword="null" />.</exception>
+		/// <exception cref="ArgumentOutOfRangeException"><paramref name="count" /> is negative or exceeds the length of <paramref name="points" />.</exception>
+		/// <remarks>The points are copied during this call. A zero count appends no points.</remarks>
+		[Export ("appendBezierPathWithPoints:count:")]
+		void Append ([PointerAsArray (LengthFromParameter = nameof (count))] CGPoint [] points, nint count);
 
 		[Export ("appendBezierPathWithOvalInRect:")]
 		void AppendPathWithOvalInRect (CGRect rect);

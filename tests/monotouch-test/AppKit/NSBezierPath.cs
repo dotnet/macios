@@ -34,6 +34,21 @@ namespace Xamarin.Mac.Tests {
 		}
 
 		[Test]
+		public void AppendPrefix ()
+		{
+			using var path = new NSBezierPath ();
+			var points = new [] { new CGPoint (10, 20), new CGPoint (30, 40), new CGPoint (50, 20) };
+			path.Append (points, 2);
+			Assert.That (path.ElementCount, Is.EqualTo ((nint) 2), "ElementCount");
+			path.ElementAt (1, out var actual);
+			Assert.That (actual, Is.EqualTo (new [] { points [1] }), "Last point");
+			Assert.Throws<ArgumentOutOfRangeException> (() => path.Append (points, -1), "Negative count");
+			Assert.Throws<ArgumentOutOfRangeException> (() => path.Append (points, points.Length + 1), "Oversized count");
+			path.Append ([], 0);
+			Assert.That (path.ElementCount, Is.EqualTo ((nint) 2), "Empty prefix");
+		}
+
+		[Test]
 		public void CurvePoints ()
 		{
 			using var path = new NSBezierPath ();

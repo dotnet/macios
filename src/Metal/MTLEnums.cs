@@ -86,18 +86,19 @@ namespace Metal {
 	[Native]
 	[Flags]
 	public enum MTLColorWriteMask : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Disables writes to all color channels.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Enables writes to the red channel.</summary>
 		Red = 0x1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Enables writes to the green channel.</summary>
 		Green = 0x1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Enables writes to the blue channel.</summary>
 		Blue = 0x1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Enables writes to the alpha channel.</summary>
 		Alpha = 0x1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Enables writes to all color channels.</summary>
 		All = 0xf,
+		/// <summary>Defers the write mask to pipeline specialization. Until then, it acts as <see cref="All" />.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		Unspecialized = 0x10,
 	}

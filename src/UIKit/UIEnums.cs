@@ -3016,7 +3016,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates descriptions of collision boundary geometries for dynamic items.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIDynamicItemCollisionBoundsType : ulong {

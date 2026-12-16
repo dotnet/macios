@@ -3699,6 +3699,7 @@ namespace UIKit {
 	public enum UIDocumentBrowserErrorCode : long {
 		/// <summary>Indicates an error.</summary>
 		Generic = 1,
+		/// <summary>The document browser couldn't find an available location.</summary>
 		NoLocationAvailable = 2,
 	}
 

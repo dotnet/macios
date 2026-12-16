@@ -203,11 +203,11 @@ For all other backports, fetch the actual PR base and verify it is an ancestor
 of HEAD before you request the build, and again right before the build starts
 (after getting the shared build slot). If it isn't, release the build slot if
 you hold it, then stop and ask the user for permission to rebase. Once the
-check passes, build
-and install the SDK for the target branch using that branch's repository
-instructions, not binaries from main or another worktree. Both `make all` and
-`make install` are required for an incremental build. Use a clean build when
-switching release toolchains or when required by the build instructions.
+check passes, build and install the SDK for the target branch using that
+branch's repository instructions, not binaries from main or another worktree.
+Both `make all` and `make install` are required for an incremental build. Use a
+clean build when switching release toolchains or when required by the build
+instructions.
 
 If expected files were discarded because of conflicts and the target fixture is
 not ignored, regenerate the full app-size expectations, including preserved

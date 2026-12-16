@@ -45,6 +45,18 @@ namespace HealthKit {
 		Other,
 	}
 
+	/// <summary>Specifies which sex-specific reference ranges to use for clinical measurements.</summary>
+	[NoTV, iOS (27, 3), MacCatalyst (27, 3), Mac (27, 3)]
+	[Native]
+	public enum HKReferenceSex : long {
+		/// <summary>No reference sex has been provided.</summary>
+		NotSet = 0,
+		/// <summary>Use reference ranges for female subjects.</summary>
+		Female = 1,
+		/// <summary>Use reference ranges for male subjects.</summary>
+		Male = 2,
+	}
+
 	// NSInteger -> HKDefines.h
 	/// <summary>Enumerates known blood types.</summary>
 	[MacCatalyst (13, 1)]
@@ -123,40 +135,46 @@ namespace HealthKit {
 	}
 
 	// NSInteger -> HKObjectType.h
-	/// <summary>Enumerates whether an <see cref="HealthKit.HKQuantityType" /> is a cumulative measure (for instance, "active energy burned") or a discrete value (such as "blood alcohol content").</summary>
+	/// <summary>Enumerates how the samples of an <see cref="HealthKit.HKQuantityType" /> can be aggregated over time, for instance by summing a cumulative measure such as "active energy burned", or by averaging a discrete value such as "blood alcohol content".</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKQuantityAggregationStyle : long {
-		/// <summary>The data are cumulative.</summary>
+		/// <summary>The samples can be summed over a time interval.</summary>
 		Cumulative = 0,
+		/// <summary>The samples can be averaged over a time interval using the arithmetic mean.</summary>
 		[MacCatalyst (13, 1)]
 		DiscreteArithmetic,
-		/// <summary>The data is a single value.</summary>
+		/// <summary>The samples can be averaged over a time interval using the arithmetic mean. Use <see cref="DiscreteArithmetic" /> instead.</summary>
 		[Deprecated (PlatformName.iOS, 13, 0, message: "Use 'HKQuantityAggregationStyle.DiscreteArithmetic'.")]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'HKQuantityAggregationStyle.DiscreteArithmetic'.")]
 		Discrete = DiscreteArithmetic,
+		/// <summary>The samples can be averaged over a time interval using a temporally weighted integration function.</summary>
 		[MacCatalyst (13, 1)]
 		DiscreteTemporallyWeighted,
+		/// <summary>The samples can be combined over a time interval by computing the equivalent continuous sound level, as defined in IEC 61672-1.</summary>
 		[MacCatalyst (13, 1)]
 		DiscreteEquivalentContinuousLevel,
 	}
 
 	// NSInteger -> HKObjectType.h
-	/// <summary>Enumerates the states of the slumberer: whether they are asleep or merely resting in bed.</summary>
+	/// <summary>Enumerates the sleep states of the user: whether they're in bed, awake, or asleep, and in which sleep stage.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKCategoryValueSleepAnalysis : long {
 		/// <summary>The user is in bed.</summary>
 		InBed,
-		/// <summary>The user is asleep.</summary>
+		/// <summary>The user is asleep, and the sleep stage isn't specified.</summary>
 		Asleep,
-		/// <summary>To be added.</summary>
+		/// <summary>The user is awake.</summary>
 		[MacCatalyst (13, 1)]
 		Awake,
+		/// <summary>The user is in core sleep, which corresponds to stages 1 and 2 of the AASM scoring model.</summary>
 		[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 		AsleepCore = 3,
+		/// <summary>The user is in deep sleep, which corresponds to stage 3 of the AASM scoring model.</summary>
 		[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 		AsleepDeep = 4,
+		/// <summary>The user is in REM sleep, which corresponds to the REM stage of the AASM scoring model.</summary>
 		[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 		AsleepREM = 5,
 	}
@@ -176,7 +194,7 @@ namespace HealthKit {
 	}
 
 	// NSUInteger -> HKStatistics.h
-	/// <summary>Enumerates options applicable to <see cref="HealthKit.HKStatisticsQuery" /> and <see cref="HealthKit.HKStatisticsCollectionQuery" /> objets.</summary>
+	/// <summary>Enumerates options applicable to <see cref="HealthKit.HKStatisticsQuery" /> and <see cref="HealthKit.HKStatisticsCollectionQuery" /> objects.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags]
@@ -193,8 +211,10 @@ namespace HealthKit {
 		DiscreteMax = 1 << 3,
 		/// <summary>Calculate a sum of all the matching data.</summary>
 		CumulativeSum = 1 << 4,
+		/// <summary>Find the most recent value in the matching data.</summary>
 		[MacCatalyst (13, 1)]
 		MostRecent = 1 << 5,
+		/// <summary>Calculate the total duration covered by the matching samples.</summary>
 		[MacCatalyst (13, 1)]
 		Duration = 1 << 6,
 	}
@@ -204,7 +224,7 @@ namespace HealthKit {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKMetricPrefix : long {
-		/// <summary>No prefix</summary>
+		/// <summary>No prefix.</summary>
 		None = 0,
 		/// <summary>The "pico-" prefix.</summary>
 		Pico,
@@ -230,6 +250,7 @@ namespace HealthKit {
 		Giga,
 		/// <summary>The "tera-" prefix.</summary>
 		Tera,
+		/// <summary>The "femto-" prefix.</summary>
 		[MacCatalyst (13, 1)]
 		Femto,
 	}
@@ -266,7 +287,7 @@ namespace HealthKit {
 		Cycling,
 		/// <summary>Dance.</summary>
 		Dance,
-		/// <summary>Developers should not use this deprecated field. Developers should use 'HKWorkoutActivityType.Dance', 'HKWorkoutActivityType.Barre', or 'HKWorkoutActivityType.Pilates'.</summary>
+		/// <summary>Dance-inspired training. Use <see cref="SocialDance" />, <see cref="CardioDance" />, <see cref="Barre" />, or <see cref="Pilates" /> instead.</summary>
 		[Deprecated (PlatformName.iOS, 10, 0, message: "Use 'HKWorkoutActivityType.Dance', 'HKWorkoutActivityType.Barre', or 'HKWorkoutActivityType.Pilates'.")]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'HKWorkoutActivityType.Dance', 'HKWorkoutActivityType.Barre', or 'HKWorkoutActivityType.Pilates'.")]
 		DanceInspiredTraining,
@@ -356,77 +377,86 @@ namespace HealthKit {
 		Wrestling,
 		/// <summary>Yoga.</summary>
 		Yoga,
-		/// <summary>To be added.</summary>
+		/// <summary>Barre workouts.</summary>
 		[MacCatalyst (13, 1)]
 		Barre,
-		/// <summary>To be added.</summary>
+		/// <summary>Core training.</summary>
 		[MacCatalyst (13, 1)]
 		CoreTraining,
-		/// <summary>To be added.</summary>
+		/// <summary>Cross-country skiing.</summary>
 		[MacCatalyst (13, 1)]
 		CrossCountrySkiing,
-		/// <summary>To be added.</summary>
+		/// <summary>Downhill skiing.</summary>
 		[MacCatalyst (13, 1)]
 		DownhillSkiing,
-		/// <summary>To be added.</summary>
+		/// <summary>Flexibility training, such as stretching.</summary>
 		[MacCatalyst (13, 1)]
 		Flexibility,
-		/// <summary>To be added.</summary>
+		/// <summary>High-intensity interval training (HIIT).</summary>
 		[MacCatalyst (13, 1)]
 		HighIntensityIntervalTraining,
-		/// <summary>To be added.</summary>
+		/// <summary>Jumping rope.</summary>
 		[MacCatalyst (13, 1)]
 		JumpRope,
-		/// <summary>To be added.</summary>
+		/// <summary>Kickboxing.</summary>
 		[MacCatalyst (13, 1)]
 		Kickboxing,
-		/// <summary>To be added.</summary>
+		/// <summary>Pilates.</summary>
 		[MacCatalyst (13, 1)]
 		Pilates,
-		/// <summary>To be added.</summary>
+		/// <summary>Snowboarding.</summary>
 		[MacCatalyst (13, 1)]
 		Snowboarding,
-		/// <summary>To be added.</summary>
+		/// <summary>Running, walking, or doing drills on stairs.</summary>
 		[MacCatalyst (13, 1)]
 		Stairs,
-		/// <summary>To be added.</summary>
+		/// <summary>Training with a step bench.</summary>
 		[MacCatalyst (13, 1)]
 		StepTraining,
-		/// <summary>To be added.</summary>
+		/// <summary>Pushing a wheelchair at walking pace.</summary>
 		[MacCatalyst (13, 1)]
 		WheelchairWalkPace,
-		/// <summary>To be added.</summary>
+		/// <summary>Pushing a wheelchair at running pace.</summary>
 		[MacCatalyst (13, 1)]
 		WheelchairRunPace,
-		/// <summary>To be added.</summary>
+		/// <summary>Tai chi.</summary>
 		[MacCatalyst (13, 1)]
 		TaiChi,
-		/// <summary>To be added.</summary>
+		/// <summary>Mixed cardio training.</summary>
 		[MacCatalyst (13, 1)]
 		MixedCardio,
-		/// <summary>To be added.</summary>
+		/// <summary>Hand cycling.</summary>
 		[MacCatalyst (13, 1)]
 		HandCycling,
+		/// <summary>Disc sports, such as Ultimate and disc golf.</summary>
 		[MacCatalyst (13, 1)]
 		DiscSports,
+		/// <summary>Fitness gaming.</summary>
 		[MacCatalyst (13, 1)]
 		FitnessGaming,
+		/// <summary>Cardio dance.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		CardioDance = 77,
+		/// <summary>Dances done in social settings, such as swing, salsa, and folk dances.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		SocialDance = 78,
+		/// <summary>Pickleball.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Pickleball = 79,
+		/// <summary>Low-intensity stretching and mobility exercises following a more vigorous workout.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Cooldown = 80,
+		/// <summary>A multisport workout that combines swimming, cycling, and running, such as a triathlon.</summary>
 		[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 		SwimBikeRun = 82,
+		/// <summary>The transition between the activities of a multisport workout.</summary>
 		[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 		Transition = 83,
+		/// <summary>Underwater diving.</summary>
 		[MacCatalyst (17, 0), iOS (17, 0), NoTV]
 		UnderwaterDiving,
 		/// <summary>Another kind of workout.</summary>
@@ -434,7 +464,7 @@ namespace HealthKit {
 		Other = 3000,
 	}
 
-	/// <summary>Enumerates events that can occur during a workout (Pause, Resume).</summary>
+	/// <summary>Enumerates the types of events that can occur during a workout.</summary>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum HKWorkoutEventType : long {
@@ -442,22 +472,22 @@ namespace HealthKit {
 		Pause = 1,
 		/// <summary>The activity was resumed.</summary>
 		Resume,
-		/// <summary>To be added.</summary>
+		/// <summary>A lap of equal distance to the other laps in the workout, such as a lap around a track or across a pool.</summary>
 		[MacCatalyst (13, 1)]
 		Lap,
-		/// <summary>To be added.</summary>
+		/// <summary>A point of interest during the workout.</summary>
 		[MacCatalyst (13, 1)]
 		Marker,
-		/// <summary>To be added.</summary>
+		/// <summary>The workout was paused automatically because the user stopped moving.</summary>
 		[MacCatalyst (13, 1)]
 		MotionPaused,
-		/// <summary>To be added.</summary>
+		/// <summary>The workout was resumed automatically because the user started moving again.</summary>
 		[MacCatalyst (13, 1)]
 		MotionResumed,
-		/// <summary>To be added.</summary>
+		/// <summary>A segment of the workout, such as a mile or an interval.</summary>
 		[MacCatalyst (13, 1)]
 		Segment,
-		/// <summary>To be added.</summary>
+		/// <summary>The user requested to pause or resume the workout session.</summary>
 		[MacCatalyst (13, 1)]
 		PauseOrResumeRequest,
 	}
@@ -518,21 +548,28 @@ namespace HealthKit {
 		Medium,
 		/// <summary>Heavy flow.</summary>
 		Heavy,
+		/// <summary>No flow.</summary>
 		[MacCatalyst (13, 1)]
 		None,
 	}
 
+	/// <summary>Enumerates the amounts of vaginal bleeding.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum HKCategoryValueVaginalBleeding : long {
+		/// <summary>The amount wasn't specified.</summary>
 		Unspecified = 1,
+		/// <summary>Light bleeding.</summary>
 		Light = 2,
+		/// <summary>Medium bleeding.</summary>
 		Medium = 3,
+		/// <summary>Heavy bleeding.</summary>
 		Heavy = 4,
+		/// <summary>No bleeding.</summary>
 		None = 5,
 	}
 
-	/// <summary>Enumerates the results of an ovulation test.</summary>
+	/// <summary>Enumerates the results of a home ovulation test, which uses surges in hormone levels to indicate fertility.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKCategoryValueOvulationTestResult : long {
@@ -540,14 +577,16 @@ namespace HealthKit {
 		NotApplicable = 0,
 		/// <summary>The test was negative.</summary>
 		Negative = 1,
+		/// <summary>The test detected a surge in luteinizing hormone (LH).</summary>
 		[MacCatalyst (13, 1)]
 		LuteinizingHormoneSurge = 2,
-		/// <summary>The test was positive.</summary>
+		/// <summary>The test was positive. Use <see cref="LuteinizingHormoneSurge" /> instead.</summary>
 		[Deprecated (PlatformName.iOS, 13, 0, message: "Use 'HKCategoryValueOvulationTestResult.LuteinizingHormoneSurge' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'HKCategoryValueOvulationTestResult.LuteinizingHormoneSurge' instead.")]
 		Positive = LuteinizingHormoneSurge,
 		/// <summary>The test was indeterminate.</summary>
 		Indeterminate = 3,
+		/// <summary>The test detected a surge in estrogen.</summary>
 		[MacCatalyst (13, 1)]
 		EstrogenSurge = 4,
 	}
@@ -562,9 +601,11 @@ namespace HealthKit {
 		Idle,
 	}
 
+	/// <summary>Enumerates the types of audio exposure events.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKCategoryValueAudioExposureEvent : long {
+		/// <summary>The user was in a loud environment.</summary>
 		LoudEnvironment = 1,
 	}
 
@@ -662,32 +703,35 @@ namespace HealthKit {
 		Tornado,
 	}
 
+	/// <summary>Enumerates the types of locations where a swimming workout can take place.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKWorkoutSwimmingLocationType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The location type is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The workout took place in a pool.</summary>
 		Pool,
-		/// <summary>To be added.</summary>
+		/// <summary>The workout took place in open water.</summary>
 		OpenWater,
 	}
 
+	/// <summary>Enumerates the swimming stroke styles.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKSwimmingStrokeStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The stroke style is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A mix of stroke styles.</summary>
 		Mixed,
-		/// <summary>To be added.</summary>
+		/// <summary>Freestyle.</summary>
 		Freestyle,
-		/// <summary>To be added.</summary>
+		/// <summary>Backstroke.</summary>
 		Backstroke,
-		/// <summary>To be added.</summary>
+		/// <summary>Breaststroke.</summary>
 		Breaststroke,
-		/// <summary>To be added.</summary>
+		/// <summary>Butterfly.</summary>
 		Butterfly,
+		/// <summary>Swimming with a kickboard.</summary>
 		[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 		Kickboard = 6,
 	}
@@ -712,16 +756,17 @@ namespace HealthKit {
 		Postprandial,
 	}
 
-	/// <summary>Enumerates the testing process used for establishing VO2 Max.</summary>
+	/// <summary>Enumerates the tests used to establish a VO2 max value.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKVO2MaxTestType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The user exercised to their physical limit, and their actual VO2 max was measured.</summary>
 		MaxExercise = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The VO2 max value was estimated from a submaximal exercise test, done below the user's physical limit.</summary>
 		PredictionSubMaxExercise,
-		/// <summary>To be added.</summary>
+		/// <summary>The VO2 max value was estimated without exercise, using an equation based on user metrics.</summary>
 		PredictionNonExercise,
+		/// <summary>The VO2 max value was estimated from a step test.</summary>
 		[iOS (26, 0), TV (26, 0), MacCatalyst (26, 0), Mac (26, 0)]
 		PredictionStepTest,
 	}
@@ -741,7 +786,7 @@ namespace HealthKit {
 		/// <summary>Indicates information about dispensed or delivered medications.</summary>
 		[Field ("HKFHIRResourceTypeMedicationDispense")]
 		MedicationDispense,
-		/// <summary>Indicates information about ordered medications</summary>
+		/// <summary>Indicates information about ordered medications.</summary>
 		[Field ("HKFHIRResourceTypeMedicationOrder")]
 		MedicationOrder,
 		/// <summary>Indicates information about patient statements of medication taken.</summary>
@@ -753,17 +798,21 @@ namespace HealthKit {
 		/// <summary>Indicates information about a procedure performed.</summary>
 		[Field ("HKFHIRResourceTypeProcedure")]
 		Procedure,
+		/// <summary>Indicates information about requested or ordered medications.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		[Field ("HKFHIRResourceTypeMedicationRequest")]
 		MedicationRequest,
+		/// <summary>Indicates information about insurance coverage.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		[Field ("HKFHIRResourceTypeCoverage")]
 		Coverage,
+		/// <summary>Indicates a diagnostic report, such as the results and interpretation of diagnostic tests.</summary>
 		[iOS (16, 4), MacCatalyst (16, 4)]
 		[Field ("HKFHIRResourceTypeDiagnosticReport")]
 		DiagnosticReport,
+		/// <summary>Indicates a reference to a document, such as a clinical note.</summary>
 		[iOS (16, 4), MacCatalyst (16, 4)]
 		[Field ("HKFHIRResourceTypeDocumentReference")]
 		DocumentReference,
@@ -785,7 +834,7 @@ namespace HealthKit {
 		/// <summary>Indicates a lab result record.</summary>
 		[Field ("HKClinicalTypeIdentifierLabResultRecord")]
 		LabResultRecord,
-		/// <summary>Indicates a record of medication</summary>
+		/// <summary>Indicates a record of medication.</summary>
 		[Field ("HKClinicalTypeIdentifierMedicationRecord")]
 		MedicationRecord,
 		/// <summary>Indicates a record of a procedure.</summary>
@@ -794,10 +843,12 @@ namespace HealthKit {
 		/// <summary>Indicates a record of a vital sign.</summary>
 		[Field ("HKClinicalTypeIdentifierVitalSignRecord")]
 		VitalSignRecord,
+		/// <summary>Indicates a record of the user's insurance coverage.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		[Field ("HKClinicalTypeIdentifierCoverageRecord")]
 		CoverageRecord,
+		/// <summary>Indicates a clinical note record.</summary>
 		[iOS (16, 4)]
 		[MacCatalyst (16, 4)]
 		[Field ("HKClinicalTypeIdentifierClinicalNoteRecord")]
@@ -816,171 +867,248 @@ namespace HealthKit {
 		Unnecessary,
 	}
 
+	/// <summary>Enumerates the values for appetite changes.</summary>
 	[iOS (13, 6)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKCategoryValueAppetiteChanges : long {
+		/// <summary>No change was specified.</summary>
 		Unspecified = 0,
+		/// <summary>The appetite didn't change.</summary>
 		NoChange,
+		/// <summary>The appetite decreased.</summary>
 		Decreased,
+		/// <summary>The appetite increased.</summary>
 		Increased,
 	}
 
+	/// <summary>Enumerates the versions of the algorithm used to classify an electrocardiogram.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HKAppleEcgAlgorithmVersion : long {
+		/// <summary>Version 1 of the algorithm.</summary>
 		Version1 = 1,
+		/// <summary>Version 2 of the algorithm.</summary>
 		Version2 = 2,
 	}
 
+	/// <summary>Enumerates the types of environmental audio exposure events.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HKCategoryValueEnvironmentalAudioExposureEvent : long {
+		/// <summary>The momentary audio exposure limit was exceeded.</summary>
 		MomentaryLimit = 1,
 	}
 
+	/// <summary>Enumerates whether a symptom or condition is present.</summary>
 	[iOS (13, 6)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKCategoryValuePresence : long {
+		/// <summary>It's present.</summary>
 		Present = 0,
+		/// <summary>It's not present.</summary>
 		NotPresent,
 	}
 
+	/// <summary>Enumerates the severity of a symptom.</summary>
 	[iOS (13, 6)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum HKCategoryValueSeverity : long {
+		/// <summary>The severity wasn't specified.</summary>
 		Unspecified = 0,
+		/// <summary>The symptom isn't present.</summary>
 		NotPresent,
+		/// <summary>The symptom is mild.</summary>
 		Mild,
+		/// <summary>The symptom is moderate.</summary>
 		Moderate,
+		/// <summary>The symptom is severe.</summary>
 		Severe,
 	}
 
+	/// <summary>Enumerates the sides of the body where a device was placed.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HKDevicePlacementSide : long {
+		/// <summary>The side is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The left side.</summary>
 		Left,
+		/// <summary>The right side.</summary>
 		Right,
+		/// <summary>The center.</summary>
 		Central,
 	}
 
+	/// <summary>Enumerates the classifications of an electrocardiogram.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HKElectrocardiogramClassification : long {
+		/// <summary>No classification was set.</summary>
 		NotSet = 0,
+		/// <summary>A sinus rhythm.</summary>
 		SinusRhythm,
+		/// <summary>Atrial fibrillation.</summary>
 		AtrialFibrillation,
+		/// <summary>Inconclusive because of a low heart rate.</summary>
 		InconclusiveLowHeartRate,
+		/// <summary>Inconclusive because of a high heart rate.</summary>
 		InconclusiveHighHeartRate,
+		/// <summary>Inconclusive because of a poor reading.</summary>
 		InconclusivePoorReading,
+		/// <summary>Inconclusive for another reason.</summary>
 		InconclusiveOther,
+		/// <summary>The classification wasn't recognized.</summary>
 		Unrecognized = 100,
 	}
 
+	/// <summary>Enumerates the leads of an electrocardiogram.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HKElectrocardiogramLead : long {
+		/// <summary>The lead recorded by an Apple Watch, which is similar to lead I.</summary>
 		AppleWatchSimilarToLeadI = 1,
 	}
 
+	/// <summary>Enumerates whether the user reported symptoms during an electrocardiogram.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HKElectrocardiogramSymptomsStatus : long {
+		/// <summary>The symptom status wasn't set.</summary>
 		NotSet = 0,
+		/// <summary>The user reported no symptoms.</summary>
 		None = 1,
+		/// <summary>The user reported symptoms.</summary>
 		Present = 2,
 	}
 
+	/// <summary>Enumerates the releases of the FHIR (Fast Healthcare Interoperability Resources) standard.</summary>
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	public enum HKFhirRelease {
+		/// <summary>The DSTU2 release.</summary>
 		[Field ("HKFHIRReleaseDSTU2")]
 		Dstu2,
+		/// <summary>The R4 release.</summary>
 		[Field ("HKFHIRReleaseR4")]
 		R4,
+		/// <summary>The release is unknown.</summary>
 		[Field ("HKFHIRReleaseUnknown")]
 		Unknown,
 	}
 
+	/// <summary>Enumerates the types of tests used to measure heart rate recovery.</summary>
 	[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 	[Native]
 	public enum HKHeartRateRecoveryTestType : long {
+		/// <summary>A maximum-effort exercise.</summary>
 		MaxExercise = 1,
+		/// <summary>A prediction based on a sub-maximal exercise.</summary>
 		PredictionSubMaxExercise,
+		/// <summary>A prediction that doesn't involve exercise.</summary>
 		PredictionNonExercise,
 		/// <summary>Identifies a step-test protocol used to predict heart rate recovery.</summary>
 		[iOS (27, 2), Mac (27, 2), MacCatalyst (27, 2)]
 		StepTest = 4,
 	}
 
+	/// <summary>Enumerates the directions of the base of a prism in a vision prescription.</summary>
 	[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 	[Native]
 	public enum HKPrismBase : long {
+		/// <summary>No prism base.</summary>
 		None = 0,
+		/// <summary>The base points up.</summary>
 		Up,
+		/// <summary>The base points down.</summary>
 		Down,
+		/// <summary>The base points in, toward the nose.</summary>
 		In,
+		/// <summary>The base points out, away from the nose.</summary>
 		Out,
 	}
 
+	/// <summary>Enumerates the motion contexts of the user.</summary>
 	[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 	[Native]
 	public enum HKUserMotionContext : long {
+		/// <summary>No motion context was set.</summary>
 		NotSet = 0,
+		/// <summary>The user is stationary.</summary>
 		Stationary,
+		/// <summary>The user is active.</summary>
 		Active,
 	}
 
+	/// <summary>Enumerates the eyes a vision prescription applies to.</summary>
 	[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 	[Native]
 	public enum HKVisionEye : long {
+		/// <summary>The left eye.</summary>
 		Left = 1,
+		/// <summary>The right eye.</summary>
 		Right,
 	}
 
+	/// <summary>Enumerates the types of vision prescriptions.</summary>
 	[MacCatalyst (16, 0), iOS (16, 0), NoTV]
 	[Native]
 	public enum HKVisionPrescriptionType : ulong {
+		/// <summary>A prescription for glasses.</summary>
 		Glasses = 1,
+		/// <summary>A prescription for contact lenses.</summary>
 		Contacts,
 	}
 
+	/// <summary>Enumerates the types of tests used to determine cycling functional threshold power.</summary>
 	[MacCatalyst (17, 0), iOS (17, 0)]
 	[Native]
 	public enum HKCyclingFunctionalThresholdPowerTestType : long {
+		/// <summary>A maximum-effort exercise lasting 60 minutes.</summary>
 		MaxExercise60Minute = 1,
+		/// <summary>A maximum-effort exercise lasting 20 minutes.</summary>
 		MaxExercise20Minute,
+		/// <summary>A ramp test.</summary>
 		RampTest,
+		/// <summary>The value was predicted from an exercise.</summary>
 		PredictionExercise,
 	}
 
+	/// <summary>Enumerates how physical effort was estimated.</summary>
 	[MacCatalyst (17, 0), iOS (17, 0)]
 	[Native]
 	public enum HKPhysicalEffortEstimationType : long {
+		/// <summary>The effort was estimated from an external standard, such as a stationary bike.</summary>
 		ActivityLookup = 1,
+		/// <summary>The effort was estimated from device sensor data.</summary>
 		DeviceSensed,
 	}
 
+	/// <summary>Enumerates the salinity of the water in which a workout took place.</summary>
 	[MacCatalyst (17, 0), iOS (17, 0)]
 	[Native]
 	public enum HKWaterSalinity : long {
+		/// <summary>Fresh water.</summary>
 		FreshWater = 1,
+		/// <summary>Salt water.</summary>
 		SaltWater,
 	}
 
+	/// <summary>Enumerates the types of workout sessions.</summary>
 	[iOS (17, 0)]
 	[Native]
 	public enum HKWorkoutSessionType : long {
+		/// <summary>The primary session, which runs on the device that started it.</summary>
 		Primary = 0,
+		/// <summary>A mirrored session, which reflects a primary session running on another device.</summary>
 		Mirrored,
 	}
 }

@@ -88,7 +88,7 @@ namespace AudioUnit {
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]
-		RemoteMusicEffect = 0x6174726d, // 'aurm'
+		RemoteMusicEffect = 0x6175726d, // 'aurm'
 #endif
 	}
 

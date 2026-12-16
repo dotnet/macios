@@ -1670,11 +1670,9 @@ namespace Foundation {
 	}
 
 	/// <summary>Network service types for <see cref="Foundation.NSUrlRequest" />.</summary>
-	/// <remarks>
-	///     </remarks>
 	[Native]
 	public enum NSUrlRequestNetworkServiceType : ulong {
-		/// <summary>Default traffic</summary>
+		/// <summary>Traffic with no special service requirements.</summary>
 		Default,
 		/// <summary>Voice over IP traffic.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 15, message: "Use 'PushKit' framework instead.")]
@@ -1688,14 +1686,16 @@ namespace Foundation {
 		Background,
 		/// <summary>Voice traffic.</summary>
 		Voice,
-		/// <summary>To be added.</summary>
+		/// <summary>Data traffic that needs a quick response, such as a request triggered by user input.</summary>
 		[MacCatalyst (13, 1)]
 		ResponsiveData = 6,
+		/// <summary>Streaming audio or video traffic.</summary>
 		[MacCatalyst (13, 1)]
 		AVStreaming = 8,
+		/// <summary>Time-sensitive audio or video traffic, such as an interactive media stream.</summary>
 		[MacCatalyst (13, 1)]
 		ResponsiveAV = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>Traffic used to set up or manage voice or video calls.</summary>
 		[MacCatalyst (13, 1)]
 		CallSignaling = 11,
 	}

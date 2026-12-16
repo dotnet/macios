@@ -1006,395 +1006,452 @@ namespace AudioToolbox {
 	}
 
 	// CoreAudioTypes.framework/Headers/CoreAudioBaseTypes.h
-	/// <summary>An enumeration whose values are valid for channel layout tags.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Defines the channel mapping and order for an <see cref="AudioChannelLayout" />.</summary>
 	public enum AudioChannelLayoutTag : uint { // UInt32 AudioChannelLayoutTag
-		/// <summary>To be added.</summary>
+		/// <summary>Use the individual descriptions in <see cref="AudioChannelLayout.Channels" /> to define the layout.</summary>
 		UseChannelDescriptions = (0 << 16) | 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Use <see cref="AudioChannelLayout.Bitmap" /> to define which channels are present.</summary>
 		UseChannelBitmap = (1 << 16) | 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>One mono channel.</summary>
 		Mono = (100 << 16) | 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Two stereo channels: front left, then front right.</summary>
 		Stereo = (101 << 16) | 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Stereo intended for headphones, with the left channel followed by the right channel.</summary>
 		StereoHeadphones = (102 << 16) | 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Matrix-encoded surround in two channels: left total, then right total.</summary>
 		MatrixStereo = (103 << 16) | 2,
-		/// <summary>To be added.</summary>
+		/// <summary>A mid-side recording, with the mid channel followed by the side channel.</summary>
 		MidSide = (104 << 16) | 2,
-		/// <summary>To be added.</summary>
+		/// <summary>A coincident stereo microphone pair, with the X channel followed by the Y channel.</summary>
 		XY = (105 << 16) | 2,
-		/// <summary>To be added.</summary>
+		/// <summary>A binaural recording, with the left ear channel followed by the right ear channel.</summary>
 		Binaural = (106 << 16) | 2,
-		/// <summary>To be added.</summary>
+		/// <summary>First-order Ambisonics in B-format, in W, X, Y, Z order.</summary>
 		Ambisonic_B_Format = (107 << 16) | 4,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Four speakers spaced 90 degrees apart, ordered front left, front right, left surround, right surround.</summary>
 		Quadraphonic = (108 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Five speakers spaced 72 degrees apart, ordered front left, front right, left surround, right surround, front center.</summary>
 		Pentagonal = (109 << 16) | 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Six speakers spaced 60 degrees apart, ordered front left, front right, left surround, right surround, front center, center surround.</summary>
 		Hexagonal = (110 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Eight speakers spaced 45 degrees apart, ordered front left, front right, left surround, right surround, front center, center surround, left wide, right wide.</summary>
 		Octagonal = (111 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Eight channels at the corners of a cube, ordered front left, front right, rear left, rear right, top front left, top front right, top rear left, top rear right.</summary>
 		Cube = (112 << 16) | 8,
 
 
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 1.0 layout with the same channel order as <see cref="Mono" />.</summary>
 		MPEG_1_0 = Mono,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 2.0 layout with the same channel order as <see cref="Stereo" />.</summary>
 		MPEG_2_0 = Stereo,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 3.0 layout, ordered front left, front right, front center.</summary>
 		MPEG_3_0_A = (113 << 16) | 3,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 3.0 layout, ordered front center, front left, front right.</summary>
 		MPEG_3_0_B = (114 << 16) | 3,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 4.0 layout, ordered front left, front right, front center, center surround.</summary>
 		MPEG_4_0_A = (115 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 4.0 layout, ordered front center, front left, front right, center surround.</summary>
 		MPEG_4_0_B = (116 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 5.0 layout, ordered front left, front right, front center, left surround, right surround.</summary>
 		MPEG_5_0_A = (117 << 16) | 5,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 5.0 layout, ordered front left, front right, left surround, right surround, front center.</summary>
 		MPEG_5_0_B = (118 << 16) | 5,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 5.0 layout, ordered front left, front center, front right, left surround, right surround.</summary>
 		MPEG_5_0_C = (119 << 16) | 5,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 5.0 layout, ordered front center, front left, front right, left surround, right surround.</summary>
 		MPEG_5_0_D = (120 << 16) | 5,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 5.1 layout, ordered front left, front right, front center, LFE, left surround, right surround.</summary>
 		MPEG_5_1_A = (121 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 5.1 layout, ordered front left, front right, left surround, right surround, front center, LFE.</summary>
 		MPEG_5_1_B = (122 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 5.1 layout, ordered front left, front center, front right, left surround, right surround, LFE.</summary>
 		MPEG_5_1_C = (123 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 5.1 layout, ordered front center, front left, front right, left surround, right surround, LFE.</summary>
 		MPEG_5_1_D = (124 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 6.1 layout, ordered front left, front right, front center, LFE, left surround, right surround, center surround.</summary>
 		MPEG_6_1_A = (125 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 7.1 layout, ordered front left, front right, front center, LFE, left surround, right surround, left center, right center.</summary>
 		MPEG_7_1_A = (126 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 7.1 layout, ordered front center, left center, right center, front left, front right, left surround, right surround, LFE.</summary>
 		MPEG_7_1_B = (127 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 7.1 layout, ordered front left, front right, front center, LFE, left surround, right surround, rear left surround, rear right surround.</summary>
 		MPEG_7_1_C = (128 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Default Emagic 7.1 layout, ordered front left, front right, left surround, right surround, front center, LFE, left center, right center.</summary>
 		Emagic_Default_7_1 = (129 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>SMPTE digital television layout, ordered front left, front right, front center, LFE, left surround, right surround, left total, right total.</summary>
 		SMPTE_DTV = (130 << 16) | 8,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ITU layout with the same channel order as <see cref="Mono" />.</summary>
 		ITU_1_0 = Mono,
-		/// <summary>To be added.</summary>
+		/// <summary>ITU layout with the same channel order as <see cref="Stereo" />.</summary>
 		ITU_2_0 = Stereo,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ITU layout, ordered front left, front right, center surround.</summary>
 		ITU_2_1 = (131 << 16) | 3,
-		/// <summary>To be added.</summary>
+		/// <summary>ITU layout, ordered front left, front right, left surround, right surround.</summary>
 		ITU_2_2 = (132 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>ITU layout with the same channel order as <see cref="MPEG_3_0_A" />.</summary>
 		ITU_3_0 = MPEG_3_0_A,
-		/// <summary>To be added.</summary>
+		/// <summary>ITU layout with the same channel order as <see cref="MPEG_4_0_A" />.</summary>
 		ITU_3_1 = MPEG_4_0_A,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ITU layout with the same channel order as <see cref="MPEG_5_0_A" />.</summary>
 		ITU_3_2 = MPEG_5_0_A,
-		/// <summary>To be added.</summary>
+		/// <summary>ITU layout with the same channel order as <see cref="MPEG_5_1_A" />.</summary>
 		ITU_3_2_1 = MPEG_5_1_A,
-		/// <summary>To be added.</summary>
+		/// <summary>ITU layout with the same channel order as <see cref="MPEG_7_1_C" />.</summary>
 		ITU_3_4_1 = MPEG_7_1_C,
 
 
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="Mono" />.</summary>
 		DVD_0 = Mono,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="Stereo" />.</summary>
 		DVD_1 = Stereo,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="ITU_2_1" />.</summary>
 		DVD_2 = ITU_2_1,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="ITU_2_2" />.</summary>
 		DVD_3 = ITU_2_2,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout, ordered front left, front right, LFE.</summary>
 		DVD_4 = (133 << 16) | 3,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout, ordered front left, front right, LFE, center surround.</summary>
 		DVD_5 = (134 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout, ordered front left, front right, LFE, left surround, right surround.</summary>
 		DVD_6 = (135 << 16) | 5,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="MPEG_3_0_A" />.</summary>
 		DVD_7 = MPEG_3_0_A,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="MPEG_4_0_A" />.</summary>
 		DVD_8 = MPEG_4_0_A,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="MPEG_5_0_A" />.</summary>
 		DVD_9 = MPEG_5_0_A,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout, ordered front left, front right, front center, LFE.</summary>
 		DVD_10 = (136 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout, ordered front left, front right, front center, LFE, center surround.</summary>
 		DVD_11 = (137 << 16) | 5,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="MPEG_5_1_A" />.</summary>
 		DVD_12 = MPEG_5_1_A,
 
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="DVD_8" />.</summary>
 		DVD_13 = DVD_8,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="DVD_9" />.</summary>
 		DVD_14 = DVD_9,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="DVD_10" />.</summary>
 		DVD_15 = DVD_10,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="DVD_11" />.</summary>
 		DVD_16 = DVD_11,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="DVD_12" />.</summary>
 		DVD_17 = DVD_12,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout, ordered front left, front right, left surround, right surround, LFE.</summary>
 		DVD_18 = (138 << 16) | 5,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="MPEG_5_0_B" />.</summary>
 		DVD_19 = MPEG_5_0_B,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="MPEG_5_1_B" />.</summary>
 		DVD_20 = MPEG_5_1_B,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit layout with the same channel order as <see cref="Quadraphonic" />.</summary>
 		AudioUnit_4 = Quadraphonic,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit layout with the same channel order as <see cref="Pentagonal" />.</summary>
 		AudioUnit_5 = Pentagonal,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit layout with the same channel order as <see cref="Hexagonal" />.</summary>
 		AudioUnit_6 = Hexagonal,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit layout with the same channel order as <see cref="Octagonal" />.</summary>
 		AudioUnit_8 = Octagonal,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit 5.0 layout with the same channel order as <see cref="MPEG_5_0_B" />.</summary>
 		AudioUnit_5_0 = MPEG_5_0_B,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit 6.0 layout, ordered front left, front right, left surround, right surround, front center, center surround.</summary>
 		AudioUnit_6_0 = (139 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit 7.0 layout, ordered front left, front right, left surround, right surround, front center, rear left surround, rear right surround.</summary>
 		AudioUnit_7_0 = (140 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit 7.0 layout, ordered front left, front right, left surround, right surround, front center, left center, right center.</summary>
 		AudioUnit_7_0_Front = (148 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit 5.1 layout with the same channel order as <see cref="MPEG_5_1_A" />.</summary>
 		AudioUnit_5_1 = MPEG_5_1_A,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit 6.1 layout with the same channel order as <see cref="MPEG_6_1_A" />.</summary>
 		AudioUnit_6_1 = MPEG_6_1_A,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit 7.1 layout with the same channel order as <see cref="MPEG_7_1_C" />.</summary>
 		AudioUnit_7_1 = MPEG_7_1_C,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit 7.1 layout with the same channel order as <see cref="MPEG_7_1_A" />.</summary>
 		AudioUnit_7_1_Front = MPEG_7_1_A,
 
-		/// <summary>To be added.</summary>
+		/// <summary>AAC 3.0 layout with the same channel order as <see cref="MPEG_3_0_B" />.</summary>
 		AAC_3_0 = MPEG_3_0_B,
-		/// <summary>To be added.</summary>
+		/// <summary>AAC layout with the same channel order as <see cref="Quadraphonic" />.</summary>
 		AAC_Quadraphonic = Quadraphonic,
-		/// <summary>To be added.</summary>
+		/// <summary>AAC 4.0 layout with the same channel order as <see cref="MPEG_4_0_B" />.</summary>
 		AAC_4_0 = MPEG_4_0_B,
-		/// <summary>To be added.</summary>
+		/// <summary>AAC 5.0 layout with the same channel order as <see cref="MPEG_5_0_D" />.</summary>
 		AAC_5_0 = MPEG_5_0_D,
-		/// <summary>To be added.</summary>
+		/// <summary>AAC 5.1 layout with the same channel order as <see cref="MPEG_5_1_D" />.</summary>
 		AAC_5_1 = MPEG_5_1_D,
-		/// <summary>To be added.</summary>
+		/// <summary>AAC 6.0 layout, ordered front center, front left, front right, left surround, right surround, center surround.</summary>
 		AAC_6_0 = (141 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>AAC 6.1 layout, ordered front center, front left, front right, left surround, right surround, center surround, LFE.</summary>
 		AAC_6_1 = (142 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>AAC 7.0 layout, ordered front center, front left, front right, left surround, right surround, rear left surround, rear right surround.</summary>
 		AAC_7_0 = (143 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>AAC 7.1 layout with the same channel order as <see cref="MPEG_7_1_B" />.</summary>
 		AAC_7_1 = MPEG_7_1_B,
-		/// <summary>To be added.</summary>
+		/// <summary>AAC 7.1 layout, ordered front center, front left, front right, left surround, right surround, rear left surround, rear right surround, LFE.</summary>
 		AAC_7_1_B = (183 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>AAC 7.1 layout, ordered front center, front left, front right, left surround, right surround, LFE, front left height, front right height.</summary>
 		AAC_7_1_C = (184 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>AAC layout, ordered front center, front left, front right, left surround, right surround, rear left surround, rear right surround, center surround.</summary>
 		AAC_Octagonal = (144 << 16) | 8,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Standard TMH 10.2 layout, ordered front left, front right, front center, front center height, direct left surround, direct right surround, left surround, right surround, front left height, front right height, left wide, right wide, direct center surround, center surround, first LFE, second LFE.</summary>
 		TMH_10_2_std = (145 << 16) | 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The <see cref="TMH_10_2_std" /> layout followed by left center, right center, hearing-impaired, narration, and haptic channels.</summary>
 		TMH_10_2_full = (146 << 16) | 21,
 
-		/// <summary>To be added.</summary>
+		/// <summary>AC-3 1.0.1 layout, ordered front center, LFE.</summary>
 		AC3_1_0_1 = (149 << 16) | 2,
-		/// <summary>To be added.</summary>
+		/// <summary>AC-3 3.0 layout, ordered front left, front center, front right.</summary>
 		AC3_3_0 = (150 << 16) | 3,
-		/// <summary>To be added.</summary>
+		/// <summary>AC-3 3.1 layout, ordered front left, front center, front right, center surround.</summary>
 		AC3_3_1 = (151 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>AC-3 3.0.1 layout, ordered front left, front center, front right, LFE.</summary>
 		AC3_3_0_1 = (152 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>AC-3 2.1.1 layout, ordered front left, front right, center surround, LFE.</summary>
 		AC3_2_1_1 = (153 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>AC-3 3.1.1 layout, ordered front left, front center, front right, center surround, LFE.</summary>
 		AC3_3_1_1 = (154 << 16) | 5,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 6.0 layout, ordered front left, front center, front right, left surround, right surround, center surround.</summary>
 		EAC_6_0_A = (155 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 7.0 layout, ordered front left, front center, front right, left surround, right surround, rear left surround, rear right surround.</summary>
 		EAC_7_0_A = (156 << 16) | 7,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 6.1 layout, ordered front left, front center, front right, left surround, right surround, LFE, center surround.</summary>
 		EAC3_6_1_A = (157 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 6.1 layout, ordered front left, front center, front right, left surround, right surround, LFE, top surround.</summary>
 		EAC3_6_1_B = (158 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 6.1 layout, ordered front left, front center, front right, left surround, right surround, LFE, front center height.</summary>
 		EAC3_6_1_C = (159 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 7.1 layout, ordered front left, front center, front right, left surround, right surround, LFE, rear left surround, rear right surround.</summary>
 		EAC3_7_1_A = (160 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 7.1 layout, ordered front left, front center, front right, left surround, right surround, LFE, left center, right center.</summary>
 		EAC3_7_1_B = (161 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 7.1 layout, ordered front left, front center, front right, left surround, right surround, LFE, direct left surround, direct right surround.</summary>
 		EAC3_7_1_C = (162 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 7.1 layout, ordered front left, front center, front right, left surround, right surround, LFE, left wide, right wide.</summary>
 		EAC3_7_1_D = (163 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 7.1 layout, ordered front left, front center, front right, left surround, right surround, LFE, front left height, front right height.</summary>
 		EAC3_7_1_E = (164 << 16) | 8,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 7.1 layout, ordered front left, front center, front right, left surround, right surround, LFE, center surround, top surround.</summary>
 		EAC3_7_1_F = (165 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 7.1 layout, ordered front left, front center, front right, left surround, right surround, LFE, center surround, front center height.</summary>
 		EAC3_7_1_G = (166 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 7.1 layout, ordered front left, front center, front right, left surround, right surround, LFE, top surround, front center height.</summary>
 		EAC3_7_1_H = (167 << 16) | 8,
 
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 3.1 layout, ordered front center, front left, front right, LFE.</summary>
 		DTS_3_1 = (168 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 4.1 layout, ordered front center, front left, front right, center surround, LFE.</summary>
 		DTS_4_1 = (169 << 16) | 5,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 6.0 layout, ordered left center, right center, front left, front right, left surround, right surround.</summary>
 		DTS_6_0_A = (170 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 6.0 layout, ordered front center, front left, front right, rear left surround, rear right surround, top surround.</summary>
 		DTS_6_0_B = (171 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 6.0 layout, ordered front center, center surround, front left, front right, rear left surround, rear right surround.</summary>
 		DTS_6_0_C = (172 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 6.1 layout, ordered left center, right center, front left, front right, left surround, right surround, LFE.</summary>
 		DTS_6_1_A = (173 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 6.1 layout, ordered front center, front left, front right, rear left surround, rear right surround, top surround, LFE.</summary>
 		DTS_6_1_B = (174 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 6.1 layout, ordered front center, center surround, front left, front right, rear left surround, rear right surround, LFE.</summary>
 		DTS_6_1_C = (175 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 7.0 layout, ordered left center, front center, right center, front left, front right, left surround, right surround.</summary>
 		DTS_7_0 = (176 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 7.1 layout, ordered left center, front center, right center, front left, front right, left surround, right surround, LFE.</summary>
 		DTS_7_1 = (177 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 8.0 layout, ordered left center, right center, front left, front right, left surround, right surround, rear left surround, rear right surround.</summary>
 		DTS_8_0_A = (178 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 8.0 layout, ordered left center, front center, right center, front left, front right, left surround, center surround, right surround.</summary>
 		DTS_8_0_B = (179 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 8.1 layout, ordered left center, right center, front left, front right, left surround, right surround, rear left surround, rear right surround, LFE.</summary>
 		DTS_8_1_A = (180 << 16) | 9,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 8.1 layout, ordered left center, front center, right center, front left, front right, left surround, center surround, right surround, LFE.</summary>
 		DTS_8_1_B = (181 << 16) | 9,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 6.1 layout, ordered front center, front left, front right, left surround, right surround, LFE, center surround.</summary>
 		DTS_6_1_D = (182 << 16) | 7,
 
+		/// <summary>WAVE 2.1 layout with the same channel order as <see cref="DVD_4" />.</summary>
 		Wave_2_1 = DVD_4,
+		/// <summary>WAVE 3.0 layout with the same channel order as <see cref="MPEG_3_0_A" />.</summary>
 		Wave_3_0 = MPEG_3_0_A,
+		/// <summary>WAVE 4.0 layout with the same channel order as <see cref="ITU_2_2" />.</summary>
 		Wave_4_0_A = ITU_2_2,
+		/// <summary>WAVE 4.0 layout, ordered front left, front right, rear left surround, rear right surround.</summary>
 		Wave_4_0_B = (185 << 16) | 4,
+		/// <summary>WAVE 5.0 layout with the same channel order as <see cref="MPEG_5_0_A" />.</summary>
 		Wave_5_0_A = MPEG_5_0_A,
+		/// <summary>WAVE 5.0 layout, ordered front left, front right, front center, rear left surround, rear right surround.</summary>
 		Wave_5_0_B = (186 << 16) | 5,
+		/// <summary>WAVE 5.1 layout with the same channel order as <see cref="MPEG_5_1_A" />.</summary>
 		Wave_5_1_A = MPEG_5_1_A,
+		/// <summary>WAVE 5.1 layout, ordered front left, front right, front center, LFE, rear left surround, rear right surround.</summary>
 		Wave_5_1_B = (187 << 16) | 6,
+		/// <summary>WAVE 6.1 layout, ordered front left, front right, front center, LFE, center surround, left surround, right surround.</summary>
 		Wave_6_1 = (188 << 16) | 7,
+		/// <summary>WAVE 7.1 layout, ordered front left, front right, front center, LFE, rear left surround, rear right surround, left surround, right surround.</summary>
 		Wave_7_1 = (189 << 16) | 8,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Higher-order Ambisonics in Ambisonic Channel Number (ACN) order with SN3D normalization. Combine the tag with the channel count using bitwise OR.</summary>
 		HOA_ACN_SN3D = (190U << 16),
-		/// <summary>To be added.</summary>
+		/// <summary>Higher-order Ambisonics in Ambisonic Channel Number (ACN) order with N3D normalization. Combine the tag with the channel count using bitwise OR.</summary>
 		HOA_ACN_N3D = (191U << 16),
 
+		/// <summary>Dolby Atmos 7.1.4 layout, ordered front left, front right, front center, LFE, left surround, right surround, rear left surround, rear right surround, front left height, front right height, top rear left, top rear right.</summary>
 		Atmos_7_1_4 = (192 << 16) | 12,
+		/// <summary>Dolby Atmos 9.1.6 layout, ordered front left, front right, front center, LFE, left surround, right surround, rear left surround, rear right surround, left wide, right wide, front left height, front right height, top middle left, top middle right, top rear left, top rear right.</summary>
 		Atmos_9_1_6 = (193 << 16) | 16,
+		/// <summary>Dolby Atmos 5.1.2 layout, ordered front left, front right, front center, LFE, left surround, right surround, top middle left, top middle right.</summary>
 		Atmos_5_1_2 = (194 << 16) | 8,
+		/// <summary>Dolby Atmos 5.1.4 layout, ordered front left, front right, front center, LFE, left surround, right surround, front left height, front right height, top rear left, top rear right.</summary>
 		Atmos_5_1_4 = (195U << 16) | 10,
+		/// <summary>Dolby Atmos 7.1.2 layout, ordered front left, front right, front center, LFE, left surround, right surround, rear left surround, rear right surround, top middle left, top middle right.</summary>
 		Atmos_7_1_2 = (196U << 16) | 10,
 
+		/// <summary>Logic layout with the same channel order as <see cref="Mono" />.</summary>
 		Logic_Mono = Mono,
+		/// <summary>Logic layout with the same channel order as <see cref="Stereo" />.</summary>
 		Logic_Stereo = Stereo,
+		/// <summary>Logic layout with the same channel order as <see cref="Quadraphonic" />.</summary>
 		Logic_Quadraphonic = Quadraphonic,
+		/// <summary>Logic 4.0 layout with the same channel order as <see cref="MPEG_4_0_A" />.</summary>
 		Logic_4_0_A = MPEG_4_0_A,
+		/// <summary>Logic 4.0 layout with the same channel order as <see cref="MPEG_4_0_B" />.</summary>
 		Logic_4_0_B = MPEG_4_0_B,
+		/// <summary>Logic 4.0 layout, ordered front left, front right, center surround, front center.</summary>
 		Logic_4_0_C = (197U << 16) | 4,
+		/// <summary>Logic 5.0 layout with the same channel order as <see cref="MPEG_5_0_A" />.</summary>
 		Logic_5_0_A = MPEG_5_0_A,
+		/// <summary>Logic 5.0 layout with the same channel order as <see cref="MPEG_5_0_B" />.</summary>
 		Logic_5_0_B = MPEG_5_0_B,
+		/// <summary>Logic 5.0 layout with the same channel order as <see cref="MPEG_5_0_C" />.</summary>
 		Logic_5_0_C = MPEG_5_0_C,
+		/// <summary>Logic 5.0 layout with the same channel order as <see cref="MPEG_5_0_D" />.</summary>
 		Logic_5_0_D = MPEG_5_0_D,
+		/// <summary>Logic 5.1 layout with the same channel order as <see cref="MPEG_5_1_A" />.</summary>
 		Logic_5_1_A = MPEG_5_1_A,
+		/// <summary>Logic 5.1 layout with the same channel order as <see cref="MPEG_5_1_B" />.</summary>
 		Logic_5_1_B = MPEG_5_1_B,
+		/// <summary>Logic 5.1 layout with the same channel order as <see cref="MPEG_5_1_C" />.</summary>
 		Logic_5_1_C = MPEG_5_1_C,
+		/// <summary>Logic 5.1 layout with the same channel order as <see cref="MPEG_5_1_D" />.</summary>
 		Logic_5_1_D = MPEG_5_1_D,
+		/// <summary>Logic 6.0 layout with the same channel order as <see cref="AAC_6_0" />.</summary>
 		Logic_6_0_A = AAC_6_0,
+		/// <summary>Logic 6.0 layout, ordered front left, front right, left surround, right surround, center surround, front center.</summary>
 		Logic_6_0_B = (198U << 16) | 6,
+		/// <summary>Logic 6.0 layout with the same channel order as <see cref="AudioUnit_6_0" />.</summary>
 		Logic_6_0_C = AudioUnit_6_0,
+		/// <summary>Logic 6.1 layout with the same channel order as <see cref="AAC_6_1" />.</summary>
 		Logic_6_1_A = AAC_6_1,
+		/// <summary>Logic 6.1 layout, ordered front left, front right, left surround, right surround, center surround, front center, LFE.</summary>
 		Logic_6_1_B = (199U << 16) | 7,
+		/// <summary>Logic 6.1 layout with the same channel order as <see cref="MPEG_6_1_A" />.</summary>
 		Logic_6_1_C = MPEG_6_1_A,
+		/// <summary>Logic 6.1 layout, ordered front left, front center, front right, left surround, center surround, right surround, LFE.</summary>
 		Logic_6_1_D = (200U << 16) | 7,
+		/// <summary>Logic 7.1 layout with the same channel order as <see cref="AudioUnit_7_1" />.</summary>
 		Logic_7_1_A = AudioUnit_7_1,
+		/// <summary>Logic 7.1 layout, ordered front left, front right, left surround, right surround, rear left surround, rear right surround, front center, LFE.</summary>
 		Logic_7_1_B = (201U << 16) | 8,
+		/// <summary>Logic 7.1 layout with the same channel order as <see cref="MPEG_7_1_C" />.</summary>
 		Logic_7_1_C = MPEG_7_1_C,
+		/// <summary>Logic 7.1 layout with the same channel order as <see cref="MPEG_7_1_A" />.</summary>
 		Logic_7_1_SDDS_A = MPEG_7_1_A,
+		/// <summary>Logic 7.1 layout with the same channel order as <see cref="MPEG_7_1_B" />.</summary>
 		Logic_7_1_SDDS_B = MPEG_7_1_B,
+		/// <summary>Logic 7.1 layout with the same channel order as <see cref="Emagic_Default_7_1" />.</summary>
 		Logic_7_1_SDDS_C = Emagic_Default_7_1,
+		/// <summary>Logic Dolby Atmos 5.1.2 layout with the same channel order as <see cref="Atmos_5_1_2" />.</summary>
 		Logic_Atmos_5_1_2 = Atmos_5_1_2,
+		/// <summary>Logic Dolby Atmos 5.1.4 layout with the same channel order as <see cref="Atmos_5_1_4" />.</summary>
 		Logic_Atmos_5_1_4 = Atmos_5_1_4,
+		/// <summary>Logic Dolby Atmos 7.1.2 layout with the same channel order as <see cref="Atmos_7_1_2" />.</summary>
 		Logic_Atmos_7_1_2 = Atmos_7_1_2,
+		/// <summary>Logic Dolby Atmos 7.1.4 layout with the same channel order as <see cref="Atmos_7_1_4" />.</summary>
 		Logic_Atmos_7_1_4_A = Atmos_7_1_4,
+		/// <summary>Logic Dolby Atmos 7.1.4 layout, ordered front left, front right, rear left surround, rear right surround, left surround, right surround, front center, LFE, front left height, front right height, top rear left, top rear right.</summary>
 		Logic_Atmos_7_1_4_B = (202U << 16) | 12,
+		/// <summary>Logic Dolby Atmos 7.1.6 layout, ordered front left, front right, rear left surround, rear right surround, left surround, right surround, front center, LFE, front left height, front right height, top middle left, top middle right, top rear left, top rear right.</summary>
 		Logic_Atmos_7_1_6 = (203U << 16) | 14,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channels in numerical order, with no predefined speaker positions. Combine the tag with the channel count using bitwise OR.</summary>
 		DiscreteInOrder = (147 << 16) | 0,                       // needs to be ORed with the actual number of channels  
 
 
+		/// <summary>Ogg 3.0 layout with the same channel order as <see cref="AC3_3_0" />.</summary>
 		[SupportedOSPlatform ("ios17.0")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("tvos17.0")]
 		[SupportedOSPlatform ("maccatalyst")]
 		Ogg_3_0 = AC3_3_0,
+		/// <summary>Ogg 4.0 layout with the same channel order as <see cref="Wave_4_0_B" />.</summary>
 		[SupportedOSPlatform ("ios17.0")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("tvos17.0")]
 		[SupportedOSPlatform ("maccatalyst")]
 		Ogg_4_0 = Wave_4_0_B,
+		/// <summary>Ogg 5.0 layout, ordered front left, front center, front right, rear left surround, rear right surround.</summary>
 		[SupportedOSPlatform ("ios17.0")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("tvos17.0")]
 		[SupportedOSPlatform ("maccatalyst")]
 		Ogg_5_0 = (212U << 16) | 5,
+		/// <summary>Ogg 5.1 layout, ordered front left, front center, front right, rear left surround, rear right surround, LFE.</summary>
 		[SupportedOSPlatform ("ios17.0")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("tvos17.0")]
 		[SupportedOSPlatform ("maccatalyst")]
 		Ogg_5_1 = (213U << 16) | 6,
+		/// <summary>Ogg 6.1 layout, ordered front left, front center, front right, left surround, right surround, center surround, LFE.</summary>
 		[SupportedOSPlatform ("ios17.0")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("tvos17.0")]
 		[SupportedOSPlatform ("maccatalyst")]
 		Ogg_6_1 = (214U << 16) | 7,
+		/// <summary>Ogg 7.1 layout, ordered front left, front center, front right, left surround, right surround, rear left surround, rear right surround, LFE.</summary>
 		[SupportedOSPlatform ("ios17.0")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("tvos17.0")]
 		[SupportedOSPlatform ("maccatalyst")]
 		Ogg_7_1 = (215U << 16) | 8,
 
+		/// <summary>MPEG 5.0 layout, ordered front left, front right, rear left surround, rear right surround, front center.</summary>
 		[SupportedOSPlatform ("ios18.0")]
 		[SupportedOSPlatform ("maccatalyst18.0")]
 		[SupportedOSPlatform ("macos15.0")]
 		[SupportedOSPlatform ("tvos18.0")]
 		MPEG_5_0_E = (216U << 16) | 5,
 
+		/// <summary>MPEG 5.1 layout, ordered front left, front right, rear left surround, rear right surround, front center, LFE.</summary>
 		[SupportedOSPlatform ("ios18.0")]
 		[SupportedOSPlatform ("maccatalyst18.0")]
 		[SupportedOSPlatform ("macos15.0")]
 		[SupportedOSPlatform ("tvos18.0")]
 		MPEG_5_1_E = (217U << 16) | 6,
 
+		/// <summary>MPEG 6.1 layout, ordered front left, front right, left surround, right surround, front center, center surround, LFE.</summary>
 		[SupportedOSPlatform ("ios18.0")]
 		[SupportedOSPlatform ("maccatalyst18.0")]
 		[SupportedOSPlatform ("macos15.0")]
 		[SupportedOSPlatform ("tvos18.0")]
 		MPEG_6_1_B = (218U << 16) | 7,
 
+		/// <summary>MPEG 7.1 layout, ordered front left, front right, rear left surround, rear right surround, left surround, right surround, front center, LFE.</summary>
 		[SupportedOSPlatform ("ios18.0")]
 		[SupportedOSPlatform ("maccatalyst18.0")]
 		[SupportedOSPlatform ("macos15.0")]
 		[SupportedOSPlatform ("tvos18.0")]
 		MPEG_7_1_D = (219U << 16) | 8,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown layout. Combine the tag with the channel count using bitwise OR.</summary>
 		Unknown = 0xFFFF0000,                          // needs to be ORed with the actual number of channels
 	}
 

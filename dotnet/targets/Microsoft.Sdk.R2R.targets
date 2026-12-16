@@ -131,7 +131,6 @@
 			<FileWrites Include="$(_R2RInputHashFile)" />
 			<FileWrites Include="$(_R2RInputHashesCacheFile)" />
 			<FileWrites Include="$(_R2RPgoHashesCacheFile)" />
-			<FileWrites Include="$(_R2RFilteredOutputsFile)" />
 		</ItemGroup>
 	</Target>
 
@@ -201,7 +200,10 @@
 			<_R2ROutputsOutdated Condition="'@(_ReadyToRunPgoFiles->Count())' != '@(_R2RExistingPgoFiles->Count())'">true</_R2ROutputsOutdated>
 			<_R2ROutputsOutdated Condition="'$(_PreviousR2RInputHashValue)' != '$(_R2RInputHash)|$(_R2RPgoHash)|$(_R2RCompilerArgumentsHash)'">true</_R2ROutputsOutdated>
 		</PropertyGroup>
-		<!-- Remember that the outputs may come from a filtered build, even if this build is cancelled. -->
+		<!--
+			Remember that the outputs may come from a filtered build, even if this build is cancelled.
+			This file isn't in FileWrites, because the outputs it describes aren't either, so an incremental clean must not remove it.
+		-->
 		<Touch Files="$(_R2RFilteredOutputsFile)" AlwaysCreate="true" />
 		<Delete Files="$(_R2RInputHashFile);@(_R2RExpectedOutputs)" Condition="'$(_R2ROutputsOutdated)' == 'true'" />
 		<Touch Files="@(_R2RExpectedOutputs)" Condition="'$(_R2ROutputsOutdated)' != 'true'" />

@@ -218,15 +218,15 @@ namespace Foundation {
 
 	/// <summary>Enumerates token classifications returned by <see cref="NSLinguisticTagger" />.</summary>
 	public enum NSLinguisticTag {
-		/// <summary>A word token before classification by part of speech.</summary>
+		/// <summary>A token classified as a word.</summary>
 		[Field ("NSLinguisticTagWord")]
 		Word,
 
-		/// <summary>A punctuation token before classification by punctuation kind.</summary>
+		/// <summary>A token made up of punctuation.</summary>
 		[Field ("NSLinguisticTagPunctuation")]
 		Punctuation,
 
-		/// <summary>A whitespace token before classification by whitespace kind.</summary>
+		/// <summary>A token made up of whitespace.</summary>
 		[Field ("NSLinguisticTagWhitespace")]
 		Whitespace,
 

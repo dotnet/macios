@@ -14,6 +14,7 @@ namespace MonoTouchFixtures.AudioToolbox {
 	[Preserve (AllMembers = true)]
 	public class AudioComponentTest {
 
+#if !XAMCORE_5_0
 		[Test]
 		public void CreateConverterMultiSplitter ()
 		{
@@ -21,6 +22,7 @@ namespace MonoTouchFixtures.AudioToolbox {
 			Assert.That (description.ComponentType, Is.EqualTo (AudioComponentType.Mixer));
 			Assert.That (description.ComponentSubType, Is.EqualTo (AudioUnitSubType.MultiSplitter));
 		}
+#endif
 
 		[Test]
 		public void GetSetComponentList ()

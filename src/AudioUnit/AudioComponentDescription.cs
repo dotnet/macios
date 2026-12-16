@@ -163,8 +163,10 @@ namespace AudioUnit {
 		AUiPodTimeOther = 0x6970746f, // 'ipto
 		/// <summary>Indicates an audio unit that handles round trip AAC data.</summary>
 		RoundTripAAC = 0x72616163, // 'raac'
+#if !XAMCORE_5_0
 		/// <summary>Identifies the <see cref="AudioTypeMixer.MultiSplitter" /> mixer. This value is retained for compatibility.</summary>
-		MultiSplitter = 0x6d73706c, // 'mspl'
+		MultiSplitter = (int) AudioTypeMixer.MultiSplitter,
+#endif
 #if MONOMAC
 		/// <summary>An audio unit that provides high-quality time stretching and pitch shifting.</summary>
 		TimePitch = 0x746d7074, // 'tmpt'
@@ -264,7 +266,7 @@ namespace AudioUnit {
 		/// <summary>A mixer that pans mono inputs in 3D space, and passes stereo inputs directly through to the output. It has a single output bus with 2, 4, 5, 6, 7 or 8 channels, and a built-in reverb.</summary>
 		Spacial = 0x3364656d, // Same as Embedded3D
 		/// <summary>Indicates a mixer that sends its input to any number of output buses.</summary>
-		MultiSplitter = (int) AudioTypeConverter.MultiSplitter,
+		MultiSplitter = 0x6d73706c, // 'mspl'
 #if MONOMAC
 		/// <summary>A mixer with mono or stereo inputs and a single stereo output.</summary>
 		Stereo = 0x736d7872, // 'smxr'
@@ -408,13 +410,16 @@ namespace AudioUnit {
 			return new AudioComponentDescription (AudioComponentType.MusicDevice, (int) musicDevice);
 		}
 
-		/// <param name="converter">The converter subtype.</param>
-		///         <summary>Creates a component description for the specified subtype.</summary>
-		///         <returns>A format converter description, or a mixer description for <see cref="AudioTypeConverter.MultiSplitter" />.</returns>
+		/// <summary>Creates a component description for the specified converter subtype.</summary>
+		/// <param name="converter">The subtype of the audio component.</param>
+		/// <returns>A format converter description, or a mixer description for the legacy MultiSplitter converter subtype.</returns>
+		/// <remarks>Use <see cref="CreateMixer" /> with <see cref="AudioTypeMixer.MultiSplitter" /> to create a MultiSplitter description.</remarks>
 		public static AudioComponentDescription CreateConverter (AudioTypeConverter converter)
 		{
+#if !XAMCORE_5_0
 			if (converter == AudioTypeConverter.MultiSplitter)
 				return CreateMixer (AudioTypeMixer.MultiSplitter);
+#endif
 
 			return new AudioComponentDescription (AudioComponentType.FormatConverter, (int) converter);
 		}

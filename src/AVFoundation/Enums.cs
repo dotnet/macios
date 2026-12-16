@@ -1123,16 +1123,17 @@ namespace AVFoundation {
 		NotPossible,
 	}
 
+	/// <summary>Controls which direction a sample buffer request reads from its starting sample.</summary>
 	[iOS (15, 0)]
 	[TV (15, 0)]
 	[MacCatalyst (15, 0)]
 	[Native]
 	public enum AVSampleBufferRequestDirection : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Loads samples in forward order starting at the request's start cursor.</summary>
 		Forward = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Loads only the sample at the request's start cursor, ignoring the limit cursor and sample count settings.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Loads samples in reverse order starting at the request's start cursor.</summary>
 		Reverse = -1,
 	}
 

@@ -77,6 +77,7 @@ public partial class Generator : IMemberGatherer {
 	}
 	public GeneratedTypes GeneratedTypes;
 	List<Exception> exceptions = new List<Exception> ();
+	readonly HashSet<ICustomAttributeProvider> bindAsNullabilityWarnings = new ();
 
 	Dictionary<Type, IEnumerable<string>> selectors = new Dictionary<Type, IEnumerable<string>> ();
 	Dictionary<Type, bool> need_abstract = new Dictionary<Type, bool> ();
@@ -322,15 +323,38 @@ public partial class Generator : IMemberGatherer {
 			return null;
 
 		var rv = AttributeManager.GetCustomAttribute<BindAsAttribute> (cu);
-		if (rv is not null)
-			return rv;
-
 		var minfo = cu as MethodInfo;
-		rv = AttributeManager.GetCustomAttribute<BindAsAttribute> (minfo?.ReturnParameter);
-		if (rv is not null)
-			return rv;
+		rv ??= AttributeManager.GetCustomAttribute<BindAsAttribute> (minfo?.ReturnParameter);
+		if (rv is null)
+			return null;
 
-		return null;
+#if !XAMCORE_5_0
+		if (!BindThirdPartyLibrary)
+			return rv;
+#endif
+
+		var originalType = rv.OriginalType ?? (cu switch {
+			PropertyInfo property => property.PropertyType,
+			MethodInfo method => method.ReturnType,
+			ParameterInfo parameter => parameter.ParameterType,
+			_ => null,
+		});
+		var nullableProvider = (ICustomAttributeProvider?) minfo?.ReturnParameter ?? cu;
+		var isNullable = AttributeManager.IsNullable (nullableProvider, useNullableContext: true);
+		if (cu is PropertyInfo propertyInfo) {
+			isNullable |= AttributeManager.IsNullable (propertyInfo.GetMethod?.ReturnParameter, useNullableContext: true);
+			isNullable |= AttributeManager.IsNullable (propertyInfo.SetMethod?.GetParameters ().LastOrDefault (), useNullableContext: true);
+		}
+		if ((originalType == TypeCache.NSNumber || originalType == TypeCache.NSValue) &&
+			rv.Type.IsValueType && TypeManager.GetUnderlyingNullableType (rv.Type) is null &&
+			isNullable && bindAsNullabilityWarnings.Add (nullableProvider)) {
+			var target = cu is ParameterInfo parameter
+				? $"{FormatProvider (parameter.Member)} (parameter '{parameter.Name}')"
+				: FormatProvider (cu);
+			exceptions.Add (ErrorHelper.CreateWarning (1136, target, rv.Type));
+		}
+
+		return rv;
 	}
 
 	public BindAsAttribute GetOneBindAsAttribute (ICustomAttributeProvider cu)
@@ -3538,6 +3562,10 @@ public partial class Generator : IMemberGatherer {
 			var cap = propInfo?.SetMethod == mi ? (ICustomAttributeProvider) propInfo : (ICustomAttributeProvider) pi;
 			var bind_as = GetBindAsAttribute (cap);
 			var pit = pi.GetBindingType (mi, bind_as);
+			// Generic invokers are shared across use sites with different string nullability.
+			var allowNullString = null_allowed_override && pit == TypeCache.System_String &&
+				mi.DeclaringType is { IsGenericType: true } declaringType &&
+				declaringType.GetGenericTypeDefinition ().GetMethod (mi.Name)?.GetParameters () [pi.Position].ParameterType.IsGenericParameter == true;
 			if (TypeManager.IsWrappedType (pit) || TypeCache.INativeObject.IsAssignableFrom (pit)) {
 				if (needs_null_check && !null_allowed_override) {
 					print ($"var {safe_name}__handle__ = {safe_name}!.GetNonNullHandle (nameof ({safe_name}));");
@@ -3545,7 +3573,7 @@ public partial class Generator : IMemberGatherer {
 					print ($"var {safe_name}__handle__ = {safe_name}.GetHandle ();");
 				}
 				needsGCKeepAlives = true;
-			} else if (needs_null_check) {
+			} else if (needs_null_check && !allowNullString) {
 				print ("if ({0} is null)", safe_name);
 				print ("\tObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof ({0}));", safe_name);
 			}

@@ -431,31 +431,31 @@ namespace Foundation {
 		MappedAlways = 1 << 3,
 	}
 
-	/// <summary>An enumeration of options to be used when writing <see cref="Foundation.NSData" /> objects.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies how an <see cref="NSData" /> object writes data to a file, including the file's protection level.</summary>
 	[Flags]
 	[Native]
 	public enum NSDataWritingOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Writes to an auxiliary file and replaces the destination only after the write succeeds.</summary>
 		Atomic = 1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Fails if the destination file already exists. Do not combine this option with <see cref="Atomic" />.</summary>
 		WithoutOverwriting = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Writes the file without a data protection class that restricts access.</summary>
 		[MacCatalyst (13, 1)]
 		FileProtectionNone = 0x10000000,
-		/// <summary>To be added.</summary>
+		/// <summary>Protects the file so it can be accessed only while the device is unlocked.</summary>
 		[MacCatalyst (13, 1)]
 		FileProtectionComplete = 0x20000000,
-		/// <summary>To be added.</summary>
+		/// <summary>A bit mask for extracting the file protection setting from the writing options.</summary>
 		[MacCatalyst (13, 1)]
 		FileProtectionMask = 0xf0000000,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows access to an already-open file after the device locks. An existing closed file cannot be opened until the device unlocks.</summary>
 		[MacCatalyst (13, 1)]
 		FileProtectionCompleteUnlessOpen = 0x30000000,
-		/// <summary>To be added.</summary>
+		/// <summary>Protects the file until the first unlock after startup. It remains accessible when the device locks again.</summary>
 		[MacCatalyst (13, 1)]
 		FileProtectionCompleteUntilFirstUserAuthentication = 0x40000000,
+		/// <summary>Protects the file so it can be accessed only while the user is active on the device.</summary>
 		[iOS (17, 0), NoMac, MacCatalyst (17, 0), TV (17, 0)]
 		FileProtectionCompleteWhenUserInactive = 0x50000000,
 	}

@@ -285,6 +285,7 @@
 			_ComputeCodesignItems;
 			CopyFilesToPublishDirectory;
 			_CopyDirectoriesToBundle;
+			_ThinDirectoriesInBundle;
 			_CopyAppExtensionsToBundle;
 			_PostProcessAppBundle;
 		</CreateAppBundleDependsOn>
@@ -1222,6 +1223,25 @@
 			TouchDestinationFiles="true"
 			StampFile="%(_DirectoriesToPublish.StampLocation)"
 			CreateOutputFiles="false"
+		/>
+	</Target>
+
+	<!--
+		ditto's '--arch' (in _CopyDirectoriesToBundle) is not reliable: some macOS versions ignore it and copy universal binaries
+		unchanged, which App Store validation rejects (ITMS-90087). Remove any remaining extra architectures here. This doesn't
+		have Inputs/Outputs on purpose, so that directories copied by an earlier build are checked as well; it only reads the
+		Mach-O headers unless there's something to remove.
+	-->
+	<Target Name="_ThinDirectoriesInBundle"
+		Condition="'$(TargetArchitectures)' != '' And '$(SkipLibraryThinning)' != 'true'"
+		DependsOnTargets="_CopyDirectoriesToBundle"
+		>
+		<ThinMachOFiles
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true' And '@(_DirectoriesToPublish)' != ''"
+			Directories="@(_DirectoriesToPublish->'%(TargetDirectory)')"
+			SdkDevPath="$(_SdkDevPath)"
+			TargetArchitectures="$(TargetArchitectures)"
 		/>
 	</Target>
 

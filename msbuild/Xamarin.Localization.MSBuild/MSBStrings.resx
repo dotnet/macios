@@ -1898,4 +1898,11 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <comment>Shown when the partial-static registrar disables trimming of the platform assembly.
 {0} - The name of the platform assembly. Do not translate 'partial-static'.</comment>
     </data>
+    <data name="M7300" xml:space="preserve">
+        <value>Removing the architecture(s) {1} from '{0}', keeping {2}.</value>
+        <comment>Shown when an embedded framework (or another Mach-O file copied into the app bundle) contains architectures the app isn't built for, and those are removed.
+{0} - The path to the Mach-O file.
+{1} - The architectures that are removed, for example 'x86_64'.
+{2} - The architectures that are kept, for example 'arm64'.</comment>
+    </data>
 </root>

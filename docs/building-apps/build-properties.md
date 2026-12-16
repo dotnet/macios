@@ -1903,6 +1903,16 @@ However, the either of the following works:
 
 Note: this property will always be `false` on macOS and Mac Catalyst.
 
+## SkipLibraryThinning
+
+A boolean property that specifies whether architectures the app isn't built
+for are kept in frameworks, plugins and XPC services when they're copied into
+the app bundle.
+
+The default value is `false`, which means any architecture the app isn't built
+for (as determined by the runtime identifier) is removed. Set it to `true` to
+copy these directories unchanged.
+
 ## StripFrameworkHeaders
 
 A boolean property that specifies whether the `Headers`, `PrivateHeaders`, and

@@ -198,7 +198,9 @@ namespace Xamarin.MacDev.Tasks {
 				success = rv && !Log.HasLoggedErrors;
 				return success;
 			} catch (Exception e) {
-				((IToolLog) this).LogException (e);
+				IEnumerable<Exception> exceptions = e is AggregateException aggregate ? aggregate.Flatten ().InnerExceptions : new [] { e };
+				foreach (var exception in exceptions)
+					((IToolLog) this).LogException (exception);
 				return false;
 			} finally {
 				if (!success && !string.IsNullOrEmpty (msbuildOutputFile))

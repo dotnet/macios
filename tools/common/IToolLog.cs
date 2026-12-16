@@ -8,11 +8,22 @@ using Xamarin.Utils;
 
 namespace Xamarin.Bundler;
 
+#if !BGENERATOR
+public sealed class MSBuildWarningConfiguration {
+	public string Prefix = "MT";
+	public HashSet<int> NoWarn = new ();
+	public HashSet<int> WarningsAsErrors = new ();
+	public HashSet<int> WarningsNotAsErrors = new ();
+	public bool TreatWarningsAsErrors;
+}
+#endif
+
 public interface IToolLog {
 	int Verbosity { get; }
 	ApplePlatform Platform { get; }
 #if !BGENERATOR
 	Dictionary<int, ErrorHelper.WarningLevel>? WarningLevels { get; set; }
+	MSBuildWarningConfiguration? MSBuildWarnings { get; set; }
 #endif
 	void Log (string message);
 	void LogError (string message);
@@ -50,6 +61,13 @@ public static class IToolLogExtensions {
 public class ConsoleLog : IToolLog {
 	public readonly static IToolLog Instance = new ConsoleLog ();
 
+	readonly IToolLog? diagnosticContext;
+
+	public ConsoleLog (IToolLog? diagnosticContext = null)
+	{
+		this.diagnosticContext = diagnosticContext;
+	}
+
 #if TESTS
 	int verbosity = 0;
 #elif BGENERATOR
@@ -60,10 +78,11 @@ public class ConsoleLog : IToolLog {
 
 	public int Verbosity { get => verbosity; }
 
-	public ApplePlatform Platform => ApplePlatform.None;
+	public ApplePlatform Platform => diagnosticContext?.Platform ?? ApplePlatform.None;
 
 #if !BGENERATOR
 	public Dictionary<int, ErrorHelper.WarningLevel>? WarningLevels { get; set; }
+	public MSBuildWarningConfiguration? MSBuildWarnings { get; set; }
 #endif
 
 	public void Log (string message)
@@ -78,12 +97,24 @@ public class ConsoleLog : IToolLog {
 
 	public void LogError (ProductException exception)
 	{
+#if BGENERATOR
 		Console.Error.WriteLine (exception);
+#else
+		if (exception.GetWarningLevel (diagnosticContext ?? this) == ErrorHelper.WarningLevel.Disable)
+			return;
+		Console.Error.WriteLine (exception.ToString (diagnosticContext ?? this));
+#endif
 	}
 
 	public void LogWarning (ProductException exception)
 	{
+#if BGENERATOR
 		Console.WriteLine (exception);
+#else
+		if (exception.GetWarningLevel (diagnosticContext ?? this) == ErrorHelper.WarningLevel.Disable)
+			return;
+		Console.WriteLine (exception.ToString (diagnosticContext ?? this));
+#endif
 	}
 
 	public void LogException (Exception exception)

@@ -318,7 +318,7 @@ namespace Foundation {
 		[Field ("NSLinguisticTagDash")]
 		Dash,
 
-		/// <summary>Punctuation that does not fit another punctuation category.</summary>
+		/// <summary>Punctuation that does not fit another punctuation category. On macOS, this has the same native string as <see cref="Punctuation" /> and is read back as <see cref="Punctuation" />.</summary>
 		[Field ("NSLinguisticTagOtherPunctuation")]
 		OtherPunctuation,
 
@@ -326,7 +326,7 @@ namespace Foundation {
 		[Field ("NSLinguisticTagParagraphBreak")]
 		ParagraphBreak,
 
-		/// <summary>Whitespace that does not mark a paragraph break.</summary>
+		/// <summary>Whitespace that does not mark a paragraph break. On macOS, this has the same native string as <see cref="Whitespace" /> and is read back as <see cref="Whitespace" />.</summary>
 		[Field ("NSLinguisticTagOtherWhitespace")]
 		OtherWhitespace,
 

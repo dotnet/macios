@@ -57,9 +57,9 @@ namespace EnsureUIThreadApp {
 				field.Delegate = new AppKit.NSComboBoxDelegate ();
 #else
 				UIKit.UIApplication.EnsureUIThread ();
-				using var field = new UIKit.UITextField ();
-				field.Started += (sender, e) => { };
-				field.Delegate = new UIKit.UITextFieldDelegate ();
+				using var field = new UIKit.UIScrollView ();
+				field.Scrolled += (sender, e) => { };
+				field.Delegate = new UIKit.UIScrollViewDelegate ();
 #endif
 				Runtime.GetNSObjectChecked<GenericObject<NSString>> (IntPtr.Zero);
 				Runtime.GetINativeObject<GenericObject<NSString>> (IntPtr.Zero, false);

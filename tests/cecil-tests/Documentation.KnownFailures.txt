@@ -49532,7 +49532,6 @@ T:Metal.MTLNewRenderPipelineStateWithReflectionCompletionHandler
 T:Metal.MTLPatchType
 T:Metal.MTLPointerType
 T:Metal.MTLPrimitiveAccelerationStructureDescriptor
-T:Metal.MTLPrimitiveTopologyClass
 T:Metal.MTLRasterizationRateLayerArray
 T:Metal.MTLRasterizationRateLayerDescriptor
 T:Metal.MTLRasterizationRateMapDescriptor

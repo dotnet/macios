@@ -1708,16 +1708,17 @@ namespace Metal {
 		OpaqueWhite = 2,
 	}
 
+	/// <summary>Specifies the primitive topology class for a render pipeline.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLPrimitiveTopologyClass : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Does not specify a topology class.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Specifies point primitives.</summary>
 		Point = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Specifies line primitives, including line strips.</summary>
 		Line = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Specifies triangle primitives, including triangle strips.</summary>
 		Triangle = 3,
 	}
 

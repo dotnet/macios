@@ -2489,9 +2489,9 @@ This usually indicates a bug in Xamarin.iOS. Please file a new issue on [GitHub]
 
 <a name="MT4167"></a>
 
-### MT4167: Cannot register the method '\*' because the signature contains a generic type (\*) with a generic argument type that isn't an NSObject subclass (*).
+### MT4167: Cannot register the method '\*' because the signature contains a generic type (\*) with a generic argument type that doesn't implement INativeObject (*).
 
-This usually indicates a bug in Xamarin.iOS. Please file a new issue on [GitHub](https://github.com/dotnet/macios/issues/new).
+The generic type arguments of an `NSObject` subclass used in an exported signature must implement `ObjCRuntime.INativeObject`. For example, `MyWrapper<MyEnum>` isn't supported. Use a non-generic subclass of the wrapper instead. See [issue #15709](https://github.com/dotnet/macios/issues/15709) for an example.
 
 <a name="MT4168"></a>
 
@@ -3547,6 +3547,23 @@ capitalization, such as `.Framework`, may prevent the framework from being linke
 or bundled correctly. Rename the directory and update the native reference.
 For frameworks inside an archive or binding resource package, correct the
 framework name in the package as well.
+
+<a name="MT7239"></a>
+
+### MT7239: The '*' value '*' in Info.plist refers to a directory that does not exist.
+
+The `XSAppIconAssets` or `XSLaunchImageAssets` entry in Info.plist refers to a
+missing directory. Correct the path, restore the directory, or remove the entry
+if it is no longer needed. Paths are relative to the project directory.
+
+*MSBuild task: MacDevMessage*
+
+<a name="MT7277"></a>
+
+### MT7277: Trimming the assembly '*' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly.
+
+The prebuilt registrar needs the original platform assembly. Other assemblies
+can still be trimmed.
 
 ## MT8xxx: Runtime error messages
 

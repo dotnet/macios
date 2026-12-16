@@ -2,11 +2,11 @@
   "author": "Microsoft",
   "name": "macOS Uygulaması",
   "description": "Bir .NET macOS uygulaması oluşturmaya yönelik proje",
-  "symbols/bundleId/displayName": "Bundle ID",
+  "symbols/bundleId/displayName": "Paket Kimliği",
   "symbols/bundleId/description": "Info.plist dosyasındaki CFBundleIdentifier öğesini geçersiz kılar",
-  "symbols/minOSVersion/displayName": "Minimum OS version",
+  "symbols/minOSVersion/displayName": "En düşük işletim sistemi sürümü",
   "symbols/minOSVersion/description": "Proje dosyasındaki SupportedOSPlatformVersion öğesini geçersiz kılar",
-  "symbols/Framework/description": "The target framework for the project.",
-  "symbols/Framework/choices/net12.0-macos/description": "Target net12.0-macos",
-  "symbols/Framework/choices/net11.0-macos/description": "Target net11.0-macos"
+  "symbols/Framework/description": "Projenin hedef çerçevesi.",
+  "symbols/Framework/choices/net12.0-macos/description": "Hedef net12.0-macos",
+  "symbols/Framework/choices/net11.0-macos/description": "Hedef net11.0-macos"
 }

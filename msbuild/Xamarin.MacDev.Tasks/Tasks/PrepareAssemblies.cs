@@ -28,6 +28,8 @@ namespace Xamarin.MacDev.Tasks {
 		[Required]
 		public ITaskItem [] InputAssemblies { get; set; } = [];
 
+		public ITaskItem [] UnpackedResources { get; set; } = [];
+
 		public string MakeReproPath { get; set; } = "";
 
 		// The value of the $(_DynamicRegistrationSupported) MSBuild property. During post-processing this is
@@ -83,6 +85,8 @@ namespace Xamarin.MacDev.Tasks {
 			try {
 				var infos = InputAssemblies.Select (GetAssemblyInfo).ToArray ();
 				using var preparer = new AssemblyPreparer (this, infos, OptionsFile?.ItemSpec ?? "");
+				preparer.UnpackedResources = new HashSet<(Guid ModuleVersionId, string ResourceName)> (
+					UnpackedResources.Select (v => (Guid.Parse (v.GetMetadata ("BundledInModule")), v.GetMetadata ("EmbeddedResourceName"))));
 				msbuildOutputFile = PostProcessing ? preparer.Configuration.MSBuildPostProcessOutputFile : preparer.Configuration.MSBuildOutputFile;
 				preparer.MakeReproPath = MakeReproPath;
 				preparer.PreTrimAssemblies.AddRange (PreTrimAssemblies.Select (v => v.ItemSpec));
@@ -190,7 +194,7 @@ namespace Xamarin.MacDev.Tasks {
 
 				OutputAssemblies = outputAssemblies.ToArray ();
 				if (!rv && !Log.HasLoggedErrors)
-					Log.LogError (MSBStrings.E0192);
+					Log.LogError (192, null, MSBStrings.E0192); // The PrepareAssemblies task failed without reporting a specific error. Please rebuild with increased verbosity for more details.
 				success = rv && !Log.HasLoggedErrors;
 				return success;
 			} catch (Exception e) {

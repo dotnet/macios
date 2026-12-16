@@ -1621,17 +1621,18 @@ namespace AVFoundation {
 		Discontinuity = 3,
 	}
 
+	/// <summary>Specifies which part of the encoded image to show and whether to apply its pixel aspect ratio.</summary>
 	[MacCatalyst (13, 1)]
 	public enum AVVideoApertureMode {
-		/// <summary>To be added.</summary>
+		/// <summary>Applies the pixel aspect ratio and crops the image to the clean aperture.</summary>
 		[Field ("AVVideoApertureModeCleanAperture")]
 		CleanAperture = 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Applies the pixel aspect ratio without cropping to the clean aperture.</summary>
 		[Field ("AVVideoApertureModeProductionAperture")]
 		ProductionAperture = 1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Displays the encoded pixels without correction for pixel aspect ratio or clean aperture.</summary>
 		[Field ("AVVideoApertureModeEncodedPixels")]
 		EncodedPixels = 2,
 	}

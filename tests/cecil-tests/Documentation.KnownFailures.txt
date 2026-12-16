@@ -47570,7 +47570,6 @@ T:AVFoundation.AVSynchronizedLayer
 T:AVFoundation.AVTextStyleRule
 T:AVFoundation.AVTimedMetadataGroup
 T:AVFoundation.AVUrlAsset
-T:AVFoundation.AVVideoApertureMode
 T:AVFoundation.AVVideoComposition
 T:AVFoundation.AVVideoCompositionCoreAnimationTool
 T:AVFoundation.AVVideoCompositionInstruction

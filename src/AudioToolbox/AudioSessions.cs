@@ -137,71 +137,71 @@ namespace AudioToolbox {
 	// Should be internal with AudioSessionPropertyListener public
 	/// <summary>An enumeration whose values specify properties for audio sessions.</summary>
 	public enum AudioSessionProperty { // typedef UInt32 AudioSessionPropertyID
-		/// <summary>To be added.</summary>
+		/// <summary>The requested hardware sample rate, in hertz. The actual rate may differ.</summary>
 		PreferredHardwareSampleRate = 0x68777372,
-		/// <summary>To be added.</summary>
+		/// <summary>The requested hardware I/O buffer duration, in seconds. The actual duration may differ.</summary>
 		PreferredHardwareIOBufferDuration = 0x696f6264,
-		/// <summary>To be added.</summary>
+		/// <summary>The category of the audio session.</summary>
 		AudioCategory = 0x61636174, // 'acat'
-		/// <summary>Developers should not use this deprecated field. </summary>
+		/// <summary>The name of the current audio route. Use <see cref="AudioSessionProperty.AudioRouteDescription" /> instead.</summary>
 		[Deprecated (PlatformName.iOS, 5, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 7)]
 		[Deprecated (PlatformName.TvOS, 9, 0)]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 		AudioRoute = 0x726f7574,
-		/// <summary>To be added.</summary>
+		/// <summary>Reports the reason for a route change and the previous and current routes. Only available in the property change callback.</summary>
 		AudioRouteChange = 0x726f6368,
-		/// <summary>To be added.</summary>
+		/// <summary>The current hardware sample rate, in hertz.</summary>
 		CurrentHardwareSampleRate = 0x63687372,
-		/// <summary>To be added.</summary>
+		/// <summary>The current number of hardware input channels.</summary>
 		CurrentHardwareInputNumberChannels = 0x63686963,
-		/// <summary>To be added.</summary>
+		/// <summary>The current number of hardware output channels.</summary>
 		CurrentHardwareOutputNumberChannels = 0x63686f63,
-		/// <summary>To be added.</summary>
+		/// <summary>The current hardware output volume.</summary>
 		CurrentHardwareOutputVolume = 0x63686f76,
-		/// <summary>To be added.</summary>
+		/// <summary>The current hardware input latency, in seconds.</summary>
 		CurrentHardwareInputLatency = 0x63696c74,
-		/// <summary>To be added.</summary>
+		/// <summary>The current hardware output latency, in seconds.</summary>
 		CurrentHardwareOutputLatency = 0x636f6c74,
-		/// <summary>To be added.</summary>
+		/// <summary>The current hardware I/O buffer duration, in seconds.</summary>
 		CurrentHardwareIOBufferDuration = 0x63686264,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether another app is playing audio.</summary>
 		OtherAudioIsPlaying = 0x6f746872,
-		/// <summary>To be added.</summary>
+		/// <summary>The override for the current audio route.</summary>
 		OverrideAudioRoute = 0x6f767264,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether audio input is available.</summary>
 		AudioInputAvailable = 0x61696176,
-		/// <summary>To be added.</summary>
+		/// <summary>Notifies a property change callback that the audio server exited. This property cannot be read or set.</summary>
 		ServerDied = 0x64696564,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether to lower the volume of other mixable audio when this session plays sound.</summary>
 		[Deprecated (PlatformName.iOS, 7, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 9)]
 		[Deprecated (PlatformName.TvOS, 9, 0)]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 		OtherMixableAudioShouldDuck = 0x6475636b,
-		/// <summary>To be added.</summary>
+		/// <summary>Overrides whether the session's category allows other apps to play audio while this session is active.</summary>
 		OverrideCategoryMixWithOthers = 0x636d6978,
-		/// <summary>To be added.</summary>
+		/// <summary>Overrides whether the play-and-record category defaults to the speaker instead of the receiver when no other route is connected.</summary>
 		OverrideCategoryDefaultToSpeaker = 0x6373706b, //'cspk'
-		/// <summary>To be added.</summary>
+		/// <summary>Overrides whether paired Bluetooth devices are available for input in the record and play-and-record categories.</summary>
 		OverrideCategoryEnableBluetoothInput = 0x63626c75, //'cblu'
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates whether playback should resume. Read this only in the callback that reports the end of an interruption.</summary>
 		InterruptionType = 0x74797065,      // 'type'
-		/// <summary>To be added.</summary>
+		/// <summary>The audio session mode used with the current category.</summary>
 		Mode = 0x6d6f6465,
-		/// <summary>To be added.</summary>
+		/// <summary>The selectable input sources for an attached accessory that supports source selection.</summary>
 		InputSources = 0x73726373,      // 'srcs'
-		/// <summary>To be added.</summary>
+		/// <summary>The selectable output destinations for an attached accessory that supports destination selection.</summary>
 		OutputDestinations = 0x64737473,        // 'dsts'
-		/// <summary>To be added.</summary>
+		/// <summary>The identifier of the selected input source, from the sources listed by <see cref="AudioSessionProperty.InputSources" />.</summary>
 		InputSource = 0x69737263,       // 'isrc'
-		/// <summary>To be added.</summary>
+		/// <summary>The identifier of the selected output destination, from the destinations listed by <see cref="AudioSessionProperty.OutputDestinations" />.</summary>
 		OutputDestination = 0x6f647374,     // 'odst'
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the current input supports gain control.</summary>
 		InputGainAvailable = 0x69676176,        // 'igav'
-		/// <summary>To be added.</summary>
+		/// <summary>The system-wide gain for the current input, from 0 (lowest) to 1 (highest). Valid only if the input supports gain control.</summary>
 		InputGainScalar = 0x69677363,       // 'igsc'
-		/// <summary>To be added.</summary>
+		/// <summary>A dictionary describing the inputs and outputs of the current audio route.</summary>
 		AudioRouteDescription = 0x63726172,     // 'crar'
 	}
 

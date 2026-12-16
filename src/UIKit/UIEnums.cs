@@ -1896,7 +1896,6 @@ namespace UIKit {
 
 	// NSInteger -> UIPageViewController.h
 	/// <summary>An enumeration indicating the location of the spine around which the <see cref="UIKit.UIPageViewController" /> transitions occur.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIPageViewControllerSpineLocation : long {

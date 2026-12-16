@@ -165,11 +165,10 @@ namespace AVFoundation {
 #if !MONOMAC
 	// Convenience enum for native strings - AVVideoSettings.h
 	/// <summary>An enumeration whose values specify values for <see cref="AVFoundation.AVVideoSettingsCompressed.EntropyEncoding" />.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AVVideoH264EntropyMode {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses context-adaptive variable-length coding (CAVLC).</summary>
 		AdaptiveVariableLength,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses context-adaptive binary arithmetic coding (CABAC).</summary>
 		AdaptiveBinaryArithmetic,
 	}
 #endif

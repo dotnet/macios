@@ -69,7 +69,7 @@ namespace Foundation {
 		GetUrl = 1196773964, // 'GURL'
 	}
 
-	/// <summary>Identifies a family of events for use when working with Apple event descriptors.</summary>
+	/// <summary>Identifies a class of Carbon events or Apple events.</summary>
 	[NoiOS, NoTV]
 	[MacCatalyst (13, 1)]
 	public enum AEEventClass : uint {
@@ -81,7 +81,7 @@ namespace Foundation {
 		TextInput = 1952807028, // 'text'
 		/// <summary>App-level events, such as activation.</summary>
 		Application = 1634758764, // 'appl'
-		/// <summary>The class associated with the remote Apple event protocol.</summary>
+		/// <summary>The Carbon event class for incoming Apple events, whether local or remote.</summary>
 		RemoteAppleEvent = 1701867619,  //'eppc' //remote apple event?
 		/// <summary>Menu events, such as opening a menu.</summary>
 		Menu = 1835363957, // 'menu'

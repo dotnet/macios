@@ -990,7 +990,6 @@ namespace UIKit {
 
 	// NSInteger -> UITouch.h
 	/// <summary>An enumeration of phases associated with a <see cref="UIKit.UITouch" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UITouchPhase : long {
@@ -1004,12 +1003,15 @@ namespace UIKit {
 		Ended,
 		/// <summary>The touch has been cancelled.</summary>
 		Cancelled,
+		/// <summary>The pointer enters a user interface region without making contact.</summary>
 		[iOS (13, 4), TV (13, 4)]
 		[MacCatalyst (13, 1)]
 		RegionEntered,
+		/// <summary>The pointer moves within a user interface region without making contact.</summary>
 		[iOS (13, 4), TV (13, 4)]
 		[MacCatalyst (13, 1)]
 		RegionMoved,
+		/// <summary>The pointer leaves a user interface region without making contact.</summary>
 		[iOS (13, 4), TV (13, 4)]
 		[MacCatalyst (13, 1)]
 		RegionExited,

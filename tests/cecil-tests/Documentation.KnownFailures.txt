@@ -819,9 +819,6 @@ F:UIKit.UIFontTextStyle.ExtraLargeTitle2
 F:UIKit.UIImpactFeedbackStyle.Rigid
 F:UIKit.UIImpactFeedbackStyle.Soft
 F:UIKit.UITableViewStyle.InsetGrouped
-F:UIKit.UITouchPhase.RegionEntered
-F:UIKit.UITouchPhase.RegionExited
-F:UIKit.UITouchPhase.RegionMoved
 F:UserNotifications.UNAuthorizationOptions.Announcement
 F:UserNotifications.UNAuthorizationOptions.TimeSensitive
 F:UserNotifications.UNAuthorizationStatus.Ephemeral

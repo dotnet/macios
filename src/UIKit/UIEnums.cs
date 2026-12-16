@@ -2359,7 +2359,6 @@ namespace UIKit {
 
 	// NSInteger -> UIResponder.h
 	/// <summary>An enumeration whose values flag the hardware modifier keys associated with a <see cref="UIKit.UIKeyCommand" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	[MacCatalyst (13, 1)]

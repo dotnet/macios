@@ -3148,7 +3148,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates CarPlay and tvOS UI themes.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIUserInterfaceStyle : long {

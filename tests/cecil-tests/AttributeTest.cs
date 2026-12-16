@@ -377,8 +377,8 @@ namespace Cecil.Tests {
 			if (ns == "AppKit" || ns == "UIKit")
 				return key;
 
-			// The availability attributes between AppKit and UIKit are quite inconsistent:
-			// https://github.com/dotnet/macios/issues/17292
+			// Other frameworks can expose the same API with AppKit types on macOS and UIKit types elsewhere.
+			// Normalize those AppKit and UIKit type names so the API can be compared across platforms.
 			key = key
 				.Replace ("AppKit.NS", "XKit.X")
 				.Replace ("UIKit.NS", "XKit.X")

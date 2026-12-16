@@ -1770,14 +1770,15 @@ namespace Metal {
 		PerPatchAndPerInstance = 3,
 	}
 
+	/// <summary>Identifies the type of input patch used by a post-tessellation vertex function.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLPatchType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The function does not take tessellation patches.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The function takes triangular patches.</summary>
 		Triangle = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The function takes quadrilateral patches.</summary>
 		Quad = 2,
 	}
 

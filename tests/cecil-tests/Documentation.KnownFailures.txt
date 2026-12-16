@@ -49529,7 +49529,6 @@ T:Metal.MTLMotionKeyframeData
 T:Metal.MTLMultisampleStencilResolveFilter
 T:Metal.MTLNewComputePipelineStateWithReflectionCompletionHandler
 T:Metal.MTLNewRenderPipelineStateWithReflectionCompletionHandler
-T:Metal.MTLPatchType
 T:Metal.MTLPointerType
 T:Metal.MTLPrimitiveAccelerationStructureDescriptor
 T:Metal.MTLRasterizationRateLayerArray

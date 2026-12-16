@@ -1367,34 +1367,38 @@ namespace Metal {
 	/// <summary>The resource type of an argument of a function.</summary>
 	[Native]
 	public enum MTLArgumentType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The argument binds a buffer.</summary>
 		Buffer = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The argument allocates memory shared by threads in a threadgroup.</summary>
 		ThreadgroupMemory = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The argument binds a texture.</summary>
 		Texture = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The argument binds a sampler state.</summary>
 		Sampler = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The argument uses imageblock data associated with the render pass attachments.</summary>
 		[MacCatalyst (13, 1)]
 
 		[NoMac, TV (14, 5)] ImageblockData = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The argument uses an explicitly declared imageblock shared by threads in a tile.</summary>
 		[MacCatalyst (13, 1)]
 		[NoMac, TV (14, 5)] Imageblock = 17,
 
+		/// <summary>The argument binds a table of shader-callable functions.</summary>
 		[iOS (14, 0)]
 		[TV (16, 0)]
 		[MacCatalyst (14, 0)]
 		VisibleFunctionTable = 24,
+		/// <summary>The argument binds a ray-tracing acceleration structure built from geometry.</summary>
 		[iOS (14, 0)]
 		[TV (16, 0)]
 		[MacCatalyst (14, 0)]
 		PrimitiveAccelerationStructure = 25,
+		/// <summary>The argument binds a ray-tracing acceleration structure built from instances.</summary>
 		[iOS (14, 0)]
 		[TV (16, 0)]
 		[MacCatalyst (14, 0)]
 		InstanceAccelerationStructure = 26,
+		/// <summary>The argument binds a table of ray-tracing intersection functions.</summary>
 		[iOS (14, 0)]
 		[TV (16, 0)]
 		[MacCatalyst (14, 0)]

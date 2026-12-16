@@ -1052,16 +1052,15 @@ namespace AVFoundation {
 		None = 2,
 	}
 
-	/// <summary>Enumerates the state of the input stream.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Indicates whether the converter's input block can supply more audio.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudioConverterInputStatus : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The input block supplied audio data.</summary>
 		HaveData = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>No input is available now, but the input block may supply more later.</summary>
 		NoDataNow = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The input stream ended and won't supply more audio.</summary>
 		EndOfStream = 2,
 	}
 

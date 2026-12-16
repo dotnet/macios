@@ -1844,7 +1844,6 @@ namespace UIKit {
 
 	// NSInteger -> UISegmentedControl.h
 	/// <summary>An enumeration of locations in a <see cref="UIKit.UISegmentedControl" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UISegmentedControlSegment : long {

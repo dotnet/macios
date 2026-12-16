@@ -983,11 +983,11 @@ namespace Metal {
 	/// <summary>Enumerates modes for culling and which types of primitives are culled.</summary>
 	[Native]
 	public enum MTLCullMode : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Draws both front-facing and back-facing primitives.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Discards front-facing primitives.</summary>
 		Front = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Discards back-facing primitives.</summary>
 		Back = 2,
 	}
 

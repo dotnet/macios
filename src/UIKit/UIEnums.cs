@@ -2149,7 +2149,6 @@ namespace UIKit {
 
 	// that's a convenience enum that maps to UICollectionElementKindSection[Footer|Header] which are NSString
 	/// <summary>An enumeration of view types that are supported in flow layouts.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UICollectionViewFlowLayout" />
 	[MacCatalyst (13, 1)]
 	public enum UICollectionElementKindSection {

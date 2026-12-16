@@ -1171,7 +1171,6 @@ namespace UIKit {
 
 	// NSUInteger -> UITableViewCell.h
 	/// <summary>An enumeration of states for a <see cref="UIKit.UITableViewCell" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native ("UITableViewCellStateMask")]
 	[Flags]
 	[MacCatalyst (13, 1)]

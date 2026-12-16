@@ -121,7 +121,7 @@
 
 		<!--
 			Delete the saved hash so that _CreateR2RImages runs.
-			_SaveR2RInputHash writes it again only after a successful compilation.
+			_FinishR2RCompilation writes it again only after a successful compilation.
 			If the build is cancelled or fails, the hash stays missing and the next build recompiles.
 		-->
 		<Delete Files="$(_R2RInputHashFile)" Condition="'$(_R2RInputHashChanged)' == 'true'" />
@@ -133,11 +133,9 @@
 		</ItemGroup>
 	</Target>
 
-	<Target Name="_SaveR2RInputHash"
-			AfterTargets="_CreateR2RImages"
-			Condition="'$(_R2RInputHash)' != '' And '@(_ReadyToRunCompilationFailures->Count())' == '0'">
-		<WriteLinesToFile Lines="$(_R2RInputHash)|$(_R2RPgoHash)" File="$(_R2RInputHashFile)" Overwrite="true" WriteOnlyWhenDifferent="true" />
-	</Target>
+	<PropertyGroup>
+		<_R2RCompilationInProgressFile>$(IntermediateOutputPath)r2r-compilation-in-progress</_R2RCompilationInProgressFile>
+	</PropertyGroup>
 
 	<Target Name="_AddExcludedAssembliesAsR2RCompositeReferences"
 			AfterTargets="_PrepareForReadyToRunCompilation"
@@ -164,7 +162,7 @@
 			  the runtime pack) in _PrepareForReadyToRunCompilation, and a PGO file may be generated after
 			  _SelectR2RAssemblies, so they're hashed here.
 			* An output is missing. This build will write it, and if the build is cancelled, it may leave a partial file.
-			* The last compilation didn't finish (the saved hash is missing).
+			* A previous compilation didn't finish (the in-progress marker exists).
 		-->
 		<!-- These are the outputs of _CreateR2RImages. -->
 		<ItemGroup>
@@ -180,6 +178,7 @@
 		</Hash>
 		<PropertyGroup>
 			<_R2ROutputsOutdated Condition="'$(_R2RInputHashChanged)' == 'true'">true</_R2ROutputsOutdated>
+			<_R2ROutputsOutdated Condition="Exists('$(_R2RCompilationInProgressFile)')">true</_R2ROutputsOutdated>
 			<_R2ROutputsOutdated Condition="'@(_R2RMissingOutputs->Count())' != '0'">true</_R2ROutputsOutdated>
 			<_R2ROutputsOutdated Condition="'@(_ReadyToRunPgoFiles->Count())' != '@(_R2RExistingPgoFiles->Count())'">true</_R2ROutputsOutdated>
 			<_R2ROutputsOutdated Condition="'$(_PreviousR2RInputHashValue)' != '$(_R2RInputHash)|$(_R2RPgoHash)'">true</_R2ROutputsOutdated>
@@ -188,11 +187,28 @@
 		<Touch Files="@(_R2RExpectedOutputs)" Condition="'$(_R2ROutputsOutdated)' != 'true'" />
 	</Target>
 
-	<!-- A build without assembly filtering writes to the same outputs, so the saved hash doesn't describe them anymore. -->
-	<Target Name="_DeleteR2RInputHash"
-			Condition="'$(_R2RInputHash)' == ''"
-			BeforeTargets="_CreateR2RImages">
-		<Delete Files="$(IntermediateOutputPath)r2r-compiled-input.hash" />
+	<Target Name="_MarkR2RCompilationInProgress"
+			BeforeTargets="_CreateR2RImages"
+			DependsOnTargets="_TouchR2ROutputs">
+		<!--
+			Builds without assembly filtering write the same outputs but don't save a hash, so delete any saved hash.
+			If the previous compilation didn't finish, delete the outputs so that _CreateR2RImages runs (the .NET 11 SDK
+			cannot accept additional ReadyToRun compiler inputs).
+		-->
+		<Delete Files="$(IntermediateOutputPath)r2r-compiled-input.hash" Condition="'$(_R2RInputHash)' == ''" />
+		<Delete Files="%(_ReadyToRunCompileList.OutputR2RImage);%(_ReadyToRunCompileList.OutputPDBImage)" Condition="'$(_R2RInputHash)' == '' And Exists('$(_R2RCompilationInProgressFile)')" />
+		<!-- Write the marker even if _TouchR2ROutputs touched the outputs: _CreateR2RImages can still run, for example when an input has a future timestamp. -->
+		<WriteLinesToFile File="$(_R2RCompilationInProgressFile)" Lines="in progress" Overwrite="true" />
+		<ItemGroup>
+			<FileWrites Include="$(_R2RCompilationInProgressFile)" />
+		</ItemGroup>
+	</Target>
+
+	<Target Name="_FinishR2RCompilation"
+			AfterTargets="_CreateR2RImages"
+			Condition="'@(_ReadyToRunCompilationFailures->Count())' == '0'">
+		<WriteLinesToFile Condition="'$(_R2RInputHash)' != ''" File="$(_R2RInputHashFile)" Lines="$(_R2RInputHash)|$(_R2RPgoHash)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+		<Delete Files="$(_R2RCompilationInProgressFile)" />
 	</Target>
 
 	<Target Name="_DedupUnrootedReadyToRunPublish"

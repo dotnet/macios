@@ -1826,7 +1826,6 @@ namespace UIKit {
 
 	// NSInteger -> UIScreen.h
 	/// <summary>An enumeration of strategies for dealing with pixels lost at the edge of the screen.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UIScreen.OverscanCompensation" />
 	[Native]
 	[MacCatalyst (13, 1)]

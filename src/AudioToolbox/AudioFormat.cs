@@ -123,8 +123,7 @@ namespace AudioToolbox {
 		public double Maximum;
 	}
 
-	/// <summary>An enumeration whose values specify whether balance/fade manipulation should always have a gain of less than 1.0.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies how balance and fade affect gain and loudness.</summary>
 	public enum AudioBalanceFadeType : uint // UInt32 in AudioBalanceFades
 	{
 		/// <summary>Overall gain is not allowed to exceed 1.0.</summary>

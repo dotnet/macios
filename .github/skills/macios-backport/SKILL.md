@@ -281,8 +281,8 @@ build lock. If the user changes the title, confirm the deviation from the
 exact-title requirement.
 
 Before publishing, fetch the actual PR base and verify it is an ancestor of
-HEAD again, since it may have moved during validation. If it moved ahead, stop and request a rebase; do not merge or rebase without
-permission.
+HEAD again, since it may have moved during validation. If it moved ahead, stop
+and request a rebase; do not merge or rebase without permission.
 
 Never force-push. Push explicitly to the matching feature branch in the upstream
 repository, not a fork, and set its upstream tracking branch. Create ready PRs

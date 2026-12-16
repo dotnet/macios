@@ -77,8 +77,8 @@
 		<MSBuildDisableGetCopyToOutputDirectoryItemsOptimization>true</MSBuildDisableGetCopyToOutputDirectoryItemsOptimization>
 		<MSBuildDisableGetCopyToPublishDirectoryItemsOptimization>true</MSBuildDisableGetCopyToPublishDirectoryItemsOptimization>
 
-		<!-- Do we need a RuntimeIdentifier? For apps and app extensions we do -->
-		<_RuntimeIdentifierIsRequired Condition="'$(OutputType)' == 'Exe' Or '$(IsAppExtension)' == 'true'">true</_RuntimeIdentifierIsRequired>
+		<!-- Do we need a RuntimeIdentifier? For apps, app extensions and native hosts (the inner builds of BuildAppleNativeHost) we do -->
+		<_RuntimeIdentifierIsRequired Condition="'$(OutputType)' == 'Exe' Or '$(IsAppExtension)' == 'true' Or '$(_IsAppleNativeHostBuild)' == 'true'">true</_RuntimeIdentifierIsRequired>
 
 		<!-- The logic to compute the default value for GenerateSatelliteAssembliesForCore is wrong when building inside Visual Studio (Windows), so make sure it defaults to the correct value -->
 		<!-- Ref: https://github.com/dotnet/macios/issues/16193 -->
@@ -93,7 +93,7 @@
 		-->
 		<_IsTrimmingEnabled>true</_IsTrimmingEnabled>
 		<!-- The GRCF property is contingent upon the HasRuntimeOutput property, which is only defined for executable projects. So, explicitly define GRCF for extension projects to avoid warnings at build time. -->
-		<GenerateRuntimeConfigurationFiles Condition="'$(IsAppExtension)' == 'true'">true</GenerateRuntimeConfigurationFiles>
+		<GenerateRuntimeConfigurationFiles Condition="'$(IsAppExtension)' == 'true' Or '$(_IsAppleNativeHostBuild)' == 'true'">true</GenerateRuntimeConfigurationFiles>
 
 		<!-- Setting _RequiresILLinkPack to true so that the ILLink pack is always restored. -->
 		<_RequiresILLinkPack Condition="'$(_RequiresILLinkPack)' == ''">true</_RequiresILLinkPack>

@@ -18,8 +18,11 @@
 #include <dlfcn.h>
 #include <objc/message.h>
 #include <sys/mman.h>
+#include <pthread.h>
+#include <objc/runtime.h>
 
 #include "xamarin/xamarin.h"
+#include "xamarin/dotnet_host.h"
 #include "monotouch-debug.h"
 
 #include "shared.h"
@@ -334,4 +337,164 @@ xamarin_main (int argc, char *argv[], enum XamarinLaunchMode launch_mode)
 
 	free (managed_argv);
 	return rv;
+}
+
+/*
+ * The native host (a framework built with BuildAppleNativeHost)
+ *
+ * In this mode the app (or another framework) owns 'main', and calls dotnet_host_initialize to start .NET.
+ */
+
+enum DotNetHostState {
+	DotNetHostStateNotStarted,
+	DotNetHostStateInitializing,
+	DotNetHostStateDone,
+};
+
+static enum DotNetHostState dotnet_host_state = DotNetHostStateNotStarted;
+static DotNetHostStatus dotnet_host_status = DotNetHostStatusSuccess;
+static char *dotnet_host_last_error = NULL;
+// Keep a reference to the XamarinGCSupport instance, otherwise the host's autorelease pool would free it
+// (and then memory warnings would no longer trigger a GC).
+static XamarinGCSupport *dotnet_host_gc_support = NULL;
+
+// The state is only modified on the main thread, but dotnet_host_is_initialized can be called on any thread.
+// Set the state after the status, so that other threads see the status that goes with the state.
+static void
+dotnet_host_set_state (enum DotNetHostState state)
+{
+	__atomic_store_n (&dotnet_host_state, state, __ATOMIC_RELEASE);
+}
+
+static DotNetHostStatus dotnet_host_set_error (DotNetHostStatus status, const char *format, ...) __attribute__ ((format (printf, 2, 3)));
+
+static DotNetHostStatus
+dotnet_host_set_error (DotNetHostStatus status, const char *format, ...)
+{
+	va_list args;
+	char *message = NULL;
+
+	va_start (args, format);
+	if (vasprintf (&message, format, args) == -1)
+		message = NULL;
+	va_end (args);
+
+	free (dotnet_host_last_error);
+	dotnet_host_last_error = message;
+
+	if (message != NULL)
+		NSLog (@PRODUCT ": %@", [NSString stringWithUTF8String: message]);
+
+	return status;
+}
+
+// Check if another image in the process already contains our Objective-C classes (which means that another
+// .NET runtime is (or will be) loaded in the process).
+static bool
+dotnet_host_find_conflicting_image (const char **conflicting_image)
+{
+	Dl_info info;
+	if (dladdr ((const void *) &dotnet_host_initialize, &info) == 0 || info.dli_fname == NULL)
+		return false;
+
+	unsigned int image_count = 0;
+	const char **images = objc_copyImageNames (&image_count);
+	bool found = false;
+	for (unsigned int i = 0; i < image_count && !found; i++) {
+		if (!strcmp (images [i], info.dli_fname))
+			continue;
+		unsigned int class_count = 0;
+		const char **classes = objc_copyClassNamesForImage (images [i], &class_count);
+		for (unsigned int c = 0; c < class_count; c++) {
+			if (!strcmp (classes [c], "XamarinGCSupport")) {
+				*conflicting_image = images [i];
+				found = true;
+				break;
+			}
+		}
+		free (classes);
+	}
+	free (images);
+	return found;
+}
+
+DotNetHostStatus
+dotnet_host_initialize (uint32_t abi_version, const char *payload_path)
+{
+	// Don't touch any state when called on another thread: the state (including the last error) is only modified on the main thread.
+	if (!pthread_main_np ()) {
+		NSLog (@PRODUCT ": dotnet_host_initialize must be called on the main thread.");
+		return DotNetHostStatusNotMainThread;
+	}
+
+	switch (dotnet_host_state) {
+	case DotNetHostStateDone:
+		return dotnet_host_status;
+	case DotNetHostStateInitializing:
+		return dotnet_host_set_error (DotNetHostStatusAlreadyInitializing, "dotnet_host_initialize was called while .NET was already being started.");
+	case DotNetHostStateNotStarted:
+		break;
+	}
+
+	if (abi_version != DOTNET_HOST_ABI_VERSION)
+		return dotnet_host_set_error (DotNetHostStatusAbiMismatch, "The ABI version %u is not supported (the supported ABI version is %u).", abi_version, DOTNET_HOST_ABI_VERSION);
+
+	if (payload_path != NULL)
+		return dotnet_host_set_error (DotNetHostStatusPayloadNotFound, "The payload path must be NULL, because the payload is always inside the framework (the payload path was '%s').", payload_path);
+
+	const char *conflicting_image = NULL;
+	if (dotnet_host_find_conflicting_image (&conflicting_image)) {
+		dotnet_host_status = dotnet_host_set_error (DotNetHostStatusRuntimeConflict, "Can't start .NET, because another .NET runtime is already loaded in the process (in '%s').", conflicting_image);
+		dotnet_host_set_state (DotNetHostStateDone);
+		return dotnet_host_status;
+	}
+
+	dotnet_host_set_state (DotNetHostStateInitializing);
+
+	XAMARIN_LAUNCH_TIME_PRINT ("dotnet_host_initialize entered");
+
+	xamarin_launch_mode = XamarinLaunchModeHost;
+
+	// xamarin_initialize installs an uncaught Objective-C exception handler, restore the app's handler if starting .NET fails.
+	NSUncaughtExceptionHandler *app_exception_handler = NSGetUncaughtExceptionHandler ();
+
+	xamarin_setup ();
+	xamarin_bridge_setup ();
+	xamarin_initialize_cocoa_threads (NULL);
+	xamarin_vm_initialize ();
+	xamarin_bridge_initialize ();
+	xamarin_initialize ();
+	if (xamarin_host_initialization_error != NULL) {
+		NSSetUncaughtExceptionHandler (app_exception_handler);
+		dotnet_host_status = dotnet_host_set_error (DotNetHostStatusInitializationFailed, "Failed to start .NET: %s", xamarin_host_initialization_error);
+		dotnet_host_set_state (DotNetHostStateDone);
+		return dotnet_host_status;
+	}
+
+	dotnet_host_gc_support = [[XamarinGCSupport alloc] init];
+
+	XAMARIN_LAUNCH_TIME_PRINT ("Total initialization time");
+
+	dotnet_host_status = DotNetHostStatusSuccess;
+	dotnet_host_set_state (DotNetHostStateDone);
+
+	return dotnet_host_status;
+}
+
+bool
+dotnet_host_is_initialized (void)
+{
+	return __atomic_load_n (&dotnet_host_state, __ATOMIC_ACQUIRE) == DotNetHostStateDone && dotnet_host_status == DotNetHostStatusSuccess;
+}
+
+const char *
+dotnet_host_get_last_error (void)
+{
+	return dotnet_host_last_error;
+}
+
+void
+dotnet_host_free (void *ptr)
+{
+	free (ptr);
 }

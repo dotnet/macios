@@ -1147,6 +1147,14 @@
 		<value>The 'InlineClassGetHandle' option is set to 'Strict', but we're using the dynamic registrar. This is not a supported configuration, because 'Strict' mode requires exported Objective-C classes to be available at compile time, but the dynamic registrar will create them at runtime. Please either change the 'InlineClassGetHandle' option to 'Disabled' or 'Compat', or switch to using the static registrar.</value>
 	</data>
 
+	<data name="MX2581" xml:space="preserve">
+		<value>The method '{0}' is exported from the native host framework, but it's not declared in the framework's header, because the type '{1}' can't be used from C.</value>
+	</data>
+
+	<data name="MX2582" xml:space="preserve">
+		<value>The entry point '{0}' is used by both '{1}' and '{2}'. Only '{1}' is exported from the native host framework.</value>
+	</data>
+
 
 
 	<!-- 2300 -> 2399 is used by/reserved for ConfigurationAwareStep subclasses in the linker -->

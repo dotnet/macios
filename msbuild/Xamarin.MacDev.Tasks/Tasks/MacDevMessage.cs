@@ -31,17 +31,24 @@ namespace Xamarin.MacDev.Tasks {
 
 		public string Code { get; set; } = "";
 
+		/// <summary>
+		/// The importance of the message (if it's neither an error nor a warning): 'High', 'Normal' (the default) or 'Low'.
+		/// </summary>
+		public string Importance { get; set; } = string.Empty;
+
 		public override bool Execute ()
 		{
 			var msg = MSBStrings.ResourceManager.GetString (ResourceName, MSBStrings.Culture) ?? $"Could not find the resource '{ResourceName}'.";
 			var args = FormatArguments.Select (v => v.ItemSpec).ToArray ();
 			var message = string.Format (msg, args);
 			if (Error) {
-				Log.LogError (message);
+				Log.LogError (null, Code, null, null, 0, 0, 0, 0, message);
 			} else if (Warning) {
 				Log.LogWarning (null, Code, null, null, 0, 0, 0, 0, message);
 			} else {
-				Log.LogMessage (message);
+				if (!Enum.TryParse<MessageImportance> (Importance, true, out var importance))
+					importance = MessageImportance.Normal;
+				Log.LogMessage (importance, message);
 			}
 			return !Log.HasLoggedErrors;
 		}

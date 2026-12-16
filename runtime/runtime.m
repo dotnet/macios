@@ -885,10 +885,16 @@ extern "C" {
 	static thread_local int xamarin_handling_unhandled_exceptions = 0;
 }
 
+// The handler that was installed before ours in a native host (for instance the app's crash reporter).
+static NSUncaughtExceptionHandler *previous_exception_handler = NULL;
+
 static void
 exception_handler (NSException *exc)
 {
 	LOG_OBJC (PRODUCT ": Received unhandled ObjectiveC exception: %@ %@", [exc name], [exc reason]);
+
+	if (previous_exception_handler != NULL)
+		previous_exception_handler (exc);
 
 	XamarinGCHandle* exc_handle = [[exc userInfo] objectForKey: @"XamarinManagedExceptionHandle"];
 	if (exc_handle != NULL) {
@@ -944,6 +950,22 @@ xamarin_initialize_dynamic_registrar ()
 	options.Trampolines = &trampolines;
 }
 
+char *xamarin_host_initialization_error = NULL;
+
+// When .NET is started from a native host (dotnet_host_initialize), managed exceptions during initialization are
+// reported as a failure to the native host instead of aborting the process.
+// Returns true if initialization must stop.
+static bool
+xamarin_process_host_initialization_exception (GCHandle gchandle, const char *message)
+{
+	if (gchandle == INVALID_GCHANDLE || xamarin_launch_mode != XamarinLaunchModeHost)
+		return false;
+
+	xamarin_host_initialization_error = xamarin_strdup_printf ("%s\n%s", message, [xamarin_print_all_exceptions (gchandle) UTF8String]);
+	xamarin_gchandle_free (gchandle);
+	return true;
+}
+
 void
 xamarin_initialize ()
 {
@@ -951,6 +973,8 @@ xamarin_initialize ()
 
 	initialize_started = TRUE;
 
+	if (xamarin_launch_mode == XamarinLaunchModeHost)
+		previous_exception_handler = NSGetUncaughtExceptionHandler ();
 	NSSetUncaughtExceptionHandler (exception_handler);
 
 	options.size = sizeof (options);
@@ -980,9 +1004,13 @@ xamarin_initialize ()
 #endif // defined(CORECLR_RUNTIME)
 
 	xamarin_bridge_call_runtime_initialize (&options, &exception_gchandle);
+	if (xamarin_process_host_initialization_exception (exception_gchandle, "An exception occurred while calling Runtime.Initialize"))
+		return;
 	xamarin_process_fatal_exception_gchandle (exception_gchandle, "An exception occurred while calling Runtime.Initialize");
 
 	xamarin_bridge_register_product_assembly (&exception_gchandle);
+	if (xamarin_process_host_initialization_exception (exception_gchandle, "An exception occurred while registering the product assembly"))
+		return;
 	xamarin_process_fatal_exception_gchandle (exception_gchandle, "An exception occurred while registering the product assembly");
 
 	xamarin_install_nsautoreleasepool_hooks ();

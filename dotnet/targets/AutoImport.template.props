@@ -1,4 +1,15 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 	<Import Project="..\targets\Microsoft.@PLATFORM@.Sdk.DefaultItems.props" />
 	<Import Project="..\targets\Microsoft.@PLATFORM@.Sdk.ImplicitNamespaceImports.props" />
+
+	<!--
+		Workload targets aren't imported in the outer build of a project with multiple target frameworks, so hook into
+		the cross-targeting targets to provide the BuildAppleNativeHost target there. Every Apple platform has this hook,
+		so only the first one imported does it, and any existing value is imported from our targets file.
+	-->
+	<PropertyGroup Condition="'$(_AppleNativeHostCrossTargetingTargets)' == ''">
+		<_AppleNativeHostCrossTargetingTargets>$(MSBuildThisFileDirectory)..\targets\Microsoft.Sdk.HostLibrary.CrossTargeting.targets</_AppleNativeHostCrossTargetingTargets>
+		<_AppleNativeHostPreviousCustomAfterMicrosoftCommonCrossTargetingTargets>$(CustomAfterMicrosoftCommonCrossTargetingTargets)</_AppleNativeHostPreviousCustomAfterMicrosoftCommonCrossTargetingTargets>
+		<CustomAfterMicrosoftCommonCrossTargetingTargets>$(_AppleNativeHostCrossTargetingTargets)</CustomAfterMicrosoftCommonCrossTargetingTargets>
+	</PropertyGroup>
 </Project>

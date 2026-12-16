@@ -78,6 +78,38 @@ See also:
 * The [AlternateAppIcon](build-items.md#alternateappicon) item group.
 * The [IncludeAllAppIcons](#includeallappicons) property.
 
+## AppleNativeHost
+
+Set to `true` in a library project to be able to build the project as a native framework that apps written in Swift or Objective-C can use (a "native host"), with the [BuildAppleNativeHost](build-targets.md#buildapplenativehost) target.
+
+The default is `false`.
+
+## AppleNativeHostCreateXcFramework
+
+Whether the [BuildAppleNativeHost](build-targets.md#buildapplenativehost) target creates an `.xcframework` or a `.framework`.
+
+The default is `true` when building for more than one runtime identifier, and `false` when building for a single runtime identifier.
+
+An `.xcframework` is required when building for more than one platform variant (for example both device and simulator).
+
+## AppleNativeHostModuleName
+
+The name of the framework built by the [BuildAppleNativeHost](build-targets.md#buildapplenativehost) target. This is also the name of the framework's binary, its umbrella header, and its Clang and Swift module.
+
+The default is the `AssemblyName` property, with any character that isn't valid in a C identifier replaced with an underscore.
+
+## AppleNativeHostOutputPath
+
+The directory where the [BuildAppleNativeHost](build-targets.md#buildapplenativehost) target puts the `.framework` or `.xcframework` (and the corresponding `.dSYM` for a `.framework`).
+
+The default is the `OutputPath` property, which means:
+
+* `bin/<configuration>/<target framework>/` (for example `bin/Release/net12.0-ios/`).
+* `bin/<configuration>/<target framework>/<runtime identifier>/` when building for a single runtime identifier (for example `bin/Release/net12.0-macos/osx-arm64/`).
+* `bin/<configuration>/` when building all the target frameworks of a project with multiple target frameworks (for example `bin/Release/`).
+
+The `host-manifest.json` file is written to the same directory.
+
 ## ApplicationDisplayVersion
 
 If set, specifies the `CFBundleShortVersionString` value in the app manifest (`Info.plist`).

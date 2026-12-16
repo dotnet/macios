@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	BuildAppleNativeHost for projects with multiple target frameworks (the outer build, without a TargetFramework).
+
+	This file is imported (from AutoImport.props) into the outer build of every project with multiple target frameworks,
+	so it must not do anything unless the BuildAppleNativeHost target is executed.
+
+	The BuildAppleNativeHost target builds every Apple platform target framework into a single xcframework. To do so it
+	runs BuildAppleNativeHost for the first Apple platform target framework, and passes all the Apple platform target
+	frameworks in the '_AppleNativeHostTargetFrameworks' property. That build then builds the frameworks for all the
+	target frameworks (see _BuildAppleNativeHostInnerBuilds in Microsoft.Sdk.HostLibrary.targets).
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+	<Import Project="$(_AppleNativeHostPreviousCustomAfterMicrosoftCommonCrossTargetingTargets)" Condition="'$(_AppleNativeHostPreviousCustomAfterMicrosoftCommonCrossTargetingTargets)' != '' And Exists('$(_AppleNativeHostPreviousCustomAfterMicrosoftCommonCrossTargetingTargets)')" />
+
+	<!-- Finds the Apple platform target frameworks, and computes the properties to build the native host -->
+	<Target Name="_ComputeAppleNativeHostTargetFrameworks" DependsOnTargets="_ComputeTargetFrameworkItems">
+		<!-- Only the Apple platform target frameworks have the _GetAppleNativeHostTargetFramework target -->
+		<MSBuild
+			Projects="@(_InnerBuildProjects)"
+			Targets="_GetAppleNativeHostTargetFramework"
+			SkipNonexistentTargets="true">
+			<Output TaskParameter="TargetOutputs" ItemName="_AppleNativeHostTargetFramework" />
+		</MSBuild>
+
+		<PropertyGroup>
+			<_AppleNativeHostTargetFrameworkList>@(_AppleNativeHostTargetFramework)</_AppleNativeHostTargetFrameworkList>
+			<_AppleNativeHostFirstTargetFramework>$(_AppleNativeHostTargetFrameworkList.Split(';')[0])</_AppleNativeHostFirstTargetFramework>
+			<!-- Separated by commas, because semicolons would split the properties passed to the MSBuild task -->
+			<_AppleNativeHostTargetFrameworks>@(_AppleNativeHostTargetFramework, ',')</_AppleNativeHostTargetFrameworks>
+			<!-- Put the output next to the target framework-specific output directories, unless told otherwise -->
+			<_AppleNativeHostOuterOutputPath>$(AppleNativeHostOutputPath)</_AppleNativeHostOuterOutputPath>
+			<_AppleNativeHostOuterOutputPath Condition="'$(_AppleNativeHostOuterOutputPath)' == ''">$([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(OutputPath)'))</_AppleNativeHostOuterOutputPath>
+		</PropertyGroup>
+	</Target>
+
+	<Target Name="BuildAppleNativeHost" DependsOnTargets="_ComputeAppleNativeHostTargetFrameworks" Returns="@(_AppleNativeHostOutput)">
+		<Error Condition="'@(_AppleNativeHostTargetFramework)' == ''" Code="MT7293" Text="None of the target frameworks ('$(TargetFrameworks)') is an Apple platform target framework, so a native host can't be built." />
+
+		<MSBuild
+			Condition="'@(_AppleNativeHostTargetFramework)' != ''"
+			Projects="$(MSBuildProjectFullPath)"
+			Targets="BuildAppleNativeHost"
+			Properties="
+				TargetFramework=$(_AppleNativeHostFirstTargetFramework);
+				AppleNativeHostOutputPath=$(_AppleNativeHostOuterOutputPath);
+				_AppleNativeHostTargetFrameworks=$(_AppleNativeHostTargetFrameworks);
+				">
+			<Output TaskParameter="TargetOutputs" ItemName="_AppleNativeHostOutput" />
+		</MSBuild>
+
+		<ItemGroup>
+			<ApplicationArtifact Include="@(_AppleNativeHostOutput)" />
+		</ItemGroup>
+	</Target>
+
+	<!-- Remove the output of a native host build for all the target frameworks -->
+	<Target Name="_CleanAppleNativeHost" AfterTargets="Clean" DependsOnTargets="_ComputeAppleNativeHostTargetFrameworks" Condition="'$(AppleNativeHost)' == 'true'">
+		<MSBuild
+			Condition="'@(_AppleNativeHostTargetFramework)' != ''"
+			Projects="$(MSBuildProjectFullPath)"
+			Targets="_CleanAppleNativeHost"
+			Properties="TargetFramework=$(_AppleNativeHostFirstTargetFramework);AppleNativeHostOutputPath=$(_AppleNativeHostOuterOutputPath)"
+		/>
+	</Target>
+</Project>

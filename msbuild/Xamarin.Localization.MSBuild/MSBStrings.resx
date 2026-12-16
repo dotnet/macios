@@ -1898,4 +1898,46 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <comment>Shown when the partial-static registrar disables trimming of the platform assembly.
 {0} - The name of the platform assembly. Do not translate 'partial-static'.</comment>
     </data>
+    <data name="E7284" xml:space="preserve">
+        <value>The 'BuildAppleNativeHost' target requires the '{0}' property to be set to 'true' in the project file.</value>
+        <comment>Shown when building a native host for a project that hasn't opted in.
+{0} - The name of the property (AppleNativeHost).</comment>
+    </data>
+    <data name="E7285" xml:space="preserve">
+        <value>A native host can only be built from a library project, but the project's OutputType is '{0}'. Set 'OutputType' to 'Library'.</value>
+        <comment>Shown when building a native host for a project that isn't a library.
+{0} - The output type of the project.</comment>
+    </data>
+    <data name="E7286" xml:space="preserve">
+        <value>A native host can't be built from an app extension project. Remove the 'IsAppExtension' property, and use the native host framework from an app extension created in Xcode instead.</value>
+        <comment>Shown when building a native host for an app extension project.</comment>
+    </data>
+    <data name="E7287" xml:space="preserve">
+        <value>A native host can only be built on a Mac.</value>
+        <comment>Shown when building a native host remotely from Windows.</comment>
+    </data>
+    <data name="E7288" xml:space="preserve">
+        <value>A native host can only be built with NativeAOT. Don't set 'PublishAot' to 'false', and don't set 'UseMonoRuntime' to 'true'.</value>
+        <comment>Shown when building a native host with a runtime other than NativeAOT.</comment>
+    </data>
+    <data name="E7289" xml:space="preserve">
+        <value>A native host can only be built with the 'trimmable-static' registrar (the current registrar is '{0}'). Remove the 'Registrar' property, or set it to 'trimmable-static'.</value>
+        <comment>Shown when building a native host with an unsupported registrar.
+{0} - The registrar.</comment>
+    </data>
+    <data name="E7290" xml:space="preserve">
+        <value>A native host for more than one platform variant (for instance device and simulator) must be created as an xcframework. Don't set 'AppleNativeHostCreateXcFramework' to 'false', or build for a single runtime identifier.</value>
+        <comment>Shown when building a native host for multiple platform variants without creating an xcframework.</comment>
+    </data>
+    <data name="M7291" xml:space="preserve">
+        <value>The native host depends on the following frameworks or dynamic libraries, which aren't included in the native host. The app using the native host must embed them: {0}</value>
+        <comment>Shown when building a native host that references dynamic native libraries or frameworks.
+{0} - A list of frameworks and dynamic libraries.</comment>
+    </data>
+    <data name="E7292" xml:space="preserve">
+        <value>Could not load the privacy manifest '{0}': {1}</value>
+        <comment>Shown when a privacy manifest (PrivacyInfo.xcprivacy) can't be loaded.
+{0} - The path to the privacy manifest.
+{1} - The error message.</comment>
+    </data>
 </root>

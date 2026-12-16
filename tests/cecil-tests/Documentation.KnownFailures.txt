@@ -808,8 +808,6 @@ F:UIKit.UIBarButtonSystemItem.Close
 F:UIKit.UIBarButtonSystemItem.WritingTools
 F:UIKit.UIButtonType.Close
 F:UIKit.UIControlEvent.MenuActionTriggered
-F:UIKit.UIDataDetectorType.Money
-F:UIKit.UIDataDetectorType.PhysicalValue
 F:UIKit.UIDatePickerMode.YearAndMonth
 F:UIKit.UIEventType.Hover
 F:UIKit.UIEventType.Scroll

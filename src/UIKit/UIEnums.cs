@@ -1331,8 +1331,10 @@ namespace UIKit {
 		/// <summary>A word or phrase that may be the intended final value.</summary>
 		[MacCatalyst (13, 1)]
 		LookupSuggestion = 1 << 6,
+		/// <summary>Detects amounts of money.</summary>
 		[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 		Money = 1 << 7,
+		/// <summary>Detects measurements such as lengths and temperatures.</summary>
 		[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 		PhysicalValue = 1uL << 8,
 

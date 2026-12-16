@@ -399,7 +399,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<RemoveDir
 			SessionId="$(BuildSessionId)"
 			Condition="'$(IsMacEnabled)' == 'true'"
-			Directories="$(DeviceSpecificIntermediateOutputPath)codesign;$(DeviceSpecificIntermediateOutputPath)copieddirectories;$(DeviceSpecificIntermediateOutputPath)nativelibraries"
+			Directories="$(DeviceSpecificIntermediateOutputPath)codesign;$(DeviceSpecificIntermediateOutputPath)copieddirectories;$(IntermediateOutputPath)nativelibraries"
 		/>
 		<Delete
 			SessionId="$(BuildSessionId)"

@@ -32,6 +32,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			var tmpdir = Cache.CreateTemporaryDirectory ();
 			var appBundle = Path.Combine (tmpdir, "bin", "App.app");
 			var intermediate = Path.Combine (tmpdir, "obj") + Path.DirectorySeparatorChar;
+			var deviceIntermediate = Path.Combine (intermediate, "device") + Path.DirectorySeparatorChar;
 			var packageDirectory = Path.Combine (tmpdir, "package");
 			var archive = Path.Combine (packageDirectory, "Binding.resources.zip");
 			Directory.CreateDirectory (packageDirectory);
@@ -42,7 +43,8 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			properties.AddProperty ("_TaskAssemblyName", typeof (Ditto).Assembly.Location);
 			properties.AddProperty ("_CanOutputAppBundle", "true");
 			properties.AddProperty ("IsMacEnabled", "true");
-			properties.AddProperty ("DeviceSpecificIntermediateOutputPath", intermediate);
+			properties.AddProperty ("IntermediateOutputPath", intermediate);
+			properties.AddProperty ("DeviceSpecificIntermediateOutputPath", deviceIntermediate);
 			properties.AddProperty ("DeviceSpecificOutputPath", Path.Combine (tmpdir, "bin") + Path.DirectorySeparatorChar);
 			properties.AddProperty ("_AppBundlePath", appBundle);
 			properties.AddProperty ("_AppBundleName", "App");
@@ -93,6 +95,47 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			CreateBuildOutput ();
 			Build ("Unchanged build after a full rebuild");
 			Assert.That (appBundle, Does.Exist, "The next unchanged build keeps the app bundle");
+		}
+
+		[TestCase ("_CompressedAppleFrameworks", "Library.framework.zip")]
+		[TestCase ("_CompressedAppleBindingResourcePackage", "Library.resources.zip")]
+		public void ChangedPublishArchiveForcesNativeRelink (string itemName, string fileName)
+		{
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var archive = Path.Combine (tmpdir, fileName);
+			var linkOutput = Path.Combine (tmpdir, "App");
+			File.WriteAllText (archive, "archive");
+			var lastWriteTime = File.GetLastWriteTimeUtc (archive);
+
+			var root = ProjectRootElement.Create (Engine.ProjectCollection);
+			var properties = root.AddPropertyGroup ();
+			properties.AddProperty ("_TaskAssemblyName", typeof (GetFileIdentities).Assembly.Location);
+			properties.AddProperty ("IsMacEnabled", "true");
+			properties.AddProperty ("DeviceSpecificOutputPath", tmpdir + Path.DirectorySeparatorChar);
+			properties.AddProperty ("_IntermediateNativeLibraryDir", tmpdir + Path.DirectorySeparatorChar);
+			properties.AddProperty ("_NativeExecutableName", "App");
+			properties.AddProperty ("_MtouchSymbolsList", Path.Combine (tmpdir, "symbols.txt"));
+			root.AddUsingTask ("Hash", typeof (Microsoft.Build.Tasks.Hash).Assembly.Location, "");
+			root.AddImport (Path.Combine (Configuration.RootPath, "msbuild", "Xamarin.Shared", "Xamarin.Shared.targets"));
+			root.AddImport (Path.Combine (Configuration.RootPath, "dotnet", "targets", "Xamarin.Shared.Sdk.targets"));
+			root.AddItem (itemName, archive);
+			var project = new Project (root, null, null, Engine.ProjectCollection);
+
+			Build ();
+			File.WriteAllText (linkOutput, "executable");
+			Build ();
+			Assert.That (linkOutput, Does.Exist, "Unchanged archive keeps the previous executable");
+
+			File.AppendAllText (archive, "changed");
+			File.SetLastWriteTimeUtc (archive, lastWriteTime);
+			Build ();
+			Assert.That (linkOutput, Does.Not.Exist, "Changed archive forces a relink");
+
+			void Build ()
+			{
+				var logger = new ErrorLogger ();
+				Assert.That (project.CreateProjectInstance ().Build (["_ComputeLinkNativeExecutableInputs", "_ForceLinkNativeExecutable"], [logger]), Is.True, string.Join ("\n", logger.Errors));
+			}
 		}
 	}
 }

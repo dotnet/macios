@@ -2050,7 +2050,6 @@ namespace UIKit {
 
 	// NSInteger -> NSLayoutConstraint.h
 	/// <summary>An enumeration of valid <see cref="UIKit.UICollectionViewUpdateItem.UpdateAction" /> properties.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UICollectionViewUpdateItem.UpdateAction" />
 	[Native]
 	[MacCatalyst (13, 1)]

@@ -1868,9 +1868,9 @@ namespace Metal {
 		UInt4 = 39,
 		/// <summary>Indicates a 10-10-10-2 scheme of packed normalized signed integers.</summary>
 		Int1010102Normalized = 40,
-		/// <summary>To be added.</summary>
+		/// <summary>Four packed unsigned normalized integers: three 10-bit components and one 2-bit component.</summary>
 		UInt1010102Normalized = 41,
-		/// <summary>Indicates four unsigned 8-bit characters that describe BGRA channels.</summary>
+		/// <summary>Four unsigned normalized 8-bit components in BGRA order.</summary>
 		[MacCatalyst (13, 1)]
 		UChar4Normalized_Bgra = 42,
 		/// <summary>Indicates a single unsigned 8-bit character.</summary>
@@ -1879,19 +1879,19 @@ namespace Metal {
 		/// <summary>Indicates a single signed 8-bit character.</summary>
 		[MacCatalyst (13, 1)]
 		Char = 46,
-		/// <summary>Indicates a single unsigned 8-bit character.</summary>
+		/// <summary>One unsigned normalized 8-bit integer.</summary>
 		[MacCatalyst (13, 1)]
 		UCharNormalized = 47,
 		/// <summary>Indicates a single normalized signed 8-bit character.</summary>
 		[MacCatalyst (13, 1)]
 		CharNormalized = 48,
-		/// <summary>Indicates a single unsigned 16-bit two's complement value.</summary>
+		/// <summary>One unsigned 16-bit integer.</summary>
 		[MacCatalyst (13, 1)]
 		UShort = 49,
 		/// <summary>Indicates a single signed 16-bit two's complement value.</summary>
 		[MacCatalyst (13, 1)]
 		Short = 50,
-		/// <summary>Indicates a single normalized unsigned 16-bit two's complement value.</summary>
+		/// <summary>One unsigned normalized 16-bit integer.</summary>
 		[MacCatalyst (13, 1)]
 		UShortNormalized = 51,
 		/// <summary>Indicates a single normalized signed 16-bit two's complement value.</summary>
@@ -1900,8 +1900,10 @@ namespace Metal {
 		/// <summary>Indicates a single half-precision floating point value.</summary>
 		[MacCatalyst (13, 1)]
 		Half = 53,
+		/// <summary>A packed unsigned floating-point RGB value with 11 bits each for red and green and 10 bits for blue.</summary>
 		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 		FloatRG11B10 = 54,
+		/// <summary>A packed unsigned floating-point RGB value with three 9-bit mantissas and a shared 5-bit exponent.</summary>
 		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 		FloatRGB9E5 = 55,
 	}

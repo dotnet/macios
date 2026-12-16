@@ -49,7 +49,7 @@ namespace Foundation {
 	[NoiOS, NoTV]
 	[MacCatalyst (13, 1)]
 	public enum AEEventID : uint {
-		/// <summary>Notifies an app that it has been launched without a document or URL to open or a document to print.</summary>
+		/// <summary>Notifies an app that it was launched with no document or URL to open and no document to print.</summary>
 		OpenApplication = 1868656752, // 'oapp'
 		/// <summary>Asks an already-running app to reopen, for example when the user selects its Dock icon.</summary>
 		ReopenApplication = 1918988400, //'rapp'

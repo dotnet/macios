@@ -725,7 +725,6 @@ F:Metal.MTLLanguageVersion.v4_1
 F:Metal.MTLPipelineOption.BindingInfo
 F:Metal.MTLPipelineOption.FailOnBinaryArchiveMiss
 F:Metal.MTLResourceId.Impl
-F:Metal.MTLResourceOptions.HazardTrackingModeTracked
 F:Metal.MTLTextureSwizzleChannels.Alpha
 F:Metal.MTLTextureSwizzleChannels.Blue
 F:Metal.MTLTextureSwizzleChannels.Green

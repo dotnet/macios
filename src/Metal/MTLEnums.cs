@@ -1065,12 +1065,12 @@ namespace Metal {
 		/// <summary>Indicates that the resource is stored in a location where both the GPU and CPU can access it.</summary>
 		[MacCatalyst (13, 1)]
 		StorageModeShared = MTLStorageMode.Shared << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses managed storage, which requires explicit synchronization of CPU and GPU changes.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
 		StorageModeManaged = MTLStorageMode.Managed << 4,
-		/// <summary>Indicates that the resource is stored in a location where only the GPU can acces it.</summary>
+		/// <summary>Stores the resource where only the GPU can access it.</summary>
 		[MacCatalyst (13, 1)]
 		StorageModePrivate = MTLStorageMode.Private << 4,
 
@@ -1083,6 +1083,7 @@ namespace Metal {
 		[MacCatalyst (13, 1)]
 		HazardTrackingModeUntracked = 1 << 8,
 
+		/// <summary>Lets Metal automatically track command encoder dependencies for the resource where automatic hazard tracking is supported.</summary>
 		[MacCatalyst (13, 1)]
 		HazardTrackingModeTracked = 1 << 9,
 	}

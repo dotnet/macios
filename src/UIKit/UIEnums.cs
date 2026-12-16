@@ -3614,11 +3614,11 @@ namespace UIKit {
 	public enum UINavigationItemLargeTitleDisplayMode : long {
 		/// <summary>Indicates that large title text is displayed if it was displayed in the previous navigation item.</summary>
 		Automatic,
-		/// <summary>Indicates that large titles are always displayed.</summary>
+		/// <summary>Uses a large title whenever this navigation item is topmost.</summary>
 		Always,
-		/// <summary>Indicates that large title text is always displayed.</summary>
+		/// <summary>Does not use a large title when this navigation item is topmost.</summary>
 		Never,
-		/// <summary>Displays the large title inline and moves leading and center items to the overflow menu. If there is a back button, uses <see cref="Always" /> instead.</summary>
+		/// <summary>Uses a large title when this navigation item is topmost and moves any leading and center items to the overflow menu. If there is a back button, behaves like <see cref="Always" /> instead.</summary>
 		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
 		Inline,
 	}

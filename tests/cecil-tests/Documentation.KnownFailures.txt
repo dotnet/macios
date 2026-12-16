@@ -475,7 +475,6 @@ F:Foundation.NSLinguisticTag.Verb
 F:Foundation.NSLinguisticTag.Whitespace
 F:Foundation.NSLinguisticTag.Word
 F:Foundation.NSLinguisticTag.WordJoiner
-F:Foundation.NSNetServicesStatus.MissingRequiredConfigurationError
 F:Foundation.NSNumberFormatterStyle.CurrencyAccountingStyle
 F:Foundation.NSNumberFormatterStyle.CurrencyIsoCodeStyle
 F:Foundation.NSNumberFormatterStyle.CurrencyPluralStyle

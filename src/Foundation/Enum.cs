@@ -267,27 +267,27 @@ namespace Foundation {
 		ReceiveRight = (1 << 1),
 	}
 
-	/// <summary>Status codes for the NSNetService.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Enumerates errors that can occur when publishing, resolving, or browsing for network services.</summary>
 	[NativeName ("NSNetServicesError")]
 	[Native]
 	public enum NSNetServicesStatus : long {
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error occurred while publishing or resolving a service.</summary>
 		UnknownError = -72000,
-		/// <summary>To be added.</summary>
+		/// <summary>A service with the same domain, type, and name is already published.</summary>
 		CollisionError = -72001,
-		/// <summary>To be added.</summary>
+		/// <summary>The service could not be found when resolving it.</summary>
 		NotFoundError = -72002,
-		/// <summary>To be added.</summary>
+		/// <summary>A publication, resolution, or search request conflicts with work already in progress or with a service that is already published.</summary>
 		ActivityInProgress = -72003,
-		/// <summary>To be added.</summary>
+		/// <summary>A required argument was missing when initializing the service.</summary>
 		BadArgumentError = -72004,
-		/// <summary>To be added.</summary>
+		/// <summary>The service or service browser operation was canceled.</summary>
 		CancelledError = -72005,
-		/// <summary>To be added.</summary>
+		/// <summary>An invalid argument was supplied when initializing a service or starting a search.</summary>
 		InvalidError = -72006,
-		/// <summary>To be added.</summary>
+		/// <summary>The service could not be resolved before the timeout expired.</summary>
 		TimeoutError = -72007,
+		/// <summary>The app is missing configuration required for local network access in its <c>Info.plist</c>.</summary>
 		MissingRequiredConfigurationError = -72008,
 	}
 

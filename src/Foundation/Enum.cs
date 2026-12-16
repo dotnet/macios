@@ -1605,19 +1605,19 @@ namespace Foundation {
 		CreationWithoutImplicitSecurityScope = 1 << 29,
 	}
 
-	/// <summary>An enumeration of options to be used when creating an NSUrl by resolving a bookmark.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies how to resolve bookmark data to an <see cref="NSUrl" />.</summary>
 	[Flags]
 	[Native]
 	public enum NSUrlBookmarkResolutionOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Resolves the bookmark without interacting with the user.</summary>
 		WithoutUI = 1 << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Resolves the bookmark without mounting a volume.</summary>
 		WithoutMounting = 1 << 9,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the stored security scope to resolve the bookmark. The app still has to start accessing the resource before using it.</summary>
 		[NoiOS, NoTV]
 		[NoMacCatalyst]
 		WithSecurityScope = 1 << 10,
+		/// <summary>Does not automatically start access to a resource with an implicit security scope. Start access on the returned URL when needed. This option does not apply to explicitly security-scoped bookmarks.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		WithoutImplicitStartAccessing = 1 << 15,
 	}

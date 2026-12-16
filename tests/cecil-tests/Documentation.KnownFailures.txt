@@ -456,7 +456,6 @@ F:Foundation.NSLinguisticTag.Whitespace
 F:Foundation.NSLinguisticTag.Word
 F:Foundation.NSLinguisticTag.WordJoiner
 F:Foundation.NSRegularExpressionOptions.UseUnixLineSeparators
-F:Foundation.NSUrlBookmarkResolutionOptions.WithoutImplicitStartAccessing
 F:Foundation.NSUrlRequestNetworkServiceType.AVStreaming
 F:Foundation.NSUrlRequestNetworkServiceType.ResponsiveAV
 F:GameController.GCAcceleration.X

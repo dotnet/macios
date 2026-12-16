@@ -106,9 +106,9 @@ namespace Metal {
 	/// <summary>Reports the current stage of a command buffer, from creation through completion or failure.</summary>
 	[Native]
 	public enum MTLCommandBufferStatus : ulong {
-		/// <summary>The command buffer has not been placed in a command queue.</summary>
+		/// <summary>The command buffer has not been enqueued yet.</summary>
 		NotEnqueued,
-		/// <summary>The command buffer is in a command queue but has not been committed.</summary>
+		/// <summary>The command buffer has been enqueued but not committed.</summary>
 		Enqueued,
 		/// <summary>The command buffer has been committed but is not yet scheduled to run.</summary>
 		Committed,

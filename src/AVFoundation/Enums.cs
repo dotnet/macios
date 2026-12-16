@@ -1278,22 +1278,23 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates delivery methods for content keys.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	public enum AVContentKeySystem {
-		/// <summary>Indicates FairPlay.</summary>
+		/// <summary>Uses FairPlay Streaming to obtain content keys.</summary>
 		[Field ("AVContentKeySystemFairPlayStreaming")]
 		FairPlayStreaming = 0,
 
+		/// <summary>Uses a clear content key rather than a FairPlay Streaming key.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVContentKeySystemClearKey")]
 		ClearKey = 1,
 
-		/// <summary>Indicates a clear system.</summary>
+		/// <summary>Uses the same key system as <see cref="ClearKey" />.</summary>
 		[MacCatalyst (13, 1)]
 		[Obsolete ("Use 'AVContentKeySystem.SystemClearKey' instead.")]
 		AVContentKeySystemClearKey = ClearKey,
 
+		/// <summary>Uses a token to authorize playback for the associated content key recipients.</summary>
 		[MacCatalyst (13, 1)]
 		[Field ("AVContentKeySystemAuthorizationToken")]
 		AuthorizationToken = 2,

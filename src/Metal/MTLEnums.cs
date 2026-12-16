@@ -1092,16 +1092,16 @@ namespace Metal {
 	/// <summary>The frequency at which the vertex shader function should fetch attribute data.</summary>
 	[Native]
 	public enum MTLVertexStepFunction : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the same attribute data for every vertex and instance.</summary>
 		Constant,
-		/// <summary>To be added.</summary>
+		/// <summary>Advances the attribute data for each vertex.</summary>
 		PerVertex,
-		/// <summary>To be added.</summary>
+		/// <summary>Advances the attribute data after the configured number of instances.</summary>
 		PerInstance,
-		/// <summary>To be added.</summary>
+		/// <summary>Advances the attribute data for each tessellation patch.</summary>
 		[MacCatalyst (13, 1)]
 		PerPatch = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Advances the attribute data for each control point of a tessellation patch.</summary>
 		[MacCatalyst (13, 1)]
 		PerPatchControlPoint = 4,
 	}

@@ -1003,9 +1003,9 @@ namespace Metal {
 	/// <summary>How to rasterize triangle and triangle-strip primitives.</summary>
 	[Native]
 	public enum MTLTriangleFillMode : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Rasterizes the interior of each triangle.</summary>
 		Fill,
-		/// <summary>To be added.</summary>
+		/// <summary>Rasterizes only the edges of each triangle.</summary>
 		Lines,
 	}
 

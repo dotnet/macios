@@ -32,6 +32,14 @@ namespace MonoTouchFixtures.Network {
 		public void TestSetQPropertyNull () => Assert.Throws<ArgumentNullException> (() => connection.SetQueue (null));
 
 		[Test]
+		public void TestBatch ()
+		{
+			var count = 0;
+			connection.Batch (() => count++);
+			Assert.That (count, Is.EqualTo (1), "Batch callback must run before returning");
+		}
+
+		[Test]
 		public void TestCancel ()
 		{
 			// call cancel, several times, we should not crash
@@ -126,7 +134,7 @@ namespace MonoTouchFixtures.Network {
 			using (var endpoint = NWEndpoint.Create (host, "80")) {
 				using (var protocolStack = parameters.ProtocolStack) {
 					var ipOptions = protocolStack.InternetProtocol;
-					ipOptions.SetVersion (NWIPVersion.Version4);
+					ipOptions.SetVersion (NWIPVersion.IPv4);
 				}
 				var connection = new NWConnection (endpoint, parameters);
 				connection.SetQueue (DispatchQueue.DefaultGlobalQueue); // important, else we will get blocked

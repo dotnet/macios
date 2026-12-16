@@ -12,10 +12,12 @@
     <MtouchExtraArgs>$(MtouchExtraArgs) --nowarn:2003</MtouchExtraArgs> <!-- warning MT2003: Option '...' will be ignored since ... --> 
     <MonoBundlingExtraArgs>$(MtouchExtraArgs)</MonoBundlingExtraArgs>
     <ThisTestDirectory>$(RootTestsDirectory)\linker\link all</ThisTestDirectory>
-    <SingleArchReleaseBuild>true</SingleArchReleaseBuild>
 
     <!-- trimmability warnings. The linker tests are here to verify what happens when code is trimmed, so some trimmer warnings are to be expected, when we assert unsupported behavior. -->
     <NoWarn>$(NoWarn);IL2121;IL2026;IL2045;IL2057;IL2059;IL2070;IL2075;IL2080;IL2096</NoWarn>
+
+    <!-- These tests deliberately exercise reflection-based serializers, including their NativeAOT limitations. -->
+    <NoWarn>$(NoWarn);IL3050</NoWarn>
 
     <!-- warning CA1422: This call site is reachable on: '...': we use APIs that aren't available on a certain OS platform all the time (in some cases to verify any broken behavior), so ignore such warnings -->
     <NoWarn>$(NoWarn);CA1422</NoWarn>
@@ -47,11 +49,11 @@
   </ItemGroup>
 
   <ItemGroup Condition="!$(TargetFramework.EndsWith('-macos'))">
-    <Compile Include="$(ThisTestDirectory)\..\AppDelegate.cs" />
     <Compile Include="$(RootTestsDirectory)\common\AppDelegate.cs" />
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Include="$(ThisTestDirectory)\..\AppDelegate.cs" />
     <Compile Include="$(ThisTestDirectory)\*.cs" />
     <Compile Include="$(ThisTestDirectory)\..\BaseOptimizeGeneratedCodeTest.cs" />
     <Compile Include="$(ThisTestDirectory)\..\link sdk\OptimizeGeneratedCodeTest.cs">
@@ -78,6 +80,9 @@
     </Compile>
     <Compile Include="$(RootTestsDirectory)\monotouch-test\System.Net.Http\HttpbinTestServer.cs">
       <Link>HttpbinTestServer.cs</Link>
+    </Compile>
+    <Compile Include="$(RootTestsDirectory)\monotouch-test\System.Net.Http\LoopbackHttpServer.cs">
+      <Link>LoopbackHttpServer.cs</Link>
     </Compile>
     <Compile Include="$(RootTestsDirectory)\common\TestAssemblyLoader.cs" />
   </ItemGroup>

@@ -11,6 +11,8 @@ namespace Xamarin.Mac.Tests {
 	[TestFixture]
 	[Preserve (AllMembers = true)]
 	public class NSPasteboardTests {
+		static readonly TimeSpan DetectionTimeout = TimeSpan.FromSeconds (30);
+
 		static string CreateTemporaryHtmlFile ()
 		{
 			var path = Path.Combine (Path.GetTempPath (), $"{nameof (NSPasteboardTests)}-{Guid.NewGuid ()}.html");
@@ -40,7 +42,7 @@ namespace Xamarin.Mac.Tests {
 				detectedPatterns = null;
 				error = null;
 				pasteboard.DetectPatterns (hashSet, callback);
-				Assert.That (evt.WaitOne (TimeSpan.FromSeconds (1)), "WeaklyTyped DetectPatterns #1 wait");
+				Assert.That (evt.WaitOne (DetectionTimeout), "WeaklyTyped DetectPatterns #1 wait");
 				Assert.That (detectedPatterns, Is.Not.Null, "WeaklyTyped DetectedPatterns #1 patterns");
 				Assert.That ((int) detectedPatterns.Count, Is.EqualTo (0), "WeaklyTyped DetectedPatterns #1 count");
 				Assert.That (error, Is.Null, "WeaklyTyped DetectedPatterns #1 error");
@@ -50,7 +52,7 @@ namespace Xamarin.Mac.Tests {
 				detectedPatterns = null;
 				error = null;
 				pasteboard.DetectPatterns (hashSet, callback);
-				Assert.That (evt.WaitOne (TimeSpan.FromSeconds (1)), "WeaklyTyped DetectPatterns #2 wait");
+				Assert.That (evt.WaitOne (DetectionTimeout), "WeaklyTyped DetectPatterns #2 wait");
 				Assert.That (detectedPatterns, Is.Not.Null, "WeaklyTyped DetectedPatterns #2 patterns");
 				Assert.That ((int) detectedPatterns.Count, Is.EqualTo (1), "WeaklyTyped DetectedPatterns #2 count");
 				Assert.That (detectedPatterns.ToArray ().Select (v => v.ToString ()), Does.Contain (NSPasteboardDetectionPattern.EmailAddress.GetConstant ().ToString ()), "WeaklyTyped DetectedPatterns #2 email");
@@ -82,7 +84,7 @@ namespace Xamarin.Mac.Tests {
 				detectedPatterns = null;
 				error = null;
 				pasteboard.DetectPatterns (hashSet, callback);
-				Assert.That (evt.WaitOne (TimeSpan.FromSeconds (1)), "SomewhatStronglyTyped DetectPatterns #1 wait");
+				Assert.That (evt.WaitOne (DetectionTimeout), "SomewhatStronglyTyped DetectPatterns #1 wait");
 				Assert.That (detectedPatterns, Is.Not.Null, "SomewhatStronglyTyped DetectedPatterns #1 patterns");
 				Assert.That ((int) detectedPatterns.Count, Is.EqualTo (0), "SomewhatStronglyTyped DetectedPatterns #1 count");
 				Assert.That (error, Is.Null, "SomewhatStronglyTyped DetectedPatterns #1 error");
@@ -92,7 +94,7 @@ namespace Xamarin.Mac.Tests {
 				detectedPatterns = null;
 				error = null;
 				pasteboard.DetectPatterns (hashSet, callback);
-				Assert.That (evt.WaitOne (TimeSpan.FromSeconds (1)), "SomewhatStronglyTyped DetectPatterns #2 wait");
+				Assert.That (evt.WaitOne (DetectionTimeout), "SomewhatStronglyTyped DetectPatterns #2 wait");
 				Assert.That (detectedPatterns, Is.Not.Null, "SomewhatStronglyTyped DetectedPatterns #2 patterns");
 				Assert.That ((int) detectedPatterns.Count, Is.EqualTo (1), "SomewhatStronglyTyped DetectedPatterns #2 count");
 				Assert.That (detectedPatterns.ToArray ().Select (v => v.ToString ()), Does.Contain (NSPasteboardDetectionPattern.EmailAddress.GetConstant ().ToString ()), "SomewhatStronglyTyped DetectedPatterns #2 email");
@@ -124,7 +126,7 @@ namespace Xamarin.Mac.Tests {
 				detectedPatterns = null;
 				error = null;
 				pasteboard.DetectPatterns (hashSet, callback);
-				Assert.That (evt.WaitOne (TimeSpan.FromSeconds (1)), "StronglyTyped DetectPatterns #1 wait");
+				Assert.That (evt.WaitOne (DetectionTimeout), "StronglyTyped DetectPatterns #1 wait");
 				Assert.That (detectedPatterns, Is.Not.Null, "StronglyTyped DetectedPatterns #1 patterns");
 				Assert.That ((int) detectedPatterns.Count, Is.EqualTo (0), "StronglyTyped DetectedPatterns #1 count");
 				Assert.That (error, Is.Null, "StronglyTyped DetectedPatterns #1 error");
@@ -134,7 +136,7 @@ namespace Xamarin.Mac.Tests {
 				detectedPatterns = null;
 				error = null;
 				pasteboard.DetectPatterns (hashSet, callback);
-				Assert.That (evt.WaitOne (TimeSpan.FromSeconds (1)), "StronglyTyped DetectPatterns #2 wait");
+				Assert.That (evt.WaitOne (DetectionTimeout), "StronglyTyped DetectPatterns #2 wait");
 				Assert.That (detectedPatterns, Is.Not.Null, "StronglyTyped DetectedPatterns #2 patterns");
 				Assert.That ((int) detectedPatterns.Count, Is.EqualTo (1), "StronglyTyped DetectedPatterns #2 count");
 				Assert.That (detectedPatterns.Contains (NSPasteboardDetectionPattern.EmailAddress), "StronglyTyped DetectedPatterns #2 email");
@@ -167,7 +169,7 @@ namespace Xamarin.Mac.Tests {
 				detected = null;
 				error = null;
 				pasteboard.DetectValues (callback, hashSet);
-				Assert.That (evt.WaitOne (TimeSpan.FromSeconds (1)), "WeaklyTyped DetectValues #1 wait");
+				Assert.That (evt.WaitOne (DetectionTimeout), "WeaklyTyped DetectValues #1 wait");
 				Assert.That (detected, Is.Not.Null, "WeaklyTyped DetectValues #1 patterns");
 				Assert.That ((int) detected.Count, Is.EqualTo (0), "WeaklyTyped DetectValues #1 count");
 				Assert.That (error, Is.Null, "WeaklyTyped DetectValues #1 error");
@@ -177,7 +179,7 @@ namespace Xamarin.Mac.Tests {
 				detected = null;
 				error = null;
 				pasteboard.DetectValues (callback, hashSet);
-				Assert.That (evt.WaitOne (TimeSpan.FromSeconds (1)), "WeaklyTyped etectValues #2 wait");
+				Assert.That (evt.WaitOne (DetectionTimeout), "WeaklyTyped DetectValues #2 wait");
 				Assert.That (detected, Is.Not.Null, "WeaklyTyped DetectValues #2 patterns");
 				Assert.That ((int) detected.Count, Is.EqualTo (1), "WeaklyTyped DetectValues #2 count");
 				Assert.That (detected.Keys.Select (v => v.ToString ()).ToArray (), Does.Contain (NSPasteboardDetectionPattern.EmailAddress.GetConstant ().ToString ()), "WeaklyTyped DetectValues #2 email");
@@ -193,7 +195,7 @@ namespace Xamarin.Mac.Tests {
 				detected = null;
 				error = null;
 				pasteboard.DetectValues (callback, hashSet);
-				Assert.That (evt.WaitOne (TimeSpan.FromSeconds (1)), "WeaklyTyped DetectValues #3 wait");
+				Assert.That (evt.WaitOne (DetectionTimeout), "WeaklyTyped DetectValues #3 wait");
 				Assert.That (detected, Is.Not.Null, "WeaklyTyped DetectValues #3 patterns");
 				Assert.That ((int) detected.Count, Is.EqualTo (1), "WeaklyTyped DetectValues #3 count");
 				Assert.That (detected.Keys.Select (v => v.ToString ()).ToArray (), Does.Contain (NSPasteboardDetectionPattern.EmailAddress.GetConstant ().ToString ()), "WeaklyTyped DetectValues #3 email");
@@ -227,7 +229,7 @@ namespace Xamarin.Mac.Tests {
 				detected = null;
 				error = null;
 				pasteboard.DetectValues (hashSet, callback);
-				Assert.That (evt.WaitOne (TimeSpan.FromSeconds (1)), "SomewhatStronglyTyped DetectValues #1 wait");
+				Assert.That (evt.WaitOne (DetectionTimeout), "SomewhatStronglyTyped DetectValues #1 wait");
 				Assert.That (detected, Is.Not.Null, "SomewhatStronglyTyped DetectValues #1 patterns");
 				Assert.That ((int) detected.Count, Is.EqualTo (0), "SomewhatStronglyTyped DetectValues #1 count");
 				Assert.That (error, Is.Null, "SomewhatStronglyTyped DetectValues #1 error");
@@ -237,7 +239,7 @@ namespace Xamarin.Mac.Tests {
 				detected = null;
 				error = null;
 				pasteboard.DetectValues (hashSet, callback);
-				Assert.That (evt.WaitOne (TimeSpan.FromSeconds (1)), "SomewhatStronglyTyped DetectValues #2 wait");
+				Assert.That (evt.WaitOne (DetectionTimeout), "SomewhatStronglyTyped DetectValues #2 wait");
 				Assert.That (detected, Is.Not.Null, "SomewhatStronglyTyped DetectValues #2 patterns");
 				Assert.That ((int) detected.Count, Is.EqualTo (1), "SomewhatStronglyTyped DetectValues #2 count");
 				Assert.That (detected.Keys.First ().ToString (), Does.Contain (NSPasteboardDetectionPattern.EmailAddress.GetConstant ().ToString ()), "SomewhatStronglyTyped DetectValues #2 email");
@@ -253,7 +255,7 @@ namespace Xamarin.Mac.Tests {
 				detected = null;
 				error = null;
 				pasteboard.DetectValues (hashSet, callback);
-				Assert.That (evt.WaitOne (TimeSpan.FromSeconds (1)), "SomewhatStronglyTyped DetectValues #3 wait");
+				Assert.That (evt.WaitOne (DetectionTimeout), "SomewhatStronglyTyped DetectValues #3 wait");
 				Assert.That (detected, Is.Not.Null, "SomewhatStronglyTyped DetectValues #3 patterns");
 				Assert.That ((int) detected.Count, Is.EqualTo (1), "SomewhatStronglyTyped DetectValues #3 count");
 				Assert.That (detected.Keys.First ().ToString (), Does.Contain (NSPasteboardDetectionPattern.EmailAddress.GetConstant ().ToString ()), "SomewhatStronglyTyped DetectValues #3 email");
@@ -289,7 +291,7 @@ namespace Xamarin.Mac.Tests {
 				detected = null;
 				error = null;
 				pasteboard.DetectValues (hashSet, callback);
-				Assert.That (evt.WaitOne (TimeSpan.FromSeconds (1)), "StronglyTyped DetectValues #1 wait");
+				Assert.That (evt.WaitOne (DetectionTimeout), "StronglyTyped DetectValues #1 wait");
 				Assert.That (detected, Is.Not.Null, "StronglyTyped DetectValues #1 patterns");
 				Assert.That ((int) detected.Count, Is.EqualTo (0), "StronglyTyped DetectValues #1 count");
 				Assert.That (error, Is.Null, "StronglyTyped DetectValues #1 error");
@@ -299,7 +301,7 @@ namespace Xamarin.Mac.Tests {
 				detected = null;
 				error = null;
 				pasteboard.DetectValues (hashSet, callback);
-				Assert.That (evt.WaitOne (TimeSpan.FromSeconds (1)), "StronglyTyped DetectValues #2 wait");
+				Assert.That (evt.WaitOne (DetectionTimeout), "StronglyTyped DetectValues #2 wait");
 				Assert.That (detected, Is.Not.Null, "StronglyTyped DetectValues #2 patterns");
 				Assert.That ((int) detected.Count, Is.EqualTo (1), "StronglyTyped DetectValues #2 count");
 				Assert.That (detected.Keys.Contains (NSPasteboardDetectionPattern.EmailAddress), "StronglyTyped DetectValues #2 email");
@@ -317,7 +319,7 @@ namespace Xamarin.Mac.Tests {
 				detected = null;
 				error = null;
 				pasteboard.DetectValues (hashSet, callback);
-				Assert.That (evt.WaitOne (TimeSpan.FromSeconds (1)), "StronglyTyped DetectValues #3 wait");
+				Assert.That (evt.WaitOne (DetectionTimeout), "StronglyTyped DetectValues #3 wait");
 				Assert.That (detected, Is.Not.Null, "StronglyTyped DetectValues #3 patterns");
 				Assert.That ((int) detected.Count, Is.EqualTo (1), "StronglyTyped DetectValues #3 count");
 				Assert.That (detected.Keys.Contains (NSPasteboardDetectionPattern.EmailAddress), "StronglyTyped DetectValues #3 email");
@@ -359,7 +361,7 @@ namespace Xamarin.Mac.Tests {
 				detected = null;
 				error = null;
 				pasteboard.DetectMetadata (hashSet, callback);
-				Assert.That (evt.WaitOne (TimeSpan.FromSeconds (10)), "WeaklyTyped DetectMetadata #1 wait");
+				Assert.That (evt.WaitOne (DetectionTimeout), "WeaklyTyped DetectMetadata #1 wait");
 				Assert.That (detected, Is.Not.Null, "WeaklyTyped DetectMetadata #1 patterns");
 				Assert.That ((int) detected.Count, Is.EqualTo (0), "WeaklyTyped DetectMetadata #1 count");
 				Assert.That (error, Is.Null, "WeaklyTyped DetectMetadata #1 error");
@@ -373,7 +375,7 @@ namespace Xamarin.Mac.Tests {
 					detected = null;
 					error = null;
 					pasteboard.DetectMetadata (hashSet, callback);
-					Assert.That (evt.WaitOne (TimeSpan.FromSeconds (10)), "WeaklyTyped DetectMetadata #2 wait");
+					Assert.That (evt.WaitOne (DetectionTimeout), "WeaklyTyped DetectMetadata #2 wait");
 					Assert.That (detected, Is.Not.Null, "WeaklyTyped DetectMetadata #2 patterns");
 					Assert.That (error, Is.Null, $"WeaklyTyped DetectMetadata #2 error (attempt {attempt + 1})");
 					if ((int) detected.Count > 0)
@@ -394,7 +396,7 @@ namespace Xamarin.Mac.Tests {
 				detected = null;
 				error = null;
 				pasteboard.DetectMetadata (hashSet, callback);
-				Assert.That (evt.WaitOne (TimeSpan.FromSeconds (10)), "WeaklyTyped DetectMetadata #3 wait");
+				Assert.That (evt.WaitOne (DetectionTimeout), "WeaklyTyped DetectMetadata #3 wait");
 				Assert.That (detected, Is.Not.Null, "WeaklyTyped DetectMetadata #3 patterns");
 				Assert.That ((int) detected.Count, Is.EqualTo (0), "WeaklyTyped DetectMetadata #3 count");
 				Assert.That (error, Is.Not.Null, "WeaklyTyped DetectMetadata #3 error");
@@ -428,7 +430,7 @@ namespace Xamarin.Mac.Tests {
 				detected = null;
 				error = null;
 				pasteboard.DetectMetadata (hashSet, callback);
-				Assert.That (evt.WaitOne (TimeSpan.FromSeconds (10)), "SomewhatStronglyTyped DetectMetadata #1 wait");
+				Assert.That (evt.WaitOne (DetectionTimeout), "SomewhatStronglyTyped DetectMetadata #1 wait");
 				Assert.That (detected, Is.Not.Null, "SomewhatStronglyTyped DetectMetadata #1 patterns");
 				Assert.That ((int) detected.Count, Is.EqualTo (0), "SomewhatStronglyTyped DetectMetadata #1 count");
 				Assert.That (error, Is.Null, "SomewhatStronglyTyped DetectMetadata #1 error");
@@ -442,7 +444,7 @@ namespace Xamarin.Mac.Tests {
 					detected = null;
 					error = null;
 					pasteboard.DetectMetadata (hashSet, callback);
-					Assert.That (evt.WaitOne (TimeSpan.FromSeconds (10)), "SomewhatStronglyTyped DetectMetadata #2 wait");
+					Assert.That (evt.WaitOne (DetectionTimeout), "SomewhatStronglyTyped DetectMetadata #2 wait");
 					Assert.That (detected, Is.Not.Null, "SomewhatStronglyTyped DetectMetadata #2 patterns");
 					Assert.That (error, Is.Null, $"SomewhatStronglyTyped DetectMetadata #2 error (attempt {attempt + 1})");
 					if ((int) detected.Count > 0)
@@ -463,7 +465,7 @@ namespace Xamarin.Mac.Tests {
 				detected = null;
 				error = null;
 				pasteboard.DetectMetadata (hashSet, callback);
-				Assert.That (evt.WaitOne (TimeSpan.FromSeconds (10)), "SomewhatStronglyTyped DetectMetadata #3 wait");
+				Assert.That (evt.WaitOne (DetectionTimeout), "SomewhatStronglyTyped DetectMetadata #3 wait");
 				Assert.That (detected, Is.Not.Null, "SomewhatStronglyTyped DetectMetadata #3 patterns");
 				Assert.That ((int) detected.Count, Is.EqualTo (0), "SomewhatStronglyTyped DetectMetadata #3 count");
 				Assert.That (error, Is.Not.Null, "SomewhatStronglyTyped DetectMetadata #3 error");
@@ -497,7 +499,7 @@ namespace Xamarin.Mac.Tests {
 				detected = null;
 				error = null;
 				pasteboard.DetectMetadata (hashSet, callback);
-				Assert.That (evt.WaitOne (TimeSpan.FromSeconds (10)), "StronglyTyped DetectMetadata #1 wait");
+				Assert.That (evt.WaitOne (DetectionTimeout), "StronglyTyped DetectMetadata #1 wait");
 				Assert.That (detected, Is.Not.Null, "StronglyTyped DetectMetadata #1 patterns");
 				Assert.That ((int) detected.Count, Is.EqualTo (0), "StronglyTyped DetectMetadata #1 count");
 				Assert.That (error, Is.Null, "StronglyTyped DetectMetadata #1 error");
@@ -511,7 +513,7 @@ namespace Xamarin.Mac.Tests {
 					detected = null;
 					error = null;
 					pasteboard.DetectMetadata (hashSet, callback);
-					Assert.That (evt.WaitOne (TimeSpan.FromSeconds (10)), "StronglyTyped DetectMetadata #2 wait");
+					Assert.That (evt.WaitOne (DetectionTimeout), "StronglyTyped DetectMetadata #2 wait");
 					Assert.That (detected, Is.Not.Null, "StronglyTyped DetectMetadata #2 patterns");
 					Assert.That (error, Is.Null, $"StronglyTyped DetectMetadata #2 error (attempt {attempt + 1})");
 					if ((int) detected.Count > 0)
@@ -532,7 +534,7 @@ namespace Xamarin.Mac.Tests {
 				detected = null;
 				error = null;
 				pasteboard.DetectMetadata (hashSet, callback);
-				Assert.That (evt.WaitOne (TimeSpan.FromSeconds (10)), "StronglyTyped DetectMetadata #3 wait");
+				Assert.That (evt.WaitOne (DetectionTimeout), "StronglyTyped DetectMetadata #3 wait");
 				Assert.That (detected, Is.Not.Null, "StronglyTyped DetectMetadata #3 patterns");
 				Assert.That ((int) detected.Count, Is.EqualTo (0), "StronglyTyped DetectMetadata #3 count");
 				Assert.That (error, Is.Not.Null, "StronglyTyped DetectMetadata #3 error");

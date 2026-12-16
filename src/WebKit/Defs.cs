@@ -36,6 +36,7 @@ namespace WebKit {
 		Cancel,
 		/// <summary>Allow navigation.</summary>
 		Allow,
+		/// <summary>Turn the navigation into a download. WebKit then calls <see cref="WKNavigationDelegate.NavigationActionDidBecomeDownload" /> with the new download.</summary>
 		[iOS (14, 5)]
 		[MacCatalyst (14, 5)]
 		Download,
@@ -49,6 +50,7 @@ namespace WebKit {
 		Cancel,
 		/// <summary>Allow navigation.</summary>
 		Allow,
+		/// <summary>Turn the navigation into a download. WebKit then calls <see cref="WKNavigationDelegate.NavigationResponseDidBecomeDownload" /> with the new download.</summary>
 		[iOS (14, 5)]
 		[MacCatalyst (14, 5)]
 		Download,
@@ -73,7 +75,7 @@ namespace WebKit {
 		None,
 		/// <summary>An unknown error occurred.</summary>
 		Unknown,
-		/// <summary>A WebContent process terminated unexpectetly.</summary>
+		/// <summary>A WebContent process terminated unexpectedly.</summary>
 		WebContentProcessTerminated,
 		/// <summary>A WebView was invalidated.</summary>
 		WebViewInvalidated,
@@ -91,15 +93,23 @@ namespace WebKit {
 		/// <summary>Indicates that there was a mismatch between rule list store versions.</summary>
 		ContentRuleListStoreVersionMismatch,
 		// Xcode 11
+		/// <summary>Indicates that the attributed string content failed to load.</summary>
 		AttributedStringContentFailedToLoad,
+		/// <summary>Indicates that loading the attributed string content timed out.</summary>
 		AttributedStringContentLoadTimedOut,
 		// Xcode 12
+		/// <summary>Indicates that the frame in which to run JavaScript doesn't exist or isn't valid.</summary>
 		JavaScriptInvalidFrameTarget,
+		/// <summary>Indicates that a navigation failed because of an app-bound domain restriction.</summary>
 		NavigationAppBoundDomain,
+		/// <summary>Indicates that running JavaScript failed because of an app-bound domain restriction.</summary>
 		JavaScriptAppBoundDomain,
 		// Xcode 14
+		/// <summary>Indicates that a web authentication credential already exists.</summary>
 		DuplicateCredential,
+		/// <summary>Indicates that a web authentication credential is malformed.</summary>
 		MalformedCredential,
+		/// <summary>Indicates that a web authentication credential could not be found.</summary>
 		CredentialNotFound,
 	}
 
@@ -157,27 +167,39 @@ namespace WebKit {
 		All = UInt64.MaxValue,
 	}
 
+	/// <summary>Enumerates the states of media capture in a web view.</summary>
 	[iOS (15, 0), NoTV, MacCatalyst (15, 0)]
 	[Native]
 	public enum WKMediaCaptureState : long {
+		/// <summary>No media is being captured.</summary>
 		None,
+		/// <summary>Media is being captured.</summary>
 		Active,
+		/// <summary>Media capture is muted.</summary>
 		Muted,
 	}
 
+	/// <summary>Enumerates the types of media capture requested by a web page.</summary>
 	[iOS (15, 0), NoTV, MacCatalyst (15, 0)]
 	[Native]
 	public enum WKMediaCaptureType : long {
+		/// <summary>Capture from the camera.</summary>
 		Camera,
+		/// <summary>Capture from the microphone.</summary>
 		Microphone,
+		/// <summary>Capture from both the camera and the microphone.</summary>
 		CameraAndMicrophone,
 	}
 
+	/// <summary>Enumerates the decisions for a permission request.</summary>
 	[iOS (15, 0), NoTV, MacCatalyst (15, 0)]
 	[Native]
 	public enum WKPermissionDecision : long {
+		/// <summary>Ask the user.</summary>
 		Prompt,
+		/// <summary>Grant the permission.</summary>
 		Grant,
+		/// <summary>Deny the permission.</summary>
 		Deny,
 	}
 

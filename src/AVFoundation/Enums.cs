@@ -570,26 +570,25 @@ namespace AVFoundation {
 	}
 
 	/// <summary>An enumeration whose values specify why an audio route changed.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	// NSUInteger - AVAudioSession.h
 	public enum AVAudioSessionRouteChangeReason : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No reason for the route change is known.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>A new audio device became available.</summary>
 		NewDeviceAvailable,
-		/// <summary>To be added.</summary>
+		/// <summary>A device on the previous audio route became unavailable.</summary>
 		OldDeviceUnavailable,
-		/// <summary>To be added.</summary>
+		/// <summary>The audio session's category changed.</summary>
 		CategoryChange,
-		/// <summary>To be added.</summary>
+		/// <summary>A port override changed the audio route.</summary>
 		Override,
-		/// <summary>To be added.</summary>
+		/// <summary>The device woke from sleep.</summary>
 		WakeFromSleep = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>No audio route is suitable for the current audio session category.</summary>
 		NoSuitableRouteForCategory = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The input and output ports stayed the same, but their configuration changed.</summary>
 		RouteConfigurationChange = 8,
 	}
 

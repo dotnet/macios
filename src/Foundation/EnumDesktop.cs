@@ -45,26 +45,27 @@ namespace Foundation {
 	}
 
 	// The following constants where taken from MonoDevelop Carbon.cs MacInterop file
+	/// <summary>Identifies the specific Apple event within its event class.</summary>
 	[NoiOS, NoTV]
 	[MacCatalyst (13, 1)]
 	public enum AEEventID : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Notifies an app that it has been launched without a document or URL to open or a document to print.</summary>
 		OpenApplication = 1868656752, // 'oapp'
-		/// <summary>To be added.</summary>
+		/// <summary>Asks an already-running app to reopen, for example when the user selects its Dock icon.</summary>
 		ReopenApplication = 1918988400, //'rapp'
-		/// <summary>To be added.</summary>
+		/// <summary>Asks the app to open a list of documents.</summary>
 		OpenDocuments = 1868853091, // 'odoc'
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies the request to print a list of documents.</summary>
 		PrintDocuments = 188563030, // 'pdoc'
-		/// <summary>To be added.</summary>
+		/// <summary>Delivers dragged content such as text or an image to the app.</summary>
 		OpenContents = 1868787566, // 'ocon'
-		/// <summary>To be added.</summary>
+		/// <summary>Asks the app to quit.</summary>
 		QuitApplication = 1903520116, // 'quit'
-		/// <summary>To be added.</summary>
+		/// <summary>Asks the app to show its preferences.</summary>
 		ShowPreferences = 1886545254, // 'pref'
-		/// <summary>To be added.</summary>
+		/// <summary>Notifies the launching app that the app it launched has exited.</summary>
 		ApplicationDied = 1868720500, // 'obit'
-		/// <summary>To be added.</summary>
+		/// <summary>Asks the app to open a URL.</summary>
 		GetUrl = 1196773964, // 'GURL'
 	}
 

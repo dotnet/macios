@@ -72,7 +72,7 @@ namespace Xamarin.Tests {
 			// framework bundles and uses the plist bundle identifier.
 			var project = "MySimpleApp";
 			var configuration = "Release";
-			var assemblyName = "My Simple.App-Test";
+			var assemblyName = "My Simple.App_T\u00e9st";
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
 
@@ -112,7 +112,7 @@ namespace Xamarin.Tests {
 				var fwBundleId = plist!.GetString ("CFBundleIdentifier")?.Value;
 				Assert.That (fwBundleId, Does.StartWith (bundleIdentifier + "."), $"CFBundleIdentifier for {fwName}.framework should start with the app bundle identifier");
 				if (fwDir == r2rFramework)
-					Assert.That (fwBundleId, Is.EqualTo (bundleIdentifier + ".r2r.My-Simple.App-Test"), "ReadyToRun framework CFBundleIdentifier");
+					Assert.That (fwBundleId, Is.EqualTo (bundleIdentifier + ".r2r.My-Simple.App-T-st"), "ReadyToRun framework CFBundleIdentifier");
 
 				var bundleExe = plist.GetString ("CFBundleExecutable")?.Value;
 				Assert.That (bundleExe, Is.EqualTo (fwName), $"CFBundleExecutable for {fwName}.framework");

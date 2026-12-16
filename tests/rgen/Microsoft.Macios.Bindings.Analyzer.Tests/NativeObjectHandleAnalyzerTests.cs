@@ -340,6 +340,27 @@ public class NativeObjectHandleAnalyzerTests : BaseGeneratorWithAnalyzerTestClas
 				}
 				
 				"""];
+
+			// inside an unsafe block, kept alive after the block
+			yield return [
+				"""
+				using System;
+				using ObjCRuntime;
+				using Foundation;
+
+				class Test
+				{
+					void UseHandle (NativeHandle handle) { }
+
+					void Method (NSUuid foo)
+					{
+						unsafe {
+							UseHandle (foo.Handle);
+						}
+						GC.KeepAlive (foo);
+					}
+				}
+				"""];
 		}
 
 		IEnumerator IEnumerable.GetEnumerator () => GetEnumerator ();

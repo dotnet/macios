@@ -28,7 +28,6 @@ namespace Microsoft.Macios.Bindings.Analyzer;
 /// Current shortcommings of the analyzer include:
 /// <list type="bullet">
 /// <item><description>Handles stored inside an array are not tracked</description></item>
-/// <item><description>Only nearest scope is considered when checking if the variable is kept alive</description></item>
 /// </list>
 /// </remarks>
 [DiagnosticAnalyzer (LanguageNames.CSharp)]
@@ -192,36 +191,26 @@ public class NativeObjectHandleAnalyzer : DiagnosticAnalyzer {
 					context.SemanticModel.GetSymbolInfo (identifier, context.CancellationToken).Symbol,
 					symbol));
 
-			int index = block.Statements.IndexOf (statement);
-
-			// we have to deal with two possible scenarions:
-			// 1. The symbol is accessed in the same block after it was used 
-			// 2. The symbol was used in an outer block and after it was used. This happens when we call the 
-			//    GC.KeepAlive method outside an if statement
-
-			// case 1 check in the enclosing block
-			DataFlowAnalysis? df;
-			if (!accessedAfter && index >= 0 && index + 1 < block.Statements.Count) {
-				df = context.SemanticModel.AnalyzeDataFlow (block.Statements [index + 1], block.Statements.Last ());
-				if (df is null)
-					return;
-				accessedAfter = df.ReadInside.Contains (symbol);
-			}
-			// case 2
-			// check if the usage is inside a if statement, only do the check if we did not find a usage in the block
-			var enclosingIfStatement = statement.FirstAncestorOrSelf<IfStatementSyntax> ();
-			if (!accessedAfter && enclosingIfStatement is not null) {
-				// bind the index to the if statement
-				var methodBlock = enclosingIfStatement.FirstAncestorOrSelf<BlockSyntax> ();
-				if (methodBlock is null)
-					return;
-				var ifStatementIndex = methodBlock.Statements.IndexOf (enclosingIfStatement);
-				if (ifStatementIndex >= 0 && ifStatementIndex + 1 < methodBlock.Statements.Count) {
-					var dataFlowAnalysis = context.SemanticModel.AnalyzeDataFlow (methodBlock.Statements [ifStatementIndex + 1], methodBlock.Statements.Last ());
-					if (dataFlowAnalysis is null)
+			// Check if the symbol is accessed after the statement in the enclosing block, or after any
+			// of the statements that contain the enclosing block (for example when GC.KeepAlive is
+			// called after an enclosing 'if' or 'unsafe' statement). Stop at lambdas and local functions,
+			// because code after them doesn't run while they run.
+			SyntaxNode current = statement;
+			while (!accessedAfter) {
+				var containingStatement = current.FirstAncestorOrSelf<StatementSyntax> (v => v.Parent is BlockSyntax);
+				if (containingStatement is null)
+					break;
+				if (current.AncestorsAndSelf ().TakeWhile (v => v != containingStatement).Any (v => v is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax))
+					break;
+				var containingBlock = (BlockSyntax) containingStatement.Parent!;
+				var index = containingBlock.Statements.IndexOf (containingStatement);
+				if (index >= 0 && index + 1 < containingBlock.Statements.Count) {
+					var df = context.SemanticModel.AnalyzeDataFlow (containingBlock.Statements [index + 1], containingBlock.Statements.Last ());
+					if (df is null)
 						return;
-					accessedAfter = dataFlowAnalysis.ReadInside.Contains (symbol);
+					accessedAfter = df.ReadInside.Contains (symbol);
 				}
+				current = containingBlock;
 			}
 		}
 

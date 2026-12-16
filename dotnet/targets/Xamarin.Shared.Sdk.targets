@@ -2660,6 +2660,7 @@
 	</Target>
 
 	<ItemGroup>
+		<!-- GetTargetFrameworks exports these values as per-framework XML in AdditionalPropertiesFromProject. -->
 		<AdditionalTargetFrameworkInfoProperty Include="OutputType;IsAppExtension;MSBuildProjectFullPath" />
 	</ItemGroup>
 
@@ -2669,7 +2670,10 @@
 		<XmlPeek
 			Condition="'%(_MSBuildProjectReferenceExistent.AdditionalPropertiesFromProject)' != '' And '%(_MSBuildProjectReferenceExistent.ReferenceOutputAssembly)' != 'false'"
 			XmlContent="%(_MSBuildProjectReferenceExistent.AdditionalPropertiesFromProject)"
-			Query="/AdditionalProjectProperties/*[local-name() = '%(_MSBuildProjectReferenceExistent.NearestTargetFramework)' or @Name = '%(_MSBuildProjectReferenceExistent.NearestTargetFramework)'][translate(OutputType, 'EXE', 'exe') = 'exe' and not(translate(IsAppExtension, 'TRUE', 'true') = 'true')]/MSBuildProjectFullPath/text()">
+			Query="/AdditionalProjectProperties/*
+				[local-name() = '%(_MSBuildProjectReferenceExistent.NearestTargetFramework)' or @Name = '%(_MSBuildProjectReferenceExistent.NearestTargetFramework)']
+				[translate(OutputType, 'EXE', 'exe') = 'exe' and not(translate(IsAppExtension, 'TRUE', 'true') = 'true')]
+				/MSBuildProjectFullPath/text()">
 			<Output TaskParameter="Result" ItemName="_ExecutableProjectReference" />
 		</XmlPeek>
 		<MacDevMessage

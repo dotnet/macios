@@ -1528,17 +1528,16 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates status of manual rendering.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudioEngineManualRenderingStatus : long {
-		/// <summary>To be added.</summary>
+		/// <summary>An error prevented the engine from rendering.</summary>
 		Error = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>The engine rendered the requested number of audio frames.</summary>
 		Success = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The input node didn't supply enough audio. The output buffer may still contain audio from other sources.</summary>
 		InsufficientDataFromInputNode = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The engine couldn't render at this time, usually because it was reconfiguring. Try again later.</summary>
 		CannotDoInCurrentContext = 2,
 	}
 

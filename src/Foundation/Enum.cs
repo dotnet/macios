@@ -854,23 +854,20 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of values specifying options to be used with the <see cref="Foundation.NSObject.AddObserver(Foundation.NSObject,System.String,Foundation.NSKeyValueObservingOptions,System.IntPtr)" /> method.</summary>
-	/// <remarks>
-	///       <para>
-	///       </para>
-	///     </remarks>
 	[Flags]
 	[Native]
 	public enum NSKeyValueObservingOptions : ulong {
+		/// <summary>Requests change notifications without any additional options.</summary>
 		None = 0,
-		/// <summary>Request that new values be delivered to the observer.</summary>
+		/// <summary>Includes the new value in change notifications.</summary>
 		New = 1,
-		/// <summary>Requests that old values be delivered to the observer.</summary>
+		/// <summary>Includes the old value in change notifications.</summary>
 		Old = 2,
-		/// <summary>Requests that both old and new values be delivered to the observer.</summary>
+		/// <summary>Includes both the old and new values in change notifications.</summary>
 		OldNew = 3,
-		/// <summary>Use this to send a notification on first use, without waiting for an actual change to take place.</summary>
+		/// <summary>Sends an initial notification when the observer is registered.</summary>
 		Initial = 4,
-		/// <summary>If set, notifications are sent before and after the change to the property is made.   Otherwise the notifications are only sent after the property has been set.</summary>
+		/// <summary>Sends a notification before a change, in addition to the notification sent afterward.</summary>
 		Prior = 8,
 	}
 

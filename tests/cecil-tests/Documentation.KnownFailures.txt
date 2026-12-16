@@ -433,7 +433,6 @@ F:Foundation.NSJsonReadingOptions.Json5Allowed
 F:Foundation.NSJsonReadingOptions.TopLevelDictionaryAssumed
 F:Foundation.NSJsonWritingOptions.FragmentsAllowed
 F:Foundation.NSJsonWritingOptions.WithoutEscapingSlashes
-F:Foundation.NSKeyValueObservingOptions.None
 F:Foundation.NSLinguisticTag.Adjective
 F:Foundation.NSLinguisticTag.Adverb
 F:Foundation.NSLinguisticTag.Classifier

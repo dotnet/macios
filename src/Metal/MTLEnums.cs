@@ -927,21 +927,21 @@ namespace Metal {
 	/// <summary>What to do if a stencil value passes or fails a comparison test.</summary>
 	[Native]
 	public enum MTLStencilOperation : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Leaves the stencil value unchanged.</summary>
 		Keep = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Sets the stencil value to zero.</summary>
 		Zero = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Sets the stencil value to the stencil reference value.</summary>
 		Replace = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Adds one to the stencil value, stopping at the maximum representable value.</summary>
 		IncrementClamp = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Subtracts one from the stencil value, stopping at zero.</summary>
 		DecrementClamp = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Inverts every bit of the stencil value.</summary>
 		Invert = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Adds one to the stencil value, wrapping from the maximum value to zero.</summary>
 		IncrementWrap = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Subtracts one from the stencil value, wrapping from zero to the maximum value.</summary>
 		DecrementWrap = 7,
 	}
 

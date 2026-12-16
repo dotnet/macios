@@ -1976,14 +1976,15 @@ namespace Metal {
 		Immutable = 2,
 	}
 
+	/// <summary>Identifies which sets of texture formats a device supports for simultaneous shader reads and writes.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLReadWriteTextureTier : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The device does not support textures declared with read-write access in shaders.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The device supports read-write access for the tier 1 set of pixel formats.</summary>
 		One = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The device supports read-write access for a larger set of pixel formats than tier 1.</summary>
 		Two = 2,
 	}
 

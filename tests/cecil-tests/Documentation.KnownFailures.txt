@@ -49533,7 +49533,6 @@ T:Metal.MTLRasterizationRateLayerArray
 T:Metal.MTLRasterizationRateLayerDescriptor
 T:Metal.MTLRasterizationRateMapDescriptor
 T:Metal.MTLRasterizationRateSampleArray
-T:Metal.MTLReadWriteTextureTier
 T:Metal.MTLRenderPassSampleBufferAttachmentDescriptor
 T:Metal.MTLRenderPassSampleBufferAttachmentDescriptorArray
 T:Metal.MTLRenderPipelineFunctionsDescriptor

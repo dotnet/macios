@@ -466,7 +466,7 @@ namespace Foundation {
 
 			using var pool = new NSAutoreleasePool ();
 			var keys = dictionary._AllKeys ();
-			var values = dictionary._ObjectsForKeys (keys, NSNull.Null.Handle);
+			var values = dictionary._ObjectsForKeys (keys, NSNull.NullHandle);
 			var result = Runtime.GetNSObject<NSDictionary<TKey, TValue>> (NSDictionary._FromObjectsAndKeysInternal (values, keys));
 			GC.KeepAlive (dictionary);
 			return result;

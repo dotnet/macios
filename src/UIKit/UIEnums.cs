@@ -2069,7 +2069,6 @@ namespace UIKit {
 
 	// NSUInteger -> UICollectionView.h
 	/// <summary>An enumeration of values used to specify to where a <see cref="UIKit.UIView" /> should end up after a scroll into a <see cref="UIKit.UICollectionView" />.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <!--TODO : Confirm that it's UIView and not a specialized type -->
 	/// <altmember cref="UIKit.UICollectionView" />
 	[Native]

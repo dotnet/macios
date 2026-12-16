@@ -3259,7 +3259,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates reasons that an editing session ends.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UITextFieldDidEndEditingReason : long {

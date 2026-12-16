@@ -21,4 +21,22 @@
   <data name="UIButtonConstructorDescription" xml:space="preserve">
     <value>UIButton(UIButtonType) calls the native buttonWithType: factory on UIButton, rather than initializing a native instance of the managed subclass. Use the default constructor or another supported initializer when subclassing. Direct construction with new UIButton(type) is valid.</value>
   </data>
+  <data name="NSCellConstructorTitle" xml:space="preserve">
+    <value>Declare a NativeHandle constructor in NSCell subclasses</value>
+  </data>
+  <data name="NSCellConstructorMessage" xml:space="preserve">
+    <value>The NSCell subclass '{0}' does not have a constructor that takes a single ObjCRuntime.NativeHandle argument. Add this constructor so that copied native cells can be wrapped in managed instances.</value>
+  </data>
+  <data name="NSCellConstructorDescription" xml:space="preserve">
+    <value>Native NSCell copying can create an instance without calling a managed constructor. Each concrete managed subclass needs its own NativeHandle constructor; constructors are not inherited.</value>
+  </data>
+  <data name="NSCellCopyTitle" xml:space="preserve">
+    <value>Implement managed copying in NSCell subclasses</value>
+  </data>
+  <data name="NSCellCopyMessage" xml:space="preserve">
+    <value>The NSCell subclass '{0}' does not implement Copy (NSZone). Override this method to copy the managed state when the native cell is copied.</value>
+  </data>
+  <data name="NSCellCopyDescription" xml:space="preserve">
+    <value>Native NSCell copying does not copy managed fields. Implement or inherit a managed copyWithZone: implementation that copies the required managed state.</value>
+  </data>
 </root>

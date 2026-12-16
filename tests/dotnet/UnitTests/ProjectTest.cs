@@ -3393,6 +3393,8 @@ namespace Xamarin.Tests {
 
 			var project_path = Path.Combine (Configuration.SourceRoot, "tests", "monotouch-test", "dotnet", platform.AsString (), "monotouch-test.csproj");
 			Clean (project_path);
+			// Clean bindings-test too, otherwise bgen won't run (and we won't get its warnings) if bindings-test is up-to-date.
+			Clean (Path.Combine (Configuration.SourceRoot, "tests", "bindings-test", "dotnet", platform.AsString (), "bindings-test.csproj"));
 			var properties = GetDefaultProperties (runtimeIdentifiers);
 			properties ["PublishAot"] = "true";
 			properties ["_IsPublishing"] = "true";

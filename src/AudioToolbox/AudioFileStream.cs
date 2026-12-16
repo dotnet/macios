@@ -51,33 +51,32 @@ namespace AudioToolbox {
 	}
 
 	/// <summary>An enumeration whose values indicate the status following calls to the <see cref="AudioToolbox.AudioFileStream.Seek(System.Int64,out System.Int64,out System.Boolean)" /> or <see cref="AudioToolbox.AudioFileStream.ParseBytes(System.Byte[],System.Int32,System.Int32,System.Boolean)" /> methods.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AudioFileStreamStatus { // Implictly cast to OSType
-		/// <summary>To be added.</summary>
+		/// <summary>The operation succeeded.</summary>
 		Ok = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The file type is not supported.</summary>
 		UnsupportedFileType = 0x7479703f,
-		/// <summary>To be added.</summary>
+		/// <summary>The file type does not support the audio data format.</summary>
 		UnsupportedDataFormat = 0x666d743f,
-		/// <summary>To be added.</summary>
+		/// <summary>The property is not supported.</summary>
 		UnsupportedProperty = 0x7074793f,
-		/// <summary>To be added.</summary>
+		/// <summary>The property data size is invalid.</summary>
 		BadPropertySize = 0x2173697a,
-		/// <summary>To be added.</summary>
+		/// <summary>The parser cannot produce packets because required information is missing or comes after the audio data.</summary>
 		NotOptimized = 0x6f70746d,
-		/// <summary>To be added.</summary>
+		/// <summary>A packet offset is out of range, or an invalid packet size was read while building the packet table.</summary>
 		InvalidPacketOffset = 0x70636b3f,
-		/// <summary>To be added.</summary>
+		/// <summary>The file is malformed or is not recognized as a valid audio file.</summary>
 		InvalidFile = 0x6474613f,
-		/// <summary>To be added.</summary>
+		/// <summary>The property value is not present before the audio data in the file.</summary>
 		ValueUnknown = 0x756e6b3f,
-		/// <summary>To be added.</summary>
+		/// <summary>The parser has not received enough data to produce a result.</summary>
 		DataUnavailable = 0x6d6f7265,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation is not allowed.</summary>
 		IllegalOperation = 0x6e6f7065,
-		/// <summary>To be added.</summary>
+		/// <summary>An unspecified error occurred.</summary>
 		UnspecifiedError = 0x7768743f,
-		/// <summary>To be added.</summary>
+		/// <summary>The parser cannot recover from a discontinuity in the input data.</summary>
 		DiscontinuityCantRecover = 0x64736321,
 	}
 

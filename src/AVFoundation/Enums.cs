@@ -1508,7 +1508,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates depth data accuracy types.</summary>
-	/// <remarks>To be added.</remarks>
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[Native]
 	public enum AVDepthDataAccuracy : long {

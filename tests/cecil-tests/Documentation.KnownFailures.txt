@@ -828,8 +828,6 @@ F:UIKit.UITouchPhase.RegionExited
 F:UIKit.UITouchPhase.RegionMoved
 F:UIKit.UITouchProperties.Roll
 F:UIKit.UITouchType.IndirectPointer
-F:UIKit.UIUserInterfaceIdiom.Mac
-F:UIKit.UIUserInterfaceIdiom.Vision
 F:UserNotifications.UNAuthorizationOptions.Announcement
 F:UserNotifications.UNAuthorizationOptions.TimeSensitive
 F:UserNotifications.UNAuthorizationStatus.Ephemeral

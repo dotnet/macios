@@ -1655,9 +1655,11 @@ namespace UIKit {
 		TV,
 		/// <summary>The UI should be designed for CarPlay.</summary>
 		CarPlay,
+		/// <summary>The interface is optimized for Mac.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Mac = 5,
+		/// <summary>The interface is optimized for Apple Vision Pro.</summary>
 		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
 		Vision = 6,
 	}

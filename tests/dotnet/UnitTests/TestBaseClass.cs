@@ -6,6 +6,7 @@ using Mono.Cecil;
 
 using NUnit.Framework;
 
+using Xamarin.Bundler;
 using Xamarin.MacDev;
 using Xamarin.Tests;
 
@@ -228,8 +229,11 @@ namespace Xamarin.Tests {
 			case ApplePlatform.MacOSX:
 			case ApplePlatform.MacCatalyst:
 				// If we're targetting x64, then we can execute everywhere
-				if (runtimeIdentifiers.Contains ("-x64", StringComparison.Ordinal))
+				if (runtimeIdentifiers.Contains ("-x64", StringComparison.Ordinal)) {
+					if (OperatingSystem.IsMacOS () && Configuration.CanRunArm64 && (RuntimeInformation.ProcessArchitecture == Architecture.X64 || !runtimeIdentifiers.Contains ("-arm64", StringComparison.Ordinal)))
+						Assert.Ignore ("Executing x64 binaries under Rosetta is temporarily disabled: https://github.com/dotnet/macios/issues/27034");
 					return true;
+				}
 
 				// If we're not targeting x64, and we're executing on x64, then we're out of luck
 				if (RuntimeInformation.ProcessArchitecture == Architecture.X64)
@@ -386,6 +390,66 @@ namespace Xamarin.Tests {
 			return Path.Combine (app_directory, GetRelativeExecutableDirectory (platform), executableName);
 		}
 
+		protected static void AssertDynamicLibraryId (ApplePlatform platform, string appPath, string dylibDirectory, string library)
+		{
+			var dylibPath = Path.Combine (appPath, dylibDirectory, library);
+			Assert.That (dylibPath, Does.Exist, "dylib existence");
+
+			var invalidLoadCommands = new List<string> ();
+
+			var appExecutable = GetNativeExecutable (platform, appPath);
+			foreach (var file in MachO.Read (appExecutable)) {
+				foreach (var lc in file.load_commands) {
+					if (lc is DylibLoadCommand loadCommand) {
+						if (!IsValidLoadLibrary (appExecutable, loadCommand.name)) {
+							invalidLoadCommands.Add ($"Invalid load library '{loadCommand.name}' in '{file.Filename}'");
+						}
+					}
+				}
+			}
+
+			var dylibs = Directory.GetFiles (Path.Combine (appPath, dylibDirectory), "*.dylib");
+			foreach (var dylib in dylibs) {
+				foreach (var file in MachO.Read (dylib)) {
+					foreach (var lc in file.load_commands) {
+						if (lc is DylibIdCommand loadCommand) {
+							if (!IsValidLoadLibrary (appExecutable, loadCommand.name)) {
+								invalidLoadCommands.Add ($"Invalid id '{loadCommand.name}' for library '{file.Filename}'");
+							}
+						}
+					}
+				}
+			}
+
+			Assert.That (invalidLoadCommands, Is.Empty);
+		}
+
+		static bool IsValidLoadLibrary (string appExecutable, string library)
+		{
+			const string executablePathPrefix = "@executable_path/";
+			if (library.StartsWith (executablePathPrefix, StringComparison.Ordinal)) {
+				var executableDirectory = Path.GetDirectoryName (appExecutable);
+				if (executableDirectory is null)
+					throw new InvalidOperationException ($"Unable to compute the directory of '{appExecutable}'");
+				var relativeToExecutable = library.Substring (executablePathPrefix.Length);
+				var resolvedPath = Path.GetFullPath (Path.Combine (executableDirectory, relativeToExecutable));
+				return File.Exists (resolvedPath);
+			}
+
+			var valid_prefixes = new string [] {
+				"/System/Library/",
+				"/System/iOSSupport/System/Library/",
+				"/System/iOSSupport/usr/lib/swift/",
+				"/usr/lib/",
+				"@rpath",
+			};
+			foreach (var valid_prefix in valid_prefixes) {
+				if (library.StartsWith (valid_prefix, StringComparison.Ordinal))
+					return true;
+			}
+			return false;
+		}
+
 		protected static string GetRelativeExecutableDirectory (ApplePlatform platform)
 		{
 			switch (platform) {
@@ -438,6 +502,8 @@ namespace Xamarin.Tests {
 			sb.AppendLine ($"	<PropertyGroup>");
 			sb.AppendLine ($"		<TargetFramework>{platform.ToFramework ()}</TargetFramework>");
 			sb.AppendLine ($"		<OutputType>Exe</OutputType>");
+			// These generated projects use console entry points and do not start UIKit.
+			sb.AppendLine ($"		<ValidateSceneManifest>false</ValidateSceneManifest>");
 			sb.AppendLine ($"		<ApplicationTitle>{name}</ApplicationTitle>");
 			sb.AppendLine ($"		<ApplicationId>com.xamarin.testproject.{name}</ApplicationId>");
 			sb.AppendLine ($"	</PropertyGroup>");
@@ -589,7 +655,7 @@ namespace Xamarin.Tests {
 
 			var appPath = GetAppPath (csproj, platform, runtimeIdentifiers);
 			var appExecutable = GetNativeExecutable (platform, appPath);
-			ExecuteWithMagicWordAndAssert (appExecutable);
+			ExecuteWithMagicWordAndAssert (platform, runtimeIdentifiers, appExecutable);
 		}
 
 		protected bool IsRuntimeIdentifierSigned (string runtimeIdentifiers)

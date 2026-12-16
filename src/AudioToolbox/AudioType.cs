@@ -1011,7 +1011,7 @@ namespace AudioToolbox {
 	public enum AudioChannelLayoutTag : uint { // UInt32 AudioChannelLayoutTag
 		/// <summary>Use the individual descriptions in <see cref="AudioChannelLayout.Channels" /> to define the layout.</summary>
 		UseChannelDescriptions = (0 << 16) | 0,
-		/// <summary>Use <see cref="AudioChannelLayout.Bitmap" /> to define which channels are present.</summary>
+		/// <summary>Use <see cref="AudioChannelLayout.ChannelUsage" /> to define which channels are present.</summary>
 		UseChannelBitmap = (1 << 16) | 0,
 
 		/// <summary>One mono channel.</summary>

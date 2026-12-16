@@ -49561,7 +49561,6 @@ T:Metal.MTLTensorDescriptor
 T:Metal.MTLTensorExtents
 T:Metal.MTLTensorReferenceType
 T:Metal.MTLTessellationControlPointIndexType
-T:Metal.MTLTessellationFactorFormat
 T:Metal.MTLTessellationFactorStepFunction
 T:Metal.MTLTextureReferenceType
 T:Metal.MTLTextureSwizzleChannels

@@ -1736,10 +1736,11 @@ namespace Metal {
 		FractionalEven = 3,
 	}
 
+	/// <summary>Specifies the numeric representation of values in a tessellation factor buffer.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLTessellationFactorFormat : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Stores each factor as a 16-bit half-precision floating-point value.</summary>
 		Half = 0,
 	}
 

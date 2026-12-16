@@ -604,6 +604,7 @@ namespace AudioToolbox {
 	}
 
 	/// <summary>Flags for the <see cref="AudioToolbox.AudioChannelDescription.Flags" /> property.</summary>
+	/// <remarks>Specify either rectangular or spherical coordinates, not both.</remarks>
 	[Flags]
 	public enum AudioChannelFlags : uint { // UInt32 in AudioPanningInfo -- AudioFormat.h
 		/// <summary>No coordinate flags are set.</summary>
@@ -612,7 +613,7 @@ namespace AudioToolbox {
 		RectangularCoordinates = 1 << 0,
 		/// <summary>The coordinates specify azimuth, elevation, and distance.</summary>
 		SphericalCoordinates = 1 << 1,
-		/// <summary>Distances are given in meters rather than relative to the listening environment.</summary>
+		/// <summary>Distances are measured in meters rather than relative to the unit cube or unit sphere.</summary>
 		Meters = 1 << 2,
 	}
 

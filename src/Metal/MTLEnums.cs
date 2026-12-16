@@ -948,15 +948,15 @@ namespace Metal {
 	/// <summary>Enumerates the primitive geometry used for drawing commands.</summary>
 	[Native]
 	public enum MTLPrimitiveType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Treats each vertex as a separate point.</summary>
 		Point = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Treats each pair of vertices as a separate line segment.</summary>
 		Line = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Connects each vertex after the first to the previous vertex.</summary>
 		LineStrip = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Treats each group of three vertices as a separate triangle.</summary>
 		Triangle = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Forms a triangle from each vertex after the first two and its two predecessors.</summary>
 		TriangleStrip = 4,
 	}
 

@@ -1064,18 +1064,17 @@ namespace AVFoundation {
 		EndOfStream = 2,
 	}
 
-	/// <summary>Enumerates the state of the output stream during audio conversion.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Reports the result of an audio conversion request.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudioConverterOutputStatus : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The converter filled the requested output buffer.</summary>
 		HaveData = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The input block couldn't supply enough data to fill the output buffer. The buffer may still contain converted audio.</summary>
 		InputRanDry = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The converter reached the end of the stream and returned no output.</summary>
 		EndOfStream = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>An error prevented conversion.</summary>
 		Error = 3,
 	}
 

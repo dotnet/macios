@@ -32,6 +32,32 @@ namespace MonoTouchFixtures.ObjCRuntime {
 		[DllImport (Constants.ObjectiveCLibrary, EntryPoint = "objc_msgSend")]
 		static extern nint InvokeSignedNativeValue (IntPtr handle, IntPtr selector, nint value);
 
+		[Test]
+		public void DynamicallyConnectedCallbacks ()
+		{
+			if (!Runtime.DynamicRegistrationSupported)
+				Assert.Ignore ("This test requires support for dynamic registration.");
+
+			using var callbacks = new EnumCallbacks ();
+			var exchange = new EnumExchange (callbacks.Exchange);
+			var exchangeSelector = new Selector ("dynamicEnumExchange:output:");
+			Runtime.ConnectMethod (exchange.Method, exchangeSelector);
+			callbacks.ReturnValue = NSImageInterpolation.High;
+			nuint value = 4;
+			var result = ExchangeNativeValues (callbacks.Handle, exchangeSelector.Handle, ref value, out var output);
+			Assert.That (callbacks.ReceivedValue, Is.EqualTo (NSImageInterpolation.Medium), "Dynamic ref input");
+			Assert.That (value, Is.EqualTo ((nuint) 3), "Dynamic ref writeback");
+			Assert.That (output, Is.EqualTo ((nuint) 3), "Dynamic out writeback");
+			Assert.That (result, Is.EqualTo ((nuint) 3), "Dynamic enum return");
+
+			var integer = new Func<nint, nint> (callbacks.Increment);
+			var integerSelector = new Selector ("dynamicInteger:");
+			Runtime.ConnectMethod (integer.Method, integerSelector);
+			Assert.That (InvokeSignedNativeValue (callbacks.Handle, integerSelector.Handle, 41), Is.EqualTo ((nint) 42), "Dynamic integer");
+		}
+
+		delegate NSImageInterpolation EnumExchange (ref NSImageInterpolation value, out NSImageInterpolation output);
+
 #if !XAMCORE_5_0
 		[TestCase (NSImageInterpolation.Default, 0)]
 		[TestCase (NSImageInterpolation.None, 1)]
@@ -160,6 +186,11 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			public NSImageInterpolation ReturnValue { get; set; }
 			public NSImageResizingMode ReceivedResizingMode { get; private set; }
 			public NSImageResizingMode ResizingMode { get; set; }
+
+			public nint Increment (nint value)
+			{
+				return value + 1;
+			}
 
 			[Export ("exchange:output:")]
 			public NSImageInterpolation Exchange (ref NSImageInterpolation value, out NSImageInterpolation output)

@@ -824,8 +824,6 @@ F:UIKit.UILayoutPriority.DragThatCannotResizeScene
 F:UIKit.UILayoutPriority.DragThatCanResizeScene
 F:UIKit.UILayoutPriority.SceneSizeStayPut
 F:UIKit.UIModalPresentationStyle.Automatic
-F:UIKit.UIScrollViewKeyboardDismissMode.InteractiveWithAccessory
-F:UIKit.UIScrollViewKeyboardDismissMode.OnDragWithAccessory
 F:UIKit.UIStatusBarStyle.DarkContent
 F:UIKit.UITableViewStyle.InsetGrouped
 F:UIKit.UITouchPhase.RegionEntered

@@ -2380,7 +2380,6 @@ namespace UIKit {
 
 	// NSInteger -> UIScrollView.h
 	/// <summary>An enumeration whose values specify the mode in which the keyboard is dismissed in a scrollview.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UIScrollView.KeyboardDismissMode" />
 	[Native]
 	[MacCatalyst (13, 1)]
@@ -2391,8 +2390,10 @@ namespace UIKit {
 		OnDrag,
 		/// <summary>The keyboard follows the dragging touch offscreen, and can be pulled up again to cancel the dismissal.</summary>
 		Interactive,
+		/// <summary>Dismisses the keyboard and its input accessory view when dragging begins.</summary>
 		[TV (16, 0)] // Added in Xcode 14.0, but headers and documentation say it's available in iOS 7+ and Mac Catalyst 13.1+ (and tvOS 16.0)
 		OnDragWithAccessory,
+		/// <summary>Moves the keyboard and its input accessory view with the drag. Dragging them back up cancels dismissal.</summary>
 		[TV (16, 0)] // Added in Xcode 14.0, but headers and documentation say it's available in iOS 7+ and Mac Catalyst 13.1+ (and tvOS 16.0)
 		InteractiveWithAccessory,
 	}

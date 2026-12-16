@@ -840,7 +840,6 @@ F:UIKit.UILayoutPriority.DragThatCannotResizeScene
 F:UIKit.UILayoutPriority.DragThatCanResizeScene
 F:UIKit.UILayoutPriority.SceneSizeStayPut
 F:UIKit.UIModalPresentationStyle.Automatic
-F:UIKit.UINavigationItemLargeTitleDisplayMode.Inline
 F:UIKit.UIPressType.PageDown
 F:UIKit.UIPressType.PageUp
 F:UIKit.UIPressType.TVRemoteFourColors

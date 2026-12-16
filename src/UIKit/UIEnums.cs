@@ -3653,7 +3653,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates whether and when large titles are displayed.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UINavigationItemLargeTitleDisplayMode : long {
@@ -3663,6 +3662,7 @@ namespace UIKit {
 		Always,
 		/// <summary>Indicates that large title text is always displayed.</summary>
 		Never,
+		/// <summary>Displays the large title inline and moves leading and center items to the overflow menu. If there is a back button, uses <see cref="Always" /> instead.</summary>
 		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
 		Inline,
 	}

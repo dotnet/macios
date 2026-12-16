@@ -1106,7 +1106,7 @@ namespace Metal {
 		PerPatchControlPoint = 4,
 	}
 
-	/// <summary>The data type of a function argument, as used in the shader language code.</summary>
+	/// <summary>Identifies a type used in Metal shader code or shader reflection.</summary>
 	[Native]
 	public enum MTLDataType : ulong {
 
@@ -1299,48 +1299,67 @@ namespace Metal {
 		/// <summary>Indicates a packed RGBE normalized floating point value with 9 bits each for R, G, and B, with a 5-bit exponent.</summary>
 		[MacCatalyst (13, 1)]
 		[NoMac, TV (14, 5)] Rgb9E5Float = 77,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates a render pipeline state.</summary>
 		[MacCatalyst (13, 1)]
 
 		RenderPipeline = 78,
+		/// <summary>Indicates a compute pipeline state.</summary>
 		[MacCatalyst (13, 1)]
 		ComputePipeline = 79,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates an indirect command buffer.</summary>
 		[MacCatalyst (13, 1)]
 		IndirectCommandBuffer = 80,
 
+		/// <summary>Indicates a signed 64-bit integer.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)] Long = 81,
+		/// <summary>Indicates a vector of two signed 64-bit integers.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)] Long2 = 82,
+		/// <summary>Indicates a vector of three signed 64-bit integers.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)] Long3 = 83,
+		/// <summary>Indicates a vector of four signed 64-bit integers.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)] Long4 = 84,
+		/// <summary>Indicates an unsigned 64-bit integer.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)] ULong = 85,
+		/// <summary>Indicates a vector of two unsigned 64-bit integers.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)] ULong2 = 86,
+		/// <summary>Indicates a vector of three unsigned 64-bit integers.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)] ULong3 = 87,
+		/// <summary>Indicates a vector of four unsigned 64-bit integers.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)] ULong4 = 88,
+		/// <summary>Indicates a table of shader-callable functions.</summary>
 		[MacCatalyst (14, 0)]
 
 		[iOS (14, 0), TV (16, 0)]
 		VisibleFunctionTable = 115,
+		/// <summary>Indicates a table of ray-tracing intersection functions.</summary>
 		[MacCatalyst (14, 0)]
 		[iOS (14, 0), TV (16, 0)]
 		IntersectionFunctionTable = 116,
+		/// <summary>Indicates a ray-tracing acceleration structure built from geometry.</summary>
 		[MacCatalyst (14, 0)]
 		[iOS (14, 0), TV (16, 0)]
 		PrimitiveAccelerationStructure = 117,
+		/// <summary>Indicates a ray-tracing acceleration structure built from instances.</summary>
 		[MacCatalyst (14, 0)]
 		[iOS (14, 0), TV (16, 0)]
 		InstanceAccelerationStructure = 118,
 
+		/// <summary>Indicates a bfloat16 value.</summary>
 		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 		BFloat = 121,
+		/// <summary>Indicates a vector of two bfloat16 values.</summary>
 		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 		BFloat2 = 122,
+		/// <summary>Indicates a vector of three bfloat16 values.</summary>
 		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 		BFloat3 = 123,
+		/// <summary>Indicates a vector of four bfloat16 values.</summary>
 		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 		BFloat4 = 124,
+		/// <summary>Indicates a depth and stencil state object.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		DepthStencilState = 139,
+		/// <summary>Indicates a tensor resource.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		Tensor = 140,
 	}

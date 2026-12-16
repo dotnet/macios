@@ -2292,7 +2292,6 @@ namespace UIKit {
 
 	// NSUInteger -> UICollisionBehavior.h
 	/// <summary>An enumeration whose values specify whether a <see cref="UIKit.UICollisionBehavior" /> detects collisions to boundaries, items, or everything.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	[MacCatalyst (13, 1)]

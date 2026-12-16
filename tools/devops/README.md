@@ -84,8 +84,8 @@ These pipelines are triggered after the main build completes:
 | `run-post-pr-build-tests.yml` | PR build | Run simulator tests after PR build |
 | `run-ci-api-diff.yml` | CI configure stage | Generate API diff for CI |
 | `run-pr-api-diff.yml` | PR configure stage | Generate API diff for PR |
-| `run-post-ci-build-api-scan.yml` | CI build | Run APIScan security checks |
-| `run-post-pr-build-api-scan.yml` | PR build | Run APIScan security checks |
+| `run-post-ci-build-api-scan.yml` | CI build on `main` | Run APIScan security checks |
+| `run-post-pr-build-api-scan.yml` | Disabled | PR APIScan pipeline |
 | `run-post-ci-build-vs-insertion.yml` | CI build | Sign and prepare for VS insertion |
 
 ### 4. VS Insertion Pipeline (`vs-insertion.yml`)
@@ -840,25 +840,7 @@ run-pr-api-diff.yml ────────────────────
                         └─► Upload to VSDrops, post GitHub comment           │
                                                                              │
 run-post-pr-build-api-scan.yml ──────────────────────────────────────────────┘
-│
-└─► extends: templates/pipelines/run-api-scan.yml
-    │
-    ├─► Stage: configure_build
-    │   └─► templates/common/configure.yml
-    │
-    └─► Stage: governance_checks
-        └─► templates/governance/stage.yml
-            │   strategy: matrix from APISCAN_MATRIX
-            │
-            └─► Job: apiscan
-                └─► templates/governance/apiscan.yml
-                    ├─► templates/common/checkout.yml
-                    ├─► Download: not-signed-package
-                    ├─► scripts/prepare_workload_apiscan.ps1
-                    ├─► APIScan@2 task
-                    ├─► PublishSecurityAnalysisLogs@3
-                    ├─► SdtReport@2
-                    └─► TSAUpload@2
+└─► Disabled
 ```
 
 ### Legend

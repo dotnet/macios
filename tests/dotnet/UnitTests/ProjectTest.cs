@@ -3402,19 +3402,26 @@ namespace Xamarin.Tests {
 			var config = "Debug";
 			var runtimeIdentifierInfix = $"/{runtimeIdentifiers}/";
 			var warnings = BinLog.GetBuildLogWarnings (rv.BinLogPath)
-								.FilterWarnings (platform);
+								.FilterWarnings (platform)
+								.Select (warning => {
+									if (Path.GetFileName (warning.File) != "Xamarin.Shared.targets")
+										return warning;
+									var clone = warning.Clone ();
+									clone.File = "Xamarin.Shared.targets";
+									return clone;
+								});
 			var expectedWarnings = new ExpectedBuildMessage [] {
 				new ExpectedBuildMessage ($"ILC", $"MonoTouchFixtures.ObjCRuntime.ClassTest.GetHandle(): Using member 'System.Type.MakeArrayType()' which has 'RequiresDynamicCodeAttribute' can break functionality when AOT compiling. The code for an array of the specified type might not be available."),
-				new ExpectedBuildMessage ($"MSBuild", $"The type Bindings.Test.Protocol.P2 has a [Protocol] and a [BaseType] attribute, but no [Model] attribute. This is likely incorrect; either remove the [BaseType] attribute, or add a [Model] attribute."),
-				new ExpectedBuildMessage ($"MSBuild", $"The type Bindings.Test.ProtocolWithBlockProperties has a [Protocol] and a [BaseType] attribute, but no [Model] attribute. This is likely incorrect; either remove the [BaseType] attribute, or add a [Model] attribute."),
-				new ExpectedBuildMessage ($"MSBuild", $"[NullAllowed] should not be used on methods, like 'Element GetElement(Key)', but only on properties, parameters and return values."),
-				new ExpectedBuildMessage ($"MSBuild", $"[NullAllowed] should not be used on methods, like 'Foundation.NSEnumerator`1[Element] GetEnumerator()', but only on properties, parameters and return values."),
-				new ExpectedBuildMessage ($"MSBuild", $"It's not safe to remove the dynamic registrar, because monotouchtest references 'ObjCRuntime.Runtime.ConnectMethod (System.Reflection.MethodInfo, ObjCRuntime.Selector)'."),
-				new ExpectedBuildMessage ($"MSBuild", $"It's not safe to remove the dynamic registrar, because monotouchtest references 'ObjCRuntime.Runtime.ConnectMethod (System.Type, System.Reflection.MethodInfo, Foundation.ExportAttribute)'."),
-				new ExpectedBuildMessage ($"MSBuild", $"It's not safe to remove the dynamic registrar, because monotouchtest references 'ObjCRuntime.Runtime.ConnectMethod (System.Type, System.Reflection.MethodInfo, ObjCRuntime.Selector)'."),
-				new ExpectedBuildMessage ($"MSBuild", $"It's not safe to remove the dynamic registrar, because monotouchtest references 'ObjCRuntime.Runtime.RegisterAssembly (System.Reflection.Assembly)'."),
-				new ExpectedBuildMessage ($"MSBuild", $"Export attributes cannot be removed because the managed registrar must use Runtime.GetBlockWrapperCreator."),
-				new ExpectedBuildMessage ($"MSBuild", $"Export attributes cannot be removed because the managed registrar must use RegistrarHelper.GetBlockForDelegate."),
+				new ExpectedBuildMessage ($"Xamarin.Shared.targets", $"The type Bindings.Test.Protocol.P2 has a [Protocol] and a [BaseType] attribute, but no [Model] attribute. This is likely incorrect; either remove the [BaseType] attribute, or add a [Model] attribute."),
+				new ExpectedBuildMessage ($"Xamarin.Shared.targets", $"The type Bindings.Test.ProtocolWithBlockProperties has a [Protocol] and a [BaseType] attribute, but no [Model] attribute. This is likely incorrect; either remove the [BaseType] attribute, or add a [Model] attribute."),
+				new ExpectedBuildMessage ($"Xamarin.Shared.targets", $"[NullAllowed] should not be used on methods, like 'Element GetElement(Key)', but only on properties, parameters and return values."),
+				new ExpectedBuildMessage ($"Xamarin.Shared.targets", $"[NullAllowed] should not be used on methods, like 'Foundation.NSEnumerator`1[Element] GetEnumerator()', but only on properties, parameters and return values."),
+				new ExpectedBuildMessage ($"Xamarin.Shared.targets", $"It's not safe to remove the dynamic registrar, because monotouchtest references 'ObjCRuntime.Runtime.ConnectMethod (System.Reflection.MethodInfo, ObjCRuntime.Selector)'."),
+				new ExpectedBuildMessage ($"Xamarin.Shared.targets", $"It's not safe to remove the dynamic registrar, because monotouchtest references 'ObjCRuntime.Runtime.ConnectMethod (System.Type, System.Reflection.MethodInfo, Foundation.ExportAttribute)'."),
+				new ExpectedBuildMessage ($"Xamarin.Shared.targets", $"It's not safe to remove the dynamic registrar, because monotouchtest references 'ObjCRuntime.Runtime.ConnectMethod (System.Type, System.Reflection.MethodInfo, ObjCRuntime.Selector)'."),
+				new ExpectedBuildMessage ($"Xamarin.Shared.targets", $"It's not safe to remove the dynamic registrar, because monotouchtest references 'ObjCRuntime.Runtime.RegisterAssembly (System.Reflection.Assembly)'."),
+				new ExpectedBuildMessage ($"Xamarin.Shared.targets", $"Export attributes cannot be removed because the managed registrar must use Runtime.GetBlockWrapperCreator."),
+				new ExpectedBuildMessage ($"Xamarin.Shared.targets", $"Export attributes cannot be removed because the managed registrar must use RegistrarHelper.GetBlockForDelegate."),
 				new ExpectedBuildMessage ($"tests/bindings-test/RegistrarBindingTest.cs", $"Unable to locate the block to delegate conversion method for the method System.Void Xamarin.BindingTests.RegistrarBindingTest/FakePropertyBlock::set_MyOptionalProperty(Bindings.Test.SimpleCallback)'s parameter #1."),
 				new ExpectedBuildMessage ($"tests/bindings-test/RegistrarBindingTest.cs", $"Unable to locate the block to delegate conversion method for the method System.Void Xamarin.BindingTests.RegistrarBindingTest/FakePropertyBlock::set_MyOptionalStaticProperty(Bindings.Test.SimpleCallback)'s parameter #1."),
 				new ExpectedBuildMessage ($"tests/bindings-test/RegistrarBindingTest.cs", $"Unable to locate the block to delegate conversion method for the method System.Void Xamarin.BindingTests.RegistrarBindingTest/FakePropertyBlock::set_MyRequiredProperty(Bindings.Test.SimpleCallback)'s parameter #1."),

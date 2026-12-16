@@ -1981,7 +1981,6 @@ namespace UIKit {
 	// Sum of UITextStorageDirection and UITextLayoutDirection 
 	// NSInteger -> UITextInput.h
 	/// <summary>An enumeration of values that specify text direction.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UITextStorageDirection" />
 	/// <altmember cref="UIKit.UITextLayoutDirection" />
 	[Native]

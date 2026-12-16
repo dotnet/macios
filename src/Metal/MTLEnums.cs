@@ -1413,11 +1413,11 @@ namespace Metal {
 	[Deprecated (PlatformName.MacCatalyst, 17, 0)]
 	[Native]
 	public enum MTLArgumentAccess : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The shader can read from the argument but cannot write to it.</summary>
 		ReadOnly,
-		/// <summary>To be added.</summary>
+		/// <summary>The shader can read from and write to the argument.</summary>
 		ReadWrite,
-		/// <summary>To be added.</summary>
+		/// <summary>The shader can write to the argument but cannot read from it.</summary>
 		WriteOnly,
 	}
 #endif

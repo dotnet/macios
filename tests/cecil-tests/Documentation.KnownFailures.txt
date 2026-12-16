@@ -461,10 +461,6 @@ F:Foundation.NSLinguisticTag.Verb
 F:Foundation.NSLinguisticTag.Whitespace
 F:Foundation.NSLinguisticTag.Word
 F:Foundation.NSLinguisticTag.WordJoiner
-F:Foundation.NSNumberFormatterStyle.CurrencyAccountingStyle
-F:Foundation.NSNumberFormatterStyle.CurrencyIsoCodeStyle
-F:Foundation.NSNumberFormatterStyle.CurrencyPluralStyle
-F:Foundation.NSNumberFormatterStyle.OrdinalStyle
 F:Foundation.NSRegularExpressionOptions.UseUnixLineSeparators
 F:Foundation.NSUrlBookmarkCreationOptions.CreationWithoutImplicitSecurityScope
 F:Foundation.NSUrlBookmarkResolutionOptions.WithoutImplicitStartAccessing

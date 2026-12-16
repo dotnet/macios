@@ -1196,28 +1196,31 @@ namespace Foundation {
 		OptionsResolvesNaturalAlignmentWithBaseWritingDirection = (1L << 9),
 	}
 
-	/// <summary>An enumeration of formats that can be used with numbers.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies how an <see cref="NSNumberFormatter" /> represents numbers.</summary>
 	[Native]
 	public enum NSNumberFormatterStyle : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Formats numbers without a specialized style.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Formats numbers with locale-specific decimal and grouping separators, such as <c>1,234.5</c> in US English.</summary>
 		Decimal = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Formats a monetary amount with the currency symbol, such as <c>$42.00</c> in US English.</summary>
 		Currency = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Formats a number as a percentage, such as <c>25%</c> for <c>0.25</c> in US English.</summary>
 		Percent = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Formats a number in scientific notation, such as <c>1.2E3</c> in US English.</summary>
 		Scientific = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Spells out the number in the formatter's locale, such as "forty-two" in English.</summary>
 		SpellOut = 5,
+		/// <summary>Formats an ordinal number, such as <c>42nd</c> in English.</summary>
 		[MacCatalyst (13, 1)]
 		OrdinalStyle = 6,
+		/// <summary>Formats a monetary amount with its ISO 4217 currency code instead of a currency symbol.</summary>
 		[MacCatalyst (13, 1)]
 		CurrencyIsoCodeStyle = 8,
+		/// <summary>Formats a monetary amount with a localized currency name, using the appropriate plural form, such as "42.00 US dollars" in US English.</summary>
 		[MacCatalyst (13, 1)]
 		CurrencyPluralStyle = 9,
+		/// <summary>Formats a monetary amount using local accounting conventions, such as parentheses for negative amounts in US English.</summary>
 		[MacCatalyst (13, 1)]
 		CurrencyAccountingStyle = 10,
 	}

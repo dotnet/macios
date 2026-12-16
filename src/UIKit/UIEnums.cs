@@ -2107,7 +2107,6 @@ namespace UIKit {
 
 	// NSInteger -> UICollectionViewFlowLayout.h
 	/// <summary>An enumeration of values used in flow layouts to specify which axis is being constrained.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UILayoutConstraintAxis : long {

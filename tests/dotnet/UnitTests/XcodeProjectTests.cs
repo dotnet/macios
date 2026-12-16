@@ -211,8 +211,9 @@ namespace Xamarin.Tests {
 			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_BuildXcodeProjects", "Deleted synchronized source");
 			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName, mode: "true");
 
-			var appDir = Cache.CreateTemporaryDirectory ($"{TestName}App");
-			DotNet.AssertNew (appDir, "ios", name: "Consumer");
+			var appParentDir = Cache.CreateTemporaryDirectory ($"{TestName}App");
+			DotNet.AssertNew (appParentDir, "ios", name: "Consumer");
+			var appDir = Path.Combine (appParentDir, "Consumer");
 			var appProject = Path.Combine (appDir, "Consumer.csproj");
 			var assembly = Path.Combine (testDir, "bin", "Debug", ApplePlatform.iOS.ToFramework (), $"{TestName}.dll");
 			File.WriteAllText (appProject, File.ReadAllText (appProject).Replace ("</Project>", $"""

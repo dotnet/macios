@@ -3285,7 +3285,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates safe area inset adjustment behaviors.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIScrollViewContentInsetAdjustmentBehavior : long {

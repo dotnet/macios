@@ -1218,7 +1218,6 @@ namespace UIKit {
 
 	// NSInteger -> UIViewController.h
 	/// <summary> An enumeration of values used to specify the transition style of presented <see cref="UIKit.UIViewController" />s.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIModalTransitionStyle : long {

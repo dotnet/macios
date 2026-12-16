@@ -1392,6 +1392,7 @@ namespace UIKit {
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'LightContent' instead.")]
 		BlackOpaque = 2,
 
+		/// <summary>Dark status bar content for use on a light background.</summary>
 		[MacCatalyst (13, 1)]
 		DarkContent = 3,
 	}

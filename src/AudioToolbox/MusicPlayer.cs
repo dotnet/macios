@@ -91,7 +91,6 @@ namespace AudioToolbox {
 
 	// typedef UInt32 -> MusicPlayer.h
 	/// <summary>Can be used to specify that an existing file should be erased when creating a new file. Used with the <see cref="AudioToolbox.MusicSequence.CreateFile(Foundation.NSUrl,AudioToolbox.MusicSequenceFileTypeID,AudioToolbox.MusicSequenceFileFlags,System.UInt16)" /> method.</summary>
-	///     <remarks>To be added.</remarks>
 	[Flags]
 	public enum MusicSequenceFileFlags {
 		/// <summary>Indicates that the existing file should not be erased.</summary>

@@ -634,9 +634,11 @@ namespace Xamarin.Tests {
 
 			// A 'ditto' that ignores '--arch', like the one in macOS 27.0, and copies universal binaries unchanged.
 			var ditto = Path.Combine (Cache.CreateTemporaryDirectory (), "ditto");
+			var copyMarker = ditto + ".framework-test5-copied";
 			File.WriteAllText (ditto,
 				"""
 				#!/bin/bash
+				set -e
 				args=()
 				while [ $# -gt 0 ]; do
 					if [ "$1" = "--arch" ]; then
@@ -646,6 +648,9 @@ namespace Xamarin.Tests {
 						shift
 					fi
 				done
+				case "${args[1]%/}" in
+					*/FrameworkTest5.framework) touch "$0.framework-test5-copied" ;;
+				esac
 				exec /usr/bin/ditto "${args[@]}"
 				""");
 			File.SetUnixFileMode (ditto, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
@@ -661,17 +666,17 @@ namespace Xamarin.Tests {
 			properties ["SkipLibraryThinning"] = "true";
 			DotNet.AssertBuild (projectPath, properties);
 			Assert.That (ReadArchitectures (), Is.EquivalentTo (unthinnedArchitectures), "Initial build without thinning");
+			Assert.That (copyMarker, Does.Exist, "Framework was copied on the initial build");
 			var unthinnedBinary = File.ReadAllBytes (framework);
 
 			properties.Remove ("SkipLibraryThinning");
 			DotNet.AssertBuild (projectPath, properties);
 			Assert.That (ReadArchitectures (), Is.EquivalentTo (thinnedArchitectures), "Thinning enabled");
 
+			File.Delete (copyMarker);
 			File.WriteAllBytes (framework, unthinnedBinary);
-			var rebuild = DotNet.AssertBuild (projectPath, properties);
-			Assert.That (BinLog.ReadBuildEvents (rebuild.BinLogPath).OfType<Microsoft.Build.Framework.TargetSkippedEventArgs> (),
-				Has.Some.Matches<Microsoft.Build.Framework.TargetSkippedEventArgs> (v => v.TargetName == "_CopyDirectoriesToBundle" && v.SkipReason == Microsoft.Build.Framework.TargetSkipReason.OutputsUpToDate),
-				"Frameworks were not recopied");
+			DotNet.AssertBuild (projectPath, properties);
+			Assert.That (copyMarker, Does.Not.Exist, "Framework was not recopied");
 			Assert.That (ReadArchitectures (), Is.EquivalentTo (thinnedArchitectures), "Already-copied framework was thinned");
 
 			properties ["SkipLibraryThinning"] = "true";

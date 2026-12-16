@@ -1882,6 +1882,7 @@ namespace AVFoundation {
 		NotifyOthersOnDeactivation = 1uL << 0,
 	}
 
+	/// <summary>Indicates whether the app or the system deactivated the audio session.</summary>
 	[NoMac]
 	[iOS (27, 0), TV (27, 0), MacCatalyst (27, 0)]
 	[Native]

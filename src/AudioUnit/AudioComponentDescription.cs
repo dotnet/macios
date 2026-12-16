@@ -44,7 +44,7 @@ namespace AudioUnit {
 		MusicDevice = 0x61756d75, // 'aumu'
 		/// <summary>An effect audio unit that also processes MIDI control messages.</summary>
 		MusicEffect = 0x61756d66, // 'aumf'
-		/// <summary>A format converter audio unit. See <see cref="AudioTypeConverter" /> for converter subtypes and <see cref="AudioTypeMixer.MultiSplitter" /> for the MultiSplitter mixer.</summary>
+		/// <summary>A format converter audio unit. See <see cref="AudioTypeConverter" /> for its subtypes. MultiSplitter is a <see cref="AudioTypeMixer.MultiSplitter">mixer</see>.</summary>
 		FormatConverter = 0x61756663, // 'aufc'
 		/// <summary>An effect audio unit, such as a delay or a reverb. Some of Apple's subtypes for this type are listed in <see cref="AudioTypeEffect" />.</summary>
 		Effect = 0x61756678, // 'aufx'
@@ -164,7 +164,8 @@ namespace AudioUnit {
 		/// <summary>Indicates an audio unit that handles round trip AAC data.</summary>
 		RoundTripAAC = 0x72616163, // 'raac'
 #if !XAMCORE_5_0
-		/// <summary>Identifies the <see cref="AudioTypeMixer.MultiSplitter" /> mixer. This value is retained for compatibility.</summary>
+		/// <summary>A legacy alias for <see cref="AudioTypeMixer.MultiSplitter" />.</summary>
+		[Obsolete ("Use 'AudioTypeMixer.MultiSplitter' instead.")]
 		MultiSplitter = (int) AudioTypeMixer.MultiSplitter,
 #endif
 #if MONOMAC
@@ -417,7 +418,7 @@ namespace AudioUnit {
 		public static AudioComponentDescription CreateConverter (AudioTypeConverter converter)
 		{
 #if !XAMCORE_5_0
-			if (converter == AudioTypeConverter.MultiSplitter)
+			if (converter == (AudioTypeConverter) AudioTypeMixer.MultiSplitter)
 				return CreateMixer (AudioTypeMixer.MultiSplitter);
 #endif
 

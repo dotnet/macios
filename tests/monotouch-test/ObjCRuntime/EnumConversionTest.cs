@@ -50,7 +50,7 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			Assert.That (output, Is.EqualTo ((nuint) 3), "Dynamic out writeback");
 			Assert.That (result, Is.EqualTo ((nuint) 3), "Dynamic enum return");
 
-			var integer = new Func<nint, nint> (callbacks.Increment);
+			var integer = new Func<long, long> (callbacks.Increment);
 			var integerSelector = new Selector ("dynamicInteger:");
 			Runtime.ConnectMethod (integer.Method, integerSelector);
 			Assert.That (InvokeSignedNativeValue (callbacks.Handle, integerSelector.Handle, 41), Is.EqualTo ((nint) 42), "Dynamic integer");
@@ -187,7 +187,7 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			public NSImageResizingMode ReceivedResizingMode { get; private set; }
 			public NSImageResizingMode ResizingMode { get; set; }
 
-			public nint Increment (nint value)
+			public long Increment (long value)
 			{
 				return value + 1;
 			}

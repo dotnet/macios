@@ -2003,7 +2003,6 @@ namespace UIKit {
 
 	// NSInteger -> UITextInput.h
 	/// <summary>An enumeration of values that specify the granularity of a text range .</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UITextInputStringTokenizer" />
 	/// <altmember cref="UIKit.UITextInputTokenizer" />
 	[Native]

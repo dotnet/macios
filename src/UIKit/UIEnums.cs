@@ -3317,7 +3317,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates smart quote conversion behavior.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UITextSmartQuotesType : long {

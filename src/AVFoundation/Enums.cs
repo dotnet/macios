@@ -96,13 +96,12 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Video capture orientation.</summary>
-	/// <remarks>To be added.</remarks>
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[NoTV]
 	[Native]
 	// NSInteger - AVCaptureSession.h
 	public enum AVCaptureVideoOrientation : long {
-		/// <summary>Portrait</summary>
+		/// <summary>Portrait orientation.</summary>
 		Portrait = 1,
 		/// <summary>Portrait, upside down.</summary>
 		PortraitUpsideDown,

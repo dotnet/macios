@@ -1,3 +1,4 @@
+using System.ComponentModel;
 
 namespace Photos {
 	// NSInteger -> PHImageManager.h
@@ -307,10 +308,13 @@ namespace Photos {
 		/// <summary>A spatial photo or video.</summary>
 		[TV (16, 0), Mac (13, 0), iOS (16, 0), MacCatalyst (16, 0)]
 		SpatialMedia = (1 << 10),
+#if !XAMCORE_5_0
 		/// <summary>An obsolete name for <see cref="SpatialMedia" />.</summary>
 		[TV (16, 0), Mac (13, 0), iOS (16, 0), MacCatalyst (16, 0)]
 		[Obsolete ("Use 'SpatialMedia' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		SmartAlbumSpatial = SpatialMedia,
+#endif
 		/// <summary>A streaming video.</summary>
 		VideoStreamed = (1 << 16),
 		/// <summary>A video recorded at a frame rate greater than 30FPS.</summary>

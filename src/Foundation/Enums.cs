@@ -153,11 +153,11 @@ namespace Foundation {
 		[Field ("NSStringTransformFullwidthToHalfwidth")]
 		FullwidthToHalfwidth,
 
-		/// <summary>Converts characters into hexadecimal XML character references.</summary>
+		/// <summary>Converts characters such as accented letters into hexadecimal XML character references. Printable ASCII, including XML markup characters, is unchanged.</summary>
 		[Field ("NSStringTransformToXMLHex")]
 		ToXmlHex,
 
-		/// <summary>Converts characters into escape sequences containing their Unicode names.</summary>
+		/// <summary>Converts characters such as accented letters into escape sequences containing their Unicode names. Printable ASCII is unchanged.</summary>
 		[Field ("NSStringTransformToUnicodeName")]
 		ToUnicodeName,
 

@@ -1874,26 +1874,25 @@ namespace AudioToolbox {
 		TimeRunning = 1 << 1,
 	}
 
-	/// <summary>Enumerates MPEG-4 audio data types.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Identifiers for MPEG-4 audio object types.</summary>
 	public enum MPEG4ObjectID { // long
-		/// <summary>MPEG-4 MAIN audio profile AAC Main.</summary>
+		/// <summary>AAC Main.</summary>
 		AacMain = 1,
-		/// <summary>MPEG-4 MAIN audio profile AAC LC.</summary>
+		/// <summary>Low Complexity AAC (AAC-LC).</summary>
 		AacLc = 2,
-		/// <summary>MPEG-4 main audio profile AAC SSR.</summary>
+		/// <summary>AAC Scalable Sample Rate (SSR).</summary>
 		AacSsr = 3,
-		/// <summary>MPEG-4 main audio profile AAC Ltp..</summary>
+		/// <summary>AAC Long Term Prediction (LTP).</summary>
 		AacLtp = 4,
-		/// <summary>MPEG-4 high efficiency profile AAC SBR.</summary>
+		/// <summary>Spectral Band Replication (SBR), as used in High Efficiency AAC.</summary>
 		AacSbr = 5,
-		/// <summary>MPEG-4 high quality audio profile AAC Scalable.</summary>
+		/// <summary>AAC Scalable.</summary>
 		AacScalable = 6,
-		/// <summary>MPEG-4 natural audio profile TwinVQ.</summary>
+		/// <summary>Transform-domain Weighted Interleave Vector Quantization (TwinVQ).</summary>
 		TwinVq = 7,
-		/// <summary>MPEG-4 speech audio profile CELP.</summary>
+		/// <summary>Code-Excited Linear Prediction (CELP) speech coding.</summary>
 		Celp = 8,
-		/// <summary>MPEG-4 main audio profile HVXC.</summary>
+		/// <summary>Harmonic Vector Excitation Coding (HVXC) for speech.</summary>
 		Hvxc = 9,
 	}
 

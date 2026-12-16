@@ -33,31 +33,29 @@ using CoreFoundation;
 
 namespace AudioToolbox {
 
-#if !__MACOS__
-	/// <summary>An enumeration whose values can be returned by the <see cref="AVAudioSession.SetActive(System.Boolean,AVAudioSessionSetActiveOptions)" /> method.</summary>
-#endif
+	/// <summary>Status codes returned by the legacy audio session API.</summary>
 	public enum AudioSessionErrors { // Implictly cast to OSType 
-		/// <summary>To be added.</summary>
+		/// <summary>The operation succeeded.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The audio session API has not been initialized.</summary>
 		NotInitialized = 0x21696e69, // '!ini',
-		/// <summary>To be added.</summary>
+		/// <summary>The audio session API was initialized more than once.</summary>
 		AlreadyInitialized = 0x696e6974, // 'init',
-		/// <summary>To be added.</summary>
+		/// <summary>Audio session initialization failed.</summary>
 		InitializationError = 0x696e693f, // 'ini?',
-		/// <summary>To be added.</summary>
+		/// <summary>The property, its value, or the requested way of accessing it is not supported.</summary>
 		UnsupportedPropertyError = 0x7074793f, // 'pty?',
-		/// <summary>To be added.</summary>
+		/// <summary>The property data has the wrong size.</summary>
 		BadPropertySizeError = 0x2173697a, // '!siz',
-		/// <summary>To be added.</summary>
+		/// <summary>The operation requires an active audio session.</summary>
 		NotActiveError = 0x21616374, // '!act',
-		/// <summary>To be added.</summary>
+		/// <summary>The required audio hardware is unavailable.</summary>
 		NoHardwareError = 0x6e6f6877, // 'nohw'
-		/// <summary>To be added.</summary>
+		/// <summary>The audio session's category does not support the operation, or the session is inactive.</summary>
 		IncompatibleCategory = 0x21636174, // '!cat'
-		/// <summary>To be added.</summary>
+		/// <summary>The operation requires an explicitly set audio session category, but none was set.</summary>
 		NoCategorySet = 0x3f636174, // '?cat'
-		/// <summary>To be added.</summary>
+		/// <summary>The audio session encountered an unspecified error.</summary>
 		UnspecifiedError = 0x77686371, // 'what'
 	}
 

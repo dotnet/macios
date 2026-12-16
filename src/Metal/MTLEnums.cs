@@ -1512,19 +1512,19 @@ namespace Metal {
 		[NoTV, NoMac, NoMacCatalyst]
 		iOS_GPUFamily4_v1 = 11,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The iOS GPU Family 1 v5 feature set.</summary>
 		[NoTV, NoMac, NoMacCatalyst]
 		iOS_GPUFamily1_v5 = 12,
-		/// <summary>To be added.</summary>
+		/// <summary>The iOS GPU Family 2 v5 feature set.</summary>
 		[NoTV, NoMac, NoMacCatalyst]
 		iOS_GPUFamily2_v5 = 13,
-		/// <summary>To be added.</summary>
+		/// <summary>The iOS GPU Family 3 v4 feature set.</summary>
 		[NoTV, NoMac, NoMacCatalyst]
 		iOS_GPUFamily3_v4 = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>The iOS GPU Family 4 v2 feature set.</summary>
 		[NoTV, NoMac, NoMacCatalyst]
 		iOS_GPUFamily4_v2 = 15,
-		/// <summary>To be added.</summary>
+		/// <summary>The iOS GPU Family 5 v1 feature set.</summary>
 		[NoTV, NoMac, NoMacCatalyst]
 		iOS_GPUFamily5_v1 = 16,
 
@@ -1547,10 +1547,12 @@ namespace Metal {
 		[NoMacCatalyst]
 		macOS_GPUFamily1_v3 = 10003,
 
+		/// <summary>The macOS GPU Family 1 v4 feature set.</summary>
 		[NoiOS, NoTV]
 		[NoMacCatalyst]
 		macOS_GPUFamily1_v4 = 10004,
 
+		/// <summary>The macOS GPU Family 2 v1 feature set.</summary>
 		[NoiOS, NoTV]
 		[NoMacCatalyst]
 		macOS_GPUFamily2_v1 = 10005,
@@ -1564,24 +1566,26 @@ namespace Metal {
 		[NoiOS, NoMac]
 		tvOS_GPUFamily1_v1 = 30000,
 
-		/// <summary>The TVOS GPU Family 1 v2 feature set.</summary>
+		/// <summary>The tvOS GPU Family 1 v2 feature set.</summary>
 		[NoiOS, NoMac]
 		[NoMacCatalyst]
 		tvOS_GPUFamily1_v2 = 30001,
 
+		/// <summary>The tvOS GPU Family 1 v3 feature set.</summary>
 		[NoiOS, NoMac]
 		[NoMacCatalyst]
 		tvOS_GPUFamily1_v3 = 30002,
 
-		/// <summary>The TVOS GPU Family 2 v1 feature set.</summary>
+		/// <summary>The tvOS GPU Family 2 v1 feature set.</summary>
 		[NoiOS, NoMac]
 		[NoMacCatalyst]
 		tvOS_GPUFamily2_v1 = 30003,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The tvOS GPU Family 1 v4 feature set.</summary>
 		[NoiOS, NoMac]
 		[NoMacCatalyst]
 		tvOS_GPUFamily1_v4 = 30004,
+		/// <summary>The tvOS GPU Family 2 v2 feature set.</summary>
 		[NoiOS, NoMac]
 		[NoMacCatalyst]
 		tvOS_GPUFamily2_v2 = 30005,

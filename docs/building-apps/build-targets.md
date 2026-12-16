@@ -18,11 +18,9 @@ Removes build outputs for the selected configuration and target framework,
 including native build caches and binding resource packages. NuGet restore
 files in the base intermediate directory are preserved.
 
-For app projects, specifying `RuntimeIdentifier` cleans that runtime identifier.
-Specifying `RuntimeIdentifiers` also cleans each runtime-specific inner build.
-When neither property is specified and the SDK selects a default runtime
-identifier, `Clean` also cleans the other supported runtime identifiers for the
-platform, including outputs from a previously selected IDE device.
+For app projects, `Clean` removes build outputs for `RuntimeIdentifier`, or for
+each runtime identifier in `RuntimeIdentifiers`. If neither property is set,
+it removes build outputs for the SDK's default runtime identifier(s).
 
 ```dotnetcli
 dotnet clean MyApp.csproj -c Debug

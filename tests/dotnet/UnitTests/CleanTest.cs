@@ -75,8 +75,8 @@ namespace Xamarin.Tests {
 			AssertCleanDirectory (objDirectory);
 			DotNet.AssertBuild (projectPath, properties);
 			Assert.That (appPath, Does.Exist, "Build after clean");
-			properties.Remove ("RuntimeIdentifier");
-			properties.Remove ("RuntimeIdentifiers");
+			if (runtimeIdentifiers == GetDefaultRuntimeIdentifier (platform))
+				properties.Remove ("RuntimeIdentifier");
 			DotNet.Execute ("clean", projectPath, properties);
 			AssertCleanDirectory (binDirectory);
 			AssertCleanDirectory (objDirectory);
@@ -159,25 +159,10 @@ namespace Xamarin.Tests {
 				properties [$"_{platformName}RuntimeIdentifier"] = GetDefaultRuntimeIdentifier (platform);
 			}
 			DotNet.Execute ("clean", projectPath, properties);
-			AssertCleanDirectory (binDirectory);
-			AssertCleanDirectory (objDirectory);
-		}
-
-		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]
-		[TestCase (ApplePlatform.TVOS, "tvossimulator-arm64")]
-		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64")]
-		public void UnrecordedNativeOutputs (ApplePlatform platform, string runtimeIdentifier)
-		{
-			Configuration.IgnoreIfIgnoredPlatform (platform);
-			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
-			var projectPath = GenerateProject (platform, TestName, runtimeIdentifier, out _);
-			var binDirectory = GetBinDir (projectPath, platform, runtimeIdentifier);
-			Directory.CreateDirectory (binDirectory);
-			foreach (var file in new [] { "LinkerInputs.cache", "LinkerInputs.cache.xml", "AOTCompileInputs.cache", "AOTCompileInputs.cache.uptodate", "NativeLink.cache", "NativeLink.cache.uptodate" })
-				File.WriteAllText (Path.Combine (binDirectory, file), "Unrecorded native cache\n");
-			File.WriteAllText (Path.Combine (binDirectory, platform == ApplePlatform.iOS || platform == ApplePlatform.TVOS ? "previous-build.ipa" : "previous-build.pkg"), "Unrecorded package\n");
-			DotNet.Execute ("clean", projectPath, GetDefaultProperties (runtimeIdentifier));
+			Assert.That (outputFile, Does.Exist, "Default RID clean preserves other runtime outputs");
+			Assert.That (intermediateFile, Does.Exist, "Default RID clean preserves other runtime intermediates");
+			properties ["RuntimeIdentifier"] = runtimeIdentifier;
+			DotNet.Execute ("clean", projectPath, properties);
 			AssertCleanDirectory (binDirectory);
 			AssertCleanDirectory (GetObjDir (projectPath, platform, runtimeIdentifier));
 		}

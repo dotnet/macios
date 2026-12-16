@@ -40,14 +40,13 @@ using AudioFileStreamID = System.IntPtr;
 
 namespace AudioToolbox {
 
-	/// <summary>An enumeration whose values flag whether a <see cref="AudioToolbox.AudioFileStreamProperty" /> is cached.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Flags used to report or request caching of an <see cref="AudioFileStreamProperty" /> value.</summary>
 	[Flags]
 	[NativeName ("AudioFileStreamPropertyFlags")]
 	public enum AudioFileStreamPropertyFlag { // UInt32 in AudioFileStream_PropertyListenerProc
-		/// <summary>To be added.</summary>
+		/// <summary>The property value is cached and can be retrieved after the property callback returns.</summary>
 		PropertyIsCached = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Requests that the parser cache the property data until the full value is available.</summary>
 		CacheProperty = 2,
 	}
 

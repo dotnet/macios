@@ -544,7 +544,6 @@ namespace UIKit {
 
 	// NSInteger -> UIStringDrawing.h
 	/// <summary>An enumeration that specifies text baseline alignment.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIBaselineAdjustment : long {

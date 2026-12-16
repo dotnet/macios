@@ -2880,7 +2880,6 @@ namespace UIKit {
 
 	// note [Native] since it maps to UIFontWeightConstants fields (CGFloat)
 	/// <summary>Enumerates font weights.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	public enum UIFontWeight {
 		/// <summary>A very light weight.</summary>
@@ -2899,7 +2898,7 @@ namespace UIKit {
 		Bold,
 		/// <summary>A heavy weight.</summary>
 		Heavy,
-		/// <summary>To be added.</summary>
+		/// <summary>The heaviest of the predefined font weights.</summary>
 		Black,
 	}
 

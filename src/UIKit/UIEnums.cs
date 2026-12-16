@@ -1924,7 +1924,6 @@ namespace UIKit {
 
 	// NSInteger -> UIPageViewController.h
 	/// <summary>An enumeration indicating the transition style of a <see cref="UIKit.UIPageViewController" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIPageViewControllerTransitionStyle : long {

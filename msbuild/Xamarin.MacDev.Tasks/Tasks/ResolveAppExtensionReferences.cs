@@ -56,7 +56,7 @@ namespace Xamarin.MacDev.Tasks {
 					try {
 						plist = PDictionary.OpenFile (manifestPath);
 					} catch (Exception ex) {
-						Log.LogError (MSBStrings.E0010, manifestPath, ex.Message);
+						Log.LogError (10, manifestPath, MSBStrings.E0010, manifestPath, ex.Message);
 						continue;
 					}
 

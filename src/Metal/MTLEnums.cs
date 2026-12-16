@@ -162,16 +162,16 @@ namespace Metal {
 	/// <summary>The action to be performed at the end of a rendering pass.</summary>
 	[Native]
 	public enum MTLStoreAction : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Does not preserve the attachment contents after the render pass.</summary>
 		DontCare,
-		/// <summary>To be added.</summary>
+		/// <summary>Preserves the attachment contents.</summary>
 		Store,
-		/// <summary>To be added.</summary>
+		/// <summary>Resolves the multisample attachment into its resolve texture without preserving the multisample contents.</summary>
 		MultisampleResolve,
-		/// <summary>To be added.</summary>
+		/// <summary>Preserves the multisample attachment and resolves it into its resolve texture.</summary>
 		[MacCatalyst (13, 1)]
 		StoreAndMultisampleResolve,
-		/// <summary>To be added.</summary>
+		/// <summary>Defers the decision to the render command encoder. Set the actual action before ending encoding.</summary>
 		[MacCatalyst (13, 1)]
 		Unknown,
 		/// <summary>Indicates that data will be stored in a way that does not consider the sample position.</summary>

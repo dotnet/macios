@@ -1607,18 +1607,17 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates reasons for dropped capture data.</summary>
-	/// <remarks>To be added.</remarks>
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]
 	public enum AVCaptureOutputDataDroppedReason : long {
 		/// <summary>Indicates that no data was dropped.</summary>
 		None = 0,
-		/// <summary>Indicates that data was dropped because it were too late.</summary>
+		/// <summary>The output was configured to discard late data, and the app was still processing earlier data when new data was ready.</summary>
 		LateData = 1,
 		/// <summary>Indicates that buffer memory is full.</summary>
 		OutOfBuffers = 2,
-		/// <summary>Indicates that the device was too busy to capture data.</summary>
+		/// <summary>A discontinuity in the capture stream caused data to be lost.</summary>
 		Discontinuity = 3,
 	}
 

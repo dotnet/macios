@@ -271,9 +271,8 @@ namespace AudioToolbox {
 	}
 
 #if !(XAMCORE_5_0 && __MACOS__)
-#if !__MACOS__
-	/// <summary>An enumeration whose values are used for the <see cref="AudioToolbox.AudioQueue.HardwareCodecPolicy" /> property.</summary>
-#endif
+	/// <summary>Specifies how an audio queue chooses between hardware and software codecs.</summary>
+	/// <remarks>This policy is legacy. Audio queues no longer support hardware codecs.</remarks>
 #if XAMCORE_5_0
 	[SupportedOSPlatform ("ios")]
 	[SupportedOSPlatform ("tvos")]
@@ -281,15 +280,15 @@ namespace AudioToolbox {
 	[UnsupportedOSPlatform ("macos")]
 #endif // XAMCORE_5_0
 	public enum AudioQueueHardwareCodecPolicy { // A AudioQueuePropertyID (UInt32)
-		/// <summary>To be added.</summary>
+		/// <summary>When both implementations are available, use hardware if the audio session permits it, or software otherwise. When only one is available, use it.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Use a software codec only.</summary>
 		UseSoftwareOnly = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Use a hardware codec only, if available and permitted by the audio session.</summary>
 		UseHardwareOnly = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Use software if available; otherwise use hardware if available and permitted by the audio session.</summary>
 		PreferSoftware = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Use hardware if available and permitted by the audio session; otherwise use software if available.</summary>
 		PreferHardware = 4,
 	}
 #endif // !(XAMCORE_5_0 && __MACOS__)

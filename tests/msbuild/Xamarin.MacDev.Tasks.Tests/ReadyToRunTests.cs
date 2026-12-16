@@ -144,6 +144,14 @@ namespace Xamarin.MacDev.Tasks.Tests {
 				Assert.That (File.ReadAllText (outputPath).Trim (), Is.EqualTo ("compiled"), message);
 			}
 
+			void AssertNotCompiled (string message)
+			{
+				File.WriteAllText (outputPath, "existing");
+				instance = project.CreateProjectInstance ();
+				Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, message);
+				Assert.That (File.ReadAllText (outputPath), Is.EqualTo ("existing"), message);
+			}
+
 			File.WriteAllText (pgoPath, "changed profile");
 			AssertCompiledAfterStaleOutput ("Changed PGO profile");
 
@@ -155,6 +163,15 @@ namespace Xamarin.MacDev.Tasks.Tests {
 
 			project.SetProperty ("PublishReadyToRunCrossgen2ExtraArgs", "--instruction-set:apple-m1");
 			AssertCompiledAfterStaleOutput ("Changed compiler arguments");
+
+			// Wildcards that don't match any files must not be dropped from the hash.
+			project.SetProperty ("PublishReadyToRunCrossgen2ExtraArgs", "refs/*.dll");
+			AssertCompiledAfterStaleOutput ("Compiler arguments with a wildcard");
+			project.SetProperty ("PublishReadyToRunCrossgen2ExtraArgs", "other/*.dll");
+			AssertCompiledAfterStaleOutput ("Changed compiler arguments with a wildcard");
+
+			project.SetProperty ("PublishReadyToRunPerfmapFormatVersion", "2");
+			AssertCompiledAfterStaleOutput ("Changed perfmap format");
 
 			project.AddItem ("PublishReadyToRunExclude", "Package.dll");
 			AssertCompiledAfterStaleOutput ("Changed excluded assemblies");
@@ -181,6 +198,14 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Build with the generated PGO profile");
 			Assert.That (hashPath, Does.Exist, "Saved hash with the generated PGO profile");
 
+			project.RemoveItems (project.GetItems ("PublishReadyToRunPgoFiles").ToList ());
+			AssertCompiledAfterStaleOutput ("Removed all PGO profiles");
+			Assert.That (hashPath, Does.Exist, "Saved hash without PGO profiles");
+			File.SetLastWriteTimeUtc (pdbPath, System.DateTime.UtcNow.AddMinutes (-1));
+			AssertNotCompiled ("Unchanged build without PGO profiles");
+			project.AddItem ("PublishReadyToRunPgoFiles", pgoPath);
+			AssertCompiledAfterStaleOutput ("Added a PGO profile");
+
 			File.Delete (pdbPath);
 			instance = project.CreateProjectInstance ();
 			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_PrepareForReadyToRunCompilation" }, new [] { logger }), Is.True, "Interrupted build with a missing output");
@@ -198,6 +223,21 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			project.SetProperty ("FilterReadyToRunAssemblies", "false");
 			AssertCompiledAfterStaleOutput ("Build without filtering");
 			Assert.That (hashPath, Does.Not.Exist, "A build without filtering deletes the saved hash");
+			AssertNotCompiled ("Unchanged build without filtering");
+
+			project.SetProperty ("FilterReadyToRunAssemblies", "true");
+			AssertCompiledAfterStaleOutput ("Filtered build after a build without filtering");
+			Assert.That (hashPath, Does.Exist, "A completed filtered build saves the hash");
+			project.SetProperty ("FilterReadyToRunAssemblies", "false");
+			AssertCompiledAfterStaleOutput ("Build without filtering after a completed filtered build");
+			Assert.That (hashPath, Does.Not.Exist, "A build without filtering invalidates the hash of a completed filtered build");
+			AssertNotCompiled ("Second unchanged build without filtering");
+
+			// Older versions wrote r2r-input.hash in filtered builds, and no stamp.
+			var legacyHashPath = Path.Combine (tmp, "r2r-input.hash");
+			File.WriteAllText (legacyHashPath, "legacy");
+			AssertCompiledAfterStaleOutput ("Build without filtering after a filtered build from an older version");
+			Assert.That (legacyHashPath, Does.Not.Exist, "The legacy hash is deleted");
 		}
 	}
 }

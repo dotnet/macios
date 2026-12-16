@@ -182,11 +182,12 @@
 			<Output TaskParameter="HashResult" PropertyName="_R2RPgoHash" />
 		</Hash>
 		<ItemGroup>
-			<_R2RCompilerArguments Include="ExtraArgs=$(PublishReadyToRunCrossgen2ExtraArgs)" />
-			<_R2RCompilerArguments Include="CompositeExtraArgs=$(PublishReadyToRunCrossgen2CompositeExtraArgs)" />
+			<_R2RCompilerArguments Include="ExtraArgs=$([MSBuild]::Escape('$(PublishReadyToRunCrossgen2ExtraArgs)'))" />
+			<_R2RCompilerArguments Include="CompositeExtraArgs=$([MSBuild]::Escape('$(PublishReadyToRunCrossgen2CompositeExtraArgs)'))" />
 			<_R2RCompilerArguments Include="ContainerFormat=$(PublishReadyToRunContainerFormat)" />
 			<_R2RCompilerArguments Include="Composite=$(PublishReadyToRunComposite)" />
 			<_R2RCompilerArguments Include="EmitSymbols=$(PublishReadyToRunEmitSymbols)" />
+			<_R2RCompilerArguments Include="PerfmapFormatVersion=$(PublishReadyToRunPerfmapFormatVersion)" />
 			<_R2RCompilerArguments Include="@(PublishReadyToRunExclude->'Exclude=%(Identity)')" />
 			<_R2RCompilerArguments Include="@(PublishReadyToRunCompositeExclusions->'CompositeExclusions=%(Identity)')" />
 			<_R2RCompilerArguments Include="@(PublishReadyToRunPartialAssemblies->'PartialAssemblies=%(Identity)')" />
@@ -212,13 +213,13 @@
 	<!--
 		A build without assembly filtering writes to the same outputs, so the saved hash doesn't describe them anymore.
 		If an earlier build was filtered, its outputs don't include the user assemblies, so delete them too: the .NET 11 SDK
-		would otherwise consider them up to date.
+		would otherwise consider them up to date. Older versions didn't write the stamp, but wrote r2r-input.hash in filtered builds.
 	-->
 	<Target Name="_DeleteR2RInputHash"
 			Condition="'$(_R2RInputHash)' == ''"
 			BeforeTargets="_CreateR2RImages">
-		<Delete Files="%(_ReadyToRunCompileList.OutputR2RImage);%(_ReadyToRunCompileList.OutputPDBImage)" Condition="Exists('$(IntermediateOutputPath)r2r-filtered-outputs.stamp')" />
-		<Delete Files="$(IntermediateOutputPath)r2r-compiled-input.hash;$(IntermediateOutputPath)r2r-filtered-outputs.stamp" />
+		<Delete Files="%(_ReadyToRunCompileList.OutputR2RImage);%(_ReadyToRunCompileList.OutputPDBImage)" Condition="Exists('$(IntermediateOutputPath)r2r-filtered-outputs.stamp') Or Exists('$(IntermediateOutputPath)r2r-input.hash')" />
+		<Delete Files="$(IntermediateOutputPath)r2r-compiled-input.hash;$(IntermediateOutputPath)r2r-filtered-outputs.stamp;$(IntermediateOutputPath)r2r-input.hash" />
 	</Target>
 
 	<Target Name="_DedupUnrootedReadyToRunPublish"

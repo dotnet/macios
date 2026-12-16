@@ -47306,7 +47306,6 @@ T:AVFoundation.AVAudioMixInputParametersTrackID
 T:AVFoundation.AVAudioRoutingArbiter
 T:AVFoundation.AVAudioSequencerInfoDictionary
 T:AVFoundation.AVAudioSessionCapability
-T:AVFoundation.AVAudioSessionDeactivationOptions
 T:AVFoundation.AVAudioSessionDeactivationSource
 T:AVFoundation.AVAudioSessionPortExtensionBluetoothMicrophone
 T:AVFoundation.AVAudioSessionPromptStyle

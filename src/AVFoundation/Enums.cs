@@ -1870,6 +1870,7 @@ namespace AVFoundation {
 		None = 0x0,
 	}
 
+	/// <summary>Options for deactivating an audio session.</summary>
 	[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 	[Flags]
 	[Native]

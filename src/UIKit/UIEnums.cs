@@ -2515,7 +2515,6 @@ namespace UIKit {
 
 	// NSUInteger -> UIGeometry.h
 	/// <summary>An enumeration whose values specify screen edges, for use with <see cref="UIKit.UIScreenEdgePanGestureRecognizer.Edges" /> and <see cref="UIKit.UIViewController.EdgesForExtendedLayout" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum UIRectEdge : ulong {

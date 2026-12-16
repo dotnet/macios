@@ -87,8 +87,6 @@ F:AudioToolbox.AudioChannelLayoutTag.Wave_5_1_B
 F:AudioToolbox.AudioChannelLayoutTag.Wave_6_1
 F:AudioToolbox.AudioChannelLayoutTag.Wave_7_1
 F:AudioToolbox.AudioFileType.LatmInLoas
-F:AudioToolbox.AudioFormatType.LatmInLoas
-F:AudioToolbox.AudioFormatType.MpegD_Usac
 F:AudioToolbox.AudioIndependentPacketTranslation.IndependentlyDecodablePacket
 F:AudioToolbox.AudioIndependentPacketTranslation.Packet
 F:AudioToolbox.AudioPacketDependencyInfoTranslation.NumberPrerollPackets

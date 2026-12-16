@@ -41,10 +41,8 @@ using CoreFoundation;
 
 namespace AudioToolbox {
 	/// <summary>Audio format identifiers used by <see cref="AudioToolbox.AudioStreamBasicDescription" />.</summary>
-	///     <remarks>
-	///     </remarks>
 	public enum AudioFormatType : uint { // UInt32 in AudioStreamBasicDescription -- CoreAudio.framework CoreAudioTypes.h
-		/// <summary>Uncompressed Linear Pulse Code Modulation (LCPM) format.  Each packet contains a single frame.</summary>
+		/// <summary>Uncompressed linear pulse-code modulation (PCM). Each packet contains one frame.</summary>
 		LinearPCM = 0x6c70636d,
 		/// <summary>AC-3  codec.</summary>
 		AC3 = 0x61632d33,
@@ -108,6 +106,7 @@ namespace AudioToolbox {
 		MPEG4AAC_HE_V2 = 0x61616370,
 		/// <summary>MPEG-4 spatial codec.</summary>
 		MPEG4AAC_Spatial = 0x61616373,
+		/// <summary>MPEG-D Unified Speech and Audio Coding (USAC).</summary>
 		MpegD_Usac = 0x75736163, // 'usac' (Unified Speech and Audio Coding)
 		/// <summary>Adaptive multi-rate codec.</summary>
 		AMR = 0x73616d72, // 'samr'
@@ -131,14 +130,15 @@ namespace AudioToolbox {
 #endif
 		/// <summary>Enhanced AC-3.</summary>
 		EnhancedAC3 = 0x65632d33, // 'ec-3'
-		/// <summary>To be added.</summary>
+		/// <summary>Free Lossless Audio Codec (FLAC).</summary>
 		Flac = 0x666c6163, // 'flac'
+		/// <summary>MPEG-4 audio carried in Low Overhead Audio Transport Multiplex (LATM) frames with a Low Overhead Audio Stream (LOAS) sync layer.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("tvos")]
 		[SupportedOSPlatform ("maccatalyst")]
 		LatmInLoas = 0x6c6f6173, // 'loas'
-		/// <summary>To be added.</summary>
+		/// <summary>Opus, a lossy codec for speech and other audio.</summary>
 		Opus = 0x6f707573, // 'opus'
 		/// <summary>Apple Positional Audio Codec.</summary>
 		[SupportedOSPlatform ("ios18.0")]

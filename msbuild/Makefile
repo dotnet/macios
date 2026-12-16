@@ -128,7 +128,7 @@ endif
 
 # Build Xamarin.Messaging.Remote from a source checkout during normal builds:
 #
-#     export MESSAGING_REMOTE_REPO=/absolute/path/to/dotnet-macios-devtools
+#     export MESSAGING_REMOTE_REPO=/absolute/path/to/dotnet-macios-internal
 #     make -C msbuild all install
 #
 # Each build packs a fresh version and prints the package path and version.

@@ -112,17 +112,17 @@ to MSBuild.
 ### Testing local ConfigureMac changes
 
 When building dotnet/macios from source, set `MESSAGING_REMOTE_REPO` to an
-absolute path to a dotnet-macios-devtools checkout:
+absolute path to a dotnet-macios-internal checkout:
 
 ```shell
-export MESSAGING_REMOTE_REPO="/path/to/dotnet-macios-devtools"
+export MESSAGING_REMOTE_REPO="/path/to/dotnet-macios-internal"
 make -C msbuild all install
 ```
 
 Normal dotnet/macios builds also honor this variable. Each build packs a fresh
 `Xamarin.Messaging.Remote` version, prints its path and version, and updates the
-installed SDK's ConfigureMac files. The devtools checkout must support
-`make -C remote pack PACKAGE_PATH_FILE=...`. Build or pack failures stop the
+installed SDK's ConfigureMac files. The checkout must support
+`make -C src/remoting pack PACKAGE_PATH_FILE=...`. Build or pack failures stop the
 macios build; an older package is never selected instead.
 
 Tracked feeds and package versions stay unchanged. Unset the variable and

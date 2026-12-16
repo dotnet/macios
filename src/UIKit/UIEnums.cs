@@ -571,6 +571,7 @@ namespace UIKit {
 		DateAndTime,
 		/// <summary>A count-down timer.</summary>
 		CountDownTimer,
+		/// <summary>Shows the year and month in the locale's order. This mode is only supported by the wheel style.</summary>
 		[iOS (17, 4), MacCatalyst (17, 4)]
 		YearAndMonth,
 	}

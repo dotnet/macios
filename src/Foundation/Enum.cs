@@ -551,188 +551,192 @@ namespace Foundation {
 		Conditional = 20,
 	}
 
-	/// <summary>Enumeration of various errors relating to Cocoa development.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Enumerates error codes in the <c>NSCocoaErrorDomain</c> error domain.</summary>
 	public enum NSCocoaError : int {
-		/// <summary>To be added.</summary>
+		/// <summary>No error.</summary>
 		None,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The requested file does not exist.</summary>
 		FileNoSuchFile = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>An error occurred while locking a file.</summary>
 		FileLocking = 255,
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error prevented the file from being read.</summary>
 		FileReadUnknown = 256,
-		/// <summary>To be added.</summary>
+		/// <summary>The caller does not have permission to read the file.</summary>
 		FileReadNoPermission = 257,
-		/// <summary>To be added.</summary>
+		/// <summary>The file name is invalid for reading.</summary>
 		FileReadInvalidFileName = 258,
-		/// <summary>To be added.</summary>
+		/// <summary>The file could not be read because it is corrupt.</summary>
 		FileReadCorruptFile = 259,
-		/// <summary>To be added.</summary>
+		/// <summary>The file to read does not exist.</summary>
 		FileReadNoSuchFile = 260,
-		/// <summary>To be added.</summary>
+		/// <summary>The specified string encoding cannot decode the file contents.</summary>
 		FileReadInapplicableStringEncoding = 261,
-		/// <summary>To be added.</summary>
+		/// <summary>The URL scheme is not supported for reading.</summary>
 		FileReadUnsupportedScheme = 262,
-		/// <summary>To be added.</summary>
+		/// <summary>The file is too large to read.</summary>
 		FileReadTooLarge = 263,
-		/// <summary>To be added.</summary>
+		/// <summary>The string encoding of the file could not be determined.</summary>
 		FileReadUnknownStringEncoding = 264,
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error prevented the file from being written.</summary>
 		FileWriteUnknown = 512,
-		/// <summary>To be added.</summary>
+		/// <summary>The caller does not have permission to write the file.</summary>
 		FileWriteNoPermission = 513,
-		/// <summary>To be added.</summary>
+		/// <summary>The file name is invalid for writing.</summary>
 		FileWriteInvalidFileName = 514,
-		/// <summary>To be added.</summary>
+		/// <summary>A file already exists at the destination and cannot be overwritten by this operation.</summary>
 		FileWriteFileExists = 516,
-		/// <summary>To be added.</summary>
+		/// <summary>The specified string encoding cannot represent the text to write.</summary>
 		FileWriteInapplicableStringEncoding = 517,
-		/// <summary>To be added.</summary>
+		/// <summary>The URL scheme is not supported for writing.</summary>
 		FileWriteUnsupportedScheme = 518,
-		/// <summary>To be added.</summary>
+		/// <summary>There is not enough space to write the file.</summary>
 		FileWriteOutOfSpace = 640,
-		/// <summary>To be added.</summary>
+		/// <summary>The destination volume is read-only.</summary>
 		FileWriteVolumeReadOnly = 642,
 
 #if MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error prevented the volume from being unmounted.</summary>
 		FileManagerUnmountUnknownError = 768,
-		/// <summary>To be added.</summary>
+		/// <summary>The volume could not be unmounted because it is in use.</summary>
 		FileManagerUnmountBusyError = 769,
 #endif
 
-		/// <summary>To be added.</summary>
+		/// <summary>A value failed key-value validation.</summary>
 		KeyValueValidation = 1024,
-		/// <summary>To be added.</summary>
+		/// <summary>A value could not be formatted or parsed.</summary>
 		Formatting = 2048,
-		/// <summary>To be added.</summary>
+		/// <summary>The user canceled the operation.</summary>
 		UserCancelled = 3072,
-		/// <summary>To be added.</summary>
+		/// <summary>The requested feature is not supported.</summary>
 		FeatureUnsupported = 3328,
-		/// <summary>To be added.</summary>
+		/// <summary>The executable could not be loaded.</summary>
 		ExecutableNotLoadable = 3584,
-		/// <summary>To be added.</summary>
+		/// <summary>The executable does not contain a compatible processor architecture.</summary>
 		ExecutableArchitectureMismatch = 3585,
-		/// <summary>To be added.</summary>
+		/// <summary>The executable requires a different runtime.</summary>
 		ExecutableRuntimeMismatch = 3586,
-		/// <summary>To be added.</summary>
+		/// <summary>An error occurred while loading the executable.</summary>
 		ExecutableLoad = 3587,
-		/// <summary>To be added.</summary>
+		/// <summary>An error occurred while linking the executable.</summary>
 		ExecutableLink = 3588,
-		/// <summary>To be added.</summary>
+		/// <summary>The lower bound of the file error code range.</summary>
 		FileErrorMinimum = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The upper bound of the file error code range.</summary>
 		FileErrorMaximum = 1023,
-		/// <summary>To be added.</summary>
+		/// <summary>The lower bound of the validation error code range.</summary>
 		ValidationErrorMinimum = 1024,
-		/// <summary>To be added.</summary>
+		/// <summary>The upper bound of the validation error code range.</summary>
 		ValidationErrorMaximum = 2047,
-		/// <summary>To be added.</summary>
+		/// <summary>The lower bound of the executable error code range.</summary>
 		ExecutableErrorMinimum = 3584,
-		/// <summary>To be added.</summary>
+		/// <summary>The upper bound of the executable error code range.</summary>
 		ExecutableErrorMaximum = 3839,
-		/// <summary>To be added.</summary>
+		/// <summary>The lower bound of the formatting error code range.</summary>
 		FormattingErrorMinimum = 2048,
-		/// <summary>To be added.</summary>
+		/// <summary>The upper bound of the formatting error code range.</summary>
 		FormattingErrorMaximum = 2559,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The property list could not be read because it is corrupt.</summary>
 		PropertyListReadCorrupt = 3840,
-		/// <summary>To be added.</summary>
+		/// <summary>The property list uses an unrecognized format version.</summary>
 		PropertyListReadUnknownVersion = 3841,
-		/// <summary>To be added.</summary>
+		/// <summary>An error occurred while reading a property list from a stream.</summary>
 		PropertyListReadStream = 3842,
-		/// <summary>To be added.</summary>
+		/// <summary>An error occurred while writing a property list to a stream.</summary>
 		PropertyListWriteStream = 3851,
-		/// <summary>To be added.</summary>
+		/// <summary>The object cannot be written as a property list in the requested format.</summary>
 		PropertyListWriteInvalid = 3852,
-		/// <summary>To be added.</summary>
+		/// <summary>The lower bound of the property list error code range.</summary>
 		PropertyListErrorMinimum = 3840,
-		/// <summary>To be added.</summary>
+		/// <summary>The upper bound of the property list error code range.</summary>
 		PropertyListErrorMaximum = 4095,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The XPC connection was interrupted, for example because the remote process exited.</summary>
 		XpcConnectionInterrupted = 4097,
-		/// <summary>To be added.</summary>
+		/// <summary>The XPC connection is invalid and cannot be used again.</summary>
 		XpcConnectionInvalid = 4099,
-		/// <summary>To be added.</summary>
+		/// <summary>The XPC reply could not be delivered because it was invalid.</summary>
 		XpcConnectionReplyInvalid = 4101,
+		/// <summary>The peer did not satisfy the XPC connection's code signing requirement.</summary>
 		XpcConnectionCodeSigningRequirementFailure = 4102,
-		/// <summary>To be added.</summary>
+		/// <summary>The lower bound of the XPC connection error code range.</summary>
 		XpcConnectionErrorMinimum = 4096,
-		/// <summary>To be added.</summary>
+		/// <summary>The upper bound of the XPC connection error code range.</summary>
 		XpcConnectionErrorMaximum = 4224,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The iCloud file is not available.</summary>
 		UbiquitousFileUnavailable = 4353,
-		/// <summary>To be added.</summary>
+		/// <summary>The iCloud file could not be uploaded because the storage quota was exceeded.</summary>
 		UbiquitousFileNotUploadedDueToQuota = 4354,
-		/// <summary>To be added.</summary>
+		/// <summary>The iCloud server is unavailable.</summary>
 		UbiquitousFileUbiquityServerNotAvailable = 4355,
-		/// <summary>To be added.</summary>
+		/// <summary>The lower bound of the iCloud file error code range.</summary>
 		UbiquitousFileErrorMinimum = 4352,
-		/// <summary>To be added.</summary>
+		/// <summary>The upper bound of the iCloud file error code range.</summary>
 		UbiquitousFileErrorMaximum = 4607,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Handoff could not continue the user activity.</summary>
 		UserActivityHandoffFailedError = 4608,
-		/// <summary>To be added.</summary>
+		/// <summary>A connection could not be established to continue the user activity.</summary>
 		UserActivityConnectionUnavailableError = 4609,
-		/// <summary>To be added.</summary>
+		/// <summary>The remote app did not respond in time to continue the user activity.</summary>
 		UserActivityRemoteApplicationTimedOutError = 4610,
-		/// <summary>To be added.</summary>
+		/// <summary>The user activity's user-info dictionary is too large for Handoff.</summary>
 		UserActivityHandoffUserInfoTooLargeError = 4611,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The lower bound of the user activity error code range.</summary>
 		UserActivityErrorMinimum = 4608,
-		/// <summary>To be added.</summary>
+		/// <summary>The upper bound of the user activity error code range.</summary>
 		UserActivityErrorMaximum = 4863,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The encoded data is corrupt and cannot be decoded.</summary>
 		CoderReadCorruptError = 4864,
-		/// <summary>To be added.</summary>
+		/// <summary>An expected value is missing from the encoded data.</summary>
 		CoderValueNotFoundError = 4865,
-		/// <summary>To be added.</summary>
+		/// <summary>A value is not valid for the coding operation.</summary>
 		CoderInvalidValueError = 4866,
-		/// <summary>To be added.</summary>
+		/// <summary>The lower bound of the coder error code range.</summary>
 		CoderErrorMinimum = 4864,
-		/// <summary>To be added.</summary>
+		/// <summary>The upper bound of the coder error code range.</summary>
 		CoderErrorMaximum = 4991,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The lower bound of the bundle error code range.</summary>
 		BundleErrorMinimum = 4992,
-		/// <summary>To be added.</summary>
+		/// <summary>The upper bound of the bundle error code range.</summary>
 		BundleErrorMaximum = 5119,
 
-		/// <summary>To be added.</summary>
+		/// <summary>There is not enough storage for the requested on-demand resources.</summary>
 		BundleOnDemandResourceOutOfSpaceError = 4992,
-		/// <summary>To be added.</summary>
+		/// <summary>The request exceeds the size limit for on-demand resources in use.</summary>
 		BundleOnDemandResourceExceededMaximumSizeError = 4993,
-		/// <summary>To be added.</summary>
+		/// <summary>The request contains a tag that the app does not define.</summary>
 		BundleOnDemandResourceInvalidTagError = 4994,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A network error prevented the cloud sharing operation from completing.</summary>
 		CloudSharingNetworkFailureError = 5120,
-		/// <summary>To be added.</summary>
+		/// <summary>The cloud sharing operation exceeded a quota.</summary>
 		CloudSharingQuotaExceededError = 5121,
-		/// <summary>To be added.</summary>
+		/// <summary>The share would have too many participants.</summary>
 		CloudSharingTooManyParticipantsError = 5122,
-		/// <summary>To be added.</summary>
+		/// <summary>A conflict prevented the cloud sharing operation from completing.</summary>
 		CloudSharingConflictError = 5123,
-		/// <summary>To be added.</summary>
+		/// <summary>The caller does not have permission to perform the cloud sharing operation.</summary>
 		CloudSharingNoPermissionError = 5124,
-		/// <summary>To be added.</summary>
+		/// <summary>The cloud sharing operation failed for another reason.</summary>
 		CloudSharingOtherError = 5375,
-		/// <summary>To be added.</summary>
+		/// <summary>The lower bound of the cloud sharing error code range.</summary>
 		CloudSharingErrorMinimum = 5120,
-		/// <summary>To be added.</summary>
+		/// <summary>The upper bound of the cloud sharing error code range.</summary>
 		CloudSharingErrorMaximum = 5375,
 
+		/// <summary>The data could not be compressed.</summary>
 		CompressionFailedError = 5376,
+		/// <summary>The data could not be decompressed.</summary>
 		DecompressionFailedError = 5377,
+		/// <summary>The lower bound of the compression error code range.</summary>
 		CompressionErrorMinimum = 5376,
+		/// <summary>The upper bound of the compression error code range.</summary>
 		CompressionErrorMaximum = 5503,
 	}
 

@@ -61,9 +61,9 @@ namespace AudioToolbox {
 
 	/// <summary>An enumeration whose values represent the beginning and end of an audio session interruption.</summary>
 	public enum AudioSessionInterruptionState { // UInt32 in AudioSessionInterruptionListener
-		/// <summary>To be added.</summary>
+		/// <summary>The interruption ended.</summary>
 		End = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The interruption began.</summary>
 		Begin = 1,
 	}
 

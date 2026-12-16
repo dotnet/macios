@@ -1797,9 +1797,9 @@ namespace Foundation {
 	/// <summary>Specifies options for activities reported to <see cref="NSProcessInfo" />.</summary>
 	[Flags]
 	public enum NSActivityOptions : ulong {
-		/// <summary>Keeps the display from sleeping due to inactivity during the activity.</summary>
+		/// <summary>Prevents idle display sleep while the activity is in progress.</summary>
 		IdleDisplaySleepDisabled = 1UL << 40,
-		/// <summary>Keeps the system from sleeping due to inactivity during the activity.</summary>
+		/// <summary>Prevents idle system sleep while the activity is in progress.</summary>
 		IdleSystemSleepDisabled = 1UL << 20,
 		/// <summary>Prevents sudden termination of the app during the activity.</summary>
 		SuddenTerminationDisabled = 1UL << 14,
@@ -1811,7 +1811,7 @@ namespace Foundation {
 		TrackingEnabled = 1uL << 46,
 		/// <summary>Combines <see cref="UserInitiated" /> and <see cref="LatencyCritical" /> for time-sensitive user-initiated work.</summary>
 		UserInteractive = (UserInitiated | LatencyCritical),
-		/// <summary>Indicates that the work directly responds to a user request and prevents idle system sleep during the activity.</summary>
+		/// <summary>Indicates work that directly responds to a user request. Prevents idle system sleep, sudden termination, and automatic termination during the activity.</summary>
 		UserInitiated = 0x00FFFFFFUL | IdleSystemSleepDisabled,
 		/// <summary>Indicates that the app started the work without a direct user request.</summary>
 		Background = 0x000000ffUL,

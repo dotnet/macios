@@ -214,7 +214,7 @@ namespace AudioUnit {
 		/// <summary>A reverb that can simulate different spaces.</summary>
 		MatrixReverb = 0x6d726576, // 'mrev'
 		/// <summary>An audio unit that changes the pitch.</summary>
-		Pitch = 0x70697463, // 'pitc'
+		Pitch = 0x746d7074, // 'tmpt'
 		/// <summary>A filter that combines five filters (low, three mids and high).</summary>
 		AUFilter = 0x66696c74, // 'filt'
 		/// <summary>An audio unit that sends audio over the network, or to another app, to a <see cref="AudioTypeGenerator.NetReceive" /> audio unit.</summary>

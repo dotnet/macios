@@ -2064,13 +2064,14 @@ namespace Metal {
 		DrawMeshThreads = (1uL << 8),
 	}
 
+	/// <summary>Specifies which stencil sample to keep when resolving a multisample attachment.</summary>
 	[TV (14, 5)]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLMultisampleStencilResolveFilter : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses stencil sample zero. This is the default.</summary>
 		Sample0 = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the stencil sample at the index selected by the depth resolve filter, even if depth itself is not resolved.</summary>
 		DepthResolvedSample = 1,
 	}
 

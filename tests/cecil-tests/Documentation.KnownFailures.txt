@@ -49522,7 +49522,6 @@ T:Metal.MTLLogStateDescriptor
 T:Metal.MTLLogStateLogHandler
 T:Metal.MTLMeshRenderPipelineDescriptor
 T:Metal.MTLMotionKeyframeData
-T:Metal.MTLMultisampleStencilResolveFilter
 T:Metal.MTLNewComputePipelineStateWithReflectionCompletionHandler
 T:Metal.MTLNewRenderPipelineStateWithReflectionCompletionHandler
 T:Metal.MTLPointerType

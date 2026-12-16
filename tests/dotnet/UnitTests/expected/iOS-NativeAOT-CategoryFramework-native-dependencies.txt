@@ -2,7 +2,6 @@ SizeTestApp [ARM64]: LoadDylib /System/Library/Frameworks/AVFoundation.framework
 SizeTestApp [ARM64]: LoadDylib /System/Library/Frameworks/AVKit.framework/AVKit
 SizeTestApp [ARM64]: LoadDylib /System/Library/Frameworks/CFNetwork.framework/CFNetwork
 SizeTestApp [ARM64]: LoadDylib /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
-SizeTestApp [ARM64]: LoadDylib /System/Library/Frameworks/CoreImage.framework/CoreImage
 SizeTestApp [ARM64]: LoadDylib /System/Library/Frameworks/CryptoKit.framework/CryptoKit
 SizeTestApp [ARM64]: LoadDylib /System/Library/Frameworks/Foundation.framework/Foundation
 SizeTestApp [ARM64]: LoadDylib /System/Library/Frameworks/GSS.framework/GSS

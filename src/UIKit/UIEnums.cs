@@ -3029,7 +3029,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates the 3D Touch capabilities on a device.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIForceTouchCapability : long {

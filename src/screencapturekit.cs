@@ -837,7 +837,11 @@ namespace ScreenCaptureKit {
 
 		[NoiOS, NoTV, MacCatalyst (18, 2)]
 		[NullAllowed]
+#if XAMCORE_5_0
+		[BindAs (typeof (int?))]
+#else
 		[BindAs (typeof (int))]
+#endif
 		[Export ("maximumStreamCount", ArgumentSemantic.Strong)]
 		NSNumber MaximumStreamCount { get; set; }
 

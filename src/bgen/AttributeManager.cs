@@ -730,7 +730,7 @@ public class AttributeManager {
 		return false;
 	}
 
-	public bool IsNullable (ICustomAttributeProvider? provider)
+	public bool IsNullable (ICustomAttributeProvider? provider, bool useNullableContext = false)
 	{
 		var attributes = GetAttributes (provider);
 		if (attributes is null)
@@ -760,6 +760,23 @@ public class AttributeManager {
 						return ((byte) valueCollection [0].Value!) == 2;
 					}
 				}
+			}
+		}
+
+		if (useNullableContext) {
+			ICustomAttributeProvider? context = provider;
+			while (context is not null) {
+				foreach (var attrib in GetAttributes (context)) {
+					if (attrib.GetAttributeType ().FullName == "System.Runtime.CompilerServices.NullableContextAttribute" &&
+						attrib.ConstructorArguments [0].Value is byte flag)
+						return flag == 2;
+				}
+
+				context = context switch {
+					ParameterInfo parameter => parameter.Member,
+					MemberInfo member => member.DeclaringType,
+					_ => null,
+				};
 			}
 		}
 

@@ -1025,9 +1025,9 @@ namespace Metal {
 	/// <summary>Enumerates what cache mode is used for CPU mapping of a resource.</summary>
 	[Native]
 	public enum MTLCpuCacheMode : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the default CPU caching behavior for resources that the CPU reads or writes.</summary>
 		DefaultCache,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses a write-combined CPU cache. Prefer this mode for resources the CPU writes but does not read.</summary>
 		WriteCombined,
 	}
 

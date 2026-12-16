@@ -35,10 +35,19 @@ namespace Xamarin.MacDev.Tasks {
 			set => verbosity = value;
 		}
 
+		internal bool TryOpenPList (string path, [NotNullWhen (true)] out PDictionary? plist)
+		{
+			if (PDictionary.TryOpenFile (GetFullPath (path), out plist, out Exception? exception))
+				return true;
+
+			Log.LogError (10, path, MSBStrings.E0010 /* Error loading '{0}': {1} */, path, exception.Message);
+			return false;
+		}
+
 		public string GetSdkDevPath ()
 		{
 			if (string.IsNullOrEmpty (SdkDevPath)) {
-				Log.LogError (MSBStrings.E7169, /* The task '{0}' requires the property '{1}' to be set. Please file an issue at https://github.com/dotnet/macios/issues/new/choose. */ GetType ().Name, "SdkDevPath");
+				Log.LogError (7169, null, MSBStrings.E7169, /* The task '{0}' requires the property '{1}' to be set. Please file an issue at https://github.com/dotnet/macios/issues/new/choose. */ GetType ().Name, "SdkDevPath");
 				return "";
 			}
 
@@ -50,13 +59,13 @@ namespace Xamarin.MacDev.Tasks {
 		{
 			if (xcodeLocator is null) {
 				if (!initialDiscovery && string.IsNullOrEmpty (SdkDevPath)) {
-					Log.LogError (MSBStrings.E7169, /* The task '{0}' requires the property '{1}' to be set. Please file an issue at https://github.com/dotnet/macios/issues/new/choose. */ GetType ().Name, "SdkDevPath");
+					Log.LogError (7169, null, MSBStrings.E7169, /* The task '{0}' requires the property '{1}' to be set. Please file an issue at https://github.com/dotnet/macios/issues/new/choose. */ GetType ().Name, "SdkDevPath");
 				}
 
 				var xcodeLocator = new XcodeLocator (this);
 				preprocess?.Invoke (xcodeLocator);
 				if (!xcodeLocator.TryLocatingXcode (SdkDevPath))
-					Log.LogError (MSBStrings.E0086 /* Could not find a valid Xcode developer path */);
+					Log.LogError (86, null, MSBStrings.E0086 /* Could not find a valid Xcode developer path */);
 				this.xcodeLocator = xcodeLocator;
 			}
 			return xcodeLocator;
@@ -95,7 +104,7 @@ namespace Xamarin.MacDev.Tasks {
 		{
 			if (!string.IsNullOrEmpty (TargetFrameworkMoniker))
 				return;
-			Log.LogError (MSBStrings.E7169, /* The task '{0}' requires the property '{1}' to be set. Please file an issue at https://github.com/dotnet/macios/issues/new/choose. */ GetType ().Name, "TargetFrameworkMoniker");
+			Log.LogError (7169, null, MSBStrings.E7169, /* The task '{0}' requires the property '{1}' to be set. Please file an issue at https://github.com/dotnet/macios/issues/new/choose. */ GetType ().Name, "TargetFrameworkMoniker");
 		}
 
 		public string Product {
@@ -165,13 +174,13 @@ namespace Xamarin.MacDev.Tasks {
 			return PlatformFrameworkHelper.GetSdkPlatform (Platform, isSimulator);
 		}
 
-		internal protected System.Threading.Tasks.Task<Execution> ExecuteAsync (string fileName, IList<string> arguments, Dictionary<string, string?>? environment = null, bool showErrorIfFailure = true, string? workingDirectory = null, CancellationToken? cancellationToken = null)
+		internal protected System.Threading.Tasks.Task<Execution> ExecuteAsync (string fileName, IList<string> arguments, Dictionary<string, string?>? environment = null, bool showErrorIfFailure = true, string? workingDirectory = null, CancellationToken? cancellationToken = null, bool suppressErrorIfCancelled = false)
 		{
-			return ExecuteAsync (this, fileName, arguments, SdkDevPath, environment, showErrorIfFailure, workingDirectory, cancellationToken);
+			return ExecuteAsync (this, fileName, arguments, SdkDevPath, environment, showErrorIfFailure, workingDirectory, cancellationToken, suppressErrorIfCancelled);
 		}
 
 		static int executionCounter;
-		static async System.Threading.Tasks.Task<Execution> ExecuteAsync (Task task, string fileName, IList<string> arguments, string? sdkDevPath = null, Dictionary<string, string?>? environment = null, bool showErrorIfFailure = true, string? workingDirectory = null, CancellationToken? cancellationToken = null)
+		static async System.Threading.Tasks.Task<Execution> ExecuteAsync (Task task, string fileName, IList<string> arguments, string? sdkDevPath = null, Dictionary<string, string?>? environment = null, bool showErrorIfFailure = true, string? workingDirectory = null, CancellationToken? cancellationToken = null, bool suppressErrorIfCancelled = false)
 		{
 			var log = task.Log;
 			// Create a new dictionary if we're given one, to make sure we don't change the caller's dictionary.
@@ -180,7 +189,7 @@ namespace Xamarin.MacDev.Tasks {
 				launchEnvironment ["DEVELOPER_DIR"] = sdkDevPath;
 
 			if (Environment.OSVersion.Platform == PlatformID.MacOSX && string.IsNullOrEmpty (sdkDevPath)) {
-				log.LogWarning (MSBStrings.E7164 /* The task '{0}' is trying to call an external process, but a path to Xcode has not been provided. Please file an issue at https://github.com/dotnet/macios/issues/new/choose. */, task.GetType ().Name);
+				log.LogWarning (7164, null, MSBStrings.E7164 /* The task '{0}' is trying to call an external process, but a path to Xcode has not been provided. Please file an issue at https://github.com/dotnet/macios/issues/new/choose. */, task.GetType ().Name);
 				log.LogMessage (MessageImportance.Low, Environment.StackTrace);
 			}
 
@@ -189,7 +198,9 @@ namespace Xamarin.MacDev.Tasks {
 			if (!string.IsNullOrEmpty (workingDirectory)) {
 				log.LogMessage (MessageImportance.Low, "    Working directory: {0}", workingDirectory);
 			} else {
+#pragma warning disable MSBuildTask0002 // This reads the current directory only for diagnostic output.
 				log.LogMessage (MessageImportance.Low, "    Current directory: {0}", Environment.CurrentDirectory);
+#pragma warning restore MSBuildTask0002
 			}
 			if (launchEnvironment?.Any () == true) {
 				log.LogMessage (MessageImportance.Low, "    With environment:");
@@ -209,14 +220,14 @@ namespace Xamarin.MacDev.Tasks {
 				log.LogMessage (importance, output);
 			}
 
-			if (showErrorIfFailure && rv.ExitCode != 0) {
+			if (showErrorIfFailure && rv.ExitCode != 0 && (!suppressErrorIfCancelled || cancellationToken?.IsCancellationRequested != true)) {
 				var stderr = rv.Output.StandardError.Trim ();
 				if (stderr.Length > 1024)
 					stderr = stderr.Substring (0, 1024);
 				if (string.IsNullOrEmpty (stderr)) {
-					log.LogError (MSBStrings.E0117, /* {0} exited with code {1} */ fileName == "xcrun" ? arguments [0] : fileName, rv.ExitCode);
+					log.LogError (117, null, MSBStrings.E0117, /* {0} exited with code {1} */ fileName == "xcrun" ? arguments [0] : fileName, rv.ExitCode);
 				} else {
-					log.LogError (MSBStrings.E0118, /* {0} exited with code {1}:\n{2} */ fileName == "xcrun" ? arguments [0] : fileName, rv.ExitCode, stderr);
+					log.LogError (118, null, MSBStrings.E0118, /* {0} exited with code {1}:\n{2} */ fileName == "xcrun" ? arguments [0] : fileName, rv.ExitCode, stderr);
 				}
 			}
 
@@ -265,7 +276,7 @@ namespace Xamarin.MacDev.Tasks {
 				var rv = taskRunner.RunAsync (task).Result;
 				if (!rv && !task.Log.HasLoggedErrors) {
 					// if we failed to execute remotely, but no error has been reported, then report an error
-					task.Log.LogError (MSBStrings.E7162 /* Unable to execute this task remotely for unknown reasons. The build log may have more information. */);
+					task.Log.LogError (7162, null, MSBStrings.E7162 /* Unable to execute this task remotely for unknown reasons. The build log may have more information. */);
 				}
 				return rv;
 			} catch (Exception ex) {
@@ -280,7 +291,7 @@ namespace Xamarin.MacDev.Tasks {
 			try {
 				var rv = new TaskRunner (task.SessionId, task.BuildEngine4).CopyInputsAsync2 (task).Result;
 				if (!rv)
-					task.Log.LogError (MSBStrings.E7163 /* Unable to copy the inputs to this task to the remote build server for unknown reasons. The build log may have more information. */);
+					task.Log.LogError (7163, null, MSBStrings.E7163 /* Unable to copy the inputs to this task to the remote build server for unknown reasons. The build log may have more information. */);
 				return rv;
 			} catch (Exception ex) {
 				task.Log.LogErrorFromException (ex);
@@ -301,9 +312,42 @@ namespace Xamarin.MacDev.Tasks {
 				return metadataValue;
 			}
 			if (required && string.IsNullOrEmpty (fallbackValue))
-				Log.LogError (MSBStrings.E7085 /* The "{0}" task was not given a value for the required parameter "{1}", nor was there a "{2}" metadata on the resource {3}. */, GetType ().Name, fallbackName ?? metadataName, metadataName, item.ItemSpec);
+				Log.LogError (7085, null, MSBStrings.E7085 /* The "{0}" task was not given a value for the required parameter "{1}", nor was there a "{2}" metadata on the resource {3}. */, GetType ().Name, fallbackName ?? metadataName, metadataName, item.ItemSpec);
 			foundInMetadata = false;
 			return fallbackValue;
+		}
+
+		// Returns the full path for the specified path, resolving relative paths against the project directory.
+		// We can't use Path.GetFullPath, because it resolves against the process' current directory, which isn't
+		// the project directory in multithreaded builds. TaskItem's 'FullPath' metadata uses MSBuild's per-thread
+		// working directory instead, which is the project directory.
+		// It returns an AbsolutePath, so that the MSBuild task analyzer knows that the result is an absolute path.
+		internal static AbsolutePath GetFullPath (string path)
+		{
+			if (string.IsNullOrEmpty (path))
+				return new AbsolutePath (path);
+			// On macOS, TaskItem would change any backslashes into forward slashes, so only use it to get the project
+			// directory, and then combine it with the path (Path.Combine returns the path as-is if it's absolute).
+			if (Path.DirectorySeparatorChar == '/')
+				return new AbsolutePath (Path.Combine (new TaskItem (".").GetMetadata ("FullPath"), path));
+			try {
+				// On Windows, a path such as '\obj\file' is relative to the root of the current drive, which might not be
+				// the project's drive in multithreaded builds. So add the drive of the project directory.
+				if (IsRelativeToCurrentDriveRoot (path))
+					path = Path.GetPathRoot (new TaskItem (".").GetMetadata ("FullPath")).TrimEnd ('\\', '/') + path;
+				// TaskItem expects an escaped item spec, so escape '%' to make sure nothing in the path is unescaped.
+				return new AbsolutePath (new TaskItem (path.Replace ("%", "%25")).GetMetadata ("FullPath"));
+			} catch (InvalidOperationException) {
+				// The path contains invalid characters. Return it as-is, so that the caller fails the same way it would have before.
+				return new AbsolutePath (path);
+			}
+		}
+
+		// Returns true for paths such as '\obj\file', but not for UNC paths such as '\\server\share'.
+		static bool IsRelativeToCurrentDriveRoot (string path)
+		{
+			static bool IsSeparator (char c) => c == '\\' || c == '/';
+			return IsSeparator (path [0]) && (path.Length == 1 || !IsSeparator (path [1]));
 		}
 
 		protected internal static IEnumerable<ITaskItem> CreateItemsForAllFilesRecursively (params string [] directories)
@@ -316,6 +360,8 @@ namespace Xamarin.MacDev.Tasks {
 			if (directories is null)
 				yield break;
 
+			// Multithreadable tasks don't call this method; this is verified by the MultiThreadableTaskTest cecil test.
+#pragma warning disable MSBuildTask0003
 			foreach (var dir in directories) {
 				// Don't try to find files if we don't have a directory in the first place (or it doesn't exist).
 				if (!Directory.Exists (dir))
@@ -324,6 +370,7 @@ namespace Xamarin.MacDev.Tasks {
 				foreach (var file in Directory.EnumerateFiles (dir, "*", SearchOption.AllDirectories))
 					yield return new TaskItem (file);
 			}
+#pragma warning restore MSBuildTask0003
 		}
 
 		protected internal static IEnumerable<ITaskItem> CreateItemsForAllFilesRecursively (IEnumerable<ITaskItem>? directories)
@@ -368,8 +415,10 @@ namespace Xamarin.MacDev.Tasks {
 		#region Xamarin.MacDev.ICustomLogger
 		void ICustomLogger.LogError (string message, Exception? ex)
 		{
+#pragma warning disable RS0030 // ICustomLogger forwards dependency diagnostics without a diagnostic code.
 			if (!string.IsNullOrEmpty (message))
 				Log.LogError (message);
+#pragma warning restore RS0030
 			if (ex is ProductException pe) {
 				LogDiagnostic (pe);
 			} else if (ex is not null) {
@@ -379,7 +428,9 @@ namespace Xamarin.MacDev.Tasks {
 
 		void ICustomLogger.LogWarning (string messageFormat, params object? [] args)
 		{
+#pragma warning disable RS0030 // ICustomLogger forwards dependency diagnostics without a diagnostic code.
 			Log.LogWarning (messageFormat, args);
+#pragma warning restore RS0030
 		}
 
 		void ICustomLogger.LogInfo (string messageFormat, params object? [] args)
@@ -394,6 +445,8 @@ namespace Xamarin.MacDev.Tasks {
 		#endregion
 
 		#region Xamarin.Bundler.IToolLog
+		Dictionary<int, Xamarin.Bundler.ErrorHelper.WarningLevel>? IToolLog.WarningLevels { get; set; }
+
 		void IToolLog.Log (string message)
 		{
 			((ICustomLogger) this).LogInfo (message);
@@ -426,13 +479,13 @@ namespace Xamarin.MacDev.Tasks {
 		protected void LogDiagnostic (ProductException exception)
 		{
 			switch (exception.GetWarningLevel (this)) {
-			case ErrorHelper.WarningLevel.Warning:
+			case Xamarin.Bundler.ErrorHelper.WarningLevel.Warning:
 				Log.LogWarning (exception.Code, exception.FileName, exception.LineNumber, exception.Message);
 				break;
-			case ErrorHelper.WarningLevel.Error:
+			case Xamarin.Bundler.ErrorHelper.WarningLevel.Error:
 				Log.LogError (exception.Code, exception.FileName, exception.LineNumber, exception.Message);
 				break;
-			case ErrorHelper.WarningLevel.Disable:
+			case Xamarin.Bundler.ErrorHelper.WarningLevel.Disable:
 			default:
 				Log.LogMessage (MessageImportance.Low, exception.Code, exception.FileName, exception.LineNumber, exception.Message);
 				break;

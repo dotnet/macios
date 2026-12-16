@@ -14,21 +14,35 @@ using System.Collections.Generic;
 
 namespace Foundation {
 	internal class NSFastEnumerator {
+		internal static readonly IntPtr CountByEnumeratingWithStateHandle = Selector.GetHandle ("countByEnumeratingWithState:objects:count:");
+
 		[DllImport (Messaging.LIBOBJC_DYLIB, EntryPoint = "objc_msgSend")]
 		public unsafe extern static nuint objc_msgSend (IntPtr receiver, IntPtr selector, NSFastEnumerationState* arg1, IntPtr* arg2, nuint arg3);
 	}
 
-	internal class NSFastEnumerator<T> : IEnumerator<T>
+	/// <summary>Enumerates the objects in a native collection using the NSFastEnumeration protocol.</summary>
+	/// <typeparam name="T">The managed native object or protocol type of each element.</typeparam>
+	/// <remarks>
+	///   <para>Enumeration reads the native collection without copying its contents to a managed array.</para>
+	///   <para>Do not modify or dispose the collection while enumerating it. Dispose the enumerator to release its native state; this does not dispose the collection.</para>
+	/// </remarks>
+	public sealed class NSFastEnumerator<T> : IEnumerator<T>
 		where T : class, INativeObject {
 		unsafe NSFastEnumerationState* state;
-		NSObject collection;
+		INativeObject collection;
 		nuint count;
 		IntPtr mutationValue;
 		nuint current;
 		bool started;
+		bool finished;
 
-		public NSFastEnumerator (NSObject collection)
+		/// <summary>Creates an enumerator for a native collection.</summary>
+		/// <param name="collection">A native object that implements the NSFastEnumeration protocol.</param>
+		/// <exception cref="ArgumentNullException"><paramref name="collection"/> is <see langword="null"/>.</exception>
+		/// <exception cref="ObjectDisposedException"><paramref name="collection"/> has been disposed.</exception>
+		public NSFastEnumerator (INativeObject collection)
 		{
+			collection.GetNonNullHandle (nameof (collection));
 			this.collection = collection;
 
 			unsafe {
@@ -48,14 +62,21 @@ namespace Foundation {
 			}
 		}
 
+		/// <summary>Releases the native enumeration state.</summary>
+		~NSFastEnumerator ()
+		{
+			FreeState ();
+		}
+
 		void Fetch ()
 		{
 			unsafe {
-				count = NSFastEnumerator.objc_msgSend (collection.Handle, Selector.GetHandle ("countByEnumeratingWithState:objects:count:"), state, &state->array1, (nuint) NSFastEnumerationState.ArrayLength);
+				count = NSFastEnumerator.objc_msgSend (collection.Handle, NSFastEnumerator.CountByEnumeratingWithStateHandle, state, &state->array1, (nuint) NSFastEnumerationState.ArrayLength);
 				GC.KeepAlive (collection);
 				if (!started) {
 					started = true;
-					mutationValue = *state->mutationsPtr;
+					if (count > 0)
+						mutationValue = *state->mutationsPtr;
 				}
 			}
 			current = 0;
@@ -65,15 +86,26 @@ namespace Foundation {
 		{
 			if (mutationValue != *state->mutationsPtr)
 				throw new InvalidOperationException ("Collection was modified");
+			GC.KeepAlive (this);
 		}
 
 		#region IEnumerator implementation
-		bool System.Collections.IEnumerator.MoveNext ()
+		/// <inheritdoc />
+		/// <exception cref="InvalidOperationException">The collection was modified after enumeration started.</exception>
+		/// <exception cref="ObjectDisposedException">The enumerator or collection has been disposed.</exception>
+		public bool MoveNext ()
 		{
+			ThrowIfDisposed ();
+			if (finished)
+				return false;
+			if (started)
+				VerifyNonMutated ();
 			if (!started || current == count - 1) {
 				Fetch ();
-				if (count == 0)
+				if (count == 0) {
+					finished = true;
 					return false;
+				}
 			} else {
 				current++;
 			}
@@ -81,24 +113,45 @@ namespace Foundation {
 			return true;
 		}
 
-		void System.Collections.IEnumerator.Reset ()
+		/// <inheritdoc />
+		/// <exception cref="ObjectDisposedException">The enumerator or collection has been disposed.</exception>
+		/// <remarks>Restarts enumeration over the collection's current contents on the next call to <see cref="MoveNext" />.</remarks>
+		public void Reset ()
 		{
+			ThrowIfDisposed ();
 			unsafe {
 				*state = new NSFastEnumerationState ();
 			}
 			started = false;
+			finished = false;
+			count = 0;
+			current = 0;
 		}
 
 		object System.Collections.IEnumerator.Current {
 			get {
-				VerifyNonMutated ();
 				return Current;
 			}
 		}
 		#endregion
 
 		#region IDisposable implementation
-		void IDisposable.Dispose ()
+		/// <inheritdoc />
+		/// <remarks>Releases the native enumeration state without disposing the collection. Calling this method more than once has no effect.</remarks>
+		public void Dispose ()
+		{
+			FreeState ();
+			GC.SuppressFinalize (this);
+		}
+
+		unsafe void ThrowIfDisposed ()
+		{
+			ObjectDisposedException.ThrowIf (state is null, this);
+			collection.GetNonNullHandle (nameof (collection));
+			GC.KeepAlive (collection);
+		}
+
+		void FreeState ()
 		{
 			unsafe {
 				Marshal.FreeHGlobal ((IntPtr) state);
@@ -108,13 +161,22 @@ namespace Foundation {
 		#endregion
 
 		#region IEnumerator<T> implementation
+		/// <inheritdoc />
+		/// <exception cref="InvalidOperationException">Enumeration has not started, has finished, the collection was modified, or the native collection returned a null object.</exception>
+		/// <exception cref="ObjectDisposedException">The enumerator or collection has been disposed.</exception>
 		public unsafe T Current {
 			get {
+				ThrowIfDisposed ();
+				if (!started || finished)
+					throw new InvalidOperationException ("Enumeration has not started or has already finished.");
+				VerifyNonMutated ();
 				IntPtr ptr;
 				unsafe {
 					ptr = state->itemsPtr [(int) current];
 				}
-				return Runtime.GetINativeObject<T> (ptr, false)!;
+				var value = Runtime.GetINativeObject<T> (ptr, false) ?? throw new InvalidOperationException ("The collection returned a null object.");
+				GC.KeepAlive (collection);
+				return value;
 			}
 		}
 		#endregion

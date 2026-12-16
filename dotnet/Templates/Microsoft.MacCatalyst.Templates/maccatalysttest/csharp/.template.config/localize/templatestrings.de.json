@@ -1,10 +1,10 @@
 {
   "author": "Microsoft",
-  "name": "Mac Catalyst Test Project",
-  "description": "A project for creating a .NET Mac Catalyst test project using MSTest",
-  "symbols/Framework/description": "The target framework for the project.",
-  "symbols/bundleId/description": "Overrides the ApplicationId in the project file",
-  "symbols/minOSVersion/description": "Overrides SupportedOSPlatformVersion in the project file",
+  "name": "Mac Catalyst-Testprojekt",
+  "description": "Ein Projekt zum Erstellen eines .NET Mac Catalyst-Testprojekts mit MSTest",
+  "symbols/Framework/description": "Das Zielframework für das Projekt.",
+  "symbols/bundleId/description": "Überschreibt die ApplicationId in der Projektdatei",
+  "symbols/minOSVersion/description": "Überschreibt „SupportedOSPlatformVersion“ in der Projektdatei.",
   "symbols/Framework/choices/net12.0-maccatalyst/description": "Target net12.0-maccatalyst",
-  "symbols/Framework/choices/net11.0-maccatalyst/description": "Target net11.0-maccatalyst"
+  "symbols/Framework/choices/net11.0-maccatalyst/description": "Ziel net11.0-maccatalyst"
 }

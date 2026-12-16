@@ -14,13 +14,11 @@
     <PackageReference Include="Mono.Cecil" Version="$(MonoCecilPackageVersion)" />
     <PackageReference Include="MSBuild.StructuredLogger" Version="$(MSBuildStructuredLoggerPackageVersion)" />
     <PackageReference Include="NUnitXml.TestLogger" Version="$(NUnitXmlTestLoggerPackageVersion)" />
+    <PackageReference Include="Microsoft.Apple.Tools.MaciOS" Version="$(MicrosoftAppleToolsMaciOSPackageVersion)" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="..\..\mtouch\Cache.cs">
       <Link>external\Cache.cs</Link>
-    </Compile>
-    <Compile Include="..\..\..\msbuild\Xamarin.MacDev.Tasks\CommandLineArgumentBuilder.cs">
-      <Link>external\CommandLineArgumentBuilder.cs</Link>
     </Compile>
     <Compile Include="..\..\common\Configuration.cs">
       <Link>external\Configuration.cs</Link>
@@ -67,8 +65,5 @@
     <Compile Include="..\..\..\tools\common\NullableAttributes.cs">
       <Link>external\NullableAttributes.cs</Link>
     </Compile>
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\..\..\external\Xamarin.MacDev\Xamarin.MacDev\Xamarin.MacDev.csproj" />
   </ItemGroup>
 </Project>

@@ -4982,42 +4982,61 @@ namespace WebKit {
 		void DeleteRow (int /* int, not NSInteger */ index);
 	}
 
+	/// <summary>Enumerates the fullscreen states of a web view.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum WKFullscreenState : long {
+		/// <summary>The web view isn't in fullscreen.</summary>
 		NotInFullscreen,
+		/// <summary>The web view is entering fullscreen.</summary>
 		EnteringFullscreen,
+		/// <summary>The web view is in fullscreen.</summary>
 		InFullscreen,
+		/// <summary>The web view is exiting fullscreen.</summary>
 		ExitingFullscreen,
 	}
 
+	/// <summary>Enumerates the results of a dialog shown for a web page.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum WKDialogResult : long {
+		/// <summary>Show the default dialog.</summary>
 		ShowDefault = 1,
+		/// <summary>The delegate didn't display the Lockdown Mode first-use message, so other web views can check again.</summary>
 		AskAgain,
+		/// <summary>The app handled the dialog.</summary>
 		Handled,
 	}
 
+	/// <summary>Enumerates the policies for accepting cookies.</summary>
 	[iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum WKCookiePolicy : long {
+		/// <summary>Allow cookies.</summary>
 		Allow,
+		/// <summary>Don't allow cookies.</summary>
 		Disallow,
 	}
 
+	/// <summary>Enumerates how an inactive web view is scheduled.</summary>
 	[iOS (17, 0), MacCatalyst (17, 0)]
 	[Native]
 	public enum WKInactiveSchedulingPolicy : long {
+		/// <summary>Suspend the web view.</summary>
 		Suspend,
+		/// <summary>Throttle the web view.</summary>
 		Throttle,
+		/// <summary>Don't change how the web view is scheduled.</summary>
 		None,
 	}
 
+	/// <summary>Enumerates how the user interface direction of a web view is determined.</summary>
 	[NoiOS, NoMacCatalyst]
 	[Native]
 	public enum WKUserInterfaceDirectionPolicy : long {
+		/// <summary>The direction of the content is used.</summary>
 		Content,
+		/// <summary>The direction of the system is used.</summary>
 		System,
 	}
 
@@ -5936,10 +5955,6 @@ namespace WebKit {
 		bool AllowsDirectories { get; }
 	}
 
-#if XAMCORE_5_0
-	delegate void WKUIDelegateRunJavaScriptTextInputPanelCallback ([NullAllowed] string result);
-#endif
-
 	/// <summary>A delegate object that allows presenting native UI elements on behalf of a Web page.</summary>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKUIDelegate_Ref/index.html">Apple documentation for <c>WKUIDelegate</c></related>
@@ -5978,27 +5993,15 @@ namespace WebKit {
 		[Export ("webView:runJavaScriptConfirmPanelWithMessage:initiatedByFrame:completionHandler:")]
 		void RunJavaScriptConfirmPanel (WKWebView webView, string message, WKFrameInfo frame, Action<bool> completionHandler);
 
-#if !XAMCORE_5_0
-		/// <param name="webView">To be added.</param>
-		/// <param name="prompt">To be added.</param>
-		/// <param name="defaultText">
-		///           <para>To be added.</para>
-		///           <para tool="nullallowed">This parameter can be <see langword="null" />.</para>
-		///         </param>
-		/// <param name="frame">To be added.</param>
-		/// <param name="completionHandler">To be added.</param>
 		/// <summary>Shows a JavaScript text input box to the user.</summary>
-		/// <remarks>To be added.</remarks>
-		[Obsolete ("It's not possible to call the completion handler with a null value using this method. Please see https://github.com/dotnet/macios/issues/15728 for a workaround.")]
+		/// <param name="webView">The web view requesting the text input box.</param>
+		/// <param name="prompt">The message to display.</param>
+		/// <param name="defaultText">The initial text, or <see langword="null" /> if there is none.</param>
+		/// <param name="frame">The frame that initiated the request.</param>
+		/// <param name="completionHandler">The callback to invoke with the entered text, or <see langword="null" /> if the user cancels.</param>
 		[Export ("webView:runJavaScriptTextInputPanelWithPrompt:defaultText:initiatedByFrame:completionHandler:")]
 		void RunJavaScriptTextInputPanel (WKWebView webView, string prompt, [NullAllowed] string defaultText,
-			WKFrameInfo frame, Action<string> completionHandler);
-#endif
-
-#if XAMCORE_5_0
-		[Export ("webView:runJavaScriptTextInputPanelWithPrompt:defaultText:initiatedByFrame:completionHandler:")]
-		void RunJavaScriptTextInputPanel (WKWebView webView, string prompt, [NullAllowed] string defaultText, WKFrameInfo frame, WKUIDelegateRunJavaScriptTextInputPanelCallback completionHandler);
-#endif
+			WKFrameInfo frame, Action<string?> completionHandler);
 
 		/// <param name="webView">To be added.</param>
 		/// <param name="parameters">To be added.</param>
@@ -6473,6 +6476,13 @@ namespace WebKit {
 		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("serverTrust")]
 		SecTrust ServerTrust { get; }
+
+		/// <summary>Gets the trust containing a qualified website authentication certificate (2-QWAC) for the committed navigation.</summary>
+		/// <value>The qualified server trust, or <see langword="null" /> when unavailable.</value>
+		/// <remarks>The certificate requires a separate fetch, so this value becomes available after <see cref="ServerTrust" /> and only when a valid 2-QWAC is found.</remarks>
+		[NoTV, iOS (27, 3), MacCatalyst (27, 3), Mac (27, 3)]
+		[NullAllowed, Export ("qualifiedServerTrust")]
+		SecTrust QualifiedServerTrust { get; }
 
 		[MacCatalyst (13, 1)]
 		[Async (XmlDocs = """
@@ -6986,11 +6996,15 @@ namespace WebKit {
 		NSUrl LinkUrl { get; }
 	}
 
+	/// <summary>Enumerates the content modes of a web page.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum WKContentMode : long {
+		/// <summary>The content mode that's recommended for the current device.</summary>
 		Recommended,
+		/// <summary>Content optimized for mobile devices.</summary>
 		Mobile,
+		/// <summary>Content optimized for desktop computers.</summary>
 		Desktop,
 	}
 
@@ -7171,22 +7185,43 @@ namespace WebKit {
 		void DidReceiveScriptMessage (WKUserContentController userContentController, WKScriptMessage message, Action<NSObject, NSString> replyHandler);
 	}
 
+	/// <summary>Enumerates how a download redirect is handled.</summary>
 	[iOS (14, 5)]
 	[MacCatalyst (14, 5)]
 	[Native]
 	enum WKDownloadRedirectPolicy : long {
+		/// <summary>Cancel the download.</summary>
 		Cancel,
+		/// <summary>Follow the redirect.</summary>
 		Allow,
 	}
 
+	/// <summary>Enumerates the media playback states of a web view.</summary>
 	[iOS (14, 5)]
 	[MacCatalyst (14, 5)]
+#if XAMCORE_5_0
 	[Native]
+#else
+	[Native (ConvertToNative = "global::WebKit.WKMediaPlaybackStateExtensions.ToNative", ConvertToManaged = "global::WebKit.WKMediaPlaybackStateExtensions.ToManaged")]
+#endif
 	enum WKMediaPlaybackState : ulong {
-		None,
-		Paused,
-		Suspended,
-		Playing,
+		/// <summary>The web view has no media playback.</summary>
+		None = 0,
+#if XAMCORE_5_0
+		/// <summary>Media is paused.</summary>
+		Paused = 2,
+		/// <summary>Media is suspended.</summary>
+		Suspended = 3,
+		/// <summary>Media is playing.</summary>
+		Playing = 1,
+#else
+		/// <summary>Media is paused.</summary>
+		Paused = 1,
+		/// <summary>Media is suspended.</summary>
+		Suspended = 2,
+		/// <summary>Media is playing.</summary>
+		Playing = 3,
+#endif
 	}
 
 	interface IWKDownloadDelegate { }
@@ -7261,19 +7296,27 @@ namespace WebKit {
 
 	}
 
+	/// <summary>Enumerates whether a placeholder file is shown for a download.</summary>
 	[iOS (18, 2), MacCatalyst (18, 2), Mac (15, 2)]
 	[Native]
 	public enum WKDownloadPlaceholderPolicy : long {
+		/// <summary>Don't create a placeholder file.</summary>
 		Disable,
+		/// <summary>Create a placeholder file.</summary>
 		Enable,
 	}
 
+	/// <summary>Enumerates how HTTP navigations are upgraded to HTTPS.</summary>
 	[Mac (15, 2), iOS (18, 2), MacCatalyst (18, 2)]
 	[Native ("WKWebpagePreferencesUpgradeToHTTPSPolicy")]
 	public enum WKWebpagePreferencesUpgradeToHttpsPolicy : long {
+		/// <summary>Don't upgrade; load the URL as requested.</summary>
 		KeepAsRequested,
+		/// <summary>Upgrade to HTTPS, and fall back to HTTP automatically if the upgrade fails.</summary>
 		AutomaticFallbackToHttp,
+		/// <summary>Upgrade to HTTPS, and ask the user whether to fall back to HTTP if the upgrade fails.</summary>
 		UserMediatedFallbackToHttp,
+		/// <summary>Upgrade to HTTPS, and fail with an error if the upgrade fails.</summary>
 		ErrorOnFailure,
 	}
 
@@ -7289,18 +7332,28 @@ namespace WebKit {
 		Lockdown,
 	}
 
+	/// <summary>Enumerates the errors of a web extension.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Native]
 	[ErrorDomain ("WKWebExtensionErrorDomain")]
 	public enum WKWebExtensionError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
+		/// <summary>A resource wasn't found.</summary>
 		ResourceNotFound,
+		/// <summary>A resource has an invalid code signature.</summary>
 		InvalidResourceCodeSignature,
+		/// <summary>The manifest is invalid.</summary>
 		InvalidManifest,
+		/// <summary>The manifest version isn't supported.</summary>
 		UnsupportedManifestVersion,
+		/// <summary>An entry in the manifest is invalid.</summary>
 		InvalidManifestEntry,
+		/// <summary>A declarative net request entry is invalid.</summary>
 		InvalidDeclarativeNetRequestEntry,
+		/// <summary>The background persistence setting is invalid.</summary>
 		InvalidBackgroundPersistence,
+		/// <summary>The extension archive is invalid.</summary>
 		InvalidArchive,
 	}
 
@@ -7500,19 +7553,30 @@ namespace WebKit {
 #endif
 	}
 
+	/// <summary>Enumerates the properties of a tab that can change.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Flags]
 	[Native]
 	public enum WKWebExtensionTabChangedProperties : ulong {
+		/// <summary>No properties.</summary>
 		None = 0,
+		/// <summary>The loading state.</summary>
 		Loading = 1uL << 1,
+		/// <summary>The muted state.</summary>
 		Muted = 1uL << 2,
+		/// <summary>The pinned state.</summary>
 		Pinned = 1uL << 3,
+		/// <summary>Whether the tab is playing audio.</summary>
 		PlayingAudio = 1uL << 4,
+		/// <summary>The reader mode state.</summary>
 		ReaderMode = 1uL << 5,
+		/// <summary>The size.</summary>
 		Size = 1uL << 6,
+		/// <summary>The title.</summary>
 		Title = 1uL << 7,
+		/// <summary>The URL.</summary>
 		Url = 1uL << 8,
+		/// <summary>The zoom factor.</summary>
 		ZoomFactor = 1uL << 9,
 	}
 
@@ -7647,27 +7711,42 @@ namespace WebKit {
 		bool ShouldBypassPermissions (WKWebExtensionContext context);
 	}
 
+	/// <summary>Enumerates the errors of a web extension context.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[ErrorDomain ("WKWebExtensionContextErrorDomain")]
 	[Native]
 	public enum WKWebExtensionContextError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
+		/// <summary>The extension context is already loaded.</summary>
 		AlreadyLoaded,
+		/// <summary>The extension context isn't loaded.</summary>
 		NotLoaded,
+		/// <summary>The base URL is already in use by another extension context.</summary>
 		BaseUrlAlreadyInUse,
+		/// <summary>The extension has no background content.</summary>
 		NoBackgroundContent,
+		/// <summary>The background content of the extension failed to load.</summary>
 		BackgroundContentFailedToLoad,
 	}
 
+	/// <summary>Enumerates the permission statuses of a web extension context.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Native]
 	public enum WKWebExtensionContextPermissionStatus : long {
+		/// <summary>The permission was explicitly denied.</summary>
 		DeniedExplicitly = -3,
+		/// <summary>The permission was implicitly denied.</summary>
 		DeniedImplicitly = -2,
+		/// <summary>The permission was implicitly requested.</summary>
 		RequestedImplicitly = -1,
+		/// <summary>The status is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The permission was explicitly requested.</summary>
 		RequestedExplicitly = 1,
+		/// <summary>The permission was implicitly granted.</summary>
 		GrantedImplicitly = 2,
+		/// <summary>The permission was explicitly granted.</summary>
 		GrantedExplicitly = 3,
 	}
 
@@ -8007,32 +8086,44 @@ namespace WebKit {
 		void Connect (WKWebExtensionController controller, WKWebExtensionMessagePort port, WKWebExtensionContext extensionContext, WKWebExtensionControllerDelegateConnectCallback completionHandler);
 	}
 
+	/// <summary>Enumerates the types of web extension data.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Flags]
 	enum WKWebExtensionDataType {
+		/// <summary>Data in local storage.</summary>
 		[Field ("WKWebExtensionDataTypeLocal")]
 		Local = 1,
 
+		/// <summary>Data in session storage.</summary>
 		[Field ("WKWebExtensionDataTypeSession")]
 		Session = 2,
 
+		/// <summary>Data in synchronized storage.</summary>
 		[Field ("WKWebExtensionDataTypeSynchronized")]
 		Synchronized = 4,
 	}
 
+	/// <summary>Enumerates the types of window.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Native]
 	public enum WKWebExtensionWindowType : long {
+		/// <summary>A normal window.</summary>
 		Normal,
+		/// <summary>A popup window.</summary>
 		Popup,
 	}
 
+	/// <summary>Enumerates the states of a window.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Native]
 	public enum WKWebExtensionWindowState : long {
+		/// <summary>A normal window.</summary>
 		Normal,
+		/// <summary>A minimized window.</summary>
 		Minimized,
+		/// <summary>A maximized window.</summary>
 		Maximized,
+		/// <summary>A fullscreen window.</summary>
 		Fullscreen,
 	}
 
@@ -8226,13 +8317,18 @@ namespace WebKit {
 		WKWebsiteDataStore DefaultWebsiteDataStore { get; set; }
 	}
 
+	/// <summary>Enumerates the errors of a web extension data record.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Native]
 	[ErrorDomain ("WKWebExtensionDataRecordErrorDomain")]
 	public enum WKWebExtensionDataRecordError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
+		/// <summary>Accessing local storage failed.</summary>
 		LocalStorageFailed,
+		/// <summary>Accessing session storage failed.</summary>
 		SessionStorageFailed,
+		/// <summary>Accessing synchronized storage failed.</summary>
 		SynchronizedStorageFailed,
 	}
 
@@ -8267,12 +8363,16 @@ namespace WebKit {
 		nuint GetSizeInBytes (WKWebExtensionDataType dataTypes);
 	}
 
+	/// <summary>Enumerates the errors of a web extension message port.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Native]
 	[ErrorDomain ("WKWebExtensionMessagePortErrorDomain")]
 	public enum WKWebExtensionMessagePortError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
+		/// <summary>The port isn't connected.</summary>
 		NotConnected,
+		/// <summary>The message is invalid.</summary>
 		MessageInvalid,
 	}
 
@@ -8365,23 +8465,33 @@ namespace WebKit {
 		bool ShouldBePrivate { get; }
 	}
 
+	/// <summary>Enumerates the errors of a web extension match pattern.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[ErrorDomain ("WKWebExtensionMatchPatternErrorDomain")]
 	[Native]
 	public enum WKWebExtensionMatchPatternError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
+		/// <summary>The scheme is invalid.</summary>
 		InvalidScheme,
+		/// <summary>The host is invalid.</summary>
 		InvalidHost,
+		/// <summary>The path is invalid.</summary>
 		InvalidPath,
 	}
 
+	/// <summary>Enumerates the options for matching web extension match patterns.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Native]
 	[Flags]
 	public enum WKWebExtensionMatchPatternOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0,
+		/// <summary>Ignore the scheme when matching.</summary>
 		IgnoreSchemes = 1uL << 0,
+		/// <summary>Ignore the path when matching.</summary>
 		IgnorePaths = 1uL << 1,
+		/// <summary>Match in both directions, so either pattern can match the other.</summary>
 		MatchBidirectionally = 1uL << 2,
 	}
 
@@ -8464,62 +8574,81 @@ namespace WebKit {
 		bool MatchesPattern ([NullAllowed] WKWebExtensionMatchPattern pattern, WKWebExtensionMatchPatternOptions options);
 	}
 
+	/// <summary>Enumerates the permissions a web extension can request.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Flags]
 	enum WKWebExtensionPermission {
+		/// <summary>Access to the active tab when the user invokes the extension.</summary>
 		[Field ("WKWebExtensionPermissionActiveTab")]
 		ActiveTab = 1 << 0,
 
+		/// <summary>Schedule alarms.</summary>
 		[Field ("WKWebExtensionPermissionAlarms")]
 		Alarms = 1 << 1,
 
+		/// <summary>Write to the clipboard.</summary>
 		[Field ("WKWebExtensionPermissionClipboardWrite")]
 		ClipboardWrite = 1 << 2,
 
+		/// <summary>Add items to context menus.</summary>
 		[Field ("WKWebExtensionPermissionContextMenus")]
 		ContextMenus = 1 << 3,
 
+		/// <summary>Access cookies.</summary>
 		[Field ("WKWebExtensionPermissionCookies")]
 		Cookies = 1 << 4,
 
+		/// <summary>Block or modify network requests using declarative rules.</summary>
 		[Field ("WKWebExtensionPermissionDeclarativeNetRequest")]
 		DeclarativeNetRequest = 1 << 5,
 
+		/// <summary>Get feedback about declarative net request rules.</summary>
 		[Field ("WKWebExtensionPermissionDeclarativeNetRequestFeedback")]
 		DeclarativeNetRequestFeedback = 1 << 6,
 
+		/// <summary>Modify network requests using declarative rules, for hosts the extension has access to.</summary>
 		[Field ("WKWebExtensionPermissionDeclarativeNetRequestWithHostAccess")]
 		DeclarativeNetRequestWithHostAccess = 1 << 7,
 
+		/// <summary>Add items to menus.</summary>
 		[Field ("WKWebExtensionPermissionMenus")]
 		Menus = 1 << 8,
 
+		/// <summary>Exchange messages with native apps.</summary>
 		[Field ("WKWebExtensionPermissionNativeMessaging")]
 		NativeMessaging = 1 << 9,
 
+		/// <summary>Inject scripts and styles into web pages.</summary>
 		[Field ("WKWebExtensionPermissionScripting")]
 		Scripting = 1 << 10,
 
+		/// <summary>Use extension storage.</summary>
 		[Field ("WKWebExtensionPermissionStorage")]
 		Storage = 1 << 11,
 
+		/// <summary>Access tab properties, such as URL and title.</summary>
 		[Field ("WKWebExtensionPermissionTabs")]
 		Tabs = 1 << 12,
 
+		/// <summary>Use an unlimited amount of storage.</summary>
 		[Field ("WKWebExtensionPermissionUnlimitedStorage")]
 		UnlimitedStorage = 1 << 13,
 
+		/// <summary>Get information about navigation events.</summary>
 		[Field ("WKWebExtensionPermissionWebNavigation")]
 		WebNavigation = 1 << 14,
 
+		/// <summary>Observe network requests.</summary>
 		[Field ("WKWebExtensionPermissionWebRequest")]
 		WebRequest = 1 << 15,
 	}
 
+	/// <summary>Enumerates the types of data stored by a web view.</summary>
 	[Flags]
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum WKWebViewDataType : ulong {
+		/// <summary>Data in session storage.</summary>
 		SessionStorage = 1uL << 0,
 	}
 }

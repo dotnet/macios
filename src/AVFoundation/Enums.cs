@@ -139,8 +139,7 @@ namespace AVFoundation {
 		Auto,
 	}
 
-	/// <summary>Auto focus states.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies how the capture device adjusts focus.</summary>
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]

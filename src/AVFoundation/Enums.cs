@@ -499,16 +499,16 @@ namespace AVFoundation {
 		Cancelled,
 	}
 
-	/// <summary>An enumeration whose values specify whether a <see cref="AVFoundation.AVCaptureDevice" /> is playing or not.</summary>
+	/// <summary>Indicates whether the capture device's tape transport is threaded through the playback head.</summary>
 	[NoiOS]
 	[Unavailable (PlatformName.MacCatalyst)]
 	[NoTV]
 	[Native]
 	// NSInteger - AVCaptureDevice.h
 	public enum AVCaptureDeviceTransportControlsPlaybackMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The tape transport isn't threaded through the playback head.</summary>
 		NotPlaying,
-		/// <summary>To be added.</summary>
+		/// <summary>The tape transport is threaded through the playback head.</summary>
 		Playing,
 	}
 

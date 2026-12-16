@@ -103,20 +103,20 @@ namespace Metal {
 		Unspecialized = 0x10,
 	}
 
-	/// <summary>The state of the command-buffer state-machine. Enqueued-&gt;Committed-&gt;Scheduled-&gt;Completed.</summary>
+	/// <summary>Reports the current stage of a command buffer, from creation through completion or failure.</summary>
 	[Native]
 	public enum MTLCommandBufferStatus : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The command buffer has not been placed in a command queue.</summary>
 		NotEnqueued,
-		/// <summary>To be added.</summary>
+		/// <summary>The command buffer is in a command queue but has not been committed.</summary>
 		Enqueued,
-		/// <summary>To be added.</summary>
+		/// <summary>The command buffer has been committed but is not yet scheduled to run.</summary>
 		Committed,
-		/// <summary>To be added.</summary>
+		/// <summary>The command buffer's dependencies have been resolved and it is scheduled to run.</summary>
 		Scheduled,
-		/// <summary>To be added.</summary>
+		/// <summary>The command buffer finished executing successfully.</summary>
 		Completed,
-		/// <summary>To be added.</summary>
+		/// <summary>The command buffer stopped executing because of an error.</summary>
 		Error,
 	}
 

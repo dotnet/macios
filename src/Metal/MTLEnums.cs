@@ -902,24 +902,24 @@ namespace Metal {
 		FileNotFound,
 	}
 
-	/// <summary>Holds a comparison test. When the comparison test passes, the incoming fragment is compared to the stored data at the specified location.</summary>
+	/// <summary>Specifies the comparison used by a depth test, stencil test, or sampler.</summary>
 	[Native]
 	public enum MTLCompareFunction : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The comparison always fails.</summary>
 		Never = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The comparison passes if the first value is less than the second.</summary>
 		Less = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The comparison passes if the two values are equal.</summary>
 		Equal = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The comparison passes if the first value is less than or equal to the second.</summary>
 		LessEqual = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The comparison passes if the first value is greater than the second.</summary>
 		Greater = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The comparison passes if the two values differ.</summary>
 		NotEqual = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The comparison passes if the first value is greater than or equal to the second.</summary>
 		GreaterEqual = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The comparison always passes.</summary>
 		Always = 7,
 	}
 

@@ -17,9 +17,15 @@ namespace Introspection {
 			Assert.That (Marshal.SizeOf<T> (), Is.EqualTo (nativeSize), $"{typeof (T).FullName} / {nativeName}");
 		}
 
+		static Type GetPlatformType (string name)
+		{
+			return typeof (NSObject).Assembly.GetType (name, throwOnError: true) ??
+				throw new TypeLoadException ($"Could not load platform type '{name}'.");
+		}
+
 		static void CheckSize (string managedTypeName, string nativeName)
 		{
-			var type = typeof (NSObject).Assembly.GetType (managedTypeName, throwOnError: true)!;
+			var type = GetPlatformType (managedTypeName);
 			var nativeSize = x_get_struct_size (nativeName);
 			Assert.That (nativeSize, Is.GreaterThan (0), $"No native size for {nativeName}");
 			Assert.That (Marshal.SizeOf (type), Is.EqualTo (nativeSize), $"{type.FullName} / {nativeName}");
@@ -38,7 +44,7 @@ namespace Introspection {
 
 		static Type [] GetUnlistedStructs (IEnumerable<Type> types)
 		{
-			var testedTypes = testedStructs.Concat (testedInternalStructs.Select (name => typeof (NSObject).Assembly.GetType (name, throwOnError: true)!)).ToHashSet ();
+			var testedTypes = testedStructs.Concat (testedInternalStructs.Select (GetPlatformType)).ToHashSet ();
 			return types.Where (IsStructTypeForTesting)
 				.Where (type => !testedTypes.Contains (type) && !excludedStructs.ContainsKey (type.FullName ?? type.Name))
 				.Where (type => !unavailableStructs.Contains (type.FullName ?? type.Name))
@@ -54,7 +60,7 @@ namespace Introspection {
 			Assert.That (testedNames.Intersect (excludedStructs.Keys.Concat (unavailableStructs)), Is.Empty,
 				"A struct must not be both tested and excluded or unavailable.");
 			foreach (var name in testedInternalStructs) {
-				var type = typeof (NSObject).Assembly.GetType (name, throwOnError: true)!;
+				var type = GetPlatformType (name);
 				Assert.That (IsStructTypeForTesting (type), Is.True, $"{name} is not a testable struct.");
 			}
 			var unlisted = GetUnlistedStructs (typeof (NSObject).Assembly.GetTypes ());

@@ -141,10 +141,10 @@ namespace MonoTouchFixtures.UIKit {
 			};
 
 			var targets = new List<UIGestureRecognizer.Token> (recognizer.GetTargets ());
-			Assert.That (targets, Has.Count.EqualTo (1), "Target count");
+			Assert.That (targets.Count, Is.EqualTo (1), "Target count");
 			var target = targets [0];
 			Messaging.void_objc_msgSend_IntPtr (target.Handle, Selector.GetHandle ("target:"), recognizer.Handle);
-			Assert.That (senders, Has.Count.EqualTo (1), "Callback count");
+			Assert.That (senders.Count, Is.EqualTo (1), "Callback count");
 			Assert.That (senders [0], Is.SameAs (recognizer), "Sender");
 
 			recognizer.RemoveTarget (target);

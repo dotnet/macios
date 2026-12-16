@@ -2505,7 +2505,6 @@ namespace UIKit {
 
 	// NSUInteger -> UIView.h
 	/// <summary>An enumeration specifying system animations, i.e., Delete.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UISystemAnimation : ulong {

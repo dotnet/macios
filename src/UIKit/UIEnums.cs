@@ -82,7 +82,6 @@ namespace UIKit {
 
 	// NSInteger -> UIBarButtonItem.h
 	/// <summary>The visual style of a <see cref="UIKit.UIBarButtonItem" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIBarButtonItemStyle : long {

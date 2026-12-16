@@ -807,9 +807,6 @@ F:UIKit.UIActivityIndicatorViewStyle.Medium
 F:UIKit.UIBarButtonSystemItem.Close
 F:UIKit.UIBarButtonSystemItem.WritingTools
 F:UIKit.UIControlEvent.MenuActionTriggered
-F:UIKit.UIEventType.Hover
-F:UIKit.UIEventType.Scroll
-F:UIKit.UIEventType.Transform
 F:UIKit.UIFocusHeading.First
 F:UIKit.UIFocusHeading.Last
 F:UIKit.UIFontTextStyle.ExtraLargeTitle

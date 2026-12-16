@@ -227,7 +227,6 @@ namespace UIKit {
 
 	// NSInteger -> UIEvent.h
 	/// <summary>An enumeration of event types.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIEventType : long {
@@ -240,12 +239,15 @@ namespace UIKit {
 		/// <summary>Indicates that a physical button was pressed.</summary>
 		[MacCatalyst (13, 1)]
 		Presses,
+		/// <summary>An event that reports scrolling from an indirect input device.</summary>
 		[iOS (13, 4), TV (13, 4)]
 		[MacCatalyst (13, 1)]
 		Scroll = 10,
+		/// <summary>An event that reports an indirect pointer moving over an interface element.</summary>
 		[iOS (13, 4), TV (13, 4)]
 		[MacCatalyst (13, 1)]
 		Hover = 11,
+		/// <summary>An event that reports an indirect pointer transforming an interface element, such as by scaling, rotating, or moving it.</summary>
 		[iOS (13, 4), TV (13, 4)]
 		[MacCatalyst (13, 1)]
 		Transform = 14,

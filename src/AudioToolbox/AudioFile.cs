@@ -254,43 +254,43 @@ namespace AudioToolbox {
 	/// <summary>An enumeration whose values specify different types of chunks appropriate to audio files.</summary>
 	public enum AudioFileChunkType : uint // CoreAudio.framework - CoreAudioTypes.h - "four char code IDs"
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>Contains the sample rate, format, and other properties needed to interpret the audio data.</summary>
 		CAFStreamDescription = 0x64657363,  // 'desc'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains the audio data.</summary>
 		CAFAudioData = 0x64617461,  // 'data'
-		/// <summary>To be added.</summary>
+		/// <summary>Describes the layout of the audio channels.</summary>
 		CAFChannelLayout = 0x6368616e,  // 'chan'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains padding that reserves space in the file.</summary>
 		CAFFiller = 0x66726565, // 'free'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains markers that identify positions in the audio data.</summary>
 		CAFMarker = 0x6d61726b, // 'mark'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains sets of markers that define regions of audio data.</summary>
 		CAFRegion = 0x7265676e, // 'regn'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains settings for playing the audio as a sampled instrument, such as the base note and sustain region.</summary>
 		CAFInstrument = 0x696e7374, // 'inst'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains the codec-specific configuration bytes needed to decode the audio data.</summary>
 		CAFMagicCookieID = 0x6b756b69,  // 'kuki'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains metadata as UTF-8 key-value pairs.</summary>
 		CAFInfoStrings = 0x696e666f,    // 'info'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains comments about edits to the audio data.</summary>
 		CAFEditComments = 0x65646374,   // 'edct'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains packet counts and frame counts, along with per-packet sizes or frame counts when they vary.</summary>
 		CAFPacketTable = 0x70616b74,    // 'pakt'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains UTF-8 strings identified by numeric IDs, such as marker names.</summary>
 		CAFStrings = 0x73747267,    // 'strg'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains custom data whose format is identified by a universally unique identifier (UUID).</summary>
 		CAFUUID = 0x75756964,   // 'uuid'
-		/// <summary>To be added.</summary>
+		/// <summary>Records each channel's peak amplitude and the frame at which it occurs.</summary>
 		CAFPeak = 0x7065616b,   // 'peak'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains summary data for displaying a waveform overview.</summary>
 		CAFOverview = 0x6f767677,   // 'ovvw'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains MIDI data associated with the audio.</summary>
 		CAFMIDI = 0x6d696469,   // 'midi'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains a Unique Material Identifier (UMID) for the audio.</summary>
 		CAFUMID = 0x756d6964,   // 'umid'
-		/// <summary>To be added.</summary>
+		/// <summary>Lists the formats and channel layouts into which the audio data can be decoded.</summary>
 		CAFFormatListID = 0x6c647363,   // 'ldsc'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains iXML production metadata.</summary>
 		CAFiXML = 0x69584d4c,   // 'iXML'
 	}
 

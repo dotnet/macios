@@ -14,47 +14,52 @@ using ModelIO;
 
 namespace Metal {
 
-	/// <summary>Argument values for use with <see cref="Metal.MTLBlendOperation" />.</summary>
+	/// <summary>Specifies the multiplier applied to the source or destination before blending.</summary>
 	[Native]
 	public enum MTLBlendFactor : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses a multiplier of zero.</summary>
 		Zero = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses a multiplier of one.</summary>
 		One = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the source color, component by component.</summary>
 		SourceColor = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses one minus each component of the source color.</summary>
 		OneMinusSourceColor = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the source alpha for every component.</summary>
 		SourceAlpha = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses one minus the source alpha for every component.</summary>
 		OneMinusSourceAlpha = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the destination color, component by component.</summary>
 		DestinationColor = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses one minus each component of the destination color.</summary>
 		OneMinusDestinationColor = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the destination alpha for every component.</summary>
 		DestinationAlpha = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses one minus the destination alpha for every component.</summary>
 		OneMinusDestinationAlpha = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the smaller of the source alpha and one minus the destination alpha for RGB, and one for alpha.</summary>
 		SourceAlphaSaturated = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the constant blend color, component by component.</summary>
 		BlendColor = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses one minus each component of the constant blend color.</summary>
 		OneMinusBlendColor = 12,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the alpha of the constant blend color for every component.</summary>
 		BlendAlpha = 13,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses one minus the alpha of the constant blend color for every component.</summary>
 		OneMinusBlendAlpha = 14,
+		/// <summary>Uses the second source color, component by component, in dual-source blending.</summary>
 		[MacCatalyst (13, 1)]
 		Source1Color = 15,
+		/// <summary>Uses one minus each component of the second source color in dual-source blending.</summary>
 		[MacCatalyst (13, 1)]
 		OneMinusSource1Color = 16,
+		/// <summary>Uses the second source alpha for every component in dual-source blending.</summary>
 		[MacCatalyst (13, 1)]
 		Source1Alpha = 17,
+		/// <summary>Uses one minus the second source alpha for every component in dual-source blending.</summary>
 		[MacCatalyst (13, 1)]
 		OneMinusSource1Alpha = 18,
+		/// <summary>Defers the blend factor to pipeline specialization. Until then, it acts as <see cref="One" /> for source factors and <see cref="Zero" /> for destination factors.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		Unspecialized = 19,
 	}

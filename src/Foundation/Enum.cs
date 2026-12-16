@@ -1167,31 +1167,31 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of options for use when drawing strings.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSStringDrawingOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the line fragment origin rather than the baseline origin. Set this option to lay out multiple lines.</summary>
 		UsesLineFragmentOrigin = (1 << 0),
-		/// <summary>To be added.</summary>
+		/// <summary>Includes font leading when calculating line heights.</summary>
 		UsesFontLeading = (1 << 1),
-		/// <summary>This value is OSX-specific (not available in iOS)</summary>
+		/// <summary>Disables substitution of screen fonts. This option is deprecated.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
 		[Deprecated (PlatformName.MacOSX, 10, 11)]
 		DisableScreenFontSubstitution = (1 << 2),
-		/// <summary>To be added.</summary>
+		/// <summary>Measures the drawn bounds of glyphs rather than their typographic bounds.</summary>
 		UsesDeviceMetrics = (1 << 3),
-		/// <summary>This value is OSX-specific (not available in iOS)</summary>
+		/// <summary>Indicates that the string will be drawn only once. This option is deprecated.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
 		[Deprecated (PlatformName.MacOSX, 10, 11)]
 		OneShot = (1 << 4),
-		/// <summary>To be added.</summary>
+		/// <summary>Adds an ellipsis to the last visible line if the text does not fit. Requires <see cref="UsesLineFragmentOrigin" />.</summary>
 		TruncatesLastVisibleLine = (1 << 5),
 
+		/// <summary>Resolves natural text alignment from the base writing direction instead of the user's preferred language.</summary>
 		[iOS (26, 0), TV (26, 0), MacCatalyst (26, 0), Mac (26, 0)]
 		OptionsResolvesNaturalAlignmentWithBaseWritingDirection = (1L << 9),
 	}

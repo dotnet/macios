@@ -786,7 +786,6 @@ namespace UIKit {
 
 	// NSInteger -> UITextInputTraits.h
 	/// <summary>An enumeration of auto-capitalization styles.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UITextAutocapitalizationType : long {

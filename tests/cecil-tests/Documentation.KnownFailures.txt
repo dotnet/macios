@@ -806,7 +806,6 @@ F:UIKit.UIActivityIndicatorViewStyle.Large
 F:UIKit.UIActivityIndicatorViewStyle.Medium
 F:UIKit.UIBarButtonSystemItem.Close
 F:UIKit.UIBarButtonSystemItem.WritingTools
-F:UIKit.UIButtonType.Close
 F:UIKit.UIControlEvent.MenuActionTriggered
 F:UIKit.UIEventType.Hover
 F:UIKit.UIEventType.Scroll

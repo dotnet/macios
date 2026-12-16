@@ -514,6 +514,7 @@ namespace UIKit {
 		[NoiOS]
 		[NoMacCatalyst]
 		Plain,
+		/// <summary>A system-styled button for closing content.</summary>
 		[NoTV]
 		[MacCatalyst (13, 1)]
 		Close,

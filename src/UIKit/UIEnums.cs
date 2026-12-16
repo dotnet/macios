@@ -3122,7 +3122,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates display gamuts.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIDisplayGamut : long {

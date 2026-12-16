@@ -953,8 +953,7 @@ namespace AVFoundation {
 		Linear = 3,
 	}
 
-	/// <summary>Enumerates possible values of the <see cref="AVSampleBufferAudioRenderer.Status" />, <see cref="AVSampleBufferDisplayLayer.Status" /> and <see cref="AVSampleBufferVideoRenderer.Status" /> fields.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Indicates the state of a renderer that displays or plays queued sample buffers.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVQueuedSampleBufferRenderingStatus : long {

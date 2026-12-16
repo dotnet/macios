@@ -230,20 +230,20 @@ namespace Metal {
 	/// <summary>The wrapping mode. Used when a fetch falls outside the bounds of a texture.</summary>
 	[Native]
 	public enum MTLSamplerAddressMode : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the nearest edge texel for coordinates outside the texture.</summary>
 		ClampToEdge = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Mirrors negative coordinates into the texture range, then clamps to the nearest edge.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		MirrorClampToEdge = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Wraps coordinates so the texture repeats without mirroring.</summary>
 		Repeat = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Repeats the texture, reversing the sampling direction on alternate repetitions.</summary>
 		MirrorRepeat = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Returns transparent black outside a texture with alpha, or opaque black if it has no alpha channel.</summary>
 		ClampToZero = 4,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the sampler's configured border color outside the texture.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		ClampToBorderColor = 5,

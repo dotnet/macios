@@ -994,9 +994,9 @@ namespace Metal {
 	/// <summary>Vertex winding rule for front-facing primitives.</summary>
 	[Native]
 	public enum MTLWinding : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Treats clockwise vertex order as front-facing.</summary>
 		Clockwise = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Treats counterclockwise vertex order as front-facing.</summary>
 		CounterClockwise = 1,
 	}
 

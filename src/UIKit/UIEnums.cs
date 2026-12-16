@@ -1964,7 +1964,6 @@ namespace UIKit {
 
 	// NSInteger -> UITextInput.h
 	/// <summary>An enumeration indicating the direction of text layout.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UITextLayoutDirection : long {

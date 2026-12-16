@@ -24,7 +24,8 @@ namespace MonoTouchFixtures.CoreGraphics {
 
 			Assert.Throws<ArgumentNullException> (() => new CGColorConversionInfo (null, (CGColorSpace) null), "null");
 			Assert.Throws<ArgumentNullException> (() => new CGColorConversionInfo ((NSDictionary) null, (GColorConversionInfoTriple []) null), "null-2");
-			Assert.Throws<ArgumentNullException> (() => new CGColorConversionInfo ((NSDictionary) null, new GColorConversionInfoTriple [0]), "empty");
+			var exception = Assert.Throws<ArgumentOutOfRangeException> (() => new CGColorConversionInfo ((NSDictionary) null, new GColorConversionInfoTriple [0]), "empty");
+			Assert.That (exception.ParamName, Is.EqualTo ("triples"), "ParamName");
 		}
 
 		[Test]

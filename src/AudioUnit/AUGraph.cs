@@ -40,27 +40,26 @@ using AudioToolbox;
 using CoreFoundation;
 
 namespace AudioUnit {
-	/// <summary>Enumerates errors produced by AudioUnit functions.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates errors returned by <see cref="AUGraph" /> functions.</summary>
 	public enum AUGraphError // Implictly cast to OSType
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>The operation completed successfully.</summary>
 		OK = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The specified node can't be found.</summary>
 		NodeNotFound = -10860,
-		/// <summary>To be added.</summary>
+		/// <summary>The connection between the two nodes can't be made.</summary>
 		InvalidConnection = -10861,
-		/// <summary>To be added.</summary>
+		/// <summary>A graph can only contain one output audio unit. This is returned when adding a second output audio unit, or when removing the output audio unit while the graph is running.</summary>
 		OutputNodeError = -10862,
-		/// <summary>To be added.</summary>
+		/// <summary>A lock required by the operation was held by another thread when the operation was called from the render callback. Try again later, for example on the next render cycle, or perform the operation on another thread. Don't spin or sleep on the render thread.</summary>
 		CannotDoInCurrentContext = -10863,
-		/// <summary>To be added.</summary>
+		/// <summary>The audio unit is invalid.</summary>
 		InvalidAudioUnit = -10864,
 
 		// Values returned & shared with other error enums
-		/// <summary>To be added.</summary>
+		/// <summary>An input or output format isn't supported.</summary>
 		FormatNotSupported = -10868,
-		/// <summary>To be added.</summary>
+		/// <summary>The specified element isn't valid.</summary>
 		InvalidElement = -10877,
 	}
 

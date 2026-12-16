@@ -3,6 +3,7 @@
 
 namespace BusinessChat {
 
+	/// <summary>Enumerates the visual styles of a <see cref="BusinessChat.BCChatButton" />.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum BCChatButtonStyle : long {
@@ -12,21 +13,22 @@ namespace BusinessChat {
 		Dark,
 	}
 
+	/// <summary>Enumerates the custom parameters that can be passed when opening a Business Chat transcript.</summary>
 	[Deprecated (PlatformName.MacOSX, 13, 1)]
 	[Deprecated (PlatformName.iOS, 16, 2)]
 	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 16, 2)]
 	public enum BCParameterName {
 
-		/// <summary>The intent parameter for the chat session.</summary>
+		/// <summary>Identifies the product, service, account, or other context the customer was looking at when they started the chat.</summary>
 		[Field ("BCParameterNameIntent")]
 		Intent,
 
-		/// <summary>The group parameter for the chat session.</summary>
+		/// <summary>Helps the business route the message to the right group of support agents.</summary>
 		[Field ("BCParameterNameGroup")]
 		Group,
 
-		/// <summary>The body parameter for the chat session.</summary>
+		/// <summary>A predefined message that the customer can send to start the chat.</summary>
 		[Field ("BCParameterNameBody")]
 		Body,
 	}

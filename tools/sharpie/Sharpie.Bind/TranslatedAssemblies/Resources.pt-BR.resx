@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ErrorMessageNotFound" xml:space="preserve">
+		<value>Não foi possível encontrar a mensagem de erro para o código {0}. Relate esta mensagem ausente no GitHub em https://github.com/dotnet/macios/issues/new</value>
+		<comment>
+			This is the default message when an error code can not be found.
+		</comment>
+	</data>
+  <data name="SHARPIE0000" xml:space="preserve">
+		<value>Ocorreu um erro inesperado: {0}. Preencha um relatório de bugs em https://github.com/dotnet/macios/issues.</value>
+	</data>
+  <data name="SHARPIE0001" xml:space="preserve">
+		<value>Constructo sem suporte: {0}. As associações geradas podem estar incompletas. Registre um problema em https://github.com/dotnet/macios/issues.</value>
+	</data>
+  <data name="SHARPIE0002" xml:space="preserve">
+		<value>O diretório de saída deve ser especificado.</value>
+	</data>
+  <data name="SHARPIE0003" xml:space="preserve">
+		<value>Falha ao analisar a unidade de tradução (erro: {0}).</value>
+	</data>
+  <data name="SHARPIE0004" xml:space="preserve">
+		<value>Falha ao criar a unidade de tradução por motivos desconhecidos. Registre um problema em https://github.com/dotnet/macios/issues.</value>
+	</data>
+  <data name="SHARPIE0005" xml:space="preserve">
+		<value>Falha na compilação com o erro: {0}</value>
+	</data>
+  <data name="SHARPIE0006" xml:space="preserve">
+		<value>Falha ao calcular o local do assembly da plataforma para a plataforma {0}: {1}</value>
+	</data>
+  <data name="SHARPIE0007" xml:space="preserve">
+		<value>O caminho do assembly da plataforma computada não existe para a plataforma {0}: {1}</value>
+	</data>
+  <data name="SHARPIE0008" xml:space="preserve">
+		<value>Falha ao calcular o caminho da cadeia de ferramentas para a plataforma "{0}": {1}</value>
+	</data>
+  <data name="SHARPIE0009" xml:space="preserve">
+		<value>Falha no caminho do SDK ('xcrun --show-sdk-path' falhou): {0}</value>
+	</data>
+  <data name="SHARPIE0010" xml:space="preserve">
+		<value>O caminho para o diretório de recursos clang é necessário.</value>
+	</data>
+  <data name="SHARPIE0011" xml:space="preserve">
+		<value>O diretório de recursos clang especificado não existe: {0}</value>
+	</data>
+  <data name="SHARPIE0012" xml:space="preserve">
+		<value>Não foi possível localizar o diretório de recursos clang, porque parece que não estamos executando de dentro de um NuGet.</value>
+	</data>
+  <data name="SHARPIE0013" xml:space="preserve">
+		<value>Não foi possível localizar o diretório de recursos clang porque o diretório {0} não existe.</value>
+	</data>
+  <data name="SHARPIE0014" xml:space="preserve">
+		<value>A estrutura "{0}" foi especificada na lista de estruturas excluídas, mas não foi encontrada no SDK.</value>
+	</data>
+  <data name="SHARPIE0015" xml:space="preserve">
+		<value>Argumento desconhecido: {0}</value>
+	</data>
+  <data name="SHARPIE0016" xml:space="preserve">
+		<value>Não é possível especificar uma estrutura de origem e um arquivo de origem.</value>
+	</data>
+  <data name="SHARPIE0017" xml:space="preserve">
+		<value>A estrutura "{0}" não existe.</value>
+	</data>
+  <data name="SHARPIE0018" xml:space="preserve">
+		<value>A estrutura "{0}" não tem um cabeçalho de guarda-chuva ou mapa de módulo.</value>
+	</data>
+  <data name="SHARPIE0099" xml:space="preserve">
+		<value>Erro interno: {0}. Registre um problema em https://github.com/dotnet/macios/issues.</value>
+	</data>
+  <data name="SHARPIE1000" xml:space="preserve">
+		<value>Ocorreu um aviso durante a compilação: {0}</value>
+	</data>
+</root>

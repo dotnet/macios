@@ -10,6 +10,18 @@ namespace MySimpleApp {
 		{
 			GC.KeepAlive (typeof (NSObject)); // prevent linking away the platform assembly
 
+#if USE_SWIFT_REVIEW
+#if __MACOS__
+			GC.KeepAlive ((Action<AppKit.NSViewController>) StoreKit.AppStore.RequestReview);
+#else
+			GC.KeepAlive ((Action<UIKit.UIWindowScene>) StoreKit.AppStore.RequestReview);
+#endif
+#endif
+#if USE_SWIFT_WIDGETKIT
+			WidgetKit.WidgetCenter.ReloadTimelines ("com.xamarin.apitestapp.widget");
+			WidgetKit.WidgetCenter.ReloadAllTimelines ();
+#endif
+
 			Console.WriteLine (Environment.GetEnvironmentVariable ("MAGIC_WORD"));
 #if HttpClientHandlerFeatureTrimmedAway
 			var client = new System.Net.Http.HttpClient ();
@@ -23,6 +35,12 @@ namespace MySimpleApp {
 #elif KEEP_LACONTEXT
 			using (var context = new LocalAuthentication.LAContext ())
 				Console.WriteLine (context.BiometryType);
+#endif
+#if USE_DLFCN_SETOBJECT
+			if (args.Length > 1000) {
+				var foundation = ObjCRuntime.Dlfcn.dlopen ("/System/Library/Frameworks/Foundation.framework/Foundation", 0);
+				ObjCRuntime.Dlfcn.SetObject (foundation, "NSLocalizedDescriptionKey", null);
+			}
 #endif
 
 			return args.Length;

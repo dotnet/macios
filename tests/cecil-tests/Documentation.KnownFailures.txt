@@ -47501,7 +47501,6 @@ T:AVFoundation.AVMovie_AVMovieTrackInspection
 T:AVFoundation.AVMovieTrack
 T:AVFoundation.AVMovieWritingOptions
 T:AVFoundation.AVMusicEvent
-T:AVFoundation.AVMusicSequenceLoadOptions
 T:AVFoundation.AVMusicUserEvent
 T:AVFoundation.AVMutableAssetDownloadStorageManagementPolicy
 T:AVFoundation.AVMutableAudioMix

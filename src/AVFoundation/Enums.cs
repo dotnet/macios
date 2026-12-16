@@ -1078,13 +1078,14 @@ namespace AVFoundation {
 		Error = 3,
 	}
 
+	/// <summary>Controls how a sequencer maps MIDI events into tracks when loading a MIDI file.</summary>
 	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	public enum AVMusicSequenceLoadOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Keeps the MIDI file's track layout.</summary>
 		PreserveTracks = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Groups MIDI channel events into tracks by channel rather than by their original track.</summary>
 		ChannelsToTracks = (1 << 0),
 	}
 

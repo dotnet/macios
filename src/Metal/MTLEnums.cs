@@ -1012,13 +1012,13 @@ namespace Metal {
 	/// <summary>The purgeable state of the resource.</summary>
 	[Native]
 	public enum MTLPurgeableState : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Queries the resource's current purgeable state without changing it.</summary>
 		KeepCurrent = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Prevents Metal from discarding the resource contents.</summary>
 		NonVolatile = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows Metal to discard the resource contents to free memory.</summary>
 		Volatile = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Marks the resource contents as discarded.</summary>
 		Empty = 4,
 	}
 

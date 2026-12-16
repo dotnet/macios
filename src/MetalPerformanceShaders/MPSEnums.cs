@@ -525,7 +525,7 @@ namespace MetalPerformanceShaders {
 		All = GradientWithData | GradientWithWeightsAndBias,
 	}
 
-	/// <summary>Enumerates the comparisons an <see cref="T:MetalPerformanceShaders.MPSNNCompare" /> kernel can perform.</summary>
+	/// <summary>Specifies the comparison an <see cref="T:MetalPerformanceShaders.MPSNNCompare" /> kernel performs. Use one value at a time.</summary>
 	[Flags]
 	[Native]
 	[MacCatalyst (13, 1)]

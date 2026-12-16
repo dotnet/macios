@@ -47308,7 +47308,6 @@ T:AVFoundation.AVAudioSequencerInfoDictionary
 T:AVFoundation.AVAudioSessionCapability
 T:AVFoundation.AVAudioSessionPortExtensionBluetoothMicrophone
 T:AVFoundation.AVAudioSessionPromptStyle
-T:AVFoundation.AVAudioSessionResumptionRecommendation
 T:AVFoundation.AVAudioSinkNode
 T:AVFoundation.AVAudioSourceNode
 T:AVFoundation.AVAudioVoiceProcessingOtherAudioDuckingConfiguration

@@ -1893,6 +1893,7 @@ namespace AVFoundation {
 		System = 2,
 	}
 
+	/// <summary>Indicates whether the system recommends resuming an interrupted audio session.</summary>
 	[NoMac]
 	[iOS (27, 0), TV (27, 0), MacCatalyst (27, 0)]
 	[Native]

@@ -928,6 +928,7 @@ namespace UIKit {
 		Plain,
 		/// <summary>Table style where each section is grouped into a rounded-rectangle. The table view's background can be see behind the rounded-rectangle groupings. Section headers and footers do not 'float' while scrolling.</summary>
 		Grouped,
+		/// <summary>Groups sections and insets them from the table edges, with rounded corners.</summary>
 		[NoTV]
 		[MacCatalyst (13, 1)]
 		InsetGrouped,

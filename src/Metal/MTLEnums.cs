@@ -124,26 +124,27 @@ namespace Metal {
 	[Native]
 	[ErrorDomain ("MTLCommandBufferErrorDomain")]
 	public enum MTLCommandBufferError : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No error occurred.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>An internal Metal error occurred.</summary>
 		Internal = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The GPU stopped executing the command buffer because it took too long.</summary>
 		Timeout = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The command buffer caused a GPU page fault that could not be resolved.</summary>
 		PageFault = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Access to the GPU was revoked because the client caused too many timeouts or hangs.</summary>
 		Blacklisted = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The process is not allowed to use the device.</summary>
 		NotPermitted = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>There was not enough memory to run the command buffer.</summary>
 		OutOfMemory = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The command buffer referenced an invalid resource, such as one that was released too early.</summary>
 		InvalidResource = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The render pass exceeded an internal limit for memoryless attachments.</summary>
 		Memoryless = 10,
 		/// <summary>Indicates that the device was removed.</summary>
 		DeviceRemoved = 11,
+		/// <summary>Execution stopped because a GPU function exceeded the available call stack.</summary>
 		StackOverflow = 12,
 	}
 

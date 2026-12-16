@@ -1730,9 +1730,9 @@ namespace Metal {
 		Pow2 = 0,
 		/// <summary>Rounds the factor up to an integer.</summary>
 		Integer = 1,
-		/// <summary>Uses an odd number of segments and adjusts the outer segment lengths to account for the fractional factor.</summary>
+		/// <summary>Uses an odd number of segments and adjusts two symmetrically placed segments to account for the fractional factor.</summary>
 		FractionalOdd = 2,
-		/// <summary>Uses an even number of segments and adjusts the outer segment lengths to account for the fractional factor.</summary>
+		/// <summary>Uses an even number of segments and adjusts two symmetrically placed segments to account for the fractional factor.</summary>
 		FractionalEven = 3,
 	}
 

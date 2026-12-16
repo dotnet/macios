@@ -186,8 +186,8 @@
 			<_R2RCompilerArguments Include="ContainerFormat=$(PublishReadyToRunContainerFormat)" />
 			<_R2RCompilerArguments Include="Composite=$(PublishReadyToRunComposite)" />
 			<_R2RCompilerArguments Include="EmitSymbols=$(PublishReadyToRunEmitSymbols)" />
-			<_R2RCompilerArguments Include="CompositeExclusions=@(PublishReadyToRunCompositeExclusions)" />
-			<_R2RCompilerArguments Include="PartialAssemblies=@(PublishReadyToRunPartialAssemblies)" />
+			<_R2RCompilerArguments Include="@(PublishReadyToRunCompositeExclusions->'CompositeExclusions=%(Identity)')" />
+			<_R2RCompilerArguments Include="@(PublishReadyToRunPartialAssemblies->'PartialAssemblies=%(Identity)')" />
 		</ItemGroup>
 		<Hash ItemsToHash="@(_R2RCompilerArguments)" IgnoreCase="false">
 			<Output TaskParameter="HashResult" PropertyName="_R2RCompilerArgumentsHash" />

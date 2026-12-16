@@ -592,8 +592,7 @@ namespace AVFoundation {
 		RouteConfigurationChange = 8,
 	}
 
-	/// <summary>An enumeration whose values specify optional audio behaviors.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Options that modify the behavior of an audio session category.</summary>
 	[Flags]
 	[Native]
 	// NSUInteger - AVAudioSession.h
@@ -607,7 +606,7 @@ namespace AVFoundation {
 		[NoTV]
 		[MacCatalyst (13, 1)]
 		AllowBluetooth = 4,
-		/// <summary>Indicates that the system output should be used by default.</summary>
+		/// <summary>Uses the built-in speaker rather than the receiver when choosing the default built-in output.</summary>
 		[NoMac] // Removed in Xcode 12 GM
 		[NoTV]
 		[MacCatalyst (13, 1)]
@@ -625,13 +624,16 @@ namespace AVFoundation {
 		[NoMac] // Removed in Xcode 12 GM
 		[MacCatalyst (13, 1)]
 		AllowAirPlay = 64,
+		/// <summary>Keeps the audio session from being interrupted when a built-in microphone is muted in hardware.</summary>
 		[NoMac]
 		[NoTV]
 		[iOS (14, 5)]
 		[MacCatalyst (14, 5)]
 		OverrideMutedMicrophoneInterruption = 128,
+		/// <summary>Enables full-bandwidth audio in both directions on supported Bluetooth devices when the session category supports input and output.</summary>
 		[iOS (26, 0), NoTV, NoMacCatalyst, NoMac]
 		BluetoothHighQualityRecording = 1uL << 19,
+		/// <summary>Prefers far-field microphone input when available. Requires Bluetooth Hands-Free Profile (HFP) input to be allowed.</summary>
 		[iOS (26, 2), NoTV, MacCatalyst (26, 2), NoMac]
 		FarFieldInput = 1uL << 18,
 	}

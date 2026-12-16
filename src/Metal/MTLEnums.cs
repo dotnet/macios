@@ -1040,13 +1040,14 @@ namespace Metal {
 		Unknown = 0x0000,
 		/// <summary>A value that indicates that the texture will be read by shaders at any stage in rendering.</summary>
 		ShaderRead = 0x0001,
-		/// <summary>A value that indicates that the texture will be written to by compute shaders.</summary>
+		/// <summary>Indicates that shaders can write to the texture.</summary>
 		ShaderWrite = 0x0002,
 		/// <summary>A value that indicates that the texture will be used as a color, depth, or stencil render target in a rendering pass.</summary>
 		RenderTarget = 0x0004,
-		/// <summary>A value that indicates that the texture will be used for creating new textures.</summary>
+		/// <summary>Allows creating texture views that reinterpret the pixel data in a different format.</summary>
 		PixelFormatView = 0x0010,
 
+		/// <summary>Indicates that shaders can perform atomic operations on the texture.</summary>
 		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 		ShaderAtomic = 0x20,
 	}

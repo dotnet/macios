@@ -555,15 +555,14 @@ namespace AVFoundation {
 		NotifyOthersOnDeactivation = 1,
 	}
 
-	/// <summary>An enumeration whose values define whether an audio session should override the audio port and output via the built-in speaker.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Selects whether to override the audio session's current route.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	// NSUInteger - AVAudioSession.h
 	public enum AVAudioSessionPortOverride : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Clears any port override so the session uses its normal route.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Routes audio output to the built-in speaker instead of the receiver.</summary>
 		[NoTV]
 		[NoMac] // Removed in Xcode 12 GM
 		[MacCatalyst (13, 1)]

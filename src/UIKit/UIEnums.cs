@@ -2591,7 +2591,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumeration of the styles showing the effect of a <see cref="UIKit.UIAlertAction" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIAlertActionStyle : long {

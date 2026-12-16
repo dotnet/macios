@@ -653,4 +653,8 @@
 	<data name="BI1132" xml:space="preserve">
 		<value>The return value of '{0}.{1}' uses [AlwaysReturnNewInstance], but is not a concrete NSObject binding type.</value>
 	</data>
+
+	<data name="BI1136" xml:space="preserve">
+		<value>The nullable binding '{0}' uses the non-nullable [BindAs] type '{1}'. Use a nullable type in [BindAs] to preserve null values.</value>
+	</data>
 </root>

@@ -3187,7 +3187,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates the endpoints and current position of an animation.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIViewAnimatingPosition : long {

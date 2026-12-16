@@ -1245,20 +1245,21 @@ namespace AVFoundation {
 		SkipItem,
 	}
 
+	/// <summary>Indicates the state of a request for a content key.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVContentKeyRequestStatus : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The request was just created and is waiting for a response.</summary>
 		Requesting,
-		/// <summary>To be added.</summary>
+		/// <summary>A response was received and the key is in use. This doesn't establish that the key is valid.</summary>
 		Received,
-		/// <summary>To be added.</summary>
+		/// <summary>The key request was renewed. This doesn't establish that the key is valid.</summary>
 		Renewed,
-		/// <summary>To be added.</summary>
+		/// <summary>The key request was retried.</summary>
 		Retried,
-		/// <summary>To be added.</summary>
+		/// <summary>The key request was canceled.</summary>
 		Cancelled,
-		/// <summary>To be added.</summary>
+		/// <summary>The key request failed.</summary>
 		Failed,
 	}
 

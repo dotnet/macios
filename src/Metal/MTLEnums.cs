@@ -219,11 +219,11 @@ namespace Metal {
 	/// <summary>Options for calculating the pixel value returned with multiple mipmap levels.</summary>
 	[Native]
 	public enum MTLSamplerMipFilter : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Samples only mip level zero.</summary>
 		NotMipmapped,
-		/// <summary>To be added.</summary>
+		/// <summary>Samples the mip level nearest to the requested level of detail.</summary>
 		Nearest,
-		/// <summary>To be added.</summary>
+		/// <summary>Samples the two mip levels around the requested level of detail and interpolates their results.</summary>
 		Linear,
 	}
 

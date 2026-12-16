@@ -127,9 +127,8 @@
 		</PropertyGroup>
 
 		<!--
-			Delete the saved hash so that _CreateR2RImages runs.
-			_SaveR2RInputHash writes it again only after a successful compilation.
-			If the build is cancelled or fails, the hash stays missing and the next build recompiles.
+			Delete the saved hash and add it as a compiler input: the missing file forces _CreateR2RImages to run.
+			_FinishR2RCompilation saves the hash again only after a successful compilation.
 		-->
 		<Delete Files="$(_R2RInputHashFile)" Condition="'$(_R2RInputHashChanged)' == 'true'" />
 
@@ -141,12 +140,9 @@
 		</ItemGroup>
 	</Target>
 
-	<Target Name="_SaveR2RInputHash"
-			AfterTargets="_CreateR2RImages"
-			Condition="'$(_R2RInputHash)' != '' And '@(_ReadyToRunCompilationFailures->Count())' == '0'">
-		<!-- _ReadyToRunCompilerArgumentsHash is computed by the .NET SDK (it's empty if the SDK doesn't compute it). -->
-		<WriteLinesToFile Lines="$(_R2RInputHash)|$(_R2RPgoHash)|$(_ReadyToRunCompilerArgumentsHash)" File="$(_R2RInputHashFile)" Overwrite="true" WriteOnlyWhenDifferent="true" />
-	</Target>
+	<PropertyGroup>
+		<_R2RCompilationInProgressFile>$(IntermediateOutputPath)r2r-compilation-in-progress</_R2RCompilationInProgressFile>
+	</PropertyGroup>
 
 	<Target Name="_AddExcludedAssembliesAsR2RCompositeReferences"
 			AfterTargets="_PrepareForReadyToRunCompilation"
@@ -173,6 +169,7 @@
 			* An output is missing. This build will write it, and if the build is cancelled, it may leave a partial file.
 			* The compiler arguments changed since the last successful compilation, in this build or in an earlier build
 			  that didn't finish.
+			* A previous compilation didn't finish (the in-progress marker exists).
 			_ReadyToRunCompilerArgumentsHash comes from the .NET SDK, and it's empty if the SDK doesn't compute it.
 		-->
 		<!-- These are the outputs of _CreateR2RImages, AdditionalOutputs lists the component assemblies of a composite image. -->
@@ -189,6 +186,7 @@
 		</Hash>
 		<PropertyGroup>
 			<_R2ROutputsOutdated Condition="'$(_R2RInputHashChanged)' == 'true'">true</_R2ROutputsOutdated>
+			<_R2ROutputsOutdated Condition="Exists('$(_R2RCompilationInProgressFile)')">true</_R2ROutputsOutdated>
 			<_R2ROutputsOutdated Condition="'@(_R2RMissingOutputs->Count())' != '0'">true</_R2ROutputsOutdated>
 			<_R2ROutputsOutdated Condition="'@(_ReadyToRunPgoFiles->Count())' != '@(_R2RExistingPgoFiles->Count())'">true</_R2ROutputsOutdated>
 			<_R2ROutputsOutdated Condition="'$(_PreviousR2RInputHashValue)' != '$(_R2RInputHash)|$(_R2RPgoHash)|$(_R2RPreviousCompilerArgumentsHash)'">true</_R2ROutputsOutdated>
@@ -201,11 +199,29 @@
 		<Touch Files="@(_R2RExpectedOutputs)" Condition="'$(_R2ROutputsOutdated)' != 'true'" />
 	</Target>
 
-	<!-- A build without assembly filtering writes to the same outputs, so the saved hash doesn't describe them anymore. -->
-	<Target Name="_DeleteR2RInputHash"
-			Condition="'$(_R2RInputHash)' == ''"
-			BeforeTargets="_CreateR2RImages">
-		<Delete Files="$(IntermediateOutputPath)r2r-compiled-input.hash" />
+	<Target Name="_MarkR2RCompilationInProgress"
+			BeforeTargets="_CreateR2RImages"
+			DependsOnTargets="_TouchR2ROutputs">
+		<!--
+			Builds without assembly filtering write the same outputs but don't save a hash, so delete any saved hash.
+			If the previous compilation didn't finish, add the deleted hash file as an input so that _CreateR2RImages runs.
+		-->
+		<Delete Files="$(IntermediateOutputPath)r2r-compiled-input.hash" Condition="'$(_R2RInputHash)' == ''" />
+		<ItemGroup Condition="'$(_R2RInputHash)' == '' And Exists('$(_R2RCompilationInProgressFile)')">
+			<_ReadyToRunCompilerInputs Include="$(IntermediateOutputPath)r2r-compiled-input.hash" />
+		</ItemGroup>
+		<!-- Write the marker even if _TouchR2ROutputs touched the outputs: _CreateR2RImages can still run, for example when an input has a future timestamp. -->
+		<WriteLinesToFile File="$(_R2RCompilationInProgressFile)" Lines="in progress" Overwrite="true" />
+		<ItemGroup>
+			<FileWrites Include="$(_R2RCompilationInProgressFile)" />
+		</ItemGroup>
+	</Target>
+
+	<Target Name="_FinishR2RCompilation"
+			AfterTargets="_CreateR2RImages"
+			Condition="'@(_ReadyToRunCompilationFailures->Count())' == '0'">
+		<WriteLinesToFile Condition="'$(_R2RInputHash)' != ''" File="$(_R2RInputHashFile)" Lines="$(_R2RInputHash)|$(_R2RPgoHash)|$(_ReadyToRunCompilerArgumentsHash)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+		<Delete Files="$(_R2RCompilationInProgressFile)" />
 	</Target>
 
 	<Target Name="_DedupUnrootedReadyToRunPublish"

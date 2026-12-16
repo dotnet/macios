@@ -1586,7 +1586,7 @@ namespace Foundation {
 	[Flags]
 	[Native]
 	public enum NSUrlBookmarkCreationOptions : ulong {
-		/// <summary>This option has no effect on bookmark resolution.</summary>
+		/// <summary>This option is no longer supported and has no effect on bookmark resolution.</summary>
 		PreferFileIDResolution = 1 << 8,
 		/// <summary>Stores less information to produce a potentially smaller bookmark, at the cost of fewer ways to resolve it.</summary>
 		MinimalBookmark = 1 << 9,
@@ -1600,7 +1600,7 @@ namespace Foundation {
 		[NoiOS, NoTV]
 		[NoMacCatalyst]
 		SecurityScopeAllowOnlyReadAccess = 1 << 12,
-		/// <summary>Does not embed an implicit security scope in the bookmark. This option does not apply to explicitly security-scoped bookmarks.</summary>
+		/// <summary>Omits the implicit security scope, so a process resolving the bookmark cannot gain security-scoped access through the returned URL. This option does not apply to explicitly security-scoped bookmarks.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		CreationWithoutImplicitSecurityScope = 1 << 29,
 	}

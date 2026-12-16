@@ -47501,7 +47501,6 @@ T:AVFoundation.AVPlannedVideoSegmentWritingRequest
 T:AVFoundation.AVPlaybackCoordinationMedium
 T:AVFoundation.AVPlaybackCoordinator
 T:AVFoundation.AVPlayer
-T:AVFoundation.AVPlayerHdrMode
 T:AVFoundation.AVPlayerInterstitialEvent
 T:AVFoundation.AVPlayerInterstitialEventController
 T:AVFoundation.AVPlayerInterstitialEventMonitor

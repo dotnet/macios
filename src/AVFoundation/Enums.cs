@@ -1844,6 +1844,7 @@ namespace AVFoundation {
 		SystemStress = (1uL << 4),
 	}
 
+	/// <summary>Indicates which high dynamic range video formats a player may be able to play.</summary>
 	[NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
@@ -1852,11 +1853,11 @@ namespace AVFoundation {
 	[Deprecated (PlatformName.iOS, 26, 0, "Use 'AVPlayer.EligibleForHdrpPlayback' instead.")]
 	[Deprecated (PlatformName.TvOS, 26, 0, "Use 'AVPlayer.EligibleForHdrpPlayback' instead.")]
 	public enum AVPlayerHdrMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Hybrid Log-Gamma (HLG) video.</summary>
 		Hlg = 0x1,
-		/// <summary>To be added.</summary>
+		/// <summary>HDR10 video.</summary>
 		Hdr10 = 0x2,
-		/// <summary>To be added.</summary>
+		/// <summary>Dolby Vision video.</summary>
 		DolbyVision = 0x4,
 	}
 

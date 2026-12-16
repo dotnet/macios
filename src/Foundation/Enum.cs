@@ -449,7 +449,7 @@ namespace Foundation {
 		/// <summary>A bit mask for extracting the file protection setting from the writing options.</summary>
 		[MacCatalyst (13, 1)]
 		FileProtectionMask = 0xf0000000,
-		/// <summary>Allows access to an already-open file after the device locks. An existing closed file cannot be opened until the device unlocks.</summary>
+		/// <summary>A file that is already open stays accessible after the device locks. An existing file that is closed cannot be reopened until the device unlocks.</summary>
 		[MacCatalyst (13, 1)]
 		FileProtectionCompleteUnlessOpen = 0x30000000,
 		/// <summary>Protects the file until the first unlock after startup. It remains accessible when the device locks again.</summary>

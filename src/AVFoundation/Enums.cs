@@ -487,7 +487,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>An enumeration whose values indicate the result of image generation.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	// NSInteger - AVAssetImageGenerator.h

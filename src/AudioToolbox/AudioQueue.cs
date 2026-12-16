@@ -214,45 +214,44 @@ namespace AudioToolbox {
 	}
 
 	/// <summary>An enumeration whose values specify properties of audio queues.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AudioQueueProperty : uint // UInt32 AudioQueuePropertyID
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the queue is running.</summary>
 		IsRunning = 0x6171726e,
-		/// <summary>To be added.</summary>
+		/// <summary>The sample rate of the queue's audio device, in hertz.</summary>
 		DeviceSampleRate = 0x61717372,          // 'aqsr'
-		/// <summary>To be added.</summary>
+		/// <summary>The number of channels on the queue's audio device.</summary>
 		DeviceNumberChannels = 0x61716463,
-		/// <summary>To be added.</summary>
+		/// <summary>The unique identifier of the queue's audio device.</summary>
 		CurrentDevice = 0x61716364,
-		/// <summary>To be added.</summary>
+		/// <summary>The format-specific configuration data required by some codecs.</summary>
 		MagicCookie = 0x61716d63,
-		/// <summary>To be added.</summary>
+		/// <summary>The maximum size of an output packet, in bytes.</summary>
 		MaximumOutputPacketSize = 0x786f7073,   // 'xops'
-		/// <summary>To be added.</summary>
+		/// <summary>The description of the queue's audio stream format.</summary>
 		StreamDescription = 0x61716674,         // 'aqft'
-		/// <summary>To be added.</summary>
+		/// <summary>The layout and ordering of the queue's audio channels.</summary>
 		ChannelLayout = 0x6171636c,             // 'aqcl'
-		/// <summary>To be added.</summary>
+		/// <summary>Whether audio level metering is enabled.</summary>
 		EnableLevelMetering = 0x61716d65,
-		/// <summary>To be added.</summary>
+		/// <summary>The current audio levels for each channel, on a scale from 0 to 1.</summary>
 		CurrentLevelMeter = 0x61716d76,
-		/// <summary>To be added.</summary>
+		/// <summary>The current audio levels for each channel, in decibels.</summary>
 		CurrentLevelMeterDB = 0x61716d64,
-		/// <summary>To be added.</summary>
+		/// <summary>The size of the output queue's decode buffer, in frames.</summary>
 		DecodeBufferSizeFrames = 0x64636266,
-		/// <summary>To be added.</summary>
+		/// <summary>The most recent error from the queue's encoder or decoder, if any.</summary>
 		ConverterError = 0x71637665,            // 'qcve'
-		/// <summary>To be added.</summary>
+		/// <summary>Whether a time and pitch processor is in the queue's signal chain. Set this only while the queue is stopped.</summary>
 		EnableTimePitch = 0x715f7470,   // 'q_tp'
-		/// <summary>To be added.</summary>
+		/// <summary>The algorithm used by the queue's time and pitch processor. Change it only while the queue is stopped.</summary>
 		TimePitchAlgorithm = 0x71747061,    // 'qtpa'
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the time and pitch processor is bypassed.</summary>
 		TimePitchBypass = 0x71747062,   // 'qtpb'
 #if !MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>How the queue chooses between hardware and software codecs.</summary>
 		HardwareCodecPolicy = 0x61716370,   // 'aqcp'
-		/// <summary>To be added.</summary>
+		/// <summary>The device channel assignment for each channel in the queue's format.</summary>
 		ChannelAssignments = 0x61716361,    // 'aqca'
 #endif
 	}

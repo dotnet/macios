@@ -102,69 +102,70 @@ namespace Foundation {
 		NotDownloaded,
 	}
 
+	/// <summary>Specifies transliteration and character conversion operations for Foundation strings.</summary>
 	[MacCatalyst (13, 1)]
 	public enum NSStringTransform {
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates Latin-script text into Japanese katakana.</summary>
 		[Field ("NSStringTransformLatinToKatakana")]
 		LatinToKatakana,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates Latin-script text into Japanese hiragana.</summary>
 		[Field ("NSStringTransformLatinToHiragana")]
 		LatinToHiragana,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates Latin-script text into Korean Hangul.</summary>
 		[Field ("NSStringTransformLatinToHangul")]
 		LatinToHangul,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates Latin-script text into Arabic script.</summary>
 		[Field ("NSStringTransformLatinToArabic")]
 		LatinToArabic,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates Latin-script text into Hebrew script.</summary>
 		[Field ("NSStringTransformLatinToHebrew")]
 		LatinToHebrew,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates Latin-script text into Thai script.</summary>
 		[Field ("NSStringTransformLatinToThai")]
 		LatinToThai,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates Latin-script text into Cyrillic script.</summary>
 		[Field ("NSStringTransformLatinToCyrillic")]
 		LatinToCyrillic,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates Latin-script text into Greek script.</summary>
 		[Field ("NSStringTransformLatinToGreek")]
 		LatinToGreek,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates text from supported scripts into Latin script.</summary>
 		[Field ("NSStringTransformToLatin")]
 		ToLatin,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Romanizes Chinese characters using Mandarin Pinyin.</summary>
 		[Field ("NSStringTransformMandarinToLatin")]
 		MandarinToLatin,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Converts Japanese hiragana to the corresponding katakana.</summary>
 		[Field ("NSStringTransformHiraganaToKatakana")]
 		HiraganaToKatakana,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Converts fullwidth characters to their halfwidth equivalents where available.</summary>
 		[Field ("NSStringTransformFullwidthToHalfwidth")]
 		FullwidthToHalfwidth,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Converts characters into hexadecimal XML character references.</summary>
 		[Field ("NSStringTransformToXMLHex")]
 		ToXmlHex,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Converts characters into escape sequences containing their Unicode names.</summary>
 		[Field ("NSStringTransformToUnicodeName")]
 		ToUnicodeName,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Removes nonspacing combining marks, including marks from decomposed characters.</summary>
 		[Field ("NSStringTransformStripCombiningMarks")]
 		StripCombiningMarks,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Removes diacritics from characters.</summary>
 		[Field ("NSStringTransformStripDiacritics")]
 		StripDiacritics,
 	}

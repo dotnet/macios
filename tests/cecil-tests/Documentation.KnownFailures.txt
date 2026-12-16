@@ -48590,7 +48590,6 @@ T:Foundation.NSSet`1
 T:Foundation.NSSortDescriptor
 T:Foundation.NSStream
 T:Foundation.NSString
-T:Foundation.NSStringTransform
 T:Foundation.NSTask
 T:Foundation.NSTermOfAddress
 T:Foundation.NSTextCheckingResult

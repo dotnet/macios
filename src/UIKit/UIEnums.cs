@@ -2552,7 +2552,6 @@ namespace UIKit {
 
 	// NSUInteger -> UISearchBar.h
 	/// <summary>An enumeration whose values specify the prominence of the <see cref="UIKit.UISearchBar" />.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UISearchBar.SearchBarStyle" />
 	[Native]
 	[MacCatalyst (13, 1)]

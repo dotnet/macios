@@ -33,7 +33,9 @@ namespace Xamarin.Tests {
 						file = path.Substring (sourceRoot.Length);
 					} else {
 						// use the last index of the /macios/ since some paths might contain it more than once
-						file = path.Substring (path.LastIndexOf ("/macios/") + "/macios/".Length);
+						var index = path.LastIndexOf ("/macios/", StringComparison.Ordinal);
+						if (index >= 0)
+							file = path.Substring (index + "/macios/".Length);
 					}
 					clone = true;
 				}

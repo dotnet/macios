@@ -98,6 +98,7 @@
 			<_R2RInputHashFile>$(IntermediateOutputPath)r2r-compiled-input.hash</_R2RInputHashFile>
 			<_R2RInputHashesCacheFile>$(IntermediateOutputPath)r2r-input-hashes.json</_R2RInputHashesCacheFile>
 			<_R2RPgoHashesCacheFile>$(IntermediateOutputPath)r2r-pgo-hashes.json</_R2RPgoHashesCacheFile>
+			<_R2RFilteredOutputsFile>$(IntermediateOutputPath)r2r-filtered-outputs.stamp</_R2RFilteredOutputsFile>
 		</PropertyGroup>
 		<ReadLinesFromFile File="$(_R2RInputHashFile)" Condition="Exists('$(_R2RInputHashFile)')">
 			<Output TaskParameter="Lines" ItemName="_PreviousR2RInputHash" />
@@ -130,6 +131,7 @@
 			<FileWrites Include="$(_R2RInputHashFile)" />
 			<FileWrites Include="$(_R2RInputHashesCacheFile)" />
 			<FileWrites Include="$(_R2RPgoHashesCacheFile)" />
+			<FileWrites Include="$(_R2RFilteredOutputsFile)" />
 		</ItemGroup>
 	</Target>
 
@@ -186,6 +188,7 @@
 			<_R2RCompilerArguments Include="ContainerFormat=$(PublishReadyToRunContainerFormat)" />
 			<_R2RCompilerArguments Include="Composite=$(PublishReadyToRunComposite)" />
 			<_R2RCompilerArguments Include="EmitSymbols=$(PublishReadyToRunEmitSymbols)" />
+			<_R2RCompilerArguments Include="@(PublishReadyToRunExclude->'Exclude=%(Identity)')" />
 			<_R2RCompilerArguments Include="@(PublishReadyToRunCompositeExclusions->'CompositeExclusions=%(Identity)')" />
 			<_R2RCompilerArguments Include="@(PublishReadyToRunPartialAssemblies->'PartialAssemblies=%(Identity)')" />
 		</ItemGroup>
@@ -198,20 +201,22 @@
 			<_R2ROutputsOutdated Condition="'@(_ReadyToRunPgoFiles->Count())' != '@(_R2RExistingPgoFiles->Count())'">true</_R2ROutputsOutdated>
 			<_R2ROutputsOutdated Condition="'$(_PreviousR2RInputHashValue)' != '$(_R2RInputHash)|$(_R2RPgoHash)|$(_R2RCompilerArgumentsHash)'">true</_R2ROutputsOutdated>
 		</PropertyGroup>
+		<!-- Remember that the outputs may come from a filtered build, even if this build is cancelled. -->
+		<Touch Files="$(_R2RFilteredOutputsFile)" AlwaysCreate="true" />
 		<Delete Files="$(_R2RInputHashFile);@(_R2RExpectedOutputs)" Condition="'$(_R2ROutputsOutdated)' == 'true'" />
 		<Touch Files="@(_R2RExpectedOutputs)" Condition="'$(_R2ROutputsOutdated)' != 'true'" />
 	</Target>
 
 	<!--
 		A build without assembly filtering writes to the same outputs, so the saved hash doesn't describe them anymore.
-		If the last build was filtered (the saved hash exists), its outputs don't include the user assemblies, so delete
-		them too: the .NET 11 SDK would otherwise consider them up to date.
+		If an earlier build was filtered, its outputs don't include the user assemblies, so delete them too: the .NET 11 SDK
+		would otherwise consider them up to date.
 	-->
 	<Target Name="_DeleteR2RInputHash"
 			Condition="'$(_R2RInputHash)' == ''"
 			BeforeTargets="_CreateR2RImages">
-		<Delete Files="%(_ReadyToRunCompileList.OutputR2RImage);%(_ReadyToRunCompileList.OutputPDBImage)" Condition="Exists('$(IntermediateOutputPath)r2r-compiled-input.hash')" />
-		<Delete Files="$(IntermediateOutputPath)r2r-compiled-input.hash" />
+		<Delete Files="%(_ReadyToRunCompileList.OutputR2RImage);%(_ReadyToRunCompileList.OutputPDBImage)" Condition="Exists('$(IntermediateOutputPath)r2r-filtered-outputs.stamp')" />
+		<Delete Files="$(IntermediateOutputPath)r2r-compiled-input.hash;$(IntermediateOutputPath)r2r-filtered-outputs.stamp" />
 	</Target>
 
 	<Target Name="_DedupUnrootedReadyToRunPublish"

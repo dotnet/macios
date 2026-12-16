@@ -156,6 +156,9 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			project.SetProperty ("PublishReadyToRunCrossgen2ExtraArgs", "--instruction-set:apple-m1");
 			AssertCompiledAfterStaleOutput ("Changed compiler arguments");
 
+			project.AddItem ("PublishReadyToRunExclude", "Package.dll");
+			AssertCompiledAfterStaleOutput ("Changed excluded assemblies");
+
 			instance = project.CreateProjectInstance ();
 			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "Selection before regenerating a PGO profile");
 			File.WriteAllText (outputPath, "stale");
@@ -187,6 +190,11 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Retry after a missing output");
 			Assert.That (File.ReadAllText (pdbPath).Trim (), Is.EqualTo ("compiled"), "A partially written output is compiled again");
 
+			// A build that's cancelled after the selection already deleted the saved hash.
+			project.SetProperty ("MauiReadyToRunNonUserAssemblies", "false");
+			instance = project.CreateProjectInstance ();
+			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "Interrupted build before switching off filtering");
+			Assert.That (hashPath, Does.Not.Exist, "Interrupted build deleted the saved hash");
 			project.SetProperty ("FilterReadyToRunAssemblies", "false");
 			AssertCompiledAfterStaleOutput ("Build without filtering");
 			Assert.That (hashPath, Does.Not.Exist, "A build without filtering deletes the saved hash");

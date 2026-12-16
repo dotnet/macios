@@ -3135,7 +3135,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates layout directions.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UITraitEnvironmentLayoutDirection : long {

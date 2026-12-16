@@ -16,6 +16,8 @@ jobs:
         with:
           global-json-file: global.json
       - name: Check diagnostic documentation
-        run: bash docs/update-diagnostic-docs.sh check
+        run: |
+          mkdir -p tests/.nuget/packages
+          bash docs/update-diagnostic-docs.sh check
       - name: Test diagnostic documentation workflow
         run: dotnet test scripts/diagnostic-docs/tests/diagnostic-docs.tests.csproj --nologo

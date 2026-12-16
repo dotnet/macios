@@ -3092,6 +3092,12 @@
             "headings": [
               "### MT7239: The '*' value '*' in Info.plist refers to a directory that does not exist."
             ]
+          },
+          {
+            "code": "MT7277",
+            "headings": [
+              "### MT7277: Trimming the assembly '*' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly."
+            ]
           }
         ]
       },

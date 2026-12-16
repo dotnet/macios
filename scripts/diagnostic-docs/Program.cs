@@ -20,8 +20,10 @@ public static class Program {
 				throw new InvalidDataException ("Incorrect number of arguments.");
 			var source = incoming ? Path.GetFullPath (args [2]) : Path.Combine (root, "docs");
 			var documentation = new Documentation (root, source);
-			documentation.Validate (!incoming);
-			documentation.Generate (args [0] == "update", incoming);
+			if (!incoming || Directory.Exists (Path.Combine (source, "messages"))) {
+				documentation.Validate (!incoming);
+				documentation.Generate (args [0] == "update", incoming);
+			}
 			if (incoming)
 				documentation.ValidateOverlay ();
 			Console.WriteLine ("Diagnostic documentation is up to date.");
@@ -174,8 +176,11 @@ public sealed class Documentation {
 
 	void ValidateEmitters ()
 	{
-		var call = new Regex (@"(?:ErrorHelper\.(?:CreateError|CreateWarning|Warning|Error)|new BindingException|new ProductException|ReportError|(?<msbuild>\.Log(?:Error|Warning|Message)))\s*\(\s*(?:[A-Za-z_.]+\s*,\s*)?(?<number>\d{1,4})(?:\s|/\*[\s\S]*?\*/)*[,)]", RegexOptions.CultureInvariant);
-		var sources = new List<string> { "src/bgen", "tools/common", "tools/mtouch", "tools/dotnet-linker", "tools/assembly-preparer", "msbuild/Xamarin.MacDev.Tasks", "src/Foundation/NSObject2.cs" };
+		var call = new Regex (@"(?:ErrorHelper\.(?:CreateError|CreateWarning|Warning|Error)|new BindingException|new ProductException|new RuntimeException|CreateException|ReportError|(?<msbuild>\.Log(?:Error|Warning|Message)))\s*\(\s*(?:[A-Za-z_.]+\s*,\s*)?(?<number>\d{1,4})(?:\s|/\*[\s\S]*?\*/)*[,)]", RegexOptions.CultureInvariant);
+		var native = new Regex (@"xamarin_(?:create_(?:product|runtime)_exception(?:_with_inner_exception)?|get_exception_for_\w+)\s*\(\s*(?<number>\d{1,4})\s*,", RegexOptions.CultureInvariant);
+		var generated = new Regex (@"il\.Emit\s*\(OpCodes\.Ldc_I4,\s*(?<number>\d{1,4})\s*\);(?:(?!il\.Emit\s*\(OpCodes\.Ldc_I4)[\s\S])*?il\.Emit\s*\(OpCodes\.Call,\s*abr\.Runtime_CreateRuntimeException\)", RegexOptions.CultureInvariant);
+		var stepCode = new Regex (@"override int ErrorCode\s*\{\s*get\s*(?:;\s*\}\s*=|=>)\s*(?<number>\d{1,4})", RegexOptions.CultureInvariant);
+		var sources = new List<string> { "src/bgen", "tools/common", "tools/mtouch", "tools/dotnet-linker", "tools/assembly-preparer", "msbuild/Xamarin.MacDev.Tasks", "src/Foundation/NSObject2.cs", "src/ObjCRuntime", "runtime" };
 		var project = Path.Combine (root, "tools", "assembly-preparer", "assembly-preparer.csproj");
 		if (File.Exists (project)) {
 			sources.AddRange (XDocument.Load (project).Descendants ("Compile")
@@ -188,12 +193,15 @@ public sealed class Documentation {
 			if (!File.Exists (source) && !Directory.Exists (source))
 				continue;
 			var bothPrefixes = directory.StartsWith ("tools/linker/", StringComparison.Ordinal) || directory == "src/Foundation/NSObject2.cs";
-			foreach (var path in File.Exists (source) ? new [] { source } : Directory.EnumerateFiles (source, "*.cs", SearchOption.AllDirectories)) {
+			foreach (var path in File.Exists (source) ? new [] { source } : Directory.EnumerateFiles (source, directory == "runtime" ? "*" : "*.cs", SearchOption.AllDirectories)) {
+				if (directory == "runtime" && Path.GetExtension (path) is not (".c" or ".m" or ".h" or ".t4" or ".inc"))
+					continue;
 				var relative = Path.GetRelativePath (source, path);
 				if (relative.Split (Path.DirectorySeparatorChar).Any (v => v is "obj" or "bin") ||
 					path.EndsWith (".designer.cs", StringComparison.OrdinalIgnoreCase))
 					continue;
-				foreach (Match match in call.Matches (File.ReadAllText (path))) {
+				var text = File.ReadAllText (path);
+				foreach (Match match in call.Matches (text)) {
 					var number = int.Parse (match.Groups ["number"].Value, System.Globalization.CultureInfo.InvariantCulture).ToString ("0000", System.Globalization.CultureInfo.InvariantCulture);
 					var msbuild = match.Groups ["msbuild"].Success;
 					var candidates = directory == "src/bgen" ? new [] { "BI" + number } : msbuild ? new [] { "MT" + number } : new [] { "MT" + number, "MM" + number, "MX" + number };
@@ -209,8 +217,42 @@ public sealed class Documentation {
 						throw new InvalidDataException ($"{path}: emits historical binding diagnostic {page.Code}; use its current allocation.");
 					if (msbuild && pages [candidates [0]].Status != "current")
 						throw new InvalidDataException ($"{path}: emitted MSBuild diagnostic {candidates [0]} must have current documentation.");
+					if (!candidates.Any (v => pages.TryGetValue (v, out var current) && current.Status == "current"))
+						throw new InvalidDataException ($"{path}: emitted diagnostic {string.Join ("/", candidates)} must have current documentation.");
+				}
+				foreach (Match match in native.Matches (text).Cast<Match> ().Concat (generated.Matches (text).Cast<Match> ()))
+					RequireCurrent (path, int.Parse (match.Groups ["number"].Value), ["MT", "MM"]);
+				if (directory == "tools/dotnet-linker") {
+					foreach (Match match in stepCode.Matches (text)) {
+						var number = int.Parse (match.Groups ["number"].Value);
+						foreach (var variant in new [] { number, number | 1, number | 2 }.Distinct ())
+							RequireCurrent (path, variant, ["MT", "MM"]);
+					}
+				}
+				if (directory == "src/bgen" && Regex.IsMatch (text, @"ErrorHelper\.CreateError\s*\(code\s*,")) {
+					foreach (Match match in Regex.Matches (text, @"\bcode\s*=\s*(?<number>\d{1,4})\s*;"))
+						RequireCurrent (path, int.Parse (match.Groups ["number"].Value), ["BI"]);
 				}
 			}
+		}
+		var targets = Path.Combine (root, "dotnet", "targets");
+		if (Directory.Exists (targets)) {
+			foreach (var path in Directory.EnumerateFiles (targets, "*.targets")) {
+				foreach (var task in XDocument.Load (path).Descendants ().Where (v => v.Name.LocalName == "MacDevMessage")) {
+					var code = (string?) task.Attribute ("Code");
+					if (code is not null && codePattern.IsMatch (code))
+						RequireCurrent (path, int.Parse (code [2..]), [code [..2]]);
+				}
+			}
+		}
+	}
+
+	void RequireCurrent (string path, int number, string [] prefixes)
+	{
+		foreach (var prefix in prefixes) {
+			var code = prefix + number.ToString ("0000", System.Globalization.CultureInfo.InvariantCulture);
+			if (!pages.TryGetValue (code, out var page) || page.Status != "current")
+				throw new InvalidDataException ($"{path}: emitted diagnostic {code} must have current documentation.");
 		}
 	}
 

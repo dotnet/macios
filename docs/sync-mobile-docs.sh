@@ -102,6 +102,9 @@ fi
 # Copy only the owned publishing content; manifests and authoring instructions stay here.
 mkdir -p "$DESTINATION/messages" "$DESTINATION/includes/diagnostics"
 for file in "$SOURCE/messages/"*.md; do
+	if ! test -f "$file"; then
+		continue
+	fi
 	if [ "$(basename "$file")" != README.md ]; then
 		cp "$file" "$DESTINATION/messages/"
 	fi

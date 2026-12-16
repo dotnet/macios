@@ -183,6 +183,56 @@ public class DocumentationTests {
 		Assert.DoesNotThrow (() => Validated ());
 	}
 
+	[TestCase ("src/ObjCRuntime/Runtime.cs", "throw new RuntimeException (1234, true, message);")]
+	[TestCase ("src/ObjCRuntime/Registrar.cs", "throw CreateException (1234, method, message);")]
+	[TestCase ("runtime/trampolines.m", "xamarin_get_exception_for_parameter (1234, exception, message);")]
+	[TestCase ("runtime/delegates.inc.t4", "xamarin_create_product_exception (1234, message);")]
+	[TestCase ("tools/dotnet-linker/Steps/ManagedRegistrarStep.cs", "il.Emit (OpCodes.Ldc_I4, 1234); il.Emit (OpCodes.Ldstr, message); il.Emit (OpCodes.Call, abr.Runtime_CreateRuntimeException);")]
+	[TestCase ("src/bgen/AttributeManager.cs", "code = 1234; return ErrorHelper.CreateError (code, args);")]
+	public void RejectsHistoricalIndirectAndRuntimeEmitters (string relative, string statement)
+	{
+		var path = Path.Combine (root, relative);
+		Directory.CreateDirectory (Path.GetDirectoryName (path) ?? root);
+		File.WriteAllText (path, statement);
+		var code = relative.StartsWith ("src/bgen/", StringComparison.Ordinal) ? "BI1234" : "MT1234";
+		WritePage (code);
+		WritePage ("MM1234");
+		var page = Path.Combine (docs, "messages", code.ToLowerInvariant () + ".md");
+		File.WriteAllText (page, File.ReadAllText (page).Replace ("\"current\"", "\"historical\""));
+		if (!code.StartsWith ("BI", StringComparison.Ordinal))
+			File.WriteAllText (Path.Combine (docs, "messages", "mm1234.md"), File.ReadAllText (page).Replace ("MT1234", "MM1234"));
+		Assert.That (() => Validated (), Throws.TypeOf<InvalidDataException> ().With.Message.Contains ("must have current documentation"));
+		WritePage (code);
+		WritePage ("MM1234");
+		Assert.DoesNotThrow (() => Validated ());
+	}
+
+	[TestCase ("protected override int ErrorCode { get; } = 1234;")]
+	[TestCase ("protected override int ErrorCode { get => 1234; }")]
+	public void ChecksComputedLinkerVariantsWithBitwiseOr (string statement)
+	{
+		var directory = Path.Combine (root, "tools", "dotnet-linker");
+		Directory.CreateDirectory (directory);
+		File.WriteAllText (Path.Combine (directory, "Step.cs"), statement);
+		foreach (var code in new [] { "MT1234", "MM1234" })
+			WritePage (code);
+		Assert.That (() => Validated (), Throws.TypeOf<InvalidDataException> ().With.Message.Contains ("MT1235 must have current documentation"));
+		foreach (var code in new [] { "MT1235", "MM1235" })
+			WritePage (code);
+		Assert.DoesNotThrow (() => Validated (), "1234 | 2 is 1234, not 1236");
+	}
+
+	[Test]
+	public void ChecksDiagnosticsEmittedByTargets ()
+	{
+		var directory = Path.Combine (root, "dotnet", "targets");
+		Directory.CreateDirectory (directory);
+		File.WriteAllText (Path.Combine (directory, "Sdk.targets"), "<Project><Target Name=\"Check\"><MacDevMessage Code=\"MT1234\" /></Target></Project>");
+		Assert.That (() => Validated (), Throws.TypeOf<InvalidDataException> ().With.Message.Contains ("MT1234 must have current documentation"));
+		WritePage ("MT1234");
+		Assert.DoesNotThrow (() => Validated ());
+	}
+
 	[Test]
 	public void RejectsAnEmitterUsingARetiredBindingNumber ()
 	{
@@ -476,6 +526,27 @@ public class DocumentationTests {
 		Assert.That (result.Output, Does.Contain ("Conflicting current diagnostic number"));
 		Assert.That (File.Exists (Path.Combine (docs, "messages", "mm0004.md")), Is.False);
 		Assert.That (File.ReadAllText (Path.Combine (docs, "building-apps", "sample.md")), Is.EqualTo ("Imported build documentation.\n"));
+	}
+
+	[Test]
+	public void FirstReverseSyncImportsBuildingAppsWithoutDiagnostics ()
+	{
+		PrepareSyncFixture ();
+		var destination = Path.Combine (root, "mobile docs");
+		var ios = Path.Combine (destination, "docs", "ios");
+		Directory.CreateDirectory (Path.Combine (ios, "building-apps"));
+		File.WriteAllText (Path.Combine (ios, "building-apps", "sample.md"), "Existing docs-mobile edits.\n");
+		var result = RunSync (destination, true);
+		Assert.That (result.ExitCode, Is.EqualTo (0), result.Output);
+		Assert.That (File.ReadAllText (Path.Combine (docs, "building-apps", "sample.md")), Is.EqualTo ("Existing docs-mobile edits.\n"));
+		Assert.That (File.Exists (Path.Combine (docs, "messages", "mt0003.md")), Is.True);
+
+		Directory.CreateDirectory (Path.Combine (ios, "messages"));
+		File.WriteAllText (Path.Combine (ios, "building-apps", "sample.md"), "Must not be copied.");
+		result = RunSync (destination, true);
+		Assert.That (result.ExitCode, Is.Not.EqualTo (0), result.Output);
+		Assert.That (result.Output, Does.Contain ("No diagnostic pages found"));
+		Assert.That (File.ReadAllText (Path.Combine (docs, "building-apps", "sample.md")), Is.EqualTo ("Existing docs-mobile edits.\n"));
 	}
 
 	[Test]

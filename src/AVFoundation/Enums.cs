@@ -719,12 +719,11 @@ namespace AVFoundation {
 	}
 
 	// Convenience enum for native strings (defined in AVAudioSettings.h)
-	/// <summary>An enumeration whose values specify valid rate-converstion algorithms. Used with <see cref="AudioSettings.SampleRateConverterAlgorithm" />.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Selects the algorithm used to convert audio between sample rates.</summary>
 	public enum AVSampleRateConverterAlgorithm : int {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the standard sample rate conversion algorithm.</summary>
 		Normal,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the higher-quality sample rate conversion algorithm intended for mastering.</summary>
 		Mastering,
 	}
 

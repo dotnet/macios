@@ -3356,7 +3356,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates the types of content that may be represented by a <see cref="UIKit.UIAccessibilityCustomRotor" /> object.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIAccessibilityCustomSystemRotorType : long {

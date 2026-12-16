@@ -138,6 +138,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			{
 				File.WriteAllText (outputPath, "stale");
 				File.SetLastWriteTimeUtc (outputPath, System.DateTime.UtcNow.AddMinutes (1));
+				File.SetLastWriteTimeUtc (pdbPath, System.DateTime.UtcNow.AddMinutes (1));
 				instance = project.CreateProjectInstance ();
 				Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, message);
 				Assert.That (File.ReadAllText (outputPath).Trim (), Is.EqualTo ("compiled"), message);
@@ -151,6 +152,9 @@ namespace Xamarin.MacDev.Tasks.Tests {
 
 			project.SetProperty ("PublishReadyToRunUseRuntimePackOptimizationData", "false");
 			AssertCompiledAfterStaleOutput ("Disabled runtime pack PGO profiles");
+
+			project.SetProperty ("PublishReadyToRunCrossgen2ExtraArgs", "--instruction-set:apple-m1");
+			AssertCompiledAfterStaleOutput ("Changed compiler arguments");
 
 			instance = project.CreateProjectInstance ();
 			Assert.That (instance.Build ("_SelectR2RAssemblies", new [] { logger }), Is.True, "Selection before regenerating a PGO profile");
@@ -184,8 +188,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Assert.That (File.ReadAllText (pdbPath).Trim (), Is.EqualTo ("compiled"), "A partially written output is compiled again");
 
 			project.SetProperty ("FilterReadyToRunAssemblies", "false");
-			instance = project.CreateProjectInstance ();
-			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Build without filtering");
+			AssertCompiledAfterStaleOutput ("Build without filtering");
 			Assert.That (hashPath, Does.Not.Exist, "A build without filtering deletes the saved hash");
 		}
 	}

@@ -114,7 +114,7 @@
 
 		<PropertyGroup>
 			<_PreviousR2RInputHashValue>@(_PreviousR2RInputHash)</_PreviousR2RInputHashValue>
-			<!-- The saved value is the input hash and the PGO files hash, separated by '|'. -->
+			<!-- The saved value is the input hash, the PGO files hash and the compiler arguments hash, separated by '|'. -->
 			<_R2RInputHashChanged Condition="!$(_PreviousR2RInputHashValue.StartsWith('$(_R2RInputHash)|'))">true</_R2RInputHashChanged>
 			<_R2RInputHashChanged Condition="'$(_R2RInputHashChanged)' == ''">false</_R2RInputHashChanged>
 		</PropertyGroup>
@@ -136,7 +136,7 @@
 	<Target Name="_SaveR2RInputHash"
 			AfterTargets="_CreateR2RImages"
 			Condition="'$(_R2RInputHash)' != '' And '@(_ReadyToRunCompilationFailures->Count())' == '0'">
-		<WriteLinesToFile Lines="$(_R2RInputHash)|$(_R2RPgoHash)" File="$(_R2RInputHashFile)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+		<WriteLinesToFile Lines="$(_R2RInputHash)|$(_R2RPgoHash)|$(_R2RCompilerArgumentsHash)" File="$(_R2RInputHashFile)" Overwrite="true" WriteOnlyWhenDifferent="true" />
 	</Target>
 
 	<Target Name="_AddExcludedAssembliesAsR2RCompositeReferences"
@@ -164,6 +164,8 @@
 			  the runtime pack) in _PrepareForReadyToRunCompilation, and a PGO file may be generated after
 			  _SelectR2RAssemblies, so they're hashed here.
 			* An output is missing. This build will write it, and if the build is cancelled, it may leave a partial file.
+			* The compiler arguments changed. The .NET 11 SDK doesn't recompile when they change, and touching the outputs
+			  would also hide changes to the project files, so the properties that affect the compiler arguments are hashed here.
 			* The last compilation didn't finish (the saved hash is missing).
 		-->
 		<!-- These are the outputs of _CreateR2RImages. -->
@@ -178,20 +180,37 @@
 		<Hash ItemsToHash="@(_R2RPgoFilesWithHash->'%(FileHash)')" IgnoreCase="false">
 			<Output TaskParameter="HashResult" PropertyName="_R2RPgoHash" />
 		</Hash>
+		<ItemGroup>
+			<_R2RCompilerArguments Include="ExtraArgs=$(PublishReadyToRunCrossgen2ExtraArgs)" />
+			<_R2RCompilerArguments Include="CompositeExtraArgs=$(PublishReadyToRunCrossgen2CompositeExtraArgs)" />
+			<_R2RCompilerArguments Include="ContainerFormat=$(PublishReadyToRunContainerFormat)" />
+			<_R2RCompilerArguments Include="Composite=$(PublishReadyToRunComposite)" />
+			<_R2RCompilerArguments Include="EmitSymbols=$(PublishReadyToRunEmitSymbols)" />
+			<_R2RCompilerArguments Include="CompositeExclusions=@(PublishReadyToRunCompositeExclusions)" />
+			<_R2RCompilerArguments Include="PartialAssemblies=@(PublishReadyToRunPartialAssemblies)" />
+		</ItemGroup>
+		<Hash ItemsToHash="@(_R2RCompilerArguments)" IgnoreCase="false">
+			<Output TaskParameter="HashResult" PropertyName="_R2RCompilerArgumentsHash" />
+		</Hash>
 		<PropertyGroup>
 			<_R2ROutputsOutdated Condition="'$(_R2RInputHashChanged)' == 'true'">true</_R2ROutputsOutdated>
 			<_R2ROutputsOutdated Condition="'@(_R2RMissingOutputs->Count())' != '0'">true</_R2ROutputsOutdated>
 			<_R2ROutputsOutdated Condition="'@(_ReadyToRunPgoFiles->Count())' != '@(_R2RExistingPgoFiles->Count())'">true</_R2ROutputsOutdated>
-			<_R2ROutputsOutdated Condition="'$(_PreviousR2RInputHashValue)' != '$(_R2RInputHash)|$(_R2RPgoHash)'">true</_R2ROutputsOutdated>
+			<_R2ROutputsOutdated Condition="'$(_PreviousR2RInputHashValue)' != '$(_R2RInputHash)|$(_R2RPgoHash)|$(_R2RCompilerArgumentsHash)'">true</_R2ROutputsOutdated>
 		</PropertyGroup>
 		<Delete Files="$(_R2RInputHashFile);@(_R2RExpectedOutputs)" Condition="'$(_R2ROutputsOutdated)' == 'true'" />
 		<Touch Files="@(_R2RExpectedOutputs)" Condition="'$(_R2ROutputsOutdated)' != 'true'" />
 	</Target>
 
-	<!-- A build without assembly filtering writes to the same outputs, so the saved hash doesn't describe them anymore. -->
+	<!--
+		A build without assembly filtering writes to the same outputs, so the saved hash doesn't describe them anymore.
+		If the last build was filtered (the saved hash exists), its outputs don't include the user assemblies, so delete
+		them too: the .NET 11 SDK would otherwise consider them up to date.
+	-->
 	<Target Name="_DeleteR2RInputHash"
 			Condition="'$(_R2RInputHash)' == ''"
 			BeforeTargets="_CreateR2RImages">
+		<Delete Files="%(_ReadyToRunCompileList.OutputR2RImage);%(_ReadyToRunCompileList.OutputPDBImage)" Condition="Exists('$(IntermediateOutputPath)r2r-compiled-input.hash')" />
 		<Delete Files="$(IntermediateOutputPath)r2r-compiled-input.hash" />
 	</Target>
 

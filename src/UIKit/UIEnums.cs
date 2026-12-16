@@ -1936,7 +1936,6 @@ namespace UIKit {
 
 	// NSInteger -> UITextInputTraits.h
 	/// <summary>An enumeration specifying whether spell-checking is on or off.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UITextSpellCheckingType : long {

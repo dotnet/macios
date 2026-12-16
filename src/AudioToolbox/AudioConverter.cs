@@ -45,9 +45,9 @@ namespace AudioToolbox {
 		OperationNotSupported = 0x6f703f3f, // 'op??'
 		/// <summary>The converter does not support the requested property.</summary>
 		PropertyNotSupported = 0x70726f70, // 'prop'
-		/// <summary>The input data size is invalid, for example because it is not a multiple of the input frame size.</summary>
+		/// <summary>The input data size is invalid.</summary>
 		InvalidInputSize = 0x696e737a, // 'insz'
-		/// <summary>The output buffer size is invalid.</summary>
+		/// <summary>The output buffer size is invalid, for example because it is not a multiple of the output frame size.</summary>
 		InvalidOutputSize = 0x6f74737a, // 'otsz'
 		/// <summary>An unspecified error occurred.</summary>
 		UnspecifiedError = 0x77686174, // 'what'

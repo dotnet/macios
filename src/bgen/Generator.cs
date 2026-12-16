@@ -1364,6 +1364,8 @@ public partial class Generator : IMemberGatherer {
 				if (pi.IsUnavailable (this))
 					continue;
 
+				ValidatePropagateToSubclasses (pi);
+
 				if (AttributeManager.HasAttribute<IsThreadStaticAttribute> (pi) && !AttributeManager.HasAttribute<StaticAttribute> (pi))
 					throw new BindingException (1008, true);
 
@@ -1419,6 +1421,8 @@ public partial class Generator : IMemberGatherer {
 				if (mi.IsUnavailable (this))
 					continue;
 
+				ValidatePropagateToSubclasses (mi);
+
 				bool seenAbstract = false;
 				bool seenDefaultValue = false;
 				bool seenNoDefaultValue = false;
@@ -1431,7 +1435,7 @@ public partial class Generator : IMemberGatherer {
 						selector = ea.Selector;
 					} else if (ba is not null) {
 						selector = ba.Selector;
-					} else if (attr is StaticAttribute) {
+					} else if (attr is StaticAttribute || attr is PropagateToSubclassesAttribute) {
 						continue;
 					} else if (attr is InternalAttribute || attr is ProtectedAttribute) {
 						continue;
@@ -3870,6 +3874,18 @@ public partial class Generator : IMemberGatherer {
 		var ea = AttributeManager.GetCustomAttributes<ExportAttribute> (p);
 		var sem = ea [0].ArgumentSemantic;
 		return (sem != ArgumentSemantic.Assign && sem != ArgumentSemantic.Weak); // also cover UnsafeUnretained
+	}
+
+	void ValidatePropagateToSubclasses (MemberInfo member)
+	{
+		if (member is PropertyInfo property) {
+			foreach (var accessor in property.GetAccessors ()) {
+				if (AttributeManager.HasAttribute<PropagateToSubclassesAttribute> (accessor))
+					throw new BindingException (1138, true, member.DeclaringType, accessor.Name); // The [PropagateToSubclasses] attribute on accessor '{0}.{1}' must be applied to the property instead.
+			}
+		}
+		if (AttributeManager.HasAttribute<PropagateToSubclassesAttribute> (member) && !AttributeManager.IsStatic (member))
+			throw new BindingException (1137, true, member.DeclaringType, member.Name); // The [PropagateToSubclasses] attribute on '{0}.{1}' can only be used on static methods and properties. Add [Static] or remove [PropagateToSubclasses].
 	}
 
 	public IEnumerable<MethodInfo> GetTypeContractMethods (Type source)
@@ -6624,7 +6640,7 @@ public partial class Generator : IMemberGatherer {
 					if (bound_methods.Contains (minfo))
 						continue;
 
-					var protocolsThatHaveThisMethod = GetTypeContractMethods (type).Where (x => { var sel = GetSelector (x); return sel is not null && sel == minfo.selector; });
+					var protocolsThatHaveThisMethod = GetTypeContractMethods (type).Where (x => !x.IsUnavailable (this)).Where (x => { var sel = GetSelector (x); return sel is not null && sel == minfo.selector; });
 					if (protocolsThatHaveThisMethod.Count () > 1) {
 						// If multiple protocols have this method and we haven't generated a copy yet
 						if (generated_methods.Any (x => x.selector == minfo.selector))
@@ -6690,7 +6706,7 @@ public partial class Generator : IMemberGatherer {
 					if (bound_properties.Contains (pi.Name))
 						continue;
 
-					var protocolsThatHaveThisProp = GetTypeContractProperties (type).Where (x => x.Name == pi.Name);
+					var protocolsThatHaveThisProp = GetTypeContractProperties (type).Where (x => !x.IsUnavailable (this) && x.Name == pi.Name);
 					if (protocolsThatHaveThisProp.Count () > 1) {
 						// If multiple protocols have this property and we haven't generated a copy yet
 						if (generated_properties.Contains (pi.Name))

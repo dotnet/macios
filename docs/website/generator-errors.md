@@ -363,6 +363,17 @@ type parameter declared by the binding.
 Fast enumeration requires an instance of a native collection. Apply the
 attribute to the collection's class or protocol binding instead.
 
+### <a name='BI1137'/>BI1137: The [PropagateToSubclasses] attribute on '\*.\*' can only be used on static methods and properties. Add [Static] or remove [PropagateToSubclasses].
+
+Only static methods and properties can be propagated to subclasses. Add `[Static]`
+if the native member is a class method, or remove `[PropagateToSubclasses]` if it
+is an instance member.
+
+### <a name='BI1138'/>BI1138: The [PropagateToSubclasses] attribute on accessor '\*.\*' must be applied to the property instead.
+
+Move `[PropagateToSubclasses]` from the getter or setter to the property, and
+ensure the property has `[Static]`.
+
 <!-- 2xxx: reserved -->
 <!-- 3xxx: reserved -->
 <!-- 4xxx: reserved -->

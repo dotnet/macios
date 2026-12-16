@@ -1006,7 +1006,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates ways that a capture session can be interrupted.</summary>
-	/// <remarks>To be added.</remarks>
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]
@@ -1020,9 +1019,10 @@ namespace AVFoundation {
 		VideoDeviceInUseByAnotherClient = 3,
 		/// <summary>Indicates that the app was displayed in Slide Over, Split View, or PIP mode, which would result in resource contention and degraded capture quality.</summary>
 		VideoDeviceNotAvailableWithMultipleForegroundApps = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>System pressure, such as excessive temperature, made the video device unavailable.</summary>
 		[MacCatalyst (14, 0)]
 		VideoDeviceNotAvailableDueToSystemPressure = 5,
+		/// <summary>Sensitive content mitigation interrupted the capture session.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), NoMac, iOS (26, 0)]
 		SensitiveContentMitigationActivated = 6,
 	}

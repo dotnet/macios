@@ -136,7 +136,6 @@ F:AVFoundation.AVCaptureDeviceType.DeskViewCamera
 F:AVFoundation.AVCaptureDeviceType.External
 F:AVFoundation.AVCaptureDeviceType.ExternalUnknown
 F:AVFoundation.AVCaptureDeviceType.Microphone
-F:AVFoundation.AVCaptureSessionInterruptionReason.SensitiveContentMitigationActivated
 F:AVFoundation.AVContentKeySystem.AuthorizationToken
 F:AVFoundation.AVContentKeySystem.ClearKey
 F:AVFoundation.AVFileTypes.Ahap

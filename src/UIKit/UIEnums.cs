@@ -2040,10 +2040,13 @@ namespace UIKit {
 		DefaultLow = 250,
 		/// <summary>Generally not used; the priority at which a view wants to conform to the value of UIView.SystemLayoutSizeFitting.</summary>
 		FittingSizeLevel = 50,
+		/// <summary>The priority for a drag that may resize the window's scene.</summary>
 		[MacCatalyst (13, 1)]
 		DragThatCanResizeScene = 510,
+		/// <summary>The priority at which the window's scene prefers to keep its current size. Set constraints above or below this priority rather than matching it.</summary>
 		[MacCatalyst (13, 1)]
 		SceneSizeStayPut = 500,
+		/// <summary>The priority for a drag that must not resize the window's scene, such as dragging a split view divider.</summary>
 		[MacCatalyst (13, 1)]
 		DragThatCannotResizeScene = 490,
 	}

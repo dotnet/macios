@@ -1566,14 +1566,15 @@ namespace AVFoundation {
 		LongFormVideo = 3,
 	}
 
+	/// <summary>Specifies when an audio player node calls the completion handler for scheduled audio.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudioPlayerNodeCompletionCallbackType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Calls the handler after the player consumes the scheduled audio.</summary>
 		Consumed = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Calls the handler after the player renders the scheduled audio, before accounting for downstream latency.</summary>
 		Rendered = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Calls the handler after the audio plays, including downstream processing and device latency. Applies only when the engine renders to or from an audio device.</summary>
 		PlayedBack = 2,
 	}
 

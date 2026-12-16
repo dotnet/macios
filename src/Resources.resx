@@ -653,4 +653,8 @@
 	<data name="BI1134" xml:space="preserve">
 		<value>Invalid pointer binding for parameter '{0}' in '{1}.{2}': {3}</value>
 	</data>
+
+	<data name="BI1136" xml:space="preserve">
+		<value>The nullable binding '{0}' uses the non-nullable [BindAs] type '{1}'. Use a nullable type in [BindAs] to preserve null values.</value>
+	</data>
 </root>

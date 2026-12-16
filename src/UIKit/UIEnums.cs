@@ -3343,7 +3343,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates behaviors for padding insertions and unpadding deletions.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UITextSmartInsertDeleteType : long {

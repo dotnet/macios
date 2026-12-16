@@ -43,12 +43,11 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Status flag of the export operation.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	// NSInteger - AVAssetExportSession.h
 	public enum AVAssetExportSessionStatus : long {
-		/// <summary>Unknown error or state.</summary>
+		/// <summary>The export hasn't started, or its status is unknown.</summary>
 		Unknown,
 		/// <summary>The session is waiting to export more data.</summary>
 		Waiting,

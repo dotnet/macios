@@ -90,6 +90,28 @@ namespace Xamarin.MacDev.Tasks.Tests {
 		}
 
 		[Test]
+		public void RemovesArm64eFromArm64Binary ()
+		{
+			var directory = Cache.CreateTemporaryDirectory ();
+			var arm64 = Path.Combine (directory, "arm64.dylib");
+			var arm64e = Path.Combine (directory, "arm64e.dylib");
+			CreateDylib (arm64, "arm64");
+			CreateDylib (arm64e, "arm64e");
+
+			var framework = Path.Combine (directory, "Fat.framework");
+			Directory.CreateDirectory (framework);
+			var binary = Path.Combine (framework, "Fat");
+			RunProcess ("xcrun", new [] { "lipo", "-create", arm64, arm64e, "-output", binary });
+
+			var task = CreateTask<ThinMachOFiles> ();
+			task.Directories = [new TaskItem (framework)];
+			task.TargetArchitectures = "ARM64";
+			ExecuteTask (task);
+
+			Assert.That (GetArchitectures (binary), Is.EqualTo ("ARM64"));
+		}
+
+		[Test]
 		public void KeepsMultipleTargetArchitectures ()
 		{
 			// Three architectures we can tell apart, so that two of them are kept and one is removed.

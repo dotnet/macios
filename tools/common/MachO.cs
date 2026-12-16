@@ -341,7 +341,8 @@ namespace Xamarin {
 					return Abi.None;
 				}
 			case 12 | 0x01000000:
-				switch (cpusubtype) {
+				const int cpuSubtypeMask = unchecked ((int) 0xff000000); // CPU_SUBTYPE_MASK
+				switch (cpusubtype & ~cpuSubtypeMask) {
 				case 2:
 					return Abi.ARM64e;
 				case 0:

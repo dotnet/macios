@@ -661,10 +661,18 @@ namespace Xamarin.Tests {
 			properties ["SkipLibraryThinning"] = "true";
 			DotNet.AssertBuild (projectPath, properties);
 			Assert.That (ReadArchitectures (), Is.EquivalentTo (unthinnedArchitectures), "Initial build without thinning");
+			var unthinnedBinary = File.ReadAllBytes (framework);
 
 			properties.Remove ("SkipLibraryThinning");
 			DotNet.AssertBuild (projectPath, properties);
 			Assert.That (ReadArchitectures (), Is.EquivalentTo (thinnedArchitectures), "Thinning enabled");
+
+			File.WriteAllBytes (framework, unthinnedBinary);
+			var rebuild = DotNet.AssertBuild (projectPath, properties);
+			Assert.That (BinLog.ReadBuildEvents (rebuild.BinLogPath).OfType<Microsoft.Build.Framework.TargetSkippedEventArgs> (),
+				Has.Some.Matches<Microsoft.Build.Framework.TargetSkippedEventArgs> (v => v.TargetName == "_CopyDirectoriesToBundle" && v.SkipReason == Microsoft.Build.Framework.TargetSkipReason.OutputsUpToDate),
+				"Frameworks were not recopied");
+			Assert.That (ReadArchitectures (), Is.EquivalentTo (thinnedArchitectures), "Already-copied framework was thinned");
 
 			properties ["SkipLibraryThinning"] = "true";
 			DotNet.AssertBuild (projectPath, properties);

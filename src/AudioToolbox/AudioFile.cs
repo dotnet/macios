@@ -170,72 +170,72 @@ namespace AudioToolbox {
 	}
 
 	/// <summary>An enumeration whose values represent information about a <see cref="AudioFile" />.</summary>
-	/// <seealso cref="AudioToolbox.AudioFileStream.GetProperty(AudioToolbox.AudioFileStreamProperty,ref System.Int32,System.IntPtr)" />
+	/// <seealso cref="AudioToolbox.AudioFile.GetProperty(AudioToolbox.AudioFileProperty,ref System.Int32,System.IntPtr)" />
 	/// <seealso cref="AudioToolbox.AudioFile.SetProperty(AudioToolbox.AudioFileProperty,System.Int32,System.IntPtr)" />
 	public enum AudioFileProperty { // typedef UInt32 AudioFilePropertyID
-		/// <summary>To be added.</summary>
+		/// <summary>The container type of the file, represented by an <see cref="AudioFileType" /> value.</summary>
 		FileFormat = 0x66666d74,
-		/// <summary>To be added.</summary>
+		/// <summary>An <see cref="AudioStreamBasicDescription" /> describing the audio data format.</summary>
 		DataFormat = 0x64666d74,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the file is optimized and ready for audio data to be written.</summary>
 		IsOptimized = 0x6f70746d,
-		/// <summary>To be added.</summary>
+		/// <summary>Codec-specific configuration bytes. If required by the file format, set these before writing audio data.</summary>
 		MagicCookieData = 0x6d676963,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of bytes of audio data in the file.</summary>
 		AudioDataByteCount = 0x62636e74,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of audio packets in the file.</summary>
 		AudioDataPacketCount = 0x70636e74,
-		/// <summary>To be added.</summary>
+		/// <summary>The size in bytes of the largest audio packet in the file.</summary>
 		MaximumPacketSize = 0x70737a65,
-		/// <summary>To be added.</summary>
+		/// <summary>The byte offset from the start of the file to the start of the audio data.</summary>
 		DataOffset = 0x646f6666,
-		/// <summary>To be added.</summary>
+		/// <summary>The layout of the audio channels.</summary>
 		ChannelLayout = 0x636d6170,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether file size fields in the header are updated only when the file is read, optimized, or closed instead of after each write.</summary>
 		DeferSizeUpdates = 0x64737a75,
-		/// <summary>To be added.</summary>
+		/// <summary>The display name of the audio data format. This property is deprecated.</summary>
 		DataFormatName = 0x666e6d65,
-		/// <summary>To be added.</summary>
+		/// <summary>The list of markers defined in the file.</summary>
 		MarkerList = 0x6d6b6c73,
-		/// <summary>To be added.</summary>
+		/// <summary>The list of regions defined in the file.</summary>
 		RegionList = 0x72676c73,
-		/// <summary>To be added.</summary>
+		/// <summary>Converts a packet index to the index of its first frame.</summary>
 		PacketToFrame = 0x706b6672,
-		/// <summary>To be added.</summary>
+		/// <summary>Converts a frame index to a packet index and a frame offset within that packet.</summary>
 		FrameToPacket = 0x6672706b,
-		/// <summary>To be added.</summary>
+		/// <summary>Converts a packet index to a byte offset in the audio data. The result may be an estimate.</summary>
 		PacketToByte = 0x706b6279,
-		/// <summary>To be added.</summary>
+		/// <summary>Converts a byte offset in the audio data to a packet index and a byte offset within that packet. The packet index may be an estimate.</summary>
 		ByteToPacket = 0x6279706b,
-		/// <summary>To be added.</summary>
+		/// <summary>The four-character codes for the types of chunks present in the file.</summary>
 		ChunkIDs = 0x63686964,
-		/// <summary>To be added.</summary>
+		/// <summary>A dictionary of metadata about the file's audio content.</summary>
 		InfoDictionary = 0x696e666f,
-		/// <summary>To be added.</summary>
+		/// <summary>The counts of valid, priming, and remainder frames for file formats that support a packet table.</summary>
 		PacketTableInfo = 0x706e666f,
-		/// <summary>To be added.</summary>
+		/// <summary>The formats into which the audio data can be decoded.</summary>
 		FormatList = 0x666c7374,
-		/// <summary>To be added.</summary>
+		/// <summary>An upper bound on packet size in bytes that can be obtained without scanning the entire file.</summary>
 		PacketSizeUpperBound = 0x706b7562,
-		/// <summary>To be added.</summary>
+		/// <summary>The expected audio duration in seconds. Set this before writing to reserve space for a packet table or other information ahead of the audio data.</summary>
 		ReserveDuration = 0x72737276,
-		/// <summary>To be added.</summary>
+		/// <summary>The estimated duration of the audio data in seconds.</summary>
 		EstimatedDuration = 0x65647572,
-		/// <summary>To be added.</summary>
+		/// <summary>The audio bit rate in bits per second, which may be approximate.</summary>
 		BitRate = 0x62726174,
-		/// <summary>To be added.</summary>
+		/// <summary>The raw bytes of a complete ID3 tag.</summary>
 		ID3Tag = 0x69643374,
-		/// <summary>To be added.</summary>
+		/// <summary>The original bit depth of the encoded audio, if known. A negative value indicates floating-point samples.</summary>
 		SourceBitDepth = 0x73627464,
-		/// <summary>To be added.</summary>
+		/// <summary>The embedded album artwork as image data, if present.</summary>
 		AlbumArtwork = 0x61617274,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the parser has reached the audio data and is ready to produce packets. The native SDK documents this property for <see cref="AudioFileStream" />.</summary>
 		ReadyToProducePackets = 0x72656479,
 		/// <summary>The average number of bytes per audio packet.</summary>
 		AverageBytesPerPacket = 0x61627070,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of audio tracks in the file.</summary>
 		AudioTrackCount = 0x61746374,
-		/// <summary>To be added.</summary>
+		/// <summary>Selects the audio track to use in a file with multiple audio tracks.</summary>
 		UseAudioTrack = 0x7561746b,
 	}
 

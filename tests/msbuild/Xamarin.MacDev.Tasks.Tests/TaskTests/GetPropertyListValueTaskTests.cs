@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.IO;
 using NUnit.Framework;
 
@@ -102,6 +103,22 @@ namespace Xamarin.MacDev.Tasks {
 			const string expected = "10.13";
 
 			TestExecuteTask (property, expected);
+		}
+
+		[Test]
+		public void TestGetRealProperty ()
+		{
+			const string property = "KeyNumberReal";
+			const string expected = "10.13";
+
+			var originalCulture = CultureInfo.CurrentCulture;
+			try {
+				// Use a culture with a comma as the decimal separator, to verify that the output doesn't depend on the current culture.
+				CultureInfo.CurrentCulture = new CultureInfo ("es-ES");
+				TestExecuteTask (property, expected);
+			} finally {
+				CultureInfo.CurrentCulture = originalCulture;
+			}
 		}
 
 		[Test]

@@ -2253,7 +2253,7 @@ namespace Foundation {
 	public enum NSMeasurementFormatterUnitOptions : ulong {
 		/// <summary>Keeps the supplied unit instead of converting to the locale's preferred unit.</summary>
 		ProvidedUnit = (1 << 0),
-		/// <summary>Chooses a unit appropriate to the magnitude, such as kilometers instead of thousands of meters. Combine with <see cref="ProvidedUnit" /> to scale within the supplied unit's measurement system.</summary>
+		/// <summary>Chooses a unit appropriate to the magnitude in the locale's preferred measurement system. Combine with <see cref="ProvidedUnit" /> to scale within the supplied unit's measurement system.</summary>
 		NaturalScale = (1 << 1),
 		/// <summary>Displays the degree sign but omits the temperature unit letter, such as C or F.</summary>
 		TemperatureWithoutUnit = (1 << 2),

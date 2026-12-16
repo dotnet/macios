@@ -666,7 +666,7 @@ namespace Foundation {
 		/// <summary>The upper bound of the XPC connection error code range.</summary>
 		XpcConnectionErrorMaximum = 4224,
 
-		/// <summary>The iCloud file is not available.</summary>
+		/// <summary>The file has not been uploaded to iCloud by another device yet.</summary>
 		UbiquitousFileUnavailable = 4353,
 		/// <summary>The iCloud file could not be uploaded because the storage quota was exceeded.</summary>
 		UbiquitousFileNotUploadedDueToQuota = 4354,
@@ -695,7 +695,7 @@ namespace Foundation {
 		CoderReadCorruptError = 4864,
 		/// <summary>An expected value is missing from the encoded data.</summary>
 		CoderValueNotFoundError = 4865,
-		/// <summary>A value is not valid for the coding operation.</summary>
+		/// <summary>The value cannot be encoded in the requested format.</summary>
 		CoderInvalidValueError = 4866,
 		/// <summary>The lower bound of the coder error code range.</summary>
 		CoderErrorMinimum = 4864,

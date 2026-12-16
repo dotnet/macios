@@ -31,7 +31,6 @@ namespace UIKit {
 
 	// NSInteger -> UIActivityIndicatorView.h
 	/// <summary>The visual style for a <see cref="UIKit.UIActivityIndicatorView" />.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UIActivityIndicatorView" />
 	/// <altmember cref="UIKit.UIActivityIndicatorView.UIActivityIndicatorViewAppearance" />
 	[Native]
@@ -53,8 +52,10 @@ namespace UIKit {
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'Medium' instead.")]
 		Gray,
 
+		/// <summary>A medium-sized activity indicator. This is the default style.</summary>
 		[MacCatalyst (13, 1)]
 		Medium = 100,
+		/// <summary>A large activity indicator.</summary>
 		[MacCatalyst (13, 1)]
 		Large = 101,
 	}

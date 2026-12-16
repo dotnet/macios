@@ -802,8 +802,6 @@ F:Security.SslStatus.SslAtsViolation
 F:Security.SslStatus.SslEarlyDataRejected
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:UIKit.UIActivityIndicatorViewStyle.Large
-F:UIKit.UIActivityIndicatorViewStyle.Medium
 F:UIKit.UIFocusHeading.First
 F:UIKit.UIFocusHeading.Last
 F:UIKit.UIFontTextStyle.ExtraLargeTitle

@@ -252,104 +252,104 @@ namespace Metal {
 	/// <summary>Enumerates vertex data formats (type and number).</summary>
 	[Native]
 	public enum MTLVertexFormat : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that no vertex attribute format is specified.</summary>
 		Invalid = 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Two unsigned 8-bit integers.</summary>
 		UChar2 = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Three unsigned 8-bit integers.</summary>
 		UChar3 = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Four unsigned 8-bit integers.</summary>
 		UChar4 = 3,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Two signed 8-bit integers.</summary>
 		Char2 = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Three signed 8-bit integers.</summary>
 		Char3 = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Four signed 8-bit integers.</summary>
 		Char4 = 6,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Two unsigned 8-bit integers, mapped to 0 to 1.</summary>
 		UChar2Normalized = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Three unsigned 8-bit integers, mapped to 0 to 1.</summary>
 		UChar3Normalized = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Four unsigned 8-bit integers, mapped to 0 to 1.</summary>
 		UChar4Normalized = 9,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Two signed 8-bit integers, mapped to -1 to 1.</summary>
 		Char2Normalized = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>Three signed 8-bit integers, mapped to -1 to 1.</summary>
 		Char3Normalized = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>Four signed 8-bit integers, mapped to -1 to 1.</summary>
 		Char4Normalized = 12,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Two unsigned 16-bit integers.</summary>
 		UShort2 = 13,
-		/// <summary>To be added.</summary>
+		/// <summary>Three unsigned 16-bit integers.</summary>
 		UShort3 = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>Four unsigned 16-bit integers.</summary>
 		UShort4 = 15,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Two signed 16-bit integers.</summary>
 		Short2 = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>Three signed 16-bit integers.</summary>
 		Short3 = 17,
-		/// <summary>To be added.</summary>
+		/// <summary>Four signed 16-bit integers.</summary>
 		Short4 = 18,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Two unsigned 16-bit integers, mapped to 0 to 1.</summary>
 		UShort2Normalized = 19,
-		/// <summary>To be added.</summary>
+		/// <summary>Three unsigned 16-bit integers, mapped to 0 to 1.</summary>
 		UShort3Normalized = 20,
-		/// <summary>To be added.</summary>
+		/// <summary>Four unsigned 16-bit integers, mapped to 0 to 1.</summary>
 		UShort4Normalized = 21,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Two signed 16-bit integers, mapped to -1 to 1.</summary>
 		Short2Normalized = 22,
-		/// <summary>To be added.</summary>
+		/// <summary>Three signed 16-bit integers, mapped to -1 to 1.</summary>
 		Short3Normalized = 23,
-		/// <summary>To be added.</summary>
+		/// <summary>Four signed 16-bit integers, mapped to -1 to 1.</summary>
 		Short4Normalized = 24,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Two half-precision floating-point values.</summary>
 		Half2 = 25,
-		/// <summary>To be added.</summary>
+		/// <summary>Three half-precision floating-point values.</summary>
 		Half3 = 26,
-		/// <summary>To be added.</summary>
+		/// <summary>Four half-precision floating-point values.</summary>
 		Half4 = 27,
 
-		/// <summary>To be added.</summary>
+		/// <summary>One single-precision floating-point value.</summary>
 		Float = 28,
-		/// <summary>To be added.</summary>
+		/// <summary>Two single-precision floating-point values.</summary>
 		Float2 = 29,
-		/// <summary>To be added.</summary>
+		/// <summary>Three single-precision floating-point values.</summary>
 		Float3 = 30,
-		/// <summary>To be added.</summary>
+		/// <summary>Four single-precision floating-point values.</summary>
 		Float4 = 31,
-		/// <summary>To be added.</summary>
+		/// <summary>One signed 32-bit integer.</summary>
 		Int = 32,
-		/// <summary>To be added.</summary>
+		/// <summary>Two signed 32-bit integers.</summary>
 		Int2 = 33,
-		/// <summary>To be added.</summary>
+		/// <summary>Three signed 32-bit integers.</summary>
 		Int3 = 34,
-		/// <summary>To be added.</summary>
+		/// <summary>Four signed 32-bit integers.</summary>
 		Int4 = 35,
 
-		/// <summary>To be added.</summary>
+		/// <summary>One unsigned 32-bit integer.</summary>
 		UInt = 36,
-		/// <summary>To be added.</summary>
+		/// <summary>Two unsigned 32-bit integers.</summary>
 		UInt2 = 37,
-		/// <summary>To be added.</summary>
+		/// <summary>Three unsigned 32-bit integers.</summary>
 		UInt3 = 38,
-		/// <summary>To be added.</summary>
+		/// <summary>Four unsigned 32-bit integers.</summary>
 		UInt4 = 39,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Four packed signed normalized integers: three 10-bit components and one 2-bit component.</summary>
 		Int1010102Normalized = 40,
-		/// <summary>To be added.</summary>
+		/// <summary>Four packed unsigned normalized integers: three 10-bit components and one 2-bit component.</summary>
 		UInt1010102Normalized = 41,
 
-		/// <summary>Indicates four unsigned 8-bit characters that describe BGRA channels.</summary>
+		/// <summary>Four unsigned normalized 8-bit components in BGRA order.</summary>
 		[MacCatalyst (13, 1)]
 		UChar4NormalizedBgra = 42,
 		/// <summary>Indicates a single unsigned 8-bit character.</summary>
@@ -358,23 +358,23 @@ namespace Metal {
 		/// <summary>Indicates a single signed 8-bit character.</summary>
 		[MacCatalyst (13, 1)]
 		Char = 46,
-		/// <summary>Indicates a single unsigned 8-bit character.</summary>
+		/// <summary>One unsigned normalized 8-bit integer.</summary>
 		[MacCatalyst (13, 1)]
 		UCharNormalized = 47,
 
 		/// <summary>Indicates a single normalized signed 8-bit character.</summary>
 		[MacCatalyst (13, 1)]
 		CharNormalized = 48,
-		/// <summary>Indicates a single unsigned 16-bit two's complement value.</summary>
+		/// <summary>One unsigned 16-bit integer.</summary>
 		[MacCatalyst (13, 1)]
 		UShort = 49,
 		/// <summary>Indicates a single signed 16-bit two's complement value.</summary>
 		[MacCatalyst (13, 1)]
 		Short = 50,
-		/// <summary>ndicates a single normalized unsigned 16-bit two's complement value.</summary>
+		/// <summary>One unsigned normalized 16-bit integer.</summary>
 		[MacCatalyst (13, 1)]
 		UShortNormalized = 51,
-		/// <summary>Indicates a single normalized signed 16-bit two's complement value</summary>
+		/// <summary>One signed normalized 16-bit integer.</summary>
 		[MacCatalyst (13, 1)]
 		ShortNormalized = 52,
 
@@ -382,8 +382,10 @@ namespace Metal {
 		[MacCatalyst (13, 1)]
 		Half = 53,
 
+		/// <summary>A packed unsigned floating-point RGB value with 11 bits each for red and green and 10 bits for blue.</summary>
 		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 		FloatRG11B10 = 54,
+		/// <summary>A packed unsigned floating-point RGB value with three 9-bit mantissas and a shared 5-bit exponent.</summary>
 		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 		FloatRgb9E5 = 55,
 	}

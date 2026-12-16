@@ -3702,16 +3702,17 @@ namespace UIKit {
 		NoLocationAvailable = 2,
 	}
 
+	/// <summary>Specifies the color range of the image renderer's drawing context.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIGraphicsImageRendererFormatRange : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Does not specify a color range for the drawing context.</summary>
 		Unspecified = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>Lets the system choose the pixel format based on the content's color range.</summary>
 		Automatic = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses a drawing context that supports an extended color range.</summary>
 		Extended,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses a drawing context that does not support extended colors.</summary>
 		Standard,
 	}
 

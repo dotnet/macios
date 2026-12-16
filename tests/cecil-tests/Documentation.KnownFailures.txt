@@ -51035,7 +51035,6 @@ T:UIKit.UIGlassEffect
 T:UIKit.UIGraphicsImageRenderer
 T:UIKit.UIGraphicsImageRendererContext
 T:UIKit.UIGraphicsImageRendererFormat
-T:UIKit.UIGraphicsImageRendererFormatRange
 T:UIKit.UIGraphicsPdfRenderer
 T:UIKit.UIGraphicsPdfRendererContext
 T:UIKit.UIGraphicsPdfRendererFormat

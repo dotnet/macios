@@ -833,14 +833,13 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Filter types. Used with the <see cref="AVFoundation.AVAudioUnitEQFilterParameters.FilterType" /> property.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum AVAudioUnitEQFilterType : long {
 		/// <summary>Parametric filter based on Butterworth analog prototype. Must have <c>frequency</c> for center, <c>bandwidth</c>, and <c>gain</c></summary>
 		Parametric = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Passes frequencies below the cutoff and attenuates frequencies above it.</summary>
 		LowPass = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Passes frequencies above the cutoff and attenuates frequencies below it.</summary>
 		HighPass = 2,
 		/// <summary>Low pass filter with resonance. Must have <c>frequency</c> (-3dB cutoff) and <c>bandwidth</c>.</summary>
 		ResonantLowPass = 3,
@@ -850,9 +849,9 @@ namespace AVFoundation {
 		BandPass = 5,
 		/// <summary>Band stop / notch filter. Must specify <c>frequency</c> and <c>bandwidth</c>.</summary>
 		BandStop = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Boosts or cuts frequencies below the shelf frequency.</summary>
 		LowShelf = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Boosts or cuts frequencies above the shelf frequency.</summary>
 		HighShelf = 8,
 		/// <summary>Low shelf filter with resonance. Must have <c>frequency</c>, <c>bandwidth</c>, and <c>gain</c>.</summary>
 		ResonantLowShelf = 9,

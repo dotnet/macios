@@ -126,7 +126,7 @@ namespace Xamarin.MacDev.Tasks {
 		public void TestGetDateProperty ()
 		{
 			const string property = "KeyDate";
-			const string expected = "11/19/1974 10:20:30 AM";
+			const string expected = "1974-11-19T10:20:30Z";
 
 			TestExecuteTask (property, expected);
 		}

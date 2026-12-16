@@ -998,7 +998,7 @@ namespace UIKit {
 		Ended,
 		/// <summary>The touch has been cancelled.</summary>
 		Cancelled,
-		/// <summary>The pointer enters a user interface region without making contact.</summary>
+		/// <summary>A touch enters a window.</summary>
 		[iOS (13, 4), TV (13, 4)]
 		[MacCatalyst (13, 1)]
 		RegionEntered,
@@ -1006,7 +1006,7 @@ namespace UIKit {
 		[iOS (13, 4), TV (13, 4)]
 		[MacCatalyst (13, 1)]
 		RegionMoved,
-		/// <summary>The pointer leaves a user interface region without making contact.</summary>
+		/// <summary>A touch leaves a window.</summary>
 		[iOS (13, 4), TV (13, 4)]
 		[MacCatalyst (13, 1)]
 		RegionExited,

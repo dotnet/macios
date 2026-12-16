@@ -69,6 +69,19 @@ namespace Xamarin.MacDev.Tasks {
 
 		bool ExecuteUnsafe ()
 		{
+			if (!TryGenerateCommandLineArguments (out var arguments))
+				return false;
+
+			var rv = ExecuteAsync ("xcrun", arguments, showErrorIfFailure: false).Result;
+			if (rv.ExitCode != 0)
+				LogLinkerErrors (arguments [0], rv.ExitCode, rv.Output.MergedOutput);
+
+			return !Log.HasLoggedErrors;
+		}
+
+		protected bool TryGenerateCommandLineArguments (out List<string> arguments)
+		{
+			arguments = new List<string> ();
 			if (!Enum.TryParse (TargetArchitectures, out architectures)) {
 				Log.LogError (12, null, MSBStrings.E0012, TargetArchitectures);
 				return false;
@@ -81,16 +94,17 @@ namespace Xamarin.MacDev.Tasks {
 			}
 			var abi = abis [0].ToNativeArchitecture ();
 			var linkerExecutable = "clang++";
-			var arguments = new List<string> ();
 			arguments.Add (linkerExecutable);
 
 			var hasEmbeddedFrameworks = false;
+			var deadStrip = true;
 
 			if (NativeReferences.Length > 0) {
 				var linkerArguments = new LinkerOptions ();
 				linkerArguments.BuildNativeReferenceFlags (Log, NativeReferences);
 				if (Log.HasLoggedErrors)
 					return false;
+				deadStrip = linkerArguments.DeadStrip;
 				foreach (var framework in linkerArguments.Frameworks) {
 					var fullPath = Path.GetFullPath (framework);
 					arguments.Add ("-F");
@@ -211,15 +225,14 @@ namespace Xamarin.MacDev.Tasks {
 			arguments.Add (Path.GetFullPath (OutputFile.ItemSpec));
 
 			if (LinkerFlags is not null) {
-				foreach (var flag in LinkerFlags)
+				foreach (var flag in LinkerFlags) {
+					if (!deadStrip && flag.ItemSpec == "-dead_strip")
+						continue;
 					arguments.Add (flag.ItemSpec);
+				}
 			}
 
-			var rv = ExecuteAsync ("xcrun", arguments, showErrorIfFailure: false).Result;
-			if (rv.ExitCode != 0)
-				LogLinkerErrors (linkerExecutable, rv.ExitCode, rv.Output.MergedOutput);
-
-			return !Log.HasLoggedErrors;
+			return true;
 		}
 
 		protected void LogLinkerErrors (string linkerExecutable, int exitCode, string stderr)

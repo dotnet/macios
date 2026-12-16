@@ -14,6 +14,7 @@ namespace Xamarin.MacDev.Tasks {
 		public HashSet<string> WeakFrameworks { get; private set; }
 		public HashSet<string> Frameworks { get; private set; }
 		public bool Cxx { get; set; }
+		public bool DeadStrip { get; private set; } = true;
 
 		public LinkerOptions ()
 		{
@@ -81,6 +82,10 @@ namespace Xamarin.MacDev.Tasks {
 					Log.LogWarning (52, null, MSBStrings.W0052, item.ItemSpec); // Dynamic native references are not supported: '{0}'
 					continue;
 				}
+
+				value = item.GetMetadata ("SmartLink");
+				if (bool.TryParse (value, out boolean) && !boolean)
+					DeadStrip = false;
 
 				value = item.GetMetadata ("NeedsGccExceptionHandling");
 				if (!string.IsNullOrEmpty (value) && bool.TryParse (value, out boolean) && boolean) {

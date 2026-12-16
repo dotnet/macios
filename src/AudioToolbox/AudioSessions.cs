@@ -116,13 +116,13 @@ namespace AudioToolbox {
 		OldDeviceUnavailable = 2,
 		/// <summary>The AudioSession category has changed.</summary>
 		CategoryChange = 3,
-		/// <summary>Audio has been forcibly been redirected by the user setting the AudioSession Category.</summary>
+		/// <summary>The audio route was overridden, for example by switching from the receiver to the speaker.</summary>
 		Override = 4,
 		/// <summary>Device has woken up from sleep</summary>
 		WakeFromSleep = 6,
 		/// <summary>There is no audio device for the current set category in the audio session.  For example, recording when there is no microphone available.</summary>
 		NoSuitableRouteForCategory = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The same input and output ports are in use, but their configuration changed.</summary>
 		RouteConfigurationChange = 8,
 	}
 

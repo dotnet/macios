@@ -821,17 +821,18 @@ namespace SceneKit {
 		/// <param name="vec">The column vector to transform.</param>
 		/// <param name="mat">The transformation matrix.</param>
 		/// <returns>The transformed vector, without a perspective divide.</returns>
-#if XAMCORE_5_0
-		public static SCNVector4 Transform (SCNVector4 vec, in SCNMatrix4 mat)
-#else
 		public static SCNVector4 Transform (SCNVector4 vec, SCNMatrix4 mat)
-#endif
 		{
-#if XAMCORE_5_0
-			Transform (ref vec, in mat, out var result);
-#else
-			Transform (ref vec, ref mat, out var result);
-#endif
+			return Transform (vec, in mat);
+		}
+
+		/// <summary>Multiplies a matrix by a four-dimensional column vector.</summary>
+		/// <param name="vec">The column vector to transform.</param>
+		/// <param name="mat">The transformation matrix.</param>
+		/// <returns>The transformed vector, without a perspective divide.</returns>
+		public static SCNVector4 Transform (SCNVector4 vec, in SCNMatrix4 mat)
+		{
+			TransformCore (ref vec, in mat, out var result);
 			return result;
 		}
 
@@ -844,6 +845,11 @@ namespace SceneKit {
 #else
 		public static void Transform (ref SCNVector4 vec, ref SCNMatrix4 mat, out SCNVector4 result)
 #endif
+		{
+			TransformCore (ref vec, in mat, out result);
+		}
+
+		static void TransformCore (ref SCNVector4 vec, in SCNMatrix4 mat, out SCNVector4 result)
 		{
 			result.X = vec.X * mat.Column0.X +
 					   vec.Y * mat.Column1.X +

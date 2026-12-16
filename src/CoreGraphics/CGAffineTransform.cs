@@ -140,11 +140,16 @@ namespace CoreGraphics {
 		/// <param name="a">The transformation to apply first.</param>
 		/// <param name="b">The transformation to apply second.</param>
 		/// <returns>The transformation that applies <paramref name="a" /> followed by <paramref name="b" />.</returns>
-#if XAMCORE_5_0
-		public static CGAffineTransform Multiply (in CGAffineTransform a, in CGAffineTransform b)
-#else
 		public static CGAffineTransform Multiply (CGAffineTransform a, CGAffineTransform b)
-#endif
+		{
+			return Multiply (in a, in b);
+		}
+
+		/// <summary>Composes two affine transformations without changing either input.</summary>
+		/// <param name="a">The transformation to apply first.</param>
+		/// <param name="b">The transformation to apply second.</param>
+		/// <returns>The transformation that applies <paramref name="a" /> followed by <paramref name="b" />.</returns>
+		public static CGAffineTransform Multiply (in CGAffineTransform a, in CGAffineTransform b)
 		{
 			return new CGAffineTransform (a.A * b.A + a.B * b.C,
 							  a.A * b.B + a.B * b.D,
@@ -193,11 +198,17 @@ namespace CoreGraphics {
 		/// <param name="sx">The scale factor along the x-axis.</param>
 		/// <param name="sy">The scale factor along the y-axis.</param>
 		/// <returns>The composed transformation. The supplied transformation is not changed.</returns>
-#if XAMCORE_5_0
-		public static CGAffineTransform Scale (in CGAffineTransform transform, nfloat sx, nfloat sy)
-#else
 		public static CGAffineTransform Scale (CGAffineTransform transform, nfloat sx, nfloat sy)
-#endif
+		{
+			return Scale (in transform, sx, sy);
+		}
+
+		/// <summary>Returns a transformation that scales coordinates before applying the supplied transformation.</summary>
+		/// <param name="transform">The transformation to apply after scaling.</param>
+		/// <param name="sx">The scale factor along the x-axis.</param>
+		/// <param name="sy">The scale factor along the y-axis.</param>
+		/// <returns>The composed transformation. The supplied transformation is not changed.</returns>
+		public static CGAffineTransform Scale (in CGAffineTransform transform, nfloat sx, nfloat sy)
 		{
 			return new CGAffineTransform (
 				sx * transform.A,
@@ -233,11 +244,17 @@ namespace CoreGraphics {
 		/// <param name="tx">The translation along the x-axis.</param>
 		/// <param name="ty">The translation along the y-axis.</param>
 		/// <returns>The composed transformation. The supplied transformation is not changed.</returns>
-#if XAMCORE_5_0
-		public static CGAffineTransform Translate (in CGAffineTransform transform, nfloat tx, nfloat ty)
-#else
 		public static CGAffineTransform Translate (CGAffineTransform transform, nfloat tx, nfloat ty)
-#endif
+		{
+			return Translate (in transform, tx, ty);
+		}
+
+		/// <summary>Returns a transformation that translates coordinates before applying the supplied transformation.</summary>
+		/// <param name="transform">The transformation to apply after translation.</param>
+		/// <param name="tx">The translation along the x-axis.</param>
+		/// <param name="ty">The translation along the y-axis.</param>
+		/// <returns>The composed transformation. The supplied transformation is not changed.</returns>
+		public static CGAffineTransform Translate (in CGAffineTransform transform, nfloat tx, nfloat ty)
 		{
 			return new CGAffineTransform (
 				transform.A,
@@ -272,11 +289,16 @@ namespace CoreGraphics {
 		/// <param name="transform">The transformation to apply after rotation.</param>
 		/// <param name="angle">The rotation angle, in radians. Positive values rotate counterclockwise when the y-axis points up.</param>
 		/// <returns>The composed transformation. The supplied transformation is not changed.</returns>
-#if XAMCORE_5_0
-		public static CGAffineTransform Rotate (in CGAffineTransform transform, nfloat angle)
-#else
 		public static CGAffineTransform Rotate (CGAffineTransform transform, nfloat angle)
-#endif
+		{
+			return Rotate (in transform, angle);
+		}
+
+		/// <summary>Returns a transformation that rotates coordinates before applying the supplied transformation.</summary>
+		/// <param name="transform">The transformation to apply after rotation.</param>
+		/// <param name="angle">The rotation angle, in radians. Positive values rotate counterclockwise when the y-axis points up.</param>
+		/// <returns>The composed transformation. The supplied transformation is not changed.</returns>
+		public static CGAffineTransform Rotate (in CGAffineTransform transform, nfloat angle)
 		{
 			var cos = (nfloat) Math.Cos (angle);
 			var sin = (nfloat) Math.Sin (angle);

@@ -21,16 +21,12 @@ namespace MonoTouchFixtures.CoreGraphics {
 	public class FontTest {
 
 		[Test]
-		public void ToCTFontMatrixInput ()
+		public void ToCTFontMatrixInput ([Values] bool useReadonly)
 		{
 			using var font = CGFont.CreateWithFontName ("Helvetica");
 			var matrix = new CGAffineTransform (2, 0, 0, 3, 4, 5);
 			var saved = matrix;
-#if XAMCORE_5_0
-			using var transformed = font.ToCTFont (18, in matrix);
-#else
-			using var transformed = font.ToCTFont (18, matrix);
-#endif
+			using var transformed = useReadonly ? font.ToCTFont (18, in matrix) : font.ToCTFont (18, matrix);
 			using var original = font.ToCTFont (18);
 			Assert.That (transformed.Matrix, Is.EqualTo (new CGAffineTransform (2, 0, 0, 3, 0, 0)), "Matrix");
 			Assert.That (transformed.Size, Is.EqualTo ((nfloat) 18), "Transformed size");

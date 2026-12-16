@@ -214,18 +214,18 @@ namespace CoreGraphics {
 		/// <summary>Returns the transpose of a matrix.</summary>
 		/// <param name="mat">The matrix to transpose.</param>
 		/// <returns>The matrix with its rows and columns exchanged.</returns>
-#if XAMCORE_5_0
-		public static NMatrix4 Transpose (in NMatrix4 mat)
-#else
 		public static NMatrix4 Transpose (NMatrix4 mat)
-#endif
+		{
+			return Transpose (in mat);
+		}
+
+		/// <summary>Returns the transpose of a matrix.</summary>
+		/// <param name="mat">The matrix to transpose.</param>
+		/// <returns>The matrix with its rows and columns exchanged.</returns>
+		public static NMatrix4 Transpose (in NMatrix4 mat)
 		{
 			NMatrix4 result;
-#if XAMCORE_5_0
-			Transpose (in mat, out result);
-#else
-			Transpose (ref mat, out result);
-#endif
+			TransposeCore (in mat, out result);
 			return result;
 		}
 
@@ -237,6 +237,11 @@ namespace CoreGraphics {
 #else
 		public static void Transpose (ref NMatrix4 mat, out NMatrix4 result)
 #endif
+		{
+			TransposeCore (in mat, out result);
+		}
+
+		static void TransposeCore (in NMatrix4 mat, out NMatrix4 result)
 		{
 			result.M11 = mat.M11;
 			result.M21 = mat.M12;
@@ -263,18 +268,19 @@ namespace CoreGraphics {
 		/// <param name="left">The left matrix.</param>
 		/// <param name="right">The right matrix.</param>
 		/// <returns>The matrix product.</returns>
-#if XAMCORE_5_0
-		public static NMatrix4 Multiply (in NMatrix4 left, in NMatrix4 right)
-#else
 		public static NMatrix4 Multiply (NMatrix4 left, NMatrix4 right)
-#endif
+		{
+			return Multiply (in left, in right);
+		}
+
+		/// <summary>Multiplies two matrices in the order <paramref name="left"/> × <paramref name="right"/>.</summary>
+		/// <param name="left">The left matrix.</param>
+		/// <param name="right">The right matrix.</param>
+		/// <returns>The matrix product.</returns>
+		public static NMatrix4 Multiply (in NMatrix4 left, in NMatrix4 right)
 		{
 			NMatrix4 result;
-#if XAMCORE_5_0
-			Multiply (in left, in right, out result);
-#else
-			Multiply (ref left, ref right, out result);
-#endif
+			MultiplyCore (in left, in right, out result);
 			return result;
 		}
 
@@ -287,6 +293,11 @@ namespace CoreGraphics {
 #else
 		public static void Multiply (ref NMatrix4 left, ref NMatrix4 right, out NMatrix4 result)
 #endif
+		{
+			MultiplyCore (in left, in right, out result);
+		}
+
+		static void MultiplyCore (in NMatrix4 left, in NMatrix4 right, out NMatrix4 result)
 		{
 			result.M11 = left.M11 * right.M11 + left.M12 * right.M21 + left.M13 * right.M31 + left.M14 * right.M41;
 			result.M12 = left.M11 * right.M12 + left.M12 * right.M22 + left.M13 * right.M32 + left.M14 * right.M42;

@@ -19,7 +19,7 @@ namespace MonoTouchFixtures.CoreMedia {
 	[Preserve (AllMembers = true)]
 	public class SampleBufferTest {
 		[Test]
-		public void CreateForImageBuffer ()
+		public void CreateForImageBuffer ([Values] bool useReadonly)
 		{
 			using var pixelBuffer = new CVPixelBuffer (20, 10, CVPixelFormatType.CV24RGB);
 
@@ -35,11 +35,9 @@ namespace MonoTouchFixtures.CoreMedia {
 			var expected = sampleTiming;
 
 			CMSampleBufferError sbe;
-#if XAMCORE_5_0
-			using var sb = CMSampleBuffer.CreateForImageBuffer (pixelBuffer, true, desc, in sampleTiming, out sbe);
-#else
-			using var sb = CMSampleBuffer.CreateForImageBuffer (pixelBuffer, true, desc, sampleTiming, out sbe);
-#endif
+			using var sb = useReadonly
+				? CMSampleBuffer.CreateForImageBuffer (pixelBuffer, true, desc, in sampleTiming, out sbe)
+				: CMSampleBuffer.CreateForImageBuffer (pixelBuffer, true, desc, sampleTiming, out sbe);
 			Assert.That (sb, Is.Not.Null, "#1");
 			Assert.That (sbe, Is.EqualTo (CMSampleBufferError.None), "#2");
 			Assert.That (sb.Duration, Is.EqualTo (expected.Duration), "Duration");

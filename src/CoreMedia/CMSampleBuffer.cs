@@ -263,11 +263,19 @@ namespace CoreMedia {
 		/// <param name="sampleTiming">The duration, presentation time, and decode time of the image. This value is not modified.</param>
 		/// <param name="error">The native result code, or <see cref="CMSampleBufferError.None" /> on success.</param>
 		/// <returns>The sample buffer, or <see langword="null" /> if creation fails.</returns>
-#if XAMCORE_5_0
-		public static CMSampleBuffer? CreateForImageBuffer (CVImageBuffer imageBuffer, bool dataReady, CMVideoFormatDescription formatDescription, in CMSampleTimingInfo sampleTiming, out CMSampleBufferError error)
-#else
 		public static CMSampleBuffer? CreateForImageBuffer (CVImageBuffer imageBuffer, bool dataReady, CMVideoFormatDescription formatDescription, CMSampleTimingInfo sampleTiming, out CMSampleBufferError error)
-#endif
+		{
+			return CreateForImageBuffer (imageBuffer, dataReady, formatDescription, in sampleTiming, out error);
+		}
+
+		/// <summary>Creates a sample buffer containing an image and its timing information.</summary>
+		/// <param name="imageBuffer">The image data to include in the sample buffer.</param>
+		/// <param name="dataReady">Whether the image data is ready for use.</param>
+		/// <param name="formatDescription">The video format description matching the image buffer.</param>
+		/// <param name="sampleTiming">The duration, presentation time, and decode time of the image. This value is not modified.</param>
+		/// <param name="error">The native result code, or <see cref="CMSampleBufferError.None" /> on success.</param>
+		/// <returns>The sample buffer, or <see langword="null" /> if creation fails.</returns>
+		public static CMSampleBuffer? CreateForImageBuffer (CVImageBuffer imageBuffer, bool dataReady, CMVideoFormatDescription formatDescription, in CMSampleTimingInfo sampleTiming, out CMSampleBufferError error)
 		{
 			if (imageBuffer is null)
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (imageBuffer));
@@ -276,20 +284,17 @@ namespace CoreMedia {
 
 			IntPtr buffer;
 			unsafe {
-#if XAMCORE_5_0
-				fixed (CMSampleTimingInfo* sampleTimingPtr = &sampleTiming)
-#else
-				CMSampleTimingInfo* sampleTimingPtr = &sampleTiming;
-#endif
-				error = CMSampleBufferCreateForImageBuffer (
+				fixed (CMSampleTimingInfo* sampleTimingPtr = &sampleTiming) {
+					error = CMSampleBufferCreateForImageBuffer (
 							IntPtr.Zero,
 							imageBuffer.Handle, dataReady.AsByte (),
 							IntPtr.Zero, IntPtr.Zero,
 							formatDescription.Handle,
 							sampleTimingPtr,
 							&buffer);
-				GC.KeepAlive (imageBuffer);
-				GC.KeepAlive (formatDescription);
+					GC.KeepAlive (imageBuffer);
+					GC.KeepAlive (formatDescription);
+				}
 			}
 
 			if (error != CMSampleBufferError.None)

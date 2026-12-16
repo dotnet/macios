@@ -50,7 +50,6 @@ namespace MonoTouchFixtures.AudioToolbox {
 				Assert.That (source, Is.EqualTo (expectedSource), "Source unchanged");
 				Assert.That (destination, Is.EqualTo (expectedDestination), "Destination unchanged");
 			}
-#if XAMCORE_5_0
 			using (var converter = overload switch {
 				0 => AudioConverter.Create (in source, in destination),
 				1 => AudioConverter.Create (in source, in destination, out error),
@@ -64,7 +63,6 @@ namespace MonoTouchFixtures.AudioToolbox {
 				Assert.That (source, Is.EqualTo (expectedSource), "Source in unchanged");
 				Assert.That (destination, Is.EqualTo (expectedDestination), "Destination in unchanged");
 			}
-#endif
 		}
 
 		static void AssertConverterFormats (AudioConverter? converter, AudioStreamBasicDescription source, AudioStreamBasicDescription destination)

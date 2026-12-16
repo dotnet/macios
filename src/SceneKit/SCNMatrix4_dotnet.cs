@@ -958,15 +958,6 @@ namespace SceneKit {
 
 		#region Multiply Functions
 
-#if XAMCORE_5_0
-		/// <summary>
-		/// Combines two transformation matrices.
-		/// </summary>
-		/// <param name="firstTransformation">The first transformation of the combination.</param>
-		/// <param name="secondTransformation">The second transformation of the combination.</param>
-		/// <returns>The matrix that applies the first transformation followed by the second.</returns>
-		/// <remarks>The matrix product is <paramref name="secondTransformation"/> × <paramref name="firstTransformation"/>.</remarks>
-#else
 		/// <summary>
 		/// Combines two transformation matrices.
 		/// </summary>
@@ -974,20 +965,23 @@ namespace SceneKit {
 		/// <param name="right">The second transformation of the combination.</param>
 		/// <returns>The matrix that applies the first transformation followed by the second.</returns>
 		/// <remarks>The matrix product is <paramref name="right"/> × <paramref name="left"/>.</remarks>
-#endif
-#if XAMCORE_5_0
-		public static SCNMatrix4 Mult (in SCNMatrix4 firstTransformation, in SCNMatrix4 secondTransformation)
-#else
 		public static SCNMatrix4 Mult (SCNMatrix4 left, SCNMatrix4 right)
-#endif
+		{
+			return Mult (in left, in right);
+		}
+
+		/// <summary>
+		/// Combines two transformation matrices.
+		/// </summary>
+		/// <param name="firstTransformation">The first transformation of the combination.</param>
+		/// <param name="secondTransformation">The second transformation of the combination.</param>
+		/// <returns>The matrix that applies the first transformation followed by the second.</returns>
+		/// <remarks>The matrix product is <paramref name="secondTransformation"/> × <paramref name="firstTransformation"/>.</remarks>
+		public static SCNMatrix4 Mult (in SCNMatrix4 firstTransformation, in SCNMatrix4 secondTransformation)
 		{
 			SCNMatrix4 result;
 			// the matrices are reversed: https://github.com/dotnet/macios/issues/15094#issuecomment-1139699662
-#if XAMCORE_5_0
 			MatrixMultiply (in secondTransformation, in firstTransformation, out result);
-#else
-			MatrixMultiply (in right, in left, out result);
-#endif
 			return result;
 		}
 
@@ -1134,13 +1128,20 @@ namespace SceneKit {
 		/// <param name="matrix">The matrix to invert.</param>
 		/// <returns>The inverse matrix.</returns>
 		/// <exception cref="InvalidOperationException">The matrix is singular and cannot be inverted.</exception>
-#if XAMCORE_5_0
-		public static SCNMatrix4 Invert (in SCNMatrix4 matrix)
-#else
 		public static SCNMatrix4 Invert (SCNMatrix4 matrix)
-#endif
 		{
-			if (!InvertSoftware (matrix, out var inverse))
+			return Invert (in matrix);
+		}
+
+		/// <summary>
+		/// Calculates the inverse of a matrix.
+		/// </summary>
+		/// <param name="matrix">The matrix to invert.</param>
+		/// <returns>The inverse matrix.</returns>
+		/// <exception cref="InvalidOperationException">The matrix is singular and cannot be inverted.</exception>
+		public static SCNMatrix4 Invert (in SCNMatrix4 matrix)
+		{
+			if (!InvertSoftware (in matrix, out var inverse))
 				throw new InvalidOperationException ("Matrix is singular and cannot be inverted.");
 			return inverse;
 		}
@@ -1154,11 +1155,17 @@ namespace SceneKit {
 		/// </summary>
 		/// <param name="mat">The matrix to transpose.</param>
 		/// <returns>The matrix with its rows and columns exchanged.</returns>
-#if XAMCORE_5_0
-		public static SCNMatrix4 Transpose (in SCNMatrix4 mat)
-#else
 		public static SCNMatrix4 Transpose (SCNMatrix4 mat)
-#endif
+		{
+			return Transpose (in mat);
+		}
+
+		/// <summary>
+		/// Calculates the transpose of a matrix.
+		/// </summary>
+		/// <param name="mat">The matrix to transpose.</param>
+		/// <returns>The matrix with its rows and columns exchanged.</returns>
+		public static SCNMatrix4 Transpose (in SCNMatrix4 mat)
 		{
 			return new SCNMatrix4 (mat.Column0, mat.Column1, mat.Column2, mat.Column3);
 		}

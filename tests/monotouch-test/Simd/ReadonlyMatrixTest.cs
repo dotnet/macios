@@ -37,12 +37,12 @@ namespace MonoTouchFixtures.Simd {
 #if XAMCORE_5_0
 			NMatrix3.Multiply (in matrix, in other, out var product);
 			NMatrix3.Transpose (in matrix, out var transposed);
-			Assert.That (NMatrix3.Multiply (in matrix, in other), Is.EqualTo (expectedProduct), "Readonly product");
-			Assert.That (NMatrix3.Transpose (in matrix), Is.EqualTo (new NMatrix3 (1, 4, 7, 2, 5, 8, 3, 6, 9)), "Readonly transpose");
 #else
 			NMatrix3.Multiply (ref matrix, ref other, out var product);
 			NMatrix3.Transpose (ref matrix, out var transposed);
 #endif
+			Assert.That (NMatrix3.Multiply (in matrix, in other), Is.EqualTo (expectedProduct), "Readonly product");
+			Assert.That (NMatrix3.Transpose (in matrix), Is.EqualTo (new NMatrix3 (1, 4, 7, 2, 5, 8, 3, 6, 9)), "Readonly transpose");
 			Assert.That (product, Is.EqualTo (expectedProduct), "Product");
 			Assert.That (transposed, Is.EqualTo (new NMatrix3 (1, 4, 7, 2, 5, 8, 3, 6, 9)), "Transpose");
 			Assert.That (NMatrix3.Multiply (matrix, other), Is.EqualTo (expectedProduct), "Value product");
@@ -63,12 +63,12 @@ namespace MonoTouchFixtures.Simd {
 #if XAMCORE_5_0
 			NMatrix4.Multiply (in matrix, in other, out var product);
 			NMatrix4.Transpose (in matrix, out var transposed);
-			Assert.That (NMatrix4.Multiply (in matrix, in other), Is.EqualTo (expectedProduct), "Readonly product");
-			Assert.That (NMatrix4.Transpose (in matrix), Is.EqualTo (new NMatrix4 (1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15, 4, 8, 12, 16)), "Readonly transpose");
 #else
 			NMatrix4.Multiply (ref matrix, ref other, out var product);
 			NMatrix4.Transpose (ref matrix, out var transposed);
 #endif
+			Assert.That (NMatrix4.Multiply (in matrix, in other), Is.EqualTo (expectedProduct), "Readonly product");
+			Assert.That (NMatrix4.Transpose (in matrix), Is.EqualTo (new NMatrix4 (1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15, 4, 8, 12, 16)), "Readonly transpose");
 			Assert.That (product, Is.EqualTo (expectedProduct), "Product");
 			Assert.That (transposed, Is.EqualTo (new NMatrix4 (1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15, 4, 8, 12, 16)), "Transpose");
 			Assert.That (NMatrix4.Multiply (matrix, other), Is.EqualTo (expectedProduct), "Value product");
@@ -89,12 +89,12 @@ namespace MonoTouchFixtures.Simd {
 #if XAMCORE_5_0
 			NMatrix4d.Multiply (in matrix, in other, out var product);
 			NMatrix4d.Transpose (in matrix, out var transposed);
-			Assert.That (NMatrix4d.Multiply (in matrix, in other), Is.EqualTo (expectedProduct), "Readonly product");
-			Assert.That (NMatrix4d.Transpose (in matrix), Is.EqualTo (new NMatrix4d (1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15, 4, 8, 12, 16)), "Readonly transpose");
 #else
 			NMatrix4d.Multiply (ref matrix, ref other, out var product);
 			NMatrix4d.Transpose (ref matrix, out var transposed);
 #endif
+			Assert.That (NMatrix4d.Multiply (in matrix, in other), Is.EqualTo (expectedProduct), "Readonly product");
+			Assert.That (NMatrix4d.Transpose (in matrix), Is.EqualTo (new NMatrix4d (1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15, 4, 8, 12, 16)), "Readonly transpose");
 			Assert.That (product, Is.EqualTo (expectedProduct), "Product");
 			Assert.That (transposed, Is.EqualTo (new NMatrix4d (1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15, 4, 8, 12, 16)), "Transpose");
 			Assert.That (NMatrix4d.Multiply (matrix, other), Is.EqualTo (expectedProduct), "Value product");
@@ -116,13 +116,11 @@ namespace MonoTouchFixtures.Simd {
 			var scaled = new RMatrix3 (2, 4, 6, 8, 10, 12, 14, 16, 18);
 			var sum = new RMatrix3 (10, 10, 10, 10, 10, 10, 10, 10, 10);
 			var difference = new RMatrix3 (-8, -6, -4, -2, 0, 2, 4, 6, 8);
-#if XAMCORE_5_0
 			Assert.That (RMatrix3.Transpose (in matrix), Is.EqualTo (transposed), "Readonly transpose");
 			Assert.That (RMatrix3.Multiply (in matrix, in other), Is.EqualTo (product), "Readonly product");
 			Assert.That (RMatrix3.Multiply (in matrix, 2), Is.EqualTo (scaled), "Readonly scalar product");
 			Assert.That (RMatrix3.Add (in matrix, in other), Is.EqualTo (sum), "Readonly sum");
 			Assert.That (RMatrix3.Subtract (in matrix, in other), Is.EqualTo (difference), "Readonly difference");
-#endif
 			Assert.That (RMatrix3.Transpose (matrix), Is.EqualTo (transposed), "Value transpose");
 			Assert.That (RMatrix3.Multiply (matrix, other), Is.EqualTo (product), "Value product");
 			Assert.That (RMatrix3.Multiply (matrix, 2), Is.EqualTo (scaled), "Value scalar product");

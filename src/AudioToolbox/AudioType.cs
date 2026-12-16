@@ -340,17 +340,17 @@ namespace AudioToolbox {
 		/// <summary>Gets the channel layout tags supported for encoding the specified audio format.</summary>
 		/// <param name="format">The audio format to query.</param>
 		/// <returns>The supported channel layout tags, or <see langword="null" /> if the query fails.</returns>
-#if XAMCORE_5_0
-		public unsafe static AudioChannelLayoutTag []? GetAvailableEncodeChannelLayoutTags (in AudioStreamBasicDescription format)
-#else
 		public unsafe static AudioChannelLayoutTag []? GetAvailableEncodeChannelLayoutTags (AudioStreamBasicDescription format)
-#endif
 		{
-#if XAMCORE_5_0
+			return GetAvailableEncodeChannelLayoutTags (in format);
+		}
+
+		/// <summary>Gets the channel layout tags supported for encoding the specified audio format.</summary>
+		/// <param name="format">The audio format to query.</param>
+		/// <returns>The supported channel layout tags, or <see langword="null" /> if the query fails.</returns>
+		public unsafe static AudioChannelLayoutTag []? GetAvailableEncodeChannelLayoutTags (in AudioStreamBasicDescription format)
+		{
 			fixed (AudioStreamBasicDescription* formatPtr = &format)
-#else
-			AudioStreamBasicDescription* formatPtr = &format;
-#endif
 			{
 				var type_size = sizeof (AudioStreamBasicDescription);
 				uint size;
@@ -371,17 +371,17 @@ namespace AudioToolbox {
 		/// <summary>Gets the channel counts supported for encoding the specified audio format.</summary>
 		/// <param name="format">The audio format to query.</param>
 		/// <returns>The supported channel counts, or <see langword="null" /> if the query fails.</returns>
-#if XAMCORE_5_0
-		public unsafe static int []? GetAvailableEncodeNumberChannels (in AudioStreamBasicDescription format)
-#else
 		public unsafe static int []? GetAvailableEncodeNumberChannels (AudioStreamBasicDescription format)
-#endif
 		{
-#if XAMCORE_5_0
+			return GetAvailableEncodeNumberChannels (in format);
+		}
+
+		/// <summary>Gets the channel counts supported for encoding the specified audio format.</summary>
+		/// <param name="format">The audio format to query.</param>
+		/// <returns>The supported channel counts, or <see langword="null" /> if the query fails.</returns>
+		public unsafe static int []? GetAvailableEncodeNumberChannels (in AudioStreamBasicDescription format)
+		{
 			fixed (AudioStreamBasicDescription* formatPtr = &format)
-#else
-			AudioStreamBasicDescription* formatPtr = &format;
-#endif
 			{
 				uint size;
 				if (AudioFormatPropertyNative.AudioFormatGetPropertyInfo (AudioFormatProperty.AvailableEncodeNumberChannels, sizeof (AudioStreamBasicDescription), formatPtr, &size) != 0)

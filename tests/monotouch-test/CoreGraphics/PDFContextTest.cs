@@ -16,11 +16,8 @@ namespace MonoTouchFixtures.CoreGraphics {
 	[Preserve (AllMembers = true)]
 	public class PDFContextTest {
 
-		[TestCase (false, false)]
-		[TestCase (false, true)]
-		[TestCase (true, false)]
-		[TestCase (true, true)]
-		public void MediaBoxInputs (bool useUrl, bool withInfo)
+		[Test]
+		public void MediaBoxInputs ([Values] bool useUrl, [Values] bool withInfo, [Values] bool useReadonly)
 		{
 			var mediaBox = new CGRect (10, 20, 200, 300);
 			var saved = mediaBox;
@@ -30,15 +27,16 @@ namespace MonoTouchFixtures.CoreGraphics {
 			using var consumer = new CGDataConsumer (data);
 			var info = new CGPDFInfo { Title = "Media box input" };
 			try {
-#if XAMCORE_5_0
-				using var context = useUrl
-					? (withInfo ? new CGContextPDF (url, in mediaBox, info) : new CGContextPDF (url, in mediaBox))
-					: (withInfo ? new CGContextPDF (consumer, in mediaBox, info) : new CGContextPDF (consumer, in mediaBox));
-#else
-				using var context = useUrl
-					? (withInfo ? new CGContextPDF (url, mediaBox, info) : new CGContextPDF (url, mediaBox))
-					: (withInfo ? new CGContextPDF (consumer, mediaBox, info) : new CGContextPDF (consumer, mediaBox));
-#endif
+				using var context = (useReadonly, useUrl, withInfo) switch {
+					(true, true, true) => new CGContextPDF (url, in mediaBox, info),
+					(true, true, false) => new CGContextPDF (url, in mediaBox),
+					(true, false, true) => new CGContextPDF (consumer, in mediaBox, info),
+					(true, false, false) => new CGContextPDF (consumer, in mediaBox),
+					(false, true, true) => new CGContextPDF (url, mediaBox, info),
+					(false, true, false) => new CGContextPDF (url, mediaBox),
+					(false, false, true) => new CGContextPDF (consumer, mediaBox, info),
+					(false, false, false) => new CGContextPDF (consumer, mediaBox),
+				};
 				context.BeginPage ((CGPDFPageInfo) null);
 				context.FillRect (new CGRect (20, 30, 40, 50));
 				context.EndPage ();

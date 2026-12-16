@@ -686,18 +686,18 @@ namespace AudioToolbox {
 		/// <summary>Starts the audio queue at the specified time.</summary>
 		/// <param name="startTime">The requested start time, with its flags indicating which time values are valid.</param>
 		/// <returns><see cref="AudioQueueStatus.Ok" /> on success, or an error code.</returns>
-#if XAMCORE_5_0
-		public AudioQueueStatus Start (in AudioTimeStamp startTime)
-#else
 		public AudioQueueStatus Start (AudioTimeStamp startTime)
-#endif
+		{
+			return Start (in startTime);
+		}
+
+		/// <summary>Starts the audio queue at the specified time.</summary>
+		/// <param name="startTime">The requested start time, with its flags indicating which time values are valid.</param>
+		/// <returns><see cref="AudioQueueStatus.Ok" /> on success, or an error code.</returns>
+		public AudioQueueStatus Start (in AudioTimeStamp startTime)
 		{
 			unsafe {
-#if XAMCORE_5_0
 				fixed (AudioTimeStamp* startTimePtr = &startTime)
-#else
-				AudioTimeStamp* startTimePtr = &startTime;
-#endif
 				return AudioQueueStart (handle, startTimePtr);
 			}
 		}
@@ -1202,11 +1202,16 @@ namespace AudioToolbox {
 		/// <param name="timeToTranslate">The timestamp to translate, with its flags indicating which time values are valid.</param>
 		/// <returns>A timestamp containing the available sample-time and host-time translations.</returns>
 		/// <exception cref="AudioQueueException">The audio queue could not translate the timestamp.</exception>
-#if XAMCORE_5_0
-		public AudioTimeStamp TranslateTime (in AudioTimeStamp timeToTranslate)
-#else
 		public AudioTimeStamp TranslateTime (AudioTimeStamp timeToTranslate)
-#endif
+		{
+			return TranslateTime (in timeToTranslate);
+		}
+
+		/// <summary>Translates a timestamp between the audio queue's sample-time and host-time representations.</summary>
+		/// <param name="timeToTranslate">The timestamp to translate, with its flags indicating which time values are valid.</param>
+		/// <returns>A timestamp containing the available sample-time and host-time translations.</returns>
+		/// <exception cref="AudioQueueException">The audio queue could not translate the timestamp.</exception>
+		public AudioTimeStamp TranslateTime (in AudioTimeStamp timeToTranslate)
 		{
 			var ret = new AudioTimeStamp {
 				Flags = AudioTimeStamp.AtsFlags.SampleTimeValid | AudioTimeStamp.AtsFlags.HostTimeValid,
@@ -1214,11 +1219,7 @@ namespace AudioToolbox {
 
 			unsafe {
 				AudioQueueStatus status;
-#if XAMCORE_5_0
 				fixed (AudioTimeStamp* timePtr = &timeToTranslate)
-#else
-				AudioTimeStamp* timePtr = &timeToTranslate;
-#endif
 				status = AudioQueueDeviceTranslateTime (handle, timePtr, &ret);
 				if (status != AudioQueueStatus.Ok)
 					throw new AudioQueueException (status);
@@ -2068,11 +2069,14 @@ namespace AudioToolbox {
 		/// <summary>Creates a playback audio queue that delivers buffer notifications on an internal thread.</summary>
 		/// <param name="desc">The format of the audio data to play.</param>
 		/// <exception cref="AudioQueueException">The native audio queue could not be created.</exception>
-#if XAMCORE_5_0
+		public OutputAudioQueue (AudioStreamBasicDescription desc) : this (in desc)
+		{
+		}
+
+		/// <summary>Creates a playback audio queue that delivers buffer notifications on an internal thread.</summary>
+		/// <param name="desc">The format of the audio data to play.</param>
+		/// <exception cref="AudioQueueException">The native audio queue could not be created.</exception>
 		public OutputAudioQueue (in AudioStreamBasicDescription desc) : this (in desc, null, (CFString) null!)
-#else
-		public OutputAudioQueue (AudioStreamBasicDescription desc) : this (desc, null, (CFString) null!)
-#endif
 		{
 		}
 
@@ -2081,13 +2085,18 @@ namespace AudioToolbox {
 		/// <param name="runLoop">The run loop on which <see cref="BufferCompleted" /> is raised, or <see langword="null" /> to use an internal thread.</param>
 		/// <param name="runMode">The run loop mode, or <see langword="null" /> to use the common modes.</param>
 		/// <exception cref="AudioQueueException">The native audio queue could not be created.</exception>
-#if XAMCORE_5_0
+		public OutputAudioQueue (AudioStreamBasicDescription desc, CFRunLoop runLoop, string runMode)
+			: this (in desc, runLoop, runMode)
+		{
+		}
+
+		/// <summary>Creates a playback audio queue with the specified run loop for buffer notifications.</summary>
+		/// <param name="desc">The format of the audio data to play.</param>
+		/// <param name="runLoop">The run loop on which <see cref="BufferCompleted" /> is raised, or <see langword="null" /> to use an internal thread.</param>
+		/// <param name="runMode">The run loop mode, or <see langword="null" /> to use the common modes.</param>
+		/// <exception cref="AudioQueueException">The native audio queue could not be created.</exception>
 		public OutputAudioQueue (in AudioStreamBasicDescription desc, CFRunLoop runLoop, string runMode)
 			: this (in desc, runLoop, runMode is null ? null : new CFString (runMode))
-#else
-		public OutputAudioQueue (AudioStreamBasicDescription desc, CFRunLoop runLoop, string runMode)
-			: this (desc, runLoop, runMode is null ? null : new CFString (runMode))
-#endif
 		{
 		}
 
@@ -2096,29 +2105,32 @@ namespace AudioToolbox {
 		/// <param name="runLoop">The run loop on which <see cref="BufferCompleted" /> is raised, or <see langword="null" /> to use an internal thread.</param>
 		/// <param name="runMode">The run loop mode, or <see langword="null" /> to use the common modes.</param>
 		/// <exception cref="AudioQueueException">The native audio queue could not be created.</exception>
-#if XAMCORE_5_0
-		public OutputAudioQueue (in AudioStreamBasicDescription desc, CFRunLoop? runLoop, CFString? runMode)
-#else
 		public OutputAudioQueue (AudioStreamBasicDescription desc, CFRunLoop? runLoop, CFString? runMode)
-#endif
+			: this (in desc, runLoop, runMode)
+		{
+		}
+
+		/// <summary>Creates a playback audio queue with the specified run loop for buffer notifications.</summary>
+		/// <param name="desc">The format of the audio data to play.</param>
+		/// <param name="runLoop">The run loop on which <see cref="BufferCompleted" /> is raised, or <see langword="null" /> to use an internal thread.</param>
+		/// <param name="runMode">The run loop mode, or <see langword="null" /> to use the common modes.</param>
+		/// <exception cref="AudioQueueException">The native audio queue could not be created.</exception>
+		public OutputAudioQueue (in AudioStreamBasicDescription desc, CFRunLoop? runLoop, CFString? runMode)
 		{
 			IntPtr h;
 			GCHandle gch = GCHandle.Alloc (this);
 
 			OSStatus code = 0;
 			unsafe {
-#if XAMCORE_5_0
-				fixed (AudioStreamBasicDescription* descPtr = &desc)
-#else
-				AudioStreamBasicDescription* descPtr = &desc;
-#endif
-				code = AudioQueueNewOutput (descPtr,
-					&output_callback,
-					GCHandle.ToIntPtr (gch),
-					runLoop.GetHandle (),
-					runMode.GetHandle (), 0, &h);
-				GC.KeepAlive (runLoop);
-				GC.KeepAlive (runMode);
+				fixed (AudioStreamBasicDescription* descPtr = &desc) {
+					code = AudioQueueNewOutput (descPtr,
+						&output_callback,
+						GCHandle.ToIntPtr (gch),
+						runLoop.GetHandle (),
+						runMode.GetHandle (), 0, &h);
+					GC.KeepAlive (runLoop);
+					GC.KeepAlive (runMode);
+				}
 			}
 
 			if (code != 0) {
@@ -2140,21 +2152,22 @@ namespace AudioToolbox {
 		/// <param name="desc">The audio format to use for offline rendering.</param>
 		/// <param name="layout">The channel layout to use, or <see langword="null" /> for the default layout.</param>
 		/// <returns><see cref="AudioQueueStatus.Ok" /> on success, or an error code.</returns>
-#if XAMCORE_5_0
-		public AudioQueueStatus SetOfflineRenderFormat (in AudioStreamBasicDescription desc, AudioChannelLayout layout)
-#else
 		public AudioQueueStatus SetOfflineRenderFormat (AudioStreamBasicDescription desc, AudioChannelLayout layout)
-#endif
+		{
+			return SetOfflineRenderFormat (in desc, layout);
+		}
+
+		/// <summary>Enables offline rendering with the specified audio format and optional channel layout.</summary>
+		/// <param name="desc">The audio format to use for offline rendering.</param>
+		/// <param name="layout">The channel layout to use, or <see langword="null" /> for the default layout.</param>
+		/// <returns><see cref="AudioQueueStatus.Ok" /> on success, or an error code.</returns>
+		public AudioQueueStatus SetOfflineRenderFormat (in AudioStreamBasicDescription desc, AudioChannelLayout layout)
 		{
 			int size;
 			var h = layout is null ? IntPtr.Zero : layout.ToBlock (out size);
 			try {
 				unsafe {
-#if XAMCORE_5_0
 					fixed (AudioStreamBasicDescription* descPtr = &desc)
-#else
-					AudioStreamBasicDescription* descPtr = &desc;
-#endif
 					return AudioQueueSetOfflineRenderFormat (handle, descPtr, h);
 				}
 			} finally {
@@ -2259,13 +2272,16 @@ namespace AudioToolbox {
 		/// <summary>Creates a recording audio queue that delivers buffer notifications on an internal thread.</summary>
 		/// <param name="desc">The format of the recorded audio data.</param>
 		/// <exception cref="AudioQueueException">The native audio queue could not be created.</exception>
-#if XAMCORE_5_0
+		public InputAudioQueue (AudioStreamBasicDescription desc)
+		 : this (in desc)
+		{
+		}
+
+		/// <summary>Creates a recording audio queue that delivers buffer notifications on an internal thread.</summary>
+		/// <param name="desc">The format of the recorded audio data.</param>
+		/// <exception cref="AudioQueueException">The native audio queue could not be created.</exception>
 		public InputAudioQueue (in AudioStreamBasicDescription desc)
 		 : this (in desc, null, null)
-#else
-		public InputAudioQueue (AudioStreamBasicDescription desc)
-		 : this (desc, null, null)
-#endif
 		{
 		}
 
@@ -2274,11 +2290,17 @@ namespace AudioToolbox {
 		/// <param name="runLoop">The run loop on which <see cref="InputCompleted" /> is raised, or <see langword="null" /> to use an internal thread.</param>
 		/// <param name="runMode">The run loop mode, or <see langword="null" /> to use the common modes.</param>
 		/// <exception cref="AudioQueueException">The native audio queue could not be created.</exception>
-#if XAMCORE_5_0
-		public InputAudioQueue (in AudioStreamBasicDescription desc, CFRunLoop? runLoop, string? runMode)
-#else
 		public InputAudioQueue (AudioStreamBasicDescription desc, CFRunLoop? runLoop, string? runMode)
-#endif
+			: this (in desc, runLoop, runMode)
+		{
+		}
+
+		/// <summary>Creates a recording audio queue with the specified run loop for buffer notifications.</summary>
+		/// <param name="desc">The format of the recorded audio data.</param>
+		/// <param name="runLoop">The run loop on which <see cref="InputCompleted" /> is raised, or <see langword="null" /> to use an internal thread.</param>
+		/// <param name="runMode">The run loop mode, or <see langword="null" /> to use the common modes.</param>
+		/// <exception cref="AudioQueueException">The native audio queue could not be created.</exception>
+		public InputAudioQueue (in AudioStreamBasicDescription desc, CFRunLoop? runLoop, string? runMode)
 		{
 			IntPtr h;
 			GCHandle mygch = GCHandle.Alloc (this);
@@ -2286,16 +2308,13 @@ namespace AudioToolbox {
 
 			OSStatus code = 0;
 			unsafe {
-#if XAMCORE_5_0
-				fixed (AudioStreamBasicDescription* descPtr = &desc)
-#else
-				AudioStreamBasicDescription* descPtr = &desc;
-#endif
-				code = AudioQueueNewInput (descPtr, &input_callback, GCHandle.ToIntPtr (mygch),
-					runLoop.GetHandle (), s.GetHandle (),
-					0, &h);
-				GC.KeepAlive (runLoop);
-				GC.KeepAlive (s);
+				fixed (AudioStreamBasicDescription* descPtr = &desc) {
+					code = AudioQueueNewInput (descPtr, &input_callback, GCHandle.ToIntPtr (mygch),
+						runLoop.GetHandle (), s.GetHandle (),
+						0, &h);
+					GC.KeepAlive (runLoop);
+					GC.KeepAlive (s);
+				}
 			}
 			if (s is not null)
 				s.Dispose ();

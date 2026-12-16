@@ -353,17 +353,18 @@ namespace CoreGraphics {
 		/// <param name="size">The font size, in points, or zero to use the default size of 12 points.</param>
 		/// <param name="matrix">The transformation matrix for the new font.</param>
 		/// <returns>A new Core Text font.</returns>
-#if XAMCORE_5_0
-		public unsafe CTFont ToCTFont (nfloat size, in CGAffineTransform matrix)
-#else
 		public unsafe CTFont ToCTFont (nfloat size, CGAffineTransform matrix)
-#endif
 		{
-#if XAMCORE_5_0
+			return ToCTFont (size, in matrix);
+		}
+
+		/// <summary>Creates a Core Text font from this graphics font with the specified size and transformation.</summary>
+		/// <param name="size">The font size, in points, or zero to use the default size of 12 points.</param>
+		/// <param name="matrix">The transformation matrix for the new font.</param>
+		/// <returns>A new Core Text font.</returns>
+		public unsafe CTFont ToCTFont (nfloat size, in CGAffineTransform matrix)
+		{
 			fixed (CGAffineTransform* matrixPtr = &matrix)
-#else
-			CGAffineTransform* matrixPtr = &matrix;
-#endif
 			return new CTFont (CTFontCreateWithGraphicsFont (Handle, size, matrixPtr, IntPtr.Zero), true);
 		}
 

@@ -38,7 +38,6 @@ namespace MonoTouchFixtures.AudioToolbox {
 					Assert.That (file.DataFormat, Is.EqualTo (expected), "DataFormat");
 					Assert.That (format, Is.EqualTo (expected), "Format unchanged");
 				}
-#if XAMCORE_5_0
 				using (var file = overload switch {
 					0 => AudioFile.Create (url.AbsoluteString, AudioFileType.CAF, in format, AudioFileFlags.EraseFile),
 					1 => AudioFile.Create (cfurl, AudioFileType.CAF, in format, AudioFileFlags.EraseFile),
@@ -52,7 +51,6 @@ namespace MonoTouchFixtures.AudioToolbox {
 					Assert.That (file.DataFormat, Is.EqualTo (expected), "DataFormat in");
 					Assert.That (format, Is.EqualTo (expected), "Format in unchanged");
 				}
-#endif
 				using var reopened = AudioFile.Open (url, AudioFilePermission.Read);
 				Assert.That (reopened, Is.Not.Null, "Reopened");
 				Assert.That (reopened.DataFormat, Is.EqualTo (expected), "Reopened format");
@@ -78,7 +76,6 @@ namespace MonoTouchFixtures.AudioToolbox {
 				Assert.That (source.Size, Is.GreaterThan (0), "Initialize writes header");
 			}
 			Assert.That (format, Is.EqualTo (expected), "Initialize unchanged");
-#if XAMCORE_5_0
 			using (var source = new MemoryAudioSource (in format)) {
 				Assert.That (source.DataFormat, Is.EqualTo (expected), "Constructor in format");
 				Assert.That (source.Size, Is.GreaterThan (0), "Constructor in writes header");
@@ -90,7 +87,6 @@ namespace MonoTouchFixtures.AudioToolbox {
 				Assert.That (source.Size, Is.GreaterThan (0), "Initialize in writes header");
 			}
 			Assert.That (format, Is.EqualTo (expected), "Initialize in unchanged");
-#endif
 		}
 
 		[Preserve (AllMembers = true)]
@@ -101,19 +97,20 @@ namespace MonoTouchFixtures.AudioToolbox {
 			{
 			}
 
-#if XAMCORE_5_0
 			public MemoryAudioSource (in AudioStreamBasicDescription format) : base (AudioFileType.CAF, in format)
-#else
-			public MemoryAudioSource (AudioStreamBasicDescription format) : base (AudioFileType.CAF, format)
-#endif
 			{
 			}
 
-#if XAMCORE_5_0
+			public MemoryAudioSource (AudioStreamBasicDescription format) : base (AudioFileType.CAF, format)
+			{
+			}
+
 			public void InitializeFormat (in AudioStreamBasicDescription format)
-#else
+			{
+				Initialize (AudioFileType.CAF, in format);
+			}
+
 			public void InitializeFormat (AudioStreamBasicDescription format)
-#endif
 			{
 				Initialize (AudioFileType.CAF, format);
 			}

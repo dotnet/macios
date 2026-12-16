@@ -29,12 +29,10 @@ namespace MonoTouchFixtures.AudioToolbox {
 			Assert.That (channels, Is.Not.Null.And.Not.Empty, "Channel counts");
 			Assert.That (Array.IndexOf (channels, 2), Is.GreaterThanOrEqualTo (0), "Stereo channels");
 			Assert.That (format, Is.EqualTo (expected), "Channels format unchanged");
-#if XAMCORE_5_0
 			Assert.That (AudioStreamBasicDescription.GetAvailableEncodeChannelLayoutTags (in format), Is.EqualTo (tags), "Layout tags in");
 			Assert.That (format, Is.EqualTo (expected), "Layout format in unchanged");
 			Assert.That (AudioStreamBasicDescription.GetAvailableEncodeNumberChannels (in format), Is.EqualTo (channels), "Channel counts in");
 			Assert.That (format, Is.EqualTo (expected), "Channels format in unchanged");
-#endif
 		}
 
 		[Test]

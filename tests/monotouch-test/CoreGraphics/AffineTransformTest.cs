@@ -38,19 +38,16 @@ namespace MonoTouchFixtures.CoreGraphics {
 			var translated = new CGAffineTransform (1, 2, 3, 4, 36, 52);
 			var rotated = new CGAffineTransform (3, 4, -1, -2, 5, 6);
 			var angle = (nfloat) (Math.PI / 2);
-#if XAMCORE_5_0
 			AssertTransform (CGAffineTransform.Multiply (in a, in b), product, "Static multiply");
 			AssertTransform (CGAffineTransform.Multiply (in a, in a), square, "Static self multiply");
 			AssertTransform (CGAffineTransform.Scale (in a, 2, 3), scaled, "Static scale");
 			AssertTransform (CGAffineTransform.Translate (in a, 7, 8), translated, "Static translate");
 			AssertTransform (CGAffineTransform.Rotate (in a, angle), rotated, "Static rotate");
-#else
 			AssertTransform (CGAffineTransform.Multiply (a, b), product, "Static multiply");
 			AssertTransform (CGAffineTransform.Multiply (a, a), square, "Static self multiply");
 			AssertTransform (CGAffineTransform.Scale (a, 2, 3), scaled, "Static scale");
 			AssertTransform (CGAffineTransform.Translate (a, 7, 8), translated, "Static translate");
 			AssertTransform (CGAffineTransform.Rotate (a, angle), rotated, "Static rotate");
-#endif
 			Assert.That (a, Is.EqualTo (savedA), "First input unchanged");
 			Assert.That (b, Is.EqualTo (savedB), "Second input unchanged");
 			AssertTransform (a * b, product, "Operator");

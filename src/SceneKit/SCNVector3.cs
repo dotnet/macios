@@ -721,17 +721,18 @@ namespace SceneKit {
 		/// <param name="vec">The column vector to transform.</param>
 		/// <param name="mat">The transformation matrix.</param>
 		/// <returns>The transformed direction vector.</returns>
-#if XAMCORE_5_0
-		public static SCNVector3 TransformVector (SCNVector3 vec, in SCNMatrix4 mat)
-#else
 		public static SCNVector3 TransformVector (SCNVector3 vec, SCNMatrix4 mat)
-#endif
 		{
-#if XAMCORE_5_0
-			TransformVector (ref vec, in mat, out var v);
-#else
-			TransformVector (ref vec, ref mat, out var v);
-#endif
+			return TransformVector (vec, in mat);
+		}
+
+		/// <summary>Transforms a direction vector using the upper-left 3-by-3 part of a matrix, ignoring translation.</summary>
+		/// <param name="vec">The column vector to transform.</param>
+		/// <param name="mat">The transformation matrix.</param>
+		/// <returns>The transformed direction vector.</returns>
+		public static SCNVector3 TransformVector (SCNVector3 vec, in SCNMatrix4 mat)
+		{
+			TransformVectorCore (ref vec, in mat, out var v);
 			return v;
 		}
 
@@ -744,6 +745,11 @@ namespace SceneKit {
 #else
 		public static void TransformVector (ref SCNVector3 vec, ref SCNMatrix4 mat, out SCNVector3 result)
 #endif
+		{
+			TransformVectorCore (ref vec, in mat, out result);
+		}
+
+		static void TransformVectorCore (ref SCNVector3 vec, in SCNMatrix4 mat, out SCNVector3 result)
 		{
 			result.X = vec.X * mat.Row0.X +
 					   vec.Y * mat.Row0.Y +
@@ -764,14 +770,21 @@ namespace SceneKit {
 		/// <returns>The transformed normal, without normalizing its length.</returns>
 		/// <exception cref="InvalidOperationException">The matrix is singular and cannot be inverted.</exception>
 		/// <remarks>This method calculates the inverse matrix. Use <c>TransformNormalInverse</c> if the inverse is already available. Translation is ignored.</remarks>
-#if XAMCORE_5_0
-		public static SCNVector3 TransformNormal (SCNVector3 norm, in SCNMatrix4 mat)
-#else
 		public static SCNVector3 TransformNormal (SCNVector3 norm, SCNMatrix4 mat)
-#endif
 		{
-			var inverse = SCNMatrix4.Invert (mat);
-			return TransformNormalInverse (norm, inverse);
+			return TransformNormal (norm, in mat);
+		}
+
+		/// <summary>Transforms a normal using the transpose of the inverse of a matrix.</summary>
+		/// <param name="norm">The normal column vector to transform.</param>
+		/// <param name="mat">The transformation matrix.</param>
+		/// <returns>The transformed normal, without normalizing its length.</returns>
+		/// <exception cref="InvalidOperationException">The matrix is singular and cannot be inverted.</exception>
+		/// <remarks>This method calculates the inverse matrix. Use <c>TransformNormalInverse</c> if the inverse is already available. Translation is ignored.</remarks>
+		public static SCNVector3 TransformNormal (SCNVector3 norm, in SCNMatrix4 mat)
+		{
+			var inverse = SCNMatrix4.Invert (in mat);
+			return TransformNormalInverse (norm, in inverse);
 		}
 
 		/// <summary>Transforms a normal using the transpose of the inverse of a matrix.</summary>
@@ -786,12 +799,8 @@ namespace SceneKit {
 		public static void TransformNormal (ref SCNVector3 norm, ref SCNMatrix4 mat, out SCNVector3 result)
 #endif
 		{
-			SCNMatrix4 Inverse = SCNMatrix4.Invert (mat);
-#if XAMCORE_5_0
-			SCNVector3.TransformNormalInverse (ref norm, in Inverse, out result);
-#else
-			SCNVector3.TransformNormalInverse (ref norm, ref Inverse, out result);
-#endif
+			SCNMatrix4 Inverse = SCNMatrix4.Invert (in mat);
+			SCNVector3.TransformNormalInverseCore (ref norm, in Inverse, out result);
 		}
 
 		/// <summary>Transforms a normal using the transpose of a supplied inverse matrix.</summary>
@@ -799,17 +808,19 @@ namespace SceneKit {
 		/// <param name="invMat">The inverse of the transformation matrix.</param>
 		/// <returns>The transformed normal, without normalizing its length.</returns>
 		/// <remarks>This method does not calculate the inverse matrix. Translation is ignored.</remarks>
-#if XAMCORE_5_0
-		public static SCNVector3 TransformNormalInverse (SCNVector3 norm, in SCNMatrix4 invMat)
-#else
 		public static SCNVector3 TransformNormalInverse (SCNVector3 norm, SCNMatrix4 invMat)
-#endif
 		{
-#if XAMCORE_5_0
-			TransformNormalInverse (ref norm, in invMat, out var n);
-#else
-			TransformNormalInverse (ref norm, ref invMat, out var n);
-#endif
+			return TransformNormalInverse (norm, in invMat);
+		}
+
+		/// <summary>Transforms a normal using the transpose of a supplied inverse matrix.</summary>
+		/// <param name="norm">The normal column vector to transform.</param>
+		/// <param name="invMat">The inverse of the transformation matrix.</param>
+		/// <returns>The transformed normal, without normalizing its length.</returns>
+		/// <remarks>This method does not calculate the inverse matrix. Translation is ignored.</remarks>
+		public static SCNVector3 TransformNormalInverse (SCNVector3 norm, in SCNMatrix4 invMat)
+		{
+			TransformNormalInverseCore (ref norm, in invMat, out var n);
 			return n;
 		}
 
@@ -823,6 +834,11 @@ namespace SceneKit {
 #else
 		public static void TransformNormalInverse (ref SCNVector3 norm, ref SCNMatrix4 invMat, out SCNVector3 result)
 #endif
+		{
+			TransformNormalInverseCore (ref norm, in invMat, out result);
+		}
+
+		static void TransformNormalInverseCore (ref SCNVector3 norm, in SCNMatrix4 invMat, out SCNVector3 result)
 		{
 			result.X = norm.X * invMat.Column0.X +
 					   norm.Y * invMat.Column0.Y +
@@ -841,17 +857,18 @@ namespace SceneKit {
 		/// <param name="pos">The position column vector to transform.</param>
 		/// <param name="mat">The transformation matrix.</param>
 		/// <returns>The transformed position, without a perspective divide.</returns>
-#if XAMCORE_5_0
-		public static SCNVector3 TransformPosition (SCNVector3 pos, in SCNMatrix4 mat)
-#else
 		public static SCNVector3 TransformPosition (SCNVector3 pos, SCNMatrix4 mat)
-#endif
 		{
-#if XAMCORE_5_0
-			TransformPosition (ref pos, in mat, out var p);
-#else
-			TransformPosition (ref pos, ref mat, out var p);
-#endif
+			return TransformPosition (pos, in mat);
+		}
+
+		/// <summary>Transforms a position using a matrix, including translation.</summary>
+		/// <param name="pos">The position column vector to transform.</param>
+		/// <param name="mat">The transformation matrix.</param>
+		/// <returns>The transformed position, without a perspective divide.</returns>
+		public static SCNVector3 TransformPosition (SCNVector3 pos, in SCNMatrix4 mat)
+		{
+			TransformPositionCore (ref pos, in mat, out var p);
 			return p;
 		}
 
@@ -864,6 +881,11 @@ namespace SceneKit {
 #else
 		public static void TransformPosition (ref SCNVector3 pos, ref SCNMatrix4 mat, out SCNVector3 result)
 #endif
+		{
+			TransformPositionCore (ref pos, in mat, out result);
+		}
+
+		static void TransformPositionCore (ref SCNVector3 pos, in SCNMatrix4 mat, out SCNVector3 result)
 		{
 			result.X = mat.Row0.X * pos.X +
 					   mat.Row0.Y * pos.Y +
@@ -885,14 +907,19 @@ namespace SceneKit {
 		/// <param name="vec">The vector to transform.</param>
 		/// <param name="mat">The transformation matrix.</param>
 		/// <returns>The transformed four-dimensional vector, without a perspective divide.</returns>
-#if XAMCORE_5_0
-		public static SCNVector4 Transform (SCNVector3 vec, in SCNMatrix4 mat)
-#else
 		public static SCNVector4 Transform (SCNVector3 vec, SCNMatrix4 mat)
-#endif
+		{
+			return Transform (vec, in mat);
+		}
+
+		/// <summary>Transforms a three-dimensional column vector using a homogeneous W component of 1.</summary>
+		/// <param name="vec">The vector to transform.</param>
+		/// <param name="mat">The transformation matrix.</param>
+		/// <returns>The transformed four-dimensional vector, without a perspective divide.</returns>
+		public static SCNVector4 Transform (SCNVector3 vec, in SCNMatrix4 mat)
 		{
 			SCNVector4 v4 = new SCNVector4 (vec.X, vec.Y, vec.Z, 1.0f);
-			return SCNVector4.Transform (v4, mat);
+			return SCNVector4.Transform (v4, in mat);
 		}
 
 		/// <summary>Transforms a three-dimensional column vector using a homogeneous W component of 1.</summary>
@@ -918,13 +945,19 @@ namespace SceneKit {
 		/// <param name="mat">The transformation matrix.</param>
 		/// <returns>The transformed vector after the perspective divide.</returns>
 		/// <remarks>A resulting W component of zero can produce infinite or NaN components.</remarks>
-#if XAMCORE_5_0
-		public static SCNVector3 TransformPerspective (SCNVector3 vec, in SCNMatrix4 mat)
-#else
 		public static SCNVector3 TransformPerspective (SCNVector3 vec, SCNMatrix4 mat)
-#endif
 		{
-			SCNVector4 h = Transform (vec, mat);
+			return TransformPerspective (vec, in mat);
+		}
+
+		/// <summary>Transforms a column vector with W set to 1, then divides the resulting X, Y, and Z components by the resulting W component.</summary>
+		/// <param name="vec">The vector to transform.</param>
+		/// <param name="mat">The transformation matrix.</param>
+		/// <returns>The transformed vector after the perspective divide.</returns>
+		/// <remarks>A resulting W component of zero can produce infinite or NaN components.</remarks>
+		public static SCNVector3 TransformPerspective (SCNVector3 vec, in SCNMatrix4 mat)
+		{
+			SCNVector4 h = Transform (vec, in mat);
 			return new SCNVector3 (h.X / h.W, h.Y / h.W, h.Z / h.W);
 		}
 

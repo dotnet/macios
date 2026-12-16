@@ -41,7 +41,6 @@ namespace MonoTouchFixtures.AudioUnit {
 					Assert.That (file.FileDataFormat, Is.EqualTo (expected), "FileDataFormat");
 					Assert.That (format, Is.EqualTo (expected), "Format unchanged");
 				}
-#if XAMCORE_5_0
 				using (var file = overload switch {
 					0 => ExtAudioFile.CreateWithUrl (url, AudioFileType.CAF, in format, AudioFileFlags.EraseFile, out error),
 					1 => ExtAudioFile.CreateWithUrl (cfurl, AudioFileType.CAF, in format, AudioFileFlags.EraseFile, out error),
@@ -53,7 +52,6 @@ namespace MonoTouchFixtures.AudioUnit {
 					Assert.That (file.FileDataFormat, Is.EqualTo (expected), "FileDataFormat in");
 					Assert.That (format, Is.EqualTo (expected), "Format in unchanged");
 				}
-#endif
 				using var reopened = ExtAudioFile.OpenUrl (url, out error);
 				Assert.That (error, Is.EqualTo (ExtAudioFileError.OK), "Reopen status");
 				Assert.That (reopened, Is.Not.Null, "Reopened");

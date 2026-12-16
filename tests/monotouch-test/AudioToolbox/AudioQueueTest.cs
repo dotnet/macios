@@ -17,29 +17,21 @@ namespace MonoTouchFixtures.AudioToolbox {
 	[Preserve (AllMembers = true)]
 	public class AudioQueueTest {
 		[Test]
-		[TestCase (0)]
-		[TestCase (1)]
-		[TestCase (2)]
-		public void OutputFormatInputs (int overload)
+		public void OutputFormatInputs ([Range (0, 2)] int overload, [Values] bool useReadonly)
 		{
 			var format = AudioStreamBasicDescription.CreateLinearPCM ();
 			var expected = format;
 			using var mode = new CFString ("kCFRunLoopDefaultMode");
-#if XAMCORE_5_0
-			using var queue = overload switch {
+			using var queue = useReadonly ? overload switch {
 				0 => new OutputAudioQueue (in format),
 				1 => new OutputAudioQueue (in format, CFRunLoop.Current, "kCFRunLoopDefaultMode"),
 				_ => new OutputAudioQueue (in format, CFRunLoop.Current, mode),
-			};
-			var status = queue.SetOfflineRenderFormat (in format, null);
-#else
-			using var queue = overload switch {
+			} : overload switch {
 				0 => new OutputAudioQueue (format),
 				1 => new OutputAudioQueue (format, CFRunLoop.Current, "kCFRunLoopDefaultMode"),
 				_ => new OutputAudioQueue (format, CFRunLoop.Current, mode),
 			};
-			var status = queue.SetOfflineRenderFormat (format, null);
-#endif
+			var status = useReadonly ? queue.SetOfflineRenderFormat (in format, null) : queue.SetOfflineRenderFormat (format, null);
 			Assert.That (queue.GetProperty<AudioStreamBasicDescription> (AudioQueueProperty.StreamDescription), Is.EqualTo (expected), "Format");
 			Assert.That (status, Is.EqualTo (AudioQueueStatus.Ok), "Offline format");
 			Assert.That (queue.DisableOfflineRender (), Is.EqualTo (AudioQueueStatus.Ok), "Disable offline render");
@@ -47,18 +39,14 @@ namespace MonoTouchFixtures.AudioToolbox {
 		}
 
 		[Test]
-		[TestCase (false)]
-		[TestCase (true)]
-		public void InputFormatInputs (bool runLoop)
+		public void InputFormatInputs ([Values] bool runLoop, [Values] bool useReadonly)
 		{
 			TestRuntime.RequestMicrophonePermission ();
 			var format = AudioStreamBasicDescription.CreateLinearPCM ();
 			var expected = format;
-#if XAMCORE_5_0
-			using var queue = runLoop ? new InputAudioQueue (in format, CFRunLoop.Current, "kCFRunLoopDefaultMode") : new InputAudioQueue (in format);
-#else
-			using var queue = runLoop ? new InputAudioQueue (format, CFRunLoop.Current, "kCFRunLoopDefaultMode") : new InputAudioQueue (format);
-#endif
+			using var queue = useReadonly
+				? (runLoop ? new InputAudioQueue (in format, CFRunLoop.Current, "kCFRunLoopDefaultMode") : new InputAudioQueue (in format))
+				: (runLoop ? new InputAudioQueue (format, CFRunLoop.Current, "kCFRunLoopDefaultMode") : new InputAudioQueue (format));
 			Assert.That (queue.GetProperty<AudioStreamBasicDescription> (AudioQueueProperty.StreamDescription), Is.EqualTo (expected), "Format");
 			Assert.That (format, Is.EqualTo (expected), "Input");
 		}
@@ -67,7 +55,7 @@ namespace MonoTouchFixtures.AudioToolbox {
 		static extern unsafe AudioQueueStatus AudioQueueDeviceTranslateTime (IntPtr queue, AudioTimeStamp* input, AudioTimeStamp* output);
 
 		[Test]
-		public unsafe void TranslateTimeStoppedQueue ()
+		public unsafe void TranslateTimeStoppedQueue ([Values] bool useReadonly)
 		{
 			using var queue = new OutputAudioQueue (AudioStreamBasicDescription.CreateLinearPCM ());
 			var time = new AudioTimeStamp {
@@ -81,25 +69,22 @@ namespace MonoTouchFixtures.AudioToolbox {
 			};
 			var status = AudioQueueDeviceTranslateTime (queue.Handle, &nativeTime, &nativeResult);
 			if (status == AudioQueueStatus.Ok) {
-#if XAMCORE_5_0
-				var translated = queue.TranslateTime (in time);
-#else
-				var translated = queue.TranslateTime (time);
-#endif
+				var translated = useReadonly ? queue.TranslateTime (in time) : queue.TranslateTime (time);
 				Assert.That (translated.Flags, Is.EqualTo (nativeResult.Flags), "Translated flags");
 			} else {
-#if XAMCORE_5_0
-				var exception = Assert.Throws<AudioQueueException> (() => queue.TranslateTime (in time), "Native translation failure");
-#else
-				var exception = Assert.Throws<AudioQueueException> (() => queue.TranslateTime (time), "Native translation failure");
-#endif
+				var exception = Assert.Throws<AudioQueueException> (() => {
+					if (useReadonly)
+						queue.TranslateTime (in time);
+					else
+						queue.TranslateTime (time);
+				}, "Native translation failure");
 				Assert.That (exception.ErrorCode, Is.EqualTo (status), "Native error");
 			}
 			Assert.That (time, Is.EqualTo (expected), "Translate input");
 		}
 
 		[Test]
-		public unsafe void TimestampInputs ()
+		public unsafe void TimestampInputs ([Values] bool useReadonly)
 		{
 			TestRuntime.AssertNotVirtualMachine ();
 			TestRuntime.IgnoreIfLockedScreen ();
@@ -110,20 +95,12 @@ namespace MonoTouchFixtures.AudioToolbox {
 			Assert.That (queue.EnqueueBuffer (buffer, []), Is.EqualTo (AudioQueueStatus.Ok), "Enqueue");
 			var startTime = new AudioTimeStamp ();
 			var expectedStart = startTime;
-#if XAMCORE_5_0
-			var status = queue.Start (in startTime);
-#else
-			var status = queue.Start (startTime);
-#endif
+			var status = useReadonly ? queue.Start (in startTime) : queue.Start (startTime);
 			Assert.That (status, Is.EqualTo (AudioQueueStatus.Ok), "Start with timestamp");
 			try {
 				var time = queue.CurrentTime;
 				var expectedTime = time;
-#if XAMCORE_5_0
-				var translated = queue.TranslateTime (in time);
-#else
-				var translated = queue.TranslateTime (time);
-#endif
+				var translated = useReadonly ? queue.TranslateTime (in time) : queue.TranslateTime (time);
 				var translatedFlags = AudioTimeStamp.AtsFlags.SampleTimeValid | AudioTimeStamp.AtsFlags.HostTimeValid;
 				Assert.That (translated.Flags & translatedFlags, Is.EqualTo (translatedFlags), "Translated flags");
 				Assert.That (translated.SampleTime, Is.EqualTo (time.SampleTime).Within (1), "Translated sample time");

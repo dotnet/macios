@@ -50,25 +50,8 @@ namespace MonoTouchFixtures.CoreGraphics {
 			}
 		}
 
-		[TestCase (0)]
-		[TestCase (1)]
-		[TestCase (2)]
-		[TestCase (3)]
-		[TestCase (4)]
-		[TestCase (5)]
-		[TestCase (6)]
-		[TestCase (7)]
-		[TestCase (8)]
-		[TestCase (9)]
-		[TestCase (10)]
-		[TestCase (11)]
-		[TestCase (12)]
-		[TestCase (13)]
-		[TestCase (14)]
-		[TestCase (15)]
-		[TestCase (16)]
-		[TestCase (17)]
-		public void TransformDrawingInputs (int operation)
+		[Test]
+		public void TransformDrawingInputs ([Range (0, 17)] int operation, [Values] bool useReadonly)
 		{
 			var transform = CGAffineTransform.MakeTranslation (11, 17);
 			var saved = transform;
@@ -102,49 +85,49 @@ namespace MonoTouchFixtures.CoreGraphics {
 			case 16: original.AddPath (source); break;
 			case 17: original.AddRoundedRect (rect, 1, 2); break;
 			}
-#if XAMCORE_5_0
-			switch (operation) {
-			case 0: actual.MoveToPoint (in transform, 2, 3); break;
-			case 1: actual.MoveToPoint (in transform, points [0]); break;
-			case 2: actual.AddLineToPoint (in transform, 8, 9); break;
-			case 3: actual.AddLineToPoint (in transform, points [1]); break;
-			case 4: actual.AddQuadCurveToPoint (in transform, 4, 5, 8, 9); break;
-			case 5: actual.AddCurveToPoint (in transform, 2, 3, 4, 5, 8, 9); break;
-			case 6: actual.AddCurveToPoint (in transform, points [0], new CGPoint (4, 5), points [1]); break;
-			case 7: actual.AddRect (in transform, rect); break;
-			case 8: actual.AddRects (in transform, rects); break;
-			case 9: actual.AddRects (in transform, rects, 1); break;
-			case 10: actual.AddLines (in transform, points); break;
-			case 11: actual.AddLines (in transform, points, 2); break;
-			case 12: actual.AddEllipseInRect (in transform, rect); break;
-			case 13: actual.AddArc (in transform, 2, 3, 6, 0, (nfloat) (Math.PI / 2), false); break;
-			case 14: actual.AddArcToPoint (in transform, 8, 0, 8, 8, 2); break;
-			case 15: actual.AddRelativeArc (in transform, 2, 3, 6, 0, (nfloat) (Math.PI / 2)); break;
-			case 16: actual.AddPath (in transform, source); break;
-			case 17: actual.AddRoundedRect (in transform, rect, 1, 2); break;
+			if (useReadonly) {
+				switch (operation) {
+				case 0: actual.MoveToPoint (in transform, 2, 3); break;
+				case 1: actual.MoveToPoint (in transform, points [0]); break;
+				case 2: actual.AddLineToPoint (in transform, 8, 9); break;
+				case 3: actual.AddLineToPoint (in transform, points [1]); break;
+				case 4: actual.AddQuadCurveToPoint (in transform, 4, 5, 8, 9); break;
+				case 5: actual.AddCurveToPoint (in transform, 2, 3, 4, 5, 8, 9); break;
+				case 6: actual.AddCurveToPoint (in transform, points [0], new CGPoint (4, 5), points [1]); break;
+				case 7: actual.AddRect (in transform, rect); break;
+				case 8: actual.AddRects (in transform, rects); break;
+				case 9: actual.AddRects (in transform, rects, 1); break;
+				case 10: actual.AddLines (in transform, points); break;
+				case 11: actual.AddLines (in transform, points, 2); break;
+				case 12: actual.AddEllipseInRect (in transform, rect); break;
+				case 13: actual.AddArc (in transform, 2, 3, 6, 0, (nfloat) (Math.PI / 2), false); break;
+				case 14: actual.AddArcToPoint (in transform, 8, 0, 8, 8, 2); break;
+				case 15: actual.AddRelativeArc (in transform, 2, 3, 6, 0, (nfloat) (Math.PI / 2)); break;
+				case 16: actual.AddPath (in transform, source); break;
+				case 17: actual.AddRoundedRect (in transform, rect, 1, 2); break;
+				}
+			} else {
+				switch (operation) {
+				case 0: actual.MoveToPoint (transform, 2, 3); break;
+				case 1: actual.MoveToPoint (transform, points [0]); break;
+				case 2: actual.AddLineToPoint (transform, 8, 9); break;
+				case 3: actual.AddLineToPoint (transform, points [1]); break;
+				case 4: actual.AddQuadCurveToPoint (transform, 4, 5, 8, 9); break;
+				case 5: actual.AddCurveToPoint (transform, 2, 3, 4, 5, 8, 9); break;
+				case 6: actual.AddCurveToPoint (transform, points [0], new CGPoint (4, 5), points [1]); break;
+				case 7: actual.AddRect (transform, rect); break;
+				case 8: actual.AddRects (transform, rects); break;
+				case 9: actual.AddRects (transform, rects, 1); break;
+				case 10: actual.AddLines (transform, points); break;
+				case 11: actual.AddLines (transform, points, 2); break;
+				case 12: actual.AddEllipseInRect (transform, rect); break;
+				case 13: actual.AddArc (transform, 2, 3, 6, 0, (nfloat) (Math.PI / 2), false); break;
+				case 14: actual.AddArcToPoint (transform, 8, 0, 8, 8, 2); break;
+				case 15: actual.AddRelativeArc (transform, 2, 3, 6, 0, (nfloat) (Math.PI / 2)); break;
+				case 16: actual.AddPath (transform, source); break;
+				case 17: actual.AddRoundedRect (transform, rect, 1, 2); break;
+				}
 			}
-#else
-			switch (operation) {
-			case 0: actual.MoveToPoint (transform, 2, 3); break;
-			case 1: actual.MoveToPoint (transform, points [0]); break;
-			case 2: actual.AddLineToPoint (transform, 8, 9); break;
-			case 3: actual.AddLineToPoint (transform, points [1]); break;
-			case 4: actual.AddQuadCurveToPoint (transform, 4, 5, 8, 9); break;
-			case 5: actual.AddCurveToPoint (transform, 2, 3, 4, 5, 8, 9); break;
-			case 6: actual.AddCurveToPoint (transform, points [0], new CGPoint (4, 5), points [1]); break;
-			case 7: actual.AddRect (transform, rect); break;
-			case 8: actual.AddRects (transform, rects); break;
-			case 9: actual.AddRects (transform, rects, 1); break;
-			case 10: actual.AddLines (transform, points); break;
-			case 11: actual.AddLines (transform, points, 2); break;
-			case 12: actual.AddEllipseInRect (transform, rect); break;
-			case 13: actual.AddArc (transform, 2, 3, 6, 0, (nfloat) (Math.PI / 2), false); break;
-			case 14: actual.AddArcToPoint (transform, 8, 0, 8, 8, 2); break;
-			case 15: actual.AddRelativeArc (transform, 2, 3, 6, 0, (nfloat) (Math.PI / 2)); break;
-			case 16: actual.AddPath (transform, source); break;
-			case 17: actual.AddRoundedRect (transform, rect, 1, 2); break;
-			}
-#endif
 			var bounds = rect;
 			if (operation <= 1)
 				bounds = new CGRect (2, 3, 0, 0);
@@ -166,12 +149,8 @@ namespace MonoTouchFixtures.CoreGraphics {
 			AssertBounds (source, rect);
 		}
 
-		[TestCase (0)]
-		[TestCase (1)]
-		[TestCase (2)]
-		[TestCase (3)]
-		[TestCase (4)]
-		public void TransformCopyAndFactoryInputs (int operation)
+		[Test]
+		public void TransformCopyAndFactoryInputs ([Range (0, 4)] int operation, [Values] bool useReadonly)
 		{
 			var transform = CGAffineTransform.MakeTranslation (11, 17);
 			var saved = transform;
@@ -184,23 +163,19 @@ namespace MonoTouchFixtures.CoreGraphics {
 				3 => CGPath.EllipseFromRect (rect),
 				_ => CGPath.FromRoundedRect (rect, 1, 2),
 			};
-#if XAMCORE_5_0
-			using var actual = operation switch {
+			using var actual = useReadonly ? operation switch {
 				0 => new CGPath (source, in transform),
 				1 => source.CopyByTransformingPath (in transform),
 				2 => CGPath.FromRect (rect, in transform),
 				3 => CGPath.EllipseFromRect (rect, in transform),
 				_ => CGPath.FromRoundedRect (rect, 1, 2, in transform),
-			};
-#else
-			using var actual = operation switch {
+			} : operation switch {
 				0 => new CGPath (source, transform),
 				1 => source.CopyByTransformingPath (transform),
 				2 => CGPath.FromRect (rect, transform),
 				3 => CGPath.EllipseFromRect (rect, transform),
 				_ => CGPath.FromRoundedRect (rect, 1, 2, transform),
 			};
-#endif
 			AssertBounds (original, rect);
 			AssertBounds (actual, new CGRect (13, 20, 6, 6));
 			AssertTranslatedPath (actual, original);
@@ -210,7 +185,7 @@ namespace MonoTouchFixtures.CoreGraphics {
 		}
 
 		[Test]
-		public void TransformDashStrokeAndContainsInputs ()
+		public void TransformDashStrokeAndContainsInputs ([Values] bool useReadonly)
 		{
 			var transform = CGAffineTransform.MakeTranslation (11, 17);
 			var saved = transform;
@@ -221,15 +196,9 @@ namespace MonoTouchFixtures.CoreGraphics {
 			using var original = source.CopyByDashingPath (lengths);
 			using var originalPhase = source.CopyByDashingPath (lengths, 1);
 			using var originalStroke = source.CopyByStrokingPath (2, CGLineCap.Butt, CGLineJoin.Miter, 10);
-#if XAMCORE_5_0
-			using var actual = source.CopyByDashingPath (in transform, lengths);
-			using var actualPhase = source.CopyByDashingPath (in transform, lengths, 1);
-			using var actualStroke = source.CopyByStrokingPath (in transform, 2, CGLineCap.Butt, CGLineJoin.Miter, 10);
-#else
-			using var actual = source.CopyByDashingPath (transform, lengths);
-			using var actualPhase = source.CopyByDashingPath (transform, lengths, 1);
-			using var actualStroke = source.CopyByStrokingPath (transform, 2, CGLineCap.Butt, CGLineJoin.Miter, 10);
-#endif
+			using var actual = useReadonly ? source.CopyByDashingPath (in transform, lengths) : source.CopyByDashingPath (transform, lengths);
+			using var actualPhase = useReadonly ? source.CopyByDashingPath (in transform, lengths, 1) : source.CopyByDashingPath (transform, lengths, 1);
+			using var actualStroke = useReadonly ? source.CopyByStrokingPath (in transform, 2, CGLineCap.Butt, CGLineJoin.Miter, 10) : source.CopyByStrokingPath (transform, 2, CGLineCap.Butt, CGLineJoin.Miter, 10);
 			AssertBounds (original, new CGRect (0, 0, 10, 0));
 			AssertBounds (originalPhase, new CGRect (0, 0, 9, 0));
 			AssertBounds (originalStroke, new CGRect (0, -1, 10, 2));
@@ -246,13 +215,10 @@ namespace MonoTouchFixtures.CoreGraphics {
 			foreach (var evenOdd in new [] { false, true }) {
 				Assert.That (rectangle.ContainsPoint (new CGPoint (5, 5), evenOdd), Is.True, "Untransformed inside");
 				Assert.That (rectangle.ContainsPoint (new CGPoint (-6, -12), evenOdd), Is.False, "Untransformed outside");
-#if XAMCORE_5_0
 				Assert.That (rectangle.ContainsPoint (in transform, new CGPoint (-6, -12), evenOdd), Is.True, "Transformed inside");
 				Assert.That (rectangle.ContainsPoint (in transform, new CGPoint (5, 5), evenOdd), Is.False, "Transformed outside");
-#else
 				Assert.That (rectangle.ContainsPoint (transform, new CGPoint (-6, -12), evenOdd), Is.True, "Transformed inside");
 				Assert.That (rectangle.ContainsPoint (transform, new CGPoint (5, 5), evenOdd), Is.False, "Transformed outside");
-#endif
 			}
 			AssertBounds (source, new CGRect (0, 0, 10, 0));
 			Assert.That (lengths, Is.EqualTo (new nfloat [] { 2, 2 }), "Dash lengths unchanged");

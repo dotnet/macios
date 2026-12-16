@@ -10,7 +10,7 @@ namespace MonoTouchFixtures.AudioUnit {
 	[Preserve (AllMembers = true)]
 	public class AudioUnitTest {
 		[Test]
-		public unsafe void ReadonlyRenderInputs ()
+		public unsafe void ReadonlyRenderInputs ([Values] bool useReadonly)
 		{
 			using var graph = new AUGraph ();
 			var node = graph.AddNode (AudioComponentDescription.CreateConverter (AudioTypeConverter.AU));
@@ -20,13 +20,8 @@ namespace MonoTouchFixtures.AudioUnit {
 			format.FormatFlags = AudioFormatFlags.IsFloat | AudioFormatFlags.IsPacked;
 			format.BytesPerPacket = format.BytesPerFrame = sizeof (float);
 			var expectedFormat = format;
-#if XAMCORE_5_0
-			Assert.That (converter.SetFormat (in format, AudioUnitScopeType.Input), Is.EqualTo (AudioUnitStatus.OK), "Input format");
-			Assert.That (converter.SetFormat (in format, AudioUnitScopeType.Output), Is.EqualTo (AudioUnitStatus.OK), "Output format");
-#else
-			Assert.That (converter.SetFormat (format, AudioUnitScopeType.Input), Is.EqualTo (AudioUnitStatus.OK), "Input format");
-			Assert.That (converter.SetFormat (format, AudioUnitScopeType.Output), Is.EqualTo (AudioUnitStatus.OK), "Output format");
-#endif
+			Assert.That (useReadonly ? converter.SetFormat (in format, AudioUnitScopeType.Input) : converter.SetFormat (format, AudioUnitScopeType.Input), Is.EqualTo (AudioUnitStatus.OK), "Input format");
+			Assert.That (useReadonly ? converter.SetFormat (in format, AudioUnitScopeType.Output) : converter.SetFormat (format, AudioUnitScopeType.Output), Is.EqualTo (AudioUnitStatus.OK), "Output format");
 			Assert.That (converter.GetAudioFormat (AudioUnitScopeType.Output), Is.EqualTo (format), "Format roundtrip");
 			Assert.That (format, Is.EqualTo (expectedFormat), "Format input");
 			var timestamp = new AudioTimeStamp {
@@ -60,11 +55,7 @@ namespace MonoTouchFixtures.AudioUnit {
 					Data = (IntPtr) samples,
 				};
 				var flags = (AudioUnitRenderActionFlags) 0;
-#if XAMCORE_5_0
-				var status = converter.Render (ref flags, in timestamp, 0, 32, buffers);
-#else
-				var status = converter.Render (ref flags, timestamp, 0, 32, buffers);
-#endif
+				var status = useReadonly ? converter.Render (ref flags, in timestamp, 0, 32, buffers) : converter.Render (ref flags, timestamp, 0, 32, buffers);
 				Assert.That (status, Is.EqualTo (AudioUnitStatus.OK), "Render");
 				Assert.That (called, Is.True, "Called");
 				Assert.That (receivedTimestamp.SampleTime, Is.EqualTo (timestamp.SampleTime), "Callback timestamp");
@@ -93,7 +84,7 @@ namespace MonoTouchFixtures.AudioUnit {
 		}
 
 		[Test]
-		public void ScheduleTimestampInput ()
+		public void ScheduleTimestampInput ([Values] bool useReadonly)
 		{
 			var description = AudioComponentDescription.CreateGenerator (AudioTypeGenerator.ScheduledSoundPlayer);
 #if XAMCORE_5_0
@@ -107,11 +98,7 @@ namespace MonoTouchFixtures.AudioUnit {
 				Flags = AudioTimeStamp.AtsFlags.SampleTimeValid,
 			};
 			var expected = timestamp;
-#if XAMCORE_5_0
-			var status = unit.SetScheduleStartTimeStamp (in timestamp);
-#else
-			var status = unit.SetScheduleStartTimeStamp (timestamp);
-#endif
+			var status = useReadonly ? unit.SetScheduleStartTimeStamp (in timestamp) : unit.SetScheduleStartTimeStamp (timestamp);
 			Assert.That (status, Is.EqualTo (AudioUnitStatus.OK), "Schedule");
 			Assert.That (timestamp, Is.EqualTo (expected), "Input");
 		}

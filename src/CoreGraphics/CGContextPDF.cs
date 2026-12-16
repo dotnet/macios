@@ -224,11 +224,16 @@ namespace CoreGraphics {
 		/// <param name="dataConsumer">The consumer that receives the PDF data.</param>
 		/// <param name="mediaBox">The default page bounds, in points.</param>
 		/// <param name="info">PDF document options, or <see langword="null" /> to use the defaults.</param>
-#if XAMCORE_5_0
+		public unsafe CGContextPDF (CGDataConsumer dataConsumer, CGRect mediaBox, CGPDFInfo? info)
+			: this (dataConsumer, in mediaBox, info)
+		{
+		}
+
+		/// <summary>Creates a PDF drawing context that writes to a data consumer.</summary>
+		/// <param name="dataConsumer">The consumer that receives the PDF data.</param>
+		/// <param name="mediaBox">The default page bounds, in points.</param>
+		/// <param name="info">PDF document options, or <see langword="null" /> to use the defaults.</param>
 		public unsafe CGContextPDF (CGDataConsumer dataConsumer, in CGRect mediaBox, CGPDFInfo? info) :
-#else
-		public unsafe CGContextPDF (CGDataConsumer dataConsumer, CGRect mediaBox, CGPDFInfo? info) :
-#endif
 			base (Create (dataConsumer, in mediaBox, info), true)
 		{
 		}
@@ -236,11 +241,15 @@ namespace CoreGraphics {
 		/// <summary>Creates a PDF drawing context that writes to a data consumer using default document options.</summary>
 		/// <param name="dataConsumer">The consumer that receives the PDF data.</param>
 		/// <param name="mediaBox">The default page bounds, in points.</param>
-#if XAMCORE_5_0
+		public unsafe CGContextPDF (CGDataConsumer dataConsumer, CGRect mediaBox)
+			: this (dataConsumer, in mediaBox)
+		{
+		}
+
+		/// <summary>Creates a PDF drawing context that writes to a data consumer using default document options.</summary>
+		/// <param name="dataConsumer">The consumer that receives the PDF data.</param>
+		/// <param name="mediaBox">The default page bounds, in points.</param>
 		public unsafe CGContextPDF (CGDataConsumer dataConsumer, in CGRect mediaBox) :
-#else
-		public unsafe CGContextPDF (CGDataConsumer dataConsumer, CGRect mediaBox) :
-#endif
 			base (Create (dataConsumer, in mediaBox, null), true)
 		{
 		}
@@ -285,11 +294,16 @@ namespace CoreGraphics {
 		/// <param name="url">The URL of the file that receives the PDF data.</param>
 		/// <param name="mediaBox">The default page bounds, in points.</param>
 		/// <param name="info">PDF document options, or <see langword="null" /> to use the defaults.</param>
-#if XAMCORE_5_0
+		public unsafe CGContextPDF (NSUrl url, CGRect mediaBox, CGPDFInfo? info)
+			: this (url, in mediaBox, info)
+		{
+		}
+
+		/// <summary>Creates a PDF drawing context that writes to a URL.</summary>
+		/// <param name="url">The URL of the file that receives the PDF data.</param>
+		/// <param name="mediaBox">The default page bounds, in points.</param>
+		/// <param name="info">PDF document options, or <see langword="null" /> to use the defaults.</param>
 		public unsafe CGContextPDF (NSUrl url, in CGRect mediaBox, CGPDFInfo? info) :
-#else
-		public unsafe CGContextPDF (NSUrl url, CGRect mediaBox, CGPDFInfo? info) :
-#endif
 			base (Create (url, in mediaBox, info), true)
 		{
 		}
@@ -297,11 +311,15 @@ namespace CoreGraphics {
 		/// <summary>Creates a PDF drawing context that writes to a URL using default document options.</summary>
 		/// <param name="url">The URL of the file that receives the PDF data.</param>
 		/// <param name="mediaBox">The default page bounds, in points.</param>
-#if XAMCORE_5_0
+		public unsafe CGContextPDF (NSUrl url, CGRect mediaBox)
+			: this (url, in mediaBox)
+		{
+		}
+
+		/// <summary>Creates a PDF drawing context that writes to a URL using default document options.</summary>
+		/// <param name="url">The URL of the file that receives the PDF data.</param>
+		/// <param name="mediaBox">The default page bounds, in points.</param>
 		public unsafe CGContextPDF (NSUrl url, in CGRect mediaBox) :
-#else
-		public unsafe CGContextPDF (NSUrl url, CGRect mediaBox) :
-#endif
 			base (Create (url, in mediaBox, null), true)
 		{
 		}

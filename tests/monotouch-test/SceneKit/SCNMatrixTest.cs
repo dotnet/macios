@@ -803,9 +803,7 @@ namespace MonoTouchFixtures.SceneKit {
 			var originalA = a;
 			var originalB = b;
 			var matrix = SCNMatrix4.Mult (a, b);
-#if XAMCORE_5_0
 			Asserts.AreEqual (matrix, SCNMatrix4.Mult (in a, in b), "Readonly product");
-#endif
 			Asserts.AreEqual (originalA, a, "Unchanged first matrix");
 			Asserts.AreEqual (originalB, b, "Unchanged second matrix");
 
@@ -868,9 +866,7 @@ namespace MonoTouchFixtures.SceneKit {
 				new SCNVector4 (41, 42, 43, 44));
 			var ex = Assert.Throws<InvalidOperationException> (() => SCNMatrix4.Invert (a), "Singular matrix");
 			Assert.That (ex.Message, Does.Contain ("Matrix is singular and cannot be inverted"), "Singular matrix message");
-#if XAMCORE_5_0
 			Assert.Throws<InvalidOperationException> (() => SCNMatrix4.Invert (in a), "Readonly singular matrix");
-#endif
 			Asserts.AreEqual (new SCNMatrix4 (11, 12, 13, 14, 21, 22, 23, 24, 31, 32, 33, 34, 41, 42, 43, 44), a, "Unchanged singular matrix");
 
 			a = new SCNMatrix4 (
@@ -881,9 +877,7 @@ namespace MonoTouchFixtures.SceneKit {
 
 			var original = a;
 			var matrix = SCNMatrix4.Invert (a);
-#if XAMCORE_5_0
 			Asserts.AreEqual (matrix, SCNMatrix4.Invert (in a), "Readonly inverse");
-#endif
 			Asserts.AreEqual (original, a, "Unchanged matrix");
 
 			var expected = new SCNMatrix4 (
@@ -908,9 +902,7 @@ namespace MonoTouchFixtures.SceneKit {
 				new SCNVector4 (41, 42, 43, 44));
 			var original = a;
 			var matrix = SCNMatrix4.Transpose (a);
-#if XAMCORE_5_0
 			Asserts.AreEqual (matrix, SCNMatrix4.Transpose (in a), "Readonly transpose");
-#endif
 			Asserts.AreEqual (original, a, "Unchanged matrix");
 			var expected = new SCNMatrix4 (
 				11, 21, 31, 41,

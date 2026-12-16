@@ -706,16 +706,15 @@ namespace AVFoundation {
 	}
 
 	// Convenience enum for native strings (defined in AVAudioSettings.h)
-	/// <summary>An enumeration whose values specify the type of audio bit-rate. Used with <see cref="AVFoundation.AudioSettings.BitRateStrategy" /></summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies how the audio encoder regulates its bit rate.</summary>
 	public enum AVAudioBitRateStrategy : int {
-		/// <summary>To be added.</summary>
+		/// <summary>Targets a constant bit rate.</summary>
 		Constant,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows the bit rate to vary while targeting a specified long-term average.</summary>
 		LongTermAverage,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows the bit rate to vary with the signal while constraining it around a target.</summary>
 		VariableConstrained,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows the bit rate to vary with the signal to achieve a target quality instead of a target bit rate.</summary>
 		Variable,
 	}
 

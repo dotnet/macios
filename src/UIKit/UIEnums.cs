@@ -3230,7 +3230,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enmumerates search directions.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIAccessibilityCustomRotorDirection : long {

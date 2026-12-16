@@ -1965,33 +1965,32 @@ namespace AudioToolbox {
 		}
 	}
 
-	/// <summary>An enumeration whose values specify the version of SMPTE time used by a <see cref="AudioToolbox.SmpteTime" />.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Frame rates and numbering conventions for <see cref="SmpteTime" /> timecode.</summary>
 	public enum SmpteTimeType : uint // UInt32 in AudioFileRegionList
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>24 frames per second.</summary>
 		Type24 = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>25 frames per second.</summary>
 		Type25 = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>30-frame drop-frame timecode.</summary>
 		Type30Drop = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>30 frames per second with non-drop-frame numbering.</summary>
 		Type30 = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>29.97 frames per second with non-drop-frame numbering.</summary>
 		Type2997 = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>29.97 frames per second with drop-frame numbering.</summary>
 		Type2997Drop = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>60 frames per second with non-drop-frame numbering.</summary>
 		Type60 = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>59.94 frames per second with non-drop-frame numbering.</summary>
 		Type5994 = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>60-frame drop-frame timecode.</summary>
 		Type60Drop = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>59.94 frames per second with drop-frame numbering.</summary>
 		Type5994Drop = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>50 frames per second.</summary>
 		Type50 = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>Approximately 23.98 frames per second (24,000 divided by 1,001).</summary>
 		Type2398 = 11,
 	}
 

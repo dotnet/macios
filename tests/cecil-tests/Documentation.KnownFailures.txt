@@ -409,10 +409,6 @@ F:FileProvider.NSFileProviderItemCapabilities.Evicting
 F:FileProvider.NSFileProviderItemCapabilities.ExcludingFromSync
 F:FileProvider.NSFileProviderTypeAndCreator.Creator
 F:FileProvider.NSFileProviderTypeAndCreator.Type
-F:Foundation.NSActivityOptions.AnimationTrackingEnabled
-F:Foundation.NSActivityOptions.InitiatedAllowingIdleSystemSleep
-F:Foundation.NSActivityOptions.TrackingEnabled
-F:Foundation.NSActivityOptions.UserInteractive
 F:Foundation.NSCalendarType.Bangla
 F:Foundation.NSCalendarType.Dangi
 F:Foundation.NSCalendarType.Gujarati

@@ -1794,27 +1794,30 @@ namespace Foundation {
 		InsufficientSystemResources,
 	}
 
-	/// <summary>A flagging enumeration whose values can be used with <see cref="Foundation.NSProcessInfo.BeginActivity(Foundation.NSActivityOptions,System.String)" />.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies options for activities reported to <see cref="NSProcessInfo" />.</summary>
 	[Flags]
 	public enum NSActivityOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Keeps the display from sleeping due to inactivity during the activity.</summary>
 		IdleDisplaySleepDisabled = 1UL << 40,
-		/// <summary>To be added.</summary>
+		/// <summary>Keeps the system from sleeping due to inactivity during the activity.</summary>
 		IdleSystemSleepDisabled = 1UL << 20,
-		/// <summary>To be added.</summary>
+		/// <summary>Prevents sudden termination of the app during the activity.</summary>
 		SuddenTerminationDisabled = 1UL << 14,
-		/// <summary>To be added.</summary>
+		/// <summary>Prevents automatic termination of the app during the activity.</summary>
 		AutomaticTerminationDisabled = 1UL << 15,
+		/// <summary>Emits signposts at the beginning and end of the activity to track animation work.</summary>
 		AnimationTrackingEnabled = 1uL << 45,
+		/// <summary>Emits signposts at the beginning and end of the activity to track general work.</summary>
 		TrackingEnabled = 1uL << 46,
+		/// <summary>Combines <see cref="UserInitiated" /> and <see cref="LatencyCritical" /> for time-sensitive user-initiated work.</summary>
 		UserInteractive = (UserInitiated | LatencyCritical),
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that the work directly responds to a user request and prevents idle system sleep during the activity.</summary>
 		UserInitiated = 0x00FFFFFFUL | IdleSystemSleepDisabled,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that the app started the work without a direct user request.</summary>
 		Background = 0x000000ffUL,
-		/// <summary>To be added.</summary>
+		/// <summary>Requests the highest available timer and I/O precision for the activity.</summary>
 		LatencyCritical = 0xFF00000000UL,
+		/// <summary>Uses the <see cref="UserInitiated" /> options without preventing idle system sleep.</summary>
 		InitiatedAllowingIdleSystemSleep = UserInitiated & ~IdleSystemSleepDisabled,
 	}
 

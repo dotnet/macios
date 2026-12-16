@@ -398,7 +398,6 @@ namespace UIKit {
 
 	// NSInteger -> UIView.h
 	/// <summary>An enumeration of animation curve styles.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIViewAnimationCurve : long {

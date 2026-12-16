@@ -182,7 +182,7 @@ namespace AudioToolbox {
 		LinearPCMIsPacked = (1 << 3),     // 0x8
 		/// <summary>Linear PCM audio format: if set, sample bits are on the high bits.</summary>
 		LinearPCMIsAlignedHigh = (1 << 4),     // 0x10
-		/// <summary>Each linear PCM channel is stored in a separate <see cref="AudioBuffer" />.</summary>
+		/// <summary>Samples for each linear PCM channel are grouped together rather than interleaved across channels.</summary>
 		LinearPCMIsNonInterleaved = (1 << 5),     // 0x20
 		/// <summary>The linear PCM stream is nonmixable.</summary>
 		LinearPCMIsNonMixable = (1 << 6),     // 0x40

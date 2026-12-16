@@ -48595,7 +48595,6 @@ T:Foundation.NSStream
 T:Foundation.NSString
 T:Foundation.NSStringTransform
 T:Foundation.NSTask
-T:Foundation.NSTaskTerminationReason
 T:Foundation.NSTermOfAddress
 T:Foundation.NSTextCheckingResult
 T:Foundation.NSThread

@@ -34,12 +34,13 @@ namespace Foundation {
 	}
 
 	// NSTask.h:typedef NS_ENUM(NSInteger, NSTaskTerminationReason)
+	/// <summary>Indicates why an <see cref="NSTask" /> process ended.</summary>
 	[Native]
 	[NoiOS, NoTV, NoMacCatalyst]
 	public enum NSTaskTerminationReason : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The process exited and returned an exit status.</summary>
 		Exit = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>An uncaught signal terminated the process.</summary>
 		UncaughtSignal = 2,
 	}
 

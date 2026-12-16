@@ -126,7 +126,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>The capture device torch mode.</summary>
-	/// <remarks>To be added.</remarks>
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]

@@ -1263,15 +1263,16 @@ namespace AVFoundation {
 		Failed,
 	}
 
+	/// <summary>Specifies why a content key request may be retried.</summary>
 	[MacCatalyst (13, 1)]
 	public enum AVContentKeyRequestRetryReason {
-		/// <summary>To be added.</summary>
+		/// <summary>The content key request timed out.</summary>
 		[Field ("AVContentKeyRequestRetryReasonTimedOut")]
 		TimedOut,
-		/// <summary>To be added.</summary>
+		/// <summary>The response contained a key whose lease already expired.</summary>
 		[Field ("AVContentKeyRequestRetryReasonReceivedResponseWithExpiredLease")]
 		ReceivedResponseWithExpiredLease,
-		/// <summary>To be added.</summary>
+		/// <summary>The response contained a key that is no longer current.</summary>
 		[Field ("AVContentKeyRequestRetryReasonReceivedObsoleteContentKey")]
 		ReceivedObsoleteContentKey,
 	}

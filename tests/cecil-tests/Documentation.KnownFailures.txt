@@ -47394,7 +47394,6 @@ T:AVFoundation.AVCompositionTrackSegment
 T:AVFoundation.AVContentKey
 T:AVFoundation.AVContentKeyRequest
 T:AVFoundation.AVContentKeyRequest_AVContentKeyRequestRenewal
-T:AVFoundation.AVContentKeyRequestRetryReason
 T:AVFoundation.AVContentKeyResponse
 T:AVFoundation.AVContentKeySession
 T:AVFoundation.AVContentKeySession_AVContentKeyRecipients

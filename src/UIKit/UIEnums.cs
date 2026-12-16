@@ -3042,7 +3042,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumeration that defines the various styles of <see cref="UIKit.UIPreviewAction" /> objects.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIPreviewActionStyle : long {

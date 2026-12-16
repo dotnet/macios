@@ -2869,7 +2869,6 @@ namespace UIKit {
 
 	// Utility enum for UITransitionContext[To|From]ViewKey
 	/// <summary>Enumerates whether a <see cref="UIKit.UIViewController" /> for a transition is associated with the "from" <see cref="UIKit.UIView" /> or the "to" <see cref="UIKit.UIView" />. Used with <see cref="UIKit.UIViewControllerTransitionCoordinatorContext_Extensions.GetTransitionViewController(UIKit.IUIViewControllerTransitionCoordinatorContext,UIKit.UITransitionViewControllerKind)" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	public enum UITransitionViewControllerKind {
 		/// <summary>Specifies a transition to a specified view.</summary>

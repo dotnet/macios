@@ -2094,7 +2094,6 @@ namespace UIKit {
 
 	// NSInteger -> UICollectionViewFlowLayout.h
 	/// <summary>An enumeration of values used by the <see cref="UIKit.UICollectionViewFlowLayout.ScrollDirection" /> property.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UICollectionViewFlowLayout.ScrollDirection" />
 	[Native]
 	[MacCatalyst (13, 1)]

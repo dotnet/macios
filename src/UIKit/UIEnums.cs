@@ -1521,6 +1521,7 @@ namespace UIKit {
 	public enum UIModalPresentationStyle : long {
 		/// <summary>A non-modal presentation or dismissal.</summary>
 		None = -1,
+		/// <summary>Lets UIKit choose the presentation style for the view controller.</summary>
 		[MacCatalyst (13, 1)]
 		Automatic = -2,
 		/// <summary>A UIModalPresentationStyle that encompasses the whole screen.</summary>

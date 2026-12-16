@@ -860,34 +860,33 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates constants describing the reverb presets.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum AVAudioUnitReverbPreset : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Simulates the reverberation of a small room.</summary>
 		SmallRoom = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Simulates the reverberation of a medium-sized room.</summary>
 		MediumRoom = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Simulates the reverberation of a large room.</summary>
 		LargeRoom = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Simulates the reverberation of a medium-sized hall.</summary>
 		MediumHall = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Simulates the reverberation of a large hall.</summary>
 		LargeHall = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Simulates the reverberation of a vibrating metal plate.</summary>
 		Plate = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Simulates the reverberation of a medium-sized echo chamber.</summary>
 		MediumChamber = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Simulates the reverberation of a large echo chamber.</summary>
 		LargeChamber = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Simulates the reverberation of a cathedral.</summary>
 		Cathedral = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>An alternate large-room reverb preset.</summary>
 		LargeRoom2 = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The second medium-hall reverb preset.</summary>
 		MediumHall2 = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>The third medium-hall reverb preset.</summary>
 		MediumHall3 = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>An alternate large-hall reverb preset.</summary>
 		LargeHall2 = 12,
 		/// <summary>A reverb preset that simulates a general outdoor environment.</summary>
 		[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]

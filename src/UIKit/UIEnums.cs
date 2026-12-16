@@ -3667,14 +3667,15 @@ namespace UIKit {
 		Inline,
 	}
 
+	/// <summary>Specifies which boundary a collection view flow layout uses as the reference for section insets.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UICollectionViewFlowLayoutSectionInsetReference : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Measures section insets from the collection view's content inset.</summary>
 		ContentInset,
-		/// <summary>To be added.</summary>
+		/// <summary>Measures section insets from the safe area, while still respecting the adjusted content inset.</summary>
 		SafeArea,
-		/// <summary>To be added.</summary>
+		/// <summary>Measures section insets from the collection view's layout margins, while still respecting the adjusted content inset.</summary>
 		LayoutMargins,
 	}
 

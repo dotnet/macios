@@ -50945,7 +50945,6 @@ T:UIKit.UICollectionViewDiffableDataSourceSectionSnapshotHandlers`1
 T:UIKit.UICollectionViewDiffableDataSourceSupplementaryViewProvider
 T:UIKit.UICollectionViewFlowLayout
 T:UIKit.UICollectionViewFlowLayoutInvalidationContext
-T:UIKit.UICollectionViewFlowLayoutSectionInsetReference
 T:UIKit.UICollectionViewFocusUpdateContext
 T:UIKit.UICollectionViewLayout
 T:UIKit.UICollectionViewLayoutAttributes

@@ -4113,7 +4113,7 @@ public partial class Generator : IMemberGatherer {
 
 		if (generate_setter && pi.PropertyType == TypeCache.System_ReadOnlySpan_Char && GetSetterExportAttribute (pi) is not null &&
 			(!minfo.is_sealed || !minfo.is_wrapper) && !AttributeManager.HasAttribute<NotImplementedAttribute> (setter))
-			throw new BindingException (1133, true, pi.DeclaringType?.FullName, setter!.Name);
+			throw new BindingException (1133, true, pi.DeclaringType?.FullName, setter?.Name);
 
 		var nullable = !pi.PropertyType.IsValueType && AttributeManager.IsNullable (pi);
 

@@ -102,16 +102,27 @@ namespace Xamarin.MacDev.Tasks {
 			AssertDeadStrip ([], true);
 		}
 
+		[Test]
+		public void ExplicitDeadStrip ()
+		{
+			var reference = new TaskItem ("libNative.a");
+			reference.SetMetadata ("Kind", "Static");
+			reference.SetMetadata ("SmartLink", "False");
+			reference.SetMetadata ("LinkerFlags", "-Wl,-dead_strip");
+
+			var task = CreateLinkerArgumentsTask ([reference]);
+			var explicitFlags = new [] { "-dead_strip", "-Xlinker", "-dead_strip", "-Wl,-dead_strip", "-lc++" };
+			task.LinkerFlags = [task.LinkerFlags [0], .. explicitFlags.Select (flag => new TaskItem (flag))];
+
+			ExecuteTask (task);
+
+			Assert.That (task.Arguments, Does.Contain ("-Wl,-dead_strip"), "Native reference flags");
+			Assert.That (task.Arguments.Skip (task.Arguments.Count - explicitFlags.Length), Is.EqualTo (explicitFlags), "Explicit linker flags");
+		}
+
 		void AssertDeadStrip (ITaskItem [] references, bool expectedDeadStrip)
 		{
-			var task = CreateTask<LinkerArgumentsTask> ();
-			task.TargetFrameworkMoniker = TargetFramework.DotNet_macOS_String;
-			task.TargetArchitectures = "ARM64";
-			task.MinimumOSVersion = "14.0";
-			task.SdkRoot = "/sdk";
-			task.OutputFile = new TaskItem ("app");
-			task.NativeReferences = references;
-			task.LinkerFlags = [new TaskItem ("-dead_strip"), new TaskItem ("-lc++")];
+			var task = CreateLinkerArgumentsTask (references);
 
 			ExecuteTask (task);
 
@@ -120,6 +131,21 @@ namespace Xamarin.MacDev.Tasks {
 			else
 				Assert.That (task.Arguments, Does.Not.Contain ("-dead_strip"), "Dead stripping");
 			Assert.That (task.Arguments, Does.Contain ("-lc++"), "Other linker flags");
+		}
+
+		LinkerArgumentsTask CreateLinkerArgumentsTask (ITaskItem [] references)
+		{
+			var task = CreateTask<LinkerArgumentsTask> ();
+			task.TargetFrameworkMoniker = TargetFramework.DotNet_macOS_String;
+			task.TargetArchitectures = "ARM64";
+			task.MinimumOSVersion = "14.0";
+			task.SdkRoot = "/sdk";
+			task.OutputFile = new TaskItem ("app");
+			task.NativeReferences = references;
+			var automaticDeadStrip = new TaskItem ("-dead_strip");
+			automaticDeadStrip.SetMetadata ("IsAutomatic", "true");
+			task.LinkerFlags = [automaticDeadStrip, new TaskItem ("-lc++")];
+			return task;
 		}
 
 		public class LinkerOutputTask : LinkNativeCode {

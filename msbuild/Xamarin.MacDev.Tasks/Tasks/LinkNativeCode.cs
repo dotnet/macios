@@ -226,7 +226,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			if (LinkerFlags is not null) {
 				foreach (var flag in LinkerFlags) {
-					if (!deadStrip && flag.ItemSpec == "-dead_strip")
+					if (!deadStrip && flag.ItemSpec == "-dead_strip" && flag.GetMetadata ("IsAutomatic") == "true")
 						continue;
 					arguments.Add (flag.ItemSpec);
 				}

@@ -1202,7 +1202,6 @@ namespace UIKit {
 
 	// NSInteger -> UITextField.h
 	/// <summary>An enumeration indicating the behavior of the clear button on a <see cref="UIKit.UITextField" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UITextFieldViewMode : long {

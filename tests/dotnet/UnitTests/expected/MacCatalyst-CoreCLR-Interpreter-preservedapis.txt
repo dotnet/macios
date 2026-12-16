@@ -665,8 +665,8 @@ Microsoft.MacCatalyst.dll:ObjCRuntime.RegistrarHelper.LookupUnmanagedFunctionInT
 Microsoft.MacCatalyst.dll:ObjCRuntime.RegistrarHelper.TryGetMapEntry(System.String, out ObjCRuntime.RegistrarHelper/MapInfo&)
 Microsoft.MacCatalyst.dll:ObjCRuntime.RegistrarHelper/MapInfo
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime
-Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|296_0`1(ObjCRuntime.NativeHandle, System.Boolean)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|295_0`1(ObjCRuntime.NativeHandle)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|303_0`1(ObjCRuntime.NativeHandle, System.Boolean)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|302_0`1(ObjCRuntime.NativeHandle)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object, System.Runtime.InteropServices.GCHandleType)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.AppendAdditionalInformation(System.Text.StringBuilder, System.IntPtr, System.RuntimeMethodHandle)
@@ -1165,6 +1165,7 @@ Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::bridge_se
 Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::bridge_sizeof
 Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::bridge_string_to_utf8
 Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::bridge_type_to_class
+Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::convert_native_enum
 Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::convert_nsstring_to_smart_enum
 Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::convert_smart_enum_to_nsstring
 Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::create_block_proxy
@@ -1190,6 +1191,7 @@ Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::get_metho
 Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::get_nsobject_with_type
 Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::get_object_type_fullname
 Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::get_selector
+Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::has_native_enum_conversion
 Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::has_nsobject
 Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::invoke_conforms_to_protocol
 Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::is_parameter_out

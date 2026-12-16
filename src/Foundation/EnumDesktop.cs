@@ -131,31 +131,32 @@ namespace Foundation {
 		AdditionalActionClicked = 4,
 	}
 
+	/// <summary>Controls how an Apple event is sent and how the target app may interact with the user.</summary>
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Native]
 	[Flags]
 	public enum NSAppleEventSendOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Sends the event without requesting a reply.</summary>
 		NoReply = 0x00000001, // kAENoReply,
-		/// <summary>To be added.</summary>
+		/// <summary>Requests that the reply be delivered asynchronously as an event.</summary>
 		QueueReply = 0x00000002, // kAEQueueReply,
-		/// <summary>To be added.</summary>
+		/// <summary>Waits for a reply before returning.</summary>
 		WaitForReply = 0x00000003, // kAEWaitReply,
-		/// <summary>To be added.</summary>
+		/// <summary>Does not allow the target app to interact with the user in response to the event.</summary>
 		NeverInteract = 0x00000010, // kAENeverInteract,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows the target app to interact with the user if needed.</summary>
 		CanInteract = 0x00000020, // kAECanInteract,
-		/// <summary>To be added.</summary>
+		/// <summary>Directs the target app to interact with the user whenever appropriate.</summary>
 		AlwaysInteract = 0x00000030, // kAEAlwaysInteract,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows a change to the frontmost app for user interaction.</summary>
 		CanSwitchLayer = 0x00000040, // kAECanSwitchLayer,
-		/// <summary>To be added.</summary>
+		/// <summary>Prevents the event from being recorded.</summary>
 		DontRecord = 0x00001000, // kAEDontRecord,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows the event to be recorded without executing it.</summary>
 		DontExecute = 0x00002000, // kAEDontExecute,
-		/// <summary>To be added.</summary>
+		/// <summary>Prevents automatic addition of sandbox or other annotations to the event.</summary>
 		DontAnnotate = 0x00010000, // kAEDoNotAutomaticallyAddAnnotationsToEvent,
-		/// <summary>To be added.</summary>
+		/// <summary>Waits for a reply and permits user interaction.</summary>
 		DefaultOptions = WaitForReply | CanInteract,
 	}
 }

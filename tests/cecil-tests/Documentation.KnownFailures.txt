@@ -48426,7 +48426,6 @@ T:Foundation.LoadInPlaceFileRepresentationHandler
 T:Foundation.NSAffineTransform
 T:Foundation.NSAppleEventDescriptor
 T:Foundation.NSAppleEventManager
-T:Foundation.NSAppleEventSendOptions
 T:Foundation.NSAppleScript
 T:Foundation.NSArray
 T:Foundation.NSAttributedString

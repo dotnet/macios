@@ -1862,7 +1862,6 @@ namespace UIKit {
 
 	// NSInteger -> UISearchBar.h
 	/// <summary>An enumeration indicating icons available for the search bar.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UISearchBarIcon : long {

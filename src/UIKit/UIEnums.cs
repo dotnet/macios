@@ -2535,7 +2535,6 @@ namespace UIKit {
 
 	// Xamarin.iOS home-grown define
 	/// <summary>An enumeration whose values specify text effects (e.g., Letterpress). Used with <see cref="UIKit.UIStringAttributes.TextEffect" />.</summary>
-	/// <remarks>To be added.</remarks>
 	public enum NSTextEffect {
 		/// <summary>No style.</summary>
 		None,

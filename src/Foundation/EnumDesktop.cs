@@ -114,19 +114,20 @@ namespace Foundation {
 	}
 
 	// Added from NSUserNotification.h
+	/// <summary>Indicates how the user activated an <see cref="NSUserNotification" />.</summary>
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Native]
 	[Advice ("'NSUserNotification' usages should be replaced with 'UserNotifications' framework.")]
 	public enum NSUserNotificationActivationType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The user has not activated the notification.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The user clicked the notification body.</summary>
 		ContentsClicked = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The user clicked the notification's action button.</summary>
 		ActionButtonClicked = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The user submitted a text reply to the notification.</summary>
 		Replied = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The user selected one of the notification's additional actions.</summary>
 		AdditionalActionClicked = 4,
 	}
 

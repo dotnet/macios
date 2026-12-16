@@ -48657,7 +48657,6 @@ T:Foundation.NSUserActivity
 T:Foundation.NSUserDefaults
 T:Foundation.NSUserNotification
 T:Foundation.NSUserNotificationAction
-T:Foundation.NSUserNotificationActivationType
 T:Foundation.NSUserNotificationCenter
 T:Foundation.NSUuid
 T:Foundation.NSValue

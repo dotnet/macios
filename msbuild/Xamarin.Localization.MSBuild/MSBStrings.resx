@@ -1820,6 +1820,26 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
 {0} - The invalid native reference.
 Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
     </data>
+    <data name="M7205" xml:space="preserve">
+        <value>Target '{0}' is not up-to-date: extraction stamp '{1}' is missing.</value>
+        <comment>{0} - The extracted file or directory.
+{1} - The extraction stamp path.</comment>
+    </data>
+    <data name="M7206" xml:space="preserve">
+        <value>Target '{0}' is not up-to-date: archive '{1}' does not match extraction stamp '{2}'.</value>
+        <comment>{0} - The extracted file or directory.
+{1} - The archive path.
+{2} - The extraction stamp path.</comment>
+    </data>
+    <data name="M7207" xml:space="preserve">
+        <value>Target '{0}' is not up-to-date: the extracted file or directory is missing.</value>
+        <comment>{0} - The extracted file or directory.</comment>
+    </data>
+    <data name="M7208" xml:space="preserve">
+        <value>Target '{0}' is up-to-date: it was extracted from the current archive '{1}'.</value>
+        <comment>{0} - The extracted file or directory.
+{1} - The archive path.</comment>
+    </data>
     <data name="E7229" xml:space="preserve">
         <value>The CodesignItem path '{0}' and FilePattern '{1}' must be relative paths without '..' segments.</value>
         <comment>{0} - The CodesignItem Include path.
@@ -1993,6 +2013,12 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <value>Failed to list physical devices with devicectl: {0}</value>
         <comment>Shown when listing the physical devices with 'devicectl' fails, times out, or devicectl can't be run.
 {0} - The reason for the failure, as reported by devicectl or by the device discovery. Do not translate 'devicectl'.</comment>
+    </data>
+    <data name="E7293" xml:space="preserve">
+        <value>Cannot extract '{0}' from '{1}' because it would write outside the extraction directory '{2}'.</value>
+        <comment>{0} - The resource name inside the archive.
+{1} - The archive path.
+{2} - The extraction directory.</comment>
     </data>
     <data name="E7294" xml:space="preserve">
         <value>Invalid value for 'MtouchHttpClientHandler' ('{0}', must be either 'NSUrlSessionHandler' or 'CFNetworkHandler' (or not set at all).</value>

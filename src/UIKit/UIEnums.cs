@@ -465,7 +465,6 @@ namespace UIKit {
 
 	// NSInteger -> UIBarCommon.h
 	/// <summary>Enumerates layout bar metrics.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <!-- TODO:  How does this behave with an iPad app? -->
 	[Native]
 	[MacCatalyst (13, 1)]

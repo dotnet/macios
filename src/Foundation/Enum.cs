@@ -2025,7 +2025,7 @@ namespace Foundation {
 	public enum NSProcessInfoThermalState : long {
 		/// <summary>Thermal pressure is within normal limits. This value is also reported when the thermal state is unknown or unsupported.</summary>
 		Nominal,
-		/// <summary>Thermal pressure is slightly elevated.</summary>
+		/// <summary>Fans may become audible on systems that have them. Defer work the user does not need to see.</summary>
 		Fair,
 		/// <summary>Thermal pressure is high. Reduce work that consumes significant power.</summary>
 		Serious,

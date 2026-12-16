@@ -2429,7 +2429,6 @@ namespace UIKit {
 
 	// NSInteger -> UIPushBehavior.h
 	/// <summary>An enumeration whose values specify whether a <see cref="UIKit.UIPushBehavior" /> force is applied continuously or instantaneously.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UIPushBehavior" />
 	[Native]
 	[MacCatalyst (13, 1)]

@@ -1209,14 +1209,12 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		DependsOnTargets="_ReadAppManifest">
 		<MacDevMessage
 			Condition="'$(IsMacEnabled)' == 'true' And '$(_XSAppIconAssets)' != '' And !Exists('$(_XSAppIconAssets)')"
-			Code="MT7239"
 			FormatArguments="XSAppIconAssets;$(_XSAppIconAssets)"
 			ResourceName="W7239"
 			Warning="true"
 		/>
 		<MacDevMessage
 			Condition="'$(IsMacEnabled)' == 'true' And '$(_XSLaunchImageAssets)' != '' And !Exists('$(_XSLaunchImageAssets)')"
-			Code="MT7239"
 			FormatArguments="XSLaunchImageAssets;$(_XSLaunchImageAssets)"
 			ResourceName="W7239"
 			Warning="true"

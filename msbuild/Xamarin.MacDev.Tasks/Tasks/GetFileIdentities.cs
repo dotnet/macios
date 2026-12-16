@@ -23,7 +23,7 @@ namespace Xamarin.MacDev.Tasks {
 			for (var i = 0; i < Files.Length; i++) {
 				var file = new FileInfo (Files [i].GetMetadata ("FullPath"));
 				if (!file.Exists) {
-					Log.LogError (MSBStrings.E7195, Files [i].ItemSpec);
+					Log.LogError (158, file.FullName, MSBStrings.E0158, file.FullName); // The file '{0}' does not exist.
 					return false;
 				}
 

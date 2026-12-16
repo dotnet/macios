@@ -47387,7 +47387,6 @@ T:AVFoundation.AVDelegatingPlaybackCoordinatorPlaybackControlCommand
 T:AVFoundation.AVDelegatingPlaybackCoordinatorPlayCommand
 T:AVFoundation.AVDelegatingPlaybackCoordinatorSeekCommand
 T:AVFoundation.AVDepthData
-T:AVFoundation.AVDepthDataQuality
 T:AVFoundation.AVDisplayCriteria
 T:AVFoundation.AVExposureBiasRange
 T:AVFoundation.AVExtendedNoteOnEvent

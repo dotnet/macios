@@ -1811,12 +1811,13 @@ namespace AVFoundation {
 		AppleProResRawHQ = 13,
 	}
 
+	/// <summary>Indicates the overall quality of the captured depth data.</summary>
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[Native]
 	public enum AVDepthDataQuality : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The depth map contains too many invalid values to be considered high quality.</summary>
 		Low = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The values in the depth map are of high overall quality.</summary>
 		High = 1,
 	}
 

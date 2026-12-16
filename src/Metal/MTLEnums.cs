@@ -1756,16 +1756,17 @@ namespace Metal {
 		UInt32 = 2,
 	}
 
+	/// <summary>Specifies how tessellation factors are shared across patches and instances.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLTessellationFactorStepFunction : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses one set of tessellation factors for all patches and instances.</summary>
 		Constant = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses a separate set of factors for each patch, shared across instances.</summary>
 		PerPatch = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses a separate set of factors for each instance, shared across patches within that instance.</summary>
 		PerInstance = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses a separate set of factors for each patch in each instance.</summary>
 		PerPatchAndPerInstance = 3,
 	}
 

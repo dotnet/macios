@@ -49560,7 +49560,6 @@ T:Metal.MTLTensorBufferAttachments
 T:Metal.MTLTensorDescriptor
 T:Metal.MTLTensorExtents
 T:Metal.MTLTensorReferenceType
-T:Metal.MTLTessellationFactorStepFunction
 T:Metal.MTLTextureReferenceType
 T:Metal.MTLTextureSwizzleChannels
 T:Metal.MTLTextureViewDescriptor

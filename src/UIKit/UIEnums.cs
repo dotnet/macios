@@ -1884,7 +1884,6 @@ namespace UIKit {
 
 	// NSInteger -> UIPageViewController.h
 	/// <summary>An enumeration indicating the orientation of <see cref="UIKit.UIPageViewController" /> page turns.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIPageViewControllerNavigationOrientation : long {

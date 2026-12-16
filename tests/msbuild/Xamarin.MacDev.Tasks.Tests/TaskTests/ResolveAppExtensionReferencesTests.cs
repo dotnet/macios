@@ -142,11 +142,11 @@ namespace Xamarin.MacDev.Tasks {
 				  <Target Name="_RunRidSpecificBuild">
 				    <ItemGroup>
 				      <_AssemblyPublishDirectories Include="$(MergeInput)" />
-				      <_AssemblyPublishInputs Include="$(MergeInput)/**/*" />
+				      <_AssemblyPublishDirectories>
+				        <SpecificSubDirectory>%(Filename)</SpecificSubDirectory>
+				      </_AssemblyPublishDirectories>
+				      <_AssemblyPublishInputs Include="@(_AssemblyPublishDirectories->'%(Identity)/**/*')" />
 				    </ItemGroup>
-				  </Target>
-				  <Target Name="RecordMergedPayload" AfterTargets="_CreateMergedAppBundle">
-				    <WriteLinesToFile File="$(_AppExtensionRoot)Extensions/Modern.appex/Contents/merged-only" Lines="merged" Overwrite="true" WriteOnlyWhenDifferent="true" Condition="Exists('$(_AppExtensionRoot)Extensions/Modern.appex/Contents')" />
 				  </Target>
 				  <Target Name="Check" DependsOnTargets="$(CreateAppBundleDependsOn);_CollectAdditionalAppExtensionCodesigningData;_StripFrameworkHeaders;_RegisterEmbeddedAppExtensionFileWrites">
 				    <WriteItemsToFile File="$(MSBuildThisFileDirectory)signing.items" ItemName="Bundle" Items="@(_CodesignBundle)" IncludeMetadata="true" Overwrite="true" />
@@ -181,6 +181,7 @@ namespace Xamarin.MacDev.Tasks {
 				{ "_AppBundlePath", app + Path.DirectorySeparatorChar },
 				{ "AppBundleDir", app },
 				{ "StripFrameworkHeaders", "true" },
+				{ "_SdkDevPath", Configuration.XcodeLocation },
 				{ "_AppExtensionRoot", Path.Combine (app, contents) + Path.DirectorySeparatorChar },
 				{ "_AppCodeSignatureRelativePath", string.IsNullOrEmpty (contents) ? "" : contents + Path.DirectorySeparatorChar },
 				{ "DeviceSpecificIntermediateOutputPath", Path.Combine (directory, "obj") + Path.DirectorySeparatorChar },
@@ -188,18 +189,34 @@ namespace Xamarin.MacDev.Tasks {
 			void Build ()
 			{
 				if (merged) {
-					var innerApp = Path.Combine (directory, "Inner.app");
-					var innerProperties = new Dictionary<string, string> (properties) {
-						["AppBundleDir"] = innerApp,
-						["_AppBundlePath"] = innerApp + Path.DirectorySeparatorChar,
-						["_AppExtensionRoot"] = Path.Combine (innerApp, contents) + Path.DirectorySeparatorChar,
-						["DeviceSpecificIntermediateOutputPath"] = Path.Combine (directory, "obj", "inner") + Path.DirectorySeparatorChar,
-					};
-					innerProperties.Remove ("MergeInput");
-					DotNet.AssertBuild (project, innerProperties, target: "Check");
-					properties ["MergeInput"] = innerApp;
+					var inputs = new List<string> ();
+					foreach (var architecture in new [] { "arm64e", "x86_64" }) {
+						var innerApp = Path.Combine (directory, $"Inner-{architecture}.app");
+						var innerProperties = new Dictionary<string, string> (properties) {
+							["AppBundleDir"] = innerApp,
+							["_AppBundlePath"] = innerApp + Path.DirectorySeparatorChar,
+							["_AppExtensionRoot"] = Path.Combine (innerApp, contents) + Path.DirectorySeparatorChar,
+							["DeviceSpecificIntermediateOutputPath"] = Path.Combine (directory, "obj", architecture) + Path.DirectorySeparatorChar,
+						};
+						innerProperties.Remove ("MergeInput");
+						DotNet.AssertBuild (project, innerProperties, target: "Check");
+						foreach (var executable in Directory.GetFiles (innerApp, "*", SearchOption.AllDirectories).Where (v => Path.GetFileName (Path.GetDirectoryName (v)) == "MacOS")) {
+							if (MachO.Read (executable).Count () > 1)
+								Assert.That (ExecutionHelper.Execute ("/usr/bin/lipo", new [] { "/usr/bin/true", "-thin", architecture, "-output", executable }, out var output), Is.EqualTo (0), output.ToString ());
+						}
+						inputs.Add (innerApp);
+					}
+					properties ["MergeInput"] = string.Join (";", inputs);
 				}
 				DotNet.AssertBuild (project, properties, target: "Check");
+				if (merged && !properties.ContainsKey ("RemoveModern")) {
+					var container = PDictionary.OpenFile (Path.Combine (modern.ItemSpec, contents, "Info.plist")).ContainsKey ("NSExtension") ? "PlugIns" : "Extensions";
+					var executable = Path.Combine (app, contents, container, "Modern.appex", contents, "MacOS", "Modern");
+					Assert.That (executable, Does.Exist, "Merged extension executable");
+					Assert.That (MachO.Read (executable).Count (), Is.EqualTo (2), "Merged extension architecture count");
+					Assert.That (ExecutionHelper.Execute ("/usr/bin/lipo", new [] { "-archs", executable }, out var output), Is.EqualTo (0), output.ToString ());
+					Assert.That (output.ToString ().Trim ().Split (' '), Is.EquivalentTo (new [] { "arm64e", "x86_64" }), "Merged extension architectures");
+				}
 			}
 			Build ();
 			var legacyCopy = Path.Combine (app, contents, "PlugIns", "Legacy.appex");
@@ -216,8 +233,6 @@ namespace Xamarin.MacDev.Tasks {
 			modernCopy = Path.Combine (app, contents, "Extensions", "Modern.appex");
 			var copiedManifest = Path.Combine (modernCopy, contents, "Info.plist");
 			Assert.That (copiedManifest, Does.Exist, "New container");
-			if (merged)
-				Assert.That (Path.Combine (modernCopy, contents, "merged-only"), Does.Exist, "Merged payload is not replaced by a single-architecture copy");
 			var timestamp = File.GetLastWriteTimeUtc (copiedManifest);
 			Build ();
 			Assert.That (File.GetLastWriteTimeUtc (copiedManifest), Is.EqualTo (timestamp), "No-op build must not copy again");

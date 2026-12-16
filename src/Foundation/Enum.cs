@@ -1674,7 +1674,7 @@ namespace Foundation {
 	public enum NSUrlRequestNetworkServiceType : ulong {
 		/// <summary>Traffic with no special service requirements.</summary>
 		Default,
-		/// <summary>Voice over IP traffic.</summary>
+		/// <summary>Voice over IP control traffic.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 15, message: "Use 'PushKit' framework instead.")]
 		[Deprecated (PlatformName.iOS, 13, 0, message: "Use 'PushKit' framework instead.")]
 		[Deprecated (PlatformName.TvOS, 13, 0, message: "Use 'PushKit' framework instead.")]

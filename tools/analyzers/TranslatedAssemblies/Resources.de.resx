@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="UIButtonConstructorTitle" xml:space="preserve">
+    <value>Verwenden Sie beim Erstellen einer Unterklasse nicht den von einer Factory bereitgestellten UIButton-Konstruktor.</value>
+  </data>
+  <data name="UIButtonConstructorMessage" xml:space="preserve">
+    <value>UIButton(UIButtonType) kann keine UIButton-Unterklasse initialisieren, da der Konstruktor ein von einer nativen Factory zurückgegebenes Objekt kapselt. Verwenden Sie beim Erstellen einer Unterklasse einen unterstützten Basiskonstruktor.</value>
+  </data>
+  <data name="UIButtonConstructorDescription" xml:space="preserve">
+    <value>UIButton(UIButtonType) ruft die native buttonWithType:-Factory von UIButton auf, statt eine native Instanz der verwalteten Unterklasse zu initialisieren. Verwenden Sie beim Erstellen von Unterklassen den Standardkonstruktor oder einen anderen unterstützten Initialisierer. Die direkte Erstellung mit new UIButton(type) ist gültig.</value>
+  </data>
+</root>

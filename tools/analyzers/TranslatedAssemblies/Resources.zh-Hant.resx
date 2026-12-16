@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="UIButtonConstructorTitle" xml:space="preserve">
+    <value>建立子類別時，請勿使用由工作站建立的 UIButton 建構函式</value>
+  </data>
+  <data name="UIButtonConstructorMessage" xml:space="preserve">
+    <value>UIButton(UIButtonType) 無法初始化 UIButton 子類別，因為它會包裝原生工作站傳回的物件。建立子類別時，請使用支援的基底建構函式。</value>
+  </data>
+  <data name="UIButtonConstructorDescription" xml:space="preserve">
+    <value>UIButton(UIButtonType) 會呼叫 UIButton 上的原生 buttonWithType: 工作站方法，而不是初始化受控子類別的原生執行個體。建立子類別時，請使用預設建構函式或其他支援的初始化方法。使用新 UIButton(type) 的直接建構有效。</value>
+  </data>
+</root>

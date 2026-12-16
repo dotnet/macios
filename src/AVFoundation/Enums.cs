@@ -966,7 +966,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates types of video stabilization supported by the device's format.</summary>
-	/// <remarks>To be added.</remarks>
 	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]
@@ -977,12 +976,16 @@ namespace AVFoundation {
 		Standard = 1,
 		/// <summary>The "cinematic stabilization" algorithm should be used.</summary>
 		Cinematic = 2,
+		/// <summary>Stabilizes video more than <see cref="Cinematic" />, at the cost of greater latency and memory use.</summary>
 		[MacCatalyst (14, 0)]
 		CinematicExtended = 3,
+		/// <summary>Uses a low-latency, low-power algorithm for connections with a preview layer or preview-sized video output.</summary>
 		[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0), NoMac]
 		PreviewOptimized = 4,
+		/// <summary>Improves stability over <see cref="CinematicExtended" /> with a narrower field of view and no noticeable increase in latency.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), TV (18, 0), NoMac]
 		CinematicExtendedEnhanced = 5,
+		/// <summary>Stabilizes video without adding capture latency, at the cost of a narrower field of view.</summary>
 		[iOS (26, 0), NoMacCatalyst, NoTV, NoMac]
 		LowLatency = 6,
 		/// <summary>The device determines the stabilization mode.</summary>

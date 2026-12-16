@@ -2019,16 +2019,17 @@ namespace Foundation {
 		Default = -1,
 	}
 
+	/// <summary>Describes the system's thermal state as reported by <see cref="NSProcessInfo" />.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSProcessInfoThermalState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Thermal pressure is within normal limits. This value is also reported when the thermal state is unknown or unsupported.</summary>
 		Nominal,
-		/// <summary>To be added.</summary>
+		/// <summary>Thermal pressure is slightly elevated.</summary>
 		Fair,
-		/// <summary>To be added.</summary>
+		/// <summary>Thermal pressure is high. Reduce work that consumes significant power.</summary>
 		Serious,
-		/// <summary>To be added.</summary>
+		/// <summary>Thermal pressure is severe. Reduce work to the minimum needed.</summary>
 		Critical,
 	}
 

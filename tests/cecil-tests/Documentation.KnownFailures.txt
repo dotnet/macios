@@ -48581,7 +48581,6 @@ T:Foundation.NSPredicate
 T:Foundation.NSPresentationIntent
 T:Foundation.NSProcessInfo
 T:Foundation.NSProcessInfo_NSUserInformation
-T:Foundation.NSProcessInfoThermalState
 T:Foundation.NSProgress
 T:Foundation.NSPropertyListSerialization
 T:Foundation.NSPurgeableData

@@ -1641,9 +1641,9 @@ namespace Metal {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLDepthClipMode : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Clips primitives against the near and far depth planes.</summary>
 		Clip = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Clamps fragment depth values instead of clipping primitives against the near and far depth planes.</summary>
 		Clamp = 1,
 	}
 

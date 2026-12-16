@@ -112,13 +112,13 @@ namespace AudioToolbox {
 		UnsupportedProperty = 0x7074793f, // pty?
 		/// <summary>The size of the property data was invalid.</summary>
 		BadPropertySize = 0x2173697a, // !siz
-		/// <summary>To be added.</summary>
+		/// <summary>The operation is not allowed by the file's access permissions.</summary>
 		Permissions = 0x70726d3f, // prm?
 		/// <summary>The file must be optimized in order to write more audio data.</summary>
 		NotOptimized = 0x6f70746d, // optm
 		/// <summary>The chunk does not exist or is not supported by the file.</summary>
 		InvalidChunk = 0x63686b3f, // chk?
-		/// <summary>The a file offset was too large for the file type.</summary>
+		/// <summary>The file offset was too large for the file type.</summary>
 		DoesNotAllow64BitDataSize = 0x6f66663f, // off?
 		/// <summary>A packet offset is not valid.</summary>
 		InvalidPacketOffset = 0x70636b3f, // pck?

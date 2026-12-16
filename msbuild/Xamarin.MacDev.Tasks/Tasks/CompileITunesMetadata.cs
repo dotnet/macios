@@ -39,7 +39,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			if (ITunesMetadata is not null) {
 				if (ITunesMetadata.Length > 1) {
-					Log.LogError (MSBStrings.E0023);
+					Log.LogError (23, null, MSBStrings.E0023); // Cannot have more than 1 iTunesMetadata.plist.
 					return false;
 				}
 

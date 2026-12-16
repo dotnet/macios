@@ -155,8 +155,21 @@ namespace Xamarin.Linker.Steps {
 
 		void AddRequiredObjectiveCType (TypeDefinition type)
 		{
-			if (TryGetRequiredObjectiveCType (DerivedLinkContext, type, out var exportedName))
-				DerivedLinkContext.RequiredSymbols.AddObjectiveCClass (exportedName).AddMember (type);
+			if (!TryGetRequiredObjectiveCType (DerivedLinkContext, type, out var exportedName))
+				return;
+
+			// Post-processing reads pre-ILC assemblies, so their Swift bridge types alone do not
+			// prove they survived trimming. Keep roots for class lookups that survived ILC.
+			var app = DerivedLinkContext.App;
+			if (app.XamarinRuntime == XamarinRuntime.NativeAOT &&
+				Configuration.InlineClassGetHandle == InlineClassGetHandleMode.Strict &&
+				Annotations.GetAction (type.Module.Assembly) == AssemblyAction.Link &&
+				Configuration.Profile.IsProductAssembly (type.Module.Assembly) &&
+				app.ClassesReferencedByInlinedClassGetHandle is not null &&
+				!app.IsClassReferencedByInlinedClassGetHandle (exportedName))
+				return;
+
+			DerivedLinkContext.RequiredSymbols.AddObjectiveCClass (exportedName).AddMember (type);
 		}
 
 		// Returns true if the specified type represents an Objective-C class that should be referenced as a required symbol, so that the native linker doesn't link it away.

@@ -155,6 +155,32 @@ must come from an English `.resx` resource, such as
 This includes logged errors, warnings, informational messages, and exception messages
 shown to users. Do not hard-code these messages in C# or edit generated translations.
 
+### Diagnostic Codes in MSBuild Tasks
+
+When logging SDK warnings or errors in `msbuild/Xamarin.MacDev.Tasks`, use the
+`LoggingExtensions.LogWarning` or `LoggingExtensions.LogError` overload that takes
+the numeric diagnostic code, a file name (or `null`), and the localized resource
+message. Do not use the message-only `TaskLoggingHelper` overloads: the resource
+name alone does not attach a diagnostic code, so users cannot control the diagnostic
+by its code.
+
+```csharp
+Log.LogWarning (51, null, MSBStrings.W0051, item.ItemSpec); // Unknown native reference type for '{0}'.
+```
+
+Use the numeric part of the resource name as the code, preserve any relevant file
+and line information, and include the English resource message in a comment on
+the logging line. Any task-specific logging wrapper must also accept and forward
+the diagnostic code. Ordinary informational `LogMessage` calls do not require a
+diagnostic code. When forwarding diagnostics from external tools, preserve their
+existing codes and source locations instead of inventing an SDK code.
+
+`BannedSymbols.txt` in the task project bans both message-only and full
+`TaskLoggingHelper.LogWarning` / `LogError` overloads. The BannedApiAnalyzers
+diagnostic `RS0030` is a build error. Do not disable the rule globally: use a
+narrow `#pragma warning disable RS0030` / `restore` pair with an explanation
+only in the logging helpers themselves or when forwarding external diagnostics.
+
 When adding diagnostic codes for changes targeting `main` (not backports),
 fetch the target branch and check the codes at its latest tip before choosing
 new ones. Also check open pull requests and, when running on a developer's
@@ -207,6 +233,13 @@ Common project structure for Apple platform apps:
 - Use consistent naming conventions matching Apple's APIs
 - Add appropriate platform availability attributes
 - Use the code style as defined in .editorconfig
+
+### XAMCORE_5_0
+
+Assume x64 support will have been removed by the time `XAMCORE_5_0` is enabled.
+When fixing enum values or other architecture-dependent APIs under `XAMCORE_5_0`,
+use the arm64 behavior directly; do not preserve x64 compatibility in that branch.
+Keep existing x64 compatibility in the non-`XAMCORE_5_0` code.
 
 ## Nullable Reference Types
 

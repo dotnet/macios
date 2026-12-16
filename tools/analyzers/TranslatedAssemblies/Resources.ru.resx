@@ -13,12 +13,12 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
   </resheader>
   <data name="UIButtonConstructorTitle" xml:space="preserve">
-    <value>Do not use the factory-backed UIButton constructor when subclassing</value>
+    <value>Не используйте конструктор UIButton с поддержкой фабрики при создании подкласса</value>
   </data>
   <data name="UIButtonConstructorMessage" xml:space="preserve">
-    <value>UIButton(UIButtonType) cannot initialize a UIButton subclass because it wraps an object returned by a native factory. Use a supported base constructor when subclassing.</value>
+    <value>UIButton(UIButtonType) не может инициализировать подкласс UIButton, поскольку он оборачивает объект, возвращаемый собственной фабрикой. При создании подкласса используйте поддерживаемый базовый конструктор.</value>
   </data>
   <data name="UIButtonConstructorDescription" xml:space="preserve">
-    <value>UIButton(UIButtonType) calls the native buttonWithType: factory on UIButton, rather than initializing a native instance of the managed subclass. Use the default constructor or another supported initializer when subclassing. Direct construction with new UIButton(type) is valid.</value>
+    <value>UIButton(UIButtonType) вызывает собственную фабрику buttonWithType: у UIButton, а не инициализирует собственный экземпляр управляемого подкласса. При создании подкласса используйте конструктор по умолчанию или другой поддерживаемый инициализатор. Прямое создание с помощью new UIButton(type) допустимо.</value>
   </data>
 </root>

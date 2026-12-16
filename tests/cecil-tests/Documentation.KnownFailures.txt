@@ -8,7 +8,6 @@ F:ARKit.ARErrorCode.MicrophoneUnauthorized
 F:ARKit.ARErrorCode.RequestFailed
 F:ARKit.ARSessionRunOptions.ResetSceneReconstruction
 F:ARKit.ARSessionRunOptions.StopTrackedRaycasts
-F:AudioToolbox.AudioFileType.LatmInLoas
 F:AudioToolbox.AudioIndependentPacketTranslation.IndependentlyDecodablePacket
 F:AudioToolbox.AudioIndependentPacketTranslation.Packet
 F:AudioToolbox.AudioPacketDependencyInfoTranslation.NumberPrerollPackets

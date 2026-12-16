@@ -68,7 +68,7 @@ namespace AudioToolbox {
 		MP1 = 0x4d504731, // MPG1
 		/// <summary>Digital Audio Compression Standard (also known as Dolby Digital or Audio Codec 3)</summary>
 		AC3 = 0x61632d33, // ac-3
-		/// <summary>Audio Transport Stream, a contains for Advanced Audio Coding (AAC) data.</summary>
+		/// <summary>Advanced Audio Coding (AAC) data in Audio Data Transport Stream (ADTS) framing.</summary>
 		AAC_ADTS = 0x61647473, // adts
 		/// <summary>MPEG-4 file.</summary>
 		MPEG4 = 0x6d703466, // mp4f
@@ -90,6 +90,7 @@ namespace AudioToolbox {
 		[SupportedOSPlatform ("tvos")]
 		[SupportedOSPlatform ("maccatalyst")]
 		FLAC = 0x666c6163, // flac
+		/// <summary>Low-overhead MPEG-4 Audio Transport Multiplex (LATM) in a Low Overhead Audio Stream (LOAS).</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("tvos")]

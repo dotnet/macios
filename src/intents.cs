@@ -5598,7 +5598,12 @@ namespace Intents {
 		[Export ("attachmentFiles", ArgumentSemantic.Copy)]
 		INFile [] AttachmentFiles { get; }
 
-		[NullAllowed, BindAs (typeof (int))]
+		[NullAllowed]
+#if XAMCORE_5_0
+		[BindAs (typeof (int?))]
+#else
+		[BindAs (typeof (int))]
+#endif
 		[NoMac, iOS (17, 0), MacCatalyst (17, 0)]
 		[Export ("numberOfAttachments", ArgumentSemantic.Copy)]
 		NSNumber NumberOfAttachments { get; }

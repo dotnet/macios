@@ -86,6 +86,8 @@ namespace Xamarin.MacDev.Tasks {
 			ExecuteTask (task, expectedErrorCount: 1);
 
 			Assert.That (Engine.Logger.ErrorEvents.Single ().Message, Is.EqualTo ($"Unknown native reference type for '{kind}'."), "Error message");
+			Assert.That (Engine.Logger.ErrorEvents.Single ().Code, Is.EqualTo ("MT0051"), "Error code");
+			Assert.That (Engine.Logger.ErrorEvents.Single ().File, Is.EqualTo (library), "Error file");
 			Assert.That (Directory.Exists (task.BindingResourcePath), Is.False, "No invalid package");
 		}
 

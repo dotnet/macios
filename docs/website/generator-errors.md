@@ -363,6 +363,26 @@ type parameter declared by the binding.
 Fast enumeration requires an instance of a native collection. Apply the
 attribute to the collection's class or protocol binding instead.
 
+### <a name='BI1136'/>BI1136: The nullable binding '\*' uses the non-nullable [BindAs] type '\*'. Use a nullable type in [BindAs] to preserve null values.
+
+A property, parameter, or return value of type `NSNumber` or `NSValue` allows
+null, but its `[BindAs]` attribute specifies a non-nullable value type. The
+generated binding cannot represent a native null value using that type.
+
+Use a nullable value type in `[BindAs]`, for example:
+
+```csharp
+[NullAllowed]
+[BindAs (typeof (int?))]
+[Export ("value")]
+NSNumber Value { get; set; }
+```
+
+If the native value cannot be null, remove the incorrect nullability annotation
+instead. Arrays and other reference types used in `[BindAs]` do not need a
+nullable value type. String-backed smart enums are also excluded because enum
+constants can represent native null values.
+
 <!-- 2xxx: reserved -->
 <!-- 3xxx: reserved -->
 <!-- 4xxx: reserved -->

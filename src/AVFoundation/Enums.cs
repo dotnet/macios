@@ -1101,24 +1101,25 @@ namespace AVFoundation {
 		TruncateDestinationToMovieHeaderOnly = (1 << 0),
 	}
 
+	/// <summary>Reports the result of a request to authorize access to protected content.</summary>
 	[NoiOS]
 	[NoTV]
 	[NoMacCatalyst]
 	[Native]
 	public enum AVContentAuthorizationStatus : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No content authorization request has completed yet.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The authorization request finished. This doesn't indicate whether authorization was granted.</summary>
 		Completed,
-		/// <summary>To be added.</summary>
+		/// <summary>The user canceled the authorization request.</summary>
 		Cancelled,
-		/// <summary>To be added.</summary>
+		/// <summary>The authorization request didn't finish in time.</summary>
 		TimedOut,
-		/// <summary>To be added.</summary>
+		/// <summary>The authorization request couldn't proceed because another asset was being authorized.</summary>
 		Busy,
-		/// <summary>To be added.</summary>
+		/// <summary>No authorization method was available.</summary>
 		NotAvailable,
-		/// <summary>To be added.</summary>
+		/// <summary>The authorization request failed and can't be retried successfully under the same conditions.</summary>
 		NotPossible,
 	}
 

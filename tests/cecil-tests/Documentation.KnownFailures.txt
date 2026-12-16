@@ -47395,7 +47395,6 @@ T:AVFoundation.AVComposition_AVCompositionTrackInspection
 T:AVFoundation.AVCompositionTrack
 T:AVFoundation.AVCompositionTrackFormatDescriptionReplacement
 T:AVFoundation.AVCompositionTrackSegment
-T:AVFoundation.AVContentAuthorizationStatus
 T:AVFoundation.AVContentKey
 T:AVFoundation.AVContentKeyRequest
 T:AVFoundation.AVContentKeyRequest_AVContentKeyRequestRenewal

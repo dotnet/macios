@@ -1019,19 +1019,21 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of options for use with <see cref="Foundation.NSDirectoryEnumerator" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSDirectoryEnumerationOptions : ulong {
+		/// <summary>Enumerates entries without filtering, adding post-order visits, or requesting relative URLs.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Returns subdirectories without descending into them.</summary>
 		SkipsSubdirectoryDescendants = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Returns file packages without descending into their contents.</summary>
 		SkipsPackageDescendants = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Omits hidden entries.</summary>
 		SkipsHiddenFiles = 1 << 2,
+		/// <summary>Returns each directory again after enumerating its contents.</summary>
 		[MacCatalyst (13, 1)]
 		IncludesDirectoriesPostOrder = 1 << 3,
+		/// <summary>Returns file URLs relative to the directory being enumerated.</summary>
 		[MacCatalyst (13, 1)]
 		ProducesRelativePathUrls = 1 << 4,
 	}

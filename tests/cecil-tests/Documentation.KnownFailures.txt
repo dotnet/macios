@@ -424,9 +424,6 @@ F:Foundation.NSCalendarType.Tamil
 F:Foundation.NSCalendarType.Telugu
 F:Foundation.NSCalendarType.Vietnamese
 F:Foundation.NSCalendarType.Vikram
-F:Foundation.NSDirectoryEnumerationOptions.IncludesDirectoriesPostOrder
-F:Foundation.NSDirectoryEnumerationOptions.None
-F:Foundation.NSDirectoryEnumerationOptions.ProducesRelativePathUrls
 F:Foundation.NSFileCoordinatorWritingOptions.ContentIndependentMetadataOnly
 F:Foundation.NSJsonReadingOptions.FragmentsAllowed
 F:Foundation.NSJsonReadingOptions.Json5Allowed

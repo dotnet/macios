@@ -433,7 +433,6 @@ F:Foundation.NSCocoaError.CompressionFailedError
 F:Foundation.NSCocoaError.DecompressionFailedError
 F:Foundation.NSCocoaError.XpcConnectionCodeSigningRequirementFailure
 F:Foundation.NSDataWritingOptions.FileProtectionCompleteWhenUserInactive
-F:Foundation.NSDateFormatterBehavior.Mode_10_0
 F:Foundation.NSDirectoryEnumerationOptions.IncludesDirectoriesPostOrder
 F:Foundation.NSDirectoryEnumerationOptions.None
 F:Foundation.NSDirectoryEnumerationOptions.ProducesRelativePathUrls

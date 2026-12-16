@@ -318,17 +318,17 @@ namespace Foundation {
 		Full,
 	}
 
-	/// <summary>An enumeration that can specify whether the <see cref="Foundation.NSDateFormatter" /> should behave as it did prior to OS x v10.4</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies the compatibility behavior of an <see cref="NSDateFormatter" />.</summary>
 	[Native]
 	public enum NSDateFormatterBehavior : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the default date formatter behavior.</summary>
 		Default = 0,
+		/// <summary>Uses the legacy date formatter behavior from Mac OS X 10.0.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
 		Mode_10_0 = 1000,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the Unicode date formatting behavior introduced in Mac OS X 10.4.</summary>
 		Mode_10_4 = 1040,
 	}
 

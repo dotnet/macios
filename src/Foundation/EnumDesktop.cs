@@ -132,6 +132,7 @@ namespace Foundation {
 	}
 
 	/// <summary>Controls how an Apple event is sent and how the target app may interact with the user.</summary>
+	/// <remarks>Choose at most one reply mode and one user interaction mode. Combining modes from the same group can select a different mode.</remarks>
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Native]
 	[Flags]

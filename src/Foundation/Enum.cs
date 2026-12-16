@@ -2246,15 +2246,16 @@ namespace Foundation {
 		LocalCache,
 	}
 
+	/// <summary>Specifies how an <see cref="NSMeasurementFormatter" /> chooses and displays units.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags]
 	public enum NSMeasurementFormatterUnitOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Keeps the supplied unit instead of converting to the locale's preferred unit.</summary>
 		ProvidedUnit = (1 << 0),
-		/// <summary>To be added.</summary>
+		/// <summary>Chooses a unit appropriate to the magnitude, such as kilometers instead of thousands of meters. Combine with <see cref="ProvidedUnit" /> to scale within the supplied unit's measurement system.</summary>
 		NaturalScale = (1 << 1),
-		/// <summary>To be added.</summary>
+		/// <summary>Displays the degree sign but omits the temperature unit letter, such as C or F.</summary>
 		TemperatureWithoutUnit = (1 << 2),
 	}
 

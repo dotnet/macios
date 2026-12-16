@@ -48530,7 +48530,6 @@ T:Foundation.NSMachPort
 T:Foundation.NSMassFormatter
 T:Foundation.NSMeasurement`1
 T:Foundation.NSMeasurementFormatter
-T:Foundation.NSMeasurementFormatterUnitOptions
 T:Foundation.NSMetadataItem
 T:Foundation.NSMetadataQuery
 T:Foundation.NSMetadataQueryAttributeValueTuple

@@ -2008,12 +2008,13 @@ namespace Metal {
 		CustomSamplePositions = 1 << 0,
 	}
 
+	/// <summary>Controls whether compute dispatches in a command encoder can overlap.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLDispatchType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Runs compute dispatches in the order they are encoded, without overlap.</summary>
 		Serial,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows compute dispatches to overlap. Use barriers to order dispatches with dependencies.</summary>
 		Concurrent,
 	}
 

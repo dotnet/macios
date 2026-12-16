@@ -49501,7 +49501,6 @@ T:Metal.MTLCreateDynamicLibraryCompletionHandler
 T:Metal.MTLCreateLibraryCompletionHandler
 T:Metal.MTLCreateRenderPipelineStateCompletionHandler
 T:Metal.MTLDeviceNotificationHandler
-T:Metal.MTLDispatchType
 T:Metal.MTLFunctionConstant
 T:Metal.MTLFunctionConstantValues
 T:Metal.MTLFunctionDescriptor

@@ -888,7 +888,6 @@ namespace UIKit {
 
 	// NSInteger -> UITabBarItem.h
 	/// <summary>An enumeration of predefined <see cref="UIKit.UITabBarSystemItem" />s.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UITabBarSystemItem : long {

@@ -48643,7 +48643,6 @@ T:Foundation.NSUrlSessionDataRead
 T:Foundation.NSUrlSessionDataTask
 T:Foundation.NSUrlSessionDownloadTask
 T:Foundation.NSUrlSessionHandlerTrustOverrideForUrlCallback
-T:Foundation.NSUrlSessionMultipathServiceType
 T:Foundation.NSUrlSessionStreamTask
 T:Foundation.NSUrlSessionTask
 T:Foundation.NSUrlSessionTaskMetrics

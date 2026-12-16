@@ -170,17 +170,18 @@ namespace Foundation {
 		StripDiacritics,
 	}
 
+	/// <summary>Specifies whether a URL session uses Multipath TCP and when it uses additional network paths.</summary>
 	[NoTV, NoMac]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSUrlSessionMultipathServiceType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses a single network flow. This is the default.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses a secondary path when the primary path no longer performs adequately. Requires the Multipath entitlement.</summary>
 		Handover = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Brings up a secondary path sooner than <see cref="Handover" /> when conditions such as latency or packet loss worsen. Requires the Multipath entitlement.</summary>
 		Interactive = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses multiple paths at once to increase bandwidth. This mode is for experiments on devices configured for development.</summary>
 		Aggregate = 3,
 	}
 

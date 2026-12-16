@@ -108,7 +108,6 @@ namespace UIKit {
 
 	// NSInteger -> UIBarButtonItem.h
 	/// <summary>An enumeration of the predefined <see cref="UIKit.UIBarButtonItem" />s.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIBarButtonSystemItem : long {
@@ -163,9 +162,11 @@ namespace UIKit {
 		[Deprecated (PlatformName.TvOS, 11, 0)]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 		PageCurl,
+		/// <summary>The system Close button.</summary>
 		[NoTV]
 		[MacCatalyst (13, 1)]
 		Close,
+		/// <summary>The system button for opening Writing Tools.</summary>
 		[iOS (18, 2), NoTV, MacCatalyst (18, 2)]
 		WritingTools,
 	}

@@ -963,9 +963,9 @@ namespace Metal {
 	/// <summary>The index type for an index buffer.</summary>
 	[Native]
 	public enum MTLIndexType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Each index is an unsigned 16-bit integer.</summary>
 		UInt16,
-		/// <summary>To be added.</summary>
+		/// <summary>Each index is an unsigned 32-bit integer.</summary>
 		UInt32,
 	}
 

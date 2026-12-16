@@ -81,45 +81,44 @@ namespace AudioToolbox {
 	}
 
 	/// <summary>An enumeration whose values represent properties of <see cref="AudioToolbox.AudioFileStream" />.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AudioFileStreamProperty { // UInt32 AudioFileStreamPropertyID
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the parser has reached the audio data and is ready to produce packets.</summary>
 		ReadyToProducePackets = 0x72656479,
-		/// <summary>To be added.</summary>
+		/// <summary>The container type of the stream, represented by an <see cref="AudioFileType" /> value.</summary>
 		FileFormat = 0x66666d74,
-		/// <summary>To be added.</summary>
+		/// <summary>An <see cref="AudioStreamBasicDescription" /> describing the audio data format.</summary>
 		DataFormat = 0x64666d74,
-		/// <summary>To be added.</summary>
+		/// <summary>The formats into which the audio data can be decoded.</summary>
 		FormatList = 0x666c7374,
-		/// <summary>To be added.</summary>
+		/// <summary>The codec-specific configuration bytes needed to decode the audio data, if present.</summary>
 		MagicCookieData = 0x6d676963,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of bytes of audio data in the stream.</summary>
 		AudioDataByteCount = 0x62636e74,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of audio packets in the stream.</summary>
 		AudioDataPacketCount = 0x70636e74,
-		/// <summary>To be added.</summary>
+		/// <summary>The size in bytes of the largest audio packet in the stream.</summary>
 		MaximumPacketSize = 0x70737a65,
-		/// <summary>To be added.</summary>
+		/// <summary>The byte offset from the start of the stream to the start of the audio data.</summary>
 		DataOffset = 0x646f6666,
-		/// <summary>To be added.</summary>
+		/// <summary>The layout of the audio channels.</summary>
 		ChannelLayout = 0x636d6170,
-		/// <summary>To be added.</summary>
+		/// <summary>Converts a packet index to the index of its first frame.</summary>
 		PacketToFrame = 0x706b6672,
-		/// <summary>To be added.</summary>
+		/// <summary>Converts a frame index to a packet index and a frame offset within that packet.</summary>
 		FrameToPacket = 0x6672706b,
-		/// <summary>To be added.</summary>
+		/// <summary>Converts a packet index to a byte offset in the audio data. The result may be an estimate.</summary>
 		PacketToByte = 0x706b6279,
-		/// <summary>To be added.</summary>
+		/// <summary>Converts a byte offset in the audio data to a packet index and a byte offset within that packet. The packet index may be an estimate.</summary>
 		ByteToPacket = 0x6279706b,
-		/// <summary>To be added.</summary>
+		/// <summary>The counts of valid, priming, and remainder frames for file formats that support a packet table.</summary>
 		PacketTableInfo = 0x706e666f,
-		/// <summary>To be added.</summary>
+		/// <summary>An upper bound on packet size in bytes.</summary>
 		PacketSizeUpperBound = 0x706b7562,
-		/// <summary>To be added.</summary>
+		/// <summary>The average number of bytes per packet. If the bit rate varies and no packet table is available, this is a running average of the packets parsed so far.</summary>
 		AverageBytesPerPacket = 0x61627070,
-		/// <summary>To be added.</summary>
+		/// <summary>The audio bit rate in bits per second.</summary>
 		BitRate = 0x62726174,
-		/// <summary>To be added.</summary>
+		/// <summary>A dictionary of metadata about the stream's audio content.</summary>
 		InfoDictionary = 0x696e666f,
 	}
 

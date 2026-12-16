@@ -1422,23 +1422,25 @@ namespace Metal {
 	}
 #endif
 
-	/// <summary>Options relating to argument information in the creation of a pipeline.</summary>
+	/// <summary>Controls pipeline reflection and whether pipeline creation can proceed on a binary archive miss.</summary>
 	[Native]
 	[Flags]
 	public enum MTLPipelineOption : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the default pipeline creation behavior without requesting reflection.</summary>
 		None,
 #if !XAMCORE_5_0
-		/// <summary>To be added.</summary>
+		/// <summary>Requests reflection for shader arguments. Use <see cref="BindingInfo" /> instead.</summary>
 		[Deprecated (PlatformName.iOS, 18, 0, message: "Use 'BindingInfo' instead.")]
 		[Deprecated (PlatformName.TvOS, 18, 0, message: "Use 'BindingInfo' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 18, 0, message: "Use 'BindingInfo' instead.")]
 		[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'BindingInfo' instead.")]
 		ArgumentInfo = 1 << 0,
 #endif
+		/// <summary>Requests reflection for shader resource bindings.</summary>
 		BindingInfo = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Includes the layout and types of buffer data in pipeline reflection.</summary>
 		BufferTypeInfo,
+		/// <summary>Fails pipeline creation if Metal cannot find a required function in the binary archives instead of compiling it.</summary>
 		[iOS (14, 0)]
 		[TV (14, 0)]
 		[MacCatalyst (14, 0)]

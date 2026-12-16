@@ -15,6 +15,14 @@ namespace MonoTouchFixtures.AudioToolbox {
 	public class AudioComponentTest {
 
 		[Test]
+		public void CreateConverterMultiSplitter ()
+		{
+			var description = AudioComponentDescription.CreateConverter (AudioTypeConverter.MultiSplitter);
+			Assert.That (description.ComponentType, Is.EqualTo (AudioComponentType.Mixer));
+			Assert.That (description.ComponentSubType, Is.EqualTo (AudioUnitSubType.MultiSplitter));
+		}
+
+		[Test]
 		public void GetSetComponentList ()
 		{
 			TestRuntime.AssertXcodeVersion (9, 0);

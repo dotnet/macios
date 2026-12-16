@@ -1607,24 +1607,32 @@ namespace Metal {
 		/// <summary>Indicates version 2.0.</summary>
 		[MacCatalyst (13, 1)]
 		v2_0 = (2 << 16),
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates Metal Shading Language version 2.1.</summary>
 		[MacCatalyst (13, 1)]
 		v2_1 = (2 << 16) + 1,
+		/// <summary>Indicates Metal Shading Language version 2.2.</summary>
 		[MacCatalyst (13, 1)]
 		v2_2 = (2 << 16) + 2,
+		/// <summary>Indicates Metal Shading Language version 2.3.</summary>
 		[iOS (14, 0), TV (14, 0)]
 		[MacCatalyst (14, 0)]
 		v2_3 = (2 << 16) + 3,
+		/// <summary>Indicates Metal Shading Language version 2.4.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		v2_4 = (2uL << 16) + 4,
+		/// <summary>Indicates Metal Shading Language version 3.0.</summary>
 		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
 		v3_0 = (3uL << 16) + 0,
+		/// <summary>Indicates Metal Shading Language version 3.1.</summary>
 		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
 		v3_1 = (3uL << 16) + 1,
+		/// <summary>Indicates Metal Shading Language version 3.2.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		v3_2 = (3ul << 16) + 2,
+		/// <summary>Indicates Metal Shading Language version 4.0.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		v4_0 = (4uL << 16) + 0,
+		/// <summary>Indicates Metal Shading Language version 4.1.</summary>
 		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
 		v4_1 = (4uL << 16) + 1,
 	}

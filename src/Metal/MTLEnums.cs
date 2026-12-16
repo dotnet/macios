@@ -1694,16 +1694,17 @@ namespace Metal {
 		Max,
 	}
 
+	/// <summary>Specifies the color returned for out-of-range coordinates in clamp-to-border-color address mode.</summary>
 	[TV (16, 0)]
 	[iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum MTLSamplerBorderColor : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Returns black with an alpha of zero.</summary>
 		TransparentBlack = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Returns black with an alpha of one.</summary>
 		OpaqueBlack = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Returns white with an alpha of one.</summary>
 		OpaqueWhite = 2,
 	}
 

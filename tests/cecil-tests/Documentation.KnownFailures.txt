@@ -49547,7 +49547,6 @@ T:Metal.MTLResourceStatePassDescriptor
 T:Metal.MTLResourceStatePassSampleBufferAttachmentDescriptor
 T:Metal.MTLResourceStatePassSampleBufferAttachmentDescriptorArray
 T:Metal.MTLResourceViewPoolDescriptor
-T:Metal.MTLSamplerBorderColor
 T:Metal.MTLSharedEventHandle
 T:Metal.MTLSharedEventListener
 T:Metal.MTLSharedEventNotificationBlock

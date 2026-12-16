@@ -2578,7 +2578,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates the various interface sizes.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIUserInterfaceSizeClass : long {

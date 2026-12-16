@@ -2264,7 +2264,6 @@ namespace UIKit {
 
 	// NSInteger -> UIAttachmentBehavior.h
 	/// <summary>An enumeration whose values specify whether a <see cref="UIKit.UIAttachmentBehavior" /> is anchored to a fixed point or to an <see cref="UIKit.IUIDynamicItem" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIAttachmentBehaviorType : long {

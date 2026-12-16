@@ -2567,7 +2567,6 @@ namespace UIKit {
 
 	// NSInteger -> UIInputView.h
 	/// <summary>An enumeration whose value specify the blurring and tinting effects applied to a <see cref="UIKit.UIInputView" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIInputViewStyle : long {

@@ -230,7 +230,9 @@ them instead of staging everything.
 Unless fast-tracking, run the smallest relevant tests for the actual source
 changes and adaptations. For every backport, compare the final diff with the
 source and verify prerequisite order, no unresolved conflicts, and no unrelated
-changes.
+changes. Unless fast-tracking, fetch the actual PR base before you request or
+start the validation build, and verify it is an ancestor of HEAD. If it moved
+ahead, ask for permission to rebase before building.
 
 ### Review findings that also affect main
 
@@ -249,7 +251,8 @@ user choose:
   so it is backported later too. Continue the backport without the fix and
   link the follow-up work in the backport PR description. If the problem is in
   a submodule or external dependency, fix it in that repository, then create
-  the labeled macios PR that updates `main` to use the fix.
+  the labeled macios PR that updates `main` to use the fix. That session asks
+  for push/PR approval itself, as described in step 6.
 - **Fix only in the backport:** apply a scoped fix in this backport PR and
   explain in its description why it differs from the source. This may be right
   when the problem only matters on the release branch.
@@ -264,6 +267,11 @@ A request to implement backports does not by itself authorize a push or PR
 creation. Without that authorization, leave committed branches ready and report
 them.
 
+When a session needs the user's approval to push or create a PR (a backport
+child, or a follow-up session for main), it asks the user directly with
+`ask_user` once its work is ready. Do not ask the coordinator to relay the
+approval: answers to `ask_user` forms can't be relayed with verified provenance.
+
 If PR creation was requested, use the title and description from step 4. For
 fast-track backports, skip local reviews and publish without asking the user to
 confirm or edit the title and description. For all other backports, follow the
@@ -273,7 +281,7 @@ build lock. If the user changes the title, confirm the deviation from the
 exact-title requirement.
 
 Before publishing, fetch the actual PR base and verify it is an ancestor of
-HEAD. If it moved ahead, stop and request a rebase; do not merge or rebase without
+HEAD again, since it may have moved during validation. If it moved ahead, stop and request a rebase; do not merge or rebase without
 permission.
 
 Never force-push. Push explicitly to the matching feature branch in the upstream

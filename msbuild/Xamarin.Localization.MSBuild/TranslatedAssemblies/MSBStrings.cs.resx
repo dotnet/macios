@@ -495,7 +495,7 @@
         <value>  Přeskakuje se sestavení architektury: {0}</value>
     </data>
   <data name="M0169" xml:space="preserve">
-        <value>Upravená cesta z {0} na {1}
+        <value>Cesta se upravila z {0} na {1}.
         </value>
     </data>
   <data name="E0169" xml:space="preserve">
@@ -1038,14 +1038,14 @@
         </comment>
     </data>
   <data name="W7121" xml:space="preserve">
-        <value>Unable to parse the value '{0}' for the property '{1}'. Falling back to the default value (number of processors / 2).</value>
+        <value>Nelze analyzovat '{0}' hodnoty pro vlastnost '{1}'. Návrat na výchozí hodnotu (počet procesorů / 2).</value>
         <comment>
             {0}: a developer-supplied property value.
             {1}: name of the property (do not translate)
         </comment>
     </data>
   <data name="W7122" xml:space="preserve">
-        <value>The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2).</value>
+        <value>Hodnota '{0}' vlastnosti '{1}' musí být -1 nebo kladné celé číslo. Návrat na výchozí hodnotu (počet procesorů / 2).</value>
         <comment>
             {0}: a developer-supplied property value.
             {1}: name of the property (do not translate)
@@ -1481,12 +1481,12 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
         <value>Generátor vazeb selhal z neznámých důvodů. Nahlaste prosím problém na https://github.com/dotnet/macios/issues/new/choose.</value>
     </data>
   <data name="E7203" xml:space="preserve">
-        <value>The Objective-C class '{0}' could not be linked. A call to Class.GetHandle was replaced with a direct reference to this class because InlineClassGetHandle is enabled. If the class should be looked up at runtime instead, see https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle for configuration options.</value>
+        <value>Třídu {0} jazyka Objective-C se nepodařilo slinkovat. Volání Class.GetHandle se nahradilo přímým odkazem na tuto třídu, protože je povolená možnost InlineClassGetHandle. Pokud se má třída místo toho vyhledat za běhu, možnosti konfigurace najdete na adrese https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle.</value>
         <comment>Shown when an undefined Objective-C class is referenced from inlined-class-gethandle.o.
 {0} - The Objective-C class name. Do not translate Class.GetHandle, InlineClassGetHandle, or the URL.</comment>
     </data>
   <data name="E7204" xml:space="preserve">
-        <value>The native framework reference '{0}' must be a path to a .framework directory or its library. To link a system framework, use LinkerArgument items instead: '-framework' followed by the framework name.</value>
+        <value>Odkaz na nativní framework {0} musí být cestou k adresáři .framework nebo k jeho knihovně. K linkování systémového frameworku použijte místo toho položky LinkerArgument: za argument -framework uveďte název frameworku.</value>
         <comment>Shown when a NativeReference with Kind=Framework does not point to a framework.
 {0} - The invalid native reference.
 Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
@@ -1496,41 +1496,52 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>
     </data>
   <data name="E7229" xml:space="preserve">
-        <value>The CodesignItem path '{0}' and FilePattern '{1}' must be relative paths without '..' segments.</value>
+        <value>Cesta {0} a hodnota FilePattern {1} položky CodesignItem nesmějí obsahovat segmenty .. a obě musí být relativní.</value>
         <comment>{0} - The CodesignItem Include path.
 {1} - Its FilePattern metadata.</comment>
     </data>
   <data name="E7230" xml:space="preserve">
-        <value>The CodesignItem file '{0}' does not exist. To search a directory, specify FilePattern metadata.</value>
+        <value>Soubor CodesignItem '{0}' neexistuje. Pokud chcete hledat v adresáři, zadejte metadata FilePattern.</value>
         <comment>{0} - The file to sign.</comment>
     </data>
   <data name="E7231" xml:space="preserve">
-        <value>The CodesignItem search directory '{0}' does not exist.</value>
+        <value>Vyhledávací adresář {0} položky CodesignItem neexistuje.</value>
         <comment>{0} - The directory to search for files to sign.</comment>
     </data>
   <data name="E7232" xml:space="preserve">
-        <value>The CodesignItem file '{0}' is not a Mach-O executable, dynamic library, or loadable bundle.</value>
+        <value>Soubor {0} položky CodesignItem není spustitelný soubor Mach-O, dynamická knihovna ani načitatelný balíček.</value>
         <comment>{0} - The unsupported file to sign.</comment>
     </data>
   <data name="E7233" xml:space="preserve">
-        <value>The CodesignItem path '{0}' is outside its app bundle '{1}' and cannot be signed.</value>
+        <value>Položku CodesignItem s cestou {0} nelze podepsat, protože je mimo její sadu prostředků aplikace {1}.</value>
         <comment>{0} - The path that would escape the owning app bundle.
 {1} - The owning app bundle.</comment>
     </data>
   <data name="E7234" xml:space="preserve">
-        <value>The CodesignItem FilePattern '{0}' is not a valid MSBuild wildcard pattern.</value>
+        <value>Hodnota FilePattern {0} položky CodesignItem není platný vzor se zástupnými znaky pro MSBuild.</value>
         <comment>{0} - The invalid wildcard pattern.</comment>
     </data>
   <data name="E7235" xml:space="preserve">
-        <value>Could not read the CodesignItem file '{0}': {1}</value>
+        <value>Nelze přečíst soubor CodesignItem '{0}': {1}</value>
         <comment>{0} - The file being inspected for signing.
 {1} - The error message.</comment>
     </data>
   <data name="E7238" xml:space="preserve">
-        <value>Could not copy the file '{0}' to '{1}': {2}</value>
+        <value>Nepodařilo se zkopírovat soubor {0} do {1}: {2}</value>
         <comment>Shown when copying an asset catalog file fails.
 {0} - The source file path.
 {1} - The destination file path.
 {2} - The error message.</comment>
+    </data>
+  <data name="W7239" xml:space="preserve">
+        <value>The '{0}' value '{1}' in Info.plist refers to a directory that does not exist.</value>
+        <comment>Shown when an app icon or launch image directory specified in Info.plist does not exist.
+{0} - The Info.plist key (XSAppIconAssets or XSLaunchImageAssets): don't translate.
+{1} - The path to the missing directory.</comment>
+    </data>
+  <data name="W7277" xml:space="preserve">
+        <value>Trimming the assembly '{0}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly.</value>
+        <comment>Shown when the partial-static registrar disables trimming of the platform assembly.
+{0} - The name of the platform assembly. Do not translate 'partial-static'.</comment>
     </data>
 </root>

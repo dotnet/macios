@@ -252,7 +252,7 @@
 {2} - Further detail about the failure.</comment>
     </data>
   <data name="W0095" xml:space="preserve">
-        <value>altool の出力を解析できませんでした: {0}.
+        <value>altool の出力を解析できませんでした: {0}。
             出力: {1}</value>
     </data>
   <!-- E0096: not used anymore -->
@@ -313,7 +313,7 @@
         <value>{0} がコード {1} で終了しました</value>
     </data>
   <data name="E0118" xml:space="preserve">
-        <value>{0} がコード {1} で終了しました: 
+        <value>{0} がコード {1} で終了しました:
 {2}</value>
     </data>
   <data name="M0119" xml:space="preserve">
@@ -462,7 +462,7 @@
         <value>{0} 値の取得はサポートされていません。</value>
     </data>
   <data name="E0158" xml:space="preserve">
-        <value>ファイル '{0}' は存在しません。</value>
+        <value>ファイル '{0}' が存在しません。</value>
     </data>
   <data name="E0159" xml:space="preserve">
         <value>ファイル '{0}' が '{1}' と競合しています。</value>
@@ -981,7 +981,7 @@
         <value>zip ファイル '{0}' が存在しません。</value>
     </data>
   <data name="W7108" xml:space="preserve">
-        <value>ファイル '{0}' は存在しません。</value>
+        <value>ファイル '{0}' が存在しません。</value>
     </data>
   <data name="W7109" xml:space="preserve">
         <value>項目'{0}' をネイティブ参照として処理できません: 不明な型です。</value>
@@ -990,7 +990,7 @@
         <value>xcframework '{1}' から Info.plist '{0}' を読み込めませんでした。</value>
     </data>
   <data name="W7111" xml:space="preserve">
-        <value>ディレクトリ '{0}' が存在しません。</value>
+        <value>ディレクトリ '{0}' は存在しません。</value>
     </data>
   <data name="E7112" xml:space="preserve">
         <value>zip ファイル '{1}' にファイルまたはディレクトリ '{0}' が見つかりませんでした。</value>
@@ -1038,14 +1038,14 @@
         </comment>
     </data>
   <data name="W7121" xml:space="preserve">
-        <value>Unable to parse the value '{0}' for the property '{1}'. Falling back to the default value (number of processors / 2).</value>
+        <value>プロパティ '{1}' の値 '{0}' を解析できませんでした。既定値 (プロセッサ数 / 2) にフォールバックしています。</value>
         <comment>
             {0}: a developer-supplied property value.
             {1}: name of the property (do not translate)
         </comment>
     </data>
   <data name="W7122" xml:space="preserve">
-        <value>The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2).</value>
+        <value>プロパティ '{1}' の値 '{0}' は -1 または正の整数である必要があります。既定値 (プロセッサ数 / 2) にフォールバックします。</value>
         <comment>
             {0}: a developer-supplied property value.
             {1}: name of the property (do not translate)
@@ -1481,12 +1481,12 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
         <value>バインド ジェネレーターが不明な理由で失敗しました。https://github.com/dotnet/macios/issues/new/choose で問題を報告してください。</value>
     </data>
   <data name="E7203" xml:space="preserve">
-        <value>The Objective-C class '{0}' could not be linked. A call to Class.GetHandle was replaced with a direct reference to this class because InlineClassGetHandle is enabled. If the class should be looked up at runtime instead, see https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle for configuration options.</value>
+        <value>Objective-C クラス '{0}' をリンクできませんでした。InlineClassGetHandle が有効になっているため、Class.GetHandle の呼び出しはこのクラスへの直接参照に置き換えられました。代わりに実行時にクラスを検索する必要がある場合は、https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle で構成オプションを参照してください。</value>
         <comment>Shown when an undefined Objective-C class is referenced from inlined-class-gethandle.o.
 {0} - The Objective-C class name. Do not translate Class.GetHandle, InlineClassGetHandle, or the URL.</comment>
     </data>
   <data name="E7204" xml:space="preserve">
-        <value>The native framework reference '{0}' must be a path to a .framework directory or its library. To link a system framework, use LinkerArgument items instead: '-framework' followed by the framework name.</value>
+        <value>ネイティブ フレームワーク参照 '{0}' は、.framework ディレクトリまたはそのライブラリへのパスである必要があります。システム フレームワークをリンクするには、代わりに LinkerArgument 項目を使用します: '-framework' に続けてフレームワーク名を指定します。</value>
         <comment>Shown when a NativeReference with Kind=Framework does not point to a framework.
 {0} - The invalid native reference.
 Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
@@ -1496,41 +1496,52 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>
     </data>
   <data name="E7229" xml:space="preserve">
-        <value>The CodesignItem path '{0}' and FilePattern '{1}' must be relative paths without '..' segments.</value>
+        <value>CodesignItem のパス '{0}' と FilePattern '{1}' は、'..' セグメントを含まない相対パスである必要があります。</value>
         <comment>{0} - The CodesignItem Include path.
 {1} - Its FilePattern metadata.</comment>
     </data>
   <data name="E7230" xml:space="preserve">
-        <value>The CodesignItem file '{0}' does not exist. To search a directory, specify FilePattern metadata.</value>
+        <value>CodesignItem ファイル '{0}' が存在しません。ディレクトリを検索するには、FilePattern メタデータを指定します。</value>
         <comment>{0} - The file to sign.</comment>
     </data>
   <data name="E7231" xml:space="preserve">
-        <value>The CodesignItem search directory '{0}' does not exist.</value>
+        <value>CodesignItem 検索ディレクトリ '{0}' が存在しません。</value>
         <comment>{0} - The directory to search for files to sign.</comment>
     </data>
   <data name="E7232" xml:space="preserve">
-        <value>The CodesignItem file '{0}' is not a Mach-O executable, dynamic library, or loadable bundle.</value>
+        <value>CodesignItem ファイル '{0}' は、Mach-O 実行可能ファイル、ダイナミック ライブラリ、または読み込み可能なバンドルではありません。</value>
         <comment>{0} - The unsupported file to sign.</comment>
     </data>
   <data name="E7233" xml:space="preserve">
-        <value>The CodesignItem path '{0}' is outside its app bundle '{1}' and cannot be signed.</value>
+        <value>CodesignItem パス '{0}' はアプリ バンドル '{1}' 外にあるため、署名できません。</value>
         <comment>{0} - The path that would escape the owning app bundle.
 {1} - The owning app bundle.</comment>
     </data>
   <data name="E7234" xml:space="preserve">
-        <value>The CodesignItem FilePattern '{0}' is not a valid MSBuild wildcard pattern.</value>
+        <value>CodesignItem FilePattern '{0}' は、有効な MSBuild ワイルドカード パターンではありません。</value>
         <comment>{0} - The invalid wildcard pattern.</comment>
     </data>
   <data name="E7235" xml:space="preserve">
-        <value>Could not read the CodesignItem file '{0}': {1}</value>
+        <value>CodesignItem ファイル '{0}' を読み取れませんでした: {1}</value>
         <comment>{0} - The file being inspected for signing.
 {1} - The error message.</comment>
     </data>
   <data name="E7238" xml:space="preserve">
-        <value>Could not copy the file '{0}' to '{1}': {2}</value>
+        <value>ファイル '{0}' を '{1}' にコピーできませんでした: {2}</value>
         <comment>Shown when copying an asset catalog file fails.
 {0} - The source file path.
 {1} - The destination file path.
 {2} - The error message.</comment>
+    </data>
+  <data name="W7239" xml:space="preserve">
+        <value>The '{0}' value '{1}' in Info.plist refers to a directory that does not exist.</value>
+        <comment>Shown when an app icon or launch image directory specified in Info.plist does not exist.
+{0} - The Info.plist key (XSAppIconAssets or XSLaunchImageAssets): don't translate.
+{1} - The path to the missing directory.</comment>
+    </data>
+  <data name="W7277" xml:space="preserve">
+        <value>Trimming the assembly '{0}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly.</value>
+        <comment>Shown when the partial-static registrar disables trimming of the platform assembly.
+{0} - The name of the platform assembly. Do not translate 'partial-static'.</comment>
     </data>
 </root>

@@ -1610,7 +1610,6 @@ namespace UIKit {
 
 	// NSUInteger -> UIPopoverController.h
 	/// <summary>An enumeration of the corners of a rectangle.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum UIRectCorner : ulong {

@@ -531,8 +531,7 @@ namespace AVFoundation {
 		Deinterlace,
 	}
 
-	/// <summary>An enumeration whose values specify optional audio behaviors.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Options reported when an audio session interruption ends.</summary>
 	// Not deprecated in headers on macOS
 	[Deprecated (PlatformName.iOS, 27, 0, message: "Use 'AVAudioSession.ResumptionRecommendationNotification' instead.")]
 	[Deprecated (PlatformName.TvOS, 27, 0, message: "Use 'AVAudioSession.ResumptionRecommendationNotification' instead.")]
@@ -542,7 +541,7 @@ namespace AVFoundation {
 	[Native]
 	// NSUInteger - AVAudioSession.h
 	public enum AVAudioSessionInterruptionOptions : ulong {
-		/// <summary>Interupption has ended and the app can resumes its audio session.</summary>
+		/// <summary>The interruption ended, and the system recommends resuming playback.</summary>
 		ShouldResume = 1,
 	}
 

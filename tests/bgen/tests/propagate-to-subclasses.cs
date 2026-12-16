@@ -103,11 +103,13 @@ namespace Propagation {
 	}
 
 	[Protocol]
+	[Model]
 	[BaseType (typeof (RootStaticProtocol))]
 	interface StaticProtocol {
 	}
 
 	[Protocol]
+	[Model]
 	[BaseType (typeof (NSObject))]
 	interface RootStaticProtocol {
 		[PropagateToSubclasses]
@@ -156,18 +158,22 @@ namespace Propagation {
 	}
 
 	[Protocol]
+	[Model]
 	[BaseType (typeof (RootValueProtocol))]
 	interface ValueProtocol {
 	}
 
 	[Protocol]
+	[Model]
 	[BaseType (typeof (NSObject))]
 	interface RootValueProtocol {
+		[PropagateToSubclasses]
 		[NoTV]
 		[Static]
 		[Export ("protocolValue")]
 		int Value { get; }
 
+		[PropagateToSubclasses]
 		[NoTV]
 		[Static]
 		[Export ("protocolSupportsValue:")]

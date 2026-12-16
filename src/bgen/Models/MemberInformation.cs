@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using System.Reflection;
 using Foundation;
 
@@ -126,7 +125,7 @@ public class MemberInformation {
 		// also inlined in any of the base classes.
 		if (mi.DeclaringType != type) {
 			for (var baseType = ReflectionExtensions.GetBaseType (type, generator); baseType != Generator.TypeCache.System_Object; baseType = ReflectionExtensions.GetBaseType (baseType, generator)) {
-				if (is_static && (baseType == mi.DeclaringType || baseType.GetInterfaces ().Contains (mi.DeclaringType)))
+				if (is_static && Generator.MemberBelongsToType (mi.DeclaringType!, baseType))
 					is_new = true;
 				foreach (var baseMethod in gather.GetTypeContractMethods (baseType)) {
 					if (baseMethod.DeclaringType != baseType && baseMethod == mi) {

@@ -45,59 +45,58 @@ using AudioQueueTimelineRef = System.IntPtr;
 namespace AudioToolbox {
 
 	/// <summary>An enumeration whose values specify the status of an audio queue.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AudioQueueStatus { // Implictly cast to OSType 
-		/// <summary>To be added.</summary>
+		/// <summary>The operation succeeded.</summary>
 		Ok = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The buffer does not belong to this queue.</summary>
 		InvalidBuffer = -66687,
-		/// <summary>To be added.</summary>
+		/// <summary>The buffer contains no audio data.</summary>
 		BufferEmpty = -66686,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation cannot proceed because the queue is being disposed of asynchronously.</summary>
 		DisposalPending = -66685,
-		/// <summary>To be added.</summary>
+		/// <summary>The property identifier is invalid.</summary>
 		InvalidProperty = -66684,
-		/// <summary>To be added.</summary>
+		/// <summary>The size of the property data is invalid.</summary>
 		InvalidPropertySize = -66683,
-		/// <summary>To be added.</summary>
+		/// <summary>The parameter identifier is invalid.</summary>
 		InvalidParameter = -66682,
-		/// <summary>To be added.</summary>
+		/// <summary>The queue could not start.</summary>
 		CannotStart = -66681,
-		/// <summary>To be added.</summary>
+		/// <summary>The queue's audio device is missing or incorrectly configured.</summary>
 		InvalidDevice = -66680,
-		/// <summary>To be added.</summary>
+		/// <summary>The buffer cannot be freed while it is enqueued.</summary>
 		BufferInQueue = -66679,
-		/// <summary>To be added.</summary>
+		/// <summary>The queue is running when the operation requires it to be stopped, or vice versa.</summary>
 		InvalidRunState = -66678,
-		/// <summary>To be added.</summary>
+		/// <summary>An input-only operation was attempted on an output queue, or vice versa.</summary>
 		InvalidQueueType = -66677,
-		/// <summary>To be added.</summary>
+		/// <summary>The caller does not have permission to perform the operation.</summary>
 		Permissions = -66676,
-		/// <summary>To be added.</summary>
+		/// <summary>The property value is invalid.</summary>
 		InvalidPropertyValue = -66675,
-		/// <summary>To be added.</summary>
+		/// <summary>The queue's converter could not process the requested number of frames during priming.</summary>
 		PrimeTimedOut = -66674,
-		/// <summary>To be added.</summary>
+		/// <summary>The required codec was not found.</summary>
 		CodecNotFound = -66673,
-		/// <summary>To be added.</summary>
+		/// <summary>Access to the required codec is not permitted.</summary>
 		InvalidCodecAccess = -66672,
-		/// <summary>To be added.</summary>
+		/// <summary>The audio server exited, invalidating the queue.</summary>
 		QueueInvalidated = -66671,
-		/// <summary>To be added.</summary>
+		/// <summary>The queue already has a processing tap. Only one tap is allowed per queue.</summary>
 		TooManyTaps = -66670,
-		/// <summary>To be added.</summary>
+		/// <summary>Source audio was requested outside the processing tap callback.</summary>
 		InvalidTapContext = -66669,
-		/// <summary>To be added.</summary>
+		/// <summary>Recorded audio was lost because no buffer was enqueued to receive it.</summary>
 		RecordUnderrun = -66668,
-		/// <summary>To be added.</summary>
+		/// <summary>Queue time was requested from a processing tap that is not on an output queue.</summary>
 		InvalidTapType = -66667,
-		/// <summary>To be added.</summary>
+		/// <summary>A buffer was enqueued while the queue was being reset, stopped, or disposed of.</summary>
 		EnqueueDuringReset = -66632,
-		/// <summary>To be added.</summary>
+		/// <summary>The queue is in offline mode when the operation requires it to be online, or vice versa.</summary>
 		InvalidOfflineMode = -66626,
-		/// <summary>To be added.</summary>
+		/// <summary>An input buffer was enqueued again before the queue returned it.</summary>
 		BufferEnqueuedTwice = -66666,
-		/// <summary>To be added.</summary>
+		/// <summary>The queue could not start because reconfiguration was in progress. Retry after a short delay.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("maccatalyst")]
@@ -105,15 +104,15 @@ namespace AudioToolbox {
 		CannotStartYet = -66665,
 
 		// There is countless of not well documented error codes returned
-		/// <summary>To be added.</summary>
+		/// <summary>The audio queue has stopped.</summary>
 		QueueStopped = 0x73746f70,  // 'stop'
-		/// <summary>To be added.</summary>
+		/// <summary>The audio data format is not supported.</summary>
 		DataFormatError = 0x666d743f,   // 'fmt?'
-		/// <summary>To be added.</summary>
+		/// <summary>The property is not supported.</summary>
 		UnsupportedProperty = 0x70726F70,  // 'prop'
 
 		// From kAudio_
-		/// <summary>To be added.</summary>
+		/// <summary>An argument to the operation is invalid.</summary>
 		GeneralParamError = -50,
 	}
 

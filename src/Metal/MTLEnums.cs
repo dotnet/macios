@@ -232,7 +232,7 @@ namespace Metal {
 	public enum MTLSamplerAddressMode : ulong {
 		/// <summary>Uses the nearest edge texel for coordinates outside the texture.</summary>
 		ClampToEdge = 0,
-		/// <summary>Mirrors negative coordinates into the texture range, then clamps to the nearest edge.</summary>
+		/// <summary>Mirrors the texture for coordinates between -1 and 1 and clamps to the edge outside that range.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		MirrorClampToEdge = 1,

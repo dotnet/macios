@@ -257,17 +257,16 @@ namespace AudioToolbox {
 	}
 
 	/// <summary>An enumeration whose values specify the Time Pitch algorithm. Used with <see cref="AudioToolbox.AudioQueueProperty.TimePitchAlgorithm" />.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AudioQueueTimePitchAlgorithm : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Use the highest-quality algorithm, suitable for music. This is the most computationally expensive option and the default on macOS.</summary>
 		Spectral = 0x73706563,                  // spec
-		/// <summary>To be added.</summary>
+		/// <summary>Use a less computationally expensive algorithm suitable for voice.</summary>
 		TimeDomain = 0x7469646f,                // tido
 #if !MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>Use a low-cost, zero-latency algorithm suitable for brief fast-forward or rewind effects or low-quality voice. This is the default on iOS.</summary>
 		LowQualityZeroLatency = 0x6c717a6c,     // lqzl
 #endif
-		/// <summary>To be added.</summary>
+		/// <summary>Use a high-quality algorithm that changes pitch along with playback speed.</summary>
 		Varispeed = 0x76737064,                 // vspd
 	}
 

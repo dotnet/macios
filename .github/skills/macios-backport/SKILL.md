@@ -199,9 +199,9 @@ expected-file conflicts rule out the fast track. Omitting cleanly applied
 expected files for an ignored fixture does not.
 For fast-track backports, skip the local build, regeneration, and tests below.
 
-For all other backports, first fetch the actual PR base before you request or
-start the build, and verify it is an ancestor of HEAD. If it moved ahead, ask
-the user for permission to rebase before building. Then build and install the
+For all other backports, fetch the actual PR base before you request or start
+the build, and verify it is an ancestor of HEAD. If it moved ahead, ask the
+user for permission to rebase before building. Then build and install the
 SDK for the target branch using that branch's repository instructions, not
 binaries from main or another worktree. Both `make all` and `make install` are
 required for an incremental build. Use a clean build when switching release

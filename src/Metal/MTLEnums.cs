@@ -390,7 +390,7 @@ namespace Metal {
 		FloatRgb9E5 = 55,
 	}
 
-	/// <summary>The format used by pixels, including color, depth, compression technigue, and data type for components.</summary>
+	/// <summary>Specifies how a texture stores color, depth, or stencil data.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLPixelFormat : ulong {
@@ -543,72 +543,72 @@ namespace Metal {
 		RGBA32Sint = 124,
 		/// <summary>Indicates a format with 4 32-bit floating point channels.</summary>
 		RGBA32Float = 125,
-		/// <summary>To be added.</summary>
+		/// <summary>BC1-compressed RGB with optional one-bit alpha.</summary>
 		[NoTV]
 		[NoiOS]
 		[NoMacCatalyst]
 		BC1RGBA = 130,
-		/// <summary>To be added.</summary>
+		/// <summary>BC1-compressed sRGB with optional one-bit alpha.</summary>
 		[NoTV]
 		[NoiOS]
 		[NoMacCatalyst]
 		BC1_RGBA_sRGB = 131,
-		/// <summary>To be added.</summary>
+		/// <summary>BC2-compressed RGB with explicit 4-bit alpha.</summary>
 		[NoTV]
 		[NoiOS]
 		[NoMacCatalyst]
 		BC2RGBA = 132,
-		/// <summary>To be added.</summary>
+		/// <summary>BC2-compressed sRGB with explicit 4-bit alpha.</summary>
 		[NoTV]
 		[NoiOS]
 		[NoMacCatalyst]
 		BC2_RGBA_sRGB = 133,
-		/// <summary>To be added.</summary>
+		/// <summary>BC3-compressed RGB with interpolated alpha.</summary>
 		[NoTV]
 		[NoiOS]
 		[NoMacCatalyst]
 		BC3RGBA = 134,
-		/// <summary>To be added.</summary>
+		/// <summary>BC3-compressed sRGB with interpolated alpha.</summary>
 		[NoTV]
 		[NoiOS]
 		[NoMacCatalyst]
 		BC3_RGBA_sRGB = 135,
-		/// <summary>To be added.</summary>
+		/// <summary>BC4-compressed red data with unsigned normalized values.</summary>
 		[NoTV]
 		[NoiOS]
 		[NoMacCatalyst]
 		BC4_RUnorm = 140,
-		/// <summary>To be added.</summary>
+		/// <summary>BC4-compressed red data with signed normalized values.</summary>
 		[NoTV]
 		[NoiOS]
 		[NoMacCatalyst]
 		BC4_RSnorm = 141,
-		/// <summary>To be added.</summary>
+		/// <summary>BC5-compressed red and green data with unsigned normalized values.</summary>
 		[NoTV]
 		[NoiOS]
 		[NoMacCatalyst]
 		BC5_RGUnorm = 142,
-		/// <summary>To be added.</summary>
+		/// <summary>BC5-compressed red and green data with signed normalized values.</summary>
 		[NoTV]
 		[NoiOS]
 		[NoMacCatalyst]
 		BC5_RGSnorm = 143,
-		/// <summary>To be added.</summary>
+		/// <summary>BC6H-compressed RGB with signed floating-point values.</summary>
 		[NoTV]
 		[NoiOS]
 		[NoMacCatalyst]
 		BC6H_RGBFloat = 150,
-		/// <summary>To be added.</summary>
+		/// <summary>BC6H-compressed RGB with unsigned floating-point values.</summary>
 		[NoTV]
 		[NoiOS]
 		[NoMacCatalyst]
 		BC6H_RGBUFloat = 151,
-		/// <summary>To be added.</summary>
+		/// <summary>BC7-compressed RGBA with unsigned normalized values.</summary>
 		[NoTV]
 		[NoiOS]
 		[NoMacCatalyst]
 		BC7_RGBAUnorm = 152,
-		/// <summary>To be added.</summary>
+		/// <summary>BC7-compressed sRGB with unsigned normalized alpha.</summary>
 		[NoTV]
 		[NoiOS]
 		[NoMacCatalyst]
@@ -750,45 +750,59 @@ namespace Metal {
 		/// <summary>Indicates the 12x12 ASTC, low dynamic range format.</summary>
 		ASTC_12x12_LDR = 218,
 
+		/// <summary>ASTC-compressed high-dynamic-range RGBA in 4x4-texel blocks.</summary>
 		[TV (16, 0)]
 		[MacCatalyst (13, 1)]
 		ASTC_4x4_HDR = 222,
+		/// <summary>ASTC-compressed high-dynamic-range RGBA in 5x4-texel blocks.</summary>
 		[TV (16, 0)]
 		[MacCatalyst (13, 1)]
 		ASTC_5x4_HDR = 223,
+		/// <summary>ASTC-compressed high-dynamic-range RGBA in 5x5-texel blocks.</summary>
 		[TV (16, 0)]
 		[MacCatalyst (13, 1)]
 		ASTC_5x5_HDR = 224,
+		/// <summary>ASTC-compressed high-dynamic-range RGBA in 6x5-texel blocks.</summary>
 		[TV (16, 0)]
 		[MacCatalyst (13, 1)]
 		ASTC_6x5_HDR = 225,
+		/// <summary>ASTC-compressed high-dynamic-range RGBA in 6x6-texel blocks.</summary>
 		[TV (16, 0)]
 		[MacCatalyst (13, 1)]
 		ASTC_6x6_HDR = 226,
+		/// <summary>ASTC-compressed high-dynamic-range RGBA in 8x5-texel blocks.</summary>
 		[TV (16, 0)]
 		[MacCatalyst (13, 1)]
 		ASTC_8x5_HDR = 228,
+		/// <summary>ASTC-compressed high-dynamic-range RGBA in 8x6-texel blocks.</summary>
 		[TV (16, 0)]
 		[MacCatalyst (13, 1)]
 		ASTC_8x6_HDR = 229,
+		/// <summary>ASTC-compressed high-dynamic-range RGBA in 8x8-texel blocks.</summary>
 		[TV (16, 0)]
 		[MacCatalyst (13, 1)]
 		ASTC_8x8_HDR = 230,
+		/// <summary>ASTC-compressed high-dynamic-range RGBA in 10x5-texel blocks.</summary>
 		[TV (16, 0)]
 		[MacCatalyst (13, 1)]
 		ASTC_10x5_HDR = 231,
+		/// <summary>ASTC-compressed high-dynamic-range RGBA in 10x6-texel blocks.</summary>
 		[TV (16, 0)]
 		[MacCatalyst (13, 1)]
 		ASTC_10x6_HDR = 232,
+		/// <summary>ASTC-compressed high-dynamic-range RGBA in 10x8-texel blocks.</summary>
 		[TV (16, 0)]
 		[MacCatalyst (13, 1)]
 		ASTC_10x8_HDR = 233,
+		/// <summary>ASTC-compressed high-dynamic-range RGBA in 10x10-texel blocks.</summary>
 		[TV (16, 0)]
 		[MacCatalyst (13, 1)]
 		ASTC_10x10_HDR = 234,
+		/// <summary>ASTC-compressed high-dynamic-range RGBA in 12x10-texel blocks.</summary>
 		[TV (16, 0)]
 		[MacCatalyst (13, 1)]
 		ASTC_12x10_HDR = 235,
+		/// <summary>ASTC-compressed high-dynamic-range RGBA in 12x12-texel blocks.</summary>
 		[TV (16, 0)]
 		[MacCatalyst (13, 1)]
 		ASTC_12x12_HDR = 236,
@@ -798,41 +812,47 @@ namespace Metal {
 		/// <summary>Indicates a red-green horizontally subsampled format.</summary>
 		BGRG422 = 241,
 
+		/// <summary>A 16-bit unsigned normalized depth value.</summary>
 		Depth16Unorm = 250,
 
-		/// <summary>Indicates a 32-bit format that is suitable for depth stencils.</summary>
+		/// <summary>A 32-bit floating-point depth value.</summary>
 		Depth32Float = 252,
 		/// <summary>Indicates a single-channel 8-bit stencil format.</summary>
 		Stencil8 = 253,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A 24-bit unsigned normalized depth value and an 8-bit unsigned stencil value.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
 		Depth24Unorm_Stencil8 = 255,
 
-		/// <summary>Indicates a 24-bit depth and 8-bit stencil floating-point format.</summary>
+		/// <summary>A 32-bit floating-point depth value and an 8-bit unsigned stencil value.</summary>
 		[MacCatalyst (13, 1)]
 		Depth32Float_Stencil8 = 260,
 
-		/// <summary>Indicates an 8-bit stencil format.</summary>
+		/// <summary>Views the stencil component of <see cref="Depth32Float_Stencil8" /> without exposing the depth component.</summary>
 		[MacCatalyst (13, 1)]
 		X32_Stencil8 = 261,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Views the stencil component of <see cref="Depth24Unorm_Stencil8" /> without exposing the depth component.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
 		X24_Stencil8 = 262,
 
+		/// <summary>Extended-range, linear BGRA with 10 bits of precision per component.</summary>
 		[MacCatalyst (13, 1)]
 		BGRA10_XR = 552,
+		/// <summary>Extended-range BGRA with 10 bits of precision per component and the sRGB transfer function for color.</summary>
 		[MacCatalyst (13, 1)]
 		BGRA10_XR_sRGB = 553,
+		/// <summary>Extended-range, linear BGR with 10 bits per color component and no alpha channel.</summary>
 		[MacCatalyst (13, 1)]
 		BGR10_XR = 554,
+		/// <summary>Extended-range BGR with 10 bits per color component, the sRGB transfer function, and no alpha channel.</summary>
 		[MacCatalyst (13, 1)]
 		BGR10_XR_sRGB = 555,
+		/// <summary>Defers the attachment's pixel format to render pipeline specialization.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		Unspecialized = 263,
 	}

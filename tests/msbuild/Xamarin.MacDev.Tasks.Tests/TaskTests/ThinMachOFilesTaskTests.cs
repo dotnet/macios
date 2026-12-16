@@ -28,7 +28,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 		{
 			var source = Path.Combine (Cache.CreateTemporaryDirectory (), "test.c");
 			File.WriteAllText (source, "int thin_test_func (int a, int b) { return a + b; }");
-			Directory.CreateDirectory (Path.GetDirectoryName (path)!);
+			Directory.CreateDirectory (Path.GetDirectoryName (path) ?? throw new ArgumentException ("Expected a path with a parent directory.", nameof (path)));
 			var args = new List<string> { "clang", "-dynamiclib", "-o", path, source };
 			foreach (var arch in architectures) {
 				args.Add ("-arch");
@@ -50,6 +50,8 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			// A universal framework, like the ones some NuGets ship, and that 'ditto --arch' failed to thin.
 			var flat = Path.Combine (frameworks, "Flat.framework", "Flat");
 			CreateDylib (flat, "x86_64", "arm64");
+			RunProcess ("xcrun", new [] { "lipo", "-create", "-fat64", flat, "-output", flat });
+			Assert.That (MachO.IsDynamicFramework (flat), Is.True, "The FAT_MAGIC_64 framework passes the filter before copying");
 
 			// A versioned framework: only the real binary is processed, not the symlinks to it.
 			var versionedFramework = Path.Combine (frameworks, "Versioned.framework");
@@ -78,7 +80,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			task.TargetArchitectures = "ARM64";
 			ExecuteTask (task);
 
-			Assert.That (GetArchitectures (flat), Is.EqualTo ("ARM64"), "Flat");
+			Assert.That (GetArchitectures (flat), Is.EqualTo ("ARM64"), "FAT_MAGIC_64");
 			Assert.That (GetArchitectures (versioned), Is.EqualTo ("ARM64"), "Versioned");
 			Assert.That (new FileInfo (Path.Combine (versionedFramework, "Versioned")).LinkTarget, Is.Not.Null, "Versioned symlink");
 			Assert.That (GetArchitectures (thin), Is.EqualTo ("ARM64"), "Thin");

@@ -1156,7 +1156,9 @@
 			<_CopyDirectoriesToBundleInputFile>$(DeviceSpecificIntermediateOutputPath)CopyDirectoriesToBundleInputs.cache</_CopyDirectoriesToBundleInputFile>
 		</PropertyGroup>
 		<ItemGroup>
+			<_CopyDirectoriesToBundleInput Include="SkipLibraryThinning=$(SkipLibraryThinning)" />
 			<_CopyDirectoriesToBundleInput Include="StripFrameworkHeaders=$(StripFrameworkHeaders)" />
+			<_CopyDirectoriesToBundleInput Include="TargetArchitectures=$(TargetArchitectures)" />
 			<_CopyDirectoriesToBundleInput
 				Include="@(_DirectoriesToPublish->'%(Identity)|%(NoSymbolStrip)|%(NoDSymUtil)')" />
 		</ItemGroup>
@@ -1227,8 +1229,8 @@
 	</Target>
 
 	<!--
-		ditto's '--arch' (in _CopyDirectoriesToBundle) is not reliable: some macOS versions ignore it and copy universal binaries
-		unchanged, which App Store validation rejects (ITMS-90087). Remove any remaining extra architectures here. This doesn't
+		Ditto can copy universal binaries without thinning them (for example, FAT_MAGIC_64 binaries; FB26010812).
+		App Store validation can reject the extra architectures (ITMS-90087), so remove them here. This doesn't
 		have Inputs/Outputs on purpose, so that directories copied by an earlier build are checked as well; it only reads the
 		Mach-O headers unless there's something to remove.
 	-->
@@ -1238,7 +1240,7 @@
 		>
 		<ThinMachOFiles
 			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true' And '@(_DirectoriesToPublish)' != ''"
+			Condition="'$(IsMacEnabled)' == 'true' And @(_DirectoriesToPublish->Count()) != 0"
 			Directories="@(_DirectoriesToPublish->'%(TargetDirectory)')"
 			SdkDevPath="$(_SdkDevPath)"
 			TargetArchitectures="$(TargetArchitectures)"

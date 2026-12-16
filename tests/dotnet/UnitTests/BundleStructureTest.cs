@@ -652,19 +652,23 @@ namespace Xamarin.Tests {
 
 			// The macOS slice of this xcframework contains both x86_64 and arm64.
 			var framework = Path.Combine (appPath, GetFrameworksRelativePath (platform), "FrameworkTest5.framework", "FrameworkTest5");
-			var expectedArchitectures = string.Join (", ", Configuration.GetArchitectures (runtimeIdentifier).Select (v => Enum.Parse<Abi> (v, true)).OrderBy (v => v));
-			var renderArchitectures = () => string.Join (", ", MachO.GetArchitectures (ConsoleLog.Instance, framework).OrderBy (v => v));
+			var unthinnedArchitectures = new [] { Abi.ARM64, Abi.x86_64 };
+			var thinnedArchitectures = Configuration.GetArchitectures (runtimeIdentifier).Select (v => Enum.Parse<Abi> (v, true));
+			List<Abi> ReadArchitectures () => MachO.GetArchitectures (ConsoleLog.Instance, framework);
 
 			var properties = GetDefaultProperties (runtimeIdentifier);
 			properties ["DittoPath"] = ditto;
 			properties ["SkipLibraryThinning"] = "true";
 			DotNet.AssertBuild (projectPath, properties);
-			Assert.That (renderArchitectures (), Is.Not.EqualTo (expectedArchitectures), "Not thinned with SkipLibraryThinning=true");
+			Assert.That (ReadArchitectures (), Is.EquivalentTo (unthinnedArchitectures), "Initial build without thinning");
 
-			// Build again: the framework copied by the previous build is thinned too.
 			properties.Remove ("SkipLibraryThinning");
 			DotNet.AssertBuild (projectPath, properties);
-			Assert.That (renderArchitectures (), Is.EqualTo (expectedArchitectures), "Thinned");
+			Assert.That (ReadArchitectures (), Is.EquivalentTo (thinnedArchitectures), "Thinning enabled");
+
+			properties ["SkipLibraryThinning"] = "true";
+			DotNet.AssertBuild (projectPath, properties);
+			Assert.That (ReadArchitectures (), Is.EquivalentTo (unthinnedArchitectures), "Thinning disabled again");
 		}
 
 		[Test]

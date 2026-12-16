@@ -17,9 +17,7 @@ using Xamarin.Utils;
 namespace Xamarin.MacDev.Tasks {
 	// Removes every architecture that isn't in TargetArchitectures from the Mach-O files in the given directories.
 	//
-	// The directories are copied with 'ditto --arch', which is supposed to do this already, but the result isn't
-	// guaranteed: ditto on macOS 27.0 ignores '--arch' and copies universal binaries unchanged. An embedded
-	// framework with extra slices is rejected by App Store validation (ITMS-90087), so make sure here.
+	// Ditto can leave extra slices in a copied binary, which can be rejected by App Store validation (ITMS-90087).
 	public class ThinMachOFiles : XamarinTask, ITaskCallback {
 		#region Inputs
 

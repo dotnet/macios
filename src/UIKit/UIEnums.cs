@@ -2135,7 +2135,6 @@ namespace UIKit {
 
 	// NSUInteger -> UICollectionViewLayout.h
 	/// <summary>An enumeration of values used by <see cref="UIKit.UICollectionViewLayoutAttributes.RepresentedElementCategory" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UICollectionElementCategory : ulong {

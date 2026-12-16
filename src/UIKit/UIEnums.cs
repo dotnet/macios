@@ -2276,7 +2276,6 @@ namespace UIKit {
 
 	// NSInteger -> UIBarCommon.h
 	/// <summary>An enumeration whose values specify locations for <see cref="UIKit.UISearchBar" />, <see cref="UIKit.UINavigationBar" />, or <see cref="UIKit.UIToolbar" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIBarPosition : long {

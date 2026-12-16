@@ -67,16 +67,17 @@ namespace Metal {
 	/// <summary>How the source and destination values are combined.</summary>
 	[Native]
 	public enum MTLBlendOperation : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Adds the scaled source and destination values.</summary>
 		Add = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Subtracts the scaled destination value from the scaled source value.</summary>
 		Subtract = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Subtracts the scaled source value from the scaled destination value.</summary>
 		ReverseSubtract = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Selects the smaller of the source and destination values without applying blend factors.</summary>
 		Min = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Selects the larger of the source and destination values without applying blend factors.</summary>
 		Max = 4,
+		/// <summary>Defers the blend operation to pipeline specialization. Until then, it acts as <see cref="Add" />.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
 		Unspecialized = 5,
 	}

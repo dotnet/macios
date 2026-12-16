@@ -687,7 +687,6 @@ F:Metal.MTLArgumentType.PrimitiveAccelerationStructure
 F:Metal.MTLArgumentType.VisibleFunctionTable
 F:Metal.MTLAttributeFormat.FloatRG11B10
 F:Metal.MTLAttributeFormat.FloatRGB9E5
-F:Metal.MTLBlendOperation.Unspecialized
 F:Metal.MTLColorWriteMask.Unspecialized
 F:Metal.MTLCommandBufferError.StackOverflow
 F:Metal.MTLCoordinate2D.X

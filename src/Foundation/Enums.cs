@@ -216,99 +216,129 @@ namespace Foundation {
 		Script,
 	}
 
-	/// <summary>Contains read-only static properties corresponding to the parts of speech recognized by a <see cref="Foundation.NSLinguisticTagger" />.</summary>
-	/// <summary>Enumerates tag values for linguistic units.</summary>
+	/// <summary>Enumerates token classifications returned by <see cref="NSLinguisticTagger" />.</summary>
 	public enum NSLinguisticTag {
+		/// <summary>A word token before classification by part of speech.</summary>
 		[Field ("NSLinguisticTagWord")]
 		Word,
 
+		/// <summary>A punctuation token before classification by punctuation kind.</summary>
 		[Field ("NSLinguisticTagPunctuation")]
 		Punctuation,
 
+		/// <summary>A whitespace token before classification by whitespace kind.</summary>
 		[Field ("NSLinguisticTagWhitespace")]
 		Whitespace,
 
+		/// <summary>A token that is not classified as a word, punctuation, or whitespace.</summary>
 		[Field ("NSLinguisticTagOther")]
 		Other,
 
+		/// <summary>A word that names a person, place, thing, or idea.</summary>
 		[Field ("NSLinguisticTagNoun")]
 		Noun,
 
+		/// <summary>A word that expresses an action, occurrence, or state.</summary>
 		[Field ("NSLinguisticTagVerb")]
 		Verb,
 
+		/// <summary>A word that describes or modifies a noun.</summary>
 		[Field ("NSLinguisticTagAdjective")]
 		Adjective,
 
+		/// <summary>A word that modifies a verb, adjective, or another adverb.</summary>
 		[Field ("NSLinguisticTagAdverb")]
 		Adverb,
 
+		/// <summary>A word used in place of a noun or noun phrase.</summary>
 		[Field ("NSLinguisticTagPronoun")]
 		Pronoun,
 
+		/// <summary>A word that specifies a noun's reference or quantity, such as an article.</summary>
 		[Field ("NSLinguisticTagDeterminer")]
 		Determiner,
 
+		/// <summary>A grammatical particle, such as the infinitive marker "to" in English.</summary>
 		[Field ("NSLinguisticTagParticle")]
 		Particle,
 
+		/// <summary>A word that expresses a relation, such as location or direction, to another part of a sentence.</summary>
 		[Field ("NSLinguisticTagPreposition")]
 		Preposition,
 
+		/// <summary>A token that represents a number.</summary>
 		[Field ("NSLinguisticTagNumber")]
 		Number,
 
+		/// <summary>A word that connects words, phrases, or clauses.</summary>
 		[Field ("NSLinguisticTagConjunction")]
 		Conjunction,
 
+		/// <summary>A standalone expression such as "oh" or "wow".</summary>
 		[Field ("NSLinguisticTagInterjection")]
 		Interjection,
 
+		/// <summary>A word that groups a noun by category, often when counting.</summary>
 		[Field ("NSLinguisticTagClassifier")]
 		Classifier,
 
+		/// <summary>An expression whose meaning is not apparent from its individual words.</summary>
 		[Field ("NSLinguisticTagIdiom")]
 		Idiom,
 
+		/// <summary>A word that does not fit another lexical category.</summary>
 		[Field ("NSLinguisticTagOtherWord")]
 		OtherWord,
 
+		/// <summary>Punctuation that ends a sentence, such as a period or question mark.</summary>
 		[Field ("NSLinguisticTagSentenceTerminator")]
 		Terminator,
 
+		/// <summary>A quotation mark that starts quoted text.</summary>
 		[Field ("NSLinguisticTagOpenQuote")]
 		OpenQuote,
 
+		/// <summary>A quotation mark that ends quoted text.</summary>
 		[Field ("NSLinguisticTagCloseQuote")]
 		CloseQuote,
 
+		/// <summary>Punctuation that starts a parenthetical expression.</summary>
 		[Field ("NSLinguisticTagOpenParenthesis")]
 		OpenParenthesis,
 
+		/// <summary>Punctuation that ends a parenthetical expression.</summary>
 		[Field ("NSLinguisticTagCloseParenthesis")]
 		CloseParenthesis,
 
+		/// <summary>Punctuation that joins parts of a word, such as a hyphen in a compound.</summary>
 		[Field ("NSLinguisticTagWordJoiner")]
 		WordJoiner,
 
+		/// <summary>A dash used as punctuation, rather than to join parts of a word.</summary>
 		[Field ("NSLinguisticTagDash")]
 		Dash,
 
+		/// <summary>Punctuation that does not fit another punctuation category.</summary>
 		[Field ("NSLinguisticTagOtherPunctuation")]
 		OtherPunctuation,
 
+		/// <summary>Whitespace that separates paragraphs.</summary>
 		[Field ("NSLinguisticTagParagraphBreak")]
 		ParagraphBreak,
 
+		/// <summary>Whitespace that does not mark a paragraph break.</summary>
 		[Field ("NSLinguisticTagOtherWhitespace")]
 		OtherWhitespace,
 
+		/// <summary>A token identified as part of a person's name.</summary>
 		[Field ("NSLinguisticTagPersonalName")]
 		PersonalName,
 
+		/// <summary>A token identified as part of an organization's name.</summary>
 		[Field ("NSLinguisticTagOrganizationName")]
 		OrganizationName,
 
+		/// <summary>A token identified as part of a place name.</summary>
 		[Field ("NSLinguisticTagPlaceName")]
 		PlaceName,
 	}

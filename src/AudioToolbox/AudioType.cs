@@ -604,16 +604,15 @@ namespace AudioToolbox {
 	}
 
 	/// <summary>Flags for the <see cref="AudioToolbox.AudioChannelDescription.Flags" /> property.</summary>
-	///     <remarks>To be added.</remarks>
 	[Flags]
 	public enum AudioChannelFlags : uint { // UInt32 in AudioPanningInfo -- AudioFormat.h
-		/// <summary>To be added.</summary>
+		/// <summary>No coordinate flags are set.</summary>
 		AllOff = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The coordinates specify left to right, back to front, and down to up.</summary>
 		RectangularCoordinates = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The coordinates specify azimuth, elevation, and distance.</summary>
 		SphericalCoordinates = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Distances are given in meters rather than relative to the listening environment.</summary>
 		Meters = 1 << 2,
 	}
 

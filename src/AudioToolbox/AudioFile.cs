@@ -241,13 +241,13 @@ namespace AudioToolbox {
 
 	/// <summary>An enumeration whose values specify an audio-loop's direction.</summary>
 	public enum AudioFileLoopDirection { // Unused?
-		/// <summary>To be added.</summary>
+		/// <summary>Plays without looping.</summary>
 		NoLooping = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Repeats the loop from start to end.</summary>
 		Forward = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Alternates between forward and backward playback on each pass through the loop.</summary>
 		ForwardAndBackward = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Repeats the loop from end to start.</summary>
 		Backward = 3,
 	}
 

@@ -44,7 +44,7 @@ namespace AudioUnit {
 		MusicDevice = 0x61756d75, // 'aumu'
 		/// <summary>An effect audio unit that also processes MIDI control messages.</summary>
 		MusicEffect = 0x61756d66, // 'aumf'
-		/// <summary>A format converter audio unit. Some of Apple's subtypes for this type are listed in <see cref="AudioTypeConverter" />, except <see cref="AudioTypeConverter.MultiSplitter" />, which is a mixer.</summary>
+		/// <summary>A format converter audio unit. See <see cref="AudioTypeConverter" /> for converter subtypes and <see cref="AudioTypeMixer.MultiSplitter" /> for the MultiSplitter mixer.</summary>
 		FormatConverter = 0x61756663, // 'aufc'
 		/// <summary>An effect audio unit, such as a delay or a reverb. Some of Apple's subtypes for this type are listed in <see cref="AudioTypeEffect" />.</summary>
 		Effect = 0x61756678, // 'aufx'

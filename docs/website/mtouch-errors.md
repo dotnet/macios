@@ -2539,6 +2539,13 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 - [MT7239](https://learn.microsoft.com/dotnet/ios/messages/mt7239): The '*' value '*' in Info.plist refers to a directory that does not exist.
 
+<a name="MT7277"></a>
+
+### MT7277: Trimming the assembly '*' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly.
+
+The prebuilt registrar needs the original platform assembly. Other assemblies
+can still be trimmed.
+
 ## MT8xxx: Runtime error messages
 
 <a name="MT8001"></a>

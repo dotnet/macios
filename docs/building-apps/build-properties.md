@@ -749,11 +749,11 @@ for `Release` builds), unless `$(EnableDiagnostics)` is enabled.
 
 Controls which assemblies are compiled with ReadyToRun when using CoreCLR.
 
-* `true`: Enables filtering. Currently, only `System.Private.CoreLib.dll`
-  is a ReadyToRun composite root. This current default keeps builds faster and
-  apps smaller, but more code may run interpreted. To compile all framework
-  and NuGet package assemblies while keeping user assemblies debuggable, leave
-  filtering enabled and set
+* `true`: Enables filtering. User assemblies aren't compiled with ReadyToRun,
+  so you can debug them. Currently, only `System.Private.CoreLib.dll` is a
+  ReadyToRun composite root. This keeps builds faster and apps smaller, but
+  more code may run interpreted. To also compile all framework and NuGet
+  package assemblies, leave filtering enabled and set
   [MauiReadyToRunNonUserAssemblies](#mauireadytorunnonuserassemblies) to `true`.
 * `false`: Disables filtering so all assemblies are compiled with ReadyToRun.
 
@@ -1586,8 +1586,9 @@ Valid values:
 * `partial-static`: Uses pre-generated static registration code for the platform
   assembly (`Microsoft.<Platform>.dll`) and registers all other assemblies at
   runtime using the dynamic registrar. Almost as fast as `dynamic` at build
-  time, and has almost no startup delay. Requires that the platform assembly is
-  not trimmed (for example when [TrimMode](#trimmode)=`copy`) and that
+  time, and has almost no startup delay. The platform assembly is not trimmed,
+  even when trimming is enabled for other assemblies. A warning is shown if
+  trimming was requested for the platform assembly. Requires that
   [MarshalManagedExceptionMode](#marshalmanagedexceptionmode) is `default` (or
   unset).
 * `static`: Generates Objective-C registration code at build time for all

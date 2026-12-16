@@ -36,6 +36,12 @@ namespace MySimpleApp {
 			using (var context = new LocalAuthentication.LAContext ())
 				Console.WriteLine (context.BiometryType);
 #endif
+#if USE_DLFCN_SETOBJECT
+			if (args.Length > 1000) {
+				var foundation = ObjCRuntime.Dlfcn.dlopen ("/System/Library/Frameworks/Foundation.framework/Foundation", 0);
+				ObjCRuntime.Dlfcn.SetObject (foundation, "NSLocalizedDescriptionKey", null);
+			}
+#endif
 
 			return args.Length;
 		}

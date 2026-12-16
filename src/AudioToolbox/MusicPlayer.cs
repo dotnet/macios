@@ -45,27 +45,26 @@ namespace AudioToolbox {
 
 	// typedef UInt32 -> MusicPlayer.h
 	/// <summary>An enumeration whose values describe various music event types.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum MusicEventType : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>No event.</summary>
 		Null,
-		/// <summary>To be added.</summary>
+		/// <summary>A non-MIDI note with a variable number of arguments.</summary>
 		ExtendedNote = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A tempo change expressed in beats per minute.</summary>
 		ExtendedTempo = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>An event containing application-defined data.</summary>
 		User = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>A Standard MIDI File meta-event.</summary>
 		Meta = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>A MIDI note-on event with a duration that determines when the note ends.</summary>
 		MidiNoteMessage = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>A MIDI channel message other than note-on or note-off.</summary>
 		MidiChannelMessage = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Raw MIDI system-exclusive data.</summary>
 		MidiRawData = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>An event specifying a value for an audio unit parameter.</summary>
 		Parameter = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>An event containing an audio unit's user preset dictionary.</summary>
 		AUPreset = 10,
 	}
 

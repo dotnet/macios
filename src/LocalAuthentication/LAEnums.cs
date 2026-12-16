@@ -10,11 +10,13 @@ namespace LocalAuthentication {
 		DeviceOwnerAuthenticationWithBiometrics = 1,
 		/// <summary>Use the Touch ID sensor or the device password to authenticate the user.</summary>
 		DeviceOwnerAuthentication = 2,
+		/// <summary>Authenticate the user with a paired Apple Watch.</summary>
 		[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'DeviceOwnerAuthenticationWithCompanion' instead.")]
 		[NoiOS]
 		[NoMacCatalyst]
 		DeviceOwnerAuthenticationWithWatch = 3,
 
+		/// <summary>Authenticate the user with a paired companion device, such as an Apple Watch.</summary>
 #if XAMCORE_5_0
 		[NoiOS]
 #else
@@ -26,11 +28,13 @@ namespace LocalAuthentication {
 		[NoTV, MacCatalyst (18, 0), Mac (15, 0)]
 		DeviceOwnerAuthenticationWithCompanion = 3,
 
+		/// <summary>Authenticate the user with biometry or with a paired Apple Watch. If one of them isn't available, the other one is used.</summary>
 		[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'DeviceOwnerAuthenticationWithBiometricsOrCompanion' instead.")]
 		[NoiOS]
 		[NoMacCatalyst]
 		DeviceOwnerAuthenticationWithBiometricsOrWatch = 4,
 
+		/// <summary>Authenticate the user with biometry or with a paired companion device. If one of them isn't available, the other one is used.</summary>
 #if XAMCORE_5_0
 		[NoiOS]
 #else
@@ -42,10 +46,12 @@ namespace LocalAuthentication {
 		[NoTV, MacCatalyst (18, 0), Mac (15, 0)]
 		DeviceOwnerAuthenticationWithBiometricsOrCompanion = 4,
 
+		/// <summary>Use <see cref="DeviceOwnerAuthenticationWithBiometricsOrWatch" /> instead.</summary>
 		[Obsolete ("Use DeviceOwnerAuthenticationWithBiometricsOrWatch enum value instead.")]
 		[NoiOS]
 		[NoMacCatalyst]
 		OwnerAuthenticationWithBiometricsOrWatch = DeviceOwnerAuthenticationWithBiometricsOrWatch,
+		/// <summary>Authenticate the user with the device passcode. Authentication also succeeds if wrist detection is enabled, and the watch has stayed on the wrist since the correct passcode was last entered.</summary>
 		[NoMac, NoiOS, NoMacCatalyst]
 		DeviceOwnerAuthenticationWithWristDetection = 5,
 	}
@@ -72,13 +78,17 @@ namespace LocalAuthentication {
 		AppCancel = -9,
 		/// <summary>The authentication context was invalidated.</summary>
 		InvalidContext = -10,
+		/// <summary>Authentication couldn't start because there was no paired Apple Watch nearby.</summary>
 		[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'CompanionNotAvailable' instead.")]
 		[NoiOS, NoMacCatalyst]
 		WatchNotAvailable = -11,
+		/// <summary>Authentication couldn't start because the device only supports biometry through removable accessories, and no accessory has been paired.</summary>
 		[NoiOS, NoMacCatalyst]
 		BiometryNotPaired = -12,
+		/// <summary>Authentication couldn't start because the device only supports biometry through removable accessories, and the paired accessory isn't connected.</summary>
 		[NoiOS, NoMacCatalyst]
 		BiometryDisconnected = -13,
+		/// <summary>Authentication couldn't start because the dimensions of the embedded user interface are invalid.</summary>
 		[NoiOS, NoMacCatalyst]
 		InvalidDimension = -14,
 		/// <summary>Indicates that biometric authentication is not supported on the device.</summary>
@@ -92,6 +102,7 @@ namespace LocalAuthentication {
 		BiometryLockout = -8,
 		/// <summary>Authentication failed because the user interface was not allowed to be presented.</summary>
 		NotInteractive = -1004,
+		/// <summary>Authentication couldn't start because there was no paired companion device nearby.</summary>
 		CompanionNotAvailable = -11,
 	}
 
@@ -102,6 +113,7 @@ namespace LocalAuthentication {
 	public enum LACredentialType : long {
 		/// <summary>Indicates that an application provided a password.</summary>
 		ApplicationPassword = 0,
+		/// <summary>Indicates that an application provided a smart card PIN.</summary>
 		[iOS (13, 4), NoTV]
 		[MacCatalyst (13, 1)]
 		SmartCardPin = -3,
@@ -128,12 +140,17 @@ namespace LocalAuthentication {
 		UseKeyKeyExchange,
 	}
 
+	/// <summary>Enumerates the states of a right.</summary>
 	[iOS (16, 0), MacCatalyst (16, 0), NoTV]
 	[Native]
 	public enum LARightState : long {
+		/// <summary>The right hasn't been evaluated yet. This is the initial state of a right.</summary>
 		Unknown = 0,
+		/// <summary>The system is evaluating the requirements. This happens after the app requests authorization, but before the user grants the right.</summary>
 		Authorizing = 1,
+		/// <summary>The right was authorized.</summary>
 		Authorized = 2,
+		/// <summary>The right wasn't authorized. For example, the requirements weren't met or the user rejected the request.</summary>
 		NotAuthorized = 3,
 	}
 }

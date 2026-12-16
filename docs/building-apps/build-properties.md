@@ -12,12 +12,13 @@ They're specified within the project file, for example *MyApp.csproj*, within
 an MSBuild PropertyGroup.
 
 > [!IMPORTANT]
-> Runtime-specific Mono properties on this page apply to supported builds targeting
-> .NET 10 or earlier that use the Mono runtime. Starting with .NET 11, CoreCLR
-> is the default runtime for iOS, tvOS, and Mac Catalyst (NativeAOT remains a
-> separate option). Setting `UseMonoRuntime=true` on those platforms produces
-> `NETSDK1242`. On macOS, setting `UseMonoRuntime=true` instead produces the
-> existing `Only CoreCLR is supported on macOS` workload error.
+> Runtime-specific Mono properties on this page describe .NET 10 and earlier.
+> Starting with .NET 11, CoreCLR is the default runtime on all four platforms
+> (NativeAOT remains a separate option). `UseMonoRuntime=true` is unsupported;
+> the SDK rejects it and may report `NETSDK1242` first (on iOS, tvOS and Mac
+> Catalyst in .NET 11, and on all four platforms in .NET 12 and later).
+> Mono-only settings such as `UseInterpreter` and `EnableSGenConc` have no
+> effect; unsupported Mono AOT settings produce errors or warnings.
 
 ## AltoolPath
 
@@ -54,6 +55,8 @@ Advanced additional arguments for app bundle creation.
 The valid set of arguments depend on the platform.
 
 Typically these shouldn't be used unless specified by a Microsoft engineer.
+
+The `--aot` option is no longer supported: Mono AOT compilation has been removed.
 
 ## AppIcon
 
@@ -231,6 +234,20 @@ faster.
 If this value is not specified, the checks are kept in debug builds and removed
 in release builds.
 
+## ClangMaxDegreeOfParallelism
+
+The maximum number of `clang` processes to run in parallel per task. The default
+is half the number of processors, with a minimum of one. Set this to `-1` to
+remove the limit.
+
+## ClangPath
+
+The full path to the `clang` tool used to compile native code. The default
+behavior is to use `xcrun clang`.
+
+Clean the build when changing this property so that all affected object files
+are rebuilt.
+
 ## CodesignAllocate
 
 The path to the `codesign_allocate` tool.
@@ -342,21 +359,24 @@ Example:
 
 ## CompressBindingResourcePackage
 
-The native references in a binding projects are copied to the output directory during the build process, next to the binding assembly (into something we call a "binding resource package").
+The native references (`@(NativeReference)`) in a binding project are copied to the output directory during the build process, next to the binding assembly, into a "binding resource package" (see [NoBindingEmbedding](#nobindingembedding)).
 
-These native references can either be stored compressed inside a zip file (named `$(AssemblyName).resources.zip`, or as-is, inside a directory named `$(AssemblyName).resources`.
+These native references can either be stored compressed inside a zip file (named `$(AssemblyName).resources.zip`), or as-is inside a directory named `$(AssemblyName).resources`.
 
 The `CompressBindingResourcePackage` property specifies whether to create a zip file or a directory.
 
 The possible values are:
 
-* `auto`: automatically decide the best option (currently a zip file is always created, but once Visual Studio supports long paths on Windows, this may change to only zip binding resource packages with symlinks).
+* `auto`: automatically decide the best option. When set to `auto`, a zip file is created if any native reference contains symlinks, or (unless all native references are already `.zip` files) to avoid `MAX_PATH` issues on Windows. Once Visual Studio supports long paths on Windows, `auto` may change to only zip binding resource packages that contain symlinks.
 * `true`: create a zip file
 * `false`: create a directory
 
 The default is `auto`.
 
-This also applies to how native references are stored inside NuGets.
+When packing a binding project with `dotnet pack`, the SDK automatically includes the generated binding resource package (`$(AssemblyName).resources.zip` or `$(AssemblyName).resources`) inside the NuGet package under `lib/<TargetFramework>/` next to `$(AssemblyName).dll`.
+
+> [!IMPORTANT]
+> A binding assembly (`$(AssemblyName).dll`) that uses `NativeReference` items is not self-contained. If you copy or distribute the binding `.dll` manually without using `ProjectReference` or `dotnet pack`, you must also distribute the accompanying `$(AssemblyName).resources.zip` file (or `$(AssemblyName).resources` directory) in the same directory as the `.dll`. Without it, consuming application builds will fail to link or bundle the native library.
 
 > [!NOTE]
 > In some cases it can be beneficial to force a zip file on iOS as well, especially when there's a framework with files that have long names, because the zip file can sometimes work around MAX_PATH issues on Windows.
@@ -551,8 +571,8 @@ needed, making the app smaller).
 
 Set this property to `true` or `false` to override the computed default.
 
-Removing the dynamic registrar requires a static registrar (`Registrar=static` or
-`Registrar=managed-static`) and trimming, so setting this property has no effect (and the
+Removing the dynamic registrar requires a static registrar (`Registrar=static`,
+`Registrar=managed-static`, or `Registrar=trimmable-static`; see [Registrar](#registrar)) and trimming, so setting this property has no effect (and the
 build warns) when those conditions aren't met.
 
 ## TrimExportAttributes
@@ -562,12 +582,35 @@ and `Foundation.OutletAttribute` instances are removed during trimming.
 
 If this property is not specified, the build automatically removes these
 attributes when assembly preparation and post-processing are enabled, the
-trimmable static registrar is selected, dynamic registration is not required,
+trimmable static registrar ([Registrar](#registrar)=`trimmable-static`) is selected, dynamic registration is not required,
 and no runtime fallback needs the attributes.
 
 Set this property to `false` to preserve the attributes. Set it to `true` to
 require their removal; the build will fail if it detects that the attributes
 are needed at runtime.
+
+`TrimExportAttributes` does not control removal of `Foundation.RegisterAttribute`;
+use [`TrimRegisterAttributes`](#trimregisterattributes) instead.
+
+## TrimRegisterAttributes
+
+Controls whether assembly preparation can remove `Foundation.RegisterAttribute`
+instances when it is safe to do so.
+
+When this property is unset, the `trim-register-attributes` optimization applies,
+and that optimization is enabled by default. Set this property to `false` to keep
+these attributes, including when using NativeAOT.
+
+When `Registrar=trimmable-static` and dynamic registration is disabled, assembly
+preparation removes `Foundation.RegisterAttribute` from each binding type
+in a trimmed assembly when that type's `IsDirectBinding` value is known to be
+`true`. Other types keep the attribute. Runtime reflection will not find removed
+attributes.
+
+When set, this property takes precedence over the `trim-register-attributes`
+optimization in [`AppBundleExtraOptions`](#appbundleextraoptions). Setting either
+one to `true` does not force removal: attributes are only removed under the
+conditions above, and the build does not fail if they cannot be removed.
 
 ## EmbedOnDemandResources
 
@@ -610,9 +653,10 @@ Code signing is enabled by default for all platforms; this can be overridden wit
 
 ## EnableCrashReport
 
-Enables crash reports for the app. When enabled, the `DOTNET_EnableCrashReport`
-environment variable is set to `1` at startup, which makes the .NET runtime's
-in-process crash reporter write a JSON crash report when the app crashes.
+Enables in-process crash reports for apps targeting .NET 11 or later. When enabled,
+the `DOTNET_EnableCrashReport` environment variable is set to `1` at startup,
+which makes the .NET runtime's in-process crash reporter write a JSON crash report
+when the app crashes.
 
 This setting is disabled by default, but it can be enabled like this:
 
@@ -624,7 +668,7 @@ This setting is disabled by default, but it can be enabled like this:
 
 The crash reports are written to a subdirectory of the app's caches directory.
 
-See also: [Collect crash dumps](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/collect-dumps-crash).
+See also: [Collect crash dumps](/dotnet/core/diagnostics/collect-dumps-crash).
 
 ## EnableDefaultCodesignEntitlements
 
@@ -687,9 +731,7 @@ Enables the concurrent mode for the SGen garbage collector.
 
 Only applicable to iOS, tvOS and Mac Catalyst (when not using NativeAOT).
 
-This property only has an effect when using the Mono runtime, and a warning
-will be shown if it's set when not using the Mono runtime (for instance when
-using CoreCLR).
+This property has no effect in .NET 11 and later. Setting it to `true` produces a warning.
 
 ## EventSourceSupport
 
@@ -702,6 +744,23 @@ Default: set to `false` when `Optimize` is set to `true` (which is the default
 for `Release` builds), unless `$(EnableDiagnostics)` is enabled.
 
 [eventsource]: /dotnet/core/diagnostics/eventsource
+
+## FilterReadyToRunAssemblies
+
+Controls which assemblies are compiled with ReadyToRun when using CoreCLR.
+
+* `true`: Enables filtering. User assemblies aren't compiled with ReadyToRun,
+  so you can debug them. Currently, only `System.Private.CoreLib.dll` is a
+  ReadyToRun composite root. This keeps builds faster and apps smaller, but
+  more code may run interpreted. To also compile all framework and NuGet
+  package assemblies, leave filtering enabled and set
+  [MauiReadyToRunNonUserAssemblies](#mauireadytorunnonuserassemblies) to `true`.
+* `false`: Disables filtering so all assemblies are compiled with ReadyToRun.
+
+Filtering is enabled by default for debug builds: [MmpDebug](#mmpdebug) on
+macOS or [MtouchDebug](#mtouchdebug) on other platforms. If the applicable
+property is unset, the `Debug` configuration is considered a debug build.
+This property only has an effect when ReadyToRun compilation is enabled.
 
 ## GenerateApplicationManifest
 
@@ -759,7 +818,7 @@ Reload). This will disable a few minor optimizations, but will otherwies not
 affect anything.
 
 The default value is `true` for non-NativeAOT debug builds that don't use the
-managed static registrar, and `false` otherwise (the managed static registrar
+managed static registrar ([Registrar](#registrar)=`managed-static`), and `false` otherwise (the managed static registrar
 modifies user assemblies, which is incompatible with Hot Reload).
 
 ## IBToolExtraArgs
@@ -869,6 +928,20 @@ Custom behavior for specific symbols can be set using the [ReferenceNativeSymbol
 Specifies the minimum iOS version the app can run on.
 
 Applicable to iOS; setting this value will set [SupportedOSPlatformVersion](#supportedosplatformversion) for iOS projects (only).
+
+## InstallNameToolMaxDegreeOfParallelism
+
+The maximum number of `install_name_tool` processes to run in parallel per task.
+The default is half the number of processors, with a minimum of one. Set this to
+`-1` to remove the limit.
+
+## InstallNameToolPath
+
+The full path to the `install_name_tool` tool used to update native library
+install names and references. The default is to use `xcrun install_name_tool`.
+
+Clean the build when changing this property so that all affected libraries are
+updated.
 
 ## IPhoneResourcePrefix
 
@@ -1032,6 +1105,28 @@ Valid values:
 
 For more information, see [Exception marshaling](/dotnet/ios/advanced-concepts/exception-marshaling) and [MarshalManagedExceptionMode](#marshalmanagedexceptionmode).
 
+## MauiReadyToRunNonUserAssemblies
+
+A boolean property that roots all framework and NuGet package assemblies
+in the ReadyToRun composite when
+[FilterReadyToRunAssemblies](#filterreadytorunassemblies) is `true`.
+User assemblies remain excluded from ReadyToRun so they stay debuggable.
+
+```xml
+<PropertyGroup>
+  <MauiReadyToRunNonUserAssemblies>true</MauiReadyToRunNonUserAssemblies>
+</PropertyGroup>
+```
+
+This can improve runtime performance at the cost of longer initial builds
+and larger apps. Changes to user assemblies alone still skip ReadyToRun
+compilation; changes to non-user assemblies or the composite roots require
+recompilation.
+
+The default is `false`. This property only has an effect when using CoreCLR
+with ReadyToRun compilation and assembly filtering enabled. Despite its
+name, it can also be used in mobile apps that do not use .NET MAUI.
+
 ## MdimportPath
 
 The full path to the `mdimport` tool.
@@ -1085,8 +1180,8 @@ has the `[Obsolete]` attribute (which is one of the attributes that are
 removed). This is low enough risk to justify removing these attributes by
 default because of the size savings.
 
-The list of attributes that are removed may change in the future, but at the
-time of this writing (for .NET 10), these are the attributes:
+The list of attributes removed may change in the future. For current supported
+builds, these are the attributes:
 
 * Microsoft.CodeAnalysis.EmbeddedAttribute
 * System.CLSCompliantAttribute
@@ -1130,7 +1225,6 @@ time of this writing (for .NET 10), these are the attributes:
 * System.Runtime.CompilerServices.ExtensionAttribute
 * System.Runtime.CompilerServices.InterpolatedStringHandlerArgumentAttribute
 * System.Runtime.CompilerServices.InterpolatedStringHandlerAttribute
-* System.Runtime.CompilerServices.IntrinsicAttribute
 * System.Runtime.CompilerServices.IsReadOnlyAttribute
 * System.Runtime.CompilerServices.IsUnmanagedAttribute
 * System.Runtime.CompilerServices.NativeIntegerAttribute
@@ -1143,7 +1237,6 @@ time of this writing (for .NET 10), these are the attributes:
 * System.Runtime.InteropServices.Marshalling.CustomMarshallerAttribute
 * System.Runtime.InteropServices.Marshalling.MarshalUsingAttribute
 * System.Runtime.InteropServices.Marshalling.NativeMarshallingAttribute
-* System.Runtime.Versioning.NonVersionableAttribute
 * System.Runtime.Versioning.ObsoletedOSPlatformAttribute
 * System.Runtime.Versioning.RequiresPreviewFeaturesAttribute
 * System.Runtime.Versioning.SupportedOSPlatformAttribute
@@ -1211,9 +1304,7 @@ Only applicable to iOS, tvOS and Mac Catalyst when not using NativeAOT.
 
 This property is deprecated, use [EnableSGenConc](#enablesgenconc) instead.
 
-This property only has an effect when using the Mono runtime, and a warning
-will be shown if it's set when not using the Mono runtime (for instance when
-using CoreCLR).
+This property has no effect in .NET 11 and later. Setting it to `true` produces a warning.
 
 ## MtouchExtraArgs
 
@@ -1245,11 +1336,11 @@ Example:
 </PropertyGroup>
 ```
 
-A shorthand for the `MtouchInterpreter` is to set `UseInterpreter=true`, which
-is equivalent to `MtouchInterpreter=all`.
+A shorthand for `MtouchInterpreter` in .NET 10 and earlier is
+`UseInterpreter=true`, which is equivalent to `MtouchInterpreter=all`.
 
-If both `UseInterpreter` and `MtouchInterpreter` are set, then
-`MtouchInterpreter` takes precedence.
+In .NET 10 and earlier, `MtouchInterpreter` takes precedence if both properties
+are set.
 
 Applicable to iOS, tvOS and Mac Catalyst apps (when not using NativeAOT).
 
@@ -1258,12 +1349,10 @@ The default behavior is to not enable the interpreter.
 > [!NOTE]
 > For .NET 10 and earlier, MAUI sets `UseInterpreter=true` for iOS and Mac
 > Catalyst Debug builds that use Mono. MAUI doesn't set this property for
-> supported .NET 11 iOS and Mac Catalyst Debug builds, which use CoreCLR.
+> supported iOS and Mac Catalyst Debug builds in .NET 11 and later, which use CoreCLR.
 
-This property configures the Mono interpreter and doesn't configure the CoreCLR
-interpreter. It only has an effect when using Mono. A warning is shown and the
-property has no effect when using CoreCLR, including in .NET 11 iOS, tvOS, and
-Mac Catalyst projects.
+This property configures only the Mono interpreter, not CoreCLR. In .NET 11 and
+later it has no effect and setting it produces a warning.
 
 ## MtouchLink
 
@@ -1284,31 +1373,28 @@ See also [MacOSXSdkVersion](#macosxsdkversion).
 
 ## MtouchUseLlvm
 
-A boolean property that specifies whether AOT compilation should be done using LLVM.
+A boolean property that previously selected LLVM for Mono AOT compilation.
 
 Applicable to iOS, tvOS and Mac Catalyst projects.
 
-Default:
-
-* On iOS and tvOS: enabled for Release builds (where `Configuration="Release"`).
-* On Mac Catalyst: never enabled by default.
-
-This property only has an effect when using the Mono runtime, and a warning
-will be shown if it's set when not using the Mono runtime (for instance when
-using CoreCLR).
+Mono AOT compilation is no longer available in .NET 11, so this property has
+no effect. A warning is shown when it is set to `true`.
 
 ## NoBindingEmbedding
 
 > [!WARNING]
-> Setting this property to `false` is currently deprecated and will produce a build error in .NET 12+.
+> Setting `NoBindingEmbedding` to `false` is not supported in .NET 12+ (and deprecated in earlier versions), where it produces a build error:
+> `Setting 'NoBindingEmbedding' to 'false' is not supported in .NET 12+. Please remove this property from your project file.`
+> Existing projects that set `<NoBindingEmbedding>false</NoBindingEmbedding>` should remove the property from their project file.
 
-A boolean property that specifies whether native libraries in binding projects should be embedded
-in the managed assembly, or put into a `.resources` directory next to the managed assembly.
+A boolean property that controls whether native references (`@(NativeReference)`) in binding projects are placed in a binding resource package (`$(AssemblyName).resources` directory or `$(AssemblyName).resources.zip` archive) alongside the managed binding assembly, rather than embedded as resources inside the `.dll`.
 
-The default value is `true` (which means native libraries will _not_ be embedded in the managed assembly).
+In .NET 12+, the only supported value is `true` (the default), which means native libraries are placed in the sidecar binding resource package (`.resources` directory or `.resources.zip` file) next to the managed assembly and are _not_ embedded in the managed assembly. You do not need to set `NoBindingEmbedding` explicitly in modern .NET binding projects.
 
 > [!NOTE]
-> Xcframeworks won't work correctly if embedded inside the managed assembly (if this property is not `true`).
+> XCFrameworks (`*.xcframework` and `*.xcframework.zip`) cannot work when embedded inside the managed assembly, even on earlier .NET versions.
+
+See also [CompressBindingResourcePackage](#compressbindingresourcepackage) and [NativeReference](build-items.md#nativereference).
 
 ## NoDSymUtil
 
@@ -1456,7 +1542,7 @@ Only applicable to macOS and Mac Catalyst apps.
 
 Specifies whether ReadyToRun (R2R) compilation produces a single composite image containing all the assemblies, or one image per assembly.
 
-Only composite ReadyToRun compilation is supported for iOS, tvOS and Mac Catalyst apps, because the ReadyToRun code is embedded in the app bundle as native Mach-O code, and the runtime only knows how to locate such code for a composite image. Setting this property to `false` will produce a build error; set [PublishReadyToRun](https://learn.microsoft.com/dotnet/core/deploying/ready-to-run) to `false` to turn off ReadyToRun compilation completely instead.
+Only composite ReadyToRun compilation is supported for iOS, tvOS and Mac Catalyst apps, because the ReadyToRun code is embedded in the app bundle as native Mach-O code, and the runtime only knows how to locate such code for a composite image. Setting this property to `false` will produce a build error; set [PublishReadyToRun](/dotnet/core/deploying/ready-to-run) to `false` to turn off ReadyToRun compilation completely instead.
 
 Default: `true` (when `PublishReadyToRun` is `true`).
 
@@ -1480,6 +1566,78 @@ Note: the version number may contain more than 2 components ("26.6.1" for instan
 ## ReferenceNativeSymbol
 
 See [ReferenceNativeSymbol](build-items.md#referencenativesymbol)
+
+## Registrar
+
+Selects the registrar used to map managed types and methods to Objective-C and
+vice versa.
+
+Valid values:
+
+* `dynamic`: Registers managed types and methods with the Objective-C runtime at
+  runtime using reflection. Fastest at build time, but slowest at runtime and
+  adds a significant startup delay while everything is registered.
+* `partial-static`: Uses pre-generated static registration code for the platform
+  assembly (`Microsoft.<Platform>.dll`) and registers all other assemblies at
+  runtime using the dynamic registrar. Almost as fast as `dynamic` at build
+  time, and has almost no startup delay. The platform assembly is not trimmed,
+  even when trimming is enabled for other assemblies. A warning is shown if
+  trimming was requested for the platform assembly. Requires that
+  [MarshalManagedExceptionMode](#marshalmanagedexceptionmode) is `default` (or
+  unset).
+* `static`: Generates Objective-C registration code at build time for all
+  assemblies, using native marshalling trampolines. Not supported with
+  NativeAOT, and not supported in .NET 12+.
+* `managed-static`: Generates Objective-C registration code at build time, using
+  managed `[UnmanagedCallersOnly]` marshalling trampolines and per-assembly type
+  lookup tables. Modifies user assemblies, so it can't be used with Hot Reload
+  or `dotnet watch`. Not supported in .NET 12+.
+* `trimmable-static`: A variation of `managed-static` that uses trimmer-friendly
+  `TypeMap` attributes for type mapping instead of per-assembly lookup tables,
+  allowing the trimmer to remove unused Objective-C types and methods more
+  effectively. Slowest at build time, but has no startup delay. A number of
+  other optimizations are also only possible when using the `trimmable-static`
+  registrar.
+
+Leave this property unset to use the default registrar for the current build
+configuration.
+
+When using NativeAOT (`PublishAot=true`), only `managed-static` (in .NET 11 and
+earlier) and `trimmable-static` are supported.
+
+If this property is not set, the default value is selected as follows:
+
+* .NET 12+:
+  * `partial-static` for debug builds when no assemblies are trimmed and
+    [MarshalManagedExceptionMode](#marshalmanagedexceptionmode) is `default` (or
+    unset).
+  * `trimmable-static` otherwise (including release builds and NativeAOT builds).
+* .NET 11:
+  * `trimmable-static` when using NativeAOT (`PublishAot=true`).
+  * For CoreCLR builds: `partial-static` for simulator builds when no
+    assemblies are trimmed and [MarshalManagedExceptionMode](#marshalmanagedexceptionmode)
+    is `default` (or unset); `trimmable-static` otherwise.
+* .NET 10 and earlier:
+  * `managed-static` for NativeAOT builds, iOS and tvOS device builds, and
+    macOS and Mac Catalyst release builds.
+  * `partial-static` when no assemblies are trimmed and
+    [MarshalManagedExceptionMode](#marshalmanagedexceptionmode) is `default` (or
+    unset).
+  * `dynamic` otherwise.
+
+Example:
+
+```xml
+<PropertyGroup>
+  <Registrar>trimmable-static</Registrar>
+</PropertyGroup>
+```
+
+See also:
+
+* [DynamicRegistrationSupported](#dynamicregistrationsupported)
+* [HotReloadCompatibleBuild](#hotreloadcompatiblebuild)
+* [TrimExportAttributes](#trimexportattributes)
 
 ## RequireLinkWithAttributeForObjectiveCClassSearch
 
@@ -1661,6 +1819,12 @@ Example:
 $ dotnet run -p:WaitForExit=true
 ```
 
+## SceneKitMaxDegreeOfParallelism
+
+The maximum number of `copySceneKitAssets` processes to run in parallel per task.
+The default is half the number of processors, with a minimum of one. Set this to
+`-1` to remove the limit.
+
 ## SdkIsDesktop
 
 This property is a read-only property (setting it will have no effect) that
@@ -1794,12 +1958,10 @@ The valid options are:
 See [TrimMode](/dotnet/core/deploying/trimming/trimming-options) for a bit more information about the `TrimMode` property.
 
 > [!NOTE]
-> For technical reasons, the trimmer must run for all iOS, tvOS, macOS
-> and Mac Catalyst projects, even if no assemblies are to be trimmed. For this
-> reason, it's not valid to disable trimming by setting
+> Don't set
 > [PublishTrimmed](/dotnet/core/deploying/trimming/trimming-options?#enable-trimming)
-> to `false` - to disable trimming, set `TrimMode=copy` instead (a build error
-> will be raised if `PublishTrimmed` is set to `false`).
+> to any value; the build reports an error if it's set. To disable trimming,
+> set `TrimMode=copy` instead.
 
 > [!NOTE]
 > Due to [a known issue](https://github.com/dotnet/runtime/issues/108269), setting `PublishTrimmed`
@@ -1822,7 +1984,13 @@ Going forward, the `MtouchLink` and `LinkMode` properties will be deprecated, pl
 
 The default trim mode depends on numerous factors, and may also change in the future.
 
-The current (as of .NET 9) default values are:
+All platforms default to `copy` for debug builds and
+`partial` otherwise. A build is a debug build when [MmpDebug](#mmpdebug) is
+`true` on macOS, or [MtouchDebug](#mtouchdebug) is `true` on other platforms.
+If that property isn't set, builds using the `Debug` configuration are debug
+builds.
+
+In .NET 11 (and earlier), the default values were:
 
 * iOS and tvOS: `partial` when building for device, `copy` when building for the simulator.
 * macOS: always `copy`.
@@ -1834,7 +2002,7 @@ Exceptions:
 * For iOS and Mac Catalyst Debug builds using Mono, MAUI changes the default
   trim mode to `copy` when [UseInterpreter](#useinterpreter) is enabled. MAUI
   enables `UseInterpreter` by default for these builds in .NET 10 and earlier,
-  but not for supported .NET 11 CoreCLR builds.
+  but not for supported .NET 11 and later CoreCLR builds.
 
 > [!NOTE]
 > The default trim mode may change in the future.
@@ -1884,7 +2052,7 @@ Applicable to macOS and Mac Catalyst projects.
 
 Enables the Mono interpreter (for all assemblies).
 
-This is equivalent to setting `MtouchInterpreter=all`.
+In .NET 10 and earlier, this is equivalent to setting `MtouchInterpreter=all`.
 
 Applicable to iOS, tvOS and Mac Catalyst apps (when not using NativeAOT).
 
@@ -1893,14 +2061,13 @@ The default behavior is to not enable the interpreter.
 > [!NOTE]
 > For .NET 10 and earlier, MAUI sets `UseInterpreter=true` for iOS and Mac
 > Catalyst Debug builds that use Mono. MAUI doesn't set this property for
-> supported .NET 11 iOS and Mac Catalyst Debug builds, which use CoreCLR.
+> supported iOS and Mac Catalyst Debug builds in .NET 11 and later, which use CoreCLR.
 
 See [MtouchInterpreter](#mtouchinterpreter) for more information.
 
-This property configures the Mono interpreter and doesn't configure the CoreCLR
-interpreter. It only has an effect when using Mono. A warning is shown and the
-property has no effect when using CoreCLR, including in .NET 11 iOS, tvOS, and
-Mac Catalyst projects.
+This property configures only the Mono interpreter, not CoreCLR. In .NET 11 and
+later it has no effect and setting it to `true` produces a warning; the SDK no
+longer translates it to `MtouchInterpreter=all`.
 
 ## UseNativeHttpHandler
 

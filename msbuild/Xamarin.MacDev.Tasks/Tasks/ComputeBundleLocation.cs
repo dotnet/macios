@@ -14,6 +14,7 @@ using Xamarin.Utils;
 using Xamarin.Localization.MSBuild;
 
 namespace Xamarin.MacDev.Tasks {
+	[MSBuildMultiThreadableTask]
 	public class ComputeBundleLocation : XamarinTask {
 		// not required because this can be the root directory (so an empty string)
 		public string AssemblyDirectory { get; set; } = string.Empty;
@@ -69,7 +70,7 @@ namespace Xamarin.MacDev.Tasks {
 				// Remove any items with PublishFolderType set
 				Where (v => string.IsNullOrEmpty (v.GetMetadata ("PublishFolderType"))).
 				// Get the full path
-				Select (v => Path.GetFullPath (v.ItemSpec));
+				Select (v => v.GetMetadata ("FullPath"));
 
 			resourceFilesSet.UnionWith (resources);
 		}
@@ -230,12 +231,12 @@ namespace Xamarin.MacDev.Tasks {
 			if (string.IsNullOrEmpty (path))
 				return false;
 
-			if (path.EndsWith (".resources", StringComparison.OrdinalIgnoreCase) && File.Exists (Path.ChangeExtension (path, "dll"))) {
+			if (path.EndsWith (".resources", StringComparison.OrdinalIgnoreCase) && File.Exists (GetFullPath (Path.ChangeExtension (path, "dll")))) {
 				type = PublishFolderType.AppleBindingResourcePackage;
 				return true;
 			}
 
-			if (path.EndsWith (".resources.zip", StringComparison.OrdinalIgnoreCase) && File.Exists (Path.ChangeExtension (Path.GetFileNameWithoutExtension (path), "dll"))) {
+			if (path.EndsWith (".resources.zip", StringComparison.OrdinalIgnoreCase) && File.Exists (GetFullPath (Path.ChangeExtension (Path.GetFileNameWithoutExtension (path), "dll")))) {
 				type = PublishFolderType.CompressedAppleBindingResourcePackage;
 				return true;
 			}
@@ -275,17 +276,17 @@ namespace Xamarin.MacDev.Tasks {
 
 			var metadata = item.GetMetadata ("CopyToOutputDirectory");
 			if (!string.IsNullOrEmpty (metadata)) {
-				Log.LogWarning (MSBStrings.E7090 /* The 'PublishFolderType' metadata value '{0}' on the item '{1}' is not recognized. The file will not be copied to the app bundle. If the file is not supposed to be copied to the app bundle, remove the '{2}' metadata on the item. */, publishFolderType, item.ItemSpec, "CopyToOutputDirectory");
+				Log.LogWarning (7090, null, MSBStrings.E7090 /* The 'PublishFolderType' metadata value '{0}' on the item '{1}' is not recognized. The file will not be copied to the app bundle. If the file is not supposed to be copied to the app bundle, remove the '{2}' metadata on the item. */, publishFolderType, item.ItemSpec, "CopyToOutputDirectory");
 				return;
 			}
 
 			metadata = item.GetMetadata ("CopyToPublishDirectory");
 			if (!string.IsNullOrEmpty (metadata)) {
-				Log.LogWarning (MSBStrings.E7090 /* The 'PublishFolderType' metadata value '{0}' on the item '{1}' is not recognized. The file will not be copied to the app bundle. If the file is not supposed to be copied to the app bundle, remove the '{2}' metadata on the item. */, publishFolderType, item.ItemSpec, "CopyToPublishDirectory");
+				Log.LogWarning (7090, null, MSBStrings.E7090 /* The 'PublishFolderType' metadata value '{0}' on the item '{1}' is not recognized. The file will not be copied to the app bundle. If the file is not supposed to be copied to the app bundle, remove the '{2}' metadata on the item. */, publishFolderType, item.ItemSpec, "CopyToPublishDirectory");
 				return;
 			}
 
-			Log.LogWarning (MSBStrings.E7088 /* The 'PublishFolderType' metadata value '{0}' on the item '{1}' is not recognized. The file will not be copied to the app bundle. */, publishFolderType, item.ItemSpec);
+			Log.LogWarning (7088, null, MSBStrings.E7088 /* The 'PublishFolderType' metadata value '{0}' on the item '{1}' is not recognized. The file will not be copied to the app bundle. */, publishFolderType, item.ItemSpec);
 		}
 
 		// 'item' is not supposed to have a PublishFolderType set
@@ -297,7 +298,7 @@ namespace Xamarin.MacDev.Tasks {
 				filename = Path.Combine (Path.GetDirectoryName (filename)!, Path.GetFileName (targetPath));
 
 			// Check if the item came from @(BundleResource), @(Content) or @(EmbeddedResource)
-			if (resourceFilesSet.Contains (Path.GetFullPath (item.ItemSpec)))
+			if (resourceFilesSet.Contains (item.GetMetadata ("FullPath")))
 				return PublishFolderType.Resource;
 
 			// Assemblies and their related files
@@ -375,7 +376,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			// no other files are copied
 
-			Log.LogWarning (MSBStrings.E7089 /* The file '{0}' does not specify a 'PublishFolderType' metadata, and a default value could not be calculated. The file will not be copied to the app bundle. */, item.ItemSpec);
+			Log.LogWarning (7089, null, MSBStrings.E7089 /* The file '{0}' does not specify a 'PublishFolderType' metadata, and a default value could not be calculated. The file will not be copied to the app bundle. */, item.ItemSpec);
 
 			return PublishFolderType.None;
 		}

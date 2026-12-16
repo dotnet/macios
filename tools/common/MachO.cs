@@ -223,8 +223,7 @@ namespace Xamarin {
 			case FAT_MAGIC: // little-endian fat binary
 			case FAT_CIGAM: // big-endian fat binary
 			case FAT_MAGIC_64:
-			case FAT_CIGAM_64:
-				{
+			case FAT_CIGAM_64: {
 				var f = new FatFile (filename);
 				f.Read (reader);
 				return f;

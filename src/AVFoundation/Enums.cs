@@ -1089,14 +1089,15 @@ namespace AVFoundation {
 		ChannelsToTracks = (1 << 0),
 	}
 
+	/// <summary>Controls how a movie header is written to its destination.</summary>
 	[NoTV]
 	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	public enum AVMovieWritingOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Writes a new movie header, replacing any existing header but preserving the rest of the file.</summary>
 		AddMovieHeaderToDestination = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Discards the existing contents and writes a reference movie without embedded media data.</summary>
 		TruncateDestinationToMovieHeaderOnly = (1 << 0),
 	}
 

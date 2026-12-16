@@ -3174,7 +3174,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates animation states.</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIViewAnimatingState : long {

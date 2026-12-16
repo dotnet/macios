@@ -286,10 +286,12 @@ namespace HealthKit {
 		/// <summary>Cycling.</summary>
 		Cycling,
 		/// <summary>Dance.</summary>
+		[Deprecated (PlatformName.iOS, 14, 0, message: "Use 'HKWorkoutActivityType.SocialDance' or 'HKWorkoutActivityType.CardioDance'.")]
+		[Deprecated (PlatformName.MacCatalyst, 14, 0, message: "Use 'HKWorkoutActivityType.SocialDance' or 'HKWorkoutActivityType.CardioDance'.")]
 		Dance,
 		/// <summary>Dance-inspired training. Use <see cref="SocialDance" />, <see cref="CardioDance" />, <see cref="Barre" />, or <see cref="Pilates" /> instead.</summary>
-		[Deprecated (PlatformName.iOS, 10, 0, message: "Use 'HKWorkoutActivityType.Dance', 'HKWorkoutActivityType.Barre', or 'HKWorkoutActivityType.Pilates'.")]
-		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'HKWorkoutActivityType.Dance', 'HKWorkoutActivityType.Barre', or 'HKWorkoutActivityType.Pilates'.")]
+		[Deprecated (PlatformName.iOS, 10, 0, message: "Use 'HKWorkoutActivityType.SocialDance', 'HKWorkoutActivityType.CardioDance', 'HKWorkoutActivityType.Barre', or 'HKWorkoutActivityType.Pilates'.")]
+		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'HKWorkoutActivityType.SocialDance', 'HKWorkoutActivityType.CardioDance', 'HKWorkoutActivityType.Barre', or 'HKWorkoutActivityType.Pilates'.")]
 		DanceInspiredTraining,
 		/// <summary>Elliptical machine training.</summary>
 		Elliptical,

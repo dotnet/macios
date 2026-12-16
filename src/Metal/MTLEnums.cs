@@ -151,11 +151,11 @@ namespace Metal {
 	/// <summary>An action performed at the start of a rendering pass.</summary>
 	[Native]
 	public enum MTLLoadAction : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Does not load or clear the attachment. Its initial contents are undefined.</summary>
 		DontCare,
-		/// <summary>To be added.</summary>
+		/// <summary>Loads the existing contents of the attachment.</summary>
 		Load,
-		/// <summary>To be added.</summary>
+		/// <summary>Initializes the attachment to its configured clear value.</summary>
 		Clear,
 	}
 

@@ -1722,16 +1722,17 @@ namespace Metal {
 		Triangle = 3,
 	}
 
+	/// <summary>Controls how the tessellator rounds tessellation factors when dividing a patch.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLTessellationPartitionMode : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the factor up to a power of two.</summary>
 		Pow2 = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the factor up to an integer.</summary>
 		Integer = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses an odd number of segments and adjusts the outer segment lengths to account for the fractional factor.</summary>
 		FractionalOdd = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses an even number of segments and adjusts the outer segment lengths to account for the fractional factor.</summary>
 		FractionalEven = 3,
 	}
 

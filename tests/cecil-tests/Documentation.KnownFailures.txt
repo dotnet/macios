@@ -49563,7 +49563,6 @@ T:Metal.MTLTensorReferenceType
 T:Metal.MTLTessellationControlPointIndexType
 T:Metal.MTLTessellationFactorFormat
 T:Metal.MTLTessellationFactorStepFunction
-T:Metal.MTLTessellationPartitionMode
 T:Metal.MTLTextureReferenceType
 T:Metal.MTLTextureSwizzleChannels
 T:Metal.MTLTextureViewDescriptor

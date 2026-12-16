@@ -3078,7 +3078,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates button types for <see cref="UIKit.UIPress" /> objects (see <see cref="UIKit.UIPress.Type" />).</summary>
-	/// <remarks>To be added.</remarks>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum UIPressType : long {
@@ -3096,16 +3095,20 @@ namespace UIKit {
 		Menu,
 		/// <summary>The button dedicated to toggling playback.</summary>
 		PlayPause,
+		/// <summary>The Page Up button.</summary>
 		[TV (14, 3)]
 		[NoiOS]
 		[NoMacCatalyst]
 		PageUp = 30,
+		/// <summary>The Page Down button.</summary>
 		[TV (14, 3)]
 		[NoiOS]
 		[NoMacCatalyst]
 		PageDown = 31,
+		/// <summary>The 123 button on a TV remote. Use it to offer channel number entry, or to offer filtering or search when channels aren't numbered.</summary>
 		[TV (18, 1), NoiOS, NoMacCatalyst]
 		TVRemoteOneTwoThree = 32,
+		/// <summary>The four-color button on a TV remote. Perform the available color action, or let the user choose if more than one is available.</summary>
 		[TV (18, 1), NoiOS, NoMacCatalyst]
 		TVRemoteFourColors = 33,
 	}

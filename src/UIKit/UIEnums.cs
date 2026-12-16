@@ -2118,10 +2118,9 @@ namespace UIKit {
 	}
 
 	// NSInteger -> UIImage.h
-#if __MACCATALYST__
 	/// <summary>An enumeration of values that specify how a <see cref="UIKit.UIImage" /> ought to be resized.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UIImage" />
+#if __MACCATALYST__
 	[Native (ConvertToNative = "UIImageResizingModeExtensions.ToNative", ConvertToManaged = "UIImageResizingModeExtensions.ToManaged")]
 #else
 	[Native]

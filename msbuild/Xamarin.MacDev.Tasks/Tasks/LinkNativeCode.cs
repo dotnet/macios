@@ -89,6 +89,8 @@ namespace Xamarin.MacDev.Tasks {
 			if (NativeReferences.Length > 0) {
 				var linkerArguments = new LinkerOptions ();
 				linkerArguments.BuildNativeReferenceFlags (Log, NativeReferences);
+				if (Log.HasLoggedErrors)
+					return false;
 				foreach (var framework in linkerArguments.Frameworks) {
 					var fullPath = Path.GetFullPath (framework);
 					arguments.Add ("-F");
@@ -151,7 +153,9 @@ namespace Xamarin.MacDev.Tasks {
 						var libName = Path.GetFileNameWithoutExtension (lib);
 						if (libName.StartsWith ("lib", StringComparison.Ordinal)) {
 							arguments.Add ("-L" + Path.GetDirectoryName (lib));
-							arguments.Add ("-l" + libName.Substring (3));
+							var flag = "-l" + libName.Substring (3);
+							if (!arguments.Contains (flag))
+								arguments.Add (flag);
 						} else {
 							arguments.Add (libSpec.ItemSpec);
 						}
@@ -163,7 +167,7 @@ namespace Xamarin.MacDev.Tasks {
 						arguments.Add (Path.GetFileNameWithoutExtension (lib));
 						break;
 					default:
-						Log.LogError ($"Unknown library extension '{libExtension}' to link with for {lib}.");
+						Log.LogError (7249, null, MSBStrings.E7249, libExtension, lib); // Unknown library extension '{0}' to link with for {1}.
 						return false;
 					}
 				}
@@ -225,7 +229,7 @@ namespace Xamarin.MacDev.Tasks {
 #else
 			if (stderr is null || string.IsNullOrEmpty (stderr)) {
 #endif
-				Log.LogError (MSBStrings.E0117, /* {0} exited with code {1} */ linkerExecutable, exitCode);
+				Log.LogError (117, null, MSBStrings.E0117, /* {0} exited with code {1} */ linkerExecutable, exitCode);
 				return;
 			}
 
@@ -242,7 +246,7 @@ namespace Xamarin.MacDev.Tasks {
 				errorOutput = stderr;
 			}
 
-			Log.LogError (MSBStrings.E0118, /* {0} exited with code {1}:\n{2} */ linkerExecutable, exitCode, errorOutput);
+			Log.LogError (118, null, MSBStrings.E0118, /* {0} exited with code {1}:\n{2} */ linkerExecutable, exitCode, errorOutput);
 
 			const string classPrefix = "\"_OBJC_CLASS_$_";
 			const string referenceSuffix = "\", referenced from:";
@@ -278,7 +282,7 @@ namespace Xamarin.MacDev.Tasks {
 			return rv;
 		}
 
-		public static string [] GetEmbedEntitlementsInExecutableLinkerFlags (string entitlements)
+		public string [] GetEmbedEntitlementsInExecutableLinkerFlags (string entitlements)
 		{
 			if (string.IsNullOrEmpty (entitlements))
 				return Array.Empty<string> ();
@@ -309,9 +313,9 @@ namespace Xamarin.MacDev.Tasks {
 			return derEntitlements;
 		}
 
-		static bool EntitlementsRequireLinkerFlags (string path)
+		bool EntitlementsRequireLinkerFlags (string path)
 		{
-			if (!PDictionary.TryOpenFile (path, out var plist))
+			if (!TryOpenPList (path, out var plist))
 				return false;
 
 			// FIXME: most keys do not require linking in the entitlements file, so we

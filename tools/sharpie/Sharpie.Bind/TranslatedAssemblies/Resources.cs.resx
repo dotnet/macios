@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ErrorMessageNotFound" xml:space="preserve">
+		<value>Nešlo najít chybovou zprávu pro kód {0}. Nahlaste prosím tuto chybějící zprávu na GitHubu na https://github.com/dotnet/macios/issues/new</value>
+		<comment>
+			This is the default message when an error code can not be found.
+		</comment>
+	</data>
+  <data name="SHARPIE0000" xml:space="preserve">
+		<value>Došlo k neočekávané chybě: {0}. Nahlaste prosím chybu na https://github.com/dotnet/macios/issues.</value>
+	</data>
+  <data name="SHARPIE0001" xml:space="preserve">
+		<value>Nepodporovaný konstruktor: {0}. Vygenerované vazby můžou být neúplné. Nahlaste prosím problém na https://github.com/dotnet/macios/issues/new.</value>
+	</data>
+  <data name="SHARPIE0002" xml:space="preserve">
+		<value>Je nutné zadat výstupní adresář.</value>
+	</data>
+  <data name="SHARPIE0003" xml:space="preserve">
+		<value>Nepovedlo se parsovat jednotku překladu (chyba: {0}).</value>
+	</data>
+  <data name="SHARPIE0004" xml:space="preserve">
+		<value>Z neznámých důvodů se nepodařilo vytvořit jednotku překladu. Nahlaste prosím problém na https://github.com/dotnet/macios/issues/new.</value>
+	</data>
+  <data name="SHARPIE0005" xml:space="preserve">
+		<value>Kompilace selhala s chybou: {0}</value>
+	</data>
+  <data name="SHARPIE0006" xml:space="preserve">
+		<value>Nepovedlo se vypočítat umístění sestavení platformy pro platformu {0}: {1}</value>
+	</data>
+  <data name="SHARPIE0007" xml:space="preserve">
+		<value>Vypočtená cesta k sestavení pro platformu {0} neexistuje: {1}</value>
+	</data>
+  <data name="SHARPIE0008" xml:space="preserve">
+		<value>Nepovedlo se vypočítat cestu k sadě nástrojů pro platformu {0}: {1}</value>
+	</data>
+  <data name="SHARPIE0009" xml:space="preserve">
+		<value>Nepodařilo se získat cestu k sadě SDK (příkaz xcrun --show-sdk-path selhal): {0}</value>
+	</data>
+  <data name="SHARPIE0010" xml:space="preserve">
+		<value>Cesta k adresáři prostředků Clangu je povinná.</value>
+	</data>
+  <data name="SHARPIE0011" xml:space="preserve">
+		<value>Zadaný adresář prostředků Clangu neexistuje: {0}.</value>
+	</data>
+  <data name="SHARPIE0012" xml:space="preserve">
+		<value>Nepodařilo se najít adresář prostředků Clangu, protože to nevypadá, že by byl příkaz spuštěný z prostředí NuGetu.</value>
+	</data>
+  <data name="SHARPIE0013" xml:space="preserve">
+		<value>Nepodařilo se najít adresář prostředků Clangu, protože adresář {0} neexistuje.</value>
+	</data>
+  <data name="SHARPIE0014" xml:space="preserve">
+		<value>Architektura {0} byla uvedena v seznamu vyloučených architektur, ale nebyla nalezen v sadě SDK.</value>
+	</data>
+  <data name="SHARPIE0015" xml:space="preserve">
+		<value>Neznámý argument: {0}</value>
+	</data>
+  <data name="SHARPIE0016" xml:space="preserve">
+		<value>Nelze zadat jak zdrojovou architekturu, tak zdrojový soubor.</value>
+	</data>
+  <data name="SHARPIE0017" xml:space="preserve">
+		<value>Architektura {0} neexistuje.</value>
+	</data>
+  <data name="SHARPIE0018" xml:space="preserve">
+		<value>Architektura {0} nemá nadřazený hlavičkový soubor ani mapu modulů.</value>
+	</data>
+  <data name="SHARPIE0099" xml:space="preserve">
+		<value>Vnitřní chyba: {0}. Nahlaste prosím problém na https://github.com/dotnet/macios/issues/new.</value>
+	</data>
+  <data name="SHARPIE1000" xml:space="preserve">
+		<value>Při kompilaci došlo k upozornění: {0}</value>
+	</data>
+</root>

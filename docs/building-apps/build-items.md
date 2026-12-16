@@ -139,6 +139,78 @@ Example:
 
 Any metadata not set will use the corresponding property instead (for instance if the `CodesignSigningKey` metadata is not set, the value of the `CodesignSigningKey` property will be used instead.)
 
+## CodesignItem
+
+Additional native files inside the app bundle that should be signed. This can
+be used for command-line tools such as `ffmpeg` in macOS and Mac Catalyst apps.
+It does not copy files into the app bundle or enable running subprocesses on
+iOS or tvOS.
+
+The `Include` path is relative to the root of the app bundle, without the app
+bundle name. In an app extension project, it is relative to that extension's
+bundle. Files must be copied into the bundle before signing.
+
+For example:
+
+```xml
+<ItemGroup>
+    <Content Include="tools/ffmpeg"
+             PublishFolderType="RootDirectory"
+             TargetPath="Contents/MacOS/ffmpeg" />
+    <CodesignItem Include="Contents/MacOS/ffmpeg">
+        <CodesignEntitlements>Helper.entitlements</CodesignEntitlements>
+        <CodesignExtraArgs>--identifier=com.example.myapp.ffmpeg</CodesignExtraArgs>
+    </CodesignItem>
+</ItemGroup>
+```
+
+To discover multiple binaries, set `Include` to a directory inside the bundle
+and specify `FilePattern`:
+
+```xml
+<ItemGroup>
+    <CodesignItem Include="Contents/Helpers" FilePattern="**/*" />
+    <CodesignItem Include="Contents/Helpers/ffmpeg"
+                  CodesignEntitlements="Helper.entitlements" />
+</ItemGroup>
+```
+
+`FilePattern` is relative to the included directory and supports MSBuild
+wildcards: `*`, `?`, and `**` for recursive directory matching. The search runs
+on the Mac after the bundle is created, including for remote builds. Do not
+put output-directory wildcards in `Include`: MSBuild expands those before
+signing, against the project directory. Searches only enter directories that
+can match the pattern; `*` searches the included directory without entering
+its subdirectories.
+
+Discovery selects Mach-O executables, dynamic libraries, and loadable bundles,
+including universal binaries. It ignores other files, such as text files,
+object files, and static libraries. An explicitly included file must exist and
+be one of these supported types; a discovery directory must also exist.
+Use [CodesignBundle](#codesignbundle) for application bundles.
+
+Both `Include` and `FilePattern` must be relative paths without `..` segments.
+Signing outside the owning app bundle is an error, including paths that escape
+through symbolic links. Directory searches do not follow directory symlinks.
+
+The signing metadata listed under [CodesignBundle](#codesignbundle) is also
+supported. Unspecified settings use the app's signing settings, except for
+`CodesignEntitlements`, which is **not inherited**. Set it explicitly for
+helpers that need entitlements. Relative entitlement paths are resolved
+against the project that declares the item. For sandboxed helpers, see
+[Apple's helper tool guidance](https://developer.apple.com/documentation/xcode/embedding-a-helper-tool-in-a-sandboxed-app);
+the main app's entitlements are generally not appropriate for its helpers.
+
+Explicit file settings take precedence over directory discovery and automatic
+library discovery. Duplicate file requests with different settings produce a
+warning. [SkipCodesignItems](#skipcodesignitems) can exclude files or
+directories. Files are signed before their enclosing bundles, using the
+existing incremental signing behavior.
+
+Signing alone does not guarantee notarization or App Store approval. Binaries
+must also have suitable architectures, dependencies, entitlements, and bundle
+locations. In particular, Apple recommends `Contents/MacOS` for helper tools.
+
 ## Collada
 
 An item group that contains collada assets.
@@ -225,6 +297,10 @@ Only applicable to iOS and tvOS projects.
 
 An item group that contains image assets, including files inside asset catalogs
 (\*.xcassets) and Icon Composer directories (\*.icon).
+
+If `XSAppIconAssets` or `XSLaunchImageAssets` in Info.plist refers to a missing
+directory, the build emits warning MT7239, including on incremental builds.
+These paths are relative to the project directory.
 
 ## InterfaceDefinition
 
@@ -329,12 +405,94 @@ See also the [GetApplicationArtifacts](build-targets.md#getapplicationartifacts)
 ## NativeReference
 
 An item group that contains any native references that should be linked into
-or linked with when building the native executable.
+or linked with when building the native executable. `NativeReference` can be
+used in both binding projects (`IsBindingProject=true`) and application
+projects.
+
+The `Include` attribute can point to:
+
+* Static libraries (`*.a`).
+* Dynamic libraries (`*.dylib`).
+* Frameworks (`*.framework`).
+* XCFrameworks (`*.xcframework`) or compressed XCFrameworks (`*.xcframework.zip`).
+
+For an `.xcframework`, `Include` should point to the `.xcframework` root
+directory (or `.xcframework.zip` archive), not to a slice inside it. At build
+time, the SDK reads the XCFramework's `Info.plist` and automatically selects
+the slice matching the target platform (`ios`, `tvos`, `macos`), platform
+variant (`simulator` or `maccatalyst`, when applicable), and target
+architecture (`arm64`, `x86_64`).
+
+For frameworks, set the `Kind` metadata to `Framework` and specify the path to
+the `.framework` directory or the library inside it. To link a system framework
+by name instead, use [LinkerArgument](#linkerargument) items with `-framework`
+followed by the framework name.
 
 Native framework directory names must use the lowercase `.framework` extension.
 Other capitalization, such as `.Framework` or `.FRAMEWORK`, produces warning
 `MT7200` because the framework may not be linked or bundled
 correctly. Rename the directory and update the reference to use `.framework`.
+
+The following metadata can be set on `NativeReference` items:
+
+* `Kind`: The type of native binary: `Static` (`*.a`), `Dynamic` (`*.dylib`), or `Framework` (`*.framework`). Required for all `NativeReference` items in binding projects (`IsBindingProject=true`), and for direct `*.a` and `*.dylib` `NativeReference` items in application projects. In application projects, `Kind` is inferred automatically for `*.framework`, `*.xcframework`, and `*.xcframework.zip` items from the resolved native binary.
+* `SmartLink`: A boolean value indicating whether the native linker can strip unused symbols (`-dead_strip`). Defaults to `true`. Only applies to legacy embedded binding references (`[LinkWith]`); ignored for sidecar binding resource packages (`NoBindingEmbedding=true`, the default) and direct application `NativeReference` items.
+* `ForceLoad`: A boolean value indicating whether `-force_load` should be passed to the native linker for a static library. Defaults to `false`.
+* `Frameworks`: A space-separated list of Apple frameworks (without the `.framework` extension) that the native library depends on and must be linked with.
+* `WeakFrameworks`: A space-separated list of Apple frameworks that should be weakly linked (`-weak_framework`).
+* `LinkerFlags`: Additional command-line flags to pass to the native linker (for example, `-lc++` or `-lsqlite3`).
+* `IsCxx`: A boolean value indicating whether the native library uses C++. Defaults to `false`. Accepted for compatibility; the native linker always links using `clang++`, so setting this metadata has no additional effect.
+* `NeedsGccExceptionHandling`: A boolean value indicating whether the native library requires linking with `-lgcc_eh`. Defaults to `false`.
+* `LinkWithSwiftSystemLibraries`: A boolean value indicating whether the native library requires linking with the Swift system libraries. Defaults to `false`.
+* `NoDSymUtil`: A boolean value that overrides the project-level [NoDSymUtil](build-properties.md#nodsymutil) property for this specific framework or dynamic library.
+* `NoSymbolStrip`: A boolean value that overrides the project-level [NoSymbolStrip](build-properties.md#nosymbolstrip) property for this specific framework or dynamic library.
+
+Example (referencing a single `.xcframework` containing a `.framework` in a binding project):
+
+```xml
+<ItemGroup>
+    <NativeReference Include="NativeLibs/MyFramework.xcframework">
+        <Kind>Framework</Kind>
+        <Frameworks>Foundation UIKit</Frameworks>
+    </NativeReference>
+</ItemGroup>
+```
+
+> [!NOTE]
+> An `.xcframework` bundle can contain `.framework` bundles, static `.a` libraries, or `.dylib` dynamic libraries. Set `Kind` to match what the slice contains (`Framework`, `Static`, or `Dynamic`).
+
+Example (referencing multiple `.xcframework` items in a single binding project, such as a primary SDK and its native dependency XCFrameworks):
+
+```xml
+<ItemGroup>
+    <NativeReference Include="NativeLibs/MyPrimarySdk.xcframework">
+        <Kind>Framework</Kind>
+    </NativeReference>
+    <NativeReference Include="NativeLibs/MyDependencyA.xcframework">
+        <Kind>Framework</Kind>
+    </NativeReference>
+    <NativeReference Include="NativeLibs/MyDependencyB.xcframework">
+        <Kind>Static</Kind>
+        <ForceLoad>True</ForceLoad>
+    </NativeReference>
+</ItemGroup>
+```
+
+Supporting dependency XCFrameworks included as `NativeReference` items in a
+binding project are automatically packaged into the binding resource package
+and linked/bundled into the consuming app. You do not need to write C# API
+definitions (`ApiDefinition.cs`) for native dependency XCFrameworks unless you
+want to expose their APIs directly to C# callers.
+
+> [!IMPORTANT]
+> When an application project references a binding project via `ProjectReference` or a binding NuGet package via `PackageReference`, the binding's native references are carried transitively through its binding resource package (`$(AssemblyName).resources` or `$(AssemblyName).resources.zip`). Do **not** duplicate the binding's `NativeReference` items in the consuming application project.
+
+See also:
+
+* [CompressBindingResourcePackage](build-properties.md#compressbindingresourcepackage)
+* [NoBindingEmbedding](build-properties.md#nobindingembedding)
+* [Use and distribute native libraries](/dotnet/ios/binding-libs/)
+* [Bind and distribute XCFrameworks](/dotnet/ios/binding-libs/xcframeworks)
 
 ## ObjcBindingApiDefinition
 
@@ -346,9 +504,8 @@ An item group that lists all the core source code for binding projects.
 
 ## ObjCBindingNativeFramework
 
-An item group that lists all the native frameworks that should be included in a binding project.
-
-This item group is deprecated, use [NativeReference](#nativereference) instead.
+This item group is no longer supported in .NET 12+ and is ignored.
+Use [NativeReference](#nativereference) to include native frameworks in binding projects instead.
 
 ## ObjcBindingNativeLibrary
 

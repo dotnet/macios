@@ -301,6 +301,7 @@ namespace Xamarin.MacDev.Tasks {
 			ExecuteTask (task);
 
 			Assert.That (Engine.Logger.WarningsEvents, Has.Count.EqualTo (1), "invalid setting warning");
+			Assert.That (Engine.Logger.WarningsEvents [0].Code, Is.EqualTo ("MT7281"), "warning code");
 			Assert.That (Engine.Logger.WarningsEvents [0].Message, Does.Contain ("must be -1 or a positive integer"), "warning explains valid values");
 			Assert.That (Engine.Logger.WarningsEvents [0].Message, Does.Contain ("ClangMaxDegreeOfParallelism"), "warning names the project property");
 		}

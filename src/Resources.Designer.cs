@@ -1228,6 +1228,15 @@ namespace bgen {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The nullable binding &apos;{0}&apos; uses the non-nullable [BindAs] type &apos;{1}&apos;. Use a nullable type in [BindAs] to preserve null values..
+        /// </summary>
+        internal static string BI1136 {
+            get {
+                return ResourceManager.GetString("BI1136", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The [PropagateToSubclasses] attribute on &apos;{0}.{1}&apos; can only be used on static methods and properties. Add [Static] or remove [PropagateToSubclasses]..
         /// </summary>
         internal static string BI1137 {

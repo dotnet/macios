@@ -413,7 +413,6 @@ F:Foundation.NSActivityOptions.AnimationTrackingEnabled
 F:Foundation.NSActivityOptions.InitiatedAllowingIdleSystemSleep
 F:Foundation.NSActivityOptions.TrackingEnabled
 F:Foundation.NSActivityOptions.UserInteractive
-F:Foundation.NSBundleExecutableArchitecture.ARM64
 F:Foundation.NSCalendarType.Bangla
 F:Foundation.NSCalendarType.Dangi
 F:Foundation.NSCalendarType.Gujarati

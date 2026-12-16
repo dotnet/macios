@@ -116,19 +116,20 @@ namespace Foundation {
 
 #if MONOMAC
 
-	/// <summary>The bundle's architecture.</summary>
+	/// <summary>Specifies a processor architecture supported by a bundle's executable.</summary>
 	[NoiOS]
 	[NoTV]
 	[NoMacCatalyst]
 	public enum NSBundleExecutableArchitecture {
-		/// <summary>x86</summary>
+		/// <summary>32-bit Intel (x86).</summary>
 		I386 = 0x00000007,
-		/// <summary>PPC</summary>
+		/// <summary>32-bit PowerPC.</summary>
 		PPC = 0x00000012,
-		/// <summary>x86-64</summary>
+		/// <summary>64-bit Intel (x86-64).</summary>
 		X86_64 = 0x01000007,
-		/// <summary>PPC64</summary>
+		/// <summary>64-bit PowerPC.</summary>
 		PPC64 = 0x01000012,
+		/// <summary>64-bit ARM, as used by Apple silicon.</summary>
 		ARM64 = 0x0100000c,
 	}
 #endif

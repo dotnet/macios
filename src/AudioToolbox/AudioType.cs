@@ -616,210 +616,220 @@ namespace AudioToolbox {
 		Meters = 1 << 2,
 	}
 
-	/// <summary>An enumeration whose values specify the <see cref="AudioToolbox.AudioChannelDescription.Label" /> property.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Identifies the speaker position or purpose of an audio channel.</summary>
 	public enum AudioChannelLabel : int { // UInt32 AudioChannelLabel
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown or unspecified channel.</summary>
 		Unknown = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>A channel with no intended use or destination.</summary>
 		Unused = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A channel whose position comes from <see cref="AudioChannelDescription.Coords" /> instead of a predefined speaker location.</summary>
 		UseCoordinates = 100,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The front left channel.</summary>
 		Left = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The front right channel.</summary>
 		Right = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The front center channel.</summary>
 		Center = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The screen low-frequency effects (LFE) channel.</summary>
 		LFEScreen = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The left surround channel.</summary>
 		LeftSurround = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The right surround channel.</summary>
 		RightSurround = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The left center channel.</summary>
 		LeftCenter = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The right center channel.</summary>
 		RightCenter = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The center surround channel.</summary>
 		CenterSurround = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The direct left surround channel.</summary>
 		LeftSurroundDirect = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>The direct right surround channel.</summary>
 		RightSurroundDirect = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>The top center surround channel.</summary>
 		TopCenterSurround = 12,
-		/// <summary>To be added.</summary>
+		/// <summary>The front left height channel.</summary>
 		VerticalHeightLeft = 13,
-		/// <summary>To be added.</summary>
+		/// <summary>The front center height channel.</summary>
 		VerticalHeightCenter = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>The front right height channel.</summary>
 		VerticalHeightRight = 15,
-		/// <summary>To be added.</summary>
+		/// <summary>The top back left channel.</summary>
 		TopBackLeft = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The top back center channel.</summary>
 		TopBackCenter = 17,
-		/// <summary>To be added.</summary>
+		/// <summary>The top back right channel.</summary>
 		TopBackRight = 18,
-		/// <summary>To be added.</summary>
+		/// <summary>The rear left surround channel.</summary>
 		RearSurroundLeft = 33,
-		/// <summary>To be added.</summary>
+		/// <summary>The rear right surround channel.</summary>
 		RearSurroundRight = 34,
-		/// <summary>To be added.</summary>
+		/// <summary>The left wide channel.</summary>
 		LeftWide = 35,
-		/// <summary>To be added.</summary>
+		/// <summary>The right wide channel.</summary>
 		RightWide = 36,
-		/// <summary>To be added.</summary>
+		/// <summary>The second low-frequency effects (LFE) channel.</summary>
 		LFE2 = 37,
-		/// <summary>To be added.</summary>
+		/// <summary>The left channel of a stereo mix that matrix-encodes four channels.</summary>
 		LeftTotal = 38,
-		/// <summary>To be added.</summary>
+		/// <summary>The right channel of a stereo mix that matrix-encodes four channels.</summary>
 		RightTotal = 39,
-		/// <summary>To be added.</summary>
+		/// <summary>An alternate mix for listeners who are deaf or hard of hearing.</summary>
 		HearingImpaired = 40,
-		/// <summary>To be added.</summary>
+		/// <summary>The narration channel.</summary>
 		Narration = 41,
-		/// <summary>To be added.</summary>
+		/// <summary>A single monophonic channel.</summary>
 		Mono = 42,
-		/// <summary>To be added.</summary>
+		/// <summary>An alternate mix that emphasizes dialogue.</summary>
 		DialogCentricMix = 43,
-		/// <summary>To be added.</summary>
+		/// <summary>The direct center surround channel.</summary>
 		CenterSurroundDirect = 44,
-		/// <summary>To be added.</summary>
+		/// <summary>A channel that carries haptic data.</summary>
 		Haptic = 45,
 
+		/// <summary>The top front left channel.</summary>
 		LeftTopFront = VerticalHeightLeft,
+		/// <summary>The top front center channel.</summary>
 		CenterTopFront = VerticalHeightCenter,
+		/// <summary>The top front right channel.</summary>
 		RightTopFront = VerticalHeightRight,
+		/// <summary>The top middle left channel.</summary>
 		LeftTopMiddle = 49,
+		/// <summary>The top middle center channel.</summary>
 		CenterTopMiddle = TopCenterSurround,
 
+		/// <summary>The top middle right channel.</summary>
 		RightTopMiddle = 51,
+		/// <summary>The top rear left channel.</summary>
 		LeftTopRear = 52,
+		/// <summary>The top rear center channel.</summary>
 		CenterTopRear = 53,
+		/// <summary>The top rear right channel.</summary>
 		RightTopRear = 54,
 
 		// first order ambisonic channels
-		/// <summary>To be added.</summary>
+		/// <summary>The omnidirectional component of first-order Ambisonics in B-format.</summary>
 		Ambisonic_W = 200,
-		/// <summary>To be added.</summary>
+		/// <summary>The front-back component of first-order Ambisonics in B-format.</summary>
 		Ambisonic_X = 201,
-		/// <summary>To be added.</summary>
+		/// <summary>The left-right component of first-order Ambisonics in B-format.</summary>
 		Ambisonic_Y = 202,
-		/// <summary>To be added.</summary>
+		/// <summary>The up-down component of first-order Ambisonics in B-format.</summary>
 		Ambisonic_Z = 203,
 
 		// Mid/Side Recording
-		/// <summary>To be added.</summary>
+		/// <summary>The mid component of a mid-side recording.</summary>
 		MS_Mid = 204,
-		/// <summary>To be added.</summary>
+		/// <summary>The side component of a mid-side recording.</summary>
 		MS_Side = 205,
 
 		// X-Y Recording
-		/// <summary>To be added.</summary>
+		/// <summary>The X microphone channel of an XY recording.</summary>
 		XY_X = 206,
-		/// <summary>To be added.</summary>
+		/// <summary>The Y microphone channel of an XY recording.</summary>
 		XY_Y = 207,
 
 		// Binaural Recording
-		/// <summary>To be added.</summary>
+		/// <summary>The left ear channel of a binaural recording.</summary>
 		BinauralLeft = 208,
-		/// <summary>To be added.</summary>
+		/// <summary>The right ear channel of a binaural recording.</summary>
 		BinauralRight = 209,
 
 		// other
-		/// <summary>To be added.</summary>
+		/// <summary>The left headphone channel.</summary>
 		HeadphonesLeft = 301,
-		/// <summary>To be added.</summary>
+		/// <summary>The right headphone channel.</summary>
 		HeadphonesRight = 302,
-		/// <summary>To be added.</summary>
+		/// <summary>The click track, which carries timing cues.</summary>
 		ClickTrack = 304,
-		/// <summary>To be added.</summary>
+		/// <summary>An alternate language channel.</summary>
 		ForeignLanguage = 305,
 
 		// generic discrete channel
-		/// <summary>To be added.</summary>
+		/// <summary>A discrete channel without a channel number or speaker position.</summary>
 		Discrete = 400,
 
 		// numbered discrete channel
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 0, with no predefined speaker position.</summary>
 		Discrete_0 = (1 << 16) | 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 1, with no predefined speaker position.</summary>
 		Discrete_1 = (1 << 16) | 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 2, with no predefined speaker position.</summary>
 		Discrete_2 = (1 << 16) | 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 3, with no predefined speaker position.</summary>
 		Discrete_3 = (1 << 16) | 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 4, with no predefined speaker position.</summary>
 		Discrete_4 = (1 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 5, with no predefined speaker position.</summary>
 		Discrete_5 = (1 << 16) | 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 6, with no predefined speaker position.</summary>
 		Discrete_6 = (1 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 7, with no predefined speaker position.</summary>
 		Discrete_7 = (1 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 8, with no predefined speaker position.</summary>
 		Discrete_8 = (1 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 9, with no predefined speaker position.</summary>
 		Discrete_9 = (1 << 16) | 9,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 10, with no predefined speaker position.</summary>
 		Discrete_10 = (1 << 16) | 10,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 11, with no predefined speaker position.</summary>
 		Discrete_11 = (1 << 16) | 11,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 12, with no predefined speaker position.</summary>
 		Discrete_12 = (1 << 16) | 12,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 13, with no predefined speaker position.</summary>
 		Discrete_13 = (1 << 16) | 13,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 14, with no predefined speaker position.</summary>
 		Discrete_14 = (1 << 16) | 14,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 15, with no predefined speaker position.</summary>
 		Discrete_15 = (1 << 16) | 15,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 65535, with no predefined speaker position.</summary>
 		Discrete_65535 = (1 << 16) | 65535,
 
 		// HOA ACN channels
 
 		// generic
-		/// <summary>To be added.</summary>
+		/// <summary>An unnumbered higher-order Ambisonics channel in Ambisonic Channel Number (ACN) order.</summary>
 		HoaAcn = 500,
 
 		// numbered
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 0.</summary>
 		HoaAcn0 = (2 << 16) | 0,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 1.</summary>
 		HoaAcn1 = (2 << 16) | 1,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 2.</summary>
 		HoaAcn2 = (2 << 16) | 2,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 3.</summary>
 		HoaAcn3 = (2 << 16) | 3,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 4.</summary>
 		HoaAcn4 = (2 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 5.</summary>
 		HoaAcn5 = (2 << 16) | 5,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 6.</summary>
 		HoaAcn6 = (2 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 7.</summary>
 		HoaAcn7 = (2 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 8.</summary>
 		HoaAcn8 = (2 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 9.</summary>
 		HoaAcn9 = (2 << 16) | 9,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 10.</summary>
 		HoaAcn10 = (2 << 16) | 10,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 11.</summary>
 		HoaAcn11 = (2 << 16) | 11,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 12.</summary>
 		HoaAcn12 = (2 << 16) | 12,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 13.</summary>
 		HoaAcn13 = (2 << 16) | 13,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 14.</summary>
 		HoaAcn14 = (2 << 16) | 14,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 15.</summary>
 		HoaAcn15 = (2 << 16) | 15,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 65024.</summary>
 		HoaAcn65024 = (2 << 16) | 65024,
+		/// <summary>The base label for SN3D-normalized higher-order Ambisonics. Combine it with the channel index using bitwise OR.</summary>
 		HoaSn3d = HoaAcn0,
+		/// <summary>The base label for N3D-normalized higher-order Ambisonics. Combine it with the channel index using bitwise OR.</summary>
 		HoaN3d = (3 << 16),
 	}
 

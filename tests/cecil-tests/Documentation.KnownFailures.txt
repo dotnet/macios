@@ -17,17 +17,6 @@ F:AudioToolbox.AudioChannelBit.LeftTopRear
 F:AudioToolbox.AudioChannelBit.RightTopFront
 F:AudioToolbox.AudioChannelBit.RightTopMiddle
 F:AudioToolbox.AudioChannelBit.RightTopRear
-F:AudioToolbox.AudioChannelLabel.CenterTopFront
-F:AudioToolbox.AudioChannelLabel.CenterTopMiddle
-F:AudioToolbox.AudioChannelLabel.CenterTopRear
-F:AudioToolbox.AudioChannelLabel.HoaN3d
-F:AudioToolbox.AudioChannelLabel.HoaSn3d
-F:AudioToolbox.AudioChannelLabel.LeftTopFront
-F:AudioToolbox.AudioChannelLabel.LeftTopMiddle
-F:AudioToolbox.AudioChannelLabel.LeftTopRear
-F:AudioToolbox.AudioChannelLabel.RightTopFront
-F:AudioToolbox.AudioChannelLabel.RightTopMiddle
-F:AudioToolbox.AudioChannelLabel.RightTopRear
 F:AudioToolbox.AudioChannelLayoutTag.Atmos_5_1_2
 F:AudioToolbox.AudioChannelLayoutTag.Atmos_5_1_4
 F:AudioToolbox.AudioChannelLayoutTag.Atmos_7_1_2

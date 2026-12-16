@@ -802,7 +802,6 @@ namespace UIKit {
 
 	// NSInteger -> UITextInputTraits.h
 	/// <summary>An enumeration of auto-correction types.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <!-- Bummed <del>typos</del> didn't render -->
 	[Native]
 	[MacCatalyst (13, 1)]

@@ -2458,7 +2458,6 @@ namespace UIKit {
 
 	// NSUInteger -> UIView.h
 	/// <summary>An enumeration whose values specify valid options for the <see cref="UIKit.UIView.AnimateKeyframes(System.Double,System.Double,UIKit.UIViewKeyframeAnimationOptions,System.Action,UIKit.UICompletionHandler)" /> method.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[MacCatalyst (13, 1)]
 	public enum UIViewKeyframeAnimationOptions : ulong {

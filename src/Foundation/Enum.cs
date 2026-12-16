@@ -1379,7 +1379,7 @@ namespace Foundation {
 	public enum NSJsonWritingOptions : ulong {
 		/// <summary>Adds whitespace and indentation to make the output easier to read.</summary>
 		PrettyPrinted = 1,
-		/// <summary>Writes dictionary keys in lexicographic order.</summary>
+		/// <summary>Sorts dictionary keys before writing them.</summary>
 		[MacCatalyst (13, 1)]
 		SortedKeys = (1 << 1),
 		/// <summary>Allows a top-level value other than an array or dictionary.</summary>

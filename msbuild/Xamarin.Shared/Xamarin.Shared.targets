@@ -307,10 +307,10 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<!--
 		Full rebuilds
 
-		Some changes are hard to track with Inputs and Outputs, for instance when a different version of a
-		package provides native resources that end up in the same locations. Instead of tracking every
-		file affected by such changes, we throw away the app bundle and the intermediate output used to
-		create it, and start over.
+		Reserve full rebuilds for infrequent changes, such as NuGet package upgrades or downgrades.
+		These changes can be hard to track with Inputs and Outputs: different package versions can put
+		native resources in the same locations. Instead of tracking every affected file, we discard the
+		app bundle and the intermediate output used to create it, and start over.
 
 		To trigger a full rebuild when something changes, add a target to _ComputeFullRebuildInputsDependsOn
 		that adds _FullRebuildInput items. The 'Value' metadata (optional) is included in the comparison too,

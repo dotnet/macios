@@ -43,8 +43,6 @@ namespace AVFoundation {
 
 	// Convenience enum for native strings - AVVideoSettings.h
 	/// <summary>Specifies how video should be scaled to fit a given area.</summary>
-	///     <remarks>
-	///     </remarks>
 	public enum AVVideoScalingMode : int {
 		/// <summary>Crop to remove edge processing region. Preserves aspect ratio of cropped source by reducing specified width or height if necessary. This mode does not scale a small source up to larger dimensions.</summary>
 		Fit,

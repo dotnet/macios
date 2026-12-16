@@ -344,57 +344,59 @@ namespace Foundation {
 		OnlyFromMainDocumentDomain,
 	}
 
-	/// <summary>An enumeration whose values specify calendrical units (e.g., seconds, months, eras).</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies the date components to use in calendar calculations.</summary>
 	[Flags]
 	[Native]
 	public enum NSCalendarUnit : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The era in the calendar, such as CE in the Gregorian calendar.</summary>
 		Era = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The calendar year, which may differ from the year used for week numbering.</summary>
 		Year = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The month within the year.</summary>
 		Month = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The day within the month.</summary>
 		Day = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The hour within the day.</summary>
 		Hour = 32,
-		/// <summary>To be added.</summary>
+		/// <summary>The minute within the hour.</summary>
 		Minute = 64,
-		/// <summary>To be added.</summary>
+		/// <summary>The second within the minute.</summary>
 		Second = 128,
-		/// <summary>Developers should not use this deprecated field. </summary>
+		/// <summary>The legacy week component. Use <see cref="WeekOfMonth" /> or <see cref="WeekOfYear" /> instead.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 10)]
 		[Deprecated (PlatformName.iOS, 8, 0)]
 		[Deprecated (PlatformName.TvOS, 9, 0)]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 		Week = 256,
-		/// <summary>To be added.</summary>
+		/// <summary>The day of the week.</summary>
 		Weekday = 512,
-		/// <summary>To be added.</summary>
+		/// <summary>The occurrence of a weekday within its month, such as the second Tuesday.</summary>
 		WeekdayOrdinal = 1024,
-		/// <summary>To be added.</summary>
+		/// <summary>The quarter within the year.</summary>
 		Quarter = 2048,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The week number within the month.</summary>
 		WeekOfMonth = (1 << 12),
-		/// <summary>To be added.</summary>
+		/// <summary>The week number within the week-numbering year.</summary>
 		WeekOfYear = (1 << 13),
-		/// <summary>To be added.</summary>
+		/// <summary>The year used for week numbering. It can differ from the calendar year near the start or end of the year.</summary>
 		YearForWeakOfYear = (1 << 14),
 
-		/// <summary>To be added.</summary>
+		/// <summary>The nanosecond component of the time.</summary>
 		Nanosecond = (1 << 15),
+		/// <summary>The day number within the year, starting at 1.</summary>
 		DayOfYear = (1 << 16),
 
-		/// <summary>To be added.</summary>
+		/// <summary>The calendar associated with the date components.</summary>
 		Calendar = (1 << 20),
-		/// <summary>To be added.</summary>
+		/// <summary>The time zone associated with the date components.</summary>
 		TimeZone = (1 << 21),
 
+		/// <summary>Whether the month is a leap month in calendars that insert an extra month.</summary>
 		[TV (26, 0), Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 		IsLeapMonth = (1 << 30),
 
+		/// <summary>Whether the day is the second occurrence of a calendar date that repeats after an offset change.</summary>
 		[TV (26, 0), Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 		IsRepeatedDay = (1UL << 31),
 	}

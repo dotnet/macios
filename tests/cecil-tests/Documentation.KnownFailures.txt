@@ -424,9 +424,6 @@ F:Foundation.NSCalendarType.Tamil
 F:Foundation.NSCalendarType.Telugu
 F:Foundation.NSCalendarType.Vietnamese
 F:Foundation.NSCalendarType.Vikram
-F:Foundation.NSCalendarUnit.DayOfYear
-F:Foundation.NSCalendarUnit.IsLeapMonth
-F:Foundation.NSCalendarUnit.IsRepeatedDay
 F:Foundation.NSCocoaError.CompressionErrorMaximum
 F:Foundation.NSCocoaError.CompressionErrorMinimum
 F:Foundation.NSCocoaError.CompressionFailedError

@@ -69,46 +69,47 @@ namespace Foundation {
 		GetUrl = 1196773964, // 'GURL'
 	}
 
+	/// <summary>Identifies a family of events for use when working with Apple event descriptors.</summary>
 	[NoiOS, NoTV]
 	[MacCatalyst (13, 1)]
 	public enum AEEventClass : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Mouse input events, such as button presses or pointer movement.</summary>
 		Mouse = 1836021107, // 'mous'
-		/// <summary>To be added.</summary>
+		/// <summary>Keyboard input events, such as key presses and releases.</summary>
 		Keyboard = 1801812322, // 'keyb'
-		/// <summary>To be added.</summary>
+		/// <summary>Events from a text input method, such as text composition.</summary>
 		TextInput = 1952807028, // 'text'
-		/// <summary>To be added.</summary>
+		/// <summary>App-level events, such as activation.</summary>
 		Application = 1634758764, // 'appl'
-		/// <summary>To be added.</summary>
+		/// <summary>The class associated with the remote Apple event protocol.</summary>
 		RemoteAppleEvent = 1701867619,  //'eppc' //remote apple event?
-		/// <summary>To be added.</summary>
+		/// <summary>Menu events, such as opening a menu.</summary>
 		Menu = 1835363957, // 'menu'
-		/// <summary>To be added.</summary>
+		/// <summary>Window events, such as a window closing or changing size.</summary>
 		Window = 2003398244, // 'wind'
-		/// <summary>To be added.</summary>
+		/// <summary>Events involving controls, such as a change to a control's value.</summary>
 		Control = 1668183148, // 'cntl'
-		/// <summary>To be added.</summary>
+		/// <summary>Events that ask a handler to process or update a command.</summary>
 		Command = 1668113523, // 'cmds'
-		/// <summary>To be added.</summary>
+		/// <summary>Input events from a graphics tablet.</summary>
 		Tablet = 1952607348, // 'tblt'
-		/// <summary>To be added.</summary>
+		/// <summary>Events involving storage volumes, such as mounting a volume.</summary>
 		Volume = 1987013664, // 'vol '
-		/// <summary>To be added.</summary>
+		/// <summary>Events involving changes in the system appearance.</summary>
 		Appearance = 1634758765, // 'appm'
-		/// <summary>To be added.</summary>
+		/// <summary>Events involving the system Services menu and its requests.</summary>
 		Service = 1936028278, // 'serv'
-		/// <summary>To be added.</summary>
+		/// <summary>Events involving a toolbar, such as adding an item.</summary>
 		Toolbar = 1952604530, // 'tbar'
-		/// <summary>To be added.</summary>
+		/// <summary>Events targeting an individual toolbar item.</summary>
 		ToolbarItem = 1952606580, // 'tbit'
-		/// <summary>To be added.</summary>
+		/// <summary>Events used to query or interact with accessible UI elements.</summary>
 		Accessibility = 1633903461, // 'acce'
-		/// <summary>To be added.</summary>
+		/// <summary>Events in the life cycle of a Carbon HIObject, such as initialization.</summary>
 		HIObject = 1751740258, // 'hiob'
-		/// <summary>To be added.</summary>
+		/// <summary>The general Apple event class.</summary>
 		AppleEvent = 1634039412, // 'aevt'
-		/// <summary>To be added.</summary>
+		/// <summary>Internet-related Apple events, such as a request to open a URL.</summary>
 		Internet = 1196773964, // 'GURL'
 	}
 

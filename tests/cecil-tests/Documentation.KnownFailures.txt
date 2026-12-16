@@ -48417,7 +48417,6 @@ T:FileProvider.NSFileProviderUserInfo
 T:FinderSync.FIFinderSync
 T:FinderSync.FIFinderSyncController
 T:FinderSync.GetValuesCompletionHandler
-T:Foundation.AEEventClass
 T:Foundation.CloudKitRegistrationPreparationAction
 T:Foundation.CloudKitRegistrationPreparationHandler
 T:Foundation.ItemProviderDataCompletionHandler

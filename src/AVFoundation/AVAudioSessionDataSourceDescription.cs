@@ -10,13 +10,12 @@
 
 namespace AVFoundation {
 	/// <summary>Enumerates physical locations of data sources on AV devices.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AVAudioDataSourceLocation {
-		/// <summary>To be added.</summary>
+		/// <summary>The location is unavailable or unrecognized.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The data source is on the upper part of the device.</summary>
 		Upper,
-		/// <summary>To be added.</summary>
+		/// <summary>The data source is on the lower part of the device.</summary>
 		Lower,
 	}
 

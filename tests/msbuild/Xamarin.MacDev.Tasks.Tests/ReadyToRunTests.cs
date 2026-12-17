@@ -234,7 +234,8 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			project.SetProperty ("InterruptCompilation", "true");
 			Assert.That (project.CreateProjectInstance ().Build (targets, new [] { logger }), Is.False, "Interrupted compilation");
 			if (incrementalClean) {
-				// A successful build without ReadyToRun deletes the files that earlier builds wrote, but this build doesn't.
+				// IncrementalClean deletes files that earlier builds recorded in FileWrites, unless the current build records them too.
+				// A build without ReadyToRun records neither the marker nor the compiler outputs.
 				project.SetProperty ("PublishReadyToRun", "false");
 				Assert.That (project.CreateProjectInstance ().Build ("IncrementalClean", new [] { logger }), Is.True, "Build without ReadyToRun");
 				Assert.That (Path.Combine (tmp, "r2r-compilation-in-progress"), Does.Exist, "The build without ReadyToRun keeps the in-progress marker");

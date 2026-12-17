@@ -143,6 +143,7 @@ namespace Xamarin.Tests {
 			Clean (projectPath);
 			var properties = GetDefaultProperties ();
 			properties ["CompressBindingResourcePackage"] = compressed ? "true" : "false";
+			properties ["RuntimeIdentifiers"] = GetDefaultRuntimeIdentifier (platform);
 			DotNet.AssertBuild (projectPath, properties);
 			var binDirectory = GetBinDir (projectPath, platform, "");
 			var objDirectory = GetObjDir (projectPath, platform, "");
@@ -206,6 +207,10 @@ namespace Xamarin.Tests {
 			Assert.That (intermediateFile, Does.Exist, "RuntimeIdentifiers clean preserves unselected intermediates");
 			properties.Remove ("RuntimeIdentifiers");
 			properties ["RuntimeIdentifier"] = runtimeIdentifier;
+			properties ["IsMacEnabled"] = "false";
+			var lateOutputFile = Path.Combine (binDirectory, "late-output.cache");
+			File.WriteAllText (lateOutputFile, "Late native output\n");
+			File.WriteAllText (Path.Combine (objDirectory, Path.GetFileName (projectPath) + ".AppleFileListAbsolute.txt"), lateOutputFile + "\n");
 			DotNet.Execute ("clean", projectPath, properties);
 			AssertCleanDirectory (binDirectory);
 			AssertCleanDirectory (GetObjDir (projectPath, platform, runtimeIdentifier));

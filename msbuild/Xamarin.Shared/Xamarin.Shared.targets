@@ -348,7 +348,6 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		</FindUnderPath>
 		<Delete
 			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true'"
 			Files="@(_AppleFileWritesInOutput);@(_AppleFileWritesInIntermediate);$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt;$(IntermediateOutputPath)$(CleanFile)" />
 	</Target>
 
@@ -461,7 +460,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<!-- The outer universal build shares its intermediate directory with every RID. -->
 		<RemoveDir
 			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true' And '$(RuntimeIdentifiers)' == ''"
+			Condition="'$(IsMacEnabled)' == 'true' And ('$(RuntimeIdentifiers)' == '' Or '$(_CanOutputAppBundle)' != 'true')"
 			Directories="$(DeviceSpecificIntermediateOutputPath)" />
 
 		<ItemGroup>

@@ -225,7 +225,8 @@ public class OptimizeGeneratedCodeHandlerTests : BaseClass {
 		// call. MyUuid subclasses NSUuid, so IsDirectBinding isn't known for NSUuid, and the code must stay the same.
 		// IsDirectBinding is known to be true for MyWrapper too: MyWrapper.Copied must be changed like NSDate (even though
 		// the C# compiler creates the struct differently there), but the other methods use the address of the struct twice,
-		// or branch into the code that would be changed, so they must stay the same.
+		// branch into the code that would be changed, call something between creating the struct and using it, or call a
+		// P/Invoke whose objc_msgSend version is private, so they must stay the same.
 		var code = @"
 		using System;
 		using System.Runtime.InteropServices;
@@ -270,6 +271,29 @@ public class OptimizeGeneratedCodeHandlerTests : BaseClass {
 				var objcSuper = new ObjCSuper (this, IsDirectBinding);
 				return IntPtr_objc_msgSendSuper (&objcSuper, Selector.GetHandle (""a""));
 			}
+
+			[BindingImpl (BindingImplOptions.Optimizable)]
+			public unsafe IntPtr CallInBetween ()
+			{
+				var objcSuper = new ObjCSuper (this, IsDirectBinding);
+				GC.Collect ();
+				return IntPtr_objc_msgSendSuper (&objcSuper, Selector.GetHandle (""a""));
+			}
+
+			[BindingImpl (BindingImplOptions.Optimizable)]
+			public unsafe IntPtr PrivateDirect ()
+			{
+				var objcSuper = new ObjCSuper (this, IsDirectBinding);
+				return OtherMessaging.IntPtr_objc_msgSendSuper (&objcSuper, Selector.GetHandle (""a""));
+			}
+		}
+
+		static class OtherMessaging {
+			[DllImport (""/usr/lib/libobjc.dylib"", EntryPoint = ""objc_msgSend"")]
+			static extern IntPtr IntPtr_objc_msgSend (IntPtr receiver, IntPtr selector);
+
+			[DllImport (""/usr/lib/libobjc.dylib"", EntryPoint = ""objc_msgSendSuper"")]
+			public static extern unsafe IntPtr IntPtr_objc_msgSendSuper (ObjCSuper* receiver, IntPtr selector);
 		}";
 
 		using var preparer = CreatePreparer (platform, p => {
@@ -294,7 +318,7 @@ public class OptimizeGeneratedCodeHandlerTests : BaseClass {
 		Assert.That (uuidCalls, Does.Contain ("NativeHandle_objc_msgSendSuper"), "NSUuid");
 		Assert.That (uuidCalls, Does.Not.Contain ("NativeHandle_objc_msgSend"), "NSUuid");
 
-		foreach (var methodName in new [] { "ReusedAddress", "Loop" }) {
+		foreach (var methodName in new [] { "ReusedAddress", "Loop", "CallInBetween", "PrivateDirect" }) {
 			var wrapperCalls = GetCalls ("Test", "MyWrapper", methodName);
 			Assert.That (wrapperCalls, Does.Not.Contain ("get_IsDirectBinding"), $"MyWrapper.{methodName}: IsDirectBinding inlined");
 			Assert.That (wrapperCalls, Does.Contain (".ctor"), $"MyWrapper.{methodName}: ObjCSuper");

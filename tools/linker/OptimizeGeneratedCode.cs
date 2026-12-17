@@ -719,11 +719,11 @@ namespace Xamarin.Linker {
 			if (caller.Body.Instructions.Count (v => IsVariableReference (v, variable)) != 2)
 				return false;
 
-			// Find where the address of the struct is loaded ('ldloca V; conv.u').
+			// Find where the address of the struct is loaded ('ldloca V; conv.u'). Only allow loads in between: the handle of
+			// the object is read when the struct is created, so nothing may change it before the handle is read again.
 			var use = last.Next;
 			while (use is not null && !IsLoadLocalAddress (use, variable)) {
-				// Don't try to handle any control flow between creating the struct and using it.
-				if (use.OpCode.FlowControl is not (FlowControl.Next or FlowControl.Call))
+				if (use.OpCode.FlowControl != FlowControl.Next || use.OpCode.StackBehaviourPop != StackBehaviour.Pop0)
 					return false;
 				use = use.Next;
 			}
@@ -763,6 +763,7 @@ namespace Xamarin.Linker {
 					v.IsPInvokeImpl &&
 					v.PInvokeInfo.EntryPoint == directEntryPoint &&
 					v.PInvokeInfo.Module.Name == superMethod.PInvokeInfo.Module.Name &&
+					(v.Attributes & MethodAttributes.MemberAccessMask) == (superMethod.Attributes & MethodAttributes.MemberAccessMask) &&
 					v.ReturnType.FullName == superMethod.ReturnType.FullName &&
 					v.Parameters.Count == superMethod.Parameters.Count &&
 					v.Parameters [0].ParameterType.Is ("System", "IntPtr") &&

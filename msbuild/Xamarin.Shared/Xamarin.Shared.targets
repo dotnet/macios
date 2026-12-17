@@ -294,7 +294,8 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<!-- Cleaning via FileWrites leaves empty framework directories on disk, so remove via RemoveDir -->
 	<PropertyGroup>
 		<!-- A build reset (_ResetBuildIfInputsChanged) deletes the app bundle and the files the Apple build recorded after the managed build.
-		     It keeps everything created before or by the managed build (which Clean deletes), because those targets keep their caches next to their output. -->
+		     It keeps everything created before or by the managed build: those targets keep caches next to their outputs (and record them
+		     in $(CleanFile)), and deleting the outputs without the caches would make them skip work they need to do. Clean deletes both. -->
 		<_ResetAppleBuildDependsOn>
 			_ReadAppleFileWrites;
 			_CleanAppBundle;

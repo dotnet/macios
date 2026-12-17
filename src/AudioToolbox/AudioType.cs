@@ -41,10 +41,8 @@ using CoreFoundation;
 
 namespace AudioToolbox {
 	/// <summary>Audio format identifiers used by <see cref="AudioToolbox.AudioStreamBasicDescription" />.</summary>
-	///     <remarks>
-	///     </remarks>
 	public enum AudioFormatType : uint { // UInt32 in AudioStreamBasicDescription -- CoreAudio.framework CoreAudioTypes.h
-		/// <summary>Uncompressed Linear Pulse Code Modulation (LCPM) format.  Each packet contains a single frame.</summary>
+		/// <summary>Uncompressed linear pulse-code modulation (PCM). Each packet contains one frame.</summary>
 		LinearPCM = 0x6c70636d,
 		/// <summary>AC-3  codec.</summary>
 		AC3 = 0x61632d33,
@@ -108,6 +106,7 @@ namespace AudioToolbox {
 		MPEG4AAC_HE_V2 = 0x61616370,
 		/// <summary>MPEG-4 spatial codec.</summary>
 		MPEG4AAC_Spatial = 0x61616373,
+		/// <summary>MPEG-D Unified Speech and Audio Coding (USAC).</summary>
 		MpegD_Usac = 0x75736163, // 'usac' (Unified Speech and Audio Coding)
 		/// <summary>Adaptive multi-rate codec.</summary>
 		AMR = 0x73616d72, // 'samr'
@@ -131,14 +130,15 @@ namespace AudioToolbox {
 #endif
 		/// <summary>Enhanced AC-3.</summary>
 		EnhancedAC3 = 0x65632d33, // 'ec-3'
-		/// <summary>To be added.</summary>
+		/// <summary>Free Lossless Audio Codec (FLAC).</summary>
 		Flac = 0x666c6163, // 'flac'
+		/// <summary>MPEG-4 audio carried in Low Overhead Audio Transport Multiplex (LATM) frames with a Low Overhead Audio Stream (LOAS) sync layer.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("tvos")]
 		[SupportedOSPlatform ("maccatalyst")]
 		LatmInLoas = 0x6c6f6173, // 'loas'
-		/// <summary>To be added.</summary>
+		/// <summary>Opus, a lossy codec for speech and other audio.</summary>
 		Opus = 0x6f707573, // 'opus'
 		/// <summary>Apple Positional Audio Codec.</summary>
 		[SupportedOSPlatform ("ios18.0")]
@@ -150,16 +150,8 @@ namespace AudioToolbox {
 		// any new entries here might need new entries in the CMMediaSubType enum as well
 	}
 
-	/// <summary>Flags describing the stream in the <see cref="AudioToolbox.AudioStreamBasicDescription" />.</summary>
-	///     <remarks>
-	///       <para> The core set of flags describe properties of the audio
-	/// 	stream (integer vs float values, endianess, interleaved) while
-	/// 	the other flags are only used if the AudioFormatType is set to
-	/// 	either LinearPCM (those are the values prefixed with
-	/// 	LinearPCM) or AppleLossles (enumeration values prefixed with
-	/// 	AppleLossles).
-	///       </para>
-	///     </remarks>
+	/// <summary>Format-specific flags for an <see cref="AudioStreamBasicDescription" />.</summary>
+	/// <remarks>The meaning of the flag bits depends on the format. For example, the integer and floating-point flags describe PCM samples, while the Apple Lossless values describe the source bit depth.</remarks>
 	[Flags]
 	public enum AudioFormatFlags : uint // UInt32 in AudioStreamBasicDescription
 	{
@@ -173,33 +165,31 @@ namespace AudioToolbox {
 		IsPacked = (1 << 3),     // 0x8
 		/// <summary>If set, sample bits are on the high bits.</summary>
 		IsAlignedHigh = (1 << 4),     // 0x10
-		/// <summary>If set, the data is non-interleaved (monophonic).</summary>
+		/// <summary>Each channel is stored separately rather than interleaved with the other channels.</summary>
 		IsNonInterleaved = (1 << 5),     // 0x20
 		/// <summary>If set, the audio data is non-mixable.</summary>
 		IsNonMixable = (1 << 6),     // 0x40
 		/// <summary>Use this value to indicate that no flags are set.   Use instead of the value zero, as that represents that no flag state is set.</summary>
 		FlagsAreAllClear = unchecked((uint) (1 << 31)),
 
-		/// <summary>To be added.</summary>
+		/// <summary>Linear PCM samples are floating-point values.</summary>
 		LinearPCMIsFloat = (1 << 0),     // 0x1
-		/// <summary>To be added.</summary>
+		/// <summary>Linear PCM samples are stored in big-endian byte order.</summary>
 		LinearPCMIsBigEndian = (1 << 1),     // 0x2
-		/// <summary>To be added.</summary>
+		/// <summary>Linear PCM integer samples are signed. This flag does not apply to floating-point samples.</summary>
 		LinearPCMIsSignedInteger = (1 << 2),     // 0x4
-		/// <summary>To be added.</summary>
+		/// <summary>Linear PCM sample bits fill their storage without padding.</summary>
 		LinearPCMIsPacked = (1 << 3),     // 0x8
 		/// <summary>Linear PCM audio format: if set, sample bits are on the high bits.</summary>
 		LinearPCMIsAlignedHigh = (1 << 4),     // 0x10
-		/// <summary>If this flag is set then there are separate <see cref="AudioToolbox.AudioBuffer" />s for each
-		///         channel, otherwise the data for the left and right channels is
-		///         interleaved in the same buffer.</summary>
+		/// <summary>Samples for each linear PCM channel are grouped together rather than interleaved across channels.</summary>
 		LinearPCMIsNonInterleaved = (1 << 5),     // 0x20
-		/// <summary>To be added.</summary>
+		/// <summary>The linear PCM stream is nonmixable.</summary>
 		LinearPCMIsNonMixable = (1 << 6),     // 0x40
 
-		/// <summary>To be added.</summary>
+		/// <summary>The bit shift for the fractional-bit count in fixed-point linear PCM samples.</summary>
 		LinearPCMSampleFractionShift = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The mask for the fractional-bit count in fixed-point linear PCM samples. Shift the masked value right by <see cref="LinearPCMSampleFractionShift" /> to read the count.</summary>
 		LinearPCMSampleFractionMask = 0x3F << (int) LinearPCMSampleFractionShift,
 		/// <summary>Linear PCM audio format: all flags are set to zero.   Use this instead of zero, which means that no flags are configured.</summary>
 		LinearPCMFlagsAreAllClear = FlagsAreAllClear,
@@ -213,9 +203,9 @@ namespace AudioToolbox {
 		/// <summary>Apple Lossless data, native endian, signed integers, 32 bits.</summary>
 		AppleLossless32BitSourceData = 4,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Linear PCM samples in a Core Audio Format (CAF) file are floating-point values.</summary>
 		CafIsFloat = (1 << 0),
-		/// <summary>To be added.</summary>
+		/// <summary>Linear PCM samples in a Core Audio Format (CAF) file are stored in little-endian byte order.</summary>
 		CafIsLittleEndian = (1 << 1),
 	}
 
@@ -614,223 +604,233 @@ namespace AudioToolbox {
 	}
 
 	/// <summary>Flags for the <see cref="AudioToolbox.AudioChannelDescription.Flags" /> property.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <remarks>Specify either rectangular or spherical coordinates, not both.</remarks>
 	[Flags]
 	public enum AudioChannelFlags : uint { // UInt32 in AudioPanningInfo -- AudioFormat.h
-		/// <summary>To be added.</summary>
+		/// <summary>No coordinate flags are set.</summary>
 		AllOff = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The coordinates specify left to right, back to front, and down to up.</summary>
 		RectangularCoordinates = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The coordinates specify azimuth, elevation, and distance.</summary>
 		SphericalCoordinates = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The coordinates use meters rather than units relative to the unit cube or unit sphere.</summary>
 		Meters = 1 << 2,
 	}
 
-	/// <summary>An enumeration whose values specify the <see cref="AudioToolbox.AudioChannelDescription.Label" /> property.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Identifies the speaker position or purpose of an audio channel.</summary>
 	public enum AudioChannelLabel : int { // UInt32 AudioChannelLabel
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown or unspecified channel.</summary>
 		Unknown = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>A channel with no intended use or destination.</summary>
 		Unused = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A channel whose position comes from <see cref="AudioChannelDescription.Coords" /> instead of a predefined speaker location.</summary>
 		UseCoordinates = 100,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The front left channel.</summary>
 		Left = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The front right channel.</summary>
 		Right = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The front center channel.</summary>
 		Center = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The screen low-frequency effects (LFE) channel.</summary>
 		LFEScreen = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The left surround channel.</summary>
 		LeftSurround = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The right surround channel.</summary>
 		RightSurround = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The left center channel.</summary>
 		LeftCenter = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The right center channel.</summary>
 		RightCenter = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The center surround channel.</summary>
 		CenterSurround = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The direct left surround channel.</summary>
 		LeftSurroundDirect = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>The direct right surround channel.</summary>
 		RightSurroundDirect = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>The top center surround channel.</summary>
 		TopCenterSurround = 12,
-		/// <summary>To be added.</summary>
+		/// <summary>The front left height channel.</summary>
 		VerticalHeightLeft = 13,
-		/// <summary>To be added.</summary>
+		/// <summary>The front center height channel.</summary>
 		VerticalHeightCenter = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>The front right height channel.</summary>
 		VerticalHeightRight = 15,
-		/// <summary>To be added.</summary>
+		/// <summary>The top back left channel.</summary>
 		TopBackLeft = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The top back center channel.</summary>
 		TopBackCenter = 17,
-		/// <summary>To be added.</summary>
+		/// <summary>The top back right channel.</summary>
 		TopBackRight = 18,
-		/// <summary>To be added.</summary>
+		/// <summary>The rear left surround channel.</summary>
 		RearSurroundLeft = 33,
-		/// <summary>To be added.</summary>
+		/// <summary>The rear right surround channel.</summary>
 		RearSurroundRight = 34,
-		/// <summary>To be added.</summary>
+		/// <summary>The left wide channel.</summary>
 		LeftWide = 35,
-		/// <summary>To be added.</summary>
+		/// <summary>The right wide channel.</summary>
 		RightWide = 36,
-		/// <summary>To be added.</summary>
+		/// <summary>The second low-frequency effects (LFE) channel.</summary>
 		LFE2 = 37,
-		/// <summary>To be added.</summary>
+		/// <summary>The left channel of a stereo mix that matrix-encodes four channels.</summary>
 		LeftTotal = 38,
-		/// <summary>To be added.</summary>
+		/// <summary>The right channel of a stereo mix that matrix-encodes four channels.</summary>
 		RightTotal = 39,
-		/// <summary>To be added.</summary>
+		/// <summary>An alternate mix for listeners who are deaf or hard of hearing.</summary>
 		HearingImpaired = 40,
-		/// <summary>To be added.</summary>
+		/// <summary>The narration channel.</summary>
 		Narration = 41,
-		/// <summary>To be added.</summary>
+		/// <summary>A single monophonic channel.</summary>
 		Mono = 42,
-		/// <summary>To be added.</summary>
+		/// <summary>An alternate mix that emphasizes dialogue.</summary>
 		DialogCentricMix = 43,
-		/// <summary>To be added.</summary>
+		/// <summary>The direct center surround channel.</summary>
 		CenterSurroundDirect = 44,
-		/// <summary>To be added.</summary>
+		/// <summary>A channel that carries haptic data.</summary>
 		Haptic = 45,
 
+		/// <summary>The top front left channel.</summary>
 		LeftTopFront = VerticalHeightLeft,
+		/// <summary>The top front center channel.</summary>
 		CenterTopFront = VerticalHeightCenter,
+		/// <summary>The top front right channel.</summary>
 		RightTopFront = VerticalHeightRight,
+		/// <summary>The top middle left channel.</summary>
 		LeftTopMiddle = 49,
+		/// <summary>The top middle center channel.</summary>
 		CenterTopMiddle = TopCenterSurround,
 
+		/// <summary>The top middle right channel.</summary>
 		RightTopMiddle = 51,
+		/// <summary>The top rear left channel.</summary>
 		LeftTopRear = 52,
+		/// <summary>The top rear center channel.</summary>
 		CenterTopRear = 53,
+		/// <summary>The top rear right channel.</summary>
 		RightTopRear = 54,
 
 		// first order ambisonic channels
-		/// <summary>To be added.</summary>
+		/// <summary>The omnidirectional component of first-order Ambisonics in B-format.</summary>
 		Ambisonic_W = 200,
-		/// <summary>To be added.</summary>
+		/// <summary>The front-back component of first-order Ambisonics in B-format.</summary>
 		Ambisonic_X = 201,
-		/// <summary>To be added.</summary>
+		/// <summary>The left-right component of first-order Ambisonics in B-format.</summary>
 		Ambisonic_Y = 202,
-		/// <summary>To be added.</summary>
+		/// <summary>The up-down component of first-order Ambisonics in B-format.</summary>
 		Ambisonic_Z = 203,
 
 		// Mid/Side Recording
-		/// <summary>To be added.</summary>
+		/// <summary>The mid component of a mid-side recording.</summary>
 		MS_Mid = 204,
-		/// <summary>To be added.</summary>
+		/// <summary>The side component of a mid-side recording.</summary>
 		MS_Side = 205,
 
 		// X-Y Recording
-		/// <summary>To be added.</summary>
+		/// <summary>The X microphone channel of an XY recording.</summary>
 		XY_X = 206,
-		/// <summary>To be added.</summary>
+		/// <summary>The Y microphone channel of an XY recording.</summary>
 		XY_Y = 207,
 
 		// Binaural Recording
-		/// <summary>To be added.</summary>
+		/// <summary>The left ear channel of a binaural recording.</summary>
 		BinauralLeft = 208,
-		/// <summary>To be added.</summary>
+		/// <summary>The right ear channel of a binaural recording.</summary>
 		BinauralRight = 209,
 
 		// other
-		/// <summary>To be added.</summary>
+		/// <summary>The left headphone channel.</summary>
 		HeadphonesLeft = 301,
-		/// <summary>To be added.</summary>
+		/// <summary>The right headphone channel.</summary>
 		HeadphonesRight = 302,
-		/// <summary>To be added.</summary>
+		/// <summary>The click track, which carries timing cues.</summary>
 		ClickTrack = 304,
-		/// <summary>To be added.</summary>
+		/// <summary>An alternate language channel.</summary>
 		ForeignLanguage = 305,
 
 		// generic discrete channel
-		/// <summary>To be added.</summary>
+		/// <summary>A discrete channel without a channel number or speaker position.</summary>
 		Discrete = 400,
 
 		// numbered discrete channel
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 0, with no predefined speaker position.</summary>
 		Discrete_0 = (1 << 16) | 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 1, with no predefined speaker position.</summary>
 		Discrete_1 = (1 << 16) | 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 2, with no predefined speaker position.</summary>
 		Discrete_2 = (1 << 16) | 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 3, with no predefined speaker position.</summary>
 		Discrete_3 = (1 << 16) | 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 4, with no predefined speaker position.</summary>
 		Discrete_4 = (1 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 5, with no predefined speaker position.</summary>
 		Discrete_5 = (1 << 16) | 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 6, with no predefined speaker position.</summary>
 		Discrete_6 = (1 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 7, with no predefined speaker position.</summary>
 		Discrete_7 = (1 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 8, with no predefined speaker position.</summary>
 		Discrete_8 = (1 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 9, with no predefined speaker position.</summary>
 		Discrete_9 = (1 << 16) | 9,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 10, with no predefined speaker position.</summary>
 		Discrete_10 = (1 << 16) | 10,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 11, with no predefined speaker position.</summary>
 		Discrete_11 = (1 << 16) | 11,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 12, with no predefined speaker position.</summary>
 		Discrete_12 = (1 << 16) | 12,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 13, with no predefined speaker position.</summary>
 		Discrete_13 = (1 << 16) | 13,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 14, with no predefined speaker position.</summary>
 		Discrete_14 = (1 << 16) | 14,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 15, with no predefined speaker position.</summary>
 		Discrete_15 = (1 << 16) | 15,
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channel 65535, with no predefined speaker position.</summary>
 		Discrete_65535 = (1 << 16) | 65535,
 
 		// HOA ACN channels
 
 		// generic
-		/// <summary>To be added.</summary>
+		/// <summary>An unnumbered higher-order Ambisonics channel in Ambisonic Channel Number (ACN) order.</summary>
 		HoaAcn = 500,
 
 		// numbered
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 0.</summary>
 		HoaAcn0 = (2 << 16) | 0,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 1.</summary>
 		HoaAcn1 = (2 << 16) | 1,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 2.</summary>
 		HoaAcn2 = (2 << 16) | 2,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 3.</summary>
 		HoaAcn3 = (2 << 16) | 3,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 4.</summary>
 		HoaAcn4 = (2 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 5.</summary>
 		HoaAcn5 = (2 << 16) | 5,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 6.</summary>
 		HoaAcn6 = (2 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 7.</summary>
 		HoaAcn7 = (2 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 8.</summary>
 		HoaAcn8 = (2 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 9.</summary>
 		HoaAcn9 = (2 << 16) | 9,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 10.</summary>
 		HoaAcn10 = (2 << 16) | 10,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 11.</summary>
 		HoaAcn11 = (2 << 16) | 11,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 12.</summary>
 		HoaAcn12 = (2 << 16) | 12,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 13.</summary>
 		HoaAcn13 = (2 << 16) | 13,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 14.</summary>
 		HoaAcn14 = (2 << 16) | 14,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 15.</summary>
 		HoaAcn15 = (2 << 16) | 15,
-		/// <summary>To be added.</summary>
+		/// <summary>SN3D-normalized higher-order Ambisonics channel with Ambisonic Channel Number 65024.</summary>
 		HoaAcn65024 = (2 << 16) | 65024,
+		/// <summary>The base label for SN3D-normalized higher-order Ambisonics. Combine it with the channel index using bitwise OR.</summary>
 		HoaSn3d = HoaAcn0,
+		/// <summary>The base label for N3D-normalized higher-order Ambisonics. Combine it with the channel index using bitwise OR.</summary>
 		HoaN3d = (3 << 16),
 	}
 
@@ -853,58 +853,66 @@ namespace AudioToolbox {
 	}
 #endif
 
-	/// <summary>An enumeration whose values specify constants in the <see cref="AudioToolbox.AudioChannelLayout.Bitmap" /> property.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Identifies the channels present in <see cref="AudioChannelLayout.ChannelUsage" />.</summary>
 	[Flags]
 	[NativeName ("AudioChannelBitmap")]
 	public enum AudioChannelBit : uint // UInt32 mChannelBitmap in AudioChannelLayout
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>The front left channel is present.</summary>
 		Left = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The front right channel is present.</summary>
 		Right = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The front center channel is present.</summary>
 		Center = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The screen low-frequency effects (LFE) channel is present.</summary>
 		LFEScreen = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The left surround channel is present.</summary>
 		LeftSurround = 1 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The right surround channel is present.</summary>
 		RightSurround = 1 << 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The left center channel is present.</summary>
 		LeftCenter = 1 << 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The right center channel is present.</summary>
 		RightCenter = 1 << 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The center surround channel is present.</summary>
 		CenterSurround = 1 << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The direct left surround channel is present.</summary>
 		LeftSurroundDirect = 1 << 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The direct right surround channel is present.</summary>
 		RightSurroundDirect = 1 << 10,
-		/// <summary>To be added.</summary>
+		/// <summary>The top center surround channel is present.</summary>
 		TopCenterSurround = 1 << 11,
-		/// <summary>To be added.</summary>
+		/// <summary>The front left height channel is present.</summary>
 		VerticalHeightLeft = 1 << 12,
-		/// <summary>To be added.</summary>
+		/// <summary>The front center height channel is present.</summary>
 		VerticalHeightCenter = 1 << 13,
-		/// <summary>To be added.</summary>
+		/// <summary>The front right height channel is present.</summary>
 		VerticalHeightRight = 1 << 14,
-		/// <summary>To be added.</summary>
+		/// <summary>The top back left channel is present.</summary>
 		TopBackLeft = 1 << 15,
-		/// <summary>To be added.</summary>
+		/// <summary>The top back center channel is present.</summary>
 		TopBackCenter = 1 << 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The top back right channel is present.</summary>
 		TopBackRight = 1 << 17,
 
+		/// <summary>The top front left channel is present.</summary>
 		LeftTopFront = VerticalHeightLeft,
+		/// <summary>The top front center channel is present.</summary>
 		CenterTopFront = VerticalHeightCenter,
+		/// <summary>The top front right channel is present.</summary>
 		RightTopFront = VerticalHeightRight,
+		/// <summary>The top middle left channel is present.</summary>
 		LeftTopMiddle = 1 << 21,
+		/// <summary>The top middle center channel is present.</summary>
 		CenterTopMiddle = TopCenterSurround,
 
+		/// <summary>The top middle right channel is present.</summary>
 		RightTopMiddle = 1 << 23,
+		/// <summary>The top rear left channel is present.</summary>
 		LeftTopRear = 1 << 24,
+		/// <summary>The top rear center channel is present.</summary>
 		CenterTopRear = 1 << 25,
+		/// <summary>The top rear right channel is present.</summary>
 		RightTopRear = 1 << 26,
 	}
 
@@ -999,395 +1007,452 @@ namespace AudioToolbox {
 	}
 
 	// CoreAudioTypes.framework/Headers/CoreAudioBaseTypes.h
-	/// <summary>An enumeration whose values are valid for channel layout tags.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Defines the channel mapping and order for an <see cref="AudioChannelLayout" />.</summary>
 	public enum AudioChannelLayoutTag : uint { // UInt32 AudioChannelLayoutTag
-		/// <summary>To be added.</summary>
+		/// <summary>Use the individual descriptions in <see cref="AudioChannelLayout.Channels" /> to define the layout.</summary>
 		UseChannelDescriptions = (0 << 16) | 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Use <see cref="AudioChannelLayout.ChannelUsage" /> to define which channels are present.</summary>
 		UseChannelBitmap = (1 << 16) | 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>One mono channel.</summary>
 		Mono = (100 << 16) | 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Two stereo channels: front left, then front right.</summary>
 		Stereo = (101 << 16) | 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Stereo intended for headphones, with the left channel followed by the right channel.</summary>
 		StereoHeadphones = (102 << 16) | 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Matrix-encoded surround in two channels: left total, then right total.</summary>
 		MatrixStereo = (103 << 16) | 2,
-		/// <summary>To be added.</summary>
+		/// <summary>A mid-side recording, with the mid channel followed by the side channel.</summary>
 		MidSide = (104 << 16) | 2,
-		/// <summary>To be added.</summary>
+		/// <summary>A coincident stereo microphone pair, with the X channel followed by the Y channel.</summary>
 		XY = (105 << 16) | 2,
-		/// <summary>To be added.</summary>
+		/// <summary>A binaural recording, with the left ear channel followed by the right ear channel.</summary>
 		Binaural = (106 << 16) | 2,
-		/// <summary>To be added.</summary>
+		/// <summary>First-order Ambisonics in B-format, in W, X, Y, Z order.</summary>
 		Ambisonic_B_Format = (107 << 16) | 4,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Four speakers spaced 90 degrees apart, ordered front left, front right, left surround, right surround.</summary>
 		Quadraphonic = (108 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Five speakers spaced 72 degrees apart, ordered front left, front right, left surround, right surround, front center.</summary>
 		Pentagonal = (109 << 16) | 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Six speakers spaced 60 degrees apart, ordered front left, front right, left surround, right surround, front center, center surround.</summary>
 		Hexagonal = (110 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Eight speakers spaced 45 degrees apart, ordered front left, front right, left surround, right surround, front center, center surround, left wide, right wide.</summary>
 		Octagonal = (111 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Eight channels at the corners of a cube, ordered front left, front right, rear left, rear right, top front left, top front right, top rear left, top rear right.</summary>
 		Cube = (112 << 16) | 8,
 
 
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 1.0 layout with the same channel order as <see cref="Mono" />.</summary>
 		MPEG_1_0 = Mono,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 2.0 layout with the same channel order as <see cref="Stereo" />.</summary>
 		MPEG_2_0 = Stereo,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 3.0 layout, ordered front left, front right, front center.</summary>
 		MPEG_3_0_A = (113 << 16) | 3,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 3.0 layout, ordered front center, front left, front right.</summary>
 		MPEG_3_0_B = (114 << 16) | 3,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 4.0 layout, ordered front left, front right, front center, center surround.</summary>
 		MPEG_4_0_A = (115 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 4.0 layout, ordered front center, front left, front right, center surround.</summary>
 		MPEG_4_0_B = (116 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 5.0 layout, ordered front left, front right, front center, left surround, right surround.</summary>
 		MPEG_5_0_A = (117 << 16) | 5,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 5.0 layout, ordered front left, front right, left surround, right surround, front center.</summary>
 		MPEG_5_0_B = (118 << 16) | 5,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 5.0 layout, ordered front left, front center, front right, left surround, right surround.</summary>
 		MPEG_5_0_C = (119 << 16) | 5,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 5.0 layout, ordered front center, front left, front right, left surround, right surround.</summary>
 		MPEG_5_0_D = (120 << 16) | 5,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 5.1 layout, ordered front left, front right, front center, LFE, left surround, right surround.</summary>
 		MPEG_5_1_A = (121 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 5.1 layout, ordered front left, front right, left surround, right surround, front center, LFE.</summary>
 		MPEG_5_1_B = (122 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 5.1 layout, ordered front left, front center, front right, left surround, right surround, LFE.</summary>
 		MPEG_5_1_C = (123 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 5.1 layout, ordered front center, front left, front right, left surround, right surround, LFE.</summary>
 		MPEG_5_1_D = (124 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 6.1 layout, ordered front left, front right, front center, LFE, left surround, right surround, center surround.</summary>
 		MPEG_6_1_A = (125 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 7.1 layout, ordered front left, front right, front center, LFE, left surround, right surround, left center, right center.</summary>
 		MPEG_7_1_A = (126 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 7.1 layout, ordered front center, left center, right center, front left, front right, left surround, right surround, LFE.</summary>
 		MPEG_7_1_B = (127 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>MPEG 7.1 layout, ordered front left, front right, front center, LFE, left surround, right surround, rear left surround, rear right surround.</summary>
 		MPEG_7_1_C = (128 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Default Emagic 7.1 layout, ordered front left, front right, left surround, right surround, front center, LFE, left center, right center.</summary>
 		Emagic_Default_7_1 = (129 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>SMPTE digital television layout, ordered front left, front right, front center, LFE, left surround, right surround, left total, right total.</summary>
 		SMPTE_DTV = (130 << 16) | 8,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ITU layout with the same channel order as <see cref="Mono" />.</summary>
 		ITU_1_0 = Mono,
-		/// <summary>To be added.</summary>
+		/// <summary>ITU layout with the same channel order as <see cref="Stereo" />.</summary>
 		ITU_2_0 = Stereo,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ITU layout, ordered front left, front right, center surround.</summary>
 		ITU_2_1 = (131 << 16) | 3,
-		/// <summary>To be added.</summary>
+		/// <summary>ITU layout, ordered front left, front right, left surround, right surround.</summary>
 		ITU_2_2 = (132 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>ITU layout with the same channel order as <see cref="MPEG_3_0_A" />.</summary>
 		ITU_3_0 = MPEG_3_0_A,
-		/// <summary>To be added.</summary>
+		/// <summary>ITU layout with the same channel order as <see cref="MPEG_4_0_A" />.</summary>
 		ITU_3_1 = MPEG_4_0_A,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ITU layout with the same channel order as <see cref="MPEG_5_0_A" />.</summary>
 		ITU_3_2 = MPEG_5_0_A,
-		/// <summary>To be added.</summary>
+		/// <summary>ITU layout with the same channel order as <see cref="MPEG_5_1_A" />.</summary>
 		ITU_3_2_1 = MPEG_5_1_A,
-		/// <summary>To be added.</summary>
+		/// <summary>ITU layout with the same channel order as <see cref="MPEG_7_1_C" />.</summary>
 		ITU_3_4_1 = MPEG_7_1_C,
 
 
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="Mono" />.</summary>
 		DVD_0 = Mono,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="Stereo" />.</summary>
 		DVD_1 = Stereo,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="ITU_2_1" />.</summary>
 		DVD_2 = ITU_2_1,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="ITU_2_2" />.</summary>
 		DVD_3 = ITU_2_2,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout, ordered front left, front right, LFE.</summary>
 		DVD_4 = (133 << 16) | 3,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout, ordered front left, front right, LFE, center surround.</summary>
 		DVD_5 = (134 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout, ordered front left, front right, LFE, left surround, right surround.</summary>
 		DVD_6 = (135 << 16) | 5,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="MPEG_3_0_A" />.</summary>
 		DVD_7 = MPEG_3_0_A,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="MPEG_4_0_A" />.</summary>
 		DVD_8 = MPEG_4_0_A,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="MPEG_5_0_A" />.</summary>
 		DVD_9 = MPEG_5_0_A,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout, ordered front left, front right, front center, LFE.</summary>
 		DVD_10 = (136 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout, ordered front left, front right, front center, LFE, center surround.</summary>
 		DVD_11 = (137 << 16) | 5,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="MPEG_5_1_A" />.</summary>
 		DVD_12 = MPEG_5_1_A,
 
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="DVD_8" />.</summary>
 		DVD_13 = DVD_8,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="DVD_9" />.</summary>
 		DVD_14 = DVD_9,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="DVD_10" />.</summary>
 		DVD_15 = DVD_10,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="DVD_11" />.</summary>
 		DVD_16 = DVD_11,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="DVD_12" />.</summary>
 		DVD_17 = DVD_12,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout, ordered front left, front right, left surround, right surround, LFE.</summary>
 		DVD_18 = (138 << 16) | 5,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="MPEG_5_0_B" />.</summary>
 		DVD_19 = MPEG_5_0_B,
-		/// <summary>To be added.</summary>
+		/// <summary>DVD layout with the same channel order as <see cref="MPEG_5_1_B" />.</summary>
 		DVD_20 = MPEG_5_1_B,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit layout with the same channel order as <see cref="Quadraphonic" />.</summary>
 		AudioUnit_4 = Quadraphonic,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit layout with the same channel order as <see cref="Pentagonal" />.</summary>
 		AudioUnit_5 = Pentagonal,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit layout with the same channel order as <see cref="Hexagonal" />.</summary>
 		AudioUnit_6 = Hexagonal,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit layout with the same channel order as <see cref="Octagonal" />.</summary>
 		AudioUnit_8 = Octagonal,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit 5.0 layout with the same channel order as <see cref="MPEG_5_0_B" />.</summary>
 		AudioUnit_5_0 = MPEG_5_0_B,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit 6.0 layout, ordered front left, front right, left surround, right surround, front center, center surround.</summary>
 		AudioUnit_6_0 = (139 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit 7.0 layout, ordered front left, front right, left surround, right surround, front center, rear left surround, rear right surround.</summary>
 		AudioUnit_7_0 = (140 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit 7.0 layout, ordered front left, front right, left surround, right surround, front center, left center, right center.</summary>
 		AudioUnit_7_0_Front = (148 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit 5.1 layout with the same channel order as <see cref="MPEG_5_1_A" />.</summary>
 		AudioUnit_5_1 = MPEG_5_1_A,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit 6.1 layout with the same channel order as <see cref="MPEG_6_1_A" />.</summary>
 		AudioUnit_6_1 = MPEG_6_1_A,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit 7.1 layout with the same channel order as <see cref="MPEG_7_1_C" />.</summary>
 		AudioUnit_7_1 = MPEG_7_1_C,
-		/// <summary>To be added.</summary>
+		/// <summary>Audio Unit 7.1 layout with the same channel order as <see cref="MPEG_7_1_A" />.</summary>
 		AudioUnit_7_1_Front = MPEG_7_1_A,
 
-		/// <summary>To be added.</summary>
+		/// <summary>AAC 3.0 layout with the same channel order as <see cref="MPEG_3_0_B" />.</summary>
 		AAC_3_0 = MPEG_3_0_B,
-		/// <summary>To be added.</summary>
+		/// <summary>AAC layout with the same channel order as <see cref="Quadraphonic" />.</summary>
 		AAC_Quadraphonic = Quadraphonic,
-		/// <summary>To be added.</summary>
+		/// <summary>AAC 4.0 layout with the same channel order as <see cref="MPEG_4_0_B" />.</summary>
 		AAC_4_0 = MPEG_4_0_B,
-		/// <summary>To be added.</summary>
+		/// <summary>AAC 5.0 layout with the same channel order as <see cref="MPEG_5_0_D" />.</summary>
 		AAC_5_0 = MPEG_5_0_D,
-		/// <summary>To be added.</summary>
+		/// <summary>AAC 5.1 layout with the same channel order as <see cref="MPEG_5_1_D" />.</summary>
 		AAC_5_1 = MPEG_5_1_D,
-		/// <summary>To be added.</summary>
+		/// <summary>AAC 6.0 layout, ordered front center, front left, front right, left surround, right surround, center surround.</summary>
 		AAC_6_0 = (141 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>AAC 6.1 layout, ordered front center, front left, front right, left surround, right surround, center surround, LFE.</summary>
 		AAC_6_1 = (142 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>AAC 7.0 layout, ordered front center, front left, front right, left surround, right surround, rear left surround, rear right surround.</summary>
 		AAC_7_0 = (143 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>AAC 7.1 layout with the same channel order as <see cref="MPEG_7_1_B" />.</summary>
 		AAC_7_1 = MPEG_7_1_B,
-		/// <summary>To be added.</summary>
+		/// <summary>AAC 7.1 layout, ordered front center, front left, front right, left surround, right surround, rear left surround, rear right surround, LFE.</summary>
 		AAC_7_1_B = (183 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>AAC 7.1 layout, ordered front center, front left, front right, left surround, right surround, LFE, front left height, front right height.</summary>
 		AAC_7_1_C = (184 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>AAC layout, ordered front center, front left, front right, left surround, right surround, rear left surround, rear right surround, center surround.</summary>
 		AAC_Octagonal = (144 << 16) | 8,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Standard TMH 10.2 layout, ordered front left, front right, front center, front center height, direct left surround, direct right surround, left surround, right surround, front left height, front right height, left wide, right wide, direct center surround, center surround, first LFE, second LFE.</summary>
 		TMH_10_2_std = (145 << 16) | 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The <see cref="TMH_10_2_std" /> layout followed by left center, right center, hearing-impaired, narration, and haptic channels.</summary>
 		TMH_10_2_full = (146 << 16) | 21,
 
-		/// <summary>To be added.</summary>
+		/// <summary>AC-3 1.0.1 layout, ordered front center, LFE.</summary>
 		AC3_1_0_1 = (149 << 16) | 2,
-		/// <summary>To be added.</summary>
+		/// <summary>AC-3 3.0 layout, ordered front left, front center, front right.</summary>
 		AC3_3_0 = (150 << 16) | 3,
-		/// <summary>To be added.</summary>
+		/// <summary>AC-3 3.1 layout, ordered front left, front center, front right, center surround.</summary>
 		AC3_3_1 = (151 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>AC-3 3.0.1 layout, ordered front left, front center, front right, LFE.</summary>
 		AC3_3_0_1 = (152 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>AC-3 2.1.1 layout, ordered front left, front right, center surround, LFE.</summary>
 		AC3_2_1_1 = (153 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>AC-3 3.1.1 layout, ordered front left, front center, front right, center surround, LFE.</summary>
 		AC3_3_1_1 = (154 << 16) | 5,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 6.0 layout, ordered front left, front center, front right, left surround, right surround, center surround.</summary>
 		EAC_6_0_A = (155 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 7.0 layout, ordered front left, front center, front right, left surround, right surround, rear left surround, rear right surround.</summary>
 		EAC_7_0_A = (156 << 16) | 7,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 6.1 layout, ordered front left, front center, front right, left surround, right surround, LFE, center surround.</summary>
 		EAC3_6_1_A = (157 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 6.1 layout, ordered front left, front center, front right, left surround, right surround, LFE, top surround.</summary>
 		EAC3_6_1_B = (158 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 6.1 layout, ordered front left, front center, front right, left surround, right surround, LFE, front center height.</summary>
 		EAC3_6_1_C = (159 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 7.1 layout, ordered front left, front center, front right, left surround, right surround, LFE, rear left surround, rear right surround.</summary>
 		EAC3_7_1_A = (160 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 7.1 layout, ordered front left, front center, front right, left surround, right surround, LFE, left center, right center.</summary>
 		EAC3_7_1_B = (161 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 7.1 layout, ordered front left, front center, front right, left surround, right surround, LFE, direct left surround, direct right surround.</summary>
 		EAC3_7_1_C = (162 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 7.1 layout, ordered front left, front center, front right, left surround, right surround, LFE, left wide, right wide.</summary>
 		EAC3_7_1_D = (163 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 7.1 layout, ordered front left, front center, front right, left surround, right surround, LFE, front left height, front right height.</summary>
 		EAC3_7_1_E = (164 << 16) | 8,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 7.1 layout, ordered front left, front center, front right, left surround, right surround, LFE, center surround, top surround.</summary>
 		EAC3_7_1_F = (165 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 7.1 layout, ordered front left, front center, front right, left surround, right surround, LFE, center surround, front center height.</summary>
 		EAC3_7_1_G = (166 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Enhanced AC-3 7.1 layout, ordered front left, front center, front right, left surround, right surround, LFE, top surround, front center height.</summary>
 		EAC3_7_1_H = (167 << 16) | 8,
 
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 3.1 layout, ordered front center, front left, front right, LFE.</summary>
 		DTS_3_1 = (168 << 16) | 4,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 4.1 layout, ordered front center, front left, front right, center surround, LFE.</summary>
 		DTS_4_1 = (169 << 16) | 5,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 6.0 layout, ordered left center, right center, front left, front right, left surround, right surround.</summary>
 		DTS_6_0_A = (170 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 6.0 layout, ordered front center, front left, front right, rear left surround, rear right surround, top surround.</summary>
 		DTS_6_0_B = (171 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 6.0 layout, ordered front center, center surround, front left, front right, rear left surround, rear right surround.</summary>
 		DTS_6_0_C = (172 << 16) | 6,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 6.1 layout, ordered left center, right center, front left, front right, left surround, right surround, LFE.</summary>
 		DTS_6_1_A = (173 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 6.1 layout, ordered front center, front left, front right, rear left surround, rear right surround, top surround, LFE.</summary>
 		DTS_6_1_B = (174 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 6.1 layout, ordered front center, center surround, front left, front right, rear left surround, rear right surround, LFE.</summary>
 		DTS_6_1_C = (175 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 7.0 layout, ordered left center, front center, right center, front left, front right, left surround, right surround.</summary>
 		DTS_7_0 = (176 << 16) | 7,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 7.1 layout, ordered left center, front center, right center, front left, front right, left surround, right surround, LFE.</summary>
 		DTS_7_1 = (177 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 8.0 layout, ordered left center, right center, front left, front right, left surround, right surround, rear left surround, rear right surround.</summary>
 		DTS_8_0_A = (178 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 8.0 layout, ordered left center, front center, right center, front left, front right, left surround, center surround, right surround.</summary>
 		DTS_8_0_B = (179 << 16) | 8,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 8.1 layout, ordered left center, right center, front left, front right, left surround, right surround, rear left surround, rear right surround, LFE.</summary>
 		DTS_8_1_A = (180 << 16) | 9,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 8.1 layout, ordered left center, front center, right center, front left, front right, left surround, center surround, right surround, LFE.</summary>
 		DTS_8_1_B = (181 << 16) | 9,
-		/// <summary>To be added.</summary>
+		/// <summary>DTS 6.1 layout, ordered front center, front left, front right, left surround, right surround, LFE, center surround.</summary>
 		DTS_6_1_D = (182 << 16) | 7,
 
+		/// <summary>WAVE 2.1 layout with the same channel order as <see cref="DVD_4" />.</summary>
 		Wave_2_1 = DVD_4,
+		/// <summary>WAVE 3.0 layout with the same channel order as <see cref="MPEG_3_0_A" />.</summary>
 		Wave_3_0 = MPEG_3_0_A,
+		/// <summary>WAVE 4.0 layout with the same channel order as <see cref="ITU_2_2" />.</summary>
 		Wave_4_0_A = ITU_2_2,
+		/// <summary>WAVE 4.0 layout, ordered front left, front right, rear left surround, rear right surround.</summary>
 		Wave_4_0_B = (185 << 16) | 4,
+		/// <summary>WAVE 5.0 layout with the same channel order as <see cref="MPEG_5_0_A" />.</summary>
 		Wave_5_0_A = MPEG_5_0_A,
+		/// <summary>WAVE 5.0 layout, ordered front left, front right, front center, rear left surround, rear right surround.</summary>
 		Wave_5_0_B = (186 << 16) | 5,
+		/// <summary>WAVE 5.1 layout with the same channel order as <see cref="MPEG_5_1_A" />.</summary>
 		Wave_5_1_A = MPEG_5_1_A,
+		/// <summary>WAVE 5.1 layout, ordered front left, front right, front center, LFE, rear left surround, rear right surround.</summary>
 		Wave_5_1_B = (187 << 16) | 6,
+		/// <summary>WAVE 6.1 layout, ordered front left, front right, front center, LFE, center surround, left surround, right surround.</summary>
 		Wave_6_1 = (188 << 16) | 7,
+		/// <summary>WAVE 7.1 layout, ordered front left, front right, front center, LFE, rear left surround, rear right surround, left surround, right surround.</summary>
 		Wave_7_1 = (189 << 16) | 8,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Higher-order Ambisonics in Ambisonic Channel Number (ACN) order with SN3D normalization. Combine the tag with the channel count using bitwise OR.</summary>
 		HOA_ACN_SN3D = (190U << 16),
-		/// <summary>To be added.</summary>
+		/// <summary>Higher-order Ambisonics in Ambisonic Channel Number (ACN) order with N3D normalization. Combine the tag with the channel count using bitwise OR.</summary>
 		HOA_ACN_N3D = (191U << 16),
 
+		/// <summary>Dolby Atmos 7.1.4 layout, ordered front left, front right, front center, LFE, left surround, right surround, rear left surround, rear right surround, front left height, front right height, top rear left, top rear right.</summary>
 		Atmos_7_1_4 = (192 << 16) | 12,
+		/// <summary>Dolby Atmos 9.1.6 layout, ordered front left, front right, front center, LFE, left surround, right surround, rear left surround, rear right surround, left wide, right wide, front left height, front right height, top middle left, top middle right, top rear left, top rear right.</summary>
 		Atmos_9_1_6 = (193 << 16) | 16,
+		/// <summary>Dolby Atmos 5.1.2 layout, ordered front left, front right, front center, LFE, left surround, right surround, top middle left, top middle right.</summary>
 		Atmos_5_1_2 = (194 << 16) | 8,
+		/// <summary>Dolby Atmos 5.1.4 layout, ordered front left, front right, front center, LFE, left surround, right surround, front left height, front right height, top rear left, top rear right.</summary>
 		Atmos_5_1_4 = (195U << 16) | 10,
+		/// <summary>Dolby Atmos 7.1.2 layout, ordered front left, front right, front center, LFE, left surround, right surround, rear left surround, rear right surround, top middle left, top middle right.</summary>
 		Atmos_7_1_2 = (196U << 16) | 10,
 
+		/// <summary>Logic layout with the same channel order as <see cref="Mono" />.</summary>
 		Logic_Mono = Mono,
+		/// <summary>Logic layout with the same channel order as <see cref="Stereo" />.</summary>
 		Logic_Stereo = Stereo,
+		/// <summary>Logic layout with the same channel order as <see cref="Quadraphonic" />.</summary>
 		Logic_Quadraphonic = Quadraphonic,
+		/// <summary>Logic 4.0 layout with the same channel order as <see cref="MPEG_4_0_A" />.</summary>
 		Logic_4_0_A = MPEG_4_0_A,
+		/// <summary>Logic 4.0 layout with the same channel order as <see cref="MPEG_4_0_B" />.</summary>
 		Logic_4_0_B = MPEG_4_0_B,
+		/// <summary>Logic 4.0 layout, ordered front left, front right, center surround, front center.</summary>
 		Logic_4_0_C = (197U << 16) | 4,
+		/// <summary>Logic 5.0 layout with the same channel order as <see cref="MPEG_5_0_A" />.</summary>
 		Logic_5_0_A = MPEG_5_0_A,
+		/// <summary>Logic 5.0 layout with the same channel order as <see cref="MPEG_5_0_B" />.</summary>
 		Logic_5_0_B = MPEG_5_0_B,
+		/// <summary>Logic 5.0 layout with the same channel order as <see cref="MPEG_5_0_C" />.</summary>
 		Logic_5_0_C = MPEG_5_0_C,
+		/// <summary>Logic 5.0 layout with the same channel order as <see cref="MPEG_5_0_D" />.</summary>
 		Logic_5_0_D = MPEG_5_0_D,
+		/// <summary>Logic 5.1 layout with the same channel order as <see cref="MPEG_5_1_A" />.</summary>
 		Logic_5_1_A = MPEG_5_1_A,
+		/// <summary>Logic 5.1 layout with the same channel order as <see cref="MPEG_5_1_B" />.</summary>
 		Logic_5_1_B = MPEG_5_1_B,
+		/// <summary>Logic 5.1 layout with the same channel order as <see cref="MPEG_5_1_C" />.</summary>
 		Logic_5_1_C = MPEG_5_1_C,
+		/// <summary>Logic 5.1 layout with the same channel order as <see cref="MPEG_5_1_D" />.</summary>
 		Logic_5_1_D = MPEG_5_1_D,
+		/// <summary>Logic 6.0 layout with the same channel order as <see cref="AAC_6_0" />.</summary>
 		Logic_6_0_A = AAC_6_0,
+		/// <summary>Logic 6.0 layout, ordered front left, front right, left surround, right surround, center surround, front center.</summary>
 		Logic_6_0_B = (198U << 16) | 6,
+		/// <summary>Logic 6.0 layout with the same channel order as <see cref="AudioUnit_6_0" />.</summary>
 		Logic_6_0_C = AudioUnit_6_0,
+		/// <summary>Logic 6.1 layout with the same channel order as <see cref="AAC_6_1" />.</summary>
 		Logic_6_1_A = AAC_6_1,
+		/// <summary>Logic 6.1 layout, ordered front left, front right, left surround, right surround, center surround, front center, LFE.</summary>
 		Logic_6_1_B = (199U << 16) | 7,
+		/// <summary>Logic 6.1 layout with the same channel order as <see cref="MPEG_6_1_A" />.</summary>
 		Logic_6_1_C = MPEG_6_1_A,
+		/// <summary>Logic 6.1 layout, ordered front left, front center, front right, left surround, center surround, right surround, LFE.</summary>
 		Logic_6_1_D = (200U << 16) | 7,
+		/// <summary>Logic 7.1 layout with the same channel order as <see cref="AudioUnit_7_1" />.</summary>
 		Logic_7_1_A = AudioUnit_7_1,
+		/// <summary>Logic 7.1 layout, ordered front left, front right, left surround, right surround, rear left surround, rear right surround, front center, LFE.</summary>
 		Logic_7_1_B = (201U << 16) | 8,
+		/// <summary>Logic 7.1 layout with the same channel order as <see cref="MPEG_7_1_C" />.</summary>
 		Logic_7_1_C = MPEG_7_1_C,
+		/// <summary>Logic 7.1 layout with the same channel order as <see cref="MPEG_7_1_A" />.</summary>
 		Logic_7_1_SDDS_A = MPEG_7_1_A,
+		/// <summary>Logic 7.1 layout with the same channel order as <see cref="MPEG_7_1_B" />.</summary>
 		Logic_7_1_SDDS_B = MPEG_7_1_B,
+		/// <summary>Logic 7.1 layout with the same channel order as <see cref="Emagic_Default_7_1" />.</summary>
 		Logic_7_1_SDDS_C = Emagic_Default_7_1,
+		/// <summary>Logic Dolby Atmos 5.1.2 layout with the same channel order as <see cref="Atmos_5_1_2" />.</summary>
 		Logic_Atmos_5_1_2 = Atmos_5_1_2,
+		/// <summary>Logic Dolby Atmos 5.1.4 layout with the same channel order as <see cref="Atmos_5_1_4" />.</summary>
 		Logic_Atmos_5_1_4 = Atmos_5_1_4,
+		/// <summary>Logic Dolby Atmos 7.1.2 layout with the same channel order as <see cref="Atmos_7_1_2" />.</summary>
 		Logic_Atmos_7_1_2 = Atmos_7_1_2,
+		/// <summary>Logic Dolby Atmos 7.1.4 layout with the same channel order as <see cref="Atmos_7_1_4" />.</summary>
 		Logic_Atmos_7_1_4_A = Atmos_7_1_4,
+		/// <summary>Logic Dolby Atmos 7.1.4 layout, ordered front left, front right, rear left surround, rear right surround, left surround, right surround, front center, LFE, front left height, front right height, top rear left, top rear right.</summary>
 		Logic_Atmos_7_1_4_B = (202U << 16) | 12,
+		/// <summary>Logic Dolby Atmos 7.1.6 layout, ordered front left, front right, rear left surround, rear right surround, left surround, right surround, front center, LFE, front left height, front right height, top middle left, top middle right, top rear left, top rear right.</summary>
 		Logic_Atmos_7_1_6 = (203U << 16) | 14,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Discrete channels in numerical order, with no predefined speaker positions. Combine the tag with the channel count using bitwise OR.</summary>
 		DiscreteInOrder = (147 << 16) | 0,                       // needs to be ORed with the actual number of channels  
 
 
+		/// <summary>Ogg 3.0 layout with the same channel order as <see cref="AC3_3_0" />.</summary>
 		[SupportedOSPlatform ("ios17.0")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("tvos17.0")]
 		[SupportedOSPlatform ("maccatalyst")]
 		Ogg_3_0 = AC3_3_0,
+		/// <summary>Ogg 4.0 layout with the same channel order as <see cref="Wave_4_0_B" />.</summary>
 		[SupportedOSPlatform ("ios17.0")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("tvos17.0")]
 		[SupportedOSPlatform ("maccatalyst")]
 		Ogg_4_0 = Wave_4_0_B,
+		/// <summary>Ogg 5.0 layout, ordered front left, front center, front right, rear left surround, rear right surround.</summary>
 		[SupportedOSPlatform ("ios17.0")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("tvos17.0")]
 		[SupportedOSPlatform ("maccatalyst")]
 		Ogg_5_0 = (212U << 16) | 5,
+		/// <summary>Ogg 5.1 layout, ordered front left, front center, front right, rear left surround, rear right surround, LFE.</summary>
 		[SupportedOSPlatform ("ios17.0")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("tvos17.0")]
 		[SupportedOSPlatform ("maccatalyst")]
 		Ogg_5_1 = (213U << 16) | 6,
+		/// <summary>Ogg 6.1 layout, ordered front left, front center, front right, left surround, right surround, center surround, LFE.</summary>
 		[SupportedOSPlatform ("ios17.0")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("tvos17.0")]
 		[SupportedOSPlatform ("maccatalyst")]
 		Ogg_6_1 = (214U << 16) | 7,
+		/// <summary>Ogg 7.1 layout, ordered front left, front center, front right, left surround, right surround, rear left surround, rear right surround, LFE.</summary>
 		[SupportedOSPlatform ("ios17.0")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("tvos17.0")]
 		[SupportedOSPlatform ("maccatalyst")]
 		Ogg_7_1 = (215U << 16) | 8,
 
+		/// <summary>MPEG 5.0 layout, ordered front left, front right, rear left surround, rear right surround, front center.</summary>
 		[SupportedOSPlatform ("ios18.0")]
 		[SupportedOSPlatform ("maccatalyst18.0")]
 		[SupportedOSPlatform ("macos15.0")]
 		[SupportedOSPlatform ("tvos18.0")]
 		MPEG_5_0_E = (216U << 16) | 5,
 
+		/// <summary>MPEG 5.1 layout, ordered front left, front right, rear left surround, rear right surround, front center, LFE.</summary>
 		[SupportedOSPlatform ("ios18.0")]
 		[SupportedOSPlatform ("maccatalyst18.0")]
 		[SupportedOSPlatform ("macos15.0")]
 		[SupportedOSPlatform ("tvos18.0")]
 		MPEG_5_1_E = (217U << 16) | 6,
 
+		/// <summary>MPEG 6.1 layout, ordered front left, front right, left surround, right surround, front center, center surround, LFE.</summary>
 		[SupportedOSPlatform ("ios18.0")]
 		[SupportedOSPlatform ("maccatalyst18.0")]
 		[SupportedOSPlatform ("macos15.0")]
 		[SupportedOSPlatform ("tvos18.0")]
 		MPEG_6_1_B = (218U << 16) | 7,
 
+		/// <summary>MPEG 7.1 layout, ordered front left, front right, rear left surround, rear right surround, left surround, right surround, front center, LFE.</summary>
 		[SupportedOSPlatform ("ios18.0")]
 		[SupportedOSPlatform ("maccatalyst18.0")]
 		[SupportedOSPlatform ("macos15.0")]
 		[SupportedOSPlatform ("tvos18.0")]
 		MPEG_7_1_D = (219U << 16) | 8,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown layout. Combine the tag with the channel count using bitwise OR.</summary>
 		Unknown = 0xFFFF0000,                          // needs to be ORed with the actual number of channels
 	}
 
@@ -1799,8 +1864,7 @@ namespace AudioToolbox {
 #endif // !COREBUILD
 	}
 
-	/// <summary>Enumerates SMTPE time states.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Flags that describe the state of a <see cref="SmpteTime" /> value.</summary>
 	[Flags]
 	public enum SmpteTimeFlags : uint { // UInt32
 		/// <summary>The time state is unknown.</summary>
@@ -1811,26 +1875,25 @@ namespace AudioToolbox {
 		TimeRunning = 1 << 1,
 	}
 
-	/// <summary>Enumerates MPEG-4 audio data types.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Identifiers for MPEG-4 audio object types.</summary>
 	public enum MPEG4ObjectID { // long
-		/// <summary>MPEG-4 MAIN audio profile AAC Main.</summary>
+		/// <summary>AAC Main.</summary>
 		AacMain = 1,
-		/// <summary>MPEG-4 MAIN audio profile AAC LC.</summary>
+		/// <summary>Low Complexity AAC (AAC-LC).</summary>
 		AacLc = 2,
-		/// <summary>MPEG-4 main audio profile AAC SSR.</summary>
+		/// <summary>AAC Scalable Sample Rate (SSR).</summary>
 		AacSsr = 3,
-		/// <summary>MPEG-4 main audio profile AAC Ltp..</summary>
+		/// <summary>AAC Long Term Prediction (LTP).</summary>
 		AacLtp = 4,
-		/// <summary>MPEG-4 high efficiency profile AAC SBR.</summary>
+		/// <summary>Spectral Band Replication (SBR), as used in High Efficiency AAC.</summary>
 		AacSbr = 5,
-		/// <summary>MPEG-4 high quality audio profile AAC Scalable.</summary>
+		/// <summary>AAC Scalable.</summary>
 		AacScalable = 6,
-		/// <summary>MPEG-4 natural audio profile TwinVQ.</summary>
+		/// <summary>Transform-domain Weighted Interleave Vector Quantization (TwinVQ).</summary>
 		TwinVq = 7,
-		/// <summary>MPEG-4 speech audio profile CELP.</summary>
+		/// <summary>Code-Excited Linear Prediction (CELP) speech coding.</summary>
 		Celp = 8,
-		/// <summary>MPEG-4 main audio profile HVXC.</summary>
+		/// <summary>Harmonic Vector Excitation Coding (HVXC) for speech.</summary>
 		Hvxc = 9,
 	}
 
@@ -1903,33 +1966,32 @@ namespace AudioToolbox {
 		}
 	}
 
-	/// <summary>An enumeration whose values specify the version of SMPTE time used by a <see cref="AudioToolbox.SmpteTime" />.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Frame rates and numbering conventions for <see cref="SmpteTime" /> timecode.</summary>
 	public enum SmpteTimeType : uint // UInt32 in AudioFileRegionList
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>24 frames per second.</summary>
 		Type24 = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>25 frames per second.</summary>
 		Type25 = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>30-frame drop-frame timecode.</summary>
 		Type30Drop = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>30 frames per second with non-drop-frame numbering.</summary>
 		Type30 = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>29.97 frames per second with non-drop-frame numbering.</summary>
 		Type2997 = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>29.97 frames per second with drop-frame numbering.</summary>
 		Type2997Drop = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>60 frames per second with non-drop-frame numbering.</summary>
 		Type60 = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>59.94 frames per second with non-drop-frame numbering.</summary>
 		Type5994 = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>60-frame drop-frame timecode.</summary>
 		Type60Drop = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>59.94 frames per second with drop-frame numbering.</summary>
 		Type5994Drop = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>50 frames per second.</summary>
 		Type50 = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>Approximately 23.98 frames per second (24,000 divided by 1,001).</summary>
 		Type2398 = 11,
 	}
 

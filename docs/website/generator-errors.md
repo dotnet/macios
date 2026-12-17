@@ -371,6 +371,22 @@ runtime cache. Use it only for concrete Objective-C binding classes with an
 accessible native-handle constructor. Nullable results remain null, and retained
 return values are released after the new wrapper takes its own reference.
 
+### <a name='BI1135'/>BI1135: The availability attributes on '\*' are contradictory: it is both introduced and unavailable on '\*'. Remove one of the conflicting attributes.
+
+A binding type or member cannot be both introduced and unavailable on the same
+platform. For example, `[TV (14, 0)]` and `[NoTV]` contradict each other.
+Remove the incorrect attribute.
+
+This error only applies to attributes declared on the same type or member.
+Availability inherited from a containing type or an inlined protocol is handled
+separately. Members and accessors are validated even when their containing type
+or property is unavailable on the target platform.
+
+The .NET `[SupportedOSPlatform]` and `[UnsupportedOSPlatform]` attributes can
+describe valid support ranges. For example, `[UnsupportedOSPlatform ("tvos")]`
+and `[SupportedOSPlatform ("tvos14.0")]` mean that support starts at tvOS 14.
+These combinations do not cause BI1135, regardless of attribute order.
+
 ### <a name='BI1136'/>BI1136: The nullable binding '\*' uses the non-nullable [BindAs] type '\*'. Use a nullable type in [BindAs] to preserve null values.
 
 A property, parameter, or return value of type `NSNumber` or `NSValue` allows

@@ -18,6 +18,9 @@ namespace MonoTouchFixtures.AVFoundation {
 		[Test]
 		public void UnavailableVideoSettings ()
 		{
+#if __TVOS__
+			TestRuntime.AssertXcodeVersion (15, 0);
+#endif
 			using var output = new AVCaptureVideoDataOutput ();
 			var settings = output.GetRecommendedVideoSettings (AVVideoCodecType.H264, AVFileTypes.QuickTimeMovie);
 			Assert.That (settings, Is.Null, "An output without a capture session has no recommended settings.");

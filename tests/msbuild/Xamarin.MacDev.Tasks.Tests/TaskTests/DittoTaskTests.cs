@@ -23,11 +23,12 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Configuration.IgnoreIfNotOnMacOS ();
 		}
 
-		static void RunProcess (string filename, IList<string> arguments)
+		static string RunProcess (string filename, IList<string> arguments)
 		{
 			var rv = ExecutionHelper.Execute (filename, arguments, out var output, null, TimeSpan.FromSeconds (30));
 			if (rv != 0)
 				Assert.Fail ($"Process '{filename} {string.Join (" ", arguments)}' failed with exit code {rv}.\nOutput: {output}");
+			return output.ToString ().Trim ();
 		}
 
 		static void CreateDylib (string path, params string [] architectures)
@@ -158,8 +159,8 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			var destination = Path.Combine (tmpdir, "Copy.bundle");
 			Copy (directory, destination, "ARM64, ARM64_32");
 			var copied = Path.Combine (destination, "Fat");
-			Assert.That (GetArchitectures (copied), Is.EqualTo ("ARM64, ARM64_32"), "After");
-			RunProcess ("xcrun", new [] { "lipo", "-verify_arch", "arm64", "arm64_32", copied });
+			var architectures = RunProcess ("xcrun", new [] { "lipo", "-archs", copied });
+			Assert.That (architectures.Split (' ', StringSplitOptions.RemoveEmptyEntries), Is.EquivalentTo (new [] { "arm64", "arm64_32" }), "After");
 		}
 	}
 }

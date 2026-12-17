@@ -347,7 +347,7 @@
 		<PropertyGroup>
 			<_BuildInputsFile>$(IntermediateOutputPath)build-inputs.txt</_BuildInputsFile>
 		</PropertyGroup>
-		<GetFileHash Files="$(ProjectAssetsFile)" Condition="Exists('$(ProjectAssetsFile)')">
+		<GetFileHash Condition="Exists('$(ProjectAssetsFile)')" Files="$(ProjectAssetsFile)">
 			<Output TaskParameter="Hash" PropertyName="_ProjectAssetsFileHash" />
 		</GetFileHash>
 		<ItemGroup>
@@ -368,8 +368,8 @@
 		<MSBuild
 			Condition="'$(_BuildInputsChanged)' == 'true'"
 			Projects="$(MSBuildProjectFullPath)"
-			Targets="_ResetAppleBuild"
-			Properties="BuildSessionId=$(BuildSessionId);BuildAppName=$(BuildAppName);_ResettingBuild=true" />
+			Properties="BuildSessionId=$(BuildSessionId);BuildAppName=$(BuildAppName);_ResettingBuild=true"
+			Targets="_ResetAppleBuild" />
 	</Target>
 
 	<Target Name="_SaveBuildInputs" Condition="'$(ResetBuildOnInputChange)' != 'false' And '$(IsMacEnabled)' == 'true'" DependsOnTargets="_ComputeBuildInputs">

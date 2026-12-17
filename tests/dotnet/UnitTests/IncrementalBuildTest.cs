@@ -518,21 +518,25 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 				"""));
 			var properties = GetDefaultProperties (runtimeIdentifiers);
 			properties ["MtouchLink"] = "None";
-			DotNet.AssertBuild (projectPath, properties);
+			properties ["FailBuild"] = "true";
+			DotNet.AssertBuildFailure (projectPath, properties);
+
+			// A failed build doesn't make the next build start over, unless the inputs change.
+			var rv = DotNet.AssertBuildFailure (projectPath, properties);
+			AssertTargetNotExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "After a failed first build");
 
 			properties ["MtouchLink"] = "SdkOnly";
-			properties ["FailBuild"] = "true";
-			var rv = DotNet.AssertBuildFailure (projectPath, properties);
+			rv = DotNet.AssertBuildFailure (projectPath, properties);
 			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "Link mode change");
 
-			// The inputs are the same as in the first build, but the failed build deleted that build's output.
+			rv = DotNet.AssertBuildFailure (projectPath, properties);
+			AssertTargetNotExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "After a failed build that started over");
+
+			// The output on disk is from the failed builds with the other link mode.
 			properties ["MtouchLink"] = "None";
 			properties.Remove ("FailBuild");
 			rv = DotNet.AssertBuild (projectPath, properties);
-			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "Build after a failed build");
-
-			rv = DotNet.AssertBuild (projectPath, properties);
-			AssertTargetNotExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "Unchanged build");
+			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "Link mode changed back");
 		}
 
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]

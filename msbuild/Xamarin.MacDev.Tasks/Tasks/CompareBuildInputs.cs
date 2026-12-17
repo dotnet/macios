@@ -11,8 +11,8 @@ using Microsoft.Build.Framework;
 using Xamarin.Localization.MSBuild;
 
 namespace Xamarin.MacDev.Tasks {
-	// Compares the current build inputs with the ones saved by the last successful build,
-	// which the _SaveBuildInputs target writes as one 'Name=Value' line per input.
+	// Compares the current build inputs with the ones saved by the previous build, which the
+	// _ResetBuildIfInputsChanged target writes as one 'Name=Value' line per input.
 	[MSBuildMultiThreadableTask]
 	public class CompareBuildInputs : XamarinTask {
 		// The item spec is the name of the input, and the 'Value' metadata is its value.
@@ -29,12 +29,10 @@ namespace Xamarin.MacDev.Tasks {
 		{
 			var buildInputsFile = GetFullPath (BuildInputsFile);
 			// The targets only run this task when there's a record of what the previous builds created, but the saved
-			// inputs file can still be missing:
-			// * The previous build failed or was cancelled after a reset, because the reset deletes the file first.
-			// * No build has saved its inputs yet, for instance because the first build failed, or because the previous
-			//   builds used an earlier SDK or set ResetBuildOnInputChange=false.
+			// inputs file is missing if those builds didn't save their inputs: for instance if they used an earlier SDK,
+			// set ResetBuildOnInputChange=false, or ran on Windows without a connection to a Mac.
 			if (!File.Exists (buildInputsFile)) {
-				Log.LogMessage (MessageImportance.High, MSBStrings.M7297); // Deleting the app's previous build output, because there's no record of the build inputs of the last successful build.
+				Log.LogMessage (MessageImportance.High, MSBStrings.M7297); // Deleting the app's previous build output, because there's no record of the build inputs the previous build used.
 				BuildInputsChanged = true;
 				return true;
 			}
@@ -53,7 +51,7 @@ namespace Xamarin.MacDev.Tasks {
 				.OrderBy (name => name, StringComparer.Ordinal)
 				.Where (name => GetValue (previousValues, name) != GetValue (currentValues, name))
 				.Select (name => $"{name} ('{GetValue (previousValues, name)}' -> '{GetValue (currentValues, name)}')");
-			Log.LogMessage (MessageImportance.High, MSBStrings.M7296, string.Join (", ", changes)); // Deleting the app's previous build output, because these build inputs changed since the last successful build: {0}
+			Log.LogMessage (MessageImportance.High, MSBStrings.M7296, string.Join (", ", changes)); // Deleting the app's previous build output, because these build inputs changed since the previous build: {0}
 			BuildInputsChanged = true;
 			return true;
 		}

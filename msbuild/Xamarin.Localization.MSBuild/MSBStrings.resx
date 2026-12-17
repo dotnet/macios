@@ -1998,12 +1998,12 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <value>Invalid value for 'MtouchHttpClientHandler' ('{0}', must be either 'NSUrlSessionHandler' or 'CFNetworkHandler' (or not set at all).</value>
     </data>
     <data name="M7296" xml:space="preserve">
-        <value>Deleting the app's previous build output, because these build inputs changed since the last successful build: {0}</value>
+        <value>Deleting the app's previous build output, because these build inputs changed since the previous build: {0}</value>
         <comment>Shown when a build input that rarely changes (such as a NuGet package, the Xcode version, or a trimming property) changed, so the build starts over.
 {0} - A list of changed inputs, each formatted as: Name ('old value' -&gt; 'new value'). Don't translate the input names.</comment>
     </data>
     <data name="M7297" xml:space="preserve">
-        <value>Deleting the app's previous build output, because there's no record of the build inputs of the last successful build.</value>
-        <comment>Shown when the build can't tell whether the build inputs changed (for instance when the previous build failed after deleting its output, or was done with an older SDK), so the build starts over.</comment>
+        <value>Deleting the app's previous build output, because there's no record of the build inputs the previous build used.</value>
+        <comment>Shown when the build can't tell whether the build inputs changed (for instance when the previous build was done with an older SDK), so the build starts over.</comment>
     </data>
 </root>

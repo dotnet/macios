@@ -307,7 +307,7 @@
 	</PropertyGroup>
 
 	<Target Name="_BuildAppleApplication" DependsOnTargets="_ResetBuildIfInputsChanged;$(_BuildAppleApplicationDependsOn)">
-		<CallTarget Targets="_SaveBuildInputs;_RecordAppleFileWrites" />
+		<CallTarget Targets="_RecordAppleFileWrites" />
 		<OnError ExecuteTargets="_RecordAppleFileWrites" />
 	</Target>
 
@@ -316,15 +316,17 @@
 
 		Some build inputs change how the app is built in ways that are hard to track with Inputs and Outputs:
 		NuGet packages and project references (through the restore assets file), the SDK, Xcode and some
-		build properties. When any of them is different from the last successful build, delete what the
-		previous builds created (see _ResetAppleBuild), and build everything again.
+		build properties. When any of them is different from the previous build, delete what the previous
+		builds created (see _ResetAppleBuild), and build everything again.
 
 		To track another input, add a _BuildInput item, where the 'Value' metadata is the value to compare.
 		Properties are tracked with their evaluated values, so that targets that change them don't make
 		the inputs look different between builds.
 
-		The inputs are saved at the end of a successful build, so if a build fails or is cancelled after
-		deleting the outputs, the next build deletes them again.
+		The inputs are saved at the start of the build, right after the comparison (and the reset, if there
+		is one), so they always match the output on disk. A failed build doesn't make the next build start
+		over, unless the inputs change. If a build is cancelled while deleting the output, the inputs aren't
+		saved, so the next build deletes the output again.
 	-->
 	<ItemGroup Condition="'$(_CanOutputAppBundle)' == 'true'">
 		<_BuildInput Include="SdkVersion" Value="$(_PackageVersion)" />
@@ -362,8 +364,6 @@
 		<CompareBuildInputs Condition="Exists('$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt')" BuildInputs="@(_BuildInput)" BuildInputsFile="$(_BuildInputsFile)">
 			<Output TaskParameter="BuildInputsChanged" PropertyName="_BuildInputsChanged" />
 		</CompareBuildInputs>
-		<!-- Delete the saved inputs first, so that the next build deletes the outputs too if this build doesn't finish. -->
-		<Delete Condition="'$(_BuildInputsChanged)' == 'true'" Files="$(_BuildInputsFile)" />
 		<!-- The extra property makes MSBuild use a separate project instance, so the targets that run in it can run again later in this build.
 		     The new instance evaluates the same project file with this build's global properties, so it gets the same RuntimeIdentifier (whether
 		     it's set in the project file, on the command line or by an outer universal build) and uses the same output and intermediate directories. -->
@@ -372,9 +372,7 @@
 			Projects="$(MSBuildProjectFullPath)"
 			Properties="BuildSessionId=$(BuildSessionId);BuildAppName=$(BuildAppName);_ResettingBuild=true"
 			Targets="_ResetAppleBuild" />
-	</Target>
-
-	<Target Name="_SaveBuildInputs" Condition="'$(ResetBuildOnInputChange)' != 'false' And '$(IsMacEnabled)' == 'true'" DependsOnTargets="_ComputeBuildInputs">
+		<!-- The output on disk was either built with these inputs, or was just deleted. -->
 		<WriteLinesToFile File="$(_BuildInputsFile)" Lines="@(_BuildInput->'%(Identity)=%(Value)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
 		<ItemGroup>
 			<FileWrites Include="$(_BuildInputsFile)" />

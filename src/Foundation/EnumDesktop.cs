@@ -47,7 +47,6 @@ namespace Foundation {
 	// The following constants where taken from MonoDevelop Carbon.cs MacInterop file
 	/// <summary>Identifies the specific Apple event within its event class.</summary>
 	[NoiOS, NoTV]
-	[MacCatalyst (13, 1)]
 	public enum AEEventID : uint {
 		/// <summary>Notifies an app that it was launched with no document or URL to open and no document to print.</summary>
 		OpenApplication = 1868656752, // 'oapp'
@@ -71,7 +70,6 @@ namespace Foundation {
 
 	/// <summary>Identifies a class of Carbon events or Apple events.</summary>
 	[NoiOS, NoTV]
-	[MacCatalyst (13, 1)]
 	public enum AEEventClass : uint {
 		/// <summary>Mouse input events, such as button presses or pointer movement.</summary>
 		Mouse = 1836021107, // 'mous'

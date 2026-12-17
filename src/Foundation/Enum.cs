@@ -442,22 +442,17 @@ namespace Foundation {
 		/// <summary>Fails if the destination file already exists. Do not combine this option with <see cref="Atomic" />.</summary>
 		WithoutOverwriting = 2,
 		/// <summary>Writes the file without a data protection class that restricts access.</summary>
-		[MacCatalyst (13, 1)]
 		FileProtectionNone = 0x10000000,
 		/// <summary>Protects the file so it can be accessed only while the device is unlocked.</summary>
-		[MacCatalyst (13, 1)]
 		FileProtectionComplete = 0x20000000,
 		/// <summary>A bit mask for extracting the file protection setting from the writing options.</summary>
-		[MacCatalyst (13, 1)]
 		FileProtectionMask = 0xf0000000,
 		/// <summary>A file that is already open stays accessible after the device locks. An existing file that is closed cannot be reopened until the device unlocks.</summary>
-		[MacCatalyst (13, 1)]
 		FileProtectionCompleteUnlessOpen = 0x30000000,
 		/// <summary>Protects the file until the first unlock after startup. It remains accessible when the device locks again.</summary>
-		[MacCatalyst (13, 1)]
 		FileProtectionCompleteUntilFirstUserAuthentication = 0x40000000,
 		/// <summary>Protects the file so it can be accessed only while the user is active on the device.</summary>
-		[iOS (17, 0), NoMac, MacCatalyst (17, 0), TV (17, 0)]
+		[iOS (17, 0), NoMac, TV (17, 0)]
 		FileProtectionCompleteWhenUserInactive = 0x50000000,
 	}
 
@@ -1032,10 +1027,8 @@ namespace Foundation {
 		/// <summary>Omits hidden entries.</summary>
 		SkipsHiddenFiles = 1 << 2,
 		/// <summary>Returns each directory again after enumerating its contents.</summary>
-		[MacCatalyst (13, 1)]
 		IncludesDirectoriesPostOrder = 1 << 3,
 		/// <summary>Returns file URLs relative to the directory being enumerated.</summary>
-		[MacCatalyst (13, 1)]
 		ProducesRelativePathUrls = 1 << 4,
 	}
 
@@ -1113,7 +1106,6 @@ namespace Foundation {
 		AllLibrariesDirectory = 101,
 		/// <summary>Trash directory</summary>
 		[NoTV]
-		[MacCatalyst (13, 1)]
 		TrashDirectory = 102,
 	}
 
@@ -1213,16 +1205,12 @@ namespace Foundation {
 		/// <summary>Spells out the number in the formatter's locale, such as "forty-two" in English.</summary>
 		SpellOut = 5,
 		/// <summary>Formats an ordinal number, such as <c>42nd</c> in English.</summary>
-		[MacCatalyst (13, 1)]
 		OrdinalStyle = 6,
 		/// <summary>Formats a monetary amount with its ISO 4217 currency code instead of a currency symbol.</summary>
-		[MacCatalyst (13, 1)]
 		CurrencyIsoCodeStyle = 8,
 		/// <summary>Formats a monetary amount with a localized currency name, using the appropriate plural form, such as "42.00 US dollars" in US English.</summary>
-		[MacCatalyst (13, 1)]
 		CurrencyPluralStyle = 9,
 		/// <summary>Formats a monetary amount using local accounting conventions, such as parentheses for negative amounts in US English.</summary>
-		[MacCatalyst (13, 1)]
 		CurrencyAccountingStyle = 10,
 	}
 
@@ -1301,10 +1289,8 @@ namespace Foundation {
 		/// <summary>To be added.</summary>
 		ResolvesSymbolicLink = 1 << 1,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		ImmediatelyAvailableMetadataOnly = 1 << 2,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		ForUploading = 1 << 3,
 	}
 
@@ -1321,7 +1307,6 @@ namespace Foundation {
 		/// <summary>Coordinates replacing an item with a different item, rather than updating the existing item's contents.</summary>
 		ForReplacing = 8,
 		/// <summary>Coordinates a change to metadata that does not depend on the file contents, such as tags. For iCloud items, changes to contents or related metadata may not be preserved.</summary>
-		[MacCatalyst (13, 1)]
 		ContentIndependentMetadataOnly = 16,
 	}
 
@@ -1367,10 +1352,10 @@ namespace Foundation {
 		/// <summary>Allows a top-level value other than an array or dictionary.</summary>
 		FragmentsAllowed = 4,
 		/// <summary>Accepts the JSON5 syntax extensions in addition to standard JSON.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		Json5Allowed = 8,
 		/// <summary>Allows the braces to be omitted around a top-level dictionary.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		TopLevelDictionaryAssumed = 16,
 	}
 
@@ -1381,13 +1366,10 @@ namespace Foundation {
 		/// <summary>Adds whitespace and indentation to make the output easier to read.</summary>
 		PrettyPrinted = 1,
 		/// <summary>Sorts dictionary keys before writing them.</summary>
-		[MacCatalyst (13, 1)]
 		SortedKeys = (1 << 1),
 		/// <summary>Allows a top-level value other than an array or dictionary.</summary>
-		[MacCatalyst (13, 1)]
 		FragmentsAllowed = (1 << 2),
 		/// <summary>Writes forward slashes without a preceding backslash.</summary>
-		[MacCatalyst (13, 1)]
 		WithoutEscapingSlashes = (1 << 3),
 	}
 
@@ -1602,7 +1584,7 @@ namespace Foundation {
 		[NoMacCatalyst]
 		SecurityScopeAllowOnlyReadAccess = 1 << 12,
 		/// <summary>Omits the implicit security scope, so a process resolving the bookmark cannot gain security-scoped access through the returned URL. This option does not apply to explicitly security-scoped bookmarks.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		CreationWithoutImplicitSecurityScope = 1 << 29,
 	}
 
@@ -1619,7 +1601,7 @@ namespace Foundation {
 		[NoMacCatalyst]
 		WithSecurityScope = 1 << 10,
 		/// <summary>Does not automatically start access to a resource with an implicit security scope. Start access on the returned URL when needed. This option does not apply to explicitly security-scoped bookmarks.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		WithoutImplicitStartAccessing = 1 << 15,
 	}
 
@@ -1646,27 +1628,20 @@ namespace Foundation {
 		WrapCalendarComponents = 1 << 0,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		MatchStrictly = 1 << 1,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		SearchBackwards = 1 << 2,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		MatchPreviousTimePreservingSmallerUnits = 1 << 8,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		MatchNextTimePreservingSmallerUnits = 1 << 9,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		MatchNextTime = 1 << 10,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		MatchFirst = 1 << 12,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		MatchLast = 1 << 13,
 	}
 
@@ -1688,16 +1663,12 @@ namespace Foundation {
 		/// <summary>Voice traffic.</summary>
 		Voice,
 		/// <summary>Data traffic that needs a quick response, such as a request triggered by user input.</summary>
-		[MacCatalyst (13, 1)]
 		ResponsiveData = 6,
 		/// <summary>Streaming audio or video traffic.</summary>
-		[MacCatalyst (13, 1)]
 		AVStreaming = 8,
 		/// <summary>Time-sensitive audio or video traffic, such as an interactive media stream.</summary>
-		[MacCatalyst (13, 1)]
 		ResponsiveAV = 9,
 		/// <summary>Traffic used to set up or manage voice or video calls.</summary>
-		[MacCatalyst (13, 1)]
 		CallSignaling = 11,
 	}
 
@@ -1842,7 +1813,6 @@ namespace Foundation {
 
 	/// <summary>Enumerates errors relating to <see cref="Foundation.NSItemProvider" /> methods.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSItemProviderErrorCode : long {
 		/// <summary>To be added.</summary>
@@ -1860,7 +1830,6 @@ namespace Foundation {
 	/// <summary>Enumerates <see cref="Foundation.NSDateComponentsFormatter" /> output styles.</summary>
 	/// <remarks>To be added.</remarks>
 	[Native]
-	[MacCatalyst (13, 1)]
 	public enum NSDateComponentsFormatterUnitsStyle : long {
 		/// <summary>To be added.</summary>
 		Positional = 0,
@@ -1873,7 +1842,6 @@ namespace Foundation {
 		/// <summary>To be added.</summary>
 		SpellOut,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		Brief,
 	}
 
@@ -1881,7 +1849,6 @@ namespace Foundation {
 	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
-	[MacCatalyst (13, 1)]
 	public enum NSDateComponentsFormatterZeroFormattingBehavior : ulong {
 		/// <summary>To be added.</summary>
 		None = (0),
@@ -1902,7 +1869,6 @@ namespace Foundation {
 	/// <summary>Enumerates the position of the data being formatted. Used with <see cref="Foundation.NSByteCountFormatter" /> and <see cref="Foundation.NSDateComponentsFormatter" />.</summary>
 	/// <remarks>To be added.</remarks>
 	[Native]
-	[MacCatalyst (13, 1)]
 	public enum NSFormattingContext : long {
 		/// <summary>To be added.</summary>
 		Unknown = 0,
@@ -1920,7 +1886,6 @@ namespace Foundation {
 
 	/// <summary>Enumerates the output styles of a <see cref="Foundation.NSDateIntervalFormatter" />.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSDateIntervalFormatterStyle : ulong {
 		/// <summary>To be added.</summary>
@@ -1937,7 +1902,6 @@ namespace Foundation {
 
 	/// <summary>The unit to be used by a <see cref="Foundation.NSEnergyFormatter" />.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSEnergyFormatterUnit : long {
 		/// <summary>To be added.</summary>
@@ -1952,7 +1916,6 @@ namespace Foundation {
 
 	/// <summary>Enumerates the style (desired length) of an <see cref="Foundation.NSLengthFormatter" />, <see cref="Foundation.NSEnergyFormatter" />, or <see cref="Foundation.NSMassFormatter" />.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSFormattingUnitStyle : long {
 		/// <summary>To be added.</summary>
@@ -1965,7 +1928,6 @@ namespace Foundation {
 
 	/// <summary>Enumerates mass units (lb, kg, stone).</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSMassFormatterUnit : long {
 		/// <summary>To be added.</summary>
@@ -1982,7 +1944,6 @@ namespace Foundation {
 
 	/// <summary>Enumerates units of length (foot, meter, etc.) for use with <see cref="Foundation.NSLengthFormatter" />.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSLengthFormatterUnit : long {
 		/// <summary>To be added.</summary>
@@ -2005,7 +1966,6 @@ namespace Foundation {
 
 	/// <summary>Enumerates QoS values for use with <see cref="Foundation.NSOperation" /> objects and <see cref="Foundation.NSOperationQueue" /> objects.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSQualityOfService : long {
 		/// <summary>To be added.</summary>
@@ -2021,7 +1981,6 @@ namespace Foundation {
 	}
 
 	/// <summary>Describes the system's thermal state as reported by <see cref="NSProcessInfo" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSProcessInfoThermalState : long {
 		/// <summary>Thermal pressure is within normal limits. This value is also reported when the thermal state is unknown or unsupported.</summary>
@@ -2147,7 +2106,6 @@ namespace Foundation {
 
 	/// <summary>Contains a constant that, if specified, indicates that the phonetic representation of a name should be formatted, rather than the name object's own components.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags]
 	public enum NSPersonNameComponentsFormatterOptions : ulong {
@@ -2157,7 +2115,6 @@ namespace Foundation {
 
 	/// <summary>Enumerates values that control the way that names are displayed.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSPersonNameComponentsFormatterStyle : long {
 		/// <summary>Display a medium-length representation of the name. Equivalent to <c>Medium</c>.</summary>
@@ -2174,7 +2131,6 @@ namespace Foundation {
 
 	/// <summary>Enumerates the manner in which a <see cref="Foundation.NSCoder" /> fails. (See <see cref="Foundation.NSCoder.DecodingFailurePolicy" />)</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSDecodingFailurePolicy : long {
 		/// <summary>To be added.</summary>
@@ -2193,7 +2149,6 @@ namespace Foundation {
 	///           ]]></code>
 	///       </example>
 	///     </remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags]
 	public enum NSIso8601DateFormatOptions : ulong {
@@ -2218,7 +2173,6 @@ namespace Foundation {
 		/// <summary>Puts a colon in the time.</summary>
 		ColonSeparatorInTimeZone = 1 << 10,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		FractionalSeconds = 1 << 11,
 		/// <summary>Includes the date in the string.</summary>
 		FullDate = Year | Month | Day | DashSeparatorInDate,
@@ -2230,7 +2184,6 @@ namespace Foundation {
 
 	/// <summary>Enumerates the way a network resource might be loaded.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSUrlSessionTaskMetricsResourceFetchType : long {
 		/// <summary>The manner of the resource loading is not known.</summary>
@@ -2248,7 +2201,6 @@ namespace Foundation {
 	}
 
 	/// <summary>Specifies how an <see cref="NSMeasurementFormatter" /> chooses and displays units.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags]
 	public enum NSMeasurementFormatterUnitOptions : ulong {
@@ -2262,14 +2214,12 @@ namespace Foundation {
 
 
 	/// <summary>Specifies which processes can access a representation registered with an <see cref="NSItemProvider" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSItemProviderRepresentationVisibility : long {
 		/// <summary>Any process can access the representation.</summary>
 		All = 0,
 		/// <summary>Only processes from the same developer team can access the representation.</summary>
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		Team = 1,
 		/// <summary>Only processes in the same app group can access the representation.</summary>
 		[NoiOS, NoTV]
@@ -2280,7 +2230,6 @@ namespace Foundation {
 	}
 
 	/// <summary>Specifies how an item provider supplies a file.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSItemProviderFileOptions : long {
 		/// <summary>Opens the file in place instead of copying it.</summary>
@@ -2289,7 +2238,6 @@ namespace Foundation {
 
 	/// <summary>Enumerate the linguistic units recognized by the <see cref="Foundation.NSLinguisticTagger" /> class.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSLinguisticTaggerUnit : long {
 		/// <summary>To be added.</summary>
@@ -2303,7 +2251,6 @@ namespace Foundation {
 	}
 
 	/// <summary>Specifies how a URL session task delegate responds when a delayed request is about to start.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSUrlSessionDelayedRequestDisposition : long {
 		/// <summary>Starts the task with its original request and ignores any replacement request.</summary>
@@ -2322,7 +2269,6 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates the data protection levels of a file.</summary>
-	[MacCatalyst (13, 1)]
 	public enum NSFileProtectionType {
 		/// <summary>The file is only accessible while the device is unlocked.</summary>
 		[Field ("NSFileProtectionComplete")]
@@ -2337,7 +2283,7 @@ namespace Foundation {
 		[Field ("NSFileProtectionNone")]
 		None,
 		/// <summary>The file is only accessible while the user is active on the device.</summary>
-		[TV (17, 0), NoMac, iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), NoMac, iOS (17, 0)]
 		[Field ("NSFileProtectionCompleteWhenUserInactive")]
 		CompleteWhenUserInactive,
 	}

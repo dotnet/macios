@@ -57,7 +57,7 @@ public partial class Generator {
 
 		if (parameter.Member is not MethodInfo method || method.DeclaringType is null)
 			throw InvalidPointerParameter (parameter, "PointerAsArray requires a binding method.");
-		if (method.DeclaringType.IsSubclassOf (TypeCache.System_Delegate) || IsProtocol (method.DeclaringType) || IsModel (method.DeclaringType))
+		if (method.DeclaringType.IsSubclassOf (TypeCache.System_Delegate) || IsProtocol (method.DeclaringType) || AttributeManager.HasAttribute<ModelAttribute> (method.DeclaringType))
 			throw InvalidPointerParameter (parameter, "PointerAsArray does not support callbacks, protocols, or models.");
 		if (method.IsSpecialName || AttributeManager.HasAttribute<AsyncAttribute> (method) ||
 			AttributeManager.HasAttribute<AbstractAttribute> (method) || AttributeManager.HasAttribute<OverrideAttribute> (method))

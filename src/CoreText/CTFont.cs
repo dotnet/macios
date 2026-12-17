@@ -2534,6 +2534,7 @@ namespace CoreText {
 		/// <param name="size">The font size in points, or zero to use the default size of 12 points.</param>
 		/// <param name="matrix">The transformation matrix to apply to the font. This value is not modified.</param>
 #if XAMCORE_5_0
+		[OverloadResolutionPriority (-1)]
 		public CTFont (string name, nfloat size, in CGAffineTransform matrix)
 #else
 		public CTFont (string name, nfloat size, ref CGAffineTransform matrix)
@@ -2546,6 +2547,7 @@ namespace CoreText {
 		/// <param name="name">The font name, preferably its PostScript name.</param>
 		/// <param name="size">The font size in points, or zero to use the default size of 12 points.</param>
 		/// <param name="matrix">The transformation matrix to apply to the font.</param>
+		[OverloadResolutionPriority (-1)]
 		public CTFont (string name, nfloat size, CGAffineTransform matrix)
 			: base (Create (name, size, in matrix), true)
 		{
@@ -2594,6 +2596,7 @@ namespace CoreText {
 		/// <param name="size">The font size in points. Zero uses the descriptor's size, or 12 points if the descriptor does not specify a size.</param>
 		/// <param name="matrix">The transformation matrix to apply to the font. This value is not modified.</param>
 #if XAMCORE_5_0
+		[OverloadResolutionPriority (-1)]
 		public CTFont (CTFontDescriptor descriptor, nfloat size, in CGAffineTransform matrix)
 #else
 		public CTFont (CTFontDescriptor descriptor, nfloat size, ref CGAffineTransform matrix)
@@ -2606,6 +2609,7 @@ namespace CoreText {
 		/// <param name="descriptor">The descriptor that specifies the font's attributes.</param>
 		/// <param name="size">The font size in points. Zero uses the descriptor's size, or 12 points if the descriptor does not specify a size.</param>
 		/// <param name="matrix">The transformation matrix to apply to the font.</param>
+		[OverloadResolutionPriority (-1)]
 		public CTFont (CTFontDescriptor descriptor, nfloat size, CGAffineTransform matrix)
 			: base (Create (descriptor, size, in matrix), true)
 		{

@@ -28,8 +28,9 @@ namespace MonoTouchFixtures.CoreText {
 		{
 			TestRuntime.AssertXcodeVersion (5, 0);
 
-			using (var font = new CTFont ("HoeflerText-Regular", 10, CTFontOptions.Default)) {
+			using (var font = new CTFont ("HoeflerText-Regular", 10, default)) {
 				Assert.That (font.Handle, Is.Not.EqualTo (IntPtr.Zero), "Handle");
+				Assert.That (font.Matrix, Is.EqualTo (CGAffineTransform.MakeIdentity ()), "Default options");
 				if (TestRuntime.CheckXcodeVersion (11, 0))
 					Assert.That (font.HasTable (CTFontTable.ScalableVectorGraphics), Is.EqualTo (false), "HasTable");
 			}
@@ -46,8 +47,9 @@ namespace MonoTouchFixtures.CoreText {
 				Size = 16.0f
 			};
 			using (var fd = new CTFontDescriptor (fda))
-			using (var font = new CTFont (fd, 10, CTFontOptions.Default)) {
+			using (var font = new CTFont (fd, 10, default)) {
 				Assert.That (font.Handle, Is.Not.EqualTo (IntPtr.Zero), "Handle");
+				Assert.That (font.Matrix, Is.EqualTo (CGAffineTransform.MakeIdentity ()), "Default options");
 			}
 		}
 

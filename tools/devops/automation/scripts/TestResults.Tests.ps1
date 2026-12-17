@@ -960,6 +960,13 @@ Describe "TestResults tests" {
             $parallelResults = New-ParallelTestsResults -Path "$testDirectory" -StageDependencies "$stageDependenciesWithWindowsResults" -Context "context" -VSDropsIndex "vsdropsIndex"
 
             $parallelResults.IsSuccess() | Should -Be $true
+            $parallelResults.GetTestCommitOid() | Should -Be "cd6f17c5cb9b0fabbe0e2af9fc17d57e8aab3c1a"
+
+            $windowsResult = $parallelResults.Results | Where-Object { $_.Title -eq "windows" }
+            $windowsResult.CommitOid = "a" * 40
+            $parallelResults.GetTestCommitOid() | Should -BeNullOrEmpty
+            $windowsResult.CommitOid = ""
+            $parallelResults.GetTestCommitOid() | Should -BeNullOrEmpty
 
             $sb = [System.Text.StringBuilder]::new()
             $parallelResults.WriteComment($sb)

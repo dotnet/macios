@@ -404,9 +404,12 @@ class GitHubComments {
         return $url
     }
 
-    [void] PublishArtifact([string] $name, [string] $type, [string] $body) {
+    [void] PublishArtifact([string] $name, [string] $type, [string] $body, [string] $commitOid) {
         if (-not $this.IsPR()) {
             throw "Cannot publish a pull request artifact outside a pull request."
+        }
+        if ($commitOid -notmatch '\A[0-9a-f]{40}\z') {
+            throw "Artifact '$name' requires a full commit SHA."
         }
         # GitHub has not documented a limit; large bodies have caused 503 responses.
         if ([System.Text.Encoding]::UTF8.GetByteCount($body) -gt 3MB) {
@@ -419,7 +422,7 @@ class GitHubComments {
         }
         $escapedName = [uri]::EscapeDataString($name)
         $url = "https://api.github.com/repos/$($this.Org)/$($this.Repo)/pulls/$($this.PRIds[0])/artifacts/$escapedName"
-        $payload = @{ type = $type; body = $body } | ConvertTo-Json -Compress
+        $payload = @{ type = $type; body = $body; commit_oid = $commitOid } | ConvertTo-Json -Compress
         $bytes = [System.Text.Encoding]::UTF8.GetBytes($payload)
         Invoke-RestMethod -Uri $url -Headers $headers -Method "PUT" -Body $bytes -ContentType 'application/json; charset=utf-8' | Out-Null
     }

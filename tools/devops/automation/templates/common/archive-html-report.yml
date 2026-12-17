@@ -13,6 +13,8 @@ parameters:
 
 steps:
 
+# Pass just the HTML index to the GitHub publishing job so it doesn't have to download the
+# full report ZIP, which includes test logs and binlogs.
 - ${{ if parameters.isPR }}:
   - pwsh: |
       if (Test-Path '${{ parameters.rootFolder }}/tests/vsdrops_index.html' -PathType Leaf) {

@@ -80,15 +80,19 @@ steps:
         $gihubComments = New-GitHubCommentsObjectFromUrl -Url "$(Build.Repository.Uri)" -Token $Env:GITHUB_TOKEN -Hash $Env:COMMENT_HASH -Debug
 
         if ($Env:IS_PR -eq "True" -and $gihubComments.IsPR()) {
-          $summary = [System.Text.StringBuilder]::new()
-          $parallelResults.WriteComment($summary)
-          $summary.AppendLine() | Out-Null
-          $summary.AppendLine("[Pipeline]($Env:SYSTEM_TEAMFOUNDATIONCOLLECTIONURI$Env:SYSTEM_TEAMPROJECT/_build/results?buildId=$Env:BUILD_BUILDID)") | Out-Null
-          $summary.AppendLine("Test jobs may have checked out different commits; check the individual job logs.") | Out-Null
-          try {
-            $gihubComments.PublishArtifact("Test results $Env:BUILD_BUILDID", "generic", $summary.ToString())
-          } catch {
-            Write-Warning "Could not publish test summary artifact: $_"
+          $commitOid = $parallelResults.GetTestCommitOid()
+          if ($commitOid) {
+            $summary = [System.Text.StringBuilder]::new()
+            $parallelResults.WriteComment($summary)
+            $summary.AppendLine() | Out-Null
+            $summary.AppendLine("[Pipeline]($Env:SYSTEM_TEAMFOUNDATIONCOLLECTIONURI$Env:SYSTEM_TEAMPROJECT/_build/results?buildId=$Env:BUILD_BUILDID)") | Out-Null
+            try {
+              $gihubComments.PublishArtifact("Test results", "generic", $summary.ToString(), $commitOid)
+            } catch {
+              Write-Warning "Could not publish test summary artifact: $_"
+            }
+          } else {
+            Write-Warning "Skipping the test summary artifact: test jobs did not report a single checkout commit."
           }
 
           foreach ($testResult in $parallelResults.Results) {
@@ -102,8 +106,8 @@ steps:
               continue
             }
             try {
-              $artifactName = "Test report $($testResult.TestStage)$($testResult.Title) $Env:BUILD_BUILDID" -replace '[^a-zA-Z0-9._ -]', '_'
-              $gihubComments.PublishArtifact($artifactName, "embedded_html", (Get-Content -Path $reportPath -Raw))
+              $artifactName = "Test report $($testResult.TestStage) $($testResult.Title)" -replace '[^a-zA-Z0-9._ -]', '_'
+              $gihubComments.PublishArtifact($artifactName, "embedded_html", (Get-Content -Path $reportPath -Raw), $testResult.CommitOid)
             } catch {
               Write-Warning "Could not publish HTML report artifact ${reportName}: $_"
             }

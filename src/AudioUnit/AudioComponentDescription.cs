@@ -166,6 +166,7 @@ namespace AudioUnit {
 #if !XAMCORE_5_0
 		/// <summary>A legacy alias for <see cref="AudioTypeMixer.MultiSplitter" />.</summary>
 		[Obsolete ("Use 'AudioTypeMixer.MultiSplitter' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		MultiSplitter = (int) AudioTypeMixer.MultiSplitter,
 #endif
 #if MONOMAC

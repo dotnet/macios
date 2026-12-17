@@ -364,7 +364,9 @@
 		</CompareBuildInputs>
 		<!-- Delete the saved inputs first, so that the next build deletes the outputs too if this build doesn't finish. -->
 		<Delete Condition="'$(_BuildInputsChanged)' == 'true'" Files="$(_BuildInputsFile)" />
-		<!-- The extra property makes MSBuild use a separate project instance, so the targets that run here will still run later in this build. -->
+		<!-- The extra property makes MSBuild use a separate project instance, so the targets that run in it can run again later in this build.
+		     The new instance inherits this build's global properties (such as RuntimeIdentifier in the inner builds of a universal app),
+		     so it uses the same output and intermediate directories. -->
 		<MSBuild
 			Condition="'$(_BuildInputsChanged)' == 'true'"
 			Projects="$(MSBuildProjectFullPath)"

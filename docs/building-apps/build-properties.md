@@ -1679,6 +1679,9 @@ builds the app again from the start. These inputs are:
   `PublishReadyToRunComposite`, `InvariantGlobalization`, `OptimizePNGs`,
   `OptimizePropertyLists` and `SupportedOSPlatformVersion`.
 
+This list might change in future releases: some of these inputs might no longer
+make the build start over, and other inputs might start doing so.
+
 The build log shows which inputs changed. Set this property to `false` to turn
 this off:
 
@@ -1687,6 +1690,9 @@ this off:
   <ResetBuildOnInputChange>false</ResetBuildOnInputChange>
 </PropertyGroup>
 ```
+
+> [!NOTE]
+> We might remove this property in the future. [File an issue](https://github.com/dotnet/macios/issues/new) if you need to turn this off.
 
 ## ResolveResourceItemsRelativeToProject
 

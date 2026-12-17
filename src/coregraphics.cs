@@ -16,14 +16,22 @@ namespace CoreGraphics {
 		CGRect Infinite { get; }
 	}
 
+	/// <summary>Specifies the tone-mapping method used to adapt content to a display's dynamic range.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum CGToneMapping : uint {
+		/// <summary>Uses the default tone-mapping method.</summary>
 		Default = 0,
+		/// <summary>Applies tone mapping to HDR content associated with the <see cref="CGImage" /> gain map.</summary>
 		ImageSpecificLumaScaling,
+		/// <summary>Uses a tone curve that preserves SDR contrast and rolls off HDR highlights.</summary>
 		ReferenceWhiteBased,
+		/// <summary>Uses ITU-R tone mapping for HDR-to-SDR and SDR-to-HDR conversions, assuming a 1,000-nit mastering peak.</summary>
 		IturRecommended,
+		/// <summary>Uses OpenEXR tone-mapping gamma to convert extended linear sRGB images to SDR.</summary>
 		ExrGamma,
+		/// <summary>Does not apply tone mapping and clips color-converted values in extended color spaces to the SDR range [0.0, 1.0].</summary>
 		None,
+		/// <summary>Uses a gain curve that adapts to the available display headroom.</summary>
 		[TV (27, 0), Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 		HeadroomAdaptiveGainCurve = 6,
 	}
@@ -108,21 +116,18 @@ namespace CoreGraphics {
 		kCGPDFContextOutputIntents;
 #endif
 
-		[MacCatalyst (13, 1)]
 		[Internal]
 		[Field ("kCGPDFContextAccessPermissions")]
 		IntPtr kCGPDFContextAccessPermissions { get; }
 
 		[iOS (14, 0)]
 		[TV (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Internal]
 		[Field ("kCGPDFContextCreateLinearizedPDF")]
 		IntPtr kCGPDFContextCreateLinearizedPDF { get; }
 
 		[iOS (14, 0)]
 		[TV (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Internal]
 		[Field ("kCGPDFContextCreatePDFA")]
 		IntPtr kCGPDFContextCreatePDFA { get; }
@@ -130,7 +135,6 @@ namespace CoreGraphics {
 
 	/// <summary>Provides string constants whose values are known color spaces.</summary>
 	[Static]
-	[MacCatalyst (13, 1)]
 	interface CGColorSpaceNames {
 		/// <summary>Gets the name of the generic gray color space.</summary>
 		///         <value>To be added.</value>
@@ -153,7 +157,6 @@ namespace CoreGraphics {
 		/// <summary>Gets a string constant that identifies the DisplayP3 color space.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kCGColorSpaceDisplayP3")]
 		NSString DisplayP3 { get; }
 
@@ -184,98 +187,84 @@ namespace CoreGraphics {
 		/// <summary>Gets a string constant that identifies the GenericXyz color space.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kCGColorSpaceGenericXYZ")]
 		NSString GenericXyz { get; }
 
 		/// <summary>Gets a string constant that identifies the AcesCGLinear color space.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kCGColorSpaceACESCGLinear")]
 		NSString AcesCGLinear { get; }
 
 		/// <summary>Gets a string constant that identifies the ItuR_709 color space.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kCGColorSpaceITUR_709")]
 		NSString ItuR_709 { get; }
 
 		[iOS (15, 2), TV (15, 2)]
-		[MacCatalyst (15, 2)]
 		[Field ("kCGColorSpaceITUR_709_PQ")]
 		NSString ItuR_709_PQ { get; }
 
-		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
+		[iOS (16, 0), TV (16, 0)]
 		[Field ("kCGColorSpaceITUR_709_HLG")]
 		NSString ItuR_709_Hlg { get; }
 
 		/// <summary>Gets a string constant that identifies the ItuR_2020 color space.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kCGColorSpaceITUR_2020")]
 		NSString ItuR_2020 { get; }
 
 		[iOS (15, 2), TV (15, 2)]
-		[MacCatalyst (15, 2)]
 		[Field ("kCGColorSpaceITUR_2020_sRGBGamma")]
 		NSString ItuR_2020_sRgbGamma { get; }
 
 		/// <summary>Gets a string constant that identifies the RommRgb color space.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kCGColorSpaceROMMRGB")]
 		NSString RommRgb { get; }
 
 		/// <summary>Gets a string constant that identifies the Dcip3 color space.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kCGColorSpaceDCIP3")]
 		NSString Dcip3 { get; }
 
 		/// <summary>Gets a string constant that identifies the ExtendedSrgb color space.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kCGColorSpaceExtendedSRGB")]
 		NSString ExtendedSrgb { get; }
 
 		/// <summary>Gets a string constant that identifies the LinearSrgb color space.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kCGColorSpaceLinearSRGB")]
 		NSString LinearSrgb { get; }
 
 		/// <summary>Gets a string constant that identifies the ExtendedLinearSrgb color space.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kCGColorSpaceExtendedLinearSRGB")]
 		NSString ExtendedLinearSrgb { get; }
 
 		/// <summary>Gets a string constant that identifies the ExtendedGray color space.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kCGColorSpaceExtendedGray")]
 		NSString ExtendedGray { get; }
 
 		/// <summary>Gets a string constant that identifies the LinearGray color space.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kCGColorSpaceLinearGray")]
 		NSString LinearGray { get; }
 
 		/// <summary>Gets a string constant that identifies the ExtendedLinearGray color space.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kCGColorSpaceExtendedLinearGray")]
 		NSString ExtendedLinearGray { get; }
 
@@ -332,32 +321,26 @@ namespace CoreGraphics {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kCGColorSpaceGenericLab")]
 		NSString GenericLab { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kCGColorSpaceExtendedLinearITUR_2020")]
 		NSString ExtendedLinearItur_2020 { get; }
 
 		[iOS (14, 1), TV (14, 2)]
-		[MacCatalyst (14, 1)]
 		[Field ("kCGColorSpaceExtendedITUR_2020")]
 		NSString ExtendedItur_2020 { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kCGColorSpaceExtendedLinearDisplayP3")]
 		NSString ExtendedLinearDisplayP3 { get; }
 
 		[iOS (14, 1), TV (14, 2)]
-		[MacCatalyst (14, 1)]
 		[Field ("kCGColorSpaceExtendedDisplayP3")]
 		NSString ExtendedDisplayP3 { get; }
 
 		[Deprecated (PlatformName.MacOSX, 10, 15, 4, message: "Use 'Itur_2100_PQ' instead.")]
 		[Deprecated (PlatformName.iOS, 13, 4, message: "Use 'Itur_2100_PQ' instead.")]
 		[Deprecated (PlatformName.TvOS, 13, 4, message: "Use 'Itur_2100_PQ' instead.")]
-		[MacCatalyst (13, 1)]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'Itur_2100_PQ' instead.")]
 		[Field ("kCGColorSpaceITUR_2020_PQ_EOTF")]
 		NSString Itur_2020_PQ_Eotf { get; }
@@ -366,7 +349,6 @@ namespace CoreGraphics {
 		[Deprecated (PlatformName.MacOSX, 11, 0, message: "Use 'Itur_2100_PQ' instead.")]
 		[Deprecated (PlatformName.iOS, 14, 0, message: "Use 'Itur_2100_PQ' instead.")]
 		[Deprecated (PlatformName.TvOS, 14, 0, message: "Use 'Itur_2100_PQ' instead.")]
-		[MacCatalyst (13, 1)]
 		[Deprecated (PlatformName.MacCatalyst, 14, 0, message: "Use 'Itur_2100_PQ' instead.")]
 		[Field ("kCGColorSpaceITUR_2020_PQ")]
 		NSString Itur_2020_PQ { get; }
@@ -374,49 +356,43 @@ namespace CoreGraphics {
 		[Deprecated (PlatformName.MacOSX, 10, 15, 4)]
 		[Deprecated (PlatformName.iOS, 13, 4)]
 		[Deprecated (PlatformName.TvOS, 13, 4)]
-		[MacCatalyst (13, 1)]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 		[Field ("kCGColorSpaceDisplayP3_PQ_EOTF")]
 		NSString DisplayP3_PQ_Eotf { get; }
 
 		[iOS (13, 4), TV (13, 4)]
-		[MacCatalyst (13, 1)]
 		[Field ("kCGColorSpaceDisplayP3_PQ")]
 		NSString DisplayP3_PQ { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kCGColorSpaceDisplayP3_HLG")]
 		NSString DisplayP3_Hlg { get; }
 
 		[Deprecated (PlatformName.MacOSX, 11, 0, message: "Use 'Itur_2100_PQ' instead.")]
 		[Deprecated (PlatformName.iOS, 14, 0, message: "Use 'Itur_2100_PQ' instead.")]
 		[Deprecated (PlatformName.TvOS, 14, 0, message: "Use 'Itur_2100_PQ' instead.")]
-		[MacCatalyst (13, 1)]
 		[Deprecated (PlatformName.MacCatalyst, 14, 0, message: "Use 'Itur_2100_PQ' instead.")]
 		[Field ("kCGColorSpaceITUR_2020_HLG")]
 		NSString Itur_2020_Hlg { get; }
 
 		[iOS (14, 0)]
 		[TV (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Field ("kCGColorSpaceITUR_2100_HLG")]
 		NSString Itur_2100_Hlg { get; }
 
 		[iOS (14, 0)]
 		[TV (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Field ("kCGColorSpaceITUR_2100_PQ")]
 		NSString Itur_2100_PQ { get; }
 
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		[Field ("kCGColorSpaceExtendedRange")]
 		NSString ExtendedRange { get; }
 
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		[Field ("kCGColorSpaceLinearDisplayP3")]
 		NSString LinearDisplayP3 { get; }
 
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		[Field ("kCGColorSpaceLinearITUR_2020")]
 		NSString LinearItur_2020 { get; }
 
@@ -434,11 +410,9 @@ namespace CoreGraphics {
 
 		[Internal]
 		[Field ("kCGColorConversionTRCSize")]
-		[MacCatalyst (13, 1)]
 		NSString TrcSizeKey { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[StrongDictionary ("CGColorConversionInfo")]
 	interface CGColorConversionOptions {
 		/// <summary>To be added.</summary>
@@ -451,7 +425,6 @@ namespace CoreGraphics {
 		CGSize TrcSize { get; set; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[Static]
 	[Internal]
 	public interface CGPDFOutlineKeys {
@@ -476,7 +449,6 @@ namespace CoreGraphics {
 		NSString AccessPermissionsKey { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[StrongDictionary ("CGPDFOutlineKeys")]
 	interface CGPDFOutlineOptions {
 		/// <summary>To be added.</summary>
@@ -497,7 +469,6 @@ namespace CoreGraphics {
 		CGRect DestinationRect { get; set; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[Static]
 	[Internal]
 	interface CGPdfTagPropertyKeys {
@@ -514,7 +485,6 @@ namespace CoreGraphics {
 		NSString LanguageTextKey { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[StrongDictionary ("CGPdfTagPropertyKeys")]
 	interface CGPdfTagProperties {
 		// <quote>The following CGPDFTagProperty keys are to be paired with CFStringRef values</quote>
@@ -525,20 +495,23 @@ namespace CoreGraphics {
 	}
 
 	// macOS 10.5
+	/// <summary>Predefined colors in the Generic gray color space.</summary>
 	[iOS (14, 0)]
 	[TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	enum CGConstantColor {
+		/// <summary>The white color in the Generic gray color space.</summary>
 		[Field ("kCGColorWhite")]
 		White,
+		/// <summary>The black color in the Generic gray color space.</summary>
 		[Field ("kCGColorBlack")]
 		Black,
+		/// <summary>The clear color in the Generic gray color space.</summary>
 		[Field ("kCGColorClear")]
 		Clear,
 	}
 
 	// Adding suffix *Keys to avoid possible name clash
-	[NoiOS, NoTV, MacCatalyst (13, 1)]
+	[NoiOS, NoTV]
 	[Static]
 	[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use ScreenCaptureKit instead.")]
 	[Deprecated (PlatformName.MacCatalyst, 18, 0, message: "Use ScreenCaptureKit instead.")]
@@ -569,7 +542,7 @@ namespace CoreGraphics {
 		NSString YCbCrMatrix { get; }
 	}
 
-	[NoiOS, NoTV, MacCatalyst (13, 1)]
+	[NoiOS, NoTV]
 	[Static]
 	interface CGDisplayStreamYCbCrMatrixOptionKeys {
 
@@ -583,7 +556,7 @@ namespace CoreGraphics {
 		NSString Smpte_240M_1995 { get; }
 	}
 
-	[NoiOS, NoTV, MacCatalyst (13, 1)]
+	[NoiOS, NoTV]
 	[StrongDictionary ("CGSessionKeys")]
 	interface CGSessionProperties {
 		uint UserId { get; }
@@ -671,41 +644,69 @@ namespace CoreGraphics {
 		float DefaultHdrImageContentHeadroom { get; }
 	}
 
+	/// <summary>Flags indicating the color models of the content drawn into an adaptive bitmap context.</summary>
 	[TV (26, 0), Mac (26, 0), MacCatalyst (26, 0), iOS (26, 0)]
 	[Flags]
 	public enum CGColorModel : uint {
+		/// <summary>No color-model bits are set.</summary>
 		NoColorant = 0u << 0,
+		/// <summary>Identifies a grayscale color model.</summary>
 		Gray = 1u << 0,
+		/// <summary>Identifies an RGB color model.</summary>
 		Rgb = 1u << 1,
+		/// <summary>Identifies a CMYK color model.</summary>
 		Cmyk = 1u << 2,
+		/// <summary>Identifies a Lab color model.</summary>
 		Lab = 1u << 3,
+		/// <summary>Identifies a DeviceN color model.</summary>
 		DeviceN = 1u << 4,
 	}
 
+	/// <summary>Specifies the numeric format and bit depth of a bitmap component.</summary>
 	[TV (26, 0), Mac (26, 0), MacCatalyst (26, 0), iOS (26, 0)]
 	public enum CGComponent : uint {
+		/// <summary>The component format is unknown.</summary>
 		Unknown = 0,
+		/// <summary>An 8-bit integer component.</summary>
 		Integer8Bit = 1,
+		/// <summary>A 10-bit integer component.</summary>
 		Integer10Bit = 6,
+		/// <summary>A 16-bit integer component.</summary>
 		Integer16Bit = 2,
+		/// <summary>A 32-bit integer component.</summary>
 		Integer32Bit = 3,
+		/// <summary>A 16-bit floating-point component.</summary>
 		Float16Bit = 5,
+		/// <summary>A 32-bit floating-point component.</summary>
 		Float32Bit = 4,
 	}
 
+	/// <summary>Specifies the color and alpha component layout of bitmap data.</summary>
 	[TV (26, 0), Mac (26, 0), MacCatalyst (26, 0), iOS (26, 0)]
 	public enum CGBitmapLayout : uint {
+		/// <summary>The bitmap contains only an alpha component.</summary>
 		AlphaOnly,
+		/// <summary>The bitmap contains one grayscale component.</summary>
 		Gray,
+		/// <summary>The bitmap contains grayscale and alpha components, in that order.</summary>
 		GrayAlpha,
+		/// <summary>The bitmap contains red, green, blue, and alpha components, in that order.</summary>
 		Rgba,
+		/// <summary>The bitmap contains alpha, red, green, and blue components, in that order.</summary>
 		Argb,
+		/// <summary>The bitmap contains red, green, and blue components, with alpha skipped after them.</summary>
 		Rgbx,
+		/// <summary>The bitmap contains red, green, and blue components, with alpha skipped before them; 16-bit floating-point components aren't supported.</summary>
 		Xrgb,
+		/// <summary>The bitmap contains blue, green, red, and alpha components, in that order. This layout supports only 8-bit components.</summary>
 		Bgra,
+		/// <summary>The bitmap contains blue, green, and red components, with alpha skipped after them; it supports only 8-bit components.</summary>
 		Bgrx,
+		/// <summary>The bitmap contains alpha, blue, green, and red components, in that order. This layout supports only 8-bit components.</summary>
 		Abgr,
+		/// <summary>The bitmap contains blue, green, and red components, with alpha skipped before them; it supports only 8-bit components.</summary>
 		Xbgr,
+		/// <summary>The bitmap contains cyan, magenta, yellow, and black components.</summary>
 		Cmyk,
 	}
 
@@ -721,27 +722,39 @@ namespace CoreGraphics {
 		CGComponent MaximumBitDepth { get; set; }
 	}
 
+	/// <summary>Specifies whether image components use integer or floating-point values.</summary>
 	public enum CGImageComponentInfo : uint {
+		/// <summary>The image components use integer values.</summary>
 		Integer = (0u << 8),
+		/// <summary>The image components use floating-point values.</summary>
 		Float = (1u << 8),
 	}
 
+	/// <summary>Flags describing the alpha, component, byte-order, and pixel-format information for a bitmap.</summary>
 	[Flags]
 	public enum CGBitmapInfo : uint {
+		/// <summary>A mask for extracting a bitmap's alpha information.</summary>
 		AlphaInfoMask = 0x1F,
+		/// <summary>A mask for extracting a bitmap's component information.</summary>
 		ComponentInfoMask = 0xF00,
+		/// <summary>A mask for extracting a bitmap's byte-order information.</summary>
 		ByteOrderInfoMask = 0x7000,
+		/// <summary>A mask for extracting a bitmap's pixel-format information.</summary>
 		PixelFormatInfoMask = 0xF0000,
 	}
 
+	/// <summary>Specifies the dynamic range requested when tone-mapping content.</summary>
 	[TV (26, 0), Mac (26, 0), MacCatalyst (26, 0), iOS (26, 0)]
 	enum CGDynamicRange {
+		/// <summary>Requests high dynamic range.</summary>
 		[Field ("kCGDynamicRangeHigh")]
 		High,
 
+		/// <summary>Requests constrained HDR for mixed-media and multiwindow rendering.</summary>
 		[Field ("kCGDynamicRangeConstrained")]
 		Constrained,
 
+		/// <summary>Requests standard dynamic range.</summary>
 		[Field ("kCGDynamicRangeStandard")]
 		Standard,
 	}

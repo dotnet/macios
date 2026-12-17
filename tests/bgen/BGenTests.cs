@@ -115,6 +115,88 @@ namespace GeneratorTests {
 		}
 
 		[Test]
+		public void InstanceReceiverIsKeptAlive ()
+		{
+			Configuration.IgnoreIfIgnoredPlatform (Profile.iOS.AsPlatform ());
+			var bgen = new BGenTool {
+				Profile = Profile.iOS,
+				Defines = BGenTool.GetDefaultDefines (Profile.iOS),
+			};
+			bgen.CreateTemporaryBinding (@"
+using Foundation;
+using ObjCRuntime;
+
+namespace Test {
+	[Protocol]
+	interface ProtocolWithConstructor {
+		[Export (""initWithValue:"")]
+		NativeHandle Constructor (int value);
+	}
+
+	[Sealed]
+	[BaseType (typeof (NSObject))]
+	interface SealedReceiver {
+		[Export (""perform"")]
+		void Perform ();
+	}
+
+	[BaseType (typeof (NSObject))]
+	interface Receiver {
+		[Export (""perform"")]
+		void Perform ();
+
+		[Export (""value"")]
+		int Value { get; set; }
+
+		[Export (""makeCopy"")]
+		[return: Release]
+		NSObject MakeCopy ();
+
+		[Static, Export (""shared"")]
+		Receiver Shared { get; }
+	}
+}");
+			bgen.AssertExecute ("build");
+			bgen.AssertNoWarnings ();
+
+			foreach (var (typeName, name, sendCount) in new [] {
+				("Receiver", "Perform", 2),
+				("Receiver", "get_Value", 2),
+				("Receiver", "set_Value", 2),
+				("Receiver", "MakeCopy", 2),
+				("SealedReceiver", "Perform", 1),
+			}) {
+				var type = bgen.ApiAssembly.MainModule.GetType ("Test", typeName);
+				var instructions = type.Methods.Single (v => v.Name == name).Body.Instructions;
+				var sends = instructions.Where (v => v.Operand is MethodReference method && method.DeclaringType.Name == "Messaging" && method.Name.Contains ("objc_msgSend")).ToArray ();
+				Assert.That (sends.Length, Is.EqualTo (sendCount), $"{typeName}.{name}: message sends");
+				foreach (var send in sends) {
+					var guarded = false;
+					for (var instruction = send.Next; instruction is not null;) {
+						if ((instruction.OpCode == OpCodes.Br || instruction.OpCode == OpCodes.Br_S) &&
+							instruction.Operand is Instruction target && target.Offset > instruction.Offset) {
+							instruction = target;
+							continue;
+						}
+
+						if (instruction.OpCode.FlowControl is FlowControl.Branch or FlowControl.Cond_Branch or FlowControl.Return or FlowControl.Throw)
+							break;
+
+						if (instruction.OpCode == OpCodes.Ldarg_0 && instruction.Next is { } call &&
+							call.OpCode == OpCodes.Call && call.Operand is MethodReference method &&
+							method.DeclaringType.FullName == "System.GC" && method.Name == "KeepAlive") {
+							guarded = true;
+							break;
+						}
+
+						instruction = instruction.Next;
+					}
+					Assert.That (guarded, Is.True, $"{typeName}.{name}: {send.Operand} does not keep the receiver alive");
+				}
+			}
+		}
+
+		[Test]
 		public void Bug27986 ()
 		{
 			var bgen = BuildFile (Profile.iOS, false, "bug27986.cs");
@@ -636,10 +718,53 @@ namespace GeneratorTests {
 			BuildFile (Profile.iOS, "generic-type-nsobject.cs");
 		}
 
-		[Test]
-		public void BindAsTests ()
+		[TestCase (Profile.iOS)]
+		[TestCase (Profile.tvOS)]
+		[TestCase (Profile.macOSMobile)]
+		[TestCase (Profile.MacCatalyst)]
+		public void BindAsTests (Profile profile)
 		{
-			BuildFile (Profile.iOS, "bindastests.cs");
+			var bgen = BuildFile (profile, "bindastests.cs");
+			bgen.AssertNoWarnings ();
+			var type = bgen.ApiAssembly.MainModule.GetType ("BindAsTests", "MyFooClass");
+			var conversions = new Dictionary<string, string> {
+				{ "BoolMethod", "ToNullableBool" },
+				{ "IntMethod", "ToNullableInt32" },
+				{ "SbyteMethod", "ToNullableSByte" },
+				{ "BoolMethodS", "ToNullableBool" },
+				{ "IntMethodS", "ToNullableInt32" },
+				{ "SbyteMethodS", "ToSByte" },
+				{ "get_BoolProperty", "ToNullableBool" },
+				{ "get_DoubleProperty", "ToNullableDouble" },
+				{ "get_LongProperty", "ToInt64" },
+				{ "get_ScrollEnum2", "ToInt32" },
+				{ "GetScrollEnum2", "ToInt32" },
+				{ "GetScrollEnumNullable2", "ToNullableInt32" },
+				{ "CreateInt", "ToInt32" },
+				{ "CreateNullableInt", "ToNullableInt32" },
+				{ "CreateNullableScroll", "ToNullableInt32" },
+			};
+			foreach (var method in type.Methods.Where (v => conversions.ContainsKey (v.Name))) {
+				bgen.AssertApiCallsMethod (method, conversions [method.Name], method.Name);
+				Assert.That (method.Body.Instructions.Any (v => v.Operand is MethodReference called && called.Name == "GetNSObject"), Is.False, method.Name + " must not create an NSNumber wrapper");
+			}
+			foreach (var name in conversions.Keys)
+				Assert.That (type.Methods.Any (v => v.Name == name), Is.True, name);
+			var floats = type.Methods.Single (v => v.Name == "GetFloats");
+			Assert.That (floats.Body.Instructions.Any (v => v.Operand is MethodReference called && called.DeclaringType.FullName == "Foundation.NSNumber" && called.Name == "ToFloat"), Is.True, "Array conversion must use NSNumber.ToFloat");
+			foreach (var name in new [] { "CreateInt", "CreateNullableInt", "CreateNullableScroll" }) {
+				var method = type.Methods.Single (v => v.Name == name);
+				var handlers = method.Body.ExceptionHandlers.Where (v => v.HandlerType == ExceptionHandlerType.Finally).ToArray ();
+				Assert.That (handlers, Is.Not.Empty, name + " must release its owned result in a finally block");
+				foreach (var handler in handlers) {
+					var instructions = method.Body.Instructions.SkipWhile (v => v != handler.HandlerStart).TakeWhile (v => v != handler.HandlerEnd).ToArray ();
+					Assert.That (instructions.Any (v =>
+						v.OpCode == OpCodes.Ldstr && Equals (v.Operand, "release") &&
+						v.Next.Operand is MethodReference selector && selector.DeclaringType.FullName == "ObjCRuntime.Selector" && selector.Name == "GetHandle" &&
+						v.Next.Next.Operand is MethodReference send && send.Name == "void_objc_msgSend" &&
+						instructions.Contains (v.Next.Next)), Is.True, name + " must send release inside its finally handler");
+				}
+			}
 		}
 
 		[Test]
@@ -727,6 +852,76 @@ namespace GeneratorTests {
 		}
 
 		[Test]
+		public void ExportedWrap ()
+		{
+			var bgen = BuildFile (Profile.iOS, "virtualwrap.cs");
+			var types = bgen.ApiAssembly.MainModule.Types;
+			var foo = types.Single (v => v.FullName == "WrapTest.MyFooClass");
+			foreach (var name in new [] { "GetWrappedValue", "GetWrappedValueNonVirtual", "GetWrappedValueStatic" }) {
+				var method = foo.Methods.Single (v => v.Name == name);
+				var selector = name switch {
+					"GetWrappedValueNonVirtual" => "wrappedValueNonVirtual:",
+					"GetWrappedValueStatic" => "wrappedValueStatic:",
+					_ => "wrappedValue:",
+				};
+				Assert.That (method.CustomAttributes.Single (v => v.AttributeType.Name == "ExportAttribute").ConstructorArguments [0].Value, Is.EqualTo (selector), name);
+				Assert.That (method.IsVirtual, Is.EqualTo (name == "GetWrappedValue"), name);
+				Assert.That (method.IsStatic, Is.EqualTo (name == "GetWrappedValueStatic"), name);
+				Assert.That (method.Body.Instructions.Any (v => v.OpCode == OpCodes.Add), Is.True, $"Wrapped body: {name}");
+			}
+
+			foreach (var typeName in new [] { "IWrappedProtocol", "WrappedProtocolWrapper", "WrappedProtocolAdopter" }) {
+				var type = types.Single (v => v.FullName == $"WrapTest.{typeName}");
+				var method = type.Methods.Single (v => v.Name == "GetWrappedName");
+				Assert.That (method.CustomAttributes.Single (v => v.AttributeType.Name == "ExportAttribute").ConstructorArguments [0].Value, Is.EqualTo ("wrappedName"), typeName);
+				Assert.That (method.IsVirtual, Is.True, $"Protocol implementation: {typeName}");
+				bgen.AssertApiCallsMethod (method, "GetType", $"Instance wrapper: {typeName}");
+				bgen.AssertApiCallsMethod (type.Methods.Single (v => v.Name == "SetWrappedValue"), "WriteLine", $"Void wrapper: {typeName}");
+				var handler = type.Methods.Single (v => v.Name == "InvokeWrappedHandler").Parameters [0];
+				Assert.That (handler.CustomAttributes.Any (v => v.AttributeType.Name == "BlockProxyAttribute"), Is.True, $"Block conversion: {typeName}");
+			}
+
+			var protocol = types.Single (v => v.FullName == "WrapTest.IWrappedProtocol");
+			Assert.That (protocol.Methods.Single (v => v.Name == "GetWrappedValue").Body.Instructions.Any (v => v.OpCode == OpCodes.Add), Is.True, "Optional wrapper");
+			var metadata = protocol.CustomAttributes.Where (v => v.AttributeType.Name == "ProtocolMemberAttribute").ToArray ();
+			Assert.That (metadata.Length, Is.EqualTo (4), "Protocol metadata count");
+			Assert.That (metadata.Select (v => v.Properties.Single (p => p.Name == "Selector").Argument.Value), Is.EquivalentTo (new [] { "wrappedName", "wrappedValue:", "wrappedSetValue:", "wrappedHandler:" }), "Protocol selectors");
+
+			var extensions = types.Single (v => v.FullName == "WrapTest.WrappedProtocol_Extensions");
+			foreach (var name in new [] { "GetWrappedName", "GetWrappedValue", "SetWrappedValue", "InvokeWrappedHandler" }) {
+				var method = extensions.Methods.Single (v => v.Name == name);
+				var call = method.Body.Instructions.Single (v => v.OpCode == OpCodes.Callvirt);
+				Assert.That (((MethodReference) call.Operand).DeclaringType.FullName, Is.EqualTo ("WrapTest.IWrappedProtocol"), $"Extension receiver: {name}");
+				Assert.That (((MethodReference) call.Operand).Name, Is.EqualTo (name), $"Extension method: {name}");
+				Assert.That (method.CustomAttributes.Any (v => v.AttributeType.Name == "ExportAttribute"), Is.False, $"Extension export: {name}");
+			}
+		}
+
+		[Test]
+		[TestCase (Profile.iOS)]
+		[TestCase (Profile.tvOS)]
+		[TestCase (Profile.MacCatalyst)]
+		[TestCase (Profile.macOSMobile)]
+		public void WrappedProtocol (Profile profile)
+		{
+			var bgen = BuildFile (profile, bgen => bgen.NoWarn = "1110", "wrapped-protocol.cs");
+			var generatedFile = Path.Combine (bgen.TmpDirectory!, "WrappedProtocol", "DelegateOwner.g.cs");
+			var contents = File.ReadAllText (generatedFile);
+			Assert.That (contents, Does.Contain ("var wrapped = WeakDelegate;"), "Read through the weak property");
+			Assert.That (contents, Does.Contain ("Runtime.GetINativeObject<INSUserActivityDelegate> (wrapped.GetHandle (), false)"), "Imported protocol wrapper");
+			Assert.That (contents, Does.Contain ("Runtime.GetINativeObject<ILocalDelegate> (wrapped.GetHandle (), false)"), "Local protocol wrapper");
+			Assert.That (contents, Does.Contain ("rvalue = Runtime.GetNSObject (value.GetHandle ());"), "Convert protocol wrappers to NSObject");
+			Assert.That (contents, Does.Contain ("WeakDelegate = rvalue;"), "Write through the weak property");
+			Assert.That (contents, Does.Contain ("WeakSharedDelegate = rvalue;"), "Static wrapper");
+			Assert.That (contents, Does.Contain ("return (WeakDelegate as NSObject)!;"), "Non-protocol wrappers are unchanged");
+			Assert.That (contents, Does.Contain ("return (WeakDelegate as LocalDelegate)!;"), "Local model wrappers preserve cast-only getters");
+			Assert.That (contents, Does.Contain ("return (WeakDelegate as NSUserActivityDelegate)!;"), "Imported model wrappers preserve cast-only getters");
+			Assert.That (contents, Does.Not.Contain ("Runtime.GetINativeObject<LocalDelegate>"), "No local model fallback");
+			Assert.That (contents, Does.Not.Contain ("Runtime.GetINativeObject<NSUserActivityDelegate>"), "No imported model fallback");
+			Assert.That (contents, Does.Not.Contain ("does not derive from NSObject"), "Protocol wrappers are accepted");
+		}
+
+		[Test]
 		[TestCase (Profile.iOS)]
 		public void NoAsyncInternalWrapper (Profile profile)
 		{
@@ -760,6 +955,19 @@ namespace GeneratorTests {
 			bgen.CreateTemporaryBinding ();
 			bgen.AssertExecute ("build");
 			bgen.AssertNoWarnings ();
+		}
+
+		[Test]
+		[TestCase (Profile.iOS)]
+		public void AsyncWrappersIgnoreDuplicateCompletion (Profile profile)
+		{
+			var bgen = BuildFile (profile, "async-duplicate-completion.cs");
+			var contents = File.ReadAllText (Path.Combine (bgen.TmpDirectory!, "AsyncDuplicateCompletion", "AsyncMethods.g.cs"));
+			Assert.That (contents, Does.Contain ("tcs.TrySetResult (true);"), "No result");
+			Assert.That (contents, Does.Contain ("tcs.TrySetResult (obj_!);"), "Single result");
+			Assert.That (contents, Does.Contain ("tcs.TrySetResult (new Tuple<bool,NSError"), "Boolean and error result");
+			Assert.That (contents, Does.Contain ("tcs.TrySetResult (new MultipleResults ("), "Multiple results");
+			Assert.That (contents, Does.Contain ("tcs.TrySetException (new NSErrorException"), "Error");
 		}
 
 		[Test]
@@ -1100,6 +1308,26 @@ namespace GeneratorTests {
 			var nothing = bgen.ApiAssembly.MainModule.GetType ("NS", "NoSnippet").Methods.First ((v) => v.Name == "Nothing");
 			Assert.That (nothing, Is.Not.Null, "NoSnippet");
 			Assert.That (IsOptimizable (nothing), Is.True, "Nothing/Optimizable");
+		}
+
+		[Test]
+		[TestCase (Profile.macOSMobile)]
+		[TestCase (Profile.iOS)]
+		public void ConstructorSnippets (Profile profile)
+		{
+			var bgen = BuildFile (profile, "snippet-attributes.cs");
+			var resolver = (BaseAssemblyResolver) bgen.ApiAssembly.MainModule.AssemblyResolver;
+			resolver.AddSearchDirectory (Configuration.GetRefDirectory (profile.AsPlatform ()));
+
+			foreach (var optimizable in new [] { false, true }) {
+				var type = bgen.ApiAssembly.MainModule.GetType ("NS", optimizable ? "ConstructorOptimizable" : "ConstructorNotOptimizable");
+				var constructors = type.Methods.Where (v => v.IsConstructor && !v.IsStatic).ToArray ();
+				Assert.That (constructors.Length, Is.EqualTo (6), type.Name);
+				foreach (var constructor in constructors) {
+					Assert.That (constructor.Body.Instructions.Count (v => v.OpCode == OpCodes.Ldstr && Equals (v.Operand, "Constructor!")), Is.EqualTo (1), constructor.FullName);
+					Assert.That (IsOptimizable (constructor), Is.EqualTo (optimizable), constructor.FullName + "/Optimizable");
+				}
+			}
 		}
 
 		[Test]
@@ -1854,6 +2082,18 @@ namespace GeneratorTests {
 
 		[Test]
 		[TestCase (Profile.iOS)]
+		public void OverloadResolutionPriority (Profile profile)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
+			var bgen = BuildFile (profile, "overload-resolution-priority.cs");
+
+			var generatedFile = Path.Combine (bgen.TmpDirectory!, "NS", "PriorityClass.g.cs");
+			Assert.That (File.Exists (generatedFile), Is.True, "Generated file exists");
+			Assert.That (File.ReadAllText (generatedFile), Does.Contain ("[OverloadResolutionPriority (-1)]"), "Priority attribute");
+		}
+
+		[Test]
+		[TestCase (Profile.iOS)]
 		public void NativeFieldGeneration (Profile profile)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
@@ -1881,8 +2121,23 @@ namespace GeneratorTests {
 		public void AvailabilityAttributes (Profile profile)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
-			var bgen = BuildFile (profile, "availability-attributes.cs");
+			var bgen = BuildFile (profile, true, true, "availability-attributes.cs");
 			bgen.AssertNoWarnings ();
+
+			bgen.AssertMethod ("NS.PartiallyOniOSSmartEnumExtensions", "get_EverywhereField");
+			if (profile == Profile.iOS) {
+				bgen.AssertNoType ("NS.NotOniOS");
+				bgen.AssertType ("NS.PartiallyOniOS");
+				bgen.AssertNoMethod ("NS.PartiallyOniOS", "NotOniOSMethod");
+				bgen.AssertNoMethod ("NS.PartiallyOniOSSmartEnumExtensions", "get_NotOniOSField");
+			} else {
+				bgen.AssertType ("NS.NotOniOS");
+				bgen.AssertMethod ("NS.NotOniOS", "OnlyNotOniOS");
+				bgen.AssertType ("NS.PartiallyOniOS");
+				bgen.AssertMethod ("NS.PartiallyOniOS", "NotOniOSMethod");
+				bgen.AssertApiCallsMethod ("NS", "PartiallyOniOSSmartEnumExtensions", "GetConstant", "get_NotOniOSField", "GetConstant");
+				bgen.AssertApiCallsMethod ("NS", "PartiallyOniOSSmartEnumExtensions", "GetValue", "get_NotOniOSField", "GetValue");
+			}
 		}
 
 		[Test]
@@ -1945,6 +2200,34 @@ namespace GeneratorTests {
 
 			// Method with mixed nullable/non-nullable Action parameter
 			Assert.That (contents, Does.Contain ("Action<NSObject?, NSError>"), "DoSomethingElse should have mixed nullability in method parameter");
+
+			Assert.That (contents, Does.Contain ("Action<string?>"), "Prompt should allow a null completion result");
+			Assert.That (contents, Does.Contain ("ThrowArgumentNullException (nameof (prompt))"), "Required method arguments must still reject null");
+			var stringInvoker = bgen.ApiAssembly.MainModule.GetType ("ObjCRuntime", "Trampolines").NestedTypes
+				.Where (v => v.Name.StartsWith ("NID", StringComparison.Ordinal))
+				.SelectMany (v => v.Methods)
+				.Single (v => v.Name == "Invoke" && v.Parameters.Count == 1 && v.Parameters [0].ParameterType.FullName == "System.String");
+			Assert.That (stringInvoker.Body.Instructions
+				.Where (v => v.Operand is MethodReference)
+				.Select (v => ((MethodReference) v.Operand).Name),
+				Does.Not.Contain ("ThrowArgumentNullException"), "The native completion handler must accept null when the user cancels");
+
+			var callbackInvoker = bgen.ApiAssembly.MainModule.GetType ("ObjCRuntime", "Trampolines").NestedTypes
+				.Single (v => v.Name == "NIDRequiredCompletionCallback").Methods.Single (v => v.Name == "Invoke");
+			Assert.That (callbackInvoker.Body.Instructions
+				.Where (v => v.Operand is MethodReference)
+				.Select (v => ((MethodReference) v.Operand).Name),
+				Does.Contain ("ThrowArgumentNullException"), "Required nested callbacks must still reject null");
+
+			var namedStringInvoker = bgen.ApiAssembly.MainModule.GetType ("ObjCRuntime", "Trampolines").NestedTypes
+				.Single (v => v.Name == "NIDStringCompletionCallback").Methods.Single (v => v.Name == "Invoke");
+			Assert.That (namedStringInvoker.Body.Instructions
+				.Where (v => v.OpCode == OpCodes.Ldstr)
+				.Select (v => (string) v.Operand),
+				Is.EqualTo (new [] { "requiredText" }), "Named callbacks must reject null only for required string parameters");
+			Assert.That (namedStringInvoker.Body.Instructions
+				.Count (v => v.Operand is MethodReference method && method.Name == "ThrowArgumentNullException"),
+				Is.EqualTo (1), "Named callbacks must retain their required string null check");
 
 			// Async method: completion handler with nullable NSError should generate Tuple<bool,NSError?>
 			Assert.That (contents, Does.Contain ("Action<bool, NSError?>"), "ConfirmAcquired should have nullable NSError in method parameter");

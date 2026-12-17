@@ -544,7 +544,6 @@ namespace Bindings.Test {
 			w.AppendLine ();
 			w.AppendLine ($"\t\t[Export (\"get{v.Managed}NumberNonNullable\")]");
 			w.AppendLine ($"\t\t[return: BindAs (typeof ({v.Managed}))]");
-			w.AppendLine ($"\t\t[return: NullAllowed] // This should be the default");
 			w.AppendLine ($"\t\tNSNumber Get{v.Managed}NumberNonNullable ();");
 
 			w.AppendLine ();
@@ -661,7 +660,6 @@ namespace Bindings.Test {
 			w.AppendLine ();
 			w.AppendLine ($"\t\t[Export (\"get{v.Managed}ValueNonNullable\")]");
 			w.AppendLine ($"\t\t[return: BindAs (typeof ({v.Managed}))]");
-			w.AppendLine ($"\t\t[return: NullAllowed] // This should be the default");
 			w.AppendLine ($"\t\tNSValue Get{v.Managed}ValueNonNullable ();");
 
 			w.AppendLine ();
@@ -894,7 +892,6 @@ namespace Bindings.Test
 
 	static void WriteAsserts (StringBuilder w, BindAsData v)
 	{
-		w.AppendLine ($"\t\t\tAssertIfIgnored ();");
 		if (v.MinXcodeVersion is not null) {
 			w.AppendLine ($"\t\t\tTestRuntime.AssertXcodeVersion ({v.MinXcodeVersion.Major}, {v.MinXcodeVersion.Minor});");
 			w.AppendLine ();
@@ -949,7 +946,6 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			w.AppendLine ("\t\t[Test]");
 			w.AppendLine ($"\t\tpublic void Test_{s} ()");
 			w.AppendLine ("\t\t{");
-			w.AppendLine ($"\t\t\tAssertIfIgnored ();");
 			w.AppendLine ("\t\t\tusing (var tc = new ObjCRegistrarTest ()) {");
 			w.AppendLine ($"\t\t\t\tvar s = tc.PS{s};");
 			for (int i = 0; i < s.Length; i++)
@@ -1704,7 +1700,6 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			w.AppendLine ($"\t\t[Test]");
 			w.AppendLine ($"\t\tpublic void Test_{s} ()");
 			w.AppendLine ($"\t\t{{");
-			w.AppendLine ($"\t\t\tAssertIfIgnored ();");
 			w.AppendLine ($"\t\t\tIntPtr class_ptr = Class.GetHandle (typeof (GeneratedStretTrampolines));");
 			w.AppendLine ($"\t\t\tS{s} rv = new S{s} ();");
 			w.AppendLine ($"\t\t\tdouble rvd;");

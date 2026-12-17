@@ -223,15 +223,6 @@ partial class TestRuntime {
 		NUnit.Framework.Assert.Ignore (message);
 	}
 
-	public static void AssertNotInterpreter (string message = "This test does not run when using the interpreter")
-	{
-		if (IsCoreCLR)
-			return;
-
-		if (RuntimeFeature.IsDynamicCodeSupported)
-			NUnit.Framework.Assert.Ignore (message);
-	}
-
 	public static void AssertXcodeVersion (int major, int minor, int build = 0)
 	{
 		if (CheckXcodeVersion (major, minor, build))
@@ -1634,15 +1625,6 @@ partial class TestRuntime {
 		}
 	}
 
-	// There's no official API yet for distinguishing between CoreCLR and MonoVM (https://github.com/dotnet/runtime/issues/49481)
-	// (checking for the Mono.Runtime type doesn't work, because the BCL is the same, so there's never a Mono.Runtime type).
-	// However, the System.__Canon type seems to be CoreCLR-only.
-	public static bool IsCoreCLR {
-		get {
-			return !(Type.GetType ("System.__Canon") is null);
-		}
-	}
-
 	public static void IgnoreInCIIfBadNetwork (Exception? ex)
 	{
 		if (ex is null)
@@ -1875,34 +1857,8 @@ partial class TestRuntime {
 			File.WriteAllText (env, "Launched!"); // content doesn't matter, the file just has to exist.
 	}
 
-	enum NXByteOrder /* unspecified in header, means most likely int */ {
-		Unknown,
-		LittleEndian,
-		BigEndian,
-	}
-
-	[StructLayout (LayoutKind.Sequential)]
-	struct NXArchInfo {
-		IntPtr name; // const char *
-		public int CpuType; // cpu_type_t -> integer_t -> int
-		public int CpuSubType; // cpu_subtype_t -> integer_t -> int
-		public NXByteOrder ByteOrder;
-		IntPtr description; // const char *
-
-		public string Name {
-			get { return Marshal.PtrToStringAuto (name)!; }
-		}
-
-		public string Description {
-			get { return Marshal.PtrToStringAuto (description)!; }
-		}
-	}
-
-	[DllImport (Constants.libSystemLibrary)]
-	static unsafe extern NXArchInfo* NXGetLocalArchInfo ();
-
-	public unsafe static bool IsARM64 {
-		get { return NXGetLocalArchInfo ()->Name.StartsWith ("arm64"); }
+	public static bool IsARM64 {
+		get { return RuntimeInformation.ProcessArchitecture == Architecture.Arm64; }
 	}
 
 	[DllImport ("__Internal")]

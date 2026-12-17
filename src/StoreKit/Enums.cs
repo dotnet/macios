@@ -8,7 +8,6 @@ namespace StoreKit {
 	[Deprecated (PlatformName.MacCatalyst, 18, 0 /* Apple's replacement requires Swift */ )]
 	[Deprecated (PlatformName.MacOSX, 15, 0 /* Apple's replacement requires Swift */ )]
 	[Deprecated (PlatformName.TvOS, 18, 0 /* Apple's replacement requires Swift */ )]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SKPaymentTransactionState : long {
 		/// <summary>Transaction is being processed by the AppStore.</summary>
@@ -20,7 +19,6 @@ namespace StoreKit {
 		/// <summary>The transaction has restored the original content purchased by the user.</summary>
 		Restored,
 		/// <summary>The transaction is in a deferred state, waiting for an external action such as parental approval.</summary>
-		[MacCatalyst (13, 1)]
 		Deferred,
 	}
 
@@ -64,14 +62,20 @@ namespace StoreKit {
 		MissingOfferParams,
 		/// <summary>Indicates that the offer price is invalid.</summary>
 		InvalidOfferPrice,
+		/// <summary>The overlay was canceled.</summary>
 		OverlayCancelled = 15,
 
 		// iOS 14
+		/// <summary>The overlay configuration is invalid.</summary>
 		OverlayInvalidConfiguration = 16,
+		/// <summary>The overlay timed out while loading.</summary>
 		OverlayTimeout = 17,
+		/// <summary>The user isn't eligible for the subscription offer.</summary>
 		IneligibleForOffer = 18,
+		/// <summary>The current platform doesn't support StoreKit overlays.</summary>
 		UnsupportedPlatform = 19,
 		// iOS 14.5
+		/// <summary>The app tried to present an overlay in a window scene that isn't in the foreground.</summary>
 		OverlayPresentedInBackgroundScene = 20,
 		// Xcode 26.5
 		/// <summary>Indicates that the payment method binding configuration is required.</summary>
@@ -81,7 +85,6 @@ namespace StoreKit {
 	// typedef NSInteger SKDownloadState;
 	// StoreKit.framework/Headers/SKDownload.h
 	/// <summary>An enumeration whose values specify the state of an <see cref="SKDownload" /> object. Used with the <see cref="SKDownload.DownloadState" /> property.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SKDownloadState : long {
 		/// <summary>The download is waiting to start.</summary>
@@ -103,7 +106,6 @@ namespace StoreKit {
 	[Deprecated (PlatformName.MacCatalyst, 18, 0 /* Apple's replacement requires Swift */ )]
 	[Deprecated (PlatformName.MacOSX, 15, 0 /* Apple's replacement requires Swift */ )]
 	[Deprecated (PlatformName.TvOS, 18, 0 /* Apple's replacement requires Swift */ )]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SKCloudServiceAuthorizationStatus : long {
 		/// <summary>Indicates that the authorization state cannot be determined.</summary>
@@ -121,7 +123,6 @@ namespace StoreKit {
 	[Deprecated (PlatformName.MacCatalyst, 18, 0 /* Apple's replacement requires Swift */ )]
 	[Deprecated (PlatformName.MacOSX, 15, 0 /* Apple's replacement requires Swift */ )]
 	[Deprecated (PlatformName.TvOS, 18, 0 /* Apple's replacement requires Swift */ )]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SKCloudServiceCapability : ulong {
 		/// <summary>The device has no music library capabilities.</summary>
@@ -129,7 +130,6 @@ namespace StoreKit {
 		/// <summary>Indicates that the device can play tracks in the Apple Music catalog.</summary>
 		MusicCatalogPlayback = 1 << 0,
 		/// <summary>A constant that indicates that a device allows subscriptions to the Apple Music catalog.</summary>
-		[MacCatalyst (13, 1)]
 		MusicCatalogSubscriptionEligible = 1 << 1,
 		/// <summary>Indicates that the device can add tracks to the user's cloud library.</summary>
 		AddToCloudMusicLibrary = 1 << 8,
@@ -140,7 +140,6 @@ namespace StoreKit {
 	[Deprecated (PlatformName.MacCatalyst, 18, 0 /* Apple's replacement requires Swift */ )]
 	[Deprecated (PlatformName.MacOSX, 15, 0 /* Apple's replacement requires Swift */ )]
 	[Deprecated (PlatformName.TvOS, 18, 0 /* Apple's replacement requires Swift */ )]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SKProductStorePromotionVisibility : long {
 		/// <summary>Specifies the default value that is in iTunes Connect.</summary>
@@ -156,7 +155,6 @@ namespace StoreKit {
 	[Deprecated (PlatformName.MacCatalyst, 18, 0 /* Apple's replacement requires Swift */ )]
 	[Deprecated (PlatformName.MacOSX, 15, 0 /* Apple's replacement requires Swift */ )]
 	[Deprecated (PlatformName.TvOS, 18, 0 /* Apple's replacement requires Swift */ )]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SKProductPeriodUnit : ulong {
 		/// <summary>The subscription is defined in terms of days.</summary>
@@ -174,7 +172,6 @@ namespace StoreKit {
 	[Deprecated (PlatformName.MacCatalyst, 18, 0 /* Apple's replacement requires Swift */ )]
 	[Deprecated (PlatformName.MacOSX, 15, 0 /* Apple's replacement requires Swift */ )]
 	[Deprecated (PlatformName.TvOS, 18, 0 /* Apple's replacement requires Swift */ )]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SKProductDiscountPaymentMode : ulong {
 		/// <summary>The discount is billed to the user.</summary>
@@ -185,20 +182,26 @@ namespace StoreKit {
 		FreeTrial,
 	}
 
+	/// <summary>Enumerates the positions of a StoreKit overlay.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum SKOverlayPosition : long {
+		/// <summary>The overlay is at the bottom of the screen.</summary>
 		SKOverlayPositionBottom = 0,
+		/// <summary>The overlay is raised above the bottom of the screen.</summary>
 		Raised = 1,
 	}
 
-	[NoMac, iOS (16, 1), MacCatalyst (16, 1), NoTV]
+	/// <summary>Enumerates the coarse conversion values of SKAdNetwork.</summary>
+	[NoMac, iOS (16, 1), NoTV]
 	public enum SKAdNetworkCoarseConversionValue {
+		/// <summary>High.</summary>
 		[Field ("SKAdNetworkCoarseConversionValueHigh")]
 		High,
+		/// <summary>Medium.</summary>
 		[Field ("SKAdNetworkCoarseConversionValueMedium")]
 		Medium,
+		/// <summary>Low.</summary>
 		[Field ("SKAdNetworkCoarseConversionValueLow")]
 		Low,
 	}

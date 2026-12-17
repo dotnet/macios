@@ -133,7 +133,6 @@ namespace CoreAnimation {
 
 	[NoiOS]
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface CAConstraintLayoutManager : NSCoding, CALayoutManager {
 		/// <summary>To be added.</summary>
@@ -146,7 +145,6 @@ namespace CoreAnimation {
 
 	[NoiOS]
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface CAConstraint : NSSecureCoding {
 		/// <summary>To be added.</summary>
@@ -221,7 +219,6 @@ namespace CoreAnimation {
 	}
 
 	/// <include file="../docs/api/CoreAnimation/CADisplayLink.xml" path="/Documentation/Docs[@DocId='T:CoreAnimation.CADisplayLink']/*" />
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface CADisplayLink {
 		/// <param name="target">Target object to invoke the selector on.</param>
@@ -337,7 +334,6 @@ namespace CoreAnimation {
 		/// <summary>Gets the time stamp for the desired time to start displaying the target of the display link.</summary>
 		///         <value>The time stamp for the desired time to start displaying the target of the display link.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("targetTimestamp")]
 		double TargetTimestamp { get; }
 
@@ -346,28 +342,28 @@ namespace CoreAnimation {
 		///         <remarks>To be added.</remarks>
 		[Deprecated (PlatformName.iOS, 15, 0, message: "Use 'PreferredFrameRateRange' property.")]
 		[Deprecated (PlatformName.TvOS, 15, 0, message: "Use 'PreferredFrameRateRange' property.")]
-		[MacCatalyst (13, 1)]
 		[Deprecated (PlatformName.MacCatalyst, 15, 0, message: "Use 'PreferredFrameRateRange' property.")]
 		[NoMac]
 		[Export ("preferredFramesPerSecond")]
 		nint PreferredFramesPerSecond { get; set; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("preferredFrameRateRange", ArgumentSemantic.Assign)]
 		CAFrameRateRange PreferredFrameRateRange { get; set; }
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the pixel formats that a layer can use for its contents.</summary>
 	enum CAContentsFormat {
-		/// <summary>To be added.</summary>
+		/// <summary>Grayscale, with alpha if the layer is not opaque, using an unsigned 8-bit integer per component.</summary>
 		[Field ("kCAContentsFormatGray8Uint")]
 		Gray8Uint,
-		/// <summary>To be added.</summary>
+		/// <summary>RGBA using an unsigned 8-bit integer per component.</summary>
 		[Field ("kCAContentsFormatRGBA8Uint")]
 		Rgba8Uint,
-		/// <summary>To be added.</summary>
+		/// <summary>RGBA using a 16-bit half-precision floating-point value per component.</summary>
 		[Field ("kCAContentsFormatRGBA16Float")]
 		Rgba16Float,
+		/// <summary>Core Animation chooses the best format for the layer's drawing commands.</summary>
 		[Field ("kCAContentsFormatAutomatic")]
 		Automatic,
 	}
@@ -673,7 +669,6 @@ namespace CoreAnimation {
 		///         <remarks>To be added.</remarks>
 		[NoiOS]
 		[NoTV]
-		[MacCatalyst (13, 1)]
 		[Export ("layoutManager", ArgumentSemantic.Retain)]
 		[NullAllowed]
 		NSObject LayoutManager { get; set; }
@@ -1098,7 +1093,6 @@ namespace CoreAnimation {
 		[Field ("kCAOnOrderOut")]
 		NSString OnOrderOut { get; }
 
-		[MacCatalyst (13, 1)]
 		[Internal]
 		[Export ("contentsFormat")]
 		NSString _ContentsFormat { get; set; }
@@ -1161,7 +1155,6 @@ namespace CoreAnimation {
 		///         <remarks>To be added.</remarks>
 		[NoiOS]
 		[NoTV]
-		[MacCatalyst (13, 1)]
 		[Export ("autoresizingMask")]
 		CAAutoresizingMask AutoresizingMask { get; set; }
 
@@ -1170,7 +1163,6 @@ namespace CoreAnimation {
 		///         <remarks>To be added.</remarks>
 		[NoiOS]
 		[NoTV]
-		[MacCatalyst (13, 1)]
 		[Export ("resizeSublayersWithOldSize:")]
 		void ResizeSublayers (CGSize oldSize);
 
@@ -1179,7 +1171,6 @@ namespace CoreAnimation {
 		///         <remarks>To be added.</remarks>
 		[NoiOS]
 		[NoTV]
-		[MacCatalyst (13, 1)]
 		[Export ("resizeWithOldSuperlayerSize:")]
 		void Resize (CGSize oldSuperlayerSize);
 
@@ -1188,7 +1179,6 @@ namespace CoreAnimation {
 		///         <remarks>To be added.</remarks>
 		[NoiOS]
 		[NoTV]
-		[MacCatalyst (13, 1)]
 		[Export ("constraints")]
 		[NullAllowed]
 		CAConstraint [] Constraints { get; set; }
@@ -1198,7 +1188,6 @@ namespace CoreAnimation {
 		///         <remarks>To be added.</remarks>
 		[NoiOS]
 		[NoTV]
-		[MacCatalyst (13, 1)]
 		[Export ("addConstraint:")]
 		void AddConstraint (CAConstraint c);
 
@@ -1234,7 +1223,6 @@ namespace CoreAnimation {
 		///         <value>
 		///           <see langword="true" /> if edge antialisting is allowed. By default, antialiasing is allowed for all edges.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("allowsEdgeAntialiasing")]
 		bool AllowsEdgeAntialiasing { get; set; }
 
@@ -1242,7 +1230,6 @@ namespace CoreAnimation {
 		///         <value>
 		///           <see langword="true" /> if group opacity is allowed. By default, opacity is allowed for all groups.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("allowsGroupOpacity")]
 		bool AllowsGroupOpacity { get; set; }
 
@@ -1260,16 +1247,13 @@ namespace CoreAnimation {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("maskedCorners", ArgumentSemantic.Assign)]
 		CACornerMask MaskedCorners { get; set; }
 
 		[BindAs (typeof (CACornerCurve))]
-		[MacCatalyst (13, 1)]
 		[Export ("cornerCurve")]
 		NSString CornerCurve { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("cornerCurveExpansionFactor:")]
 		nfloat GetCornerCurveExpansionFactor ([BindAs (typeof (CACornerCurve))] NSString curve);
@@ -1279,7 +1263,6 @@ namespace CoreAnimation {
 		[Obsoleted (PlatformName.MacOSX, 26, 0, "Use 'PreferredDynamicRange' instead.")]
 		[NoTV]
 		[iOS (17, 0)]
-		[MacCatalyst (17, 0)]
 		[Export ("wantsExtendedDynamicRangeContent")]
 		bool WantsExtendedDynamicRangeContent { get; set; }
 
@@ -1305,28 +1288,33 @@ namespace CoreAnimation {
 		nfloat ContentsHeadroom { get; set; }
 
 		// From the CARemoteLayerServer (CALayer) category
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("layerWithRemoteClientId:")]
 		CALayer GetLayerWithRemoteClientId (uint client_id);
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the curves that a layer can use for its rounded corners.</summary>
 	enum CACornerCurve {
+		/// <summary>The corners follow a circular arc. This is the default.</summary>
 		[DefaultEnumValue]
 		[Field ("kCACornerCurveCircular")]
 		Circular,
+		/// <summary>The corners follow a continuous curve, which blends smoothly into the sides.</summary>
 		[Field ("kCACornerCurveContinuous")]
 		Continuous,
 	}
 
+	/// <summary>Enumerates the options that control when the contents of a layer, or the drawables of a Metal layer, are tone mapped.</summary>
 	[Mac (15, 0), iOS (18, 0), TV (18, 0), MacCatalyst (18, 0)]
 	enum CAToneMapMode {
+		/// <summary>The system decides whether to tone map. This is the default.</summary>
 		[DefaultEnumValue]
 		[Field ("CAToneMapModeAutomatic")]
 		Automatic,
+		/// <summary>The contents are never tone mapped.</summary>
 		[Field ("CAToneMapModeNever")]
 		Never,
+		/// <summary>The contents are tone mapped whenever the system supports it, including PQ, HLG and extended-range contents.</summary>
 		[Field ("CAToneMapModeIfSupported")]
 		IfSupported,
 	}
@@ -1335,7 +1323,6 @@ namespace CoreAnimation {
 
 	/// <summary>Interface that defines a protocol for a display buffer at the metal layer.</summary>
 	[Protocol]
-	[MacCatalyst (13, 1)]
 	interface CAMetalDrawable : MTLDrawable {
 		/// <summary>To be added.</summary>
 		/// <value>To be added.</value>
@@ -1355,7 +1342,6 @@ namespace CoreAnimation {
 	/// <summary>A <see cref="CoreAnimation.CALayer" /> that is rendered using Metal functions.</summary>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Animation/Reference/CAMetalLayer_Ref/index.html">Apple documentation for <c>CAMetalLayer</c></related>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (CALayer))]
 	interface CAMetalLayer {
 		/// <summary>To be added.</summary>
@@ -1404,47 +1390,39 @@ namespace CoreAnimation {
 		///         <remarks>To be added.</remarks>
 		[NoTV]
 		[NoiOS]
-		[MacCatalyst (13, 1)]
 		[Export ("displaySyncEnabled")]
 		bool DisplaySyncEnabled { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("allowsNextDrawableTimeout")]
 		bool AllowsNextDrawableTimeout { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("maximumDrawableCount")]
 		nuint MaximumDrawableCount { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("colorspace", ArgumentSemantic.Assign)]
 		CGColorSpace ColorSpace { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("preferredDevice")]
 		IMTLDevice PreferredDevice { get; }
 
 		[iOS (16, 0)]
 		[NoTV]
-		[MacCatalyst (16, 0)]
 		[NullAllowed, Export ("EDRMetadata", ArgumentSemantic.Strong)]
 		CAEdrMetadata EdrMetadata { get; set; }
 
 		[NoTV]
 		[iOS (16, 0)]
-		[MacCatalyst (16, 0)]
 		[Export ("wantsExtendedDynamicRangeContent")]
 		bool WantsExtendedDynamicRangeContent { get; set; }
 
 		[TV (16, 0)]
 		[iOS (16, 0)]
-		[MacCatalyst (16, 0)]
 		[Export ("developerHUDProperties", ArgumentSemantic.Copy)]
 		[NullAllowed]
 		// There's no documentation about which values are valid in this dictionary, so we can't create any strong bindings for it.
@@ -2013,7 +1991,6 @@ namespace CoreAnimation {
 		/// <summary>Gets or sets a Boolean value that controls whether subpixel quantization is allowed.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("allowsFontSubpixelQuantization")]
 		bool AllowsFontSubpixelQuantization { get; set; }
 	}
@@ -2049,7 +2026,6 @@ namespace CoreAnimation {
 		/// <param name="layer">The layer that will be redrawn.</param>
 		///         <summary>Method that is called when <paramref name="layer" /> is about to be drawn.</summary>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("layerWillDraw:")]
 		void WillDrawLayer (CALayer layer);
 
@@ -2333,7 +2309,6 @@ namespace CoreAnimation {
 		///         <summary>To be added.</summary>
 		///         <returns>To be added.</returns>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("animationWithSCNAnimation:")]
 		CAAnimation FromSCNAnimation (SCNAnimation animation);
@@ -2341,21 +2316,18 @@ namespace CoreAnimation {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("usesSceneTimeBase")]
 		bool UsesSceneTimeBase { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("fadeInDuration")]
 		nfloat FadeInDuration { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("fadeOutDuration")]
 		nfloat FadeOutDuration { get; set; }
 
@@ -2365,14 +2337,13 @@ namespace CoreAnimation {
 		///           <para tool="nullallowed">This value can be <see langword="null" />.</para>
 		///         </value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[NullAllowed] // by default this property is null
 		[Export ("animationEvents", ArgumentSemantic.Retain)]
 		SCNAnimationEvent [] AnimationEvents { get; set; }
 
 		#endregion
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("preferredFrameRateRange", ArgumentSemantic.Assign)]
 		CAFrameRateRange PreferredFrameRateRange { get; set; }
 	}
@@ -2524,7 +2495,6 @@ namespace CoreAnimation {
 	/// <summary>A spring animation with stiffness, mass, and damping.</summary>
 	///     
 	/// <related type="externalDocumentation" href="https://developer.apple.com/documentation/quartzcore/caspringanimation">Apple documentation for <c>CASpringAnimation</c></related>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (CABasicAnimation))]
 	interface CASpringAnimation {
 		/// <param name="path">
@@ -2567,19 +2537,19 @@ namespace CoreAnimation {
 		[Export ("settlingDuration")]
 		double /* CFTimeInterval */ SettlingDuration { get; }
 
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		[Export ("allowsOverdamping")]
 		bool AllowsOverdamping { get; set; }
 
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		[Export ("initWithPerceptualDuration:bounce:")]
 		NativeHandle Constructor (double /* CFTimeInterval */ perceptualDuration, nfloat bounce);
 
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		[Export ("perceptualDuration")]
 		double /* CFTimeInterval */ PerceptualDuration { get; }
 
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		[Export ("bounce")]
 		nfloat Bounce { get; }
 	}
@@ -2998,12 +2968,10 @@ namespace CoreAnimation {
 		Axial,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kCAGradientLayerRadial")]
 		Radial,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kCAGradientLayerConic")]
 		Conic,
 	}
@@ -3514,7 +3482,6 @@ namespace CoreAnimation {
 		/// <summary>Gets or sets the scale at which to draw the image contents.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("contentsScale")]
 		nfloat ContentsScale { get; set; }
 	}
@@ -3847,7 +3814,6 @@ namespace CoreAnimation {
 
 	[iOS (16, 0)]
 	[NoTV]
-	[MacCatalyst (16, 0)]
 	[BaseType (typeof (NSObject), Name = "CAEDRMetadata")]
 	[DisableDefaultCtor]
 	interface CAEdrMetadata : NSCopying, NSSecureCoding {
@@ -3864,19 +3830,18 @@ namespace CoreAnimation {
 		[Export ("HLGMetadata", ArgumentSemantic.Retain)]
 		CAEdrMetadata HlgMetadata { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("available")]
 		bool Available { [Bind ("isAvailable")] get; }
 
 		[Static]
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		[Export ("HLGMetadataWithAmbientViewingEnvironment:")]
 		CAEdrMetadata GetHlgMetadata (NSData ambientViewingEnvironmentData);
 	}
 
 	[BaseType (typeof (NSObject))]
-	[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+	[iOS (17, 0), TV (17, 0)]
 	[DisableDefaultCtor]
 	interface CAMetalDisplayLinkUpdate {
 		[Export ("drawable")]
@@ -3891,7 +3856,7 @@ namespace CoreAnimation {
 
 	[Protocol (BackwardsCompatibleCodeGeneration = false), Model]
 	[BaseType (typeof (NSObject))]
-	[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+	[iOS (17, 0), TV (17, 0)]
 	interface CAMetalDisplayLinkDelegate {
 		[Abstract]
 		[Export ("metalDisplayLink:needsUpdate:")]
@@ -3901,7 +3866,7 @@ namespace CoreAnimation {
 	interface ICAMetalDisplayLinkDelegate { }
 
 	[BaseType (typeof (NSObject))]
-	[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+	[iOS (17, 0), TV (17, 0)]
 	[DisableDefaultCtor]
 	interface CAMetalDisplayLink {
 		[Export ("initWithMetalLayer:")]
@@ -3932,23 +3897,27 @@ namespace CoreAnimation {
 		bool Paused { [Bind ("isPaused")] get; set; }
 	}
 
+	/// <summary>Enumerates the tone mapping modes for the colors and contents of a layer.</summary>
 	[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 	enum CADynamicRange {
+		/// <summary>The system decides how much dynamic range to use.</summary>
 		[Field ("CADynamicRangeAutomatic")]
 		Automatic,
 
+		/// <summary>Standard dynamic range. Tone-mapped images and colors with headroom tagging are limited to a maximum pixel value of 1.0.</summary>
 		[Field ("CADynamicRangeStandard")]
 		Standard,
 
+		/// <summary>Extended dynamic range, with the brightness adjusted so the layer works well with other composited content.</summary>
 		[Field ("CADynamicRangeConstrainedHigh")]
 		ConstrainedHigh,
 
+		/// <summary>High dynamic range, which gives the best HDR quality. Use it when the user is focused on the content.</summary>
 		[Field ("CADynamicRangeHigh")]
 		High,
 	}
 
 	[NoiOS, NoTV]
-	[MacCatalyst (13, 1)]
 	[Protocol (BackwardsCompatibleCodeGeneration = false)]
 	interface CALayoutManager {
 		[Export ("preferredSizeOfLayer:")]
@@ -3961,7 +3930,7 @@ namespace CoreAnimation {
 		void LayoutSublayers (CALayer layer);
 	}
 
-	[NoTV, NoiOS, MacCatalyst (13, 1)]
+	[NoTV, NoiOS]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface CARemoteLayerClient {
@@ -3978,7 +3947,7 @@ namespace CoreAnimation {
 		CALayer Layer { get; set; }
 	}
 
-	[NoTV, NoiOS, MacCatalyst (13, 1)]
+	[NoTV, NoiOS]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface CARemoteLayerServer {

@@ -14,7 +14,6 @@ using CoreFoundation;
 namespace CoreNFC {
 
 	/// <summary>Enumerates errors relating to NFC tag detection and reading.</summary>
-	[MacCatalyst (13, 1)]
 	[ErrorDomain ("NFCErrorDomain")]
 	[Native]
 	public enum NFCReaderError : long {
@@ -68,22 +67,17 @@ namespace CoreNFC {
 
 	//[NoTV, NoMac]
 	/// <summary>Enumerates the kinds of NFC tags that can be read (currently only ISO-15693).</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NFCTagType : ulong {
 		/// <summary>An ISO-15693 vicinity card.</summary>
 		Iso15693 = 1,
-		[MacCatalyst (13, 1)]
 		FeliCa = 2,
-		[MacCatalyst (13, 1)]
 		Iso7816Compatible = 3,
-		[MacCatalyst (13, 1)]
 		MiFare = 4,
 	}
 
 	//[NoTV, NoMac]
 	/// <summary>Enumerates the kinds of content-type available to <see cref="CoreNFC.NFCNdefPayload" /> objects.</summary>
-	[MacCatalyst (13, 1)]
 	public enum NFCTypeNameFormat : byte { // uint8_t
 		/// <summary>The payload contains no data.</summary>
 		Empty = 0x00,
@@ -105,7 +99,6 @@ namespace CoreNFC {
 	/// <summary>A <see cref="CoreNFC.NFCReaderSession" /> for reading ISO-15693 vicinity cards.</summary>
 	[Deprecated (PlatformName.iOS, 17, 0)]
 	[Deprecated (PlatformName.MacCatalyst, 17, 0)]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NFCReaderSession), Name = "NFCISO15693ReaderSession")]
 	[DisableDefaultCtor]
 	interface NFCIso15693ReaderSession {
@@ -142,7 +135,6 @@ namespace CoreNFC {
 
 	//[NoTV, NoMac]
 	/// <summary>Subclass of <see cref="CoreNFC.NFCTagCommandConfiguration" /> that contains further configuration for commands to ISO-15693 tags.</summary>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NFCTagCommandConfiguration), Name = "NFCISO15693CustomCommandConfiguration")]
 	interface NFCIso15693CustomCommandConfiguration {
 
@@ -190,7 +182,6 @@ namespace CoreNFC {
 	}
 
 	//[NoTV, NoMac]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NFCTagCommandConfiguration), Name = "NFCISO15693ReadMultipleBlocksConfiguration")]
 	interface NFCIso15693ReadMultipleBlocksConfiguration {
 
@@ -234,7 +225,6 @@ namespace CoreNFC {
 
 	//[NoTV, NoMac]
 	/// <summary>Implements <see cref="CoreNFC.INFCTag" /> with data associated with an ISO-15693 vicinity card.</summary>
-	[MacCatalyst (13, 1)]
 	[Protocol (Name = "NFCISO15693Tag")]
 	interface NFCIso15693Tag : NFCTag, NFCNdefTag {
 
@@ -275,163 +265,133 @@ namespace CoreNFC {
 		[Export ("readMultipleBlocksWithConfiguration:completionHandler:")]
 		void ReadMultipleBlocks (NFCIso15693ReadMultipleBlocksConfiguration readConfiguration, Action<NSData, NSError?> completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("stayQuietWithCompletionHandler:")]
 		void StayQuiet (Action<NSError?> completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("readSingleBlockWithRequestFlags:blockNumber:completionHandler:")]
 		void ReadSingleBlock (NFCIso15693RequestFlag flags, byte blockNumber, Action<NSData, NSError?> completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("writeSingleBlockWithRequestFlags:blockNumber:dataBlock:completionHandler:")]
 		void WriteSingleBlock (NFCIso15693RequestFlag flags, byte blockNumber, NSData dataBlock, Action<NSError?> completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("lockBlockWithRequestFlags:blockNumber:completionHandler:")]
 		void LockBlock (NFCIso15693RequestFlag flags, byte blockNumber, Action<NSError?> completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("readMultipleBlocksWithRequestFlags:blockRange:completionHandler:")]
 		void ReadMultipleBlocks (NFCIso15693RequestFlag flags, NSRange blockRange, Action<NSData [], NSError?> completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("writeMultipleBlocksWithRequestFlags:blockRange:dataBlocks:completionHandler:")]
 		void WriteMultipleBlocks (NFCIso15693RequestFlag flags, NSRange blockRange, NSData [] dataBlocks, Action<NSError?> completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("selectWithRequestFlags:completionHandler:")]
 		void Select (NFCIso15693RequestFlag flags, Action<NSError?> completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("resetToReadyWithRequestFlags:completionHandler:")]
 		void ResetToReady (NFCIso15693RequestFlag flags, Action<NSError?> completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("writeAFIWithRequestFlag:afi:completionHandler:")]
 		void WriteAfi (NFCIso15693RequestFlag flags, byte afi, Action<NSError?> completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("lockAFIWithRequestFlag:completionHandler:")]
 		void LockAfi (NFCIso15693RequestFlag flags, Action<NSError?> completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("writeDSFIDWithRequestFlag:dsfid:completionHandler:")]
 		void WriteDsfi (NFCIso15693RequestFlag flags, byte dsfid, Action<NSError?> completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("lockDFSIDWithRequestFlag:completionHandler:")]
 		void LockDfsi (NFCIso15693RequestFlag flags, Action<NSError?> completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("getSystemInfoWithRequestFlag:completionHandler:")]
 		void GetSystemInfo (NFCIso15693RequestFlag flags, NFCGetSystemInfoCompletionHandler completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("getMultipleBlockSecurityStatusWithRequestFlag:blockRange:completionHandler:")]
 		void GetMultipleBlockSecurityStatus (NFCIso15693RequestFlag flags, NSRange blockRange, Action<NSNumber [], NSError?> completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("customCommandWithRequestFlag:customCommandCode:customRequestParameters:completionHandler:")]
 		void CustomCommand (NFCIso15693RequestFlag flags, nint customCommandCode, NSData customRequestParameters, Action<NSData, NSError?> completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("extendedReadSingleBlockWithRequestFlags:blockNumber:completionHandler:")]
 		void ExtendedReadSingleBlock (NFCIso15693RequestFlag flags, nint blockNumber, Action<NSData, NSError?> completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("extendedWriteSingleBlockWithRequestFlags:blockNumber:dataBlock:completionHandler:")]
 		void ExtendedWriteSingleBlock (NFCIso15693RequestFlag flags, nint blockNumber, NSData dataBlock, Action<NSError?> completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("extendedLockBlockWithRequestFlags:blockNumber:completionHandler:")]
 		void ExtendedLockBlock (NFCIso15693RequestFlag flags, nint blockNumber, Action<NSError?> completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("extendedReadMultipleBlocksWithRequestFlags:blockRange:completionHandler:")]
 		void ExtendedReadMultipleBlocks (NFCIso15693RequestFlag flags, NSRange blockRange, Action<NSData [], NSError?> completionHandler);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Abstract]
 		[Export ("extendedWriteMultipleBlocksWithRequestFlags:blockRange:dataBlocks:completionHandler:")]
 		void ExtendedWriteMultipleBlocks (NFCIso15693RequestFlag flags, NSRange blockRange, NSData [] dataBlocks, Action<NSError?> completionHandler);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Abstract]
 		[Export ("authenticateWithRequestFlags:cryptoSuiteIdentifier:message:completionHandler:")]
 		void Authenticate (NFCIso15693RequestFlag flags, nint cryptoSuiteIdentifier, NSData message, NFCIso15693TagResponseCallback completionHandler);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Abstract]
 		[Export ("keyUpdateWithRequestFlags:keyIdentifier:message:completionHandler:")]
 		void KeyUpdate (NFCIso15693RequestFlag flags, nint keyIdentifier, NSData message, NFCIso15693TagResponseCallback completionHandler);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Abstract]
 		[Export ("challengeWithRequestFlags:cryptoSuiteIdentifier:message:completionHandler:")]
 		void Challenge (NFCIso15693RequestFlag flags, nint cryptoSuiteIdentifier, NSData message, Action<NSError?> completionHandler);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Abstract]
 		[Export ("readBufferWithRequestFlags:completionHandler:")]
 		void ReadBuffer (NFCIso15693RequestFlag flags, NFCIso15693TagResponseCallback completionHandler);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Abstract]
 		[Export ("extendedGetMultipleBlockSecurityStatusWithRequestFlag:blockRange:completionHandler:")]
 		void ExtendedGetMultipleBlockSecurityStatus (NFCIso15693RequestFlag flags, NSRange blockRange, NFCIso15693TagGetMultipleBlockSecurityStatusCallback completionHandler);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Abstract]
 		[Export ("extendedFastReadMultipleBlocksWithRequestFlag:blockRange:completionHandler:")]
 		void ExtendedFastReadMultipleBlocks (NFCIso15693RequestFlag flags, NSRange blockRange, NFCIso15693TagReadMultipleBlocksCallback completionHandler);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Abstract]
 		[Export ("sendRequestWithFlag:commandCode:data:completionHandler:")]
 		void SendRequest (nint flags, nint commandCode, [NullAllowed] NSData data, NFCIso15693TagResponseCallback completionHandler);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Abstract]
 		[Export ("getSystemInfoAndUIDWithRequestFlag:completionHandler:")]
 		void GetSystemInfoAndUid (NFCIso15693RequestFlag flags, NFCIso15693TagGetSystemInfoAndUidCallback completionHandler);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Abstract]
 		[Export ("fastReadMultipleBlocksWithRequestFlag:blockRange:completionHandler:")]
 		void FastReadMultipleBlocks (NFCIso15693RequestFlag flags, NSRange blockRange, NFCIso15693TagReadMultipleBlocksCallback completionHandler);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Abstract]
 		[Export ("lockDSFIDWithRequestFlag:completionHandler:")]
 		void LockDsfId (NFCIso15693RequestFlag flags, Action<NSError?> completionHandler);
@@ -439,7 +399,6 @@ namespace CoreNFC {
 	}
 
 	/// <summary>An element that helps comprise an <see cref="CoreNFC.NFCNdefMessage" />.</summary>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject), Name = "NFCNDEFPayload")]
 	[DisableDefaultCtor]
 	interface NFCNdefPayload : NSSecureCoding {
@@ -468,44 +427,36 @@ namespace CoreNFC {
 		[Export ("payload", ArgumentSemantic.Copy)]
 		NSData Payload { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("wellKnownTypeURIPayloadWithString:")]
 		[return: NullAllowed]
 		NFCNdefPayload CreateWellKnownTypePayload (string uri);
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("wellKnownTypeURIPayloadWithURL:")]
 		[return: NullAllowed]
 		NFCNdefPayload CreateWellKnownTypePayload (NSUrl url);
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("wellKnownTypeTextPayloadWithString:locale:")]
 		[return: NullAllowed]
 		NFCNdefPayload CreateWellKnownTypePayload (string text, NSLocale locale);
 
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("wellKnownTypeURIPayload")]
 		NSUrl WellKnownTypeUriPayload { get; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("wellKnownTypeTextPayloadWithLocale:")]
 		[return: NullAllowed]
 		string GetWellKnownTypeTextPayload (out NSLocale locale);
 
-		[MacCatalyst (13, 1)]
 		[Export ("initWithFormat:type:identifier:payload:")]
 		NativeHandle Constructor (NFCTypeNameFormat format, NSData type, NSData identifier, NSData payload);
 
-		[MacCatalyst (13, 1)]
 		[Export ("initWithFormat:type:identifier:payload:chunkSize:")]
 		NativeHandle Constructor (NFCTypeNameFormat format, NSData type, NSData identifier, NSData payload, nuint chunkSize);
 	}
 
 	/// <summary>An NDEF message, consisting of an array of <see cref="CoreNFC.NFCNdefPayload" /> objects.</summary>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject), Name = "NFCNDEFMessage")]
 	[DisableDefaultCtor]
 	interface NFCNdefMessage : NSSecureCoding {
@@ -516,17 +467,14 @@ namespace CoreNFC {
 		[Export ("records", ArgumentSemantic.Copy)]
 		NFCNdefPayload [] Records { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("ndefMessageWithData:")]
 		[return: NullAllowed]
 		NFCNdefMessage Create (NSData data);
 
-		[MacCatalyst (13, 1)]
 		[Export ("initWithNDEFRecords:")]
 		NativeHandle Constructor (NFCNdefPayload [] records);
 
-		[MacCatalyst (13, 1)]
 		[Export ("length")]
 		nuint Length { get; }
 	}
@@ -535,7 +483,6 @@ namespace CoreNFC {
 	interface INFCNdefReaderSessionDelegate { }
 
 	/// <summary>Delegate object for <see cref="CoreNFC.NFCNdefReaderSession" /> objects, allowing the developer to respond to detection of NFC tags and session invalidation.</summary>
-	[MacCatalyst (13, 1)]
 	[Protocol, Model]
 	[BaseType (typeof (NSObject), Name = "NFCNDEFReaderSessionDelegate")]
 	interface NFCNdefReaderSessionDelegate {
@@ -556,17 +503,14 @@ namespace CoreNFC {
 		[Export ("readerSession:didDetectNDEFs:")]
 		void DidDetect (NFCNdefReaderSession session, NFCNdefMessage [] messages);
 
-		[MacCatalyst (13, 1)]
 		[Export ("readerSession:didDetectTags:")]
 		void DidDetectTags (NFCNdefReaderSession session, INFCNdefTag [] tags);
 
-		[MacCatalyst (13, 1)]
 		[Export ("readerSessionDidBecomeActive:")]
 		void DidBecomeActive (NFCNdefReaderSession session);
 	}
 
 	/// <summary>Subclass of <see cref="CoreNFC.NFCReaderSession" /> that works with NFC Data Exchange Format (NDEF) tags.</summary>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NFCReaderSession), Name = "NFCNDEFReaderSession")]
 	[DisableDefaultCtor]
 	interface NFCNdefReaderSession {
@@ -592,18 +536,15 @@ namespace CoreNFC {
 		[Export ("readingAvailable")]
 		bool ReadingAvailable { get; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("restartPolling")]
 		void RestartPolling ();
 
-		[MacCatalyst (13, 1)]
 		[Export ("connectToTag:completionHandler:")]
 		[Async]
 		void ConnectToTag (INFCNdefTag tag, Action<NSError?> completionHandler);
 	}
 
 	/// <summary>Abstract class implementing <see cref="CoreNFC.INFCReaderSessionContract" /> and base class for <see cref="CoreNFC.NFCNdefReaderSession" />. A session for detecting and reading NFC tags.</summary>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NFCReaderSession : NFCReaderSessionContract {
@@ -624,7 +565,6 @@ namespace CoreNFC {
 		[Export ("sessionQueue")]
 		DispatchQueue SessionQueue { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("readingAvailable")]
 		bool ReadingAvailable { get; }
@@ -633,7 +573,6 @@ namespace CoreNFC {
 	interface INFCReaderSessionContract { }
 
 	/// <summary>Interface defining the methods for an NFC detection- and reading- session.</summary>
-	[MacCatalyst (13, 1)]
 	[Protocol (Name = "NFCReaderSession")]
 	interface NFCReaderSessionContract {
 
@@ -663,7 +602,6 @@ namespace CoreNFC {
 		[Export ("invalidateSession")]
 		void InvalidateSession ();
 
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("invalidateSessionWithErrorMessage:")]
 		void InvalidateSession (string errorMessage);
@@ -674,7 +612,6 @@ namespace CoreNFC {
 
 	//[NoTV, NoMac]
 	/// <summary>Delegate object for <see cref="CoreNFC.NFCReaderSession" /> objects.</summary>
-	[MacCatalyst (13, 1)]
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface NFCReaderSessionDelegate {
@@ -705,7 +642,6 @@ namespace CoreNFC {
 	interface INFCTag { }
 
 	/// <summary>Interface defining the common features of all NFC tags.</summary>
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface NFCTag : NSSecureCoding, NSCopying {
 
@@ -730,25 +666,21 @@ namespace CoreNFC {
 		[Export ("available")]
 		bool Available { [Bind ("isAvailable")] get; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("asNFCISO15693Tag")]
 		[Abstract]
 		[NullAllowed]
 		INFCIso15693Tag AsNFCIso15693Tag { get; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("asNFCISO7816Tag")]
 		[Abstract]
 		[NullAllowed]
 		INFCIso7816Tag AsNFCIso7816Tag { get; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("asNFCFeliCaTag")]
 		[Abstract]
 		[NullAllowed]
 		INFCFeliCaTag AsNFCFeliCaTag { get; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("asNFCMiFareTag")]
 		[Abstract]
 		[NullAllowed]
@@ -757,7 +689,6 @@ namespace CoreNFC {
 
 	//[NoTV, NoMac]
 	/// <summary>Parameters for sending a command to an NFC tag.</summary>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface NFCTagCommandConfiguration : NSCopying {
 
@@ -774,7 +705,6 @@ namespace CoreNFC {
 		double RetryInterval { get; set; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[Category]
 	[BaseType (typeof (NSUserActivity))]
 	interface NSUserActivity_CoreNFC {
@@ -786,108 +716,152 @@ namespace CoreNFC {
 		NFCNdefMessage GetNdefMessagePayload ();
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the encryption algorithms used by a FeliCa tag.</summary>
 	[Native]
 	enum NFCFeliCaEncryptionId
 		: long {
+		/// <summary>Advanced Encryption Standard (AES).</summary>
 		Aes = 79,
+		/// <summary>Data Encryption Standard (DES).</summary>
 		Des = 65,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the families of MIFARE tags.</summary>
 	[Native]
 	enum NFCMiFareFamily : long {
+		/// <summary>The family isn't known.</summary>
 		Unknown = 1,
+		/// <summary>MIFARE Ultralight.</summary>
 		Ultralight = 2,
+		/// <summary>MIFARE Plus.</summary>
 		Plus = 3,
+		/// <summary>MIFARE DESFire.</summary>
 		DesFire = 4,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the NDEF status of a tag.</summary>
 	[Native]
 	enum NFCNdefStatus : ulong {
+		/// <summary>The tag doesn't support NDEF.</summary>
 		NotSupported = 1,
+		/// <summary>The tag supports NDEF, and can be read and written.</summary>
 		ReadWrite = 2,
+		/// <summary>The tag supports NDEF, but can only be read.</summary>
 		ReadOnly = 3,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the types of tag to poll for.</summary>
 	[Flags]
 	[Native]
 	enum NFCPollingOption : ulong {
+		/// <summary>Tags that use ISO 14443.</summary>
 		Iso14443 = 0x1,
+		/// <summary>Tags that use ISO 15693.</summary>
 		Iso15693 = 0x2,
+		/// <summary>Tags that use ISO 18092 (such as FeliCa).</summary>
 		Iso18092 = 0x4,
+		/// <summary>Tags that support Password Authenticated Connection Establishment (PACE).</summary>
 		Pace = 0x8,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the kinds of additional information requested in a FeliCa polling command.</summary>
 	[Native]
 	enum NFCFeliCaPollingRequestCode
 		: long {
+		/// <summary>No additional information.</summary>
 		NoRequest = 0,
+		/// <summary>Request the system code.</summary>
 		SystemCode = 1,
+		/// <summary>Request the communication performance.</summary>
 		CommunicationPerformance = 2,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the maximum number of time slots in a FeliCa polling command.</summary>
 	[Native]
 	enum NFCFeliCaPollingTimeSlot
 		: long {
+		/// <summary>One time slot.</summary>
 		Max1 = 0,
+		/// <summary>Up to two time slots.</summary>
 		Max2 = 1,
+		/// <summary>Up to four time slots.</summary>
 		Max4 = 3,
+		/// <summary>Up to eight time slots.</summary>
 		Max8 = 7,
+		/// <summary>Up to sixteen time slots.</summary>
 		Max16 = 15,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the request flags of an ISO 15693 command.</summary>
 	[Flags]
 	[NativeName ("NFCISO15693RequestFlag")]
 	enum NFCIso15693RequestFlag
 		: byte {
+		/// <summary>Use two sub-carriers instead of one.</summary>
 		DualSubCarriers = (1 << 0),
+		/// <summary>Use the high data rate.</summary>
 		HighDataRate = (1 << 1),
+		/// <summary>The protocol extension flag.</summary>
 		ProtocolExtension = (1 << 3),
+		/// <summary>The command is addressed to the selected tag.</summary>
 		Select = (1 << 4),
+		/// <summary>The command is addressed to a specific tag.</summary>
 		Address = (1 << 5),
+		/// <summary>The option flag, whose meaning depends on the command.</summary>
 		Option = (1 << 6),
+		/// <summary>The eighth bit, whose meaning depends on the command.</summary>
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		CommandSpecificBit8 = (1 << 7),
 	}
 
+	/// <summary>Enumerates the response flags of an ISO 15693 response.</summary>
 	[Flags, iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	public enum NFCIso15693ResponseFlag : byte {
+		/// <summary>The tag reported an error.</summary>
 		Error = (1 << 0),
+		/// <summary>The response buffer is valid.</summary>
 		ResponseBufferValid = (1 << 1),
+		/// <summary>This is the final response.</summary>
 		FinalResponse = (1 << 2),
+		/// <summary>The protocol extension flag.</summary>
 		ProtocolExtension = (1 << 3),
+		/// <summary>Bit 5 of the block security status.</summary>
 		BlockSecurityStatusBit5 = (1 << 4),
+		/// <summary>Bit 6 of the block security status.</summary>
 		BlockSecurityStatusBit6 = (1 << 5),
+		/// <summary>The tag requests a longer wait time.</summary>
 		WaitTimeExtension = (1 << 6),
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the error codes of a Value Added Service (VAS) request.</summary>
 	[Native]
 	enum NFCVasErrorCode
 		: long {
+		/// <summary>The request succeeded.</summary>
 		Success = 36864,
+		/// <summary>The requested data wasn't found.</summary>
 		DataNotFound = 27267,
+		/// <summary>The requested data isn't activated.</summary>
 		DataNotActivated = 25223,
+		/// <summary>A parameter is wrong.</summary>
 		WrongParameters = 27392,
+		/// <summary>The LC field is wrong.</summary>
 		WrongLCField = 26368,
+		/// <summary>The user must take an action first.</summary>
 		UserIntervention = 27012,
+		/// <summary>The data is incorrect.</summary>
 		IncorrectData = 27264,
+		/// <summary>The version of the application isn't supported.</summary>
 		UnsupportedApplicationVersion = 25408,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the modes of a Value Added Service (VAS) request.</summary>
 	[Native]
 	enum NFCVasMode
 		: long {
+		/// <summary>Only the URL is requested.</summary>
 		UrlOnly = 0,
+		/// <summary>The normal mode.</summary>
 		Normal = 1,
 	}
 
@@ -895,7 +869,6 @@ namespace CoreNFC {
 
 	delegate void NFCQueryNdefStatusCompletionHandler (NFCNdefStatus status, nuint capacity, NSError? error);
 
-	[MacCatalyst (13, 1)]
 	[Protocol (Name = "NFCNDEFTag")]
 	interface NFCNdefTag : NSSecureCoding, NSCopying {
 
@@ -928,7 +901,6 @@ namespace CoreNFC {
 	delegate void NFCFeliCaRequestServiceV2CompletionHandler (nint statusFlag1, nint statusFlag2, NFCFeliCaEncryptionId encryptionIdentifier, NSData [] nodeKeyVersionListAes, NSData [] nodeKeyVersionListDes, [NullAllowed] NSError error);
 	delegate void NFCFeliCaRequestSpecificationVersionCompletionHandler (nint statusFlag1, nint statusFlag2, NSData basicVersion, NSData optionVersion, [NullAllowed] NSError error);
 
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface NFCFeliCaTag : NFCTag, NFCNdefTag {
 
@@ -983,7 +955,6 @@ namespace CoreNFC {
 
 	interface INFCIso7816Tag { }
 
-	[MacCatalyst (13, 1)]
 	[Protocol (Name = "NFCISO7816Tag")]
 	interface NFCIso7816Tag : NFCTag, NFCNdefTag {
 
@@ -1018,7 +989,6 @@ namespace CoreNFC {
 		bool SupportsPace { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject), Name = "NFCISO7816APDU")]
 	[DisableDefaultCtor]
 	interface NFCIso7816Apdu : NSCopying {
@@ -1052,7 +1022,6 @@ namespace CoreNFC {
 
 	delegate void NFCIso7816SendCompletionHandler (NSData responseData, byte sw1, byte sw2, [NullAllowed] NSError error);
 
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface NFCMiFareTag : NFCTag, NFCNdefTag {
 		[Abstract]
@@ -1078,7 +1047,6 @@ namespace CoreNFC {
 
 	interface INFCTagReaderSessionDelegate { }
 
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	[Model]
 	[BaseType (typeof (NSObject))]
@@ -1095,7 +1063,6 @@ namespace CoreNFC {
 		void DidDetectTags (NFCTagReaderSession session, INFCTag [] tags);
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NFCReaderSession))]
 	[DisableDefaultCtor]
 	[Advice ("Not available for application extensions.")]
@@ -1134,7 +1101,6 @@ namespace CoreNFC {
 
 	interface INFCVasReaderSessionDelegate { }
 
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	[Model]
 	[BaseType (typeof (NSObject), Name = "NFCVASReaderSessionDelegate")]
@@ -1152,7 +1118,6 @@ namespace CoreNFC {
 		void DidReceiveVasResponses (NFCVasReaderSession session, NFCVasResponse [] responses);
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject), Name = "NFCVASResponse")]
 	[DisableDefaultCtor] // implied
 	interface NFCVasResponse : NSCopying {
@@ -1167,7 +1132,6 @@ namespace CoreNFC {
 		NSData MobileToken { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject), Name = "NFCVASCommandConfiguration")]
 	[DisableDefaultCtor] // implied (designated initializer)
 	interface NFCVasCommandConfiguration : NSCopying {
@@ -1186,7 +1150,6 @@ namespace CoreNFC {
 		NSUrl Url { get; set; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NFCReaderSession), Name = "NFCVASReaderSession")]
 	[DisableDefaultCtor]
 	[Advice ("Not available for application extensions.")]

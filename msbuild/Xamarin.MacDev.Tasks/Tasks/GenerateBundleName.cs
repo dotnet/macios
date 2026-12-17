@@ -8,6 +8,7 @@ using Xamarin.Localization.MSBuild;
 #nullable enable
 
 namespace Xamarin.MacDev.Tasks {
+	[MSBuildMultiThreadableTask]
 	public class GenerateBundleName : XamarinTask {
 		[Required]
 		public string ProjectName { get; set; } = "";
@@ -30,7 +31,7 @@ namespace Xamarin.MacDev.Tasks {
 		public override bool Execute ()
 		{
 			if (string.IsNullOrEmpty (ProjectName)) {
-				Log.LogError (MSBStrings.E0150);
+				Log.LogError (150, null, MSBStrings.E0150); // AssemblyPath cannot be null or empty
 				return false;
 			}
 

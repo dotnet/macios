@@ -99,7 +99,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			if (!string.IsNullOrEmpty (XSAppIconAssets) && ShouldCompileAsset (XSAppIconAssets, appIcon: true)) {
 				args.Add ("--app-icon");
-				args.Add (Path.GetFileNameWithoutExtension (XSAppIconAssets));
+				args.Add (Path.GetFileNameWithoutExtension (XSAppIconAssets.Replace ('\\', '/')));
 
 				if (IsMessagesExtension) {
 					args.Add ("--product-type");
@@ -114,7 +114,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			if (!string.IsNullOrEmpty (XSLaunchImageAssets) && ShouldCompileAsset (XSLaunchImageAssets, appIcon: false)) {
 				args.Add ("--launch-image");
-				args.Add (Path.GetFileNameWithoutExtension (XSLaunchImageAssets));
+				args.Add (Path.GetFileNameWithoutExtension (XSLaunchImageAssets.Replace ('\\', '/')));
 			}
 
 			if (!string.IsNullOrEmpty (CLKComplicationGroup)) {

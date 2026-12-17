@@ -292,11 +292,12 @@ namespace Xamarin.MacDev.Tasks {
 			);
 		}
 
-		[TestCase ("Resources/Images.xcassets", ".brandassets")]
-		[TestCase ("Shared/Images.xcassets", ".brandassets")]
-		[TestCase (null, ".brandassets")]
-		[TestCase ("Shared/Images.xcassets", ".appiconset")]
-		public void ExternalAssetCatalog (string? catalogPath, string appIconExtension)
+		[TestCase ("Resources/Images.xcassets", ".brandassets", false)]
+		[TestCase ("Shared/Images.xcassets", ".brandassets", false)]
+		[TestCase (null, ".brandassets", false)]
+		[TestCase ("Shared/Images.xcassets", ".appiconset", false)]
+		[TestCase ("Shared/Images.xcassets", ".brandassets", true)]
+		public void ExternalAssetCatalog (string? catalogPath, string appIconExtension, bool windowsSeparators)
 		{
 			var sourceDir = Path.Combine (Configuration.SourceRoot, "tests", "dotnet", "AppWithXCAssets", ApplePlatform.TVOS.AsString (), "Resources", "Images.xcassets");
 			var files = Directory.GetFiles (sourceDir, "*", SearchOption.AllDirectories);
@@ -311,6 +312,10 @@ namespace Xamarin.MacDev.Tasks {
 			}
 			actool.XSAppIconAssets = "Resources/Images.xcassets/AlternateBrandAssets" + appIconExtension;
 			actool.XSLaunchImageAssets = "Resources/Images.xcassets/tvOSLaunchImage.launchimage";
+			if (windowsSeparators) {
+				actool.XSAppIconAssets = actool.XSAppIconAssets.Replace ('/', '\\');
+				actool.XSLaunchImageAssets = actool.XSLaunchImageAssets.Replace ('/', '\\');
+			}
 			actool.ProcessedImageAssets = actool.ImageAssets;
 
 			ExecuteTask (actool);

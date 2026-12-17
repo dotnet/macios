@@ -612,6 +612,9 @@ public partial class Generator : IMemberGatherer {
 		if (mi.ReturnType.IsArray && TypeManager.IsWrappedType (mi.ReturnType.GetElementType ())) {
 			returntype = NativeHandleType;
 			returnformat = "return Runtime.RetainAndAutoreleaseNSObject (NSArray.FromNSObjects({0}));";
+		} else if (mi.ReturnType.IsArray && HasNativeObjectFactory (mi.ReturnType.GetElementType ()!)) {
+			returntype = NativeHandleType;
+			returnformat = "return {0} is null ? NativeHandle.Zero : Runtime.RetainAndAutoreleaseNSObject (NSArray.FromNSObjects ({0}));";
 		} else if (TypeCache.INativeObject.IsAssignableFrom (mi.ReturnType)) {
 			returntype = Generator.NativeHandleType;
 			returnformat = "return Runtime.RetainAndAutoreleaseNativeObject ({0});";
@@ -680,7 +683,7 @@ public partial class Generator : IMemberGatherer {
 			if (TypeCache.INativeObject.IsAssignableFrom (pi.ParameterType)) {
 				pars.Add (new TrampolineParameterInfo (NativeHandleType, safe_name));
 				if (BindThirdPartyLibrary || HasNativeObjectFactory (pi.ParameterType))
-					invoke.AppendFormat ("Runtime.{2}<{0}> ({1}, false)!", pi.ParameterType, safe_name, NativeObjectFactoryMethod (pi.ParameterType));
+					invoke.AppendFormat ("Runtime.{2}<{0}> ({1}, false)!", TypeManager.RenderType (pi.ParameterType), safe_name, NativeObjectFactoryMethod (pi.ParameterType));
 				else
 					invoke.AppendFormat ("{1} == IntPtr.Zero ? null! : new {0} ({1}, false)", pi.ParameterType, safe_name);
 				continue;

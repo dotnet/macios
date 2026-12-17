@@ -54,6 +54,13 @@ namespace GeneratorTests {
 
 			var trampoline = bgen.ApiAssembly.MainModule.GetType ("ObjCRuntime", "Trampolines").NestedTypes.Single (v => v.Name == "SDFactoryCallback");
 			bgen.AssertApiCallsMethod (trampoline.Methods.Single (v => v.Name == "Invoke"), "GetCreatableNativeObject", "Callback parameters");
+			var arrayTrampoline = bgen.ApiAssembly.MainModule.GetType ("ObjCRuntime", "Trampolines").NestedTypes.Single (v => v.Name == "SDFactoryArrayCallback");
+			var arrayInvoke = arrayTrampoline.Methods.Single (v => v.Name == "Invoke");
+			Assert.That (arrayInvoke.ReturnType.FullName, Is.EqualTo ("ObjCRuntime.NativeHandle"), "Unmanaged array return type");
+			bgen.AssertApiCallsMethod (arrayInvoke, "FromNSObjects", "Callback array return");
+			bgen.AssertApiCallsMethod (arrayInvoke, "RetainAndAutoreleaseNSObject", "Callback array ownership");
+			var genericTrampoline = bgen.ApiAssembly.MainModule.GetType ("ObjCRuntime", "Trampolines").NestedTypes.Single (v => v.Name == "SDGenericFactoryCallback");
+			bgen.AssertApiCallsMethod (genericTrampoline.Methods.Single (v => v.Name == "Invoke"), "GetCreatableNativeObject", "Closed generic callback parameter");
 
 			var calls = bgen.ApiAssembly.MainModule.GetTypes ().SelectMany (v => v.Methods)
 				.Where (v => v.HasBody && v.Name != "get_Inherited").SelectMany (v => v.Body.Instructions)

@@ -10,6 +10,8 @@ using ObjCRuntime;
 namespace NativeFactories {
 	delegate void FactoryCallback (CGPath path, CGPath [] paths, ref CGPath result);
 	delegate void PartialFactoryCallback (DispatchData data, DispatchData [] values, ref DispatchData result);
+	delegate CGPath [] FactoryArrayCallback ();
+	delegate void GenericFactoryCallback (GenericForeignWrapper<int> value);
 
 	[BaseType (typeof (NSObject))]
 	interface Consumer {
@@ -27,6 +29,12 @@ namespace NativeFactories {
 
 		[Export ("callback:")]
 		void SetCallback (FactoryCallback callback);
+
+		[Export ("arrayCallback:")]
+		void SetArrayCallback (FactoryArrayCallback callback);
+
+		[Export ("genericCallback:")]
+		void SetGenericCallback (GenericFactoryCallback callback);
 
 		[Export ("foreign")]
 		ForeignWrapper Foreign { get; }

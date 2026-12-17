@@ -102,6 +102,8 @@ public class NativeObjectFactoryTests {
 				public T Parameter;
 			}
 			public class Constrained<T> where T : ObjCRuntime.INativeObject, ObjCRuntime.ICreatableNativeObject<T> { }
+			public delegate ThirdParty.Native[] FactoryArrayCallback ();
+			public delegate ThirdParty.Native[]? NullableFactoryArrayCallback ();
 			""", runtimeReference, EmitReference (wrappers));
 	});
 
@@ -276,6 +278,27 @@ public class NativeObjectFactoryTests {
 		AssertGeneratedExpressionCompiles (conversion!);
 		var parameter = new DelegateParameter (0, type, "ptr");
 		Assert.Contains ("NSArray.ArrayFromHandle", Text (GetTrampolineInvokeArgument ("Callback", parameter)));
+	}
+
+	[Theory]
+	[InlineData (false)]
+	[InlineData (true)]
+	public void CompilesFactoryArrayCallbackReturn (bool nullable)
+	{
+		var type = GetTypeInfo (nullable ? "NullableFactoryArrayCallback" : "FactoryArrayCallback");
+		var conversion = GetTrampolineInvokeReturnType (type, "retval");
+		Assert.NotNull (conversion);
+		Assert.Equal ("retval is null ? global::ObjCRuntime.NativeHandle.Zero : global::ObjCRuntime.Runtime.RetainAndAutoreleaseNSObject(global::Foundation.NSArray.FromNSObjects(retval))",
+			Text (conversion));
+		var method = ((Microsoft.CodeAnalysis.CSharp.Syntax.MethodDeclarationSyntax) GetTrampolineInvokeSignature (type))
+			.WithBody (Block (ParseStatement ("var retval = Callback ();"), ReturnStatement (conversion)));
+		AssertGeneratedSourceCompiles ($$"""
+			public static class Generated {
+				static {{type.Delegate!.ReturnType.GetIdentifierSyntax ()}} Callback () => {{(nullable ? "null" : "[]")}};
+				[System.Runtime.InteropServices.UnmanagedCallersOnly]
+				{{Text (method)}}
+			}
+			""");
 	}
 
 	[Fact]

@@ -251,9 +251,11 @@ public class NativeObjectFactoryTests {
 		}
 	}
 
-	[TestCase (false)]
-	[TestCase (true)]
-	public void GeneratedBridgeCallsSourceFactory (bool generic)
+	[TestCase (false, false, false)]
+	[TestCase (true, false, false)]
+	[TestCase (true, true, false)]
+	[TestCase (true, true, true)]
+	public void GeneratedBridgeCallsSourceFactory (bool generic, bool closedSelf, bool constructorFallback)
 	{
 		using var module = CreateModule ();
 		using var corlib = CreateCorlib (module.AssemblyResolver);
@@ -267,22 +269,34 @@ public class NativeObjectFactoryTests {
 		if (generic) {
 			type.GenericParameters.Add (new GenericParameter ("T", type));
 			var instance = new GenericInstanceType (type);
-			instance.GenericArguments.Add (type.GenericParameters [0]);
+			instance.GenericArguments.Add (closedSelf ? module.TypeSystem.Int32 : type.GenericParameters [0]);
 			self = instance;
 		}
 		var iface = AddInterface (type, self);
 		var factory = AddFactory (type, self, iface, true);
+		var ctor = constructorFallback ? AddMethod (type, ".ctor", module.TypeSystem.Void,
+			MethodAttributes.Public | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName,
+			module.Types.Single (v => v.Name == "NativeHandle"), module.TypeSystem.Boolean) : null;
 		var config = CreateConfiguration (module, corlib);
 		var rewriter = new AppBundleRewriter (config);
 		rewriter.SetCurrentAssembly (module.Assembly);
 
-		Assert.That (rewriter.ImplementConstructINativeObjectFactoryMethod (config.DerivedLinkContext, type, null), Is.True, "Generated");
+		Assert.That (rewriter.ImplementConstructINativeObjectFactoryMethod (config.DerivedLinkContext, type, ctor), Is.True, "Generated");
 		var bridge = type.Methods.Single (v => v.Name == "_Xamarin_ConstructINativeObject");
-		Assert.That (bridge.Body.Instructions.Select (v => v.OpCode), Does.Not.Contain (OpCodes.Newobj), "No duplicate constructor reference");
-		var call = (MethodReference) bridge.Body.Instructions.Single (v => v.OpCode == OpCodes.Call).Operand;
+		Assert.That (bridge.Body.Instructions.Count (v => v.OpCode == OpCodes.Newobj), Is.EqualTo (constructorFallback ? 1 : 0), "Constructor fallback only when available");
+		var call = (MethodReference) bridge.Body.Instructions.Single (v => v.OpCode == OpCodes.Call && ((MethodReference) v.Operand).Name == factory.Name).Operand;
 		Assert.That (call.Name, Is.EqualTo (factory.Name), "Source factory call");
 		Assert.That (call.DeclaringType.FullName, Is.EqualTo (self.FullName), "Generic self arguments");
 		Assert.That (call.Resolve (), Is.SameAs (factory), "Resolved source factory");
+		if (closedSelf) {
+			Assert.That (bridge.Body.Instructions.Where (v => v.OpCode == OpCodes.Ldtoken).Select (v => ((TypeReference) v.Operand).FullName),
+				Is.EqualTo (new [] { type.CreateGenericInstanceType (type.GenericParameters.ToArray ()).FullName, self.FullName }), "Compare actual and supported closed types");
+			var fallback = (Instruction) bridge.Body.Instructions.Single (v => v.OpCode == OpCodes.Brfalse || v.OpCode == OpCodes.Brfalse_S).Operand;
+			Assert.That (bridge.Body.Instructions.SkipWhile (v => v != fallback).Any (v => v.OpCode == OpCodes.Newobj),
+				Is.EqualTo (constructorFallback), "Other instantiations retain the existing fallback");
+			if (!constructorFallback)
+				Assert.That (fallback.Next.OpCode, Is.EqualTo (OpCodes.Ldnull), "Unsupported instantiations use the runtime's missing-constructor error");
+		}
 		bridge.Name = "ObjCRuntime.INativeObject._Xamarin_ConstructINativeObject";
 		bridge.IsPrivate = true;
 		Assert.That (rewriter.ImplementConstructINativeObjectFactoryMethod (config.DerivedLinkContext, type, null), Is.False, "Existing override is retained");

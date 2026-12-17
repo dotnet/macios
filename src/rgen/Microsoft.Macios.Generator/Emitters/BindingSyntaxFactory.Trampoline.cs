@@ -38,6 +38,13 @@ static partial class BindingSyntaxFactory {
 			{ IsArray: true, ArrayElementTypeIsWrapped: true }
 				=> RetainAndAutoreleaseNSObject ([Argument(NSArrayFromNSObjects ([Argument (IdentifierName (auxVariableName))]))]),
 			
+			{ IsArray: true, ArrayElementIsCreatableNativeObject: true }
+				=> ConditionalExpression (
+					IsPatternExpression (IdentifierName (auxVariableName),
+						ConstantPattern (LiteralExpression (SyntaxKind.NullLiteralExpression))),
+					MemberAccessExpression (SyntaxKind.SimpleMemberAccessExpression, NativeHandle, IdentifierName ("Zero")),
+					RetainAndAutoreleaseNSObject ([Argument (NSArrayFromNSObjects ([Argument (IdentifierName (auxVariableName))]))])),
+
 			// Runtime.RetainAndAutoreleaseNativeObject (auxVariable)
 			{ IsArray: false, IsINativeObject: true, IsNSObject: false, IsInterface: false}
 				=> RetainAndAutoreleaseNativeObject ([Argument(IdentifierName (auxVariableName))]),

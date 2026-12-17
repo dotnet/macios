@@ -2199,24 +2199,45 @@ namespace Xamarin.Linker {
 					v.Name == "Create" && Inflate (declaringType, v.DeclaringType).FullName == contract.FullName))
 					?? candidates.SingleOrDefault (method => method.IsPublic && method.Name == "Create");
 			}
+		}
 
-			static IEnumerable<TypeReference> EnumerateInterfaces (TypeReference reference)
-			{
-				var pending = new Queue<TypeReference> ();
-				var seen = new HashSet<string> ();
-				pending.Enqueue (reference);
-				while (pending.Count > 0) {
-					var current = pending.Dequeue ();
-					if (!seen.Add (current.FullName))
-						continue;
-					yield return current;
-					foreach (var implementation in current.Resolve ().Interfaces)
-						pending.Enqueue (Inflate (current, implementation.InterfaceType));
-				}
+		static IEnumerable<TypeReference> EnumerateInterfaces (TypeReference reference)
+		{
+			var pending = new Queue<TypeReference> ();
+			var seen = new HashSet<string> ();
+			pending.Enqueue (reference);
+			while (pending.Count > 0) {
+				var current = pending.Dequeue ();
+				if (!seen.Add (current.FullName))
+					continue;
+				yield return current;
+				var definition = current.Resolve ();
+				foreach (var implementation in definition.Interfaces)
+					pending.Enqueue (Inflate (current, implementation.InterfaceType));
+				if (definition.BaseType is not null)
+					pending.Enqueue (Inflate (current, definition.BaseType));
 			}
+		}
 
-			static TypeReference Inflate (TypeReference declaringType, TypeReference reference)
-				=> declaringType is GenericInstanceType genericType ? TypeReferenceExtensions.InflateGenericType (genericType, reference) : reference;
+		static TypeReference Inflate (TypeReference declaringType, TypeReference reference)
+			=> declaringType is GenericInstanceType genericType ? TypeReferenceExtensions.InflateGenericType (genericType, reference) : reference;
+
+		static IEnumerable<(TypeReference Type, MethodDefinition Factory)> FindClosedINativeObjectFactories (TypeDefinition type)
+		{
+			if (!type.HasGenericParameters || type.IsValueType)
+				yield break;
+
+			var seen = new HashSet<string> ();
+			foreach (var contract in EnumerateInterfaces (type).OfType<GenericInstanceType> ()) {
+				if (!contract.ElementType.Is ("ObjCRuntime", "ICreatableNativeObject`1") || contract.GenericArguments.Count != 1)
+					continue;
+				var self = contract.GenericArguments [0];
+				if (self.ContainsGenericParameter || self.Resolve () != type || !seen.Add (self.FullName))
+					continue;
+				var factory = FindINativeObjectFactory (self);
+				if (factory is not null)
+					yield return (self, factory);
+			}
 		}
 
 		internal void EmitINativeObjectFactoryCall (ILProcessor il, TypeReference type, MethodReference sourceFactory)
@@ -2318,7 +2339,8 @@ namespace Xamarin.Linker {
 			// If the type is a subclass of NSObject, we prefer the NSObject "IntPtr" constructor
 			MethodReference? nsobjectConstructor = type.IsNSObject (context) ? AppBundleRewriter.FindNSObjectConstructor (type) : null;
 			MethodReference? sourceFactory = nsobjectConstructor is null ? FindINativeObjectFactory (type) : null;
-			if (nsobjectConstructor is null && sourceFactory is null && ctor is null)
+			var closedFactories = nsobjectConstructor is null && sourceFactory is null ? FindClosedINativeObjectFactories (type).ToArray () : [];
+			if (nsobjectConstructor is null && sourceFactory is null && ctor is null && closedFactories.Length == 0)
 				return false;
 
 			// Make sure the type implements INativeObject, otherwise we can't override the _Xamarin_ConstructINativeObject method from it.
@@ -2330,6 +2352,25 @@ namespace Xamarin.Linker {
 			abr.INativeObject__Xamarin_ConstructINativeObject.Resolve ().IsPublic = true;
 			createInstanceMethod.Overrides.Add (abr.INativeObject__Xamarin_ConstructINativeObject);
 			var body = createInstanceMethod.CreateBody (out var il);
+
+			if (closedFactories.Length > 0) {
+				var currentType = new VariableDefinition (abr.System_RuntimeTypeHandle);
+				body.Variables.Add (currentType);
+				il.Emit (OpCodes.Ldtoken, type.CreateGenericInstanceType (type.GenericParameters.ToArray ()));
+				il.Emit (OpCodes.Stloc, currentType);
+				foreach (var (self, factory) in closedFactories) {
+					var next = il.Create (OpCodes.Nop);
+					il.Emit (OpCodes.Ldloca, currentType);
+					il.Emit (OpCodes.Ldtoken, CurrentAssembly.MainModule.ImportReference (self));
+					il.Emit (OpCodes.Call, abr.RuntimeTypeHandle_Equals);
+					il.Emit (OpCodes.Brfalse, next);
+					il.Emit (OpCodes.Ldarg, nativeHandleParameter);
+					il.Emit (OpCodes.Ldarg, ownsParameter);
+					EmitINativeObjectFactoryCall (il, self, factory);
+					il.Emit (OpCodes.Ret);
+					il.Append (next);
+				}
+			}
 
 			if (nsobjectConstructor is not null) {
 				// var instance = new TypeA (nativeHandle);
@@ -2381,7 +2422,8 @@ namespace Xamarin.Linker {
 				il.Emit (OpCodes.Newobj, ctor);
 				il.Emit (OpCodes.Ret);
 			} else {
-				throw new UnreachableException ();
+				il.Emit (OpCodes.Ldnull);
+				il.Emit (OpCodes.Ret);
 			}
 
 			body.FinalizeGeneratedBody ();

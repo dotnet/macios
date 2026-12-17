@@ -57,6 +57,18 @@ namespace Xamarin.Tests {
 							=> new DirectWrapper (handle, owns, 1);
 					}
 
+					public sealed class ClosedSelfWrapper<T> : INativeObject, ICreatableNativeObject<ClosedSelfWrapper<int>> {
+						public NativeHandle Handle { get; }
+						public bool Owns { get; }
+						private ClosedSelfWrapper (NativeHandle handle, bool owns, int marker)
+						{
+							Handle = handle;
+							Owns = owns;
+						}
+						static ClosedSelfWrapper<int> ICreatableNativeObject<ClosedSelfWrapper<int>>.Create (NativeHandle handle, bool owns)
+							=> new ClosedSelfWrapper<int> (handle, owns, 1);
+					}
+
 					public abstract class FactoryBase<T> : INativeObject, ICreatableNativeObject<T> where T : FactoryBase<T>, new () {
 						public NativeHandle Handle { get; private set; }
 						public bool Owns { get; private set; }
@@ -118,9 +130,14 @@ namespace Xamarin.Tests {
 							var inherited = Runtime.GetINativeObject<InheritedWrapper> (handle, owns);
 							if (inherited is null || inherited.Handle != handle || inherited.Owns != owns)
 								throw new InvalidOperationException ("The inherited cross-assembly factory was not called correctly.");
+							var closed = Runtime.GetINativeObject<ClosedSelfWrapper<int>> (handle, owns);
+							if (closed is null || closed.Handle != handle || closed.Owns != owns)
+								throw new InvalidOperationException ("The closed-self factory was not called correctly.");
 						}
 						if (Runtime.GetCreatableNativeObject<DirectWrapper> (IntPtr.Zero, false) is not null)
 							throw new InvalidOperationException ("A zero handle must return null.");
+						if (Runtime.GetINativeObject<ClosedSelfWrapper<int>> (IntPtr.Zero, false) is not null)
+							throw new InvalidOperationException ("A zero handle must not call the closed-self factory.");
 						using var receiver = new FactoryReceiver ();
 						var selector = Selector.GetHandle ("accept:inherited:ref:inheritedRef:out:inheritedOut:");
 						foreach (var input in new [] { handle, IntPtr.Zero }) {

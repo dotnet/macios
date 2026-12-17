@@ -718,10 +718,53 @@ namespace Test {
 			BuildFile (Profile.iOS, "generic-type-nsobject.cs");
 		}
 
-		[Test]
-		public void BindAsTests ()
+		[TestCase (Profile.iOS)]
+		[TestCase (Profile.tvOS)]
+		[TestCase (Profile.macOSMobile)]
+		[TestCase (Profile.MacCatalyst)]
+		public void BindAsTests (Profile profile)
 		{
-			BuildFile (Profile.iOS, "bindastests.cs");
+			var bgen = BuildFile (profile, "bindastests.cs");
+			bgen.AssertNoWarnings ();
+			var type = bgen.ApiAssembly.MainModule.GetType ("BindAsTests", "MyFooClass");
+			var conversions = new Dictionary<string, string> {
+				{ "BoolMethod", "ToNullableBool" },
+				{ "IntMethod", "ToNullableInt32" },
+				{ "SbyteMethod", "ToNullableSByte" },
+				{ "BoolMethodS", "ToNullableBool" },
+				{ "IntMethodS", "ToNullableInt32" },
+				{ "SbyteMethodS", "ToSByte" },
+				{ "get_BoolProperty", "ToNullableBool" },
+				{ "get_DoubleProperty", "ToNullableDouble" },
+				{ "get_LongProperty", "ToInt64" },
+				{ "get_ScrollEnum2", "ToInt32" },
+				{ "GetScrollEnum2", "ToInt32" },
+				{ "GetScrollEnumNullable2", "ToNullableInt32" },
+				{ "CreateInt", "ToInt32" },
+				{ "CreateNullableInt", "ToNullableInt32" },
+				{ "CreateNullableScroll", "ToNullableInt32" },
+			};
+			foreach (var method in type.Methods.Where (v => conversions.ContainsKey (v.Name))) {
+				bgen.AssertApiCallsMethod (method, conversions [method.Name], method.Name);
+				Assert.That (method.Body.Instructions.Any (v => v.Operand is MethodReference called && called.Name == "GetNSObject"), Is.False, method.Name + " must not create an NSNumber wrapper");
+			}
+			foreach (var name in conversions.Keys)
+				Assert.That (type.Methods.Any (v => v.Name == name), Is.True, name);
+			var floats = type.Methods.Single (v => v.Name == "GetFloats");
+			Assert.That (floats.Body.Instructions.Any (v => v.Operand is MethodReference called && called.DeclaringType.FullName == "Foundation.NSNumber" && called.Name == "ToFloat"), Is.True, "Array conversion must use NSNumber.ToFloat");
+			foreach (var name in new [] { "CreateInt", "CreateNullableInt", "CreateNullableScroll" }) {
+				var method = type.Methods.Single (v => v.Name == name);
+				var handlers = method.Body.ExceptionHandlers.Where (v => v.HandlerType == ExceptionHandlerType.Finally).ToArray ();
+				Assert.That (handlers, Is.Not.Empty, name + " must release its owned result in a finally block");
+				foreach (var handler in handlers) {
+					var instructions = method.Body.Instructions.SkipWhile (v => v != handler.HandlerStart).TakeWhile (v => v != handler.HandlerEnd).ToArray ();
+					Assert.That (instructions.Any (v =>
+						v.OpCode == OpCodes.Ldstr && Equals (v.Operand, "release") &&
+						v.Next.Operand is MethodReference selector && selector.DeclaringType.FullName == "ObjCRuntime.Selector" && selector.Name == "GetHandle" &&
+						v.Next.Next.Operand is MethodReference send && send.Name == "void_objc_msgSend" &&
+						instructions.Contains (v.Next.Next)), Is.True, name + " must send release inside its finally handler");
+				}
+			}
 		}
 
 		[Test]
@@ -912,6 +955,19 @@ namespace Test {
 			bgen.CreateTemporaryBinding ();
 			bgen.AssertExecute ("build");
 			bgen.AssertNoWarnings ();
+		}
+
+		[Test]
+		[TestCase (Profile.iOS)]
+		public void AsyncWrappersIgnoreDuplicateCompletion (Profile profile)
+		{
+			var bgen = BuildFile (profile, "async-duplicate-completion.cs");
+			var contents = File.ReadAllText (Path.Combine (bgen.TmpDirectory!, "AsyncDuplicateCompletion", "AsyncMethods.g.cs"));
+			Assert.That (contents, Does.Contain ("tcs.TrySetResult (true);"), "No result");
+			Assert.That (contents, Does.Contain ("tcs.TrySetResult (obj_!);"), "Single result");
+			Assert.That (contents, Does.Contain ("tcs.TrySetResult (new Tuple<bool,NSError"), "Boolean and error result");
+			Assert.That (contents, Does.Contain ("tcs.TrySetResult (new MultipleResults ("), "Multiple results");
+			Assert.That (contents, Does.Contain ("tcs.TrySetException (new NSErrorException"), "Error");
 		}
 
 		[Test]
@@ -1251,6 +1307,26 @@ namespace Test {
 			var nothing = bgen.ApiAssembly.MainModule.GetType ("NS", "NoSnippet").Methods.First ((v) => v.Name == "Nothing");
 			Assert.That (nothing, Is.Not.Null, "NoSnippet");
 			Assert.That (IsOptimizable (nothing), Is.True, "Nothing/Optimizable");
+		}
+
+		[Test]
+		[TestCase (Profile.macOSMobile)]
+		[TestCase (Profile.iOS)]
+		public void ConstructorSnippets (Profile profile)
+		{
+			var bgen = BuildFile (profile, "snippet-attributes.cs");
+			var resolver = (BaseAssemblyResolver) bgen.ApiAssembly.MainModule.AssemblyResolver;
+			resolver.AddSearchDirectory (Configuration.GetRefDirectory (profile.AsPlatform ()));
+
+			foreach (var optimizable in new [] { false, true }) {
+				var type = bgen.ApiAssembly.MainModule.GetType ("NS", optimizable ? "ConstructorOptimizable" : "ConstructorNotOptimizable");
+				var constructors = type.Methods.Where (v => v.IsConstructor && !v.IsStatic).ToArray ();
+				Assert.That (constructors.Length, Is.EqualTo (6), type.Name);
+				foreach (var constructor in constructors) {
+					Assert.That (constructor.Body.Instructions.Count (v => v.OpCode == OpCodes.Ldstr && Equals (v.Operand, "Constructor!")), Is.EqualTo (1), constructor.FullName);
+					Assert.That (IsOptimizable (constructor), Is.EqualTo (optimizable), constructor.FullName + "/Optimizable");
+				}
+			}
 		}
 
 		[Test]
@@ -2044,8 +2120,23 @@ namespace Test {
 		public void AvailabilityAttributes (Profile profile)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
-			var bgen = BuildFile (profile, "availability-attributes.cs");
+			var bgen = BuildFile (profile, true, true, "availability-attributes.cs");
 			bgen.AssertNoWarnings ();
+
+			bgen.AssertMethod ("NS.PartiallyOniOSSmartEnumExtensions", "get_EverywhereField");
+			if (profile == Profile.iOS) {
+				bgen.AssertNoType ("NS.NotOniOS");
+				bgen.AssertType ("NS.PartiallyOniOS");
+				bgen.AssertNoMethod ("NS.PartiallyOniOS", "NotOniOSMethod");
+				bgen.AssertNoMethod ("NS.PartiallyOniOSSmartEnumExtensions", "get_NotOniOSField");
+			} else {
+				bgen.AssertType ("NS.NotOniOS");
+				bgen.AssertMethod ("NS.NotOniOS", "OnlyNotOniOS");
+				bgen.AssertType ("NS.PartiallyOniOS");
+				bgen.AssertMethod ("NS.PartiallyOniOS", "NotOniOSMethod");
+				bgen.AssertApiCallsMethod ("NS", "PartiallyOniOSSmartEnumExtensions", "GetConstant", "get_NotOniOSField", "GetConstant");
+				bgen.AssertApiCallsMethod ("NS", "PartiallyOniOSSmartEnumExtensions", "GetValue", "get_NotOniOSField", "GetValue");
+			}
 		}
 
 		[Test]
@@ -2108,6 +2199,34 @@ namespace Test {
 
 			// Method with mixed nullable/non-nullable Action parameter
 			Assert.That (contents, Does.Contain ("Action<NSObject?, NSError>"), "DoSomethingElse should have mixed nullability in method parameter");
+
+			Assert.That (contents, Does.Contain ("Action<string?>"), "Prompt should allow a null completion result");
+			Assert.That (contents, Does.Contain ("ThrowArgumentNullException (nameof (prompt))"), "Required method arguments must still reject null");
+			var stringInvoker = bgen.ApiAssembly.MainModule.GetType ("ObjCRuntime", "Trampolines").NestedTypes
+				.Where (v => v.Name.StartsWith ("NID", StringComparison.Ordinal))
+				.SelectMany (v => v.Methods)
+				.Single (v => v.Name == "Invoke" && v.Parameters.Count == 1 && v.Parameters [0].ParameterType.FullName == "System.String");
+			Assert.That (stringInvoker.Body.Instructions
+				.Where (v => v.Operand is MethodReference)
+				.Select (v => ((MethodReference) v.Operand).Name),
+				Does.Not.Contain ("ThrowArgumentNullException"), "The native completion handler must accept null when the user cancels");
+
+			var callbackInvoker = bgen.ApiAssembly.MainModule.GetType ("ObjCRuntime", "Trampolines").NestedTypes
+				.Single (v => v.Name == "NIDRequiredCompletionCallback").Methods.Single (v => v.Name == "Invoke");
+			Assert.That (callbackInvoker.Body.Instructions
+				.Where (v => v.Operand is MethodReference)
+				.Select (v => ((MethodReference) v.Operand).Name),
+				Does.Contain ("ThrowArgumentNullException"), "Required nested callbacks must still reject null");
+
+			var namedStringInvoker = bgen.ApiAssembly.MainModule.GetType ("ObjCRuntime", "Trampolines").NestedTypes
+				.Single (v => v.Name == "NIDStringCompletionCallback").Methods.Single (v => v.Name == "Invoke");
+			Assert.That (namedStringInvoker.Body.Instructions
+				.Where (v => v.OpCode == OpCodes.Ldstr)
+				.Select (v => (string) v.Operand),
+				Is.EqualTo (new [] { "requiredText" }), "Named callbacks must reject null only for required string parameters");
+			Assert.That (namedStringInvoker.Body.Instructions
+				.Count (v => v.Operand is MethodReference method && method.Name == "ThrowArgumentNullException"),
+				Is.EqualTo (1), "Named callbacks must retain their required string null check");
 
 			// Async method: completion handler with nullable NSError should generate Tuple<bool,NSError?>
 			Assert.That (contents, Does.Contain ("Action<bool, NSError?>"), "ConfirmAcquired should have nullable NSError in method parameter");

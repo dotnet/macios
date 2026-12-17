@@ -3,68 +3,98 @@ using AVFoundation;
 
 namespace ShazamKit {
 
+	/// <summary>Enumerates the errors reported by ShazamKit.</summary>
 	[Native]
-	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+	[iOS (15, 0), TV (15, 0)]
 	[ErrorDomain ("SHErrorDomain")]
 	public enum SHErrorCode : long {
+		/// <summary>The audio format is invalid.</summary>
 		InvalidAudioFormat = 100,
+		/// <summary>The audio has a discontinuity.</summary>
 		AudioDiscontinuity = 101,
+		/// <summary>The signature is invalid.</summary>
 		SignatureInvalid = 200,
+		/// <summary>The duration of the signature is invalid.</summary>
 		SignatureDurationInvalid = 201,
+		/// <summary>The attempt to find a match failed.</summary>
 		MatchAttemptFailed = 202,
+		/// <summary>The custom catalog is invalid.</summary>
 		CustomCatalogInvalid = 300,
+		/// <summary>The URL of the custom catalog is invalid.</summary>
 		CustomCatalogInvalidURL = 301,
+		/// <summary>Syncing with the media library failed.</summary>
 		MediaLibrarySyncFailed = 400,
+		/// <summary>An internal error occurred.</summary>
 		InternalError = 500,
+		/// <summary>Fetching the media item failed.</summary>
 		MediaItemFetchFailed = 600,
 	}
 
-	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+	/// <summary>Enumerates the properties of a media item.</summary>
+	[iOS (15, 0), TV (15, 0)]
 	[Static]
 	enum SHMediaItemProperty {
+		/// <summary>The Shazam ID.</summary>
 		[Field ("SHMediaItemShazamID")]
 		ShazamId,
+		/// <summary>The title.</summary>
 		[Field ("SHMediaItemTitle")]
 		Title,
+		/// <summary>The subtitle.</summary>
 		[Field ("SHMediaItemSubtitle")]
 		Subtitle,
+		/// <summary>The artist.</summary>
 		[Field ("SHMediaItemArtist")]
 		Artist,
+		/// <summary>The URL of the web page for the item.</summary>
 		[Field ("SHMediaItemWebURL")]
 		WebUrl,
+		/// <summary>The Apple Music ID.</summary>
 		[Field ("SHMediaItemAppleMusicID")]
 		AppleMusicId,
+		/// <summary>The Apple Music URL.</summary>
 		[Field ("SHMediaItemAppleMusicURL")]
 		AppleMusicUrl,
+		/// <summary>The URL of the artwork.</summary>
 		[Field ("SHMediaItemArtworkURL")]
 		ArtworkUrl,
+		/// <summary>The URL of the video.</summary>
 		[Field ("SHMediaItemVideoURL")]
 		VideoUrl,
+		/// <summary>Whether the item has explicit content.</summary>
 		[Field ("SHMediaItemExplicitContent")]
 		ExplicitContent,
+		/// <summary>The genres.</summary>
 		[Field ("SHMediaItemGenres")]
 		Genres,
+		/// <summary>The International Standard Recording Code (ISRC).</summary>
 		[Field ("SHMediaItemISRC")]
 		Isrc,
+		/// <summary>The offset of the match in the reference signature.</summary>
 		[Field ("SHMediaItemMatchOffset")]
 		MatchOffset,
+		/// <summary>The frequency skew of the match.</summary>
 		[Field ("SHMediaItemFrequencySkew")]
 		FrequencySkew,
-		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+		/// <summary>The time ranges of the reference signature that the item's metadata applies to.</summary>
+		[TV (16, 0), iOS (16, 0)]
 		[Field ("SHMediaItemTimeRanges")]
 		TimeRanges,
-		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+		/// <summary>The frequency skew ranges of the reference signature that the item's metadata applies to.</summary>
+		[TV (16, 0), iOS (16, 0)]
 		[Field ("SHMediaItemFrequencySkewRanges")]
 		FrequencySkewRanges,
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		/// <summary>The creation date.</summary>
+		[TV (17, 0), iOS (17, 0)]
 		[Field ("SHMediaItemCreationDate")]
 		CreationDate,
+		/// <summary>The confidence of the match.</summary>
 		[TV (18, 4), Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4)]
 		[Field ("SHMediaItemConfidence")]
 		Confidence,
 	}
 
-	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+	[iOS (15, 0), TV (15, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SHCatalog {
@@ -75,7 +105,7 @@ namespace ShazamKit {
 		double MaximumQuerySignatureDuration { get; }
 	}
 
-	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+	[iOS (15, 0), TV (15, 0)]
 	[BaseType (typeof (SHCatalog))]
 	interface SHCustomCatalog {
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
@@ -105,7 +135,7 @@ namespace ShazamKit {
 		NSData DataRepresentation { get; }
 	}
 
-	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+	[iOS (15, 0), TV (15, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SHMatch : NSSecureCoding {
@@ -116,7 +146,7 @@ namespace ShazamKit {
 		SHSignature QuerySignature { get; }
 	}
 
-	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+	[iOS (15, 0), TV (15, 0)]
 	[BaseType (typeof (SHMediaItem))]
 	[DisableDefaultCtor]
 	interface SHMatchedMediaItem : NSSecureCoding {
@@ -134,7 +164,7 @@ namespace ShazamKit {
 		float Confidence { get; }
 	}
 
-	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+	[iOS (15, 0), TV (15, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SHMediaItem : NSSecureCoding, NSCopying {
@@ -199,20 +229,20 @@ namespace ShazamKit {
 		[Export ("objectForKeyedSubscript:")]
 		NSObject GetObject (string key);
 
-		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+		[TV (16, 0), iOS (16, 0)]
 		[Export ("timeRanges", ArgumentSemantic.Strong)]
 		SHRange [] TimeRanges { get; }
 
-		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+		[TV (16, 0), iOS (16, 0)]
 		[Export ("frequencySkewRanges", ArgumentSemantic.Strong)]
 		SHRange [] FrequencySkewRanges { get; }
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[NullAllowed, Export ("creationDate", ArgumentSemantic.Strong)]
 		NSDate CreationDate { get; }
 	}
 
-	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+	[iOS (15, 0), TV (15, 0)]
 	[Deprecated (PlatformName.MacOSX, 14, 0, message: "Use SHLibrary instead.")]
 	[Deprecated (PlatformName.iOS, 17, 0, message: "Use SHLibrary instead.")]
 	[Deprecated (PlatformName.TvOS, 17, 0, message: "Use SHLibrary instead.")]
@@ -229,7 +259,7 @@ namespace ShazamKit {
 		void Add (SHMediaItem [] mediaItems, Action<NSError> completionHandler);
 	}
 
-	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+	[iOS (15, 0), TV (15, 0)]
 	[BaseType (typeof (NSObject))]
 	interface SHSession {
 		[Export ("catalog", ArgumentSemantic.Strong)]
@@ -252,7 +282,7 @@ namespace ShazamKit {
 		void Match (SHSignature signature);
 	}
 
-	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+	[iOS (15, 0), TV (15, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SHSignature : NSSecureCoding, NSCopying {
@@ -272,7 +302,7 @@ namespace ShazamKit {
 		SHSignature GetSignature (NSData dataRepresentation, [NullAllowed] out NSError error);
 	}
 
-	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+	[iOS (15, 0), TV (15, 0)]
 	[BaseType (typeof (NSObject))]
 	interface SHSignatureGenerator {
 		[Export ("appendBuffer:atTime:error:")]
@@ -282,14 +312,14 @@ namespace ShazamKit {
 		SHSignature Signature { get; }
 
 		[Static, Async]
-		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+		[TV (16, 0), iOS (16, 0)]
 		[Export ("generateSignatureFromAsset:completionHandler:")]
 		void GenerateSignature (AVAsset asset, Action<SHSignature, NSError> completionHandler);
 	}
 
 	interface ISHSessionDelegate { }
 
-	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+	[iOS (15, 0), TV (15, 0)]
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface SHSessionDelegate {
@@ -300,7 +330,7 @@ namespace ShazamKit {
 		void DidNotFindMatch (SHSession session, SHSignature signature, [NullAllowed] NSError error);
 	}
 
-	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+	[TV (16, 0), iOS (16, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SHRange : NSSecureCoding, NSCopying {

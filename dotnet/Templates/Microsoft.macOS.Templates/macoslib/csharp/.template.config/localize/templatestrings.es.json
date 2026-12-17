@@ -2,7 +2,7 @@
   "author": "Microsoft",
   "name": "Biblioteca de clases de macOS",
   "description": "Un proyecto para crear una biblioteca de clases de macOS de .NET",
-  "symbols/Framework/description": "The target framework for the project.",
-  "symbols/Framework/choices/net12.0-macos/description": "Target net12.0-macos",
-  "symbols/Framework/choices/net11.0-macos/description": "Target net11.0-macos"
+  "symbols/Framework/description": "Marco de destino del proyecto.",
+  "symbols/Framework/choices/net12.0-macos/description": "Destino net12.0-macos",
+  "symbols/Framework/choices/net11.0-macos/description": "Destino: net11.0-macos"
 }

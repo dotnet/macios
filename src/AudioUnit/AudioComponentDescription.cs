@@ -227,8 +227,14 @@ namespace AudioUnit {
 		MultiBandCompressor = 0x6d636d70, // 'mcmp'
 		/// <summary>A reverb that can simulate different spaces.</summary>
 		MatrixReverb = 0x6d726576, // 'mrev'
-		/// <summary>An audio unit that changes the pitch.</summary>
+#if !XAMCORE_5_0
+		/// <summary>The legacy pitch subtype value. Use <see cref="PitchShift" /> for the Apple pitch effect.</summary>
+		[Obsolete ("Use 'PitchShift' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		Pitch = 0x70697463, // 'pitc'
+#endif
+		/// <summary>An audio unit that changes the pitch.</summary>
+		PitchShift = 0x746d7074, // 'tmpt'
 		/// <summary>A filter that combines five filters (low, three mids and high).</summary>
 		AUFilter = 0x66696c74, // 'filt'
 		/// <summary>An audio unit that sends audio over the network, or to another app, to a <see cref="AudioTypeGenerator.NetReceive" /> audio unit.</summary>

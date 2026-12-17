@@ -17,6 +17,12 @@ using Xamarin.Tests;
 namespace Xamarin.MacDev.Tasks.Tests {
 	[TestFixture]
 	public class ThinMachOFilesTaskTests : TestBase {
+		[OneTimeSetUp]
+		public void RequireMacOS ()
+		{
+			Configuration.IgnoreIfNotOnMacOS ();
+		}
+
 		static void RunProcess (string filename, IList<string> arguments)
 		{
 			var rv = ExecutionHelper.Execute (filename, arguments, out var output, null, TimeSpan.FromSeconds (30));

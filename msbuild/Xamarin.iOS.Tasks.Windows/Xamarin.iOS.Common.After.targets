@@ -375,6 +375,8 @@ Copyright (C) 2011-2013 Xamarin. All rights reserved.
 			<TrimmerDefaultAction Condition="'$(TrimmerDefaultAction)' == ''">$(_TrimmerDefaultAction)</TrimmerDefaultAction>
 
 			<_RemoteExtraTrimmerArgs Condition="'$(_ExtraTrimmerArgs)' != ''">$(_ExtraTrimmerArgs.Replace('$(NetCoreRoot)', '$(_DotNetRootRemoteDirectory)'))</_RemoteExtraTrimmerArgs>
+			<!-- When the platform comes from a NuGet package, the SDK files are in the NuGet package root instead of the .NET root -->
+			<_RemoteExtraTrimmerArgs Condition="'$(_RemoteExtraTrimmerArgs)' != '' And '$(UsingApplePackageSdk)' == 'true' And '$(_XamarinSdkRootDirectory)' != ''">$(_RemoteExtraTrimmerArgs.Replace('$(_XamarinSdkRootDirectory)', '$(_XamarinSdkRootDirectoryOnMac)'))</_RemoteExtraTrimmerArgs>
 
 		</PropertyGroup>
 

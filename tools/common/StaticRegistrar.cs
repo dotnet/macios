@@ -5638,13 +5638,17 @@ namespace Registrar {
 			string native_return_type;
 			int first_parameter = 0;
 
-			if (is_stret && isVoid) {
+			if (is_stret && isVoid && method.Parameters [0].ParameterType.IsByReference) {
 				// The struct is returned using an 'out' parameter as the first parameter.
 				native_return_type = ToObjCParameterType (method.Parameters [0].ParameterType.GetElementType (), descriptiveMethodName, exceptions, method);
 				first_parameter = 1;
 			} else {
+				// Either the struct is returned, or the first parameter is a pointer to the memory for the struct
+				// ([Align] bindings), which is passed on to objc_msgSend[Super]_stret as-is.
 				native_return_type = ToObjCParameterType (method.ReturnType, descriptiveMethodName, exceptions, method);
 			}
+			// The objc_msgSendSuper[_stret] receiver comes after the pointer to the memory for the struct, if there is one.
+			var receiver_parameter = is_stret && isVoid ? 1 : 0;
 
 			signature.Append (native_return_type);
 			signature.Append (" ");
@@ -5706,8 +5710,8 @@ namespace Registrar {
 				sb.WriteLine ("@try {");
 				if (pinfo.EntryPoint is "objc_msgSendSuper" or "objc_msgSendSuper_stret") {
 					// A zero class means that the message is sent to the receiver itself (see the ObjCSuper (NSObject, bool) constructor).
-					var objcSuper = $"((struct objc_super *) {GetParamName (method, first_parameter)})";
-					var receiverType = ToObjCParameterType (method.Parameters [first_parameter].ParameterType, descriptiveMethodName, exceptions, method);
+					var objcSuper = $"((struct objc_super *) {GetParamName (method, receiver_parameter)})";
+					var receiverType = ToObjCParameterType (method.Parameters [receiver_parameter].ParameterType, descriptiveMethodName, exceptions, method);
 					sb.WriteLine ($"if ({objcSuper}->super_class == nil) {{");
 					WriteCall (pinfo.EntryPoint.Replace ("objc_msgSendSuper", "objc_msgSend"), $"({receiverType}) {objcSuper}->receiver");
 					sb.WriteLine ("} else {");
@@ -5724,15 +5728,15 @@ namespace Registrar {
 				sb.WriteLine ("}");
 				sb.WriteLine ();
 
-				void WriteCall (string entryPoint, string? firstArgument)
+				void WriteCall (string entryPoint, string? receiver)
 				{
-					if (!isVoid || is_stret)
+					if (!isVoid || first_parameter == 1)
 						sb.Write ("return ");
 					sb.Write ("((func_{0}) {1}) (", name, entryPoint);
 					for (int i = first_parameter; i < method.Parameters.Count; i++) {
 						if (i > first_parameter)
 							sb.Write (", ");
-						sb.Write (i == first_parameter && firstArgument is not null ? firstArgument : GetParamName (method, i));
+						sb.Write (i == receiver_parameter && receiver is not null ? receiver : GetParamName (method, i));
 					}
 					sb.WriteLine (");");
 				}

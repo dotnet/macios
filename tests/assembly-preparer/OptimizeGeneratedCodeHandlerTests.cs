@@ -223,8 +223,8 @@ public class OptimizeGeneratedCodeHandlerTests : BaseClass {
 		// Bindings send messages with 'new ObjCSuper (this, IsDirectBinding)' and objc_msgSendSuper. Nothing subclasses
 		// NSDate, so IsDirectBinding is known to be true for NSDate, and the optimizer turns this into a plain objc_msgSend
 		// call. MyUuid subclasses NSUuid, so IsDirectBinding isn't known for NSUuid, and the code must stay the same.
-		// IsDirectBinding is known to be true for MyWrapper too, but its method uses the address of the struct twice,
-		// so it must also stay the same.
+		// IsDirectBinding is known to be true for MyWrapper too, but its methods use the address of the struct twice, or
+		// branch into the code that would be changed, so they must also stay the same.
 		var code = @"
 		using System;
 		using System.Runtime.InteropServices;
@@ -248,6 +248,17 @@ public class OptimizeGeneratedCodeHandlerTests : BaseClass {
 				var objcSuper = new ObjCSuper (this, IsDirectBinding);
 				var address = &objcSuper;
 				return IntPtr_objc_msgSendSuper (address, Selector.GetHandle (""a"")) + IntPtr_objc_msgSendSuper (address, Selector.GetHandle (""b""));
+			}
+
+			[BindingImpl (BindingImplOptions.Optimizable)]
+			public unsafe IntPtr Loop (int count)
+			{
+				var objcSuper = new ObjCSuper (this, IsDirectBinding);
+				IntPtr rv;
+				do {
+					rv = IntPtr_objc_msgSendSuper (&objcSuper, Selector.GetHandle (""a""));
+				} while (--count > 0);
+				return rv;
 			}
 		}";
 
@@ -273,9 +284,11 @@ public class OptimizeGeneratedCodeHandlerTests : BaseClass {
 		Assert.That (uuidCalls, Does.Contain ("NativeHandle_objc_msgSendSuper"), "NSUuid");
 		Assert.That (uuidCalls, Does.Not.Contain ("NativeHandle_objc_msgSend"), "NSUuid");
 
-		var wrapperCalls = GetCalls ("Test", "MyWrapper", "ReusedAddress");
-		Assert.That (wrapperCalls, Does.Not.Contain ("get_IsDirectBinding"), "MyWrapper: IsDirectBinding inlined");
-		Assert.That (wrapperCalls, Does.Contain (".ctor"), "MyWrapper: ObjCSuper");
-		Assert.That (wrapperCalls, Does.Not.Contain ("IntPtr_objc_msgSend"), "MyWrapper");
+		foreach (var methodName in new [] { "ReusedAddress", "Loop" }) {
+			var wrapperCalls = GetCalls ("Test", "MyWrapper", methodName);
+			Assert.That (wrapperCalls, Does.Not.Contain ("get_IsDirectBinding"), $"MyWrapper.{methodName}: IsDirectBinding inlined");
+			Assert.That (wrapperCalls, Does.Contain (".ctor"), $"MyWrapper.{methodName}: ObjCSuper");
+			Assert.That (wrapperCalls, Does.Not.Contain ("IntPtr_objc_msgSend"), $"MyWrapper.{methodName}");
+		}
 	}
 }

@@ -226,20 +226,28 @@ public class NativeObjectHandleAnalyzer : DiagnosticAnalyzer {
 				}
 			}
 			// case 3
-			// Only accept this if the code can't leave the 'unsafe' block early (by returning, jumping or throwing), if the
-			// symbol isn't used in a lambda or a local function inside the 'unsafe' block, and if the symbol isn't assigned
-			// in or after the 'unsafe' block.
+			// Only accept this if the code can't leave the 'unsafe' block (by returning, jumping or throwing) after the symbol
+			// is used, if the symbol isn't used in a lambda or a local function inside the 'unsafe' block, and if the symbol
+			// isn't assigned before it's read after the 'unsafe' block.
 			var enclosingUnsafeStatement = memberAccess.Ancestors ().FirstOrDefault (v => v is UnsafeStatementSyntax or AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax) as UnsafeStatementSyntax;
 			if (!accessedAfter && enclosingUnsafeStatement?.Parent is BlockSyntax unsafeParentBlock) {
 				var controlFlowAnalysis = context.SemanticModel.AnalyzeControlFlow (enclosingUnsafeStatement);
-				var canLeaveEarly = controlFlowAnalysis is not { Succeeded: true, EndPointIsReachable: true } || !controlFlowAnalysis.ExitPoints.IsEmpty || enclosingUnsafeStatement.DescendantNodes ().Any (v => v is ThrowStatementSyntax or ThrowExpressionSyntax);
+				var canLeaveEarly = controlFlowAnalysis is not { Succeeded: true, EndPointIsReachable: true }
+					|| controlFlowAnalysis.ExitPoints.Any (v => v.SpanStart > memberAccess.SpanStart)
+					|| enclosingUnsafeStatement.DescendantNodes ().Any (v => v is ThrowStatementSyntax or ThrowExpressionSyntax && v.SpanStart > memberAccess.SpanStart);
 				var unsafeStatementIndex = unsafeParentBlock.Statements.IndexOf (enclosingUnsafeStatement);
-				if (!canLeaveEarly && unsafeStatementIndex + 1 < unsafeParentBlock.Statements.Count) {
-					var dataFlowAnalysis = context.SemanticModel.AnalyzeDataFlow (unsafeParentBlock.Statements [unsafeStatementIndex + 1], unsafeParentBlock.Statements.Last ());
-					var writeAnalysis = context.SemanticModel.AnalyzeDataFlow (enclosingUnsafeStatement, unsafeParentBlock.Statements.Last ());
-					if (dataFlowAnalysis is null || writeAnalysis is null)
+				for (var i = unsafeStatementIndex + 1; i < unsafeParentBlock.Statements.Count && !canLeaveEarly; i++) {
+					// Find the first statement after the 'unsafe' block that reads the symbol.
+					var dataFlowAnalysis = context.SemanticModel.AnalyzeDataFlow (unsafeParentBlock.Statements [i]);
+					if (dataFlowAnalysis is null)
 						return;
-					accessedAfter = dataFlowAnalysis.ReadInside.Contains (symbol) && !writeAnalysis.WrittenInside.Contains (symbol);
+					if (!dataFlowAnalysis.ReadInside.Contains (symbol))
+						continue;
+					var writeAnalysis = context.SemanticModel.AnalyzeDataFlow (enclosingUnsafeStatement, unsafeParentBlock.Statements [i - 1]);
+					if (writeAnalysis is null)
+						return;
+					accessedAfter = !writeAnalysis.WrittenInside.Contains (symbol);
+					break;
 				}
 			}
 		}

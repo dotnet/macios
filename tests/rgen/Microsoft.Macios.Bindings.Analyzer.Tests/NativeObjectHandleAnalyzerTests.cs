@@ -433,7 +433,8 @@ public class NativeObjectHandleAnalyzerTests : BaseGeneratorWithAnalyzerTestClas
 				
 				"""];
 
-			// inside an unsafe block, kept alive after the block
+			// inside an unsafe block, kept alive after the block (a throw or a return before using the handle, or an assignment
+			// after the object has been kept alive, doesn't matter)
 			yield return [
 				"""
 				using System;
@@ -444,12 +445,17 @@ public class NativeObjectHandleAnalyzerTests : BaseGeneratorWithAnalyzerTestClas
 				{
 					void UseHandle (NativeHandle handle) { }
 
-					void Method (NSUuid foo)
+					void Method (NSUuid foo, bool condition)
 					{
 						unsafe {
+							if (foo is null)
+								throw new ArgumentNullException (nameof (foo));
+							if (condition)
+								return;
 							UseHandle (foo.Handle);
 						}
 						GC.KeepAlive (foo);
+						foo = new NSUuid ();
 					}
 				}
 				"""];

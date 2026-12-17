@@ -662,8 +662,8 @@ namespace Xamarin.Linker {
 		//     <selector and arguments>
 		//     call X_objc_msgSendSuper_Y                   => call X_objc_msgSend_Y
 		//
-		// The new code is 1 byte smaller than what the C# compiler emitted (before IsDirectBinding was inlined), and
-		// generated code doesn't branch into the middle of it, so short branches across it can't go out of range.
+		// The new code is 1 byte smaller than what the C# compiler emitted (before IsDirectBinding was inlined), and nothing may
+		// branch into the middle of it (the code after the second 'ldloca V' grows), so short branches across it stay in range.
 		static bool ProcessObjCSuperConstructor (OptimizeGeneratedCodeData data, MethodDefinition caller, Instruction ins)
 		{
 			if (data.Optimizations.InlineIsDirectBinding != true)
@@ -715,6 +715,13 @@ namespace Xamarin.Linker {
 				stackDepth += pushed - popped;
 			}
 			if (msgSend is null || superMethod is null || stackDepth != superMethod.Parameters.Count - 1)
+				return false;
+
+			// Don't change anything if there are branches into the middle of the code that's changed (see the comment above).
+			var changedInstructions = new HashSet<Instruction> ();
+			for (var i = superAddress.Next; i is not null && i != msgSend.Next; i = i.Next)
+				changedInstructions.Add (i);
+			if (caller.Body.Instructions.Any (v => v.Operand is Instruction target ? changedInstructions.Contains (target) : v.Operand is Instruction [] targets && targets.Any (changedInstructions.Contains)))
 				return false;
 
 			// Find the corresponding P/Invoke to objc_msgSend.

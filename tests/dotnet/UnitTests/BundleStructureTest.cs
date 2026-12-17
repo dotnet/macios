@@ -619,41 +619,13 @@ namespace Xamarin.Tests {
 
 		[Test]
 		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
-		public void ThinFrameworksIfDittoDoesNot (ApplePlatform platform, string runtimeIdentifier)
+		public void ThinEmbeddedFrameworks (ApplePlatform platform, string runtimeIdentifier)
 		{
-			if (OperatingSystem.IsWindows ()) {
-				Assert.Ignore ("This test replaces 'ditto' with a shell script, which requires macOS.");
-				return;
-			}
-
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
 
 			var projectPath = GetProjectPath ("BundleStructure", runtimeIdentifiers: runtimeIdentifier, platform: platform, out var appPath);
 			Clean (projectPath);
-
-			// A 'ditto' that ignores '--arch', like the one in macOS 27.0, and copies universal binaries unchanged.
-			var ditto = Path.Combine (Cache.CreateTemporaryDirectory (), "ditto");
-			var copyMarker = ditto + ".framework-test5-copied";
-			File.WriteAllText (ditto,
-				"""
-				#!/bin/bash
-				set -e
-				args=()
-				while [ $# -gt 0 ]; do
-					if [ "$1" = "--arch" ]; then
-						shift 2
-					else
-						args+=("$1")
-						shift
-					fi
-				done
-				case "${args[1]%/}" in
-					*/FrameworkTest5.framework) touch "$0.framework-test5-copied" ;;
-				esac
-				exec /usr/bin/ditto "${args[@]}"
-				""");
-			File.SetUnixFileMode (ditto, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
 
 			// The macOS slice of this xcframework contains both x86_64 and arm64.
 			var framework = Path.Combine (appPath, GetFrameworksRelativePath (platform), "FrameworkTest5.framework", "FrameworkTest5");
@@ -662,22 +634,17 @@ namespace Xamarin.Tests {
 			List<Abi> ReadArchitectures () => MachO.GetArchitectures (ConsoleLog.Instance, framework);
 
 			var properties = GetDefaultProperties (runtimeIdentifier);
-			properties ["DittoPath"] = ditto;
 			properties ["SkipLibraryThinning"] = "true";
 			DotNet.AssertBuild (projectPath, properties);
 			Assert.That (ReadArchitectures (), Is.EquivalentTo (unthinnedArchitectures), "Initial build without thinning");
-			Assert.That (copyMarker, Does.Exist, "Framework was copied on the initial build");
-			var unthinnedBinary = File.ReadAllBytes (framework);
 
 			properties.Remove ("SkipLibraryThinning");
 			DotNet.AssertBuild (projectPath, properties);
 			Assert.That (ReadArchitectures (), Is.EquivalentTo (thinnedArchitectures), "Thinning enabled");
 
-			File.Delete (copyMarker);
-			File.WriteAllBytes (framework, unthinnedBinary);
+			var timestamp = File.GetLastWriteTimeUtc (framework);
 			DotNet.AssertBuild (projectPath, properties);
-			Assert.That (copyMarker, Does.Not.Exist, "Framework was not recopied");
-			Assert.That (ReadArchitectures (), Is.EquivalentTo (thinnedArchitectures), "Already-copied framework was thinned");
+			Assert.That (File.GetLastWriteTimeUtc (framework), Is.EqualTo (timestamp), "Unchanged rebuild did not rewrite the framework");
 
 			properties ["SkipLibraryThinning"] = "true";
 			DotNet.AssertBuild (projectPath, properties);

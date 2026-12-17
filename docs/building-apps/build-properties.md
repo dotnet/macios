@@ -561,6 +561,9 @@ The full path to the `ditto` executable.
 
 The default behavior is to use `/usr/bin/ditto`.
 
+The SDK does not invoke `ditto` when it copies embedded frameworks, plugins,
+or XPC services that need architecture thinning.
+
 ## DynamicRegistrationSupported
 
 Controls whether the dynamic registrar is available at runtime (as reported by

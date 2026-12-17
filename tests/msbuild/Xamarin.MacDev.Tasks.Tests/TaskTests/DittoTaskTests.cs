@@ -16,7 +16,7 @@ using Xamarin.Tests;
 
 namespace Xamarin.MacDev.Tasks.Tests {
 	[TestFixture]
-	public class ThinMachOFilesTaskTests : TestBase {
+	public class DittoTaskTests : TestBase {
 		[OneTimeSetUp]
 		public void RequireMacOS ()
 		{
@@ -48,10 +48,22 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			return string.Join (", ", MachO.Read (path).Select (v => v.Architecture).OrderBy (v => v).Select (v => v.ToString ()));
 		}
 
+		void Copy (string source, string destination, string architectures)
+		{
+			var task = CreateTask<Ditto> ();
+			task.Source = new TaskItem (source);
+			task.Destination = new TaskItem (destination);
+			task.TargetArchitectures = architectures;
+			task.DittoPath = Path.Combine (source, "should-not-run");
+			ExecuteTask (task);
+		}
+
 		[Test]
 		public void RemovesExtraArchitectures ()
 		{
-			var frameworks = Path.Combine (Cache.CreateTemporaryDirectory (), "Test.app", "Frameworks");
+			var temporary = Cache.CreateTemporaryDirectory ();
+			var frameworks = Path.Combine (temporary, "Frameworks");
+			var destination = Path.Combine (temporary, "Test.app", "Frameworks");
 
 			// A universal framework, like the ones some NuGets ship, and that 'ditto --arch' failed to thin.
 			var flat = Path.Combine (frameworks, "Flat.framework", "Flat");
@@ -65,6 +77,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			CreateDylib (versioned, "x86_64", "arm64");
 			Directory.CreateSymbolicLink (Path.Combine (versionedFramework, "Versions", "Current"), "A");
 			File.CreateSymbolicLink (Path.Combine (versionedFramework, "Versioned"), Path.Combine ("Versions", "Current", "Versioned"));
+			File.CreateSymbolicLink (Path.Combine (versionedFramework, "Dangling"), "does-not-exist");
 
 			// Already thin: must not be touched.
 			var thin = Path.Combine (frameworks, "Thin.framework", "Thin");
@@ -79,20 +92,22 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			var plist = Path.Combine (frameworks, "Flat.framework", "Info.plist");
 			File.WriteAllText (plist, "<plist />");
 
-			var task = CreateTask<ThinMachOFiles> ();
-			task.Directories = new [] { "Flat", "Versioned", "Thin", "Other", "DoesNotExist" }
-				.Select (v => new TaskItem (Path.Combine (frameworks, v + ".framework")))
-				.ToArray ();
-			task.TargetArchitectures = "ARM64";
-			ExecuteTask (task);
+			Copy (frameworks, destination, "ARM64");
 
-			Assert.That (GetArchitectures (flat), Is.EqualTo ("ARM64"), "FAT_MAGIC_64");
-			Assert.That (GetArchitectures (versioned), Is.EqualTo ("ARM64"), "Versioned");
-			Assert.That (new FileInfo (Path.Combine (versionedFramework, "Versioned")).LinkTarget, Is.Not.Null, "Versioned symlink");
-			Assert.That (GetArchitectures (thin), Is.EqualTo ("ARM64"), "Thin");
-			Assert.That (File.GetLastWriteTimeUtc (thin), Is.EqualTo (thinTimestamp), "Thin timestamp");
-			Assert.That (GetArchitectures (other), Is.EqualTo ("x86_64"), "Other");
-			Assert.That (File.ReadAllText (plist), Is.EqualTo ("<plist />"), "Info.plist");
+			Assert.That (GetArchitectures (flat), Is.EqualTo ("ARM64, x86_64"), "Source is unchanged");
+			var copiedFlat = Path.Combine (destination, "Flat.framework", "Flat");
+			Assert.That (GetArchitectures (copiedFlat), Is.EqualTo ("ARM64"), "FAT_MAGIC_64");
+			Assert.That (File.GetUnixFileMode (copiedFlat), Is.EqualTo (File.GetUnixFileMode (flat)), "Executable mode");
+			var copiedVersioned = Path.Combine (destination, "Versioned.framework");
+			Assert.That (GetArchitectures (Path.Combine (copiedVersioned, "Versions", "A", "Versioned")), Is.EqualTo ("ARM64"), "Versioned");
+			Assert.That (new FileInfo (Path.Combine (copiedVersioned, "Versioned")).LinkTarget, Is.EqualTo (Path.Combine ("Versions", "Current", "Versioned")), "Versioned symlink");
+			Assert.That (new DirectoryInfo (Path.Combine (copiedVersioned, "Versions", "Current")).LinkTarget, Is.EqualTo ("A"), "Directory symlink");
+			Assert.That (new FileInfo (Path.Combine (copiedVersioned, "Dangling")).LinkTarget, Is.EqualTo ("does-not-exist"), "Dangling symlink");
+			var copiedThin = Path.Combine (destination, "Thin.framework", "Thin");
+			Assert.That (File.ReadAllBytes (copiedThin), Is.EqualTo (File.ReadAllBytes (thin)), "Thin binary");
+			Assert.That (File.GetLastWriteTimeUtc (copiedThin), Is.EqualTo (thinTimestamp), "Thin timestamp");
+			Assert.That (GetArchitectures (Path.Combine (destination, "Other.framework", "Other")), Is.EqualTo ("x86_64"), "Other");
+			Assert.That (File.ReadAllText (Path.Combine (destination, "Flat.framework", "Info.plist")), Is.EqualTo ("<plist />"), "Info.plist");
 		}
 
 		[Test]
@@ -109,16 +124,14 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			var binary = Path.Combine (framework, "Fat");
 			RunProcess ("xcrun", new [] { "lipo", "-create", arm64, arm64e, "-output", binary });
 
-			var task = CreateTask<ThinMachOFiles> ();
-			task.Directories = [new TaskItem (framework)];
-			task.TargetArchitectures = "ARM64";
-			ExecuteTask (task);
-
-			Assert.That (GetArchitectures (binary), Is.EqualTo ("ARM64"));
+			var destination = Path.Combine (directory, "Copy.framework");
+			Copy (framework, destination, "ARM64");
+			Assert.That (GetArchitectures (Path.Combine (destination, "Fat")), Is.EqualTo ("ARM64"));
 		}
 
-		[Test]
-		public void KeepsMultipleTargetArchitectures ()
+		[TestCase (false)]
+		[TestCase (true)]
+		public void KeepsMultipleTargetArchitectures (bool fat64)
 		{
 			// Three architectures we can tell apart, so that two of them are kept and one is removed.
 			var tmpdir = Cache.CreateTemporaryDirectory ();
@@ -133,17 +146,19 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			var directory = Path.Combine (tmpdir, "Test.app", "PlugIns", "Fat.bundle");
 			var binary = Path.Combine (directory, "Fat");
 			Directory.CreateDirectory (directory);
-			var lipoArgs = new List<string> { "lipo", "-create", "-output", binary };
+			var lipoArgs = new List<string> { "lipo", "-create" };
+			if (fat64)
+				lipoArgs.Add ("-fat64");
+			lipoArgs.AddRange (new [] { "-output", binary });
 			lipoArgs.AddRange (slices);
 			RunProcess ("xcrun", lipoArgs);
 			Assert.That (GetArchitectures (binary), Is.EqualTo ("ARM64, x86_64, ARM64_32"), "Before");
 
-			var task = CreateTask<ThinMachOFiles> ();
-			task.Directories = new [] { new TaskItem (directory) };
-			task.TargetArchitectures = "ARM64, ARM64_32";
-			ExecuteTask (task);
-
-			Assert.That (GetArchitectures (binary), Is.EqualTo ("ARM64, ARM64_32"), "After");
+			var destination = Path.Combine (tmpdir, "Copy.bundle");
+			Copy (directory, destination, "ARM64, ARM64_32");
+			var copied = Path.Combine (destination, "Fat");
+			Assert.That (GetArchitectures (copied), Is.EqualTo ("ARM64, ARM64_32"), "After");
+			RunProcess ("xcrun", new [] { "lipo", "-verify_arch", "arm64", "arm64_32", copied });
 		}
 	}
 }

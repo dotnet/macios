@@ -81,6 +81,41 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (Engine.Logger.WarningsEvents, Is.Empty, "warnings");
 		}
 
+		[TestCase (true)]
+		[TestCase (false)]
+		public void ResourceLibraryManifest (bool explicitClassification)
+		{
+			var task = CreateManifestTask ("libtest.a", "<BindingAssembly />", out var manifest);
+			var library = task.ResolvedFileToPublish?.Single (v => v.ItemSpec != manifest) ?? throw new AssertionException ("Missing library.");
+			if (explicitClassification)
+				library.SetMetadata ("PublishFolderType", "Resource");
+			task.Content = new ITaskItem [] { library, new TaskItem (manifest) };
+			task.ResolvedFileToPublish = task.ResolvedFileToPublish?.Reverse ().ToArray ();
+
+			ExecuteTask (task);
+
+			Assert.That (task.UpdatedResolvedFileToPublish?.Single (v => v.ItemSpec == manifest).GetMetadata ("PublishFolderType"), Is.EqualTo ("Resource"), "manifest remains a resource");
+			Assert.That (Engine.Logger.WarningsEvents, Is.Empty, "warnings");
+		}
+
+		[TestCase (true)]
+		[TestCase (false)]
+		public void MixedManifestPaths (bool relativeManifest)
+		{
+			var task = CreateManifestTask ("libtest.a", "<BindingAssembly><NativeReference Name=\"libtest.a\"><LinkerFlags>-lz</LinkerFlags></NativeReference></BindingAssembly>", out var manifest);
+			var items = task.ResolvedFileToPublish ?? throw new AssertionException ("Missing items.");
+			var index = relativeManifest ? 1 : 0;
+			items [index].ItemSpec = Path.GetRelativePath (Directory.GetCurrentDirectory (), items [index].ItemSpec);
+			task.Content = new ITaskItem [] { items [1] };
+			task.ResolvedFileToPublish = items.Reverse ().ToArray ();
+
+			ExecuteTask (task);
+
+			Assert.That (items [1].GetMetadata ("PublishFolderType"), Is.EqualTo ("None"), "manifest is not bundled");
+			Assert.That (items [0].GetMetadata ("LinkerFlags"), Is.EqualTo ("-lz"), "manifest applied");
+			Assert.That (Engine.Logger.WarningsEvents, Is.Empty, "warnings");
+		}
+
 		[Test]
 		public void NoManifest ()
 		{

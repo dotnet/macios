@@ -334,18 +334,28 @@ namespace Xamarin.MacDev.Tasks {
 		}
 
 		// 'item' is not supposed to have a PublishFolderType set
-		PublishFolderType ComputePublishFolderType (IList<ITaskItem> items, ITaskItem item)
+		PublishFolderType ComputePublishFolderType (IList<ITaskItem> items, ITaskItem item, bool checkNativeLibraryManifest = true)
 		{
 			var filename = item.ItemSpec;
-			if (filename.EndsWith (".manifest", StringComparison.OrdinalIgnoreCase) && items.Any (v => {
-				var path = v.ItemSpec;
-				return (TryGetFrameworkDirectory (path, out _) ||
+			if (checkNativeLibraryManifest && filename.EndsWith (".manifest", StringComparison.OrdinalIgnoreCase) && items.Any (v => {
+				var path = v.GetMetadata ("FullPath");
+				if (!(TryGetFrameworkDirectory (path, out _) ||
 					path.EndsWith (".a", StringComparison.OrdinalIgnoreCase) ||
 					path.EndsWith (".dylib", StringComparison.OrdinalIgnoreCase) ||
 					path.EndsWith (".so", StringComparison.OrdinalIgnoreCase) ||
 					path.EndsWith (".framework.zip", StringComparison.OrdinalIgnoreCase) ||
-					path.EndsWith (".xcframework.zip", StringComparison.OrdinalIgnoreCase)) &&
-					GetNativeLibraryManifestPath (path) == filename;
+					path.EndsWith (".xcframework.zip", StringComparison.OrdinalIgnoreCase)) ||
+					path == item.GetMetadata ("FullPath") ||
+					GetNativeLibraryManifestPath (path) != item.GetMetadata ("FullPath"))
+					return false;
+				var type = v.GetPublishFolderType ();
+				if (type == PublishFolderType.Unset)
+					type = ComputePublishFolderType (items, v, false);
+				return type == PublishFolderType.StaticLibrary ||
+					type == PublishFolderType.DynamicLibrary ||
+					type == PublishFolderType.PluginLibrary ||
+					type == PublishFolderType.AppleFramework ||
+					type == PublishFolderType.CompressedAppleFramework;
 			}))
 				return PublishFolderType.None;
 

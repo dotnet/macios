@@ -1899,8 +1899,8 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.RegistrarHelper.TryGetMapEntry(System.String, out ObjCRuntime.RegistrarHelper/MapInfo&)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.RegistrarHelper/MapInfo
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|302_0`1(ObjCRuntime.NativeHandle, System.Boolean)
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|301_0`1(ObjCRuntime.NativeHandle)
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|304_0`1(ObjCRuntime.NativeHandle, System.Boolean)
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|303_0`1(ObjCRuntime.NativeHandle)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object, System.Runtime.InteropServices.GCHandleType)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AppendAdditionalInformation(System.Text.StringBuilder, System.IntPtr, System.RuntimeMethodHandle)
@@ -2275,7 +2275,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Action`1<AppKit.NSPressGestureRecognizer> AppKit.NSPressGestureRecognizer/Callback::action
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Action`1<AppKit.NSRotationGestureRecognizer> AppKit.NSRotationGestureRecognizer/Callback::action
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Boolean AppKit.ActionDispatcher::WorksWhenModal()
-.xamarin/osx-arm64/Microsoft.macOS.dll:System.Boolean AppKit.NSApplication::CheckForEventAndDelegateMismatches
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Boolean Foundation.NSObject::disposed()
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Boolean Foundation.NSObject::HasManagedRef()
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Boolean Foundation.NSObject::InFinalizerQueue()
@@ -28972,8 +28971,8 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.RegistrarHelper.TryGetMapEntry(System.String, out ObjCRuntime.RegistrarHelper/MapInfo&)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.RegistrarHelper/MapInfo
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime
-.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|302_0`1(ObjCRuntime.NativeHandle, System.Boolean)
-.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|301_0`1(ObjCRuntime.NativeHandle)
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|304_0`1(ObjCRuntime.NativeHandle, System.Boolean)
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|303_0`1(ObjCRuntime.NativeHandle)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object, System.Runtime.InteropServices.GCHandleType)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AppendAdditionalInformation(System.Text.StringBuilder, System.IntPtr, System.RuntimeMethodHandle)
@@ -29348,7 +29347,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Action`1<AppKit.NSPressGestureRecognizer> AppKit.NSPressGestureRecognizer/Callback::action
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Action`1<AppKit.NSRotationGestureRecognizer> AppKit.NSRotationGestureRecognizer/Callback::action
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Boolean AppKit.ActionDispatcher::WorksWhenModal()
-.xamarin/osx-x64/Microsoft.macOS.dll:System.Boolean AppKit.NSApplication::CheckForEventAndDelegateMismatches
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Boolean Foundation.NSObject::disposed()
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Boolean Foundation.NSObject::HasManagedRef()
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Boolean Foundation.NSObject::InFinalizerQueue()

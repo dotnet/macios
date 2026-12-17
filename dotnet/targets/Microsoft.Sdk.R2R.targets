@@ -214,6 +214,7 @@
 		<WriteLinesToFile File="$(_R2RCompilationInProgressFile)" Lines="in progress" Overwrite="true" />
 		<ItemGroup>
 			<FileWrites Include="$(_R2RCompilationInProgressFile)" />
+			<FileWrites Include="%(_ReadyToRunCompileList.OutputR2RImage);%(_ReadyToRunCompileList.OutputPDBImage);%(_ReadyToRunCompileList.AdditionalOutputs)" />
 		</ItemGroup>
 	</Target>
 

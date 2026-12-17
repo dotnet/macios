@@ -172,6 +172,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
 			>
 			<Output TaskParameter="NativeFrameworks" ItemName="_ResolvedNativeReference" />
+			<Output TaskParameter="TouchedFiles" ItemName="FileWrites" />
 		</ResolveNativeReferences>
 
 		<ItemGroup>
@@ -937,6 +938,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 		<ItemGroup>
 			<FileWrites Include="$(_CompiledEntitlementsPath)" />
+			<FileWrites Include="$(_CompiledEntitlementsPath).der" />
+			<FileWrites Include="$(_CompiledEntitlements)" />
+			<FileWrites Include="$(_CompiledEntitlements).der" Condition="'$(_CompiledEntitlements)' != ''" />
 		</ItemGroup>
 	</Target>
 
@@ -1412,6 +1416,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<Output TaskParameter="BundleResources" ItemName="_BundleResourceWithLogicalName" />
 			<!-- Local items to be persisted to items files -->
 			<Output TaskParameter="BundleResources" ItemName="_Collada_BundleResources" />
+			<Output TaskParameter="BundleResources" ItemName="FileWrites" />
 		</ScnTool>
 
 		<WriteItemsToFile Items="@(_Collada_BundleResources)" ItemName="_BundleResourceWithLogicalName" File="$(_ColladaCache)" Overwrite="true" IncludeMetadata="true" />
@@ -2478,6 +2483,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<FileWrites Include="$(_UnpackedSceneKitAssetCache)" />
 			<FileWrites Include="$(_UnpackedResourcesCache)" />
 			<FileWrites Include="@(_UnpackedBundleResourceWithLogicalName)" />
+			<FileWrites Include="@(_UnpackedResourcesToCache)" />
 		</ItemGroup>
 	</Target>
 
@@ -3989,6 +3995,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<ResolvedFileToPublish Remove="@(_AssembliesToPrepare)" />
 			<ResolvedFileToPublish Include="@(_RestoredPreparedAssemblies)" />
 			<FileWrites Include="@(_RestoredPreparedAssemblies)" />
+			<FileWrites Include="%(_RestoredPreparedAssemblies.RootDir)%(_RestoredPreparedAssemblies.Directory)%(_RestoredPreparedAssemblies.Filename).pdb" Condition="Exists('%(_RestoredPreparedAssemblies.RootDir)%(_RestoredPreparedAssemblies.Directory)%(_RestoredPreparedAssemblies.Filename).pdb')" />
 			<FileWrites Include="$(_PreparedAssembliesItemsPath)" />
 			<FileWrites Include="$(_AssemblyPreparerConfigurationStamp)" />
 			<FileWrites Include="$(_UnmanagedCallersOnlyMapPath)" />
@@ -4063,6 +4070,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<ResolvedFileToPublish Remove="@(_AssembliesToPostProcess)" />
 			<ResolvedFileToPublish Include="@(_RestoredPostProcessedAssemblies)" />
 			<FileWrites Include="@(_RestoredPostProcessedAssemblies)" />
+			<FileWrites Include="%(_RestoredPostProcessedAssemblies.RootDir)%(_RestoredPostProcessedAssemblies.Directory)%(_RestoredPostProcessedAssemblies.Filename).pdb" Condition="Exists('%(_RestoredPostProcessedAssemblies.RootDir)%(_RestoredPostProcessedAssemblies.Directory)%(_RestoredPostProcessedAssemblies.Filename).pdb')" />
 			<FileWrites Include="$(_PostprocessedAssembliesItemsPath)" />
 			<FileWrites Include="$(_AssemblyPostProcessorMSBuildOutputFile)" Condition="Exists('$(_AssemblyPostProcessorMSBuildOutputFile)')" />
 		</ItemGroup>

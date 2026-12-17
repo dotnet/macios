@@ -1,6 +1,8 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
+using System.Xml.Linq;
+
 namespace Xamarin.Tests {
 	[TestFixture]
 	public class CleanTest : TestBaseClass {
@@ -53,6 +55,7 @@ namespace Xamarin.Tests {
 
 			var binDirectory = GetBinDir (projectPath, platform, runtimeIdentifiers);
 			var objDirectory = GetObjDir (projectPath, platform, runtimeIdentifiers);
+			AssertRecordedFileWrites (projectPath, binDirectory, objDirectory);
 			if (platform == ApplePlatform.MacOSX)
 				Assert.That (Directory.GetFiles (binDirectory, "*.pkg"), Is.Not.Empty, "Installer package before clean");
 			var nativeCache = Path.Combine (binDirectory, runtimeIdentifiers.Contains (';') ? runtimeIdentifiers.Split (';') [0] : "", "NativeLink.cache");
@@ -69,6 +72,7 @@ namespace Xamarin.Tests {
 				}
 			}
 			Assert.That (File.GetLastWriteTimeUtc (lateCleanFile), Is.EqualTo (cacheTimestamp), "Incremental build preserves late FileWrites");
+			AssertRecordedFileWrites (projectPath, binDirectory, objDirectory);
 			var cleanFile = Path.Combine (objDirectory, Path.GetFileName (projectPath) + ".AppleFileListAbsolute.txt");
 			Assert.That (File.ReadAllLines (cleanFile), Does.Contain (lateCleanFile), "Late FileWrites are recorded for clean");
 			if (platform == ApplePlatform.MacOSX) {
@@ -82,6 +86,7 @@ namespace Xamarin.Tests {
 				DotNet.AssertBuild (projectPath, properties);
 				foreach (var package in publishedPackages)
 					Assert.That (package, Does.Exist, "Ordinary build preserves published installer");
+				AssertRecordedFileWrites (projectPath, binDirectory, objDirectory);
 			}
 
 			var preservedFiles = new [] {
@@ -214,6 +219,63 @@ namespace Xamarin.Tests {
 			DotNet.Execute ("clean", projectPath, properties);
 			AssertCleanDirectory (binDirectory);
 			AssertCleanDirectory (GetObjDir (projectPath, platform, runtimeIdentifier));
+		}
+
+		[TestCase (ApplePlatform.iOS)]
+		[TestCase (ApplePlatform.MacOSX)]
+		public void ResourceFileWrites (ApplePlatform platform)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			var runtimeIdentifier = GetDefaultRuntimeIdentifier (platform);
+			var projectPath = GenerateProject (platform, TestName, runtimeIdentifier, out _);
+			var projectDirectory = Path.GetDirectoryName (projectPath) ?? throw new InvalidOperationException (projectPath);
+			File.WriteAllText (Path.Combine (projectDirectory, "Main.cs"), "class MainClass { static int Main () => 0; }\n");
+			var project = XDocument.Load (projectPath);
+			var root = project.Root ?? throw new InvalidOperationException (projectPath);
+			root.Add (new XElement ("ItemGroup",
+				new XElement ("ProjectReference", new XAttribute ("Include", GetProjectPath ("LibraryWithResources", platform: platform))),
+				new XElement ("NativeReference",
+					new XAttribute ("Include", Path.Combine (Configuration.SourceRoot, "tests", "test-libraries", ".libs", "XTest.xcframework.zip")),
+					new XAttribute ("Kind", "Framework"))));
+			project.Save (projectPath);
+			var properties = GetDefaultProperties (runtimeIdentifier);
+			properties ["Configuration"] = "Release";
+			properties ["EnableCodeSigning"] = "false";
+			properties ["NoNFloatUsing"] = "true";
+			var binDirectory = GetBinDir (projectPath, platform, runtimeIdentifier, "Release");
+			var objDirectory = GetObjDir (projectPath, platform, runtimeIdentifier, "Release");
+			DotNet.AssertBuild (projectPath, properties);
+			AssertRecordedFileWrites (projectPath, binDirectory, objDirectory);
+			DotNet.AssertBuild (projectPath, properties);
+			AssertRecordedFileWrites (projectPath, binDirectory, objDirectory);
+			DotNet.Execute ("clean", projectPath, properties);
+			AssertCleanDirectory (binDirectory);
+			AssertCleanDirectory (objDirectory);
+		}
+
+		static void AssertRecordedFileWrites (string projectPath, string binDirectory, string objDirectory)
+		{
+			var projectDirectory = Path.GetDirectoryName (projectPath) ?? throw new InvalidOperationException (projectPath);
+			var recorded = Directory.GetFiles (objDirectory, "*FileListAbsolute.txt", SearchOption.AllDirectories)
+				.SelectMany (File.ReadAllLines)
+				.Select (v => Path.GetFullPath (v, projectDirectory))
+				.ToHashSet (OperatingSystem.IsWindows () ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
+			var cleanedDirectories = new [] { "actool", "ibtool", "ibtool-manifests", "coremlc", "TextureAtlas" };
+			var cleanedFiles = new [] { "codesign.items", "codesign-bundle.items", "postprocessing.items" };
+			var unrecorded = new List<string> ();
+			foreach (var directory in new [] { binDirectory, objDirectory }) {
+				foreach (var file in Directory.GetFiles (directory, "*", SearchOption.AllDirectories)) {
+					var relativePath = Path.GetRelativePath (directory, file);
+					var parts = relativePath.Split (Path.DirectorySeparatorChar);
+					if (parts.Any (v => v.EndsWith (".app", StringComparison.Ordinal) || v.EndsWith (".dSYM", StringComparison.Ordinal) || cleanedDirectories.Contains (v)))
+						continue;
+					if (cleanedFiles.Contains (Path.GetFileName (file)) || Path.GetFileName (file) == Path.GetFileNameWithoutExtension (projectPath) + ".nfloat.g.cs")
+						continue;
+					if (!recorded.Contains (Path.GetFullPath (file)))
+						unrecorded.Add (file);
+				}
+			}
+			Assert.That (unrecorded, Is.Empty, "Build outputs missing from FileWrites");
 		}
 
 		static void AssertCleanDirectory (string directory)

@@ -317,6 +317,12 @@
 		</ItemGroup>
 	</Target>
 
+	<Target Name="_RecordPublishCleanFile" AfterTargets="_IncrementalCleanPublishDirectory">
+		<ItemGroup>
+			<FileWrites Include="$(IntermediateOutputPath)$(_PublishCleanFile)" Condition="'$(_PublishCleanFile)' != ''" />
+		</ItemGroup>
+	</Target>
+
 	<PropertyGroup>
 		<CoreCleanDependsOn>
 			_CleanRidSpecificBuilds;
@@ -1053,6 +1059,9 @@
 			File="$(_CustomLinkerOptionsFile)"
 			Lines="$(_CustomLinkerOptions)"
 			Overwrite="true" />
+		<ItemGroup>
+			<FileWrites Include="$(_CustomLinkerOptionsFile)" />
+		</ItemGroup>
 	</Target>
 
 	<!--
@@ -1227,6 +1236,7 @@
 
 			<!-- Also collect Info.plist files from framework directories as additional inputs for the copy target -->
 			<_DirectoriesToPublishInfoPlist Include="@(_DirectoriesToPublish->'%(SourceDirectory)/Info.plist')" Condition="Exists('%(_DirectoriesToPublish.SourceDirectory)/Info.plist')" />
+			<FileWrites Include="@(_DirectoriesToPublish -> '%(StampLocation)')" />
 		</ItemGroup>
 
 		<Delete
@@ -1352,6 +1362,16 @@
 		</ItemGroup>
 	</Target>
 
+	<Target Name="_RecordLinkerFileWrites"
+		AfterTargets="_LoadLinkerOutput">
+		<ItemGroup>
+			<FileWrites Include="$(_LinkerItemsDirectory)/**/*" Condition="'$(_LinkerItemsDirectory)' != ''" />
+			<FileWrites Include="$(_LinkerCacheDirectory)/**/*" Condition="'$(_LinkerCacheDirectory)' != ''" />
+			<FileWrites Include="$(IntermediateLinkDir)**/*" Condition="'$(IntermediateLinkDir)' != ''" />
+			<FileWrites Include="$(_LinkSemaphore);$(_TrimmerFeatureSettingsStamp)" />
+		</ItemGroup>
+	</Target>
+
 	<!--
 		The post-ILC variant of _PostprocessAssemblies (see the _PostprocessAssembliesAfterIlc property). It runs
 		the exact same native-registrar-generating pipeline as _PostprocessAssemblies, but after the NativeAOT
@@ -1405,6 +1425,7 @@
 
 		<ItemGroup>
 			<FileWrites Include="@(_RestoredPostProcessedAssemblies)" />
+			<FileWrites Include="%(_RestoredPostProcessedAssemblies.RootDir)%(_RestoredPostProcessedAssemblies.Directory)%(_RestoredPostProcessedAssemblies.Filename).pdb" Condition="Exists('%(_RestoredPostProcessedAssemblies.RootDir)%(_RestoredPostProcessedAssemblies.Directory)%(_RestoredPostProcessedAssemblies.Filename).pdb')" />
 			<FileWrites Include="$(_PostprocessedAssembliesItemsPath)" />
 			<FileWrites Include="$(_AssemblyPostProcessorMSBuildOutputFile)" Condition="Exists('$(_AssemblyPostProcessorMSBuildOutputFile)')" />
 		</ItemGroup>
@@ -1831,6 +1852,7 @@
 		<ItemGroup>
 			<FileWrites Include="$(_ILTrimSurvivingNativeSymbolsFile)" />
 			<FileWrites Include="$(_ILTrimSurvivingClassesFile)" />
+			<FileWrites Include="$(DeviceSpecificIntermediateOutputPath)posttrim-info/cache/**/*" />
 		</ItemGroup>
 	</Target>
 
@@ -2202,6 +2224,9 @@
 			MaxDegreeOfParallelism="$(InstallNameToolMaxDegreeOfParallelism)"
 			SdkDevPath="$(_SdkDevPath)"
 		/>
+		<ItemGroup>
+			<FileWrites Include="@(_DynamicLibraryToReidentify -> '%(ReidentifiedPath)')" />
+		</ItemGroup>
 	</Target>
 
 	<Target Name="_UpdateWithReidentifiedDynamicLibraries">

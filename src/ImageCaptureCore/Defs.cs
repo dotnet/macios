@@ -174,6 +174,8 @@ namespace ImageCaptureCore {
 		MetadataCanceled = ICReturnCodeOffset.Metadata - 2,
 		/// <summary>The metadata is invalid.</summary>
 		MetadataInvalid = ICReturnCodeOffset.Metadata - 3,
+		/// <summary>The ExFAT volume is invalid and cannot be enumerated.</summary>
+		ExFatVolumeInvalid = 21200,
 		/// <summary>Several errors occurred; the details are in an error dictionary.</summary>
 		MultiErrorDictionary = -30000,
 	}

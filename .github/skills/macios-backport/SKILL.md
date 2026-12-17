@@ -335,6 +335,8 @@ build lock. Also tell them to review against two baselines: the source PR, and
 the release branch commit described in "Review findings" (give them the
 commit). Problems that already existed on that commit are follow-ups, not
 errors to fix in the backport, but report anything the backport makes worse.
+For a stacked backport, also give them the actual PR base, so problems from
+lower layers are reported against those PRs.
 If the user changes the title, confirm the deviation from the exact-title
 requirement.
 

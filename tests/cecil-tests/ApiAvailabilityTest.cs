@@ -211,6 +211,7 @@ namespace Cecil.Tests {
 			"HealthKit.HKSampleType HealthKit.HKQuery::SampleType()",
 			"HealthKit.HKSource HealthKit.HKObject::Source()",
 			"HealthKit.HKUnit HealthKit.HKUnit::Calorie()",
+			"HealthKit.HKWorkoutActivityType HealthKit.HKWorkoutActivityType::Dance",
 			"HealthKit.HKWorkoutActivityType HealthKit.HKWorkoutActivityType::DanceInspiredTraining",
 			"HealthKit.HKWorkoutActivityType HealthKit.HKWorkoutActivityType::MixedMetabolicCardioTraining",
 			"HealthKit.HKWorkoutEvent.Create(HealthKit.HKWorkoutEventType, Foundation.NSDate, HealthKit.HKMetadata)",

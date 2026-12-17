@@ -1,3 +1,4 @@
+using System.ComponentModel;
 
 namespace Photos {
 	// NSInteger -> PHImageManager.h
@@ -116,6 +117,7 @@ namespace Photos {
 		/// <summary>The collection is a regular folder.</summary>
 		RegularFolder = 100,
 
+		/// <summary>The root folder that contains the user's top-level albums and folders.</summary>
 		[TV (27, 0), Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 		RootFolder = 101,
 
@@ -124,7 +126,7 @@ namespace Photos {
 		/// <summary>The collection is a smart folder of faces.</summary>
 		SmartFolderFaces = 201,
 
-		/// <summary>The collection subtype is unspecified.</summary>
+		/// <summary>Matches any collection list subtype. Use this value when fetching collection lists of any subtype.</summary>
 		Any = Int64.MaxValue,
 	}
 
@@ -220,24 +222,29 @@ namespace Photos {
 		/// <summary>A smart album that groups Live Photo images.</summary>
 		[MacCatalyst (13, 1)]
 		SmartAlbumLivePhotos = 213,
-		/// <summary>To be added.</summary>
+		/// <summary>A smart album that holds all the animated images, such as GIFs, in the library.</summary>
 		[MacCatalyst (13, 1)]
 		SmartAlbumAnimated = 214,
-		/// <summary>To be added.</summary>
+		/// <summary>A smart album that holds all the Live Photos that use the long exposure effect.</summary>
 		[MacCatalyst (13, 1)]
 		SmartAlbumLongExposures = 215,
+		/// <summary>A smart album that holds the assets that couldn't be uploaded to iCloud Photos.</summary>
 		[MacCatalyst (13, 1)]
 		SmartAlbumUnableToUpload = 216,
+		/// <summary>A smart album that holds all the RAW photos in the library.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		SmartAlbumRAW = 217,
+		/// <summary>A smart album that holds all the videos recorded in Cinematic mode.</summary>
 		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
 		SmartAlbumCinematic = 218,
+		/// <summary>A smart album that holds all the spatial photos and videos in the library.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		SmartAlbumSpatial = 219,
+		/// <summary>A smart album that holds all the screen recordings in the library.</summary>
 		[iOS (14, 0), MacCatalyst (14, 0), TV (14, 0)]
 		SmartAlbumScreenRecordings = 220,
 
-		/// <summary>A bitmask of all possible subtypes.</summary>
+		/// <summary>Matches any asset collection subtype. Use this value when fetching asset collections of any subtype.</summary>
 		Any = Int64.MaxValue,
 	}
 
@@ -254,6 +261,9 @@ namespace Photos {
 		Content = 2,
 		/// <summary>The edit changes the asset's properties.</summary>
 		Properties = 3,
+		/// <summary>Indicates whether video playback can be enabled or disabled for a Live Photo.</summary>
+		[TV (27, 3), Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		SetLivePhotoVideoPlaybackEnabled = 4,
 	}
 
 	// NSInteger -> PhotosTypes.h
@@ -261,13 +271,13 @@ namespace Photos {
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHAssetMediaType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The type of the asset is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The asset is a photo or another type of image.</summary>
 		Image = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The asset is a video.</summary>
 		Video = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The asset is an audio file.</summary>
 		Audio = 3,
 	}
 
@@ -292,18 +302,30 @@ namespace Photos {
 		/// <summary>A Depth Effect photo.</summary>
 		[MacCatalyst (13, 1)]
 		PhotoDepthEffect = (1 << 4),
+		/// <summary>An animated image, such as a GIF.</summary>
 		[TV (11, 0), Mac (10, 15), iOS (11, 0), MacCatalyst (13, 1)]
 		PhotoAnimation = (1 << 6),
-		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
-		SmartAlbumSpatial = (1 << 10),
+		/// <summary>A spatial photo or video.</summary>
+		[TV (16, 0), Mac (13, 0), iOS (16, 0), MacCatalyst (16, 0)]
+		SpatialMedia = (1 << 10),
+#if !XAMCORE_5_0
+		/// <summary>An obsolete name for <see cref="SpatialMedia" />.</summary>
+		[TV (16, 0), Mac (13, 0), iOS (16, 0), MacCatalyst (16, 0)]
+		[Obsolete ("Use 'SpatialMedia' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		SmartAlbumSpatial = SpatialMedia,
+#endif
 		/// <summary>A streaming video.</summary>
 		VideoStreamed = (1 << 16),
 		/// <summary>A video recorded at a frame rate greater than 30FPS.</summary>
 		VideoHighFrameRate = (1 << 17),
 		/// <summary>A timelapse video.</summary>
 		VideoTimelapse = (1 << 18),
+		/// <summary>A screen recording.</summary>
 		[MacCatalyst (13, 1)]
 		VideoScreenRecording = (1 << 19),
+		/// <summary>A video recorded in Cinematic mode.</summary>
+		[TV (15, 0), Mac (12, 0), iOS (15, 0), MacCatalyst (15, 0)]
 		VideoCinematic = (1 << 21),
 	}
 
@@ -321,29 +343,43 @@ namespace Photos {
 		UserPick = (1 << 1),
 	}
 
+	/// <summary>Enumerates which original resource to use for an asset that has both a compressed and a raw version.</summary>
 	[TV (27, 0), Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum PHOriginalResourceChoice : long {
+		/// <summary>The compressed version, such as a JPEG image.</summary>
 		Compressed = 0,
+		/// <summary>The raw version.</summary>
 		Raw = 1,
 	}
 
+	/// <summary>Enumerates how an asset has been adjusted.</summary>
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	[Native]
 	public enum PHAssetAdjustmentsState : long {
+		/// <summary>The asset hasn't been adjusted.</summary>
 		None = 0,
+		/// <summary>The user adjusted the asset.</summary>
 		UserAdjusted = 2,
+		/// <summary>The camera automatically adjusted the asset.</summary>
 		CameraAutoAdjusted = 3,
 	}
 
+	/// <summary>Enumerates the star ratings that can be given to an asset.</summary>
 	[TV (27, 0), Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum PHAssetRating : long {
+		/// <summary>The asset has no rating.</summary>
 		Unset = 0,
+		/// <summary>A rating of one star.</summary>
 		One,
+		/// <summary>A rating of two stars.</summary>
 		Two,
+		/// <summary>A rating of three stars.</summary>
 		Three,
+		/// <summary>A rating of four stars.</summary>
 		Four,
+		/// <summary>A rating of five stars.</summary>
 		Five,
 	}
 
@@ -359,9 +395,8 @@ namespace Photos {
 		Denied,
 		/// <summary>The user has granted access.</summary>
 		Authorized,
+		/// <summary>The user has granted limited access: the app can access the photos and videos the user selected, as well as any assets the app creates.</summary>
 		[iOS (14, 0)]
-		[NoTV]
-		[NoMac]
 		[MacCatalyst (14, 0)]
 		Limited,
 	}
@@ -389,12 +424,16 @@ namespace Photos {
 		/// <summary>Original video data for a Live Photo.</summary>
 		[MacCatalyst (13, 1)]
 		PairedVideo = 9,
+		/// <summary>The current video data for an edited Live Photo, rendered with the edits applied.</summary>
 		[MacCatalyst (13, 1)]
 		FullSizePairedVideo = 10,
+		/// <summary>The unaltered video data for a Live Photo that was used as the input to the most recent edit.</summary>
 		[MacCatalyst (13, 1)]
 		AdjustmentBasePairedVideo = 11,
+		/// <summary>The unaltered video data that was used as the input to the most recent edit.</summary>
 		[MacCatalyst (13, 1)]
 		AdjustmentBaseVideo = 12,
+		/// <summary>A temporary, lower-quality photo that's used while the final photo is still being processed.</summary>
 		[iOS (17, 0), TV (17, 0)]
 		[MacCatalyst (17, 0)]
 		PhotoProxy = 19,
@@ -424,170 +463,210 @@ namespace Photos {
 		Video,
 	}
 
+	/// <summary>Enumerates the ways an asset can be played back or displayed.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHAssetPlaybackStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The asset's playback style is unknown or not supported.</summary>
 		Unsupported = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The asset is displayed as a still image.</summary>
 		Image = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The asset is displayed as an animated image, such as a GIF.</summary>
 		ImageAnimated = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The asset is played back as a Live Photo.</summary>
 		LivePhoto = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The asset is played back as a video.</summary>
 		Video = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The asset is played back as a looping video, such as a Live Photo with the loop or bounce effect.</summary>
 		VideoLooping = 5,
 	}
 
+	/// <summary>Enumerates the playback variations of an asset.</summary>
 	[TV (11, 0), Mac (10, 15), iOS (11, 0), MacCatalyst (13, 1)]
 	[Native]
 	public enum PHAssetPlaybackVariation : long {
+		/// <summary>The asset has no playback variation.</summary>
 		None = 0,
+		/// <summary>The asset plays as a loop.</summary>
 		AutoLoop = 1,
+		/// <summary>The asset plays forward and then backward, in a loop.</summary>
 		Mirror = 2,
+		/// <summary>The asset shows a long exposure effect.</summary>
 		LongExposure = 3,
 	}
 
+	/// <summary>Enumerates the types of text in a <see cref="PhotosUI.PHProjectTextElement" />.</summary>
 	[NoiOS]
 	[NoTV]
 	[NoMacCatalyst]
 	[Native]
 	public enum PHProjectTextElementType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Body text.</summary>
 		Body = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A title.</summary>
 		Title,
-		/// <summary>To be added.</summary>
+		/// <summary>A subtitle.</summary>
 		Subtitle,
 	}
 
+	/// <summary>Enumerates the sources from which the user created a Photos project.</summary>
 	[NoiOS]
 	[NoTV]
 	[NoMacCatalyst]
 	[Native]
 	public enum PHProjectCreationSource : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The source of the project is undefined.</summary>
 		Undefined = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The project was created from assets the user selected.</summary>
 		UserSelection = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The project was created from an album.</summary>
 		Album = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The project was created from a memory.</summary>
 		Memory = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The project was created from a moment.</summary>
 		Moment = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The project was created from an existing project.</summary>
 		Project = 20,
-		/// <summary>To be added.</summary>
+		/// <summary>The project was created from an existing book project.</summary>
 		ProjectBook = 21,
-		/// <summary>To be added.</summary>
+		/// <summary>The project was created from an existing calendar project.</summary>
 		ProjectCalendar = 22,
-		/// <summary>To be added.</summary>
+		/// <summary>The project was created from an existing card project.</summary>
 		ProjectCard = 23,
-		/// <summary>To be added.</summary>
+		/// <summary>The project was created from an existing print order project.</summary>
 		ProjectPrintOrder = 24,
-		/// <summary>To be added.</summary>
+		/// <summary>The project was created from an existing slideshow project.</summary>
 		ProjectSlideshow = 25,
-		/// <summary>To be added.</summary>
+		/// <summary>The project was created from an existing project made by a project extension.</summary>
 		ProjectExtension = 26,
 	}
 
+	/// <summary>Enumerates the types of sections in a Photos project.</summary>
 	[NoiOS]
 	[NoTV]
 	[NoMacCatalyst]
 	[Native]
 	public enum PHProjectSectionType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The type of the section is undefined. Photos uses this value when the project has only one section, with no suggested pagination or structure.</summary>
 		Undefined = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The cover or title section of a project, such as the cover of a book.</summary>
 		Cover = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A content section, such as a page of a book.</summary>
 		Content = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>An auxiliary section, such as the cover flap of a book.</summary>
 		Auxiliary = 3,
 	}
 
+	/// <summary>Enumerates the errors that can occur when editing a Live Photo.</summary>
 	[NoMacCatalyst]
 	[NoiOS]
 	[NoTV]
 	[Native ("PHLivePhotoEditingErrorCode")]
 	[ErrorDomain ("PHLivePhotoEditingErrorDomain")]
 	public enum PHLivePhotoEditingError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error occurred.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 15, message: "Use 'PHPhotosError.InternalError' instead.")]
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The editing operation was canceled.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 15, message: "Use 'PHPhotosError.UserCancelled' instead.")]
 		Aborted,
 	}
 
+	/// <summary>Enumerates the values of the EXIF <c>CustomRendered</c> tag, which describes any special processing applied to an image. The EXIF standard only defines <see cref="NotCustom" /> and <see cref="Custom" />; the other values are Apple-specific.</summary>
 	[NoiOS]
 	[NoTV]
 	[NoMacCatalyst]
 	public enum FigExifCustomRenderedValue : short {
-		/// <summary>To be added.</summary>
+		/// <summary>The image was processed normally.</summary>
 		NotCustom = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The image was processed with custom rendering.</summary>
 		Custom = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The image is a high dynamic range (HDR) image, saved without the normally exposed (EV0) image.</summary>
 		HdrImage = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The image is the HDR image of an HDR capture that also kept the normally exposed (EV0) image.</summary>
 		HdrPlusEV0_HdrImage = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The image is the normally exposed (EV0) image of an HDR capture that also kept the HDR image.</summary>
 		HdrPlusEV0_EV0Image = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The image is a panorama.</summary>
 		PanoramaImage = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The image has a shallow depth of field (SDOF) effect, such as a Portrait mode photo.</summary>
 		SdofImage = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The image is the shallow depth of field (SDOF) image of a capture that also kept the original image.</summary>
 		SdofPlusOriginal_SdofImage = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The image is the original image of a capture that also kept a shallow depth of field (SDOF) image.</summary>
 		SdofPlusOriginal_OriginalImage = 9,
 	}
 
+	/// <summary>Enumerates the error codes reported by the Photos framework.</summary>
 	[ErrorDomain ("PHPhotosErrorDomain")]
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHPhotosError : long {
+		/// <summary>An internal error occurred.</summary>
 		InternalError = -1,
+		/// <summary>The user cancelled the operation.</summary>
 		UserCancelled = 3072,
+		/// <summary>The volume that contains the photo library is offline.</summary>
 		LibraryVolumeOffline = 3114,
+		/// <summary>The photo library is unavailable because the user moved, renamed, or deleted the system photo library.</summary>
 		RelinquishingLibraryBundleToWriter = 3142,
+		/// <summary>The system photo library is being switched.</summary>
 		SwitchingSystemPhotoLibrary = 3143,
+		/// <summary>The request needs network access, and network access wasn't enabled.</summary>
 		NetworkAccessRequired = 3164,
+		/// <summary>A network error occurred.</summary>
 		NetworkError = 3169,
+		/// <summary>No object was found for the identifier.</summary>
 		IdentifierNotFound = 3201,
+		/// <summary>More than one object was found for the identifier.</summary>
 		MultipleIdentifiersFound = 3202,
+		/// <summary>The requested change isn't supported.</summary>
 		ChangeNotSupported = 3300,
+		/// <summary>The operation was interrupted.</summary>
 		OperationInterrupted = 3301,
+		/// <summary>The resource is invalid.</summary>
 		InvalidResource = 3302,
+		/// <summary>A required resource is missing.</summary>
 		MissingResource = 3303,
+		/// <summary>There isn't enough space to complete the operation.</summary>
 		NotEnoughSpace = 3305,
+		/// <summary>The request isn't supported for this asset.</summary>
 		RequestNotSupportedForAsset = 3306,
+		/// <summary>A limit was exceeded.</summary>
 		LimitExceeded = 3307,
+		/// <summary>Access to the photo library is restricted.</summary>
 		AccessRestricted = 3310,
+		/// <summary>The user denied access to the photo library.</summary>
 		AccessUserDenied = 3311,
+		/// <summary>The photo library is inside a File Provider sync root, which isn't supported.</summary>
 		LibraryInFileProviderSyncRoot = 5423,
+		/// <summary>The persistent change token has expired.</summary>
 		PersistentChangeTokenExpired = 3105,
+		/// <summary>The details of the persistent changes aren't available.</summary>
 		PersistentChangeDetailsUnavailable = 3210,
 	}
 
+	/// <summary>Enumerates the levels of access an app can request to the photo library.</summary>
 	[TV (14, 0), iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	[Native]
 	public enum PHAccessLevel : long {
+		/// <summary>The app can only add items to the photo library.</summary>
 		AddOnly = 1,
+		/// <summary>The app can read from and write to the photo library.</summary>
 		ReadWrite = 2,
 	}
 
+	/// <summary>Enumerates the types of objects in the photo library.</summary>
 	[TV (16, 0), iOS (16, 0)]
 	[MacCatalyst (16, 0)]
 	[Native]
 	public enum PHObjectType : long {
+		/// <summary>An asset, such as a photo or video.</summary>
 		Asset = 1,
+		/// <summary>A collection of assets, such as an album or moment.</summary>
 		AssetCollection = 2,
+		/// <summary>A list of collections.</summary>
 		CollectionList = 3,
 	}
 }

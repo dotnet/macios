@@ -786,108 +786,163 @@ namespace CoreNFC {
 		NFCNdefMessage GetNdefMessagePayload ();
 	}
 
+	/// <summary>Enumerates the encryption algorithms used by a FeliCa tag.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NFCFeliCaEncryptionId
 		: long {
+		/// <summary>Advanced Encryption Standard (AES).</summary>
 		Aes = 79,
+		/// <summary>Data Encryption Standard (DES).</summary>
 		Des = 65,
 	}
 
+	/// <summary>Enumerates the families of MIFARE tags.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NFCMiFareFamily : long {
+		/// <summary>The family isn't known.</summary>
 		Unknown = 1,
+		/// <summary>MIFARE Ultralight.</summary>
 		Ultralight = 2,
+		/// <summary>MIFARE Plus.</summary>
 		Plus = 3,
+		/// <summary>MIFARE DESFire.</summary>
 		DesFire = 4,
 	}
 
+	/// <summary>Enumerates the NDEF status of a tag.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NFCNdefStatus : ulong {
+		/// <summary>The tag doesn't support NDEF.</summary>
 		NotSupported = 1,
+		/// <summary>The tag supports NDEF, and can be read and written.</summary>
 		ReadWrite = 2,
+		/// <summary>The tag supports NDEF, but can only be read.</summary>
 		ReadOnly = 3,
 	}
 
+	/// <summary>Enumerates the types of tag to poll for.</summary>
 	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	enum NFCPollingOption : ulong {
+		/// <summary>Tags that use ISO 14443.</summary>
 		Iso14443 = 0x1,
+		/// <summary>Tags that use ISO 15693.</summary>
 		Iso15693 = 0x2,
+		/// <summary>Tags that use ISO 18092 (such as FeliCa).</summary>
 		Iso18092 = 0x4,
+		/// <summary>Tags that support Password Authenticated Connection Establishment (PACE).</summary>
 		Pace = 0x8,
 	}
 
+	/// <summary>Enumerates the kinds of additional information requested in a FeliCa polling command.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NFCFeliCaPollingRequestCode
 		: long {
+		/// <summary>No additional information.</summary>
 		NoRequest = 0,
+		/// <summary>Request the system code.</summary>
 		SystemCode = 1,
+		/// <summary>Request the communication performance.</summary>
 		CommunicationPerformance = 2,
 	}
 
+	/// <summary>Enumerates the maximum number of time slots in a FeliCa polling command.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NFCFeliCaPollingTimeSlot
 		: long {
+		/// <summary>One time slot.</summary>
 		Max1 = 0,
+		/// <summary>Up to two time slots.</summary>
 		Max2 = 1,
+		/// <summary>Up to four time slots.</summary>
 		Max4 = 3,
+		/// <summary>Up to eight time slots.</summary>
 		Max8 = 7,
+		/// <summary>Up to sixteen time slots.</summary>
 		Max16 = 15,
 	}
 
+	/// <summary>Enumerates the request flags of an ISO 15693 command.</summary>
 	[MacCatalyst (13, 1)]
 	[Flags]
 	[NativeName ("NFCISO15693RequestFlag")]
 	enum NFCIso15693RequestFlag
 		: byte {
+		/// <summary>Use two sub-carriers instead of one.</summary>
 		DualSubCarriers = (1 << 0),
+		/// <summary>Use the high data rate.</summary>
 		HighDataRate = (1 << 1),
+		/// <summary>The protocol extension flag.</summary>
 		ProtocolExtension = (1 << 3),
+		/// <summary>The command is addressed to the selected tag.</summary>
 		Select = (1 << 4),
+		/// <summary>The command is addressed to a specific tag.</summary>
 		Address = (1 << 5),
+		/// <summary>The option flag, whose meaning depends on the command.</summary>
 		Option = (1 << 6),
+		/// <summary>The eighth bit, whose meaning depends on the command.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		CommandSpecificBit8 = (1 << 7),
 	}
 
+	/// <summary>Enumerates the response flags of an ISO 15693 response.</summary>
 	[Flags, iOS (14, 0)]
 	[MacCatalyst (14, 0)]
 	public enum NFCIso15693ResponseFlag : byte {
+		/// <summary>The tag reported an error.</summary>
 		Error = (1 << 0),
+		/// <summary>The response buffer is valid.</summary>
 		ResponseBufferValid = (1 << 1),
+		/// <summary>This is the final response.</summary>
 		FinalResponse = (1 << 2),
+		/// <summary>The protocol extension flag.</summary>
 		ProtocolExtension = (1 << 3),
+		/// <summary>Bit 5 of the block security status.</summary>
 		BlockSecurityStatusBit5 = (1 << 4),
+		/// <summary>Bit 6 of the block security status.</summary>
 		BlockSecurityStatusBit6 = (1 << 5),
+		/// <summary>The tag requests a longer wait time.</summary>
 		WaitTimeExtension = (1 << 6),
 	}
 
+	/// <summary>Enumerates the error codes of a Value Added Service (VAS) request.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NFCVasErrorCode
 		: long {
+		/// <summary>The request succeeded.</summary>
 		Success = 36864,
+		/// <summary>The requested data wasn't found.</summary>
 		DataNotFound = 27267,
+		/// <summary>The requested data isn't activated.</summary>
 		DataNotActivated = 25223,
+		/// <summary>A parameter is wrong.</summary>
 		WrongParameters = 27392,
+		/// <summary>The LC field is wrong.</summary>
 		WrongLCField = 26368,
+		/// <summary>The user must take an action first.</summary>
 		UserIntervention = 27012,
+		/// <summary>The data is incorrect.</summary>
 		IncorrectData = 27264,
+		/// <summary>The version of the application isn't supported.</summary>
 		UnsupportedApplicationVersion = 25408,
 	}
 
+	/// <summary>Enumerates the modes of a Value Added Service (VAS) request.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	enum NFCVasMode
 		: long {
+		/// <summary>Only the URL is requested.</summary>
 		UrlOnly = 0,
+		/// <summary>The normal mode.</summary>
 		Normal = 1,
 	}
 

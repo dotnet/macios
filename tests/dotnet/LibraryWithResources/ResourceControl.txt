@@ -1,0 +1,1 @@
+This ordinary managed resource should remain embedded in the NativeAOT executable.

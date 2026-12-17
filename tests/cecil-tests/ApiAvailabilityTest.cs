@@ -154,6 +154,8 @@ namespace Cecil.Tests {
 		static HashSet<string> knownFailuresInMissingObsoleteAttributes = new HashSet<string> {
 			"AudioToolbox.AudioSessionActiveFlags",
 			"AVFoundation.AVAssetDownloadUrlSession.GetAssetDownloadTask(AVFoundation.AVUrlAsset, Foundation.NSUrl, Foundation.NSDictionary)",
+			"AVFoundation.AVAudioSessionInterruptionOptions",
+			"AVFoundation.AVAudioSessionInterruptionType",
 			"AVFoundation.AVCaptureDevice.IsFlashModeSupported(AVFoundation.AVCaptureFlashMode)",
 			"AVFoundation.AVCaptureFlashMode AVFoundation.AVCaptureDevice::FlashMode()",
 			"CFNetwork.CFHTTPStream",
@@ -209,6 +211,7 @@ namespace Cecil.Tests {
 			"HealthKit.HKSampleType HealthKit.HKQuery::SampleType()",
 			"HealthKit.HKSource HealthKit.HKObject::Source()",
 			"HealthKit.HKUnit HealthKit.HKUnit::Calorie()",
+			"HealthKit.HKWorkoutActivityType HealthKit.HKWorkoutActivityType::Dance",
 			"HealthKit.HKWorkoutActivityType HealthKit.HKWorkoutActivityType::DanceInspiredTraining",
 			"HealthKit.HKWorkoutActivityType HealthKit.HKWorkoutActivityType::MixedMetabolicCardioTraining",
 			"HealthKit.HKWorkoutEvent.Create(HealthKit.HKWorkoutEventType, Foundation.NSDate, HealthKit.HKMetadata)",
@@ -291,13 +294,8 @@ namespace Cecil.Tests {
 				// APIs shouldn't become unsupported in the same version they become supported.
 				//     [SupportedOSPlatform ("ios12.0")]
 				//     [UnsupportedOSPlatform ("ios12.0")]
-				// Exceptions:
-				// * Apple introduced numerous already deprecated frameworks in Mac Catalyst 13.* and Mac Catalyst 14.0, so it's correct to declare those
-				//   both supported and unsupported in the same version - so we skip any APIs introduced in Mac Catalyst 14.0 or earlier.
 				if (apiSupportedVersion is not null && apiUnsupportedVersion is not null && supportedPlatformName == unsupportedPlatformName) {
-					var macCatalystEarlyBirds = platform == ApplePlatform.MacCatalyst && apiUnsupportedVersion == new Version (14, 0);
-					if (!macCatalystEarlyBirds)
-						failures.Add ($"[FAIL] {api.AsFullName ()} is marked both supported and unsupported in the same version ({supportedPlatformName})");
+					failures.Add ($"[FAIL] {api.AsFullName ()} is marked both supported and unsupported in the same version ({supportedPlatformName})");
 				}
 
 				// APIs shouldn't become obsolete in the same version they become supported, although Apple does that somewhat frequently, so we have an escape hatch here.
@@ -446,12 +444,6 @@ namespace Cecil.Tests {
 				case "AVFoundation.AVAudioSessionInterruptionReason AVFoundation.AVAudioSessionInterruptionReason::AppWasSuspended":
 					return true;
 				}
-				break;
-			case ApplePlatform.MacCatalyst:
-				// Apple added a lot of new frameworks to Mac Catalyst 13.1 and 14.0 that already had obsoleted
-				// API from other platforms, so just ignore anything that was obsoleted in Mac Catalyst 14.0 or earlier.
-				if (version <= new Version (14, 0))
-					return true;
 				break;
 			}
 

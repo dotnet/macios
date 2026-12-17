@@ -33,23 +33,22 @@ using CoreGraphics;
 
 namespace CoreText {
 
-	/// <summary>An enumeration whose values can be used as flags with the <see cref="CoreText.CTFrameAttributes.Progression" /> property.</summary>
-	///     <remarks>Specifies the line-stacking behavior of a frame. <see cref="CoreText.CTFrameProgression.RightToLeft" /> stacks lines left-to-right when used with vertical text, <see cref="CoreText.CTFrameProgression.TopToBottom" /> stacks lines top-to-bottom for horizontal text.</remarks>
+	/// <summary>An enumeration whose values specify how lines are stacked in a frame. Used with the <see cref="CoreText.CTFrameAttributes.Progression" /> property.</summary>
 	[Flags]
 	public enum CTFrameProgression : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Lines are stacked from top to bottom, for horizontal text.</summary>
 		TopToBottom = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Lines are stacked from right to left, for vertical text.</summary>
 		RightToLeft = 1,
+		/// <summary>Lines are stacked from left to right, for vertical text.</summary>
 		LeftToRight = 2,
 	}
 
 	/// <summary>An enumeration whose values specify the fill rule used by a <see cref="CoreText.CTFrame" />.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum CTFramePathFillRule {
-		/// <summary>To be added.</summary>
+		/// <summary>Text is filled in the area that would be painted using the even-odd fill rule.</summary>
 		EvenOdd,
-		/// <summary>To be added.</summary>
+		/// <summary>Text is filled in the area that would be painted using the nonzero winding number fill rule.</summary>
 		WindingNumber,
 	}
 
@@ -188,18 +187,19 @@ namespace CoreText {
 
 		[DllImport (Constants.CoreTextLibrary)]
 		extern static void CTFrameGetLineOrigins (IntPtr handle, NSRange range, [Out] CGPoint [] origins);
-		/// <param name="range">To be added.</param>
-		///         <param name="origins">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Copies the origins of the lines in the specified range.</summary>
+		/// <param name="range">The range of line origins to copy. A length of zero copies all line origins from the range's starting location to the end of the frame.</param>
+		/// <param name="origins">The buffer to receive the line origins, relative to the origin of the path's bounding box. It must have enough elements for all the line origins to be copied.</param>
+		/// <exception cref="ArgumentNullException"><paramref name="origins" /> is <see langword="null" />.</exception>
+		/// <exception cref="ArgumentException"><paramref name="origins" /> is too small for the requested line origins.</exception>
 		public void GetLineOrigins (NSRange range, CGPoint [] origins)
 		{
 			if (origins is null)
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (origins));
 			if (range.Length != 0 && origins.Length < range.Length)
 				throw new ArgumentException ("origins must contain at least range.Length elements.", nameof (origins));
-			else if (origins.Length < CFArray.GetCount (CTFrameGetLines (Handle)))
-				throw new ArgumentException ("origins must contain at least GetLines().Length elements.", nameof (origins));
+			else if (range.Length == 0 && origins.Length < CFArray.GetCount (CTFrameGetLines (Handle)) - range.Location)
+				throw new ArgumentException ("origins must contain at least GetLines().Length - range.Location elements.", nameof (origins));
 			CTFrameGetLineOrigins (Handle, range, origins);
 		}
 

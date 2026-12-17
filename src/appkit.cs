@@ -81,68 +81,104 @@ namespace AppKit {
 	//	void DrawAtPoint (CGPoint atPoint, CGRect fromRect, NSCompositingOperation operation, float fractionDelta);
 	//}
 
+	/// <summary>Enumerates the edges and corners of a frame that a resize cursor can point at.</summary>
 	[Native]
 	[Mac (15, 0), MacCatalyst (18, 0)]
 	enum NSCursorFrameResizePosition : ulong {
+		/// <summary>The top edge.</summary>
 		Top = (1 << 0),
+		/// <summary>The left edge.</summary>
 		Left = (1 << 1),
+		/// <summary>The bottom edge.</summary>
 		Bottom = (1 << 2),
+		/// <summary>The right edge.</summary>
 		Right = (1 << 3),
+		/// <summary>The top-left corner.</summary>
 		TopLeft = (Top | Left),
+		/// <summary>The top-right corner.</summary>
 		TopRight = (Top | Right),
+		/// <summary>The bottom-left corner.</summary>
 		BottomLeft = (Bottom | Left),
+		/// <summary>The bottom-right corner.</summary>
 		BottomRight = (Bottom | Right),
 	}
 
+	/// <summary>Enumerates the directions in which a frame resize cursor can indicate that a frame can be resized.</summary>
 	[Native]
 	[Mac (15, 0), MacCatalyst (18, 0)]
 	enum NSCursorFrameResizeDirections : ulong {
+		/// <summary>The frame can be resized inward (made smaller).</summary>
 		Inward = (1 << 0),
+		/// <summary>The frame can be resized outward (made larger).</summary>
 		Outward = (1 << 1),
+		/// <summary>The frame can be resized in both directions.</summary>
 		All = (Inward | Outward),
 	}
 
+	/// <summary>Enumerates horizontal directions.</summary>
 	[Native]
 	[Mac (15, 0), MacCatalyst (18, 0)]
 	enum NSHorizontalDirections : ulong {
+		/// <summary>The left direction.</summary>
 		Left = (1 << 0),
+		/// <summary>The right direction.</summary>
 		Right = (1 << 1),
+		/// <summary>Both the left and right directions.</summary>
 		All = (Left | Right),
 	}
 
+	/// <summary>Enumerates vertical directions.</summary>
 	[Native]
 	[Mac (15, 0), MacCatalyst (18, 0)]
 	enum NSVerticalDirections : ulong {
+		/// <summary>The upward direction.</summary>
 		Up = (1 << 0),
+		/// <summary>The downward direction.</summary>
 		Down = (1 << 1),
+		/// <summary>Both the upward and downward directions.</summary>
 		All = (Up | Down),
 	}
 
+	/// <summary>Enumerates how content is shared with other people.</summary>
 	[Native]
 	[Mac (15, 0), NoMacCatalyst]
 	enum NSSharingCollaborationMode : long {
+		/// <summary>Sends a copy of the content to the recipients.</summary>
 		SendCopy,
+		/// <summary>Shares the content so the recipients can collaborate on the same copy.</summary>
 		Collaborate,
 	}
 
+	/// <summary>Enumerates how much of the Writing Tools experience is available for a text view.</summary>
 	[Native]
 	[Mac (15, 0), NoMacCatalyst]
 	enum NSWritingToolsBehavior : long {
+		/// <summary>Writing Tools isn't available.</summary>
 		None = -1,
+		/// <summary>The system picks the Writing Tools experience.</summary>
 		Default = 0,
+		/// <summary>The full Writing Tools experience is available, including in-place changes.</summary>
 		Complete,
+		/// <summary>A limited Writing Tools experience is available, which shows its results in a panel.</summary>
 		Limited,
 	}
 
+	/// <summary>Enumerates the kinds of content a text view accepts as a result from Writing Tools.</summary>
 	[Flags]
 	[Native]
 	[Mac (15, 0), NoMacCatalyst]
 	enum NSWritingToolsResultOptions : ulong {
+		/// <summary>The system picks the result type.</summary>
 		Default = 0,
+		/// <summary>Plain text.</summary>
 		PlainText = 1 << 0,
+		/// <summary>Rich text.</summary>
 		RichText = 1 << 1,
+		/// <summary>Lists.</summary>
 		List = 1 << 2,
+		/// <summary>Tables.</summary>
 		Table = 1 << 3,
+		/// <summary>Presentation intents that describe the structure of the text.</summary>
 		[Mac (26, 0)]
 		PresentationIntent = 1uL << 4,
 	}
@@ -167,7 +203,6 @@ namespace AppKit {
 
 	}
 
-	[MacCatalyst (13, 1)]
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface NSAlignmentFeedbackToken {
@@ -5855,30 +5890,47 @@ namespace AppKit {
 		nuint IndexOfItem (NSComboBoxCell comboBox, string value);
 	}
 
+	/// <summary>Enumerates the events a control can report to its target-action handlers.</summary>
 	[Mac (11, 0), NoMacCatalyst]
 	[Native]
 	[Flags]
 	public enum NSControlEvents : ulong {
+		/// <summary>A tracking interaction started on the control.</summary>
 		TrackingBegan = 1uL << 0,
+		/// <summary>A repeated tracking interaction occurred on the control.</summary>
 		[Mac (27, 0)]
 		TrackingRepeated = 1uL << 1,
+		/// <summary>A tracking interaction is being dragged inside the control's bounds.</summary>
 		TrackingInside = 1uL << 2,
+		/// <summary>A tracking interaction is being dragged outside the control's bounds.</summary>
 		TrackingOutside = 1uL << 3,
+		/// <summary>A tracking interaction entered the control's bounds.</summary>
 		TrackingEntered = 1uL << 4,
+		/// <summary>A tracking interaction left the control's bounds.</summary>
 		TrackingExited = 1uL << 5,
+		/// <summary>A tracking interaction ended inside the control's bounds.</summary>
 		TrackingEndedInside = 1uL << 6,
+		/// <summary>A tracking interaction ended outside the control's bounds.</summary>
 		TrackingEndedOutside = 1uL << 7,
+		/// <summary>A tracking interaction was cancelled.</summary>
 		TrackingCancelled = 1uL << 8,
+		/// <summary>The control's value changed.</summary>
 		[Mac (27, 0)]
 		ValueChanged = 1uL << 12,
+		/// <summary>The control's primary action was triggered.</summary>
 		[Mac (27, 0)]
 		PrimaryActionTriggered = 1uL << 13,
+		/// <summary>The control's menu action was triggered.</summary>
 		[Mac (27, 0)]
 		MenuActionTriggered = 1uL << 14,
+		/// <summary>All of the tracking events.</summary>
 		AllTrackingEvents = 0x00000FFF,
+		/// <summary>The range of event values reserved for application use.</summary>
 		[Mac (27, 0)]
 		ApplicationReserved = 0x0F000000,
+		/// <summary>The range of event values reserved for system use.</summary>
 		SystemReserved = 0xF0000000,
+		/// <summary>All of the control events.</summary>
 		AllEvents = 0xFFFFFFFF,
 	}
 
@@ -6188,7 +6240,6 @@ namespace AppKit {
 		bool IsEditing { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface NSCursor : NSCoding, NSSecureCoding {
 		[Static]
@@ -9426,18 +9477,28 @@ namespace AppKit {
 		string GetCharacters (NSEventModifierFlags modifiers);
 	}
 
+	/// <summary>Enumerates the modifier keys that can be held down while an event occurs.</summary>
 	[Flags]
 	[Native]
 	[NoMacCatalyst]
 	public enum NSEventModifierFlags : ulong {
+		/// <summary>The Caps Lock key is on.</summary>
 		CapsLock = 1uL << 16,
+		/// <summary>The Shift key is held down.</summary>
 		Shift = 1uL << 17,
+		/// <summary>The Control key is held down.</summary>
 		Control = 1uL << 18,
+		/// <summary>The Option (Alt) key is held down.</summary>
 		Option = 1uL << 19,
+		/// <summary>The Command key is held down.</summary>
 		Command = 1uL << 20,
+		/// <summary>A key on the numeric keypad or an arrow key is pressed.</summary>
 		NumericPad = 1uL << 21,
+		/// <summary>The Help key is held down.</summary>
 		Help = 1uL << 22,
+		/// <summary>A function key is held down.</summary>
 		Function = 1uL << 23,
+		/// <summary>A mask that selects the device-independent modifier flags.</summary>
 		DeviceIndependentFlagsMask = 0xffff0000L,
 	}
 
@@ -9943,11 +10004,15 @@ namespace AppKit {
 		CGRect ConfinementRectForMenu (NSMenu menu, NSScreen screen);
 	}
 
+	/// <summary>Enumerates when a menu item shows its image.</summary>
 	[Mac (27, 0), NoMacCatalyst]
 	[Native]
 	public enum NSMenuItemImageVisibility : long {
+		/// <summary>The system decides whether to show the image.</summary>
 		Automatic = 0,
+		/// <summary>The image is always shown.</summary>
 		Visible = 1,
+		/// <summary>The image is never shown.</summary>
 		Hidden = 2,
 	}
 
@@ -11224,7 +11289,6 @@ namespace AppKit {
 		bool ContextHelpModeActive { [Bind ("isContextHelpModeActive")] get; set; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject), Delegates = new string [] { "WeakDelegate" }
 #if !__MACCATALYST__
 		, Events = new Type [] { typeof (NSImageDelegate) }
@@ -11282,7 +11346,6 @@ namespace AppKit {
 		[Export ("drawInRect:fromRect:operation:fraction:respectFlipped:hints:")]
 		void Draw (CGRect dstSpacePortionRect, CGRect srcSpacePortionRect, NSCompositingOperation op, nfloat requestedAlpha, bool respectContextIsFlipped, [NullAllowed] NSDictionary hints);
 
-		[MacCatalyst (13, 1)]
 		[Export ("drawInRect:")]
 		void Draw (CGRect rect);
 
@@ -11467,7 +11530,6 @@ namespace AppKit {
 		[Export ("flipped")]
 		bool Flipped { [Bind ("isFlipped")] get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("capInsets")]
 		NSEdgeInsets CapInsets { get; set; }
 
@@ -11532,7 +11594,6 @@ namespace AppKit {
 		NSImage GetImage (string symbolName, [NullAllowed] NSBundle bundle, double variableValue);
 	}
 
-	[MacCatalyst (13, 1)]
 	public enum NSImageName {
 		/// <summary>To be added.</summary>
 		[Field ("NSImageNameQuickLookTemplate")]
@@ -11719,192 +11780,154 @@ namespace AppKit {
 		ShareTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarAddDetailTemplate")]
 		TouchBarAddDetailTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarAddTemplate")]
 		TouchBarAddTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarAlarmTemplate")]
 		TouchBarAlarmTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarAudioInputMuteTemplate")]
 		TouchBarAudioInputMuteTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarAudioInputTemplate")]
 		TouchBarAudioInputTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarAudioOutputMuteTemplate")]
 		TouchBarAudioOutputMuteTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarAudioOutputVolumeHighTemplate")]
 		TouchBarAudioOutputVolumeHighTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarAudioOutputVolumeLowTemplate")]
 		TouchBarAudioOutputVolumeLowTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarAudioOutputVolumeMediumTemplate")]
 		TouchBarAudioOutputVolumeMediumTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarAudioOutputVolumeOffTemplate")]
 		TouchBarAudioOutputVolumeOffTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarBookmarksTemplate")]
 		TouchBarBookmarksTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarColorPickerFill")]
 		TouchBarColorPickerFill,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarColorPickerFont")]
 		TouchBarColorPickerFont,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarColorPickerStroke")]
 		TouchBarColorPickerStroke,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarCommunicationAudioTemplate")]
 		TouchBarCommunicationAudioTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarCommunicationVideoTemplate")]
 		TouchBarCommunicationVideoTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarComposeTemplate")]
 		TouchBarComposeTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarDeleteTemplate")]
 		TouchBarDeleteTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarDownloadTemplate")]
 		TouchBarDownloadTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarEnterFullScreenTemplate")]
 		TouchBarEnterFullScreenTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarExitFullScreenTemplate")]
 		TouchBarExitFullScreenTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarFastForwardTemplate")]
 		TouchBarFastForwardTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarFolderCopyToTemplate")]
 		TouchBarFolderCopyToTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarFolderMoveToTemplate")]
 		TouchBarFolderMoveToTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarFolderTemplate")]
 		TouchBarFolderTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarGetInfoTemplate")]
 		TouchBarGetInfoTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarGoBackTemplate")]
 		TouchBarGoBackTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarGoDownTemplate")]
 		TouchBarGoDownTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarGoForwardTemplate")]
 		TouchBarGoForwardTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarGoUpTemplate")]
 		TouchBarGoUpTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarHistoryTemplate")]
 		TouchBarHistoryTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarIconViewTemplate")]
 		TouchBarIconViewTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarListViewTemplate")]
 		TouchBarListViewTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarMailTemplate")]
 		TouchBarMailTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarNewFolderTemplate")]
 		TouchBarNewFolderTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarNewMessageTemplate")]
 		TouchBarNewMessageTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarOpenInBrowserTemplate")]
 		TouchBarOpenInBrowserTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarPauseTemplate")]
 		TouchBarPauseTemplate,
 
@@ -11914,192 +11937,154 @@ namespace AppKit {
 		TouchBarPlayheadTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarPlayPauseTemplate")]
 		TouchBarPlayPauseTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarPlayTemplate")]
 		TouchBarPlayTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarQuickLookTemplate")]
 		TouchBarQuickLookTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarRecordStartTemplate")]
 		TouchBarRecordStartTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarRecordStopTemplate")]
 		TouchBarRecordStopTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarRefreshTemplate")]
 		TouchBarRefreshTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarRewindTemplate")]
 		TouchBarRewindTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarRotateLeftTemplate")]
 		TouchBarRotateLeftTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarRotateRightTemplate")]
 		TouchBarRotateRightTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarSearchTemplate")]
 		TouchBarSearchTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarShareTemplate")]
 		TouchBarShareTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarSidebarTemplate")]
 		TouchBarSidebarTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarSkipAhead15SecondsTemplate")]
 		TouchBarSkipAhead15SecondsTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarSkipAhead30SecondsTemplate")]
 		TouchBarSkipAhead30SecondsTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarSkipAheadTemplate")]
 		TouchBarSkipAheadTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarSkipBack15SecondsTemplate")]
 		TouchBarSkipBack15SecondsTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarSkipBack30SecondsTemplate")]
 		TouchBarSkipBack30SecondsTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarSkipBackTemplate")]
 		TouchBarSkipBackTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarSkipToEndTemplate")]
 		TouchBarSkipToEndTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarSkipToStartTemplate")]
 		TouchBarSkipToStartTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarSlideshowTemplate")]
 		TouchBarSlideshowTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarTagIconTemplate")]
 		TouchBarTagIconTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarTextBoldTemplate")]
 		TouchBarTextBoldTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarTextBoxTemplate")]
 		TouchBarTextBoxTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarTextCenterAlignTemplate")]
 		TouchBarTextCenterAlignTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarTextItalicTemplate")]
 		TouchBarTextItalicTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarTextJustifiedAlignTemplate")]
 		TouchBarTextJustifiedAlignTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarTextLeftAlignTemplate")]
 		TouchBarTextLeftAlignTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarTextListTemplate")]
 		TouchBarTextListTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarTextRightAlignTemplate")]
 		TouchBarTextRightAlignTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarTextStrikethroughTemplate")]
 		TouchBarTextStrikethroughTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarTextUnderlineTemplate")]
 		TouchBarTextUnderlineTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarUserAddTemplate")]
 		TouchBarUserAddTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarUserGroupTemplate")]
 		TouchBarUserGroupTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarUserTemplate")]
 		TouchBarUserTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarVolumeDownTemplate")]
 		TouchBarVolumeDownTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarVolumeUpTemplate")]
 		TouchBarVolumeUpTemplate,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSImageNameTouchBarRemoveTemplate")]
 		TouchBarRemoveTemplate,
 	}
@@ -13125,11 +13110,15 @@ namespace AppKit {
 		NSLayoutConstraint [] GetConstraintsAffectingLayout (NSLayoutConstraintOrientation orientation);
 	}
 
+	/// <summary>Enumerates the axes along which a view layout region adapts to its available space.</summary>
 	[Mac (26, 0), NoMacCatalyst]
 	[Native]
 	public enum NSViewLayoutRegionAdaptivityAxis : long {
+		/// <summary>The layout region doesn't adapt along any axis.</summary>
 		None,
+		/// <summary>The layout region adapts along the horizontal axis.</summary>
 		Horizontal,
+		/// <summary>The layout region adapts along the vertical axis.</summary>
 		Vertical,
 	}
 
@@ -13844,80 +13833,106 @@ namespace AppKit {
 	/// <param name="error">The detection error, or <see langword="null"/> if detection succeeded.</param>
 	delegate void NSPasteboardDetectMetadataCompletionHandler ([NullAllowed] Dictionary<NSPasteboardMetadataType, UTType> detectedMetadata, [NullAllowed] NSError error);
 
+	/// <summary>Enumerates the names of the system pasteboards.</summary>
 	[NoMacCatalyst]
 	enum NSPasteboardName {
+		/// <summary>The general pasteboard, used for copy and paste.</summary>
 		[Field ("NSPasteboardNameGeneral")]
 		General,
 
+		/// <summary>The pasteboard used for font information.</summary>
 		[Field ("NSPasteboardNameFont")]
 		Font,
 
+		/// <summary>The pasteboard used for ruler information.</summary>
 		[Field ("NSPasteboardNameRuler")]
 		Ruler,
 
+		/// <summary>The pasteboard used for find panel search text.</summary>
 		[Field ("NSPasteboardNameFind")]
 		Find,
 
+		/// <summary>The pasteboard used for drag and drop.</summary>
 		[Field ("NSPasteboardNameDrag")]
 		Drag,
 	}
 
+	/// <summary>Enumerates the standard data types that can be stored on a pasteboard.</summary>
 	[NoMacCatalyst]
 	enum NSPasteboardType {
+		/// <summary>The contents of a file.</summary>
 		[Field ("NSFileContentsPboardType")]
 		FileContents,
 
+		/// <summary>Plain text.</summary>
 		[Field ("NSPasteboardTypeString")]
 		String,
 
+		/// <summary>PDF data.</summary>
 		[Field ("NSPasteboardTypePDF")]
 		Pdf,
 
+		/// <summary>TIFF image data.</summary>
 		[Field ("NSPasteboardTypeTIFF")]
 		Tiff,
 
+		/// <summary>PNG image data.</summary>
 		[Field ("NSPasteboardTypePNG")]
 		Png,
 
+		/// <summary>Rich Text Format (RTF) data.</summary>
 		[Field ("NSPasteboardTypeRTF")]
 		Rtf,
 
+		/// <summary>Rich Text Format with attachments (RTFD) data.</summary>
 		[Field ("NSPasteboardTypeRTFD")]
 		Rtfd,
 
+		/// <summary>HTML data.</summary>
 		[Field ("NSPasteboardTypeHTML")]
 		Html,
 
+		/// <summary>Tab-separated text.</summary>
 		[Field ("NSPasteboardTypeTabularText")]
 		TabularText,
 
+		/// <summary>Font and character attribute information.</summary>
 		[Field ("NSPasteboardTypeFont")]
 		Font,
 
+		/// <summary>Paragraph formatting information.</summary>
 		[Field ("NSPasteboardTypeRuler")]
 		Ruler,
 
+		/// <summary>Color data.</summary>
 		[Field ("NSPasteboardTypeColor")]
 		Color,
 
+		/// <summary>Sound data.</summary>
 		[Field ("NSPasteboardTypeSound")]
 		Sound,
 
+		/// <summary>Multiple text selections.</summary>
 		[Field ("NSPasteboardTypeMultipleTextSelection")]
 		MultipleTextSelection,
 
+		/// <summary>The options of a text finder.</summary>
 		[Field ("NSPasteboardTypeTextFinderOptions")]
 		TextFinderOptions,
 
+		/// <summary>A URL.</summary>
 		[Field ("NSPasteboardTypeURL")]
 		Url,
 
+		/// <summary>A file URL.</summary>
 		[Field ("NSPasteboardTypeFileURL")]
 		FileUrl,
 
+		/// <summary>Collaboration metadata that describes shared content.</summary>
 		[Field ("NSPasteboardTypeCollaborationMetadata", "SharedWithYou")]
 		CollaborationMetadata,
 
+		/// <summary>The search options of the find panel.</summary>
 		[Field ("NSFindPanelSearchOptionsPboardType")]
 		FindPanelSearchOptions,
 
@@ -13945,20 +13960,26 @@ namespace AppKit {
 		// NSRTFPboardType
 	}
 
+	/// <summary>Enumerates the keys used in the text finder options dictionary stored on a pasteboard.</summary>
 	[NoMacCatalyst]
 	enum NSPasteboardTypeTextFinderOptionKey {
+		/// <summary>The key for whether the search ignores case.</summary>
 		[Field ("NSTextFinderCaseInsensitiveKey")]
 		CaseInsensitiveKey,
 
+		/// <summary>The key for the kind of matching to use.</summary>
 		[Field ("NSTextFinderMatchingTypeKey")]
 		MatchingTypeKey,
 	}
 
+	/// <summary>Enumerates the keys used in the find panel search options dictionary stored on a pasteboard.</summary>
 	[NoMacCatalyst]
 	enum NSPasteboardTypeFindPanelSearchOptionKey {
+		/// <summary>The key for whether the search ignores case.</summary>
 		[Field ("NSFindPanelCaseInsensitiveSearch")]
 		CaseInsensitiveSearch,
 
+		/// <summary>The key for the kind of substring matching to use.</summary>
 		[Field ("NSFindPanelSubstringMatch")]
 		SubstringMatch,
 	}
@@ -16310,11 +16331,14 @@ namespace AppKit {
 		bool ShowsContentTypes { get; set; }
 	}
 
+	/// <summary>Enumerates the touch capabilities of a screen.</summary>
 	[Mac (27, 0), NoMacCatalyst]
 	[Native]
 	[Flags]
 	public enum NSScreenTouchCapabilities : ulong {
+		/// <summary>The screen has no touch capabilities.</summary>
 		None = 0x0,
+		/// <summary>The screen supports multi-touch input.</summary>
 		MultiTouch = 1uL << 0,
 	}
 
@@ -16910,11 +16934,15 @@ namespace AppKit {
 		bool SendsSearchStringImmediately { get; set; }
 	}
 
+	/// <summary>Enumerates the roles of a segmented control.</summary>
 	[Mac (27, 0), NoMacCatalyst]
 	[Native]
 	public enum NSSegmentedControlRole : long {
+		/// <summary>The system picks the role.</summary>
 		Automatic = 0,
+		/// <summary>The segments act as tabs that switch between content.</summary>
 		Tabs = 1,
+		/// <summary>The segments select a value.</summary>
 		ValueSelection = 2,
 	}
 
@@ -17315,7 +17343,6 @@ namespace AppKit {
 		CGRect BarRectFlipped (bool flipped);
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSTouchBarItem))]
 	[DisableDefaultCtor]
 	interface NSSliderTouchBarItem {
@@ -17353,15 +17380,12 @@ namespace AppKit {
 		[Export ("view")]
 		INSUserInterfaceCompression View { get; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("doubleValue")]
 		double DoubleValue { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("minimumSliderWidth")]
 		nfloat MinimumSliderWidth { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("maximumSliderWidth")]
 		nfloat MaximumSliderWidth { get; set; }
 	}
@@ -20146,11 +20170,15 @@ namespace AppKit {
 		NSTextSelectionManager TextSelectionManager { get; set; }
 	}
 
+	/// <summary>Enumerates how a view's gestures interact with gestures of other views.</summary>
 	[Mac (27, 0), NoMacCatalyst]
 	[Native]
 	public enum NSViewExclusiveGestureBehavior : long {
+		/// <summary>The view uses the behavior of its parent.</summary>
 		Inherit = 0,
+		/// <summary>While a gesture recognizer in this view or its subviews is active, additional input can't activate recognizers outside that view hierarchy. Recognizers within it can still activate.</summary>
 		Exclusive = 1,
+		/// <summary>The view's gestures can be recognized together with gestures of other views.</summary>
 		NotExclusive = 2,
 	}
 
@@ -22586,7 +22614,7 @@ namespace AppKit {
 		[Export ("resolvesNaturalAlignmentWithBaseWritingDirection")]
 		bool ResolvesNaturalAlignmentWithBaseWritingDirection { get; set; }
 
-		[Mac (26, 0)]
+		[Mac (26, 1)]
 		[Export ("borderShape", ArgumentSemantic.Assign)]
 		NSControlBorderShape BorderShape { get; set; }
 	}
@@ -23180,11 +23208,15 @@ namespace AppKit {
 		NSString [] ValidAttributesForMarkedText { get; }
 	}
 
+	/// <summary>Enumerates how the user can interact with text.</summary>
 	[Mac (27, 0), NoMacCatalyst]
 	[Native]
 	public enum NSTextSelectionMode : long {
+		/// <summary>The text can be selected and edited.</summary>
 		Editable,
+		/// <summary>The text can be selected but not edited.</summary>
 		Selectable,
+		/// <summary>The text can't be selected or edited.</summary>
 		NonInteractive,
 	}
 
@@ -23245,11 +23277,14 @@ namespace AppKit {
 		NSDraggingSession MakeDraggingSession (NSTextSelectionManager selectionManager, NSGestureRecognizer gesture);
 	}
 
+	/// <summary>Enumerates the situations in which a text attachment view provider's view can be reused.</summary>
 	[NoMacCatalyst]
 	[Native]
 	[Flags]
 	public enum NSTextAttachmentViewProviderReusePolicy : ulong {
+		/// <summary>The view can be reused when it scrolls out of the viewport.</summary>
 		ScrollingOutOfViewport = 1uL << 0,
+		/// <summary>The view can be reused while the paragraphs around it are being edited.</summary>
 		EditingInlineParagraphs = 1uL << 1,
 	}
 
@@ -24443,11 +24478,9 @@ namespace AppKit {
 
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject), Delegates = new string [] { "Delegate" }, Events = new Type [] { typeof (NSToolbarDelegate) })]
 	[DisableDefaultCtor] // init was added in 10.13
 	partial interface NSToolbar {
-		[MacCatalyst (13, 1)]
 		[Export ("init")]
 		NativeHandle Constructor ();
 
@@ -24581,27 +24614,23 @@ namespace AppKit {
 		[Field ("NSToolbarPrintItemIdentifier")]
 		NSString NSToolbarPrintItemIdentifier { get; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("allowsExtensionItems")]
 		bool AllowsExtensionItems { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("NSToolbarToggleSidebarItemIdentifier")]
 		NSString NSToolbarToggleSidebarItemIdentifier { get; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("NSToolbarCloudSharingItemIdentifier")]
 		NSString NSToolbarCloudSharingItemIdentifier { get; }
 
 		[Deprecated (PlatformName.MacOSX, 14, 0, message: "'CenteredItemIdentifiers' should be used instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 17, 0, message: "'CenteredItemIdentifiers' should be used instead.")]
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("centeredItemIdentifier")]
 		string CenteredItemIdentifier { get; set; }
 
@@ -24609,25 +24638,20 @@ namespace AppKit {
 		[Field ("NSToolbarSidebarTrackingSeparatorItemIdentifier")]
 		NSString NSToolbarSidebarTrackingSeparatorItemIdentifier { get; }
 
-		[MacCatalyst (14, 0)]
 		[NoMac]
 		[Field ("NSToolbarPrimarySidebarTrackingSeparatorItemIdentifier", "UIKit")]
 		NSString PrimarySidebarTrackingSeparatorItemIdentifier { get; }
 
-		[MacCatalyst (14, 0)]
 		[NoMac]
 		[Field ("NSToolbarSupplementarySidebarTrackingSeparatorItemIdentifier", "UIKit")]
 		NSString SupplementarySidebarTrackingSeparatorItemIdentifier { get; }
 
-		[MacCatalyst (16, 0)]
 		[Export ("centeredItemIdentifiers", ArgumentSemantic.Copy)]
 		NSSet<NSString> CenteredItemIdentifiers { get; set; }
 
-		[MacCatalyst (16, 0)]
 		[Field ("NSToolbarItemKey")]
 		NSString NSToolbarItemKey { get; }
 
-		[MacCatalyst (17, 0)]
 		[Field ("NSToolbarToggleInspectorItemIdentifier")]
 		NSString NSToolbarToggleInspectorItemIdentifier { get; }
 
@@ -24658,7 +24682,6 @@ namespace AppKit {
 
 	interface INSToolbarDelegate { }
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[Model, Protocol]
 	interface NSToolbarDelegate {
@@ -24731,11 +24754,10 @@ namespace AppKit {
 			""")]
 		void DidRemoveItem (NSNotification notification);
 
-		[MacCatalyst (16, 0), DelegateName ("NSToolbarImmovableItemIdentifiers"), DefaultValue (null)]
+		[DelegateName ("NSToolbarImmovableItemIdentifiers"), DefaultValue (null)]
 		[Export ("toolbarImmovableItemIdentifiers:")]
 		NSSet<NSString> GetToolbarImmovableItemIdentifiers (NSToolbar toolbar);
 
-		[MacCatalyst (16, 0)]
 		[Export ("toolbar:itemIdentifier:canBeInsertedAtIndex:"), DelegateName ("NSToolbarCanInsert"), DefaultValue (true)]
 		bool GetItemCanBeInsertedAt (NSToolbar toolbar, string itemIdentifier, nint index);
 	}
@@ -24765,7 +24787,6 @@ namespace AppKit {
 	}
 
 	[NoTV, NoiOS]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface NSToolbarItem : NSCopying, NSMenuItemValidation, NSValidatedUserInterfaceItem
 #if __MACCATALYST__
@@ -24887,30 +24908,24 @@ namespace AppKit {
 		[Export ("autovalidates")]
 		bool Autovalidates { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("title")]
 		string Title { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("bordered")]
 		bool Bordered { [Bind ("isBordered")] get; set; }
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("navigational")]
 		bool Navigational { [Bind ("isNavigational")] get; set; }
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Export ("itemMenuFormRepresentation", ArgumentSemantic.Copy)]
 		[NullAllowed]
 		UIMenuElement ItemMenuFormRepresentation { get; set; }
 
-		[MacCatalyst (16, 0)]
 		[Export ("possibleLabels", ArgumentSemantic.Copy)]
 		NSSet<NSString> PossibleLabels { get; set; }
 
-		[MacCatalyst (17, 0)]
 		[Export ("visible")]
 		bool Visible { [Bind ("isVisible")] get; }
 
@@ -24920,7 +24935,6 @@ namespace AppKit {
 
 		[Static]
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Export ("itemWithItemIdentifier:barButtonItem:")]
 		NSToolbarItem Create (string itemIdentifier, UIBarButtonItem barButtonItem);
 
@@ -24961,15 +24975,18 @@ namespace AppKit {
 		string Text { get; }
 	}
 
+	/// <summary>Enumerates the roles of a toolbar item group.</summary>
 	[Mac (27, 0), MacCatalyst (27, 0)]
 	[Native]
 	public enum NSToolbarItemGroupRole : long {
+		/// <summary>The system picks the role.</summary>
 		Automatic = 0,
+		/// <summary>The items act as tabs that switch between content.</summary>
 		Tabs = 1,
+		/// <summary>The items select a value.</summary>
 		ValueSelection = 2,
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSToolbarItem))]
 	interface NSToolbarItemGroup {
 		[Export ("initWithItemIdentifier:")]
@@ -24979,33 +24996,26 @@ namespace AppKit {
 		[Export ("subitems", ArgumentSemantic.Copy)]
 		NSToolbarItem [] Subitems { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("groupWithItemIdentifier:titles:selectionMode:labels:target:action:")]
 		NSToolbarItemGroup Create (string itemIdentifier, string [] titles, NSToolbarItemGroupSelectionMode selectionMode, [NullAllowed] string [] labels, [NullAllowed] NSObject target, [NullAllowed] Selector action);
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("groupWithItemIdentifier:images:selectionMode:labels:target:action:")]
 		NSToolbarItemGroup Create (string itemIdentifier, NSImage [] images, NSToolbarItemGroupSelectionMode selectionMode, [NullAllowed] string [] labels, [NullAllowed] NSObject target, [NullAllowed] Selector action);
 
-		[MacCatalyst (13, 1)]
 		[Export ("controlRepresentation", ArgumentSemantic.Assign)]
 		NSToolbarItemGroupControlRepresentation ControlRepresentation { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("selectionMode", ArgumentSemantic.Assign)]
 		NSToolbarItemGroupSelectionMode SelectionMode { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("selectedIndex")]
 		nint SelectedIndex { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("setSelected:atIndex:")]
 		void SetSelected (bool selected, nint index);
 
-		[MacCatalyst (13, 1)]
 		[Export ("isSelectedAtIndex:")]
 		bool GetSelected (nint index);
 
@@ -25066,7 +25076,6 @@ namespace AppKit {
 	}
 
 	[DesignatedDefaultCtor]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject), Delegates = new string [] { "Delegate" }, Events = new Type [] { typeof (NSTouchBarDelegate) })]
 	interface NSTouchBar : NSCoding {
 		[NullAllowed, Export ("customizationIdentifier")]
@@ -25103,7 +25112,6 @@ namespace AppKit {
 		[NullAllowed, Export ("escapeKeyReplacementItemIdentifier")]
 		string EscapeKeyReplacementItemIdentifier { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("automaticCustomizeTouchBarMenuItemEnabled")]
 		bool AutomaticCustomizeTouchBarMenuItemEnabled { [Bind ("isAutomaticCustomizeTouchBarMenuItemEnabled")] get; set; }
@@ -25111,7 +25119,6 @@ namespace AppKit {
 
 	interface INSTouchBarDelegate { }
 
-	[MacCatalyst (13, 1)]
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface NSTouchBarDelegate {
@@ -25130,7 +25137,6 @@ namespace AppKit {
 		NSTouchBarItem MakeItem (NSTouchBar touchBar, string identifier);
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NSTouchBarItem : NSCoding {
@@ -25168,25 +25174,20 @@ namespace AppKit {
 		bool Visible { [Bind ("isVisible")] get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	public enum NSTouchBarItemIdentifier {
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSTouchBarItemIdentifierFixedSpaceSmall")]
 		FixedSpaceSmall,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSTouchBarItemIdentifierFixedSpaceLarge")]
 		FixedSpaceLarge,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSTouchBarItemIdentifierFlexibleSpace")]
 		FlexibleSpace,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("NSTouchBarItemIdentifierOtherItemsProxy")]
 		OtherItemsProxy,
 
@@ -25226,7 +25227,6 @@ namespace AppKit {
 		CandidateList,
 	}
 
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface NSTouchBarProvider {
 		/// <summary>To be added.</summary>
@@ -26033,6 +26033,11 @@ namespace AppKit {
 
 		[Export ("ignoresMouseEvents")]
 		bool IgnoresMouseEvents { get; set; }
+
+		/// <summary>Gets or sets whether direct-touch system gestures are disabled while this window is visible.</summary>
+		[Mac (27, 3)]
+		[Export ("disablesDirectTouchSystemGestures")]
+		bool DisablesDirectTouchSystemGestures { get; set; }
 
 		[Export ("deviceDescription")]
 		NSDictionary DeviceDescription { get; }
@@ -28780,74 +28785,57 @@ namespace AppKit {
 	}
 
 	partial interface NSWindow {
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("allowsAutomaticWindowTabbing")]
 		bool AllowsAutomaticWindowTabbing { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("userTabbingPreference")]
 		NSWindowUserTabbingPreference UserTabbingPreference { get; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("tabbingMode", ArgumentSemantic.Assign)]
 		NSWindowTabbingMode TabbingMode { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("tabbingIdentifier")]
 		string TabbingIdentifier { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("selectNextTab:")]
 		void SelectNextTab ([NullAllowed] NSObject sender);
 
-		[MacCatalyst (13, 1)]
 		[Export ("selectPreviousTab:")]
 		void SelectPreviousTab ([NullAllowed] NSObject sender);
 
-		[MacCatalyst (13, 1)]
 		[Export ("moveTabToNewWindow:")]
 		void MoveTabToNewWindow ([NullAllowed] NSObject sender);
 
-		[MacCatalyst (13, 1)]
 		[Export ("mergeAllWindows:")]
 		void MergeAllWindows ([NullAllowed] NSObject sender);
 
-		[MacCatalyst (13, 1)]
 		[Export ("toggleTabBar:")]
 		void ToggleTabBar ([NullAllowed] NSObject sender);
 
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("tabbedWindows", ArgumentSemantic.Copy)]
 		NSWindow [] TabbedWindows { get; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("addTabbedWindow:ordered:")]
 		void AddTabbedWindow (NSWindow window, NSWindowOrderingMode ordered);
 
-		[MacCatalyst (13, 1)]
 		[Export ("windowTitlebarLayoutDirection")]
 		NSUserInterfaceLayoutDirection WindowTitlebarLayoutDirection { get; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("toggleTabOverview:")]
 		void ToggleTabOverview ([NullAllowed] NSObject sender);
 
-		[MacCatalyst (13, 1)]
 		[Export ("tab", ArgumentSemantic.Strong)]
 		NSWindowTab Tab { get; }
 
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("tabGroup", ArgumentSemantic.Weak)]
 		NSWindowTabGroup TabGroup { get; }
 
-		[MacCatalyst (16, 4)]
 		[Async]
 		[Export ("transferWindowSharingToWindow:completionHandler:")]
 		void TransferWindowSharing (NSWindow window, Action<NSError?> completionHandler);
 
-		[MacCatalyst (16, 4)]
 		[Export ("hasActiveWindowSharingSession")]
 		bool HasActiveWindowSharingSession { get; }
 
@@ -28885,7 +28873,6 @@ namespace AppKit {
 		[Export ("validateProposedFirstResponder:forEvent:")]
 		bool ValidateProposedFirstResponder (NSResponder responder, [NullAllowed] NSEvent forEvent);
 
-		[MacCatalyst (13, 1)]
 		[Export ("changeModeWithEvent:")]
 		void ChangeMode (NSEvent withEvent);
 	}
@@ -29031,21 +29018,17 @@ namespace AppKit {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("NSTextCheckingSelectedRangeKey")]
 		NSString TextCheckingSelectedRangeKey { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("NSSpellCheckerDidChangeAutomaticCapitalizationNotification")]
 		[Notification]
 		NSString DidChangeAutomaticCapitalizationNotification { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("NSSpellCheckerDidChangeAutomaticPeriodSubstitutionNotification")]
 		[Notification]
 		NSString DidChangeAutomaticPeriodSubstitutionNotification { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("NSSpellCheckerDidChangeAutomaticTextCompletionNotification")]
 		[Notification]
 		NSString DidChangeAutomaticTextCompletionNotification { get; }
@@ -29109,15 +29092,12 @@ namespace AppKit {
 		[Notification, Field ("NSTextViewDidChangeTypingAttributesNotification")]
 		NSString DidChangeTypingAttributesNotification { get; }
 
-		[MacCatalyst (13, 1)]
 		[Notification, Field ("NSTextViewWillSwitchToNSLayoutManagerNotification")]
 		NSString WillSwitchToNSLayoutManagerNotification { get; }
 
-		[MacCatalyst (13, 1)]
 		[Notification, Field ("NSTextViewDidSwitchToNSLayoutManagerNotification")]
 		NSString DidSwitchToNSLayoutManagerNotification { get; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("usesAdaptiveColorMappingForDarkAppearance")]
 		bool UsesAdaptiveColorMappingForDarkAppearance { get; set; }
 	}
@@ -29285,7 +29265,6 @@ namespace AppKit {
 		[Static, Export ("usesUbiquitousStorage")]
 		bool UsesUbiquitousStorage { get; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("encodeRestorableStateWithCoder:backgroundQueue:")]
 		void EncodeRestorableState (NSCoder coder, NSOperationQueue queue);
 	}
@@ -29307,11 +29286,9 @@ namespace AppKit {
 		[Export ("beginOpenPanel:forTypes:completionHandler:")]
 		void BeginOpenPanel (NSOpenPanel openPanel, NSArray inTypes, NSDocumentControllerOpenPanelResultHandler completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Export ("allowsAutomaticShareMenu")]
 		bool AllowsAutomaticShareMenu { get; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("standardShareMenuItem")]
 		NSMenuItem StandardShareMenuItem { get; }
 	}
@@ -29669,7 +29646,6 @@ namespace AppKit {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("NSTextMovementUserInfoKey")]
 		NSString MovementUserInfoKey { get; }
 	}
@@ -30588,9 +30564,15 @@ namespace AppKit {
 		[Field ("NSAccessibilityAnnouncementRequestedNotification")]
 		NSString AnnouncementRequestedNotification { get; }
 
+		/// <summary>Gets or sets the child accessibility elements in navigation order.</summary>
+		/// <value>The child accessibility elements in navigation order, or <see langword="null" /> if no explicit navigation order is specified.</value>
 		[Abstract]
 		[NullAllowed, Export ("accessibilityChildrenInNavigationOrder", ArgumentSemantic.Copy)]
-		NSAccessibilityElement [] AccessibilityChildrenInNavigationOrder { get; set; }
+#if XAMCORE_5_0
+		INSAccessibilityElementProtocol [] AccessibilityChildrenInNavigationOrder { get; set; }
+#else
+		INSAccessibilityElementProtocol [] AccessibilityChildrenInNavigationOrder2 { get; set; }
+#endif
 
 		[Abstract]
 		[Export ("accessibilityCustomRotors", ArgumentSemantic.Copy)]
@@ -32359,6 +32341,8 @@ namespace AppKit {
 		string AccessibilityIdentifier { get; }
 	}
 
+	interface INSAccessibilityElementProtocol { }
+
 	[NoMacCatalyst]
 	[Protocol]
 	interface NSAccessibilityGroup : NSAccessibilityElementProtocol {
@@ -33072,7 +33056,6 @@ namespace AppKit {
 		NSCandidateListTouchBarItem GetCandidateListTouchBarItem ();
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSTouchBarItem))]
 	[DisableDefaultCtor]
 	interface NSColorPickerTouchBarItem {
@@ -33163,7 +33146,6 @@ namespace AppKit {
 		void SetAllowedTouchTypes (NSTouchTypeMask types);
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSTouchBarItem))]
 	[DisableDefaultCtor]
 	interface NSGroupTouchBarItem {
@@ -33187,7 +33169,6 @@ namespace AppKit {
 		[Export ("groupItemWithIdentifier:items:allowedCompressionOptions:")]
 		NSGroupTouchBarItem CreateGroupItem (string identifier, NSTouchBarItem [] items, NSUserInterfaceCompressionOptions allowedCompressionOptions);
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("alertStyleGroupItemWithIdentifier:")]
 		NSGroupTouchBarItem CreateAlertStyleGroupItem (string identifier);
@@ -33196,11 +33177,9 @@ namespace AppKit {
 		[Export ("groupUserInterfaceLayoutDirection", ArgumentSemantic.Assign)]
 		NSUserInterfaceLayoutDirection GroupUserInterfaceLayoutDirection { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("prefersEqualWidths")]
 		bool PrefersEqualWidths { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("preferredItemWidth")]
 		nfloat PreferredItemWidth { get; set; }
 
@@ -33213,7 +33192,6 @@ namespace AppKit {
 		NSUserInterfaceCompressionOptions [] PrioritizedCompressionOptions { get; set; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSTouchBarItem))]
 	[DisableDefaultCtor]
 	interface NSPopoverTouchBarItem {
@@ -33602,7 +33580,6 @@ namespace AppKit {
 		INSPasteboardWriting [] ItemsForSharingServicePickerTouchBarItem (NSSharingServicePickerTouchBarItem pickerTouchBarItem);
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSTouchBarItem))]
 	[DisableDefaultCtor]
 	interface NSSharingServicePickerTouchBarItem {
@@ -33632,7 +33609,6 @@ namespace AppKit {
 		IUIActivityItemsConfigurationReading ActivityItemsConfiguration { get; set; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NSSliderAccessory : NSCoding, NSAccessibility, NSAccessibilityElementProtocol {
@@ -33652,19 +33628,16 @@ namespace AppKit {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("NSSliderAccessoryWidthDefault")]
 		double DefaultWidth { get; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("NSSliderAccessoryWidthWide")]
 		double WidthWide { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface NSSliderAccessoryBehavior : NSCoding, NSCopying {
 		[Static]
@@ -33803,7 +33776,11 @@ namespace AppKit {
 		[Abstract]
 		[Export ("accessibilityElementWithToken:")]
 		[return: NullAllowed]
-		NSAccessibilityElement GetAccessibilityElement (INSSecureCoding token);
+#if XAMCORE_5_0
+		INSAccessibilityElementProtocol GetAccessibilityElement (INSSecureCoding token);
+#else
+		INSAccessibilityElementProtocol GetAccessibilityElement2 (INSSecureCoding token);
+#endif
 
 		/// <param name="token">To be added.</param>
 		/// <summary>To be added.</summary>
@@ -34001,7 +33978,6 @@ namespace AppKit {
 		void Remove (NSWindow window);
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSTouchBarItem))]
 	[DisableDefaultCtor]
 	interface NSButtonTouchBarItem {
@@ -34044,58 +34020,80 @@ namespace AppKit {
 		string CustomizationLabel { get; set; }
 	}
 
+	/// <summary>Enumerates how a collection layout section scrolls in the direction orthogonal to the main layout axis.</summary>
 	[NoMacCatalyst]
 	[Native]
 	public enum NSCollectionLayoutSectionOrthogonalScrollingBehavior : long {
+		/// <summary>The section doesn't scroll orthogonally; it scrolls with the rest of the layout.</summary>
 		None,
+		/// <summary>The section scrolls orthogonally, with no snapping.</summary>
 		Continuous,
+		/// <summary>The section scrolls orthogonally and comes to rest with the leading edge of a group aligned to the section's leading boundary.</summary>
 		ContinuousGroupLeadingBoundary,
+		/// <summary>The section scrolls orthogonally one page at a time, where a page is the extent of the section's visible bounds along the scrolling axis.</summary>
 		Paging,
+		/// <summary>The section scrolls orthogonally one group at a time, aligning the leading edge of a group to the section's leading boundary.</summary>
 		GroupPaging,
+		/// <summary>The section scrolls orthogonally one group at a time, centering the group in the section's visible bounds.</summary>
 		GroupPagingCentered,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates how a picker Touch Bar item presents its options.</summary>
 	[Native]
 	public enum NSPickerTouchBarItemControlRepresentation : long {
+		/// <summary>The system picks the representation based on the available space.</summary>
 		Automatic = 0,
+		/// <summary>All options are shown at once.</summary>
 		Expanded = 1,
+		/// <summary>The options are shown in a collapsed control.</summary>
 		Collapsed = 2,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates how many options a picker Touch Bar item can select.</summary>
 	[Native]
 	public enum NSPickerTouchBarItemSelectionMode : long {
+		/// <summary>At most one option is selected at a time.</summary>
 		SelectOne = 0,
+		/// <summary>Any number of options can be selected.</summary>
 		SelectAny = 1,
+		/// <summary>Options are only highlighted while pressed, and don't stay selected.</summary>
 		Momentary = 2,
 	}
 
+	/// <summary>Enumerates the possible values of a text input trait, such as spell checking or autocorrection.</summary>
 	[NoMacCatalyst]
 	[Native]
 	public enum NSTextInputTraitType : long {
+		/// <summary>The system default behavior is used.</summary>
 		Default,
+		/// <summary>The trait is turned off.</summary>
 		No,
+		/// <summary>The trait is turned on.</summary>
 		Yes,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates how a toolbar item group presents its items.</summary>
 	[Native]
 	public enum NSToolbarItemGroupControlRepresentation : long {
+		/// <summary>The system picks the representation based on the available space.</summary>
 		Automatic,
+		/// <summary>All items are shown at once.</summary>
 		Expanded,
+		/// <summary>The items are shown in a collapsed control.</summary>
 		Collapsed,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates how many items of a toolbar item group can be selected.</summary>
 	[Native]
 	public enum NSToolbarItemGroupSelectionMode : long {
+		/// <summary>At most one item is selected at a time.</summary>
 		SelectOne = 0,
+		/// <summary>Any number of items can be selected.</summary>
 		SelectAny = 1,
+		/// <summary>Items are only highlighted while pressed, and don't stay selected.</summary>
 		Momentary = 2,
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSTouchBarItem))]
 	[DisableDefaultCtor]
 	interface NSPickerTouchBarItem {
@@ -34190,7 +34188,6 @@ namespace AppKit {
 		nint State { get; set; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSToolbarItem))]
 #if XAMCORE_5_0
 	[DisableDefaultCtor]
@@ -34207,7 +34204,6 @@ namespace AppKit {
 		[Export ("showsIndicator")]
 		bool ShowsIndicator { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[NoMac]
 		[Export ("itemMenu", ArgumentSemantic.Copy)]
 		UIMenu ItemMenu { get; set; }
@@ -34241,7 +34237,6 @@ namespace AppKit {
 		NSCollectionViewCompositionalLayoutConfiguration Configuration { get; set; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSTouchBarItem))]
 	[DisableDefaultCtor]
 	interface NSStepperTouchBarItem {
@@ -34536,58 +34531,74 @@ namespace AppKit {
 		NSCollectionViewDiffableDataSourceSupplementaryViewProvider SupplementaryViewProvider { get; set; }
 	}
 
+	/// <summary>Enumerates the system font designs.</summary>
 	[NoMacCatalyst]
 	public enum NSFontDescriptorSystemDesign {
+		/// <summary>The default system font design.</summary>
 		[Field ("NSFontDescriptorSystemDesignDefault")]
 		Default,
 
+		/// <summary>A serif design.</summary>
 		[Field ("NSFontDescriptorSystemDesignSerif")]
 		Serif,
 
+		/// <summary>A monospaced design.</summary>
 		[Field ("NSFontDescriptorSystemDesignMonospaced")]
 		Monospaced,
 
+		/// <summary>A design with rounded letterforms.</summary>
 		[Field ("NSFontDescriptorSystemDesignRounded")]
 		Rounded,
 	}
 
+	/// <summary>Enumerates the semantic text styles used to pick a font for a given role.</summary>
 	[NoMacCatalyst]
 	public enum NSFontTextStyle {
+		/// <summary>The style for large titles.</summary>
 		[Field ("NSFontTextStyleLargeTitle")]
 		LargeTitle,
 
+		/// <summary>The style for first-level titles.</summary>
 		[Field ("NSFontTextStyleTitle1")]
 		Title1,
 
+		/// <summary>The style for second-level titles.</summary>
 		[Field ("NSFontTextStyleTitle2")]
 		Title2,
 
+		/// <summary>The style for third-level titles.</summary>
 		[Field ("NSFontTextStyleTitle3")]
 		Title3,
 
+		/// <summary>The style for headlines.</summary>
 		[Field ("NSFontTextStyleHeadline")]
 		Headline,
 
+		/// <summary>The style for subheadlines.</summary>
 		[Field ("NSFontTextStyleSubheadline")]
 		Subheadline,
 
+		/// <summary>The style for body text.</summary>
 		[Field ("NSFontTextStyleBody")]
 		Body,
 
+		/// <summary>The style for callouts.</summary>
 		[Field ("NSFontTextStyleCallout")]
 		Callout,
 
+		/// <summary>The style for footnotes.</summary>
 		[Field ("NSFontTextStyleFootnote")]
 		Footnote,
 
+		/// <summary>The style for first-level captions.</summary>
 		[Field ("NSFontTextStyleCaption1")]
 		Caption1,
 
+		/// <summary>The style for second-level captions.</summary>
 		[Field ("NSFontTextStyleCaption2")]
 		Caption2,
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSToolbarItem))]
 #if XAMCORE_5_0
 	[DisableDefaultCtor]
@@ -34726,134 +34737,178 @@ namespace AppKit {
 		void SetContentType (NSString contentType);
 	}
 
+	/// <summary>Enumerates the kinds of content a text input field expects, which helps the system offer suggestions and autofill.</summary>
 	[NoMacCatalyst]
 	enum NSTextContentType {
+		/// <summary>A username.</summary>
 		[Field ("NSTextContentTypeUsername")]
 		Username,
 
+		/// <summary>A password.</summary>
 		[Field ("NSTextContentTypePassword")]
 		Password,
 
+		/// <summary>A one-time verification code.</summary>
 		[Field ("NSTextContentTypeOneTimeCode")]
 		OneTimeCode,
 
+		/// <summary>The city part of an address.</summary>
 		[Field ("NSTextContentTypeAddressCity")]
 		AddressCity,
 
+		/// <summary>The city and state part of an address.</summary>
 		[Field ("NSTextContentTypeAddressCityAndState")]
 		AddressCityAndState,
 
+		/// <summary>The state or province part of an address.</summary>
 		[Field ("NSTextContentTypeAddressState")]
 		AddressState,
 
+		/// <summary>A full birthdate.</summary>
 		[Field ("NSTextContentTypeBirthdate")]
 		Birthdate,
 
+		/// <summary>The day of a birthdate.</summary>
 		[Field ("NSTextContentTypeBirthdateDay")]
 		BirthdateDay,
 
+		/// <summary>The month of a birthdate.</summary>
 		[Field ("NSTextContentTypeBirthdateMonth")]
 		BirthdateMonth,
 
+		/// <summary>The year of a birthdate.</summary>
 		[Field ("NSTextContentTypeBirthdateYear")]
 		BirthdateYear,
 
+		/// <summary>A country or region name.</summary>
 		[Field ("NSTextContentTypeCountryName")]
 		CountryName,
 
+		/// <summary>A credit card expiration date.</summary>
 		[Field ("NSTextContentTypeCreditCardExpiration")]
 		CreditCardExpiration,
 
+		/// <summary>The month of a credit card expiration date.</summary>
 		[Field ("NSTextContentTypeCreditCardExpirationMonth")]
 		CreditCardExpirationMonth,
 
+		/// <summary>The year of a credit card expiration date.</summary>
 		[Field ("NSTextContentTypeCreditCardExpirationYear")]
 		CreditCardExpirationYear,
 
+		/// <summary>The family name on a credit card.</summary>
 		[Field ("NSTextContentTypeCreditCardFamilyName")]
 		CreditCardFamilyName,
 
+		/// <summary>The given name on a credit card.</summary>
 		[Field ("NSTextContentTypeCreditCardGivenName")]
 		CreditCardGivenName,
 
+		/// <summary>The middle name on a credit card.</summary>
 		[Field ("NSTextContentTypeCreditCardMiddleName")]
 		CreditCardMiddleName,
 
+		/// <summary>The full name on a credit card.</summary>
 		[Field ("NSTextContentTypeCreditCardName")]
 		CreditCardName,
 
+		/// <summary>A credit card number.</summary>
 		[Field ("NSTextContentTypeCreditCardNumber")]
 		CreditCardNumber,
 
+		/// <summary>A credit card security code.</summary>
 		[Field ("NSTextContentTypeCreditCardSecurityCode")]
 		CreditCardSecurityCode,
 
+		/// <summary>A credit card type, such as Visa or Mastercard.</summary>
 		[Field ("NSTextContentTypeCreditCardType")]
 		CreditCardType,
 
+		/// <summary>A date, a time, or both.</summary>
 		[Field ("NSTextContentTypeDateTime")]
 		DateTime,
 
+		/// <summary>An email address.</summary>
 		[Field ("NSTextContentTypeEmailAddress")]
 		EmailAddress,
 
+		/// <summary>A family name (surname).</summary>
 		[Field ("NSTextContentTypeFamilyName")]
 		FamilyName,
 
+		/// <summary>A flight number.</summary>
 		[Field ("NSTextContentTypeFlightNumber")]
 		FlightNumber,
 
+		/// <summary>A full street address.</summary>
 		[Field ("NSTextContentTypeFullStreetAddress")]
 		FullStreetAddress,
 
+		/// <summary>A given name (first name).</summary>
 		[Field ("NSTextContentTypeGivenName")]
 		GivenName,
 
+		/// <summary>A job title.</summary>
 		[Field ("NSTextContentTypeJobTitle")]
 		JobTitle,
 
+		/// <summary>A location, such as a point of interest.</summary>
 		[Field ("NSTextContentTypeLocation")]
 		Location,
 
+		/// <summary>A middle name.</summary>
 		[Field ("NSTextContentTypeMiddleName")]
 		MiddleName,
 
+		/// <summary>A full name.</summary>
 		[Field ("NSTextContentTypeName")]
 		Name,
 
+		/// <summary>A name prefix or title, such as "Dr.".</summary>
 		[Field ("NSTextContentTypeNamePrefix")]
 		NamePrefix,
 
+		/// <summary>A name suffix, such as "Jr.".</summary>
 		[Field ("NSTextContentTypeNameSuffix")]
 		NameSuffix,
 
+		/// <summary>A new password that the user is creating.</summary>
 		[Field ("NSTextContentTypeNewPassword")]
 		NewPassword,
 
+		/// <summary>A nickname.</summary>
 		[Field ("NSTextContentTypeNickname")]
 		Nickname,
 
+		/// <summary>The name of an organization.</summary>
 		[Field ("NSTextContentTypeOrganizationName")]
 		OrganizationName,
 
+		/// <summary>A postal code.</summary>
 		[Field ("NSTextContentTypePostalCode")]
 		PostalCode,
 
+		/// <summary>A shipment tracking number.</summary>
 		[Field ("NSTextContentTypeShipmentTrackingNumber")]
 		ShipmentTrackingNumber,
 
+		/// <summary>The first line of a street address.</summary>
 		[Field ("NSTextContentTypeStreetAddressLine1")]
 		StreetAddressLine1,
 
+		/// <summary>The second line of a street address.</summary>
 		[Field ("NSTextContentTypeStreetAddressLine2")]
 		AddressLine2,
 
+		/// <summary>A sublocality, such as a neighborhood or district.</summary>
 		[Field ("NSTextContentTypeSublocality")]
 		Sublocality,
 
+		/// <summary>A telephone number.</summary>
 		[Field ("NSTextContentTypeTelephoneNumber")]
 		TelephoneNumber,
 
+		/// <summary>A URL.</summary>
 		[Field ("NSTextContentTypeURL")]
 		Url,
 	}
@@ -35205,11 +35260,16 @@ namespace AppKit {
 		CGRect /* NSRect */ SelectionAnchorRect { get; }
 	}
 
+	/// <summary>Enumerates the priorities that decide which toolbar items stay visible when the toolbar runs out of space.</summary>
 	[Native]
 	enum NSToolbarItemVisibilityPriority : long {
+		/// <summary>The default priority.</summary>
 		Standard = 0,
+		/// <summary>A low priority; these items are moved into the overflow menu first.</summary>
 		Low = -1000,
+		/// <summary>A high priority; these items are moved into the overflow menu last.</summary>
 		High = 1000,
+		/// <summary>The highest priority, used for items the user has chosen to keep visible.</summary>
 		User = 2000,
 	}
 
@@ -35271,10 +35331,13 @@ namespace AppKit {
 		nfloat Spacing { get; set; }
 	}
 
+	/// <summary>Enumerates the styles of a glass effect view.</summary>
 	[NoMacCatalyst, Mac (26, 0)]
 	[Native]
 	public enum NSGlassEffectViewStyle : long {
+		/// <summary>The regular glass style.</summary>
 		Regular,
+		/// <summary>A more transparent glass style.</summary>
 		Clear,
 	}
 

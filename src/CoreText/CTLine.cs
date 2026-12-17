@@ -311,6 +311,9 @@ namespace CoreText {
 		[DllImport (Constants.CoreTextLibrary)]
 		unsafe static extern void CTLineEnumerateCaretOffsets (IntPtr line, BlockLiteral* blockEnumerator);
 
+		delegate void CaretEdgeSignature (double offset, long charIndex, bool leadingEdge, ref bool stop);
+
+		[UserDelegateType (typeof (CaretEdgeSignature))]
 		[UnmanagedCallersOnly]
 		unsafe static void TrampolineEnumerate (IntPtr blockPtr, double offset, nint charIndex, byte leadingEdge, byte* stopPointer)
 		{
@@ -339,6 +342,7 @@ namespace CoreText {
 				delegate* unmanaged<IntPtr, double, nint, byte, byte*, void> trampoline = &TrampolineEnumerate;
 				using var block = new BlockLiteral (trampoline, enumerator, typeof (CTLine), nameof (TrampolineEnumerate));
 				CTLineEnumerateCaretOffsets (Handle, &block);
+				GC.KeepAlive (this);
 			}
 		}
 		#endregion

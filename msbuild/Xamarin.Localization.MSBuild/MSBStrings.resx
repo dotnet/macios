@@ -536,6 +536,11 @@
     <data name="E0145" xml:space="preserve">
         <value>No {0} signing identities match the specified provisioning profile '{1}'.</value>
     </data>
+
+    <data name="MultipleProvisioningProfiles" xml:space="preserve">
+        <value>Found {0} provisioning profiles matching the name '{1}'. Set the CodesignProvision property to the UUID of the intended profile instead: '{2}'.</value>
+        <comment>{0} is the number of matching profiles, {1} is the provisioning profile name, and {2} is a list of matching profile UUIDs.</comment>
+    </data>
     
     <data name="E0146" xml:space="preserve">
         <value>Bundle identifier '{0}' does not match any installed provisioning profile for selected signing identity '{0}'.</value>
@@ -737,9 +742,9 @@
     </data>
 
     <data name="E0190" xml:space="preserve">
-        <value>The NativeResource item '{0}' does not exist.</value>
+        <value>The NativeReference item '{0}' does not exist.</value>
         <comment>
-            NativeResource: do not translate (this is the name of an item in the project file).
+            NativeReference: do not translate (this is the name of an item in the project file).
         </comment>
     </data>
 
@@ -1825,6 +1830,10 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <comment>Shown when referencing an executable project instead of a class library.
 {0} - The path to the referenced project.
 WarnOnExecutableProjectReferences is an MSBuild property name and must not be translated.</comment>
+    </data>
+    <data name="E7207" xml:space="preserve">
+        <value>Creating a NuGet package (for instance with 'dotnet pack') is not supported for app or app extension projects.</value>
+        <comment>Shown when trying to create a NuGet package from an app or app extension project. Do not translate 'dotnet pack' or NuGet.</comment>
     </data>
     <data name="E7229" xml:space="preserve">
         <value>The CodesignItem path '{0}' and FilePattern '{1}' must be relative paths without '..' segments.</value>

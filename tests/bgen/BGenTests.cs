@@ -1184,6 +1184,9 @@ namespace Test {
 		{
 			var bgen = BuildFile (Profile.macOSMobile, true, "ref-out-parameters.cs");
 			var type = bgen.ApiAssembly.MainModule.GetType ("BI1064.RefOutParameters");
+			var interopInput = type.Methods.Single (v => v.Name == "ReplaceString").Parameters.Single ();
+			Assert.That (interopInput.IsIn, Is.False, "Interop [In] must not become a C# readonly parameter");
+			Assert.That (interopInput.ParameterType.IsByReference, Is.True, "Interop [In] remains ref");
 			foreach (var methodName in new [] { "TestMatrix", ".ctor" }) {
 				var method = type.Methods.Single (v => v.Name == methodName && v.Parameters.Count == 1 && v.Parameters [0].Name == "matrix");
 				Assert.That (method.Parameters [0].IsIn, Is.True, methodName);

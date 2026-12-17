@@ -7,6 +7,29 @@ namespace GeneratorTests {
 	[TestFixture ()]
 	[Parallelizable (ParallelScope.All)]
 	public class ErrorTests {
+		[TestCase (Profile.macOSMobile, "string", false)]
+		[TestCase (Profile.macOSMobile, "NSObject", true)]
+		[TestCase (Profile.macOSMobile, "string[]", false)]
+		public void ReadOnlyReferenceParameter (Profile profile, string type, bool callback)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
+			var bgen = new BGenTool { Profile = profile };
+			bgen.CreateTemporaryBinding ($@"
+using Foundation;
+namespace ReadOnlyReferences {{
+	delegate void Callback (in {type} value);
+	[BaseType (typeof (NSObject))]
+	interface Test {{
+		[Export (""replace:"")]
+		void Replace ({(callback ? "Callback callback" : $"in {type} value")});
+	}}
+}}");
+			bgen.AssertExecuteError ("build");
+			var fullType = type == "NSObject" ? "Foundation.NSObject" : type.Replace ("string", "System.String");
+			var method = callback ? "Callback.Invoke" : "Test.Replace";
+			bgen.AssertError (1002, $"Unknown kind in {fullType} in method 'ReadOnlyReferences.{method}'");
+		}
+
 		[Test]
 		[NonParallelizable]
 		public void ApiDefinitionSourceIsNotSupported ()

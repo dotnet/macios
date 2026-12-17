@@ -22,6 +22,9 @@ namespace BI1064 {
 		[Export ("testString:a:b:")]
 		void TestString (int action, ref string refValue, out string outValue);
 
+		[Export ("replaceString:")]
+		void ReplaceString ([System.Runtime.InteropServices.In] ref string text);
+
 		[Export ("testInt:a:b:c:")]
 		unsafe void TestInt (int action, ref int refValue, out int outValue, int* ptrValue);
 
@@ -59,7 +62,7 @@ namespace BI1064 {
 		void EnumerateNullableMatrices (NullableMatrixCallback callback, MutableNullableMatrixCallback mutableCallback);
 	}
 
-	delegate void MatrixCallback (in CGAffineTransform matrix, in bool enabled, ref bool stop);
+	delegate void MatrixCallback (in CGAffineTransform matrix, in bool enabled, [System.Runtime.InteropServices.In] ref bool stop);
 	delegate void NullableMatrixCallback (in CGAffineTransform? value);
 	delegate void MutableNullableMatrixCallback (ref CGAffineTransform? value);
 

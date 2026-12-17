@@ -592,7 +592,7 @@ public class AttributeManager {
 	{
 		var attribs = GetAttributes (provider);
 		for (int i = 0; i < attribs.Count; i++)
-			if (attribs [i].GetAttributeType ().Name == type_name)
+			if (attribs [i].GetAttributeType ().Name == type_name || attribs [i].GetAttributeType ().FullName == type_name)
 				return true;
 		return false;
 	}

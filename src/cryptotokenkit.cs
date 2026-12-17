@@ -9,125 +9,163 @@ using System.Diagnostics.CodeAnalysis;
 using Security;
 
 namespace CryptoTokenKit {
+	/// <summary>Enumerates the errors that can occur when using a cryptographic token.</summary>
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
 	[Native]
 	[ErrorDomain ("TKErrorDomain")]
-	[MacCatalyst (13, 1)]
 	public enum TKErrorCode : long {
+		/// <summary>The operation isn't implemented.</summary>
 		NotImplemented = -1,
+		/// <summary>Communication with the token failed.</summary>
 		CommunicationError = -2,
+		/// <summary>The data is corrupted.</summary>
 		CorruptedData = -3,
+		/// <summary>The user canceled the operation.</summary>
 		CanceledByUser = -4,
+		/// <summary>Authentication failed.</summary>
 		AuthenticationFailed = -5,
+		/// <summary>The object wasn't found.</summary>
 		ObjectNotFound = -6,
+		/// <summary>The token wasn't found.</summary>
 		TokenNotFound = -7,
+		/// <summary>A parameter is invalid.</summary>
 		BadParameter = -8,
+		/// <summary>The operation needs authentication.</summary>
 		AuthenticationNeeded = -9,
+		/// <summary>The device key is no longer valid.</summary>
 		InvalidatedDeviceKey = -10,
 	}
 
+	/// <summary>Enumerates the states of a smart card slot.</summary>
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum TKSmartCardSlotState : long {
+		/// <summary>The slot is no longer available.</summary>
 		Missing = 0,
+		/// <summary>The slot has no card.</summary>
 		Empty = 1,
+		/// <summary>The slot has a card, and it's being probed.</summary>
 		Probing = 2,
+		/// <summary>The slot has a card that doesn't respond.</summary>
 		MuteCard = 3,
+		/// <summary>The slot has a valid card.</summary>
 		ValidCard = 4,
 	}
 
+	/// <summary>Enumerates the characters allowed in a smart card PIN.</summary>
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[Native ("TKSmartCardPINCharset")]
 	public enum TKSmartCardPinCharset : long {
+		/// <summary>Digits only.</summary>
 		Numeric = 0,
+		/// <summary>Letters and digits.</summary>
 		Alphanumeric = 1,
+		/// <summary>Uppercase letters and digits.</summary>
 		UpperAlphanumeric = 2,
 	}
 
+	/// <summary>Enumerates how a smart card PIN is encoded.</summary>
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[Native ("TKSmartCardPINEncoding")]
 	public enum TKSmartCardPinEncoding : long {
+		/// <summary>The PIN is encoded as binary.</summary>
 		Binary = 0,
+		/// <summary>The PIN is encoded as ASCII characters.</summary>
 		Ascii = 1,
+		/// <summary>The PIN is encoded as binary-coded decimal (BCD).</summary>
 		Bcd = 2,
 	}
 
+	/// <summary>Enumerates how a smart card PIN is justified within its field.</summary>
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[Native ("TKSmartCardPINJustification")]
 	public enum TKSmartCardPinJustification : long {
+		/// <summary>The PIN is aligned to the left.</summary>
 		Left = 0,
+		/// <summary>The PIN is aligned to the right.</summary>
 		Right = 1,
 	}
 
+	/// <summary>Enumerates the ways entering a smart card PIN can complete.</summary>
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
 	[Flags]
-	[MacCatalyst (13, 1)]
 	[Native ("TKSmartCardPINCompletion")]
 	public enum TKSmartCardPinCompletion : ulong {
+		/// <summary>The PIN is complete when it reaches the maximum length.</summary>
 		MaxLength = (1uL << 0),
+		/// <summary>The PIN is complete when the user presses a key to confirm it.</summary>
 		Key = (1uL << 1),
+		/// <summary>The PIN is complete when the entry times out.</summary>
 		Timeout = (1uL << 2),
 	}
 
+	/// <summary>Enumerates which PINs the user must enter to confirm a PIN change.</summary>
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
 	[Flags]
-	[MacCatalyst (13, 1)]
 	[Native ("TKSmartCardPINConfirmation")]
 	public enum TKSmartCardPinConfirmation : ulong {
+		/// <summary>No confirmation.</summary>
 		None = 0x0,
+		/// <summary>The user must confirm the new PIN.</summary>
 		New = (1uL << 0),
+		/// <summary>The user must enter the current PIN.</summary>
 		Current = (1uL << 1),
 	}
 
+	/// <summary>Enumerates the communication protocols of a smart card.</summary>
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
 	[Flags]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum TKSmartCardProtocol : ulong {
+		/// <summary>No protocol.</summary>
 		None = 0x0,
+		/// <summary>The T=0 protocol.</summary>
 		T0 = (1uL << 0),
+		/// <summary>The T=1 protocol.</summary>
 		T1 = (1uL << 1),
+		/// <summary>The T=15 protocol.</summary>
 		T15 = (1uL << 15),
+		/// <summary>Any protocol.</summary>
 		Any = (1uL << 16) - 0x1,
 	}
 
+	/// <summary>Enumerates the operations of a token.</summary>
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum TKTokenOperation : long {
+		/// <summary>No operation.</summary>
 		None = 0,
+		/// <summary>Reading data.</summary>
 		ReadData = 1,
+		/// <summary>Signing data.</summary>
 		SignData = 2,
+		/// <summary>Decrypting data.</summary>
 		DecryptData = 3,
+		/// <summary>Performing a key exchange.</summary>
 		PerformKeyExchange = 4,
 	}
 
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface TKSmartCardTokenDriverDelegate : TKTokenDriverDelegate {
 		[Abstract]
@@ -144,7 +182,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface TKSmartCardUserInteractionDelegate {
 		[Export ("characterEnteredInUserInteraction:")]
@@ -177,7 +214,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface TKTokenDelegate {
@@ -198,7 +234,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface TKTokenDriverDelegate {
@@ -219,7 +254,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface TKTokenSessionDelegate {
@@ -251,7 +285,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (TKTlvRecord), Name = "TKBERTLVRecord")]
 	interface TKBerTlvRecord {
 		[Static]
@@ -268,7 +301,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (TKTlvRecord), Name = "TKCompactTLVRecord")]
 	interface TKCompactTlvRecord {
 		[Export ("initWithTag:value:")]
@@ -278,7 +310,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (TKTlvRecord), Name = "TKSimpleTLVRecord")]
 	interface TKSimpleTlvRecord {
 		[Export ("initWithTag:value:")]
@@ -298,7 +329,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface TKSmartCard {
 		[Export ("slot")]
@@ -362,7 +392,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject), Name = "TKSmartCardATR")]
 	[DisableDefaultCtor]
 	interface TKSmartCardAtr {
@@ -399,7 +428,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject), Name = "TKSmartCardATRInterfaceGroup")]
 	interface TKSmartCardAtrInterfaceGroup {
 		[NullAllowed, Export ("TA")]
@@ -421,7 +449,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface TKTokenSession {
@@ -443,7 +470,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject), Name = "TKSmartCardPINFormat")]
 	interface TKSmartCardPinFormat {
 		[Export ("charset", ArgumentSemantic.Assign)]
@@ -477,7 +503,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface TKSmartCardSlot {
 		[Export ("state")]
@@ -513,7 +538,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface TKSmartCardSlotManager {
@@ -551,7 +575,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (TKToken))]
 	interface TKSmartCardToken {
 		[Export ("initWithSmartCard:AID:instanceID:tokenDriver:")]
@@ -565,7 +588,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (TKTokenDriver))]
 	interface TKSmartCardTokenDriver {
 	}
@@ -573,7 +595,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (TKTokenSession))]
 	interface TKSmartCardTokenSession {
 		// Re-implemented from base class.
@@ -635,7 +656,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface TKSmartCardUserInteraction {
 		[Wrap ("WeakDelegate")]
@@ -662,7 +682,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (TKSmartCardUserInteraction), Name = "TKSmartCardUserInteractionForPINOperation")]
 	interface TKSmartCardUserInteractionForPinOperation {
 		[Export ("PINCompletion", ArgumentSemantic.Assign)]
@@ -685,7 +704,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (TKSmartCardUserInteractionForPinOperation), Name = "TKSmartCardUserInteractionForSecurePINChange")]
 	interface TKSmartCardUserInteractionForSecurePinChange {
 		[Export ("PINConfirmation", ArgumentSemantic.Assign)]
@@ -695,7 +713,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (TKSmartCardUserInteractionForPinOperation), Name = "TKSmartCardUserInteractionForSecurePINVerification")]
 	interface TKSmartCardUserInteractionForSecurePinVerification {
 	}
@@ -703,7 +720,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject), Name = "TKTLVRecord")]
 	[DisableDefaultCtor]
 	interface TKTlvRecord {
@@ -730,7 +746,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface TKToken {
@@ -748,7 +763,7 @@ namespace CryptoTokenKit {
 		[NullAllowed, Export ("delegate", ArgumentSemantic.Weak)]
 		NSObject WeakDelegate { get; set; }
 
-		[iOS (14, 0), MacCatalyst (14, 0), TV (14, 0)]
+		[iOS (14, 0), TV (14, 0)]
 		[Export ("configuration")]
 		TKTokenConfiguration Configuration { get; }
 
@@ -759,7 +774,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface TKTokenAuthOperation : NSSecureCoding {
 		[Export ("finishWithError:")]
@@ -769,7 +783,7 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[iOS (14, 0), MacCatalyst (14, 0), TV (14, 0)]
+	[iOS (14, 0), TV (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface TKTokenConfiguration {
@@ -794,7 +808,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface TKTokenDriver {
 		[Wrap ("WeakDelegate")]
@@ -808,7 +821,7 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[iOS (14, 0), MacCatalyst (14, 0), TV (14, 0)]
+	[iOS (14, 0), TV (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface TKTokenDriverConfiguration {
@@ -832,7 +845,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface TKTokenKeyAlgorithm {
@@ -846,7 +858,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (TKTokenKeychainItem))]
 	interface TKTokenKeychainCertificate {
 		[Export ("initWithCertificate:objectID:")]
@@ -860,7 +871,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface TKTokenKeychainContents {
@@ -882,7 +892,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface TKTokenKeychainItem {
@@ -903,7 +912,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (TKTokenKeychainItem))]
 	interface TKTokenKeychainKey {
 		[Export ("initWithCertificate:objectID:")]
@@ -941,7 +949,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface TKTokenKeyExchangeParameters {
 		[Export ("requestedSize")]
@@ -954,7 +961,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (TKTokenAuthOperation))]
 	interface TKTokenPasswordAuthOperation {
 		[NullAllowed, Export ("password")]
@@ -964,7 +970,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (TKTokenAuthOperation), Name = "TKTokenSmartCardPINAuthOperation")]
 	interface TKTokenSmartCardPinAuthOperation {
 		[Export ("PINFormat", ArgumentSemantic.Assign)]
@@ -986,7 +991,6 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface TKTokenWatcher {
 		[Export ("tokenIDs")]
@@ -1000,14 +1004,13 @@ namespace CryptoTokenKit {
 		[Export ("initWithInsertionHandler:")]
 		NativeHandle Constructor (Action<NSString> insertionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Export ("setInsertionHandler:")]
 		void SetInsertionHandler (Action<NSString> insertionHandler);
 
 		[Export ("addRemovalHandler:forTokenID:")]
 		void AddRemovalHandler (Action<NSString> removalHandler, string tokenId);
 
-		[iOS (15, 0), MacCatalyst (15, 0), TV (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		[Export ("tokenInfoForTokenID:")]
 		[return: NullAllowed]
 		TKTokenWatcherTokenInfo GetTokenInfo (string tokenId);
@@ -1016,7 +1019,7 @@ namespace CryptoTokenKit {
 #if !STABLE_CRYPTOTOKENKIT
 	[Experimental ("APL0001")]
 #endif
-	[iOS (15, 0), MacCatalyst (15, 0), TV (15, 0)]
+	[iOS (15, 0), TV (15, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface TKTokenWatcherTokenInfo {

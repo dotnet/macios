@@ -10,68 +10,107 @@
 using CoreFoundation;
 
 namespace BackgroundAssets {
-	[TV (18, 4), iOS (16, 0), MacCatalyst (16, 0)]
+	/// <summary>Enumerates the states of a download.</summary>
+	[TV (18, 4), iOS (16, 0)]
 	[Native]
 	public enum BADownloadState : long {
+		/// <summary>The download failed.</summary>
 		Failed = -1,
+		/// <summary>The download was created.</summary>
 		Created = 0,
+		/// <summary>The download is waiting to start.</summary>
 		Waiting,
+		/// <summary>The download is in progress.</summary>
 		Downloading,
+		/// <summary>The download finished.</summary>
 		Finished,
 	}
 
-	[TV (18, 4), iOS (16, 0), MacCatalyst (16, 0)]
+	/// <summary>Enumerates the reasons the system asks an extension for content.</summary>
+	[TV (18, 4), iOS (16, 0)]
 	[Native]
 	public enum BAContentRequest : long {
+		/// <summary>The app was installed.</summary>
 		Install = 1,
+		/// <summary>The app was updated.</summary>
 		Update,
+		/// <summary>The system makes a periodic request.</summary>
 		Periodic,
 		/// <summary>A content request resulting from a change to the application's preferred language.</summary>
 		[TV (27, 0), Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 		LanguageChange = 4,
 	}
 
-	[TV (18, 4), iOS (17, 0), MacCatalyst (17, 0)]
+	/// <summary>Enumerates the error codes reported by Background Assets.</summary>
+	[TV (18, 4), iOS (17, 0)]
 	[ErrorDomain ("BAErrorDomain")]
 	[Native]
 	public enum BAErrorCode : long {
+		/// <summary>The error code is invalid.</summary>
 		DownloadInvalid = 0,
+		/// <summary>The call isn't allowed from an extension.</summary>
 		CallFromExtensionNotAllowed = 50,
+		/// <summary>The call isn't allowed from an inactive process.</summary>
 		CallFromInactiveProcessNotAllowed = 51,
+		/// <summary>The caller wasn't accepted because of its app or extension identifier.</summary>
 		CallerConnectionNotAccepted = 55,
+		/// <summary>The connection to the Background Assets service is invalid.</summary>
 		CallerConnectionInvalid = 56,
+		/// <summary>The download is already scheduled.</summary>
 		DownloadAlreadyScheduled = 100,
+		/// <summary>The download isn't scheduled.</summary>
 		DownloadNotScheduled = 101,
+		/// <summary>The download failed to start.</summary>
 		DownloadFailedToStart = 102,
+		/// <summary>The download has already failed.</summary>
 		DownloadAlreadyFailed = 103,
+		/// <summary>Essential downloads aren't permitted.</summary>
 		DownloadEssentialDownloadNotPermitted = 109,
+		/// <summary>Background activity is prohibited, so the download can't be done.</summary>
 		DownloadBackgroundActivityProhibited = 111,
+		/// <summary>The download would exceed the allowance for downloads.</summary>
 		DownloadWouldExceedAllowance = 112,
+		/// <summary>The download doesn't exist.</summary>
 		DownloadDoesNotExist = 113,
+		/// <summary>The URL can't be downloaded until the app is launched.</summary>
 		SessionDownloadDisallowedByDomain = 202,
+		/// <summary>The download won't be allowed because the download allowance is used up.</summary>
 		SessionDownloadDisallowedByAllowance = 203,
+		/// <summary>The download already failed because the download allowance was exceeded.</summary>
 		SessionDownloadAllowanceExceeded = 204,
+		/// <summary>The download can't be scheduled before the app has been launched.</summary>
 		SessionDownloadNotPermittedBeforeAppLaunch = 206,
 	}
 
+	/// <summary>Enumerates the status of an asset pack.</summary>
 	[TV (26, 0), iOS (26, 0), MacCatalyst (26, 0), Mac (26, 0)]
 	[Flags]
 	[Native]
 	public enum BAAssetPackStatus : ulong {
+		/// <summary>The asset pack is available to download.</summary>
 		DownloadAvailable = 1uL << 0,
+		/// <summary>An update of the asset pack is available.</summary>
 		UpdateAvailable = 1uL << 1,
+		/// <summary>The asset pack is up to date.</summary>
 		UpToDate = 1uL << 2,
+		/// <summary>The asset pack is out of date.</summary>
 		OutOfDate = 1uL << 3,
+		/// <summary>The asset pack is obsolete.</summary>
 		Obsolete = 1uL << 4,
+		/// <summary>The asset pack is being downloaded.</summary>
 		Downloading = 1uL << 5,
+		/// <summary>The asset pack is downloaded.</summary>
 		Downloaded = 1uL << 6,
 	}
 
+	/// <summary>Enumerates the error codes reported for managed asset packs.</summary>
 	[TV (26, 0), iOS (26, 0), MacCatalyst (26, 0), Mac (26, 0)]
 	[ErrorDomain ("BAManagedErrorDomain")]
 	[Native]
 	public enum BAManagedErrorCode : long {
+		/// <summary>The asset pack wasn't found.</summary>
 		AssetPackNotFound,
+		/// <summary>The file wasn't found.</summary>
 		FileNotFound,
 		/// <summary>The system couldn't ensure local availability for some or all of the requested asset packs.</summary>
 		LocalAvailabilityFailure = 2,
@@ -87,7 +126,7 @@ namespace BackgroundAssets {
 		Allocated = 1,
 	}
 
-	[TV (18, 4), iOS (16, 0), MacCatalyst (16, 0)]
+	[TV (18, 4), iOS (16, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface BADownload : NSCoding, NSSecureCoding, NSCopying {
@@ -103,33 +142,33 @@ namespace BackgroundAssets {
 		[Export ("priority")]
 		nint Priority { get; }
 
-		[iOS (16, 4), MacCatalyst (16, 4)]
+		[iOS (16, 4)]
 		[Export ("isEssential")]
 		bool IsEssential { get; }
 
-		[iOS (16, 4), MacCatalyst (16, 4)]
+		[iOS (16, 4)]
 		[return: Release]
 		[Export ("copyAsNonEssential")]
 		BADownload CopyAsNonEssential ();
 	}
 
-	[TV (18, 4), iOS (16, 0), MacCatalyst (16, 0)]
+	[TV (18, 4), iOS (16, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface BAAppExtensionInfo : NSSecureCoding {
 
-		[iOS (16, 1), MacCatalyst (16, 1)]
+		[iOS (16, 1)]
 		[NullAllowed]
 		[Export ("restrictedDownloadSizeRemaining", ArgumentSemantic.Strong)]
 		NSNumber RestrictedDownloadSizeRemaining { get; }
 
-		[iOS (16, 4), MacCatalyst (16, 4)]
+		[iOS (16, 4)]
 		[NullAllowed]
 		[Export ("restrictedEssentialDownloadSizeRemaining", ArgumentSemantic.Strong)]
 		NSNumber RestrictedEssentialDownloadSizeRemaining { get; }
 	}
 
-	[TV (18, 4), iOS (16, 0), MacCatalyst (16, 0)]
+	[TV (18, 4), iOS (16, 0)]
 	[Protocol]
 	interface BADownloaderExtension {
 
@@ -155,7 +194,7 @@ namespace BackgroundAssets {
 
 	interface IBADownloadManagerDelegate { }
 
-	[TV (18, 4), iOS (16, 0), MacCatalyst (16, 0)]
+	[TV (18, 4), iOS (16, 0)]
 	[Protocol]
 	[Model]
 	[BaseType (typeof (NSObject))]
@@ -179,7 +218,7 @@ namespace BackgroundAssets {
 		void Finished (BADownload download, NSUrl fileUrl);
 	}
 
-	[TV (18, 4), iOS (16, 0), MacCatalyst (16, 0)]
+	[TV (18, 4), iOS (16, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface BADownloadManager {
@@ -194,7 +233,7 @@ namespace BackgroundAssets {
 		[NullAllowed, Export ("delegate", ArgumentSemantic.Weak)]
 		NSObject WeakDelegate { get; set; }
 
-		[iOS (16, 4), MacCatalyst (16, 4)]
+		[iOS (16, 4)]
 		[Export ("fetchCurrentDownloads:")]
 		[return: NullAllowed]
 		BADownload [] FetchCurrentDownloads ([NullAllowed] out NSError error);
@@ -215,12 +254,12 @@ namespace BackgroundAssets {
 		[Export ("cancelDownload:error:")]
 		bool CancelDownload (BADownload download, [NullAllowed] out NSError error);
 
-		[MacCatalyst (16, 1), iOS (16, 1)]
+		[iOS (16, 1)]
 		[Export ("performWithExclusiveControlBeforeDate:performHandler:")]
 		void PerformWithExclusiveControlBeforeDate (NSDate date, Action<bool, NSError> performHandler);
 	}
 
-	[TV (18, 4), iOS (16, 0), MacCatalyst (16, 0)]
+	[TV (18, 4), iOS (16, 0)]
 	[BaseType (typeof (BADownload), Name = "BAURLDownload")]
 	[DisableDefaultCtor]
 	interface BAUrlDownload {
@@ -248,11 +287,11 @@ namespace BackgroundAssets {
 		[Export ("initWithIdentifier:request:applicationGroupIdentifier:priority:")]
 		NativeHandle Constructor (string identifier, NSUrlRequest request, string applicationGroupIdentifier, nint priority);
 
-		[iOS (16, 4), MacCatalyst (16, 4)]
+		[iOS (16, 4)]
 		[Export ("initWithIdentifier:request:fileSize:applicationGroupIdentifier:")]
 		NativeHandle Constructor (string identifier, NSUrlRequest request, nuint fileSize, string applicationGroupIdentifier);
 
-		[iOS (16, 4), MacCatalyst (16, 4)]
+		[iOS (16, 4)]
 		[Export ("initWithIdentifier:request:essential:fileSize:applicationGroupIdentifier:priority:")]
 		[DesignatedInitializer]
 		NativeHandle Constructor (string identifier, NSUrlRequest request, bool essential, nuint fileSize, string applicationGroupIdentifier, nint priority);

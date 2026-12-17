@@ -345,8 +345,8 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<ReadLinesFromFile File="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt">
 			<Output TaskParameter="Lines" ItemName="_AppleFileWritesToClean" />
 		</ReadLinesFromFile>
-		<!-- A build that's killed before recording the list above might have recorded the managed build's list. -->
-		<ReadLinesFromFile File="$(IntermediateOutputPath)$(CleanFile)">
+		<!-- A build that's killed before recording the list above might have recorded the managed build's list. Clean handles that list in CoreClean. -->
+		<ReadLinesFromFile Condition="'$(_ResettingBuild)' == 'true'" File="$(IntermediateOutputPath)$(CleanFile)">
 			<Output TaskParameter="Lines" ItemName="_AppleFileWritesToClean" />
 		</ReadLinesFromFile>
 	</Target>

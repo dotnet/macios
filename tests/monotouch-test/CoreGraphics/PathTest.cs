@@ -51,7 +51,7 @@ namespace MonoTouchFixtures.CoreGraphics {
 		}
 
 		[Test]
-		public void TransformDrawingInputs ([Range (0, 17)] int operation, [Values] bool useReadonly)
+		public void TransformDrawingInputs ([Values (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17)] int operation, [Values] bool useReadonly)
 		{
 			var transform = CGAffineTransform.MakeTranslation (11, 17);
 			var saved = transform;
@@ -150,7 +150,7 @@ namespace MonoTouchFixtures.CoreGraphics {
 		}
 
 		[Test]
-		public void TransformCopyAndFactoryInputs ([Range (0, 4)] int operation, [Values] bool useReadonly)
+		public void TransformCopyAndFactoryInputs ([Values (0, 1, 2, 3, 4)] int operation, [Values] bool useReadonly)
 		{
 			var transform = CGAffineTransform.MakeTranslation (11, 17);
 			var saved = transform;

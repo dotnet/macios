@@ -17,7 +17,7 @@ namespace MonoTouchFixtures.AudioToolbox {
 	[Preserve (AllMembers = true)]
 	public class AudioQueueTest {
 		[Test]
-		public void OutputFormatInputs ([Range (0, 2)] int overload, [Values] bool useReadonly)
+		public void OutputFormatInputs ([Values (0, 1, 2)] int overload, [Values] bool useReadonly)
 		{
 			var format = AudioStreamBasicDescription.CreateLinearPCM ();
 			var expected = format;

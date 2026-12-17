@@ -81,7 +81,7 @@ namespace Xamarin.MacDev.Tasks {
 					var container = Path.GetDirectoryName (path.Replace ('\\', '/'));
 					var extension = Path.GetExtension (container);
 					var supported = appIcon
-						? extension is ".appiconset" or ".brandassets" or ".icon"
+						? extension is ".appiconset" or ".brandassets" or ".icon" or ".stickersiconset"
 						: extension == ".launchimage";
 					return supported && Path.GetFileNameWithoutExtension (container) == assetName;
 				});

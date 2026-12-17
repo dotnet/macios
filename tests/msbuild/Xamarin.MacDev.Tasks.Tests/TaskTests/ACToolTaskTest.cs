@@ -400,6 +400,7 @@ namespace Xamarin.MacDev.Tasks {
 		[TestCase (".appiconset", true)]
 		[TestCase (".brandassets", true)]
 		[TestCase (".icon", true)]
+		[TestCase (".stickersiconset", true)]
 		[TestCase (".imageset", false)]
 		[TestCase (".launchimage", false)]
 		public void ProcessedAppIconContainer (string extension, bool supported)

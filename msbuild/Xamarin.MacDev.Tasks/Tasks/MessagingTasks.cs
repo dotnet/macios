@@ -31,18 +31,18 @@ public class SayHello : Xamarin.Messaging.Build.Client.Tasks.SayHello {
 	public string? ServerPasswordFile { get; set; }
 	public string? SSHPassPhraseFile { get; set; }
 
-	string? ReadCredentialFile (string path, string emptyMessage)
+	string? ReadCredentialFile (string path, int emptyCode, string emptyMessage)
 	{
 		string value;
 		try {
 			value = File.ReadAllText (path);
 		} catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is ArgumentException || ex is NotSupportedException || ex is SecurityException) {
-			Log.LogError (MSBStrings.E0010, path, ex.Message);
+			Log.LogError (10, path, MSBStrings.E0010 /* Error loading '{0}': {1} */, path, ex.Message);
 			return null;
 		}
 
 		if (value.Length == 0) {
-			Log.LogError (emptyMessage, path);
+			Log.LogError (emptyCode, path, emptyMessage, path);
 			return null;
 		}
 
@@ -52,14 +52,14 @@ public class SayHello : Xamarin.Messaging.Build.Client.Tasks.SayHello {
 	public override bool Execute ()
 	{
 		if (ServerPasswordFile is string passwordFile && !string.IsNullOrEmpty (passwordFile)) {
-			var password = ReadCredentialFile (passwordFile, MSBStrings.ServerPasswordFileEmpty);
+			var password = ReadCredentialFile (passwordFile, 7301, MSBStrings.E7301 /* The server password file '{0}' is empty. */);
 			if (password is null)
 				return false;
 			ServerPassword = password;
 		}
 
 		if (SSHPassPhraseFile is string passPhraseFile && !string.IsNullOrEmpty (passPhraseFile)) {
-			var passPhrase = ReadCredentialFile (passPhraseFile, MSBStrings.SSHPassPhraseFileEmpty);
+			var passPhrase = ReadCredentialFile (passPhraseFile, 7302, MSBStrings.E7302 /* The SSH key passphrase file '{0}' is empty. */);
 			if (passPhrase is null)
 				return false;
 			SSHPassPhrase = passPhrase;

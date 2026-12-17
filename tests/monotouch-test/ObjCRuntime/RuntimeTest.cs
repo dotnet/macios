@@ -151,9 +151,9 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			var text = "Self-typed native wrapper ownership: " + Guid.NewGuid ();
 			var handle = CFString.CreateNative (text);
 			try {
-				var count = CFGetRetainCount (handle);
+				var count = MonoTouchFixtures.CoreFoundation.ArrayTest.CFGetRetainCount (handle);
 				using var value = Runtime.GetCreatableNativeObject<CFString> (handle, owns);
-				Assert.That (CFGetRetainCount (handle), Is.EqualTo (count + (owns ? 0 : 1)), "Retain count");
+				Assert.That (MonoTouchFixtures.CoreFoundation.ArrayTest.CFGetRetainCount (handle), Is.EqualTo (count + (owns ? 0 : 1)), "Retain count");
 				Assert.That (value?.ToString (), Is.EqualTo (text), "Wrapped value");
 			} finally {
 				if (!owns)

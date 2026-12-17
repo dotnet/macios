@@ -123,7 +123,7 @@ namespace Xamarin.Linker.Steps {
 			} else if (type.HasMethods) {
 				// Reflection-based construction still needs the constructor called by the source factory.
 				var factory = AppBundleRewriter.FindINativeObjectFactory (type);
-				if (factory is not null)
+				if (factory is not null && marker.App.Registrar != RegistrarMode.ManagedStatic && marker.App.Registrar != RegistrarMode.TrimmableStatic)
 					modified |= marker.PreserveMethod (type, factory);
 				modified |= PreserveIntPtrConstructor (marker, type);
 				if (nsobject) {

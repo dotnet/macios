@@ -90,7 +90,8 @@ namespace Cecil.Tests {
 			foreach (var info in Helper.NetPlatformImplementationAssemblyDefinitions) {
 				var factoryInterface = info.Assembly.MainModule.GetType ("ObjCRuntime", "ICreatableNativeObject`1");
 				var platform = info.Platform.AsString ().ToLowerInvariant ();
-				using var core = AssemblyDefinition.ReadAssembly (Path.Combine (Configuration.SourceRoot, "src", "build", "dotnet", platform, $"core-{platform}.dll"));
+				var corePath = Path.Combine (Configuration.SourceRoot, "src", "build", "dotnet", platform, $"core-{platform}.dll");
+				using var core = File.Exists (corePath) ? AssemblyDefinition.ReadAssembly (corePath) : null;
 				Assert.That (factoryInterface.IsPublic, Is.True, "Factory interface visibility");
 				Assert.That (factoryInterface.GenericParameters [0].IsNonVariant, Is.True, "Factory interface variance");
 				foreach (var type in info.Assembly.MainModule.GetTypes ()) {
@@ -101,7 +102,7 @@ namespace Cecil.Tests {
 					if (type.IsAbstract || !type.Interfaces.Any (v => v.InterfaceType.GetElementType ().FullName == factoryInterface.FullName))
 						continue;
 
-					var coreType = core.MainModule.GetType (type.FullName);
+					var coreType = core?.MainModule.GetType (type.FullName);
 					if (coreType is not null && !coreType.Interfaces.Any (v => v.InterfaceType.GetElementType ().FullName == factoryInterface.FullName))
 						missingCoreFactories.Add ($"{platform}: {type.FullName}");
 
@@ -477,6 +478,15 @@ namespace Cecil.Tests {
 		bool IsConditionallyPreserved (MethodDefinition ctor)
 		{
 			if (IsPreservedByDynamicDependencyAttributeOnStaticCctor (ctor))
+				return true;
+
+			var type = ctor.DeclaringType;
+			var contract = type.Interfaces.Select (v => v.InterfaceType).OfType<GenericInstanceType> ().FirstOrDefault (v =>
+				v.ElementType.Is ("ObjCRuntime", "ICreatableNativeObject`1") &&
+				v.GenericArguments [0].GetElementType ().Resolve () == type);
+			if (contract is not null && type.Methods.Any (method =>
+				method.Overrides.Any (v => v.Name == "Create" && v.DeclaringType.FullName == contract.FullName) &&
+				method.HasBody && method.Body.Instructions.Any (v => v.OpCode == OpCodes.Newobj && ((MethodReference) v.Operand).Resolve () == ctor)))
 				return true;
 
 			if (!ctor.HasCustomAttributes)

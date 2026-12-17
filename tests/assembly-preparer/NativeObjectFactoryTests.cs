@@ -238,6 +238,10 @@ public class NativeObjectFactoryTests {
 		Assert.That (config.Exceptions, Is.Empty, "Marking errors");
 		Assert.That (module.Types.Single (v => v.Name == "<Module>").Methods, Is.Empty, "No module initializer roots unused wrappers");
 		foreach (var factory in factories) {
+			if (registrar is RegistrarMode.ManagedStatic or RegistrarMode.TrimmableStatic) {
+				Assert.That (factory.DeclaringType.Methods.Select (v => v.Name), Is.EquivalentTo (new [] { factory.Name, ".ctor" }), "Generated registrar calls need no factory preservation helpers");
+				continue;
+			}
 			var cctor = factory.DeclaringType.Methods.Single (v => v.Name == ".cctor");
 			Assert.That (cctor.CustomAttributes.Select (v => v.AttributeType.FullName), Does.Contain ("System.Diagnostics.CodeAnalysis.DynamicDependencyAttribute"), "Factory dependency attribute");
 			var dependency = cctor.CustomAttributes.Single (v => v.AttributeType.Name == "DynamicDependencyAttribute");
@@ -304,8 +308,9 @@ public class NativeObjectFactoryTests {
 		config.Application.Registrar = registrar;
 		var marker = new RecordingMarker (config);
 
-		Assert.That (MarkNSObjectsImpl.ProcessType (marker, type), Is.True, "Factory preservation");
-		Assert.That (marker.Methods, Is.EqualTo (new [] { (type, factory) }), "Only the source factory is preserved, conditional on its declaring type");
+		var needsPreservation = registrar is not (RegistrarMode.ManagedStatic or RegistrarMode.TrimmableStatic);
+		Assert.That (MarkNSObjectsImpl.ProcessType (marker, type), Is.EqualTo (needsPreservation), "Factory preservation");
+		Assert.That (marker.Methods, Is.EqualTo (needsPreservation ? new [] { (type, factory) } : []), "Only reflection-based registrars need a conditional source-factory root");
 		Assert.That (marker.Types, Is.Empty, "No new type roots");
 	}
 

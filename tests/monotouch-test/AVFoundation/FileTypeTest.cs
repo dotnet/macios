@@ -16,6 +16,14 @@ namespace MonoTouchFixtures.AVFoundation {
 		static string VideoPath => Path.Combine (NSBundle.MainBundle.ResourcePath, "xamvideotest.mp4");
 
 		[Test]
+		public void UnavailableVideoSettings ()
+		{
+			using var output = new AVCaptureVideoDataOutput ();
+			var settings = output.GetRecommendedVideoSettings (AVVideoCodecType.H264, AVFileTypes.QuickTimeMovie);
+			Assert.That (settings, Is.Null, "An output without a capture session has no recommended settings.");
+		}
+
+		[Test]
 		public void Writer ()
 		{
 			var path = Path.Combine (Path.GetTempPath (), $"{Guid.NewGuid ()}.mov");

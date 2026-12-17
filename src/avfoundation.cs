@@ -16501,7 +16501,7 @@ namespace AVFoundation {
 		/// <param name="videoCodecType">The video codec.</param>
 		/// <param name="outputFileType">The output file type.</param>
 		/// <returns>The recommended settings, or <see langword="null" /> if unavailable.</returns>
-		[Wrap ("GetRecommendedVideoSettings (videoCodecType.GetConstant ()!, outputFileType.GetConstant ()!)")]
+		[Wrap ("GetWeakRecommendedVideoSettings (videoCodecType.GetConstant ()!, outputFileType.GetConstant ()!) is { } settings ? new AVPlayerItemVideoOutputSettings (settings) : null")]
 		[return: NullAllowed]
 		AVPlayerItemVideoOutputSettings GetRecommendedVideoSettings (AVVideoCodecType videoCodecType, AVFileTypes outputFileType);
 

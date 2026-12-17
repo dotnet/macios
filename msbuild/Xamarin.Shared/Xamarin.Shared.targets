@@ -3481,18 +3481,23 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		>
 
 		<ItemGroup>
+			<_DSymSourceItem Include="@(_PostProcessingItem)" />
+			<_DSymSourceItem Include="@(_FrameworksFromAppExtensions)">
+				<ItemSourcePath>%(Identity)</ItemSourcePath>
+				<dSYMSourcePath>$([System.IO.Path]::GetDirectoryName('%(Identity)')).dSYM</dSYMSourcePath>
+			</_DSymSourceItem>
 			<!-- Compute the potential dSYMs directory for each framework in the post-processing items.
 			     For a framework at path/to/xcframework/ios-arm64/MyFramework.framework/MyFramework,
 			     the dSYMs directory would be at path/to/xcframework/ios-arm64/dSYMs -->
 			<_XCFrameworkDSymCandidate
-				Include="@(_PostProcessingItem)"
-				Condition="'%(_PostProcessingItem.ItemSourcePath)' != ''"
+				Include="@(_DSymSourceItem)"
+				Condition="'%(_DSymSourceItem.ItemSourcePath)' != ''"
 			>
-				<DSymSourceDir>$([System.IO.Path]::GetDirectoryName($([System.IO.Path]::GetDirectoryName('%(_PostProcessingItem.ItemSourcePath)'))))/dSYMs</DSymSourceDir>
-				<DSymSourceDir Condition="'%(_PostProcessingItem.Kind)' == 'Dynamic' And '%(_PostProcessingItem.dSYMSourcePath)' != ''">$([System.IO.Path]::GetDirectoryName('%(_PostProcessingItem.dSYMSourcePath)'))/dSYMs</DSymSourceDir>
+				<DSymSourceDir>$([System.IO.Path]::GetDirectoryName($([System.IO.Path]::GetDirectoryName('%(_DSymSourceItem.ItemSourcePath)'))))/dSYMs</DSymSourceDir>
+				<DSymSourceDir Condition="'%(_DSymSourceItem.Kind)' == 'Dynamic' And '%(_DSymSourceItem.dSYMSourcePath)' != ''">$([System.IO.Path]::GetDirectoryName('%(_DSymSourceItem.dSYMSourcePath)'))/dSYMs</DSymSourceDir>
 			</_XCFrameworkDSymCandidate>
-			<_AdjacentDSymCandidate Include="@(_PostProcessingItem)" Condition="'%(_PostProcessingItem.dSYMSourcePath)' != ''">
-				<DSymSourceDir>$([System.IO.Path]::GetDirectoryName('%(_PostProcessingItem.dSYMSourcePath)'))</DSymSourceDir>
+			<_AdjacentDSymCandidate Include="@(_DSymSourceItem)" Condition="'%(_DSymSourceItem.dSYMSourcePath)' != ''">
+				<DSymSourceDir>$([System.IO.Path]::GetDirectoryName('%(_DSymSourceItem.dSYMSourcePath)'))</DSymSourceDir>
 			</_AdjacentDSymCandidate>
 			<_AdjacentDSymCandidate>
 				<DSymSourceDir Condition="'%(_AdjacentDSymCandidate.DSymSourceDir)' == ''">.</DSymSourceDir>

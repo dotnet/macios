@@ -718,7 +718,7 @@ namespace Xamarin.Tests {
 			var itemSourcePath = dylibItem.GetMetadata ("ItemSourcePath");
 			var originalDylib = GetItems (result.BinLogPath, "_DynamicLibraryToReidentify").Single (i => Path.GetFileName (i.ItemSpec) == "libframework.dylib");
 			var reidentifiedDylib = GetItems (result.BinLogPath, "_FileNativeReference").Single (i => Path.GetFileName (i.ItemSpec) == "libframework.dylib" && i.ItemSpec != originalDylib.ItemSpec);
-			Assert.That (dSYMSourcePath, Is.EqualTo (originalDylib.ItemSpec + ".dSYM"), "Original dSYMSourcePath for dylib");
+			Assert.That (dSYMSourcePath, Is.EqualTo (Path.GetFullPath (Path.Combine (Path.GetDirectoryName (project_path)!, originalDylib.ItemSpec + ".dSYM"))), "Original dSYMSourcePath for dylib");
 			Assert.That (itemSourcePath, Is.EqualTo (reidentifiedDylib.ItemSpec), "Reidentified dylib source");
 			Assert.That (dSYMSourcePath, Is.Not.EqualTo (itemSourcePath + ".dSYM"), "Symbol source survives reidentification");
 

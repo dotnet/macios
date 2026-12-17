@@ -151,15 +151,17 @@ namespace Xamarin.MacDev.Tasks {
 			}
 		}
 
-		[TestCase (true, false, false, false, false, false)]
-		[TestCase (true, true, false, false, false, false)]
-		[TestCase (false, false, false, false, false, false)]
-		[TestCase (false, true, false, false, false, false)]
-		[TestCase (false, true, true, false, false, false)]
-		[TestCase (false, true, false, true, false, false)]
-		[TestCase (false, true, false, true, true, false)]
-		[TestCase (false, true, false, true, false, true)]
-		public void CopiesDebugSymbols (bool xcframework, bool dynamicLibrary, bool relativePath, bool subdirectory, bool renamed, bool sharedObject)
+		[TestCase (true, false, false, false, false, false, false)]
+		[TestCase (true, true, false, false, false, false, false)]
+		[TestCase (false, false, false, false, false, false, false)]
+		[TestCase (false, true, false, false, false, false, false)]
+		[TestCase (false, true, true, false, false, false, false)]
+		[TestCase (false, true, false, true, false, false, false)]
+		[TestCase (false, true, false, true, true, false, false)]
+		[TestCase (false, true, false, true, false, true, false)]
+		[TestCase (true, false, false, false, false, false, true)]
+		[TestCase (false, false, false, false, false, false, true)]
+		public void CopiesDebugSymbols (bool xcframework, bool dynamicLibrary, bool relativePath, bool subdirectory, bool renamed, bool sharedObject, bool extensionOnly)
 		{
 			var tmpdir = Cache.CreateTemporaryDirectory ();
 			var slice = Path.Combine (tmpdir, "Test.xcframework", "ios-arm64");
@@ -176,13 +178,15 @@ namespace Xamarin.MacDev.Tasks {
 			var outputSymbol = Path.Combine (outputDirectory, symbolName, "Contents", "Resources", "DWARF", "Test");
 
 			var root = ProjectRootElement.Create (Engine.ProjectCollection);
+			root.AddUsingTask ("Error", "", "Microsoft.Build.Tasks.Core");
 			root.AddProperty ("_TaskAssemblyName", typeof (Ditto).Assembly.Location);
 			root.AddProperty ("_PostProcess", "true");
 			root.AddProperty ("IsMacEnabled", "true");
 			root.AddProperty ("_OutputDsymLocation", outputDirectory + Path.DirectorySeparatorChar);
 			root.AddImport (Path.Combine (Configuration.RootPath, "msbuild", "Xamarin.Shared", "Xamarin.Shared.targets"));
 			var prepare = root.AddTarget ("_PreparePostProcessing");
-			root.AddItem ("NativeReference", framework);
+			if (!extensionOnly)
+				root.AddItem ("NativeReference", framework);
 			var bundledLibraryPath = (subdirectory ? "subdir/" : "") + (renamed ? "libRenamed.dylib" : nativeName);
 			var nativePath = dynamicLibrary ? "App.app/" + bundledLibraryPath : "App.app/Frameworks/Test.framework/Test";
 			if (dynamicLibrary) {
@@ -204,6 +208,8 @@ namespace Xamarin.MacDev.Tasks {
 				if (subdirectory)
 					nativeReference.AddMetadata ("RelativePath", bundledLibraryPath);
 				prepare.DependsOnTargets = "_ComputeDynamicLibrariesToReidentify;_UpdateWithReidentifiedDynamicLibraries;_CollectItemsForPostProcessing";
+			} else if (extensionOnly) {
+				root.AddItem ("_FrameworksFromAppExtensions", Path.Combine (framework, "Test"));
 			} else {
 				var item = root.AddItem ("_PostProcessingItem", nativePath);
 				item.AddMetadata ("ItemSourcePath", Path.Combine (framework, "Test"));
@@ -217,7 +223,7 @@ namespace Xamarin.MacDev.Tasks {
 			var verify = root.AddTarget ("VerifySymbols");
 			verify.DependsOnTargets = "_CollectBindingResourceDebugSymbols;_CopyXCFrameworkDSyms";
 			var error = verify.AddTask ("Error");
-			error.Condition = $"'@(_BindingResourceDebugSymbols->Count())' != '{(xcframework ? 0 : 2)}'";
+			error.Condition = $"'@(_BindingResourceDebugSymbols->Count())' != '{(xcframework || extensionOnly ? 0 : 2)}'";
 			error.SetParameter ("Text", "Binding resource inputs must include all adjacent debug symbol files.");
 			error = verify.AddTask ("Error");
 			error.Condition = "'@(_GenerateDSymItems)' != ''";

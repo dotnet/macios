@@ -583,26 +583,6 @@ namespace Xamarin.Linker {
 			return modified;
 		}
 
-		static VariableDefinition? GetVariable (MethodDefinition method, Instruction ins)
-		{
-			switch (ins.OpCode.Code) {
-			case Code.Ldloc_0:
-			case Code.Stloc_0:
-				return method.Body.Variables [0];
-			case Code.Ldloc_1:
-			case Code.Stloc_1:
-				return method.Body.Variables [1];
-			case Code.Ldloc_2:
-			case Code.Stloc_2:
-				return method.Body.Variables [2];
-			case Code.Ldloc_3:
-			case Code.Stloc_3:
-				return method.Body.Variables [3];
-			default:
-				return ins.Operand as VariableDefinition;
-			}
-		}
-
 		static bool IsLoadLocalAddress (Instruction ins, VariableDefinition? variable = null)
 		{
 			if (ins.OpCode.Code != Code.Ldloca && ins.OpCode.Code != Code.Ldloca_S)
@@ -669,35 +649,29 @@ namespace Xamarin.Linker {
 				return false;
 			var variable = (VariableDefinition) superAddress.Operand;
 
-			// Find where the struct is used, and the corresponding call to objc_msgSendSuper.
-			Instruction? use = null;
-			Instruction? msgSend = null;
+			// Find where the address of the struct is loaded ('ldloca V; conv.u').
+			var use = ins.Next;
+			while (use is not null && !IsLoadLocalAddress (use, variable)) {
+				// Don't try to handle any control flow between creating the struct and using it.
+				if (use.OpCode.FlowControl is not (FlowControl.Next or FlowControl.Call))
+					return false;
+				use = use.Next;
+			}
+			var convU = use?.Next;
+			if (use is null || convU?.OpCode.Code != Code.Conv_U)
+				return false;
+
+			// Find the call to objc_msgSendSuper.
 			MethodDefinition? superMethod = null;
-			for (var next = ins.Next; next is not null; next = next.Next) {
-				if (use is null) {
-					if (IsLoadLocalAddress (next, variable)) {
-						if (next.Next?.OpCode.Code != Code.Conv_U)
-							return false;
-						use = next;
-						next = next.Next;
-						continue;
-					}
-					// Don't try to handle any control flow between creating the struct and using it.
-					if (next.OpCode.FlowControl != FlowControl.Next && next.OpCode.FlowControl != FlowControl.Call && next.OpCode.FlowControl != FlowControl.Meta)
-						return false;
-				} else {
-					superMethod = GetObjCMsgSendSuperPInvoke (next);
-					if (superMethod is not null) {
-						msgSend = next;
-						break;
-					}
-					if (next.OpCode.FlowControl == FlowControl.Return || next.OpCode.FlowControl == FlowControl.Throw)
-						return false;
-				}
-				if (GetVariable (caller, next) == variable)
+			var msgSend = convU.Next;
+			for (; msgSend is not null; msgSend = msgSend.Next) {
+				superMethod = GetObjCMsgSendSuperPInvoke (msgSend);
+				if (superMethod is not null)
+					break;
+				if (msgSend.OpCode.FlowControl is FlowControl.Return or FlowControl.Throw)
 					return false;
 			}
-			if (use is null || msgSend is null || superMethod is null)
+			if (msgSend is null || superMethod is null)
 				return false;
 
 			// Find the corresponding P/Invoke to objc_msgSend.
@@ -728,7 +702,6 @@ namespace Xamarin.Linker {
 			Nop (objArgument);
 			Nop (isDirectBinding);
 			Nop (ins);
-			var convU = use.Next;
 			use.OpCode = OpCodes.Ldarg_0;
 			use.Operand = null;
 			convU.OpCode = OpCodes.Call;

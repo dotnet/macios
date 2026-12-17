@@ -27,6 +27,28 @@ public class NativeObjectHandleAnalyzerTests : BaseGeneratorWithAnalyzerTestClas
 				}
 				"""];
 
+			// Handle accessed in a lambda that may run after the GC.KeepAlive call
+			yield return [
+				"""
+				using System;
+				using ObjCRuntime;
+				using Foundation;
+
+				class Test
+				{
+					void UseHandle (NativeHandle handle) { }
+					void Schedule (Action action) { }
+
+					void Method (NSUuid foo)
+					{
+						Schedule (() => {
+							UseHandle (foo.Handle);
+						});
+						GC.KeepAlive (foo);
+					}
+				}
+				"""];
+
 			// Method with misuse of INativeObject itself
 			yield return [
 				"""

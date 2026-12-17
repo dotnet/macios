@@ -160,10 +160,10 @@ namespace Test {
 			bgen.AssertNoWarnings ();
 
 			foreach (var (typeName, name, sendCount) in new [] {
-				("Receiver", "Perform", 2),
-				("Receiver", "get_Value", 2),
-				("Receiver", "set_Value", 2),
-				("Receiver", "MakeCopy", 2),
+				("Receiver", "Perform", 1),
+				("Receiver", "get_Value", 1),
+				("Receiver", "set_Value", 1),
+				("Receiver", "MakeCopy", 1),
 				("SealedReceiver", "Perform", 1),
 			}) {
 				var type = bgen.ApiAssembly.MainModule.GetType ("Test", typeName);
@@ -1060,11 +1060,11 @@ namespace Test {
 				});
 			});
 
-			// The normal constructor should get the IsDirectBinding value, and call both objc_msgSend and objc_msgSendSuper
+			// The normal constructor should get the IsDirectBinding value, and call objc_msgSendSuper (which does both direct and super calls), but not objc_msgSend
 			var cConstructor = bgen.ApiAssembly.MainModule.GetType ("NS", "C").Methods.First ((v) => v.IsConstructor && !v.HasParameters && !v.IsStatic);
 			Assert.That (callsMethod (cConstructor, "set_IsDirectBinding"), "C: set_IsDirectBinding");
 			Assert.That (callsMethod (cConstructor, "get_IsDirectBinding"), "C: get_IsDirectBinding");
-			Assert.That (callsMethod (cConstructor, "IntPtr_objc_msgSend"), "C: objc_msgSend");
+			Assert.That (!callsMethod (cConstructor, "IntPtr_objc_msgSend"), "C: objc_msgSend");
 			Assert.That (callsMethod (cConstructor, "IntPtr_objc_msgSendSuper"), "C: objc_msgSendSuper");
 
 			// The constructor for a model should not get the IsDirectBinding value, because it's always 'false'. Neither should it call objc_msgSend, only objc_msgSendSuper

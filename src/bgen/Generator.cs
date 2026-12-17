@@ -3173,10 +3173,7 @@ public partial class Generator : IMemberGatherer {
 		if (supercall && !minfo.is_static) {
 			print ("unsafe {");
 			indent++;
-			if (unified)
-				print ("var __objc_super__ = new global::ObjCRuntime.ObjCSuper ({0}, IsDirectBinding);", target_name);
-			else
-				print ("var __objc_super__ = new global::ObjCRuntime.ObjCSuper ({0});", target_name);
+			print ("var __objc_super__ = new global::ObjCRuntime.ObjCSuper ({0}{1});", target_name, unified ? ", IsDirectBinding" : "");
 			receiver = "&__objc_super__";
 		} else {
 			receiver = "";
@@ -3307,11 +3304,7 @@ public partial class Generator : IMemberGatherer {
 	// those calls to its own wrapper, which knows how to do a normal message send.
 	bool CanUseUnifiedMessageSend (MethodInfo mi)
 	{
-		if (ShouldMarshalNativeExceptions (mi))
-			return false;
-		if (AttributeManager.GetCustomAttribute<MarshalDirectiveAttribute> (mi) is not null)
-			return false;
-		return true;
+		return !ShouldMarshalNativeExceptions (mi) && !AttributeManager.HasAttribute<MarshalDirectiveAttribute> (mi);
 	}
 
 	static char [] newlineTab = new char [] { '\n', '\t' };

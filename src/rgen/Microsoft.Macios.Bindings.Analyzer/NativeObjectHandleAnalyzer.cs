@@ -191,25 +191,24 @@ public class NativeObjectHandleAnalyzer : DiagnosticAnalyzer {
 					context.SemanticModel.GetSymbolInfo (identifier, context.CancellationToken).Symbol,
 					symbol));
 
-			// Check if the symbol is accessed after the statement in the enclosing block, or after any
-			// of the statements that contain the enclosing block (for example when GC.KeepAlive is
-			// called after an enclosing 'if' or 'unsafe' statement). Stop at lambdas and local functions,
-			// because code after them doesn't run while they run.
+			// Check if the symbol is accessed after the statement in its block, or after any of the
+			// enclosing statements (for example when GC.KeepAlive is called after an enclosing 'if' or
+			// 'unsafe' statement). Stop at the body of a lambda or local function, because the code
+			// after the lambda or local function doesn't run when it runs.
 			SyntaxNode current = statement;
 			while (!accessedAfter) {
 				var containingStatement = current.FirstAncestorOrSelf<StatementSyntax> (v => v.Parent is BlockSyntax);
-				if (containingStatement is null)
+				if (containingStatement?.Parent is not BlockSyntax containingBlock)
 					break;
-				if (current.AncestorsAndSelf ().TakeWhile (v => v != containingStatement).Any (v => v is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax))
-					break;
-				var containingBlock = (BlockSyntax) containingStatement.Parent!;
 				var index = containingBlock.Statements.IndexOf (containingStatement);
-				if (index >= 0 && index + 1 < containingBlock.Statements.Count) {
+				if (index + 1 < containingBlock.Statements.Count) {
 					var df = context.SemanticModel.AnalyzeDataFlow (containingBlock.Statements [index + 1], containingBlock.Statements.Last ());
 					if (df is null)
 						return;
 					accessedAfter = df.ReadInside.Contains (symbol);
 				}
+				if (containingBlock.Parent is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax)
+					break;
 				current = containingBlock;
 			}
 		}

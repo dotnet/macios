@@ -698,7 +698,7 @@ namespace AudioToolbox {
 		{
 			unsafe {
 				fixed (AudioTimeStamp* startTimePtr = &startTime)
-				return AudioQueueStart (handle, startTimePtr);
+					return AudioQueueStart (handle, startTimePtr);
 			}
 		}
 
@@ -1220,7 +1220,7 @@ namespace AudioToolbox {
 			unsafe {
 				AudioQueueStatus status;
 				fixed (AudioTimeStamp* timePtr = &timeToTranslate)
-				status = AudioQueueDeviceTranslateTime (handle, timePtr, &ret);
+					status = AudioQueueDeviceTranslateTime (handle, timePtr, &ret);
 				if (status != AudioQueueStatus.Ok)
 					throw new AudioQueueException (status);
 			}
@@ -2168,7 +2168,7 @@ namespace AudioToolbox {
 			try {
 				unsafe {
 					fixed (AudioStreamBasicDescription* descPtr = &desc)
-					return AudioQueueSetOfflineRenderFormat (handle, descPtr, h);
+						return AudioQueueSetOfflineRenderFormat (handle, descPtr, h);
 				}
 			} finally {
 				Marshal.FreeHGlobal (h);

@@ -365,7 +365,7 @@ namespace CoreGraphics {
 		public unsafe CTFont ToCTFont (nfloat size, in CGAffineTransform matrix)
 		{
 			fixed (CGAffineTransform* matrixPtr = &matrix)
-			return new CTFont (CTFontCreateWithGraphicsFont (Handle, size, matrixPtr, IntPtr.Zero), true);
+				return new CTFont (CTFontCreateWithGraphicsFont (Handle, size, matrixPtr, IntPtr.Zero), true);
 		}
 
 #if TODO

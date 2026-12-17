@@ -279,7 +279,7 @@ namespace CoreGraphics {
 		public unsafe void MoveToPoint (in CGAffineTransform transform, nfloat x, nfloat y)
 		{
 			fixed (CGAffineTransform* transformPtr = &transform)
-			CGPathMoveToPoint (Handle, transformPtr, x, y);
+				CGPathMoveToPoint (Handle, transformPtr, x, y);
 		}
 
 		/// <summary>Begins a new subpath at the transformed point.</summary>
@@ -296,7 +296,7 @@ namespace CoreGraphics {
 		public unsafe void MoveToPoint (in CGAffineTransform transform, CGPoint point)
 		{
 			fixed (CGAffineTransform* transformPtr = &transform)
-			CGPathMoveToPoint (Handle, transformPtr, point.X, point.Y);
+				CGPathMoveToPoint (Handle, transformPtr, point.X, point.Y);
 		}
 
 		[DllImport (Constants.CoreGraphicsLibrary)]
@@ -331,7 +331,7 @@ namespace CoreGraphics {
 		public unsafe void AddLineToPoint (in CGAffineTransform transform, nfloat x, nfloat y)
 		{
 			fixed (CGAffineTransform* transformPtr = &transform)
-			CGPathAddLineToPoint (Handle, transformPtr, x, y);
+				CGPathAddLineToPoint (Handle, transformPtr, x, y);
 		}
 
 		/// <summary>Adds a line from the current point to the transformed endpoint.</summary>
@@ -348,7 +348,7 @@ namespace CoreGraphics {
 		public unsafe void AddLineToPoint (in CGAffineTransform transform, CGPoint point)
 		{
 			fixed (CGAffineTransform* transformPtr = &transform)
-			CGPathAddLineToPoint (Handle, transformPtr, point.X, point.Y);
+				CGPathAddLineToPoint (Handle, transformPtr, point.X, point.Y);
 		}
 
 		[DllImport (Constants.CoreGraphicsLibrary)]
@@ -379,7 +379,7 @@ namespace CoreGraphics {
 		public unsafe void AddQuadCurveToPoint (in CGAffineTransform transform, nfloat cpx, nfloat cpy, nfloat x, nfloat y)
 		{
 			fixed (CGAffineTransform* transformPtr = &transform)
-			CGPathAddQuadCurveToPoint (Handle, transformPtr, cpx, cpy, x, y);
+				CGPathAddQuadCurveToPoint (Handle, transformPtr, cpx, cpy, x, y);
 		}
 
 		[DllImport (Constants.CoreGraphicsLibrary)]
@@ -409,7 +409,7 @@ namespace CoreGraphics {
 		public unsafe void AddCurveToPoint (in CGAffineTransform transform, nfloat cp1x, nfloat cp1y, nfloat cp2x, nfloat cp2y, nfloat x, nfloat y)
 		{
 			fixed (CGAffineTransform* transformPtr = &transform)
-			CGPathAddCurveToPoint (Handle, transformPtr, cp1x, cp1y, cp2x, cp2y, x, y);
+				CGPathAddCurveToPoint (Handle, transformPtr, cp1x, cp1y, cp2x, cp2y, x, y);
 		}
 
 		/// <summary>Adds a cubic Bézier curve from the current point using transformed control points and endpoint.</summary>
@@ -430,7 +430,7 @@ namespace CoreGraphics {
 		public unsafe void AddCurveToPoint (in CGAffineTransform transform, CGPoint cp1, CGPoint cp2, CGPoint point)
 		{
 			fixed (CGAffineTransform* transformPtr = &transform)
-			CGPathAddCurveToPoint (Handle, transformPtr, cp1.X, cp1.Y, cp2.X, cp2.Y, point.X, point.Y);
+				CGPathAddCurveToPoint (Handle, transformPtr, cp1.X, cp1.Y, cp2.X, cp2.Y, point.X, point.Y);
 		}
 
 		public unsafe void AddCurveToPoint (nfloat cp1x, nfloat cp1y, nfloat cp2x, nfloat cp2y, nfloat x, nfloat y)
@@ -475,7 +475,7 @@ namespace CoreGraphics {
 		public unsafe void AddRect (in CGAffineTransform transform, CGRect rect)
 		{
 			fixed (CGAffineTransform* transformPtr = &transform)
-			CGPathAddRect (Handle, transformPtr, rect);
+				CGPathAddRect (Handle, transformPtr, rect);
 		}
 
 		/// <param name="rect">To be added.</param>
@@ -507,7 +507,7 @@ namespace CoreGraphics {
 			if (rects is null)
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (rects));
 			fixed (CGAffineTransform* transformPtr = &m)
-			CGPathAddRects (Handle, transformPtr, rects, rects.Length);
+				CGPathAddRects (Handle, transformPtr, rects, rects.Length);
 		}
 
 		/// <summary>Adds the specified number of rectangles as transformed, closed subpaths.</summary>
@@ -534,7 +534,7 @@ namespace CoreGraphics {
 			if (count > rects.Length)
 				throw new ArgumentException (nameof (count));
 			fixed (CGAffineTransform* transformPtr = &m)
-			CGPathAddRects (Handle, transformPtr, rects, count);
+				CGPathAddRects (Handle, transformPtr, rects, count);
 		}
 
 		/// <param name="rects">To be added.</param>
@@ -581,7 +581,7 @@ namespace CoreGraphics {
 			if (points is null)
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (points));
 			fixed (CGAffineTransform* transformPtr = &m)
-			CGPathAddLines (Handle, transformPtr, points, points.Length);
+				CGPathAddLines (Handle, transformPtr, points, points.Length);
 		}
 
 		/// <summary>Begins a new subpath and connects the specified number of transformed points with lines.</summary>
@@ -608,7 +608,7 @@ namespace CoreGraphics {
 			if (count > points.Length)
 				throw new ArgumentException (nameof (count));
 			fixed (CGAffineTransform* transformPtr = &m)
-			CGPathAddLines (Handle, transformPtr, points, count);
+				CGPathAddLines (Handle, transformPtr, points, count);
 		}
 
 		/// <param name="points">To be added.</param>
@@ -651,7 +651,7 @@ namespace CoreGraphics {
 		public unsafe void AddEllipseInRect (in CGAffineTransform m, CGRect rect)
 		{
 			fixed (CGAffineTransform* transformPtr = &m)
-			CGPathAddEllipseInRect (Handle, transformPtr, rect);
+				CGPathAddEllipseInRect (Handle, transformPtr, rect);
 		}
 
 		/// <param name="rect">To be added.</param>
@@ -689,7 +689,7 @@ namespace CoreGraphics {
 		public unsafe void AddArc (in CGAffineTransform m, nfloat x, nfloat y, nfloat radius, nfloat startAngle, nfloat endAngle, bool clockwise)
 		{
 			fixed (CGAffineTransform* transformPtr = &m)
-			CGPathAddArc (Handle, transformPtr, x, y, radius, startAngle, endAngle, clockwise.AsByte ());
+				CGPathAddArc (Handle, transformPtr, x, y, radius, startAngle, endAngle, clockwise.AsByte ());
 		}
 
 		public unsafe void AddArc (nfloat x, nfloat y, nfloat radius, nfloat startAngle, nfloat endAngle, bool clockwise)
@@ -724,7 +724,7 @@ namespace CoreGraphics {
 		public unsafe void AddArcToPoint (in CGAffineTransform m, nfloat x1, nfloat y1, nfloat x2, nfloat y2, nfloat radius)
 		{
 			fixed (CGAffineTransform* transformPtr = &m)
-			CGPathAddArcToPoint (Handle, transformPtr, x1, y1, x2, y2, radius);
+				CGPathAddArcToPoint (Handle, transformPtr, x1, y1, x2, y2, radius);
 		}
 
 		public unsafe void AddArcToPoint (nfloat x1, nfloat y1, nfloat x2, nfloat y2, nfloat radius)
@@ -757,7 +757,7 @@ namespace CoreGraphics {
 		public unsafe void AddRelativeArc (in CGAffineTransform m, nfloat x, nfloat y, nfloat radius, nfloat startAngle, nfloat delta)
 		{
 			fixed (CGAffineTransform* transformPtr = &m)
-			CGPathAddRelativeArc (Handle, transformPtr, x, y, radius, startAngle, delta);
+				CGPathAddRelativeArc (Handle, transformPtr, x, y, radius, startAngle, delta);
 		}
 
 		public unsafe void AddRelativeArc (nfloat x, nfloat y, nfloat radius, nfloat startAngle, nfloat delta)
@@ -888,7 +888,7 @@ namespace CoreGraphics {
 		public unsafe bool ContainsPoint (in CGAffineTransform m, CGPoint point, bool eoFill)
 		{
 			fixed (CGAffineTransform* transformPtr = &m)
-			return CGPathContainsPoint (Handle, transformPtr, point, eoFill.AsByte ()) != 0;
+				return CGPathContainsPoint (Handle, transformPtr, point, eoFill.AsByte ()) != 0;
 		}
 
 		/// <param name="point">To be added.</param>
@@ -1241,7 +1241,7 @@ namespace CoreGraphics {
 		public unsafe CGPath CopyByStrokingPath (in CGAffineTransform transform, nfloat lineWidth, CGLineCap lineCap, CGLineJoin lineJoin, nfloat miterLimit)
 		{
 			fixed (CGAffineTransform* transformPtr = &transform)
-			return MakeMutable (CGPathCreateCopyByStrokingPath (Handle, transformPtr, lineWidth, lineCap, lineJoin, miterLimit), true);
+				return MakeMutable (CGPathCreateCopyByStrokingPath (Handle, transformPtr, lineWidth, lineCap, lineJoin, miterLimit), true);
 		}
 
 		public unsafe CGPath CopyByStrokingPath (nfloat lineWidth, CGLineCap lineCap, CGLineJoin lineJoin, nfloat miterLimit)
@@ -1267,7 +1267,7 @@ namespace CoreGraphics {
 		{
 			unsafe {
 				fixed (CGAffineTransform* transformPtr = &transform)
-				return MakeMutable (CGPathCreateCopyByTransformingPath (Handle, transformPtr), true);
+					return MakeMutable (CGPathCreateCopyByTransformingPath (Handle, transformPtr), true);
 			}
 		}
 
@@ -1290,7 +1290,7 @@ namespace CoreGraphics {
 		static public unsafe CGPath EllipseFromRect (CGRect boundingRect, in CGAffineTransform transform)
 		{
 			fixed (CGAffineTransform* transformPtr = &transform)
-			return MakeMutable (CGPathCreateWithEllipseInRect (boundingRect, transformPtr), true);
+				return MakeMutable (CGPathCreateWithEllipseInRect (boundingRect, transformPtr), true);
 		}
 
 		/// <param name="boundingRect">To be added.</param>
@@ -1321,7 +1321,7 @@ namespace CoreGraphics {
 		static public unsafe CGPath FromRect (CGRect rectangle, in CGAffineTransform transform)
 		{
 			fixed (CGAffineTransform* transformPtr = &transform)
-			return MakeMutable (CGPathCreateWithRect (rectangle, transformPtr), true);
+				return MakeMutable (CGPathCreateWithRect (rectangle, transformPtr), true);
 		}
 
 		/// <param name="rectangle">To be added.</param>
@@ -1384,7 +1384,7 @@ namespace CoreGraphics {
 		static public unsafe CGPath FromRoundedRect (CGRect rectangle, nfloat cornerWidth, nfloat cornerHeight, in CGAffineTransform transform)
 		{
 			fixed (CGAffineTransform* transformPtr = &transform)
-			return _FromRoundedRect (rectangle, cornerWidth, cornerHeight, transformPtr);
+				return _FromRoundedRect (rectangle, cornerWidth, cornerHeight, transformPtr);
 		}
 
 		[DllImport (Constants.CoreGraphicsLibrary)]
@@ -1416,7 +1416,7 @@ namespace CoreGraphics {
 		public unsafe void AddRoundedRect (in CGAffineTransform transform, CGRect rect, nfloat cornerWidth, nfloat cornerHeight)
 		{
 			fixed (CGAffineTransform* transformPtr = &transform)
-			CGPathAddRoundedRect (Handle, transformPtr, rect, cornerWidth, cornerHeight);
+				CGPathAddRoundedRect (Handle, transformPtr, rect, cornerWidth, cornerHeight);
 		}
 
 		[SupportedOSPlatform ("macos")]

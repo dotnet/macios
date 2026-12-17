@@ -2870,8 +2870,7 @@ namespace AudioToolbox {
 			AudioFileError code;
 			IntPtr handle = IntPtr.Zero;
 			unsafe {
-				fixed (AudioStreamBasicDescription* formatPtr = &format)
-				{
+				fixed (AudioStreamBasicDescription* formatPtr = &format) {
 					code = AudioFileInitializeWithCallbacks (GCHandle.ToIntPtr (gch), &SourceRead, &SourceWrite, &SourceGetSize, &SourceSetSize, inFileType, formatPtr, 0, &handle);
 				}
 			}

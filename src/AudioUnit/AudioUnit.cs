@@ -505,12 +505,12 @@ namespace AudioUnit {
 		public unsafe AudioUnitStatus SetFormat (in AudioToolbox.AudioStreamBasicDescription audioFormat, AudioUnitScopeType scope, uint audioUnitElement = 0)
 		{
 			fixed (AudioStreamBasicDescription* formatPtr = &audioFormat)
-			return (AudioUnitStatus) AudioUnitSetProperty (Handle,
-							   AudioUnitPropertyIDType.StreamFormat,
-							   scope,
-							   audioUnitElement,
-							   formatPtr,
-							   (uint) Marshal.SizeOf<AudioToolbox.AudioStreamBasicDescription> ());
+				return (AudioUnitStatus) AudioUnitSetProperty (Handle,
+								   AudioUnitPropertyIDType.StreamFormat,
+								   scope,
+								   audioUnitElement,
+								   formatPtr,
+								   (uint) Marshal.SizeOf<AudioToolbox.AudioStreamBasicDescription> ());
 		}
 
 		/// <param name="scope">To be added.</param>
@@ -1104,13 +1104,13 @@ namespace AudioUnit {
 			unsafe {
 				fixed (AudioUnitRenderActionFlags* actionFlagsPtr = &actionFlags) {
 					fixed (AudioTimeStamp* timeStampPtr = &timeStamp)
-					return AudioUnitRender (
-						Handle,
-						actionFlagsPtr,
-						timeStampPtr,
-						busNumber,
-						numberFrames,
-						(IntPtr) data);
+						return AudioUnitRender (
+							Handle,
+							actionFlagsPtr,
+							timeStampPtr,
+							busNumber,
+							numberFrames,
+							(IntPtr) data);
 				}
 			}
 		}
@@ -1307,7 +1307,7 @@ namespace AudioUnit {
 		{
 			unsafe {
 				fixed (AudioTimeStamp* timeStampPtr = &timeStamp)
-				return AudioUnitSetProperty (GetCheckedHandle (), AudioUnitPropertyIDType.ScheduleStartTimeStamp, AudioUnitScopeType.Global, 0, timeStampPtr, Marshal.SizeOf<AudioTimeStamp> ());
+					return AudioUnitSetProperty (GetCheckedHandle (), AudioUnitPropertyIDType.ScheduleStartTimeStamp, AudioUnitScopeType.Global, 0, timeStampPtr, Marshal.SizeOf<AudioTimeStamp> ());
 			}
 		}
 

@@ -467,8 +467,7 @@ namespace AudioToolbox {
 			IntPtr ptr = new IntPtr ();
 			unsafe {
 				fixed (AudioStreamBasicDescription* sourceFormatPtr = &sourceFormat)
-				fixed (AudioStreamBasicDescription* destinationFormatPtr = &destinationFormat)
-				{
+				fixed (AudioStreamBasicDescription* destinationFormatPtr = &destinationFormat) {
 					error = AudioConverterNew (sourceFormatPtr, destinationFormatPtr, &ptr);
 				}
 			}
@@ -544,8 +543,7 @@ namespace AudioToolbox {
 			IntPtr ptr = default (IntPtr);
 			unsafe {
 				fixed (AudioStreamBasicDescription* sourceFormatPtr = &sourceFormat)
-				fixed (AudioStreamBasicDescription* destinationFormatPtr = &destinationFormat)
-				{
+				fixed (AudioStreamBasicDescription* destinationFormatPtr = &destinationFormat) {
 					error = AudioConverterNewWithOptions (sourceFormatPtr, destinationFormatPtr, options, &ptr);
 				}
 			}

@@ -350,8 +350,7 @@ namespace AudioToolbox {
 		/// <returns>The supported channel layout tags, or <see langword="null" /> if the query fails.</returns>
 		public unsafe static AudioChannelLayoutTag []? GetAvailableEncodeChannelLayoutTags (in AudioStreamBasicDescription format)
 		{
-			fixed (AudioStreamBasicDescription* formatPtr = &format)
-			{
+			fixed (AudioStreamBasicDescription* formatPtr = &format) {
 				var type_size = sizeof (AudioStreamBasicDescription);
 				uint size;
 				if (AudioFormatPropertyNative.AudioFormatGetPropertyInfo (AudioFormatProperty.AvailableEncodeChannelLayoutTags, type_size, formatPtr, &size) != 0)
@@ -381,8 +380,7 @@ namespace AudioToolbox {
 		/// <returns>The supported channel counts, or <see langword="null" /> if the query fails.</returns>
 		public unsafe static int []? GetAvailableEncodeNumberChannels (in AudioStreamBasicDescription format)
 		{
-			fixed (AudioStreamBasicDescription* formatPtr = &format)
-			{
+			fixed (AudioStreamBasicDescription* formatPtr = &format) {
 				uint size;
 				if (AudioFormatPropertyNative.AudioFormatGetPropertyInfo (AudioFormatProperty.AvailableEncodeNumberChannels, sizeof (AudioStreamBasicDescription), formatPtr, &size) != 0)
 					return null;

@@ -28,6 +28,14 @@ namespace GeneratorTests {
 				Assert.That (method.Body.Variables.Any (variable => variable.VariableType.IsPinned), Is.True, name + ": pinned array");
 				Assert.That (method.Body.Instructions.Any (instruction => instruction.OpCode == OpCodes.Newobj &&
 					instruction.Operand is MethodReference ctor && ctor.DeclaringType.FullName == "System.ArgumentOutOfRangeException"), Is.True, name + ": length check");
+				var expectedArgument = name switch {
+					"Points" or "Ranges" or "Prefix" or "Unsigned" or "Nullable" or "TwoArrays" => "count",
+					"Keyword" => "event",
+					_ => "values",
+				};
+				foreach (var lengthCheck in method.Body.Instructions.Where (instruction => instruction.OpCode == OpCodes.Newobj &&
+					instruction.Operand is MethodReference ctor && ctor.DeclaringType.FullName == "System.ArgumentOutOfRangeException"))
+					Assert.That (lengthCheck.Previous.Operand, Is.EqualTo (expectedArgument), name + ": invalid argument name");
 				Assert.That (method.Body.Instructions.Where (instruction => instruction.Operand is MethodReference)
 					.Select (instruction => ((MethodReference) instruction.Operand).DeclaringType.FullName), Does.Not.Contain ("Foundation.NSArray"), name + ": not NSArray");
 				var calls = method.Body.Instructions.Where (instruction => instruction.Operand is MethodReference)

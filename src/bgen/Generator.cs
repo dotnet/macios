@@ -3614,11 +3614,13 @@ public partial class Generator : IMemberGatherer {
 			}
 			if (AttributeManager.HasAttribute<PointerAsArrayAttribute> (pi)) {
 				var (length, signed) = GetPointerArrayLength (mi, pi);
+				var lengthParameter = AttributeManager.GetOneCustomAttribute<PointerAsArrayAttribute> (pi).LengthFromParameter;
+				var invalidArgument = lengthParameter is null ? safe_name : lengthParameter.GetSafeParamName ();
 				var lengthName = $"__pointer_array_length_{pi.Position}";
 				print ($"var {lengthName} = {length};");
 				var negativeCheck = signed ? $"{lengthName} < 0 || " : "";
 				print ($"if ({negativeCheck}(ulong) {lengthName} > (ulong) ({safe_name}?.LongLength ?? 0))");
-				print ($"\tthrow new ArgumentOutOfRangeException (nameof ({safe_name}));");
+				print ($"\tthrow new ArgumentOutOfRangeException (nameof ({invalidArgument}));");
 			}
 		}
 	}

@@ -135,9 +135,6 @@
   <data name="E0053" xml:space="preserve">
         <value>Целевая архитектура ARMv6 больше не поддерживается. Выберите поддерживаемую архитектуру.</value>
     </data>
-  <data name="W0054" xml:space="preserve">
-        <value>Не удалось создать файл ответов "{0}": {1}</value>
-    </data>
   <data name="E0055" xml:space="preserve">
         <value>Не удалось загрузить Info.plist: {0}</value>
     </data>
@@ -416,6 +413,10 @@
   <data name="E0145" xml:space="preserve">
         <value>Ни одно удостоверение подписывания {0} не соответствует указанному профилю обеспечения "{1}".</value>
     </data>
+  <data name="MultipleProvisioningProfiles" xml:space="preserve">
+        <value>Found {0} provisioning profiles matching the name '{1}'. Set the CodesignProvision property to the UUID of the intended profile instead: '{2}'.</value>
+        <comment>{0} is the number of matching profiles, {1} is the provisioning profile name, and {2} is a list of matching profile UUIDs.</comment>
+    </data>
   <data name="E0146" xml:space="preserve">
         <value>Идентификатор пакета \"{0}\" не соответствует ни одному установленному профилю для выбранного удостоверения подписывания \"{0}\".</value>
     </data>
@@ -569,9 +570,9 @@
         <value>Не удалось проанализировать настраиваемые аргументы компоновщика "-{0}": {1}</value>
     </data>
   <data name="E0190" xml:space="preserve">
-        <value>Элемент NativeResource "{0}" не существует.</value>
+        <value>The NativeReference item '{0}' does not exist.</value>
         <comment>
-            NativeResource: do not translate (this is the name of an item in the project file).
+            NativeReference: do not translate (this is the name of an item in the project file).
         </comment>
     </data>
   <data name="E0191" xml:space="preserve">
@@ -1044,13 +1045,6 @@
             {1}: name of the property (do not translate)
         </comment>
     </data>
-  <data name="W7122" xml:space="preserve">
-        <value>Значение '{0}' для свойства '{1}' должно быть -1 или положительным целым числом. Возврат к значению по умолчанию (количество процессоров / 2).</value>
-        <comment>
-            {0}: a developer-supplied property value.
-            {1}: name of the property (do not translate)
-        </comment>
-    </data>
   <data name="E7122" xml:space="preserve">
         <value>Обнаружен путь, превышающий максимально допустимый. Может помочь включение длинных путей в Windows. Более подробную информацию см. по адресу https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation.</value>
     </data>
@@ -1185,10 +1179,6 @@
   <data name="E7145" xml:space="preserve">
         <value>Невозможно обработать собственную ссылку "{0}" на этой платформе, поскольку она является символической ссылкой или содержит ее.</value>
     </data>
-  <data name="W7145" xml:space="preserve">
-        <value>Невозможно получить информацию из "{0}". Файл может не быть допустимым PE-файлом.</value>
-        <comment>{0}: path of the file that failed the VMID calculation</comment>
-    </data>
   <data name="E7146" xml:space="preserve">
         <value>Невозможно проанализировать изменения файла в "{0}". Каталог не найден.</value>
         <comment>{0}: path to use for file changes calculation</comment>
@@ -1221,9 +1211,6 @@
         <comment>
             This may be either a warning or an error, depending on build configuration.
         </comment>
-    </data>
-  <data name="E7152_InvalidMtouchHttpClientHandler" xml:space="preserve">
-        <value>Недопустимое значение для "MtouchHttpClientHandler" ("{0}", должно быть "NSUrlSessionHandler" или "CFNetworkHandler" (или не задано).</value>
     </data>
   <data name="E7153" xml:space="preserve">
         <value>Приложение запрашивает право "{0}" со значением "{1}" типа "{2}", но это право должно иметь тип "{3}".</value>
@@ -1468,11 +1455,6 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
         <comment>Shown when a native framework's extension contains uppercase letters.
 {0} - The path to the framework. Do not translate '.framework'.</comment>
     </data>
-  <data name="E7200" xml:space="preserve">
-        <value>Не удалось перечислить физические устройства с помощью devicectl: {0}</value>
-        <comment>Shown when listing the physical devices with 'devicectl' fails, times out, or devicectl can't be run.
-{0} - The reason for the failure, as reported by devicectl or by the device discovery. Do not translate 'devicectl'.</comment>
-    </data>
   <data name="E7201" xml:space="preserve">
         <value>Параметр --aot не поддерживается, так как компиляция Mono AOT удалена.</value>
         <comment>Shown when the --aot option is passed in AppBundleExtraOptions. Do not translate --aot, AppBundleExtraOptions, or Mono AOT.</comment>
@@ -1491,9 +1473,9 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
 {0} - The invalid native reference.
 Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
     </data>
-  <data name="UseNativeHttpHandlerHasNoEffectOnMacOS" xml:space="preserve">
-        <value>Свойство UseNativeHttpHandler не действует в macOS. Чтобы использовать нативный обработчик HTTP, передайте экземпляр NSUrlSessionHandler непосредственно в конструктор HttpClient.</value>
-        <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>
+  <data name="E7207" xml:space="preserve">
+        <value>Creating a NuGet package (for instance with 'dotnet pack') is not supported for app or app extension projects.</value>
+        <comment>Shown when trying to create a NuGet package from an app or app extension project. Do not translate 'dotnet pack' or NuGet.</comment>
     </data>
   <data name="E7229" xml:space="preserve">
         <value>Пути CodesignItem "{0}" и FilePattern "{1}" должны быть относительными и не содержать сегментов "..".</value>
@@ -1534,14 +1516,142 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
 {2} - The error message.</comment>
     </data>
   <data name="W7239" xml:space="preserve">
-        <value>The '{0}' value '{1}' in Info.plist refers to a directory that does not exist.</value>
+        <value>Значение '{0}' '{1}' в файле Info.plist ссылается на несуществующий каталог.</value>
         <comment>Shown when an app icon or launch image directory specified in Info.plist does not exist.
 {0} - The Info.plist key (XSAppIconAssets or XSLaunchImageAssets): don't translate.
 {1} - The path to the missing directory.</comment>
     </data>
+  <data name="W7240" xml:space="preserve">
+        <value>No entitlements set for {0}.</value>
+        <comment>{0}: item being signed.</comment>
+    </data>
+  <data name="W7241" xml:space="preserve">
+        <value>Unable to sign '{0}': file or directory not found.</value>
+        <comment>{0}: item being signed.</comment>
+    </data>
+  <data name="E7242" xml:space="preserve">
+        <value>StaticLibrary is required.</value>
+        <comment>StaticLibrary is an MSBuild task property name; do not translate it.</comment>
+    </data>
+  <data name="E7243" xml:space="preserve">
+        <value>Static library not found: {0}</value>
+        <comment>{0}: static library path.</comment>
+    </data>
+  <data name="E7244" xml:space="preserve">
+        <value>A compiled API definition assembly is required.</value>
+    </data>
+  <data name="E7245" xml:space="preserve">
+        <value>A generated sources directory and file list are required.</value>
+    </data>
+  <data name="E7246" xml:space="preserve">
+        <value>Could not parse the arguments '{0}': {1}</value>
+        <comment>{0}: arguments; {1}: parsing error.</comment>
+    </data>
+  <data name="E7247" xml:space="preserve">
+        <value>Error computing instruction set: {0}</value>
+        <comment>{0}: exception message.</comment>
+    </data>
+  <data name="E7248" xml:space="preserve">
+        <value>Missing '{0}' metadata on item '{1}'.</value>
+        <comment>{0}: metadata name; {1}: item path.</comment>
+    </data>
+  <data name="E7249" xml:space="preserve">
+        <value>Unknown library extension '{0}' to link with for {1}.</value>
+        <comment>{0}: file extension; {1}: library path.</comment>
+    </data>
+  <data name="E7250" xml:space="preserve">
+        <value>The type map file '{0}' does not exist. This file is generated by the linker's CoreTypeMapStep. Ensure that trimming ran successfully.</value>
+        <comment>{0}: type map path. CoreTypeMapStep is a class name; do not translate it.</comment>
+    </data>
+  <data name="E7251" xml:space="preserve">
+        <value>Duplicate class '{0}' found in the type map file '{1}'.</value>
+        <comment>{0}: class name; {1}: type map path.</comment>
+    </data>
+  <data name="E7253" xml:space="preserve">
+        <value>Could not parse the property list '{0}'.</value>
+        <comment>{0}: property list path.</comment>
+    </data>
+  <data name="E7254" xml:space="preserve">
+        <value>The Xcode project item: '{0}' could not be found. Please update the 'Include' value to a path containing a valid '.xcodeproj' file.</value>
+        <comment>{0}: Xcode project path. Include is MSBuild metadata; do not translate it.</comment>
+    </data>
+  <data name="W7255" xml:space="preserve">
+        <value>Could not copy '{0}' to '{1}': {2}</value>
+        <comment>{0}: source path; {1}: destination path; {2}: exception message.</comment>
+    </data>
+  <data name="W7256" xml:space="preserve">
+        <value>Discarded '{0}' because: {1}</value>
+        <comment>{0}: device; {1}: reason it was discarded.</comment>
+    </data>
+  <data name="E7257" xml:space="preserve">
+        <value>The 'Devices' item group does not contain any simulators.{0}</value>
+        <comment>{0}: optional newline followed by details about discarded simulators.</comment>
+    </data>
+  <data name="E7258" xml:space="preserve">
+        <value>No applicable and available devices found.{0}</value>
+        <comment>{0}: optional newline followed by details about discarded devices.</comment>
+    </data>
+  <data name="W7259" xml:space="preserve">
+        <value>{0}</value>
+        <comment>{0}: multiline device-selection help assembled by GetMlaunchArguments.</comment>
+    </data>
+  <data name="E7260" xml:space="preserve">
+        <value>Invalid platform: {0}</value>
+        <comment>{0}: platform name.</comment>
+    </data>
+  <data name="E7261" xml:space="preserve">
+        <value>The resource '{0}' is not a numbered SDK diagnostic.</value>
+        <comment>{0}: resource name passed to the MacDevMessage task.</comment>
+    </data>
+  <data name="W7262" xml:space="preserve">
+        <value>No output file to write to for item {0}</value>
+        <comment>{0}: item name.</comment>
+    </data>
+  <data name="W7263" xml:space="preserve">
+        <value>The property 'UseNativeHttpHandler' has no effect on macOS. Pass an NSUrlSessionHandler instance directly to the HttpClient constructor to use the native HTTP handler.</value>
+        <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>
+    </data>
+  <data name="E7264" xml:space="preserve">
+        <value>Could not write debug configuration '{0}': {1}</value>
+        <comment>{0}: debug configuration path; {1}: exception message.</comment>
+    </data>
+  <data name="E7265" xml:space="preserve">
+        <value>Could not retrieve signing certificates: {0}</value>
+        <comment>{0}: exception message.</comment>
+    </data>
+  <data name="E7266" xml:space="preserve">
+        <value>Could not copy files: {0}</value>
+        <comment>{0}: exception details, including the stack trace.</comment>
+    </data>
   <data name="W7277" xml:space="preserve">
-        <value>Trimming the assembly '{0}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly.</value>
+        <value>Обрезка сборки "{0}" не поддерживается при использовании регистратора partial-static. Обрезка этой сборки отключена.</value>
         <comment>Shown when the partial-static registrar disables trimming of the platform assembly.
 {0} - The name of the platform assembly. Do not translate 'partial-static'.</comment>
+    </data>
+  <data name="W7279" xml:space="preserve">
+        <value>The extracted file or directory '{0}' could not be found.</value>
+        <comment>{0}: extracted resource path.</comment>
+    </data>
+  <data name="W7280" xml:space="preserve">
+        <value>Failed to create response file '{0}': {1}</value>
+    </data>
+  <data name="W7281" xml:space="preserve">
+        <value>The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2).</value>
+        <comment>
+            {0}: a developer-supplied property value.
+            {1}: name of the property (do not translate)
+        </comment>
+    </data>
+  <data name="W7282" xml:space="preserve">
+        <value>Unable to retrieve information from '{0}'. The file may not be a valid PE file.</value>
+        <comment>{0}: path of the file that failed the VMID calculation</comment>
+    </data>
+  <data name="E7283" xml:space="preserve">
+        <value>Failed to list physical devices with devicectl: {0}</value>
+        <comment>Shown when listing the physical devices with 'devicectl' fails, times out, or devicectl can't be run.
+{0} - The reason for the failure, as reported by devicectl or by the device discovery. Do not translate 'devicectl'.</comment>
+    </data>
+  <data name="E7294" xml:space="preserve">
+        <value>Invalid value for 'MtouchHttpClientHandler' ('{0}', must be either 'NSUrlSessionHandler' or 'CFNetworkHandler' (or not set at all).</value>
     </data>
 </root>

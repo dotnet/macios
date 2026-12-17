@@ -75,7 +75,7 @@ namespace Xharness {
 					using var diagnosticLog = logs.Create ($"hang-diagnostics-{pid}.log", "Hang diagnostic collection");
 					await RunToolAsync (processManager, diagnosticLog, "/bin/ps", "-p", pid.ToString (), "-o", "pid,ppid,state,etime,command");
 					var samplePath = logs.CreateFile ($"native-stacks-{pid}.txt", "Native stacks of hung test app");
-					await RunToolAsync (processManager, diagnosticLog, "/usr/bin/sample", pid.ToString (), "3", "10", "-file", samplePath);
+					await SampleAsync (processManager, diagnosticLog, pid, samplePath);
 
 					var stackTool = FindTool ("dotnet-stack");
 					if (exitTask.IsCompleted || !IsSameProcess (pid, path, startTime)) {
@@ -300,6 +300,9 @@ namespace Xharness {
 			}
 			return null;
 		}
+
+		public static Task SampleAsync (IProcessManager processManager, ILog log, int pid, string samplePath)
+			=> RunToolAsync (processManager, log, "/usr/bin/sample", pid.ToString (), "3", "10", "-file", samplePath);
 
 		static async Task RunToolAsync (IProcessManager processManager, ILog log, string tool, params string [] arguments)
 		{

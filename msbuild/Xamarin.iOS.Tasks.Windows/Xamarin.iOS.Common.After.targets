@@ -12,13 +12,11 @@ Copyright (C) 2011-2013 Xamarin. All rights reserved.
 ***********************************************************************************************
 -->
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">	
-	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.FindILLink" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.Unzip" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.WriteItemsToFile" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.Zip" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.CollectMonotouchReferences" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.CopyArchiveFiles" AssemblyFile="$(_TaskAssemblyName)" />
-	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.ILLink" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.iOS.Tasks.Windows.CreateArchiveDirectory" AssemblyFile="$(_TaskAssemblyFileNameWindows)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.iOS.Tasks.Windows.ResolveUniversalTypeIdentifiers" AssemblyFile="$(_TaskAssemblyFileNameWindows)" />
 
@@ -334,117 +332,6 @@ Copyright (C) 2011-2013 Xamarin. All rights reserved.
 		<PropertyGroup>
 			<DebugType Condition="'$(DebugType)' == 'full'">portable</DebugType>
 		</PropertyGroup>
-	</Target>
-
-	<Target Name="_FindILLink" DependsOnTargets="_ComputeVariables">
-		<PropertyGroup>
-			<_RemoteILLinkCachePath>$(DeviceSpecificIntermediateOutputPath)remote-illink-path-$(NETCoreSdkVersion).txt</_RemoteILLinkCachePath>
-		</PropertyGroup>
-
-		<!-- This task does not take a SessionId because we cache the path on Windows for remote builds to avoid a round-trip -->
-		<ReadLinesFromFile
-			Condition="Exists('$(_RemoteILLinkCachePath)')"
-			File="$(_RemoteILLinkCachePath)"
-		>
-			<Output TaskParameter="Lines" PropertyName="_RemoteILLinkPath" />
-		</ReadLinesFromFile>
-
-		<FindILLink
-			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true' And '$(_RemoteILLinkPath)' == ''"
-			KeepTemporaryOutput="$(FindILLinkKeepKeepTemporaryOutput)"
-			RuntimeIdentifier="$(RuntimeIdentifier)"
-			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
-		>
-			<Output TaskParameter="ILLinkPath" PropertyName="_RemoteILLinkPath" />
-		</FindILLink>
-
-		<!-- This task does not take a SessionId because we cache the path on Windows for remote builds to avoid a round-trip -->
-		<WriteLinesToFile
-			File="$(_RemoteILLinkCachePath)"
-			Lines="$(_RemoteILLinkPath)"
-			Overwrite="true"
-		/>
-		<ItemGroup>
-			<FileWrites Include="$(_RemoteILLinkCachePath)" />
-		</ItemGroup>
-	</Target>
-
-	<!-- Overrides Core SDK target to remote the ILLink execution -->
-	<!-- https://github.com/dotnet/sdk/blob/cdf57465e1cba9e44b5c9a76a403d41b1b8f178c/src/Tasks/Microsoft.NET.Build.Tasks/targets/Microsoft.NET.ILLink.targets#L76-L132 -->
-	<Target Name="_RunILLink"
-		DependsOnTargets="_ComputeManagedAssemblyToLink;PrepareForILLink;_FindILLink"
-		Inputs="$(MSBuildAllProjects);@(ManagedAssemblyToLink);@(TrimmerRootDescriptor);@(ReferencePath)"
-		Outputs="$(_LinkSemaphore)">
-
-		<PropertyGroup>
-			<!-- The .NET 7 linker sets _TrimmerDefaultAction instead of TrimmerDefaultAction, so copy that value if it's set (and TrimmerDefaultAction is not set) -->
-			<TrimmerDefaultAction Condition="'$(TrimmerDefaultAction)' == ''">$(_TrimmerDefaultAction)</TrimmerDefaultAction>
-
-			<_RemoteExtraTrimmerArgs Condition="'$(_ExtraTrimmerArgs)' != ''">$(_ExtraTrimmerArgs.Replace('$(NetCoreRoot)', '$(_DotNetRootRemoteDirectory)'))</_RemoteExtraTrimmerArgs>
-
-			<_CopyLinkerOutputToWindows Condition="'$(UseMonoRuntime)' == 'false' Or $([MSBuild]::VersionGreaterThanOrEquals($(TargetFrameworkVersion), '11.0'))">true</_CopyLinkerOutputToWindows>
-		</PropertyGroup>
-
-		<!-- Include Debug symbols as input so those are copied to the server -->
-		<ItemGroup>
-			<!-- @(_PDBToLink) comes from the _ComputeManagedAssemblyToLink target, which is a dependency of this target and is included in Microsoft.NET.ILLink.targets -->
-			<!-- @(_PDBToLink) should contain the current assembly pdb and the project reference pdbs -->
-			<_ILLinkDebugSymbols Include="@(_PDBToLink)" />
-		</ItemGroup>
-		
-		<Delete SessionId="$(BuildSessionId)" Files="@(_LinkedResolvedFileToPublishCandidate)" />
-		<Xamarin.MacDev.Tasks.ILLink
-				SessionId="$(BuildSessionId)"
-				CopyToWindows="$(_CopyLinkerOutputToWindows)"
-
-				AssemblyPaths="@(ManagedAssemblyToLink)"
-				ReferenceAssemblyPaths="@(ReferencePath)"
-				RootAssemblyNames="@(TrimmerRootAssembly)"
-				TrimMode="$(TrimMode)"
-				DefaultAction="$(_TrimmerDefaultAction)"
-				RemoveSymbols="$(TrimmerRemoveSymbols)"
-				PreserveSymbolPaths="$(_TrimmerPreserveSymbolPaths)"
-				FeatureSettings="@(_TrimmerFeatureSettings)"
-				CustomData="@(_TrimmerCustomData)"
-
-				BeforeFieldInit="$(_TrimmerBeforeFieldInit)"
-				OverrideRemoval="$(_TrimmerOverrideRemoval)"
-				UnreachableBodies="$(_TrimmerUnreachableBodies)"
-				UnusedInterfaces="$(_TrimmerUnusedInterfaces)"
-				IPConstProp="$(_TrimmerIPConstProp)"
-				Sealer="$(_TrimmerSealer)"
-				KeepMetadata="@(_TrimmerKeepMetadata)"
-
-				Warn="$(ILLinkWarningLevel)"
-				NoWarn="$(NoWarn)"
-				TreatWarningsAsErrors="$(ILLinkTreatWarningsAsErrors)"
-				WarningsAsErrors="$(WarningsAsErrors)"
-				WarningsNotAsErrors="$(WarningsNotAsErrors)"
-				SingleWarn="$(TrimmerSingleWarn)"
-
-				CustomSteps="@(_TrimmerCustomSteps)"
-				RootDescriptorFiles="@(TrimmerRootDescriptor)"
-				OutputDirectory="$(IntermediateLinkDir)"
-				DumpDependencies="$(_TrimmerDumpDependencies)"
-				DependenciesFileFormat="$(_TrimmerDependenciesFileFormat)"
-				ExtraArgs="$(_RemoteExtraTrimmerArgs)"
-				ToolExe="$(_DotNetHostFileName)"
-				ToolPath="$(_DotNetHostDirectory)"
-				ILLinkPath="$(_RemoteILLinkPath)"
-				LinkerItemsDirectory="$(_LinkerItemsDirectory)"
-				LinkerCacheDirectory="$(_LinkerCacheDirectory)"
-				DebugSymbols="@(_ILLinkDebugSymbols)"
-				ContinueOnError="ErrorAndContinue">
-			<Output TaskParameter="ExitCode" PropertyName="_ILLinkExitCode" />
-		</Xamarin.MacDev.Tasks.ILLink>
-
-		<PropertyGroup>
-			<!-- Sometimes the ILLink task itself fails, in which case the _ILLinkExitCode value won't be set. In this case, set it to a value that will cause the expected error to be shown later on. -->
-			<_ILLinkExitCode Condition="'$(_ILLinkExitCode)' == '' And '$(MSBuildLastTaskResult)' != 'true'">-1</_ILLinkExitCode>
-		</PropertyGroup>
-		<Touch Files="$(_LinkSemaphore)" AlwaysCreate="true" Condition=" '$(_ILLinkExitCode)' == '0' " />
-
 	</Target>
 
 	<!-- Override NET.Sdk Run target to run Exec remotely -->

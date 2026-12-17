@@ -12,7 +12,7 @@ steps:
     mkdir -p "$BINLOG_DIRECTORY"
     rsync -am --include '*/' --include '*.binlog' --exclude '*' "$SOURCE_DIRECTORY" "$BINLOG_DIRECTORY/"
   displayName: Copy build binlogs
-  condition: succeededOrFailed()
+  condition: always()
   continueOnError: true
   env:
     SOURCE_DIRECTORY: ${{ parameters.sourceDirectory }}
@@ -24,5 +24,5 @@ steps:
     displayName: Publish build binlogs
     path: $(Build.ArtifactStagingDirectory)/${{ parameters.artifact }}
     artifact: ${{ parameters.artifact }}-$(System.StageAttempt)-$(System.JobAttempt)
-    condition: succeededOrFailed()
+    condition: always()
     continueOnError: true

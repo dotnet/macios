@@ -139,8 +139,7 @@ if test "${var#*=}" -ge 12; then
   done
 
   # Builds from Windows look for our packages in the Mac's NuGet cache, so install them there (using NuGet's layout).
-  if test -n "${INSTALL_PACKAGES_IN_NUGET_CACHE:-}"; then
-    NUGET_CACHE="${NUGET_PACKAGES:-$HOME/.nuget/packages}"
+  if test -n "${REMOTE_TEST_NUGET_PACKAGES:-}"; then
     for nupkg in "$DOTNET_NUPKG_DIR"/*.nupkg; do
       nuspec=$(unzip -p "$nupkg" '*.nuspec')
       id=$(echo "$nuspec" | sed -n 's|.*<id>\(.*\)</id>.*|\1|p')
@@ -151,7 +150,7 @@ if test "${var#*=}" -ge 12; then
       lid=$(echo "$id" | tr '[:upper:]' '[:lower:]')
       # NuGet removes build metadata ('+...') from the version in the cache's directory names
       lversion=$(echo "${version%%+*}" | tr '[:upper:]' '[:lower:]')
-      dir="$NUGET_CACHE/$lid/$lversion"
+      dir="$REMOTE_TEST_NUGET_PACKAGES/$lid/$lversion"
       rm -rf "$dir"
       mkdir -p "$dir"
       unzip -o -q "$nupkg" -d "$dir"

@@ -24,7 +24,7 @@ namespace GeneratorTests {
 			foreach (var name in new [] { "Points", "Ranges", "Prefix", "Unsigned", "Three", "Result", "Point", "Empty", "Nullable", "Member", "StaticMember", "FieldMember", "StaticFieldMember", "ConstantMember", "TwoArrays", "Keyword" }) {
 				var method = type.Methods.Single (method => method.Name == name);
 				Assert.That (method.IsVirtual, Is.False, name + ": outgoing only");
-				Assert.That (method.CustomAttributes.Any (attribute => attribute.AttributeType.Name == "ExportAttribute"), Is.False, name + ": no callback export");
+				Assert.That (method.CustomAttributes.Any (attribute => attribute.AttributeType.Name == "ExportAttribute"), Is.True, name + ": selector metadata");
 				Assert.That (method.Body.Variables.Any (variable => variable.VariableType.IsPinned), Is.True, name + ": pinned array");
 				Assert.That (method.Body.Instructions.Any (instruction => instruction.OpCode == OpCodes.Newobj &&
 					instruction.Operand is MethodReference ctor && ctor.DeclaringType.FullName == "System.ArgumentOutOfRangeException"), Is.True, name + ": length check");
@@ -39,6 +39,7 @@ namespace GeneratorTests {
 			Assert.That (type.Methods.Single (method => method.Name == "Ranges").IsStatic, Is.True, "static array method");
 			Assert.That (type.Properties.Single (property => property.Name == "FieldCount").GetMethod.IsStatic, Is.True, "native field length is static without StaticAttribute");
 			var fieldConstructor = type.Methods.Single (method => method.IsConstructor && method.Parameters.Count == 1 && method.Parameters [0].ParameterType.IsArray);
+			Assert.That (fieldConstructor.CustomAttributes.Any (attribute => attribute.AttributeType.Name == "ExportAttribute"), Is.True, "constructor selector metadata");
 			Assert.That (fieldConstructor.Body.Instructions.Any (instruction => instruction.Operand is MethodReference called &&
 				called.Name == "get_FieldCount"), Is.True, "constructor uses native field length");
 			Assert.That (type.Methods.Single (method => method.Name == "Pointer").Parameters [0].ParameterType.IsPointer, Is.True, "raw pointer");

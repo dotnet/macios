@@ -72,6 +72,7 @@ This file contains MSBuild targets that support building Xcode framework project
       <XcodeProject>
         <SourceFileList>$(BaseIntermediateOutputPath)xcode-source-files/%(SchemeName)-$(_XcodeProjectHash).items</SourceFileList>
       </XcodeProject>
+      <_XcodeProjectExpectedXcFrameworks Include="%(XcodeProject.OutputPath)xcframeworks/%(XcodeProject.SchemeName)$(TargetPlatformIdentifier).xcframework" />
       <_XcodeProjectZipOutputs Include="%(XcodeProject.OutputPath)xcframeworks/%(XcodeProject.SchemeName)$(TargetPlatformIdentifier).xcframework.zip"
           Condition="$([MSBuild]::IsOSPlatform('windows')) and '$(_CanOutputAppBundle)' != 'true'" />
     </ItemGroup>
@@ -80,7 +81,7 @@ This file contains MSBuild targets that support building Xcode framework project
   <Target Name="_PrepareXcodeProjects"
       Condition=" '@(XcodeProject->Count())' != '0' "
       DependsOnTargets="_DetectSdkLocations" >
-    <MacDevMessage ResourceName="XcodeBuild_RequiresMacConnection"
+    <MacDevMessage ResourceName="E7300"
         Error="true"
         Condition=" '$(IsMacEnabled)' != 'true' " />
     <PropertyGroup>
@@ -88,9 +89,24 @@ This file contains MSBuild targets that support building Xcode framework project
     </PropertyGroup>
   </Target>
 
+  <Target Name="_CheckXcodeProjectOutputs"
+      Condition=" '@(XcodeProject->Count())' != '0' and '$(IsMacEnabled)' == 'true' "
+      DependsOnTargets="_CalculateXcodeProjectOutputPaths" >
+    <GetFileSystemEntries
+        SessionId="$(BuildSessionId)"
+        DirectoryPath="@(_XcodeProjectExpectedXcFrameworks)"
+        IncludeDirectories="false"
+        Pattern="Info.plist"
+        Recursive="false">
+      <Output TaskParameter="Entries" ItemName="_XcodeProjectExistingXcFrameworkInfoPlists" />
+    </GetFileSystemEntries>
+    <Delete Files="$(_BuildXcodeProjectsStamp)"
+        Condition="'@(_XcodeProjectExistingXcFrameworkInfoPlists->Count())' != '@(_XcodeProjectExpectedXcFrameworks->Count())'" />
+  </Target>
+
   <Target Name="_BuildXcodeProjects"
       Condition=" '@(XcodeProject->Count())' != '0' "
-      DependsOnTargets="_PrepareXcodeProjects;_GetBuildXcodeProjectsInputs"
+      DependsOnTargets="_PrepareXcodeProjects;_GetBuildXcodeProjectsInputs;_CheckXcodeProjectOutputs"
       Inputs="@(_XcbInputs)"
       Outputs="$(_BuildXcodeProjectsStamp);@(_XcodeProjectZipOutputs)" >
     <RemoveDir SessionId="$(BuildSessionId)" Directories="@(XcodeProject->'%(OutputPath)archives')" />

@@ -256,6 +256,88 @@ namespace Xamarin.Tests {
 		}
 
 		[Test]
+		[Category ("RemoteWindows")]
+		public void BuildAppFromWindowsWithXcodeProject ()
+		{
+			Configuration.IgnoreIfNotOnWindows ();
+			Configuration.IgnoreIfIgnoredPlatform (ApplePlatform.iOS);
+
+			var appParentDir = Cache.CreateTemporaryDirectory (TestName);
+			DotNet.AssertNew (appParentDir, "ios", name: "RemoteXcodeApp");
+			var appDir = Path.Combine (appParentDir, "RemoteXcodeApp");
+			var appProject = Path.Combine (appDir, "RemoteXcodeApp.csproj");
+			var xcodeProjName = "TemplateFx";
+			var xcodeProjDir = Path.Combine (appDir, "Xcode project");
+			FileHelpers.CopyDirectory (Path.Combine (XCodeTestProjectDir, xcodeProjName), xcodeProjDir);
+			AddXcodeProjectItem (appProject, Path.Combine ("Xcode project", $"{xcodeProjName}.xcodeproj"),
+				new Dictionary<string, string> {
+					{ "SchemeName", xcodeProjName },
+				});
+			File.WriteAllText (appProject, File.ReadAllText (appProject).Replace ("</Project>", """
+				<Target Name="DeleteRemoteXCFramework" DependsOnTargets="_CalculateXcodeProjectOutputPaths">
+				  <RemoveDir
+				      SessionId="$(BuildSessionId)"
+				      Directories="@(XcodeProject->'%(OutputPath)xcframeworks');$(_AppBundlePath)" />
+				</Target>
+				<Target Name="CopyAppBundle" AfterTargets="Codesign" Condition="'$(IsMacEnabled)' == 'true'">
+				  <Zip
+				      SessionId="$(BuildSessionId)"
+				      OutputFile="$(DeviceSpecificIntermediateOutputPath)AppBundle.zip"
+				      Sources="$(_AppBundlePath)"
+				      WorkingDirectory="$(_AppBundlePath)" />
+				</Target>
+				</Project>
+				"""));
+
+			var appProperties = GetDefaultProperties (runtimeIdentifiers: "iossimulator-arm64", includeRemoteProperties: true);
+			var rv = DotNet.AssertBuild (appProject, appProperties);
+			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_BuildXcodeProjects", "Initial app Xcode project build");
+
+			var appBundle = Path.Combine (GetObjDir (appProject, ApplePlatform.iOS, "iossimulator-arm64"), "AppBundle.zip");
+			void AssertAppContainsXcodeFramework (string context)
+			{
+				using var archive = System.IO.Compression.ZipFile.OpenRead (appBundle);
+				var binary = archive.GetEntry ($"Frameworks/{xcodeProjName}.framework/{xcodeProjName}");
+				Assert.That (binary, Is.Not.Null, $"{context}: app bundle contains the Xcode project framework");
+				Assert.That (binary?.Length, Is.GreaterThan (0), $"{context}: framework binary is not an empty placeholder");
+			}
+			AssertAppContainsXcodeFramework ("Initial build");
+
+			DotNet.AssertBuild (appProject, appProperties, target: "DeleteRemoteXCFramework");
+			File.Delete (appBundle);
+
+			rv = DotNet.AssertBuild (appProject, appProperties);
+			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_BuildXcodeProjects", "Missing remote app XCFramework");
+			AssertAppContainsXcodeFramework ("Build after deleting the remote XCFramework");
+		}
+
+		[Test]
+		[Category ("RemoteWindows")]
+		public void BuildXcodeProjectWithoutMacConnection ()
+		{
+			Configuration.IgnoreIfNotOnWindows ();
+			Configuration.IgnoreIfIgnoredPlatform (ApplePlatform.iOS);
+
+			var testDir = Cache.CreateTemporaryDirectory (TestName);
+			var proj = Path.Combine (testDir, $"{TestName}.csproj");
+			DotNet.AssertNew (testDir, "iosbinding");
+
+			var xcodeProjName = "TemplateFx";
+			var xcodeProjDir = Path.Combine (testDir, "Xcode project");
+			FileHelpers.CopyDirectory (Path.Combine (XCodeTestProjectDir, xcodeProjName), xcodeProjDir);
+			AddXcodeProjectItem (proj, Path.Combine ("Xcode project", $"{xcodeProjName}.xcodeproj"),
+				new Dictionary<string, string> {
+					{ "SchemeName", xcodeProjName },
+				});
+
+			var properties = GetDefaultProperties ();
+			properties ["IsMacEnabled"] = "false";
+			var rv = DotNet.AssertBuildFailure (proj, properties, target: "_PrepareXcodeProjects");
+			var error = BinLog.GetBuildLogErrors (rv.BinLogPath).Single (v => v.Code == "MT7300");
+			Assert.That (error.Message, Is.EqualTo ("Building XcodeProject items requires a connection to a Mac."), "Error message");
+		}
+
+		[Test]
 		[TestCase (ApplePlatform.iOS)]
 		[TestCase (ApplePlatform.TVOS)]
 		[TestCase (ApplePlatform.MacOSX)]

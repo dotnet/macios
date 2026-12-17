@@ -1434,11 +1434,6 @@
         </comment>
     </data>
 
-    <data name="XcodeBuild_RequiresMacConnection" xml:space="preserve">
-        <value>Building XcodeProject items requires a connection to a Mac.</value>
-        <comment>XcodeProject is an MSBuild item name and should not be translated.</comment>
-    </data>
-
     <data name="XcodeBuild_InvalidItem" xml:space="preserve">
         <value>The Xcode project item: '{0}' could not be found. Please update the 'Include' value to a path containing a valid '.xcodeproj' file.</value>
         <comment>
@@ -2010,5 +2005,9 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
     </data>
     <data name="E7294" xml:space="preserve">
         <value>Invalid value for 'MtouchHttpClientHandler' ('{0}', must be either 'NSUrlSessionHandler' or 'CFNetworkHandler' (or not set at all).</value>
+    </data>
+    <data name="E7300" xml:space="preserve">
+        <value>Building XcodeProject items requires a connection to a Mac.</value>
+        <comment>XcodeProject is an MSBuild item name and should not be translated.</comment>
     </data>
 </root>

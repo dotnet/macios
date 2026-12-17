@@ -130,10 +130,11 @@ Microsoft.tvOS.dll:CoreFoundation.CFArray.DefaultConvert`1(ObjCRuntime.NativeHan
 Microsoft.tvOS.dll:CoreFoundation.CFArray.get__CFNullHandle()
 Microsoft.tvOS.dll:CoreFoundation.CFArray.get__CFTypeArrayCallbacks()
 Microsoft.tvOS.dll:CoreFoundation.CFArray.GetCount(System.IntPtr)
+Microsoft.tvOS.dll:CoreFoundation.CFArray.ObjCRuntime.ICreatableNativeObject<CoreFoundation.CFArray>.Create(ObjCRuntime.NativeHandle, System.Boolean)
 Microsoft.tvOS.dll:CoreFoundation.CFArray.StringArrayFromHandle(ObjCRuntime.NativeHandle, System.Boolean)
 Microsoft.tvOS.dll:CoreFoundation.CFArray.StringArrayFromHandle(ObjCRuntime.NativeHandle)
 Microsoft.tvOS.dll:CoreFoundation.CFArray/<>O
-Microsoft.tvOS.dll:CoreFoundation.CFArray/<ArrayFromHandle>O__23_0`1
+Microsoft.tvOS.dll:CoreFoundation.CFArray/<ArrayFromHandle>O__24_0`1
 Microsoft.tvOS.dll:CoreFoundation.CFObject
 Microsoft.tvOS.dll:CoreFoundation.CFObject.CFRelease(System.IntPtr)
 Microsoft.tvOS.dll:CoreFoundation.CFObject.CFRetain(System.IntPtr)
@@ -151,6 +152,7 @@ Microsoft.tvOS.dll:CoreFoundation.CFString.CFStringGetLength(System.IntPtr)
 Microsoft.tvOS.dll:CoreFoundation.CFString.CreateNative(System.String)
 Microsoft.tvOS.dll:CoreFoundation.CFString.FromHandle(ObjCRuntime.NativeHandle, System.Boolean)
 Microsoft.tvOS.dll:CoreFoundation.CFString.FromHandle(ObjCRuntime.NativeHandle)
+Microsoft.tvOS.dll:CoreFoundation.CFString.ObjCRuntime.ICreatableNativeObject<CoreFoundation.CFString>.Create(ObjCRuntime.NativeHandle, System.Boolean)
 Microsoft.tvOS.dll:CoreFoundation.CFString.ReleaseNative(ObjCRuntime.NativeHandle)
 Microsoft.tvOS.dll:CoreFoundation.CFString.ToString()
 Microsoft.tvOS.dll:CoreFoundation.NativeObject
@@ -425,6 +427,7 @@ Microsoft.tvOS.dll:ObjCRuntime.Class.Lookup(System.IntPtr, System.Boolean)
 Microsoft.tvOS.dll:ObjCRuntime.Class.Lookup(System.IntPtr)
 Microsoft.tvOS.dll:ObjCRuntime.Class.objc_getClass(System.IntPtr)
 Microsoft.tvOS.dll:ObjCRuntime.Class.objc_getClass(System.String)
+Microsoft.tvOS.dll:ObjCRuntime.Class.ObjCRuntime.ICreatableNativeObject<ObjCRuntime.Class>.Create(ObjCRuntime.NativeHandle, System.Boolean)
 Microsoft.tvOS.dll:ObjCRuntime.Class.object_getClass(System.IntPtr)
 Microsoft.tvOS.dll:ObjCRuntime.Class.ResolveAssembly(System.IntPtr)
 Microsoft.tvOS.dll:ObjCRuntime.Class.ResolveFullTokenReference(System.UInt32)
@@ -976,6 +979,7 @@ Microsoft.tvOS.dll:ObjCRuntime.Selector.get_Handle()
 Microsoft.tvOS.dll:ObjCRuntime.Selector.GetHandle(System.String)
 Microsoft.tvOS.dll:ObjCRuntime.Selector.GetHashCode()
 Microsoft.tvOS.dll:ObjCRuntime.Selector.GetName(System.IntPtr)
+Microsoft.tvOS.dll:ObjCRuntime.Selector.ObjCRuntime.ICreatableNativeObject<ObjCRuntime.Selector>.Create(ObjCRuntime.NativeHandle, System.Boolean)
 Microsoft.tvOS.dll:ObjCRuntime.Selector.sel_getName(System.IntPtr)
 Microsoft.tvOS.dll:ObjCRuntime.Selector.sel_isMapped(System.IntPtr)
 Microsoft.tvOS.dll:ObjCRuntime.Selector.sel_registerName(System.IntPtr)
@@ -1067,7 +1071,7 @@ Microsoft.tvOS.dll:System.Collections.Generic.List`1<System.Object> ObjCRuntime.
 Microsoft.tvOS.dll:System.Exception ObjCRuntime.MarshalManagedExceptionEventArgs::<Exception>k__BackingField
 Microsoft.tvOS.dll:System.Exception ObjCRuntime.MarshalManagedExceptionEventArgs::Exception()
 Microsoft.tvOS.dll:System.Func`2<ObjCRuntime.NativeHandle,System.String> CoreFoundation.CFArray/<>O::<0>__FromHandle
-Microsoft.tvOS.dll:System.Func`2<ObjCRuntime.NativeHandle,T> CoreFoundation.CFArray/<ArrayFromHandle>O__23_0`1::<0>__DefaultConvert
+Microsoft.tvOS.dll:System.Func`2<ObjCRuntime.NativeHandle,T> CoreFoundation.CFArray/<ArrayFromHandle>O__24_0`1::<0>__DefaultConvert
 Microsoft.tvOS.dll:System.Func`3<System.Runtime.Loader.AssemblyLoadContext,System.Reflection.AssemblyName,System.Reflection.Assembly> ObjCRuntime.Runtime/<>O::<1>__ResolvingEventHandler
 Microsoft.tvOS.dll:System.Int32 Foundation.NSDictionary::System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Foundation.NSObject,Foundation.NSObject>>.Count()
 Microsoft.tvOS.dll:System.Int32 Foundation.NSDictionary/<GetEnumerator>d__66::<>1__state

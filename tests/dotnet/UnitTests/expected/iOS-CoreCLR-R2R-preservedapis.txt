@@ -130,10 +130,11 @@ Microsoft.iOS.dll:CoreFoundation.CFArray.DefaultConvert`1(ObjCRuntime.NativeHand
 Microsoft.iOS.dll:CoreFoundation.CFArray.get__CFNullHandle()
 Microsoft.iOS.dll:CoreFoundation.CFArray.get__CFTypeArrayCallbacks()
 Microsoft.iOS.dll:CoreFoundation.CFArray.GetCount(System.IntPtr)
+Microsoft.iOS.dll:CoreFoundation.CFArray.ObjCRuntime.ICreatableNativeObject<CoreFoundation.CFArray>.Create(ObjCRuntime.NativeHandle, System.Boolean)
 Microsoft.iOS.dll:CoreFoundation.CFArray.StringArrayFromHandle(ObjCRuntime.NativeHandle, System.Boolean)
 Microsoft.iOS.dll:CoreFoundation.CFArray.StringArrayFromHandle(ObjCRuntime.NativeHandle)
 Microsoft.iOS.dll:CoreFoundation.CFArray/<>O
-Microsoft.iOS.dll:CoreFoundation.CFArray/<ArrayFromHandle>O__23_0`1
+Microsoft.iOS.dll:CoreFoundation.CFArray/<ArrayFromHandle>O__24_0`1
 Microsoft.iOS.dll:CoreFoundation.CFObject
 Microsoft.iOS.dll:CoreFoundation.CFObject.CFRelease(System.IntPtr)
 Microsoft.iOS.dll:CoreFoundation.CFObject.CFRetain(System.IntPtr)
@@ -151,6 +152,7 @@ Microsoft.iOS.dll:CoreFoundation.CFString.CFStringGetLength(System.IntPtr)
 Microsoft.iOS.dll:CoreFoundation.CFString.CreateNative(System.String)
 Microsoft.iOS.dll:CoreFoundation.CFString.FromHandle(ObjCRuntime.NativeHandle, System.Boolean)
 Microsoft.iOS.dll:CoreFoundation.CFString.FromHandle(ObjCRuntime.NativeHandle)
+Microsoft.iOS.dll:CoreFoundation.CFString.ObjCRuntime.ICreatableNativeObject<CoreFoundation.CFString>.Create(ObjCRuntime.NativeHandle, System.Boolean)
 Microsoft.iOS.dll:CoreFoundation.CFString.ReleaseNative(ObjCRuntime.NativeHandle)
 Microsoft.iOS.dll:CoreFoundation.CFString.ToString()
 Microsoft.iOS.dll:CoreFoundation.NativeObject
@@ -425,6 +427,7 @@ Microsoft.iOS.dll:ObjCRuntime.Class.Lookup(System.IntPtr, System.Boolean)
 Microsoft.iOS.dll:ObjCRuntime.Class.Lookup(System.IntPtr)
 Microsoft.iOS.dll:ObjCRuntime.Class.objc_getClass(System.IntPtr)
 Microsoft.iOS.dll:ObjCRuntime.Class.objc_getClass(System.String)
+Microsoft.iOS.dll:ObjCRuntime.Class.ObjCRuntime.ICreatableNativeObject<ObjCRuntime.Class>.Create(ObjCRuntime.NativeHandle, System.Boolean)
 Microsoft.iOS.dll:ObjCRuntime.Class.object_getClass(System.IntPtr)
 Microsoft.iOS.dll:ObjCRuntime.Class.ResolveAssembly(System.IntPtr)
 Microsoft.iOS.dll:ObjCRuntime.Class.ResolveFullTokenReference(System.UInt32)
@@ -976,6 +979,7 @@ Microsoft.iOS.dll:ObjCRuntime.Selector.get_Handle()
 Microsoft.iOS.dll:ObjCRuntime.Selector.GetHandle(System.String)
 Microsoft.iOS.dll:ObjCRuntime.Selector.GetHashCode()
 Microsoft.iOS.dll:ObjCRuntime.Selector.GetName(System.IntPtr)
+Microsoft.iOS.dll:ObjCRuntime.Selector.ObjCRuntime.ICreatableNativeObject<ObjCRuntime.Selector>.Create(ObjCRuntime.NativeHandle, System.Boolean)
 Microsoft.iOS.dll:ObjCRuntime.Selector.sel_getName(System.IntPtr)
 Microsoft.iOS.dll:ObjCRuntime.Selector.sel_isMapped(System.IntPtr)
 Microsoft.iOS.dll:ObjCRuntime.Selector.sel_registerName(System.IntPtr)
@@ -1067,7 +1071,7 @@ Microsoft.iOS.dll:System.Collections.Generic.List`1<System.Object> ObjCRuntime.R
 Microsoft.iOS.dll:System.Exception ObjCRuntime.MarshalManagedExceptionEventArgs::<Exception>k__BackingField
 Microsoft.iOS.dll:System.Exception ObjCRuntime.MarshalManagedExceptionEventArgs::Exception()
 Microsoft.iOS.dll:System.Func`2<ObjCRuntime.NativeHandle,System.String> CoreFoundation.CFArray/<>O::<0>__FromHandle
-Microsoft.iOS.dll:System.Func`2<ObjCRuntime.NativeHandle,T> CoreFoundation.CFArray/<ArrayFromHandle>O__23_0`1::<0>__DefaultConvert
+Microsoft.iOS.dll:System.Func`2<ObjCRuntime.NativeHandle,T> CoreFoundation.CFArray/<ArrayFromHandle>O__24_0`1::<0>__DefaultConvert
 Microsoft.iOS.dll:System.Func`3<System.Runtime.Loader.AssemblyLoadContext,System.Reflection.AssemblyName,System.Reflection.Assembly> ObjCRuntime.Runtime/<>O::<1>__ResolvingEventHandler
 Microsoft.iOS.dll:System.Int32 Foundation.NSDictionary::System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Foundation.NSObject,Foundation.NSObject>>.Count()
 Microsoft.iOS.dll:System.Int32 Foundation.NSDictionary/<GetEnumerator>d__66::<>1__state

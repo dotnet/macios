@@ -71,9 +71,12 @@ namespace Xamarin.MacDev.Tasks {
 
 			var packageReference = "";
 			if (!string.IsNullOrEmpty (ApplePackageVersion)) {
+				// The PackageReference is split across multiple lines so that builds/create-csproj-for-all-packagereferences.sh doesn't pick it up.
 				packageReference = $@"
 	<ItemGroup>
-		<PackageReference Include=""Microsoft.{PlatformName}"" Version=""{ApplePackageVersion}"" />
+		<PackageReference
+			Include=""Microsoft.{PlatformName}""
+			Version=""{ApplePackageVersion}"" />
 	</ItemGroup>";
 				if (!string.IsNullOrEmpty (NuGetPackageRoot)) {
 					packageReference += $@"

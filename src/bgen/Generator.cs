@@ -948,7 +948,7 @@ public partial class Generator : IMemberGatherer {
 			if (AttributeManager.IsNullable (mi)) {
 				return false;
 			}
-			if ((propInfo is not null) && AttributeManager.IsNullable (propInfo)) {
+			if ((propInfo is not null) && AttributeManager.AllowsNull (propInfo)) {
 				return false;
 			}
 		}
@@ -3019,7 +3019,7 @@ public partial class Generator : IMemberGatherer {
 					} else if (pi.Position == 0 && mi is MethodInfo minfo) {
 						// only need to check for setter, since we wouldn't get here for a getter.
 						var propertyInfo = GetProperty (minfo, getter: false, setter: true);
-						if (AttributeManager.IsNullable (propertyInfo)) {
+						if (AttributeManager.AllowsNull (propertyInfo)) {
 							sb.Append ('?');
 						}
 					}
@@ -3474,7 +3474,7 @@ public partial class Generator : IMemberGatherer {
 				if (!null_allowed) {
 					var property = GetProperty (mi);
 					if (property is not null)
-						null_allowed = AttributeManager.IsNullable (property);
+						null_allowed = AttributeManager.AllowsNull (property);
 				}
 				var createBlockMethod = null_allowed ? "CreateNullableBlock" : "CreateBlock";
 				convs.AppendFormat ("using var block_{0} = Trampolines.{1}.{3} ({2});\n", pi.Name, trampoline_name, safe_name, createBlockMethod);
@@ -4090,6 +4090,8 @@ public partial class Generator : IMemberGatherer {
 		Type type = minfo.type;
 		var excludedPlatform = is_appearance ? PlatformName.MacOSX : (PlatformName?) null;
 		PrintObsoleteAttributes (pi);
+		if (AttributeManager.HasAllowNullAttribute (pi))
+			print ("[global::System.Diagnostics.CodeAnalysis.AllowNull]");
 
 		foreach (var ba in AttributeManager.GetCustomAttributes<DebuggerBrowsableAttribute> (pi))
 			print ("[DebuggerBrowsable (DebuggerBrowsableState.{0})]", ba.State);
@@ -4146,7 +4148,8 @@ public partial class Generator : IMemberGatherer {
 		Type? inlinedType = pi.DeclaringType == type ? null : type;
 		GetAccessorInfo (pi, out var getter, out var setter, out var generate_getter, out var generate_setter);
 
-		var nullable = !pi.PropertyType.IsValueType && AttributeManager.IsNullable (pi);
+		var nullable = !pi.PropertyType.IsValueType && (AttributeManager.IsNullable (pi) ||
+			(is_appearance && AttributeManager.HasAllowNullAttribute (pi)));
 
 		// So we don't hide the get or set of a parent property with the same name, we need to see if we have a parent declaring the same property
 		var parentBaseType = TypeManager.GetParentTypeWithSameNamedProperty (ReflectionExtensions.GetBaseTypeAttribute (type, this), pi.Name);
@@ -4227,7 +4230,7 @@ public partial class Generator : IMemberGatherer {
 					print ("{0} = value.GetDictionary ()!;", wrap);
 				else {
 					if (TypeManager.IsArrayOfWrappedType (pi.PropertyType))
-						print ("{0} = NSArray.FromNSObjects (value);", wrap);
+						print ("{0} = {1}NSArray.FromNSObjects (value);", wrap, AttributeManager.AllowsNull (pi) ? "value is null ? null : " : "");
 					else
 						print ("{0} = {1}value;", wrap, is_protocol_wrapper ? "r" : "");
 				}
@@ -4271,7 +4274,8 @@ public partial class Generator : IMemberGatherer {
 			var bindAsAttrib = GetOneBindAsAttribute (minfo.mi);
 			propertyTypeName = TypeManager.FormatType (bindAsAttrib.Type.DeclaringType, bindAsAttrib.Type);
 			// it remains nullable only if the BindAs type can be null (i.e. a reference type)
-			nullable = !bindAsAttrib.Type.IsValueType && AttributeManager.IsNullable (pi);
+			nullable = !bindAsAttrib.Type.IsValueType && (AttributeManager.IsNullable (pi) ||
+				(is_appearance && AttributeManager.HasAllowNullAttribute (pi)));
 		} else {
 			// Only apply nullability bytes for void-returning delegate types (Action<> variants).
 			// Func<> types have a covariant TResult which creates a type mismatch with the
@@ -4379,7 +4383,7 @@ public partial class Generator : IMemberGatherer {
 			bool null_allowed = AttributeManager.IsNullable (setter);
 			if (null_allowed)
 				exceptions.Add (ErrorHelper.CreateWarning (1118, setter));
-			null_allowed |= AttributeManager.IsNullable (pi);
+			null_allowed |= AttributeManager.AllowsNull (pi);
 			var not_implemented_attr = AttributeManager.GetCustomAttribute<NotImplementedAttribute> (setter);
 			string? sel;
 
@@ -4858,7 +4862,7 @@ public partial class Generator : IMemberGatherer {
 					// we do not need the information if it's a getter (it won't change generated code)
 					pinfo = GetProperty (mi, getter: false, setter: true);
 					if (pinfo is not null)
-						null_allowed = AttributeManager.IsNullable (pinfo);
+						null_allowed = AttributeManager.AllowsNull (pinfo);
 				}
 				GenerateMethodBody (minfo, mi, minfo.selector, null_allowed, null, BodyOption.None, pinfo);
 				if (minfo.is_autorelease) {

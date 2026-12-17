@@ -89,6 +89,8 @@ public class AttributeManager {
 			return typeof (DisableDefaultCtorAttribute);
 		case "DisposeAttribute":
 			return typeof (DisposeAttribute);
+		case "ConstructorSnippetAttribute":
+			return typeof (ConstructorSnippetAttribute);
 		case "ErrorDomainAttribute":
 			return typeof (ErrorDomainAttribute);
 		case "EventArgsAttribute":

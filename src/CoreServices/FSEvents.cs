@@ -142,10 +142,9 @@ namespace CoreServices {
 		[DllImport (Constants.CoreFoundationLibrary)]
 		static extern IntPtr CFUUIDCreateString (IntPtr allocator, IntPtr uuid);
 
-		/// <param name="device">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the UUID of the FSEvents event stream for a device.</summary>
+		/// <param name="device">The file system device number.</param>
+		/// <returns>The event stream's UUID, or <see cref="Guid.Empty" /> if <paramref name="device" /> is zero or the system cannot provide a UUID for the device.</returns>
 		public static Guid GetUuidForDevice (ulong device)
 		{
 			if (device <= 0) {

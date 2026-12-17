@@ -514,6 +514,9 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 					<Target Name="FailBuild" BeforeTargets="_CreateAppBundle" Condition="'$(FailBuild)' == 'true'">
 						<Error Text="Intentional failure." />
 					</Target>
+					<Target Name="FailReset" BeforeTargets="_CleanAppleFileWrites" Condition="'$(FailReset)' == 'true'">
+						<Error Text="Intentional failure while resetting the build." />
+					</Target>
 				</Project>
 				"""));
 			var properties = GetDefaultProperties (runtimeIdentifiers);
@@ -525,18 +528,22 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 			var rv = DotNet.AssertBuildFailure (projectPath, properties);
 			AssertTargetNotExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "After a failed first build");
 
+			// A reset that doesn't finish makes the next build start over, even if the inputs changed back.
 			properties ["MtouchLink"] = "SdkOnly";
+			properties ["FailReset"] = "true";
+			DotNet.AssertBuildFailure (projectPath, properties);
+			properties ["MtouchLink"] = "None";
+			properties.Remove ("FailReset");
 			rv = DotNet.AssertBuildFailure (projectPath, properties);
-			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "Link mode change");
+			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "After an unfinished reset");
 
 			rv = DotNet.AssertBuildFailure (projectPath, properties);
 			AssertTargetNotExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "After a failed build that started over");
 
-			// The output on disk is from the failed builds with the other link mode.
-			properties ["MtouchLink"] = "None";
+			properties ["MtouchLink"] = "SdkOnly";
 			properties.Remove ("FailBuild");
 			rv = DotNet.AssertBuild (projectPath, properties);
-			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "Link mode changed back");
+			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "Link mode change");
 		}
 
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]

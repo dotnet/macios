@@ -325,8 +325,8 @@
 
 		The inputs are saved at the start of the build, right after the comparison (and the reset, if there
 		is one), so they always match the output on disk. A failed build doesn't make the next build start
-		over, unless the inputs change. If a build is cancelled while deleting the output, the inputs aren't
-		saved, so the next build deletes the output again.
+		over, unless the inputs change. The saved inputs are deleted before a reset deletes the output, so if
+		a build is cancelled during the reset, the next build starts over too, even if the inputs changed back.
 
 		This runs at the start of the build, before the targets in MaciOSPrepareForBuildDependsOn, so that
 		the reset can't delete files those targets create.
@@ -367,6 +367,7 @@
 		<CompareBuildInputs Condition="Exists('$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt')" BuildInputs="@(_BuildInput)" BuildInputsFile="$(_BuildInputsFile)">
 			<Output TaskParameter="BuildInputsChanged" PropertyName="_BuildInputsChanged" />
 		</CompareBuildInputs>
+		<Delete Condition="'$(_BuildInputsChanged)' == 'true'" Files="$(_BuildInputsFile)" />
 		<!-- The extra property makes MSBuild use a separate project instance, so the targets that run in it can run again later in this build.
 		     The new instance evaluates the same project file with this build's global properties, so it gets the same RuntimeIdentifier (whether
 		     it's set in the project file, on the command line or by an outer universal build) and uses the same output and intermediate directories.

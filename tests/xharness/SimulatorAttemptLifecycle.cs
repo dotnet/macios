@@ -12,6 +12,7 @@ namespace Xharness {
 	enum SimulatorAttemptOutcomeKind {
 		Finished,
 		TimedOut,
+		LaunchTimedOut,
 		StoppedWithResults,
 		Aborted,
 		StopFailed,
@@ -265,8 +266,10 @@ namespace Xharness {
 			{
 				var status = await finish.Task;
 				await StopWatchingLaunchAsync ();
-				if (status == FinishStatus.LaunchTimedOut)
+				if (status == FinishStatus.LaunchTimedOut) {
 					launchCallback (Task.FromResult (false));
+					return new (SimulatorAttemptOutcomeKind.LaunchTimedOut);
+				}
 				if (status != FinishStatus.Finished)
 					return new (SimulatorAttemptOutcomeKind.TimedOut);
 				return new (SimulatorAttemptOutcomeKind.Finished, await execution);

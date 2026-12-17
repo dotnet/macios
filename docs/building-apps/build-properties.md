@@ -1667,9 +1667,8 @@ only scan libraries with the `[LinkWith]` attribute for Objective-C classes:
 
 Some build inputs change how an app is built in ways that incremental builds
 can't track well. When one of these inputs is different from the last
-successful build, the build deletes the app bundle and the other output created
-after the managed code is compiled, and then builds them again. These inputs
-are:
+successful build, the build deletes the output from the previous builds and
+builds the app again from the start. These inputs are:
 
 * NuGet packages and project references (any change to the restore output in
   `project.assets.json`).

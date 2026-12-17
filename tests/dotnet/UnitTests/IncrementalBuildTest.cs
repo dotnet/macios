@@ -483,9 +483,7 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 			File.WriteAllText (markerPath, "Deleted when a build input changes");
 			properties [linkModeProperty] = "SdkOnly";
 			rv = DotNet.AssertBuild (projectPath, properties);
-			var allTargets = BinLog.GetAllTargets (rv.BinLogPath);
-			AssertTargetExecuted (allTargets, "_ResetAppleBuild", "Link mode change");
-			AssertTargetNotExecuted (allTargets, "CoreCompile", "The managed build output is kept");
+			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "Link mode change");
 			Assert.That (markerPath, Does.Not.Exist, "Link mode change");
 
 			properties.Remove ("ReferenceFrameworkPackage");
@@ -535,6 +533,27 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 
 			rv = DotNet.AssertBuild (projectPath, properties);
 			AssertTargetNotExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "Unchanged build");
+		}
+
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]
+		public void XcodeChange (ApplePlatform platform, string runtimeIdentifiers)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var projectPath = GetProjectPath ("AppWithResources", runtimeIdentifiers: runtimeIdentifiers, platform: platform, out _);
+			Clean (projectPath);
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			DotNet.AssertBuild (projectPath, properties);
+
+			// Pretend that the previous build used a different Xcode.
+			var buildInputsPath = Path.Combine (GetObjDir (projectPath, platform, runtimeIdentifiers), "build-inputs.txt");
+			File.WriteAllLines (buildInputsPath, File.ReadAllLines (buildInputsPath).Select (v => v.StartsWith ("XcodeVersion=", StringComparison.Ordinal) ? "XcodeVersion=1.0" : v));
+
+			var rv = DotNet.AssertBuild (projectPath, properties);
+			var allTargets = BinLog.GetAllTargets (rv.BinLogPath);
+			AssertTargetExecuted (allTargets, "_CoreCompileImageAssets", "Asset catalogs");
+			AssertTargetExecuted (allTargets, "_CoreCompileInterfaceDefinitions", "Storyboards");
 		}
 	}
 }

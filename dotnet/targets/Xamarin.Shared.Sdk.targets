@@ -316,8 +316,8 @@
 
 		Some build inputs change how the app is built in ways that are hard to track with Inputs and Outputs:
 		NuGet packages and project references (through the restore assets file), the SDK, Xcode and some
-		build properties. When any of them is different from the last successful build, delete the app
-		bundle and the other outputs created after the managed build (see _ResetAppleBuild) before building again.
+		build properties. When any of them is different from the last successful build, delete what the
+		previous builds created (see _ResetAppleBuild), and build everything again.
 
 		To track another input, add a _BuildInput item, where the 'Value' metadata is the value to compare.
 		Properties are tracked with their evaluated values, so that targets that change them don't make

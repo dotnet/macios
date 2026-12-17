@@ -293,23 +293,22 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 	<!-- Cleaning via FileWrites leaves empty framework directories on disk, so remove via RemoveDir -->
 	<PropertyGroup>
-		<!-- A build reset (_ResetBuildIfInputsChanged) deletes the app bundle and the files the Apple build recorded after the managed build.
-		     It keeps everything created before or by the managed build: those targets keep caches next to their outputs (and record them
-		     in $(CleanFile)), and deleting the outputs without the caches would make them skip work they need to do. Clean deletes both. -->
+		<!-- A build reset (_ResetBuildIfInputsChanged) deletes what the previous builds created, like Clean. It keeps the intermediate
+		     directory and the list of recorded files, so that if the build doesn't finish, the next build knows what to delete. -->
 		<_ResetAppleBuildDependsOn>
 			_ReadAppleFileWrites;
 			_CleanAppBundle;
+			_CleanBindingResourcePackage;
 			_CleanDebugSymbols;
+			_CleanDeviceSpecificOutput;
+			_CleanIntermediateToolOutput;
+			_CleanITunesArtwork;
+			_CleanXcodeProjects;
 			_CleanAppleFileWrites;
 		</_ResetAppleBuildDependsOn>
 		<_CleanAppleBuildDependsOn>
 			CoreClean;
 			$(_ResetAppleBuildDependsOn);
-			_CleanBindingResourcePackage;
-			_CleanDeviceSpecificOutput;
-			_CleanIntermediateToolOutput;
-			_CleanITunesArtwork;
-			_CleanXcodeProjects;
 			_CleanIntermediateDirectory;
 		</_CleanAppleBuildDependsOn>
 	</PropertyGroup>
@@ -347,16 +346,16 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		</ReadLinesFromFile>
 	</Target>
 
-	<!-- Managed outputs are still listed in $(CleanFile) when resetting a build, which keeps them. Clean has already deleted them (in CoreClean). -->
+	<!-- The list of recorded files lists itself, but only Clean deletes it (in _CleanIntermediateDirectory). -->
 	<Target Name="_CleanAppleFileWrites" DependsOnTargets="_ReadAppleFileWrites">
-		<ReadLinesFromFile File="$(IntermediateOutputPath)$(CleanFile)">
-			<Output TaskParameter="Lines" ItemName="_ManagedFileWrites" />
-		</ReadLinesFromFile>
 		<ConvertToAbsolutePath Paths="@(FileWrites)">
 			<Output TaskParameter="AbsolutePaths" ItemName="_AppleFileWritesToClean" />
 		</ConvertToAbsolutePath>
+		<ConvertToAbsolutePath Paths="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt">
+			<Output TaskParameter="AbsolutePaths" ItemName="_AppleFileList" />
+		</ConvertToAbsolutePath>
 		<ItemGroup>
-			<_AppleFileWritesToClean Remove="@(_ManagedFileWrites)" />
+			<_AppleFileWritesToClean Remove="@(_AppleFileList)" />
 		</ItemGroup>
 		<FindUnderPath Files="@(_AppleFileWritesToClean)" Path="$(OutDir)">
 			<Output TaskParameter="InPath" ItemName="_AppleFileWritesInOutput" />

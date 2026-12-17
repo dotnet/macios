@@ -381,7 +381,8 @@ public class NativeObjectFactoryTests {
 		Assert.Contains ("Dlfcn.GetIntPtr", Text (expression));
 		Assert.DoesNotContain ("GetIndirect", Text (expression));
 		Assert.EndsWith (", false)!", Text (expression));
-		Assert.Contains ("SetIntPtr", Text (FieldConstantSetter (property, "value")));
+		Assert.Equal ("throw new NotSupportedException(\"Setting fields of type 'ThirdParty.Native' is not supported.\")",
+			Text (FieldConstantSetter (property, "value")));
 	}
 
 	[Fact]

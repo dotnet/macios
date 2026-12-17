@@ -586,7 +586,10 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 
 			properties ["MtouchLink"] = "SdkOnly";
 			var rv = DotNet.AssertBuild (projectPath, properties);
-			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "Link mode change");
+			var allTargets = BinLog.GetAllTargets (rv.BinLogPath);
+			AssertTargetExecuted (allTargets, "_ResetAppleBuild", "Link mode change");
+			// The reset deletes the files in the managed build's list too.
+			AssertTargetExecuted (allTargets, "CoreCompile", "Link mode change");
 		}
 
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]

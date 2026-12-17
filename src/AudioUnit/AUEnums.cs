@@ -122,7 +122,6 @@ namespace AudioUnit {
 		/// <summary>The format is invalid. The sample rate of the formats of an inter-app audio unit's elements must match the sample rate of the hardware.</summary>
 		InvalidFormat = -66746,
 		/// <summary>The audio unit didn't complete the render request in time.</summary>
-		[MacCatalyst (13, 1)]
 		RenderTimeout = -66745,
 	}
 
@@ -208,7 +207,7 @@ namespace AudioUnit {
 		/// <summary>A custom unit, for parameters that present a custom unit name.</summary>
 		CustomUnit = 26,
 		/// <summary>A generic MIDI 2.0 controller value, with a 32-bit range.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		MIDI2Controller = 27,
 	}
 
@@ -220,7 +219,6 @@ namespace AudioUnit {
 		CFNameRelease = (1 << 4),
 
 		/// <summary>The parameter isn't saved in presets.</summary>
-		[MacCatalyst (13, 1)]
 		OmitFromPresets = (1 << 13),
 		/// <summary>The host should plot the history of the parameter's values, for example for a meter.</summary>
 		PlotHistory = (1 << 14),
@@ -277,7 +275,6 @@ namespace AudioUnit {
 	}
 
 	/// <summary>Enumerates audio object property selectors.</summary>
-	[MacCatalyst (13, 1)]
 	[NoTV]
 	[NoiOS]
 	public enum AudioObjectPropertySelector : uint {
@@ -313,7 +310,6 @@ namespace AudioUnit {
 		TranslateUidToClockDevice = 1969841251, // 'uidc',
 #if !XAMCORE_5_0
 		/// <summary>Whether the current process contains the main instance of the audio hardware system. Deprecated; use <see cref="AudioObjectPropertySelector.ProcessIsMain" /> instead.</summary>
-		[MacCatalyst (13, 1)] // This is required for .NET, because otherwise the generator thinks it's not available because it's not available on iOS.
 		[Deprecated (PlatformName.iOS, 15, 0, message: "Use the 'ProcessIsMain' element instead.")]
 		[Deprecated (PlatformName.TvOS, 15, 0, message: "Use the 'ProcessIsMain' element instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 15, 0, message: "Use the 'ProcessIsMain' element instead.")]
@@ -323,7 +319,7 @@ namespace AudioUnit {
 #endif // !XAMCORE_5_0
 		/// <summary>Whether the current process contains the main instance of the audio hardware system.</summary>
 		[NoiOS]
-		[MacCatalyst (15, 0), NoTV]
+		[NoTV]
 		ProcessIsMain = 1835100526, // 'main'
 		/// <summary>Whether the audio hardware system is initializing or exiting.</summary>
 		IsInitingOrExiting = 1768845172, // 'inot'
@@ -351,15 +347,14 @@ namespace AudioUnit {
 		IOThreadOSWorkgroup = 1869838183, // 'oswg'
 		/// <summary>Whether the audio of the process is muted.</summary>
 		[NoiOS]
-		[MacCatalyst (15, 0), NoTV]
+		[NoTV]
 		ProcessMute = 1634758765, // 'appm'
 		/// <summary>Whether the input of the process is muted.</summary>
-		[MacCatalyst (17, 0), NoTV]
+		[NoTV]
 		InputMute = 1852403056, //pmin
 	}
 
 	/// <summary>Enumerates the scopes of audio object properties.</summary>
-	[MacCatalyst (13, 1)]
 	[NoTV]
 	[NoiOS]
 	public enum AudioObjectPropertyScope : uint {
@@ -374,7 +369,6 @@ namespace AudioUnit {
 	}
 
 	/// <summary>Identifies an element of an audio object property.</summary>
-	[MacCatalyst (13, 1)]
 	[NoTV]
 	[NoiOS]
 	public enum AudioObjectPropertyElement : uint {
@@ -449,15 +443,12 @@ namespace AudioUnit {
 		/// <summary>To be added.</summary>
 		OfflineRender = 37,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		ParameterIDName = 34,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		ParameterStringFromValue = 33,
 		/// <summary>To be added.</summary>
 		ParameterClumpName = 35,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		ParameterValueFromString = 38,
 		/// <summary>To be added.</summary>
 		ContextName = 25,
@@ -470,18 +461,16 @@ namespace AudioUnit {
 		/// <summary>To be added.</summary>
 		ParametersForOverview = 57,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		SupportsMpe = 58,
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		LastRenderSampleTime = 61,
 		[iOS (14, 5), TV (14, 5)]
-		[MacCatalyst (14, 5)]
 		LoadedOutOfProcess = 62,
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		MIDIOutputEventListCallback = 63,
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		AudioUnitMIDIProtocol = 64,
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		HostMIDIProtocol = 65,
 
 #if MONOMAC
@@ -598,7 +587,7 @@ namespace AudioUnit {
 		VoiceProcessingEnableAGC = 2101,
 		/// <summary>To be added.</summary>
 		MuteOutput = 2104,
-		[iOS (15, 0), MacCatalyst (15, 0), NoMac, NoTV]
+		[iOS (15, 0), NoMac, NoTV]
 		MutedSpeechActivityEventListener = 2106,
 
 		// AUNBandEQ unit
@@ -622,7 +611,6 @@ namespace AudioUnit {
 		/// <summary>To be added.</summary>
 		MeterClipping = 3011,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		InputAnchorTimeStamp = 3016,
 
 		// SpatialMixer
@@ -831,10 +819,8 @@ namespace AudioUnit {
 		/// <summary>The gain of the reverb filter of the spatial mixer audio unit, in decibels, from -18 to 18.</summary>
 		ReverbFilterGain = 16,
 		/// <summary>The type of the reverb filter of the spatial mixer audio unit, as an index into the N-band equalizer filter types.</summary>
-		[MacCatalyst (13, 1)]
 		ReverbFilterType = 17,
 		/// <summary>Whether the reverb filter of the spatial mixer audio unit is enabled.</summary>
-		[MacCatalyst (13, 1)]
 		ReverbFilterEnable = 18,
 
 		// AUMultiChannelMixer
@@ -958,7 +944,7 @@ namespace AudioUnit {
 		[Deprecated (PlatformName.MacCatalyst, 15, 0, message: "Use 'DynamicsProcessorOverallGain' instead.")]
 		DynamicsProcessorMasterGain = 6,
 		/// <summary>The overall gain of the dynamics processor audio unit, in decibels, from -40 to 40.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		DynamicsProcessorOverallGain = 6,
 		/// <summary>The read-only amount of compression applied by the dynamics processor audio unit, in decibels.</summary>
 		DynamicsProcessorCompressionAmount = 1000,
@@ -1101,7 +1087,6 @@ namespace AudioUnit {
 	}
 
 	/// <summary>Enumerates attenuation modes.</summary>
-	[MacCatalyst (13, 1)]
 	public enum SpatialMixerAttenuation {
 		/// <summary>A power attenuation curve.</summary>
 		Power = 0,
@@ -1115,7 +1100,6 @@ namespace AudioUnit {
 
 	/// <summary>Flagging enumeration used to control spatial mixing.</summary>
 	[Flags]
-	[MacCatalyst (13, 1)]
 	public enum SpatialMixerRenderingFlags {
 		/// <summary>Applies an interaural delay, the difference in arrival time of a sound between the left and right ears.</summary>
 		InterAuralDelay = (1 << 0),
@@ -1138,13 +1122,10 @@ namespace AudioUnit {
 		BeganToRenderLate = 0x04,
 
 		/// <summary>The slice should loop indefinitely.</summary>
-		[MacCatalyst (13, 1)]
 		Loop = 0x08,
 		/// <summary>The slice should interrupt any previously scheduled slice. By default, a slice scheduled after a playing slice isn't played until the playing slice is done.</summary>
-		[MacCatalyst (13, 1)]
 		Interrupt = 0x10,
 		/// <summary>The slice should interrupt any previously scheduled slice, but only at a loop point in that slice.</summary>
-		[MacCatalyst (13, 1)]
 		InterruptAtLoop = 0x20,
 	}
 
@@ -1229,7 +1210,6 @@ namespace AudioUnit {
 	}
 
 	/// <summary>Enumerates options that can be used while instantiating a <see cref="AUAudioUnit" />.</summary>
-	[MacCatalyst (13, 1)]
 	public enum AudioComponentInstantiationOptions : uint {
 		/// <summary>Requests that the audio unit is loaded into a separate extension process.</summary>
 		OutOfProcess = 1,
@@ -1238,7 +1218,6 @@ namespace AudioUnit {
 		InProcess = 2,
 		/// <summary>Indicates that the audio unit was loaded into a separate process.</summary>
 		[iOS (14, 5), TV (14, 5), NoMac]
-		[MacCatalyst (14, 5)]
 		LoadedRemotely = 1u << 31,
 	}
 
@@ -1413,7 +1392,6 @@ namespace AudioUnit {
 		/// <summary>Chooses the algorithm based on the output type.</summary>
 		[iOS (14, 0)]
 		[TV (14, 0)]
-		[MacCatalyst (14, 0)]
 		UseOutputType = 7,
 	}
 
@@ -1438,7 +1416,6 @@ namespace AudioUnit {
 	}
 
 	/// <summary>Enumerates the types of parameter automation events. Hosts can use the touch and release events to know when a user interface gesture, such as touching and releasing a fader, starts and ends.</summary>
-	[MacCatalyst (13, 1)]
 	public enum AUParameterAutomationEventType : uint {
 		/// <summary>The event contains an updated value for the parameter.</summary>
 		Value = 0,
@@ -1449,7 +1426,7 @@ namespace AudioUnit {
 	}
 
 	/// <summary>Enumerates the speech activity events that a voice processing audio unit can report.</summary>
-	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+	[iOS (15, 0), TV (15, 0)]
 	public enum AUVoiceIOSpeechActivityEvent : uint {
 		/// <summary>Speech started.</summary>
 		Started = 0,
@@ -1458,7 +1435,7 @@ namespace AudioUnit {
 	}
 
 	/// <summary>Enumerates the types of audio unit events.</summary>
-	[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
+	[iOS (16, 0), TV (16, 0)]
 	public enum AudioUnitEventType : uint {
 		/// <summary>The value of a parameter changed.</summary>
 		ParameterValueChange = 0,
@@ -1536,7 +1513,7 @@ namespace AudioUnit {
 		/// <summary>A light reverb.</summary>
 		Reverb2 = 0x72766232, // 'rvb2'
 		/// <summary>An audio unit that can be used to isolate a sound type.</summary>
-		[iOS (16, 0), MacCatalyst (16, 0), NoTV]
+		[iOS (16, 0), NoTV]
 		AUSoundIsolation = 0x766f6973, // 'vois'
 		/// <summary>An audio unit that supports AudioMix separate-and-remix.</summary>
 		[iOS (26, 0), Mac (26, 0), MacCatalyst (26, 0), NoTV]
@@ -1582,7 +1559,7 @@ namespace AudioUnit {
 	}
 
 	/// <summary>Enumerates the quality of the drift compensation of a device in an aggregate device.</summary>
-	[MacCatalyst (17, 0), NoTV, NoiOS]
+	[NoTV, NoiOS]
 	public enum AudioAggregateDriftCompensation : uint {
 		/// <summary>The lowest quality.</summary>
 		MinQuality = 0,

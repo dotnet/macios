@@ -718,11 +718,53 @@ namespace Test {
 			BuildFile (Profile.iOS, "generic-type-nsobject.cs");
 		}
 
-		[Test]
-		public void BindAsTests ()
+		[TestCase (Profile.iOS)]
+		[TestCase (Profile.tvOS)]
+		[TestCase (Profile.macOSMobile)]
+		[TestCase (Profile.MacCatalyst)]
+		public void BindAsTests (Profile profile)
 		{
-			var bgen = BuildFile (Profile.iOS, "bindastests.cs");
+			var bgen = BuildFile (profile, "bindastests.cs");
 			bgen.AssertNoWarnings ();
+			var type = bgen.ApiAssembly.MainModule.GetType ("BindAsTests", "MyFooClass");
+			var conversions = new Dictionary<string, string> {
+				{ "BoolMethod", "ToNullableBool" },
+				{ "IntMethod", "ToNullableInt32" },
+				{ "SbyteMethod", "ToNullableSByte" },
+				{ "BoolMethodS", "ToNullableBool" },
+				{ "IntMethodS", "ToNullableInt32" },
+				{ "SbyteMethodS", "ToSByte" },
+				{ "get_BoolProperty", "ToNullableBool" },
+				{ "get_DoubleProperty", "ToNullableDouble" },
+				{ "get_LongProperty", "ToInt64" },
+				{ "get_ScrollEnum2", "ToInt32" },
+				{ "GetScrollEnum2", "ToInt32" },
+				{ "GetScrollEnumNullable2", "ToNullableInt32" },
+				{ "CreateInt", "ToInt32" },
+				{ "CreateNullableInt", "ToNullableInt32" },
+				{ "CreateNullableScroll", "ToNullableInt32" },
+			};
+			foreach (var method in type.Methods.Where (v => conversions.ContainsKey (v.Name))) {
+				bgen.AssertApiCallsMethod (method, conversions [method.Name], method.Name);
+				Assert.That (method.Body.Instructions.Any (v => v.Operand is MethodReference called && called.Name == "GetNSObject"), Is.False, method.Name + " must not create an NSNumber wrapper");
+			}
+			foreach (var name in conversions.Keys)
+				Assert.That (type.Methods.Any (v => v.Name == name), Is.True, name);
+			var floats = type.Methods.Single (v => v.Name == "GetFloats");
+			Assert.That (floats.Body.Instructions.Any (v => v.Operand is MethodReference called && called.DeclaringType.FullName == "Foundation.NSNumber" && called.Name == "ToFloat"), Is.True, "Array conversion must use NSNumber.ToFloat");
+			foreach (var name in new [] { "CreateInt", "CreateNullableInt", "CreateNullableScroll" }) {
+				var method = type.Methods.Single (v => v.Name == name);
+				var handlers = method.Body.ExceptionHandlers.Where (v => v.HandlerType == ExceptionHandlerType.Finally).ToArray ();
+				Assert.That (handlers, Is.Not.Empty, name + " must release its owned result in a finally block");
+				foreach (var handler in handlers) {
+					var instructions = method.Body.Instructions.SkipWhile (v => v != handler.HandlerStart).TakeWhile (v => v != handler.HandlerEnd).ToArray ();
+					Assert.That (instructions.Any (v =>
+						v.OpCode == OpCodes.Ldstr && Equals (v.Operand, "release") &&
+						v.Next.Operand is MethodReference selector && selector.DeclaringType.FullName == "ObjCRuntime.Selector" && selector.Name == "GetHandle" &&
+						v.Next.Next.Operand is MethodReference send && send.Name == "void_objc_msgSend" &&
+						instructions.Contains (v.Next.Next)), Is.True, name + " must send release inside its finally handler");
+				}
+			}
 		}
 
 		[Test]
@@ -2104,8 +2146,23 @@ namespace Test {
 		public void AvailabilityAttributes (Profile profile)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
-			var bgen = BuildFile (profile, "availability-attributes.cs");
+			var bgen = BuildFile (profile, true, true, "availability-attributes.cs");
 			bgen.AssertNoWarnings ();
+
+			bgen.AssertMethod ("NS.PartiallyOniOSSmartEnumExtensions", "get_EverywhereField");
+			if (profile == Profile.iOS) {
+				bgen.AssertNoType ("NS.NotOniOS");
+				bgen.AssertType ("NS.PartiallyOniOS");
+				bgen.AssertNoMethod ("NS.PartiallyOniOS", "NotOniOSMethod");
+				bgen.AssertNoMethod ("NS.PartiallyOniOSSmartEnumExtensions", "get_NotOniOSField");
+			} else {
+				bgen.AssertType ("NS.NotOniOS");
+				bgen.AssertMethod ("NS.NotOniOS", "OnlyNotOniOS");
+				bgen.AssertType ("NS.PartiallyOniOS");
+				bgen.AssertMethod ("NS.PartiallyOniOS", "NotOniOSMethod");
+				bgen.AssertApiCallsMethod ("NS", "PartiallyOniOSSmartEnumExtensions", "GetConstant", "get_NotOniOSField", "GetConstant");
+				bgen.AssertApiCallsMethod ("NS", "PartiallyOniOSSmartEnumExtensions", "GetValue", "get_NotOniOSField", "GetValue");
+			}
 		}
 
 		[Test]

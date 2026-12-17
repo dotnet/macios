@@ -19,13 +19,28 @@ using NUnit.Framework;
 
 namespace MonoTouchFixtures.CoreMidi {
 	static class MidiTestHelpers {
+		static bool IsServerUnavailable (MidiError status)
+		{
+			// On Mac CI agents, an unavailable MIDI server can return -304 or -2.
+			return (OperatingSystem.IsMacOS () || OperatingSystem.IsMacCatalyst ()) && (int) status is -304 or -2;
+		}
+
 		public static MidiClient CreateClient (string name)
 		{
 			try {
 				return new MidiClient (name);
-			} catch (MidiException ex) when ((OperatingSystem.IsMacOS () || OperatingSystem.IsMacCatalyst ()) && (int) ex.ErrorCode is -304 or -2) {
-				// On Mac CI agents, an unavailable MIDI server returns -304 or -2 at client creation.
+			} catch (MidiException ex) when (IsServerUnavailable (ex.ErrorCode)) {
 				Assert.Inconclusive ($"Could not connect to the MIDI server (MIDIClientCreate returned {(int) ex.ErrorCode}).");
+				throw;
+			}
+		}
+
+		public static int GetDeviceUniqueId (MidiDevice device)
+		{
+			try {
+				return device.UniqueID;
+			} catch (MidiException ex) when (IsServerUnavailable (ex.ErrorCode)) {
+				Assert.Inconclusive ($"Could not read the MIDI device's unique ID (CoreMIDI returned {(int) ex.ErrorCode}).");
 				throw;
 			}
 		}
@@ -285,9 +300,7 @@ namespace MonoTouchFixtures.CoreMidi {
 			// Use an existing device if available
 			if (Midi.DeviceCount > 0) {
 				var device = MidiTestHelpers.AssertNotNull (Midi.GetDevice (0), "Device");
-				Assert.DoesNotThrow (() => {
-					var uniqueId = device.UniqueID;
-				}, "UniqueID getter");
+				_ = MidiTestHelpers.GetDeviceUniqueId (device);
 			}
 		}
 	}
@@ -456,7 +469,7 @@ namespace MonoTouchFixtures.CoreMidi {
 			// Use an existing device to find by unique ID
 			if (Midi.DeviceCount > 0) {
 				var device = MidiTestHelpers.AssertNotNull (Midi.GetDevice (0), "Device");
-				var uniqueId = device.UniqueID;
+				var uniqueId = MidiTestHelpers.GetDeviceUniqueId (device);
 				var findStatus = MidiObject.FindByUniqueId (uniqueId, out var found);
 				Assert.That (findStatus, Is.EqualTo (MidiError.Ok), "FindByUniqueId");
 				Assert.That (found, Is.Not.Null, "Found object not null");

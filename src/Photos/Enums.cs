@@ -1,3 +1,4 @@
+using System.ComponentModel;
 
 namespace Photos {
 	// NSInteger -> PHImageManager.h
@@ -280,9 +281,16 @@ namespace Photos {
 		/// <summary>An animated image, such as a GIF.</summary>
 		[TV (11, 0), Mac (10, 15), iOS (11, 0)]
 		PhotoAnimation = (1 << 6),
-		/// <summary>Spatial media, such as a spatial photo or video.</summary>
-		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
-		SmartAlbumSpatial = (1 << 10),
+		/// <summary>A spatial photo or video.</summary>
+		[TV (16, 0), Mac (13, 0), iOS (16, 0)]
+		SpatialMedia = (1 << 10),
+#if !XAMCORE_5_0
+		/// <summary>An obsolete name for <see cref="SpatialMedia" />.</summary>
+		[TV (16, 0), Mac (13, 0), iOS (16, 0)]
+		[Obsolete ("Use 'SpatialMedia' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		SmartAlbumSpatial = SpatialMedia,
+#endif
 		/// <summary>A streaming video.</summary>
 		VideoStreamed = (1 << 16),
 		/// <summary>A video recorded at a frame rate greater than 30FPS.</summary>
@@ -292,6 +300,7 @@ namespace Photos {
 		/// <summary>A screen recording.</summary>
 		VideoScreenRecording = (1 << 19),
 		/// <summary>A video recorded in Cinematic mode.</summary>
+		[TV (15, 0), Mac (12, 0), iOS (15, 0)]
 		VideoCinematic = (1 << 21),
 	}
 
@@ -361,8 +370,6 @@ namespace Photos {
 		Authorized,
 		/// <summary>The user has granted limited access: the app can access the photos and videos the user selected, as well as any assets the app creates.</summary>
 		[iOS (14, 0)]
-		[NoTV]
-		[NoMac]
 		Limited,
 	}
 

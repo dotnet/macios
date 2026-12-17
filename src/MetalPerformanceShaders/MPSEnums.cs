@@ -478,7 +478,7 @@ namespace MetalPerformanceShaders {
 	}
 
 	/// <summary>Specifies the comparison an <see cref="T:MetalPerformanceShaders.MPSNNCompare" /> kernel performs. Use one value at a time.</summary>
-	[Flags]
+	// The native header uses NS_OPTIONS, but these are mutually exclusive comparisons.
 	[Native]
 	public enum MPSNNComparisonType : ulong {
 		/// <summary>Tests whether the values are equal. Two values are equal if the absolute value of their difference is less than or equal to the kernel's threshold.</summary>

@@ -241,5 +241,6 @@ steps:
   parameters:
     rootFolder: '$(BUILD_REPOSITORY_TITLE)/jenkins-results'
     artifactName: '${{ parameters.uploadPrefix }}HtmlReport-${{ parameters.stageName }}${{ parameters.label }}-$(System.JobAttempt)'
+    isPR: ${{ parameters.isPR }}
 
 

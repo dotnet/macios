@@ -1,3 +1,7 @@
+parameters:
+- name: isPR
+  type: boolean
+
 steps:
 
 - pwsh: |
@@ -15,6 +19,15 @@ steps:
     patterns: "**/TestSummary.md"
     allowFailedBuilds: true
     path: $(System.DefaultWorkingDirectory)\Reports
+
+- ${{ if parameters.isPR }}:
+  - task: DownloadPipelineArtifact@2
+    displayName: Download HtmlReport indexes
+    continueOnError: true
+    inputs:
+      patterns: "**/*HtmlReport-*-index/vsdrops_index.html"
+      allowFailedBuilds: true
+      path: $(System.DefaultWorkingDirectory)\Reports
 
 - pwsh:
     Get-ChildItem $(System.DefaultWorkingDirectory)/Reports -Recurse

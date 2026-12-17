@@ -404,6 +404,26 @@ class GitHubComments {
         return $url
     }
 
+    [void] PublishArtifact([string] $name, [string] $type, [string] $body) {
+        if (-not $this.IsPR()) {
+            throw "Cannot publish a pull request artifact outside a pull request."
+        }
+        # GitHub has not documented a limit; large bodies have caused 503 responses.
+        if ([System.Text.Encoding]::UTF8.GetByteCount($body) -gt 3MB) {
+            throw "Artifact '$name' exceeds the 3 MiB safety limit."
+        }
+        $headers = @{
+            Authorization = ("token {0}" -f $this.Token)
+            Accept = "application/vnd.github+json"
+            "X-GitHub-Api-Version" = "2026-03-10"
+        }
+        $escapedName = [uri]::EscapeDataString($name)
+        $url = "https://api.github.com/repos/$($this.Org)/$($this.Repo)/pulls/$($this.PRIds[0])/artifacts/$escapedName"
+        $payload = @{ type = $type; body = $body } | ConvertTo-Json -Compress
+        $bytes = [System.Text.Encoding]::UTF8.GetBytes($payload)
+        Invoke-RestMethod -Uri $url -Headers $headers -Method "PUT" -Body $bytes -ContentType 'application/json; charset=utf-8' | Out-Null
+    }
+
     [string] GetPayload($stringBuilder) {
         # github has a max size for the comments to be added in a PR, it can be the case that because we failed so much, that we
         # cannot add the full message, in that case, we add part of it, then a link to a gist with the content.

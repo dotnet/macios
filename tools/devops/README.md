@@ -88,6 +88,13 @@ These pipelines are triggered after the main build completes:
 | `run-post-pr-build-api-scan.yml` | Disabled | PR APIScan pipeline |
 | `run-post-ci-build-vs-insertion.yml` | CI build | Sign and prepare for VS insertion |
 
+PR test runs also publish the combined test summary and each available HTML test
+report as pull request artifacts. Names include the build ID to distinguish
+overlapping runs. They are not associated with a commit because individual test
+jobs can check out different revisions. Reports larger than 3 MiB are not
+published to GitHub; the existing comment links to the full reports instead.
+GitHub has not documented a body size limit for these artifacts.
+
 ### 4. VS Insertion Pipeline (`vs-insertion.yml`)
 
 Creates Visual Studio insertion drops and opens PRs.

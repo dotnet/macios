@@ -271,6 +271,7 @@ steps:
   parameters:
     rootFolder: '$(BUILD_REPOSITORY_TITLE)/jenkins-results'
     artifactName: '${{ parameters.uploadPrefix }}HtmlReport-${{ parameters.testPrefix }}-$(System.JobAttempt)'
+    isPR: ${{ parameters.isPR }}
 
 # Upload all the binlogs
 # Copy all the binlogs to a separate directory, keeping directory structure.

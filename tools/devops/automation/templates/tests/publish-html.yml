@@ -45,6 +45,8 @@ steps:
     commit: ${{ parameters.commit }}
 
 - template: download-artifacts.yml
+  parameters:
+    isPR: ${{ parameters.isPR }}
 
 - pwsh: '& "$Env:SYSTEM_DEFAULTWORKINGDIRECTORY/$Env:BUILD_REPOSITORY_TITLE/tools/devops/automation/scripts/show_bot_info.ps1"'
   displayName: 'Show Bot Info'
@@ -76,6 +78,37 @@ steps:
         }
 
         $gihubComments = New-GitHubCommentsObjectFromUrl -Url "$(Build.Repository.Uri)" -Token $Env:GITHUB_TOKEN -Hash $Env:COMMENT_HASH -Debug
+
+        if ($Env:IS_PR -eq "True" -and $gihubComments.IsPR()) {
+          $summary = [System.Text.StringBuilder]::new()
+          $parallelResults.WriteComment($summary)
+          $summary.AppendLine() | Out-Null
+          $summary.AppendLine("[Pipeline]($Env:SYSTEM_TEAMFOUNDATIONCOLLECTIONURI$Env:SYSTEM_TEAMPROJECT/_build/results?buildId=$Env:BUILD_BUILDID)") | Out-Null
+          $summary.AppendLine("Test jobs may have checked out different commits; check the individual job logs.") | Out-Null
+          try {
+            $gihubComments.PublishArtifact("Test results $Env:BUILD_BUILDID", "generic", $summary.ToString())
+          } catch {
+            Write-Warning "Could not publish test summary artifact: $_"
+          }
+
+          foreach ($testResult in $parallelResults.Results) {
+            if ($testResult.Attempt -lt 1) {
+              continue
+            }
+            $reportName = "$($testResult.TestStage)$($testResult.Title.Replace('-', '_'))-$($testResult.Attempt)"
+            $reportPath = Join-Path "$Env:SYSTEM_DEFAULTWORKINGDIRECTORY\Reports" "${{ parameters.uploadPrefix }}HtmlReport-$reportName-index" "vsdrops_index.html"
+            if (-not (Test-Path $reportPath -PathType Leaf)) {
+              Write-Warning "HTML report not found: $reportPath"
+              continue
+            }
+            try {
+              $artifactName = "Test report $($testResult.TestStage)$($testResult.Title) $Env:BUILD_BUILDID" -replace '[^a-zA-Z0-9._ -]', '_'
+              $gihubComments.PublishArtifact($artifactName, "embedded_html", (Get-Content -Path $reportPath -Raw))
+            } catch {
+              Write-Warning "Could not publish HTML report artifact ${reportName}: $_"
+            }
+          }
+        }
         $result = $gihubComments.NewCommentFromObject("Test results", $emoji, $parallelResults, "test results")
       } catch {
         Write-Host "##vso[task.complete result=Failed;]Failed to compute test summaries: $_"

@@ -49,6 +49,29 @@ public class NativeObjectHandleAnalyzerTests : BaseGeneratorWithAnalyzerTestClas
 				}
 				"""];
 
+			// Handle accessed in a local function inside an unsafe block, kept alive after the block
+			yield return [
+				"""
+				using System;
+				using ObjCRuntime;
+				using Foundation;
+
+				class Test
+				{
+					void UseHandle (NativeHandle handle) { }
+					void Schedule (Action action) { }
+
+					void Method (NSUuid foo)
+					{
+						unsafe {
+							void Local () => UseHandle (foo.Handle);
+							Schedule (Local);
+						}
+						GC.KeepAlive (foo);
+					}
+				}
+				"""];
+
 			// Handle accessed in an if statement inside an unsafe block, and the if statement returns before the GC.KeepAlive call after the block
 			yield return [
 				"""

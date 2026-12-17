@@ -226,12 +226,12 @@ public class NativeObjectHandleAnalyzer : DiagnosticAnalyzer {
 				}
 			}
 			// case 3
-			// Only do this when the usage is directly in the 'unsafe' block (like in the generated bindings), not in a lambda, and
-			// without labels to jump to: then the code after the usage either reaches the end of the block, or the code after the
-			// block isn't reachable (and doesn't read the symbol). Also check that the value of the symbol is read before the
-			// symbol is assigned again.
+			// Only do this when the usage is directly in the 'unsafe' block (like in the generated bindings), not in a lambda or a
+			// local function, and without labels to jump to: then the code after the usage either reaches the end of the block, or
+			// the code after the block isn't reachable (and doesn't read the symbol). Also check that the value of the symbol is
+			// read before the symbol is assigned again.
 			if (!accessedAfter && statement.Parent is BlockSyntax { Parent: UnsafeStatementSyntax unsafeStatement } && unsafeStatement.Parent is BlockSyntax unsafeParentBlock
-				&& !unsafeStatement.DescendantNodes ().Any (v => v is AnonymousFunctionExpressionSyntax or ThrowExpressionSyntax)
+				&& !unsafeStatement.DescendantNodes ().Any (v => v is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax or ThrowExpressionSyntax)
 				&& !unsafeParentBlock.DescendantNodes ().Any (v => v is LabeledStatementSyntax)) {
 				var unsafeStatementIndex = unsafeParentBlock.Statements.IndexOf (unsafeStatement);
 				for (var i = unsafeStatementIndex + 1; i < unsafeParentBlock.Statements.Count; i++) {

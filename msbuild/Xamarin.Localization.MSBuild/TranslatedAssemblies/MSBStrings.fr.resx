@@ -566,9 +566,9 @@
         <value>Impossible d’analyser le ou les arguments de l’éditeur de liens personnalisés « -{0} » : {1}</value>
     </data>
   <data name="E0190" xml:space="preserve">
-        <value>L'élément NativeResource « {0} » n'existe pas.</value>
+        <value>The NativeReference item '{0}' does not exist.</value>
         <comment>
-            NativeResource: do not translate (this is the name of an item in the project file).
+            NativeReference: do not translate (this is the name of an item in the project file).
         </comment>
     </data>
   <data name="E0191" xml:space="preserve">

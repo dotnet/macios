@@ -318,7 +318,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<Target Name="_ResetAppleBuild" DependsOnTargets="$(_ResetAppleBuildDependsOn)" />
 
 	<!-- Preserve the union across builds: skipped native targets and ordinary builds after
-	     Publish need not return their previous outputs. Only Clean consumes this list. -->
+	     Publish need not return their previous outputs. Clean and a build reset consume this list. -->
 	<Target Name="_RecordAppleFileWrites">
 		<ItemGroup>
 			<FileWrites Include="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt" />
@@ -365,11 +365,11 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		</FindUnderPath>
 		<Delete
 			SessionId="$(BuildSessionId)"
-			Files="@(_AppleFileWritesInOutput);@(_AppleFileWritesInIntermediate);$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt" />
+			Files="@(_AppleFileWritesInOutput);@(_AppleFileWritesInIntermediate)" />
 	</Target>
 
 	<Target Name="_CleanIntermediateDirectory">
-		<Delete SessionId="$(BuildSessionId)" Files="$(IntermediateOutputPath)$(CleanFile)" />
+		<Delete SessionId="$(BuildSessionId)" Files="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt;$(IntermediateOutputPath)$(CleanFile)" />
 		<!-- The outer universal build shares its intermediate directory with every RID. -->
 		<RemoveDir
 			SessionId="$(BuildSessionId)"

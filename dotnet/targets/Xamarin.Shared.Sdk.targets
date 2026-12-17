@@ -316,8 +316,8 @@
 
 		Some build inputs change how the app is built in ways that are hard to track with Inputs and Outputs:
 		NuGet packages and project references (through the restore assets file), the SDK, Xcode and some
-		build properties. When any of them is different from the last successful build, delete the outputs
-		of the Apple build (but not the managed outputs) before building again.
+		build properties. When any of them is different from the last successful build, delete the app
+		bundle and the other outputs created after the managed build (see _ResetAppleBuild) before building again.
 
 		To track another input, add a _BuildInput item, where the 'Value' metadata is the value to compare.
 		Properties are tracked with their evaluated values, so that targets that change them don't make
@@ -358,8 +358,8 @@
 	</Target>
 
 	<Target Name="_ResetBuildIfInputsChanged" Condition="'$(ResetBuildOnInputChange)' != 'false' And '$(IsMacEnabled)' == 'true'" DependsOnTargets="_ComputeBuildInputs">
-		<!-- There's nothing to delete if nothing has been built yet. -->
-		<CompareBuildInputs Condition="Exists('$(IntermediateOutputPath)')" BuildInputs="@(_BuildInput)" BuildInputsFile="$(_BuildInputsFile)">
+		<!-- Only reset when there's a record of what the previous builds created, which isn't the case for a new build, after Clean, or after building with an earlier SDK. -->
+		<CompareBuildInputs Condition="Exists('$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt')" BuildInputs="@(_BuildInput)" BuildInputsFile="$(_BuildInputsFile)">
 			<Output TaskParameter="BuildInputsChanged" PropertyName="_BuildInputsChanged" />
 		</CompareBuildInputs>
 		<!-- Delete the saved inputs first, so that the next build deletes the outputs too if this build doesn't finish. -->

@@ -197,11 +197,12 @@
 		-->
 		<Delete Files="$(IntermediateOutputPath)r2r-compiled-input.hash" Condition="'$(_R2RInputHash)' == ''" />
 		<Delete Files="%(_ReadyToRunCompileList.OutputR2RImage);%(_ReadyToRunCompileList.OutputPDBImage)" Condition="'$(_R2RInputHash)' == '' And Exists('$(_R2RCompilationInProgressFile)')" />
-		<!-- Write the marker even if _TouchR2ROutputs touched the outputs: _CreateR2RImages can still run, for example when an input has a future timestamp. -->
+		<!--
+			Write the marker even if _TouchR2ROutputs touched the outputs: _CreateR2RImages can still run, for example when an input has a future timestamp.
+			The marker isn't in FileWrites, because the outputs aren't either: an incremental clean (for example in a build
+			without ReadyToRun) must not remove the marker and leave partial outputs behind.
+		-->
 		<WriteLinesToFile File="$(_R2RCompilationInProgressFile)" Lines="in progress" Overwrite="true" />
-		<ItemGroup>
-			<FileWrites Include="$(_R2RCompilationInProgressFile)" />
-		</ItemGroup>
 	</Target>
 
 	<Target Name="_FinishR2RCompilation"

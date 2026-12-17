@@ -226,24 +226,22 @@ public class NativeObjectHandleAnalyzer : DiagnosticAnalyzer {
 				}
 			}
 			// case 3
-			// Only accept this if the code can't leave the 'unsafe' block (by returning, jumping or throwing) after the symbol
-			// is used, if the symbol isn't used in a lambda or a local function inside the 'unsafe' block, and if the symbol
-			// isn't assigned before it's read after the 'unsafe' block.
-			var enclosingUnsafeStatement = memberAccess.Ancestors ().FirstOrDefault (v => v is UnsafeStatementSyntax or AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax) as UnsafeStatementSyntax;
-			if (!accessedAfter && enclosingUnsafeStatement?.Parent is BlockSyntax unsafeParentBlock) {
-				var controlFlowAnalysis = context.SemanticModel.AnalyzeControlFlow (enclosingUnsafeStatement);
-				var canLeaveEarly = controlFlowAnalysis is not { Succeeded: true, EndPointIsReachable: true }
-					|| controlFlowAnalysis.ExitPoints.Any (v => v.SpanStart > memberAccess.SpanStart)
-					|| enclosingUnsafeStatement.DescendantNodes ().Any (v => v is ThrowStatementSyntax or ThrowExpressionSyntax && v.SpanStart > memberAccess.SpanStart);
-				var unsafeStatementIndex = unsafeParentBlock.Statements.IndexOf (enclosingUnsafeStatement);
-				for (var i = unsafeStatementIndex + 1; i < unsafeParentBlock.Statements.Count && !canLeaveEarly; i++) {
-					// Find the first statement after the 'unsafe' block that reads the symbol.
+			// Only do this when the usage is directly in the 'unsafe' block (like in the generated bindings), not in a lambda, and
+			// without labels to jump to: then the code after the usage either reaches the end of the block, or the code after the
+			// block isn't reachable (and doesn't read the symbol). Also check that the value of the symbol is read before the
+			// symbol is assigned again.
+			if (!accessedAfter && statement.Parent is BlockSyntax { Parent: UnsafeStatementSyntax unsafeStatement } && unsafeStatement.Parent is BlockSyntax unsafeParentBlock
+				&& !unsafeStatement.DescendantNodes ().Any (v => v is AnonymousFunctionExpressionSyntax or ThrowExpressionSyntax)
+				&& !unsafeParentBlock.DescendantNodes ().Any (v => v is LabeledStatementSyntax)) {
+				var unsafeStatementIndex = unsafeParentBlock.Statements.IndexOf (unsafeStatement);
+				for (var i = unsafeStatementIndex + 1; i < unsafeParentBlock.Statements.Count; i++) {
+					// Find the first statement after the 'unsafe' block that reads the value of the symbol.
 					var dataFlowAnalysis = context.SemanticModel.AnalyzeDataFlow (unsafeParentBlock.Statements [i]);
 					if (dataFlowAnalysis is null)
 						return;
-					if (!dataFlowAnalysis.ReadInside.Contains (symbol))
+					if (!dataFlowAnalysis.DataFlowsIn.Contains (symbol))
 						continue;
-					var writeAnalysis = context.SemanticModel.AnalyzeDataFlow (enclosingUnsafeStatement, unsafeParentBlock.Statements [i - 1]);
+					var writeAnalysis = context.SemanticModel.AnalyzeDataFlow (unsafeStatement, unsafeParentBlock.Statements [i - 1]);
 					if (writeAnalysis is null)
 						return;
 					accessedAfter = !writeAnalysis.WrittenInside.Contains (symbol);

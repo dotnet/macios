@@ -49,7 +49,7 @@ public class NativeObjectHandleAnalyzerTests : BaseGeneratorWithAnalyzerTestClas
 				}
 				"""];
 
-			// Handle accessed inside an unsafe block that can return before the GC.KeepAlive call after the block
+			// Handle accessed in an if statement inside an unsafe block, and the if statement returns before the GC.KeepAlive call after the block
 			yield return [
 				"""
 				using System;
@@ -73,7 +73,7 @@ public class NativeObjectHandleAnalyzerTests : BaseGeneratorWithAnalyzerTestClas
 				}
 				"""];
 
-			// Handle accessed inside an unsafe block that can throw before the GC.KeepAlive call after the block
+			// Handle accessed inside an unsafe block, and the variable is assigned before it's read after the block
 			yield return [
 				"""
 				using System;
@@ -87,12 +87,12 @@ public class NativeObjectHandleAnalyzerTests : BaseGeneratorWithAnalyzerTestClas
 					void Method (NSUuid foo, bool condition)
 					{
 						unsafe {
-							if (condition) {
-								UseHandle (foo.Handle);
-								throw new InvalidOperationException ();
-							}
+							UseHandle (foo.Handle);
 						}
-						GC.KeepAlive (foo);
+						if (condition) {
+							foo = new NSUuid ();
+							GC.KeepAlive (foo);
+						}
 					}
 				}
 				"""];
@@ -114,6 +114,31 @@ public class NativeObjectHandleAnalyzerTests : BaseGeneratorWithAnalyzerTestClas
 							UseHandle (foo.Handle);
 						}
 						foo = new NSUuid ();
+						GC.KeepAlive (foo);
+					}
+				}
+				"""];
+
+			// Handle accessed inside an unsafe block that returns, and the GC.KeepAlive call after the block is only reached with a goto
+			yield return [
+				"""
+				using System;
+				using ObjCRuntime;
+				using Foundation;
+
+				class Test
+				{
+					void UseHandle (NativeHandle handle) { }
+
+					void Method (NSUuid foo, bool condition)
+					{
+						if (condition)
+							goto KeepAlive;
+						unsafe {
+							UseHandle (foo.Handle);
+							return;
+						}
+					KeepAlive:
 						GC.KeepAlive (foo);
 					}
 				}
@@ -433,8 +458,7 @@ public class NativeObjectHandleAnalyzerTests : BaseGeneratorWithAnalyzerTestClas
 				
 				"""];
 
-			// inside an unsafe block, kept alive after the block (a throw or a return before using the handle, or an assignment
-			// after the object has been kept alive, doesn't matter)
+			// inside an unsafe block, kept alive after the block (assigning the variable after it's been kept alive doesn't matter)
 			yield return [
 				"""
 				using System;
@@ -445,13 +469,9 @@ public class NativeObjectHandleAnalyzerTests : BaseGeneratorWithAnalyzerTestClas
 				{
 					void UseHandle (NativeHandle handle) { }
 
-					void Method (NSUuid foo, bool condition)
+					void Method (NSUuid foo)
 					{
 						unsafe {
-							if (foo is null)
-								throw new ArgumentNullException (nameof (foo));
-							if (condition)
-								return;
 							UseHandle (foo.Handle);
 						}
 						GC.KeepAlive (foo);

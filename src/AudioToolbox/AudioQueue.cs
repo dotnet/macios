@@ -976,7 +976,7 @@ namespace AudioToolbox {
 			if (audioQueueBuffer == IntPtr.Zero)
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (audioQueueBuffer));
 
-			actualStartTime = default (AudioTimeStamp);
+			AudioTimeStamp nativeActualStartTime = default;
 
 			unsafe {
 				AudioQueueBuffer* buffer = (AudioQueueBuffer*) audioQueueBuffer;
@@ -984,13 +984,15 @@ namespace AudioToolbox {
 
 				fixed (AudioStreamPacketDescription* descPtr = desc)
 				fixed (AudioQueueParameterEvent* parameterEventsPtr = parameterEvents) {
-					fixed (AudioTimeStamp* startTimePtr = &startTime, actualStartTimePtr = &actualStartTime) {
-						return AudioQueueEnqueueBufferWithParameters (
+					fixed (AudioTimeStamp* startTimePtr = &startTime) {
+						var status = AudioQueueEnqueueBufferWithParameters (
 							handle, buffer, desc?.Length ?? 0, descPtr,
 							trimFramesAtStart, trimFramesAtEnd, parameterEvents?.Length ?? 0,
 							parameterEventsPtr,
 							startTimePtr,
-							actualStartTimePtr);
+							&nativeActualStartTime);
+						actualStartTime = nativeActualStartTime;
+						return status;
 					}
 				}
 			}
@@ -1057,16 +1059,18 @@ namespace AudioToolbox {
 			if (audioQueueBuffer is null)
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (audioQueueBuffer));
 
+			AudioTimeStamp nativeActualStartTime = default;
 			fixed (AudioStreamPacketDescription* descPtr = desc)
 			fixed (AudioQueueParameterEvent* parameterEventsPtr = parameterEvents) {
-				actualStartTime = default;
-				fixed (AudioTimeStamp* startTimePtr = &startTime, actualStartTimePtr = &actualStartTime) {
-					return AudioQueueEnqueueBufferWithParameters (
+				fixed (AudioTimeStamp* startTimePtr = &startTime) {
+					var status = AudioQueueEnqueueBufferWithParameters (
 						handle, audioQueueBuffer, desc?.Length ?? 0, descPtr,
 						trimFramesAtStart, trimFramesAtEnd, parameterEvents?.Length ?? 0,
 						parameterEventsPtr,
 						startTimePtr,
-						actualStartTimePtr);
+						&nativeActualStartTime);
+					actualStartTime = nativeActualStartTime;
+					return status;
 				}
 			}
 		}

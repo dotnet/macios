@@ -208,9 +208,7 @@ namespace MonoTouchFixtures.AudioToolbox {
 		}
 
 		[Test]
-		[TestCase (false)]
-		[TestCase (true)]
-		public unsafe void EnqueueBufferPreservesStartTime (bool usePointer)
+		public unsafe void EnqueueBufferPreservesStartTime ([Values] bool usePointer, [Values] bool aliasStartTime)
 		{
 			using var queue = new OutputAudioQueue (AudioStreamBasicDescription.CreateLinearPCM ());
 			Assert.That (queue.AllocateBuffer (4096, out AudioQueueBuffer* buffer), Is.EqualTo (AudioQueueStatus.Ok), "AllocateBuffer");
@@ -221,22 +219,27 @@ namespace MonoTouchFixtures.AudioToolbox {
 				Flags = AudioTimeStamp.AtsFlags.SampleTimeValid,
 			};
 			var expected = startTime;
+			AudioTimeStamp separateOutput = default;
+			ref var actualStartTime = ref (aliasStartTime ? ref startTime : ref separateOutput);
 			AudioQueueStatus status;
 			if (usePointer) {
 #if XAMCORE_5_0
-				status = queue.EnqueueBuffer (buffer, 4096, [], 0, 0, [], in startTime, out var actualStartTime);
+				status = queue.EnqueueBuffer (buffer, 4096, [], 0, 0, [], in startTime, out actualStartTime);
 #else
-				status = queue.EnqueueBuffer (buffer, 4096, [], 0, 0, [], ref startTime, out var actualStartTime);
+				status = queue.EnqueueBuffer (buffer, 4096, [], 0, 0, [], ref startTime, out actualStartTime);
 #endif
 			} else {
 #if XAMCORE_5_0
-				status = queue.EnqueueBuffer ((IntPtr) buffer, 4096, [], 0, 0, [], in startTime, out var actualStartTime);
+				status = queue.EnqueueBuffer ((IntPtr) buffer, 4096, [], 0, 0, [], in startTime, out actualStartTime);
 #else
-				status = queue.EnqueueBuffer ((IntPtr) buffer, 4096, [], 0, 0, [], ref startTime, out var actualStartTime);
+				status = queue.EnqueueBuffer ((IntPtr) buffer, 4096, [], 0, 0, [], ref startTime, out actualStartTime);
 #endif
 			}
 			Assert.That (status, Is.EqualTo (AudioQueueStatus.Ok), "EnqueueBuffer");
-			Assert.That (startTime, Is.EqualTo (expected), "StartTime");
+			if (!aliasStartTime)
+				Assert.That (startTime, Is.EqualTo (expected), "StartTime");
+			Assert.That (actualStartTime.Flags & AudioTimeStamp.AtsFlags.SampleTimeValid, Is.EqualTo (AudioTimeStamp.AtsFlags.SampleTimeValid), "ActualStartTime flags");
+			Assert.That (actualStartTime.SampleTime, Is.EqualTo (expected.SampleTime), "ActualStartTime");
 		}
 
 		[Test]

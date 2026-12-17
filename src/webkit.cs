@@ -1433,8 +1433,16 @@ namespace WebKit {
 		[Export ("wheelDeltaY")]
 		int WheelDeltaY { get; } /* int, not NSInteger */
 
+#if XAMCORE_5_0
+		/// <summary>Gets the scroll amount for this wheel event.</summary>
+		[Export ("wheelDelta")]
+		int WheelDelta { get; }
+#else
+		/// <summary>Gets the scroll amount for this wheel event.</summary>
+		/// <remarks>Cast the result to <see langword="int" /> to get the scroll amount. The returned value doesn't represent a <see cref="DomDelta" /> unit.</remarks>
 		[Export ("wheelDelta")]
 		DomDelta /* int */ WheelDelta { get; }
+#endif
 
 		[Export ("isHorizontal")]
 		bool IsHorizontal { get; }
